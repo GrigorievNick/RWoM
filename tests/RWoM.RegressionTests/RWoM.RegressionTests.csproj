@@ -11,6 +11,7 @@
   <!-- No test-framework packages or runtime copies: use the user's installed assemblies read-only. -->
   <ItemGroup>
     <Reference Include="TorannMagic" HintPath="$(ModAssemblyPath)" Private="false" />
+    <Reference Include="TorannMagic.Core" HintPath="$(MSBuildThisFileDirectory)..\..\TorannMagic.Core\Assemblies\TorannMagic.Core.dll" Private="false" />
     <Reference Include="Assembly-CSharp" HintPath="$(GameDir)/Assembly-CSharp.dll" Private="false" />
     <Reference Include="UnityStubs" HintPath="$(GameDir)/UnityStubs.dll" Private="false" />
     <Reference Include="AbilityUser" HintPath="$(JecsDir)/AbilityUser.dll" Private="false" />

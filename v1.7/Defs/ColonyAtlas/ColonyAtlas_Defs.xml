@@ -175,7 +175,7 @@
             <li>RawMagicyte</li>
           </thingDefs>
         </filter>
-        <count>10</count>
+        <count>3</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
@@ -221,7 +221,7 @@
             <li>RawMagicyte</li>
           </thingDefs>
         </filter>
-        <count>40</count>
+        <count>10</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>

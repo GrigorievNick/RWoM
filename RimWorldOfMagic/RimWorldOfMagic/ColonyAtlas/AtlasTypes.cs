@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using RimWorld;
+using TorannMagic.Core.Atlas;
 using UnityEngine;
 using Verse;
 
@@ -110,6 +112,20 @@ namespace TorannMagic.ColonyAtlas
         }
     }
 
+    public sealed class AtlasClusterPlacement
+    {
+        public AtlasClusterSpec Spec;
+        public Vector2 CenterPos;
+        public Vector2 TitlePos;
+        public float OrbitAngleDeg;
+        public string AnchorNodeId;
+        public string EntryNodeId;
+
+        public string Label => AtlasLocalization.SafeCanTranslate(Spec?.LabelKey)
+            ? Spec.LabelKey.Translate().Resolve()
+            : (Spec?.FallbackLabel ?? Spec?.Id ?? string.Empty);
+    }
+
     public sealed class AtlasNode
     {
         public string Id;
@@ -119,19 +135,41 @@ namespace TorannMagic.ColonyAtlas
         public string FallbackLabel;
         public Vector2 Pos;
         public int Cost;
+        public string ClusterId;
+        public Color? CustomColor;
+        public bool IsStandaloneEntry;
         public readonly List<AtlasModifier> Modifiers = new List<AtlasModifier>();
+        public readonly List<AtlasExternalStatMod> ExternalStatModifiers = new List<AtlasExternalStatMod>();
+        public readonly List<AtlasCustomEffectMod> CustomModifiers = new List<AtlasCustomEffectMod>();
         public readonly List<string> Neighbors = new List<string>();
 
-        public string Label => LabelKey.CanTranslate() ? LabelKey.Translate().Resolve() : FallbackLabel;
+        public string Label => AtlasLocalization.SafeCanTranslate(LabelKey)
+            ? LabelKey.Translate().Resolve()
+            : FallbackLabel;
+
+        public Color DisplayColor => CustomColor ?? AtlasLocalization.BranchColor(Branch);
 
         public float Radius => Tier == AtlasNodeTier.Origin ? 34f
             : Tier == AtlasNodeTier.Keystone ? 27f
             : Tier == AtlasNodeTier.Notable ? 20f
             : 13f;
+
+        public IEnumerable<string> FormatAllModifierLines()
+        {
+            for (int i = 0; i < Modifiers.Count; i++)
+                yield return Modifiers[i].FormatLine();
+            for (int i = 0; i < ExternalStatModifiers.Count; i++)
+                yield return AtlasLocalization.FormatExternalStatLine(ExternalStatModifiers[i]);
+            for (int i = 0; i < CustomModifiers.Count; i++)
+                yield return AtlasLocalization.FormatCustomEffectLine(CustomModifiers[i]);
+        }
     }
 
     public static class AtlasLocalization
     {
+        internal static bool SafeCanTranslate(string key)
+            => !string.IsNullOrEmpty(key) && LanguageDatabase.activeLanguage != null && key.CanTranslate();
+
         public static Color BranchColor(AtlasBranch branch)
         {
             switch (branch)
@@ -149,7 +187,7 @@ namespace TorannMagic.ColonyAtlas
         public static string BranchLabel(AtlasBranch branch)
         {
             string key = "TM_Atlas_Branch_" + branch;
-            if (key.CanTranslate()) return key.Translate().Resolve();
+            if (SafeCanTranslate(key)) return key.Translate().Resolve();
             switch (branch)
             {
                 case AtlasBranch.Warfare:  return "Warfare";
@@ -165,7 +203,7 @@ namespace TorannMagic.ColonyAtlas
         public static string StatLabel(AtlasStatType stat)
         {
             string key = "TM_Atlas_Stat_" + stat;
-            if (key.CanTranslate()) return key.Translate().Resolve();
+            if (SafeCanTranslate(key)) return key.Translate().Resolve();
             switch (stat)
             {
                 case AtlasStatType.MeleeDamage:           return "Melee Damage";
@@ -216,6 +254,41 @@ namespace TorannMagic.ColonyAtlas
                 case AtlasStatType.ToxicResistance:       return "Toxic Resistance";
                 default:                                  return stat.ToString();
             }
+        }
+
+        public static string ExternalStatLabel(AtlasExternalStatMod mod)
+        {
+            if (SafeCanTranslate(mod.LabelKey))
+                return mod.LabelKey.Translate().Resolve();
+            if (!string.IsNullOrEmpty(mod.FallbackLabel))
+                return mod.FallbackLabel;
+            var statDef = DefDatabase<StatDef>.GetNamedSilentFail(mod.StatDefName);
+            if (statDef != null && !string.IsNullOrEmpty(statDef.label))
+                return statDef.LabelCap.Resolve();
+            return mod.StatDefName ?? string.Empty;
+        }
+
+        public static string FormatExternalStatLine(AtlasExternalStatMod mod)
+        {
+            string label = ExternalStatLabel(mod);
+            if (mod.IsFlat)
+                return $"+{mod.Value:0.#} {label}";
+            return $"+{mod.Value * 100f:0.#}% {label}";
+        }
+
+        public static string CustomEffectLabel(AtlasCustomEffectMod mod)
+        {
+            if (SafeCanTranslate(mod.LabelKey))
+                return mod.LabelKey.Translate().Resolve();
+            return !string.IsNullOrEmpty(mod.FallbackLabel) ? mod.FallbackLabel : (mod.EffectId ?? string.Empty);
+        }
+
+        public static string FormatCustomEffectLine(AtlasCustomEffectMod mod)
+        {
+            string label = CustomEffectLabel(mod);
+            if (mod.IsFlat)
+                return $"+{mod.Value:0.#} {label}";
+            return $"+{mod.Value * 100f:0.#}% {label}";
         }
     }
 }

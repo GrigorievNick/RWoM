@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.65"
+      "version": "1.7.2.66"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.1"
+      "version": "1.7.2.2"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.22"
+      "version": "1.7.2.23"
     }
   ],
   "history": [
@@ -728,6 +728,30 @@
         "integrations"
       ],
       "note": "Spellbook compat patch, Kure Chef roof & ModernCC updates, SpiritGlanceRethemed SkillRow.Draw overload fix"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.7.2.2",
+      "components": [
+        "core"
+      ],
+      "note": "Add public Colony Atlas Satellite Cluster API (AtlasClusterBuilder, AtlasClusterRegistry, AnchoredToBranch/Standalone access modes, CanAccess predicate, runtime query bridge)"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.7.2.66",
+      "components": [
+        "content"
+      ],
+      "note": "Support Colony Atlas orbital satellite clusters & standalone cores, 7-language cluster translations, and 4x magicyte cost reduction for Development Notes"
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.7.2.23",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add 8 Colony Atlas satellite clusters (Standalone: VGE/Odyssey, VPE, CE, Royalty 13-node diplomacy branch, Jewelry; Anchored: Kure, Giddy-Up, Simple Sidearms)"
     }
   ]
 }

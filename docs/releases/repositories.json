@@ -5,14 +5,14 @@
     {
       "path": "TorannMagic.Core",
       "remote": "git@github.com:kelnmaari/RWOM-Core.git",
-      "commit": "02e1eb88b09497746998dd886f3beecfba4fbb69",
-      "version": "1.7.2.1"
+      "commit": "a39532f8d26cea2ba38ee70f2dc08f3f8f5c2db6",
+      "version": "1.7.2.2"
     },
     {
       "path": "TorannMagic.Integrations",
       "remote": "git@github.com:kelnmaari/RWOM-Integrations.git",
-      "commit": "63e19535170d4bc82ea7ad528658e16c46a5bac7",
-      "version": "1.7.2.22"
+      "commit": "bbd1c782d63f708183af534c2c837008197b3af8",
+      "version": "1.7.2.23"
     }
   ]
 }

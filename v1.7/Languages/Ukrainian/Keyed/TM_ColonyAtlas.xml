@@ -97,4 +97,32 @@
   <TM_Atlas_Keystone_med_0>Благодать архіцілителя</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Безсмертна життєсила</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Бастіон спокою</TM_Atlas_Keystone_med_2>
+
+  <!-- Сузір'я інтеграцій -->
+  <TM_Atlas_Cluster_CE>Балістика та вишкіл</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>Псі-резонанс</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>Зоряна інженерія</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>Великі ордени</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>Шляхетний орден</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>Мистецтво кавалерії</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>Майстер арсеналу</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>Гільдія ювелірів</TM_Atlas_Cluster_Jewelry>
+
+  <TM_Atlas_ExtStat_CarryWeight>переносима вага (CE)</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>переносимий об'єм (CE)</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>швидкість перезаряджання</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>точність прицілювання (CE)</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>стійкість до придушення</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>межа нейроперегріву</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>скидання нейроперегріву</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>приріст псі-фокусу під час медитації</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>стійкість до вакууму</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>магічна ефективність грав-корабля</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>соціальний вплив</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>дипломатія та вербування полонених</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>шанс арешту та нагляд</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>вигода в торгівлі</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>швидкість приручених скакунів</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>броня приручених скакунів</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>вантажопідйомність скакунів</TM_Atlas_ExtStat_MountCarry>
 </LanguageData>

@@ -315,7 +315,7 @@ namespace TorannMagic.ColonyAtlas
             if (DrawGrimoireButton(new Rect(rx, y + 2f, 62f, h - 4f), Tr("TM_Atlas_FitAll", "Fit All")))
             {
                 targetPanWorld = Vector2.zero;
-                zoom = 0.30f;
+                zoom = ColonyAtlasGraph.Clusters.Count > 0 ? 0.22f : 0.30f;
                 smoothPanning = true;
             }
 
@@ -387,6 +387,18 @@ namespace TorannMagic.ColonyAtlas
                 GUI.DrawTexture(new Rect(bp.x - brR, bp.y - brR, brR * 2f, brR * 2f), glowTex);
             }
 
+            // 1b. Satellite mod cluster nebulae
+            var clusters = ColonyAtlasGraph.Clusters;
+            for (int i = 0; i < clusters.Count; i++)
+            {
+                var cl = clusters[i];
+                Vector2 cp = WorldToLocal(cl.CenterPos);
+                float cr = 260f * zoom;
+                Color cc = cl.Spec.AccentColor;
+                GUI.color = new Color(cc.r, cc.g, cc.b, 0.14f);
+                GUI.DrawTexture(new Rect(cp.x - cr, cp.y - cr, cr * 2f, cr * 2f), glowTex);
+            }
+
             // 2. Twinkling parallax starfield
             if (starfield != null)
             {
@@ -412,7 +424,7 @@ namespace TorannMagic.ColonyAtlas
             GUI.color = Color.white;
 
             // 4. Branch gilded titles around outer constellation
-            if (zoom >= 0.24f)
+            if (zoom >= 0.20f)
             {
                 Text.Font = GameFont.Medium;
                 Text.Anchor = TextAnchor.MiddleCenter;
@@ -424,6 +436,25 @@ namespace TorannMagic.ColonyAtlas
                     Color bc = Color.Lerp(AtlasLocalization.BranchColor(br), GoldBright, 0.30f);
                     GUI.color = new Color(bc.r, bc.g, bc.b, 0.85f);
                     Widgets.Label(new Rect(lp.x - 130f, lp.y - 18f, 260f, 36f), AtlasLocalization.BranchLabel(br));
+                }
+
+                // 4b. Satellite cluster gilded plaques
+                for (int i = 0; i < clusters.Count; i++)
+                {
+                    var cl = clusters[i];
+                    Vector2 tp = WorldToLocal(cl.TitlePos);
+                    if (tp.x < -160f || tp.y < -60f || tp.x > canvasRect.width + 160f || tp.y > canvasRect.height + 60f)
+                        continue;
+                    Color cc = Color.Lerp(cl.Spec.AccentColor, GoldBright, 0.32f);
+                    Text.Font = GameFont.Small;
+                    GUI.color = new Color(cc.r, cc.g, cc.b, 0.94f);
+                    Widgets.Label(new Rect(tp.x - 130f, tp.y - 14f, 260f, 24f), cl.Label);
+                    if (zoom >= 0.34f && !string.IsNullOrEmpty(cl.Spec.SourceModName))
+                    {
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = new Color(0.82f, 0.78f, 0.70f, 0.75f);
+                        Widgets.Label(new Rect(tp.x - 130f, tp.y + 8f, 260f, 18f), cl.Spec.SourceModName);
+                    }
                 }
                 GUI.color = Color.white;
                 Text.Font = GameFont.Small;
@@ -443,7 +474,7 @@ namespace TorannMagic.ColonyAtlas
 
                 bool aUn = atlas.IsUnlocked(a.Id);
                 bool bUn = atlas.IsUnlocked(b.Id);
-                Color bc = AtlasLocalization.BranchColor(b.Branch != AtlasBranch.Origin ? b.Branch : a.Branch);
+                Color bc = b.CustomColor ?? a.CustomColor ?? AtlasLocalization.BranchColor(b.Branch != AtlasBranch.Origin ? b.Branch : a.Branch);
 
                 if (aUn && bUn)
                 {
@@ -484,7 +515,7 @@ namespace TorannMagic.ColonyAtlas
                 if (mouseInCanvas && Vector2.Distance(localMouse, p) <= Mathf.Max(r + 3f, 9f))
                     hoveredNode = node;
 
-                Color bc = AtlasLocalization.BranchColor(node.Branch);
+                Color bc = node.DisplayColor;
 
                 // Aura glow
                 if (searchMatch)
@@ -535,11 +566,13 @@ namespace TorannMagic.ColonyAtlas
                 GUI.color = fill;
                 GUI.DrawTexture(new Rect(p.x - r, p.y - r, r * 2f, r * 2f), shapeTex);
 
-                // Extra arcane outer ring on Keystones & Origin
-                if (node.Tier == AtlasNodeTier.Keystone || node.Tier == AtlasNodeTier.Origin)
+                // Extra arcane outer ring on Keystones, Origin, and Standalone Satellite Cores
+                if (node.Tier == AtlasNodeTier.Keystone || node.Tier == AtlasNodeTier.Origin || node.IsStandaloneEntry)
                 {
-                    float outerR = r * 1.48f;
-                    GUI.color = unlocked ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.78f) : new Color(bc.r, bc.g, bc.b, 0.42f);
+                    float outerR = r * (node.IsStandaloneEntry ? 1.56f : 1.48f);
+                    GUI.color = unlocked
+                        ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.78f)
+                        : new Color(bc.r, bc.g, bc.b, node.IsStandaloneEntry ? 0.72f : 0.42f);
                     GUI.DrawTexture(new Rect(p.x - outerR, p.y - outerR, outerR * 2f, outerR * 2f), ringTex);
                 }
 
@@ -576,6 +609,33 @@ namespace TorannMagic.ColonyAtlas
             if (hoveredNode != null)
                 DrawHoverCard(canvasRect, localMouse, hoveredNode, atlas);
 
+            // Floating Mod Clusters quick-jump bar (only when satellite clusters are registered)
+            if (clusters.Count > 0)
+            {
+                Text.Font = GameFont.Tiny;
+                float cxBar = 14f;
+                float cyBar = canvasRect.height - 52f;
+                float chBar = 24f;
+                for (int i = 0; i < clusters.Count; i++)
+                {
+                    var cl = clusters[i];
+                    string cLabel = cl.Label;
+                    float cw = Mathf.Clamp(Text.CalcSize(cLabel).x + 16f, 68f, 155f);
+                    if (cxBar + cw > canvasRect.width - 14f) break;
+                    Rect cRect = new Rect(cxBar, cyBar, cw, chBar);
+                    if (DrawGrimoireButton(cRect, cLabel, cl.Spec.AccentColor))
+                    {
+                        targetPanWorld = cl.CenterPos;
+                        zoom = Mathf.Max(zoom, 0.56f);
+                        smoothPanning = true;
+                        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                    }
+                    if (!string.IsNullOrEmpty(cl.Spec.SourceModName))
+                        TooltipHandler.TipRegion(cRect, $"{cLabel} ({cl.Spec.SourceModName})");
+                    cxBar += cw + 6f;
+                }
+            }
+
             // Bottom-left subtle parchment hint
             Text.Font = GameFont.Tiny;
             GUI.color = new Color(0.76f, 0.70f, 0.58f, 0.75f);
@@ -599,7 +659,7 @@ namespace TorannMagic.ColonyAtlas
                 Vector2 center = canvasRect.center;
                 Vector2 mouseBefore = panWorld + (ev.mousePosition - center) / zoom;
                 float factor = ev.delta.y > 0f ? 0.88f : 1.13f;
-                zoom = Mathf.Clamp(zoom * factor, 0.24f, 1.45f);
+                zoom = Mathf.Clamp(zoom * factor, 0.18f, 1.45f);
                 panWorld = mouseBefore - (ev.mousePosition - center) / zoom;
                 smoothPanning = false;
                 ev.Use();
@@ -616,8 +676,8 @@ namespace TorannMagic.ColonyAtlas
                 if (delta.sqrMagnitude > 0.5f)
                 {
                     panWorld -= delta / zoom;
-                    panWorld.x = Mathf.Clamp(panWorld.x, -1650f, 1650f);
-                    panWorld.y = Mathf.Clamp(panWorld.y, -1650f, 1650f);
+                    panWorld.x = Mathf.Clamp(panWorld.x, -2350f, 2350f);
+                    panWorld.y = Mathf.Clamp(panWorld.y, -2350f, 2350f);
                     lastMousePos = ev.mousePosition;
                     ev.Use();
                 }
@@ -632,17 +692,25 @@ namespace TorannMagic.ColonyAtlas
         {
             if (node.Label.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) return true;
             if (AtlasLocalization.BranchLabel(node.Branch).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0) return true;
-            for (int i = 0; i < node.Modifiers.Count; i++)
-                if (AtlasLocalization.StatLabel(node.Modifiers[i].Stat).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
+            if (!string.IsNullOrEmpty(node.ClusterId))
+            {
+                var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
+                if (cl != null && (cl.Label.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    (!string.IsNullOrEmpty(cl.Spec.SourceModName) && cl.Spec.SourceModName.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)))
+                    return true;
+            }
+            foreach (string line in node.FormatAllModifierLines())
+                if (line.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
                     return true;
             return false;
         }
 
         private void DrawHoverCard(Rect canvasRect, Vector2 localMouse, AtlasNode node, GameComponent_ColonyAtlas atlas)
         {
-            float cardW = 278f;
+            var modLines = new List<string>(node.FormatAllModifierLines());
+            float cardW = 290f;
             float lineH = 20f;
-            float cardH = 82f + Math.Max(1, node.Modifiers.Count) * lineH + 26f;
+            float cardH = 82f + Math.Max(1, modLines.Count) * lineH + 26f;
             float cx = localMouse.x + 18f;
             float cy = localMouse.y + 18f;
             if (cx + cardW > canvasRect.width - 8f) cx = localMouse.x - cardW - 14f;
@@ -651,7 +719,7 @@ namespace TorannMagic.ColonyAtlas
             cy = Mathf.Max(8f, cy);
 
             Rect r = new Rect(cx, cy, cardW, cardH);
-            Color bc = AtlasLocalization.BranchColor(node.Branch);
+            Color bc = node.DisplayColor;
 
             Widgets.DrawBoxSolid(r, PanelObsidian);
             Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 3f), Color.Lerp(bc, GoldBright, 0.35f));
@@ -670,7 +738,13 @@ namespace TorannMagic.ColonyAtlas
             Text.Font = GameFont.Tiny;
             GUI.color = bc;
             string tierName = Tr("TM_Atlas_Tier_" + node.Tier, node.Tier.ToString());
-            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{AtlasLocalization.BranchLabel(node.Branch)} · {tierName}");
+            string subtitle = AtlasLocalization.BranchLabel(node.Branch);
+            if (!string.IsNullOrEmpty(node.ClusterId))
+            {
+                var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
+                if (cl != null) subtitle = cl.Label;
+            }
+            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{subtitle} · {tierName}");
             GUI.color = Color.white;
             y += 22f;
 
@@ -682,10 +756,10 @@ namespace TorannMagic.ColonyAtlas
             }
             else
             {
-                for (int i = 0; i < node.Modifiers.Count; i++)
+                for (int i = 0; i < modLines.Count; i++)
                 {
                     GUI.color = new Color(0.80f, 0.96f, 0.82f);
-                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, lineH), node.Modifiers[i].FormatLine());
+                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, lineH), modLines[i]);
                     y += lineH;
                 }
                 GUI.color = Color.white;
@@ -716,8 +790,19 @@ namespace TorannMagic.ColonyAtlas
             else
             {
                 GUI.color = new Color(0.66f, 0.64f, 0.60f);
+                string lockMsg = Tr("TM_Atlas_NeedAdjacent", "Requires adjacent node");
+                if (node.IsStandaloneEntry)
+                {
+                    var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
+                    if (cl?.Spec != null && !cl.Spec.IsAccessAllowed())
+                    {
+                        lockMsg = !string.IsNullOrEmpty(cl.Spec.LockedReasonKey) && cl.Spec.LockedReasonKey.CanTranslate()
+                            ? cl.Spec.LockedReasonKey.Translate().Resolve()
+                            : (!string.IsNullOrEmpty(cl.Spec.LockedReasonFallback) ? cl.Spec.LockedReasonFallback : lockMsg);
+                    }
+                }
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
-                    $"{Tr("TM_Atlas_Cost", "Cost")}: {node.Cost} · {Tr("TM_Atlas_NeedAdjacent", "Requires adjacent node")}");
+                    $"{Tr("TM_Atlas_Cost", "Cost")}: {node.Cost} · {lockMsg}");
             }
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
@@ -744,16 +829,28 @@ namespace TorannMagic.ColonyAtlas
             float listY = inner.y + 32f;
             Rect listOuter = new Rect(inner.x, listY, inner.width, inner.height - 32f);
 
-            var active = new List<AtlasModifier>();
+            var activeLines = new List<string>();
             for (int i = 0; i < (int)AtlasStatType.Count; i++)
             {
                 var st = (AtlasStatType)i;
                 float val = atlas.GetBonus(st);
                 if (val > 0.0001f)
-                    active.Add(new AtlasModifier(st, val));
+                    activeLines.Add(new AtlasModifier(st, val).FormatLine());
+            }
+            foreach (var (meta, total) in atlas.GetActiveExternalStatBonuses())
+            {
+                var combined = new TorannMagic.Core.Atlas.AtlasExternalStatMod(
+                    meta.StatDefName, total, meta.Mode, meta.Target, meta.LabelKey, meta.FallbackLabel, meta.IsFlat);
+                activeLines.Add(AtlasLocalization.FormatExternalStatLine(combined));
+            }
+            foreach (var (meta, total) in atlas.GetActiveCustomBonuses())
+            {
+                var combined = new TorannMagic.Core.Atlas.AtlasCustomEffectMod(
+                    meta.EffectId, total, meta.LabelKey, meta.FallbackLabel, meta.IsFlat);
+                activeLines.Add(AtlasLocalization.FormatCustomEffectLine(combined));
             }
 
-            if (active.Count == 0)
+            if (activeLines.Count == 0)
             {
                 Text.Font = GameFont.Tiny;
                 GUI.color = new Color(0.72f, 0.68f, 0.60f);
@@ -763,15 +860,15 @@ namespace TorannMagic.ColonyAtlas
             else
             {
                 float rowH = 22f;
-                Rect view = new Rect(0f, 0f, listOuter.width - 16f, active.Count * rowH + 4f);
+                Rect view = new Rect(0f, 0f, listOuter.width - 16f, activeLines.Count * rowH + 4f);
                 Widgets.BeginScrollView(listOuter, ref summaryScroll, view);
                 Text.Font = GameFont.Tiny;
-                for (int i = 0; i < active.Count; i++)
+                for (int i = 0; i < activeLines.Count; i++)
                 {
                     Rect row = new Rect(2f, i * rowH, view.width - 4f, rowH);
                     if (i % 2 == 1) Widgets.DrawBoxSolid(row, new Color(0.84f, 0.68f, 0.36f, 0.045f));
                     GUI.color = new Color(0.86f, 0.94f, 0.84f);
-                    Widgets.Label(row, active[i].FormatLine());
+                    Widgets.Label(row, activeLines[i]);
                 }
                 GUI.color = Color.white;
                 Widgets.EndScrollView();

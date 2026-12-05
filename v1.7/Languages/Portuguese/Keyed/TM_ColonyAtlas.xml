@@ -97,4 +97,32 @@
   <TM_Atlas_Keystone_med_0>Graça do Arquicurandeiro</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Vitalidade Imortal</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastião da Serenidade</TM_Atlas_Keystone_med_2>
+
+  <!-- Constelações de Integrações -->
+  <TM_Atlas_Cluster_CE>Balística e Disciplina</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>Convergência Psiónica</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>Engenharia Estelar</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>Grandes Ordens</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>Ordem Nobre</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>Maestria de Cavalaria</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>Mestre do Arsenal</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>Guilda de Joalharia</TM_Atlas_Cluster_Jewelry>
+
+  <TM_Atlas_ExtStat_CarryWeight>Peso Transportado (CE)</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>Volume Transportado (CE)</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>Velocidade de Recarga</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>Precisão de Mira (CE)</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>Resistência à Supressão</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>Limite de Calor Neural</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>Recuperação de Calor Neural</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>Ganho de Psicofoco em Meditação</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>Resistência ao Vácuo</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>Eficiência Arcana de Gravnave</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>Impacto Social</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>Diplomacia e Recrutamento de Prisioneiros</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>Chance de Prisão e Guarda</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>Melhoria de Preços Comerciais</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>Velocidade de Montadas Domesticadas</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>Armadura de Montadas Domesticadas</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>Capacidade de Carga de Montadas</TM_Atlas_ExtStat_MountCarry>
 </LanguageData>

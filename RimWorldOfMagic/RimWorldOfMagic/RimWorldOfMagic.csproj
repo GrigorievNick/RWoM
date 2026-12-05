@@ -48,6 +48,10 @@
       <HintPath>$(MSBuildThisFileDirectory)..\..\..\refs\out\CompDeflector.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="TorannMagic.Core">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\TorannMagic.Core\Assemblies\TorannMagic.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>

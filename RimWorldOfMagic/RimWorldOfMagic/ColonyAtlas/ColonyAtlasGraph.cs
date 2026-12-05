@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TorannMagic.Core.Atlas;
 using UnityEngine;
 
 namespace TorannMagic.ColonyAtlas
@@ -11,14 +12,25 @@ namespace TorannMagic.ColonyAtlas
     {
         public const string OriginId = "origin";
 
-        private static readonly List<AtlasNode> allNodes = new List<AtlasNode>(340);
-        private static readonly Dictionary<string, AtlasNode> byId = new Dictionary<string, AtlasNode>(340, StringComparer.Ordinal);
-        private static readonly List<(AtlasNode A, AtlasNode B)> edges = new List<(AtlasNode, AtlasNode)>(450);
+        private static readonly List<AtlasNode> allNodes = new List<AtlasNode>(420);
+        private static readonly Dictionary<string, AtlasNode> byId = new Dictionary<string, AtlasNode>(420, StringComparer.Ordinal);
+        private static readonly List<(AtlasNode A, AtlasNode B)> edges = new List<(AtlasNode, AtlasNode)>(560);
         private static readonly Dictionary<AtlasBranch, Vector2> branchFocusPoints = new Dictionary<AtlasBranch, Vector2>();
+        private static readonly List<AtlasClusterPlacement> clusterPlacements = new List<AtlasClusterPlacement>();
+        private static readonly Dictionary<string, AtlasClusterPlacement> clusterById = new Dictionary<string, AtlasClusterPlacement>(StringComparer.Ordinal);
         private static bool initialized;
+        private static int lastRegistryVersion = -1;
 
+        public static int GraphVersion { get { EnsureInitialized(); return lastRegistryVersion; } }
         public static IReadOnlyList<AtlasNode> AllNodes { get { EnsureInitialized(); return allNodes; } }
         public static IReadOnlyList<(AtlasNode A, AtlasNode B)> Edges { get { EnsureInitialized(); return edges; } }
+        public static IReadOnlyList<AtlasClusterPlacement> Clusters { get { EnsureInitialized(); return clusterPlacements; } }
+
+        public static AtlasClusterPlacement GetCluster(string clusterId)
+        {
+            EnsureInitialized();
+            return clusterId != null && clusterById.TryGetValue(clusterId, out var c) ? c : null;
+        }
 
         public static AtlasNode Get(string id)
         {
@@ -34,8 +46,10 @@ namespace TorannMagic.ColonyAtlas
 
         public static void EnsureInitialized()
         {
-            if (initialized) return;
+            int regVersion = AtlasClusterRegistry.Version;
+            if (initialized && lastRegistryVersion == regVersion) return;
             initialized = true;
+            lastRegistryVersion = regVersion;
             BuildGraph();
         }
 
@@ -95,6 +109,8 @@ namespace TorannMagic.ColonyAtlas
             byId.Clear();
             edges.Clear();
             branchFocusPoints.Clear();
+            clusterPlacements.Clear();
+            clusterById.Clear();
 
             AddNode(OriginId, AtlasBranch.Origin, AtlasNodeTier.Origin,
                 "TM_Atlas_Origin", "Colony Heart", Vector2.zero, 0);
@@ -115,6 +131,146 @@ namespace TorannMagic.ColonyAtlas
                 Link($"{cur}_t2_bridge", $"{next}_t2_l");
                 // Mid ring bridge: cur's t3_b2 connects to next's t3_wl0
                 Link($"{cur}_t3_b2", $"{next}_t3_wl0");
+            }
+
+            // Build satellite clusters registered via TorannMagic.Core.Atlas.AtlasClusterRegistry
+            BuildSatelliteClusters(templates);
+        }
+
+        private static void BuildSatelliteClusters(BranchTemplate[] templates)
+        {
+            var registered = AtlasClusterRegistry.Clusters;
+            if (registered == null || registered.Count == 0) return;
+
+            var byBranch = new Dictionary<int, List<AtlasClusterSpec>>();
+            for (int i = 0; i < registered.Count; i++)
+            {
+                var spec = registered[i];
+                if (spec == null || spec.Nodes.Count == 0) continue;
+                int bIdx = (int)spec.AnchorBranch;
+                if (bIdx < 0 || bIdx >= templates.Length) bIdx = 0;
+                if (!byBranch.TryGetValue(bIdx, out var list))
+                {
+                    list = new List<AtlasClusterSpec>();
+                    byBranch[bIdx] = list;
+                }
+                list.Add(spec);
+            }
+
+            foreach (var kv in byBranch)
+            {
+                var tmpl = templates[kv.Key];
+                var list = kv.Value;
+                int count = list.Count;
+
+                for (int idx = 0; idx < count; idx++)
+                {
+                    var spec = list[idx];
+                    float da;
+                    float gateRadius;
+                    string anchorSuffix;
+
+                    if (count == 1)
+                    {
+                        da = 0f;
+                        gateRadius = 1510f;
+                        anchorSuffix = "t4_k2";
+                    }
+                    else if (count == 2)
+                    {
+                        da = idx == 0 ? -18f : +18f;
+                        gateRadius = 1480f;
+                        anchorSuffix = idx == 0 ? "t4_k0" : "t4_k1";
+                    }
+                    else
+                    {
+                        float t = count > 1 ? (float)idx / (count - 1) : 0.5f;
+                        da = Mathf.Lerp(-24f, +24f, t);
+                        gateRadius = (count > 3 && idx % 2 == 1) ? 1620f : 1500f;
+                        anchorSuffix = da < -6f ? "t4_k0" : (da > 6f ? "t4_k1" : "t4_k2");
+                    }
+
+                    float orbitAngleDeg = tmpl.BaseAngle + da;
+                    float rad = orbitAngleDeg * Mathf.Deg2Rad;
+                    Vector2 radDir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+                    Vector2 tanDir = new Vector2(-Mathf.Sin(rad), Mathf.Cos(rad));
+                    Vector2 gatePos = radDir * gateRadius;
+
+                    string anchorNodeId = $"{tmpl.Prefix}_{anchorSuffix}";
+                    string entryLocal = !string.IsNullOrEmpty(spec.EntryLocalId) ? spec.EntryLocalId : spec.Nodes[0].LocalId;
+                    string entryFullId = spec.FullNodeId(entryLocal);
+
+                    Vector2 sumPos = Vector2.zero;
+                    float maxLocalX = 0f;
+                    int addedCount = 0;
+
+                    for (int n = 0; n < spec.Nodes.Count; n++)
+                    {
+                        var ns = spec.Nodes[n];
+                        if (ns == null || string.IsNullOrEmpty(ns.LocalId)) continue;
+                        string fullId = spec.FullNodeId(ns.LocalId);
+                        if (byId.ContainsKey(fullId)) continue;
+
+                        Vector2 worldPos = gatePos + radDir * ns.LocalOffset.x + tanDir * ns.LocalOffset.y;
+                        var tier = ns.Tier == AtlasClusterNodeTier.Keystone ? AtlasNodeTier.Keystone
+                            : ns.Tier == AtlasClusterNodeTier.Notable ? AtlasNodeTier.Notable
+                            : AtlasNodeTier.Minor;
+
+                        var node = new AtlasNode
+                        {
+                            Id = fullId,
+                            Branch = tmpl.Branch,
+                            Tier = tier,
+                            LabelKey = ns.LabelKey,
+                            FallbackLabel = ns.FallbackLabel,
+                            Pos = worldPos,
+                            Cost = Math.Max(1, ns.Cost),
+                            ClusterId = spec.Id,
+                            CustomColor = spec.AccentColor
+                        };
+                        for (int m = 0; m < ns.StatModifiers.Count; m++)
+                            node.ExternalStatModifiers.Add(ns.StatModifiers[m]);
+                        for (int m = 0; m < ns.CustomModifiers.Count; m++)
+                            node.CustomModifiers.Add(ns.CustomModifiers[m]);
+
+                        allNodes.Add(node);
+                        byId[fullId] = node;
+                        sumPos += worldPos;
+                        if (ns.LocalOffset.x > maxLocalX) maxLocalX = ns.LocalOffset.x;
+                        addedCount++;
+                    }
+
+                    if (addedCount == 0) continue;
+
+                    // Connect parent branch outer Keystone to cluster Entry Gate only when AnchoredToBranch
+                    if (spec.AccessMode == AtlasClusterAccessMode.AnchoredToBranch)
+                    {
+                        Link(anchorNodeId, entryFullId);
+                    }
+                    else if (byId.TryGetValue(entryFullId, out var entryNode))
+                    {
+                        entryNode.IsStandaloneEntry = true;
+                    }
+
+                    // Connect internal cluster edges
+                    for (int e = 0; e < spec.Links.Count; e++)
+                    {
+                        var (fromL, toL) = spec.Links[e];
+                        Link(spec.FullNodeId(fromL), spec.FullNodeId(toL));
+                    }
+
+                    var placement = new AtlasClusterPlacement
+                    {
+                        Spec = spec,
+                        CenterPos = sumPos / addedCount,
+                        TitlePos = gatePos + radDir * (maxLocalX + 58f),
+                        OrbitAngleDeg = orbitAngleDeg,
+                        AnchorNodeId = anchorNodeId,
+                        EntryNodeId = entryFullId
+                    };
+                    clusterPlacements.Add(placement);
+                    clusterById[spec.Id] = placement;
+                }
             }
         }
 

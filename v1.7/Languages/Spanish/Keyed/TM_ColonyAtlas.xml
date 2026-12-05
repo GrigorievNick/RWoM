@@ -97,4 +97,32 @@
   <TM_Atlas_Keystone_med_0>Gracia del archisanador</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Vitalidad inmortal</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastión de serenidad</TM_Atlas_Keystone_med_2>
+
+  <!-- Constelaciones de integraciones -->
+  <TM_Atlas_Cluster_CE>Balística y disciplina</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>Convergencia psiónica</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>Ingeniería estelar</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>Grandes órdenes</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>Orden noble</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>Maestría de caballería</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>Maestro del arsenal</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>Gremio de joyería</TM_Atlas_Cluster_Jewelry>
+
+  <TM_Atlas_ExtStat_CarryWeight>Peso transportado (CE)</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>Volumen transportado (CE)</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>Velocidad de recarga</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>Precisión de puntería (CE)</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>Resistencia a la supresión</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>Límite de calor neural</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>Recuperación de calor neural</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>Ganancia de psicofoco al meditar</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>Resistencia al vacío</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>Eficiencia arcana de gravinave</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>Impacto social</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>Diplomacia y reclutamiento de prisioneros</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>Probabilidad de arresto y vigilancia</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>Mejora de precios comerciales</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>Velocidad de monturas domesticadas</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>Armadura de monturas domesticadas</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>Capacidad de carga de monturas</TM_Atlas_ExtStat_MountCarry>
 </LanguageData>

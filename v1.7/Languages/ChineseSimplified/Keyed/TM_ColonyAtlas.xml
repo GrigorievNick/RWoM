@@ -97,4 +97,32 @@
   <TM_Atlas_Keystone_med_0>大治愈师之恩</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>不朽生机</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>宁静堡垒</TM_Atlas_Keystone_med_2>
+
+  <!-- 联动模组卫星星团 -->
+  <TM_Atlas_Cluster_CE>弹道与操练</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>灵能共鸣</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>星际工程</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>伟大教团</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>贵族骑士团</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>骑术精通</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>兵器切换</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>珠宝公会</TM_Atlas_Cluster_Jewelry>
+
+  <TM_Atlas_ExtStat_CarryWeight>负重上限 (CE)</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>携带体积 (CE)</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>装填速度</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>瞄准精度 (CE)</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>抗压制能力</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>心灵熵上限</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>心灵熵消散速度</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>冥想精神力获取</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>真空抗性</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>引力舰奥术效率</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>社交影响力</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>外交谈判与俘虏招募</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>逮捕成功率与看守</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>交易价格优势</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>驯服坐骑移速</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>驯服坐骑护甲</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>驯服坐骑负重</TM_Atlas_ExtStat_MountCarry>
 </LanguageData>

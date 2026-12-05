@@ -97,4 +97,32 @@
   <TM_Atlas_Keystone_med_0>Arch-Healer's Grace</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Immortal Vitality</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastion of Serenity</TM_Atlas_Keystone_med_2>
+
+  <!-- Integration Satellite Clusters -->
+  <TM_Atlas_Cluster_CE>Ballistics &amp; Drill</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>Psionic Convergence</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>Starborne Engineering</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>Grand Orders</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>Noble Order</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>Cavalry Mastery</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>Arsenal Switching</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>Lapidary Guild</TM_Atlas_Cluster_Jewelry>
+
+  <TM_Atlas_ExtStat_CarryWeight>Carry Weight</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>Carry Bulk</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>Reload Speed</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>Aiming Accuracy</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>Suppression Resistance</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>Neural Heat Limit</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>Neural Heat Recovery</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>Meditation Psyfocus Gain</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>Vacuum Resistance</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>Gravship Arcane Efficiency</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>Social Impact</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>Negotiation &amp; Prisoner Recruitment</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>Arrest &amp; Warden Control</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>Trade Price Improvement</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>Tamed Mount Speed</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>Tamed Mount Armor</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>Tamed Mount Carry Capacity</TM_Atlas_ExtStat_MountCarry>
 </LanguageData>

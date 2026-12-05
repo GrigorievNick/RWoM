@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using TorannMagic.Core.Atlas;
 using UnityEngine;
 using Verse;
 
@@ -37,6 +38,29 @@ namespace TorannMagic.ColonyAtlas
                 && p.RaceProps.Humanlike
                 && !p.IsPrisoner
                 && !p.IsQuestLodger();
+        }
+
+        internal static bool IsEligibleTamedAnimal(Pawn p)
+        {
+            return p != null
+                && p.Faction == Faction.OfPlayer
+                && p.RaceProps != null
+                && p.RaceProps.Animal;
+        }
+
+        internal static bool MatchesTarget(Pawn p, AtlasExternalStatTarget target)
+        {
+            switch (target)
+            {
+                case AtlasExternalStatTarget.Colonists:
+                    return IsEligibleColonist(p);
+                case AtlasExternalStatTarget.TamedAnimals:
+                    return IsEligibleTamedAnimal(p);
+                case AtlasExternalStatTarget.ColonistsAndTamedAnimals:
+                    return IsEligibleColonist(p) || IsEligibleTamedAnimal(p);
+                default:
+                    return false;
+            }
         }
 
         private static bool AppliesTo(StatRequest req)
@@ -127,6 +151,79 @@ namespace TorannMagic.ColonyAtlas
         }
     }
 
+    public sealed class StatPart_ColonyAtlasExternal : StatPart
+    {
+        public string statDefName;
+        public AtlasExternalStatMode mode;
+        public AtlasExternalStatTarget target;
+        public bool isFlat;
+
+        public StatPart_ColonyAtlasExternal() { }
+
+        public StatPart_ColonyAtlasExternal(string statDefName, AtlasExternalStatMode mode, AtlasExternalStatTarget target, bool isFlat)
+        {
+            this.statDefName = statDefName;
+            this.mode = mode;
+            this.target = target;
+            this.isFlat = isFlat;
+        }
+
+        private bool AppliesTo(StatRequest req)
+            => req.HasThing && req.Thing is Pawn p && StatPart_ColonyAtlas.MatchesTarget(p, target);
+
+        public override void TransformValue(StatRequest req, ref float val)
+        {
+            if (!AppliesTo(req)) return;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return;
+            float bonus = atlas.GetExternalStatBonus(statDefName, mode, target);
+            if (bonus <= 0.0001f) return;
+
+            switch (mode)
+            {
+                case AtlasExternalStatMode.FactorAdd:
+                    val *= (1f + bonus);
+                    break;
+                case AtlasExternalStatMode.FactorInverse:
+                    val /= (1f + bonus);
+                    break;
+                case AtlasExternalStatMode.OffsetAdd:
+                    val += bonus;
+                    break;
+                case AtlasExternalStatMode.OffsetSubtract:
+                    val -= bonus;
+                    break;
+            }
+        }
+
+        public override string ExplanationPart(StatRequest req)
+        {
+            if (!AppliesTo(req)) return null;
+            var atlas = GameComponent_ColonyAtlas.Current;
+            if (atlas == null) return null;
+            float bonus = atlas.GetExternalStatBonus(statDefName, mode, target);
+            if (bonus <= 0.0001f) return null;
+
+            string title = "TM_Atlas_StatPartLabel".CanTranslate()
+                ? "TM_Atlas_StatPartLabel".Translate().Resolve()
+                : "Colony Atlas";
+
+            switch (mode)
+            {
+                case AtlasExternalStatMode.FactorAdd:
+                    return $"{title}: x{(1f + bonus):P0}";
+                case AtlasExternalStatMode.FactorInverse:
+                    return $"{title}: x{(1f / (1f + bonus)):P0}";
+                case AtlasExternalStatMode.OffsetAdd:
+                    return isFlat ? $"{title}: +{bonus:0.#}" : $"{title}: +{bonus:P1}";
+                case AtlasExternalStatMode.OffsetSubtract:
+                    return isFlat ? $"{title}: -{bonus:0.#}" : $"{title}: -{bonus:P1}";
+                default:
+                    return null;
+            }
+        }
+    }
+
     [StaticConstructorOnStartup]
     public static class ColonyAtlasStartup
     {
@@ -134,13 +231,55 @@ namespace TorannMagic.ColonyAtlas
         {
             try
             {
+                GameComponent_ColonyAtlas.WireCoreBridge();
                 ColonyAtlasGraph.EnsureInitialized();
                 InjectStatParts();
+                InjectExternalClusterStatParts();
+                AtlasClusterRegistry.OnClustersChanged += InjectExternalClusterStatParts;
                 ApplyHarmonyPatches();
             }
             catch (Exception ex)
             {
                 Log.Error($"[RWoM ColonyAtlas] Initialization failed: {ex}");
+            }
+        }
+
+        public static void InjectExternalClusterStatParts()
+        {
+            var clusters = AtlasClusterRegistry.Clusters;
+            if (clusters == null || clusters.Count == 0) return;
+
+            for (int c = 0; c < clusters.Count; c++)
+            {
+                var spec = clusters[c];
+                if (spec == null) continue;
+                for (int n = 0; n < spec.Nodes.Count; n++)
+                {
+                    var node = spec.Nodes[n];
+                    if (node == null) continue;
+                    for (int m = 0; m < node.StatModifiers.Count; m++)
+                    {
+                        var mod = node.StatModifiers[m];
+                        if (string.IsNullOrEmpty(mod.StatDefName)) continue;
+                        var statDef = DefDatabase<StatDef>.GetNamedSilentFail(mod.StatDefName);
+                        if (statDef == null) continue;
+                        if (statDef.parts == null) statDef.parts = new List<StatPart>();
+                        bool exists = false;
+                        for (int i = 0; i < statDef.parts.Count; i++)
+                        {
+                            if (statDef.parts[i] is StatPart_ColonyAtlasExternal ex
+                                && string.Equals(ex.statDefName, mod.StatDefName, StringComparison.Ordinal)
+                                && ex.mode == mod.Mode
+                                && ex.target == mod.Target)
+                            {
+                                exists = true;
+                                break;
+                            }
+                        }
+                        if (!exists)
+                            statDef.parts.Add(new StatPart_ColonyAtlasExternal(mod.StatDefName, mod.Mode, mod.Target, mod.IsFlat));
+                    }
+                }
             }
         }
 
@@ -339,7 +478,7 @@ namespace TorannMagic.ColonyAtlas
             if (!IsPlayerColonist(pawn)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.MaxMana);
+            float bonus = atlas.GetBonus(AtlasStatType.MaxMana) + atlas.GetCustomBonus("rwom.maxMana");
             if (bonus > 0.0001f)
                 __result *= (1f + bonus);
         }
@@ -351,7 +490,7 @@ namespace TorannMagic.ColonyAtlas
             if (!IsPlayerColonist(pawn)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.ManaRegen);
+            float bonus = atlas.GetBonus(AtlasStatType.ManaRegen) + atlas.GetCustomBonus("rwom.manaRegen");
             if (bonus > 0.0001f)
                 amount *= (1f + bonus);
         }
@@ -362,7 +501,7 @@ namespace TorannMagic.ColonyAtlas
             if (!IsPlayerColonist(pawn)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.MaxStamina);
+            float bonus = atlas.GetBonus(AtlasStatType.MaxStamina) + atlas.GetCustomBonus("rwom.maxStamina");
             if (bonus > 0.0001f)
                 __result *= (1f + bonus);
         }
@@ -374,7 +513,7 @@ namespace TorannMagic.ColonyAtlas
             if (!IsPlayerColonist(pawn)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.StaminaRegen);
+            float bonus = atlas.GetBonus(AtlasStatType.StaminaRegen) + atlas.GetCustomBonus("rwom.staminaRegen");
             if (bonus > 0.0001f)
                 amount *= (1f + bonus);
         }
@@ -386,7 +525,7 @@ namespace TorannMagic.ColonyAtlas
             if (delta <= 0) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain);
+            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain) + atlas.GetCustomBonus("rwom.classXp");
             if (bonus > 0.0001f)
                 value = __instance.MagicData.MagicUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
         }
@@ -398,7 +537,7 @@ namespace TorannMagic.ColonyAtlas
             if (delta <= 0) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null) return;
-            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain);
+            float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain) + atlas.GetCustomBonus("rwom.classXp");
             if (bonus > 0.0001f)
                 value = __instance.MightData.MightUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
         }
