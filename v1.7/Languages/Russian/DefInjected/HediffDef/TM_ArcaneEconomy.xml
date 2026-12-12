@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>бодрость тоника</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>Алхимический прилив сил, ускоряющий восстановление выносливости и движение.</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>ясность меридианов</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>Гармонизированный поток меридианов, повышающий реакцию, уклонение и циркуляцию Ци.</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>псионический резонанс</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>Усиленный нейро-арканный резонанс, повышающий мощь псионики и магии.</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>доктрина огневого прикрытия</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>Боевая концентрация Вознёсшегося Суперсолдата: повышенная кучность и ускоренное прицеливание.</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>стимулятор военврача</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>Экстренный полевой стимулятор, притупляющий боль и ускоряющий перевязку и рывок под огнём.</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>теневое затмение</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>Покров живой тени, сочетающий смертоносность клинка и планарное уклонение.</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>возрождение из филактерии</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>Недавнее воссоздание оболочки Лича из филактерии после предотвращённой смерти.</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>форсаж арканного ядра</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>Перегрузка ядра голема от мегапроекта Магического круга: +25% к скорости движения и работы.</TM_GolemOverclockHD.description>
+</LanguageData>

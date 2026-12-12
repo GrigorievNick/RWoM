@@ -3725,6 +3725,7 @@ namespace TorannMagic
                 adjustedManaCost = adjustedManaCost * 1.2f;
             }
             adjustedManaCost *= ClassProgression.FiniteSkillEffects.CastCost(Pawn, magicDef.defName);
+            adjustedManaCost *= ClassProgression.SpellMastery.GetManaCostFactor(Pawn, magicDef);
             if (this.Pawn.Map != null && this.Pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
             {
                 float cost = Mathf.Max(adjustedManaCost *.5f, 0f);
@@ -6832,6 +6833,17 @@ namespace TorannMagic
                 Implants.ArcaneImplantUtility.ApplyMagicBonuses(
                     this.Pawn, ref _maxMP, ref _mpRegenRate, ref _coolDown, ref _mpCost,
                     ref _arcaneRes, ref _arcaneDmg, ref _xpGain, ref _arcalleumCooldown);
+            }
+            if (ClassProgression.ClassAscension.HasFrostfireAscension(this.Pawn))
+            {
+                _arcaneDmg += 0.12f;
+                _arcaneRes += 0.12f;
+                _mpCost -= 0.10f;
+            }
+            if (ClassProgression.MapComponent_ArcaneMegaprojects.HasActiveLeylineSurge(this.Pawn?.Map))
+            {
+                _mpRegenRate += 0.30f;
+                _xpGain += 0.20f;
             }
 
             if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_BoundlessTD))

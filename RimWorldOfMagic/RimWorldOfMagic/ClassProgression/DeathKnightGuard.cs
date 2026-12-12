@@ -41,8 +41,9 @@ namespace TorannMagic.ClassProgression
             }
         }
 
-        // Once every 10 seconds, spend 10 stored hate to absorb up to 25 damage for an adjacent ally.
+        // Once every 10 seconds, spend 10 stored hate to absorb up to 25 damage for an ally within vanguard aura (3.9 cells).
         // Honor vanilla shield absorption first; only one knight pays for any hit.
+        internal const float OathProtectionRadius = 3.9f;
         [HarmonyPatch(typeof(Pawn), nameof(Pawn.PreApplyDamage))]
         private static class OathShield
         {
@@ -50,13 +51,12 @@ namespace TorannMagic.ClassProgression
             private static void Postfix(Pawn __instance, ref DamageInfo dinfo, ref bool absorbed)
             {
                 if (absorbed || !HostileStrike(__instance, dinfo)) return;
-                foreach (var offset in GenAdj.AdjacentCells)
+                foreach (var cell in GenRadial.RadialCellsAround(__instance.Position, OathProtectionRadius, false))
                 {
-                    var cell = __instance.Position + offset;
                     if (!cell.InBounds(__instance.Map)) continue;
                     foreach (var thing in cell.GetThingList(__instance.Map))
                     {
-                        if (thing is not Pawn guard || guard.Dead || guard.Downed || guard.IsPrisoner ||
+                        if (thing is not Pawn guard || guard == __instance || guard.Dead || guard.Downed || guard.IsPrisoner ||
                             guard.Faction != __instance.Faction || !SpendGuard(guard)) continue;
                         dinfo.SetAmount(Mathf.Max(0f, dinfo.Amount - 25f));
                         absorbed = dinfo.Amount == 0f;

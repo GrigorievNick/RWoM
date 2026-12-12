@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>переплести незавершённый фолиант магии (арканная ткань)</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>Переплести незавершённую книгу магии из манаткани, демонической кожи, гиперткани или синтткани вместо дьяволоткани.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>Переплетает книгу магии.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>переплести незавершённый мастер-фолиант (арканная ткань)</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>Переплести незавершённый мастер-фолиант из манаткани, демонической кожи, гиперткани или синтткани вместо дьяволоткани.</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>Переплетает мастер-фолиант.</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>переплести незавершённый боевой трактат (арканная ткань)</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>Переплести незавершённое руководство боя из манаткани, демонической кожи, гиперткани или синтткани вместо дьяволоткани.</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>Переплетает боевой трактат.</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+
+  <TM_BrewManaPotion_ArcaneStove.label>сварить зелье маны на плите</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>Выварить зелье маны на регулируемом лей-пламени арканной плиты.</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>Варит зелье маны.</TM_BrewManaPotion_ArcaneStove.jobString>
+
+  <TM_Brew_StaminaTonic.label>сварить тоник бодрости</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>Дистиллировать пюре поманы или лечебные травы с магицитом в воинский тоник выносливости.</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>Варит тоник бодрости.</TM_Brew_StaminaTonic.jobString>
+
+  <TM_Brew_ChiElixir.label>сварить эликсир меридианов ци</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>Настоять травы и молотый магицит в воинский эликсир восстановления Ци.</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>Варит эликсир ци.</TM_Brew_ChiElixir.jobString>
+
+  <TM_Brew_PsiDraught.label>сварить настой пси-концентрации</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>Синтезировать нейро-арканный настой для восстановления псионической энергии и пси-фокуса.</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>Варит настой пси-концентрации.</TM_Brew_PsiDraught.jobString>
+
+  <TM_Brew_BloodVessel.label>дистиллировать багровый фиал крови</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>Алхимически сконденсировать жизненную эссенцию и магицит в Багровый фиал крови.</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>Дистиллирует фиал крови.</TM_Brew_BloodVessel.jobString>
+
+  <TM_Cook_MealPomanaLavish.label>приготовить глазированный пир из поманы</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>Превратить горькое пюре поманы и сырые продукты в изысканный арканный пир, восполняющий +12% маны и выносливости.</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>Готовит пир из поманы.</TM_Cook_MealPomanaLavish.jobString>
+
+  <TM_Make_ChemfuelFromPomanaMash.label>переработать пюре поманы в химтопливо</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>Перегнать излишки пюре поманы в химтопливо на заводе биотоплива.</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>Перегоняет пюре поманы в химтопливо.</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

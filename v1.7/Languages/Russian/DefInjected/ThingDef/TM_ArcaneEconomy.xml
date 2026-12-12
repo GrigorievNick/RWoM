@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StaminaTonic.label>тоник бодрости</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>Алхимический воинский тоник из эссенции поманы и магицитовой пыли. Мгновенно восстанавливает 45% выносливости и ускоряет её регенерацию на +25% на 8 часов без риска зависимости.</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>эликсир меридианов ци</TM_ChiElixir.label>
+  <TM_ChiElixir.description>Травяной арканный настой для монахов и мастеров боя. Мгновенно восполняет +35 Ци и +25% выносливости, даруя +4 к уклонению и -12% к перезарядке приёмов на 8 часов.</TM_ChiElixir.description>
+  <TM_PsiDraught.label>настой пси-концентрации</TM_PsiDraught.label>
+  <TM_PsiDraught.description>Мерцающий нейро-арканный настой, восполняющий +40 псионической энергии (и +20% пси-фокуса Royalty) и усиливающий мощь способностей на +15% на 8 часов.</TM_PsiDraught.description>
+  <TM_BloodVessel.label>багровый фиал крови</TM_BloodVessel.label>
+  <TM_BloodVessel.description>Герметичный арканный сосуд с концентрированной жизненной силой. Маги крови могут сцеживать излишки резерва между боями; употребление мгновенно возвращает +45 Магии крови и +15% маны.</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>глазированный пир из поманы</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>Горькое пюре поманы, карамелизированное на арканном жаре со свежими продуктами в изысканное блюдо. Даёт настроение шикарного блюда и мягко восстанавливает +12% маны и выносливости.</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>филактерия лича</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>Реликварий из обсидиана и золота с некромантическими рунами удержания души. Будучи привязанным к Личу колонии и заряженным 100 ед. магицита, перехватывает смертельный удар и возрождает тело Лича рядом с филактерией (перезарядка матрицы души — 3 дня).</TM_LichPhylactery.description>
+</LanguageData>

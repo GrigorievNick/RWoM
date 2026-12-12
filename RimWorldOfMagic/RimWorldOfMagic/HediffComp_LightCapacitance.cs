@@ -166,7 +166,9 @@ namespace TorannMagic
                         }
                         return (amt/1.5f);
                     }
-                    return ((val * 2f) - .05f);
+                    return (body.Map.glowGrid != null && body.Position.IsValid && body.Position.InBounds(body.Map) && body.Map.glowGrid.GroundGlowAt(body.Position) >= 0.50f)
+                        ? 0.035f * Mathf.Clamp(body.Map.glowGrid.GroundGlowAt(body.Position), 0.5f, 1f)
+                        : ((val * 2f) - .05f);
                 }
                 return (val * 2f);
             }

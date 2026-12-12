@@ -172,6 +172,105 @@ namespace TorannMagic.SpellItems
             activePawn = null;
         }
 
+        public const int MagicytePerStaffCharge = 15;
+
+        public bool CanRechargeStaff(out int missingCharges, out int magicyteNeeded)
+        {
+            missingCharges = 0;
+            magicyteNeeded = 0;
+            if (!Props.requiresEquipped || Props.maxUses <= 1 || IsBusy || parent == null || parent.Destroyed)
+                return false;
+            int cur = RemainingUses;
+            if (cur <= 0 || cur >= Props.maxUses)
+                return false;
+            missingCharges = Props.maxUses - cur;
+            magicyteNeeded = missingCharges * MagicytePerStaffCharge;
+            return true;
+        }
+
+        public int TryRechargeWithMagicyte(Pawn pawn, Thing explicitMagicyte = null)
+        {
+            if (pawn == null || pawn.Dead || !CanRechargeStaff(out int missing, out _))
+                return 0;
+
+            ThingDef magDef = TorannMagicDefOf.RawMagicyte ?? DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte");
+            if (magDef == null) return 0;
+
+            var sources = new System.Collections.Generic.List<Thing>();
+            if (explicitMagicyte != null && !explicitMagicyte.Destroyed && explicitMagicyte.def == magDef && explicitMagicyte.stackCount > 0)
+            {
+                sources.Add(explicitMagicyte);
+            }
+            if (pawn.inventory?.innerContainer != null)
+            {
+                foreach (Thing t in pawn.inventory.innerContainer)
+                    if (t != null && !t.Destroyed && t.def == magDef && t.stackCount > 0 && !sources.Contains(t))
+                        sources.Add(t);
+            }
+            if (pawn.Map?.listerThings != null)
+            {
+                foreach (Thing t in pawn.Map.listerThings.ThingsOfDef(magDef))
+                {
+                    if (t != null && t.Spawned && !t.Destroyed && t.stackCount > 0
+                        && (t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden != true
+                        && !sources.Contains(t))
+                        sources.Add(t);
+                }
+            }
+
+            int totalAvailable = 0;
+            for (int i = 0; i < sources.Count; i++) totalAvailable += sources[i].stackCount;
+            int chargesAfforded = System.Math.Min(missing, totalAvailable / MagicytePerStaffCharge);
+            if (chargesAfforded <= 0) return 0;
+
+            int toConsume = chargesAfforded * MagicytePerStaffCharge;
+            for (int i = 0; i < sources.Count && toConsume > 0; i++)
+            {
+                Thing st = sources[i];
+                int take = System.Math.Min(toConsume, st.stackCount);
+                if (take <= 0) continue;
+                st.SplitOff(take).Destroy(DestroyMode.Vanish);
+                toConsume -= take;
+            }
+            remainingUses = System.Math.Min(Props.maxUses, RemainingUses + chargesAfforded);
+            return chargesAfforded;
+        }
+
+        public override System.Collections.Generic.IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra()) yield return g;
+            if (!CanRechargeStaff(out int missing, out int magNeeded)) yield break;
+            Pawn wearer = (parent?.ParentHolder as Pawn_EquipmentTracker)?.pawn
+                ?? parent?.Map?.mapPawns?.FreeColonistsSpawned?.FirstOrDefault(p => p != null);
+            if (wearer == null) yield break;
+
+            string label = LanguageDatabase.activeLanguage != null && "TM_SpellStaff_Recharge".CanTranslate()
+                ? "TM_SpellStaff_Recharge".Translate(RemainingUses, Props.maxUses).ToString()
+                : $"Recharge Staff ({RemainingUses}/{Props.maxUses})";
+            string desc = LanguageDatabase.activeLanguage != null && "TM_SpellStaff_RechargeDesc".CanTranslate()
+                ? "TM_SpellStaff_RechargeDesc".Translate(MagicytePerStaffCharge, magNeeded).ToString()
+                : $"Restore spent staff charges using {MagicytePerStaffCharge} Raw Magicyte per charge ({magNeeded} Magicyte for full +{missing} charges).";
+
+            yield return new Command_Action
+            {
+                defaultLabel = label,
+                defaultDesc = desc,
+                icon = TorannMagicDefOf.RawMagicyte?.uiIcon ?? TexCommand.ForbidOff,
+                action = () => TM_SyncedCommands.RechargeSpellStaff(wearer, parent)
+            };
+        }
+
+        public override System.Collections.Generic.IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
+        {
+            foreach (FloatMenuOption o in base.CompFloatMenuOptions(selPawn)) yield return o;
+            if (selPawn == null || !selPawn.IsColonistPlayerControlled || !CanRechargeStaff(out int missing, out int magNeeded))
+                yield break;
+            string label = LanguageDatabase.activeLanguage != null && "TM_SpellStaff_RechargeMenu".CanTranslate()
+                ? "TM_SpellStaff_RechargeMenu".Translate(parent.LabelShort, missing, magNeeded).ToString()
+                : $"Recharge {parent.LabelShort} (+{missing} charges, up to {magNeeded} Raw Magicyte)";
+            yield return new FloatMenuOption(label, () => TM_SyncedCommands.RechargeSpellStaff(selPawn, parent));
+        }
+
         public override string CompInspectStringExtra()
         {
             return "TM_SpellItem_Uses".Translate(RemainingUses, Math.Max(1, Props.maxUses));

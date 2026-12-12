@@ -82,6 +82,8 @@ namespace TorannMagic.ClassProgression
                     icon=ContentFinder<UnityEngine.Texture2D>.Get("Books/arcane",true),
                     action=()=>GrimoireEditing.Window_GrimoireEditor.OpenFor(pawn),Order=66
                 };
+            foreach (var combatGizmo in CombatClassModernization.GetGizmos(pawn))
+                yield return combatGizmo;
             if (!ClassProgressionFeature.Enabled) yield break;
             if (pawn?.IsColonistPlayerControlled != true) yield break;
             if (CorpseChild.Path(pawn) is DisciplineProgress corpsePath && pawn.Spawned && !pawn.Dead)

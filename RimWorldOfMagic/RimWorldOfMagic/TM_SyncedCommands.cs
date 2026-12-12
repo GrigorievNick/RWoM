@@ -432,5 +432,80 @@ namespace TorannMagic
             var job = JobMaker.MakeJob(jDef, portal);
             actor.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
         }
+
+        // ==================== BLOCK 5: COMBAT CLASSES 2.0 & ARCANE ECONOMY 2.0 ====================
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ToggleLichMortalGuise(Pawn pawn)
+        {
+            ClassProgression.CombatClassModernization.ToggleLichMortalGuise(pawn);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BottleBloodReserve(Pawn pawn)
+        {
+            ClassProgression.CombatClassModernization.TryBottleBloodReserve(pawn);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void FireSoldierPistolVolley(Pawn actor, Pawn target)
+        {
+            ClassProgression.CombatClassModernization.TryFirePistolVolley(actor, target);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ActivateSoldierDoctrine(Pawn actor)
+        {
+            ClassProgression.CombatClassModernization.TryActivateSoldierDoctrine(actor);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ActivateShadowUmbralEclipse(Pawn actor)
+        {
+            ClassProgression.CombatClassModernization.TryActivateShadowUmbralEclipse(actor);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void AwakenDualShadow(Pawn pawn, Thing circle)
+        {
+            ClassProgression.CombatClassModernization.TryAwakenDualShadow(pawn, circle);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void InvokeSoloDemon(Pawn pawn, Thing circle)
+        {
+            ClassProgression.CombatClassModernization.TrySoloDemonInvocation(pawn, circle);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PhylacteryBind(Thing phylacteryThing, Pawn lich)
+        {
+            if (!(phylacteryThing is Buildings.Building_TMLichPhylactery ph)) return;
+            if (lich == null) ph.Unbind();
+            else ph.BindTo(lich);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PhylacteryRefuel(Thing phylacteryThing)
+        {
+            if (phylacteryThing is Buildings.Building_TMLichPhylactery ph)
+                ph.RefuelFromMap();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ExecuteCircleMegaproject(Pawn caster, Thing circleThing, int megaprojectKind)
+        {
+            if (!(circleThing is Building_TMMagicCircleBase circle)) return;
+            if (!Enum.IsDefined(typeof(ClassProgression.ArcaneMegaprojectKind), megaprojectKind)) return;
+            ClassProgression.LargeCircleMegaprojects.TryExecuteMegaproject(
+                caster, circle, (ClassProgression.ArcaneMegaprojectKind)megaprojectKind);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void RechargeSpellStaff(Pawn pawn, Thing staffThing)
+        {
+            SpellItems.CompSpellItem comp = SpellItems.SpellItemCasting.Comp(staffThing);
+            comp?.TryRechargeWithMagicyte(pawn);
+        }
     }
 }

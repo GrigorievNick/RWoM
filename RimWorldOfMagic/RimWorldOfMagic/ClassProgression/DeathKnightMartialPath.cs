@@ -78,14 +78,15 @@ namespace TorannMagic.ClassProgression
         private static string Trial(DisciplineProgress path) => ClassId + "." + path.Stage;
         private static bool Ready(DisciplineProgress path) => path.CompletedTrials.Contains(Trial(path));
 
-        // A day of shielding a nearby ally against a genuine hostile attack. A rescue offers a peaceful route.
+        // Every 4 hours of shielding a nearby ally against a genuine hostile attack. A rescue offers a peaceful route.
+        internal const int BattleCooldownTicks = GenDate.TicksPerHour * 4;
         internal static void Battle(Pawn pawn)
         {
             var path = Path(PassiveOwner(pawn));
             if (path == null || path.Stage >= InitiationStage.Ascended || Ready(path)) return;
             var data = Data(path);
             int now = Find.TickManager.TicksGame;
-            if ((long)now - data.LastBattle < GenDate.TicksPerDay) return;
+            if ((long)now - data.LastBattle < BattleCooldownTicks) return;
             data.LastBattle = now;
             if (++data.Battles >= Battles(path.Stage)) path.RecordCompletedTrial(Trial(path));
         }

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- SpellMastery 2.0 Specializations (Choices 5..40) -->
+  <TM_Mastery_permafrost>Вечная мерзлота (+25% к урону)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>Белая мгла (+30% к радиусу, -20% маны)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>Дуговая перегрузка (+25% к урону)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>Цепь бури (+20% к радиусу, -20% перезарядки)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>Арканное копьё (+30% к урону)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>Астральный залп (-15% маны, -25% перезарядки)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>Раскалывающая волна (+35% взрыв, без завалов породы)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>Рудное ядро (богатая жила магицита и руд)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>Форсаж турели (+25% к урону, -15% перезарядки)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>Бронированный корпус (-25% маны)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>Багровый костёр (+30% к урону огнём крови)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>Кровавый сифон (-15% маны и перезарядки)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>Разрыв души (+30% к урону)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>Могильный холод (+25% к радиусу, -20% маны)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>Связь титана (+25% к мощи элементаля)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>Планарный канал (-25% маны, -20% перезарядки)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>Железный терновник (+30% к урону шипами)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>Буйное цветение (-20% маны и перезарядки)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>Всплеск духов (+25% к цепному урону)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>Эхо тотема (-15% маны, -20% перезарядки)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>Солнечное копьё (+30% к урону)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>Сияющий ореол (+20% к радиусу, -20% маны)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>Хроно-ускорение (-25% перезарядки)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>Якорь времени (-25% маны)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>Шип бездны (+30% к урону тьмой)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>Поглощение пустоты (-20% маны, -15% перезарядки)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>Зов сирены (+25% к радиусу стягивания)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>Чары ужаса (-20% маны, -25% перезарядки)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>Всплеск энтропии (+30% к хаотическому урону)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>Стабильный поток (-25% маны, -20% перезарядки)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>Адамантовый бастион (+35% к прочности стены)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>Рунный обстрел (-15% маны, -20% перезарядки)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>Священное очищение (+25% к радиусу очищения)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>Тихая благодать (-25% маны и перезарядки)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>Благословение муссона (+25% к силе погоды)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>Ярость бури (-20% маны и перезарядки)</TM_Mastery_tempest_fury>
+
+  <!-- Combat & Hybrid Classes 2.0 -->
+  <TM_AbilityOnCooldown>Перезарядка: {0} с</TM_AbilityOnCooldown>
+  <TM_MissingReagents>не хватает реагентов у круга</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>Облик смертного</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>Поддерживать арканную иллюзию живой плоти, позволяющую Личу выполнять мирные работы в колонии (исследования, ремесло, медицина, переноска) между рейдами за счёт лёгкого расхода маны.</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>У {0} недостаточно маны для поддержания Облика смертного.</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>Сцедить фиал крови</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>Конденсировать 35 ед. Магии крови в долговечный Багровый фиал (+45 к Магии крови и +15% маны при употреблении).</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>Требуется минимум 45 ед. Магии крови.</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>Пистолетный залп</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>Выпустить скоростную очередь из 3 бронебойных выстрелов из пистолета, оглушающую цель.</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>Доктрина прикрытия</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>Перейти в режим огневого контроля (+5 к меткости стрельбы и -25% к времени прицеливания на 18 секунд).</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>Стимулятор военврача</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>Ввести экстренный боевой стимулятор (+0.85 к скорости бега, -30% к боли и мгновенная перевязка одного кровотечения).</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>Теневое затмение</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>Окутаться живой тенью (+8 к уклонению, +1.05 к скорости, +4 к точности удара; усиливается на +35% при единстве с магией Тени).</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>Пробудить магическую половину Тени (Книга Тени + 50 магицита)</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0} объединил воинскую и арканную половины пути Тени!</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>Призвать демона-стража пакта (120 магицита)</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0} призвал связанного пактом демона через Магический круг!</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>Возрождение из филактерии</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>Душа {0} вернулась в привязанную Филактерию Лича, избежав окончательной гибели!</TM_PhylacteryReform_Desc>
+
+  <!-- Arcane Economy 2.0 & Megaprojects -->
+  <TM_SpellStaff_Recharge>Зарядить посох ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>Восстановить потраченные заряды посоха за {0} необработанного магицита за заряд (до {1} магицита для полной зарядки).</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>Зарядить {0} (+{1} зар., {2} магицита)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>требуется обученный маг</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>нужно {0}x {1}</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>Мегапроект: Маяк лей-линий (250 магицита + 15 золота)</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>Мегапроект: Форсаж ядер големов (200 магицита + 10 аркаллеума)</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>Мегапроект: Планарная экспедиция (300 магицита + 20 нефрита)</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>Маяк лей-линий зажжён! Все маги и бойцы колонии получают +30% к регенерации энергии и +20% к опыту на 5 дней.</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>Форсаж ядер завершён! Заряжено големов до 100%: {0}, скорость големов увеличена на 3 дня.</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>Планарная экспедиция материализовала арканные реликвии в центре Магического круга!</TM_Megaproject_PlanarReturned>
+</LanguageData>

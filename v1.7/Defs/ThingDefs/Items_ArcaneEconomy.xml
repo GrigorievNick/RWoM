@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== MARTIAL TONICS & BLOOD PHIAL ==================== -->
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>TM_StaminaTonic</defName>
+    <label>vigor stamina tonic</label>
+    <description>An alchemical martial tonic brewed from pomana essence and magicyte dust. Instantly restores 45% Stamina and boosts stamina regeneration by +25% for 8 hours without addiction risk.</description>
+    <thingCategories>
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <descriptionHyperlinks>
+      <HediffDef>TM_StaminaTonicHD</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Items/manapot</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(240, 185, 55)</color>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>700</WorkToMake>
+      <MarketValue>75</MarketValue>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed, Fluid</foodType>
+      <baseIngestTicks>60</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="TorannMagic.IngestionOutcomeDoer_ArcaneTonic">
+          <staminaRestore>0.45</staminaRestore>
+          <addsHediff>TM_StaminaTonicHD</addsHediff>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1015</listOrder>
+      </li>
+    </comps>
+    <tradeTags>
+      <li>Arcane</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>TM_ChiElixir</defName>
+    <label>meridian chi elixir</label>
+    <description>A soothing herbal-arcane infusion tailored for Monks and martial artists. Restores +35 Chi and +25% Stamina immediately, while granting +4 Melee Dodge and -12% martial cooldowns for 8 hours.</description>
+    <thingCategories>
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <descriptionHyperlinks>
+      <HediffDef>TM_ChiElixirHD</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Items/manapot</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(85, 230, 145)</color>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>800</WorkToMake>
+      <MarketValue>95</MarketValue>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed, Fluid</foodType>
+      <baseIngestTicks>60</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="TorannMagic.IngestionOutcomeDoer_ArcaneTonic">
+          <chiRestore>35</chiRestore>
+          <staminaRestore>0.25</staminaRestore>
+          <addsHediff>TM_ChiElixirHD</addsHediff>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1016</listOrder>
+      </li>
+    </comps>
+    <tradeTags>
+      <li>Arcane</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>TM_PsiDraught</defName>
+    <label>psionic focus draught</label>
+    <description>A shimmering neural-arcane draught that restores +40 Psionic Energy (and +20% Royalty Psyfocus when psylinked) while boosting psionic &amp; arcane power by +15% for 8 hours.</description>
+    <thingCategories>
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <descriptionHyperlinks>
+      <HediffDef>TM_PsiDraughtHD</HediffDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Items/manapot</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(115, 205, 255)</color>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>850</WorkToMake>
+      <MarketValue>110</MarketValue>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techLevel>Industrial</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed, Fluid</foodType>
+      <baseIngestTicks>60</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Drink {0}</ingestCommandString>
+      <ingestReportString>Drinking {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="TorannMagic.IngestionOutcomeDoer_ArcaneTonic">
+          <psionicRestore>40</psionicRestore>
+          <psyfocusRestore>0.20</psyfocusRestore>
+          <addsHediff>TM_PsiDraughtHD</addsHediff>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1017</listOrder>
+      </li>
+    </comps>
+    <tradeTags>
+      <li>Arcane</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableDrugPillBase">
+    <defName>TM_BloodVessel</defName>
+    <label>crimson blood phial</label>
+    <description>A hermetically sealed arcane phial holding concentrated crimson vitality. Blood Mages can bottle excess Blood Magic into phials between raids or brew them alchemically; drinking one restores +45 Blood Magic and +15% Mana immediately.</description>
+    <thingCategories>
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Items/manapot</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(195, 25, 38)</color>
+    </graphicData>
+    <rotatable>false</rotatable>
+    <statBases>
+      <WorkToMake>750</WorkToMake>
+      <MarketValue>85</MarketValue>
+      <Mass>0.1</Mass>
+    </statBases>
+    <techLevel>Medieval</techLevel>
+    <ingestible>
+      <drugCategory>Medical</drugCategory>
+      <foodType>Processed, Fluid</foodType>
+      <baseIngestTicks>50</baseIngestTicks>
+      <ingestSound>Ingest_Drink</ingestSound>
+      <ingestCommandString>Consume {0}</ingestCommandString>
+      <ingestReportString>Consuming {0}.</ingestReportString>
+      <outcomeDoers>
+        <li Class="TorannMagic.IngestionOutcomeDoer_ArcaneTonic">
+          <bloodRestore>45</bloodRestore>
+          <manaRestore>0.15</manaRestore>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>1018</listOrder>
+      </li>
+    </comps>
+    <tradeTags>
+      <li>Arcane</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- ==================== POMANA ARCANE CUISINE ==================== -->
+
+  <ThingDef ParentName="MealRottable">
+    <defName>TM_MealPomanaLavish</defName>
+    <label>glazed pomana feast</label>
+    <description>Bitter mashed pomana caramelized over arcane heat with fresh ingredients into an energizing gourmet meal. Provides full nutrition, a lavish meal mood boost, and gently restores +12% Mana and +12% Stamina.</description>
+    <graphicData>
+      <texPath>Things/Item/Meal/Lavish</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(195, 155, 245)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>44</MarketValue>
+      <WorkToMake>800</WorkToMake>
+      <Nutrition>1.0</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+      <tasteThought>AteLavishMeal</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <outcomeDoers>
+        <li Class="TorannMagic.IngestionOutcomeDoer_ArcaneTonic">
+          <manaRestore>0.12</manaRestore>
+          <staminaRestore>0.12</staminaRestore>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <!-- ==================== LICH PHYLACTERY BUILDING ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_LichPhylactery</defName>
+    <label>lich phylactery</label>
+    <description>An obsidian-and-gold soul reliquary inscribed with necromantic containment runes. When bound to a colony Lich and charged with 100 Raw Magicyte, it intercepts lethal destruction anywhere and reforms the Lich's vessel beside the Phylactery (3-day soul matrix recharge cooldown).</description>
+    <thingClass>TorannMagic.Buildings.Building_TMLichPhylactery</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Other/arcanecapacitor_north</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15, 1.15)</drawSize>
+      <color>(150, 85, 215)</color>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>40</pathCost>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>0.45</fillPercent>
+    <size>(1,1)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>TM_Magic</designationCategory>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>450</MaxHitPoints>
+      <WorkToBuild>4500</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+      <Mass>12</Mass>
+    </statBases>
+    <costList>
+      <RawMagicyte>150</RawMagicyte>
+      <Gold>40</Gold>
+      <TM_Arcalleum>15</TM_Arcalleum>
+    </costList>
+    <researchPrerequisites>
+      <li>TM_AdvancedScribing</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(155, 75, 235, 0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

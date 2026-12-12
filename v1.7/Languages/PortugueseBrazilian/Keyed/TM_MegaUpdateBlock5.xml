@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mastery_permafrost>Núcleo de Permafrost (+25% dano)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>Nevasca Branca (+30% raio, -20% mana)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>Sobrecarga de Arco (+25% dano)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>Corrente da Tempestade (+20% raio, -20% recarga)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>Lança Arcana (+30% dano)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>Salva Astral (-15% mana, -25% recarga)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>Onda Estilhaçante (+35% explosão, sem entulho)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>Núcleo Mineral (veio rico de magicita e minérios)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>Overclock da Toruk (+25% dano, -15% recarga)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>Blindagem Fortificada (-25% mana)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>Pira Carmesim (+30% dano)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>Sifão Sanguíneo (-15% mana e recarga)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>Rasgo de Alma (+30% dano)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>Frio Sepulcral (+25% raio, -20% mana)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>Vínculo Titânico (+25% potência elemental)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>Conduto Planar (-25% mana, -20% recarga)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>Espinho Férreo (+30% dano)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>Floração Verdejante (-20% mana e recarga)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>Surto Espiritual (+25% dano)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>Eco Totêmico (-15% mana, -20% recarga)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>Lança Solar (+30% dano)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>Halo Radiante (+20% raio, -20% mana)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>Pressa Temporal (-25% recarga)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>Âncora Temporal (-25% mana)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>Espinho Abissal (+30% dano sombrio)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>Dreno do Vazio (-20% mana, -15% recarga)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>Atração da Sereia (+25% raio)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>Encanto Pavoroso (-20% mana, -25% recarga)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>Pulso de Entropia (+30% dano caótico)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>Fluxo Estabilizado (-25% mana, -20% recarga)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>Bastião Adamantino (+35% potência)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>Artilharia Rúnica (-15% mana, -20% recarga)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>Expurgo Sagrado (+25% raio)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>Graça Serena (-25% mana e recarga)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>Bênção da Monção (+25% potência climática)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>Fúria da Tempestade (-20% mana e recarga)</TM_Mastery_tempest_fury>
+
+  <TM_AbilityOnCooldown>Recarga: {0}s</TM_AbilityOnCooldown>
+  <TM_MissingReagents>faltam reagentes perto do círculo</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>Disfarce Mortal</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>Tece uma ilusão arcana de carne viva para que o Lich possa realizar trabalhos pacíficos na colônia entre combates com leve custo de mana.</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>{0} não tem mana suficiente para manter o Disfarce Mortal.</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>Engarrafar Frasco de Sangue</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>Condensa 35 pontos de Magia de Sangue em um Frasco Carmesim estável (+45 Magia de Sangue e +15% Mana ao consumir).</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>Requer pelo menos 45 de Magia de Sangue.</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>Rajada de Pistola</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>Dispara uma rápida rajada perfurante de 3 tiros que desequilibra o alvo.</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>Doutrina de Cobertura</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>Entra em vigilância tática (+5 Precisão de tiro e -25% tempo de mira por 18 segundos).</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>Estimulante Médico</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>Injeta um estimulante de combate (+0.85 velocidade, -30% dor e estanca imediatamente um sangramento).</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>Eclipse Umbral</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>Envolve-se em sombra viva (+8 Esquiva, +1.05 velocidade, +4 Acerto corpo a corpo; +35% quando unido à magia da Sombra).</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>Despertar Metade Arcana da Sombra (Livro da Sombra + 50 Magicita)</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0} uniu as metades marcial e arcana da Sombra!</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>Invocar Demônio Guardião do Pacto (120 Magicita)</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0} invocou um demônio do pacto através do Círculo Mágico!</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>Reforma na Filactéria</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>A alma de {0} retornou à Filactéria do Lich vinculada, evitando a morte verdadeira!</TM_PhylacteryReform_Desc>
+
+  <TM_SpellStaff_Recharge>Recarregar Cajado ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>Restaura cargas gastas usando {0} de Magicita bruta por carga (até {1} de Magicita para carga completa).</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>Recarregar {0} (+{1} cargas, {2} Magicita)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>requer um mago treinado</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>precisa de {0}x {1}</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>Megaprojeto: Acender Farol Ley (250 Magicita + 15 Ouro)</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>Megaprojeto: Overclock de Golens (200 Magicita + 10 Arcalleum)</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>Megaprojeto: Expedição Planar (300 Magicita + 20 Jade)</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>Farol Ley aceso! Todos os magos e guerreiros ganham +30% regeneração de energia e +20% XP por 5 dias.</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>Overclock concluído! {0} golens recarregados a 100% e acelerados por 3 dias.</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>A Expedição Planar materializou relíquias arcanas no Círculo Mágico!</TM_Megaproject_PlanarReturned>
+</LanguageData>

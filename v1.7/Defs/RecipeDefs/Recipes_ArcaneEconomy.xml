@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== FLEXIBLE TOME TEXTILES (NO DEVILSTRAND BIOME LOCK) ==================== -->
+
+  <RecipeDef>
+    <defName>TM_Make_UnfinishedAdvArcane_ArcaneTextile</defName>
+    <label>bind unfinished arcane book (arcane textiles)</label>
+    <description>Bind an Unfinished Arcane Book using Manaweave, Demonhide, Hyperweave, or Synthread instead of Devilstrand — allowing colonies in frozen, arid, or orbital biomes to scribe Adept tomes.</description>
+    <jobString>Binding unfinished arcane book.</jobString>
+    <workAmount>3200</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_AdvancedScribing</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>360</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_Manaweave</li>
+            <li>TM_Demonhide</li>
+            <li>Hyperweave</li>
+            <li>Synthread</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>TM_Manaweave</li>
+        <li>TM_Demonhide</li>
+        <li>Hyperweave</li>
+        <li>Synthread</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <UnfinishedAdvArcane>1</UnfinishedAdvArcane>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Make_UnfinishedMasterTome_ArcaneTextile</defName>
+    <label>bind unfinished master tome (arcane textiles)</label>
+    <description>Bind an Unfinished Master Tome using Manaweave, Demonhide, Hyperweave, or Synthread instead of Devilstrand.</description>
+    <jobString>Binding unfinished master tome.</jobString>
+    <workAmount>3400</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_AdvancedScribing</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>360</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_Manaweave</li>
+            <li>TM_Demonhide</li>
+            <li>Hyperweave</li>
+            <li>Synthread</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>TM_Manaweave</li>
+        <li>TM_Demonhide</li>
+        <li>Hyperweave</li>
+        <li>Synthread</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_UnfinishedMasterTome>1</TM_UnfinishedMasterTome>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Make_UnfinishedMartial_ArcaneTextile</defName>
+    <label>bind unfinished combat manual (arcane textiles)</label>
+    <description>Bind an Unfinished Combat Manual using Manaweave, Demonhide, Hyperweave, or Synthread instead of Devilstrand.</description>
+    <jobString>Binding unfinished combat manual.</jobString>
+    <workAmount>2800</workAmount>
+    <workSpeedStat>WorkSpeedGlobal</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Smelt</effectWorking>
+    <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_MagicScribing</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+      <Intellectual>6</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>200</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_Manaweave</li>
+            <li>TM_Demonhide</li>
+            <li>Hyperweave</li>
+            <li>Synthread</li>
+          </thingDefs>
+        </filter>
+        <count>50</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>TM_Manaweave</li>
+        <li>TM_Demonhide</li>
+        <li>Hyperweave</li>
+        <li>Synthread</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <UnfinishedMartial>1</UnfinishedMartial>
+    </products>
+  </RecipeDef>
+
+  <!-- ==================== ARCANE STOVE MANA POTION & MARTIAL TONICS ==================== -->
+
+  <RecipeDef>
+    <defName>TM_BrewManaPotion_ArcaneStove</defName>
+    <label>simmer mana potion</label>
+    <description>Brew a Mana Potion directly over the controlled ley-flame of an Arcane Stove.</description>
+    <jobString>Simmering mana potion.</jobString>
+    <workAmount>900</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>TM_ArcaneStove</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_ArcaneApparel</researchPrerequisite>
+    <skillRequirements>
+      <Cooking>5</Cooking>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <ManaPotion>1</ManaPotion>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Brew_StaminaTonic</defName>
+    <label>brew vigor stamina tonic</label>
+    <description>Distill pomana mash or herbal medicine with raw magicyte into a stamina-restoring martial tonic.</description>
+    <jobString>Brewing vigor stamina tonic.</jobString>
+    <workAmount>750</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+      <li>TableArcaneForge</li>
+      <li>TM_ArcaneStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>12</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_RawPomanaMash</li>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>TM_RawPomanaMash</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_StaminaTonic>1</TM_StaminaTonic>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Brew_ChiElixir</defName>
+    <label>brew meridian chi elixir</label>
+    <description>Steep herbal extracts and finely ground jade/magicyte into a Chi-restoring martial elixir.</description>
+    <jobString>Brewing meridian chi elixir.</jobString>
+    <workAmount>850</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+      <li>TableArcaneForge</li>
+      <li>TM_ArcaneStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+            <li>TM_RawPomanaMash</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>MedicineHerbal</li>
+        <li>TM_RawPomanaMash</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_ChiElixir>1</TM_ChiElixir>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Brew_PsiDraught</defName>
+    <label>brew psionic focus draught</label>
+    <description>Synthesize a neural-arcane draught that restores Psionic Energy and Royalty Psyfocus.</description>
+    <jobString>Brewing psionic focus draught.</jobString>
+    <workAmount>900</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+      <li>TableArcaneForge</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>18</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>PsychoidLeaves</li>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>4</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>PsychoidLeaves</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_PsiDraught>1</TM_PsiDraught>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Brew_BloodVessel</defName>
+    <label>distill crimson blood phial</label>
+    <description>Alchemically condense organic vitality and magicyte into a shelf-stable Crimson Blood Phial for Blood Mages.</description>
+    <jobString>Distilling crimson blood phial.</jobString>
+    <workAmount>800</workAmount>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <workSkill>Intellectual</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_Brewing</soundWorking>
+    <recipeUsers>
+      <li>DrugLab</li>
+      <li>TableArcaneForge</li>
+      <li>TM_ArcaneStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>MedicineHerbal</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>MedicineHerbal</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_BloodVessel>1</TM_BloodVessel>
+    </products>
+  </RecipeDef>
+
+  <!-- ==================== POMANA MASH CULINARY & CHEMFUEL ECONOMY ==================== -->
+
+  <RecipeDef>
+    <defName>TM_Cook_MealPomanaLavish</defName>
+    <label>cook glazed pomana feast</label>
+    <description>Transform bitter mashed pomana and raw food into an arcane gourmet feast that boosts mood and restores +12% Mana and Stamina.</description>
+    <jobString>Cooking glazed pomana feast.</jobString>
+    <workAmount>750</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <recipeUsers>
+      <li>TM_ArcaneStove</li>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_RawPomanaMash</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>FoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>FoodRaw</li>
+      </categories>
+      <thingDefs>
+        <li>TM_RawPomanaMash</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_MealPomanaLavish>1</TM_MealPomanaLavish>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Make_ChemfuelFromPomanaMash</defName>
+    <label>refine chemfuel from pomana mash</label>
+    <description>Refine surplus mashed pomana pulp into volatile chemfuel at a Biofuel Refinery.</description>
+    <jobString>Refining chemfuel from pomana mash.</jobString>
+    <workAmount>2000</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cremate</effectWorking>
+    <soundWorking>Recipe_Cremate</soundWorking>
+    <recipeUsers>
+      <li>BiofuelRefinery</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_RawPomanaMash</li>
+          </thingDefs>
+        </filter>
+        <count>45</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_RawPomanaMash</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <Chemfuel>35</Chemfuel>
+    </products>
+  </RecipeDef>
+
+</Defs>

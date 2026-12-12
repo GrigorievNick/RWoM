@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mastery_permafrost>Вічна мерзлота (+25% до шкоди)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>Біла імла (+30% до радіуса, -20% мани)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>Дугове перевантаження (+25% до шкоди)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>Ланцюг бурі (+20% до радіуса, -20% перезарядки)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>Арканний спис (+30% до шкоди)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>Астральний залп (-15% мани, -25% перезарядки)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>Розколююча хвиля (+35% вибух, без завалів породи)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>Рудне ядро (багата жила магіциту та руд)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>Форсаж турелі (+25% до шкоди, -15% перезарядки)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>Броньований корпус (-25% мани)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>Багряне вогнище (+30% до шкоди)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>Кривавий сифон (-15% мани та перезарядки)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>Розрив душі (+30% до шкоди)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>Могильний холод (+25% до радіуса, -20% мани)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>Зв'язок титана (+25% до сили елементаля)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>Планарний канал (-25% мани, -20% перезарядки)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>Залізний терен (+30% до шкоди шипами)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>Буйне цвітіння (-20% мани та перезарядки)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>Сплеск духів (+25% до ланцюгової шкоди)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>Луна тотема (-15% мани, -20% перезарядки)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>Сонячний спис (+30% до шкоди)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>Сяючий ореол (+20% до радіуса, -20% мани)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>Хроно-прискорення (-25% перезарядки)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>Якір часу (-25% мани)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>Шип безодні (+30% до темної шкоди)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>Поглинання порожнечі (-20% мани, -15% перезарядки)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>Поклик сирени (+25% до радіуса стягування)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>Чари жаху (-20% мани, -25% перезарядки)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>Сплеск ентропії (+30% до хаотичної шкоди)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>Стабільний потік (-25% мани, -20% перезарядки)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>Адамантовий бастіон (+35% до міцності стіни)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>Рунний обстріл (-15% мани, -20% перезарядки)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>Священне очищення (+25% до радіуса очищення)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>Тиха благодать (-25% мани та перезарядки)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>Благословення мусону (+25% до сили погоди)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>Лють бурі (-20% мани та перезарядки)</TM_Mastery_tempest_fury>
+
+  <TM_AbilityOnCooldown>Перезарядка: {0} с</TM_AbilityOnCooldown>
+  <TM_MissingReagents>не вистачає реагентів біля кола</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>Постать смертного</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>Підтримувати арканну ілюзію живої плоті, щоб Ліч міг виконувати мирні роботи колонії між рейдами за легкий кошт мани.</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>У {0} недостатньо мани для підтримання Постаті смертного.</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>Зцідити фіал крові</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>Конденсувати 35 од. Магії крові в Багряний фіал (+45 Магії крові та +15% мани при вживанні).</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>Потрібно щонайменше 45 од. Магії крові.</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>Пістолетний залп</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>Випустити швидку чергу з 3 бронебійних пострілів із пістолета, що приголомшує ціль.</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>Доктрина прикриття</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>Перейти в режим вогневого контролю (+5 до влучності та -25% до часу прицілювання на 18 секунд).</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>Стимулятор військового лікаря</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>Ввести бойовий стимулятор (+0.85 до швидкості, -30% до болю та миттєва перев'язка однієї кровотечі).</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>Тіньове затемнення</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>Огорнутися живою тінню (+8 до ухилення, +1.05 до швидкості, +4 до точності удару; +35% при єдності з магією Тіні).</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>Пробудити магічну половину Тіні (Книга Тіні + 50 магіциту)</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0} об'єднав воїнську та арканну половини шляху Тіні!</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>Прикликати демона-вартового пакту (120 магіциту)</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0} прикликав демона пакту через Магічне коло!</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>Відродження з філактерії</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>Душа {0} повернулася до прив'язаної Філактерії Ліча, уникнувши загибелі!</TM_PhylacteryReform_Desc>
+
+  <TM_SpellStaff_Recharge>Зарядити посох ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>Відновити заряди посоха за {0} магіциту за заряд (до {1} магіциту для повної зарядки).</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>Зарядити {0} (+{1} зар., {2} магіциту)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>потрібен навчений маг</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>потрібно {0}x {1}</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>Мегапроєкт: Маяк лей-ліній (250 магіциту + 15 золота)</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>Мегапроєкт: Форсаж ядер големів (200 магіциту + 10 аркалеуму)</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>Мегапроєкт: Планарна експедиція (300 магіциту + 20 нефриту)</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>Маяк лей-ліній запалено! Усі маги й бійці колонії отримують +30% до регенерації енергії та +20% до досвіду на 5 днів.</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>Форсаж ядер завершено! Заряджено големів до 100%: {0}, швидкість големів збільшено на 3 дні.</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>Планарна експедиція матеріалізувала арканні реліквії в Магічному колі!</TM_Megaproject_PlanarReturned>
+</LanguageData>

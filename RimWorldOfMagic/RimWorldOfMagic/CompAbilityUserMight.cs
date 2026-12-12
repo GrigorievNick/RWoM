@@ -4656,6 +4656,11 @@ namespace TorannMagic
                     this.Pawn, ref _maxSP, ref _spRegenRate, ref _coolDown, ref _spCost,
                     ref _arcaneRes, ref _arcaneDmg, ref _xpGain, ref _arcalleumCooldown);
             }
+            if (ClassProgression.MapComponent_ArcaneMegaprojects.HasActiveLeylineSurge(this.Pawn?.Map))
+            {
+                _spRegenRate += 0.30f;
+                _xpGain += 0.20f;
+            }
 
             if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_BoundlessTD))
             {

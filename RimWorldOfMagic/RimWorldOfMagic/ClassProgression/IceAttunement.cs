@@ -6,13 +6,64 @@ using Verse.AI;
 
 namespace TorannMagic.ClassProgression
 {
-    // Shared Ice/Lightning/Arcanist solo alternative to field trials. Keep the Ice name for saved jobs.
-    // Books still own stage advancement.
+    // Shared solo Magic Circle attunement alternative to field trials. Keep the Ice name for saved jobs.
+    // Supports BOTH traditional Silver (100) and discipline-thematic arcane catalysts. Books still own stage advancement.
     public static class IceAttunement
     {
         public const int RitualTicks = 2500;
         public const int OfferingCount = 100;
         private static readonly HashSet<Pawn> inFlight = new HashSet<Pawn>();
+
+        public readonly struct CatalystSpec
+        {
+            public readonly string DefName;
+            public readonly int Count;
+            public CatalystSpec(string defName, int count)
+            {
+                DefName = defName;
+                Count = count;
+            }
+        }
+
+        public static CatalystSpec GetThematicCatalyst(string classId)
+        {
+            switch (classId)
+            {
+                case "rwom.geomancer":
+                case "rwom.shaman":
+                case "rwom.druid":
+                    return new CatalystSpec("Jade", 15);
+                case "rwom.paladin":
+                case "rwom.brightmage":
+                    return new CatalystSpec("Gold", 10);
+                case "rwom.technomancer":
+                case "rwom.golemancer":
+                case "rwom.enchanter":
+                    return new CatalystSpec("TM_Arcalleum", 12);
+                case "rwom.empath":
+                case "rwom.bard":
+                    return new CatalystSpec("MedicineHerbal", 20);
+                case "rwom.bloodmage":
+                    return new CatalystSpec("TM_BloodVessel", 2);
+                case "rwom.warlock":
+                case "rwom.succubus":
+                    return new CatalystSpec("TM_Demonhide", 15);
+                default:
+                    return new CatalystSpec("RawMagicyte", 40);
+            }
+        }
+
+        public static int RequiredCountForOffering(string classId, Thing offering)
+        {
+            string dn = offering?.def?.defName;
+            if (string.IsNullOrEmpty(dn)) return -1;
+            if (dn == "Silver") return OfferingCount;
+            CatalystSpec thematic = GetThematicCatalyst(classId);
+            if (dn == thematic.DefName) return thematic.Count;
+            if (classId == "rwom.bloodmage" && dn == "HemogenPack") return 4;
+            if (dn == "RawMagicyte") return 40;
+            return -1;
+        }
 
         public static string CandidateClassId(Pawn pawn)
         {
@@ -36,32 +87,51 @@ namespace TorannMagic.ClassProgression
 
         public static bool CanBegin(Pawn pawn, Thing circle, Thing silver)
         {
-            if (CandidateTrialId(pawn) == null || circle == null || circle.Destroyed || !circle.Spawned
+            string classId = CandidateClassId(pawn);
+            if (classId == null || CandidateTrialId(pawn) == null || circle == null || circle.Destroyed || !circle.Spawned
                 || circle.Map != pawn.Map || circle.def?.thingClass != typeof(Building_TMMagicCircle)
                 || circle.Faction != pawn.Faction || circle.IsForbidden(pawn)
-                || silver == null || silver.Destroyed || silver.stackCount < OfferingCount
-                || silver.def?.defName != "Silver" || !silver.def.destroyable || silver.IsForbidden(pawn)) return false;
+                || silver == null || silver.Destroyed || !silver.def.destroyable || silver.IsForbidden(pawn)) return false;
+            int needed = RequiredCountForOffering(classId, silver);
+            if (needed <= 0 || silver.stackCount < needed) return false;
             if (circle is Building_TMMagicCircle busy && (busy.IsActive || busy.IsPending || busy.MageList.Count > 0)) return false;
             return silver.Spawned ? silver.Map == pawn.Map : silver.ParentHolder == pawn.carryTracker;
         }
 
         public static Thing FindOffering(Pawn pawn, Thing circle)
         {
-            if (CandidateTrialId(pawn) == null || circle?.Map != pawn.Map) return null;
+            string classId = CandidateClassId(pawn);
+            if (classId == null || CandidateTrialId(pawn) == null || circle?.Map != pawn.Map) return null;
             var carried = pawn.carryTracker?.CarriedThing;
             if (CanBegin(pawn, circle, carried)) return carried;
-            var def = DefDatabase<ThingDef>.GetNamedSilentFail("Silver");
-            if (def == null) return null;
-            return pawn.Map.listerThings.ThingsOfDef(def)
-                .Where(t => CanBegin(pawn, circle, t) && pawn.CanReserve(t, 1, OfferingCount)
-                    && pawn.CanReach(t, PathEndMode.Touch, Danger.Some))
-                .OrderBy(t => pawn.Position.DistanceToSquared(t.Position)).FirstOrDefault();
+
+            CatalystSpec thematic = GetThematicCatalyst(classId);
+            var candidateDefs = new List<string> { thematic.DefName, "RawMagicyte", "Silver" };
+            if (classId == "rwom.bloodmage") candidateDefs.Insert(1, "HemogenPack");
+
+            foreach (string defName in candidateDefs.Distinct())
+            {
+                var def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                if (def == null) continue;
+                var found = pawn.Map.listerThings.ThingsOfDef(def)
+                    .Where(t =>
+                    {
+                        int needed = RequiredCountForOffering(classId, t);
+                        return needed > 0 && CanBegin(pawn, circle, t) && pawn.CanReserve(t, 1, needed)
+                            && pawn.CanReach(t, PathEndMode.Touch, Danger.Some);
+                    })
+                    .OrderBy(t => pawn.Position.DistanceToSquared(t.Position))
+                    .FirstOrDefault();
+                if (found != null) return found;
+            }
+            return null;
         }
 
         public static IEnumerable<FloatMenuOption> Options(Pawn pawn, Thing circle)
         {
             if (CandidateTrialId(pawn) == null) yield break;
-            string keyPrefix = CandidateClassId(pawn) == WeatherMageProgression.Id ? "TM_ProgressionWeatherAttunement" : CandidateClassId(pawn) == "rwom.empath" ? "TM_ProgressionEmpathAttunement" : CandidateClassId(pawn) == "rwom.golemancer" ? "TM_ProgressionGolemancerAttunement" : CandidateClassId(pawn) == "rwom.shaman" ? "TM_ProgressionShamanAttunement" : CandidateClassId(pawn) == "rwom.brightmage" ? "TM_ProgressionBrightmageAttunement" : CandidateClassId(pawn) == "rwom.chronomancer" ? "TM_ProgressionChronomancerAttunement" : CandidateClassId(pawn) == "rwom.enchanter" ? "TM_ProgressionEnchanterAttunement" : CandidateClassId(pawn) == "rwom.bloodmage" ? "TM_ProgressionBloodMageAttunement" : CandidateClassId(pawn) == "rwom.technomancer" ? "TM_ProgressionTechnomancerAttunement" : CandidateClassId(pawn) == "rwom.geomancer" ? "TM_ProgressionGeomancerAttunement" : CandidateClassId(pawn) == "rwom.warlock" ? "TM_ProgressionWarlockAttunement" : CandidateClassId(pawn) == "rwom.succubus" ? "TM_ProgressionSuccubusAttunement" : CandidateClassId(pawn) == "rwom.druid" ? "TM_ProgressionDruidAttunement" : CandidateClassId(pawn) == "rwom.bard" ? "TM_ProgressionBardAttunement" : CandidateClassId(pawn) == "rwom.paladin" ? "TM_ProgressionPaladinAttunement" : CandidateClassId(pawn) == "rwom.summoner" ? "TM_ProgressionSummonerAttunement" : CandidateClassId(pawn) == "rwom.arcanist" ? "TM_ProgressionArcanistAttunement" : CandidateClassId(pawn) == "rwom.lightning"
+            string classId = CandidateClassId(pawn);
+            string keyPrefix = classId == WeatherMageProgression.Id ? "TM_ProgressionWeatherAttunement" : classId == "rwom.empath" ? "TM_ProgressionEmpathAttunement" : classId == "rwom.golemancer" ? "TM_ProgressionGolemancerAttunement" : classId == "rwom.shaman" ? "TM_ProgressionShamanAttunement" : classId == "rwom.brightmage" ? "TM_ProgressionBrightmageAttunement" : classId == "rwom.chronomancer" ? "TM_ProgressionChronomancerAttunement" : classId == "rwom.enchanter" ? "TM_ProgressionEnchanterAttunement" : classId == "rwom.bloodmage" ? "TM_ProgressionBloodMageAttunement" : classId == "rwom.technomancer" ? "TM_ProgressionTechnomancerAttunement" : classId == "rwom.geomancer" ? "TM_ProgressionGeomancerAttunement" : classId == "rwom.warlock" ? "TM_ProgressionWarlockAttunement" : classId == "rwom.succubus" ? "TM_ProgressionSuccubusAttunement" : classId == "rwom.druid" ? "TM_ProgressionDruidAttunement" : classId == "rwom.bard" ? "TM_ProgressionBardAttunement" : classId == "rwom.paladin" ? "TM_ProgressionPaladinAttunement" : classId == "rwom.summoner" ? "TM_ProgressionSummonerAttunement" : classId == "rwom.arcanist" ? "TM_ProgressionArcanistAttunement" : classId == "rwom.lightning"
                 ? "TM_ProgressionLightningAttunement" : "TM_ProgressionIceAttunement";
             string label = (keyPrefix + "Action").Translate();
             if (circle == null || !circle.Spawned || circle.Map != pawn.Map
@@ -74,7 +144,9 @@ namespace TorannMagic.ClassProgression
             var offering = FindOffering(pawn, circle);
             if (offering == null)
             {
-                yield return new FloatMenuOption(label + " (" + (keyPrefix + "NeedsOffering").Translate() + ")", null);
+                CatalystSpec cat = GetThematicCatalyst(classId);
+                string catLabel = DefDatabase<ThingDef>.GetNamedSilentFail(cat.DefName)?.LabelCap.ToString() ?? cat.DefName;
+                yield return new FloatMenuOption(label + " (" + (keyPrefix + "NeedsOffering").Translate() + $" / {cat.Count}x {catLabel})", null);
                 yield break;
             }
             var jobDef = DefDatabase<JobDef>.GetNamedSilentFail("TM_IceAttunement");
@@ -83,11 +155,13 @@ namespace TorannMagic.ClassProgression
                 yield return new FloatMenuOption(label + " (" + "TM_ProgressionAscensionUnavailable".Translate() + ")", null);
                 yield break;
             }
-            yield return new FloatMenuOption(label, () =>
+            int neededCount = RequiredCountForOffering(classId, offering);
+            string offeringInfo = $" ({neededCount}x {offering.def.LabelCap})";
+            yield return new FloatMenuOption(label + offeringInfo, () =>
             {
                 if (!CanBegin(pawn, circle, offering)) return;
                 var job = JobMaker.MakeJob(jobDef, circle, offering);
-                job.count = OfferingCount;
+                job.count = RequiredCountForOffering(classId, offering);
                 pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             });
         }
@@ -107,6 +181,7 @@ namespace TorannMagic.ClassProgression
             if (payment.holdingOwner == null)
                 throw new System.InvalidOperationException("Could not retain unpaid ice attunement silver.");
         }
+
         public static bool Complete(Pawn pawn, Thing circle, Thing silver)
         {
             if (pawn == null || !inFlight.Add(pawn)) return false;
@@ -114,10 +189,13 @@ namespace TorannMagic.ClassProgression
             {
                 if (!CanBegin(pawn, circle, silver) || pawn.Position != circle.InteractionCell
                     || silver.ParentHolder != pawn.carryTracker || silver.Spawned) return false;
-                var path = ClassIdentity.Component(pawn).State.Find(CandidateClassId(pawn));
+                string classId = CandidateClassId(pawn);
+                int needed = RequiredCountForOffering(classId, silver);
+                if (needed <= 0) return false;
+                var path = ClassIdentity.Component(pawn).State.Find(classId);
                 var trial = CandidateTrialId(pawn);
                 var holder = silver.holdingOwner;
-                var payment = silver.SplitOff(OfferingCount);
+                var payment = silver.SplitOff(needed);
                 if (payment == null) return false;
                 try { payment.Destroy(DestroyMode.Vanish); }
                 catch
@@ -139,5 +217,3 @@ namespace TorannMagic.ClassProgression
         }
     }
 }
-
-

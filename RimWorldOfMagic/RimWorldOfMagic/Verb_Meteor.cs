@@ -79,17 +79,28 @@ namespace TorannMagic
             string suffix = radius switch { 5 => "_III", 4 => "_II", 3 => "_I", _ => "" };
             var falling = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Meteorite" + suffix);
             if (falling == null) return false;
-            var contents = GenerateMeteoriteComposition(radius);
+            string mastery = ClassProgression.SpellMastery.Active(owner, Ability);
+            if (mastery == "slag_shatter")
+            {
+                // High-impact shatter blast without littering the battlefield with 40-78 rock walls.
+                Thing core = ThingMaker.MakeThing(DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel")
+                    ?? DefDatabase<ThingDef>.GetNamedSilentFail("RawMagicyte") ?? ThingDefOf.Steel);
+                int blastDmg = Mathf.RoundToInt((28f + radius * 10f) * ClassProgression.SpellMastery.GetDamageFactor(owner, TorannMagicDefOf.TM_Meteor));
+                GenExplosion.DoExplosion(cell, map, radius + 1.5f, DamageDefOf.Bomb, body, blastDmg, 0.85f);
+                return SkyfallerMaker.SpawnSkyfaller(falling, new List<Thing> { core }, cell, map) != null;
+            }
+            var contents = GenerateMeteoriteComposition(radius, mastery == "ore_core");
             if (contents.Count == 0) return false;
             return SkyfallerMaker.SpawnSkyfaller(falling, contents, cell, map) != null;
         }
 
-        public List<Thing> GenerateMeteoriteComposition(int radius)
+        public List<Thing> GenerateMeteoriteComposition(int radius, bool richOreCore = false)
         {
             var meteoriteComposition = new List<Thing>();
             int compositionCount = GenRadial.NumCellsInRadius(radius) - 1;
             ThingDef thingDef = DefDatabase<ThingDef>.GetNamedSilentFail(rocks.RandomElement());
             ThingDef preciousThingDef = DefDatabase<ThingDef>.GetNamedSilentFail(ores.RandomElement());
+            ThingDef magicyteOreDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_MineableMagicyte");
             if (thingDef == null && !DefDatabase<ThingDef>.AllDefsListForReading.Where(d =>
                 d.building?.isNaturalRock == true && d.mineable).TryRandomElement(out thingDef)) return meteoriteComposition;
             if (preciousThingDef == null && !DefDatabase<ThingDef>.AllDefsListForReading.Where(d =>
@@ -101,7 +112,12 @@ namespace TorannMagic
                 Thing tmpThing = null;
                 if(i == compositionCount - 1)
                 {
-                    tmpThing = ThingMaker.MakeThing(preciousThingDef, null);
+                    tmpThing = ThingMaker.MakeThing(richOreCore && magicyteOreDef != null ? magicyteOreDef : preciousThingDef, null);
+                }
+                else if(richOreCore && i > compositionCount - Mathf.Max(12, compositionCount / 2))
+                {
+                    ThingDef richChoice = (magicyteOreDef != null && i % 3 == 0) ? magicyteOreDef : preciousThingDef;
+                    tmpThing = ThingMaker.MakeThing(richChoice, null);
                 }
                 else if(i > compositionCount - 9)
                 {

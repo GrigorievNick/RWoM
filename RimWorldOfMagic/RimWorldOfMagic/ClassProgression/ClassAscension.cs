@@ -13,11 +13,19 @@ namespace TorannMagic.ClassProgression
         {
             return Candidates(pawn).FirstOrDefault();
         }
+        public static bool HasFrostfireAscension(Pawn pawn)
+        {
+            if (pawn == null || !ClassIdentity.TryGetState(pawn, out var state) || !state.ElementalPair) return false;
+            var fire = state.Find("rwom.fire");
+            var ice = state.Find("rwom.ice");
+            return fire?.Stage == InitiationStage.Ascended && ice?.Stage == InitiationStage.Ascended;
+        }
+
         internal static IEnumerable<string> Candidates(Pawn pawn)
         {
             if (!ClassIdentity.TryGetState(pawn, out var state)
                 || state.NeedsLegacyElementChoice || (state.Disciplines.Count != 1 && !state.ElementalPair)
-                || state.Disciplines.Any(d => d?.Stage == InitiationStage.Ascended)) yield break;
+                || (!state.ElementalPair && state.Disciplines.Any(d => d?.Stage == InitiationStage.Ascended))) yield break;
             foreach (var path in state.Disciplines)
                 if (path != null && path.Domain == DisciplineDomain.Magic && path.Stage == InitiationStage.Master
                 && (path.ClassId == "rwom.chaos" || path.ClassId == "rwom.priest" || path.ClassId == "rwom.necromancer" || path.ClassId == "rwom.fire" || path.ClassId == "rwom.ice" || path.ClassId == "rwom.lightning" || path.ClassId == "rwom.arcanist" || path.ClassId == "rwom.paladin" || path.ClassId == "rwom.summoner" || path.ClassId == "rwom.druid" || path.ClassId == "rwom.bard" || path.ClassId == "rwom.warlock" || path.ClassId == "rwom.succubus" || path.ClassId == "rwom.geomancer" || path.ClassId == "rwom.technomancer" || path.ClassId == "rwom.bloodmage" || path.ClassId == "rwom.enchanter" || path.ClassId == "rwom.chronomancer" || path.ClassId == "rwom.brightmage" || path.ClassId == "rwom.shaman" || path.ClassId == "rwom.golemancer" || path.ClassId == "rwom.empath" || path.ClassId == WeatherMageProgression.Id)) yield return path.ClassId;

@@ -87,7 +87,16 @@ namespace TorannMagic
                     }
                     else
                     {
-                        severityAdjustment -= Rand.Range(.04f, .1f);
+                        bool inCombatOrDrafted = this.Pawn.Drafted
+                            || (this.Pawn.Map?.attackTargetsCache != null && GenHostility.AnyHostileActiveThreatToPlayer(this.Pawn.Map));
+                        if (inCombatOrDrafted || this.parent.Severity > 50f)
+                        {
+                            float decay = Rand.Range(.04f, .1f);
+                            if (!inCombatOrDrafted && this.parent.Severity - decay < 50f)
+                                severityAdjustment -= (this.parent.Severity - 50f);
+                            else
+                                severityAdjustment -= decay;
+                        }
                     }
 
                     Hediff hediff = this.Pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_Artifact_BloodBoostHD);

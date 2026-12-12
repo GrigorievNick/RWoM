@@ -33,17 +33,18 @@ namespace TorannMagic.ClassProgression
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            job.count = IceAttunement.OfferingCount;
+            var candidateClass = IceAttunement.CandidateClassId(pawn);
+            int needed = IceAttunement.RequiredCountForOffering(candidateClass, Offering);
+            job.count = needed > 0 ? needed : IceAttunement.OfferingCount;
             if (!IceAttunement.CanBegin(pawn, Circle, Offering)) return false;
             var candidate = IceAttunement.CandidateTrialId(pawn);
-            var candidateClass = IceAttunement.CandidateClassId(pawn);
             if (trialId != null && trialId != candidate || classId != null && classId != candidateClass) return false;
             trialId = candidate;
             classId = candidateClass;
             if (!pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed)) return false;
             // A carried offering already has an exclusive owner and no map cell to reserve.
             return pawn.carryTracker?.CarriedThing == Offering
-                || pawn.Reserve(job.targetB, job, 1, IceAttunement.OfferingCount, null, errorOnFailed);
+                || pawn.Reserve(job.targetB, job, 1, job.count, null, errorOnFailed);
         }
 
         protected override IEnumerable<Toil> MakeNewToils()

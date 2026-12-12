@@ -117,6 +117,7 @@ namespace TorannMagic
                     multiplier *= 1f - .05f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Versatility(magicDef)?.level ?? 0, 0, 5);
                 if (ClassProgression.WeatherMageProgression.IsWeatherSpell(magicDef?.defName))
                     multiplier *= 1f - .1f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Efficiency(magicDef)?.level ?? 0, 0, 3);
+                multiplier *= ClassProgression.SpellMastery.GetCooldownFactor(Pawn, this);
                 return multiplier;
             }
         }

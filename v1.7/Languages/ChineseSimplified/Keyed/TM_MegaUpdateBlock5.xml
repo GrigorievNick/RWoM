@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mastery_permafrost>永冻核心 (+25%伤害)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>极地白盲 (+30%范围, -20%法力)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>电弧过载 (+25%伤害)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>风暴连锁 (+20%范围, -20%冷却)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>奥术长枪 (+30%伤害)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>星界齐射 (-15%法力, -25%冷却)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>碎裂冲击 (+35%爆炸, 无碎石堵塞)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>星核矿脉 (富含魔晶矿与贵重矿脉)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>超频阵列 (+25%伤害, -15%冷却)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>加固装甲 (-25%法力)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>猩红火葬 (+30%伤害)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>鲜血虹吸 (-15%法力与冷却)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>裂魂之击 (+30%伤害)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>墓穴寒意 (+25%范围, -20%法力)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>泰坦契约 (+25%元素威力)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>位面导流 (-25%法力, -20%冷却)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>铁棘丛生 (+30%流血伤害)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>翠绿盛放 (-20%法力与冷却)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>灵潮奔涌 (+25%连锁伤害)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>图腾回响 (-15%法力, -20%冷却)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>烈阳圣枪 (+30%伤害)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>辉光光环 (+20%范围, -20%法力)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>时流加速 (-25%冷却)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>时间锚点 (-25%法力)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>深渊尖刺 (+30%暗影伤害)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>虚空汲取 (-20%法力, -15%冷却)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>海妖牵引 (+25%牵引范围)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>恐惧魅惑 (-20%法力, -25%冷却)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>熵能激涌 (+30%混沌伤害)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>稳定洪流 (-25%法力, -20%冷却)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>精金壁垒 (+35%壁垒强度)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>符文轰击 (-15%法力, -20%冷却)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>神圣涤荡 (+25%净化范围)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>温润恩典 (-25%法力与冷却)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>季风赐福 (+25%天气效能)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>暴风之怒 (-20%法力与冷却)</TM_Mastery_tempest_fury>
+
+  <TM_AbilityOnCooldown>冷却中: {0}秒</TM_AbilityOnCooldown>
+  <TM_MissingReagents>法阵附近缺少材料</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>凡人伪装</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>编织血肉幻象，使巫妖在非战斗期间可以从事殖民地日常工作（研究、制作、医疗、搬运），持续消耗少量法力。</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>{0} 法力不足以维持凡人伪装。</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>灌装鲜血小瓶</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>将35点鲜血魔力凝缩为一瓶可长期保存的猩红血瓶（饮用后立即恢复+45鲜血魔力与+15%法力）。</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>需要至少45点鲜血魔力。</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>手枪速射</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>快速射出3发穿甲手枪点射并使目标踉跄。</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>警戒射击教条</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>进入战术警戒（持续18秒：+5射击精度，-25%瞄准时间）。</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>战地急救兴奋剂</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>注射应急战斗兴奋剂（+0.85移动速度，-30%疼痛，并立即止住一处流血伤口）。</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>幽影日蚀</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>披上活体暗影（+8近战闪避，+1.05移速，+4近战命中；与暗影魔法合一时效果增强+35%）。</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>唤醒暗影奥术半身（暗影之书 + 50原魔晶）</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0} 融合了暗影之道的武技与奥术两面！</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>召唤契约恶魔守卫（120原魔晶）</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0} 通过魔法阵召唤了契约恶魔守卫！</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>命匣灵魂重塑</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>{0} 的灵魂归入绑定的巫妖命匣并重塑躯壳，免于真正死亡！</TM_PhylacteryReform_Desc>
+
+  <TM_SpellStaff_Recharge>充能法杖 ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>每点充能消耗 {0} 原魔晶以恢复已耗法杖次数（充满最多需 {1} 原魔晶）。</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>充能 {0} (+{1} 次, 消耗 {2} 原魔晶)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>需要受训法师</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>需要 {0}x {1}</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>宏伟仪式：点燃地脉信标（250原魔晶 + 15黄金）</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>宏伟仪式：魔像核心超频（200原魔晶 + 10奥金）</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>宏伟仪式：位面裂隙远征（300原魔晶 + 20翡翠）</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>地脉信标已点燃！全殖民地法师与武者5天内能量恢复+30%、经验获取+20%。</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>核心超频完成！{0} 具魔像已充满100%能量并在3天内获得加速。</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>位面远征在魔法阵中央凝聚出了奥术遗物！</TM_Megaproject_PlanarReturned>
+</LanguageData>

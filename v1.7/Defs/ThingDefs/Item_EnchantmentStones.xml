@@ -456,7 +456,12 @@ Raw Magicyte can be refined to make a variety of enchanting gems at the gemcutti
       <texPath>Items/Gemstones/magicyte_raw</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
-<!-- 	<deepCommonality>0.1</deepCommonality> -->
+	<deepCommonality>0.35</deepCommonality>
+    <deepCountPerPortion>18</deepCountPerPortion>
+    <deepLumpSizeRange>
+      <min>3</min>
+      <max>7</max>
+    </deepLumpSizeRange>
 	<statBases>
 	  <Beauty>4</Beauty>
       <MarketValue>5</MarketValue>

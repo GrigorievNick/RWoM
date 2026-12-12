@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- SpellMastery 2.0 Specializations (Choices 5..40) -->
+  <TM_Mastery_permafrost>Permafrost Core (+25% damage)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>Arctic Whiteout (+30% radius, -20% mana)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>Arc Overload (+25% damage)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>Storm Chain (+20% radius, -20% cooldown)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>Arcane Lance (+30% damage)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>Astral Salvo (-15% mana, -25% cooldown)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>Shatter Shockwave (+35% blast, no rock clutter)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>Astral Ore Core (rich magicyte &amp; mineral vein)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>Overclock Grid (+25% damage, -15% cooldown)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>Fortified Shell (-25% mana)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>Crimson Pyre (+30% burn damage)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>Sanguine Siphon (-15% mana &amp; cooldown)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>Soul Rend (+30% damage)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>Grave Chill (+25% radius, -20% mana)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>Titan Binding (+25% elemental potency)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>Planar Conduit (-25% mana, -20% cooldown)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>Ironthorn (+30% bleed damage)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>Verdant Bloom (-20% mana &amp; cooldown)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>Spirit Surge (+25% chain damage)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>Totem Echo (-15% mana, -20% cooldown)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>Solar Lance (+30% damage)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>Radiant Halo (+20% radius, -20% mana)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>Temporal Haste (-25% cooldown)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>Chrono Anchor (-25% mana)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>Abyssal Spike (+30% dark damage)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>Void Leech (-20% mana, -15% cooldown)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>Siren Pull (+25% pull radius)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>Dread Charm (-20% mana, -25% cooldown)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>Entropy Surge (+30% chaotic damage)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>Stabilized Flux (-25% mana, -20% cooldown)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>Adamant Bastion (+35% bastion power)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>Rune Artillery (-15% mana, -20% cooldown)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>Sacred Purge (+25% purification radius)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>Gentle Grace (-25% mana &amp; cooldown)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>Monsoon Blessing (+25% weather potency)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>Tempest Fury (-20% mana &amp; cooldown)</TM_Mastery_tempest_fury>
+
+  <!-- Combat & Hybrid Classes 2.0 -->
+  <TM_AbilityOnCooldown>Cooldown: {0}s</TM_AbilityOnCooldown>
+  <TM_MissingReagents>missing reagents near circle</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>Mortal Guise</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>Weave an arcane illusion of living flesh so the Lich can perform non-combat colony labor (Research, Crafting, Medical, Hauling) between battles. Sustains a gentle mana upkeep.</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>{0} lacks enough mana to sustain Mortal Guise.</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>Bottle Blood Phial</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>Condense 35 Blood Magic points into a shelf-stable Crimson Phial (+45 Blood Magic &amp; +15% Mana when consumed).</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>Requires at least 45 Blood Magic.</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>Sidearm Volley</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>Fire a rapid 3-round armor-piercing sidearm burst that staggers the target.</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>Overwatch Doctrine</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>Enter tactical overwatch (+5 Shooting Accuracy and -25% aiming time for 18 seconds).</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>Combat Medic Stim</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>Inject an emergency combat stimulant (+0.85 move speed, -30% pain, and immediately seals one bleeding wound).</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>Umbral Eclipse</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>Cloak in living shadow (+8 Melee Dodge, +1.05 move speed, +4 Melee Hit; amplified by +35% when united with Shadow magic).</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>Awaken Arcane Half of The Shadow (Book of Shadow + 50 Raw Magicyte)</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0} has united both martial and arcane halves of The Shadow!</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>Invoke Pact Demon Guardian (120 Raw Magicyte)</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0} invoked a bound pact demon through the Magic Circle!</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>Phylactery Soul Reform</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>{0}'s soul snapped back into their bound Lich Phylactery, averting true death!</TM_PhylacteryReform_Desc>
+
+  <!-- Arcane Economy 2.0 & Megaprojects -->
+  <TM_SpellStaff_Recharge>Recharge Staff ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>Restore spent staff charges using {0} Raw Magicyte per charge (up to {1} Raw Magicyte for full recharge).</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>Recharge {0} (+{1} charges, {2} Raw Magicyte)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>requires a trained mage</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>needs {0}x {1}</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>Megaproject: Ignite Leyline Beacon (250 Magicyte + 15 Gold)</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>Megaproject: Golem Core Overclock (200 Magicyte + 10 Arcalleum)</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>Megaproject: Planar Rift Expedition (300 Magicyte + 20 Jade)</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>Leyline Beacon ignited! All colony mages and fighters gain +30% energy regeneration and +20% XP for 5 days.</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>Golem Core Overclock complete! Recharged {0} colony golems to 100% and boosted golem speed for 3 days.</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>Planar Expedition rift materialized arcane relics at the Magic Circle!</TM_Megaproject_PlanarReturned>
+</LanguageData>

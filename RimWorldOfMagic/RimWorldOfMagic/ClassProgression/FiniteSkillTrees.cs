@@ -123,6 +123,10 @@ namespace TorannMagic.ClassProgression
             Add("TM_SniperAimedShot", true, career: true);
             Add("TM_SniperSingleOpening", true, career: true);
             Add("TM_SuperSoldierFieldDressing", true, career: true);
+            Add(CombatClassModernization.SoldierPistolVolleyId, true, career: true);
+            Add(CombatClassModernization.SoldierDoctrineId, true, career: true);
+            Add(CombatClassModernization.ShadowUmbralEclipseId, true, career: true);
+            Add(CombatClassModernization.DeathKnightVanguardId, true, career: true);
         }
         private static void Add(string id, bool might, string owner = null, bool career = false, int lines = 2)
         {

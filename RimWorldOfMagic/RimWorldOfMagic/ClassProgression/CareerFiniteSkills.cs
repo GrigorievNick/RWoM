@@ -35,6 +35,11 @@ namespace TorannMagic.ClassProgression
                 "TM_SniperSingleOpening" => SniperAscension.HasOpening(pawn),
                 SuperSoldierMartialPath.Dressing => SuperSoldierMartialPath.Path(pawn) is DisciplineProgress p &&
                     (p.MartialAlternate || p.Stage >= InitiationStage.Adept),
+                CombatClassModernization.SoldierPistolVolleyId => CombatClassModernization.HasSoldierPistolVolley(pawn),
+                CombatClassModernization.SoldierDoctrineId => CombatClassModernization.HasSoldierDoctrine(pawn),
+                CombatClassModernization.ShadowUmbralEclipseId => CombatClassModernization.HasShadowUmbralEclipse(pawn),
+                CombatClassModernization.DeathKnightVanguardId => DeathKnightMartialPath.Path(pawn) is
+                    { Stage: InitiationStage.Ascended, MartialData: DeathKnightDisciplineData { Oath: true } },
                 _ => false
             };
         }

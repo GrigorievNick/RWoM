@@ -359,10 +359,13 @@ namespace TorannMagic.ClassProgression
                 || !ClassIdentity.TryGetState(pawn, out var state)
                 || SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn))
                 return WorkTags.None;
+            WorkTags lichTags = CombatClassModernization.IsLichMortalGuiseActive(pawn)
+                ? WorkTags.None
+                : (Lich(pawn)?.disabledWorkTags ?? WorkTags.None);
             return DisciplineTraitEffects.AdditionalDisabledWorkTags(pawn, state)
                 | (Fire(pawn)?.disabledWorkTags ?? WorkTags.None)
                 | (Priest(pawn)?.disabledWorkTags ?? WorkTags.None)
-                | (Lich(pawn)?.disabledWorkTags ?? WorkTags.None)
+                | lichTags
                 | (Bard(pawn)?.disabledWorkTags ?? WorkTags.None);
         }
 
@@ -386,7 +389,23 @@ namespace TorannMagic.ClassProgression
     public static class ClassPassiveWorkPatch
     {
         public static void Postfix(Pawn ___pawn, ref WorkTags __result)
-            => __result |= ClassPassiveEffects.DisabledWork(___pawn);
+        {
+            __result |= ClassPassiveEffects.DisabledWork(___pawn);
+            if (___pawn != null && TorannMagicDefOf.Lich != null
+                && CombatClassModernization.IsLichMortalGuiseActive(___pawn)
+                && ___pawn.story?.traits?.HasTrait(TorannMagicDefOf.Lich) == true)
+            {
+                WorkTags retained = WorkTags.None;
+                if (___pawn.story.Childhood != null) retained |= ___pawn.story.Childhood.workDisables;
+                if (___pawn.story.Adulthood != null) retained |= ___pawn.story.Adulthood.workDisables;
+                foreach (Trait tr in ___pawn.story.traits.allTraits)
+                {
+                    if (tr != null && !tr.Suppressed && tr.def != TorannMagicDefOf.Lich)
+                        retained |= tr.def.disabledWorkTags;
+                }
+                __result = (__result & ~TorannMagicDefOf.Lich.disabledWorkTags) | retained;
+            }
+        }
     }
 
     [HarmonyPatch(typeof(StatWorker), nameof(StatWorker.GetValueUnfinalized))]

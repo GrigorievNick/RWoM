@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== MARTIAL TONICS & ARCANE CUISINE BUFFS ==================== -->
+
+  <HediffDef>
+    <defName>TM_StaminaTonicHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>vigor draught</label>
+    <description>Alchemical martial vigor coursing through the muscles, accelerating stamina recovery and physical endurance.</description>
+    <defaultLabelColor>(0.95, 0.72, 0.22)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>2.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~22000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <staminaRegenOffset>0.25</staminaRegenOffset>
+        <maxStaminaOffset>0.15</maxStaminaOffset>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.90</painFactor>
+        <statOffsets>
+          <MoveSpeed>0.25</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_ChiElixirHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>meridian clarity</label>
+    <description>Harmonized meridian flow enhancing martial reflexes, dodge timing, and inner Chi circulation.</description>
+    <defaultLabelColor>(0.35, 0.90, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>2.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~22000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <mightCooldownOffset>-0.12</mightCooldownOffset>
+        <staminaRegenOffset>0.15</staminaRegenOffset>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>4.0</MeleeDodgeChance>
+          <MoveSpeed>0.35</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_PsiDraughtHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>psionic resonance</label>
+    <description>Heightened neural-arcane resonance amplifying psionic focus and combat power.</description>
+    <defaultLabelColor>(0.45, 0.78, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>2.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~22000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <mightPowerOffset>0.15</mightPowerOffset>
+        <arcaneDamageOffset>0.15</arcaneDamageOffset>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <PsychicSensitivity>0.20</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== COMBAT CLASS 2.0 TACTICAL DOCTRINES ==================== -->
+
+  <HediffDef>
+    <defName>TM_SoldierOverwatchHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>overwatch doctrine</label>
+    <description>Ascended Super Soldier fire-control focus granting heightened ballistic accuracy and rapid target acquisition.</description>
+    <defaultLabelColor>(0.95, 0.80, 0.30)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>3.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1080~1120</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>5.0</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.75</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_SoldierFieldStimHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>combat medic stim</label>
+    <description>Emergency battlefield combat stimulant suppressing pain and boosting sprint speed under fire.</description>
+    <defaultLabelColor>(0.35, 0.92, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>3.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1080~1120</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.70</painFactor>
+        <statOffsets>
+          <MoveSpeed>0.85</MoveSpeed>
+          <MedicalTendSpeed>0.35</MedicalTendSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_ShadowEclipseHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>umbral eclipse</label>
+    <description>Cloaked in living shadow, blending martial lethality with planar evasion.</description>
+    <defaultLabelColor>(0.62, 0.38, 0.92)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>3.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900~960</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeDodgeChance>8.0</MeleeDodgeChance>
+          <MoveSpeed>1.05</MoveSpeed>
+          <MeleeHitChance>4.0</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_PhylacteryReformedHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>phylactery soul reform</label>
+    <description>Recently reconstituted from a Lich Phylactery after averting true death. Corporal vessel is stabilizing.</description>
+    <defaultLabelColor>(0.68, 0.42, 0.95)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>58000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_GolemOverclockHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>arcane core overclock</label>
+    <description>Supercharged by a Magic Circle Golem Core Overclock megaproject, accelerating locomotion and work servos.</description>
+    <defaultLabelColor>(0.35, 0.85, 1.0)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>1.0</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>175000~180000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>1.25</MoveSpeed>
+          <WorkSpeedGlobal>1.25</WorkSpeedGlobal>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
