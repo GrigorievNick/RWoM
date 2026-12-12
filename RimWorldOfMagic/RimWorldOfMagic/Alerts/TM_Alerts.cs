@@ -32,11 +32,13 @@ namespace TorannMagic.Alerts
             if (pawn is not TMPawnGolem golem || golem.Destroyed || golem.Dead || golem.Faction != Faction.OfPlayerSilentFail)
                 return false;
             float energyPct = golem.Golem?.Energy?.CurEnergyPercent ?? 1f;
-            float healthPct = golem.health?.summaryHealth?.SummaryHealthPercent ?? 1f;
-            if (energyPct < 0.12f || healthPct < 0.38f)
+            if (energyPct < 0.12f)
                 return true;
-            var parts = golem.health?.hediffSet;
-            return parts != null && parts.GetMissingPartsCommonAncestors().Count > 0;
+            float healthPct = GolemComponentOrderPlanner.CalculateEffectiveGolemHealthSummary(
+                golem,
+                golem.Golem?.Upgrades,
+                out int restorableMissingParts);
+            return healthPct < 0.38f || restorableMissingParts > 0;
         }
 
         public static bool HasActionableClassMilestone(Pawn pawn)

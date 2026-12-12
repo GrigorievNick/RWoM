@@ -3,9 +3,13 @@ using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using RimWorld;
 using TorannMagic;
+using TorannMagic.Alerts;
 using TorannMagic.ClassProgression;
+using TorannMagic.Factions;
+using TorannMagic.Golems;
 using TorannMagic.Hud;
 using TorannMagic.ModOptions;
+using TorannMagic.TMDefs;
 using TorannMagic.Visuals;
 using UnityEngine;
 using Verse;
@@ -21,6 +25,8 @@ internal static class VfxAndElementalSynergyTests
         yield return new("VfxModernization.SchoolProfilesRankScalingAndGizmoCostPips", SchoolProfilesRankScalingAndGizmoCostPips);
         yield return new("VfxModernization.VisualAspectsUnlockOverrideAndSavePersistence", VisualAspectsUnlockOverrideAndSavePersistence);
         yield return new("VfxModernization.ElementalReactionsAllFiveCombosIcdAndToggle", ElementalReactionsAllFiveCombosIcdAndToggle);
+        yield return new("VfxModernization.FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill", FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill);
+        yield return new("VfxModernization.NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock", NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock);
     }
 
     private sealed class VfxSandbox : IDisposable
@@ -412,5 +418,176 @@ internal static class VfxAndElementalSynergyTests
         {
             Settings.Instance.enableElementalReactions = prevSetting;
         }
+    }
+
+    private static void FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill(RuntimeFixture f)
+    {
+        using var sb = new VfxSandbox(f);
+        if (HediffDefOf.MissingBodyPart == null)
+        {
+            var missingDef = DefDatabase<HediffDef>.GetNamedSilentFail("MissingBodyPart")
+                ?? new HediffDef { defName = "MissingBodyPart", label = "missing body part", hediffClass = typeof(Hediff_MissingPart) };
+            if (DefDatabase<HediffDef>.GetNamedSilentFail("MissingBodyPart") == null)
+                DefDatabase<HediffDef>.Add(missingDef);
+            HediffDefOf.MissingBodyPart = missingDef;
+        }
+
+        // Build a Flesh Golem body with 6 uninstalled optional upgrade slots (Horns, Cleavers, Wings, Bracers)
+        var coreRecord = new BodyPartRecord { def = new BodyPartDef { defName = "Flesh_Body", hitPoints = 120 }, coverageAbs = 1f, coverageAbsWithChildren = 1f };
+        var leftArm = new BodyPartRecord { def = new BodyPartDef { defName = "Flesh_LeftArm", hitPoints = 50 }, parent = coreRecord, coverageAbs = 0.08f, coverageAbsWithChildren = 0.08f };
+        string[] optionalPartNames = { "Flesh_Horns", "Flesh_LeftArm_Cleaver", "Flesh_RightArm_Cleaver", "Flesh_Wings", "Flesh_Tusks", "Flesh_EvilEye" };
+        var optionalRecords = new List<BodyPartRecord>();
+        foreach (string pn in optionalPartNames)
+        {
+            var rec = new BodyPartRecord
+            {
+                def = new BodyPartDef { defName = pn, hitPoints = 45 },
+                parent = coreRecord,
+                coverageAbs = 0.06f,
+                coverageAbsWithChildren = 0.06f
+            };
+            optionalRecords.Add(rec);
+            coreRecord.parts.Add(rec);
+        }
+        coreRecord.parts.Add(leftArm);
+
+        var bodyDef = new BodyDef { defName = "TM_FleshGolem_TestBody", corePart = coreRecord };
+        Set(bodyDef, "cachedAllParts", new List<BodyPartRecord> { coreRecord, leftArm }.Concat(optionalRecords).ToList());
+
+        var playerFaction = new Faction { loadID = 1, def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+        var world = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+        world.factionManager = new FactionManager();
+        world.factionManager.AllFactionsListForReading.Add(playerFaction);
+        Set(world.factionManager, "ofPlayer", playerFaction);
+        Set(sb.Game, "worldInt", world);
+
+        var golemDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        golemDef.defName = "TM_FleshGolemP";
+        golemDef.race = new RaceProperties { intelligence = Intelligence.ToolUser, body = bodyDef, baseHealthScale = 2.0f };
+
+        var golem = new TMPawnGolem { def = golemDef, thingIDNumber = 99501, Name = new NameSingle("FleshGolem1") };
+        Set(golem, "factionInt", playerFaction);
+        golem.health = new Pawn_HealthTracker(golem);
+        golem.needs = new Pawn_NeedsTracker(golem);
+
+        var compGolem = new CompGolem { parent = golem };
+        var upgrades = new List<TM_GolemUpgrade>();
+        foreach (BodyPartRecord optRec in optionalRecords)
+        {
+            upgrades.Add(new TM_GolemUpgrade
+            {
+                currentLevel = 0, // NOT installed yet
+                golemUpgradeDef = new TM_GolemUpgradeDef
+                {
+                    defName = "Upg_" + optRec.def.defName,
+                    bodypart = optRec.def,
+                    partRequiresUpgrade = true,
+                    maxLevel = 1
+                }
+            });
+
+            var mp = (Hediff_MissingPart)HediffMaker.MakeHediff(HediffDefOf.MissingBodyPart, golem, optRec);
+            golem.health.hediffSet.hediffs.Add(mp);
+        }
+
+        var restoreUpgrade = new TM_GolemUpgrade
+        {
+            currentLevel = 0,
+            golemUpgradeDef = new TM_GolemUpgradeDef
+            {
+                defName = "TM_Golem_FleshRestore",
+                maxLevel = 0,
+                recipe = new RecipeDef { defName = "TM_FleshGolem_RestorePart" },
+                workstationEffects = new List<GolemWorkstationEffect> { new GolemWorkstationEffect_RestorePart() }
+            }
+        };
+        upgrades.Add(restoreUpgrade);
+        var tmGolem = (TM_Golem)RuntimeHelpers.GetUninitializedObject(typeof(TM_Golem));
+        tmGolem.upgrades = upgrades;
+        compGolem.Golem = tmGolem;
+        Set(golem, "comps", new List<ThingComp> { compGolem });
+
+        var workstation = (Building_TMGolemBase)RuntimeHelpers.GetUninitializedObject(typeof(Building_TMGolemBase));
+        Set(workstation, "billStack", new BillStack(workstation));
+
+        // 1. Uninstalled horns/cleavers/wings must NOT lower effective integrity, trigger Golem Critical alert, or allow queueing Restore Part
+        float integrity = GolemComponentOrderPlanner.CalculateEffectiveGolemHealthSummary(golem, upgrades, out int missingCount);
+        Check.Equal(true, Mathf.Approximately(integrity, 1f), "uninstalled Flesh Golem upgrade slots leave effective integrity at 100%");
+        Check.Equal(0, missingCount, "uninstalled upgrade slots report 0 missing structural parts");
+        Check.Equal(false, TMAlertHelpers.IsGolemCritical(golem), "healthy Flesh Golem without horns/cleavers does NOT trigger Golem critical condition");
+        Check.Equal(false, GolemComponentOrderPlanner.CanQueueUpgrade(workstation, restoreUpgrade, out string failReason, golem),
+            "Restore Part is disabled in Golem Grimoire when only uninstalled upgrade slots are missing");
+        Check.Equal(true, !string.IsNullOrEmpty(failReason), "Restore Part explains why it is unavailable");
+
+        // 2. Once Horns ARE installed (currentLevel = 1) and later destroyed in combat, both Critical Alert and Restore Part activate!
+        upgrades[0].currentLevel = 1;
+        Check.Equal(true, GolemComponentOrderPlanner.HasRestorableMissingPart(golem, upgrades), "destroyed installed Horns count as restorable missing part");
+        Check.Equal(true, TMAlertHelpers.IsGolemCritical(golem), "destroyed installed Horns trigger Golem critical condition alert");
+        Check.Equal(true, GolemComponentOrderPlanner.CanQueueUpgrade(workstation, restoreUpgrade, out _, golem),
+            "Restore Part becomes queueable once an installed part or base limb is missing");
+    }
+
+    private static void NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock(RuntimeFixture f)
+    {
+        using var sb = new VfxSandbox(f);
+        TorannMagicDefOf.TM_Gifted.degreeDatas ??= new List<TraitDegreeData> { new TraitDegreeData { degree = 0, label = "magically gifted" } };
+        if (TorannMagicDefOf.TM_Gifted.degreeDatas.Count == 0)
+            TorannMagicDefOf.TM_Gifted.degreeDatas.Add(new TraitDegreeData { degree = 0, label = "magically gifted" });
+
+        TorannMagicDefOf.Warlock.degreeDatas ??= new List<TraitDegreeData> { new TraitDegreeData { degree = 0, label = "warlock" } };
+        if (TorannMagicDefOf.Warlock.degreeDatas.Count == 0)
+            TorannMagicDefOf.Warlock.degreeDatas.Add(new TraitDegreeData { degree = 0, label = "warlock" });
+
+        // Simulate a newborn baby whose geneticMother was a recruited TM_CovenArchmage (FactionClassRole: rwom.warlock)
+        var created = PawnWithComps(false, false);
+        Pawn baby = created.pawn;
+        baby.thingIDNumber = 99502;
+        baby.def.race.lifeStageAges = new List<LifeStageAge>
+        {
+            new LifeStageAge { minAge = 0f, def = new LifeStageDef { defName = "HumanlikeBaby", developmentalStage = DevelopmentalStage.Baby } },
+            new LifeStageAge { minAge = 3f, def = new LifeStageDef { defName = "HumanlikeChild", developmentalStage = DevelopmentalStage.Child } },
+            new LifeStageAge { minAge = 13f, def = new LifeStageDef { defName = "HumanlikeAdult", developmentalStage = DevelopmentalStage.Adult } }
+        };
+        baby.ageTracker = new Pawn_AgeTracker(baby) { AgeBiologicalTicks = 0L };
+        Set(baby.ageTracker, "cachedLifeStageIndex", 0);
+        baby.kindDef = new PawnKindDef
+        {
+            defName = "TM_CovenArchmage",
+            race = baby.def,
+            modExtensions = new List<DefModExtension> { new FactionClassRole { profileId = "rwom.warlock", hybrid = false } }
+        };
+        var prog = new CompClassProgression { parent = baby };
+        baby.AllComps.Add(prog);
+
+        // Newborn has TM_Gifted from inherited Hidden Mage gene
+        baby.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_Gifted, 0, true));
+
+        // 1. Neither GenerateTraits postfix nor FactionClassAssignment may turn the newborn into a Warlock
+        Check.Equal(false, FactionClassAssignment.HasExplicitRole(baby), "newborn inheriting mother's TM_CovenArchmage kindDef is not treated as an adult specialist");
+
+        var prevSettings = Settings.Instance;
+        Settings.Instance = new Settings { baseMageChance = 1f, advMageChance = 1f, baseFighterChance = 1f, advFighterChance = 1f, Demonkin = true };
+        try
+        {
+            var genTraitsPostfix = typeof(TorannMagicMod).GetNestedType("PawnGenerator_Patch", BindingFlags.Public | BindingFlags.NonPublic)!
+                .GetMethod("Postfix", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
+            genTraitsPostfix.Invoke(null, new object[] { baby });
+        }
+        finally
+        {
+            Settings.Instance = prevSettings;
+        }
+
+        Check.Equal(false, FactionClassAssignment.EnsureClass(baby), "EnsureClass refuses to assign Warlock to newborn");
+        Check.Equal(true, baby.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted), "newborn keeps Magically Gifted trait");
+        Check.Equal(false, baby.story.traits.HasTrait(TorannMagicDefOf.Warlock), "newborn does not receive Warlock trait");
+        Check.Equal(true, prog.State == null, "newborn has no Warlock progression state");
+
+        // 2. Even after growing to adulthood (age 18), the birth receipt prevents retroactive Warlock coercion on reload
+        baby.ageTracker.AgeBiologicalTicks = 18L * 3600000L;
+        Set(baby.ageTracker, "cachedLifeStageIndex", 2);
+        Check.Equal(true, FactionClassAssignment.EnsureClass(baby), "birth receipt remembers pawn was born as a juvenile");
+        Check.Equal(true, baby.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted), "grown colonist still keeps Magically Gifted until choosing their own class");
+        Check.Equal(false, baby.story.traits.HasTrait(TorannMagicDefOf.Warlock), "grown colonist is never retroactively turned into an NPC Warlock");
     }
 }

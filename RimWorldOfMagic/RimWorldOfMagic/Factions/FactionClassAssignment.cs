@@ -14,18 +14,41 @@ namespace TorannMagic.Factions
         private sealed class Receipt { public bool Assigned; public bool InFlight; }
         private static readonly ConditionalWeakTable<Pawn, Receipt> receipts = new ConditionalWeakTable<Pawn, Receipt>();
 
+        public static bool IsTooYoungForFactionRole(Pawn pawn)
+        {
+            if (pawn?.ageTracker == null)
+                return false;
+            if (pawn.def?.race?.lifeStageAges != null && pawn.def.race.lifeStageAges.Count > 0)
+            {
+                DevelopmentalStage stage = pawn.DevelopmentalStage;
+                if (stage == DevelopmentalStage.Newborn || stage == DevelopmentalStage.Baby)
+                    return true;
+            }
+            return pawn.ageTracker.AgeBiologicalYears < 6;
+        }
+
         public static bool HasExplicitRole(Pawn pawn)
-            => !string.IsNullOrEmpty(pawn?.kindDef?.GetModExtension<FactionClassRole>()?.profileId);
+            => !string.IsNullOrEmpty(pawn?.kindDef?.GetModExtension<FactionClassRole>()?.profileId)
+               && !IsTooYoungForFactionRole(pawn);
 
         // Creation/reconciliation only. A saved receipt survives recruitment and
         // deliberate class removal; a spawn or faction change never grants again.
         public static bool EnsureClass(Pawn pawn)
         {
-            if (!HasExplicitRole(pawn) || pawn.story?.traits == null || pawn.health == null || pawn.needs == null ||
+            if (string.IsNullOrEmpty(pawn?.kindDef?.GetModExtension<FactionClassRole>()?.profileId) ||
+                pawn.story?.traits == null || pawn.health == null || pawn.needs == null ||
                 pawn.Dead || pawn.Destroyed || pawn.IsShambler || pawn.IsGhoul) return false;
             var receipt = receipts.GetValue(pawn, _ => new Receipt());
             if (receipt.Assigned) return true;
             if (receipt.InFlight) return false;
+            if (IsTooYoungForFactionRole(pawn))
+            {
+                // Biotech births and Growth Vat embryos inherit geneticMother.kindDef (e.g. a recruited
+                // TM_CovenArchmage). Stamp the receipt without granting an adult combatant class so the
+                // newborn preserves its inherited gift (TM_Gifted / PhysicalProdigy) permanently.
+                receipt.Assigned = true;
+                return false;
+            }
             // Never overwrite a recycled pawn, an editor choice or partially created owners.
             if (ClassIdentity.StoredComponent(pawn)?.State != null || ClassEnrollment.HasChosenClass(pawn) ||
                 !ClassEnrollment.HasNoPriorOwnership(pawn)) { receipt.Assigned = true; return false; }

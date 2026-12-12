@@ -39,5 +39,6 @@
   <TM_Primer_Shadow>Тень</TM_Primer_Shadow>
   <TM_Primer_Blood>Кровь</TM_Primer_Blood>
   <TM_Primer_Nature>Природа</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>Нет отсутствующих частей шасси для восстановления</TM_GolemGrimoire_NoMissingParts>
 
 </LanguageData>

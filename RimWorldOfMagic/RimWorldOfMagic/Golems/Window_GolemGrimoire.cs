@@ -669,9 +669,11 @@ namespace TorannMagic.Golems
                 CyanAccent);
             y += 26f;
 
-            // Health summary
-            float healthPct = golemPawn?.health?.summaryHealth?.SummaryHealthPercent ?? 1f;
-            int missingParts = CountMissingNonUpgradeParts();
+            // Health summary (excludes uninstalled optional upgrade slots such as Flesh Golem horns/cleavers)
+            float healthPct = GolemComponentOrderPlanner.CalculateEffectiveGolemHealthSummary(
+                golemPawn,
+                golemComp?.Upgrades,
+                out int missingParts);
             string hpLabel = $"{Tr("TM_GolemGrimoire_Integrity", "Chassis Integrity")}: {healthPct * 100f:F0}%";
             if (missingParts > 0)
                 hpLabel += $" · {Tr("TM_GolemGrimoire_MissingParts", "{0} damaged parts", missingParts)}";
@@ -720,15 +722,7 @@ namespace TorannMagic.Golems
 
         private int CountMissingNonUpgradeParts()
         {
-            if (golemPawn?.health?.hediffSet == null) return 0;
-            int count = 0;
-            foreach (Hediff_MissingPart mp in golemPawn.health.hediffSet.GetMissingPartsCommonAncestors())
-            {
-                if (mp?.Part?.def == null) continue;
-                bool requiresUpg = golemComp?.Upgrades?.Any(u =>
-                    u.golemUpgradeDef.bodypart == mp.Part.def && u.golemUpgradeDef.partRequiresUpgrade) ?? false;
-                if (!requiresUpg) count++;
-            }
+            GolemComponentOrderPlanner.CalculateEffectiveGolemHealthSummary(golemPawn, golemComp?.Upgrades, out int count);
             return count;
         }
 
@@ -1320,7 +1314,7 @@ namespace TorannMagic.Golems
 
         private void DrawOrderFooter(Rect rect, TM_GolemUpgradeDef def, List<GolemIngredientOrderPlan> plans)
         {
-            bool canQueueUpg = GolemComponentOrderPlanner.CanQueueUpgrade(workstation, selectedUpgrade, out string failReason);
+            bool canQueueUpg = GolemComponentOrderPlanner.CanQueueUpgrade(workstation, selectedUpgrade, out string failReason, golemPawn);
             int orderableComponents = plans.Count(p => p.CanOrderNow);
 
             Rect topBtn = new Rect(rect.x, rect.y, rect.width, 32f);

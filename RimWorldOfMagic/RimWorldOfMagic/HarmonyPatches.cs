@@ -6620,12 +6620,26 @@ namespace TorannMagic
                 might?.SetIsMightUser();
             }
 
+            internal static bool IsNewbornOrBaby(Pawn pawn)
+            {
+                if (pawn?.ageTracker == null)
+                    return false;
+                if (pawn.def?.race?.lifeStageAges != null && pawn.def.race.lifeStageAges.Count > 0)
+                {
+                    DevelopmentalStage stage = pawn.DevelopmentalStage;
+                    if (stage == DevelopmentalStage.Newborn || stage == DevelopmentalStage.Baby)
+                        return true;
+                }
+                return false;
+            }
+
             private static void Postfix(Pawn pawn)
             {
                 if (ModOptions.DebugClassRoster.Generating) return;
                 if (Factions.FactionClassAssignment.HasExplicitRole(pawn)) return;
                 // Fast rerollers reuse the pawn and replace only vanilla traits/skills.
                 ResetPreviousRoll(pawn);
+                if (IsNewbornOrBaby(pawn)) goto TraitEnd;
                 if (pawn.IsShambler) goto TraitEnd;
                 if (pawn.IsGhoul) goto TraitEnd;
 

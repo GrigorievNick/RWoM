@@ -573,7 +573,88 @@ namespace TorannMagic.Golems
             return total;
         }
 
-        public static bool CanQueueUpgrade(Building_TMGolemBase workstation, TM_GolemUpgrade upgrade, out string failReason)
+        public static bool IsUninstalledUpgradeSlot(BodyPartDef partDef, IList<TM_GolemUpgrade> upgrades)
+        {
+            if (partDef == null || upgrades == null)
+                return false;
+
+            bool requiresUpgrade = false;
+            for (int i = 0; i < upgrades.Count; i++)
+            {
+                TM_GolemUpgrade gu = upgrades[i];
+                if (gu?.golemUpgradeDef != null
+                    && gu.golemUpgradeDef.bodypart == partDef
+                    && gu.golemUpgradeDef.partRequiresUpgrade)
+                {
+                    requiresUpgrade = true;
+                    if (gu.currentLevel > 0)
+                        return false; // Upgrade was installed, so missing part is genuine battle damage.
+                }
+            }
+            return requiresUpgrade;
+        }
+
+        public static bool HasRestorableMissingPart(Pawn golemPawn, IList<TM_GolemUpgrade> upgrades)
+        {
+            List<Hediff> hediffs = golemPawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0)
+                return false;
+
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is Hediff_MissingPart mp && mp.Part != null && !IsUninstalledUpgradeSlot(mp.Part.def, upgrades))
+                    return true;
+            }
+            return false;
+        }
+
+        public static float CalculateEffectiveGolemHealthSummary(
+            Pawn golemPawn,
+            IList<TM_GolemUpgrade> upgrades,
+            out int restorableMissingPartCount)
+        {
+            restorableMissingPartCount = 0;
+            if (golemPawn == null) return 1f;
+            if (golemPawn.Dead) return 0f;
+
+            HediffSet hs = golemPawn.health?.hediffSet;
+            if (hs?.hediffs == null)
+                return golemPawn.health?.summaryHealth?.SummaryHealthPercent ?? 1f;
+
+            float num = 1f;
+            List<Hediff> hediffs = hs.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                Hediff h = hediffs[i];
+                if (h == null || h is Hediff_MissingPart) continue;
+                float impact = Mathf.Min(h.SummaryHealthPercentImpact, 0.95f);
+                if (impact > 0f)
+                    num *= 1f - impact;
+            }
+
+            List<Hediff_MissingPart> missingAncestors = hs.GetMissingPartsCommonAncestors();
+            if (missingAncestors != null)
+            {
+                for (int i = 0; i < missingAncestors.Count; i++)
+                {
+                    Hediff_MissingPart mp = missingAncestors[i];
+                    if (mp == null || IsUninstalledUpgradeSlot(mp.Part?.def, upgrades))
+                        continue;
+
+                    restorableMissingPartCount++;
+                    float impact = Mathf.Min(mp.SummaryHealthPercentImpact, 0.95f);
+                    if (impact > 0f)
+                        num *= 1f - impact;
+                }
+            }
+
+            if (restorableMissingPartCount == 0 && HasRestorableMissingPart(golemPawn, upgrades))
+                restorableMissingPartCount = 1;
+
+            return Mathf.Clamp(num, 0.05f, 1f);
+        }
+
+        public static bool CanQueueUpgrade(Building_TMGolemBase workstation, TM_GolemUpgrade upgrade, out string failReason, Pawn explicitGolemPawn = null)
         {
             failReason = null;
             if (workstation?.BillStack == null || upgrade?.golemUpgradeDef == null)
@@ -592,6 +673,18 @@ namespace TorannMagic.Golems
             {
                 failReason = Tr("TM_GolemGrimoire_NeedsResearch", "Requires research: {0}", unmet.LabelCap);
                 return false;
+            }
+            if (upgrade.golemUpgradeDef.maxLevel == 0
+                && upgrade.golemUpgradeDef.workstationEffects != null
+                && upgrade.golemUpgradeDef.workstationEffects.Any(e => e is GolemWorkstationEffect_RestorePart))
+            {
+                Pawn checkPawn = explicitGolemPawn ?? workstation.GolemPawn;
+                IList<TM_GolemUpgrade> checkUpgrades = (checkPawn as TMPawnGolem)?.Golem?.Upgrades ?? workstation.Upgrades;
+                if (checkPawn != null && !HasRestorableMissingPart(checkPawn, checkUpgrades))
+                {
+                    failReason = Tr("TM_GolemGrimoire_NoMissingParts", "No missing structural parts to restore");
+                    return false;
+                }
             }
             int queued = CountQueuedUpgradeBills(workstation, upgrade.golemUpgradeDef);
             if (upgrade.golemUpgradeDef.maxLevel > 0 && (upgrade.currentLevel + queued) >= upgrade.golemUpgradeDef.maxLevel)
