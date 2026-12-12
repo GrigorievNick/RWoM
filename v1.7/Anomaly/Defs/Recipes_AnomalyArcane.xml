@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Anomaly Bioferrite & Archotech Shard Arcane Forge Transmutations -->
+
+  <RecipeDef>
+    <defName>TM_Forge_ArcalleumFromBioferrite</defName>
+    <label>transmute bioferrite into arcalleum</label>
+    <description>Purge dark psychic resonance from bioferrite under intense magicyte flux at the Arcane Forge, crystallizing pure Arcalleum ingots.</description>
+    <jobString>Transmuting bioferrite into arcalleum.</jobString>
+    <workAmount>4200</workAmount>
+    <workSpeedStat>ResearchSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>1.1</workSkillLearnFactor>
+    <recipeUsers>
+      <li>TableArcaneForge</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>5</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Arcalleum>10</TM_Arcalleum>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Forge_ManaweaveFromBioferrite</defName>
+    <label>spin bioferrite manaweave</label>
+    <description>Spin pliable bioferrite filaments with cloth and magicyte dust into resilient arcane Manaweave.</description>
+    <jobString>Spinning bioferrite manaweave.</jobString>
+    <workAmount>3600</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Tailor</effectWorking>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers>
+      <li>TableArcaneForge</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+      <Intellectual>4</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Bioferrite</li>
+        <li>Cloth</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Manaweave>25</TM_Manaweave>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_Forge_ImplanterFromShard</defName>
+    <label>forge sovereign arcane implanter (shard)</label>
+    <description>Harness a dark archotech Shard, bioferrite casing, and magicyte to forge a single-use Sovereign Arcane Implanter capable of fusing any bionic, archotech, or sovereign organ instantaneously.</description>
+    <jobString>Forging sovereign arcane implanter from shard.</jobString>
+    <workAmount>5500</workAmount>
+    <workSpeedStat>ResearchSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <recipeUsers>
+      <li>TableArcaneForge</li>
+    </recipeUsers>
+    <skillRequirements>
+      <Crafting>8</Crafting>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Shard</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Bioferrite</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Shard</li>
+        <li>Bioferrite</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_ArcaneImplanter>1</TM_ArcaneImplanter>
+    </products>
+  </RecipeDef>
+
+</Defs>

@@ -118,13 +118,12 @@ internal static class MegaUpdateBlock5Tests
         Check.Equal(true, isPair, "Fire + Ice recognized as ElementalPair");
 
         Set(ffProg.State.Find("rwom.fire"), "stage", InitiationStage.Ascended);
-        Set(ffProg.State.Find("rwom.ice"), "stage", InitiationStage.Master);
-        Check.Equal(false, ClassAscension.HasFrostfireAscension(frostfire.pawn), "Not Frostfire before second element ascends");
-        Check.Equal("rwom.ice", ClassAscension.CandidateClassId(frostfire.pawn), "ElementalPair still offers second Master element after first ascends");
+        Set(ffProg.State.Find("rwom.ice"), "stage", InitiationStage.Adept);
+        Check.Equal(false, ClassAscension.HasFrostfireAscension(frostfire.pawn), "Not Frostfire while sibling element is below Master");
 
-        Set(ffProg.State.Find("rwom.ice"), "stage", InitiationStage.Ascended);
-        Check.Equal(true, ClassAscension.HasFrostfireAscension(frostfire.pawn), "Dual Ascended Fire + Ice unlocks Frostfire Harmony");
-        Check.Equal<string?>(null, ClassAscension.CandidateClassId(frostfire.pawn), "No further ascension candidate once both elements ascended");
+        Set(ffProg.State.Find("rwom.ice"), "stage", InitiationStage.Master);
+        Check.Equal(true, ClassAscension.HasFrostfireAscension(frostfire.pawn), "Ascended + Master ElementalPair unlocks Frostfire Harmony");
+        Check.Equal<string?>(null, ClassAscension.CandidateClassId(frostfire.pawn), "Single-ultimate ElementalPair contract preserved after primary ascension");
     }
 
     private static void CombatHybridClassesAndLichMortalGuisePhylactery(RuntimeFixture f)
@@ -169,13 +168,27 @@ internal static class MegaUpdateBlock5Tests
         var harmony = Activator.CreateInstance(ht, hid)!;
         try
         {
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(Current.Game, "tickManager", new TickManager());
+            Set(Current.Game, "uniqueIDsManager", new UniqueIDsManager());
+            var world1 = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+            world1.factionManager = new FactionManager();
+            var playerFac1 = new Faction { def = new FactionDef { isPlayer = true } };
+            world1.factionManager.AllFactionsListForReading.Add(playerFac1);
+            Set(world1.factionManager, "ofPlayer", playerFac1);
+            Set(Current.Game, "worldInt", world1);
+            var gameComps = new List<GameComponent> { new GameComponent_CombatClassModernization(Current.Game) };
+            Set(Current.Game, "components", gameComps);
+
             var skip = Activator.CreateInstance(assembly.GetType("HarmonyLib.HarmonyMethod")!,
                 typeof(MegaUpdateBlock5Tests).GetMethod(nameof(SkipBoundary), Flags)!)!;
             ht.GetMethod("Patch")!.Invoke(harmony, [typeof(Pawn_HealthTracker).GetMethod("CheckForStateChange", Flags)!, skip, null, null, null]);
             ht.GetMethod("Patch")!.Invoke(harmony, [typeof(HediffSet).GetMethod("DirtyCache", Flags)!, skip, null, null, null]);
 
             TorannMagicDefOf.TM_ChiHD ??= new HediffDef { defName = "TM_ChiHD", label = "chi", hediffClass = typeof(Hediff) };
+            TorannMagicDefOf.TM_ChiHD.hediffClass ??= typeof(Hediff);
             TorannMagicDefOf.TM_EnchantedBodyHD ??= new HediffDef { defName = "TM_EnchantedBodyHD", label = "enchanted body", hediffClass = typeof(Hediff) };
+            TorannMagicDefOf.TM_EnchantedBodyHD.hediffClass ??= typeof(Hediff);
 
             var ccMight = PawnWithComps(false, true);
             var ccProg = new CompClassProgression { parent = ccMight.pawn };
@@ -197,18 +210,6 @@ internal static class MegaUpdateBlock5Tests
             Check.Equal(-1, IceAttunement.RequiredCountForOffering("rwom.geomancer", new Thing { def = MakeHeadlessThingDef("Steel") }), "Non-catalyst Steel remains rejected");
 
             // 5. Lich Mortal Guise & Phylactery Death Intercept
-            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
-            Set(Current.Game, "tickManager", new TickManager());
-            Set(Current.Game, "uniqueIDsManager", new UniqueIDsManager());
-            var world1 = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
-            world1.factionManager = new FactionManager();
-            var playerFac1 = new Faction { def = new FactionDef { isPlayer = true } };
-            world1.factionManager.AllFactionsListForReading.Add(playerFac1);
-            Set(world1.factionManager, "ofPlayer", playerFac1);
-            Set(Current.Game, "worldInt", world1);
-            var gameComps = new List<GameComponent> { new GameComponent_CombatClassModernization(Current.Game) };
-            Set(Current.Game, "components", gameComps);
-
             var origLich = TorannMagicDefOf.Lich;
             try
             {

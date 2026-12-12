@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHemogen_ToBlood_Label>Гемоген → Магия крови</TM_BloodHemogen_ToBlood_Label>
+  <TM_BloodHemogen_ToBlood_Desc>Перелить 20 ед. гемогена из запасов кровопийцы в +35 ед. магии крови.</TM_BloodHemogen_ToBlood_Desc>
+  <TM_BloodHemogen_ToHemogen_Label>Магия крови → Гемоген</TM_BloodHemogen_ToHemogen_Label>
+  <TM_BloodHemogen_ToHemogen_Desc>Сгустить 35 ед. магии крови в +20 ед. биологического гемогена.</TM_BloodHemogen_ToHemogen_Desc>
+  <TM_BloodHemogen_NeedHemogen>Требуется не менее 20 ед. гемогена.</TM_BloodHemogen_NeedHemogen>
+  <TM_BloodHemogen_BloodFull>Резервуар магии крови уже полон.</TM_BloodHemogen_BloodFull>
+  <TM_BloodHemogen_NeedBlood>Требуется не менее 35 ед. магии крови.</TM_BloodHemogen_NeedBlood>
+  <TM_BloodHemogen_HemogenFull>Запас гемогена уже полон.</TM_BloodHemogen_HemogenFull>
+
+  <TM_HarmonizePsy_Label>Гармонизация пси-фокуса</TM_HarmonizePsy_Label>
+  <TM_HarmonizePsy_Desc>Направить 20 ед. маны на рассеивание 25 ед. нейроперегрева и восстановление +15% пси-фокуса.</TM_HarmonizePsy_Desc>
+  <TM_HarmonizePsy_NeedMana>Требуется 20 ед. маны.</TM_HarmonizePsy_NeedMana>
+  <TM_HarmonizePsy_AlreadyOptimal>Пси-фокус полон, а нейроперегрев отсутствует.</TM_HarmonizePsy_AlreadyOptimal>
+
+  <TM_Purify_MetalhorrorDetectedReason>изобличено божественным Очищением ({0})</TM_Purify_MetalhorrorDetectedReason>
+  <TM_Purify_MetalhorrorDetectedMsg>Заклинание «Очищение» ({0}) вступило в яростный резонанс со скрытым паразитом внутри {1}!</TM_Purify_MetalhorrorDetectedMsg>
+
+  <TM_Atlas_Cluster_Biotech>Арканная ксеногенетика</TM_Atlas_Cluster_Biotech>
+  <TM_Atlas_Cluster_Ideology>Священные доктрины</TM_Atlas_Cluster_Ideology>
+  <TM_Atlas_Cluster_Anomaly>Сдерживание Пустоты</TM_Atlas_Cluster_Anomaly>
+  <TM_Atlas_Cluster_Hospitality>Чародейский постоялый двор</TM_Atlas_Cluster_Hospitality>
+  <TM_Atlas_Cluster_DBH>Стихийные акведуки</TM_Atlas_Cluster_DBH>
+
+  <TM_Atlas_ExtStat_ImmunityGain>Скорость выработки иммунитета</TM_Atlas_ExtStat_ImmunityGain>
+  <TM_Atlas_ExtStat_ToxRes>Защита от токсичной среды</TM_Atlas_ExtStat_ToxRes>
+  <TM_Atlas_ExtStat_MedTend>Качество перевязки и ухода</TM_Atlas_ExtStat_MedTend>
+  <TM_Atlas_ExtStat_ConversionPower>Сила обращения</TM_Atlas_ExtStat_ConversionPower>
+  <TM_Atlas_ExtStat_CertaintyGuard>Стойкость веры</TM_Atlas_ExtStat_CertaintyGuard>
+  <TM_Atlas_ExtStat_SuppressionPower>Подавление надзирателя</TM_Atlas_ExtStat_SuppressionPower>
+  <TM_Atlas_ExtStat_StudyEff>Эффективность тёмных исследований</TM_Atlas_ExtStat_StudyEff>
+  <TM_Atlas_ExtStat_SanityWard>Оберег рассудка от Пустоты</TM_Atlas_ExtStat_SanityWard>
+  <TM_Atlas_ExtStat_CookSpeed>Скорость тавернной кухни</TM_Atlas_ExtStat_CookSpeed>
+
+  <TM_Atlas_Ext_biotech_gate>Арканная ксеногенетика</TM_Atlas_Ext_biotech_gate>
+  <TM_Atlas_Ext_biotech_n1>Очищенный геном</TM_Atlas_Ext_biotech_n1>
+  <TM_Atlas_Ext_biotech_n2>Пробуждение родословной</TM_Atlas_Ext_biotech_n2>
+  <TM_Atlas_Ext_biotech_k1>Высшая линия ксеногерма</TM_Atlas_Ext_biotech_k1>
+
+  <TM_Atlas_Ext_ideology_gate>Священные доктрины</TM_Atlas_Ext_ideology_gate>
+  <TM_Atlas_Ext_ideology_n1>Проповедники Завесы</TM_Atlas_Ext_ideology_n1>
+  <TM_Atlas_Ext_ideology_n2>Несокрушимый символ веры</TM_Atlas_Ext_ideology_n2>
+  <TM_Atlas_Ext_ideology_k1>Завет Высшего Конклава</TM_Atlas_Ext_ideology_k1>
+
+  <TM_Atlas_Ext_anomaly_gate>Сдерживание Пустоты</TM_Atlas_Ext_anomaly_gate>
+  <TM_Atlas_Ext_anomaly_n1>Металлургия биоферрита</TM_Atlas_Ext_anomaly_n1>
+  <TM_Atlas_Ext_anomaly_n2>Оккультный щит разума</TM_Atlas_Ext_anomaly_n2>
+  <TM_Atlas_Ext_anomaly_k1>Святилище архотек-осколка</TM_Atlas_Ext_anomaly_k1>
+
+  <TM_Atlas_Ext_hospitality_gate>Чародейский постоялый двор</TM_Atlas_Ext_hospitality_gate>
+  <TM_Atlas_Ext_hospitality_n1>Очаг бардов</TM_Atlas_Ext_hospitality_n1>
+  <TM_Atlas_Ext_hospitality_n2>Купеческий квартал</TM_Atlas_Ext_hospitality_n2>
+  <TM_Atlas_Ext_hospitality_k1>Великая гавань путников</TM_Atlas_Ext_hospitality_k1>
+
+  <TM_Atlas_Ext_dbh_gate>Стихийные акведуки</TM_Atlas_Ext_dbh_gate>
+  <TM_Atlas_Ext_dbh_n1>Очищенные источники</TM_Atlas_Ext_dbh_n1>
+  <TM_Atlas_Ext_dbh_n2>Термальные купальни</TM_Atlas_Ext_dbh_n2>
+  <TM_Atlas_Ext_dbh_k1>Гидро-арканный санктум</TM_Atlas_Ext_dbh_k1>
+</LanguageData>

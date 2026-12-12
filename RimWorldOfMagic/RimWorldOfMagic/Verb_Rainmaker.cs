@@ -106,6 +106,7 @@ namespace TorannMagic
                         }
                         map.weatherDecider.DisableRainFor(0);
                         ClassProgression.IceTrials.TransitionWeather(owner, map, rainMakerDef);
+                        DLC.TM_EcosystemHooks.NotifyWaterOrRainMagic(map, owner, owner.Position, 999f);
                     }
                     if (isViolent)
                     {

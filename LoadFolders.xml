@@ -10,6 +10,7 @@
 	<li>v1.7</li>
 	<li IfModActive="ludeon.rimworld.odyssey">v1.7/Odyssey</li>
 	<li IfModActive="ludeon.rimworld.biotech">v1.7/Biotech</li>
+	<li IfModActive="ludeon.rimworld.anomaly">v1.7/Anomaly</li>
 	<li IfModActive="kir.ice.codex">v1.7/Codex</li>
   </v1.7>
 </loadFolders>

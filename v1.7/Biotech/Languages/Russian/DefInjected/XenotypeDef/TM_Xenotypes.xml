@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>духорождённый</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>Сияющая ветвь человечества, чья душа резонирует на границе смертного мира и плана духов. Духорождённые от рождения наделены магическим даром, просветлённой кровью, обострённой психочувствительностью и мягкой эмпатией, расплачиваясь за это хрупким телосложением.</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>Эфирные люди с врождённым даром магии, просветлённой кровью и высокой психочувствительностью, но хрупким телом.</TM_Xenotype_Spiritborn.descriptionShort>
+
+  <TM_Xenotype_Faekin.label>фейкин</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>Грациозные носители древней крови лесных фей. Фейкины стремительны, обаятельны и естественно проводят потоки маны, раскрываясь как друиды, барды и стихийные маги.</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>Быстрые и изящные потомки фей с врождённым магическим потенциалом и хрупкой конституцией.</TM_Xenotype_Faekin.descriptionShort>
+
+  <TM_Xenotype_Giantsblood.label>потомок великанов</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>Могучие наследники первородных великанов. Наделённые врождённой воинской выносливостью, кровью гигантов, неудержимостью и железной живучестью, они доминируют в ближнем бою.</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>Могучие воины с врождённой выносливостью, кровью гигантов и несокрушимой стойкостью.</TM_Xenotype_Giantsblood.descriptionShort>
+
+  <TM_Xenotype_Demonkin.label>демонорождённый</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>Смертные, чья родословная некогда соприкоснулась с пламенем иных планов. Обладают глубоким колодцем маны, ночным зрением и устойчивостью к огню и токсинам, но отличаются вспыльчивым нравом.</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>Заклинатели с планарным наследием, колодцем маны, ночным зрением и огнестойкостью.</TM_Xenotype_Demonkin.descriptionShort>
+
+  <TM_Xenotype_ManaPariah.label>нуль-кровный</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>Выведенные охотники на магов, чьи клетки отторгают сырую ману. Сочетают наследственную аллергию на ману с пробуждённой воинской выносливостью, скоростью и боевой живучестью.</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>Антимагические бойцы с отторжением маны, высокой скоростью, выносливостью и стойкостью.</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

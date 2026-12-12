@@ -28,10 +28,10 @@ namespace TorannMagic.ClassProgression
         public bool IsGolemOverclockActive => (Find.TickManager?.TicksGame ?? 0) < GolemOverclockUntilTick;
 
         public static bool HasActiveLeylineSurge(Map map)
-            => map?.GetComponent<MapComponent_ArcaneMegaprojects>()?.IsLeylineSurgeActive == true;
+            => map?.components != null && map.GetComponent<MapComponent_ArcaneMegaprojects>()?.IsLeylineSurgeActive == true;
 
         public static bool HasActiveGolemOverclock(Map map)
-            => map?.GetComponent<MapComponent_ArcaneMegaprojects>()?.IsGolemOverclockActive == true;
+            => map?.components != null && map.GetComponent<MapComponent_ArcaneMegaprojects>()?.IsGolemOverclockActive == true;
 
         public override void MapComponentTick()
         {
@@ -44,7 +44,7 @@ namespace TorannMagic.ClassProgression
             IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
             {
-                if (pawns[i] is TMPawnGolem golem && golem.Faction == Faction.OfPlayerSilentFail && !golem.Dead
+                if (pawns[i] is TMPawnGolem golem && golem.Faction?.IsPlayer == true && !golem.Dead
                     && golem.health?.hediffSet != null && !golem.health.hediffSet.HasHediff(overclockHd))
                 {
                     golem.health.AddHediff(overclockHd);
@@ -146,14 +146,17 @@ namespace TorannMagic.ClassProgression
             if (map?.listerThings == null || def == null) return 0;
             int total = 0;
             List<Thing> list = map.listerThings.ThingsOfDef(def);
-            if (list == null) return 0;
-            for (int i = 0; i < list.Count; i++)
+            if (list != null)
             {
-                Thing t = list[i];
-                if (t == null || t.Destroyed || !t.Spawned) continue;
-                if ((t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden == true) continue;
-                total += t.stackCount;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    Thing t = list[i];
+                    if (t == null || t.Destroyed || !t.Spawned) continue;
+                    if ((t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden == true) continue;
+                    total += t.stackCount;
+                }
             }
+            total += DLC.TM_MapStorageBridge.CountStoredInContainers(map, def);
             return total;
         }
 
@@ -161,15 +164,22 @@ namespace TorannMagic.ClassProgression
         {
             if (CountAvailableOnMap(map, def) < count) return false;
             int rem = count;
-            List<Thing> list = map.listerThings.ThingsOfDef(def).ToList();
-            for (int i = 0; i < list.Count && rem > 0; i++)
+            List<Thing> list = map.listerThings.ThingsOfDef(def)?.ToList();
+            if (list != null)
             {
-                Thing t = list[i];
-                if (t == null || t.Destroyed || !t.Spawned) continue;
-                if ((t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden == true) continue;
-                int take = Mathf.Min(rem, t.stackCount);
-                t.SplitOff(take).Destroy(DestroyMode.Vanish);
-                rem -= take;
+                for (int i = 0; i < list.Count && rem > 0; i++)
+                {
+                    Thing t = list[i];
+                    if (t == null || t.Destroyed || !t.Spawned) continue;
+                    if ((t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden == true) continue;
+                    int take = Mathf.Min(rem, t.stackCount);
+                    t.SplitOff(take).Destroy(DestroyMode.Vanish);
+                    rem -= take;
+                }
+            }
+            if (rem > 0)
+            {
+                rem -= DLC.TM_MapStorageBridge.ConsumeFromContainers(map, def, rem);
             }
             return rem <= 0;
         }
@@ -190,7 +200,7 @@ namespace TorannMagic.ClassProgression
 
             int now = Find.TickManager?.TicksGame ?? 0;
             float durMult = 1f + circle.DurationModifier;
-            var mapComp = map.GetComponent<MapComponent_ArcaneMegaprojects>();
+            var mapComp = map.components != null ? map.GetComponent<MapComponent_ArcaneMegaprojects>() : null;
 
             switch (kind)
             {
@@ -238,7 +248,7 @@ namespace TorannMagic.ClassProgression
                 IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < pawns.Count; i++)
                 {
-                    if (pawns[i] is TMPawnGolem golem && golem.Faction == Faction.OfPlayerSilentFail)
+                    if (pawns[i] is TMPawnGolem golem && golem.Faction?.IsPlayer == true)
                     {
                         Need_GolemEnergy energy = golem.needs?.TryGetNeed<Need_GolemEnergy>();
                         if (energy != null) energy.CurLevel = energy.MaxLevel;

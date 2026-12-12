@@ -92,7 +92,7 @@
 	<ThingCategoryDef>
       <defName>TM_MagicImplants</defName>
       <label>magic prosthetics</label>
-      <parent>BodyPartsArtificial</parent>
+      <parent>BodyParts</parent>
       <iconPath>Items/artifact_bracers_metal</iconPath>
       <resourceReadoutRoot>true</resourceReadoutRoot>
     </ThingCategoryDef>

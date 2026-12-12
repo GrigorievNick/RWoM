@@ -93,6 +93,7 @@ namespace TorannMagic.Golems
                     total += Mathf.Max(1, t.stackCount);
                 }
             }
+            total += DLC.TM_MapStorageBridge.CountStoredInContainers(map, null, filter);
             return total;
         }
 

@@ -172,13 +172,14 @@ internal static class MegaUpdateBlock4Tests
 
         if (DefDatabase<PawnCapacityDef>.DefCount == 0)
         {
+            RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(PawnCapacityDefOf));
             var cap = new PawnCapacityDef { defName = "Consciousness", label = "consciousness" };
             DefDatabase<PawnCapacityDef>.Add(cap);
-            PawnCapacityDefOf.Consciousness ??= cap;
+            InitPawnCapacityDefOf(cap);
         }
 
         EnsureThingCategory("Root");
-        EnsureThingCategory("BodyPartsArtificial");
+        EnsureThingCategory("BodyParts");
         EnsureThingCategory("Medicine");
         EnsureThingCategory("BuildingsProduction");
 
@@ -206,6 +207,12 @@ internal static class MegaUpdateBlock4Tests
         RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(BillRepeatModeDefOf));
         RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(BillStoreModeDefOf));
         InitBillModeDefOfs();
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void InitPawnCapacityDefOf(PawnCapacityDef cap)
+    {
+        PawnCapacityDefOf.Consciousness ??= cap;
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

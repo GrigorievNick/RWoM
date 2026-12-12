@@ -37,6 +37,8 @@ namespace TorannMagic
             TM_MoteMaker.ThrowTwinkle(base.Position.ToVector3Shifted(), map, 1f);
             
             ModOptions.Constants.SetGrowthCells(comp.fertileLands);
+            DLC.DeepDlcExpansions.CleanseBiotechPollutionCells(map, comp.fertileLands);
+            DLC.TM_EcosystemHooks.NotifyWaterOrRainMagic(map, this.caster, base.Position, 6f);
             comp.RemovePawnAbility(TorannMagicDefOf.TM_FertileLands);
             comp.AddPawnAbility(TorannMagicDefOf.TM_DismissFertileLands);
         }       

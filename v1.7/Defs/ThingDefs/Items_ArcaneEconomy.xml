@@ -188,12 +188,12 @@
 
   <!-- ==================== POMANA ARCANE CUISINE ==================== -->
 
-  <ThingDef ParentName="MealRottable">
+  <ThingDef ParentName="MealLavishBase">
     <defName>TM_MealPomanaLavish</defName>
     <label>glazed pomana feast</label>
     <description>Bitter mashed pomana caramelized over arcane heat with fresh ingredients into an energizing gourmet meal. Provides full nutrition, a lavish meal mood boost, and gently restores +12% Mana and +12% Stamina.</description>
     <graphicData>
-      <texPath>Things/Item/Meal/Lavish</texPath>
+      <texPath>Things/Item/Meal/LavishVeg</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
       <color>(195, 155, 245)</color>
     </graphicData>
@@ -214,6 +214,11 @@
         </li>
       </outcomeDoers>
     </ingestible>
+    <comps>
+      <li Class="CompProperties_Ingredients">
+        <splitTransferableFoodKind>true</splitTransferableFoodKind>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ==================== LICH PHYLACTERY BUILDING ==================== -->
@@ -239,7 +244,7 @@
     <size>(1,1)</size>
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
-    <designationCategory>TM_Magic</designationCategory>
+    <designationCategory>TM_RWoM</designationCategory>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>

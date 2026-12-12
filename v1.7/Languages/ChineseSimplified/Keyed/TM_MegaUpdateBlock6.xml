@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHemogen_ToBlood_Label>血原质 → 鲜血魔法</TM_BloodHemogen_ToBlood_Label>
+  <TM_BloodHemogen_ToBlood_Desc>消耗 20 点血族血原质储备，转化为 +35 点鲜血魔法。</TM_BloodHemogen_ToBlood_Desc>
+  <TM_BloodHemogen_ToHemogen_Label>鲜血魔法 → 血原质</TM_BloodHemogen_ToHemogen_Label>
+  <TM_BloodHemogen_ToHemogen_Desc>将 35 点鲜血魔法凝缩为 +20 点生物血原质。</TM_BloodHemogen_ToHemogen_Desc>
+  <TM_BloodHemogen_NeedHemogen>至少需要 20 点血原质。</TM_BloodHemogen_NeedHemogen>
+  <TM_BloodHemogen_BloodFull>鲜血魔法池已满。</TM_BloodHemogen_BloodFull>
+  <TM_BloodHemogen_NeedBlood>至少需要 35 点鲜血魔法。</TM_BloodHemogen_NeedBlood>
+  <TM_BloodHemogen_HemogenFull>血原质储备已满。</TM_BloodHemogen_HemogenFull>
+
+  <TM_HarmonizePsy_Label>奥术灵能调谐</TM_HarmonizePsy_Label>
+  <TM_HarmonizePsy_Desc>引导 20 点法力消散 25 点心灵熵热，并恢复 +15% 精神集中。</TM_HarmonizePsy_Desc>
+  <TM_HarmonizePsy_NeedMana>需要 20 点法力。</TM_HarmonizePsy_NeedMana>
+  <TM_HarmonizePsy_AlreadyOptimal>精神集中已满且无心灵熵热。</TM_HarmonizePsy_AlreadyOptimal>
+
+  <TM_Purify_MetalhorrorDetectedReason>被 {0} 的神圣净化术揭露</TM_Purify_MetalhorrorDetectedReason>
+  <TM_Purify_MetalhorrorDetectedMsg>{0} 的净化术与潜伏在 {1} 体内的寄生实体发生了剧烈共鸣！</TM_Purify_MetalhorrorDetectedMsg>
+
+  <TM_Atlas_Cluster_Biotech>奥术异种基因学</TM_Atlas_Cluster_Biotech>
+  <TM_Atlas_Cluster_Ideology>神圣教义</TM_Atlas_Cluster_Ideology>
+  <TM_Atlas_Cluster_Anomaly>虚空收容</TM_Atlas_Cluster_Anomaly>
+  <TM_Atlas_Cluster_Hospitality>奥术圣所旅店</TM_Atlas_Cluster_Hospitality>
+  <TM_Atlas_Cluster_DBH>元素引水渠</TM_Atlas_Cluster_DBH>
+
+  <TM_Atlas_ExtStat_ImmunityGain>免疫获得速度</TM_Atlas_ExtStat_ImmunityGain>
+  <TM_Atlas_ExtStat_ToxRes>毒雾环境抗性</TM_Atlas_ExtStat_ToxRes>
+  <TM_Atlas_ExtStat_MedTend>医疗包扎质量</TM_Atlas_ExtStat_MedTend>
+  <TM_Atlas_ExtStat_ConversionPower>教化效力</TM_Atlas_ExtStat_ConversionPower>
+  <TM_Atlas_ExtStat_CertaintyGuard>信仰坚定度</TM_Atlas_ExtStat_CertaintyGuard>
+  <TM_Atlas_ExtStat_SuppressionPower>狱卒压制力</TM_Atlas_ExtStat_SuppressionPower>
+  <TM_Atlas_ExtStat_StudyEff>暗黑研究效率</TM_Atlas_ExtStat_StudyEff>
+  <TM_Atlas_ExtStat_SanityWard>虚空理智护盾</TM_Atlas_ExtStat_SanityWard>
+  <TM_Atlas_ExtStat_CookSpeed>旅店烹饪速度</TM_Atlas_ExtStat_CookSpeed>
+
+  <TM_Atlas_Ext_biotech_gate>奥术异种基因学</TM_Atlas_Ext_biotech_gate>
+  <TM_Atlas_Ext_biotech_n1>净化基因组</TM_Atlas_Ext_biotech_n1>
+  <TM_Atlas_Ext_biotech_n2>血脉觉醒</TM_Atlas_Ext_biotech_n2>
+  <TM_Atlas_Ext_biotech_k1>至尊异种胚系</TM_Atlas_Ext_biotech_k1>
+
+  <TM_Atlas_Ext_ideology_gate>神圣教义</TM_Atlas_Ext_ideology_gate>
+  <TM_Atlas_Ext_ideology_n1>帷幕传道者</TM_Atlas_Ext_ideology_n1>
+  <TM_Atlas_Ext_ideology_n2>不屈信条</TM_Atlas_Ext_ideology_n2>
+  <TM_Atlas_Ext_ideology_k1>至高议会圣约</TM_Atlas_Ext_ideology_k1>
+
+  <TM_Atlas_Ext_anomaly_gate>虚空收容</TM_Atlas_Ext_anomaly_gate>
+  <TM_Atlas_Ext_anomaly_n1>生物铁冶金术</TM_Atlas_Ext_anomaly_n1>
+  <TM_Atlas_Ext_anomaly_n2>秘仪心灵护盾</TM_Atlas_Ext_anomaly_n2>
+  <TM_Atlas_Ext_anomaly_k1>远古碎片圣殿</TM_Atlas_Ext_anomaly_k1>
+
+  <TM_Atlas_Ext_hospitality_gate>奥术圣所旅店</TM_Atlas_Ext_hospitality_gate>
+  <TM_Atlas_Ext_hospitality_n1>吟游诗人炉火</TM_Atlas_Ext_hospitality_n1>
+  <TM_Atlas_Ext_hospitality_n2>商旅街区</TM_Atlas_Ext_hospitality_n2>
+  <TM_Atlas_Ext_hospitality_k1>行者宏伟港湾</TM_Atlas_Ext_hospitality_k1>
+
+  <TM_Atlas_Ext_dbh_gate>元素引水渠</TM_Atlas_Ext_dbh_gate>
+  <TM_Atlas_Ext_dbh_n1>净泉</TM_Atlas_Ext_dbh_n1>
+  <TM_Atlas_Ext_dbh_n2>奥术温泉浴场</TM_Atlas_Ext_dbh_n2>
+  <TM_Atlas_Ext_dbh_k1>水奥术圣所</TM_Atlas_Ext_dbh_k1>
+</LanguageData>

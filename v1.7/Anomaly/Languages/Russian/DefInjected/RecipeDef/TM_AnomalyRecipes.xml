@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Forge_ArcalleumFromBioferrite.label>трансмутировать биоферрит в аркаллеум</TM_Forge_ArcalleumFromBioferrite.label>
+  <TM_Forge_ArcalleumFromBioferrite.description>Очистить биоферрит от тёмного психического резонанса в потоке магицита на магической кузне и кристаллизовать слитки чистого аркаллеума.</TM_Forge_ArcalleumFromBioferrite.description>
+  <TM_Forge_ArcalleumFromBioferrite.jobString>Трансмутирует биоферрит в аркаллеум.</TM_Forge_ArcalleumFromBioferrite.jobString>
+
+  <TM_Forge_ManaweaveFromBioferrite.label>сплести маноткань из биоферрита</TM_Forge_ManaweaveFromBioferrite.label>
+  <TM_Forge_ManaweaveFromBioferrite.description>Сплести гибкие биоферритовые нити с тканью и магицитовой пылью в прочную чародейскую маноткань.</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.jobString>Плетёт маноткань из биоферрита.</TM_Forge_ManaweaveFromBioferrite.jobString>
+
+  <TM_Forge_ImplanterFromShard.label>выковать высший магический имплантатор (осколок)</TM_Forge_ImplanterFromShard.label>
+  <TM_Forge_ImplanterFromShard.description>Обуздать тёмный архотек-осколок в корпусе из биоферрита и магицита, создав одноразовый Высший магический имплантатор для мгновенного вживления любых имплантов и органов.</TM_Forge_ImplanterFromShard.description>
+  <TM_Forge_ImplanterFromShard.jobString>Куёт высший магический имплантатор из осколка.</TM_Forge_ImplanterFromShard.jobString>
+</LanguageData>

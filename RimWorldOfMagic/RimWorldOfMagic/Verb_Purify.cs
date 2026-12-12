@@ -280,7 +280,8 @@ namespace TorannMagic
                     }
                 }
             }
-            
+
+            DLC.DeepDlcExpansions.OnPurifyCast(caster, pawn, verVal, pwrVal);
             return true;
         }
     }

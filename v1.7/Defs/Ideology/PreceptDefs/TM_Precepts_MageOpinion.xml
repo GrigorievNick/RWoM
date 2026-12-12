@@ -1,18 +1,14 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
   <!-- Issue -->
-
   <IssueDef>
     <defName>TM_MageOpinion</defName>
     <label>Magic</label>
     <iconPath>Ideology/Mages</iconPath>
-	<allowMultiplePrecepts>true</allowMultiplePrecepts>
+    <allowMultiplePrecepts>true</allowMultiplePrecepts>
   </IssueDef>
-
-<!-- Precepts -->
-
- <!--  <PreceptDef Abstract="True" Name="PreceptRoleSingleBase">
+  <!-- Precepts -->
+  <!--  <PreceptDef Abstract="True" Name="PreceptRoleSingleBase">
     <issue>IdeoRole</issue>
     <preceptClass>Precept_RoleSingle</preceptClass>
     <certaintyLossFactor>0.5</certaintyLossFactor>
@@ -35,9 +31,7 @@
     <deactivationBelieverCount>1</deactivationBelieverCount>
     <classicExtra>true</classicExtra>
   </PreceptDef>  -->
-  
-<!-- Abhorrent -->
-
+  <!-- Abhorrent -->
   <PreceptDef>
     <defName>TM_Mages_Abhorrent</defName>
     <issue>TM_MageOpinion</issue>
@@ -49,15 +43,12 @@
     <opposedWorkTypes>
       <li>TM_Magic</li>
     </opposedWorkTypes>
-	<requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
     <comps>
-	  <li Class="PreceptComp_KnowsMemoryThought">
+      <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Abhorrent_Social</thought>
       </li>
-	  <li Class="PreceptComp_SelfTookMemoryThought">
+      <li Class="PreceptComp_SelfTookMemoryThought">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Abhorrent_Mood</thought>
         <description>I killed a mage</description>
@@ -65,32 +56,30 @@
       <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Know_Abhorrent_Mood</thought>
-		<description>We killed a mage</description>
+        <description>We killed a mage</description>
       </li>
-	  <li Class="PreceptComp_KnowsMemoryThought">
+      <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_UsedMagic</eventDef>
         <thought>TM_MagicUse_Abhorrent_Social</thought>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagicUse_Know_Abhorrent_Mood</thought>
-		<description>used magic</description>
+        <description>used magic</description>
       </li>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesInColony_Abhorrent_Mood</thought>
         <description>mage in colony</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesInColonySlave_Abhorrent_Mood</thought>
         <description>mage in colony</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_IsMage_Abhorrent_Social</thought>
       </li>
     </comps>
   </PreceptDef>
-  
-      <!-- Abhorrent Thoughts -->
-
+  <!-- Abhorrent Thoughts -->
   <ThoughtDef>
     <defName>TM_KilledMage_Abhorrent_Social</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
@@ -98,35 +87,35 @@
     <stackLimit>1</stackLimit>
     <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
     <nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -135,11 +124,10 @@
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_KilledMage_Abhorrent_Mood</defName>
     <durationDays>3</durationDays>
-	<stackLimit>3</stackLimit>
+    <stackLimit>3</stackLimit>
     <stages>
       <li>
         <label>killed a mage</label>
@@ -148,42 +136,41 @@
       </li>
     </stages>
     <nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_KilledMage_Know_Abhorrent_Mood</defName>
     <durationDays>3</durationDays>
-	<stackLimit>1</stackLimit>
+    <stackLimit>1</stackLimit>
     <stages>
       <li>
         <label>we killed a mage</label>
@@ -192,38 +179,37 @@
       </li>
     </stages>
     <nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Abhorrent_Social</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
@@ -231,35 +217,35 @@
     <stackLimit>1</stackLimit>
     <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
     <nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -268,10 +254,9 @@
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Know_Abhorrent_Mood</defName>
-	<workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Know_Mood_Abhorrent</workerClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Know_Mood_Abhorrent</workerClass>
     <stages>
       <li>
         <label>we used magic</label>
@@ -280,44 +265,43 @@
       </li>
     </stages>
     <nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesInColony_Abhorrent_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagesInColony_Mood_Abhorrent</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>freedom from mages</label>
         <description>Our colony is free from the abhorrent machinations of mages.</description>
         <baseMoodEffect>5</baseMoodEffect>
@@ -328,39 +312,38 @@
         <baseMoodEffect>-10</baseMoodEffect>
       </li>
     </stages>
-	<nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+    <nullifyingTraits>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesInColonySlave_Abhorrent_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
@@ -372,39 +355,38 @@
         <baseMoodEffect>-4</baseMoodEffect>
       </li>
     </stages>
-	<nullifyingTraits>
-		  <li>InnerFire</li>
-		  <li>HeartOfFrost</li>
-		  <li>Arcanist</li>
-		  <li>StormBorn</li>
-		  <li>Summoner</li>
-		  <li>Druid</li>
-		  <li>Necromancer</li>
-		  <li>Priest</li>
-		  <li>Lich</li>
-		  <li>Succubus</li>
-		  <li>Warlock</li>
-		  <li>Geomancer</li>
-		  <li>Technomancer</li>
-		  <li>Enchanter</li>		  
-		  <li>BloodMage</li>
-		  <li>Chronomancer</li>
-		  <li>TM_Wanderer</li>
-		  <li>ChaosMage</li>
-		  <li>TM_TheShadow</li>
-		  <li>TM_Brightmage</li>
-		  <li>TM_Shaman</li>
-		  <li>Paladin</li>
-		  <li>TM_Bard</li>
-		  <li>TM_Golemancer</li>
-		  <li>TM_Empath</li>
-		  <li>TM_Possessor</li>
-		  <li>TM_WeatherMage</li>
-		  <li>TM_VocationMage</li>
-		  <li>TM_VocationWarriorMage</li>
+    <nullifyingTraits>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_IsMage_Abhorrent_Social</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -416,40 +398,38 @@
       </li>
     </stages>
     <nullifyingTraits>
-	  <li>InnerFire</li>
-	  <li>HeartOfFrost</li>
-	  <li>Arcanist</li>
-	  <li>StormBorn</li>
-	  <li>Summoner</li>
-	  <li>Druid</li>
-	  <li>Necromancer</li>
-	  <li>Priest</li>
-	  <li>Lich</li>
-	  <li>Succubus</li>
-	  <li>Warlock</li>
-	  <li>Geomancer</li>
-	  <li>Technomancer</li>
-	  <li>Enchanter</li>		  
-	  <li>BloodMage</li>
-	  <li>Chronomancer</li>
-	  <li>TM_Wanderer</li>
-	  <li>ChaosMage</li>
-	  <li>TM_TheShadow</li>
-	  <li>TM_Brightmage</li>
-	  <li>TM_Shaman</li>
-	  <li>Paladin</li>
-	  <li>TM_Bard</li>
-	  <li>TM_Golemancer</li>
-	  <li>TM_Empath</li>
-	  <li>TM_Possessor</li>
-	  <li>TM_WeatherMage</li>
-	  <li>TM_VocationMage</li>
-	  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
-<!-- Disapprove -->
-
+  <!-- Disapprove -->
   <PreceptDef>
     <defName>TM_Mages_Disapprove</defName>
     <issue>TM_MageOpinion</issue>
@@ -458,42 +438,37 @@
     <impact>Medium</impact>
     <displayOrderInIssue>92</displayOrderInIssue>
     <displayOrderInImpact>292</displayOrderInImpact>
-	<requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
     <comps>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagicUse_Disapprove_Mood</thought>
-		<description>governed use of magic</description>
+        <description>governed use of magic</description>
       </li>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesInColony_Disapprove_Mood</thought>
-		<description>governed existence of mages</description>
+        <description>governed existence of mages</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_IsMage_Disapprove_Social</thought>
       </li>
     </comps>
   </PreceptDef>
-  
-	<!-- Disapprove Thoughts -->
-  
+  <!-- Disapprove Thoughts -->
   <ThoughtDef>
     <defName>TM_MagicUse_Disapprove_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Know_Mood_Disapprove</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>magic use restricted</label>
         <description>We're successfully limiting the use of magic.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>too much magic</label>
         <description>Too much magic is being used, this is not good for the colony.</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>excessive magic use</label>
         <description>Way too much magic is being used!</description>
         <baseMoodEffect>-4</baseMoodEffect>
@@ -504,18 +479,17 @@
         <baseMoodEffect>-6</baseMoodEffect>
       </li>
     </stages>
-	<nullifyingTraits>
-		  <li>Technomancer</li>
-		  <li>ChaosMage</li>
+    <nullifyingTraits>
+      <li>Technomancer</li>
+      <li>ChaosMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesInColony_Disapprove_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagesInColony_Mood_Disapprove</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>restricted mages</label>
         <description>A tight reign is being kept on how many free mages are allowed in our colony.</description>
         <baseMoodEffect>5</baseMoodEffect>
@@ -525,55 +499,54 @@
         <description>There are too many free mages in the colony, this needs to be controlled quickly - make them slaves!</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>excessive mages</label>
         <description>The number of mages in the colony is excessive and out of control; we should immediately enslave all mages to restore good order and discipline.</description>
         <baseMoodEffect>-4</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>rampant mage count</label>
         <description>We've clearly failed at restricting the number of free mages in the colony.</description>
         <baseMoodEffect>-6</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>mage majority</label>
         <description>There are now more free mages than not; what are we even trying to accomplish?</description>
         <baseMoodEffect>-8</baseMoodEffect>
       </li>
     </stages>
-	<nullifyingTraits>
-	  <li>InnerFire</li>
-	  <li>HeartOfFrost</li>
-	  <li>Arcanist</li>
-	  <li>StormBorn</li>
-	  <li>Summoner</li>
-	  <li>Druid</li>
-	  <li>Necromancer</li>
-	  <li>Priest</li>
-	  <li>Lich</li>
-	  <li>Succubus</li>
-	  <li>Warlock</li>
-	  <li>Geomancer</li>
-	  <li>Technomancer</li>
-	  <li>Enchanter</li>		  
-	  <li>BloodMage</li>
-	  <li>Chronomancer</li>
-	  <li>TM_Wanderer</li>
-	  <li>ChaosMage</li>
-	  <li>TM_TheShadow</li>
-	  <li>TM_Brightmage</li>
-	  <li>TM_Shaman</li>
-	  <li>Paladin</li>
-	  <li>TM_Bard</li>
-	  <li>TM_Golemancer</li>
-	  <li>TM_Empath</li>
-	  <li>TM_Possessor</li>
-	  <li>TM_WeatherMage</li>
-	  <li>TM_VocationMage</li>
-	  <li>TM_VocationWarriorMage</li>
+    <nullifyingTraits>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_IsMage_Disapprove_Social</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -585,41 +558,39 @@
       </li>
     </stages>
     <nullifyingTraits>
-	  <li>InnerFire</li>
-	  <li>HeartOfFrost</li>
-	  <li>Arcanist</li>
-	  <li>StormBorn</li>
-	  <li>Summoner</li>
-	  <li>Druid</li>
-	  <li>Necromancer</li>
-	  <li>Priest</li>
-	  <li>Lich</li>
-	  <li>Succubus</li>
-	  <li>Warlock</li>
-	  <li>Geomancer</li>
-	  <li>Technomancer</li>
-	  <li>Enchanter</li>		  
-	  <li>BloodMage</li>
-	  <li>Chronomancer</li>
-	  <li>TM_Wanderer</li>
-	  <li>ChaosMage</li>
-	  <li>TM_TheShadow</li>
-	  <li>TM_Brightmage</li>
-	  <li>TM_Shaman</li>
-	  <li>Paladin</li>
-	  <li>TM_Bard</li>
-	  <li>TM_Golemancer</li>
-	  <li>TM_Empath</li>
-	  <li>TM_Possessor</li>
-	  <li>TM_WeatherMage</li>
-	  <li>TM_VocationMage</li>
-	  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
-
-<!-- Neutral -->
-
-<!--   <PreceptDef>
+  <!-- Neutral -->
+  <!--   <PreceptDef>
     <defName>TM_Mages_Neutral</defName>
     <issue>TM_MageOpinion</issue>
     <label>magic neutral</label>
@@ -630,9 +601,7 @@
     <comps>
     </comps>
   </PreceptDef> -->
-  
-<!-- Approve -->
-  
+  <!-- Approve -->
   <PreceptDef>
     <defName>TM_Mages_Approve</defName>
     <issue>TM_MageOpinion</issue>
@@ -641,120 +610,112 @@
     <impact>Medium</impact>
     <displayOrderInIssue>94</displayOrderInIssue>
     <displayOrderInImpact>294</displayOrderInImpact>
-	<requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
     <comps>
-	  <li Class="PreceptComp_UnwillingToDo">
+      <li Class="PreceptComp_UnwillingToDo">
         <eventDef>TM_SeverMagicEvent</eventDef>
         <nullifyingTraits>
           <li>Bloodlust</li>
           <li>Psychopath</li>
         </nullifyingTraits>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagicUse_Know_Approve_Mood</thought>
-		<description>magic use</description>
+        <description>magic use</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagicUse_Approve_Mood</thought>
-		<description>magic use</description>
+        <description>magic use</description>
       </li>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesInColony_Approve_Mood</thought>
-		<description>mages in colony</description>
+        <description>mages in colony</description>
       </li>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_IsMage_Approve_Social</thought>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_PerformedSeverenceRitual_Social</thought>
         <description>performed sever magic</description>
       </li>
     </comps>
   </PreceptDef>
-  
   <!-- Approve Thoughts -->
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Know_Approve_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Know_Mood_Approve</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>magic abundance</label>
         <description>I'm surrounded by powerful magic - our colony can surely withstand any challenge.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic use</label>
         <description>I saw some magic and it was amazing!</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic absence</label>
         <description>I haven't seen any magic recently; are my hopes misplaced?</description>
         <baseMoodEffect>-2</baseMoodEffect>
-      </li>	  
+      </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Approve_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Mood_Approve</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>magic rush</label>
         <description>magical energy is rushing through me, I feel like I could do anything!</description>
         <baseMoodEffect>5</baseMoodEffect>
-      </li>	  
-	  <li>
+      </li>
+      <li>
         <label>magic use</label>
         <description>I used magic and it felt great.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic deprevation</label>
         <description>I haven't used any magic recently; I feel out of touch with my power.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesInColony_Approve_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagesInColony_Mood_Approve</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>mage dominance</label>
         <description>The number of mages clearly demonstrates the superiority of our colony.</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>abundant mages</label>
         <description>Our colony is blessed with a large number of mages, our success is assured!</description>
         <baseMoodEffect>3</baseMoodEffect>
-      </li>  
-	  <li>
+      </li>
+      <li>
         <label>mages collective</label>
         <description>The number of mages in the colony enriches many aspects of life.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>mages present</label>
         <description>We have several mages in the colony who will guide us in the ways of magic.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>no mages</label>
         <description>How can we rely on magic if we don't have a mage in the colony?</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_IsMage_Approve_Social</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -764,17 +725,16 @@
         <label>mage</label>
         <baseOpinionOffset>10</baseOpinionOffset>
       </li>
-	  <li>
+      <li>
         <label>mage kinship</label>
         <baseOpinionOffset>5</baseOpinionOffset>
       </li>
-	  <li>
+      <li>
         <label>non-mage</label>
         <baseOpinionOffset>-5</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_PerformedSeverenceRitual_Social</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -784,15 +744,13 @@
         <label>barbaric ritual</label>
         <baseOpinionOffset>-60</baseOpinionOffset>
       </li>
-	  <li>
+      <li>
         <label>villainous ritual</label>
         <baseOpinionOffset>-100</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>
-  
-<!-- Venerated -->
-  
+  <!-- Venerated -->
   <PreceptDef>
     <defName>TM_Mages_Venerated</defName>
     <issue>TM_MageOpinion</issue>
@@ -801,22 +759,19 @@
     <impact>High</impact>
     <displayOrderInIssue>95</displayOrderInIssue>
     <displayOrderInImpact>295</displayOrderInImpact>
-	<requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
     <comps>
-	  <li Class="PreceptComp_UnwillingToDo">
+      <li Class="PreceptComp_UnwillingToDo">
         <eventDef>TM_SeverMagicEvent</eventDef>
         <nullifyingTraits>
           <li>Bloodlust</li>
           <li>Psychopath</li>
         </nullifyingTraits>
       </li>
-	  <li Class="PreceptComp_KnowsMemoryThought">
+      <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Venerated_Social</thought>
       </li>
-	  <li Class="TorannMagic.Ideology.PreceptComp_SelfTookMemoryThought_KilledMage">
+      <li Class="TorannMagic.Ideology.PreceptComp_SelfTookMemoryThought_KilledMage">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Venerated_Mood</thought>
         <description>I killed a mage</description>
@@ -824,46 +779,44 @@
       <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_KilledMage</eventDef>
         <thought>TM_KilledMage_Know_Venerated_Mood</thought>
-		<description>We killed a mage</description>
+        <description>We killed a mage</description>
       </li>
-	  <li Class="PreceptComp_KnowsMemoryThought">
+      <li Class="PreceptComp_KnowsMemoryThought">
         <eventDef>TM_UsedMagic</eventDef>
         <thought>TM_MagicUse_Venerated_Social</thought>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <!-- <eventDef>TM_UsedMagic</eventDef> -->
         <thought>TM_MagicUse_Know_Venerated_Mood</thought>
-		<description>used magic</description>
+        <description>used magic</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <!-- <eventDef>TM_UsedMagic</eventDef> -->
         <thought>TM_MagicUse_Venerated_Mood</thought>
-		<description>witness magic</description>
+        <description>witness magic</description>
       </li>
       <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesInColony_Venerated_Mood</thought>
         <description>mage in colony</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesPrisoner_Venerated_Mood</thought>
         <description>mage prisoner</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_MagesSlave_Venerated_Mood</thought>
         <description>mage slave</description>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_IsMage_Venerated_Social</thought>
       </li>
-	  <li Class="PreceptComp_SituationalThought">
+      <li Class="PreceptComp_SituationalThought">
         <thought>TM_PerformedSeverenceRitual_Social</thought>
         <description>performed sever magic</description>
       </li>
     </comps>
   </PreceptDef>
-
   <!-- Venerated Thoughts -->
-
   <ThoughtDef>
     <defName>TM_KilledMage_Venerated_Social</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
@@ -871,7 +824,7 @@
     <stackLimit>5</stackLimit>
     <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
     <nullifyingTraits>
-		  <li>Psychopath</li>
+      <li>Psychopath</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -880,34 +833,32 @@
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_KilledMage_Venerated_Mood</defName>
-	<thoughtClass>Thought_Memory</thoughtClass>
+    <thoughtClass>Thought_Memory</thoughtClass>
     <durationDays>3</durationDays>
-	<stackLimit>3</stackLimit>
+    <stackLimit>3</stackLimit>
     <stages>
       <li>
         <label>mage killer</label>
         <description>I killed a being blessed with magic... how can I live with myself?</description>
         <baseMoodEffect>-6</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>mage slayer</label>
         <description>I was forced to slay another mage and it weighs heavily on my conscience.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
     <nullifyingTraits>
-		  <li>Psychopath</li>
+      <li>Psychopath</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_KilledMage_Know_Venerated_Mood</defName>
-	<thoughtClass>Thought_Memory</thoughtClass>
+    <thoughtClass>Thought_Memory</thoughtClass>
     <durationDays>3</durationDays>
-	<stackLimit>3</stackLimit>
+    <stackLimit>3</stackLimit>
     <stages>
       <li>
         <label>killed a mage</label>
@@ -916,10 +867,9 @@
       </li>
     </stages>
     <nullifyingTraits>
-		  <li>Psychopath</li>
+      <li>Psychopath</li>
     </nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Venerated_Social</defName>
     <thoughtClass>Thought_MemorySocial</thoughtClass>
@@ -927,35 +877,35 @@
     <stackLimit>1</stackLimit>
     <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
     <nullifyingTraits>
-	  <li>InnerFire</li>
-	  <li>HeartOfFrost</li>
-	  <li>Arcanist</li>
-	  <li>StormBorn</li>
-	  <li>Summoner</li>
-	  <li>Druid</li>
-	  <li>Necromancer</li>
-	  <li>Priest</li>
-	  <li>Lich</li>
-	  <li>Succubus</li>
-	  <li>Warlock</li>
-	  <li>Geomancer</li>
-	  <li>Technomancer</li>
-	  <li>Enchanter</li>		  
-	  <li>BloodMage</li>
-	  <li>Chronomancer</li>
-	  <li>TM_Wanderer</li>
-	  <li>ChaosMage</li>
-	  <li>TM_TheShadow</li>
-	  <li>TM_Brightmage</li>
-	  <li>TM_Shaman</li>
-	  <li>Paladin</li>
-	  <li>TM_Bard</li>
-	  <li>TM_Golemancer</li>
-	  <li>TM_Empath</li>
-	  <li>TM_Possessor</li>
-	  <li>TM_WeatherMage</li>
-	  <li>TM_VocationMage</li>
-	  <li>TM_VocationWarriorMage</li>
+      <li>InnerFire</li>
+      <li>HeartOfFrost</li>
+      <li>Arcanist</li>
+      <li>StormBorn</li>
+      <li>Summoner</li>
+      <li>Druid</li>
+      <li>Necromancer</li>
+      <li>Priest</li>
+      <li>Lich</li>
+      <li>Succubus</li>
+      <li>Warlock</li>
+      <li>Geomancer</li>
+      <li>Technomancer</li>
+      <li>Enchanter</li>
+      <li>BloodMage</li>
+      <li>Chronomancer</li>
+      <li>TM_Wanderer</li>
+      <li>ChaosMage</li>
+      <li>TM_TheShadow</li>
+      <li>TM_Brightmage</li>
+      <li>TM_Shaman</li>
+      <li>Paladin</li>
+      <li>TM_Bard</li>
+      <li>TM_Golemancer</li>
+      <li>TM_Empath</li>
+      <li>TM_Possessor</li>
+      <li>TM_WeatherMage</li>
+      <li>TM_VocationMage</li>
+      <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -964,61 +914,57 @@
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Know_Venerated_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Know_Mood_Approve</workerClass>
     <stages>
-	<li>
+      <li>
         <label>magic abundance</label>
         <description>I'm in awe and terror by the power of magic!</description>
         <baseMoodEffect>6</baseMoodEffect>
-      </li>	  
-	  <li>
+      </li>
+      <li>
         <label>magic use</label>
         <description>I witnessed glorious magic!</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic absence</label>
         <description>I haven't seen any magic recently; its absence leaves me hollow.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
-	<nullifyingTraits>
-    </nullifyingTraits>
+    <nullifyingTraits></nullifyingTraits>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagicUse_Venerated_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagicUse_Mood_Approve</workerClass>
-    <stages>	
-	  <li>
+    <stages>
+      <li>
         <label>magic rush</label>
         <description>magical energy is rushing through me, I feel like I could do anything!</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic use</label>
         <description>I used magic; it's a core part of my being and reaffirms confidence in my superiority.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>magic deprevation</label>
         <description>I haven't used any magic recently; I feel out of touch with my power.</description>
         <baseMoodEffect>-3</baseMoodEffect>
-      </li>	  
+      </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesInColony_Venerated_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagesInColony_Mood_Approve</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>mage dominance</label>
         <description>The success of our colony is assured through the power of magic.</description>
         <baseMoodEffect>8</baseMoodEffect>
@@ -1028,37 +974,35 @@
         <description>Our colony is surely chosen for greatness while graced with this many mages; their combined power is indomitable.</description>
         <baseMoodEffect>6</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>mages collective</label>
         <description>Like a tapestry, the number of mages in the colony has begun to reveal a grand design.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>mages present</label>
         <description>Mages in our colony will guide us in our chosen path.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
-	  <li>
+      <li>
         <label>no mages</label>
         <description>Has magic forsaken us!?</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesPrisoner_Venerated_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
     <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_MagesPrisoner_Mood_Venerated</workerClass>
     <stages>
-	  <li>
+      <li>
         <label>mage prisoner</label>
         <description>We've emprisoned a mage, are we sure our actions are justified?</description>
         <baseMoodEffect>-2</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_MagesSlave_Venerated_Mood</defName>
     <thoughtClass>Thought_Situational</thoughtClass>
@@ -1071,7 +1015,6 @@
       </li>
     </stages>
   </ThoughtDef>
-  
   <ThoughtDef>
     <defName>TM_IsMage_Venerated_Social</defName>
     <thoughtClass>Thought_SituationalSocial</thoughtClass>
@@ -1081,19 +1024,17 @@
         <label>mage</label>
         <baseOpinionOffset>25</baseOpinionOffset>
       </li>
-	  <li>
+      <li>
         <label>mage kinship</label>
         <baseOpinionOffset>15</baseOpinionOffset>
       </li>
-	  <li>
+      <li>
         <label>non-mage</label>
         <baseOpinionOffset>-15</baseOpinionOffset>
       </li>
     </stages>
   </ThoughtDef>
-  
-    <!-- Transcendent Rituals -->
-  
+  <!-- Transcendent Rituals -->
   <PreceptDef>
     <defName>TM_SeverenceRitual</defName>
     <label>sever magic</label>
@@ -1113,12 +1054,9 @@
     <!-- <allowStackingRitualObligationAlerts>true</allowStackingRitualObligationAlerts> -->
     <associatedMemes>
       <li>TM_Transcendent</li>
+      <li>TM_WitchHunters</li>
     </associatedMemes>
-    <requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
   </PreceptDef>
-  
   <PreceptDef>
     <defName>TM_BestowMagicRitual</defName>
     <label>bestow magic</label>
@@ -1143,7 +1081,6 @@
       <li>TM_Transcendent</li>
     </requiredMemes>
   </PreceptDef>
-  
   <PreceptDef>
     <defName>TM_BestowMightRitual</defName>
     <label>bestow might</label>
@@ -1162,12 +1099,9 @@
     <canGenerateAsSpecialPrecept>false</canGenerateAsSpecialPrecept>
     <associatedMemes>
       <li>TM_Transcendent</li>
+      <li>TM_MartialCreed</li>
     </associatedMemes>
-    <requiredMemes>
-      <li>TM_Transcendent</li>
-    </requiredMemes>
   </PreceptDef>
-
   <PreceptDef>
     <defName>TM_BestowClassRitual</defName>
     <label>arcane path</label>
@@ -1192,5 +1126,4 @@
       <li>TM_Transcendent</li>
     </requiredMemes>
   </PreceptDef>
-
 </Defs>

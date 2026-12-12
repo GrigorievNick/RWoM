@@ -126,6 +126,120 @@
     <styleItemTags>
     </styleItemTags>
   </MemeDef>
+
+  <MemeDef>
+    <defName>TM_MartialCreed</defName>
+    <label>martial creed</label>
+    <description>True strength flows from disciplined sinew, steel, and combat mastery rather than borrowed arcane trickery. Every warrior must hone body and stamina through trial of arms.</description>
+    <iconPath>Ideology/Fighters</iconPath>
+    <groupDef>TM_MemeGroup</groupDef>
+    <impact>2</impact>
+    <renderOrder>92</renderOrder>
+    <requiredRituals>
+      <li>
+        <precept>TM_BestowMightRitual</precept>
+        <pattern>TM_GiftingRitualMight</pattern>
+      </li>
+    </requiredRituals>
+    <generalRules>
+      <rulesStrings>
+        <li>memeAdjective->martial</li>
+        <li>memeAdjective->ironclad</li>
+        <li>memeAdjective->steadfast</li>
+        <li>memeCreed->vanguard</li>
+        <li>memeCreed->legion</li>
+        <li>memeCreed->order</li>
+        <li>memeConcept->might</li>
+        <li>memeConcept->discipline</li>
+        <li>memeLeaderNoun->warlord</li>
+        <li>memeLeaderNoun->grandmaster</li>
+        <li>memeLeaderAdjective->unbroken</li>
+        <li>memeMoralist->drillmaster</li>
+        <li>memeMoralist->marshal</li>
+      </rulesStrings>
+    </generalRules>
+    <descriptionMaker>
+      <rules>
+        <rulesStrings>
+          <li>creation(tag=meme_TM_MartialCreed)->[deity0_name] forged humankind on an anvil of hardship, decreeing that only endurance, blade-craft, and discipline prove a soul's worth.</li>
+          <li>episode(uses=1,tag=meme_TM_MartialCreed)->When empires crumbled into ash, those who relied on machines and sorcery perished first, while the disciplined warriors of [deity0_name] stood firm.</li>
+          <li>intro(tag=meme_TM_MartialCreed)->At [place_name], [founderName] trained day and night until [founder_possessive] body became an unyielding weapon dedicated to [deity0_name].</li>
+          <li>conflict(tag=meme_TM_MartialCreed)->A warlord named [foeLeader] sought to crush [founderName]'s disciples before their martial order could take root.</li>
+          <li>founderJoin(tag=meme_TM_MartialCreed)->[founderName] rallied the people at [altarRoomLabel], awakening their latent stamina and teaching them the creed of steel.</li>
+          <li>victory(tag=meme_TM_MartialCreed)->In single combat before the gates, [founderName] shattered [foeLeader]'s guard and routed [foeLeader_possessive] host through pure martial mastery.</li>
+          <li>setup(tag=meme_TM_MartialCreed)->[founderName] survived countless rimworld battlefields and realized that an unbreakable body outlasts every fleeting crutch.</li>
+          <li>story(uses=1,tag=meme_TM_MartialCreed)->[founderName] codified the trials of stamina and founded a brotherhood of warriors where strength is earned in sweat and steel.</li>
+          <li>lessonIntro(tag=meme_TM_MartialCreed)->Tools break and sorcery fades, yet tempered flesh and iron will endure.</li>
+          <li>lesson(tag=meme_TM_MartialCreed)->True mastery is forged through relentless physical discipline.</li>
+          <li>lessonReinforcement(tag=meme_TM_MartialCreed)->Every scar earned in training makes our vanguard stronger when battle arrives.</li>
+          <li>archistBasis(tag=meme_TM_MartialCreed)->The archotechs respected peak human kinetic potential as the purest physical expression of consciousness.</li>
+          <li>archistFact(tag=meme_TM_MartialCreed)->Even before transcending matter, humanity's greatest champions honed reflexes beyond machine prediction.</li>
+          <li>archistProphecy(tag=meme_TM_MartialCreed)->[inTheEnd], only those whose bodies and wills are tempered to perfection will stand worthy before the archotechs.</li>
+          <li>animistFact(tag=meme_TM_MartialCreed)->Battle-spirits dwell in every tempered blade and answer only to warriors of unwavering resolve.</li>
+        </rulesStrings>
+      </rules>
+    </descriptionMaker>
+  </MemeDef>
+
+  <MemeDef>
+    <defName>TM_WitchHunters</defName>
+    <label>witch hunters</label>
+    <description>Arcane magic is an existential corruption that warps fate and invites catastrophe. Our sworn duty is to police, sever, or purge unchecked sorcery wherever it festers.</description>
+    <iconPath>Ideology/SeverMagic</iconPath>
+    <groupDef>TM_MemeGroup</groupDef>
+    <impact>2</impact>
+    <renderOrder>93</renderOrder>
+    <requireOne>
+      <li>
+        <li>TM_Mages_Abhorrent</li>
+        <li>TM_Mages_Disapprove</li>
+      </li>
+    </requireOne>
+    <requiredRituals>
+      <li>
+        <precept>TM_SeverenceRitual</precept>
+        <pattern>TM_SeverenceRitual</pattern>
+      </li>
+    </requiredRituals>
+    <generalRules>
+      <rulesStrings>
+        <li>memeAdjective->inquisitorial</li>
+        <li>memeAdjective->nullifying</li>
+        <li>memeAdjective->purifying</li>
+        <li>memeCreed->inquisition</li>
+        <li>memeCreed->watch</li>
+        <li>memeCreed->covenant</li>
+        <li>memeConcept->purity</li>
+        <li>memeConcept->nullification</li>
+        <li>memeLeaderNoun->inquisitor</li>
+        <li>memeLeaderNoun->witchfinder</li>
+        <li>memeLeaderAdjective->vigilant</li>
+        <li>memeMoralist->confessor</li>
+        <li>memeMoralist->arbiter</li>
+      </rulesStrings>
+    </generalRules>
+    <descriptionMaker>
+      <rules>
+        <rulesStrings>
+          <li>creation(tag=meme_TM_WitchHunters)->[deity0_name] sealed dangerous arcane currents away from mortal hands, warning that sorcery corrupts all who drink from it.</li>
+          <li>episode(uses=1,tag=meme_TM_WitchHunters)->Reckless mages tore open planar rifts and drowned whole worlds in fire until [deity0_name]'s inquisitors severed their power.</li>
+          <li>intro(tag=meme_TM_WitchHunters)->After sorcerers devastated [place_name], [founderName] swore before [deity0_name] at [altarRoomLabel] to hunt down every rogue caster.</li>
+          <li>conflict(tag=meme_TM_WitchHunters)->The cabal of [foeLeader] unleashed forbidden curses to silence [founderName]'s growing inquisition.</li>
+          <li>founderJoin(tag=meme_TM_WitchHunters)->[founderName] mastered the rite of severance, stripping corrupt mages of their stolen power without succumbing to magic.</li>
+          <li>victory(tag=meme_TM_WitchHunters)->Marching through arcane storms, [founderName] broke [foeLeader]'s circle and purged sorcery from [place_summary].</li>
+          <li>setup(tag=meme_TM_WitchHunters)->[founderName] witnessed entire colonies enslaved and burned byunchecked mages and vowed never again to suffer sorcery unchecked.</li>
+          <li>story(uses=1,tag=meme_TM_WitchHunters)->[founderName] established the Witch Hunters' code: bind, sever, or destroy every rogue practitioner of magic.</li>
+          <li>lessonIntro(tag=meme_TM_WitchHunters)->Unchecked mana inevitably breeds hubris, demons, and ruin.</li>
+          <li>lesson(tag=meme_TM_WitchHunters)->Vigilance and severance are humanity's only shield against arcane tyranny.</li>
+          <li>lessonReinforcement(tag=meme_TM_WitchHunters)->To spare a rogue mage is to condemn an innocent settlement tomorrow.</li>
+          <li>archistBasis(tag=meme_TM_WitchHunters)->The archotechs identified wild mana anomalies as destabilizing noise in reality's architecture.</li>
+          <li>archistFact(tag=meme_TM_WitchHunters)->Order requires Containing and severing chaotic arcane leaks before they cascade.</li>
+          <li>archistProphecy(tag=meme_TM_WitchHunters)->[inTheEnd], the faithful watch will cleanse reality of every last arcane aberration.</li>
+          <li>animistFact(tag=meme_TM_WitchHunters)->Natural spirits recoil when greedy sorcerers twist the world's lifeblood for selfish power.</li>
+        </rulesStrings>
+      </rules>
+    </descriptionMaker>
+  </MemeDef>
   
   <!--
   [place_job]

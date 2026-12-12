@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Xenotype #70: Spiritborn (Духорождённый) + Arcane & Martial RWoM Biotech Xenotypes -->
+
+  <XenotypeDef>
+    <defName>TM_Xenotype_Spiritborn</defName>
+    <label>spiritborn</label>
+    <description>Luminous offshoots of humanity whose souls resonate across the veil between the mortal world and the spirit realm. Spiritborn awaken naturally with magical potential, enlightened bloodlines, heightened psychic sensitivity, and gentle empathy, though their ethereal frames are physically delicate.</description>
+    <descriptionShort>Ethereal, psychically resonant humans blessed with innate magical gift and enlightened blood, at the cost of fragile bodies.</descriptionShort>
+    <iconPath>Other/ClassTextures/spiritMark</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.1</combatPowerFactor>
+    <displayPriority>-410</displayPriority>
+    <genes>
+      <li>TM_ManaGene</li>
+      <li>TM_EnlightenedGene</li>
+      <li>PsychicAbility_Enhanced</li>
+      <li>KindInstinct</li>
+      <li>LowSleep</li>
+      <li>Beauty_Pretty</li>
+      <li>Delicate</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>TM_Xenotype_Faekin</defName>
+    <label>faekin</label>
+    <description>Graceful carriers of ancient sylvan fae ancestry. Faekin move swiftly, charm effortlessly, and channel mana with natural harmony, thriving as druids, bards, and elementalists while avoiding heavy frontline blows.</description>
+    <descriptionShort>Swift, graceful carriers of fae ancestry with natural magical potential and delicate constitutions.</descriptionShort>
+    <iconPath>Other/ClassTextures/druidMageMark</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.05</combatPowerFactor>
+    <displayPriority>-411</displayPriority>
+    <genes>
+      <li>TM_ManaGene</li>
+      <li>TM_FaeBloodGene</li>
+      <li>MoveSpeed_Quick</li>
+      <li>Beauty_Pretty</li>
+      <li>KindInstinct</li>
+      <li>Delicate</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>TM_Xenotype_Giantsblood</defName>
+    <label>giantborn</label>
+    <description>Towering descendants of mythic primordial giants. Born with innate warrior stamina, giant's blood, unstoppable poise, and ironclad resilience, giantborn dominate close-quarters battlefields.</description>
+    <descriptionShort>Broad-shouldered martial powerhouses carrying innate warrior stamina, giant's blood, and unstoppable toughness.</descriptionShort>
+    <iconPath>Other/ClassTextures/gladiatorFighterMark</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.25</combatPowerFactor>
+    <displayPriority>-412</displayPriority>
+    <genes>
+      <li>TM_StaminaGene</li>
+      <li>TM_GiantsBloodGene</li>
+      <li>Robust</li>
+      <li>Unstoppable</li>
+      <li>StrongStomach</li>
+      <li>Superclotting</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>TM_Xenotype_Demonkin</defName>
+    <label>demonkin</label>
+    <description>Mortals touched by planar demonfire generations ago. Demonkin possess deep mana reservoirs, night-piercing eyes, and resistance to flame and toxins, though fiery tempers simmer beneath their skin.</description>
+    <descriptionShort>Planar-touched casters with deep mana wells, dark vision, and fire resistance paired with fierce tempers.</descriptionShort>
+    <iconPath>Other/ClassTextures/demonMageMark</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.2</combatPowerFactor>
+    <displayPriority>-413</displayPriority>
+    <genes>
+      <li>TM_ManaGene</li>
+      <li>TM_ManaWellGene</li>
+      <li>FireResistant</li>
+      <li>DarkVision</li>
+      <li>ToxicEnvironmentResistance_Partial</li>
+      <li>Aggression_HyperAggressive</li>
+    </genes>
+  </XenotypeDef>
+
+  <XenotypeDef>
+    <defName>TM_Xenotype_ManaPariah</defName>
+    <label>null-blood</label>
+    <description>Engineered witch-hunters whose cells actively repel raw mana. Null-bloods carry hereditary mana allergy alongside awakened martial stamina, swiftness, and battlefield durability, excelling as anti-mage vanguards.</description>
+    <descriptionShort>Mana-repelling martial specialists bred to hunt rogue casters with speed, stamina, and resilience.</descriptionShort>
+    <iconPath>Other/ClassTextures/supersoldierFighterMark</iconPath>
+    <inheritable>true</inheritable>
+    <combatPowerFactor>1.15</combatPowerFactor>
+    <displayPriority>-414</displayPriority>
+    <genes>
+      <li>TM_StaminaGene</li>
+      <li>TM_ManaAllergyGene</li>
+      <li>MoveSpeed_Quick</li>
+      <li>Robust</li>
+      <li>Superclotting</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

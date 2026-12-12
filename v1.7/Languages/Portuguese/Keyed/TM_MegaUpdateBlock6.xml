@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHemogen_ToBlood_Label>Hemogénio → Magia de Sangue</TM_BloodHemogen_ToBlood_Label>
+  <TM_BloodHemogen_ToBlood_Desc>Extrai 20 de hemogénio das reservas de sanguófago para gerar +35 de Magia de Sangue.</TM_BloodHemogen_ToBlood_Desc>
+  <TM_BloodHemogen_ToHemogen_Label>Magia de Sangue → Hemogénio</TM_BloodHemogen_ToHemogen_Label>
+  <TM_BloodHemogen_ToHemogen_Desc>Condensa 35 de Magia de Sangue em +20 de hemogénio biológico.</TM_BloodHemogen_ToHemogen_Desc>
+  <TM_BloodHemogen_NeedHemogen>Requer pelo menos 20 de hemogénio.</TM_BloodHemogen_NeedHemogen>
+  <TM_BloodHemogen_BloodFull>A reserva de Magia de Sangue já está cheia.</TM_BloodHemogen_BloodFull>
+  <TM_BloodHemogen_NeedBlood>Requer pelo menos 35 de Magia de Sangue.</TM_BloodHemogen_NeedBlood>
+  <TM_BloodHemogen_HemogenFull>A reserva de hemogénio já está cheia.</TM_BloodHemogen_HemogenFull>
+
+  <TM_HarmonizePsy_Label>Harmonizar Psifoco</TM_HarmonizePsy_Label>
+  <TM_HarmonizePsy_Desc>Canaliza 20 de Mana para dissipar 25 de Calor Neural e restaurar +15% de Psifoco.</TM_HarmonizePsy_Desc>
+  <TM_HarmonizePsy_NeedMana>Requer 20 de Mana.</TM_HarmonizePsy_NeedMana>
+  <TM_HarmonizePsy_AlreadyOptimal>O Psifoco está cheio e não há Calor Neural.</TM_HarmonizePsy_AlreadyOptimal>
+
+  <TM_Purify_MetalhorrorDetectedReason>exposto pelo feitiço divino Purificar de {0}</TM_Purify_MetalhorrorDetectedReason>
+  <TM_Purify_MetalhorrorDetectedMsg>O feitiço Purificar de {0} ressoou violentamente contra uma entidade parasitária oculta dentro de {1}!</TM_Purify_MetalhorrorDetectedMsg>
+
+  <TM_Atlas_Cluster_Biotech>Xenogenética Arcana</TM_Atlas_Cluster_Biotech>
+  <TM_Atlas_Cluster_Ideology>Doutrinas Sagradas</TM_Atlas_Cluster_Ideology>
+  <TM_Atlas_Cluster_Anomaly>Contenção do Vazio</TM_Atlas_Cluster_Anomaly>
+  <TM_Atlas_Cluster_Hospitality>Estalagem do Santuário Arcano</TM_Atlas_Cluster_Hospitality>
+  <TM_Atlas_Cluster_DBH>Aquedutos Elementais</TM_Atlas_Cluster_DBH>
+
+  <TM_Atlas_ExtStat_ImmunityGain>Velocidade de imunidade</TM_Atlas_ExtStat_ImmunityGain>
+  <TM_Atlas_ExtStat_ToxRes>Resistência ambiental tóxica</TM_Atlas_ExtStat_ToxRes>
+  <TM_Atlas_ExtStat_MedTend>Qualidade de tratamento médico</TM_Atlas_ExtStat_MedTend>
+  <TM_Atlas_ExtStat_ConversionPower>Poder de conversão</TM_Atlas_ExtStat_ConversionPower>
+  <TM_Atlas_ExtStat_CertaintyGuard>Certeza da fé</TM_Atlas_ExtStat_CertaintyGuard>
+  <TM_Atlas_ExtStat_SuppressionPower>Supressão de guarda</TM_Atlas_ExtStat_SuppressionPower>
+  <TM_Atlas_ExtStat_StudyEff>Eficiência de estudo sombrio</TM_Atlas_ExtStat_StudyEff>
+  <TM_Atlas_ExtStat_SanityWard>Proteção mental do Vazio</TM_Atlas_ExtStat_SanityWard>
+  <TM_Atlas_ExtStat_CookSpeed>Velocidade culinária da estalagem</TM_Atlas_ExtStat_CookSpeed>
+
+  <TM_Atlas_Ext_biotech_gate>Xenogenética Arcana</TM_Atlas_Ext_biotech_gate>
+  <TM_Atlas_Ext_biotech_n1>Genoma Purificado</TM_Atlas_Ext_biotech_n1>
+  <TM_Atlas_Ext_biotech_n2>Despertar da Linhagem</TM_Atlas_Ext_biotech_n2>
+  <TM_Atlas_Ext_biotech_k1>Linhagem Soberana Xenogerme</TM_Atlas_Ext_biotech_k1>
+
+  <TM_Atlas_Ext_ideology_gate>Doutrinas Sagradas</TM_Atlas_Ext_ideology_gate>
+  <TM_Atlas_Ext_ideology_n1>Evangelistas do Véu</TM_Atlas_Ext_ideology_n1>
+  <TM_Atlas_Ext_ideology_n2>Credo Inabalável</TM_Atlas_Ext_ideology_n2>
+  <TM_Atlas_Ext_ideology_k1>Pacto do Alto Conclave</TM_Atlas_Ext_ideology_k1>
+
+  <TM_Atlas_Ext_anomaly_gate>Contenção do Vazio</TM_Atlas_Ext_anomaly_gate>
+  <TM_Atlas_Ext_anomaly_n1>Metalurgia de Bioferrite</TM_Atlas_Ext_anomaly_n1>
+  <TM_Atlas_Ext_anomaly_n2>Escudo Mental Oculto</TM_Atlas_Ext_anomaly_n2>
+  <TM_Atlas_Ext_anomaly_k1>Santuário do Fragmento Arcotecnológico</TM_Atlas_Ext_anomaly_k1>
+
+  <TM_Atlas_Ext_hospitality_gate>Estalagem do Santuário Arcano</TM_Atlas_Ext_hospitality_gate>
+  <TM_Atlas_Ext_hospitality_n1>Lareira Bárdica</TM_Atlas_Ext_hospitality_n1>
+  <TM_Atlas_Ext_hospitality_n2>Bairro Mercantil</TM_Atlas_Ext_hospitality_n2>
+  <TM_Atlas_Ext_hospitality_k1>Grande Refúgio do Viajante</TM_Atlas_Ext_hospitality_k1>
+
+  <TM_Atlas_Ext_dbh_gate>Aquedutos Elementais</TM_Atlas_Ext_dbh_gate>
+  <TM_Atlas_Ext_dbh_n1>Nascentes Purificadas</TM_Atlas_Ext_dbh_n1>
+  <TM_Atlas_Ext_dbh_n2>Termas Arcanas</TM_Atlas_Ext_dbh_n2>
+  <TM_Atlas_Ext_dbh_k1>Santuário Hidroarcano</TM_Atlas_Ext_dbh_k1>
+</LanguageData>

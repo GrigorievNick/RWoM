@@ -507,5 +507,17 @@ namespace TorannMagic
             SpellItems.CompSpellItem comp = SpellItems.SpellItemCasting.Comp(staffThing);
             comp?.TryRechargeWithMagicyte(pawn);
         }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BloodMageConvertHemogen(Pawn pawn, bool hemogenToBloodMagic)
+        {
+            DLC.DeepDlcExpansions.TryConvertBloodHemogen(pawn, hemogenToBloodMagic);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void HarmonizeManaPsyfocus(Pawn pawn)
+        {
+            DLC.DeepDlcExpansions.TryHarmonizeManaPsyfocus(pawn);
+        }
     }
 }

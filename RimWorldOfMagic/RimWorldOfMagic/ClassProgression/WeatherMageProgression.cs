@@ -290,6 +290,8 @@ namespace TorannMagic.ClassProgression
                     manager.RegisterCondition(rainCond);
                     map.weatherDecider?.DisableRainFor(0);
                     map.weatherManager.TransitionTo(Rain);
+                    DLC.DeepDlcExpansions.CleanseBiotechPollutionCells(map, map.pollutionGrid?.AllPollutableCells, 12 + 8 * ver);
+                    DLC.TM_EcosystemHooks.NotifyWaterOrRainMagic(map, casterBody ?? owner, casterBody?.Position ?? IntVec3.Invalid, 999f);
                     return true;
 
                 case WeatherMageProgression.WarmFront:

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHemogen_ToBlood_Label>Hemogen → Blood Magic</TM_BloodHemogen_ToBlood_Label>
+  <TM_BloodHemogen_ToBlood_Desc>Draw 20 Hemogen from sanguophage reserves to surge +35 Blood Magic.</TM_BloodHemogen_ToBlood_Desc>
+  <TM_BloodHemogen_ToHemogen_Label>Blood Magic → Hemogen</TM_BloodHemogen_ToHemogen_Label>
+  <TM_BloodHemogen_ToHemogen_Desc>Condense 35 Blood Magic into +20 biological Hemogen.</TM_BloodHemogen_ToHemogen_Desc>
+  <TM_BloodHemogen_NeedHemogen>Requires at least 20 Hemogen.</TM_BloodHemogen_NeedHemogen>
+  <TM_BloodHemogen_BloodFull>Blood Magic pool is already full.</TM_BloodHemogen_BloodFull>
+  <TM_BloodHemogen_NeedBlood>Requires at least 35 Blood Magic.</TM_BloodHemogen_NeedBlood>
+  <TM_BloodHemogen_HemogenFull>Hemogen reserve is already full.</TM_BloodHemogen_HemogenFull>
+
+  <TM_HarmonizePsy_Label>Harmonize Psyfocus</TM_HarmonizePsy_Label>
+  <TM_HarmonizePsy_Desc>Channel 20 Mana to dissipate 25 Neural Heat and restore +15% Psyfocus.</TM_HarmonizePsy_Desc>
+  <TM_HarmonizePsy_NeedMana>Requires 20 Mana.</TM_HarmonizePsy_NeedMana>
+  <TM_HarmonizePsy_AlreadyOptimal>Psyfocus is full and Neural Heat is clear.</TM_HarmonizePsy_AlreadyOptimal>
+
+  <TM_Purify_MetalhorrorDetectedReason>exposed by {0}'s divine Purify spell</TM_Purify_MetalhorrorDetectedReason>
+  <TM_Purify_MetalhorrorDetectedMsg>{0}'s Purify spell resonated violently against a hidden parasitic entity inside {1}!</TM_Purify_MetalhorrorDetectedMsg>
+
+  <TM_Atlas_Cluster_Biotech>Arcane Xenogenetics</TM_Atlas_Cluster_Biotech>
+  <TM_Atlas_Cluster_Ideology>Sacred Doctrines</TM_Atlas_Cluster_Ideology>
+  <TM_Atlas_Cluster_Anomaly>Void Containment</TM_Atlas_Cluster_Anomaly>
+  <TM_Atlas_Cluster_Hospitality>Arcane Sanctuary Inn</TM_Atlas_Cluster_Hospitality>
+  <TM_Atlas_Cluster_DBH>Elemental Aqueducts</TM_Atlas_Cluster_DBH>
+
+  <TM_Atlas_ExtStat_ImmunityGain>Immunity Gain Speed</TM_Atlas_ExtStat_ImmunityGain>
+  <TM_Atlas_ExtStat_ToxRes>Toxic Environment Resistance</TM_Atlas_ExtStat_ToxRes>
+  <TM_Atlas_ExtStat_MedTend>Medical Tend Quality</TM_Atlas_ExtStat_MedTend>
+  <TM_Atlas_ExtStat_ConversionPower>Conversion Power</TM_Atlas_ExtStat_ConversionPower>
+  <TM_Atlas_ExtStat_CertaintyGuard>Faith Certainty</TM_Atlas_ExtStat_CertaintyGuard>
+  <TM_Atlas_ExtStat_SuppressionPower>Warden Suppression</TM_Atlas_ExtStat_SuppressionPower>
+  <TM_Atlas_ExtStat_StudyEff>Dark Study Efficiency</TM_Atlas_ExtStat_StudyEff>
+  <TM_Atlas_ExtStat_SanityWard>Void Sanity Ward</TM_Atlas_ExtStat_SanityWard>
+  <TM_Atlas_ExtStat_CookSpeed>Tavern Culinary Speed</TM_Atlas_ExtStat_CookSpeed>
+
+  <TM_Atlas_Ext_biotech_gate>Arcane Xenogenetics</TM_Atlas_Ext_biotech_gate>
+  <TM_Atlas_Ext_biotech_n1>Purified Genome</TM_Atlas_Ext_biotech_n1>
+  <TM_Atlas_Ext_biotech_n2>Bloodline Awakening</TM_Atlas_Ext_biotech_n2>
+  <TM_Atlas_Ext_biotech_k1>Sovereign Xenogerm Lineage</TM_Atlas_Ext_biotech_k1>
+
+  <TM_Atlas_Ext_ideology_gate>Sacred Doctrines</TM_Atlas_Ext_ideology_gate>
+  <TM_Atlas_Ext_ideology_n1>Evangelists of the Veil</TM_Atlas_Ext_ideology_n1>
+  <TM_Atlas_Ext_ideology_n2>Unbreakable Creed</TM_Atlas_Ext_ideology_n2>
+  <TM_Atlas_Ext_ideology_k1>High Conclave Covenant</TM_Atlas_Ext_ideology_k1>
+
+  <TM_Atlas_Ext_anomaly_gate>Void Containment</TM_Atlas_Ext_anomaly_gate>
+  <TM_Atlas_Ext_anomaly_n1>Bioferrite Metallurgy</TM_Atlas_Ext_anomaly_n1>
+  <TM_Atlas_Ext_anomaly_n2>Occult Mindshield</TM_Atlas_Ext_anomaly_n2>
+  <TM_Atlas_Ext_anomaly_k1>Archotech Shard Sanctum</TM_Atlas_Ext_anomaly_k1>
+
+  <TM_Atlas_Ext_hospitality_gate>Arcane Sanctuary Inn</TM_Atlas_Ext_hospitality_gate>
+  <TM_Atlas_Ext_hospitality_n1>Bardic Hearth</TM_Atlas_Ext_hospitality_n1>
+  <TM_Atlas_Ext_hospitality_n2>Merchant Quarter</TM_Atlas_Ext_hospitality_n2>
+  <TM_Atlas_Ext_hospitality_k1>Grand Wayfarer Haven</TM_Atlas_Ext_hospitality_k1>
+
+  <TM_Atlas_Ext_dbh_gate>Elemental Aqueducts</TM_Atlas_Ext_dbh_gate>
+  <TM_Atlas_Ext_dbh_n1>Purified Springs</TM_Atlas_Ext_dbh_n1>
+  <TM_Atlas_Ext_dbh_n2>Thermal Bathhouses</TM_Atlas_Ext_dbh_n2>
+  <TM_Atlas_Ext_dbh_k1>Hydro-Arcane Sanctum</TM_Atlas_Ext_dbh_k1>
+</LanguageData>

@@ -28,6 +28,10 @@ namespace TorannMagic
             {
                 return;
             }
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(moteDef, map, loc, 1.9f * scale, rotationRate, velocityAngle, velocity, lookAngle, Mathf.Max(0f, solidTime)))
+            {
+                return;
+            }
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(moteDef, null);
             moteThrown.Scale = 1.9f * scale;
             moteThrown.rotationRate = rotationRate;
@@ -93,11 +97,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-60, 60);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.6f, 0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_ManaPuff, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_ManaPuff, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-60, 60);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.6f, 0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -108,11 +117,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(300, 600);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(-0.6f, -0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_ManaPuff, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_ManaPuff, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(300, 600);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(-0.6f, -0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -123,11 +137,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(0, 30);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(.75f, 2.5f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Note, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Note, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(0, 30);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(.75f, 2.5f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -213,11 +232,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(150, 200);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(-0.35f, -0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Enchanting, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Enchanting, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(150, 200);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(-0.35f, -0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -228,11 +252,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(150, 200);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.35f, 0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Casting, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Casting, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(150, 200);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.35f, 0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -243,11 +272,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(150, 200);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.35f, 0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_AntiCasting, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_AntiCasting, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(150, 200);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.35f, 0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -258,11 +292,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(150, 250);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.35f, 0.75f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_SpiritCasting, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_SpiritCasting, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(150, 250);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.35f, 0.75f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -273,11 +312,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-60, 60);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.4f, 0.5f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Siphon, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Siphon, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-60, 60);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.4f, 0.5f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -288,11 +332,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-5, 5);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(2f, 3f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Bolt, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Bolt, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-5, 5);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(2f, 3f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -303,11 +352,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-60, 60);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.4f, 0.5f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Poison, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Poison, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-60, 60);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.4f, 0.5f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -396,11 +450,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-60, 60);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(0.2f, 0.3f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Regen, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Regen, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-60, 60);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(0.2f, 0.3f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -427,11 +486,16 @@ namespace TorannMagic
             {
                 return;
             }
+            float rot = (float)Rand.Range(-60, 60);
+            float angle = (float)Rand.Range(0, 360);
+            float speed = Rand.Range(1f, 2f);
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_BloodSquirt, map, loc, 1.9f * scale, rot, angle, speed))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_BloodSquirt, null);
             moteThrown.Scale = 1.9f * scale;
-            moteThrown.rotationRate = (float)Rand.Range(-60, 60);
+            moteThrown.rotationRate = rot;
             moteThrown.exactPosition = loc;
-            moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(1f, 2f));
+            moteThrown.SetVelocity(angle, speed);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -448,6 +512,8 @@ namespace TorannMagic
             {
                 return;
             }
+            if (TM_FleckBatchSystem.TrySpawnBatchFleck(TorannMagicDefOf.Mote_Shadow, map, loc, 1.9f * scale, rotationRate, directionAngle, velocity))
+                return;
             MoteThrown moteThrown = (MoteThrown)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Shadow, null);
             moteThrown.Scale = 1.9f * scale;
             moteThrown.rotationRate = rotationRate;

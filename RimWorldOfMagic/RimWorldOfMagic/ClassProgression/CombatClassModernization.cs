@@ -17,16 +17,17 @@ namespace TorannMagic.ClassProgression
         private Dictionary<Pawn, int> umbralEclipseReadyTick = new Dictionary<Pawn, int>();
         private Dictionary<Pawn, int> bloodBottleReadyTick = new Dictionary<Pawn, int>();
         private Dictionary<Pawn, int> soloDemonReadyTick = new Dictionary<Pawn, int>();
+        private Dictionary<Pawn, int> harmonizePsyfocusReadyTick = new Dictionary<Pawn, int>();
 
-        private List<Pawn> tmpPawns1, tmpPawns2, tmpPawns3, tmpPawns4, tmpPawns5;
-        private List<int> tmpInts1, tmpInts2, tmpInts3, tmpInts4, tmpInts5;
+        private List<Pawn> tmpPawns1, tmpPawns2, tmpPawns3, tmpPawns4, tmpPawns5, tmpPawns6;
+        private List<int> tmpInts1, tmpInts2, tmpInts3, tmpInts4, tmpInts5, tmpInts6;
 
         public GameComponent_CombatClassModernization(Game game)
         {
         }
 
         public static GameComponent_CombatClassModernization CurrentState
-            => Current.Game?.GetComponent<GameComponent_CombatClassModernization>();
+            => Current.Game?.components != null ? Current.Game.GetComponent<GameComponent_CombatClassModernization>() : null;
 
         public bool IsMortalGuiseActive(Pawn pawn)
             => pawn != null && lichMortalGuisePawns != null && lichMortalGuisePawns.Contains(pawn);
@@ -59,6 +60,9 @@ namespace TorannMagic.ClassProgression
 
         public int SoloDemonReady(Pawn p) => GetReadyTick(soloDemonReadyTick, p);
         public void SetSoloDemonReady(Pawn p, int tick) { if (p != null) (soloDemonReadyTick ??= new Dictionary<Pawn, int>())[p] = tick; }
+
+        public int HarmonizePsyfocusReady(Pawn p) => GetReadyTick(harmonizePsyfocusReadyTick, p);
+        public void SetHarmonizePsyfocusReady(Pawn p, int tick) { if (p != null) (harmonizePsyfocusReadyTick ??= new Dictionary<Pawn, int>())[p] = tick; }
 
         public override void GameComponentTick()
         {
@@ -106,6 +110,7 @@ namespace TorannMagic.ClassProgression
             Scribe_Collections.Look(ref umbralEclipseReadyTick, "umbralEclipseReadyTick", LookMode.Reference, LookMode.Value, ref tmpPawns3, ref tmpInts3);
             Scribe_Collections.Look(ref bloodBottleReadyTick, "bloodBottleReadyTick", LookMode.Reference, LookMode.Value, ref tmpPawns4, ref tmpInts4);
             Scribe_Collections.Look(ref soloDemonReadyTick, "soloDemonReadyTick", LookMode.Reference, LookMode.Value, ref tmpPawns5, ref tmpInts5);
+            Scribe_Collections.Look(ref harmonizePsyfocusReadyTick, "harmonizePsyfocusReadyTick", LookMode.Reference, LookMode.Value, ref tmpPawns6, ref tmpInts6);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 lichMortalGuisePawns ??= new HashSet<Pawn>();
@@ -115,6 +120,7 @@ namespace TorannMagic.ClassProgression
                 umbralEclipseReadyTick ??= new Dictionary<Pawn, int>();
                 bloodBottleReadyTick ??= new Dictionary<Pawn, int>();
                 soloDemonReadyTick ??= new Dictionary<Pawn, int>();
+                harmonizePsyfocusReadyTick ??= new Dictionary<Pawn, int>();
             }
         }
     }
@@ -499,6 +505,9 @@ namespace TorannMagic.ClassProgression
                     cmd.Disable(Tr("TM_BloodBottle_NeedPool", "Requires at least 45 Blood Magic."));
                 yield return cmd;
             }
+
+            foreach (Gizmo dlcGizmo in DLC.DeepDlcExpansions.GetGizmos(pawn))
+                yield return dlcGizmo;
 
             if (!ClassProgressionFeature.Enabled) yield break;
 

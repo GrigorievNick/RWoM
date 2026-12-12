@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.66"
+      "version": "1.7.2.67"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.2"
+      "version": "1.7.2.3"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.23"
+      "version": "1.7.2.24"
     }
   ],
   "history": [
@@ -752,6 +752,30 @@
         "integrations"
       ],
       "note": "Add 8 Colony Atlas satellite clusters (Standalone: VGE/Odyssey, VPE, CE, Royalty 13-node diplomacy branch, Jewelry; Anchored: Kure, Giddy-Up, Simple Sidearms)"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.7.2.3",
+      "components": [
+        "core"
+      ],
+      "note": "Mega-Update 1.7: Core SDK v2 event bus (RWoMEvents) and unified resource provider registry (TMResource)"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.7.2.24",
+      "components": [
+        "integrations"
+      ],
+      "note": "Mega-Update 1.7: Royalty evacuation lodgers, Multiplayer 1.7 sync, CE armor scaling, Achievements, RimHUD/Numbers/DeepStorage/Hospitality/DBH integrations, and 5 new Colony Atlas clusters"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.7.2.67",
+      "components": [
+        "content"
+      ],
+      "note": "Mega-Update 1.7: 23 core/DLC/Waylith fixes, Tactical HUD & Ability Bar 2.0, Golem Grimoire & Magical Implants, Classes 2.0 & Arcane Economy 2.0, Save Diet, FleckSystem batching, and Deep DLC expansions"
     }
   ]
 }

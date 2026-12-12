@@ -18,8 +18,8 @@
         <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
-        <staminaRegenOffset>0.25</staminaRegenOffset>
-        <maxStaminaOffset>0.15</maxStaminaOffset>
+        <spRegenRate>0.25</spRegenRate>
+        <maxSP>0.15</maxSP>
       </li>
     </comps>
     <stages>
@@ -47,8 +47,8 @@
         <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
-        <mightCooldownOffset>-0.12</mightCooldownOffset>
-        <staminaRegenOffset>0.15</staminaRegenOffset>
+        <coolDown>-0.12</coolDown>
+        <spRegenRate>0.15</spRegenRate>
       </li>
     </comps>
     <stages>
@@ -76,8 +76,7 @@
         <showRemainingTime>true</showRemainingTime>
       </li>
       <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
-        <mightPowerOffset>0.15</mightPowerOffset>
-        <arcaneDamageOffset>0.15</arcaneDamageOffset>
+        <arcaneDmg>0.15</arcaneDmg>
       </li>
     </comps>
     <stages>
