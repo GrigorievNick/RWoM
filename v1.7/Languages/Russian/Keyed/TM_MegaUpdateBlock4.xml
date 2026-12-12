@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Гримуар Голема -->
+  <TM_GolemGrimoire_Title>Гримуар Голема</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>Открыть 3-колоночный Гримуар Голема: живой многослойный мини-вид голема, полная схема установленных и отсутствующих улучшений, а также заказ недостающих компонентов на верстаках колонии в 1 клик.</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>В колонии нет доступных големов.</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>АКТИВЕН</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>В ПОКОЕ</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>Имя</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>Боевой вид</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>Примерка</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>Север</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>Восток</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>Юг</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>Запад</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>Пробуждение...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>Энергия</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>Целостность корпуса</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>повреждено узлов: {0}</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>Улучшения</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>Броня</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>Работы</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>Есть</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>Нет</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>Ядро</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>Оружие</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>Броня</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>Модули</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>Слот</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>Заменит</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>РЕМОНТ</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>Вкл.</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>Ядро и Энергия</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>Вооружение и Конечности</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>Броня и Каркас</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>Особый модуль</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>Выберите модуль улучшения, чтобы проверить требования и заказать недостающие компоненты на верстаках.</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>Текущий уровень</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>в очереди: {0}</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>Восстанавливает утраченные части корпуса</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>Изучено</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>Нужно исследование: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>Нужен верстак: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>Занимает слот [{0}] вместо {1} (при установке заменит его).</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>Компоненты и запасы колонии</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>Физические ресурсы не требуются.</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>Заказать x{0}: {1}</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>В очереди ({0}/{1}) — показать {2}</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>Алтарь покоя недоступен</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>Нет прямого рецепта улучшения</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>Макс. уровень уже в очереди</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>Достигнут максимальный уровень</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>Недоступно</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>Заказать улучшение и отозвать голема</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>Заказать установку на голема</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>Заказать компоненты ({0}) + установку</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>Все крафтовые компоненты в наличии или заказаны</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>Нет</TM_None>
+  <TM_Clear>Сброс</TM_Clear>
+  <TM_Filter_All>Все</TM_Filter_All>
+  <TM_LevelShort>Ур.</TM_LevelShort>
+
+  <!-- Магические импланты и Арканный имплантатор -->
+  <TM_ImplantStat_MaxMP>Макс. мана</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>Регенерация маны</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>Макс. выносливость</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>Регенерация выносливости</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>Перезарядка способностей</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>Затраты маны</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>Затраты выносливости</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>Сила магии и приёмов</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>Магическое сопротивление</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>Прирост опыта класса</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>Шанс обнуления перезарядки</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>Раскрывает невидимых врагов в радиусе {0} кл.</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>Очищает Мана-недуг и Магическое истощение</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>Ускоряет вывод толерантности к зельям и Сирриуму</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>Арканное вживление...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>Мгновенно вживить любой протез, бионику, архотек или орган колонисту магией — 100% успех, без операционной, без медикаментов и без наркозной комы.</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>Мгновенно вживить базовый протез, природный орган или магический имплант I–II тира — 100% успех, без операционной, без медикаментов и без наркозной комы.</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>Использовать {0}</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>На складах колонии нет подходящих имплантов.</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>Арканное вживление (доступно: {0})...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>Ни один дееспособный колонист не может подойти к имплантатору.</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>Восстановить утраченное!</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>Нет доступных колонистов с подходящей частью тела для {0}.</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0} магически вживил(а) {1} ({2}: {3}).</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>Маг</TM_MageTag>
+
+  <!-- Магические круги и Порталы -->
+  <TM_CircleStat_SuccessBonus>Бонус к успеху ритуала</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>Резонанс материала круга повышает шанс успешного проведения ритуала.</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>Экономия реагентов</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>Доля ингредиентов ритуала, сохраняемая проводящей инкрустацией круга.</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>Бонус длительности ритуала</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>Увеличивает длительность погодных и мировых эффектов, вызванных на круге.</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>Снижение затрат маны</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>Уменьшает суммарный расход маны участвующих магов.</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>Бонус мощи ритуала</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>Усиливает очки и масштаб событий, вызываемых ритуалом.</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>Вместимость: до {0} магов · Готово магов на карте: {1} ({2} MP)</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>успех</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>реагенты</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>длительность</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>мощь</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>Резонанс материала</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>Очередь ритуалов приостановлена игроком ({0})</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>К выходу</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>Переместить камеру к связанной точке назначения портала.</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>Зарядить портал ({0}%)</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>Направить мага колонии для зарядки портала (5% за 1 переход пешки, 10% для отправки склада).</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>Отправить склад</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>Телепортировать предметы из зоны портала в точку назначения (нужно минимум 10% заряда).</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>Требуется минимум 10% заряда портала</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>Закрыть портал</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>Направить мага колонии для разрыва активной связи портала.</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>На карте нет доступного мага колонии для этой команды портала.</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>Арканный заряд: {0}% (готово переходов: {1})</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>Связан с точкой: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>Не связан — выберите Арканиста с заклинанием «Врата» для привязки.</TM_PortalInspect_Unlinked>
+</LanguageData>

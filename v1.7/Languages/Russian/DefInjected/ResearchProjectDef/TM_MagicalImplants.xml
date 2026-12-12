@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneProstheticsRD.label>магическое протезирование</TM_ArcaneProstheticsRD.label>
+  <TM_ArcaneProstheticsRD.description>Применение рунической гравировки, контуров из магицита и связок из манаткани для создания магических протезов конечностей, арканных замен внутренних органов и одноразового Малого арканного имплантатора, вживляющего протезы без операционной и наркозной комы.</TM_ArcaneProstheticsRD.description>
+
+  <TM_SovereignImplantsRD.label>суверенная аркано-бионика</TM_SovereignImplantsRD.label>
+  <TM_SovereignImplantsRD.description>Высшая инженерия аркаллеума и астральных ядер: открывает суверенные маго-руки, ноги странника, очи провидца, мана-сердца лей-линий и Великий арканный имплантатор, способный мгновенно вживить любую бионику или архотек-имплант.</TM_SovereignImplantsRD.description>
+</LanguageData>

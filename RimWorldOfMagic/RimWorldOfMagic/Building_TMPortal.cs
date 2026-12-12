@@ -10,7 +10,6 @@ using RimWorld;
 
 namespace TorannMagic
 {
-    [StaticConstructorOnStartup]
     public class Building_TMPortal : Building
     {
         private bool isPaired = false;
@@ -23,15 +22,17 @@ namespace TorannMagic
         private float portalEnergyCost = .02f;
 
         private static readonly Vector2 BarSize = new Vector2(1.2f, 0.2f);
-        private static readonly Material EnergyBarFilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.0f, 0.0f, 1f), false);
-        private static readonly Material EnergyBarUnfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.4f, 0.4f, 0.4f), false);
         private static List<IntVec3> portableCells = new List<IntVec3>();
 
-        private static readonly Material portalMat_1 = MaterialPool.MatFrom("Motes/portal_swirl1", false);
-        private static readonly Material portalMat_2 = MaterialPool.MatFrom("Motes/portal_swirl2", false);
-        private static readonly Material portalMat_3 = MaterialPool.MatFrom("Motes/portal_swirl3", false);
-        private static readonly Material portalMat_4 = MaterialPool.MatFrom("Motes/portal_swirl4", false);
-        private static readonly Material portalMat_5 = MaterialPool.MatFrom("Motes/portal_swirl5", false);
+        [StaticConstructorOnStartup]
+        private static class PortalMaterials
+        {
+            internal static readonly Material Portal1 = MaterialPool.MatFrom("Motes/portal_swirl1", false);
+            internal static readonly Material Portal2 = MaterialPool.MatFrom("Motes/portal_swirl2", false);
+            internal static readonly Material Portal3 = MaterialPool.MatFrom("Motes/portal_swirl3", false);
+            internal static readonly Material Portal4 = MaterialPool.MatFrom("Motes/portal_swirl4", false);
+            internal static readonly Material Portal5 = MaterialPool.MatFrom("Motes/portal_swirl5", false);
+        }
         private int matRng = 0;
         private float matMagnitude = 0;
 
@@ -172,6 +173,113 @@ namespace TorannMagic
                     defaultLabel = "TM_CommandMakePortalStockpileLabel".Translate()
                 };
             }
+            if (isPaired && PortalDestinationMap != null && PortalDestinationPosition.IsValid)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_JumpDestLabel", "Jump to Exit"),
+                    defaultDesc = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_JumpDestDesc", "Move camera to the paired portal destination."),
+                    icon = ContentFinder<Texture2D>.Get("UI/recall", false) ?? ContentFinder<Texture2D>.Get("UI/teleport", true),
+                    action = () => CameraJumper.TryJump(new RimWorld.Planet.GlobalTargetInfo(PortalDestinationPosition, PortalDestinationMap))
+                };
+            }
+            if (isPaired && base.Faction == Faction.OfPlayer && Spawned)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_ChargeGizmoLabel", "Charge Portal ({0}%)", Mathf.RoundToInt(arcaneEnergyCur * 100f)),
+                    defaultDesc = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_ChargeGizmoDesc", "Assign a colony mage to channel mana into this portal (5% charge per trip, 10% for stockpile transfer)."),
+                    icon = ContentFinder<Texture2D>.Get("UI/transfermana", false) ?? ContentFinder<Texture2D>.Get("UI/siphonmana", true),
+                    action = () => OpenPortalMageFloatMenu("ChargePortal", requireMana: 0.05f)
+                };
+
+                Command_Action sendStockpileCmd = new Command_Action
+                {
+                    defaultLabel = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_SendStockpileLabel", "Teleport Stockpile"),
+                    defaultDesc = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_SendStockpileDesc", "Teleport items stored in the portal's stockpile zone to the paired destination (requires at least 10% charge)."),
+                    icon = ContentFinder<Texture2D>.Get("UI/foldreality", false) ?? ContentFinder<Texture2D>.Get("UI/teleport", true),
+                    action = () => OpenPortalMageFloatMenu("PortalStockpile", requireMana: 0f, allowNonMage: true)
+                };
+                if (arcaneEnergyCur < 0.1f)
+                {
+                    sendStockpileCmd.Disable(Golems.GolemComponentOrderPlanner.Tr("TM_Portal_Need10PctCharge", "Requires at least 10% portal charge"));
+                }
+                yield return sendStockpileCmd;
+
+                yield return new Command_Action
+                {
+                    defaultLabel = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_SeverLabel", "Close Portal"),
+                    defaultDesc = Golems.GolemComponentOrderPlanner.Tr("TM_Portal_SeverDesc", "Assign a colony mage to sever this portal's active link."),
+                    icon = ContentFinder<Texture2D>.Get("UI/dispel", false) ?? TexCommand.ClearPrioritizedWork,
+                    action = () => OpenPortalMageFloatMenu("DeactivatePortal", requireMana: 0f)
+                };
+            }
+        }
+
+        private void OpenPortalMageFloatMenu(string jobDefName, float requireMana, bool allowNonMage = false)
+        {
+            if (Map?.mapPawns?.FreeColonistsSpawned == null) return;
+            var opts = new List<FloatMenuOption>();
+            foreach (Pawn p in Map.mapPawns.FreeColonistsSpawned)
+            {
+                if (p == null || p.Dead || p.Downed) continue;
+                CompAbilityUserMagic comp = p.GetCompAbilityUserMagic();
+                if (!allowNonMage && (comp == null || !comp.IsMagicUser)) continue;
+                if (!p.CanReach(this, PathEndMode.InteractionCell, Danger.Some)) continue;
+                if (!allowNonMage && requireMana > 0f && (comp.Mana == null || comp.Mana.CurLevel < requireMana)) continue;
+
+                Pawn captured = p;
+                string extra = (!allowNonMage && comp?.Mana != null) ? $" ({comp.Mana.CurLevel * 100f:F0} MP)" : "";
+                opts.Add(new FloatMenuOption(captured.LabelShortCap + extra, () =>
+                {
+                    TM_SyncedCommands.PortalDispatchJob(captured, this, jobDefName);
+                }));
+            }
+            if (opts.Count == 0)
+            {
+                Messages.Message(
+                    Golems.GolemComponentOrderPlanner.Tr("TM_Portal_NoCapableMage", "No reachable colonist mage available for this portal command."),
+                    MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (opts.Count == 1)
+            {
+                opts[0].action();
+                return;
+            }
+            Find.WindowStack?.Add(new FloatMenu(opts));
+        }
+
+        public override string GetInspectString()
+        {
+            var sb = new System.Text.StringBuilder();
+            string baseStr = Current.Game?.questManager != null ? base.GetInspectString() : InspectStringPartsFromComps();
+            if (!string.IsNullOrEmpty(baseStr))
+                sb.AppendLine(baseStr);
+
+            int chargePct = Mathf.RoundToInt(arcaneEnergyCur * 100f);
+            int trips = Mathf.FloorToInt((arcaneEnergyCur + 0.0001f) / 0.05f);
+            sb.AppendLine(Golems.GolemComponentOrderPlanner.Tr(
+                "TM_PortalInspect_Charge",
+                "Arcane charge: {0}% ({1} travel jumps ready)",
+                chargePct, trips));
+
+            if (isPaired && PortalDestinationMap != null)
+            {
+                string destLabel = PortalDestinationMap.Parent?.LabelCap ?? ("Map #" + PortalDestinationMap.uniqueID);
+                sb.AppendLine(Golems.GolemComponentOrderPlanner.Tr(
+                    "TM_PortalInspect_Linked",
+                    "Linked destination: {0} {1}",
+                    destLabel, PortalDestinationPosition.ToString()));
+            }
+            else
+            {
+                sb.AppendLine(Golems.GolemComponentOrderPlanner.Tr(
+                    "TM_PortalInspect_Unlinked",
+                    "Unlinked — select an Arcanist trained in Fold Reality to pair."));
+            }
+
+            return GenText.TrimEndNewlines(sb.ToString());
         }
 
         private void MakeMatchingStockpile()
@@ -354,23 +462,23 @@ namespace TorannMagic
                 matrix.SetTRS(vector, Quaternion.AngleAxis(angle, Vector3.up), s);
                 if (matRng == 0)
                 {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, Building_TMPortal.portalMat_1, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, PortalMaterials.Portal1, 0);
                 }
                 else if (matRng == 1)
                 {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, Building_TMPortal.portalMat_2, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, PortalMaterials.Portal2, 0);
                 }
                 else if (matRng == 2)
                 {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, Building_TMPortal.portalMat_3, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, PortalMaterials.Portal3, 0);
                 }
                 else if (matRng == 3)
                 {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, Building_TMPortal.portalMat_4, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, PortalMaterials.Portal4, 0);
                 }
                 else
                 {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, Building_TMPortal.portalMat_5, 0);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, PortalMaterials.Portal5, 0);
                 }
             }
         }

@@ -69,7 +69,7 @@
     <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemThreatRange</workerClass>
     <sortable>true</sortable>
     <headerIcon>UI/Icons/Animal/Hunt</headerIcon>
-    <headerTip></headerTip>
+    <headerTip>Threat detection radius (cells) within which the golem engages hostile targets</headerTip>
   </PawnColumnDef>
   
   <PawnColumnDef>
@@ -77,7 +77,7 @@
     <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemRestPercent</workerClass>
     <sortable>true</sortable>
     <headerIcon>UI/Icons/Animal/FollowDrafted</headerIcon>
-    <headerTip></headerTip>
+    <headerTip>Energy threshold below which the golem returns to its dormant workstation to recharge</headerTip>
   </PawnColumnDef>
   
   <PawnColumnDef>
@@ -85,7 +85,7 @@
     <workerClass>TorannMagic.Golems.PawnColumnWorker_GolemAwakenPercent</workerClass>
     <sortable>true</sortable>
     <headerIcon>UI/Designators/ReleaseToTheWild</headerIcon>
-    <headerTip></headerTip>
+    <headerTip>Energy threshold at which a dormant golem automatically re-awakens</headerTip>
   </PawnColumnDef>
 
 </Defs>

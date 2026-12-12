@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GolemGrimoire_Title>Гримуар Голема</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>Відкрити 3-колонковий Гримуар Голема: живий багатошаровий міні-вигляд голема, повна схема покращень та замовлення відсутніх компонентів на верстатах колонії в 1 клік.</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>У колонії немає доступних големів.</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>АКТИВНИЙ</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>У СПОКОЇ</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>Ім'я</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>Бойовий вигляд</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>Примірка</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>Північ</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>Схід</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>Південь</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>Захід</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>Пробудження...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>Енергія</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>Цілісність корпусу</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>пошкоджено вузлів: {0}</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>Покращення</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>Броня</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>Роботи</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>Встановлено</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>Відсутні</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>Ядро</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>Зброя</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>Броня</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>Модулі</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>Слот</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>Замінить</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>РЕМОНТ</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>Увімк.</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>Ядро та Енергія</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>Озброєння та Кінцівки</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>Броня та Каркас</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>Особливий модуль</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>Оберіть модуль покращення для перегляду вимог і замовлення компонентів.</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>Поточний рівень</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>у черзі: {0}</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>Відновлює втрачені частини корпусу</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>Досліджено</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>Потрібне дослідження: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>Потрібен верстат: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>Займає слот [{0}] замість {1} (замінить його).</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>Компоненти та запаси колонії</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>Фізичні ресурси не потрібні.</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>Замовити x{0}: {1}</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>У черзі ({0}/{1}) — показати {2}</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>Вівтар спокою недоступний</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>Немає прямого рецепта покращення</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>Макс. рівень вже у черзі</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>Досягнуто максимального рівня</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>Недоступно</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>Замовити покращення та відкликати голема</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>Замовити встановлення на голема</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>Замовити компоненти ({0}) + встановлення</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>Усі компоненти є в наявності або замовлені</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>Немає</TM_None>
+  <TM_Clear>Скинути</TM_Clear>
+  <TM_Filter_All>Усі</TM_Filter_All>
+  <TM_LevelShort>Рів.</TM_LevelShort>
+  <TM_ImplantStat_MaxMP>Макс. мана</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>Регенерація мани</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>Макс. витривалість</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>Регенерація витривалості</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>Перезарядка здібностей</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>Витрати мани</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>Витрати витривалості</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>Сила магії та прийомів</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>Магічний опір</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>Приріст досвіду класу</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>Шанс обнулення перезарядки</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>Виявляє невидимих ворогів у радіусі {0} кл.</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>Очищує Мана-недугу та Магічне виснаження</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>Прискорює спад толерантності до зіль і Сиріуму</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>Арканне вживлення...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>Миттєво вживити будь-який протез, біоніку, архотек або орган магією — 100% успіх, без операційної, медикаментів і наркозної коми.</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>Миттєво вживити базовий протез, природний орган або магічний імплант I–II тиру — 100% успіх, без операційної та наркозної коми.</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>Використати {0}</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>На складах колонії немає відповідних імплантів.</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>Арканне вживлення (доступно: {0})...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>Жоден дієздатний колоніст не може дістатися імплантатора.</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>Відновити втрачене!</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>Немає доступних колоністів із відповідною частиною тіла для {0}.</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0} магічно вживив(ла) {1} ({2}: {3}).</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>Маг</TM_MageTag>
+  <TM_CircleStat_SuccessBonus>Бонус успіху ритуалу</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>Резонанс матеріалу кола підвищує шанс успіху ритуалу.</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>Економія реагентів</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>Частка інгредієнтів ритуалу, яку зберігає інкрустація кола.</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>Бонус тривалості ритуалу</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>Збільшує тривалість погодних і світових умов, викликаних на колі.</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>Зменшення витрат мани</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>Зменшує сумарні витрати мани магів-учасників.</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>Бонус потужності ритуалу</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>Підсилює масштаб подій ритуалу.</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>Місткість: до {0} магів · Готово магів на мапі: {1} ({2} MP)</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>успіх</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>реагенти</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>тривалість</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>міць</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>Резонанс матеріалу</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>Чергу ритуалів призупинено гравцем ({0})</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>До виходу</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>Перемістити камеру до пов'язаної точки призначення порталу.</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>Зарядити портал ({0}%)</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>Призначити мага колонії для заряджання порталу (5% за перехід, 10% для складу).</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>Телепортувати склад</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>Відправити предмети із зони порталу до точки призначення (потрібно щонайменше 10% заряду).</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>Потрібно щонайменше 10% заряду порталу</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>Закрити портал</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>Призначити мага колонії для розірвання зв'язку порталу.</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>На мапі немає доступного мага колонії для цієї дії.</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>Арканний заряд: {0}% (готово переходів: {1})</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>Пов'язано з точкою: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>Не пов'язано — оберіть Арканіста із закляттям «Брама».</TM_PortalInspect_Unlinked>
+</LanguageData>

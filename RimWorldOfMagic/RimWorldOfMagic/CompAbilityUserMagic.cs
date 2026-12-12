@@ -6827,6 +6827,12 @@ namespace TorannMagic
             if (applyOriginalBody)
                 ClassProgression.WeatherMageEffects.UpdateSkyResonance(this.Pawn);
             ClassProgression.WeatherMageEffects.ApplyMagicAttributeBonuses(this.Pawn, ref _mpRegenRate, ref _xpGain);
+            if (applyOriginalBody)
+            {
+                Implants.ArcaneImplantUtility.ApplyMagicBonuses(
+                    this.Pawn, ref _maxMP, ref _mpRegenRate, ref _coolDown, ref _mpCost,
+                    ref _arcaneRes, ref _arcaneDmg, ref _xpGain, ref _arcalleumCooldown);
+            }
 
             if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_BoundlessTD))
             {

@@ -321,5 +321,116 @@ namespace TorannMagic
         {
             if (actor?.Map != null) WeatherMageEffects.DismissActiveFront(actor.Map, actor);
         }
+
+        // ==================== GOLEM GRIMOIRE & COMPONENT ORDERS ====================
+
+        private static Golems.Building_TMGolemBase ResolveGolemWorkstation(Thing target, out Golems.TMPawnGolem activeGolem)
+        {
+            activeGolem = null;
+            if (target is Golems.Building_TMGolemBase st)
+            {
+                activeGolem = st.GolemPawn != null && st.GolemPawn.Spawned ? st.GolemPawn : null;
+                return st;
+            }
+            if (target is Golems.TMPawnGolem gp)
+            {
+                activeGolem = gp;
+                return gp.Golem?.InnerWorkstation ?? gp.Golem?.dormantThing;
+            }
+            return null;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void GolemToggleActiveState(Thing golemOrStation)
+        {
+            if (golemOrStation is Golems.TMPawnGolem gp && gp.Spawned)
+            {
+                gp.RequestDeactivate();
+            }
+            else if (golemOrStation is Golems.Building_TMGolemBase st && st.Spawned)
+            {
+                st.ToggleActivation();
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void GolemSetUpgradeEnabled(Thing golemOrStation, string upgradeDefName, bool enabled)
+        {
+            if (string.IsNullOrEmpty(upgradeDefName)) return;
+            Golems.CompGolem comp = (golemOrStation as Golems.TMPawnGolem)?.Golem
+                ?? (golemOrStation as Golems.Building_TMGolemBase)?.GolemComp;
+            Golems.TM_GolemUpgrade upg = comp?.Upgrades?.FirstOrDefault(u => u?.golemUpgradeDef?.defName == upgradeDefName);
+            if (upg == null || upg.currentLevel <= 0) return;
+            upg.enabled = enabled;
+            if (comp.PawnGolem is Golems.TMHollowGolem hollow)
+            {
+                hollow.PostGolemActivate();
+            }
+            comp.PawnGolem?.ValidRangedVerbs(forceUpdate: true);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void GolemOrderComponentOnTable(Thing worktableThing, string producerRecipeDefName, int itemsNeeded)
+        {
+            if (!(worktableThing is Building_WorkTable worktable) || string.IsNullOrEmpty(producerRecipeDefName) || itemsNeeded <= 0) return;
+            RecipeDef rec = DefDatabase<RecipeDef>.GetNamedSilentFail(producerRecipeDefName);
+            if (rec == null) return;
+            Golems.GolemComponentOrderPlanner.QueueComponentOrder(worktable, rec, itemsNeeded);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void GolemQueueUpgrade(Thing golemOrStation, string upgradeDefName, bool recallIfActive)
+        {
+            if (string.IsNullOrEmpty(upgradeDefName)) return;
+            var upgDef = DefDatabase<TMDefs.TM_GolemUpgradeDef>.GetNamedSilentFail(upgradeDefName);
+            if (upgDef == null) return;
+            Golems.Building_TMGolemBase station = ResolveGolemWorkstation(golemOrStation, out Golems.TMPawnGolem activeGolem);
+            if (station == null) return;
+            if (Golems.GolemComponentOrderPlanner.QueueGolemUpgradeBill(station, upgDef)
+                && recallIfActive && activeGolem != null && activeGolem.Spawned)
+            {
+                activeGolem.RequestDeactivate();
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void GolemOrderAllAndQueueUpgrade(Thing golemOrStation, string upgradeDefName, bool recallIfActive)
+        {
+            if (string.IsNullOrEmpty(upgradeDefName)) return;
+            var upgDef = DefDatabase<TMDefs.TM_GolemUpgradeDef>.GetNamedSilentFail(upgradeDefName);
+            if (upgDef == null) return;
+            Golems.Building_TMGolemBase station = ResolveGolemWorkstation(golemOrStation, out Golems.TMPawnGolem activeGolem);
+            if (station == null) return;
+            Golems.GolemComponentOrderPlanner.OrderAllMissingAndQueueUpgrade(station, upgDef, out bool queued);
+            if (queued && recallIfActive && activeGolem != null && activeGolem.Spawned)
+            {
+                activeGolem.RequestDeactivate();
+            }
+        }
+
+        // ==================== ARCANE IMPLANTER & PORTAL GIZMOS ====================
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void OrderArcaneImplanterJob(Pawn caster, Thing implanter, Thing implantItem, Pawn recipient, int bodyPartIndex)
+        {
+            if (caster == null || implanter == null || implantItem == null || recipient == null || bodyPartIndex < 0)
+                return;
+            JobDef jDef = DefDatabase<JobDef>.GetNamedSilentFail("TM_UseArcaneImplanter");
+            if (jDef == null || caster.jobs == null) return;
+            var job = JobMaker.MakeJob(jDef, implanter, implantItem, recipient);
+            job.count = bodyPartIndex;
+            caster.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PortalDispatchJob(Pawn actor, Thing portalThing, string jobDefName)
+        {
+            if (actor?.jobs == null || !(portalThing is Building_TMPortal portal) || !portal.Spawned || string.IsNullOrEmpty(jobDefName))
+                return;
+            JobDef jDef = DefDatabase<JobDef>.GetNamedSilentFail(jobDefName);
+            if (jDef == null) return;
+            var job = JobMaker.MakeJob(jDef, portal);
+            actor.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
+        }
     }
 }

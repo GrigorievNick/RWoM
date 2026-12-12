@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GolemGrimoire_Title>Grimorio del Gólem</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>Abre el Grimorio del Gólem de 3 columnas: vista previa en vivo por capas, matriz completa de mejoras instaladas y faltantes, y pedido en 1 clic de componentes en los bancos de la colonia.</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>No hay gólems disponibles en la colonia.</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>ACTIVO</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>INACTIVO</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>Renombrar</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>Equipo de combate</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>Vista previa</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>Norte</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>Este</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>Sur</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>Oeste</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>Despertando...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>Energía</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>Integridad del chasis</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>{0} piezas dañadas</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>Mejoras</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>Armadura</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>Trabajos</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>Instaladas</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>Faltantes</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>Núcleo</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>Armas</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>Armadura</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>Especial</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>Ranura</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>Reemplaza</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>REPARAR</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>Activo</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>Núcleo y Energía</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>Armas y Extremidades</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>Armadura y Chasis</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>Módulo Especial</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>Selecciona un módulo de mejora para ver los requisitos y encargar componentes.</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>Nivel actual</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>{0} en cola</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>Restaura partes perdidas del chasis</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>Investigado</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>Requiere investigación: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>Construir banco: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>Comparte ranura [{0}] con {1} (al instalarlo lo reemplaza).</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>Componentes requeridos y almacén</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>No requiere ingredientes físicos.</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>Pedir x{0} en {1}</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>En cola ({0}/{1}) — Ir a {2}</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>Estación inactiva no disponible</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>Sin receta directa de mejora</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>Nivel máximo ya en cola</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>Nivel máximo alcanzado</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>No disponible</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>Encargar mejora y retirar gólem</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>Encargar mejora en el gólem</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>Pedir componentes ({0}) + Encargar mejora</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>Todos los componentes están listos o en cola</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>Ninguno</TM_None>
+  <TM_Clear>Limpiar</TM_Clear>
+  <TM_Filter_All>Todos</TM_Filter_All>
+  <TM_LevelShort>Nv.</TM_LevelShort>
+  <TM_ImplantStat_MaxMP>Maná máx.</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>Regen. de maná</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>Aguante máx.</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>Regen. de aguante</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>Enfriamiento de habilidades</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>Coste de maná</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>Coste de aguante</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>Poder arcano / marcial</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>Resistencia arcana</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>EXP de clase</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>Prob. de anular enfriamiento</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>Revela enemigos invisibles en {0} celdas</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>Purga Enfermedad de Maná y Debilidad Arcana</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>Acelera recuperación de tolerancia a pociones y Syrrium</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>Implantación arcana...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>Une al instante cualquier prótesis, biónica, arcotecnología u órgano mediante fusión arcana: 100% de éxito, sin cama quirúrgica, medicina ni coma anestésico.</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>Une al instante una prótesis básica, órgano natural o implante mágico de nivel I–II mediante fusión arcana: 100% de éxito y sin coma anestésico.</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>Usar {0}</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>No hay implantes compatibles en los almacenes.</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>Implantación arcana ({0} disponibles)...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>Ningún colono capaz puede alcanzar el implantador arcano.</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>¡Restaurar perdida!</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>Ningún colono alcanzable tiene una parte válida para {0}.</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0} unió {1} en {2} ({3}) mediante fusión arcana.</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>Mago</TM_MageTag>
+  <TM_CircleStat_SuccessBonus>Bono de éxito ritual</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>Bono de resonancia del material a la probabilidad de éxito del círculo mágico.</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>Reembolso de reactivos</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>Fracción de ingredientes preservados por el círculo.</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>Bono de duración ritual</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>Aumenta la duración de condiciones invocadas en este círculo.</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>Reducción de coste de maná</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>Reduce el maná drenado de los magos participantes.</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>Bono de magnitud ritual</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>Amplifica la potencia de eventos invocados en este círculo.</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>Capacidad: hasta {0} magos · Magos listos: {1} ({2} MP)</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>éxito</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>reactivos</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>duración</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>poder</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>Resonancia del material</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>Cola ritual pausada por el jugador ({0})</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>Ir a la salida</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>Mover la cámara al destino vinculado del portal.</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>Cargar portal ({0}%)</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>Asignar a un mago para canalizar maná en este portal (5% por viaje, 10% para almacén).</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>Teletransportar almacén</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>Enviar objetos de la zona del portal al destino vinculado (requiere 10% de carga).</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>Requiere al menos 10% de carga del portal</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>Cerrar portal</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>Asignar a un mago para cerrar el vínculo activo de este portal.</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>No hay ningún mago alcanzable disponible para esta orden.</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>Carga arcana: {0}% ({1} viajes listos)</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>Destino vinculado: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>Sin vincular — selecciona a un Arcanista con Pliegue de Realidad.</TM_PortalInspect_Unlinked>
+</LanguageData>

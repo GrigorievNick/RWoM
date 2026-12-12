@@ -520,6 +520,17 @@ namespace TorannMagic.Golems
             command_Despawn.action = RequestDeactivate;
             gizmoList.Add(command_Despawn);
 
+            if (base.Faction == Faction.OfPlayer && Golem != null)
+            {
+                gizmoList.Add(new Command_Action
+                {
+                    defaultLabel = GolemComponentOrderPlanner.Tr("TM_GolemGrimoire_Title", "Golem Grimoire"),
+                    defaultDesc = GolemComponentOrderPlanner.Tr("TM_GolemGrimoire_GizmoDesc", "Open the 3-column Golem Grimoire: inspect the live layered golem preview, browse all installed and missing upgrades, and queue missing crafted components on colony workbenches with 1 click."),
+                    icon = ContentFinder<Texture2D>.Get("Books/arcane", false) ?? ContentFinder<Texture2D>.Get("UI/golem_icon_new", true),
+                    action = () => Window_GolemGrimoire.OpenFor(this)
+                });
+            }
+
             TargetingParameters newParameters = new TargetingParameters();
             newParameters.canTargetLocations = true;
 

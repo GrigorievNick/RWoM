@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneImplanter_Lesser.label>малый арканный имплантатор</TM_ArcaneImplanter_Lesser.label>
+  <TM_ArcaneImplanter_Lesser.description>Одноразовая руническая печать сращивания, которая за секунды вживляет любой природный орган, базовый протез или магический имплант I–II тира силой арканного резонанса.\n\nНе требует операционной и медикаментов, даёт 100% успех без риска провала хирургии и не вводит колониста в суточную наркозную кому.</TM_ArcaneImplanter_Lesser.description>
+
+  <TM_ArcaneImplanter.label>великий арканный имплантатор</TM_ArcaneImplanter.label>
+  <TM_ArcaneImplanter.description>Одноразовая суверенная матрица из аркаллеума, способная мгновенно вживить ЛЮБОЙ протез, бионику, архотек, модовый имплант или замену органа.\n\nГарантирует 100% успех без операционного стола, медикаментов и наркозной комы — мгновенно запечатывая свежие раны ампутации прямо в бою.</TM_ArcaneImplanter.description>
+
+  <TM_RunicMageArm.label>рунная маго-рука</TM_RunicMageArm.label>
+  <TM_RunicMageArm.description>Шарнирный рунический протез руки (105% эффективности, -6% задержки прицеливания/каста, -5% перезарядки способностей).</TM_RunicMageArm.description>
+
+  <TM_AetherMageArm.label>эфирная маго-рука</TM_AetherMageArm.label>
+  <TM_AetherMageArm.description>Арканный протез руки из манаткани и нефрита (120% эффективности, -12% задержки каста/прицеливания, -8% перезарядки, +8% силы магии и приёмов).</TM_AetherMageArm.description>
+
+  <TM_SovereignMageArm.label>суверенная аркаллеум-рука</TM_SovereignMageArm.label>
+  <TM_SovereignMageArm.description>Мастерский протез руки из аркаллеума (135% эффективности, -18% задержки каста/прицеливания, -12% перезарядки, +15% силы магии и приёмов, +8% шанса обнуления перезарядки).</TM_SovereignMageArm.description>
+
+  <TM_RunicStriderLeg.label>рунная нога странника</TM_RunicStriderLeg.label>
+  <TM_RunicStriderLeg.description>Усиленный магицитом протез ноги (105% эффективности, +0.15 к скорости, +2 к уклонению).</TM_RunicStriderLeg.description>
+
+  <TM_AetherStriderLeg.label>эфирная нога странника</TM_AetherStriderLeg.label>
+  <TM_AetherStriderLeg.description>Протез ноги с волокнами манаткани (120% эффективности, +0.35 к скорости, +4 к уклонению, +15 кг грузоподъёмности).</TM_AetherStriderLeg.description>
+
+  <TM_SovereignStriderLeg.label>суверенная нога странника</TM_SovereignStriderLeg.label>
+  <TM_SovereignStriderLeg.description>Подвесной протез ноги из аркаллеума (135% эффективности, +0.55 к скорости, +7 к уклонению, +30 кг грузоподъёмности, -6% затрат выносливости).</TM_SovereignStriderLeg.description>
+
+  <TM_ArcaneOculus.label>око провидца</TM_ArcaneOculus.label>
+  <TM_ArcaneOculus.description>Кристаллическое око с рунами истинного зрения (125% зрения, +2 меткости стрельбы, +10% маг. сопротивления, раскрывает невидимых врагов в радиусе 14 клеток).</TM_ArcaneOculus.description>
+
+  <TM_SovereignOculus.label>суверенное око провидца</TM_SovereignOculus.label>
+  <TM_SovereignOculus.description>Астральное око, видящее потоки маны напрямую (140% зрения, +4 меткости, +18% маг. сопротивления, +10% опыта класса, раскрывает невидимых врагов в радиусе 22 клеток).</TM_SovereignOculus.description>
+
+  <TM_RunicSpine.label>рунный позвоночник</TM_RunicSpine.label>
+  <TM_RunicSpine.description>Зачарованный позвоночный столб (115% эффективности, +35 кг грузоподъёмности, +15% макс. выносливости и регенерации, +10% пси-чувствительности).</TM_RunicSpine.description>
+
+  <TM_SovereignSpine.label>суверенный лей-позвоночник</TM_SovereignSpine.label>
+  <TM_SovereignSpine.description>Спинной каркас из аркаллеума (130% эффективности, +60 кг грузоподъёмности, +25% макс. выносливости и регенерации, +10% макс. маны, +20% пси-чувствительности).</TM_SovereignSpine.description>
+
+  <TM_RunicHeart.label>рунное мана-сердце</TM_RunicHeart.label>
+  <TM_RunicHeart.description>Кристаллическое сердце, неуязвимое к инфарктам (110% кровообращения, +12% макс. маны, +15% регенерации маны).</TM_RunicHeart.description>
+
+  <TM_LeylineHeart.label>мана-сердце лей-линии</TM_LeylineHeart.label>
+  <TM_LeylineHeart.description>Суверенное ядро сердца из аркаллеума (125% кровообращения, +25% макс. маны, +30% регенерации маны, -8% затрат маны, очищает Магическое истощение).</TM_LeylineHeart.description>
+
+  <TM_AetherLung.label>эфирное лёгкое</TM_AetherLung.label>
+  <TM_AetherLung.description>Дыхательный орган из манаткани (120% дыхания, +25% защиты от токсинов, -8% затрат выносливости, +10% регенерации выносливости).</TM_AetherLung.description>
+
+  <TM_AlchemicalLiver.label>алхимическая печень</TM_AlchemicalLiver.label>
+  <TM_AlchemicalLiver.description>Зачарованный орган трансмутации (125% фильтрации крови, +20% защиты от токсинов, активно выводит Мана-недуг и толерантность к зельям маны и Сирриуму).</TM_AlchemicalLiver.description>
+
+  <TM_PurifierKidney.label>очищающая почка</TM_PurifierKidney.label>
+  <TM_PurifierKidney.description>Рунический орган фильтрации (125% фильтрации крови, +18% скорости выработки иммунитета, +10% маг. сопротивления).</TM_PurifierKidney.description>
+</LanguageData>

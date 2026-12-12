@@ -88,5 +88,13 @@
       <iconPath>Items/weapons/wand_arc</iconPath>
       <resourceReadoutRoot>true</resourceReadoutRoot>
     </ThingCategoryDef>
+
+	<ThingCategoryDef>
+      <defName>TM_MagicImplants</defName>
+      <label>magic prosthetics</label>
+      <parent>BodyPartsArtificial</parent>
+      <iconPath>Items/artifact_bracers_metal</iconPath>
+      <resourceReadoutRoot>true</resourceReadoutRoot>
+    </ThingCategoryDef>
 	
 </Defs>

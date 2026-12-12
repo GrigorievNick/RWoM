@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>арканная адаптация импланта</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>Остаточный резонанс лей-линий во время сращивания магически вживлённого импланта с живыми нервами. В отличие от хирургического наркоза, колонист остаётся в полном сознании и боевой готовности.</TM_ArcaneImplantAdaptationHD.description>
+
+  <TM_RunicMageArmHD.label>рунная маго-рука</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>Шарнирный протез руки с каналами из магицита, ускоряющий жесты заклинаний и гасящий отдачу оружия.</TM_RunicMageArmHD.description>
+
+  <TM_AetherMageArmHD.label>эфирная маго-рука</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>Протез руки из манаткани и нефрита, ускоряющий сотворение заклинаний, обращение с оружием и воинские удары.</TM_AetherMageArmHD.description>
+
+  <TM_SovereignMageArmHD.label>суверенная аркаллеум-рука</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>Мастерский протез руки из аркаллеума, резонирующий с потоками маны и дающий шанс мгновенно обнулить перезарядку способностей.</TM_SovereignMageArmHD.description>
+
+  <TM_RunicStriderLegHD.label>рунная нога странника</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>Усиленный магицитом протез ноги, повышающий скорость шага и уклонение.</TM_RunicStriderLegHD.description>
+
+  <TM_AetherStriderLegHD.label>эфирная нога странника</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>Арканный протез ноги с амортизацией из манаткани, облегчающий ношение тяжёлой брони.</TM_AetherStriderLegHD.description>
+
+  <TM_SovereignStriderLegHD.label>суверенная нога странника</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>Подвесной протез ноги из аркаллеума, повышающий скорость, уклонение, переносимый вес и экономию выносливости.</TM_SovereignStriderLegHD.description>
+
+  <TM_ArcaneOculusHD.label>око провидца</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>Гранёное кристаллическое око истинного зрения, повышающее меткость, сопротивление магии и раскрывающее невидимок поблизости.</TM_ArcaneOculusHD.description>
+
+  <TM_SovereignOculusHD.label>суверенное око провидца</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>Астральное око, напрямую воспринимающее течения маны и дающее широкое истинное зрение.</TM_SovereignOculusHD.description>
+
+  <TM_RunicSpineHD.label>рунный позвоночник</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>Зачарованный позвоночник, расширяющий запас выносливости и физическую силу.</TM_RunicSpineHD.description>
+
+  <TM_SovereignSpineHD.label>суверенный лей-позвоночник</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>Спинной каркас из аркаллеума, связывающий нервные меридианы с резервуаром выносливости и маны.</TM_SovereignSpineHD.description>
+
+  <TM_RunicHeartHD.label>рунное мана-сердце</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>Кристаллическое суррогатное сердце, перекачивающее кровь и фоновую ману без риска инфаркта.</TM_RunicHeartHD.description>
+
+  <TM_LeylineHeartHD.label>мана-сердце лей-линии</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>Суверенное сердце из аркаллеума, значительно расширяющее пул и регенерацию маны.</TM_LeylineHeartHD.description>
+
+  <TM_AetherLungHD.label>эфирное лёгкое</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>Дыхательный орган из манаткани, фильтрующий токсины и снижающий расход выносливости.</TM_AetherLungHD.description>
+
+  <TM_AlchemicalLiverHD.label>алхимическая печень</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>Зачарованная печень, очищающая кровь от токсинов, Мана-недуга и химической толерантности.</TM_AlchemicalLiverHD.description>
+
+  <TM_PurifierKidneyHD.label>очищающая почка</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>Руническая почка, ускоряющая выработку иммунитета и защиту от враждебных чар.</TM_PurifierKidneyHD.description>
+</LanguageData>

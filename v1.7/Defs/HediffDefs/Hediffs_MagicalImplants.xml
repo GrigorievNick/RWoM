@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Mild post-fusion adaptation (replaces 24-hour Anesthetic coma for Arcane Implanter) -->
+  <HediffDef>
+    <defName>TM_ArcaneImplantAdaptationHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>arcane fusion adaptation</label>
+    <description>Residual leyline resonance as an arcane-bonded implant integrates into living nerves and tissue. Unlike surgical anesthesia, the recipient remains fully conscious and combat-ready.</description>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.42, 0.78, 0.96)</defaultLabelColor>
+    <initialSeverity>0.17</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <hungerRateFactorOffset>0.05</hungerRateFactorOffset>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef Name="TM_ArcaneAddedPartBase" Abstract="True">
+    <hediffClass>Hediff_AddedPart</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.55, 0.78, 1.0)</defaultLabelColor>
+    <addedPartProps>
+      <solid>true</solid>
+      <betterThanNatural>true</betterThanNatural>
+    </addedPartProps>
+  </HediffDef>
+
+  <!-- ==================== MAGE-ARMS (3 TIERS) ==================== -->
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_RunicMageArmHD</defName>
+    <label>runic mage-arm</label>
+    <labelNoun>a runic mage-arm</labelNoun>
+    <description>An articulated prosthetic arm etched with magicyte conduits that steady spell gestures and weapon recoil.</description>
+    <spawnThingOnRemoved>TM_RunicMageArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.05</partEfficiency>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AimingDelayFactor>-0.06</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <coolDown>-0.05</coolDown>
+      </li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>runic fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>11</power>
+            <cooldownTime>1.9</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_AetherMageArmHD</defName>
+    <label>aether mage-arm</label>
+    <labelNoun>an aether mage-arm</labelNoun>
+    <description>A refined manaweave-and-jade prosthetic arm whose internal leyline filaments accelerate spellcasting, weapon handling, and martial strikes.</description>
+    <spawnThingOnRemoved>TM_AetherMageArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.20</partEfficiency>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AimingDelayFactor>-0.12</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <coolDown>-0.08</coolDown>
+        <arcaneDmg>0.08</arcaneDmg>
+      </li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>aether fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>14</power>
+            <cooldownTime>1.8</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_SovereignMageArmHD</defName>
+    <label>sovereign arcalleum arm</label>
+    <labelNoun>a sovereign arcalleum arm</labelNoun>
+    <description>A masterwork arcalleum prosthetic arm humming with reverberating mana. Dramatically increases manipulation, spell/skill cadence, arcane impact, and cooldown nullification.</description>
+    <defaultLabelColor>(0.92, 0.76, 0.30)</defaultLabelColor>
+    <spawnThingOnRemoved>TM_SovereignMageArm</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.35</partEfficiency>
+      <isGoodWeapon>true</isGoodWeapon>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <AimingDelayFactor>-0.18</AimingDelayFactor>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <coolDown>-0.12</coolDown>
+        <arcaneDmg>0.15</arcaneDmg>
+        <arcalleumCooldown>0.08</arcalleumCooldown>
+      </li>
+      <li Class="HediffCompProperties_VerbGiver">
+        <tools>
+          <li>
+            <label>sovereign fist</label>
+            <capacities>
+              <li>Blunt</li>
+            </capacities>
+            <power>18</power>
+            <cooldownTime>1.7</cooldownTime>
+          </li>
+        </tools>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ==================== AETHER STRIDER LEGS (3 TIERS) ==================== -->
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_RunicStriderLegHD</defName>
+    <label>runic strider leg</label>
+    <labelNoun>a runic strider leg</labelNoun>
+    <description>A magicyte-assisted prosthetic leg offering spring-loaded stride stability and agile footwork.</description>
+    <spawnThingOnRemoved>TM_RunicStriderLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.05</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+          <MeleeDodgeChance>2</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_AetherStriderLegHD</defName>
+    <label>aether strider leg</label>
+    <labelNoun>an aether strider leg</labelNoun>
+    <description>A manaweave-cushioned arcane leg that lightens heavy armor loads while boosting sprint speed and melee evasion.</description>
+    <spawnThingOnRemoved>TM_AetherStriderLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.20</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.35</MoveSpeed>
+          <MeleeDodgeChance>4</MeleeDodgeChance>
+          <CarryingCapacity>15</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_SovereignStriderLegHD</defName>
+    <label>sovereign strider leg</label>
+    <labelNoun>a sovereign strider leg</labelNoun>
+    <description>An arcalleum suspension leg that glides effortlessly across rough terrain, enhancing speed, dodge reflexes, carrying capacity, and martial stamina economy.</description>
+    <defaultLabelColor>(0.92, 0.76, 0.30)</defaultLabelColor>
+    <spawnThingOnRemoved>TM_SovereignStriderLeg</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.35</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.55</MoveSpeed>
+          <MeleeDodgeChance>7</MeleeDodgeChance>
+          <CarryingCapacity>30</CarryingCapacity>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <spCost>-0.06</spCost>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ==================== ARCANE OCULI & SPINES ==================== -->
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_ArcaneOculusHD</defName>
+    <label>arcane oculus</label>
+    <labelNoun>an arcane oculus</labelNoun>
+    <description>Afaceted crystalline eye imbued with true-sight runes. Sharpens ranged accuracy, bolsters arcane resistance, and pierces nearby invisibility or shadow glamours.</description>
+    <spawnThingOnRemoved>TM_ArcaneOculus</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.25</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <arcaneRes>0.10</arcaneRes>
+        <revealHiddenRadius>14</revealHiddenRadius>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_SovereignOculusHD</defName>
+    <label>sovereign seer oculus</label>
+    <labelNoun>a sovereign seer oculus</labelNoun>
+    <description>An astral gemstone oculus that perceives mana currents directly, providing superior vision, combat precision, class insight, and wide-area true-sight.</description>
+    <defaultLabelColor>(0.92, 0.76, 0.30)</defaultLabelColor>
+    <spawnThingOnRemoved>TM_SovereignOculus</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.40</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <arcaneRes>0.18</arcaneRes>
+        <xpGain>0.10</xpGain>
+        <revealHiddenRadius>22</revealHiddenRadius>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_RunicSpineHD</defName>
+    <label>runic spine</label>
+    <labelNoun>a runic spine</labelNoun>
+    <description>An enchanted vertebral column conducting physical and psionic vigor throughout the body, expanding stamina capacity and carrying strength.</description>
+    <spawnThingOnRemoved>TM_RunicSpine</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.15</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>35</CarryingCapacity>
+          <PsychicSensitivity>0.10</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <maxSP>0.15</maxSP>
+        <spRegenRate>0.15</spRegenRate>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_SovereignSpineHD</defName>
+    <label>sovereign ley-spine</label>
+    <labelNoun>a sovereign ley-spine</labelNoun>
+    <description>An arcalleum spinal lattice linking every nerve meridian to a high-capacity stamina and mana reservoir.</description>
+    <defaultLabelColor>(0.92, 0.76, 0.30)</defaultLabelColor>
+    <spawnThingOnRemoved>TM_SovereignSpine</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.30</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <CarryingCapacity>60</CarryingCapacity>
+          <PsychicSensitivity>0.20</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <maxSP>0.25</maxSP>
+        <spRegenRate>0.25</spRegenRate>
+        <maxMP>0.10</maxMP>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- ==================== ARCANE ORGAN REPLACEMENTS ==================== -->
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_RunicHeartHD</defName>
+    <label>runic mana-heart</label>
+    <labelNoun>a runic mana-heart</labelNoun>
+    <description>A crystalline surrogate heart that circulates oxygenated blood and ambient mana without risk of cardiac arrest.</description>
+    <spawnThingOnRemoved>TM_RunicHeart</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.10</partEfficiency>
+    </addedPartProps>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <maxMP>0.12</maxMP>
+        <mpRegenRate>0.15</mpRegenRate>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_LeylineHeartHD</defName>
+    <label>leyline mana-heart</label>
+    <labelNoun>a leyline mana-heart</labelNoun>
+    <description>A sovereign arcalleum heart core pulsing in harmony with planetary leylines. Expands maximum mana, accelerates mana recovery, and rapidly purges Arcane Weakness.</description>
+    <defaultLabelColor>(0.92, 0.76, 0.30)</defaultLabelColor>
+    <spawnThingOnRemoved>TM_LeylineHeart</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.25</partEfficiency>
+    </addedPartProps>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <maxMP>0.25</maxMP>
+        <mpRegenRate>0.30</mpRegenRate>
+        <mpCost>-0.08</mpCost>
+        <manaSicknessClearPerDay>0.40</manaSicknessClearPerDay>
+        <incompatibleWithManaAllergy>true</incompatibleWithManaAllergy>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_AetherLungHD</defName>
+    <label>aether lung</label>
+    <labelNoun>an aether lung</labelNoun>
+    <description>A manaweave respiratory organ that filters airborne toxins and miasma while reducing martial stamina exertion.</description>
+    <spawnThingOnRemoved>TM_AetherLung</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.20</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ToxicResistance>0.25</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <spCost>-0.08</spCost>
+        <spRegenRate>0.10</spRegenRate>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_AlchemicalLiverHD</defName>
+    <label>alchemical liver</label>
+    <labelNoun>an alchemical liver</labelNoun>
+    <description>An enchanted transmutation organ that neutralizes blood toxins, Mana Sickness, and chemical tolerance from Mana Potions and Syrrium.</description>
+    <spawnThingOnRemoved>TM_AlchemicalLiver</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.25</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ToxicResistance>0.20</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <manaSicknessClearPerDay>0.65</manaSicknessClearPerDay>
+        <chemicalToleranceClearPerDay>0.20</chemicalToleranceClearPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_ArcaneAddedPartBase">
+    <defName>TM_PurifierKidneyHD</defName>
+    <label>purifier kidney</label>
+    <labelNoun>a purifier kidney</labelNoun>
+    <description>A runic filtration organ that fortifies immune response against infection and dampens hostile magical afflictions.</description>
+    <spawnThingOnRemoved>TM_PurifierKidney</spawnThingOnRemoved>
+    <addedPartProps>
+      <partEfficiency>1.25</partEfficiency>
+    </addedPartProps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.18</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant">
+        <arcaneRes>0.10</arcaneRes>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

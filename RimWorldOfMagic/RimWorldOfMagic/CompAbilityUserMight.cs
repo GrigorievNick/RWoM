@@ -4650,6 +4650,12 @@ namespace TorannMagic
             float psychicSens = this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false);
             _arcaneRes += ((1f - psychicSens) / 2f);
             _arcaneDmg += ((psychicSens - 1f) / 4f);
+            if (physicalBody)
+            {
+                Implants.ArcaneImplantUtility.ApplyMightBonuses(
+                    this.Pawn, ref _maxSP, ref _spRegenRate, ref _coolDown, ref _spCost,
+                    ref _arcaneRes, ref _arcaneDmg, ref _xpGain, ref _arcalleumCooldown);
+            }
 
             if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_BoundlessTD))
             {

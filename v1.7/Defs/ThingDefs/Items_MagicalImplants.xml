@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef Name="TM_MagicalImplantItemBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <alwaysHaulable>true</alwaysHaulable>
+    <isTechHediff>true</isTechHediff>
+    <useHitPoints>true</useHitPoints>
+    <pathCost>14</pathCost>
+    <drawGUIOverlay>true</drawGUIOverlay>
+    <stackLimit>5</stackLimit>
+    <techLevel>Medieval</techLevel>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.1</Flammability>
+      <DeteriorationRate>0.5</DeteriorationRate>
+      <Mass>1.0</Mass>
+      <Beauty>3</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>TM_MagicImplants</li>
+    </thingCategories>
+    <tradeTags>
+      <li>Arcane</li>
+      <li>TechHediff</li>
+    </tradeTags>
+    <techHediffsTags>
+      <li>TM_ArcaneBionic</li>
+    </techHediffsTags>
+    <comps>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== SINGLE-USE UNIVERSAL ARCANE IMPLANTERS ==================== -->
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_ArcaneImplanter_Lesser</defName>
+    <label>lesser arcane implanter</label>
+    <description>A single-use runic grafting seal that instantly fuses any natural organ, standard prosthetic, or Tier I–II magical implant into a recipient via arcane resonance.\n\nRequires no surgery bed, consumes no medicine, has a 100% success rate, and causes no anesthetic coma—allowing wounded colonists to return to battle immediately.</description>
+    <isTechHediff>false</isTechHediff>
+    <stackLimit>10</stackLimit>
+    <graphicData>
+      <texPath>Items/Gemstones/extraction</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(125, 210, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Mass>0.4</Mass>
+      <WorkToMake>3600</WorkToMake>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <costList>
+      <RawMagicyte>45</RawMagicyte>
+      <Jade>15</Jade>
+      <Silver>20</Silver>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Sculpt</effectWorking>
+      <soundWorking>Recipe_Sculpt</soundWorking>
+      <recipeUsers>
+        <li>TableGemcutting</li>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="TorannMagic.Implants.CompProperties_ArcaneImplanter">
+        <allowHighTier>false</allowHighTier>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_ArcaneImplanter</defName>
+    <label>greater arcane implanter</label>
+    <description>A sovereign single-use arcalleum grafting matrix capable of bonding ANY prosthetic, spacer bionic, archotech artifact, modded implant, or surrogate organ into a recipient in seconds.\n\nGuarantees 100% implantation success without surgery beds, medicine, surgical failure risk, or anesthetic coma—instantly sealing fresh amputation wounds in the field.</description>
+    <isTechHediff>false</isTechHediff>
+    <stackLimit>10</stackLimit>
+    <graphicData>
+      <texPath>Items/ss_serum/ss_serum_a</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245, 200, 85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>920</MarketValue>
+      <Mass>0.5</Mass>
+      <WorkToMake>6000</WorkToMake>
+    </statBases>
+    <thingCategories Inherit="False">
+      <li>TM_MagicItems</li>
+    </thingCategories>
+    <costList>
+      <TM_Arcalleum>8</TM_Arcalleum>
+      <TM_Manaweave>8</TM_Manaweave>
+      <RawMagicyte>75</RawMagicyte>
+      <Gold>4</Gold>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+        <Intellectual>6</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+    <comps>
+      <li Class="TorannMagic.Implants.CompProperties_ArcaneImplanter">
+        <allowHighTier>true</allowHighTier>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== MAGE-ARMS (3 TIERS) ==================== -->
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_RunicMageArm</defName>
+    <label>runic mage-arm</label>
+    <description>An articulated runic prosthetic arm (105% efficiency, -6% aiming/cast delay, -5% ability cooldown).</description>
+    <graphicData>
+      <texPath>Items/artifact_bracers</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(165, 195, 225)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Mass>1.8</Mass>
+      <WorkToMake>5400</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Jade>10</Jade>
+      <RawMagicyte>35</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableGemcutting</li>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_AetherMageArm</defName>
+    <label>aether mage-arm</label>
+    <description>A manaweave-and-jade arcane prosthetic arm (120% efficiency, -12% aiming/cast delay, -8% cooldown, +8% arcane/martial power).</description>
+    <graphicData>
+      <texPath>Items/artifact_bracers_metal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(125, 215, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>880</MarketValue>
+      <Mass>1.5</Mass>
+      <WorkToMake>8400</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Manaweave>18</TM_Manaweave>
+      <Jade>20</Jade>
+      <Silver>25</Silver>
+      <RawMagicyte>65</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_SovereignMageArm</defName>
+    <label>sovereign arcalleum arm</label>
+    <description>A masterwork arcalleum prosthetic arm (135% efficiency, -18% aiming/cast delay, -12% cooldown, +15% arcane/martial power, +8% cooldown nullification).</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Items/artifact_bracers_metal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245, 200, 85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1750</MarketValue>
+      <Mass>1.4</Mass>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Arcalleum>20</TM_Arcalleum>
+      <TM_Manaweave>20</TM_Manaweave>
+      <Gold>6</Gold>
+      <RawMagicyte>100</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+        <Intellectual>7</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ==================== AETHER STRIDER LEGS (3 TIERS) ==================== -->
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_RunicStriderLeg</defName>
+    <label>runic strider leg</label>
+    <description>A magicyte-assisted prosthetic leg (105% efficiency, +0.15 move speed, +2 melee dodge).</description>
+    <graphicData>
+      <texPath>Items/artifact_quicksilver</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(165, 195, 225)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>420</MarketValue>
+      <Mass>2.0</Mass>
+      <WorkToMake>5400</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Jade>10</Jade>
+      <RawMagicyte>35</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableGemcutting</li>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_AetherStriderLeg</defName>
+    <label>aether strider leg</label>
+    <description>A manaweave prosthetic leg (120% efficiency, +0.35 move speed, +4 melee dodge, +15 kg carry weight).</description>
+    <graphicData>
+      <texPath>Items/artifact_quicksilver</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(125, 215, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>880</MarketValue>
+      <Mass>1.6</Mass>
+      <WorkToMake>8400</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Manaweave>18</TM_Manaweave>
+      <Jade>20</Jade>
+      <Silver>25</Silver>
+      <RawMagicyte>65</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_SovereignStriderLeg</defName>
+    <label>sovereign strider leg</label>
+    <description>An arcalleum suspension leg (135% efficiency, +0.55 move speed, +7 melee dodge, +30 kg carry weight, -6% stamina cost).</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Items/artifact_quicksilver</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245, 200, 85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1750</MarketValue>
+      <Mass>1.5</Mass>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Arcalleum>20</TM_Arcalleum>
+      <TM_Manaweave>20</TM_Manaweave>
+      <Gold>6</Gold>
+      <RawMagicyte>100</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+        <Intellectual>7</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ==================== ARCANE OCULI & SPINES ==================== -->
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_ArcaneOculus</defName>
+    <label>arcane oculus</label>
+    <description>A crystalline prosthetic eye imbued with true-sight runes (125% sight, +2 shooting accuracy, +10% arcane resistance, reveals invisible enemies within 14 cells).</description>
+    <graphicData>
+      <texPath>Items/Gemstones/magicinsight</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(125, 220, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>920</MarketValue>
+      <Mass>0.3</Mass>
+      <WorkToMake>8000</WorkToMake>
+    </statBases>
+    <costList>
+      <Jade>25</Jade>
+      <Gold>3</Gold>
+      <TM_Manaweave>10</TM_Manaweave>
+      <RawMagicyte>60</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Sculpt</effectWorking>
+      <soundWorking>Recipe_Sculpt</soundWorking>
+      <recipeUsers>
+        <li>TableGemcutting</li>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_SovereignOculus</defName>
+    <label>sovereign seer oculus</label>
+    <description>An astral gemstone oculus (140% sight, +4 shooting accuracy, +18% arcane resistance, +10% class XP gain, reveals invisible enemies within 22 cells).</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Items/Gemstones/arcane_major</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245, 200, 85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1820</MarketValue>
+      <Mass>0.3</Mass>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Arcalleum>14</TM_Arcalleum>
+      <Jade>30</Jade>
+      <Gold>8</Gold>
+      <RawMagicyte>100</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+        <Intellectual>8</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_RunicSpine</defName>
+    <label>runic spine</label>
+    <description>An enchanted vertebral column (115% spine efficiency, +35 kg carry capacity, +15% max stamina &amp; regen, +10% psychic sensitivity).</description>
+    <graphicData>
+      <texPath>Items/artifact_protectionpendant</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(135, 210, 250)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>940</MarketValue>
+      <Mass>1.6</Mass>
+      <WorkToMake>8800</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <TM_Manaweave>16</TM_Manaweave>
+      <Jade>20</Jade>
+      <RawMagicyte>70</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_SovereignSpine</defName>
+    <label>sovereign ley-spine</label>
+    <description>An arcalleum spinal lattice (130% efficiency, +60 kg carry capacity, +25% max stamina &amp; regen, +10% max mana, +20% psychic sensitivity).</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Items/Gemstones/arcane_essence</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245, 200, 85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1850</MarketValue>
+      <Mass>1.5</Mass>
+      <WorkToMake>12500</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Arcalleum>22</TM_Arcalleum>
+      <TM_Manaweave>18</TM_Manaweave>
+      <Gold>6</Gold>
+      <RawMagicyte>110</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+        <Intellectual>8</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- ==================== ARCANE ORGAN REPLACEMENTS ==================== -->
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_RunicHeart</defName>
+    <label>runic mana-heart</label>
+    <description>A crystalline surrogate heart immune to heart attacks (110% blood pumping, +12% max mana, +15% mana regen).</description>
+    <graphicData>
+      <texPath>Items/artifact_healthpendant</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(235, 95, 130)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>860</MarketValue>
+      <Mass>0.8</Mass>
+      <WorkToMake>8200</WorkToMake>
+    </statBases>
+    <costList>
+      <Jade>20</Jade>
+      <Gold>3</Gold>
+      <TM_Manaweave>12</TM_Manaweave>
+      <RawMagicyte>65</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableGemcutting</li>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_LeylineHeart</defName>
+    <label>leyline mana-heart</label>
+    <description>A sovereign arcalleum heart core (125% blood pumping, +25% max mana, +30% mana regen, -8% mana cost, purges Arcane Weakness).</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Items/Gemstones/bloodgem_major</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255, 120, 165)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1920</MarketValue>
+      <Mass>0.8</Mass>
+      <WorkToMake>13000</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Arcalleum>20</TM_Arcalleum>
+      <TM_Manaweave>18</TM_Manaweave>
+      <Gold>8</Gold>
+      <RawMagicyte>120</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_SovereignImplantsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+        <Intellectual>8</Intellectual>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_AetherLung</defName>
+    <label>aether lung</label>
+    <description>A manaweave surrogate lung (120% breathing, +25% toxic resistance, -8% stamina cost, +10% stamina regen).</description>
+    <graphicData>
+      <texPath>Items/Gemstones/ice_major</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150, 235, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>820</MarketValue>
+      <Mass>0.8</Mass>
+      <WorkToMake>7800</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Manaweave>16</TM_Manaweave>
+      <Jade>15</Jade>
+      <Silver>20</Silver>
+      <RawMagicyte>55</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_AlchemicalLiver</defName>
+    <label>alchemical liver</label>
+    <description>An enchanted transmutation liver (125% blood filtration, +20% toxic resistance, actively purges Mana Sickness and potion/Syrrium tolerance).</description>
+    <graphicData>
+      <texPath>Items/Gemstones/lightning_major</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150, 240, 165)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>860</MarketValue>
+      <Mass>0.9</Mass>
+      <WorkToMake>8000</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Manaweave>16</TM_Manaweave>
+      <Jade>20</Jade>
+      <Gold>2</Gold>
+      <RawMagicyte>65</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_MagicalImplantItemBase">
+    <defName>TM_PurifierKidney</defName>
+    <label>purifier kidney</label>
+    <description>A runic filtration kidney (125% blood filtration, +18% immunity gain speed, +10% arcane resistance).</description>
+    <graphicData>
+      <texPath>Items/artifact_mindpendant</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(180, 230, 195)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>820</MarketValue>
+      <Mass>0.7</Mass>
+      <WorkToMake>7600</WorkToMake>
+    </statBases>
+    <costList>
+      <TM_Manaweave>14</TM_Manaweave>
+      <Jade>18</Jade>
+      <Silver>20</Silver>
+      <RawMagicyte>55</RawMagicyte>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableArcaneForge</li>
+      </recipeUsers>
+      <researchPrerequisite>TM_ArcaneProstheticsRD</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

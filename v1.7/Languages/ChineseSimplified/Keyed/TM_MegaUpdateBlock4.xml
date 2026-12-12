@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GolemGrimoire_Title>魔像魔典</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>打开三栏式魔像魔典：实时查看多层魔像预览、所有已安装与未安装的改造模块，并一键在殖民地工作台下单缺失组件。</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>殖民地中没有可用的魔像。</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>激活中</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>休眠中</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>重命名</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>战斗姿态</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>试装预览</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>北</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>东</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>南</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>西</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>唤醒中...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>能量</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>躯体完整度</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>{0} 处受损部件</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>改造进度</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>护甲</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>工作</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>已安装</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>未安装</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>核心</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>武器</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>护甲</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>特殊</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>槽位</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>替换</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>修复</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>启用</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>核心与能量</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>武器与肢体挂载</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>护甲与躯干</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>特殊模块</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>选择一个改造模块以查看材料需求并一键安排制作清单。</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>当前等级</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>队列中 {0}</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>修复缺失的魔像躯体部件</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>已研究</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>需要研究：{0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>需要建造工作台：{0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>与 {1} 共用槽位 [{0}]（安装后将替换原部件）。</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>所需组件与殖民地库存</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>无需实体材料。</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>在 {1} 下单 x{0}</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>已排队 ({0}/{1}) — 跳转至 {2}</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>休眠基座不可用</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>无直接改造配方</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>最高等级已在队列中</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>已达最高改造等级</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>不可用</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>安排改造并召回魔像</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>在魔像基座安排改造</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>一键下单缺失组件 ({0}) + 安排改造</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>所有可制作组件已就绪或已排队</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>无</TM_None>
+  <TM_Clear>清除</TM_Clear>
+  <TM_Filter_All>全部</TM_Filter_All>
+  <TM_LevelShort>等级</TM_LevelShort>
+  <TM_ImplantStat_MaxMP>法力上限</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>法力回复</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>耐力上限</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>耐力回复</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>技能冷却</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>法力消耗</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>耐力消耗</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>奥术/武技威力</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>奥术抗性</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>职业经验获取</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>冷却重置几率</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>显形 {0} 格内的隐身敌人</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>净化法力不适与奥术虚弱</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>加速法力药水与希瑞姆耐受消退</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>奥术融合植入...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>通过奥术融合瞬间为殖民者植入任何义肢、仿生体、远古科技植入物或器官——100%成功率，无需手术床与医药，无麻醉昏迷。</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>通过奥术融合瞬间植入普通义肢、天然器官或 I–II 阶魔法义体——100%成功率，无需手术床与医药，无麻醉昏迷。</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>使用 {0}</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>库存中没有兼容的植入物。</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>奥术融合植入（{0} 项可用）...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>没有行动正常的殖民者能够接触奥术植入器。</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>修复缺失部位！</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>没有可接触的殖民者拥有适配 {0} 的身体部位。</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0} 通过奥术融合将 {1} 植入了 {2} 的 {3}。</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>法师</TM_MageTag>
+  <TM_CircleStat_SuccessBonus>仪式成功率加成</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>法阵材质共鸣提供的仪式成功率加成。</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>仪式材料返还</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>法阵导魔纹路保留的仪式材料比例。</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>仪式持续时间加成</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>延长通过该法阵召唤的天气与世界状态持续时间。</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>法力消耗减免</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>降低参与仪式法师的总法力消耗。</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>仪式强度加成</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>强化该法阵触发事件的点数与规模。</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>法阵容量：最多 {0} 名法师 · 就绪法师：{1}（共 {2} MP）</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>成功率</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>材料</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>时长</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>威力</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>材质共鸣</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>仪式队列已由玩家暂停（{0}）</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>跳转至出口</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>将镜头移动至已配对的传送门目的地。</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>充能传送门 ({0}%)</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>指派殖民地法师为传送门注入法力（每次人员传送消耗 5%，物资传送需 10%）。</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>传送物资区</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>将传送门物资区内的物品传送至目的地（至少需要 10% 充能）。</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>至少需要 10% 传送门充能</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>关闭传送门</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>指派法师切断该传送门的连接。</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>地图上没有可接触此传送门的殖民地法师。</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>奥术充能：{0}%（可执行 {1} 次传送）</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>已连接目的地：{0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>未连接 —— 请选择掌握“折叠现实”的奥术师进行配对。</TM_PortalInspect_Unlinked>
+</LanguageData>

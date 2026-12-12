@@ -377,6 +377,10 @@ Arcalleum: success chance +15%, refunds 25% of mana cost
       </li>
     </comps>
     <designationHotKey>Misc2</designationHotKey>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <placeWorkers>
+      <li>TorannMagic.PlaceWorker_ShowMagicCircleLayout</li>
+    </placeWorkers>
 	<researchPrerequisites>
       <li>TM_MagicCircle</li>
     </researchPrerequisites>
@@ -472,6 +476,10 @@ Arcalleum: success chance +10%, refunds 10% of mana cost
       </li>
     </comps>
     <designationHotKey>Misc2</designationHotKey>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <placeWorkers>
+      <li>TorannMagic.PlaceWorker_ShowMagicCircleLayout</li>
+    </placeWorkers>
 	<researchPrerequisites>
       <li>TM_ArcaneFundamentals</li>
     </researchPrerequisites>

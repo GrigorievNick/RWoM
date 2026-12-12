@@ -143,7 +143,15 @@ namespace TorannMagic.Golems
                     //TooltipHandler.TipRegion(rectPawnMaster, "TM_GolemMasterDesc".Translate());
                     num += 2;
 
-                    abilityOptions = Widgets.ButtonText(GetRowRect(rect2, num, 10), "TM_GolemAbilitiesButton".Translate(), true, false, true);
+                    Rect rowButtons = GetRowRect(rect2, num, 10);
+                    float halfBtnW = (rowButtons.width - 8f) * 0.5f;
+                    if (Widgets.ButtonText(new Rect(rowButtons.x, rowButtons.y, halfBtnW, rowButtons.height),
+                        GolemComponentOrderPlanner.Tr("TM_GolemGrimoire_Title", "Golem Grimoire"), true, false, true))
+                    {
+                        Window_GolemGrimoire.OpenFor(golem_building);
+                    }
+                    abilityOptions = Widgets.ButtonText(new Rect(rowButtons.x + halfBtnW + 8f, rowButtons.y, halfBtnW, rowButtons.height),
+                        "TM_GolemAbilitiesButton".Translate(), true, false, true);
                     if (abilityOptions)
                     {
                         GolemAbilitiesWindow newWindow = new GolemAbilitiesWindow();

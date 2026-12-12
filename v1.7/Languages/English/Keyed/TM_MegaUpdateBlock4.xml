@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Golem Grimoire -->
+  <TM_GolemGrimoire_Title>Golem Grimoire</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>Open the 3-column Golem Grimoire: inspect the live layered golem preview, browse all installed and missing upgrades, and queue missing crafted components on colony workbenches with 1 click.</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>No colony golem available.</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>ACTIVE</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>DORMANT</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>Rename</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>Combat gear</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>Preview</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>North</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>East</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>South</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>West</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>Awakening...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>Energy</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>Chassis Integrity</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>{0} damaged parts</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>Upgrades</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>Armor</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>Work</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>Installed</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>Missing</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>Core</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>Weapons</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>Armor</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>Special</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>Slot</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>Replaces</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>REPAIR</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>Active</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>Core &amp; Energy</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>Weapon &amp; Limb Attachment</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>Armor &amp; Chassis</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>Special Module</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>Select an upgrade module to inspect requirements and queue crafting orders.</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>Current Level</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>{0} queued</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>Restores missing chassis parts</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>Research</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>Requires research: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>Build workbench: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>Shares slot [{0}] with {1} (installing replaces it).</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>Required Components &amp; Colony Stockpile</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>No physical ingredients required.</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>Order x{0} on {1}</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>Queued ({0}/{1}) — Jump to {2}</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>Dormant workstation unavailable</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>No direct upgrade recipe</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>Max level already queued</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>Maximum upgrade level reached</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>Unavailable</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>Queue Upgrade &amp; Recall Golem</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>Queue Upgrade on Golem</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>Order Missing Components ({0}) + Queue Upgrade</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>All craftable components ready or queued</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>None</TM_None>
+  <TM_Clear>Clear</TM_Clear>
+  <TM_Filter_All>All</TM_Filter_All>
+  <TM_LevelShort>Lv.</TM_LevelShort>
+
+  <!-- Magical Implants & Arcane Implanter -->
+  <TM_ImplantStat_MaxMP>Max Mana</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>Mana Regen</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>Max Stamina</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>Stamina Regen</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>Ability Cooldown</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>Mana Cost</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>Stamina Cost</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>Arcane / Martial Power</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>Arcane Resistance</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>Class XP Gain</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>Cooldown Nullification Chance</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>Reveals invisible enemies within {0} cells</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>Purges Mana Sickness &amp; Arcane Weakness</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>Accelerates potion &amp; Syrrium tolerance recovery</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>Arcane Implantation...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>Instantly bond any prosthetic, bionic, archotech, or organ implant to a colonist via arcane fusion — 100% success, no surgery bed, no medicine, and no anesthetic coma.</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>Instantly bond a prosthetic, natural organ, or Tier I–II magical implant to a colonist via arcane fusion — 100% success, no surgery bed, no medicine, and no anesthetic coma.</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>Use {0}</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>No compatible implants found in colony stockpiles.</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>Arcane Implantation ({0} available)...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>No capable colonist can reach the Arcane Implanter.</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>Restore missing!</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>No reachable colonist has a valid body part for {0}.</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0} bonded {1} into {2}'s {3} via arcane fusion.</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>Mage</TM_MageTag>
+
+  <!-- Magic Circles & Portals -->
+  <TM_CircleStat_SuccessBonus>Ritual success bonus</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>Material resonance bonus to magic circle ritual success chance.</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>Reagent cost refund</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>Fraction of ritual ingredients preserved by the circle's conductive inlay.</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>Ritual duration bonus</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>Increases duration of weather and world conditions invoked through this circle.</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>Mana cost reduction</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>Reduces total mana drained from participating mages.</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>Ritual magnitude bonus</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>Amplifies event points and magnitude of rituals cast on this circle.</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>Circle capacity: up to {0} mages · Colony mages ready: {1} ({2} MP)</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>success</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>reagents</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>duration</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>power</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>Material resonance</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>Ritual queue paused by player ({0})</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>Jump to Exit</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>Move camera to the paired portal destination.</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>Charge Portal ({0}%)</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>Assign a colony mage to channel mana into this portal (5% charge per trip, 10% for stockpile transfer).</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>Teleport Stockpile</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>Teleport items stored in the portal's stockpile zone to the paired destination (requires at least 10% charge).</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>Requires at least 10% portal charge</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>Close Portal</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>Assign a colony mage to sever this portal's active link.</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>No reachable colonist mage available for this portal command.</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>Arcane charge: {0}% ({1} travel jumps ready)</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>Linked destination: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>Unlinked — select an Arcanist trained in Fold Reality to pair.</TM_PortalInspect_Unlinked>
+</LanguageData>

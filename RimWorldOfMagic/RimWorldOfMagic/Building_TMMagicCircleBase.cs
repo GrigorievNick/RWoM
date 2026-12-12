@@ -11,13 +11,10 @@ using AbilityUser;
 
 namespace TorannMagic
 {
-    [StaticConstructorOnStartup]
     public class Building_TMMagicCircleBase : Building_WorkTable
     {
 
         private static readonly Vector2 BarSize = new Vector2(1.2f, 0.2f);
-        private static readonly Material EnergyBarFilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.0f, 0.0f, 1f), false);
-        private static readonly Material EnergyBarUnfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.4f, 0.4f, 0.4f), false);
 
         private bool hasPendingJob = false;
         private bool isActive = false;
@@ -1210,6 +1207,119 @@ namespace TorannMagic
                 }
             }
             return gizmoList;
+        }
+
+        public virtual int MaxCircleMageCapacity => this is Building_TMSmallMagicCircle ? 2 : 6;
+
+        public override IEnumerable<StatDrawEntry> SpecialDisplayStats()
+        {
+            foreach (StatDrawEntry s in base.SpecialDisplayStats())
+                yield return s;
+
+            if (SpellSuccessModifier > 0f)
+            {
+                yield return new StatDrawEntry(
+                    StatCategoryDefOf.Building,
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_SuccessBonus", "Ritual success bonus"),
+                    "+" + SpellSuccessModifier.ToStringPercent(),
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_SuccessBonusDesc", "Material resonance bonus to magic circle ritual success chance."),
+                    4200);
+            }
+            if (MaterialCostModifier > 0f)
+            {
+                yield return new StatDrawEntry(
+                    StatCategoryDefOf.Building,
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_MaterialRefund", "Reagent cost refund"),
+                    MaterialCostModifier.ToStringPercent(),
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_MaterialRefundDesc", "Fraction of ritual ingredients preserved by the circle's conductive inlay."),
+                    4201);
+            }
+            if (DurationModifier > 0f)
+            {
+                yield return new StatDrawEntry(
+                    StatCategoryDefOf.Building,
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_DurationBonus", "Ritual duration bonus"),
+                    "+" + DurationModifier.ToStringPercent(),
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_DurationBonusDesc", "Increases duration of weather and world conditions invoked through this circle."),
+                    4202);
+            }
+            if (ManaCostModifer > 0f)
+            {
+                yield return new StatDrawEntry(
+                    StatCategoryDefOf.Building,
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_ManaRefund", "Mana cost reduction"),
+                    ManaCostModifer.ToStringPercent(),
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_ManaRefundDesc", "Reduces total mana drained from participating mages."),
+                    4203);
+            }
+            if (PointModifer > 0f)
+            {
+                yield return new StatDrawEntry(
+                    StatCategoryDefOf.Building,
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_EventPower", "Ritual magnitude bonus"),
+                    "+" + PointModifer.ToStringPercent(),
+                    Golems.GolemComponentOrderPlanner.Tr("TM_CircleStat_EventPowerDesc", "Amplifies event points and magnitude of rituals cast on this circle."),
+                    4204);
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            var sb = new System.Text.StringBuilder();
+            string baseStr = Current.Game?.questManager != null ? base.GetInspectString() : InspectStringPartsFromComps();
+            if (!string.IsNullOrEmpty(baseStr))
+                sb.AppendLine(baseStr);
+
+            if (Spawned && Map?.mapPawns?.FreeColonistsSpawned != null)
+            {
+                int readyMages = 0;
+                float pooledMana = 0f;
+                List<Pawn> colonists = Map.mapPawns.FreeColonistsSpawned;
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn p = colonists[i];
+                    if (p == null || p.Dead || p.Downed) continue;
+                    CompAbilityUserMagic mc = p.GetCompAbilityUserMagic();
+                    if (mc != null && mc.IsMagicUser && mc.Mana != null)
+                    {
+                        readyMages++;
+                        pooledMana += mc.Mana.CurLevel * 100f;
+                    }
+                }
+                sb.AppendLine(Golems.GolemComponentOrderPlanner.Tr(
+                    "TM_CircleInspect_MagesReady",
+                    "Circle capacity: up to {0} mages · Colony mages ready: {1} ({2} MP)",
+                    MaxCircleMageCapacity, readyMages, pooledMana.ToString("F0")));
+            }
+
+            var bonuses = new List<string>();
+            if (SpellSuccessModifier > 0f) bonuses.Add($"+{SpellSuccessModifier:P0} {Golems.GolemComponentOrderPlanner.Tr("TM_CircleBonus_Success", "success")}");
+            if (MaterialCostModifier > 0f) bonuses.Add($"-{MaterialCostModifier:P0} {Golems.GolemComponentOrderPlanner.Tr("TM_CircleBonus_Reagents", "reagents")}");
+            if (DurationModifier > 0f) bonuses.Add($"+{DurationModifier:P0} {Golems.GolemComponentOrderPlanner.Tr("TM_CircleBonus_Duration", "duration")}");
+            if (ManaCostModifer > 0f) bonuses.Add($"-{ManaCostModifer:P0} MP");
+            if (PointModifer > 0f) bonuses.Add($"+{PointModifer:P0} {Golems.GolemComponentOrderPlanner.Tr("TM_CircleBonus_Power", "power")}");
+            if (bonuses.Count > 0)
+            {
+                sb.AppendLine($"{Golems.GolemComponentOrderPlanner.Tr("TM_CircleInspect_MaterialBonus", "Material resonance")}: {string.Join(", ", bonuses)}");
+            }
+
+            if (BillStack != null && BillStack.Count > 0)
+            {
+                int activeBills = 0;
+                int pausedBills = 0;
+                foreach (Bill b in BillStack)
+                {
+                    if (b == null || b.DeletedOrDereferenced) continue;
+                    if (b.suspended) pausedBills++;
+                    else activeBills++;
+                }
+                if (pausedBills > 0 && activeBills == 0)
+                {
+                    sb.AppendLine(Golems.GolemComponentOrderPlanner.Tr("TM_CircleInspect_Paused", "Ritual queue paused by player ({0})", pausedBills));
+                }
+            }
+
+            return GenText.TrimEndNewlines(sb.ToString());
         }
     }
 }

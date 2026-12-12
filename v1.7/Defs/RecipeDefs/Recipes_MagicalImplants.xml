@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <RecipeDef Name="TM_SurgeryInstallArcanePartBase" ParentName="SurgeryFlesh" Abstract="True">
+    <workerClass>Recipe_InstallArtificialBodyPart</workerClass>
+    <workAmount>2200</workAmount>
+    <skillRequirements>
+      <Medicine>5</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+    <dontShowIfAnyIngredientMissing>true</dontShowIfAnyIngredientMissing>
+  </RecipeDef>
+
+  <!-- ==================== MAGE-ARMS (Shoulder) ==================== -->
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallRunicMageArm</defName>
+    <label>install runic mage-arm</label>
+    <description>Install a runic mage-arm.</description>
+    <jobString>Installing runic mage-arm.</jobString>
+    <addsHediff>TM_RunicMageArmHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Shoulder</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_RunicMageArm</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_RunicMageArm</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallAetherMageArm</defName>
+    <label>install aether mage-arm</label>
+    <description>Install an aether mage-arm.</description>
+    <jobString>Installing aether mage-arm.</jobString>
+    <addsHediff>TM_AetherMageArmHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Shoulder</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_AetherMageArm</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_AetherMageArm</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallSovereignMageArm</defName>
+    <label>install sovereign arcalleum arm</label>
+    <description>Install a sovereign arcalleum arm.</description>
+    <jobString>Installing sovereign arcalleum arm.</jobString>
+    <addsHediff>TM_SovereignMageArmHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Shoulder</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_SovereignMageArm</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_SovereignMageArm</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- ==================== AETHER STRIDER LEGS (Leg) ==================== -->
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallRunicStriderLeg</defName>
+    <label>install runic strider leg</label>
+    <description>Install a runic strider leg.</description>
+    <jobString>Installing runic strider leg.</jobString>
+    <addsHediff>TM_RunicStriderLegHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Leg</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_RunicStriderLeg</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_RunicStriderLeg</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallAetherStriderLeg</defName>
+    <label>install aether strider leg</label>
+    <description>Install an aether strider leg.</description>
+    <jobString>Installing aether strider leg.</jobString>
+    <addsHediff>TM_AetherStriderLegHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Leg</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_AetherStriderLeg</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_AetherStriderLeg</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallSovereignStriderLeg</defName>
+    <label>install sovereign strider leg</label>
+    <description>Install a sovereign strider leg.</description>
+    <jobString>Installing sovereign strider leg.</jobString>
+    <addsHediff>TM_SovereignStriderLegHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Leg</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_SovereignStriderLeg</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_SovereignStriderLeg</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- ==================== OCULI & SPINES ==================== -->
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallArcaneOculus</defName>
+    <label>install arcane oculus</label>
+    <description>Install an arcane oculus.</description>
+    <jobString>Installing arcane oculus.</jobString>
+    <addsHediff>TM_ArcaneOculusHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Eye</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_ArcaneOculus</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_ArcaneOculus</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallSovereignOculus</defName>
+    <label>install sovereign seer oculus</label>
+    <description>Install a sovereign seer oculus.</description>
+    <jobString>Installing sovereign seer oculus.</jobString>
+    <addsHediff>TM_SovereignOculusHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Eye</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_SovereignOculus</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_SovereignOculus</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallRunicSpine</defName>
+    <label>install runic spine</label>
+    <description>Install a runic spine.</description>
+    <jobString>Installing runic spine.</jobString>
+    <addsHediff>TM_RunicSpineHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Spine</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_RunicSpine</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_RunicSpine</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallSovereignSpine</defName>
+    <label>install sovereign ley-spine</label>
+    <description>Install a sovereign ley-spine.</description>
+    <jobString>Installing sovereign ley-spine.</jobString>
+    <addsHediff>TM_SovereignSpineHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Spine</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_SovereignSpine</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_SovereignSpine</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- ==================== ARCANE ORGANS ==================== -->
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallRunicHeart</defName>
+    <label>install runic mana-heart</label>
+    <description>Install a runic mana-heart.</description>
+    <jobString>Installing runic mana-heart.</jobString>
+    <addsHediff>TM_RunicHeartHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Heart</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_RunicHeart</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_RunicHeart</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallLeylineHeart</defName>
+    <label>install leyline mana-heart</label>
+    <description>Install a leyline mana-heart.</description>
+    <jobString>Installing leyline mana-heart.</jobString>
+    <addsHediff>TM_LeylineHeartHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Heart</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_LeylineHeart</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_LeylineHeart</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallAetherLung</defName>
+    <label>install aether lung</label>
+    <description>Install an aether lung.</description>
+    <jobString>Installing aether lung.</jobString>
+    <addsHediff>TM_AetherLungHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Lung</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_AetherLung</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_AetherLung</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallAlchemicalLiver</defName>
+    <label>install alchemical liver</label>
+    <description>Install an alchemical liver.</description>
+    <jobString>Installing alchemical liver.</jobString>
+    <addsHediff>TM_AlchemicalLiverHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Liver</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_AlchemicalLiver</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_AlchemicalLiver</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryInstallArcanePartBase">
+    <defName>TM_InstallPurifierKidney</defName>
+    <label>install purifier kidney</label>
+    <description>Install a purifier kidney.</description>
+    <jobString>Installing purifier kidney.</jobString>
+    <addsHediff>TM_PurifierKidneyHD</addsHediff>
+    <appliedOnFixedBodyParts><li>Kidney</li></appliedOnFixedBodyParts>
+    <ingredients>
+      <li><filter><categories><li>Medicine</li></categories></filter><count>2</count></li>
+      <li><filter><thingDefs><li>TM_PurifierKidney</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories><li>Medicine</li></categories>
+      <thingDefs><li>TM_PurifierKidney</li></thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

@@ -361,4 +361,35 @@
 		</prerequisites>
 	</ResearchProjectDef>
 
+	<ResearchProjectDef>
+		<defName>TM_ArcaneProstheticsRD</defName>
+		<label>arcane prosthetics</label>
+		<tab>TMagic</tab>
+		<description>Applies runic inscription, magicyte circuitry, and manaweave ligatures to craft magical prosthetics, arcane surrogate organs, and the single-use Lesser Arcane Implanter capable of bonding prosthetics without surgical trauma or anesthetic coma.</description>
+		<baseCost>1500</baseCost>
+		<techLevel>Medieval</techLevel>
+		<researchViewX>4.0</researchViewX>
+		<researchViewY>2.0</researchViewY>
+		<prerequisites>
+			<li>TM_ArcaneForging</li>
+			<li>TM_Enchanting</li>
+		</prerequisites>
+	</ResearchProjectDef>
+
+	<ResearchProjectDef>
+		<defName>TM_SovereignImplantsRD</defName>
+		<label>sovereign arcana-bionics</label>
+		<tab>TMagic</tab>
+		<description>Masterwork arcalleum and astral core engineering that unlocks Tier III Sovereign Mage-Arms, Aether Strider Legs, Sovereign Oculi, Leyline Mana-Hearts, and the Greater Arcane Implanter capable of instantly bonding any bionic or archotech implant.</description>
+		<baseCost>2500</baseCost>
+		<techLevel>Medieval</techLevel>
+		<researchViewX>5.0</researchViewX>
+		<researchViewY>2.0</researchViewY>
+		<prerequisites>
+			<li>TM_ArcaneProstheticsRD</li>
+			<li>TM_ArcaneArtifacts</li>
+			<li>TM_ExpertEnchanting</li>
+		</prerequisites>
+	</ResearchProjectDef>
+
 </Defs>
