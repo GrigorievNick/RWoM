@@ -314,6 +314,8 @@ namespace TorannMagic.ModOptions
             DrawCheckbox("TM_shrinkIcons", "Shrink ability icons when gizmo bar wraps", "TM_shrinkIconsDesc", ref s.shrinkIcons, w, ref y, q);
             DrawCheckbox("TM_CameraSnap", "Camera snap on teleport / jump abilities", "TM_CameraSnapDesc", ref s.cameraSnap, w, ref y, q);
             DrawCheckbox("showLevelUpMessage", "Show level-up notification messages", null, ref s.showLevelUpMessage, w, ref y, q);
+            DrawCheckbox("TM_ShowGrimoireMilestoneAlert", "Show 'Grimoire progression ready' alert (unspent points / stage trials)", "TM_ShowGrimoireMilestoneAlertDesc", ref s.showGrimoireMilestoneAlert, w, ref y, q);
+            DrawCheckbox("TM_ShowTacticalStatusAlerts", "Show Golem critical, Undead mana deficit & Portal charge alerts", "TM_ShowTacticalStatusAlertsDesc", ref s.showTacticalStatusAlerts, w, ref y, q);
 
             DrawCheckbox("AIMarking", "Show class marker over hostile AI spellcasters", "TM_AIMarkingDesc", ref s.AIMarking, w, ref y, q);
             DrawCheckbox("AIFighterMarking", "Show class marker over hostile AI martial fighters", "TM_AIFighterMarkingDesc", ref s.AIFighterMarking, w, ref y, q);
@@ -562,6 +564,13 @@ namespace TorannMagic.ModOptions
             s.hardModeHealing = false;
             s.atlasWidthFactor = 1f;
             s.animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
+            s.vfxIntensity = 0.85f;
+            s.showWarmupTelegraph = true;
+            s.showAvatarAndGroundVfx = true;
+            s.showEnhancedGizmoFrames = true;
+            s.enableElementalReactions = true;
+            s.showGrimoireMilestoneAlert = true;
+            s.showTacticalStatusAlerts = true;
         }
 
         public static void ApplyRelaxedPreset(Settings s)

@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.67"
+      "version": "1.7.2.68"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.24"
+      "version": "1.7.2.25"
     }
   ],
   "history": [
@@ -776,6 +776,22 @@
         "content"
       ],
       "note": "Mega-Update 1.7: 23 core/DLC/Waylith fixes, Tactical HUD & Ability Bar 2.0, Golem Grimoire & Magical Implants, Classes 2.0 & Arcane Economy 2.0, Save Diet, FleckSystem batching, and Deep DLC expansions"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.7.2.25",
+      "components": [
+        "integrations"
+      ],
+      "note": "Multiplayer 1.7 sync for Elemental Visual Aspects (SetActiveVisualAspect) and compatibility with RWoM 1.7.2.68"
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.7.2.68",
+      "components": [
+        "content"
+      ],
+      "note": "Spell Visuals 2.0 (Waylith Dual-Pass, 2.5D cast circles, queue-2900 floors, Avatar glow), Live Grimoire Rehearsal Theater, Gizmo frames, 5 Elemental Reactions, 6 Rare Visual Aspects, HUD Alert visibility toggles, Flesh Golem/Biotech newborn/3D spatial audio/Tonics/Kure degree-4 fixes"
     }
   ]
 }

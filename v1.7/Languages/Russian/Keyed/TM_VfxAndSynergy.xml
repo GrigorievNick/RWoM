@@ -40,5 +40,9 @@
   <TM_Primer_Blood>Кровь</TM_Primer_Blood>
   <TM_Primer_Nature>Природа</TM_Primer_Nature>
   <TM_GolemGrimoire_NoMissingParts>Нет отсутствующих частей шасси для восстановления</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>Показывать оповещение «Доступно развитие в Гримуаре» (свободные очки и испытания)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Показывает уведомление справа на экране, когда у колонистов накопилось 4+ непотраченных очков Гримуара или завершено испытание ступени. Можно отключить в поздних колониях с десятками высокоуровневых магов.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Показывать оповещения состояния големов, дефицита маны нежити и заряда порталов</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Включает или скрывает правые уведомления о критическом состоянии активных големов, нехватке маны у некромантов и низком заряде магических порталов.</TM_ShowTacticalStatusAlertsDesc>
 
 </LanguageData>

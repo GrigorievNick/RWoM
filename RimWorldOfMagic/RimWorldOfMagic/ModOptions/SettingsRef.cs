@@ -40,6 +40,8 @@ namespace TorannMagic.ModOptions
         public bool showAvatarAndGroundVfx = Settings.Instance.showAvatarAndGroundVfx;
         public bool showEnhancedGizmoFrames = Settings.Instance.showEnhancedGizmoFrames;
         public bool enableElementalReactions = Settings.Instance.enableElementalReactions;
+        public bool showGrimoireMilestoneAlert = Settings.Instance.showGrimoireMilestoneAlert;
+        public bool showTacticalStatusAlerts = Settings.Instance.showTacticalStatusAlerts;
         public bool unrestrictedBloodTypes = Settings.Instance.unrestrictedBloodTypes;
         public float paracyteSoftCap = Settings.Instance.paracyteSoftCap;
         public bool paracyteMagesCount = Settings.Instance.paracyteMagesCount;

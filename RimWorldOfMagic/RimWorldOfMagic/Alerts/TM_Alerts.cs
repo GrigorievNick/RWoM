@@ -1,13 +1,55 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using TorannMagic.ClassProgression;
 using TorannMagic.Golems;
 using Verse;
+using Verse.Sound;
 
 namespace TorannMagic.Alerts
 {
+    [HarmonyPatch(typeof(SoundStarter), nameof(SoundStarter.PlayOneShotOnCamera))]
+    internal static class Patch_SoundStarter_PlayOneShotOnCamera_SpatialFallback
+    {
+        internal static bool HasOnCameraSubSound(SoundDef soundDef)
+        {
+            if (soundDef?.subSounds == null || soundDef.subSounds.Count == 0)
+                return false;
+            for (int i = 0; i < soundDef.subSounds.Count; i++)
+            {
+                SubSoundDef sub = soundDef.subSounds[i];
+                if (sub != null && sub.onCamera)
+                    return true;
+            }
+            return false;
+        }
+
+        internal static bool Prefix(SoundDef soundDef, Map onlyThisMap)
+        {
+            if (soundDef == null || soundDef.subSounds == null || soundDef.subSounds.Count == 0 || HasOnCameraSubSound(soundDef))
+                return true;
+
+            try
+            {
+                Map targetMap = onlyThisMap ?? (Current.Game != null ? Find.CurrentMap : null);
+                if (targetMap?.info != null && Find.SoundRoot != null && (onlyThisMap == null || Find.CurrentMap == onlyThisMap))
+                {
+                    IntVec3 cell = Find.CameraDriver != null ? Find.CameraDriver.MapPosition : targetMap.Center;
+                    if (!cell.InBounds(targetMap))
+                        cell = targetMap.Center;
+                    soundDef.PlayOneShot(new TargetInfo(cell, targetMap));
+                }
+            }
+            catch
+            {
+                // Never allow a torn-down map or headless sound root to interrupt spell execution.
+            }
+            return false;
+        }
+    }
+
     public static class TMAlertHelpers
     {
         public static string Tr(string key, string fallback)
@@ -124,6 +166,8 @@ namespace TorannMagic.Alerts
             try
             {
                 if (Current.ProgramState != ProgramState.Playing) return AlertReport.Inactive;
+                if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.showTacticalStatusAlerts)
+                    return AlertReport.Inactive;
                 var list = Scan();
                 return list.Count > 0 ? AlertReport.CulpritsAre(list) : AlertReport.Inactive;
             }
@@ -181,6 +225,8 @@ namespace TorannMagic.Alerts
             try
             {
                 if (Current.ProgramState != ProgramState.Playing) return AlertReport.Inactive;
+                if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.showTacticalStatusAlerts)
+                    return AlertReport.Inactive;
                 var list = Scan();
                 return list.Count > 0 ? AlertReport.CulpritsAre(list) : AlertReport.Inactive;
             }
@@ -238,6 +284,8 @@ namespace TorannMagic.Alerts
             try
             {
                 if (Current.ProgramState != ProgramState.Playing) return AlertReport.Inactive;
+                if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.showGrimoireMilestoneAlert)
+                    return AlertReport.Inactive;
                 var list = Scan();
                 return list.Count > 0 ? AlertReport.CulpritsAre(list) : AlertReport.Inactive;
             }
@@ -319,6 +367,8 @@ namespace TorannMagic.Alerts
             try
             {
                 if (Current.ProgramState != ProgramState.Playing) return AlertReport.Inactive;
+                if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.showTacticalStatusAlerts)
+                    return AlertReport.Inactive;
                 var list = Scan();
                 return list.Count > 0 ? AlertReport.CulpritsAre(list) : AlertReport.Inactive;
             }

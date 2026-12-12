@@ -61,6 +61,8 @@ namespace TorannMagic.ModOptions
         public bool showAvatarAndGroundVfx = true;
         public bool showEnhancedGizmoFrames = true;
         public bool enableElementalReactions = true;
+        public bool showGrimoireMilestoneAlert = true;
+        public bool showTacticalStatusAlerts = true;
         public float classIconSize = 1f;
         public float atlasWidthFactor = 1f;
         public bool shrinkIcons = false;
@@ -208,6 +210,8 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showAvatarAndGroundVfx, "showAvatarAndGroundVfx", true, false);
             Scribe_Values.Look<bool>(ref this.showEnhancedGizmoFrames, "showEnhancedGizmoFrames", true, false);
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
+            Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
+            Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);

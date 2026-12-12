@@ -40,5 +40,9 @@
   <TM_Primer_Blood>Blood</TM_Primer_Blood>
   <TM_Primer_Nature>Nature</TM_Primer_Nature>
   <TM_GolemGrimoire_NoMissingParts>No missing structural parts to restore</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>Show "Grimoire progression ready" alert (unspent points &amp; trials)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Shows a right-hand HUD alert when colonists have 4+ unspent Grimoire ability points or a completed stage trial. Uncheck in large late-game colonies with many high-level mages.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Show Golem critical condition, Undead mana deficit &amp; Portal charge alerts</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Toggles right-hand HUD alerts for critically damaged or drained Golems, Necromancer undead mana deficits, and low Arcane Portal charge.</TM_ShowTacticalStatusAlertsDesc>
 
 </LanguageData>

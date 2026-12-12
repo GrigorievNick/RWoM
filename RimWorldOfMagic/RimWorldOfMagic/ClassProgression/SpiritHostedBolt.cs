@@ -618,7 +618,13 @@ namespace TorannMagic.ClassProgression
             if (shot is Projectile_SpiritAmp) LightningTrials.StampHosted(shot, power, LightningTrials.Spell.Amp);
             if (shot is Laser_LightningBolt) LightningTrials.StampHosted(shot, power, LightningTrials.Spell.Bolt);
             props.soundCast?.PlayOneShot(new TargetInfo(start,map));
-            props.soundCastTail?.PlayOneShotOnCamera();
+            if (props.soundCastTail != null)
+            {
+                if (Alerts.Patch_SoundStarter_PlayOneShotOnCamera_SpatialFallback.HasOnCameraSubSound(props.soundCastTail))
+                    props.soundCastTail.PlayOneShotOnCamera(map);
+                else
+                    props.soundCastTail.PlayOneShot(new TargetInfo(start, map));
+            }
             return true;
         }
     }

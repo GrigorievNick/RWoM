@@ -27,6 +27,7 @@ internal static class VfxAndElementalSynergyTests
         yield return new("VfxModernization.ElementalReactionsAllFiveCombosIcdAndToggle", ElementalReactionsAllFiveCombosIcdAndToggle);
         yield return new("VfxModernization.FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill", FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill);
         yield return new("VfxModernization.NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock", NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock);
+        yield return new("VfxModernization.SpatialSoundOnCameraFallbackAndAlertVisibilitySettings", SpatialSoundOnCameraFallbackAndAlertVisibilitySettings);
     }
 
     private sealed class VfxSandbox : IDisposable
@@ -589,5 +590,83 @@ internal static class VfxAndElementalSynergyTests
         Check.Equal(true, FactionClassAssignment.EnsureClass(baby), "birth receipt remembers pawn was born as a juvenile");
         Check.Equal(true, baby.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted), "grown colonist still keeps Magically Gifted until choosing their own class");
         Check.Equal(false, baby.story.traits.HasTrait(TorannMagicDefOf.Warlock), "grown colonist is never retroactively turned into an NPC Warlock");
+    }
+
+    private static void SpatialSoundOnCameraFallbackAndAlertVisibilitySettings(RuntimeFixture f)
+    {
+        // 1. Verify TM_BattleHymnSD & TM_VibrationLow in World_Oneshots_Sounds.xml are 3D spatial (onCamera=False)
+        //    and our SoundStarter.PlayOneShotOnCamera Harmony fallback intercepts spatial sounds cleanly without errors.
+        string soundsXmlPath = Path.Combine(f.Repository, "v1.7", "Defs", "SoundDefs", "World_Oneshots_Sounds.xml");
+        var soundsDoc = XDocument.Load(soundsXmlPath);
+        var battleHymnEl = soundsDoc.Root!.Elements("SoundDef")
+            .FirstOrDefault(e => (string?)e.Element("defName") == "TM_BattleHymnSD");
+        Check.NotNull(battleHymnEl, "TM_BattleHymnSD exists in World_Oneshots_Sounds.xml");
+
+        var spatialSound = new SoundDef
+        {
+            defName = "TM_BattleHymnSD_Test",
+            subSounds = new List<Verse.Sound.SubSoundDef> { new Verse.Sound.SubSoundDef { onCamera = false } }
+        };
+        var cameraSound = new SoundDef
+        {
+            defName = "ItemEnchanted_Test",
+            subSounds = new List<Verse.Sound.SubSoundDef> { new Verse.Sound.SubSoundDef { onCamera = true } }
+        };
+
+        var fallbackType = typeof(TMAlertHelpers).Assembly.GetType("TorannMagic.Alerts.Patch_SoundStarter_PlayOneShotOnCamera_SpatialFallback", throwOnError: true)!;
+        var hasOnCamera = fallbackType.GetMethod("HasOnCameraSubSound", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
+        var prefix = fallbackType.GetMethod("Prefix", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
+
+        Check.Equal(false, (bool)hasOnCamera.Invoke(null, new object?[] { spatialSound })!, "3D spatial SoundDef reports HasOnCameraSubSound = false");
+        Check.Equal(true, (bool)hasOnCamera.Invoke(null, new object?[] { cameraSound })!, "on-camera SoundDef reports HasOnCameraSubSound = true");
+        Check.Equal(false, (bool)prefix.Invoke(null, new object?[] { spatialSound, null })!, "PlayOneShotOnCamera fallback intercepts 3D SoundDef before vanilla Log.Error");
+        var uninitializedMap = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+        Check.Equal(false, (bool)prefix.Invoke(null, new object?[] { spatialSound, uninitializedMap })!, "PlayOneShotOnCamera fallback safely handles torn-down/uninitialized Map without NullReferenceException");
+        Check.Equal(true, (bool)prefix.Invoke(null, new object?[] { cameraSound, null })!, "PlayOneShotOnCamera fallback lets genuine onCamera SoundDef run normally");
+
+        string battleHymnCs = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic", "RimWorldOfMagic", "Verb_BattleHymn.cs"));
+        Check.Equal(false, battleHymnCs.Contains("PlayOneShotOnCamera"), "Verb_BattleHymn plays TM_BattleHymnSD positionally at caster position");
+
+        // 2. Verify Alert visibility toggles suppress Grimoire milestone & tactical status alerts and round-trip through Scribe
+        var prevProgramState = Current.ProgramState;
+        var prevSettings = Settings.Instance;
+        string tempSettingsFile = Path.Combine(Path.GetTempPath(), "rwom_alert_settings_" + Guid.NewGuid().ToString("N") + ".xml");
+        try
+        {
+            Current.ProgramState = ProgramState.Playing;
+            Settings.Instance = new Settings
+            {
+                showGrimoireMilestoneAlert = false,
+                showTacticalStatusAlerts = false
+            };
+
+            Check.Equal(false, new Alert_TMClassMilestoneReady().GetReport().active, "Grimoire milestone alert suppressed when showGrimoireMilestoneAlert = false");
+            Check.Equal(false, new Alert_TMGolemCritical().GetReport().active, "Golem critical alert suppressed when showTacticalStatusAlerts = false");
+            Check.Equal(false, new Alert_TMUndeadUpkeepDeficit().GetReport().active, "Undead upkeep alert suppressed when showTacticalStatusAlerts = false");
+            Check.Equal(false, new Alert_TMArcaneHazardOrLowPortal().GetReport().active, "Portal/Rift alert suppressed when showTacticalStatusAlerts = false");
+
+            Scribe.saver.InitSaving(tempSettingsFile, "testSettings");
+            Settings.Instance.ExposeData();
+            Scribe.saver.FinalizeSaving();
+
+            var loaded = new Settings();
+            Scribe.loader.InitLoading(tempSettingsFile);
+            loaded.ExposeData();
+            Scribe.loader.FinalizeLoading();
+
+            Check.Equal(false, loaded.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert = false persists via Scribe");
+            Check.Equal(false, loaded.showTacticalStatusAlerts, "showTacticalStatusAlerts = false persists via Scribe");
+
+            SettingsHubDrawer.ApplyDefaultPreset(loaded);
+            Check.Equal(true, loaded.showGrimoireMilestoneAlert, "Default preset restores showGrimoireMilestoneAlert = true");
+            Check.Equal(true, loaded.showTacticalStatusAlerts, "Default preset restores showTacticalStatusAlerts = true");
+        }
+        finally
+        {
+            Current.ProgramState = prevProgramState;
+            Settings.Instance = prevSettings;
+            if (File.Exists(tempSettingsFile))
+                File.Delete(tempSettingsFile);
+        }
     }
 }

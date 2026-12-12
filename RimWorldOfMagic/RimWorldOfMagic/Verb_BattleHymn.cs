@@ -21,7 +21,7 @@ namespace TorannMagic
             }
             else
             {
-                TorannMagicDefOf.TM_BattleHymnSD.PlayOneShotOnCamera(body.Map);
+                TorannMagicDefOf.TM_BattleHymnSD?.PlayOneShot(new TargetInfo(body.Position, body.Map));
                 HealthUtility.AdjustSeverity(owner, def, .95f);
                 TM_MoteMaker.ThrowNoteMote(body.DrawPos, body.Map, .8f);
                 TM_MoteMaker.ThrowNoteMote(body.DrawPos, body.Map, .6f);
