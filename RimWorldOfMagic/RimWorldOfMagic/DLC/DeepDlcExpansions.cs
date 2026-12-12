@@ -519,7 +519,7 @@ namespace TorannMagic.DLC
 
             TraitDef preferred = (intLevel >= combatLevel ? gifted : prodigy) ?? gifted ?? prodigy;
             if (preferred == null) return false;
-            traitChoices.Add(new Trait(preferred, 0));
+            traitChoices.Add(new Trait(preferred, ClassProgression.DisciplineTraitEffects.SafeDegree(preferred)));
             return true;
         }
 

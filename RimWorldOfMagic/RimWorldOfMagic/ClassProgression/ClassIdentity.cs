@@ -470,7 +470,7 @@ namespace TorannMagic.ClassProgression
             => path.IsCorpseChild ? "TM_CorpseChild".Translate().ToString()
             : path.ClassId == "rwom.necromancer" && path.Domain == DisciplineDomain.Magic
                 && path.Stage == InitiationStage.Ascended && path.LichFormActive
-                ? TorannMagicDefOf.Lich?.DataAtDegree(0)?.label ?? DisciplineLabel(path.ClassId)
+                ? DisciplineTraitEffects.SafeDegreeData(TorannMagicDefOf.Lich)?.label ?? DisciplineLabel(path.ClassId)
                 : DisciplineLabel(path.ClassId);
     }
 }

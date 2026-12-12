@@ -18,7 +18,7 @@ namespace TorannMagic.ClassProgression
             var source = TorannMagicDefOf.TM_Possessor;
             if (source == null || stat == null || !SpiritRebirthFormPolicy.IsEthereal(soul)
                 || DisciplineTraitEffects.HasNativeSource(soul,source)) return 0f;
-            return source.DataAtDegree(0)?.statOffsets?.FirstOrDefault(x=>x.stat==stat)?.value ?? 0f;
+            return DisciplineTraitEffects.SafeDegreeData(source)?.statOffsets?.FirstOrDefault(x=>x.stat==stat)?.value ?? 0f;
         }
     }
 }

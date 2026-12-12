@@ -90,7 +90,7 @@ namespace TorannMagic.ClassProgression
                         case "rwom.shaman": total += Offset(Shaman(pawn), stat); break;
                         case "rwom.weather": total += Offset(Weather(pawn), stat); break;
                         case "rwom.bard":
-                            var bardOffsets = Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets;
+                            var bardOffsets = DisciplineTraitEffects.SafeDegreeData(Bard(pawn), BardDegree(pawn))?.statOffsets;
                             if (bardOffsets != null)
                             {
                                 for (int k = 0; k < bardOffsets.Count; k++)
@@ -329,7 +329,7 @@ namespace TorannMagic.ClassProgression
 
         private static float Offset(TraitDef trait, StatDef stat)
         {
-            var offsets = trait?.DataAtDegree(0)?.statOffsets;
+            var offsets = DisciplineTraitEffects.SafeDegreeData(trait)?.statOffsets;
             if (offsets == null) return 0f;
             float sum = 0f;
             for (int i = 0; i < offsets.Count; i++)
@@ -382,7 +382,9 @@ namespace TorannMagic.ClassProgression
             => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? 1f
                 : (stat == StatDefOf.MoveSpeed ? RangerSafeTrails.Speed(pawn) : 1f) * (stat == StatDefOf.MoveSpeed && JobDriver_BladeSevenSteps.Exhausted(pawn) ? .8f
                 : stat == StatDefOf.MoveSpeed && pawn?.jobs?.curDriver is JobDriver_RangerBreakthrough hunt && hunt.Active ? .8f
-                : RangerFoundation.Factor(pawn,stat) * (Lich(pawn)?.DataAtDegree(0)?.statFactors?.FirstOrDefault(s => s.stat == stat)?.value ?? 1f));
+                : RangerFoundation.Factor(pawn,stat)
+                    * (DisciplineTraitEffects.SafeDegreeData(Lich(pawn))?.statFactors?.FirstOrDefault(s => s.stat == stat)?.value ?? 1f)
+                    * DisciplineTraitEffects.CustomDisciplineFactor(pawn, stat));
     }
 
     [HarmonyPatch(typeof(Pawn_StoryTracker), nameof(Pawn_StoryTracker.DisabledWorkTagsBackstoryAndTraits), MethodType.Getter)]

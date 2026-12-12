@@ -26,6 +26,7 @@ internal static class MegaUpdateBlock6Tests
         yield return new("MegaUpdateBlock6.AnomalyIdeologyAndRoyaltyExpansions", AnomalyIdeologyAndRoyaltyExpansions);
         yield return new("MegaUpdateBlock6.EcosystemIntegrationsNumbersStorageHospitalityDbhAnd13AtlasClusters", EcosystemIntegrationsNumbersStorageHospitalityDbhAnd13AtlasClusters);
         yield return new("MegaUpdateBlock6.LocalizationParity7LanguagesBlock6", LocalizationParity7LanguagesBlock6);
+        yield return new("MegaUpdateBlock6.NonZeroDegreeCustomClassPassivesZeroLogErrors", NonZeroDegreeCustomClassPassivesZeroLogErrors);
     }
 
     private static ThingDef MakeHeadlessThingDef(string defName, Type? thingClass = null, ThingCategory cat = ThingCategory.Item)
@@ -554,6 +555,8 @@ internal static class MegaUpdateBlock6Tests
             var filter = new ThingFilter();
             Set(filter, "allowedDefs", new HashSet<ThingDef> { magDef });
 
+            ecoType.GetMethod("Install", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, [null]);
+
             Check.Equal(85, GolemComponentOrderPlanner.CountAvailableOnMap(map, filter),
                 "Golem planner counts items inside IThingHolder Deep Storage container");
             Check.Equal(35, TM_MapStorageBridge.ConsumeFromContainers(map, magDef, 35),
@@ -662,6 +665,106 @@ internal static class MegaUpdateBlock6Tests
 
             if (baselineKeys == null) baselineKeys = keys;
             else Check.Equal(true, baselineKeys.SetEquals(keys), $"{lang} key set matches English 1:1");
+        }
+    }
+
+    private static List<string>? capturedDegreeLogErrors;
+    private static bool InterceptDegreeLogError(string text)
+    {
+        capturedDegreeLogErrors?.Add(text);
+        return false;
+    }
+
+    private static void NonZeroDegreeCustomClassPassivesZeroLogErrors(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+
+        StatDef carryStat = DefDatabase<StatDef>.GetNamedSilentFail("CarryingCapacity")
+            ?? new StatDef { defName = "CarryingCapacity", label = "carrying capacity", defaultBaseValue = 75f };
+        if (DefDatabase<StatDef>.GetNamedSilentFail("CarryingCapacity") == null)
+            DefDatabase<StatDef>.Add(carryStat);
+
+        StatDef moveStat = StatDefOf.MoveSpeed ?? DefDatabase<StatDef>.GetNamedSilentFail("MoveSpeed")
+            ?? new StatDef { defName = "MoveSpeed", label = "move speed", defaultBaseValue = 4.6f };
+        if (DefDatabase<StatDef>.GetNamedSilentFail("MoveSpeed") == null)
+            DefDatabase<StatDef>.Add(moveStat);
+        StatDefOf.MoveSpeed ??= moveStat;
+
+        // Kure-style custom class TraitDef with ONLY degree 4 (no degree 0 entry)
+        var kureTrait = new TraitDef
+        {
+            defName = "TM_SupportSpecialist_Deg4Test",
+            degreeDatas =
+            [
+                new TraitDegreeData
+                {
+                    label = "Support Specialist",
+                    description = "Degree-4-only addon class trait.",
+                    degree = 4,
+                    statOffsets = [new StatModifier { stat = carryStat, value = 120f }],
+                    statFactors = [new StatModifier { stat = moveStat, value = 1.15f }]
+                }
+            ]
+        };
+        DefDatabase<TraitDef>.Add(kureTrait);
+
+        var customClass = new TorannMagic.TMDefs.TM_CustomClass
+        {
+            classTrait = kureTrait,
+            traitDegree = 4,
+            isFighter = true,
+            shouldShow = true
+        };
+        TM_ClassUtility.CustomClasses ??= new List<TorannMagic.TMDefs.TM_CustomClass>();
+        TM_ClassUtility.CustomClasses.Add(customClass);
+        var invalidate = typeof(CustomClassProgression).GetMethod("InvalidateCache", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+        invalidate?.Invoke(null, null);
+
+        var assembly = Assembly.Load("0Harmony");
+        var ht = assembly.GetType("HarmonyLib.Harmony")!;
+        string hid = "rwom.deg4.test." + Guid.NewGuid();
+        var harmony = Activator.CreateInstance(ht, hid)!;
+        capturedDegreeLogErrors = new List<string>();
+        try
+        {
+            var errMethod = typeof(Log).GetMethod(nameof(Log.Error), [typeof(string)])!;
+            var prefix = Activator.CreateInstance(
+                assembly.GetType("HarmonyLib.HarmonyMethod")!,
+                typeof(MegaUpdateBlock6Tests).GetMethod(nameof(InterceptDegreeLogError), BindingFlags.Static | BindingFlags.NonPublic)!)!;
+            ht.GetMethod("Patch")!.Invoke(harmony, [errMethod, prefix, null, null, null]);
+
+            var warrior = PawnWithComps(false, true);
+            var prog = new CompClassProgression { parent = warrior.pawn };
+            warrior.pawn.AllComps.Add(prog);
+            prog.BeginNewProgression(Vocation.Warrior);
+            string profileId = CustomClassProgression.ProfileIdFor(kureTrait);
+            Check.Equal(true, prog.State.TryAddFoundation(profileId, DisciplineDomain.Might), "Enrolled into degree-4 custom discipline");
+
+            float carryOffset = ClassPassiveEffects.StatOffset(warrior.pawn, carryStat);
+            float moveFactor = ClassPassiveEffects.StatFactor(warrior.pawn, moveStat);
+            Check.Equal(true, Mathf.Approximately(carryOffset, 120f), $"Degree-4 statOffset applied (+120, got {carryOffset})");
+            Check.Equal(true, Mathf.Approximately(moveFactor, 1.15f), $"Degree-4 statFactor applied (x1.15, got {moveFactor})");
+
+            var discType = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.DisciplineTraitEffects", true)!;
+            var displayTraits = ((System.Collections.IEnumerable)discType.GetMethod("DisplaySources", BindingFlags.Static | BindingFlags.NonPublic)!
+                .Invoke(null, [warrior.pawn])!).Cast<Trait>().ToList();
+            Check.Equal(true, displayTraits.Any(t => t.def == kureTrait && t.Degree == 4), "DisplaySources synthesizes Trait with native degree 4");
+
+            var path = prog.State.Find(profileId)!;
+            var lines = ((IEnumerable<string>)discType.GetMethod("DescribeDiscipline", BindingFlags.Static | BindingFlags.NonPublic)!
+                .Invoke(null, [warrior.pawn, path])!).ToList();
+            Check.Equal(true, lines.Count >= 2, "DescribeDiscipline renders degree-4 offsets and factors without CurrentData error");
+
+            Check.Equal(0, capturedDegreeLogErrors.Count,
+                "Zero 'found no data at degree 0' Log.Error messages emitted: " + string.Join(" | ", capturedDegreeLogErrors));
+        }
+        finally
+        {
+            ht.GetMethod("UnpatchAll")!.Invoke(harmony, [hid]);
+            capturedDegreeLogErrors = null;
+            TM_ClassUtility.CustomClasses.Remove(customClass);
+            typeof(DefDatabase<TraitDef>).GetMethod("Remove", BindingFlags.Static | BindingFlags.NonPublic)?.Invoke(null, [kureTrait]);
+            invalidate?.Invoke(null, null);
         }
     }
 }

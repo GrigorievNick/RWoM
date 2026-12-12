@@ -7,6 +7,69 @@ namespace TorannMagic.ClassProgression
 {
     internal static class DisciplineTraitEffects
     {
+        internal static TraitDegreeData SafeDegreeData(TraitDef trait, int preferredDegree = 0)
+        {
+            var list = trait?.degreeDatas;
+            if (list == null || list.Count == 0) return null;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var dd = list[i];
+                if (dd != null && dd.degree == preferredDegree)
+                    return dd;
+            }
+            var customList = TM_ClassUtility.CustomClasses;
+            if (customList != null)
+            {
+                for (int c = 0; c < customList.Count; c++)
+                {
+                    var cls = customList[c];
+                    if (cls != null && cls.classTrait == trait)
+                    {
+                        for (int i = 0; i < list.Count; i++)
+                        {
+                            var dd = list[i];
+                            if (dd != null && dd.degree == cls.traitDegree)
+                                return dd;
+                        }
+                        break;
+                    }
+                }
+            }
+            return list[0];
+        }
+
+        internal static int SafeDegree(TraitDef trait, int preferredDegree = 0)
+            => SafeDegreeData(trait, preferredDegree)?.degree ?? preferredDegree;
+
+        internal static float CustomDisciplineFactor(Pawn pawn, StatDef stat)
+        {
+            if (pawn == null || stat == null || pawn.story?.traits == null
+                || !ClassIdentity.TryGetState(pawn, out var state)) return 1f;
+            var disciplines = state.Disciplines;
+            if (disciplines == null || disciplines.Count == 0) return 1f;
+            float factor = 1f;
+            for (int i = 0; i < disciplines.Count; i++)
+            {
+                var path = disciplines[i];
+                if (path == null || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended)
+                    continue;
+                if (!CustomClassProgression.IsCustomProfileId(path.ClassId)) continue;
+                bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
+                    || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
+                if (!domainOk) continue;
+                TraitDef trait = CustomClassProgression.FindClassByProfileId(path.ClassId)?.classTrait;
+                if (trait == null || HasNativeSource(pawn, trait)) continue;
+                var factors = SafeDegreeData(trait)?.statFactors;
+                if (factors == null) continue;
+                for (int k = 0; k < factors.Count; k++)
+                {
+                    if (factors[k]?.stat == stat)
+                        factor *= factors[k].value;
+                }
+            }
+            return factor;
+        }
+
         // Synthetic traits describe the native degree
         // and are never attached to the pawn.
         internal static IEnumerable<Trait> DisplaySources(Pawn pawn)
@@ -19,13 +82,13 @@ namespace TorannMagic.ClassProgression
                 if (present.Add(trait.def) && !trait.Suppressed) yield return trait;
             }
             var hostSource=SpiritRebirthTraitEffects.HostEnchantment(pawn);
-            if(hostSource!=null && present.Add(hostSource)) yield return new Trait(hostSource);
+            if(hostSource!=null && present.Add(hostSource)) yield return new Trait(hostSource, SafeDegree(hostSource));
             var freeSource=TorannMagicDefOf.TM_Possessor;
             if(freeSource!=null && SpiritRebirthFormPolicy.IsEthereal(pawn) && present.Add(freeSource))
-                yield return new Trait(freeSource);
+                yield return new Trait(freeSource, SafeDegree(freeSource));
             if (!ClassIdentity.TryGetState(pawn,out var state) || SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn)) yield break;
             foreach (var def in AdditionalSources(pawn))
-                if (present.Add(def)) yield return new Trait(def);
+                if (present.Add(def)) yield return new Trait(def, SafeDegree(def));
             foreach (var path in state.Disciplines)
             {
                 if (path == null || path.ClassId=="rwom.wanderer") continue;
@@ -37,7 +100,7 @@ namespace TorannMagic.ClassProgression
                 if (def==TorannMagicDefOf.Bladedancer) training=bank?.MightPowerSkill_BladeFocus?.FirstOrDefault(s=>s.label=="TM_BladeFocus_pwr")?.level??0;
                 if (def==TorannMagicDefOf.TM_Sniper) training=bank?.MightPowerSkill_SniperFocus?.FirstOrDefault(s=>s.label=="TM_SniperFocus_pwr")?.level??0;
                 if (def==TorannMagicDefOf.TM_Bard) training=ClassPassiveEffects.BardDegree(pawn);
-                yield return new Trait(def,TrainingDegree(pawn,def,training));
+                yield return new Trait(def, SafeDegree(def, TrainingDegree(pawn,def,training)));
             }
         }
 
@@ -66,7 +129,8 @@ namespace TorannMagic.ClassProgression
                       (path.Domain != DisciplineDomain.Magic && trait.def.defName == "TM_Wayfarer")
                     : trait.def == source;
                 if (!matches) continue;
-                var data = trait.CurrentData;
+                var data = SafeDegreeData(trait.def, trait.Degree);
+                if (data == null) continue;
                 if (data.statOffsets != null)
                     foreach (var modifier in data.statOffsets.Where(modifier => modifier.value != 0f))
                         yield return modifier.stat.LabelCap + " " + modifier.ValueToStringAsOffset;

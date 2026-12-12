@@ -7,7 +7,7 @@ namespace TorannMagic.ClassProgression
     {
         public string profileId;
         public override string LabelBase => profileId == "rwom.necromancer" && ClassIdentity.IsLich(pawn)
-            ? TorannMagicDefOf.Lich?.DataAtDegree(0)?.label ?? ClassIdentity.DisciplineLabel(profileId)
+            ? DisciplineTraitEffects.SafeDegreeData(TorannMagicDefOf.Lich)?.label ?? ClassIdentity.DisciplineLabel(profileId)
             : ClassIdentity.Component(pawn)?.State?.Find(profileId) is DisciplineProgress path
                 ? ClassIdentity.DisplayLabel(path) : ClassIdentity.DisciplineLabel(profileId);
         public override string TipStringExtra

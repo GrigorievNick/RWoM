@@ -13,7 +13,7 @@ namespace TorannMagic.ClassProgression
     {
         public static void Postfix(Pawn ___pawn, ref IEnumerable<MentalBreakDef> __result)
         {
-            var allowed = ClassPassiveEffects.Lich(___pawn)?.DataAtDegree(0)?.theOnlyAllowedMentalBreaks;
+            var allowed = DisciplineTraitEffects.SafeDegreeData(ClassPassiveEffects.Lich(___pawn))?.theOnlyAllowedMentalBreaks;
             if (allowed != null) __result = __result.Concat(allowed);
         }
     }
@@ -24,7 +24,7 @@ namespace TorannMagic.ClassProgression
         public static void Postfix(MentalBreakWorker __instance, Pawn pawn, ref bool __result)
         {
             if (__result && __instance.def.mentalState != null
-                && ClassPassiveEffects.Lich(pawn)?.DataAtDegree(0)?.disallowedMentalStates?.Contains(__instance.def.mentalState) == true)
+                && DisciplineTraitEffects.SafeDegreeData(ClassPassiveEffects.Lich(pawn))?.disallowedMentalStates?.Contains(__instance.def.mentalState) == true)
                 __result = false;
         }
     }
