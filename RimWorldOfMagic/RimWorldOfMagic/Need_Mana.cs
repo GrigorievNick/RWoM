@@ -424,6 +424,15 @@ namespace TorannMagic
 
                         if (ModOptions.Settings.Instance.undeadUpkeepMultiplier > 0f && comp.supportedUndead != null && comp.supportedUndead.Count > 0)
                         {
+                            comp.supportedUndead.RemoveAll(t => !(t is Pawn p) || p.Destroyed || p.Dead);
+                            if (comp.supportedUndead.Count == 0)
+                            {
+                                comp.ResolveUndead();
+                            }
+                        }
+
+                        if (ModOptions.Settings.Instance.undeadUpkeepMultiplier > 0f && comp.supportedUndead != null && comp.supportedUndead.Count > 0)
+                        {
                             Apparel orb = TM_Calc.GetNecroticOrb(this.pawn);
                             float orbEnergy = 0;
                             float orbCount = 0;
@@ -436,8 +445,10 @@ namespace TorannMagic
                                     orbCount++;
                                 }                                
                             }
-                            foreach (Pawn current in comp.supportedUndead)
+                            for (int u = 0; u < comp.supportedUndead.Count; u++)
                             {
+                                if (!(comp.supportedUndead[u] is Pawn current) || current.Destroyed || current.Dead || current.health?.hediffSet == null)
+                                    continue;
                                 if (current.RaceProps.Humanlike)
                                 {
                                     if (current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
@@ -464,7 +475,7 @@ namespace TorannMagic
                                     }
                                 }
                             }                            
-                            int eff = spiritOwner ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_RaiseUndead_eff") : comp.MagicData.MagicPowerSkill_RaiseUndead.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RaiseUndead_eff").level;
+                            int eff = spiritOwner ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_RaiseUndead_eff") : (comp.MagicData.MagicPowerSkill_RaiseUndead.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RaiseUndead_eff")?.level ?? 0);
                             if (comp.Mana != null && comp.Mana.CurLevel < 0.01f)
                             {
                                 if (orbEnergy > 0)
@@ -481,29 +492,37 @@ namespace TorannMagic
                                     if (this.CurLevel < 0.01f && undeadCount > 0)
                                     {
                                         //consume corpse
-                                        Pawn current = (Pawn)comp.supportedUndead.RandomElement();
-                                        Messages.Message("TM_UndeadCollapsed".Translate(
-                                            pawn.LabelShort,
-                                            current.LabelShort
-                                        ), MessageTypeDefOf.NegativeEvent);
-                                        comp.supportedUndead.Remove(current);
-                                        if (current.MapHeld != null)
+                                        Pawn current = comp.supportedUndead.OfType<Pawn>().Where(p => p != null && !p.Destroyed && !p.Dead).RandomElementWithFallback();
+                                        if (current != null)
                                         {
-                                            if (!current.RaceProps.Animal)
+                                            Messages.Message("TM_UndeadCollapsed".Translate(
+                                                pawn.LabelShort,
+                                                current.LabelShort
+                                            ), MessageTypeDefOf.NegativeEvent);
+                                            comp.supportedUndead.Remove(current);
+                                            Map dropMap = current.Map ?? current.MapHeld;
+                                            IntVec3 dropPos = current.Spawned ? current.Position : current.PositionHeld;
+                                            if (dropMap != null && dropPos.IsValid && dropPos.InBounds(dropMap))
                                             {
-                                                current.inventory.DropAllNearPawn(current.Position, false, true);
-                                                current.equipment.DropAllEquipment(current.Position, false);
-                                                current.apparel.DropAll(current.Position, false);
+                                                if (!current.RaceProps.Animal)
+                                                {
+                                                    current.inventory?.DropAllNearPawn(dropPos, false, true);
+                                                    current.equipment?.DropAllEquipment(dropPos, false);
+                                                    current.apparel?.DropAll(dropPos, false);
+                                                }
+                                                if (current.Spawned && current.Map != null)
+                                                {
+                                                    TM_MoteMaker.ThrowBloodSquirt(dropPos.ToVector3Shifted(), current.Map, 2.5f);
+                                                }
                                             }
-                                            TM_MoteMaker.ThrowBloodSquirt(current.Position.ToVector3Shifted(), current.Map, 2.5f);
+                                            else if (current.ParentHolder != null && current.ParentHolder is Caravan van)
+                                            {
+                                                van.RemovePawn(current);
+                                            }
+                                            TorannMagicMod.ReleaseAndDestroyUndead(current, comp);
+                                            undeadCount = Mathf.Max(0f, undeadCount - 1f);
+                                            this.curLevelInt = .12f + (.025f * manaRegen);
                                         }
-                                        else if (current.ParentHolder != null && current.ParentHolder is Caravan van)
-                                        {                                          
-                                            van.RemovePawn(current);
-                                        }
-                                        current.Destroy();
-                                        undeadCount--;
-                                        this.curLevelInt = .12f + (.025f * manaRegen);
                                     }                                    
                                 }
                             }

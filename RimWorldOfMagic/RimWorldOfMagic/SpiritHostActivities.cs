@@ -82,8 +82,12 @@ namespace TorannMagic
         static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(typeof(Pawn), nameof(Pawn.GetInspectTabs));
         static void Postfix(Thing __instance, ref IEnumerable<InspectTabBase> __result)
         {
-            if (!(__instance is Pawn body) || SpiritHostActivities.GrimoireOwner(body) == null) return;
-            __result = __result.Concat(new[] { InspectTabManager.GetSharedInstance(typeof(ITab_HostedSpirit)) }).Distinct();
+            if (!(__instance is Pawn body) || body.Destroyed || SpiritHostActivities.GrimoireOwner(body) == null) return;
+            var tabs = TorannMagic.FleshDevelopment.FleshInspectTabsPatch.MaterializeTabsSafely(__result, body);
+            var hostedTab = InspectTabManager.GetSharedInstance(typeof(ITab_HostedSpirit));
+            if (hostedTab != null && !tabs.Contains(hostedTab))
+                tabs.Add(hostedTab);
+            __result = tabs;
         }
     }
 }

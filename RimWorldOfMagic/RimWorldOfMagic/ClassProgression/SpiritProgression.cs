@@ -151,9 +151,9 @@ namespace TorannMagic.ClassProgression
         static System.Reflection.MethodBase TargetMethod() => AccessTools.Method(typeof(Pawn), nameof(Pawn.GetInspectTabs));
         static void Postfix(Thing __instance, ref IEnumerable<InspectTabBase> __result)
         {
-            if (!(__instance is Pawn pawn) || !SpiritProgression.HasGrimoire(pawn)
+            if (!(__instance is Pawn pawn) || pawn.Destroyed || !SpiritProgression.HasGrimoire(pawn)
                 || pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) == true) return;
-            var tabs = __result.ToList();
+            var tabs = TorannMagic.FleshDevelopment.FleshInspectTabsPatch.MaterializeTabsSafely(__result, pawn);
             if (!tabs.Any(t => t is ITab_Pawn_Magic)) tabs.Add(InspectTabManager.GetSharedInstance(typeof(ITab_Pawn_Magic)));
             __result = tabs;
         }

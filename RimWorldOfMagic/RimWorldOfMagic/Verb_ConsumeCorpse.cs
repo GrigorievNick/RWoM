@@ -89,7 +89,7 @@ namespace TorannMagic
                             {
                                 HealCaster(caster, 2 + ver.level, 2, (5f + ver.level) * comp.arcaneDmg);
                             }
-                            undead.Destroy();
+                            TorannMagicMod.ReleaseAndDestroyUndead(undead, comp);
                         }
                         else if (undead.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD))
                         {
@@ -99,7 +99,7 @@ namespace TorannMagic
                             {
                                 HealCaster(caster, 2, 2, (3 + ver.level) * comp.arcaneDmg);
                             }
-                            undead.Destroy();
+                            TorannMagicMod.ReleaseAndDestroyUndead(undead, comp);
                         }
                         else if(undead.def == TorannMagicDefOf.TM_SkeletonLichR)
                         {

@@ -20,12 +20,12 @@ namespace TorannMagic
         {
             get
             {
-                if (ModOptions.Settings.Instance.grimoireOnAbilityBar)
+                if (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.grimoireOnAbilityBar)
                 {
                     return false;
                 }
                 Pawn pawn = base.SelPawn;
-                if (pawn == null || !pawn.IsColonist)
+                if (pawn == null || pawn.Destroyed || !pawn.IsColonist)
                 {
                     return false;
                 }

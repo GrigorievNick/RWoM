@@ -10,7 +10,7 @@ namespace TorannMagic.FleshDevelopment
     {
         public static readonly Color Border = new Color(.60f, .18f, .20f, .9f);
         public static readonly Color Corner = new Color(.95f, .35f, .38f, .95f);
-        public static bool Eligible(Pawn pawn) => pawn != null && !pawn.Dead && pawn.Faction?.IsPlayer == true && FleshRepository.IsRaisedUndead(pawn) && FleshRepository.TryGet(pawn) != null;
+        public static bool Eligible(Pawn pawn) => pawn != null && !pawn.Destroyed && !pawn.Dead && pawn.Faction?.IsPlayer == true && FleshRepository.IsRaisedUndead(pawn) && FleshRepository.TryGet(pawn) != null;
         public static bool ShowOnBar(Pawn pawn) => Eligible(pawn) && ModOptions.Settings.Instance.grimoireOnAbilityBar;
         public static bool ShowTab(Pawn pawn) => Eligible(pawn) && !ModOptions.Settings.Instance.grimoireOnAbilityBar;
         public static bool IsActive(FleshSkill skill) => skill >= FleshSkill.Devour && skill <= FleshSkill.Feast;

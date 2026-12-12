@@ -28,6 +28,7 @@ internal static class VfxAndElementalSynergyTests
         yield return new("VfxModernization.FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill", FleshGolemUninstalledUpgradePartsDoNotTriggerCriticalAlertOrRestoreBill);
         yield return new("VfxModernization.NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock", NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock);
         yield return new("VfxModernization.SpatialSoundOnCameraFallbackAndAlertVisibilitySettings", SpatialSoundOnCameraFallbackAndAlertVisibilitySettings);
+        yield return new("VfxModernization.NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage", NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage);
     }
 
     private sealed class VfxSandbox : IDisposable
@@ -97,7 +98,13 @@ internal static class VfxAndElementalSynergyTests
             Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
             Set(Game, "tickManager", new TickManager());
             Set(Game, "uniqueIDsManager", new UniqueIDsManager());
+            Set(Game, "maps", new List<Map>());
+            var world = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+            world.worldPawns = new RimWorld.Planet.WorldPawns();
+            world.worldObjects = new RimWorld.Planet.WorldObjectsHolder();
+            Set(Game, "worldInt", world);
             Set(Game.tickManager, "ticksGameInt", 1000);
+            Game.tickManager.gameStartAbsTick = 1000;
             Current.Game = Game;
         }
 
@@ -668,5 +675,108 @@ internal static class VfxAndElementalSynergyTests
             if (File.Exists(tempSettingsFile))
                 File.Delete(tempSettingsFile);
         }
+    }
+
+    private static IEnumerable<Gizmo> FaultingUpstreamGizmoIterator(Gizmo draftBtn, Gizmo spellBtn)
+    {
+        yield return draftBtn;
+        yield return spellBtn;
+        int[] empty = Array.Empty<int>();
+        _ = empty[2]; // Throws System.IndexOutOfRangeException: Index was outside the bounds of the array.
+    }
+
+    private static IEnumerable<InspectTabBase> FaultingUpstreamTabIterator(InspectTabBase healthTab, InspectTabBase bioTab)
+    {
+        yield return healthTab;
+        yield return bioTab;
+        int[] empty = Array.Empty<int>();
+        _ = empty[1]; // Throws System.IndexOutOfRangeException
+    }
+
+    private sealed class CollapseTrackingPawn : Pawn
+    {
+        public bool FactionReleasedBeforeDestroy;
+        public int SetFactionCalls;
+
+        public override void SetFaction(Faction? newFaction, Pawn? recruiter = null)
+        {
+            SetFactionCalls++;
+            if (!Destroyed && !Dead && newFaction == null)
+                FactionReleasedBeforeDestroy = true;
+            Set(this, "factionInt", newFaction!);
+        }
+    }
+
+    private static void NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage(RuntimeFixture f)
+    {
+        using var sb = new VfxSandbox(f);
+        var (necro, necroMagic) = sb.MakeMage("rwom.necromancer");
+
+        // 1. Upstream lazy GetGizmos IndexOutOfRangeException must salvage Draft/Abilities and leave __result safe for GizmoGridDrawer
+        var draftGizmo = new Command_Action { defaultLabel = "Draft" };
+        var raiseGizmo = new Command_Action { defaultLabel = "Raise Undead" };
+        IEnumerable<Gizmo> gizmos = FaultingUpstreamGizmoIterator(draftGizmo, raiseGizmo);
+        Pawn necroRef = necro;
+
+        RuntimeLog.Clear();
+        TorannMagicMod.Pawn_Gizmo_TogglePatch(ref gizmos, ref necroRef);
+        RuntimeLog.Clear(); // Expected diagnostic error logged once; verify __result itself never throws on re-enumeration!
+
+        var materialized = gizmos.ToList();
+        Check.Equal(true, materialized.Contains(draftGizmo), "Draft button salvaged after upstream GetGizmos IndexOutOfRangeException");
+        Check.Equal(true, materialized.Contains(raiseGizmo), "Ability button salvaged after upstream GetGizmos IndexOutOfRangeException");
+
+        // 2. Upstream lazy GetInspectTabs IndexOutOfRangeException must salvage Health & Bio tabs
+        var healthTab = (InspectTabBase)RuntimeHelpers.GetUninitializedObject(typeof(ITab_Pawn_Health));
+        var bioTab = (InspectTabBase)RuntimeHelpers.GetUninitializedObject(typeof(ITab_Pawn_Character));
+        IEnumerable<InspectTabBase> tabs = FaultingUpstreamTabIterator(healthTab, bioTab);
+
+        RuntimeLog.Clear();
+        TorannMagic.FleshDevelopment.FleshInspectTabsPatch.Postfix(necro, ref tabs);
+        RuntimeLog.Clear();
+
+        var tabList = tabs.ToList();
+        Check.Equal(true, tabList.Contains(healthTab), "Health tab salvaged after upstream GetInspectTabs IndexOutOfRangeException");
+        Check.Equal(true, tabList.Contains(bioTab), "Bio tab salvaged after upstream GetInspectTabs IndexOutOfRangeException");
+
+        // 3. ReleaseAndDestroyUndead releases Faction BEFORE Destroy(Vanish) and reconciles Necromancer's supportedUndead & dismissUndeadSpell
+        var undeadDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        undeadDef.defName = "TestCollapseUndead";
+        undeadDef.destroyable = true;
+        undeadDef.category = ThingCategory.Pawn;
+        undeadDef.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+        Set(undeadDef.race, "fleshType", new FleshTypeDef { isOrganic = true });
+        var undead = new CollapseTrackingPawn
+        {
+            def = undeadDef,
+            kindDef = new PawnKindDef { race = undeadDef },
+            thingIDNumber = 99777
+        };
+        undead.health = new Pawn_HealthTracker(undead);
+        var playerFaction = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+        Set(undead, "factionInt", playerFaction);
+
+        var dismissField = typeof(CompAbilityUserMagic).GetField("dismissUndeadSpell", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!;
+        necroMagic.supportedUndead = new List<Thing> { undead };
+        dismissField.SetValue(necroMagic, true);
+
+        var releaseMethod = typeof(TorannMagicMod).GetMethod("ReleaseAndDestroyUndead", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
+        var prevState = Current.ProgramState;
+        try
+        {
+            Current.ProgramState = ProgramState.MapInitializing;
+            releaseMethod.Invoke(null, new object?[] { undead, necroMagic });
+        }
+        finally
+        {
+            Current.ProgramState = prevState;
+        }
+
+        Check.Equal(1, undead.SetFactionCalls, "SetFaction(null) called exactly once during undead collapse");
+        Check.Equal(true, undead.FactionReleasedBeforeDestroy, "Undead faction released BEFORE Destroy(Vanish) runs");
+        Check.Equal(true, undead.Faction == null, "Undead faction cleared to null");
+        Check.Equal(true, undead.Destroyed, "Undead pawn cleanly destroyed with DestroyMode.Vanish");
+        Check.Equal(0, necroMagic.supportedUndead.Count, "Collapsed undead removed from necromancer supportedUndead");
+        Check.Equal(false, (bool)dismissField.GetValue(necroMagic)!, "Dismiss Undead spell state reconciled immediately when last undead collapses");
     }
 }

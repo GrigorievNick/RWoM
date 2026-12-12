@@ -4241,19 +4241,73 @@ namespace TorannMagic
             }
         }
 
+        private static int lastUpstreamGizmoErrorHash;
+
+        internal static List<Gizmo> MaterializeGizmosSafely(IEnumerable<Gizmo> source, Pawn pawn)
+        {
+            var safe = new List<Gizmo>();
+            if (source == null) return safe;
+            try
+            {
+                using IEnumerator<Gizmo> enumerator = source.GetEnumerator();
+                while (true)
+                {
+                    Gizmo current;
+                    try
+                    {
+                        if (!enumerator.MoveNext())
+                            break;
+                        current = enumerator.Current;
+                    }
+                    catch (Exception upstreamEx)
+                    {
+                        int sig = ((pawn?.thingIDNumber ?? 0) * 397) ^ upstreamEx.GetType().GetHashCode() ^ (upstreamEx.Message?.GetHashCode() ?? 0);
+                        if (sig != lastUpstreamGizmoErrorHash)
+                        {
+                            lastUpstreamGizmoErrorHash = sig;
+                            Compatibility.TM_Log.Error("Gizmos",
+                                $"[TM] Upstream Pawn.GetGizmos iterator faulted on {pawn?.LabelShort ?? "null"} after {safe.Count} gizmo(s); salvaging surviving buttons: {upstreamEx}",
+                                upstreamEx);
+                        }
+                        break;
+                    }
+                    if (current != null)
+                        safe.Add(current);
+                }
+            }
+            catch (Exception enumEx)
+            {
+                int sig = ((pawn?.thingIDNumber ?? 0) * 397) ^ enumEx.GetType().GetHashCode();
+                if (sig != lastUpstreamGizmoErrorHash)
+                {
+                    lastUpstreamGizmoErrorHash = sig;
+                    Compatibility.TM_Log.Error("Gizmos",
+                        $"[TM] Upstream Pawn.GetGizmos GetEnumerator faulted on {pawn?.LabelShort ?? "null"}: {enumEx}",
+                        enumEx);
+                }
+            }
+            return safe;
+        }
+
         public static void Pawn_Gizmo_TogglePatch(ref IEnumerable<Gizmo> __result, ref Pawn __instance)
         {
-            // This postfix runs last in a long chain of third-party GetGizmos patchers;
-            // a throw here aborts the whole chain and vanilla's gizmo-grid guard wipes
-            // every button of the selected pawn (player report: the grimoire widget
-            // disappears). Contain our own failures instead of breaking the grid.
+            if (__result == null) return;
+            // This postfix runs last in a long chain of third-party GetGizmos patchers.
+            // Materialize upstream lazy iterators element-by-element first: if an earlier
+            // GetGizmos iterator throws partway through, salvage all surviving buttons
+            // (Draft, weapons, abilities) and replace __result with a concrete List<Gizmo>
+            // so vanilla's GizmoGridDrawer does not re-enumerate the faulted iterator and
+            // wipe the entire gizmo bar.
+            List<Gizmo> safeUpstream = MaterializeGizmosSafely(__result, __instance);
+            __result = safeUpstream;
             try
             {
                 Pawn_Gizmo_TogglePatchBody(ref __result, ref __instance);
             }
             catch (Exception ex)
             {
-                Compatibility.TM_Log.Error("Gizmos", "[TM] grimoire gizmo postfix failed: " + ex);
+                __result = safeUpstream;
+                Compatibility.TM_Log.Error("Gizmos", "[TM] grimoire gizmo postfix failed: " + ex, ex);
             }
         }
 
@@ -4491,7 +4545,7 @@ namespace TorannMagic
         /// is a multi-stage engine operation: do not bypass it or blindly retry
         /// after a partially completed change, and retain the actual error origin.
         /// </summary>
-        private static void TryReleaseFaction(Pawn pawn)
+        internal static void TryReleaseFaction(Pawn pawn)
         {
             if (pawn == null || pawn.Faction == null) return;
             try
@@ -4502,6 +4556,45 @@ namespace TorannMagic
             {
                 Log.Warning("[TM] Faction release on death/dismissal failed for " + pawn.ThingID
                     + " (faction cleared: " + (pawn.Faction == null) + "). Death will continue.\n" + ex);
+            }
+        }
+
+        /// <summary>
+        /// Cleanly detaches a raised undead pawn from selection, player faction, Ideo, bills,
+        /// ColonistBar, and its necromancer's supportedUndead list before vanishing it via Destroy().
+        /// Prevents stale player-colonist array caches in vanilla and UI mods from throwing
+        /// IndexOutOfRangeException after mana-collapse or Consume Corpse.
+        /// </summary>
+        internal static void ReleaseAndDestroyUndead(Pawn undead, CompAbilityUserMagic ownerComp = null)
+        {
+            if (undead == null) return;
+            ownerComp ??= FleshDevelopment.FleshRepository.Owner(undead)?.GetCompAbilityUserMagic();
+            ownerComp?.supportedUndead?.RemoveAll(t => t == null || ReferenceEquals(t, undead));
+
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                if (Find.Selector?.IsSelected(undead) == true)
+                {
+                    Find.Selector.Deselect(undead);
+                    Find.MainButtonsRoot?.tabs?.Notify_SelectedObjectDespawned();
+                }
+            }
+
+            if (!undead.Destroyed && !undead.Dead)
+            {
+                TryReleaseFaction(undead);
+            }
+
+            if (!undead.Destroyed)
+            {
+                undead.Destroy(DestroyMode.Vanish);
+            }
+
+            ownerComp?.ResolveUndead();
+
+            if (Current.ProgramState == ProgramState.Playing)
+            {
+                Find.ColonistBar?.MarkColonistsDirty();
             }
         }
 
