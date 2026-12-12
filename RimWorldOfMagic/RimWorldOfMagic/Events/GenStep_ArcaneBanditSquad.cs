@@ -19,23 +19,40 @@ namespace TorannMagic
         public override void Generate(Map map, GenStepParams parms)
         {
             IntVec3 intVec;
-            if (RCellFinder.TryFindRandomCellNearTheCenterOfTheMapWith((IntVec3 x) => GenGrid.Standable(x, map) && !GridsUtility.Fogged(x, map) && GridsUtility.GetRoom(x, map).CellCount >= 4, map, out intVec))
+            if (RCellFinder.TryFindRandomCellNearTheCenterOfTheMapWith((IntVec3 x) => GenGrid.Standable(x, map) && !GridsUtility.Fogged(x, map) && GridsUtility.GetRoom(x, map)?.CellCount >= 4, map, out intVec))
             {
                 float num = this.pointsRange.RandomInRange;
-                Faction faction = map.ParentFaction;
+                Faction faction = map.ParentFaction ?? Find.FactionManager?.RandomEnemyFaction(allowNonHumanlike: false);
                 List<Pawn> list = new List<Pawn>();
-                for (int i = 0; i < 50; i++)
+
+                var eligibleKinds = faction?.def?.pawnGroupMakers?
+                    .Where(g => g?.kindDef == PawnGroupKindDefOf.Combat && g.options != null)
+                    .SelectMany(g => g.options)
+                    .Select(o => o?.kind)
+                    .Where(k => k?.RaceProps?.Humanlike == true && k.combatPower > 10f && !k.factionLeader)
+                    .Distinct()
+                    .ToList();
+
+                if (eligibleKinds == null || eligibleKinds.Count == 0)
                 {
-                    PawnKindDef pawnKindDef = GenCollection.RandomElementByWeight<PawnKindDef>(from kind in DefDatabase<PawnKindDef>.AllDefsListForReading
-                                                                                               where kind.RaceProps.IsFlesh
-                                                                                               select kind, (PawnKindDef kind) => 1f / kind.combatPower);
-                    list.Add(PawnGenerator.GeneratePawn(pawnKindDef, faction));
+                    eligibleKinds = DefDatabase<PawnKindDef>.AllDefsListForReading
+                        .Where(k => k?.RaceProps?.Humanlike == true && k.isFighter && k.combatPower >= 25f && k.combatPower <= 250f && !k.factionLeader)
+                        .ToList();
+                }
+
+                for (int i = 0; i < 50 && eligibleKinds.Count > 0; i++)
+                {
+                    if (!eligibleKinds.TryRandomElementByWeight(kind => 1f / System.Math.Max(10f, kind.combatPower), out PawnKindDef pawnKindDef) || pawnKindDef == null)
+                        break;
+                    Pawn generated = PawnGenerator.GeneratePawn(new PawnGenerationRequest(
+                        pawnKindDef, faction, tile: map.Tile, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+                    if (generated != null)
+                        list.Add(generated);
                     num -= pawnKindDef.combatPower;
                     if (num <= 0f)
-                    {
                         break;
-                    }
                 }
+                if (list.Count == 0) return;
                 IntVec3 intVec2 = default(IntVec3);
                 for (int j = 0; j < list.Count; j++)
                 {

@@ -34,9 +34,7 @@ namespace TorannMagic
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity(velocityAngle, velocity);
             moteThrown.exactRotation = lookAngle;
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
 
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
@@ -68,11 +66,8 @@ namespace TorannMagic
             Mote obj = (Mote)ThingMaker.MakeThing(moteDef);
             obj.Attach(target);
             obj.Scale = scale;
-            obj.exactPosition = target.DrawPos + offset;            
+            obj.exactPosition = target.DrawPos + offset;
             obj.exactRotation = lookAngle;
-            obj.def.mote.fadeInTime = fadeIn;
-            obj.def.mote.fadeOutTime = fadeOut;
-            obj.def.mote.growthRate = growthRate;
             obj.solidTimeOverride = solidTimeOverride;
             GenSpawn.Spawn(obj, target.Position, map);
             return obj;
@@ -84,11 +79,8 @@ namespace TorannMagic
             Mote obj = (Mote)ThingMaker.MakeThing(moteDef);
             obj.Attach(target);
             obj.Scale = scale;
-            obj.exactPosition = target.CenterVector3 + offset;            
+            obj.exactPosition = target.CenterVector3 + offset;
             obj.exactRotation = lookAngle;
-            obj.def.mote.fadeInTime = fadeIn;
-            obj.def.mote.fadeOutTime = fadeOut;
-            obj.def.mote.growthRate = growthRate;
             obj.solidTimeOverride = solidTimeOverride;
             GenSpawn.Spawn(obj, target.Cell, map);
             return obj;
@@ -151,7 +143,8 @@ namespace TorannMagic
             moteText.exactPosition = loc;
             moteText.text = text;
             moteText.textColor = color;
-            moteText.def.mote.solidTime = solidTime;
+            moteText.solidTimeOverride = Mathf.Max(0f, solidTime);
+            moteText.overrideTimeBeforeStartFadeout = timeBeforeStartFadeout >= 0f ? timeBeforeStartFadeout : solidTime;
             moteText.SetVelocity(0, 0);
             GenSpawn.Spawn(moteText, loc.ToIntVec3(), map);
         }
@@ -167,7 +160,7 @@ namespace TorannMagic
             moteThrown.Scale = 1.9f * scale;
             moteThrown.rotationRate = 0;
             moteThrown.exactPosition = loc;
-            moteThrown.def.mote.solidTime = solidTime;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             moteThrown.SetVelocity(0, 0);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
@@ -183,7 +176,7 @@ namespace TorannMagic
             moteThrown.Scale = 1.9f * scale;
             moteThrown.rotationRate = 0;
             moteThrown.exactPosition = loc;
-            moteThrown.def.mote.solidTime = solidTime;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             moteThrown.SetVelocity(0, 0);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
@@ -320,9 +313,8 @@ namespace TorannMagic
 
         public static void ThrowDiseaseMote(Vector3 loc, Map map, float scale)
         {
-            using var visualRandom = PreserveVisualRandom();
-            Mote baseMote = (Mote)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Disease, null);
-            ThrowDiseaseMote(loc, map, scale, baseMote.def.mote.solidTime, baseMote.def.mote.fadeInTime, baseMote.def.mote.fadeOutTime);
+            var m = TorannMagicDefOf.Mote_Disease?.mote;
+            ThrowDiseaseMote(loc, map, scale, m?.solidTime ?? 0.4f, m?.fadeInTime ?? 0.1f, m?.fadeOutTime ?? 0.2f);
         }
 
         public static void ThrowDiseaseMote(Vector3 loc, Map map, float scale, float solidTime, float fadeIn, float fadeOut)
@@ -337,17 +329,14 @@ namespace TorannMagic
             moteThrown.rotationRate = (float)Rand.Range(-60, 60);
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(1f, 2.5f));
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
         public static void ThrowArcaneMote(Vector3 loc, Map map, float scale)
         {
-            using var visualRandom = PreserveVisualRandom();
-            Mote baseMote = (Mote)ThingMaker.MakeThing(TorannMagicDefOf.Mote_Arcane, null);
-            ThrowArcaneMote(loc, map, scale, baseMote.def.mote.solidTime, baseMote.def.mote.fadeInTime, baseMote.def.mote.fadeOutTime, 60, 1f);
+            var m = TorannMagicDefOf.Mote_Arcane?.mote;
+            ThrowArcaneMote(loc, map, scale, m?.solidTime ?? 0.4f, m?.fadeInTime ?? 0.1f, m?.fadeOutTime ?? 0.2f, 60, 1f);
         }
 
         public static void ThrowArcaneMote(Vector3 loc, Map map, float scale, float solidTime, float fadeIn, float fadeOut, int rotationRate, float velocity)
@@ -362,9 +351,7 @@ namespace TorannMagic
             moteThrown.rotationRate = (float)Rand.Range(-rotationRate, rotationRate);
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity((float)Rand.Range(0, 360), Rand.Range(velocity, velocity * 1.5f));
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -381,9 +368,7 @@ namespace TorannMagic
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity(directionAngle, velocity);
             moteThrown.exactRotation = directionAngle;
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -400,9 +385,7 @@ namespace TorannMagic
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity(velocityAngle, velocity);
             moteThrown.exactRotation = lookAngle;
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -515,9 +498,7 @@ namespace TorannMagic
             moteThrown.rotationRate = rotationRate;
             moteThrown.exactPosition = loc;
             moteThrown.SetVelocity((float)Rand.Range(-30, 30), velocity);
-            moteThrown.def.mote.solidTime = solidTime;
-            moteThrown.def.mote.fadeInTime = fadeIn;
-            moteThrown.def.mote.fadeOutTime = fadeOut;
+            moteThrown.solidTimeOverride = Mathf.Max(0f, solidTime);
             GenSpawn.Spawn(moteThrown, loc.ToIntVec3(), map);
         }
 
@@ -571,9 +552,8 @@ namespace TorannMagic
 
         public static void MakePowerBeamMote(IntVec3 cell, Map map, float scale, float rot, float duration)
         {
-            using var visualRandom = PreserveVisualRandom();
-            Mote mote = (Mote)ThingMaker.MakeThing(ThingDefOf.Mote_PowerBeam, null);
-            MakePowerBeamMote(cell, map, scale, rot, duration, mote.def.mote.fadeInTime, mote.def.mote.fadeOutTime);
+            var m = ThingDefOf.Mote_PowerBeam?.mote;
+            MakePowerBeamMote(cell, map, scale, rot, duration, m?.fadeInTime ?? 0.2f, m?.fadeOutTime ?? 0.4f);
         }
 
         public static void MakePowerBeamMote(IntVec3 cell, Map map, float scale, float rot, float duration, float fadeIn, float fadeOut)
@@ -583,9 +563,7 @@ namespace TorannMagic
             mote.exactPosition = cell.ToVector3Shifted();
             mote.Scale = scale;
             mote.rotationRate = rot;
-            mote.def.mote.solidTime = (duration - fadeIn - fadeOut);
-            mote.def.mote.fadeInTime = fadeIn;
-            mote.def.mote.fadeOutTime = fadeOut;
+            mote.solidTimeOverride = Mathf.Max(0f, duration - fadeIn - fadeOut);
             GenSpawn.Spawn(mote, cell, map);
         }
 
@@ -596,32 +574,26 @@ namespace TorannMagic
             mote.exactPosition = cell.ToVector3Shifted();
             mote.Scale = scale;
             mote.rotationRate = rot;
-            mote.def.mote.solidTime = (duration - fadeIn - fadeOut);
-            mote.def.mote.fadeInTime = fadeIn;
-            mote.def.mote.fadeOutTime = fadeOut;
+            mote.solidTimeOverride = Mathf.Max(0f, duration - fadeIn - fadeOut);
             GenSpawn.Spawn(mote, cell, map);
         }
 
         public static void MakePowerBeamMoteColor(IntVec3 cell, Map map, float scale, float rot, float duration, float fadeIn, float fadeOut, Color color)
         {
             using var visualRandom = PreserveVisualRandom();
-            
-            Mote mote = (Mote)ThingMaker.MakeThing(TorannMagicDefOf.Mote_PowerBeamGold, null);            
+
+            Mote mote = (Mote)ThingMaker.MakeThing(TorannMagicDefOf.Mote_PowerBeamGold, null);
             mote.exactPosition = cell.ToVector3Shifted();
             mote.Scale = scale;
             mote.rotationRate = rot;
-            mote.def.mote.solidTime = (duration - fadeIn - fadeOut);
-            mote.def.mote.fadeInTime = fadeIn;
-            mote.def.mote.fadeOutTime = fadeOut;
-            //mote.Graphic.color = color;
+            mote.solidTimeOverride = Mathf.Max(0f, duration - fadeIn - fadeOut);
             GenSpawn.Spawn(mote, cell, map);
         }
 
         public static void MakeBombardmentMote(IntVec3 cell, Map map, float scale, float rot, float duration)
         {
-            using var visualRandom = PreserveVisualRandom();
-            Mote mote = (Mote)ThingMaker.MakeThing(ThingDefOf.Mote_Bombardment, null);
-            MakeBombardmentMote(cell, map, scale, rot, duration, mote.def.mote.fadeInTime, mote.def.mote.fadeOutTime);
+            var m = ThingDefOf.Mote_Bombardment?.mote;
+            MakeBombardmentMote(cell, map, scale, rot, duration, m?.fadeInTime ?? 0.2f, m?.fadeOutTime ?? 0.4f);
         }
 
         public static void MakeBombardmentMote(IntVec3 cell, Map map, float scale, float rot, float duration, float fadeIn, float fadeOut)
@@ -630,8 +602,8 @@ namespace TorannMagic
             Mote mote = (Mote)ThingMaker.MakeThing(ThingDefOf.Mote_Bombardment, null);
             mote.exactPosition = cell.ToVector3Shifted();
             mote.Scale = scale * 6f;
-            mote.rotationRate = rot;       
-            mote.def.mote.solidTime = (duration - fadeIn - fadeOut);
+            mote.rotationRate = rot;
+            mote.solidTimeOverride = Mathf.Max(0f, duration - fadeIn - fadeOut);
             GenSpawn.Spawn(mote, cell, map);
         }
 

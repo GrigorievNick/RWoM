@@ -82,13 +82,15 @@ namespace TorannMagic.Golems
                         cg.PawnGolem.ValidRangedVerbs(true);
                     }
                 }
-                cg.PawnGolem.SetGolemWorkPrioritiesAndSkills();
+                cg?.PawnGolem?.SetGolemWorkPrioritiesAndSkills();
             }
-            catch(NullReferenceException ex)
+            catch (NullReferenceException)
+            {
+            }
+            finally
             {
                 base.Close(doCloseSound);
             }
-            base.Close(doCloseSound);
         }
 
         public override void DoWindowContents(Rect inRect)

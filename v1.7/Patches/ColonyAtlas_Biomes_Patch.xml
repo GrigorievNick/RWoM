@@ -39,6 +39,51 @@
           </value>
         </match>
       </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="TropicalSwamp"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="TropicalSwamp"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.008</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="AridShrubland"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="AridShrubland"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.004</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="Glowforest"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="Glowforest"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.012</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="Grasslands"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="Grasslands"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.009</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/BiomeDef[defName="Scarlands"]/wildPlants</xpath>
+        <match Class="PatchOperationAdd">
+          <xpath>Defs/BiomeDef[defName="Scarlands"]/wildPlants</xpath>
+          <value>
+            <TM_TreeOfKnowledge>0.004</TM_TreeOfKnowledge>
+          </value>
+        </match>
+      </li>
     </operations>
   </Operation>
 </Patch>

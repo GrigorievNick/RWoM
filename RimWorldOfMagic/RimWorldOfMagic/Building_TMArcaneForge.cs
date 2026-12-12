@@ -21,6 +21,79 @@ namespace TorannMagic
         private bool hasSavedRecipe = false;
         private ThingDef copiedThingDef = null;
         private ThingDef copiedStuffDef = null;
+        private RecipeDef instanceForgeRecipe = null;
+
+        private static RecipeDef CloneRecipeTemplate(RecipeDef source)
+        {
+            var clone = new RecipeDef
+            {
+                defName = "ArcaneForge_Replication",
+                label = source.label,
+                description = source.description,
+                jobString = source.jobString,
+                workAmount = source.workAmount,
+                workSpeedStat = source.workSpeedStat,
+                efficiencyStat = source.efficiencyStat,
+                workSkill = source.workSkill,
+                workSkillLearnFactor = source.workSkillLearnFactor,
+                effectWorking = source.effectWorking,
+                soundWorking = source.soundWorking,
+                unfinishedThingDef = source.unfinishedThingDef,
+                workerClass = source.workerClass,
+                workerCounterClass = source.workerCounterClass,
+                defaultIngredientFilter = new ThingFilter(),
+                fixedIngredientFilter = new ThingFilter(),
+                ingredients = new List<IngredientCount>(),
+                products = source.products != null ? new List<ThingDefCountClass>(source.products) : new List<ThingDefCountClass>()
+            };
+            if (source.defaultIngredientFilter != null)
+                clone.defaultIngredientFilter.CopyAllowancesFrom(source.defaultIngredientFilter);
+            if (source.fixedIngredientFilter != null)
+                clone.fixedIngredientFilter.CopyAllowancesFrom(source.fixedIngredientFilter);
+            if (source.ingredients != null)
+            {
+                for (int i = 0; i < source.ingredients.Count; i++)
+                {
+                    var srcIng = source.ingredients[i];
+                    if (srcIng == null) continue;
+                    var ic = new IngredientCount();
+                    if (srcIng.filter != null)
+                        ic.filter.CopyAllowancesFrom(srcIng.filter);
+                    ic.SetBaseCount(srcIng.GetBaseCount());
+                    clone.ingredients.Add(ic);
+                }
+            }
+            return clone;
+        }
+
+        private RecipeDef EnsureInstanceForgeRecipe()
+        {
+            if (instanceForgeRecipe == null)
+            {
+                var template = TorannMagicDefOf.ArcaneForge_Replication_Restore ?? TorannMagicDefOf.ArcaneForge_Replication;
+                if (template != null)
+                    instanceForgeRecipe = CloneRecipeTemplate(template);
+            }
+            return instanceForgeRecipe;
+        }
+
+        private void RebindInstanceBills()
+        {
+            if (instanceForgeRecipe == null || this.BillStack?.Bills == null) return;
+            for (int i = 0; i < this.BillStack.Bills.Count; i++)
+            {
+                var b = this.BillStack.Bills[i];
+                if (b?.recipe != null && b.recipe.defName == "ArcaneForge_Replication")
+                    b.recipe = instanceForgeRecipe;
+            }
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (hasSavedRecipe && instanceForgeRecipe != null && this.IsHashIntervalTick(30))
+                RebindInstanceBills();
+        }
 
         public override void ExposeData()
         {
@@ -126,27 +199,36 @@ namespace TorannMagic
 
         private void ClearReplication()
         {
-            for (int i = 0; i < this.BillStack.Count; i++)
+            if (this.BillStack?.Bills != null)
             {
-                if (this.BillStack[i].recipe.defName == "ArcaneForge_Replication")
+                for (int i = this.BillStack.Bills.Count - 1; i >= 0; i--)
                 {
-                    List<Pawn> mapPawns = this.Map.mapPawns.AllPawnsSpawned.ToList();
-                    for(int j =0; j < mapPawns.Count; j++)
+                    var bill = this.BillStack.Bills[i];
+                    if (bill?.recipe != null && bill.recipe.defName == "ArcaneForge_Replication")
                     {
-                        if(mapPawns[j].IsColonist && mapPawns[j].RaceProps.Humanlike && mapPawns[j].CurJob != null && mapPawns[j].CurJob.bill != null)
+                        if (this.Map?.mapPawns?.AllPawnsSpawned != null)
                         {
-                            if (mapPawns[j].CurJob.bill.recipe.defName == this.BillStack[i].recipe.defName)
+                            var mapPawns = this.Map.mapPawns.AllPawnsSpawned;
+                            for (int j = 0; j < mapPawns.Count; j++)
                             {
-                                mapPawns[j].jobs.EndCurrentJob(Verse.AI.JobCondition.Incompletable, false);
+                                var p = mapPawns[j];
+                                if (p != null && p.IsColonist && p.RaceProps.Humanlike && p.CurJob != null
+                                    && p.CurJob.targetA.Thing == this && p.CurJob.bill == bill)
+                                {
+                                    p.jobs.EndCurrentJob(Verse.AI.JobCondition.Incompletable, false);
+                                }
                             }
                         }
+                        this.BillStack.Bills.RemoveAt(i);
                     }
-                    
-                    this.BillStack.Bills.Remove(this.BillStack[i]);
                 }
             }
-            
-            
+            var template = TorannMagicDefOf.ArcaneForge_Replication_Restore ?? TorannMagicDefOf.ArcaneForge_Replication;
+            if (template != null)
+                instanceForgeRecipe = CloneRecipeTemplate(template);
+            hasSavedRecipe = false;
+            copiedThingDef = null;
+            copiedStuffDef = null;
         }
 
         public void Replicate(ThingDef repThingDef = null, ThingDef repStuffDef = null)
@@ -155,6 +237,7 @@ namespace TorannMagic
             ThingDef replicatedStuffDef = null;
             if (repThingDef == null)
             {
+                if (this.targetThing == null) return;
                 CheckForUnfinishedThing();
                 replicatedThingDef = this.targetThing.def;
                 replicatedStuffDef = targetThing.Stuff;
@@ -164,34 +247,47 @@ namespace TorannMagic
                 replicatedThingDef = repThingDef;
                 replicatedStuffDef = repStuffDef;
             }
-            RecipeDef forgeRecipe = TorannMagicDefOf.ArcaneForge_Replication;
-            RecipeDef replicant = null;
-            List<RecipeDef> potentialRecipes = new List<RecipeDef>();
-            potentialRecipes.Clear();
+            if (replicatedThingDef == null) return;
 
-            IEnumerable<RecipeDef> enumerable = from def in DefDatabase<RecipeDef>.AllDefs
-                                                where (!(def is MagicRecipeDef) && def.defName.Contains(replicatedThingDef.defName) && !def.defName.Contains("Administer") && !def.label.Contains("Replicate") && !def.label.Contains("Install") && !def.label.Contains("install"))
-                                                select def;
+            RecipeDef forgeRecipe = EnsureInstanceForgeRecipe();
+            if (forgeRecipe == null) return;
 
-            foreach (RecipeDef current in enumerable)
+            var potentialRecipes = new List<RecipeDef>();
+            foreach (RecipeDef def in DefDatabase<RecipeDef>.AllDefs)
             {
-                potentialRecipes.Add(current);
+                if (def == null || def is MagicRecipeDef || def.defName == "ArcaneForge_Replication" || def.defName == "ArcaneForge_Replication_Restore")
+                    continue;
+                if (def.defName.IndexOf("Administer", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                string lbl = def.label ?? string.Empty;
+                if (lbl.IndexOf("Replicate", StringComparison.OrdinalIgnoreCase) >= 0 || lbl.IndexOf("Install", StringComparison.OrdinalIgnoreCase) >= 0)
+                    continue;
+
+                bool producesTarget = def.ProducedThingDef == replicatedThingDef
+                    || (def.products != null && def.products.Any(p => p?.thingDef == replicatedThingDef));
+                if (producesTarget || def.defName.Contains(replicatedThingDef.defName))
+                    potentialRecipes.Add(def);
             }
 
-            RecipeDef gemstoneRecipe = null;
-            gemstoneRecipe = CheckForGemstone(replicatedThingDef);
-
-            if(gemstoneRecipe != null)
-            {
+            RecipeDef gemstoneRecipe = CheckForGemstone(replicatedThingDef);
+            if (gemstoneRecipe != null && !potentialRecipes.Contains(gemstoneRecipe))
                 potentialRecipes.Add(gemstoneRecipe);
-            }
 
-            if(potentialRecipes != null && replicatedThingDef != null && potentialRecipes.Count > 0)
+            if (potentialRecipes.Count > 0)
             {
-                replicant = potentialRecipes.RandomElement();
+                // Deterministic match: prefer exact single-unit product recipe over x4 bulk recipes or substring collisions
+                RecipeDef replicant = potentialRecipes
+                    .OrderByDescending(r => r.ProducedThingDef == replicatedThingDef)
+                    .ThenBy(r =>
+                    {
+                        int cnt = r.products?.FirstOrDefault(p => p?.thingDef == replicatedThingDef)?.count
+                            ?? r.products?.FirstOrDefault()?.count ?? 999;
+                        return cnt == 1 ? 0 : cnt;
+                    })
+                    .ThenBy(r => r.defName, StringComparer.Ordinal)
+                    .First();
 
                 IngredientCount ic = new IngredientCount();
-                if (replicant != null && replicant.ingredients != null)
+                if (replicant.ingredients != null)
                 {
                     for (int i = 0; i < replicant.ingredients.Count; i++)
                     {
@@ -203,66 +299,72 @@ namespace TorannMagic
                     }
 
                     forgeRecipe.ingredients.Clear();
+                    forgeRecipe.fixedIngredientFilter.SetDisallowAll();
+                    forgeRecipe.defaultIngredientFilter.SetDisallowAll();
 
-                    if (replicant.ingredients.Count > 0)
+                    for (int i = 0; i < replicant.ingredients.Count; i++)
                     {
-                        for (int i = 0; i < replicant.ingredients.Count; i++)
+                        var srcIng = replicant.ingredients[i];
+                        if (srcIng?.filter != null && srcIng.filter.ToString() != "ingredients" && srcIng.IsFixedIngredient)
                         {
-                            if (replicant.ingredients[i].filter != null && replicant.ingredients[i].filter.ToString() != "ingredients" && replicant.ingredients[i].IsFixedIngredient) //added fixed ingredients
+                            var copyIc = new IngredientCount();
+                            copyIc.filter.CopyAllowancesFrom(srcIng.filter);
+                            copyIc.SetBaseCount(srcIng.GetBaseCount());
+                            forgeRecipe.ingredients.Add(copyIc);
+                            foreach (var td in srcIng.filter.AllowedThingDefs)
                             {
-                                forgeRecipe.ingredients.Add(replicant.ingredients[i]);
+                                forgeRecipe.fixedIngredientFilter.SetAllow(td, true);
+                                forgeRecipe.defaultIngredientFilter.SetAllow(td, true);
                             }
                         }
                     }
                 }
 
-                if (replicatedStuffDef != null && replicatedThingDef != null && replicatedThingDef.MadeFromStuff)
+                if (replicatedStuffDef != null && replicatedThingDef.MadeFromStuff)
                 {
                     ic.filter.SetAllow(replicatedStuffDef, true);
                     ic.SetBaseCount(replicatedThingDef.costStuffCount);
                     forgeRecipe.ingredients.Add(ic);
+                    forgeRecipe.fixedIngredientFilter.SetAllow(replicatedStuffDef, true);
+                    forgeRecipe.defaultIngredientFilter.SetAllow(replicatedStuffDef, true);
                 }
 
                 forgeRecipe.workAmount = replicant.workAmount;
                 forgeRecipe.description = replicant.description;
                 forgeRecipe.label = "Replicate " + replicant.label;
                 forgeRecipe.unfinishedThingDef = replicant.unfinishedThingDef;
-                forgeRecipe.products = replicant.products;
+                forgeRecipe.products = replicant.products != null ? new List<ThingDefCountClass>(replicant.products) : new List<ThingDefCountClass>();
                 this.copiedThingDef = replicatedThingDef;
                 this.copiedStuffDef = replicatedStuffDef;
-                this.hasSavedRecipe = true;                
+                this.hasSavedRecipe = true;
+                RebindInstanceBills();
+
+                // Automatically create a single production bill on this forge when scanned interactively
+                if (repThingDef == null && this.BillStack != null && !this.BillStack.Bills.Any(b => b?.recipe?.defName == "ArcaneForge_Replication"))
+                {
+                    var bill = forgeRecipe.MakeNewBill() as Bill_Production;
+                    if (bill != null)
+                    {
+                        bill.repeatMode = BillRepeatModeDefOf.RepeatCount;
+                        bill.repeatCount = 1;
+                        this.BillStack.AddBill(bill);
+                    }
+                }
 
                 EndReplicate:;
 
                 if (forgeRecipe.ingredients.Count == 0)
                 {
-                    forgeRecipe.ingredients.Clear();
-
-                    replicant = TorannMagicDefOf.ArcaneForge_Replication_Restore;
-                    if (replicant.ingredients.Count > 0)
-                    {
-                        for (int i = 0; i < replicant.ingredients.Count; i++)
-                        {
-                            if (replicant.ingredients[i].filter.ToString() != "ingredients")
-                            {
-                                forgeRecipe.ingredients.Add(replicant.ingredients[i]);
-                            }
-                        }
-
-                        forgeRecipe.workAmount = replicant.workAmount;
-                        forgeRecipe.description = replicant.description;
-                        forgeRecipe.label = replicant.label;
-                        forgeRecipe.unfinishedThingDef = replicant.unfinishedThingDef;
-                        forgeRecipe.products = replicant.products;
-                    }
+                    var restore = TorannMagicDefOf.ArcaneForge_Replication_Restore;
+                    if (restore != null)
+                        instanceForgeRecipe = CloneRecipeTemplate(restore);
                     this.hasSavedRecipe = false;
                 }
             }
-            else
+            else if (this.targetThing != null)
             {
                 Messages.Message("TM_FoundNoReplicateRecipe".Translate(this.targetThing.def.defName), MessageTypeDefOf.CautionInput);
             }
-      
         }
 
         private void CheckForUnfinishedThing()

@@ -18,36 +18,46 @@ namespace TorannMagic.Ideology
 		public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
 		{
 			base.Apply(target, dest);
-			if(Props.spawnThingDef != null)
+			Map map = this.parent?.pawn?.Map;
+			if (Props.spawnThingDef != null && map != null)
             {
-
-				//Building_TMMagicCircleBase.TrySpawnThing(CasterPawn, Props.spawnThingDef, null, target.Cell, 10000, true, 1, 1, false);
-
 				AbilityUser.SpawnThings spawnables = new AbilityUser.SpawnThings();
 				spawnables.def = Props.spawnThingDef;
 				spawnables.spawnCount = Props.spawnCount;
-				spawnables.temporary = Props.temporary;		
+				spawnables.temporary = Props.temporary;
 
-				Building_TMElementalRift_Defenders thing = (Building_TMElementalRift_Defenders)TM_Action.SingleSpawnLoop(this.parent.pawn, spawnables, target.Cell, this.parent.pawn.Map, Props.durationTicks, Props.temporary, false, this.parent.pawn.Faction, false, ThingDef.Named("BlocksMarble"));
-				thing.duration = Props.durationTicks;
+				Building_TMElementalRift_Defenders thing = TM_Action.SingleSpawnLoop(this.parent.pawn, spawnables, target.Cell, map, Props.durationTicks, Props.temporary, false, this.parent.pawn.Faction, false, ThingDef.Named("BlocksMarble")) as Building_TMElementalRift_Defenders;
+				if (thing != null)
+				{
+					thing.duration = Props.durationTicks;
+				}
 			}
 		}
 
 		public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
 		{
-			//if (!target.IsValid)
-			//{
-			//	return false;
-			//}
-			if (target.Cell.Filled(parent.pawn.Map) || (target.Cell.GetFirstBuilding(parent.pawn.Map) != null && !Props.allowOnBuildings))
+			Map map = parent?.pawn?.Map;
+			if (map == null || !target.Cell.InBounds(map))
+			{
+				return false;
+			}
+			if (ModsConfig.OdysseyActive && (map.Biome?.inVacuum == true || target.Cell.GetVacuum(map) >= 0.5f))
 			{
 				if (throwMessages)
 				{
-					Messages.Message("AbilityOccupiedCells".Translate(parent.def.LabelCap), target.ToTargetInfo(parent.pawn.Map), MessageTypeDefOf.RejectInput, historical: false);
+					Messages.Message("CannotUseReason".Translate("Vacuum".Translate()), target.ToTargetInfo(map), MessageTypeDefOf.RejectInput, historical: false);
 				}
 				return false;
 			}
-			if (Props.requiresLineOfSight && !GenSight.LineOfSight(this.parent.pawn.Position, target.Cell, parent.pawn.Map))
+			if (target.Cell.Filled(map) || (target.Cell.GetFirstBuilding(map) != null && !Props.allowOnBuildings))
+			{
+				if (throwMessages)
+				{
+					Messages.Message("AbilityOccupiedCells".Translate(parent.def.LabelCap), target.ToTargetInfo(map), MessageTypeDefOf.RejectInput, historical: false);
+				}
+				return false;
+			}
+			if (Props.requiresLineOfSight && !GenSight.LineOfSight(this.parent.pawn.Position, target.Cell, map))
 			{
 				return false;
 			}

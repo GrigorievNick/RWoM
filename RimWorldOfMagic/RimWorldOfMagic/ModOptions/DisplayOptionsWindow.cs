@@ -129,7 +129,8 @@ namespace TorannMagic.ModOptions
                 if (changeOffsetVal)
                 {
                     ChangeOffsetWindow newWindow = new ChangeOffsetWindow();
-                    newWindow.currentOffset = Settings.Instance.offsetApplyAtValue.ToString();
+                    newWindow.editApplyAtValue = true;
+                    newWindow.currentOffset = Settings.Instance.offsetApplyAtValue.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     Find.WindowStack.Add(newWindow);
                 }
                 num++;
@@ -194,12 +195,15 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.changeUndeadPawnAppearance = true;
                 Settings.Instance.changeUndeadAnimalAppearance = true;
                 Settings.Instance.showClassIconOnColonistBar = true;
+                Settings.Instance.showClassAura = true;
+                Settings.Instance.grimoireOnAbilityBar = true;
                 Settings.Instance.classIconSize = 1f;
                 Settings.Instance.atlasWidthFactor = 1f;
                 Settings.Instance.shrinkIcons = false;
                 Settings.Instance.cameraSnap = true;
                 Settings.Instance.offSetClothing = false;
-                Settings.Instance.offsetMultiLayerClothingAmount = -.025384f;
+                Settings.Instance.offsetApplyAtValue = .0288f;
+                Settings.Instance.offsetMultiLayerClothingAmount = -.025387f;
                 Settings.Instance.cloakDepth = 0f;
                 Settings.Instance.cloakDepthNorth = 0f;
             }

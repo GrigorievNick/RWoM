@@ -92,12 +92,12 @@ namespace TorannMagic
                         else if(bldg.def.defName == "TM_ArcaneCapacitor")
                         {
                             comp.Mana.CurLevel -= .01f;
-                            arcaneCapacitor.ArcaneEnergyCur += 1f;
+                            arcaneCapacitor?.AddEnergy(1f);
                         }
                         else if (bldg.def.defName == "TM_DimensionalManaPocket")
                         {
                             comp.Mana.CurLevel -= .05f;
-                            dmp.ArcaneEnergyCur += 4f;
+                            dmp?.AddEnergy(4f);
                             age += 4;
                         }
                         else

@@ -7383,19 +7383,70 @@ namespace TorannMagic
             }
         }
 
+        private struct StealthCacheSlot
+        {
+            public int thingId;
+            public int tick;
+            public int hediffCount;
+            public bool hidden;
+        }
+
+        private static readonly StealthCacheSlot[] StealthCacheSlots = new StealthCacheSlot[512];
+
+        internal static bool IsHiddenFromTargeting(Pawn targetPawn)
+        {
+            List<Hediff> hediffs = targetPawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0)
+            {
+                return false;
+            }
+            int nowTick = Find.TickManager?.TicksGame ?? -1;
+            int id = targetPawn.thingIDNumber;
+            int slotIdx = id & 511;
+            if (nowTick >= 0 && id > 0)
+            {
+                StealthCacheSlot slot = StealthCacheSlots[slotIdx];
+                if (slot.thingId == id && slot.tick == nowTick && slot.hediffCount == hediffs.Count)
+                {
+                    return slot.hidden;
+                }
+            }
+            bool hidden = false;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffDef def = hediffs[i]?.def;
+                if (def != null && (def == TorannMagicDefOf.TM_InvisibilityHD
+                    || def == TorannMagicDefOf.TM_DisguiseHD
+                    || def == TorannMagicDefOf.TM_DisguiseHD_I
+                    || def == TorannMagicDefOf.TM_DisguiseHD_II
+                    || def == TorannMagicDefOf.TM_DisguiseHD_III))
+                {
+                    hidden = true;
+                    break;
+                }
+            }
+            if (nowTick >= 0 && id > 0)
+            {
+                StealthCacheSlots[slotIdx] = new StealthCacheSlot
+                {
+                    thingId = id,
+                    tick = nowTick,
+                    hediffCount = hediffs.Count,
+                    hidden = hidden
+                };
+            }
+            return hidden;
+        }
+
         [HarmonyPatch(typeof(AttackTargetFinder), "CanSee", null)]
         public class AttackTargetFinder_CanSee_Patch
         {
             public static bool Prefix(Thing target, ref bool __result)
             {
-                if (target is Pawn)
+                if (target is Pawn targetPawn && IsHiddenFromTargeting(targetPawn))
                 {
-                    Pawn targetPawn = target as Pawn;
-                    if (targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_I, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_II, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_III, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_InvisibilityHD, false))
-                    {
-                        __result = false;
-                        return false;
-                    }
+                    __result = false;
+                    return false;
                 }
                 return true;
             }
@@ -7406,14 +7457,10 @@ namespace TorannMagic
         {
             public static bool Prefix(Thing target, ref bool __result)
             {
-                if (target is Pawn)
+                if (target is Pawn targetPawn && IsHiddenFromTargeting(targetPawn))
                 {
-                    Pawn targetPawn = target as Pawn;
-                    if (targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_I, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_II, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_III, false) || targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_InvisibilityHD, false))
-                    {
-                        __result = false;
-                        return false;
-                    }
+                    __result = false;
+                    return false;
                 }
                 return true;
             }
@@ -7424,7 +7471,9 @@ namespace TorannMagic
         {
             public static void Postfix(Pawn pawn, ref Job __result)
             {
-                if (pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadHD"), false) || pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadAnimalHD")))
+                if (__result != null && pawn?.health?.hediffSet != null
+                    && ((TorannMagicDefOf.TM_UndeadHD != null && pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD, false))
+                        || (TorannMagicDefOf.TM_UndeadAnimalHD != null && pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD, false))))
                 {
                     __result = null;
                 }

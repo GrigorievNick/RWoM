@@ -40,6 +40,8 @@ namespace TorannMagic
 
         private bool initialized = false;
         private int debugElement = -1;
+        private GameConditionDef spawnedConditionDef = null;
+        private int spawnedConditionStartTick = -1;
 
         public void SetDebugElement(int element)
         {
@@ -63,6 +65,8 @@ namespace TorannMagic
             Scribe_Values.Look<float>(ref this.eventFrequencyMultiplier, "eventFrequencyMultiplier", 1f, false);
             Scribe_Values.Look<bool>(ref this.notifier, "notifier", false, false);
             Scribe_Values.Look<bool>(ref this.initialized, "initialized", false, false);
+            Scribe_Defs.Look(ref this.spawnedConditionDef, "spawnedConditionDef");
+            Scribe_Values.Look(ref this.spawnedConditionStartTick, "spawnedConditionStartTick", -1);
         }
         
         public float ArcaneEnergyCur
@@ -287,43 +291,35 @@ namespace TorannMagic
             WeatherDef weatherDef = new WeatherDef();
             if (this.rnd < 2) //earth
             {
-                if(!this.Map.GameConditionManager.ConditionIsActive(GameConditionDefOf.ToxicFallout))
+                if (!this.Map.GameConditionManager.ConditionIsActive(GameConditionDefOf.ToxicFallout))
                 {
-                    this.Map.GameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(GameConditionDefOf.ToxicFallout, 500000));
+                    var cond = GameConditionMaker.MakeCondition(GameConditionDefOf.ToxicFallout, 500000);
+                    this.Map.GameConditionManager.RegisterCondition(cond);
+                    this.spawnedConditionDef = cond.def;
+                    this.spawnedConditionStartTick = cond.startTick;
                 }
                 this.eventFrequencyMultiplier = 4;
             }
-            else if(this.rnd < 4) //fire
+            else if (this.rnd < 4) //fire
             {
-                for(int i = 0; i < currentGameConditions.Count; i++)
-                {
-                    if (currentGameConditions[i].def == GameConditionDefOf.ColdSnap)
-                    {
-                        currentGameConditions[i].Duration = 0;
-                        currentGameConditions[i].End();
-                    }
-                }
                 if (!this.Map.GameConditionManager.ConditionIsActive(GameConditionDefOf.HeatWave))
                 {
-                    this.Map.GameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(GameConditionDefOf.HeatWave, 500000));
+                    var cond = GameConditionMaker.MakeCondition(GameConditionDefOf.HeatWave, 500000);
+                    this.Map.GameConditionManager.RegisterCondition(cond);
+                    this.spawnedConditionDef = cond.def;
+                    this.spawnedConditionStartTick = cond.startTick;
                 }
                 this.eventFrequencyMultiplier = .5f;
                 this.areaRadius = 2;
-                
             }
-            else if(this.rnd < 6) //water
+            else if (this.rnd < 6) //water
             {
-                for (int i = 0; i < currentGameConditions.Count; i++)
-                {
-                    if (currentGameConditions[i].def == GameConditionDefOf.HeatWave)
-                    {
-                        currentGameConditions[i].Duration = 0;
-                        currentGameConditions[i].End();
-                    }
-                }
                 if (!this.Map.GameConditionManager.ConditionIsActive(GameConditionDefOf.ColdSnap))
                 {
-                    this.Map.GameConditionManager.RegisterCondition(GameConditionMaker.MakeCondition(GameConditionDefOf.ColdSnap, 500000));
+                    var cond = GameConditionMaker.MakeCondition(GameConditionDefOf.ColdSnap, 500000);
+                    this.Map.GameConditionManager.RegisterCondition(cond);
+                    this.spawnedConditionDef = cond.def;
+                    this.spawnedConditionStartTick = cond.startTick;
                 }
                 weatherDef = WeatherDef.Named("SnowHard");
                 this.Map.weatherManager.TransitionTo(weatherDef);
@@ -341,13 +337,17 @@ namespace TorannMagic
 
         public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
         {
-            //end conditions
-            List<GameCondition> currentGameConditions = this.Map.gameConditionManager.ActiveConditions;
-            for(int i =0; i < currentGameConditions.Count; i++)
+            if (this.spawnedConditionDef != null && this.Map?.gameConditionManager?.ActiveConditions != null)
             {
-                if (currentGameConditions[i].def == GameConditionDefOf.ColdSnap || currentGameConditions[i].def == GameConditionDefOf.HeatWave || currentGameConditions[i].def == GameConditionDefOf.ToxicFallout)
+                var currentGameConditions = this.Map.gameConditionManager.ActiveConditions;
+                for (int i = currentGameConditions.Count - 1; i >= 0; i--)
                 {
-                    currentGameConditions[i].End();
+                    var cond = currentGameConditions[i];
+                    if (cond != null && cond.def == this.spawnedConditionDef
+                        && (this.spawnedConditionStartTick < 0 || cond.startTick == this.spawnedConditionStartTick))
+                    {
+                        cond.End();
+                    }
                 }
             }
             base.Destroy(mode);
@@ -395,7 +395,7 @@ namespace TorannMagic
             }
             
             float geChance = 0.007f * wealthMultiplier;
-            float riftChallenge = Mathf.Min(ModOptions.Settings.Instance.riftChallenge, 1f);
+            float riftChallenge = Mathf.Max(ModOptions.Settings.Instance.riftChallenge, 1f);
             float difficultyMod = 1f;
             if(riftChallenge >=3f)
             {

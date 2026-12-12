@@ -55,7 +55,7 @@ namespace TorannMagic
                             {
                                 corpse = corpseThing as Corpse;
                                 Pawn undeadPawn = corpse.InnerPawn;
-                                if (projected && !CanRaiseCorpse(corpse)) { z++; continue; }
+                                if (!CanRaiseCorpse(corpse)) { z++; continue; }
                                 CompRottable compRottable = corpse.GetComp<CompRottable>();
                                 float rotStage = 0;
                                 if (compRottable != null && compRottable.Stage == RotStage.Dessicated)

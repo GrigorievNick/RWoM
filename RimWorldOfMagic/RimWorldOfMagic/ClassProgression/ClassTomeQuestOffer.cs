@@ -79,9 +79,29 @@ namespace TorannMagic.ClassProgression
                     && f.HostileTo(Faction.OfPlayer) && f.def.pawnGroupMakers != null
                     && f.def.pawnGroupMakers.Any(g => g.kindDef == PawnGroupKindDefOf.Combat)
                     && f.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat) <= budget);
-                var kinds = rift ? TomeElementalRift.Kinds(profile.profileId,budget) : new[] { "Tribal_Penitent", "Tribal_Archer", "Tribal_Warrior" }
-                    .Select(n => DefDatabase<PawnKindDef>.GetNamedSilentFail(n))
-                    .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0 && k.combatPower <= budget).ToList();
+                List<PawnKindDef> kinds;
+                if (rift)
+                {
+                    kinds = TomeElementalRift.Kinds(profile.profileId, budget);
+                }
+                else
+                {
+                    kinds = faction?.def?.pawnGroupMakers?
+                        .Where(g => g?.kindDef == PawnGroupKindDefOf.Combat && g.options != null)
+                        .SelectMany(g => g.options)
+                        .Select(o => o?.kind)
+                        .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0 && k.combatPower <= budget
+                            && k.race.GetStatValueAbstract(StatDefOf.Flammability) > 0f)
+                        .Distinct()
+                        .ToList() ?? new List<PawnKindDef>();
+                    if (kinds.Count == 0)
+                    {
+                        kinds = new[] { "Tribal_Penitent", "Tribal_Archer", "Tribal_Warrior" }
+                            .Select(n => DefDatabase<PawnKindDef>.GetNamedSilentFail(n))
+                            .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0 && k.combatPower <= budget)
+                            .ToList();
+                    }
+                }
                 if (faction == null || kinds.Count == 0) return null;
                 var arrival = new IncidentParms { target = map, faction = faction, points = budget };
                 if (!PawnsArrivalModeDefOf.EdgeWalkIn.Worker.CanUseOnMap(map)
@@ -94,7 +114,7 @@ namespace TorannMagic.ClassProgression
                     var kind = choices.RandomElement();
                     var created = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction,
                         tile: map.Tile, forceGenerateNewPawn: true, canGeneratePawnRelations: false,
-                        mustBeCapableOfViolence: true, forceBaselinerChance: 1f, developmentalStages: DevelopmentalStage.Adult));
+                        mustBeCapableOfViolence: true, forceBaselinerChance: ModsConfig.BiotechActive ? 0f : 1f, developmentalStages: DevelopmentalStage.Adult));
                     if (created == null) return null;
                     owned.Add(created); // Record ownership before callbacks or world registration.
                     if (created.Dead || created.Downed || created.DevelopmentalStage != DevelopmentalStage.Adult) return null;

@@ -76,6 +76,10 @@ namespace TorannMagic.Thoughts
             {
                 return false;
             }
+            if (TM_Calc.IsUndead(pawn) || pawn.health?.hediffSet?.HasHediff(TorannMagicDefOf.TM_LichHD) == true)
+            {
+                return false;
+            }
             List<Trait> allTraits = pawn.story?.traits?.allTraits;
             if (allTraits != null)
             {
@@ -86,6 +90,11 @@ namespace TorannMagic.Thoughts
                         return false;
                     }
                 }
+            }
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out var state) && state != null
+                && (state.Find("rwom.necromancer") != null || state.Find("rwom.deathknight") != null || state.Find("rwom.corpsechild") != null))
+            {
+                return false;
             }
             if (ModsConfig.IdeologyActive && pawn.Ideo != null)
             {

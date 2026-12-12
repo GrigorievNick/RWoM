@@ -229,6 +229,9 @@ namespace TorannMagic.Golems
                     }                    
                 }
                 GUI.EndScrollView();
+                Text.Font = GameFont.Small;
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.UpperLeft;
             }
         }
 

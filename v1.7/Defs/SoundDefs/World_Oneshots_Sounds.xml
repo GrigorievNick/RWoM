@@ -1,30 +1,30 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  
   <SoundDef>
-    <defName>TM_HailHitSD</defName>  
+    <defName>TM_HailHitSD</defName>
     <context>MapOnly</context>
-    <maxSimultaneous>10</maxSimultaneous>  
+    <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>Impact/PunchHitBuilding</clipFolderPath>
           </li>
-        </grains>      
-        <volumeRange>5~10</volumeRange>      
+        </grains>
+        <volumeRange>5~10</volumeRange>
         <pitchRange>1.2~1.6</pitchRange>
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_HissActivate</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/HissActivate</clipFolderPath>
@@ -41,14 +41,14 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_Powerup</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Powerup</clipFolderPath>
@@ -65,14 +65,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Scream</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Scream</clipFolderPath>
@@ -89,22 +89,22 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_Roar</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Roar</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>50</min>
-          <max>60</max>
+          <min>46</min>
+          <max>55</max>
         </volumeRange>
         <pitchRange>
           <min>.8</min>
@@ -113,14 +113,14 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_LightZip</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Zip</clipFolderPath>
@@ -137,14 +137,14 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_MetalImpact</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/MetalImpact</clipFolderPath>
@@ -161,14 +161,14 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
     <defName>TM_ThrumBow</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>5</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/ThrumBow</clipFolderPath>
@@ -185,22 +185,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_GaspingAir</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/GaspingAir</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>10</min>
-          <max>12</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.4</min>
@@ -209,22 +209,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FireWooshSD</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/FireWoosh</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>5</min>
-          <max>10</max>
+          <min>20</min>
+          <max>25</max>
         </volumeRange>
         <pitchRange>
           <min>.6</min>
@@ -233,22 +233,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FireBombSD</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Firebomb</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>5</min>
-          <max>10</max>
+          <min>20</min>
+          <max>25</max>
         </volumeRange>
         <pitchRange>
           <min>.6</min>
@@ -257,22 +257,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FastReleaseSD</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>5</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/FastRelease</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>10</min>
-          <max>20</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -281,7 +281,6 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>ItemEnchanted</defName>
     <eventNames />
@@ -305,22 +304,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Implosion</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Implosion</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>55</min>
-          <max>65</max>
+          <min>46</min>
+          <max>55</max>
         </volumeRange>
         <pitchRange>
           <min>.5</min>
@@ -329,22 +328,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Gong</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Gong</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>12</min>
-          <max>15</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.9</min>
@@ -353,14 +352,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_SoftExplosion</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>5</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/SoftExplosion</clipFolderPath>
@@ -377,22 +376,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Launch</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Launch</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>10</min>
-          <max>10</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.9</min>
@@ -401,14 +400,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_AirWooshLow</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/AirWoosh</clipFolderPath>
@@ -425,14 +424,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_AirWoosh</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/AirWoosh</clipFolderPath>
@@ -449,21 +448,21 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_WindLowSD</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Wind</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>15</min>
+          <min>24</min>
           <max>25</max>
         </volumeRange>
         <pitchRange>
@@ -473,14 +472,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_Vibration</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Vibration</clipFolderPath>
@@ -497,14 +496,14 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_VibrationLow</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>2</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Vibration</clipFolderPath>
@@ -521,22 +520,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Woosh</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Woosh</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>15</min>
-          <max>15</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -545,22 +544,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_Shuffle</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Shuffle</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>10</min>
-          <max>10</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -569,22 +568,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Thinpop</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Thinpop</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>12</min>
-          <max>15</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -593,49 +592,48 @@
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
+  <SoundDef>
     <defName>TM_Lightning</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Lightning</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>100</min>
-          <max>100</max>
+          <min>46</min>
+          <max>55</max>
         </volumeRange>
         <pitchRange>
-          <min>.5</min>
-          <max>.12</max>
+          <min>0.85</min>
+          <max>1.15</max>
         </pitchRange>
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
-    <defName>TM_Thunder_OffMap</defName>  
-    <eventNames />  
+    <defName>TM_Thunder_OffMap</defName>
+    <eventNames />
     <subSounds>
       <li>
-        <name></name>      
-        <onCamera>True</onCamera>      
+        <name></name>
+        <onCamera>True</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>Ambience/Thunder/OffMap</clipFolderPath>
           </li>
-        </grains>      
+        </grains>
         <volumeRange>
-          <min>6</min>        
+          <min>6</min>
           <max>17</max>
-        </volumeRange>      
+        </volumeRange>
         <pitchRange>
-          <min>0.8164706</min>        
+          <min>0.8164706</min>
           <max>1.160588</max>
         </pitchRange>
         <paramMappings>
@@ -647,70 +645,69 @@
       </li>
     </subSounds>
   </SoundDef>
-
   <SoundDef>
-    <defName>TM_Thunder_OnMap</defName>  
-    <eventNames />  
+    <defName>TM_Thunder_OnMap</defName>
+    <eventNames />
     <subSounds>
       <li>
-        <name></name>      
-        <onCamera>True</onCamera>      
+        <name></name>
+        <onCamera>True</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>Ambience/Thunder/OnMap</clipFolderPath>
           </li>
-        </grains>      
+        </grains>
         <volumeRange>
-          <min>8</min>        
+          <min>8</min>
           <max>15</max>
-        </volumeRange>      
+        </volumeRange>
         <pitchRange>
-          <min>0.7</min>        
+          <min>0.7</min>
           <max>1</max>
         </pitchRange>
       </li>
     </subSounds>
   </SoundDef>
-  
-    <SoundDef>
-    <defName>TM_BattleHymnSD</defName>  
-    <eventNames />  
+  <SoundDef>
+    <defName>TM_BattleHymnSD</defName>
+    <context>MapOnly</context>
+    <eventNames />
     <subSounds>
       <li>
-        <name></name>      
-        <onCamera>True</onCamera>      
+        <name></name>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Rygar</clipFolderPath>
           </li>
-        </grains>      
+        </grains>
         <volumeRange>
-          <min>25</min>        
+          <min>25</min>
           <max>25</max>
-        </volumeRange>      
+        </volumeRange>
         <pitchRange>
-          <min>1</min>        
+          <min>1</min>
           <max>1</max>
         </pitchRange>
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FlangedExplosion</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>3</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/FlangedExplosion</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>15</min>
-          <max>18</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -719,22 +716,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Pulse</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/Pulse</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>15</min>
-          <max>18</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.9</min>
@@ -743,22 +740,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FlashBang</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>5</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/FlashBang</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>60</min>
-          <max>80</max>
+          <min>46</min>
+          <max>55</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -767,22 +764,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_WolfHowl</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/WolfHowl</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>10</min>
-          <max>12</max>
+          <min>24</min>
+          <max>29</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -791,22 +788,22 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_FireBurn</defName>
+    <context>MapOnly</context>
     <eventNames />
     <maxSimultaneous>10</maxSimultaneous>
     <subSounds>
       <li>
-        <onCamera>True</onCamera>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/FireBurn</clipFolderPath>
           </li>
         </grains>
         <volumeRange>
-          <min>70</min>
-          <max>90</max>
+          <min>46</min>
+          <max>55</max>
         </volumeRange>
         <pitchRange>
           <min>.7</min>
@@ -815,13 +812,13 @@
       </li>
     </subSounds>
   </SoundDef>
-  
   <SoundDef>
     <defName>TM_Shot_DefensePylon</defName>
     <context>MapOnly</context>
     <maxSimultaneous>1</maxSimultaneous>
     <subSounds>
       <li>
+        <onCamera>False</onCamera>
         <grains>
           <li Class="AudioGrain_Folder">
             <clipFolderPath>SFX/DefensePylon</clipFolderPath>
@@ -831,5 +828,4 @@
       </li>
     </subSounds>
   </SoundDef>
-
 </Defs>

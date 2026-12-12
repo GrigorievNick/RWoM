@@ -96,11 +96,13 @@
 	
 	<AbilityUserAI.AbilityAIDef ParentName="BaseMightAbilityAI">
 		<defName>TMagic_AntiArmor</defName>
-		<ability>TM_Fireclaw</ability>
-		<minRange>36.0</minRange>
+		<ability>TM_AntiArmor</ability>
+		<minRange>12.0</minRange>
+		<maxRange>44.0</maxRange>
 		<power>2</power>
 		<needSeeingTarget>true</needSeeingTarget>
 		<tags>
+			<li>Offensive</li>
 			<li>Building</li>
 		</tags>
 	</AbilityUserAI.AbilityAIDef>

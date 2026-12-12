@@ -21,6 +21,15 @@ namespace TorannMagic.ModOptions
 
         public Vector2 scrollPosition = Vector2.zero;
         public string currentOffset;
+        public bool editApplyAtValue = false;
+
+        public static bool TryParseOffsetValue(string raw, out float value)
+        {
+            value = 0f;
+            if (string.IsNullOrWhiteSpace(raw)) return false;
+            string cleaned = raw.Trim().TrimEnd('f', 'F').Trim().Replace(',', '.');
+            return float.TryParse(cleaned, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out value);
+        }
 
         public ChangeOffsetWindow()
         {
@@ -51,15 +60,33 @@ namespace TorannMagic.ModOptions
             apply = Widgets.ButtonText(rowRect99, "Apply", true, false, true);
             if (apply)
             {
-                ModOptions.Settings.Instance.offsetMultiLayerClothingAmount = float.Parse(currentOffset);
+                if (TryParseOffsetValue(currentOffset, out float parsed))
+                {
+                    if (editApplyAtValue)
+                    {
+                        ModOptions.Settings.Instance.offsetApplyAtValue = parsed;
+                    }
+                    else
+                    {
+                        ModOptions.Settings.Instance.offsetMultiLayerClothingAmount = parsed;
+                    }
+                }
             }
             Rect rowRect99ShiftRight = GetRowRect(rect1, num);
             rowRect99ShiftRight.x += 120f;
             reset = Widgets.ButtonText(rowRect99ShiftRight, "Reset", true, false, true);
             if (reset)
             {
-                currentOffset = "-.025387f";
-                ModOptions.Settings.Instance.offsetMultiLayerClothingAmount = -.025387f;
+                if (editApplyAtValue)
+                {
+                    currentOffset = "0.0288";
+                    ModOptions.Settings.Instance.offsetApplyAtValue = .0288f;
+                }
+                else
+                {
+                    currentOffset = "-0.025387";
+                    ModOptions.Settings.Instance.offsetMultiLayerClothingAmount = -.025387f;
+                }
             }
             GUI.EndScrollView();
         }

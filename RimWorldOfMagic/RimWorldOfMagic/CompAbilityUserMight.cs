@@ -515,13 +515,13 @@ namespace TorannMagic
                                             }
                                             if (useThisAbility != null)
                                             {
-                                                ThingComp val = this.Pawn.AllComps.First((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
+                                                ThingComp val = this.Pawn.AllComps.FirstOrDefault((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
                                                 CompAbilityUser compAbilityUser = val as CompAbilityUser;
                                                 if (compAbilityUser != null)
                                                 {
-                                                    PawnAbility pawnAbility = compAbilityUser.AbilityData.AllPowers.First((PawnAbility ability) => ability.Def == useThisAbility.ability);
+                                                    PawnAbility pawnAbility = compAbilityUser.AbilityData?.AllPowers?.FirstOrDefault((PawnAbility ability) => ability?.Def == useThisAbility.ability);
                                                     string reason = "";
-                                                    if (pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
+                                                    if (pawnAbility != null && pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
                                                     {
                                                         LocalTargetInfo target = useThisAbility.Worker.TargetAbilityFor(useThisAbility, this.Pawn);
                                                         if (target.IsValid && pawnAbility.Def is TMAbilityDef aiDef

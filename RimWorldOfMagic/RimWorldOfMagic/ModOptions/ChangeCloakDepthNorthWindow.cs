@@ -49,7 +49,10 @@ namespace TorannMagic.ModOptions
             apply = Widgets.ButtonText(rowRect99, "Apply", true, false, true);
             if (apply)
             {
-                ModOptions.Settings.Instance.cloakDepthNorth = float.Parse(currentOffset);
+                if (ChangeOffsetWindow.TryParseOffsetValue(currentOffset, out float parsed))
+                {
+                    ModOptions.Settings.Instance.cloakDepthNorth = parsed;
+                }
             }
             GUI.EndScrollView();
         }

@@ -12,6 +12,12 @@ namespace TorannMagic.Ideology
     {
         protected override ThoughtState ShouldHaveThought(Pawn p)
         {
+            if (p == null) return false;
+            if (ClassProgression.ClassIdentity.TryGetState(p, out var state) && state != null
+                && (state.Find("rwom.technomancer") != null || state.Find("rwom.chaos") != null || state.Find("rwom.chaosmage") != null))
+            {
+                return false;
+            }
             if (p.IsColonist && !p.IsPrisoner && !p.IsQuestLodger())
             {
                 int eventsInLast24 = Find.HistoryEventsManager.GetRecentCountWithinTicks(TorannMagicDefOf.TM_UsedMagic, 60000);

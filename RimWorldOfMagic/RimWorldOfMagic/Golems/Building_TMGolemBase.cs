@@ -247,6 +247,18 @@ namespace TorannMagic.Golems
             return true;
         }
 
+        public bool IsUpgradeOrRepairRecipe(RecipeDef rec, IList<TM_GolemUpgrade> upgradeList = null)
+        {
+            IList<TM_GolemUpgrade> list = upgradeList ?? Upgrades;
+            if (rec == null || list == null) return false;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (list[i]?.golemUpgradeDef?.recipe == rec)
+                    return true;
+            }
+            return false;
+        }
+
         public bool CanActivate(out String reason)
         {
             reason = "";
@@ -272,12 +284,11 @@ namespace TorannMagic.Golems
             {
                 foreach (Bill b in this.BillStack)
                 {
-                    if (b.ShouldDoNow())
+                    if (b != null && IsUpgradeOrRepairRecipe(b.recipe) && b.ShouldDoNow())
                     {
                         reason = "pending upgrades";
                         return false;
                     }
-
                 }
             }
             return true;

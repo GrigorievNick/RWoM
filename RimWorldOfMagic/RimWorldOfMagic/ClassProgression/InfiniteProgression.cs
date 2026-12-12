@@ -47,8 +47,18 @@ namespace TorannMagic.ClassProgression
         {
             if (path == null) return false;
             if (path.ClassId == "rwom.shadow") return path.Stage >= InitiationStage.Adept && path.CompletedTrials.Contains("rwom.shadow.crossing");
-            if (path.ClassId == "rwom.wanderer") return path.Stage >= InitiationStage.Master &&
-                path.CompletedTrials.Contains("rwom.wanderer.expedition") && !(path.Lessons?.Remaining > 0);
+            if (path.ClassId == "rwom.wanderer")
+            {
+                if (path.IsCorpseChild)
+                    return path.Stage >= InitiationStage.Master && path.CompletedTrials.Contains("rwom.corpsechild.trained");
+                return path.Stage >= InitiationStage.Master &&
+                    path.CompletedTrials.Contains("rwom.wanderer.expedition") && !(path.Lessons?.Remaining > 0);
+            }
+            if (CustomClassProgression.IsCustomProfileId(path.ClassId))
+            {
+                var customProfile = CustomClassProgression.Profile(path.ClassId);
+                return path.Stage == InitiationStage.Ascended && (customProfile == null || customProfile.domain == path.Domain);
+            }
             return path.Stage == InitiationStage.Ascended && path.ClassId?.StartsWith("rwom.", StringComparison.Ordinal) == true &&
                 DefDatabase<ClassDisciplineDef>.AllDefsListForReading.Any(profile => profile.profileId == path.ClassId && profile.domain == path.Domain);
         }

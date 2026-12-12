@@ -119,6 +119,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -161,6 +169,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -197,6 +213,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -228,6 +252,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>
@@ -269,6 +301,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -310,6 +350,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -346,6 +394,14 @@
 		  <li>TM_TheShadow</li>
 		  <li>TM_Brightmage</li>
 		  <li>TM_Shaman</li>
+		  <li>Paladin</li>
+		  <li>TM_Bard</li>
+		  <li>TM_Golemancer</li>
+		  <li>TM_Empath</li>
+		  <li>TM_Possessor</li>
+		  <li>TM_WeatherMage</li>
+		  <li>TM_VocationMage</li>
+		  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -381,6 +437,14 @@
 	  <li>TM_TheShadow</li>
 	  <li>TM_Brightmage</li>
 	  <li>TM_Shaman</li>
+	  <li>Paladin</li>
+	  <li>TM_Bard</li>
+	  <li>TM_Golemancer</li>
+	  <li>TM_Empath</li>
+	  <li>TM_Possessor</li>
+	  <li>TM_WeatherMage</li>
+	  <li>TM_VocationMage</li>
+	  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -499,6 +563,14 @@
 	  <li>TM_TheShadow</li>
 	  <li>TM_Brightmage</li>
 	  <li>TM_Shaman</li>
+	  <li>Paladin</li>
+	  <li>TM_Bard</li>
+	  <li>TM_Golemancer</li>
+	  <li>TM_Empath</li>
+	  <li>TM_Possessor</li>
+	  <li>TM_WeatherMage</li>
+	  <li>TM_VocationMage</li>
+	  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
   
@@ -534,6 +606,14 @@
 	  <li>TM_TheShadow</li>
 	  <li>TM_Brightmage</li>
 	  <li>TM_Shaman</li>
+	  <li>Paladin</li>
+	  <li>TM_Bard</li>
+	  <li>TM_Golemancer</li>
+	  <li>TM_Empath</li>
+	  <li>TM_Possessor</li>
+	  <li>TM_WeatherMage</li>
+	  <li>TM_VocationMage</li>
+	  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
   </ThoughtDef>
 
@@ -868,6 +948,14 @@
 	  <li>TM_TheShadow</li>
 	  <li>TM_Brightmage</li>
 	  <li>TM_Shaman</li>
+	  <li>Paladin</li>
+	  <li>TM_Bard</li>
+	  <li>TM_Golemancer</li>
+	  <li>TM_Empath</li>
+	  <li>TM_Possessor</li>
+	  <li>TM_WeatherMage</li>
+	  <li>TM_VocationMage</li>
+	  <li>TM_VocationWarriorMage</li>
     </nullifyingTraits>
     <stages>
       <li>

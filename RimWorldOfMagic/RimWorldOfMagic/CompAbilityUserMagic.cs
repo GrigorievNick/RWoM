@@ -143,6 +143,10 @@ namespace TorannMagic
         public List<IntVec3> fertileLands = new List<IntVec3>();
         public Thing mageLightThing = null;
         public bool mageLightActive = false;
+        private int cachedDrawHediffTick = -999;
+        private int cachedDrawHediffCount = -1;
+        private bool cachedHasTechnoBitHd;
+        private bool cachedHasScornHd;
         public bool mageLightSet = false;
         public bool useTechnoBitToggle = true;
         public bool useTechnoBitRepairToggle = true;
@@ -540,28 +544,39 @@ namespace TorannMagic
                     }
                 }
 
-                bool hasTechnoBitHd = false;
-                bool hasScornHd = false;
                 List<Hediff> hediffs = Pawn.health?.hediffSet?.hediffs;
-                if (hediffs != null)
+                int nowTick = Find.TickManager?.TicksGame ?? -1;
+                int curCount = hediffs?.Count ?? 0;
+                if (nowTick < 0 || curCount != cachedDrawHediffCount || nowTick - cachedDrawHediffTick >= 15 || nowTick < cachedDrawHediffTick)
                 {
-                    bool checkBit = HasTechnoBit;
-                    for (int i = 0; i < hediffs.Count; i++)
+                    bool foundBit = false;
+                    bool foundScorn = false;
+                    if (hediffs != null)
                     {
-                        HediffDef hd = hediffs[i].def;
-                        if (checkBit && !hasTechnoBitHd && hd == TorannMagicDefOf.TM_TechnoBitHD)
+                        bool checkBit = HasTechnoBit;
+                        for (int i = 0; i < curCount; i++)
                         {
-                            hasTechnoBitHd = true;
-                        }
-                        else if (!hasScornHd && (hd == TorannMagicDefOf.TM_DemonScornHD
-                            || hd == TorannMagicDefOf.TM_DemonScornHD_I
-                            || hd == TorannMagicDefOf.TM_DemonScornHD_II
-                            || hd == TorannMagicDefOf.TM_DemonScornHD_III))
-                        {
-                            hasScornHd = true;
+                            HediffDef hd = hediffs[i].def;
+                            if (checkBit && !foundBit && hd == TorannMagicDefOf.TM_TechnoBitHD)
+                            {
+                                foundBit = true;
+                            }
+                            else if (!foundScorn && (hd == TorannMagicDefOf.TM_DemonScornHD
+                                || hd == TorannMagicDefOf.TM_DemonScornHD_I
+                                || hd == TorannMagicDefOf.TM_DemonScornHD_II
+                                || hd == TorannMagicDefOf.TM_DemonScornHD_III))
+                            {
+                                foundScorn = true;
+                            }
                         }
                     }
+                    cachedDrawHediffTick = nowTick;
+                    cachedDrawHediffCount = curCount;
+                    cachedHasTechnoBitHd = foundBit;
+                    cachedHasScornHd = foundScorn;
                 }
+                bool hasTechnoBitHd = cachedHasTechnoBitHd;
+                bool hasScornHd = cachedHasScornHd;
 
                 if (hasTechnoBitHd && !ClassProgression.SpiritRebirthEnergy.Marked(Pawn))
                 {
@@ -900,13 +915,13 @@ namespace TorannMagic
                                     }
                                     if (useThisAbility != null)
                                     {
-                                        ThingComp val = this.Pawn.AllComps.First((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
+                                        ThingComp val = this.Pawn.AllComps.FirstOrDefault((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
                                         CompAbilityUser compAbilityUser = val as CompAbilityUser;
                                         if (compAbilityUser != null)
                                         {
-                                            PawnAbility pawnAbility = compAbilityUser.AbilityData.AllPowers.First((PawnAbility ability) => ability.Def == useThisAbility.ability);
+                                            PawnAbility pawnAbility = compAbilityUser.AbilityData?.AllPowers?.FirstOrDefault((PawnAbility ability) => ability?.Def == useThisAbility.ability);
                                             string reason = "";
-                                            if (pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
+                                            if (pawnAbility != null && pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
                                             {
                                                 LocalTargetInfo target = useThisAbility.Worker.TargetAbilityFor(useThisAbility, this.Pawn);
                                                 if (target.IsValid && pawnAbility.Def is TMAbilityDef aiDef

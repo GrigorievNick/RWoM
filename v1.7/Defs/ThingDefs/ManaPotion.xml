@@ -171,7 +171,7 @@
         <severityPerDay>-0.025</severityPerDay>
       </li>
       <li Class="HediffCompProperties_DrugEffectFactor">
-        <chemical>TM_SyrriumChemical</chemical>
+        <chemical>ManaPotion</chemical>
       </li>
     </comps>
 		<hediffGivers>

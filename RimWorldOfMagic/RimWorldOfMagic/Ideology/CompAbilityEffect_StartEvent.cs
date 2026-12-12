@@ -17,24 +17,35 @@ namespace TorannMagic.Ideology
 
 		public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
 		{
-			if(Props.incidentDef != null)
+			Map map = target.Pawn?.Map ?? parent?.pawn?.Map;
+			if (map == null) return;
+			if (Props.incidentDef != null)
             {
-				Building_TMMagicCircleBase.TryGenerateIncident(Props.incidentDef, target.Pawn.Map);
+				Building_TMMagicCircleBase.TryGenerateIncident(Props.incidentDef, map);
             }
-			if(Props.gameConditionDef != null)
+			if (Props.gameConditionDef != null)
             {
-				Building_TMMagicCircleBase.TryGenerateMapCondition(Props.gameConditionDef, target.Pawn.Map);
+				Building_TMMagicCircleBase.TryGenerateMapCondition(Props.gameConditionDef, map);
             }
 		}
 
 		public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
 		{
-			Pawn pawn = target.Pawn;
-			if (pawn == null)
+			Pawn pawn = target.Pawn ?? parent?.pawn;
+			Map map = pawn?.Map;
+			if (pawn == null || map == null)
 			{
 				return false;
 			}
-			if(Props.incidentDef == null && Props.gameConditionDef == null)
+			if (ModsConfig.OdysseyActive && (map.Biome?.inVacuum == true || pawn.Position.GetVacuum(map) >= 0.5f))
+			{
+				if (throwMessages)
+				{
+					Messages.Message("CannotUseReason".Translate("Vacuum".Translate()), pawn, MessageTypeDefOf.RejectInput, historical: false);
+				}
+				return false;
+			}
+			if (Props.incidentDef == null && Props.gameConditionDef == null)
             {
 				Log.Error("No event found to start");
 				return false;

@@ -12,6 +12,10 @@ namespace TorannMagic.Ideology
     {
         protected override ThoughtState ShouldHaveThought(Pawn p)
         {
+            if (p == null || TM_Calc.IsMagicUser(p))
+            {
+                return false;
+            }
             if (p.IsColonist && !p.IsPrisoner && !p.IsSlave && !p.IsQuestLodger() && TM_Calc.HasMageInFaction(p.Faction, false, true))
             {
                 return ThoughtState.ActiveAtStage(0);

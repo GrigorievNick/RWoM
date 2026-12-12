@@ -67,6 +67,8 @@ namespace TorannMagic.ModOptions
             if (reset)
             {
                 Settings.Instance.showDormantFrames = false;
+                Settings.Instance.showGolemsOnColonistBar = false;
+                Settings.Instance.golemScreenShake = true;
             }
             GUI.EndScrollView();
         }

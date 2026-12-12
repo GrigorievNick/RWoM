@@ -85,7 +85,7 @@ namespace TorannMagic
                 {
                     hediffPwr = 0;
                 }
-                this.infectionRate -= hediffPwr * 40;
+                this.infectionRate = Math.Max(45, 120 - hediffPwr * 25);
                 for (int i = 0; i < 4; i++)
                 {
                     TM_MoteMaker.ThrowShadowMote(base.Pawn.Position.ToVector3(), base.Pawn.Map, Rand.Range(.6f, 1f));

@@ -431,18 +431,14 @@ namespace TorannMagic
                 {
                     billsActionable = false;
                     for (int i = 0; i < this.BillStack.Bills.Count; i++)
-                    {                        
+                    {
                         Bill bill = this.BillStack.Bills[i];
-                        MagicRecipeDef mrDef = this.BillStack.Bills[i].recipe as MagicRecipeDef;
+                        if (bill == null || bill.suspended || !bill.ShouldDoNow())
+                            continue;
                         List<Pawn> billDoers = new List<Pawn>();
                         if (CanEverDoBill(bill, out billDoers))
                         {
-                            bill.suspended = false;
-                            billsActionable = true;                            
-                        }
-                        else
-                        {
-                            bill.suspended = true;
+                            billsActionable = true;
                         }
                     }
                     if (billsActionable)
@@ -735,21 +731,20 @@ namespace TorannMagic
 
         public virtual void ScanForRepeatJob()
         {
-            IReadOnlyList<Pawn> allPawns = this.Map.mapPawns.AllPawnsSpawned;
-            if(allPawns != null && allPawns.Count > 0)
+            IReadOnlyList<Pawn> allPawns = this.Map?.mapPawns?.AllPawnsSpawned;
+            if (allPawns != null && allPawns.Count > 0)
             {
-                for(int i = 0; i < allPawns.Count; i++)
+                for (int i = 0; i < allPawns.Count; i++)
                 {
-                    if(allPawns[i].jobs != null && allPawns[i].CurJobDef == TorannMagicDefOf.JobDriver_DoMagicBill)
+                    var p = allPawns[i];
+                    if (p?.jobs != null && p.CurJobDef == TorannMagicDefOf.JobDriver_DoMagicBill
+                        && p.CurJob?.targetA.Thing == this && p.CurJob.bill != null)
                     {
-                        //Log.Message("checking can do job");
                         this.MageList.Clear();
-                        this.MageList.Add(allPawns[i]);
+                        this.MageList.Add(p);
                         this.hasPendingJob = true;
-                        this.magicRecipeDef = allPawns[i].CurJob.bill.recipe as MagicRecipeDef;
-                        //Log.Message("checking mages available: " + mages.Count);
-                       
-                        //CanDoJob(allPawns[i].GetCompAbilityUserMagic(), allPawns[i].CurJob.bill.recipe as MagicRecipeDef, this);
+                        this.magicRecipeDef = p.CurJob.bill.recipe as MagicRecipeDef;
+                        break;
                     }
                 }
             }
@@ -920,48 +915,54 @@ namespace TorannMagic
 
         public virtual void LaunchIngredients()
         {
+            if (this.launchableThings == null || this.launchableThings.Count == 0) return;
+
+            var recipeIngs = this.magicRecipeDef?.ingredients ?? this.ActiveJob?.RecipeDef?.ingredients;
+            float costFactor = Mathf.Clamp01(1f - MaterialCostModifier);
+
+            if (recipeIngs != null && recipeIngs.Count > 0)
+            {
+                for (int r = 0; r < recipeIngs.Count; r++)
+                {
+                    var ing = recipeIngs[r];
+                    if (ing == null) continue;
+                    int remainingNeeded = Mathf.Max(1, Mathf.RoundToInt(ing.GetBaseCount() * costFactor));
+                    for (int i = 0; i < this.launchableThings.Count && remainingNeeded > 0; i++)
+                    {
+                        Thing stack = this.launchableThings[i];
+                        if (stack == null || stack.Destroyed || stack.stackCount <= 0) continue;
+                        if (!ing.filter.Allows(stack)) continue;
+                        if (!ing.IsFixedIngredient && this.magicRecipeDef?.fixedIngredientFilter != null && !this.magicRecipeDef.fixedIngredientFilter.Allows(stack))
+                            continue;
+
+                        int take = Math.Min(stack.stackCount, remainingNeeded);
+                        if (take <= 0) continue;
+                        remainingNeeded -= take;
+
+                        Thing split = stack.SplitOff(take);
+                        GenPlace.TryPlaceThing(split, GetCircleCenter, this.Map, ThingPlaceMode.Direct);
+                        FlyingObject_TimeDelay flyingObject = (FlyingObject_TimeDelay)GenSpawn.Spawn(TorannMagicDefOf.FlyingObject_TimeDelay, GetCircleCenter, this.Map);
+                        flyingObject.speed = 10f;
+                        flyingObject.duration = this.activeDuration - 10;
+                        flyingObject.stackCount = take;
+                        flyingObject.LaunchVaryPosition(this, split.Position, split, 0, .8f, .8f, null, 0, 1f);
+                    }
+                }
+                return;
+            }
+
             for (int i = 0; i < this.launchableThings.Count; i++)
             {
-                //Log.Message("ingredient to launch " + launchableThings[i] + " with stack count " + launchableThings[i].stackCount);
-                //ingredient.Clear();
-                //if (ActiveJob.RecipeDef.ingredients[i].IsFixedIngredient)
-                //{
-                //    ingredient = this.Map.listerThings.ThingsOfDef(ActiveJob.RecipeDef.ingredients[i].FixedIngredient);
-                //}
-                //else
-                //{
-                //    for (int j = 0; j < this.Map.listerThings.AllThings.Count; j++)
-                //    {
-                //        Thing t = this.Map.listerThings.AllThings[j];
-                //        if ((t.Position - this.InteractionCell).LengthHorizontal < 4 && ActiveJob.RecipeDef.ingredients[i].filter.AllowedThingDefs.Contains(t.def))
-                //        {
-                //            ingredient.Add(t);
-                //        }
-                //    }
-                //}
-                int launchCount = 0;
-                float stackCount = this.launchableThings[i].stackCount * (1f - MaterialCostModifier);
-                //if(this.magicRecipeDef.ingredients[i].FixedIngredient.smallVolume)
-                //{
-                //    stackCount *= 10f;
-                //}
-                //for (int j = 0; j < ingredient.Count; j++)
-                //{
-                //    if ((ingredient[j].Position - this.InteractionCell).LengthHorizontal <= 5 && launchedCount < stackCount)
-                //    {
-                //        int thisLaunchCount = Mathf.Clamp(ingredient[j].stackCount, 0, (int)stackCount - launchedCount);
-                //        launchedCount += thisLaunchCount;
-                launchCount = Mathf.RoundToInt(stackCount);
-                Thing thing = launchableThings[i].SplitOff(launchCount);
+                Thing stack = this.launchableThings[i];
+                if (stack == null || stack.Destroyed || stack.stackCount <= 0) continue;
+                int launchCount = Mathf.Max(1, Mathf.RoundToInt(stack.stackCount * costFactor));
+                Thing thing = stack.SplitOff(Math.Min(stack.stackCount, launchCount));
                 GenPlace.TryPlaceThing(thing, GetCircleCenter, this.Map, ThingPlaceMode.Direct);
                 FlyingObject_TimeDelay flyingObject = (FlyingObject_TimeDelay)GenSpawn.Spawn(TorannMagicDefOf.FlyingObject_TimeDelay, GetCircleCenter, this.Map);
                 flyingObject.speed = 10f;
                 flyingObject.duration = this.activeDuration - 10;
-                flyingObject.stackCount = launchCount;
+                flyingObject.stackCount = thing.stackCount;
                 flyingObject.LaunchVaryPosition(this, thing.Position, thing, 0, .8f, .8f, null, 0, 1f);
-                //i--;
-                //    }
-                //}
             }
         }
 

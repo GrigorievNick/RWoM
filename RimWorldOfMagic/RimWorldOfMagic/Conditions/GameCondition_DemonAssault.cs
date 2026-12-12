@@ -52,46 +52,39 @@ namespace TorannMagic.Conditions
                 }
             }
 
-            if(Find.TickManager.TicksGame % 60 == 0)
+            if (Find.TickManager.TicksGame % 60 == 0)
             {
                 if (spawnedThings != null)
                 {
-                    bool anySpawnedThingsRemaining = false;
-                    if (spawnedThings.Any(p => (!p.DestroyedOrNull() && !p.Dead && !p.Downed)))
-                    {
-                        anySpawnedThingsRemaining = true;
-                    }
-                    if (!anySpawnedThingsRemaining)
+                    bool anySpawnedThingsRemaining = spawnedThings.Any(p => !p.DestroyedOrNull() && !p.Dead && !p.Downed);
+                    if (!anySpawnedThingsRemaining && summoningDuration <= 0)
                     {
                         this.End();
+                        return;
                     }
-                }
-
-                if (this.nextEventTick <= Find.TickManager.TicksGame)
-                {
-                    this.nextEventTick = Find.TickManager.TicksGame + this.ticksBetweenEvents;                    
                 }
             }
 
-            if(doEventAction && Find.TickManager.TicksGame % 10 == 0 && Find.TickManager.TicksGame > nextEventTick)
+            if (doEventAction && Find.TickManager.TicksGame >= nextEventTick)
             {
-                nextEventTick = Find.TickManager.TicksGame + ticksBetweenEvents;
+                nextEventTick = Find.TickManager.TicksGame + Math.Max(60, ticksBetweenEvents);
                 DoEvent();
             }
         }
 
         private void DoEvent()
         {
+            if (this.SingleMap == null) return;
             IntVec3 rndTarg = new IntVec3(Rand.Range(16, this.SingleMap.Size.x - 16), 0, Rand.Range(16, this.SingleMap.Size.z - 16));
             if (Rand.Chance(.1f * eventDifficulty))
             {
                 rndTarg = FindEnemyPawnOrBuilding(rndTarg);
             }
             IntVec3 rndPos = rndTarg;
-            int accuracy = 5 - eventDifficulty;
+            int accuracy = Math.Max(1, 5 - eventDifficulty);
             rndPos.x += Rand.Range(-accuracy, accuracy);
             rndPos.z += Rand.Range(-accuracy, accuracy);
-            if (rndPos.IsValid && rndPos.InBoundsWithNullCheck(this.SingleMap) && rndPos.DistanceToEdge(this.SingleMap) > 6)
+            if (rndPos.IsValid && rndPos.InBoundsWithNullCheck(this.SingleMap) && rndPos.DistanceToEdge(this.SingleMap) > 6 && !rndPos.Roofed(this.SingleMap))
             {
                 if (eventDifficulty > 2 && Rand.Chance(eventDifficulty * .05f))
                 {
@@ -116,6 +109,9 @@ namespace TorannMagic.Conditions
             Scribe_Values.Look<IntVec2>(ref this.centerLocation, "centerLocation", default(IntVec2), false);
             Scribe_Values.Look<IntVec2>(ref this.edgeLocation, "edgeLocation", default(IntVec2), false);
             Scribe_Values.Look<bool>(ref this.disabled, "disabled", false, false);
+            Scribe_Values.Look<bool>(ref this.doEventAction, "doEventAction", false, false);
+            Scribe_Values.Look<int>(ref this.eventDifficulty, "eventDifficulty", 1, false);
+            Scribe_Values.Look<int>(ref this.eventSpawnPoints, "eventSpawnPoints", 0, false);
             Scribe_Values.Look<int>(ref this.ticksBetweenEvents, "ticksBetweenEvents", 4000, false);
             Scribe_Values.Look<int>(ref this.nextEventTick, "nextEventTick", 0, false);
             Scribe_Values.Look<int>(ref this.summoningDuration, "summoningDuration", 300, false);
@@ -234,16 +230,21 @@ namespace TorannMagic.Conditions
 
         public override void End()
         {
-            for (int i = 0; i < spawnedThings.Count; i++)
+            if (spawnedThings != null)
             {
-                Pawn p = spawnedThings[i];
-                if (!p.DestroyedOrNull())
+                for (int i = 0; i < spawnedThings.Count; i++)
                 {
-                    if (p.Map != null)
+                    Pawn p = spawnedThings[i];
+                    // Preserve defeated (Dead or Downed) demons so players can harvest Demonhide / Demonscale;
+                    // only banish active undefeated demons if the condition ends by timer expiration.
+                    if (!p.DestroyedOrNull() && !p.Dead && !p.Downed)
                     {
-                        p.Map.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(p.Map, p.Position, TM_MatPool.redLightning));
+                        if (p.Map != null)
+                        {
+                            p.Map.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(p.Map, p.Position, TM_MatPool.redLightning));
+                        }
+                        p.Destroy(DestroyMode.Vanish);
                     }
-                    p.Destroy(DestroyMode.Vanish);
                 }
             }
             List<GameCondition> gcs = new List<GameCondition>();
@@ -279,15 +280,14 @@ namespace TorannMagic.Conditions
 
         private IntVec3 FindEnemyPawnOrBuilding(IntVec3 initialPos)
         {
-            List<Thing> list = new List<Thing>();
-            list.Clear();
-            list = (from x in this.SingleMap.listerThings.AllThings
-                    where x.Spawned && x.Faction != null && x.Faction.HostileTo(spawnedThings.RandomElement().Faction)
-                    select x).ToList<Thing>();
-            if (list != null && list.Count > 0)
-            {
+            Faction demonFaction = spawnedThings?.FirstOrDefault(p => !p.DestroyedOrNull() && p.Faction != null)?.Faction;
+            if (demonFaction == null || this.SingleMap?.listerThings?.AllThings == null) return initialPos;
+            var list = (from x in this.SingleMap.listerThings.AllThings
+                        where x != null && x.Spawned && !x.Position.Roofed(this.SingleMap)
+                              && x.Faction != null && x.Faction.HostileTo(demonFaction)
+                        select x).ToList();
+            if (list.Count > 0)
                 return list.RandomElement().Position;
-            }
             return initialPos;
         }
 

@@ -116,7 +116,7 @@ Efficiency: 71%</description>
     <fillPercent>1</fillPercent>
     <canOverlapZones>false</canOverlapZones>
     <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
+      <MaxHitPoints>300</MaxHitPoints>
       <WorkToBuild>15000</WorkToBuild>
       <Flammability>0.0</Flammability>
     </statBases>
@@ -154,7 +154,7 @@ Efficiency: 80%</description>
 	  <li Class="CompProperties_Explosive">
         <explosiveRadius>7.7</explosiveRadius>
         <explosiveDamageType>TM_ManaMine</explosiveDamageType>
-		<startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+		<startWickHitPointsPercent>0.15</startWickHitPointsPercent>
 		<wickTicks>
           <min>120</min>
           <max>150</max>

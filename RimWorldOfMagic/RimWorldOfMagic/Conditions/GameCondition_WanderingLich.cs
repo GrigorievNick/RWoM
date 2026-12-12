@@ -153,7 +153,7 @@ namespace TorannMagic.Conditions
                     }
                 }
             }
-            defendLord.CurLordToil.UpdateAllDuties();
+            defendLord?.CurLordToil?.UpdateAllDuties();
         }
 
         public void SendAssaultWave(Faction faction, bool finalAssault = false)

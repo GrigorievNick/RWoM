@@ -166,7 +166,7 @@ namespace TorannMagic.ModOptions
             // instance (without a file to load) starts enabled and pending.
             Scribe_Values.Look(ref newProgressionBeta, "newProgressionBeta", false, forceSave: true);
             Scribe_Values.Look(ref progressionStartupChoicePending, "progressionStartupChoicePending", false);
-            Scribe_Values.Look<bool>(ref this.AIMarking, "AIMarking", false, false);
+            Scribe_Values.Look<bool>(ref this.AIMarking, "AIMarking", true, false);
             Scribe_Values.Look<bool>(ref this.AIFighterMarking, "AIFighterMarking", false, false);
             Scribe_Values.Look<bool>(ref this.AIFriendlyMarking, "AIFriendlyMarking", false, false);
             Scribe_Values.Look<float>(ref this.baseMageChance, "baseMageChance", 1f, false);
@@ -189,7 +189,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);
-            Scribe_Values.Look<float>(ref this.paracyteSoftCap, "paracyteSoftCap", 1f, false);
+            Scribe_Values.Look<float>(ref this.paracyteSoftCap, "paracyteSoftCap", 50f, false);
             Scribe_Values.Look<bool>(ref this.paracyteMagesCount, "paracyteMagesCount", true, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedWeaponCopy, "unrestrictedWeaponCopy", false, false);
             Scribe_Values.Look<bool>(ref this.shrinkIcons, "shrinkIcons", false, false);
@@ -218,6 +218,7 @@ namespace TorannMagic.ModOptions
 
             Scribe_Values.Look<bool>(ref this.showDormantFrames, "showDormantFrames", false, false);
             Scribe_Values.Look<bool>(ref this.showGolemsOnColonistBar, "showGolemsOnColonistBar", false, false);
+            Scribe_Values.Look<bool>(ref this.golemScreenShake, "golemScreenShake", true, false);
 
             Scribe_Values.Look<bool>(ref this.Arcanist, "Arcanist", true, false);
             Scribe_Values.Look<bool>(ref this.FireMage, "FireMage", true, false);

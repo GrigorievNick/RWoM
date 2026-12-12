@@ -295,7 +295,7 @@ namespace TorannMagic
                                 }
                                 if (TryFindBestBillIngredients(bill, pawn, (Thing)giver, chosenIngThings))
                                 {
-                                    this.magicCircle = thing as Building_TMMagicCircle;
+                                    this.magicCircle = thing as Building_TMMagicCircleBase;
                                     if (this.magicCircle != null && bill.recipe is MagicRecipeDef)
                                     {
                                         this.magicCircle.magicRecipeDef = bill.recipe as MagicRecipeDef;

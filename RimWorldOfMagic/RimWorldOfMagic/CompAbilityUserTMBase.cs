@@ -105,6 +105,25 @@ namespace TorannMagic
             Graphics.DrawMesh(MeshPool.plane10, matrix, material, 0);
         }
 
+        [StaticConstructorOnStartup]
+        private static class TintedTraitMaterialCache
+        {
+            private static readonly Dictionary<(Material, Color32), Material> Cache = new Dictionary<(Material, Color32), Material>();
+
+            public static Material GetTinted(Material baseMat, Color color)
+            {
+                if (baseMat == null) return null;
+                Color32 keyColor = color;
+                var key = (baseMat, keyColor);
+                if (!Cache.TryGetValue(key, out Material tinted) || tinted == null)
+                {
+                    tinted = new Material(baseMat) { color = color };
+                    Cache[key] = tinted;
+                }
+                return tinted;
+            }
+        }
+
         // Scan for a trait and draw mark if there is one that applies. If you know the trait, use the specific DrawMark above
         protected void DrawMark()
         {
@@ -114,7 +133,7 @@ namespace TorannMagic
             {
                 if (customClass != null)
                 {
-                    material.color = customClass.classIconColor;                    
+                    material = TintedTraitMaterialCache.GetTinted(material, customClass.classIconColor);
                 }
                 DrawMark(material, new Vector3(.28f, 1f, .28f));
             }

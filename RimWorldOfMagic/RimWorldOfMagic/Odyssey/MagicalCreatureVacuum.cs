@@ -7,12 +7,28 @@ namespace TorannMagic.Odyssey
 {
     public static class MagicalCreatureVacuum
     {
+        public static bool IsVacuumImmuneSummon(Pawn pawn)
+        {
+            if (!(pawn is TMPawnSummoned)) return false;
+            string flesh = pawn.RaceProps?.FleshType?.defName;
+            if (flesh == "TM_StoneFlesh" || flesh == "TM_ConstructFlesh") return true;
+            string defName = pawn.def?.defName;
+            if (string.IsNullOrEmpty(defName)) return false;
+            return defName.IndexOf("_Elemental", System.StringComparison.OrdinalIgnoreCase) >= 0
+                || defName.StartsWith("TM_Sentinel", System.StringComparison.OrdinalIgnoreCase)
+                || defName.StartsWith("TM_Skeleton", System.StringComparison.OrdinalIgnoreCase)
+                || defName.StartsWith("TM_GiantSkeleton", System.StringComparison.OrdinalIgnoreCase)
+                || defName.StartsWith("TM_Spirit", System.StringComparison.OrdinalIgnoreCase)
+                || defName.StartsWith("TM_GuardianSpirit", System.StringComparison.OrdinalIgnoreCase)
+                || defName.StartsWith("TM_Minion", System.StringComparison.OrdinalIgnoreCase);
+        }
+
         // Read current state: no cached pawn classifications or new save fields.
         public static bool IsNaturallyVacuumImmune(Pawn pawn)
         {
             if (!ModsConfig.OdysseyActive || pawn == null) return false;
             if (ClassProgression.SpiritRebirthFormPolicy.IsEthereal(pawn)) return true;
-            if (pawn is TMPawnGolem || (pawn.def != null && pawn.def == TorannMagicDefOf.TM_SpiritTD)) return true;
+            if (pawn is TMPawnGolem || IsVacuumImmuneSummon(pawn) || (pawn.def != null && pawn.def == TorannMagicDefOf.TM_SpiritTD)) return true;
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs == null) return false;
             foreach (var hediff in hediffs)

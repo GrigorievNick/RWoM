@@ -12,6 +12,10 @@ namespace TorannMagic.Ideology
     {
         protected override ThoughtState ShouldHaveThought(Pawn pawn, Pawn otherPawn)
         {
+            if (pawn == null || otherPawn == null || TM_Calc.IsMagicUser(pawn))
+            {
+                return false;
+            }
             return TM_Calc.IsMagicUser(otherPawn);
         }
     }

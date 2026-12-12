@@ -16,7 +16,6 @@ namespace TorannMagic
 
         public static float effectRadius = 36f;
         private int rotationRate = 4;
-        private float arcaneEnergyCur = 0;
         private int matRot = 0;
         private float matMagnitude = .5f;
         private float matMagnitudeValue = .01f;
@@ -56,12 +55,24 @@ namespace TorannMagic
         {
             get
             {
-                return this.TryGetComp<CompRefuelable>().FuelPercentOfMax;
+                return this.TryGetComp<CompRefuelable>()?.FuelPercentOfMax ?? 0f;
             }
             set
             {
-                this.TryGetComp<CompRefuelable>().Refuel(value);
+                this.TryGetComp<CompRefuelable>()?.Refuel(value);
             }
+        }
+
+        public void AddEnergy(float fuelAmount)
+        {
+            if (fuelAmount > 0f)
+                this.TryGetComp<CompRefuelable>()?.Refuel(fuelAmount);
+        }
+
+        public void ConsumeEnergy(float fuelAmount)
+        {
+            if (fuelAmount > 0f)
+                this.TryGetComp<CompRefuelable>()?.ConsumeFuel(fuelAmount);
         }
 
         public float TargetArcaneEnergyPct
@@ -87,10 +98,10 @@ namespace TorannMagic
             }
             else
             {                
-                if (comp.IsMagicUser && this.IsOn)
+                if (comp != null && comp.IsMagicUser && this.IsOn)
                 {
                     list.Add(new FloatMenuOption("TM_ChargeManaStorage".Translate(
-                            Mathf.RoundToInt(this.arcaneEnergyCur * 100)
+                            Mathf.RoundToInt(this.ArcaneEnergyCur * 100f)
                         ), delegate
                     {
                         Job job = new Job(TorannMagicDefOf.ChargePortal, this);
@@ -181,7 +192,7 @@ namespace TorannMagic
 
         private void TransferMana(CompAbilityUserMagic comp)
         {
-            this.ArcaneEnergyCur -= 20;
+            this.ConsumeEnergy(20f);
             float manaBefore = comp.Mana.CurLevel;
             comp.Mana.CurLevel += .16f;
             this.GetComp<Visuals.CompLegacyBuildingEffects>()?.NotifyTransfer(comp.Mana.CurLevel - manaBefore, Find.TickManager.TicksGame);

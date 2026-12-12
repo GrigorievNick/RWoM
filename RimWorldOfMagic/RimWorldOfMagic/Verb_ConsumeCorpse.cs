@@ -43,8 +43,9 @@ namespace TorannMagic
         internal static bool Consumable(Thing thing, Pawn excluded)
         {
             if (thing is Pawn pawn) return pawn != excluded && !pawn.Dead && TM_Calc.IsUndead(pawn);
-            if (!(thing is Corpse corpse) || corpse.InnerPawn == null) return false;
+            if (!(thing is Corpse corpse) || corpse is UnnaturalCorpse || corpse.InnerPawn == null) return false;
             Pawn dead = corpse.InnerPawn;
+            if (dead.IsEntity || dead is Golems.TMPawnGolem || (dead is TMPawnSummoned && !TM_Calc.IsUndead(dead))) return false;
             return !TM_Calc.IsRobotPawn(dead) && (dead.RaceProps.IsFlesh || TM_Calc.IsUndead(dead))
                 && (dead.RaceProps.Humanlike || dead.RaceProps.Animal || TM_Calc.IsUndead(dead));
         }
@@ -122,7 +123,7 @@ namespace TorannMagic
             }
 
             
-            foreach (Corpse corpse in cell.GetThingList(caster.Map).OfType<Corpse>().ToList())
+            foreach (Corpse corpse in cell.GetThingList(caster.Map).OfType<Corpse>().Where(c => Consumable(c, null)).ToList())
             {
                 Pawn undeadPawn = corpse.InnerPawn;
                 if ((undeadPawn.RaceProps.IsFlesh || TM_Calc.IsUndead(undeadPawn)) && (!TM_Calc.IsRobotPawn(undeadPawn)))
