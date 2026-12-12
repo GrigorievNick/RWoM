@@ -255,6 +255,7 @@ namespace TorannMagic.ModOptions
             DrawCheckbox("TM_UnrestrictedWeaponCopy", "Unrestricted Technomancer weapon replication", "TM_UnrestrictedWeaponCopyDesc", ref s.unrestrictedWeaponCopy, w, ref y, q);
             DrawCheckbox("TM_CreateAreas", "Auto-create Earth Sprite & Elemental Rift areas", "TM_CreateAreasDesc", ref s.autoCreateAreas, w, ref y, q);
             DrawCheckbox("TM_SlavesCanScribe", "Allow slaves to scribe class tomes", "TM_SlavesCanScribeDesc", ref s.SlavesCanScribe, w, ref y, q);
+            DrawCheckbox("TM_EnableElementalReactions", "Enable cross-elemental spell reactions (Melt, Conduct, Eclipse, Crimson Shatter, Wildfire)", "TM_EnableElementalReactionsDesc", ref s.enableElementalReactions, w, ref y, q);
             y += 8f;
         }
 
@@ -297,6 +298,11 @@ namespace TorannMagic.ModOptions
                 Settings.ClampAtlasWidthFactor(s.atlasWidthFactor), 0.35f, 1f, "35%", "100%", 0.01f, w, ref y, q));
 
             DrawCheckbox("TM_ShowClassAura", "Show subtle class ground aura under selected / drafted pawns", "TM_ShowClassAuraDesc", ref s.showClassAura, w, ref y, q);
+            s.vfxIntensity = Settings.ClampVfxIntensity(DrawSlider("TM_VfxIntensity", "Spell VFX & glow intensity:", Settings.ClampVfxIntensity(s.vfxIntensity).ToString("P0"), "TM_VfxIntensityDesc",
+                Settings.ClampVfxIntensity(s.vfxIntensity), 0.20f, 1.35f, "20%", "135%", 0.05f, w, ref y, q));
+            DrawCheckbox("TM_ShowWarmupTelegraph", "Show 2.5D warmup cast circles & subtle target telegraph", "TM_ShowWarmupTelegraphDesc", ref s.showWarmupTelegraph, w, ref y, q);
+            DrawCheckbox("TM_ShowAvatarAndGroundVfx", "Show under-pawn sanctuary floors & Avatar body glow (Lich, Spirit, Ascended)", "TM_ShowAvatarAndGroundVfxDesc", ref s.showAvatarAndGroundVfx, w, ref y, q);
+            DrawCheckbox("TM_ShowEnhancedGizmoFrames", "Show ability gizmo rank pips, resource cost badge & cooldown seconds", "TM_ShowEnhancedGizmoFramesDesc", ref s.showEnhancedGizmoFrames, w, ref y, q);
             DrawCheckbox("showClassIconOnColonistBar", "Show class icon on Colonist Bar", null, ref s.showClassIconOnColonistBar, w, ref y, q);
             if (s.showClassIconOnColonistBar)
             {

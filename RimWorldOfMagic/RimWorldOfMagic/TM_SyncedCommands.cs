@@ -14,6 +14,12 @@ namespace TorannMagic
     /// </summary>
     public static class TM_SyncedCommands
     {
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void SetActiveVisualAspect(Pawn pawn, string aspectDefName)
+        {
+            Visuals.ElementalVisualAspects.SetActiveAspect(pawn, aspectDefName);
+        }
+
         // ==================== GRIMOIRE CLASSIC & PROGRESSION COMMANDS ====================
 
         [MethodImpl(MethodImplOptions.NoInlining)]

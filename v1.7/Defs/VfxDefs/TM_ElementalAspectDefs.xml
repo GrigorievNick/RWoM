@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ====================================================================== -->
+  <!-- [GP-4]: RARE ELEMENTAL VISUAL ASPECTS (0 KB duplicate VFX bloat!)      -->
+  <!-- ====================================================================== -->
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_AzulaBlueFlame</defName>
+    <label>Azula's Blue Flame</label>
+    <description>Refines arcane and pyromantic aura wavelengths into an intense cobalt-sapphire blaze.</description>
+    <primaryHex>#38bdf8</primaryHex>
+    <glowHex>#1d4ed8</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_AzulaBlueFlame</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_NecroGhostfire</defName>
+    <label>Phantom Necro-Flame</label>
+    <description>Imbues spells, circles, and avatar glows with eerie pale-emerald spectral fire.</description>
+    <primaryHex>#34d399</primaryHex>
+    <glowHex>#059669</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_NecroGhostfire</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_CrimsonLightning</defName>
+    <label>Crimson Tempest</label>
+    <description>Channels volatile scarlet-crimson arcs across cast sigils, projectiles, and impacts.</description>
+    <primaryHex>#fb7185</primaryHex>
+    <glowHex>#be123c</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_CrimsonLightning</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_GoldenFrost</defName>
+    <label>Solar Gilded Frost</label>
+    <description>Transmutes crystalline shards and spell sigils into radiant amber-gold light.</description>
+    <primaryHex>#fbbf24</primaryHex>
+    <glowHex>#d97706</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_GoldenFrost</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_StarlightArcane</defName>
+    <label>Astral Starlight</label>
+    <description>Wraps spell matrices and flight trails in luminous violet-indigo astral shimmer.</description>
+    <primaryHex>#d8b4fe</primaryHex>
+    <glowHex>#6366f1</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_StarlightArcane</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <TorannMagic.Visuals.TM_ElementalAspectDef>
+    <defName>TM_Aspect_EmeraldStorm</defName>
+    <label>Jade Gale</label>
+    <description>Infuses magical discharges and sigils with crisp jade-teal wind luminescence.</description>
+    <primaryHex>#4ade80</primaryHex>
+    <glowHex>#0d9488</glowHex>
+    <scrollThingDef>TM_Scroll_Aspect_EmeraldStorm</scrollThingDef>
+  </TorannMagic.Visuals.TM_ElementalAspectDef>
+
+  <!-- ====================================================================== -->
+  <!-- COLLECTIBLE ASPECT SCROLL ITEMS                                        -->
+  <!-- ====================================================================== -->
+
+  <ThingDef Name="TM_VisualAspectScrollBase" ParentName="ArcaneScriptBase" Abstract="True">
+    <category>Item</category>
+    <selectable>true</selectable>
+    <altitudeLayer>Item</altitudeLayer>
+    <alwaysHaulable>true</alwaysHaulable>
+    <tradeNeverStack>true</tradeNeverStack>
+    <rotatable>false</rotatable>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>950</MarketValue>
+      <Mass>0.15</Mass>
+    </statBases>
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_AzulaBlueFlame</defName>
+    <label>aspect scroll: Azula's Blue Flame</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Azula's Blue Flame visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(90, 195, 255)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_AzulaBlueFlame</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_NecroGhostfire</defName>
+    <label>aspect scroll: Phantom Necro-Flame</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Phantom Necro-Flame visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(80, 235, 165)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_NecroGhostfire</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_CrimsonLightning</defName>
+    <label>aspect scroll: Crimson Tempest</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Crimson Tempest visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(250, 105, 130)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_CrimsonLightning</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_GoldenFrost</defName>
+    <label>aspect scroll: Solar Gilded Frost</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Solar Gilded Frost visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(255, 205, 75)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_GoldenFrost</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_StarlightArcane</defName>
+    <label>aspect scroll: Astral Starlight</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Astral Starlight visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(210, 170, 255)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_StarlightArcane</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_VisualAspectScrollBase">
+    <defName>TM_Scroll_Aspect_EmeraldStorm</defName>
+    <label>aspect scroll: Jade Gale</label>
+    <description>A rare chromatic resonance scroll. Reading permanently unlocks the Jade Gale visual aspect in the mage's Grimoire, allowing them to switch their spell VFX palette at any time.</description>
+    <graphicData>
+      <texPath>Items/TM_AspectScroll</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(85, 225, 145)</color>
+    </graphicData>
+    <comps Inherit="False">
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+      </li>
+      <li Class="TorannMagic.Visuals.CompProperties_UseEffectLearnAspect">
+        <aspectDef>TM_Aspect_EmeraldStorm</aspectDef>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

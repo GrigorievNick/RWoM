@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Hidden / subtle elemental status primer for 7s combo window -->
+  <HediffDef>
+    <defName>TM_ElementalPrimerHD</defName>
+    <hediffClass>TorannMagic.Visuals.Hediff_ElementalPrimer</hediffClass>
+    <label>elemental resonance</label>
+    <description>Residual elemental energy priming the target for a cross-elemental spell reaction.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(0.65, 0.82, 1.0)</defaultLabelColor>
+    <stages>
+      <li>
+        <becomeVisible>false</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 1. Melt / Thermal Shock: -12% Armor for 4s -->
+  <HediffDef>
+    <defName>TM_Reaction_ThermalShockHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>thermal shock</label>
+    <description>Brittle armor and scorched tissue caused by rapid Fire + Frost thermal reaction.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(1.0, 0.62, 0.28)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>240~240</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Sharp>-0.12</ArmorRating_Sharp>
+          <ArmorRating_Blunt>-0.12</ArmorRating_Blunt>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 2. Eclipse: -15% Sight for 4s -->
+  <HediffDef>
+    <defName>TM_Reaction_EclipseHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>twilight eclipse</label>
+    <description>Dazzling collision of Light and Shadow magic impairing vision and aim.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(0.86, 0.68, 1.0)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>240~240</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Sight</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 3. Crimson Shatter: -20% MoveSpeed for 3.5s -->
+  <HediffDef>
+    <defName>TM_Reaction_CrimsonShatterHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>crimson shatter</label>
+    <description>Crystallized blood shards impeding movement after a Blood + Frost reaction.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(0.96, 0.32, 0.44)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>210~210</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <MoveSpeed>0.80</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 4. Wildfire: Controlled 5s arcane burn (no uncontrolled terrain fire spread) -->
+  <HediffDef>
+    <defName>TM_Reaction_WildfireHD</defName>
+    <hediffClass>TorannMagic.Visuals.Hediff_ControlledWildfire</hediffClass>
+    <label>arcane wildfire</label>
+    <description>Controlled emerald-amber spores burning across the target after a Nature + Fire reaction.</description>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <defaultLabelColor>(0.36, 0.90, 0.48)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300~300</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

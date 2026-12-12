@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>свиток аспекта: Синее пламя Азулы</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Синее пламя Азулы» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+
+  <TM_Scroll_Aspect_NecroGhostfire.label>свиток аспекта: Призрачный некро-огонь</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Призрачный некро-огонь» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+
+  <TM_Scroll_Aspect_CrimsonLightning.label>свиток аспекта: Кровавая молния</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Кровавая молния» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+
+  <TM_Scroll_Aspect_GoldenFrost.label>свиток аспекта: Золотой лёд</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Золотой лёд» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+
+  <TM_Scroll_Aspect_StarlightArcane.label>свиток аспекта: Звёздный аркан</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Звёздный аркан» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+
+  <TM_Scroll_Aspect_EmeraldStorm.label>свиток аспекта: Изумрудный шторм</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>Редкий свиток хроматического резонанса. Прочтение навсегда открывает визуальный аспект «Изумрудный шторм» в Гримуаре мага с возможностью переключать палитру эффектов в любой момент.</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>Прочитать {0_label}</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+
+</LanguageData>

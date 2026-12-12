@@ -46,7 +46,7 @@ namespace TorannMagic.ModOptions
             cloakNorthVal = Settings.Instance.cloakDepthNorth.ToString();
 
             //GUI.BeginGroup(inRect);
-            Rect sRect = new Rect(inRect.x, inRect.y, inRect.width - 36f, inRect.height + 360f);
+            Rect sRect = new Rect(inRect.x, inRect.y, inRect.width - 36f, inRect.height + 480f);
             scrollPosition = GUI.BeginScrollView(inRect, scrollPosition, sRect, false, true);
 
             Text.Font = GameFont.Medium;
@@ -94,6 +94,19 @@ namespace TorannMagic.ModOptions
             num++;
             Rect rowRectAnima = UIHelper.GetRowRect(rect1, rowHeight, num);
             DrawAnimaMeditationSelector(rowRectAnima);
+            num++;
+            Rect rowRectVfxI = UIHelper.GetRowRect(rect1, rowHeight, num);
+            string vfxLbl = ("TM_VfxIntensity".CanTranslate() ? "TM_VfxIntensity".Translate().ToString() : "Spell VFX intensity:") + " " + Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity).ToString("P0");
+            Settings.Instance.vfxIntensity = Settings.ClampVfxIntensity(Widgets.HorizontalSlider(rowRectVfxI, Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity), 0.20f, 1.35f, false, vfxLbl, "20%", "135%", 0.05f));
+            num++;
+            Rect rowRectTele = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectTele, "TM_ShowWarmupTelegraph".CanTranslate() ? "TM_ShowWarmupTelegraph".Translate().ToString() : "2.5D cast circles & target telegraph", ref Settings.Instance.showWarmupTelegraph, false);
+            num++;
+            Rect rowRectGround = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectGround, "TM_ShowAvatarAndGroundVfx".CanTranslate() ? "TM_ShowAvatarAndGroundVfx".Translate().ToString() : "Sanctuary floors & Avatar body glow", ref Settings.Instance.showAvatarAndGroundVfx, false);
+            num++;
+            Rect rowRectGizmoF = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectGizmoF, "TM_ShowEnhancedGizmoFrames".CanTranslate() ? "TM_ShowEnhancedGizmoFrames".Translate().ToString() : "Ability gizmo rank pips, cost & CD", ref Settings.Instance.showEnhancedGizmoFrames, false);
             num++;
             Rect rowRect4ShiftRight = UIHelper.GetRowRect(rowRect4, rowHeight, num);
             if (Settings.Instance.showClassIconOnColonistBar)

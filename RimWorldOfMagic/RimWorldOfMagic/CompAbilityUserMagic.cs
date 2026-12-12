@@ -7001,9 +7001,21 @@ namespace TorannMagic
         }
 
         public AbilityBarProfile abilityBarProfile;
+        public string activeVisualAspect;
+        public List<string> unlockedVisualAspects = new List<string>();
+
+        public void ExposeVisualAspects()
+        {
+            Scribe_Values.Look(ref activeVisualAspect, "TM_activeVisualAspect", null);
+            if (Scribe.mode != LoadSaveMode.Saving || (unlockedVisualAspects != null && unlockedVisualAspects.Count > 0))
+                Scribe_Collections.Look(ref unlockedVisualAspects, "TM_unlockedVisualAspects", LookMode.Value);
+            if (unlockedVisualAspects == null)
+                unlockedVisualAspects = new List<string>();
+        }
 
         public override void PostExposeData()
         {
+            ExposeVisualAspects();
             if (Scribe.mode != LoadSaveMode.Saving || (abilityBarProfile != null && !abilityBarProfile.IsEmpty))
                 Scribe_Deep.Look(ref abilityBarProfile, "TM_abilityBarProfile");
             Scribe_Values.Look(ref nextEntertainTick, "TM_nextEntertainTick", -1);

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <TM_ElementalPrimerHD.label>стихийный резонанс</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>Остаточный заряд стихии, подготавливающий цель к межстихийной реакции заклинаний.</TM_ElementalPrimerHD.description>
+
+  <TM_Reaction_ThermalShockHD.label>термоудар</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>Ослабление брони и тканей от резкого перепада Огня и Мороза.</TM_Reaction_ThermalShockHD.description>
+
+  <TM_Reaction_EclipseHD.label>сумеречное затмение</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>Столкновение Света и Тени, временно снижающее зрение и точность цели.</TM_Reaction_EclipseHD.description>
+
+  <TM_Reaction_CrimsonShatterHD.label>алый раскол</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>Кристаллизованные осколки крови после реакции Крови и Мороза, сковывающие движение.</TM_Reaction_CrimsonShatterHD.description>
+
+  <TM_Reaction_WildfireHD.label>дикий пал</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>Контролируемое горение магических спор после реакции Природы и Огня.</TM_Reaction_WildfireHD.description>
+
+</LanguageData>

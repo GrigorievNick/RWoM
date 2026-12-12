@@ -186,19 +186,61 @@ namespace TorannMagic
             return text;
         }
 
+        private TMAbilityDef ResolveDefaultPreviewAbility()
+        {
+            if (magicRenderable != null)
+            {
+                var firstLearned = magicRenderable.FirstOrDefault(p => p != null && p.learned && p.abilityDef is TMAbilityDef);
+                if (firstLearned?.abilityDef is TMAbilityDef m1) return m1;
+            }
+            if (mightRenderable != null)
+            {
+                var firstMight = mightRenderable.FirstOrDefault(p => p != null && p.learned && p.abilityDef is TMAbilityDef);
+                if (firstMight?.abilityDef is TMAbilityDef w1) return w1;
+            }
+            return magicRenderable?.Select(p => p?.abilityDef as TMAbilityDef).FirstOrDefault(d => d != null)
+                ?? mightRenderable?.Select(p => p?.abilityDef as TMAbilityDef).FirstOrDefault(d => d != null);
+        }
+
         private void DrawDetailsColumn(Rect rect)
         {
+            if (rehearsalTheater.Ability == null)
+            {
+                var seed = ResolveDefaultPreviewAbility();
+                if (seed != null) rehearsalTheater.SetAbility(pawn, seed);
+            }
+
             float width = rect.width - 20f;
             string text = LearningDetails();
             Text.Font = GameFont.Small;
             float textHeight = Text.CalcHeight(text, width) + 20f;
             var bars = GetResourceBars();
             float resourcesHeight = ResourcesPanelHeight(bars.Count);
-            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, resourcesHeight + textHeight));
+            float theaterHeight = rehearsalTheater.Ability != null ? 218f : 0f;
+            float aspectHeight = Visuals.ElementalVisualAspects.HasSelectorFor(pawn) ? 62f : 0f;
+
+            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, resourcesHeight + theaterHeight + aspectHeight + textHeight + 16f));
             Widgets.BeginScrollView(rect, ref detailsScroll, view);
             try
             {
                 float y = DrawResourcesBlock(view, 0f, bars);
+
+                if (aspectHeight > 0f)
+                {
+                    Rect aspPanel = new Rect(0f, y, width, 54f);
+                    Utils.TMIsekaiUI.Panel(aspPanel);
+                    Visuals.ElementalVisualAspects.DrawGrimoireSelector(pawn, aspPanel.ContractedBy(6f));
+                    y += 62f;
+                }
+
+                if (theaterHeight > 0f)
+                {
+                    Rect stageCard = new Rect(0f, y, width, 210f);
+                    Utils.TMIsekaiUI.Panel(stageCard);
+                    rehearsalTheater.StepAndDrawStage(stageCard.ContractedBy(6f), pawn, allowPopOutButton: true);
+                    y += 218f;
+                }
+
                 Text.Font = GameFont.Small;
                 Label(new Rect(0f, y, width, textHeight), text, TextAnchor.UpperLeft, TextGray);
             }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <TM_Aspect_AzulaBlueFlame.label>Синее пламя Азулы</TM_Aspect_AzulaBlueFlame.label>
+  <TM_Aspect_AzulaBlueFlame.description>Перестраивает спектр заклинаний и кругов каста в насыщенное кобальтово-сапфировое пламя.</TM_Aspect_AzulaBlueFlame.description>
+
+  <TM_Aspect_NecroGhostfire.label>Призрачный некро-огонь</TM_Aspect_NecroGhostfire.label>
+  <TM_Aspect_NecroGhostfire.description>Окрашивает чары, печати и силуэт аватара в потустороннее бледно-изумрудное свечение.</TM_Aspect_NecroGhostfire.description>
+
+  <TM_Aspect_CrimsonLightning.label>Кровавая молния</TM_Aspect_CrimsonLightning.label>
+  <TM_Aspect_CrimsonLightning.description>Пронизывает рунные круги, снаряды и вспышки ударов яростными багрово-алыми разрядами.</TM_Aspect_CrimsonLightning.description>
+
+  <TM_Aspect_GoldenFrost.label>Золотой лёд</TM_Aspect_GoldenFrost.label>
+  <TM_Aspect_GoldenFrost.description>Преломляет кристаллы и магические печати в сияющий солнечно-янтарный иней.</TM_Aspect_GoldenFrost.description>
+
+  <TM_Aspect_StarlightArcane.label>Звёздный аркан</TM_Aspect_StarlightArcane.label>
+  <TM_Aspect_StarlightArcane.description>Окутывает плетения магии и шлейфы снарядов глубоким фиолетово-звёздным мерцанием.</TM_Aspect_StarlightArcane.description>
+
+  <TM_Aspect_EmeraldStorm.label>Изумрудный шторм</TM_Aspect_EmeraldStorm.label>
+  <TM_Aspect_EmeraldStorm.description>Наполняет потоки магии и защитные круги чистым нефритово-бирюзовым сиянием ветра.</TM_Aspect_EmeraldStorm.description>
+
+</LanguageData>

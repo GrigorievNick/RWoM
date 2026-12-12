@@ -36,6 +36,16 @@ namespace TorannMagic
         private readonly CompAbilityUserMagic magic;
         private readonly CompAbilityUserMight might;
         private Vector2 scrollPos;
+        private readonly Hud.TM_SpellRehearsalState rehearsalTheater = new Hud.TM_SpellRehearsalState();
+
+        private void TriggerSpellPreview(TMAbilityDef ability)
+        {
+            if (ability == null) return;
+            rehearsalTheater.SetAbility(pawn, ability);
+            rehearsalTheater.Restart();
+            if (compactLayout)
+                Hud.Window_SpellRehearsal.Open(pawn, ability);
+        }
 
         public override Vector2 InitialSize => FitWindow(UI.screenWidth, UI.screenHeight);
 
@@ -87,7 +97,8 @@ namespace TorannMagic
             Text.Font = GameFont.Small;
 
             var bars = GetResourceBars();
-            Rect view = new Rect(0f, 0f, viewWidth, Mathf.Max(headerH + 40f + ResourcesPanelHeight(bars.Count) + MeasureViewHeightCached(viewWidth) + InitiationControlsHeight(), inRect.height));
+            float compactAspectH = Visuals.ElementalVisualAspects.HasSelectorFor(pawn) ? 58f : 0f;
+            Rect view = new Rect(0f, 0f, viewWidth, Mathf.Max(headerH + 40f + compactAspectH + ResourcesPanelHeight(bars.Count) + MeasureViewHeightCached(viewWidth) + InitiationControlsHeight(), inRect.height));
             Widgets.BeginScrollView(inRect, ref scrollPos, view);
             try
             {
@@ -117,6 +128,13 @@ namespace TorannMagic
                 DrawInitiationControls(viewWidth, y);
                 y += InitiationControlsHeight();
                 y = DrawResourcesBlock(view, y, bars);
+                if (compactAspectH > 0f)
+                {
+                    Rect aspCard = new Rect(0f, y, viewWidth, 52f);
+                    TorannMagic.Utils.TMIsekaiUI.Panel(aspCard);
+                    Visuals.ElementalVisualAspects.DrawGrimoireSelector(pawn, aspCard.ContractedBy(6f));
+                    y += 58f;
+                }
                 DrawSpellToolbar(new Rect(0f, y, viewWidth, 34f));
                 y += 40f;
 
@@ -234,11 +252,15 @@ namespace TorannMagic
             }
 
             float titleX = icon.xMax + 10f;
-            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 150f, headerHeight - 12f),
+            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 178f, headerHeight - 12f),
                 title,
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.LabelGold);
 
             Rect action = new Rect(card.xMax - 142f, card.y + 8f, 132f, 24f);
+            Rect prevBtn = new Rect(action.x - 28f, card.y + 8f, 24f, 24f);
+            if (Widgets.ButtonText(prevBtn, "▶"))
+                TriggerSpellPreview(ability);
+            TooltipHandler.TipRegion(prevBtn, "TM_VfxPreview_Tooltip".CanTranslate() ? "TM_VfxPreview_Tooltip".Translate().ToString() : "Preview ability VFX");
             DrawMagicPowerAction(action, power, points);
 
             if (!string.IsNullOrEmpty(desc))
@@ -467,11 +489,15 @@ namespace TorannMagic
             }
 
             float titleX = icon.xMax + 10f;
-            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 150f, headerHeight - 12f),
+            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 178f, headerHeight - 12f),
                 title,
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.LabelGold);
 
             Rect action = new Rect(card.xMax - 142f, card.y + 8f, 132f, 24f);
+            Rect prevBtn = new Rect(action.x - 28f, card.y + 8f, 24f, 24f);
+            if (Widgets.ButtonText(prevBtn, "▶"))
+                TriggerSpellPreview(ability);
+            TooltipHandler.TipRegion(prevBtn, "TM_VfxPreview_Tooltip".CanTranslate() ? "TM_VfxPreview_Tooltip".Translate().ToString() : "Preview ability VFX");
             DrawMightPowerAction(action, power, points);
 
             if (!string.IsNullOrEmpty(desc))

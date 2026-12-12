@@ -83,7 +83,10 @@ namespace TorannMagic
                 Widgets.BeginScrollView(body, ref detailScroll, new Rect(0, 0, bodyWidth, height));
                 try
                 {
-                    Widgets.Label(new Rect(0, 0, bodyWidth, titleHeight), title);
+                    Widgets.Label(new Rect(0, 0, bodyWidth - 40f, titleHeight), title);
+                    var previewDef = DefDatabase<TMAbilityDef>.GetNamedSilentFail(selected);
+                    if (previewDef != null && Widgets.ButtonText(new Rect(bodyWidth - 34f, 0f, 30f, 26f), "▶"))
+                        Hud.Window_SpellRehearsal.Open(owner, previewDef);
                     Widgets.Label(new Rect(0, titleHeight, bodyWidth, pointsHeight), available);
                     float y = titleHeight + pointsHeight;
                     if (membersHeight > 0f)

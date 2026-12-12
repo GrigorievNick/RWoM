@@ -31,6 +31,7 @@ namespace TorannMagic
             // History stacks for Back/Forward navigation
             private readonly Stack<NavState> backStack = new Stack<NavState>();
             private readonly Stack<NavState> forwardStack = new Stack<NavState>();
+            private readonly Hud.TM_SpellRehearsalState wikiRehearsal = new Hud.TM_SpellRehearsalState();
 
             // Interactive simulator states (Mechanics articles)
             private float simBaseHeal = 20f;
@@ -453,6 +454,19 @@ namespace TorannMagic
                             GUI.color = Color.white;
                             Text.Font = GameFont.Small;
                         }
+                    });
+
+                    TMAbilityDef rehearsalDef = rankDef;
+                    int wikiRank = Mathf.Clamp(selectedRankIndex, 0, 3);
+                    AddBlock(212f, r =>
+                    {
+                        Widgets.DrawBoxSolid(r, new Color(0.08f, 0.11f, 0.16f, 0.88f));
+                        if (wikiRehearsal.Ability != rehearsalDef)
+                        {
+                            wikiRehearsal.SetAbility(Pawn, rehearsalDef);
+                            wikiRehearsal.PreviewRank = wikiRank;
+                        }
+                        wikiRehearsal.StepAndDrawStage(r.ContractedBy(8f), Pawn, allowPopOutButton: true);
                     });
                 }
 

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Настройки VFX и реакций -->
+  <TM_VfxIntensity>Интенсивность VFX и свечения заклинаний:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Регулирует яркость и прозрачность многослойных заклинаний, двойного свечения (Dual-Pass), кругов каста и полов святилищ. Стандарт (85%) сохраняет чистую тактическую читаемость без выжигания глаз.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>2.5D круги каста и аккуратный индикатор полёта/цели скилла</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Рисует перспективный рунный круг перед руками кастера во время наведения, а также ненавязчивую метку приземления с мини-иконкой заклинания, показывающую куда и какой скилл полетит.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Полы святилищ/рун под пешками и свечение тел Аватаров</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Отрисовывает святилища, руны и ритуальные круги под стенами и пешками (queue 2900), а также мягкое свечение силуэта для Лича, Духа и Возвышенных магов.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Информативные рамки кнопок скиллов (Ранг I–III, цена ресурса, КД)</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Добавляет аккуратную окантовку школы, индикаторы ранга прокачки I–III, бейдж цены ресурса (краснеет при нехватке) и точный таймер перезарядки на кнопки способностей.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Межстихийные реакции магии (Термоудар, Цепной разряд, Затмение, Алый раскол, Дикий пал)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>Последовательные попадания дополняющих школ магии в течение 7с вызывают тактические комбо-реакции (внутренний КД 2с на цель).</TM_EnableElementalReactionsDesc>
+
+  <!-- Живой театр предпросмотра в Гримуаре -->
+  <TM_VfxPreview_Title>▶ Превью:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Живой предпросмотр слоёв анимации, телеграфа цели и масштаба рангов способности</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Ранг:</TM_VfxPreview_Rank>
+
+  <!-- Визуальные аспекты стихий -->
+  <TM_VisualAspect_Header>Визуальный аспект стихии (Палитра VFX)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>По умолчанию (Школа)</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0} должен владеть магией, чтобы настроиться на свиток визуального аспекта.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0} уже открыл визуальный аспект «{1}».</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0} открыл визуальный аспект «{1}»! Переключать палитру заклинаний можно в Гримуаре.</TM_AspectScroll_Learned>
+
+  <!-- Межстихийные реакции -->
+  <TM_Reaction_Melt>Термоудар!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>Цепной разряд!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>Затмение!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>Алый раскол!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>Дикий пал!</TM_Reaction_Wildfire>
+
+  <TM_Primer_Fire>Огонь</TM_Primer_Fire>
+  <TM_Primer_Ice>Мороз</TM_Primer_Ice>
+  <TM_Primer_Lightning>Молния</TM_Primer_Lightning>
+  <TM_Primer_Holy>Свет</TM_Primer_Holy>
+  <TM_Primer_Shadow>Тень</TM_Primer_Shadow>
+  <TM_Primer_Blood>Кровь</TM_Primer_Blood>
+  <TM_Primer_Nature>Природа</TM_Primer_Nature>
+
+</LanguageData>

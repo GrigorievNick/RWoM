@@ -56,6 +56,11 @@ namespace TorannMagic.ModOptions
         public bool showClassIconOnColonistBar = true;
         public bool showClassAura = true;
         public AnimaMeditationMoteMode animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
+        public float vfxIntensity = 0.85f;
+        public bool showWarmupTelegraph = true;
+        public bool showAvatarAndGroundVfx = true;
+        public bool showEnhancedGizmoFrames = true;
+        public bool enableElementalReactions = true;
         public float classIconSize = 1f;
         public float atlasWidthFactor = 1f;
         public bool shrinkIcons = false;
@@ -152,6 +157,9 @@ namespace TorannMagic.ModOptions
         public static float ClampAtlasWidthFactor(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.01f ? 1f : val, 0.35f, 1f);
 
+        public static float ClampVfxIntensity(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) ? 0.85f : val, 0.20f, 1.35f);
+
         public static float EffectiveAtlasWidth(float screenWidth, float factor)
         {
             float maxW = Mathf.Max(640f, screenWidth - 36f);
@@ -195,6 +203,11 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showClassIconOnColonistBar, "showClassIconOnColonistBar", true, false);
             Scribe_Values.Look<bool>(ref this.showClassAura, "showClassAura", true, false);
             Scribe_Values.Look<AnimaMeditationMoteMode>(ref this.animaMeditationMotes, "animaMeditationMotes", AnimaMeditationMoteMode.Everyone, false);
+            Scribe_Values.Look<float>(ref this.vfxIntensity, "vfxIntensity", 0.85f, false);
+            Scribe_Values.Look<bool>(ref this.showWarmupTelegraph, "showWarmupTelegraph", true, false);
+            Scribe_Values.Look<bool>(ref this.showAvatarAndGroundVfx, "showAvatarAndGroundVfx", true, false);
+            Scribe_Values.Look<bool>(ref this.showEnhancedGizmoFrames, "showEnhancedGizmoFrames", true, false);
+            Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);

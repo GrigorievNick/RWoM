@@ -35,6 +35,11 @@ namespace TorannMagic.ModOptions
         public bool changeUndeadAnimalAppearance = Settings.Instance.changeUndeadAnimalAppearance;
         public bool showClassIconOnColonistBar = Settings.Instance.showClassIconOnColonistBar;
         public float classIconSize = Settings.Instance.classIconSize;
+        public float vfxIntensity = Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity);
+        public bool showWarmupTelegraph = Settings.Instance.showWarmupTelegraph;
+        public bool showAvatarAndGroundVfx = Settings.Instance.showAvatarAndGroundVfx;
+        public bool showEnhancedGizmoFrames = Settings.Instance.showEnhancedGizmoFrames;
+        public bool enableElementalReactions = Settings.Instance.enableElementalReactions;
         public bool unrestrictedBloodTypes = Settings.Instance.unrestrictedBloodTypes;
         public float paracyteSoftCap = Settings.Instance.paracyteSoftCap;
         public bool paracyteMagesCount = Settings.Instance.paracyteMagesCount;

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Settings -->
+  <TM_VfxIntensity>Spell VFX &amp; glow intensity:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Controls the brightness and opacity of declarative spell compositions, dual-pass glow, warmup cast circles, and sanctuary floors. Default (85%) keeps crisp tactical clarity without eye strain.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>Show 2.5D warmup cast circles &amp; subtle target telegraph</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Draws a perspective-flattened rune circle in front of the caster's hands during warmup along with a restrained landing reticle and miniature spell icon showing where and which spell is incoming.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Show under-pawn sanctuary floors &amp; Avatar body glow</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Renders sacred, harmonic, and ritual circles beneath walls and pawns (queue 2900) and form-fitting silhouette luminescence for Liches, Spirits, and Ascended mages.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Show ability gizmo rank pips, resource cost badge &amp; cooldown seconds</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Adds subtle school/domain corner accents, Rank I-III pips, top-right resource cost badges (turning red when insufficient), and exact numeric cooldown timers on ability buttons.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Enable cross-elemental spell reactions (Melt, Conduct, Eclipse, Crimson Shatter, Wildfire)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>Sequential hits from complementary schools within 7s trigger tactical combo reactions with a 2s internal cooldown per target.</TM_EnableElementalReactionsDesc>
+
+  <!-- Grimoire Live Rehearsal Theater -->
+  <TM_VfxPreview_Title>▶ Preview:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Live preview of this ability's visual layers, warmup telegraph, and rank scaling</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Rank:</TM_VfxPreview_Rank>
+
+  <!-- Elemental Visual Aspects -->
+  <TM_VisualAspect_Header>Elemental Visual Aspect (VFX Palette)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>School Default</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0} must be awakened to magic to attune a visual aspect scroll.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0} has already unlocked the {1} visual aspect.</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0} unlocked the {1} visual aspect! You can switch VFX palettes anytime in the Grimoire.</TM_AspectScroll_Learned>
+
+  <!-- Elemental Reactions -->
+  <TM_Reaction_Melt>Thermal Shock!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>Conduct!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>Eclipse!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>Crimson Shatter!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>Wildfire!</TM_Reaction_Wildfire>
+
+  <TM_Primer_Fire>Fire</TM_Primer_Fire>
+  <TM_Primer_Ice>Frost</TM_Primer_Ice>
+  <TM_Primer_Lightning>Storm</TM_Primer_Lightning>
+  <TM_Primer_Holy>Light</TM_Primer_Holy>
+  <TM_Primer_Shadow>Shadow</TM_Primer_Shadow>
+  <TM_Primer_Blood>Blood</TM_Primer_Blood>
+  <TM_Primer_Nature>Nature</TM_Primer_Nature>
+
+</LanguageData>
