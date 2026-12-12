@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Anima Meditation 3-Way Visuals Setting -->
+  <TM_AnimaMeditationMotes>Efectos visuales de meditación en Árbol Ánima</TM_AnimaMeditationMotes>
+  <TM_AnimaMeditationMotesDesc>Controla quién emite partículas arcanas/psiónicas al meditar junto a un Árbol Ánima. No afecta la recuperación de maná, energía o psifoco.</TM_AnimaMeditationMotesDesc>
+  <TM_AnimaMeditationMotes_Off>Desactivado</TM_AnimaMeditationMotes_Off>
+  <TM_AnimaMeditationMotes_ClassUsersOnly>Solo con clase</TM_AnimaMeditationMotes_ClassUsersOnly>
+  <TM_AnimaMeditationMotes_Everyone>Todos</TM_AnimaMeditationMotes_Everyone>
+
+  <!-- Resource & Upkeep Breakdown -->
+  <TM_Resource_Mana>Maná</TM_Resource_Mana>
+  <TM_Resource_Stamina>Energía</TM_Resource_Stamina>
+  <TM_Upkeep_Undead>Mantenimiento de no-muertos</TM_Upkeep_Undead>
+  <TM_Upkeep_Minions>Esbirros invocados</TM_Upkeep_Minions>
+  <TM_Upkeep_EarthSprites>Espíritus de tierra</TM_Upkeep_EarthSprites>
+  <TM_Upkeep_Sigils>Sellos de golemante</TM_Upkeep_Sigils>
+  <TM_Upkeep_Paracyte>Paracita / densidad arcana</TM_Upkeep_Paracyte>
+  <TM_Upkeep_Syrrium>Foco de Syrrium / Pomana</TM_Upkeep_Syrrium>
+  <TM_Upkeep_SpiritStance>Postura marcial del espíritu</TM_Upkeep_SpiritStance>
+  <TM_Upkeep_ReservedMax>Máx. reservado</TM_Upkeep_ReservedMax>
+  <TM_Upkeep_NetRate>Recuperación neta</TM_Upkeep_NetRate>
+  <TM_Upkeep_Day>día</TM_Upkeep_Day>
+  <TM_Upkeep_DayShort>d</TM_Upkeep_DayShort>
+  <TM_Upkeep_Header>Reservas y modificadores activos:</TM_Upkeep_Header>
+  <TM_Upkeep_MaxShort>máx.</TM_Upkeep_MaxShort>
+
+  <!-- Ability Bar 2.0 -->
+  <TM_AbilityBar_AutoOff>Manual</TM_AbilityBar_AutoOff>
+  <TM_AbilityBar_AutoDrafted>Reclutado</TM_AbilityBar_AutoDrafted>
+  <TM_AbilityBar_AutoUndrafted>Pacífico</TM_AbilityBar_AutoUndrafted>
+
+  <!-- Native Alerts -->
+  <TM_Alert_UndeadUpkeep_Label>Déficit de maná para no-muertos</TM_Alert_UndeadUpkeep_Label>
+  <TM_Alert_UndeadUpkeep_Desc>Uno o más nigromantes o liches tienen muy poco maná mientras mantienen siervos no-muertos. Si no mejora la recuperación, los no-muertos colapsarán o causarán dolencia de maná.</TM_Alert_UndeadUpkeep_Desc>
+  <TM_Alert_GolemCritical_Label>Gólem en estado crítico</TM_Alert_GolemCritical_Label>
+  <TM_Alert_GolemCritical_Desc>Un gólem activo tiene muy poca energía arcana, daños graves o piezas faltantes. Devuélvelo a su estación de trabajo para recargarlo y repararlo.</TM_Alert_GolemCritical_Desc>
+  <TM_Alert_ClassMilestone_Label>Progreso del Grimorio disponible</TM_Alert_ClassMilestone_Label>
+  <TM_Alert_ClassMilestone_Desc>Uno o más colonos han completado una prueba de clase, desbloqueado un avance / tomo o acumulado 4+ puntos de habilidad sin gastar.</TM_Alert_ClassMilestone_Desc>
+  <TM_Alert_ElementalRift_Label>¡Grieta elemental activa!</TM_Alert_ElementalRift_Label>
+  <TM_Alert_ElementalRift_Desc>Hay una grieta elemental inestable activa en el mapa que seguirá lanzando asaltos elementales hasta ser destruida.</TM_Alert_ElementalRift_Desc>
+  <TM_Alert_LowPortal_Label>Portal arcano con poca carga</TM_Alert_LowPortal_Label>
+  <TM_Alert_LowPortal_Desc>Un portal arcano vinculado tiene menos del 10% de carga y requiere que un mago lo recargue.</TM_Alert_LowPortal_Desc>
+
+  <!-- Tactical Enemy Spell Telegraphing -->
+  <TM_Telegraph_Interrupted>¡Interrumpido: {0}!</TM_Telegraph_Interrupted>
+  <TM_Telegraph_DeathBlast>Explosión arcana</TM_Telegraph_DeathBlast>
+
+  <!-- Unified Settings Hub -->
+  <TM_Settings_Search>Buscar:</TM_Settings_Search>
+  <TM_Settings_PresetChallenge>Desafío</TM_Settings_PresetChallenge>
+  <TM_Settings_PresetEasy>Relajado</TM_Settings_PresetEasy>
+  <TM_Settings_PresetDefault>Por defecto</TM_Settings_PresetDefault>
+  <TM_SettingsTab_General>General</TM_SettingsTab_General>
+  <TM_SettingsTab_AutocastAI>Autocasteo e IA</TM_SettingsTab_AutocastAI>
+  <TM_SettingsTab_Display>Pantalla y efectos</TM_SettingsTab_Display>
+  <TM_SettingsTab_Classes>Clases</TM_SettingsTab_Classes>
+  <TM_SettingsTab_Events>Eventos y represalias</TM_SettingsTab_Events>
+  <TM_SettingsTab_GolemsFactions>Gólems y facciones</TM_SettingsTab_GolemsFactions>
+  <TM_Settings_OpenAdvancedDisplay>Ajustes avanzados de profundidad de capas y ropa...</TM_Settings_OpenAdvancedDisplay>
+  <TM_Settings_EnableAllClasses>Activar todas las clases</TM_Settings_EnableAllClasses>
+  <TM_Settings_DisableAllClasses>Desactivar todas las clases</TM_Settings_DisableAllClasses>
+  <TM_DeathRetaliationRadius>Radio de explosión arcana póstuma:</TM_DeathRetaliationRadius>
+
+  <!-- Grimoire & Colony Atlas UX -->
+  <TM_Grimoire_SwitchColonistTip>Cambiar entre colonos con clase</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_SearchHint>Buscar hechizos y mejoras...</TM_Grimoire_SearchHint>
+  <TM_Grimoire_LearnedOnly>Aprendidos</TM_Grimoire_LearnedOnly>
+  <TM_Grimoire_PlanMode>Plan PH</TM_Grimoire_PlanMode>
+  <TM_Grimoire_PlanConfirm>Aplicar</TM_Grimoire_PlanConfirm>
+  <TM_Grimoire_PlanReset>Reiniciar</TM_Grimoire_PlanReset>
+  <TM_Atlas_ShiftClickPath>Mayús+Clic para desbloquear ruta</TM_Atlas_ShiftClickPath>
+  <TM_Atlas_PathCostSummary>Ruta ({0} nodos): {1} Notas ({2})</TM_Atlas_PathCostSummary>
+</LanguageData>

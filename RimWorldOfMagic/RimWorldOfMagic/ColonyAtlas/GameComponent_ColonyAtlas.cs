@@ -483,8 +483,102 @@ namespace TorannMagic.ColonyAtlas
             Current?.TryAdvanceNode(nodeId, freeGodMode);
         }
 
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public static void UnlockPathSynced(string targetNodeId, bool freeGodMode)
+        {
+            Current?.TryUnlockPath(targetNodeId, freeGodMode);
+        }
+
         public bool TryAdvanceNode(string nodeId, bool freeGodMode = false)
             => IsUnlocked(nodeId) ? TryUpgrade(nodeId, freeGodMode) : TryUnlock(nodeId, freeGodMode);
+
+        /// <summary>
+        /// Computes the minimum-Notes-cost unlock sequence of currently locked nodes from any
+        /// currently available entry point to <paramref name="targetNodeId"/>.
+        /// </summary>
+        public (List<string> Path, int TotalCost) FindShortestLockedPath(string targetNodeId)
+        {
+            var empty = (new List<string>(), 0);
+            if (string.IsNullOrEmpty(targetNodeId) || IsUnlocked(targetNodeId)) return empty;
+            var target = ColonyAtlasGraph.Get(targetNodeId);
+            if (target == null) return empty;
+
+            var dist = new Dictionary<string, int>(StringComparer.Ordinal);
+            var prev = new Dictionary<string, string>(StringComparer.Ordinal);
+            var visited = new HashSet<string>(StringComparer.Ordinal);
+            var all = ColonyAtlasGraph.AllNodes;
+
+            for (int i = 0; i < all.Count; i++)
+            {
+                var n = all[i];
+                if (n == null || IsUnlocked(n.Id)) continue;
+                if (IsAvailable(n.Id))
+                {
+                    dist[n.Id] = Math.Max(1, n.GetCostForNextLevel(0));
+                    prev[n.Id] = null;
+                }
+            }
+
+            while (true)
+            {
+                string bestId = null;
+                int bestDist = int.MaxValue;
+                foreach (var kv in dist)
+                {
+                    if (!visited.Contains(kv.Key) && kv.Value < bestDist)
+                    {
+                        bestDist = kv.Value;
+                        bestId = kv.Key;
+                    }
+                }
+                if (bestId == null) break;
+                if (bestId == targetNodeId)
+                {
+                    var path = new List<string>();
+                    string cur = targetNodeId;
+                    while (!string.IsNullOrEmpty(cur))
+                    {
+                        path.Add(cur);
+                        prev.TryGetValue(cur, out cur);
+                    }
+                    path.Reverse();
+                    return (path, bestDist);
+                }
+
+                visited.Add(bestId);
+                var u = ColonyAtlasGraph.Get(bestId);
+                if (u?.Neighbors == null) continue;
+                for (int i = 0; i < u.Neighbors.Count; i++)
+                {
+                    string nbId = u.Neighbors[i];
+                    if (string.IsNullOrEmpty(nbId) || IsUnlocked(nbId) || visited.Contains(nbId)) continue;
+                    var nbNode = ColonyAtlasGraph.Get(nbId);
+                    if (nbNode == null) continue;
+                    int w = Math.Max(1, nbNode.GetCostForNextLevel(0));
+                    int cand = bestDist + w;
+                    if (!dist.TryGetValue(nbId, out int curDist) || cand < curDist)
+                    {
+                        dist[nbId] = cand;
+                        prev[nbId] = bestId;
+                    }
+                }
+            }
+
+            return empty;
+        }
+
+        public bool TryUnlockPath(string targetNodeId, bool freeGodMode = false)
+        {
+            var (path, totalCost) = FindShortestLockedPath(targetNodeId);
+            if (path.Count == 0) return false;
+            if (!freeGodMode && CountAvailableNotes() < totalCost) return false;
+            for (int i = 0; i < path.Count; i++)
+            {
+                if (!TryUnlock(path[i], freeGodMode))
+                    return false;
+            }
+            return true;
+        }
 
         private static IntVec3 ResolveRefundDropSpot(Map map, ThingDef noteDef)
         {

@@ -92,6 +92,9 @@ namespace TorannMagic.ModOptions
             Widgets.CheckboxLabeled(rowRectAura, "TM_ShowClassAura".Translate(), ref Settings.Instance.showClassAura, false);
             TooltipHandler.TipRegion(rowRectAura, "TM_ShowClassAuraDesc".Translate());
             num++;
+            Rect rowRectAnima = UIHelper.GetRowRect(rect1, rowHeight, num);
+            DrawAnimaMeditationSelector(rowRectAnima);
+            num++;
             Rect rowRect4ShiftRight = UIHelper.GetRowRect(rowRect4, rowHeight, num);
             if (Settings.Instance.showClassIconOnColonistBar)
             {
@@ -196,6 +199,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.changeUndeadAnimalAppearance = true;
                 Settings.Instance.showClassIconOnColonistBar = true;
                 Settings.Instance.showClassAura = true;
+                Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
                 Settings.Instance.grimoireOnAbilityBar = true;
                 Settings.Instance.classIconSize = 1f;
                 Settings.Instance.atlasWidthFactor = 1f;
@@ -209,6 +213,44 @@ namespace TorannMagic.ModOptions
             }
             //GUI.EndGroup();
             GUI.EndScrollView();
+        }
+
+        public static string AnimaModeLabel(AnimaMeditationMoteMode mode)
+        {
+            string key = mode switch
+            {
+                AnimaMeditationMoteMode.Off => "TM_AnimaMeditationMotes_Off",
+                AnimaMeditationMoteMode.ClassUsersOnly => "TM_AnimaMeditationMotes_ClassUsersOnly",
+                _ => "TM_AnimaMeditationMotes_Everyone"
+            };
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : mode.ToString();
+        }
+
+        public static void DrawAnimaMeditationSelector(Rect rowRect)
+        {
+            if (Settings.Instance == null) return;
+            string label = LanguageDatabase.activeLanguage != null && "TM_AnimaMeditationMotes".CanTranslate()
+                ? "TM_AnimaMeditationMotes".Translate().ToString()
+                : "Anima tree meditation visuals";
+            float btnW = Mathf.Min(175f, rowRect.width * 0.44f);
+            Rect labelRect = new Rect(rowRect.x, rowRect.y, rowRect.width - btnW - 8f, rowRect.height);
+            Rect btnRect = new Rect(rowRect.xMax - btnW, rowRect.y + 1f, btnW, rowRect.height - 2f);
+            TextAnchor prev = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, label);
+            Text.Anchor = prev;
+            if (Widgets.ButtonText(btnRect, AnimaModeLabel(Settings.Instance.animaMeditationMotes), true, false, true))
+            {
+                var opts = new List<FloatMenuOption>
+                {
+                    new FloatMenuOption(AnimaModeLabel(AnimaMeditationMoteMode.Off), () => Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.Off),
+                    new FloatMenuOption(AnimaModeLabel(AnimaMeditationMoteMode.ClassUsersOnly), () => Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.ClassUsersOnly),
+                    new FloatMenuOption(AnimaModeLabel(AnimaMeditationMoteMode.Everyone), () => Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.Everyone),
+                };
+                Find.WindowStack?.Add(new FloatMenu(opts));
+            }
+            if ("TM_AnimaMeditationMotesDesc".CanTranslate())
+                TooltipHandler.TipRegion(rowRect, "TM_AnimaMeditationMotesDesc".Translate());
         }
 
         public static class UIHelper

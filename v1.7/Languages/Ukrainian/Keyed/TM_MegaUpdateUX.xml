@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Anima Meditation 3-Way Visuals Setting -->
+  <TM_AnimaMeditationMotes>Ефекти медитації біля Дерева Душі</TM_AnimaMeditationMotes>
+  <TM_AnimaMeditationMotesDesc>Визначає, у яких пішаків відображаються частинки магічних потоків під час медитації біля Дерева Душі. Не впливає на бонуси відновлення мани, витривалості та псі-фокусу.</TM_AnimaMeditationMotesDesc>
+  <TM_AnimaMeditationMotes_Off>Вимк.</TM_AnimaMeditationMotes_Off>
+  <TM_AnimaMeditationMotes_ClassUsersOnly>Лише з класами</TM_AnimaMeditationMotes_ClassUsersOnly>
+  <TM_AnimaMeditationMotes_Everyone>Усі</TM_AnimaMeditationMotes_Everyone>
+
+  <!-- Resource & Upkeep Breakdown -->
+  <TM_Resource_Mana>Мана</TM_Resource_Mana>
+  <TM_Resource_Stamina>Витривалість</TM_Resource_Stamina>
+  <TM_Upkeep_Undead>Підтримання нежиті</TM_Upkeep_Undead>
+  <TM_Upkeep_Minions>Прикликані міньйони</TM_Upkeep_Minions>
+  <TM_Upkeep_EarthSprites>Духи землі</TM_Upkeep_EarthSprites>
+  <TM_Upkeep_Sigils>Печатки големанта</TM_Upkeep_Sigils>
+  <TM_Upkeep_Paracyte>Парацит / щільність магії</TM_Upkeep_Paracyte>
+  <TM_Upkeep_Syrrium>Сиріум / Помана</TM_Upkeep_Syrrium>
+  <TM_Upkeep_SpiritStance>Бойова стійка духа</TM_Upkeep_SpiritStance>
+  <TM_Upkeep_ReservedMax>Утримано макс.</TM_Upkeep_ReservedMax>
+  <TM_Upkeep_NetRate>Чистий приріст</TM_Upkeep_NetRate>
+  <TM_Upkeep_Day>день</TM_Upkeep_Day>
+  <TM_Upkeep_DayShort>д</TM_Upkeep_DayShort>
+  <TM_Upkeep_Header>Активні утримання та модифікатори:</TM_Upkeep_Header>
+  <TM_Upkeep_MaxShort>макс.</TM_Upkeep_MaxShort>
+
+  <!-- Ability Bar 2.0 -->
+  <TM_AbilityBar_AutoOff>Вручну</TM_AbilityBar_AutoOff>
+  <TM_AbilityBar_AutoDrafted>Призов</TM_AbilityBar_AutoDrafted>
+  <TM_AbilityBar_AutoUndrafted>Мир</TM_AbilityBar_AutoUndrafted>
+
+  <!-- Native Alerts -->
+  <TM_Alert_UndeadUpkeep_Label>Дефіцит мани на нежить</TM_Alert_UndeadUpkeep_Label>
+  <TM_Alert_UndeadUpkeep_Desc>В одного або кількох некромантів чи лічів критично мало мани під час підтримання нежиті. Якщо відновлення мани не зросте, слуги розсиплються або викличуть магічне виснаження.</TM_Alert_UndeadUpkeep_Desc>
+  <TM_Alert_GolemCritical_Label>Голем у критичному стані</TM_Alert_GolemCritical_Label>
+  <TM_Alert_GolemCritical_Desc>Активний голем колонії майже розряджений, важко пошкоджений або втратив деталі. Поверніть його на верстак голема для заряджання й ремонту.</TM_Alert_GolemCritical_Desc>
+  <TM_Alert_ClassMilestone_Label>Доступний розвиток у Гримуарі</TM_Alert_ClassMilestone_Label>
+  <TM_Alert_ClassMilestone_Desc>Один або кілька поселенців завершили випробування класу, готові до нового ступеня / запиту фоліанта або накопичили 4+ вільних очок здібностей.</TM_Alert_ClassMilestone_Desc>
+  <TM_Alert_ElementalRift_Label>Активний стихійний розлом!</TM_Alert_ElementalRift_Label>
+  <TM_Alert_ElementalRift_Desc>На мапі відкритий нестабільний стихійний розлом — він породжуватиме хвилі елементалів, доки не буде знищений.</TM_Alert_ElementalRift_Desc>
+  <TM_Alert_LowPortal_Label>Низький заряд порталу</TM_Alert_LowPortal_Label>
+  <TM_Alert_LowPortal_Desc>Заряд пов'язаного магічного порталу впав нижче 10%. Маг повинен зарядити портал для переміщення поселенців.</TM_Alert_LowPortal_Desc>
+
+  <!-- Tactical Enemy Spell Telegraphing -->
+  <TM_Telegraph_Interrupted>Перервано: {0}!</TM_Telegraph_Interrupted>
+  <TM_Telegraph_DeathBlast>Магічний вибух</TM_Telegraph_DeathBlast>
+
+  <!-- Unified Settings Hub -->
+  <TM_Settings_Search>Пошук:</TM_Settings_Search>
+  <TM_Settings_PresetChallenge>Виклик</TM_Settings_PresetChallenge>
+  <TM_Settings_PresetEasy>Легкий</TM_Settings_PresetEasy>
+  <TM_Settings_PresetDefault>Типово</TM_Settings_PresetDefault>
+  <TM_SettingsTab_General>Загальні</TM_SettingsTab_General>
+  <TM_SettingsTab_AutocastAI>Автокаст і ШІ</TM_SettingsTab_AutocastAI>
+  <TM_SettingsTab_Display>Екран та ефекти</TM_SettingsTab_Display>
+  <TM_SettingsTab_Classes>Класи</TM_SettingsTab_Classes>
+  <TM_SettingsTab_Events>Події та вибухи</TM_SettingsTab_Events>
+  <TM_SettingsTab_GolemsFactions>Големи та фракції</TM_SettingsTab_GolemsFactions>
+  <TM_Settings_OpenAdvancedDisplay>Тонке налаштування глибини плащів та одягу...</TM_Settings_OpenAdvancedDisplay>
+  <TM_Settings_EnableAllClasses>Увімкнути всі класи</TM_Settings_EnableAllClasses>
+  <TM_Settings_DisableAllClasses>Вимкнути всі класи</TM_Settings_DisableAllClasses>
+  <TM_DeathRetaliationRadius>Радіус посмертного магічного вибуху:</TM_DeathRetaliationRadius>
+
+  <!-- Grimoire & Colony Atlas UX -->
+  <TM_Grimoire_SwitchColonistTip>Перемикання між поселенцями з класами</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_SearchHint>Пошук заклять і навичок...</TM_Grimoire_SearchHint>
+  <TM_Grimoire_LearnedOnly>Вивчено</TM_Grimoire_LearnedOnly>
+  <TM_Grimoire_PlanMode>План ОН</TM_Grimoire_PlanMode>
+  <TM_Grimoire_PlanConfirm>Застосувати</TM_Grimoire_PlanConfirm>
+  <TM_Grimoire_PlanReset>Скинути</TM_Grimoire_PlanReset>
+  <TM_Atlas_ShiftClickPath>Shift+Клік — відкрити шлях</TM_Atlas_ShiftClickPath>
+  <TM_Atlas_PathCostSummary>Шлях ({0} вузл.): {1} Нотаток ({2})</TM_Atlas_PathCostSummary>
+</LanguageData>

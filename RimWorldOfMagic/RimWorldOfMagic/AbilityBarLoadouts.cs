@@ -30,11 +30,16 @@ namespace TorannMagic
         public HashSet<string> HiddenAbilities = new HashSet<string>(StringComparer.Ordinal);
         public List<AbilityBarLoadout> Loadouts = new List<AbilityBarLoadout>();
         public int ActiveLoadoutIndex = -1;
+        // -2 = disabled (follow manual ActiveLoadoutIndex), -1 = All visible, 0..N-1 = specific loadout
+        public int DraftedLoadoutIndex = -2;
+        public int UndraftedLoadoutIndex = -2;
 
         public bool IsEmpty =>
             (HiddenAbilities == null || HiddenAbilities.Count == 0)
             && (Loadouts == null || Loadouts.Count == 0)
-            && ActiveLoadoutIndex < 0;
+            && ActiveLoadoutIndex < 0
+            && DraftedLoadoutIndex < -1
+            && UndraftedLoadoutIndex < -1;
 
         public static string CanonicalKey(AbilityUser.AbilityDef def)
         {
@@ -42,14 +47,32 @@ namespace TorannMagic
             return TM_Calc.BaseAbilityDefName(def.defName);
         }
 
+        public int EffectiveLoadoutIndex(Pawn pawn)
+        {
+            int count = Loadouts?.Count ?? 0;
+            if (pawn != null)
+            {
+                if (pawn.Drafted && DraftedLoadoutIndex >= -1 && DraftedLoadoutIndex < count)
+                    return DraftedLoadoutIndex;
+                if (!pawn.Drafted && UndraftedLoadoutIndex >= -1 && UndraftedLoadoutIndex < count)
+                    return UndraftedLoadoutIndex;
+            }
+            return (ActiveLoadoutIndex >= 0 && ActiveLoadoutIndex < count) ? ActiveLoadoutIndex : -1;
+        }
+
         public bool ShouldShow(AbilityUser.AbilityDef def) => ShouldShow(CanonicalKey(def));
 
-        public bool ShouldShow(string baseDefName)
+        public bool ShouldShow(string baseDefName) => ShouldShowFor(null, baseDefName);
+
+        public bool ShouldShowFor(Pawn pawn, AbilityUser.AbilityDef def) => ShouldShowFor(pawn, CanonicalKey(def));
+
+        public bool ShouldShowFor(Pawn pawn, string baseDefName)
         {
             if (string.IsNullOrEmpty(baseDefName)) return true;
-            if (Loadouts != null && ActiveLoadoutIndex >= 0 && ActiveLoadoutIndex < Loadouts.Count)
+            int idx = EffectiveLoadoutIndex(pawn);
+            if (Loadouts != null && idx >= 0 && idx < Loadouts.Count)
             {
-                var active = Loadouts[ActiveLoadoutIndex];
+                var active = Loadouts[idx];
                 return active?.Abilities != null && active.Abilities.Contains(baseDefName);
             }
             return HiddenAbilities == null || !HiddenAbilities.Contains(baseDefName);
@@ -96,6 +119,10 @@ namespace TorannMagic
             Loadouts.RemoveAt(index);
             if (ActiveLoadoutIndex == index) ActiveLoadoutIndex = -1;
             else if (ActiveLoadoutIndex > index) ActiveLoadoutIndex--;
+            if (DraftedLoadoutIndex == index) DraftedLoadoutIndex = -2;
+            else if (DraftedLoadoutIndex > index) DraftedLoadoutIndex--;
+            if (UndraftedLoadoutIndex == index) UndraftedLoadoutIndex = -2;
+            else if (UndraftedLoadoutIndex > index) UndraftedLoadoutIndex--;
         }
 
         public void SetLoadoutAbility(int index, string baseDefName, bool included)
@@ -128,12 +155,16 @@ namespace TorannMagic
             Scribe_Collections.Look(ref HiddenAbilities, "hiddenAbilities", LookMode.Value);
             Scribe_Collections.Look(ref Loadouts, "loadouts", LookMode.Deep);
             Scribe_Values.Look(ref ActiveLoadoutIndex, "activeLoadoutIndex", -1);
+            Scribe_Values.Look(ref DraftedLoadoutIndex, "draftedLoadoutIndex", -2);
+            Scribe_Values.Look(ref UndraftedLoadoutIndex, "undraftedLoadoutIndex", -2);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 HiddenAbilities ??= new HashSet<string>(StringComparer.Ordinal);
                 Loadouts ??= new List<AbilityBarLoadout>();
                 Loadouts.RemoveAll(l => l == null);
                 if (ActiveLoadoutIndex < -1 || ActiveLoadoutIndex >= Loadouts.Count) ActiveLoadoutIndex = -1;
+                if (DraftedLoadoutIndex < -2 || DraftedLoadoutIndex >= Loadouts.Count) DraftedLoadoutIndex = -2;
+                if (UndraftedLoadoutIndex < -2 || UndraftedLoadoutIndex >= Loadouts.Count) UndraftedLoadoutIndex = -2;
             }
         }
     }
@@ -183,24 +214,32 @@ namespace TorannMagic
         {
             if (gizmos == null) yield break;
             var profile = TryGet(pawn);
+            bool singleSelected = pawn != null && Find.Selector?.SingleSelectedThing == pawn;
+            int abilitySlot = 0;
 
             foreach (var g in gizmos)
             {
-                if (profile != null && !profile.IsEmpty
-                    && g is Command_PawnAbility cmd
+                if (g is Command_PawnAbility cmd
                     && cmd.verb is Verb_UseAbility verb
-                    && verb.Ability?.Def is TMAbilityDef tmDef
-                    && !profile.ShouldShow(tmDef))
+                    && verb.Ability?.Def is TMAbilityDef tmDef)
                 {
-                    continue;
+                    if (profile != null && !profile.IsEmpty && !profile.ShouldShowFor(pawn, tmDef))
+                    {
+                        continue;
+                    }
+                    if (singleSelected)
+                    {
+                        Hud.TMAbilityBarOverlay.AssignSlotHotkey(cmd, abilitySlot);
+                        abilitySlot++;
+                    }
                 }
                 yield return g;
             }
 
-            if (pawn == null || Find.Selector?.SingleSelectedThing != pawn) yield break;
+            if (!singleSelected) yield break;
             if (!TM_Calc.IsMagicUser(pawn) && !TM_Calc.IsMightUser(pawn)) yield break;
 
-            var activeLabel = GetActiveButtonLabel(profile);
+            var activeLabel = GetActiveButtonLabel(profile, pawn);
             yield return new Command_Action
             {
                 Order = 66,
@@ -239,11 +278,13 @@ namespace TorannMagic
             };
         }
 
-        private static string GetActiveButtonLabel(AbilityBarProfile profile)
+        private static string GetActiveButtonLabel(AbilityBarProfile profile, Pawn pawn)
         {
-            if (profile != null && profile.ActiveLoadoutIndex >= 0 && profile.ActiveLoadoutIndex < profile.Loadouts.Count)
+            if (profile != null)
             {
-                return profile.Loadouts[profile.ActiveLoadoutIndex].Name;
+                int idx = profile.EffectiveLoadoutIndex(pawn);
+                if (idx >= 0 && idx < profile.Loadouts.Count)
+                    return profile.Loadouts[idx].Name;
             }
             return "TM_AbilityBar_Button".Translate();
         }
@@ -320,7 +361,46 @@ namespace TorannMagic
                 });
             }
 
-            y += tabH + 10f;
+            y += tabH + 8f;
+
+            // Draft / Undraft Auto-Loadout selectors
+            if (profile.Loadouts.Count > 0)
+            {
+                string AutoLabel(int idx)
+                {
+                    if (idx == -1) return "TM_AbilityBar_All".Translate().Resolve();
+                    if (idx >= 0 && idx < profile.Loadouts.Count) return profile.Loadouts[idx].Name;
+                    return "TM_AbilityBar_AutoOff".CanTranslate() ? "TM_AbilityBar_AutoOff".Translate().Resolve() : "Manual";
+                }
+
+                void OpenAutoMenu(Action<int> setter)
+                {
+                    var opts = new List<FloatMenuOption>
+                    {
+                        new FloatMenuOption(AutoLabel(-2), () => setter(-2)),
+                        new FloatMenuOption(AutoLabel(-1), () => setter(-1))
+                    };
+                    for (int i = 0; i < profile.Loadouts.Count; i++)
+                    {
+                        int li = i;
+                        opts.Add(new FloatMenuOption(profile.Loadouts[li].Name, () => setter(li)));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(opts));
+                }
+
+                float halfW = (inRect.width - 8f) * 0.5f;
+                string draftPrefix = "TM_AbilityBar_AutoDrafted".CanTranslate()
+                    ? "TM_AbilityBar_AutoDrafted".Translate().Resolve()
+                    : "Drafted";
+                string undraftPrefix = "TM_AbilityBar_AutoUndrafted".CanTranslate()
+                    ? "TM_AbilityBar_AutoUndrafted".Translate().Resolve()
+                    : "Undrafted";
+                if (Widgets.ButtonText(new Rect(inRect.x, y, halfW, 26f), $"{draftPrefix}: {AutoLabel(profile.DraftedLoadoutIndex)}"))
+                    OpenAutoMenu(v => profile.DraftedLoadoutIndex = v);
+                if (Widgets.ButtonText(new Rect(inRect.x + halfW + 8f, y, halfW, 26f), $"{undraftPrefix}: {AutoLabel(profile.UndraftedLoadoutIndex)}"))
+                    OpenAutoMenu(v => profile.UndraftedLoadoutIndex = v);
+                y += 32f;
+            }
 
             // Mode controls
             if (editingIndex < 0)

@@ -103,6 +103,8 @@ namespace TorannMagic
         public float spRegenRate = 1;
         public float spCost = 1;
         public float mightPwr = 1;
+        public float lastMaxSPUpkeep = 0f;
+        public float lastSPRegenUpkeep = 0f;
         private int resMitigationDelay = 0;
         public float totalApparelWeight = 0;
 
@@ -4659,6 +4661,8 @@ namespace TorannMagic
             }
 
             //resolve upkeep costs            
+            this.lastMaxSPUpkeep = Mathf.Max(0f, _maxSPUpkeep);
+            this.lastSPRegenUpkeep = Mathf.Max(0f, _spRegenRateUpkeep);
             _maxSP -= (_maxSPUpkeep);
             _spRegenRate -= (_spRegenRateUpkeep);
 

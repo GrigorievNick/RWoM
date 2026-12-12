@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Anima Meditation 3-Way Visuals Setting -->
+  <TM_AnimaMeditationMotes>仙树冥想粒子特效</TM_AnimaMeditationMotes>
+  <TM_AnimaMeditationMotesDesc>控制殖民者在仙树附近冥想时显示奥术/灵能粒子流特效的对象。不会影响法力、耐力或精神力恢复加成。</TM_AnimaMeditationMotesDesc>
+  <TM_AnimaMeditationMotes_Off>关闭</TM_AnimaMeditationMotes_Off>
+  <TM_AnimaMeditationMotes_ClassUsersOnly>仅职业拥有者</TM_AnimaMeditationMotes_ClassUsersOnly>
+  <TM_AnimaMeditationMotes_Everyone>所有人</TM_AnimaMeditationMotes_Everyone>
+
+  <!-- Resource & Upkeep Breakdown -->
+  <TM_Resource_Mana>法力</TM_Resource_Mana>
+  <TM_Resource_Stamina>耐力</TM_Resource_Stamina>
+  <TM_Upkeep_Undead>亡灵维持</TM_Upkeep_Undead>
+  <TM_Upkeep_Minions>召唤仆从</TM_Upkeep_Minions>
+  <TM_Upkeep_EarthSprites>大地精灵</TM_Upkeep_EarthSprites>
+  <TM_Upkeep_Sigils>魔像师烙印</TM_Upkeep_Sigils>
+  <TM_Upkeep_Paracyte>寄生魔草 / 奥术密度</TM_Upkeep_Paracyte>
+  <TM_Upkeep_Syrrium>希瑞姆 / 波玛纳加成</TM_Upkeep_Syrrium>
+  <TM_Upkeep_SpiritStance>灵魂投射武技姿态</TM_Upkeep_SpiritStance>
+  <TM_Upkeep_ReservedMax>保留上限</TM_Upkeep_ReservedMax>
+  <TM_Upkeep_NetRate>净恢复速度</TM_Upkeep_NetRate>
+  <TM_Upkeep_Day>天</TM_Upkeep_Day>
+  <TM_Upkeep_DayShort>天</TM_Upkeep_DayShort>
+  <TM_Upkeep_Header>当前保留上限与修正明细：</TM_Upkeep_Header>
+  <TM_Upkeep_MaxShort>上限</TM_Upkeep_MaxShort>
+
+  <!-- Ability Bar 2.0 -->
+  <TM_AbilityBar_AutoOff>手动</TM_AbilityBar_AutoOff>
+  <TM_AbilityBar_AutoDrafted>征召时</TM_AbilityBar_AutoDrafted>
+  <TM_AbilityBar_AutoUndrafted>日常时</TM_AbilityBar_AutoUndrafted>
+
+  <!-- Native Alerts -->
+  <TM_Alert_UndeadUpkeep_Label>亡灵维持法力不足</TM_Alert_UndeadUpkeep_Label>
+  <TM_Alert_UndeadUpkeep_Desc>一名或多名死灵法师/巫妖在维持亡灵仆从时法力极低。若不恢复法力或解散仆从，亡灵将崩解或引发魔力枯竭症。</TM_Alert_UndeadUpkeep_Desc>
+  <TM_Alert_GolemCritical_Label>魔像状态危急</TM_Alert_GolemCritical_Label>
+  <TM_Alert_GolemCritical_Desc>殖民地激活的魔像能量即将耗尽、严重受损或缺失部件。请将其送回魔像工作台充能和维修。</TM_Alert_GolemCritical_Desc>
+  <TM_Alert_ClassMilestone_Label>魔导书晋升就绪</TM_Alert_ClassMilestone_Label>
+  <TM_Alert_ClassMilestone_Desc>一名或多名殖民者已完成职业试炼、可进阶/请求典籍，或已累积 4 点以上未分配技能点。</TM_Alert_ClassMilestone_Desc>
+  <TM_Alert_ElementalRift_Label>元素裂隙激活！</TM_Alert_ElementalRift_Label>
+  <TM_Alert_ElementalRift_Desc>地图上存在不稳定的元素裂隙，在被摧毁前将不断涌出元素袭击。</TM_Alert_ElementalRift_Desc>
+  <TM_Alert_LowPortal_Label>奥术传送门能量不足</TM_Alert_LowPortal_Label>
+  <TM_Alert_LowPortal_Desc>已配对的奥术传送门能量低于 10%，需要法师充能后方可传送。</TM_Alert_LowPortal_Desc>
+
+  <!-- Tactical Enemy Spell Telegraphing -->
+  <TM_Telegraph_Interrupted>已打断：{0}！</TM_Telegraph_Interrupted>
+  <TM_Telegraph_DeathBlast>奥术自爆</TM_Telegraph_DeathBlast>
+
+  <!-- Unified Settings Hub -->
+  <TM_Settings_Search>搜索：</TM_Settings_Search>
+  <TM_Settings_PresetChallenge>挑战</TM_Settings_PresetChallenge>
+  <TM_Settings_PresetEasy>轻松</TM_Settings_PresetEasy>
+  <TM_Settings_PresetDefault>默认</TM_Settings_PresetDefault>
+  <TM_SettingsTab_General>常规</TM_SettingsTab_General>
+  <TM_SettingsTab_AutocastAI>自动施法与AI</TM_SettingsTab_AutocastAI>
+  <TM_SettingsTab_Display>显示与特效</TM_SettingsTab_Display>
+  <TM_SettingsTab_Classes>职业开关</TM_SettingsTab_Classes>
+  <TM_SettingsTab_Events>事件与自爆</TM_SettingsTab_Events>
+  <TM_SettingsTab_GolemsFactions>魔像与派系</TM_SettingsTab_GolemsFactions>
+  <TM_Settings_OpenAdvancedDisplay>高级服装与披风图层深度设置...</TM_Settings_OpenAdvancedDisplay>
+  <TM_Settings_EnableAllClasses>启用全部职业</TM_Settings_EnableAllClasses>
+  <TM_Settings_DisableAllClasses>禁用全部职业</TM_Settings_DisableAllClasses>
+  <TM_DeathRetaliationRadius>濒死奥术反击爆炸半径：</TM_DeathRetaliationRadius>
+
+  <!-- Grimoire & Colony Atlas UX -->
+  <TM_Grimoire_SwitchColonistTip>在拥有职业的殖民者之间切换</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_SearchHint>搜索法术与技能...</TM_Grimoire_SearchHint>
+  <TM_Grimoire_LearnedOnly>已学会</TM_Grimoire_LearnedOnly>
+  <TM_Grimoire_PlanMode>规划点数</TM_Grimoire_PlanMode>
+  <TM_Grimoire_PlanConfirm>应用</TM_Grimoire_PlanConfirm>
+  <TM_Grimoire_PlanReset>重置</TM_Grimoire_PlanReset>
+  <TM_Atlas_ShiftClickPath>Shift+左键解锁整条路径</TM_Atlas_ShiftClickPath>
+  <TM_Atlas_PathCostSummary>最短路径（{0} 节点）：共 {1} 发展笔记（{2}）</TM_Atlas_PathCostSummary>
+</LanguageData>

@@ -19,17 +19,17 @@ namespace TorannMagic
     {
         private const float IconSize = 46f;
 
-        private static readonly Color BarBg = new Color(0.15f, 0.15f, 0.18f);
-        private static readonly Color BarMp = new Color(0.30f, 0.45f, 0.90f);
+        private static readonly Color BarBg = Hud.TMResourcePalette.BarBackground;
+        private static readonly Color BarMp = Hud.TMResourcePalette.Mana;
         private static readonly Color BarXp = new Color(0.90f, 0.75f, 0.25f);
         private static readonly Color TextGray = new Color(0.60f, 0.60f, 0.66f);
         private static readonly Color Purple = new Color(0.65f, 0.40f, 0.85f);
-        private static readonly Color ResStamina = new Color(0.30f, 0.75f, 0.40f);
-        private static readonly Color ResPsionic = new Color(0.65f, 0.40f, 0.85f);
-        private static readonly Color ResHate = new Color(0.85f, 0.30f, 0.35f);
-        private static readonly Color ResBlood = new Color(0.60f, 0.10f, 0.12f);
-        private static readonly Color ResChi = new Color(0.95f, 0.60f, 0.25f);
-        private static readonly Color ResSpirit = new Color(0.95f, 0.90f, 0.55f);
+        private static readonly Color ResStamina = Hud.TMResourcePalette.Stamina;
+        private static readonly Color ResPsionic = Hud.TMResourcePalette.Psionic;
+        private static readonly Color ResHate = Hud.TMResourcePalette.Hate;
+        private static readonly Color ResBlood = Hud.TMResourcePalette.Blood;
+        private static readonly Color ResChi = Hud.TMResourcePalette.Chi;
+        private static readonly Color ResSpirit = Hud.TMResourcePalette.Spirit;
 
         private readonly Pawn pawn;
         private Pawn possessionHost;
@@ -87,15 +87,12 @@ namespace TorannMagic
             Text.Font = GameFont.Small;
 
             var bars = GetResourceBars();
-            Rect view = new Rect(0f, 0f, viewWidth, Mathf.Max(headerH + ResourcesPanelHeight(bars.Count) + MeasureViewHeightCached(viewWidth) + InitiationControlsHeight(), inRect.height));
+            Rect view = new Rect(0f, 0f, viewWidth, Mathf.Max(headerH + 40f + ResourcesPanelHeight(bars.Count) + MeasureViewHeightCached(viewWidth) + InitiationControlsHeight(), inRect.height));
             Widgets.BeginScrollView(inRect, ref scrollPos, view);
             try
             {
                 float y = 0f;
-                Text.Font = GameFont.Medium;
-                Label(new Rect(0f, y, viewWidth, 32f), "Grimoire", TextAnchor.MiddleLeft,
-                    TorannMagic.Utils.TMIsekaiUI.HeaderGold);
-                Text.Font = GameFont.Small;
+                DrawHeaderWithColonistSwitcher(new Rect(0f, y, viewWidth, 32f));
                 RenderTexture portrait = PortraitsCache.Get(pawn, new Vector2(72f, 96f), Rot4.South);
                 Rect portraitRect = new Rect(0f, y + 34f, 72f, 96f);
                 TorannMagic.Utils.TMIsekaiUI.Panel(portraitRect);
@@ -120,6 +117,8 @@ namespace TorannMagic
                 DrawInitiationControls(viewWidth, y);
                 y += InitiationControlsHeight();
                 y = DrawResourcesBlock(view, y, bars);
+                DrawSpellToolbar(new Rect(0f, y, viewWidth, 34f));
+                y += 40f;
 
                 if (HasMagicPage && magic.MagicData != null)
                 {
@@ -180,7 +179,7 @@ namespace TorannMagic
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.HeaderGold);
             y += 30f;
 
-            int points = magic.MagicData.MagicAbilityPoints;
+            int points = planModeActive ? EffectiveAvailableMagicPoints : magic.MagicData.MagicAbilityPoints;
             if (compactLayout) y = DrawClassProgress(view, y, true);
 
             // global stat skills (Clarity / Focus / Spirit), 1 point per level
@@ -190,7 +189,7 @@ namespace TorannMagic
             foreach (MagicPower power in magic.MagicData.AllMagicPowers)
             {
                 TMAbilityDef ability = power.abilityDef as TMAbilityDef;
-                if (ability == null || !magicRenderable.Contains(power))
+                if (ability == null || !magicRenderable.Contains(power) || !MatchesMagicPowerFilter(power))
                 {
                     continue;
                 }
@@ -250,21 +249,24 @@ namespace TorannMagic
             }
 
             float sy = card.y + Mathf.Max(IconSize, headerHeight + descHeight) + 6f;
+            bool powerLearnedNow = power.learned || IsStagedMagicLearned(power);
             foreach (MagicPowerSkill skill in skills)
             {
-                int displayLevel = MagicSkillDisplayLevel(ability, skill, directClassAccess);
+                int stagedExtra = StagedMagicSkillExtra(ability, skill);
+                int displayLevel = MagicSkillDisplayLevel(ability, skill, directClassAccess) + stagedExtra;
                 int displayMax = MagicSkillDisplayMax(skill, directClassAccess);
-                bool canUp = directClassAccess && power.learned && skill.level < skill.levelMax && points >= skill.costToLevel;
+                bool canUp = directClassAccess && powerLearnedNow && (skill.level + stagedExtra) < skill.levelMax && points >= skill.costToLevel;
                 string skillText = SkillRowText(skill.label, displayLevel, displayMax, skill.desc);
                 float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
                 Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
                 Text.Font = GameFont.Tiny;
-                Label(skillLabel, skillText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
+                Label(skillLabel, skillText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
                 if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    TM_SyncedCommands.UpgradeMagicSkill(pawn, ability?.defName, skill.label, skill.level);
+                    if (planModeActive) StageMagicSkill(ability, power, skill);
+                    else TM_SyncedCommands.UpgradeMagicSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
-                else if (power.learned && displayLevel >= displayMax)
+                else if (powerLearnedNow && displayLevel >= displayMax)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -283,7 +285,9 @@ namespace TorannMagic
                 TooltipHandler.TipRegion(rect, "TM_ProgressionStageLocked".Translate());
                 return;
             }
-            if (!power.learned)
+            bool learnedNow = power.learned || IsStagedMagicLearned(power);
+            int stagedLvl = StagedMagicPowerExtra(power);
+            if (!learnedNow)
             {
                 if (points < power.learnCost)
                 {
@@ -293,7 +297,8 @@ namespace TorannMagic
                 }
                 if (Widgets.ButtonText(rect, "TM_Learn".Translate() + " (" + power.learnCost + ")", true, false, true))
                 {
-                    TM_SyncedCommands.LearnMagicPower(pawn, power.abilityDef?.defName);
+                    if (planModeActive) StageMagicLearn(power);
+                    else TM_SyncedCommands.LearnMagicPower(pawn, power.abilityDef?.defName);
                 }
                 return;
             }
@@ -308,7 +313,7 @@ namespace TorannMagic
                 Label(rect, "TM_GrimoireLearned".Translate(), TextAnchor.MiddleCenter, TextGray);
                 return;
             }
-            if (power.level >= power.maxLevel)
+            if (power.level + stagedLvl >= power.maxLevel)
             {
                 Label(rect, "TM_GrimoireRankMax".Translate(), TextAnchor.MiddleCenter, TextGray);
                 return;
@@ -320,7 +325,8 @@ namespace TorannMagic
             }
             if (Widgets.ButtonText(rect, "TM_LevelUp".Translate() + " (" + power.costToLevel + ")", true, false, true))
             {
-                TM_SyncedCommands.LevelUpMagicPower(pawn, power.abilityDef?.defName, power.level);
+                if (planModeActive) StageMagicPowerLevel(power);
+                else TM_SyncedCommands.LevelUpMagicPower(pawn, power.abilityDef?.defName, power.level);
             }
         }
 
@@ -415,7 +421,7 @@ namespace TorannMagic
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.HeaderGold);
             y += 30f;
 
-            int points = might.MightData.MightAbilityPoints;
+            int points = planModeActive ? EffectiveAvailableMightPoints : might.MightData.MightAbilityPoints;
             if (compactLayout) y = DrawClassProgress(view, y, false);
 
             y = DrawStatBlock(view, y, "TM_StatsMight", mightStats);
@@ -423,7 +429,7 @@ namespace TorannMagic
             foreach (MightPower power in might.MightData.AllMightPowers)
             {
                 TMAbilityDef ability = power.abilityDef as TMAbilityDef;
-                if (ability == null || !mightRenderable.Contains(power))
+                if (ability == null || !mightRenderable.Contains(power) || !MatchesMightPowerFilter(power))
                 {
                     continue;
                 }
@@ -476,19 +482,24 @@ namespace TorannMagic
             }
 
             float sy = card.y + Mathf.Max(IconSize, headerHeight + descHeight) + 6f;
+            bool powerLearnedNow = power.learned || IsStagedMightLearned(power);
             foreach (MightPowerSkill skill in skills)
             {
-                bool canUp = power.learned && skill.level < skill.levelMax && points >= skill.costToLevel;
-                string skillText = MightSkillRow(ability, skill);
+                int stagedExtra = StagedMightSkillExtra(ability, skill);
+                bool canUp = powerLearnedNow && (skill.level + stagedExtra) < skill.levelMax && points >= skill.costToLevel;
+                string skillText = stagedExtra > 0
+                    ? MightSkillRow(ability, skill) + $" (+{stagedExtra})"
+                    : MightSkillRow(ability, skill);
                 float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
                 Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
                 Text.Font = GameFont.Tiny;
-                Label(skillLabel, skillText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
+                Label(skillLabel, skillText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
                 if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    TM_SyncedCommands.UpgradeMightSkill(pawn, ability?.defName, skill.label, skill.level);
+                    if (planModeActive) StageMightSkill(ability, power, skill);
+                    else TM_SyncedCommands.UpgradeMightSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
-                else if (power.learned && skill.level >= skill.levelMax)
+                else if (powerLearnedNow && skill.level + stagedExtra >= skill.levelMax)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -500,7 +511,9 @@ namespace TorannMagic
 
         private void DrawMightPowerAction(Rect rect, MightPower power, int points)
         {
-            if (!power.learned)
+            bool learnedNow = power.learned || IsStagedMightLearned(power);
+            int stagedLvl = StagedMightPowerExtra(power);
+            if (!learnedNow)
             {
                 if (points < power.learnCost)
                 {
@@ -510,7 +523,8 @@ namespace TorannMagic
                 }
                 if (Widgets.ButtonText(rect, "TM_Learn".Translate() + " (" + power.learnCost + ")", true, false, true))
                 {
-                    TM_SyncedCommands.LearnMightPower(pawn, power.abilityDef?.defName);
+                    if (planModeActive) StageMightLearn(power);
+                    else TM_SyncedCommands.LearnMightPower(pawn, power.abilityDef?.defName);
                 }
                 return;
             }
@@ -520,7 +534,7 @@ namespace TorannMagic
                 Label(rect, "TM_GrimoireLearned".Translate(), TextAnchor.MiddleCenter, TextGray);
                 return;
             }
-            if (power.level >= power.maxLevel)
+            if (power.level + stagedLvl >= power.maxLevel)
             {
                 Label(rect, "TM_GrimoireRankMax".Translate(), TextAnchor.MiddleCenter, TextGray);
                 return;
@@ -532,7 +546,8 @@ namespace TorannMagic
             }
             if (Widgets.ButtonText(rect, "TM_LevelUp".Translate() + " (" + power.costToLevel + ")", true, false, true))
             {
-                TM_SyncedCommands.LevelUpMightPower(pawn, power.abilityDef?.defName, power.level);
+                if (planModeActive) StageMightPowerLevel(power);
+                else TM_SyncedCommands.LevelUpMightPower(pawn, power.abilityDef?.defName, power.level);
             }
         }
 
@@ -592,20 +607,25 @@ namespace TorannMagic
             }
             Rect panel = new Rect(0f, y, view.width, statRows + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);
-            int points = HasMagicPage && magic.MagicData != null ? magic.MagicData.MagicAbilityPoints : 0;
+            int points = HasMagicPage && magic.MagicData != null
+                ? (planModeActive ? EffectiveAvailableMagicPoints : magic.MagicData.MagicAbilityPoints)
+                : 0;
             float sy = panel.y + 7f;
             foreach (MagicPowerSkill stat in stats)
             {
-                bool canUp = stat.level < stat.levelMax && points >= 1;
+                int stagedExtra = StagedMagicStatExtra(stat);
+                bool canUp = (stat.level + stagedExtra) < stat.levelMax && points >= 1;
                 Text.Font = GameFont.Tiny;
-                string statText = MagicStatText(stat);
+                string statText = stagedExtra > 0 ? MagicStatText(stat) + $" (+{stagedExtra})" : MagicStatText(stat);
                 float rowH = SkillRowHeight(statText, panel.width - 14f - 50f);
                 Rect row = new Rect(panel.x + 14f, sy, panel.width - 14f - 50f, rowH);
-                Label(row, statText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
-                if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true)
-                    && TryBuyMagicStat(stat))
-                    points -= 1;
-                else if (stat.level >= stat.levelMax)
+                Label(row, statText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
+                if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
+                {
+                    if (planModeActive) { StageMagicStat(stat); points -= 1; }
+                    else if (TryBuyMagicStat(stat)) points -= 1;
+                }
+                else if (stat.level + stagedExtra >= stat.levelMax)
                 {
                     Label(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -637,23 +657,34 @@ namespace TorannMagic
             }
             Rect panel = new Rect(0f, y, view.width, statRows + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);
-            int points = might != null && might.IsMightUser && might.MightData != null ? might.MightData.MightAbilityPoints : 0;
+            int points = might != null && might.IsMightUser && might.MightData != null
+                ? (planModeActive ? EffectiveAvailableMightPoints : might.MightData.MightAbilityPoints)
+                : 0;
             float sy = panel.y + 7f;
             foreach (MightPowerSkill stat in stats)
             {
-                bool canUp = stat.level < stat.levelMax && points >= 1;
+                int stagedExtra = StagedMightStatExtra(stat);
+                bool canUp = (stat.level + stagedExtra) < stat.levelMax && points >= 1;
                 Text.Font = GameFont.Tiny;
-                string statText = SkillRowText(stat.label, stat.level, stat.levelMax, stat.desc);
+                string statText = SkillRowText(stat.label, stat.level + stagedExtra, stat.levelMax, stat.desc);
                 float rowH = SkillRowHeight(statText, panel.width - 14f - 50f);
                 Rect row = new Rect(panel.x + 14f, sy, panel.width - 14f - 50f, rowH);
-                Label(row, statText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
+                Label(row, statText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
                 if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    int before = stat.level;
-                    TM_SyncedCommands.BuyMightStat(pawn, stat.label, before);
-                    if (stat.level > before) points -= 1;
+                    if (planModeActive)
+                    {
+                        StageMightStat(stat);
+                        points -= 1;
+                    }
+                    else
+                    {
+                        int before = stat.level;
+                        TM_SyncedCommands.BuyMightStat(pawn, stat.label, before);
+                        if (stat.level > before) points -= 1;
+                    }
                 }
-                else if (stat.level >= stat.levelMax)
+                else if (stat.level + stagedExtra >= stat.levelMax)
                 {
                     Label(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -683,7 +714,7 @@ namespace TorannMagic
             AddHediffResource(bars, TorannMagicDefOf.TM_HateHD, ResHate, TorannMagicDefOf.TM_Artifact_HateBoostHD);
             AddHediffResource(bars, TorannMagicDefOf.TM_BloodHD, ResBlood, TorannMagicDefOf.TM_Artifact_BloodBoostHD);
             AddHediffResource(bars, TorannMagicDefOf.TM_ChiHD, ResChi);
-            AddHediffResource(bars, TorannMagicDefOf.TM_ApothecaryHerbsHD, ResCustom(Color.green));
+            AddHediffResource(bars, TorannMagicDefOf.TM_ApothecaryHerbsHD, Hud.TMResourcePalette.Herbs);
             Need_Spirit spirit = pawn.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
             if (spirit != null)
             {
@@ -713,6 +744,8 @@ namespace TorannMagic
             Rect panel = new Rect(0f, y, view.width, bars.Count * 54f + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);
             float sy = panel.y + 7f;
+            string manaLabel = magic?.Mana?.def?.LabelCap.ToString();
+            string staminaLabel = might?.Stamina?.def?.LabelCap.ToString();
             foreach ((string label, float cur, float max, string regen, Color color) in bars)
             {
                 float frac = max <= 0f ? 0f : Mathf.Clamp01(cur / max);
@@ -721,6 +754,21 @@ namespace TorannMagic
                 Rect bar = new Rect(12f, sy + 19f, panel.width - 24f, 7f);
                 Widgets.DrawBoxSolid(bar, BarBg);
                 Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * frac, bar.height), color);
+                Rect rowHit = new Rect(8f, sy, panel.width - 16f, 48f);
+                if (manaLabel != null && label == manaLabel)
+                {
+                    var manaBd = Hud.TMUpkeepBreakdown.BuildMana(pawn);
+                    Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, manaBd.ReservedCapFraction);
+                    if (Mouse.IsOver(rowHit))
+                        TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
+                }
+                else if (staminaLabel != null && label == staminaLabel)
+                {
+                    var staminaBd = Hud.TMUpkeepBreakdown.BuildStamina(pawn);
+                    Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, staminaBd.ReservedCapFraction);
+                    if (Mouse.IsOver(rowHit))
+                        TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(staminaBd));
+                }
                 string value = Mathf.RoundToInt(cur) + " / " + Mathf.RoundToInt(max);
                 if (!regen.NullOrEmpty()) value += "  (" + regen + ")";
                 Label(new Rect(12f, sy + 29f, panel.width - 24f, 16f), value, TextAnchor.MiddleLeft, TextGray);
@@ -823,6 +871,9 @@ namespace TorannMagic
             unchecked
             {
                 key = key * 31 + (spiritWorkExpanded ? 1 : 0);
+                key = key * 31 + (filterLearnedOnly ? 1 : 0);
+                key = key * 31 + (planModeActive ? 1 : 0);
+                key = key * 31 + StringComparer.Ordinal.GetHashCode(spellSearchQuery ?? string.Empty);
                 if (spiritWorkExpanded && pawn.skills != null)
                     foreach (SkillRecord skill in pawn.skills.skills)
                         key = key * 31 + skill.Level;
@@ -866,7 +917,7 @@ namespace TorannMagic
                 foreach (MagicPower power in magic.MagicData.AllMagicPowers)
                 {
                     TMAbilityDef ability = power.abilityDef as TMAbilityDef;
-                    if (ability == null || !magicRenderable.Contains(power))
+                    if (ability == null || !magicRenderable.Contains(power) || !MatchesMagicPowerFilter(power))
                     {
                         continue;
                     }
@@ -881,7 +932,7 @@ namespace TorannMagic
                 foreach (MightPower power in might.MightData.AllMightPowers)
                 {
                     TMAbilityDef ability = power.abilityDef as TMAbilityDef;
-                    if (ability == null || !mightRenderable.Contains(power))
+                    if (ability == null || !mightRenderable.Contains(power) || !MatchesMightPowerFilter(power))
                     {
                         continue;
                     }

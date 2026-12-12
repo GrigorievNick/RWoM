@@ -105,6 +105,8 @@ namespace TorannMagic
         public float mpRegenRate = 1;
         public float mpCost = 1;
         public float arcaneDmg = 1;
+        public float lastMaxMPUpkeep = 0f;
+        public float lastMPRegenUpkeep = 0f;
 
         public List<TM_ChaosPowers> chaosPowers = new List<TM_ChaosPowers>();
         public TMAbilityDef mimicAbility = null;
@@ -1003,8 +1005,6 @@ namespace TorannMagic
                     moteVec.x += Rand.Range(-.4f, .4f);
                     moteVec.z += Rand.Range(-.4f, .4f);
                     float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(moteVec, this.Pawn.DrawPos)).ToAngleFlat();
-                    ThingDef mote = TorannMagicDefOf.Mote_Psi_Grayscale;
-                    mote.graphicData.color = Color.white;
                     TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Psi_Grayscale, moteVec, this.Pawn.Map, Rand.Range(.25f, .6f), .1f, .05f, .05f, 0, Rand.Range(4f, 6f), angle, angle);
                 }
                 if (this.ticksTillRetaliation <= 0)
@@ -6842,6 +6842,8 @@ namespace TorannMagic
             _mpRegenRateUpkeep *= val;
 
             //resolve upkeep costs
+            this.lastMaxMPUpkeep = Mathf.Max(0f, _maxMPUpkeep);
+            this.lastMPRegenUpkeep = Mathf.Max(0f, _mpRegenRateUpkeep);
             _maxMP -= (_maxMPUpkeep);
             _mpRegenRate -= (_mpRegenRateUpkeep);
 

@@ -3571,28 +3571,7 @@ namespace TorannMagic
                         }
                     }
                 }
-                if (magicPower != null && comp != null && comp.Mana != null)
-                {
-                    //Rect rect = new Rect(topLeft.x, topLeft.y, com.GetWidth(maxWidth), 75f);
-                    Rect position = new Rect(rect.x + rect.width - 24f, rect.y, 24f, 24f);
-                    if (shrink)
-                    {
-                        position = new Rect(rect.x + rect.width - 14f, rect.y, 14f, 14f);
-                    }
-                    Texture2D image = (!magicPower.AutoCast) ? Widgets.CheckboxOffTex : Widgets.CheckboxOnTex;
-                    GUI.DrawTexture(position, image);
-                }
-                if (mightPower != null && mightComp != null && mightComp.Stamina != null)
-                {
-                    //Rect rect = new Rect(topLeft.x, topLeft.y, com.GetWidth(maxWidth), 75f);
-                    Rect position = new Rect(rect.x + rect.width - 24f, rect.y, 24f, 24f);
-                    if (shrink)
-                    {
-                        position = new Rect(rect.x + rect.width - 14f, rect.y, 14f, 14f);
-                    }
-                    Texture2D image = (!mightPower.AutoCast) ? Widgets.CheckboxOffTex : Widgets.CheckboxOnTex;
-                    GUI.DrawTexture(position, image);
-                }
+                Hud.TMAbilityBarOverlay.DrawGizmoStateBadges(rect, shrink, com.pawnAbility.Pawn, tmAbilityDef, comp, mightComp, magicPower, mightPower);
                 if (flag2 && !Input.GetMouseButtonDown(1) && !Input.GetMouseButtonUp(1))
                 {
                     if (com.Disabled)

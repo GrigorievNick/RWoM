@@ -660,6 +660,33 @@ namespace TorannMagic.ColonyAtlas
                 Text.Anchor = TextAnchor.UpperLeft;
             }
 
+            // Pre-resolve hovered node & shortest locked path so ley-lines can glow along the previewed route
+            Vector2 localMouse = Event.current.mousePosition;
+            bool mouseInCanvas = localMouse.x >= 0f && localMouse.y >= 0f && localMouse.x <= canvasRect.width && localMouse.y <= canvasRect.height;
+            hoveredNode = null;
+            var nodes = ColonyAtlasGraph.AllNodes;
+            if (mouseInCanvas)
+            {
+                for (int i = 0; i < nodes.Count; i++)
+                {
+                    var cand = nodes[i];
+                    Vector2 cp = WorldToLocal(cand.Pos);
+                    float cr = Mathf.Max(5f, cand.Radius * zoom);
+                    if (Vector2.Distance(localMouse, cp) <= Mathf.Max(cr + 3f, 9f))
+                        hoveredNode = cand;
+                }
+            }
+
+            HashSet<string> previewPathSet = null;
+            List<string> previewPathList = null;
+            int previewPathCost = 0;
+            if (hoveredNode != null && !atlas.IsUnlocked(hoveredNode.Id))
+            {
+                (previewPathList, previewPathCost) = atlas.FindShortestLockedPath(hoveredNode.Id);
+                if (previewPathList.Count > 0)
+                    previewPathSet = new HashSet<string>(previewPathList, StringComparer.Ordinal);
+            }
+
             // 5. Two-pass glowing ley-lines
             var edges = ColonyAtlasGraph.Edges;
             for (int i = 0; i < edges.Count; i++)
@@ -675,11 +702,21 @@ namespace TorannMagic.ColonyAtlas
                 bool bUn = atlas.IsUnlocked(b.Id);
                 Color bc = b.CustomColor ?? a.CustomColor ?? AtlasLocalization.BranchColor(b.Branch != AtlasBranch.Origin ? b.Branch : a.Branch);
 
+                bool onPreviewEdge = previewPathSet != null && (
+                    (previewPathSet.Contains(a.Id) && previewPathSet.Contains(b.Id))
+                    || (aUn && b.Id == previewPathList[0])
+                    || (bUn && a.Id == previewPathList[0]));
+
                 if (aUn && bUn)
                 {
                     // Soft wide arcane glow + crisp golden ley-line core
                     Widgets.DrawLine(pa, pb, new Color(bc.r, bc.g, bc.b, 0.35f), Mathf.Max(5.5f, 8.5f * zoom));
                     Widgets.DrawLine(pa, pb, Color.Lerp(bc, GoldBright, 0.55f), Mathf.Max(2.2f, 3.4f * zoom));
+                }
+                else if (onPreviewEdge)
+                {
+                    Widgets.DrawLine(pa, pb, new Color(0.28f, 0.88f, 0.98f, 0.48f), Mathf.Max(5.0f, 7.5f * zoom));
+                    Widgets.DrawLine(pa, pb, new Color(0.85f, 0.98f, 1f, 0.95f), Mathf.Max(2.0f, 3.0f * zoom));
                 }
                 else if (aUn || bUn)
                 {
@@ -692,13 +729,9 @@ namespace TorannMagic.ColonyAtlas
             }
 
             // 6. Ornate magical nodes
-            Vector2 localMouse = Event.current.mousePosition;
-            bool mouseInCanvas = localMouse.x >= 0f && localMouse.y >= 0f && localMouse.x <= canvasRect.width && localMouse.y <= canvasRect.height;
-            hoveredNode = null;
             string q = string.IsNullOrWhiteSpace(searchQuery) ? null : searchQuery.Trim();
             float pulse = 0.5f + 0.5f * Mathf.Sin(t * 3.2f);
 
-            var nodes = ColonyAtlasGraph.AllNodes;
             for (int i = 0; i < nodes.Count; i++)
             {
                 var node = nodes[i];
@@ -714,9 +747,6 @@ namespace TorannMagic.ColonyAtlas
                 float rankProgress = unlocked && maxLevel > 1 ? (level - 1f) / (maxLevel - 1f) : 0f;
                 bool available = !unlocked && atlas.IsAvailable(node.Id);
                 bool searchMatch = q != null && MatchesSearch(node, q);
-
-                if (mouseInCanvas && Vector2.Distance(localMouse, p) <= Mathf.Max(r + 3f, 9f))
-                    hoveredNode = node;
 
                 Color bc = node.DisplayColor;
 
@@ -749,8 +779,10 @@ namespace TorannMagic.ColonyAtlas
                     : gemTex;
 
                 // Outer gilded/arcane socket ring
+                bool onPreviewNode = previewPathSet != null && previewPathSet.Contains(node.Id);
                 float rimR = r * (node.Tier >= AtlasNodeTier.Notable ? 1.24f : 1.16f);
                 GUI.color = hoveredNode == node ? Color.white
+                    : onPreviewNode ? new Color(0.45f, 0.94f, 1f, 0.96f)
                     : maxed ? GoldBright
                     : unlocked ? Color.Lerp(bc, GoldBright, 0.45f + 0.45f * rankProgress)
                     : available ? Color.Lerp(bc, GoldText, 0.35f)
@@ -813,30 +845,41 @@ namespace TorannMagic.ColonyAtlas
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            // Node click interaction (permanent unlock & multi-level upgrade; no refund)
+            // Node click interaction (permanent unlock, Shift+Click shortest path unlock, & multi-level upgrade; no refund)
             if (hoveredNode != null && Event.current.type == EventType.MouseDown && Event.current.button == 0)
             {
                 dragging = false;
                 bool godMode = DebugSettings.godMode;
-                int curLvl = atlas.GetNodeLevel(hoveredNode.Id);
-                int nextCost = hoveredNode.GetCostForNextLevel(curLvl);
-                bool canAdvance = hoveredNode.Tier != AtlasNodeTier.Origin
-                    && !atlas.IsMaxLevel(hoveredNode.Id)
-                    && (atlas.IsUnlocked(hoveredNode.Id) ? atlas.CanUpgrade(hoveredNode.Id) : atlas.IsAvailable(hoveredNode.Id))
-                    && (godMode || (nextCost > 0 && atlas.CountAvailableNotes() >= nextCost));
-                if (canAdvance)
+                bool shiftHeld = Event.current.shift;
+                if (shiftHeld && !atlas.IsUnlocked(hoveredNode.Id) && previewPathList != null && previewPathList.Count > 0
+                    && (godMode || atlas.CountAvailableNotes() >= previewPathCost))
                 {
-                    GameComponent_ColonyAtlas.AdvanceNodeSynced(hoveredNode.Id, godMode);
-                    if (curLvl + 1 >= hoveredNode.MaxLevel)
-                        SoundDefOf.Tick_High.PlayOneShotOnCamera();
-                    else
-                        SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
+                    GameComponent_ColonyAtlas.UnlockPathSynced(hoveredNode.Id, godMode);
+                    SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
                     Event.current.Use();
                 }
-                else if (hoveredNode.Tier != AtlasNodeTier.Origin && !atlas.IsMaxLevel(hoveredNode.Id))
+                else
                 {
-                    SoundDefOf.ClickReject.PlayOneShotOnCamera();
-                    Event.current.Use();
+                    int curLvl = atlas.GetNodeLevel(hoveredNode.Id);
+                    int nextCost = hoveredNode.GetCostForNextLevel(curLvl);
+                    bool canAdvance = hoveredNode.Tier != AtlasNodeTier.Origin
+                        && !atlas.IsMaxLevel(hoveredNode.Id)
+                        && (atlas.IsUnlocked(hoveredNode.Id) ? atlas.CanUpgrade(hoveredNode.Id) : atlas.IsAvailable(hoveredNode.Id))
+                        && (godMode || (nextCost > 0 && atlas.CountAvailableNotes() >= nextCost));
+                    if (canAdvance)
+                    {
+                        GameComponent_ColonyAtlas.AdvanceNodeSynced(hoveredNode.Id, godMode);
+                        if (curLvl + 1 >= hoveredNode.MaxLevel)
+                            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                        else
+                            SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
+                        Event.current.Use();
+                    }
+                    else if (hoveredNode.Tier != AtlasNodeTier.Origin && !atlas.IsMaxLevel(hoveredNode.Id))
+                    {
+                        SoundDefOf.ClickReject.PlayOneShotOnCamera();
+                        Event.current.Use();
+                    }
                 }
             }
 
@@ -1073,20 +1116,36 @@ namespace TorannMagic.ColonyAtlas
             }
             else
             {
-                GUI.color = new Color(0.66f, 0.64f, 0.60f);
-                string lockMsg = Tr("TM_Atlas_NeedAdjacent", "Requires adjacent node");
-                if (node.IsStandaloneEntry)
+                var (path, totalCost) = atlas.FindShortestLockedPath(node.Id);
+                if (path.Count >= 2)
                 {
-                    var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
-                    if (cl?.Spec != null && !cl.Spec.IsAccessAllowed())
-                    {
-                        lockMsg = !string.IsNullOrEmpty(cl.Spec.LockedReasonKey) && cl.Spec.LockedReasonKey.CanTranslate()
-                            ? cl.Spec.LockedReasonKey.Translate().Resolve()
-                            : (!string.IsNullOrEmpty(cl.Spec.LockedReasonFallback) ? cl.Spec.LockedReasonFallback : lockMsg);
-                    }
+                    bool canAffordPath = DebugSettings.godMode || notes >= totalCost;
+                    GUI.color = canAffordPath ? new Color(0.50f, 0.94f, 1f) : new Color(0.95f, 0.55f, 0.48f);
+                    string pathAction = canAffordPath
+                        ? Tr("TM_Atlas_ShiftClickPath", "Shift+Click to unlock path")
+                        : Tr("TM_Atlas_NeedNotes", "Not enough Notes");
+                    string pathLbl = "TM_Atlas_PathCostSummary".CanTranslate()
+                        ? "TM_Atlas_PathCostSummary".Translate(path.Count, totalCost, pathAction).Resolve()
+                        : $"Path ({path.Count} nodes): {totalCost} Notes ({pathAction})";
+                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), pathLbl);
                 }
-                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
-                    $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost} · {lockMsg}");
+                else
+                {
+                    GUI.color = new Color(0.66f, 0.64f, 0.60f);
+                    string lockMsg = Tr("TM_Atlas_NeedAdjacent", "Requires adjacent node");
+                    if (node.IsStandaloneEntry)
+                    {
+                        var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
+                        if (cl?.Spec != null && !cl.Spec.IsAccessAllowed())
+                        {
+                            lockMsg = !string.IsNullOrEmpty(cl.Spec.LockedReasonKey) && cl.Spec.LockedReasonKey.CanTranslate()
+                                ? cl.Spec.LockedReasonKey.Translate().Resolve()
+                                : (!string.IsNullOrEmpty(cl.Spec.LockedReasonFallback) ? cl.Spec.LockedReasonFallback : lockMsg);
+                        }
+                    }
+                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
+                        $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost} · {lockMsg}");
+                }
             }
             GUI.color = Color.white;
             Text.Font = GameFont.Small;

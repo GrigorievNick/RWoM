@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <KeyBindingCategoryDef>
+    <defName>TM_KeyBindingCategory</defName>
+    <label>A RimWorld of Magic</label>
+    <description>Hotkeys for Grimoire, Colony Atlas, Ability Bar Loadouts, and direct ability slots.</description>
+    <isGameUniversal>true</isGameUniversal>
+  </KeyBindingCategoryDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_OpenGrimoire</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>open Grimoire</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_OpenColonyAtlas</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>toggle Colony Atlas</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_CycleLoadout</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>cycle Ability Bar loadout</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot1</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 1</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot2</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 2</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot3</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 3</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot4</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 4</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot5</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 5</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot6</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 6</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot7</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 7</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot8</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 8</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot9</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 9</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_AbilitySlot10</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>ability slot 10</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+</Defs>

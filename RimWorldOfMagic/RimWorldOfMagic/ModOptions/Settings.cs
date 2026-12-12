@@ -7,6 +7,13 @@ using UnityEngine;
 
 namespace TorannMagic.ModOptions
 {
+    public enum AnimaMeditationMoteMode
+    {
+        Off = 0,
+        ClassUsersOnly = 1,
+        Everyone = 2
+    }
+
     public class Settings : Verse.ModSettings
     {
         public float xpMultiplier = 1f;
@@ -48,6 +55,7 @@ namespace TorannMagic.ModOptions
         public bool changeUndeadAnimalAppearance = true;
         public bool showClassIconOnColonistBar = true;
         public bool showClassAura = true;
+        public AnimaMeditationMoteMode animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
         public float classIconSize = 1f;
         public float atlasWidthFactor = 1f;
         public bool shrinkIcons = false;
@@ -186,6 +194,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.changeUndeadAnimalAppearance, "changeUndeadAnimalAppearance", true, false);
             Scribe_Values.Look<bool>(ref this.showClassIconOnColonistBar, "showClassIconOnColonistBar", true, false);
             Scribe_Values.Look<bool>(ref this.showClassAura, "showClassAura", true, false);
+            Scribe_Values.Look<AnimaMeditationMoteMode>(ref this.animaMeditationMotes, "animaMeditationMotes", AnimaMeditationMoteMode.Everyone, false);
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);

@@ -94,7 +94,7 @@ namespace TorannMagic
             {
                 CompAbilityUserMagic comp = this.pawn?.GetCompAbilityUserMagic();
                 float maxMP = comp != null ? comp.maxMP : 1f;
-                if (this.pawn.ageTracker.AgeBiologicalYears < 13)
+                if (this.pawn?.ageTracker != null && this.pawn.ageTracker.AgeBiologicalYears < 13)
                 {
                     maxMP -= (12f - this.pawn.ageTracker.AgeBiologicalYearsFloat) / 12f;
                 }
@@ -686,15 +686,17 @@ namespace TorannMagic
 
         public override string GetTipString()
         {
-            //return base.GetTipString();
-            return string.Concat(new string[]
+            string header = string.Concat(new string[]
             {
                 this.LabelCap,
                 ": ",
                 (this.CurLevel / .01f).ToString("n2"),
                 "\n",
-                this.def.description
+                this.def?.description ?? string.Empty
             });
+            var bd = Hud.TMUpkeepBreakdown.BuildMana(this.pawn);
+            string detail = Hud.TMUpkeepBreakdown.FormatTooltipSection(bd);
+            return string.IsNullOrEmpty(detail) ? header : header + "\n\n" + detail;
         }
 
         public override void DrawOnGUI(Rect rect, int maxThresholdMarkers = int.MaxValue, float customMargin = -1, bool drawArrows = true, bool doTooltip = true, Rect? rectForTooltip = null, bool drawLabel = true)
@@ -726,11 +728,14 @@ namespace TorannMagic
             Text.Anchor = TextAnchor.LowerLeft;
             Rect _rect2 = new Rect(rect.x + num3 + rect.width * 0.1f, rect.y, rect.width - num3 - rect.width * 0.1f, rect.height / 2f);
             Widgets.Label(_rect2, base.LabelCap);
-            GUI.color = Color.magenta;
             Text.Anchor = TextAnchor.UpperLeft;
             Rect rect3 = new Rect(rect.x, rect.y + rect.height / 2f, rect.width, rect.height / 2f);
             rect3 = new Rect(rect3.x + num3, rect3.y, rect3.width - num3 * 2f, rect3.height - num2);
+            GUI.color = Hud.TMResourcePalette.Mana;
             Widgets.FillableBar(rect3, base.CurLevelPercentage);
+            GUI.color = Color.white;
+            var manaBd = Hud.TMUpkeepBreakdown.BuildMana(this.pawn);
+            Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect3, manaBd.ReservedCapFraction);
             bool flag4 = this.threshPercents != null;
             if (flag4)
             {

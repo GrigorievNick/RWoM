@@ -48,9 +48,12 @@ namespace TorannMagic
                 if (compactLayout) { DrawCompactContents(inRect); return; }
                 Rect[] columns = Columns(inRect);
                 DrawClassColumn(columns[0]);
-                Rect center = new Rect(0f, 0f, columns[1].width - 20f,
-                    Mathf.Max(columns[1].height, MeasureViewHeightCached(columns[1].width - 20f)));
-                Widgets.BeginScrollView(columns[1], ref scrollPos, center);
+                const float toolbarH = 34f;
+                DrawSpellToolbar(new Rect(columns[1].x, columns[1].y, columns[1].width, toolbarH));
+                Rect centerViewport = new Rect(columns[1].x, columns[1].y + toolbarH + 6f, columns[1].width, Mathf.Max(80f, columns[1].height - toolbarH - 6f));
+                Rect center = new Rect(0f, 0f, centerViewport.width - 20f,
+                    Mathf.Max(centerViewport.height, MeasureViewHeightCached(centerViewport.width - 20f)));
+                Widgets.BeginScrollView(centerViewport, ref scrollPos, center);
                 try
                 {
                     float y = 0f;
@@ -90,8 +93,7 @@ namespace TorannMagic
             Widgets.BeginScrollView(rect, ref classScroll, view);
             try
             {
-                Text.Font = GameFont.Medium;
-                Label(new Rect(0f, 0f, width, 30f), "Grimoire", TextAnchor.UpperLeft, Utils.TMIsekaiUI.HeaderGold);
+                DrawHeaderWithColonistSwitcher(new Rect(0f, 0f, width, 30f));
                 float y = 34f;
                 RenderTexture portrait = RimWorld.PortraitsCache.Get(pawn, new Vector2(width, portraitHeight), Rot4.South);
                 Rect portraitRect = new Rect(0f, y, width, portraitHeight);
@@ -116,6 +118,7 @@ namespace TorannMagic
         {
             int level = mage ? magic.MagicData.MagicUserLevel : might.MightData.MightUserLevel;
             int points = mage ? magic.MagicData.MagicAbilityPoints : might.MightData.MightAbilityPoints;
+            int stagedCost = planModeActive ? (mage ? stagedMagicCostTotal : stagedMightCostTotal) : 0;
             int xp = mage ? magic.MagicData.MagicUserXP : might.MightData.MightUserXP;
             int required = mage ? magic.GetXPForLevel(Mathf.Max(0, level)) : might.GetXPForLevel(Mathf.Max(0, level));
             Rect panel = new Rect(0f, y, view.width, ClassProgressHeight - 10f);
@@ -125,8 +128,11 @@ namespace TorannMagic
                 (mage ? "TM_Header" : "TM_HeaderMight").Translate(), TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
             Label(new Rect(10f, y + 28f, view.width - 20f, 20f),
                 "TM_Level".Translate() + ": " + level, TextAnchor.UpperLeft, Color.white);
+            string ptsDisplay = stagedCost > 0
+                ? $"{Mathf.Max(0, points - stagedCost)} / {points} (-{stagedCost})"
+                : points.ToString();
             Label(new Rect(10f, y + 50f, view.width - 20f, 20f),
-                "TM_PointsAvail".Translate() + ": " + points, TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
+                "TM_PointsAvail".Translate() + ": " + ptsDisplay, TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
             Rect bar = new Rect(10f, y + 75f, view.width - 20f, 7f);
             Widgets.DrawBoxSolid(bar, BarBg);
             Widgets.DrawBoxSolid(new Rect(bar.x, bar.y, bar.width * (required <= 0 ? 0f : Mathf.Clamp01((float)xp / required)), bar.height), BarXp);

@@ -53,32 +53,21 @@ namespace TorannMagic
     {
         //public HediffComp_Shield shield;
 
-        private static readonly Texture2D FullStaminaTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.0f, 0.5f, 0.0f));
-        private static readonly Texture2D FullManaTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.55f, 0.03f, 1f));
-        private static readonly Texture2D FullPsionicTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.0f, 0.5f, 1f));
-        private static readonly Texture2D FullDeathKnightTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.6f, 0.0f, 0f));
-        private static readonly Texture2D FullBloodMageTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.4f, 0.0f, 0f));
-        private static readonly Texture2D FullChiTex = SolidColorMaterials.NewSolidColorTexture(new Color(1, .75f, 0));
-        private static readonly Texture2D FullCountTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.2f, 0.2f, 0.24f));
-        private static readonly Texture2D FullNecroticTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.32f, 0.4f, 0.0f));
-        private static readonly Texture2D FullBrightmageTex = SolidColorMaterials.NewSolidColorTexture(new Color(1f, .95f, .9f));
-        private static readonly Texture2D FullSoLTex = SolidColorMaterials.NewSolidColorTexture(new Color(.9f, .8f, .2f));
-        private static readonly Texture2D FullSpiritTex = SolidColorMaterials.NewSolidColorTexture(new Color(0f, 0.5f, .5f));
-        private static readonly Texture2D FullHerbsTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.25f, 0.72f, 0.25f));
-
-        private static readonly Dictionary<Color32, Texture2D> CustomColorTextures = new Dictionary<Color32, Texture2D>();
+        private static Texture2D FullStaminaTex => Hud.TMResourceTextures.Stamina;
+        private static Texture2D FullManaTex => Hud.TMResourceTextures.Mana;
+        private static Texture2D FullPsionicTex => Hud.TMResourceTextures.Psionic;
+        private static Texture2D FullDeathKnightTex => Hud.TMResourceTextures.Hate;
+        private static Texture2D FullBloodMageTex => Hud.TMResourceTextures.Blood;
+        private static Texture2D FullChiTex => Hud.TMResourceTextures.Chi;
+        private static Texture2D FullNecroticTex => Hud.TMResourceTextures.Necrotic;
+        private static Texture2D FullBrightmageTex => Hud.TMResourceTextures.Light;
+        private static Texture2D FullSoLTex => Hud.TMResourceTextures.SpiritOfLight;
+        private static Texture2D FullSpiritTex => Hud.TMResourceTextures.Spirit;
+        private static Texture2D FullHerbsTex => Hud.TMResourceTextures.Herbs;
         private Texture2D customTex;
 
         private static Texture2D GetCustomColorTexture(Color color)
-        {
-            Color32 key = color;
-            if (!CustomColorTextures.TryGetValue(key, out Texture2D tex) || tex == null)
-            {
-                tex = SolidColorMaterials.NewSolidColorTexture(color);
-                CustomColorTextures[key] = tex;
-            }
-            return tex;
-        }
+            => Hud.TMResourceTextures.ForCustomColor(color);
 
         private static bool IsHateHediff(HediffDef def)
             => def != null && (def == TorannMagicDefOf.TM_HateHD
@@ -371,7 +360,11 @@ namespace TorannMagic
                                 var (staminaFill, staminaLabel) = EnergyStatusMetrics.StaminaBar(compMight);
                                 fillPercent = staminaFill;
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullStaminaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                var staminaBd = Hud.TMUpkeepBreakdown.BuildStamina(pawn);
+                                Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect2, staminaBd.ReservedCapFraction);
                                 Widgets.Label(rect2, staminaLabel);
+                                if (Mouse.IsOver(rect2))
+                                    TooltipHandler.TipRegion(rect2, Hud.TMUpkeepBreakdown.FormatTooltipSection(staminaBd));
                             }
                             catch
                             {
@@ -426,7 +419,11 @@ namespace TorannMagic
                                 var (manaFill, manaLabel) = EnergyStatusMetrics.ManaBar(compMagic);
                                 fillPercent = manaFill;
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullManaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                var manaBd = Hud.TMUpkeepBreakdown.BuildMana(pawn);
+                                Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect2, manaBd.ReservedCapFraction);
                                 Widgets.Label(rect2, manaLabel);
+                                if (Mouse.IsOver(rect2))
+                                    TooltipHandler.TipRegion(rect2, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
                             }
                             catch
                             {

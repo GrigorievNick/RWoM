@@ -30,6 +30,8 @@ namespace TorannMagic
         public bool canDeathRetaliate = false;
         protected bool deathRetaliating = false;
         protected int ticksTillRetaliation = 600;
+        public bool IsDeathRetaliating => deathRetaliating;
+        public int TicksTillRetaliation => ticksTillRetaliation;
 
         public float arcalleumCooldown = 0f;
         public float arcaneRes = 1;

@@ -32,8 +32,27 @@ namespace TorannMagic
         internal static float EtherealLoss(Pawn pawn, float amount)
             => amount < 0f && IsMeditating(pawn) ? amount * (1f - MeditationBonus) : amount;
 
+        internal static bool IsAnimaClassUser(Pawn pawn)
+        {
+            if (pawn == null) return false;
+            if (TM_Calc.IsPossessedByOrIsSpirit(pawn) || SpiritProgression.HasGrimoire(pawn)) return true;
+            if (ClassIdentity.TryGetState(pawn, out var state) && state?.Disciplines != null && state.Disciplines.Count > 0) return true;
+            var compMagic = pawn.GetCompAbilityUserMagic();
+            if (compMagic != null && compMagic.IsMagicUser) return true;
+            var compMight = pawn.GetCompAbilityUserMight();
+            if (compMight != null && compMight.IsMightUser) return true;
+            if (pawn.story?.traits != null && TM_Calc.HasMightOrMagicTrait(pawn)) return true;
+            return false;
+        }
+
         internal static bool ShouldEmitAnimaMeditation(Pawn pawn)
-            => IsMeditating(pawn) && TryGetAnimaTree(pawn, out _);
+        {
+            var mode = ModOptions.Settings.Instance?.animaMeditationMotes ?? ModOptions.AnimaMeditationMoteMode.Everyone;
+            if (mode == ModOptions.AnimaMeditationMoteMode.Off) return false;
+            if (!IsMeditating(pawn) || !TryGetAnimaTree(pawn, out _)) return false;
+            if (mode == ModOptions.AnimaMeditationMoteMode.ClassUsersOnly && !IsAnimaClassUser(pawn)) return false;
+            return true;
+        }
 
         internal static bool TryGetAnimaTree(Pawn pawn, out Thing tree)
         {

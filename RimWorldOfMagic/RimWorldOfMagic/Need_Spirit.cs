@@ -389,11 +389,12 @@ namespace TorannMagic
             Text.Anchor = TextAnchor.LowerLeft;
             Rect _rect2 = new Rect(rect.x + num3 + rect.width * 0.1f, rect.y, rect.width - num3 - rect.width * 0.1f, rect.height / 2f);
             Widgets.Label(_rect2, base.LabelCap);
-            GUI.color = Color.grey;
+            GUI.color = Hud.TMResourcePalette.Spirit;
             Text.Anchor = TextAnchor.UpperLeft;
             Rect rect3 = new Rect(rect.x, rect.y + rect.height / 2f, rect.width, rect.height / 2f);
             rect3 = new Rect(rect3.x + num3, rect3.y, rect3.width - num3 * 2f, rect3.height - num2);
             Widgets.FillableBar(rect3, base.CurLevelPercentage);
+            GUI.color = Color.white;
             bool flag4 = this.threshPercents != null;
             if (flag4)
             {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Key_OpenGrimoire.label>abrir Grimorio</TM_Key_OpenGrimoire.label>
+  <TM_Key_OpenColonyAtlas.label>alternar Atlas de la Colonia</TM_Key_OpenColonyAtlas.label>
+  <TM_Key_CycleLoadout.label>cambiar perfil de habilidades</TM_Key_CycleLoadout.label>
+  <TM_Key_AbilitySlot1.label>ranura de habilidad 1</TM_Key_AbilitySlot1.label>
+  <TM_Key_AbilitySlot2.label>ranura de habilidad 2</TM_Key_AbilitySlot2.label>
+  <TM_Key_AbilitySlot3.label>ranura de habilidad 3</TM_Key_AbilitySlot3.label>
+  <TM_Key_AbilitySlot4.label>ranura de habilidad 4</TM_Key_AbilitySlot4.label>
+  <TM_Key_AbilitySlot5.label>ranura de habilidad 5</TM_Key_AbilitySlot5.label>
+  <TM_Key_AbilitySlot6.label>ranura de habilidad 6</TM_Key_AbilitySlot6.label>
+  <TM_Key_AbilitySlot7.label>ranura de habilidad 7</TM_Key_AbilitySlot7.label>
+  <TM_Key_AbilitySlot8.label>ranura de habilidad 8</TM_Key_AbilitySlot8.label>
+  <TM_Key_AbilitySlot9.label>ranura de habilidad 9</TM_Key_AbilitySlot9.label>
+  <TM_Key_AbilitySlot10.label>ranura de habilidad 10</TM_Key_AbilitySlot10.label>
+</LanguageData>
