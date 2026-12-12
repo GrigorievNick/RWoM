@@ -114,8 +114,14 @@ namespace TorannMagic.ClassProgression
                 && SpiritRebirthRitualEligibility.Rejection(pawn, circle, corpse, original) == SpiritRebirthRitualRejection.None;
         private bool ValidActor(Pawn pawn, Job job) => pawn != null && pawn.CurJob == job && ValidIdentity(pawn, job);
         internal static bool MapOwns(Thing thing, Map map)
-            => thing != null && !thing.Destroyed && thing.Spawned && thing.Map == map
-                && ReferenceEquals(thing.holdingOwner, map?.spawnedThings) && ReferenceEquals(map.spawnedThings.Owner, map) && map.spawnedThings.Contains(thing);
+        {
+            if (thing == null || thing.Destroyed || !thing.Spawned || thing.Map != map
+                || !ReferenceEquals(thing.holdingOwner, map?.spawnedThings) || !ReferenceEquals(map.spawnedThings.Owner, map))
+                return false;
+            if (map.spawnedThings.Count > 64 && map.thingGrid != null && thing.Position.InBounds(map))
+                return map.thingGrid.ThingsListAtFast(thing.Position).Contains(thing);
+            return map.spawnedThings.Contains(thing);
+        }
         private bool FreeCell(IntVec3 cell, Thing thing)
             => cell.InBounds(creator.Map) && cell.Standable(creator.Map) && cell.GetThingList(creator.Map).Count == 0
                 && (thing == null || GenPlace.HaulPlaceBlockerIn(thing, cell, creator.Map, true) == null);

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>резонанс неба</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>Связь погодного мага с открытым небом: каменные своды подземелий давят на концентрацию, а живые осадки, ветер и магические небеса ускоряют шаг и поток маны.</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>свод давит</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>спокойное небо</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>живое небо</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>попутный бриз</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>Свежий поток ветра после очищения неба ускоряет шаг под открытым небом.</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>благословение дождя</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>Живительный магический дождь повышает сбор урожая.</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>тёплый фён</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>Мягкий тёплый ветер ускоряет работу и передвижение на улице.</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>ледяной встречный шквал</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>Пронизывающий встречный ветер замедляет врагов и сбивает прицел.</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>резонанс сияния</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>Гармония небесного сияния обостряет психочувствительность.</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>блики сияния</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>Переливы сияния мешают врагам прицеливаться на открытом воздухе.</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

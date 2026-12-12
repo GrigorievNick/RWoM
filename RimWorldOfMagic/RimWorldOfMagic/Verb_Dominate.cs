@@ -10,8 +10,9 @@ namespace TorannMagic
         {
             var map = CasterPawn?.Map;
             return map != null && target.Pawn is Pawn victim && victim.Spawned && !victim.Dead &&
-                victim.Map == map && !victim.Position.Fogged(map) && victim.Position.Walkable(map) &&
-                (root - victim.Position).LengthHorizontal < verbProps.range;
+                victim.Map == map && !victim.Position.Fogged(map) &&
+                (root - victim.Position).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this) &&
+                (!Compatibility.AbilityTargeting.RequiresLineOfSight(this) || TryFindShootLineFromTo(root, target, out _));
         }
 
         protected override bool TryCastShot()

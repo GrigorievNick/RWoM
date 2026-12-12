@@ -48,7 +48,7 @@
     <description>Pale silver-ash timber harvested from a Tree of Knowledge. Faint violet-blue heartwood rings run through its grain, holding subtle arcane resonance ideal for crafting Notes of Development at a scribing table, as well as carving luminous sculptures and building refined arcane furniture, walls, and doors.</description>
     <graphicData>
       <texPath>Things/Item/Resource/KnowledgeWood</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Wood_Drop</soundInteract>
     <soundDrop>Wood_Drop</soundDrop>

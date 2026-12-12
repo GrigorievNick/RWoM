@@ -8,4 +8,5 @@
   <TM_SpiritRainmaker.reportString>changing the weather through a spirit host.</TM_SpiritRainmaker.reportString>
   <TM_SpiritRegrowLimb.reportString>creating a seed of regrowth through a spirit host.</TM_SpiritRegrowLimb.reportString>
   <TM_SpiritPoison.reportString>casting poison through a spirit host.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>calling animals through a spirit host.</TM_SpiritCallAnimalsSkill.reportString>
 </LanguageData>

@@ -316,17 +316,17 @@
 					<PsychicSensitivity>1</PsychicSensitivity>
 					<MentalBreakThreshold>0.1</MentalBreakThreshold>
 					<SocialImpact>0.5</SocialImpact>
-					<NegotiationAbility>.25</NegotiationAbility>
-					<TradePriceImprovement>.25</TradePriceImprovement>
-					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">.4</CertaintyLossFactor>
-					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">.5</ConversionPower>
+					<NegotiationAbility>.3</NegotiationAbility>
+					<TradePriceImprovement>.3</TradePriceImprovement>
+					<CertaintyLossFactor MayRequire="Ludeon.RimWorld.Ideology">.2</CertaintyLossFactor>
+					<ConversionPower MayRequire="Ludeon.RimWorld.Ideology">.7</ConversionPower>
                 </statOffsets>
             </li>
         </degreeDatas>
 		<modExtensions>
             <li Class="TorannMagic.TMDefs.DefModExtension_TraitEnchantments">
-                <maxMP>-0.8</maxMP>
-                <mpRegenRate>-.5</mpRegenRate>
+                <maxMP>-0.4</maxMP>
+                <mpRegenRate>-.2</mpRegenRate>
             </li>
         </modExtensions>
 		<conflictingTraits>
@@ -440,6 +440,9 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 		<defName>InnerFire</defName>
 		<ignoreConfigErrors>true</ignoreConfigErrors>
 		<commonality>0</commonality>
+		<disabledWorkTags>
+		  <li>Firefighting</li>
+		</disabledWorkTags>
 		<degreeDatas>	
 		  <li>
 			<label>Fire mage</label>
@@ -571,9 +574,9 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 			<description>[PAWN_nameDef] is attuned with the elements of lightning.</description>
 				<degree>0</degree>
 				<statOffsets>
-					<MoveSpeed>.20</MoveSpeed>
-					<WorkSpeedGlobal>0.10</WorkSpeedGlobal>
-					<MeleeDodgeChance>2</MeleeDodgeChance>
+					<MoveSpeed>.30</MoveSpeed>
+					<WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+					<MeleeDodgeChance>3</MeleeDodgeChance>
 					<MiningSpeed>-.4</MiningSpeed>
 					<MiningYield>-.2</MiningYield>
                 </statOffsets>
@@ -631,7 +634,7 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 			<description>[PAWN_nameDef] is attuned with arcane forces, interacting directly with raw arcane power to move matter and energy at will.</description>
 			<degree>0</degree>
 			<statOffsets>
-				<ResearchSpeed>0.10</ResearchSpeed>
+				<ResearchSpeed>0.20</ResearchSpeed>
 				<GlobalLearningFactor>.20</GlobalLearningFactor>
 				<MentalBreakThreshold>0.03</MentalBreakThreshold>
 				<SocialImpact>.10</SocialImpact>
@@ -1417,17 +1420,17 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 			<description>[PAWN_nameDef] has learned to see magic and science as two parts of the same force and is able to use arcane power to interface directly with components of technology. [PAWN_pronoun] is capable of manipulating objects with advanced mechanics, electronics, or computing it to achieve [PAWN_possessive] goals, but has difficulty interacting with biological systems.</description>
 			<degree>0</degree>
 			<statOffsets>
-				<SocialImpact>-0.30</SocialImpact>
-				<NegotiationAbility>-0.20</NegotiationAbility>
-				<TradePriceImprovement>-0.20</TradePriceImprovement>
-				<TameAnimalChance>-0.20</TameAnimalChance>
-				<TrainAnimalChance>-0.20</TrainAnimalChance>
-				<PlantWorkSpeed>-.2</PlantWorkSpeed>
-				<PlantHarvestYield>-.2</PlantHarvestYield>
+				<SocialImpact>-0.50</SocialImpact>
+				<NegotiationAbility>-0.40</NegotiationAbility>
+				<TradePriceImprovement>-0.40</TradePriceImprovement>
+				<TameAnimalChance>-0.30</TameAnimalChance>
+				<TrainAnimalChance>-0.30</TrainAnimalChance>
+				<PlantWorkSpeed>-.3</PlantWorkSpeed>
+				<PlantHarvestYield>-.3</PlantHarvestYield>
 				<WorkSpeedGlobal>0.20</WorkSpeedGlobal>
-				<GlobalLearningFactor>0.20</GlobalLearningFactor>
-				<ImmunityGainSpeed>-.06</ImmunityGainSpeed>
-				<ResearchSpeed>0.25</ResearchSpeed>
+				<GlobalLearningFactor>0.30</GlobalLearningFactor>
+				<ImmunityGainSpeed>-.16</ImmunityGainSpeed>
+				<ResearchSpeed>0.30</ResearchSpeed>
 				<PsychicSensitivity>0.20</PsychicSensitivity>
 				<ShootingAccuracyPawn>5</ShootingAccuracyPawn>
 			</statOffsets>
@@ -1673,7 +1676,7 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 			<degree>0</degree>
 			<statOffsets>
 				<GlobalLearningFactor>0.25</GlobalLearningFactor>
-				<ResearchSpeed>-0.20</ResearchSpeed>				
+				<ResearchSpeed>0.10</ResearchSpeed>				
 				<WorkSpeedGlobal>-0.10</WorkSpeedGlobal>
 				<PsychicSensitivity>0.5</PsychicSensitivity>
 				<ImmunityGainSpeed>-.05</ImmunityGainSpeed>
@@ -2213,19 +2216,13 @@ Wayfarers prefer the open road and will gain a mood boost for being in a caravan
 					<DrugSynthesisSpeed>.2</DrugSynthesisSpeed>
 					<MedicalTendQuality>.1</MedicalTendQuality>
 					<SmeltingSpeed>-.2</SmeltingSpeed>
-					<MiningSpeed>-.3</MiningSpeed>
+					<MiningSpeed>-.2</MiningSpeed>
 					<DeepDrillingSpeed>-.2</DeepDrillingSpeed>
 					<SmoothingSpeed>-.2</SmoothingSpeed>
 					<ConstructionSpeed>-.1</ConstructionSpeed>
                 </statOffsets>
             </li>
         </degreeDatas>
-		<modExtensions>
-            <li Class="TorannMagic.TMDefs.DefModExtension_TraitEnchantments">
-                <maxSP>-0.8</maxSP>
-                <spRegenRate>-.9</spRegenRate>
-            </li>
-        </modExtensions>
 		<conflictingTraits>
 		  <li>TM_Gifted</li>
 		  <li>TM_Empath</li>
@@ -2948,14 +2945,19 @@ Wayfarers prefer the open road and will gain a mood boost for being in a caravan
 			<description>As a Commander, [PAWN_nameDef] exhibits a charismatic personality and stalwart presence that makes other pawns want to follow [PAWN_possessive] lead. Commander's utilize the weight of their presence to inspire nearby pawns, and when that's not enough, they can issue orders that drive their followers to victory. Because [PAWN_nameDef] is used to everyone doing [PAWN_possessive] bidding, [PAWN_pronoun] considers menial tasks beneath [PAWN_possessive] status, and is generally a lackluster worker.</description>
 			<degree>0</degree>
 				<statOffsets>
-					<SocialImpact>+0.4</SocialImpact>
+					<SocialImpact>+0.7</SocialImpact>
 					<NegotiationAbility>+0.3</NegotiationAbility>	
-					<CarryingCapacity>-20</CarryingCapacity>
-					<WorkSpeedGlobal>-0.3</WorkSpeedGlobal>
-					<ResearchSpeed>-0.4</ResearchSpeed>									
+					<CarryingCapacity>-10</CarryingCapacity>
+					<WorkSpeedGlobal>-0.2</WorkSpeedGlobal>
+					<ResearchSpeed>-0.2</ResearchSpeed>									
                 </statOffsets>
 		  </li>
 		</degreeDatas>
+		<modExtensions>
+            <li Class="TorannMagic.TMDefs.DefModExtension_TraitEnchantments">
+                <xpGain>0.2</xpGain>
+            </li>
+        </modExtensions>
 		<conflictingTraits>
 		  <li>PhysicalProdigy</li>
 		  <li>InnerFire</li>

@@ -37,7 +37,7 @@ Pain:		-20%</description>
         <friendlyFire>true</friendlyFire>
         <startsFromCaster>false</startsFromCaster>
         <maxTargets>5</maxTargets>
-        <range>5</range>
+        <range>8</range>
       </TargetAoEProperties>
       <isPrimary>true</isPrimary>
       <isViolent>false</isViolent>

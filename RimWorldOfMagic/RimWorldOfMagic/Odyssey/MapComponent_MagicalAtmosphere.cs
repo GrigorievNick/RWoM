@@ -80,6 +80,7 @@ namespace TorannMagic.Odyssey
             return age < 0 || age >= (missed.Contains(cell) ? Interval : 2 * Interval) ? 0f : value;
         }
 
+        public bool HasActiveCoverage => strength.Count > 0;
         public float EffectiveVacuum(IntVec3 cell, float nativeVacuum) => nativeVacuum * (1f - StrengthAt(cell));
         public IEnumerable<IntVec3> CoveredCells => strength.Keys.Where(cell => StrengthAt(cell) > 0f);
         public override void ExposeData()

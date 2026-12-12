@@ -30,4 +30,6 @@
   <TM_SootheAnimal_III.label>Hechizar animal (III)</TM_SootheAnimal_III.label>
   <TM_SootheAnimal_III.description>Gracias a su dominio de la naturaleza, el druida puede abrumar el estado emocional de los animales. Esta habilidad tiene doble propósito: si el animal está tranquilo, incitará a la bestia a una furia cazahombres; si ya está enfurecido, la apaciguará. No funciona con animales que pertenezcan a una facción.\n\nAlcance: 80\nTiempo de recarga: 60 s\nObjetivos máx.: 7\nTamaño del área: 10</TM_SootheAnimal_III.description>
 
+  <TM_CallAnimalsSkill.label>Llamar animales</TM_CallAnimalsSkill.label>
+  <TM_CallAnimalsSkill.description>Invoca un pequeño grupo de animales salvajes hacia la ubicación del lanzador.</TM_CallAnimalsSkill.description>
 </LanguageData>

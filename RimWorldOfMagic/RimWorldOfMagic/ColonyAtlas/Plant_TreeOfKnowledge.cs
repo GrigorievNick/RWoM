@@ -11,29 +11,24 @@ namespace TorannMagic.ColonyAtlas
     //   0.55..0.85 : Immature (slender young tree)
     //   0.85..1.00 : Mature A/B (full ancient Tree of Knowledge)
     //   Leafless   : Leafless winter tree
+    [StaticConstructorOnStartup]
     public sealed class Plant_TreeOfKnowledge : Plant
     {
-        private static Graphic sproutGraphic;
-        private static Graphic bushGraphic;
+        private static readonly Graphic sproutGraphic;
+        private static readonly Graphic bushGraphic;
 
-        private static void EnsureStageGraphics(ThingDef def)
+        static Plant_TreeOfKnowledge()
         {
-            if (sproutGraphic == null)
-            {
-                sproutGraphic = GraphicDatabase.Get<Graphic_Single>(
-                    "Things/Plant/TreeOfKnowledge_Sprout",
-                    ShaderDatabase.CutoutPlant,
-                    Vector2.one,
-                    Color.white);
-            }
-            if (bushGraphic == null)
-            {
-                bushGraphic = GraphicDatabase.Get<Graphic_Single>(
-                    "Things/Plant/TreeOfKnowledge_Bush",
-                    ShaderDatabase.CutoutPlant,
-                    Vector2.one,
-                    Color.white);
-            }
+            sproutGraphic = GraphicDatabase.Get<Graphic_Single>(
+                "Things/Plant/TreeOfKnowledge_Sprout",
+                ShaderDatabase.CutoutPlant,
+                Vector2.one,
+                Color.white);
+            bushGraphic = GraphicDatabase.Get<Graphic_Single>(
+                "Things/Plant/TreeOfKnowledge_Bush",
+                ShaderDatabase.CutoutPlant,
+                Vector2.one,
+                Color.white);
         }
 
         public override Graphic Graphic
@@ -48,21 +43,23 @@ namespace TorannMagic.ColonyAtlas
 
                 if (Growth < 0.28f)
                 {
-                    EnsureStageGraphics(def);
-                    return sproutGraphic ?? base.Graphic;
+                    if (sproutGraphic != null && sproutGraphic != BaseContent.BadGraphic)
+                        return sproutGraphic;
+                    return base.Graphic;
                 }
 
                 if (Growth < 0.55f)
                 {
-                    EnsureStageGraphics(def);
-                    return bushGraphic ?? base.Graphic;
+                    if (bushGraphic != null && bushGraphic != BaseContent.BadGraphic)
+                        return bushGraphic;
+                    return base.Graphic;
                 }
 
                 // 0.55..0.85 uses immatureGraphicPath; >= 0.85 uses Mature A/B via base.Graphic
-                if (Growth < 0.85f && def.plant.immatureGraphic != null)
+                if (Growth < 0.85f && def?.plant?.immatureGraphic != null)
                     return def.plant.immatureGraphic;
 
-                return def.graphic;
+                return def?.graphic ?? base.Graphic;
             }
         }
     }

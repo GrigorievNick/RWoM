@@ -40,4 +40,9 @@
     <driverClass>TorannMagic.ClassProgression.JobDriver_SpiritBolt</driverClass>
     <reportString>casting poison through a spirit host.</reportString>
   </JobDef>
+  <JobDef>
+    <defName>TM_SpiritCallAnimalsSkill</defName>
+    <driverClass>TorannMagic.ClassProgression.JobDriver_SpiritBolt</driverClass>
+    <reportString>calling animals through a spirit host.</reportString>
+  </JobDef>
 </Defs>

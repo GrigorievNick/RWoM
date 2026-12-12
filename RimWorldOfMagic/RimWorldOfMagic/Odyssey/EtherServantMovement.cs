@@ -19,6 +19,14 @@ namespace TorannMagic.Odyssey
         private object version = new object();
         private readonly Dictionary<PathRequest.IPathGridCustomizer, Marker> wrappers = new Dictionary<PathRequest.IPathGridCustomizer, Marker>();
         private Marker plainMarker;
+        private int[] optimisticComponents;
+        private int[] componentQueue;
+        private bool componentsDirty = true;
+        internal int[] visitStamp;
+        internal int currentStamp;
+        internal int[] openHeap;
+        internal int[] openKeys;
+        internal bool searchActive;
         public MapComponent_EtherMovement(Map map) : base(map) { }
         public bool Initialized => context != null;
         public PathingContext Context
@@ -40,6 +48,7 @@ namespace TorannMagic.Odyssey
                             if ((c + CellConnectionExtensions.OffsetFromBitIndex[i]).InBounds(map)) flags |= CellConnectionExtensions.FlagFromBitIndex[i];
                         connections[map.cellIndices[c]] = flags;
                     }
+                    componentsDirty = true;
                 }
                 return context;
             }
@@ -53,7 +62,70 @@ namespace TorannMagic.Odyssey
             EtherMovement.CompleteJobs(map);
             var values = context.pathGrid.Grid_Unsafe;
             values[map.cellIndices[cell]] = context.pathGrid.CalculatedCostAt(cell, true, IntVec3.Invalid);
+            componentsDirty = true;
             version = new object(); wrappers.Clear(); plainMarker = null;
+        }
+        internal int[] EnsureOptimisticComponents()
+        {
+            var ctx = Context;
+            int total = map.cellIndices.NumGridCells;
+            if (!componentsDirty && optimisticComponents != null && optimisticComponents.Length == total)
+                return optimisticComponents;
+
+            if (optimisticComponents == null || optimisticComponents.Length != total)
+                optimisticComponents = new int[total];
+            else
+                Array.Clear(optimisticComponents, 0, total);
+
+            if (componentQueue == null || componentQueue.Length != total)
+                componentQueue = new int[total];
+
+            var grid = ctx.pathGrid;
+            int width = map.Size.x;
+            int nextComponentId = 0;
+            for (int idx = 0; idx < total; idx++)
+            {
+                if (optimisticComponents[idx] != 0) continue;
+                IntVec3 root = map.cellIndices.IndexToCell(idx);
+                if (!grid.Walkable(root))
+                {
+                    optimisticComponents[idx] = -1;
+                    continue;
+                }
+                int compId = ++nextComponentId;
+                optimisticComponents[idx] = compId;
+                int head = 0, tail = 0;
+                componentQueue[tail++] = idx;
+                while (head < tail)
+                {
+                    int curIdx = componentQueue[head++];
+                    int cx = curIdx % width;
+                    int cz = curIdx / width;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var offset = CellConnectionExtensions.OffsetFromBitIndex[i];
+                        int nx = cx + offset.x;
+                        int nz = cz + offset.z;
+                        var next = new IntVec3(nx, 0, nz);
+                        if (!next.InBounds(map)) continue;
+                        int nIdx = nz * width + nx;
+                        if (optimisticComponents[nIdx] != 0) continue;
+                        if (!grid.Walkable(next))
+                        {
+                            optimisticComponents[nIdx] = -1;
+                            continue;
+                        }
+                        if (offset.x != 0 && offset.z != 0
+                            && (PathUtility.BlocksDiagonalMovement(nx, cz, ctx, true)
+                                || PathUtility.BlocksDiagonalMovement(cx, nz, ctx, true)))
+                            continue;
+                        optimisticComponents[nIdx] = compId;
+                        componentQueue[tail++] = nIdx;
+                    }
+                }
+            }
+            componentsDirty = false;
+            return optimisticComponents;
         }
         public PathRequest.IPathGridCustomizer Wrap(PathRequest.IPathGridCustomizer original)
         {
@@ -132,25 +204,184 @@ namespace TorannMagic.Odyssey
                 || (destination.HasThing && destination.Thing.MapHeld != pawn.Map)) return false;
             var map = pawn.Map;
             destination = (LocalTargetInfo)GenPath.ResolvePathMode(pawn, destination.ToTargetInfo(map), ref endMode);
-            var grid = component.Context.pathGrid;
-            var seen = new HashSet<IntVec3>();
-            var queue = new Queue<IntVec3>();
-            queue.Enqueue(start); seen.Add(start);
-            while (queue.Count != 0)
+            if (ReachabilityImmediate.CanReachImmediate(start, destination, map, endMode, pawn))
+                return true;
+
+            var ctx = component.Context;
+            var grid = ctx.pathGrid;
+            int width = map.Size.x;
+            int total = map.cellIndices.NumGridCells;
+            int startIdx = start.z * width + start.x;
+            int[] compGrid = component.EnsureOptimisticComponents();
+            int c0 = compGrid[startIdx], c1 = 0, c2 = 0, c3 = 0;
+            if (c0 <= 0)
             {
-                var cell = queue.Dequeue();
-                if (ReachabilityImmediate.CanReachImmediate(cell, destination, map, endMode, pawn)) return true;
+                c0 = 0;
                 for (int i = 0; i < 8; i++)
                 {
                     var offset = CellConnectionExtensions.OffsetFromBitIndex[i];
-                    var next = cell + offset;
-                    if (seen.Contains(next) || !Allowed(next)) continue;
-                    if (offset.x != 0 && offset.z != 0 && (PathUtility.BlocksDiagonalMovement(next.x, cell.z, component.Context, parms.canBashFences)
-                        || PathUtility.BlocksDiagonalMovement(cell.x, next.z, component.Context, parms.canBashFences))) continue;
-                    seen.Add(next); queue.Enqueue(next);
+                    int nx = start.x + offset.x;
+                    int nz = start.z + offset.z;
+                    var next = new IntVec3(nx, 0, nz);
+                    if (!Allowed(next)) continue;
+                    if (offset.x != 0 && offset.z != 0
+                        && (PathUtility.BlocksDiagonalMovement(nx, start.z, ctx, parms.canBashFences)
+                            || PathUtility.BlocksDiagonalMovement(start.x, nz, ctx, parms.canBashFences)))
+                        continue;
+                    int nc = compGrid[nz * width + nx];
+                    if (nc <= 0 || nc == c0 || nc == c1 || nc == c2 || nc == c3) continue;
+                    if (c0 == 0) c0 = nc;
+                    else if (c1 == 0) c1 = nc;
+                    else if (c2 == 0) c2 = nc;
+                    else if (c3 == 0) c3 = nc;
+                }
+                if (c0 == 0)
+                    return false;
+            }
+
+            bool MatchesStartComp(int compId)
+                => compId > 0 && (compId == c0 || compId == c1 || compId == c2 || compId == c3);
+
+            // Sound O(1) disconnected-component check: every cell satisfying CanReachImmediate
+            // lies within destination's occupied rect expanded by 1 cell (or exact cell for OnCell).
+            CellRect targetRect = destination.HasThing
+                ? destination.Thing.OccupiedRect()
+                : CellRect.SingleCell(destination.Cell);
+            if (endMode != PathEndMode.OnCell)
+                targetRect = targetRect.ExpandedBy(1);
+            targetRect.ClipInsideMap(map);
+            bool anySameComponent = false;
+            for (int z = targetRect.minZ; z <= targetRect.maxZ && !anySameComponent; z++)
+            {
+                int row = z * width;
+                for (int x = targetRect.minX; x <= targetRect.maxX; x++)
+                {
+                    if (MatchesStartComp(compGrid[row + x]))
+                    {
+                        anySameComponent = true;
+                        break;
+                    }
                 }
             }
-            return false;
+            if (!anySameComponent)
+                return false;
+
+            IntVec3 goalCell = destination.Cell;
+            bool ownBuffers = !component.searchActive;
+            int[] stamps;
+            int stamp;
+            int[] heapCells;
+            int[] heapDist;
+            if (ownBuffers)
+            {
+                component.searchActive = true;
+                if (component.visitStamp == null || component.visitStamp.Length != total)
+                {
+                    component.visitStamp = new int[total];
+                    component.currentStamp = 0;
+                }
+                if (++component.currentStamp == int.MaxValue)
+                {
+                    Array.Clear(component.visitStamp, 0, total);
+                    component.currentStamp = 1;
+                }
+                if (component.openHeap == null || component.openHeap.Length != total)
+                    component.openHeap = new int[total];
+                if (component.openKeys == null || component.openKeys.Length != total)
+                    component.openKeys = new int[total];
+                stamps = component.visitStamp;
+                stamp = component.currentStamp;
+                heapCells = component.openHeap;
+                heapDist = component.openKeys;
+            }
+            else
+            {
+                stamps = new int[total];
+                stamp = 1;
+                heapCells = new int[total];
+                heapDist = new int[total];
+            }
+
+            try
+            {
+                int heapSize = 0;
+                stamps[startIdx] = stamp;
+                HeapPush(startIdx, Math.Max(Math.Abs(start.x - goalCell.x), Math.Abs(start.z - goalCell.z)));
+
+                while (heapSize > 0)
+                {
+                    int curIdx = HeapPop();
+                    int cx = curIdx % width;
+                    int cz = curIdx / width;
+                    var cell = new IntVec3(cx, 0, cz);
+                    if (ReachabilityImmediate.CanReachImmediate(cell, destination, map, endMode, pawn))
+                        return true;
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var offset = CellConnectionExtensions.OffsetFromBitIndex[i];
+                        int nx = cx + offset.x;
+                        int nz = cz + offset.z;
+                        var next = new IntVec3(nx, 0, nz);
+                        if (!next.InBounds(map)) continue;
+                        int nIdx = nz * width + nx;
+                        if (stamps[nIdx] == stamp || !MatchesStartComp(compGrid[nIdx]) || !Allowed(next)) continue;
+                        if (offset.x != 0 && offset.z != 0
+                            && (PathUtility.BlocksDiagonalMovement(nx, cz, ctx, parms.canBashFences)
+                                || PathUtility.BlocksDiagonalMovement(cx, nz, ctx, parms.canBashFences)))
+                            continue;
+                        stamps[nIdx] = stamp;
+                        HeapPush(nIdx, Math.Max(Math.Abs(nx - goalCell.x), Math.Abs(nz - goalCell.z)));
+                    }
+                }
+                return false;
+
+                void HeapPush(int cellIndex, int priority)
+                {
+                    int pos = heapSize++;
+                    while (pos > 0)
+                    {
+                        int parent = (pos - 1) >> 1;
+                        if (heapDist[parent] <= priority) break;
+                        heapCells[pos] = heapCells[parent];
+                        heapDist[pos] = heapDist[parent];
+                        pos = parent;
+                    }
+                    heapCells[pos] = cellIndex;
+                    heapDist[pos] = priority;
+                }
+
+                int HeapPop()
+                {
+                    int result = heapCells[0];
+                    int lastIdx = --heapSize;
+                    if (lastIdx > 0)
+                    {
+                        int movingCell = heapCells[lastIdx];
+                        int movingKey = heapDist[lastIdx];
+                        int pos = 0;
+                        while (true)
+                        {
+                            int left = (pos << 1) + 1;
+                            if (left >= lastIdx) break;
+                            int right = left + 1;
+                            int best = (right < lastIdx && heapDist[right] < heapDist[left]) ? right : left;
+                            if (movingKey <= heapDist[best]) break;
+                            heapCells[pos] = heapCells[best];
+                            heapDist[pos] = heapDist[best];
+                            pos = best;
+                        }
+                        heapCells[pos] = movingCell;
+                        heapDist[pos] = movingKey;
+                    }
+                    return result;
+                }
+            }
+            finally
+            {
+                if (ownBuffers)
+                    component.searchActive = false;
+            }
+
             bool Allowed(IntVec3 c)
             {
                 if (!c.InBounds(map) || !grid.Walkable(c)) return false;

@@ -52,7 +52,7 @@ namespace TorannMagic.Compatibility
                 || !verb.CanHitTarget(target)) return false;
             // A custom CanHitTargetFrom override may omit LoS. Use the actual
             // engine shoot line (including leaning), only when this spell needs it.
-            return !verb.verbProps.requireLineOfSight
+            return !AbilityTargeting.RequiresLineOfSight(verb)
                 || verb.TryFindShootLineFromTo(verb.caster.Position, target, out _);
         }
 
@@ -71,6 +71,7 @@ namespace TorannMagic.Compatibility
             return AllowsStart(verb, target) && verb.caster != null && verb.caster.Spawned
                 && verb.state != VerbState.Bursting && verb.CanHitTarget(target)
                 && (!verb.CasterIsPawn || verb.WarmupTime <= 0f
+                    || !AbilityTargeting.RequiresLineOfSight(verb)
                     || verb.TryFindShootLineFromTo(verb.caster.Position, target, out _));
         }
 
@@ -84,7 +85,7 @@ namespace TorannMagic.Compatibility
                 || !TM_AutocastCombat.AllowsAutomaticCast(verb.CasterPawn, ability, target)) return false;
             // Preserve the original continuation policy for bursts that explicitly
             // allow losing sight. Reject before JecsLite's player-facing message.
-            return !verb.verbProps.requireLineOfSight || !verb.verbProps.stopBurstWithoutLos
+            return !AbilityTargeting.RequiresLineOfSight(verb) || !verb.verbProps.stopBurstWithoutLos
                 || verb.TryFindShootLineFromTo(verb.caster.Position, target, out _);
         }
     }

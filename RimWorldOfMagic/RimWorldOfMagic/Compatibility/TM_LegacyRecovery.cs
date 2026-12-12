@@ -197,6 +197,7 @@ namespace TorannMagic.Compatibility
             {
                 try
                 {
+                    ClassProgression.BetaRollbackMigration.TryMigratePawnSafe(__instance);
                     ClassProgression.LegacyClassConversion.TryImport(__instance);
                     TM_LegacyRecovery.Repair(__instance);
                 }

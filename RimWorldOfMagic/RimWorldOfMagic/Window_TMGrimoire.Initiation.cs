@@ -622,9 +622,9 @@ namespace TorannMagic
                 bool enabled = GUI.enabled;
                 try
                 {
-                    GUI.enabled = enabled && JobDriver_LastCircle.Ready(pawn);
+                    GUI.enabled = enabled && (possessionHost != null ? JobDriver_LastCircle.ReadyFrom(possessionHost, pawn) : JobDriver_LastCircle.Ready(pawn));
                     if (PathAction(rect,"TM_PathGuideCircle", "TM_GladiatorCastCircle"))
-                    { Close(); pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_GladiatorLastCircle"),pawn),JobTag.Misc); }
+                    { Close(); if (possessionHost != null) possessionHost.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(JobDriver_LastCircle.HostedJobName), possessionHost, pawn), JobTag.Misc); else pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_GladiatorLastCircle"),pawn),JobTag.Misc); }
                 }
                 finally { GUI.enabled = enabled; }
                 y += 40f;

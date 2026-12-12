@@ -569,6 +569,22 @@ namespace TorannMagic
                 }
             });
 
+            var atlasThings = new[] { "TM_DevelopmentNotes", "TM_KnowledgeWood", "TM_TreeOfKnowledge" }
+                .Select(d => DefDatabase<ThingDef>.GetNamedSilentFail(d)).Where(d => d != null).ToList();
+            bool atlasResearched = Current.Game?.researchManager != null
+                && DefDatabase<ResearchProjectDef>.GetNamedSilentFail("TM_TreeOfKnowledge")?.IsFinished == true;
+            result.Add(new WikiEntry("TM_WikiMech_ColonyAtlas_Title".Translate(), "TM_WikiMech_ColonyAtlas_Body".Translate(), atlasThings.FirstOrDefault())
+            {
+                Id = "mech:colony_atlas",
+                Subtitle = "TM_WikiMechCat_Core".Translate().ToString()
+                    + (atlasResearched ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                Category = "Core",
+                LearnedByPawn = atlasResearched,
+                RelatedThings = atlasThings,
+                RequiredResearch = new[] { "TM_TreeOfKnowledge" },
+                Tags = new List<string> { "Core", "Crafting" }
+            });
+
             // 2. All MagicGuides entries (Crafting & Odyssey)
             var guideSpecs = new (string key, string category, string[] research, string[] devices)[]
             {
@@ -605,7 +621,8 @@ namespace TorannMagic
                 else if (g.key == "spaceSupport") title = "TM_WikiGuide_SpaceSupport".Translate();
                 else if (g.key == "spaceSpells") title = "TM_WikiGuide_SpaceSpells".Translate();
 
-                bool allResearched = g.research.All(r => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(r)?.IsFinished == true);
+                bool allResearched = Current.Game?.researchManager != null
+                    && g.research.All(r => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(r)?.IsFinished == true);
                 result.Add(new WikiEntry(title, body, devices.FirstOrDefault())
                 {
                     Id = "mech:guide:" + g.key,

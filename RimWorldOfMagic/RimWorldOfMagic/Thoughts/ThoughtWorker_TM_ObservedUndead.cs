@@ -22,39 +22,83 @@ namespace TorannMagic.Thoughts
             TorannMagicDefOf.Masochist
         };
 
-        protected override ThoughtState CurrentStateInternal(Pawn pawn)
+        private static int cachedMapId = -1;
+        private static int cachedMapRefHash;
+        private static int cachedTick = -1;
+        private static readonly List<IntVec3> cachedUndeadPositions = new List<IntVec3>();
+
+        private static List<IntVec3> GetUndeadPositions(Map map)
         {
-            if(!pawn.Spawned || !pawn.RaceProps.Humanlike)
+            int now = Find.TickManager?.TicksGame ?? -1;
+            int mapHash = System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(map);
+            if (now >= 0 && cachedMapId == map.uniqueID && cachedMapRefHash == mapHash && cachedTick == now)
             {
-                return false;
+                return cachedUndeadPositions;
             }
-            if (pawn.story.traits.allTraits.Any(t => unaffectedByUndeadTraits.Contains(t.def)))
-            {
-                return false;
-            }
-            if (ModsConfig.IdeologyActive && pawn.Ideo != null)
-            {                       
-                Precept p = pawn.Ideo.GetAllPreceptsOfType<Precept>().FirstOrDefault((Precept x) => x.def.defName == "Corpses_DontCare");
-                if(p != null)
-                {
-                    return false;
-                }                
-            }
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            cachedMapId = map.uniqueID;
+            cachedMapRefHash = mapHash;
+            cachedTick = now;
+            cachedUndeadPositions.Clear();
+            IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                if (mapPawns[i].Spawned && mapPawns[i].RaceProps.Humanlike)
+                Pawn other = mapPawns[i];
+                if (other != null && other.Spawned && other.RaceProps.Humanlike && other.story?.traits != null && other.story.traits.HasTrait(TorannMagicDefOf.Undead))
                 {
-                    if (mapPawns[i].story.traits.HasTrait(TorannMagicDefOf.Undead))
+                    cachedUndeadPositions.Add(other.Position);
+                }
+            }
+            return cachedUndeadPositions;
+        }
+
+        protected override ThoughtState CurrentStateInternal(Pawn pawn)
+        {
+            if (!pawn.Spawned || !pawn.RaceProps.Humanlike || pawn.Map == null)
+            {
+                return false;
+            }
+            List<IntVec3> undeadPositions = GetUndeadPositions(pawn.Map);
+            if (undeadPositions.Count == 0)
+            {
+                return false;
+            }
+            bool anyNear = false;
+            IntVec3 pos = pawn.Position;
+            for (int i = 0; i < undeadPositions.Count; i++)
+            {
+                if (pos.InHorDistOf(undeadPositions[i], radius))
+                {
+                    anyNear = true;
+                    break;
+                }
+            }
+            if (!anyNear)
+            {
+                return false;
+            }
+            List<Trait> allTraits = pawn.story?.traits?.allTraits;
+            if (allTraits != null)
+            {
+                for (int i = 0; i < allTraits.Count; i++)
+                {
+                    if (unaffectedByUndeadTraits.Contains(allTraits[i].def))
                     {
-                        if (pawn.Position.InHorDistOf(mapPawns[i].Position, radius))
-                        {
-                            return true;
-                        }
+                        return false;
                     }
                 }
-            }            
-            return false;
+            }
+            if (ModsConfig.IdeologyActive && pawn.Ideo != null)
+            {
+                List<Precept> precepts = pawn.Ideo.PreceptsListForReading;
+                for (int i = 0; i < precepts.Count; i++)
+                {
+                    if (precepts[i].def.defName == "Corpses_DontCare")
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
         }
     }
 }

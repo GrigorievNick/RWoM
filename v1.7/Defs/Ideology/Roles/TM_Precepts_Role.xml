@@ -52,25 +52,25 @@
     </comps>
     <impact>Medium</impact>
     <roleApparelRequirements>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
           <requiredDefs>
-            <li MayRequire="Ludeon.RimWorld.Ideology">Apparel_Headwrap</li>
+            <li>Apparel_Headwrap</li>
           </requiredDefs>
         </requirement>
       </li>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
           <requiredDefs>
-            <li MayRequire="Ludeon.RimWorld.Ideology">Apparel_Broadwrap</li>
+            <li>Apparel_Broadwrap</li>
           </requiredDefs>
         </requirement>
       </li>
@@ -84,7 +84,7 @@
             <li>Legs</li>
           </bodyPartGroupsMatchAny>
           <requiredDefs>
-            <li MayRequire="Ludeon.RimWorld.Ideology">Apparel_Robe</li>
+            <li>Apparel_Robe</li>
           </requiredDefs>
         </requirement>
       </li>
@@ -92,6 +92,7 @@
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
+            <li>FullHead</li>
           </bodyPartGroupsMatchAny>
           <requiredDefs>
             <li>Apparel_HatHood</li>
@@ -145,6 +146,9 @@
           <bodyPartGroupsMatchAny>
             <li>Torso</li>
           </bodyPartGroupsMatchAny>
+          <requiredTags>
+            <li>Cape</li>
+          </requiredTags>
         </requirement>
       </li>
       <li>
@@ -152,6 +156,9 @@
           <bodyPartGroupsMatchAny>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_WarVeil</li>
+          </requiredDefs>
         </requirement>
       </li>
       <li>
@@ -160,17 +167,37 @@
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_HatHood</li>
+          </requiredDefs>
         </requirement>
       </li>
       <li>
         <requirement>
           <bodyPartGroupsMatchAny>
+            <li>Torso</li>
+            <li>Neck</li>
+            <li>Shoulders</li>
+            <li>Arms</li>
+            <li>Legs</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Robe</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
+        <requirement>
+          <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Headwrap</li>
+          </requiredDefs>
         </requirement>
       </li>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
@@ -178,9 +205,12 @@
             <li>Shoulders</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Broadwrap</li>
+          </requiredDefs>
         </requirement>
       </li>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>Torso</li>
@@ -189,6 +219,9 @@
             <li>Legs</li>
             <li>Arms</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Burka</li>
+          </requiredDefs>
         </requirement>
       </li>
       <li>
@@ -198,6 +231,9 @@
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_TribalHeaddress</li>
+          </requiredDefs>
         </requirement>
       </li>
       <li>
@@ -206,23 +242,32 @@
           <bodyPartGroupsMatchAny>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_WarMask</li>
+          </requiredDefs>
         </requirement>
       </li>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <disallowedFactionCategoryTags><li>Tribal</li></disallowedFactionCategoryTags>
-        <anyMemeRequired><li MayRequire="Ludeon.RimWorld.Ideology">Transhumanist</li></anyMemeRequired>
+        <anyMemeRequired><li>Transhumanist</li></anyMemeRequired>
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>UpperHead</li>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Slicecap</li>
+          </requiredDefs>
         </requirement>
       </li>
-      <li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">
         <requirement>
           <bodyPartGroupsMatchAny>
             <li>FullHead</li>
           </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_VisageMask</li>
+          </requiredDefs>
         </requirement>
       </li>
     </roleApparelRequirements>

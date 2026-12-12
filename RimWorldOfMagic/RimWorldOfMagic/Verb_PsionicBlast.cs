@@ -36,12 +36,24 @@ namespace TorannMagic
         internal static void Choose(Pawn body,Pawn soul,MightAbility power)
         {
             var job=DefDatabase<JobDef>.GetNamed(Order);
-            bool Available(LocalTargetInfo t) => SpiritHostedMartial.Find(body,soul,Order)==power &&
-                SpiritHostedMartial.Ready(body,power,Order) && Valid(body,power,t);
+            var verb=For(body,power);
+            bool ReadyNow() => SpiritHostedMartial.Find(body,soul,Order)==power &&
+                SpiritHostedMartial.Ready(body,power,Order);
+            bool ValidateClick(LocalTargetInfo t) => ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + Order, power.mightDef?.LabelCap, t, isTravelVariantA: false,
+                    norm => norm.Thing != body);
             Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams,
-                t=>{if(Available(t))body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job,soul,t),Verse.AI.JobTag.Misc);},
-                highlightAction:t=>GenDraw.DrawRadiusRing(body.Position,power.mightDef.MainVerb.range),
-                targetValidator:Available,caster:body);
+                t=>{
+                    if(!ReadyNow())return;
+                    var order=JobMaker.MakeJob(job,soul,t);
+                    if(!Valid(body,power,t))
+                        Compatibility.AbilityTargeting.MarkJobRequiresApproach(order);
+                    body.jobs.TryTakeOrderedJob(order,Verse.AI.JobTag.Misc);
+                },
+                highlightAction:t=>GenDraw.DrawRadiusRing(body.Position,Compatibility.AbilityTargeting.EffectiveRange(verb)),
+                targetValidator:ValidateClick,caster:body,
+                onGuiAction:_=>Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
 
         internal bool Fire(LocalTargetInfo target)

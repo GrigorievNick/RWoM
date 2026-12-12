@@ -302,6 +302,72 @@ Base mitigation: 5</description>
         <postFiringDuration>10</postFiringDuration>
 </ThingDef>
 
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+        <thingClass>AbilityUser.Projectile_AbilityLaser</thingClass>
+		<defName>Projectile_Grapple_I</defName>
+        <label>Grappling Hook</label>
+        <graphicData>
+			<texPath>Spells/grapplinghook</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>Stun</damageDef>
+            <damageAmountBase>6</damageAmountBase>
+            <speed>40</speed>
+        </projectile>
+        <preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>100</preFiringFinalIntensity>
+        <postFiringInitialIntensity>100</postFiringInitialIntensity>
+        <postFiringFinalIntensity>10</postFiringFinalIntensity>
+        <preFiringDuration>30</preFiringDuration>
+        <postFiringDuration>10</postFiringDuration>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+        <thingClass>AbilityUser.Projectile_AbilityLaser</thingClass>
+		<defName>Projectile_Grapple_II</defName>
+        <label>Grappling Hook</label>
+        <graphicData>
+			<texPath>Spells/grapplinghook</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>Stun</damageDef>
+            <damageAmountBase>7</damageAmountBase>
+            <speed>40</speed>
+        </projectile>
+        <preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>100</preFiringFinalIntensity>
+        <postFiringInitialIntensity>100</postFiringInitialIntensity>
+        <postFiringFinalIntensity>10</postFiringFinalIntensity>
+        <preFiringDuration>30</preFiringDuration>
+        <postFiringDuration>10</postFiringDuration>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+        <thingClass>AbilityUser.Projectile_AbilityLaser</thingClass>
+		<defName>Projectile_Grapple_III</defName>
+        <label>Grappling Hook</label>
+        <graphicData>
+			<texPath>Spells/grapplinghook</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>Stun</damageDef>
+            <damageAmountBase>10</damageAmountBase>
+            <speed>40</speed>
+        </projectile>
+        <preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>100</preFiringFinalIntensity>
+        <postFiringInitialIntensity>100</postFiringInitialIntensity>
+        <postFiringFinalIntensity>10</postFiringFinalIntensity>
+        <preFiringDuration>30</preFiringDuration>
+        <postFiringDuration>10</postFiringDuration>
+</ThingDef>
+
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_Grapple</defName>
         <label>Grapple</label>
@@ -319,10 +385,11 @@ Range: 15</description>
             <hasStandardCommand>true</hasStandardCommand>
             <defaultProjectile>Projectile_Grapple</defaultProjectile>
             <abilityDef>TM_Grapple</abilityDef>
-            <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
+            <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
             <targetParams>
                 <canTargetItems>false</canTargetItems>
 				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetLocations>false</canTargetLocations>
             </targetParams>
             <warmupTime>1.0</warmupTime>
@@ -357,12 +424,13 @@ Range: 17</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_Grapple</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Grapple</defaultProjectile>
+            <defaultProjectile>Projectile_Grapple_I</defaultProjectile>
             <abilityDef>TM_Grapple_I</abilityDef>
             <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
             <targetParams>
                 <canTargetItems>false</canTargetItems>
 				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetLocations>false</canTargetLocations>
             </targetParams>
             <warmupTime>0.6</warmupTime>
@@ -398,12 +466,13 @@ Range: 20</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_Grapple</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Grapple</defaultProjectile>
+            <defaultProjectile>Projectile_Grapple_II</defaultProjectile>
             <abilityDef>TM_Grapple_II</abilityDef>
             <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
             <targetParams>
                 <canTargetItems>false</canTargetItems>
 				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetLocations>false</canTargetLocations>
             </targetParams>
             <warmupTime>0.4</warmupTime>
@@ -439,12 +508,13 @@ Range: 23</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_Grapple</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Grapple</defaultProjectile>
+            <defaultProjectile>Projectile_Grapple_III</defaultProjectile>
             <abilityDef>TM_Grapple_III</abilityDef>
             <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
             <targetParams>
                 <canTargetItems>false</canTargetItems>
 				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetLocations>false</canTargetLocations>
             </targetParams>
             <warmupTime>0.2</warmupTime>

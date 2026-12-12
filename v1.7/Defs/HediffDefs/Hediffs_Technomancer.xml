@@ -95,6 +95,7 @@
 
   <HediffDef>
     <defName>TM_TechnoBitHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Techno Bit</label>
 	<description>A small, floating sphere that assists the Technomancer.</description>

@@ -159,7 +159,7 @@ Recharge 41s</description>
       <hasStandardCommand>true</hasStandardCommand>
       <abilityDef>TM_DisablingShot_II</abilityDef>
       <isViolent>true</isViolent>
-      <defaultProjectile>Projectile_DisablingShot</defaultProjectile>
+      <defaultProjectile>Projectile_DisablingShot_II</defaultProjectile>
       <warmupTime>2.1</warmupTime>
       <SecondsToRecharge>41</SecondsToRecharge>
       <range>25</range>
@@ -194,7 +194,7 @@ Recharge 40s</description>
       <hasStandardCommand>true</hasStandardCommand>
       <abilityDef>TM_DisablingShot_III</abilityDef>
       <isViolent>true</isViolent>
-      <defaultProjectile>Projectile_DisablingShot</defaultProjectile>
+      <defaultProjectile>Projectile_DisablingShot_III</defaultProjectile>
       <warmupTime>1.0</warmupTime>
       <SecondsToRecharge>40</SecondsToRecharge>
       <range>27</range>

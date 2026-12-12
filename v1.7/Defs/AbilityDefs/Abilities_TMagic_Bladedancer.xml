@@ -377,7 +377,7 @@ Range: 40</description>
         <staminaCost>0.30</staminaCost>
 		<shouldInitialize>false</shouldInitialize>
 		<efficiencyReductionPercent>.08</efficiencyReductionPercent>
-		<weaponDamageFactor>.4</weaponDamageFactor>
+		<weaponDamageFactor>.6</weaponDamageFactor>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_PhaseStrike</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
@@ -422,7 +422,7 @@ Range: 45</description>
         <staminaCost>0.30</staminaCost>
 		<shouldInitialize>false</shouldInitialize>
 		<efficiencyReductionPercent>.08</efficiencyReductionPercent>
-		<weaponDamageFactor>.4</weaponDamageFactor>
+		<weaponDamageFactor>.6</weaponDamageFactor>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_PhaseStrike</verbClass>
             <hasStandardCommand>true</hasStandardCommand>

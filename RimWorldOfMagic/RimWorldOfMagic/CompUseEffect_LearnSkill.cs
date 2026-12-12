@@ -13,15 +13,32 @@ namespace TorannMagic
                 && pawn.GetCompAbilityUserMight()?.MightData?.MightPowersG.Any(p =>
                     p.learned && p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)) == true;
 
+        private static bool HasMightScrollCapability(Pawn pawn)
+        {
+            if (pawn == null || ClassProgression.CorpseChild.Path(pawn) != null) return false;
+            if (TM_Calc.IsMightUser(pawn) || TM_Calc.IsWayfarer(pawn)) return true;
+            var comp = pawn.GetCompAbilityUserMight();
+            return comp != null && comp.IsMightUser && comp.MightData != null;
+        }
+
+        private static Pawn ResolveSkillLearner(Pawn actor)
+        {
+            if (HasMightScrollCapability(actor)) return actor;
+            if (SpiritHostActivities.Soul(actor) is Pawn soul && HasMightScrollCapability(soul)) return soul;
+            return actor;
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
         {
-            if (ClassProgression.CorpseChild.Path(pawn) != null) return "TM_CorpseChildOnlyBodies".Translate();
-            return AlreadyKnowsGladiatorSprint(pawn)
+            var learner = ResolveSkillLearner(pawn);
+            if (ClassProgression.CorpseChild.Path(learner) != null) return "TM_CorpseChildOnlyBodies".Translate();
+            return AlreadyKnowsGladiatorSprint(learner)
                 ? (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate() : base.CanBeUsedBy(pawn);
         }
 
         public override void DoEffect(Pawn user)
         {
+            user = ResolveSkillLearner(user);
             if (ClassProgression.CorpseChild.Path(user) != null) return;
             if (parent.def?.defName == "SkillOf_Sprint" && ClassProgression.ClassIdentity.TryGetState(user, out var state)
                 && state.Find(ClassProgression.JobDriver_GladiatorInitiation.ClassId) != null)
@@ -37,7 +54,7 @@ namespace TorannMagic
             }
             CompAbilityUserMight comp = user.GetCompAbilityUserMight();
 
-            if (parent.def != null && (TM_Calc.IsMightUser(user) || TM_Calc.IsWayfarer(user)))
+            if (parent.def != null && HasMightScrollCapability(user))
             {
                 List<TraitDef> restrictedTraits = null;
                 if (this.parent.def.HasModExtension<DefModExtension_LearnAbilityRequiredTraits>())
@@ -56,9 +73,10 @@ namespace TorannMagic
                     hasRequiredTrait = false;
                     foreach (TraitDef td in restrictedTraits)
                     {
-                        if (comp.Pawn.story.traits.HasTrait(td))
+                        if (ClassProgression.ClassIdentity.MatchesRequiredScrollTrait(comp.Pawn, td))
                         {
                             hasRequiredTrait = true;
+                            break;
                         }
                     }
                 }
@@ -207,7 +225,7 @@ namespace TorannMagic
                             comp.InitializeSkill();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
-                        else if (parent.def == TorannMagicDefOf.SkillOf_Legion && comp.skill_Legion == false && !user.story.traits.HasTrait(TorannMagicDefOf.Faceless) && comp.Pawn.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                        else if (parent.def == TorannMagicDefOf.SkillOf_Legion && comp.skill_Legion == false && !ClassProgression.ClassIdentity.MatchesRequiredScrollTrait(user, TorannMagicDefOf.Faceless) && comp.Pawn.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
                         {
                             comp.skill_Legion = true;
                             comp.MightData.ReturnMatchingMightPower(TorannMagicDefOf.TM_Legion).learned = true;
@@ -223,7 +241,9 @@ namespace TorannMagic
                         }
                         else if (customSkill != null)
                         {
-                            comp.MightData.ReturnMatchingMightPower(customSkill).learned = true;
+                            var customPower = comp.MightData.ReturnMatchingMightPower(customSkill);
+                            customPower.learned = true;
+                            GrimoireKnowledge.SyncEntry(user, customPower.abilityDef, customPower.level, true);
                             comp.AddPawnAbility(customSkill);
                             comp.InitializeSkill();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);

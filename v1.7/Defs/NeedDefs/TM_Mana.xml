@@ -20,6 +20,7 @@
   
   <HediffDef>
     <defName>TM_MagicUserHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
     <hediffClass>HediffWithComps</hediffClass>
 	<isBad>false</isBad>
     <defaultLabelColor>(0.8, 0.8, 0.35)</defaultLabelColor>

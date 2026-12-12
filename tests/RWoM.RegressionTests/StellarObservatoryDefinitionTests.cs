@@ -61,7 +61,7 @@ internal static class StellarObservatoryDefinitionTests
             XmlInheritance.Resolve();
             var resolved = XmlInheritance.GetResolvedNodeFor(deviceXml.DocumentElement!);
             Check.Equal("Building", resolved.SelectSingleNode("thingClass")!.InnerText, "real inherited building class");
-            Check.Equal(5, resolved.SelectNodes("comps/li")!.Count, "no inherited payment or upkeep components");
+            Check.Equal(6, resolved.SelectNodes("comps/li")!.Count, "no inherited payment or upkeep components");
         }
         finally { XmlInheritance.Clear(); }
         // Device help attaches without research, including salvaged observatories.

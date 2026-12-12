@@ -160,6 +160,27 @@ namespace TorannMagic
                 if (HasTrait(comp.Pawn, "Warlock")) return data.MagicPowersWD.FirstOrDefault(p => Matches(p.TMabilityDefs, family.TMabilityDefs)) ?? family;
                 if (HasTrait(comp.Pawn, "Succubus")) return data.MagicPowersSD.FirstOrDefault(p => Matches(p.TMabilityDefs, family.TMabilityDefs)) ?? family;
             }
+            if (ability == TorannMagicDefOf.TM_ChainLightning)
+            {
+                if (ClassProgression.ClassIdentity.IsShaman(comp.Pawn) || HasTrait(comp.Pawn, "TM_Shaman"))
+                    return data.MagicPowersShaman.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+                if (ClassProgression.ClassIdentity.IsLightningMage(comp.Pawn) || HasTrait(comp.Pawn, "StormBorn"))
+                    return data.MagicPowersSB.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+            }
+            if (ability == TorannMagicDefOf.TM_Sentinel)
+            {
+                if (ClassProgression.ClassIdentity.IsGeomancer(comp.Pawn) || HasTrait(comp.Pawn, "Geomancer"))
+                    return data.MagicPowersG.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+                if (ClassProgression.ClassIdentity.IsSummoner(comp.Pawn) || HasTrait(comp.Pawn, "Summoner"))
+                    return data.MagicPowersS.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+            }
+            if (ability == TorannMagicDefOf.TM_Heal)
+            {
+                if (ClassProgression.ClassIdentity.IsPriest(comp.Pawn) || HasTrait(comp.Pawn, "Priest"))
+                    return data.MagicPowersPR.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+                if (ClassProgression.ClassIdentity.IsPaladin(comp.Pawn) || HasTrait(comp.Pawn, "Paladin"))
+                    return data.MagicPowersP.FirstOrDefault(p => p.TMabilityDefs.Contains(ability)) ?? family;
+            }
             return family;
         }
 
@@ -303,7 +324,7 @@ namespace TorannMagic
         {
             // Learned magic ranks inherit the first tier's initialization policy,
             // matching the staged progression restore path.
-            var initial = comp is CompAbilityUserMagic ? family.FirstOrDefault() : current;
+            var initial = family?.FirstOrDefault() ?? current;
             if ((initial as TMAbilityDef)?.shouldInitialize == true || (current as TMAbilityDef)?.shouldInitialize == true)
                 AddRuntimeAbility(comp, current);
             foreach (var ability in family.OfType<TMAbilityDef>())
@@ -389,6 +410,8 @@ namespace TorannMagic
         {
             if (ClassProgression.ClassSpellAccess.RestoreLearned(comp)) return;
             var classes = MagicClasses(comp.Pawn, comp.MagicData);
+            SyncClassicStandaloneScrollOwners(comp);
+            RestoreEmptyClassicFullTome(comp, classes);
             RestoreEmptyClassicMagicStarter(comp, classes);
             if (newData)
                 foreach (var saved in comp.AbilityData.Powers.ToList())
@@ -455,6 +478,115 @@ namespace TorannMagic
             comp.Pawn.GetComp<ClassProgression.CompClassProgression>()?.State == null &&
             !comp.AbilityData.Powers.Any(p => p?.Def != null);
 
+        private static readonly HashSet<string> ClassicTomeLockedAbilityDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "TM_Firestorm",
+            "TM_Blizzard",
+            "TM_EyeOfTheStorm",
+            "TM_FoldReality",
+            "TM_HolyWrath",
+            "TM_SummonPoppi",
+            "TM_RegrowLimb",
+            "TM_LichForm",
+            "TM_DeathBolt",
+            "TM_Resurrection",
+            "TM_BattleHymn",
+            "TM_Scorn",
+            "TM_PsychicShock",
+            "TM_Meteor",
+            "TM_OrbitalStrike",
+            "TM_TechnoBit",
+            "TM_TechnoTurret",
+            "TM_TechnoWeapon",
+            "TM_BloodMoon",
+            "TM_Shapeshift",
+            "TM_Recall"
+        };
+
+        private static bool IsClassicTomeLockedPower(MagicPower power)
+        {
+            if (power == null || power.requiresScroll) return true;
+            return power.TMabilityDefs != null && power.TMabilityDefs.Any(d => d?.defName != null && ClassicTomeLockedAbilityDefs.Contains(d.defName));
+        }
+
+        private static void SyncClassicStandaloneScrollOwners(CompAbilityUserMagic comp)
+        {
+            var data = comp?.MagicData;
+            if (data == null) return;
+            if (comp.spell_Sunlight && TorannMagicDefOf.TM_Sunlight != null)
+            {
+                var sunlight = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sunlight));
+                if (sunlight != null && !sunlight.learned)
+                {
+                    sunlight.learned = true;
+                    if (!comp.spell_PowerNode && !data.EditorSkillsConfigured && TorannMagicDefOf.TM_PowerNode != null)
+                    {
+                        var powerNode = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_PowerNode));
+                        if (powerNode != null && powerNode.learned)
+                        {
+                            powerNode.learned = false;
+                            RemoveRuntime(comp, new HashSet<AbilityDef>(powerNode.TMabilityDefs));
+                        }
+                    }
+                }
+            }
+            if (comp.spell_Extinguish && TorannMagicDefOf.TM_Extinguish != null)
+            {
+                var extinguish = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Extinguish));
+                if (extinguish != null) extinguish.learned = true;
+            }
+        }
+
+        private static void RestoreEmptyClassicFullTome(CompAbilityUserMagic comp, List<ClassEntry> classes)
+        {
+            if (comp?.MagicData == null || comp.MagicData.EditorSkillsConfigured) return;
+            if (comp.Pawn?.GetComp<ClassProgression.CompClassProgression>()?.State != null) return;
+            if (TorannMagicDefOf.TM_Uncertainty == null || comp.Pawn?.health?.hediffSet?.HasHediff(TorannMagicDefOf.TM_Uncertainty, false) != true) return;
+            if (HasTrait(comp.Pawn, "TM_Wanderer")) return;
+            var powers = classes.SelectMany(c => c.Abilities).Select(a => PreferredMagicOwner(comp, a))
+                .Where(p => p != null).Distinct().ToList();
+            if (powers.Count == 0 || powers.Any(p => p.learned)) return;
+            if (HasTrait(comp.Pawn, "ChaosMage"))
+            {
+                var tradition = comp.MagicData.MagicPowersCM.FirstOrDefault(x => x.GetAbilityDef(0) == TorannMagicDefOf.TM_ChaosTradition);
+                if (tradition != null) tradition.learned = true;
+                if (comp.chaosPowers == null || comp.chaosPowers.Count == 0)
+                    TM_Calc.AssignChaosMagicPowers(comp, !comp.Pawn.IsColonist);
+                return;
+            }
+            foreach (var power in powers)
+            {
+                if (IsClassicTomeLockedPower(power)) continue;
+                power.learned = true;
+                if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Rainmaker)) comp.spell_Rain = true;
+                else if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink)) comp.spell_Blink = true;
+                else if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Teleport)) comp.spell_Teleport = true;
+                else if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Heal) && HasTrait(comp.Pawn, "Paladin")) comp.spell_Heal = true;
+                else if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_SummonMinion)) comp.spell_SummonMinion = true;
+                else if (power.TMabilityDefs.Contains(TorannMagicDefOf.TM_EnchantedBody))
+                {
+                    comp.spell_EnchantedAura = true;
+                    var aura = comp.MagicData.MagicPowersStandalone.FirstOrDefault(x => x.GetAbilityDef(0) == TorannMagicDefOf.TM_EnchantedAura);
+                    if (aura != null) aura.learned = true;
+                }
+            }
+            if (HasTrait(comp.Pawn, "TM_Golemancer")
+                && powers.Any(p => p.learned && p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Branding)))
+            {
+                var brandDefs = TM_Data.BrandList();
+                var unlearnedBrands = comp.MagicData.AllMagicPowers
+                    .Where(p => p != null && !p.learned && p.abilityDef is TMAbilityDef ad && brandDefs.Contains(ad))
+                    .ToList();
+                int toGrant = Math.Min(2, unlearnedBrands.Count);
+                for (int i = 0; i < toGrant; i++)
+                {
+                    var picked = unlearnedBrands.RandomElement();
+                    picked.learned = true;
+                    unlearnedBrands.Remove(picked);
+                }
+            }
+        }
+
         private static void RestoreEmptyClassicMagicStarter(CompAbilityUserMagic comp, List<ClassEntry> classes)
         {
             if (comp.MagicData.EditorSkillsConfigured) return;
@@ -499,7 +631,7 @@ namespace TorannMagic
         }
 
         public static bool HasSavedMagicProgression(MagicData data) => data != null &&
-            (data.initialized || data.MagicUserLevel != 0 || data.MagicUserXP != 0 || data.MagicAbilityPoints != 0 ||
+            (data.initialized || data.MagicUserLevel != 0 || data.MagicUserXP > 1 || data.MagicAbilityPoints != 0 ||
              data.AllMagicPowers.Any(p => p.level != 0 || p.learned) || data.AllMagicPowerSkills.Any(s => s.level != 0));
 
         public static bool IsMagicPowerAuthorized(CompAbilityUserMagic comp, MagicPower power)
@@ -537,7 +669,7 @@ namespace TorannMagic
         // Custom powers with upgrade records live outside CustomStandalone even
         // when they are shared scroll spells (for example Kure Magic Training).
         // Do not recover a former class's spell merely because its learned bit remains.
-        private static bool IsIndependentCustomCantrip(CompAbilityUserMagic comp, MagicPower power)
+        internal static bool IsIndependentCustomCantrip(CompAbilityUserMagic comp, MagicPower power)
         {
             var data = comp.MagicData;
             if (!data.MagicPowersCustom.Contains(power) ||

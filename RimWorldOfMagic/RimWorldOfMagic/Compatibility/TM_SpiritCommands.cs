@@ -17,8 +17,7 @@ namespace TorannMagic.Compatibility
         {
             // Match the exact hediff consumed by RemovePossession, not a trait or
             // a class-data marker that may survive after possession has ended.
-            Hediff hediff = pawn?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_SpiritPossessionHD);
-            HediffComp_SpiritPossession possession = hediff?.TryGetComp<HediffComp_SpiritPossession>();
+            HediffComp_SpiritPossession possession = SpiritSkillProjection.CachedComp(pawn);
             Pawn spirit = possession?.SpiritPawn;
             return spirit != null && !spirit.Destroyed && spirit != pawn && possession.parent?.pawn == pawn
                 && possession.GetDirectlyHeldThings()?.Contains(spirit) == true ? possession : null;

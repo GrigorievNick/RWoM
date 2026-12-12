@@ -31,6 +31,7 @@ namespace TorannMagic.ClassProgression
             ("TM_SpiritPurify", () => TorannMagicDefOf.TM_Purify, typeof(Verb_Purify)),
             ("TM_SpiritRegenerate", () => TorannMagicDefOf.TM_Regenerate, typeof(Verb_Regenerate)),
             ("TM_SpiritCureDisease", () => TorannMagicDefOf.TM_CureDisease, typeof(Verb_CureDisease)),
+            ("TM_SpiritCallAnimalsSkill", () => TorannMagicDefOf.TM_CallAnimalsSkill, typeof(Verb_CallAnimals)),
             ("TM_SpiritRegrowLimb", () => TorannMagicDefOf.TM_RegrowLimb, typeof(Verb_RegrowLimb)),
             ("TM_SpiritBestowMight", () => TorannMagicDefOf.TM_BestowMight, typeof(Projectile_SpiritNativeAbility)),
             ("TM_SpiritBestowMight_I", () => TorannMagicDefOf.TM_BestowMight_I, typeof(Projectile_SpiritNativeAbility)),
@@ -262,7 +263,7 @@ namespace TorannMagic.ClassProgression
         private static bool DeathBolt(TMAbilityDef def) => def?.MainVerb?.verbClass == typeof(Effect_DeathBolt)
             && def.MainVerb.defaultProjectile?.thingClass == typeof(Projectile_HostedDeathBolt);
 
-        internal static bool IsBurst(TMAbilityDef def) => DeathBolt(def) || def?.MainVerb?.verbClass == typeof(Effect_LightLance) || def?.MainVerb?.verbClass == typeof(Verb_LightBurst) || def?.MainVerb?.verbClass == typeof(Verb_UseAbility_TrueBurst)
+        internal static bool IsBurst(TMAbilityDef def) => DeathBolt(def) || def?.MainVerb?.verbClass == typeof(Effect_LightLance) || def?.MainVerb?.verbClass == typeof(Verb_LightBurst) || (def?.MainVerb?.verbClass == typeof(Verb_Meteor) && def.MainVerb.burstShotCount > 1) || def?.MainVerb?.verbClass == typeof(Verb_UseAbility_TrueBurst)
             && (def.MainVerb.defaultProjectile?.thingClass == typeof(Projectile_SpiritMissile)
                 || def.MainVerb.defaultProjectile?.thingClass == typeof(Projectile_SpiritRay) && def.MainVerb.burstShotCount > 1);
 
@@ -322,7 +323,7 @@ namespace TorannMagic.ClassProgression
             return cost >= 0 && (paidBurst ? IsBurst(def) : power.MagicUser.Mana.CurLevel >= cost);
         }
 
-        private static bool CanTarget(Pawn body, MagicAbility power, LocalTargetInfo target, bool paidBurst = false)
+        private static bool IntrinsicTarget(Pawn body, MagicAbility power, LocalTargetInfo target, bool paidBurst = false)
         {
             if (power?.magicDef.MainVerb.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)
                 return Ready(body, power) && target.Thing == body && power.magicDef.MainVerb.targetParams.canTargetSelf;
@@ -346,8 +347,8 @@ namespace TorannMagic.ClassProgression
             if (power.magicDef == TorannMagicDefOf.TM_LivingWall && Verb_LivingWall.Segment(body,target) == null) return false;
             if (power.magicDef == TorannMagicDefOf.TM_EnchanterStone && Verb_EnchanterStone.Source(body, power.Pawn, target) == null) return false;
             if (power.magicDef == TorannMagicDefOf.TM_Transmutate && Verb_Transmutate.Source(body, power.Pawn, target) == null) return false;
-            if (power.magicDef == TorannMagicDefOf.TM_Sentinel && target.Cell.GetFirstBuilding(body.Map) is Building existing &&
-                (!(existing is Building_TMSentinel) || !power.MagicUser.summonedSentinels.Contains(existing))) return false;
+            if (power.magicDef == TorannMagicDefOf.TM_Sentinel &&
+                !Compatibility.AbilityTargeting.CanTargetSentinelCell(body, body.Map, target.Cell, out _)) return false;
             if (power.magicDef == TorannMagicDefOf.TM_RaiseUndead &&
                 !Projectile_RaiseUndead.HasHostedTarget(body.Map, target.Cell, power.magicDef.MainVerb.defaultProjectile)) return false;
             if (power.magicDef.MainVerb.defaultProjectile?.thingClass == typeof(Projectile_CorpseExplosion) &&
@@ -359,14 +360,26 @@ namespace TorannMagic.ClassProgression
             var verb = PhysicalVerb(body, power);
             if (verb is Verb_Brand brand && !brand.Accepts(body,target.Pawn)) return false;
             if (verb is ISpiritCorpseConsumer consumer && !consumer.HasConsumableTarget(target)) return false;
-            return verb.CanHitTargetFrom(body.Position, target);
+            return true;
         }
+
+        private static bool CanTarget(Pawn body, MagicAbility power, LocalTargetInfo target, bool paidBurst = false)
+        {
+            if (power?.magicDef.MainVerb.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)
+                return Ready(body, power) && target.Thing == body && power.magicDef.MainVerb.targetParams.canTargetSelf;
+            if (!IntrinsicTarget(body, power, target, paidBurst)) return false;
+            return PhysicalVerb(body, power).CanHitTargetFrom(body.Position, target);
+        }
+
+        internal static Verb_UseAbility CreatePhysicalVerb(Pawn body, MagicAbility power) => PhysicalVerb(body, power);
 
         private static Verb_UseAbility PhysicalVerb(Pawn body, MagicAbility power)
         {
             var props = power.magicDef.MainVerb;
             var verb = (Verb_UseAbility)Activator.CreateInstance(props.verbClass);
             verb.caster = body;
+            verb.verbTracker = body?.verbTracker;
+            Compatibility.AbilityTargeting.EnsureVerbTracker(verb, body);
             verb.verbProps = props;
             verb.Ability = power;
             return verb;
@@ -401,27 +414,45 @@ namespace TorannMagic.ClassProgression
             var def = Spell(job);
             var power = Find(body, soul, def);
             if (power == null) return null;
-            void Order(LocalTargetInfo target)
+            bool isTravel = def.MainVerb.AbilityTargetCategory != AbilityTargetCategory.TargetSelf &&
+                (def == TorannMagicDefOf.TM_Scorn || def == TorannMagicDefOf.TM_ValiantCharge ||
+                 def.MainVerb.verbClass == typeof(Verb_LightSkip) || Odyssey.ManualTravelSafety.IsTravel(power) ||
+                 DemonBondTravel.Applies(power) || Compatibility.AbilityTargeting.IsNoApproachTravelType(def.MainVerb?.verbClass));
+            void Order(LocalTargetInfo rawTarget)
             {
                 var map = body.Map;
-                bool Valid() => body.Spawned && body.Map == map && body.CurJobDef != job && CanTarget(body, Find(body, soul, def), target);
-                if (!Valid())
+                var curPower = Find(body, soul, def);
+                var physVerb = curPower != null && def.MainVerb.AbilityTargetCategory != AbilityTargetCategory.TargetSelf
+                    ? PhysicalVerb(body, curPower) : null;
+                var target = physVerb != null ? Compatibility.AbilityTargeting.NormalizeOrderTarget(physVerb, rawTarget) : rawTarget;
+                bool ValidImmediate() => body.Spawned && body.Map == map && body.CurJobDef != job && CanTarget(body, Find(body, soul, def), target);
+                bool needsApproach = false;
+                if (!ValidImmediate())
                 {
-                    Messages.Message("TM_SpiritRebirthCastUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
-                    return;
+                    if (isTravel || def.MainVerb.AbilityTargetCategory == AbilityTargetCategory.TargetSelf ||
+                        body?.Spawned != true || body.Map != map || body.CurJobDef == job || curPower == null ||
+                        !IntrinsicTarget(body, curPower, target) ||
+                        !Compatibility.AbilityTargeting.TryFindApproachCastPosition(body, physVerb, target, out _))
+                    {
+                        Messages.Message("TM_SpiritRebirthCastUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                    needsApproach = true;
                 }
                 var order = JobMaker.MakeJob(job, target, soul);
+                if (needsApproach)
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(order);
                 if (def == TorannMagicDefOf.TM_IncitePassion) Verb_IncitePassion.BindSelection(order, power.MagicUser.incitePassionSkill?.def.defName);
                 if (def == TorannMagicDefOf.TM_EnchantWeapon) order.targetC = target.Pawn.equipment.Primary;
                 if (def == TorannMagicDefOf.TM_LivingWall) order.targetC = Verb_LivingWall.Segment(body,target);
                 if (def == TorannMagicDefOf.TM_EnchanterStone) order.targetC = Verb_EnchanterStone.Source(body, soul, target);
                 if (def == TorannMagicDefOf.TM_Transmutate) order.targetC = Verb_Transmutate.Source(body, soul, target);
                 void Submit() => body.jobs.TryTakeOrderedJob(order, JobTag.Misc);
-                if (def == TorannMagicDefOf.TM_Scorn) Verb_Scorn.Submit(body,order,target,true,Valid,() => body.jobs.TryTakeOrderedJob(order, JobTag.Misc));
+                if (def == TorannMagicDefOf.TM_Scorn) Verb_Scorn.Submit(body,order,target,true,ValidImmediate,() => body.jobs.TryTakeOrderedJob(order, JobTag.Misc));
                 else if (DemonBondTravel.Applies(power))
-                    DemonBondTravel.Submit(body, power, order, true, Valid, Submit);
+                    DemonBondTravel.Submit(body, power, order, true, ValidImmediate, Submit);
                 else if (def == TorannMagicDefOf.TM_ValiantCharge || def.MainVerb.verbClass == typeof(Verb_LightSkip) || Odyssey.ManualTravelSafety.IsTravel(power))
-                    Odyssey.ManualTravelSafety.Submit(body, order, map, target.Cell, true, Valid, Submit);
+                    Odyssey.ManualTravelSafety.Submit(body, order, map, target.Cell, true, ValidImmediate, Submit);
                 else Submit();
             }
             Command_Action command = def == TorannMagicDefOf.TM_IncitePassion
@@ -435,7 +466,7 @@ namespace TorannMagic.ClassProgression
                     ? PhysicalVerb(body, power) : null;
                 Verse.Find.Targeter.BeginTargeting(def.MainVerb.targetParams, Order, highlightAction: target => {
                     if (!body.Spawned) return;
-                    GenDraw.DrawRadiusRing(body.Position, def.MainVerb.range);
+                    GenDraw.DrawRadiusRing(body.Position, Compatibility.AbilityTargeting.EffectiveRange(def.MainVerb));
                     if (!target.IsValid || !target.Cell.InBounds(body.Map)) return;
                     var area = def.MainVerb.TargetAoEProperties;
                     if (area?.showRangeOnSelect == true)
@@ -447,7 +478,16 @@ namespace TorannMagic.ClassProgression
                         if (radius > 0f && center.IsValid) GenDraw.DrawRadiusRing(center,radius);
                     }
                 },
-                targetValidator: target => CanTarget(body, Find(body,soul,def), target), caster: body);
+                targetValidator: target => {
+                    var curPower = Find(body, soul, def);
+                    if (curPower == null || !Ready(body, curPower)) return false;
+                    var physVerb = PhysicalVerb(body, curPower);
+                    return Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                        body, physVerb, "spiritBolt:" + job.defName, def.LabelCap, target, isTravel,
+                        norm => IntrinsicTarget(body, curPower, norm));
+                },
+                caster: body,
+                onGuiAction: _ => Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
             };
             if (body.CurJobDef == job || !Ready(body, power)) command.Disable("TM_SpiritRebirthCastUnavailable".Translate());
             return command;
@@ -516,8 +556,9 @@ namespace TorannMagic.ClassProgression
                     props.AbilityTargetCategory != AbilityTargetCategory.TargetAoE && !(target.Thing is Pawn { Dead: false }))
                     return false;
                 var soundPosition = new TargetInfo(body.Position, body.Map);
-                if (!direct.CastFromHost(target)) return false;
-                if (!travel && !(direct is Verb_SummonDemon) && !DemonBondTravel.Applies(power) && !(direct is Verb_FoldReality) && !(direct is Verb_LightSkipGlobal)) power.PayForAttempt(body);
+                bool castOk = direct is Verb_Meteor meteor ? meteor.CastHostedBurstShot(target, paidBurst) : direct.CastFromHost(target);
+                if (!castOk) return false;
+                if (!paidBurst && !travel && !(direct is Verb_SummonDemon) && !DemonBondTravel.Applies(power) && !(direct is Verb_FoldReality) && !(direct is Verb_LightSkipGlobal)) power.PayForAttempt(body);
                 props.soundCast?.PlayOneShot(soundPosition);
                 return true;
             }
@@ -570,7 +611,7 @@ namespace TorannMagic.ClassProgression
             if (shot is Projectile_DemonField projected) DemonTrials.BindHosted(projected,verb);
             if (shot is Projectile_Encase field) GeomancerTrials.StampHosted(field, power);
             if (shot is Projectile_IgniteBlood fire) BloodMageTrials.StampHosted(fire, power);
-            if (shot is Projectile_HostedShadowBolt) Effect_ShadowBolt.SpawnOrb(body,power.Pawn,target);
+            if (shot is Projectile_HostedShadowBolt) Effect_ShadowBolt.SpawnOrb(body, power.Pawn, target, props.defaultProjectile?.projectile?.GetDamageAmount(1, null) ?? -1);
             if (shot is Projectile_HostedDeathBolt) Effect_DeathBolt.SpawnOrb(body, power.Pawn, target);
             if (shot is Projectile_SpiritMissile) ArcanistTrials.StampHostedMissile(shot, power);
             if (shot is Projectile_LightningCloud) LightningTrials.StampHosted(shot, power, LightningTrials.Spell.Cloud);
@@ -602,6 +643,7 @@ namespace TorannMagic.ClassProgression
     public sealed class JobDriver_SpiritBolt : JobDriver
     {
         private bool attempted;
+        private bool approachEvaluated, hasApproachToil;
         private int shotsFired, nextShotTick;
         internal int PaidShots => shotsFired;
         internal void FinishSeries(int count) => shotsFired = count;
@@ -621,11 +663,25 @@ namespace TorannMagic.ClassProgression
             Scribe_Values.Look(ref shotsFired,"shotsFired");
             Scribe_Values.Look(ref nextShotTick,"nextShotTick");
             Scribe_Deep.Look(ref flashes, "TM_lightBurstSeries");
+            Scribe_Values.Look(ref approachEvaluated, "tmSpiritBoltApproachEval");
+            Scribe_Values.Look(ref hasApproachToil, "tmSpiritBoltHasApproach");
         }
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            if (!approachEvaluated)
+            {
+                approachEvaluated = true;
+                hasApproachToil = Compatibility.AbilityTargeting.ConsumeJobRequiresApproach(job);
+            }
             var def = SpiritHostedBolt.Spell(job.def);
             this.FailOn(() => SpiritHostedBolt.Find(pawn, job.targetB.Pawn, def) == null);
+            if (hasApproachToil)
+            {
+                yield return Compatibility.AbilityTargeting.MakeApproachCastPositionToil(
+                    () => SpiritHostedBolt.Find(pawn, job.targetB.Pawn, def) is MagicAbility p ? SpiritHostedBolt.CreatePhysicalVerb(pawn, p) : null,
+                    () => job.targetA,
+                    () => true);
+            }
             var wait = Toils_General.Wait(1);
             wait.initAction = () => ticksLeftThisToil = TorannMagic.ClassProgression.InfiniteCombat.BeginPreparation(SpiritHostedBolt.Find(pawn,job.targetB.Pawn,def), Mathf.Max(1,
                 GenTicks.SecondsToTicks(def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier)));

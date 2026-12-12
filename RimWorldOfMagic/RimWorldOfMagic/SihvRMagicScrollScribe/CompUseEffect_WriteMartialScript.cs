@@ -30,6 +30,11 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 tempPod = TorannMagicDefOf.BookOfShadow;
                 this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
             }
+            else if (parent.def != null && TryResolveBetaMartialBook(user, out var betaMartialBook))
+            {
+                tempPod = betaMartialBook;
+                this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+            }
             else if(parent.def != null && comp != null && comp.customClass != null)
             {
                 tempPod = comp.customClass.fullScript;
@@ -80,7 +85,7 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 tempPod = ThingDef.Named("BookOfCommander");
                 this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
             }
-            else if (parent.def != null && (user.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy) || user.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || user.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier)))
+            else if (parent.def != null && (user.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy) || user.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || user.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier) || IsBetaRandomMartialScribe(user)))
             {
                 int attempt = 0;
                 
@@ -226,5 +231,59 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 SihvSpawnThings.SpawnThingDefOfCountAt(tempPod, 1, new TargetInfo(currentPos, map));
             }
         }
+
+        internal static bool TryResolveBetaMartialBook(Pawn user, out ThingDef book)
+        {
+            book = null;
+            if (!ClassProgression.ClassProgressionFeature.Enabled || user == null ||
+                !ClassProgression.ClassIdentity.TryGetState(user, out var state))
+            {
+                return false;
+            }
+
+            foreach (var discipline in state.Disciplines)
+            {
+                if (discipline == null || discipline.Domain != ClassProgression.DisciplineDomain.Might)
+                {
+                    continue;
+                }
+
+                string defName = discipline.ClassId switch
+                {
+                    "rwom.gladiator" => "BookOfGladiator",
+                    "rwom.sniper" => "BookOfSniper",
+                    "rwom.bladedancer" => "BookOfBladedancer",
+                    "rwom.ranger" => "BookOfRanger",
+                    "rwom.faceless" => "BookOfFaceless",
+                    "rwom.psionic" => "BookOfPsionic",
+                    "rwom.deathknight" => "BookOfDeathKnight",
+                    "rwom.monk" => "BookOfMonk",
+                    "rwom.commander" => "BookOfCommander",
+                    "rwom.apothecary" => "BookOfApothecary",
+                    _ => null
+                };
+
+                if (defName != null)
+                {
+                    book = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+                }
+                else if (ClassProgression.CustomClassProgression.IsCustomProfileId(discipline.ClassId))
+                {
+                    book = ClassProgression.CustomClassProgression.FindClassByProfileId(discipline.ClassId)?.fullScript;
+                }
+
+                if (book != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        internal static bool IsBetaRandomMartialScribe(Pawn user) =>
+            ClassProgression.ClassProgressionFeature.Enabled && user != null &&
+            ClassProgression.ClassIdentity.TryGetState(user, out var state) &&
+            (state.Vocation & ClassProgression.Vocation.Warrior) != 0;
     }
 }

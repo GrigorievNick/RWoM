@@ -417,6 +417,7 @@ namespace TorannMagic.ModOptions
         {
             try
             {
+                ClassProgression.ClassIdentity.StoredComponent(pawn)?.ResetAllProgression();
                 TM_DebugTools.RemoveClassTrait(pawn);
                 if (pawn.health != null && pawn.health.hediffSet != null)
                 {
@@ -551,7 +552,7 @@ namespace TorannMagic.ModOptions
                 bool addMagicComp = false;
                 bool addMightComp = false;
                 CompAbilityUserMagic compMagic = pawn.GetCompAbilityUserMagic();
-                if(compMagic != null && compMagic.IsMagicUser)
+                if(compMagic != null && (compMagic.IsMagicUser || compMagic.ExistingMagicData != null))
                 {
                     RemoveMagicComp(compMagic);
                     try
@@ -565,7 +566,7 @@ namespace TorannMagic.ModOptions
                     }
                 }
                 CompAbilityUserMight compMight = pawn.GetCompAbilityUserMight();
-                if(compMight != null && compMight.IsMightUser)
+                if(compMight != null && (compMight.IsMightUser || compMight.ExistingMightData != null))
                 {
                     RemoveMightComp(compMight);
                     try
@@ -578,6 +579,7 @@ namespace TorannMagic.ModOptions
                         Compatibility.TM_Log.Warning("Classes", "failed to remove might comp");
                     }
                 }
+                ClassProgression.ClassIdentity.StoredComponent(pawn)?.ResetAllProgression();
                 if (pawn.story != null && pawn.story.traits != null)
                 {
                     RemoveClassTrait(pawn);
@@ -602,6 +604,25 @@ namespace TorannMagic.ModOptions
                     pawn.AllComps.Add(compMight);
                     TM_Calc.InvalidateCompCache(pawn);
                 }
+                TM_ClassGenes.SyncClassGenes(pawn);
+                var knowledge = AbilityKnowledgeComp.FromPawn(pawn);
+                if (knowledge != null)
+                {
+                    knowledge.ReplaceForEditor(new List<SpellKnowledge>());
+                }
+                if (pawn.abilities?.abilities != null)
+                {
+                    for (int i = pawn.abilities.abilities.Count - 1; i >= 0; i--)
+                    {
+                        if (pawn.abilities.abilities[i]?.def is TMBridgeAbilityDef bridgeDef)
+                            pawn.abilities.RemoveAbility(bridgeDef);
+                    }
+                }
+                VanillaBridgeSync.Sync(pawn);
+                Utils.TM_PawnTracker.ResolveComps(pawn);
+                pawn.needs?.AddOrRemoveNeedsAsAppropriate();
+                pawn.Notify_DisabledWorkTypesChanged();
+                pawn.skills?.Notify_SkillDisablesChanged();
                 TM_ClassGenes.SyncClassGenes(pawn);
                 //if (addMagicComp || addMightComp)
                 //{
@@ -628,7 +649,10 @@ namespace TorannMagic.ModOptions
                         hd.def == TorannMagicDefOf.TM_ShadowSlayerCloakHD || hd.def == TorannMagicDefOf.TM_ManaShieldHD || hd.def == TorannMagicDefOf.TM_BlurHD ||  hd.def == TorannMagicDefOf.TM_InvisibilityHD ||
                         hd.def == TorannMagicDefOf.TM_HediffFightersFocus || hd.def == TorannMagicDefOf.TM_HediffThickSkin || hd.def == TorannMagicDefOf.TM_HediffStrongBack || hd.def == TorannMagicDefOf.TM_HediffGearRepair ||
                         hd.def == TorannMagicDefOf.TM_HediffHeavyBlow || hd.def == TorannMagicDefOf.TM_BurningFuryHD || hd.def == TorannMagicDefOf.TM_CursedHD ||
-                        hd.def == TorannMagicDefOf.TM_SpiritPossessorHD || hd.def == TorannMagicDefOf.TM_SpiritPossessionHD)
+                        hd.def == TorannMagicDefOf.TM_SpiritPossessorHD || hd.def == TorannMagicDefOf.TM_SpiritPossessionHD ||
+                        hd is ClassProgression.Hediff_ClassDiscipline ||
+                        hd.def == TorannMagicDefOf.TM_HateHD_I || hd.def == TorannMagicDefOf.TM_HateHD_II || hd.def == TorannMagicDefOf.TM_HateHD_III ||
+                        hd.def == TorannMagicDefOf.TM_ApothecaryHerbsHD)
                     {
                         rhd.Add(hd);
                     }
@@ -677,6 +701,14 @@ namespace TorannMagic.ModOptions
             if(pawn.story.traits.HasTrait(TorannMagicDefOf.TM_CursedTD))
             {
                 pawn.story.traits.RemoveTrait(pawn.story.traits.GetTrait(TorannMagicDefOf.TM_CursedTD));
+            }
+            for (int j = pawn.story.traits.allTraits.Count - 1; j >= 0; j--)
+            {
+                Trait t = pawn.story.traits.allTraits[j];
+                if (t?.def?.defName != null && t.def.defName.StartsWith("TM_Vocation", StringComparison.Ordinal))
+                {
+                    pawn.story.traits.RemoveTrait(t);
+                }
             }
         }
 

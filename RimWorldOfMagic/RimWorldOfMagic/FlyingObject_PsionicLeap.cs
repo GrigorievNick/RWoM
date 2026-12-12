@@ -347,14 +347,13 @@ namespace TorannMagic
 
         public void SearchForTargets(IntVec3 center, float radius, Map map)
         {
-            Pawn victim = null;
-            IntVec3 curCell;
-            IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(center, radius, true);
-            for (int i = 0; i < targets.Count(); i++)
+            if (map == null) return;
+            int cellCount = GenRadial.NumCellsInRadius(radius);
+            for (int i = 0; i < cellCount; i++)
             {
-                victim = null;
-                curCell = targets.ToArray<IntVec3>()[i];
-                if (curCell.InBoundsWithNullCheck(this.Map) && curCell.IsValid)
+                Pawn victim = null;
+                IntVec3 curCell = center + GenRadial.RadialPattern[i];
+                if (curCell.InBoundsWithNullCheck(map) && curCell.IsValid)
                 {
                     victim = curCell.GetFirstPawn(map);
                 }
@@ -364,7 +363,6 @@ namespace TorannMagic
                     DamageInfo dinfo = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_PsionicInjury, Rand.Range(8,12) + (2 * this.effVal), 0, (float)-1, this.pawn, null, null, DamageInfo.SourceCategory.ThingOrUnknown);
                     victim.TakeDamage(dinfo);                    
                 }
-                targets.GetEnumerator().MoveNext();
             }
         }
 

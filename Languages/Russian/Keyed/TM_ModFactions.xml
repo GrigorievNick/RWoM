@@ -6,4 +6,20 @@
   <TM_ModFactionTechDefault>По умолчанию ({0})</TM_ModFactionTechDefault>
   <TM_ModFactionTechAllMedieval>Все видимые — Средневековье</TM_ModFactionTechAllMedieval>
   <TM_ModFactionTechHidden>Скрытая</TM_ModFactionTechHidden>
+
+  <TM_FactionOptionsWeightsSubtitle>Настройте общую частоту магов и бойцов для каждой фракции или нажмите «Классы...», чтобы задать веса появления отдельных классов внутри фракции.</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>Показать скрытые фракции</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>Классы...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>Классы ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>Авто-пресет классов по техуровню</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>Сбросить веса классов</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>Веса классов: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>Задайте относительные веса появления классов в этой фракции (0.0x — не появляется, 1.0x — обычный вес, до 5.0x). Классы, отключённые глобально в настройках классов, остаются отключёнными.</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>Все 1.0x (Сброс)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>Все 0.0x (Очистить)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>Тех-пресет ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>Копир.</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>Вставить</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>Выкл (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>Откл. глобально</TM_FactionClassWeightsGlobalOff>
 </LanguageData>

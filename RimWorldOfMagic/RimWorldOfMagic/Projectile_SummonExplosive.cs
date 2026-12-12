@@ -79,34 +79,30 @@ namespace TorannMagic
             {
                 duration += (verVal * 7200);
                 duration = (int)(duration * (source?.Scale ?? comp.arcaneDmg));
-                arg_pos_1 = centerCell;
-
-                if ((arg_pos_1.IsValid && arg_pos_1.Standable(map)))
+                AbilityUser.SpawnThings tempPod = new SpawnThings();
+                if (pwrVal == 1)
                 {
-                    AbilityUser.SpawnThings tempPod = new SpawnThings();
-                    IntVec3 shiftPos = centerCell;
-                    centerCell.x++;
+                    tempPod.def = ThingDef.Named("TM_ManaMine_I");
+                }
+                else if (pwrVal == 2)
+                {
+                    tempPod.def = ThingDef.Named("TM_ManaMine_II");
+                }
+                else if (pwrVal == 3)
+                {
+                    tempPod.def = ThingDef.Named("TM_ManaMine_III");
+                }
+                else
+                {
+                    tempPod.def = ThingDef.Named("TM_ManaMine");
+                }
+                tempPod.spawnCount = 1;
 
-                    if (pwrVal == 1)
-                    {
-                        tempPod.def = ThingDef.Named("TM_ManaMine_I");
-                    }
-                    else if (pwrVal == 2)
-                    {
-                        tempPod.def = ThingDef.Named("TM_ManaMine_II");
-                    }
-                    else if (pwrVal == 3)
-                    {
-                        tempPod.def = ThingDef.Named("TM_ManaMine_III");
-                    }
-                    else
-                    {
-                        tempPod.def = ThingDef.Named("TM_ManaMine");
-                    }
-                    tempPod.spawnCount = 1;
+                if (Compatibility.AbilityTargeting.TryFindNearbyDeployCell(map, centerCell, tempPod.def, out arg_pos_1))
+                {
                     try
                     {
-                        Projectile_SummonExplosive.SingleSpawnLoop(tempPod, shiftPos, map, pawn, this.duration, this);
+                        Projectile_SummonExplosive.SingleSpawnLoop(tempPod, arg_pos_1, map, pawn, this.duration, this);
                     }
                     catch
                     {

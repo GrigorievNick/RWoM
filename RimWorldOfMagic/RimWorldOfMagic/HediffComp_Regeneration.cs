@@ -32,6 +32,14 @@ namespace TorannMagic
             }
         }
 
+        internal void SetPowerRank(int rank)
+        {
+            if (rank > hediffPwr)
+            {
+                hediffPwr = rank;
+            }
+        }
+
         private void Initialize()
         {
             bool spawned = base.Pawn.Spawned;
@@ -41,17 +49,17 @@ namespace TorannMagic
                 FleckMaker.ThrowLightningGlow(base.Pawn.DrawPos, base.Pawn.Map, 1f);
                 if (this.Def == TorannMagicDefOf.TM_Regeneration_III)
                 {
-                    hediffPwr = 3;
+                    if (hediffPwr < 3) hediffPwr = 3;
                 }
                 else if (this.Def == TorannMagicDefOf.TM_Regeneration_II)
                 {
-                    hediffPwr = 2;
+                    if (hediffPwr < 2) hediffPwr = 2;
                 }
                 else if (this.Def == TorannMagicDefOf.TM_Regeneration_I)
                 {
-                    hediffPwr = 1;
+                    if (hediffPwr < 1) hediffPwr = 1;
                 }
-                else
+                else if (hediffPwr < 0)
                 {
                     hediffPwr = 0;
                 }

@@ -244,9 +244,14 @@ namespace TorannMagic
 
                             if (this.nextPsionicAttack < Find.TickManager.TicksGame && body.Drafted && comp.usePsionicMindAttackToggle)
                             {
-                                if (body.CurJob.def != TorannMagicDefOf.JobDriver_PsionicBarrier && VerVal > 0)
+                                if (VerVal <= 0)
+                                {
+                                    this.nextPsionicAttack = Find.TickManager.TicksGame + 120;
+                                }
+                                else if (body.CurJob?.def != TorannMagicDefOf.JobDriver_PsionicBarrier)
                                 {
                                     this.threat = TM_Calc.FindNearbyEnemy(body, 20 + (2 * verVal)); // GetNearbyTarget(20 + (2 * VerVal));
+                                    if (this.threat == null) this.nextPsionicAttack = Find.TickManager.TicksGame + 30;
                                     if (threat != null)
                                     {
                                         //start psionic attack; ends after delay

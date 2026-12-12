@@ -8,42 +8,18 @@ using Verse;
 
 namespace TorannMagic
 {
-    // These weapon stats depend on the current wielder, school and learned rank.
-    // Vanilla otherwise treats a plain cooldown StatDef as immutable and keeps
-    // its first ground/equipped value for the entire lifetime of the weapon.
-    [HarmonyPatch(typeof(StatDef),nameof(StatDef.IsImmutable))]
+    // Vanilla caches ranged weapon accuracy, cooldown and damage multiplier in
+    // StatWorker.immutableStatCache (since GetStatValue defaults to cacheStaleAfterTicks = -1).
+    // Keep stat.immutable = true globally so all ordinary weapons in RimWorld retain O(1)
+    // immutable caching; this prefix evicts individual weapons via ClearCacheForThing
+    // only when a SuperSoldier equips, drops, or changes rank/category.
+    [HarmonyPatch(typeof(StatWorker),nameof(StatWorker.GetValue),new Type[]{typeof(Thing),typeof(bool),typeof(int)})]
     internal static class SuperSoldierWeaponStatMutabilityPatch
     {
-        private static void Postfix(StatDef __instance,ref bool __result)
+        private static void Prefix(Thing thing,StatDef ___stat)
         {
-            if(__instance==StatDefOf.RangedWeapon_DamageMultiplier || __instance==StatDefOf.RangedWeapon_Cooldown ||
-               __instance==StatDefOf.AccuracyTouch || __instance==StatDefOf.AccuracyShort ||
-               __instance==StatDefOf.AccuracyMedium || __instance==StatDefOf.AccuracyLong) __result=false;
-        }
-    }
-
-    // StatDef.SetImmutability() can execute before Harmony patches StatDef.IsImmutable,
-    // leaving accuracy/cooldown/damage stats permanently cached in immutableStatCache.
-    // Explicitly mark them mutable once all defs are loaded.
-    [StaticConstructorOnStartup]
-    internal static class SuperSoldierWeaponStatMutabilityInit
-    {
-        static SuperSoldierWeaponStatMutabilityInit()
-        {
-            foreach (var stat in new[]
-            {
-                StatDefOf.RangedWeapon_DamageMultiplier,
-                StatDefOf.RangedWeapon_Cooldown,
-                StatDefOf.AccuracyTouch,
-                StatDefOf.AccuracyShort,
-                StatDefOf.AccuracyMedium,
-                StatDefOf.AccuracyLong
-            })
-            {
-                if (stat == null) continue;
-                stat.immutable = false;
-                stat.Worker?.SetCacheability(false);
-            }
+            if(ClassProgression.SuperSoldierWeaponProfile.IsAffectedWeaponStat(___stat) && thing is ThingWithComps weapon)
+                ClassProgression.SuperSoldierWeaponProfile.SyncWeaponStatCache(weapon);
         }
     }
 }
@@ -60,7 +36,73 @@ namespace TorannMagic.ClassProgression
             internal string School;
             internal int Rank;
         }
+        private sealed class WeaponStamp
+        {
+            internal System.WeakReference<Pawn> HolderRef;
+            internal string School;
+            internal int Rank;
+        }
         private static readonly ConditionalWeakTable<Verb,VerbState> verbs=new();
+        private static readonly ConditionalWeakTable<ThingWithComps,WeaponStamp> weaponStamps=new();
+
+        internal static bool IsAffectedWeaponStat(StatDef stat)
+            => stat!=null && (stat==StatDefOf.RangedWeapon_DamageMultiplier || stat==StatDefOf.RangedWeapon_Cooldown ||
+               stat==StatDefOf.AccuracyTouch || stat==StatDefOf.AccuracyShort ||
+               stat==StatDefOf.AccuracyMedium || stat==StatDefOf.AccuracyLong);
+
+        internal static void SyncWeaponStatCache(ThingWithComps weapon)
+        {
+            if(weapon?.def==null || weapon.Destroyed) return;
+            Pawn holder=weapon.ParentHolder is Pawn_EquipmentTracker eq && eq.Primary==weapon ? eq.pawn : null;
+            if(holder==null)
+            {
+                if(weaponStamps.TryGetValue(weapon,out var oldStamp) && oldStamp.School!=null)
+                {
+                    oldStamp.HolderRef=null;oldStamp.School=null;oldStamp.Rank=0;
+                    ClearWeaponStatCache(weapon);
+                }
+                return;
+            }
+            if(!MightHaveSuperSoldierSource(holder))
+            {
+                if(weaponStamps.TryGetValue(weapon,out var oldStamp) && oldStamp.School!=null)
+                {
+                    oldStamp.HolderRef=new System.WeakReference<Pawn>(holder);oldStamp.School=null;oldStamp.Rank=0;
+                    ClearWeaponStatCache(weapon);
+                }
+                return;
+            }
+            bool active=TryGet(weapon,out string school,out int rank);
+            if(!active){school=null;rank=0;}
+            var stamp=weaponStamps.GetOrCreateValue(weapon);
+            Pawn prevHolder=null;
+            stamp.HolderRef?.TryGetTarget(out prevHolder);
+            if(!ReferenceEquals(prevHolder,holder) || stamp.School!=school || stamp.Rank!=rank)
+            {
+                stamp.HolderRef=new System.WeakReference<Pawn>(holder);stamp.School=school;stamp.Rank=rank;
+                ClearWeaponStatCache(weapon);
+            }
+        }
+
+        private static bool MightHaveSuperSoldierSource(Pawn body)
+        {
+            if(body==null) return false;
+            if(body.story?.traits?.HasTrait(TorannMagicDefOf.TM_SuperSoldier)==true) return true;
+            if(ClassProgressionFeature.Enabled && ClassIdentity.Component(body)!=null) return true;
+            if(SpiritSkillProjection.Source(body)!=null) return true;
+            var might=body.GetCompAbilityUserMight();
+            return might?.customClass!=null;
+        }
+
+        private static void ClearWeaponStatCache(ThingWithComps weapon)
+        {
+            StatDefOf.RangedWeapon_DamageMultiplier?.Worker?.ClearCacheForThing(weapon);
+            StatDefOf.RangedWeapon_Cooldown?.Worker?.ClearCacheForThing(weapon);
+            StatDefOf.AccuracyTouch?.Worker?.ClearCacheForThing(weapon);
+            StatDefOf.AccuracyShort?.Worker?.ClearCacheForThing(weapon);
+            StatDefOf.AccuracyMedium?.Worker?.ClearCacheForThing(weapon);
+            StatDefOf.AccuracyLong?.Worker?.ClearCacheForThing(weapon);
+        }
 
         internal static bool TryGet(ThingWithComps weapon,out string school,out int rank)
         {
@@ -128,8 +170,11 @@ namespace TorannMagic.ClassProgression
             if(!active)
             {
                 if(verb.verbProps==state.Modified) verb.verbProps=state.Baseline;
-                verbs.Remove(verb);return;
+                verbs.Remove(verb);
+                SyncWeaponStatCache(weapon);
+                return;
             }
+            SyncWeaponStatCache(weapon);
             if(verb.verbProps==state.Modified && state.School==school && state.Rank==rank) return;
             var properties=SuperSoldierWeapons.Enhance(state.Baseline,school,rank);
             state.Modified=properties;state.School=school;state.Rank=rank;verb.verbProps=properties;
@@ -164,7 +209,8 @@ namespace TorannMagic.ClassProgression
     {
         private static void Postfix(StatRequest req,StatDef ___stat,ref float __result)
         {
-            if(req.Thing is ThingWithComps weapon) __result*=SuperSoldierWeaponProfile.Factor(weapon,___stat);
+            if(SuperSoldierWeaponProfile.IsAffectedWeaponStat(___stat) && req.Thing is ThingWithComps weapon)
+                __result*=SuperSoldierWeaponProfile.Factor(weapon,___stat);
         }
     }
     [HarmonyPatch(typeof(StatWorker),nameof(StatWorker.GetExplanationUnfinalized))]

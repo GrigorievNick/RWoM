@@ -49,6 +49,7 @@ namespace TorannMagic.Odyssey
                 return selected;
             }
         }
+        public bool HasActiveSources => sources.Count > 0 || paidSource != null;
         public bool IsSelected(CompGrandAtmosphereDome source) => Selected == source;
         public void PrepareTick(int now) => Selected?.PrepareTick(now);
         public float EffectiveVacuum(IntVec3 cell, float nativeVacuum) => nativeVacuum > 0f && cell.InBounds(map) && Selected?.HasPaidCoverage == true ? 0f : nativeVacuum;

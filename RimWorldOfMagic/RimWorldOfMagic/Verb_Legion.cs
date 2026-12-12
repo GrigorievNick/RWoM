@@ -63,9 +63,15 @@ namespace TorannMagic
                     CompAbilityUserMight mightPawn = targetPawn.GetCompAbilityUserMight();
                     CompAbilityUserMight mightComp = this.CasterPawn.GetCompAbilityUserMight();
                     
-                    if (mightPawn.IsMightUser)
+                    if (mightPawn != null && mightPawn.IsMightUser)
                     {
-                        if (!targetPawn.story.traits.HasTrait(TM_Calc.GetMightTrait(this.CasterPawn)))
+                        TraitDef casterTrait = TM_Calc.GetMightTrait(this.CasterPawn);
+                        bool sameClassicClass = casterTrait != null && targetPawn.story?.traits?.HasTrait(casterTrait) == true;
+                        bool targetOnlyBetaWanderer = ClassProgression.ClassIdentity.TryGetState(this.CasterPawn, out _)
+                            && ClassProgression.ClassIdentity.TryGetState(targetPawn, out var targetState)
+                            && targetState.Disciplines.Count == 1
+                            && targetState.Disciplines[0]?.ClassId == "rwom.wanderer";
+                        if (!sameClassicClass && !targetOnlyBetaWanderer)
                         {
                             TMAbilityDef tempAbility = TM_Calc.GetCopiedMightAbility(targetPawn, base.CasterPawn);
 
@@ -73,18 +79,28 @@ namespace TorannMagic
                             {
                                 if (mightComp.mimicAbility != null)
                                 {
-                                    if (mightComp.mimicAbility.staminaCost > 0)
+                                    TMAbilityDef oldMimic = mightComp.mimicAbility;
+                                    if (oldMimic.staminaCost > 0)
                                     {
-                                        MightPower mp = mightComp.MightData.AllMightPowers.FirstOrDefault((MightPower x) => x.abilityDef == mightComp.mimicAbility);
+                                        MightPower mp = mightComp.MightData.AllMightPowers.FirstOrDefault((MightPower x) => x.abilityDef == oldMimic);
                                         if (mp != null)
                                         {
                                             mp.autocast = false;
                                         }
                                     }
-                                    mightComp.RemovePawnAbility(mightComp.mimicAbility);
+                                    mightComp.RemovePawnAbility(oldMimic);
+                                    bool nativelyKnown = mightComp.MightData.AllMightPowers.Any(p => p?.learned == true && p.TMabilityDefs.Contains(oldMimic));
+                                    if (!nativelyKnown)
+                                    {
+                                        AbilityKnowledgeComp.FromPawn(this.CasterPawn)?.Remove(SpellIds.Of(oldMimic));
+                                    }
                                 }
                                 mightComp.mimicAbility = tempAbility;
-                                mightComp.AddPawnAbility(tempAbility);
+                                TM_ClassState.AddRuntimeAbility(mightComp, tempAbility);
+                                ClassProgression.WandererLessons.RestoreMartialResource(mightComp, tempAbility);
+                                GrimoireKnowledge.SyncEntry(this.CasterPawn, tempAbility, 0, true);
+                                VanillaBridgeSync.Sync(this.CasterPawn);
+                                result = true;
                             }
                             else
                             {

@@ -22,8 +22,10 @@ namespace TorannMagic.ClassProgression
         internal static void Choose(Pawn body, Pawn soul, MightAbility power)
         {
             var map = body.Map;
-            bool Available(LocalTargetInfo target) => body.Spawned && body.Map == map &&
-                SpiritHostedMartial.Find(body, soul, Order) == power && Valid(body, power, target);
+            var verb = Verb(body, power);
+            bool ReadyNow() => body.Spawned && body.Map == map &&
+                SpiritHostedMartial.Find(body, soul, Order) == power && SpiritHostedMartial.Ready(body, power, Order);
+            bool Available(LocalTargetInfo target) => ReadyNow() && Valid(body, power, target);
             Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations = true, canTargetPawns = true,
                 canTargetBuildings = false, canTargetItems = false }, target => {
                     if (!Available(target)) return;
@@ -31,8 +33,11 @@ namespace TorannMagic.ClassProgression
                     job.playerForced = true;
                     ManualTravelSafety.Submit(body, job, map, target.Cell, true, () => Available(target),
                         () => body.jobs.TryTakeOrderedJob(job, JobTag.Misc), 180);
-                }, highlightAction: target => GenDraw.DrawRadiusRing(body.Position, power.mightDef.MainVerb.range),
-                targetValidator: Available, caster: body);
+                }, highlightAction: target => GenDraw.DrawRadiusRing(body.Position, Compatibility.AbilityTargeting.EffectiveRange(verb)),
+                targetValidator: target => ReadyNow() && Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + Order, power.mightDef?.LabelCap, target, isTravelVariantA: true,
+                    norm => norm.Cell != body.Position && norm.Cell.Standable(map)),
+                caster: body);
         }
 
         internal static bool Launch(Pawn body, MightAbility power, LocalTargetInfo target)

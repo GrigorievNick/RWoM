@@ -28,9 +28,13 @@ namespace TorannMagic.Golems
 
         public override float GetPriority(Pawn pawn)
         {
+            if (pawn is not TMPawnGolem || pawn.needs == null)
+            {
+                return 0f;
+            }
             jobAbilities = GolemAbilityWorker.JobAbilities(pawn);            
             Need_GolemEnergy energy = pawn.needs.TryGetNeed(TorannMagicDefOf.TM_GolemEnergy) as Need_GolemEnergy;
-            if (jobAbilities == null)
+            if (energy == null || jobAbilities == null)
             {
                 return 0f;
             }

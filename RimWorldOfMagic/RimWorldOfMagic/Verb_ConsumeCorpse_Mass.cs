@@ -62,9 +62,10 @@ namespace TorannMagic
             MagicPowerSkill manaRegen = comp.MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr");
 
             float radius = verbProps.defaultProjectile.projectile.explosionRadius;
-            var consumeThings = caster.Map.listerThings.AllThings
-                .Where(t => t.Position.InHorDistOf(currentTarget.Cell, radius)
-                    && Verb_ConsumeCorpse.Consumable(t, owner == caster ? null : caster)).ToList();
+            Pawn filterExclusion = owner == caster ? null : caster;
+            var consumeThings = new List<Thing>();
+            TM_Calc.CollectThingsInRadius(caster.Map, currentTarget.Cell, radius, consumeThings,
+                t => Verb_ConsumeCorpse.Consumable(t, filterExclusion));
 
             float num = 0;
             float dmgBonus = 1f + (ver.level * .15f);

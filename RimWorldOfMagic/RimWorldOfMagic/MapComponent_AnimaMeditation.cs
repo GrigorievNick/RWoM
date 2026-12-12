@@ -17,7 +17,8 @@ namespace TorannMagic
             int now = Find.TickManager.TicksGame;
             if (now < 0 || (lastPulse < 0 ? now < Interval : (long)now - lastPulse < Interval)) return;
             lastPulse = now;
-            if (!ModsConfig.RoyaltyActive) return;
+            if (!ModsConfig.RoyaltyActive || ThingDefOf.Plant_TreeAnima == null) return;
+            if (map.listerThings.ThingsOfDef(ThingDefOf.Plant_TreeAnima).Count == 0) return;
             var pawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pawns.Count; i++)
             {

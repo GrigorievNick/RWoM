@@ -622,7 +622,7 @@ namespace TorannMagic
             //Log.Message("checking threats - lich");
             this.closeThreats.Clear();
             this.farThreats.Clear();
-            List<Pawn> allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < allPawns.Count; i++)
             {
                 if (!allPawns[i].DestroyedOrNull() && allPawns[i] != this.Pawn)
@@ -709,23 +709,23 @@ namespace TorannMagic
         {
             IntVec3 curCell;
             Map map = this.Pawn.Map;
-            IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(center, radius, true);
-            for (int j = 0; j < targets.Count(); j++)
+            int cellCount = GenRadial.NumCellsInRadius(radius);
+            for (int j = 0; j < cellCount; j++)
             {
-                curCell = targets.ToArray<IntVec3>()[j];
-                List<Thing> cellList = curCell.GetThingList(this.Pawn.Map);
+                curCell = center + GenRadial.RadialPattern[j];
+                if (!curCell.InBoundsWithNullCheck(map)) continue;
+                List<Thing> cellList = curCell.GetThingList(map);
                 float corpseMult = 0f;
-                for(int i =0; i < cellList.Count; i++)
+                for (int i = cellList.Count - 1; i >= 0; i--)
                 {
-                    if(cellList[i] is Corpse)
+                    if (cellList[i] is Corpse c)
                     {
                         corpseMult = .7f;
-                        Corpse c = cellList[i] as Corpse;
                         c.Strip();
                         c.Destroy(DestroyMode.Vanish);
                     }
                 }
-                if (curCell.InBoundsWithNullCheck(map) && curCell.Walkable(map))
+                if (curCell.Walkable(map))
                 {
                     SpawnThings skeleton = new SpawnThings();
                     if (Rand.Chance(geChance + corpseMult))
@@ -755,7 +755,7 @@ namespace TorannMagic
         public void LearnAndShareBuildingThreats()
         {
             //Log.Message("sharing threats");
-            List<Pawn> allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> allPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned;
             for(int i =0; i < allPawns.Count; i++)
             {
                 Pawn p = allPawns[i];

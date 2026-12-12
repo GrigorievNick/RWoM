@@ -43,8 +43,7 @@ namespace TorannMagic
             var skills = Skills(magic.MagicData);
             pwrVal = skills.FirstOrDefault(s => s.label == "TM_Teleport_pwr")?.level ?? 0;
             verVal = skills.FirstOrDefault(s => s.label == "TM_Teleport_ver")?.level ?? 0;
-            if (owner.story?.traits?.HasTrait(TorannMagicDefOf.TM_Wanderer) == true ||
-                magic.customClass?.classMageAbilities?.Contains(TorannMagicDefOf.TM_Cantrips) == true)
+            if (TM_Calc.HasCantrips(owner, magic))
             {
                 var cantrips = magic.MagicData.MagicPowerSkill_Cantrips;
                 pwrVal = Mathf.Max(pwrVal, (cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_pwr")?.level ?? 0) / 5);
@@ -54,7 +53,7 @@ namespace TorannMagic
         }
 
         private static ThingDef PortalDef(string stem, int rank)
-            => ThingDef.Named(stem + (rank == 1 ? "_I" : rank == 2 ? "_II" : rank == 3 ? "_III" : ""));
+            => DefDatabase<ThingDef>.GetNamedSilentFail(stem + (Mathf.Clamp(rank, 0, stem == "TM_TeleportPod" ? 5 : 3) switch { 1 => "_I", 2 => "_II", 3 => "_III", 4 => "_IV", 5 => "_V", _ => "" })) ?? DefDatabase<ThingDef>.GetNamedSilentFail(stem + "_III") ?? ThingDef.Named(stem);
         private static bool Clear(Map map, IntVec3 position, ThingDef building)
         {
             foreach (var cell in GenAdj.OccupiedRect(position, Rot4.North, building.size))

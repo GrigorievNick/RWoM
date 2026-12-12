@@ -48,12 +48,18 @@ namespace TorannMagic
 
         protected override bool TryCastShot()
         {
-            ApplyHostedEffect();
-            burstShotsLeft = 0;
-            return false;
+            return ApplyMeteorShot(burstShotsLeft > 0 && burstShotsLeft < verbProps.burstShotCount);
         }
 
-        protected override bool ApplyHostedEffect()
+        protected override bool ApplyHostedEffect() => ApplyMeteorShot(false);
+
+        internal bool CastHostedBurstShot(LocalTargetInfo target, bool secondaryShot)
+        {
+            currentTarget = target;
+            return ApplyMeteorShot(secondaryShot);
+        }
+
+        private bool ApplyMeteorShot(bool offsetLanding)
         {
             var body = CasterPawn;
             var map = body?.Map;
@@ -64,6 +70,12 @@ namespace TorannMagic
             if (data == null) return false;
             verVal = ClassProgression.SpiritRebirthRuntime.SavedRank(data,"TM_Meteor_ver");
             int radius = UseAbilityProps.TargetAoEProperties.range;
+            if (offsetLanding)
+            {
+                var candidates = GenRadial.RadialCellsAround(cell, radius + 3f, false)
+                    .Where(c => c.InBounds(map) && c.DistanceToSquared(cell) >= 16);
+                if (candidates.TryRandomElement(out var alt)) cell = alt;
+            }
             string suffix = radius switch { 5 => "_III", 4 => "_II", 3 => "_I", _ => "" };
             var falling = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Meteorite" + suffix);
             if (falling == null) return false;

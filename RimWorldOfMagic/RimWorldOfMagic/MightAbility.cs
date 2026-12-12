@@ -12,7 +12,13 @@ namespace TorannMagic
     public class MightAbility : PawnAbility
     {
         public override Verse.AI.Job UseAbility(AbilityContext context, LocalTargetInfo target)
-            => Odyssey.ManualTravelSafety.IsTravel(this) ? Odyssey.ManualTravelSafety.UseAbility(this, context, target) : base.UseAbility(context, target);
+        {
+            if (Odyssey.ManualTravelSafety.IsTravel(this))
+                return Odyssey.ManualTravelSafety.UseAbility(this, context, target);
+            if (context == AbilityContext.Player && Verb != null)
+                target = Compatibility.AbilityTargeting.NormalizeOrderTarget(Verb, target);
+            return base.UseAbility(context, target);
+        }
 
         public override Verse.AI.Job GetJob(AbilityContext context, LocalTargetInfo target)
         {
@@ -20,6 +26,9 @@ namespace TorannMagic
             {
                 var volley=Verb_RangerShot.MakeOrder(Pawn,Pawn,target);
                 volley.playerForced=context==AbilityContext.Player;
+                if (context == AbilityContext.Player && Verb != null && Pawn?.Spawned == true &&
+                    !Compatibility.AbilityTargeting.CanCastImmediatelyFrom(Pawn.Position, Verb, target))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(volley);
                 return volley;
             }
             if (mightDef!=null && mightDef==TorannMagicDefOf.TM_PoisonTrap)
@@ -42,6 +51,10 @@ namespace TorannMagic
             else return base.GetJob(context,target);
             var job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(order), Pawn, target);
             job.playerForced = context == AbilityContext.Player;
+            if (context == AbilityContext.Player && Verb != null && Pawn?.Spawned == true &&
+                !Compatibility.AbilityTargeting.IsNoApproachTravelVerb(Verb) &&
+                !Compatibility.AbilityTargeting.CanCastImmediatelyFrom(Pawn.Position, Verb, target))
+                Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
             return job;
         }
         
@@ -50,7 +63,7 @@ namespace TorannMagic
         {
             get
             {
-                return this.MaxCastingTicks;
+                return Compatibility.AbilityTiming.MaxCastingTicks(this);
             }
         }
        
@@ -128,13 +141,14 @@ namespace TorannMagic
             if (!Odyssey.ManualTravelSafety.TakePayment(this)) return;
             //base.PostAbilityAttempt();
             
+            int maxCastingTicks = Compatibility.AbilityTiming.MaxCastingTicks(this);
             if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)// for AI
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks/2f);
+                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks/2f);
             }
             else
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks * this.MightUser.coolDown);
+                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks * this.MightUser.coolDown);
             }
             if (Rand.Chance(MightUser.arcalleumCooldown))
             {
@@ -272,7 +286,7 @@ namespace TorannMagic
         public override string PostAbilityVerbCompDesc(VerbProperties_Ability verbDef)
         {
             TMAbilityDef mightAbilityDef = (TMAbilityDef)verbDef.abilityDef;            
-            return PostAbilityDesc(mightAbilityDef, this.MightUser, this.MaxCastingTicks);
+            return PostAbilityDesc(mightAbilityDef, this.MightUser, Compatibility.AbilityTiming.MaxCastingTicks(this));
         }
 
         public static string PostAbilityDesc(TMAbilityDef mightAbilityDef, CompAbilityUserMight mightUser, int maxCastingTicks)
@@ -504,11 +518,23 @@ namespace TorannMagic
                     );
                 }
 
-                if (mightUser.coolDown != 1f && maxCastingTicks != 0)
+                int rawCastingTicks = (int)((mightAbilityDef.MainVerb?.SecondsToRecharge ?? 0f) * GenTicks.TicksPerRealSecond);
+                if ((mightUser.coolDown != 1f || maxCastingTicks != rawCastingTicks) && maxCastingTicks != 0)
                 {
-                    text3 = "TM_AdjustedCooldown".Translate(
-                        ((maxCastingTicks * mightUser.coolDown)/60).ToString("0.00")
+                    string cdLine = "TM_AdjustedCooldown".Translate(
+                        ((maxCastingTicks * mightUser.coolDown)/60f).ToString("0.00")
                     );
+                    text3 = string.IsNullOrEmpty(text3) ? cdLine : (text3 + "\n" + cdLine);
+                }
+                if (mightAbilityDef.MainVerb != null && mightAbilityDef.MainVerb.warmupTime > 0f)
+                {
+                    float warmupFactor = Compatibility.AbilityTiming.WarmupMultiplier
+                        * ClassProgression.FiniteSkillEffects.Warmup(mightUser?.Pawn, mightAbilityDef.defName);
+                    float effWarmup = mightAbilityDef.MainVerb.warmupTime * warmupFactor;
+                    string wuLabel = "TM_WikiStat_Warmup".CanTranslate() ? "TM_WikiStat_Warmup".Translate().ToString() : "Warmup";
+                    string wuVal = "TM_WikiSeconds".CanTranslate() ? "TM_WikiSeconds".Translate(effWarmup.ToString("0.00")).ToString() : (effWarmup.ToString("0.00") + "s");
+                    string wuLine = wuLabel + ": " + wuVal;
+                    text3 = string.IsNullOrEmpty(text3) ? wuLine : (text3 + "\n" + wuLine);
                 }
 
                 bool flag2 = text != "";

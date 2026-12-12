@@ -6,24 +6,29 @@ namespace TorannMagic.ClassProgression
 {
     public sealed class CompUseEffect_WriteMasterTome : CompUseEffect
     {
-        public static ThingDef TomeFor(Pawn pawn)
+        private static ThingDef DirectTomeFor(Pawn subject)
         {
-            if (!(pawn?.Spawned ?? false) || pawn.Dead || pawn.Downed
-                || (pawn.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true)
-                || !ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0)
+            if (subject == null || subject.Dead || !ClassIdentity.TryGetState(subject, out var state) || (state.Vocation & Vocation.Mage) == 0)
                 return null;
 
-            // Even legacy elemental pairs have only one paid Ascended discipline.
-            ThingDef tome = null;
             foreach (var path in state.Disciplines)
             {
                 if (path.Domain != DisciplineDomain.Magic || path.Stage != InitiationStage.Ascended) continue;
                 var profile = ClassIdentity.Profile(path.ClassId);
                 if (profile?.domain != DisciplineDomain.Magic || profile.masterBook == null) continue;
-                if (tome != null) return null;
-                tome = profile.masterBook;
+                return profile.masterBook;
             }
-            return tome;
+            return null;
+        }
+
+        public static ThingDef TomeFor(Pawn pawn)
+        {
+            if (!(pawn?.Spawned ?? false) || pawn.Dead || pawn.Downed
+                || (pawn.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true))
+                return null;
+
+            return DirectTomeFor(pawn)
+                ?? (SpiritHostActivities.Soul(pawn) is Pawn soul && !ManaAllergy.HasManaAllergy(soul) ? DirectTomeFor(soul) : null);
         }
 
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)

@@ -13,8 +13,12 @@ namespace TorannMagic.Odyssey
         {
             if (__result > 0f && map != null)
             {
-                __result = map.GetComponent<MapComponent_GrandAtmosphereDome>()?.EffectiveVacuum(cell, __result) ?? __result;
-                __result = map.GetComponent<MapComponent_MagicalAtmosphere>()?.EffectiveVacuum(cell, __result) ?? __result;
+                var fields = MagicalFieldMapComponents.For(map);
+                if (fields == null) return;
+                if (fields.Dome != null && fields.Dome.HasActiveSources)
+                    __result = fields.Dome.EffectiveVacuum(cell, __result);
+                if (__result > 0f && fields.Atmosphere != null && fields.Atmosphere.HasActiveCoverage)
+                    __result = fields.Atmosphere.EffectiveVacuum(cell, __result);
             }
         }
     }
@@ -27,14 +31,19 @@ namespace TorannMagic.Odyssey
         {
             if (__result <= 0f || map == null)
                 return;
+            var fields = MagicalFieldMapComponents.For(map);
+            if (fields == null || ((fields.Dome == null || !fields.Dome.HasActiveSources) && (fields.Atmosphere == null || !fields.Atmosphere.HasActiveCoverage)))
+                return;
             var edifice = c.GetEdifice(map);
             if (edifice == null || !map.Biome.inVacuum || edifice.def.passability != Traversability.Impassable || edifice.def.Fillage != FillCategory.Full)
                 return;
             // Only repair the native direct-vacuum branch. Other branches already use GetVacuum.
             if (c.GetRoof(map) == null || GenAdj.CardinalDirections.Any(d => (c + d).GetRoof(map) == null))
             {
-                __result = map.GetComponent<MapComponent_GrandAtmosphereDome>()?.EffectiveVacuum(c, __result) ?? __result;
-                __result = map.GetComponent<MapComponent_MagicalAtmosphere>()?.EffectiveVacuum(c, __result) ?? __result;
+                if (fields.Dome != null && fields.Dome.HasActiveSources)
+                    __result = fields.Dome.EffectiveVacuum(c, __result);
+                if (__result > 0f && fields.Atmosphere != null && fields.Atmosphere.HasActiveCoverage)
+                    __result = fields.Atmosphere.EffectiveVacuum(c, __result);
             }
         }
     }

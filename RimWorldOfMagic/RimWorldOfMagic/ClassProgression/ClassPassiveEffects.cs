@@ -20,6 +20,8 @@ namespace TorannMagic.ClassProgression
             if (empath != null) yield return empath;
             var golemancer = Golemancer(pawn);
             if (golemancer != null) yield return golemancer;
+            var weather = Weather(pawn);
+            if (weather != null) yield return weather;
         }
 
         private static TraitDef Priest(Pawn pawn)
@@ -37,8 +39,70 @@ namespace TorannMagic.ClassProgression
         }
 
         public static float StatOffset(Pawn pawn, StatDef stat)
-            => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? SpiritRebirthTraitEffects.FreeSpiritOffset(pawn, stat)
-                : DisciplineTraitEffects.AdditionalSources(pawn).Sum(trait => Offset(trait, stat)) + RangerFoundation.Offset(pawn,stat) + BladeFoundation.Offset(pawn,stat) + SniperFoundation.Offset(pawn,stat) + Offset(Demon(pawn), stat) + Offset(Priest(pawn), stat) + Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat) + Offset(Fire(pawn), stat) + Offset(Ice(pawn), stat) + Offset(Lightning(pawn), stat) + Offset(Arcanist(pawn), stat) + Offset(Paladin(pawn), stat) + Offset(Summoner(pawn), stat) + Offset(Druid(pawn), stat) + Offset(Technomancer(pawn), stat) + Offset(Geomancer(pawn), stat) + Offset(BloodMage(pawn), stat) + Offset(Enchanter(pawn), stat) + Offset(Chronomancer(pawn), stat) + Offset(Brightmage(pawn), stat) + Offset(Chaos(pawn), stat) + Offset(Golemancer(pawn), stat) + Offset(Empath(pawn), stat) + Offset(Shaman(pawn), stat) + (Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets?.Where(x => x.stat == stat).Sum(x => x.value) ?? 0f);
+        {
+            if (pawn == null || stat == null) return 0f;
+            if (SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn))
+                return SpiritRebirthTraitEffects.FreeSpiritOffset(pawn, stat);
+
+            if (!ClassIdentity.TryGetState(pawn, out var state))
+            {
+                // Classic / non-progression pawns: only portable Ranger passive or Spirit-possessed Ranger/Blade paths can apply.
+                if (pawn.RaceProps?.Humanlike != true && SpiritSkillProjection.Source(pawn) == null) return 0f;
+                return RangerFoundation.Offset(pawn, stat) + BladeFoundation.Offset(pawn, stat);
+            }
+
+            float total = 0f;
+            foreach (var trait in DisciplineTraitEffects.AdditionalSources(pawn))
+                total += Offset(trait, stat);
+
+            total += RangerFoundation.Offset(pawn, stat) + BladeFoundation.Offset(pawn, stat) + SniperFoundation.Offset(pawn, stat);
+
+            if ((state.Vocation & Vocation.Mage) != 0)
+            {
+                total += Offset(Demon(pawn), stat);
+                var disciplines = state.Disciplines;
+                for (int i = 0; i < disciplines.Count; i++)
+                {
+                    var d = disciplines[i];
+                    if (d == null || d.Domain != DisciplineDomain.Magic) continue;
+                    switch (d.ClassId)
+                    {
+                        case "rwom.priest": total += Offset(Priest(pawn), stat); break;
+                        case "rwom.necromancer":
+                            total += Offset(Necromancer(pawn), stat) + Offset(Lich(pawn), stat);
+                            break;
+                        case "rwom.fire": total += Offset(Fire(pawn), stat); break;
+                        case "rwom.ice": total += Offset(Ice(pawn), stat); break;
+                        case "rwom.lightning": total += Offset(Lightning(pawn), stat); break;
+                        case "rwom.arcanist": total += Offset(Arcanist(pawn), stat); break;
+                        case "rwom.paladin": total += Offset(Paladin(pawn), stat); break;
+                        case "rwom.summoner": total += Offset(Summoner(pawn), stat); break;
+                        case "rwom.druid": total += Offset(Druid(pawn), stat); break;
+                        case "rwom.technomancer": total += Offset(Technomancer(pawn), stat); break;
+                        case "rwom.geomancer": total += Offset(Geomancer(pawn), stat); break;
+                        case "rwom.bloodmage": total += Offset(BloodMage(pawn), stat); break;
+                        case "rwom.enchanter": total += Offset(Enchanter(pawn), stat); break;
+                        case "rwom.chronomancer": total += Offset(Chronomancer(pawn), stat); break;
+                        case "rwom.brightmage": total += Offset(Brightmage(pawn), stat); break;
+                        case "rwom.chaos": total += Offset(Chaos(pawn), stat); break;
+                        case "rwom.golemancer": total += Offset(Golemancer(pawn), stat); break;
+                        case "rwom.empath": total += Offset(Empath(pawn), stat); break;
+                        case "rwom.shaman": total += Offset(Shaman(pawn), stat); break;
+                        case "rwom.weather": total += Offset(Weather(pawn), stat); break;
+                        case "rwom.bard":
+                            var bardOffsets = Bard(pawn)?.DataAtDegree(BardDegree(pawn))?.statOffsets;
+                            if (bardOffsets != null)
+                            {
+                                for (int k = 0; k < bardOffsets.Count; k++)
+                                    if (bardOffsets[k]?.stat == stat)
+                                        total += bardOffsets[k].value;
+                            }
+                            break;
+                    }
+                }
+            }
+            return total;
+        }
 
         private static TraitDef Fire(Pawn pawn)
         {
@@ -227,6 +291,19 @@ namespace TorannMagic.ClassProgression
             return profile.legacyTrait;
         }
 
+        private static TraitDef Weather(Pawn pawn)
+        {
+            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0) return null;
+            var path = state.Find(WeatherMageProgression.Id);
+            var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
+            var weatherTrait = DefDatabase<TraitDef>.GetNamedSilentFail("TM_WeatherMage");
+            if (weatherTrait == null || path?.Domain != DisciplineDomain.Magic
+                || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended
+                || profile?.domain != DisciplineDomain.Magic || profile.legacyTrait != weatherTrait
+                || pawn.story?.traits?.allTraits.Any(t => t.def == weatherTrait) == true) return null;
+            return profile.legacyTrait;
+        }
+
         private static TraitDef Bard(Pawn pawn)
         {
             if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0) return null;
@@ -251,7 +328,17 @@ namespace TorannMagic.ClassProgression
                 pawn?.GetCompAbilityUserMagic()?.ExistingMagicData?.MagicPowerSkill_BardTraining?.FirstOrDefault(x => x.label == "TM_BardTraining_pwr")?.level ?? 0);
 
         private static float Offset(TraitDef trait, StatDef stat)
-            => trait?.DataAtDegree(0)?.statOffsets?.Where(s => s.stat == stat).Sum(s => s.value) ?? 0f;
+        {
+            var offsets = trait?.DataAtDegree(0)?.statOffsets;
+            if (offsets == null) return 0f;
+            float sum = 0f;
+            for (int i = 0; i < offsets.Count; i++)
+            {
+                if (offsets[i]?.stat == stat)
+                    sum += offsets[i].value;
+            }
+            return sum;
+        }
 
         private static TraitDef Necromancer(Pawn pawn)
         {
@@ -266,8 +353,18 @@ namespace TorannMagic.ClassProgression
         }
 
         public static WorkTags DisabledWork(Pawn pawn)
-            => SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn) ? WorkTags.None
-                : DisciplineTraitEffects.AdditionalSources(pawn).Aggregate(WorkTags.None, (tags, trait) => tags | trait.disabledWorkTags) | (Priest(pawn)?.disabledWorkTags ?? WorkTags.None) | (Lich(pawn)?.disabledWorkTags ?? WorkTags.None) | (Bard(pawn)?.disabledWorkTags ?? WorkTags.None);
+        {
+            if (!ClassProgressionFeature.Enabled
+                || pawn == null
+                || !ClassIdentity.TryGetState(pawn, out var state)
+                || SpiritRebirthBodyEffects.SuppressFormerBodyEffects(pawn))
+                return WorkTags.None;
+            return DisciplineTraitEffects.AdditionalDisabledWorkTags(pawn, state)
+                | (Fire(pawn)?.disabledWorkTags ?? WorkTags.None)
+                | (Priest(pawn)?.disabledWorkTags ?? WorkTags.None)
+                | (Lich(pawn)?.disabledWorkTags ?? WorkTags.None)
+                | (Bard(pawn)?.disabledWorkTags ?? WorkTags.None);
+        }
 
         public static TraitDef Lich(Pawn pawn)
         {

@@ -1,5 +1,4 @@
 ﻿using System;
-using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
@@ -372,7 +371,7 @@ namespace TorannMagic.Odyssey
             if (!(need.CurLevel - debit < need.CurLevel) || need.CurLevel < debit) return false;
             // Capacity can fall before the next native need update. Its setter clamps
             // to twice maxMP; do not mistake that unrelated loss for the agreed payment.
-            if (need.CurLevel - debit > 2f * magic.maxMP) return false;
+            if (need.CurLevel - debit > UnityEngine.Mathf.Max(2f * magic.maxMP, need.MaxLevel)) return false;
             return true;
         }
 

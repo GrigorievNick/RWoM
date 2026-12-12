@@ -38,6 +38,26 @@ internal static class ChronomancerProgressionTests
         yield return new("ChronomancerProgression.PreservedOwnersRanksAndMissingProfileGate", Ownership);
         yield return new("ChronomancerProgression.NativePassiveParityAndDeduplication", Passive);
         yield return new("ChronomancerProgression.LegacyEnrollmentBlockedAndSavedFlagPreserved", LegacyAndFlags);
+        yield return new("ChronomancerProgression.AccelerateTimeResolvesCellShelfAndEggTargets", _ =>
+        {
+            var resolve = typeof(Projectile_AccelerateTime).GetMethod("ResolveItemTarget", BindingFlags.Static | BindingFlags.NonPublic)!;
+            Thing MakeThing(string name, ThingCategory cat, bool useHp, bool stuff)
+            {
+                var d = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                d.defName = name; d.category = cat; d.useHitPoints = useHp;
+                if (stuff) d.stuffCategories = [new StuffCategoryDef { defName = "Metallic" }];
+                return new Thing { def = d };
+            }
+            var sword = MakeThing("TestSword", ThingCategory.Item, true, true);
+            var egg = MakeThing("TestEgg", ThingCategory.Item, true, false);
+            var shelf = MakeThing("TestShelf", ThingCategory.Building, true, true);
+            var cellThings = new List<Thing> { shelf, egg, sword };
+
+            Check.Same(sword, (Thing?)resolve.Invoke(null, [sword, cellThings]), "direct item target resolves directly");
+            Check.Same(sword, (Thing?)resolve.Invoke(null, [null, cellThings]), "cell click finds ageable item on cell");
+            Check.Same(sword, (Thing?)resolve.Invoke(null, [shelf, cellThings]), "shelf/building click finds ageable item on cell");
+            Check.Same(null!, (Thing?)resolve.Invoke(null, [egg, cellThings]), "direct egg click falls through to AgeArea (CompHatcher)");
+        });
     }
     sealed class Fixture : IDisposable
     {

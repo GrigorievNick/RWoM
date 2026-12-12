@@ -164,48 +164,26 @@ namespace TorannMagic
             this.threshPercents.Add((75f / this.MaxLevel));
         }
 
+        private float lastThreshMaxLevel = -1f;
+
         private void AdjustThresh()
         {
+            float max = this.MaxLevel;
+            if (max == lastThreshMaxLevel && this.threshPercents.Count > 0) return;
+            lastThreshMaxLevel = max;
             this.threshPercents.Clear();
-            this.threshPercents.Add((25f / this.MaxLevel));
-            this.threshPercents.Add((50f / this.MaxLevel));
-            this.threshPercents.Add((75f / this.MaxLevel));
-            if (this.MaxLevel > 100)
-            {
-                this.threshPercents.Add((100f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 125f)
-            {
-                this.threshPercents.Add((125f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 150f)
-            {
-                this.threshPercents.Add((150f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 175f)
-            {
-                this.threshPercents.Add((175f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 200f)
-            {
-                this.threshPercents.Add((200f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 250f)
-            {
-                this.threshPercents.Add((250f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 300f)
-            {
-                this.threshPercents.Add((300f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 400f)
-            {
-                this.threshPercents.Add((400f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 500f)
-            {
-                this.threshPercents.Add((500f / this.MaxLevel));
-            }
+            this.threshPercents.Add((25f / max));
+            this.threshPercents.Add((50f / max));
+            this.threshPercents.Add((75f / max));
+            if (max > 100f) this.threshPercents.Add((100f / max));
+            if (max > 125f) this.threshPercents.Add((125f / max));
+            if (max > 150f) this.threshPercents.Add((150f / max));
+            if (max > 175f) this.threshPercents.Add((175f / max));
+            if (max > 200f) this.threshPercents.Add((200f / max));
+            if (max > 250f) this.threshPercents.Add((250f / max));
+            if (max > 300f) this.threshPercents.Add((300f / max));
+            if (max > 400f) this.threshPercents.Add((400f / max));
+            if (max > 500f) this.threshPercents.Add((500f / max));
         }
 
         public override void SetInitialLevel()
@@ -256,9 +234,7 @@ namespace TorannMagic
                     HediffComp_Disappears hediffTicks = hediff.TryGetComp<HediffComp_Disappears>();
                     if (hediffTicks != null)
                     {
-                        int ticksToDisappear = Traverse.Create(root: hediffTicks).Field(name: "ticksToDisappear").GetValue<int>();
-                        ticksToDisappear -= Mathf.RoundToInt(50000 * amount);
-                        Traverse.Create(root: hediffTicks).Field(name: "ticksToDisappear").SetValue(ticksToDisappear);
+                        hediffTicks.ticksToDisappear -= Mathf.RoundToInt(50000 * amount);
                     }
                 }
                 else if (addictionList != null && addictionList.Count > 0)

@@ -4,4 +4,65 @@
   <TM_ProgressionWeatherMasteryTrial>Успішно застосуйте «Теплий фронт» і «Холодний фронт», а потім прочитайте том майстерності.</TM_ProgressionWeatherMasteryTrial>
   <TM_ProgressionWeatherUnavailable>Поточні умови на мапі заважають застосувати це закляття.</TM_ProgressionWeatherUnavailable>
   <TM_ProgressionWeatherTrialProgress>Успішно застосовано заклять: {0}/2</TM_ProgressionWeatherTrialProgress>
+  <TM_ProgressionWeatherAttunementHint>Мирна альтернатива: біля великого магічного кола виконайте барометричне налаштування за 100 срібла та одну ігрову годину.</TM_ProgressionWeatherAttunementHint>
+  <TM_ProgressionWeatherAttunementAction>налаштування мага погоди: 100 срібла, 1 год (мирне випробування)</TM_ProgressionWeatherAttunementAction>
+  <TM_ProgressionWeatherAttunementNeedsOffering>Потрібен доступний стос щонайменше зі 100 срібла або 100 срібла при собі.</TM_ProgressionWeatherAttunementNeedsOffering>
+  <TM_ProgressionWeatherAscensionRequirements>Потрібен майстер — маг погоди, велике магічне коло та один Камінь таємного прозріння. Ритуал відкриває «Владу над небом».</TM_ProgressionWeatherAscensionRequirements>
+  <TM_ProgressionWeatherAscensionAction>Вознестися як маг погоди</TM_ProgressionWeatherAscensionAction>
+  <TM_ProgressionWeatherAscensionNeedsOffering>Камінь таємного прозріння має бути досяжним або при собі.</TM_ProgressionWeatherAscensionNeedsOffering>
+  <TM_WeatherDismissFrontLabel>Зняти магічний фронт</TM_WeatherDismissFrontLabel>
+  <TM_WeatherDismissFrontDesc>Скасувати активний «{0}» ({1} °C) і повернути температуру на мапі до нейтральної.</TM_WeatherDismissFrontDesc>
+  <TM_WeatherFrontDismissed>{0} розсіює магічний фронт і повертає нейтральну температуру.</TM_WeatherFrontDismissed>
+  <TM_WeatherFrontIntensityLabel>Сила фронту: {0} °C</TM_WeatherFrontIntensityLabel>
+  <TM_WeatherFrontIntensityDesc>Змінити температурний зсув активного фронту «{0}» ({1} °C) без витрат мани й перезаряджання. Прокачування Сили відкриває потужні рівні, зберігаючи доступ до м’яких сезонних режимів (±4 / ±8 °C).</TM_WeatherFrontIntensityDesc>
+  <TM_WeatherFrontTuned>{0} змінює силу фронту «{1}» на {2} °C.</TM_WeatherFrontTuned>
+  <TM_WeatherFrontTier_0>М’який</TM_WeatherFrontTier_0>
+  <TM_WeatherFrontTier_1>Звичайний</TM_WeatherFrontTier_1>
+  <TM_WeatherFrontTier_2>Посилений</TM_WeatherFrontTier_2>
+  <TM_WeatherFrontTier_3>Потужний</TM_WeatherFrontTier_3>
+  <TM_WeatherFrontTier_4>Стрімкий</TM_WeatherFrontTier_4>
+  <TM_WeatherSovereignPurged>{0} застосовує «Владу над небом» і розсіює «{1}».</TM_WeatherSovereignPurged>
+  <TM_WeatherSovereignActivated>{0} розгортає над колонією «Небесний покрив».</TM_WeatherSovereignActivated>
+  <TM_WeatherClearSkies_pwr>Попутный шквал</TM_WeatherClearSkies_pwr>
+  <TM_WeatherClearSkies_pwr_desc>Даёт союзникам под открытым небом ускорение бега (+0.15 / +0.30 / +0.45 кл/с); со 2-го ур. рассеивает опасные осадки вроде токсичного дождя.</TM_WeatherClearSkies_pwr_desc>
+  <TM_WeatherClearSkies_eff>Экономия ветра</TM_WeatherClearSkies_eff>
+  <TM_WeatherClearSkies_eff_desc>Снижает затраты маны и время перезарядки на 10% за уровень.</TM_WeatherClearSkies_eff_desc>
+  <TM_WeatherClearSkies_ver>Барометрический штиль</TM_WeatherClearSkies_ver>
+  <TM_WeatherClearSkies_ver_desc>Удерживает ясную погоду дольше (+6 ч за уровень) и сдувает дым и газ вокруг заклинателя.</TM_WeatherClearSkies_ver_desc>
+  <TM_WeatherFertileRain_pwr>Живительный ливень</TM_WeatherFertileRain_pwr>
+  <TM_WeatherFertileRain_pwr_desc>Увеличивает бонус роста растений под дождём с +20% до +30% / +40% / +50%.</TM_WeatherFertileRain_pwr_desc>
+  <TM_WeatherFertileRain_eff>Устойчивые тучи</TM_WeatherFertileRain_eff>
+  <TM_WeatherFertileRain_eff_desc>Снижает цену маны и перезарядку на 10% за уровень и продлевает дождь до 11 ч / 14 ч / 18 ч.</TM_WeatherFertileRain_eff_desc>
+  <TM_WeatherFertileRain_ver>Очищающий дождь</TM_WeatherFertileRain_ver>
+  <TM_WeatherFertileRain_ver_desc>Повышает урожайность (+5% / +10% / +15%); со 2-го ур. уничтожает фитофтору (Blight) на посевах и гасит уличные пожары.</TM_WeatherFertileRain_ver_desc>
+  <TM_WeatherWarmFront_pwr>Тепловой вал</TM_WeatherWarmFront_pwr>
+  <TM_WeatherWarmFront_pwr_desc>Усиливает прогрев воздуха до +12 / +16 / +20 °C (плюс ещё +2 °C за уровень при защите от волны холода).</TM_WeatherWarmFront_pwr_desc>
+  <TM_WeatherWarmFront_eff>Устойчивый тёплый фронт</TM_WeatherWarmFront_eff>
+  <TM_WeatherWarmFront_eff_desc>Снижает затраты маны и перезарядку на 10% за уровень и продлевает фронт на +4 ч за уровень.</TM_WeatherWarmFront_eff_desc>
+  <TM_WeatherWarmFront_ver>Солнечный фён</TM_WeatherWarmFront_ver>
+  <TM_WeatherWarmFront_ver_desc>Союзники под открытым небом получают +5% / +10% / +15% к скорости работ и +0.10 / +0.20 / +0.30 кл/с к скорости движения.</TM_WeatherWarmFront_ver_desc>
+  <TM_WeatherCoolFront_pwr>Полярный поток</TM_WeatherCoolFront_pwr>
+  <TM_WeatherCoolFront_pwr_desc>Усиливает охлаждение до -12 / -16 / -20 °C (плюс ещё -2 °C за уровень при защите от волны жары).</TM_WeatherCoolFront_pwr_desc>
+  <TM_WeatherCoolFront_eff>Устойчивый прохладный фронт</TM_WeatherCoolFront_eff>
+  <TM_WeatherCoolFront_eff_desc>Снижает затраты маны и перезарядку на 10% за уровень и продлевает фронт на +4 ч за уровень.</TM_WeatherCoolFront_eff_desc>
+  <TM_WeatherCoolFront_ver>Ледяной встречный ветер</TM_WeatherCoolFront_ver>
+  <TM_WeatherCoolFront_ver_desc>Бьёт по врагам на улице встречным шквалом (-0.25 / -0.50 / -0.75 кл/с к скорости и -1.5 / -3.0 / -4.5 к точности стрельбы).</TM_WeatherCoolFront_ver_desc>
+  <TM_WeatherDisperseFallout_pwr>Глубокое рассеивание</TM_WeatherDisperseFallout_pwr>
+  <TM_WeatherDisperseFallout_pwr_desc>Срезает остаток бедствия на 60% / 70% / 80%; на 3-м ур. полностью завершает условие с остатком 12 ч и меньше.</TM_WeatherDisperseFallout_pwr_desc>
+  <TM_WeatherDisperseFallout_eff>Атмосферный канал</TM_WeatherDisperseFallout_eff>
+  <TM_WeatherDisperseFallout_eff_desc>Снижает затраты маны и перезарядку на 10% за уровень.</TM_WeatherDisperseFallout_eff_desc>
+  <TM_WeatherDisperseFallout_ver>Широкий спектр</TM_WeatherDisperseFallout_ver>
+  <TM_WeatherDisperseFallout_ver_desc>Позволяет рассеивать локальные волны холода и жары (ур. 1), вулканическую зиму, грозовые штормы и смог (ур. 2), а на 3-м ур. — любые местные природные бедствия.</TM_WeatherDisperseFallout_ver_desc>
+  <TM_WeatherAurora_pwr>Эфирное сияние</TM_WeatherAurora_pwr>
+  <TM_WeatherAurora_pwr_desc>Союзные маги на карте получают +15% / +30% / +45% к регенерации маны и +10% / +20% / +30% к опыту класса.</TM_WeatherAurora_pwr_desc>
+  <TM_WeatherAurora_eff>Долгое сияние</TM_WeatherAurora_eff>
+  <TM_WeatherAurora_eff_desc>Снижает цену маны и перезарядку на 10% за уровень и продлевает сияние до 11 ч / 14 ч / 18 ч.</TM_WeatherAurora_eff_desc>
+  <TM_WeatherAurora_ver>Астральное преломление</TM_WeatherAurora_ver>
+  <TM_WeatherAurora_ver_desc>Позволяет вызывать сияние в сумерках (ур. 1–2) и даже днём (ур. 3); со 2-го ур. усиливает психочувствительность союзников и слепит стрелков врага.</TM_WeatherAurora_ver_desc>
+  <TM_WeatherSovereignSky_pwr>Купол равновесия</TM_WeatherSovereignSky_pwr>
+  <TM_WeatherSovereignSky_pwr_desc>Расширяет стабилизацию температуры (±9 / ±12 / ±15 °C к 21 °C) и даёт +5% за уровень к росту посевов и регену маны.</TM_WeatherSovereignSky_pwr_desc>
+  <TM_WeatherSovereignSky_eff>Вечный горизонт</TM_WeatherSovereignSky_eff>
+  <TM_WeatherSovereignSky_eff_desc>Снижает цену маны и перезарядку на 10% за уровень и продлевает «Небесный покров» на +6 ч за уровень.</TM_WeatherSovereignSky_eff_desc>
+  <TM_WeatherSovereignSky_ver>Полное очищение неба</TM_WeatherSovereignSky_ver>
+  <TM_WeatherSovereignSky_ver_desc>Ускоряет очистку фитофторы и опыт магов (+5% за уровень); на 3-м ур. снимает сразу до двух активных бедствий за каст.</TM_WeatherSovereignSky_ver_desc>
 </LanguageData>

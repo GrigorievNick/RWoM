@@ -19,11 +19,20 @@ namespace TorannMagic.ClassProgression
         {
             var verb=For(body,power);
             var map=body.Map;
-            bool Valid(LocalTargetInfo t)=>body.Map==map && SpiritHostedMartial.Find(body,power.Pawn,Order)==power &&
-                SpiritHostedMartial.Ready(body,power,Order) && verb.CanHitTargetFrom(body.Position,t);
+            bool ReadyNow()=>body.Map==map && SpiritHostedMartial.Find(body,power.Pawn,Order)==power &&
+                SpiritHostedMartial.Ready(body,power,Order);
+            bool ValidateClick(LocalTargetInfo t)=>ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + Order, power.mightDef?.LabelCap, t, isTravelVariantA: false,
+                    norm => !norm.HasThing && Open(body, norm.Cell));
             Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams,t=>{
-                if(Valid(t))body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(Order),power.Pawn,t));
-            },highlightAction:verb.DrawHighlight,targetValidator:Valid,caster:body);
+                if(!ReadyNow())return;
+                var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(Order),power.Pawn,t);
+                if(!verb.CanHitTargetFrom(body.Position,t))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
+                body.jobs.TryTakeOrderedJob(job);
+            },highlightAction:verb.DrawHighlight,targetValidator:ValidateClick,caster:body,
+            onGuiAction:_=>Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
         internal static bool Open(Pawn ranger, IntVec3 cell) =>
             cell.InBounds(ranger.Map) && !cell.Fogged(ranger.Map) && cell.StandableBy(ranger.Map,ranger) &&

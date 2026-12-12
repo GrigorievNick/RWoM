@@ -141,6 +141,38 @@ Legendary Sniper: Speed +0.25c/s, Aiming Delay -30%, Shooting Acc. +8%, Research
 		<speed>65</speed>
    </projectile>
 </ThingDef>
+
+  <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+   <defName>Projectile_DisablingShot_II</defName>
+   <thingClass>TorannMagic.Projectile_DisablingShot</thingClass>
+   <label>Disabling shot</label>
+   <graphicData>
+		<texPath>Things/Projectile/Bullet_Big</texPath>
+		<graphicClass>Graphic_Single</graphicClass>
+   </graphicData>
+   <projectile>
+		<flyOverhead>false</flyOverhead>
+		<damageDef>TM_DisablingShot</damageDef>
+		<damageAmountBase>8</damageAmountBase>
+		<speed>65</speed>
+   </projectile>
+</ThingDef>
+
+  <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+   <defName>Projectile_DisablingShot_III</defName>
+   <thingClass>TorannMagic.Projectile_DisablingShot</thingClass>
+   <label>Disabling shot</label>
+   <graphicData>
+		<texPath>Things/Projectile/Bullet_Big</texPath>
+		<graphicClass>Graphic_Single</graphicClass>
+   </graphicData>
+   <projectile>
+		<flyOverhead>false</flyOverhead>
+		<damageDef>TM_DisablingShot</damageDef>
+		<damageAmountBase>8</damageAmountBase>
+		<speed>65</speed>
+   </projectile>
+</ThingDef>
  
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_DisablingShot</defName>
@@ -253,7 +285,7 @@ Recharge 41s</description>
         <hasStandardCommand>true</hasStandardCommand>
 		<abilityDef>TM_DisablingShot_II</abilityDef>
 		<isViolent>true</isViolent>
-        <defaultProjectile>Projectile_DisablingShot</defaultProjectile>
+        <defaultProjectile>Projectile_DisablingShot_II</defaultProjectile>
         <warmupTime>2.1</warmupTime>
         <SecondsToRecharge>41</SecondsToRecharge>
         <range>25</range>
@@ -298,7 +330,7 @@ Recharge 40s</description>
         <hasStandardCommand>true</hasStandardCommand>
 		<abilityDef>TM_DisablingShot_III</abilityDef>
 		<isViolent>true</isViolent>
-        <defaultProjectile>Projectile_DisablingShot</defaultProjectile>
+        <defaultProjectile>Projectile_DisablingShot_III</defaultProjectile>
         <warmupTime>1.0</warmupTime>
         <SecondsToRecharge>40</SecondsToRecharge>
         <range>27</range>

@@ -104,7 +104,7 @@ internal static class LightningProgressionTests
         foreach (var def in new[] { TorannMagicDefOf.TM_LightningBolt, TorannMagicDefOf.TM_AMP })
             Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(def)).learned, "foundation owns " + def.defName);
         Check.Equal(2, powers.Count(p => p.learned), "two foundation families");
-        foreach (var def in new[] { TorannMagicDefOf.TM_LightningCloud, TorannMagicDefOf.TM_LightningStorm, TorannMagicDefOf.TM_EyeOfTheStorm })
+        foreach (var def in new[] { TorannMagicDefOf.TM_LightningCloud, TorannMagicDefOf.TM_LightningStorm, TorannMagicDefOf.TM_ChainLightning, TorannMagicDefOf.TM_EyeOfTheStorm })
             Check.Equal(false, ClassSpellAccess.CanLearn(w.Caster, powers.Single(p => p.TMabilityDefs.Contains(def))), "later family locked " + def.defName);
         var full = w.Book(w.Profile.adeptBook);
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, full), "foundation trial required");
@@ -126,6 +126,7 @@ internal static class LightningProgressionTests
         Check.Equal(true, ClassInitiation.CompleteBook(w.Caster, master), "master transaction");
         Check.Equal(1, master.stackCount, "one master paid");
         Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_LightningStorm)).learned, "LightningStorm granted");
+        Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_ChainLightning)).learned, "ChainLightning granted");
         Check.Equal(false, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_EyeOfTheStorm)).learned, "EyeOfTheStorm remains locked");
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, master), "cannot repeat mastery");
         Check.Equal(0, w.Caster.story.traits.allTraits.Count, "no class trait inserted");

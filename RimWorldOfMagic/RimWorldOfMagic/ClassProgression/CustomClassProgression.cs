@@ -71,7 +71,7 @@ namespace TorannMagic.ClassProgression
             if (source == null) return;
             foreach (var cls in source)
             {
-                if (cls?.classTrait == null || cls.isAdvancedClass) continue;
+                if (cls?.classTrait == null) continue;
                 if (!cls.isMage && !cls.isFighter) continue;
                 if (IsBuiltInTrait(cls.classTrait)) continue;
                 if (cachedByTrait.ContainsKey(cls.classTrait)) continue;
@@ -116,13 +116,13 @@ namespace TorannMagic.ClassProgression
         {
             var profile = Profile(id);
             if (profile?.legacyTrait == null) return null;
-            return TM_ClassUtility.CustomClasses?.FirstOrDefault(c => c?.classTrait == profile.legacyTrait && !c.isAdvancedClass);
+            return TM_ClassUtility.CustomClasses?.FirstOrDefault(c => c?.classTrait == profile.legacyTrait);
         }
 
         public static TM_CustomClass FindClassByTrait(TraitDef trait)
         {
             if (trait == null || IsBuiltInTrait(trait)) return null;
-            return TM_ClassUtility.CustomClasses?.FirstOrDefault(c => c?.classTrait == trait && !c.isAdvancedClass);
+            return TM_ClassUtility.CustomClasses?.FirstOrDefault(c => c?.classTrait == trait);
         }
 
         public static string DisplayLabel(TM_CustomClass cls)
@@ -323,7 +323,11 @@ namespace TorannMagic.ClassProgression
                     foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == next))
                     {
                         var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
-                        if (owner != null) owner.learned = true;
+                        if (owner != null)
+                        {
+                            owner.learned = true;
+                            GrimoireKnowledge.SyncEntry(pawn, owner.abilityDef, owner.level, true);
+                        }
                     }
                     ClassSpellAccess.RestoreLearned(magic);
                 }
@@ -337,18 +341,24 @@ namespace TorannMagic.ClassProgression
                     foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == next))
                     {
                         var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
-                        if (owner != null) owner.learned = true;
+                        if (owner != null)
+                        {
+                            owner.learned = true;
+                            GrimoireKnowledge.SyncEntry(pawn, owner.abilityDef, owner.level, true);
+                        }
                     }
                     RestoreMightRuntime(might);
                 }
             }
 
+            VanillaBridgeSync.Sync(pawn);
             ClassIdentity.Component(pawn)?.SynchronizeHealthDisplay();
             return true;
         }
 
         public static bool TryGrantStartingFoundation(Pawn pawn, TraitDef requested)
         {
+            if (!ClassProgressionFeature.Enabled) return false;
             var comp = ClassIdentity.Component(pawn);
             if (comp == null || comp.State != null || requested == null || pawn.Dead || pawn.Destroyed
                 || pawn.story?.traits == null || pawn.health == null || pawn.needs == null
@@ -358,6 +368,7 @@ namespace TorannMagic.ClassProgression
             var cls = FindClassByTrait(requested);
             var profile = ProfileForTrait(requested);
             if (cls == null || profile == null) return false;
+            if (cls.isAdvancedClass && cls.advancedClassOptions?.canSpawnWithClass != true) return false;
 
             Vocation vocation = cls.isMage && cls.isFighter
                 ? Vocation.WarriorMage
@@ -493,6 +504,322 @@ namespace TorannMagic.ClassProgression
                 }
             }
             return !handled;
+        }
+
+        public static TM_CustomClass FindBaseClassForBook(ThingDef bookDef, bool forMagic)
+        {
+            if (bookDef == null || TM_ClassUtility.CustomClasses == null) return null;
+            for (int i = 0; i < TM_ClassUtility.CustomClasses.Count; i++)
+            {
+                var cls = TM_ClassUtility.CustomClasses[i];
+                if (cls == null || cls.isAdvancedClass || cls.classTrait == null || IsBuiltInTrait(cls.classTrait)) continue;
+                if (forMagic ? !cls.isMage : !cls.isFighter) continue;
+                if (cls.tornScript == bookDef || cls.fullScript == bookDef)
+                    return cls;
+            }
+            return null;
+        }
+
+        internal static List<TM_CustomClass> EligibleRandomBaseMageClasses(Pawn pawn)
+        {
+            var result = new List<TM_CustomClass>();
+            if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || TM_ClassUtility.CustomClasses == null) return result;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0
+                || state.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn)) return result;
+            for (int i = 0; i < TM_ClassUtility.CustomClasses.Count; i++)
+            {
+                var cls = TM_ClassUtility.CustomClasses[i];
+                if (cls == null || cls.isAdvancedClass || !cls.isMage || !cls.shouldShow || cls.classTrait == null || IsBuiltInTrait(cls.classTrait))
+                    continue;
+                if (ProfileForTrait(cls.classTrait) != null && !result.Contains(cls))
+                    result.Add(cls);
+            }
+            return result;
+        }
+
+        public static bool CanLearnBaseClass(Pawn pawn, Thing book, bool forMagic, out TM_CustomClass matchedClass)
+        {
+            matchedClass = null;
+            if (pawn == null || pawn.Dead || pawn.Downed || pawn.Destroyed || !pawn.Spawned
+                || book?.def == null || book.Destroyed || !book.def.destroyable || book.stackCount < 1)
+                return false;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || state.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn))
+                return false;
+            if (forMagic && (state.Vocation & Vocation.Mage) == 0) return false;
+            if (!forMagic && (state.Vocation & Vocation.Warrior) == 0) return false;
+
+            var cls = FindBaseClassForBook(book.def, forMagic);
+            if (cls == null || ProfileForTrait(cls.classTrait) == null) return false;
+            matchedClass = cls;
+            return true;
+        }
+
+        public static bool TryEnrollBaseClass(Pawn pawn, Thing book, bool forMagic)
+        {
+            if (!CanLearnBaseClass(pawn, book, forMagic, out var cls)) return false;
+            return TryEnrollSpecificBaseClass(pawn, book, cls);
+        }
+
+        internal static bool TryEnrollSpecificBaseClass(Pawn pawn, Thing book, TM_CustomClass cls)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed || pawn.Destroyed || !pawn.Spawned
+                || book?.def == null || book.Destroyed || !book.def.destroyable || book.stackCount < 1 || cls == null)
+                return false;
+            if (book.Spawned)
+            {
+                if (book.Map != pawn.Map || !pawn.Position.InHorDistOf(book.Position, 1.5f)) return false;
+            }
+            else if (book.ParentHolder != pawn.carryTracker && book.ParentHolder != pawn.inventory
+                     && pawn.inventory?.innerContainer != book.holdingOwner) return false;
+
+            var profile = ProfileForTrait(cls.classTrait);
+            var comp = ClassIdentity.Component(pawn);
+            if (profile == null || comp?.State == null || comp.State.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn))
+                return false;
+
+            Utils.TM_PawnTracker.EnsureClassComps(pawn);
+            var magic = cls.isMage ? pawn.GetCompAbilityUserMagic() : null;
+            var might = cls.isFighter ? pawn.GetCompAbilityUserMight() : null;
+            if ((cls.isMage && magic == null) || (cls.isFighter && might == null)) return false;
+
+            var holder = book.holdingOwner;
+            var payment = book.SplitOff(1);
+            if (payment == null) return false;
+            try { payment.Destroy(DestroyMode.Vanish); }
+            catch
+            {
+                if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
+            }
+            if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
+
+            if (!comp.State.TryAddAdvancedClass(profile.profileId, profile.domain)) return false;
+
+            int customIdx = TM_ClassUtility.CustomClasses?.IndexOf(cls) ?? -1;
+            if (cls.isMage)
+            {
+                if (customIdx >= 0) magic.customIndex = customIdx;
+                magic.customClass = cls;
+                var data = magic.MagicData;
+                var powers = ResolveMagicPowers(data, cls);
+                foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
+                {
+                    var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
+                    if (owner != null)
+                    {
+                        owner.learned = true;
+                        GrimoireKnowledge.SyncEntry(pawn, owner.abilityDef, owner.level, true);
+                    }
+                }
+                magic.magicPowersInitialized = true;
+            }
+            if (cls.isFighter)
+            {
+                if (customIdx >= 0) might.customIndex = customIdx;
+                might.customClass = cls;
+                var data = might.MightData;
+                var powers = ResolveMightPowers(data, cls);
+                foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
+                {
+                    var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
+                    if (owner != null)
+                    {
+                        owner.learned = true;
+                        GrimoireKnowledge.SyncEntry(pawn, owner.abilityDef, owner.level, true);
+                    }
+                }
+                might.mightPowersInitialized = true;
+            }
+
+            ClassEnrollment.ConsumePotentials(pawn);
+            var vocationTrait = DefDatabase<TraitDef>.GetNamedSilentFail("TM_Vocation" + comp.State.Vocation);
+            if (vocationTrait != null && pawn.story?.traits != null)
+            {
+                foreach (var old in pawn.story.traits.allTraits.Where(t => t.def != vocationTrait && t.def.defName.StartsWith("TM_Vocation")).ToList())
+                    pawn.story.traits.RemoveTrait(old);
+                if (!pawn.story.traits.HasTrait(vocationTrait))
+                    pawn.story.traits.GainTrait(new Trait(vocationTrait));
+            }
+
+            Utils.TM_PawnTracker.ResolveComps(pawn);
+            if (cls.isMage)
+            {
+                magic.RecoverMissingProgression();
+                ClassSpellAccess.RestoreLearned(magic);
+                Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MagicUserHD, TorannMagicDefOf.TM_Mana);
+            }
+            if (cls.isFighter)
+            {
+                might.RecoverMissingProgression();
+                RestoreMightRuntime(might);
+                Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MightUserHD, TorannMagicDefOf.TM_Stamina);
+            }
+
+            pawn.Notify_DisabledWorkTypesChanged();
+            pawn.skills?.Notify_SkillDisablesChanged();
+            VanillaBridgeSync.Sync(pawn);
+            comp.SynchronizeHealthDisplay();
+            TM_ClassGenes.SyncClassGenes(pawn);
+            return true;
+        }
+
+        public static TM_CustomClass FindAdvancedClassForBook(ThingDef bookDef, bool forMagic)
+        {
+            if (bookDef == null || TM_ClassUtility.CustomClasses == null) return null;
+            for (int i = 0; i < TM_ClassUtility.CustomClasses.Count; i++)
+            {
+                var cls = TM_ClassUtility.CustomClasses[i];
+                if (cls == null || !cls.isAdvancedClass || cls.classTrait == null) continue;
+                if (forMagic ? !cls.isMage : !cls.isFighter) continue;
+                if (cls.tornScript == bookDef || cls.fullScript == bookDef)
+                    return cls;
+            }
+            return null;
+        }
+
+        private static bool HasTraitOrDiscipline(Pawn pawn, ClassProgressionState state, TraitDef td, bool requireMaster)
+        {
+            if (td == null) return false;
+            if (pawn.story?.traits?.HasTrait(td) == true) return true;
+            if (state?.Disciplines == null) return false;
+            for (int i = 0; i < state.Disciplines.Count; i++)
+            {
+                var d = state.Disciplines[i];
+                if (d == null) continue;
+                var prof = ClassIdentity.Profile(d.ClassId);
+                var discTrait = prof?.legacyTrait;
+                if (discTrait == null && d.Domain == DisciplineDomain.Might)
+                {
+                    var legacyName = LegacyMartialConversion.LegacyTraitName(d.ClassId);
+                    if (legacyName != null)
+                        discTrait = DefDatabase<TraitDef>.GetNamedSilentFail(legacyName);
+                }
+                if (discTrait == td)
+                    return !requireMaster || d.Stage >= InitiationStage.Master;
+            }
+            return false;
+        }
+
+        public static bool CanLearnAdvancedClass(Pawn pawn, Thing book, bool forMagic, out TM_CustomClass matchedClass)
+        {
+            matchedClass = null;
+            if (pawn == null || pawn.Dead || pawn.Downed || pawn.Destroyed || book?.def == null || book.Destroyed || book.stackCount < 1)
+                return false;
+            if (!ClassIdentity.TryGetState(pawn, out var state)) return false;
+
+            var cls = FindAdvancedClassForBook(book.def, forMagic);
+            if (cls == null) return false;
+            var profile = ProfileForTrait(cls.classTrait);
+            if (profile == null || state.Find(profile.profileId) != null) return false;
+
+            var opt = cls.advancedClassOptions;
+            if (opt != null)
+            {
+                if (opt.disallowedTraits != null)
+                {
+                    for (int i = 0; i < opt.disallowedTraits.Count; i++)
+                        if (HasTraitOrDiscipline(pawn, state, opt.disallowedTraits[i], requireMaster: false))
+                            return false;
+                }
+
+                bool hasReqList = opt.requiredTraits != null && opt.requiredTraits.Count > 0;
+                if (hasReqList)
+                {
+                    bool matched = false;
+                    for (int i = 0; i < opt.requiredTraits.Count; i++)
+                    {
+                        if (HasTraitOrDiscipline(pawn, state, opt.requiredTraits[i], requireMaster: true))
+                        {
+                            matched = true;
+                            break;
+                        }
+                    }
+                    if (!matched) return false;
+                }
+                else if (opt.allowAnyBaseClass || opt.requiresBaseClass)
+                {
+                    if (!state.Disciplines.Any(d => d != null && d.Stage >= InitiationStage.Master))
+                        return false;
+                }
+            }
+
+            matchedClass = cls;
+            return true;
+        }
+
+        public static bool TryEnrollAdvancedClass(Pawn pawn, Thing book, bool forMagic)
+        {
+            if (!CanLearnAdvancedClass(pawn, book, forMagic, out var cls)) return false;
+            var profile = ProfileForTrait(cls.classTrait);
+            var comp = ClassIdentity.Component(pawn);
+            if (profile == null || comp?.State == null) return false;
+
+            Utils.TM_PawnTracker.EnsureClassComps(pawn);
+            var magic = cls.isMage ? pawn.GetCompAbilityUserMagic() : null;
+            var might = cls.isFighter ? pawn.GetCompAbilityUserMight() : null;
+            if ((cls.isMage && magic == null) || (cls.isFighter && might == null)) return false;
+
+            var holder = book.holdingOwner;
+            var payment = book.SplitOff(1);
+            try { payment.Destroy(DestroyMode.Vanish); }
+            catch
+            {
+                if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
+            }
+            if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
+
+            if (!comp.State.TryAddAdvancedClass(profile.profileId, profile.domain)) return false;
+
+            if (cls.isMage)
+            {
+                if (magic.customClass == null) magic.customClass = cls;
+                var data = magic.MagicData;
+                var powers = ResolveMagicPowers(data, cls);
+                foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
+                {
+                    var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
+                    if (owner != null) owner.learned = true;
+                }
+                magic.magicPowersInitialized = true;
+            }
+            if (cls.isFighter)
+            {
+                if (might.customClass == null) might.customClass = cls;
+                var data = might.MightData;
+                var powers = ResolveMightPowers(data, cls);
+                foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
+                {
+                    var owner = powers.FirstOrDefault(p => p.TMabilityDefs.Contains(spell.ability));
+                    if (owner != null) owner.learned = true;
+                }
+                might.mightPowersInitialized = true;
+            }
+
+            var vocationTrait = DefDatabase<TraitDef>.GetNamedSilentFail("TM_Vocation" + comp.State.Vocation);
+            if (vocationTrait != null && pawn.story?.traits != null)
+            {
+                foreach (var old in pawn.story.traits.allTraits.Where(t => t.def != vocationTrait && t.def.defName.StartsWith("TM_Vocation")).ToList())
+                    pawn.story.traits.RemoveTrait(old);
+                if (!pawn.story.traits.HasTrait(vocationTrait))
+                    pawn.story.traits.GainTrait(new Trait(vocationTrait));
+            }
+
+            Utils.TM_PawnTracker.ResolveComps(pawn);
+            if (cls.isMage)
+            {
+                magic.RecoverMissingProgression();
+                ClassSpellAccess.RestoreLearned(magic);
+                Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MagicUserHD, TorannMagicDefOf.TM_Mana);
+            }
+            if (cls.isFighter)
+            {
+                might.RecoverMissingProgression();
+                RestoreMightRuntime(might);
+                Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MightUserHD, TorannMagicDefOf.TM_Stamina);
+            }
+
+            comp.SynchronizeHealthDisplay();
+            TM_ClassGenes.SyncClassGenes(pawn);
+            return true;
         }
     }
 }

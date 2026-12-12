@@ -21,6 +21,13 @@ namespace TorannMagic
             CompAbilityUserMagic comp = owner.GetCompAbilityUserMagic();
             if (map != null && comp != null && comp.MagicData != null)
             {
+                if (!ClassProgression.WeatherMageRules.CanRainmakerAlter(map, out string blockedWeatherLabel))
+                {
+                    Messages.Message("TM_CannotAlterWeatherType".Translate(
+                        blockedWeatherLabel
+                    ), MessageTypeDefOf.RejectInput);
+                    return false;
+                }
 
                 if (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_pwr").level >= 14)
                 {

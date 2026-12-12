@@ -100,15 +100,28 @@ namespace TorannMagic.ColonyAtlas
             Value = value;
         }
 
-        public string FormatLine()
+        public string FormatLine(float multiplier = 1f)
         {
             string label = AtlasLocalization.StatLabel(Stat);
+            float scaled = Value * multiplier;
             if (Stat == AtlasStatType.ColdTolerance || Stat == AtlasStatType.HeatTolerance)
-                return $"+{Value:0.#}°C {label}";
+                return $"+{scaled:0.##}°C {label}";
             if (Stat == AtlasStatType.CarryingCapacity)
-                return $"+{Value:0.#} {label}";
-            float pct = Value * 100f;
-            return $"+{pct:0.#}% {label}";
+                return $"+{scaled:0.##} {label}";
+            float pct = scaled * 100f;
+            return $"+{pct:0.##}% {label}";
+        }
+
+        public string FormatTransitionLine(float currentMultiplier, float nextMultiplier)
+        {
+            string label = AtlasLocalization.StatLabel(Stat);
+            float cur = Value * currentMultiplier;
+            float nxt = Value * nextMultiplier;
+            if (Stat == AtlasStatType.ColdTolerance || Stat == AtlasStatType.HeatTolerance)
+                return $"+{cur:0.##}°C → +{nxt:0.##}°C {label}";
+            if (Stat == AtlasStatType.CarryingCapacity)
+                return $"+{cur:0.##} → +{nxt:0.##} {label}";
+            return $"+{cur * 100f:0.##}% → +{nxt * 100f:0.##}% {label}";
         }
     }
 
@@ -149,19 +162,70 @@ namespace TorannMagic.ColonyAtlas
 
         public Color DisplayColor => CustomColor ?? AtlasLocalization.BranchColor(Branch);
 
+        public const float AdditionalLevelBonusStep = 0.5f;
+
+        public static int MaxAdditionalLevelsForTier(AtlasNodeTier tier)
+        {
+            switch (tier)
+            {
+                case AtlasNodeTier.Minor:    return 5;
+                case AtlasNodeTier.Notable:  return 4;
+                case AtlasNodeTier.Keystone: return 3;
+                default:                     return 0;
+            }
+        }
+
+        public static int MaxLevelForTier(AtlasNodeTier tier)
+            => 1 + MaxAdditionalLevelsForTier(tier);
+
+        public static float BonusMultiplierForLevel(int level)
+            => level <= 0 ? 0f : 1f + AdditionalLevelBonusStep * (level - 1);
+
+        public int MaxAdditionalLevels => MaxAdditionalLevelsForTier(Tier);
+        public int MaxLevel => MaxLevelForTier(Tier);
+
+        public int GetCostForNextLevel(int currentLevel)
+        {
+            if (Tier == AtlasNodeTier.Origin || currentLevel < 0 || currentLevel >= MaxLevel)
+                return 0;
+            int baseCost = Math.Max(1, Cost);
+            return baseCost * (1 << currentLevel);
+        }
+
+        public int GetCumulativeCostForLevel(int targetLevel)
+        {
+            if (Tier == AtlasNodeTier.Origin || targetLevel <= 0)
+                return 0;
+            int clamped = Math.Min(targetLevel, MaxLevel);
+            int baseCost = Math.Max(1, Cost);
+            return baseCost * ((1 << clamped) - 1);
+        }
+
         public float Radius => Tier == AtlasNodeTier.Origin ? 34f
             : Tier == AtlasNodeTier.Keystone ? 27f
             : Tier == AtlasNodeTier.Notable ? 20f
             : 13f;
 
-        public IEnumerable<string> FormatAllModifierLines()
+        public IEnumerable<string> FormatAllModifierLines(float multiplier = 1f)
         {
             for (int i = 0; i < Modifiers.Count; i++)
-                yield return Modifiers[i].FormatLine();
+                yield return Modifiers[i].FormatLine(multiplier);
             for (int i = 0; i < ExternalStatModifiers.Count; i++)
-                yield return AtlasLocalization.FormatExternalStatLine(ExternalStatModifiers[i]);
+                yield return AtlasLocalization.FormatExternalStatLine(ExternalStatModifiers[i], multiplier);
             for (int i = 0; i < CustomModifiers.Count; i++)
-                yield return AtlasLocalization.FormatCustomEffectLine(CustomModifiers[i]);
+                yield return AtlasLocalization.FormatCustomEffectLine(CustomModifiers[i], multiplier);
+        }
+
+        public IEnumerable<string> FormatModifierTransitionLines(int currentLevel, int nextLevel)
+        {
+            float curMult = BonusMultiplierForLevel(currentLevel);
+            float nxtMult = BonusMultiplierForLevel(nextLevel);
+            for (int i = 0; i < Modifiers.Count; i++)
+                yield return Modifiers[i].FormatTransitionLine(curMult, nxtMult);
+            for (int i = 0; i < ExternalStatModifiers.Count; i++)
+                yield return AtlasLocalization.FormatExternalStatTransitionLine(ExternalStatModifiers[i], curMult, nxtMult);
+            for (int i = 0; i < CustomModifiers.Count; i++)
+                yield return AtlasLocalization.FormatCustomEffectTransitionLine(CustomModifiers[i], curMult, nxtMult);
         }
     }
 
@@ -268,12 +332,23 @@ namespace TorannMagic.ColonyAtlas
             return mod.StatDefName ?? string.Empty;
         }
 
-        public static string FormatExternalStatLine(AtlasExternalStatMod mod)
+        public static string FormatExternalStatLine(AtlasExternalStatMod mod, float multiplier = 1f)
         {
             string label = ExternalStatLabel(mod);
+            float scaled = mod.Value * multiplier;
             if (mod.IsFlat)
-                return $"+{mod.Value:0.#} {label}";
-            return $"+{mod.Value * 100f:0.#}% {label}";
+                return $"+{scaled:0.##} {label}";
+            return $"+{scaled * 100f:0.##}% {label}";
+        }
+
+        public static string FormatExternalStatTransitionLine(AtlasExternalStatMod mod, float currentMultiplier, float nextMultiplier)
+        {
+            string label = ExternalStatLabel(mod);
+            float cur = mod.Value * currentMultiplier;
+            float nxt = mod.Value * nextMultiplier;
+            if (mod.IsFlat)
+                return $"+{cur:0.##} → +{nxt:0.##} {label}";
+            return $"+{cur * 100f:0.##}% → +{nxt * 100f:0.##}% {label}";
         }
 
         public static string CustomEffectLabel(AtlasCustomEffectMod mod)
@@ -283,12 +358,23 @@ namespace TorannMagic.ColonyAtlas
             return !string.IsNullOrEmpty(mod.FallbackLabel) ? mod.FallbackLabel : (mod.EffectId ?? string.Empty);
         }
 
-        public static string FormatCustomEffectLine(AtlasCustomEffectMod mod)
+        public static string FormatCustomEffectLine(AtlasCustomEffectMod mod, float multiplier = 1f)
         {
             string label = CustomEffectLabel(mod);
+            float scaled = mod.Value * multiplier;
             if (mod.IsFlat)
-                return $"+{mod.Value:0.#} {label}";
-            return $"+{mod.Value * 100f:0.#}% {label}";
+                return $"+{scaled:0.##} {label}";
+            return $"+{scaled * 100f:0.##}% {label}";
+        }
+
+        public static string FormatCustomEffectTransitionLine(AtlasCustomEffectMod mod, float currentMultiplier, float nextMultiplier)
+        {
+            string label = CustomEffectLabel(mod);
+            float cur = mod.Value * currentMultiplier;
+            float nxt = mod.Value * nextMultiplier;
+            if (mod.IsFlat)
+                return $"+{cur:0.##} → +{nxt:0.##} {label}";
+            return $"+{cur * 100f:0.##}% → +{nxt * 100f:0.##}% {label}";
         }
     }
 }

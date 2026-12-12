@@ -4,4 +4,7 @@
   <TM_SpiritPossessionPassionMajor>（强热情）</TM_SpiritPossessionPassionMajor>
   <TM_SpiritPossessionPassionMinor>（弱热情）</TM_SpiritPossessionPassionMinor>
   <TM_SpiritPossessionSkillDisabled>（禁用）</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>灵体</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>附身灵体的心智特质：{0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>被附身灵体的心智压制：{0}</TM_SpiritTraitSuppressedTip>
 </LanguageData>

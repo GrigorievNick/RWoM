@@ -34,6 +34,11 @@ namespace TorannMagic.SihvRMagicScrollScribe
                         tempPod = comp.customClass.fullScript;
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
+                    else if (TryResolveBetaCustomFullScript(user, out ThingDef betaCustomFull))
+                    {
+                        tempPod = betaCustomFull;
+                        this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                    }
                     else if (parent.def != null && ClassProgression.ClassIdentity.IsFireMage(user))
                     {
                         tempPod = ThingDef.Named("BookOfInnerFire");
@@ -114,7 +119,7 @@ namespace TorannMagic.SihvRMagicScrollScribe
                         tempPod = TorannMagicDefOf.BookOfChronomancer;
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
-                    else if (parent.def != null && (user.story.traits.HasTrait(TorannMagicDefOf.ChaosMage)))
+                    else if (parent.def != null && (ClassProgression.ClassIdentity.IsChaosMage(user)))
                     {
                         tempPod = TorannMagicDefOf.BookOfChaos;
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
@@ -128,6 +133,21 @@ namespace TorannMagic.SihvRMagicScrollScribe
                     {
                         tempPod = TorannMagicDefOf.BookOfShamanism;
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                    }
+                    else if (parent.def != null && (ClassProgression.ClassIdentity.IsGolemancer(user)))
+                    {
+                        tempPod = DefDatabase<ThingDef>.GetNamedSilentFail("BookOfGolemancy");
+                        if (tempPod != null) this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                    }
+                    else if (parent.def != null && (ClassProgression.ClassIdentity.IsEmpath(user)))
+                    {
+                        tempPod = DefDatabase<ThingDef>.GetNamedSilentFail("BookOfEmpathy");
+                        if (tempPod != null) this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                    }
+                    else if (parent.def != null && ClassProgression.ClassIdentity.TryGetState(user, out var weatherState) && weatherState.Find(ClassProgression.WeatherMageProgression.Id) != null)
+                    {
+                        tempPod = DefDatabase<ThingDef>.GetNamedSilentFail("BookOfWeather");
+                        if (tempPod != null) this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def != null && (user.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted) || user.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) || TM_Calc.IsMagicUser(user)))
                     {
@@ -147,6 +167,21 @@ namespace TorannMagic.SihvRMagicScrollScribe
                 SihvSpawnThings.SpawnThingDefOfCountAt(tempPod, 1, new TargetInfo(currentPos, map));
             }
 
+        }
+
+        private static bool TryResolveBetaCustomFullScript(Pawn user, out ThingDef script)
+        {
+            script = null;
+            if (!ClassProgression.ClassIdentity.TryGetState(user, out var state)) return false;
+            foreach (var d in state.Disciplines)
+            {
+                if (d == null || !ClassProgression.CustomClassProgression.IsCustomProfileId(d.ClassId)) continue;
+                var cls = ClassProgression.CustomClassProgression.FindClassByProfileId(d.ClassId);
+                if (cls == null || !cls.isMage) continue;
+                script = cls.fullScript ?? cls.tornScript;
+                if (script != null) return true;
+            }
+            return false;
         }
     }
 }

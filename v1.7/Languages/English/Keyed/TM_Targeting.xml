@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}: target is out of range — click it again to move in and cast {1}.</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}: no line of sight — click target again to move into sight and cast {1}.</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>Click again to move &amp; cast</TM_ConfirmApproachCursor>
+</LanguageData>

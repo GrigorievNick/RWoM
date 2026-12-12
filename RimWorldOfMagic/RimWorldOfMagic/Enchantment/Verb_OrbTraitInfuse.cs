@@ -135,11 +135,12 @@ namespace TorannMagic.Enchantment
         private void AddTrait(Pawn pawn, Trait trait)
         {
             List<Trait> pawnTraits = pawn.story.traits.allTraits;
-            if(pawnTraits.Count >= 7)
+            List<Trait> nativeTraits = pawnTraits.FindAll(t => !SpiritTraitProjection.IsProjectedSpiritTrait(t));
+            if(nativeTraits.Count >= 7)
             {
                 if(Rand.Chance(.75f))
                 {
-                    RemoveTrait(pawn, pawnTraits, pawnTraits.RandomElement().def);
+                    RemoveTrait(pawn, pawnTraits, nativeTraits.RandomElement().def);
                     pawn.story.traits.GainTrait(trait);
                     HealthUtility.AdjustSeverity(pawn, TorannMagicDefOf.TM_TraitInfusionHD, .5f);
                 }

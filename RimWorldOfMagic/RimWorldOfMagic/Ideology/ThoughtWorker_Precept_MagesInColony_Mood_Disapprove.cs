@@ -14,9 +14,9 @@ namespace TorannMagic.Ideology
         {
             if (p.IsColonist && !p.IsPrisoner && !p.IsSlave && !p.IsQuestLodger())
             {
-                float colonists = PawnsFinder.AllMaps_SpawnedPawnsInFaction(p.Faction).Count;
-                float mages = TM_Calc.GetMagesInFactionCount(p.Faction, false);
-                float pctOfMages = mages / colonists;
+                TM_Calc.GetFactionColonistAndMageCounts(p.Faction, out int totalPawns, out int freeMages, out _);
+                if (totalPawns <= 0) return ThoughtState.ActiveAtStage(0);
+                float pctOfMages = (float)freeMages / totalPawns;
                 if (pctOfMages > .5f)
                 {
                     return ThoughtState.ActiveAtStage(4);

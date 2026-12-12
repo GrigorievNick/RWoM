@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>ритм труда</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>Бодрый рабочий мотив барда рядом, ускоряющий ремесло и строительство.</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>баллада привала</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>Мягкая мелодия, снимающая нервное напряжение, углубляющая сон и помогающая выздоровлению.</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>стрелковый марш</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>Чёткий боевой ритм гимна, повышающий меткость, скорость прицеливания и манёвренность.</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>гимн стойкости</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>Мощный защитный хор боевого гимна, снижающий входящий урон и укрепляющий стойкость к боли.</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>щит решимости</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>Воодушевление от громового финала боевого гимна, притупляющее боль и отражающее удары.</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>серебряный язык</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>Обаяние после дипломатического концерта, помогающее заключать выгодные сделки и вести переговоры.</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>священный оберег: жизнь</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>Защитная печать света, поддерживаемая жрецом. Ускоряет заживление ран и перехватывает тяжёлый или смертельный удар, запечатывая кровотечения.</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>священный оберег: чистота</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>Очищающая печать света, оберегающая организм от инфекций, болезней и токсинов.</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>спасительная благодать</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>Остаточное сияние сработавшего Оберега жизни, притупляющее боль и сдерживающее кровопотерю.</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>освящённая земля</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>Пребывание в целительном круге жреца: снижает боль, замедляет кровотечение и укрепляет иммунитет.</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>священный трепет</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>Ослабление священным светом внутри освящённого круга.</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>благодатное облегчение</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>Утешение после молитвы милосердия: облегчает симптомы болезней и ломки, ускоряя выздоровление.</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>пробуждённая страсть</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>Вдохновение от наставничества эмпата, ускоряющее освоение навыков.</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>импульс симбиоза</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>Сфокусированный импульс воли связанного эмпата, проясняющий сознание и подавляющий боль.</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>отдача симбиоза</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>Психическое истощение после экстренного разрыва глубокой симбиотической связи вместо смертельного шока.</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>руна Эгиды</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>Защитные арканные руны зачарователя на одежде и доспехах, отражающие режущие, дробящие и тепловые удары.</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>чары мастерской</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>Рунная подпитка рабочего места, ускоряющая ремесло, исследования и точность мастера.</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>приоритетная цель</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>Цель выделена тактической командой командира и открыта для сосредоточенного огня.</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>координация огня</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>Стрельба по целеуказанию командира: быстрее сведение и выше точность.</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>профилактический травяной настой</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>Тёплый травяной отвар аптекаря, укрепляющий иммунитет, защиту от токсинов и стойкость к непогоде.</TM_ApothecaryInfusionHD.description>
+</LanguageData>

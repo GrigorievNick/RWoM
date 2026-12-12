@@ -17,7 +17,7 @@
       <li>TorannMagic.Odyssey.PlaceWorker_ManaNetwork</li>
     </placeWorkers>
     <size>(2,2)</size>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
       <li>BuildingsMisc</li>

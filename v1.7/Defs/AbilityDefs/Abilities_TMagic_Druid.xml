@@ -509,6 +509,66 @@ AoE Size: 10</description>
 </modExtensions>
 </TorannMagic.TMAbilityDef>
 
-    
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+        <thingClass>AbilityUser.Projectile_AbilityBase</thingClass>
+        <defName>Projectile_CallAnimalsSkill</defName>
+        <label>call animals</label>
+        <graphicData>
+            <texPath>Spells/invis</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <flyOverhead>true</flyOverhead>
+            <damageDef>TM_Poison</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>999</speed>
+        </projectile>
+    </ThingDef>
+
+    <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+        <defName>TM_CallAnimalsSkill</defName>
+        <label>Call Animals</label>
+        <uiIconPath>UI/call_animals</uiIconPath>
+        <description>Calls a small group of wild animals to the caster's location.</description>
+        <manaCost>0.40</manaCost>
+        <efficiencyReductionPercent>.08</efficiencyReductionPercent>
+        <learnChance>1</learnChance>
+        <canCopy>true</canCopy>
+        <MainVerb Class="AbilityUser.VerbProperties_Ability">
+            <verbClass>TorannMagic.Verb_CallAnimals</verbClass>
+            <tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
+            <tooltipShowExtraDamages>false</tooltipShowExtraDamages>
+            <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
+            <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>Projectile_CallAnimalsSkill</defaultProjectile>
+            <abilityDef>TM_CallAnimalsSkill</abilityDef>
+            <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+            <warmupTime>10</warmupTime>
+            <SecondsToRecharge>600</SecondsToRecharge>
+            <range>0</range>
+            <burstShotCount>1</burstShotCount>
+            <soundCast>ThrowMolotovCocktail</soundCast>
+            <soundCastTail>GunTail_Medium</soundCastTail>
+            <muzzleFlashScale>4</muzzleFlashScale>
+            <AlwaysHits>true</AlwaysHits>
+            <isPrimary>true</isPrimary>
+            <isViolent>false</isViolent>
+            <targetParams>
+                <canTargetPawns>false</canTargetPawns>
+                <canTargetBuildings>false</canTargetBuildings>
+                <canTargetSelf>true</canTargetSelf>
+                <canTargetLocations>false</canTargetLocations>
+            </targetParams>
+        </MainVerb>
+        <modExtensions>
+            <li Class="TorannMagic.Core.SpellIdentityExtension" MayRequire="huginn.rwom.core">
+                <spellId>rwom.tm_callanimalsskill</spellId>
+                <domain>Magic</domain>
+                <tier>0</tier>
+            </li>
+        </modExtensions>
+    </TorannMagic.TMAbilityDef>
 
 </Defs>

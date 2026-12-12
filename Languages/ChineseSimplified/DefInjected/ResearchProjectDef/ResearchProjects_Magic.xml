@@ -36,5 +36,8 @@
   <TM_ArcaneArtifacts.label>奥术制品</TM_ArcaneArtifacts.label>
   <TM_ArcaneArtifacts.description>通过广泛地研究掌握如何制造出奥术制品.</TM_ArcaneArtifacts.description>
 
+  <TM_GolemCraftRD.label>魔像理论</TM_GolemCraftRD.label>
+  <TM_GolemCraftRD.description>魔像制造是附魔学的一个分支，旨在将魔法附魔用于主动驱动造物。基础的稻草魔像、木魔像和丝绸魔像无需研究，可在手工制作点、裁缝台、铁匠铺或奥术锻炉制作。该研究解锁在切石台制作石魔像与玛哈拉魔像（玛哈拉魔像也可在手工制作点制作），并解锁基础魔像的进阶升级。</TM_GolemCraftRD.description>
+
 
 </LanguageData>

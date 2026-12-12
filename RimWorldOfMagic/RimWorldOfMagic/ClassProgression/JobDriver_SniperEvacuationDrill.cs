@@ -8,6 +8,18 @@ namespace TorannMagic.ClassProgression
     public sealed class JobDriver_SniperEvacuationDrill : JobDriver
     {
         private IntVec3 firstStation = IntVec3.Invalid;
+        private Pawn Learner => job?.targetC.Thing as Pawn ?? pawn;
+
+        private static Pawn ResolveActor(Pawn sniper)
+        {
+            if (sniper == null || sniper.Dead) return null;
+            if (sniper.Spawned) return SpiritRebirthActionPolicy.Marked(sniper) ? null : sniper;
+            if (!SpiritRebirthState.TryGet(sniper, out var state) || state.DepletionPending || !state.HasValidHost(sniper)) return null;
+            var host = state.Host;
+            return host?.IsColonistPlayerControlled == true && SniperSurvey.Path(host) == null
+                && SpiritRebirthState.TryGetPossessingSpirit(host, out var held) && held == sniper ? host : null;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -23,11 +35,12 @@ namespace TorannMagic.ClassProgression
             Station(actor, start) && Station(actor, end) && start != end &&
             (start.Position - end.Position).LengthHorizontalSquared >= 144;
 
-        internal static void Target(Pawn actor)
+        internal static void Target(Pawn sniper)
         {
-            if (!SniperAscension.DrillAllowed(actor)) return;
+            var actor = ResolveActor(sniper);
+            if (actor?.Map == null || !SniperAscension.DrillAllowed(sniper)) return;
             var map = actor.Map;
-            bool Selectable(Building_Bed bed) => actor.Map == map && Find.CurrentMap == map && Station(actor, bed) &&
+            bool Selectable(Building_Bed bed) => ResolveActor(sniper) == actor && actor.Map == map && Find.CurrentMap == map && Station(actor, bed) &&
                 actor.CanReach(bed, PathEndMode.Touch, Danger.Some);
             TargetingParameters Beds(Building_Bed start) => new TargetingParameters
             {
@@ -43,14 +56,18 @@ namespace TorannMagic.ClassProgression
                 Messages.Message("TM_SniperDrillSecond".Translate(), MessageTypeDefOf.NeutralEvent, false);
                 Find.Targeter.BeginTargeting(Beds(start), second =>
                 {
-                    if (SniperAscension.DrillAllowed(actor) && second.Thing is Building_Bed end &&
+                    if (SniperAscension.DrillAllowed(sniper) && second.Thing is Building_Bed end &&
                         Selectable(start) && Selectable(end) && Pair(actor, start, end))
-                        actor.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_SniperEvacuationDrill"), start, end), JobTag.Misc);
+                    {
+                        var order = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_SniperEvacuationDrill"), start, end);
+                        if (actor != sniper) order.targetC = sniper;
+                        actor.jobs.TryTakeOrderedJob(order, JobTag.Misc);
+                    }
                 }, actor, requiresCastedSelected: false);
             }, actor, requiresCastedSelected: false);
         }
 
-        private bool Valid() => SniperAscension.DrillAllowed(pawn) && Pair(pawn, job.targetA.Thing as Building_Bed, job.targetB.Thing as Building_Bed);
+        private bool Valid() => ResolveActor(Learner) == pawn && SniperAscension.DrillAllowed(Learner) && Pair(pawn, job.targetA.Thing as Building_Bed, job.targetB.Thing as Building_Bed);
         // Use the approach cells. Reserving or occupying a patient’s bed would interfere with rescue.
         public override bool TryMakePreToilReservations(bool errorOnFailed) => Valid();
         private bool At(TargetIndex station) => pawn.CanReachImmediate(job.GetTarget(station), PathEndMode.Touch);
@@ -69,7 +86,7 @@ namespace TorannMagic.ClassProgression
             yield return Toils_General.Do(() =>
             {
                 if (Valid() && firstStation.IsValid && (firstStation - pawn.Position).LengthHorizontalSquared >= 64 && At(TargetIndex.B))
-                    SniperAscension.Drill(pawn);
+                    SniperAscension.Drill(Learner);
                 else EndJobWith(JobCondition.Incompletable);
             });
         }

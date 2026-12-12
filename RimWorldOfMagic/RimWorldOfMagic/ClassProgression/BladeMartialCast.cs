@@ -23,10 +23,18 @@ namespace TorannMagic.ClassProgression
             return Mathf.RoundToInt(factor*source.mightPwr*multiplier*(body.GetStatValue(StatDefOf.MeleeDPS,false)+weaponDps));
         }
 
-        private static Verb_SeismicSlash BoundSlash(Pawn body,MightAbility power) =>
-            new Verb_SeismicSlash {Ability=power,caster=body,verbProps=power.mightDef.MainVerb};
-        private static Verb_PhaseStrike BoundPhase(Pawn body,MightAbility power) =>
-            new Verb_PhaseStrike {Ability=power,caster=body,verbProps=power.mightDef.MainVerb};
+        internal static Verb_SeismicSlash BoundSlash(Pawn body,MightAbility power)
+        {
+            var verb = new Verb_SeismicSlash {Ability=power,caster=body,verbProps=power.mightDef.MainVerb};
+            Compatibility.AbilityTargeting.EnsureVerbTracker(verb, body);
+            return verb;
+        }
+        internal static Verb_PhaseStrike BoundPhase(Pawn body,MightAbility power)
+        {
+            var verb = new Verb_PhaseStrike {Ability=power,caster=body,verbProps=power.mightDef.MainVerb};
+            Compatibility.AbilityTargeting.EnsureVerbTracker(verb, body);
+            return verb;
+        }
 
         internal static float StrikeDamage(Pawn body,Pawn owner)
         {
@@ -59,24 +67,43 @@ namespace TorannMagic.ClassProgression
         internal static void ChooseTarget(Pawn body,Pawn soul,MightAbility power,string order)
         {
             var map=body.Map;
-            bool Available(LocalTargetInfo t)=>body.Spawned && body.Map==map && SpiritHostedMartial.Find(body,soul,order)==power && Valid(body,power,order,t);
+            bool isTravel = order == Phase || order == Passage;
+            Verb MakeVerb() => order == Passage ? (Verb)Verb_BladePassage.For(body, power) :
+                order == Phase ? BoundPhase(body, power) : BoundSlash(body, power);
+            bool ReadyNow() => body.Spawned && body.Map == map && SpiritHostedMartial.Find(body, soul, order) == power &&
+                SpiritHostedMartial.Ready(body, power, order);
+            bool AvailableImmediate(LocalTargetInfo t) => ReadyNow() && Valid(body, power, order, t);
+            bool ValidateClick(LocalTargetInfo t) => ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, MakeVerb(), "hosted:" + order, power.mightDef?.LabelCap, t, isTravelVariantA: isTravel,
+                    norm => order == Passage ? norm.Pawn != null : (order == Phase || norm.Cell != body.Position));
             Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams,t=>{
-                if (!Available(t))return;
-                var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(order),soul,t);
+                if (!ReadyNow()) return;
+                var norm = Compatibility.AbilityTargeting.NormalizeOrderTarget(MakeVerb(), t);
+                var job=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(order),soul,norm);
                 void Submit()=>body.jobs.TryTakeOrderedJob(job,JobTag.Misc);
                 if(order==Phase)
                 {
-                    var cell=t.Cell;
-                    Odyssey.ManualTravelSafety.Submit(body,job,map,cell,true,()=>t.Cell==cell && Available(t),Submit);
+                    if (!AvailableImmediate(norm)) return;
+                    var cell=norm.Cell;
+                    Odyssey.ManualTravelSafety.Submit(body,job,map,cell,true,()=>norm.Cell==cell && AvailableImmediate(norm),Submit);
                     return;
                 }
-                if(order!=Passage){Submit();return;}
+                if(order!=Passage)
+                {
+                    if (!AvailableImmediate(norm))
+                        Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
+                    Submit();
+                    return;
+                }
+                if (!AvailableImmediate(norm)) return;
                 var verb=Verb_BladePassage.For(body,power);
-                if(verb.TryDestination(t,out var landing))
+                if(verb.TryDestination(norm,out var landing))
                     Odyssey.ManualTravelSafety.Submit(body,job,map,landing,true,
-                        ()=>Available(t) && verb.TryDestination(t,out var now) && now==landing,Submit);
-            },highlightAction:t=>GenDraw.DrawRadiusRing(body.Position,order==Passage?BladeCareer.PassageRange(soul):power.mightDef.MainVerb.range),
-                targetValidator:Available,caster:body);
+                        ()=>AvailableImmediate(norm) && verb.TryDestination(norm,out var now) && now==landing,Submit);
+            },highlightAction:t=>GenDraw.DrawRadiusRing(body.Position,order==Passage?BladeCareer.PassageRange(soul):Compatibility.AbilityTargeting.EffectiveRange(MakeVerb())),
+                targetValidator:ValidateClick,caster:body,
+                onGuiAction:_=>Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
     }
 }

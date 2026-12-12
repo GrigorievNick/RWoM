@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>Not enough spirit energy (requires {0}).</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>Target must be experiencing a mental break.</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0} shared a serene dream with {1}, ending their mental break.</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0} channeled restorative spirit essence into {1}.</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>Terrified by the spectral presence of {0}.</TM_SpiritAspectHauntReason>
+</LanguageData>

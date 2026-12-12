@@ -44,7 +44,7 @@
 		<isViolent>false</isViolent>
         <defaultProjectile>Projectile_SpiritPossession</defaultProjectile>
         <warmupTime>3</warmupTime>
-        <SecondsToRecharge>83.333333</SecondsToRecharge>
+        <SecondsToRecharge>40</SecondsToRecharge>
         <range>8</range>
         <soundCast>TM_VibrationLow</soundCast>
         <muzzleFlashScale>0</muzzleFlashScale>

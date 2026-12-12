@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>безтурботний дотик</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>Витрачає 30 духовної енергії, щоб поділитися спокійним сном і миттєво припинити нервовий зрив.</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>ефірне зцілення</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>Витрачає 45 духовної енергії, щоб зупинити кровотечу та загоїти до 3 ран пораненого союзника.</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>поклик примарного вовка</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>Витрачає 40 духовної енергії, щоб закликати тимчасового примарного вовка-союзника.</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>моторошна присутність</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>Витрачає 20 духовної енергії, щоб навіяти примарний жах на живого гуманоїда, змушуючи його тікати в паніці.</TM_SpiritAbility_Haunt.description>
+</LanguageData>

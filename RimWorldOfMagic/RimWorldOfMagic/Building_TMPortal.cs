@@ -299,37 +299,40 @@ namespace TorannMagic
                 this.matMagnitude = Math.Max(matMagnitude, 0f);
                 this.matMagnitude = 3 * this.arcaneEnergyCur;
 
-                IntVec3 curCell;
-                IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(this.InteractionCell, 3, true);
-                for (int i = 0; i < targets.Count(); i++)
+                if (this.IsPaired && this.arcaneEnergyCur >= .05f && this.Map != null)
                 {
-                    curCell = targets.ToArray<IntVec3>()[i];
-                    if (curCell.InBoundsWithNullCheck(this.Map) && curCell.IsValid)
+                    IntVec3 center = this.InteractionCell;
+                    int cellCount = GenRadial.NumCellsInRadius(3f);
+                    for (int i = 0; i < cellCount; i++)
                     {
-                        Pawn interactingPawn = curCell.GetFirstPawn(this.Map);
-                        if (interactingPawn != null)
+                        IntVec3 curCell = center + GenRadial.RadialPattern[i];
+                        if (curCell.InBoundsWithNullCheck(this.Map) && curCell.IsValid)
                         {
-                            if (interactingPawn.CurJob?.def == TorannMagicDefOf.UsePortal
-                                && interactingPawn.CurJob.targetA.Thing == this && this.IsPaired && this.arcaneEnergyCur >= .05f)
+                            Pawn interactingPawn = curCell.GetFirstPawn(this.Map);
+                            if (interactingPawn != null)
                             {
-                                try
+                                if (interactingPawn.CurJob?.def == TorannMagicDefOf.UsePortal
+                                    && interactingPawn.CurJob.targetA.Thing == this && this.IsPaired && this.arcaneEnergyCur >= .05f)
                                 {
-                                    if (PortalPawn(interactingPawn)) this.arcaneEnergyCur -= .05f;
-                                    else interactingPawn.jobs.EndCurrentJob(JobCondition.Incompletable);
-                                }
-                                catch
-                                {
-                                    if (!interactingPawn.Spawned)
+                                    try
                                     {
-                                        GenSpawn.Spawn(interactingPawn, this.InteractionCell, this.Map);
-                                        Messages.Message("TM_PortalFailed".Translate(
-                                                interactingPawn.LabelShort
-                                            ), MessageTypeDefOf.RejectInput);
-
+                                        if (PortalPawn(interactingPawn)) this.arcaneEnergyCur -= .05f;
+                                        else interactingPawn.jobs.EndCurrentJob(JobCondition.Incompletable);
                                     }
-                                    this.IsPaired = false;                                    
-                                }
+                                    catch
+                                    {
+                                        if (!interactingPawn.Spawned)
+                                        {
+                                            GenSpawn.Spawn(interactingPawn, this.InteractionCell, this.Map);
+                                            Messages.Message("TM_PortalFailed".Translate(
+                                                    interactingPawn.LabelShort
+                                                ), MessageTypeDefOf.RejectInput);
 
+                                        }
+                                        this.IsPaired = false;                                    
+                                    }
+
+                                }
                             }
                         }
                     }

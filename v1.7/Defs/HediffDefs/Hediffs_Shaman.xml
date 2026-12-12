@@ -218,6 +218,7 @@
     <!-- Spirit Bond -->
   <HediffDef>
     <defName>TM_SpiritBondHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Spirit Bond</label>
 	<description>Represents the bond this animal spirit shares with a shaman. Increases physical attributes and enhances healing.</description>
@@ -334,6 +335,7 @@
     <!-- Spirit Bond -->
   <HediffDef>
     <defName>TM_CrowInsightHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Crows Insight</label>
 	<description>Insight gained from the spirit crow - enhances research speed and psychic sensitivity.</description>

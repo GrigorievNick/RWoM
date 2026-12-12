@@ -4,4 +4,7 @@
   <TM_SpiritPossessionPassionMajor>(сильна пристрасть)</TM_SpiritPossessionPassionMajor>
   <TM_SpiritPossessionPassionMinor>(слаба пристрасть)</TM_SpiritPossessionPassionMinor>
   <TM_SpiritPossessionSkillDisabled>(недоступна)</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>Дух</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>Риса розуму духа, що вселився: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>Придушено розумом духа, що вселився: {0}</TM_SpiritTraitSuppressedTip>
 </LanguageData>

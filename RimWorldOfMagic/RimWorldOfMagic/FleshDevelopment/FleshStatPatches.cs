@@ -13,6 +13,54 @@ namespace TorannMagic.FleshDevelopment
         public static readonly string[] AffectedStats = { "MoveSpeed", "WorkSpeedGlobal", "MeleeDamageFactor", "ArmorRating_Sharp", "ArmorRating_Blunt" };
         private sealed class Stamp { public int Value = -1; }
         private static readonly ConditionalWeakTable<Pawn, Stamp> stamps = new ConditionalWeakTable<Pawn, Stamp>();
+        private static StatDef[] cachedDependentStats;
+        private static int cachedStatDbCount = -1;
+
+        private static bool IsDirectlyAffectedStat(StatDef stat)
+        {
+            if (stat == null) return false;
+            if (stat == StatDefOf.MoveSpeed || stat == StatDefOf.WorkSpeedGlobal || stat == StatDefOf.MeleeDamageFactor
+                || stat == StatDefOf.ArmorRating_Sharp || stat == StatDefOf.ArmorRating_Blunt)
+                return true;
+            string name = stat.defName;
+            return name == "MoveSpeed" || name == "WorkSpeedGlobal" || name == "MeleeDamageFactor"
+                || name == "ArmorRating_Sharp" || name == "ArmorRating_Blunt";
+        }
+
+        private static StatDef[] GetDependentStatsToClear()
+        {
+            var allDefs = DefDatabase<StatDef>.AllDefsListForReading;
+            if (cachedDependentStats != null && cachedStatDbCount == allDefs.Count)
+                return cachedDependentStats;
+
+            var names = new HashSet<string>(AffectedStats, StringComparer.Ordinal);
+            bool added;
+            do
+            {
+                added = false;
+                for (int i = 0; i < allDefs.Count; i++)
+                {
+                    var def = allDefs[i];
+                    if (def?.defName != null && !names.Contains(def.defName) && def.postProcessStatFactors != null
+                        && def.postProcessStatFactors.Exists(s => s?.defName != null && names.Contains(s.defName)))
+                    {
+                        added |= names.Add(def.defName);
+                    }
+                }
+            } while (added);
+
+            var list = new List<StatDef>(names.Count);
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                var def = allDefs[i];
+                if (def?.defName != null && names.Contains(def.defName))
+                    list.Add(def);
+            }
+            cachedDependentStats = list.ToArray();
+            cachedStatDbCount = allDefs.Count;
+            return cachedDependentStats;
+        }
+
         public static float ThirstFactor(FleshProgress p) => p.Thirst >= p.MaxThirst ? .8f : p.Thirst >= .8f * p.MaxThirst ? .9f : 1f;
         // Only discrete stat changes invalidate caches; the normal per-tick thirst increase does not.
         public static void Refresh(Pawn pawn)
@@ -27,18 +75,10 @@ namespace TorannMagic.FleshDevelopment
             var stamp = stamps.GetOrCreateValue(pawn);
             if (stamp.Value == value) return;
             stamp.Value = value;
-            var names = new HashSet<string>(AffectedStats);
             // Derived work stats cache their final result too. Invalidate dependents, but never apply a second multiplier.
-            bool added;
-            do
-            {
-                added = false;
-                foreach (var def in DefDatabase<StatDef>.AllDefsListForReading)
-                    if (!names.Contains(def.defName) && def.postProcessStatFactors != null && def.postProcessStatFactors.Exists(s => names.Contains(s.defName)))
-                        added |= names.Add(def.defName);
-            } while (added);
-            foreach (var def in DefDatabase<StatDef>.AllDefsListForReading)
-                if (names.Contains(def.defName)) def.Worker.ClearCacheForThing(pawn);
+            var toClear = GetDependentStatsToClear();
+            for (int i = 0; i < toClear.Length; i++)
+                toClear[i].Worker?.ClearCacheForThing(pawn);
         }
         public static float Adjust(FleshProgress p, string stat, float value, int now)
         {
@@ -56,15 +96,16 @@ namespace TorannMagic.FleshDevelopment
         }
         public static void Postfix(StatRequest req, StatDef ___stat, ref float __result)
         {
-            if (!(req.Thing is Pawn pawn) || !FleshRepository.IsRaisedUndead(pawn)) return;
+            if (!IsDirectlyAffectedStat(___stat) || !(req.Thing is Pawn pawn)) return;
             var p = FleshRepository.TryGet(pawn);
-            if (p != null) __result = Adjust(p, ___stat.defName, __result, FleshActions.Now);
+            if (p != null && FleshRepository.IsRaisedUndead(pawn))
+                __result = Adjust(p, ___stat.defName, __result, FleshActions.Now);
         }
         public static string Explanation(Pawn pawn, string stat)
         {
-            if (!FleshRepository.IsRaisedUndead(pawn)) return null;
+            if (pawn == null || Array.IndexOf(AffectedStats, stat) < 0) return null;
             var p = FleshRepository.TryGet(pawn);
-            if (p == null || Array.IndexOf(AffectedStats, stat) < 0) return null;
+            if (p == null || !FleshRepository.IsRaisedUndead(pawn)) return null;
             var lines = new List<string>();
             if (stat == "MoveSpeed" || stat == "WorkSpeedGlobal" || stat == "MeleeDamageFactor")
             {

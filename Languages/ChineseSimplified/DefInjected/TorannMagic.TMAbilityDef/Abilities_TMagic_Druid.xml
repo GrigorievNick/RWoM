@@ -40,4 +40,6 @@
   <TM_RegrowLimb.description>创造生命之种用来再生肢体， 召唤一粒生命之种和收集两瓶魔法药剂， 然后在手术选项卡选择病人身上想要再生的肢体。请确保德鲁伊(或者其他拥有该技能的)可以执行手术命令 。</TM_RegrowLimb.description>
 
 
+  <TM_CallAnimalsSkill.label>召唤动物</TM_CallAnimalsSkill.label>
+  <TM_CallAnimalsSkill.description>召唤一小群野生动物来到施法者所在的位置。</TM_CallAnimalsSkill.description>
 </LanguageData>

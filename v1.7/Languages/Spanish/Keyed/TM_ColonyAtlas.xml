@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Atlas de la colonia</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Atlas de la colonia</TM_Atlas_StatPartLabel>
@@ -8,7 +8,7 @@
   <TM_Atlas_FitAll>Ajustar todo</TM_Atlas_FitAll>
   <TM_Atlas_Center>Centrar</TM_Atlas_Center>
   <TM_Atlas_SearchHint>Buscar bonificación...</TM_Atlas_SearchHint>
-  <TM_Atlas_ControlsHint>Arrastrar: Mover  |  Rueda: Zoom  |  Clic izq.: Desbloquear nodo</TM_Atlas_ControlsHint>
+  <TM_Atlas_ControlsHint>Arrastrar: Mover  |  Rueda: Zoom  |  Clic izq.: Desbloquear / mejorar nodo</TM_Atlas_ControlsHint>
   <TM_Atlas_Origin>Corazón de la colonia</TM_Atlas_Origin>
   <TM_Atlas_OriginDesc>Centro inicial del Atlas de la colonia.</TM_Atlas_OriginDesc>
   <TM_Atlas_ActiveBonuses>Bonificaciones activas de la colonia</TM_Atlas_ActiveBonuses>
@@ -18,12 +18,10 @@
   <TM_Atlas_NeedNotes>No hay suficientes notas</TM_Atlas_NeedNotes>
   <TM_Atlas_NeedAdjacent>Requiere un nodo adyacente</TM_Atlas_NeedAdjacent>
   <TM_Atlas_Status_Unlocked>Desbloqueado</TM_Atlas_Status_Unlocked>
-
   <TM_Atlas_Tier_Origin>Origen</TM_Atlas_Tier_Origin>
   <TM_Atlas_Tier_Minor>Nodo menor</TM_Atlas_Tier_Minor>
   <TM_Atlas_Tier_Notable>Nodo notable</TM_Atlas_Tier_Notable>
   <TM_Atlas_Tier_Keystone>Piedra angular</TM_Atlas_Tier_Keystone>
-
   <TM_Atlas_Branch_Origin>Corazón de la colonia</TM_Atlas_Branch_Origin>
   <TM_Atlas_Branch_Warfare>Guerra</TM_Atlas_Branch_Warfare>
   <TM_Atlas_Branch_Craft>Artesanía</TM_Atlas_Branch_Craft>
@@ -31,7 +29,6 @@
   <TM_Atlas_Branch_Vitality>Vitalidad</TM_Atlas_Branch_Vitality>
   <TM_Atlas_Branch_Nature>Naturaleza</TM_Atlas_Branch_Nature>
   <TM_Atlas_Branch_Medicine>Medicina</TM_Atlas_Branch_Medicine>
-
   <TM_Atlas_Stat_MeleeDamage>Daño cuerpo a cuerpo</TM_Atlas_Stat_MeleeDamage>
   <TM_Atlas_Stat_RangedDamage>Daño a distancia</TM_Atlas_Stat_RangedDamage>
   <TM_Atlas_Stat_MeleeHitChance>Probabilidad de impacto cuerpo a cuerpo</TM_Atlas_Stat_MeleeHitChance>
@@ -78,7 +75,6 @@
   <TM_Atlas_Stat_SurgerySuccessChance>Probabilidad de éxito quirúrgico</TM_Atlas_Stat_SurgerySuccessChance>
   <TM_Atlas_Stat_MentalBreakThreshold>Entereza mental</TM_Atlas_Stat_MentalBreakThreshold>
   <TM_Atlas_Stat_ToxicResistance>Resistencia a toxinas</TM_Atlas_Stat_ToxicResistance>
-
   <TM_Atlas_Keystone_war_0>Soberano de la hoja</TM_Atlas_Keystone_war_0>
   <TM_Atlas_Keystone_war_1>Balística arcana</TM_Atlas_Keystone_war_1>
   <TM_Atlas_Keystone_war_2>Ciudadela de guerra</TM_Atlas_Keystone_war_2>
@@ -97,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Gracia del archisanador</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Vitalidad inmortal</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastión de serenidad</TM_Atlas_Keystone_med_2>
-
   <!-- Constelaciones de integraciones -->
   <TM_Atlas_Cluster_CE>Balística y disciplina</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Convergencia psiónica</TM_Atlas_Cluster_VPE>
@@ -107,7 +102,6 @@
   <TM_Atlas_Cluster_GiddyUp>Maestría de caballería</TM_Atlas_Cluster_GiddyUp>
   <TM_Atlas_Cluster_Sidearms>Maestro del arsenal</TM_Atlas_Cluster_Sidearms>
   <TM_Atlas_Cluster_Jewelry>Gremio de joyería</TM_Atlas_Cluster_Jewelry>
-
   <TM_Atlas_ExtStat_CarryWeight>Peso transportado (CE)</TM_Atlas_ExtStat_CarryWeight>
   <TM_Atlas_ExtStat_CarryBulk>Volumen transportado (CE)</TM_Atlas_ExtStat_CarryBulk>
   <TM_Atlas_ExtStat_ReloadSpeed>Velocidad de recarga</TM_Atlas_ExtStat_ReloadSpeed>
@@ -125,4 +119,13 @@
   <TM_Atlas_ExtStat_MountSpeed>Velocidad de monturas domesticadas</TM_Atlas_ExtStat_MountSpeed>
   <TM_Atlas_ExtStat_MountArmor>Armadura de monturas domesticadas</TM_Atlas_ExtStat_MountArmor>
   <TM_Atlas_ExtStat_MountCarry>Capacidad de carga de monturas</TM_Atlas_ExtStat_MountCarry>
+  <TM_Atlas_Width>Ancho</TM_Atlas_Width>
+  <TM_AtlasWidthSlider>Ancho de la ventana del Atlas de la Colonia</TM_AtlasWidthSlider>
+  <TM_AtlasWidthSliderDesc>Ajusta el ancho horizontal de la ventana del Atlas de la Colonia (35%–100% del ancho de pantalla). Útil en monitores ultrapanorámicos.</TM_AtlasWidthSliderDesc>
+  <TM_Atlas_ClickUpgrade>Clic para mejorar</TM_Atlas_ClickUpgrade>
+  <TM_Atlas_Status_Maxed>Nivel máximo ({0}/{1})</TM_Atlas_Status_Maxed>
+  <TM_Atlas_LevelShort>Niv.</TM_Atlas_LevelShort>
+  <TM_Atlas_MaxScalingHint>Niv. máx. {0}: ×{1} bonificación (+50% base por nivel extra)</TM_Atlas_MaxScalingHint>
+  <TM_Atlas_TotalRanks>Rangos totales de nodos</TM_Atlas_TotalRanks>
+  <TM_Atlas_NotesSpent>Notas invertidas</TM_Atlas_NotesSpent>
 </LanguageData>

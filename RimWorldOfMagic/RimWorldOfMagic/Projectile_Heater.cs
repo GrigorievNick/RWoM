@@ -29,17 +29,14 @@ namespace TorannMagic
 
             if (!this.primed)
             {
-                arg_pos_1 = centerCell;
-                if ((arg_pos_1.IsValid && arg_pos_1.Standable(map)))
+                AbilityUser.SpawnThings tempPod = new SpawnThings();
+                tempPod.def = ThingDef.Named("TM_Heater");
+                tempPod.spawnCount = 1;
+                if (Compatibility.AbilityTargeting.TryFindNearbyDeployCell(map, centerCell, tempPod.def, out arg_pos_1))
                 {
-                    AbilityUser.SpawnThings tempPod = new SpawnThings();
-                    IntVec3 shiftPos = centerCell;
-                    centerCell.x++;
-                    tempPod.def = ThingDef.Named("TM_Heater");                    
-                    tempPod.spawnCount = 1;
                     try
                     {
-                        this.SingleSpawnLoop(tempPod, shiftPos, map);
+                        this.SingleSpawnLoop(tempPod, arg_pos_1, map);
                     }
                     catch
                     {

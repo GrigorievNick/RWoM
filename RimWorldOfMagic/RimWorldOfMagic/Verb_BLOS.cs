@@ -9,11 +9,20 @@ namespace TorannMagic
         //Used specifically for non-unique verbs that ignore LOS (can be used with shield belt)
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Spawned != true || CasterPawn.Map.Disposed || !targ.IsValid) return false;
+            Compatibility.AbilityTargeting.EnsureVerbTracker(this, CasterPawn);
+            if (Compatibility.AbilityTargeting.TryGetSpawnedStructureDef(verbProps, Ability?.Def, out ThingDef structureDef) &&
+                !Compatibility.AbilityTargeting.CanDeployStructure(CasterPawn.Map, targ.Cell, structureDef))
+                return false;
+            if (targ.Thing != null && targ.Thing == this.caster)
+                return this.verbProps.targetParams.canTargetSelf;
+
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
-                {                    
-                    validTarg = true;
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
+                {
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this)
+                        || this.TryFindShootLineFromTo(root, targ, out _);
                 }
                 else
                 {

@@ -37,18 +37,25 @@ namespace TorannMagic.ClassProgression
         internal static void ChooseDestination(Pawn body, Pawn soul, MightAbility power)
         {
             var map=body.Map;
-            bool Available(IntVec3 cell) => body.Spawned && body.Map==map &&
-                SpiritHostedMartial.Find(body,soul,OrderFor(power))==power && Valid(body,power,cell);
+            string orderName = OrderFor(power);
+            AbilityUser.Verb_UseAbility verb = orderName == StormOrder ? new Effect_PsionicStorm() : new Effect_PsionicDash();
+            verb.caster = body; verb.Ability = power; verb.verbProps = power.mightDef.MainVerb;
+            bool ReadyNow() => body.Spawned && body.Map==map &&
+                SpiritHostedMartial.Find(body,soul,orderName)==power && SpiritHostedMartial.Ready(body,power,orderName);
+            bool Available(IntVec3 cell) => ReadyNow() && Valid(body,power,cell);
             Find.Targeter.BeginTargeting(new TargetingParameters { canTargetLocations=true, canTargetPawns=false,
                 canTargetBuildings=false,canTargetItems=false }, target => {
                     var cell=target.Cell;
                     if(!Available(cell))return;
-                    var order=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(OrderFor(power)),soul,cell);
+                    var order=JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(orderName),soul,cell);
                     order.playerForced=true;
                     ManualTravelSafety.Submit(body,order,map,cell,true,()=>Available(cell),
-                        ()=>body.jobs.TryTakeOrderedJob(order,JobTag.Misc),Horizon(body,cell,OrderFor(power)==StormOrder));
-                }, highlightAction: target=>GenDraw.DrawRadiusRing(body.Position,power.mightDef.MainVerb.range),
-                targetValidator: target=>Available(target.Cell), caster:body);
+                        ()=>body.jobs.TryTakeOrderedJob(order,JobTag.Misc),Horizon(body,cell,orderName==StormOrder));
+                }, highlightAction: target=>GenDraw.DrawRadiusRing(body.Position,Compatibility.AbilityTargeting.EffectiveRange(verb)),
+                targetValidator: target=>ReadyNow() && Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + orderName, power.mightDef?.LabelCap, target.Cell, isTravelVariantA: true,
+                    norm => norm.Cell != body.Position && norm.Cell.Standable(map)),
+                caster:body);
         }
 
         internal static bool Launch(Pawn body,MightAbility power,IntVec3 cell)

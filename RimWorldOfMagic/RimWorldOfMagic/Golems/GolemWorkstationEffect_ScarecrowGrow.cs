@@ -17,15 +17,17 @@ namespace TorannMagic.Golems
 
         public override void StartEffect(Building_TMGolemBase golem_building, TM_GolemUpgrade upgrade, float effectLevel = 1)
         {
-            IEnumerable<Thing> tmpThings = from t in golem_building.Map.listerThings.AllThings
-                                           where (t.def.plant != null && t is Plant && (t.Position - golem_building.Position).LengthHorizontal <= 6f)
-                                           select t;
-            foreach (Thing t in tmpThings)
+            Map map = golem_building?.Map;
+            if (map == null) return;
+            IntVec3 center = golem_building.Position;
+            int cellCount = GenRadial.NumCellsInRadius(6f);
+            for (int i = 0; i < cellCount; i++)
             {
-                Plant p = t as Plant;
-                if(p.Growth < 1f)
+                IntVec3 cell = center + GenRadial.RadialPattern[i];
+                if (!cell.InBounds(map)) continue;
+                Plant p = cell.GetPlant(map);
+                if (p != null && p.Growth < 1f)
                 {
-                    //Log.Message("plant " + p.def.defName + " growth " + p.Growth + " with growth rate of " + p.GrowthRate);
                     p.Growth += (growthPerEffectTick * p.GrowthRate);
                 }
             }

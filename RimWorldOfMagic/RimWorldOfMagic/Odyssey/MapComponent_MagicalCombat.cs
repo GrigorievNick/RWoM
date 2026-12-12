@@ -63,8 +63,26 @@ namespace TorannMagic.Odyssey
         }
         void ObserveHostiles(int now)
         {
-            var owner = Verse.Current.Game?.World?.factionManager?.AllFactionsListForReading.FirstOrDefault(f => f.IsPlayer)
-                ?? sources.FirstOrDefault(s => s?.parent != null && s.parent.Spawned && s.parent.Map == map && s.parent.Faction?.IsPlayer == true)?.parent.Faction;
+            Faction owner = null;
+            var factions = Verse.Current.Game?.World?.factionManager?.AllFactionsListForReading;
+            if (factions != null)
+            {
+                for (int i = 0; i < factions.Count; i++)
+                {
+                    if (factions[i]?.IsPlayer == true) { owner = factions[i]; break; }
+                }
+            }
+            if (owner == null)
+            {
+                foreach (var s in sources)
+                {
+                    if (s?.parent != null && s.parent.Spawned && s.parent.Map == map && s.parent.Faction?.IsPlayer == true)
+                    {
+                        owner = s.parent.Faction;
+                        break;
+                    }
+                }
+            }
             if (owner == null) { hadHostilePawns = false; return; }
             if (map.mapPawns == null) return;
             bool present = HasHostilePawns(owner);
@@ -371,6 +389,13 @@ namespace TorannMagic.Odyssey
             if (!ModsConfig.OdysseyActive)
                 return;
             ObserveHostiles(now);
+            if (sources.Count == 0)
+            {
+                snapshot.Clear();
+                beacons.Clear();
+                placements.Clear();
+                return;
+            }
             pulsing = true;
             try
             {

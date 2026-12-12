@@ -8,8 +8,10 @@ namespace TorannMagic
     {
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            return targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(CasterPawn.Map)
-                && !targ.Cell.Fogged(CasterPawn.Map) && (root - targ.Cell).LengthHorizontal < verbProps.range;
+            return CasterPawn?.Map != null && targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(CasterPawn.Map)
+                && !targ.Cell.Fogged(CasterPawn.Map)
+                && (root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this)
+                && (!Compatibility.AbilityTargeting.RequiresLineOfSight(this) || TryFindShootLineFromTo(root, targ, out _));
         }
 
         internal static Thing Source(Pawn body, Pawn owner, LocalTargetInfo target)

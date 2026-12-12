@@ -58,10 +58,13 @@ namespace TorannMagic.Enchantment
                                     orbComp.SoulOrbTraits = new List<Trait>();
                                     orbComp.SoulOrbTraits.Clear();
                                     List<Trait> allTraits = victim.story.traits.allTraits;
-                                    int iterations = Mathf.Max(allTraits.Count, 1);
+                                    List<Trait> eligibleTraits = allTraits.FindAll(t => !SpiritTraitProjection.IsProjectedSpiritTrait(t));
+                                    if (eligibleTraits.Count == 0) eligibleTraits = allTraits;
+                                    int iterations = Mathf.Max(eligibleTraits.Count, 1);
                                     for (int i = 0; i < iterations; i++)
                                     {
-                                        Trait transferTrait = allTraits.RandomElement();
+                                        Trait transferTrait = eligibleTraits.RandomElement();
+                                        if (SpiritTraitProjection.IsProjectedSpiritTrait(transferTrait)) continue;
                                         if (transferTrait.def == TorannMagicDefOf.TM_Possessed)
                                         {
                                             TM_Action.RemovePossession(victim, victim.Position);
@@ -95,10 +98,13 @@ namespace TorannMagic.Enchantment
                                     orbComp.SoulOrbTraits = new List<Trait>();
                                     orbComp.SoulOrbTraits.Clear();
                                     List<Trait> allTraits = victim.story.traits.allTraits;
-                                    int iterations = Mathf.Max(allTraits.Count, 1);
+                                    List<Trait> eligibleTraits = allTraits.FindAll(t => !SpiritTraitProjection.IsProjectedSpiritTrait(t));
+                                    if (eligibleTraits.Count == 0) eligibleTraits = allTraits;
+                                    int iterations = Mathf.Max(eligibleTraits.Count, 1);
                                     for (int i = 0; i < iterations; i++)
                                     {
-                                        Trait transferTrait = allTraits.RandomElement();
+                                        Trait transferTrait = eligibleTraits.RandomElement();
+                                        if (SpiritTraitProjection.IsProjectedSpiritTrait(transferTrait)) continue;
                                         orbComp.SoulOrbTraits.AddDistinct(transferTrait);
                                         RemoveTrait(victim, allTraits, transferTrait.def);
                                         Effects(victim.Position);

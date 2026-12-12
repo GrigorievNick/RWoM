@@ -1,6 +1,7 @@
 using RimWorld;
 using Verse;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 
@@ -14,29 +15,108 @@ namespace TorannMagic
                 foreach (var form in ClassProgression.JobDriver_GladiatorInitiation.Choices(selPawn, parent)) yield return form;
             foreach (var option in ClassProgression.ClassInitiationMenu.Options(selPawn, parent)) yield return option;
         }
+        private bool CanSoulAdvanceMagicBook(Pawn soul)
+            => soul != null && !ManaAllergy.HasManaAllergy(soul)
+                && ClassProgression.ClassIdentity.TryGetState(soul, out var state)
+                && state.Disciplines.Count > 0
+                && (ClassProgression.WandererLessons.Accepts(soul, parent)
+                    || ClassProgression.ClassInitiation.CanUseAdept(soul, parent, out _)
+                    || ClassProgression.ClassInitiation.CanUseMaster(soul, parent, out _)
+                    || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(soul, parent, true, out _));
+
+        private bool HostDirectlyClaimsMagicBook(Pawn user)
+        {
+            if (ManaAllergy.HasManaAllergy(user)) return false;
+            if (ClassProgression.ClassIdentity.TryGetState(user, out _))
+            {
+                return ClassProgression.WandererLessons.Accepts(user, parent)
+                    || ClassProgression.ClassInitiation.CanUseFoundation(user, parent, out _)
+                    || ClassProgression.ClassInitiation.CanUseRandomFoundationBook(user, parent)
+                    || ClassProgression.ClassInitiation.CanUseAdept(user, parent, out _)
+                    || ClassProgression.ClassInitiation.CanUseMaster(user, parent, out _)
+                    || ClassProgression.CustomClassProgression.CanLearnBaseClass(user, parent, true, out _)
+                    || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(user, parent, true, out _);
+            }
+            if (ClassProgression.ClassProgressionFeature.Enabled && ClassProgression.ClassEnrollment.CanEnrollMage(user))
+            {
+                if (parent?.def == TorannMagicDefOf.BookOfQuestion
+                    || ClassProgression.CustomClassProgression.FindBaseClassForBook(parent?.def, true) != null
+                    || ClassProgression.ClassInitiation.FoundationProfiles.Count(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def) == 1)
+                    return true;
+            }
+            var adv = ClassProgression.CustomClassProgression.FindAdvancedClassForBook(parent?.def, true);
+            if (adv != null && TM_Calc.HasAdvancedMageRequirements(user, adv, out _))
+                return true;
+            return !ClassProgression.ClassProgressionFeature.Enabled
+                && user?.story?.traits != null
+                && (user.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted)
+                    || (TM_ClassUtility.CustomClasses?.Any(cc => cc != null && !cc.isAdvancedClass && cc.isMage && cc.isFighter
+                        && (cc.tornScript == parent?.def || cc.fullScript == parent?.def)
+                        && user.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy)) == true));
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn user)
         {
+            if (!HostDirectlyClaimsMagicBook(user) && SpiritHostActivities.Soul(user) is Pawn soul && CanSoulAdvanceMagicBook(soul))
+                return (AcceptanceReport)true;
             if (ManaAllergy.HasManaAllergy(user))
                 return (AcceptanceReport)(LanguageDatabase.activeLanguage != null
                     ? "TM_ManaAllergyBlocksMagic".Translate(user.LabelShort).ToString()
                     : "TM_ManaAllergyBlocksMagic");
-            if (!ClassProgression.ClassIdentity.TryGetState(user, out _)) return base.CanBeUsedBy(user);
-            return ClassProgression.WandererLessons.Accepts(user, parent) || ClassProgression.ClassInitiation.CanUseFoundation(user, parent, out _)
+            if (!ClassProgression.ClassIdentity.TryGetState(user, out _))
+            {
+                if (ClassProgression.ClassProgressionFeature.Enabled && ClassProgression.ClassEnrollment.CanEnrollMage(user))
+                {
+                    if (parent?.def == TorannMagicDefOf.BookOfQuestion
+                        || ClassProgression.CustomClassProgression.FindBaseClassForBook(parent?.def, true) != null
+                        || ClassProgression.ClassInitiation.FoundationProfiles.Any(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def))
+                    {
+                        if (ClassProgression.ClassInitiation.FoundationProfiles.Count(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def) > 1)
+                            return (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+                        return (AcceptanceReport)true;
+                    }
+                }
+                return base.CanBeUsedBy(user);
+            }
+            return ClassProgression.WandererLessons.Accepts(user, parent)
+                || ClassProgression.ClassInitiation.CanUseFoundation(user, parent, out _)
+                || ClassProgression.ClassInitiation.CanUseRandomFoundationBook(user, parent)
                 || ClassProgression.ClassInitiation.CanUseAdept(user, parent, out _)
                 || ClassProgression.ClassInitiation.CanUseMaster(user, parent, out _)
+                || ClassProgression.CustomClassProgression.CanLearnBaseClass(user, parent, true, out _)
+                || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(user, parent, true, out _)
                 ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
         }
 
 		public override void DoEffect(Pawn user)
         {
+            if (!HostDirectlyClaimsMagicBook(user) && SpiritHostActivities.Soul(user) is Pawn soul && CanSoulAdvanceMagicBook(soul))
+            {
+                if (!ClassProgression.ClassInitiation.CompleteBook(soul, parent)
+                    && !ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(soul, parent, true))
+                    Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             if (ManaAllergy.HasManaAllergy(user))
             {
                 Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
                 return;
             }
+            if (!ClassProgression.ClassIdentity.TryGetState(user, out _)
+                && ClassProgression.ClassProgressionFeature.Enabled
+                && ClassProgression.ClassEnrollment.CanEnrollMage(user)
+                && (parent?.def == TorannMagicDefOf.BookOfQuestion
+                    || ClassProgression.CustomClassProgression.FindBaseClassForBook(parent?.def, true) != null
+                    || ClassProgression.ClassInitiation.FoundationProfiles.Count(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def) == 1))
+            {
+                ClassProgression.ClassEnrollment.TryEnrollMage(user);
+            }
             if (ClassProgression.ClassIdentity.TryGetState(user, out _))
             {
-                if (!ClassProgression.ClassInitiation.CompleteBook(user, parent))
+                if (!ClassProgression.ClassInitiation.CompleteBook(user, parent)
+                    && !ClassProgression.ClassInitiation.CompleteRandomFoundationBook(user, parent)
+                    && !ClassProgression.CustomClassProgression.TryEnrollBaseClass(user, parent, true)
+                    && !ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(user, parent, true))
                     Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
                 return;
             }
@@ -77,12 +157,6 @@ namespace TorannMagic
                                 HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                             }
 
-                            ApplyTrait(user, TM_ClassUtility.CustomClasses[i].classTrait, TM_ClassUtility.CustomClasses[i].traitDegree);
-
-                            //Unique actions hook
-                            ApplyTraitAdjustments(user, TM_ClassUtility.CustomClasses[i].classTrait);
-                            //
-                            this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                             if (comp != null)
                             {
                                 comp.customIndex = i;
@@ -98,6 +172,13 @@ namespace TorannMagic
                                 mComp.customIndex = i;
                                 mComp.customClass = TM_ClassUtility.CustomClasses[i];
                             }
+
+                            ApplyTrait(user, TM_ClassUtility.CustomClasses[i].classTrait, TM_ClassUtility.CustomClasses[i].traitDegree);
+
+                            //Unique actions hook
+                            ApplyTraitAdjustments(user, TM_ClassUtility.CustomClasses[i].classTrait);
+                            //
+                            this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                             break;
                         }
                     }
@@ -106,107 +187,107 @@ namespace TorannMagic
                 {
                     if (parent.def.defName == "BookOfInnerFire" || parent.def.defName == "Torn_BookOfInnerFire")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.InnerFire, 0, false));
                         if (parent.def.defName == "BookOfInnerFire")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.InnerFire, 0, false));
                         //this.parent.Destroy(DestroyMode.Vanish);
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfHeartOfFrost" || parent.def.defName == "Torn_BookOfHeartOfFrost")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.HeartOfFrost, 0, false));
                         if (parent.def.defName == "BookOfHeartOfFrost")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.HeartOfFrost, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfStormBorn" || parent.def.defName == "Torn_BookOfStormBorn")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.StormBorn, 0, false));
                         if (parent.def.defName == "BookOfStormBorn")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.StormBorn, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfArcanist" || parent.def.defName == "Torn_BookOfArcanist")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Arcanist, 0, false));
                         if (parent.def.defName == "BookOfArcanist")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Arcanist, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfValiant" || parent.def.defName == "Torn_BookOfValiant")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Paladin, 0, false));
                         if (parent.def.defName == "BookOfValiant")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Paladin, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfSummoner" || parent.def.defName == "Torn_BookOfSummoner")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Summoner, 0, false));
                         if (parent.def.defName == "BookOfSummoner")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Summoner, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfDruid" || parent.def.defName == "Torn_BookOfNature")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Druid, 0, false));
                         if (parent.def.defName == "BookOfDruid")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Druid, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfNecromancer" || parent.def.defName == "Torn_BookOfUndead")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Necromancer, 0, false));
                         if (parent.def.defName == "BookOfNecromancer")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Necromancer, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfPriest" || parent.def.defName == "Torn_BookOfPriest")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        FixPriestSkills(user);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Priest, 0, false));
                         if (parent.def.defName == "BookOfPriest")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        FixPriestSkills(user);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Priest, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfBard" || parent.def.defName == "Torn_BookOfBard")
                     {
                         if (user.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Social)
                         {
-                            FixTrait(user, user.story.traits.allTraits);
-                            FixBardSkills(user);
-                            user.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Bard, 0, false));
                             if (parent.def.defName == "BookOfBard")
                             {
                                 HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                             }
+                            FixTrait(user, user.story.traits.allTraits);
+                            FixBardSkills(user);
+                            user.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Bard, 0, false));
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
                         else
@@ -219,6 +300,10 @@ namespace TorannMagic
                     }
                     else if (parent.def.defName == "BookOfDemons" || parent.def.defName == "Torn_BookOfDemons")
                     {
+                        if (parent.def.defName == "BookOfDemons")
+                        {
+                            HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
+                        }
                         FixTrait(user, user.story.traits.allTraits);
                         if (user.gender == Gender.Male)
                         {
@@ -240,70 +325,66 @@ namespace TorannMagic
                                 user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Warlock, 0, false));
                             }
                         }
-                        if (parent.def.defName == "BookOfDemons")
-                        {
-                            HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
-                        }
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfEarth" || parent.def.defName == "Torn_BookOfEarth")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Geomancer, 0, false));
                         if (parent.def.defName == "BookOfEarth")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Geomancer, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfMagitech" || parent.def.defName == "Torn_BookOfMagitech")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Technomancer, 0, false));
                         if (parent.def.defName == "BookOfMagitech")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Technomancer, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfHemomancy" || parent.def.defName == "Torn_BookOfHemomancy")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.BloodMage, 0, false));
                         if (parent.def.defName == "BookOfHemomancy")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.BloodMage, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfEnchanter" || parent.def.defName == "Torn_BookOfEnchanter")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Enchanter, 0, false));
                         if (parent.def.defName == "BookOfEnchanter")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Enchanter, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfChronomancer" || parent.def.defName == "Torn_BookOfChronomancer")
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Chronomancer, 0, false));
                         if (parent.def.defName == "BookOfChronomancer")
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.Chronomancer, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def == TorannMagicDefOf.BookOfChaos || parent.def == TorannMagicDefOf.Torn_BookOfChaos)
                     {
-                        FixTrait(user, user.story.traits.allTraits);
-                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.ChaosMage, 0, false));
                         if (parent.def == TorannMagicDefOf.BookOfChaos)
                         {
                             HealthUtility.AdjustSeverity(user, TorannMagicDefOf.TM_Uncertainty, 0.2f);
                         }
+                        FixTrait(user, user.story.traits.allTraits);
+                        user.story.traits.GainTrait(new Trait(TorannMagicDefOf.ChaosMage, 0, false));
                         this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                     }
                     else if (parent.def.defName == "BookOfQuestion")

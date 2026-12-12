@@ -483,7 +483,7 @@ Cast time: 4.6s</description>
       <defaultProjectile>Projectile_Geomancer</defaultProjectile>
       <abilityDef>TM_Meteor_I</abilityDef>
       <warmupTime>4.6</warmupTime>
-      <SecondsToRecharge>600</SecondsToRecharge>
+      <SecondsToRecharge>500</SecondsToRecharge>
       <range>80</range>
       <burstShotCount>1</burstShotCount>
       <soundCast>TM_Vibration</soundCast>
@@ -531,7 +531,7 @@ Cast time: 4.2s</description>
       <defaultProjectile>Projectile_Geomancer</defaultProjectile>
       <abilityDef>TM_Meteor_II</abilityDef>
       <warmupTime>4.2</warmupTime>
-      <SecondsToRecharge>600</SecondsToRecharge>
+      <SecondsToRecharge>450</SecondsToRecharge>
       <range>80</range>
       <burstShotCount>1</burstShotCount>
       <soundCast>TM_Vibration</soundCast>
@@ -579,9 +579,10 @@ Cast time: 3.8s</description>
       <defaultProjectile>Projectile_Geomancer</defaultProjectile>
       <abilityDef>TM_Meteor_III</abilityDef>
       <warmupTime>3.8</warmupTime>
-      <SecondsToRecharge>600</SecondsToRecharge>
+      <SecondsToRecharge>450</SecondsToRecharge>
       <range>80</range>
-      <burstShotCount>1</burstShotCount>
+      <burstShotCount>2</burstShotCount>
+      <ticksBetweenBurstShots>20</ticksBetweenBurstShots>
       <soundCast>TM_Vibration</soundCast>
       <soundCastTail>TM_VibrationLow</soundCastTail>
       <muzzleFlashScale>4</muzzleFlashScale>

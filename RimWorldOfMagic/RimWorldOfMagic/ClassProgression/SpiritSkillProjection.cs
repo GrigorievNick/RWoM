@@ -15,11 +15,59 @@ namespace TorannMagic
     // always-on possession hooks.
     internal static class SpiritSkillProjection
     {
+        private sealed class PossessionLookupEntry
+        {
+            public int SeenCount = -1;
+            public Hediff First;
+            public Hediff Last;
+            public HediffComp_SpiritPossession Comp;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, PossessionLookupEntry> HostLookupCache =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, PossessionLookupEntry>();
+
+        internal static void InvalidateHost(Pawn body)
+        {
+            if (body != null) HostLookupCache.Remove(body);
+        }
+
+        internal static HediffComp_SpiritPossession CachedComp(Pawn body)
+        {
+            var hediffs = body?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0) return null;
+            int count = hediffs.Count;
+            Hediff first = hediffs[0];
+            Hediff last = hediffs[count - 1];
+
+            var entry = HostLookupCache.GetOrCreateValue(body);
+            if (entry.SeenCount == count && ReferenceEquals(entry.First, first) && ReferenceEquals(entry.Last, last)
+                && (entry.Comp == null || entry.Comp.Pawn == body))
+            {
+                return entry.Comp;
+            }
+
+            var posDef = TorannMagicDefOf.TM_SpiritPossessionHD;
+            HediffComp_SpiritPossession comp = null;
+            for (int i = 0; i < count; i++)
+            {
+                var h = hediffs[i];
+                if (h != null && ((posDef != null && h.def == posDef) || h.def?.defName == "TM_SpiritPossessionHD"))
+                {
+                    comp = h.TryGetComp<HediffComp_SpiritPossession>();
+                    break;
+                }
+            }
+            entry.SeenCount = count;
+            entry.First = first;
+            entry.Last = last;
+            entry.Comp = comp;
+            return comp;
+        }
+
         internal static Pawn Source(Pawn body)
         {
-            if (body?.health?.hediffSet == null) return null;
-            var hediff = body.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_SpiritPossessionHD);
-            var spirit = hediff?.TryGetComp<HediffComp_SpiritPossession>()?.SpiritPawn;
+            var comp = CachedComp(body);
+            var spirit = comp?.SpiritPawn;
             if (spirit == null || spirit == body || spirit.Dead || spirit.skills == null) return null;
             return spirit;
         }

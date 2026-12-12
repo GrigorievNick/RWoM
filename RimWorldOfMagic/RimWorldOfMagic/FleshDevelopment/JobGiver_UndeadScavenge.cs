@@ -15,7 +15,7 @@ namespace TorannMagic.FleshDevelopment
             state.NextScavengeTick = FleshActions.Now + 600;
             if (NeedsCorpse(pawn, state))
             {
-                var corpse = Nearby(pawn, ThingRequestGroup.Corpse, t => UnprotectedBody(pawn, t as Corpse) && FleshActions.ValidTarget(pawn, t));
+                var corpse = Nearby(pawn, ThingRequestGroup.Corpse, t => EligibleForAutoDevour(pawn, state, t as Corpse) && FleshActions.ValidTarget(pawn, t));
                 if (corpse != null) return JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_FleshDevour"), corpse);
             }
             if (!pawn.RaceProps.Humanlike || pawn.equipment == null || !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)) return null;
@@ -67,6 +67,61 @@ namespace TorannMagic.FleshDevelopment
             if (body == null || body.IsQuestLodger() || body.IsPrisoner || body.Faction == pawn.Faction) return false;
             bool wildAnimal = body.Faction == null && body.RaceProps.Animal;
             return wildAnimal || body.Faction?.HostileTo(pawn.Faction) == true;
+        }
+
+        public static bool IsClaimedByColony(Corpse corpse)
+        {
+            if (corpse == null || !corpse.Spawned) return false;
+            var map = corpse.Map;
+            if (map == null) return false;
+            if (map.designationManager != null && map.designationManager.DesignationOn(corpse) != null)
+                return true;
+            if (map.haulDestinationManager != null && map.info != null && corpse.Position.InBounds(map) && corpse.StoringThing() != null)
+                return true;
+            return false;
+        }
+
+        public static bool IsValuableCorpse(Corpse corpse)
+        {
+            var body = corpse?.InnerPawn;
+            if (body == null) return false;
+
+            var stages = body.kindDef?.lifeStages;
+            if (stages != null)
+            {
+                for (int i = 0; i < stages.Count; i++)
+                    if (stages[i]?.butcherBodyPart != null) return true;
+            }
+
+            if (body.def?.butcherProducts != null && body.def.butcherProducts.Count > 0)
+                return true;
+
+            float raceMarketValue = body.def?.statBases != null && StatDefOf.MarketValue != null
+                ? body.def.statBases.GetStatValueFromList(StatDefOf.MarketValue, 0f)
+                : 0f;
+            if (raceMarketValue >= 1000f)
+                return true;
+
+            var leather = body.RaceProps?.leatherDef;
+            float leatherValue = leather?.statBases != null && StatDefOf.MarketValue != null
+                ? leather.statBases.GetStatValueFromList(StatDefOf.MarketValue, 0f)
+                : 0f;
+            if (leatherValue >= 8f)
+                return true;
+
+            if (body.RaceProps?.Animal == true && !corpse.IsNotFresh()
+                && corpse.Spawned && corpse.Map?.haulDestinationManager != null
+                && corpse.Map.info != null && corpse.Position.InBounds(corpse.Map) && corpse.IsInAnyStorage())
+                return true;
+
+            return false;
+        }
+
+        public static bool EligibleForAutoDevour(Pawn pawn, FleshProgress state, Corpse corpse)
+        {
+            if (!UnprotectedBody(pawn, corpse) || IsClaimedByColony(corpse)) return false;
+            if ((state?.ProtectValuableCorpses ?? true) && IsValuableCorpse(corpse)) return false;
+            return true;
         }
     }
 }

@@ -46,10 +46,14 @@ namespace TorannMagic.ClassProgression
                 {
                     var noviceAbility = DefDatabase<TMAbilityDef>.GetNamedSilentFail(id);
                     var noviceOwner = noviceAbility == null ? null : data.AllMagicPowers.FirstOrDefault(p => p.TMabilityDefs != null && p.TMabilityDefs.Contains(noviceAbility));
-                    if (noviceOwner != null && !result.Contains(noviceOwner)) result.Add(noviceOwner);
+                    if (noviceOwner != null && !result.Contains(noviceOwner)
+                        && !result.Any(r => r?.TMabilityDefs != null && r.TMabilityDefs.Intersect(noviceOwner.TMabilityDefs).Any()))
+                        result.Add(noviceOwner);
                 }
             foreach (var owner in data.AllMagicPowers)
-                if (owner != null && owner.learned && owner.abilityDef is TMAbilityDef && !result.Contains(owner)) result.Add(owner);
+                if (owner != null && owner.learned && owner.abilityDef is TMAbilityDef && !result.Contains(owner)
+                    && !result.Any(r => r?.TMabilityDefs != null && owner.TMabilityDefs != null && r.TMabilityDefs.Intersect(owner.TMabilityDefs).Any()))
+                    result.Add(owner);
             return result;
         }
 
@@ -65,6 +69,8 @@ namespace TorannMagic.ClassProgression
                 if (!ReferenceEquals(TM_ClassState.PreferredMagicOwner(canonicalComp, power.TMabilityDefs[0]), power)) return false;
             }
             if (power.learned || !ClassIdentity.TryGetState(pawn, out var state)) return true;
+            if (power.TMabilityDefs?.FirstOrDefault() is TMAbilityDef firstDef && PortableClassPassives.IsPortableFor(pawn, firstDef))
+                return true;
             if (EmpathOwners.IsFamily(power)) return EmpathOwners.CanLearn(pawn, power);
             if (EmpathOwners.IsFade(power)) return EmpathOwners.CanLearnFade(pawn, power);
             if (GolemancerBrands.IsBrand(power)) return GolemancerBrands.CanLearn(pawn, power);

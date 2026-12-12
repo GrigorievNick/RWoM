@@ -27,9 +27,9 @@ namespace TorannMagic
         internal void Capture(Thing source, int rank)
         {
             template = source.def;
-            power = rank;
-            cooldown = source.GetStatValue(StatDefOf.RangedWeapon_Cooldown) * (1 - .02f * power);
-            float aim = 1 + .01f * power;
+            power = Mathf.Clamp(rank, 0, 8);
+            cooldown = source.GetStatValue(StatDefOf.RangedWeapon_Cooldown) * (1 - .04f * power);
+            float aim = 1 + .02f * power;
             touch = source.GetStatValue(StatDefOf.AccuracyTouch) * aim;
             near = source.GetStatValue(StatDefOf.AccuracyShort) * aim;
             medium = source.GetStatValue(StatDefOf.AccuracyMedium) * aim;
@@ -42,12 +42,13 @@ namespace TorannMagic
             var model = template?.Verbs.FirstOrDefault();
             var verb = parent.TryGetComp<CompEquippable>()?.PrimaryVerb;
             if (model == null || verb == null) return;
+            int clampedPower = Mathf.Clamp(power, 0, 8);
             var copy = parent.def.Verbs[0].MemberwiseClone();
             copy.defaultProjectile = model.defaultProjectile;
-            copy.range = model.range * (1 + .02f * power);
-            copy.warmupTime = model.warmupTime * (1 - .02f * power);
-            copy.burstShotCount = Mathf.Max(1, Mathf.RoundToInt(model.burstShotCount * (1 + .02f * power)));
-            copy.ticksBetweenBurstShots = Mathf.Max(1, Mathf.RoundToInt(model.ticksBetweenBurstShots * (1 - .02f * power)));
+            copy.range = model.range * (1 + .04f * clampedPower);
+            copy.warmupTime = model.warmupTime * (1 - .04f * clampedPower);
+            copy.burstShotCount = Mathf.Max(1, Mathf.RoundToInt(model.burstShotCount * (1 + .04f * clampedPower)));
+            copy.ticksBetweenBurstShots = Mathf.Max(1, Mathf.RoundToInt(model.ticksBetweenBurstShots * (1 - .04f * clampedPower)));
             copy.soundCast = model.soundCast;
             verb.verbProps = copy;
         }
@@ -56,7 +57,7 @@ namespace TorannMagic
         {
             if (template == null) return 0f;
             float value;
-            if (stat == StatDefOf.RangedWeapon_DamageMultiplier) value = 1 + .02f * power;
+            if (stat == StatDefOf.RangedWeapon_DamageMultiplier) value = 1 + .04f * Mathf.Clamp(power, 0, 8);
             else if (stat == StatDefOf.RangedWeapon_Cooldown) value = cooldown;
             else if (stat == StatDefOf.AccuracyTouch) value = touch;
             else if (stat == StatDefOf.AccuracyShort) value = near;

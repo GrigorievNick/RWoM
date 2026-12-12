@@ -18,19 +18,35 @@ namespace TorannMagic
                 new Verb_PsionicBarrier {caster=body,Ability=power,verbProps=power.mightDef.MainVerb}.CanHitTargetFrom(body.Position,target);
         }
 
+        internal static Verb_PsionicBarrier For(Pawn body, MightAbility power) =>
+            new Verb_PsionicBarrier { caster = body, Ability = power, verbProps = power.mightDef.MainVerb };
+
         internal static void Choose(Pawn body,Pawn source,MightAbility power,string name)
         {
             var jobDef=DefDatabase<JobDef>.GetNamed(name);
-            bool Available(LocalTargetInfo t) => body.CurJobDef!=jobDef && SpiritHostedMartial.Find(body,source,name)==power &&
-                SpiritHostedMartial.Ready(body,power,name) && Valid(body,power,t);
-            void Submit(LocalTargetInfo t)
+            bool ReadyNow() => body.CurJobDef!=jobDef && SpiritHostedMartial.Find(body,source,name)==power &&
+                SpiritHostedMartial.Ready(body,power,name);
+            if (name==SelfOrder)
             {
-                if (Available(t)) body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef,source,t.Cell),JobTag.Misc);
+                if (ReadyNow() && Valid(body,power,body.Position))
+                    body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(jobDef,source,body.Position),JobTag.Misc);
+                return;
             }
-            if (name==SelfOrder) Submit(body.Position);
-            else Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams,Submit,
-                highlightAction:t=>GenDraw.DrawRadiusRing(body.Position,power.mightDef.MainVerb.range),
-                targetValidator:Available,caster:body);
+            var verb = For(body, power);
+            bool ValidateClick(LocalTargetInfo t) => ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + name, power.mightDef?.LabelCap, t, isTravelVariantA: false);
+            Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams, t =>
+            {
+                if (!ReadyNow()) return;
+                var job = JobMaker.MakeJob(jobDef, source, t.Cell);
+                if (!Valid(body, power, t))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
+                body.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            },
+            highlightAction:t=>GenDraw.DrawRadiusRing(body.Position, Compatibility.AbilityTargeting.EffectiveRange(verb)),
+            targetValidator:ValidateClick,caster:body,
+            onGuiAction:_=>Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
 
         internal static bool Begin(Pawn body,MightAbility power,LocalTargetInfo target)

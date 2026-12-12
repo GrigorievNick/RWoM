@@ -65,6 +65,7 @@ Arcane Resistance: +30%</description>
 	   <li>Arcane</li>
 	   <li>Cape</li>
        <li>Royal</li>
+       <li>TM_CovenAcolyteGarb</li>
 	 </tags>
 	 <wornGraphicPath>Equipment/mop</wornGraphicPath>
 	 <layers>
@@ -169,6 +170,8 @@ Arcane Resistance: +5%</description>
 	   <li>Cape</li>
         <li>Royal</li>
         <li>RoyalTier2</li>
+        <li>TM_CovenAcolyteGarb</li>
+        <li>TM_CovenInvokerGarb</li>
 	 </tags>
 	 <wornGraphicPath>Equipment/opencloak</wornGraphicPath>
 		<layers>
@@ -392,6 +395,7 @@ Arcane Power: +10%</description>
 	   <li>Arcane</li>
 	   <li>Royal</li>
        <li>RoyalTier2</li>
+       <li>TM_CovenInvokerGarb</li>
 	 </tags>
 	 <wornGraphicPath>Equipment/darkrobe</wornGraphicPath>
 		<layers>
@@ -512,6 +516,8 @@ Arcane Res: +30%</description>
 	   <li>Arcane</li>
 	   <li>Royal</li>
        <li>RoyalTier2</li>
+       <li>TM_CovenAcolyteGarb</li>
+       <li>TM_CovenInvokerGarb</li>
 	 </tags>
 	 <wornGraphicPath>Equipment/disciple_robe</wornGraphicPath>
 		<layers>
@@ -912,6 +918,7 @@ Shroud of Undeath: reduces undead upkeep costs by 30% for this necromancer and i
 	<generateCommonality>0.001</generateCommonality>
 	<apparel>	
 	 <tags>
+	   <li>Robe</li>
 	   <li>Arcane</li>
 	 </tags>
 	 <useWornGraphicMask>true</useWornGraphicMask>
@@ -1229,6 +1236,7 @@ Arcane Power: +5%</description>
 	<apparel>
 	 <tags>
 	   <li>Arcane</li>
+	   <li>TM_CovenInvokerHeadgear</li>
 	 </tags>
 	 <wornGraphicPath>Equipment/WizHat</wornGraphicPath>
 		<layers>
@@ -1294,6 +1302,7 @@ Arcane Resistance: +10%</description>
 	<apparel>
 	 <tags>
 	   <li>Arcane</li>
+	   <li>TM_CovenInvokerHeadgear</li>
       </tags>
 	 <wornGraphicPath>Equipment/hop</wornGraphicPath>
 		<layers>
@@ -1379,6 +1388,7 @@ Arcane Resistance: +15%</description>
 	<apparel>
 	 <tags>
 	   <li>Arcane</li>
+	   <li>TM_CovenInvokerHeadgear</li>
       </tags>
 	 <wornGraphicPath>Equipment/disciple_hood</wornGraphicPath>
 		<layers>
@@ -1456,6 +1466,7 @@ Arcane Resistance: +10%</description>
 	   <li>Arcane</li>
         <li>Royal</li>
         <li>RoyalTier2</li>
+        <li>TM_CovenInvokerHeadgear</li>
       </tags>
 	 <wornGraphicPath>Equipment/hoodofmadness</wornGraphicPath>
 		<layers>

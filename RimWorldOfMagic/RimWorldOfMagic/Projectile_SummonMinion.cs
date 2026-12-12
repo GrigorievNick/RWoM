@@ -75,7 +75,7 @@ namespace TorannMagic
                         pwrVal = 3;
                         verVal = 3;
                     }
-                    if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) || (comp.customClass != null && comp.customClass.classMageAbilities.Contains(TorannMagicDefOf.TM_Cantrips)))
+                    if (TM_Calc.HasCantrips(pawn, comp))
                     {
                         int tmpPwrVal = (int)((pawn.GetCompAbilityUserMagic().MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_pwr").level) / 5);
                         pwrVal = (tmpPwrVal > pwrVal) ? tmpPwrVal : pwrVal;

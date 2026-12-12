@@ -29,10 +29,24 @@ namespace TorannMagic
         internal static Job MakeOrder(Pawn body,Pawn soul,LocalTargetInfo target) =>
             JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(Order),soul,target,body.equipment?.Primary);
 
-        internal bool CanVolley(Pawn target) => HasBow(CasterPawn) && target?.Spawned==true && !target.Dead &&
-            target!=CasterPawn && target.Map==CasterPawn.Map &&
-            TM_Calc.HasLoSFromTo(CasterPawn.Position,target.Position,CasterPawn,0,verbProps.range) &&
-            TryFindShootLineFromTo(CasterPawn.Position,target,out _);
+        internal bool CanVolleyFrom(IntVec3 origin, Pawn target)
+        {
+            if (!HasBow(CasterPawn) || CasterPawn?.Map == null || target?.Spawned != true || target.Dead ||
+                target == CasterPawn || target.Map != CasterPawn.Map)
+                return false;
+            float range = Compatibility.AbilityTargeting.EffectiveRange(this);
+            if (!Compatibility.AbilityTargeting.IsWithinRange(origin, target, range, verbProps?.minRange ?? 0f))
+                return false;
+            if (!Compatibility.AbilityTargeting.RequiresLineOfSight(this))
+                return true;
+            return TM_Calc.HasLoSFromTo(origin, target.Position, CasterPawn, 0, range) &&
+                TryFindShootLineFromTo(origin, target, out _);
+        }
+
+        internal bool CanVolley(Pawn target) => CasterPawn != null && CanVolleyFrom(CasterPawn.Position, target);
+
+        public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ) =>
+            targ.Pawn != null && CanVolleyFrom(root, targ.Pawn);
 
         internal bool FireArrow(Pawn target)
         {
@@ -60,19 +74,29 @@ namespace TorannMagic
         private TMAbilityDef rank;
         private IntVec3 origin;
         private int mapId, fired, nextShotAt;
+        private bool approachEvaluated, hasApproachToil;
         private Pawn Source => job.targetA.Pawn;
         private MightAbility Power => SpiritHostedMartial.Find(pawn,Source,Verb_RangerShot.Order);
 
-        private bool CanFire(MightAbility power) => power!=null && (rank==null || power.Def==rank) &&
+        private bool CanPrepare(MightAbility power) => power!=null && (rank==null || power.Def==rank) &&
             pawn.Spawned && !pawn.Dead && !pawn.Downed && !pawn.InMentalState && !pawn.WorkTagIsDisabled(WorkTags.Violent) &&
             pawn.stances?.stunner?.Stunned!=true && pawn.equipment?.Primary!=null && pawn.equipment.Primary==job.targetC.Thing &&
+            job.targetB.Pawn is Pawn victim && victim.Spawned && !victim.Dead && victim!=pawn && victim.Map==pawn.Map &&
+            Verb_RangerShot.HasBow(pawn);
+
+        private bool CanFire(MightAbility power) => CanPrepare(power) &&
             (rank==null || pawn.Position==origin && pawn.Map.uniqueID==mapId) &&
             Verb_RangerShot.For(pawn,power).CanVolley(job.targetB.Pawn);
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
+            if (!approachEvaluated)
+            {
+                approachEvaluated = true;
+                hasApproachToil = Compatibility.AbilityTargeting.ConsumeJobRequiresApproach(job);
+            }
             var power=Power;
-            return CanFire(power) && SpiritHostedMartial.Ready(pawn,power,Verb_RangerShot.Order);
+            return (hasApproachToil ? CanPrepare(power) : CanFire(power)) && SpiritHostedMartial.Ready(pawn,power,Verb_RangerShot.Order);
         }
 
         public override void ExposeData()
@@ -83,10 +107,24 @@ namespace TorannMagic
             Scribe_Values.Look(ref mapId,"rangerVolleyMap");
             Scribe_Values.Look(ref fired,"rangerVolleyFired");
             Scribe_Values.Look(ref nextShotAt,"rangerVolleyNext");
+            Scribe_Values.Look(ref approachEvaluated,"tmRangerApproachEvaluated");
+            Scribe_Values.Look(ref hasApproachToil,"tmRangerHasApproach");
         }
 
         protected override System.Collections.Generic.IEnumerable<Toil> MakeNewToils()
         {
+            if (!approachEvaluated)
+            {
+                approachEvaluated = true;
+                hasApproachToil = Compatibility.AbilityTargeting.ConsumeJobRequiresApproach(job);
+            }
+            if (hasApproachToil)
+            {
+                yield return Compatibility.AbilityTargeting.MakeApproachCastPositionToil(
+                    () => Power is MightAbility p ? Verb_RangerShot.For(pawn, p) : null,
+                    () => job.targetB,
+                    () => job.playerForced || pawn.Faction == Faction.OfPlayer);
+            }
             var aim=Toils_General.Wait(1,TargetIndex.B);
             aim.initAction=()=>{
                 var power=Power;

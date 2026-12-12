@@ -155,6 +155,10 @@
   <TM_WikiMech_Progression_Title>Class Progression &amp; Disciplines</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Flesh Development (Undead Servants)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Raised undead can evolve through Flesh Development, unlocking Devour and specialized combat/labor traits.\n\nWeapon auto-equipping is OFF by default per undead servant so they will not steal colony gear unless you enable the Auto-Equip toggle on their gizmo bar.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Colony Atlas, Tree of Knowledge &amp; Notes of Development</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>The Colony Atlas (bottom Atlas tab) is a shared passive progression web that permanently empowers all colonists across your settlement.\n\nTree of Knowledge: Unlocked via the Tree of Knowledge research project. Grows over ~30 days (like an oak) and yields Wood of Knowledge when harvested — a resonant hardwood usable both for scribing and for refined arcane furniture, sculptures, walls, and doors.\n\nNotes of Development: Crafted at the Scribing Table from Wood of Knowledge and Raw Magicyte (single or x4 bulk recipe), or earned as quest rewards. Spend Notes of Development directly inside the Atlas tab to unlock connected nodes and branch out across economy, combat, arcane, and survival bonuses.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Show class aura around mages &amp; fighters</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Draws a subtle colored aura beneath magical and martial pawns. Player colonists show it only while drafted; hostile and neutral pawns always show it.</TM_ShowClassAuraDesc>
+  <TM_OpenModGuide>Class &amp; Magic Guide (Encyclopedia)</TM_OpenModGuide>
+  <TM_OpenModGuideDesc>Open the interactive A RimWorld of Magic guide covering all classes, spells, martial techniques, summons, golems, and mechanics.</TM_OpenModGuideDesc>
 </LanguageData>

@@ -6,4 +6,20 @@
   <TM_ModFactionTechDefault>默认 ({0})</TM_ModFactionTechDefault>
   <TM_ModFactionTechAllMedieval>全部可见阵营设为中世纪</TM_ModFactionTechAllMedieval>
   <TM_ModFactionTechHidden>隐藏</TM_ModFactionTechHidden>
+
+  <TM_FactionOptionsWeightsSubtitle>调整各阵营法师/战士的总体出现倍率，或点击“职业权重...”单独设置该阵营内各具体职业的生成权重。</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>显示隐藏阵营</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>职业权重...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>职业权重 ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>按科技等级自动预设职业</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>重置所有职业权重</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>职业生成权重: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>调整此阵营中各个具体职业的相对生成权重（0.0x = 不在此阵营生成，1.0x = 标准权重，最高 5.0x）。在职业设置中全局禁用的职业仍保持禁用。</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>全部 1.0x (默认)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>全部 0.0x (清空)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>科技预设 ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>复制</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>粘贴</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>禁用 (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>全局已禁用</TM_FactionClassWeightsGlobalOff>
 </LanguageData>

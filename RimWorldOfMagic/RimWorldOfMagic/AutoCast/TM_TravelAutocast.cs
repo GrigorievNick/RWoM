@@ -115,7 +115,7 @@ namespace TorannMagic.AutoCast
                     || pawn.equipment?.Primary == null || pawn.equipment.Primary.def.IsRangedWeapon) return false;
             }
             else if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)) return false;
-            if (!TryPlan(pawn, def.MainVerb.range, minDistance, def.MainVerb.warmupTime * 60f, out var plan)
+            if (!TryPlan(pawn, def.MainVerb.range, minDistance, def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60f, out var plan)
                 || !StillValid(pawn, plan) || !TM_Teleport.Move(pawn, plan.Landing)) return false;
 
             // Move succeeded. Pay through the existing ability exactly once. It
@@ -146,7 +146,7 @@ namespace TorannMagic.AutoCast
             if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)) return false;
             var carrierDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_WorkFlight");
             if (carrierDef == null || !TryPlan(pawn, def.MainVerb.range,
-                Math.Max(8f, magic.ActualManaCost(def) * 200f), def.MainVerb.warmupTime * 60f,
+                Math.Max(8f, magic.ActualManaCost(def) * 200f), def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60f,
                 out var plan, TM_WorkFlight.TicksPerCell) || !StillValid(pawn, plan)) return false;
             // Flight's shipped definition does not require LoS. Respect custom
             // definitions that do, instead of flying through their obstacles.

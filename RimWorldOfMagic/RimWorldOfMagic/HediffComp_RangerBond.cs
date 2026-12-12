@@ -59,8 +59,8 @@ namespace TorannMagic
                     return;
                 }
                 if (!spawned) return;
-                List<Pawn> mapPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned.ToList();
-                for (int i = 0; i < mapPawns.Count(); i++)
+                IReadOnlyList<Pawn> mapPawns = this.Pawn.Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < mapPawns.Count; i++)
                 {
                     if (ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(mapPawns[i],out var soul) &&
                         soul.GetCompAbilityUserMight()?.bondedPet==this.Pawn)

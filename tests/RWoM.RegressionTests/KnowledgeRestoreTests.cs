@@ -81,7 +81,7 @@ internal static class KnowledgeRestoreTests
             var item=(ThingDef)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
             item.defName=def==TorannMagicDefOf.TM_Rainmaker?"SpellOf_Rain":def==TorannMagicDefOf.TM_Heal?"SpellOf_Heal":"SpellOf_Blink";
             def.learnItem=item;
-            var owner=magic.MagicData.AllMagicPowers.Single(p=>p.TMabilityDefs.Contains(def));
+            var owner = def == TorannMagicDefOf.TM_Heal ? heal : magic.MagicData.AllMagicPowers.Single(p => p.TMabilityDefs.Contains(def));
             owner.learned=true;
             try { Check.Equal(true,Authorized(magic,owner),"paid canonical shared scroll survives missing dual-write: "+def.defName); }
             finally { def.learnItem=oldItem; }

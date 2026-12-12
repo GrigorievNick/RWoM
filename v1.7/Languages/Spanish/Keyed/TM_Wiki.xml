@@ -155,6 +155,10 @@
   <TM_WikiMech_Progression_Title>Progresión de clases y disciplinas</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Desarrollo de carne (sirvientes no-muertos)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Los no-muertos alzados pueden evolucionar mediante el Desarrollo de carne, desbloqueando Devorar y rasgos especializados de combate o trabajo.\n\nEl autoequipado de armas está DESACTIVADO por defecto en cada sirviente no-muerto para que no robe equipo de la colonia a menos que actives la opción de Autoequipar en su barra de órdenes.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Atlas de la Colonia, Árbol del Conocimiento y Notas de Desarrollo</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>El Atlas de la Colonia (pestaña Atlas inferior) es una red de progresión pasiva compartida que fortalece permanentemente a todos los colonos del asentamiento.\n\nÁrbol del Conocimiento: se desbloquea mediante la investigación Árbol del Conocimiento. Crece en unos 30 días (como un roble) y al talarlo proporciona Madera del Conocimiento, una madera resonante útil tanto para escribir como para fabricar muebles arcanos, esculturas, muros y puertas.\n\nNotas de Desarrollo: se crean en la Mesa de Escriba con Madera del Conocimiento y magicita cruda (receta individual o x4), o se obtienen como recompensas de misiones. Gástalas directamente en la pestaña Atlas para desbloquear nodos conectados de economía, combate, magia y supervivencia.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Mostrar aura de clase alrededor de magos y luchadores</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Muestra una sutil aura de color bajo los personajes mágicos y marciales. Los colonos del jugador solo la muestran al ser reclutados; los personajes hostiles y neutrales siempre la muestran.</TM_ShowClassAuraDesc>
+  <TM_OpenModGuide>Guía de Clases y Magia (Enciclopedia)</TM_OpenModGuide>
+  <TM_OpenModGuideDesc>Abre la guía interactiva de A RimWorld of Magic con todas las clases, hechizos, técnicas marciales, invocaciones, gólems y mecánicas.</TM_OpenModGuideDesc>
 </LanguageData>

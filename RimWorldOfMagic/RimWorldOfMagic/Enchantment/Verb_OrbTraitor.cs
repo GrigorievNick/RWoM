@@ -14,11 +14,12 @@ namespace TorannMagic.Enchantment
         //Used specifically for non-unique verbs that ignore LOS (can be used with shield belt)
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map == null || !targ.IsValid) return false;
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
-                    validTarg = true;
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this) || this.TryFindShootLineFromTo(root, targ, out _);
                 }
                 else
                 {

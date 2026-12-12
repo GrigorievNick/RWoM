@@ -532,7 +532,7 @@ While dormant, the golem may be modified or upgraded. The maharal golem recharge
     <graphicData>
       <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
       <graphicClass>Graphic_Single</graphicClass>	
-	  <drawSize>(1,1</drawSize>	  
+	  <drawSize>(1,1)</drawSize>	  
     </graphicData>
 	<stuffCategories Inherit="false" />
   </ThingDef>
@@ -581,6 +581,9 @@ While dormant, the golem may be modified or upgraded. The straw golem recharges 
       <unfinishedThingDef>TM_UnfinishedStrawGolem</unfinishedThingDef>
       <recipeUsers>
         <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+        <li>TableArcaneForge</li>
 	  </recipeUsers>    
 <!-- 	  <researchPrerequisite>TM_GolemCraftRD</researchPrerequisite> -->
       <skillRequirements>
@@ -682,6 +685,9 @@ While dormant, the golem may be modified or upgraded. The wood golem recharges e
       <unfinishedThingDef>TM_UnfinishedWoodGolem</unfinishedThingDef>
       <recipeUsers>
         <li>CraftingSpot</li>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+        <li>TableArcaneForge</li>
 	  </recipeUsers>    
 <!-- 	  <researchPrerequisite>TM_GolemCraftRD</researchPrerequisite> -->
       <skillRequirements>

@@ -43,9 +43,9 @@ namespace TorannMagic.GrimoireEditing
             {
                 var md = pawn.GetCompAbilityUserMagic()?.ExistingMagicData; data = md;
                 magicSkills = new[] { md?.GetSkill_Power(def), md?.GetSkill_Efficiency(def), md?.GetSkill_Versatility(def) };
-                if(md!=null&&family.Any(d=>d.defName=="TM_SoulBond"||d.defName=="TM_ShadowBolt"||d.defName=="TM_Dominate"))
-                    sharedAliases=md.MagicPowersWD.Concat(md.MagicPowersSD)
-                        .Where(p=>p!=mp&&p.TMabilityDefs!=null&&p.TMabilityDefs.SequenceEqual(family)).Distinct().ToArray();
+                if(md!=null&&family.Any(d=>d.defName=="TM_SoulBond"||d.defName=="TM_ShadowBolt"||d.defName=="TM_Dominate"||d.defName=="TM_ChainLightning"||d.defName=="TM_Sentinel"||d.defName=="TM_Heal"))
+                    sharedAliases=md.AllMagicPowers
+                        .Where(p=>p!=mp&&p?.TMabilityDefs!=null&&p.TMabilityDefs.SequenceEqual(family)).Distinct().ToArray();
             }
             else
             {
@@ -174,6 +174,8 @@ namespace TorannMagic.GrimoireEditing
                 TM_ClassState.AddRuntimeAbility(comp, current);
                 foreach (var runtime in comp.AbilityData.Powers.Where(a => a.Def == current)) runtime.CooldownTicksLeft = cooldown;
             }
+            if (family.FirstOrDefault() is TMAbilityDef rootPassive)
+                PortableClassPassives.SyncFromEditor(Pawn, rootPassive, Learned);
             ReconcileChildren(comp);
             if(!Learned&&magic!=null&&family.Any(d=>d.defName=="TM_Recall"||d.defName=="TM_TimeMark"))
             {

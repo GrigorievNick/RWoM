@@ -8,6 +8,9 @@ namespace TorannMagic
     [StaticConstructorOnStartup]
     public class HediffComp_SpellMending : HediffComp
     {
+        private static readonly AccessTools.FieldRef<Apparel, bool> WornByCorpseRef =
+            AccessTools.FieldRefAccess<Apparel, bool>("wornByCorpseInt");
+
         private int repairRemainder;
         internal int repairRank;
         private void Repair(Thing item)
@@ -94,7 +97,7 @@ namespace TorannMagic
                 }
                 if (gear[i].WornByCorpse && Rand.Chance(.1f))
                 {
-                    Traverse.Create(root: gear[i]).Field(name: "wornByCorpseInt").SetValue(false);
+                    WornByCorpseRef(gear[i]) = false;
                 }
             }
             Thing weapon = this.Pawn.equipment.Primary;
@@ -111,7 +114,7 @@ namespace TorannMagic
                 }
             }
             mendTick = 0;
-            ticksTillNextMend = mendTickTimer * tmpDmgItems;
+            ticksTillNextMend = mendTickTimer * System.Math.Max(1, tmpDmgItems);
         }
 
     }

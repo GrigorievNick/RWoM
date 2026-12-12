@@ -42,12 +42,20 @@ namespace TorannMagic
             var crew=init?.startingAndOptionalPawns?.Take(init.startingPawnCount).ToList();
             if(crew==null||crew.Count==0||crew.Any(p=>p?.Spawned!=true||p.Dead||p.RaceProps?.Humanlike!=true))
                 throw new InvalidOperationException("Spirit start requires the selected living crew on the starting map.");
+            var assignedAspects = new HashSet<SpiritAspect>();
             foreach(var pawn in crew)
             {
                 if(prepared.Contains(pawn))continue;
                 TM_PawnTracker.EnsureClassComps(pawn);
                 var comp=pawn.GetComp<CompClassProgression>();
-                if(comp==null||comp.SpiritRebirth==null&&!comp.BeginSpiritRebirth())throw new InvalidOperationException("Could not initialize starting spirit.");
+                bool createdNow = comp != null && comp.SpiritRebirth == null;
+                if(comp==null||createdNow&&!comp.BeginSpiritRebirth())throw new InvalidOperationException("Could not initialize starting spirit.");
+                if(createdNow && comp.SpiritRebirth != null)
+                {
+                    var rolled = SpiritAspectSystem.RollForOrigin(fromNecromancerRitual: false, avoid: assignedAspects);
+                    comp.SpiritRebirth.Aspect = rolled;
+                    assignedAspects.Add(rolled);
+                }
                 if(!SpiritRebirthAbilities.Ensure(pawn))throw new InvalidOperationException("Starting spirit abilities unavailable.");
                 pawn.needs.AddOrRemoveNeedsAsAppropriate();
                 SpiritRebirthHealthForm.Reconcile(pawn);

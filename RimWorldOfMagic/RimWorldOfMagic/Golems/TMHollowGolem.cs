@@ -129,30 +129,41 @@ namespace TorannMagic.Golems
             }
         }
 
+        [StaticConstructorOnStartup]
+        private static class HollowLifeStageMaterials
+        {
+            internal static readonly Material South = MaterialPool.MatFrom("Golems/Hollow/Hollow_LS_south", ShaderDatabase.Transparent, Color.white);
+            internal static readonly Material West = MaterialPool.MatFrom("Golems/Hollow/Hollow_LS_west", ShaderDatabase.Transparent, Color.white);
+            internal static readonly Material East = MaterialPool.MatFrom("Golems/Hollow/Hollow_LS_east", ShaderDatabase.Transparent, Color.white);
+        }
+
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             base.DrawAt(drawLoc, flip);
 
-            if(this.Rotation != Rot4.North && this.RaceProps.lifeStageAges.FirstOrDefault().def == TorannMagicDefOf.TM_HollowGolemLS)
+            var lifeStages = this.RaceProps.lifeStageAges;
+            if(this.Rotation != Rot4.North && lifeStages != null && lifeStages.Count > 0 && lifeStages[0].def == TorannMagicDefOf.TM_HollowGolemLS)
             {
-                string extraDrawPath = "Golems/Hollow/Hollow_LS";
-                string directionFacing = "_south";
+                Material mat;
                 if (this.Rotation == Rot4.West)
                 {
-                    directionFacing = "_west";
+                    mat = HollowLifeStageMaterials.West;
                 }
                 else if (this.Rotation == Rot4.East)
                 {
-                    directionFacing = "_east";
+                    mat = HollowLifeStageMaterials.East;
                 }
-                extraDrawPath += directionFacing;
-                Material mat = MaterialPool.MatFrom(extraDrawPath, ShaderDatabase.Transparent, Color.white);
+                else
+                {
+                    mat = HollowLifeStageMaterials.South;
+                }
 
                 Vector3 vector = this.DrawPos;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.Pawn);
                 vector += new Vector3(0, -.11f, 0);
 
-                Vector3 s = new Vector3(TorannMagicDefOf.TM_HollowGolemK.lifeStages.FirstOrDefault().bodyGraphicData.drawSize.x, this.DrawPos.y, TorannMagicDefOf.TM_HollowGolemK.lifeStages.FirstOrDefault().bodyGraphicData.drawSize.y);
+                Vector2 drawSize = TorannMagicDefOf.TM_HollowGolemK.lifeStages[0].bodyGraphicData.drawSize;
+                Vector3 s = new Vector3(drawSize.x, this.DrawPos.y, drawSize.y);
                 Matrix4x4 matrix = default(Matrix4x4);
                 Quaternion q = Quaternion.AngleAxis(0, Vector3.up);
 

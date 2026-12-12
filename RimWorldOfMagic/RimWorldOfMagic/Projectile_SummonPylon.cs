@@ -93,52 +93,47 @@ namespace TorannMagic
             {
                 duration += (verVal * 7200);
                 duration = (int)(duration * (source?.Scale ?? comp.arcaneDmg));
-                arg_pos_1 = centerCell;
-
-                if ((arg_pos_1.IsValid && arg_pos_1.Standable(map)))
+                AbilityUser.SpawnThings tempPod = new SpawnThings();
+                if (pwrVal == 1)
                 {
-                    AbilityUser.SpawnThings tempPod = new SpawnThings();
-                    IntVec3 shiftPos = centerCell;
-                    centerCell.x++;
+                    tempPod.def = ThingDef.Named("DefensePylon_I");
+                }
+                else if (pwrVal == 2)
+                {
+                    tempPod.def = ThingDef.Named("DefensePylon_II");
+                }
+                else if (pwrVal == 3)
+                {
+                    tempPod.def = ThingDef.Named("DefensePylon_III");
+                }
+                else
+                {
+                    tempPod.def = ThingDef.Named("DefensePylon");
+                }
+                tempPod.spawnCount = 1;
 
-                    if (pwrVal == 1)
-                    {
-                        tempPod.def = ThingDef.Named("DefensePylon_I");
-                    }
-                    else if (pwrVal == 2)
-                    {
-                        tempPod.def = ThingDef.Named("DefensePylon_II");
-                    }
-                    else if (pwrVal == 3)
-                    {
-                        tempPod.def = ThingDef.Named("DefensePylon_III");
-                    }
-                    else
-                    {
-                        tempPod.def = ThingDef.Named("DefensePylon");
-                        
-                    }
-                    tempPod.spawnCount = 1;
+                if (Compatibility.AbilityTargeting.TryFindNearbyDeployCell(map, centerCell, tempPod.def, out arg_pos_1))
+                {
                     try
                     {
-                        SpawnOwned(tempPod, shiftPos, map, pawn);
+                        SpawnOwned(tempPod, arg_pos_1, map, pawn);
                     }
                     catch
                     {
-                        if (source == null) comp.Mana.CurLevel += comp.ActualManaCost(TorannMagicDefOf.TM_SummonPylon);
+                        if (source == null && comp?.Mana != null) comp.Mana.CurLevel += comp.ActualManaCost(TorannMagicDefOf.TM_SummonPylon);
                         this.age = this.duration;
                         Log.Message("TM_Exception".Translate(
                                 pawn.LabelShort,
                                 this.def.defName
                             ));
-                    }                 
+                    }
 
                     this.primed = true;
                 }
                 else
                 {
                     Messages.Message("InvalidSummon".Translate(), MessageTypeDefOf.RejectInput);
-                    if (source == null) comp.Mana.GainNeed(comp.ActualManaCost(TorannMagicDefOf.TM_SummonExplosive));
+                    if (source == null && comp?.Mana != null) comp.Mana.GainNeed(comp.ActualManaCost(TorannMagicDefOf.TM_SummonPylon));
                     this.duration = 0;
                 }
             }

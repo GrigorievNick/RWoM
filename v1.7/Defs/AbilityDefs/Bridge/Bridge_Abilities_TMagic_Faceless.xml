@@ -118,6 +118,7 @@ Cooldown: 15</description>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
       </targetParams>
@@ -152,6 +153,7 @@ Cooldown: 13</description>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
       </targetParams>
@@ -186,6 +188,7 @@ Cooldown: 11</description>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
       </targetParams>
@@ -220,6 +223,7 @@ Cooldown: 9</description>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
       </targetParams>

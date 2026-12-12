@@ -44,6 +44,8 @@ namespace TorannMagic
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
+            int now = Find.TickManager.TicksGame;
+            if (initialized && now <= nextApplyTick && now % 1200 != 0 && now % 60 != 0) return;
             var emitter = ClassProgression.SpiritHostedCommander.AuraEmitter(Pawn);
             var might = Pawn?.GetCompAbilityUserMight();
             if (emitter == null || might == null || !might.IsMightUser)
@@ -56,18 +58,21 @@ namespace TorannMagic
                 initialized = true;
                 DetermineHediff();
             }
-            if (Find.TickManager.TicksGame > nextApplyTick)
+            if (now > nextApplyTick)
             {
-                nextApplyTick = Find.TickManager.TicksGame + Rand.Range(1000, 1200) - (50 * verVal);
-                var recipients = emitter.Map.mapPawns.AllPawnsSpawned.ToList();
-                foreach (var recipient in recipients)
+                nextApplyTick = now + Rand.Range(1000, 1200) - (50 * verVal);
+                IReadOnlyList<Pawn> recipients = emitter.Map.mapPawns.AllPawnsSpawned;
+                for (int i = 0; i < recipients.Count; i++)
+                {
+                    Pawn recipient = recipients[i];
                     if (recipient != emitter && recipient.RaceProps.Humanlike && recipient.Faction != null &&
                         recipient.Faction == emitter.Faction && !TM_Calc.IsUndeadNotVamp(recipient) &&
                         emitter.Position.InHorDistOf(recipient.Position, radius))
                         ApplyHediff(recipient);
+                }
                 might.MightUserXP += Rand.Range(2, 5);
             }
-            if (Find.TickManager.TicksGame % 1200 == 0) DetermineHediff();
+            if (now % 1200 == 0) DetermineHediff();
         }
 
         private void DetermineHediff()

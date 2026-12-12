@@ -170,7 +170,7 @@ Range: 27</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Spite</defaultProjectile>
+      <defaultProjectile>Projectile_Spite_II</defaultProjectile>
       <abilityDef>TM_Spite_II</abilityDef>
       <warmupTime>.6</warmupTime>
       <SecondsToRecharge>3</SecondsToRecharge>
@@ -209,7 +209,7 @@ Range: 30</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Spite</defaultProjectile>
+      <defaultProjectile>Projectile_Spite_III</defaultProjectile>
       <abilityDef>TM_Spite_III</abilityDef>
       <warmupTime>.4</warmupTime>
       <SecondsToRecharge>2</SecondsToRecharge>

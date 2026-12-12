@@ -63,4 +63,14 @@
   <TM_Flesh_AutoDevourDesc>Automatically use Devour Flesh on eligible nearby corpses at 50% Thirst or higher. You can still order it manually when ready.</TM_Flesh_AutoDevourDesc>
   <TM_Flesh_AutoEquip>Auto-equip weapons</TM_Flesh_AutoEquip>
   <TM_Flesh_AutoEquipDesc>Automatically pick up and equip a suitable nearby weapon when unarmed.</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>Auto-devour corpses (all)</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>Master toggle for all raised undead controlled by this necromancer. When turned off, owned undead stop eating corpses automatically and any ongoing automatic feeding is interrupted.</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>Protect valuable corpses</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>Prevent automatic Devour Flesh from consuming high-value or trophy corpses (such as Thrumbos, elephants, rare pelts, or special butcher yields), fresh animal corpses stored in colony stockpiles/freezers, and corpses marked for hauling or stripping. Manual Devour Flesh orders still work.</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>Immediately end active Feast of Flesh and interrupt ongoing automatic corpse feeding on all owned undead. Use "Auto-devour corpses (all)" to keep automatic corpse eating turned off.</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>No owned undead is currently in Feast of Flesh or automatically devouring a corpse.</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>Controlled undead: {0} ({1} humanoid, {2} animal; {3} feeding or in Feast)</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>Undead mana upkeep: disabled or free.</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>Mana upkeep: {0} (net regen: +{1}) — can sustain ~{2} more humanoid undead (~{3} total, or ~{4} animal combat power).</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>Mana upkeep: {0} (net regen: {1}) — over sustainable regen by ~{2} humanoid undead (mana is draining).</TM_Flesh_SummaryOverload>
 </LanguageData>

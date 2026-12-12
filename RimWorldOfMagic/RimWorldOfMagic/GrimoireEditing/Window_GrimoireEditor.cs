@@ -50,14 +50,38 @@ namespace TorannMagic.GrimoireEditing
             Reload();
         }
 
+        public static bool DefaultBetaForEditor(Pawn pawn)
+            => ClassProgressionFeature.Enabled;
+
+        public static string ResolveSelectedClassId(Pawn pawn)
+        {
+            var progState = pawn?.AllComps?.OfType<CompClassProgression>().FirstOrDefault()?.State;
+            if (progState?.Disciplines?.Count > 0)
+            {
+                var lastPath = progState.Disciplines.LastOrDefault(d => d != null);
+                if (lastPath != null)
+                {
+                    string mapped = ClassIdentity.Profile(lastPath.ClassId)?.legacyTrait?.defName
+                        ?? LegacyMartialConversion.LegacyTraitName(lastPath.ClassId)
+                        ?? (lastPath.ClassId == "rwom.wanderer"
+                            ? ((progState.Vocation & Vocation.Mage) != 0 ? "TM_Wanderer" : "TM_Wayfarer")
+                            : null);
+                    if (!string.IsNullOrEmpty(mapped))
+                        return mapped;
+                }
+            }
+            var traits = pawn?.story?.traits?.allTraits;
+            return traits?.LastOrDefault(t => EditorClassChange.IsClass(t) && !t.def.defName.StartsWith("TM_Vocation"))?.def.defName
+                ?? traits?.LastOrDefault(EditorClassChange.IsClass)?.def.defName;
+        }
+
         private void Reload()
         {
             progress=GrimoireProgressDraft.Capture(pawn);
             globals=GrimoireGlobalDraft.Capture(pawn);globalBuffers=new string[globals.Rows.Count];
             resources=GrimoireResourceDraft.Capture(pawn);manaBuffer=staminaBuffer=null;
-            beta=GrimoireEditorSummary.Read(pawn).Beta;
-            selectedClass=pawn.story.traits.allTraits.LastOrDefault(t=>EditorClassChange.IsClass(t)&&!t.def.defName.StartsWith("TM_Vocation"))?.def.defName
-                ??pawn.story.traits.allTraits.LastOrDefault(EditorClassChange.IsClass)?.def.defName;
+            beta=DefaultBetaForEditor(pawn);
+            selectedClass=ResolveSelectedClassId(pawn);
             buffers=new string[6];scroll=Vector2.zero;
             selectedSkill=null;skillBuffers=new string[4];
         }

@@ -5,6 +5,7 @@
   
    <HediffDef>
     <defName>TM_HediffGearRepair</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Gear Repair</label>
 	<description>Maintenance and care of equipment.</description>
@@ -30,6 +31,7 @@
   
    <HediffDef>
     <defName>TM_HediffInnerHealing</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Inner Healing</label>
 	<description>Improves natural healing.</description>
@@ -68,6 +70,7 @@
   
    <HediffDef>
     <defName>TM_HediffHeavyBlow</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Heavy Blow</label>
 	<description>Increases damage dealt with each physical strike.</description>
@@ -112,6 +115,7 @@
   
    <HediffDef>
     <defName>TM_HediffStrongBack</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Strong Back</label>
 	<description>Increases carrying capacity by 40 and inventory capacity by 50%.</description>
@@ -155,6 +159,7 @@
   
    <HediffDef>
     <defName>TM_HediffThickSkin</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Thick Skin</label>
 	<description>Hardens skin, making it tougher.</description>
@@ -213,6 +218,7 @@
   
  <HediffDef>
     <defName>TM_HediffFightersFocus</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Fighters Focus</label>
 	<description>Mental focus for fighters.</description>
@@ -246,6 +252,7 @@
   
    <HediffDef>
     <defName>TM_HediffSprint</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Sprint</label>
 	<description>Move faster.</description>
@@ -338,6 +345,7 @@
   
    <HediffDef>
     <defName>TM_BurningFuryHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Burning Fury</label>
 	<description>Emits a shield of raw energy that both deflects attacks and inflicts harm on nearby enemies.</description>

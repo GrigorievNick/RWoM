@@ -238,6 +238,11 @@ namespace TorannMagic.Odyssey
                 return;
             // Persist the deadline before effects; never replay missed intervals after a load.
             lastPulse = now;
+            if (beacons.Count == 0 && endpoints.Count == 0)
+            {
+                receiverCursor = receiverCursor == int.MaxValue ? 0 : receiverCursor + 1;
+                return;
+            }
             pulsing = true;
             try
             {

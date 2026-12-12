@@ -69,6 +69,10 @@ namespace TorannMagic.ModOptions
             Widgets.CheckboxLabeled(rowRectGrimoire, "TM_GrimoireTabMode".Translate(), ref Settings.Instance.grimoireOnAbilityBar, false);
             TooltipHandler.TipRegion(rowRectGrimoire, "TM_GrimoireTabModeDesc".Translate());
             num++;
+            Rect rowRectAtlasW = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Settings.Instance.atlasWidthFactor = Settings.ClampAtlasWidthFactor(Widgets.HorizontalSlider(rowRectAtlasW, Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor), .35f, 1f, false, "TM_AtlasWidthSlider".Translate() + " " + Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor).ToString("P0"), "35%", "100%", .01f));
+            TooltipHandler.TipRegion(rowRectAtlasW, "TM_AtlasWidthSliderDesc".Translate());
+            num++;
             Rect rowRect2 = UIHelper.GetRowRect(rect1, rowHeight, num);
             Widgets.CheckboxLabeled(rowRect2, "AIMarking".Translate(), ref Settings.Instance.AIMarking, false);
             TooltipHandler.TipRegion(rowRect2, "TM_AIMarkingDesc".Translate());
@@ -191,6 +195,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.changeUndeadAnimalAppearance = true;
                 Settings.Instance.showClassIconOnColonistBar = true;
                 Settings.Instance.classIconSize = 1f;
+                Settings.Instance.atlasWidthFactor = 1f;
                 Settings.Instance.shrinkIcons = false;
                 Settings.Instance.cameraSnap = true;
                 Settings.Instance.offSetClothing = false;

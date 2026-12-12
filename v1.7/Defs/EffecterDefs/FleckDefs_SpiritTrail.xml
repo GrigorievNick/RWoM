@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>TM_Fleck_SpiritTrail</defName>
+    <graphicData>
+      <texPath>Things/Pawn/Spirit/TM_SpiritAura_Swirl</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(1.0, 1.0)</drawSize>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.08</fadeInTime>
+    <solidTime>0.05</solidTime>
+    <fadeOutTime>0.52</fadeOutTime>
+    <growthRate>0.22</growthRate>
+  </FleckDef>
+</Defs>

@@ -170,14 +170,14 @@ namespace TorannMagic
             if (this.rnd < 2) //earth
             {
                 //berserk random animal
-                List<Pawn> animalList = this.Map.mapPawns.AllPawnsSpawned.ToList();
+                IReadOnlyList<Pawn> animalList = this.Map.mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < animalList.Count; i++)
                 {
                     int j = Rand.Range(0, animalList.Count);
                     if (animalList[j].RaceProps.Animal && !animalList[j].IsColonist && !animalList[j].def.defName.Contains("Elemental") && animalList[j].Faction == null)
                     {
                         animalList[j].mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent);
-                        i = animalList.Count;
+                        break;
                     }
                 }                
             }
@@ -422,10 +422,10 @@ namespace TorannMagic
             float leChance = 0.12f * riftChallenge * (difficultyMod*wealthMultiplier);            
 
             IntVec3 curCell;
-            IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(this.Position, 3, true);
-            for (int j = 0; j < targets.Count(); j++)
+            int cellCount = GenRadial.NumCellsInRadius(3f);
+            for (int j = 0; j < cellCount; j++)
             {
-                curCell = targets.ToArray<IntVec3>()[j];
+                curCell = this.Position + GenRadial.RadialPattern[j];
                 if (curCell.InBoundsWithNullCheck(this.Map) && curCell.IsValid && curCell.Walkable(this.Map))
                 {
                     SpawnThings rogueElemental = new SpawnThings();

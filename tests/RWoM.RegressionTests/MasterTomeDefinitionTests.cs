@@ -3,6 +3,8 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using RimWorld;
+using TorannMagic.ClassProgression;
+using TorannMagic.SihvRMagicScrollScribe;
 using Verse;
 
 namespace RWoM.RegressionTests;
@@ -25,6 +27,107 @@ internal static class MasterTomeDefinitionTests
                 "the blank is made at the existing scribing table");
             Check.Equal(1, blank.Descendants("compClass").Count(e =>
                 e.Value == "TorannMagic.ClassProgression.CompUseEffect_WriteMasterTome"), "one dedicated writing effect");
+        });
+        yield return new("MasterTome.ScribingSupportsMultipleAscendedDisciplines", f =>
+        {
+            var previousBeta = ClassProgressionFeature.Enabled;
+            var previousGame = Current.Game;
+            var previousDisciplines = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToList();
+            var previousThings = DefDatabase<ThingDef>.AllDefsListForReading.ToList();
+            try
+            {
+                ClassProgressionFeature.Enabled = true;
+                var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+                var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+                typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(game, new List<Map> { map });
+                Current.Game = game;
+
+                var fireTome = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                fireTome.defName = "TM_MasterTomeFire";
+                var iceTome = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                iceTome.defName = "TM_MasterTomeIce";
+                DefDatabase<ThingDef>.Add(fireTome);
+                DefDatabase<ThingDef>.Add(iceTome);
+                DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef { defName = "TestMasterFire", profileId = "rwom.fire", domain = DisciplineDomain.Magic, masterBook = fireTome });
+                DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef { defName = "TestMasterIce", profileId = "rwom.ice", domain = DisciplineDomain.Magic, masterBook = iceTome });
+
+                var p = GrimoireProgressionTests.PawnWithComps(true, false);
+                var prog = new CompClassProgression { parent = p.pawn };
+                p.pawn.AllComps.Add(prog);
+                Check.Equal(true, prog.BeginNewProgression(Vocation.Mage), "begin mage progression");
+                Check.Equal(true, prog.State.TryAddFoundation("rwom.fire", DisciplineDomain.Magic), "add fire");
+                Check.Equal(true, prog.State.TryAddFoundation("rwom.ice", DisciplineDomain.Magic), "add ice");
+                var stageField = typeof(DisciplineProgress).GetField("stage", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                stageField.SetValue(prog.State.Find("rwom.fire")!, InitiationStage.Ascended);
+                stageField.SetValue(prog.State.Find("rwom.ice")!, InitiationStage.Ascended);
+                typeof(Thing).GetField("mapIndexOrState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p.pawn, (sbyte)0);
+                typeof(Pawn_HealthTracker).GetField("healthState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p.pawn.health, PawnHealthState.Mobile);
+                Check.Equal(true, p.pawn.Spawned, "pawn spawned on test map");
+
+                var resolved = CompUseEffect_WriteMasterTome.TomeFor(p.pawn);
+                Check.Equal("TM_MasterTomeFire", resolved?.defName, "multi-ascended beta mage resolves first eligible master tome instead of null");
+            }
+            finally
+            {
+                Current.Game = previousGame;
+                ClassProgressionFeature.Enabled = previousBeta;
+                DefDatabase<ClassDisciplineDef>.Clear();
+                foreach (var d in previousDisciplines) DefDatabase<ClassDisciplineDef>.Add(d);
+                DefDatabase<ThingDef>.Clear();
+                foreach (var t in previousThings) DefDatabase<ThingDef>.Add(t);
+            }
+        });
+        yield return new("MasterTome.BetaMartialScriptResolvesDisciplinesAndWarriorFallback", f =>
+        {
+            var previousBeta = ClassProgressionFeature.Enabled;
+            var previousThings = DefDatabase<ThingDef>.AllDefsListForReading.ToList();
+            try
+            {
+                ClassProgressionFeature.Enabled = true;
+                var gladBook = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                gladBook.defName = "BookOfGladiator";
+                var apothBook = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                apothBook.defName = "BookOfApothecary";
+                DefDatabase<ThingDef>.Add(gladBook);
+                DefDatabase<ThingDef>.Add(apothBook);
+
+                var p = GrimoireProgressionTests.PawnWithComps(false, true);
+                var prog = new CompClassProgression { parent = p.pawn };
+                p.pawn.AllComps.Add(prog);
+                Check.Equal(true, prog.BeginNewProgression(Vocation.Warrior), "begin warrior progression");
+                Check.Equal(true, prog.State.TryAddFoundation("rwom.gladiator", DisciplineDomain.Might), "add gladiator");
+
+                var tryResolve = typeof(CompUseEffect_WriteMartialScript).GetMethod("TryResolveBetaMartialBook", BindingFlags.Static | BindingFlags.NonPublic)!;
+                var isRandom = typeof(CompUseEffect_WriteMartialScript).GetMethod("IsBetaRandomMartialScribe", BindingFlags.Static | BindingFlags.NonPublic)!;
+
+                object?[] args = { p.pawn, null };
+                Check.Equal(true, (bool)tryResolve.Invoke(null, args)!, "gladiator beta might resolves martial book");
+                Check.Equal("BookOfGladiator", ((ThingDef?)args[1])?.defName, "resolves BookOfGladiator");
+
+                var p2 = GrimoireProgressionTests.PawnWithComps(false, true);
+                var prog2 = new CompClassProgression { parent = p2.pawn };
+                p2.pawn.AllComps.Add(prog2);
+                Check.Equal(true, prog2.BeginNewProgression(Vocation.Warrior), "begin warrior progression 2");
+                Check.Equal(true, prog2.State.TryAddFoundation("rwom.apothecary", DisciplineDomain.Might), "add apothecary");
+                object?[] args2 = { p2.pawn, null };
+                Check.Equal(true, (bool)tryResolve.Invoke(null, args2)!, "apothecary beta might resolves martial book");
+                Check.Equal("BookOfApothecary", ((ThingDef?)args2[1])?.defName, "resolves BookOfApothecary");
+
+                var p3 = GrimoireProgressionTests.PawnWithComps(false, true);
+                var prog3 = new CompClassProgression { parent = p3.pawn };
+                p3.pawn.AllComps.Add(prog3);
+                Check.Equal(true, prog3.BeginNewProgression(Vocation.Warrior), "begin warrior progression 3");
+                Check.Equal(true, prog3.State.TryAddFoundation("rwom.supersoldier", DisciplineDomain.Might), "add supersoldier");
+                object?[] args3 = { p3.pawn, null };
+                Check.Equal(false, (bool)tryResolve.Invoke(null, args3)!, "supersoldier has no dedicated martial book");
+                Check.Equal(true, (bool)isRandom.Invoke(null, new object[] { p3.pawn })!, "beta warrior falls back to random martial script");
+            }
+            finally
+            {
+                ClassProgressionFeature.Enabled = previousBeta;
+                DefDatabase<ThingDef>.Clear();
+                foreach (var t in previousThings) DefDatabase<ThingDef>.Add(t);
+            }
         });
         foreach (var (id, texture) in new[] { ("TM_MasterTomeChaos", "Books/chaos"), ("TM_MasterTomePriest", "Books/priest"), ("TM_MasterTomeNecromancer", "Books/necromancer"), ("TM_MasterTomeFire", "Books/fire"), ("TM_MasterTomeIce", "Books/ice"), ("TM_MasterTomeLightning", "Books/lightning"), ("TM_MasterTomeArcanist", "Books/arcane"), ("TM_MasterTomePaladin", "Books/paladin"), ("TM_MasterTomeSummoner", "Books/summoner"), ("TM_MasterTomeDruid", "Books/druid"), ("TM_MasterTomeBard", "Books/bard"), ("TM_MasterTomeWarlock", "Books/warlock"), ("TM_MasterTomeSuccubus", "Books/warlock"), ("TM_MasterTomeGeomancer", "Books/earth"), ("TM_MasterTomeTechnomancer", "Books/technomancer"), ("TM_MasterTomeBloodMage", "Books/bloodmage"), ("TM_MasterTomeEnchanter", "Books/enchanter"), ("TM_MasterTomeChronomancer", "Books/chronomancer"), ("TM_MasterTomeBrightmage", "Books/brightmage"), ("TM_MasterTomeShaman", "Books/shaman2"), ("TM_MasterTomeGolemancer", "Books/golemancer"), ("TM_MasterTomeEmpath", "Books/tome") })
             foreach (var test in ForTome(id, texture)) yield return test;

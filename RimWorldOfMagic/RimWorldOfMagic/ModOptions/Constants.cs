@@ -90,24 +90,61 @@ namespace TorannMagic.ModOptions
 
         public static void SetUndeadApparelPolicy()
         {
+            var database = Current.Game?.outfitDatabase;
+            if (database == null) return;
+            ApparelPolicy defaultPolicy = database.DefaultOutfit();
+            string undeadLabel = LanguageDatabase.activeLanguage != null ? "TM_UndeadVerbatum".Translate().ToString() : "Undead";
+
             ApparelPolicy existingPolicy = null;
-            foreach(ApparelPolicy ap in Current.Game.outfitDatabase.AllOutfits)
+            foreach (ApparelPolicy ap in database.AllOutfits)
             {
-                if(ap.id == 67)
+                if (ap == null || ap == defaultPolicy) continue;
+                if (ap.id == 67 || string.Equals(ap.label, undeadLabel, StringComparison.Ordinal))
                 {
                     existingPolicy = ap;
+                    break;
                 }
             }
             if (existingPolicy != null)
             {
+                if (defaultPolicy != null && ReferenceEquals(existingPolicy.filter, defaultPolicy.filter))
+                {
+                    var cloned = new ThingFilter();
+                    cloned.CopyAllowancesFrom(defaultPolicy.filter);
+                    existingPolicy.filter = cloned;
+                }
                 undeadApparelPolicy = existingPolicy;
             }
             else
             {
-                undeadApparelPolicy = Current.Game.outfitDatabase.MakeNewOutfit();
-                undeadApparelPolicy.id = 67;
-                undeadApparelPolicy.label = "TM_UndeadVerbatum".Translate();
-                undeadApparelPolicy.filter = Current.Game.outfitDatabase.DefaultOutfit().filter;
+                undeadApparelPolicy = database.MakeNewOutfit();
+                bool idTaken = false;
+                foreach (ApparelPolicy ap in database.AllOutfits)
+                {
+                    if (ap != null && ap != undeadApparelPolicy && ap.id == 67)
+                    {
+                        idTaken = true;
+                        break;
+                    }
+                }
+                if (!idTaken)
+                {
+                    undeadApparelPolicy.id = 67;
+                }
+                undeadApparelPolicy.label = undeadLabel;
+                if (undeadApparelPolicy.filter == null || (defaultPolicy != null && ReferenceEquals(undeadApparelPolicy.filter, defaultPolicy.filter)))
+                {
+                    undeadApparelPolicy.filter = new ThingFilter();
+                }
+                if (defaultPolicy?.filter != null)
+                {
+                    undeadApparelPolicy.filter.CopyAllowancesFrom(defaultPolicy.filter);
+                }
+                var deadmanFilter = DefDatabase<SpecialThingFilterDef>.GetNamedSilentFail("AllowDeadmansApparel");
+                if (deadmanFilter != null)
+                {
+                    undeadApparelPolicy.filter.SetAllow(deadmanFilter, true);
+                }
             }
         }
 

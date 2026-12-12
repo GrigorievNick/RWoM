@@ -60,4 +60,6 @@ Raio: 8</TM_SootheAnimal_III.description>
   <TM_RegrowLimb.description>Cria a semente de vida necessária para recuperar partes do corpo. As cirurgias de crescimento só aparecerão se todos os componentes de recuperação estiverem dentro das áreas de recursos: 1x semente de vida, 1x poção de maná, 1x remédio e, em seguida, selecione uma parte do corpo para a recuperação na guia de cirurgia do paciente. Certifique-se de que este druído (ou outro com este feitiço) executa a operação, e o Druid tem 90% de mana ou mais no momento da operação.</TM_RegrowLimb.description>
 
 
+  <TM_CallAnimalsSkill.label>Chamar animais</TM_CallAnimalsSkill.label>
+  <TM_CallAnimalsSkill.description>Chama um pequeno grupo de animais selvagens para a localização do conjurador.</TM_CallAnimalsSkill.description>
 </LanguageData>

@@ -106,7 +106,9 @@ namespace TorannMagic.FleshDevelopment
             if (!CanActivate(pawn, FleshSkill.Devour) || !ValidTarget(pawn, target) || !pawn.CanReserveAndReach(target, PathEndMode.Touch, Danger.Deadly)) return false;
             var def = DefDatabase<JobDef>.GetNamedSilentFail("TM_FleshDevour");
             if (def == null) return false;
-            return pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(def, target), JobTag.Misc);
+            var job = JobMaker.MakeJob(def, target);
+            job.playerForced = true;
+            return pawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
         }
         public static bool CompleteDevour(Pawn pawn, Thing target)
         {
@@ -227,11 +229,95 @@ namespace TorannMagic.FleshDevelopment
             var p = FleshRepository.TryGet(undead);
             if (p != null) EndFeast(undead, p);
         }
+
+        private static void CancelAutonomousFeedingOrFeastCast(Pawn undead, bool onlyProtectedCorpses = false)
+        {
+            var curJob = undead?.jobs?.curJob;
+            if (curJob == null) return;
+            string jobName = curJob.def?.defName;
+            if (jobName == "TM_FleshDevour" && !curJob.playerForced)
+            {
+                if (!onlyProtectedCorpses
+                    || !JobGiver_UndeadScavenge.EligibleForAutoDevour(undead, FleshRepository.TryGet(undead), curJob.targetA.Thing as Corpse))
+                {
+                    undead.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                }
+            }
+            else if (!onlyProtectedCorpses && jobName == "TM_FleshCast" && curJob.count == (int)FleshSkill.Feast)
+            {
+                undead.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+        }
+
         public static void StopAll(Pawn owner)
         {
-            if (owner == null) return;
-            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive.ToList())
-                if (FleshRepository.Owner(pawn) == owner) StopFeast(owner, pawn);
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+            {
+                StopFeast(owner, pawn);
+                CancelAutonomousFeedingOrFeastCast(pawn);
+            }
+        }
+
+        public static bool HasActiveOwnedFeastOrDevour(Pawn owner)
+        {
+            if (owner == null) return false;
+            int now = Now;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, false))
+            {
+                var p = FleshRepository.TryGet(pawn);
+                if (p != null && (p.FeastUntil > now || p.FeastRage)) return true;
+                var curJob = pawn.jobs?.curJob;
+                string jobName = curJob?.def?.defName;
+                if (jobName == "TM_FleshDevour" && !curJob.playerForced) return true;
+                if (jobName == "TM_FleshCast" && curJob.count == (int)FleshSkill.Feast) return true;
+            }
+            return false;
+        }
+
+        public static bool AnyOwnedAutoDevour(Pawn owner)
+            => owner != null && FleshRepository.AliveOwnedConstructs(owner, false).Any(p => FleshRepository.TryGet(p)?.AutoDevour == true);
+
+        public static bool AnyOwnedProtectValuable(Pawn owner)
+            => owner != null && FleshRepository.AliveOwnedConstructs(owner, false).Any(p => (FleshRepository.TryGet(p)?.ProtectValuableCorpses ?? true));
+
+        public static void SetAutoDevour(Pawn undead, bool enabled)
+        {
+            if (undead == null || undead.Dead || undead.Faction?.IsPlayer != true || !FleshRepository.IsRaisedUndead(undead)) return;
+            var p = FleshRepository.TryGet(undead);
+            if (p == null) return;
+            p.AutoDevour = enabled;
+            if (!enabled) CancelAutonomousFeedingOrFeastCast(undead);
+        }
+
+        public static void SetAutoEquip(Pawn undead, bool enabled)
+        {
+            if (undead == null || undead.Dead || undead.Faction?.IsPlayer != true || !FleshRepository.IsRaisedUndead(undead)) return;
+            var p = FleshRepository.TryGet(undead);
+            if (p != null) p.AutoEquip = enabled;
+        }
+
+        public static void SetProtectValuable(Pawn undead, bool enabled)
+        {
+            if (undead == null || undead.Dead || undead.Faction?.IsPlayer != true || !FleshRepository.IsRaisedUndead(undead)) return;
+            var p = FleshRepository.TryGet(undead);
+            if (p == null) return;
+            p.ProtectValuableCorpses = enabled;
+            if (enabled) CancelAutonomousFeedingOrFeastCast(undead, onlyProtectedCorpses: true);
+        }
+
+        public static void SetAllAutoDevour(Pawn owner, bool enabled)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+                SetAutoDevour(pawn, enabled);
+        }
+
+        public static void SetAllProtectValuable(Pawn owner, bool enabled)
+        {
+            if (owner == null || owner.Dead || owner.Faction?.IsPlayer != true) return;
+            foreach (Pawn pawn in FleshRepository.AliveOwnedConstructs(owner, true))
+                SetProtectValuable(pawn, enabled);
         }
     }
 }

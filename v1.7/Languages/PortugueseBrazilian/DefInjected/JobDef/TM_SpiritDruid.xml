@@ -8,4 +8,5 @@
   <TM_SpiritRainmaker.reportString>altera o clima através do corpo do hospedeiro.</TM_SpiritRainmaker.reportString>
   <TM_SpiritRegrowLimb.reportString>criando uma semente de regeneração através do hospedeiro do espírito.</TM_SpiritRegrowLimb.reportString>
   <TM_SpiritPoison.reportString>envenenando o alvo através do hospedeiro do espírito.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>chamando animais através de um hospedeiro espiritual.</TM_SpiritCallAnimalsSkill.reportString>
 </LanguageData>

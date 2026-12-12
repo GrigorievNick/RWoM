@@ -49,6 +49,7 @@ namespace TorannMagic.ModOptions
         public bool showClassIconOnColonistBar = true;
         public bool showClassAura = true;
         public float classIconSize = 1f;
+        public float atlasWidthFactor = 1f;
         public bool shrinkIcons = false;
         public Vector2 iconPosition = Vector2.zero;
         public float cloakDepth = 0f;
@@ -127,6 +128,7 @@ namespace TorannMagic.ModOptions
         //Faction settings
         public Dictionary<string, float> FactionFighterSettings = new Dictionary<string, float>();
         public Dictionary<string, float> FactionMageSettings = new Dictionary<string, float>();
+        public Dictionary<string, float> FactionClassWeights = new Dictionary<string, float>();
         public Dictionary<string, string> FactionTechLevelOverrides = new Dictionary<string, string>();
         public bool hardModeHealing = false;
         //Custom Class options
@@ -137,6 +139,16 @@ namespace TorannMagic.ModOptions
         public Settings()
         {
             Settings.Instance = this;
+        }
+
+        public static float ClampAtlasWidthFactor(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.01f ? 1f : val, 0.35f, 1f);
+
+        public static float EffectiveAtlasWidth(float screenWidth, float factor)
+        {
+            float maxW = Mathf.Max(640f, screenWidth - 36f);
+            float minW = Mathf.Min(maxW, 920f);
+            return Mathf.Clamp(Mathf.Round(maxW * ClampAtlasWidthFactor(factor)), minW, maxW);
         }
 
         public override void ExposeData()
@@ -175,6 +187,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showClassIconOnColonistBar, "showClassIconOnColonistBar", true, false);
             Scribe_Values.Look<bool>(ref this.showClassAura, "showClassAura", true, false);
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
+            Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);
             Scribe_Values.Look<float>(ref this.paracyteSoftCap, "paracyteSoftCap", 1f, false);
             Scribe_Values.Look<bool>(ref this.paracyteMagesCount, "paracyteMagesCount", true, false);
@@ -251,6 +264,39 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.GiantsBlood, "GiantsBlood", true, false);
             Scribe_Collections.Look(ref this.FactionFighterSettings, "FactionFighterSettings");
             Scribe_Collections.Look(ref this.FactionMageSettings, "FactionMageSettings");
+            Dictionary<string, string> serializedClassWeights = null;
+            if (Scribe.mode == LoadSaveMode.Saving && this.FactionClassWeights != null)
+            {
+                serializedClassWeights = new Dictionary<string, string>(this.FactionClassWeights.Count);
+                foreach (var kv in this.FactionClassWeights)
+                {
+                    if (!string.IsNullOrEmpty(kv.Key))
+                    {
+                        serializedClassWeights[kv.Key] = kv.Value.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                }
+            }
+            Scribe_Collections.Look(ref serializedClassWeights, "FactionClassWeights", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                this.FactionClassWeights = new Dictionary<string, float>();
+                if (serializedClassWeights != null)
+                {
+                    foreach (var kv in serializedClassWeights)
+                    {
+                        if (string.IsNullOrEmpty(kv.Key) || string.IsNullOrEmpty(kv.Value)) continue;
+                        string normalized = kv.Value.Replace(',', '.');
+                        if (float.TryParse(normalized, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float parsed))
+                        {
+                            this.FactionClassWeights[kv.Key] = FactionClassWeightSettings.ClampWeight(parsed);
+                        }
+                    }
+                }
+            }
+            else if (Scribe.mode == LoadSaveMode.PostLoadInit && this.FactionClassWeights == null)
+            {
+                this.FactionClassWeights = new Dictionary<string, float>();
+            }
             Scribe_Collections.Look(ref this.FactionTechLevelOverrides, "FactionTechLevelOverrides", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && this.FactionTechLevelOverrides == null)
             {

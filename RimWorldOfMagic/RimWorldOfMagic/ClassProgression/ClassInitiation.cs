@@ -44,6 +44,7 @@ namespace TorannMagic.ClassProgression
         // Build and validate the real persistent owners before publishing the class.
         internal static bool TryGrantStartingFoundation(Pawn pawn, TraitDef requested)
         {
+            if (!ClassProgressionFeature.Enabled) return false;
             if (requested != null && requested == TorannMagicDefOf.TM_Wanderer)
                 return ClassEnrollment.ChooseGeneratedWanderer(pawn, Vocation.Mage);
             var comp = ClassIdentity.Component(pawn);
@@ -60,7 +61,7 @@ namespace TorannMagic.ClassProgression
             var data = new MagicData(magic) { MagicUserXP = 0 };
             var powers = Powers(data, profile);
             var spells = profile.spells?.Where(s => s != null && s.stage == InitiationStage.Foundation).ToList();
-            int expected = profile.profileId == "rwom.shadow" || profile.profileId == "rwom.chaos" ? 1 : 2;
+            int expected = profile.profileId == "rwom.priest" ? 3 : (profile.profileId == "rwom.shadow" || profile.profileId == "rwom.chaos" ? 1 : 2);
             if (powers == null || spells == null || spells.Count != expected ||
                 spells.Select(s => s.ability).Distinct().Count() != expected ||
                 spells.Any(s => s.ability == null || powers.Count(p => p?.TMabilityDefs?.Contains(s.ability) == true) != 1)) return false;
@@ -99,24 +100,117 @@ namespace TorannMagic.ClassProgression
         }
 
         public static bool CanUseFoundation(Pawn pawn, Thing book, string selectedProfileId, out ClassDisciplineDef profile)
+            => CanUseFoundationInternal(pawn, book, selectedProfileId, allowRandomBook: false, out profile);
+
+        private static bool CanUseFoundationInternal(Pawn pawn, Thing book, string selectedProfileId, bool allowRandomBook, out ClassDisciplineDef profile)
         {
             profile = null;
             if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || book == null || book.Destroyed || book.def?.destroyable != true || book.stackCount < 1
-                || !ClassIdentity.TryGetState(pawn, out var state) || state.Vocation != Vocation.Mage || !state.CanChooseFoundation(selectedProfileId)) return false;
-            var candidates = FoundationProfiles.Where(p => p.profileId == selectedProfileId && p.foundationBook == book.def).Take(2).ToList();
+                || !ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0 || !state.CanChooseFoundation(selectedProfileId)) return false;
+            var candidates = FoundationProfiles.Where(p => p.profileId == selectedProfileId
+                && (allowRandomBook || p.foundationBook == book.def || (state.Disciplines.Count == 0 && p.adeptBook == book.def))).Take(2).ToList();
             if (candidates.Count != 1) return false;
             var candidate = candidates[0];
             if (candidate.domain != DisciplineDomain.Magic || candidate.legacyTrait == null || HasLegacyClass(pawn)) return false;
             var magic = pawn.GetCompAbilityUserMagic();
             var powers = Powers(magic?.MagicData, candidate);
             var foundations = candidate.spells?.Where(s => s != null && s.stage == InitiationStage.Foundation).ToList();
-            if (powers == null || foundations == null || foundations.Count != (candidate.profileId == "rwom.shadow" || candidate.profileId == "rwom.chaos" ? 1 : 2) || foundations.Any(s => s.ability == null
+            int expectedFoundations = candidate.profileId == "rwom.priest" ? 3 : (candidate.profileId == "rwom.shadow" || candidate.profileId == "rwom.chaos" ? 1 : 2);
+            if (powers == null || foundations == null || foundations.Count != expectedFoundations || foundations.Any(s => s.ability == null
                 || powers.Count(p => p.TMabilityDefs.Contains(s.ability)) != 1)) return false;
             if ((candidate.profileId == "rwom.warlock" || candidate.profileId == "rwom.succubus")
                 && TM_ClassState.PrepareDemonOwners(magic, candidate) == null) return false;
             profile = candidate;
             return true;
         }
+
+        internal static string DefaultAmbiguousFoundationProfile(Pawn pawn, Thing book)
+        {
+            if (pawn == null || book == null) return null;
+            var candidates = FoundationCandidates(pawn, book).ToList();
+            if (candidates.Count <= 1) return null;
+            string preferred = pawn.gender == Gender.Female ? "rwom.succubus" : "rwom.warlock";
+            var match = candidates.FirstOrDefault(c => c.profileId == preferred) ?? candidates[0];
+            return match?.profileId;
+        }
+
+        private static bool IsProfileEnabledInSettings(string profileId)
+        {
+            var s = ModOptions.Settings.Instance;
+            if (s == null) return true;
+            return profileId switch
+            {
+                "rwom.arcanist" => s.Arcanist,
+                "rwom.fire" => s.FireMage,
+                "rwom.ice" => s.IceMage,
+                "rwom.lightning" => s.LitMage,
+                "rwom.druid" => s.Druid,
+                "rwom.paladin" => s.Paladin,
+                "rwom.necromancer" => s.Necromancer,
+                "rwom.bard" => s.Bard,
+                "rwom.priest" => s.Priest,
+                "rwom.warlock" => s.Demonkin,
+                "rwom.succubus" => s.Demonkin,
+                "rwom.geomancer" => s.Geomancer,
+                "rwom.summoner" => s.Summoner,
+                "rwom.technomancer" => s.Technomancer,
+                "rwom.bloodmage" => s.BloodMage,
+                "rwom.enchanter" => s.Enchanter,
+                "rwom.chronomancer" => s.Chronomancer,
+                "rwom.chaos" => s.ChaosMage,
+                "rwom.brightmage" => s.Brightmage,
+                "rwom.shaman" => s.Shaman,
+                "rwom.golemancer" => s.Golemancer,
+                "rwom.empath" => s.Empath,
+                _ => true
+            };
+        }
+
+        internal static bool CanUseRandomFoundationBook(Pawn pawn, Thing book)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || book == null || book.Destroyed
+                || book.def == null || book.def != TorannMagicDefOf.BookOfQuestion || !book.def.destroyable || book.stackCount < 1)
+                return false;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0 || state.Disciplines.Count != 0 || HasLegacyClass(pawn))
+                return false;
+            if (EligibleRandomProfiles(pawn, book).Any()) return true;
+            return CustomClassProgression.EligibleRandomBaseMageClasses(pawn).Count > 0;
+        }
+
+        private static System.Collections.Generic.IEnumerable<ClassDisciplineDef> EligibleRandomProfiles(Pawn pawn, Thing book)
+        {
+            foreach (var p in FoundationProfiles)
+            {
+                if (!IsProfileEnabledInSettings(p.profileId)) continue;
+                if (p.profileId == "rwom.warlock" && pawn.gender == Gender.Female) continue;
+                if (p.profileId == "rwom.succubus" && pawn.gender == Gender.Male) continue;
+                if (p.profileId == "rwom.bard" && pawn.WorkTagIsDisabled(WorkTags.Social)) continue;
+                if (CanUseFoundationInternal(pawn, book, p.profileId, allowRandomBook: true, out _))
+                    yield return p;
+            }
+        }
+
+        internal static bool CompleteRandomFoundationBook(Pawn pawn, Thing book)
+        {
+            if (pawn == null || !CanUseRandomFoundationBook(pawn, book) || !inFlight.Add(pawn)) return false;
+            try
+            {
+                var builtIn = EligibleRandomProfiles(pawn, book).ToList();
+                var custom = CustomClassProgression.EligibleRandomBaseMageClasses(pawn);
+                int total = builtIn.Count + custom.Count;
+                if (total == 0) return false;
+                int pick = Rand.Range(0, total);
+                if (pick < builtIn.Count)
+                    return CompleteBookOnce(pawn, book, builtIn[pick].profileId, allowRandomBook: true);
+                return CustomClassProgression.TryEnrollSpecificBaseClass(pawn, book, custom[pick - builtIn.Count]);
+            }
+            finally { inFlight.Remove(pawn); }
+        }
+
+        internal static Pawn PhysicalActor(Pawn pawn)
+            => pawn?.Spawned == true ? pawn
+                : (pawn != null && SpiritRebirthState.TryGet(pawn, out var state) && state.HasValidHost(pawn) && !state.DepletionPending
+                    ? state.Host : pawn);
 
         public static bool CanUseAdept(Pawn pawn, Thing book, out ClassDisciplineDef profile)
             => CanUseAdvancement(pawn, book, InitiationStage.Adept, out profile);
@@ -127,7 +221,8 @@ namespace TorannMagic.ClassProgression
         private static bool CanUseAdvancement(Pawn pawn, Thing book, InitiationStage next, out ClassDisciplineDef profile)
         {
             profile = null;
-            if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || book == null || book.Destroyed
+            var actor = PhysicalActor(pawn);
+            if (pawn == null || pawn.Dead || actor == null || actor.Dead || actor.Downed || !actor.Spawned || book == null || book.Destroyed
                 || book.def?.destroyable != true || book.stackCount < 1 || !ClassIdentity.TryGetState(pawn, out var state)
                 || state.Vocation != Vocation.Mage || (state.Disciplines.Count != 1 && !state.ElementalPair)) return false;
             var path = state.ElementalPair ? state.Disciplines.FirstOrDefault(d =>
@@ -150,7 +245,7 @@ namespace TorannMagic.ClassProgression
             var magic = pawn.GetCompAbilityUserMagic();
             var spells = candidate.spells?.Where(s => s != null && s.stage == next).ToList();
             var powers = Powers(magic?.MagicData, candidate);
-            int expectedSpells = path.ClassId == WeatherMageProgression.Id ? 2 : path.ClassId == "rwom.chaos" ? 0 : (path.ClassId == "rwom.technomancer" || (path.ClassId == "rwom.necromancer" && !adept) || ((path.ClassId == "rwom.ice" || path.ClassId == "rwom.arcanist" || path.ClassId == "rwom.paladin" || path.ClassId == "rwom.geomancer" || path.ClassId == "rwom.bloodmage" || path.ClassId == "rwom.enchanter" || path.ClassId == "rwom.chronomancer" || path.ClassId == "rwom.brightmage" || path.ClassId == "rwom.shaman" || path.ClassId == "rwom.golemancer") && adept)) ? 2 : 1;
+            int expectedSpells = path.ClassId == WeatherMageProgression.Id ? 2 : path.ClassId == "rwom.chaos" ? 0 : (path.ClassId == "rwom.technomancer" || ((path.ClassId == "rwom.necromancer" || path.ClassId == "rwom.lightning" || path.ClassId == "rwom.druid") && !adept) || ((path.ClassId == "rwom.ice" || path.ClassId == "rwom.arcanist" || path.ClassId == "rwom.paladin" || path.ClassId == "rwom.summoner" || path.ClassId == "rwom.geomancer" || path.ClassId == "rwom.bloodmage" || path.ClassId == "rwom.enchanter" || path.ClassId == "rwom.chronomancer" || path.ClassId == "rwom.brightmage" || path.ClassId == "rwom.shaman" || path.ClassId == "rwom.golemancer") && adept)) ? 2 : 1;
             if (powers == null || spells == null || spells.Count != expectedSpells || spells.Any(s => s.ability == null
                 || powers.Count(p => p.TMabilityDefs.Contains(s.ability)) != 1)) return false;
             if (path.ClassId == "rwom.golemancer" && adept && !GolemancerBrands.CanPrepare(magic, path)) return false;
@@ -184,11 +279,13 @@ namespace TorannMagic.ClassProgression
             finally { inFlight.Remove(pawn); }
         }
 
-        private static bool CompleteBookOnce(Pawn pawn, Thing book, string selectedProfileId)
+        private static bool CompleteBookOnce(Pawn pawn, Thing book, string selectedProfileId, bool allowRandomBook = false)
         {
             InitiationStage next = InitiationStage.Foundation;
             ClassDisciplineDef profile;
-            bool foundation = selectedProfileId == null ? CanUseFoundation(pawn, book, out profile) : CanUseFoundation(pawn, book, selectedProfileId, out profile);
+            bool foundation = selectedProfileId == null
+                ? CanUseFoundation(pawn, book, out profile)
+                : CanUseFoundationInternal(pawn, book, selectedProfileId, allowRandomBook, out profile);
             if (!foundation)
             {
                 if (selectedProfileId != null) return false;
@@ -196,11 +293,12 @@ namespace TorannMagic.ClassProgression
                 else if (CanUseMaster(pawn, book, out profile)) next = InitiationStage.Master;
                 else return false;
             }
+            var actor = PhysicalActor(pawn);
             if (book.Spawned)
             {
-                if (book.Map != pawn.Map || !pawn.Position.InHorDistOf(book.Position, 1.5f)) return false;
+                if (actor == null || book.Map != actor.Map || !actor.Position.InHorDistOf(book.Position, 1.5f)) return false;
             }
-            else if (book.ParentHolder != pawn.carryTracker && book.ParentHolder != pawn.inventory) return false;
+            else if (actor == null || (book.ParentHolder != actor.carryTracker && book.ParentHolder != actor.inventory)) return false;
             var state = ClassIdentity.Component(pawn).State;
             var magic = pawn.GetCompAbilityUserMagic();
             var owners = profile.spells.Where(s => s != null && s.stage == next)
@@ -220,9 +318,9 @@ namespace TorannMagic.ClassProgression
             try { payment.Destroy(DestroyMode.Vanish); }
             catch
             {
-                if (!payment.Destroyed) { RestoreUnpaidBook(pawn, payment, holder); return false; }
+                if (!payment.Destroyed) { RestoreUnpaidBook(actor, payment, holder); return false; }
             }
-            if (!payment.Destroyed) { RestoreUnpaidBook(pawn, payment, holder); return false; }
+            if (!payment.Destroyed) { RestoreUnpaidBook(actor, payment, holder); return false; }
             // No external callbacks between this validated storage commit and learned flags.
             bool committed = next == InitiationStage.Foundation
                 ? state.TryAddFoundation(profile.profileId, DisciplineDomain.Magic)

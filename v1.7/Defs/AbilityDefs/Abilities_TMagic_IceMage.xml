@@ -21,6 +21,63 @@
         </projectile>
 </ThingDef>
 
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>AbilityUser.Projectile_AbilityBase</thingClass>
+	    <defName>Buff_Soothe_I</defName>
+        <label>Soothing Breeze</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <flyOverhead>true</flyOverhead>
+            <damageDef>SoothingBreeze</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>1000</speed>
+			<explosionRadius>19</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>AbilityUser.Projectile_AbilityBase</thingClass>
+	    <defName>Buff_Soothe_II</defName>
+        <label>Soothing Breeze</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <flyOverhead>true</flyOverhead>
+            <damageDef>SoothingBreeze</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>1000</speed>
+			<explosionRadius>20</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>AbilityUser.Projectile_AbilityBase</thingClass>
+	    <defName>Buff_Soothe_III</defName>
+        <label>Soothing Breeze</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <flyOverhead>true</flyOverhead>
+            <damageDef>SoothingBreeze</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>1000</speed>
+			<explosionRadius>21</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Soothe</defName>
         <label>Soothing Breeze</label>
@@ -108,7 +165,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
-            <defaultProjectile>Buff_Soothe</defaultProjectile>
+            <defaultProjectile>Buff_Soothe_I</defaultProjectile>
             <abilityDef>TM_Soothe_I</abilityDef>
             <warmupTime>5</warmupTime>
             <SecondsToRecharge>10.0</SecondsToRecharge>
@@ -166,7 +223,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
-            <defaultProjectile>Buff_Soothe</defaultProjectile>
+            <defaultProjectile>Buff_Soothe_II</defaultProjectile>
             <abilityDef>TM_Soothe_II</abilityDef>
             <warmupTime>4</warmupTime>
             <SecondsToRecharge>10.0</SecondsToRecharge>
@@ -224,7 +281,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
 			<requiresLineOfSight>false</requiresLineOfSight>
-            <defaultProjectile>Projectile_Default</defaultProjectile>
+            <defaultProjectile>Buff_Soothe_III</defaultProjectile>
             <abilityDef>TM_Soothe_III</abilityDef>
             <warmupTime>3</warmupTime>
             <SecondsToRecharge>10.0</SecondsToRecharge>
@@ -269,6 +326,78 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
         <projectile>
             <damageDef>FrostRay</damageDef>
             <damageAmountBase>17</damageAmountBase>
+            <speed>120</speed>
+			<armorPenetrationBase>1.5</armorPenetrationBase>
+        </projectile>
+		<preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>20</preFiringFinalIntensity>		
+        <postFiringInitialIntensity>20</postFiringInitialIntensity>
+        <postFiringFinalIntensity>0</postFiringFinalIntensity>
+        <preFiringDuration>10</preFiringDuration>
+        <postFiringDuration>83</postFiringDuration>
+        <StartFireChance>0.000</StartFireChance>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+		<thingClass>TorannMagic.Projectile_SpiritRay</thingClass>
+        <defName>Laser_FrostRay_I</defName>
+        <label>Frost Ray</label>
+        <graphicData>
+			<texPath>Spells/FrostRay</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>FrostRay</damageDef>
+            <damageAmountBase>18</damageAmountBase>
+            <speed>120</speed>
+			<armorPenetrationBase>1.5</armorPenetrationBase>
+        </projectile>
+		<preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>20</preFiringFinalIntensity>		
+        <postFiringInitialIntensity>20</postFiringInitialIntensity>
+        <postFiringFinalIntensity>0</postFiringFinalIntensity>
+        <preFiringDuration>10</preFiringDuration>
+        <postFiringDuration>83</postFiringDuration>
+        <StartFireChance>0.000</StartFireChance>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+		<thingClass>TorannMagic.Projectile_SpiritRay</thingClass>
+        <defName>Laser_FrostRay_II</defName>
+        <label>Frost Ray</label>
+        <graphicData>
+			<texPath>Spells/FrostRay</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>FrostRay</damageDef>
+            <damageAmountBase>19</damageAmountBase>
+            <speed>120</speed>
+			<armorPenetrationBase>1.5</armorPenetrationBase>
+        </projectile>
+		<preFiringInitialIntensity>0</preFiringInitialIntensity>
+        <preFiringFinalIntensity>20</preFiringFinalIntensity>		
+        <postFiringInitialIntensity>20</postFiringInitialIntensity>
+        <postFiringFinalIntensity>0</postFiringFinalIntensity>
+        <preFiringDuration>10</preFiringDuration>
+        <postFiringDuration>83</postFiringDuration>
+        <StartFireChance>0.000</StartFireChance>
+</ThingDef>
+
+    <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_AbilityLaser">
+		<thingClass>TorannMagic.Projectile_SpiritRay</thingClass>
+        <defName>Laser_FrostRay_III</defName>
+        <label>Frost Ray</label>
+        <graphicData>
+			<texPath>Spells/FrostRay</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>FrostRay</damageDef>
+            <damageAmountBase>20</damageAmountBase>
             <speed>120</speed>
 			<armorPenetrationBase>1.5</armorPenetrationBase>
         </projectile>
@@ -348,7 +477,7 @@ Shots: 1</description>
             <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
             <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Laser_FrostRay</defaultProjectile>
+            <defaultProjectile>Laser_FrostRay_I</defaultProjectile>
             <abilityDef>TM_FrostRay_I</abilityDef>
             <warmupTime>1.5</warmupTime>
             <SecondsToRecharge>10.0</SecondsToRecharge>
@@ -395,7 +524,7 @@ Shots: 2</description>
             <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
             <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Laser_FrostRay</defaultProjectile>
+            <defaultProjectile>Laser_FrostRay_II</defaultProjectile>
             <abilityDef>TM_FrostRay_II</abilityDef>
             <warmupTime>1.8</warmupTime>
             <SecondsToRecharge>8.0</SecondsToRecharge>
@@ -442,7 +571,7 @@ Shots: 3</description>
             <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
             <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Laser_FrostRay</defaultProjectile>
+            <defaultProjectile>Laser_FrostRay_III</defaultProjectile>
             <abilityDef>TM_FrostRay_III</abilityDef>
             <warmupTime>2.0</warmupTime>
             <SecondsToRecharge>8.0</SecondsToRecharge>

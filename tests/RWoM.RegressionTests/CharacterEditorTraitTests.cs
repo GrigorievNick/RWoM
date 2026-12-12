@@ -17,6 +17,7 @@ internal static class CharacterEditorTraitTests
         yield return new("GrimoireEditor.SummaryReadOnlyAndFamilies", Summary);
         yield return new("GrimoireEditor.ProgressDraftValidationAndStaleness", ProgressDraft);
         yield return new("GrimoireEditor.ClassSelectionAndClear", EditorClassSelection);
+        yield return new("GrimoireEditor.Progression20DefaultBetaFoundationAndNoRandomReroll", EditorProgression20DefaultBetaGrant);
         yield return new("GrimoireEditor.SkillLearnUpgradeForget", EditorSkill);
         yield return new("GrimoireEditor.SkillDraftValidation", EditorSkillValidation);
         foreach(bool late in new[]{false,true})yield return new("GrimoireEditor.SkillFailureRollback."+late,f=>EditorSkillFailure(f,late));
@@ -850,6 +851,111 @@ internal static class CharacterEditorTraitTests
         Check.Equal(true,(bool)method.Invoke(null,args)!,"class cleared");
         Check.Equal(false,p.magic.IsMagicUser,"clear removes magic authority");
         Check.Equal(false,p.pawn.story.traits.allTraits.Any(EditorClassChange.IsClass),"clear removes class traits");
+    }
+
+    static void EditorProgression20DefaultBetaGrant(RuntimeFixture f)
+    {
+        var previousEnabled = ClassProgressionFeature.Enabled;
+        var previousGame = Current.Game;
+        var savedProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToArray();
+        try
+        {
+            LoadBaseDefinitions(f);
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(Current.Game, "tickManager", new TickManager());
+            Set(Current.Game, "uniqueIDsManager", new UniqueIDsManager());
+            foreach (var ability in DefDatabase<TMAbilityDef>.AllDefsListForReading)
+            {
+                ability.abilityClass = typeof(PawnAbility);
+                ability.shouldInitialize = true;
+            }
+            foreach (var voc in new[] { "TM_VocationMage", "TM_VocationWarrior", "TM_VocationWarriorMage" })
+                if (DefDatabase<TraitDef>.GetNamedSilentFail(voc) == null)
+                    DefDatabase<TraitDef>.Add(new TraitDef { defName = voc, degreeDatas = [new TraitDegreeData()] });
+
+            var fireNode = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/CustomDefs/TM_ClassDisciplines.xml"))
+                .Root!.Elements().Single(e => (string?)e.Element("profileId") == "rwom.fire");
+            var fireBook = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            fireBook.defName = "EditorFireFoundationBook";
+            var fireProfile = new ClassDisciplineDef
+            {
+                defName = "EditorFireProfile",
+                profileId = "rwom.fire",
+                domain = DisciplineDomain.Magic,
+                legacyTrait = TorannMagicDefOf.InnerFire,
+                magicPowerList = fireNode.Element("magicPowerList")!.Value,
+                foundationBook = fireBook,
+                spells = fireNode.Element("spells")!.Elements().Select(e => new DisciplineSpell
+                {
+                    ability = DefDatabase<TMAbilityDef>.GetNamed(e.Element("ability")!.Value),
+                    stage = Enum.Parse<InitiationStage>(e.Element("stage")!.Value)
+                }).ToList()
+            };
+            DefDatabase<ClassDisciplineDef>.Clear();
+            DefDatabase<ClassDisciplineDef>.Add(fireProfile);
+
+            var winType = typeof(EditorClassChange).Assembly.GetType("TorannMagic.GrimoireEditing.Window_GrimoireEditor")!;
+            var editorType = typeof(EditorClassChange).Assembly.GetType("TorannMagic.GrimoireEditing.GrimoireClassEditor")!;
+            var defaultBeta = winType.GetMethod("DefaultBetaForEditor")!;
+            var resolveSelected = winType.GetMethod("ResolveSelectedClassId")!;
+            var changeClass = editorType.GetMethod("ChangeClass")!;
+
+            // 1. With Progression 2.0 OFF, editor defaults beta=false; with Progression 2.0 ON, even unclassed pawns default beta=true!
+            var p = PawnWithComps(false, false);
+            var comp = new CompClassProgression { parent = p.pawn };
+            p.pawn.AllComps.Add(comp);
+
+            ClassProgressionFeature.Enabled = false;
+            Check.Equal(false, (bool)defaultBeta.Invoke(null, [p.pawn])!, "Classic setting defaults editor beta=false");
+
+            ClassProgressionFeature.Enabled = true;
+            bool betaForUnclassed = (bool)defaultBeta.Invoke(null, [p.pawn])!;
+            Check.Equal(true, betaForUnclassed, "Progression 2.0 setting defaults editor beta=true on unclassed pawn");
+
+            // 2. Granting Fire Mage using the editor's default beta flag grants Progression 2.0 Foundation (NOT Classic + random skills)
+            object?[] grantArgs = [p.pawn, "InnerFire", betaForUnclassed, null];
+            Check.Equal(true, (bool)changeClass.Invoke(null, grantArgs)!, "Progression 2.0 Fire Mage grant succeeds: " + grantArgs[3]);
+            Check.NotNull(comp.State, "CompClassProgression.State created");
+            var firePath = comp.State!.Find("rwom.fire");
+            Check.NotNull(firePath, "rwom.fire discipline active");
+            Check.Equal(InitiationStage.Foundation, firePath!.Stage, "starts deterministically at Foundation stage");
+            var keepClassicField = typeof(CompClassProgression).GetField("DebugKeepClassic", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Check.Equal(false, (bool)keepClassicField.GetValue(comp)!, "not marked classic");
+            Check.Equal(false, p.pawn.story.traits.HasTrait(TorannMagicDefOf.InnerFire), "no legacy InnerFire trait");
+            Check.Equal(true, p.pawn.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("TM_VocationMage")), "has TM_VocationMage trait");
+            Check.Equal("InnerFire", (string?)resolveSelected.Invoke(null, [p.pawn]), "ResolveSelectedClassId highlights active Beta discipline");
+
+            var foundationDefs = fireProfile.spells.Where(s => s.stage == InitiationStage.Foundation).Select(s => s.ability).ToHashSet();
+            var higherDefs = fireProfile.spells.Where(s => s.stage > InitiationStage.Foundation).Select(s => s.ability).ToHashSet();
+            foreach (var fDef in foundationDefs)
+                Check.Equal(true, p.magic.MagicData.MagicPowersIF.Single(mp => mp.TMabilityDefs.Contains(fDef)).learned, "Foundation spell learned: " + fDef.defName);
+            foreach (var hDef in higherDefs)
+                Check.Equal(false, p.magic.MagicData.MagicPowersIF.Single(mp => mp.TMabilityDefs.Contains(hDef)).learned, "Higher stage spell locked: " + hDef.defName);
+
+            // 3. Even if Classic mode is explicitly requested on a recruited pawn (magicPowersInitializedForColonist=false, colonistPowerCheck=false),
+            // ResolveFactionChange / PostInitialize must NEVER wipe skills and roll Rand.Chance Torn-Script skills.
+            var recruited = PawnWithComps(false, false);
+            recruited.pawn.AllComps.Add(new CompClassProgression { parent = recruited.pawn });
+            recruited.magic.magicPowersInitializedForColonist = false;
+            typeof(CompAbilityUserMagic).GetField("colonistPowerCheck", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .SetValue(recruited.magic, false);
+
+            object?[] classicArgs = [recruited.pawn, "InnerFire", false, null];
+            Check.Equal(true, (bool)changeClass.Invoke(null, classicArgs)!, "explicit classic grant succeeds: " + classicArgs[3]);
+            Check.Equal(true, recruited.magic.magicPowersInitializedForColonist, "colonist init flag locked");
+            var learnedBefore = recruited.magic.MagicData.MagicPowersIF.Where(mp => mp.learned).Select(mp => mp.abilityDef.defName).OrderBy(x => x).ToArray();
+            recruited.magic.ResolveFactionChange();
+            recruited.magic.PostInitialize();
+            var learnedAfter = recruited.magic.MagicData.MagicPowersIF.Where(mp => mp.learned).Select(mp => mp.abilityDef.defName).OrderBy(x => x).ToArray();
+            Check.Equal(true, learnedBefore.SequenceEqual(learnedAfter), "ResolveFactionChange/PostInitialize cannot reroll random Torn-Script skills");
+        }
+        finally
+        {
+            Current.Game = previousGame;
+            ClassProgressionFeature.Enabled = previousEnabled;
+            DefDatabase<ClassDisciplineDef>.Clear();
+            foreach (var prof in savedProfiles) DefDatabase<ClassDisciplineDef>.Add(prof);
+        }
     }
 
     static void ProgressDraft(RuntimeFixture f)

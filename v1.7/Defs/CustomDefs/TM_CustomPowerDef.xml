@@ -816,7 +816,7 @@
 				<li>
 					<label>TM_ConsumeCorpse_eff</label>
 					<description>TM_ConsumeCorpse_eff_desc</description>
-					<levelMax>3</levelMax>
+					<levelMax>5</levelMax>
 					<costToLevel>1</costToLevel>
 				</li>
 				<li>

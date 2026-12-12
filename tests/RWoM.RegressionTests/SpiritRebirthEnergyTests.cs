@@ -197,6 +197,7 @@ internal static class SpiritRebirthEnergyTests
                 pawn.def.size = new IntVec2(1, 1); pawn.def.passability = Traversability.Standable; pawn.def.drawerType = DrawerType.RealtimeOnly;
                 map.thingGrid.Register(pawn); map.listerThings.Add(pawn); map.attackTargetsCache.Notify_ThingSpawned(pawn);
                 Check.Equal(true, SpiritRebirthStateTests.Invoke(ClassIdentity.Component(pawn), "BeginSpiritRebirth"), "explicit marked original");
+                ClassIdentity.Component(pawn).SpiritRebirth.Aspect = SpiritAspect.Dreamer;
                 pawn.needs = new Pawn_NeedsTracker(pawn);
                 var need = new Need_Spirit(pawn) { def = TorannMagicDefOf.TM_SpiritND, CurLevel = 10f };
                 pawn.needs.AllNeeds.Add(need);

@@ -13,9 +13,19 @@ namespace TorannMagic
     public class MagicAbility : PawnAbility
     {
         public override Verse.AI.Job UseAbility(AbilityContext context, LocalTargetInfo target)
-            => magicDef == TorannMagicDefOf.TM_Scorn && magicDef != null ? Verb_Scorn.Order(this,context,target) :
-                ClassProgression.DemonBondTravel.Applies(this) ? ClassProgression.DemonBondTravel.Order(this, context, target) :
-                Odyssey.ManualTravelSafety.IsTravel(this) ? Odyssey.ManualTravelSafety.UseAbility(this, context, target) : base.UseAbility(context, target);
+        {
+            if (magicDef == TorannMagicDefOf.TM_Scorn && magicDef != null)
+                return Verb_Scorn.Order(this, context, target);
+            if (ClassProgression.DemonBondTravel.Applies(this))
+                return ClassProgression.DemonBondTravel.Order(this, context, target);
+            if (Odyssey.ManualTravelSafety.IsTravel(this))
+                return Odyssey.ManualTravelSafety.UseAbility(this, context, target);
+            if (context == AbilityContext.Player && Verb != null)
+            {
+                target = Compatibility.AbilityTargeting.NormalizeOrderTarget(Verb, target);
+            }
+            return base.UseAbility(context, target);
+        }
 
        
         public CompAbilityUserMagic MagicUser
@@ -103,6 +113,10 @@ namespace TorannMagic
                     multiplier *= 1f - .1f * Mathf.Clamp(TM_Calc.GetSkillPowerLevel(Pawn, magicDef), 0, 3);
                 if (magicDef == TorannMagicDefOf.TM_MageLight || magicDef == TorannMagicDefOf.TM_Cooler)
                     multiplier *= 1f - .1f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Versatility(magicDef)?.level ?? 0, 0, 3);
+                if (magicDef == TorannMagicDefOf.TM_FoldReality)
+                    multiplier *= 1f - .05f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Versatility(magicDef)?.level ?? 0, 0, 5);
+                if (ClassProgression.WeatherMageProgression.IsWeatherSpell(magicDef?.defName))
+                    multiplier *= 1f - .1f * Mathf.Clamp(MagicUser.MagicData.GetSkill_Efficiency(magicDef)?.level ?? 0, 0, 3);
                 return multiplier;
             }
         }
@@ -121,13 +135,14 @@ namespace TorannMagic
             //base.PostAbilityAttempt();
             
             
+            int maxCastingTicks = Compatibility.AbilityTiming.MaxCastingTicks(this);
             if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)// for AI
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks/2f);
+                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks/2f);
             }
             else
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(this.MaxCastingTicks * EffectiveCooldownMultiplier);
+                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks * EffectiveCooldownMultiplier);
             }
             if(Rand.Chance(MagicUser.arcalleumCooldown))
             {
@@ -303,7 +318,15 @@ namespace TorannMagic
                     num = this.MagicUser.ActualManaCost(magicDef)*100;
                     MagicPowerSkill mps2 = this.MagicUser.MagicData.MagicPowerSkill_Teleport.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Teleport_ver");
                     MagicPowerSkill mps1 = this.MagicUser.MagicData.MagicPowerSkill_Teleport.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Teleport_pwr");
-                    num2 = 80 + (mps1.level * 20) + (mps2.level * 20);
+                    int pwrVal = mps1?.level ?? 0;
+                    int verVal = mps2?.level ?? 0;
+                    if (TM_Calc.HasCantrips(this.Pawn, this.MagicUser))
+                    {
+                        var cantrips = this.MagicUser.MagicData.MagicPowerSkill_Cantrips;
+                        pwrVal = Mathf.Max(pwrVal, (cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_pwr")?.level ?? 0) / 5);
+                        verVal = Mathf.Max(verVal, (cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_ver")?.level ?? 0) / 5);
+                    }
+                    num2 = 80 + (pwrVal * 20) + (verVal * 20);
                     text2 = "TM_AbilityDescPortalTime".Translate(
                         num2.ToString()
                     );
@@ -312,7 +335,13 @@ namespace TorannMagic
                 {
                     num = this.MagicUser.ActualManaCost(magicDef)*100;
                     MagicPowerSkill mps1 = this.MagicUser.MagicData.MagicPowerSkill_SummonMinion.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_SummonMinion_ver");
-                    num2 = 1200 + (600 * mps1.level);
+                    int verVal = mps1?.level ?? 0;
+                    if (TM_Calc.HasCantrips(this.Pawn, this.MagicUser))
+                    {
+                        var cantrips = this.MagicUser.MagicData.MagicPowerSkill_Cantrips;
+                        verVal = Mathf.Max(verVal, (cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_ver")?.level ?? 0) / 5);
+                    }
+                    num2 = 1200 + (600 * verVal);
                     text2 = "TM_AbilityDescSummonDuration".Translate(
                         num2.ToString()
                     );
@@ -402,12 +431,25 @@ namespace TorannMagic
                     );
                 }
 
+                int maxCastingTicks = Compatibility.AbilityTiming.MaxCastingTicks(this);
+                int rawCastingTicks = (int)((magicAbilityDef.MainVerb?.SecondsToRecharge ?? 0f) * GenTicks.TicksPerRealSecond);
                 float cooldownMultiplier = EffectiveCooldownMultiplier;
-                if(cooldownMultiplier != 1f)
+                if(cooldownMultiplier != 1f || maxCastingTicks != rawCastingTicks)
                 {
-                    text3 = "TM_AdjustedCooldown".Translate(
-                        ((this.MaxCastingTicks * cooldownMultiplier)/60).ToString("0.00")
+                    string cdLine = "TM_AdjustedCooldown".Translate(
+                        ((maxCastingTicks * cooldownMultiplier)/60f).ToString("0.00")
                     );
+                    text3 = string.IsNullOrEmpty(text3) ? cdLine : (text3 + "\n" + cdLine);
+                }
+                if (magicAbilityDef.MainVerb != null && magicAbilityDef.MainVerb.warmupTime > 0f)
+                {
+                    float warmupFactor = Compatibility.AbilityTiming.WarmupMultiplier
+                        * ClassProgression.FiniteSkillEffects.Warmup(this.Pawn, magicAbilityDef.defName);
+                    float effWarmup = magicAbilityDef.MainVerb.warmupTime * warmupFactor;
+                    string wuLabel = "TM_WikiStat_Warmup".CanTranslate() ? "TM_WikiStat_Warmup".Translate().ToString() : "Warmup";
+                    string wuVal = "TM_WikiSeconds".CanTranslate() ? "TM_WikiSeconds".Translate(effWarmup.ToString("0.00")).ToString() : (effWarmup.ToString("0.00") + "s");
+                    string wuLine = wuLabel + ": " + wuVal;
+                    text3 = string.IsNullOrEmpty(text3) ? wuLine : (text3 + "\n" + wuLine);
                 }
 
                 if(magicAbilityDef == TorannMagicDefOf.TM_Firebolt)

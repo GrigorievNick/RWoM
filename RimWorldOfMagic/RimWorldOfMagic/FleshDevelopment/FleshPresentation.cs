@@ -54,5 +54,94 @@ namespace TorannMagic.FleshDevelopment
                 default: return "05-feast-of-flesh";
             }
         }
+
+        public static (int total, int humanoids, int animals, int activeFeedingOrFeast, int moreHumanoids, int maxHumanoids, int moreAnimalCombatPower, int overByHumanoids, bool upkeepFree) CalculateUndeadCapacity(Pawn owner)
+        {
+            var owned = FleshRepository.AliveOwnedConstructs(owner, false);
+            int total = owned.Count, humanoids = 0, animals = 0, active = 0;
+            int now = FleshActions.Now;
+            for (int i = 0; i < owned.Count; i++)
+            {
+                Pawn u = owned[i];
+                if (u.RaceProps?.Animal == true) animals++;
+                else humanoids++;
+
+                var p = FleshRepository.TryGet(u);
+                var curJob = u.jobs?.curJob;
+                string jobName = curJob?.def?.defName;
+                if ((p != null && (p.FeastUntil > now || p.FeastRage))
+                    || (jobName == "TM_FleshDevour" && !curJob.playerForced)
+                    || (jobName == "TM_FleshCast" && curJob.count == (int)FleshSkill.Feast))
+                {
+                    active++;
+                }
+            }
+
+            var comp = owner?.GetCompAbilityUserMagic();
+            var mana = comp?.Mana;
+            float upkeepMult = ModOptions.Settings.Instance?.undeadUpkeepMultiplier ?? 1f;
+            if (comp == null || mana == null || upkeepMult <= 0f)
+                return (total, humanoids, animals, active, 0, total, 0, 0, true);
+
+            bool spiritOwner = ClassProgression.SpiritRebirthFormPolicy.IsEthereal(owner);
+            int eff = spiritOwner
+                ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_RaiseUndead_eff")
+                : (comp.MagicData?.MagicPowerSkill_RaiseUndead?.FirstOrDefault(x => x.label == "TM_RaiseUndead_eff")?.level ?? 0);
+
+            float orbReduction = 1f;
+            Apparel orb = TM_Calc.GetNecroticOrb(owner);
+            if (orb != null)
+            {
+                var orbComp = orb.GetComp<Enchantment.CompEnchantedItem>();
+                if (orbComp != null && orbComp.NecroticEnergy > 0f) orbReduction = 0.75f;
+            }
+
+            float shroudMultiplier = 1f;
+            if (TorannMagicDefOf.TM_ShroudOfUndeathHD != null
+                && owner.health?.hediffSet?.HasHediff(TorannMagicDefOf.TM_ShroudOfUndeathHD) == true)
+            {
+                Hediff hd = owner.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShroudOfUndeathHD);
+                if (hd != null) shroudMultiplier = Mathf.Max(0f, 1f - hd.Severity);
+            }
+
+            float costPerUnit = 0.0012f * (0.15f - (0.15f * (0.1f * eff))) * orbReduction * upkeepMult * shroudMultiplier;
+            float costPerHumanoid = 2f * costPerUnit;
+            if (costPerHumanoid <= 1e-7f)
+                return (total, humanoids, animals, active, 0, total, 0, 0, true);
+
+            float regenScale = Mathf.Max(1f, ClassProgression.InfiniteAttributeEffects.Regeneration(owner, true, 1f));
+            float rawSpare = mana.lastGainPct > 0f ? (mana.lastGainPct / regenScale) : mana.lastGainPct;
+            float totalRawBudget = rawSpare + mana.drainUndead;
+
+            if (rawSpare >= 0f)
+            {
+                int moreHum = Mathf.FloorToInt((rawSpare + 1e-6f) / costPerHumanoid);
+                int maxHum = Mathf.Max(humanoids, Mathf.FloorToInt((Mathf.Max(0f, totalRawBudget) + 1e-6f) / costPerHumanoid));
+                int moreAnimalCp = Mathf.FloorToInt(((rawSpare + 1e-6f) / costPerUnit) * 100f);
+                return (total, humanoids, animals, active, moreHum, maxHum, moreAnimalCp, 0, false);
+            }
+            else
+            {
+                int overBy = Mathf.Max(1, Mathf.CeilToInt((-rawSpare - 1e-6f) / costPerHumanoid));
+                int maxHum = Mathf.Max(0, Mathf.FloorToInt((Mathf.Max(0f, totalRawBudget) + 1e-6f) / costPerHumanoid));
+                return (total, humanoids, animals, active, 0, maxHum, 0, overBy, false);
+            }
+        }
+
+        public static string OwnerUndeadSummary(Pawn owner)
+        {
+            if (owner == null) return string.Empty;
+            var info = CalculateUndeadCapacity(owner);
+            string countsLine = "TM_Flesh_SummaryCounts".Translate(info.total, info.humanoids, info.animals, info.activeFeedingOrFeast);
+            var mana = owner.GetCompAbilityUserMagic()?.Mana;
+            if (info.upkeepFree || mana == null)
+                return countsLine + "\n" + "TM_Flesh_SummaryFree".Translate();
+
+            string upkeepStr = (200f * mana.drainUndead).ToString("0.00");
+            string netStr = (200f * mana.lastGainPct).ToString("0.00");
+            if (info.overByHumanoids > 0)
+                return countsLine + "\n" + "TM_Flesh_SummaryOverload".Translate(upkeepStr, netStr, info.overByHumanoids);
+            return countsLine + "\n" + "TM_Flesh_SummaryCapacity".Translate(upkeepStr, netStr, info.moreHumanoids, info.maxHumanoids, info.moreAnimalCombatPower);
+        }
     }
 }

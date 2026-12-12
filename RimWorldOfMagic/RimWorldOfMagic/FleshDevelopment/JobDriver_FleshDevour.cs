@@ -12,15 +12,18 @@ namespace TorannMagic.FleshDevelopment
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
             this.FailOn(() => !FleshActions.CanActivate(pawn, FleshSkill.Devour) || !FleshActions.ValidTarget(pawn, job.targetA.Thing));
-            this.FailOn(() => !job.playerForced && FleshRepository.TryGet(pawn)?.AutoDevour != true);
+            this.FailOn(() => !job.playerForced && (FleshRepository.TryGet(pawn)?.AutoDevour != true
+                || (job.targetA.Thing is Corpse c && !JobGiver_UndeadScavenge.EligibleForAutoDevour(pawn, FleshRepository.TryGet(pawn), c))));
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
             yield return Toils_General.Wait(120, TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
             var eat = ToilMaker.MakeToil("FleshDevour");
             eat.initAction = () =>
             {
+                var state = FleshRepository.TryGet(pawn);
                 if (!job.playerForced && (!JobGiver_UndeadScavenge.CanAct(pawn)
-                    || !JobGiver_UndeadScavenge.NeedsCorpse(pawn, FleshRepository.TryGet(pawn))
-                    || !job.targetA.Cell.InAllowedArea(pawn) || !JobGiver_UndeadScavenge.UnprotectedBody(pawn, job.targetA.Thing as Corpse)))
+                    || !JobGiver_UndeadScavenge.NeedsCorpse(pawn, state)
+                    || !job.targetA.Cell.InAllowedArea(pawn)
+                    || !JobGiver_UndeadScavenge.EligibleForAutoDevour(pawn, state, job.targetA.Thing as Corpse)))
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;

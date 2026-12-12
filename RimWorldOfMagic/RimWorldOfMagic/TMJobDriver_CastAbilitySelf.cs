@@ -38,29 +38,13 @@ namespace TorannMagic
         {
             yield return Toils_Misc.ThrowColonistAttackingMote(TargetIndex.A);
             verb = this.pawn.CurJob.verbToUse as Verb_UseAbility;
-           
-            //if (this.Context == AbilityContext.Player)
-            //{
-            Find.Targeter.targetingSource = verb;
-            //}
+            cooldownFlag = this.verb?.Ability != null && this.verb.Ability.CooldownTicksLeft > 0;
             if (this.verb != null && this.verb.Ability != null && this.verb.Ability.Def is TMAbilityDef tmAbility)
             {
                 CompAbilityUserMight compMight = this.pawn.GetCompAbilityUserMight();
                 CompAbilityUserMagic compMagic = this.pawn.GetCompAbilityUserMagic();
                 if (tmAbility.manaCost > 0 && pawn.story != null && pawn.story.traits != null && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
                 {
-                    if (
-#if RW17
-                        !RebuildingLoadedToils &&
-#endif
-                        this.pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
-                    {
-                        int amt = Mathf.RoundToInt(compMagic.ActualManaCost(tmAbility) * 100f);
-                        if (amt > 5)
-                        {
-                            this.pawn.Map.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(this.Map, this.pawn.Position, TM_MatPool.blackLightning, TMDamageDefOf.DamageDefOf.TM_Arcane, this.pawn, amt, Mathf.Clamp((float)amt / 5f, 1f, 5f)));
-                        }
-                    }
                     if (compMagic != null && compMagic.Mana != null)
                     {
                         if (compMagic.ActualManaCost(tmAbility) > compMagic.Mana.CurLevel)
@@ -119,10 +103,32 @@ namespace TorannMagic
                     if (target.IsValid && !validCastFlag)
                     {
                         castStarted = verb.TryStartCastOn(target, false, true);
-                        if (castStarted) duration = ClassProgression.InfiniteAbilityPreparation.Duration(pawn, verb, duration);
+                        if (castStarted)
+                        {
+                            duration = Compatibility.AbilityTiming.ActiveWarmupDuration(pawn, verb, duration);
+                            if (verb.Ability?.Def is TMAbilityDef stormAbility && stormAbility.manaCost > 0 &&
+                                pawn.story?.traits != null && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) &&
+                                pawn.Map?.gameConditionManager != null &&
+                                pawn.Map.gameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
+                            {
+                                var compMagic = pawn.GetCompAbilityUserMagic();
+                                if (compMagic != null)
+                                {
+                                    int amt = Mathf.RoundToInt(compMagic.ActualManaCost(stormAbility) * 100f);
+                                    if (amt > 5)
+                                    {
+                                        pawn.Map.weatherManager.eventHandler.AddEvent(new TM_WeatherEvent_MeshFlash(this.Map, pawn.Position, TM_MatPool.blackLightning, TMDamageDefOf.DamageDefOf.TM_Arcane, pawn, amt, Mathf.Clamp((float)amt / 5f, 1f, 5f)));
+                                    }
+                                }
+                            }
+                        }
                     }
                     if (!castStarted)
                     {
+                        if (validCastFlag && job?.count == 1 && verb.Ability?.Def != null)
+                        {
+                            Compatibility.AbilityTargeting.RejectKey("TM_InvalidAbility", this.pawn, this.pawn.LabelShort, verb.Ability.Def.label);
+                        }
                         this.EndJobWith(JobCondition.Incompletable);
                     }
                 }

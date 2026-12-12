@@ -9,10 +9,14 @@ namespace TorannMagic.ClassProgression
     [HarmonyPatch(typeof(Pawn), "Tick")]
     internal static class SpiritRebirthPendingTickPatch
     {
+        internal static bool HasPendingAccounting(Pawn pawn)
+            => ClassIdentity.Component(pawn)?.SpiritRebirth != null
+                && (SpiritRebirthRitualTransaction.IsPendingAccountingOwner(pawn)
+                    || MapComponent_SpiritCollapse.IsPendingAccountingOwner(pawn));
+
         static bool Prefix(Pawn __instance)
         {
-            if (!SpiritRebirthRitualTransaction.IsPendingAccountingOwner(__instance)
-                && !MapComponent_SpiritCollapse.IsPendingAccountingOwner(__instance)) return true;
+            if (!HasPendingAccounting(__instance)) return true;
             __instance.GetCompAbilityUserMagic()?.CompTick();
             __instance.GetCompAbilityUserMight()?.CompTick();
             return false;
@@ -23,7 +27,6 @@ namespace TorannMagic.ClassProgression
     internal static class SpiritRebirthPendingIntervalPatch
     {
         static bool Prefix(Pawn __instance)
-            => !SpiritRebirthRitualTransaction.IsPendingAccountingOwner(__instance)
-                && !MapComponent_SpiritCollapse.IsPendingAccountingOwner(__instance);
+            => !SpiritRebirthPendingTickPatch.HasPendingAccounting(__instance);
     }
 }

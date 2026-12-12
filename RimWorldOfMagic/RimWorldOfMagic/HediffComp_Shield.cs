@@ -122,66 +122,15 @@ namespace TorannMagic
                 }
 
             }
-            base.Pawn.SetPositionDirect(base.Pawn.Position);
         }
 
         private void ResolveSeverityChange()
         {
-            List<Hediff> list = new List<Hediff>();
-            List<Hediff> arg_32_0 = list;
-            Pawn pawn = this.Pawn;
-            IEnumerable<Hediff> arg_32_1;
-            if (pawn == null)
+            if (this.parent != null)
             {
-                arg_32_1 = null;
+                SevChange = lastSev - this.parent.Severity;
+                lastSev = this.parent.Severity;
             }
-            else
-            {
-                Pawn_HealthTracker expr_1A = pawn.health;
-                if (expr_1A == null)
-                {
-                    arg_32_1 = null;
-                }
-                else
-                {
-                    HediffSet expr_26 = expr_1A.hediffSet;
-                    arg_32_1 = ((expr_26 != null) ? expr_26.hediffs : null);
-                }
-            }
-            arg_32_0.AddRange(arg_32_1);
-            Pawn expr_3E = this.Pawn;
-            int? arg_84_0;
-            if (expr_3E == null)
-            {
-                arg_84_0 = null;
-            }
-            else
-            {
-                Pawn_HealthTracker expr_52 = expr_3E.health;
-                if (expr_52 == null)
-                {
-                    arg_84_0 = null;
-                }
-                else
-                {
-                    HediffSet expr_66 = expr_52.hediffSet;
-                    arg_84_0 = ((expr_66 != null) ? new int?(expr_66.hediffs.Count<Hediff>()) : null);
-                }
-            }
-            bool flag = (arg_84_0 ?? 0) > 0;
-            if (flag)
-            {
-                foreach (Hediff current in list)
-                {
-                    if (current.def.defName == "TM_HediffShield")
-                    {
-                        SevChange = lastSev - current.Severity;
-                        lastSev = current.Severity;
-                    }
-                }
-            }
-            list.Clear();
-            list = null;
         }
 
 

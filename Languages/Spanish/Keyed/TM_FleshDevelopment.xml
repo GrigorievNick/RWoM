@@ -63,4 +63,14 @@
   <TM_Flesh_AutoDevourDesc>Usa Devorar carne automáticamente en cadáveres aptos cercanos al alcanzar el 50 % de sed. También puedes usarlo manualmente cuando esté disponible.</TM_Flesh_AutoDevourDesc>
   <TM_Flesh_AutoEquip>Autoequipar armas</TM_Flesh_AutoEquip>
   <TM_Flesh_AutoEquipDesc>Recoger y equipar automáticamente un arma adecuada cercana cuando esté desarmado.</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>Devorar cadáveres automáticamente (todos)</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>Interruptor general para todos los no muertos controlados por este nigromante. Al desactivarlo, dejan de devorar cadáveres automáticamente y cualquier alimentación automática en curso se interrumpe.</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>Proteger cadáveres valiosos</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>Evita que Devorar carne automático consuma cadáveres valiosos o con trofeos (como thrumbos, elefantes, pieles raras o productos especiales de despiece), animales frescos guardados en almacenes o congeladores de la colonia, y cadáveres marcados para transportar o desvestir. Las órdenes manuales siguen funcionando.</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>Detiene de inmediato cualquier Festín de carne activo e interrumpe la alimentación automática actual de todos los no muertos propios. Usa «Devorar cadáveres automáticamente (todos)» para mantener desactivado el consumo automático.</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>Ningún no muerto propio está ahora en Festín de carne ni devorando un cadáver automáticamente.</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>No muertos controlados: {0} ({1} humanoides, {2} animales; {3} alimentándose o en Festín)</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>Mantenimiento de maná de no muertos: desactivado o gratuito.</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>Mantenimiento de maná: {0} (regen. neta: +{1}) — puede mantener ~{2} no muertos humanoides más (~{3} en total, o ~{4} de poder de combate animal).</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>Mantenimiento de maná: {0} (regen. neta: {1}) — supera la regeneración sostenible en ~{2} no muertos humanoides (el maná se agota).</TM_Flesh_SummaryOverload>
 </LanguageData>

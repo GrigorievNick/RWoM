@@ -397,6 +397,7 @@ namespace TorannMagic
         public static HediffDef TM_Regeneration_II;
         public static HediffDef TM_Regeneration_III;
         public static TMAbilityDef TM_CureDisease;
+        public static TMAbilityDef TM_CallAnimalsSkill;
         public static HediffDef TM_DiseaseImmunityHD;
         public static HediffDef TM_DiseaseImmunity2HD;
         public static TMAbilityDef TM_RegrowLimb;  // ultimate 
@@ -1699,5 +1700,14 @@ namespace TorannMagic
         public static PawnKindDef TM_GraniteGolemK;
         public static PawnTableDef TM_Golems;
         //public static TMDefs.TM_GolemAbility TM_Golem_GatlingCannon;
+
+        //Weather Mage
+        public static TMAbilityDef TM_WeatherClearSkies;
+        public static TMAbilityDef TM_WeatherFertileRain;
+        public static TMAbilityDef TM_WeatherWarmFront;
+        public static TMAbilityDef TM_WeatherCoolFront;
+        public static TMAbilityDef TM_WeatherDisperseFallout;
+        public static TMAbilityDef TM_WeatherAurora;
+        public static TMAbilityDef TM_WeatherSovereignSky;
     }
 }

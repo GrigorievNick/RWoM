@@ -23,11 +23,15 @@ namespace TorannMagic.ClassProgression
             // The hosted job pays after launch, so do not run native prepayment refunds.
             protected override bool TryCastShot() => TryLaunchProjectileCheck(verbProps.defaultProjectile,currentTarget);
         }
-        private static Verb_SpiritTargetable Verb(Pawn body,MightAbility power) =>
-            power.Def==TorannMagicDefOf.TM_SoothingBalm ?
+        internal static Verb_SpiritTargetable Verb(Pawn body,MightAbility power)
+        {
+            Verb_SpiritTargetable verb = power.Def==TorannMagicDefOf.TM_SoothingBalm ?
                 new Verb_SoothingBalm{caster=body,Ability=power,verbProps=power.mightDef.MainVerb} :
             power.Def==TorannMagicDefOf.TM_Elixir ? new Verb_Elixir{caster=body,Ability=power,verbProps=power.mightDef.MainVerb} :
                 new ProjectileVerb{caster=body,Ability=power,verbProps=power.mightDef.MainVerb};
+            Compatibility.AbilityTargeting.EnsureVerbTracker(verb, body);
+            return verb;
+        }
         internal static bool Funded(Pawn body,MightAbility power,string order)
         {
             if(power==null || !Matches(order,power.mightDef) || ApothecaryMartialPath.Owner(body)!=power.Pawn ||
@@ -36,21 +40,33 @@ namespace TorannMagic.ClassProgression
             var stock=ApothecaryMartialPath.Stock(power.Pawn);
             return stock!=null && stock.Severity>=power.MightUser.ActualHediffCost(power.mightDef);
         }
-        internal static bool Valid(Pawn body,MightAbility power,LocalTargetInfo target)
+        internal static bool IntrinsicValid(Pawn body,MightAbility power,LocalTargetInfo target)
         {
             if(body?.Spawned!=true || power==null || !target.IsValid ||
                 target.HasThing && (!target.Thing.Spawned || target.Thing.Map!=body.Map)) return false;
             bool flask=power.Def==TorannMagicDefOf.TM_PoisonFlask || Matches(Fire,power.mightDef);
-            if(!flask && (target.Pawn==null || target.Pawn.Dead)) return false;
-            return Verb(body,power).CanHitTargetFrom(body.Position,target);
+            return flask || (target.Pawn!=null && !target.Pawn.Dead);
         }
+        internal static bool Valid(Pawn body,MightAbility power,LocalTargetInfo target) =>
+            IntrinsicValid(body,power,target) && Verb(body,power).CanHitTargetFrom(body.Position,target);
         internal static void Choose(Pawn body,Pawn soul,MightAbility power,string order)
         {
             var job=DefDatabase<JobDef>.GetNamed(order);
-            bool Allowed(LocalTargetInfo target) => SpiritHostedMartial.Ready(body,SpiritHostedMartial.Find(body,soul,order),order) && Valid(body,power,target);
+            bool ReadyNow() => SpiritHostedMartial.Ready(body,SpiritHostedMartial.Find(body,soul,order),order);
+            bool ValidateClick(LocalTargetInfo target) => ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, Verb(body,power), "hosted:" + order, power.mightDef?.LabelCap, target, isTravelVariantA: false,
+                    norm => IntrinsicValid(body,power,norm));
             Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams,target=>{
-                if(body.CurJobDef!=job && Allowed(target)) body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job,soul,target),JobTag.Misc);
-            },highlightAction:target=>GenDraw.DrawRadiusRing(body.Position,power.mightDef.MainVerb.range),targetValidator:Allowed,caster:body);
+                if(body.CurJobDef==job || !ReadyNow()) return;
+                var norm = Compatibility.AbilityTargeting.NormalizeOrderTarget(Verb(body,power), target);
+                var castJob = JobMaker.MakeJob(job,soul,norm);
+                if (!Valid(body,power,norm))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(castJob);
+                body.jobs.TryTakeOrderedJob(castJob,JobTag.Misc);
+            },highlightAction:target=>GenDraw.DrawRadiusRing(body.Position,Compatibility.AbilityTargeting.EffectiveRange(Verb(body,power))),
+            targetValidator:ValidateClick,caster:body,
+            onGuiAction:_=>Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
         internal static bool Execute(Pawn body,Pawn soul,string order,LocalTargetInfo target)
         {

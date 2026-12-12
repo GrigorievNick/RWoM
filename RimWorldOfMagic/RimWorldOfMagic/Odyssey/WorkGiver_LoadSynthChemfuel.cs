@@ -18,11 +18,55 @@ namespace TorannMagic.Odyssey
         private const float HopperLowThreshold = 50f;
         private const float HopperCapacity = 100f;
 
+        private static int cachedThingDefCount = -1;
+        private static ThingDef cachedReservoirDef;
+        private static int cachedJobDefCount = -1;
+        private static JobDef cachedLoadJobDef;
+
+        private static ThingDef ReservoirDef()
+        {
+            int count = DefDatabase<ThingDef>.DefCount;
+            if (count != cachedThingDefCount)
+            {
+                cachedThingDefCount = count;
+                cachedReservoirDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_MagofuelReservoir");
+            }
+            return cachedReservoirDef;
+        }
+
+        private static JobDef LoadJobDef()
+        {
+            int count = DefDatabase<JobDef>.DefCount;
+            if (count != cachedJobDefCount)
+            {
+                cachedJobDefCount = count;
+                cachedLoadJobDef = DefDatabase<JobDef>.GetNamedSilentFail("TM_LoadSynthChemfuel");
+            }
+            return cachedLoadJobDef;
+        }
+
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            if (pawn?.Map == null) return true;
+            var resDef = ReservoirDef();
+            return resDef == null
+                || pawn.Map.listerThings.ThingsOfDef(resDef).Count == 0
+                || pawn.Map.listerThings.ThingsOfDef(ThingDefOf.Chemfuel).Count == 0;
+        }
+
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
-            if (pawn.Map == null) yield break;
-            foreach (var building in pawn.Map.listerBuildings.allBuildingsColonist)
-                if (building.def == DefDatabase<ThingDef>.GetNamedSilentFail("TM_MagofuelReservoir")) yield return building;
+            if (pawn?.Map == null) return Enumerable.Empty<Thing>();
+            var resDef = ReservoirDef();
+            if (resDef == null) return Enumerable.Empty<Thing>();
+            List<Thing> things = pawn.Map.listerThings.ThingsOfDef(resDef);
+            List<Thing> result = new List<Thing>(things.Count);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i].Faction == pawn.Faction)
+                    result.Add(things[i]);
+            }
+            return result;
         }
 
         public override bool HasJobOnThing(Pawn pawn, Thing thing, bool forced = false)
@@ -39,7 +83,8 @@ namespace TorannMagic.Odyssey
         {
             var stack = FindNearbyChemfuelStack(pawn, thing.Position);
             if (stack == null) return null;
-            var job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_LoadSynthChemfuel"), stack, thing);
+            var jobDef = LoadJobDef() ?? DefDatabase<JobDef>.GetNamed("TM_LoadSynthChemfuel");
+            var job = JobMaker.MakeJob(jobDef, stack, thing);
             job.count = Math.Min(stack.stackCount, (int)(HopperCapacity - HopperLowThreshold));
             return job;
         }

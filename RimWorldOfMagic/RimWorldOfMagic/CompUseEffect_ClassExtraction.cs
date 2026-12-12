@@ -20,7 +20,9 @@ namespace TorannMagic
             else
             {
                 int essenceXP = 0;
-                if (compMagic != null && compMagic.IsMagicUser && compMagic.MagicUserXP != 0 && compMagic.MagicData != null)
+                bool hasMagic = compMagic != null && (compMagic.IsMagicUser || compMagic.ExistingMagicData != null);
+                if (hasMagic && compMagic.ExistingMagicData != null
+                    && (compMagic.MagicUserXP != 0 || compMagic.MagicData.AllMagicPowers.Any(p => p != null && p.learned)))
                 {
                     essenceXP += Rand.Range(300, 500);
                     for (int i = 0; i < compMagic.MagicData.MagicPowersStandalone.Count; i++)
@@ -41,7 +43,9 @@ namespace TorannMagic
                     GenPlace.TryPlaceThing(mes, this.parent.Position, this.parent.Map, ThingPlaceMode.Near);
                     essenceXP = 0;
                 }
-                if (compMight != null && compMight.IsMightUser && compMight.MightUserXP != 0 && compMight.MightData != null)
+                bool hasMight = compMight != null && (compMight.IsMightUser || compMight.ExistingMightData != null);
+                if (hasMight && compMight.ExistingMightData != null
+                    && (compMight.MightUserXP != 0 || compMight.MightData.AllMightPowers.Any(p => p != null && p.learned)))
                 {
                     essenceXP += Rand.Range(300, 500);
                     for (int i = 0; i < compMight.MightData.MightPowersStandalone.Count; i++)

@@ -40,14 +40,16 @@ namespace TorannMagic
                 return item.Spawned && item.Map == body.Map && recipe.artifact != null &&
                     rank >= recipe.rank && item.stackCount >= recipe.count;
             }
-            if (target.HasThing) return Eligible(target.Thing) ? target.Thing : null;
+            if (target.HasThing && !(target.Thing is Building) && !(target.Thing is Pawn))
+                return Eligible(target.Thing) ? target.Thing : null;
             return target.Cell.GetThingList(body.Map).FirstOrDefault(Eligible);
         }
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo target)
         {
-            return target.IsValid && target.Cell.InBounds(CasterPawn.Map) && !target.Cell.Fogged(CasterPawn.Map) &&
-                (root - target.Cell).LengthHorizontal < verbProps.range;
+            return CasterPawn?.Map != null && target.IsValid && target.Cell.InBounds(CasterPawn.Map) && !target.Cell.Fogged(CasterPawn.Map) &&
+                (root - target.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this) &&
+                (!Compatibility.AbilityTargeting.RequiresLineOfSight(this) || TryFindShootLineFromTo(root, target, out _));
         }
 
         protected override bool TryCastShot()

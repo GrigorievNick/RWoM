@@ -13,11 +13,11 @@ namespace TorannMagic
         public override float GetStatOffset(StatDef stat)
         {
             if (parent is Building_TechnoTurret turret)
-                return stat == StatDefOf.MaxHitPoints ? 10f * turret.SkillEfficiency : 0f;
+                return stat == StatDefOf.MaxHitPoints ? 30f * UnityEngine.Mathf.Clamp(turret.SkillEfficiency, 0, 5) : 0f;
             if (stat != StatDefOf.AccuracyTouch && stat != StatDefOf.AccuracyShort &&
                 stat != StatDefOf.AccuracyMedium && stat != StatDefOf.AccuracyLong) return 0f;
             return parent.TryGetComp<CompEquippable>()?.PrimaryVerb?.caster is Building_TechnoTurret source
-                ? .01f * source.SkillPower : 0f;
+                ? .03f * UnityEngine.Mathf.Clamp(source.SkillPower, 0, 5) : 0f;
         }
     }
 }

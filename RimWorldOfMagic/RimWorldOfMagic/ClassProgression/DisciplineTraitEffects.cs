@@ -51,7 +51,7 @@ namespace TorannMagic.ClassProgression
                 return DefDatabase<TraitDef>.GetNamedSilentFail("TM_TheShadow");
             if (path.Domain != DisciplineDomain.Might) return profile.legacyTrait;
             var name = LegacyMartialConversion.LegacyTraitName(path.ClassId);
-            return name == null ? null : DefDatabase<TraitDef>.GetNamedSilentFail(name);
+            return (name == null ? null : DefDatabase<TraitDef>.GetNamedSilentFail(name)) ?? profile.legacyTrait;
         }
 
         internal static IEnumerable<string> DescribeDiscipline(Pawn pawn, DisciplineProgress path)
@@ -106,6 +106,75 @@ namespace TorannMagic.ClassProgression
             return UnityEngine.Mathf.Clamp(training, 0, 3);
         }
 
+        private static readonly Dictionary<string, TraitDef> CachedTraitDefsByName = new Dictionary<string, TraitDef>(32, System.StringComparer.Ordinal);
+        private static int cachedTraitDefCount = -1;
+
+        private static TraitDef LookupTraitDef(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            int dbCount = DefDatabase<TraitDef>.AllDefsListForReading.Count;
+            if (dbCount != cachedTraitDefCount)
+            {
+                CachedTraitDefsByName.Clear();
+                cachedTraitDefCount = dbCount;
+            }
+            if (!CachedTraitDefsByName.TryGetValue(name, out TraitDef def))
+            {
+                def = DefDatabase<TraitDef>.GetNamedSilentFail(name);
+                if (def != null) CachedTraitDefsByName[name] = def;
+            }
+            return def;
+        }
+
+        internal static WorkTags AdditionalDisabledWorkTags(Pawn pawn, ClassProgressionState state)
+        {
+            var allTraits = pawn.story?.traits?.allTraits;
+            if (allTraits == null) return WorkTags.None;
+            var disciplines = state.Disciplines;
+            if (disciplines == null || disciplines.Count == 0) return WorkTags.None;
+            WorkTags result = WorkTags.None;
+            for (int i = 0; i < disciplines.Count; i++)
+            {
+                var path = disciplines[i];
+                if (path == null || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended) continue;
+                if (path.ClassId == "rwom.wanderer")
+                {
+                    if ((state.Vocation & Vocation.Mage) != 0 && path.Domain != DisciplineDomain.Might)
+                        Accumulate("TM_Wanderer");
+                    if ((state.Vocation & Vocation.Warrior) != 0 && path.Domain != DisciplineDomain.Magic)
+                        Accumulate("TM_Wayfarer");
+                    continue;
+                }
+                string name;
+                if (path.ClassId == "rwom.shadow" && path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
+                    name = "TM_TheShadow";
+                else if (CustomClassProgression.IsCustomProfileId(path.ClassId))
+                {
+                    var customCls = CustomClassProgression.FindClassByProfileId(path.ClassId);
+                    bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
+                        || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
+                    name = domainOk ? customCls?.classTrait?.defName : null;
+                }
+                else if (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0)
+                {
+                    name = LegacyMartialConversion.LegacyTraitName(path.ClassId);
+                    if (name == "Bladedancer" || name == "TM_Sniper" || name == "Ranger") continue;
+                }
+                else continue;
+                if (name != null) Accumulate(name);
+            }
+            return result;
+
+            void Accumulate(string traitName)
+            {
+                TraitDef def = LookupTraitDef(traitName);
+                if (def == null || def.disabledWorkTags == WorkTags.None) return;
+                for (int t = 0; t < allTraits.Count; t++)
+                    if (allTraits[t].def == def) return;
+                result |= def.disabledWorkTags;
+            }
+        }
+
         // Ranked blade, rifle and ranger paths compute their degree from training.
         // Ordinary martial paths use the same degree-zero definitions as classic pawns.
         internal static IEnumerable<TraitDef> AdditionalSources(Pawn pawn)
@@ -127,6 +196,13 @@ namespace TorannMagic.ClassProgression
                 }
                 if (path.ClassId == "rwom.shadow" && path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
                     name = "TM_TheShadow";
+                else if (CustomClassProgression.IsCustomProfileId(path.ClassId))
+                {
+                    var customCls = CustomClassProgression.FindClassByProfileId(path.ClassId);
+                    bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
+                        || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
+                    name = domainOk ? customCls?.classTrait?.defName : null;
+                }
                 else if (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0)
                 {
                     name = LegacyMartialConversion.LegacyTraitName(path.ClassId);
@@ -138,11 +214,12 @@ namespace TorannMagic.ClassProgression
 
             TraitDef Missing(string name)
             {
-                var def = DefDatabase<TraitDef>.GetNamedSilentFail(name);
+                var def = LookupTraitDef(name);
                 if (def == null || !seen.Add(def)) return null;
                 // A native trait also owns suppression; a discipline cannot revive it.
-                foreach (var trait in pawn.story.traits.allTraits)
-                    if (trait.def == def) return null;
+                var allTraits = pawn.story.traits.allTraits;
+                for (int i = 0; i < allTraits.Count; i++)
+                    if (allTraits[i].def == def) return null;
                 return def;
             }
         }

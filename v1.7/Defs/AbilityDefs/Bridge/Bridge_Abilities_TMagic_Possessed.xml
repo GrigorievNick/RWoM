@@ -18,7 +18,7 @@
       <isViolent>false</isViolent>
       <defaultProjectile>Projectile_SpiritPossession</defaultProjectile>
       <warmupTime>3</warmupTime>
-      <SecondsToRecharge>600.0</SecondsToRecharge>
+      <SecondsToRecharge>40</SecondsToRecharge>
       <range>8</range>
       <soundCast>TM_VibrationLow</soundCast>
       <muzzleFlashScale>0</muzzleFlashScale>
@@ -34,7 +34,7 @@
   <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
     <defName>TM_Bridge_Spiritdrain</defName>
     <label>Spirit Drain</label>
-    <description>Drains the spirit of a living being to restore spirit energy of the caster.</description>
+    <description>Fully restores spirit energy after a successful channel. The target moves and thinks 30% less effectively for one day. Draining the target again before it recovers puts it in a coma for 30 days.</description>
     <spellId>rwom.tm_spiritdrain</spellId>
     <iconPath>UI/spiritdrain</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>

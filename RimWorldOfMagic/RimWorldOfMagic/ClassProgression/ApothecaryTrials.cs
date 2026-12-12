@@ -123,16 +123,17 @@ namespace TorannMagic.ClassProgression
             ApothecaryMartialPath.Stock(power.Pawn) is Hediff_ApothecaryHerbs stock && stock.Severity>=stock.MaxSeverity*.20f;
         internal static Verb_ApothecaryAntitoxin For(Pawn body,MightAbility power) =>
             new Verb_ApothecaryAntitoxin{caster=body,Ability=power,verbProps=power.mightDef.MainVerb};
-        private static Hediff Episode(Pawn caster,Pawn target)
+        private static Hediff EpisodeFrom(IntVec3 root, Pawn caster, Pawn target)
         {
             var path=ApothecaryMartialPath.Path(ApothecaryMartialPath.Owner(caster));
             if(path==null || path.Stage<InitiationStage.Adept || caster?.Spawned!=true || caster.Dead || caster.Downed ||
                 target?.Spawned!=true || target.Map!=caster.Map || target.Dead || target.IsPrisoner ||
-                target.Faction!=caster.Faction || !caster.CanReachImmediate(target,PathEndMode.Touch)) return null;
+                target.Faction!=caster.Faction || !ReachabilityImmediate.CanReachImmediate(root,target,caster.Map,PathEndMode.Touch,caster)) return null;
             var illness=target.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.FoodPoisoning);
             return ApothecaryEpisodes.Available(illness) && illness.Severity>0 ? illness : null;
         }
-        public override bool CanHitTargetFrom(IntVec3 root,LocalTargetInfo target) => Episode(CasterPawn,target.Pawn)!=null;
+        private static Hediff Episode(Pawn caster,Pawn target) => caster != null ? EpisodeFrom(caster.Position,caster,target) : null;
+        public override bool CanHitTargetFrom(IntVec3 root,LocalTargetInfo target) => EpisodeFrom(root,CasterPawn,target.Pawn)!=null;
         protected override bool TryCastShot()
         {
             var p=CasterPawn;var owner=ApothecaryMartialPath.Owner(p);

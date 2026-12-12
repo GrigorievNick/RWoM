@@ -18,20 +18,40 @@ namespace TorannMagic
         private int pwrVal =0;
         private float arcaneDmg = 1f;
 
-        private static bool Supported(Thing target) => target?.Spawned == true && (target is Pawn living && !living.Dead ||
+        internal static bool Supported(Thing target) => target?.Spawned == true && (target is Pawn living && !living.Dead ||
             target is Corpse corpse && corpse.InnerPawn?.Dead == true && corpse.TryGetComp<CompRottable>() != null ||
             target.def.category == ThingCategory.Item && (Projectile_AccelerateTime.CanAgeItem(target) ||
                 target.TryGetComp<CompRottable>() != null && target.GetStatValue(StatDefOf.Nutrition) > 0));
 
-        private Thing ResolveTarget(LocalTargetInfo target)
+        internal static Thing ResolveTargetFromThings(Thing explicitThing, IReadOnlyList<Thing> cellThings)
         {
-            var map = CasterPawn?.Map;
-            if (map == null || !target.IsValid || !target.Cell.InBounds(map)) return null;
-            if (target.HasThing) return target.Thing.Map == map && Supported(target.Thing) ? target.Thing : null;
+            if (explicitThing != null)
+            {
+                if (Supported(explicitThing)) return explicitThing;
+                if (!(explicitThing is Building) || cellThings == null) return null;
+                Thing bestOnBuilding = null;
+                int bestPriority = int.MaxValue;
+                for (int i = 0; i < cellThings.Count; i++)
+                {
+                    var t = cellThings[i];
+                    if (!Supported(t)) continue;
+                    int prio = t is Pawn ? 0 : t is Corpse ? 1 : 2;
+                    if (prio < bestPriority)
+                    {
+                        bestPriority = prio;
+                        bestOnBuilding = t;
+                        if (prio == 0) break;
+                    }
+                }
+                return bestOnBuilding;
+            }
+
+            if (cellThings == null) return null;
             // A bare cell is sufficient only when it identifies one eligible target.
             Thing found = null;
-            foreach (var thing in target.Cell.GetThingList(map))
+            for (int i = 0; i < cellThings.Count; i++)
             {
+                var thing = cellThings[i];
                 if (!Supported(thing)) continue;
                 if (found != null) return null;
                 found = thing;
@@ -39,12 +59,25 @@ namespace TorannMagic
             return found;
         }
 
+        internal static Thing ResolveOrderTarget(Map map, LocalTargetInfo target)
+        {
+            if (map == null || !target.IsValid || !target.Cell.InBounds(map)) return null;
+            if (target.HasThing && target.Thing.Map != map) return null;
+            if (target.HasThing && Supported(target.Thing)) return target.Thing;
+            if (map.thingGrid == null) return null;
+            return ResolveTargetFromThings(target.HasThing ? target.Thing : null, target.Cell.GetThingList(map));
+        }
+
+        private Thing ResolveTarget(LocalTargetInfo target)
+            => ResolveOrderTarget(CasterPawn?.Map, target);
+
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo target)
         {
-            if (ResolveTarget(target) == null) return false;
-            if (target.Thing == caster) return verbProps.targetParams.canTargetSelf;
+            var resolved = ResolveTarget(target);
+            if (resolved == null) return false;
+            if (resolved == caster) return verbProps.targetParams.canTargetSelf;
             var map = CasterPawn.Map;
-            return !target.Cell.Fogged(map) && target.Cell.Walkable(map) &&
+            return !target.Cell.Fogged(map) && (target.Cell.Walkable(map) || target.Cell.GetEdifice(map) is Building_Storage) &&
                 (root - target.Cell).LengthHorizontal < verbProps.range && TryFindShootLineFromTo(root,target,out _);
         }
 

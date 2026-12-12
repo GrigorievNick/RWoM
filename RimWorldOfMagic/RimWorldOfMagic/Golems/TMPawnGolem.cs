@@ -269,114 +269,123 @@ namespace TorannMagic.Golems
 
         }
 
+        private static readonly Dictionary<(string path, int rot, int level), Material> UpgradeMaterialCache =
+            new Dictionary<(string path, int rot, int level), Material>();
+
+        private static Material GetCachedUpgradeMaterial(string graphicsPath, int rotInt, int level)
+        {
+            var key = (graphicsPath, rotInt, level);
+            if (UpgradeMaterialCache.TryGetValue(key, out Material cached))
+            {
+                return cached;
+            }
+            string dirSuffix = rotInt switch
+            {
+                0 => "_north",
+                1 => "_east",
+                2 => "_south",
+                _ => "_west"
+            };
+            string levelSuffix = level > 0 ? level.ToString() : "";
+            Material resolved = MaterialPool.MatFrom("Golems/" + graphicsPath + dirSuffix + levelSuffix, ShaderDatabase.Transparent, Color.white);
+            UpgradeMaterialCache[key] = resolved;
+            return resolved;
+        }
+
         List<GolemDrawClass> removeGDC = new List<GolemDrawClass>();
+        List<DrawMesh> removeDrawMesh = new List<DrawMesh>();
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             base.DrawAt(drawLoc, flip);
-            List<DrawMesh> tmpMesh = new List<DrawMesh>();
-            foreach(DrawMesh mesh in drawQueue)
+            if (drawQueue.Count > 0)
             {
-                mesh.Draw();
-                if(mesh.age > mesh.Duration)
+                removeDrawMesh.Clear();
+                foreach (DrawMesh mesh in drawQueue)
                 {
-                    tmpMesh.Add(mesh);
+                    mesh.Draw();
+                    if (mesh.age > mesh.Duration)
+                    {
+                        removeDrawMesh.Add(mesh);
+                    }
+                }
+                for (int i = 0; i < removeDrawMesh.Count; i++)
+                {
+                    drawQueue.Remove(removeDrawMesh[i]);
                 }
             }
-            foreach(DrawMesh m in tmpMesh)
-            {
-                drawQueue.Remove(m);
-            }
-            foreach (TM_GolemUpgrade gu in Golem.Upgrades)
+            CompGolem compGolem = Golem;
+            foreach (TM_GolemUpgrade gu in compGolem.Upgrades)
             {
                 if (gu.currentLevel > 0)
                 {
-                    if(!(Drafted || CurJobDef == JobDefOf.AttackMelee || CurJobDef == TorannMagicDefOf.JobDriver_GolemAttackStatic) && !gu.golemUpgradeDef.drawUndrafted)
-                    {
-                        continue;
-                    }                    
-                    if(gu.golemUpgradeDef.drawOnlyWhenActive && Golem.ActiveAbility != null && gu.golemUpgradeDef.ability != Golem.ActiveAbility.golemAbilityDef)
+                    if (!(Drafted || CurJobDef == JobDefOf.AttackMelee || CurJobDef == TorannMagicDefOf.JobDriver_GolemAttackStatic) && !gu.golemUpgradeDef.drawUndrafted)
                     {
                         continue;
                     }
-                    if(gu.golemUpgradeDef.drawThing == null && gu.golemUpgradeDef.graphicsPath == null)
+                    if (gu.golemUpgradeDef.drawOnlyWhenActive && compGolem.ActiveAbility != null && gu.golemUpgradeDef.ability != compGolem.ActiveAbility.golemAbilityDef)
+                    {
+                        continue;
+                    }
+                    if (gu.golemUpgradeDef.drawThing == null && gu.golemUpgradeDef.graphicsPath == null)
                     {
                         continue;
                     }
                     Material mat = null;
                     Vector3 vecOffset = new Vector3(0f, 0f, 0f);
-                    string graphicLevel = "";
-                    if(gu.golemUpgradeDef.levelIncrementsGraphics)
+                    int matLevel = gu.golemUpgradeDef.levelIncrementsGraphics ? gu.currentLevel : 0;
+                    Rot4 rot = this.Rotation;
+                    if (rot == Rot4.North)
                     {
-                        graphicLevel = gu.currentLevel.ToString();
-                    }
-                    
-                    if (this.Rotation == Rot4.North)
-                    {
-                        if (!gu.golemUpgradeDef.drawNorth)
-                        {
-                            continue;
-                        }
+                        if (!gu.golemUpgradeDef.drawNorth) continue;
                         if (gu.golemUpgradeDef.graphicsPath != null)
                         {
-                            mat = MaterialPool.MatFrom("Golems/" + gu.golemUpgradeDef.graphicsPath + "_north" + graphicLevel, ShaderDatabase.Transparent, Color.white);
+                            mat = GetCachedUpgradeMaterial(gu.golemUpgradeDef.graphicsPath, 0, matLevel);
                         }
                         vecOffset = gu.golemUpgradeDef.drawOffsetNorth;
                     }
-                    else if (this.Rotation == Rot4.West)
+                    else if (rot == Rot4.West)
                     {
-                        if (!gu.golemUpgradeDef.drawWest)
-                        {
-                            continue;
-                        }
+                        if (!gu.golemUpgradeDef.drawWest) continue;
                         if (gu.golemUpgradeDef.graphicsPath != null)
                         {
-                            mat = MaterialPool.MatFrom("Golems/" + gu.golemUpgradeDef.graphicsPath + "_west" + graphicLevel, ShaderDatabase.Transparent, Color.white);
+                            mat = GetCachedUpgradeMaterial(gu.golemUpgradeDef.graphicsPath, 3, matLevel);
                         }
                         vecOffset = gu.golemUpgradeDef.drawOffsetWest;
                     }
-                    else if (this.Rotation == Rot4.East)
+                    else if (rot == Rot4.East)
                     {
-                        if (!gu.golemUpgradeDef.drawEast)
-                        {
-                            continue;
-                        }
+                        if (!gu.golemUpgradeDef.drawEast) continue;
                         if (gu.golemUpgradeDef.graphicsPath != null)
                         {
-                            mat = MaterialPool.MatFrom("Golems/" + gu.golemUpgradeDef.graphicsPath + "_east" + graphicLevel, ShaderDatabase.Transparent, Color.white);
+                            mat = GetCachedUpgradeMaterial(gu.golemUpgradeDef.graphicsPath, 1, matLevel);
                         }
                         vecOffset = gu.golemUpgradeDef.drawOffsetEast;
                     }
                     else
                     {
-                        if (!gu.golemUpgradeDef.drawSouth)
-                        {
-                            continue;
-                        }
+                        if (!gu.golemUpgradeDef.drawSouth) continue;
                         if (gu.golemUpgradeDef.graphicsPath != null)
                         {
-                            mat = MaterialPool.MatFrom("Golems/" + gu.golemUpgradeDef.graphicsPath + "_south" + graphicLevel, ShaderDatabase.Transparent, Color.white);
+                            mat = GetCachedUpgradeMaterial(gu.golemUpgradeDef.graphicsPath, 2, matLevel);
                         }
                         vecOffset = gu.golemUpgradeDef.drawOffsetSouth;
                     }
                     float rotation = 0f;
-                    if(gu.golemUpgradeDef.drawThing != null)
+                    if (gu.golemUpgradeDef.drawThing != null)
                     {
                         mat = gu.golemUpgradeDef.drawThing.DrawMatSingle;
                     }
-                    if(gu.golemUpgradeDef.shouldRotate && Golem.AbilityTarget != null)
+                    if (gu.golemUpgradeDef.shouldRotate && compGolem.AbilityTarget != null)
                     {
-                        rotation = TM_Calc.GetVector(DrawPos, Golem.AbilityTarget.CenterVector3).ToAngleFlat();
+                        rotation = TM_Calc.GetVector(DrawPos, compGolem.AbilityTarget.CenterVector3).ToAngleFlat();
                     }
-                    if(mat == null)
+                    if (mat == null)
                     {
                         continue;
                     }
 
-                    Vector3 vector = this.DrawPos;
-                    //vector.y = Altitudes.AltitudeFor(AltitudeLayer.Pawn); had to remove for v1.5, seems to have broken drawing
-                    vector += vecOffset;
-
+                    Vector3 vector = this.DrawPos + vecOffset;
                     Vector3 s = new Vector3(gu.golemUpgradeDef.drawSize, this.DrawPos.y, gu.golemUpgradeDef.drawSize);
                     Matrix4x4 matrix = default(Matrix4x4);
                     Quaternion q = Quaternion.AngleAxis(rotation, Vector3.up);
@@ -384,38 +393,39 @@ namespace TorannMagic.Golems
                     matrix.SetTRS(vector, q, s);
                     Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0);
                 }
-            }            
-            removeGDC.Clear();
-            foreach(GolemDrawClass gdc in drawTempMesh)
-            {
-                float fadedBrightness = GetFadedBrightness(gdc.startTick, gdc.duration);
-                DrawBolt(gdc.mesh, gdc.mat, gdc.startPos, gdc.angle, fadedBrightness);
-                if(Find.TickManager.TicksGame >= (gdc.startTick + gdc.duration))
-                {
-                    removeGDC.Add(gdc);
-                }
             }
-            foreach(GolemDrawClass gdc_rem in removeGDC)
+            if (drawTempMesh.Count > 0)
             {
-                drawTempMesh.Remove(gdc_rem);
+                removeGDC.Clear();
+                foreach (GolemDrawClass gdc in drawTempMesh)
+                {
+                    float fadedBrightness = GetFadedBrightness(gdc.startTick, gdc.duration);
+                    DrawBolt(gdc.mesh, gdc.mat, gdc.startPos, gdc.angle, fadedBrightness);
+                    if (Find.TickManager.TicksGame >= (gdc.startTick + gdc.duration))
+                    {
+                        removeGDC.Add(gdc);
+                    }
+                }
+                for (int i = 0; i < removeGDC.Count; i++)
+                {
+                    drawTempMesh.Remove(removeGDC[i]);
+                }
             }
 
-            if(ModOptions.Settings.Instance.showDormantFrames || showDormantPosition)
+            if (ModOptions.Settings.Instance.showDormantFrames || showDormantPosition)
             {
-                if(frameMatInt != null)
+                if (frameMatInt != null)
                 {
-                    
-                    Vector3 vector = this.Golem.dormantPosition.ToVector3Shifted();
-                    vector.y = Altitudes.AltitudeFor(AltitudeLayer.Blueprint);                    
-                    Vector3 s = new Vector3(Golem.dormantThing.def.graphicData.drawSize.x, this.DrawPos.y, Golem.dormantThing.def.graphicData.drawSize.y);
+                    Vector3 vector = compGolem.dormantPosition.ToVector3Shifted();
+                    vector.y = Altitudes.AltitudeFor(AltitudeLayer.Blueprint);
+                    Vector3 s = new Vector3(compGolem.dormantThing.def.graphicData.drawSize.x, this.DrawPos.y, compGolem.dormantThing.def.graphicData.drawSize.y);
                     Matrix4x4 matrix = default(Matrix4x4);
-                    Quaternion q = Quaternion.identity;
-                    matrix.SetTRS(vector, q, s);
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, frameMatInt, 0);  
+                    matrix.SetTRS(vector, Quaternion.identity, s);
+                    Graphics.DrawMesh(MeshPool.plane10, matrix, frameMatInt, 0);
                 }
-                else if(Golem.Golem.GetGolemFrameMat(this) != null)
+                else if (compGolem.Golem.GetGolemFrameMat(this) != null)
                 {
-                    frameMatInt = Golem.Golem.GetGolemFrameMat(this);
+                    frameMatInt = compGolem.Golem.GetGolemFrameMat(this);
                 }
             }
 
@@ -433,25 +443,21 @@ namespace TorannMagic.Golems
         public float GetFadedBrightness(int startTick, int endTick)
         {
             return 1f + ((float)(startTick - Find.TickManager.TicksGame) / (float)(endTick));
-            
+
         }
 
         public virtual void GolemPostDraw()
         {
             if (this.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BurningFuryHD, false))
             {
-                float num = Mathf.Lerp(1.2f, 1.55f, 1f);
                 Vector3 vector = this.Drawer.DrawPos;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
 
-                float angle = (float)Rand.Range(0, 360);
+                float angle = ((uint)Gen.HashCombineInt(this.thingIDNumber, Time.frameCount) % 360u);
                 Vector3 s = new Vector3(1.8f, 1f, 1.8f);
                 Matrix4x4 matrix = default(Matrix4x4);
                 matrix.SetTRS(vector, Quaternion.AngleAxis(angle, Vector3.up), s);
-                if (this.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BurningFuryHD))
-                {
-                    Graphics.DrawMesh(MeshPool.plane10, matrix, TM_RenderQueue.burningFuryMat, 0);
-                }
+                Graphics.DrawMesh(MeshPool.plane10, matrix, TM_RenderQueue.burningFuryMat, 0);
             }
         }
 

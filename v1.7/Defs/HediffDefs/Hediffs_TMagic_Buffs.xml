@@ -234,6 +234,7 @@
 	
   <HediffDef>
     <defName>TM_SoothingBreeze_AuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Soothing Aura</label>
 	<description>An aura that generates and bestows a soothing presence on nearby pawns.</description>
@@ -436,6 +437,7 @@
   
   <HediffDef>
     <defName>TM_InnerFire_AuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Aura of Warmth</label>
 	<description>An aura that generates and bestows warmth and confidence.</description>
@@ -573,6 +575,7 @@
   
   <HediffDef>
     <defName>TM_RayOfHope_AuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Aura of Hope</label>
 	<description>An aura that generates and bestows an uplifting presence.</description>
@@ -981,6 +984,7 @@
   
   <HediffDef>
     <defName>TM_Shadow_AuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Shadow Aura</label>
 	<description>An aura that generates and bestows a shadowy presence.</description>
@@ -1459,6 +1463,7 @@
     <!-- Ranger Pet Bond -->
   <HediffDef>
     <defName>TM_RangerBondHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Ranger Bond</label>
 	<description>Represents the bond this animal shares with a Ranger. Increases physical attributes and enhances healing.</description>
@@ -1781,6 +1786,7 @@
   
    <HediffDef>
     <defName>TM_HediffFortitude</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Fortitude</label>
 	<description>Mitigates all damage by a set amount.</description>
@@ -1964,6 +1970,7 @@
   
   <HediffDef>
     <defName>TM_BladeArtHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Bladedancer</label>
 	<description>Bladedancer stat boon.</description>
@@ -2062,6 +2069,7 @@
   
   <HediffDef>
     <defName>TM_BowTrainingHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Bow Mastery</label>
 	<description>Ranger stat and bow enhancement boon.</description>
@@ -2406,6 +2414,7 @@
   
   <HediffDef>
     <defName>TM_BlurHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Blur</label>
 	<description>Manipulates possibility to avoid damage.</description>
@@ -2461,6 +2470,7 @@
   
   <HediffDef ParentName="MediumBuffBase">
     <defName>TM_MageLightHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
     <label>Magelight</label>
 	<description>A small light sustained by magic.</description>

@@ -30,6 +30,15 @@ namespace TorannMagic
             return Danger.Deadly;
         }
 
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            if (pawn == null || pawn.Drafted || pawn.health?.hediffSet == null)
+                return true;
+            Hediff aura = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_CommanderAuraHD);
+            HediffComp_CommanderAura hdComp = aura?.TryGetComp<HediffComp_CommanderAura>();
+            return hdComp == null || hdComp.nextSpeechTick >= Find.TickManager.TicksGame;
+        }
+
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
         {
             Pawn pawn2 = t as Pawn;

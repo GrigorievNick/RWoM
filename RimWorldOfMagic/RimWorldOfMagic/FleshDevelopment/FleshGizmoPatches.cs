@@ -17,7 +17,21 @@ namespace TorannMagic.FleshDevelopment
 
         private static IEnumerable<Gizmo> Append(Pawn pawn, IEnumerable<Gizmo> original)
         {
-            foreach (var gizmo in original) yield return gizmo;
+            var compMagic = (pawn != null && pawn.Faction?.IsPlayer == true && !pawn.Dead) ? pawn.GetCompAbilityUserMagic() : null;
+            bool isUndeadOwner = compMagic != null && compMagic.IsMagicUser && FleshRepository.HasAnyAliveOwnedConstruct(pawn);
+            string ownerSummary = isUndeadOwner ? FleshPresentation.OwnerUndeadSummary(pawn) : null;
+            string dismissLabel = isUndeadOwner && TorannMagicDefOf.TM_DismissUndead != null ? TorannMagicDefOf.TM_DismissUndead.label : null;
+
+            foreach (var gizmo in original)
+            {
+                if (isUndeadOwner && !string.IsNullOrEmpty(ownerSummary) && gizmo is Command cmd
+                    && !string.IsNullOrEmpty(dismissLabel) && cmd.defaultLabel == dismissLabel
+                    && (cmd.defaultDesc == null || !cmd.defaultDesc.Contains(ownerSummary)))
+                {
+                    cmd.defaultDesc = string.IsNullOrEmpty(cmd.defaultDesc) ? ownerSummary : (cmd.defaultDesc + "\n\n" + ownerSummary);
+                }
+                yield return gizmo;
+            }
             if (pawn == null || pawn.Faction?.IsPlayer != true || pawn.Dead) yield break;
             if (FleshPresentation.Eligible(pawn)) {
                 yield return new Gizmo_FleshThirst(pawn);
@@ -38,7 +52,16 @@ namespace TorannMagic.FleshDevelopment
                             defaultDesc = "TM_Flesh_AutoDevourDesc".Translate(),
                             icon = command.icon,
                             isActive = () => progress.AutoDevour,
-                            toggleAction = () => progress.AutoDevour = !progress.AutoDevour,
+                            toggleAction = () => FleshActions.SetAutoDevour(pawn, !progress.AutoDevour),
+                            activateIfAmbiguous = false
+                        };
+                        yield return new Command_Toggle
+                        {
+                            defaultLabel = "TM_Flesh_ProtectValuable".Translate(),
+                            defaultDesc = "TM_Flesh_ProtectValuableDesc".Translate(),
+                            icon = Icon("04-harden-skin"),
+                            isActive = () => progress.ProtectValuableCorpses,
+                            toggleAction = () => FleshActions.SetProtectValuable(pawn, !progress.ProtectValuableCorpses),
                             activateIfAmbiguous = false
                         };
                         if (pawn.RaceProps.Humanlike && pawn.equipment != null)
@@ -49,7 +72,7 @@ namespace TorannMagic.FleshDevelopment
                                 defaultDesc = "TM_Flesh_AutoEquipDesc".Translate(),
                                 icon = Icon("07-mighty-flesh"),
                                 isActive = () => progress.AutoEquip,
-                                toggleAction = () => progress.AutoEquip = !progress.AutoEquip,
+                                toggleAction = () => FleshActions.SetAutoEquip(pawn, !progress.AutoEquip),
                                 activateIfAmbiguous = false
                             };
                         }
@@ -61,15 +84,50 @@ namespace TorannMagic.FleshDevelopment
                     defaultLabel = "TM_Flesh_Title".Translate(), defaultDesc = "TM_Flesh_Open".Translate(),
                     icon = Icon("10-flesh-grimoire"), action = () => FleshPresentation.Open(pawn)
                 };
-            var compMagic = pawn.GetCompAbilityUserMagic();
-            if (compMagic != null && compMagic.IsMagicUser
-                && PawnsFinder.AllMapsWorldAndTemporary_Alive.Any(p => FleshRepository.Owner(p) == pawn && FleshRepository.TryGet(p) != null))
-                yield return new Command_Action {
-                    defaultLabel = "TM_Flesh_StopAll".Translate(), defaultDesc = "TM_Flesh_StopDesc".Translate(),
-                    icon = Icon("11-stop-feast"), action = () => FleshActions.StopAll(pawn)
+            if (isUndeadOwner)
+            {
+                string summarySuffix = string.IsNullOrEmpty(ownerSummary) ? string.Empty : ("\n\n" + ownerSummary);
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "TM_Flesh_OwnerAutoDevour".Translate(),
+                    defaultDesc = "TM_Flesh_OwnerAutoDevourDesc".Translate() + summarySuffix,
+                    icon = Icon("01-devour-flesh"),
+                    isActive = () => FleshActions.AnyOwnedAutoDevour(pawn),
+                    toggleAction = () => FleshActions.SetAllAutoDevour(pawn, !FleshActions.AnyOwnedAutoDevour(pawn)),
+                    activateIfAmbiguous = false
                 };
+                yield return new Command_Toggle
+                {
+                    defaultLabel = "TM_Flesh_ProtectValuable".Translate(),
+                    defaultDesc = "TM_Flesh_ProtectValuableDesc".Translate() + summarySuffix,
+                    icon = Icon("04-harden-skin"),
+                    isActive = () => FleshActions.AnyOwnedProtectValuable(pawn),
+                    toggleAction = () => FleshActions.SetAllProtectValuable(pawn, !FleshActions.AnyOwnedProtectValuable(pawn)),
+                    activateIfAmbiguous = false
+                };
+                var stopCmd = new Command_Action
+                {
+                    defaultLabel = "TM_Flesh_StopAll".Translate(),
+                    defaultDesc = "TM_Flesh_StopAllDesc".Translate() + summarySuffix,
+                    icon = Icon("11-stop-feast"),
+                    action = () => FleshActions.StopAll(pawn)
+                };
+                if (!FleshActions.HasActiveOwnedFeastOrDevour(pawn))
+                    stopCmd.Disable("TM_Flesh_NoActiveFeast".Translate());
+                yield return stopCmd;
+            }
         }
 
-        internal static Texture2D Icon(string name) => ContentFinder<Texture2D>.Get("UI/FleshDevelopment/" + name, true);
+        private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>(System.StringComparer.Ordinal);
+
+        internal static Texture2D Icon(string name)
+        {
+            if (!IconCache.TryGetValue(name, out Texture2D tex) || tex == null)
+            {
+                tex = ContentFinder<Texture2D>.Get("UI/FleshDevelopment/" + name, true);
+                IconCache[name] = tex;
+            }
+            return tex;
+        }
     }
 }

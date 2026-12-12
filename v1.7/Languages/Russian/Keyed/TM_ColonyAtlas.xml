@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Атлас Развития</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас Развития</TM_Atlas_StatPartLabel>
@@ -8,25 +8,20 @@
   <TM_Atlas_FitAll>Всё дерево</TM_Atlas_FitAll>
   <TM_Atlas_Center>Центр</TM_Atlas_Center>
   <TM_Atlas_SearchHint>Поиск бонуса...</TM_Atlas_SearchHint>
-  <TM_Atlas_ControlsHint>Перетаскивание: обзор  |  Колёсико: масштаб  |  ЛКМ: открыть узел</TM_Atlas_ControlsHint>
+  <TM_Atlas_ControlsHint>Перетаскивание: обзор  |  Колёсико: масштаб  |  ЛКМ: открыть / улучшить узел</TM_Atlas_ControlsHint>
   <TM_Atlas_Origin>Сердце Колонии</TM_Atlas_Origin>
   <TM_Atlas_OriginDesc>Стартовый центр Атласа Развития колонии.</TM_Atlas_OriginDesc>
   <TM_Atlas_ActiveBonuses>Активные бонусы колонии</TM_Atlas_ActiveBonuses>
   <TM_Atlas_NoBonusesYet>Открывайте узлы от Сердца Колонии с помощью «Заметок о развитии», создаваемых на столе переписчика или получаемых за задания.</TM_Atlas_NoBonusesYet>
-  <TM_Atlas_ResetAll>Сбросить Атлас (вернуть Заметки)</TM_Atlas_ResetAll>
-  <TM_Atlas_ResetConfirm>Сбросить все открытые узлы Атласа Развития и вернуть потраченные «Заметки о развитии»?</TM_Atlas_ResetConfirm>
   <TM_Atlas_Cost>Цена</TM_Atlas_Cost>
   <TM_Atlas_ClickUnlock>ЛКМ — открыть</TM_Atlas_ClickUnlock>
   <TM_Atlas_NeedNotes>Недостаточно Заметок</TM_Atlas_NeedNotes>
   <TM_Atlas_NeedAdjacent>Нужен соседний узел</TM_Atlas_NeedAdjacent>
   <TM_Atlas_Status_Unlocked>Открыто</TM_Atlas_Status_Unlocked>
-  <TM_Atlas_Status_RefundHint>Открыто (ПКМ — вернуть Заметки)</TM_Atlas_Status_RefundHint>
-
   <TM_Atlas_Tier_Origin>Исток</TM_Atlas_Tier_Origin>
   <TM_Atlas_Tier_Minor>Малый узел</TM_Atlas_Tier_Minor>
   <TM_Atlas_Tier_Notable>Значимый узел</TM_Atlas_Tier_Notable>
   <TM_Atlas_Tier_Keystone>Ключевая веха</TM_Atlas_Tier_Keystone>
-
   <TM_Atlas_Branch_Origin>Сердце Колонии</TM_Atlas_Branch_Origin>
   <TM_Atlas_Branch_Warfare>Война и Мощь</TM_Atlas_Branch_Warfare>
   <TM_Atlas_Branch_Craft>Ремесло</TM_Atlas_Branch_Craft>
@@ -34,7 +29,6 @@
   <TM_Atlas_Branch_Vitality>Выносливость</TM_Atlas_Branch_Vitality>
   <TM_Atlas_Branch_Nature>Природа</TM_Atlas_Branch_Nature>
   <TM_Atlas_Branch_Medicine>Медицина</TM_Atlas_Branch_Medicine>
-
   <!-- Stat labels -->
   <TM_Atlas_Stat_MeleeDamage>урон в ближнем бою</TM_Atlas_Stat_MeleeDamage>
   <TM_Atlas_Stat_RangedDamage>урон в дальнем бою</TM_Atlas_Stat_RangedDamage>
@@ -82,7 +76,6 @@
   <TM_Atlas_Stat_SurgerySuccessChance>шанс успеха операций</TM_Atlas_Stat_SurgerySuccessChance>
   <TM_Atlas_Stat_MentalBreakThreshold>психическая устойчивость</TM_Atlas_Stat_MentalBreakThreshold>
   <TM_Atlas_Stat_ToxicResistance>стойкость к токсинам</TM_Atlas_Stat_ToxicResistance>
-
   <!-- Keystones RU -->
   <TM_Atlas_Keystone_war_0>Владыка Клинков</TM_Atlas_Keystone_war_0>
   <TM_Atlas_Keystone_war_1>Тайная Баллистика</TM_Atlas_Keystone_war_1>
@@ -102,7 +95,6 @@
   <TM_Atlas_Keystone_med_0>Милость Архицелителя</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Бессмертная Живучесть</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Бастион Покоя</TM_Atlas_Keystone_med_2>
-
   <!-- Саб-кластеры интеграций -->
   <TM_Atlas_Cluster_CE>Баллистика и выучка</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Пси-резонанс</TM_Atlas_Cluster_VPE>
@@ -112,7 +104,6 @@
   <TM_Atlas_Cluster_GiddyUp>Искусство кавалерии</TM_Atlas_Cluster_GiddyUp>
   <TM_Atlas_Cluster_Sidearms>Мастер арсенала</TM_Atlas_Cluster_Sidearms>
   <TM_Atlas_Cluster_Jewelry>Гильдия ювелиров</TM_Atlas_Cluster_Jewelry>
-
   <TM_Atlas_ExtStat_CarryWeight>переносимый вес (CE)</TM_Atlas_ExtStat_CarryWeight>
   <TM_Atlas_ExtStat_CarryBulk>переносимый объём (CE)</TM_Atlas_ExtStat_CarryBulk>
   <TM_Atlas_ExtStat_ReloadSpeed>скорость перезарядки</TM_Atlas_ExtStat_ReloadSpeed>
@@ -130,4 +121,13 @@
   <TM_Atlas_ExtStat_MountSpeed>скорость приручённых скакунов</TM_Atlas_ExtStat_MountSpeed>
   <TM_Atlas_ExtStat_MountArmor>броня приручённых скакунов</TM_Atlas_ExtStat_MountArmor>
   <TM_Atlas_ExtStat_MountCarry>грузоподъёмность скакунов</TM_Atlas_ExtStat_MountCarry>
+  <TM_Atlas_Width>Ширина</TM_Atlas_Width>
+  <TM_AtlasWidthSlider>Ширина окна Атласа колонии</TM_AtlasWidthSlider>
+  <TM_AtlasWidthSliderDesc>Регулирует горизонтальную ширину окна Атласа колонии (от 35% до 100% ширины экрана). Удобно для ультрашироких мониторов.</TM_AtlasWidthSliderDesc>
+  <TM_Atlas_ClickUpgrade>ЛКМ — улучшить</TM_Atlas_ClickUpgrade>
+  <TM_Atlas_Status_Maxed>Максимальный уровень ({0}/{1})</TM_Atlas_Status_Maxed>
+  <TM_Atlas_LevelShort>Ур.</TM_Atlas_LevelShort>
+  <TM_Atlas_MaxScalingHint>Макс. Ур. {0}: ×{1} к бонусу (+50% базы за доп. ур.)</TM_Atlas_MaxScalingHint>
+  <TM_Atlas_TotalRanks>Суммарный ранг узлов</TM_Atlas_TotalRanks>
+  <TM_Atlas_NotesSpent>Вложено Заметок</TM_Atlas_NotesSpent>
 </LanguageData>

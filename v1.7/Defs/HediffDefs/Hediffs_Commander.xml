@@ -3,6 +3,7 @@
   
   <HediffDef >
     <defName>TM_ProvisionerAuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Provisioner Aura</label>
 	<description>Improves the availability of provisions for nearby pawns.</description>
@@ -29,6 +30,7 @@
   
   <HediffDef >
     <defName>TM_TaskMasterAuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Task Master Aura</label>
 	<description>Manages the tasks and priorities of nearby pawns, increasing diligence but reduces mood.</description>
@@ -55,6 +57,7 @@
   
   <HediffDef >
     <defName>TM_CommanderAuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Commander Aura</label>
 	<description>Inspires nearby pawns with charisma and leadership.</description>
@@ -296,6 +299,7 @@
   
   <HediffDef >
     <defName>TM_HTLShieldHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>HTL Shield</label>
 	<description>Increased fortitude from being ordered to hold the line.</description>

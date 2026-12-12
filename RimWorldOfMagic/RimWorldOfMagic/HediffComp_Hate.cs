@@ -10,6 +10,8 @@ namespace TorannMagic
     [StaticConstructorOnStartup]
     public class HediffComp_Hate : HediffComp
     {
+        private static readonly AccessTools.FieldRef<Projectile, Vector3> ProjectileOriginRef =
+            AccessTools.FieldRefAccess<Projectile, Vector3>("origin");
 
         private bool initialized = false;
         private bool removeNow = false;
@@ -62,7 +64,7 @@ namespace TorannMagic
             CompAbilityUserMight comp = this.Pawn.GetCompAbilityUserMight();
             this.stats = new List<StatModifier>();
             this.stats.Clear();
-            if (spawned && comp != null && (comp.IsMightUser || ClassProgression.DeathKnightMartialPath.IsKnight(Pawn)))
+            if (spawned && comp != null && (comp.IsMightUser || ClassProgression.DeathKnightMartialPath.IsKnight(Pawn) || ClassProgression.PortableClassPassives.Has(Pawn, TorannMagicDefOf.TM_Shroud)))
             {
                 hatePwr = comp.MightData.MightPowerSkill_Shroud.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Shroud_pwr")?.level ?? 0;
                 hateVer = comp.MightData.MightPowerSkill_Shroud.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Shroud_ver")?.level ?? 0;
@@ -227,17 +229,25 @@ namespace TorannMagic
 
         private void AbsorbProjectiles(Pawn body)
         {
-            List<IntVec3> shroudCells = GenRadial.RadialCellsAround(body.Position, (1.4f + (this.parent.Severity / 100)), true).ToList();
-            for (int i = 0; i < shroudCells.Count(); i++)
+            if (body?.Map?.thingGrid == null) return;
+            if (body.Map.spawnedThings != null && body.Map.spawnedThings.Count > 64 && body.Map.listerThings != null
+                && body.Map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Count == 0)
             {
-                if (!shroudCells[i].InBounds(body.Map)) continue;
-                List<Thing> cellList = shroudCells[i].GetThingList(body.Map);
+                return;
+            }
+            IntVec3 center = body.Position;
+            int shroudCount = GenRadial.NumCellsInRadius(1.4f + (this.parent.Severity / 100f));
+            for (int i = 0; i < shroudCount; i++)
+            {
+                IntVec3 cell = center + GenRadial.RadialPattern[i];
+                if (!cell.InBounds(body.Map)) continue;
+                List<Thing> cellList = cell.GetThingList(body.Map);
                 for (int j = 0; j < cellList.Count; j++)
                 {
                     Projectile projectile = cellList[j] as Projectile;
                     if (projectile != null)
                     {
-                        Vector3 projectileOrigin = Traverse.Create(root: projectile).Field(name: "origin").GetValue<Vector3>();
+                        Vector3 projectileOrigin = ProjectileOriginRef(projectile);
                         Thing launcher = projectile.Launcher;
                         float projectileDamage = projectile.def.defName == "Spark" ? 1f : projectile.DamageAmount;
                         if (projectileDamage > 0 && launcher != null && launcher != body && (projectileOrigin - body.DrawPos).MagnitudeHorizontal() > 8 && Rand.Chance(.3f + (.06f * this.hateVer)))

@@ -33,50 +33,55 @@ namespace TorannMagic.Golems
 
         public static IEnumerable<Thing> PotentialAvailableWorkThingsForJob(Pawn p, JobDef job)
         {
-            if(job == TorannMagicDefOf.JobDriver_MechaMine)
+            Map map = p?.Map;
+            if (map == null) return null;
+            if (job == TorannMagicDefOf.JobDriver_MechaMine)
             {
-                IEnumerable<Thing> tmpThings = from t in p.Map.listerThings.AllThings
-                                               where (t.def.mineable && !t.Fogged() && !t.IsForbidden(p) && t.Map.designationManager.AllDesignationsAt(t.Position).Any((Designation x) => x.def == DesignationDefOf.Mine))
-                                               select t;               
-                return tmpThings;   
+                List<Thing> mineThings = new List<Thing>();
+                foreach (Designation des in map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.Mine))
+                {
+                    IntVec3 cell = des.target.Cell;
+                    if (!cell.InBounds(map) || cell.Fogged(map)) continue;
+                    Thing mineable = cell.GetFirstMineable(map);
+                    if (mineable != null && mineable.def.mineable && !mineable.IsForbidden(p))
+                    {
+                        mineThings.Add(mineable);
+                    }
+                }
+                return mineThings;
             }
-            //if(job == TorannMagicDefOf.JobDriver_FleshHarvest)
-            //{
-            //    IEnumerable<Thing> tmpThings = from t in p.Map.listerThings.AllThings
-            //                                   where (t.def.plant != null && t.def.plant.Harvestable && !t.Fogged() && !t.IsForbidden(p))
-            //                                   select t;
-            //    return tmpThings;                
-            //}
             if (job == TorannMagicDefOf.JobDriver_FleshHarvest)
             {
                 List<Thing> plantThings = new List<Thing>();
-                plantThings.Clear();
-                List<Thing> tmpThings = (from t in p.Map.listerThings.AllThings
-                                         where (t.def.plant != null && t.def.plant.Harvestable && !t.Fogged() && !t.IsForbidden(p))
-                                         select t).ToList();
-                foreach (Thing t in tmpThings)
-                {                    
-                    if(t.Map.designationManager.AllDesignationsOn(t).Any((Designation x) => x.def == DesignationDefOf.HarvestPlant))
+                List<Thing> mapPlants = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant);
+                for (int i = 0; i < mapPlants.Count; i++)
+                {
+                    Thing t = mapPlants[i];
+                    if (t?.def?.plant == null || !t.def.plant.Harvestable || t.Fogged() || t.IsForbidden(p))
+                        continue;
+                    if (map.designationManager.DesignationOn(t, DesignationDefOf.HarvestPlant) != null)
                     {
                         plantThings.Add(t);
                     }
-                    else if (t is Plant)
+                    else if (t is Plant plant && !plant.Blighted && plant.Growth >= 1 && plant.HarvestableNow && plant.DeliberatelyCultivated())
                     {
-                        Plant plant = t as Plant;
-                        if (!plant.Blighted && plant.Growth >= 1 && plant.HarvestableNow && plant.DeliberatelyCultivated())
-                        {
-                            plantThings.Add(plant);
-                        }
+                        plantThings.Add(plant);
                     }
                 }
-                return plantThings.AsEnumerable();
+                return plantThings;
             }
             if (job == TorannMagicDefOf.JobDriver_FleshChop)
             {
-                IEnumerable<Thing> tmpThings = from t in p.Map.listerThings.AllThings
-                                               where (t.def.plant != null && !t.Fogged() && !t.IsForbidden(p) && t.Map.designationManager.AllDesignationsOn(t).Any((Designation x) => x.def == DesignationDefOf.CutPlant))
-                                               select t;
-                return tmpThings;
+                List<Thing> chopThings = new List<Thing>();
+                foreach (Designation des in map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.CutPlant))
+                {
+                    Thing t = des.target.Thing;
+                    if (t != null && t.Spawned && t.Map == map && t.def.plant != null && !t.Fogged() && !t.IsForbidden(p))
+                    {
+                        chopThings.Add(t);
+                    }
+                }
+                return chopThings;
             }
             return null;
         }

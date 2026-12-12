@@ -238,7 +238,8 @@ internal static class InitializationTests
 
     static void LoadAbilityIdentities(RuntimeFixture f)
     {
-        foreach (string file in Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs"), "*.xml"))
+        foreach (string folder in new[] { "v1.7/Defs/AbilityDefs", "v1.7/Defs/CustomDefs" })
+        foreach (string file in Directory.GetFiles(Path.Combine(f.Repository, folder), "*.xml"))
         foreach (var element in XDocument.Load(file).Root!.Elements("TorannMagic.TMAbilityDef"))
         {
             string? name = (string?)element.Element("defName");

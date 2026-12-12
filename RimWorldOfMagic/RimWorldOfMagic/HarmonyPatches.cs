@@ -32,11 +32,33 @@ namespace TorannMagic
     //*notes, replacing HarmonyPatches with TorannMagicMod
     public class TorannMagicMod : Mod
     {
+        private static Harmony modHarmonyInstance;
+        private static readonly List<Type> deferredBetaPatchClasses = new List<Type>();
+
+        internal static void EnsureBetaProgressionPatchesApplied()
+        {
+            if (!ClassProgression.ClassProgressionFeature.Enabled || modHarmonyInstance == null || deferredBetaPatchClasses.Count == 0)
+                return;
+            foreach (Type patchClass in deferredBetaPatchClasses.ToList())
+            {
+                try
+                {
+                    modHarmonyInstance.CreateClassProcessor(patchClass).Patch();
+                    deferredBetaPatchClasses.Remove(patchClass);
+                }
+                catch (Exception ex)
+                {
+                    Compatibility.TM_Log.Error("Harmony", $"[TM] Deferred beta patch {patchClass.Name} failed: {ex.Message}");
+                }
+            }
+        }
+
         private static readonly Type patchType = typeof(TorannMagicMod);
 
         public TorannMagicMod(ModContentPack content) : base(content)
         {
             var harmonyInstance = new Harmony("rimworld.torann.tmagic");
+            modHarmonyInstance = harmonyInstance;
 
             // The beta class progression kill switch must be known before any patch
             // application: with the feature disabled only classic-safe profiles and
@@ -333,6 +355,7 @@ namespace TorannMagic
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponCastPatch)
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch))
                 {
+                    deferredBetaPatchClasses.Add(patchClass);
                     skipped++;
                     continue;
                 }
@@ -692,21 +715,16 @@ namespace TorannMagic
         {
             Pawn pawn = ___pawn;
             if (SpiritHostDecay.TryDraw(pawn, ref __result)) return;
-            if (pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadStageHD")))
+            HediffSet hediffSet = pawn.health?.hediffSet;
+            if (hediffSet == null) return;
+            Hediff stageHediff = hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_UndeadStageHD);
+            if (stageHediff != null)
             {
-                if (ModOptions.Settings.Instance.changeUndeadPawnAppearance && pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadHD")))
+                if (ModOptions.Settings.Instance.changeUndeadPawnAppearance && hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
                 {
-                    Hediff hediff = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_UndeadStageHD"));
-                    if (hediff.Severity < 1)
-                    {
-                        __result = RotDrawMode.Rotting;
-                    }
-                    else
-                    {
-                        __result = RotDrawMode.Dessicated;
-                    }
+                    __result = stageHediff.Severity < 1f ? RotDrawMode.Rotting : RotDrawMode.Dessicated;
                 }
-                if (ModOptions.Settings.Instance.changeUndeadAnimalAppearance && pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_UndeadAnimalHD")))
+                if (ModOptions.Settings.Instance.changeUndeadAnimalAppearance && hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD))
                 {
                     __result = RotDrawMode.Rotting;
                 }
@@ -766,7 +784,11 @@ namespace TorannMagic
 
         public static bool Get_GolemShouldAvoidFences(Pawn __instance, ref bool __result)
         {
-            if(TM_Calc.IsGolem(__instance) || __instance.def == TorannMagicDefOf.TM_DemonR || __instance.def == TorannMagicDefOf.TM_LesserDemonR)
+            if (!__instance.RaceProps.FenceBlocked)
+            {
+                return true;
+            }
+            if (TM_Calc.IsGolem(__instance) || __instance.def == TorannMagicDefOf.TM_DemonR || __instance.def == TorannMagicDefOf.TM_LesserDemonR)
             {
                 __result = false;
                 return false;
@@ -2178,9 +2200,11 @@ namespace TorannMagic
         {
             public static void Postfix(Pawn p, Thing from)
             {
-                float statValue = from.GetStatValue(StatDefOf.Comfort);
+                if (p == null || from == null) return;
                 CompAbilityUserMagic comp = p.GetCompAbilityUserMagic();
-                if (statValue >= 0f && comp != null && comp.Mana != null)
+                if (comp?.Mana == null) return;
+                float statValue = from.GetStatValue(StatDefOf.Comfort, true, 100);
+                if (statValue >= 0f)
                 {
                     comp.Mana.CurLevel += .0001f * statValue;
                 }
@@ -2653,27 +2677,25 @@ namespace TorannMagic
         [HarmonyPatch(typeof(Caravan_PathFollower), "CostToPayThisTick", null)]
         public class CostToPayThisTick_Base_Patch
         {
+            private static readonly AccessTools.FieldRef<Caravan_PathFollower, Caravan> CaravanFieldRef =
+                AccessTools.FieldRefAccess<Caravan_PathFollower, Caravan>("caravan");
+
             private static void Postfix(Caravan_PathFollower __instance, ref float __result)
             {
-                Caravan caravan = Traverse.Create(root: __instance).Field(name: "caravan").GetValue<Caravan>();
+                Caravan caravan = CaravanFieldRef(__instance);
                 if (caravan != null)
                 {
-                    IEnumerable<Pawn> pList = caravan.PlayerPawnsForStoryteller;
-                    bool hasWayfarer = false;
-                    if (pList != null && pList.Count() > 0)
+                    List<Pawn> pList = caravan.PawnsListForReading;
+                    for (int i = 0; i < pList.Count; i++)
                     {
-                        foreach (Pawn p in pList)
+                        Pawn p = pList[i];
+                        if ((p.Faction == Faction.OfPlayer || p.HostFaction == Faction.OfPlayer)
+                            && p.story?.traits != null
+                            && p.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer))
                         {
-                            if (p.story != null && p.story.traits != null && p.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer))
-                            {
-                                hasWayfarer = true;
-                                break;
-                            }
+                            __result *= 1.25f;
+                            break;
                         }
-                    }
-                    if (hasWayfarer)
-                    {
-                        __result *= 1.25f;
                     }
                 }
             }
@@ -2782,9 +2804,10 @@ namespace TorannMagic
                 if (recipient != null && initiator != null)
                 {
                     CompAbilityUserMight comp = initiator.GetCompAbilityUserMight();
+                    CompAbilityUserMight recipientComp = recipient.GetCompAbilityUserMight();
                     if (__instance.interaction == InteractionDefOf.Chitchat)
                     {
-                        if (initiator.story != null && comp != null && initiator.story.traits != null && (initiator.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_FieldTraining, null, comp)))
+                        if (comp != null && TM_Calc.HasFieldTraining(initiator, comp))
                         {
                             if (initiator.health != null && initiator.health.hediffSet != null && initiator.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HediffGearRepair))
                             {
@@ -2815,11 +2838,11 @@ namespace TorannMagic
                                 }
                             }
                         }
-                        if (recipient.story != null && recipient.story.traits != null && (recipient.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_FieldTraining, null, comp)))
+                        if (recipientComp != null && TM_Calc.HasFieldTraining(recipient, recipientComp))
                         {
                             if (recipient.health != null && recipient.health.hediffSet != null && recipient.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HediffGearRepair))
                             {
-                                if (comp.MightData != null && comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 10)
+                                if (recipientComp.MightData != null && recipientComp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 10)
                                 {
                                     if (initiator.equipment != null && initiator.equipment.Primary != null)
                                     {
@@ -2849,7 +2872,7 @@ namespace TorannMagic
                     }
                     else if (__instance.interaction == InteractionDefOf.DeepTalk)
                     {
-                        if (initiator.story != null && comp != null && initiator.story.traits != null && (initiator.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_FieldTraining, null, comp)))
+                        if (comp != null && TM_Calc.HasFieldTraining(initiator, comp))
                         {
                             if (initiator.health != null && initiator.health.hediffSet != null && initiator.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HediffGearRepair))
                             {
@@ -2896,11 +2919,11 @@ namespace TorannMagic
                                 }
                             }
                         }
-                        if (recipient.story != null && comp != null && recipient.story.traits != null && (recipient.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_FieldTraining, null, comp)))
+                        if (recipientComp != null && TM_Calc.HasFieldTraining(recipient, recipientComp))
                         {
                             if (recipient.health != null && recipient.health.hediffSet != null && recipient.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HediffGearRepair))
                             {
-                                if (comp.MightData != null && comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 10)
+                                if (recipientComp.MightData != null && recipientComp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 10)
                                 {
                                     if (initiator.equipment != null && initiator.equipment.Primary != null)
                                     {
@@ -3174,12 +3197,13 @@ namespace TorannMagic
 
             IntVec3 targ = UI.MouseMapPosition().ToIntVec3();
             if (!caster.Position.InBounds(map) || !targ.InBounds(map)) return;
-            if ((caster.Position - targ).LengthHorizontal > props.range)
+            if ((caster.Position - targ).LengthHorizontal > Compatibility.AbilityTargeting.EffectiveRange(verb))
                 GenUI.DrawMouseAttachment(TexCommand.CannotShoot);
-            if (props.requireLineOfSight && !verb.TryFindShootLineFromTo(caster.Position, targ, out ShootLine resultingLine))
+            if (Compatibility.AbilityTargeting.RequiresLineOfSight(verb) && !verb.TryFindShootLineFromTo(caster.Position, targ, out ShootLine resultingLine))
                 GenUI.DrawMouseAttachment(TM_RenderQueue.losIcon);
             if (verb is Verb_LightSkip && targ.Roofed(map))
                 GenUI.DrawMouseAttachment(TexCommand.CannotShoot);
+            Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(caster);
         }
 
         //public static void DaysWorthOfFoodCalc_Undead_Postfix(List<Pawn> pawns, List<ThingDefCount> extraFood, int tile, IgnorePawnsInventoryMode ignoreInventory, Faction faction, ref float __result, WorldPath path = null, float nextTileCostLeft = 0f, int caravanTicksPerMove = 3300, bool assumeCaravanMoving = true)
@@ -3252,18 +3276,8 @@ namespace TorannMagic
         {
             public static void Postfix(Pawn __instance, ref bool __result)
             {
-                if (__result || __instance.Faction == null || __instance.Faction != Faction.OfPlayerSilentFail) return;
-                // TryGetComp but faster by avoiding generic isInst
-                CompPolymorph cp = null;
-                for (int i = 0; i < __instance.AllComps.Count; i++)
-                {
-                    if (__instance.AllComps[i] is CompPolymorph)
-                    {
-                        cp = __instance.AllComps[i] as CompPolymorph;
-                        break;
-                    }
-                }
-                if (cp?.Original != null && cp.Original.RaceProps.Humanlike)
+                if (__result || !CompPolymorph.HasAnyActivePolymorph || __instance.Faction == null || __instance.Faction != Faction.OfPlayerSilentFail) return;
+                if (CompPolymorph.TryGetHumanlikePolymorph(__instance, out _))
                 {
                     __result = true;
                 }
@@ -3291,7 +3305,7 @@ namespace TorannMagic
             if (verbProps.mustCastOnOpenGround &&
                 (!targetLoc.Standable(map) || map.thingGrid.CellContains(targetLoc, ThingCategory.Pawn))) return false;
 
-            __result = !verbProps.requireLineOfSight || (includeCorners
+            __result = !Compatibility.AbilityTargeting.RequiresLineOfSight(verbProps, __instance) || (includeCorners
                 ? GenSight.LineOfSightToEdges(sourceSq, targetLoc, map, skipFirstCell: true)
                 : GenSight.LineOfSight(sourceSq, targetLoc, map, skipFirstCell: true));
             return false;
@@ -3552,71 +3566,53 @@ namespace TorannMagic
         //    }
         //}
 
+        private static readonly AccessTools.FieldRef<CompAbilityItem, Graphic> CompAbilityItemOverlayRef =
+            AccessTools.FieldRefAccess<CompAbilityItem, Graphic>("Overlay");
+
+        [StaticConstructorOnStartup]
+        private static class ManaBarMaterials
+        {
+            internal static readonly Material Filled = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.6f, 0.0f, 0.6f));
+            internal static readonly Material Unfilled = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.3f, 0.3f, 0.3f));
+        }
+
         public static bool CompAbilityItem_Overlay_Prefix(CompAbilityItem __instance)
         {
-            Graphic Overlay = Traverse.Create(root: __instance).Field(name: "Overlay").GetValue<Graphic>();
-            if (Overlay != null)
-            {
-                return true;
-            }
-            return false;
+            return CompAbilityItemOverlayRef(__instance) != null;
         }
 
         public static bool CompRefuelable_DrawBar_Prefix(CompRefuelable __instance)
         {
-            if (__instance.parent.def.defName == "TM_ArcaneCapacitor")
+            ThingDef def = __instance.parent.def;
+            bool isCapacitor = def == TorannMagicDefOf.TM_ArcaneCapacitor;
+            bool isPocket = !isCapacitor && def == TorannMagicDefOf.TM_DimensionalManaPocket;
+            if (!isCapacitor && !isPocket)
             {
-                if (!__instance.HasFuel && __instance.Props.drawOutOfFuelOverlay)
-                {
-                    __instance.parent.Map.overlayDrawer.DrawOverlay(__instance.parent, OverlayTypes.OutOfFuel);
-                }
-                if (__instance.Props.drawFuelGaugeInMap)
-                {
-                    GenDraw.FillableBarRequest r = default(GenDraw.FillableBarRequest);
-                    r.center = __instance.parent.DrawPos + Vector3.up * 0.1f;
-                    r.center.z -= .2f;
-                    r.size = new Vector2(.5f, .15f);
-                    r.fillPercent = __instance.FuelPercentOfMax;
-                    r.filledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.6f, 0.0f, 0.6f));
-                    r.unfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.3f, 0.3f, 0.3f));
-                    r.margin = 0.15f;
-                    Rot4 rotation = __instance.parent.Rotation;
-                    if (!rotation.IsHorizontal)
-                    {
-                        rotation.Rotate(RotationDirection.Clockwise);
-                    }
-                    r.rotation = rotation;
-                    GenDraw.DrawFillableBar(r);
-                }
-                return false;
+                return true;
             }
-            if (__instance.parent.def.defName == "TM_DimensionalManaPocket")
+            if (!__instance.HasFuel && __instance.Props.drawOutOfFuelOverlay)
             {
-                if (!__instance.HasFuel && __instance.Props.drawOutOfFuelOverlay)
-                {
-                    __instance.parent.Map.overlayDrawer.DrawOverlay(__instance.parent, OverlayTypes.OutOfFuel);
-                }
-                if (__instance.Props.drawFuelGaugeInMap)
-                {
-                    GenDraw.FillableBarRequest r = default(GenDraw.FillableBarRequest);
-                    r.center = __instance.parent.DrawPos + Vector3.up * 0.1f;
-                    r.center.z -= .6f;
-                    r.size = new Vector2(.5f, .15f);
-                    r.fillPercent = __instance.FuelPercentOfMax;
-                    r.filledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.6f, 0.0f, 0.6f));
-                    r.unfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.3f, 0.3f, 0.3f));
-                    r.margin = 0.15f;
-                    Rot4 rotation = __instance.parent.Rotation;
-                    if (rotation.IsHorizontal)
-                    {
-                        rotation.Rotate(RotationDirection.Clockwise);
-                    }
-                    r.rotation = rotation;
-                    GenDraw.DrawFillableBar(r);
-                }
-                return false;
+                __instance.parent.Map.overlayDrawer.DrawOverlay(__instance.parent, OverlayTypes.OutOfFuel);
             }
-            return true;
+            if (__instance.Props.drawFuelGaugeInMap)
+            {
+                GenDraw.FillableBarRequest r = default(GenDraw.FillableBarRequest);
+                r.center = __instance.parent.DrawPos + Vector3.up * 0.1f;
+                r.center.z -= isCapacitor ? .2f : .6f;
+                r.size = new Vector2(.5f, .15f);
+                r.fillPercent = __instance.FuelPercentOfMax;
+                r.filledMat = ManaBarMaterials.Filled;
+                r.unfilledMat = ManaBarMaterials.Unfilled;
+                r.margin = 0.15f;
+                Rot4 rotation = __instance.parent.Rotation;
+                if (isCapacitor ? !rotation.IsHorizontal : rotation.IsHorizontal)
+                {
+                    rotation.Rotate(RotationDirection.Clockwise);
+                }
+                r.rotation = rotation;
+                GenDraw.DrawFillableBar(r);
+            }
+            return false;
         }
 
         public static bool AutoUndrafter_Undead_Prefix(AutoUndrafter __instance, Pawn ___pawn, ref bool __result)
@@ -3661,67 +3657,61 @@ namespace TorannMagic
         public static void VerbUseAbility_TargeterLOS_Postfix(Verb_UseAbility __instance, ref bool needLOSToCenter)
         {
             if (!needLOSToCenter || __instance?.UseAbilityProps == null) return;
-            needLOSToCenter = __instance.UseAbilityProps.requireLineOfSight;
+            needLOSToCenter = Compatibility.AbilityTargeting.RequiresLineOfSight(__instance.UseAbilityProps, __instance);
         }
 
         [HarmonyPatch(typeof(PawnRenderer), "GetBodyPos")]
         public static class GetBodyPosBlurPatch
         {
+            private static float ThreadSafeSignedUnit(int pawnId, int salt)
+            {
+                int tick = Find.TickManager?.TicksGame ?? 0;
+                uint h = (uint)Gen.HashCombineInt(pawnId ^ salt, tick);
+                return (h & 0xFFFFu) / 32767.5f - 1f;
+            }
+
             public static void Postfix(PawnRenderer __instance, ref Vector3 __result, Vector3 drawLoc, ref bool showBody, Pawn ___pawn)
             {
-                Pawn pawn = ___pawn; // Traverse.Create(root: __instance).Field(name: "pawn").GetValue<Pawn>();
-                if (!pawn.DestroyedOrNull() && !pawn.Dead && !pawn.Downed)
+                Pawn pawn = ___pawn;
+                if (pawn == null || pawn.Destroyed || pawn.Dead || pawn.Downed) return;
+                List<Hediff> hediffs = pawn.health?.hediffSet?.hediffs;
+                if (hediffs == null || hediffs.Count == 0) return;
+
+                int now = Find.TickManager?.TicksGame ?? 0;
+                for (int i = 0; i < hediffs.Count; i++)
                 {
-                    if (pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BlurHD))
+                    Hediff hd = hediffs[i];
+                    if (hd == null) continue;
+                    HediffDef def = hd.def;
+                    if (def == TorannMagicDefOf.TM_BlurHD)
                     {
-                        int blurTick = 0;
-                        try
+                        HediffComp_Blur blurComp = hd.TryGetComp<HediffComp_Blur>();
+                        if (blurComp != null && blurComp.blurTick > now - 10)
                         {
-                            blurTick = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_BlurHD).TryGetComp<HediffComp_Blur>().blurTick;
-                        }
-                        catch (NullReferenceException ex)
-                        {
-                            return;
-                        }
-                        if (blurTick > Find.TickManager.TicksGame - 10)
-                        {
-                            float blurMagnitude = (10 / (Find.TickManager.TicksGame - blurTick + 1)) + 5f;
+                            float blurMagnitude = (10 / Math.Max(1, now - blurComp.blurTick + 1)) + 5f;
                             Vector3 blurLoc = __result;
-                            blurLoc.x += Rand.Range(-.03f, .03f) * blurMagnitude;
-                            //blurLoc.z += Rand.Range(-.01f, .01f) * blurMagnitude;
+                            blurLoc.x += ThreadSafeSignedUnit(pawn.thingIDNumber, 0x11A3) * .03f * blurMagnitude;
                             __result = blurLoc;
                         }
                     }
-
-                    if (pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DiscordHD))
+                    else if (def == TorannMagicDefOf.TM_DiscordHD)
                     {
-                        Hediff hd = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_DiscordHD);
                         if (hd.Severity > 6f)
                         {
                             float blurMagnitude = (hd.Severity - 5f) * .03f;
                             Vector3 blurLoc = __result;
-                            blurLoc.x += Rand.Range(-blurMagnitude, blurMagnitude);
+                            blurLoc.x += ThreadSafeSignedUnit(pawn.thingIDNumber, 0x22B4) * blurMagnitude;
                             __result = blurLoc;
                         }
                     }
-
-                    if (pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_PredictionHD))
+                    else if (def == TorannMagicDefOf.TM_PredictionHD)
                     {
-                        int blurTick = 0;
-                        try
+                        HediffComp_Prediction predComp = hd.TryGetComp<HediffComp_Prediction>();
+                        if (predComp != null && predComp.blurTick > now - 10)
                         {
-                            blurTick = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_PredictionHD).TryGetComp<HediffComp_Prediction>().blurTick;
-                        }
-                        catch (NullReferenceException ex)
-                        {
-                            return;
-                        }
-                        if (blurTick > Find.TickManager.TicksGame - 10)
-                        {
-                            float blurMagnitude = (10 / (Find.TickManager.TicksGame - blurTick + 1)) + 5f;
+                            float blurMagnitude = (10 / Math.Max(1, now - predComp.blurTick + 1)) + 5f;
                             Vector3 blurLoc = __result;
-                            blurLoc.x += Rand.Range(-.03f, .03f) * blurMagnitude;
-                            //blurLoc.z += Rand.Range(-.01f, .01f) * blurMagnitude;
+                            blurLoc.x += ThreadSafeSignedUnit(pawn.thingIDNumber, 0x33C5) * .03f * blurMagnitude;
                             __result = blurLoc;
                         }
                     }
@@ -4129,20 +4119,36 @@ namespace TorannMagic
             //return true;
         }
 
-        private static readonly HashSet<HediffDef> UndeadHediffDefs = new HashSet<HediffDef>()
-        {
-            TorannMagicDefOf.TM_UndeadHD,
-            TorannMagicDefOf.TM_UndeadAnimalHD,
-            TorannMagicDefOf.TM_LichHD
-        };
-
         public static bool Get_NightResting_Undead(Caravan __instance, ref bool __result)
         {
             List<Pawn> caravan = __instance.PawnsListForReading;
-            bool anyLivingColonists = caravan.Any(pawn =>
-                pawn.IsColonist
-                && !pawn.health.hediffSet.hediffs.Any(hediff => UndeadHediffDefs.Contains(hediff.def))
-            );
+            bool anyLivingColonists = false;
+            for (int i = 0; i < caravan.Count; i++)
+            {
+                Pawn pawn = caravan[i];
+                if (!pawn.IsColonist) continue;
+                List<Hediff> hediffs = pawn.health?.hediffSet?.hediffs;
+                bool isUndead = false;
+                if (hediffs != null)
+                {
+                    for (int h = 0; h < hediffs.Count; h++)
+                    {
+                        HediffDef def = hediffs[h].def;
+                        if (def == TorannMagicDefOf.TM_UndeadHD
+                            || def == TorannMagicDefOf.TM_UndeadAnimalHD
+                            || def == TorannMagicDefOf.TM_LichHD)
+                        {
+                            isUndead = true;
+                            break;
+                        }
+                    }
+                }
+                if (!isUndead)
+                {
+                    anyLivingColonists = true;
+                    break;
+                }
+            }
             __result = anyLivingColonists;
             return anyLivingColonists;
 
@@ -4606,19 +4612,32 @@ namespace TorannMagic
         [HarmonyPatch(typeof(Pawn_HealthTracker), "CheckForStateChange", null)]
         public static class CheckForStateChange_Patch
         {
-            //public static FieldInfo pawn = typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.GetField);
             public static MethodBase MakeDowned = typeof(Pawn_HealthTracker).GetMethod("MakeDowned", BindingFlags.Instance | BindingFlags.NonPublic);
             public static MethodBase MakeUnDowned = typeof(Pawn_HealthTracker).GetMethod("MakeUnDowned", BindingFlags.Instance | BindingFlags.NonPublic);
+            private static readonly Func<Pawn_HealthTracker, bool> ShouldBeDownedFunc =
+                AccessTools.MethodDelegate<Func<Pawn_HealthTracker, bool>>(AccessTools.Method(typeof(Pawn_HealthTracker), "ShouldBeDowned"));
+            private static int cachedGeneDefCount = -1;
+            private static GeneDef cachedDeathlessGeneDef;
+
+            private static GeneDef DeathlessGeneDef()
+            {
+                int count = DefDatabase<GeneDef>.DefCount;
+                if (count != cachedGeneDefCount)
+                {
+                    cachedGeneDefCount = count;
+                    cachedDeathlessGeneDef = DefDatabase<GeneDef>.GetNamedSilentFail("Deathless");
+                }
+                return cachedDeathlessGeneDef;
+            }
 
             public static bool Prefix(Pawn_HealthTracker __instance, Pawn ___pawn, DamageInfo? dinfo, Hediff hediff) //CheckForStateChange_
             {
-                Traverse traverse = Traverse.Create(__instance);
-                Pawn pawn = ___pawn; // (Pawn)CheckForStateChange_Patch.pawn.GetValue(__instance);
+                Pawn pawn = ___pawn;
 
                 bool result;
                 if (pawn != null && dinfo.HasValue && hediff != null)
                 {
-                    if(pawn.IsColonistPlayerControlled && pawn.genes != null && ModsConfig.BiotechActive && pawn.genes.HasActiveGene(DefDatabase<GeneDef>.GetNamed("Deathless", true))) //undead bug with deathless without this
+                    if (pawn.IsColonistPlayerControlled && pawn.genes != null && ModsConfig.BiotechActive && DeathlessGeneDef() is GeneDef deathless && pawn.genes.HasActiveGene(deathless)) //undead bug with deathless without this
                     {
                         return true;
                     }
@@ -4660,7 +4679,7 @@ namespace TorannMagic
                             bool flag5 = !__instance.Downed;
                             if (flag5)
                             {
-                                bool flag6 = traverse.Method("ShouldBeDowned").GetValue<bool>(); //, new object[0]).GetValue<bool>() && CheckForStateChange_Patch.pawn != null;
+                                bool flag6 = ShouldBeDownedFunc(__instance);
                                 if (flag6)
                                 {
                                     if (flagChrono)
@@ -4733,7 +4752,7 @@ namespace TorannMagic
                             }
                             else
                             {
-                                bool flag11 = !traverse.Method("ShouldBeDowned", new object[0]).GetValue<bool>() && ___pawn != null;
+                                bool flag11 = !ShouldBeDownedFunc(__instance) && ___pawn != null;
                                 if (flag11)
                                 {
                                     CheckForStateChange_Patch.MakeUnDowned.Invoke(__instance, null);
@@ -5306,6 +5325,7 @@ namespace TorannMagic
                 Pawn pawn = ___pawn;
                 if (dinfo.Def != null && pawn != null)
                 {
+                    ClassProgression.PriestSupportSystem.TryInterceptWardOfLife(pawn, ref dinfo);
                     Thing instigator = dinfo.Instigator;                    
                     if (!pawn.Downed && pawn.health?.hediffSet != null)
                     {
@@ -5916,20 +5936,21 @@ namespace TorannMagic
                         //extra damage or effects from enchanted weapons
                         if (instigator != null)
                         {
+                            float procMult = dinfo.Weapon?.IsRangedWeapon == true ? 0.65f : 1f;
                             //Log.Message("checking enchantment damage");
-                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_FireHD, dinfo.Weapon) is Hediff fireEnchant && dinfo.Def != TMDamageDefOf.DamageDefOf.TM_Enchanted_Fire && Rand.Chance(.5f))
+                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_FireHD, dinfo.Weapon) is Hediff fireEnchant && dinfo.Def != TMDamageDefOf.DamageDefOf.TM_Enchanted_Fire && Rand.Chance(.5f * procMult))
                             {
                                 float sev = fireEnchant.Severity;
                                 DamageInfo dinfo3 = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_Enchanted_Fire, Rand.Range(1f + sev, 5f + sev), 1, -1, instigator, dinfo.HitPart, dinfo.Weapon, dinfo.Category, dinfo.intendedTargetInt);
                                 ___pawn.TakeDamage(dinfo3);
                             }
-                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_IceHD, dinfo.Weapon) is Hediff iceEnchant && dinfo.Def != TMDamageDefOf.DamageDefOf.TM_Enchanted_Ice && Rand.Chance(.4f))
+                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_IceHD, dinfo.Weapon) is Hediff iceEnchant && dinfo.Def != TMDamageDefOf.DamageDefOf.TM_Enchanted_Ice && Rand.Chance(.4f * procMult))
                             {
                                 float sev = iceEnchant.Severity;
                                 DamageInfo dinfo3 = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_Enchanted_Ice, Mathf.RoundToInt(Rand.Range(3f + sev, 5f + sev) / 2), 1, -1, instigator, dinfo.HitPart, dinfo.Weapon, dinfo.Category, dinfo.intendedTargetInt);
                                 ___pawn.TakeDamage(dinfo3);
                             }
-                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_LitHD, dinfo.Weapon) is Hediff litEnchant && dinfo.Def != DamageDefOf.Stun && Rand.Chance(.3f))
+                            if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_LitHD, dinfo.Weapon) is Hediff litEnchant && dinfo.Def != DamageDefOf.Stun && Rand.Chance(.3f * procMult))
                             {
                                 float sev = litEnchant.Severity;
                                 DamageInfo dinfo3 = new DamageInfo(DamageDefOf.Stun, Rand.Range(1f + (.5f * sev), 3f + (.5f * sev)), 1, -1, instigator, dinfo.HitPart, dinfo.Weapon, dinfo.Category, dinfo.intendedTargetInt);
@@ -5938,7 +5959,7 @@ namespace TorannMagic
                             if (HediffComp_EnchantedWeapon.ActiveOnHit(instigator, TorannMagicDefOf.TM_WeaponEnchantment_DarkHD, dinfo.Weapon) is Hediff darkEnchant)
                             {
                                 float sev = darkEnchant.Severity;
-                                if (Rand.Chance(.3f + (.1f * sev)))
+                                if (Rand.Chance((.3f + (.1f * sev)) * procMult))
                                 {
                                     HealthUtility.AdjustSeverity(___pawn, TorannMagicDefOf.TM_Blind, Rand.Range(.05f, .2f));
                                 }
@@ -6100,25 +6121,22 @@ namespace TorannMagic
                 }
                 if (__instance.verbProps.range == 0 && __instance.CasterPawn != null && !__instance.CasterPawn.IsColonist) // allows ai to autocast on themselves
                 {
-                    resultingLine = default(ShootLine);
+                    resultingLine = new ShootLine(root, targ.Cell);
                     __result = true;
                     return false;
                 }
 
-                if (LosIgnoreVerbClasses.Contains(verbClass) ||
-                    !__instance.verbProps.requireLineOfSight)
+                if (!Compatibility.AbilityTargeting.RequiresLineOfSight(props, __instance))
                 {
                     //Ignores line of sight
-                    //                    
-                    if (__instance.CasterPawn != null && __instance.CasterPawn.RaceProps.Humanlike)
+                    if (verbClass == "TorannMagic.Verb_Transpose" && __instance.CasterPawn != null && __instance.CasterPawn.RaceProps.Humanlike)
                     {
                         Pawn pawn = __instance.CasterPawn;
                         CompAbilityUserMight comp = pawn.GetCompAbilityUserMight();
-                        if (comp != null && (pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_Transpose, null, comp)))
+                        if (comp != null && (pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) == true || TM_ClassUtility.ClassHasAbility(TorannMagicDefOf.TM_Transpose, null, comp)))
                         {
-
-                            MightPowerSkill ver = comp.MightData.MightPowerSkill_Transpose.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Transpose_ver");
-                            if (ver.level < 3)
+                            MightPowerSkill ver = comp.MightData?.MightPowerSkill_Transpose?.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Transpose_ver");
+                            if ((ver?.level ?? 0) < 3)
                             {
                                 __result = true;
                                 resultingLine = default(ShootLine);
@@ -6141,20 +6159,25 @@ namespace TorannMagic
         public static class TryFindCastPosition_Base_Patch
         {
 
-            private static bool Prefix(CastPositionRequest newReq, out IntVec3 dest) //, ref IntVec3 __result)
+            private static bool Prefix(CastPositionRequest newReq, out IntVec3 dest, ref bool __result)
             {
                 CastPositionRequest req = newReq;
-                IntVec3 casterLoc = req.caster.Position;
-                Verb verb = req.verb;
                 dest = IntVec3.Invalid;
-                bool isTMAbility = verb.verbProps.verbClass.ToString().Contains("TorannMagic") || verb.verbProps.verbClass.ToString().Contains("AbilityUser");
+                Verb verb = req.verb;
+                if (req.caster == null || req.target == null || verb?.verbProps == null)
+                    return true;
+                IntVec3 casterLoc = req.caster.Position;
+                string vc = (verb.verbProps.verbClass ?? verb.GetType()).FullName ?? string.Empty;
+                bool isTMAbility = vc.Contains("TorannMagic") || vc.Contains("AbilityUser");
 
-
-                if (verb.CanHitTargetFrom(casterLoc, req.target) && (req.caster.Position - req.target.Position).LengthHorizontal < verb.verbProps.range && isTMAbility)
+                if (isTMAbility &&
+                    verb.CanHitTargetFrom(casterLoc, req.target) &&
+                    (casterLoc - req.target.Position).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(verb) &&
+                    (!Compatibility.AbilityTargeting.RequiresLineOfSight(verb) || verb.TryFindShootLineFromTo(casterLoc, req.target, out _)))
                 {
                     //If in range and in los, cast immediately
                     dest = casterLoc;
-                    //__result = dest;
+                    __result = true;
                     return false;
                 }
                 return true;
@@ -7085,137 +7108,16 @@ namespace TorannMagic
                             {
                                 if (anyFightersEnabled && pawn.ageTracker?.AgeBiologicalYears >= 6)
                                 {
-                                    int rndF = Rand.RangeInclusive(1, fighterCount);
-                                    switch (rndF)
+                                    if (ModOptions.FactionClassWeightSettings.TryPickWeightedClass(pawn, pawn.Faction?.def?.defName, false, out var fighterChoice))
                                     {
-                                        case 1:
-                                            //Gladiator:;
-                                            if (ModOptions.Settings.Instance.Gladiator && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Gladiator, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Gladiator)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.Gladiator, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Sniper;
-                                            //}
-                                            break;
-                                        case 2:
-                                            //Sniper:;
-                                            if (ModOptions.Settings.Instance.Sniper && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Sniper, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Sniper)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_Sniper, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Bladedancer;
-                                            //}
-                                            break;
-                                        case 3:
-                                            Bladedancer:;
-                                            if (ModOptions.Settings.Instance.Bladedancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Bladedancer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Bladedancer)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.Bladedancer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Ranger;
-                                            //}
-                                            break;
-                                        case 4:
-                                            Ranger:;
-                                            if (ModOptions.Settings.Instance.Ranger && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Ranger, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Ranger)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.Ranger, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Faceless;
-                                            //}
-                                            break;
-                                        case 5:
-                                            Faceless:;
-                                            if (ModOptions.Settings.Instance.Faceless && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Faceless, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Faceless)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.Faceless, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Psionic;
-                                            //}
-                                            break;
-                                        case 6:
-                                            Psionic:;
-                                            if (ModOptions.Settings.Instance.Psionic && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Psionic, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Psionic)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_Psionic, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto DeathKnight;
-                                            //}
-                                            break;
-                                        case 7:
-                                            DeathKnight:;
-                                            if (ModOptions.Settings.Instance.DeathKnight && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.DeathKnight, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.DeathKnight)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.DeathKnight, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Monk;
-                                            //}
-                                            break;
-                                        case 8:
-                                            Monk:;
-                                            if (ModOptions.Settings.Instance.Monk && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Monk, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Monk)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_Monk, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Wayfarer;
-                                            //}
-                                            break;
-                                        case 9:
-                                            Wayfarer:;
-                                            if (ModOptions.Settings.Instance.Wayfarer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Wayfarer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Wayfarer)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_Wayfarer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Commander;
-                                            //}
-                                            break;
-                                        case 10:
-                                            Commander:;
-                                            if (ModOptions.Settings.Instance.Commander && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Commander, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Commander)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_Commander, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto SuperSoldier;
-                                            //}
-                                            break;
-                                        case 11:
-                                            SuperSoldier:;
-                                            if (ModOptions.Settings.Instance.SuperSoldier && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_SuperSoldier, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_SuperSoldier)))
-                                            {
-                                                GrantRolledWarrior(pawn, TorannMagicDefOf.TM_SuperSoldier, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Gladiator;
-                                            //}
-                                            break;
-                                        case int val when rndF > 11:
-                                            TMDefs.TM_CustomClass cFighter = customFighters.RandomElement();
-                                            if (!pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(cFighter.classTrait, cFighter.traitDegree)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(cFighter.classTrait)))
-                                            {
-                                                GrantRolledCustom(pawn, cFighter);
-                                            }
-                                            break;
+                                        if (fighterChoice.CustomClass != null)
+                                        {
+                                            GrantRolledCustom(pawn, fighterChoice.CustomClass);
+                                        }
+                                        else
+                                        {
+                                            GrantRolledWarrior(pawn, fighterChoice.ResolvedTrait(pawn), fighterChoice.Degree);
+                                        }
                                     }
                                 }
                                 else
@@ -7227,238 +7129,16 @@ namespace TorannMagic
                             {
                                 if (anyMagesEnabled && pawn.ageTracker?.AgeBiologicalYears >= 6)
                                 {
-                                    int rndM = Rand.RangeInclusive(1, (mageCount + 1));
-                                    switch (rndM)
+                                    if (ModOptions.FactionClassWeightSettings.TryPickWeightedClass(pawn, pawn.Faction?.def?.defName, true, out var mageChoice))
                                     {
-                                        case 1:
-                                            FireMage:;
-                                            if (ModOptions.Settings.Instance.FireMage && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.InnerFire, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.InnerFire)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.InnerFire, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto IceMage;
-                                            //}
-                                            break;
-                                        case 2:
-                                            IceMage:;
-                                            if (ModOptions.Settings.Instance.IceMage && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.HeartOfFrost, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.HeartOfFrost)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.HeartOfFrost, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto LitMage;
-                                            //}
-                                            break;
-                                        case 3:
-                                            LitMage:;
-                                            if (ModOptions.Settings.Instance.LitMage && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.StormBorn, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.StormBorn)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.StormBorn, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Arcanist;
-                                            //}
-                                            break;
-                                        case 4:
-                                            Arcanist:;
-                                            if (ModOptions.Settings.Instance.Arcanist && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Arcanist, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Arcanist)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Arcanist, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Druid;
-                                            //}
-                                            break;
-                                        case 5:
-                                            Druid:;
-                                            if (ModOptions.Settings.Instance.Druid && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Druid, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Druid)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Druid, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Paladin;
-                                            //}
-                                            break;
-                                        case 6:
-                                            Paladin:;
-                                            if (ModOptions.Settings.Instance.Paladin && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Paladin, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Paladin)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Paladin, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Summoner;
-                                            //}
-                                            break;
-                                        case 7:
-                                            Summoner:;
-                                            if (ModOptions.Settings.Instance.Summoner && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Summoner, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Summoner)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Summoner, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Necromancer;
-                                            //}
-                                            break;
-                                        case 8:
-                                            Necromancer:;
-                                            if (ModOptions.Settings.Instance.Necromancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Necromancer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Necromancer)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Necromancer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Priest;
-                                            //}
-                                            break;
-                                        case 9:
-                                            Priest:;
-                                            if (ModOptions.Settings.Instance.Priest && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Priest, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Priest)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Priest, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Demonkin;
-                                            //}
-                                            break;
-                                        case 10:
-                                            Demonkin:;
-                                            if (ModOptions.Settings.Instance.Demonkin && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Warlock, 0)) && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Succubus, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Succubus)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Warlock)))
-                                            {
-                                                if (pawn.gender != Gender.Female)
-                                                {
-                                                    GrantRolledMage(pawn, TorannMagicDefOf.Warlock, 0);
-                                                }
-                                                else
-                                                {
-                                                    GrantRolledMage(pawn, TorannMagicDefOf.Succubus, 0);
-                                                }
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Bard;
-                                            //}
-                                            break;
-                                        case 11:
-                                            if (ModOptions.Settings.Instance.Demonkin && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Warlock, 0)) && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Succubus, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Succubus)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Warlock)))
-                                            {
-                                                if (pawn.gender != Gender.Male)
-                                                {
-                                                    GrantRolledMage(pawn, TorannMagicDefOf.Succubus, 0);
-                                                }
-                                                else
-                                                {
-                                                    GrantRolledMage(pawn, TorannMagicDefOf.Warlock, 0);
-                                                }
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Bard;
-                                            //}
-                                            break;
-                                        case 12:
-                                            Bard:;
-                                            if (ModOptions.Settings.Instance.Bard && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Bard, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Bard)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.TM_Bard, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Geomancer;
-                                            //}
-                                            break;
-                                        case 13:
-                                            Geomancer:;
-                                            if (ModOptions.Settings.Instance.Geomancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Geomancer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Geomancer)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Geomancer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Technomancer;
-                                            //}
-                                            break;
-                                        case 14:
-                                            Technomancer:;
-                                            if (ModOptions.Settings.Instance.Technomancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Technomancer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Technomancer)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Technomancer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto BloodMage;
-                                            //}
-                                            break;
-                                        case 15:
-                                            BloodMage:;
-                                            if (ModOptions.Settings.Instance.Technomancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.BloodMage, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.BloodMage)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.BloodMage, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Enchanter;
-                                            //}
-                                            break;
-                                        case 16:
-                                            Enchanter:;
-                                            if (ModOptions.Settings.Instance.Technomancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Enchanter, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Enchanter)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Enchanter, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Chronomancer;
-                                            //}
-                                            break;
-                                        case 17:
-                                            Chronomancer:;
-                                            if (ModOptions.Settings.Instance.Chronomancer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.Chronomancer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.Chronomancer)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.Chronomancer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto Wanderer;
-                                            //}
-                                            break;
-                                        case 18:
-                                            Wanderer:;
-                                            if (ModOptions.Settings.Instance.Wanderer && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.TM_Wanderer, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.TM_Wanderer)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.TM_Wanderer, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto ChaosMage;
-                                            //}
-                                            break;
-                                        case 19:
-                                            ChaosMage:;
-                                            if (ModOptions.Settings.Instance.ChaosMage && !pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(TorannMagicDefOf.ChaosMage, 0)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(TorannMagicDefOf.ChaosMage)))
-                                            {
-                                                GrantRolledMage(pawn, TorannMagicDefOf.ChaosMage, 0);
-                                            }
-                                            //else
-                                            //{
-                                            //    goto FireMage;
-                                            //}
-                                            break;
-                                        case int val when rndM > 19:
-                                            TMDefs.TM_CustomClass cMage = customMages.RandomElement();
-                                            if (!pawn.story.AllBackstories.Any(bs => bs.DisallowsTrait(cMage.classTrait, cMage.traitDegree)) && !pawn.story.traits.allTraits.Any(td => td.def.conflictingTraits.Contains(cMage.classTrait)))
-                                            {
-                                                GrantRolledCustom(pawn, cMage);
-                                            }
-                                            break;
+                                        if (mageChoice.CustomClass != null)
+                                        {
+                                            GrantRolledCustom(pawn, mageChoice.CustomClass);
+                                        }
+                                        else
+                                        {
+                                            GrantRolledMage(pawn, mageChoice.ResolvedTrait(pawn), mageChoice.Degree);
+                                        }
                                     }
                                 }
                                 else
@@ -7991,7 +7671,29 @@ namespace TorannMagic
             }
         }
 
-        private static readonly SimpleCache<string, TraitIconMap.TraitIconValue> ColonistBarColonistDrawerCache = new Utils.SimpleCache<string, TraitIconMap.TraitIconValue>(5);
+        private static readonly SimpleCache<int, TraitIconMap.TraitIconValue> ColonistBarColonistDrawerCache = new Utils.SimpleCache<int, TraitIconMap.TraitIconValue>(5);
+        private static readonly Func<Pawn, TraitIconMap.TraitIconValue> ResolveColonistBarIconFunc = ResolveColonistBarIcon;
+
+        private static TraitIconMap.TraitIconValue ResolveColonistBarIcon(Pawn colonist)
+        {
+            if (colonist.health?.hediffSet != null && colonist.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
+            {
+                return new TraitIconMap.TraitIconValue(TM_RenderQueue.necroMarkMat, TM_MatPool.Icon_Undead, "TM_Icon_Undead");
+            }
+            if (!ModOptions.Settings.Instance.showClassIconOnColonistBar || colonist.story == null)
+            {
+                return null;
+            }
+            for (int i = 0; i < colonist.story.traits.allTraits.Count; i++)
+            {
+                TraitDef trait = colonist.story.traits.allTraits[i].def;
+                if (TraitIconMap.ContainsKey(trait))
+                {
+                    return TraitIconMap.Get(trait);
+                }
+            }
+            return null;
+        }
 
         [HarmonyPatch(typeof(ColonistBarColonistDrawer), "DrawIcons", null)]
         public class ColonistBarColonistDrawer_Patch
@@ -8000,32 +7702,11 @@ namespace TorannMagic
             {
                 if (colonist.Dead) return;
 
-
                 var traitIconValue = ColonistBarColonistDrawerCache.GetOrCreate(
-                    colonist.ThingID,
-                    () =>
-                    {
-                        if (colonist.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
-                        {
-                            return new TraitIconMap.TraitIconValue(TM_RenderQueue.necroMarkMat, TM_MatPool.Icon_Undead, "TM_Icon_Undead");
-                        }
-                        // Early exit condition
-                        if (!ModOptions.Settings.Instance.showClassIconOnColonistBar || colonist.story == null)
-                        {
-                            return null;
-                        }
-                        //Custom Classes loaded at startup                        
-
-                        for (int i = 0; i < colonist.story.traits.allTraits.Count; i++)
-                        {
-                            TraitDef trait = colonist.story.traits.allTraits[i].def;
-                            if (TraitIconMap.ContainsKey(trait))
-                            {
-                                return TraitIconMap.Get(trait);
-                            }
-                        }
-                        return null;
-                    }, 5);
+                    colonist.thingIDNumber,
+                    colonist,
+                    ResolveColonistBarIconFunc,
+                    5);
 
                 // Skip rendering if there's nothing to render
                 if (traitIconValue == null) return;
@@ -8365,6 +8046,7 @@ namespace TorannMagic
         {
             public static void Postfix(Pawn pawn, SkillDef relevantSkill, bool consumeInspiration, ref QualityCategory __result)
             {
+                ClassProgression.EnchanterSupportSystem.TryBoostCraftQuality(pawn, ref __result);
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
                 if (comp != null && comp.IsMagicUser && pawn.story.traits != null && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) && comp.ArcaneForging)
                 {

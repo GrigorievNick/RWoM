@@ -24,7 +24,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
       <requiresLineOfSight>false</requiresLineOfSight>
-      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <defaultProjectile>Buff_RayofHope</defaultProjectile>
       <abilityDef>TM_P_RayofHope</abilityDef>
       <warmupTime>6</warmupTime>
       <SecondsToRecharge>10.0</SecondsToRecharge>
@@ -114,7 +114,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
       <requiresLineOfSight>false</requiresLineOfSight>
-      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <defaultProjectile>Buff_RayofHope</defaultProjectile>
       <abilityDef>TM_P_RayofHope_II</abilityDef>
       <warmupTime>4</warmupTime>
       <SecondsToRecharge>10.0</SecondsToRecharge>

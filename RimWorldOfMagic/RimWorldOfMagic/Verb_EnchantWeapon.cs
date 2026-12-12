@@ -49,10 +49,10 @@ namespace TorannMagic
             Pawn pawn = this.currentTarget.Thing as Pawn;
 
             var owner = ClassProgression.SpiritRebirthCasting.SkillOwner(caster, Ability);
-            if (owner == null || pawn?.equipment?.Primary?.def.IsMeleeWeapon != true)
+            if (owner == null || !ClassProgression.EnchanterSupportSystem.CanEnchantTargetPawn(owner, pawn))
             {
-                if (pawn != null && caster.IsColonist)
-                    Messages.Message("TM_NoMeleeWeaponToEnchant".Translate(pawn), MessageTypeDefOf.RejectInput);
+                if (pawn != null && caster.IsColonist && LanguageDatabase.activeLanguage != null && Current.ProgramState == ProgramState.Playing)
+                    Messages.Message("TM_EnchanterNoWeaponToEnchant".Translate(pawn.LabelShort), MessageTypeDefOf.RejectInput);
                 return false;
             }
             pwrVal = owner == caster ? TM_Calc.GetSkillPowerLevel(owner, Ability.Def as TMAbilityDef) :
@@ -68,37 +68,45 @@ namespace TorannMagic
         {
             var owner = ClassProgression.SpiritRebirthCasting.SkillOwner(CasterPawn, Ability);
             var comp = owner?.GetCompAbilityUserMagic();
-            if (comp == null || pawn?.equipment?.Primary?.def.IsMeleeWeapon != true) return;
-            HediffDef hediff = null;
-            float rnd = Rand.Range(0, 1f);
-            if (rnd < .25f)
+            if (comp == null || !ClassProgression.EnchanterSupportSystem.CanEnchantTargetPawn(owner, pawn)) return;
+            HediffDef hediff = ClassProgression.EnchanterSupportSystem.ResolveEnchantHediff(owner, out bool isArmor);
+            if (hediff == null)
             {
-                hediff = TorannMagicDefOf.TM_WeaponEnchantment_FireHD;                
-                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Heat, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
-                FleckMaker.ThrowFireGlow(pawn.Position.ToVector3Shifted(), pawn.Map, 1f);
+                float rnd = Rand.Range(0, 1f);
+                if (rnd < .25f)
+                {
+                    hediff = TorannMagicDefOf.TM_WeaponEnchantment_FireHD;                
+                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Heat, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
+                    FleckMaker.ThrowFireGlow(pawn.Position.ToVector3Shifted(), pawn.Map, 1f);
+                }
+                else if (rnd < .5f)
+                {
+                    hediff = TorannMagicDefOf.TM_WeaponEnchantment_IceHD;
+                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Ice, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
+                }
+                else if (rnd < .75f)
+                {
+                    hediff = TorannMagicDefOf.TM_WeaponEnchantment_LitHD;
+                    FleckMaker.ThrowLightningGlow(pawn.DrawPos, pawn.Map, 1f);
+                    FleckMaker.ThrowSmoke(pawn.DrawPos, pawn.Map, 1f);
+                }
+                else
+                {
+                    hediff = TorannMagicDefOf.TM_WeaponEnchantment_DarkHD;
+                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Shadow, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
+                }
             }
-            else if (rnd < .5f)
+            else if (pawn.Spawned && pawn.Map != null && Current.ProgramState == ProgramState.Playing)
             {
-                hediff = TorannMagicDefOf.TM_WeaponEnchantment_IceHD;
-                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Ice, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
-            }
-            else if (rnd < .75f)
-            {
-                hediff = TorannMagicDefOf.TM_WeaponEnchantment_LitHD;
-                FleckMaker.ThrowLightningGlow(pawn.DrawPos, pawn.Map, 1f);
-                FleckMaker.ThrowSmoke(pawn.DrawPos, pawn.Map, 1f);
-            }
-            else
-            {
-                hediff = TorannMagicDefOf.TM_WeaponEnchantment_DarkHD;
-                TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Shadow, pawn.DrawPos, pawn.Map, 1f, .2f, .1f, .8f, Rand.Range(-30, 30), .3f, Rand.Range(-30, 30), Rand.Range(0, 360));
+                FleckMaker.ThrowLightningGlow(pawn.DrawPos, pawn.Map, 1.2f);
             }
             HealthUtility.AdjustSeverity(pawn, hediff, .5f + pwrVal);
             comp.weaponEnchants ??= new List<Pawn>();
             if (!comp.weaponEnchants.Contains(pawn)) comp.weaponEnchants.Add(pawn);
             Hediff diff = pawn.health.hediffSet.GetFirstHediffOfDef(hediff, false);
             HediffComp_EnchantedWeapon ewComp = diff.TryGetComp<HediffComp_EnchantedWeapon>();
-            ewComp.enchantedWeapon = pawn.equipment.Primary;
+            ewComp.isArmorRune = isArmor;
+            ewComp.enchantedWeapon = isArmor ? null : pawn.equipment?.Primary;
             ewComp.enchanterPawn = owner;
             comp.SyncEnchantWeaponControl();
 

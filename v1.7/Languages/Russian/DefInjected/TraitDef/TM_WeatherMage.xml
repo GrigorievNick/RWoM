@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_WeatherMage.degreeDatas.0.label>Погодный маг</TM_WeatherMage.degreeDatas.0.label>
-  <TM_WeatherMage.degreeDatas.0.description>[PAWN_nameDef] может управлять местной погодой.</TM_WeatherMage.degreeDatas.0.description>
+  <TM_WeatherMage.degreeDatas.0.description>[PAWN_nameDef] чувствует барометрические потоки и живое небо: легче переносит жару и стужу, быстрее работает с растениями и исследованиями, но не любит подземный труд и размереннее восстанавливает большой запас маны между масштабными погодными заклинаниями.</TM_WeatherMage.degreeDatas.0.description>
 </LanguageData>

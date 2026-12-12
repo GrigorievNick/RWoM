@@ -1083,6 +1083,7 @@ namespace TorannMagic
             Hediff_Possessor possessorHD = spirit.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_SpiritPossessorHD) as Hediff_Possessor;
             if (possessorHD == null || spawnMap == null || !hdc_sp.GetDirectlyHeldThings().TryDrop(spirit, loc, spawnMap,
                 ThingPlaceMode.Near, out var _, playDropSound: false)) return;
+            SpiritTraitProjection.ClearHost(hdc_sp, p);
             TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Ghost, loc.ToVector3Shifted(), spawnMap, 1.2f, .4f, 0f, .25f, 0, Rand.Range(2f, 3f), 0, 0);
             possessorHD.PossessionCompatibility = hd.Severity;
             //Log.Message("remove pos 4");
@@ -2333,17 +2334,17 @@ namespace TorannMagic
                     }
 
                     Faction faction = pawn.Faction;
-                    Pawn p = new Pawn();
-                    p = pawn;
+                    Pawn p = pawn;
                     Map map = p.Map;
-                    GenExplosion.DoExplosion(p.Position, p.Map, 0f, DamageDefOf.Burn, p as Thing, 0, 0, SoundDefOf.Thunder_OnMap, null, null, null, null, 0f, 0, null, null, 0, false, null, 0f, 0, 0.0f, false);
+                    IntVec3 origin = p.Position;
+                    GenExplosion.DoExplosion(origin, map, 0f, DamageDefOf.Burn, p as Thing, 0, 0, SoundDefOf.Thunder_OnMap, null, null, null, null, 0f, 0, null, null, 0, false, null, 0f, 0, 0.0f, false);
                     Effecter deathEffect = TorannMagicDefOf.TM_DeathExplosion.Spawn();
-                    deathEffect.Trigger(new TargetInfo(p.Position, p.Map, false), new TargetInfo(p.Position, p.Map, false));
+                    deathEffect.Trigger(new TargetInfo(origin, map, false), new TargetInfo(origin, map, false));
                     deathEffect.Cleanup();
-                    targets = GenRadial.RadialCellsAround(p.Position, radius, true).ToList();
-                    for (int i = 0; i < targets.Count; i++)
+                    int cellCount = GenRadial.NumCellsInRadius(radius);
+                    for (int i = 0; i < cellCount; i++)
                     {
-                        curCell = targets.ToArray<IntVec3>()[i];
+                        curCell = origin + GenRadial.RadialPattern[i];
                         if (curCell.InBoundsWithNullCheck(map) && curCell.IsValid)
                         {
                             victim = curCell.GetFirstPawn(map);

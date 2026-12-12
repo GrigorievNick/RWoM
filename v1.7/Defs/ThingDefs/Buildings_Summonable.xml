@@ -435,6 +435,102 @@
 
 		</researchPrerequisites>
   </ThingDef>
+
+  <ThingDef ParentName="TM_BuildingBase">
+    <defName>TM_TeleportPod_IV</defName>
+    <label>Teleport Pod (IV)</label>
+    <description>Large flat cylinder used by warlocks to rapidly transport between locations.</description>
+    <graphicData>
+      <texPath>Items/portal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+	<building>
+		<expandHomeArea>false</expandHomeArea>
+	  <ai_chillDestination>false</ai_chillDestination>
+		<claimable>false</claimable>
+		<deconstructible>false</deconstructible>
+	</building>
+    <statBases>
+      <MaxHitPoints>25</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+
+    </costList>
+	<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+	<resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <comps>
+	  <li Class="CompProperties_Transporter">
+		<massCapacity>2400</massCapacity>
+	  </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <skyfallerLeaving>DropPodLeaving</skyfallerLeaving>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+		<researchPrerequisites>
+
+		</researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_BuildingBase">
+    <defName>TM_TeleportPod_V</defName>
+    <label>Teleport Pod (V)</label>
+    <description>Large flat cylinder used by warlocks to rapidly transport between locations.</description>
+    <graphicData>
+      <texPath>Items/portal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <castEdgeShadows>false</castEdgeShadows>
+    <fillPercent>0.5</fillPercent>
+	<building>
+		<expandHomeArea>false</expandHomeArea>
+	  <ai_chillDestination>false</ai_chillDestination>
+		<claimable>false</claimable>
+		<deconstructible>false</deconstructible>
+	</building>
+    <statBases>
+      <MaxHitPoints>25</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+
+    </costList>
+	<leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+	<resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <comps>
+	  <li Class="CompProperties_Transporter">
+		<massCapacity>2800</massCapacity>
+	  </li>
+      <li Class="CompProperties_Launchable_TransportPod">
+        <skyfallerLeaving>DropPodLeaving</skyfallerLeaving>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_NeedsFuelingPort</li>
+      <li>PlaceWorker_NotUnderRoof</li>
+    </placeWorkers>
+		<researchPrerequisites>
+
+		</researchPrerequisites>
+  </ThingDef>
   
   <ThingDef ParentName="ResourceBase">
     <defName>Portfuel</defName>

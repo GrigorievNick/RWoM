@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>безмятежное касание</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>Тратит 30 духовной энергии, чтобы поделиться спокойным сном с колонистом или животным и мгновенно прекратить нервный срыв.</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>эфирное исцеление</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>Тратит 45 духовной энергии, чтобы остановить кровотечение и залечить до 3 ран раненого союзника.</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>зов призрачного волка</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>Тратит 40 духовной энергии, чтобы призвать временного призрачного волка-союзника.</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>жуткое присутствие</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>Тратит 20 духовной энергии, чтобы наслать призрачный ужас на живого гуманоида, обращая его в паническое бегство.</TM_SpiritAbility_Haunt.description>
+</LanguageData>

@@ -30,26 +30,49 @@ namespace TorannMagic.SpellItems
         }
 
         public static bool TryStart(Pawn pawn, Thing source, LocalTargetInfo target)
-            => Submit(pawn, source, target, GlobalTargetInfo.Invalid);
+            => Submit(pawn, source, target, GlobalTargetInfo.Invalid, allowApproach: false);
 
         public static bool TryStartPortal(Pawn pawn, Thing source, LocalTargetInfo target, GlobalTargetInfo destination)
         {
             if (Comp(source)?.Props.spell != SpellItemKind.Portal || !SpellItemPortal.ValidDestination(pawn?.Map, target.Cell, destination)) return false;
-            return Submit(pawn, source, target, destination);
+            return Submit(pawn, source, target, destination, allowApproach: false);
         }
 
-        private static bool Submit(Pawn pawn, Thing source, LocalTargetInfo target, GlobalTargetInfo destination)
+        internal static bool TryStartFromTargeter(Pawn pawn, Thing source, LocalTargetInfo target)
+            => Submit(pawn, source, target, GlobalTargetInfo.Invalid, allowApproach: true);
+
+        internal static bool TryStartPortalFromTargeter(Pawn pawn, Thing source, LocalTargetInfo target, GlobalTargetInfo destination)
+        {
+            if (Comp(source)?.Props.spell != SpellItemKind.Portal || !SpellItemPortal.ValidDestination(pawn?.Map, target.Cell, destination)) return false;
+            return Submit(pawn, source, target, destination, allowApproach: true);
+        }
+
+        private static bool Submit(Pawn pawn, Thing source, LocalTargetInfo target, GlobalTargetInfo destination, bool allowApproach)
         {
             CompSpellItem item = Comp(source);
-            if (item == null || item.UseRejection(pawn) != null
-                || SpellItemEffects.TargetRejection(pawn, target, item.Props) != null || pawn.jobs == null)
+            if (item == null || item.UseRejection(pawn) != null || pawn.jobs == null)
                 return false;
+            if (item.Props.spell == SpellItemKind.Portal && !destination.IsValid)
+                return false;
+
+            bool needsApproach = false;
+            if (SpellItemEffects.TargetRejection(pawn, target, item.Props) != null)
+            {
+                if (!allowApproach || item.Props.spell == SpellItemKind.Blink ||
+                    SpellItemEffects.IntrinsicTargetRejection(pawn, target, item.Props) != null ||
+                    !Compatibility.AbilityTargeting.TryFindSpellItemApproachPosition(pawn, target, item.Props, out _))
+                    return false;
+                needsApproach = true;
+            }
+
             JobDef jobDef = DefDatabase<JobDef>.GetNamedSilentFail("TM_SpellItemCast");
             if (jobDef == null || pawn.CurJob?.def == jobDef) return false;
             if (item.Props.spell == SpellItemKind.Portal && !SpellItemPortal.ValidDestination(pawn.Map, target.Cell, destination)) return false;
             Job job = JobMaker.MakeJob(jobDef, source, target, pawn);
             job.globalTarget = destination; // Native Job Scribe and queue cloning preserve the second endpoint.
             job.count = 0;
+            if (needsApproach)
+                Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
             // Queued jobs can be discarded without driver cleanup. Reserve only
             // when the warmup toil actually starts, not when submitting the order.
             if (item.Props.spell == SpellItemKind.Blink)

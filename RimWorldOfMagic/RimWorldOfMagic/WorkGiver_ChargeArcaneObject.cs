@@ -23,12 +23,29 @@ namespace TorannMagic
             return Danger.Deadly;
         }
 
+        public override bool ShouldSkip(Pawn pawn, bool forced = false)
+        {
+            if (pawn?.Map == null || pawn.Drafted || pawn.Downed)
+                return true;
+            CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
+            if (comp?.Mana == null || comp.Mana.CurLevelPercentage < .7f)
+                return true;
+            bool freeSpirit = ClassProgression.SpiritRebirthEnergy.CanCast(pawn);
+            return !(freeSpirit || (!TM_Calc.IsSpirit(pawn) && comp.IsMagicUser));
+        }
+
         public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn)
         {
-            
-            return (from p in pawn.Map.listerBuildings.allBuildingsColonist
-                    where p.def == TorannMagicDefOf.TM_Portal || p.def == TorannMagicDefOf.TM_ArcaneCapacitor || p.def == TorannMagicDefOf.TM_DimensionalManaPocket
-                    select p).Cast<Thing>();
+            List<Building> buildings = pawn.Map.listerBuildings.allBuildingsColonist;
+            for (int i = 0; i < buildings.Count; i++)
+            {
+                Building b = buildings[i];
+                ThingDef d = b.def;
+                if (d == TorannMagicDefOf.TM_Portal || d == TorannMagicDefOf.TM_ArcaneCapacitor || d == TorannMagicDefOf.TM_DimensionalManaPocket)
+                {
+                    yield return b;
+                }
+            }
         }
 
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)

@@ -339,6 +339,7 @@
   
    <HediffDef>
     <defName>TM_PredictionHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Prediction</label>
 	<description>Allows the prediction of future events or actions.

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}: objetivo fuera de alcance — haz clic de nuevo para acercarte y lanzar {1}.</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}: sin línea de visión — haz clic de nuevo en el objetivo para acercarte y lanzar {1}.</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>Haz clic de nuevo para moverse y lanzar</TM_ConfirmApproachCursor>
+</LanguageData>

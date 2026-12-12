@@ -13,7 +13,7 @@ namespace TorannMagic
     {
 
         private int nextSearch = 0;
-        private float range => 40 + 4 * pwrVal;
+        private float range => 40 + 12 * Mathf.Clamp(pwrVal, 0, 5);
         private bool initialized = false;
         public int pwrVal = 0;
         public int verVal = 0;
@@ -36,7 +36,7 @@ namespace TorannMagic
                     if (TM_Calc.HasLoSFromTo(this.Position, target.Position, this, 0, range))
                     {
                         Projectile_Lightning bolt = ThingMaker.MakeThing(TorannMagicDefOf.Projectile_Lightning, null) as Projectile_Lightning;
-                        bolt.pwrVal = pwrVal;
+                        bolt.pwrVal = Mathf.Clamp(pwrVal, 0, 5) * 3;
                         bolt.verVal = verVal;
                         TM_CopyAndLaunchProjectile.CopyAndLaunchProjectile(bolt, this, target, target, ProjectileHitFlags.All, null);
                     }

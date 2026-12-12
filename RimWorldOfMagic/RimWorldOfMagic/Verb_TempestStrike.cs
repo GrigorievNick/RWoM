@@ -104,7 +104,7 @@ namespace TorannMagic
             float spCost = (comp.ActualStaminaCost(TorannMagicDefOf.TM_TempestStrike) / 1.5f);
             if (comp.Stamina.CurLevel >= spCost)
             {
-                if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer))
+                if (TM_Calc.HasFieldTraining(pawn, comp))
                 {
                     if (comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level >= 15)
                     {

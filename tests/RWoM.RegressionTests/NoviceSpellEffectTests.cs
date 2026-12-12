@@ -163,7 +163,8 @@ internal static class NoviceSpellEffectTests
         if (!shippedAbilities.TryGetValue(f.Repository, out var catalog))
         {
             catalog = new Dictionary<string, XElement>(StringComparer.Ordinal);
-            foreach (string path in Directory.EnumerateFiles(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs"), "*.xml", SearchOption.AllDirectories))
+            foreach (string folder in new[] { "v1.7/Defs/AbilityDefs", "v1.7/Defs/CustomDefs" })
+            foreach (string path in Directory.EnumerateFiles(Path.Combine(f.Repository, folder), "*.xml", SearchOption.AllDirectories))
             {
                 var document = XDocument.Load(path);
                 foreach (var element in document.Root!.Elements())

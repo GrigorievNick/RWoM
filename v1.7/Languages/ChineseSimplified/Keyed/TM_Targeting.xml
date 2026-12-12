@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}：目标超出射程——再次点击该目标以靠近并施放「{1}」。</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}：没有视线——再次点击该目标以移动至视线内并施放「{1}」。</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>再次点击以移动并施放</TM_ConfirmApproachCursor>
+</LanguageData>

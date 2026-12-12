@@ -288,10 +288,28 @@ namespace TorannMagic
             if (this.age > this.lastStrikeBldg)
             {
                 List<Building> list = new List<Building>();
-                list.Clear();
-                list = (from x in base.Map.listerThings.AllThings
-                        where x.Position.InHorDistOf(center, radius) && !x.DestroyedOrNull() && x is Building
-                        select x as Building).ToList<Building>();
+                HashSet<Building> seenBuildings = null;
+                int cellCount = GenRadial.NumCellsInRadius(radius);
+                for (int i = 0; i < cellCount; i++)
+                {
+                    IntVec3 c = center + GenRadial.RadialPattern[i];
+                    if (!c.InBounds(base.Map)) continue;
+                    List<Thing> cellThings = c.GetThingList(base.Map);
+                    for (int j = 0; j < cellThings.Count; j++)
+                    {
+                        if (cellThings[j] is Building b && !b.DestroyedOrNull() && b.Position.InHorDistOf(center, radius))
+                        {
+                            if (b.def.Size.x == 1 && b.def.Size.z == 1)
+                            {
+                                list.Add(b);
+                            }
+                            else if ((seenBuildings ??= new HashSet<Building>()).Add(b))
+                            {
+                                list.Add(b);
+                            }
+                        }
+                    }
+                }
                 if (list.Count > 0)
                 {
                     curBldgTarg = list.RandomElement();

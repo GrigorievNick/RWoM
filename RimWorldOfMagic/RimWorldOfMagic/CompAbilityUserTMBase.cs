@@ -76,7 +76,20 @@ namespace TorannMagic
         //    }
         //}
 
-        private static readonly SimpleCache<string, Material> traitCache = new SimpleCache<string, Material>(5);
+        private static readonly SimpleCache<int, Material> traitCache = new SimpleCache<int, Material>(5);
+        private static readonly System.Func<Pawn, Material> ResolveTraitMaterialFunc = ResolveTraitMaterial;
+
+        private static Material ResolveTraitMaterial(Pawn pawn)
+        {
+            var traits = pawn?.story?.traits?.allTraits;
+            if (traits == null) return null;
+            for (int i = 0; i < traits.Count; i++)
+            {
+                var iconInfo = TraitIconMap.TryGetValue(traits[i].def);
+                if (iconInfo != null) return iconInfo.IconMaterial;
+            }
+            return null;
+        }
 
         protected void DrawMark(Material material, Vector3 scale, float xOffset = 0, float yOffset = 0)
         {
@@ -95,15 +108,7 @@ namespace TorannMagic
         // Scan for a trait and draw mark if there is one that applies. If you know the trait, use the specific DrawMark above
         protected void DrawMark()
         {
-            Material material = traitCache.GetOrCreate(Pawn.ThingID, () =>
-            {
-                for (int i = 0; i < Pawn.story.traits.allTraits.Count; i++)
-                {
-                    var iconInfo = TraitIconMap.TryGetValue(Pawn.story.traits.allTraits[i].def);
-                    if (iconInfo != null) return iconInfo.IconMaterial;
-                }
-                return null;
-            }, 5);
+            Material material = traitCache.GetOrCreate(Pawn.thingIDNumber, Pawn, ResolveTraitMaterialFunc, 5);
 
             if (material != null)
             {

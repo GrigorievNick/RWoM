@@ -603,7 +603,7 @@ namespace TorannMagic.AutoCast
                         Job job = ability.GetJob(AbilityContext.AI, jobTarget);
                         DoJob.Execute(job, caster);
                         success = true;
-                        TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * 60));
+                        TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60));
                     }
                 }
             }
@@ -629,7 +629,7 @@ namespace TorannMagic.AutoCast
                         Job job = ability.GetJob(AbilityContext.AI, jobTarget);
                         DoJob.Execute(job, caster);
                         success = true;
-                        TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * 60));
+                        TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60));
                     }
                 }
             }
@@ -704,7 +704,7 @@ namespace TorannMagic.AutoCast
                             Job job = ability.GetJob(AbilityContext.AI, jobTarget);
                             DoJob.Execute(job, caster);
                             success = true;
-                            TM_Action.TM_Toils.GotoAndWait(targetPawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * 60));
+                            TM_Action.TM_Toils.GotoAndWait(targetPawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60));
                         }
                     }
                 }
@@ -737,7 +737,7 @@ namespace TorannMagic.AutoCast
                     Job job = ability.GetJob(AbilityContext.AI, jobTarget);
                     DoJob.Execute(job, caster);
                     success = true;
-                    TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * 60));
+                    TM_Action.TM_Toils.GotoAndWait(jobTarget.Thing as Pawn, caster, Mathf.RoundToInt(ability.Def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60));
                 }
             }
         }

@@ -57,13 +57,14 @@ namespace TorannMagic
             HediffDef effect;
             switch (pwrVal)
             {
-                case 3: effect = TorannMagicDefOf.TM_Regeneration_III; break;
                 case 2: effect = TorannMagicDefOf.TM_Regeneration_II; break;
                 case 1: effect = TorannMagicDefOf.TM_Regeneration_I; break;
-                default: effect = TorannMagicDefOf.TM_Regeneration; break;
+                case 0: effect = TorannMagicDefOf.TM_Regeneration; break;
+                default: effect = pwrVal >= 3 ? TorannMagicDefOf.TM_Regeneration_III : TorannMagicDefOf.TM_Regeneration; break;
             }
             var trial = ClassProgression.DruidTrials.CaptureRegeneration(Ability, patient);
             HealthUtility.AdjustSeverity(patient, effect, Rand.Range(1f + verVal, 3f + verVal * 3));
+            patient.health?.hediffSet?.GetFirstHediffOfDef(effect)?.TryGetComp<HediffComp_Regeneration>()?.SetPowerRank(pwrVal);
             ClassProgression.DruidTrials.Complete(trial);
             TM_MoteMaker.ThrowRegenMote(patient.DrawPos, patient.Map, 1f + .2f * (verVal + pwrVal));
             return true;

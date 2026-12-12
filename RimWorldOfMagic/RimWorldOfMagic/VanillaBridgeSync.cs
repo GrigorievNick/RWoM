@@ -17,7 +17,10 @@ namespace TorannMagic
         private static readonly string[] EnabledFamilyPrefixes = { "rwom.tm_" };
 
         private static readonly Dictionary<string, TMBridgeAbilityDef> BridgeDefs =
-            new Dictionary<string, TMBridgeAbilityDef>();
+            new Dictionary<string, TMBridgeAbilityDef>(System.StringComparer.Ordinal);
+        private static int cachedAbilityDefCount = -1;
+        private static RimWorld.AbilityDef cachedFirstAbilityDef;
+        private static RimWorld.AbilityDef cachedLastAbilityDef;
 
         // Old saves carry no knowledge comp; injecting it at load converts the
         // pawn to the new format in place — the comp's first tick imports
@@ -27,7 +30,7 @@ namespace TorannMagic
             if (pawn?.def?.race?.Humanlike != true) return;
             var comps = pawn.AllComps;
             // Verse returns a shared empty list for pawns whose comps have not been initialized.
-            if (comps.Count == 0 || pawn.TryGetComp<AbilityKnowledgeComp>() != null) return;
+            if (comps.Count == 0 || AbilityKnowledgeComp.FromPawn(pawn) != null) return;
             var properties = pawn.def.comps?.Find(p => p?.compClass == typeof(AbilityKnowledgeComp));
             if (properties == null) return;
             var knowledge = new AbilityKnowledgeComp { parent = pawn };
@@ -57,7 +60,7 @@ namespace TorannMagic
         public static void Sync(Pawn pawn)
         {
             if (pawn?.abilities == null) return;
-            AbilityKnowledgeComp knowledge = pawn.TryGetComp<AbilityKnowledgeComp>();
+            AbilityKnowledgeComp knowledge = AbilityKnowledgeComp.FromPawn(pawn);
             if (knowledge == null) return;
             var abilities = pawn.abilities.abilities;
             for (int i = abilities.Count - 1; i >= 0; i--)
@@ -121,6 +124,19 @@ namespace TorannMagic
 
         private static TMBridgeAbilityDef BridgeDef(string spellId)
         {
+            if (spellId == null) return null;
+            var allDefs = DefDatabase<AbilityDef>.AllDefsListForReading;
+            int count = allDefs.Count;
+            RimWorld.AbilityDef first = count > 0 ? allDefs[0] : null;
+            RimWorld.AbilityDef last = count > 0 ? allDefs[count - 1] : null;
+            if (count != cachedAbilityDefCount || !ReferenceEquals(first, cachedFirstAbilityDef) || !ReferenceEquals(last, cachedLastAbilityDef))
+            {
+                BridgeDefs.Clear();
+                cachedAbilityDefCount = count;
+                cachedFirstAbilityDef = first;
+                cachedLastAbilityDef = last;
+            }
+
             if (BridgeDefs.TryGetValue(spellId, out TMBridgeAbilityDef cached))
             {
                 return cached;
@@ -130,11 +146,23 @@ namespace TorannMagic
             TMBridgeAbilityDef def = name == null
                 ? null
                 : DefDatabase<AbilityDef>.GetNamedSilentFail("TM_Bridge_" + name) as TMBridgeAbilityDef;
-            if (def != null)
+            if (def != null || count > 0)
             {
-                BridgeDefs[spellId] = def; // do not cache misses: defs may register later
+                BridgeDefs[spellId] = def;
             }
             return def;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    internal static class DuplicateJecsToolsDiagnostic
+    {
+        static DuplicateJecsToolsDiagnostic()
+        {
+            if (ModsConfig.IsActive("jecrell.jecstools") && ModsConfig.IsActive("zal.jecsliterwom"))
+            {
+                Log.Warning("[RWoM] Performance warning: both JecsTools (jecrell.jecstools) and JecsLite (zal.jecsliterwom) are active. Loading both duplicates AbilityUser Harmony patches on InitializeComps and InspectPane; disable JecsTools unless another mod requires it.");
+            }
         }
     }
 }

@@ -125,7 +125,9 @@ namespace TorannMagic
 
                     if(this.ShouldDespawn && this.Pawn.Position == this.sentinelLoc)
                     {
-                        if (sentinelLoc.InBounds(Pawn.Map) && sentinelLoc.GetFirstBuilding(Pawn.Map) == null && sustainerPawn?.GetCompAbilityUserMagic() != null)
+                        if (sentinelLoc.InBounds(Pawn.Map) &&
+                            Compatibility.AbilityTargeting.CanDeployStructure(Pawn.Map, sentinelLoc, DefDatabase<ThingDef>.GetNamedSilentFail("TM_Sentinel"), ignoreThing: this.Pawn) &&
+                            sustainerPawn?.GetCompAbilityUserMagic() != null)
                         {
                             SingleSpawnLoop();
                             this.Pawn.Destroy(DestroyMode.Vanish);

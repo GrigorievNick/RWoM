@@ -47,22 +47,25 @@ namespace TorannMagic.SpellItems
                 canTargetBuildings = IsAttack(item.Props.spell),
                 canTargetItems = item.Props.spell == SpellItemKind.Resurrection,
                 canTargetCorpses = item.Props.spell == SpellItemKind.Resurrection,
-                validator = info => SpellItemEffects.TargetRejection(pawn,
-                    info.HasThing ? new LocalTargetInfo(info.Thing) : new LocalTargetInfo(info.Cell), item.Props) == null
+                validator = info =>
+                {
+                    LocalTargetInfo cand = info.HasThing ? new LocalTargetInfo(info.Thing) : new LocalTargetInfo(info.Cell);
+                    return item.Props.spell == SpellItemKind.Blink
+                        ? SpellItemEffects.TargetRejection(pawn, cand, item.Props) == null
+                        : SpellItemEffects.IntrinsicTargetRejection(pawn, cand, item.Props) == null;
+                }
             };
             Find.Targeter.BeginTargeting(parameters,
-                target => { if (item.Props.spell == SpellItemKind.Portal) ChoosePortalMap(pawn, item, target); else SpellItemCasting.TryStart(pawn, item.parent, target); },
+                target => { if (item.Props.spell == SpellItemKind.Portal) ChoosePortalMap(pawn, item, target); else SpellItemCasting.TryStartFromTargeter(pawn, item.parent, target); },
                 highlightAction: target => DrawPreview(pawn, item.Props,
                     target.IsValid ? target : new LocalTargetInfo(UI.MouseCell())),
-                targetValidator: target => item.UseRejection(pawn) == null
-                    && (item.Props.spell != SpellItemKind.BreachSeal || Odyssey.BreachSeal.ValidateSelection(pawn,
-                        target.IsValid ? target.Cell : UI.MouseCell(), item.Props.range, true))
-                    && SpellItemEffects.TargetRejection(pawn, target, item.Props) == null,
+                targetValidator: target => Compatibility.AbilityTargeting.ValidateSpellItemTargeterClick(pawn, item, target),
                 caster: pawn,
                 onGuiAction: target =>
                 {
                     if (item.Props.spell == SpellItemKind.BreachSeal)
                         Odyssey.BreachSeal.DrawTargetGui(pawn, target.IsValid ? target.Cell : UI.MouseCell(), item.Props.range);
+                    Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(pawn);
                 });
         }
 
@@ -81,7 +84,7 @@ namespace TorannMagic.SpellItems
                     {
                         canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false, canTargetItems = false,
                         validator = t => SpellItemPortal.ValidDestination(origin, entrance.Cell, new GlobalTargetInfo(t.Cell, map))
-                    }, destination => SpellItemCasting.TryStartPortal(pawn, item.parent, entrance, new GlobalTargetInfo(destination.Cell, map)),
+                    }, destination => SpellItemCasting.TryStartPortalFromTargeter(pawn, item.parent, entrance, new GlobalTargetInfo(destination.Cell, map)),
                     null, () => { if (Find.Maps.Contains(origin)) Current.Game.CurrentMap = origin; });
                 })).ToList()));
         }

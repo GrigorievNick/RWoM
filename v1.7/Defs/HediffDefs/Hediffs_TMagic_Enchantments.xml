@@ -5,6 +5,7 @@
  
  <HediffDef>
     <defName>TM_HediffEnchantment_maxEnergy</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Max Energy:</label>
 	<description>Energy capacity enchantment.</description>
@@ -31,6 +32,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_coolDown</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Cool Down:</label>
 	<description>Enchantment that reduces the time to re-use an ability.</description>
@@ -57,6 +59,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_energyCost</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Energy Cost:</label>
 	<description>Enchantment that reduces the energy cost to use abilities.</description>
@@ -83,6 +86,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_energyRegen</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Energy Regen:</label>
 	<description>Enchantment that increases the energy regeneration.</description>
@@ -109,6 +113,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_xpGain</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>XP Gain:</label>
 	<description>Enchantment improves experience gain.</description>
@@ -135,6 +140,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_dmgResistance</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Ability Resistance:</label>
 	<description>Ability to resist magical effects and reduces damage from magical attacks.</description>
@@ -161,6 +167,7 @@
 
    <HediffDef>
     <defName>TM_HediffEnchantment_dmgBonus</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Ability Power:</label>
 	<description>Increases the effects of abilities.</description>
@@ -187,6 +194,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_arcalleumCooldown</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Arcalleum Cooldown</label>
 	<description>An enchantment that can instantly refresh the cooldown of an ability.</description>
@@ -215,6 +223,7 @@
 
   <HediffDef>
     <defName>TM_HediffEnchantment_maxMP</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Max Mana:</label>
 	<description>Mana capacity enchantment.</description>
@@ -240,6 +249,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_maxSP</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Max Stamina:</label>
 	<description>Stamina capacity enchantment.</description>
@@ -265,6 +275,7 @@
    
      <HediffDef>
     <defName>TM_HediffEnchantment_spCoolDown</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Ability CoolDown:</label>
 	<description>Enchantment that reduces the cooldown time of combat abilities.</description>
@@ -290,6 +301,7 @@
    
      <HediffDef>
     <defName>TM_HediffEnchantment_mpCost</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Mana Cost:</label>
 	<description>Enchantment that modifies the mana cost of abilities.</description>
@@ -315,6 +327,7 @@
    
         <HediffDef>
     <defName>TM_HediffEnchantment_spCost</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Stamina Cost:</label>
 	<description>Enchantment that modifies the stamina cost of abilities.</description>
@@ -340,6 +353,7 @@
    
      <HediffDef>
     <defName>TM_HediffEnchantment_mpRegenRate</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Mana Regen:</label>
 	<description>Mana regeneration enchantment.</description>
@@ -365,6 +379,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_spRegenRate</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Stamina Regen:</label>
 	<description>Stamina regeneration enchantment.</description>
@@ -390,6 +405,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_arcaneRes</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Arcane Resistance:</label>
 	<description>Ability to resist magical effects and reduces damage from magical attacks.</description>
@@ -418,6 +434,7 @@
    
    <HediffDef>
     <defName>TM_HediffEnchantment_arcaneDmg</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Magic Bonus:</label>
 	<description>Increases the effects of magic abilities.</description>
@@ -446,6 +463,7 @@
    
       <HediffDef>
     <defName>TM_HediffEnchantment_combatDmg</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Combat Bonus:</label>
 	<description>Increases the effects of combat abilities.</description>
@@ -474,6 +492,7 @@
    
 	<HediffDef>
     <defName>TM_HediffEnchantment_arcaneSpectre</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Arcane Spectre</label>
 	<description>An enchantment that can add bonus spirit damage to any attack.</description>
@@ -501,6 +520,7 @@
    
 	<HediffDef>
     <defName>TM_HediffEnchantment_phantomShift</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Phantom Shift</label>
 	<description>An enchantment that shifts all damage from an attack to the nether.</description>
@@ -528,6 +548,7 @@
    
    <HediffDef >
     <defName>TM_HediffEnchantment_fireImmunity</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Fire Immunity</label>
 	<description>Can still take fire based damage, but can no longer catch fire.</description>

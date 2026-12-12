@@ -63,4 +63,14 @@
   <TM_Flesh_AutoDevourDesc>Usa Devorar Carne automaticamente em cadáveres válidos próximos quando a sede chega a 50%. Você ainda pode dar a ordem manualmente quando a habilidade estiver disponível.</TM_Flesh_AutoDevourDesc>
   <TM_Flesh_AutoEquip>Equipar armas automaticamente</TM_Flesh_AutoEquip>
   <TM_Flesh_AutoEquipDesc>Pegar e equipar automaticamente uma arma adequada próxima quando estiver desarmado.</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>Devorar cadáveres automaticamente (todos)</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>Interruptor geral para todos os mortos-vivos controlados por este necromante. Ao desativar, eles param de devorar cadáveres automaticamente e qualquer alimentação automática em andamento é interrompida.</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>Proteger cadáveres valiosos</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>Impede que Devorar Carne automático consuma cadáveres valiosos ou com troféus (como thrumbos, elefantes, peles raras ou produtos especiais de abate), animais frescos guardados em estoques ou congeladores da colônia e cadáveres marcados para carregar ou despir. Ordens manuais continuam funcionando.</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>Encerra imediatamente qualquer Banquete de Carne ativo e interrompe a alimentação automática em andamento de todos os mortos-vivos próprios. Use «Devorar cadáveres automaticamente (todos)» para manter o consumo automático desligado.</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>Nenhum morto-vivo próprio está atualmente em Banquete de Carne ou devorando um cadáver automaticamente.</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>Mortos-vivos controlados: {0} ({1} humanoides, {2} animais; {3} alimentando-se ou em Banquete)</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>Manutenção de mana de mortos-vivos: desativada ou gratuita.</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>Manutenção de mana: {0} (regen. líquida: +{1}) — pode sustentar mais ~{2} mortos-vivos humanoides (~{3} no total, ou ~{4} de poder de combate animal).</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>Manutenção de mana: {0} (regen. líquida: {1}) — acima da regeneração sustentável em ~{2} mortos-vivos humanoides (a mana está drenando).</TM_Flesh_SummaryOverload>
 </LanguageData>

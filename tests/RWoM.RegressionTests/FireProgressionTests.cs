@@ -496,7 +496,7 @@ internal static class FireProgressionTests
     static void Passive(RuntimeFixture f)
     {
         using var w = new Fixture(f);
-        var trait = TorannMagicDefOf.InnerFire; var oldDegrees = trait.degreeDatas;
+        var trait = TorannMagicDefOf.InnerFire; var oldDegrees = trait.degreeDatas; var oldWork = trait.disabledWorkTags;
         try
         {
             var node = XDocument.Load(System.IO.Path.Combine(f.Repository, "v1.7/Defs/TraitDefs/Traits.xml"))
@@ -504,14 +504,17 @@ internal static class FireProgressionTests
             var offsets = node.Element("degreeDatas")!.Element("li")!.Element("statOffsets")!.Elements()
                 .Select(e => new StatModifier { stat = new StatDef { defName = e.Name.LocalName }, value = float.Parse(e.Value, System.Globalization.CultureInfo.InvariantCulture) }).ToList();
             trait.degreeDatas = [new TraitDegreeData { degree = 0, statOffsets = offsets }];
+            trait.disabledWorkTags = node.Element("disabledWorkTags")!.Elements("li")
+                .Aggregate(WorkTags.None, (cur, e) => cur | Enum.Parse<WorkTags>(e.Value));
             var native = new Trait(trait);
             foreach (var offset in offsets)
                 Check.Equal(native.OffsetOfStat(offset.stat), ClassPassiveEffects.StatOffset(w.Caster, offset.stat), "saved Fire matches native InnerFire offset: " + offset.stat.defName);
+            Check.Equal(WorkTags.Firefighting, ClassPassiveEffects.DisabledWork(w.Caster), "native InnerFire firefighting restriction parity");
             w.Caster.story.traits.allTraits.Add(native);
             foreach (var offset in offsets)
                 Check.Equal(0f, ClassPassiveEffects.StatOffset(w.Caster, offset.stat), "actual InnerFire trait prevents duplicate offset: " + offset.stat.defName);
         }
-        finally { trait.degreeDatas = oldDegrees; }
+        finally { trait.degreeDatas = oldDegrees; trait.disabledWorkTags = oldWork; }
     }
 
     static void Hook(RuntimeFixture f)

@@ -17,10 +17,10 @@ namespace TorannMagic
             }
             if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
                     ShootLine shootLine;
-                    validTarg = this.TryFindShootLineFromTo(root, targ, out shootLine);
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this) || this.TryFindShootLineFromTo(root, targ, out shootLine);
                 }
                 else
                 {
@@ -36,12 +36,13 @@ namespace TorannMagic
 
         public virtual void Effect()
         {
+            LocalTargetInfo t = this.TargetsAoE != null && this.TargetsAoE.Count > 0 ? this.TargetsAoE[0] : this.currentTarget;
+            if (!t.IsValid) return;
             if (Ability is MightAbility power && power.Def == TorannMagicDefOf.TM_Whirlwind)
             {
-                if (TargetsAoE.Count > 0) ClassProgression.GladiatorWhirlwind.Launch(CasterPawn,power,TargetsAoE[0].Cell);
+                ClassProgression.GladiatorWhirlwind.Launch(CasterPawn, power, t.Cell);
                 return;
             }
-            LocalTargetInfo t = this.TargetsAoE[0];
             bool flag = t.Cell != default(IntVec3);
             if (flag)
             {

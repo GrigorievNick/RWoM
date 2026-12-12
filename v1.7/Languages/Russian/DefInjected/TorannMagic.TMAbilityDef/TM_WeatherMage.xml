@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_WeatherClearSkies.label>Чистое небо</TM_WeatherClearSkies.label>
-  <TM_WeatherClearSkies.description>Рассеивает местный дождь, туман, снег или грозу, в том числе сухую. Принудительная погода сохраняется.</TM_WeatherClearSkies.description>
+  <TM_WeatherClearSkies.description>Рассеивает местный дождь, туман, снег и грозу, а также снимает активный магический дождь или фронт. С прокачкой даёт союзникам попутное ускорение, рассеивает токсичный дождь, очищает газ и дольше удерживает ясную погоду. Сценарная принудительная погода сохраняется.</TM_WeatherClearSkies.description>
   <TM_WeatherFertileRain.label>Плодородный дождь</TM_WeatherFertileRain.label>
-  <TM_WeatherFertileRain.description>Вызывает дождь на восемь часов. Рост растений под открытым небом ускоряется на 20%. Нужна подходящая температура на улице.</TM_WeatherFertileRain.description>
+  <TM_WeatherFertileRain.description>Вызывает магический дождь на 8 часов и ускоряет рост растений под открытым небом на 20% (до 50% с прокачкой). Улучшения продлевают дождь, повышают сбор урожая, выжигают фитофтору (Blight) и гасят уличные пожары.</TM_WeatherFertileRain.description>
   <TM_WeatherWarmFront.label>Тёплый фронт</TM_WeatherWarmFront.label>
-  <TM_WeatherWarmFront.description>Повышает температуру на улице на 8 °C на восемь часов. Заменяет действующий магический фронт.</TM_WeatherWarmFront.description>
+  <TM_WeatherWarmFront.description>Повышает температуру на карте на 8 °C (до 20 °C с прокачкой, плюс дополнительный щит против волны холода) на 8 часов. Заменяет прохладный фронт; повторное применение активного тёплого фронта или кнопка «Снять магический фронт» возвращает температуру к нейтрали. С прокачкой ускоряет работу и бег союзников на улице.</TM_WeatherWarmFront.description>
   <TM_WeatherCoolFront.label>Прохладный фронт</TM_WeatherCoolFront.label>
-  <TM_WeatherCoolFront.description>Понижает температуру на улице на 8 °C на восемь часов. Заменяет действующий магический фронт.</TM_WeatherCoolFront.description>
-  <TM_WeatherDisperseFallout.label>Рассеивание осадков</TM_WeatherDisperseFallout.label>
-  <TM_WeatherDisperseFallout.description>Вдвое сокращает остаток местных токсичных осадков, до минимума в шесть часов. Глобальные и принудительные условия сохраняются.</TM_WeatherDisperseFallout.description>
-  <TM_WeatherAurora.label>Полярное сияние</TM_WeatherAurora.label>
-  <TM_WeatherAurora.description>Ночью вызывает полярное сияние на срок до восьми часов. Те, кто его увидят, получают обычный бонус к настроению.</TM_WeatherAurora.description>
+  <TM_WeatherCoolFront.description>Понижает температуру на карте на 8 °C (до 20 °C с прокачкой, плюс дополнительный щит против волны жары) на 8 часов. Заменяет тёплый фронт; повторное применение активного прохладного фронта или кнопка «Снять магический фронт» возвращает температуру к нейтрали. С прокачкой бьёт по врагам на улице ледяным встречным ветром, замедляя их и снижая точность стрельбы.</TM_WeatherCoolFront.description>
+  <TM_WeatherDisperseFallout.label>Рассеивание катаклизма</TM_WeatherDisperseFallout.label>
+  <TM_WeatherDisperseFallout.description>Вдвое сокращает остаток местных токсичных осадков (до порога в 6 часов на базовом уровне). Улучшения силы срезают до 80% времени и полностью завершают бедствия с остатком 12 часов и меньше; универсальность расширяет действие на локальные волны холода и жары, вулканическую зиму, грозовые штормы и смог. Квестовые и вызванные объектами условия защищены.</TM_WeatherDisperseFallout.description>
+  <TM_WeatherAurora.label>Магическое сияние</TM_WeatherAurora.label>
+  <TM_WeatherAurora.description>Вызывает над картой сияние на 8 часов с бонусом к настроению. С прокачкой насыщает небо эфиром (+реген маны и +опыт класса союзным магам), позволяет вызывать сияние в сумерках и днём, а также слепит вражеских стрелков под открытым небом.</TM_WeatherAurora.description>
+  <TM_WeatherSovereignSky.label>Власть над небом</TM_WeatherSovereignSky.label>
+  <TM_WeatherSovereignSky.description>Высшее вознесённое искусство погодного мага: мгновенно снимает активное локальное природное бедствие (включая затяжные токсичные осадки, вулканическую зиму, волну холода или жары без квестовой привязки) и раскрывает на 16 часов «Небесный покров», выравнивающий температуру к 21 °C, ускоряющий рост посевов, очищающий фитофтору и усиливающий магов колонии.</TM_WeatherSovereignSky.description>
 </LanguageData>

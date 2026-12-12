@@ -76,7 +76,7 @@ internal static class OdysseyBeaconDefinitionTests
             Check.Equal(false,graphic.allowFlip,"no mirrored alternative");
             Check.Equal(TickerType.Normal,ParseHelper.FromString<TickerType>(resolved.SelectSingleNode("tickerType")!.InnerText),"normal lifecycle ticks");
             var comps=resolved.SelectNodes("comps/li")!.Cast<XmlNode>().ToList();
-            Check.Equal(3,comps.Count,"passive relay, combat interception and visual glow; no fuel or electrical consumption");
+            Check.Equal(4,comps.Count,"passive relay, combat interception, animated layer and visual glow; no fuel or electrical consumption");
             var beacon=DirectXmlToObject.ObjectFromXml<CompProperties>(comps.Single(n=>n.Attributes?["Class"]?.Value=="TorannMagic.Odyssey.CompProperties_ManaBeacon"),false);
             Check.Equal("TorannMagic.Odyssey.CompManaBeacon",beacon.compClass.FullName!,"beacon production comp");
             var network=beacon.compClass.Assembly.GetType("TorannMagic.Odyssey.MapComponent_ManaNetwork")!;
@@ -84,7 +84,7 @@ internal static class OdysseyBeaconDefinitionTests
             Check.Equal(60,(int)network.GetField("PulseInterval")!.GetRawConstantValue()!,"one second interval");
             Check.Equal(10f,(float)network.GetField("ManaBudget")!.GetRawConstantValue()!,"finite network mana budget");
             Check.Equal(5,(int)network.GetField("FuelBudget")!.GetRawConstantValue()!,"whole item network fuel budget");
-            foreach(var entry in new[]{("Buildings_Mana.xml",true,"Send","Send",4),("Buildings_Power.xml",false,"Off","Receive",6)})
+            foreach(var entry in new[]{("Buildings_Mana.xml",true,"Send","Send",5),("Buildings_Power.xml",false,"Off","Receive",7)})
             {
                 var endpointDoc=new XmlDocument(); endpointDoc.Load(Path.Combine(f.Repository,"v1.7/Odyssey/Defs",entry.Item1));
                 var endpointNodes=endpointDoc.SelectNodes("Defs/ThingDef/comps/li")!.Cast<XmlNode>().ToList();

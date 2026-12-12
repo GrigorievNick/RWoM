@@ -149,7 +149,7 @@ Range:		34</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+      <defaultProjectile>TM_Projectile_PsionicBlast_I</defaultProjectile>
       <abilityDef>TM_PsionicBlast</abilityDef>
       <stopBurstWithoutLos>false</stopBurstWithoutLos>
       <targetParams>
@@ -183,7 +183,7 @@ Range:		40</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+      <defaultProjectile>TM_Projectile_PsionicBlast_II</defaultProjectile>
       <abilityDef>TM_PsionicBlast</abilityDef>
       <stopBurstWithoutLos>false</stopBurstWithoutLos>
       <targetParams>
@@ -217,7 +217,7 @@ Range:		46</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+      <defaultProjectile>TM_Projectile_PsionicBlast_III</defaultProjectile>
       <abilityDef>TM_PsionicBlast</abilityDef>
       <stopBurstWithoutLos>false</stopBurstWithoutLos>
       <targetParams>

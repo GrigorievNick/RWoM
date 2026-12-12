@@ -25,8 +25,12 @@ namespace TorannMagic.ClassProgression
         {
             if (pawn == null || !pawn.Spawned) return false;
             var map = pawn.Map;
-            return map?.spawnedThings != null && ReferenceEquals(pawn.holdingOwner, map.spawnedThings)
-                && ReferenceEquals(map.spawnedThings.Owner, map) && map.spawnedThings.Contains(pawn);
+            if (map?.spawnedThings == null || !ReferenceEquals(pawn.holdingOwner, map.spawnedThings)
+                || !ReferenceEquals(map.spawnedThings.Owner, map))
+                return false;
+            if (map.spawnedThings.Count > 64 && map.thingGrid != null && pawn.Position.InBounds(map))
+                return map.thingGrid.ThingsListAtFast(pawn.Position).Contains(pawn);
+            return map.spawnedThings.Contains(pawn);
         }
     }
 }

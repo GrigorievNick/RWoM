@@ -142,6 +142,9 @@
 	<techLevel>Neolithic</techLevel>
 	<smeltable>true</smeltable>
 	<relicChance>.3</relicChance>
+	<weaponTags>
+      <li>TM_MageWand</li>
+    </weaponTags>
 	<thingCategories>
       <li>TM_MagicWeaponsFoci</li>
     </thingCategories>

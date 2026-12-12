@@ -160,6 +160,7 @@
   
   <HediffDef>
     <defName>TM_LichHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Lich</label>
 	<description>A pawn that has achieved immortality by severing their connection to the cycle of life and death.</description>

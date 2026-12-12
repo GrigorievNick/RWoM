@@ -5,17 +5,22 @@ using RimWorld;
 using System.Linq;
 
 namespace TorannMagic
-{    
+{
     public class Effect_LightLance : Verb_UseAbility
     {
         bool validTarg;
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map == null || !targ.IsValid) return false;
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
+                    if (Compatibility.AbilityTargeting.RequiresLineOfSight(this) && !this.TryFindShootLineFromTo(root, targ, out _))
+                    {
+                        return false;
+                    }
                     if (this.CasterIsPawn && this.CasterPawn.apparel != null)
                     {
                         List<Apparel> wornApparel = this.CasterPawn.apparel.WornApparel;
@@ -31,7 +36,7 @@ namespace TorannMagic
                     else
                     {
                         validTarg = true;
-                    }                    
+                    }
                 }
                 else
                 {
@@ -72,9 +77,9 @@ namespace TorannMagic
         }
 
         public virtual void Effect()
-        {            
-            LocalTargetInfo t = this.TargetsAoE[0];
-            bool flag = t.Cell != default(IntVec3);
+        {
+            LocalTargetInfo t = this.TargetsAoE != null && this.TargetsAoE.Count > 0 ? this.TargetsAoE[0] : this.currentTarget;
+            bool flag = t.IsValid && t.Cell != default(IntVec3);
             if (flag)
             {
                 Emit(CasterPawn, Ability, t);
@@ -92,9 +97,7 @@ namespace TorannMagic
         public override void PostCastShot(bool inResult, out bool outResult)
         {
             outResult = inResult;
-            this.Effect();            
+            this.Effect();
         }
-
-        
-    }    
+    }
 }

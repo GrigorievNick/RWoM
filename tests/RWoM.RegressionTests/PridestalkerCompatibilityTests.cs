@@ -15,6 +15,7 @@ internal static class PridestalkerCompatibilityTests
         yield return new("PridestalkerCompatibility.NativeMenuHasOneWorkingDegree", Menu);
         yield return new("PridestalkerCompatibility.LegacyConstructionAndUnknownDegrees", Construction);
         yield return new("PridestalkerCompatibility.LegacySaveKeepsProgression", Saved);
+        yield return new("PridestalkerCompatibility.AllKureTraitsSingleDegree4AndNormalized", AllKureTraits);
     }
 
     static string CandidateRoot(RuntimeFixture f) => Environment.GetEnvironmentVariable("RWOM_KURE_CANDIDATE")
@@ -75,6 +76,33 @@ internal static class PridestalkerCompatibilityTests
         Check.Equal(2, New(def, 2).Degree, "unknown degree not guessed");
         Check.Equal(0, New(new TraitDef { defName = "OtherHybrid", degreeDatas = def.degreeDatas }, 0).Degree, "other classes untouched");
         Check.Equal(0, New(new TraitDef { defName = "TM_Pridestalker", degreeDatas = [new TraitDegreeData { degree = 0 }] }, 0).Degree, "no canonical definition means no migration");
+    }
+
+    static void AllKureTraits(RuntimeFixture f)
+    {
+        string root = CandidateRoot(f);
+        var traitElements = XDocument.Load(Path.Combine(root, "1.7/Defs/RFSTraits.xml")).Root!.Elements("TraitDef").ToArray();
+        var classTraits = XDocument.Load(Path.Combine(root, "Common/Patches/RFS_CustomClasses.xml")).Descendants("li")
+            .Where(x => x.Element("classTrait") != null)
+            .ToDictionary(x => (string)x.Element("classTrait")!, x => (int)x.Element("traitDegree")!);
+        Check.Equal(59, traitElements.Length, "all 59 Kure class traits present");
+        Check.Equal(59, classTraits.Count, "all 59 Kure custom classes registered");
+        using var hooks = new Hooks();
+        foreach (var el in traitElements)
+        {
+            string defName = ((string)el.Element("defName")!).Trim();
+            var degrees = el.Element("degreeDatas")!.Elements("li").Select(x => (int)x.Element("degree")!).ToArray();
+            Check.Equal(1, degrees.Length, $"{defName}: must have exactly one degreeData (no uncolored degree 0 duplicate)");
+            Check.Equal(4, degrees[0], $"{defName}: sole degree must be canonical degree 4");
+            Check.Equal(4, classTraits[defName], $"{defName}: custom class registry degree must match 4");
+            var td = new TraitDef
+            {
+                defName = defName,
+                degreeDatas = [new TraitDegreeData { degree = 4, label = (string)el.Element("degreeDatas")!.Element("li")!.Element("label")! }]
+            };
+            Check.Equal(4, New(td, 0).Degree, $"{defName}: legacy degree 0 construction normalizes to 4");
+            Check.Equal(4, TorannMagic.Compatibility.ClassDefinitionCompatibility.CanonicalTraitDegree(td, 0), $"{defName}: roster degree 0 normalizes to 4");
+        }
     }
 
     public sealed class Envelope : IExposable

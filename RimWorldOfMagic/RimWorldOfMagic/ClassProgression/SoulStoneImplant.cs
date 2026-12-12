@@ -29,6 +29,8 @@ namespace TorannMagic.ClassProgression
                 entered=true;
                 link.ReanimatedHost=reanimated;
                 link.BorrowAllegiance(original.Faction);
+                SpiritSkillProjection.InvalidateHost(host);
+                SpiritTraitProjection.SyncHost(link);
                 original.GetCompAbilityUserMagic()?.RestoreSavedCooldowns();
                 SpiritRebirthHealthForm.TryRefreshPending(original);
                 return true;
@@ -102,6 +104,8 @@ namespace TorannMagic.ClassProgression
             }
             stone.Destroy();
             link.BorrowAllegiance(actor.Faction);
+            SpiritSkillProjection.InvalidateHost(host);
+            SpiritTraitProjection.SyncHost(link);
             if (harmful && host.needs?.mood?.thoughts?.memories is MemoryThoughtHandler memories)
                 memories.TryGainMemory(DefDatabase<ThoughtDef>.GetNamed("TM_SoulStoneForcedHost"),actor);
             if (harmful && faction != null && faction != actor.Faction && !faction.HostileTo(actor.Faction))

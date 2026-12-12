@@ -13,7 +13,7 @@ namespace TorannMagic.FleshDevelopment
         {
             var data = FleshRepository.TryGet(pawn);
             if (data == null) return new GizmoResult(GizmoState.Clear);
-            Rect rect = new Rect(topLeft.x + 2f, topLeft.y, GetWidth(maxWidth), 75f);
+            Rect rect = new Rect(topLeft.x, topLeft.y, GetWidth(maxWidth), 75f);
             if (parms.highLight) Widgets.DrawStrongHighlight(rect.ExpandedBy(12f));
             Utils.TMIsekaiUI.Panel(rect, FleshPresentation.Border, FleshPresentation.Corner);
             var oldFont = Text.Font; var oldAnchor = Text.Anchor;

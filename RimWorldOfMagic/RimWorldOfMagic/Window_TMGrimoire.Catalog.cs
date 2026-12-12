@@ -164,11 +164,11 @@ namespace TorannMagic
                 if (catalog != null) return;
                 catalog = section switch
                 {
-                    WikiSection.Classes => GrimoireWikiBuilder.BuildClasses(grimoire.pawn),
-                    WikiSection.Spells => GrimoireWikiBuilder.BuildSpells(grimoire.pawn),
-                    WikiSection.Martial => GrimoireWikiBuilder.BuildMartial(grimoire.pawn),
-                    WikiSection.Bestiary => GrimoireWikiBuilder.BuildBestiary(grimoire.pawn),
-                    WikiSection.Mechanics => GrimoireWikiBuilder.BuildMechanics(grimoire.pawn),
+                    WikiSection.Classes => GrimoireWikiBuilder.BuildClasses(Pawn),
+                    WikiSection.Spells => GrimoireWikiBuilder.BuildSpells(Pawn),
+                    WikiSection.Martial => GrimoireWikiBuilder.BuildMartial(Pawn),
+                    WikiSection.Bestiary => GrimoireWikiBuilder.BuildBestiary(Pawn),
+                    WikiSection.Mechanics => GrimoireWikiBuilder.BuildMechanics(Pawn),
                     _ => new List<WikiEntry>()
                 };
                 RebuildMatches();
@@ -368,7 +368,7 @@ namespace TorannMagic
                 });
 
                 // Mana Allergy warning banner on magic spells/classes if pawn has Mana Allergy
-                if (grimoire.pawn != null && ManaAllergy.HasManaAllergy(grimoire.pawn)
+                if (Pawn != null && ManaAllergy.HasManaAllergy(Pawn)
                     && (section == WikiSection.Spells || (section == WikiSection.Classes && entry.Category == "Magic")))
                 {
                     AddBlock(28f, r =>
@@ -431,9 +431,9 @@ namespace TorannMagic
                         var tiles = new List<(string label, string val)>();
                         if (rankDef.manaCost > 0f) tiles.Add(("TM_WikiStat_Mana".Translate(), Mathf.RoundToInt(rankDef.manaCost * 100f).ToString()));
                         if (rankDef.staminaCost > 0f) tiles.Add(("TM_WikiStat_Stamina".Translate(), Mathf.RoundToInt(rankDef.staminaCost * 100f).ToString()));
-                        float cd = rankDef.MainVerb?.SecondsToRecharge ?? 0f;
+                        float cd = (rankDef.MainVerb?.SecondsToRecharge ?? 0f) * Compatibility.AbilityTiming.CooldownMultiplier;
                         if (cd > 0f) tiles.Add(("TM_WikiStat_Cooldown".Translate(), "TM_WikiSeconds".Translate(cd.ToString("0.#"))));
-                        float wu = rankDef.MainVerb?.warmupTime ?? 0f;
+                        float wu = (rankDef.MainVerb?.warmupTime ?? 0f) * Compatibility.AbilityTiming.WarmupMultiplier;
                         if (wu > 0f) tiles.Add(("TM_WikiStat_Warmup".Translate(), "TM_WikiSeconds".Translate(wu.ToString("0.##"))));
                         float range = rankDef.MainVerb?.range ?? 0f;
                         tiles.Add(("TM_WikiStat_Range".Translate(), range > 0f ? "TM_WikiCells".Translate(range.ToString("0.#")) : "TM_WikiSelf".Translate().ToString()));
@@ -593,7 +593,7 @@ namespace TorannMagic
                         {
                             var rDef = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(rName);
                             if (rDef == null) continue;
-                            bool done = rDef.IsFinished;
+                            bool done = Current.Game?.researchManager != null && rDef.IsFinished;
                             string pill = (done ? "✓ " : "○ ") + rDef.LabelCap + " (" + (done ? "TM_WikiResearched" : "TM_WikiLocked").Translate() + ")";
                             float pw = Text.CalcSize(pill).x + 14f;
                             var pr = new Rect(rx, inner.y + 18f, pw, 20f);
@@ -759,14 +759,14 @@ namespace TorannMagic
                         var inner = r.ContractedBy(10f);
                         float y = inner.y;
 
-                        bool liveHas = grimoire.pawn != null && ManaAllergy.HasManaAllergy(grimoire.pawn);
+                        bool liveHas = Pawn != null && ManaAllergy.HasManaAllergy(Pawn);
                         Text.Font = GameFont.Tiny;
                         GUI.color = Utils.TMIsekaiUI.LabelGold;
                         Widgets.Label(new Rect(inner.x, y, inner.width * 0.55f, 18f), "TM_WikiSim_Allergy_Title".Translate());
                         GUI.color = liveHas ? new Color(1f, 0.55f, 0.55f) : new Color(0.55f, 0.90f, 0.60f);
                         Text.Anchor = TextAnchor.UpperRight;
                         Widgets.Label(new Rect(inner.x + inner.width * 0.45f, y, inner.width * 0.55f, 18f),
-                            "TM_WikiSim_Allergy_Live".Translate(grimoire.pawn?.LabelShortCap ?? "-", (liveHas ? "TM_WikiSim_Allergy_Has" : "TM_WikiSim_Allergy_None").Translate()));
+                            "TM_WikiSim_Allergy_Live".Translate(Pawn?.LabelShortCap ?? "-", (liveHas ? "TM_WikiSim_Allergy_Has" : "TM_WikiSim_Allergy_None").Translate()));
                         Text.Anchor = TextAnchor.UpperLeft;
                         GUI.color = Color.white;
                         y += 22f;
@@ -831,7 +831,7 @@ namespace TorannMagic
                         Widgets.DrawBoxSolid(r, new Color(0.09f, 0.13f, 0.19f, 0.92f));
                         Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 2f), Utils.TMIsekaiUI.Corner);
                         var inner = r.ContractedBy(10f);
-                        var profile = grimoire.pawn != null ? AbilityBarLoadouts.TryGet(grimoire.pawn) : null;
+                        var profile = Pawn != null ? AbilityBarLoadouts.TryGet(Pawn) : null;
                         string modeText = "TM_WikiSim_Bar_All".Translate().ToString();
                         if (profile != null && profile.Loadouts != null && profile.ActiveLoadoutIndex >= 0 && profile.ActiveLoadoutIndex < profile.Loadouts.Count)
                             modeText = profile.Loadouts[profile.ActiveLoadoutIndex]?.Name ?? modeText;
@@ -844,10 +844,10 @@ namespace TorannMagic
                         Widgets.Label(new Rect(inner.x, inner.y, inner.width, 18f), "TM_WikiSim_Bar_Title".Translate());
                         GUI.color = Color.white;
                         Widgets.Label(new Rect(inner.x, inner.y + 20f, inner.width, 20f),
-                            "TM_WikiSim_Bar_State".Translate(grimoire.pawn?.LabelShortCap ?? "-", modeText, count));
+                            "TM_WikiSim_Bar_State".Translate(Pawn?.LabelShortCap ?? "-", modeText, count));
                         Text.Font = GameFont.Small;
-                        if (grimoire.pawn != null && Widgets.ButtonText(new Rect(inner.x, inner.y + 42f, 230f, 24f), "TM_WikiOpenLoadouts".Translate()))
-                            Find.WindowStack.Add(new Window_AbilityBarLoadouts(grimoire.pawn));
+                        if (Pawn != null && Widgets.ButtonText(new Rect(inner.x, inner.y + 42f, 230f, 24f), "TM_WikiOpenLoadouts".Translate()))
+                            Find.WindowStack.Add(new Window_AbilityBarLoadouts(Pawn));
                     });
                 }
             }

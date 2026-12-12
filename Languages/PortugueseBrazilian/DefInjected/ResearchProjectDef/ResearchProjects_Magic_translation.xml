@@ -58,7 +58,7 @@
   <TM_ExpertEnchanting.description>Permite criar pedras encantadas de nível III</TM_ExpertEnchanting.description>
 
   <TM_GolemCraftRD.label>teoria do golem</TM_GolemCraftRD.label>
-  <TM_GolemCraftRD.description>A criação de holemas é um tipo de encantamento que difere de melhorias passivas e explora teorias de manipulação de encantos mágicos para fins ativos. Este estudo desenvolverá conceitos de como aplicar melhorias ativas para criar seres mágicos. Este estudo permite criar golos de pedra e maharal à mesa da pedreira. O golem maharala também pode ser criado no local do kraft.</TM_GolemCraftRD.description>
+  <TM_GolemCraftRD.description>A criação de golens é um ramo do encantamento que difere de melhorias passivas e explora teorias de manipulação de encantamentos mágicos para fins ativos. Os golens básicos de palha, madeira e seda não exigem pesquisa e podem ser criados em um local de fabricação, bancada de alfaiate, forja ou forja arcana. Esta pesquisa permite criar golens de pedra e maharal na mesa de pedreiro (o maharal também em um local de fabricação) e libera melhorias adicionais para os golens básicos.</TM_GolemCraftRD.description>
 
   <TM_HollowGolemRD.label>vazio nu</TM_HollowGolemRD.label>
   <TM_HollowGolemRD.description>Uma abordagem mágica para a criação de golems que explora como reanimar a energia crua. É preciso uma forja secreta para criar este tipo de golem.</TM_HollowGolemRD.description>

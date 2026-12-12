@@ -19,6 +19,8 @@ internal static class ClassStateTests
         yield return new("ClassState.StockStormBornToHeartOfFrost", StockTransition);
         foreach (int rank in new[] { 0, 1, 2, 3 })
             yield return new($"ClassState.LearnedDeathBoltRankRestoredAfterSave.{rank}", f => DeathBoltAfterSave(f, rank));
+        foreach (int rank in new[] { 0, 1, 2, 3 })
+            yield return new($"ClassState.LearnedPsionicBlastRankRestoredAfterSave.{rank}", f => PsionicBlastAfterSave(f, rank));
         yield return new("ClassState.CustomToStockClearsStaleClass", CustomToStock);
         yield return new("ClassState.CustomToCustomPreservesOverlapAndStandalone", CustomToCustom);
         yield return new("ClassState.UnrelatedTraitsPreserveSavedInvestments", UnrelatedTraits);
@@ -140,6 +142,35 @@ internal static class ClassStateTests
         ordinary.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Necromancer));
         TM_ClassState.RestoreCurrentMagicRuntime(ordinary.magic);
         Check.Equal(false, ordinary.magic.AbilityData.Powers.Any(ability => family.Contains(ability.Def)), "no Death Bolt granted to an untrained necromancer");
+    }
+
+    static void PsionicBlastAfterSave(RuntimeFixture f, int rank)
+    {
+        Prepare(f);
+        var p = PawnWithComps(false, true);
+        p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_Psionic));
+        var data = p.might.MightData;
+        var owner = data.MightPowersP.Single(power => power.GetAbilityDef(0) == TorannMagicDefOf.TM_PsionicBlast);
+        var passive = data.MightPowersP.Single(power => power.GetAbilityDef(0) == TorannMagicDefOf.TM_PsionicAugmentation);
+        TorannMagicDefOf.TM_PsionicBlast.shouldInitialize = true;
+        foreach (var ranked in owner.TMabilityDefs.Skip(1).Cast<TMAbilityDef>()) ranked.shouldInitialize = false;
+        TorannMagicDefOf.TM_PsionicAugmentation.shouldInitialize = false;
+        owner.learned = true;
+        owner.level = rank;
+        passive.learned = true;
+        Set(data, "mightPawn", null!);
+        var file = Path.Combine(f.WorkingDirectory, $"psionic-blast-{rank}.xml");
+        try { Scribe.saver.InitSaving(file, "test"); Scribe_Deep.Look(ref data, "mightData"); Scribe.saver.FinalizeSaving(); } finally { Scribe.ForceStop(); }
+        MightData restored = null!;
+        try { Scribe.loader.InitLoading(file); Scribe_Deep.Look(ref restored, "mightData"); Scribe.loader.FinalizeLoading(); } finally { Scribe.ForceStop(); }
+        Set(p.might, "mightData", restored);
+        Set(restored, "mightPawn", p.pawn);
+
+        var family = owner.TMabilityDefs;
+        TM_ClassState.RestoreCurrentMightRuntime(p.might);
+        var runtime = p.might.AbilityData.Powers.SingleOrDefault(ability => family.Contains(ability.Def));
+        Check.Same(family[rank], runtime?.Def, "learned psionic blast rank is restored to the runtime ability list");
+        Check.Equal(false, p.might.AbilityData.Powers.Any(a => a.Def == TorannMagicDefOf.TM_PsionicAugmentation), "passive might power stays off the ability bar");
     }
 
     static void StartingPawnReroll(RuntimeFixture f)

@@ -238,6 +238,8 @@ namespace TorannMagic.ClassProgression
                 // Payment commits conversion accounting, not gameplay release.
                 // Dormant remains until the full form/appearance pipeline exists.
                 if (!comp.EnsureSpiritRitualPending(this)) return SpiritRitualResult.RecoveryRequired;
+                if (comp.SpiritRebirth != null)
+                    comp.SpiritRebirth.Aspect = SpiritAspectSystem.RollForOrigin(fromNecromancerRitual: true);
                 if (renounceNecromancy) SpiritNecromancyRenunciation.Apply(original);
                 completed = true;
                 return SpiritRitualResult.ConvertedHeld;

@@ -15,10 +15,43 @@ namespace TorannMagic.Visuals
     //   use clean Mage / Warrior / Hybrid domain colors.
     public static class ClassAuraRenderer
     {
-        private static Texture2D auraTex;
-        private static Material auraMat;
-        private static MaterialPropertyBlock propBlock;
-        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        [StaticConstructorOnStartup]
+        private static class AuraAssets
+        {
+            internal static readonly int ColorId = Shader.PropertyToID("_Color");
+            internal static readonly Texture2D AuraTex;
+            internal static readonly Material AuraMat;
+            internal static readonly MaterialPropertyBlock PropBlock;
+
+            static AuraAssets()
+            {
+                const int size = 128;
+                AuraTex = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                {
+                    name = "TM_ClassAura",
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear
+                };
+                float half = (size - 1) * 0.5f;
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float dx = (x - half) / half;
+                        float dy = (y - half) / half;
+                        float r = Mathf.Sqrt(dx * dx + dy * dy);
+                        float haze = Mathf.Pow(Mathf.Clamp01(1f - r), 2.0f) * 0.40f;
+                        float ring = Mathf.Clamp01(1f - Mathf.Abs(r - 0.78f) / 0.12f);
+                        ring = ring * ring * 0.95f;
+                        float alpha = Mathf.Clamp01(haze + ring);
+                        AuraTex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+                    }
+                }
+                AuraTex.Apply(false, true);
+                AuraMat = MaterialPool.MatFrom(AuraTex, ShaderDatabase.MoteGlow, Color.white);
+                PropBlock = new MaterialPropertyBlock();
+            }
+        }
 
         private static readonly Color DomainMage = new Color(0.46f, 0.52f, 1.00f);
         private static readonly Color DomainWarrior = new Color(0.92f, 0.36f, 0.24f);
@@ -103,37 +136,6 @@ namespace TorannMagic.Visuals
             ["TM_Apothecary"] = new Color(0.34f, 0.86f, 0.48f),
         };
 
-        private static void EnsureAssets()
-        {
-            if (auraMat != null) return;
-            const int size = 128;
-            auraTex = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
-                name = "TM_ClassAura",
-                wrapMode = TextureWrapMode.Clamp,
-                filterMode = FilterMode.Bilinear
-            };
-            float half = (size - 1) * 0.5f;
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = (x - half) / half;
-                    float dy = (y - half) / half;
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    // Soft inner glow + delicate outer ring, fading cleanly to 0 at edge
-                    float haze = Mathf.Pow(Mathf.Clamp01(1f - r), 2.0f) * 0.40f;
-                    float ring = Mathf.Clamp01(1f - Mathf.Abs(r - 0.78f) / 0.12f);
-                    ring = ring * ring * 0.95f;
-                    float alpha = Mathf.Clamp01(haze + ring);
-                    auraTex.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
-                }
-            }
-            auraTex.Apply(false, true);
-            auraMat = MaterialPool.MatFrom(auraTex, ShaderDatabase.MoteGlow, Color.white);
-            propBlock = new MaterialPropertyBlock();
-        }
-
         public static bool ShouldDraw(Pawn pawn)
         {
             if (ModOptions.Settings.Instance?.showClassAura != true) return false;
@@ -204,12 +206,61 @@ namespace TorannMagic.Visuals
             return DomainWarrior;
         }
 
+        private struct AuraCacheEntry
+        {
+            public int ExpiresTick;
+            public bool HasAura;
+            public Color Color;
+        }
+
+        private static readonly Dictionary<int, AuraCacheEntry> AuraCache = new Dictionary<int, AuraCacheEntry>();
+        private static int nextAuraCachePruneTick;
+        private static int cachedGameHash;
+
+        private static bool TryGetCachedAuraColor(Pawn pawn, out Color color)
+        {
+            int gameHash = Current.Game != null ? System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Current.Game) : 0;
+            if (gameHash != cachedGameHash)
+            {
+                AuraCache.Clear();
+                nextAuraCachePruneTick = 0;
+                cachedGameHash = gameHash;
+            }
+            int now = Find.TickManager?.TicksGame ?? -1;
+            int id = pawn.thingIDNumber;
+            if (now >= 0 && id > 0 && AuraCache.TryGetValue(id, out AuraCacheEntry entry)
+                && now <= entry.ExpiresTick && now >= entry.ExpiresTick - 60)
+            {
+                color = entry.Color;
+                return entry.HasAura;
+            }
+            bool hasAura = TryResolveColor(pawn, out color);
+            if (now >= 0 && id > 0)
+            {
+                if (now < nextAuraCachePruneTick - 600)
+                {
+                    nextAuraCachePruneTick = 0;
+                }
+                if (now >= nextAuraCachePruneTick && AuraCache.Count > 512)
+                {
+                    AuraCache.Clear();
+                    nextAuraCachePruneTick = now + 600;
+                }
+                AuraCache[id] = new AuraCacheEntry
+                {
+                    ExpiresTick = now + 60,
+                    HasAura = hasAura,
+                    Color = color
+                };
+            }
+            return hasAura;
+        }
+
         public static void DrawFor(Pawn pawn)
         {
             if (!ShouldDraw(pawn)) return;
-            if (!TryResolveColor(pawn, out Color baseColor)) return;
+            if (!TryGetCachedAuraColor(pawn, out Color baseColor)) return;
 
-            EnsureAssets();
             float phase = Time.realtimeSinceStartup * 2.1f + (pawn.thingIDNumber % 97) * 0.37f;
             float pulse = 0.5f + 0.5f * Mathf.Sin(phase);
             float alpha = 0.42f + 0.10f * pulse; // Subtle, noticeable on dark & light terrain, never glaring
@@ -218,9 +269,9 @@ namespace TorannMagic.Visuals
             Vector3 pos = pawn.DrawPos;
             pos.y = AltitudeLayer.MoteLow.AltitudeFor();
 
-            propBlock.SetColor(ColorId, new Color(baseColor.r, baseColor.g, baseColor.b, alpha));
+            AuraAssets.PropBlock.SetColor(AuraAssets.ColorId, new Color(baseColor.r, baseColor.g, baseColor.b, alpha));
             var matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(diameter, 1f, diameter));
-            Graphics.DrawMesh(MeshPool.plane10, matrix, auraMat, 0, null, 0, propBlock);
+            Graphics.DrawMesh(MeshPool.plane10, matrix, AuraAssets.AuraMat, 0, null, 0, AuraAssets.PropBlock);
         }
     }
 }

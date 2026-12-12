@@ -4,4 +4,7 @@
   <TM_SpiritPossessionPassionMajor>(paixão maior)</TM_SpiritPossessionPassionMajor>
   <TM_SpiritPossessionPassionMinor>(paixão menor)</TM_SpiritPossessionPassionMinor>
   <TM_SpiritPossessionSkillDisabled>(desativada)</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>Espírito</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>Traço mental do espírito possuidor: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>Suprimido enquanto possuído pelo espírito: {0}</TM_SpiritTraitSuppressedTip>
 </LanguageData>

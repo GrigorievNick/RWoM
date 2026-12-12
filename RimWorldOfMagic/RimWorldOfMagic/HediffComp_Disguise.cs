@@ -68,23 +68,15 @@ namespace TorannMagic
                     initialized = true;
                     this.Initialize();
                 }
-                Vector3 drawOverhead = base.Pawn.DrawPos;
-                drawOverhead.z += .9f;
-                drawOverhead.x += .2f;
-                if(this.hasPossess)
+                if (this.age <= 0)
                 {
-                    if(this.possessFlag)
+                    if (base.Pawn.Spawned && base.Pawn.Map != null && (!this.hasPossess || this.possessFlag))
                     {
-                        TM_MoteMaker.ThrowTextMote(drawOverhead, base.Pawn.Map, Mathf.RoundToInt(this.parent.Severity).ToString(), Color.white, 1f / 66f, -1f);
+                        Vector3 drawOverhead = base.Pawn.DrawPos;
+                        drawOverhead.z += .9f;
+                        drawOverhead.x += .2f;
+                        TM_MoteMaker.ThrowTextMote(drawOverhead, base.Pawn.Map, Mathf.RoundToInt(this.parent.Severity).ToString(), Color.white, .95f, -1f);
                     }
-                }
-                else
-                {
-                    TM_MoteMaker.ThrowTextMote(drawOverhead, base.Pawn.Map, Mathf.RoundToInt(this.parent.Severity).ToString(), Color.white, 1f / 66f, -1f);
-                }                
-
-                if (this.age <=0)
-                {
                     severityAdjustment--;
                     this.age = 60;                    
                 }

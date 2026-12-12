@@ -43,6 +43,19 @@ namespace TorannMagic
         public float modifiedManaGain;
         public float baseManaGain;
 
+        private static int cachedSenseDefCount = -1;
+        private static HediffDef cachedSyrriumSenseDef;
+        private static HediffDef cachedPomanaSenseDef;
+
+        private static void EnsureSenseDefs()
+        {
+            int count = DefDatabase<HediffDef>.DefCount;
+            if (count == cachedSenseDefCount) return;
+            cachedSenseDefCount = count;
+            cachedSyrriumSenseDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_SyrriumSenseHD");
+            cachedPomanaSenseDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_PomanaSenseHD");
+        }
+
         public float lastGainPct;
 
         public int ticksUntilBaseSet = 500;
@@ -52,8 +65,16 @@ namespace TorannMagic
 
         public float paracyteCountReduction = 0;
         private int lastParacyteCheck = 0;
+        private int lastParacyteMapId = -1;
+        private float lastThreshMaxLevel = -1f;
 
         protected new float curLevelInt;
+
+        private float EffectiveUpperClamp(CompAbilityUserMagic comp)
+        {
+            float baseSurgeCap = comp != null ? 2f * comp.maxMP : 2f;
+            return this.pawn?.ageTracker != null ? Mathf.Max(baseSurgeCap, this.MaxLevel) : baseSurgeCap;
+        }
 
         public override float CurLevel
         {            
@@ -63,8 +84,7 @@ namespace TorannMagic
                 // the comp is added to pawns at runtime — early need construction
                 // can outrun it, and a null here would throw from the clamp
                 CompAbilityUserMagic comp = this.pawn?.GetCompAbilityUserMagic();
-                float max = comp != null ? 2f * comp.maxMP : 2f;
-                curLevelInt = Mathf.Clamp(value, 0f, max);
+                curLevelInt = Mathf.Clamp(value, 0f, EffectiveUpperClamp(comp));
             }
         }
 
@@ -170,46 +190,22 @@ namespace TorannMagic
 
         private void AdjustThresh()
         {
+            float max = this.MaxLevel;
+            if (max == lastThreshMaxLevel && this.threshPercents.Count > 0) return;
+            lastThreshMaxLevel = max;
             this.threshPercents.Clear();
-            this.threshPercents.Add((0.25f / this.MaxLevel));
-            this.threshPercents.Add((0.5f / this.MaxLevel));
-            this.threshPercents.Add((0.75f / this.MaxLevel));
-            if (this.MaxLevel > 1)
-            {
-                this.threshPercents.Add((1f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.25f)
-            {
-                this.threshPercents.Add((1.25f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.5f)
-            {
-                this.threshPercents.Add((1.5f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.75f)
-            {
-                this.threshPercents.Add((1.75f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 2f)
-            {
-                this.threshPercents.Add((2f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 2.5f)
-            {
-                this.threshPercents.Add((2.5f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 3f)
-            {
-                this.threshPercents.Add((3f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 4f)
-            {
-                this.threshPercents.Add((4f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 5f)
-            {
-                this.threshPercents.Add((5f / this.MaxLevel));
-            }
+            this.threshPercents.Add((0.25f / max));
+            this.threshPercents.Add((0.5f / max));
+            this.threshPercents.Add((0.75f / max));
+            if (max > 1f) this.threshPercents.Add((1f / max));
+            if (max > 1.25f) this.threshPercents.Add((1.25f / max));
+            if (max > 1.5f) this.threshPercents.Add((1.5f / max));
+            if (max > 1.75f) this.threshPercents.Add((1.75f / max));
+            if (max > 2f) this.threshPercents.Add((2f / max));
+            if (max > 2.5f) this.threshPercents.Add((2.5f / max));
+            if (max > 3f) this.threshPercents.Add((3f / max));
+            if (max > 4f) this.threshPercents.Add((4f / max));
+            if (max > 5f) this.threshPercents.Add((5f / max));
         }
 
         // Need's constructor calls SetInitialLevel before the tracker assigns def.
@@ -276,12 +272,13 @@ namespace TorannMagic
                             }
                         
                             //Syrrium modifier
-                            if (this.pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_SyrriumSenseHD"), false))
+                            EnsureSenseDefs();
+                            if (cachedSyrriumSenseDef != null && this.pawn.health.hediffSet.HasHediff(cachedSyrriumSenseDef, false))
                             {
                                 this.drainSyrrium = this.baseManaGain * .5f;
                                 amount += this.drainSyrrium;                            
                             }
-                            else if(this.pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_PomanaSenseHD"), false))
+                            else if(cachedPomanaSenseDef != null && this.pawn.health.hediffSet.HasHediff(cachedPomanaSenseDef, false))
                             {
                                 this.drainSyrrium = this.baseManaGain * .2f;
                                 amount += this.drainSyrrium;
@@ -350,38 +347,50 @@ namespace TorannMagic
                         }
 
                         //Paracyte modifier
-                        if (pawn.Map != null && this.lastParacyteCheck < Find.TickManager.TicksGame + 3000)
+                        if (TorannMagicDefOf.TM_Plant_Paracyte != null && pawn.Map?.listerThings != null && pawn.Map.mapPawns != null)
                         {
-                            List<Thing> paracyteBushes = this.pawn.Map.listerThings.ThingsOfDef(TorannMagicDefOf.TM_Plant_Paracyte);
-                            int paracyteCount = paracyteBushes.Count;
-                            List<Pawn> mapPawns = this.pawn.Map.mapPawns.AllPawnsSpawned.ToList();
-                            int mageCount = 0;
-                            if (ModOptions.Settings.Instance.paracyteMagesCount)
+                            int nowTick = Find.TickManager.TicksGame;
+                            int curMapId = pawn.Map.uniqueID;
+                            if (nowTick >= this.lastParacyteCheck || (this.lastParacyteMapId >= 0 && curMapId != this.lastParacyteMapId))
                             {
-                                for (int i = 0; i < mapPawns.Count; i++)
+                                this.lastParacyteCheck = nowTick + 3000;
+                                this.lastParacyteMapId = curMapId;
+                                List<Thing> paracyteBushes = this.pawn.Map.listerThings.ThingsOfDef(TorannMagicDefOf.TM_Plant_Paracyte);
+                                int paracyteCount = paracyteBushes.Count;
+                                int mageCount = 0;
+                                if (ModOptions.Settings.Instance.paracyteMagesCount)
                                 {
-                                    if (mapPawns[i] != null && mapPawns[i].Spawned && !mapPawns[i].Dead && !mapPawns[i].AnimalOrWildMan())
+                                    IReadOnlyList<Pawn> mapPawns = this.pawn.Map.mapPawns.AllPawnsSpawned;
+                                    for (int i = 0; i < mapPawns.Count; i++)
                                     {
-                                        CompAbilityUserMagic mageCheck = mapPawns[i].GetCompAbilityUserMagic();
-                                        if (mageCheck != null && mageCheck.IsMagicUser && !mapPawns[i].story.traits.HasTrait(TorannMagicDefOf.Faceless))
+                                        Pawn mapPawn = mapPawns[i];
+                                        if (mapPawn != null && mapPawn.Spawned && !mapPawn.Dead && !mapPawn.AnimalOrWildMan())
                                         {
-                                            mageCount++;
+                                            CompAbilityUserMagic mageCheck = mapPawn.GetCompAbilityUserMagic();
+                                            if (mageCheck != null && mageCheck.IsMagicUser && mapPawn.story?.traits != null && !mapPawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
+                                            {
+                                                mageCount++;
+                                            }
                                         }
                                     }
                                 }
-                            }
 
-                            int mapManaDrainerCount = paracyteCount + (2 * mageCount);
-                            if (mapManaDrainerCount > ModOptions.Settings.Instance.paracyteSoftCap)
-                            {
-                                mapManaDrainerCount -= Mathf.RoundToInt(ModOptions.Settings.Instance.paracyteSoftCap);
+                                int mapManaDrainerCount = paracyteCount + (2 * mageCount);
+                                if (mapManaDrainerCount > ModOptions.Settings.Instance.paracyteSoftCap)
+                                {
+                                    mapManaDrainerCount -= Mathf.RoundToInt(ModOptions.Settings.Instance.paracyteSoftCap);
+                                }
+                                else
+                                {
+                                    mapManaDrainerCount = 0;
+                                }
+                                this.paracyteCountReduction = 0.000005f * mapManaDrainerCount;
                             }
-                            else
-                            {
-                                mapManaDrainerCount = 0;
-                            }
-                            this.paracyteCountReduction = 0.000005f * mapManaDrainerCount;
                             amount -= this.paracyteCountReduction;
+                        }
+                        else
+                        {
+                            this.paracyteCountReduction = 0f;
                         }
 
                         //Summoned minion modifier
@@ -605,7 +614,7 @@ namespace TorannMagic
 
         public void UseMagicPower(float amount)
         {
-            this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, 2f*this.pawn.GetCompAbilityUserMagic().maxMP);
+            this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, EffectiveUpperClamp(this.pawn?.GetCompAbilityUserMagic()));
             if ((amount) > .25f && (amount) < .45f)
             {
                 //0.0 to 0.2 max

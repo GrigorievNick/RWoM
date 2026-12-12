@@ -49,6 +49,7 @@ namespace TorannMagic
 
         private void CheckPawn(IntVec3 position)
         {
+            if (!position.InBounds(base.Map)) return;
             List<Thing> thingList = position.GetThingList(base.Map);
             for (int i = 0; i < thingList.Count; i++)
             {
@@ -73,12 +74,12 @@ namespace TorannMagic
                     IntVec3 intVec = this.Position + GenAdj.AdjacentCells[j];
                     CheckPawn(intVec);
                 }
-                for (int j = 0; j < this.touchingPawns.Count; j++)
+                for (int j = this.touchingPawns.Count - 1; j >= 0; j--)
                 {
                     Pawn pawn2 = this.touchingPawns[j];
-                    if (!pawn2.Spawned || pawn2.Position != base.Position)
+                    if (pawn2 == null || !pawn2.Spawned || pawn2.Position != base.Position)
                     {
-                        this.touchingPawns.Remove(pawn2);
+                        this.touchingPawns.RemoveAt(j);
                     }
                 }
             }

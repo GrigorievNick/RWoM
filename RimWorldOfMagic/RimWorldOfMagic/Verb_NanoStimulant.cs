@@ -15,8 +15,8 @@ namespace TorannMagic
             var source = ClassProgression.SpiritRebirthCasting.SkillOwner(caster,Ability);
             var comp = source?.GetCompAbilityUserMagic();
             if (caster?.Spawned != true || caster.Dead || comp == null) return false;
-            int effVal = TM_Calc.GetSkillEfficiencyLevel(source, TorannMagicDefOf.TM_TechnoWeapon, false);
-            HealthUtility.AdjustSeverity(caster, HediffDef.Named("TM_NanoStimulantHD"), (effVal + .01f)*comp.arcaneDmg);
+            int effVal = UnityEngine.Mathf.Clamp(TM_Calc.GetSkillEfficiencyLevel(source, TorannMagicDefOf.TM_TechnoWeapon, false), 0, 8);
+            HealthUtility.AdjustSeverity(caster, HediffDef.Named("TM_NanoStimulantHD"), (effVal * (15f / 8f) + .01f)*comp.arcaneDmg);
             var stimulant = caster.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_NanoStimulantHD"))?.TryGetComp<HediffComp_NanoStimulant>();
             if (stimulant != null) stimulant.durationRank = ClassProgression.FiniteSkillTrees.Rank(source, "TM_NanoStimulant", 0);
             SoundInfo info = SoundInfo.InMap(new TargetInfo(caster.Position, caster.Map, false), MaintenanceType.None);

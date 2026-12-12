@@ -139,7 +139,7 @@ internal static class SummonerProgressionTests
         foreach (var def in new[] { TorannMagicDefOf.TM_SummonPylon, TorannMagicDefOf.TM_SummonMinion })
             Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(def)).learned, "foundation owns " + def.defName);
         Check.Equal(2, powers.Count(p => p.learned), "two foundation families");
-        foreach (var def in new[] { TorannMagicDefOf.TM_SummonExplosive, TorannMagicDefOf.TM_SummonElemental, TorannMagicDefOf.TM_SummonPoppi })
+        foreach (var def in new[] { TorannMagicDefOf.TM_SummonExplosive, TorannMagicDefOf.TM_Sentinel, TorannMagicDefOf.TM_SummonElemental, TorannMagicDefOf.TM_SummonPoppi })
             Check.Equal(false, ClassSpellAccess.CanLearn(w.Caster, powers.Single(p => p.TMabilityDefs.Contains(def))), "later family locked " + def.defName);
         var full = w.Book(w.Profile.adeptBook);
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, full), "foundation trial required");
@@ -148,9 +148,9 @@ internal static class SummonerProgressionTests
         w.Path.RecordCompletedTrial(w.Profile.adeptTrialId);
         Check.Equal(true, ClassInitiation.CompleteBook(w.Caster, full), "full book transaction");
         Check.Equal(1, full.stackCount, "one full book paid");
-        foreach (var def in new[] { TorannMagicDefOf.TM_SummonExplosive })
+        foreach (var def in new[] { TorannMagicDefOf.TM_SummonExplosive, TorannMagicDefOf.TM_Sentinel })
             Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(def)).learned, "adept owns " + def.defName);
-        Check.Equal(3, powers.Count(p => p.learned), "one adept family");
+        Check.Equal(4, powers.Count(p => p.learned), "two adept families");
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, full), "cannot repeat adept");
         var master = w.Book(w.Profile.masterBook);
         Check.Equal("TM_MasterTomeSummoner", master.def.defName, "master tome mapping");

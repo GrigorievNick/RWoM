@@ -45,6 +45,8 @@ namespace TorannMagic.ClassProgression
             }
         }
         private SpiritRebirthForm form = SpiritRebirthForm.Dormant;
+        private SpiritAspect aspect = SpiritAspect.LucidEcho;
+        public SpiritAspect Aspect { get => aspect; set => aspect = value; }
         private Pawn original;
         private Pawn host;
         private Thing_SoulStone stone;
@@ -317,6 +319,7 @@ namespace TorannMagic.ClassProgression
             Scribe_Values.Look(ref spiritBuilding, "spiritBuilding", 0);
             Scribe_Values.Look(ref version, "version", 0);
             Scribe_Values.Look(ref form, "form", SpiritRebirthForm.Dormant);
+            Scribe_Values.Look(ref aspect, "spiritAspect", SpiritAspect.LucidEcho);
             Scribe_References.Look(ref original, "originalPawn");
             Scribe_References.Look(ref host, "hostPawn");
             Scribe_References.Look(ref stone, "soulStone");

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>宁静之触</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>消耗 30 点灵魂能量，与殖民者或动物分享宁静的梦境，立即平息其精神崩溃。</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>以太愈合</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>消耗 45 点灵魂能量，为受伤的盟友止血并治愈最多 3 处伤势。</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>召唤幽灵狼</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>消耗 40 点灵魂能量，召唤一只临时的幽灵狼同伴并肩作战。</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>惊魂慑魄</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>消耗 20 点灵魂能量，向一名活体类人目标投射幽灵恐惧，迫使其惊慌逃跑。</TM_SpiritAbility_Haunt.description>
+</LanguageData>

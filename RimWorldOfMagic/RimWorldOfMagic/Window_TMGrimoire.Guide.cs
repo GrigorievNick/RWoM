@@ -15,15 +15,30 @@ namespace TorannMagic
                 Find.WindowStack.Add(new PathGuide(new Window_TMGrimoire(pawn)));
         }
 
+        public static void OpenModGuide()
+        {
+            if (Current.ProgramState == ProgramState.Playing
+                && Current.Game != null
+                && Find.Selector?.SingleSelectedThing is Pawn selected
+                && !selected.Destroyed
+                && selected.RaceProps?.Humanlike == true)
+            {
+                OpenPathGuide(selected);
+                return;
+            }
+            Find.WindowStack.Add(new PathGuide(null));
+        }
+
         internal sealed partial class PathGuide : Window
         {
             private readonly Window_TMGrimoire grimoire;
             private Vector2 scroll;
+            private Pawn Pawn => grimoire?.pawn;
 
             internal PathGuide(Window_TMGrimoire grimoire)
             {
                 this.grimoire = grimoire;
-                if (!ClassProgressionFeature.Enabled) SelectSection(WikiSection.Classes, pushHistory: false);
+                if (!ClassProgressionFeature.Enabled || Pawn == null) SelectSection(WikiSection.Classes, pushHistory: false);
                 doCloseX = true;
                 absorbInputAroundWindow = true;
                 closeOnCancel = true;
@@ -33,8 +48,10 @@ namespace TorannMagic
 
             private void DrawPathDashboard(Rect area)
             {
-                var pawn = grimoire.pawn;
-                var enrolled = ClassIdentity.TryGetState(pawn, out var state);
+                var pawn = Pawn;
+                ClassProgressionState state = null;
+                bool enrolled = pawn != null && ClassIdentity.TryGetState(pawn, out state);
+                if (!enrolled) state = null;
                 float w = area.width - 20f;
 
                 // Measure total height cleanly
@@ -176,7 +193,7 @@ namespace TorannMagic
                     }
 
                     string nextTitle = "TM_PathGuideNext".Translate();
-                    string nextBody = grimoire.InitiationRequirements();
+                    string nextBody = grimoire?.InitiationRequirements();
                     if (!string.IsNullOrWhiteSpace(nextBody))
                     {
                         float nh = Text.CalcHeight(nextBody, w - 20f);
@@ -199,7 +216,7 @@ namespace TorannMagic
                     "TM_PathGuideOld".Translate(),
                     "TM_WikiConversionHelp".Translate()
                 });
-                if (!enrolled && !ClassEnrollment.CanEnrollMage(pawn) && !ClassEnrollment.UnenrolledWarrior(pawn))
+                if (!enrolled && pawn != null && !ClassEnrollment.CanEnrollMage(pawn) && !ClassEnrollment.UnenrolledWarrior(pawn))
                     extraText += "\n\n" + "TM_GrimoireClassicRequirements".Translate();
                 float extraH = Text.CalcHeight(extraText, w - 20f);
                 AddCard(28f + extraH, inner =>
@@ -227,9 +244,9 @@ namespace TorannMagic
 
             public override void DoWindowContents(Rect rect)
             {
-                var pawn = grimoire.pawn;
-                if (pawn == null || pawn.Destroyed || (grimoire.possessionHost != null &&
-                    SpiritHostActivities.GrimoireOwner(grimoire.possessionHost) != pawn)) { Close(); return; }
+                var pawn = Pawn;
+                if (grimoire != null && (pawn == null || pawn.Destroyed || (grimoire.possessionHost != null &&
+                    SpiritHostActivities.GrimoireOwner(grimoire.possessionHost) != pawn))) { Close(); return; }
                 try
                 {
                     // Top header bar with Back/Forward history navigation
@@ -249,8 +266,10 @@ namespace TorannMagic
 
                     Text.Font = GameFont.Medium;
                     GUI.color = Utils.TMIsekaiUI.HeaderGold;
-                    Widgets.Label(new Rect(x, 0f, rect.width - x - 36f, 34f),
-                        "TM_WikiTitle".Translate() + " — " + pawn.LabelShortCap);
+                    string headerTitle = pawn != null
+                        ? "TM_WikiTitle".Translate() + " — " + pawn.LabelShortCap
+                        : "TM_WikiTitle".Translate().ToString();
+                    Widgets.Label(new Rect(x, 0f, rect.width - x - 36f, 34f), headerTitle);
                     GUI.color = Color.white;
                     Text.Font = GameFont.Small;
 

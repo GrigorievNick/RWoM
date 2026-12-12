@@ -55,7 +55,7 @@ namespace TorannMagic
         {
             base.Notify_PawnDied(dinfo,culprit);
             if (Pawn.Dead && symbiote?.Dead == false && SkillOwner != null)
-                symbiote.Kill(new DamageInfo(TMDamageDefOf.DamageDefOf.TM_SymbiosisDD, 1f),null);
+                ClassProgression.EmpathSupportSystem.TriggerSymbiosisBacklash(symbiote);
         }
 
         private void Initialize()

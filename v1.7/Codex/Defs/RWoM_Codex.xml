@@ -409,16 +409,22 @@
     <order>10</order>
     <icon>TM_StoneGolem_Workstation</icon>
     <about>
+      <li>TM_StrawGolem_Workstation</li>
+      <li>TM_WoodGolem_Workstation</li>
+      <li>TM_SilkGolem_Workstation</li>
+      <li>TM_MaharalGolem_Workstation</li>
       <li>TM_MechaGolem_Workstation</li>
       <li>TM_FleshGolem_Workstation</li>
       <li>TM_HollowGolem_Workstation</li>
     </about>
-    <text>Construct tireless arcane servants at dedicated workstations — from Stone and Wood haulers to Mecha and Hollow combat golems.</text>
+    <text>Construct tireless arcane servants as crafting bills at production benches — from early Straw, Wood, and Silk utility golems (no research required; crafted at a crafting spot, tailoring bench, smithy, or arcane forge) to Stone, Maharal, Flesh, Mecha, and Hollow combat golems.</text>
     <points>
-      <li><thing>TM_StoneGolem_Workstation</thing><text>Stone Golems excel at mining, hauling, and soaking heavy melee damage.</text></li>
-      <li><thing>TM_MechaGolem_Workstation</thing><text>Mecha Golems mount heavy energy weaponry and defensive shields.</text></li>
-      <li><thing>TM_FleshGolem_Workstation</thing><text>Flesh Golems grow stronger through grafted upgrades and regeneration.</text></li>
-      <li><thing>TM_HollowGolem_Workstation</thing><text>Hollow Golems channel void/necrotic energy for elite late-game defense.</text></li>
+      <li><thing>TM_StrawGolem_Workstation</thing><text>Straw Golems (Crafting Spot / Tailoring Bench / Arcane Forge) sow crops, haul, clean, and boost nearby plant growth.</text></li>
+      <li><thing>TM_WoodGolem_Workstation</thing><text>Wood Golems (Crafting Spot / Smithy / Arcane Forge) handle early colony cooking, construction, crafting, and animal care.</text></li>
+      <li><thing>TM_StoneGolem_Workstation</thing><text>Stone Golems (Stonecutter's Table) excel at mining, hauling, brick compacting, and soaking heavy melee damage.</text></li>
+      <li><thing>TM_MechaGolem_Workstation</thing><text>Mecha Golems (Machining Table) mount heavy energy weaponry, mining lasers, and defensive shields.</text></li>
+      <li><thing>TM_FleshGolem_Workstation</thing><text>Flesh Golems (Butcher Table) grow stronger through grafted upgrades, cleavers, and regeneration.</text></li>
+      <li><thing>TM_HollowGolem_Workstation</thing><text>Hollow Golems (Arcane Forge) channel condensed mana for elite late-game defense.</text></li>
     </points>
     <tip>Golems return to their workstation to recharge energy and repair damage automatically.</tip>
   </ICE.CodexCardDef>
@@ -441,5 +447,25 @@
     <seeAlso>
       <li>RWoM_Codex_HybridAndWanderer</li>
     </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_ColonyAtlas</defName>
+    <label>Colony Atlas &amp; Tree of Knowledge</label>
+    <folder>RWoM_Codex_Progression</folder>
+    <order>50</order>
+    <icon>TM_DevelopmentNotes</icon>
+    <about>
+      <li>TM_TreeOfKnowledge</li>
+      <li>TM_KnowledgeWood</li>
+      <li>TM_DevelopmentNotes</li>
+    </about>
+    <text>The Colony Atlas is a shared passive development web (bottom Atlas tab) that permanently empowers every colonist in your settlement.</text>
+    <points>
+      <li><thing>TM_TreeOfKnowledge</thing><text>Unlock via the Tree of Knowledge research project. Grows over ~30 days (like an oak) and yields resonant Wood of Knowledge when felled.</text></li>
+      <li><thing>TM_KnowledgeWood</thing><text>Used at the Scribing Table to craft Notes of Development, and also serves as an arcane hardwood for furniture, sculptures, walls, and doors.</text></li>
+      <li><thing>TM_DevelopmentNotes</thing><text>Crafted from Wood of Knowledge and Raw Magicyte (single or x4 bulk) or earned from quests, then spent directly in the Atlas tab to unlock colony-wide bonuses.</text></li>
+    </points>
+    <tip>Open the Atlas tab at the bottom of the screen to plan your route across economy, combat, arcane, and survival branches.</tip>
   </ICE.CodexCardDef>
 </Defs>

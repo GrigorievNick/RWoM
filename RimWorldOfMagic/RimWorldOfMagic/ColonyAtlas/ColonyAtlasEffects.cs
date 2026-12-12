@@ -33,17 +33,19 @@ namespace TorannMagic.ColonyAtlas
         internal static bool IsEligibleColonist(Pawn p)
         {
             return p != null
-                && p.Faction == Faction.OfPlayer
+                && p.Faction != null
+                && p.Faction.IsPlayer
                 && p.RaceProps != null
                 && p.RaceProps.Humanlike
                 && !p.IsPrisoner
-                && !p.IsQuestLodger();
+                && (Current.Game?.questManager == null || !p.IsQuestLodger());
         }
 
         internal static bool IsEligibleTamedAnimal(Pawn p)
         {
             return p != null
-                && p.Faction == Faction.OfPlayer
+                && p.Faction != null
+                && p.Faction.IsPlayer
                 && p.RaceProps != null
                 && p.RaceProps.Animal;
         }
@@ -70,11 +72,11 @@ namespace TorannMagic.ColonyAtlas
 
         public override void TransformValue(StatRequest req, ref float val)
         {
-            if (!AppliesTo(req)) return;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(atlasStat);
-            if (bonus <= 0.0001f) return;
+            if (bonus <= 0.0001f || !IsEligibleColonist(p)) return;
 
             switch (mode)
             {
@@ -95,11 +97,11 @@ namespace TorannMagic.ColonyAtlas
 
         public override string ExplanationPart(StatRequest req)
         {
-            if (!AppliesTo(req)) return null;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return null;
+            if (atlas == null || atlas.UnlockedCount == 0) return null;
             float bonus = atlas.GetBonus(atlasStat);
-            if (bonus <= 0.0001f) return null;
+            if (bonus <= 0.0001f || !IsEligibleColonist(p)) return null;
 
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
                 ? "TM_Atlas_StatPartLabel".Translate().Resolve()
@@ -133,17 +135,17 @@ namespace TorannMagic.ColonyAtlas
 
         public override void TransformValue(StatRequest req, ref float val)
         {
-            if (!req.HasThing || !(req.Thing is Pawn p) || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0) return;
+            if (atlas == null || atlas.TotalNotesSpent <= 0 || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return;
             val += atlas.TotalNotesSpent * SilverPerNoteSpent;
         }
 
         public override string ExplanationPart(StatRequest req)
         {
-            if (!req.HasThing || !(req.Thing is Pawn p) || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return null;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0) return null;
+            if (atlas == null || atlas.TotalNotesSpent <= 0 || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return null;
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
                 ? "TM_Atlas_StatPartLabel".Translate().Resolve()
                 : "Colony Atlas";
@@ -173,11 +175,11 @@ namespace TorannMagic.ColonyAtlas
 
         public override void TransformValue(StatRequest req, ref float val)
         {
-            if (!AppliesTo(req)) return;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetExternalStatBonus(statDefName, mode, target);
-            if (bonus <= 0.0001f) return;
+            if (bonus <= 0.0001f || !StatPart_ColonyAtlas.MatchesTarget(p, target)) return;
 
             switch (mode)
             {
@@ -198,11 +200,11 @@ namespace TorannMagic.ColonyAtlas
 
         public override string ExplanationPart(StatRequest req)
         {
-            if (!AppliesTo(req)) return null;
+            if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return null;
+            if (atlas == null || atlas.UnlockedCount == 0) return null;
             float bonus = atlas.GetExternalStatBonus(statDefName, mode, target);
-            if (bonus <= 0.0001f) return null;
+            if (bonus <= 0.0001f || !StatPart_ColonyAtlas.MatchesTarget(p, target)) return null;
 
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
                 ? "TM_Atlas_StatPartLabel".Translate().Resolve()
@@ -227,6 +229,8 @@ namespace TorannMagic.ColonyAtlas
     [StaticConstructorOnStartup]
     public static class ColonyAtlasStartup
     {
+        private static readonly HashSet<StatDef> PatchedStats = new HashSet<StatDef>();
+
         static ColonyAtlasStartup()
         {
             try
@@ -236,11 +240,34 @@ namespace TorannMagic.ColonyAtlas
                 InjectStatParts();
                 InjectExternalClusterStatParts();
                 AtlasClusterRegistry.OnClustersChanged += InjectExternalClusterStatParts;
+                AtlasClusterRegistry.OnAtlasStateChanged += InvalidatePatchedStatCaches;
                 ApplyHarmonyPatches();
             }
             catch (Exception ex)
             {
                 Log.Error($"[RWoM ColonyAtlas] Initialization failed: {ex}");
+            }
+        }
+
+        private static void RegisterPatchedStat(StatDef statDef, StatPart part)
+        {
+            part.parentStat = statDef;
+            statDef.parts.Add(part);
+            PatchedStats.Add(statDef);
+            if (statDef.immutable)
+            {
+                statDef.immutable = false;
+                if (statDef.workerClass != null)
+                    statDef.Worker?.SetCacheability(false);
+            }
+        }
+
+        public static void InvalidatePatchedStatCaches()
+        {
+            foreach (var statDef in PatchedStats)
+            {
+                if (statDef != null && statDef.workerClass != null)
+                    statDef.Worker?.TryClearCache();
             }
         }
 
@@ -277,7 +304,7 @@ namespace TorannMagic.ColonyAtlas
                             }
                         }
                         if (!exists)
-                            statDef.parts.Add(new StatPart_ColonyAtlasExternal(mod.StatDefName, mod.Mode, mod.Target, mod.IsFlat));
+                            RegisterPatchedStat(statDef, new StatPart_ColonyAtlasExternal(mod.StatDefName, mod.Mode, mod.Target, mod.IsFlat));
                     }
                 }
             }
@@ -288,9 +315,14 @@ namespace TorannMagic.ColonyAtlas
             if (statDef == null) return;
             if (statDef.parts == null) statDef.parts = new List<StatPart>();
             for (int i = 0; i < statDef.parts.Count; i++)
+            {
                 if (statDef.parts[i] is StatPart_ColonyAtlas existing && existing.atlasStat == atlasStat)
+                {
+                    PatchedStats.Add(statDef);
                     return;
-            statDef.parts.Add(new StatPart_ColonyAtlas(atlasStat, mode));
+                }
+            }
+            RegisterPatchedStat(statDef, new StatPart_ColonyAtlas(atlasStat, mode));
         }
 
         private static void InjectStatParts()
@@ -349,7 +381,9 @@ namespace TorannMagic.ColonyAtlas
             {
                 if (StatDefOf.MarketValue.parts == null) StatDefOf.MarketValue.parts = new List<StatPart>();
                 if (!StatDefOf.MarketValue.parts.Exists(p => p is StatPart_ColonyAtlasWealth))
-                    StatDefOf.MarketValue.parts.Add(new StatPart_ColonyAtlasWealth());
+                    RegisterPatchedStat(StatDefOf.MarketValue, new StatPart_ColonyAtlasWealth());
+                else
+                    PatchedStats.Add(StatDefOf.MarketValue);
             }
         }
 
@@ -403,45 +437,43 @@ namespace TorannMagic.ColonyAtlas
 
     internal static class ColonyAtlasPatches
     {
-        private static readonly FieldInfo NeedPawnField = AccessTools.Field(typeof(Need), "pawn");
-        private static readonly FieldInfo ProjectileLauncherField = AccessTools.Field(typeof(Projectile), "launcher");
+        private static readonly AccessTools.FieldRef<Need, Pawn> NeedPawnRef = AccessTools.FieldRefAccess<Need, Pawn>("pawn");
+        private static readonly AccessTools.FieldRef<Projectile, Thing> ProjectileLauncherRef = AccessTools.FieldRefAccess<Projectile, Thing>("launcher");
 
         private static bool IsPlayerColonist(Pawn p)
             => StatPart_ColonyAtlas.IsEligibleColonist(p);
 
         public static void RestFallPerTick_Postfix(Need_Rest __instance, ref float __result)
         {
-            if (__result <= 0f) return;
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (__result <= 0f || __instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float red = atlas.GetBonus(AtlasStatType.SleepFallReduction);
-            if (red > 0.0001f)
+            if (red <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 __result *= Mathf.Max(0.25f, 1f - red);
         }
 
         public static void FoodFallPerTick_Postfix(Need_Food __instance, ref float __result)
         {
-            if (__result <= 0f) return;
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (__result <= 0f || __instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float red = atlas.GetBonus(AtlasStatType.HungerRateReduction);
-            if (red > 0.0001f)
+            if (red <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 __result *= Mathf.Max(0.25f, 1f - red);
         }
 
         public static void PlantGrowthRate_Postfix(Plant __instance, ref float __result)
         {
             if (__result <= 0f || __instance == null || !__instance.Spawned) return;
-            var map = __instance.Map;
-            if (map == null || !map.IsPlayerHome) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.PlantGrowthSpeed);
             if (bonus <= 0.0001f) return;
+            var map = __instance.Map;
+            if (!GameComponent_ColonyAtlas.IsPlayerColonyOrGravshipMap(map)) return;
 
             bool isColonyPlant = __instance.sown
                 || map.zoneManager?.ZoneAt(__instance.Position) is Zone_Growing
@@ -452,93 +484,93 @@ namespace TorannMagic.ColonyAtlas
 
         public static void MeleeDamageFactor_Postfix(Pawn attacker, ref float __result)
         {
-            if (!IsPlayerColonist(attacker)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.MeleeDamage);
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(attacker))
                 __result *= (1f + bonus);
         }
 
         public static void RangedDamageAmount_Postfix(Projectile __instance, ref int __result)
         {
             if (__result <= 0 || __instance == null) return;
-            var launcher = ProjectileLauncherField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(launcher)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.RangedDamage);
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            var launcher = ProjectileLauncherRef(__instance) as Pawn;
+            if (IsPlayerColonist(launcher))
                 __result = Mathf.Max(1, Mathf.RoundToInt(__result * (1f + bonus)));
         }
 
         public static void MaxMana_Postfix(Need_Mana __instance, ref float __result)
         {
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (__instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.MaxMana) + atlas.GetCustomBonus("rwom.maxMana");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 __result *= (1f + bonus);
         }
 
         public static void ManaGainNeed_Prefix(Need_Mana __instance, ref float amount)
         {
-            if (amount <= 0f) return;
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (amount <= 0f || __instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.ManaRegen) + atlas.GetCustomBonus("rwom.manaRegen");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 amount *= (1f + bonus);
         }
 
         public static void MaxStamina_Postfix(Need_Stamina __instance, ref float __result)
         {
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (__instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.MaxStamina) + atlas.GetCustomBonus("rwom.maxStamina");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 __result *= (1f + bonus);
         }
 
         public static void StaminaGainNeed_Prefix(Need_Stamina __instance, ref float amount)
         {
-            if (amount <= 0f) return;
-            var pawn = NeedPawnField?.GetValue(__instance) as Pawn;
-            if (!IsPlayerColonist(pawn)) return;
+            if (amount <= 0f || __instance == null) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.StaminaRegen) + atlas.GetCustomBonus("rwom.staminaRegen");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(NeedPawnRef(__instance)))
                 amount *= (1f + bonus);
         }
 
         public static void MagicXp_Prefix(CompAbilityUserMagic __instance, ref int value)
         {
-            if (__instance?.MagicData == null || !IsPlayerColonist(__instance.Pawn)) return;
+            if (__instance?.MagicData == null) return;
             int delta = value - __instance.MagicData.MagicUserXP;
             if (delta <= 0) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain) + atlas.GetCustomBonus("rwom.classXp");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(__instance.Pawn))
                 value = __instance.MagicData.MagicUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
         }
 
         public static void MightXp_Prefix(CompAbilityUserMight __instance, ref int value)
         {
-            if (__instance?.MightData == null || !IsPlayerColonist(__instance.Pawn)) return;
+            if (__instance?.MightData == null) return;
             int delta = value - __instance.MightData.MightUserXP;
             if (delta <= 0) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null) return;
+            if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.ClassXpGain) + atlas.GetCustomBonus("rwom.classXp");
-            if (bonus > 0.0001f)
+            if (bonus <= 0.0001f) return;
+            if (IsPlayerColonist(__instance.Pawn))
                 value = __instance.MightData.MightUserXP + Mathf.Max(delta, Mathf.RoundToInt(delta * (1f + bonus)));
         }
     }

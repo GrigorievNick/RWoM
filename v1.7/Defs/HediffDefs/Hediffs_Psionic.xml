@@ -4,6 +4,7 @@
   <HediffDef>
     <defName>TM_PsionicHD</defName>
 	<hediffClass>HediffWithComps</hediffClass>
+	<allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<label>Psionic Energy</label>
 	<description>Accounts for the unique energy of a Psionic.</description>
     <defaultLabelColor>(0,.5,1)</defaultLabelColor>

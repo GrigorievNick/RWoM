@@ -59,21 +59,29 @@ namespace TorannMagic
                 CompAbilityUserMagic comp = this.Pawn.GetCompAbilityUserMagic();
                 if (comp?.Mana != null && comp.Mana.CurLevel > Math.Max(0f, .09f - .009f * effVal))
                 {
-                    List<Pawn> pawns = body.Map.mapPawns.AllPawnsSpawned.ToList();
+                    HediffDef battleHymnHd = DefDatabase<HediffDef>.GetNamed("TM_BattleHymnHD");
+                    IReadOnlyList<Pawn> pawns = body.Map.mapPawns.AllPawnsSpawned;
                     for (int i = 0; i < pawns.Count; i++)
                     {
-                        if (pawns[i].RaceProps.Humanlike && pawns[i].Faction != null && pawns[i].Faction == body.Faction)
+                        Pawn target = pawns[i];
+                        if (target.RaceProps.Humanlike && target.Faction != null && target.Faction == body.Faction)
                         {
-                            if ((pawns[i].Position - body.Position).LengthHorizontal <= this.chantRange)
+                            if ((target.Position - body.Position).LengthHorizontal <= this.chantRange)
                             {
-                                HealthUtility.AdjustSeverity(pawns[i], HediffDef.Named("TM_BattleHymnHD"), Rand.Range(.4f, .7f) + (.15f * pwrVal));
-                                TM_MoteMaker.ThrowNoteMote(pawns[i].DrawPos, pawns[i].Map, .3f);
-                                TM_MoteMaker.ThrowNoteMote(pawns[i].DrawPos, pawns[i].Map, .2f);
-                                if(Rand.Chance(.04f + (.01f * pwrVal)))
+                                HealthUtility.AdjustSeverity(target, battleHymnHd, Rand.Range(.4f, .7f) + (.15f * pwrVal));
+                                ClassProgression.BardSupportSystem.ApplyHymnCadence(this.Pawn, target, pwrVal);
+                                TM_MoteMaker.ThrowNoteMote(target.DrawPos, target.Map, .3f);
+                                TM_MoteMaker.ThrowNoteMote(target.DrawPos, target.Map, .2f);
+                                if (Rand.Chance(.04f + (.01f * pwrVal)))
                                 {
-                                    List<InspirationDef> id = new List<InspirationDef>();
-                                    id.Add(TorannMagicDefOf.ID_Champion); id.Add(TorannMagicDefOf.ID_ManaRegen); id.Add(TorannMagicDefOf.Frenzy_Go); id.Add(TorannMagicDefOf.Frenzy_Shoot);
-                                    pawns[i].mindState.inspirationHandler.TryStartInspiration(id.RandomElement());
+                                    InspirationDef chosen = Rand.Range(0, 4) switch
+                                    {
+                                        0 => TorannMagicDefOf.ID_Champion,
+                                        1 => TorannMagicDefOf.ID_ManaRegen,
+                                        2 => TorannMagicDefOf.Frenzy_Go,
+                                        _ => TorannMagicDefOf.Frenzy_Shoot
+                                    };
+                                    target.mindState.inspirationHandler.TryStartInspiration(chosen);
                                 }
                             }
                         }
@@ -83,7 +91,7 @@ namespace TorannMagic
                 }
                 else
                 {
-                    Hediff hediff = this.Pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_SingBattleHymnHD"), false);
+                    Hediff hediff = this.Pawn.health.hediffSet.GetFirstHediffOfDef(DefDatabase<HediffDef>.GetNamed("TM_SingBattleHymnHD"), false);
                     this.Pawn.health.RemoveHediff(hediff);
                 }
             }

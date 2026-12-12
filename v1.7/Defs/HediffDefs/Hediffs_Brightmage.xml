@@ -3,6 +3,7 @@
 
   <HediffDef>
     <defName>TM_LightCapacitanceHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(1, 1, .9)</defaultLabelColor>
     <label>Light power</label>

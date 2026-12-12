@@ -105,7 +105,7 @@ internal static class DruidProgressionTests
         foreach (var def in new[] { TorannMagicDefOf.TM_SootheAnimal, TorannMagicDefOf.TM_Poison })
             Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(def)).learned, "foundation owns " + def.defName);
         Check.Equal(2, powers.Count(p => p.learned), "two foundation families");
-        foreach (var def in new[] { TorannMagicDefOf.TM_Regenerate, TorannMagicDefOf.TM_CureDisease, TorannMagicDefOf.TM_RegrowLimb })
+        foreach (var def in new[] { TorannMagicDefOf.TM_Regenerate, TorannMagicDefOf.TM_CureDisease, TorannMagicDefOf.TM_CallAnimalsSkill, TorannMagicDefOf.TM_RegrowLimb })
             Check.Equal(false, ClassSpellAccess.CanLearn(w.Caster, powers.Single(p => p.TMabilityDefs.Contains(def))), "later family locked " + def.defName);
         var full = w.Book(w.Profile.adeptBook);
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, full), "foundation trial required");
@@ -127,6 +127,7 @@ internal static class DruidProgressionTests
         Check.Equal(true, ClassInitiation.CompleteBook(w.Caster, master), "master transaction");
         Check.Equal(1, master.stackCount, "one master paid");
         Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_CureDisease)).learned, "CureDisease granted");
+        Check.Equal(true, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_CallAnimalsSkill)).learned, "CallAnimalsSkill granted");
         Check.Equal(false, powers.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_RegrowLimb)).learned, "RegrowLimb remains locked");
         Check.Equal(false, ClassInitiation.CompleteBook(w.Caster, master), "cannot repeat mastery");
         Check.Equal(0, w.Caster.story.traits.allTraits.Count, "no class trait inserted");

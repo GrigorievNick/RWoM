@@ -16,7 +16,8 @@ namespace TorannMagic
         internal const string Order = "TM_SpiritCastAnimalFriend";
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            return ValidTarget(CasterPawn,targ.Pawn,root,verbProps.range);
+            return ValidTarget(CasterPawn, targ.Pawn, root, Compatibility.AbilityTargeting.EffectiveRange(this))
+                && (!Compatibility.AbilityTargeting.RequiresLineOfSight(this) || TryFindShootLineFromTo(root, targ, out _));
         }
 
         internal static bool ValidTarget(Pawn body,Pawn animal,IntVec3 origin,float range) =>

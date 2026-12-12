@@ -58,10 +58,20 @@ namespace TorannMagic.Odyssey
 
         public static bool IsTravel(PawnAbility ability)
         {
-            var name = ability?.Def?.defName;
-            // Add-on combat jumps use the same Flight verb and despawn/payment lifecycle.
-            // Resolve from the definition, without constructing a verb or touching graphics.
-            return IsFlight(ability) || name == "TM_PsionicDash" || name == "TM_PsionicStorm" || name == "TM_Whirlwind" || name == "TM_BladePassage" || name == "TM_Blink" || name?.StartsWith("TM_Blink_") == true
+            var def = ability?.Def;
+            var name = def?.defName;
+            var verbType = def?.MainVerb?.verbClass;
+            // Add-on and Bridge combat jumps/teleports use the same travel verbs and payment lifecycle.
+            // Resolve from the definition without constructing a verb or touching graphics.
+            return IsFlight(ability)
+                || (verbType != null && (
+                    typeof(Verb_Blink).IsAssignableFrom(verbType) ||
+                    typeof(Verb_PhaseStrike).IsAssignableFrom(verbType) ||
+                    typeof(Effect_PsionicDash).IsAssignableFrom(verbType) ||
+                    typeof(ClassProgression.Verb_BladePassage).IsAssignableFrom(verbType)))
+                || name == "TM_PsionicDash" || name == "TM_PsionicStorm" || name == "TM_Bridge_Psionicstorm"
+                || name == "TM_Whirlwind" || name == "TM_BladePassage"
+                || name == "TM_Blink" || name?.StartsWith("TM_Blink_") == true
                 || name == "TM_PhaseStrike" || name?.StartsWith("TM_PhaseStrike_") == true;
         }
 
@@ -145,6 +155,27 @@ namespace TorannMagic.Odyssey
                     Messages.Message("TM_BladePassageRefused".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.RejectInput, false);
                 }
                 return null;
+            }
+            if (context == AbilityContext.Player && pawn?.Spawned == true && map != null)
+            {
+                Compatibility.AbilityTargeting.EnsureVerbTracker(ability.Verb, pawn);
+                float maxRange = Compatibility.AbilityTargeting.EffectiveRange(ability.Verb);
+                if (!Compatibility.AbilityTargeting.IsWithinRange(pawn.Position, target, maxRange, ability.Verb?.verbProps?.minRange ?? 0f, passage != null))
+                {
+                    Compatibility.AbilityTargeting.RejectKey("TM_OutOfRange", pawn);
+                    return null;
+                }
+                if (Compatibility.AbilityTargeting.RequiresLineOfSight(ability.Verb) &&
+                    !ability.Verb.TryFindShootLineFromTo(pawn.Position, target, out _))
+                {
+                    Compatibility.AbilityTargeting.RejectKey("TM_OutOfLOS", pawn, pawn.LabelShort);
+                    return null;
+                }
+                if (!ability.Verb.CanHitTargetFrom(pawn.Position, target))
+                {
+                    Compatibility.AbilityTargeting.RejectKey("InvalidTargetLocation", pawn);
+                    return null;
+                }
             }
             bool submitted = Submit(pawn, job, map, destination, context == AbilityContext.Player,
                 () => pawn.Spawned && pawn.Map == map && !pawn.Dead && ability.CanCastPowerCheck(context, out _)

@@ -3,6 +3,7 @@
   
   <HediffDef>
     <defName>TM_StoneskinHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Stoneskin</label>
 	<description>Each charge nullifies the damage from a single attack.</description>

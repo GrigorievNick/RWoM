@@ -27,6 +27,22 @@ namespace TorannMagic.ClassProgression
 
     public static class ClassIdentity
     {
+        private sealed class CompLookupEntry
+        {
+            public int SeenCount = -1;
+            public ThingComp First;
+            public ThingComp Last;
+            public CompClassProgression Comp;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompLookupEntry> PawnCompCache =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompLookupEntry>();
+
+        private static System.Collections.Generic.Dictionary<string, ClassDisciplineDef> cachedProfilesById;
+        private static int cachedProfileDbCount = -1;
+        private static ClassDisciplineDef cachedFirstProfile;
+        private static ClassDisciplineDef cachedLastProfile;
+
         // Native 1.7 GetComp<T> assumes a non-empty comp list. Stat/repair hooks
         // also see editor-created and partially initialized pawns, so scan safely.
         public static CompClassProgression Component(Pawn pawn)
@@ -37,10 +53,32 @@ namespace TorannMagic.ClassProgression
         internal static CompClassProgression StoredComponent(Pawn pawn)
         {
             var comps = pawn?.AllComps;
-            if (comps == null) return null;
-            for (int i = 0; i < comps.Count; i++)
-                if (comps[i] is CompClassProgression progression) return progression;
-            return null;
+            if (comps == null || comps.Count == 0) return null;
+            int count = comps.Count;
+            ThingComp first = comps[0];
+            ThingComp last = comps[count - 1];
+
+            var entry = PawnCompCache.GetOrCreateValue(pawn);
+            if (entry.SeenCount == count && ReferenceEquals(entry.First, first) && ReferenceEquals(entry.Last, last)
+                && (entry.Comp == null || entry.Comp.parent == pawn))
+            {
+                return entry.Comp;
+            }
+
+            CompClassProgression found = null;
+            for (int i = 0; i < count; i++)
+            {
+                if (comps[i] is CompClassProgression progression)
+                {
+                    found = progression;
+                    break;
+                }
+            }
+            entry.SeenCount = count;
+            entry.First = first;
+            entry.Last = last;
+            entry.Comp = found;
+            return found;
         }
 
         public static bool TryGetState(Pawn pawn, out ClassProgressionState state)
@@ -305,6 +343,60 @@ namespace TorannMagic.ClassProgression
             return pawn?.story?.traits?.HasTrait(TorannMagicDefOf.Lich) == true;
         }
 
+        public static bool MatchesRequiredScrollTrait(Pawn pawn, TraitDef requiredTrait)
+        {
+            if (pawn == null || requiredTrait == null) return false;
+            if (pawn.story?.traits?.HasTrait(requiredTrait) == true) return true;
+            if (!TryGetState(pawn, out var state)) return false;
+
+            if (requiredTrait == TorannMagicDefOf.Lich || requiredTrait.defName == "Lich")
+                return IsLich(pawn);
+            if (requiredTrait == TorannMagicDefOf.Necromancer || requiredTrait.defName == "Necromancer")
+                return IsNecromancer(pawn);
+
+            bool hasMagicRole = (state.Vocation & Vocation.Mage) != 0;
+            bool hasMightRole = (state.Vocation & Vocation.Warrior) != 0;
+            foreach (var path in state.Disciplines)
+            {
+                if (path == null || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended)
+                    continue;
+
+                if (path.Domain == DisciplineDomain.Magic && hasMagicRole)
+                {
+                    var profile = Profile(path.ClassId);
+                    if (profile?.legacyTrait != null && (profile.legacyTrait == requiredTrait || profile.legacyTrait.defName == requiredTrait.defName))
+                        return true;
+                }
+                else if (path.Domain == DisciplineDomain.Might && hasMightRole)
+                {
+                    var profile = Profile(path.ClassId);
+                    if (profile?.legacyTrait != null && (profile.legacyTrait == requiredTrait || profile.legacyTrait.defName == requiredTrait.defName))
+                        return true;
+
+                    string expectedTraitName = path.ClassId switch
+                    {
+                        "rwom.apothecary" => "TM_Apothecary",
+                        "rwom.gladiator" => "Gladiator",
+                        "rwom.sniper" => "TM_Sniper",
+                        "rwom.bladedancer" => "Bladedancer",
+                        "rwom.ranger" => "Ranger",
+                        "rwom.commander" => "TM_Commander",
+                        "rwom.supersoldier" => "TM_SuperSoldier",
+                        "rwom.monk" => "TM_Monk",
+                        "rwom.psionic" => "TM_Psionic",
+                        "rwom.deathknight" => "DeathKnight",
+                        "rwom.faceless" => "Faceless",
+                        "rwom.shadowwalker" => "TM_TheShadow",
+                        "rwom.wanderer" => "TM_Wayfarer",
+                        _ => null
+                    };
+                    if (expectedTraitName != null && requiredTrait.defName == expectedTraitName)
+                        return true;
+                }
+            }
+            return false;
+        }
+
         // New-model identity is explicit and never inferred from pawn gender.
         public static bool TryGetDemonBranch(Pawn pawn, out bool warlock)
         {
@@ -327,8 +419,29 @@ namespace TorannMagic.ClassProgression
             => DemonEffect(pawn, false, pawn?.story?.traits?.HasTrait(TorannMagicDefOf.Succubus) == true);
 
         public static ClassDisciplineDef Profile(string id)
-            => DefDatabase<ClassDisciplineDef>.AllDefsListForReading.FirstOrDefault(d => d.profileId == id)
-                ?? CustomClassProgression.Profile(id);
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            var defs = DefDatabase<ClassDisciplineDef>.AllDefsListForReading;
+            int count = defs.Count;
+            ClassDisciplineDef first = count > 0 ? defs[0] : null;
+            ClassDisciplineDef last = count > 0 ? defs[count - 1] : null;
+            if (cachedProfilesById == null || count != cachedProfileDbCount
+                || !ReferenceEquals(first, cachedFirstProfile) || !ReferenceEquals(last, cachedLastProfile))
+            {
+                var map = new System.Collections.Generic.Dictionary<string, ClassDisciplineDef>(count > 0 ? count : 32, System.StringComparer.Ordinal);
+                for (int i = 0; i < count; i++)
+                {
+                    var d = defs[i];
+                    if (d != null && !string.IsNullOrEmpty(d.profileId) && !map.ContainsKey(d.profileId))
+                        map[d.profileId] = d;
+                }
+                cachedProfilesById = map;
+                cachedProfileDbCount = count;
+                cachedFirstProfile = first;
+                cachedLastProfile = last;
+            }
+            return cachedProfilesById.TryGetValue(id, out var found) ? found : CustomClassProgression.Profile(id);
+        }
 
         public static string DisciplineLabel(string id)
         {

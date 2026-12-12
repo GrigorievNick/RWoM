@@ -49,8 +49,8 @@ namespace TorannMagic.ClassProgression
             rank = 0;
             if (magic?.Mana == null || !magic.useElementalShotToggle || magic.Mana.CurLevel < .02f)
                 return null;
-            rank = magic.MagicData.MagicPowerSkill_TechnoWeapon.FirstOrDefault(s=>s.label=="TM_TechnoWeapon_ver")?.level ?? 0;
-            if (!Rand.Chance(.2f+.01f*rank)) return null;
+            rank = UnityEngine.Mathf.Clamp(magic.MagicData.MagicPowerSkill_TechnoWeapon.FirstOrDefault(s=>s.label=="TM_TechnoWeapon_ver")?.level ?? 0, 0, 8);
+            if (!Rand.Chance(.2f+.02f*rank)) return null;
 
             float roll = Rand.Value;
             return ThingDef.Named(roll <= .33f ? "Bullet_ES_Fire" : roll <= .66f ? "Bullet_ES_Ice" : "Bullet_ES_Lit");
@@ -58,9 +58,10 @@ namespace TorannMagic.ClassProgression
 
         internal static void PayElementalRound(CompAbilityUserMagic magic, ThingDef round, int rank)
         {
+            int clamped = UnityEngine.Mathf.Clamp(rank, 0, 8);
             bool fire = round.defName == "Bullet_ES_Fire";
             bool ice = round.defName == "Bullet_ES_Ice";
-            magic.Mana.CurLevel -= System.Math.Max(0f,fire ? .02f-.0008f*rank : ice ? .01f-.0004f*rank : .015f-.0006f*rank);
+            magic.Mana.CurLevel -= System.Math.Max(0f,fire ? .02f-.0016f*clamped : ice ? .01f-.0008f*clamped : .015f-.0012f*clamped);
             magic.MagicUserXP += fire ? 4 : ice ? 2 : 3;
         }
 

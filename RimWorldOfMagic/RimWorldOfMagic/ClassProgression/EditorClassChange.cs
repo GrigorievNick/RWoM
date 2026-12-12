@@ -47,6 +47,7 @@ namespace TorannMagic.ClassProgression
         private static readonly FieldInfo MightDataField = AccessTools.Field(typeof(CompAbilityUserMight), "mightData");
         private static readonly FieldInfo RuntimeField = AccessTools.Field(typeof(CompAbilityUser), "abilityData");
         private static readonly FieldInfo StateField = AccessTools.Field(typeof(CompClassProgression), "state");
+        private static readonly FieldInfo ColonistPowerCheckField = AccessTools.Field(typeof(CompAbilityUserMagic), "colonistPowerCheck");
 
         public static bool Apply(Pawn pawn, Snapshot before, out string error)
         {
@@ -109,6 +110,11 @@ namespace TorannMagic.ClassProgression
             var oldMagicRuntime = RuntimeField.GetValue(magic); var oldMightRuntime = RuntimeField.GetValue(might);
             var oldState = progression.State; var oldCredit = progression.EditorCredit;
             bool oldClassic = progression.DebugKeepClassic, magicReady = magic.magicPowersInitialized, mightReady = might.mightPowersInitialized;
+            bool oldColonistInit = magic.magicPowersInitializedForColonist;
+            bool oldColonistCheck = (bool)(ColonistPowerCheckField?.GetValue(magic) ?? true);
+#pragma warning disable CS0618
+            bool oldMagicBaseInit = magic.IsInitialized, oldMightBaseInit = might.IsInitialized;
+#pragma warning restore CS0618
             var flags = new List<(object owner, FieldInfo field, object value)>();
             foreach (object owner in new object[] { magic, might })
                 foreach (var field in owner.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance)
@@ -169,12 +175,36 @@ namespace TorannMagic.ClassProgression
                 if (magic.IsMagicUser)
                 {
                     if (!beta) TM_ClassState.GrantCurrentMagicStarts(magic);
-                    TM_ClassState.RestoreCurrentMagicRuntime(magic); magic.magicPowersInitialized = true;
+                    md.initialized = true;
+                    TM_ClassState.RestoreCurrentMagicRuntime(magic);
+                    magic.magicPowersInitialized = true;
+                    magic.magicPowersInitializedForColonist = true;
+                    ColonistPowerCheckField?.SetValue(magic, true);
+#pragma warning disable CS0618
+                    magic.IsInitialized = true;
+#pragma warning restore CS0618
+                }
+                else
+                {
+#pragma warning disable CS0618
+                    magic.IsInitialized = false;
+#pragma warning restore CS0618
                 }
                 if (might.IsMightUser)
                 {
                     if (!beta) TM_ClassState.GrantCurrentMightStarts(might);
-                    TM_ClassState.RestoreCurrentMightRuntime(might); might.mightPowersInitialized = true;
+                    wd.initialized = true;
+                    TM_ClassState.RestoreCurrentMightRuntime(might);
+                    might.mightPowersInitialized = true;
+#pragma warning disable CS0618
+                    might.IsInitialized = true;
+#pragma warning restore CS0618
+                }
+                else
+                {
+#pragma warning disable CS0618
+                    might.IsInitialized = false;
+#pragma warning restore CS0618
                 }
                 progression.EditorCredit = target == null && beta ? before.Credit : null;
                 progression.DebugKeepClassic = !beta || target == null;
@@ -185,6 +215,11 @@ namespace TorannMagic.ClassProgression
                 RuntimeField.SetValue(magic, oldMagicRuntime); RuntimeField.SetValue(might, oldMightRuntime);
                 StateField.SetValue(progression, oldState); progression.EditorCredit = oldCredit; progression.DebugKeepClassic = oldClassic;
                 magic.magicPowersInitialized = magicReady; might.mightPowersInitialized = mightReady;
+                magic.magicPowersInitializedForColonist = oldColonistInit;
+                ColonistPowerCheckField?.SetValue(magic, oldColonistCheck);
+#pragma warning disable CS0618
+                magic.IsInitialized = oldMagicBaseInit; might.IsInitialized = oldMightBaseInit;
+#pragma warning restore CS0618
                 foreach (var flag in flags) flag.field.SetValue(flag.owner, flag.value);
                 if (oldKnowledge != null) knowledge.ReplaceForEditor(oldKnowledge);
                 return Refuse(pawn, before, failure.Message, out error);

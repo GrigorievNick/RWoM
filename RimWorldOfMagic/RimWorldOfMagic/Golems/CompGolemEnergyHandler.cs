@@ -13,6 +13,15 @@ namespace TorannMagic.Golems
     public class CompGolemEnergyHandler : CompPowerBattery
     {
         private static readonly Vector2 EnergyBarSize = new Vector2(.32f, 0.18f);
+        private static readonly AccessTools.FieldRef<CompPowerBattery, float> StoredEnergyFieldRef =
+            AccessTools.FieldRefAccess<CompPowerBattery, float>("storedEnergy");
+        private Material cachedFilledMat;
+
+        [StaticConstructorOnStartup]
+        private static class EnergyBarMaterials
+        {
+            internal static readonly Material Clear = SolidColorMaterials.SimpleSolidColorMaterial(Color.clear);
+        }
         private float storedEnergyUpgradeCount = 0;
         private float conversionEfficiencyUpgradeCount = 0;
         private float energyRegenerationFactor = 1f;
@@ -61,17 +70,17 @@ namespace TorannMagic.Golems
             {
                 adjAmount = amount * ConversionEfficiency;
             }
-            Traverse.Create(root: this).Field(name: "storedEnergy").SetValue(Mathf.Clamp(StoredEnergy + adjAmount, 0f, StoredEnergyMax));
+            StoredEnergyFieldRef(this) = Mathf.Clamp(StoredEnergy + adjAmount, 0f, StoredEnergyMax);
         }
 
         public void AddEnergyFlat(float amount)
         {
-            Traverse.Create(root: this).Field(name: "storedEnergy").SetValue(Mathf.Clamp(StoredEnergy + amount, 0f, StoredEnergyMax));
+            StoredEnergyFieldRef(this) = Mathf.Clamp(StoredEnergy + amount, 0f, StoredEnergyMax);
         }
 
         public void SetEnergy(float amount)
         {
-            Traverse.Create(root: this).Field(name: "storedEnergy").SetValue(Mathf.Clamp(amount, 0f, StoredEnergyMax));            
+            StoredEnergyFieldRef(this) = Mathf.Clamp(amount, 0f, StoredEnergyMax);            
         }
 
         public float ConversionEfficiency => Props.conversionEfficiency + (Props.conversionEfficiencyUpgradeIncrease * conversionEfficiencyUpgradeCount);
@@ -158,8 +167,8 @@ namespace TorannMagic.Golems
             r.center.z += Props.energyBarOffsetY;
             r.size = EnergyBarSize;
             r.fillPercent = StoredEnergyPct;
-            r.filledMat = SolidColorMaterials.SimpleSolidColorMaterial(Props.energyColor);
-            r.unfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(Color.clear);
+            r.filledMat = cachedFilledMat ??= SolidColorMaterials.SimpleSolidColorMaterial(Props.energyColor);
+            r.unfilledMat = EnergyBarMaterials.Clear;
             r.margin = 0.15f;
             Rot4 rotation = parent.Rotation;
             rotation.Rotate(RotationDirection.Clockwise);

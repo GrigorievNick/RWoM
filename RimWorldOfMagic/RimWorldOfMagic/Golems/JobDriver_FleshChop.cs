@@ -54,14 +54,32 @@ namespace TorannMagic.Golems
                 if (age >= durationTicks)
                 {
                     Pawn p = pawn;
-                    IEnumerable<Thing> chopThings = from t in pawn.Map.listerThings.AllThings
-                                                    where (t.def.plant != null && !t.Fogged() && !t.IsForbidden(p) && (t.Position - TargetLocA).LengthHorizontal < 2f && t.Map.designationManager.AllDesignationsOn(t).Any((Designation x) => x.def == DesignationDefOf.CutPlant))
-                                                    select t;
-                    if (chopThings != null)
+                    Map map = pawn.Map;
+                    List<Thing> dList = new List<Thing>();
+                    if (map != null)
                     {
-                        List<Thing> dList = chopThings.ToList();
+                        IntVec3 center = TargetLocA;
+                        int cellCount = GenRadial.NumCellsInRadius(1.99f);
+                        for (int c = 0; c < cellCount; c++)
+                        {
+                            IntVec3 cell = center + GenRadial.RadialPattern[c];
+                            if (!cell.InBounds(map) || cell.Fogged(map)) continue;
+                            List<Thing> cellThings = cell.GetThingList(map);
+                            for (int j = 0; j < cellThings.Count; j++)
+                            {
+                                Thing t = cellThings[j];
+                                if (t.def.plant != null && !t.IsForbidden(p) && map.designationManager.DesignationOn(t, DesignationDefOf.CutPlant) != null)
+                                {
+                                    dList.Add(t);
+                                }
+                            }
+                        }
+                    }
+                    if (dList.Count > 0)
+                    {
                         int num = dList.Count;
-                        float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(p.DrawPos, TargetThingA.DrawPos)).ToAngleFlat();
+                        Vector3 targetDraw = TargetThingA != null ? TargetThingA.DrawPos : TargetLocA.ToVector3Shifted();
+                        float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(p.DrawPos, targetDraw)).ToAngleFlat();
                         for (int i = 0; i < num; i++)
                         {
                             TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_DirectionalDirt, dList[i].DrawPos, dList[i].Map, .7f, .05f, .15f, .38f, 0, 1f, angle, angle);

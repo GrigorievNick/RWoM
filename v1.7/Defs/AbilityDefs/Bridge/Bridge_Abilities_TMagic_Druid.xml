@@ -333,4 +333,39 @@ AoE Size: 10</description>
       </targetParams>
     </verbProperties>
   </AbilityDef>
+  <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
+    <defName>TM_Bridge_Callanimalsskill</defName>
+    <label>Call Animals</label>
+    <description>Calls a small group of wild animals to the caster's location.</description>
+    <spellId>rwom.tm_callanimalsskill</spellId>
+    <iconPath>UI/call_animals</iconPath>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <verbProperties Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.Verb_CallAnimals</verbClass>
+      <tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
+      <tooltipShowExtraDamages>false</tooltipShowExtraDamages>
+      <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
+      <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_CallAnimalsSkill</defaultProjectile>
+      <abilityDef>TM_CallAnimalsSkill</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <warmupTime>10</warmupTime>
+      <SecondsToRecharge>600</SecondsToRecharge>
+      <range>0</range>
+      <burstShotCount>1</burstShotCount>
+      <soundCast>ThrowMolotovCocktail</soundCast>
+      <soundCastTail>GunTail_Medium</soundCastTail>
+      <muzzleFlashScale>4</muzzleFlashScale>
+      <AlwaysHits>true</AlwaysHits>
+      <isPrimary>true</isPrimary>
+      <isViolent>false</isViolent>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
 </Defs>

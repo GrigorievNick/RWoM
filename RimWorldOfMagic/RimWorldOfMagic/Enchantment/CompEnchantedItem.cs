@@ -10,11 +10,17 @@ namespace TorannMagic.Enchantment
 {
     public class CompEnchantedItem : ThingComp
     {
-        public List<AbilityUser.AbilityDef> MagicAbilities = new List<AbilityUser.AbilityDef>();
+        private static readonly List<AbilityUser.AbilityDef> EmptyMagicAbilities = new List<AbilityUser.AbilityDef>(0);
+        private static readonly List<Trait> EmptySoulOrbTraits = new List<Trait>(0);
 
-        public List<Trait> SoulOrbTraits = new List<Trait>();
+        public List<AbilityUser.AbilityDef> MagicAbilities = EmptyMagicAbilities;
+
+        public List<Trait> SoulOrbTraits = EmptySoulOrbTraits;
 
         public CompAbilityUserMagic CompAbilityUserMagicTarget = null;
+
+        private CompProperties_EnchantedStuff cachedEnchantedStuff;
+        private ThingDef cachedStuffDef;
 
         public CompProperties_EnchantedItem Props
         {
@@ -28,7 +34,13 @@ namespace TorannMagic.Enchantment
         {
             get
             {
-                return this.parent.Stuff.GetCompProperties<CompProperties_EnchantedStuff>();
+                ThingDef curStuff = this.parent?.Stuff;
+                if (!ReferenceEquals(curStuff, cachedStuffDef))
+                {
+                    cachedStuffDef = curStuff;
+                    cachedEnchantedStuff = curStuff?.GetCompProperties<CompProperties_EnchantedStuff>();
+                }
+                return cachedEnchantedStuff;
             }
         }
 
@@ -36,9 +48,13 @@ namespace TorannMagic.Enchantment
         {
             get
             {
-                if (this.parent != null && this.parent.def.MadeFromStuff && this.parent.Stuff != null && this.parent.Stuff.GetCompProperties<CompProperties_EnchantedStuff>() != null)
-                {                 
-                    return EnchantedStuff.isEnchanted;
+                if (this.parent != null && this.parent.def.MadeFromStuff && this.parent.Stuff != null)
+                {
+                    CompProperties_EnchantedStuff stuffProps = EnchantedStuff;
+                    if (stuffProps != null)
+                    {
+                        return stuffProps.isEnchanted;
+                    }
                 }
                 return false;
             }
@@ -48,13 +64,16 @@ namespace TorannMagic.Enchantment
         {
             get
             {
-                if(MadeFromEnchantedStuff && EnchantedStuff != null)
+                CompProperties_EnchantedStuff stuffProps = EnchantedStuff;
+                if (stuffProps != null && stuffProps.isEnchanted)
                 {
-                    return EnchantedStuff.appliedHediff;
+                    return stuffProps.appliedHediff;
                 }
                 return null;
             }
         }
+
+        private bool NeedsRareTick => this.hediff != null || this.Props.hasAbility || GetEnchantedStuff_HediffDef != null;
 
         public Pawn WearingPawn
         {
@@ -143,15 +162,16 @@ namespace TorannMagic.Enchantment
                 this.hediff = this.Props.hediff;
                 this.hediffSeverity = this.Props.hediffSeverity;
 
-                if (this.parent.def.tickerType == TickerType.Rare)
+                if (NeedsRareTick)
                 {
-                    Find.TickManager.RegisterAllTickabilityFor(this.parent);
-                }
-
-                if(this.parent.def.tickerType == TickerType.Never)
-                {
-                    this.parent.def.tickerType = TickerType.Rare;
-                    Find.TickManager.RegisterAllTickabilityFor(this.parent);
+                    if (this.parent.def.tickerType == TickerType.Never)
+                    {
+                        this.parent.def.tickerType = TickerType.Rare;
+                    }
+                    if (this.parent.def.tickerType == TickerType.Rare && this.parent.Spawned)
+                    {
+                        Find.TickManager?.RegisterAllTickabilityFor(this.parent);
+                    }
                 }
 
                 if(this.Props.hasAbility && !abilitiesInitialized)
@@ -205,6 +225,10 @@ namespace TorannMagic.Enchantment
 
         public override void CompTickRare()
         {
+            if (this.hediff == null && (!this.Props.hasAbility || this.abilitiesInitialized) && GetEnchantedStuff_HediffDef == null)
+            {
+                return;
+            }
             if (this.hediff != null)
             {
                 Apparel artifact = this.parent as Apparel;                
@@ -306,7 +330,7 @@ namespace TorannMagic.Enchantment
             {
                 if (WearingPawn != null)
                 {
-                    hediffStuff.Clear();
+                    (hediffStuff ??= new Dictionary<HediffDef, int>()).Clear();
                     List<Apparel> wornApparel = WearingPawn.apparel.WornApparel;
                     for (int i = 0; i < wornApparel.Count; i++)
                     {
@@ -365,19 +389,18 @@ namespace TorannMagic.Enchantment
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
-            bool flag = this.parent.def.tickerType == TickerType.Never;
-            if (flag)
+            if (NeedsRareTick && this.parent.def.tickerType == TickerType.Never)
             {
-                //this.parent.def.tickerType = TickerType.Rare;
-                //Find.TickManager.RegisterAllTickabilityFor(this.parent);
+                this.parent.def.tickerType = TickerType.Rare;
+                Find.TickManager?.RegisterAllTickabilityFor(this.parent);
             }
             base.PostSpawnSetup(respawningAfterLoad);
-            
         }
 
-        private Dictionary<HediffDef, int> hediffStuff = new Dictionary<HediffDef, int>();
+        private Dictionary<HediffDef, int> hediffStuff;
         public int GetStuffCount_Hediff(HediffDef hd)
         {
+            hediffStuff ??= new Dictionary<HediffDef, int>();
             if (!hediffStuff.ContainsKey(hd))
             {
                 hediffStuff.Add(hd, 1);
@@ -419,7 +442,14 @@ namespace TorannMagic.Enchantment
             Scribe_Values.Look<EnchantmentTier>(ref this.arcaneDmgTier, "arcaneDmgTier", (EnchantmentTier)0, false);
             Scribe_Values.Look<bool>(ref this.hasEnchantment, "hasEnchantment", false, false);
             Scribe_Values.Look<bool>(ref this.initialized, "initialized", false, false);
-            Scribe_Collections.Look<Trait>(ref this.SoulOrbTraits, "SoulOrbTraits", LookMode.Deep);
+            if (Scribe.mode != LoadSaveMode.Saving || (this.SoulOrbTraits != null && this.SoulOrbTraits.Count > 0))
+            {
+                Scribe_Collections.Look<Trait>(ref this.SoulOrbTraits, "SoulOrbTraits", LookMode.Deep);
+            }
+            if (this.SoulOrbTraits == null)
+            {
+                this.SoulOrbTraits = EmptySoulOrbTraits;
+            }
             Scribe_Values.Look<int>(ref this.mightEssence, "mightEssence", 0, false);
             Scribe_Values.Look<int>(ref this.magicEssence, "magicEssence", 0, false);
             //this.Props.ExposeData();
@@ -687,7 +717,7 @@ namespace TorannMagic.Enchantment
         {
             get
             {
-                return MagicAbilities.Count > 0;
+                return MagicAbilities != null && MagicAbilities.Count > 0;
             }
         }
 

@@ -162,7 +162,7 @@ namespace TorannMagic
 
             if (this.ticksToImpact >= 0 && Find.TickManager.TicksGame % 3 == 0)
             {
-                IEnumerable<IntVec3> effectRadial = GenRadial.RadialCellsAround(this.ExactPosition.ToIntVec3(), 2 + (.2f * verVal), true);
+                List<IntVec3> effectRadial = GenRadial.RadialCellsAround(this.ExactPosition.ToIntVec3(), 2 + (.2f * verVal), true).ToList();
                 DrawEffects(effectRadial);
                 DoEffects(effectRadial);
                 this.lastRadial = effectRadial;
@@ -262,8 +262,9 @@ namespace TorannMagic
 
         public void DoEffects(IEnumerable<IntVec3> effectRadial1)
         {
-            IEnumerable<IntVec3> effectRadial2 = GenRadial.RadialCellsAround(this.ExactPosition.ToIntVec3(), 1, true);
-            IEnumerable<IntVec3> effectRadial = effectRadial1.Except(effectRadial2);
+            IntVec3 center = this.ExactPosition.ToIntVec3();
+            int innerCount = GenRadial.NumCellsInRadius(1f);
+            int outerCount = GenRadial.NumCellsInRadius(2 + (.2f * verVal));
             IntVec3 curCell;
             List<Thing> hitList = new List<Thing>();
             bool shouldAddAbilities = false;
@@ -271,9 +272,9 @@ namespace TorannMagic
             if (pawn != null)
             {
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
-                for (int i = 0; i < effectRadial.Count(); i++)
+                for (int i = innerCount; i < outerCount; i++)
                 {
-                    curCell = effectRadial.ToArray<IntVec3>()[i];
+                    curCell = center + GenRadial.RadialPattern[i];
                     if (curCell.InBoundsWithNullCheck(base.Map) && curCell.IsValid)
                     {
                         hitList = curCell.GetThingList(base.Map);

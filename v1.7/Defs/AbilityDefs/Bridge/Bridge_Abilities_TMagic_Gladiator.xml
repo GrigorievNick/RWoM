@@ -192,10 +192,11 @@ Range: 15</description>
       <hasStandardCommand>true</hasStandardCommand>
       <defaultProjectile>Projectile_Grapple</defaultProjectile>
       <abilityDef>TM_Grapple</abilityDef>
-      <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
+      <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
       </targetParams>
       <warmupTime>1.0</warmupTime>
@@ -221,12 +222,13 @@ Range: 17</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Grapple</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Grapple</defaultProjectile>
+      <defaultProjectile>Projectile_Grapple_I</defaultProjectile>
       <abilityDef>TM_Grapple_I</abilityDef>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
       </targetParams>
       <warmupTime>0.6</warmupTime>
@@ -253,12 +255,13 @@ Range: 20</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Grapple</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Grapple</defaultProjectile>
+      <defaultProjectile>Projectile_Grapple_II</defaultProjectile>
       <abilityDef>TM_Grapple_II</abilityDef>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
       </targetParams>
       <warmupTime>0.4</warmupTime>
@@ -285,12 +288,13 @@ Range: 23</description>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Grapple</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Grapple</defaultProjectile>
+      <defaultProjectile>Projectile_Grapple_III</defaultProjectile>
       <abilityDef>TM_Grapple_III</abilityDef>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>false</canTargetItems>
         <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
         <canTargetLocations>false</canTargetLocations>
       </targetParams>
       <warmupTime>0.2</warmupTime>

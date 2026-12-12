@@ -3,6 +3,7 @@
   
   <HediffDef>
     <defName>TM_EmpathHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(.8,0,1)</defaultLabelColor>
     <label>empath</label>
@@ -231,6 +232,7 @@
 
   <HediffDef>
     <defName>TM_SuppressiveAuraHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(.8,0,1)</defaultLabelColor>
     <label>suppressive aura</label>

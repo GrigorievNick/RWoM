@@ -35,14 +35,15 @@ namespace TorannMagic.ClassProgression
         internal static bool TryStat(Pawn pawn, StatDef stat, out float value)
         {
             value = 0f;
-            if (stat == null || !SpiritRebirthFormPolicy.IsEthereal(pawn)) return false;
-            if (stat != StatDefOf.Mass && stat != StatDefOf.Flammability && stat != StatDefOf.ToxicResistance
+            if (stat == null || (stat != StatDefOf.Mass && stat != StatDefOf.Flammability && stat != StatDefOf.ToxicResistance
                 && stat != StatDefOf.ComfyTemperatureMin && stat != StatDefOf.ComfyTemperatureMax
-                && stat != StatDefOf.MoveSpeed) return false;
+                && stat != StatDefOf.MoveSpeed)) return false;
+            if (!SpiritRebirthFormPolicy.IsEthereal(pawn)) return false;
             var defaults = TorannMagicDefOf.TM_SpiritTD?.statBases;
             if (defaults == null) return false;
-            foreach (var entry in defaults)
+            for (int i = 0; i < defaults.Count; i++)
             {
+                var entry = defaults[i];
                 if (entry == null || entry.stat != stat) continue;
                 value = entry.value;
                 return true;

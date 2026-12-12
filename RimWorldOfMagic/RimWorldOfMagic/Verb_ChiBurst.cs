@@ -25,17 +25,25 @@ namespace TorannMagic
         internal static void Choose(Pawn body, Pawn soul, MightAbility ability)
         {
             var map = body.Map;
-            bool Available(LocalTargetInfo target) => body.Spawned && body.Map == map &&
-                ClassProgression.SpiritHostedMartial.Find(body, soul, HostedOrder) == ability && Valid(body, ability, target);
+            var verb = For(body, ability);
+            bool ReadyNow() => body.Spawned && body.Map == map &&
+                ClassProgression.SpiritHostedMartial.Find(body, soul, HostedOrder) == ability &&
+                ClassProgression.SpiritHostedMartial.Ready(body, ability, HostedOrder);
+            bool ValidateClick(LocalTargetInfo target) => ReadyNow() &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + HostedOrder, ability.mightDef?.LabelCap, target, isTravelVariantA: false);
             Find.Targeter.BeginTargeting(ability.mightDef.MainVerb.targetParams, target => {
-                if (!Available(target)) return;
+                if (!ReadyNow()) return;
                 var job = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed(HostedOrder), soul, target);
                 job.playerForced = true;
+                if (!Valid(body, ability, target))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(job);
                 body.jobs.TryTakeOrderedJob(job, JobTag.Misc);
             }, highlightAction: target => {
-                GenDraw.DrawRadiusRing(body.Position, ability.mightDef.MainVerb.range);
+                GenDraw.DrawRadiusRing(body.Position, Compatibility.AbilityTargeting.EffectiveRange(verb));
                 if (target.IsValid) GenDraw.DrawRadiusRing(target.Cell, ability.mightDef.MainVerb.TargetAoEProperties.range);
-            }, targetValidator: Available, caster: body);
+            }, targetValidator: ValidateClick, caster: body,
+            onGuiAction: _ => Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
 
         internal bool CastFromHost(LocalTargetInfo target)
@@ -70,12 +78,12 @@ namespace TorannMagic
             {
                 return this.verbProps.targetParams.canTargetSelf;
             }
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map != null && targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
                     ShootLine shootLine;
-                    validTarg = this.TryFindShootLineFromTo(root, targ, out shootLine);
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this) || this.TryFindShootLineFromTo(root, targ, out shootLine);
                 }
                 else
                 {

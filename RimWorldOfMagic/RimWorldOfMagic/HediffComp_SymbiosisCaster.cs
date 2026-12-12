@@ -76,9 +76,9 @@ namespace TorannMagic
                     }
                     else if(symbiosisHost.Dead)
                     {
-                        DamageInfo dinfo = new DamageInfo(TMDamageDefOf.DamageDefOf.TM_SymbiosisDD, 1f);
-                        base.Pawn.Kill(dinfo, null);
                         this.shouldRemove = true;
+                        ClassProgression.EmpathSupportSystem.TriggerSymbiosisBacklash(base.Pawn);
+                        return;
                     }
 
                     if (this.Pawn.needs != null && this.Pawn.needs.mood != null)

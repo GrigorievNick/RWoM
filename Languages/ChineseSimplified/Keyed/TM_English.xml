@@ -754,4 +754,44 @@
   <TM_SynthLoadDesc>从储液罐附近的堆栈中获取化学燃料装入料斗。</TM_SynthLoadDesc>
   <TM_SynthInspect>化学燃料料斗：{0} — 每天合成50个魔燃料</TM_SynthInspect>
   <TM_PoolInspect>信标网络池：法力 {0}/{1}，魔燃料 {2}/{3}（{4} 个储罐）</TM_PoolInspect>
+  <TM_TechnoBit_pwr_desc>科技浮游炮转化科技法师的法力，向目标发射微型激光束。每级提高射程并减少射击间隔与法力消耗。
+0级：射程25，每3秒3发，消耗6法力
+3级：射程30，每2.75秒4发，消耗5.5法力
+5级：射程35，每2.5秒5发，消耗5法力
+8级：射程40，每2.25秒6发，消耗4.5法力</TM_TechnoBit_pwr_desc>
+  <TM_TechnoBit_ver_desc>改进科技浮游炮的神经接口，在建造、制作和采矿时提供更强辅助并降低法力消耗。
+
+每点技能提升效率20%，降低法力消耗4%。</TM_TechnoBit_ver_desc>
+  <TM_TechnoTurret_pwr_desc>每级增加连发射击数1.2发。
+每级减少预热时间6%。
+每级提升全距离命中率3%。</TM_TechnoTurret_pwr_desc>
+  <TM_TechnoTurret_eff_desc>每级增加“马克-IV”炮塔耐久度30点。
+每级增加持续时间15秒。
+每级降低火箭与迫击炮法力消耗9%。
+通过内置保护减少失效关闭时的神经反冲。</TM_TechnoTurret_eff_desc>
+  <TM_TechnoTurret_ver_desc>为“马克-IV”炮塔增加并强化武器系统。
+每级增加机炮射程3格。
+2级：加装火箭发射器；后续等级提高射速。
+3级：发射2枚火箭；加装小型迫击炮系统；后续等级提高迫击炮射程与射速。
+5级：发射3枚火箭。</TM_TechnoTurret_ver_desc>
+  <TM_TechnoWeapon_pwr_desc>每级全方位强化工程武器：伤害、射程、预热与冷却时间提升4%，各距离精度提升2%，连发子弹数增加4%（四舍五入）。</TM_TechnoWeapon_pwr_desc>
+  <TM_TechnoWeapon_ver_desc>每级提高触发元素射击的概率2%（基础20%），并减少每次元素射击的法力消耗8%。此技能可切换开关。
+
+火焰弹：产生非易燃爆炸（2法力）
+
+冰霜弹：降低命中部位效率（1.5法力）
+
+闪电弹：眩晕目标（1法力）</TM_TechnoWeapon_ver_desc>
+  <TM_Totems_pwr_desc>使图腾威力提升9%
+闪电图腾：提高射程与伤害
+大地图腾：提高震慑频率与持续时间
+治疗图腾：提高作用范围与治疗量</TM_Totems_pwr_desc>
+  <TM_Totems_eff_desc>每级降低召唤图腾的法力消耗6%。</TM_Totems_eff_desc>
+  <TM_Totems_ver_desc>每点技能使图腾持续时间延长15%；基础持续时间为1游戏小时。</TM_Totems_ver_desc>
+  <TM_FoldReality_ver>冷却缩减</TM_FoldReality_ver>
+  <TM_FoldReality_ver_desc>每级降低5%的冷却时间。</TM_FoldReality_ver_desc>
+  <TM_CallAnimalsSkill_pwr>强度</TM_CallAnimalsSkill_pwr>
+  <TM_CallAnimalsSkill_pwr_desc>每级使主要效果提高10%。</TM_CallAnimalsSkill_pwr_desc>
+  <TM_CallAnimalsSkill_eff>效率</TM_CallAnimalsSkill_eff>
+  <TM_CallAnimalsSkill_eff_desc>每级降低法力消耗8%。</TM_CallAnimalsSkill_eff_desc>
 </LanguageData>

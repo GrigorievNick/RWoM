@@ -165,7 +165,7 @@ Range: 45</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+      <defaultProjectile>Projectile_ShadowBolt_I</defaultProjectile>
       <abilityDef>TM_ShadowBolt_I</abilityDef>
       <warmupTime>1.8</warmupTime>
       <SecondsToRecharge>18</SecondsToRecharge>
@@ -204,7 +204,7 @@ Range: 50</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+      <defaultProjectile>Projectile_ShadowBolt_II</defaultProjectile>
       <abilityDef>TM_ShadowBolt_II</abilityDef>
       <warmupTime>1.6</warmupTime>
       <SecondsToRecharge>16</SecondsToRecharge>
@@ -243,7 +243,7 @@ Range: 55</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+      <defaultProjectile>Projectile_ShadowBolt_III</defaultProjectile>
       <abilityDef>TM_ShadowBolt_III</abilityDef>
       <warmupTime>1.5</warmupTime>
       <SecondsToRecharge>15</SecondsToRecharge>
@@ -357,7 +357,7 @@ Cooldown: 55</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Attraction</defaultProjectile>
+      <defaultProjectile>Projectile_Attraction_I</defaultProjectile>
       <abilityDef>TM_Attraction</abilityDef>
       <warmupTime>2.6</warmupTime>
       <SecondsToRecharge>55</SecondsToRecharge>
@@ -395,7 +395,7 @@ Cooldown: 50</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Attraction</defaultProjectile>
+      <defaultProjectile>Projectile_Attraction_II</defaultProjectile>
       <abilityDef>TM_Attraction_II</abilityDef>
       <warmupTime>2.3</warmupTime>
       <SecondsToRecharge>50</SecondsToRecharge>
@@ -433,7 +433,7 @@ Cooldown: 45</description>
       <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
       <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
       <hasStandardCommand>true</hasStandardCommand>
-      <defaultProjectile>Projectile_Attraction</defaultProjectile>
+      <defaultProjectile>Projectile_Attraction_III</defaultProjectile>
       <abilityDef>TM_Attraction_III</abilityDef>
       <warmupTime>2</warmupTime>
       <SecondsToRecharge>45</SecondsToRecharge>

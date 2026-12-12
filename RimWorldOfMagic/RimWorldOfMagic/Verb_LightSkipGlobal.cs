@@ -97,13 +97,16 @@ namespace TorannMagic
         public IEnumerable<FloatMenuOption> GetTransportPodsFloatMenuOptionsAt(int tile, GlobalTargetInfo target)
         {
             int request = generation;
-            if (target.WorldObject is MapParent parent && parent.HasMap)
+            var parent = target.WorldObject as MapParent ?? Find.WorldObjects?.MapParentAt(target.Tile);
+            if (parent != null && parent.HasMap)
                 yield return new FloatMenuOption("TM_SelectTargetOnMap".Translate(parent.LabelCap), () =>
                 {
                     if (!OwnsWorldSelection(request) || !parent.HasMap || parent.Tile != target.Tile) return;
                     Find.WorldTargeter.StopTargeting();
                     Map map = parent.Map;
                     Current.Game.CurrentMap = map;
+                    CameraJumper.TryHideWorld();
+                    Find.CameraDriver?.JumpToCurrentMapLoc(map.Center);
                     bool picked = false;
                     Action<LocalTargetInfo> choose = null;
                     bool Valid(LocalTargetInfo t) => !picked && generation == request && Ready() &&

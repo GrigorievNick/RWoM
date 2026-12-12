@@ -37,16 +37,12 @@ namespace TorannMagic
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            bool flag = base.Pawn != null;
-            if (flag)
+            if (!initializing) return;
+            initializing = false;
+            if (base.Pawn != null)
             {
-                if (initializing)
-                {
-                    initializing = false;
-                    this.Initialize();
-                }
+                this.Initialize();
             }
-            base.Pawn.SetPositionDirect(base.Pawn.Position);
         }
 
     }

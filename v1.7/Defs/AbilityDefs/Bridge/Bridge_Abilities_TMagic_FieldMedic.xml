@@ -100,7 +100,7 @@ The Field Medic gains increased base movement speed, tending speed and tending q
       <defaultProjectile>Projectile_Default</defaultProjectile>
       <warmupTime>2</warmupTime>
       <SecondsToRecharge>10</SecondsToRecharge>
-      <range>1</range>
+      <range>1.42</range>
       <AlwaysHits>true</AlwaysHits>
       <muzzleFlashScale>1</muzzleFlashScale>
       <isPrimary>true</isPrimary>

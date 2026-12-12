@@ -295,86 +295,94 @@ namespace TorannMagic
         public bool shouldDraw = true;
         public override void PostDraw()
         {
-            if (this.Pawn.DestroyedOrNull()) return;
-            if (this.Pawn.Dead) return;
-            if (!shouldDraw) return;
-            
+            if (this.Pawn.DestroyedOrNull() || this.Pawn.Dead || !shouldDraw) return;
+
             base.PostDraw();
+            bool hasPossession = false;
+            bool hasDisguise = false;
+            bool hasBurningFury = false;
             var hediffs = Pawn.health?.hediffSet?.hediffs;
             if (hediffs != null)
             {
-                bool hasPossession = false;
-                bool hasDisguise = false;
                 for (int i = 0; i < hediffs.Count; i++)
                 {
                     HediffDef hd = hediffs[i].def;
-                    if (hd == TorannMagicDefOf.TM_PossessionHD
+                    if (!hasPossession && (hd == TorannMagicDefOf.TM_PossessionHD
                         || hd == TorannMagicDefOf.TM_CoOpPossessionHD
                         || hd == TorannMagicDefOf.TM_PossessionHD_I
                         || hd == TorannMagicDefOf.TM_PossessionHD_II
                         || hd == TorannMagicDefOf.TM_PossessionHD_III
                         || hd == TorannMagicDefOf.TM_CoOpPossessionHD_I
                         || hd == TorannMagicDefOf.TM_CoOpPossessionHD_II
-                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD_III)
+                        || hd == TorannMagicDefOf.TM_CoOpPossessionHD_III))
                     {
                         hasPossession = true;
-                        break;
                     }
-                    if (!hasDisguise && (hd == TorannMagicDefOf.TM_DisguiseHD
+                    else if (!hasDisguise && (hd == TorannMagicDefOf.TM_DisguiseHD
                         || hd == TorannMagicDefOf.TM_DisguiseHD_I
                         || hd == TorannMagicDefOf.TM_DisguiseHD_II
                         || hd == TorannMagicDefOf.TM_DisguiseHD_III))
                     {
                         hasDisguise = true;
                     }
+                    else if (!hasBurningFury && hd == TorannMagicDefOf.TM_BurningFuryHD)
+                    {
+                        hasBurningFury = true;
+                    }
                 }
                 if (hasPossession)
                 {
-                    DrawDeceptionTicker(true);
+                    DrawDeceptionTicker(true, hasDisguise);
                 }
                 else if (hasDisguise)
                 {
-                    DrawDeceptionTicker(false);
+                    DrawDeceptionTicker(false, false);
                 }
             }
 
-            
-            if (ModOptions.Settings.Instance.AIFriendlyMarking && this.Pawn.IsColonist && this.IsMightUser)
+            if (this.IsMightUser)
             {
-                DrawMark();
-            }
-            if (ModOptions.Settings.Instance.AIMarking && !base.Pawn.IsColonist && this.IsMightUser)
-            {
-                DrawMark();
+                bool isColonist = this.Pawn.IsColonist;
+                if ((ModOptions.Settings.Instance.AIFriendlyMarking && isColonist)
+                    || (ModOptions.Settings.Instance.AIMarking && !isColonist))
+                {
+                    DrawMark();
+                }
             }
 
-            if (this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BurningFuryHD, false))
+            if (hasBurningFury)
             {
-                float num = Mathf.Lerp(1.2f, 1.55f, 1f);
                 Vector3 vector = this.Pawn.Drawer.DrawPos;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
-                float angle = (float)Rand.Range(0, 360);
+                float angle = ((uint)Gen.HashCombineInt(this.Pawn.thingIDNumber, Time.frameCount) % 360u);
                 Vector3 s = new Vector3(1.7f, 1f, 1.7f);
                 Matrix4x4 matrix = default(Matrix4x4);
                 matrix.SetTRS(vector, Quaternion.AngleAxis(angle, Vector3.up), s);
-                Graphics.DrawMesh(MeshPool.plane10, matrix, TM_RenderQueue.burningFuryMat, 0);                
+                Graphics.DrawMesh(MeshPool.plane10, matrix, TM_RenderQueue.burningFuryMat, 0);
             }
 
             if (shouldDrawPsionicShield && Pawn.jobs?.curDriver is JobDriver_PsionicBarrier barrier)
             {
-                float radius=barrier.Radius;
+                float radius = barrier.Radius;
                 float drawRadius = radius * .23f;
                 float num = Mathf.Lerp(drawRadius, 9.5f, drawRadius);
                 Vector3 vector = this.Pawn.CurJob.targetA.CenterVector3;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.VisEffects);
                 Vector3 s = new Vector3(num, 9.5f, num);
+                float shieldAngle = ((uint)Gen.HashCombineInt(this.Pawn.thingIDNumber ^ 0x5A3C, Time.frameCount) % 360u);
                 Matrix4x4 matrix = default(Matrix4x4);
-                matrix.SetTRS(vector, Quaternion.AngleAxis(Rand.Range(0, 360), Vector3.up), s);
+                matrix.SetTRS(vector, Quaternion.AngleAxis(shieldAngle, Vector3.up), s);
                 Graphics.DrawMesh(MeshPool.plane10, matrix, TM_MatPool.PsionicBarrier, 0);
-            }            
+            }
         }
 
-        public void DrawDeceptionTicker(bool possessed)
+        public void DrawDeceptionTicker(bool possessed) => DrawDeceptionTicker(possessed,
+            possessed && (this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD)
+                || this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_I)
+                || this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_II)
+                || this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_III)));
+
+        private void DrawDeceptionTicker(bool possessed, bool alsoDisguised)
         {
             if (possessed)
             {
@@ -387,10 +395,7 @@ namespace TorannMagic
                 Matrix4x4 matrix = default(Matrix4x4);
                 matrix.SetTRS(vector, Quaternion.AngleAxis(angle, Vector3.up), s);
                 Graphics.DrawMesh(MeshPool.plane10, matrix, TM_RenderQueue.possessionMask, 0);
-                if (this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD) || 
-                    this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_I) || 
-                    this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_II) || 
-                    this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_DisguiseHD_III))
+                if (alsoDisguised)
                 {
                     vector.z += .35f;
                     matrix.SetTRS(vector, Quaternion.AngleAxis(angle, Vector3.up), s);
@@ -399,7 +404,6 @@ namespace TorannMagic
             }
             else
             {
-                float num = Mathf.Lerp(1.2f, 1.55f, 1f);
                 Vector3 vector = this.Pawn.Drawer.DrawPos;
                 vector.x += -.25f;
                 vector.z += .8f;
@@ -537,7 +541,8 @@ namespace TorannMagic
                                 }
                             }
                         }
-                        if (this.Pawn.needs.AllNeeds.Contains(this.Stamina) && this.Stamina.CurLevel > (.99f * this.Stamina.MaxLevel))
+                        Need_Stamina curStamina = this.Stamina;
+                        if (curStamina != null && curStamina.CurLevel > (.99f * curStamina.MaxLevel))
                         {
                             if (this.age > (lastMightXPGain + mightXPRate))
                             {
@@ -865,13 +870,22 @@ namespace TorannMagic
             this.UpdateAbilities();
         }
 
+        private Need_Stamina cachedStaminaNeed;
+        private int cachedStaminaNeedsCount = -1;
+
         public Need_Stamina Stamina
         {
             get
             {
-                if (!base.Pawn.DestroyedOrNull() && base.Pawn.needs != null)
+                Pawn p = base.Pawn;
+                if (p != null && !p.Destroyed && p.needs != null)
                 {
-                    return base.Pawn.needs.TryGetNeed<Need_Stamina>();
+                    var all = p.needs.AllNeeds;
+                    if (cachedStaminaNeedsCount == all.Count && (cachedStaminaNeed == null || cachedStaminaNeed.def != null))
+                        return cachedStaminaNeed;
+                    cachedStaminaNeedsCount = all.Count;
+                    cachedStaminaNeed = p.needs.TryGetNeed<Need_Stamina>();
+                    return cachedStaminaNeed;
                 }
                 return null;
             }
@@ -1351,8 +1365,11 @@ namespace TorannMagic
                 }
                 if (this.skill_Legion == true)
                 {
+                    var legionPower = this.MightData?.ReturnMatchingMightPower(TorannMagicDefOf.TM_Legion);
+                    if (legionPower != null) legionPower.learned = true;
                     this.RemovePawnAbility(TorannMagicDefOf.TM_Legion);
                     this.AddPawnAbility(TorannMagicDefOf.TM_Legion);
+                    GrimoireKnowledge.SyncEntry(this.Pawn, TorannMagicDefOf.TM_Legion, 0, true);
                 }
                 if (this.skill_PistolWhip)
                 {
@@ -1389,6 +1406,37 @@ namespace TorannMagic
                             this.AddPawnAbility(this.MightData.MightPowersCustomAll[j].abilityDef);
                         }
                     }
+                }
+            }
+        }
+
+        public void RefreshFieldTrainingUnlocks()
+        {
+            if (this.Pawn == null || this.ExistingMightData == null || !TM_Calc.HasFieldTraining(this.Pawn, this))
+                return;
+            int verVal = this.MightData.MightPowerSkill_FieldTraining
+                ?.FirstOrDefault(x => x.label == "TM_FieldTraining_ver")?.level ?? 0;
+            if (verVal >= 6 && TorannMagicDefOf.TM_Legion != null)
+            {
+                var legionPower = this.MightData.ReturnMatchingMightPower(TorannMagicDefOf.TM_Legion);
+                var knowledge = AbilityKnowledgeComp.FromPawn(this.Pawn);
+                string legionSpellId = SpellIds.Of(TorannMagicDefOf.TM_Legion);
+                bool hasRuntime = this.AbilityData?.Powers?.Any(p => p?.Def == TorannMagicDefOf.TM_Legion) == true;
+                bool hasKnowledge = knowledge == null || knowledge.Find(legionSpellId)?.learned == true;
+                bool needsSync = !this.skill_Legion
+                    || (legionPower != null && !legionPower.learned)
+                    || !hasRuntime
+                    || !hasKnowledge;
+                this.skill_Legion = true;
+                if (legionPower != null) legionPower.learned = true;
+                if (needsSync)
+                {
+                    if (this.AbilityData != null)
+                    {
+                        TM_ClassState.AddRuntimeAbility(this, TorannMagicDefOf.TM_Legion);
+                    }
+                    GrimoireKnowledge.SyncEntry(this.Pawn, TorannMagicDefOf.TM_Legion, 0, true);
+                    VanillaBridgeSync.Sync(this.Pawn);
                 }
             }
         }
@@ -1472,6 +1520,7 @@ namespace TorannMagic
             }
             //this.UpdateAbilities();
             //base.UpdateAbilities();
+            AbilityKnowledgeComp.FromPawn(this.Pawn)?.ReimportForEditor();
         }
 
         public override bool TryTransformPawn()
@@ -4056,7 +4105,11 @@ namespace TorannMagic
                 }
 
                 
-                if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer) || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BladeArt))) && !this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BladeArtHD))
+                if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer)
+                        || ClassProgression.BladeCareer.ActivePath(this.Pawn, out _) != null
+                        || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_BladeArt)
+                        || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BladeArt)))
+                    && !this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BladeArtHD))
                 {
                     MightPowerSkill bladeart_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
 
@@ -4113,7 +4166,10 @@ namespace TorannMagic
                     }
                 }
 
-                if (ClassProgression.DeathKnightMartialPath.IsKnight(this.Pawn) || (this.customClass != null && (this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_Shroud) || this.customClass.classHediff == TorannMagicDefOf.TM_HateHD)))
+                if (ClassProgression.DeathKnightMartialPath.IsKnight(this.Pawn)
+                    || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_Shroud)
+                    || this.MightData?.ReturnMatchingMightPower(TorannMagicDefOf.TM_Shroud)?.learned == true
+                    || (this.customClass != null && (this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_Shroud) || this.customClass.classHediff == TorannMagicDefOf.TM_HateHD)))
                 {
                     int hatePwr = this.MightData.MightPowerSkill_Shroud.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Shroud_pwr").level;
                     float sevSvr = 0;
@@ -4208,10 +4264,10 @@ namespace TorannMagic
                     }
                 }
 
-                if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_FieldTraining)))
+                if (TM_Calc.HasFieldTraining(this.Pawn, this))
                 {
-                    int pwrVal = this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_pwr").level;
-                    int verVal = this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver").level;
+                    int pwrVal = this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_pwr")?.level ?? 0;
+                    int verVal = this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_ver")?.level ?? 0;
                     using (IEnumerator<Hediff> enumerator = this.Pawn.health.hediffSet.hediffs.GetEnumerator())
                     {
                         while (enumerator.MoveNext())
@@ -4235,9 +4291,7 @@ namespace TorannMagic
                                 {
                                     if (rec.Severity != 1.5f)
                                     {
-                                        //rec.Severity = 1.5f;
-                                        //this.Pawn.health.RemoveHediff(rec);
-                                        //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_HediffStrongBack, 1.5f);
+                                        rec.Severity = 1.5f;
                                     }
                                 }
                             }
@@ -4248,8 +4302,6 @@ namespace TorannMagic
                                     if (rec.Severity != 3.5f)
                                     {
                                         rec.Severity = 3.5f;
-                                        //this.Pawn.health.RemoveHediff(rec);
-                                        //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_HediffThickSkin, 3.5f);
                                     }
                                 }
                                 else if (verVal >= 7)
@@ -4286,11 +4338,7 @@ namespace TorannMagic
                             }
                         }
                     }
-                    if (verVal >= 6 && !this.skill_Legion)
-                    {
-                        this.skill_Legion = true;
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Legion);
-                    }
+                    RefreshFieldTrainingUnlocks();
                 }
 
                 if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier) || (this.customClass != null && this.customClass.classHediff == TorannMagicDefOf.TM_SS_SerumHD))
@@ -4536,7 +4584,7 @@ namespace TorannMagic
             }
             if (physicalBody && this.Pawn.needs?.mood?.thoughts?.memories != null)
             {
-                if (this.Pawn.needs.mood.thoughts.memories.NumMemoriesOfDef(ThoughtDef.Named("RangerSoldBondedPet")) > 0)
+                if (TorannMagicDefOf.RangerSoldBondedPet != null && this.Pawn.needs.mood.thoughts.memories.NumMemoriesOfDef(TorannMagicDefOf.RangerSoldBondedPet) > 0)
                 {
                     if (this.animalBondingDisabled == false)
                     {
@@ -4560,22 +4608,46 @@ namespace TorannMagic
             }      
             //Class and global bonuses
 
-            _arcaneDmg += (.01f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_pwr").level);
-            _arcaneRes += (.02f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_pwr").level);
-            _spCost -= (.01f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_eff").level);
-            _xpGain += (.02f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_eff").level);
-            _coolDown -= (.01f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_ver").level);
-            _spRegenRate += (.01f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_ver").level);
-            _maxSP += (.02f * this.MightData.MightPowerSkill_WayfarerCraft.FirstOrDefault((MightPowerSkill x) => x.label == "TM_WayfarerCraft_ver").level);
-            _maxSPUpkeep *= (1f - (.03f * this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_eff").level));
-            _spRegenRateUpkeep *= (1f - (.03f * this.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_FieldTraining_eff").level));
+            int wayfarerPwr = 0, wayfarerEff = 0, wayfarerVer = 0;
+            var wayfarerCraft = this.MightData.MightPowerSkill_WayfarerCraft;
+            for (int i = 0; i < wayfarerCraft.Count; i++)
+            {
+                MightPowerSkill s = wayfarerCraft[i];
+                if (s.label == "TM_WayfarerCraft_pwr") wayfarerPwr = s.level;
+                else if (s.label == "TM_WayfarerCraft_eff") wayfarerEff = s.level;
+                else if (s.label == "TM_WayfarerCraft_ver") wayfarerVer = s.level;
+            }
+            int fieldEff = 0;
+            var fieldTraining = this.MightData.MightPowerSkill_FieldTraining;
+            for (int i = 0; i < fieldTraining.Count; i++)
+            {
+                if (fieldTraining[i].label == "TM_FieldTraining_eff") { fieldEff = fieldTraining[i].level; break; }
+            }
+            _arcaneDmg += (.01f * wayfarerPwr);
+            _arcaneRes += (.02f * wayfarerPwr);
+            _spCost -= (.01f * wayfarerEff);
+            _xpGain += (.02f * wayfarerEff);
+            _coolDown -= (.01f * wayfarerVer);
+            _spRegenRate += (.01f * wayfarerVer);
+            _maxSP += (.02f * wayfarerVer);
+            _maxSPUpkeep *= (1f - (.03f * fieldEff));
+            _spRegenRateUpkeep *= (1f - (.03f * fieldEff));
 
-            _maxSP += (.04f * this.MightData.MightPowerSkill_global_endurance.FirstOrDefault((MightPowerSkill x) => x.label == "TM_global_endurance_pwr").level);
-            _spRegenRate += (.05f * this.MightData.MightPowerSkill_global_refresh.FirstOrDefault((MightPowerSkill x) => x.label == "TM_global_refresh_pwr").level);
-            _spCost += (-.025f * this.MightData.MightPowerSkill_global_seff.FirstOrDefault((MightPowerSkill x) => x.label == "TM_global_seff_pwr").level);
-            _arcaneDmg += (.05f * this.MightData.MightPowerSkill_global_strength.FirstOrDefault((MightPowerSkill x) => x.label == "TM_global_strength_pwr").level);
-            _arcaneRes += ((1f - this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false)) / 2f);
-            _arcaneDmg += ((this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false) - 1f) / 4f);
+            var globEndurance = this.MightData.MightPowerSkill_global_endurance;
+            for (int i = 0; i < globEndurance.Count; i++)
+                if (globEndurance[i].label == "TM_global_endurance_pwr") { _maxSP += (.04f * globEndurance[i].level); break; }
+            var globRefresh = this.MightData.MightPowerSkill_global_refresh;
+            for (int i = 0; i < globRefresh.Count; i++)
+                if (globRefresh[i].label == "TM_global_refresh_pwr") { _spRegenRate += (.05f * globRefresh[i].level); break; }
+            var globSeff = this.MightData.MightPowerSkill_global_seff;
+            for (int i = 0; i < globSeff.Count; i++)
+                if (globSeff[i].label == "TM_global_seff_pwr") { _spCost += (-.025f * globSeff[i].level); break; }
+            var globStrength = this.MightData.MightPowerSkill_global_strength;
+            for (int i = 0; i < globStrength.Count; i++)
+                if (globStrength[i].label == "TM_global_strength_pwr") { _arcaneDmg += (.05f * globStrength[i].level); break; }
+            float psychicSens = this.Pawn.GetStatValue(StatDefOf.PsychicSensitivity, false);
+            _arcaneRes += ((1f - psychicSens) / 2f);
+            _arcaneDmg += ((psychicSens - 1f) / 4f);
 
             if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_BoundlessTD))
             {
@@ -4601,55 +4673,50 @@ namespace TorannMagic
 
             if (physicalBody && this.IsMightUser && !TM_Calc.IsCrossClass(this.Pawn, false))
             {
-                if (_maxSP != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_maxEnergy")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_maxEnergy"), .5f);
-                }
-                if (_spRegenRate != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_energyRegen")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_energyRegen"), .5f);
-                }
-                if (_coolDown != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_coolDown")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_coolDown"), .5f);
-                }
-                if (_xpGain != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_xpGain")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_xpGain"), .5f);
-                }
-                if (_spCost != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_energyCost")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_energyCost"), .5f);
-                }
-                if (_arcaneRes != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_dmgResistance")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_dmgResistance"), .5f);
-                }
-                if (_arcaneDmg != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_dmgBonus")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_dmgBonus"), .5f);
-                }
-                if (_arcalleumCooldown != 0 && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_arcalleumCooldown")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_arcalleumCooldown"), .5f);
-                }
-                if (_arcaneSpectre == true && !this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_arcaneSpectre")))
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_arcaneSpectre"), .5f);
-                }
-                else if (_arcaneSpectre == false && this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_arcaneSpectre")))
-                {
-                    this.Pawn.health.RemoveHediff(this.Pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_HediffEnchantment_arcaneSpectre")));
-                }
-                if (_phantomShift == true)
-                {
-                    HealthUtility.AdjustSeverity(this.Pawn, HediffDef.Named("TM_HediffEnchantment_phantomShift"), .5f);
-                }
-                else if (_phantomShift == false && this.Pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_HediffEnchantment_phantomShift")))
-                {
-                    this.Pawn.health.RemoveHediff(this.Pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_HediffEnchantment_phantomShift")));
-                }
+                TM_EnchantmentHediffCache.Ensure();
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _maxSP != 0, TM_EnchantmentHediffCache.MaxEnergy);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _spRegenRate != 0, TM_EnchantmentHediffCache.EnergyRegen);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _coolDown != 0, TM_EnchantmentHediffCache.CoolDown);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _xpGain != 0, TM_EnchantmentHediffCache.XpGain);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _spCost != 0, TM_EnchantmentHediffCache.EnergyCost);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _arcaneRes != 0, TM_EnchantmentHediffCache.DmgResistance);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _arcaneDmg != 0, TM_EnchantmentHediffCache.DmgBonus);
+                CompAbilityUserMagic.EnsureEnchantmentHediff(this.Pawn, _arcalleumCooldown != 0, TM_EnchantmentHediffCache.ArcalleumCooldown);
+                CompAbilityUserMagic.SyncToggleEnchantmentHediff(this.Pawn, _arcaneSpectre, TM_EnchantmentHediffCache.ArcaneSpectre, onlyIfMissingOnTrue: true);
+                CompAbilityUserMagic.SyncToggleEnchantmentHediff(this.Pawn, _phantomShift, TM_EnchantmentHediffCache.PhantomShift, onlyIfMissingOnTrue: false);
             }            
+        }
+
+        internal static class TM_EnchantmentHediffCache
+        {
+            private static int seenDefCount = -1;
+            public static HediffDef MaxEnergy;
+            public static HediffDef EnergyRegen;
+            public static HediffDef CoolDown;
+            public static HediffDef XpGain;
+            public static HediffDef EnergyCost;
+            public static HediffDef DmgResistance;
+            public static HediffDef DmgBonus;
+            public static HediffDef ArcalleumCooldown;
+            public static HediffDef ArcaneSpectre;
+            public static HediffDef PhantomShift;
+
+            public static void Ensure()
+            {
+                int count = DefDatabase<HediffDef>.DefCount;
+                if (count == seenDefCount) return;
+                seenDefCount = count;
+                MaxEnergy = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_maxEnergy");
+                EnergyRegen = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_energyRegen");
+                CoolDown = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_coolDown");
+                XpGain = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_xpGain");
+                EnergyCost = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_energyCost");
+                DmgResistance = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_dmgResistance");
+                DmgBonus = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_dmgBonus");
+                ArcalleumCooldown = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_arcalleumCooldown");
+                ArcaneSpectre = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_arcaneSpectre");
+                PhantomShift = DefDatabase<HediffDef>.GetNamedSilentFail("TM_HediffEnchantment_phantomShift");
+            }
         }
 
         public void ResolveStamina()
@@ -5419,14 +5486,18 @@ namespace TorannMagic
 
         public void UpdateAutocastDef()
         {
-            IEnumerable <TM_CustomPowerDef> mpDefs = TM_Data.CustomFighterPowerDefs();
+            IEnumerable<TM_CustomPowerDef> mpDefs = TM_Data.CustomFighterPowerDefs();
             if (this.IsMightUser && this.MightData != null && this.MightData.MightPowersCustom != null)
             {
                 foreach (MightPower mp in this.MightData.MightPowersCustom)
                 {
+                    var savedDef = mp?.GetAbilityDef(0);
+                    if (savedDef == null) continue;
                     foreach (TM_CustomPowerDef mpDef in mpDefs)
                     {
-                        if (mpDef.customPower.abilityDefs.FirstOrDefault().ToString() == mp.GetAbilityDef(0).ToString())
+                        var def0 = mpDef?.customPower?.abilityDefs != null && mpDef.customPower.abilityDefs.Count > 0
+                            ? mpDef.customPower.abilityDefs[0] : null;
+                        if (def0 != null && def0.defName == savedDef.defName)
                         {
                             if (mpDef.customPower.autocasting != null)
                             {

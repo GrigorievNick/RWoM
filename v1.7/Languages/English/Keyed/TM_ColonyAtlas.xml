@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Colony Atlas</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Colony Atlas</TM_Atlas_StatPartLabel>
@@ -8,7 +8,7 @@
   <TM_Atlas_FitAll>Fit All</TM_Atlas_FitAll>
   <TM_Atlas_Center>Center</TM_Atlas_Center>
   <TM_Atlas_SearchHint>Search bonus...</TM_Atlas_SearchHint>
-  <TM_Atlas_ControlsHint>Drag: Pan  |  Scroll: Zoom  |  Left-Click: Unlock node</TM_Atlas_ControlsHint>
+  <TM_Atlas_ControlsHint>Drag: Pan  |  Scroll: Zoom  |  Left-Click: Unlock / upgrade node</TM_Atlas_ControlsHint>
   <TM_Atlas_Origin>Colony Heart</TM_Atlas_Origin>
   <TM_Atlas_OriginDesc>Starting center of the Colony Atlas.</TM_Atlas_OriginDesc>
   <TM_Atlas_ActiveBonuses>Active Colony Bonuses</TM_Atlas_ActiveBonuses>
@@ -18,12 +18,10 @@
   <TM_Atlas_NeedNotes>Not enough Notes</TM_Atlas_NeedNotes>
   <TM_Atlas_NeedAdjacent>Requires adjacent node</TM_Atlas_NeedAdjacent>
   <TM_Atlas_Status_Unlocked>Unlocked</TM_Atlas_Status_Unlocked>
-
   <TM_Atlas_Tier_Origin>Origin</TM_Atlas_Tier_Origin>
   <TM_Atlas_Tier_Minor>Minor Node</TM_Atlas_Tier_Minor>
   <TM_Atlas_Tier_Notable>Notable Node</TM_Atlas_Tier_Notable>
   <TM_Atlas_Tier_Keystone>Keystone</TM_Atlas_Tier_Keystone>
-
   <TM_Atlas_Branch_Origin>Colony Heart</TM_Atlas_Branch_Origin>
   <TM_Atlas_Branch_Warfare>Warfare</TM_Atlas_Branch_Warfare>
   <TM_Atlas_Branch_Craft>Craft</TM_Atlas_Branch_Craft>
@@ -31,7 +29,6 @@
   <TM_Atlas_Branch_Vitality>Vitality</TM_Atlas_Branch_Vitality>
   <TM_Atlas_Branch_Nature>Nature</TM_Atlas_Branch_Nature>
   <TM_Atlas_Branch_Medicine>Medicine</TM_Atlas_Branch_Medicine>
-
   <TM_Atlas_Stat_MeleeDamage>Melee Damage</TM_Atlas_Stat_MeleeDamage>
   <TM_Atlas_Stat_RangedDamage>Ranged Damage</TM_Atlas_Stat_RangedDamage>
   <TM_Atlas_Stat_MeleeHitChance>Melee Hit Chance</TM_Atlas_Stat_MeleeHitChance>
@@ -78,7 +75,6 @@
   <TM_Atlas_Stat_SurgerySuccessChance>Surgery Success Chance</TM_Atlas_Stat_SurgerySuccessChance>
   <TM_Atlas_Stat_MentalBreakThreshold>Mental Composure</TM_Atlas_Stat_MentalBreakThreshold>
   <TM_Atlas_Stat_ToxicResistance>Toxic Resistance</TM_Atlas_Stat_ToxicResistance>
-
   <TM_Atlas_Keystone_war_0>Blade Sovereign</TM_Atlas_Keystone_war_0>
   <TM_Atlas_Keystone_war_1>Arcane Ballistics</TM_Atlas_Keystone_war_1>
   <TM_Atlas_Keystone_war_2>Citadel of War</TM_Atlas_Keystone_war_2>
@@ -97,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Arch-Healer's Grace</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Immortal Vitality</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastion of Serenity</TM_Atlas_Keystone_med_2>
-
   <!-- Integration Satellite Clusters -->
   <TM_Atlas_Cluster_CE>Ballistics &amp; Drill</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Psionic Convergence</TM_Atlas_Cluster_VPE>
@@ -107,7 +102,6 @@
   <TM_Atlas_Cluster_GiddyUp>Cavalry Mastery</TM_Atlas_Cluster_GiddyUp>
   <TM_Atlas_Cluster_Sidearms>Arsenal Switching</TM_Atlas_Cluster_Sidearms>
   <TM_Atlas_Cluster_Jewelry>Lapidary Guild</TM_Atlas_Cluster_Jewelry>
-
   <TM_Atlas_ExtStat_CarryWeight>Carry Weight</TM_Atlas_ExtStat_CarryWeight>
   <TM_Atlas_ExtStat_CarryBulk>Carry Bulk</TM_Atlas_ExtStat_CarryBulk>
   <TM_Atlas_ExtStat_ReloadSpeed>Reload Speed</TM_Atlas_ExtStat_ReloadSpeed>
@@ -125,4 +119,13 @@
   <TM_Atlas_ExtStat_MountSpeed>Tamed Mount Speed</TM_Atlas_ExtStat_MountSpeed>
   <TM_Atlas_ExtStat_MountArmor>Tamed Mount Armor</TM_Atlas_ExtStat_MountArmor>
   <TM_Atlas_ExtStat_MountCarry>Tamed Mount Carry Capacity</TM_Atlas_ExtStat_MountCarry>
+  <TM_Atlas_Width>Width</TM_Atlas_Width>
+  <TM_AtlasWidthSlider>Colony Atlas window width</TM_AtlasWidthSlider>
+  <TM_AtlasWidthSliderDesc>Adjust the horizontal width of the Colony Atlas window (35%–100% of screen width). Helpful on ultrawide monitors.</TM_AtlasWidthSliderDesc>
+  <TM_Atlas_ClickUpgrade>Click to upgrade</TM_Atlas_ClickUpgrade>
+  <TM_Atlas_Status_Maxed>Max Level ({0}/{1})</TM_Atlas_Status_Maxed>
+  <TM_Atlas_LevelShort>Lv.</TM_Atlas_LevelShort>
+  <TM_Atlas_MaxScalingHint>Max Lv. {0}: ×{1} bonus (+50% base per extra level)</TM_Atlas_MaxScalingHint>
+  <TM_Atlas_TotalRanks>Total Node Ranks</TM_Atlas_TotalRanks>
+  <TM_Atlas_NotesSpent>Notes Invested</TM_Atlas_NotesSpent>
 </LanguageData>

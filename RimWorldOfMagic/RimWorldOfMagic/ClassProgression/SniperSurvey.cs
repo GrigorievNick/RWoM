@@ -21,12 +21,15 @@ namespace TorannMagic.ClassProgression
         internal static string Sector(Map map, IntVec3 cell) => map.uniqueID + "/" + cell.x / 12 + "/" + cell.z / 12;
         internal bool Known(Pawn enemy, string sector) => enemy != null ? enemies.Contains(enemy.thingIDNumber) : sectors.Contains(sector);
 
-        internal static bool Observe(Pawn pawn, LocalTargetInfo target)
+        internal static bool Observe(Pawn pawn, LocalTargetInfo target) => ObserveFrom(pawn, pawn, target);
+
+        internal static bool ObserveFrom(Pawn actor, Pawn learner, LocalTargetInfo target)
         {
-            var path = Path(pawn);
-            if (path?.Stage != InitiationStage.Foundation || path.CompletedTrials.Contains(Trial) || !JobDriver_SniperObservation.Visible(pawn,target)) return false;
+            learner ??= actor;
+            var path = Path(learner);
+            if (path?.Stage != InitiationStage.Foundation || path.CompletedTrials.Contains(Trial) || !JobDriver_SniperObservation.Visible(actor,target)) return false;
             var progress = path.EnsureSniperSurvey();
-            var sector = Sector(pawn.Map,target.Cell);
+            var sector = Sector(actor.Map,target.Cell);
             if (progress.Known(target.Pawn,sector)) return false;
             if (target.Pawn != null) progress.enemies.Add(target.Pawn.thingIDNumber);
             else progress.sectors.Add(sector);
@@ -83,6 +86,18 @@ namespace TorannMagic.ClassProgression
 
     public sealed class JobDriver_SniperObservation : JobDriver
     {
+        private Pawn Learner => job?.targetC.Thing as Pawn ?? pawn;
+
+        private static Pawn ResolveActor(Pawn sniper)
+        {
+            if (sniper == null || sniper.Dead) return null;
+            if (sniper.Spawned) return SpiritRebirthActionPolicy.Marked(sniper) ? null : sniper;
+            if (!SpiritRebirthState.TryGet(sniper, out var state) || state.DepletionPending || !state.HasValidHost(sniper)) return null;
+            var host = state.Host;
+            return host?.IsColonistPlayerControlled == true && SniperSurvey.Path(host) == null
+                && SpiritRebirthState.TryGetPossessingSpirit(host, out var held) && held == sniper ? host : null;
+        }
+
         internal static bool Visible(Pawn pawn, LocalTargetInfo target)
         {
             if (pawn?.Spawned != true || pawn.Dead || pawn.Downed || !target.IsValid || pawn.Map == null) return false;
@@ -93,27 +108,34 @@ namespace TorannMagic.ClassProgression
                 || enemy.Dead || enemy.Downed || enemy.IsPrisoner || !enemy.HostileTo(pawn))) return false;
             return GenSight.LineOfSight(pawn.Position,cell,pawn.Map);
         }
-        private static bool Valid(Pawn pawn, LocalTargetInfo target)
+        private static bool ValidFrom(Pawn actor, Pawn learner, LocalTargetInfo target)
         {
-            var path = SniperSurvey.Path(pawn);
-            return path?.Stage == InitiationStage.Foundation && !path.CompletedTrials.Contains(SniperSurvey.Trial) && Visible(pawn,target)
-                && path.Survey?.Known(target.Pawn,SniperSurvey.Sector(pawn.Map,target.Cell)) != true;
+            if (actor == null || learner == null || (actor != learner && ResolveActor(learner) != actor)) return false;
+            var path = SniperSurvey.Path(learner);
+            return path?.Stage == InitiationStage.Foundation && !path.CompletedTrials.Contains(SniperSurvey.Trial) && Visible(actor,target)
+                && path.Survey?.Known(target.Pawn,SniperSurvey.Sector(actor.Map,target.Cell)) != true;
         }
         internal static void Target(Pawn pawn)
         {
-            var map = pawn.Map;
+            var actor = ResolveActor(pawn);
+            if (actor?.Map == null) return;
+            var map = actor.Map;
             Find.Targeter.BeginTargeting(new TargetingParameters { canTargetPawns=true, canTargetBuildings=false,
                 canTargetItems=false, canTargetLocations=true, mapObjectTargetsMustBeAutoAttackable=false,
-                validator=t => pawn.Map == map && Find.CurrentMap == map && Valid(pawn,t.HasThing ? new LocalTargetInfo(t.Thing) : new LocalTargetInfo(t.Cell)) },
-                t => { if (pawn.Map == map && Find.CurrentMap == map && Valid(pawn,t))
-                    pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_SniperObservation"),t,pawn.Position),JobTag.Misc); });
+                validator=t => actor.Map == map && Find.CurrentMap == map && ValidFrom(actor,pawn,t.HasThing ? new LocalTargetInfo(t.Thing) : new LocalTargetInfo(t.Cell)) },
+                t => { if (actor.Map == map && Find.CurrentMap == map && ValidFrom(actor,pawn,t))
+                {
+                    var order = JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_SniperObservation"),t,actor.Position);
+                    if (actor != pawn) order.targetC = pawn;
+                    actor.jobs.TryTakeOrderedJob(order,JobTag.Misc);
+                }});
         }
-        public override bool TryMakePreToilReservations(bool errorOnFailed) => Valid(pawn,job.targetA);
+        public override bool TryMakePreToilReservations(bool errorOnFailed) => ValidFrom(pawn,Learner,job.targetA);
         protected override IEnumerable<Toil> MakeNewToils()
         {
-            this.FailOn(() => pawn.Position != job.targetB.Cell || !Valid(pawn, job.targetA));
+            this.FailOn(() => pawn.Position != job.targetB.Cell || !ValidFrom(pawn, Learner, job.targetA));
             yield return Toils_General.Wait(180,TargetIndex.A).WithProgressBarToilDelay(TargetIndex.A);
-            yield return Toils_General.Do(() => { if (!SniperSurvey.Observe(pawn,job.targetA)) EndJobWith(JobCondition.Incompletable); });
+            yield return Toils_General.Do(() => { if (!SniperSurvey.ObserveFrom(pawn,Learner,job.targetA)) EndJobWith(JobCondition.Incompletable); });
         }
     }
 

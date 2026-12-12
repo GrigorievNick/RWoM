@@ -196,9 +196,37 @@ namespace TorannMagic.Scenarios.Academy
     [HarmonyPatch(typeof(Pawn), "Tick")]
     internal static class AcademyDormantPawnTick
     {
+        private sealed class MapLookupEntry
+        {
+            public int SeenCount = -1;
+            public AcademyInhabitantsRecord Record;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Map, MapLookupEntry> RecordCache =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Map, MapLookupEntry>();
+
+        private static AcademyInhabitantsRecord GetRecordFast(Map map)
+        {
+            var comps = map?.components;
+            if (comps == null || comps.Count == 0) return null;
+            var entry = RecordCache.GetOrCreateValue(map);
+            if (entry.SeenCount == comps.Count && (entry.Record == null || entry.Record.map == map))
+                return entry.Record;
+            var found = map.GetComponent<AcademyInhabitantsRecord>();
+            entry.SeenCount = comps.Count;
+            entry.Record = found;
+            return found;
+        }
+
         internal static bool Prefix(Pawn __instance)
-            => __instance?.Spawned != true
-                || __instance.Map.GetComponent<AcademyInhabitantsRecord>()?.IsDormant(__instance) != true;
+        {
+            if (__instance?.Spawned != true) return true;
+            var record = GetRecordFast(__instance.Map);
+            if (record == null || !record.Generated || record.Pawns == null || record.Pawns.Count == 0
+                || (record.Awakened != null && record.Awakened.Count >= record.Pawns.Count))
+                return true;
+            return !record.IsDormant(__instance);
+        }
     }
 
     [HarmonyPatch(typeof(Pawn), "TickInterval")]

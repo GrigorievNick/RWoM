@@ -82,7 +82,11 @@ namespace TorannMagic.ClassProgression
         internal override IEnumerable<MightPower> Powers(CompAbilityUserMight might)
         {
             var data = might.MightData;
-            return data.MightPowersApothecary.Concat(new[] { Flask(data) }).Where(p=>p?.learned==true);
+            var learnedScrolls = data.MightPowersCustomAll.Where(p => p?.learned == true
+                && p.TMabilityDefs != null
+                && (p.TMabilityDefs.Contains(TorannMagicDefOf.TM_HerbalBliss)
+                    || p.TMabilityDefs.Contains(TorannMagicDefOf.TM_HerbalClarity)));
+            return data.MightPowersApothecary.Concat(new[] { Flask(data) }).Concat(learnedScrolls).Where(p=>p?.learned==true).Distinct();
         }
         internal override void Restore(CompAbilityUserMight might, DisciplineProgress path)
         {

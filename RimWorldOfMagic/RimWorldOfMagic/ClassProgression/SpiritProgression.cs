@@ -125,6 +125,11 @@ namespace TorannMagic.ClassProgression
             if (comp.ExistingMagicData != null && comp.MagicUserXP > comp.MagicUserXPTillNextLevel)
                 comp.LevelUp();
         }
+        internal static void AdvanceMightExperience(CompAbilityUserMight comp)
+        {
+            if (comp?.ExistingMightData != null && comp.MightUserXP > comp.MightUserXPTillNextLevel)
+                comp.LevelUp();
+        }
     }
 
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetDisabledWorkTypes))]

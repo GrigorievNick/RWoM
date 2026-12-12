@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>toque sereno</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>Gasta 30 de energia espiritual para encerrar imediatamente o colapso mental de um colono ou animal.</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>cura etérea</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>Gasta 45 de energia espiritual para estancar hemorragias e curar até 3 ferimentos de um aliado.</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>chamar lobo espiritual</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>Gasta 40 de energia espiritual para invocar um lobo espiritual temporário.</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>assombrar</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>Gasta 20 de energia espiritual para projetar terror espectral e fazer um humanoide fugir em pânico.</TM_SpiritAbility_Haunt.description>
+</LanguageData>

@@ -8,6 +8,46 @@ using RimWorld;
 
 namespace TorannMagic
 {
+    internal static class EnergyStatusMetrics
+    {
+        public static Rect ShellRect(Vector2 topLeft, float width)
+            => new Rect(topLeft.x, topLeft.y, width, 75f);
+
+        public static float Contraction(float barCount)
+            => barCount >= 2f ? Mathf.Max(2f, 6f - barCount) : 6f;
+
+        public static float FillPercent(float current, float max)
+            => Mathf.Clamp01(current / Mathf.Max(0.01f, max));
+
+        public static string FormatBarLabel(float current, float max)
+            => current.ToString("F0") + " / " + max.ToString("F0");
+
+        public static (float fillPercent, string label) ManaBar(CompAbilityUserMagic compMagic)
+        {
+            float cur = compMagic.Mana.CurInstantLevel;
+            float max = Mathf.Max(0.01f, compMagic.Mana.MaxLevel);
+            return (FillPercent(cur, max), FormatBarLabel(cur * 100f, max * 100f));
+        }
+
+        public static (float fillPercent, string label) StaminaBar(CompAbilityUserMight compMight)
+        {
+            float cur = compMight.Stamina.CurInstantLevel;
+            float max = Mathf.Max(0.01f, compMight.Stamina.MaxLevel);
+            return (FillPercent(cur, max), FormatBarLabel(cur * 100f, max * 100f));
+        }
+
+        public static Need_Spirit ResolveSpiritNeed(Pawn p)
+        {
+            if (p == null) return null;
+            if (p.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) is Need_Spirit direct)
+                return direct;
+            if (ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(p, out Pawn soul)
+                && soul?.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) is Need_Spirit hosted)
+                return hosted;
+            return null;
+        }
+    }
+
     [StaticConstructorOnStartup]
     internal class Gizmo_EnergyStatus : Gizmo
     {
@@ -26,7 +66,27 @@ namespace TorannMagic
         private static readonly Texture2D FullSpiritTex = SolidColorMaterials.NewSolidColorTexture(new Color(0f, 0.5f, .5f));
         private static readonly Texture2D FullHerbsTex = SolidColorMaterials.NewSolidColorTexture(new Color(0.25f, 0.72f, 0.25f));
 
-        private static Texture2D CustomTex;
+        private static readonly Dictionary<Color32, Texture2D> CustomColorTextures = new Dictionary<Color32, Texture2D>();
+        private Texture2D customTex;
+
+        private static Texture2D GetCustomColorTexture(Color color)
+        {
+            Color32 key = color;
+            if (!CustomColorTextures.TryGetValue(key, out Texture2D tex) || tex == null)
+            {
+                tex = SolidColorMaterials.NewSolidColorTexture(color);
+                CustomColorTextures[key] = tex;
+            }
+            return tex;
+        }
+
+        private static bool IsHateHediff(HediffDef def)
+            => def != null && (def == TorannMagicDefOf.TM_HateHD
+                || def == TorannMagicDefOf.TM_HateHD_I
+                || def == TorannMagicDefOf.TM_HateHD_II
+                || def == TorannMagicDefOf.TM_HateHD_III
+                || def == TorannMagicDefOf.TM_HateHD_IV
+                || def == TorannMagicDefOf.TM_HateHD_V);
 
         private static readonly Texture2D EmptyShieldBarTex = SolidColorMaterials.NewSolidColorTexture(Color.clear);
 
@@ -34,76 +94,120 @@ namespace TorannMagic
         public Enchantment.CompEnchantedItem iComp = null;
         HediffWithCompsExtra customHediff = null;           //must use custom hediff
 
+        private static Need_Spirit ResolveSpiritNeed(Pawn p) => EnergyStatusMetrics.ResolveSpiritNeed(p);
+
+        private HediffWithCompsExtra ResolveCustomHediff(CompAbilityUserMagic compMagic, CompAbilityUserMight compMight, bool isMage, bool isFighter)
+        {
+            List<Hediff> pawnHediffs = pawn?.health?.hediffSet?.hediffs;
+            if (pawnHediffs == null) return null;
+            if (customHediff != null && !pawnHediffs.Contains(customHediff))
+            {
+                customHediff = null;
+            }
+            if (customHediff == null || (Find.TickManager != null && Find.TickManager.TicksGame % 303 == 0))
+            {
+                if (isMage && compMagic?.customClass?.classHediff != null && compMagic.customClass.showHediffOnGizmo)
+                {
+                    customHediff = pawn.health.hediffSet.GetFirstHediffOfDef(compMagic.customClass.classHediff) as HediffWithCompsExtra;
+                    customTex = GetCustomColorTexture(compMagic.customClass.classIconColor);
+                }
+                else if (isFighter && compMight?.customClass?.classHediff != null && compMight.customClass.showHediffOnGizmo)
+                {
+                    customHediff = pawn.health.hediffSet.GetFirstHediffOfDef(compMight.customClass.classHediff) as HediffWithCompsExtra;
+                    customTex = GetCustomColorTexture(compMight.customClass.classIconColor);
+                }
+                else if (isFighter && TorannMagicDefOf.TM_ApothecaryHerbsHD != null
+                    && pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ApothecaryHerbsHD) is HediffWithCompsExtra herbs)
+                {
+                    customHediff = herbs;
+                    customTex = FullHerbsTex;
+                }
+            }
+            return customHediff;
+        }
+
+        public override bool Visible
+        {
+            get
+            {
+                if (pawn.DestroyedOrNull() || pawn.Dead || pawn.health?.hediffSet == null) return false;
+                CompAbilityUserMagic compMagic = pawn.GetCompAbilityUserMagic();
+                CompAbilityUserMight compMight = pawn.GetCompAbilityUserMight();
+                bool isMage = compMagic != null && compMagic.IsMagicUser && pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) != true;
+                bool isFighter = compMight != null && compMight.IsMightUser;
+                if (isMage && compMagic.Mana != null) return true;
+                if (isFighter && compMight.Stamina != null) return true;
+                if (iComp != null && iComp.NecroticEnergy > 0f) return true;
+                if (TM_Calc.IsPossessedByOrIsSpirit(pawn) && ResolveSpiritNeed(pawn) != null) return true;
+                if (ResolveCustomHediff(compMagic, compMight, isMage, isFighter) != null) return true;
+                List<Hediff> pawnHediffs = pawn.health.hediffSet.hediffs;
+                for (int h = 0; h < pawnHediffs.Count; h++)
+                {
+                    HediffDef def = pawnHediffs[h]?.def;
+                    if (def == TorannMagicDefOf.TM_PsionicHD
+                        || def == TorannMagicDefOf.TM_BloodHD
+                        || def == TorannMagicDefOf.TM_ChiHD
+                        || def == TorannMagicDefOf.TM_LightCapacitanceHD
+                        || IsHateHediff(def))
+                        return true;
+                }
+                return false;
+            }
+        }
+
         public override float GetWidth(float maxWidth)
         {
-            return 100f;            
+            return 100f;
         }
 
         public override GizmoResult GizmoOnGUI(Vector2 topLeft, float maxWidth, GizmoRenderParms parms)
         {
-            if (!pawn.DestroyedOrNull() && !pawn.Dead)
+            if (!pawn.DestroyedOrNull() && !pawn.Dead && pawn.health?.hediffSet != null)
             {
                 CompAbilityUserMagic compMagic = pawn.GetCompAbilityUserMagic();
                 CompAbilityUserMight compMight = pawn.GetCompAbilityUserMight();
 
-                bool isMage = compMagic.IsMagicUser && !pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless);
-                bool isFighter = compMight.IsMightUser;
-                bool isPsionic = pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_PsionicHD"), false);
-                bool isBloodMage = pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_BloodHD"), false);
-                bool isBrightmage = pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LightCapacitanceHD);
-                bool isMonk = pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_ChiHD, false);
-                bool isSpirit = TM_Calc.IsPossessedByOrIsSpirit(pawn);
-                bool isEnchantedItem = this.iComp != null;
-                bool isCustom = customHediff != null ? true : false;
+                bool isMage = compMagic != null && compMagic.IsMagicUser && pawn.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) != true;
+                bool isFighter = compMight != null && compMight.IsMightUser;
+                bool hasMana = isMage && compMagic.Mana != null;
+                bool hasStamina = isFighter && compMight.Stamina != null;
+                Hediff psionicHediff = null;
+                Hediff bloodHediff = null;
+                Hediff chiHediff = null;
+                Hediff hateHediff = null;
+                Hediff lightHediff = null;
+                List<Hediff> pawnHediffs = pawn.health.hediffSet.hediffs;
+                for (int h = 0; h < pawnHediffs.Count; h++)
+                {
+                    Hediff hd = pawnHediffs[h];
+                    HediffDef def = hd.def;
+                    if (def == TorannMagicDefOf.TM_PsionicHD) psionicHediff ??= hd;
+                    else if (def == TorannMagicDefOf.TM_BloodHD) bloodHediff ??= hd;
+                    else if (def == TorannMagicDefOf.TM_ChiHD) chiHediff ??= hd;
+                    else if (def == TorannMagicDefOf.TM_LightCapacitanceHD) lightHediff ??= hd;
+                    else if (IsHateHediff(def)) hateHediff = hd;
+                }
+                bool isPsionic = psionicHediff != null;
+                bool isBloodMage = bloodHediff != null;
+                bool isMonk = chiHediff != null;
+                bool isBrightmage = lightHediff != null;
+                Need_Spirit spiritNeed = TM_Calc.IsPossessedByOrIsSpirit(pawn) ? ResolveSpiritNeed(pawn) : null;
+                bool isSpirit = spiritNeed != null;
+                bool isEnchantedItem = this.iComp != null && this.iComp.NecroticEnergy > 0f;
+                bool isCustom = ResolveCustomHediff(compMagic, compMight, isMage, isFighter) != null;
 
-                if (customHediff != null && !pawn.health.hediffSet.hediffs.Contains(customHediff))
-                {
-                    customHediff = null;
-                    isCustom = false;
-                }
-                if (customHediff == null || Find.TickManager.TicksGame % 303 == 0)
-                {
-                    if (isMage && compMagic.customClass != null && compMagic.customClass.classHediff != null && compMagic.customClass.showHediffOnGizmo)
-                    {
-                        isCustom = true;
-                        customHediff = pawn.health.hediffSet.GetFirstHediffOfDef(compMagic.customClass.classHediff) as HediffWithCompsExtra;
-                        CustomTex = SolidColorMaterials.NewSolidColorTexture(compMagic.customClass.classIconColor);
-                    }
-                    else if (isFighter && compMight.customClass != null && compMight.customClass.classHediff != null && compMight.customClass.showHediffOnGizmo)
-                    {
-                        isCustom = true;
-                        customHediff = pawn.health.hediffSet.GetFirstHediffOfDef(compMight.customClass.classHediff) as HediffWithCompsExtra;
-                        CustomTex = SolidColorMaterials.NewSolidColorTexture(compMight.customClass.classIconColor);
-                    }
-                    else if (isFighter && TorannMagicDefOf.TM_ApothecaryHerbsHD != null
-                        && pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ApothecaryHerbsHD) is HediffWithCompsExtra herbs)
-                    {
-                        isCustom = true;
-                        customHediff = herbs;
-                        CustomTex = FullHerbsTex;
-                    }
-                }
-                
-                Hediff hediff = null;
-                for (int h = 0; h < pawn.health.hediffSet.hediffs.Count; h++)
-                {
-                    if (pawn.health.hediffSet.hediffs[h].def.defName.Contains("TM_HateHD"))
-                    {
-                        hediff = pawn.health.hediffSet.hediffs[h];
-                    }
-                }
+                Hediff hediff = hateHediff;
                 bool isDeathKnight = hediff != null;
-                //bool isLich = pawn.story.traits.HasTrait(TorannMagicDefOf.Lich);
                 float barCount = 0;
-                float boostPsiSev = 100;
-                float boostHateSev = 100;
-                float boostBloodSev = 100;
-                float boostChiSev = 100;
-                if (isFighter)
+                float boostPsiSev = 100f;
+                float boostHateSev = 100f;
+                float boostBloodSev = 100f;
+                float boostChiSev = chiHediff?.TryGetComp<HediffComp_Chi>()?.maxSev ?? (chiHediff as HediffWithCompsExtra)?.MaxSeverity ?? 100f;
+                if (hasStamina)
                 {
                     barCount++;
                 }
-                if (isMage)
+                if (hasMana)
                 {
                     barCount++;
                 }
@@ -134,29 +238,29 @@ namespace TorannMagic
                         boostBloodSev += hediffBoost.Severity;
                     }
                 }
-                if(isSpirit)
-                {
-                    barCount++;                    
-                }
-                if(isBrightmage)
+                if (isSpirit)
                 {
                     barCount++;
                 }
-                if(isMonk)
+                if (isBrightmage)
                 {
                     barCount++;
                 }
-                if(isEnchantedItem)
+                if (isMonk)
                 {
                     barCount++;
                 }
-                if(isCustom)
+                if (isEnchantedItem)
+                {
+                    barCount++;
+                }
+                if (isCustom)
                 {
                     barCount++;
                 }
 
                 float barHeight;
-                float initialShift = 0;
+                float initialShift = 0f;
                 float barSpacing = 0f;
                 float contractionAmount = 6f;
                 if (barCount == 1)
@@ -167,231 +271,212 @@ namespace TorannMagic
                 {
                     initialShift = 5f;
                     barSpacing = 2f;
-                    contractionAmount -= barCount;
+                    contractionAmount = EnergyStatusMetrics.Contraction(barCount);
                 }
-                if (barCount > 0 && ((isFighter && compMight.Stamina != null) || (isMage && compMagic.Mana != null) || (isEnchantedItem && iComp.NecroticEnergy > 0)))
+                if (barCount > 0)
                 {
-                    Rect overRect = new Rect(topLeft.x + 2, topLeft.y, this.GetWidth(100), 75); //overall rect size (shell)
+                    // Render inline inside GizmoOnGUI (matching vanilla RimWorld 1.7 Gizmo_EnergyShieldStatus)
+                    // instead of registering a deferred WindowLayer.GameUI ImmediateWindow that escapes
+                    // scroll/group transforms and casts a 9px window shadow onto adjacent shield belt gizmos.
+                    Rect overRect = EnergyStatusMetrics.ShellRect(topLeft, this.GetWidth(maxWidth));
                     if (parms.highLight)
                     {
                         Widgets.DrawStrongHighlight(overRect.ExpandedBy(12f));
                     }
-                    Find.WindowStack.ImmediateWindow(984698, overRect, WindowLayer.GameUI, delegate
+                    Widgets.DrawWindowBackground(overRect);
+                    GameFont prevFont = Text.Font;
+                    TextAnchor prevAnchor = Text.Anchor;
+                    Color prevColor = GUI.color;
+                    GUI.BeginGroup(overRect);
+                    try
                     {
-                        barHeight = (((75 - (2* contractionAmount)) - (2*initialShift) - (barSpacing * (barCount - 1))) / (barCount));
-                        Rect rect = overRect.AtZero().ContractedBy(contractionAmount); //inner, smaller rect
+                        barHeight = (((75f - (2f * contractionAmount)) - (2f * initialShift) - (barSpacing * (barCount - 1f))) / barCount);
+                        Rect rect = overRect.AtZero().ContractedBy(contractionAmount);
                         rect.height = barHeight;
-                        Rect rect2 = rect; //label rect, starts at top             
+                        Rect rect2 = rect;
                         Text.Font = GameFont.Tiny;
-                        float fillPercent = 0;
+                        float fillPercent = 0f;
                         float yShift = initialShift;
                         Text.Anchor = TextAnchor.MiddleCenter;
-                        if(isCustom && customHediff != null)
+                        if (isCustom && customHediff != null)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = customHediff.Severity / customHediff.MaxSeverity;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.CustomTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (customHediff.Severity).ToString("F0") + " / " + customHediff.MaxSeverity.ToString("F0"));
+                                float maxCustom = Mathf.Max(0.01f, customHediff.MaxSeverity);
+                                fillPercent = Mathf.Clamp01(customHediff.Severity / maxCustom);
+                                Widgets.FillableBar(rect2, fillPercent, customTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.Label(rect2, customHediff.Severity.ToString("F0") + " / " + customHediff.MaxSeverity.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.CustomTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, customTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isPsionic)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_PsionicHD"), false).Severity / (boostPsiSev);
+                                fillPercent = Mathf.Clamp01(psionicHediff.Severity / Mathf.Max(0.01f, boostPsiSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullPsionicTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_PsionicHD"), false).Severity).ToString("F0") + " / " + boostPsiSev.ToString("F0"));
+                                Widgets.Label(rect2, psionicHediff.Severity.ToString("F0") + " / " + boostPsiSev.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullPsionicTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullPsionicTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isDeathKnight)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = hediff.Severity / boostHateSev;
+                                fillPercent = Mathf.Clamp01(hediff.Severity / Mathf.Max(0.01f, boostHateSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullDeathKnightTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + hediff.Severity.ToString("F0") + " / " + boostHateSev.ToString("F0"));
+                                Widgets.Label(rect2, hediff.Severity.ToString("F0") + " / " + boostHateSev.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullDeathKnightTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullDeathKnightTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
-                        }                        
+                            yShift += barHeight + barSpacing;
+                        }
                         if (isMonk)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ChiHD, false).Severity / boostChiSev;
+                                fillPercent = Mathf.Clamp01(chiHediff.Severity / Mathf.Max(0.01f, boostChiSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullChiTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ChiHD, false).Severity).ToString("F0") + " / " + boostChiSev.ToString("F0"));
+                                Widgets.Label(rect2, chiHediff.Severity.ToString("F0") + " / " + boostChiSev.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullChiTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullChiTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
-                        if (isFighter)
+                        if (hasStamina)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = compMight.Stamina.CurInstantLevel / compMight.maxSP;
+                                var (staminaFill, staminaLabel) = EnergyStatusMetrics.StaminaBar(compMight);
+                                fillPercent = staminaFill;
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullStaminaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (compMight.Stamina.CurInstantLevel * 100).ToString("F0") + " / " + (compMight.maxSP * 100).ToString("F0"));
+                                Widgets.Label(rect2, staminaLabel);
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullStaminaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullStaminaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isBloodMage)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_BloodHD"), false).Severity / boostBloodSev;
+                                fillPercent = Mathf.Clamp01(bloodHediff.Severity / Mathf.Max(0.01f, boostBloodSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBloodMageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (pawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("TM_BloodHD"), false).Severity).ToString("F0") + " / " + boostBloodSev.ToString("F0"));
+                                Widgets.Label(rect2, bloodHediff.Severity.ToString("F0") + " / " + boostBloodSev.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBloodMageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullBloodMageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isBrightmage)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                if (compMagic.SoL != null)
+                                if (compMagic?.SoL != null && compMagic.SoL.LightEnergyMax > 0f)
                                 {
-                                    fillPercent = compMagic.SoL.LightEnergy / compMagic.SoL.LightEnergyMax;
+                                    fillPercent = Mathf.Clamp01(compMagic.SoL.LightEnergy / compMagic.SoL.LightEnergyMax);
                                     Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullSoLTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                    //Widgets.Label(rect2, "" + compMagic.SoL.LightEnergy.ToString("F0") + " / " + compMagic.SoL.LightEnergyMax.ToString("F0"));
                                 }
-                                Hediff hd = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_LightCapacitanceHD);
-                                HediffComp_LightCapacitance hdlc = hd.TryGetComp<HediffComp_LightCapacitance>();
-                                fillPercent = hdlc.LightEnergy / hdlc.LightEnergyMax;
+                                HediffComp_LightCapacitance hdlc = lightHediff.TryGetComp<HediffComp_LightCapacitance>();
+                                fillPercent = Mathf.Clamp01(hdlc.LightEnergy / Mathf.Max(0.01f, hdlc.LightEnergyMax));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBrightmageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + hdlc.LightEnergy.ToString("F0") + " / " + hdlc.LightEnergyMax.ToString("F0"));                                
+                                Widgets.Label(rect2, hdlc.LightEnergy.ToString("F0") + " / " + hdlc.LightEnergyMax.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBrightmageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullBrightmageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
-                        if (isMage)
+                        if (hasMana)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = compMagic.Mana.CurInstantLevel / compMagic.maxMP;
+                                var (manaFill, manaLabel) = EnergyStatusMetrics.ManaBar(compMagic);
+                                fillPercent = manaFill;
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullManaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (compMagic.Mana.CurInstantLevel * 100).ToString("F0") + " / " + (compMagic.maxMP * 100).ToString("F0"));
+                                Widgets.Label(rect2, manaLabel);
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullManaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullManaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isSpirit)
                         {
                             rect2.y = rect.y + yShift;
-                            Need_Spirit nd = pawn.needs.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
                             try
                             {
-                                fillPercent = nd.CurLevel / nd.MaxLevel;
+                                float maxSpirit = Mathf.Max(0.01f, spiritNeed.MaxLevel);
+                                fillPercent = Mathf.Clamp01(spiritNeed.CurLevel / maxSpirit);
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullSpiritTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (nd.CurLevel).ToString("F0") + " / " + (nd.MaxLevel).ToString("F0"));
+                                Widgets.Label(rect2, spiritNeed.CurLevel.ToString("F0") + " / " + spiritNeed.MaxLevel.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullSpiritTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullSpiritTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
                         if (isEnchantedItem)
                         {
                             rect2.y = rect.y + yShift;
                             try
                             {
-                                fillPercent = iComp.NecroticEnergy / 100f;
+                                fillPercent = Mathf.Clamp01(iComp.NecroticEnergy / 100f);
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullNecroticTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, "" + (iComp.NecroticEnergy).ToString("F0") + " / " + (100).ToString("F0"));
+                                Widgets.Label(rect2, iComp.NecroticEnergy.ToString("F0") + " / " + 100.ToString("F0"));
                             }
                             catch
                             {
-                                fillPercent = 0f;
-                                Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullNecroticTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
+                                Widgets.FillableBar(rect2, 0f, Gizmo_EnergyStatus.FullNecroticTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 Widgets.Label(rect2, "");
                             }
-                            yShift += (barHeight) + barSpacing;
+                            yShift += barHeight + barSpacing;
                         }
-                        Text.Font = GameFont.Small;
-                        Text.Anchor = TextAnchor.UpperLeft;
-                    }, true, false, 1f);
+                    }
+                    finally
+                    {
+                        Text.Font = prevFont;
+                        Text.Anchor = prevAnchor;
+                        GUI.color = prevColor;
+                        GUI.EndGroup();
+                    }
                 }
-            }
-            else
-            {
-                Rect overRect = new Rect(topLeft.x + 2, topLeft.y, this.GetWidth(100), 75); //overall rect size (shell)
-                float barHeight;
-                float initialShift = 0;
-                Find.WindowStack.ImmediateWindow(984698, overRect, WindowLayer.GameUI, delegate
-                {
-                    barHeight = ((75 - 5) / 1);
-                    Rect rect = overRect.AtZero().ContractedBy(6f); //inner, smaller rect
-                    rect.height = barHeight;
-                    Rect rect2 = rect; //label rect, starts at top             
-                    Text.Font = GameFont.Tiny;
-                    float fillPercent = 0;
-                    float yShift = initialShift;
-                    Text.Anchor = TextAnchor.MiddleCenter;
-                    rect2.y += yShift;
-                    fillPercent = 0f;
-                    Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullPsionicTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                    Widgets.Label(rect2, "" );
-                    yShift += (barHeight) + 5f;
-                }, true, false, 1f);
             }
             return new GizmoResult(GizmoState.Clear);
         }

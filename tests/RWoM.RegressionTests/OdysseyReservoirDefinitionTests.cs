@@ -58,7 +58,7 @@ internal static class OdysseyReservoirDefinitionTests
             Check.Equal(true,all.Any(x=>x.Name=="ThingDef" && (string?)x.Element("defName")=="TM_Magofuel"),"real fuel exists");
             Check.Equal(true,all.Any(x=>x.Name=="ThingDef" && (string?)x.Element("defName")=="MinifiedThing"),"real native minified definition exists");
             var comps = resolved.SelectNodes("comps/li")!.Cast<XmlNode>().ToList();
-            Check.Equal(4,comps.Count,"native fuel, custom charge storage, network endpoint and visual glow; no explosive comp");
+            Check.Equal(5,comps.Count,"native fuel, custom charge storage, network endpoint, animated layer and visual glow; no explosive comp");
             var fuel = DirectXmlToObject.ObjectFromXml<CompProperties_Refuelable>(comps.Single(n=>n.Attributes?["Class"]?.Value=="CompProperties_Refuelable"),false);
             var charge = DirectXmlToObject.ObjectFromXml<CompProperties_MagofuelReservoir>(comps.Single(n=>n.Attributes?["Class"]?.Value==typeof(CompProperties_MagofuelReservoir).FullName),false);
             var item=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef)); item.defName="TM_Magofuel"; item.category=ThingCategory.Item; item.virtualDefs=[];
@@ -88,7 +88,7 @@ internal static class OdysseyReservoirDefinitionTests
         Check.Equal("ludeon.rimworld.odyssey",(string?)folder.Attribute("IfModActive"),"optional module");
         var defs=XDocument.Load(FilePath(f)).Root!.Elements().ToList();
         var graphic=defs.Single(x=>x.Name=="ThingDef").Element("graphicData")!;
-        Check.Equal("Graphic_Multi",graphic.Element("graphicClass")!.Value,"native directional graphics"); Check.Equal("false",graphic.Element("allowFlip")!.Value,"no mirrored fallback");
+        Check.Equal("Graphic_Single",graphic.Element("graphicClass")!.Value,"approved single sprite with animated core layer"); Check.Equal("false",graphic.Element("allowFlip")!.Value,"no mirrored fallback");
         string[] langs=["English","Russian","Ukrainian","Spanish","ChineseSimplified","Portuguese","PortugueseBrazilian"];
         Dictionary<string,string> Keys(string language)=>XDocument.Load(Path.Combine(f.Repository,"v1.7/Odyssey/Languages",language,"Keyed/TM_MagofuelReservoir.xml")).Root!.Elements().ToDictionary(x=>x.Name.LocalName,x=>x.Value);
         var english=Keys("English"); Check.Equal(11,english.Count,"all UI keys present");
@@ -106,8 +106,8 @@ internal static class OdysseyReservoirDefinitionTests
                 Check.Equal(false,string.IsNullOrWhiteSpace(text),lang+" translated "+field.Name); Check.Equal(Tokens(field.Value),Tokens(text!),lang+" definition placeholders");
             }
         }
-        foreach(var direction in new[]{"north","east","south","west"})
-            Check.Equal(true,File.Exists(Path.Combine(f.Repository,"v1.7/Odyssey/Textures",graphic.Element("texPath")!.Value+"_"+direction+".png")),"dedicated "+direction+" view");
+        foreach(var suffix in new[]{"","_Core","_MenuIcon"})
+            Check.Equal(true,File.Exists(Path.Combine(f.Repository,"v1.7/Odyssey/Textures",graphic.Element("texPath")!.Value+suffix+".png")),"dedicated sprite"+suffix);
     }
 }
 

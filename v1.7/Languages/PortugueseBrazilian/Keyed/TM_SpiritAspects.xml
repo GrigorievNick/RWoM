@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>Energia espiritual insuficiente (requer {0}).</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>O alvo precisa estar em colapso mental.</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0} compartilhou um sonho sereno com {1}, encerrando seu colapso mental.</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0} canalizou essência espiritual curativa em {1}.</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>Aterrorizado pela presença espectral de {0}.</TM_SpiritAspectHauntReason>
+</LanguageData>

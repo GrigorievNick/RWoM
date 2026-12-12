@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <ThoughtDef>
+    <defName>TM_BardRestBalladTD</defName>
+    <durationDays>0.35</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>soothing ballad</label>
+        <description>That gentle melody washed the tension right out of my shoulders.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_BardCaptiveSongTD</defName>
+    <durationDays>0.75</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>comforting performance</label>
+        <description>Even here, someone played music that reminded me of home and kindness.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_PriestReliefTD</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>merciful prayer</label>
+        <description>Warm light eased my sickness and calmed my breathing.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_EmpathSoothingTD</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>empathic calm</label>
+        <description>Someone reached through the storm in my mind and brought me back to myself.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_EmpathBurdenLiftedTD</defName>
+    <durationDays>1.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>sorrow shared and lightened</label>
+        <description>An empath helped carry my grief when it felt too heavy to bear alone.</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_EmpathSharedBurdenTD</defName>
+    <durationDays>0.35</durationDays>
+    <stackLimit>2</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>carrying another's sorrow</label>
+        <description>I took a piece of someone else's heartbreak onto myself so they could breathe again.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_ApothecaryTeaTD</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <stages>
+      <li>
+        <label>warm herbal infusion</label>
+        <description>A fragrant cup of apothecary tea warmed me from the inside out.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

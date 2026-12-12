@@ -65,14 +65,17 @@ namespace TorannMagic.ClassProgression
 
     public sealed class Verb_GladiatorSweep : Verb_UseAbility
     {
+        private static bool VictimFrom(IntVec3 root, Pawn caster, Pawn target)
+            => caster?.Map != null && target != null && target.Spawned && !target.Dead && !target.Downed && !target.IsPrisoner &&
+                target.Map == caster.Map && target.HostileTo(caster) && root.AdjacentTo8WayOrInside(target.Position)
+                && ReachabilityImmediate.CanReachImmediate(root, target, caster.Map, PathEndMode.Touch, caster);
+
         private static bool Victim(Pawn caster, Pawn target)
-            => target != null && target.Spawned && !target.Dead && !target.Downed && !target.IsPrisoner &&
-                target.Map == caster.Map && target.HostileTo(caster) && caster.Position.AdjacentTo8WayOrInside(target.Position)
-                && caster.CanReachImmediate(target, PathEndMode.Touch);
+            => caster != null && VictimFrom(caster.Position, caster, target);
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
-            => CasterPawn?.Spawned == true && root == CasterPawn.Position && CasterPawn.equipment?.Primary?.def.IsMeleeWeapon == true &&
-                JobDriver_GladiatorDefense.Path(Ability?.Pawn ?? CasterPawn)?.Attack == GladiatorAttack.Sweep && Victim(CasterPawn,targ.Pawn);
+            => CasterPawn?.Spawned == true && CasterPawn.equipment?.Primary?.def.IsMeleeWeapon == true &&
+                JobDriver_GladiatorDefense.Path(Ability?.Pawn ?? CasterPawn)?.Attack == GladiatorAttack.Sweep && VictimFrom(root, CasterPawn, targ.Pawn);
 
         internal static Verb_GladiatorSweep ForHost(Pawn body, MightAbility power)
             => new Verb_GladiatorSweep { Ability = power, caster = body, verbProps = power.mightDef.MainVerb };

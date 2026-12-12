@@ -7,6 +7,18 @@ namespace TorannMagic.SpellItems
 {
     public static partial class SpellItemEffects
     {
+        public static string IntrinsicTargetRejection(Pawn pawn, LocalTargetInfo target, CompProperties_SpellItem props)
+        {
+            if (pawn == null || pawn.Dead || !pawn.Spawned || pawn.Map == null || props == null || !target.IsValid)
+                return "TM_SpellItem_InvalidTarget";
+            Map map = pawn.Map;
+            if (target.HasThing && (target.Thing.Destroyed || !target.Thing.Spawned || target.Thing.Map != map))
+                return "TM_SpellItem_InvalidTarget";
+            IntVec3 cell = target.Cell;
+            if (!cell.InBounds(map) || cell.Fogged(map)) return "TM_SpellItem_InvalidTarget";
+            return IntrinsicTargetRejectionCore(pawn, target, props);
+        }
+
         public static string TargetRejection(Pawn pawn, LocalTargetInfo target, CompProperties_SpellItem props)
         {
             if (pawn == null || pawn.Dead || !pawn.Spawned || pawn.Map == null || props == null || !target.IsValid)
@@ -21,6 +33,13 @@ namespace TorannMagic.SpellItems
             if (props.spell != SpellItemKind.Blink && !GenSight.LineOfSight(pawn.Position, cell, map, skipFirstCell: true))
                 return "TM_SpellItem_NoLineOfSight";
 
+            return IntrinsicTargetRejectionCore(pawn, target, props);
+        }
+
+        private static string IntrinsicTargetRejectionCore(Pawn pawn, LocalTargetInfo target, CompProperties_SpellItem props)
+        {
+            Map map = pawn.Map;
+            IntVec3 cell = target.Cell;
             switch (props.spell)
             {
                 case SpellItemKind.EtherShell:

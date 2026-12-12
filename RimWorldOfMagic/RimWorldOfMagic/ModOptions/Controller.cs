@@ -35,6 +35,27 @@ namespace TorannMagic.ModOptions
             Settings.Instance = base.GetSettings<Settings>();
         }
 
+        public override void WriteSettings()
+        {
+            base.WriteSettings();
+            if (Settings.Instance == null) return;
+            bool wasEnabled = ClassProgression.ClassProgressionFeature.Enabled;
+            ClassProgression.ClassProgressionFeature.Enabled = Settings.Instance.newProgressionBeta;
+            if (ClassProgression.ClassProgressionFeature.Enabled)
+            {
+                TorannMagicMod.EnsureBetaProgressionPatchesApplied();
+                ClassProgression.ClassTomeLabels.Apply();
+                if (!wasEnabled && Current.ProgramState == ProgramState.Playing && Current.Game != null)
+                {
+                    ClassProgression.BetaRollbackMigration.ReconcileEnableBetaInLiveGame(Current.Game);
+                }
+            }
+            else if (Current.ProgramState == ProgramState.Playing && Current.Game != null)
+            {
+                ClassProgression.BetaRollbackMigration.ReconcileGame(Current.Game);
+            }
+        }
+
         public override void DoSettingsWindowContents(Rect canvas)
         {
             int num = 0;
@@ -53,6 +74,13 @@ namespace TorannMagic.ModOptions
 
             // sub-window buttons, one full-width row each
             Rect btn = UIHelper.GetRowRect(rect1, rowHeight, num);
+            if (Widgets.ButtonText(btn, "TM_OpenModGuide".Translate(), true, false, true))
+            {
+                Window_TMGrimoire.OpenModGuide();
+            }
+            TooltipHandler.TipRegion(btn, "TM_OpenModGuideDesc".Translate());
+            num++;
+            btn = UIHelper.GetRowRect(rect1, rowHeight, num);
             if (Widgets.ButtonText(btn, "TM_ClassOptions".Translate(), true, false, true))
             {
                 Find.WindowStack.Add(new ClassOptionsWindow());
@@ -111,6 +139,10 @@ namespace TorannMagic.ModOptions
             row = UIHelper.GetRowRect(rect1, rowHeight, num);
             Settings.Instance.abilityWarmupMultiplier = Widgets.HorizontalSlider(row, Compatibility.AbilityTiming.SafeMultiplier(Settings.Instance.abilityWarmupMultiplier), .1f, 5f, false, "TM_GlobalWarmup".Translate() + " " + Settings.Instance.abilityWarmupMultiplier.ToString("P0"), "10%", "500%", .1f);
             TooltipHandler.TipRegion(row, "TM_GlobalTimingDesc".Translate());
+            num++;
+            row = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Settings.Instance.atlasWidthFactor = Settings.ClampAtlasWidthFactor(Widgets.HorizontalSlider(row, Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor), .35f, 1f, false, "TM_AtlasWidthSlider".Translate() + " " + Settings.ClampAtlasWidthFactor(Settings.Instance.atlasWidthFactor).ToString("P0"), "35%", "100%", .01f));
+            TooltipHandler.TipRegion(row, "TM_AtlasWidthSliderDesc".Translate());
             num++;
             num++;
             row = UIHelper.GetRowRect(rect1, rowHeight, num);
@@ -254,6 +286,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.autocastCombatMinThreshold = .2f;
                 Settings.Instance.autocastEvaluationFrequency = 180;
                 Settings.Instance.hardModeHealing = false;
+                Settings.Instance.atlasWidthFactor = 1f;
             }
 
             if (challenge)

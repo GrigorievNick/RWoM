@@ -50,7 +50,16 @@ namespace TorannMagic.ClassProgression
         }
 
         internal static Work EnterGiver(Pawn pawn, WorkGiver giver)
-            => Enter(pawn, giver.def?.workType?.defName, giver.def?.workType, SpiritProgression.WorkBranch(giver.def?.workType));
+        {
+            if (!SpiritRebirthActionPolicy.Marked(pawn) || !SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn))
+            {
+                var previous = Current;
+                Current = default;
+                return previous;
+            }
+            var workType = giver.def?.workType;
+            return Enter(pawn, workType?.defName, workType, SpiritProgression.WorkBranch(workType));
+        }
     }
 
     [HarmonyPatch(typeof(WidgetsWork), nameof(WidgetsWork.TipForPawnWorker))]
@@ -97,8 +106,15 @@ namespace TorannMagic.ClassProgression
 
         static void Prefix(JobDriver __instance, out SpiritWorkContext.Work __state)
         {
+            var pawn = __instance.pawn;
+            if (!SpiritRebirthActionPolicy.Marked(pawn) || !SpiritRebirthFormPolicy.IsSpawnedEthereal(pawn))
+            {
+                __state = SpiritWorkContext.Current;
+                SpiritWorkContext.Current = default;
+                return;
+            }
             var job = __instance.job;
-            __state = SpiritWorkContext.Enter(__instance.pawn, SpiritProgression.WorkName(job),
+            __state = SpiritWorkContext.Enter(pawn, SpiritProgression.WorkName(job),
                 job?.workGiverDef?.workType, SpiritProgression.Branch(job));
         }
         static void Finalizer(SpiritWorkContext.Work __state) => SpiritWorkContext.Current = __state;

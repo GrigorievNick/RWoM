@@ -20,12 +20,12 @@ namespace TorannMagic
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map == null || !targ.IsValid) return false;
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
-                    //out of range
-                    validTarg = true;
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this) || this.TryFindShootLineFromTo(root, targ, out _);
                 }
                 else
                 {
@@ -150,13 +150,8 @@ namespace TorannMagic
             IntVec3 aoeStartPosition = this.currentTarget.Cell;
             int radius = this.UseAbilityProps.TargetAoEProperties.range;
 
-            List<Thing> list = new List<Thing>();            
-            
-            bool flag4 = !this.UseAbilityProps.TargetAoEProperties.friendlyFire;
-
-            list = (from x in this.caster.Map.listerThings.AllThings
-                    where x.Position.InHorDistOf(aoeStartPosition, (float)radius)
-                    select x).ToList<Thing>();
+            List<Thing> list = new List<Thing>();
+            TM_Calc.CollectThingsInRadius(this.caster.Map, aoeStartPosition, (float)radius, list);
 
             for(int i = 0; i < list.Count; i++)
             {

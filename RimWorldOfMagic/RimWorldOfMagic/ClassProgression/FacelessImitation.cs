@@ -121,7 +121,8 @@ namespace TorannMagic.ClassProgression
 
     public sealed class Verb_FacelessEcho : Verb_UseAbility
     {
-        public override bool CanHitTargetFrom(IntVec3 root,LocalTargetInfo target) => FacelessImitation.CanUse(CasterPawn,target.Pawn,root);
+        public override bool CanHitTargetFrom(IntVec3 root,LocalTargetInfo target) =>
+            FacelessImitation.CanUseFrom(CasterPawn, Ability?.Pawn ?? CasterPawn, target.Pawn, root);
         protected override bool TryCastShot() => FacelessImitation.Perform(CasterPawn,currentTarget.Pawn);
     }
 }

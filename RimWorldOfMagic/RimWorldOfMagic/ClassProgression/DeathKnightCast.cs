@@ -15,11 +15,12 @@ namespace TorannMagic.ClassProgression
             job == Spite && (def == TorannMagicDefOf.TM_Spite_I || def == TorannMagicDefOf.TM_Spite_II || def == TorannMagicDefOf.TM_Spite_III) ||
             job == Blade && (def == TorannMagicDefOf.TM_GraveBlade_I || def == TorannMagicDefOf.TM_GraveBlade_II || def == TorannMagicDefOf.TM_GraveBlade_III));
 
-        private static Verb_SpiritTargetable For(Pawn body, MightAbility power)
+        internal static Verb_SpiritTargetable For(Pawn body, MightAbility power)
         {
             if (power?.mightDef.MainVerb?.verbClass is not Type type || !typeof(Verb_SpiritTargetable).IsAssignableFrom(type)) return null;
             var verb = (Verb_SpiritTargetable)Activator.CreateInstance(type);
             verb.caster = body; verb.Ability = power; verb.verbProps = power.mightDef.MainVerb;
+            Compatibility.AbilityTargeting.EnsureVerbTracker(verb, body);
             return verb;
         }
 
@@ -29,13 +30,17 @@ namespace TorannMagic.ClassProgression
             return job != Spite || TM_Calc.GetHateHediff(power.Pawn)?.Severity >= 20f;
         }
 
-        internal static bool Valid(Pawn body, MightAbility power, string job, LocalTargetInfo target)
+        internal static bool IntrinsicValid(Pawn body, MightAbility power, string job, LocalTargetInfo target)
         {
             if (power == null || body?.Spawned != true || !target.IsValid ||
                 target.HasThing && (!target.Thing.Spawned || target.Thing.Map != body.Map)) return false;
             if (job == Fear && target.Thing != body) return false;
-            return For(body, power)?.CanHitTargetFrom(body.Position, target) == true;
+            return true;
         }
+
+        internal static bool Valid(Pawn body, MightAbility power, string job, LocalTargetInfo target) =>
+            IntrinsicValid(body, power, job, target) &&
+            (job == Fear || For(body, power)?.CanHitTargetFrom(body.Position, target) == true);
 
         internal static bool Execute(Pawn body, Pawn soul, string job, LocalTargetInfo target)
         {
@@ -49,15 +54,30 @@ namespace TorannMagic.ClassProgression
         internal static void Choose(Pawn body, Pawn soul, MightAbility power, string name)
         {
             var job = DefDatabase<JobDef>.GetNamed(name);
-            bool Allowed(LocalTargetInfo target) => SpiritHostedMartial.Ready(body, SpiritHostedMartial.Find(body, soul, name), name) && Valid(body, power, name, target);
-            void Order(LocalTargetInfo target)
+            bool ReadyNow() => SpiritHostedMartial.Ready(body, SpiritHostedMartial.Find(body, soul, name), name);
+            if (name == Fear)
             {
-                if (body.CurJobDef != job && Allowed(target)) body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, soul, target), JobTag.Misc);
+                if (body.CurJobDef != job && ReadyNow() && Valid(body, power, name, body))
+                    body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, soul, body), JobTag.Misc);
+                return;
             }
-            if (name == Fear) { Order(body); return; }
-            Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams, Order,
-                highlightAction: target => GenDraw.DrawRadiusRing(body.Position, power.mightDef.MainVerb.range),
-                targetValidator: Allowed, caster: body);
+            var verb = For(body, power);
+            bool ValidateClick(LocalTargetInfo target) => ReadyNow() && verb != null &&
+                Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + name, power.mightDef?.LabelCap, target, isTravelVariantA: false,
+                    norm => IntrinsicValid(body, power, name, norm));
+            Find.Targeter.BeginTargeting(power.mightDef.MainVerb.targetParams, target =>
+            {
+                if (body.CurJobDef == job || !ReadyNow() || verb == null) return;
+                var norm = Compatibility.AbilityTargeting.NormalizeOrderTarget(verb, target);
+                var castJob = JobMaker.MakeJob(job, soul, norm);
+                if (!Valid(body, power, name, norm))
+                    Compatibility.AbilityTargeting.MarkJobRequiresApproach(castJob);
+                body.jobs.TryTakeOrderedJob(castJob, JobTag.Misc);
+            },
+            highlightAction: target => GenDraw.DrawRadiusRing(body.Position, Compatibility.AbilityTargeting.EffectiveRange(verb)),
+            targetValidator: ValidateClick, caster: body,
+            onGuiAction: _ => Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
     }
 }

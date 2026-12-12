@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_WeatherFertilityCondition.label>Плодородный дождь</TM_WeatherFertilityCondition.label>
-  <TM_WeatherFertilityCondition.description>Во время магического дождя растения под открытым небом растут на 20% быстрее.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherFertilityCondition.description>Растения под открытым небом растут быстрее и очищаются под магическим дождём.</TM_WeatherFertilityCondition.description>
   <TM_WeatherWarmCondition.label>Тёплый фронт</TM_WeatherWarmCondition.label>
-  <TM_WeatherWarmCondition.description>Магический фронт повышает температуру на улице на 8 °C.</TM_WeatherWarmCondition.description>
+  <TM_WeatherWarmCondition.description>Магический тёплый фронт повышает температуру воздуха на карте.</TM_WeatherWarmCondition.description>
   <TM_WeatherCoolCondition.label>Прохладный фронт</TM_WeatherCoolCondition.label>
-  <TM_WeatherCoolCondition.description>Магический фронт понижает температуру на улице на 8 °C.</TM_WeatherCoolCondition.description>
+  <TM_WeatherCoolCondition.description>Магический прохладный фронт понижает температуру воздуха на карте.</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>Эфирное сияние</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>Потоки эфира в небесном сиянии ускоряют восстановление маны и обучение магов колонии.</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>Небесный покров</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>Вознесённый купол неба смягчает экстремальную температуру, питает посевы и усиливает союзных магов.</TM_WeatherSanctuaryCondition.description>
 </LanguageData>

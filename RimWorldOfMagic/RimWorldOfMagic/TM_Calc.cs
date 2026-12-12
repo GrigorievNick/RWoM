@@ -271,12 +271,7 @@ namespace TorannMagic
 
         public static bool IsPolymorphed(Pawn p)
         {
-            CompPolymorph cp = p.GetComp<CompPolymorph>();
-            if (cp != null && cp.Original != null && cp.Original.RaceProps.Humanlike)
-            {
-                return true;
-            }
-            return false;            
+            return CompPolymorph.TryGetHumanlikePolymorph(p, out _);
         }
 
         public static bool IsSpirit(Pawn p)
@@ -537,13 +532,61 @@ namespace TorannMagic
             return hasReqTrait;
         }
 
+        public static bool HasFieldTraining(Pawn pawn, CompAbilityUserMight comp = null)
+        {
+            if (pawn == null) return false;
+            if (pawn.story?.traits?.HasTrait(TorannMagicDefOf.TM_Wayfarer) == true) return true;
+            if (ClassProgression.WandererLessons.Path(pawn) is ClassProgression.DisciplineProgress path
+                && (path.Domain & ClassProgression.DisciplineDomain.Might) != 0)
+            {
+                return true;
+            }
+            comp ??= pawn.GetCompAbilityUserMight();
+            if (comp == null) return false;
+            if (comp.customClass?.classFighterAbilities?.Contains(TorannMagicDefOf.TM_FieldTraining) == true) return true;
+            var powersW = comp.ExistingMightData?.MightPowersW;
+            if (powersW != null)
+            {
+                for (int i = 0; i < powersW.Count; i++)
+                {
+                    if (powersW[i]?.abilityDef == TorannMagicDefOf.TM_FieldTraining && powersW[i].learned)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        public static bool HasCantrips(Pawn pawn, CompAbilityUserMagic comp = null)
+        {
+            if (pawn == null) return false;
+            if (pawn.story?.traits?.HasTrait(TorannMagicDefOf.TM_Wanderer) == true) return true;
+            if (ClassProgression.WandererLessons.Path(pawn) is ClassProgression.DisciplineProgress path
+                && (path.Domain & ClassProgression.DisciplineDomain.Magic) != 0)
+            {
+                return true;
+            }
+            comp ??= pawn.GetCompAbilityUserMagic();
+            if (comp == null) return false;
+            if (comp.customClass?.classMageAbilities?.Contains(TorannMagicDefOf.TM_Cantrips) == true) return true;
+            var powersW = comp.ExistingMagicData?.MagicPowersW;
+            if (powersW != null)
+            {
+                for (int i = 0; i < powersW.Count; i++)
+                {
+                    if (powersW[i]?.abilityDef == TorannMagicDefOf.TM_Cantrips && powersW[i].learned)
+                        return true;
+                }
+            }
+            return false;
+        }
+
         public static bool IsWanderer(Pawn pawn)
         {
             CompAbilityUserMight comp = pawn?.GetCompAbilityUserMight();
             if (comp == null) return false;
             if (pawn.story?.traits == null) return false;
             if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer)) return true;
-            if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer) || (comp.customClass != null && comp.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_FieldTraining))) //pawn is a wayfarer with appropriate skill level
+            if (HasFieldTraining(pawn, comp)) //pawn is a wayfarer with appropriate skill level
             {
                 List<MightPowerSkill> fieldTraining = comp.MightData?.MightPowerSkill_FieldTraining;
                 if (fieldTraining == null) return false;
@@ -564,7 +607,7 @@ namespace TorannMagic
             if (pawn.story?.traits == null) return false;
             if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer)) return true;
 
-            if (pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) || (comp.customClass != null && comp.customClass.classMageAbilities.Contains(TorannMagicDefOf.TM_Cantrips))) //pawn is a wanderer with appropriate skill level
+            if (HasCantrips(pawn, comp)) //pawn is a wanderer with appropriate skill level
             {
                 List<MagicPowerSkill> cantrips = comp.MagicData?.MagicPowerSkill_Cantrips;
                 if (cantrips == null) return false;
@@ -763,21 +806,60 @@ namespace TorannMagic
             return true;
         }
 
+        private static int cachedFactionRefHash;
+        private static int cachedFactionGameHash;
+        private static int cachedFactionStatsTick = -1;
+        private static int cachedFactionTotalSpawned;
+        private static int cachedFactionFreeMages;
+        private static int cachedFactionSlaveMages;
+
+        public static void GetFactionColonistAndMageCounts(Faction faction, out int totalSpawned, out int freeMages, out int slaveMages)
+        {
+            totalSpawned = 0;
+            freeMages = 0;
+            slaveMages = 0;
+            if (faction == null) return;
+            int tick = Find.TickManager?.TicksGame ?? -1;
+            int factionHash = System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(faction);
+            int gameHash = Current.Game != null ? System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Current.Game) : 0;
+            if (tick > 0 && Current.ProgramState == ProgramState.Playing && tick == cachedFactionStatsTick
+                && factionHash == cachedFactionRefHash && gameHash == cachedFactionGameHash)
+            {
+                totalSpawned = cachedFactionTotalSpawned;
+                freeMages = cachedFactionFreeMages;
+                slaveMages = cachedFactionSlaveMages;
+                return;
+            }
+            List<Pawn> pawns = PawnsFinder.AllMaps_SpawnedPawnsInFaction(faction);
+            totalSpawned = pawns.Count;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (IsMagicUser(p))
+                {
+                    if (p.IsSlave) slaveMages++;
+                    else freeMages++;
+                }
+            }
+            if (tick > 0 && Current.ProgramState == ProgramState.Playing)
+            {
+                cachedFactionRefHash = factionHash;
+                cachedFactionGameHash = gameHash;
+                cachedFactionStatsTick = tick;
+                cachedFactionTotalSpawned = totalSpawned;
+                cachedFactionFreeMages = freeMages;
+                cachedFactionSlaveMages = slaveMages;
+            }
+        }
+
         public static int GetMagesInFactionCount(Faction faction, bool countSlaves = false)
         {
             if (faction == null)
             {
                 return 0;
             }
-            int num = 0;
-            foreach (Pawn p in PawnsFinder.AllMaps_SpawnedPawnsInFaction(faction))
-            {
-                if (IsMagicUser(p) && (p.IsSlave ? countSlaves : true))
-                {
-                    num++;
-                }
-            }
-            return num;
+            GetFactionColonistAndMageCounts(faction, out _, out int freeMages, out int slaveMages);
+            return countSlaves ? (freeMages + slaveMages) : freeMages;
         }
 
         public static bool HasMageInFaction(Faction faction, bool countSlaves = false, bool countOnlySlaves = false)
@@ -786,21 +868,12 @@ namespace TorannMagic
             {
                 return false;
             }
-            foreach (Pawn p in PawnsFinder.AllMaps_SpawnedPawnsInFaction(faction))
+            GetFactionColonistAndMageCounts(faction, out _, out int freeMages, out int slaveMages);
+            if (countOnlySlaves)
             {
-                if(countOnlySlaves)
-                {
-                    if(IsMagicUser(p) && p.IsSlave)
-                    {
-                        return true;
-                    }
-                }
-                else if (IsMagicUser(p) && p.IsSlave ? countSlaves : false)
-                {
-                    return true;
-                }
+                return slaveMages > 0;
             }
-            return false;
+            return countSlaves ? (freeMages + slaveMages > 0) : (freeMages > 0);
         }
 
         public static bool HasRuneCarverOnMap(Faction faction, Map map, bool countSlaves = false)
@@ -825,7 +898,7 @@ namespace TorannMagic
             int num = 0;
             foreach (Pawn p in PawnsFinder.AllMaps_SpawnedPawnsInFaction(faction))
             {
-                if (IsMightUser(p) && p.IsSlave ? countSlaves : true)
+                if (IsMightUser(p) && (p.IsSlave ? countSlaves : true))
                 {
                     num++;
                 }
@@ -843,12 +916,12 @@ namespace TorannMagic
             {
                 if (countOnlySlaves)
                 {
-                    if (IsMagicUser(p) && p.IsSlave)
+                    if (IsMightUser(p) && p.IsSlave)
                     {
                         return true;
                     }
                 }
-                else if (IsMightUser(p) && p.IsSlave ? countSlaves : true)
+                else if (IsMightUser(p) && (p.IsSlave ? countSlaves : true))
                 {
                     return true;
                 }
@@ -1019,215 +1092,180 @@ namespace TorannMagic
             return direction;
         }
 
+        public static void CollectThingsInRadius(Map map, IntVec3 center, float radius, List<Thing> results, Predicate<Thing> filter = null)
+        {
+            results.Clear();
+            if (map == null || radius < 0f) return;
+            if (radius >= GenRadial.MaxRadialPatternRadius)
+            {
+                List<Thing> allThings = map.listerThings.AllThings;
+                for (int i = 0; i < allThings.Count; i++)
+                {
+                    Thing t = allThings[i];
+                    if (t != null && t.Position.InHorDistOf(center, radius) && (filter == null || filter(t)))
+                    {
+                        results.Add(t);
+                    }
+                }
+                return;
+            }
+            int cellCount = GenRadial.NumCellsInRadius(radius);
+            for (int i = 0; i < cellCount; i++)
+            {
+                IntVec3 c = center + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || !c.InHorDistOf(center, radius)) continue;
+                List<Thing> cellThings = c.GetThingList(map);
+                for (int j = 0; j < cellThings.Count; j++)
+                {
+                    Thing t = cellThings[j];
+                    if (t != null && t.Position == c && (filter == null || filter(t)))
+                    {
+                        results.Add(t);
+                    }
+                }
+            }
+        }
+
+        private static float SumNaturalHealableInjurySeverity(Pawn pawn)
+        {
+            List<Hediff> hediffs = pawn.health?.hediffSet?.hediffs;
+            if (hediffs == null) return 0f;
+            float total = 0f;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is Hediff_Injury injury && injury.CanHealNaturally())
+                {
+                    total += injury.Severity;
+                }
+            }
+            return total;
+        }
+
+        private static float SumPermanentInjurySeverity(Pawn pawn)
+        {
+            List<Hediff> hediffs = pawn.health?.hediffSet?.hediffs;
+            if (hediffs == null) return 0f;
+            float total = 0f;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is Hediff_Injury injury && injury.IsPermanent())
+                {
+                    total += injury.Severity;
+                }
+            }
+            return total;
+        }
+
         public static Pawn FindNearbyOtherPawn(Pawn pawn, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                 {
                     if (targetPawn != pawn && !targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
                         pawnList.Add(targetPawn);
-                        targetPawn = null;
-                    }
-                    else
-                    {
-                        targetPawn = null;
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyPawn(Pawn pawn, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                 {
                     if (!targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
                         pawnList.Add(targetPawn);
-                        targetPawn = null;
-                    }
-                    else
-                    {
-                        targetPawn = null;
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyFactionPawn(Pawn pawn, Faction faction, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                 {
                     if (targetPawn.Faction == faction && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
                         pawnList.Add(targetPawn);
-                        targetPawn = null;
-                    }
-                    else
-                    {
-                        targetPawn = null;
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyOtherFactionPawn(Pawn pawn, Faction faction, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed && targetPawn != pawn)
                 {
                     if (targetPawn.Faction == faction && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
                         pawnList.Add(targetPawn);
-                        targetPawn = null;
-                    }
-                    else
-                    {
-                        targetPawn = null;
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyMage(Pawn pawn, int radius, bool inCombat)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed && targetPawn.Faction != null)
+                Pawn targetPawn = mapPawns[i];
+                if (targetPawn != null && pawn != targetPawn && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed && targetPawn.Faction != null)
                 {
-                    if(inCombat)
+                    bool relationMatch = inCombat ? targetPawn.HostileTo(pawn.Faction) : !targetPawn.HostileTo(pawn.Faction);
+                    if (relationMatch && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
-                        if (pawn != targetPawn && targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                        CompAbilityUserMagic targetComp = targetPawn.GetCompAbilityUserMagic();
+                        if (targetComp != null && targetComp.IsMagicUser && !TM_Calc.IsCrossClass(targetPawn, true))
                         {
-                            CompAbilityUserMagic targetComp = targetPawn.GetCompAbilityUserMagic();
-                            if (targetComp != null && targetComp.IsMagicUser && !TM_Calc.IsCrossClass(targetPawn, true))
-                            {
-                                pawnList.Add(targetPawn);
-                            }
+                            pawnList.Add(targetPawn);
                         }
-                    }                    
-                    else
-                    {
-                        if (pawn != targetPawn && !targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
-                        {
-                            CompAbilityUserMagic targetComp = targetPawn.GetCompAbilityUserMagic();
-                            if (targetComp != null && targetComp.IsMagicUser && !TM_Calc.IsCrossClass(targetPawn, true))
-                            {
-                                pawnList.Add(targetPawn);                                
-                            }
-                        }
-                    }                    
+                    }
                 }
-                targetPawn = null;
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static List<Pawn> FindNearbyMages(IntVec3 center, Map map, Faction faction, int radius, bool friendly)
         {
-            List<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed && targetPawn.Faction != null)
                 {
-                    if (targetPawn.Drafted)
-                    {
-                        continue;
-                    }
-                    if(friendly && targetPawn.Faction != faction)
-                    {
-                        continue;
-                    }
-                    else if(!friendly && targetPawn.Faction == faction)
-                    {
-                        continue;
-                    }
-                    if((targetPawn.Position - center).LengthHorizontal > radius)
-                    {
-                        continue;
-                    }
-                    if(!TM_Calc.IsMagicUser(targetPawn))
-                    {
-                        continue;
-                    }
-                    if(TM_Calc.IsCrossClass(targetPawn, true))
-                    {
-                        continue;
-                    }
+                    if (targetPawn.Drafted) continue;
+                    if (friendly && targetPawn.Faction != faction) continue;
+                    if (!friendly && targetPawn.Faction == faction) continue;
+                    if ((targetPawn.Position - center).LengthHorizontal > radius) continue;
+                    if (!TM_Calc.IsMagicUser(targetPawn)) continue;
+                    if (TM_Calc.IsCrossClass(targetPawn, true)) continue;
                     pawnList.Add(targetPawn);
                 }
             }
@@ -1236,82 +1274,45 @@ namespace TorannMagic
 
         public static Pawn FindNearbyFighter(Pawn pawn, int radius, bool inCombat)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
+                Pawn targetPawn = mapPawns[i];
                 if (pawn != targetPawn && targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed && targetPawn.Faction != null)
                 {
-                    if (inCombat)
+                    bool relationMatch = inCombat ? targetPawn.HostileTo(pawn.Faction) : !targetPawn.HostileTo(pawn.Faction);
+                    if (relationMatch && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                     {
-                        if (targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                        CompAbilityUserMight targetComp = targetPawn.GetCompAbilityUserMight();
+                        if (targetComp != null && targetComp.IsMightUser && !TM_Calc.IsCrossClass(targetPawn, false))
                         {
-                            CompAbilityUserMight targetComp = targetPawn.GetCompAbilityUserMight();
-                            if (targetComp != null && targetComp.IsMightUser && !TM_Calc.IsCrossClass(targetPawn, false))
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        if (pawn != targetPawn && !targetPawn.HostileTo(pawn.Faction) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
-                        {
-                            CompAbilityUserMight targetComp = targetPawn.GetCompAbilityUserMight();
-                            if (targetComp != null && targetComp.IsMightUser && !TM_Calc.IsCrossClass(targetPawn, false))
-                            {
-                                pawnList.Add(targetPawn);
-                            }
+                            pawnList.Add(targetPawn);
                         }
                     }
                 }
-                targetPawn = null;
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyInjuredPawn(IntVec3 center, Map map, Faction fac, int radius, float minSeverity, bool includeAnimals = false)
         {
-            List<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = includeAnimals || ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !TM_Calc.IsUndead(targetPawn) && targetPawn.Faction != null && targetPawn.Faction == fac)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == fac
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (center - targetPawn.Position).LengthHorizontal <= radius
+                    && !TM_Calc.IsUndead(targetPawn))
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals || includeAnimals) && (center - targetPawn.Position).LengthHorizontal <= radius)
+                    float injurySeverity = SumNaturalHealableInjurySeverity(targetPawn);
+                    if (minSeverity != 0 ? injurySeverity >= minSeverity : injurySeverity != 0)
                     {
-                        float injurySeverity = targetPawn.health.hediffSet.hediffs
-                            .OfType<Hediff_Injury>()
-                            .Where(injury => injury.CanHealNaturally())
-                            .Sum(injury => injury.Severity);
-
-                        if (minSeverity != 0)
-                        {
-                            if (injurySeverity >= minSeverity)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }
-                        else
-                        {
-                            if (injurySeverity != 0)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
@@ -1325,36 +1326,22 @@ namespace TorannMagic
 
         public static Pawn FindNearbyInjuredPawnOther(Pawn pawn, int radius, float minSeverity)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !TM_Calc.IsUndead(targetPawn) && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction)
+                if (targetPawn != null && targetPawn != pawn && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius
+                    && !TM_Calc.IsUndead(targetPawn))
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius && targetPawn != pawn)
+                    float injurySeverity = SumNaturalHealableInjurySeverity(targetPawn);
+                    if (minSeverity != 0 ? injurySeverity >= minSeverity : injurySeverity != 0)
                     {
-                        float injurySeverity = targetPawn.health.hediffSet.hediffs
-                            .OfType<Hediff_Injury>()
-                            .Where(injury => injury.CanHealNaturally())
-                            .Sum(injury => injury.Severity);
-
-                        if (minSeverity != 0)
-                        {
-                            if (injurySeverity >= minSeverity)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }
-                        else
-                        {
-                            if (injurySeverity != 0)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }                        
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
@@ -1363,35 +1350,22 @@ namespace TorannMagic
 
         public static Pawn FindNearbyPermanentlyInjuredPawn(Pawn pawn, int radius, float minSeverity)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !TM_Calc.IsUndead(targetPawn) && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius
+                    && !TM_Calc.IsUndead(targetPawn))
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                    float injurySeverity = SumPermanentInjurySeverity(targetPawn);
+                    if (minSeverity != 0 ? injurySeverity >= minSeverity : injurySeverity != 0)
                     {
-                        float injurySeverity = targetPawn.health.hediffSet.hediffs
-                            .OfType<Hediff_Injury>()
-                            .Where(injury => injury.IsPermanent())
-                            .Sum(injury => injury.Severity);
-                        if (minSeverity != 0)
-                        {
-                            if (injurySeverity >= minSeverity)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }
-                        else
-                        {
-                            if (injurySeverity != 0)
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                        }                        
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
@@ -1400,24 +1374,37 @@ namespace TorannMagic
 
         public static Pawn FindNearbyAfflictedPawn(Pawn pawn, int radius, List<string> validAfflictionDefnames)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                    List<Hediff> hediffs = targetPawn.health.hediffSet.hediffs;
+                    bool match = false;
+                    for (int h = 0; h < hediffs.Count && !match; h++)
                     {
-                        if (targetPawn.health.hediffSet.hediffs.Any(hediff =>
-                                (hediff.def.isBad || hediff.def.makesSickThought)
-                                && validAfflictionDefnames.Any(name => hediff.def.defName.Contains(name))))
+                        HediffDef hDef = hediffs[h].def;
+                        if (hDef.isBad || hDef.makesSickThought)
                         {
-                            pawnList.Add(targetPawn);
-
+                            for (int n = 0; n < validAfflictionDefnames.Count; n++)
+                            {
+                                if (hDef.defName.Contains(validAfflictionDefnames[n]))
+                                {
+                                    match = true;
+                                    break;
+                                }
+                            }
                         }
+                    }
+                    if (match)
+                    {
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
@@ -1447,58 +1434,64 @@ namespace TorannMagic
 
         public static Pawn FindNearbyAfflictedPawnAny(Pawn pawn, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                    List<Hediff> hediffs = targetPawn.health.hediffSet.hediffs;
+                    for (int h = 0; h < hediffs.Count; h++)
                     {
-                        if (targetPawn.health.hediffSet.hediffs.Any(hediff =>
-                                hediff.def.defName == "BloodRot"
-                                || (
-                                    hediff.def.PossibleToDevelopImmunityNaturally()
-                                    && (hediff.def.isBad || hediff.def.makesSickThought)
-                                )))
+                        HediffDef hDef = hediffs[h].def;
+                        if (hDef.defName == "BloodRot" || ((hDef.isBad || hDef.makesSickThought) && hDef.PossibleToDevelopImmunityNaturally()))
                         {
                             pawnList.Add(targetPawn);
-                        }                            
+                            break;
+                        }
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                //Log.Message("returning pawn list containing " + pawnList.RandomElement().LabelShort);
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static Pawn FindNearbyAddictedPawn(Pawn pawn, int radius, List<string> validAddictionDefnames)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance.autocastAnimals;
 
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && targetPawn.Faction != null && targetPawn.Faction == pawn.Faction
+                    && (targetPawn.RaceProps.Humanlike || allowAnimals)
+                    && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
                 {
-                    
-                    if ((targetPawn.RaceProps.Humanlike || ModOptions.Settings.Instance.autocastAnimals) && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius)
+                    List<Hediff> hediffs = targetPawn.health.hediffSet.hediffs;
+                    bool match = false;
+                    for (int h = 0; h < hediffs.Count && !match; h++)
                     {
-                        if (targetPawn.health.hediffSet.hediffs.OfType<Hediff_Addiction>().Any(addiction =>
-                                validAddictionDefnames.Any(name => addiction.Chemical.defName.Contains(name))))
+                        if (hediffs[h] is Hediff_Addiction addiction && addiction.Chemical != null)
                         {
-                            pawnList.Add(targetPawn);
+                            for (int n = 0; n < validAddictionDefnames.Count; n++)
+                            {
+                                if (addiction.Chemical.defName.Contains(validAddictionDefnames[n]))
+                                {
+                                    match = true;
+                                    break;
+                                }
+                            }
                         }
+                    }
+                    if (match)
+                    {
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
@@ -1513,65 +1506,45 @@ namespace TorannMagic
 
         public static Pawn FindNearbyEnemy(IntVec3 position, Map map, Faction faction, float radius, float minRange)
         {
+            if (map == null) return null;
             List<Pawn> pawnList = new List<Pawn>();
-            if (map != null)
+            IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < mapPawns.Count; i++)
             {
-                List<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned.ToList();                
-                Pawn targetPawn = null;
-                pawnList.Clear();
-                for (int i = 0; i < mapPawns.Count; i++)
+                Pawn targetPawn = mapPawns[i];
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                 {
-                    targetPawn = mapPawns[i];
-                    if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
+                    if (targetPawn.Position != position && !targetPawn.IsPrisoner && targetPawn.Faction.HostileTo(faction))
                     {
-                        if (targetPawn.Position != position && targetPawn.Faction.HostileTo(faction) && !targetPawn.IsPrisoner && (position - targetPawn.Position).LengthHorizontal <= radius && (position - targetPawn.Position).LengthHorizontal > minRange)
+                        float dist = (position - targetPawn.Position).LengthHorizontal;
+                        if (dist <= radius && dist > minRange)
                         {
                             pawnList.Add(targetPawn);
-                            targetPawn = null;
-                        }
-                        else
-                        {
-                            targetPawn = null;
                         }
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                //Log.Message("returning a pawn");
-                return pawnList.RandomElement();
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
         public static List<Pawn> FindPawnsNearTarget(Pawn pawn, int radius, IntVec3 targetCell, bool hostile)
         {
             if (!pawn.DestroyedOrNull() && pawn.Spawned && pawn.Map != null)
             {
-                List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+                IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
                 List<Pawn> pawnList = new List<Pawn>();
-                Pawn targetPawn = null;
-                pawnList.Clear();
                 for (int i = 0; i < mapPawns.Count; i++)
                 {
-                    targetPawn = mapPawns[i];
-                    if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
+                    Pawn targetPawn = mapPawns[i];
+                    if (targetPawn != null && targetPawn != pawn && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                     {
-                        if (targetPawn != pawn && (targetCell - targetPawn.Position).LengthHorizontal <= radius)
+                        if ((targetCell - targetPawn.Position).LengthHorizontal <= radius)
                         {
-                            if (hostile && targetPawn.HostileTo(pawn.Faction))
-                            {
-                                pawnList.Add(targetPawn);
-                            }
-                            else if (!hostile && !targetPawn.HostileTo(pawn.Faction))
+                            if (hostile ? targetPawn.HostileTo(pawn.Faction) : !targetPawn.HostileTo(pawn.Faction))
                             {
                                 pawnList.Add(targetPawn);
                             }
                         }
-                        targetPawn = null;
                     }
                 }
                 if (pawnList.Count > 0)
@@ -1654,7 +1627,7 @@ namespace TorannMagic
 
         public static Thing FindNearbyDamagedThing(Pawn pawn, int radius)
         {
-            List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
             List<Thing> thingList = new List<Thing>();
 
             for (int i = 0; i < mapPawns.Count; i++)
@@ -1662,32 +1635,22 @@ namespace TorannMagic
                 Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && targetPawn.Spawned && !targetPawn.Dead && !targetPawn.Destroyed)
                 {
-                    //Log.Message("evaluating targetpawn " + targetPawn.LabelShort);
-                    //Log.Message("pawn faction is " + targetPawn.Faction);
-                    //Log.Message("pawn position is " + targetPawn.Position);
-                    //Log.Message("pawn is robot: " + TM_Calc.IsRobotPawn(targetPawn));
                     if (targetPawn.Faction != null && targetPawn.Faction == pawn.Faction && (pawn.Position - targetPawn.Position).LengthHorizontal <= radius && TM_Calc.IsRobotPawn(targetPawn))
                     {
-                        float injurySeverity = targetPawn.health.hediffSet.hediffs
-                            .OfType<Hediff_Injury>()
-                            .Where(injury => injury.CanHealNaturally())
-                            .Sum(injury => injury.Severity);
-
-                        if (injurySeverity != 0)
+                        if (SumNaturalHealableInjurySeverity(targetPawn) != 0)
                         {
-                            thingList.Add(targetPawn as Thing);
+                            thingList.Add(targetPawn);
                         }
                     }
-                    targetPawn = null;                    
                 }
             }
 
             List<Thing> damagedBuildings = FindNearbyDamagedBuildings(pawn, radius);
-            if(damagedBuildings != null && damagedBuildings.Count > 0)
+            if (damagedBuildings != null && damagedBuildings.Count > 0)
             {
-                foreach(Thing t in damagedBuildings)
+                for (int i = 0; i < damagedBuildings.Count; i++)
                 {
-                    thingList.Add(t);
+                    thingList.Add(damagedBuildings[i]);
                 }
             }
 
@@ -1696,108 +1659,53 @@ namespace TorannMagic
 
         public static List<Pawn> FindAllPawnsAround(Map map, IntVec3 center, float radius, Faction faction = null, bool sameFaction = false)
         {
-            List<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
             List<Pawn> pawnList = new List<Pawn>();
-            Pawn targetPawn = null;
-            pawnList.Clear();
             for (int i = 0; i < mapPawns.Count; i++)
             {
-                targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed)
-                {                    
+                Pawn targetPawn = mapPawns[i];
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && (targetPawn.Position - center).LengthHorizontal <= radius)
+                {
                     if (faction != null && !sameFaction)
-                    {                        
-                        if ((targetPawn.Position - center).LengthHorizontal <= radius)
+                    {
+                        if (targetPawn.Faction == null || targetPawn.Faction != faction)
                         {
-                            if (targetPawn.Faction != null)
-                            {
-                                if (targetPawn.Faction != faction)
-                                {
-                                    pawnList.Add(targetPawn);
-                                    targetPawn = null;
-                                }
-                                else
-                                {
-                                    targetPawn = null;
-                                }
-                            }
-                            else
-                            {
-                                pawnList.Add(targetPawn);
-                                targetPawn = null;
-                            }
-                        }
-                        else
-                        {
-                            targetPawn = null;
+                            pawnList.Add(targetPawn);
                         }
                     }
-                    else if(faction != null && sameFaction)
-                    {                        
-                        if (targetPawn.Faction != null && targetPawn.Faction == faction && (targetPawn.Position - center).LengthHorizontal <= radius)
+                    else if (faction != null && sameFaction)
+                    {
+                        if (targetPawn.Faction == faction && !targetPawn.IsQuestLodger() && !targetPawn.IsQuestHelper())
                         {
-                            if (!targetPawn.IsQuestLodger() && !targetPawn.IsQuestHelper())
-                            {
-                                pawnList.Add(targetPawn);
-                            } 
-                            targetPawn = null;
-                        }
-                        else
-                        {
-                            targetPawn = null;
+                            pawnList.Add(targetPawn);
                         }
                     }
                     else
                     {
-                        if((targetPawn.Position - center).LengthHorizontal <= radius)
-                        {
-                            pawnList.Add(targetPawn);
-                            targetPawn = null;
-                        }
-                        else
-                        {
-                            targetPawn = null;
-                        }
+                        pawnList.Add(targetPawn);
                     }
                 }
             }
-            if (pawnList.Count > 0)
-            {
-                return pawnList;
-            }
-            else
-            {
-                return null;
-            }
+            return pawnList.Count > 0 ? pawnList : null;
         }
 
         public static Pawn FindNearestEnemy(Map map, IntVec3 position, Faction faction, bool dead = false, bool downed = false)
         {
             Pawn closest = null;
             float closestDistance = 1000f;
-            List<Pawn> allPawns = map.mapPawns.AllPawnsSpawned.ToList();
-            foreach(Pawn p in allPawns)
+            IReadOnlyList<Pawn> allPawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < allPawns.Count; i++)
             {
-                if(!p.DestroyedOrNull())
+                Pawn p = allPawns[i];
+                if (!p.DestroyedOrNull())
                 {
-                    if(p.Dead && !dead)
-                    {
-                        continue;
-                    }
-                    if(p.Downed && !downed)
-                    {
-                        continue;
-                    }
-                    if(!p.Faction.HostileTo(faction))
-                    {
-                        continue;
-                    }
-                    if((p.Position - position).LengthHorizontal > closestDistance)
-                    {
-                        continue;
-                    }
+                    if (p.Dead && !dead) continue;
+                    if (p.Downed && !downed) continue;
+                    if (!p.Faction.HostileTo(faction)) continue;
+                    float dist = (p.Position - position).LengthHorizontal;
+                    if (dist > closestDistance) continue;
                     closest = p;
-                    closestDistance = (p.Position - position).LengthHorizontal;
+                    closestDistance = dist;
                 }
             }
             return closest;
@@ -1806,15 +1714,14 @@ namespace TorannMagic
         public static List<Pawn> FindAllHostilePawnsAround(Map map, IntVec3 center, float radius, Faction faction)
         {
             List<Pawn> tmpList = FindAllPawnsAround(map, center, radius);
-            if(tmpList != null && tmpList.Count > 0)
+            if (tmpList != null && tmpList.Count > 0)
             {
                 List<Pawn> enemyList = new List<Pawn>();
-                enemyList.Clear();
-                foreach(Pawn p in tmpList)
+                for (int i = 0; i < tmpList.Count; i++)
                 {
-                    if(p.HostileTo(faction))
+                    if (tmpList[i].HostileTo(faction))
                     {
-                        enemyList.Add(p);
+                        enemyList.Add(tmpList[i]);
                     }
                 }
                 return enemyList;
@@ -1824,22 +1731,18 @@ namespace TorannMagic
 
         public static Building FindNearestWall(Map map, IntVec3 center, Faction faction = null)
         {
-            List<Thing> mapBuildings = map.listerThings.AllThings.Where((Thing x) => x is Building && (x.Position - center).LengthHorizontal <= 1.4f).ToList();
-            if(mapBuildings != null && mapBuildings.Count > 0 )
+            if (map == null) return null;
+            int cellCount = GenRadial.NumCellsInRadius(1.4f);
+            for (int i = 0; i < cellCount; i++)
             {
-                foreach(Thing t in mapBuildings)
+                IntVec3 c = center + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || (c - center).LengthHorizontal > 1.4f) continue;
+                List<Thing> cellThings = c.GetThingList(map);
+                for (int j = 0; j < cellThings.Count; j++)
                 {
-                    Building b = t as Building;
-                    if(TM_Calc.IsWall(t))
+                    if (cellThings[j] is Building b && TM_Calc.IsWall(b))
                     {
-                        if(faction != null)
-                        {
-                            if (faction == b.Faction)
-                            {
-                                return b;
-                            }
-                        }
-                        else
+                        if (faction == null || faction == b.Faction)
                         {
                             return b;
                         }
@@ -1858,6 +1761,7 @@ namespace TorannMagic
         internal static Thing FindTransmutationSource(IntVec3 cell, Pawn enchanter, Pawn owner, Thing selected,
             out bool flagRawResource, out bool flagStuffItem, out bool flagNoStuffItem, out bool flagNutrition, out bool flagCorpse, bool manualCast)
         {
+            if (selected is Building || selected is Pawn) selected = null;
             int verVal = owner.GetCompAbilityUserMagic().MagicData.MagicPowerSkill_Transmutate.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Transmutate_ver").level;
 
             List<Thing> thingList = cell.GetThingList(enchanter.Map);
@@ -2288,7 +2192,7 @@ namespace TorannMagic
             orbs.Clear();
             if (pawn.Map != null)
             {
-                List<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned.ToList();
+                IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < mapPawns.Count; i++)
                 {
                     if (mapPawns[i].RaceProps.Humanlike && mapPawns[i].apparel != null && mapPawns[i].Faction == pawn.Faction && mapPawns[i].apparel.WornApparelCount > 0)
@@ -2365,7 +2269,9 @@ namespace TorannMagic
             }
             else
             {
-                if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.Gladiator) && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                ClassProgression.ClassIdentity.TryGetState(targetPawn, out var targetState);
+                bool canViolence = caster.story?.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent;
+                if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Gladiator) || targetState?.Find("rwom.gladiator") != null) && canViolence)
                 {                    
                     int rnd = Rand.RangeInclusive(0, 1);
                     if (rnd == 0)
@@ -2393,7 +2299,7 @@ namespace TorannMagic
                         tempAbility = TorannMagicDefOf.TM_Whirlwind;
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Sniper) && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Sniper) || targetState?.Find("rwom.sniper") != null) && canViolence)
                 {
                     int rnd = Rand.RangeInclusive(0, 2);
                     if (rnd == 0)
@@ -2426,7 +2332,7 @@ namespace TorannMagic
                     }
 
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer) && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer) || ClassProgression.BladeCareer.Path(targetPawn) != null) && canViolence)
                 {
                     int rnd = Rand.RangeInclusive(0, 2);
                     if (rnd == 0)
@@ -2458,7 +2364,7 @@ namespace TorannMagic
                         tempAbility = TorannMagicDefOf.TM_BladeSpin;
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.Ranger) && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                else if ((targetPawn.story.traits.HasTrait(TorannMagicDefOf.Ranger) || targetState?.Find("rwom.ranger") != null) && canViolence)
                 {
                     int rnd = Rand.RangeInclusive(0, 1);
                     if (rnd == 0)
@@ -2486,10 +2392,10 @@ namespace TorannMagic
                         tempAbility = TorannMagicDefOf.TM_PoisonTrap;
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Psionic))
+                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Psionic) || ClassProgression.PsionicMartialPath.Path(targetPawn) != null)
                 {
                     int rnd = Rand.RangeInclusive(0, 3);
-                    if ((rnd == 0 || rnd == 3) && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                    if ((rnd == 0 || rnd == 3) && canViolence)
                     {
                         int level = mightPawn.MightData.MightPowersP[1].level;
                         caster.GetCompAbilityUserMight().MightData.MightPowersP[1].level = level;
@@ -2509,7 +2415,7 @@ namespace TorannMagic
                                 break;
                         }
                     }
-                    else if (rnd == 1 && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                    else if (rnd == 1 && canViolence)
                     {
                         tempAbility = TorannMagicDefOf.TM_PsionicDash;
                     }
@@ -2528,10 +2434,10 @@ namespace TorannMagic
                         }
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.DeathKnight))
+                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.DeathKnight) || ClassProgression.DeathKnightMartialPath.IsKnight(targetPawn))
                 {
                     int rnd = Rand.RangeInclusive(1, 2);
-                    if (rnd == 1 || caster.story.DisabledWorkTagsBackstoryAndTraits == WorkTags.Violent)
+                    if (rnd == 1 || !canViolence)
                     {
                         tempAbility = TorannMagicDefOf.TM_WaveOfFear;
                     }
@@ -2556,7 +2462,7 @@ namespace TorannMagic
                         }
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Monk))
+                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Monk) || ClassProgression.MonkMartialPath.Path(targetPawn) != null)
                 {
                     int rnd = Rand.RangeInclusive(3, 5);
                     if (rnd == 3)
@@ -2572,7 +2478,7 @@ namespace TorannMagic
                         tempAbility = TorannMagicDefOf.TM_ThunderStrike;
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Commander))
+                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_Commander) || targetState?.Find("rwom.commander") != null)
                 {
                     int rnd = Rand.RangeInclusive(3, 5);
                     if (rnd == 3)
@@ -2636,10 +2542,10 @@ namespace TorannMagic
                         }
                     }
                 }
-                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier))
+                else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier) || targetState?.Find("rwom.supersoldier") != null)
                 {
                     int rnd = Rand.RangeInclusive(0, 1);
-                    if (rnd == 0 && caster.story.DisabledWorkTagsBackstoryAndTraits != WorkTags.Violent)
+                    if (rnd == 0 && canViolence)
                     {
                         tempAbility = TorannMagicDefOf.TM_60mmMortar;
                     }
@@ -2651,6 +2557,26 @@ namespace TorannMagic
                 else if (targetPawn.story.traits.HasTrait(TorannMagicDefOf.Faceless))
                 {
 
+                }
+
+                if (tempAbility == null && targetState != null && mightPawn?.ExistingMightData != null && casterComp?.MightData != null)
+                {
+                    var candidates = mightPawn.ExistingMightData.AllMightPowers.Where(p =>
+                        p?.learned == true
+                        && p.TMabilityDefs?.FirstOrDefault() is TMAbilityDef root
+                        && root.canCopy
+                        && root.shouldInitialize
+                        && (canViolence || (p.abilityDef as TMAbilityDef)?.MainVerb?.isViolent != true)
+                        && !casterComp.MightData.AllMightPowers.Any(k => k?.learned == true && k.TMabilityDefs.Contains(root)))
+                        .ToList();
+                    if (candidates.Count > 0)
+                    {
+                        var selected = candidates.RandomElement();
+                        var root = selected.TMabilityDefs[0];
+                        var recipient = casterComp.MightData.AllMightPowers.FirstOrDefault(p => p?.TMabilityDefs?.Contains(root) == true);
+                        if (recipient != null) recipient.level = selected.level;
+                        tempAbility = selected.abilityDef as TMAbilityDef;
+                    }
                 }
             }
             return tempAbility;
@@ -3505,13 +3431,14 @@ namespace TorannMagic
                 if (canCopy && mimicComp != null && mimicComp.IsMightUser && ability == mimicComp.mimicAbility)
                 {
                     string mimicLabel = "TM_Mimic" + suffix;
-                    level = mimicComp.MightData.MightPowerSkill_Mimic.FirstOrDefault((MightPowerSkill x) => x.label == mimicLabel).level;
+                    int mimicLevel = mimicComp.MightData.MightPowerSkill_Mimic.FirstOrDefault((MightPowerSkill x) => x.label == mimicLabel)?.level ?? 0;
+                    if (mimicLevel > level) level = mimicLevel;
                 }
                 int ftLevel = 0;
                 if (suffix == "_pwr" || suffix == "_ver")
                 {
                     string ftLabel = "TM_FieldTraining" + suffix;
-                    ftLevel = (int)(comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == ftLabel).level);
+                    ftLevel = comp.MightData.MightPowerSkill_FieldTraining.FirstOrDefault((MightPowerSkill x) => x.label == ftLabel)?.level ?? 0;
                     if (ftLevel >= 13)
                     {
                         level = level >= 2 ? level : 2;
@@ -3522,7 +3449,7 @@ namespace TorannMagic
                     }
                 }
                 
-                if (ModOptions.Settings.Instance.AIHardMode && !caster.IsColonist)
+                if (ModOptions.Settings.Instance?.AIHardMode == true && !caster.IsColonist)
                 {
                     level = 3;
                 }
@@ -3597,17 +3524,18 @@ namespace TorannMagic
                 if (canCopy && mimicComp != null && mimicComp.IsMightUser && ability == mimicComp.mimicAbility)
                 {
                     string mimicLabel = "TM_Mimic" + suffix;
-                    level = mimicComp.MightData.MightPowerSkill_Mimic.FirstOrDefault((MightPowerSkill x) => x.label == mimicLabel).level;
+                    int mimicLevel = mimicComp.MightData.MightPowerSkill_Mimic.FirstOrDefault((MightPowerSkill x) => x.label == mimicLabel)?.level ?? 0;
+                    if (mimicLevel > level) level = mimicLevel;
                 }
                 int cantripLevel = 0;
                 if (suffix == "_pwr" || suffix == "_ver")
                 {
                     string cantripLabel = "TM_Cantrips" + suffix;
-                    cantripLevel = (int)((comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == cantripLabel).level) / 5);
+                    cantripLevel = (comp.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == cantripLabel)?.level ?? 0) / 5;
                 }
                 level = cantripLevel > level ? cantripLevel : level;
                 
-                if (ModOptions.Settings.Instance.AIHardMode && !caster.IsColonist)
+                if (ModOptions.Settings.Instance?.AIHardMode == true && !caster.IsColonist)
                 {
                     level = 3;
                 }
@@ -4687,24 +4615,25 @@ namespace TorannMagic
                 }
                 else if (autocasting.GetTargetType == typeof(Building))
                 {
-                    IEnumerable<Building> nearbyThings = from x in caster.Map.listerThings.AllThings
-                                                               where (x.GetType() == typeof(Building) && (x.Position - caster.Position).LengthHorizontal >= autocasting.minRange &&
-                                                               autocasting.maxRange > 0 ? (x.Position - caster.Position).LengthHorizontal <= autocasting.maxRange : true)
-                                                               select x as Building;
+                    List<Thing> buildings = caster.Map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
                     List<Building> potentialBuildings = new List<Building>();
-                    potentialBuildings.Clear();
-                    foreach (Building p in nearbyThings)
+                    for (int i = 0; i < buildings.Count; i++)
                     {
-                        if (p.Faction == null)
+                        if (buildings[i] is Building p && p.GetType() == typeof(Building))
                         {
-                            if (autocasting.targetNeutral)
+                            float dist = (p.Position - caster.Position).LengthHorizontal;
+                            if (dist < autocasting.minRange || (autocasting.maxRange > 0 && dist > autocasting.maxRange))
                             {
-                                potentialBuildings.Add(p);
+                                continue;
                             }
-                        }
-                        else
-                        {
-                            if (p.Faction != caster.Faction)
+                            if (p.Faction == null)
+                            {
+                                if (autocasting.targetNeutral)
+                                {
+                                    potentialBuildings.Add(p);
+                                }
+                            }
+                            else if (p.Faction != caster.Faction)
                             {
                                 if (autocasting.targetNeutral && !p.Faction.HostileTo(caster.Faction))
                                 {
@@ -4725,32 +4654,77 @@ namespace TorannMagic
                 }
                 else if (autocasting.GetTargetType == typeof(Corpse))
                 {
-                    IEnumerable<Corpse> nearbyThings = from x in caster.Map.listerThings.AllThings.OfType<Corpse>()
-                                                               where ((x.Position - caster.Position).LengthHorizontal >= autocasting.minRange &&
-                                                               autocasting.maxRange > 0 ? (x.Position - caster.Position).LengthHorizontal <= autocasting.maxRange : true)
-                                                               select x as Corpse;
-
-                    target = nearbyThings?.Count() > 0 ? nearbyThings.RandomElement() : null;
+                    List<Thing> corpses = caster.Map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                    List<Corpse> potentialCorpses = new List<Corpse>();
+                    for (int i = 0; i < corpses.Count; i++)
+                    {
+                        if (corpses[i] is Corpse c)
+                        {
+                            float dist = (c.Position - caster.Position).LengthHorizontal;
+                            if (dist >= autocasting.minRange && (autocasting.maxRange <= 0 || dist <= autocasting.maxRange))
+                            {
+                                potentialCorpses.Add(c);
+                            }
+                        }
+                    }
+                    target = potentialCorpses.Count > 0 ? potentialCorpses.RandomElement() : null;
                 }
                 else if (autocasting.GetTargetType == typeof(ThingWithComps))
                 {
-                    IEnumerable<ThingWithComps> nearbyThings = from x in caster.Map.listerThings.AllThings
-                                                      where (x.GetType() == typeof(ThingWithComps) && (x.Position - caster.Position).LengthHorizontal >= autocasting.minRange &&
-                                                      autocasting.maxRange > 0 ? (x.Position - caster.Position).LengthHorizontal <= autocasting.maxRange : true &&
-                                                      autocasting.includeSelf ? true : x != caster)
-                                                      select x as ThingWithComps;
-                    target = nearbyThings?.Count() > 0 ? nearbyThings.RandomElement() : null;
+                    List<Thing> candidates = new List<Thing>();
+                    if (autocasting.maxRange > 0 && autocasting.maxRange <= 28)
+                    {
+                        CollectThingsInRadius(caster.Map, caster.Position, autocasting.maxRange, candidates,
+                            x => x.GetType() == typeof(ThingWithComps)
+                                && (x.Position - caster.Position).LengthHorizontal >= autocasting.minRange
+                                && (autocasting.includeSelf || x != caster));
+                    }
+                    else
+                    {
+                        List<Thing> all = caster.Map.listerThings.AllThings;
+                        for (int i = 0; i < all.Count; i++)
+                        {
+                            Thing x = all[i];
+                            if (x.GetType() == typeof(ThingWithComps) && (autocasting.includeSelf || x != caster))
+                            {
+                                float dist = (x.Position - caster.Position).LengthHorizontal;
+                                if (dist >= autocasting.minRange && (autocasting.maxRange <= 0 || dist <= autocasting.maxRange))
+                                {
+                                    candidates.Add(x);
+                                }
+                            }
+                        }
+                    }
+                    target = candidates.Count > 0 ? (ThingWithComps)candidates.RandomElement() : null;
                 }
                 else
                 {
-                    IEnumerable<Thing> nearbyThings = from x in caster.Map.listerThings.AllThings
-                                                      where ((x.Position - caster.Position).LengthHorizontal >= autocasting.minRange &&
-                                                      autocasting.maxRange > 0 ? (x.Position - caster.Position).LengthHorizontal <= autocasting.maxRange : true &&
-                                                      autocasting.includeSelf ? true : x != caster)
-                                                      select x;
-                    target = nearbyThings?.Count() > 0 ? nearbyThings.RandomElement() : null;
+                    List<Thing> candidates = new List<Thing>();
+                    if (autocasting.maxRange > 0 && autocasting.maxRange <= 28)
+                    {
+                        CollectThingsInRadius(caster.Map, caster.Position, autocasting.maxRange, candidates,
+                            x => (x.Position - caster.Position).LengthHorizontal >= autocasting.minRange
+                                && (autocasting.includeSelf || x != caster));
+                    }
+                    else
+                    {
+                        List<Thing> all = caster.Map.listerThings.AllThings;
+                        for (int i = 0; i < all.Count; i++)
+                        {
+                            Thing x = all[i];
+                            if (autocasting.includeSelf || x != caster)
+                            {
+                                float dist = (x.Position - caster.Position).LengthHorizontal;
+                                if (dist >= autocasting.minRange && (autocasting.maxRange <= 0 || dist <= autocasting.maxRange))
+                                {
+                                    candidates.Add(x);
+                                }
+                            }
+                        }
+                    }
+                    target = candidates.Count > 0 ? candidates.RandomElement() : null;
                 }
-                
+
             }
             else if (autocasting.type == AutocastType.OnCell && potentialTarget.IsValid)
             {
@@ -4765,45 +4739,39 @@ namespace TorannMagic
         public static List<Building> FindConnectedWalls(Building start, float maxAllowedDistance = 1.4f, float maxDistanceFromStart = 50, bool matchFaction = true)
         {
             Map map = start.Map;
-            List<Building> connectedBuildings = new List<Building>();
-            connectedBuildings.Clear();
-            connectedBuildings.Add(start);
-            List<Building> newBuildings = new List<Building>();
-            newBuildings.Clear();
-            newBuildings.Add(start);
-            //List<Building> lastList = new List<Building>();
-            //lastList.Clear();
-            //lastList.Add(start);
-            IEnumerable<Building> allThings = from def in map.listerThings.AllThings
-                                       where (def is Building && TM_Calc.IsWall(def) && (def.Position - start.Position).LengthHorizontal <= maxDistanceFromStart)
-                                       select def as Building;
-            List <Building> addedBuilding = new List<Building>();
-            for (int i = 0; i < 200; i++)
-            {                
-                addedBuilding.Clear();
-                foreach (Building b in newBuildings)
+            List<Building> connectedBuildings = new List<Building> { start };
+            if (map == null) return connectedBuildings;
+
+            HashSet<Building> visited = new HashSet<Building> { start };
+            Queue<Building> frontier = new Queue<Building>();
+            frontier.Enqueue(start);
+            int neighborCells = GenRadial.NumCellsInRadius(maxAllowedDistance);
+            int waves = 0;
+
+            while (frontier.Count > 0 && waves < 200)
+            {
+                int waveSize = frontier.Count;
+                waves++;
+                for (int w = 0; w < waveSize; w++)
                 {
-                    foreach (Building t in allThings)
+                    Building b = frontier.Dequeue();
+                    for (int i = 0; i < neighborCells; i++)
                     {
-                        if ((t.Position - b.Position).LengthHorizontal <= maxAllowedDistance && !connectedBuildings.Contains(t))
+                        IntVec3 c = b.Position + GenRadial.RadialPattern[i];
+                        if (!c.InBounds(map) || (c - b.Position).LengthHorizontal > maxAllowedDistance) continue;
+                        if ((c - start.Position).LengthHorizontal > maxDistanceFromStart) continue;
+                        List<Thing> cellThings = c.GetThingList(map);
+                        for (int j = 0; j < cellThings.Count; j++)
                         {
-                            connectedBuildings.Add(t);
-                            addedBuilding.Add(t);
+                            if (cellThings[j] is Building t && t.Position == c && TM_Calc.IsWall(t) && (t.Position - start.Position).LengthHorizontal <= maxDistanceFromStart && visited.Add(t))
+                            {
+                                connectedBuildings.Add(t);
+                                frontier.Enqueue(t);
+                            }
                         }
                     }
-                    //IEnumerable<Building> tmpList = allThings.Except(connectedBuildings);
-                    //allThings = tmpList;
-                }
-                //lastList.Clear();
-                //lastList.AddRange(newBuildings);
-                newBuildings.Clear();
-                newBuildings.AddRange(addedBuilding);
-                if(newBuildings.Count <= 0)
-                {
-                    break;
                 }
             }
-            //Log.Message("there are " + connectedBuildings.Count + " connected wall segments");
             return connectedBuildings;
         }
 

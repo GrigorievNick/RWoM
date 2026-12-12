@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspect_LucidEcho.label>аспект духа: чистое эхо</TM_SpiritAspect_LucidEcho.label>
+  <TM_SpiritAspect_LucidEcho.description>Ясная, уравновешенная душа без крайних искажений. Даёт +15 к максимуму духовной энергии и +10% к скорости обучения.</TM_SpiritAspect_LucidEcho.description>
+  <TM_SpiritAspect_Dreamer.label>аспект духа: сновидец</TM_SpiritAspect_Dreamer.label>
+  <TM_SpiritAspect_Dreamer.description>Умиротворённый дух, парящий в спокойных снах. Укрепляет рассудок (-8% к порогу нервного срыва, -50% к пси-чувствительности) и открывает «Безмятежное касание».</TM_SpiritAspect_Dreamer.description>
+  <TM_SpiritAspect_Guardian.label>аспект духа: хранитель</TM_SpiritAspect_Guardian.label>
+  <TM_SpiritAspect_Guardian.description>Душа-защитник предков. Ускоряет и улучшает лечение (+15% скорость, +10% качество перевязки), снижает входящий урон на 20% и открывает «Эфирное исцеление».</TM_SpiritAspect_Guardian.description>
+  <TM_SpiritAspect_WildSpirit.label>аспект духа: дикий дух</TM_SpiritAspect_WildSpirit.label>
+  <TM_SpiritAspect_WildSpirit.description>Стремительный дух, единый с дикой природой. Повышает скорость движения (+12%), работу с растениями (+20%) и обращение с животными (+25%), открывает «Зов призрачного волка».</TM_SpiritAspect_WildSpirit.description>
+  <TM_SpiritAspect_RestlessWraith.label>аспект духа: мятежный призрак</TM_SpiritAspect_RestlessWraith.label>
+  <TM_SpiritAspect_RestlessWraith.description>Мстительная душа, рождённая в битве или некромантии. Усиливает бой (+15% урон в ближнем бою, -10% задержка прицеливания) ценой мирного труда (-10% к скорости работы) и открывает «Жуткое присутствие».</TM_SpiritAspect_RestlessWraith.description>
+</LanguageData>

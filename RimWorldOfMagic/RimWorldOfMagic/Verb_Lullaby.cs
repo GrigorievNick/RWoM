@@ -13,7 +13,8 @@ namespace TorannMagic
             var map = CasterPawn?.Map;
             return map != null && target.IsValid && (!target.HasThing || target.Thing.Map == map)
                 && target.Cell.InBounds(map) && !target.Cell.Fogged(map)
-                && (root - target.Cell).LengthHorizontal < verbProps.range;
+                && (root - target.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this)
+                && (!Compatibility.AbilityTargeting.RequiresLineOfSight(this) || TryFindShootLineFromTo(root, target, out _));
         }
 
         protected override bool ApplyHostedEffect()

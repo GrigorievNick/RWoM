@@ -45,4 +45,6 @@ Tamaño del área: 10</TM_SootheAnimal_III.description>
   <TM_RegrowLimb.label>Rebrote</TM_RegrowLimb.label>
   <TM_RegrowLimb.description>Crea la Semilla de vida necesaria para hacer rebrotar partes del cuerpo. Las cirugías de rebrote solo aparecerán como opción cuando todos los componentes estén en zonas de almacenamiento: 1 Semilla de vida, pociones de maná y medicina; después selecciona la parte del cuerpo que quieres regenerar en la pestaña de cirugía del paciente. Asegúrate de que este druida (u otro con este hechizo) realice la cirugía y de que tenga 90 de maná o más en el momento de operar.</TM_RegrowLimb.description>
 
+  <TM_CallAnimalsSkill.label>Llamar animales</TM_CallAnimalsSkill.label>
+  <TM_CallAnimalsSkill.description>Invoca un pequeño grupo de animales salvajes hacia la ubicación del lanzador.</TM_CallAnimalsSkill.description>
 </LanguageData>

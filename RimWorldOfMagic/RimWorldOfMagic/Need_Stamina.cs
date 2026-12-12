@@ -76,6 +76,12 @@ namespace TorannMagic
             }
         }
 
+        private float EffectiveUpperClamp(CompAbilityUserMight comp)
+        {
+            float baseCap = (comp != null ? comp.maxSP : 1f) - ClassProgression.SpiritHostedStance.Cost(pawn, false);
+            return this.pawn?.ageTracker != null ? Mathf.Max(baseCap, this.MaxLevel) : baseCap;
+        }
+
         public override float CurLevel
         {
             get => base.CurLevel;
@@ -83,8 +89,7 @@ namespace TorannMagic
             {
                 // the might comp is added to pawns at runtime — see Need_Mana
                 CompAbilityUserMight comp = this.pawn?.GetCompAbilityUserMight();
-                float max = (comp != null ? comp.maxSP : 1f) - ClassProgression.SpiritHostedStance.Cost(pawn, false);
-                base.CurLevel = Mathf.Clamp(value, 0f, max);
+                base.CurLevel = Mathf.Clamp(value, 0f, Mathf.Max(0f, EffectiveUpperClamp(comp)));
             }
         }
 
@@ -94,7 +99,7 @@ namespace TorannMagic
             {
                 CompAbilityUserMight comp = this.pawn?.GetCompAbilityUserMight();
                 float maxSP = (comp != null ? comp.maxSP : 1f) - ClassProgression.SpiritHostedStance.Cost(pawn, false);
-                if (this.pawn.ageTracker.AgeBiologicalYears < 13)
+                if (this.pawn?.ageTracker != null && this.pawn.ageTracker.AgeBiologicalYears < 13)
                 {
                     maxSP -= (12f - this.pawn.ageTracker.AgeBiologicalYearsFloat) / 10f;
                 }
@@ -139,48 +144,26 @@ namespace TorannMagic
             this.threshPercents.Add((0.75f / this.MaxLevel));
         }
 
+        private float lastThreshMaxLevel = -1f;
+
         private void AdjustThresh()
         {
+            float max = this.MaxLevel;
+            if (max == lastThreshMaxLevel && this.threshPercents.Count > 0) return;
+            lastThreshMaxLevel = max;
             this.threshPercents.Clear();
-            this.threshPercents.Add((0.25f / this.MaxLevel));
-            this.threshPercents.Add((0.5f / this.MaxLevel));
-            this.threshPercents.Add((0.75f / this.MaxLevel));
-            if (this.MaxLevel > 1)
-            {
-                this.threshPercents.Add((1f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.25f)
-            {
-                this.threshPercents.Add((1.25f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.5f)
-            {
-                this.threshPercents.Add((1.5f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 1.75f)
-            {
-                this.threshPercents.Add((1.75f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 2f)
-            {
-                this.threshPercents.Add((2f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 2.5f)
-            {
-                this.threshPercents.Add((2.5f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 3f)
-            {
-                this.threshPercents.Add((3f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 4f)
-            {
-                this.threshPercents.Add((4f / this.MaxLevel));
-            }
-            if (this.MaxLevel > 5f)
-            {
-                this.threshPercents.Add((5f / this.MaxLevel));
-            }
+            this.threshPercents.Add((0.25f / max));
+            this.threshPercents.Add((0.5f / max));
+            this.threshPercents.Add((0.75f / max));
+            if (max > 1f) this.threshPercents.Add((1f / max));
+            if (max > 1.25f) this.threshPercents.Add((1.25f / max));
+            if (max > 1.5f) this.threshPercents.Add((1.5f / max));
+            if (max > 1.75f) this.threshPercents.Add((1.75f / max));
+            if (max > 2f) this.threshPercents.Add((2f / max));
+            if (max > 2.5f) this.threshPercents.Add((2.5f / max));
+            if (max > 3f) this.threshPercents.Add((3f / max));
+            if (max > 4f) this.threshPercents.Add((4f / max));
+            if (max > 5f) this.threshPercents.Add((5f / max));
         }
 
         public override void SetInitialLevel()
@@ -233,7 +216,7 @@ namespace TorannMagic
 
         public void UseMightPower(float amount)
         {
-            float max = this.pawn.GetCompAbilityUserMight().maxSP - ClassProgression.SpiritHostedStance.Cost(pawn, false);
+            float max = EffectiveUpperClamp(this.pawn?.GetCompAbilityUserMight());
             this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, Mathf.Max(0f, max));
         }
 

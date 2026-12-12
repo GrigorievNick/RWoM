@@ -8,4 +8,5 @@
   <TM_SpiritRainmaker.reportString>cambia el tiempo a través del cuerpo del huésped.</TM_SpiritRainmaker.reportString>
   <TM_SpiritRegrowLimb.reportString>creando una semilla de regeneración a través del huésped del espíritu.</TM_SpiritRegrowLimb.reportString>
   <TM_SpiritPoison.reportString>envenenando al objetivo a través del huésped del espíritu.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>llamando animales a través de un huésped espiritual.</TM_SpiritCallAnimalsSkill.reportString>
 </LanguageData>

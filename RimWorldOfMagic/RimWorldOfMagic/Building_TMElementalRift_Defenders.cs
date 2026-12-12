@@ -165,7 +165,7 @@ namespace TorannMagic
             if (this.rnd < 2) //earth
             {
                 //berserk random animal
-                List<Pawn> animalList = this.Map.mapPawns.AllPawnsSpawned.ToList();
+                IReadOnlyList<Pawn> animalList = this.Map.mapPawns.AllPawnsSpawned;
                 for (int i = 0; i < animalList.Count; i++)
                 {
                     int j = Rand.Range(0, animalList.Count);
@@ -339,7 +339,7 @@ namespace TorannMagic
         {
             //end conditions
             List<Pawn> elementalPawns = new List<Pawn>();
-            List<Pawn> pList = this.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> pList = this.Map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < pList.Count; i++)
             {
                 if (!pList[i].DestroyedOrNull() && !pList[i].Dead && pList[i].def.defName.Contains("Elemental") && pList[i].Faction == this.Faction)
@@ -429,10 +429,10 @@ namespace TorannMagic
             float leChance = 0.12f * riftChallenge * (difficultyMod*wealthMultiplier);            
 
             IntVec3 curCell;
-            IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(this.Position, 3, true);
-            for (int j = 0; j < targets.Count(); j++)
+            int cellCount = GenRadial.NumCellsInRadius(3f);
+            for (int j = 0; j < cellCount; j++)
             {
-                curCell = targets.ToArray<IntVec3>()[j];
+                curCell = this.Position + GenRadial.RadialPattern[j];
                 if (curCell.InBoundsWithNullCheck(this.Map) && curCell.IsValid && curCell.Walkable(this.Map))
                 {
                     SpawnThings rogueElemental = new SpawnThings();

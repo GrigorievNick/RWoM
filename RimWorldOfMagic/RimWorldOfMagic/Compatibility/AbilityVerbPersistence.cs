@@ -28,8 +28,9 @@ namespace TorannMagic.Compatibility
         private static readonly System.Reflection.FieldInfo VerbField = AccessTools.Field(typeof(PawnAbility),"verb");
         private sealed class SelfLoadState { public bool waiting; }
         private static readonly ConditionalWeakTable<Verse.AI.JobDriver,SelfLoadState> SelfLoads = new ConditionalWeakTable<Verse.AI.JobDriver,SelfLoadState>();
+        private static volatile int pendingSelfLoadsCount;
         internal static bool WaitingSelf(Verse.AI.JobDriver driver)
-            => driver != null && SelfLoads.TryGetValue(driver,out var state) && state.waiting;
+            => pendingSelfLoadsCount > 0 && driver != null && SelfLoads.TryGetValue(driver,out var state) && state.waiting;
 
         internal static bool DeferSelf(Verse.AI.JobDriver driver)
         {
@@ -40,14 +41,25 @@ namespace TorannMagic.Compatibility
             bool Saved(CompAbilityUser comp) => comp!=null && States.TryGetValue(comp,out var saved) &&
                 saved.verbs!=null && saved.verbs.Any(v=>ReferenceEquals(v?.verb,verb));
             if (!Saved(driver.pawn.GetCompAbilityUserMagic()) && !Saved(driver.pawn.GetCompAbilityUserMight())) return false;
-            SelfLoads.GetOrCreateValue(driver).waiting=true;
+            var state = SelfLoads.GetOrCreateValue(driver);
+            if (!state.waiting)
+            {
+                state.waiting = true;
+                System.Threading.Interlocked.Increment(ref pendingSelfLoadsCount);
+            }
             return true;
         }
 
         internal static void RestoreSelf(Verse.AI.JobDriver driver)
         {
             if (!WaitingSelf(driver)) return;
-            SelfLoads.GetOrCreateValue(driver).waiting=false;
+            var state = SelfLoads.GetOrCreateValue(driver);
+            if (state.waiting)
+            {
+                state.waiting = false;
+                int dec = System.Threading.Interlocked.Decrement(ref pendingSelfLoadsCount);
+                if (dec < 0) pendingSelfLoadsCount = 0;
+            }
             var pawn=driver.pawn;
             if (pawn?.jobs?.curDriver!=driver || pawn.CurJob!=driver.job) return;
             var verb=driver.job.verbToUse as Verb_UseAbility;

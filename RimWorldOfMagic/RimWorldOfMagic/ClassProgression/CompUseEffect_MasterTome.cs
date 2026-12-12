@@ -6,13 +6,29 @@ namespace TorannMagic.ClassProgression
     // A master tome is never a legacy class-granting book.
     public sealed class CompUseEffect_MasterTome : CompUseEffect
     {
+        private bool DirectEligible(Pawn pawn)
+            => WandererLessons.Accepts(pawn, parent) || ClassInitiation.CanUseMaster(pawn, parent, out _);
+
+        private bool SoulEligible(Pawn soul)
+            => soul != null && !ManaAllergy.HasManaAllergy(soul)
+                && ClassIdentity.TryGetState(soul, out var state) && state.Disciplines.Count > 0
+                && DirectEligible(soul);
+
+        private Pawn ResolveLearner(Pawn actor)
+        {
+            if (DirectEligible(actor)) return actor;
+            if (SpiritHostActivities.Soul(actor) is Pawn soul && SoulEligible(soul)) return soul;
+            return actor;
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
-            => WandererLessons.Accepts(pawn, parent) || ClassInitiation.CanUseMaster(pawn, parent, out _)
+            => DirectEligible(ResolveLearner(pawn))
                 ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
 
         public override void DoEffect(Pawn pawn)
         {
-            if ((!WandererLessons.Accepts(pawn, parent) && !ClassInitiation.CanUseMaster(pawn, parent, out _)) || !ClassInitiation.CompleteBook(pawn, parent))
+            var learner = ResolveLearner(pawn);
+            if (!DirectEligible(learner) || !ClassInitiation.CompleteBook(learner, parent))
                 Messages.Message("TM_ProgressionBookUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
         }
     }

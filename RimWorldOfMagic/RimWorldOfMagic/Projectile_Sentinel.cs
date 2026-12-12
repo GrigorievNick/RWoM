@@ -46,23 +46,29 @@ namespace TorannMagic
                 return;
             }
             comp.PruneSentinels();
-            Building existingSentinel = base.Position.GetFirstBuilding(Map);
+            Building_TMSentinel existingSentinel = base.Position.GetThingList(Map)
+                .OfType<Building_TMSentinel>()
+                .FirstOrDefault(s => comp.summonedSentinels.Contains(s));
             if (existingSentinel != null)
             {
-                if (existingSentinel is Building_TMSentinel && comp.summonedSentinels.Contains(existingSentinel))
+                for (int m = 0; m < 5; m++)
                 {
-                    for (int m = 0; m < 5; m++)
-                    {
-                        TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_ThickDust, base.Position.ToVector3Shifted(), caster.Map, Rand.Range(.4f, .7f), Rand.Range(.2f, .3f), .05f, Rand.Range(.4f, .6f), Rand.Range(-20, 20), Rand.Range(.5f, 1f), Rand.Range(0, 360), Rand.Range(0, 360));
-                    }
-                    existingSentinel.Destroy(DestroyMode.Vanish);
-                    comp.summonedSentinels.Remove(existingSentinel);
+                    TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_ThickDust, base.Position.ToVector3Shifted(), caster.Map, Rand.Range(.4f, .7f), Rand.Range(.2f, .3f), .05f, Rand.Range(.4f, .6f), Rand.Range(-20, 20), Rand.Range(.5f, 1f), Rand.Range(0, 360), Rand.Range(0, 360));
                 }
-                else
+                existingSentinel.Destroy(DestroyMode.Vanish);
+                comp.summonedSentinels.Remove(existingSentinel);
+            }
+            else if (!Compatibility.AbilityTargeting.CanDeployStructure(Map, base.Position, DefDatabase<ThingDef>.GetNamedSilentFail("TM_Sentinel")))
+            {
+                bool hasBlockingBuilding = base.Position.GetThingList(Map)
+                    .Any(t => t is Building && Projectile_TechnoTurret.BlocksDeploy(DefDatabase<ThingDef>.GetNamedSilentFail("TM_Sentinel"), t));
+                string msg = hasBlockingBuilding
+                    ? "TM_NoSpawnSentinelOnBuilding".Translate(caster.LabelShort).ToString()
+                    : "InvalidSummon".Translate().ToString();
+                Messages.Message(msg, MessageTypeDefOf.RejectInput, false);
+                if (projectedOwner == null && comp.Mana != null)
                 {
-                    Messages.Message("TM_NoSpawnSentinelOnBuilding".Translate(
-                            caster.LabelShort
-                        ), MessageTypeDefOf.RejectInput, false);
+                    comp.Mana.GainNeed(comp.ActualManaCost(TorannMagicDefOf.TM_Sentinel));
                 }
             }
             else

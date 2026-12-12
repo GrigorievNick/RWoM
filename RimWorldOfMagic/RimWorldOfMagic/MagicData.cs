@@ -327,13 +327,44 @@ namespace TorannMagic
         public List<MagicPower> magicPowerShadow;
         public List<MagicPower> magicPowerBrightmage;
         internal List<MagicPower> magicPowerWeather;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherClearSkies;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherFertileRain;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherWarmFront;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherCoolFront;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherDisperseFallout;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherAurora;
+        public List<MagicPowerSkill> magicPowerSkill_WeatherSovereignSky;
 
-        public List<MagicPower> MagicPowersWeather => magicPowerWeather ?? (magicPowerWeather =
-            ClassProgression.WeatherMageProgression.AbilityIds
-                .Select(DefDatabase<TMAbilityDef>.GetNamedSilentFail)
-                .Where(def => def != null)
-                .Select(def => new MagicPower(new List<AbilityUser.AbilityDef> { def }))
-                .ToList());
+        public List<MagicPower> MagicPowersWeather
+        {
+            get
+            {
+                var available = ClassProgression.WeatherMageProgression.AbilityIds
+                    .Select(DefDatabase<TMAbilityDef>.GetNamedSilentFail)
+                    .Where(def => def != null)
+                    .ToList();
+                if (magicPowerWeather == null)
+                {
+                    magicPowerWeather = available
+                        .Select(def => new MagicPower(new List<AbilityUser.AbilityDef> { def }))
+                        .ToList();
+                }
+                else
+                {
+                    foreach (var def in available)
+                    {
+                        if (!magicPowerWeather.Any(p => p?.TMabilityDefs?.Contains(def) == true))
+                        {
+                            magicPowerWeather.Add(new MagicPower(new List<AbilityUser.AbilityDef> { def }));
+                            allMagicPowersWithSkillsList?.Clear();
+                            allMagicPowersList?.Clear();
+                            uniquePowers?.Clear();
+                        }
+                    }
+                }
+                return magicPowerWeather;
+            }
+        }
         public List<MagicPower> magicPowerShaman;
         public List<MagicPower> magicPowerGolemancer;
 
@@ -389,6 +420,7 @@ namespace TorannMagic
         public List<MagicPowerSkill> magicPowerSkill_SootheAnimal;
         public List<MagicPowerSkill> magicPowerSkill_Regenerate;
         public List<MagicPowerSkill> magicPowerSkill_CureDisease;
+        public List<MagicPowerSkill> magicPowerSkill_CallAnimalsSkill;
         public List<MagicPowerSkill> magicPowerSkill_RegrowLimb;
 
         public List<MagicPowerSkill> magicPowerSkill_RaiseUndead;
@@ -1070,6 +1102,10 @@ namespace TorannMagic
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>
                         {
+                            TorannMagicDefOf.TM_ChainLightning
+                        }),
+                        new MagicPower(new List<AbilityUser.AbilityDef>
+                        {
                             TorannMagicDefOf.TM_EyeOfTheStorm
                         },true),
                     };
@@ -1299,7 +1335,8 @@ namespace TorannMagic
                 {
                     this.magicPowerSkill_FoldReality = new List<MagicPowerSkill>
                     {
-                        new MagicPowerSkill("TM_FoldReality_eff", "TM_FoldReality_eff_desc" )
+                        new MagicPowerSkill("TM_FoldReality_eff", "TM_FoldReality_eff_desc" ),
+                        new MagicPowerSkill("TM_FoldReality_ver", "TM_FoldReality_ver_desc" )
                     };
                 }
                 return this.magicPowerSkill_FoldReality;
@@ -1501,6 +1538,10 @@ namespace TorannMagic
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>
                         {
+                            TorannMagicDefOf.TM_Sentinel
+                        }),
+                        new MagicPower(new List<AbilityUser.AbilityDef>
+                        {
                             TorannMagicDefOf.TM_SummonPoppi
                         },true),
 
@@ -1625,6 +1666,10 @@ namespace TorannMagic
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>
                         {
+                            TorannMagicDefOf.TM_CallAnimalsSkill
+                        }),
+                        new MagicPower(new List<AbilityUser.AbilityDef>
+                        {
                             TorannMagicDefOf.TM_RegrowLimb
                         },true),
                     };
@@ -1697,6 +1742,22 @@ namespace TorannMagic
                     };
                 }
                 return this.magicPowerSkill_CureDisease;
+            }
+        }
+        public List<MagicPowerSkill> MagicPowerSkill_CallAnimalsSkill
+        {
+            get
+            {
+                bool flag = this.magicPowerSkill_CallAnimalsSkill == null;
+                if (flag)
+                {
+                    this.magicPowerSkill_CallAnimalsSkill = new List<MagicPowerSkill>
+                    {
+                        new MagicPowerSkill("TM_CallAnimalsSkill_pwr", "TM_CallAnimalsSkill_pwr_desc"),
+                        new MagicPowerSkill("TM_CallAnimalsSkill_eff", "TM_CallAnimalsSkill_eff_desc")
+                    };
+                }
+                return this.magicPowerSkill_CallAnimalsSkill;
             }
         }
         public List<MagicPowerSkill> MagicPowerSkill_RegrowLimb
@@ -1916,6 +1977,10 @@ namespace TorannMagic
                             TorannMagicDefOf.TM_BestowMight_I,
                             TorannMagicDefOf.TM_BestowMight_II,
                             TorannMagicDefOf.TM_BestowMight_III
+                        }),
+                        new MagicPower(new List<AbilityUser.AbilityDef>
+                        {
+                            TorannMagicDefOf.TM_Heal
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>
                         {
@@ -3706,6 +3771,55 @@ namespace TorannMagic
             }
         }
 
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherClearSkies => magicPowerSkill_WeatherClearSkies ?? (magicPowerSkill_WeatherClearSkies = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherClearSkies_pwr", "TM_WeatherClearSkies_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherClearSkies_eff", "TM_WeatherClearSkies_eff_desc"),
+            new MagicPowerSkill("TM_WeatherClearSkies_ver", "TM_WeatherClearSkies_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherFertileRain => magicPowerSkill_WeatherFertileRain ?? (magicPowerSkill_WeatherFertileRain = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherFertileRain_pwr", "TM_WeatherFertileRain_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherFertileRain_eff", "TM_WeatherFertileRain_eff_desc"),
+            new MagicPowerSkill("TM_WeatherFertileRain_ver", "TM_WeatherFertileRain_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherWarmFront => magicPowerSkill_WeatherWarmFront ?? (magicPowerSkill_WeatherWarmFront = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherWarmFront_pwr", "TM_WeatherWarmFront_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherWarmFront_eff", "TM_WeatherWarmFront_eff_desc"),
+            new MagicPowerSkill("TM_WeatherWarmFront_ver", "TM_WeatherWarmFront_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherCoolFront => magicPowerSkill_WeatherCoolFront ?? (magicPowerSkill_WeatherCoolFront = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherCoolFront_pwr", "TM_WeatherCoolFront_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherCoolFront_eff", "TM_WeatherCoolFront_eff_desc"),
+            new MagicPowerSkill("TM_WeatherCoolFront_ver", "TM_WeatherCoolFront_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherDisperseFallout => magicPowerSkill_WeatherDisperseFallout ?? (magicPowerSkill_WeatherDisperseFallout = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherDisperseFallout_pwr", "TM_WeatherDisperseFallout_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherDisperseFallout_eff", "TM_WeatherDisperseFallout_eff_desc"),
+            new MagicPowerSkill("TM_WeatherDisperseFallout_ver", "TM_WeatherDisperseFallout_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherAurora => magicPowerSkill_WeatherAurora ?? (magicPowerSkill_WeatherAurora = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherAurora_pwr", "TM_WeatherAurora_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherAurora_eff", "TM_WeatherAurora_eff_desc"),
+            new MagicPowerSkill("TM_WeatherAurora_ver", "TM_WeatherAurora_ver_desc")
+        });
+
+        public List<MagicPowerSkill> MagicPowerSkill_WeatherSovereignSky => magicPowerSkill_WeatherSovereignSky ?? (magicPowerSkill_WeatherSovereignSky = new List<MagicPowerSkill>
+        {
+            new MagicPowerSkill("TM_WeatherSovereignSky_pwr", "TM_WeatherSovereignSky_pwr_desc"),
+            new MagicPowerSkill("TM_WeatherSovereignSky_eff", "TM_WeatherSovereignSky_eff_desc"),
+            new MagicPowerSkill("TM_WeatherSovereignSky_ver", "TM_WeatherSovereignSky_ver_desc")
+        });
+
         public int DominationCount
         {
             get
@@ -3945,6 +4059,16 @@ namespace TorannMagic
                 return TM_ClassState.PreferredMagicOwner(comp, def);
             }
 
+            if (magicPawn != null && def != null &&
+                (def == TorannMagicDefOf.TM_ChainLightning || def == TorannMagicDefOf.TM_Sentinel || def == TorannMagicDefOf.TM_Heal))
+            {
+                var comp = magicPawn.GetCompAbilityUserMagic();
+                if (comp != null)
+                {
+                    return TM_ClassState.PreferredMagicOwner(comp, def);
+                }
+            }
+
             for (int i = 0; i < AllMagicPowers.Count; i++)
             {
                 if (AllMagicPowers[i].TMabilityDefs.Contains(def))
@@ -4041,6 +4165,11 @@ namespace TorannMagic
                     //tmpList.Add(this.MagicPowersShaman.FirstOrDefault((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Totems));
                     allMagicPowersForChaosMageList.AddRange(this.MagicPowersShaman.Except(tmpList));
                     tmpList.Clear();
+                    allMagicPowersForChaosMageList = allMagicPowersForChaosMageList
+                        .Where(p => p?.abilityDef != null)
+                        .GroupBy(p => p.abilityDef)
+                        .Select(g => g.First())
+                        .ToList();
                 }
                 return allMagicPowersForChaosMageList;
             }
@@ -4175,6 +4304,7 @@ namespace TorannMagic
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_ConsumeCorpse);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_CorpseExplosion);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_CureDisease);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_CallAnimalsSkill);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_DeathBolt);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_DeathMark);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_Dominate);
@@ -4273,6 +4403,13 @@ namespace TorannMagic
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_SigilSurge);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_SigilDrain);
                     allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_LivingWall);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherClearSkies);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherFertileRain);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherWarmFront);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherCoolFront);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherDisperseFallout);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherAurora);
+                    allMagicPowerSkillsList.AddRange(this.MagicPowerSkill_WeatherSovereignSky);
                     allMagicPowerSkillsList.AddRange(customSkills);
                 }
                 return allMagicPowerSkillsList;
@@ -4412,6 +4549,7 @@ namespace TorannMagic
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_SootheAnimal, "magicPowerSkill_SootheAnimal", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_Regenerate, "magicPowerSkill_Regenerate", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_CureDisease, "magicPowerSkill_CureDisease", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_CallAnimalsSkill, "magicPowerSkill_CallAnimalsSkill", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_RegrowLimb, "magicPowerSkill_RegrowLimb", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerN, "magicPowerN", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_RaiseUndead, "magicPowerSkill_RaiseUndead", LookMode.Deep, new object[0]);
@@ -4490,6 +4628,13 @@ namespace TorannMagic
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_ShadowWalk, "magicPowerSkill_ShadowWalk", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPower>(ref this.magicPowerBrightmage, "magicPowerBrightmage", LookMode.Deep, new object[0]);
             Scribe_Collections.Look(ref this.magicPowerWeather, "magicPowerWeather", LookMode.Deep);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherClearSkies, "magicPowerSkill_WeatherClearSkies", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherFertileRain, "magicPowerSkill_WeatherFertileRain", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherWarmFront, "magicPowerSkill_WeatherWarmFront", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherCoolFront, "magicPowerSkill_WeatherCoolFront", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherDisperseFallout, "magicPowerSkill_WeatherDisperseFallout", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherAurora, "magicPowerSkill_WeatherAurora", LookMode.Deep, new object[0]);
+            Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_WeatherSovereignSky, "magicPowerSkill_WeatherSovereignSky", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_LightLance, "magicPowerSkill_LightLance", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_Sunfire, "magicPowerSkill_Sunfire", LookMode.Deep, new object[0]);
             Scribe_Collections.Look<MagicPowerSkill>(ref this.magicPowerSkill_LightBurst, "magicPowerSkill_LightBurst", LookMode.Deep, new object[0]);
@@ -4519,11 +4664,108 @@ namespace TorannMagic
                 this.normalizedCustomSkillLabels = null;
                 this.skillLookupDefCount = -1;
                 NormalizeCustomSkills();
+                ReconcileRescaledSkills();
                 InvalidateCustomSkillCaches();
                 InvalidateCustomPowerCaches();
                 this.customPowersInitialized = false;
                 this.initializedCustomPowerDefCount = -1;
             }
+        }
+
+        private static bool TryGetRescaledSkillMigration(
+            string label,
+            out int oldLevelMax,
+            out int oldCostToLevel,
+            out int targetLevelMax,
+            out int targetCostToLevel)
+        {
+            switch (label)
+            {
+                case "TM_TechnoBit_pwr":
+                case "TM_TechnoBit_eff":
+                case "TM_TechnoBit_ver":
+                case "TM_TechnoWeapon_pwr":
+                case "TM_TechnoWeapon_eff":
+                case "TM_TechnoWeapon_ver":
+                    oldLevelMax = 15;
+                    oldCostToLevel = 1;
+                    targetLevelMax = 8;
+                    targetCostToLevel = 1;
+                    return true;
+                case "TM_TechnoTurret_pwr":
+                case "TM_TechnoTurret_eff":
+                case "TM_TechnoTurret_ver":
+                case "TM_Totems_pwr":
+                case "TM_Totems_eff":
+                case "TM_Totems_ver":
+                    oldLevelMax = 15;
+                    oldCostToLevel = 1;
+                    targetLevelMax = 5;
+                    targetCostToLevel = 2;
+                    return true;
+                case "TM_Teleport_ver":
+                case "TM_Poison_pwr":
+                case "TM_Regenerate_pwr":
+                case "TM_ConsumeCorpse_eff":
+                    oldLevelMax = 3;
+                    oldCostToLevel = 1;
+                    targetLevelMax = 5;
+                    targetCostToLevel = 1;
+                    return true;
+                default:
+                    oldLevelMax = 0;
+                    oldCostToLevel = 0;
+                    targetLevelMax = 0;
+                    targetCostToLevel = 0;
+                    return false;
+            }
+        }
+
+        internal int ReconcileRescaledSkills()
+        {
+            var seen = new HashSet<MagicPowerSkill>();
+            int totalRefund = 0;
+
+            void ReconcileList(IEnumerable<MagicPowerSkill> list)
+            {
+                if (list == null) return;
+                foreach (MagicPowerSkill skill in list)
+                {
+                    if (skill == null || string.IsNullOrEmpty(skill.label) || !seen.Add(skill))
+                        continue;
+                    if (!TryGetRescaledSkillMigration(skill.label, out int oldMax, out int oldCost, out int targetMax, out int targetCost))
+                        continue;
+
+                    if (skill.levelMax == oldMax && skill.costToLevel == oldCost)
+                    {
+                        int savedLevel = Math.Max(0, skill.level);
+                        int oldSpent = savedLevel * oldCost;
+                        int newLevel = Math.Min(targetMax, oldSpent / targetCost);
+                        int newSpent = newLevel * targetCost;
+                        int refund = oldSpent - newSpent;
+
+                        skill.level = newLevel;
+                        skill.levelMax = targetMax;
+                        skill.costToLevel = targetCost;
+                        if (refund > 0)
+                            totalRefund += refund;
+                    }
+                    else if (targetMax < oldMax && skill.levelMax == targetMax && skill.costToLevel == targetCost && skill.level > targetMax)
+                    {
+                        totalRefund += (skill.level - targetMax) * targetCost;
+                        skill.level = targetMax;
+                    }
+                }
+            }
+
+            ReconcileList(this.AllMagicPowerSkills);
+            ReconcileList(this.magicPowerSkill_Custom);
+
+            if (totalRefund > 0)
+            {
+                this.magicAbilityPoints = Math.Max(0, this.magicAbilityPoints) + totalRefund;
+            }
+            return totalRefund;
         }
     }
 }

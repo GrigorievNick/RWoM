@@ -11,10 +11,15 @@ namespace TorannMagic
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map == null || !targ.IsValid) return false;
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
+                    if (Compatibility.AbilityTargeting.RequiresLineOfSight(this) && !this.TryFindShootLineFromTo(root, targ, out _))
+                    {
+                        return false;
+                    }
                     if (this.CasterIsPawn && this.CasterPawn.apparel != null)
                     {
                         List<Apparel> wornApparel = this.CasterPawn.apparel.WornApparel;
@@ -47,7 +52,8 @@ namespace TorannMagic
 
         public virtual void Effect()
         {
-            if (TargetsAoE.Count > 0) SpawnOrb(CasterPawn, CasterPawn, TargetsAoE[0]);
+            LocalTargetInfo target = TargetsAoE != null && TargetsAoE.Count > 0 ? TargetsAoE[0] : currentTarget;
+            if (target.IsValid) SpawnOrb(CasterPawn, CasterPawn, target);
         }
 
         internal static void SpawnOrb(Pawn body, Pawn owner, LocalTargetInfo target)

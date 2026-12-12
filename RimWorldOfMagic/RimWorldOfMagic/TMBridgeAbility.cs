@@ -11,6 +11,14 @@ namespace TorannMagic
     // owns the verb, targeting, costs and cooldown throughout its lifetime.
     public class TMBridgeAbility : Ability
     {
+        [ThreadStatic] private static PawnAbility gizmoOwnerContext;
+        [ThreadStatic] private static bool inBaseGizmoDisabled;
+
+        private PawnAbility cachedCompanion;
+        private CompAbilityUserTMBase cachedOwnerComp;
+        private List<PawnAbility> cachedAllPowersRef;
+        private int cachedCompanionIndex = -1;
+
         public TMBridgeAbility()
         {
         }
@@ -27,18 +35,46 @@ namespace TorannMagic
             {
                 var bridge = def as TMBridgeAbilityDef;
                 var original = bridge?.Original;
-                if (original == null || pawn?.TryGetComp<AbilityKnowledgeComp>()?.Find(bridge.spellId)?.learned != true)
+                if (original == null || pawn == null) return null;
+                var knowledge = AbilityKnowledgeComp.FromPawn(pawn);
+                if (knowledge?.Find(bridge.spellId)?.learned != true)
                     return null;
-                foreach (ThingComp comp in pawn.AllComps)
+
+                if (cachedCompanion != null && cachedCompanion.Def == original &&
+                    cachedOwnerComp != null && cachedOwnerComp.parent == pawn)
                 {
-                    if (comp is CompAbilityUserTMBase user)
+                    var livePowers = cachedOwnerComp.AbilityData?.AllPowers;
+                    if (livePowers != null && ReferenceEquals(livePowers, cachedAllPowersRef)
+                        && (uint)cachedCompanionIndex < (uint)livePowers.Count
+                        && ReferenceEquals(livePowers[cachedCompanionIndex], cachedCompanion))
+                        return cachedCompanion;
+                }
+
+                var comps = pawn.AllComps;
+                for (int i = 0; i < comps.Count; i++)
+                {
+                    if (comps[i] is CompAbilityUserTMBase user)
                     {
                         var powers = user.AbilityData?.AllPowers;
                         if (powers == null) continue;
-                        foreach (var power in powers)
-                            if (power?.Def == original) return power;
+                        for (int j = 0; j < powers.Count; j++)
+                        {
+                            var power = powers[j];
+                            if (power?.Def == original)
+                            {
+                                cachedCompanion = power;
+                                cachedOwnerComp = user;
+                                cachedAllPowersRef = powers;
+                                cachedCompanionIndex = j;
+                                return power;
+                            }
+                        }
                     }
                 }
+                cachedCompanion = null;
+                cachedOwnerComp = null;
+                cachedAllPowersRef = null;
+                cachedCompanionIndex = -1;
                 return null;
             }
         }
@@ -50,7 +86,20 @@ namespace TorannMagic
             // RWoM adds its autocast control to Command_PawnAbility. Use the
             // same owner command before and after the tracker synchronizes a rank.
             var command = owner.GetGizmo();
-            if (!command.Disabled && GizmoDisabled(out string reason)) command.Disable(reason);
+            if (!command.Disabled)
+            {
+                var prev = gizmoOwnerContext;
+                gizmoOwnerContext = owner;
+                try
+                {
+                    if (GizmoDisabled(out string reason))
+                        command.Disable(reason);
+                }
+                finally
+                {
+                    gizmoOwnerContext = prev;
+                }
+            }
             yield return command;
         }
 
@@ -64,7 +113,7 @@ namespace TorannMagic
             // itself re-checks admission.
             try
             {
-                PawnAbility owner = Companion;
+                PawnAbility owner = gizmoOwnerContext ?? Companion;
                 if (owner == null)
                 {
                     reason = "TM_SleepingSpellsDesc".Translate();
@@ -75,12 +124,23 @@ namespace TorannMagic
                     reason = "TM_SleepingSpellsDesc".Translate();
                     return true;
                 }
-                if (!owner.CanCastPowerCheck(AbilityContext.Player, out string why))
+                // When called from GetGizmos(), owner.GetGizmo() already passed
+                // CanCastPowerCheck(Player); avoid evaluating it twice.
+                if (gizmoOwnerContext == null && !owner.CanCastPowerCheck(AbilityContext.Player, out string why))
                 {
                     reason = why;
                     return true;
                 }
-                return base.GizmoDisabled(out reason);
+                bool prevBase = inBaseGizmoDisabled;
+                inBaseGizmoDisabled = true;
+                try
+                {
+                    return base.GizmoDisabled(out reason);
+                }
+                finally
+                {
+                    inBaseGizmoDisabled = prevBase;
+                }
             }
             catch (Exception)
             {
@@ -116,7 +176,7 @@ namespace TorannMagic
             get
             {
                 AcceptanceReport baseReport = base.CanCast;
-                if (!baseReport.Accepted) return baseReport;
+                if (!baseReport.Accepted || inBaseGizmoDisabled) return baseReport;
                 try
                 {
                     PawnAbility owner = Companion;

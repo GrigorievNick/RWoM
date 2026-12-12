@@ -59,6 +59,7 @@
       <li><ability>TM_AMP</ability><stage>Foundation</stage></li>
       <li><ability>TM_LightningCloud</ability><stage>Adept</stage></li>
       <li><ability>TM_LightningStorm</ability><stage>Master</stage></li>
+      <li><ability>TM_ChainLightning</ability><stage>Master</stage></li>
       <li><ability>TM_EyeOfTheStorm</ability><stage>Ascended</stage></li>
     </spells>
   </TorannMagic.ClassProgression.ClassDisciplineDef>
@@ -77,6 +78,7 @@
     <spells>
       <li><ability>TM_AdvancedHeal</ability><stage>Foundation</stage></li>
       <li><ability>TM_Purify</ability><stage>Foundation</stage></li>
+      <li><ability>TM_Heal</ability><stage>Foundation</stage></li>
       <li><ability>TM_HealingCircle</ability><stage>Adept</stage></li>
       <li><ability>TM_BestowMight</ability><stage>Master</stage></li>
       <li><ability>TM_Resurrection</ability><stage>Ascended</stage></li>
@@ -171,6 +173,7 @@
       <li><ability>TM_SummonMinion</ability><stage>Foundation</stage></li>
       <li><ability>TM_SummonPylon</ability><stage>Foundation</stage></li>
       <li><ability>TM_SummonExplosive</ability><stage>Adept</stage></li>
+      <li><ability>TM_Sentinel</ability><stage>Adept</stage></li>
       <li><ability>TM_SummonElemental</ability><stage>Master</stage></li>
       <li><ability>TM_SummonPoppi</ability><stage>Ascended</stage></li>
     </spells>
@@ -192,6 +195,7 @@
       <li><ability>TM_SootheAnimal</ability><stage>Foundation</stage></li>
       <li><ability>TM_Regenerate</ability><stage>Adept</stage></li>
       <li><ability>TM_CureDisease</ability><stage>Master</stage></li>
+      <li><ability>TM_CallAnimalsSkill</ability><stage>Master</stage></li>
       <li><ability>TM_RegrowLimb</ability><stage>Ascended</stage></li>
     </spells>
   </TorannMagic.ClassProgression.ClassDisciplineDef>

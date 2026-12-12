@@ -65,7 +65,8 @@ namespace TorannMagic.ClassProgression
         internal static bool Accepts(Pawn pawn, Thing book)
         {
             var path = Path(pawn);
-            if (path == null || path.IsCorpseChild || !pawn.Spawned || pawn.Dead || pawn.Downed || book?.def == null || book.Destroyed
+            var actor = ClassInitiation.PhysicalActor(pawn);
+            if (path == null || path.IsCorpseChild || pawn.Dead || actor == null || !actor.Spawned || actor.Dead || actor.Downed || book?.def == null || book.Destroyed
                 || book.def == TorannMagicDefOf.BookOfSuperSoldier || book.stackCount < 1 || !book.def.destroyable
                 || path.Lessons?.Remaining > 0) return false;
             var profiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading;
@@ -80,8 +81,9 @@ namespace TorannMagic.ClassProgression
         internal static bool Read(Pawn pawn, Thing book)
         {
             if (!Accepts(pawn, book)) return false;
-            if (book.Spawned ? book.Map != pawn.Map || !pawn.Position.InHorDistOf(book.Position, 1.5f)
-                : book.ParentHolder == null || (book.ParentHolder != pawn.inventory && book.ParentHolder != pawn.carryTracker)) return false;
+            var actor = ClassInitiation.PhysicalActor(pawn);
+            if (actor == null || (book.Spawned ? book.Map != actor.Map || !actor.Position.InHorDistOf(book.Position, 1.5f)
+                : book.ParentHolder == null || (book.ParentHolder != actor.inventory && book.ParentHolder != actor.carryTracker))) return false;
             var path = Path(pawn);
             var pool = Candidates(pawn, path).ToList();
             var next = new List<string>(6);
@@ -106,8 +108,8 @@ namespace TorannMagic.ClassProgression
             var bookDef = book.def;
             var payment = book.SplitOff(1);
             try { payment.Destroy(DestroyMode.Vanish); }
-            catch { if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; } }
-            if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
+            catch { if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(actor, payment, holder); return false; } }
+            if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(actor, payment, holder); return false; }
             var trial = path.Stage == InitiationStage.Foundation ? "rwom.wanderer.survey" : "rwom.wanderer.expedition";
             var state = ClassIdentity.Component(pawn).State;
             if (!state.TryAdvanceAfterTrial(path.ClassId, path.Stage, trial)) throw new System.InvalidOperationException("Wanderer stage changed during payment.");
@@ -135,6 +137,11 @@ namespace TorannMagic.ClassProgression
         internal void RecordPassive(string id)
         {
             if (!learned.Contains(id)) learned.Add(id);
+        }
+
+        internal void ForgetPassive(string id)
+        {
+            learned.Remove(id);
         }
 
         internal static IEnumerable<MightPower> MartialPicks(CompAbilityUserMight comp, DisciplineProgress path)

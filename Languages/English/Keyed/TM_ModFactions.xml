@@ -6,4 +6,20 @@
   <TM_ModFactionTechDefault>Default ({0})</TM_ModFactionTechDefault>
   <TM_ModFactionTechAllMedieval>Set All Visible to Medieval</TM_ModFactionTechAllMedieval>
   <TM_ModFactionTechHidden>Hidden</TM_ModFactionTechHidden>
+
+  <TM_FactionOptionsWeightsSubtitle>Adjust overall Mage/Fighter frequency per faction, or click "Classes..." to set relative spawn weights for specific classes within each faction.</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>Show hidden factions</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>Classes...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>Classes ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>Auto-Preset Classes by Tech</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>Reset Class Weights</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>Class Weights: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>Adjust relative spawn weights for individual classes in this faction (0.0x = never spawns here, 1.0x = normal weight, up to 5.0x). Classes disabled globally in Class Options stay disabled.</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>All 1.0x (Default)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>All 0.0x (Clear)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>Tech Preset ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>Copy</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>Paste</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>Off (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>Disabled globally</TM_FactionClassWeightsGlobalOff>
 </LanguageData>

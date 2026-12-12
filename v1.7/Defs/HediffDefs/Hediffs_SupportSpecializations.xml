@@ -1,0 +1,948 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+  <HediffDef Name="TM_SupportSpecializationBuffBase" Abstract="True">
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>4.0</maxSeverity>
+  </HediffDef>
+
+  <!-- ==================== BARD ==================== -->
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardCadence_WorkHD</defName>
+    <label>rhythm of labor</label>
+    <description>An upbeat working cadence performed by a nearby bard, coordinating hands and footsteps for faster labor and construction.</description>
+    <defaultLabelColor>(0.96, 0.82, 0.38)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+          <ConstructionSpeed>0.10</ConstructionSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.16</WorkSpeedGlobal>
+          <ConstructionSpeed>0.14</ConstructionSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.20</WorkSpeedGlobal>
+          <ConstructionSpeed>0.18</ConstructionSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.25</WorkSpeedGlobal>
+          <ConstructionSpeed>0.22</ConstructionSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardCadence_RestHD</defName>
+    <label>ballad of respite</label>
+    <description>A gentle melodic refrain that eases frayed nerves, deepens rest, and helps the body recover from illness.</description>
+    <defaultLabelColor>(0.55, 0.86, 1.0)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600~600</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <RestRateMultiplier>0.15</RestRateMultiplier>
+          <ImmunityGainSpeed>0.08</ImmunityGainSpeed>
+          <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <RestRateMultiplier>0.20</RestRateMultiplier>
+          <ImmunityGainSpeed>0.11</ImmunityGainSpeed>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <RestRateMultiplier>0.25</RestRateMultiplier>
+          <ImmunityGainSpeed>0.14</ImmunityGainSpeed>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <RestRateMultiplier>0.30</RestRateMultiplier>
+          <ImmunityGainSpeed>0.18</ImmunityGainSpeed>
+          <MentalBreakThreshold>-0.10</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardCadence_MarksmanHD</defName>
+    <label>marksman's march</label>
+    <description>A crisp martial tempo woven into a battle hymn, steadying aim and quickening footwork.</description>
+    <defaultLabelColor>(1.0, 0.78, 0.35)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>450~450</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+          <MoveSpeed>0.20</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.90</AimingDelayFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+          <MoveSpeed>0.30</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.86</AimingDelayFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+          <MoveSpeed>0.40</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.82</AimingDelayFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawn>5</ShootingAccuracyPawn>
+          <MoveSpeed>0.50</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.78</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardCadence_BastionHD</defName>
+    <label>anthem of resolve</label>
+    <description>A resonant defensive chorus woven into a battle hymn, hardening endurance against pain and incoming blows.</description>
+    <defaultLabelColor>(0.88, 0.76, 0.98)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>450~450</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <PainShockThreshold>0.10</PainShockThreshold>
+          <MeleeDodgeChance>3</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.88</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <PainShockThreshold>0.14</PainShockThreshold>
+          <MeleeDodgeChance>4.5</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.84</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <PainShockThreshold>0.18</PainShockThreshold>
+          <MeleeDodgeChance>6</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.80</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <PainShockThreshold>0.22</PainShockThreshold>
+          <MeleeDodgeChance>7.5</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.76</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardFinaleResolveHD</defName>
+    <label>crescendo resolve</label>
+    <description>Bolstered by the thunderous finale of a battle hymn, shrugging off pain, panic, and enemy blows.</description>
+    <defaultLabelColor>(1.0, 0.88, 0.42)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1080~1080</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <painOffset>-0.20</painOffset>
+        <statOffsets>
+          <MoveSpeed>0.35</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.85</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <painOffset>-0.25</painOffset>
+        <statOffsets>
+          <MoveSpeed>0.45</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.80</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <painOffset>-0.30</painOffset>
+        <statOffsets>
+          <MoveSpeed>0.55</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <painOffset>-0.35</painOffset>
+        <statOffsets>
+          <MoveSpeed>0.65</MoveSpeed>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>0.70</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_BardEnvoyHD</defName>
+    <label>silver-tongued envoy</label>
+    <description>Poised and magnetic after a diplomatic performance, commanding better trade deals and negotiations.</description>
+    <defaultLabelColor>(0.95, 0.74, 0.98)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000~15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <TradePriceImprovement>0.10</TradePriceImprovement>
+          <NegotiationAbility>0.20</NegotiationAbility>
+          <SocialImpact>0.15</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <TradePriceImprovement>0.13</TradePriceImprovement>
+          <NegotiationAbility>0.25</NegotiationAbility>
+          <SocialImpact>0.20</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <TradePriceImprovement>0.16</TradePriceImprovement>
+          <NegotiationAbility>0.30</NegotiationAbility>
+          <SocialImpact>0.25</SocialImpact>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <TradePriceImprovement>0.20</TradePriceImprovement>
+          <NegotiationAbility>0.35</NegotiationAbility>
+          <SocialImpact>0.30</SocialImpact>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== PRIEST ==================== -->
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_PriestWardLifeHD</defName>
+    <label>sacred ward: life</label>
+    <description>A protective seal of holy light maintained by a priest. Accelerates wound recovery and intercepts a severe or life-threatening blow, sealing heavy bleeding when triggered.</description>
+    <defaultLabelColor>(1.0, 0.94, 0.62)</defaultLabelColor>
+    <comps>
+      <li>
+        <compClass>TorannMagic.ClassProgression.HediffComp_PriestWard</compClass>
+      </li>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <naturalHealingFactor>1.12</naturalHealingFactor>
+        <totalBleedFactor>0.85</totalBleedFactor>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <naturalHealingFactor>1.18</naturalHealingFactor>
+        <totalBleedFactor>0.80</totalBleedFactor>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <naturalHealingFactor>1.24</naturalHealingFactor>
+        <totalBleedFactor>0.75</totalBleedFactor>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <naturalHealingFactor>1.30</naturalHealingFactor>
+        <totalBleedFactor>0.70</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_PriestWardPurityHD</defName>
+    <label>sacred ward: purity</label>
+    <description>A cleansing seal of holy light maintained by a priest. Wards the body against infection, disease, and toxic exposure.</description>
+    <defaultLabelColor>(0.78, 1.0, 0.86)</defaultLabelColor>
+    <comps>
+      <li>
+        <compClass>TorannMagic.ClassProgression.HediffComp_PriestWard</compClass>
+      </li>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.18</ImmunityGainSpeed>
+          <ToxicResistance>0.30</ToxicResistance>
+          <ToxicEnvironmentResistance>0.30</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.23</ImmunityGainSpeed>
+          <ToxicResistance>0.40</ToxicResistance>
+          <ToxicEnvironmentResistance>0.40</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.28</ImmunityGainSpeed>
+          <ToxicResistance>0.50</ToxicResistance>
+          <ToxicEnvironmentResistance>0.50</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.35</ImmunityGainSpeed>
+          <ToxicResistance>0.60</ToxicResistance>
+          <ToxicEnvironmentResistance>0.60</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_PriestGraceHD</defName>
+    <label>saving grace</label>
+    <description>Lingering radiance after a Sacred Ward of Life absorbed a severe blow, numbing pain and staunching blood loss.</description>
+    <defaultLabelColor>(1.0, 0.96, 0.72)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900~900</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <painOffset>-0.30</painOffset>
+        <totalBleedFactor>0.40</totalBleedFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_PriestSanctuaryHD</defName>
+    <label>consecrated ground</label>
+    <description>Standing within a priest's healing circle, easing pain, slowing blood loss, and fortifying immunity.</description>
+    <defaultLabelColor>(1.0, 0.94, 0.68)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>360~360</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <painFactor>0.75</painFactor>
+        <totalBleedFactor>0.65</totalBleedFactor>
+        <statOffsets>
+          <ImmunityGainSpeed>0.25</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_PriestHallowedAweHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>hallowed rebuke</label>
+    <description>Hindered by sacred light within consecrated ground.</description>
+    <defaultLabelColor>(1.0, 0.85, 0.50)</defaultLabelColor>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>360~360</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <MeleeHitChance>-4</MeleeHitChance>
+        </statOffsets>
+        <statFactors>
+          <MoveSpeed>0.75</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_PriestReliefHD</defName>
+    <label>merciful relief</label>
+    <description>Soothed by a priest's prayer of relief, easing sickness, withdrawal aches, and speeding recovery.</description>
+    <defaultLabelColor>(0.82, 0.98, 0.82)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000~30000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <painOffset>-0.15</painOffset>
+        <statOffsets>
+          <ImmunityGainSpeed>0.20</ImmunityGainSpeed>
+          <RestRateMultiplier>0.15</RestRateMultiplier>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <painOffset>-0.18</painOffset>
+        <statOffsets>
+          <ImmunityGainSpeed>0.25</ImmunityGainSpeed>
+          <RestRateMultiplier>0.18</RestRateMultiplier>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <painOffset>-0.22</painOffset>
+        <statOffsets>
+          <ImmunityGainSpeed>0.30</ImmunityGainSpeed>
+          <RestRateMultiplier>0.22</RestRateMultiplier>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <painOffset>-0.25</painOffset>
+        <statOffsets>
+          <ImmunityGainSpeed>0.35</ImmunityGainSpeed>
+          <RestRateMultiplier>0.25</RestRateMultiplier>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== EMPATH ==================== -->
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_EmpathKindledPassionHD</defName>
+    <label>kindled passion</label>
+    <description>Inspired by an empath's mentorship, awakening temporary passion and accelerating skill mastery.</description>
+    <defaultLabelColor>(1.0, 0.72, 0.42)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>180000~180000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <GlobalLearningFactor>0.25</GlobalLearningFactor>
+          <WorkSpeedGlobal>0.06</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <GlobalLearningFactor>0.33</GlobalLearningFactor>
+          <WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <GlobalLearningFactor>0.42</GlobalLearningFactor>
+          <WorkSpeedGlobal>0.10</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <GlobalLearningFactor>0.50</GlobalLearningFactor>
+          <WorkSpeedGlobal>0.12</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_SymbiosisSurgeHD</defName>
+    <label>symbiotic surge</label>
+    <description>A focused surge of willpower projected by a linked empath, sharpening consciousness and suppressing pain.</description>
+    <defaultLabelColor>(0.72, 0.88, 1.0)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>720~720</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <painFactor>0.50</painFactor>
+        <statOffsets>
+          <MoveSpeed>0.35</MoveSpeed>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_SymbiosisBacklashHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>symbiotic backlash</label>
+    <description>Psychic strain from abruptly severing a deep symbiotic link instead of suffering fatal feedback.</description>
+    <defaultLabelColor>(0.88, 0.56, 0.92)</defaultLabelColor>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>20000~20000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <MentalBreakThreshold>0.05</MentalBreakThreshold>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== ENCHANTER ==================== -->
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_ArmorEnchantment_AegisHD</defName>
+    <label>rune of the aegis</label>
+    <description>Protective arcane runes woven over attire and armor by an enchanter, deflecting sharp, blunt, and thermal impacts.</description>
+    <defaultLabelColor>(0.58, 0.88, 1.0)</defaultLabelColor>
+    <maxSeverity>10.0</maxSeverity>
+    <comps>
+      <li>
+        <compClass>TorannMagic.HediffComp_EnchantedWeapon</compClass>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <ArmorRating_Sharp>0.14</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.12</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.18</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.4</minSeverity>
+        <statOffsets>
+          <ArmorRating_Sharp>0.18</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.16</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.24</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.4</minSeverity>
+        <statOffsets>
+          <ArmorRating_Sharp>0.22</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.30</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.4</minSeverity>
+        <statOffsets>
+          <ArmorRating_Sharp>0.28</ArmorRating_Sharp>
+          <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+          <ArmorRating_Heat>0.36</ArmorRating_Heat>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_EnchanterArtificeBuffHD</defName>
+    <label>arcane artifice</label>
+    <description>Guided by an enchanter's inscribed runes at this workstation, accelerating labor, research, and artisan precision.</description>
+    <defaultLabelColor>(0.76, 0.72, 1.0)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300~300</disappearsAfterTicks>
+        <showRemainingTime>false</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.18</WorkSpeedGlobal>
+          <ResearchSpeed>0.18</ResearchSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.22</WorkSpeedGlobal>
+          <ResearchSpeed>0.24</ResearchSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.26</WorkSpeedGlobal>
+          <ResearchSpeed>0.30</ResearchSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.32</WorkSpeedGlobal>
+          <ResearchSpeed>0.36</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== COMMANDER ==================== -->
+  <HediffDef>
+    <defName>TM_CommanderFocusMarkHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>focus fire target</label>
+    <description>Singled out by an enemy commander's tactical callout, exposing weak points to concentrated fire and strikes.</description>
+    <defaultLabelColor>(1.0, 0.42, 0.36)</defaultLabelColor>
+    <isBad>true</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <makesSickThought>false</makesSickThought>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>4.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900~900</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <MeleeDodgeChance>-5</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>1.15</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <MeleeDodgeChance>-6</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>1.18</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <MeleeDodgeChance>-7</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>1.22</IncomingDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <MeleeDodgeChance>-8</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <IncomingDamageFactor>1.25</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_CommanderSpotterBuffHD</defName>
+    <label>focus fire coordination</label>
+    <description>Guided by a commander's target callout, tightening aim and target acquisition.</description>
+    <defaultLabelColor>(1.0, 0.80, 0.42)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>900~900</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.85</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- ==================== APOTHECARY ==================== -->
+  <HediffDef ParentName="TM_SupportSpecializationBuffBase">
+    <defName>TM_ApothecaryInfusionHD</defName>
+    <label>preventive herbal infusion</label>
+    <description>Fortified by a warm apothecary herbal brew, improving immunity, toxin resistance, and tolerance to harsh weather.</description>
+    <defaultLabelColor>(0.58, 0.94, 0.62)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000~60000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+      <li Class="HediffCompProperties_DisappearsOnDeath"/>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.15</ImmunityGainSpeed>
+          <ComfyTemperatureMin>-5</ComfyTemperatureMin>
+          <ComfyTemperatureMax>4</ComfyTemperatureMax>
+          <ToxicResistance>0.20</ToxicResistance>
+          <ToxicEnvironmentResistance>0.20</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>1.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.18</ImmunityGainSpeed>
+          <ComfyTemperatureMin>-6.5</ComfyTemperatureMin>
+          <ComfyTemperatureMax>5</ComfyTemperatureMax>
+          <ToxicResistance>0.25</ToxicResistance>
+          <ToxicEnvironmentResistance>0.25</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>2.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.22</ImmunityGainSpeed>
+          <ComfyTemperatureMin>-8</ComfyTemperatureMin>
+          <ComfyTemperatureMax>6.5</ComfyTemperatureMax>
+          <ToxicResistance>0.30</ToxicResistance>
+          <ToxicEnvironmentResistance>0.30</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+      <li>
+        <label>IV</label>
+        <minSeverity>3.0</minSeverity>
+        <statOffsets>
+          <ImmunityGainSpeed>0.26</ImmunityGainSpeed>
+          <ComfyTemperatureMin>-10</ComfyTemperatureMin>
+          <ComfyTemperatureMax>8</ComfyTemperatureMax>
+          <ToxicResistance>0.35</ToxicResistance>
+          <ToxicEnvironmentResistance>0.35</ToxicEnvironmentResistance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>

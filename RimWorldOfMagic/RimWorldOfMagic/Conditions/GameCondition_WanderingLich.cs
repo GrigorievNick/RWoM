@@ -190,7 +190,7 @@ namespace TorannMagic.Conditions
                 defendLord = LordMaker.MakeNewLord(faction, lordJob, this.SingleMap, null);
             }
             
-            List<Pawn> allPawns = this.SingleMap.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> allPawns = this.SingleMap.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < allPawns.Count; i++)
             {
                 if (allPawns[i].Faction != null && allPawns[i].Faction == faction)
@@ -432,10 +432,10 @@ namespace TorannMagic.Conditions
         {
             IntVec3 curCell;
             Map map = this.SingleMap;
-            IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(center, radius, true);
-            for (int j = 0; j < targets.Count(); j++)
+            int cellCount = GenRadial.NumCellsInRadius(radius);
+            for (int j = 0; j < cellCount; j++)
             {
-                curCell = targets.ToArray<IntVec3>()[j];
+                curCell = center + GenRadial.RadialPattern[j];
                 if (curCell.InBoundsWithNullCheck(map) && curCell.IsValid && curCell.Walkable(map))
                 {
                     SpawnThings skeleton = new SpawnThings();

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using RimWorld;
 using Verse;
 
@@ -10,6 +11,15 @@ namespace TorannMagic
     // Consumers access through TryGet/TrySet — no direct def or label derefs.
     public class AbilityKnowledgeComp : ThingComp, IExposable
     {
+        private sealed class CompLookupEntry
+        {
+            public int SeenCount = -1;
+            public AbilityKnowledgeComp Comp;
+        }
+
+        private static readonly ConditionalWeakTable<Pawn, CompLookupEntry> PawnCompCache =
+            new ConditionalWeakTable<Pawn, CompLookupEntry>();
+
         // v2: v1 stores drifted from legacy (toggles moved after the one-shot
         // import, before dual-write existed, and ranks were never imported).
         // A v1 load arms a one-shot reconcile on the next tick.
@@ -19,10 +29,20 @@ namespace TorannMagic
         private bool pendingReconcile;
         private bool checkShadowStepOnLoad;
         private List<SpellKnowledge> spells = new List<SpellKnowledge>();
+        private Dictionary<string, SpellKnowledge> index;
+        private int indexedCount = -1;
+        internal bool BridgeDirty { get; set; } = true;
 
         internal int NextDiagnosticTick { get; set; }
         public IReadOnlyList<SpellKnowledge> Spells => spells;
-        internal void ReplaceForEditor(List<SpellKnowledge> replacement) => spells = replacement;
+
+        internal void ReplaceForEditor(List<SpellKnowledge> replacement)
+        {
+            spells = replacement ?? new List<SpellKnowledge>();
+            InvalidateIndex();
+            BridgeDirty = true;
+        }
+
         internal void ReimportForEditor()
         {
             legacyImported = false;
@@ -30,13 +50,60 @@ namespace TorannMagic
             ImportLegacy();
         }
 
+        internal static AbilityKnowledgeComp FromPawn(Pawn pawn)
+        {
+            var comps = pawn?.AllComps;
+            if (comps == null || comps.Count == 0) return null;
+            var entry = PawnCompCache.GetOrCreateValue(pawn);
+            if (entry.SeenCount == comps.Count && (entry.Comp == null || entry.Comp.parent == pawn))
+                return entry.Comp;
+
+            AbilityKnowledgeComp found = null;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                if (comps[i] is AbilityKnowledgeComp k)
+                {
+                    found = k;
+                    break;
+                }
+            }
+            entry.SeenCount = comps.Count;
+            entry.Comp = found;
+            return found;
+        }
+
         public static AbilityKnowledgeComp ActiveFor(Pawn pawn)
-            => CoreBridge.Available ? pawn?.TryGetComp<AbilityKnowledgeComp>() : null;
+            => CoreBridge.Available ? FromPawn(pawn) : null;
         internal bool ReadyForQuery => legacyImported && !pendingReconcile;
         public int SchemaVersion => schemaVersion;
 
+        private void InvalidateIndex()
+        {
+            index = null;
+            indexedCount = -1;
+        }
+
+        private Dictionary<string, SpellKnowledge> EnsureIndex()
+        {
+            if (index != null && indexedCount == spells.Count)
+                return index;
+            var map = new Dictionary<string, SpellKnowledge>(spells.Count > 0 ? spells.Count : 8, System.StringComparer.Ordinal);
+            for (int i = 0; i < spells.Count; i++)
+            {
+                var s = spells[i];
+                if (s != null && !string.IsNullOrEmpty(s.spellId) && !map.ContainsKey(s.spellId))
+                    map[s.spellId] = s;
+            }
+            index = map;
+            indexedCount = spells.Count;
+            return map;
+        }
+
         public SpellKnowledge Find(string spellId)
-            => spells.FirstOrDefault(s => s != null && s.spellId == spellId);
+        {
+            if (string.IsNullOrEmpty(spellId) || spells.Count == 0) return null;
+            return EnsureIndex().TryGetValue(spellId, out var found) ? found : null;
+        }
 
         public SpellKnowledge GetOrCreate(string spellId, int tier)
         {
@@ -45,12 +112,38 @@ namespace TorannMagic
             {
                 existing = new SpellKnowledge { spellId = spellId, tier = tier };
                 spells.Add(existing);
+                if (index != null && !string.IsNullOrEmpty(spellId))
+                {
+                    index[spellId] = existing;
+                    indexedCount = spells.Count;
+                }
+                else
+                {
+                    InvalidateIndex();
+                }
             }
+            BridgeDirty = true;
             return existing;
         }
 
         public bool Remove(string spellId)
-            => spells.RemoveAll(s => s != null && s.spellId == spellId) > 0;
+        {
+            bool removed = spells.RemoveAll(s => s != null && s.spellId == spellId) > 0;
+            if (removed)
+            {
+                if (index != null && !string.IsNullOrEmpty(spellId))
+                {
+                    index.Remove(spellId);
+                    indexedCount = spells.Count;
+                }
+                else
+                {
+                    InvalidateIndex();
+                }
+                BridgeDirty = true;
+            }
+            return removed;
+        }
 
         // Skill rank by role: 0 = Power, 1 = Efficiency, 2 = Versatility.
         // Missing entries return 0 — never NRE.
@@ -69,13 +162,22 @@ namespace TorannMagic
             else if (role == 2) s.ver = value;
         }
 
-        // One-shot import from legacy MagicData/MightData lists. Runs on the first
-        // CompTick after spawn — by that time all comps are loaded and initialized.
+        // One-shot import from legacy MagicData/MightData lists.
         public void ImportLegacy()
         {
             if (legacyImported) return;
             ImportNow();
             legacyImported = true;
+        }
+
+        private bool WaitingForSpawnedClassInit()
+        {
+            if (parent is not Pawn p || !p.Spawned) return false;
+            var m = p.GetCompAbilityUserMagic();
+            if (m != null && m.IsMagicUser && m.TickConditionsMet && !m.firstTick) return true;
+            var w = p.GetCompAbilityUserMight();
+            if (w != null && w.IsMightUser && !p.NonHumanlikeOrWildMan() && !w.Initialized) return true;
+            return false;
         }
 
         private void ImportNow(bool shadowStepsOnly = false)
@@ -131,6 +233,7 @@ namespace TorannMagic
                     entry.ver = mightComp.MightData.GetSkill_Versatility(ability)?.level ?? entry.ver;
                 }
             }
+            BridgeDirty = true;
         }
 
         public override void PostExposeData()
@@ -151,6 +254,8 @@ namespace TorannMagic
             {
                 spells ??= new List<SpellKnowledge>();
                 spells.RemoveAll(s => s == null || string.IsNullOrEmpty(s.spellId));
+                InvalidateIndex();
+                BridgeDirty = true;
                 // Comps are not fully loaded during PostLoadInit — defer the
                 // re-import to the first tick.
                 if (schemaVersion < CurrentSchemaVersion) pendingReconcile = true;
@@ -162,7 +267,9 @@ namespace TorannMagic
         public override void CompTick()
         {
             // One-shot legacy import: runs on the first CompTick after spawn,
-            // when all other comps have loaded their data.
+            // once active Magic/Might comps have completed PostInitializeTick.
+            if (!legacyImported && WaitingForSpawnedClassInit())
+                return;
             ImportLegacy();
             if (checkShadowStepOnLoad)
             {
@@ -184,10 +291,20 @@ namespace TorannMagic
                 pendingReconcile = false;
                 ImportNow();
             }
-            // Ф5 spike: keep the vanilla tracker in sync with the knowledge
-            // store (bridge pilot family) on the autocast cadence.
-            if (CoreBridge.Available && parent is Pawn pawn && pawn.IsHashIntervalTick(180))
+            if (!CoreBridge.Available || parent is not Pawn pawn || !pawn.Spawned)
+                return;
+
+            // Ф5 spike: sync immediately when dirty, otherwise only on low-frequency
+            // interval for pawns that actually hold spells or tracker abilities.
+            if (BridgeDirty)
+            {
+                BridgeDirty = false;
                 VanillaBridgeSync.Sync(pawn);
+            }
+            else if (pawn.IsHashIntervalTick(600) && (spells.Count > 0 || pawn.abilities?.abilities?.Count > 0))
+            {
+                VanillaBridgeSync.Sync(pawn);
+            }
         }
     }
 }

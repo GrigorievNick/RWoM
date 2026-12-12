@@ -27,7 +27,10 @@ namespace TorannMagic
 
         private int pwrVal = 0;
         private int verVal = 0;
+        private int baseDamage = -1;
         float radius = 1.4f;
+
+        private int BaseDamage => baseDamage > 0 ? baseDamage : this.def.projectile.GetDamageAmount(1, null);
 
         private float proximityRadius = .4f;
         private int proximityFrequency = 6;
@@ -116,6 +119,7 @@ namespace TorannMagic
             Scribe_References.Look<Pawn>(ref this.pawn, "pawn", false);
             Scribe_References.Look(ref skillOwner,"TM_shadowBoltOwner");
             Scribe_Values.Look(ref arcaneDmg,"TM_shadowBoltScale",1f);
+            Scribe_Values.Look(ref baseDamage,"TM_shadowBoltBaseDamage",-1);
             Scribe_Values.Look(ref speed,"TM_shadowBoltSpeed",def?.projectile?.speed ?? 30f);
             Scribe_Deep.Look<Thing>(ref this.flyingThing, "flyingThing", new object[0]);
         }
@@ -155,8 +159,9 @@ namespace TorannMagic
             LaunchCore(launcher as Pawn, launcher as Pawn, origin, targ, flyingThing, newDamageInfo);
         }
 
-        internal void LaunchFromCaster(Pawn body, Pawn owner, LocalTargetInfo target)
+        internal void LaunchFromCaster(Pawn body, Pawn owner, LocalTargetInfo target, int overrideBaseDamage = -1)
         {
+            if (overrideBaseDamage > 0) baseDamage = overrideBaseDamage;
             LaunchCore(body,owner,body.Position.ToVector3Shifted(),target.Cell,null,null);
         }
 
@@ -278,7 +283,7 @@ namespace TorannMagic
             }        
             if(hitThing != null)
             {
-                damageEntities(hitThing, Mathf.RoundToInt(Rand.Range(this.def.projectile.GetDamageAmount(1,null) * .8f, this.def.projectile.GetDamageAmount(1,null) * 1.4f) * this.arcaneDmg));
+                damageEntities(hitThing, Mathf.RoundToInt(Rand.Range(BaseDamage * .8f, BaseDamage * 1.4f) * this.arcaneDmg));
             }
             TM_MoteMaker.ThrowShadowCleaveMote(this.ExactPosition, this.Map, 2f + (.4f * pwrVal), .05f, .1f, .3f, 0, (5f+ pwrVal), this.directionAngle);
             TorannMagicDefOf.TM_SoftExplosion.PlayOneShot(new TargetInfo(this.ExactPosition.ToIntVec3(), Map, false));
@@ -290,7 +295,7 @@ namespace TorannMagic
             {
                 cleaveVector = this.ExactPosition + (Quaternion.AngleAxis(-45, Vector3.up) * ((1.5f + (.5f*pwrVal)) * this.direction));
                 intVec = cleaveVector.ToIntVec3() + GenRadial.RadialPattern[i];
-                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f * this.def.projectile.GetDamageAmount(1,null), 1.1f * this.def.projectile.GetDamageAmount(1,null)) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
+                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f * BaseDamage, 1.1f * BaseDamage) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
 
                 if (intVec.IsValid && intVec.InBoundsWithNullCheck(this.Map))
                 {
@@ -300,13 +305,13 @@ namespace TorannMagic
                     {
                         if (hitList[j] is Pawn && hitList[j] != pawn && hitList[j] != skillOwner)
                         {
-                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(this.def.projectile.GetDamageAmount(1,null) * .6f, this.def.projectile.GetDamageAmount(1,null) * .8f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
+                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(BaseDamage * .6f, BaseDamage * .8f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
                         }
                     }
                 }
                 cleaveVector = this.ExactPosition + (Quaternion.AngleAxis(45, Vector3.up) * ((1.5f + (.5f * pwrVal)) * this.direction));
                 intVec = cleaveVector.ToIntVec3() + GenRadial.RadialPattern[i];
-                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f * this.def.projectile.GetDamageAmount(1,null), 1.1f * this.def.projectile.GetDamageAmount(1,null)) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
+                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f * BaseDamage, 1.1f * BaseDamage) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
 
                 if (intVec.IsValid && intVec.InBoundsWithNullCheck(this.Map))
                 {
@@ -316,13 +321,13 @@ namespace TorannMagic
                     {
                         if (hitList[j] is Pawn && hitList[j] != pawn && hitList[j] != skillOwner)
                         {
-                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(this.def.projectile.GetDamageAmount(1,null) * .5f, this.def.projectile.GetDamageAmount(1,null) * .7f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
+                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(BaseDamage * .5f, BaseDamage * .7f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
                         }
                     }
                 }
                 cleaveVector = this.ExactPosition + ((2 + (.3f * (float)pwrVal)) * this.direction);
                 intVec = cleaveVector.ToIntVec3() + GenRadial.RadialPattern[i];
-                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f*this.def.projectile.GetDamageAmount(1,null), 1.1f*this.def.projectile.GetDamageAmount(1,null)) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
+                //GenExplosion.DoExplosion(intVec, base.Map, .4f, TMDamageDefOf.DamageDefOf.TM_Shadow, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f*BaseDamage, 1.1f*BaseDamage) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
 
                 if (intVec.IsValid && intVec.InBoundsWithNullCheck(this.Map))
                 {
@@ -332,14 +337,14 @@ namespace TorannMagic
                     {
                         if (hitList[j] is Pawn && hitList[j] != pawn && hitList[j] != skillOwner)
                         {
-                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(this.def.projectile.GetDamageAmount(1,null) * .5f, this.def.projectile.GetDamageAmount(1,null) * .7f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
+                            damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(BaseDamage * .5f, BaseDamage * .7f) * (float)(1f + .1 * pwrVal) * this.arcaneDmg)));
 
                         }
                     }
                 }
             }
             this.Destroy(DestroyMode.Vanish);
-            //GenExplosion.DoExplosion(base.Position, base.Map, this.radius, TMDamageDefOf.DamageDefOf.TM_DeathBolt, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f*this.def.projectile.GetDamageAmount(1,null), 1.1f*this.def.projectile.GetDamageAmount(1,null)) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
+            //GenExplosion.DoExplosion(base.Position, base.Map, this.radius, TMDamageDefOf.DamageDefOf.TM_DeathBolt, this.launcher as Pawn, Mathf.RoundToInt((Rand.Range(.6f*BaseDamage, 1.1f*BaseDamage) + (5f * pwrVal)) * this.arcaneDmg), this.def.projectile.soundExplode, def, null, null, 0f, 1, false, null, 0f, 0, 0.0f, true);
         }
 
         public void DamageThingsAtPosition()
@@ -356,7 +361,7 @@ namespace TorannMagic
                 {
                     if (hitList[j] is Pawn && hitList[j] != pawn && hitList[j] != skillOwner && hitList[j].Faction != pawn?.Faction)
                     {
-                        damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(this.def.projectile.GetDamageAmount(1,null) * .4f, this.def.projectile.GetDamageAmount(1,null) * .6f)) * this.arcaneDmg));
+                        damageEntities(hitList[j], Mathf.RoundToInt((Rand.Range(BaseDamage * .4f, BaseDamage * .6f)) * this.arcaneDmg));
                         TM_MoteMaker.ThrowShadowCleaveMote(this.ExactPosition, this.Map, Rand.Range(.2f, .4f), .01f, .2f, .4f, 500, 0, 0);
                         TorannMagicDefOf.TM_Vibration.PlayOneShot(new TargetInfo(this.ExactPosition.ToIntVec3(), Map, false));
                     }

@@ -70,6 +70,7 @@
   
   <HediffDef>
     <defName>TM_InspirationalHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Inspirational</label>
 	<description>Causes others to gain inspirations.</description>
@@ -101,6 +102,7 @@
   
   <HediffDef>
     <defName>TM_EntertainingHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Entertaining</label>
 	<description>Actively seeks out other pawns to cheer up and entertain.</description>

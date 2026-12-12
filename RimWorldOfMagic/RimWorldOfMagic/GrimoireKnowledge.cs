@@ -97,6 +97,14 @@ namespace TorannMagic
                 ClassProgression.MonkMartialPath.RefreshTraining(pawn);
             if (def == TorannMagicDefOf.TM_LightSkip && skillLabel == "TM_LightSkip_pwr")
                 ClassProgression.ClassSpellAccess.RestoreBrightmageChildren(pawn?.GetCompAbilityUserMagic());
+            if (def == TorannMagicDefOf.TM_FieldTraining)
+            {
+                pawn?.GetCompAbilityUserMight()?.RefreshFieldTrainingUnlocks();
+                if (skillLabel == "TM_FieldTraining_eff" && rank >= 15 && pawn != null)
+                    Utils.TM_PawnTracker.ResolveMagicComp(pawn.GetCompAbilityUserMagic());
+            }
+            if (def == TorannMagicDefOf.TM_Cantrips && skillLabel == "TM_Cantrips_eff" && rank >= 15 && pawn != null)
+                Utils.TM_PawnTracker.ResolveMightComp(pawn.GetCompAbilityUserMight());
             int role = RoleOf(skillLabel);
             if (def == null || role < 0) return;
             AbilityKnowledgeComp knowledge = pawn?.TryGetComp<AbilityKnowledgeComp>();

@@ -189,6 +189,7 @@ A bond can be removed by using this ability on a bonded creature.</description>
             <targetParams>
                 <canTargetItems>false</canTargetItems>
 				<canTargetPawns>true</canTargetPawns>
+				<canTargetBuildings>false</canTargetBuildings>
 				<canTargetLocations>false</canTargetLocations>
 				<canTargetSelf>false</canTargetSelf>
             </targetParams>

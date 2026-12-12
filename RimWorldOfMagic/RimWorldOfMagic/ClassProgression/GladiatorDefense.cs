@@ -101,7 +101,12 @@ namespace TorannMagic.ClassProgression
             return training || Path(source).CoverReadyAt<=Find.TickManager.TicksGame &&
                 source.GetCompAbilityUserMight()?.Stamina is Need_Stamina sp && sp.MaxLevel>0 && sp.CurLevel>=.2f*sp.MaxLevel;
         }
-        internal static void Target(Pawn pawn,bool training) => TargetFrom(pawn,pawn,training);
+        internal static void Target(Pawn pawn,bool training)
+        {
+            if (SpiritRebirthState.TryGet(pawn, out var state) && CanOfferProjected(state.Host, pawn, training))
+                TargetFrom(state.Host, pawn, training);
+            else TargetFrom(pawn, pawn, training);
+        }
 
         internal static void TargetFrom(Pawn pawn,Pawn source,bool training)
         {

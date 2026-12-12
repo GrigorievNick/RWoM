@@ -109,6 +109,20 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
+        internal bool TryAddAdvancedClass(string classId, DisciplineDomain domain)
+        {
+            if (version != CurrentVersion || string.IsNullOrWhiteSpace(classId)
+                || classId != classId.Trim() || Find(classId) != null) return false;
+            Vocation required = domain == DisciplineDomain.Magic ? Vocation.Mage
+                : domain == DisciplineDomain.Might ? Vocation.Warrior
+                : domain == DisciplineDomain.WarriorMage ? Vocation.WarriorMage : Vocation.None;
+            if (required == Vocation.None) return false;
+            vocation |= required;
+            disciplines.Add(new DisciplineProgress(classId, domain));
+            revision++;
+            return true;
+        }
+
         // Magic-stage and ascension editor grants only write these progression fields.
         internal Action CaptureEditorMagicStage(DisciplineProgress path)
         {

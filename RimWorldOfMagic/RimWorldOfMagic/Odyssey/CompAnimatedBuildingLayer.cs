@@ -45,8 +45,12 @@ namespace TorannMagic.Odyssey
     // Holds no saved state so it is 100% compatible with existing saves.
     public class CompAnimatedBuildingLayer : ThingComp
     {
-        private static readonly int ColorShaderProp = Shader.PropertyToID("_Color");
-        private static MaterialPropertyBlock sharedPropBlock;
+        [StaticConstructorOnStartup]
+        private static class LayerRenderCache
+        {
+            internal static readonly int ColorShaderProp = Shader.PropertyToID("_Color");
+            internal static readonly MaterialPropertyBlock SharedPropBlock = new MaterialPropertyBlock();
+        }
 
         private Material activeMat;
         private Material idleMat;
@@ -163,12 +167,12 @@ namespace TorannMagic.Odyssey
 
             if (needsTint)
             {
-                if (sharedPropBlock == null) sharedPropBlock = new MaterialPropertyBlock();
-                sharedPropBlock.Clear();
+                var propBlock = LayerRenderCache.SharedPropBlock;
+                propBlock.Clear();
                 float brightness = Props.dimWhenIdle ? Mathf.Lerp(Props.idleBrightness, 1f, activity) : 1f;
                 float alpha = Props.hideWhenIdle ? activity : 1f;
-                sharedPropBlock.SetColor(ColorShaderProp, new Color(brightness, brightness, brightness, alpha));
-                Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, sharedPropBlock);
+                propBlock.SetColor(LayerRenderCache.ColorShaderProp, new Color(brightness, brightness, brightness, alpha));
+                Graphics.DrawMesh(MeshPool.plane10, matrix, mat, 0, null, 0, propBlock);
             }
             else
             {

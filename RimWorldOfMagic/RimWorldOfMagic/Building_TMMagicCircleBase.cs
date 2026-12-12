@@ -254,26 +254,43 @@ namespace TorannMagic
 
         public virtual IEnumerable<ThingDef> PotentiallyMissingIngredients(MagicRecipeDef mrDef, bool launch = false)
         {
-            this.launchableThings = new List<Thing>();
-            this.launchableThings.Clear();
+            if (this.launchableThings == null)
+            {
+                this.launchableThings = new List<Thing>();
+            }
+            else
+            {
+                this.launchableThings.Clear();
+            }
+            IntVec3 interactionCell = this.InteractionCell;
+            Map map = this.Map;
+            int haulCells = GenRadial.NumCellsInRadius(4f);
             List<IngredientCount> ingredients = mrDef.ingredients;
             for (int i = 0; i < ingredients.Count; i++)
             {
                 IngredientCount ing = ingredients[i];
                 bool foundIng = false;
-                List<Thing> thingList = this.Map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver);
                 int totalStackCount = 0;
-                for (int j = 0; j < thingList.Count; j++)
+                for (int cIdx = 0; cIdx < haulCells && !foundIng; cIdx++)
                 {
-                    Thing thing = thingList[j];
-                    if ((thing.Position - this.InteractionCell).LengthHorizontal < 4 && (ing.IsFixedIngredient || mrDef.fixedIngredientFilter.Allows(thing)) && ing.filter.Allows(thing))
+                    IntVec3 c = interactionCell + GenRadial.RadialPattern[cIdx];
+                    if (!c.InBounds(map) || (c - interactionCell).LengthHorizontal >= 4f)
                     {
-                        this.launchableThings.Add(thing);
-                        totalStackCount += thing.stackCount;
-                        if (ing.IsFixedIngredient && totalStackCount >= ing.GetBaseCount())
+                        continue;
+                    }
+                    List<Thing> cellThings = c.GetThingList(map);
+                    for (int j = 0; j < cellThings.Count; j++)
+                    {
+                        Thing thing = cellThings[j];
+                        if (thing.Position == c && thing.def.EverHaulable && (ing.IsFixedIngredient || mrDef.fixedIngredientFilter.Allows(thing)) && ing.filter.Allows(thing))
                         {
-                            foundIng = true;
-                            break;
+                            this.launchableThings.Add(thing);
+                            totalStackCount += thing.stackCount;
+                            if (ing.IsFixedIngredient && totalStackCount >= ing.GetBaseCount())
+                            {
+                                foundIng = true;
+                                break;
+                            }
                         }
                     }
                 }
@@ -293,34 +310,35 @@ namespace TorannMagic
                     if (def.IsCorpse)
                     {
                         bool hasCorpses = false;
-                        List<Thing> ingredient = new List<Thing>();
-                        ingredient.Clear();
+                        int corpseCells = GenRadial.NumCellsInRadius(3f);
                         for (int u = 0; u < ActiveJob.RecipeDef.ingredients.Count; u++)
                         {
-                            List<ThingDef> allowedThings = ActiveJob.RecipeDef.ingredients[u].filter.AllowedThingDefs.ToList();
-                            if (allowedThings != null && allowedThings.Count > 0)
+                            if (ActiveJob.RecipeDef.ingredients[u].filter.AllowedThingDefs.Any())
                             {
-                                
                                 int corpseCount = 0;
-                                List<IntVec3> cellList = GenRadial.RadialCellsAround(this.InteractionCell, 3, true).ToList();
-                                for (int j = 0; j < cellList.Count; j++)
+                                float reqCount = ActiveJob.RecipeDef.ingredients[i].GetBaseCount();
+                                for (int j = 0; j < corpseCells; j++)
                                 {
-                                    List<Thing> cellThings = cellList[j].GetThingList(this.Map).ToList();
+                                    IntVec3 c = interactionCell + GenRadial.RadialPattern[j];
+                                    if (!c.InBounds(map)) continue;
+                                    List<Thing> cellThings = c.GetThingList(map);
                                     for (int k = 0; k < cellThings.Count; k++)
                                     {
-                                        if (cellThings[k].def.IsCorpse)
+                                        if (cellThings[k].Position == c && cellThings[k].def.IsCorpse)
                                         {
                                             corpseCount++;
                                         }
                                     }
-                                    if (ActiveJob.RecipeDef.ingredients[i].GetBaseCount() <= corpseCount)
+                                    if (reqCount <= corpseCount)
                                     {
-                                        hasCorpses = true;                                        
+                                        hasCorpses = true;
+                                        break;
                                     }
                                 }
+                                if (hasCorpses) break;
                             }
                         }
-                        if(hasCorpses)
+                        if (hasCorpses)
                         {
                             continue;
                         }
@@ -717,7 +735,7 @@ namespace TorannMagic
 
         public virtual void ScanForRepeatJob()
         {
-            List<Pawn> allPawns = this.Map.mapPawns.AllPawnsSpawned.ToList();
+            IReadOnlyList<Pawn> allPawns = this.Map.mapPawns.AllPawnsSpawned;
             if(allPawns != null && allPawns.Count > 0)
             {
                 for(int i = 0; i < allPawns.Count; i++)

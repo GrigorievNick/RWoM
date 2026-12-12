@@ -257,7 +257,10 @@ namespace TorannMagic.ClassProgression
         internal static bool TickMight(CompAbilityUserMight comp, SpiritRuntimeClock clock)
         {
             if (!SpiritRebirthEnergy.Marked(comp.Pawn)) return false;
-            if (!SpiritRebirthBody.RetainsNeeds(comp.Pawn) || !clock.Observe(Find.TickManager.TicksGame)) return true;
+            int now = Find.TickManager.TicksGame;
+            if (!SpiritRebirthBody.RetainsNeeds(comp.Pawn) || !clock.Observe(now)) return true;
+            if (!comp.Pawn.Spawned && comp.Pawn.IsHashIntervalTick(250)) InfiniteProgression.NotifyUnlock(comp.Pawn);
+            if (now % 30 == 0) SpiritProgression.AdvanceMightExperience(comp);
             HediffComp_Psionic.TickHosted(comp.Pawn);
             HediffComp_Hate.TickHosted(comp.Pawn);
             HediffComp_Chi.TickHosted(comp.Pawn);

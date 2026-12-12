@@ -211,11 +211,14 @@ namespace TorannMagic
             float descHeight = PowerDescriptionHeight(power, view.width);
             string title = MagicTitle(power);
             float headerHeight = PowerHeaderHeight(title, view.width);
-            List<MagicPowerSkill> skills = GetMagicSkills(ability);
+            bool directClassAccess = HasClassicClassUpgradeAccess(power);
+            List<MagicPowerSkill> skills = GetMagicSkills(power, ability, directClassAccess);
             float skillRows = 0f;
             foreach (MagicPowerSkill sk in skills)
             {
-                skillRows += SkillRowHeight(SkillRowText(sk.label, sk.level, sk.levelMax, sk.desc), view.width - 16f - 50f) + 10f;
+                int displayLevel = MagicSkillDisplayLevel(ability, sk, directClassAccess);
+                int displayMax = MagicSkillDisplayMax(sk, directClassAccess);
+                skillRows += SkillRowHeight(SkillRowText(sk.label, displayLevel, displayMax, sk.desc), view.width - 16f - 50f) + 10f;
             }
             float cardHeight = Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
 
@@ -249,8 +252,10 @@ namespace TorannMagic
             float sy = card.y + Mathf.Max(IconSize, headerHeight + descHeight) + 6f;
             foreach (MagicPowerSkill skill in skills)
             {
-                bool canUp = power.learned && skill.level < skill.levelMax && points >= skill.costToLevel;
-                string skillText = SkillRowText(skill.label, skill.level, skill.levelMax, skill.desc);
+                int displayLevel = MagicSkillDisplayLevel(ability, skill, directClassAccess);
+                int displayMax = MagicSkillDisplayMax(skill, directClassAccess);
+                bool canUp = directClassAccess && power.learned && skill.level < skill.levelMax && points >= skill.costToLevel;
+                string skillText = SkillRowText(skill.label, displayLevel, displayMax, skill.desc);
                 float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
                 Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
                 Text.Font = GameFont.Tiny;
@@ -262,7 +267,7 @@ namespace TorannMagic
                     GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
                     ClassProgression.ClassIdentity.Component(pawn)?.SpiritRebirth?.MarkHealthFormDirty();
                 }
-                else if (power.learned && skill.level >= skill.levelMax)
+                else if (power.learned && displayLevel >= displayMax)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -324,6 +329,11 @@ namespace TorannMagic
                 Label(rect, "TM_GrimoireLearned".Translate(), TextAnchor.MiddleCenter, TextGray);
                 return;
             }
+            if (!HasClassicClassUpgradeAccess(power))
+            {
+                Label(rect, "TM_GrimoireLearned".Translate(), TextAnchor.MiddleCenter, TextGray);
+                return;
+            }
             if (power.level >= power.maxLevel)
             {
                 Label(rect, "TM_GrimoireRankMax".Translate(), TextAnchor.MiddleCenter, TextGray);
@@ -340,6 +350,68 @@ namespace TorannMagic
                 magic.MagicData.MagicAbilityPoints -= power.costToLevel;
                 GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, power.learned);
             }
+        }
+
+        private bool HasClassicClassUpgradeAccess(MagicPower power)
+        {
+            if (power == null || magic?.MagicData == null) return false;
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out _)) return true;
+            if (magic.MagicData.MagicPowersStandalone.Contains(power)
+                || magic.MagicData.MagicPowersCustomStandalone.Contains(power)
+                || TM_ClassState.IsIndependentCustomCantrip(magic, power)
+                || chaosSnapshot.Contains(power))
+                return true;
+            List<MagicPower> classGroup = magic.customClass == null ? GetMagicClassGroup() : null;
+            if (classGroup != null && classGroup.Contains(power)) return true;
+            List<TMAbilityDef> ownDefs = OwnMagicClassDefs();
+            return power.TMabilityDefs != null && power.TMabilityDefs.Any(d => d is TMAbilityDef tm && ownDefs.Contains(tm));
+        }
+
+        private static bool IsCantripScaledClassSpell(TMAbilityDef ability)
+            => ability != null && (ability == TorannMagicDefOf.TM_Teleport
+                || ability == TorannMagicDefOf.TM_Heal
+                || ability == TorannMagicDefOf.TM_SummonMinion);
+
+        private int CantripBonusTier(string skillLabel)
+        {
+            if (magic?.MagicData == null || !TM_Calc.HasCantrips(pawn, magic) || string.IsNullOrEmpty(skillLabel)) return 0;
+            if (skillLabel.EndsWith("_pwr", System.StringComparison.Ordinal))
+                return (magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_pwr")?.level ?? 0) / 5;
+            if (skillLabel.EndsWith("_ver", System.StringComparison.Ordinal))
+                return (magic.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault(s => s.label == "TM_Cantrips_ver")?.level ?? 0) / 5;
+            return 0;
+        }
+
+        private int MagicSkillDisplayLevel(TMAbilityDef ability, MagicPowerSkill skill, bool directClassAccess)
+        {
+            if (skill == null) return 0;
+            if (directClassAccess || !IsCantripScaledClassSpell(ability)) return skill.level;
+            return Mathf.Max(skill.level, CantripBonusTier(skill.label));
+        }
+
+        private static int MagicSkillDisplayMax(MagicPowerSkill skill, bool directClassAccess)
+        {
+            if (skill == null) return 0;
+            if (directClassAccess) return skill.levelMax;
+            // Cantrips grants up to tier 3 class improvements (levels 5 / 10 / 15).
+            return Mathf.Max(skill.level, Mathf.Min(3, skill.levelMax));
+        }
+
+        private List<MagicPowerSkill> GetMagicSkills(MagicPower power, TMAbilityDef ability, bool directClassAccess)
+        {
+            List<MagicPowerSkill> raw = GetMagicSkills(ability);
+            if (directClassAccess) return raw;
+            bool cantripScaled = TM_Calc.HasCantrips(pawn, magic) && IsCantripScaledClassSpell(ability);
+            List<MagicPowerSkill> filtered = new List<MagicPowerSkill>();
+            foreach (MagicPowerSkill s in raw)
+            {
+                if (s == null) continue;
+                bool isCantripLine = cantripScaled && (s.label.EndsWith("_pwr", System.StringComparison.Ordinal)
+                    || s.label.EndsWith("_ver", System.StringComparison.Ordinal));
+                if (isCantripLine || s.level > 0)
+                    filtered.Add(s);
+            }
+            return filtered;
         }
 
         private List<MagicPowerSkill> GetMagicSkills(TMAbilityDef ability)
@@ -796,6 +868,10 @@ namespace TorannMagic
                     {
                         key = key * 31 + p.level;
                     }
+                    foreach (MagicPowerSkill cs in magic.MagicData.MagicPowerSkill_Cantrips)
+                    {
+                        key = key * 31 + cs.level;
+                    }
                 }
                 if (might != null && might.IsMightUser && might.MightData != null)
                 {
@@ -1096,13 +1172,15 @@ namespace TorannMagic
             TMAbilityDef ability = (TMAbilityDef)power.abilityDef;
             float descHeight = PowerDescriptionHeight(power, width);
             float headerHeight = PowerHeaderHeight(MagicTitle(power), width);
+            bool directClassAccess = HasClassicClassUpgradeAccess(power);
+            List<MagicPowerSkill> skills = GetMagicSkills(power, ability, directClassAccess);
             float skillRows = 0f;
-            MagicPowerSkill s = magic.MagicData.GetSkill_Power(ability);
-            if (s != null) skillRows += SkillRowHeight(SkillRowText(s.label, s.level, s.levelMax, s.desc), width - 16f - 50f) + 10f;
-            s = magic.MagicData.GetSkill_Efficiency(ability);
-            if (s != null) skillRows += SkillRowHeight(SkillRowText(s.label, s.level, s.levelMax, s.desc), width - 16f - 50f) + 10f;
-            s = magic.MagicData.GetSkill_Versatility(ability);
-            if (s != null) skillRows += SkillRowHeight(SkillRowText(s.label, s.level, s.levelMax, s.desc), width - 16f - 50f) + 10f;
+            foreach (MagicPowerSkill s in skills)
+            {
+                int displayLevel = MagicSkillDisplayLevel(ability, s, directClassAccess);
+                int displayMax = MagicSkillDisplayMax(s, directClassAccess);
+                skillRows += SkillRowHeight(SkillRowText(s.label, displayLevel, displayMax, s.desc), width - 16f - 50f) + 10f;
+            }
             return Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
         }
 

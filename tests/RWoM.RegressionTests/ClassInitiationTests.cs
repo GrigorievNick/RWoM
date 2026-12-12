@@ -531,7 +531,7 @@ internal static class ClassInitiationTests
                 DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef { defName = "InitiationPriest", profileId = "rwom.priest", domain = DisciplineDomain.Magic,
                     legacyTrait = TorannMagicDefOf.Priest, magicPowerList = "magicPowerPR", foundationBook = bookDef,
                     adeptBook = adeptDef, adeptTrialId = "rwom.priest.heal-ally", masterBook = masterDef, masterTrialId = "rwom.priest.purify-ally",
-                    spells = [new DisciplineSpell { ability = TorannMagicDefOf.TM_AdvancedHeal, stage = InitiationStage.Foundation }, new DisciplineSpell { ability = TorannMagicDefOf.TM_Purify, stage = InitiationStage.Foundation }, new DisciplineSpell { ability = (TMAbilityDef)p.magic.MagicData.MagicPowersPR[2].TMabilityDefs[0], stage = InitiationStage.Adept }, new DisciplineSpell { ability = (TMAbilityDef)p.magic.MagicData.MagicPowersPR[3].TMabilityDefs[0], stage = InitiationStage.Master }, new DisciplineSpell { ability = TorannMagicDefOf.TM_Resurrection, stage = InitiationStage.Ascended }] });
+                    spells = [new DisciplineSpell { ability = TorannMagicDefOf.TM_AdvancedHeal, stage = InitiationStage.Foundation }, new DisciplineSpell { ability = TorannMagicDefOf.TM_Purify, stage = InitiationStage.Foundation }, new DisciplineSpell { ability = TorannMagicDefOf.TM_Heal, stage = InitiationStage.Foundation }, new DisciplineSpell { ability = (TMAbilityDef)p.magic.MagicData.MagicPowersPR[2].TMabilityDefs[0], stage = InitiationStage.Adept }, new DisciplineSpell { ability = (TMAbilityDef)p.magic.MagicData.MagicPowersPR[3].TMabilityDefs[0], stage = InitiationStage.Master }, new DisciplineSpell { ability = TorannMagicDefOf.TM_Resurrection, stage = InitiationStage.Ascended }] });
                 Check.Equal(true, ClassInitiation.CanUseFoundation(p.pawn, book, out _), "preflight succeeds");
                 Check.Equal(2, book.stackCount, "preflight and interrupted job pay nothing");
                 Check.Equal(0, comp.State.Disciplines.Count, "preflight grants nothing");
@@ -542,7 +542,7 @@ internal static class ClassInitiationTests
                 Check.Equal(true, p.pawn.inventory.innerContainer.TryAdd(book), "native inventory receives the book");
                 Check.Equal(true, ClassInitiation.CompleteBook(p.pawn, book), "completion grants class");
                 Check.Equal(1, book.stackCount, "exactly one book spent");
-                Check.Equal(2, p.magic.MagicData.MagicPowersPR.Count(x => x.learned), "two foundation spells taught");
+                Check.Equal(3, p.magic.MagicData.MagicPowersPR.Count(x => x.learned), "three foundation spells taught");
                 Check.Equal(false, ClassInitiation.CompleteBook(p.pawn, book), "repeat is refused");
                 Check.Equal(1, book.stackCount, "repeat never pays twice");
                 var fullBook = new Thing { def = adeptDef, stackCount = 2 };
@@ -555,7 +555,7 @@ internal static class ClassInitiationTests
                 Check.Equal(1, fullBook.stackCount, "one full tome consumed");
                 Check.Equal(true, p.magic.MagicData.MagicPowersPR[2].learned, "healing circle learned");
                 Check.Equal(false, p.magic.MagicData.MagicPowersPR[3].learned, "master spell remains locked");
-                Check.Equal(false, p.magic.MagicData.MagicPowersPR[4].learned, "ultimate remains locked");
+                Check.Equal(false, p.magic.MagicData.MagicPowersPR[5].learned, "ultimate remains locked");
                 Check.Equal(false, ClassInitiation.CompleteBook(p.pawn, fullBook), "repeated adept ritual refused");
                 Check.Equal(1, fullBook.stackCount, "repeat preserves remaining tome");
                 var loaded = RoundTrip(f, new Envelope { progression = comp }, "priest-adept");
@@ -569,7 +569,7 @@ internal static class ClassInitiationTests
                 Check.Equal(1, masterBook.stackCount, "one master tome spent");
                 Check.Equal(InitiationStage.Master, comp.State.Find("rwom.priest").Stage, "master stage committed");
                 Check.Equal(true, p.magic.MagicData.MagicPowersPR[3].learned, "Bestow Might unlocked");
-                Check.Equal(false, p.magic.MagicData.MagicPowersPR[4].learned, "master tome does not bypass ascension");
+                Check.Equal(false, p.magic.MagicData.MagicPowersPR[5].learned, "master tome does not bypass ascension");
                 Check.Equal(false, ClassInitiation.CompleteBook(p.pawn, masterBook), "master ritual cannot repeat");
                 Check.Equal(1, masterBook.stackCount, "repeat never charges master tome twice");
                 loaded = RoundTrip(f, new Envelope { progression = comp }, "priest-master");
@@ -599,7 +599,7 @@ internal static class ClassInitiationTests
                 FleshStatTests.Set(p.pawn, "positionInt", circle.InteractionCell);
                 Check.Equal(true, ClassAscension.Complete(p.pawn, circle, scroll), "ritual consumes offering and ascends");
                 Check.Equal(1, scroll.stackCount, "only one offering spent");
-                Check.Equal(true, p.magic.MagicData.MagicPowersPR[4].learned, "ascension teaches resurrection");
+                Check.Equal(true, p.magic.MagicData.MagicPowersPR[5].learned, "ascension teaches resurrection");
                 Check.Equal(InitiationStage.Ascended, comp.State.Find("rwom.priest").Stage, "ascension state committed");
                 Check.Equal(false, ClassAscension.Complete(p.pawn, circle, scroll), "ascension cannot repeat");
                 Check.Equal(1, scroll.stackCount, "repeat preserves second offering");
@@ -625,18 +625,19 @@ internal static class ClassInitiationTests
                 Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, p.magic.MagicData.MagicPowersPR[0]), "novice cannot bypass class initiation");
                 c.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
                 var powers = TM_ClassGroups.GetMagicClassGroup(p.pawn, p.magic.MagicData);
-                Check.Equal(5, powers.Count, "all five path spells visible without trait");
+                Check.Equal(6, powers.Count, "all six path spells visible without trait");
                 Check.Same(p.magic.MagicData.MagicPowersPR[0], powers[0], "original saved owner is retained");
                 Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[0]), "foundation heal available");
                 Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[1]), "foundation purify available");
-                for (int n = 2; n < 5; n++) Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, powers[n]), "later spells locked");
-                powers[4].learned = true;
-                Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[4]), "preserved ultimate remains usable below new stage");
+                Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[4]), "foundation basic heal available");
+                foreach (int n in new[] { 2, 3, 5 }) Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, powers[n]), "later spells locked");
+                powers[5].learned = true;
+                Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[5]), "preserved ultimate remains usable below new stage");
                 FleshStatTests.Set(c.State.Find("rwom.priest"), "stage", (InitiationStage)99);
                 Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, powers[2]), "unknown saved stage cannot unlock new abilities");
-                Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[4]), "unknown stage does not strip a learned ultimate");
+                Check.Equal(true, ClassSpellAccess.CanLearn(p.pawn, powers[5]), "unknown stage does not strip a learned ultimate");
                 var old = GrimoireProgressionTests.PawnWithComps(true, false);
-                Check.Equal(true, ClassSpellAccess.CanLearn(old.pawn, old.magic.MagicData.MagicPowersPR[4]), "classic ultimate rules not replaced");
+                Check.Equal(true, ClassSpellAccess.CanLearn(old.pawn, old.magic.MagicData.MagicPowersPR[5]), "classic ultimate rules not replaced");
             }
             finally { DefDatabase<ClassDisciplineDef>.Clear(); foreach (var d in prior) DefDatabase<ClassDisciplineDef>.Add(d); }
         });
@@ -665,7 +666,7 @@ internal static class ClassInitiationTests
                 var p = GrimoireProgressionTests.PawnWithComps(true, false);
                 var comp = new CompClassProgression { parent = p.pawn }; p.pawn.AllComps.Add(comp); comp.BeginNewProgression(Vocation.Mage);
                 comp.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
-                var ultimate = p.magic.MagicData.MagicPowersPR[4];
+                var ultimate = p.magic.MagicData.MagicPowersPR[5];
                 Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, ultimate), "missing metadata does not unlock a scroll");
                 DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef { defName = "PartialPriest", profileId = "rwom.priest", domain = DisciplineDomain.Magic });
                 Check.Equal(false, ClassSpellAccess.CanLearn(p.pawn, ultimate), "partial metadata does not unlock a scroll");

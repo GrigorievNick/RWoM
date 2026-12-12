@@ -28,7 +28,7 @@ namespace TorannMagic.ClassProgression
         {
             if (potential == TorannMagicDefOf.TM_Gifted && ManaAllergy.HasManaAllergy(pawn)) return false;
             if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || pawn.RaceProps?.Humanlike != true
-                || pawn.story?.traits == null || !pawn.IsColonistPlayerControlled
+                || pawn.story?.traits == null || pawn.mindState?.mentalStateHandler == null || !pawn.IsColonistPlayerControlled
                 || pawn.IsShambler || pawn.IsGhoul || pawn.health == null || pawn.needs == null
                 || ClassIdentity.Component(pawn) == null || ClassIdentity.Component(pawn).State != null
                 || DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationMage") == null) return false;

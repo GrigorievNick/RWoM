@@ -8,4 +8,5 @@
   <TM_SpiritRainmaker.reportString>меняет погоду через тело носителя.</TM_SpiritRainmaker.reportString>
   <TM_SpiritRegrowLimb.reportString>создаёт семя регенерации через носителя духа.</TM_SpiritRegrowLimb.reportString>
   <TM_SpiritPoison.reportString>накладывает яд через носителя духа.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>призывает животных через носителя духа.</TM_SpiritCallAnimalsSkill.reportString>
 </LanguageData>

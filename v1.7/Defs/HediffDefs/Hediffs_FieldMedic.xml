@@ -3,6 +3,7 @@
 
     <HediffDef>
         <defName>TM_MedicalSupplyHD</defName>
+        <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
         <hediffClass>HediffWithComps</hediffClass>
         <label>Medical Supplies</label>
         <description>Accounts for the medical supplies equipped by a Field Medic.</description>

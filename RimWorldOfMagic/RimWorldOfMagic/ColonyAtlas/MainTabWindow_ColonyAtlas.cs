@@ -7,6 +7,7 @@ using Verse.Sound;
 
 namespace TorannMagic.ColonyAtlas
 {
+    [StaticConstructorOnStartup]
     public sealed class MainTabWindow_ColonyAtlas : MainTabWindow
     {
         // Grimoire-matched palette
@@ -42,9 +43,96 @@ namespace TorannMagic.ColonyAtlas
         private bool showSummary = true;
         private Vector2 summaryScroll;
         private AtlasNode hoveredNode;
+        private bool dirtyAtlasSettings;
+        private bool draggingWidthSlider;
 
-        public override Vector2 RequestedTabSize => new Vector2(UI.screenWidth - 36f, UI.screenHeight - 76f);
+        internal const float WidthPillWidth = 316f;
+        internal const float WidthLabelWidth = 104f;
+        internal const float WidthTrackGap = 8f;
+        internal const float WidthTrackPadRight = 12f;
+        internal const float WidthTrackWidth = WidthPillWidth - WidthLabelWidth - WidthTrackGap - WidthTrackPadRight;
+
+        internal bool IsDraggingWidthSlider => draggingWidthSlider;
+
+        internal static float WidthPillScreenX(float screenWidth)
+            => Mathf.Round((screenWidth - WidthPillWidth) * 0.5f);
+
+        internal static float WidthTrackScreenX(float screenWidth)
+            => WidthPillScreenX(screenWidth) + WidthLabelWidth + WidthTrackGap;
+
+        internal static float FactorFromScreenMouseX(float mouseScreenX, float screenWidth)
+        {
+            float trackX = WidthTrackScreenX(screenWidth);
+            float t = Mathf.Clamp01((mouseScreenX - trackX) / WidthTrackWidth);
+            float raw = Mathf.Lerp(0.35f, 1f, t);
+            return ModOptions.Settings.ClampAtlasWidthFactor(Mathf.Round(raw * 200f) / 200f);
+        }
+
+        public override Vector2 RequestedTabSize => new Vector2(
+            ModOptions.Settings.EffectiveAtlasWidth(UI.screenWidth, ModOptions.Settings.Instance?.atlasWidthFactor ?? 1f),
+            UI.screenHeight - 76f);
         protected override float Margin => 6f;
+
+        protected override void SetInitialSizeAndPosition()
+        {
+            base.SetInitialSizeAndPosition();
+            SyncCenteredWindowRect();
+        }
+
+        private void SyncCenteredWindowRect()
+        {
+            float targetW = Mathf.Round(Mathf.Min(UI.screenWidth,
+                ModOptions.Settings.EffectiveAtlasWidth(UI.screenWidth, ModOptions.Settings.Instance?.atlasWidthFactor ?? 1f)));
+            float targetH = Mathf.Round(Mathf.Min(UI.screenHeight - 35f, UI.screenHeight - 76f));
+            windowRect.width = targetW;
+            windowRect.height = targetH;
+            windowRect.x = Mathf.Round((UI.screenWidth - targetW) * 0.5f);
+            windowRect.y = Mathf.Round((UI.screenHeight - 35f) - targetH);
+        }
+
+        private void ApplyWidthFactor(float nextFactor)
+        {
+            if (ModOptions.Settings.Instance == null) return;
+            nextFactor = ModOptions.Settings.ClampAtlasWidthFactor(nextFactor);
+            if (Mathf.Abs(nextFactor - ModOptions.Settings.Instance.atlasWidthFactor) > 0.0005f)
+            {
+                ModOptions.Settings.Instance.atlasWidthFactor = nextFactor;
+                dirtyAtlasSettings = true;
+            }
+        }
+
+        private void EndWidthSliderDrag()
+        {
+            draggingWidthSlider = false;
+            if (dirtyAtlasSettings)
+            {
+                dirtyAtlasSettings = false;
+                ModOptions.Controller.Instance?.WriteSettings();
+            }
+        }
+
+        public override void WindowOnGUI()
+        {
+            if (draggingWidthSlider)
+            {
+                if (!Input.GetMouseButton(0) || (Event.current != null && Event.current.rawType == EventType.MouseUp))
+                {
+                    EndWidthSliderDrag();
+                }
+                else
+                {
+                    ApplyWidthFactor(FactorFromScreenMouseX(UI.MousePositionOnUIInverted.x, UI.screenWidth));
+                }
+            }
+            SyncCenteredWindowRect();
+            base.WindowOnGUI();
+        }
+
+        public override void PostClose()
+        {
+            base.PostClose();
+            EndWidthSliderDrag();
+        }
 
         private static void EnsureVisualAssets()
         {
@@ -204,6 +292,7 @@ namespace TorannMagic.ColonyAtlas
             ColonyAtlasGraph.EnsureInitialized();
             EnsureVisualAssets();
             dragging = false;
+            draggingWidthSlider = false;
             smoothPanning = false;
         }
 
@@ -220,16 +309,118 @@ namespace TorannMagic.ColonyAtlas
             Widgets.DrawBoxSolid(inRect, BgObsidian);
 
             float topBarH = 46f;
+            float bottomBarH = 30f;
             float summaryW = showSummary ? 280f : 0f;
+            float bodyH = inRect.height - topBarH - bottomBarH - 12f;
 
             Rect topBar = new Rect(inRect.x, inRect.y, inRect.width, topBarH);
-            Rect canvasRect = new Rect(inRect.x, topBar.yMax + 6f, inRect.width - summaryW - (showSummary ? 8f : 0f), inRect.height - topBarH - 6f);
-            Rect summaryRect = new Rect(canvasRect.xMax + 8f, canvasRect.y, summaryW, canvasRect.height);
+            Rect canvasRect = new Rect(inRect.x, topBar.yMax + 6f, inRect.width - summaryW - (showSummary ? 8f : 0f), bodyH);
+            Rect summaryRect = new Rect(canvasRect.xMax + 8f, canvasRect.y, summaryW, bodyH);
+            Rect bottomBar = new Rect(inRect.x, canvasRect.yMax + 6f, inRect.width, bottomBarH);
 
             DrawTopBar(topBar, atlas);
+            DrawBottomBar(bottomBar);
             DrawCanvas(canvasRect, atlas);
             if (showSummary)
                 DrawSummaryPanel(summaryRect, atlas);
+        }
+
+        private void DrawBottomBar(Rect bar)
+        {
+            Widgets.DrawBoxSolid(bar, PanelObsidian);
+            GUI.color = new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.45f);
+            Widgets.DrawBox(bar, 1);
+            GUI.color = Color.white;
+
+            // Screen-locked center pill: its exact pixel X on the monitor never shifts by even 0.5px while windowRect resizes!
+            float localPillX = WidthPillScreenX(UI.screenWidth) - windowRect.x - Margin;
+            float localTrackX = localPillX + WidthLabelWidth + WidthTrackGap;
+            Rect pillRect = new Rect(localPillX, bar.y + 3f, WidthPillWidth, bar.height - 6f);
+            Rect hitRect = new Rect(localTrackX - 10f, bar.y, WidthTrackWidth + 20f, bar.height);
+
+            // Left controls hint (clipped cleanly before centered width slider)
+            float leftAvail = pillRect.x - (bar.x + 12f) - 8f;
+            if (leftAvail >= 120f)
+            {
+                Text.Font = GameFont.Tiny;
+                GUI.color = new Color(0.76f, 0.70f, 0.58f, 0.78f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(bar.x + 12f, bar.y, leftAvail, bar.height),
+                    Tr("TM_Atlas_ControlsHint", "Drag: Pan  |  Scroll: Zoom  |  Left-Click: Unlock / upgrade node"));
+                GUI.color = Color.white;
+            }
+
+            if (ModOptions.Settings.Instance != null)
+            {
+                Event ev = Event.current;
+                bool mouseOverTrack = Mouse.IsOver(hitRect);
+                if (ev != null && ev.type == EventType.MouseDown && mouseOverTrack)
+                {
+                    if (ev.button == 0)
+                    {
+                        draggingWidthSlider = true;
+                        dragging = false;
+                        ApplyWidthFactor(FactorFromScreenMouseX(UI.MousePositionOnUIInverted.x, UI.screenWidth));
+                        SoundDefOf.DragSlider.PlayOneShotOnCamera();
+                        ev.Use();
+                    }
+                    else if (ev.button == 1)
+                    {
+                        draggingWidthSlider = false;
+                        ApplyWidthFactor(1f);
+                        EndWidthSliderDrag();
+                        SoundDefOf.Click.PlayOneShotOnCamera();
+                        ev.Use();
+                    }
+                }
+                else if (draggingWidthSlider && ev != null && (ev.type == EventType.MouseDrag || ev.type == EventType.MouseUp))
+                {
+                    if (ev.type == EventType.MouseUp)
+                        EndWidthSliderDrag();
+                    ev.Use();
+                }
+
+                bool activeVisual = draggingWidthSlider || mouseOverTrack;
+                Widgets.DrawBoxSolid(pillRect, new Color(0.12f, 0.11f, 0.16f, activeVisual ? 0.94f : 0.62f));
+                GUI.color = activeVisual
+                    ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.78f)
+                    : new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.42f);
+                Widgets.DrawBox(pillRect, 1);
+                GUI.color = Color.white;
+
+                float curFactor = ModOptions.Settings.ClampAtlasWidthFactor(ModOptions.Settings.Instance.atlasWidthFactor);
+                string widthText = $"{Tr("TM_Atlas_Width", "Width")}: {curFactor:P0}";
+                Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleRight;
+                GUI.color = activeVisual ? GoldBright : GoldText;
+                Widgets.Label(new Rect(localPillX, bar.y, WidthLabelWidth, bar.height), widthText);
+                GUI.color = Color.white;
+
+                // Recessed rail + gilded active fill + tactile thumb handle
+                Rect railRect = new Rect(localTrackX, bar.center.y - 3f, WidthTrackWidth, 6f);
+                Widgets.DrawBoxSolid(railRect, new Color(0.035f, 0.035f, 0.055f, 0.96f));
+                float norm = Mathf.InverseLerp(0.35f, 1f, curFactor);
+                float fillW = Mathf.Round(WidthTrackWidth * norm);
+                if (fillW > 1f)
+                {
+                    Widgets.DrawBoxSolid(new Rect(railRect.x, railRect.y + 1f, fillW, railRect.height - 2f),
+                        activeVisual ? GoldBright : GoldText);
+                }
+                GUI.color = new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, activeVisual ? 0.85f : 0.55f);
+                Widgets.DrawBox(railRect, 1);
+
+                float thumbCenterX = localTrackX + WidthTrackWidth * norm;
+                Rect thumbRect = new Rect(Mathf.Round(thumbCenterX - 6f), Mathf.Round(bar.center.y - 8f), 12f, 16f);
+                Widgets.DrawBoxSolid(thumbRect, activeVisual ? GoldBright : new Color(0.72f, 0.57f, 0.31f, 0.98f));
+                GUI.color = activeVisual ? Color.white : GoldBright;
+                Widgets.DrawBox(thumbRect, 1);
+                GUI.color = Color.white;
+
+                TooltipHandler.TipRegion(pillRect, Tr("TM_AtlasWidthSliderDesc", "Adjust the horizontal width of the Colony Atlas window (helpful on ultrawide monitors)."));
+            }
+
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.UpperLeft;
         }
 
         private void DrawTopBar(Rect bar, GameComponent_ColonyAtlas atlas)
@@ -246,8 +437,11 @@ namespace TorannMagic.ColonyAtlas
 
             // Gilded Grimoire Title
             int notes = atlas.CountAvailableNotes();
+            int extraLevels = atlas.AdditionalLevelsInvested;
             string titleText = $"{Tr("TM_Atlas_Title", "Colony Atlas")}";
-            string countText = $"({atlas.UnlockedCount}/{atlas.TotalUnlockableNodes})";
+            string countText = extraLevels > 0
+                ? $"({atlas.UnlockedCount}/{atlas.TotalUnlockableNodes} · +{extraLevels})"
+                : $"({atlas.UnlockedCount}/{atlas.TotalUnlockableNodes})";
             Text.Font = GameFont.Medium;
             Text.Anchor = TextAnchor.MiddleLeft;
             GUI.color = GoldText;
@@ -258,7 +452,12 @@ namespace TorannMagic.ColonyAtlas
             Text.Font = GameFont.Tiny;
             GUI.color = new Color(0.75f, 0.72f, 0.66f);
             float cntW = Text.CalcSize(countText).x + 8f;
-            Widgets.Label(new Rect(x, y, cntW, h), countText);
+            Rect cntRect = new Rect(x, y, cntW, h);
+            Widgets.Label(cntRect, countText);
+            TooltipHandler.TipRegion(cntRect,
+                $"{Tr("TM_Atlas_Status_Unlocked", "Unlocked")}: {atlas.UnlockedCount}/{atlas.TotalUnlockableNodes}\n" +
+                $"{Tr("TM_Atlas_TotalRanks", "Total Node Ranks")}: {atlas.TotalLevelsInvested}/{atlas.TotalMaxLevels}\n" +
+                $"{Tr("TM_Atlas_NotesSpent", "Notes Invested")}: {atlas.TotalNotesSpent}");
             GUI.color = Color.white;
             x += cntW + 6f;
 
@@ -508,7 +707,11 @@ namespace TorannMagic.ColonyAtlas
                 if (p.x < -r - 24f || p.x > canvasRect.width + r + 24f || p.y < -r - 24f || p.y > canvasRect.height + r + 24f)
                     continue;
 
-                bool unlocked = atlas.IsUnlocked(node.Id);
+                int level = atlas.GetNodeLevel(node.Id);
+                int maxLevel = node.MaxLevel;
+                bool unlocked = level >= 1;
+                bool maxed = unlocked && level >= maxLevel;
+                float rankProgress = unlocked && maxLevel > 1 ? (level - 1f) / (maxLevel - 1f) : 0f;
                 bool available = !unlocked && atlas.IsAvailable(node.Id);
                 bool searchMatch = q != null && MatchesSearch(node, q);
 
@@ -524,17 +727,18 @@ namespace TorannMagic.ColonyAtlas
                     GUI.color = new Color(1f, 0.90f, 0.35f, 0.90f);
                     GUI.DrawTexture(new Rect(p.x - sr, p.y - sr, sr * 2f, sr * 2f), glowTex);
                 }
-                else if (node.Tier == AtlasNodeTier.Origin || (unlocked && node.Tier >= AtlasNodeTier.Notable))
+                else if (node.Tier == AtlasNodeTier.Origin || (unlocked && (node.Tier >= AtlasNodeTier.Notable || maxed)))
                 {
-                    float gr = r * (2.3f + 0.15f * pulse);
-                    Color gc = node.Tier == AtlasNodeTier.Origin ? GoldBright : bc;
-                    GUI.color = new Color(gc.r, gc.g, gc.b, 0.45f);
+                    float gr = r * (2.3f + 0.25f * rankProgress + 0.15f * pulse);
+                    Color gc = node.Tier == AtlasNodeTier.Origin ? GoldBright : Color.Lerp(bc, GoldBright, 0.35f * rankProgress);
+                    GUI.color = new Color(gc.r, gc.g, gc.b, 0.42f + 0.18f * rankProgress);
                     GUI.DrawTexture(new Rect(p.x - gr, p.y - gr, gr * 2f, gr * 2f), glowTex);
                 }
                 else if (unlocked || available)
                 {
-                    float gr = r * (1.85f + 0.2f * pulse);
-                    GUI.color = new Color(bc.r, bc.g, bc.b, unlocked ? 0.32f : (0.24f + 0.16f * pulse));
+                    float gr = r * (1.85f + 0.28f * rankProgress + 0.2f * pulse);
+                    Color gc = unlocked ? Color.Lerp(bc, GoldBright, 0.25f * rankProgress) : bc;
+                    GUI.color = new Color(gc.r, gc.g, gc.b, unlocked ? (0.32f + 0.18f * rankProgress) : (0.24f + 0.16f * pulse));
                     GUI.DrawTexture(new Rect(p.x - gr, p.y - gr, gr * 2f, gr * 2f), glowTex);
                 }
 
@@ -547,7 +751,8 @@ namespace TorannMagic.ColonyAtlas
                 // Outer gilded/arcane socket ring
                 float rimR = r * (node.Tier >= AtlasNodeTier.Notable ? 1.24f : 1.16f);
                 GUI.color = hoveredNode == node ? Color.white
-                    : unlocked ? GoldBright
+                    : maxed ? GoldBright
+                    : unlocked ? Color.Lerp(bc, GoldBright, 0.45f + 0.45f * rankProgress)
                     : available ? Color.Lerp(bc, GoldText, 0.35f)
                     : new Color(0.42f, 0.36f, 0.30f, 0.72f);
                 GUI.DrawTexture(new Rect(p.x - rimR, p.y - rimR, rimR * 2f, rimR * 2f), ringTex);
@@ -557,7 +762,8 @@ namespace TorannMagic.ColonyAtlas
                 if (node.Tier == AtlasNodeTier.Origin)
                     fill = GoldBright;
                 else if (unlocked)
-                    fill = Color.Lerp(bc, new Color(1f, 0.95f, 0.80f), node.Tier == AtlasNodeTier.Keystone ? 0.30f : 0.16f);
+                    fill = Color.Lerp(bc, new Color(1f, 0.95f, 0.80f),
+                        (node.Tier == AtlasNodeTier.Keystone ? 0.26f : 0.14f) + 0.24f * rankProgress);
                 else if (available)
                     fill = new Color(bc.r * 0.48f, bc.g * 0.48f, bc.b * 0.48f, 0.98f);
                 else
@@ -566,14 +772,31 @@ namespace TorannMagic.ColonyAtlas
                 GUI.color = fill;
                 GUI.DrawTexture(new Rect(p.x - r, p.y - r, r * 2f, r * 2f), shapeTex);
 
-                // Extra arcane outer ring on Keystones, Origin, and Standalone Satellite Cores
-                if (node.Tier == AtlasNodeTier.Keystone || node.Tier == AtlasNodeTier.Origin || node.IsStandaloneEntry)
+                // Extra arcane outer ring on Keystones, Origin, Standalone Satellite Cores, and Max-Level nodes
+                if (node.Tier == AtlasNodeTier.Keystone || node.Tier == AtlasNodeTier.Origin || node.IsStandaloneEntry || (maxed && node.Tier != AtlasNodeTier.Origin))
                 {
-                    float outerR = r * (node.IsStandaloneEntry ? 1.56f : 1.48f);
-                    GUI.color = unlocked
-                        ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.78f)
-                        : new Color(bc.r, bc.g, bc.b, node.IsStandaloneEntry ? 0.72f : 0.42f);
+                    float outerR = r * (node.IsStandaloneEntry ? 1.56f : (node.Tier == AtlasNodeTier.Minor ? 1.42f : 1.48f));
+                    GUI.color = maxed
+                        ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.88f)
+                        : unlocked
+                            ? new Color(GoldBright.r, GoldBright.g, GoldBright.b, 0.68f)
+                            : new Color(bc.r, bc.g, bc.b, node.IsStandaloneEntry ? 0.72f : 0.42f);
                     GUI.DrawTexture(new Rect(p.x - outerR, p.y - outerR, outerR * 2f, outerR * 2f), ringTex);
+                }
+
+                // Compact rank badge on multi-upgraded nodes (level >= 2) when zoomed in
+                if (node.Tier != AtlasNodeTier.Origin && level > 1 && (zoom >= 0.44f || hoveredNode == node))
+                {
+                    Text.Font = GameFont.Tiny;
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    string rankTxt = $"{level}/{maxLevel}";
+                    float badgeW = Mathf.Max(24f, Text.CalcSize(rankTxt).x + 6f);
+                    Rect rankRect = new Rect(Mathf.Round(p.x + r * 0.35f), Mathf.Round(p.y - r - 11f), badgeW, 15f);
+                    Widgets.DrawBoxSolid(rankRect, new Color(0.06f, 0.06f, 0.09f, 0.92f));
+                    GUI.color = maxed ? GoldBright : Color.Lerp(bc, GoldBright, 0.55f);
+                    Widgets.DrawBox(rankRect, 1);
+                    GUI.color = maxed ? GoldBright : new Color(0.96f, 0.93f, 0.84f);
+                    Widgets.Label(rankRect, rankTxt);
                 }
 
                 // Labels on Keystones & zoomed Notables
@@ -582,7 +805,7 @@ namespace TorannMagic.ColonyAtlas
                 {
                     Text.Font = GameFont.Tiny;
                     Text.Anchor = TextAnchor.UpperCenter;
-                    GUI.color = unlocked ? GoldBright : new Color(0.82f, 0.78f, 0.70f, 0.86f);
+                    GUI.color = maxed ? GoldBright : unlocked ? Color.Lerp(bc, GoldBright, 0.65f) : new Color(0.82f, 0.78f, 0.70f, 0.86f);
                     Widgets.Label(new Rect(p.x - 80f, p.y + r + 5f, 160f, 22f), node.Label);
                 }
             }
@@ -590,16 +813,20 @@ namespace TorannMagic.ColonyAtlas
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            // Node click interaction (permanent unlock)
+            // Node click interaction (permanent unlock & multi-level upgrade; no refund)
             if (hoveredNode != null && Event.current.type == EventType.MouseDown && Event.current.button == 0)
             {
+                dragging = false;
                 bool godMode = DebugSettings.godMode;
-                if (atlas.TryUnlock(hoveredNode.Id, godMode))
+                if (atlas.TryAdvanceNode(hoveredNode.Id, godMode))
                 {
-                    SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
+                    if (atlas.IsMaxLevel(hoveredNode.Id))
+                        SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                    else
+                        SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
                     Event.current.Use();
                 }
-                else if (!atlas.IsUnlocked(hoveredNode.Id))
+                else if (hoveredNode.Tier != AtlasNodeTier.Origin && !atlas.IsMaxLevel(hoveredNode.Id))
                 {
                     SoundDefOf.ClickReject.PlayOneShotOnCamera();
                     Event.current.Use();
@@ -614,7 +841,7 @@ namespace TorannMagic.ColonyAtlas
             {
                 Text.Font = GameFont.Tiny;
                 float cxBar = 14f;
-                float cyBar = canvasRect.height - 52f;
+                float cyBar = canvasRect.height - 34f;
                 float chBar = 24f;
                 for (int i = 0; i < clusters.Count; i++)
                 {
@@ -636,12 +863,6 @@ namespace TorannMagic.ColonyAtlas
                 }
             }
 
-            // Bottom-left subtle parchment hint
-            Text.Font = GameFont.Tiny;
-            GUI.color = new Color(0.76f, 0.70f, 0.58f, 0.75f);
-            Text.Anchor = TextAnchor.LowerLeft;
-            Widgets.Label(new Rect(14f, canvasRect.height - 22f, canvasRect.width - 28f, 18f),
-                Tr("TM_Atlas_ControlsHint", "Drag: Pan  |  Scroll: Zoom  |  Left-Click: Unlock node"));
             GUI.color = Color.white;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
@@ -651,6 +872,11 @@ namespace TorannMagic.ColonyAtlas
 
         private void HandleCanvasInput(Rect canvasRect)
         {
+            if (draggingWidthSlider)
+            {
+                dragging = false;
+                return;
+            }
             Event ev = Event.current;
             bool inCanvas = canvasRect.Contains(ev.mousePosition);
 
@@ -707,10 +933,36 @@ namespace TorannMagic.ColonyAtlas
 
         private void DrawHoverCard(Rect canvasRect, Vector2 localMouse, AtlasNode node, GameComponent_ColonyAtlas atlas)
         {
-            var modLines = new List<string>(node.FormatAllModifierLines());
-            float cardW = 290f;
+            int level = atlas.GetNodeLevel(node.Id);
+            int maxLevel = node.MaxLevel;
+            bool unlocked = level >= 1;
+            bool maxed = unlocked && level >= maxLevel;
+            bool canUpgrade = unlocked && !maxed && node.Tier != AtlasNodeTier.Origin;
+            bool available = !unlocked && atlas.IsAvailable(node.Id);
+
+            List<string> modLines;
+            if (node.Tier == AtlasNodeTier.Origin)
+            {
+                modLines = new List<string>();
+            }
+            else if (canUpgrade)
+            {
+                modLines = new List<string>(node.FormatModifierTransitionLines(level, level + 1));
+            }
+            else if (unlocked)
+            {
+                modLines = new List<string>(node.FormatAllModifierLines(AtlasNode.BonusMultiplierForLevel(level)));
+            }
+            else
+            {
+                modLines = new List<string>(node.FormatAllModifierLines(1f));
+            }
+
+            bool showMaxScalingHint = node.Tier != AtlasNodeTier.Origin && !maxed;
+            float cardW = 316f;
             float lineH = 20f;
-            float cardH = 82f + Math.Max(1, modLines.Count) * lineH + 26f;
+            float extraHintH = showMaxScalingHint ? 19f : 0f;
+            float cardH = 82f + Math.Max(1, modLines.Count) * lineH + extraHintH + 28f;
             float cx = localMouse.x + 18f;
             float cy = localMouse.y + 18f;
             if (cx + cardW > canvasRect.width - 8f) cx = localMouse.x - cardW - 14f;
@@ -722,11 +974,11 @@ namespace TorannMagic.ColonyAtlas
             Color bc = node.DisplayColor;
 
             Widgets.DrawBoxSolid(r, PanelObsidian);
-            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 3f), Color.Lerp(bc, GoldBright, 0.35f));
-            GUI.color = new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.78f);
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 3f), maxed ? GoldBright : Color.Lerp(bc, GoldBright, 0.35f));
+            GUI.color = maxed ? GoldBright : new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.78f);
             Widgets.DrawBox(r, 1);
             GUI.color = Color.white;
-            DrawCornerBrackets(r, Color.Lerp(bc, ArcaneBracket, 0.45f), 9f, 1.5f);
+            DrawCornerBrackets(r, maxed ? GoldBright : Color.Lerp(bc, ArcaneBracket, 0.45f), 9f, 1.5f);
 
             float y = r.y + 10f;
             Text.Font = GameFont.Small;
@@ -736,7 +988,7 @@ namespace TorannMagic.ColonyAtlas
             y += 22f;
 
             Text.Font = GameFont.Tiny;
-            GUI.color = bc;
+            GUI.color = maxed ? GoldBright : bc;
             string tierName = Tr("TM_Atlas_Tier_" + node.Tier, node.Tier.ToString());
             string subtitle = AtlasLocalization.BranchLabel(node.Branch);
             if (!string.IsNullOrEmpty(node.ClusterId))
@@ -744,7 +996,10 @@ namespace TorannMagic.ColonyAtlas
                 var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
                 if (cl != null) subtitle = cl.Label;
             }
-            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{subtitle} · {tierName}");
+            string rankSuffix = node.Tier == AtlasNodeTier.Origin
+                ? ""
+                : $" · {Tr("TM_Atlas_LevelShort", "Lv.")} {level}/{maxLevel}";
+            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{subtitle} · {tierName}{rankSuffix}");
             GUI.color = Color.white;
             y += 22f;
 
@@ -758,33 +1013,55 @@ namespace TorannMagic.ColonyAtlas
             {
                 for (int i = 0; i < modLines.Count; i++)
                 {
-                    GUI.color = new Color(0.80f, 0.96f, 0.82f);
+                    GUI.color = maxed ? GoldBright : (canUpgrade ? new Color(0.86f, 0.98f, 0.78f) : new Color(0.80f, 0.96f, 0.82f));
                     Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, lineH), modLines[i]);
                     y += lineH;
+                }
+                if (showMaxScalingHint)
+                {
+                    float maxMult = AtlasNode.BonusMultiplierForLevel(maxLevel);
+                    GUI.color = new Color(0.76f, 0.72f, 0.62f, 0.88f);
+                    string hint = "TM_Atlas_MaxScalingHint".CanTranslate()
+                        ? "TM_Atlas_MaxScalingHint".Translate(maxLevel, $"{maxMult:0.##}").Resolve()
+                        : $"Max Lv. {maxLevel}: ×{maxMult:0.##} bonus (+50% base per extra level)";
+                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 19f), hint);
+                    y += 19f;
                 }
                 GUI.color = Color.white;
             }
 
             y += 6f;
-            bool unlocked = atlas.IsUnlocked(node.Id);
-            bool available = atlas.IsAvailable(node.Id);
             int notes = atlas.CountAvailableNotes();
+            int nextCost = node.GetCostForNextLevel(level);
 
             if (node.Tier == AtlasNodeTier.Origin)
             {
                 GUI.color = GoldBright;
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), Tr("TM_Atlas_Status_Unlocked", "Unlocked"));
             }
-            else if (unlocked)
+            else if (maxed)
             {
-                GUI.color = new Color(0.58f, 0.92f, 0.65f);
-                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), Tr("TM_Atlas_Status_Unlocked", "Unlocked"));
+                GUI.color = GoldBright;
+                string maxTxt = "TM_Atlas_Status_Maxed".CanTranslate()
+                    ? "TM_Atlas_Status_Maxed".Translate(level, maxLevel).Resolve()
+                    : $"Max Level ({level}/{maxLevel})";
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), maxTxt);
+            }
+            else if (canUpgrade)
+            {
+                bool canAfford = DebugSettings.godMode || notes >= nextCost;
+                GUI.color = canAfford ? GoldBright : new Color(0.95f, 0.45f, 0.45f);
+                string actionTxt = canAfford
+                    ? Tr("TM_Atlas_ClickUpgrade", "Click to upgrade")
+                    : Tr("TM_Atlas_NeedNotes", "Not enough Notes");
+                string upgTxt = $"{Tr("TM_Atlas_LevelShort", "Lv.")} {level + 1}/{maxLevel} · {Tr("TM_Atlas_Cost", "Cost")}: {nextCost}  ({actionTxt})";
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), upgTxt);
             }
             else if (available)
             {
-                bool canAfford = DebugSettings.godMode || notes >= node.Cost;
+                bool canAfford = DebugSettings.godMode || notes >= nextCost;
                 GUI.color = canAfford ? GoldBright : new Color(0.95f, 0.45f, 0.45f);
-                string costTxt = $"{Tr("TM_Atlas_Cost", "Cost")}: {node.Cost}  ({(canAfford ? Tr("TM_Atlas_ClickUnlock", "Click to unlock") : Tr("TM_Atlas_NeedNotes", "Not enough Notes"))})";
+                string costTxt = $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost}  ({(canAfford ? Tr("TM_Atlas_ClickUnlock", "Click to unlock") : Tr("TM_Atlas_NeedNotes", "Not enough Notes"))})";
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), costTxt);
             }
             else
@@ -802,7 +1079,7 @@ namespace TorannMagic.ColonyAtlas
                     }
                 }
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
-                    $"{Tr("TM_Atlas_Cost", "Cost")}: {node.Cost} · {lockMsg}");
+                    $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost} · {lockMsg}");
             }
             GUI.color = Color.white;
             Text.Font = GameFont.Small;

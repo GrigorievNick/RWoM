@@ -550,7 +550,7 @@ Count: 16</description>
         <defName>TM_LightSkipGlobal</defName>
         <label>Global Light Skip</label>
         <uiIconPath>UI/globallightskip</uiIconPath>
-        <description>The caster and all allies in a 5 cell radius rides waves of light for near-instant travel. Pawns under a roof will not be transported.</description>
+        <description>The caster and all allies in a 5 cell radius ride waves of light across the world map (up to 300 tiles), teleporting to another active map or forming a caravan at the destination. Pawns under a roof will not be transported.</description>
 		<manaCost>0.50</manaCost>
 		<efficiencyReductionPercent>.08</efficiencyReductionPercent>
 		<learnChance>0</learnChance>

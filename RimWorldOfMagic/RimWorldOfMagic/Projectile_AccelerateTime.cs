@@ -64,13 +64,14 @@ namespace TorannMagic
                 }
                 var target = intendedTarget.Thing;
                 if (target != null && (!target.Spawned || target.Map != Map || target.Position != Position)) return;
-                if (target?.def.category == ThingCategory.Item)
+                if (target is Pawn friend && friend.Faction != null && friend.Faction == body.Faction)
+                    AgePawn(friend, Mathf.RoundToInt(60000 * (1 + .1f * verVal)), false);
+                else
                 {
-                    if (CanAgeItem(target)) AgeThing(target);
+                    var itemTarget = ResolveItemTarget(target, Position.InBounds(Map) ? Position.GetThingList(Map) : null);
+                    if (itemTarget != null) AgeThing(itemTarget);
+                    else AgeArea(body);
                 }
-                else if (target is Pawn friend && friend.Faction != null && friend.Faction == body.Faction)
-                    AgePawn(friend,Mathf.RoundToInt(60000 * (1 + .1f * verVal)),false);
-                else AgeArea(body);
                 var effect = TorannMagicDefOf.TM_TimeAccelerationAreaEffecter.Spawn();
                 try { effect.Trigger(this,this); }
                 finally { effect.Cleanup(); }
@@ -80,6 +81,24 @@ namespace TorannMagic
 
         internal static bool CanAgeItem(Thing thing) => thing.def.useHitPoints && thing is not Corpse &&
             (thing.def.MadeFromStuff || thing.TryGetComp<CompQuality>() != null);
+
+        internal static Thing ResolveItemTarget(Thing intended, List<Thing> cellThings)
+        {
+            if (intended != null)
+            {
+                if (intended is Pawn) return null;
+                if (intended.def?.category == ThingCategory.Item)
+                    return CanAgeItem(intended) ? intended : null;
+            }
+            if (cellThings == null) return null;
+            for (int i = 0; i < cellThings.Count; i++)
+            {
+                var t = cellThings[i];
+                if (t != null && t.def?.category == ThingCategory.Item && CanAgeItem(t))
+                    return t;
+            }
+            return null;
+        }
 
         private void AgeArea(Pawn body)
         {

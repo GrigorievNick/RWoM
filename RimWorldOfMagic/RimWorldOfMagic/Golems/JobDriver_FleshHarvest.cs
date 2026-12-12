@@ -56,29 +56,36 @@ namespace TorannMagic.Golems
                 if (age >= durationTicks)
                 {
                     Pawn p = pawn;
+                    Map map = pawn.Map;
                     List<Thing> dList = new List<Thing>();
-                    dList.Clear();
-                    IEnumerable<Thing> tmpThings = from t in pawn.Map.listerThings.AllThings
-                                                    where (t.def.plant != null && !t.Fogged() && !t.IsForbidden(p) && (t.Position - TargetLocA).LengthHorizontal < 2f)
-                                                    select t;
-                    foreach (Thing t in tmpThings)
+                    if (map != null)
                     {
-                        if (t.Map.designationManager.AllDesignationsOn(t).Any((Designation x) => x.def == DesignationDefOf.HarvestPlant))
+                        IntVec3 center = TargetLocA;
+                        int cellCount = GenRadial.NumCellsInRadius(1.99f);
+                        for (int c = 0; c < cellCount; c++)
                         {
-                            dList.Add(t);
-                        }
-                        else if (t is Plant)
-                        {
-                            Plant plant = t as Plant;
-                            if (!plant.Blighted && plant.Growth >= 1 && plant.HarvestableNow && plant.DeliberatelyCultivated())
+                            IntVec3 cell = center + GenRadial.RadialPattern[c];
+                            if (!cell.InBounds(map) || cell.Fogged(map)) continue;
+                            List<Thing> cellThings = cell.GetThingList(map);
+                            for (int j = 0; j < cellThings.Count; j++)
                             {
-                                dList.Add(plant);
+                                Thing t = cellThings[j];
+                                if (t.def.plant == null || t.IsForbidden(p)) continue;
+                                if (map.designationManager.DesignationOn(t, DesignationDefOf.HarvestPlant) != null)
+                                {
+                                    dList.Add(t);
+                                }
+                                else if (t is Plant plant && !plant.Blighted && plant.Growth >= 1 && plant.HarvestableNow && plant.DeliberatelyCultivated())
+                                {
+                                    dList.Add(plant);
+                                }
                             }
                         }
                     }
-                    if (dList != null && dList.Count > 0)
+                    if (dList.Count > 0)
                     {
-                        float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(p.DrawPos, TargetThingA.DrawPos)).ToAngleFlat();
+                        Vector3 targetDraw = TargetThingA != null ? TargetThingA.DrawPos : TargetLocA.ToVector3Shifted();
+                        float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(p.DrawPos, targetDraw)).ToAngleFlat();
                         int num2 = dList.Count;
                         for (int i = 0; i < num2; i++)
                         {

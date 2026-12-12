@@ -155,6 +155,10 @@
   <TM_WikiMech_Progression_Title>Progressão de Classes &amp; Disciplinas</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Desenvolvimento de Carne (Servos Mortos-Vivos)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Mortos-vivos erguidos podem evoluir através do Desenvolvimento de Carne, desbloqueando Devorar e traços especializados de combate e trabalho.\n\nO equipamento automático de armas vem DESATIVADO por padrão para cada servo morto-vivo para que eles não peguem equipamentos da colônia, a menos que você ative a opção de Equipamento Automático na barra de comandos deles.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Atlas da Colônia, Árvore do Conhecimento e Notas de Desenvolvimento</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>O Atlas da Colônia (aba Atlas na barra inferior) é uma rede de progressão passiva compartilhada que fortalece permanentemente todos os colonos do seu assentamento.\n\nÁrvore do Conhecimento: desbloqueada pela pesquisa Árvore do Conhecimento. Cresce em cerca de 30 dias (como um carvalho) e ao ser cortada fornece Madeira do Conhecimento — uma madeira ressonante usada tanto para escrita quanto para móveis arcanos, esculturas, paredes e portas.\n\nNotas de Desenvolvimento: criadas na Mesa de Escriba com Madeira do Conhecimento e magicita bruta (receita individual ou x4), ou recebidas como recompensas de missões. Gaste-as diretamente na aba Atlas para desbloquear nós conectados com bônus de economia, combate, arcano e sobrevivência.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Mostrar aura de classe ao redor de magos &amp; combatentes</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Desenha uma aura colorida sutil sob colonos mágicos e marciais. Colonos do jogador mostram a aura apenas quando recrutados para combate; peões hostis e neutros sempre a mostram.</TM_ShowClassAuraDesc>
+  <TM_OpenModGuide>Guia de Classes e Magia (Enciclopédia)</TM_OpenModGuide>
+  <TM_OpenModGuideDesc>Abre o guia interativo de A RimWorld of Magic com todas as classes, feitiços, técnicas marciais, invocações, golens e mecânicas.</TM_OpenModGuideDesc>
 </LanguageData>

@@ -42,7 +42,7 @@ internal static class OdysseySiphonDefinitionTests
             Check.Equal(typeof(Graphic_Single),graphic.graphicClass,"symmetric single graphic");
             Check.Equal("Buildings/ManaSiphon",graphic.texPath,"dedicated texture");
             var comps=resolved.SelectNodes("comps/li")!.Cast<XmlNode>().Select(n=>DirectXmlToObject.ObjectFromXml<CompProperties>(n,false)).ToList();
-            Check.Equal(4,comps.Count,"siphon, passive endpoint, flickable and visual glow; no fuel or power");
+            Check.Equal(5,comps.Count,"siphon, passive endpoint, flickable, animated layer and visual glow; no fuel or power");
             Check.Equal(true,comps.Any(c=>c.compClass==typeof(CompFlickable)),"native switch");
             var siphon=comps.Single(c=>c.compClass.FullName=="TorannMagic.Odyssey.CompManaSiphon");
             var bufferCapacity=Check.NotNull(siphon.compClass.GetField("BufferCapacity"),"siphon overflow buffer capacity exists");

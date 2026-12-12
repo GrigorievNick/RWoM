@@ -46,7 +46,7 @@ namespace TorannMagic.Odyssey
             if (magic == null || !magic.SetIsMagicUser() || !magic.IsMagicUser) return null;
             var need = magic.Mana;
             return need != null && need.GetType() == typeof(Need_Mana) && CompMagofuelReservoir.PositiveFinite(need.MaxLevel) &&
-                CompMagofuelReservoir.PositiveFinite(need.CurLevel) && need.CurLevel <= 2f * magic.maxMP ? need : null;
+                CompMagofuelReservoir.PositiveFinite(need.CurLevel) && need.CurLevel <= UnityEngine.Mathf.Max(2f * magic.maxMP, need.MaxLevel) ? need : null;
         }
         public bool CanBeginDonation(Pawn pawn, bool requirePosition = false)
         {

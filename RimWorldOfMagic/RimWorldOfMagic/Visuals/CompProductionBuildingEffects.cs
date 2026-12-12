@@ -31,18 +31,56 @@ namespace TorannMagic.Visuals
         private int workTick = -1, sampleTick = -1;
         private float visualStrength;
         private Faction owner;
+        private ThingWithComps cachedParent;
+        private int cachedCompCount = -1;
+        private CompFlickable cachedFlickable;
+        private CompBreakdownable cachedBreakdownable;
         public int WorkTick => workTick;
         public float VisualStrength => visualStrength;
         public CompProperties_ProductionBuildingEffects Props => (CompProperties_ProductionBuildingEffects)props;
-        bool Eligible => parent != null && parent.Spawned && !parent.Destroyed
-            && FlickUtility.WantsToBeOn(parent) && !parent.IsBrokenDown();
+
+        private void EnsureSiblingComps()
+        {
+            int count = parent?.AllComps?.Count ?? 0;
+            if (ReferenceEquals(cachedParent, parent) && cachedCompCount == count)
+                return;
+            cachedParent = parent;
+            cachedCompCount = count;
+            cachedFlickable = null;
+            cachedBreakdownable = null;
+            var comps = parent?.AllComps;
+            if (comps == null) return;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                switch (comps[i])
+                {
+                    case CompFlickable f: cachedFlickable = f; break;
+                    case CompBreakdownable b: cachedBreakdownable = b; break;
+                }
+            }
+        }
+
+        bool Eligible
+        {
+            get
+            {
+                if (parent == null || !parent.Spawned || parent.Destroyed)
+                    return false;
+                EnsureSiblingComps();
+                if (cachedFlickable != null && !FlickUtility.WantsToBeOn(parent))
+                    return false;
+                if (cachedBreakdownable != null && cachedBreakdownable.BrokenDown)
+                    return false;
+                return true;
+            }
+        }
         void Clear() { workTick = sampleTick = -1; visualStrength = 0; owner = null; }
         void CheckOwner()
         {
             if (owner == parent?.Faction) return;
             Clear(); owner = parent?.Faction;
         }
-        public override void PostSpawnSetup(bool respawningAfterLoad) { Clear(); owner = parent.Faction; }
+        public override void PostSpawnSetup(bool respawningAfterLoad) { Clear(); owner = parent.Faction; cachedCompCount = -1; }
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish) { Clear(); }
         public override void PostExposeData() { if (Scribe.mode == LoadSaveMode.PostLoadInit) Clear(); }
         public void NotifyWork(int now)
@@ -67,7 +105,16 @@ namespace TorannMagic.Visuals
             sampleTick = now;
             return visualStrength;
         }
-        public override void CompTick() { Sample(Find.TickManager.TicksGame); }
+        public override void CompTick()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (visualStrength == 0f && workTick < 0 && parent is not Building_TMMagicCircleBase && owner == parent?.Faction && sampleTick >= 0 && now >= sampleTick)
+            {
+                sampleTick = now;
+                return;
+            }
+            Sample(now);
+        }
         public override void CompTickInterval(int delta) { CompTick(); }
         public override void PostDraw()
         {

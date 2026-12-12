@@ -8,9 +8,29 @@ namespace TorannMagic
     public class CompUseEffect_LearnSpell : CompUseEffect
     {
         private static readonly HashSet<MagicPower> sharedLearning = new HashSet<MagicPower>();
+        [System.ThreadStatic] private static Pawn activeScrollCarrier;
 
-        public override AcceptanceReport CanBeUsedBy(Pawn pawn) => ClassProgression.CorpseChild.Path(pawn) != null
-            ? (AcceptanceReport)"TM_CorpseChildOnlyBodies".Translate() : base.CanBeUsedBy(pawn);
+        private static bool HasMagicScrollCapability(Pawn pawn)
+        {
+            if (pawn == null || ManaAllergy.HasManaAllergy(pawn) || ClassProgression.CorpseChild.Path(pawn) != null) return false;
+            if (TM_Calc.IsMagicUser(pawn) || TM_Calc.IsWanderer(pawn)) return true;
+            var comp = pawn.GetCompAbilityUserMagic();
+            return comp != null && comp.IsMagicUser && comp.MagicData != null;
+        }
+
+        private static Pawn ResolveSpellLearner(Pawn actor)
+        {
+            if (HasMagicScrollCapability(actor)) return actor;
+            if (SpiritHostActivities.Soul(actor) is Pawn soul && HasMagicScrollCapability(soul)) return soul;
+            return actor;
+        }
+
+        public override AcceptanceReport CanBeUsedBy(Pawn pawn)
+        {
+            var learner = ResolveSpellLearner(pawn);
+            return ClassProgression.CorpseChild.Path(learner) != null
+                ? (AcceptanceReport)"TM_CorpseChildOnlyBodies".Translate() : base.CanBeUsedBy(pawn);
+        }
 
         // Called only after the original noncustom mage and required-trait checks.
         // Native DoEffect is the completed reading job's payment boundary.
@@ -84,8 +104,9 @@ namespace TorannMagic
                 catch { if (payment.holdingOwner != null || payment.Spawned) return; }
                 if (payment.holdingOwner != null || payment.Spawned) return;
             }
-            if (user.inventory == null) user.inventory = new Pawn_InventoryTracker(user);
-            user.inventory.innerContainer.TryAdd(payment, false);
+            var carrier = activeScrollCarrier ?? user;
+            if (carrier.inventory == null) carrier.inventory = new Pawn_InventoryTracker(carrier);
+            carrier.inventory.innerContainer.TryAdd(payment, false);
             if (payment.holdingOwner == null)
                 throw new System.InvalidOperationException("Could not retain the unpaid shared scroll in its reader's inventory.");
         }
@@ -243,6 +264,18 @@ namespace TorannMagic
 
         public override void DoEffect(Pawn user)
         {
+            var previousCarrier = activeScrollCarrier;
+            activeScrollCarrier = user;
+            try
+            {
+                user = ResolveSpellLearner(user);
+                DoEffectForLearner(user);
+            }
+            finally { activeScrollCarrier = previousCarrier; }
+        }
+
+        private void DoEffectForLearner(Pawn user)
+        {
             if (ManaAllergy.HasManaAllergy(user))
             {
                 Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
@@ -283,7 +316,7 @@ namespace TorannMagic
             if (TryCompleteEnrolledGolemancerScroll(user, comp)) return;
             if (TryCompleteEnrolledShamanScroll(user, comp)) return;
             if (TryCompleteEnrolledEmpathScroll(user, comp)) return;
-            if (parent.def != null && (TM_Calc.IsMagicUser(user) || TM_Calc.IsWanderer(user)))
+            if (parent.def != null && HasMagicScrollCapability(user))
             {                
                 List<TraitDef> restrictedTraits = null;
                 if (this.parent.def.HasModExtension<DefModExtension_LearnAbilityRequiredTraits>())
@@ -302,7 +335,7 @@ namespace TorannMagic
                     hasRequiredTrait = false;
                     foreach (TraitDef td in restrictedTraits)
                     {
-                        if (comp.Pawn.story.traits.HasTrait(td))
+                        if (ClassProgression.ClassIdentity.MatchesRequiredScrollTrait(comp.Pawn, td))
                         {
                             hasRequiredTrait = true;
                             break;
@@ -444,7 +477,7 @@ namespace TorannMagic
                         else if (parent.def.defName == "SpellOf_Sunlight" && comp.spell_Sunlight == false)
                         {
                             comp.spell_Sunlight = true;
-                            comp.MagicData.ReturnMatchingMagicPower(TorannMagicDefOf.TM_PowerNode).learned = true;
+                            comp.MagicData.ReturnMatchingMagicPower(TorannMagicDefOf.TM_Sunlight).learned = true;
                             comp.InitializeSpell();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
@@ -493,6 +526,7 @@ namespace TorannMagic
                         else if (parent.def.defName == "SpellOf_Extinguish" && comp.spell_Extinguish == false)
                         {
                             comp.spell_Extinguish = true;
+                            comp.MagicData.ReturnMatchingMagicPower(TorannMagicDefOf.TM_Extinguish).learned = true;
                             comp.InitializeSpell();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
@@ -580,7 +614,7 @@ namespace TorannMagic
                             comp.InitializeSpell();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
-                        else if (parent.def.defName == "SpellOf_LichForm" && comp.spell_LichForm == false && user.story.traits.HasTrait(TorannMagicDefOf.Necromancer))
+                        else if (parent.def.defName == "SpellOf_LichForm" && comp.spell_LichForm == false && ClassProgression.ClassIdentity.IsBaseNecromancer(user))
                         {
                             comp.spell_LichForm = true;
                             comp.MagicData.ReturnMatchingMagicPower(TorannMagicDefOf.TM_LichForm).learned = true;
@@ -769,7 +803,9 @@ namespace TorannMagic
                         }
                         else if (customSkill != null)
                         {                            
-                            comp.MagicData.ReturnMatchingMagicPower(customSkill).learned = true;
+                            var customPower = comp.MagicData.ReturnMatchingMagicPower(customSkill);
+                            customPower.learned = true;
+                            GrimoireKnowledge.SyncEntry(user, customPower.abilityDef, customPower.level, true);
                             comp.AddPawnAbility(customSkill);
                             comp.InitializeSpell();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);

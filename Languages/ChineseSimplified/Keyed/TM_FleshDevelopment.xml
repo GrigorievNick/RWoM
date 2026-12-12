@@ -63,4 +63,14 @@
   <TM_Flesh_AutoDevourDesc>渴求达到 50% 时，自动对附近符合条件的尸体使用吞噬血肉。技能就绪时仍可手动使用。</TM_Flesh_AutoDevourDesc>
   <TM_Flesh_AutoEquip>自动装备武器</TM_Flesh_AutoEquip>
   <TM_Flesh_AutoEquipDesc>空手时自动拾取并装备附近合适的武器。</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>自动吞噬尸体（全部）</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>该死灵法师名下所有亡灵的总开关。关闭后，受控亡灵不再自动吞噬尸体，且正在进行的自动进食会立即中止。</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>保护贵重尸体</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>防止自动“吞噬血肉”消耗高价值或战利品尸体（如敲击兽、大象、稀有毛皮或特殊屠宰产物）、存放在殖民地仓库/冷库中的新鲜动物尸体，以及已标记搬运或剥衣的尸体。手动下达“吞噬血肉”指令仍可正常执行。</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>立即终止所有受控亡灵正在进行的“血肉盛宴”并打断当前的自动进食。若需持续禁止自动吃尸体，请使用“自动吞噬尸体（全部）”开关。</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>当前没有受控亡灵处于“血肉盛宴”或正在自动吞噬尸体。</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>受控亡灵：{0}（人形 {1}，动物 {2}；进食或盛宴中 {3}）</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>亡灵法力维持：已禁用或免费。</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>法力维持：{0}（净恢复：+{1}）— 还可维持约 ~{2} 名人形亡灵（总计约 ~{3} 名，或约 ~{4} 动物战力）。</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>法力维持：{0}（净恢复：{1}）— 超出可持续恢复约 ~{2} 名人形亡灵（法力正在流失）。</TM_Flesh_SummaryOverload>
 </LanguageData>

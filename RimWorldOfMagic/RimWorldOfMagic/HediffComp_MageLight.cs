@@ -14,6 +14,8 @@ namespace TorannMagic
         private bool canCastLightning = false;
         private int nextLightningTick = 0;
         private int appliedPower = -1;
+        private Map registeredMap;
+        private static ThingDef cachedLightningBoltDef;
 
         public ColorInt glowColor = new ColorInt(255, 255, 204, 1);
 
@@ -66,52 +68,76 @@ namespace TorannMagic
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
-            ApplyPower();
-            bool flag = base.Pawn != null;
-            if (flag)
+            Pawn pawn = base.Pawn;
+            if (pawn == null) return;
+            if (!pawn.Spawned || pawn.Map == null)
             {
-                if (initializing)
+                if (oldPos != default(IntVec3) && registeredMap != null)
                 {
-                    initializing = false;
-                    this.Initialize();
+                    registeredMap.mapDrawer.MapMeshDirty(oldPos, MapMeshFlagDefOf.Things);
+                    registeredMap.glowGrid.DeRegisterGlower(glower);
+                    oldPos = default(IntVec3);
+                    registeredMap = null;
                 }
+                return;
+            }
+
+            if (initializing)
+            {
+                initializing = false;
+                this.Initialize();
+            }
+            if (appliedPower < 0 || pawn.IsHashIntervalTick(60))
+            {
+                ApplyPower();
             }
 
             if (Find.TickManager.TicksGame >= this.nextLightningTick && comp != null)
             {
-                if (canCastLightning || comp?.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver").level >= 13)
+                if (canCastLightning || (comp.MagicData?.MagicPowerSkill_Cantrips?.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_ver")?.level ?? 0) >= 13)
                 {
                     canCastLightning = true;
                     this.nextLightningTick = Find.TickManager.TicksGame + Rand.Range(400, 800);
-                    if(this.Pawn.Drafted && !this.Pawn.Downed && this.Pawn.Map != null && this.Pawn.Spawned)
+                    if (pawn.Drafted && !pawn.Downed && pawn.Map != null && pawn.Spawned)
                     {
-                        Pawn e = TM_Calc.FindNearbyEnemy(this.Pawn.Position, this.Pawn.Map, this.Pawn.Faction, 24, 0);
-                        if (e != null && TM_Calc.HasLoSFromTo(this.Pawn.Position, e, this.Pawn, 0, 25))
+                        Pawn e = TM_Calc.FindNearbyEnemy(pawn.Position, pawn.Map, pawn.Faction, 24, 0);
+                        if (e != null && TM_Calc.HasLoSFromTo(pawn.Position, e, pawn, 0, 25))
                         {
-                            Projectile lightning = ThingMaker.MakeThing(ThingDef.Named("Laser_LightningBolt"), null) as Projectile;
-                            TM_CopyAndLaunchProjectile.CopyAndLaunchProjectile(lightning, this.Pawn, e, e, ProjectileHitFlags.All, null);
+                            cachedLightningBoltDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("Laser_LightningBolt");
+                            if (cachedLightningBoltDef != null)
+                            {
+                                Projectile lightning = ThingMaker.MakeThing(cachedLightningBoltDef, null) as Projectile;
+                                TM_CopyAndLaunchProjectile.CopyAndLaunchProjectile(lightning, pawn, e, e, ProjectileHitFlags.All, null);
+                            }
                         }
                     }
+                }
+                else
+                {
+                    this.nextLightningTick = Find.TickManager.TicksGame + 600;
                 }
             }
 
             if (this.glower != null && glower.parent != null && comp != null)
             {
-                if (oldPos != this.Pawn.Position)
+                Map map = pawn.Map;
+                bool shouldGlow = (map.skyManager.CurSkyGlow < 0.7f || pawn.Position.Roofed(map)) && !comp.mageLightSet;
+                if (oldPos != pawn.Position || (oldPos != default(IntVec3) && (!shouldGlow || registeredMap != map)) || (oldPos == default(IntVec3) && shouldGlow && pawn.IsHashIntervalTick(60)))
                 {
-                    if (this.Pawn != null && this.Pawn.Map != null)
+                    if (oldPos != default(IntVec3))
                     {
-                        if (oldPos != default(IntVec3))
-                        {
-                            this.Pawn.Map.mapDrawer.MapMeshDirty(oldPos, MapMeshFlagDefOf.Things);
-                            this.Pawn.Map.glowGrid.DeRegisterGlower(glower);
-                        }
-                        if ((this.Pawn.Map.skyManager.CurSkyGlow < 0.7f || this.Pawn.Position.Roofed(Pawn.Map)) && !comp.mageLightSet)
-                        {
-                            this.Pawn.Map.mapDrawer.MapMeshDirty(this.Pawn.Position, MapMeshFlagDefOf.Things);
-                            oldPos = this.Pawn.Position;
-                            this.Pawn.Map.glowGrid.RegisterGlower(glower);
-                        }
+                        Map prevMap = registeredMap ?? map;
+                        prevMap.mapDrawer.MapMeshDirty(oldPos, MapMeshFlagDefOf.Things);
+                        prevMap.glowGrid.DeRegisterGlower(glower);
+                        oldPos = default(IntVec3);
+                        registeredMap = null;
+                    }
+                    if (shouldGlow)
+                    {
+                        map.mapDrawer.MapMeshDirty(pawn.Position, MapMeshFlagDefOf.Things);
+                        oldPos = pawn.Position;
+                        registeredMap = map;
+                        map.glowGrid.RegisterGlower(glower);
                     }
                 }
             }
@@ -126,8 +152,14 @@ namespace TorannMagic
         {
             if (oldPos != default(IntVec3))
             {
-                this.Pawn.Map.mapDrawer.MapMeshDirty(oldPos, MapMeshFlagDefOf.Things);
-                this.Pawn.Map.glowGrid.DeRegisterGlower(glower);
+                Map prevMap = registeredMap ?? this.Pawn?.Map;
+                if (prevMap != null)
+                {
+                    prevMap.mapDrawer.MapMeshDirty(oldPos, MapMeshFlagDefOf.Things);
+                    prevMap.glowGrid.DeRegisterGlower(glower);
+                }
+                oldPos = default(IntVec3);
+                registeredMap = null;
             }
             base.CompPostPostRemoved();
         }

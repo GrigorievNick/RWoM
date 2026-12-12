@@ -106,7 +106,12 @@ namespace TorannMagic
             bool spawned = base.Pawn.Spawned;
             if(this.Pawn.IsSlave)
             {
+                ApparelPolicy savedOutfit = this.Pawn.outfits?.CurrentApparelPolicy;
                 this.Pawn.guest.SetGuestStatus(null);
+                if (savedOutfit != null && this.Pawn.outfits != null && this.Pawn.outfits.CurrentApparelPolicy != savedOutfit)
+                {
+                    this.Pawn.outfits.CurrentApparelPolicy = savedOutfit;
+                }
             }
             if (spawned)
             {
@@ -143,6 +148,20 @@ namespace TorannMagic
             }
         }
 
+        private static int cachedHypoxiaDefCount = -1;
+        private static HediffDef cachedSpaceHypoxiaDef;
+
+        private static HediffDef SpaceHypoxiaDef()
+        {
+            int count = DefDatabase<HediffDef>.DefCount;
+            if (count != cachedHypoxiaDefCount)
+            {
+                cachedHypoxiaDefCount = count;
+                cachedSpaceHypoxiaDef = DefDatabase<HediffDef>.GetNamedSilentFail("SpaceHypoxia");
+            }
+            return cachedSpaceHypoxiaDef;
+        }
+
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
@@ -157,14 +176,16 @@ namespace TorannMagic
                     this.Initialize();
                 }
             }
-            if(Find.TickManager.TicksGame % 16 == 0)
+            if (!Pawn.Spawned) return;
+            if (Find.TickManager.TicksGame % 16 == 0)
             {
-                foreach(Hediff hd in Pawn.health.hediffSet.hediffs)
+                HediffDef hypoxiaDef = SpaceHypoxiaDef();
+                if (hypoxiaDef != null)
                 {
-                    if(hd.def.defName == "SpaceHypoxia")
+                    Hediff hd = Pawn.health?.hediffSet?.GetFirstHediffOfDef(hypoxiaDef);
+                    if (hd != null)
                     {
                         this.Pawn.health.RemoveHediff(hd);
-                        break;
                     }
                 }
             }
@@ -187,10 +208,6 @@ namespace TorannMagic
                     if (ModsConfig.IdeologyActive && !this.Pawn.Downed && this.Pawn.guest != null && this.Pawn.IsColonist)
                     {
                         TM_Action.TryCopyIdeo(linkedPawn, this.Pawn);
-                        if (this.Pawn.guest.GuestStatus != GuestStatus.Slave)
-                        {
-                            this.Pawn.guest.SetGuestStatus(linkedPawn.Faction, GuestStatus.Slave);
-                        }                        
                     }                    
                 }
                 else

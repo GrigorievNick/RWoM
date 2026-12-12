@@ -69,7 +69,7 @@
   
   <TM_GolemCraftRD.label>teoría de gólems</TM_GolemCraftRD.label>
   
-  <TM_GolemCraftRD.description>La fabricación de gólems es una rama del encantamiento que se aparta de las mejoras pasivas e investiga teorías para manipular encantamientos mágicos con fines activos. Esta investigación desarrollará conceptos sobre cómo aplicar mejoras activas para crear criaturas mágicas. Permite construir los gólems de piedra y maharal en la mesa de cantería. El gólem maharal también puede crearse en un punto de fabricación. Además, habilita mejoras adicionales para el gólem de paja.</TM_GolemCraftRD.description>
+  <TM_GolemCraftRD.description>La fabricación de gólems es una rama del encantamiento que se aparta de las mejoras pasivas e investiga teorías para manipular encantamientos mágicos con fines activos. Los gólems básicos de paja, madera y seda no requieren investigación y pueden fabricarse en un punto de fabricación, banco de sastrería, herrería o forja arcana. Esta investigación permite construir los gólems de piedra y maharal en la mesa de cantería (el maharal también en un punto de fabricación) y habilita mejoras adicionales para los gólems básicos.</TM_GolemCraftRD.description>
   
   
   <TM_HollowGolemArtifactsRD.label>artefactos huecos</TM_HollowGolemArtifactsRD.label>

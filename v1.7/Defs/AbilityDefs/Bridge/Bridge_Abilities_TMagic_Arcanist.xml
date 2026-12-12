@@ -411,7 +411,7 @@ Range: 30</description>
       <range>30</range>
       <isViolent>false</isViolent>
       <requiresLineOfSight>false</requiresLineOfSight>
-            <requireLineOfSight>false</requireLineOfSight>
+      <requireLineOfSight>false</requireLineOfSight>
       <stopBurstWithoutLos>false</stopBurstWithoutLos>
       <burstShotCount>1</burstShotCount>
       <ticksBetweenBurstShots>1</ticksBetweenBurstShots>
@@ -435,7 +435,7 @@ Range: 50</description>
       <verbClass>TorannMagic.Verb_Blink</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
       <requiresLineOfSight>false</requiresLineOfSight>
-            <requireLineOfSight>false</requireLineOfSight>
+      <requireLineOfSight>false</requireLineOfSight>
       <defaultProjectile>Projectile_Blink</defaultProjectile>
       <abilityDef>TM_Blink_I</abilityDef>
       <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
@@ -469,7 +469,7 @@ Range: 70</description>
       <verbClass>TorannMagic.Verb_Blink</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
       <requiresLineOfSight>false</requiresLineOfSight>
-            <requireLineOfSight>false</requireLineOfSight>
+      <requireLineOfSight>false</requireLineOfSight>
       <defaultProjectile>Projectile_Blink</defaultProjectile>
       <abilityDef>TM_Blink_II</abilityDef>
       <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
@@ -502,7 +502,7 @@ Range: 90</description>
       <verbClass>TorannMagic.Verb_Blink</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
       <requiresLineOfSight>false</requiresLineOfSight>
-            <requireLineOfSight>false</requireLineOfSight>
+      <requireLineOfSight>false</requireLineOfSight>
       <defaultProjectile>Projectile_Blink</defaultProjectile>
       <abilityDef>TM_Blink_III</abilityDef>
       <AbilityTargetCategory>TargetLocation</AbilityTargetCategory>
@@ -540,6 +540,9 @@ Range: 70</description>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>true</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+        <canTargetBuildings>false</canTargetBuildings>
+        <thingCategory>Item</thingCategory>
         <canTargetPawns>true</canTargetPawns>
         <canTargetLocations>true</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
@@ -575,6 +578,9 @@ Range: 80</description>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>true</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+        <canTargetBuildings>false</canTargetBuildings>
+        <thingCategory>Item</thingCategory>
         <canTargetPawns>true</canTargetPawns>
         <canTargetLocations>true</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
@@ -610,6 +616,9 @@ Range: 90</description>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>true</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+        <canTargetBuildings>false</canTargetBuildings>
+        <thingCategory>Item</thingCategory>
         <canTargetPawns>true</canTargetPawns>
         <canTargetLocations>true</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>
@@ -645,6 +654,9 @@ Range: 100</description>
       <AbilityTargetCategory>TargetThing</AbilityTargetCategory>
       <targetParams>
         <canTargetItems>true</canTargetItems>
+        <mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
+        <canTargetBuildings>false</canTargetBuildings>
+        <thingCategory>Item</thingCategory>
         <canTargetPawns>true</canTargetPawns>
         <canTargetLocations>true</canTargetLocations>
         <canTargetSelf>false</canTargetSelf>

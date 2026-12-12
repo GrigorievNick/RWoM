@@ -12,6 +12,9 @@ namespace TorannMagic
 {
     public class Building_PoisonTrap : Building_ExplosiveProximityTrap
     {
+        private static SoundDef cachedDeadfallSpringSound;
+        private static SoundDef cachedTinyBellSound;
+
         int age = -1;
         int duration = 480;
         int strikeDelay = 40;
@@ -66,7 +69,7 @@ namespace TorannMagic
             Scribe_Values.Look<int>(ref this.duration, "duration", 600, false);
             Scribe_Values.Look<int>(ref this.strikeDelay, "strikeDelay", 0, false);
             Scribe_Values.Look<int>(ref this.lastStrike, "lastStrike", 0, false);
-            Scribe_Defs.Look<ThingDef>(ref this.fog, "fog");        
+            Scribe_Defs.Look<ThingDef>(ref this.fog, "fog");
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
@@ -74,7 +77,7 @@ namespace TorannMagic
             if (rearming)
             {
                 Matrix4x4 matrix = default(Matrix4x4);
-                matrix.SetTRS(this.DrawPos, Quaternion.identity, new Vector3(1f, 1f, 1f));   //drawer for beam
+                matrix.SetTRS(this.DrawPos, Quaternion.identity, new Vector3(1f, 1f, 1f));
                 Graphics.DrawMesh(MeshPool.plane10, matrix, RearmingGraphic.Material, 0, null, 0, RearmingGraphic.Properties);
             }
             else
@@ -87,22 +90,35 @@ namespace TorannMagic
         {
             if (this.triggered)
             {
-                if(this.age >= this.lastStrike + this.strikeDelay)
+                if (this.age >= this.lastStrike + this.strikeDelay)
                 {
                     try
                     {
-                        IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(base.Position, this.radius, true);
-                        foreach (IntVec3 curCell in targets)
+                        int strikeCells = GenRadial.NumCellsInRadius(this.radius);
+                        for (int cIdx = 0; cIdx < strikeCells; cIdx++)
                         {
+                            IntVec3 curCell = base.Position + GenRadial.RadialPattern[cIdx];
                             if (!curCell.InBounds(Map) || !curCell.IsValid) continue;
 
                             Pawn victim = curCell.GetFirstPawn(base.Map);
                             if (victim != null && !victim.Dead && victim.RaceProps.IsFlesh)
                             {
                                 BodyPartRecord bpr = null;
-                                bpr = victim.def.race.body.AllParts.InRandomOrder().FirstOrDefault<BodyPartRecord>((BodyPartRecord x) => x.def.tags.Contains(BodyPartTagDefOf.BreathingSource));
+                                List<BodyPartRecord> parts = victim.def.race.body.AllParts;
+                                int matchCount = 0;
+                                for (int pIdx = 0; pIdx < parts.Count; pIdx++)
+                                {
+                                    if (parts[pIdx].def.tags.Contains(BodyPartTagDefOf.BreathingSource))
+                                    {
+                                        matchCount++;
+                                        if (Rand.Value <= 1f / matchCount)
+                                        {
+                                            bpr = parts[pIdx];
+                                        }
+                                    }
+                                }
                                 TM_Action.DamageEntities(victim, bpr, Rand.Range(1f, 2f), 2f, TMDamageDefOf.DamageDefOf.TM_Poison, this);
-                            }                            
+                            }
                         }
                     }
                     catch
@@ -113,10 +129,10 @@ namespace TorannMagic
                     this.lastStrike = this.age;
                 }
                 this.age++;
-                if(this.age > this.duration)
+                if (this.age > this.duration)
                 {
                     CheckForAgent();
-                    if(destroyAfterUse)
+                    if (destroyAfterUse)
                     {
                         Destroy();
                     }
@@ -129,10 +145,10 @@ namespace TorannMagic
                     }
                 }
             }
-            else if(rearming)
+            else if (rearming)
             {
                 this.age++;
-                if(this.age > this.ticksTillReArm)
+                if (this.age > this.ticksTillReArm)
                 {
                     this.age = 0;
                     rearming = false;
@@ -142,12 +158,13 @@ namespace TorannMagic
             else
             {
                 try
-                { 
+                {
                     if (this.Armed)
                     {
-                        IEnumerable<IntVec3> targets = GenRadial.RadialCellsAround(base.Position, 2, true);
-                        foreach (IntVec3 curCell in targets)
+                        int detectCells = GenRadial.NumCellsInRadius(2f);
+                        for (int cIdx = 0; cIdx < detectCells; cIdx++)
                         {
+                            IntVec3 curCell = base.Position + GenRadial.RadialPattern[cIdx];
                             if (!curCell.InBounds(Map)) continue;
                             List<Thing> thingList = curCell.GetThingList(base.Map);
                             for (int j = 0; j < thingList.Count; j++)
@@ -166,12 +183,12 @@ namespace TorannMagic
                             }
                         }
                     }
-                    for (int j = 0; j < this.touchingPawns.Count; j++)
+                    for (int j = this.touchingPawns.Count - 1; j >= 0; j--)
                     {
                         Pawn pawn2 = this.touchingPawns[j];
-                        if (!pawn2.Spawned || pawn2.Position != base.Position)
+                        if (pawn2 == null || !pawn2.Spawned || pawn2.Position != base.Position)
                         {
-                            this.touchingPawns.Remove(pawn2);
+                            this.touchingPawns.RemoveAt(j);
                         }
                     }
                 }
@@ -181,7 +198,7 @@ namespace TorannMagic
                     this.Destroy(DestroyMode.Vanish);
                 }
             }
-            for(int i = 0; i < AllComps.Count; i++)
+            for (int i = 0; i < AllComps.Count; i++)
                 AllComps[i].CompTick();
         }
 
@@ -201,7 +218,7 @@ namespace TorannMagic
                     var soul=HeldRanger(p);
                     if (ListsTrap(soul)) { SetPlanter(soul); break; }
                 }
-            }            
+            }
             if (planter==null || planter.Dead || planter.Destroyed || planter.Faction!=Faction || !ListsTrap(planter)) return null;
             if (planter.Spawned) return planter.Map==Map?planter:null;
             if (!ClassProgression.SpiritRebirthState.TryGetStored(planter,out var state) || state.Host?.Map!=Map ||
@@ -212,8 +229,7 @@ namespace TorannMagic
         private bool ListsTrap(Pawn pawn) => pawn?.GetCompAbilityUserMight()?.combatItems?.Contains(this)==true;
         private static Pawn HeldRanger(Pawn body)
         {
-            var soul=body?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_SpiritPossessionHD)
-                ?.TryGetComp<HediffComp_SpiritPossession>()?.SpiritPawn;
+            var soul = SpiritSkillProjection.CachedComp(body)?.SpiritPawn;
             return soul!=null && ClassProgression.SpiritRebirthState.TryGetStored(soul,out var state) &&
                 state.Form==ClassProgression.SpiritRebirthForm.Possessed && state.Host==body ? soul : null;
         }
@@ -248,11 +264,12 @@ namespace TorannMagic
 
         public override void Spring(Pawn p)
         {
-            SoundDef.Named("DeadfallSpring").PlayOneShot(new TargetInfo(base.Position, base.Map, false));
+            (cachedDeadfallSpringSound ??= DefDatabase<SoundDef>.GetNamed("DeadfallSpring")).PlayOneShot(new TargetInfo(base.Position, base.Map, false));
             fog = TorannMagicDefOf.Fog_Poison;
             fog.gas.expireSeconds.min = this.duration / 60;
             fog.gas.expireSeconds.max = this.duration / 60;
-            GenExplosion.DoExplosion(base.Position, base.Map, this.radius, TMDamageDefOf.DamageDefOf.TM_Poison, this, 0, 0, SoundDef.Named("TinyBell"), def, null, null, fog, 1f, 1, null, null, 0, false, null, 0f, 0, 0.0f, false);
+            cachedTinyBellSound ??= DefDatabase<SoundDef>.GetNamed("TinyBell");
+            GenExplosion.DoExplosion(base.Position, base.Map, this.radius, TMDamageDefOf.DamageDefOf.TM_Poison, this, 0, 0, cachedTinyBellSound, def, null, null, fog, 1f, 1, null, null, 0, false, null, 0f, 0, 0.0f, false);
             this.triggered = true;
         }
 

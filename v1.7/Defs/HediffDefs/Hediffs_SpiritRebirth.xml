@@ -14,6 +14,23 @@
     <makesAlert>false</makesAlert>
     <preventsLungRot>true</preventsLungRot>
     <forceRenderTreeRecache>true</forceRenderTreeRecache>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>TM_SpiritAura</debugLabel>
+        <texPath>Things/Pawn/Spirit/TM_SpiritAura_Swirl</texPath>
+        <drawSize>1.25</drawSize>
+        <parentTagDef>Body</parentTagDef>
+        <shaderTypeDef>MoteGlow</shaderTypeDef>
+        <color>(210, 238, 255, 60)</color>
+        <colorType>Custom</colorType>
+        <rotDrawMode>Fresh</rotDrawMode>
+        <drawData>
+          <defaultData>
+            <layer>71</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
     <comps>
       <li Class="HediffCompProperties_Invisibility" MayRequireAnyOf="Ludeon.RimWorld.Royalty,Ludeon.RimWorld.Anomaly">
         <visibleToPlayer>true</visibleToPlayer>

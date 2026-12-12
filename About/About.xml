@@ -37,6 +37,11 @@
 			<displayName>JecsLite - A RimWorld of Magic</displayName>
 			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3312959701</steamWorkshopUrl>
 		  </li>
+		  <li>
+			<packageId>huginn.rwom.core</packageId>
+			<displayName>RWoM Core (Ability Framework)</displayName>
+			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3833946439</steamWorkshopUrl>
+		  </li>
 		</v1.7>
     </modDependenciesByVersion>
 	<loadAfter>
@@ -54,6 +59,7 @@
 		<li>UnlimitedHugs.HugsLib</li>
 		<li>jecrell.jecstools</li>
 		<li>zal.jecsliterwom</li>
+		<li>huginn.rwom.core</li>
 		<li>zetrith.multiplayer</li>
 		<li>rwmt.multiplayer</li>
 		<li>JellyCreative.IsekaiLeveling</li>
@@ -66,6 +72,9 @@
 	<loadBefore>
 		<li>rwmt.MultiplayerCompatibility</li>
 	</loadBefore>
+	<incompatibleWith>
+		<li>jecrell.jecstools</li>
+	</incompatibleWith>
 	<description><![CDATA[[img]https://images.steamusercontent.com/ugc/10172696784972477713/0CF87253012F99C7FB2AF528749B60D513BFECEC/[/img]
 
 [b]Magic for your colony[/b]

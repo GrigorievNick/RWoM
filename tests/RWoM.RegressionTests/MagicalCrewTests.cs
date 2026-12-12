@@ -36,11 +36,12 @@ internal static class MagicalCrewTests
                     magicPowerList = "magicPowerPR", legacyTrait = TorannMagicDefOf.Priest, domain = DisciplineDomain.Magic,
                     foundationBook = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef)), spells = [
                         new DisciplineSpell { ability = TorannMagicDefOf.TM_AdvancedHeal, stage = InitiationStage.Foundation },
-                        new DisciplineSpell { ability = TorannMagicDefOf.TM_Purify, stage = InitiationStage.Foundation }] });
+                        new DisciplineSpell { ability = TorannMagicDefOf.TM_Purify, stage = InitiationStage.Foundation },
+                        new DisciplineSpell { ability = TorannMagicDefOf.TM_Heal, stage = InitiationStage.Foundation }] });
                 NewPart().PostGameStart();
                 Check.Equal(InitiationStage.Foundation, comp.State.Find("rwom.priest").Stage, "scenario chooses foundation");
                 Check.Equal(false, pawn.pawn.story.traits.HasTrait(TorannMagicDefOf.Priest), "identity is stored on the discipline");
-                Check.Equal(2, pawn.magic.MagicData.MagicPowersPR.Count(p => p.learned), "exactly two priest spells owned");
+                Check.Equal(3, pawn.magic.MagicData.MagicPowersPR.Count(p => p.learned), "exactly three priest spells owned");
                 Check.Equal(true, pawn.magic.AbilityData.Powers.Any(p => p.Def == TorannMagicDefOf.TM_Purify), "real cast command restored");
                 Check.NotNull(pawn.pawn.needs.TryGetNeed(TorannMagicDefOf.TM_Mana), "mana available");
                 NewPart().PostGameStart();

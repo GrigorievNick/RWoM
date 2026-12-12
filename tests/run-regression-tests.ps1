@@ -72,6 +72,15 @@ $env:RWOM_INTEGRATIONS_ASSEMBLY = Join-Path $ArtifactsDir 'integrations/out/Tora
 $royaltyProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.Royalty/TorannMagic.Royalty.csproj'
 & dotnet build $royaltyProject -c Release "-p:OutputPath=$ArtifactsDir/royalty/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/royalty/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'royalty-build.log')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+$env:RWOM_ROYALTY_ADAPTER = Join-Path $ArtifactsDir 'royalty/out/TorannMagic.Royalty.dll'
+$modernCCDir = 'C:/Program Files (x86)/Steam/steamapps/workshop/content/294100/3762126187/Assemblies'
+$env:RWOM_MODERNCC_ADAPTER = ''
+if (Test-Path (Join-Path $modernCCDir 'ModernCC.dll')) {
+    $modernCCProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.ModernCC/TorannMagic.ModernCC.csproj'
+    & dotnet build $modernCCProject -c Release "-p:OutputPath=$ArtifactsDir/moderncc/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/moderncc/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" "-p:HarmonyDir=$HarmonyDir" "-p:JecsDir=$JecsDir" "-p:ModernCCDir=$modernCCDir" 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'moderncc-build.log')
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $env:RWOM_MODERNCC_ADAPTER = Join-Path $ArtifactsDir 'moderncc/out/TorannMagic.ModernCC.dll'
+}
 $mpProject = Join-Path $repo 'TorannMagic.Integrations/Source/TorannMagic.Multiplayer/TorannMagic.Multiplayer.csproj'
 & dotnet build $mpProject -c Release "-p:OutputPath=$ArtifactsDir/multiplayer/out/" "-p:BaseIntermediateOutputPath=$ArtifactsDir/multiplayer/obj/" "-p:ModAssemblyPath=$ModAssembly" "-p:GameDir=$GameDir" "-p:HarmonyDir=$HarmonyDir" "-p:JecsDir=$JecsDir" '-p:NuGetAudit=false' 2>&1 | Tee-Object -FilePath (Join-Path $ArtifactsDir 'multiplayer-build.log')
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

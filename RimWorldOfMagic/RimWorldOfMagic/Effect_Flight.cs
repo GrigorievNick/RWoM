@@ -11,13 +11,13 @@ namespace TorannMagic
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
-            if (targ.Cell == root) return false;
-            if (targ.IsValid && targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
+            if (CasterPawn?.Map == null || !targ.IsValid || targ.Cell == root) return false;
+            if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map) && targ.Cell.Walkable(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < this.verbProps.range)
+                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
                 {
                     ShootLine shootLine;
-                    validTarg = this.TryFindShootLineFromTo(root, targ, out shootLine);
+                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this) || this.TryFindShootLineFromTo(root, targ, out shootLine);
                 }
                 else
                 {
@@ -39,7 +39,8 @@ namespace TorannMagic
         {
             Odyssey.ManualTravelSafety.BeginAttempt(Ability);
             if (!Odyssey.ManualTravelSafety.CanPay(Ability)) return false;
-            LocalTargetInfo t = this.TargetsAoE[0];
+            LocalTargetInfo t = this.TargetsAoE != null && this.TargetsAoE.Count > 0 ? this.TargetsAoE[0] : this.currentTarget;
+            if (!t.IsValid) return false;
             bool flag = t.Cell != base.CasterPawn.Position && CanHitTargetFrom(base.CasterPawn.Position, t)
                 && Odyssey.ManualTravelSafety.CanComplete(CasterPawn, CasterPawn.Map, t.Cell,
                     (int)System.Math.Ceiling((CasterPawn.Position - t.Cell).LengthHorizontal * 5f));

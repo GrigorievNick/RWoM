@@ -64,7 +64,8 @@ namespace TorannMagic.ClassProgression
             if (!pylon && def != TorannMagicDefOf.TM_SummonExplosive) return true;
             var structure = DefDatabase<ThingDef>.GetNamedSilentFail(pylon ? "DefensePylon" : "TM_ManaMine");
             return map != null && structure != null && cell.InBounds(map) && cell.Standable(map) &&
-                !GenSpawn.WouldWipeAnythingWith(cell, Rot4.North, structure, map, _ => true);
+                !GenSpawn.WouldWipeAnythingWith(cell, Rot4.North, structure, map,
+                    x => x.def?.category != ThingCategory.Filth && (x.def?.category != ThingCategory.Plant || Projectile_TechnoTurret.IsBlockingPlant(x.def)));
         }
     }
 
@@ -95,8 +96,7 @@ namespace TorannMagic.ClassProgression
                 refund = magic.ActualManaCost(def) * (!owner.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting ? .5f : 1f);
             power = SpiritRebirthRuntime.SavedRank(magic.MagicData, def.defName + "_pwr");
             versatility = SpiritRebirthRuntime.SavedRank(magic.MagicData, def.defName + "_ver");
-            if (def == TorannMagicDefOf.TM_SummonMinion &&
-                (owner.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) || magic.customClass?.classMageAbilities.Contains(TorannMagicDefOf.TM_Cantrips) == true))
+            if (def == TorannMagicDefOf.TM_SummonMinion && TM_Calc.HasCantrips(owner, magic))
             {
                 power = Math.Max(power, SpiritRebirthRuntime.SavedRank(magic.MagicData, "TM_Cantrips_pwr") / 5);
                 versatility = Math.Max(versatility, SpiritRebirthRuntime.SavedRank(magic.MagicData, "TM_Cantrips_ver") / 5);

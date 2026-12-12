@@ -112,6 +112,7 @@ namespace TorannMagic.ModOptions
         //faction settings
         public Dictionary<string, float> FactionFighterSettings = Settings.Instance.FactionFighterSettings;
         public Dictionary<string, float> FactionMageSettings = Settings.Instance.FactionMageSettings;
+        public Dictionary<string, float> FactionClassWeights = Settings.Instance.FactionClassWeights;
 
         public Dictionary<string, bool> CustomClass = Settings.Instance.CustomClass;
     }

@@ -31,8 +31,8 @@ namespace TorannMagic
         private int effVal = 0;
 
         private float capturedScale = 1f;
-        internal int SkillPower => pwrVal;
-        internal int SkillEfficiency => effVal;
+        internal int SkillPower => Mathf.Clamp(pwrVal, 0, 5);
+        internal int SkillEfficiency => Mathf.Clamp(effVal, 0, 5);
 
         public int age = 0;
         public int duration = 3600;
@@ -139,24 +139,30 @@ namespace TorannMagic
             Configure(power.level, versatility.level, efficiency.level, comp.arcaneDmg);
         }
 
+        private static int RocketSalvoCount(int ver) => ver >= 5 ? 3 : ver >= 3 ? 2 : ver >= 2 ? 1 : 0;
+        private static int RocketCooldownTicks(int ver) => 600 - Mathf.Max(0, Mathf.Clamp(ver, 0, 5) - 2) * 65;
+        private static int MortarCooldownTicks(int ver) => 900 - Mathf.Max(0, Mathf.Clamp(ver, 0, 5) - 3) * 100;
+
         private void Configure(int power, int versatility, int efficiency, float scale)
         {
             pwrVal = power;
             verVal = versatility;
             effVal = efficiency;
+            int effClamped = Mathf.Clamp(effVal, 0, 5);
+            int verClamped = Mathf.Clamp(verVal, 0, 5);
             capturedScale = scale;
-            duration = 3600 + (300 * effVal);
-            if (verVal >= 5)
+            duration = 3600 + (900 * effClamped);
+            if (verClamped >= 2)
             {
-                rocketTicksToFire = 600 - ((verVal - 5) * 20);
-                rocketCount = verVal / 5;
-                rocketManaCost = .04f - (.001f * effVal);
+                rocketTicksToFire = RocketCooldownTicks(verClamped);
+                rocketCount = RocketSalvoCount(verClamped);
+                rocketManaCost = .04f * (1f - .09f * effClamped);
             }
-            if (verVal >= 10)
+            if (verClamped >= 3)
             {
-                mortarTicksToFire = 900 - ((verVal - 10) * 40);
-                mortarMaxRange += ((verVal - 10) * 5);
-                mortarManaCost = .08f - (.002f * effVal);
+                mortarTicksToFire = MortarCooldownTicks(verClamped);
+                mortarMaxRange = 180 + ((verClamped - 3) * 12);
+                mortarManaCost = .08f * (1f - .09f * effClamped);
             }
             initialized = true;
         }
@@ -178,15 +184,17 @@ namespace TorannMagic
             base.SpawnSetup(map, respawningAfterLoad);
             InitializeTechnoTurret();
             if (!initialized || gun == null) return;
+            int pwrClamped = Mathf.Clamp(pwrVal, 0, 5);
+            int verClamped = Mathf.Clamp(verVal, 0, 5);
             var verb = AttackVerb;
             var props = verb.verbProps.MemberwiseClone();
-            props.burstShotCount = Mathf.RoundToInt((6 + .4f * pwrVal) * capturedScale);
-            props.warmupTime = 1.5f - .03f * pwrVal;
-            props.range = Mathf.RoundToInt((35 + verVal) * capturedScale);
+            props.burstShotCount = Mathf.RoundToInt((6 + 1.2f * pwrClamped) * capturedScale);
+            props.warmupTime = Mathf.Max(0.1f, 1.5f * (1f - .06f * pwrClamped));
+            props.range = Mathf.RoundToInt((35 + 3 * verClamped) * capturedScale);
             verb.verbProps = props;
         }
 
-        protected override float BurstCooldownTime() => initialized ? 4.5f - .1f * pwrVal : base.BurstCooldownTime();
+        protected override float BurstCooldownTime() => initialized ? 4.5f - .3f * Mathf.Clamp(pwrVal, 0, 5) : base.BurstCooldownTime();
 
         protected override void Tick()
         {
@@ -199,7 +207,7 @@ namespace TorannMagic
 
                 if (!manPawn.DestroyedOrNull() && !manPawn.Dead && !manPawn.Downed && comp != null && comp.Mana != null)
                 {
-                    if (this.verVal >= 5 && this.nextRocketFireTick < Find.TickManager.TicksGame && this.TargetCurrentlyAimingAt != null && comp.Mana.CurLevel >= this.rocketManaCost)
+                    if (this.verVal >= 2 && this.nextRocketFireTick < Find.TickManager.TicksGame && this.TargetCurrentlyAimingAt != null && comp.Mana.CurLevel >= this.rocketManaCost)
                     {
                         if (this.TargetCurrentlyAimingAt.Cell.IsValid && this.TargetCurrentlyAimingAt.Cell.DistanceToEdge(this.Map) > 5 && (this.TargetCurrentlyAimingAt.Cell - this.Position).LengthHorizontal >= this.rocketMinRange)
                         {
@@ -220,8 +228,8 @@ namespace TorannMagic
                             }
                             if (rocketCount <= 0)
                             {
-                                this.rocketCount = verVal / 5;
-                                this.nextRocketFireTick = Find.TickManager.TicksGame + (600 - ((verVal - 5) * 20));
+                                this.rocketCount = RocketSalvoCount(verVal);
+                                this.nextRocketFireTick = Find.TickManager.TicksGame + RocketCooldownTicks(verVal);
                                 comp.Mana.CurLevel -= this.rocketManaCost;
                                 comp.MagicUserXP += Rand.Range(9, 12);
                             }
@@ -232,9 +240,9 @@ namespace TorannMagic
                         }
                     }
 
-                    if (this.verVal >= 10 && this.mortarTicksToFire < Find.TickManager.TicksGame && comp.Mana.CurLevel >= this.mortarManaCost)
+                    if (this.verVal >= 3 && this.mortarTicksToFire < Find.TickManager.TicksGame && comp.Mana.CurLevel >= this.mortarManaCost)
                     {
-                        this.mortarTicksToFire = Find.TickManager.TicksGame + (900 - ((verVal - 10) * 40));
+                        this.mortarTicksToFire = Find.TickManager.TicksGame + MortarCooldownTicks(verVal);
                         Pawn target = TM_Calc.FindNearbyEnemy(this.Position, this.Map, this.Faction, this.mortarMaxRange, this.mortarMinRange);
                         if (target != null && target.Position.DistanceToEdge(this.Map) > 8)
                         {
@@ -378,7 +386,7 @@ namespace TorannMagic
                 feedbackTarget = state.HasValidHost(manPawn) ? state.Host : null;
             if (this.HitPoints < 1 && feedbackTarget != null && !feedbackTarget.Dead)
             {
-                int rnd = Mathf.RoundToInt(Rand.Range(3, 5) - (.2f * this.effVal));
+                int rnd = Mathf.RoundToInt(Rand.Range(3, 5) - (.6f * Mathf.Clamp(this.effVal, 0, 5)));
                 for (int i = 0; i < rnd; i++)
                 {
                     TM_Action.DamageEntities(feedbackTarget, null, Rand.Range(4f, 8f), DamageDefOf.Burn, this);

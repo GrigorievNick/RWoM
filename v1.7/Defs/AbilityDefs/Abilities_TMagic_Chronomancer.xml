@@ -215,7 +215,7 @@ Reverse Time can be dispelled/countered with Accelerate Time.</description>
 				<mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable>
 				<canTargetCorpses>true</canTargetCorpses>
                 <canTargetPawns>true</canTargetPawns>
-                <canTargetBuildings>true</canTargetBuildings>
+                <canTargetBuildings>false</canTargetBuildings>
                 <canTargetSelf>true</canTargetSelf>
                 <canTargetLocations>true</canTargetLocations>
             </targetParams>

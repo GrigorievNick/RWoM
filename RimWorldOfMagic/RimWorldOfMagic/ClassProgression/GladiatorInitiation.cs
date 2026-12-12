@@ -88,8 +88,31 @@ namespace TorannMagic.ClassProgression
 
         // The generator already selected this trait with the normal faction and
         // backstory rules. No physical book exists for a newly generated recruit.
+        internal static bool CanUseDefaultChoice(Pawn pawn, Thing book)
+        {
+            if (!Eligible(pawn, book)) return false;
+            string id = ClassFor(book);
+            if (id == PsionicMartialPath.Career && !PsionicMartialPath.CanAwaken(pawn)) return false;
+            return Options(id).Length > 0;
+        }
+
+        internal static bool CompleteDefaultChoice(Pawn pawn, Thing book)
+        {
+            if (!CanUseDefaultChoice(pawn, book)) return false;
+            string id = ClassFor(book);
+            var opts = Options(id);
+            if (opts.Length == 0) return false;
+            if (book.Spawned
+                ? book.Map != pawn.Map || !pawn.CanReachImmediate(book, PathEndMode.Touch)
+                : (pawn.inventory == null || book.holdingOwner != pawn.inventory.innerContainer)
+                  && (pawn.carryTracker == null || book.ParentHolder != pawn.carryTracker))
+                return false;
+            return GrantFoundation(pawn, id, opts[0], book);
+        }
+
         internal static bool TryGrantRolledFoundation(Pawn pawn, TraitDef trait)
         {
+            if (!ClassProgressionFeature.Enabled) return false;
             if (trait != null && trait == TorannMagicDefOf.TM_Wayfarer)
                 return ClassEnrollment.ChooseGeneratedWanderer(pawn, Vocation.Warrior);
             var comp = ClassIdentity.Component(pawn);

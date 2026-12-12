@@ -112,6 +112,7 @@ namespace TorannMagic.Odyssey
             return nodes.Count == effect.Nodes.Count && nodes.All(effect.Nodes.Contains);
         }
 
+        public bool HasActiveEffects => effects.Count > 0;
         public float StrengthFor(CompMagicalThermal source) => strengths.Count > 0 && Valid() && strengths.TryGetValue(source, out var value) ? value : 0f;
         public float EffectiveTemperature(IntVec3 cell, float native)
         {
@@ -147,7 +148,7 @@ namespace TorannMagic.Odyssey
                 return;
             lastPulse = now;
             Invalidate();
-            if (!ModsConfig.OdysseyActive)
+            if (!ModsConfig.OdysseyActive || generators.Count == 0)
                 return;
             pulsing = true;
             try
@@ -279,8 +280,11 @@ namespace TorannMagic.Odyssey
     {
         public static void Postfix(IntVec3 c, Map map, ref float tempResult, bool __result)
         {
-            if (__result && map != null && ModsConfig.OdysseyActive)
-                tempResult = map.GetComponent<MapComponent_MagicalThermal>()?.EffectiveTemperature(c, tempResult) ?? tempResult;
+            if (!__result || map == null || !ModsConfig.OdysseyActive)
+                return;
+            var thermal = MagicalFieldMapComponents.For(map)?.Thermal;
+            if (thermal != null && thermal.HasActiveEffects)
+                tempResult = thermal.EffectiveTemperature(c, tempResult);
         }
     }
 }

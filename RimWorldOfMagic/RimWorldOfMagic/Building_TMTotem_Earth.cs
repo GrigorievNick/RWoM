@@ -52,7 +52,7 @@ namespace TorannMagic
                                 {
                                     Pawn p = thingList[j] as Pawn;
                                     TM_Action.DamageEntities(p, null, Rand.Range(2f,5f), DamageDefOf.Crush, this);
-                                    p.stances.StaggerFor(Rand.Range(60, 90) + (3 *pwrVal));                                    
+                                    p.stances.StaggerFor(Rand.Range(60, 90) + (9 * Mathf.Clamp(pwrVal, 0, 5)));                                    
                                 }
                             }                            
                         }

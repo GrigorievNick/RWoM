@@ -6,4 +6,20 @@
   <TM_ModFactionTechDefault>Padrão ({0})</TM_ModFactionTechDefault>
   <TM_ModFactionTechAllMedieval>Todas visíveis para Medieval</TM_ModFactionTechAllMedieval>
   <TM_ModFactionTechHidden>Oculta</TM_ModFactionTechHidden>
+
+  <TM_FactionOptionsWeightsSubtitle>Ajuste a frequência geral de magos e guerreiros por facção, ou clique em «Classes...» para definir o peso relativo de cada classe nessa facção.</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>Mostrar facções ocultas</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>Classes...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>Classes ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>Predefinição por nível tec.</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>Redefinir pesos de classes</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>Pesos de classes: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>Ajuste o peso relativo de aparição de cada classe nesta facção (0.0x = nunca surge aqui, 1.0x = normal, até 5.0x). Classes desativadas globalmente permanecem desativadas.</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>Tudo 1.0x (Padrão)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>Tudo 0.0x (Limpar)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>Predef. tec. ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>Copiar</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>Colar</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>Desl. (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>Desl. globalmente</TM_FactionClassWeightsGlobalOff>
 </LanguageData>

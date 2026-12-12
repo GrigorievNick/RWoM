@@ -76,7 +76,7 @@ internal static class OdysseyCombatDefinitionTests
                 string Value(string path)=>resolved.SelectSingleNode(path)!.InnerText;
                 bool main=Value("defName")=="TM_CombatShieldGenerator";
                 Check.Equal(main?"TM_CombatShieldGenerator":"TM_CombatShieldBooster",Value("defName"),"known combat building");
-                foreach(var pair in new Dictionary<string,string>{{"thingClass","Building"},{"designationCategory","TM_RWoM"},{"minifiedDef","MinifiedThing"},{"thingCategories/li","BuildingsMisc"},{"passability","Impassable"},{"fillPercent","1"},{"rotatable","false"},{"size",main?"(2,2)":"(1,1)"}})
+                foreach(var pair in new Dictionary<string,string>{{"thingClass","Building"},{"designationCategory","TM_RWoM"},{"minifiedDef","MinifiedThing"},{"thingCategories/li","BuildingsMisc"},{"passability","Impassable"},{"fillPercent","1"},{"rotatable",main?"true":"false"},{"size",main?"(2,2)":"(1,1)"}})
                     Check.Equal(pair.Value,Value(pair.Key),Value("defName")+" "+pair.Key);
                 Check.Equal(true,resolved.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n=>n.InnerText).ToHashSet().SetEquals(new[]{"TM_MagofuelRefining","OrbitalTech"}),"research gates");
                 foreach(var pair in new[]{("designationCategory","DesignationCategoryDef"),("minifiedDef","ThingDef"),("thingCategories/li","ThingCategoryDef"),("researchPrerequisites/li","ResearchProjectDef")})
@@ -100,6 +100,7 @@ internal static class OdysseyCombatDefinitionTests
                 }
                 var graphic=DirectXmlToObject.ObjectFromXml<GraphicData>(resolved.SelectSingleNode("graphicData")!,false);
                 Check.Equal(typeof(Graphic_Single),graphic.graphicClass,"native single graphic");
+                Check.Equal(false,graphic.drawRotated,"upright isometric sprite across rotations");
                 Check.Equal(main?"Buildings/CombatShield":"Buildings/ShieldBooster",graphic.texPath,"correct dedicated artwork");
                 var endpoint=parsed.Single(p=>p.GetType().Name=="CompProperties_ManaNetworkEndpoint");
                 Check.Equal(main,(bool)Field(endpoint,"supportsMana"),"only generator receives mana");
@@ -114,6 +115,24 @@ internal static class OdysseyCombatDefinitionTests
                 Check.Equal(0,parsed.OfType<CompProperties_Power>().Count(),"no electrical requirement");
                 var building=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
                 building.defName=Value("defName"); building.comps=parsed;
+                if(main)
+                {
+                    building.size=new IntVec2(2,2);
+                    building.rotatable=true;
+                    building.hasInteractionCell=true;
+                    building.interactionCellOffset=new IntVec3(0,0,-1);
+                    var seenOutlets=new HashSet<IntVec3>();
+                    foreach(var rotation in new[]{Rot4.North,Rot4.East,Rot4.South,Rot4.West})
+                    {
+                        var position=new IntVec3(20,0,20);
+                        var rect=GenAdj.OccupiedRect(position,rotation,building.size);
+                        var outlet=ThingUtility.InteractionCellWhenAt(building,position,rotation,null!);
+                        Check.Equal(false,rect.Contains(outlet),"combat shield interaction cell outside footprint "+rotation);
+                        Check.Equal(true,GenAdj.CardinalDirections.Any(offset=>rect.Contains(outlet+offset)),"combat shield interaction cell adjacent "+rotation);
+                        seenOutlets.Add(outlet);
+                    }
+                    Check.Equal(4,seenOutlets.Count,"turning combat shield generator rotates interaction cell through all 4 orientations");
+                }
                 foreach(var props in parsed.Where(p=>p.GetType().Namespace=="TorannMagic.Odyssey"))
                     Check.Equal("",string.Join(";",props.ConfigErrors(building)),"valid production config "+props.GetType().Name);
             }

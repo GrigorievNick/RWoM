@@ -990,32 +990,32 @@ Level 3: 45%</TM_Meteor_ver_desc>
 <TM_Meteor_eff>Earth Shaker</TM_Meteor_eff>
 <TM_Meteor_ver>Heart of Gold</TM_Meteor_ver>
 
-<TM_TechnoBit_pwr_desc>The techno-bit converts mana from the technomancer fire bursts of micro lasers at the technomancer's target. Each skill level increases the range and decreases firing delay and mana cost per attack.
+<TM_TechnoBit_pwr_desc>The techno-bit converts mana from the technomancer to fire bursts of micro lasers at the technomancer's target. Each skill level increases the range and decreases firing delay and mana cost per attack.
 Level 0: 25 range, 3 shots every 3s, 6 mana
-Level 5: 30 range, 4 shots every 2.75s, 5.5 mana
-Level 10: 35 range, 5 shots every 2.5s, 5 mana
-Level 15: 40 range, 6 shots every 2.25s, 4.5 mana</TM_TechnoBit_pwr_desc>
+Level 3: 30 range, 4 shots every 2.75s, 5.5 mana
+Level 5: 35 range, 5 shots every 2.5s, 5 mana
+Level 8: 40 range, 6 shots every 2.25s, 4.5 mana</TM_TechnoBit_pwr_desc>
 <TM_TechnoBit_eff_desc>Increases the amount, frequency, and search radius of repairs while decreasing the mana cost to perform repairs.
 
 Repair frequency is increased while drafted.</TM_TechnoBit_eff_desc>
 <TM_TechnoBit_ver_desc>Improves user interface to the techno-bit allowing it to increase its support to the technomancer during construction, crafting, and mining tasks while simultaneously decreasing energy (mana) cost.
 
-Effectiveness boosted by 10% per skill point.  Decreases mana cost by 2% per skill point.</TM_TechnoBit_ver_desc>
-<TM_TechnoTurret_pwr_desc>Increases burst shot count by .4 per level.
-Decreases warmup time by 2% per level.
-Increases accuracy in all range categories by 1% per level.</TM_TechnoTurret_pwr_desc>
-<TM_TechnoTurret_eff_desc>Increases Mark-IV hit-points by 10 per level.
-Increases duration by 5 seconds per level.
-Reduces mana cost of rockets and mortars by 3% per level.
+Effectiveness boosted by 20% per skill point.  Decreases mana cost by 4% per skill point.</TM_TechnoBit_ver_desc>
+<TM_TechnoTurret_pwr_desc>Increases burst shot count by 1.2 per level.
+Decreases warmup time by 6% per level.
+Increases accuracy in all range categories by 3% per level.</TM_TechnoTurret_pwr_desc>
+<TM_TechnoTurret_eff_desc>Increases Mark-IV hit-points by 30 per level.
+Increases duration by 15 seconds per level.
+Reduces mana cost of rockets and mortars by 9% per level.
 Reduces the amount of neural feedback caused when deactivated due to its failsafe.</TM_TechnoTurret_eff_desc>
 <TM_TechnoTurret_ver_desc>Adds and improves weapon systems for the Mark-IV turret.
-Increases turret auto-cannon fire range by 1 per level
-Level 5: Adds a rocket launcher; additional levels increase rate of fire
-Level 10: Fires 2 rockets; adds a small mortar system; additional levels increase mortar range and rate of fire
-Level 15: Fires 3 rockets</TM_TechnoTurret_ver_desc>
-<TM_TechnoWeapon_pwr_desc>Enhances all aspects of the engineered weapon for each skill level: damage, range, warmup time and cooldown time improved by 2%, all accuracies improved by 1%, and increases number of shots per burst by 2% (rounded to nearest integer).</TM_TechnoWeapon_pwr_desc>
+Increases turret auto-cannon fire range by 3 per level
+Level 2: Adds a rocket launcher; additional levels increase rate of fire
+Level 3: Fires 2 rockets; adds a small mortar system; additional levels increase mortar range and rate of fire
+Level 5: Fires 3 rockets</TM_TechnoTurret_ver_desc>
+<TM_TechnoWeapon_pwr_desc>Enhances all aspects of the engineered weapon for each skill level: damage, range, warmup time and cooldown time improved by 4%, all accuracies improved by 2%, and increases number of shots per burst by 4% (rounded to nearest integer).</TM_TechnoWeapon_pwr_desc>
 <TM_TechnoWeapon_eff_desc>Enhances all aspects of nano stimulant.</TM_TechnoWeapon_eff_desc>
-<TM_TechnoWeapon_ver_desc>Increases chance of generating an elemental shot by 1% (base 20%) and reduces mana consumes per shot by 4% per skill level. This skill can be toggled.
+<TM_TechnoWeapon_ver_desc>Increases chance of generating an elemental shot by 2% (base 20%) and reduces mana consumed per shot by 8% per skill level. This skill can be toggled.
 
 Fire shot: generates a non-flammable explosion (2 mana)
 
@@ -1333,12 +1333,12 @@ SoL: reduces light energy costs for the Spirit of Light by 1% per skill level.</
 <TM_SpiritOfLight_eff>Sustainment</TM_SpiritOfLight_eff>
 <TM_SpiritOfLight_ver>Absorption</TM_SpiritOfLight_ver>
 
-<TM_Totems_pwr_desc>Increases the power of totems by 3%
+<TM_Totems_pwr_desc>Increases the power of totems by 9%
 Lightning Totem: Increases range and damage
 Earth Totem: Increases stagger frequency and duration
 Healing Totem: Increases range and heal amount</TM_Totems_pwr_desc>
-<TM_Totems_eff_desc>Reduces the mana cost to create a totem by 4% per skill level.</TM_Totems_eff_desc>
-<TM_Totems_ver_desc>Increases the duration of totems by 5% per skill point; base duration is 1 game hour.</TM_Totems_ver_desc>
+<TM_Totems_eff_desc>Reduces the mana cost to create a totem by 6% per skill level.</TM_Totems_eff_desc>
+<TM_Totems_ver_desc>Increases the duration of totems by 15% per skill point; base duration is 1 game hour.</TM_Totems_ver_desc>
 <TM_ChainLightning_pwr_desc>Increases Chain Lighting damage by 10% per skill point.</TM_ChainLightning_pwr_desc>
 <TM_ChainLightning_eff_desc>Reduces mana cost by 6% per skill point.</TM_ChainLightning_eff_desc>
 <TM_ChainLightning_ver_desc>Increases the number of times chain lightning will fork or bounce by 1 per skill point.</TM_ChainLightning_ver_desc>
@@ -2577,4 +2577,10 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_SynthLoadDesc>Take chemfuel from stacks near the synthesizer into its fuel hopper.</TM_SynthLoadDesc>
   <TM_SynthInspect>Chemfuel hopper: {0} — synthesizing 50 magofuel/day</TM_SynthInspect>
   <TM_PoolInspect>Beacon network pool: mana {0}/{1}, magofuel {2}/{3} ({4} tanks)</TM_PoolInspect>
+<TM_FoldReality_ver>Cooldown Reduction</TM_FoldReality_ver>
+<TM_FoldReality_ver_desc>Reduces cooldown by 5% per skill level.</TM_FoldReality_ver_desc>
+<TM_CallAnimalsSkill_pwr>Power</TM_CallAnimalsSkill_pwr>
+<TM_CallAnimalsSkill_pwr_desc>+10% to primary effect per level.</TM_CallAnimalsSkill_pwr_desc>
+<TM_CallAnimalsSkill_eff>Efficiency</TM_CallAnimalsSkill_eff>
+<TM_CallAnimalsSkill_eff_desc>-8% mana cost per level.</TM_CallAnimalsSkill_eff_desc>
 </LanguageData>

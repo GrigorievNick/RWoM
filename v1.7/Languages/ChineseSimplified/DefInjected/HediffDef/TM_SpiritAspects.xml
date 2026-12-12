@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspect_LucidEcho.label>灵体形态：清明回响</TM_SpiritAspect_LucidEcho.label>
+  <TM_SpiritAspect_LucidEcho.description>澄澈平衡的灵魂，未受极端扭曲影响。提供 +15 最大灵魂能量与 +10% 全局学习速度。</TM_SpiritAspect_LucidEcho.description>
+  <TM_SpiritAspect_Dreamer.label>灵体形态：织梦者</TM_SpiritAspect_Dreamer.label>
+  <TM_SpiritAspect_Dreamer.description>宁静安详的梦境之灵（崩溃阈值 -8%，心灵敏感度 -50%），并赋予「宁静之触」以平息精神崩溃。</TM_SpiritAspect_Dreamer.description>
+  <TM_SpiritAspect_Guardian.label>灵体形态：守护之灵</TM_SpiritAspect_Guardian.label>
+  <TM_SpiritAspect_Guardian.description>古老的守护之魂（治疗速度 +15%，治疗质量 +10%，受到伤害 -20%），并赋予「以太愈合」以止血疗伤。</TM_SpiritAspect_Guardian.description>
+  <TM_SpiritAspect_WildSpirit.label>灵体形态：荒野之灵</TM_SpiritAspect_WildSpirit.label>
+  <TM_SpiritAspect_WildSpirit.description>与自然共鸣的迅捷之魂（移动速度 +12%，植物工作速度 +20%，驯服与训练 +25%），并赋予「召唤幽灵狼」。</TM_SpiritAspect_WildSpirit.description>
+  <TM_SpiritAspect_RestlessWraith.label>灵体形态：躁动怨灵</TM_SpiritAspect_RestlessWraith.label>
+  <TM_SpiritAspect_RestlessWraith.description>诞生于战火或死灵术的复仇之魂（近战伤害 +15%，瞄准延迟 -10%，全局工作速度 -10%），并赋予「惊魂慑魄」。</TM_SpiritAspect_RestlessWraith.description>
+</LanguageData>

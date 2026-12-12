@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspect_LucidEcho.label>aspecto espiritual: eco lúcido</TM_SpiritAspect_LucidEcho.label>
+  <TM_SpiritAspect_LucidEcho.description>Uma alma clara e equilibrada. Concede +15 de energia espiritual máxima e +10% de velocidade de aprendizado.</TM_SpiritAspect_LucidEcho.description>
+  <TM_SpiritAspect_Dreamer.label>aspecto espiritual: sonhador</TM_SpiritAspect_Dreamer.label>
+  <TM_SpiritAspect_Dreamer.description>Um espírito tranquilo (-8% limiar de colapso mental, -50% sensibilidade psíquica) que concede Toque Sereno.</TM_SpiritAspect_Dreamer.description>
+  <TM_SpiritAspect_Guardian.label>aspecto espiritual: guardião</TM_SpiritAspect_Guardian.label>
+  <TM_SpiritAspect_Guardian.description>Uma alma protetora (+15% velocidade médica, +10% qualidade médica, -20% dano recebido) que concede Cura Etérea.</TM_SpiritAspect_Guardian.description>
+  <TM_SpiritAspect_WildSpirit.label>aspecto espiritual: espírito selvagem</TM_SpiritAspect_WildSpirit.label>
+  <TM_SpiritAspect_WildSpirit.description>Um espírito veloz ligado à natureza (+12% velocidade, +20% trabalho com plantas, +25% doma e treinamento) que concede Chamar Lobo Espiritual.</TM_SpiritAspect_WildSpirit.description>
+  <TM_SpiritAspect_RestlessWraith.label>aspecto espiritual: espectro inquieto</TM_SpiritAspect_RestlessWraith.label>
+  <TM_SpiritAspect_RestlessWraith.description>Uma alma vingativa (+15% dano corpo a corpo, -10% atraso de mira, -10% velocidade de trabalho) que concede Assombrar.</TM_SpiritAspect_RestlessWraith.description>
+</LanguageData>

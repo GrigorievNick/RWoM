@@ -61,7 +61,7 @@ Pain:		-20%</description>
                 <friendlyFire>true</friendlyFire>
                 <startsFromCaster>false</startsFromCaster>
                 <maxTargets>5</maxTargets>
-                <range>5</range>
+                <range>8</range>
             </TargetAoEProperties>
             <isPrimary>false</isPrimary>
 			<isViolent>false</isViolent>
@@ -293,9 +293,9 @@ Pain:		-40%</description>
         <projectile>
             <flyOverhead>true</flyOverhead>
             <damageDef>TM_LightningCloud</damageDef>
-            <damageAmountBase>2</damageAmountBase>
+            <damageAmountBase>3</damageAmountBase>
             <speed>1000</speed>
-			<explosionRadius>8</explosionRadius>
+			<explosionRadius>12</explosionRadius>
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
@@ -359,7 +359,7 @@ Pain:		-40%</description>
         </graphicData>
         <projectile>
             <damageDef>TM_Lightning</damageDef>
-            <damageAmountBase>18</damageAmountBase>
+            <damageAmountBase>20</damageAmountBase>
             <speed>200</speed>
         </projectile>
 		<preFiringInitialIntensity>20</preFiringInitialIntensity>

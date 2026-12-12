@@ -24,11 +24,11 @@ namespace TorannMagic
             if (power?.mightDef?.MainVerb?.verbClass != typeof(Verb_SniperShot) || target?.Spawned != true || target.Dead ||
                 body?.Spawned != true || target.Map != body.Map || !target.HostileTo(body)) return false;
             var shot = ForHost(body,power);
-            return body.Position.InHorDistOf(target.Position,shot.verbProps.range) &&
-                shot.TryFindShootLineFromTo(body.Position,target,out _);
+            return body.Position.InHorDistOf(target.Position, Compatibility.AbilityTargeting.EffectiveRange(shot)) &&
+                (!Compatibility.AbilityTargeting.RequiresLineOfSight(shot) || shot.TryFindShootLineFromTo(body.Position,target,out _));
         }
 
-        private static Verb_SniperShot ForHost(Pawn body,MightAbility power) =>
+        internal static Verb_SniperShot ForHost(Pawn body,MightAbility power) =>
             new Verb_SniperShot { caster=body, Ability=power, verbProps=power.mightDef.MainVerb };
 
         internal static bool FireFromHost(Pawn body,MightAbility power,Pawn target)

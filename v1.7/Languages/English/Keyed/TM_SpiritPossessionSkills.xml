@@ -4,4 +4,7 @@
   <TM_SpiritPossessionPassionMajor>(major passion)</TM_SpiritPossessionPassionMajor>
   <TM_SpiritPossessionPassionMinor>(minor passion)</TM_SpiritPossessionPassionMinor>
   <TM_SpiritPossessionSkillDisabled>(disabled)</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>Spirit</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>Mental trait of the possessing spirit: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>Suppressed while possessed by spirit: {0}</TM_SpiritTraitSuppressedTip>
 </LanguageData>

@@ -19,6 +19,7 @@
       <li><ability>TM_WeatherCoolFront</ability><stage>Adept</stage></li>
       <li><ability>TM_WeatherDisperseFallout</ability><stage>Master</stage></li>
       <li><ability>TM_WeatherAurora</ability><stage>Master</stage></li>
+      <li><ability>TM_WeatherSovereignSky</ability><stage>Ascended</stage></li>
     </spells>
   </TorannMagic.ClassProgression.ClassDisciplineDef>
 
@@ -28,9 +29,22 @@
     <degreeDatas>
       <li>
         <label>weather mage</label>
-        <description>[PAWN_nameDef] can shape local weather.</description>
+        <description>[PAWN_nameDef] attunes to barometric currents and the open sky, thriving in harsh outdoor climates and agricultural work while disliking subterranean labor and recovering mana more deliberately between major atmospheric workings.</description>
+        <statOffsets>
+          <ComfyTemperatureMin>-8</ComfyTemperatureMin>
+          <ComfyTemperatureMax>8</ComfyTemperatureMax>
+          <PlantWorkSpeed>0.15</PlantWorkSpeed>
+          <ResearchSpeed>0.10</ResearchSpeed>
+          <MiningSpeed>-0.25</MiningSpeed>
+        </statOffsets>
       </li>
     </degreeDatas>
+    <modExtensions>
+      <li Class="TorannMagic.TMDefs.DefModExtension_TraitEnchantments">
+        <maxMP>0.15</maxMP>
+        <mpRegenRate>-0.15</mpRegenRate>
+      </li>
+    </modExtensions>
   </TraitDef>
 
   <ThingDef ParentName="Partial_ArcaneScriptBase">
@@ -117,9 +131,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherClearSkies</defName>
     <label>Clear skies</label>
-    <description>Dispels local rain, fog, snow, or thunderstorms, including dry thunderstorms. Forced weather is protected.</description>
+    <description>Dispels local rain, fog, snow, or thunderstorms, and ends active magical rain or fronts. Upgrades grant a tailwind movement boost, disperse hazardous precipitation such as toxic rain, clear nearby gas, and hold clear weather longer. External forced weather is protected.</description>
     <uiIconPath>UI/whirlwind</uiIconPath>
-    <manaCost>0.15</manaCost>
+    <manaCost>0.20</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -143,9 +158,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherFertileRain</defName>
     <label>Fertile rain</label>
-    <description>Calls eight hours of rain and boosts the growth rate of plants exposed to it by 20%. Requires suitable outdoor temperatures.</description>
+    <description>Calls eight hours of magical rain and boosts exposed plant growth by 20% (up to 50% with upgrades). Upgrades extend duration, improve outdoor harvest yield, and purge crop blight and outdoor fires. Requires suitable outdoor temperatures.</description>
     <uiIconPath>UI/rain</uiIconPath>
-    <manaCost>0.25</manaCost>
+    <manaCost>0.35</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -169,9 +185,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherWarmFront</defName>
     <label>Warm front</label>
-    <description>Raises the outdoor temperature on this map by 8 °C for eight hours. Replaces the current magical front.</description>
+    <description>Raises outdoor map temperature by 8 °C (up to 20 °C with upgrades, plus extra shielding during a cold snap) for eight hours. Replaces an active cool front; recasting an active warm front or using Dismiss Front returns temperature to neutral. Upgrades extend duration and boost allied outdoor work and movement speed.</description>
     <uiIconPath>UI/sunfire</uiIconPath>
-    <manaCost>0.25</manaCost>
+    <manaCost>0.40</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -195,9 +212,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherCoolFront</defName>
     <label>Cool front</label>
-    <description>Lowers the outdoor temperature on this map by 8 °C for eight hours. Replaces the current magical front.</description>
+    <description>Lowers outdoor map temperature by 8 °C (up to 20 °C with upgrades, plus extra shielding during a heat wave) for eight hours. Replaces an active warm front; recasting an active cool front or using Dismiss Front returns temperature to neutral. Upgrades extend duration and buffet outdoor enemies with a chilling headwind that slows movement and degrades ranged accuracy.</description>
     <uiIconPath>UI/blizzard</uiIconPath>
-    <manaCost>0.25</manaCost>
+    <manaCost>0.40</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -221,9 +239,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherDisperseFallout</defName>
     <label>Disperse fallout</label>
-    <description>Halves the time remaining on local toxic fallout, leaving at least six hours. World and scripted conditions are protected.</description>
+    <description>Halves the time remaining on local toxic fallout, leaving at least six hours at base level. Power upgrades cut up to 80% of remaining time and finish off conditions with 12 hours or less left; Versatility upgrades expand dispersal to local cold snaps, heat waves, volcanic winters, flashstorms, and natural atmospheric hazards. World-wide, causer-bound, and quest conditions remain protected.</description>
     <uiIconPath>UI/purify</uiIconPath>
-    <manaCost>0.50</manaCost>
+    <manaCost>0.60</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -247,9 +266,10 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_WeatherAurora</defName>
     <label>Aurora</label>
-    <description>Creates an aurora over this map at night for up to eight hours. Anyone who sees it receives the usual mood bonus.</description>
+    <description>Summons a radiant aurora over this map for eight hours, granting the aurora mood bonus. Power upgrades infuse the sky with arcane brilliance that accelerates allied mage mana regeneration and class XP gain; Versatility widens the casting window from night into twilight or daytime and dazzles outdoor enemies.</description>
     <uiIconPath>UI/rayoflight</uiIconPath>
-    <manaCost>0.35</manaCost>
+    <manaCost>0.50</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
@@ -270,24 +290,307 @@
     </MainVerb>
   </TorannMagic.TMAbilityDef>
 
+  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
+    <defName>TM_WeatherSovereignSky</defName>
+    <label>Sovereign sky</label>
+    <description>Ascended atmospheric working: immediately purges an active non-quest, non-causer local atmospheric calamity (including permanent natural fallout, volcanic winter, cold snap, or heat wave) and establishes a 16-hour Sanctuary Sky that moderates outdoor temperatures toward 21 °C, accelerates exposed crop growth, purges blight, and empowers allied mages.</description>
+    <uiIconPath>UI/sunlight</uiIconPath>
+    <manaCost>0.75</manaCost>
+    <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
+    <canCopy>false</canCopy>
+    <MainVerb Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.ClassProgression.Verb_WeatherMage</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_Default</defaultProjectile>
+      <abilityDef>TM_WeatherSovereignSky</abilityDef>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+        <canTargetBuildings>false</canTargetBuildings>
+      </targetParams>
+      <warmupTime>4</warmupTime>
+      <SecondsToRecharge>600</SecondsToRecharge>
+      <range>0</range>
+      <isViolent>false</isViolent>
+    </MainVerb>
+  </TorannMagic.TMAbilityDef>
+
   <GameConditionDef>
     <defName>TM_WeatherFertilityCondition</defName>
     <label>Fertile rain</label>
-    <description>Exposed plants grow 20% faster during this magical rain.</description>
+    <description>Exposed plants grow faster and thrive under this magical rain.</description>
     <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFertility</conditionClass>
   </GameConditionDef>
 
   <GameConditionDef>
     <defName>TM_WeatherWarmCondition</defName>
     <label>Warm front</label>
-    <description>A magical front raises the outdoor temperature by 8 °C.</description>
+    <description>A magical warm front raises the outdoor temperature on this map.</description>
     <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFront</conditionClass>
   </GameConditionDef>
 
   <GameConditionDef>
     <defName>TM_WeatherCoolCondition</defName>
     <label>Cool front</label>
-    <description>A magical front lowers the outdoor temperature by 8 °C.</description>
+    <description>A magical cool front lowers the outdoor temperature on this map.</description>
     <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherFront</conditionClass>
   </GameConditionDef>
+
+  <GameConditionDef>
+    <defName>TM_WeatherArcaneAuroraCondition</defName>
+    <label>Arcane aurora</label>
+    <description>Aetheric currents ripple across the aurora, accelerating allied mage mana recovery and insight.</description>
+    <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherArcaneAurora</conditionClass>
+  </GameConditionDef>
+
+  <GameConditionDef>
+    <defName>TM_WeatherSanctuaryCondition</defName>
+    <label>Sanctuary sky</label>
+    <description>An Ascended atmospheric dome moderates extreme outdoor temperatures, nourishes crops, and empowers allied mages.</description>
+    <conditionClass>TorannMagic.ClassProgression.GameCondition_WeatherSanctuary</conditionClass>
+  </GameConditionDef>
+
+  <!-- Weather Mage Hediffs -->
+  <HediffDef>
+    <defName>TM_WeatherSkyResonanceHD</defName>
+    <label>sky resonance</label>
+    <description>A weather mage's attunement to the sky above. Subterranean stone ceilings weigh on their focus, while active precipitation and magical skies energize their stride and spellcraft.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.46, 0.78, 0.98)</defaultLabelColor>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <label>closed sky</label>
+        <minSeverity>0.01</minSeverity>
+        <statOffsets>
+          <MoveSpeed>-0.15</MoveSpeed>
+          <GlobalLearningFactor>-0.10</GlobalLearningFactor>
+        </statOffsets>
+      </li>
+      <li>
+        <label>calm sky</label>
+        <minSeverity>0.40</minSeverity>
+        <becomeVisible>false</becomeVisible>
+      </li>
+      <li>
+        <label>living sky</label>
+        <minSeverity>0.75</minSeverity>
+        <statOffsets>
+          <MoveSpeed>0.20</MoveSpeed>
+          <PlantWorkSpeed>0.10</PlantWorkSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherTailwindHD</defName>
+    <label>fresh tailwind</label>
+    <description>A crisp, invigorating breeze summoned by Clear Skies hastens movement outdoors.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.55, 0.86, 1.0)</defaultLabelColor>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>15000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets><MoveSpeed>0.15</MoveSpeed></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.45</minSeverity>
+        <statOffsets><MoveSpeed>0.30</MoveSpeed></statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>0.75</minSeverity>
+        <statOffsets><MoveSpeed>0.45</MoveSpeed></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherRainHarvestHD</defName>
+    <label>fertile rain blessing</label>
+    <description>Nourishing magical rain enriches crops and improves harvest yield.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.45, 0.88, 0.62)</defaultLabelColor>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets><PlantHarvestYield>0.05</PlantHarvestYield></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.45</minSeverity>
+        <statOffsets><PlantHarvestYield>0.10</PlantHarvestYield></statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>0.75</minSeverity>
+        <statOffsets><PlantHarvestYield>0.15</PlantHarvestYield></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherWarmBreezeHD</defName>
+    <label>warm chinook</label>
+    <description>A gentle warm current keeps hands nimble and steps light outdoors.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(1.0, 0.78, 0.42)</defaultLabelColor>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+          <MoveSpeed>0.10</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.45</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.10</WorkSpeedGlobal>
+          <MoveSpeed>0.20</MoveSpeed>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>0.75</minSeverity>
+        <statOffsets>
+          <WorkSpeedGlobal>0.15</WorkSpeedGlobal>
+          <MoveSpeed>0.30</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherHeadwindHD</defName>
+    <label>biting headwind</label>
+    <description>A freezing counter-gale drives against exposed hostiles, slowing their advance and throwing off ranged aim.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.52, 0.76, 0.96)</defaultLabelColor>
+    <initialSeverity>0.25</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets>
+          <MoveSpeed>-0.25</MoveSpeed>
+          <ShootingAccuracyPawn>-1.5</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.45</minSeverity>
+        <statOffsets>
+          <MoveSpeed>-0.50</MoveSpeed>
+          <ShootingAccuracyPawn>-3.0</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+      <li>
+        <label>III</label>
+        <minSeverity>0.75</minSeverity>
+        <statOffsets>
+          <MoveSpeed>-0.75</MoveSpeed>
+          <ShootingAccuracyPawn>-4.5</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherAuroraBoonHD</defName>
+    <label>aurora resonance</label>
+    <description>Harmonic sky-light heightens psychic and arcane sensitivity.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.68, 0.56, 1.0)</defaultLabelColor>
+    <initialSeverity>0.4</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets><PsychicSensitivity>0.05</PsychicSensitivity></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.65</minSeverity>
+        <statOffsets><PsychicSensitivity>0.10</PsychicSensitivity></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WeatherAuroraGlareHD</defName>
+    <label>aurora dazzle</label>
+    <description>Shifting curtains of sky-light interfere with hostile targeting outdoors.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <defaultLabelColor>(0.78, 0.62, 0.96)</defaultLabelColor>
+    <initialSeverity>0.4</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>600</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>I</label>
+        <minSeverity>0.1</minSeverity>
+        <statOffsets><AimingDelayFactor>0.10</AimingDelayFactor></statOffsets>
+      </li>
+      <li>
+        <label>II</label>
+        <minSeverity>0.65</minSeverity>
+        <statOffsets><AimingDelayFactor>0.18</AimingDelayFactor></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 </Defs>

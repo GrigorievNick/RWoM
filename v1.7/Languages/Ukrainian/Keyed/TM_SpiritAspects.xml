@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>Недостатньо духовної енергії (потрібно {0}).</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>Ціль повинна перебувати в стані нервового зриву.</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0} ділиться безтурботним сном із {1}, припиняючи нервовий зрив.</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0} спрямовує цілющу духовну сутність у {1}.</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>Наляканий примарною присутністю {0}.</TM_SpiritAspectHauntReason>
+</LanguageData>

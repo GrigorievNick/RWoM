@@ -9,6 +9,17 @@ namespace TorannMagic
     [StaticConstructorOnStartup]
     class Verb_MageLight : Verb_UseAbility  
     {
+        public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
+        {
+            if (!base.ValidateTarget(target, showMessages)) return false;
+            if (target.Thing == null || target.Thing != base.CasterPawn)
+            {
+                if (showMessages) Messages.Message("InvalidSummon".Translate(), MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            return true;
+        }
+
         protected override bool TryCastShot()
         {
             bool result = false;
@@ -65,6 +76,8 @@ namespace TorannMagic
                 else
                 {
                     Messages.Message("InvalidSummon".Translate(), MessageTypeDefOf.RejectInput);
+                    this.burstShotsLeft = 0;
+                    return false;
                 }
 
                 result = true;

@@ -52,7 +52,7 @@ internal static class OdysseyThermalDefinitionTests
             Check.Equal(3,int.Parse(resolved.SelectSingleNode("costList/ComponentIndustrial")!.InnerText),"component construction cost");
             Check.Equal(100,int.Parse(resolved.SelectSingleNode("costList/RawMagicyte")!.InnerText),"magicyte construction cost");
             var comps=resolved.SelectNodes("comps/li")!.Cast<XmlNode>().ToList();
-            Check.Equal(6,comps.Count,"thermal, buffer, endpoint, switch, breakdown and visual glow");
+            Check.Equal(7,comps.Count,"thermal, buffer, endpoint, switch, breakdown, animated layer and visual glow");
             var parsed=comps.Select(n=>DirectXmlToObject.ObjectFromXml<CompProperties>(n,false)).ToList();
             var thermal=parsed.Single(p=>p.GetType().FullName=="TorannMagic.Odyssey.CompProperties_MagicalThermal");
             var buffer=parsed.Single(p=>p.GetType().FullName=="TorannMagic.Odyssey.CompProperties_ShieldManaBuffer");
@@ -94,7 +94,7 @@ internal static class OdysseyThermalDefinitionTests
         Check.Equal("ludeon.rimworld.odyssey",(string?)folder.Attribute("IfModActive"),"optional module");
         var defs=XDocument.Load(FilePath(f)).Root!.Elements().ToList();
         var graphic=defs.Single(x=>x.Name=="ThingDef").Element("graphicData")!;
-        Check.Equal("Graphic_Multi",graphic.Element("graphicClass")!.Value,"native directional graphics"); Check.Equal("false",graphic.Element("allowFlip")!.Value,"no mirrored fallback");
+        Check.Equal("Graphic_Single",graphic.Element("graphicClass")!.Value,"approved single sprite with animated core layer"); Check.Equal("false",graphic.Element("allowFlip")!.Value,"no mirrored fallback");
         string[] langs=["English","Russian","Ukrainian","Spanish","ChineseSimplified","Portuguese","PortugueseBrazilian"];
         Dictionary<string,string> Keys(string language)=>XDocument.Load(Path.Combine(f.Repository,"v1.7/Odyssey/Languages",language,"Keyed/TM_ThermalShieldGenerator.xml")).Root!.Elements().ToDictionary(x=>x.Name.LocalName,x=>x.Value);
         var english=Keys("English");
@@ -114,15 +114,12 @@ internal static class OdysseyThermalDefinitionTests
                 Check.Equal(false,string.IsNullOrWhiteSpace(text),lang+" translated "+field.Name); Check.Equal(Tokens(field.Value),Tokens(text!),lang+" definition placeholders");
             }
         }
-        var views = new HashSet<string>();
-        foreach (var direction in new[] { "north", "east", "south", "west" })
+        foreach (var suffix in new[] { "", "_Core", "_MenuIcon" })
         {
-            var path = Path.Combine(f.Repository, "v1.7/Odyssey/Textures", graphic.Element("texPath")!.Value + "_" + direction + ".png");
-            Check.Equal(true, File.Exists(path), "dedicated " + direction + " view");
+            var path = Path.Combine(f.Repository, "v1.7/Odyssey/Textures", graphic.Element("texPath")!.Value + suffix + ".png");
+            Check.Equal(true, File.Exists(path), "dedicated sprite " + suffix);
             var bytes = File.ReadAllBytes(path);
-            Check.Equal(true, bytes.Length > 32 && bytes.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}), "PNG signature " + direction);
-            views.Add(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
+            Check.Equal(true, bytes.Length > 32 && bytes.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}), "PNG signature " + suffix);
         }
-        Check.Equal(4, views.Count, "four distinct views");
     }
 }

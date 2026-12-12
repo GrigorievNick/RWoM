@@ -4,6 +4,7 @@
 
   <HediffDef >
     <defName>TM_BloodHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Blood Magic</label>
 	<description>Accounts for the blood power of a blood mage.</description>
@@ -85,6 +86,7 @@
   
   <HediffDef >
     <defName>TM_BloodShieldHD</defName>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
 	<hediffClass>HediffWithComps</hediffClass>
 	<label>Blood Shield</label>
 	<description>Enveloped in a protective bubble of life energy; energy from each blow to the Blood Shield restores health to the protected pawn.</description>

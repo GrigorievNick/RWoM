@@ -9,6 +9,53 @@ namespace TorannMagic
 {
     public class CompPolymorph : ThingComp
     {
+        private static readonly HashSet<CompPolymorph> ActivePolymorphs = new HashSet<CompPolymorph>();
+        private static int activeGameHash;
+        private static PawnKindDef cachedDireWolfKindDef;
+
+        private static void EnsureCurrentGame()
+        {
+            int gameHash = Current.Game != null ? System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Current.Game) : 0;
+            if (gameHash != activeGameHash)
+            {
+                ActivePolymorphs.Clear();
+                activeGameHash = gameHash;
+            }
+        }
+
+        internal static bool HasAnyActivePolymorph
+        {
+            get
+            {
+                EnsureCurrentGame();
+                return ActivePolymorphs.Count > 0;
+            }
+        }
+
+        internal static bool TryGetHumanlikePolymorph(Pawn pawn, out CompPolymorph comp)
+        {
+            comp = null;
+            if (pawn == null || !HasAnyActivePolymorph)
+                return false;
+            var comps = pawn.AllComps;
+            if (comps == null) return false;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                if (comps[i] is CompPolymorph cp && cp.Original != null && cp.Original.RaceProps.Humanlike)
+                {
+                    comp = cp;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void UpdateActiveRegistration()
+        {
+            EnsureCurrentGame();
+            if (this.original != null) ActivePolymorphs.Add(this);
+            else ActivePolymorphs.Remove(this);
+        }
 
         private CompAbilityUserMagic compSummoner;
         private Pawn spawner;
@@ -46,7 +93,11 @@ namespace TorannMagic
         public Pawn Original
         {
             get => this.original;
-            set => original = value;
+            set
+            {
+                original = value;
+                UpdateActiveRegistration();
+            }
         }
 
         public Pawn Spawner
@@ -100,7 +151,8 @@ namespace TorannMagic
 
         private void CheckPawnState()
         {
-            if (Find.TickManager.TicksGame % Rand.Range(30, 60) == 0 && this.ParentPawn.kindDef == PawnKindDef.Named("TM_Dire_Wolf"))
+            cachedDireWolfKindDef ??= DefDatabase<PawnKindDef>.GetNamedSilentFail("TM_Dire_Wolf");
+            if (cachedDireWolfKindDef != null && Find.TickManager.TicksGame % Rand.Range(30, 60) == 0 && this.ParentPawn.kindDef == cachedDireWolfKindDef)
             {
                 bool castSuccess = false;                
                 AutoCast.AnimalBlink.Evaluate(this.ParentPawn, 2, 6, out castSuccess);                
@@ -200,7 +252,8 @@ namespace TorannMagic
             //CopyDamage(ParentPawn); removed for polymorph balance
             SpawnOriginal(ParentPawn.Map);
             ApplyDamage(original);
-            this.original = null;            
+            this.original = null;
+            UpdateActiveRegistration();
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -222,6 +275,10 @@ namespace TorannMagic
             Scribe_References.Look<Pawn>(ref this.spawner, "spawner", true);
             //Scribe_References.Look<Pawn>(ref this.original, "original", true);
             Scribe_Deep.Look<Pawn>(ref this.original, true, "original");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                UpdateActiveRegistration();
+            }
         }
 
         //Currently unused, retention of injuries was removed to increase the combat benefits of friendly polymorphing
@@ -241,7 +298,8 @@ namespace TorannMagic
                 SpawnOriginal(map);
                 original.Kill(null, null);
                 this.Original = null;
-            }            
+            }
+            ActivePolymorphs.Remove(this);
             base.PostDestroy(mode, previousMap);
         }
 

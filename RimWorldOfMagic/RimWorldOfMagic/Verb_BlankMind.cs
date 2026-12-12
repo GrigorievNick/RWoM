@@ -114,32 +114,30 @@ namespace TorannMagic
                 {
                     aoeStartPosition = this.currentTarget.Cell;
                 }
+                float aoeRange = (float)this.UseAbilityProps.TargetAoEProperties.range;
+                Type targetClass = this.UseAbilityProps.TargetAoEProperties.targetClass;
                 bool flag4 = !this.UseAbilityProps.TargetAoEProperties.friendlyFire;
                 if (flag4)
                 {
-                    list = (from x in this.caster.Map.listerThings.AllThings
-                            where x.Position.InHorDistOf(aoeStartPosition, (float)this.UseAbilityProps.TargetAoEProperties.range) && this.UseAbilityProps.TargetAoEProperties.targetClass.IsAssignableFrom(x.GetType()) && x.Faction != Faction.OfPlayer
-                            select x).ToList<Thing>();
+                    TM_Calc.CollectThingsInRadius(this.caster.Map, aoeStartPosition, aoeRange, list,
+                        x => targetClass.IsAssignableFrom(x.GetType()) && x.Faction != Faction.OfPlayer);
                 }
                 else
                 {
-                    bool flag5 = this.UseAbilityProps.TargetAoEProperties.targetClass == typeof(Plant) || this.UseAbilityProps.TargetAoEProperties.targetClass == typeof(Building);
+                    bool flag5 = targetClass == typeof(Plant) || targetClass == typeof(Building);
                     if (flag5)
                     {
-                        list = (from x in this.caster.Map.listerThings.AllThings
-                                where x.Position.InHorDistOf(aoeStartPosition, (float)this.UseAbilityProps.TargetAoEProperties.range) && this.UseAbilityProps.TargetAoEProperties.targetClass.IsAssignableFrom(x.GetType())
-                                select x).ToList<Thing>();
-                        foreach (Thing current in list)
+                        TM_Calc.CollectThingsInRadius(this.caster.Map, aoeStartPosition, aoeRange, list,
+                            x => targetClass.IsAssignableFrom(x.GetType()));
+                        for (int i = 0; i < list.Count; i++)
                         {
-                            LocalTargetInfo item = new LocalTargetInfo(current);
-                            this.TargetsAoE.Add(item);
+                            this.TargetsAoE.Add(new LocalTargetInfo(list[i]));
                         }
                         return;
                     }
-                    list.Clear();
-                    list = (from x in this.caster.Map.listerThings.AllThings
-                            where x.Position.InHorDistOf(aoeStartPosition, (float)this.UseAbilityProps.TargetAoEProperties.range) && this.UseAbilityProps.TargetAoEProperties.targetClass.IsAssignableFrom(x.GetType()) && (x.HostileTo(Faction.OfPlayer) || this.UseAbilityProps.TargetAoEProperties.friendlyFire)
-                            select x).ToList<Thing>();
+                    bool allowFriendly = this.UseAbilityProps.TargetAoEProperties.friendlyFire;
+                    TM_Calc.CollectThingsInRadius(this.caster.Map, aoeStartPosition, aoeRange, list,
+                        x => targetClass.IsAssignableFrom(x.GetType()) && (allowFriendly || x.HostileTo(Faction.OfPlayer)));
                 }
                 int maxTargets = this.UseAbilityProps.abilityDef.MainVerb.TargetAoEProperties.maxTargets;
                 List<Thing> list2 = new List<Thing>(list.InRandomOrder(null));

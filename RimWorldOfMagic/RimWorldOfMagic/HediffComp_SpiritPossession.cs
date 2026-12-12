@@ -19,6 +19,9 @@ namespace TorannMagic
         internal bool ReanimatedHost;
         private Faction formerFaction, formerHost;
         private GuestStatus formerStatus;
+        internal List<TraitDef> ProjectedSpiritTraitDefs;
+        internal List<int> ProjectedSpiritTraitDegrees;
+        internal bool HasSavedProjectedTraits => ProjectedSpiritTraitDefs != null && ProjectedSpiritTraitDefs.Count > 0;
 
         internal ThingOwner PrepareSoulHolder()
             => innerContainer ??= new ThingOwner<Thing>(this, true);
@@ -34,9 +37,18 @@ namespace TorannMagic
             if (Pawn.Faction != player) Pawn.SetFaction(player);
         }
 
+        public override void CompPostPostAdd(DamageInfo? dinfo)
+        {
+            base.CompPostPostAdd(dinfo);
+            SpiritSkillProjection.InvalidateHost(Pawn);
+            SpiritTraitProjection.SyncHost(this);
+        }
+
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
+            SpiritTraitProjection.ClearHost(this, Pawn);
+            SpiritSkillProjection.InvalidateHost(Pawn);
             if (borrowedAllegiance)
             {
                 borrowedAllegiance = false;
@@ -81,6 +93,8 @@ namespace TorannMagic
                     innerContainer = new ThingOwner<Thing>(this);
                 }
                 innerContainer.TryAddOrTransfer(value.SplitOff(1), false);
+                SpiritSkillProjection.InvalidateHost(Pawn);
+                SpiritTraitProjection.SyncHost(this);
             }
         }
 
@@ -104,6 +118,7 @@ namespace TorannMagic
                 {
                     foreach(Trait t in this.Pawn.story.traits.allTraits)
                     {
+                        if (SpiritTraitProjection.IsProjectedSpiritTrait(t)) continue;
                         if(t.def == td)
                         {
                             matchingCount++;
@@ -218,6 +233,13 @@ namespace TorannMagic
                 Scribe_Values.Look(ref formerStatus,"spiritFormerGuestStatus",GuestStatus.Guest);
             }
             Scribe_Values.Look<int>(ref this.conversionAttempts, "conversionAttempts", 0);
+            Scribe_Collections.Look(ref ProjectedSpiritTraitDefs, "projectedSpiritTraitDefs", LookMode.Def);
+            Scribe_Collections.Look(ref ProjectedSpiritTraitDegrees, "projectedSpiritTraitDegrees", LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                SpiritSkillProjection.InvalidateHost(Pawn);
+                SpiritTraitProjection.SyncHost(this);
+            }
         }
 
         public override string CompLabelInBracketsExtra => SpiritPawn != null ? SpiritPawn.LabelShort + ": " + CRatio.ToString("#.#") + base.CompLabelInBracketsExtra : base.CompLabelInBracketsExtra;
@@ -297,6 +319,7 @@ namespace TorannMagic
         {
             var original = SpiritPawn;
             if (ClassProgression.SpiritRebirthState.IsPaused(original)) return;
+            SpiritTraitProjection.SyncHost(this);
             if (ClassProgression.SpiritRebirthEnergy.Marked(original))
             {
                 if (ClassProgression.SpiritRebirthState.TryGet(original, out var state)

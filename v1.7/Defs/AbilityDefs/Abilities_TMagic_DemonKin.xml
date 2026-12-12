@@ -178,6 +178,60 @@ Succubi and Warlocks form distinct types of soul bonds - warlocks bonds are ment
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.ClassProgression.Projectile_HostedShadowBolt</thingClass>
+	    <defName>Projectile_ShadowBolt_I</defName>
+        <label>shadow bolt</label>
+        <graphicData>
+			<texPath>Spells/shadowbolt</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>17</damageAmountBase>
+            <speed>35</speed>
+			<explosionRadius>2</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.ClassProgression.Projectile_HostedShadowBolt</thingClass>
+	    <defName>Projectile_ShadowBolt_II</defName>
+        <label>shadow bolt</label>
+        <graphicData>
+			<texPath>Spells/shadowbolt</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>18</damageAmountBase>
+            <speed>35</speed>
+			<explosionRadius>2</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.ClassProgression.Projectile_HostedShadowBolt</thingClass>
+	    <defName>Projectile_ShadowBolt_III</defName>
+        <label>shadow bolt</label>
+        <graphicData>
+			<texPath>Spells/shadowbolt</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>20</damageAmountBase>
+            <speed>35</speed>
+			<explosionRadius>2</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
 	
 	<ThingDef ParentName="BaseBullet" Name="FlyingObject_ShadowBolt">
 	   <defName>FlyingObject_ShadowBolt</defName>
@@ -266,7 +320,7 @@ Range: 45</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+            <defaultProjectile>Projectile_ShadowBolt_I</defaultProjectile>
             <abilityDef>TM_ShadowBolt_I</abilityDef>
             <warmupTime>1.8</warmupTime>
             <SecondsToRecharge>18</SecondsToRecharge>
@@ -315,7 +369,7 @@ Range: 50</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+            <defaultProjectile>Projectile_ShadowBolt_II</defaultProjectile>
             <abilityDef>TM_ShadowBolt_II</abilityDef>
             <warmupTime>1.6</warmupTime>
             <SecondsToRecharge>16</SecondsToRecharge>
@@ -364,7 +418,7 @@ Range: 55</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_ShadowBolt</defaultProjectile>
+            <defaultProjectile>Projectile_ShadowBolt_III</defaultProjectile>
             <abilityDef>TM_ShadowBolt_III</abilityDef>
             <warmupTime>1.5</warmupTime>
             <SecondsToRecharge>15</SecondsToRecharge>
@@ -460,6 +514,60 @@ Warlocks and Succubi dominate their foes in different ways. Warlocks will attemp
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.Projectile_Attraction</thingClass>
+	    <defName>Projectile_Attraction_I</defName>
+        <label>attraction</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+			<flyOverhead>true</flyOverhead>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>999</speed>
+			<explosionRadius>6</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.Projectile_Attraction</thingClass>
+	    <defName>Projectile_Attraction_II</defName>
+        <label>attraction</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+			<flyOverhead>true</flyOverhead>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>999</speed>
+			<explosionRadius>7</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.Projectile_Attraction</thingClass>
+	    <defName>Projectile_Attraction_III</defName>
+        <label>attraction</label>
+        <graphicData>
+			<texPath>Spells/invis</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+			<flyOverhead>true</flyOverhead>
+            <damageDef>TM_Shadow</damageDef>
+            <damageAmountBase>0</damageAmountBase>
+            <speed>999</speed>
+			<explosionRadius>8</explosionRadius>
+			<postExplosionSpawnChance>1</postExplosionSpawnChance>
+        </projectile>
+</ThingDef>
 	
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Attraction</defName>
@@ -529,7 +637,7 @@ Cooldown: 55</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Attraction</defaultProjectile>
+            <defaultProjectile>Projectile_Attraction_I</defaultProjectile>
             <abilityDef>TM_Attraction</abilityDef>
             <warmupTime>2.6</warmupTime>
             <SecondsToRecharge>55</SecondsToRecharge>
@@ -577,7 +685,7 @@ Cooldown: 50</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Attraction</defaultProjectile>
+            <defaultProjectile>Projectile_Attraction_II</defaultProjectile>
             <abilityDef>TM_Attraction_II</abilityDef>
             <warmupTime>2.3</warmupTime>
             <SecondsToRecharge>50</SecondsToRecharge>
@@ -625,7 +733,7 @@ Cooldown: 45</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Attraction</defaultProjectile>
+            <defaultProjectile>Projectile_Attraction_III</defaultProjectile>
             <abilityDef>TM_Attraction_III</abilityDef>
             <warmupTime>2</warmupTime>
             <SecondsToRecharge>45</SecondsToRecharge>
@@ -686,7 +794,7 @@ Cooldown: 45</description>
             <damageDef>TM_Shadow</damageDef>
             <damageAmountBase>0</damageAmountBase>
             <speed>999</speed>
-			<explosionRadius>6</explosionRadius>
+			<explosionRadius>7</explosionRadius>
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
@@ -704,7 +812,7 @@ Cooldown: 45</description>
             <damageDef>TM_Shadow</damageDef>
             <damageAmountBase>0</damageAmountBase>
             <speed>999</speed>
-			<explosionRadius>7</explosionRadius>
+			<explosionRadius>9</explosionRadius>
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
@@ -722,7 +830,7 @@ Cooldown: 45</description>
             <damageDef>TM_Shadow</damageDef>
             <damageAmountBase>0</damageAmountBase>
             <speed>999</speed>
-			<explosionRadius>8</explosionRadius>
+			<explosionRadius>11</explosionRadius>
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>
         </projectile>
 </ThingDef>
@@ -1007,7 +1115,7 @@ A succubus will retain her partial demon form for a short period after using thi
         <projectile>
 			<flyOverhead>true</flyOverhead>
             <damageDef>TM_Shadow</damageDef>
-            <damageAmountBase>2</damageAmountBase>
+            <damageAmountBase>5</damageAmountBase>
             <speed>999</speed>
 			<explosionRadius>5</explosionRadius>
 			<postExplosionSpawnChance>1</postExplosionSpawnChance>

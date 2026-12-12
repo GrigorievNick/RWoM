@@ -128,6 +128,38 @@ Hate is not required to use this ability, but it's effective range is greatly in
             <damageAmountBase>12</damageAmountBase>
             <speed>50</speed>
         </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.Projectile_Spite</thingClass>
+	    <defName>Projectile_Spite_II</defName>
+        <label>spite</label>
+        <graphicData>
+			<texPath>Spells/spite</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>TM_Spirit</damageDef>
+            <damageAmountBase>14</damageAmountBase>
+            <speed>50</speed>
+        </projectile>
+</ThingDef>
+
+	<ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+		<thingClass>TorannMagic.Projectile_Spite</thingClass>
+	    <defName>Projectile_Spite_III</defName>
+        <label>spite</label>
+        <graphicData>
+			<texPath>Spells/spite</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+        </graphicData>
+        <projectile>
+            <damageDef>TM_Spirit</damageDef>
+            <damageAmountBase>16</damageAmountBase>
+            <speed>50</speed>
+        </projectile>
 </ThingDef>	
 	
     <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
@@ -244,7 +276,7 @@ Range: 27</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Spite</defaultProjectile>
+            <defaultProjectile>Projectile_Spite_II</defaultProjectile>
             <abilityDef>TM_Spite_II</abilityDef>
             <warmupTime>.6</warmupTime>
             <SecondsToRecharge>3</SecondsToRecharge>
@@ -292,7 +324,7 @@ Range: 30</description>
 				<tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
 				<tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>Projectile_Spite</defaultProjectile>
+            <defaultProjectile>Projectile_Spite_III</defaultProjectile>
             <abilityDef>TM_Spite_III</abilityDef>
             <warmupTime>.4</warmupTime>
             <SecondsToRecharge>2</SecondsToRecharge>

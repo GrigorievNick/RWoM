@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}: ціль поза дальністю — натисніть на неї ще раз, щоб підійти й застосувати «{1}».</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}: немає прямої видимості — натисніть на ціль ще раз, щоб вийти на лінію огляду й застосувати «{1}».</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>Натисніть ще раз, щоб підійти й застосувати</TM_ConfirmApproachCursor>
+</LanguageData>

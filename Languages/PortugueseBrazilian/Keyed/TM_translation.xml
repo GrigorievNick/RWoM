@@ -884,38 +884,38 @@ Nível 3:45%</TM_Meteor_ver_desc>
   <TM_Sentinel_ver>Estado de Direito</TM_Sentinel_ver>
   <TM_Meteor_eff>O golpista da Terra</TM_Meteor_eff>
   <TM_Meteor_ver>Coração de ouro</TM_Meteor_ver>
-  <TM_TechnoBit_pwr_desc>O techno-bit transforma o manu do tecnômetro, disparando uma fila de microlásicos para o alvo do tecnômetro. Cada nível de habilidade aumenta o alcance do tiro e reduz o atraso no tiro e os custos de ataque.
-Nível 0:25 alcance, 3 tiros a cada 3 segundos, 6 manas
-Nível 5: alcance de tiro 30, 4 tiros a cada 2,75 segundos, 5,5 manas
-Nível 10:35 de longo alcance, 5 tiros a cada 2,5 segundos, 5 manas
-Nível 15: alcance de tiro 40, 6 tiros a cada 2,25 segundos, 4,5 manes</TM_TechnoBit_pwr_desc>
+  <TM_TechnoBit_pwr_desc>O tecno-bit converte maná do tecnomante em rajadas de microlasers contra o alvo do tecnomante. Cada nível aumenta o alcance e reduz o intervalo de disparo e o custo de maná por ataque.
+Nível 0: alcance 25, 3 tiros a cada 3 segundos, 6 de maná
+Nível 3: alcance 30, 4 tiros a cada 2,75 segundos, 5,5 de maná
+Nível 5: alcance 35, 5 tiros a cada 2,5 segundos, 5 de maná
+Nível 8: alcance 40, 6 tiros a cada 2,25 segundos, 4,5 de maná</TM_TechnoBit_pwr_desc>
   <TM_TechnoBit_eff_desc>Aumenta a quantidade, a frequência e o raio de busca de reparos, ao mesmo tempo que reduz os custos de reparação do maná.
 
 Com o projeto, a taxa de reparo aumenta.</TM_TechnoBit_eff_desc>
-  <TM_TechnoBit_ver_desc>Melhora a interface do usuário para o tecno-bit, permitindo que ele aumente seu suporte ao técnico durante a construção, o craft e a mineração, ao mesmo tempo que reduz o custo da energia (maná).
+  <TM_TechnoBit_ver_desc>Melhora a interface do utilizador para o tecno-bit, aumentando o suporte ao tecnomante durante construção, fabrico e mineração, enquanto reduz o custo de energia (maná).
 
-A eficiência aumenta 10% por cada ponto de habilidade. Reduz o valor do maná em 2% por ponto de habilidade.</TM_TechnoBit_ver_desc>
-  <TM_TechnoTurret_pwr_desc>Aumenta o número de tiros em série em .4 em cada nível.
-Reduz o tempo de aquecimento em 2% por nível.
-Aumenta a precisão em todas as categorias de intervalo em 1% por nível.</TM_TechnoTurret_pwr_desc>
-  <TM_TechnoTurret_eff_desc>Aumenta o número de pontos de vida de Mark-IV em 10 por nível.
-Aumenta a duração em 5 segundos por nível.
-Reduz os custos de mísseis e morteiros em 3% por nível.
-Reduz a quantidade de feedback neural que ocorre ao desligar, graças à sua inabilidade.</TM_TechnoTurret_eff_desc>
+A eficiência aumenta 20% por cada ponto de habilidade. Reduz o custo de maná em 4% por ponto de habilidade.</TM_TechnoBit_ver_desc>
+  <TM_TechnoTurret_pwr_desc>Aumenta o número de tiros em rajada em 1.2 em cada nível.
+Reduz o tempo de preparação em 6% por nível.
+Aumenta a precisão em todas as categorias de alcance em 3% por nível.</TM_TechnoTurret_pwr_desc>
+  <TM_TechnoTurret_eff_desc>Aumenta os pontos de vida da Mark-IV em 30 por nível.
+Aumenta a duração em 15 segundos por nível.
+Reduz os custos de maná de foguetes e morteiros em 9% por nível.
+Reduz a quantidade de feedback neural que ocorre ao desligar, graças à sua proteção.</TM_TechnoTurret_eff_desc>
   <TM_TechnoTurret_ver_desc>Adiciona e melhora os sistemas de armamento para a torre Mark-IV.
-Aumenta o alcance de tiro do carro de torre para nível 1
-Nível 5: adiciona fogueteira; níveis adicionais aumentam a velocidade
-Nível 10: lança 2 foguetes; adiciona um pequeno sistema de morteiros; níveis adicionais aumentam o alcance do morteiro e a velocidade
-Nível 15: lança 3 mísseis</TM_TechnoTurret_ver_desc>
-  <TM_TechnoWeapon_pwr_desc>Reforça todos os aspectos das armas de engenharia para cada nível de habilidade: danos, alcance, tempo de aquecimento e tempo de recarga melhorados em 2%, toda a precisão melhorada em 1%, além de aumentar o número de tiros por série em 2% (arredondado para o número inteiro mais próximo).</TM_TechnoWeapon_pwr_desc>
+Aumenta o alcance do canhão automático da torre em 3 por nível.
+Nível 2: adiciona lança-foguetes; níveis adicionais aumentam a cadência.
+Nível 3: lança 2 foguetes; adiciona um pequeno sistema de morteiros; níveis adicionais aumentam o alcance e a cadência.
+Nível 5: lança 3 foguetes.</TM_TechnoTurret_ver_desc>
+  <TM_TechnoWeapon_pwr_desc>Reforça todos os aspectos das armas de engenharia por nível de habilidade: dano, alcance, tempo de aquecimento e recarga melhorados em 4%, toda a precisão melhorada em 2%, além de aumentar o número de tiros por rajada em 4% (arredondado para o inteiro mais próximo).</TM_TechnoWeapon_pwr_desc>
   <TM_TechnoWeapon_eff_desc>Reforça todos os aspectos do nano-estimulante.</TM_TechnoWeapon_eff_desc>
-  <TM_TechnoWeapon_ver_desc>Aumenta a probabilidade de um tiro básico em 1% (20% básico) e reduz o consumo de maná por tiro em 4% por nível de habilidade. Esta habilidade pode ser alterada.
+  <TM_TechnoWeapon_ver_desc>Aumenta a probabilidade de um tiro elemental em 2% (20% base) e reduz o consumo de maná por tiro em 8% por nível de habilidade. Esta habilidade pode ser alternada.
 
-Tiro de fogo: gera explosão não inflamável (2 manas)
+Tiro de fogo: gera explosão não inflamável (2 de maná)
 
-Tiro de gelo: qualquer impacto na parte do corpo perde eficácia (1,5 maná)
+Tiro de gelo: qualquer impacto numa parte do corpo perde eficácia (1,5 de maná)
 
-Tiro relâmpago: atordoando o alvo (1 Mana)</TM_TechnoWeapon_ver_desc>
+Tiro relâmpago: atordoa o alvo (1 de maná)</TM_TechnoWeapon_ver_desc>
   <TM_TechnoShield_pwr_desc>Adiciona condensadores que pulam quando os projéteis entram em desvio; aumenta a quantidade de energia que pode ser rejeitada.</TM_TechnoShield_pwr_desc>
   <TM_TechnoShield_eff_desc>Reduz os custos do maná para criar uma área cinética em 6% por cada ponto de habilidade.</TM_TechnoShield_eff_desc>
   <TM_TechnoShield_ver_desc>Aumenta a quantidade de energia disponível para o escudo cinético 30pts por nível de habilidade. Base 110pts.</TM_TechnoShield_ver_desc>
@@ -1215,12 +1215,12 @@ SoL: Reduz os custos de energia luminosa para o Espírito da Luz em 1% por níve
   <TM_SpiritOfLight_pwr>Radiação</TM_SpiritOfLight_pwr>
   <TM_SpiritOfLight_eff>Manutenção</TM_SpiritOfLight_eff>
   <TM_SpiritOfLight_ver>Absorção</TM_SpiritOfLight_ver>
-  <TM_Totems_pwr_desc>Aumenta a força dos totems em 3%
+  <TM_Totems_pwr_desc>Aumenta a força dos totens em 9%
 Totem relâmpago: Aumenta o alcance e os danos
-Totem da Terra: Aumenta a frequência e a duração da locomoção
-Totem curador: Aumenta o alcance e o número de curas.</TM_Totems_pwr_desc>
-  <TM_Totems_eff_desc>Reduz o custo de criar um totem em 2% por nível de habilidade.</TM_Totems_eff_desc>
-  <TM_Totems_ver_desc>Aumenta a duração dos totems em 5% por ponto de habilidade; A duração básica é de 1 hora de jogo.</TM_Totems_ver_desc>
+Totem da Terra: Aumenta a frequência e a duração do desequilíbrio
+Totem curador: Aumenta o alcance e a quantidade de curas.</TM_Totems_pwr_desc>
+  <TM_Totems_eff_desc>Reduz o custo de maná para criar um totem em 6% por nível de habilidade.</TM_Totems_eff_desc>
+  <TM_Totems_ver_desc>Aumenta a duração dos totens em 15% por ponto de habilidade; a duração base é de 1 hora de jogo.</TM_Totems_ver_desc>
   <TM_ChainLightning_pwr_desc>Aumenta o estrago da cadeia relâmpago em 10% por ponto de habilidade.</TM_ChainLightning_pwr_desc>
   <TM_ChainLightning_eff_desc>Reduz os custos de maná em 6% por ponto de habilidade.</TM_ChainLightning_eff_desc>
   <TM_ChainLightning_ver_desc>Aumenta o número de vezes que um relâmpago em cadeia é ramificado ou rebolado, 1 por ponto de habilidade.</TM_ChainLightning_ver_desc>
@@ -2228,4 +2228,10 @@ Nível 3: 14s, 24s</TM_SpiritRally_ver_desc>
   <TM_SynthLoadDesc>Pega chemfuel de pilhas perto do reservatório para o funil.</TM_SynthLoadDesc>
   <TM_SynthInspect>Funil de chemfuel: {0} — sintetizando 50 magofuel/dia</TM_SynthInspect>
   <TM_PoolInspect>Rede de faróis: mana {0}/{1}, magofuel {2}/{3} ({4} tanques)</TM_PoolInspect>
+  <TM_FoldReality_ver>Redução de recarga</TM_FoldReality_ver>
+  <TM_FoldReality_ver_desc>Reduz o tempo de recarga em 5% por nível de habilidade.</TM_FoldReality_ver_desc>
+  <TM_CallAnimalsSkill_pwr>Poder</TM_CallAnimalsSkill_pwr>
+  <TM_CallAnimalsSkill_pwr_desc>+10% ao efeito principal por nível.</TM_CallAnimalsSkill_pwr_desc>
+  <TM_CallAnimalsSkill_eff>Eficiência</TM_CallAnimalsSkill_eff>
+  <TM_CallAnimalsSkill_eff_desc>-8% ao custo de maná por nível.</TM_CallAnimalsSkill_eff_desc>
 </LanguageData>

@@ -233,30 +233,125 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
-        private static void FindTarget(Pawn body, Pawn soul, JobDef job, System.Func<Pawn, bool> valid)
+        internal static Verb ResolveApproachVerb(Pawn body, MightAbility owner, string name)
         {
+            if (body == null || owner == null) return null;
+            if (ApothecaryCast.Handles(name)) return ApothecaryCast.Verb(body, owner);
+            if (name == Verb_ApothecaryAntitoxin.HostedOrder) return Verb_ApothecaryAntitoxin.For(body, owner);
+            if (Verb_CommanderCoordination.Handles(name)) return Verb_CommanderCoordination.For(body, owner);
+            if (DeathKnightCast.Handles(name)) return DeathKnightCast.For(body, owner);
+            if (SuperSoldierCast.Handles(name)) return SuperSoldierCast.For(body, owner, name);
+            if (IsSniperShot(name)) return (Verb)Verb_SniperBallisticShot.FromHost(body, owner) ?? Verb_SniperShot.ForHost(body, owner);
+            if (name == Verb_ChiBurst.HostedOrder) return Verb_ChiBurst.For(body, owner);
+            if (name == BladeMartialCast.Slash) return BladeMartialCast.BoundSlash(body, owner);
+            if (Verb_PsionicBarrier.Handles(name)) return Verb_PsionicBarrier.For(body, owner);
+            if (name == Verb_PsionicBlast.Order) return Verb_PsionicBlast.For(body, owner);
+            if (name == Projectile_Possess.Order) return new Verb_UseAbility { caster = body, Ability = owner, verbProps = owner.mightDef.MainVerb };
+            if (name == Verb_Transpose.Order) return Verb_Transpose.For(body, owner);
+            if (name == FacelessImitation.StudyOrder) return new Verb_Mimic { caster = body, Ability = owner, verbProps = owner.mightDef.MainVerb };
+            if (name == FacelessImitation.EchoOrder) return new Verb_FacelessEcho { caster = body, Ability = owner, verbProps = owner.mightDef.MainVerb };
+            if (name == Verb_RangerSafeTrail.Order) return Verb_RangerSafeTrail.For(body, owner);
+            if (name == Verb_AnimalFriend.Order) return new Verb_AnimalFriend { caster = body, Ability = owner, verbProps = owner.mightDef.MainVerb };
+            if (name == Verb_RangerShot.Order) return Verb_RangerShot.For(body, owner);
+            if (name == Grapple) return Verb_Grapple.ForHost(body, owner);
+            if (name == Sweep) return Verb_GladiatorSweep.ForHost(body, owner);
+            if (UsesCombatTarget(name)) return new Verb_UseAbility { caster = body, Ability = owner, verbProps = owner.mightDef.MainVerb };
+            return null;
+        }
+
+        private static bool IntrinsicPawnTarget(Pawn body, MightAbility owner, string name, Pawn target)
+        {
+            if (target?.Spawned != true || target.Dead || target.Map != body.Map || target.Position.Fogged(body.Map))
+                return false;
+            if (name == Verb_ApothecaryAntitoxin.HostedOrder)
+            {
+                if (target.IsPrisoner || target.Faction != body.Faction) return false;
+                var illness = target.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.FoodPoisoning);
+                return ApothecaryEpisodes.Available(illness) && illness.Severity > 0;
+            }
+            if (name == Projectile_Possess.Order)
+                return target != body && !target.Downed && !target.IsPrisoner && target.Faction != null &&
+                       target.RaceProps.Humanlike && !SpiritRebirthState.TryGetPossessingSpirit(target, out _);
+            if (name == Verb_Transpose.Order)
+                return target != body;
+            if (name == FacelessImitation.StudyOrder)
+                return target != body && target != owner.Pawn && !target.Downed && target.RaceProps?.Humanlike == true;
+            if (name == FacelessImitation.EchoOrder)
+            {
+                var path = FacelessMartialPath.ActivePath(body, out var active);
+                if (active != owner.Pawn) return false;
+                var kind = FacelessImitation.Kind((path?.MartialData as FacelessDisciplineData)?.Sample);
+                if (kind == EchoKind.None) return false;
+                if (kind == EchoKind.Remedy)
+                    return target.Faction != null && target.Faction == body.Faction && !target.IsPrisoner &&
+                           target.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any(h => h.CanHealNaturally() && h.Severity > 0);
+                return !body.WorkTagIsDisabled(WorkTags.Violent) && !target.Downed && !target.IsPrisoner && target.HostileTo(body);
+            }
+            if (name == Verb_RangerShot.Order)
+                return target != body && Verb_RangerShot.HasBow(body);
+            if (name == Verb_AnimalFriend.Order)
+                return target != body && target.RaceProps.Animal && target.RaceProps.IsFlesh;
+            if (IsSniperShot(name))
+                return target != body && target.HostileTo(body);
+            if (name == Verb_MonkPalmSeal.HostedOrder || name == JobDriver_SpiritTigerStrike.Order || name == Sweep)
+                return target != body && !target.Downed && !target.IsPrisoner && target.HostileTo(body);
+            if (name == Grapple)
+                return target != body;
+            if (UsesCombatTarget(name))
+                return target != body && target.HostileTo(body);
+            return true;
+        }
+
+        private static void FindTarget(Pawn body, Pawn soul, JobDef job, System.Func<Pawn, bool> valid, bool supportsApproach = false)
+        {
+            string name = job.defName;
+            bool CheckHover(Pawn p)
+            {
+                if (!supportsApproach) return valid(p);
+                var cur = Find(body, soul, name);
+                return Ready(body, cur, name) && IntrinsicPawnTarget(body, cur, name, p);
+            }
+            bool CheckClick(LocalTargetInfo raw)
+            {
+                if (!supportsApproach) return valid(raw.Pawn);
+                var cur = Find(body, soul, name);
+                if (!Ready(body, cur, name)) return false;
+                var verb = ResolveApproachVerb(body, cur, name);
+                if (verb == null) return valid(raw.Pawn);
+                return Compatibility.AbilityTargeting.ValidateCustomVerbTargeterClick(
+                    body, verb, "hosted:" + name, cur.Def?.LabelCap, raw, isTravelVariantA: false,
+                    norm => norm.Pawn != null && IntrinsicPawnTarget(body, cur, name, norm.Pawn));
+            }
             Verse.Find.Targeter.BeginTargeting(new TargetingParameters { canTargetPawns = true, canTargetBuildings = false,
-                canTargetItems = false, validator = t => valid(t.Thing as Pawn) }, target => {
-                if (body.CurJobDef != job && valid(target.Pawn))
+                canTargetItems = false, validator = t => CheckHover(t.Thing as Pawn) }, target => {
+                if (body.CurJobDef == job) return;
+                var cur = Find(body, soul, name);
+                var verb = supportsApproach && cur != null ? ResolveApproachVerb(body, cur, name) : null;
+                var norm = verb != null ? Compatibility.AbilityTargeting.NormalizeOrderTarget(verb, target) : target;
+                bool immediate = valid(norm.Pawn);
+                if (!immediate && !(supportsApproach && Ready(body, cur, name) && norm.Pawn != null && IntrinsicPawnTarget(body, cur, name, norm.Pawn)))
+                    return;
                 {
                     Job order;
                     if (job.defName == SniperOpeningAbility.JobName)
                     {
-                        if (!(Find(body,soul,job.defName) is SniperOpeningAbility opening)) return;
-                        order = opening.MakeJobFor(body,target);
+                        if (!(cur is SniperOpeningAbility opening)) return;
+                        order = opening.MakeJobFor(body,norm);
                     }
                     else if (job.defName==RangerHuntAbility.JobName)
                     {
-                        if (!(Find(body,soul,job.defName) is RangerHuntAbility hunt)) return;
-                        order=hunt.MakeJobFor(body,target);
+                        if (!(cur is RangerHuntAbility hunt)) return;
+                        order=hunt.MakeJobFor(body,norm);
                     }
                     else if (job.defName==ApothecaryKitAbility.Order)
                     {
-                        if (!(Find(body,soul,job.defName) is ApothecaryKitAbility kit)) return;
-                        order=kit.MakeJobFor(body,target);
+                        if (!(cur is ApothecaryKitAbility kit)) return;
+                        order=kit.MakeJobFor(body,norm);
                     }
-                    else if (job.defName==Verb_RangerShot.Order) order=Verb_RangerShot.MakeOrder(body,soul,target);
-                    else order = JobMaker.MakeJob(job, soul, target);
+                    else if (job.defName==Verb_RangerShot.Order) order=Verb_RangerShot.MakeOrder(body,soul,norm);
+                    else order = JobMaker.MakeJob(job, soul, norm);
+                    if (!immediate && supportsApproach)
+                        Compatibility.AbilityTargeting.MarkJobRequiresApproach(order);
                     body.jobs.TryTakeOrderedJob(order, JobTag.Misc);
                 }
             }, highlightAction: target => {
@@ -278,7 +373,8 @@ namespace TorannMagic.ClassProgression
                     GenDraw.DrawRadiusRing(body.Position,volley.mightDef.MainVerb.range);
                 else if(job.defName==Verb_AnimalFriend.Order && Find(body,soul,job.defName) is MightAbility bond)
                     GenDraw.DrawRadiusRing(body.Position,bond.mightDef.MainVerb.range);
-            }, targetValidator: target => valid(target.Pawn), caster: body);
+            }, targetValidator: CheckClick, caster: body,
+            onGuiAction: _ => Compatibility.AbilityTargeting.DrawPendingApproachOnGUI(body));
         }
 
         internal static IEnumerable<Gizmo> Commands(IEnumerable<Gizmo> existing, Pawn body)
@@ -358,7 +454,7 @@ namespace TorannMagic.ClassProgression
                         if (name == GladiatorWhirlwind.JobName) GladiatorWhirlwind.ChooseDestination(body,soul,owner);
                         else if (ApothecaryCast.Handles(name)) ApothecaryCast.Choose(body,soul,owner,name);
                         else if (name == Verb_ApothecaryAntitoxin.HostedOrder) FindTarget(body,soul,job,target =>
-                            Ready(body,Find(body,soul,name),name) && Verb_ApothecaryAntitoxin.For(body,owner).CanHitTargetFrom(body.Position,target));
+                            Ready(body,Find(body,soul,name),name) && Verb_ApothecaryAntitoxin.For(body,owner).CanHitTargetFrom(body.Position,target), supportsApproach: true);
                         else if (name == ApothecaryKitAbility.Order) FindTarget(body,soul,job,target =>
                             Ready(body,Find(body,soul,name),name) && JobDriver_ApothecaryKit.Candidate(body,target));
                         else if (Verb_CommanderCoordination.Handles(name)) Verb_CommanderCoordination.Choose(body,owner,name);
@@ -373,15 +469,15 @@ namespace TorannMagic.ClassProgression
                         else if (name==Verb_RangerSafeTrail.Order) Verb_RangerSafeTrail.Choose(body,owner);
                         else if (Verb_PsionicBarrier.Handles(name)) Verb_PsionicBarrier.Choose(body,soul,owner,name);
                         else if (name==Projectile_Possess.Order) FindTarget(body,soul,job,t=>
-                            Ready(body,Find(body,soul,name),name) && Projectile_Possess.ValidTarget(body,owner,t));
+                            Ready(body,Find(body,soul,name),name) && Projectile_Possess.ValidTarget(body,owner,t), supportsApproach: true);
                         else if (name==Verb_Transpose.Order) FindTarget(body,soul,job,t => t!=null &&
-                            Ready(body,Find(body,soul,name),name) && Verb_Transpose.For(body,owner).CanHitTargetFrom(body.Position,t));
+                            Ready(body,Find(body,soul,name),name) && Verb_Transpose.For(body,owner).CanHitTargetFrom(body.Position,t), supportsApproach: true);
                         else if (FacelessImitation.Handles(name)) FindTarget(body,soul,job,t =>
-                            Ready(body,Find(body,soul,name),name) && FacelessImitation.ValidTarget(body,owner,name,t));
-                        else if (name==Verb_RangerShot.Order) FindTarget(body,soul,job,t => Ready(body,Find(body,soul,name),name) && Verb_RangerShot.For(body,owner).CanVolley(t));
+                            Ready(body,Find(body,soul,name),name) && FacelessImitation.ValidTarget(body,owner,name,t), supportsApproach: true);
+                        else if (name==Verb_RangerShot.Order) FindTarget(body,soul,job,t => Ready(body,Find(body,soul,name),name) && Verb_RangerShot.For(body,owner).CanVolley(t), supportsApproach: true);
                         else if (name==Verb_PsionicBlast.Order) Verb_PsionicBlast.Choose(body,soul,owner);
                         else if (name==Verb_PoisonTrap.Order) Verb_PoisonTrap.Choose(body,owner);
-                        else if (name==Verb_AnimalFriend.Order) FindTarget(body,soul,job,target => Ready(body,Find(body,soul,name),name) && Verb_AnimalFriend.ValidTarget(body,target,body.Position,owner.mightDef.MainVerb.range));
+                        else if (name==Verb_AnimalFriend.Order) FindTarget(body,soul,job,target => Ready(body,Find(body,soul,name),name) && Verb_AnimalFriend.ValidTarget(body,target,body.Position,owner.mightDef.MainVerb.range), supportsApproach: true);
                         else if (name == RangerHuntAbility.JobName && owner is RangerHuntAbility hunt)
                             FindTarget(body,soul,job,target => target!=null && Ready(body,Find(body,soul,name),name) &&
                                 hunt.VerbFor(body).CanHitTargetFrom(body.Position,target));
@@ -391,12 +487,12 @@ namespace TorannMagic.ClassProgression
                         else if (IsSniperShot(name))
                         {
                             bool Valid(Pawn target) => Ready(body, Find(body,soul,name),name) && CanFire(body,owner,target);
-                            FindTarget(body,soul,job,Valid);
+                            FindTarget(body,soul,job,Valid, supportsApproach: true);
                         }
                         else if (UsesCombatTarget(name))
                         {
                             bool Valid(Pawn target) => Ready(body, Find(body, soul, name), name) && CanMelee(body, target, owner,name);
-                            FindTarget(body, soul, job, Valid);
+                            FindTarget(body, soul, job, Valid, supportsApproach: true);
                         }
                         else
                             body.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job, soul), JobTag.Misc);
@@ -411,19 +507,34 @@ namespace TorannMagic.ClassProgression
     public sealed class JobDriver_SpiritHostedMartial : JobDriver
     {
         private bool attempted;
+        private bool approachEvaluated, hasApproachToil;
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref attempted, "attempted");
+            Scribe_Values.Look(ref approachEvaluated, "tmSpiritMartialApproachEval");
+            Scribe_Values.Look(ref hasApproachToil, "tmSpiritMartialHasApproach");
         }
         public override bool TryMakePreToilReservations(bool errorOnFailed) => true;
 
         protected override IEnumerable<Toil> MakeNewToils()
         {
+            if (!approachEvaluated)
+            {
+                approachEvaluated = true;
+                hasApproachToil = Compatibility.AbilityTargeting.ConsumeJobRequiresApproach(job);
+            }
             var soul = job.targetA.Thing as Pawn;
             string name = job.def.defName;
             if (!SpiritHostedMartial.HasNativeOrder(name) || pawn != soul)
                 this.FailOn(() => !SpiritRebirthState.TryGetPossessingSpirit(pawn, out var current) || current != soul);
+            if (hasApproachToil)
+            {
+                yield return Compatibility.AbilityTargeting.MakeApproachCastPositionToil(
+                    () => SpiritHostedMartial.Find(pawn, soul, name) is MightAbility m ? SpiritHostedMartial.ResolveApproachVerb(pawn, m, name) : null,
+                    () => job.targetB,
+                    () => job.playerForced || pawn.Faction == Faction.OfPlayer);
+            }
             var warmup = Toils_General.Wait(1);
             warmup.initAction = () => {
                 var owner = SpiritHostedMartial.Find(pawn, soul, name);

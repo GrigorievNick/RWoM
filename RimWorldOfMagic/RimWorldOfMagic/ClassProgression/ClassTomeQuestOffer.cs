@@ -35,14 +35,19 @@ namespace TorannMagic.ClassProgression
         public static float Budget(float threat)
             => float.IsNaN(threat) || float.IsInfinity(threat) || threat <= 0 ? 0 : Math.Min(1000f, threat * 0.6f);
 
+        private static Pawn PhysicalActor(Pawn pawn)
+            => pawn != null && SpiritRebirthState.TryGet(pawn, out var state) && state.HasValidHost(pawn) && !state.DepletionPending
+                ? state.Host : pawn;
+
         public static string UnavailableReason(Pawn pawn)
         {
-            if (pawn?.Spawned != true || pawn.Dead || pawn.Downed || !pawn.IsColonistPlayerControlled
-                || pawn.Map?.IsPlayerHome != true || (pawn.Map.Tile.Valid && pawn.Map.Tile.LayerDef.isSpace)
+            var actor = PhysicalActor(pawn);
+            if (pawn == null || pawn.Dead || actor?.Spawned != true || actor.Dead || actor.Downed || !actor.IsColonistPlayerControlled
+                || actor.Map?.IsPlayerHome != true || (actor.Map.Tile.Valid && actor.Map.Tile.LayerDef.isSpace)
                 || Candidate(pawn) == null) return "TM_TomeQuestUnavailable";
             if (!Find.Storyteller.difficulty.allowViolentQuests) return "TM_TomeQuestPeaceful";
             if (ClassIdentity.Component(pawn).TomeQuestAvailableAtTick > Find.TickManager.TicksGame) return "TM_TomeQuestCooldown";
-            if (Existing(pawn) != null || Requests().Any(p => p.TargetMapParent == pawn.Map.Parent && p.BlocksMap)) return "TM_TomeQuestBusy";
+            if (Existing(pawn) != null || Requests().Any(p => p.TargetMapParent == actor.Map.Parent && p.BlocksMap)) return "TM_TomeQuestBusy";
             return null;
         }
 
@@ -65,7 +70,8 @@ namespace TorannMagic.ClassProgression
                 if (root == null) return null;
                 var profile = Candidates(pawn).FirstOrDefault(p => p.profileId == id);
                 if (profile == null) return null;
-                var map = pawn.Map;
+                var map = PhysicalActor(pawn)?.Map;
+                if (map == null) return null;
                 float threat = StorytellerUtility.DefaultThreatPointsNow(map);
                 float budget = rift ? TomeElementalRift.Budget(threat) : Budget(threat);
                 var faction = rift ? TomeElementalRift.Faction() : Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f =>

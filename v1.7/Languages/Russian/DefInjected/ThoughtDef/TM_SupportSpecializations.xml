@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardRestBalladTD.stages.0.label>успокаивающая баллада</TM_BardRestBalladTD.stages.0.label>
+  <TM_BardRestBalladTD.stages.0.description>Эта мягкая мелодия словно смыла усталость с моих плеч.</TM_BardRestBalladTD.stages.0.description>
+  <TM_BardCaptiveSongTD.stages.0.label>утешительная музыка</TM_BardCaptiveSongTD.stages.0.label>
+  <TM_BardCaptiveSongTD.stages.0.description>Даже в неволе для меня сыграли мелодию, напомнившую о доме и человечности.</TM_BardCaptiveSongTD.stages.0.description>
+  <TM_PriestReliefTD.stages.0.label>молитва милосердия</TM_PriestReliefTD.stages.0.label>
+  <TM_PriestReliefTD.stages.0.description>Тёплый свет унял тошноту и помог спокойно вздохнуть.</TM_PriestReliefTD.stages.0.description>
+  <TM_EmpathSoothingTD.stages.0.label>эмпатическое умиротворение</TM_EmpathSoothingTD.stages.0.label>
+  <TM_EmpathSoothingTD.stages.0.description>Кто-то прошёл сквозь бурю в моём разуме и помог мне вернуться в себя.</TM_EmpathSoothingTD.stages.0.description>
+  <TM_EmpathBurdenLiftedTD.stages.0.label>разделённое горе</TM_EmpathBurdenLiftedTD.stages.0.label>
+  <TM_EmpathBurdenLiftedTD.stages.0.description>Эмпат помог нести мою боль, когда она казалась невыносимой.</TM_EmpathBurdenLiftedTD.stages.0.description>
+  <TM_EmpathSharedBurdenTD.stages.0.label>чужое горе на сердце</TM_EmpathSharedBurdenTD.stages.0.label>
+  <TM_EmpathSharedBurdenTD.stages.0.description>Я принял частицу чужой боли на себя, чтобы другому стало легче дышать.</TM_EmpathSharedBurdenTD.stages.0.description>
+  <TM_ApothecaryTeaTD.stages.0.label>тёплый травяной настой</TM_ApothecaryTeaTD.stages.0.label>
+  <TM_ApothecaryTeaTD.stages.0.description>Душистый травяной чай аптекаря согрел меня изнутри.</TM_ApothecaryTeaTD.stages.0.description>
+</LanguageData>

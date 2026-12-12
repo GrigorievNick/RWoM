@@ -8,4 +8,5 @@
 	<Projectile_CureDisease.label>излечить болезнь</Projectile_CureDisease.label>
 	<!-- regrow limb-->
 	<Projectile_RegrowLimb.label>отращивание конечности</Projectile_RegrowLimb.label>
+  <Projectile_CallAnimalsSkill.label>призыв животных</Projectile_CallAnimalsSkill.label>
 </LanguageData>

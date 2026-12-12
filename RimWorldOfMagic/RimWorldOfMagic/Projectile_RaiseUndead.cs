@@ -172,9 +172,15 @@ namespace TorannMagic
                                         }
                                         else if (undeadPawn.story != null && undeadPawn.story.traits != null && undeadPawn.needs != null)
                                         {
-                                            if (ModsConfig.IdeologyActive && undeadPawn.guest != null && undeadPawn.IsColonist)
+                                            bool alreadyUndead = undeadPawn.story.traits.HasTrait(TorannMagicDefOf.Undead);
+                                            ApparelPolicy previousOutfit = undeadPawn.outfits?.CurrentApparelPolicy;
+                                            if (undeadPawn.IsSlave && undeadPawn.guest != null)
                                             {
-                                                undeadPawn.guest.SetGuestStatus(pawn.Faction, GuestStatus.Slave);
+                                                undeadPawn.guest.SetGuestStatus(null);
+                                                if (previousOutfit != null && undeadPawn.outfits != null)
+                                                {
+                                                    undeadPawn.outfits.CurrentApparelPolicy = previousOutfit;
+                                                }
                                             }
 
                                             CompAbilityUserMagic compMagic = undeadPawn.GetCompAbilityUserMagic();
@@ -198,11 +204,11 @@ namespace TorannMagic
                                             BindServant(comp, previousOwner, undeadPawn, TorannMagicDefOf.TM_UndeadHD);
                                             HealthUtility.AdjustSeverity(undeadPawn, HediffDef.Named("TM_UndeadStageHD"), -2f);
                                             HealthUtility.AdjustSeverity(undeadPawn, HediffDef.Named("TM_UndeadStageHD"), rotStage);
-                                            if (!undeadPawn.story.traits.HasTrait(TorannMagicDefOf.Undead))
+                                            if (!alreadyUndead)
                                             {
                                                 RedoSkills(undeadPawn, projected ? projectedLich : pawn.health.hediffSet.HasHediff(HediffDef.Named("TM_LichHD")));
+                                                SetOutfitRestrictions(undeadPawn);
                                             }
-                                            SetOutfitRestrictions(undeadPawn);
                                             if (undeadPawn.story.traits.HasTrait(TorannMagicDefOf.ChaosMage))
                                             {
                                                 compMagic?.RemovePawnAbility(TorannMagicDefOf.TM_ChaosTradition);

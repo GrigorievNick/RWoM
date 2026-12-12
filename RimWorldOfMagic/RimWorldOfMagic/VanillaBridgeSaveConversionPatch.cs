@@ -16,6 +16,7 @@ namespace TorannMagic
     {
         static void Postfix(Game __instance)
         {
+            ClassProgression.BetaRollbackMigration.ReconcileGame(__instance);
             VanillaBridgeSync.ConvertExistingPawns(__instance);
         }
     }

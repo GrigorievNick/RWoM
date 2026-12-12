@@ -8,4 +8,5 @@
   <TM_SpiritRainmaker.reportString>змінює погоду через тіло носія.</TM_SpiritRainmaker.reportString>
   <TM_SpiritRegrowLimb.reportString>створює насінину відновлення через носія духа.</TM_SpiritRegrowLimb.reportString>
   <TM_SpiritPoison.reportString>отруює ціль через носія духа.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>прикликає тварин через носія духу.</TM_SpiritCallAnimalsSkill.reportString>
 </LanguageData>

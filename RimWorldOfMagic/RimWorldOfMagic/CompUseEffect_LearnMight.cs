@@ -16,14 +16,37 @@ namespace TorannMagic
             parent?.def != null && parent.def == TorannMagicDefOf.BookOfSuperSoldier &&
             ClassProgression.SuperSoldierMartialPath.HasSerumAccess(pawn);
 
+        private bool CanSoulAdvanceMightBook(Pawn soul)
+            => soul != null
+                && ClassProgression.ClassIdentity.TryGetState(soul, out var state)
+                && state.Disciplines.Count > 0
+                && (ClassProgression.WandererLessons.Accepts(soul, parent)
+                    || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(soul, parent, false, out _));
+
+        private bool CanUseDirectProgression(Pawn pawn)
+        {
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out _))
+            {
+                return ClassProgression.JobDriver_GladiatorInitiation.CanUseDefaultChoice(pawn, parent)
+                    || ClassProgression.CustomClassProgression.CanLearnBaseClass(pawn, parent, false, out _)
+                    || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(pawn, parent, false, out _)
+                    || (ClassProgression.WandererLessons.Path(pawn) != null && ClassProgression.WandererLessons.Accepts(pawn, parent));
+            }
+            return ClassProgression.ClassProgressionFeature.Enabled && ClassProgression.JobDriver_GladiatorInitiation.CanUseDefaultChoice(pawn, parent);
+        }
+
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
         {
             if (parent?.def?.defName == "TM_SuperSoldierFieldManual") return "TM_ProgressionBookUnavailable".Translate();
             if (UsesProgressionSerum(pawn))
                 return ClassProgression.SuperSoldierMartialPath.CanInject(pawn);
-            if (ClassProgression.WandererLessons.Path(pawn) == null) return base.CanBeUsedBy(pawn);
-            return ClassProgression.WandererLessons.Accepts(pawn, parent)
-                ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+            if (CanUseDirectProgression(pawn))
+                return (AcceptanceReport)true;
+            if (SpiritHostActivities.Soul(pawn) is Pawn soul && CanSoulAdvanceMightBook(soul))
+                return (AcceptanceReport)true;
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out _))
+                return (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+            return base.CanBeUsedBy(pawn);
         }
 
 		public override void DoEffect(Pawn user)
@@ -33,12 +56,24 @@ namespace TorannMagic
                 ClassProgression.SuperSoldierMartialPath.Inject(user, parent);
                 return;
             }
+            if (!CanUseDirectProgression(user) && SpiritHostActivities.Soul(user) is Pawn soul && CanSoulAdvanceMightBook(soul))
+            {
+                if (ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(soul, parent, false)) return;
+                if (ClassProgression.WandererLessons.Path(soul) != null && ClassProgression.ClassInitiation.CompleteBook(soul, parent)) return;
+                Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
+                return;
+            }
             if (ClassProgression.ClassIdentity.TryGetState(user, out _))
             {
+                if (ClassProgression.JobDriver_GladiatorInitiation.CompleteDefaultChoice(user, parent)) return;
+                if (ClassProgression.CustomClassProgression.TryEnrollBaseClass(user, parent, false)) return;
+                if (ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(user, parent, false)) return;
                 if (ClassProgression.WandererLessons.Path(user) != null && ClassProgression.ClassInitiation.CompleteBook(user, parent)) return;
                 Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
                 return;
             }
+            if (ClassProgression.ClassProgressionFeature.Enabled && ClassProgression.JobDriver_GladiatorInitiation.CompleteDefaultChoice(user, parent))
+                return;
             if (parent.def != null || user.IsShambler || user.IsGhoul)
             {
                 bool customClass = false;

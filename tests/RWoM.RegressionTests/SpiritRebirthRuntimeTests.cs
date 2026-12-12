@@ -293,7 +293,7 @@ internal static class SpiritRebirthRuntimeTests
     }
     // Only unrelated UI/gravship freeze is unavailable headlessly; native Paused and all ability ticks remain real.
     static bool NoUiPause(ref bool __result) { __result = false; return false; }
-    sealed class UiPauseScope : IDisposable
+    internal sealed class UiPauseScope : IDisposable
     {
         readonly object harmony; readonly string id = "spirit-runtime-ui-" + Guid.NewGuid();
         public UiPauseScope()

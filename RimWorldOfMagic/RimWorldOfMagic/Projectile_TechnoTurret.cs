@@ -35,6 +35,32 @@ namespace TorannMagic
             }
         }
 
+        internal static bool IsBlockingPlant(ThingDef tDef)
+        {
+            if (tDef == null || tDef.category != ThingCategory.Plant) return false;
+            return !tDef.destroyable
+                || tDef.passability != Traversability.Standable
+                || tDef.plant?.IsTree == true
+                || (tDef.plant != null && (tDef.plant.treeCategory != TreeCategory.None || tDef.plant.warnIfMarkedForCut));
+        }
+
+        internal static bool BlocksDeploy(ThingDef turretDef, Thing t)
+        {
+            if (t == null || t.Destroyed) return false;
+            if (t is Pawn || t is Blueprint || t is Frame) return true;
+            var tDef = t.def;
+            if (tDef == null) return false;
+            if (tDef.category == ThingCategory.Filth) return false;
+            if (tDef.category == ThingCategory.Plant) return IsBlockingPlant(tDef);
+            if (t is Building)
+            {
+                if (tDef.IsEdifice() || tDef.building?.isTrap == true || tDef.passability != Traversability.Standable)
+                    return true;
+                return turretDef != null && GenSpawn.SpawningWipes(turretDef, tDef);
+            }
+            return turretDef != null && GenSpawn.SpawningWipes(turretDef, tDef);
+        }
+
         internal static bool CanDeploy(Map map, IntVec3 cell)
         {
             if (map == null || map.Disposed || Scribe.mode != LoadSaveMode.Inactive || !cell.IsValid ||
@@ -44,8 +70,14 @@ namespace TorannMagic
             var fences = map.pathing?.FenceBlocked?.pathGrid;
             if (normal == null || fences == null || !normal.Grid_Unsafe.IsCreated || !fences.Grid_Unsafe.IsCreated ||
                 !cell.Standable(map)) return false;
-            var def = ThingDef.Named("TM_TechnoTurret_Base");
-            return !cell.GetThingList(map).Any(t => t is Pawn || t is Building || GenSpawn.SpawningWipes(def,t.def));
+            var def = DefDatabase<ThingDef>.GetNamedSilentFail("TM_TechnoTurret_Base");
+            var things = cell.GetThingList(map);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (BlocksDeploy(def, things[i]))
+                    return false;
+            }
+            return true;
         }
 
         public override void ExposeData()
@@ -78,7 +110,7 @@ namespace TorannMagic
                     efficiency = Efficiency(magic);
                     arcaneDmg = magic.arcaneDmg;
                 }
-                var def = ThingDef.Named(verVal >= 10 ? "TM_TechnoTurret_Base_RL_MTR" : verVal >= 5 ? "TM_TechnoTurret_Base_RL" : "TM_TechnoTurret_Base");
+                var def = ThingDef.Named(verVal >= 3 ? "TM_TechnoTurret_Base_RL_MTR" : verVal >= 2 ? "TM_TechnoTurret_Base_RL" : "TM_TechnoTurret_Base");
                 var turret = (Building_TechnoTurret)ThingMaker.MakeThing(def,ThingDefOf.Steel);
                 turret.SetFaction(owner.Faction);
                 var body = launcher as Pawn;

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>灵魂能量不足（需要 {0}）。</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>目标必须正处于精神崩溃状态。</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0}与{1}分享了宁静的梦境，平息了其精神崩溃。</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0}将治愈性的灵魂精华注入了{1}体内。</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>被{0}的幽灵气息吓得惊慌失措。</TM_SpiritAspectHauntReason>
+</LanguageData>

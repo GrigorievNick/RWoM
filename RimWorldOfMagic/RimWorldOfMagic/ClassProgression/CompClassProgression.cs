@@ -131,6 +131,14 @@ namespace TorannMagic.ClassProgression
         {
             base.CompTick();
             if (parent is not Pawn pawn) return;
+            if (!pawn.Spawned)
+            {
+                if (Circle != null) EndCircle();
+                if (Ward != null && !Ward.Active(pawn, Find.TickManager.TicksGame)) Ward = null;
+                if (Cover != null && !Cover.Active(pawn, Find.TickManager.TicksGame)) Cover = null;
+                if (ClassProgressionFeature.Enabled && spiritRebirth?.DepletionPending == true) SpiritRebirthEnergy.Retry(pawn);
+                return;
+            }
             if (Circle != null && !Circle.Tick(pawn, Find.TickManager.TicksGame)) EndCircle();
             if (Ward != null && !Ward.Active(pawn,Find.TickManager.TicksGame)) Ward=null;
             if (Cover != null && !Cover.Active(pawn, Find.TickManager.TicksGame)) Cover = null;
@@ -140,9 +148,9 @@ namespace TorannMagic.ClassProgression
                 InfiniteProgression.NotifyUnlock(pawn);
                 PortableClassPassives.Restore(pawn);
             }
-            if (spiritRebirth?.DepletionPending == true) SpiritRebirthEnergy.Retry(parent as Pawn);
+            if (spiritRebirth?.DepletionPending == true) SpiritRebirthEnergy.Retry(pawn);
             if (state?.Find("rwom.summoner")?.Stage == InitiationStage.Foundation && Find.TickManager.TicksGame % 30 == 0)
-                SummonerTrials.Observe(parent as Pawn, Find.TickManager.TicksGame);
+                SummonerTrials.Observe(pawn, Find.TickManager.TicksGame);
         }
 
         public override void PostDeSpawn(Map map, DestroyMode mode = DestroyMode.Vanish)
@@ -201,6 +209,21 @@ namespace TorannMagic.ClassProgression
         }
         internal GladiatorCover Cover;
         internal void EndEditorClassEffects() { EndCircle(); Ward = null; Cover = null; }
+
+        internal void ResetAllProgression()
+        {
+            EndEditorClassEffects();
+            state = null;
+            finiteSkills = null;
+            Infinite = null;
+            EditorCredit = null;
+            DebugKeepClassic = false;
+            if (parent is Pawn pawn && pawn.health?.hediffSet != null)
+            {
+                foreach (var marker in pawn.health.hediffSet.hediffs.OfType<Hediff_ClassDiscipline>().ToList())
+                    pawn.health.RemoveHediff(marker);
+            }
+        }
         public override void PostPreApplyDamage(ref DamageInfo hit, out bool absorbed)
         {
             absorbed = false;

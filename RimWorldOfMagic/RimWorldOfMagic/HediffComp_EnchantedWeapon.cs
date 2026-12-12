@@ -19,6 +19,7 @@ namespace TorannMagic
 
         public Pawn enchanterPawn = null;
         public Thing enchantedWeapon = null;
+        public bool isArmorRune = false;
 
         public override void CompExposeData()
         {
@@ -26,6 +27,7 @@ namespace TorannMagic
             Scribe_References.Look<Pawn>(ref enchanterPawn, "enchanterPawn", false);
             Scribe_References.Look<Thing>(ref enchantedWeapon, "enchantedWeapon", false);
             Scribe_Values.Look<bool>(ref this.initialized, "initialized", false, false);
+            Scribe_Values.Look<bool>(ref this.isArmorRune, "isArmorRune", false, false);
         }
 
         public string labelCap
@@ -49,7 +51,13 @@ namespace TorannMagic
             var weapon = wielder?.equipment?.Primary;
             if (weapon == null || weapon.def != usedWeapon) return null;
             var effect = wielder.health.hediffSet.GetFirstHediffOfDef(def);
-            return effect?.TryGetComp<HediffComp_EnchantedWeapon>()?.enchantedWeapon == weapon ? effect : null;
+            var comp = effect?.TryGetComp<HediffComp_EnchantedWeapon>();
+            if (comp == null || comp.isArmorRune) return null;
+            if (comp.enchantedWeapon != weapon && (weapon.def.IsMeleeWeapon || weapon.def.IsRangedWeapon || weapon.def.IsWeapon))
+            {
+                comp.enchantedWeapon = weapon;
+            }
+            return comp.enchantedWeapon == weapon ? effect : null;
         }
 
         private void Initialize()
@@ -68,9 +76,28 @@ namespace TorannMagic
             }
             if (Find.TickManager.TicksGame % eventFrequency != 0) return;
             if (enchanterPawn.DestroyedOrNull() || enchanterPawn.Dead ||
-                enchanterPawn.GetCompAbilityUserMagic()?.weaponEnchants?.Contains(Pawn) != true ||
-                enchantedWeapon.DestroyedOrNull() || Pawn.equipment?.Primary != enchantedWeapon)
+                enchanterPawn.GetCompAbilityUserMagic()?.weaponEnchants?.Contains(Pawn) != true)
+            {
                 removeNow = true;
+                return;
+            }
+            if (isArmorRune) return;
+
+            var primary = Pawn.equipment?.Primary;
+            if (primary != null && (primary.def.IsMeleeWeapon || primary.def.IsRangedWeapon || primary.def.IsWeapon))
+            {
+                if (enchantedWeapon != primary)
+                    enchantedWeapon = primary;
+                return;
+            }
+
+            // Persist across temporary holstering (SimpleSidearms) or downed states while the weapon still exists in inventory
+            bool holstered = enchantedWeapon != null && !enchantedWeapon.Destroyed
+                && Pawn.inventory?.innerContainer?.Contains(enchantedWeapon) == true;
+            if (!Pawn.Downed && !holstered)
+            {
+                removeNow = true;
+            }
         }
 
         public override void CompPostPostRemoved()

@@ -39,7 +39,8 @@ namespace TorannMagic.ClassProgression
             if (!SpiritRebirthBody.RetainsNeeds(pawn)) return false;
             var data = pawn.GetComp<CompAbilityUserMagic>()?.ExistingMagicData;
             capacity = 100f + (data?.MagicUserLevel ?? 0) * 2f + Skill(pawn, "TM_SpiritPossession_ver") * 15f
-                + (data?.SpiritEnergyCapacityRank ?? 0) * 10f;
+                + (data?.SpiritEnergyCapacityRank ?? 0) * 10f
+                + SpiritAspectSystem.BonusSpiritCapacity(pawn);
             if (pawn.story?.Adulthood?.identifier == "tm_ancient_spirit") capacity += 50f;
             return true;
         }
@@ -108,6 +109,7 @@ namespace TorannMagic.ClassProgression
                 float severity = System.Math.Min(definition.maxSeverity, .5f + Skill(pawn, "TM_SpiritPossession_pwr"));
                 if (effect.Severity != severity) { effect.Severity = severity; health.Notify_HediffChanged(effect); changed = true; }
             }
+            if (SpiritAspectSystem.ReconcileAspectHediff(pawn)) changed = true;
             if (changed || forceCacheRefresh)
             {
                 health.hediffSet.DirtyCache();
@@ -152,13 +154,21 @@ namespace TorannMagic.ClassProgression
         {
             if (!SpiritRebirthHealthForm.Owns(this)) { base.PostTick(); return; }
             if (!SpiritRebirthHealthForm.HasForm(pawn)) SpiritRebirthHealthForm.Reconcile(pawn);
-            if (CurStage != null) base.PostTick();
+            if (CurStage != null)
+            {
+                base.PostTick();
+                SpiritEtherealVisuals.TryEmitMovementTrail(pawn);
+            }
         }
         public override void PostTickInterval(int delta)
         {
             if (!SpiritRebirthHealthForm.Owns(this)) { base.PostTickInterval(delta); return; }
             SpiritRebirthHealthForm.Reconcile(pawn);
-            if (CurStage != null) base.PostTickInterval(delta);
+            if (CurStage != null)
+            {
+                base.PostTickInterval(delta);
+                SpiritEtherealVisuals.TryEmitMovementTrail(pawn);
+            }
         }
     }
 }

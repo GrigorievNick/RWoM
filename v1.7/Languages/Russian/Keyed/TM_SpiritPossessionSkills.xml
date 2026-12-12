@@ -4,4 +4,7 @@
   <TM_SpiritPossessionPassionMajor>(сильная страсть)</TM_SpiritPossessionPassionMajor>
   <TM_SpiritPossessionPassionMinor>(слабая страсть)</TM_SpiritPossessionPassionMinor>
   <TM_SpiritPossessionSkillDisabled>(недоступен)</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>Дух</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>Черта разума вселившегося духа: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>Подавлено разумом вселившегося духа: {0}</TM_SpiritTraitSuppressedTip>
 </LanguageData>

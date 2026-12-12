@@ -22,13 +22,25 @@
     <label>coven acolyte</label>
     <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
     <combatPower>100</combatPower>
-    <weaponMoney>300~600</weaponMoney>
+    <weaponMoney>500~650</weaponMoney>
     <weaponTags>
-      <li>MageAttack</li>
+      <li>TM_MageWand</li>
     </weaponTags>
-    <apparelRequired>
-      <li>DarkRobe</li>
-    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <requiredTag>IndustrialBasic</requiredTag>
+      </li>
+      <li>
+        <bodyPartGroup>Legs</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <requiredTag>IndustrialBasic</requiredTag>
+      </li>
+      <li>
+        <requiredTag>TM_CovenAcolyteGarb</requiredTag>
+      </li>
+    </specificApparelRequirements>
     <modExtensions>
       <li Class="TorannMagic.Factions.FactionClassRole">
         <profileId>rwom.fire</profileId>
@@ -41,14 +53,29 @@
     <label>coven invoker</label>
     <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
     <combatPower>180</combatPower>
-    <weaponMoney>300~600</weaponMoney>
+    <weaponMoney>500~700</weaponMoney>
     <weaponTags>
+      <li>TM_MageWand</li>
       <li>MageAttack</li>
     </weaponTags>
-    <apparelRequired>
-      <li>DarkRobe</li>
-      <li>TM_Necromancer_Hood</li>
-    </apparelRequired>
+    <specificApparelRequirements>
+      <li>
+        <bodyPartGroup>Torso</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <requiredTag>IndustrialBasic</requiredTag>
+      </li>
+      <li>
+        <bodyPartGroup>Legs</bodyPartGroup>
+        <apparelLayer>OnSkin</apparelLayer>
+        <requiredTag>IndustrialBasic</requiredTag>
+      </li>
+      <li>
+        <requiredTag>TM_CovenInvokerGarb</requiredTag>
+      </li>
+      <li>
+        <requiredTag>TM_CovenInvokerHeadgear</requiredTag>
+      </li>
+    </specificApparelRequirements>
     <modExtensions>
       <li Class="TorannMagic.Factions.FactionClassRole">
         <profileId>rwom.necromancer</profileId>
@@ -61,7 +88,7 @@
     <label>coven archmage</label>
     <defaultFactionDef>TM_DarkCoven</defaultFactionDef>
     <combatPower>300</combatPower>
-    <weaponMoney>300~600</weaponMoney>
+    <weaponMoney>500~750</weaponMoney>
     <weaponTags>
       <li>MageAttack</li>
     </weaponTags>

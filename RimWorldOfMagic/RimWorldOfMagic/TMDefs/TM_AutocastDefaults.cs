@@ -77,7 +77,7 @@ namespace TorannMagic.TMDefs
             "TM_SootheAnimal", "TM_TransferMana", "TM_ChronostaticField", "TM_Mimic", "TM_Possess",
             "TM_Disguise", "TM_Transpose", "TM_MoveOut", "TM_StrongBack", "TM_FieldTraining",
             "TM_RangerTraining", "TM_ShadowSlayer",
-            "TM_Meditate", "TM_BriarPatch", "TM_FoldReality", "TM_AnimalFriend", "TM_BestowMight",
+            "TM_Meditate", "TM_BriarPatch", "TM_FoldReality", "TM_AnimalFriend", "TM_CallAnimalsSkill", "TM_BestowMight",
             "TM_Inspire", "TM_Dominate"
         };
 

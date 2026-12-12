@@ -203,6 +203,60 @@ This barrier can be projected to a designation location.</description>
    </projectile>
 </ThingDef>
 
+  <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+   <defName>TM_Projectile_PsionicBlast_I</defName>
+   <thingClass>TorannMagic.Projectile_PsionicBlast</thingClass>
+   <label>psionic blast</label>
+   <graphicData>
+		<texPath>Spells/psiblast</texPath>
+		<graphicClass>Graphic_Single</graphicClass>
+   </graphicData>
+   <projectile>
+		<flyOverhead>true</flyOverhead>
+		<damageDef>TM_PsionicInjury</damageDef>
+		<damageAmountBase>14</damageAmountBase>
+		<speed>60</speed>
+		<explosionRadius>2</explosionRadius>
+		<postExplosionSpawnChance>1</postExplosionSpawnChance>
+   </projectile>
+</ThingDef>
+
+  <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+   <defName>TM_Projectile_PsionicBlast_II</defName>
+   <thingClass>TorannMagic.Projectile_PsionicBlast</thingClass>
+   <label>psionic blast</label>
+   <graphicData>
+		<texPath>Spells/psiblast</texPath>
+		<graphicClass>Graphic_Single</graphicClass>
+   </graphicData>
+   <projectile>
+		<flyOverhead>true</flyOverhead>
+		<damageDef>TM_PsionicInjury</damageDef>
+		<damageAmountBase>16</damageAmountBase>
+		<speed>60</speed>
+		<explosionRadius>2</explosionRadius>
+		<postExplosionSpawnChance>1</postExplosionSpawnChance>
+   </projectile>
+</ThingDef>
+
+  <ThingDef ParentName="BaseBullet" Class="AbilityUser.ProjectileDef_Ability">
+   <defName>TM_Projectile_PsionicBlast_III</defName>
+   <thingClass>TorannMagic.Projectile_PsionicBlast</thingClass>
+   <label>psionic blast</label>
+   <graphicData>
+		<texPath>Spells/psiblast</texPath>
+		<graphicClass>Graphic_Single</graphicClass>
+   </graphicData>
+   <projectile>
+		<flyOverhead>true</flyOverhead>
+		<damageDef>TM_PsionicInjury</damageDef>
+		<damageAmountBase>18</damageAmountBase>
+		<speed>60</speed>
+		<explosionRadius>2</explosionRadius>
+		<postExplosionSpawnChance>1</postExplosionSpawnChance>
+   </projectile>
+</ThingDef>
+
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_PsionicBlast</defName>
         <label>Psionic Blast</label>
@@ -261,7 +315,7 @@ Range:		34</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+            <defaultProjectile>TM_Projectile_PsionicBlast_I</defaultProjectile>
             <abilityDef>TM_PsionicBlast</abilityDef>
 			<stopBurstWithoutLos>false</stopBurstWithoutLos>
             <targetParams>
@@ -304,7 +358,7 @@ Range:		40</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+            <defaultProjectile>TM_Projectile_PsionicBlast_II</defaultProjectile>
             <abilityDef>TM_PsionicBlast</abilityDef>
 			<stopBurstWithoutLos>false</stopBurstWithoutLos>
             <targetParams>
@@ -347,7 +401,7 @@ Range:		46</description>
 		<MainVerb Class="AbilityUser.VerbProperties_Ability">
             <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
-            <defaultProjectile>TM_Projectile_PsionicBlast</defaultProjectile>
+            <defaultProjectile>TM_Projectile_PsionicBlast_III</defaultProjectile>
             <abilityDef>TM_PsionicBlast</abilityDef>
 			<stopBurstWithoutLos>false</stopBurstWithoutLos>
             <targetParams>

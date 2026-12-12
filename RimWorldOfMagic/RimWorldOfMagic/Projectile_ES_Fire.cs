@@ -49,8 +49,9 @@ namespace TorannMagic
         internal static void Explode(IntVec3 cell, Map map, Thing source, ThingDef round, ThingDef equipment,
             Thing target, int rank, float scale)
         {
-            GenExplosion.DoExplosion(cell,map,1f + rank*.05f,DamageDefOf.Burn,source,
-                Mathf.RoundToInt(round.projectile.GetDamageAmount(1,null)*scale*(1f+.02f*rank)),0,
+            int clamped = Mathf.Clamp(rank, 0, 8);
+            GenExplosion.DoExplosion(cell,map,1f + clamped*.1f,DamageDefOf.Burn,source,
+                Mathf.RoundToInt(round.projectile.GetDamageAmount(1,null)*scale*(1f+.04f*clamped)),0,
                 round.projectile.soundExplode,round,equipment,target);
         }
     }

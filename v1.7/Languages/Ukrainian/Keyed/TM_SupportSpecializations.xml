@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SupportOnCooldown>Перезарядка (осталось {0} с).</TM_SupportOnCooldown>
+  <TM_SupportNotEnoughMana>Недостаточно маны (нужно {0}).</TM_SupportNotEnoughMana>
+  <TM_SupportNotEnoughStamina>Недостаточно выносливости (нужно {0}).</TM_SupportNotEnoughStamina>
+  <TM_SupportNotEnoughMood>Слишком низкое настроение (нужно не менее {0}%).</TM_SupportNotEnoughMood>
+  <TM_BardRepertoireLabel>Репертуар: {0}</TM_BardRepertoireLabel>
+  <TM_BardRepertoireDesc>Выбрать активный музыкальный мотив для «Развлечения» и «Боевого гимна» без затрат маны и перезарядки.
+
+Текущий мотив: {0}</TM_BardRepertoireDesc>
+  <TM_BardCadence_Rest>Баллада привала (+отдых, иммунитет и покой)</TM_BardCadence_Rest>
+  <TM_BardCadence_Work>Ритм труда (+скорость работ и строительства)</TM_BardCadence_Work>
+  <TM_BardCadence_Marksman>Стрелковый марш (+меткость, сводка и скорость бега)</TM_BardCadence_Marksman>
+  <TM_BardCadence_Bastion>Гимн стойкости (-входящий урон, +уклонение и порог боли)</TM_BardCadence_Bastion>
+  <TM_BardCadenceShort_Rest>Привал</TM_BardCadenceShort_Rest>
+  <TM_BardCadenceShort_Work>Труд</TM_BardCadenceShort_Work>
+  <TM_BardCadenceShort_Marksman>Стрелки</TM_BardCadenceShort_Marksman>
+  <TM_BardCadenceShort_Bastion>Стойкость</TM_BardCadenceShort_Bastion>
+  <TM_BardRepertoireChanged>{0} меняет репертуар на «{1}».</TM_BardRepertoireChanged>
+  <TM_BardFinaleLabel>Финальный аккорд</TM_BardFinaleLabel>
+  <TM_BardFinaleDesc>Разрядить накопленные куплеты «Боевого гимна» в громовой финал (20 маны, КД 45 с): снимает панику и оглушение с союзников рядом, дарует «Щит решимости» и оглушает ближайших врагов.</TM_BardFinaleDesc>
+  <TM_BardFinaleNeedHymn>Требуется активный «Боевой гимн» или союзники рядом под его куплетами.</TM_BardFinaleNeedHymn>
+  <TM_BardFinaleCast>{0} исполняет финальный аккорд (воодушевлено союзников: {1}, оглушено врагов: {2})!</TM_BardFinaleCast>
+  <TM_BardConcertLabel>Дипломатический концерт</TM_BardConcertLabel>
+  <TM_BardConcertDesc>Выступить перед гостем/торговцем или пленником колонии (25 маны, КД 120 с). С гостями даёт «Серебряный язык» (+торговля и переговоры) и репутацию фракции (+2..+4 раз в день), а пленников успокаивает и снижает сопротивление вербовке.</TM_BardConcertDesc>
+  <TM_BardConcertInvalidTarget>Выберите гостя/торговца или пленника колонии в радиусе действия.</TM_BardConcertInvalidTarget>
+  <TM_BardConcertEnvoyDone>{0} очаровывает {1} дипломатическим выступлением!</TM_BardConcertEnvoyDone>
+  <TM_BardConcertPrisonerDone>{0} успокаивает пленника {1} (сопротивление снижено на {2}).</TM_BardConcertPrisonerDone>
+  <TM_PriestWardModeLabel>Печать оберега: {0} ({1}/{2})</TM_PriestWardModeLabel>
+  <TM_PriestWardModeDesc>Выбрать тип проактивного Священного оберега или снять активные печати.
+
+• Жизнь: ускоряет заживление и перехватывает тяжёлый/смертельный удар, запечатывая кровотечения.
+• Чистота: укрепляет иммунитет (+18..+35%) и защиту от токсинов (+30..+60%).
+Активно оберегов: {1}/{2}.</TM_PriestWardModeDesc>
+  <TM_PriestWardType_Life>Оберег жизни</TM_PriestWardType_Life>
+  <TM_PriestWardType_Purity>Оберег чистоты</TM_PriestWardType_Purity>
+  <TM_PriestWardCastLabel>Наложить: {0}</TM_PriestWardCastLabel>
+  <TM_PriestWardCastDesc>Наложить проактивный «{0}» на союзника на 24 часа (15 маны, лёгкая почасовая подпитка маной, до {1} активных оберегов).</TM_PriestWardCastDesc>
+  <TM_PriestWardApplied>{0} накладывает «{1}» на {2}.</TM_PriestWardApplied>
+  <TM_PriestWardTriggered>«Оберег жизни» защитил {0} от тяжёлого удара и запечатал кровотечение!</TM_PriestWardTriggered>
+  <TM_PriestWardDismissOne>Снять оберег с {0}</TM_PriestWardDismissOne>
+  <TM_PriestWardDismissAll>Снять все активные обереги</TM_PriestWardDismissAll>
+  <TM_PriestPrayerLabel>Молитва милосердия</TM_PriestPrayerLabel>
+  <TM_PriestPrayerDesc>Вознести быструю целительную молитву над союзником (22 маны, КД 35 с): снимает пищевое отравление, облегчает ломку и даёт «Благодатное облегчение» (+20..+35% выработки иммунитета, -15..25% боли) на 12 часов.</TM_PriestPrayerDesc>
+  <TM_PriestPrayerApplied>Молитва {0} принесла облегчение {1}.</TM_PriestPrayerApplied>
+  <TM_EmpathCalmLabel>Гашение срыва</TM_EmpathCalmLabel>
+  <TM_EmpathCalmDesc>Поглотить эмоциональную бурю и мгновенно вывести невраждебную пешку из нервного срыва (цена: {0}% настроения Эмпата, КД 60 с), оставив чувство умиротворения.</TM_EmpathCalmDesc>
+  <TM_EmpathCalmNeedBreak>Цель должна находиться в состоянии нервного срыва.</TM_EmpathCalmNeedBreak>
+  <TM_EmpathCalmSuccess>{0} принимает на себя бурю эмоций {1} и прекращает нервный срыв.</TM_EmpathCalmSuccess>
+  <TM_EmpathBurdenLabel>Разделённое бремя</TM_EmpathBurdenLabel>
+  <TM_EmpathBurdenDesc>Перенять самое тяжёлое негативное воспоминание союзника на Эмпата в смягчённой форме (12% настроения, КД 90 с), даруя союзнику глубокое облегчение.</TM_EmpathBurdenDesc>
+  <TM_EmpathBurdenNone>У {0} сейчас нет тяжёлого горя для переноса.</TM_EmpathBurdenNone>
+  <TM_EmpathBurdenSuccess>{0} снимает груз «{2}» с плеч {1}.</TM_EmpathBurdenSuccess>
+  <TM_EmpathKindleLabel>Пробудить страсть</TM_EmpathKindleLabel>
+  <TM_EmpathKindleDesc>Вдохновить союзника без сжигания Вдохновения (22% настроения, КД 24 ч): выберите навык, чтобы повысить его огонёк страсти на +1 ступень и дать «Пробуждённую страсть» (+25..+50% к обучению) на 3 дня.</TM_EmpathKindleDesc>
+  <TM_EmpathKindleSuccess>{0} пробуждает у {1} страсть к навыку «{2}» на 3 дня!</TM_EmpathKindleSuccess>
+  <TM_SymbiosisSurgeLabel>Импульс симбиоза</TM_SymbiosisSurgeLabel>
+  <TM_SymbiosisSurgeDesc>Направить импульс воли от связанного Эмпата (10% настроения Эмпата, КД 30 с): снимает оглушение и даёт +15% сознания, -50% боли и +0.35 скорости на 12 с.</TM_SymbiosisSurgeDesc>
+  <TM_SymbiosisSurgeApplied>{0} направляет импульс симбиоза в {1}!</TM_SymbiosisSurgeApplied>
+  <TM_SymbiosisSeverLabel>Разорвать симбиоз</TM_SymbiosisSeverLabel>
+  <TM_SymbiosisSeverDesc>Безопасно разорвать симбиотическую связь на любом расстоянии, пробудив Эмпата без смертельной отдачи.</TM_SymbiosisSeverDesc>
+  <TM_SymbiosisBacklashSaved>{0} переживает гибель носителя симбиоза, отделавшись психической отдачей!</TM_SymbiosisBacklashSaved>
+  <TM_EnchanterRuneLabel>Руна: {0}</TM_EnchanterRuneLabel>
+  <TM_EnchanterRuneDesc>Выбрать руну для «Зачарования оружия» (работает на ближнее и стрелковое оружие, не слетает при смене сайдарма и включает «Руну Эгиды» для брони), а также точечно снять отдельные камни и чары.</TM_EnchanterRuneDesc>
+  <TM_EnchanterRune_Random>Случайная стихия</TM_EnchanterRune_Random>
+  <TM_EnchanterRune_Fire>Пламя</TM_EnchanterRune_Fire>
+  <TM_EnchanterRune_Ice>Мороз</TM_EnchanterRune_Ice>
+  <TM_EnchanterRune_Lit>Молния</TM_EnchanterRune_Lit>
+  <TM_EnchanterRune_Dark>Тень</TM_EnchanterRune_Dark>
+  <TM_EnchanterRune_Aegis>Эгида (Броня)</TM_EnchanterRune_Aegis>
+  <TM_EnchanterRuneSelected>{0} настраивает руны на «{1}».</TM_EnchanterRuneSelected>
+  <TM_EnchanterNoWeaponToEnchant>У {0} должно быть экипировано оружие для оружейной руны (или выберите «Эгида (Броня)»).</TM_EnchanterNoWeaponToEnchant>
+  <TM_EnchanterDispelStoneItem>Развеять камень: {0}</TM_EnchanterDispelStoneItem>
+  <TM_EnchanterDispelPawnItem>Снять руну с {0}</TM_EnchanterDispelPawnItem>
+  <TM_EnchanterDispelBenchItem>Снять чары со стола: {0}</TM_EnchanterDispelBenchItem>
+  <TM_EnchanterArtificeLabel>Чары мастерской</TM_EnchanterArtificeLabel>
+  <TM_EnchanterArtificeDesc>Начертать поддерживаемые руны на верстаке или исследовательском столе (25 маны, КД 30 с, до {0} столов). Даёт работающему за ним +18..+32% скорости труда/исследований и 20..35% шанс повысить качество созданной вещи на +1 ступень.</TM_EnchanterArtificeDesc>
+  <TM_EnchanterArtificeInvalid>Выберите рабочий верстак или исследовательский стол колонии.</TM_EnchanterArtificeInvalid>
+  <TM_EnchanterArtificeBound>{0} зачаровывает «{1}» рунами мастерства.</TM_EnchanterArtificeBound>
+  <TM_EnchanterArtificeQualityUp>Чары мастерской повысили качество {0} до уровня «{1}»!</TM_EnchanterArtificeQualityUp>
+  <TM_CommanderFocusLabel>Фокус огня</TM_CommanderFocusLabel>
+  <TM_CommanderFocusDesc>Обозначить приоритетную враждебную цель в прямой видимости (15 выносливости, КД 25 с): помечает врага на 15 с (+15..+25% входящего урона, -5..-8 уклонения), а стрелкам рядом даёт +3 меткости и -15% времени прицеливания.</TM_CommanderFocusDesc>
+  <TM_CommanderFocusInvalid>Выберите видимую враждебную цель в радиусе действия.</TM_CommanderFocusInvalid>
+  <TM_CommanderFocusApplied>{0} объявляет фокус огня по цели {1}!</TM_CommanderFocusApplied>
+  <TM_ApothecaryBrewLabel>Профилактический настой</TM_ApothecaryBrewLabel>
+  <TM_ApothecaryBrewDesc>Заварить и раздать соратникам рядом тёплый травяной настой (цена: 20 трав из запаса и 15 выносливости, КД 12 ч): на 24 часа даёт +15..+26% к иммунитету, защиту от холода и жары (-5..-10°C / +4..+8°C), +20..+35% защиты от токсинов и +4 к настроению.</TM_ApothecaryBrewDesc>
+  <TM_ApothecaryBrewLowHerbs>Нужно минимум 20 ед. запаса трав (сейчас: {0}).</TM_ApothecaryBrewLowHerbs>
+  <TM_ApothecaryBrewApplied>{0} раздаёт профилактический травяной настой колонистам ({1} чел.).</TM_ApothecaryBrewApplied>
+</LanguageData>

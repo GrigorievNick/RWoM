@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_Atlas_Title>Атлас колонії</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас колонії</TM_Atlas_StatPartLabel>
@@ -8,7 +8,7 @@
   <TM_Atlas_FitAll>Показати все</TM_Atlas_FitAll>
   <TM_Atlas_Center>У центр</TM_Atlas_Center>
   <TM_Atlas_SearchHint>Пошук бонусу...</TM_Atlas_SearchHint>
-  <TM_Atlas_ControlsHint>Перетягування: огляд  |  Коліщатко: масштаб  |  ЛКМ: відкрити вузол</TM_Atlas_ControlsHint>
+  <TM_Atlas_ControlsHint>Перетягування: огляд  |  Коліщатко: масштаб  |  ЛКМ: відкрити / покращити вузол</TM_Atlas_ControlsHint>
   <TM_Atlas_Origin>Серце колонії</TM_Atlas_Origin>
   <TM_Atlas_OriginDesc>Початковий центр Атласу колонії.</TM_Atlas_OriginDesc>
   <TM_Atlas_ActiveBonuses>Активні бонуси колонії</TM_Atlas_ActiveBonuses>
@@ -18,12 +18,10 @@
   <TM_Atlas_NeedNotes>Недостатньо нотаток</TM_Atlas_NeedNotes>
   <TM_Atlas_NeedAdjacent>Потрібен суміжний вузол</TM_Atlas_NeedAdjacent>
   <TM_Atlas_Status_Unlocked>Відкрито</TM_Atlas_Status_Unlocked>
-
   <TM_Atlas_Tier_Origin>Витік</TM_Atlas_Tier_Origin>
   <TM_Atlas_Tier_Minor>Малий вузол</TM_Atlas_Tier_Minor>
   <TM_Atlas_Tier_Notable>Значний вузол</TM_Atlas_Tier_Notable>
   <TM_Atlas_Tier_Keystone>Ключовий вузол</TM_Atlas_Tier_Keystone>
-
   <TM_Atlas_Branch_Origin>Серце колонії</TM_Atlas_Branch_Origin>
   <TM_Atlas_Branch_Warfare>Війна</TM_Atlas_Branch_Warfare>
   <TM_Atlas_Branch_Craft>Ремесло</TM_Atlas_Branch_Craft>
@@ -31,7 +29,6 @@
   <TM_Atlas_Branch_Vitality>Життєстійкість</TM_Atlas_Branch_Vitality>
   <TM_Atlas_Branch_Nature>Природа</TM_Atlas_Branch_Nature>
   <TM_Atlas_Branch_Medicine>Медицина</TM_Atlas_Branch_Medicine>
-
   <TM_Atlas_Stat_MeleeDamage>Шкода в ближньому бою</TM_Atlas_Stat_MeleeDamage>
   <TM_Atlas_Stat_RangedDamage>Шкода в дальньому бою</TM_Atlas_Stat_RangedDamage>
   <TM_Atlas_Stat_MeleeHitChance>Шанс влучання в ближньому бою</TM_Atlas_Stat_MeleeHitChance>
@@ -78,7 +75,6 @@
   <TM_Atlas_Stat_SurgerySuccessChance>Шанс успішної операції</TM_Atlas_Stat_SurgerySuccessChance>
   <TM_Atlas_Stat_MentalBreakThreshold>Душевна рівновага</TM_Atlas_Stat_MentalBreakThreshold>
   <TM_Atlas_Stat_ToxicResistance>Стійкість до токсинів</TM_Atlas_Stat_ToxicResistance>
-
   <TM_Atlas_Keystone_war_0>Володар клинка</TM_Atlas_Keystone_war_0>
   <TM_Atlas_Keystone_war_1>Арканна балістика</TM_Atlas_Keystone_war_1>
   <TM_Atlas_Keystone_war_2>Цитадель війни</TM_Atlas_Keystone_war_2>
@@ -97,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Благодать архіцілителя</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Безсмертна життєсила</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Бастіон спокою</TM_Atlas_Keystone_med_2>
-
   <!-- Сузір'я інтеграцій -->
   <TM_Atlas_Cluster_CE>Балістика та вишкіл</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Псі-резонанс</TM_Atlas_Cluster_VPE>
@@ -107,7 +102,6 @@
   <TM_Atlas_Cluster_GiddyUp>Мистецтво кавалерії</TM_Atlas_Cluster_GiddyUp>
   <TM_Atlas_Cluster_Sidearms>Майстер арсеналу</TM_Atlas_Cluster_Sidearms>
   <TM_Atlas_Cluster_Jewelry>Гільдія ювелірів</TM_Atlas_Cluster_Jewelry>
-
   <TM_Atlas_ExtStat_CarryWeight>переносима вага (CE)</TM_Atlas_ExtStat_CarryWeight>
   <TM_Atlas_ExtStat_CarryBulk>переносимий об'єм (CE)</TM_Atlas_ExtStat_CarryBulk>
   <TM_Atlas_ExtStat_ReloadSpeed>швидкість перезаряджання</TM_Atlas_ExtStat_ReloadSpeed>
@@ -125,4 +119,13 @@
   <TM_Atlas_ExtStat_MountSpeed>швидкість приручених скакунів</TM_Atlas_ExtStat_MountSpeed>
   <TM_Atlas_ExtStat_MountArmor>броня приручених скакунів</TM_Atlas_ExtStat_MountArmor>
   <TM_Atlas_ExtStat_MountCarry>вантажопідйомність скакунів</TM_Atlas_ExtStat_MountCarry>
+  <TM_Atlas_Width>Ширина</TM_Atlas_Width>
+  <TM_AtlasWidthSlider>Ширина вікна Атласу колонії</TM_AtlasWidthSlider>
+  <TM_AtlasWidthSliderDesc>Регулює горизонтальну ширину вікна Атласу колонії (від 35% до 100% ширини екрана). Зручно для ультрашироких моніторів.</TM_AtlasWidthSliderDesc>
+  <TM_Atlas_ClickUpgrade>ЛКМ — покращити</TM_Atlas_ClickUpgrade>
+  <TM_Atlas_Status_Maxed>Максимальний рівень ({0}/{1})</TM_Atlas_Status_Maxed>
+  <TM_Atlas_LevelShort>Рів.</TM_Atlas_LevelShort>
+  <TM_Atlas_MaxScalingHint>Макс. Рів. {0}: ×{1} до бонусу (+50% бази за доп. рів.)</TM_Atlas_MaxScalingHint>
+  <TM_Atlas_TotalRanks>Сумарний ранг вузлів</TM_Atlas_TotalRanks>
+  <TM_Atlas_NotesSpent>Вкладено Нотаток</TM_Atlas_NotesSpent>
 </LanguageData>

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -103,6 +104,57 @@ namespace TorannMagic
             {
                 magicyteFuel.Notify_UsedThisTick();
             }
+        }
+    }
+
+    /// <summary>
+    /// Vanilla WorkGiver_HaulToGrowthVat only scans ThingDefOf.GrowthVat.
+    /// This scanner extends the exact same embryo + nutrition hauling behavior to TM_ArcaneGrowthVat.
+    /// </summary>
+    public class WorkGiver_HaulToArcaneGrowthVat : WorkGiver_HaulToGrowthVat
+    {
+        internal static ThingDef cachedArcaneVatDef;
+        internal static ThingDef ArcaneVatDef => cachedArcaneVatDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("TM_ArcaneGrowthVat");
+
+        public override ThingRequest PotentialWorkThingRequest
+        {
+            get
+            {
+                var def = ArcaneVatDef;
+                return def != null ? ThingRequest.ForDef(def) : ThingRequest.ForUndefined();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Vanilla HumanEmbryo.BestAvailableGrowthVat only queries AllBuildingsColonistOfDef(ThingDefOf.GrowthVat),
+    /// so embryos could never auto-select or be implanted into an Arcane Growth Vat.
+    /// </summary>
+    [HarmonyPatch(typeof(HumanEmbryo), "BestAvailableGrowthVat")]
+    internal static class Patch_HumanEmbryo_BestAvailableArcaneGrowthVat
+    {
+        private static void Postfix(HumanEmbryo __instance, ref Building_GrowthVat __result)
+        {
+            if (__result != null || __instance == null || !ModsConfig.BiotechActive) return;
+            var map = __instance.MapHeld;
+            if (map?.listerBuildings == null) return;
+            var arcaneDef = WorkGiver_HaulToArcaneGrowthVat.ArcaneVatDef;
+            if (arcaneDef == null) return;
+
+            Building_GrowthVat best = null;
+            int bestDist = int.MaxValue;
+            foreach (var b in map.listerBuildings.AllBuildingsColonistOfDef(arcaneDef))
+            {
+                if (b is not Building_GrowthVat vat) continue;
+                if (vat.Working || vat.selectedEmbryo != null || vat.SelectedPawn != null) continue;
+                int dist = __instance.PositionHeld.DistanceToSquared(vat.Position);
+                if (dist < bestDist)
+                {
+                    bestDist = dist;
+                    best = vat;
+                }
+            }
+            if (best != null) __result = best;
         }
     }
 }
