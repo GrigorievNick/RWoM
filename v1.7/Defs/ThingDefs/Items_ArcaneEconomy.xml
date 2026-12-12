@@ -3,7 +3,7 @@
 
   <!-- ==================== MARTIAL TONICS & BLOOD PHIAL ==================== -->
 
-  <ThingDef ParentName="MakeableDrugPillBase">
+  <ThingDef ParentName="DrugPillBase">
     <defName>TM_StaminaTonic</defName>
     <label>vigor stamina tonic</label>
     <description>An alchemical martial tonic brewed from pomana essence and magicyte dust. Instantly restores 45% Stamina and boosts stamina regeneration by +25% for 8 hours without addiction risk.</description>
@@ -20,7 +20,6 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>700</WorkToMake>
       <MarketValue>75</MarketValue>
       <Mass>0.1</Mass>
     </statBases>
@@ -49,7 +48,7 @@
     </tradeTags>
   </ThingDef>
 
-  <ThingDef ParentName="MakeableDrugPillBase">
+  <ThingDef ParentName="DrugPillBase">
     <defName>TM_ChiElixir</defName>
     <label>meridian chi elixir</label>
     <description>A soothing herbal-arcane infusion tailored for Monks and martial artists. Restores +35 Chi and +25% Stamina immediately, while granting +4 Melee Dodge and -12% martial cooldowns for 8 hours.</description>
@@ -66,7 +65,6 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>800</WorkToMake>
       <MarketValue>95</MarketValue>
       <Mass>0.1</Mass>
     </statBases>
@@ -96,7 +94,7 @@
     </tradeTags>
   </ThingDef>
 
-  <ThingDef ParentName="MakeableDrugPillBase">
+  <ThingDef ParentName="DrugPillBase">
     <defName>TM_PsiDraught</defName>
     <label>psionic focus draught</label>
     <description>A shimmering neural-arcane draught that restores +40 Psionic Energy (and +20% Royalty Psyfocus when psylinked) while boosting psionic &amp; arcane power by +15% for 8 hours.</description>
@@ -113,7 +111,6 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>850</WorkToMake>
       <MarketValue>110</MarketValue>
       <Mass>0.1</Mass>
     </statBases>
@@ -143,7 +140,7 @@
     </tradeTags>
   </ThingDef>
 
-  <ThingDef ParentName="MakeableDrugPillBase">
+  <ThingDef ParentName="DrugPillBase">
     <defName>TM_BloodVessel</defName>
     <label>crimson blood phial</label>
     <description>A hermetically sealed arcane phial holding concentrated crimson vitality. Blood Mages can bottle excess Blood Magic into phials between raids or brew them alchemically; drinking one restores +45 Blood Magic and +15% Mana immediately.</description>
@@ -157,7 +154,6 @@
     </graphicData>
     <rotatable>false</rotatable>
     <statBases>
-      <WorkToMake>750</WorkToMake>
       <MarketValue>85</MarketValue>
       <Mass>0.1</Mass>
     </statBases>

@@ -305,9 +305,11 @@ internal static class MegaUpdateBlock5Tests
 
         // 2. Verify Arcane Economy items, hediffs, and flexible textile / stove / pomana recipes
         var itemsXml = XDocument.Load(Path.Combine(f.Repository, "v1.7", "Defs", "ThingDefs", "Items_ArcaneEconomy.xml"));
-        var itemNames = itemsXml.Root!.Elements("ThingDef").Select(e => e.Element("defName")!.Value).ToHashSet();
+        var itemsByDef = itemsXml.Root!.Elements("ThingDef").ToDictionary(e => e.Element("defName")!.Value);
         foreach (string expected in new[] { "TM_StaminaTonic", "TM_ChiElixir", "TM_PsiDraught", "TM_BloodVessel", "TM_MealPomanaLavish", "TM_LichPhylactery" })
-            Check.Equal(true, itemNames.Contains(expected), "Items_ArcaneEconomy defines " + expected);
+            Check.Equal(true, itemsByDef.ContainsKey(expected), "Items_ArcaneEconomy defines " + expected);
+        foreach (string tonic in new[] { "TM_StaminaTonic", "TM_ChiElixir", "TM_PsiDraught", "TM_BloodVessel" })
+            Check.Equal("DrugPillBase", itemsByDef[tonic].Attribute("ParentName")?.Value, tonic + " uses DrugPillBase because recipes live in Recipes_ArcaneEconomy.xml");
 
         var recipesXml = XDocument.Load(Path.Combine(f.Repository, "v1.7", "Defs", "RecipeDefs", "Recipes_ArcaneEconomy.xml"));
         var recipeNames = recipesXml.Root!.Elements("RecipeDef").Select(e => e.Element("defName")!.Value).ToHashSet();
