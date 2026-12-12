@@ -17,6 +17,36 @@ namespace TorannMagic
         private static Action<string, Def> _register;
         private static TryResolveDelegate _tryResolve;
         private static Func<Pawn, bool> _externalCasting;
+        private static Action<Pawn, Def, LocalTargetInfo, string, float> _raiseSpellCast;
+        private static Action<Pawn, string, int, int, int> _raiseClassChanged;
+        private static Action<string, int, int, int> _raiseAtlasNodeChanged;
+        private static readonly FieldInfo _pawnAbilityVerbField =
+            typeof(AbilityUser.PawnAbility).GetField("verb", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        public static LocalTargetInfo ResolveAbilityTarget(AbilityUser.PawnAbility ability, Pawn caster)
+        {
+            if (ability != null && _pawnAbilityVerbField?.GetValue(ability) is Verb existingVerb)
+                return existingVerb.CurrentTarget;
+            return caster?.CurJob?.targetA ?? LocalTargetInfo.Invalid;
+        }
+
+        public static void NotifySpellCast(Pawn caster, Def abilityDef, LocalTargetInfo target, string resourceId, float resourceCost)
+        {
+            Scan();
+            _raiseSpellCast?.Invoke(caster, abilityDef, target, resourceId, resourceCost);
+        }
+
+        public static void NotifyClassChanged(Pawn pawn, string classId, int kind, int oldStage, int newStage)
+        {
+            Scan();
+            _raiseClassChanged?.Invoke(pawn, classId, kind, oldStage, newStage);
+        }
+
+        public static void NotifyAtlasNodeChanged(string nodeId, int oldLevel, int newLevel, int essenceSpent)
+        {
+            Scan();
+            _raiseAtlasNodeChanged?.Invoke(nodeId, oldLevel, newLevel, essenceSpent);
+        }
 
         public static bool IsExternallyCasting(Pawn pawn)
         {
@@ -47,6 +77,17 @@ namespace TorannMagic
                 if (registerMethod != null) _register = (Action<string, Def>)Delegate.CreateDelegate(typeof(Action<string, Def>), registerMethod);
                 var tryResolveMethod = core.GetMethod("TryResolve", new[] { typeof(string), typeof(Def).MakeByRefType() });
                 if (tryResolveMethod != null) _tryResolve = (TryResolveDelegate)Delegate.CreateDelegate(typeof(TryResolveDelegate), tryResolveMethod);
+
+                var eventsType = assembly.GetType("TorannMagic.Core.RWoMEvents", false);
+                if (eventsType != null)
+                {
+                    var mCast = eventsType.GetMethod("RaiseSpellCast", new[] { typeof(Pawn), typeof(Def), typeof(LocalTargetInfo), typeof(string), typeof(float) });
+                    if (mCast != null) _raiseSpellCast = (Action<Pawn, Def, LocalTargetInfo, string, float>)Delegate.CreateDelegate(typeof(Action<Pawn, Def, LocalTargetInfo, string, float>), mCast);
+                    var mClass = eventsType.GetMethod("RaiseClassChanged", new[] { typeof(Pawn), typeof(string), typeof(int), typeof(int), typeof(int) });
+                    if (mClass != null) _raiseClassChanged = (Action<Pawn, string, int, int, int>)Delegate.CreateDelegate(typeof(Action<Pawn, string, int, int, int>), mClass);
+                    var mAtlas = eventsType.GetMethod("RaiseAtlasNodeChanged", new[] { typeof(string), typeof(int), typeof(int), typeof(int) });
+                    if (mAtlas != null) _raiseAtlasNodeChanged = (Action<string, int, int, int>)Delegate.CreateDelegate(typeof(Action<string, int, int, int>), mAtlas);
+                }
                 return;
             }
         }

@@ -19,6 +19,9 @@ namespace TorannMagic.ColonyAtlas
 
     public sealed class StatPart_ColonyAtlas : StatPart
     {
+        public static float ArmorSharpScale = 1f;
+        public static float ArmorBluntScale = 1f;
+
         public AtlasStatType atlasStat;
         public AtlasStatApplyMode mode;
 
@@ -29,6 +32,11 @@ namespace TorannMagic.ColonyAtlas
             atlasStat = stat;
             mode = applyMode;
         }
+
+        private float EffectiveScale()
+            => atlasStat == AtlasStatType.ArmorSharp ? ArmorSharpScale
+                : atlasStat == AtlasStatType.ArmorBlunt ? ArmorBluntScale
+                : 1f;
 
         internal static bool IsEligibleColonist(Pawn p)
         {
@@ -75,7 +83,8 @@ namespace TorannMagic.ColonyAtlas
             if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null || atlas.UnlockedCount == 0) return;
-            float bonus = atlas.GetBonus(atlasStat);
+            float scale = EffectiveScale();
+            float bonus = atlas.GetBonus(atlasStat) * scale;
             if (bonus <= 0.0001f || !IsEligibleColonist(p)) return;
 
             switch (mode)
@@ -100,7 +109,8 @@ namespace TorannMagic.ColonyAtlas
             if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null || atlas.UnlockedCount == 0) return null;
-            float bonus = atlas.GetBonus(atlasStat);
+            float scale = EffectiveScale();
+            float bonus = atlas.GetBonus(atlasStat) * scale;
             if (bonus <= 0.0001f || !IsEligibleColonist(p)) return null;
 
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
@@ -118,6 +128,8 @@ namespace TorannMagic.ColonyAtlas
                         return $"{title}: +{bonus:0.#}°C";
                     if (atlasStat == AtlasStatType.CarryingCapacity)
                         return $"{title}: +{bonus:0.#}";
+                    if ((atlasStat == AtlasStatType.ArmorSharp || atlasStat == AtlasStatType.ArmorBlunt) && scale > 1.01f)
+                        return $"{title}: +{bonus:0.##} mm RHA";
                     return $"{title}: +{bonus:P1}";
                 case AtlasStatApplyMode.OffsetSubtract:
                     if (atlasStat == AtlasStatType.ColdTolerance)

@@ -243,6 +243,15 @@ namespace TorannMagic
                         body.mindState.inspirationHandler.EndInspiration(body.Inspiration);
                     }
                 }
+                string castResId = magicDef.bloodCost != 0 ? "TM_BloodHD"
+                    : magicDef.requiredHediff != null ? magicDef.requiredHediff.defName
+                    : magicDef.requiredNeed != null ? magicDef.requiredNeed.defName
+                    : "TM_Mana";
+                float castResCost = magicDef.bloodCost != 0 ? (100f * this.ActualBloodCost)
+                    : magicDef.requiredHediff != null ? ActualHediffCost(magicDef, this.MagicUser)
+                    : magicDef.requiredNeed != null ? ActualNeedCost(magicDef, this.MagicUser)
+                    : (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost);
+                CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, CoreBridge.ResolveAbilityTarget(this, this.Pawn), castResId, castResCost);
                 if(magicDef.chainedAbility != null)
                 {
                     if (magicDef.chainedAbilityTraitRequirements != null && magicDef.chainedAbilityTraitRequirements.Count > 0)

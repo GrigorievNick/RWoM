@@ -229,6 +229,15 @@ namespace TorannMagic
                         this.Pawn.mindState.inspirationHandler.EndInspiration(this.Pawn.Inspiration);
                     }
                 }
+                string castResId = mightDef.chiCost != 0 ? "TM_ChiHD"
+                    : mightDef.requiredHediff != null ? mightDef.requiredHediff.defName
+                    : mightDef.requiredNeed != null ? mightDef.requiredNeed.defName
+                    : "TM_Stamina";
+                float castResCost = mightDef.chiCost != 0 ? (100f * this.ActualChiCost)
+                    : mightDef.requiredHediff != null ? ActualHediffCost(mightDef, this.MightUser)
+                    : mightDef.requiredNeed != null ? ActualNeedCost(mightDef, this.MightUser)
+                    : this.ActualStaminaCost;
+                CoreBridge.NotifySpellCast(this.Pawn, this.mightDef, CoreBridge.ResolveAbilityTarget(this, this.Pawn), castResId, castResCost);
                 if (mightDef.chainedAbility != null)
                 {
                     if (mightDef.chainedAbilityTraitRequirements != null && mightDef.chainedAbilityTraitRequirements.Count > 0)

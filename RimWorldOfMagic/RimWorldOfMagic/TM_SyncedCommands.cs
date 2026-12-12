@@ -1,0 +1,325 @@
+using System;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using RimWorld;
+using TorannMagic.ClassProgression;
+using Verse;
+
+namespace TorannMagic
+{
+    /// <summary>
+    /// Deterministic static command entry points registered with Multiplayer (TMPCompatAdapter)
+    /// and invoked directly in single-player so Grimoire upgrades, Tome quests, Support Class
+    /// Specializations, and Weather Mage front controls stay lockstep-synced across peers.
+    /// </summary>
+    public static class TM_SyncedCommands
+    {
+        // ==================== GRIMOIRE CLASSIC & PROGRESSION COMMANDS ====================
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void UpgradeMagicSkill(Pawn pawn, string abilityDefName, string skillLabel, int expectedLevel)
+        {
+            var magic = pawn?.GetCompAbilityUserMagic();
+            var data = magic?.MagicData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName) || string.IsNullOrEmpty(skillLabel)) return;
+            var ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(abilityDefName);
+            if (ability == null) return;
+            MagicPowerSkill skill = data.GetSkill_Power(ability)?.label == skillLabel ? data.GetSkill_Power(ability)
+                : data.GetSkill_Efficiency(ability)?.label == skillLabel ? data.GetSkill_Efficiency(ability)
+                : data.GetSkill_Versatility(ability)?.label == skillLabel ? data.GetSkill_Versatility(ability)
+                : null;
+            if (skill == null || skill.level != expectedLevel || skill.level >= skill.levelMax || data.MagicAbilityPoints < skill.costToLevel)
+                return;
+            skill.level++;
+            data.MagicAbilityPoints -= skill.costToLevel;
+            GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
+            ClassIdentity.Component(pawn)?.SpiritRebirth?.MarkHealthFormDirty();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void LearnMagicPower(Pawn pawn, string abilityDefName)
+        {
+            var magic = pawn?.GetCompAbilityUserMagic();
+            var data = magic?.MagicData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName)) return;
+            var power = data.AllMagicPowers?.FirstOrDefault(p => p?.abilityDef?.defName == abilityDefName);
+            if (power == null || power.learned || data.MagicAbilityPoints < power.learnCost || !ClassSpellAccess.CanLearn(pawn, power))
+                return;
+            power.learned = true;
+            GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, true);
+            TMAbilityDef ability = (TMAbilityDef)power.abilityDef;
+            if (power.abilityDef.defName != "TM_TechnoBit" && ability.shouldInitialize)
+            {
+                magic.AddPawnAbility(power.abilityDef);
+            }
+            if (power.abilityDef.defName == "TM_TechnoWeapon")
+            {
+                magic.AddPawnAbility(TorannMagicDefOf.TM_NanoStimulant);
+                var nano = data.MagicPowersStandalone?.FirstOrDefault(x => x.abilityDef == TorannMagicDefOf.TM_NanoStimulant);
+                if (nano != null) nano.learned = true;
+            }
+            if (ability.childAbilities != null)
+            {
+                foreach (AbilityUser.AbilityDef childDef in ability.childAbilities)
+                {
+                    if (childDef is TMAbilityDef child && child.shouldInitialize)
+                        magic.AddPawnAbility(child);
+                }
+            }
+            data.MagicAbilityPoints -= power.learnCost;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void LevelUpMagicPower(Pawn pawn, string abilityDefName, int expectedLevel)
+        {
+            var magic = pawn?.GetCompAbilityUserMagic();
+            var data = magic?.MagicData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName)) return;
+            var power = data.AllMagicPowers?.FirstOrDefault(p => p?.abilityDef?.defName == abilityDefName);
+            if (power == null || !power.learned || power.level != expectedLevel || power.level >= power.maxLevel || data.MagicAbilityPoints < power.costToLevel)
+                return;
+            magic.LevelUpPower(power);
+            data.MagicAbilityPoints -= power.costToLevel;
+            GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, power.learned);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BuyMagicStat(Pawn pawn, string statLabel, int expectedLevel)
+        {
+            var data = pawn?.GetCompAbilityUserMagic()?.MagicData;
+            if (data == null || string.IsNullOrEmpty(statLabel) || data.MagicAbilityPoints < 1) return;
+            MagicPowerSkill stat = data.MagicPowerSkill_global_regen?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MagicPowerSkill_global_eff?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MagicPowerSkill_global_spirit?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MagicPowerSkill_Cantrips?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MagicPowerSkill_WandererCraft?.FirstOrDefault(s => s?.label == statLabel);
+            if (stat == null || stat.level != expectedLevel || stat.level >= stat.levelMax) return;
+            stat.level++;
+            data.MagicAbilityPoints--;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void UpgradeMightSkill(Pawn pawn, string abilityDefName, string skillLabel, int expectedLevel)
+        {
+            var might = pawn?.GetCompAbilityUserMight();
+            var data = might?.MightData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName) || string.IsNullOrEmpty(skillLabel)) return;
+            var ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(abilityDefName);
+            if (ability == null) return;
+            MightPowerSkill skill = data.GetSkill_Power(ability)?.label == skillLabel ? data.GetSkill_Power(ability)
+                : data.GetSkill_Efficiency(ability)?.label == skillLabel ? data.GetSkill_Efficiency(ability)
+                : data.GetSkill_Versatility(ability)?.label == skillLabel ? data.GetSkill_Versatility(ability)
+                : null;
+            if (skill == null || skill.level != expectedLevel || skill.level >= skill.levelMax || data.MightAbilityPoints < skill.costToLevel)
+                return;
+            skill.level++;
+            data.MightAbilityPoints -= skill.costToLevel;
+            GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void LearnMightPower(Pawn pawn, string abilityDefName)
+        {
+            var might = pawn?.GetCompAbilityUserMight();
+            var data = might?.MightData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName)) return;
+            var power = data.AllMightPowers?.FirstOrDefault(p => p?.abilityDef?.defName == abilityDefName);
+            if (power == null || power.learned || data.MightAbilityPoints < power.learnCost)
+                return;
+            power.learned = true;
+            GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, true);
+            might.AddPawnAbility((TMAbilityDef)power.abilityDef);
+            data.MightAbilityPoints -= power.learnCost;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void LevelUpMightPower(Pawn pawn, string abilityDefName, int expectedLevel)
+        {
+            var might = pawn?.GetCompAbilityUserMight();
+            var data = might?.MightData;
+            if (data == null || string.IsNullOrEmpty(abilityDefName)) return;
+            var power = data.AllMightPowers?.FirstOrDefault(p => p?.abilityDef?.defName == abilityDefName);
+            if (power == null || !power.learned || power.level != expectedLevel || power.level >= power.maxLevel || data.MightAbilityPoints < power.costToLevel)
+                return;
+            might.LevelUpPower(power);
+            data.MightAbilityPoints -= power.costToLevel;
+            GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, power.learned);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BuyMightStat(Pawn pawn, string statLabel, int expectedLevel)
+        {
+            var data = pawn?.GetCompAbilityUserMight()?.MightData;
+            if (data == null || string.IsNullOrEmpty(statLabel) || data.MightAbilityPoints < 1) return;
+            MightPowerSkill stat = data.MightPowerSkill_global_refresh?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MightPowerSkill_global_seff?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MightPowerSkill_global_strength?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MightPowerSkill_global_endurance?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MightPowerSkill_FieldTraining?.FirstOrDefault(s => s?.label == statLabel)
+                ?? data.MightPowerSkill_WayfarerCraft?.FirstOrDefault(s => s?.label == statLabel);
+            if (stat == null || stat.level != expectedLevel || stat.level >= stat.levelMax) return;
+            stat.level++;
+            data.MightAbilityPoints -= 1;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ChooseNoviceSpell(Pawn pawn, string abilityDefName)
+        {
+            if (pawn == null || string.IsNullOrEmpty(abilityDefName)) return;
+            NoviceLearning.TryLearn(pawn, abilityDefName);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void AdvanceCustomClassStage(Pawn pawn, string profileId)
+        {
+            if (pawn == null || string.IsNullOrEmpty(profileId)) return;
+            CustomClassProgression.TryAdvanceStage(pawn, profileId);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void RequestTomeEncounter(Pawn pawn, string profileId, bool rift)
+        {
+            if (pawn == null || string.IsNullOrEmpty(profileId)) return;
+            ClassTomeQuestOffer.RequestEncounter(pawn, profileId, rift);
+        }
+
+        // ==================== SUPPORT CLASS SPECIALIZATIONS ====================
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void SetBardCadence(Pawn actor, Pawn owner, int cadence)
+        {
+            if (owner == null || !Enum.IsDefined(typeof(BardCadence), cadence)) return;
+            var mode = (BardCadence)cadence;
+            GameComponent_SupportSpecializations.CurrentState.SetBardCadence(owner, mode);
+            if (actor != null)
+            {
+                SupportClassSpecializations.Notify(actor,
+                    () => "TM_BardRepertoireChanged".Translate(actor.LabelShort, BardSupportSystem.CadenceShortLabel(mode)),
+                    MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BardConcert(Pawn actor, Pawn target, Pawn owner)
+            => BardSupportSystem.TryDiplomaticPerformance(actor, target, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void BardFinale(Pawn actor, Pawn owner)
+            => BardSupportSystem.TryFinale(actor, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void SetPriestWardMode(Pawn owner, int wardKind)
+        {
+            if (owner == null || !Enum.IsDefined(typeof(PriestWardKind), wardKind)) return;
+            GameComponent_SupportSpecializations.CurrentState.SetPriestWardMode(owner, (PriestWardKind)wardKind);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PriestDismissWard(Pawn owner, Pawn targetPawn, string hediffDefName)
+        {
+            if (owner == null || targetPawn?.health?.hediffSet == null || string.IsNullOrEmpty(hediffDefName)) return;
+            var hd = targetPawn.health.hediffSet.hediffs.FirstOrDefault(h =>
+                h?.def?.defName == hediffDefName && h.TryGetComp<HediffComp_PriestWard>()?.priestPawn == owner);
+            if (hd != null) targetPawn.health.RemoveHediff(hd);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PriestDismissAllWards(Pawn owner)
+        {
+            if (owner == null) return;
+            foreach (var pair in PriestSupportSystem.ActiveWardsFor(owner))
+                pair.pawn.health?.RemoveHediff(pair.ward);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PriestBestowWard(Pawn actor, Pawn target, int wardKind, Pawn owner)
+        {
+            if (!Enum.IsDefined(typeof(PriestWardKind), wardKind)) return;
+            PriestSupportSystem.TryBestowWard(actor, target, (PriestWardKind)wardKind, owner);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PriestPrayerOfRelief(Pawn actor, Pawn target, Pawn owner)
+            => PriestSupportSystem.TryPrayerOfRelief(actor, target, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EmpathSymbioticSurge(Pawn host, Pawn symbiote)
+            => EmpathSupportSystem.TrySymbioticSurge(host, symbiote);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EmpathSeverSymbiosis(Pawn symbiote, Pawn host)
+            => EmpathSupportSystem.TrySeverSymbiosis(symbiote, host, false);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EmpathCalmBreak(Pawn actor, Pawn target, Pawn owner)
+            => EmpathSupportSystem.TryCalmBreak(actor, target, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EmpathShareBurden(Pawn actor, Pawn target, Pawn owner)
+            => EmpathSupportSystem.TryShareBurden(actor, target, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EmpathKindlePassion(Pawn actor, Pawn target, SkillDef skill, Pawn owner)
+            => EmpathSupportSystem.TryKindlePassion(actor, target, skill, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void SetEnchanterRuneMode(Pawn actor, Pawn owner, int runeKind)
+        {
+            if (owner == null || !Enum.IsDefined(typeof(EnchanterRuneKind), runeKind)) return;
+            var mode = (EnchanterRuneKind)runeKind;
+            GameComponent_SupportSpecializations.CurrentState.SetEnchanterRuneMode(owner, mode);
+            if (actor != null)
+            {
+                SupportClassSpecializations.Notify(actor,
+                    () => "TM_EnchanterRuneSelected".Translate(actor.LabelShort, EnchanterSupportSystem.RuneLabel(mode)),
+                    MessageTypeDefOf.NeutralEvent);
+            }
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EnchanterDispelStone(Pawn owner, Thing stone)
+        {
+            var magic = owner?.GetCompAbilityUserMagic();
+            if (magic != null && stone != null) EnchanterSupportSystem.TryDispelSingleStone(magic, stone);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EnchanterDispelPawnRune(Pawn owner, Pawn target)
+        {
+            var magic = owner?.GetCompAbilityUserMagic();
+            if (magic != null && target != null) EnchanterSupportSystem.TryDispelSinglePawnRune(magic, target);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EnchanterUnbindBench(Building bench)
+        {
+            if (bench != null) GameComponent_SupportSpecializations.CurrentState.UnbindEnchantedBench(bench);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void EnchanterBindArtifice(Pawn actor, Building bench, Pawn owner)
+            => EnchanterSupportSystem.TryBindArtifice(actor, bench, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void CommanderFocusFire(Pawn actor, Pawn target, Pawn owner)
+            => CommanderSupportSystem.TryFocusFire(actor, target, owner);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void ApothecaryBrewInfusion(Pawn actor, Pawn owner)
+            => ApothecarySupportSystem.TryBrewInfusion(actor, owner);
+
+        // ==================== WEATHER MAGE ====================
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void TuneWeatherFront(Pawn actor, int step)
+        {
+            if (actor?.Map != null) WeatherMageEffects.TuneActiveFront(actor.Map, step, actor);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void DismissWeatherFront(Pawn actor)
+        {
+            if (actor?.Map != null) WeatherMageEffects.DismissActiveFront(actor.Map, actor);
+        }
+    }
+}

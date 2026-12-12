@@ -53,18 +53,33 @@ namespace TorannMagic.Golems
             }
         }
 
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public static void AssignMaster(Thing golemOwner, Pawn master)
+        {
+            var golem = golemOwner?.TryGetComp<CompGolem>();
+            if (golem == null) return;
+            if (master == null)
+            {
+                golem.pawnMaster = null;
+                return;
+            }
+            var faction = golemOwner.Faction ?? golem.PawnGolem?.Faction;
+            if (faction != null && TM_Calc.GolemancersInFaction(faction).Contains(master))
+                golem.pawnMaster = master;
+        }
+
         internal static List<FloatMenuOption> MasterOptions(CompGolem golem)
         {
-            var list = new List<FloatMenuOption> { new FloatMenuOption("None".Translate(), () => golem.pawnMaster = null) };
-            foreach (var master in TM_Calc.GolemancersInFaction(golem.PawnGolem.Faction))
+            var ownerThing = golem.parent;
+            var faction = ownerThing?.Faction ?? golem.PawnGolem?.Faction;
+            var list = new List<FloatMenuOption> { new FloatMenuOption("None".Translate(), () => AssignMaster(ownerThing, null)) };
+            foreach (var master in TM_Calc.GolemancersInFaction(faction))
             {
                 if (master == golem.pawnMaster) continue;
-                var body = ClassProgression.GolemancerLifecycle.MasterBody(master);
-                string label = body == master ? master.LabelShortCap.ToString() : $"{master.LabelShortCap} ({body.LabelShortCap})";
-                list.Add(new FloatMenuOption(label, () => {
-                    if (TM_Calc.GolemancersInFaction(golem.PawnGolem.Faction).Contains(master))
-                        golem.pawnMaster = master;
-                }));
+                var captured = master;
+                var body = ClassProgression.GolemancerLifecycle.MasterBody(captured);
+                string label = body == captured ? captured.LabelShortCap.ToString() : $"{captured.LabelShortCap} ({body.LabelShortCap})";
+                list.Add(new FloatMenuOption(label, () => AssignMaster(ownerThing, captured)));
             }
             return list;
         }

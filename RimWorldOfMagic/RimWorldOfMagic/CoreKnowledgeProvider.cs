@@ -8,14 +8,16 @@ namespace TorannMagic
         // The host can run with no Core or with a Core predating the knowledge API.
         internal static void Bind(Assembly core)
         {
-            BindSlot(core, "PawnSpellKnowledge", typeof(CoreKnowledgeProvider), nameof(Read));
-            BindSlot(core, "AbilityCasting", typeof(CoreCastProvider), nameof(CoreCastProvider.Check));
-            BindSlot(core, "PawnDisciplines", typeof(CoreDisciplineProvider), nameof(CoreDisciplineProvider.Read));
+            BindSlot(core, "PawnSpellKnowledge", "HostReader", typeof(CoreKnowledgeProvider), nameof(Read));
+            BindSlot(core, "AbilityCasting", "HostReader", typeof(CoreCastProvider), nameof(CoreCastProvider.Check));
+            BindSlot(core, "PawnDisciplines", "HostReader", typeof(CoreDisciplineProvider), nameof(CoreDisciplineProvider.Read));
+            BindSlot(core, "TMResource", "HostQuery", typeof(CoreResourceProvider), nameof(CoreResourceProvider.Query));
+            BindSlot(core, "TMResource", "HostMutate", typeof(CoreResourceProvider), nameof(CoreResourceProvider.Mutate));
         }
 
-        private static void BindSlot(Assembly core, string api, System.Type provider, string name)
+        private static void BindSlot(Assembly core, string api, string propName, System.Type provider, string name)
         {
-            var slot = core.GetType("TorannMagic.Core." + api)?.GetProperty("HostReader",
+            var slot = core.GetType("TorannMagic.Core." + api)?.GetProperty(propName,
                 BindingFlags.NonPublic | BindingFlags.Static);
             if (slot == null) return;
             var method = provider.GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static);

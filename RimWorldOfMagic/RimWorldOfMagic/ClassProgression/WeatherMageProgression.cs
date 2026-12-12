@@ -871,7 +871,7 @@ namespace TorannMagic.ClassProgression
                         string tierLabel = ("TM_WeatherFrontTier_" + Mathf.Clamp(captured, 0, 4)).Translate();
                         string stepOffset = front.OffsetForStep(captured).ToString("+0.#;-0.#;0");
                         string optionText = $"{tierLabel} ({stepOffset} °C)" + (captured == activeStep ? " ✓" : "");
-                        options.Add(new FloatMenuOption(optionText, () => WeatherMageEffects.TuneActiveFront(pawn.Map, captured, pawn)));
+                        options.Add(new FloatMenuOption(optionText, () => TM_SyncedCommands.TuneWeatherFront(pawn, captured)));
                     }
                     if (options.Count > 0)
                         Find.WindowStack?.Add(new FloatMenu(options));
@@ -882,7 +882,7 @@ namespace TorannMagic.ClassProgression
                 defaultLabel = "TM_WeatherDismissFrontLabel".Translate(),
                 defaultDesc = "TM_WeatherDismissFrontDesc".Translate(front.LabelCap, currentOffset),
                 icon = WeatherMageEffects.DismissFrontIcon,
-                action = () => WeatherMageEffects.DismissActiveFront(pawn.Map, pawn)
+                action = () => TM_SyncedCommands.DismissWeatherFront(pawn)
             };
         }
     }

@@ -450,6 +450,7 @@ namespace TorannMagic.ColonyAtlas
             nodeLevels[nodeId] = 1;
             cacheDirty = true;
             AtlasClusterRegistry.NotifyAtlasStateChanged();
+            CoreBridge.NotifyAtlasNodeChanged(nodeId, 0, 1, freeGodMode ? 0 : cost);
             return true;
         }
 
@@ -472,7 +473,14 @@ namespace TorannMagic.ColonyAtlas
             nodeLevels[nodeId] = curLevel + 1;
             cacheDirty = true;
             AtlasClusterRegistry.NotifyAtlasStateChanged();
+            CoreBridge.NotifyAtlasNodeChanged(nodeId, curLevel, curLevel + 1, freeGodMode ? 0 : cost);
             return true;
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public static void AdvanceNodeSynced(string nodeId, bool freeGodMode)
+        {
+            Current?.TryAdvanceNode(nodeId, freeGodMode);
         }
 
         public bool TryAdvanceNode(string nodeId, bool freeGodMode = false)

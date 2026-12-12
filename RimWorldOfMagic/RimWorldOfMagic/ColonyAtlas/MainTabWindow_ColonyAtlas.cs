@@ -818,9 +818,16 @@ namespace TorannMagic.ColonyAtlas
             {
                 dragging = false;
                 bool godMode = DebugSettings.godMode;
-                if (atlas.TryAdvanceNode(hoveredNode.Id, godMode))
+                int curLvl = atlas.GetNodeLevel(hoveredNode.Id);
+                int nextCost = hoveredNode.GetCostForNextLevel(curLvl);
+                bool canAdvance = hoveredNode.Tier != AtlasNodeTier.Origin
+                    && !atlas.IsMaxLevel(hoveredNode.Id)
+                    && (atlas.IsUnlocked(hoveredNode.Id) ? atlas.CanUpgrade(hoveredNode.Id) : atlas.IsAvailable(hoveredNode.Id))
+                    && (godMode || (nextCost > 0 && atlas.CountAvailableNotes() >= nextCost));
+                if (canAdvance)
                 {
-                    if (atlas.IsMaxLevel(hoveredNode.Id))
+                    GameComponent_ColonyAtlas.AdvanceNodeSynced(hoveredNode.Id, godMode);
+                    if (curLvl + 1 >= hoveredNode.MaxLevel)
                         SoundDefOf.Tick_High.PlayOneShotOnCamera();
                     else
                         SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();

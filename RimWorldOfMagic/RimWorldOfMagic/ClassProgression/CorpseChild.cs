@@ -253,8 +253,9 @@ namespace TorannMagic.ClassProgression
             if (stage == InitiationStage.Foundation && path.CorpseChildMeals >= 3) trial = "rwom.corpsechild.firstmeals";
             if (stage == InitiationStage.Adept && path.CorpseChildGiftedMeals >= 2) trial = "rwom.corpsechild.gifted";
             if (stage == InitiationStage.Master && path.CorpseChildClassMeals >= 3) trial = "rwom.corpsechild.trained";
-            if (trial != null && path.RecordCompletedTrial(trial))
-                ClassIdentity.Component(pawn).State.TryAdvanceAfterTrial(path.ClassId, stage, trial);
+            if (trial != null && path.RecordCompletedTrial(trial)
+                && ClassIdentity.Component(pawn).State.TryAdvanceAfterTrial(path.ClassId, stage, trial))
+                ClassIdentity.Component(pawn)?.SynchronizeHealthDisplay();
         }
 
         internal static bool Upgrade(Pawn pawn, bool magic, int expected)

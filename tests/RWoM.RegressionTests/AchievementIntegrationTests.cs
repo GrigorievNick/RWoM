@@ -60,8 +60,8 @@ internal static class AchievementIntegrationTests
             var asm=Assembly.LoadFrom(Environment.GetEnvironmentVariable("RWOM_ACHIEVEMENTS_ADAPTER")!);
             var type=asm.GetType("TorannMagic.Achievements.ClassOutcomeHooks",true)!;
             var targets=((IEnumerable<MethodBase>)type.GetMethod("TargetMethods",BindingFlags.Static|BindingFlags.NonPublic)!.Invoke(null,null)!).ToArray();
-            Check.Equal(21,targets.Length,"explicit mage, martial and Wanderer transaction inventory");
-            Check.Equal(21,targets.Distinct().Count(),"no duplicate overload hooks");
+            Check.Equal(26,targets.Length,"explicit mage, martial, Wanderer, Corpse Child and custom-class transaction inventory");
+            Check.Equal(26,targets.Distinct().Count(),"no duplicate overload hooks");
             Check.Equal(false,targets.Any(m=>m.DeclaringType!.Name.Contains("Conversion")||m.DeclaringType.Name.Contains("Editor")||m.Name.Contains("Generated")||m.Name.Contains("TryAdd")),"imports, editors and storage are not event sources");
             Check.Equal(3,targets.Single(m=>m.Name=="CompleteBook").GetParameters().Length,"only nondelegating book overload hooked");
         });

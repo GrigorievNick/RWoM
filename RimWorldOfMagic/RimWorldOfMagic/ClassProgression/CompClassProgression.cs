@@ -164,6 +164,39 @@ namespace TorannMagic.ClassProgression
             base.PostDeSpawn(map, mode);
         }
 
+        private Dictionary<string, int> lastNotifiedStages;
+
+        private void EmitClassStageChanges(Pawn pawn, bool seedOnly)
+        {
+            if (pawn == null || Scribe.mode != LoadSaveMode.Inactive) return;
+            if (!ClassIdentity.TryGetState(pawn, out var current) || current?.Disciplines == null)
+            {
+                lastNotifiedStages?.Clear();
+                return;
+            }
+            if (lastNotifiedStages == null)
+                lastNotifiedStages = new Dictionary<string, int>(System.StringComparer.Ordinal);
+            if (seedOnly)
+            {
+                lastNotifiedStages.Clear();
+                foreach (var p in current.Disciplines)
+                    if (p != null && !string.IsNullOrWhiteSpace(p.ClassId))
+                        lastNotifiedStages[p.ClassId] = (int)p.Stage;
+                return;
+            }
+            foreach (var p in current.Disciplines)
+            {
+                if (p == null || string.IsNullOrWhiteSpace(p.ClassId)) continue;
+                int newStage = (int)p.Stage;
+                lastNotifiedStages.TryGetValue(p.ClassId, out int oldStage);
+                if (newStage != oldStage)
+                {
+                    lastNotifiedStages[p.ClassId] = newStage;
+                    CoreBridge.NotifyClassChanged(pawn, p.ClassId, (int)p.Domain, oldStage, newStage);
+                }
+            }
+        }
+
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
@@ -173,12 +206,14 @@ namespace TorannMagic.ClassProgression
             NecromancerControlTrial.PauseOwner(parent as Pawn);
             LichTransformation.RestoreHealth(parent as Pawn);
             PortableClassPassives.Restore(parent as Pawn);
+            if (respawningAfterLoad) EmitClassStageChanges(parent as Pawn, seedOnly: true);
             SynchronizeHealthDisplay();
         }
 
         public void SynchronizeHealthDisplay()
         {
             var pawn = parent as Pawn;
+            EmitClassStageChanges(pawn, seedOnly: false);
             if (pawn?.health?.hediffSet == null || !ClassIdentity.TryGetState(pawn, out var current)) return;
             var markerDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_ClassDiscipline");
             if (markerDef == null) return;

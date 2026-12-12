@@ -262,10 +262,7 @@ namespace TorannMagic
                 Label(skillLabel, skillText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
                 if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    skill.level++;
-                    magic.MagicData.MagicAbilityPoints -= skill.costToLevel;
-                    GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
-                    ClassProgression.ClassIdentity.Component(pawn)?.SpiritRebirth?.MarkHealthFormDirty();
+                    TM_SyncedCommands.UpgradeMagicSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
                 else if (power.learned && displayLevel >= displayMax)
                 {
@@ -296,30 +293,7 @@ namespace TorannMagic
                 }
                 if (Widgets.ButtonText(rect, "TM_Learn".Translate() + " (" + power.learnCost + ")", true, false, true))
                 {
-                    power.learned = true;
-                    GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, true);
-                    TMAbilityDef ability = (TMAbilityDef)power.abilityDef;
-                    if (!(power.abilityDef.defName == "TM_TechnoBit") && ability.shouldInitialize)
-                    {
-                        magic.AddPawnAbility(power.abilityDef);
-                    }
-                    if (power.abilityDef.defName == "TM_TechnoWeapon")
-                    {
-                        magic.AddPawnAbility(TorannMagicDefOf.TM_NanoStimulant);
-                        magic.MagicData.MagicPowersStandalone
-                            .FirstOrDefault((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_NanoStimulant).learned = true;
-                    }
-                    if (ability.childAbilities != null)
-                    {
-                        foreach (AbilityUser.AbilityDef childDef in ability.childAbilities)
-                        {
-                            if (childDef is TMAbilityDef child && child.shouldInitialize)
-                            {
-                                magic.AddPawnAbility(child);
-                            }
-                        }
-                    }
-                    magic.MagicData.MagicAbilityPoints -= power.learnCost;
+                    TM_SyncedCommands.LearnMagicPower(pawn, power.abilityDef?.defName);
                 }
                 return;
             }
@@ -346,9 +320,7 @@ namespace TorannMagic
             }
             if (Widgets.ButtonText(rect, "TM_LevelUp".Translate() + " (" + power.costToLevel + ")", true, false, true))
             {
-                magic.LevelUpPower(power);
-                magic.MagicData.MagicAbilityPoints -= power.costToLevel;
-                GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, power.learned);
+                TM_SyncedCommands.LevelUpMagicPower(pawn, power.abilityDef?.defName, power.level);
             }
         }
 
@@ -514,9 +486,7 @@ namespace TorannMagic
                 Label(skillLabel, skillText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
                 if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    skill.level++;
-                    might.MightData.MightAbilityPoints -= skill.costToLevel;
-                    GrimoireKnowledge.SyncRank(pawn, ability, skill.label, skill.level);
+                    TM_SyncedCommands.UpgradeMightSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
                 else if (power.learned && skill.level >= skill.levelMax)
                 {
@@ -540,10 +510,7 @@ namespace TorannMagic
                 }
                 if (Widgets.ButtonText(rect, "TM_Learn".Translate() + " (" + power.learnCost + ")", true, false, true))
                 {
-                    power.learned = true;
-                    GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, true);
-                    might.AddPawnAbility((TMAbilityDef)power.abilityDef);
-                    might.MightData.MightAbilityPoints -= power.learnCost;
+                    TM_SyncedCommands.LearnMightPower(pawn, power.abilityDef?.defName);
                 }
                 return;
             }
@@ -565,9 +532,7 @@ namespace TorannMagic
             }
             if (Widgets.ButtonText(rect, "TM_LevelUp".Translate() + " (" + power.costToLevel + ")", true, false, true))
             {
-                might.LevelUpPower(power);
-                might.MightData.MightAbilityPoints -= power.costToLevel;
-                GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, power.learned);
+                TM_SyncedCommands.LevelUpMightPower(pawn, power.abilityDef?.defName, power.level);
             }
         }
 
@@ -653,10 +618,10 @@ namespace TorannMagic
         {
             var data = magic.MagicData;
             if (stat.level >= stat.levelMax || data.MagicAbilityPoints < 1) return false;
-            stat.level++;
-            data.MagicAbilityPoints--;
+            int before = stat.level;
+            TM_SyncedCommands.BuyMagicStat(pawn, stat.label, before);
             viewHeightKey = long.MinValue;
-            return true;
+            return stat.level > before;
         }
 
         private float DrawStatBlock(Rect view, float y, string headerKey, List<MightPowerSkill> stats)
@@ -684,9 +649,9 @@ namespace TorannMagic
                 Label(row, statText, TextAnchor.UpperLeft, canUp ? Color.white : TextGray);
                 if (canUp && Widgets.ButtonText(new Rect(panel.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
                 {
-                    stat.level++;
-                    might.MightData.MightAbilityPoints -= 1;
-                    points -= 1;
+                    int before = stat.level;
+                    TM_SyncedCommands.BuyMightStat(pawn, stat.label, before);
+                    if (stat.level > before) points -= 1;
                 }
                 else if (stat.level >= stat.levelMax)
                 {

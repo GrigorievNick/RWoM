@@ -517,29 +517,7 @@ namespace TorannMagic.Golems
             command_Despawn.defaultLabel = "TM_DeActivateGolem".Translate();
             command_Despawn.defaultDesc = "TM_DeActivateGolemDesc".Translate();
             command_Despawn.icon = ContentFinder<Texture2D>.Get("UI/golem_icon", true);
-            command_Despawn.action = delegate
-            {
-                this.drafter.Drafted = false;
-                if (Golem.shouldDespawn)
-                {
-                    Golem.despawnNow = true;
-                }
-                else
-                {
-                    if (Golem.dormantPosition.Walkable(this.Map) && Golem.dormantPosition.Standable(this.Map))
-                    {
-                        this.jobs.ClearQueuedJobs(true);
-                        this.jobs.StopAll();                        
-                        Golem.shouldDespawn = true;
-                    }
-                    else
-                    {
-                        Messages.Message("TM_GolemCannotReturn".Translate(
-                        ), MessageTypeDefOf.RejectInput, false);
-                        Golem.despawnNow = true;
-                    }
-                }
-            };
+            command_Despawn.action = RequestDeactivate;
             gizmoList.Add(command_Despawn);
 
             TargetingParameters newParameters = new TargetingParameters();
@@ -552,18 +530,7 @@ namespace TorannMagic.Golems
             command_DormantPos.targetingParams = newParameters;
             command_DormantPos.action = delegate (LocalTargetInfo infoTarget)
             {
-                IntVec3 cell = infoTarget.Cell;
-                FleckMaker.ThrowAirPuffUp(infoTarget.CenterVector3, this.Map);
-                FleckMaker.ThrowHeatGlow(infoTarget.Cell, this.Map, 1f);
-                if (cell.IsValid && cell.InBoundsWithNullCheck(this.Map) && !cell.Fogged(this.Map) && cell.Standable(this.Map) && ReachabilityUtility.CanReach(this, infoTarget, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn))
-                {
-                    Golem.dormantPosition = cell;
-                    Golem.dormantMap = this.Map;
-                }
-                else
-                {
-                    Messages.Message("TM_DormantPositionUnreachable".Translate(), MessageTypeDefOf.RejectInput);
-                }
+                SetRestPosition(infoTarget.Cell);
             };
             gizmoList.Add(command_DormantPos);
 
@@ -585,6 +552,46 @@ namespace TorannMagic.Golems
             }
 
             return gizmoList;
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void RequestDeactivate()
+        {
+            if (this.drafter != null) this.drafter.Drafted = false;
+            if (Golem == null) return;
+            if (Golem.shouldDespawn)
+            {
+                Golem.despawnNow = true;
+            }
+            else if (this.Map != null && Golem.dormantPosition.Walkable(this.Map) && Golem.dormantPosition.Standable(this.Map))
+            {
+                this.jobs?.ClearQueuedJobs(true);
+                this.jobs?.StopAll();
+                Golem.shouldDespawn = true;
+            }
+            else
+            {
+                Messages.Message("TM_GolemCannotReturn".Translate(), MessageTypeDefOf.RejectInput, false);
+                Golem.despawnNow = true;
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void SetRestPosition(IntVec3 cell)
+        {
+            if (this.Map == null || Golem == null) return;
+            LocalTargetInfo infoTarget = new LocalTargetInfo(cell);
+            FleckMaker.ThrowAirPuffUp(infoTarget.CenterVector3, this.Map);
+            FleckMaker.ThrowHeatGlow(cell, this.Map, 1f);
+            if (cell.IsValid && cell.InBoundsWithNullCheck(this.Map) && !cell.Fogged(this.Map) && cell.Standable(this.Map) && ReachabilityUtility.CanReach(this, infoTarget, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn))
+            {
+                Golem.dormantPosition = cell;
+                Golem.dormantMap = this.Map;
+            }
+            else
+            {
+                Messages.Message("TM_DormantPositionUnreachable".Translate(), MessageTypeDefOf.RejectInput);
+            }
         }
 
         public void SetGolemWorkPrioritiesAndSkills()

@@ -310,7 +310,7 @@ namespace TorannMagic
 
         private void CreateTomeEncounter(string id,bool rift)
         {
-            var quest = ClassTomeQuestOffer.RequestEncounter(pawn, id, rift);
+            TM_SyncedCommands.RequestTomeEncounter(pawn, id, rift); var quest = ClassTomeQuestOffer.Existing(pawn)?.quest;
             if (quest != null) { ClassTomeQuestOffer.Open(quest); Close(); }
             else Messages.Message("TM_TomeQuestUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
         }
@@ -433,7 +433,7 @@ namespace TorannMagic
                 var nextStage = (InitiationStage)((int)customPath.Stage + 1);
                 string btnLabel = ClassIdentity.DisciplineLabel(customPath.ClassId) + " → " + ("TM_ProgressionStage_" + nextStage).Translate();
                 if (Widgets.ButtonText(new Rect(0f, y, width, 36f), btnLabel))
-                    CustomClassProgression.TryAdvanceStage(pawn, customPath.ClassId);
+                    TM_SyncedCommands.AdvanceCustomClassStage(pawn, customPath.ClassId);
                 y += 42f;
             }
             if (state.Find(RangerCareer.Id)?.Stage == InitiationStage.Foundation)
@@ -703,7 +703,7 @@ namespace TorannMagic
                                 profile.masterBook.LabelCap, () => OpenTomeRequest(profile.profileId))).ToList()));
                             return;
                         }
-                        var quest = request?.quest ?? ClassTomeQuestOffer.Request(pawn);
+                        if (request == null) { var tid = choices.FirstOrDefault()?.profileId; if (!string.IsNullOrEmpty(tid)) TM_SyncedCommands.RequestTomeEncounter(pawn, tid, false); } var quest = (request ?? ClassTomeQuestOffer.Existing(pawn))?.quest;
                         if (quest != null) { ClassTomeQuestOffer.Open(quest); Close(); }
                         else Messages.Message("TM_TomeQuestUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
                     }
@@ -720,7 +720,7 @@ namespace TorannMagic
                 if (state.NoviceSpells.Contains(ability.defName) || NoviceLearning.AlreadyKnown(pawn, ability)) continue;
                 TooltipHandler.TipRegion(new Rect(0f, y, width, 32f), ability.description);
                 if (Widgets.ButtonText(new Rect(0f, y, width, 32f), ability.LabelCap)
-                    && NoviceLearning.TryLearn(pawn, ability.defName)) filtersBuilt = false;
+                    ) { int beforeCount = state.NoviceSpells.Count; TM_SyncedCommands.ChooseNoviceSpell(pawn, ability.defName); if (state.NoviceSpells.Count > beforeCount) filtersBuilt = false; }
                 y += 36f;
             }
         }

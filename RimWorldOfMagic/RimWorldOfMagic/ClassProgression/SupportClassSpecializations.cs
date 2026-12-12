@@ -523,12 +523,7 @@ namespace TorannMagic.ClassProgression
                             var captured = mode;
                             string label = CadenceFullLabel(captured) + (captured == current ? " ✓" : "");
                             options.Add(new FloatMenuOption(label, () =>
-                            {
-                                state.SetBardCadence(owner, captured);
-                                SupportClassSpecializations.Notify(actor,
-                                    () => "TM_BardRepertoireChanged".Translate(actor.LabelShort, CadenceShortLabel(captured)),
-                                    MessageTypeDefOf.NeutralEvent);
-                            }));
+                                TM_SyncedCommands.SetBardCadence(actor, owner, (int)captured)));
                         }
                         Find.WindowStack?.Add(new FloatMenu(options));
                     }
@@ -555,7 +550,7 @@ namespace TorannMagic.ClassProgression
                     "TM_BardConcertDesc".Translate(),
                     SupportClassSpecializations.Icon("bard_concert"),
                     tp,
-                    t => { if (t.Thing is Pawn p) TryDiplomaticPerformance(actor, p, owner); },
+                    t => { if (t.Thing is Pawn p) TM_SyncedCommands.BardConcert(actor, p, owner); },
                     disabled);
             }
 
@@ -573,7 +568,7 @@ namespace TorannMagic.ClassProgression
                     defaultLabel = "TM_BardFinaleLabel".Translate(),
                     defaultDesc = "TM_BardFinaleDesc".Translate(),
                     icon = SupportClassSpecializations.Icon("bard_finale"),
-                    action = () => TryFinale(actor, owner)
+                    action = () => TM_SyncedCommands.BardFinale(actor, owner)
                 };
                 if (!string.IsNullOrEmpty(disabled)) cmd.Disable(disabled);
                 yield return cmd;
@@ -839,23 +834,21 @@ namespace TorannMagic.ClassProgression
                     {
                         var captured = k;
                         string label = WardLabel(captured) + (captured == mode ? " ✓" : "");
-                        options.Add(new FloatMenuOption(label, () => state.SetPriestWardMode(owner, captured)));
+                        options.Add(new FloatMenuOption(label, () => TM_SyncedCommands.SetPriestWardMode(owner, (int)captured)));
                     }
                     foreach (var pair in ActiveWardsFor(owner))
                     {
                         var targetPawn = pair.pawn;
                         var wardHd = pair.ward;
+                        var wardDefName = wardHd?.def?.defName;
                         options.Add(new FloatMenuOption(
                             "TM_PriestWardDismissOne".Translate($"{targetPawn.LabelShort} ({wardHd.LabelCap})"),
-                            () => targetPawn.health?.RemoveHediff(wardHd)));
+                            () => TM_SyncedCommands.PriestDismissWard(owner, targetPawn, wardDefName)));
                     }
                     if (activeWards.Count > 1)
                     {
                         options.Add(new FloatMenuOption("TM_PriestWardDismissAll".Translate(), () =>
-                        {
-                            foreach (var pair in ActiveWardsFor(owner))
-                                pair.pawn.health?.RemoveHediff(pair.ward);
-                        }));
+                            TM_SyncedCommands.PriestDismissAllWards(owner)));
                     }
                     Find.WindowStack?.Add(new FloatMenu(options));
                 }
@@ -880,7 +873,7 @@ namespace TorannMagic.ClassProgression
                     "TM_PriestWardCastDesc".Translate(WardLabel(mode), maxWards),
                     wardIcon,
                     tp,
-                    t => { if (t.Thing is Pawn p) TryBestowWard(actor, p, mode, owner); },
+                    t => { if (t.Thing is Pawn p) TM_SyncedCommands.PriestBestowWard(actor, p, (int)mode, owner); },
                     disabled);
             }
 
@@ -904,7 +897,7 @@ namespace TorannMagic.ClassProgression
                     "TM_PriestPrayerDesc".Translate(),
                     SupportClassSpecializations.Icon("priest_prayer"),
                     tp,
-                    t => { if (t.Thing is Pawn p) TryPrayerOfRelief(actor, p, owner); },
+                    t => { if (t.Thing is Pawn p) TM_SyncedCommands.PriestPrayerOfRelief(actor, p, owner); },
                     disabled);
             }
         }
@@ -1153,7 +1146,7 @@ namespace TorannMagic.ClassProgression
                         defaultLabel = "TM_SymbiosisSurgeLabel".Translate(),
                         defaultDesc = "TM_SymbiosisSurgeDesc".Translate(),
                         icon = SupportClassSpecializations.Icon("empath_kindle"),
-                        action = () => TrySymbioticSurge(host, symbiote)
+                        action = () => TM_SyncedCommands.EmpathSymbioticSurge(host, symbiote)
                     };
                     if (!string.IsNullOrEmpty(surgeDisabled)) surgeCmd.Disable(surgeDisabled);
                     yield return surgeCmd;
@@ -1163,7 +1156,7 @@ namespace TorannMagic.ClassProgression
                         defaultLabel = "TM_SymbiosisSeverLabel".Translate(),
                         defaultDesc = "TM_SymbiosisSeverDesc".Translate(),
                         icon = SupportClassSpecializations.Icon("empath_calm"),
-                        action = () => TrySeverSymbiosis(symbiote, host, false)
+                        action = () => TM_SyncedCommands.EmpathSeverSymbiosis(symbiote, host)
                     };
                 }
             }
@@ -1194,7 +1187,7 @@ namespace TorannMagic.ClassProgression
                     "TM_EmpathCalmDesc".Translate(Mathf.RoundToInt(calmCost * 100f)),
                     SupportClassSpecializations.Icon("empath_calm"),
                     tp,
-                    t => { if (t.Thing is Pawn p) TryCalmBreak(actor, p, owner); },
+                    t => { if (t.Thing is Pawn p) TM_SyncedCommands.EmpathCalmBreak(actor, p, owner); },
                     disabled);
             }
 
@@ -1218,7 +1211,7 @@ namespace TorannMagic.ClassProgression
                     "TM_EmpathBurdenDesc".Translate(),
                     SupportClassSpecializations.Icon("empath_burden"),
                     tp,
-                    t => { if (t.Thing is Pawn p) TryShareBurden(actor, p, owner); },
+                    t => { if (t.Thing is Pawn p) TM_SyncedCommands.EmpathShareBurden(actor, p, owner); },
                     disabled);
             }
 
@@ -1251,7 +1244,7 @@ namespace TorannMagic.ClassProgression
                             var capturedSkill = sk.def;
                             string stars = sk.passion == Passion.Minor ? "🔥 → 🔥🔥" : "— → 🔥";
                             options.Add(new FloatMenuOption($"{capturedSkill.LabelCap} ({stars})",
-                                () => TryKindlePassion(actor, p, capturedSkill, owner)));
+                                () => TM_SyncedCommands.EmpathKindlePassion(actor, p, capturedSkill, owner)));
                         }
                         if (options.Count > 0)
                             Find.WindowStack?.Add(new FloatMenu(options));
@@ -1422,12 +1415,7 @@ namespace TorannMagic.ClassProgression
                                 var captured = kind;
                                 string label = RuneLabel(captured) + (captured == currentRune ? " ✓" : "");
                                 options.Add(new FloatMenuOption(label, () =>
-                                {
-                                    state.SetEnchanterRuneMode(owner, captured);
-                                    SupportClassSpecializations.Notify(actor,
-                                        () => "TM_EnchanterRuneSelected".Translate(actor.LabelShort, RuneLabel(captured)),
-                                        MessageTypeDefOf.NeutralEvent);
-                                }));
+                                    TM_SyncedCommands.SetEnchanterRuneMode(actor, owner, (int)captured)));
                             }
                         }
                         if (magic.enchanterStones != null)
@@ -1439,7 +1427,7 @@ namespace TorannMagic.ClassProgression
                                     ?? (capturedStone.ParentHolder as Pawn_InventoryTracker)?.pawn?.LabelShort;
                                 string info = string.IsNullOrEmpty(holderName) ? capturedStone.LabelCap : $"{capturedStone.LabelCap} ({holderName})";
                                 options.Add(new FloatMenuOption("TM_EnchanterDispelStoneItem".Translate(info),
-                                    () => TryDispelSingleStone(magic, capturedStone)));
+                                    () => TM_SyncedCommands.EnchanterDispelStone(owner, capturedStone)));
                             }
                         }
                         if (magic.weaponEnchants != null)
@@ -1448,14 +1436,14 @@ namespace TorannMagic.ClassProgression
                             {
                                 var capturedPawn = enchantedPawn;
                                 options.Add(new FloatMenuOption("TM_EnchanterDispelPawnItem".Translate(capturedPawn.LabelShort),
-                                    () => TryDispelSinglePawnRune(magic, capturedPawn)));
+                                    () => TM_SyncedCommands.EnchanterDispelPawnRune(owner, capturedPawn)));
                             }
                         }
                         foreach (var b in state.BenchesOwnedBy(owner).ToList())
                         {
                             var capturedBench = b.bench;
                             options.Add(new FloatMenuOption("TM_EnchanterDispelBenchItem".Translate(capturedBench.LabelCap),
-                                () => state.UnbindEnchantedBench(capturedBench)));
+                                () => TM_SyncedCommands.EnchanterUnbindBench(capturedBench)));
                         }
                         if (options.Count > 0)
                             Find.WindowStack?.Add(new FloatMenu(options));
@@ -1484,7 +1472,7 @@ namespace TorannMagic.ClassProgression
                     "TM_EnchanterArtificeDesc".Translate(maxB),
                     SupportClassSpecializations.Icon("enchanter_artifice"),
                     tp,
-                    t => { if (t.Thing is Building b) TryBindArtifice(actor, b, owner); },
+                    t => { if (t.Thing is Building b) TM_SyncedCommands.EnchanterBindArtifice(actor, b, owner); },
                     disabled);
             }
         }
@@ -1599,7 +1587,7 @@ namespace TorannMagic.ClassProgression
                 "TM_CommanderFocusDesc".Translate(),
                 SupportClassSpecializations.Icon("commander_focus"),
                 tp,
-                t => { if (t.Thing is Pawn p) TryFocusFire(actor, p, owner); },
+                t => { if (t.Thing is Pawn p) TM_SyncedCommands.CommanderFocusFire(actor, p, owner); },
                 disabled);
         }
     }
@@ -1688,7 +1676,7 @@ namespace TorannMagic.ClassProgression
                 defaultLabel = "TM_ApothecaryBrewLabel".Translate(),
                 defaultDesc = "TM_ApothecaryBrewDesc".Translate(),
                 icon = SupportClassSpecializations.Icon("apothecary_brew"),
-                action = () => TryBrewInfusion(actor, owner)
+                action = () => TM_SyncedCommands.ApothecaryBrewInfusion(actor, owner)
             };
             if (!string.IsNullOrEmpty(disabled)) cmd.Disable(disabled);
             yield return cmd;

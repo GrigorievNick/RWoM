@@ -867,19 +867,7 @@ namespace TorannMagic.Golems
                     command_Action.defaultDescPostfix = "\n" + "TM_ActivateGolemDisabled".Translate(failString);
                 }
                 command_Action.icon = ContentFinder<Texture2D>.Get("UI/MoveOut", true);
-                command_Action.action = delegate
-                {
-                    if (Energy.StoredEnergyPct >= GolemDef.minimumEnergyPctToActivate && activationFlag)
-                    {
-                        activating = !activating;
-                    }
-                    else
-                    {
-                        Vector3 pos = this.DrawPos;
-                        pos.z += .2f;
-                        MoteMaker.ThrowText(pos, this.Map, "TM_GolemMinimumToActivate".Translate(Energy.StoredEnergyPct.ToString("P"), GolemDef.minimumEnergyPctToActivate.ToString("P1")), -1);                        
-                    }
-                };
+                command_Action.action = ToggleActivation;
                 command_Action.Disabled = (Energy.StoredEnergyPct < GolemDef.minimumEnergyPctToActivate) || pauseFor > 0 || !activationFlag;
                 yield return command_Action;
 
@@ -898,13 +886,7 @@ namespace TorannMagic.Golems
                 command_Target.targetingParams = this.targetingParameters;
                 command_Target.hotKey = KeyBindingDefOf.Misc4;
                 command_Target.icon = TexCommand.Attack;
-                command_Target.action = delegate (LocalTargetInfo target)
-                {
-                    if (GolemComp.TargetIsValid(this, target))
-                    {
-                        threatTarget = target;
-                    }
-                };
+                command_Target.action = SetForceAttackTarget;
                 yield return command_Target;
 
                 if (glower != null)
@@ -924,7 +906,7 @@ namespace TorannMagic.Golems
                     Command_Action command_Temperature = new Command_Action();
                     command_Temperature.action = delegate
                     {
-                        InterfaceChangeTargetTemperature(offset);
+                        AdjustTargetTemperature(offset);
                     };
                     command_Temperature.defaultLabel = offset.ToStringTemperatureOffset("F0");
                     command_Temperature.defaultDesc = "CommandLowerTempDesc".Translate();
@@ -935,7 +917,7 @@ namespace TorannMagic.Golems
                     Command_Action command_Temperature2 = new Command_Action();
                     command_Temperature2.action = delegate
                     {
-                        InterfaceChangeTargetTemperature(offset2);
+                        AdjustTargetTemperature(offset2);
                     };
                     command_Temperature2.defaultLabel = offset2.ToStringTemperatureOffset("F0");
                     command_Temperature2.defaultDesc = "CommandLowerTempDesc".Translate();
@@ -943,12 +925,7 @@ namespace TorannMagic.Golems
                     command_Temperature2.icon = ContentFinder<Texture2D>.Get("UI/Commands/TempLower");
                     yield return (Gizmo)command_Temperature2;
                     Command_Action command_Temperature3 = new Command_Action();
-                    command_Temperature3.action = delegate
-                    {
-                        tempGoal = 21f;
-                        SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
-                        ThrowCurrentTemperatureText();
-                    };
+                    command_Temperature3.action = ResetTargetTemperature;
                     command_Temperature3.defaultLabel = "CommandResetTemp".Translate();
                     command_Temperature3.defaultDesc = "CommandResetTempDesc".Translate();
                     command_Temperature3.hotKey = KeyBindingDefOf.Misc1;
@@ -958,7 +935,7 @@ namespace TorannMagic.Golems
                     Command_Action command_Temperature4 = new Command_Action();
                     command_Temperature4.action = delegate
                     {
-                        InterfaceChangeTargetTemperature(offset3);
+                        AdjustTargetTemperature(offset3);
                     };
                     command_Temperature4.defaultLabel = "+" + offset3.ToStringTemperatureOffset("F0");
                     command_Temperature4.defaultDesc = "CommandRaiseTempDesc".Translate();
@@ -969,7 +946,7 @@ namespace TorannMagic.Golems
                     Command_Action command_Temperature5 = new Command_Action();
                     command_Temperature5.action = delegate
                     {
-                        InterfaceChangeTargetTemperature(offset4);
+                        AdjustTargetTemperature(offset4);
                     };
                     command_Temperature5.defaultLabel = "+" + offset4.ToStringTemperatureOffset("F0");
                     command_Temperature5.defaultDesc = "CommandRaiseTempDesc".Translate();
@@ -978,6 +955,42 @@ namespace TorannMagic.Golems
                     yield return (Gizmo)command_Temperature5;
                 }
             }            
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void ToggleActivation()
+        {
+            if (Energy != null && Energy.StoredEnergyPct >= GolemDef.minimumEnergyPctToActivate && CanActivate(out _))
+            {
+                activating = !activating;
+            }
+            else if (Map != null && Energy != null)
+            {
+                Vector3 pos = this.DrawPos;
+                pos.z += .2f;
+                MoteMaker.ThrowText(pos, this.Map, "TM_GolemMinimumToActivate".Translate(Energy.StoredEnergyPct.ToString("P"), GolemDef.minimumEnergyPctToActivate.ToString("P1")), -1);
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void SetForceAttackTarget(LocalTargetInfo target)
+        {
+            if (GolemComp != null && GolemComp.TargetIsValid(this, target))
+                threatTarget = target;
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void AdjustTargetTemperature(float offset)
+        {
+            InterfaceChangeTargetTemperature(offset);
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        public void ResetTargetTemperature()
+        {
+            tempGoal = 21f;
+            SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+            ThrowCurrentTemperatureText();
         }
 
         private float RoundedToCurrentTempModeOffset(float celsiusTemp)
