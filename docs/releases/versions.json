@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.68"
+      "version": "1.7.2.69"
     },
     {
       "id": "core",
@@ -792,6 +792,14 @@
         "content"
       ],
       "note": "Spell Visuals 2.0 (Waylith Dual-Pass, 2.5D cast circles, queue-2900 floors, Avatar glow), Live Grimoire Rehearsal Theater, Gizmo frames, 5 Elemental Reactions, 6 Rare Visual Aspects, HUD Alert visibility toggles, Flesh Golem/Biotech newborn/3D spatial audio/Tonics/Kure degree-4 fixes"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "1.7.2.69",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix 1.7.2.69: Grimoire auto-follow selected pawn & Summon Minion/Spirit skill rows, Colony Atlas $0 undead exclusion & +$450 cap, 80+ Mana Beacon Combat Shield O(1)/AABB optimization, and Necromancer undead collapse faction release + GetGizmos/GetInspectTabs fault isolation"
     }
   ]
 }
