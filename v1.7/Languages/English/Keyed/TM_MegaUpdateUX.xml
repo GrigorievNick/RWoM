@@ -63,6 +63,8 @@
 
   <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>Switch between class-capable colonists</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>Auto-switch Grimoire when selecting another colonist (click to pin current pawn)</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>Grimoire pinned to current pawn (click to auto-follow selected colonist)</TM_Grimoire_AutoFollowPinnedTip>
   <TM_Grimoire_SearchHint>Search spells &amp; skills...</TM_Grimoire_SearchHint>
   <TM_Grimoire_LearnedOnly>Learned</TM_Grimoire_LearnedOnly>
   <TM_Grimoire_PlanMode>Plan SP</TM_Grimoire_PlanMode>

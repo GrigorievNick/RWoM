@@ -101,10 +101,12 @@ namespace TorannMagic.Odyssey
             return sources.OfType<CompMagicalCombat>().Any(other => other != source && Live(other) && other.parent.thingIDNumber < source.parent.thingIDNumber && Nodes(other).Any(nodes.Contains));
         }
 
+        MapComponent_ManaNetwork ManaNetwork => MagicalFieldMapComponents.For(map)?.ManaNetwork ?? map.GetComponent<MapComponent_ManaNetwork>();
+
         List<CompManaBeacon> Nodes(CompMagicalCombatSource source)
         {
             var endpoint = source.parent.GetComp<CompManaNetworkEndpoint>();
-            return endpoint == null ? new List<CompManaBeacon>() : map.GetComponent<MapComponent_ManaNetwork>().GetConnectedBeacons(endpoint);
+            return endpoint == null ? new List<CompManaBeacon>() : ManaNetwork.GetConnectedBeacons(endpoint);
         }
 
         bool Current()
@@ -118,7 +120,7 @@ namespace TorannMagic.Odyssey
             if (liveCount != snapshot.Count) return false;
             foreach (var placement in placements)
                 if (!placement.Current) return false;
-            return map.GetComponent<MapComponent_ManaNetwork>().HasSameLiveBeacons(beacons);
+            return ManaNetwork.HasSameLiveBeacons(beacons);
         }
         bool Valid()
         {
@@ -142,7 +144,7 @@ namespace TorannMagic.Odyssey
         void CaptureSnapshot()
         {
             snapshot = sources.Where(Live).OrderBy(s => s.parent.thingIDNumber).ToList();
-            beacons = map.GetComponent<MapComponent_ManaNetwork>().GetLiveBeacons();
+            beacons = ManaNetwork.GetLiveBeacons();
             placements = snapshot.Select(s => new Placement(s.parent)).Concat(beacons.Select(b => new Placement(b.parent))).ToList();
         }
 
@@ -159,11 +161,29 @@ namespace TorannMagic.Odyssey
         public bool Covers(Vector3 hit)
         {
             if (groups.Count == 0 || !Valid()) return false;
-            foreach (var group in groups)
+            for (int i = 0; i < groups.Count; i++)
+            {
+                var group = groups[i];
                 if (Ready(group) && Inside(group, hit)) return true;
+            }
             return false;
         }
-        public bool CanEmit(Thing emitter) => groups.Count > 0 && Valid() && groups.Any(g => Ready(g) && g.Emitters.Contains(emitter));
+        public bool CanEmit(Thing emitter)
+        {
+            if (emitter == null || groups.Count == 0) return false;
+            bool inAnyGroup = false;
+            for (int i = 0; i < groups.Count; i++)
+            {
+                if (groups[i].EmitterSet.Contains(emitter)) { inAnyGroup = true; break; }
+            }
+            if (!inAnyGroup || !Valid()) return false;
+            for (int i = 0; i < groups.Count; i++)
+            {
+                var g = groups[i];
+                if (g.EmitterSet.Contains(emitter) && Ready(g)) return true;
+            }
+            return false;
+        }
         Group FindGroup(CompMagicalCombat main) => groups.FirstOrDefault(g => g.Main == main);
         IEnumerable<CompMagicalCombatSource> NetworkSources(CompMagicalCombat main)
         {
@@ -178,7 +198,39 @@ namespace TorannMagic.Odyssey
 
         public float HitPointsFor(CompMagicalCombat main) => NetworkSources(main).Sum(s => s.CurrentHitPoints);
         public float MaxHitPointsFor(CompMagicalCombat main) => NetworkSources(main).Sum(s => s.MaxHitPoints);
-        public bool ShouldDrawEmitter(Thing emitter) => groups.Count > 0 && Valid() && groups.Any(g => Ready(g) && g.Emitters.Contains(emitter) && g.Emitters.Any(e => Find.Selector.IsSelected(e)));
+        public bool ShouldDrawEmitter(Thing emitter)
+        {
+            if (emitter == null || groups.Count == 0) return false;
+            var selected = (Verse.Current.Root?.uiRoot as UIRoot_Play)?.mapUI?.selector?.SelectedObjectsListForReading;
+            if (selected == null || selected.Count == 0) return false;
+            // Fast O(NumSelected) membership pre-check before touching Valid() across 80+ beacons every frame.
+            bool candidate = false;
+            for (int i = 0; i < groups.Count && !candidate; i++)
+            {
+                var g = groups[i];
+                if (!g.EmitterSet.Contains(emitter)) continue;
+                for (int s = 0; s < selected.Count; s++)
+                {
+                    if (selected[s] is Thing t && g.EmitterSet.Contains(t))
+                    {
+                        candidate = true;
+                        break;
+                    }
+                }
+            }
+            if (!candidate || !Valid()) return false;
+            for (int i = 0; i < groups.Count; i++)
+            {
+                var g = groups[i];
+                if (!Ready(g) || !g.EmitterSet.Contains(emitter)) continue;
+                for (int s = 0; s < selected.Count; s++)
+                {
+                    if (selected[s] is Thing t && g.EmitterSet.Contains(t))
+                        return true;
+                }
+            }
+            return false;
+        }
         public bool TryAbsorb(CompMagicalCombat main, float damage, Vector3 hit)
         {
             if (absorbing || groups.Count == 0 || !CompMagofuelReservoir.PositiveFinite(damage) || !Valid())
@@ -221,20 +273,33 @@ namespace TorannMagic.Odyssey
 
         static bool Inside(Group g, Vector3 point)
         {
-            foreach (var center in g.Centers)
-                if (HorizontalSquared(center, point) <= Radius * Radius) return true;
+            if (point.x < g.MinX || point.x > g.MaxX || point.z < g.MinZ || point.z > g.MaxZ)
+                return false;
+            var centers = g.Centers;
+            for (int i = 0; i < centers.Count; i++)
+                if (HorizontalSquared(centers[i], point) <= Radius * Radius) return true;
             return false;
         }
         static bool Entry(Group g, Vector3 origin, Vector3 from, Vector3 to, out float fraction)
         {
             fraction = float.PositiveInfinity;
+            float segMinX = from.x < to.x ? from.x : to.x;
+            float segMaxX = from.x > to.x ? from.x : to.x;
+            float segMinZ = from.z < to.z ? from.z : to.z;
+            float segMaxZ = from.z > to.z ? from.z : to.z;
+            if (segMaxX < g.MinX || segMinX > g.MaxX || segMaxZ < g.MinZ || segMinZ > g.MaxZ)
+                return false;
             if (Inside(g, origin) || Inside(g, from))
                 return false;
             float dx = to.x - from.x, dz = to.z - from.z, a = dx * dx + dz * dz;
             if (!(a > 0f) || float.IsInfinity(a) || float.IsNaN(a))
                 return false;
-            foreach (var center in g.Centers)
+            var centers = g.Centers;
+            for (int i = 0; i < centers.Count; i++)
             {
+                var center = centers[i];
+                if (center.x + Radius < segMinX || center.x - Radius > segMaxX || center.z + Radius < segMinZ || center.z - Radius > segMaxZ)
+                    continue;
                 float ox = from.x - center.x, oz = from.z - center.z, b = 2f * (ox * dx + oz * dz), c = ox * ox + oz * oz - Radius * Radius;
                 float discriminant = b * b - 4f * a * c;
                 if (discriminant < 0f)
@@ -325,10 +390,10 @@ namespace TorannMagic.Odyssey
             if (adapter?.AlreadyIntercepted(projectile) == true) return true;
             if (Receipt(projectile))
                 return true;
-            if (groups.Count == 0 || !Valid() || projectile.Launcher == null)
+            if (groups.Count == 0 || projectile.Launcher == null || !Valid())
                 return false;
             foreach (var g in groups)
-                if (g.Emitters.Contains(emitter) && Ready(g) && projectile.Launcher.HostileTo(g.Main.parent.Faction) && Entry(g, origin, from, to, out var t))
+                if (g.EmitterSet.Contains(emitter) && Ready(g) && projectile.Launcher.HostileTo(g.Main.parent.Faction) && Entry(g, origin, from, to, out var t))
                 {
                     var hit = from + (to - from) * t;
                     IMagicalShieldInterception landing = null;
@@ -352,10 +417,10 @@ namespace TorannMagic.Odyssey
         {
             if (Receipt(receiptKey))
                 return true;
-            if (groups.Count == 0 || !Valid() || launcher == null)
+            if (groups.Count == 0 || launcher == null || !Valid())
                 return false;
             foreach (var g in groups)
-                if (g.Emitters.Contains(emitter) && Ready(g) && launcher.HostileTo(g.Main.parent.Faction) && Inside(g, target.ToVector3Shifted()) && TryAbsorb(g.Main, damage, target.ToVector3Shifted()))
+                if (g.EmitterSet.Contains(emitter) && Ready(g) && launcher.HostileTo(g.Main.parent.Faction) && Inside(g, target.ToVector3Shifted()) && TryAbsorb(g.Main, damage, target.ToVector3Shifted()))
                 {
                     Remember(receiptKey);
                     return true;
@@ -486,8 +551,10 @@ namespace TorannMagic.Odyssey
             public readonly CompMagicalCombat Main;
             public readonly List<CompMagicalCombatBooster> Boosters = new List<CompMagicalCombatBooster>();
             public readonly List<Thing> Emitters;
+            public readonly HashSet<Thing> EmitterSet;
             public readonly List<Vector3> Centers;
             public readonly List<CompManaBeacon> Nodes;
+            public readonly float MinX, MaxX, MinZ, MaxZ;
             public List<Placement> Placements;
             public IEnumerable<CompMagicalCombatSource> Members => new CompMagicalCombatSource[]
             {
@@ -498,12 +565,29 @@ namespace TorannMagic.Odyssey
             {
                 Main = main;
                 Nodes = nodes;
-                Emitters = new List<Thing>
+                Emitters = new List<Thing>(nodes.Count + 1)
                 {
                     main.parent
                 };
-                Emitters.AddRange(nodes.Select(b => b.parent));
-                Centers = Emitters.Select(e => e.Position.ToVector3Shifted()).ToList();
+                for (int i = 0; i < nodes.Count; i++)
+                    Emitters.Add(nodes[i].parent);
+                EmitterSet = new HashSet<Thing>(Emitters);
+                Centers = new List<Vector3>(Emitters.Count);
+                float minX = float.PositiveInfinity, maxX = float.NegativeInfinity;
+                float minZ = float.PositiveInfinity, maxZ = float.NegativeInfinity;
+                for (int i = 0; i < Emitters.Count; i++)
+                {
+                    Vector3 c = Emitters[i].Position.ToVector3Shifted();
+                    Centers.Add(c);
+                    if (c.x < minX) minX = c.x;
+                    if (c.x > maxX) maxX = c.x;
+                    if (c.z < minZ) minZ = c.z;
+                    if (c.z > maxZ) maxZ = c.z;
+                }
+                MinX = minX - Radius;
+                MaxX = maxX + Radius;
+                MinZ = minZ - Radius;
+                MaxZ = maxZ + Radius;
             }
 
             public HashSet<IntVec3> Cells(Map map)
@@ -530,6 +614,7 @@ namespace TorannMagic.Odyssey
             readonly Faction faction;
             readonly IntVec3 position;
             readonly Rot4 rotation;
+            readonly CompManaNetworkEndpoint ep;
             readonly ManaNetworkMode manaMode, fuelMode;
             public Placement(Thing thing)
             {
@@ -538,7 +623,7 @@ namespace TorannMagic.Odyssey
                 faction = thing.Faction;
                 position = thing.Position;
                 rotation = thing.Rotation;
-                var ep = thing.TryGetComp<CompManaNetworkEndpoint>();
+                ep = thing.TryGetComp<CompManaNetworkEndpoint>();
                 if (ep != null)
                 {
                     manaMode = ep.ManaMode;
@@ -552,7 +637,6 @@ namespace TorannMagic.Odyssey
                 {
                     if (!thing.Spawned || thing.Destroyed || thing.Map != map || thing.Faction != faction || thing.Position != position || thing.Rotation != rotation)
                         return false;
-                    var ep = thing.TryGetComp<CompManaNetworkEndpoint>();
                     return ep == null || (ep.ManaMode == manaMode && ep.FuelMode == fuelMode);
                 }
             }

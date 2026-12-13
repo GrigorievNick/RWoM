@@ -143,25 +143,60 @@ namespace TorannMagic.ColonyAtlas
 
     public sealed class StatPart_ColonyAtlasWealth : StatPart
     {
-        public const float SilverPerNoteSpent = 12f;
+        public const float SilverPerNoteSpent = 3f;
+        public const float MaxWealthPerColonist = 450f;
+
+        internal static bool IsEligibleForAtlasWealth(Pawn p, float currentVal)
+        {
+            if (currentVal <= 1f || !StatPart_ColonyAtlas.IsEligibleColonist(p))
+                return false;
+            if (TM_Calc.IsUndead(p) || p is TMPawnSummoned || p is Golems.TMPawnGolem)
+                return false;
+            if (p.IsShambler || p.IsGhoul)
+                return false;
+            if (ClassProgression.SpiritRebirthFormPolicy.IsEthereal(p))
+                return false;
+            var poly = p.GetComp<CompPolymorph>();
+            if (poly != null && poly.Original != null)
+                return false;
+            return true;
+        }
+
+        public static float ComputeWealthOffset(int totalNotesSpent)
+        {
+            if (totalNotesSpent <= 0) return 0f;
+            // Soft-capped diminishing curve so exponential multi-level Atlas node costs
+            // never cause quadratic raid-wealth runaway across large colonies.
+            int tier1 = Math.Min(totalNotesSpent, 60);
+            int tier2 = Math.Min(Math.Max(0, totalNotesSpent - 60), 170);
+            int tier3 = Math.Max(0, totalNotesSpent - 230);
+            float offset = tier1 * SilverPerNoteSpent + tier2 * 1f + tier3 * 0.25f;
+            return Mathf.Min(MaxWealthPerColonist, offset);
+        }
 
         public override void TransformValue(StatRequest req, ref float val)
         {
             if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0 || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return;
-            val += atlas.TotalNotesSpent * SilverPerNoteSpent;
+            if (atlas == null || atlas.TotalNotesSpent <= 0 || !IsEligibleForAtlasWealth(p, val)) return;
+            val += ComputeWealthOffset(atlas.TotalNotesSpent);
         }
 
         public override string ExplanationPart(StatRequest req)
         {
             if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0 || !StatPart_ColonyAtlas.IsEligibleColonist(p)) return null;
+            if (atlas == null || atlas.TotalNotesSpent <= 0) return null;
+            float baseVal = p.def?.statBases != null && StatDefOf.MarketValue != null
+                ? p.def.statBases.GetStatValueFromList(StatDefOf.MarketValue, 100f)
+                : 100f;
+            if (!IsEligibleForAtlasWealth(p, baseVal)) return null;
+            float offset = ComputeWealthOffset(atlas.TotalNotesSpent);
+            if (offset <= 0.5f) return null;
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
                 ? "TM_Atlas_StatPartLabel".Translate().Resolve()
                 : "Colony Atlas";
-            return $"{title}: +{(atlas.TotalNotesSpent * SilverPerNoteSpent):0}";
+            return $"{title}: +{offset:0}";
         }
     }
 

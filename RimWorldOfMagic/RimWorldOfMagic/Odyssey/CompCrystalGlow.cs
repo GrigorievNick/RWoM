@@ -42,10 +42,55 @@ namespace TorannMagic.Odyssey
         private int serviceTick = -1, serviceDuration, transferTick = -1, hitTick = -1, sampleTick = -1;
         private float level;
         private Faction owner;
+        private Thing cachedCompOwner;
+        private int cachedCompCount = -1;
+        private CompManaNetworkEndpoint cachedEndpoint;
+        private CompMagofuelReservoir cachedReservoir;
+        private CompRefuelable cachedRefuelable;
+        private CompPowerTrader_Magofuel cachedPower;
+        private CompGrandAtmosphereDome cachedDome;
+        private CompMagicalOxygen cachedOxygen;
+        private CompMagicalCombat cachedCombat;
+        private CompMagicalCombatBooster cachedBooster;
         public CompProperties_CrystalGlow Props => (CompProperties_CrystalGlow)props;
         public float Level => level;
         public int TransferTick => transferTick;
         public int HitTick => hitTick;
+
+        private void EnsureSiblingComps()
+        {
+            var p = parent as ThingWithComps;
+            var comps = p?.AllComps;
+            int count = comps?.Count ?? 0;
+            if (ReferenceEquals(cachedCompOwner, parent) && cachedCompCount == count)
+                return;
+            cachedCompOwner = parent;
+            cachedCompCount = count;
+            cachedEndpoint = null;
+            cachedReservoir = null;
+            cachedRefuelable = null;
+            cachedPower = null;
+            cachedDome = null;
+            cachedOxygen = null;
+            cachedCombat = null;
+            cachedBooster = null;
+            if (comps == null) return;
+            for (int i = 0; i < count; i++)
+            {
+                switch (comps[i])
+                {
+                    case CompManaNetworkEndpoint ep: cachedEndpoint ??= ep; break;
+                    case CompMagofuelReservoir res: cachedReservoir ??= res; break;
+                    case CompRefuelable rf: cachedRefuelable ??= rf; break;
+                    case CompPowerTrader_Magofuel pw: cachedPower ??= pw; break;
+                    case CompGrandAtmosphereDome dm: cachedDome ??= dm; break;
+                    case CompMagicalOxygen ox: cachedOxygen ??= ox; break;
+                    case CompMagicalCombat cb: cachedCombat ??= cb; break;
+                    case CompMagicalCombatBooster bs: cachedBooster ??= bs; break;
+                }
+            }
+        }
+
         bool Eligible => parent != null && parent.Spawned && !parent.Destroyed && parent.Faction?.IsPlayer == true
             && FlickUtility.WantsToBeOn(parent) && !parent.IsBrokenDown();
         protected void CheckOwner()
@@ -85,24 +130,23 @@ namespace TorannMagic.Odyssey
         {
             CheckOwner();
             if (!Eligible) return false;
+            EnsureSiblingComps();
             if (Props.state == CrystalGlowState.Reservoir)
             {
-                var endpoint = parent.GetComp<CompManaNetworkEndpoint>();
-                if (endpoint != null && endpoint.ManaMode == ManaNetworkMode.Off && endpoint.FuelMode == ManaNetworkMode.Off) return false;
-                return (parent.GetComp<CompMagofuelReservoir>()?.StoredMana ?? 0f) > 0f || (parent.GetComp<CompRefuelable>()?.Fuel ?? 0f) > 0f;
+                if (cachedEndpoint != null && cachedEndpoint.ManaMode == ManaNetworkMode.Off && cachedEndpoint.FuelMode == ManaNetworkMode.Off) return false;
+                return (cachedReservoir?.StoredMana ?? 0f) > 0f || (cachedRefuelable?.Fuel ?? 0f) > 0f;
             }
-            if (Props.state == CrystalGlowState.Power) return (parent.GetComp<CompPowerTrader_Magofuel>()?.PowerOutput ?? 0f) > 0f;
-            if (Props.state == CrystalGlowState.Dome) return parent.GetComp<CompGrandAtmosphereDome>()?.VisualCoverage == true;
-            var oxygen = parent.GetComp<CompMagicalOxygen>();
-            if (oxygen != null && !oxygen.CanOperate) return false;
-            var combat = parent.GetComp<CompMagicalCombat>();
-            if (combat != null && (!combat.CanOperate || combat.CurrentHitPoints <= 0f || now < combat.RebootUntilTick)) return false;
-            var booster = parent.GetComp<CompMagicalCombatBooster>();
-            if (booster != null && booster.CurrentHitPoints <= 0f) return false;
+            if (Props.state == CrystalGlowState.Power) return (cachedPower?.PowerOutput ?? 0f) > 0f;
+            if (Props.state == CrystalGlowState.Dome) return cachedDome?.VisualCoverage == true;
+            if (cachedOxygen != null && !cachedOxygen.CanOperate) return false;
+            if (cachedCombat != null && (!cachedCombat.CanOperate || cachedCombat.CurrentHitPoints <= 0f || now < cachedCombat.RebootUntilTick)) return false;
+            if (cachedBooster != null && cachedBooster.CurrentHitPoints <= 0f) return false;
             return serviceTick >= 0 && now >= serviceTick && (long)now - serviceTick < serviceDuration;
         }
         public float Sample(int now)
         {
+            if (sampleTick == now && sampleTick >= 0 && owner == parent?.Faction && Eligible)
+                return level;
             bool working = Working(now);
             if (!Eligible) { serviceTick = transferTick = hitTick = -1; serviceDuration = 0; }
             if (sampleTick < 0 || now < sampleTick) { sampleTick = now; level = 0f; }

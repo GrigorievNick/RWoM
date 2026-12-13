@@ -228,6 +228,7 @@ namespace TorannMagic.Odyssey
             readonly Rot4 rotation;
             readonly CompMagicalOxygen pump;
             readonly OxygenSupplyMode mode;
+            readonly CompManaNetworkEndpoint endpoint;
             readonly ManaNetworkMode manaMode, fuelMode;
             public Placement(Thing thing, CompMagicalOxygen pump)
             {
@@ -239,7 +240,7 @@ namespace TorannMagic.Odyssey
                 rotation = thing.Rotation;
                 if (pump != null)
                     mode = pump.SupplyMode;
-                var endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
+                endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
                 if (endpoint != null)
                 {
                     manaMode = endpoint.ManaMode;
@@ -253,7 +254,6 @@ namespace TorannMagic.Odyssey
                 {
                     if (!thing.Spawned || thing.Destroyed || thing.Map != map || thing.Faction != faction || thing.Position != position || thing.Rotation != rotation || (pump != null && pump.SupplyMode != mode))
                         return false;
-                    var endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
                     return endpoint == null || (endpoint.ManaMode == manaMode && endpoint.FuelMode == fuelMode);
                 }
             }

@@ -31,12 +31,23 @@ namespace TorannMagic
         private static readonly Color ResChi = Hud.TMResourcePalette.Chi;
         private static readonly Color ResSpirit = Hud.TMResourcePalette.Spirit;
 
-        private readonly Pawn pawn;
+        private Pawn pawn;
         private Pawn possessionHost;
-        private readonly CompAbilityUserMagic magic;
-        private readonly CompAbilityUserMight might;
+        private CompAbilityUserMagic magic;
+        private CompAbilityUserMight might;
         private Vector2 scrollPos;
+        private bool followSelectedPawn = true;
+        private Pawn lastObservedSelectedPawn;
+        private bool selectionTrackerInitialized;
         private readonly Hud.TM_SpellRehearsalState rehearsalTheater = new Hud.TM_SpellRehearsalState();
+
+        public Pawn CurrentPawn => pawn;
+        public Pawn CurrentPossessionHost => possessionHost;
+        public bool FollowSelectedPawn
+        {
+            get => followSelectedPawn;
+            set => followSelectedPawn = value;
+        }
 
         private void TriggerSpellPreview(TMAbilityDef ability)
         {
@@ -54,27 +65,138 @@ namespace TorannMagic
 
         internal static void OpenForHost(Pawn pawn, Pawn host)
         {
+            if (pawn == null) return;
             System.Collections.Generic.IList<Window> windows = Find.WindowStack.Windows;
+            Window_TMGrimoire reused = null;
             for (int i = windows.Count - 1; i >= 0; i--)
             {
-                if (windows[i] is Window_TMGrimoire)
+                if (windows[i] is Window_TMGrimoire existing)
                 {
-                    Find.WindowStack.TryRemove(windows[i], doCloseSound: false);
+                    if (reused == null)
+                    {
+                        reused = existing;
+                    }
+                    else
+                    {
+                        Find.WindowStack.TryRemove(existing, doCloseSound: false);
+                    }
                 }
             }
-            Find.WindowStack.Add(new Window_TMGrimoire(pawn) { possessionHost = host });
+            if (reused != null)
+            {
+                reused.BindPawn(pawn, host);
+                reused.CaptureObservedSelection();
+                return;
+            }
+            var created = new Window_TMGrimoire(pawn) { possessionHost = host };
+            created.CaptureObservedSelection();
+            Find.WindowStack.Add(created);
         }
 
         public Window_TMGrimoire(Pawn pawn)
         {
             this.pawn = pawn;
-            magic = pawn.GetCompAbilityUserMagic();
-            might = pawn.GetCompAbilityUserMight();
+            magic = pawn?.GetCompAbilityUserMagic();
+            might = pawn?.GetCompAbilityUserMight();
+            CaptureObservedSelection();
             forcePause = false;
             doCloseX = true;
             absorbInputAroundWindow = false;
             closeOnAccept = false;
             closeOnCancel = true;
+        }
+
+        internal static Selector SafeSelector => (Current.Root?.uiRoot as UIRoot_Play)?.mapUI?.selector;
+
+        internal void CaptureObservedSelection()
+        {
+            lastObservedSelectedPawn = SafeSelector?.SingleSelectedThing as Pawn;
+            selectionTrackerInitialized = true;
+        }
+
+        public static bool TryResolveGrimoireTarget(Pawn selectedBody, out Pawn targetPawn, out Pawn targetHost)
+        {
+            targetPawn = null;
+            targetHost = null;
+            if (selectedBody == null || selectedBody.Destroyed || selectedBody.Dead)
+                return false;
+            if (selectedBody.Faction == null || !selectedBody.Faction.IsPlayer)
+                return false;
+
+            if (SpiritHostActivities.GrimoireOwner(selectedBody) is Pawn spiritOwner && spiritOwner != null && !spiritOwner.Destroyed)
+            {
+                targetPawn = spiritOwner;
+                targetHost = spiritOwner == selectedBody ? null : selectedBody;
+                return true;
+            }
+
+            if (Hud.TMAbilityBarOverlay.HasGrimoireEligibility(selectedBody)
+                || selectedBody.GetCompAbilityUserMagic()?.IsMagicUser == true
+                || selectedBody.GetCompAbilityUserMight()?.IsMightUser == true)
+            {
+                targetPawn = selectedBody;
+                targetHost = null;
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool BindPawn(Pawn nextPawn, Pawn nextHost = null)
+        {
+            if (nextPawn == null || nextPawn.Destroyed)
+                return false;
+            if (ReferenceEquals(nextPawn, pawn) && ReferenceEquals(nextHost, possessionHost))
+                return false;
+
+            pawn = nextPawn;
+            possessionHost = nextHost;
+            magic = nextPawn.GetCompAbilityUserMagic();
+            might = nextPawn.GetCompAbilityUserMight();
+
+            ResetStagedPlan();
+            scrollPos = Vector2.zero;
+            classScroll = Vector2.zero;
+            detailsScroll = Vector2.zero;
+            filtersBuilt = false;
+            progressionSnapshot = null;
+            progressionRevision = 0;
+            penalizedWorkSkills = null;
+            magicStats = null;
+            mightStats = null;
+            magicFilter = null;
+            mightFilter = null;
+            magicRenderable = null;
+            mightRenderable = null;
+            chaosSnapshot.Clear();
+            learnedMagicSnapshot.Clear();
+            learnedMightSnapshot.Clear();
+            viewHeightKey = long.MinValue;
+            rehearsalTheater.Ability = null;
+            rehearsalTheater.Restart();
+            return true;
+        }
+
+        public bool SyncWithSelectedPawnIfChanged()
+        {
+            Pawn currentSelected = SafeSelector?.SingleSelectedThing as Pawn;
+            if (!selectionTrackerInitialized)
+            {
+                selectionTrackerInitialized = true;
+                lastObservedSelectedPawn = currentSelected;
+                return false;
+            }
+            if (ReferenceEquals(currentSelected, lastObservedSelectedPawn))
+                return false;
+
+            lastObservedSelectedPawn = currentSelected;
+            if (!followSelectedPawn || currentSelected == null)
+                return false;
+
+            if (TryResolveGrimoireTarget(currentSelected, out Pawn nextOwner, out Pawn nextHost))
+                return BindPawn(nextOwner, nextHost);
+
+            return false;
         }
 
         private void DrawCompactContents(Rect inRect)
@@ -356,6 +478,7 @@ namespace TorannMagic
         {
             if (power == null || magic?.MagicData == null) return false;
             if (ClassProgression.ClassIdentity.TryGetState(pawn, out _)) return true;
+            if (ClassProgression.SpiritProgression.HasGrimoire(pawn)) return true;
             if (magic.MagicData.MagicPowersStandalone.Contains(power)
                 || magic.MagicData.MagicPowersCustomStandalone.Contains(power)
                 || TM_ClassState.IsIndependentCustomCantrip(magic, power)
@@ -402,12 +525,23 @@ namespace TorannMagic
             List<MagicPowerSkill> raw = GetMagicSkills(ability);
             if (directClassAccess) return raw;
             bool cantripScaled = TM_Calc.HasCantrips(pawn, magic) && IsCantripScaledClassSpell(ability);
+            if (!cantripScaled)
+            {
+                // If an existing save already has points invested on a cross-class scroll spell,
+                // keep all 3 skill rows visible together rather than hiding only unspent 0-level siblings.
+                bool anyInvested = false;
+                for (int i = 0; i < raw.Count; i++)
+                {
+                    if (raw[i] != null && raw[i].level > 0) { anyInvested = true; break; }
+                }
+                return anyInvested ? raw : new List<MagicPowerSkill>();
+            }
             List<MagicPowerSkill> filtered = new List<MagicPowerSkill>();
             foreach (MagicPowerSkill s in raw)
             {
                 if (s == null) continue;
-                bool isCantripLine = cantripScaled && (s.label.EndsWith("_pwr", System.StringComparison.Ordinal)
-                    || s.label.EndsWith("_ver", System.StringComparison.Ordinal));
+                bool isCantripLine = s.label.EndsWith("_pwr", System.StringComparison.Ordinal)
+                    || s.label.EndsWith("_ver", System.StringComparison.Ordinal);
                 if (isCantripLine || s.level > 0)
                     filtered.Add(s);
             }

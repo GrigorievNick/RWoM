@@ -22,7 +22,7 @@ namespace TorannMagic.Odyssey
             float damage = props.beamTotalDamage > 0f && ___pathCells.Count > 0
                 ? props.beamTotalDamage / ___pathCells.Count : props.beamDamageDef?.defaultDamage ?? 0f;
             // HitCell owns both ApplyDamage and ground fire. Every neighbor cell is a separate hit.
-            return !(map.GetComponent<MapComponent_MagicalCombat>()?.TryInterceptIncoming(caster,
+            return !(CompMagicalCombatInterceptor.CombatField(map)?.TryInterceptIncoming(caster,
                 sourceCell.ToVector3Shifted(), cell.ToVector3Shifted(), Math.Max(1f, damage * damageFactor)) ?? false);
         }
     }

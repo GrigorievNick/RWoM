@@ -29,6 +29,8 @@ internal static class VfxAndElementalSynergyTests
         yield return new("VfxModernization.NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock", NewbornInheritingMotherFactionRoleKeepsMagicallyGiftedGeneInsteadOfWarlock);
         yield return new("VfxModernization.SpatialSoundOnCameraFallbackAndAlertVisibilitySettings", SpatialSoundOnCameraFallbackAndAlertVisibilitySettings);
         yield return new("VfxModernization.NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage", NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage);
+        yield return new("VfxModernization.GrimoireAutoSwitchSummonMinionThirdSkillAndAtlasUndeadWealth", GrimoireAutoSwitchSummonMinionThirdSkillAndAtlasUndeadWealth);
+        yield return new("VfxModernization.BeaconCombatShield80EmitterPerimeterFastPathAndInterception", BeaconCombatShield80EmitterPerimeterFastPathAndInterception);
     }
 
     private sealed class VfxSandbox : IDisposable
@@ -778,5 +780,350 @@ internal static class VfxAndElementalSynergyTests
         Check.Equal(true, undead.Destroyed, "Undead pawn cleanly destroyed with DestroyMode.Vanish");
         Check.Equal(0, necroMagic.supportedUndead.Count, "Collapsed undead removed from necromancer supportedUndead");
         Check.Equal(false, (bool)dismissField.GetValue(necroMagic)!, "Dismiss Undead spell state reconciled immediately when last undead collapses");
+    }
+
+    private static void GrimoireAutoSwitchSummonMinionThirdSkillAndAtlasUndeadWealth(RuntimeFixture f)
+    {
+        using var sb = new VfxSandbox(f);
+        var oldRoot = Current.Root;
+        var prevBeta = Settings.Instance.newProgressionBeta;
+        var prevFeature = ClassProgressionFeature.Enabled;
+        try
+        {
+            var hasAccessMethod = typeof(Window_TMGrimoire).GetMethod("HasClassicClassUpgradeAccess", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var getSkillsMethod = typeof(Window_TMGrimoire).GetMethod("GetMagicSkills", BindingFlags.Instance | BindingFlags.NonPublic, null,
+                [typeof(MagicPower), typeof(TMAbilityDef), typeof(bool)], null)!;
+
+            // Ancient Spirit (Spirit Rebirth) who absorbed TM_SummonMinion must retain direct upgrade access and see all 3 skills
+            Settings.Instance.newProgressionBeta = true;
+            ClassProgressionFeature.Enabled = true;
+            using (var spiritFix = new SpiritRebirthStateTests.Fixture(f))
+            {
+                spiritFix.Begin();
+                var spiritMinionPower = spiritFix.Magic.MagicData.MagicPowersS.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_SummonMinion));
+                spiritMinionPower.learned = true;
+                var spiritWindow = new Window_TMGrimoire(spiritFix.Original);
+                typeof(Window_TMGrimoire).GetMethod("EnsureFilters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(spiritWindow, null);
+                Check.Equal(true, (bool)hasAccessMethod.Invoke(spiritWindow, [spiritMinionPower])!,
+                    "Ancient Spirit retains full upgrade access on absorbed TM_SummonMinion");
+                var spiritSkills = (List<MagicPowerSkill>)getSkillsMethod.Invoke(spiritWindow, [spiritMinionPower, TorannMagicDefOf.TM_SummonMinion, true])!;
+                Check.Equal(3, spiritSkills.Count, "Ancient Spirit sees all 3 TM_SummonMinion skills (pwr, eff, ver)");
+            }
+
+            Settings.Instance.newProgressionBeta = false;
+            ClassProgressionFeature.Enabled = false;
+
+            var playerFaction = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+
+            // --- Part 1: TM_SummonMinion 3-skill visibility (pwr, eff, ver) across Summoner, Spirit, and existing Classic cross-class saves ---
+            var summoner = PawnWithComps(true, false);
+            Set(summoner.pawn, "factionInt", playerFaction);
+            summoner.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Summoner));
+            var summonPower = summoner.magic.MagicData.MagicPowersS.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_SummonMinion));
+            summonPower.learned = true;
+
+            // Simulate SaveDietSerializer partial list (pwr=2, eff=1, ver omitted at 0) -> RestoreMissingRecords brings back ver
+            var partialPwr = new MagicPowerSkill("TM_SummonMinion_pwr", "TM_SummonMinion_pwr_desc") { level = 2 };
+            var partialEff = new MagicPowerSkill("TM_SummonMinion_eff", "TM_SummonMinion_eff_desc") { level = 1 };
+            Set(summoner.magic.MagicData, "magicPowerSkill_SummonMinion", new List<MagicPowerSkill> { partialPwr, partialEff });
+            summoner.magic.MagicData.RestoreMissingRecords();
+            Check.Equal(3, summoner.magic.MagicData.MagicPowerSkill_SummonMinion.Count,
+                "RestoreMissingRecords restores TM_SummonMinion_ver when only pwr and eff were non-zero in save");
+            Check.NotNull(summoner.magic.MagicData.GetSkill_Versatility(TorannMagicDefOf.TM_SummonMinion),
+                "GetSkill_Versatility resolves TM_SummonMinion_ver after partial skill list reload");
+
+            var summonerWindow = new Window_TMGrimoire(summoner.pawn);
+            typeof(Window_TMGrimoire).GetMethod("EnsureFilters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(summonerWindow, null);
+            Check.Equal(true, (bool)hasAccessMethod.Invoke(summonerWindow, [summonPower])!, "Summoner has full upgrade access on TM_SummonMinion");
+            var summonerSkills = (List<MagicPowerSkill>)getSkillsMethod.Invoke(summonerWindow, [summonPower, TorannMagicDefOf.TM_SummonMinion, true])!;
+            Check.Equal(3, summonerSkills.Count, "Summoner displays all 3 TM_SummonMinion skills (pwr, eff, ver)");
+
+            // Classic non-Summoner mage with previously invested pwr=2 & eff=1 & ver=0 keeps all 3 rows visible
+            var classicNecro = PawnWithComps(true, false);
+            Set(classicNecro.pawn, "factionInt", playerFaction);
+            classicNecro.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Necromancer));
+            var necroMinionPower = classicNecro.magic.MagicData.MagicPowersS.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_SummonMinion));
+            necroMinionPower.learned = true;
+            classicNecro.magic.MagicData.MagicPowerSkill_SummonMinion.Single(s => s.label == "TM_SummonMinion_pwr").level = 2;
+            classicNecro.magic.MagicData.MagicPowerSkill_SummonMinion.Single(s => s.label == "TM_SummonMinion_eff").level = 1;
+            classicNecro.magic.MagicData.MagicPowerSkill_SummonMinion.Single(s => s.label == "TM_SummonMinion_ver").level = 0;
+
+            var necroWindow = new Window_TMGrimoire(classicNecro.pawn);
+            typeof(Window_TMGrimoire).GetMethod("EnsureFilters", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(necroWindow, null);
+            bool necroDirect = (bool)hasAccessMethod.Invoke(necroWindow, [necroMinionPower])!;
+            var necroSkills = (List<MagicPowerSkill>)getSkillsMethod.Invoke(necroWindow, [necroMinionPower, TorannMagicDefOf.TM_SummonMinion, necroDirect])!;
+            Check.Equal(3, necroSkills.Count,
+                "Classic cross-class mage with partial prior investment keeps all 3 TM_SummonMinion skill rows visible (including 0/3 duration)");
+
+            // --- Part 2: Window_TMGrimoire auto-switches when selected pawn changes via hotkeys / selector ---
+            var selectedObjects = new List<object> { summoner.pawn };
+            var root = (Root_Play)RuntimeHelpers.GetUninitializedObject(typeof(Root_Play));
+            var ui = (UIRoot_Play)RuntimeHelpers.GetUninitializedObject(typeof(UIRoot_Play));
+            var mapUi = (MapInterface)RuntimeHelpers.GetUninitializedObject(typeof(MapInterface));
+            var selector = (Selector)RuntimeHelpers.GetUninitializedObject(typeof(Selector));
+            Set(selector, "selected", selectedObjects);
+            root.uiRoot = ui;
+            ui.mapUI = mapUi;
+            mapUi.selector = selector;
+            Set(typeof(Current), "rootInt", root);
+
+            var liveGrimoire = new Window_TMGrimoire(summoner.pawn)
+            {
+                windowRect = new Rect(140f, 95f, 1180f, 760f)
+            };
+            liveGrimoire.FilterLearnedOnly = true;
+            liveGrimoire.SpellSearchQuery = "Minion";
+            Check.Same(summoner.pawn, liveGrimoire.CurrentPawn, "Grimoire initially bound to Summoner");
+
+            // Player presses Next Colonist hotkey -> selection moves to classicNecro
+            selectedObjects.Clear();
+            selectedObjects.Add(classicNecro.pawn);
+            Check.Equal(true, liveGrimoire.SyncWithSelectedPawnIfChanged(), "Grimoire detects selection change to another eligible mage");
+            Check.Same(classicNecro.pawn, liveGrimoire.CurrentPawn, "Grimoire automatically switched to newly selected mage");
+            Check.Equal(140f, liveGrimoire.windowRect.x, "In-place switch preserves dragged Grimoire windowRect");
+            Check.Equal(true, liveGrimoire.FilterLearnedOnly, "In-place switch preserves Learned filter");
+            Check.Equal("Minion", liveGrimoire.SpellSearchQuery, "In-place switch preserves search query");
+
+            // Selecting an ineligible non-classed pawn or enemy does not close or corrupt the Grimoire
+            var plainColonist = PawnWithComps(false, false);
+            Set(plainColonist.pawn, "factionInt", playerFaction);
+            selectedObjects.Clear();
+            selectedObjects.Add(plainColonist.pawn);
+            Check.Equal(false, liveGrimoire.SyncWithSelectedPawnIfChanged(), "Ineligible non-classed pawn does not hijack Grimoire");
+            Check.Same(classicNecro.pawn, liveGrimoire.CurrentPawn, "Grimoire remains on last valid mage while stepping past plain colonist");
+
+            // Pinning FollowSelectedPawn = false locks current pawn even when selecting Summoner again
+            liveGrimoire.FollowSelectedPawn = false;
+            selectedObjects.Clear();
+            selectedObjects.Add(summoner.pawn);
+            Check.Equal(false, liveGrimoire.SyncWithSelectedPawnIfChanged(), "Pinned Grimoire ignores selection change");
+            Check.Same(classicNecro.pawn, liveGrimoire.CurrentPawn, "Pinned Grimoire stays on pinned pawn");
+
+            // Unpinning and switching selection resumes auto-follow
+            liveGrimoire.FollowSelectedPawn = true;
+            selectedObjects.Clear();
+            selectedObjects.Add(plainColonist.pawn);
+            liveGrimoire.SyncWithSelectedPawnIfChanged();
+            selectedObjects.Clear();
+            selectedObjects.Add(summoner.pawn);
+            Check.Equal(true, liveGrimoire.SyncWithSelectedPawnIfChanged(), "Unpinned Grimoire resumes auto-follow");
+            Check.Same(summoner.pawn, liveGrimoire.CurrentPawn, "Grimoire switches back to Summoner");
+
+            // --- Part 3: Colony Atlas MarketValue excludes Undead ($0) / summons / golems and soft-caps living colonists ---
+            if (TorannMagicDefOf.TM_UndeadHD == null)
+            {
+                var ud = new HediffDef { defName = "TM_UndeadHD", label = "undead", hediffClass = typeof(HediffWithComps) };
+                DefDatabase<HediffDef>.Add(ud);
+                TorannMagicDefOf.TM_UndeadHD = ud;
+            }
+            var atlas = new TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas(sb.Game);
+            sb.Game.components = new List<GameComponent> { atlas };
+            // Reset GameComponent_ColonyAtlas static cache to see our fresh GameComponent
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedGame", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, null);
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedCurrent", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, null);
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedComponentIndex", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, -1);
+
+            // Simulate a late-game Colony Atlas with 300 Development Notes spent (previously +$3600 per pawn including undead!)
+            var unlockedSet = (HashSet<string>)typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas)
+                .GetField("unlockedNodes", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(atlas)!;
+            var levelsDict = (Dictionary<string, int>)typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas)
+                .GetField("nodeLevels", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(atlas)!;
+            foreach (var node in TorannMagic.ColonyAtlas.ColonyAtlasGraph.AllNodes.Take(45))
+            {
+                if (node.Id == TorannMagic.ColonyAtlas.ColonyAtlasGraph.OriginId) continue;
+                unlockedSet.Add(node.Id);
+                levelsDict[node.Id] = Math.Min(node.MaxLevel, 3);
+            }
+            Set(atlas, "totalNotesSpent", 300);
+            Set(atlas, "cacheDirty", true);
+            Check.Equal(300, atlas.TotalNotesSpent, "High-level Colony Atlas has 300 Development Notes spent");
+
+            var wealthPart = new TorannMagic.ColonyAtlas.StatPart_ColonyAtlasWealth();
+
+            // Undead pawn with $0 MarketValue (or even $1750 prior value + TM_UndeadHD) MUST get +$0 from Atlas!
+            var undeadColonist = PawnWithComps(false, false);
+            Set(undeadColonist.pawn, "factionInt", playerFaction);
+            undeadColonist.pawn.health.hediffSet.hediffs.Add(HediffMaker.MakeHediff(TorannMagicDefOf.TM_UndeadHD, undeadColonist.pawn));
+
+            float undeadValZero = 0f;
+            wealthPart.TransformValue(StatRequest.For(undeadColonist.pawn), ref undeadValZero);
+            Check.Equal(0f, undeadValZero, "Undead pawn at $0 stays $0 (never inflated to $3500 by Colony Atlas)");
+
+            float undeadValNonZero = 1750f;
+            wealthPart.TransformValue(StatRequest.For(undeadColonist.pawn), ref undeadValNonZero);
+            Check.Equal(1750f, undeadValNonZero, "TM_UndeadHD pawn never receives Colony Atlas MarketValue bonus");
+            Check.Equal(true, wealthPart.ExplanationPart(StatRequest.For(undeadColonist.pawn)) == null,
+                "Undead pawn shows no Colony Atlas MarketValue explanation");
+
+            // Living colonist receives bounded soft-capped Atlas MarketValue (<= $450, not $3500+)
+            float livingBase = 1750f;
+            float livingVal = livingBase;
+            wealthPart.TransformValue(StatRequest.For(summoner.pawn), ref livingVal);
+            float addedLiving = livingVal - livingBase;
+            Check.Equal(true, addedLiving > 100f && addedLiving <= TorannMagic.ColonyAtlas.StatPart_ColonyAtlasWealth.MaxWealthPerColonist,
+                $"Living colonist Atlas wealth bonus is bounded ({addedLiving:0.#} <= {TorannMagic.ColonyAtlas.StatPart_ColonyAtlasWealth.MaxWealthPerColonist})");
+            Check.Equal(TorannMagic.ColonyAtlas.StatPart_ColonyAtlasWealth.MaxWealthPerColonist,
+                TorannMagic.ColonyAtlas.StatPart_ColonyAtlasWealth.ComputeWealthOffset(2000),
+                "Extreme 2000-note late-game Atlas caps strictly at MaxWealthPerColonist");
+        }
+        finally
+        {
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedGame", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, null);
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedCurrent", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, null);
+            typeof(TorannMagic.ColonyAtlas.GameComponent_ColonyAtlas).GetField("cachedComponentIndex", BindingFlags.Static | BindingFlags.NonPublic)!.SetValue(null, -1);
+            Set(typeof(Current), "rootInt", oldRoot);
+            Settings.Instance.newProgressionBeta = prevBeta;
+            ClassProgressionFeature.Enabled = prevFeature;
+        }
+    }
+
+    private static void BeaconCombatShield80EmitterPerimeterFastPathAndInterception(RuntimeFixture f)
+    {
+        using var sb = new VfxSandbox(f);
+        var oldRoot = Current.Root;
+        var odysseyFlag = typeof(ModsConfig).GetField("odysseyActive", BindingFlags.Static | BindingFlags.NonPublic)!;
+        bool oldOdyssey = (bool)odysseyFlag.GetValue(null)!;
+        try
+        {
+            odysseyFlag.SetValue(null, true);
+
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.info = new MapInfo { Size = new IntVec3(200, 1, 200) };
+            map.cellIndices = new CellIndices(map);
+            map.edificeGrid = new EdificeGrid(map);
+            map.thingGrid = new ThingGrid(map);
+            Set(sb.Game, "maps", new List<Map> { map });
+
+            var combatField = new TorannMagic.Odyssey.MapComponent_MagicalCombat(map);
+            var manaNet = new TorannMagic.Odyssey.MapComponent_ManaNetwork(map);
+            map.components = new List<MapComponent> { combatField, manaNet };
+
+            var playerFaction = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+            var hostileFaction = new Faction { def = new FactionDef { defName = "Pirate", permanentEnemy = true } };
+
+            int nextId = 81000;
+            Building MakeNode(int x, int z)
+            {
+                var d = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                d.defName = "TM_BeaconPerfNode";
+                d.size = new IntVec2(1, 1);
+                var b = new Building { def = d, thingIDNumber = ++nextId };
+                Set(b, "positionInt", new IntVec3(x, 0, z));
+                Set(b, "mapIndexOrState", (sbyte)0);
+                Set(b, "factionInt", playerFaction);
+                Set(b, "comps", new List<ThingComp>());
+                return b;
+            }
+
+            TComp AddComp<TComp, TProps>(Building b, Action<TProps>? configure = null)
+                where TComp : ThingComp, new()
+                where TProps : CompProperties, new()
+            {
+                var props = new TProps { compClass = typeof(TComp) };
+                configure?.Invoke(props);
+                var comp = new TComp { parent = b, props = props };
+                b.AllComps.Add(comp);
+                comp.Initialize(props);
+                return comp;
+            }
+
+            // Spawn 1 Combat Shield Generator at (20, 20) + 80 connected Mana Beacons along a perimeter chain (step = 3 cells <= Range 5)
+            var genBuilding = MakeNode(20, 20);
+            var combatComp = AddComp<TorannMagic.Odyssey.CompMagicalCombat, TorannMagic.Odyssey.CompProperties_MagicalCombat>(genBuilding, p =>
+            {
+                p.hitPoints = 1000f;
+                p.regenerationPerSecond = 25f;
+                p.manaPerHitPoint = 0.01f;
+                p.manaPerCellSecond = 0.0005f;
+                p.regenerationDelayTicks = 600;
+                p.rebootTicks = 1800;
+            });
+            var bufferComp = AddComp<TorannMagic.Odyssey.CompShieldManaBuffer, TorannMagic.Odyssey.CompProperties_ShieldManaBuffer>(genBuilding, p =>
+            {
+                p.manaCapacity = 100f;
+                p.maxTransfer = 10f;
+            });
+            Set(bufferComp, "storedMana", 100f);
+            var epComp = AddComp<TorannMagic.Odyssey.CompManaNetworkEndpoint, TorannMagic.Odyssey.CompProperties_ManaNetworkEndpoint>(genBuilding);
+            epComp.PostSpawnSetup(false);
+            combatComp.PostSpawnSetup(false);
+
+            var beaconBuildings = new List<Building>(80);
+            int bx = 20, bz = 20;
+            for (int i = 0; i < 80; i++)
+            {
+                if (i < 20) bx += 2;
+                else if (i < 40) bz += 2;
+                else if (i < 60) bx -= 2;
+                else bz -= 2;
+
+                var bb = MakeNode(bx, bz);
+                var beaconComp = AddComp<TorannMagic.Odyssey.CompManaBeacon, TorannMagic.Odyssey.CompProperties_ManaBeacon>(bb);
+                AddComp<TorannMagic.Odyssey.CompCrystalGlow, TorannMagic.Odyssey.CompProperties_CrystalGlow>(bb);
+                AddComp<TorannMagic.Odyssey.CompAnimatedBuildingLayer, TorannMagic.Odyssey.CompProperties_AnimatedBuildingLayer>(bb, p => p.texPath = "Buildings/ManaBeacon_Core");
+                beaconComp.PostSpawnSetup(false);
+                beaconBuildings.Add(bb);
+            }
+
+            var unconnectedBuilding = MakeNode(170, 170);
+
+            sb.SetTicks(60);
+            combatField.MapComponentTick();
+
+            // Verify all 80 beacons emit active shield coverage and unconnected building does not
+            for (int i = 0; i < beaconBuildings.Count; i++)
+                Check.Equal(true, combatField.CanEmit(beaconBuildings[i]), $"Beacon #{i} emits active combat shield");
+            Check.Equal(false, combatField.CanEmit(unconnectedBuilding), "Unconnected far building does not emit shield");
+
+            // Setup Selector to verify O(1) ShouldDrawEmitter fast path when empty, unrelated selected, or network beacon selected
+            var selectedObjects = new List<object>();
+            var root = (Root_Play)RuntimeHelpers.GetUninitializedObject(typeof(Root_Play));
+            var ui = (UIRoot_Play)RuntimeHelpers.GetUninitializedObject(typeof(UIRoot_Play));
+            var mapUi = (MapInterface)RuntimeHelpers.GetUninitializedObject(typeof(MapInterface));
+            var selector = (Selector)RuntimeHelpers.GetUninitializedObject(typeof(Selector));
+            Set(selector, "selected", selectedObjects);
+            root.uiRoot = ui;
+            ui.mapUI = mapUi;
+            mapUi.selector = selector;
+            Set(typeof(Current), "rootInt", root);
+
+            Check.Equal(false, combatField.ShouldDrawEmitter(beaconBuildings[40]), "ShouldDrawEmitter is false when nothing selected");
+            selectedObjects.Add(unconnectedBuilding);
+            Check.Equal(false, combatField.ShouldDrawEmitter(beaconBuildings[40]), "ShouldDrawEmitter is false when unrelated building selected");
+            selectedObjects.Clear();
+            selectedObjects.Add(beaconBuildings[10]);
+            Check.Equal(true, combatField.ShouldDrawEmitter(beaconBuildings[40]), "ShouldDrawEmitter is true across connected network when one beacon selected");
+
+            // Verify AABB-culled Inside & Entry ray-circle interception accuracy
+            Check.Equal(true, combatField.Covers(new Vector3(60.5f, 0f, 40.5f)), "Point near east beacon perimeter is covered");
+            Check.Equal(false, combatField.Covers(new Vector3(150.5f, 0f, 150.5f)), "Point outside 80-beacon AABB is not covered");
+
+            var raiderDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            raiderDef.defName = "HostileShooter";
+            var raider = new Building { def = raiderDef, thingIDNumber = ++nextId };
+            Set(raider, "factionInt", hostileFaction);
+            Set(playerFaction, "relations", new List<FactionRelation>
+            {
+                new FactionRelation { other = hostileFaction, kind = FactionRelationKind.Hostile }
+            });
+            Set(hostileFaction, "relations", new List<FactionRelation>
+            {
+                new FactionRelation { other = playerFaction, kind = FactionRelationKind.Hostile }
+            });
+
+            Check.Equal(false,
+                combatField.TryInterceptIncomingSegment(raider, new Vector3(160f, 0f, 160f), new Vector3(160f, 0f, 160f), new Vector3(150f, 0f, 150f), 5f, "far_miss", out _, out _),
+                "Shot outside 80-beacon AABB is fast-rejected");
+            Check.Equal(true,
+                combatField.TryInterceptIncomingSegment(raider, new Vector3(80f, 0f, 40.5f), new Vector3(80f, 0f, 40.5f), new Vector3(59f, 0f, 40.5f), 5f, "east_hit", out var crossing, out var interceptor),
+                "Hostile shot crossing east 80-beacon perimeter is intercepted");
+            Check.Same(genBuilding, interceptor, "Main shield generator absorbs intercepted perimeter shot");
+            Check.Equal(true, crossing.x > 60f && crossing.x <= 66f, "Crossing point sits cleanly on outer 5-cell beacon radius");
+        }
+        finally
+        {
+            Set(typeof(Current), "rootInt", oldRoot);
+            odysseyFlag.SetValue(null, oldOdyssey);
+        }
     }
 }

@@ -35,9 +35,15 @@ namespace TorannMagic.Odyssey
         {
         }
 
+        internal static MapComponent_MagicalCombat CombatField(Map map)
+            => map == null ? null : (MagicalFieldMapComponents.For(map)?.Combat ?? map.GetComponent<MapComponent_MagicalCombat>());
+
         public override void PostDraw()
         {
-            var field = parent.Map?.GetComponent<MapComponent_MagicalCombat>();
+            var selector = (Current.Root?.uiRoot as UIRoot_Play)?.mapUI?.selector;
+            if (selector == null || selector.NumSelected == 0)
+                return;
+            var field = CombatField(parent.Map);
             if (field == null || !field.ShouldDrawEmitter(parent))
                 return;
             if (ringMaterial == null)
@@ -76,7 +82,7 @@ namespace TorannMagic.Odyssey
         {
             if (!(__instance is CompMagicalCombatInterceptor))
                 return true;
-            __result = __instance.parent.Map?.GetComponent<MapComponent_MagicalCombat>()?.CanEmit(__instance.parent) ?? false;
+            __result = CompMagicalCombatInterceptor.CombatField(__instance.parent.Map)?.CanEmit(__instance.parent) ?? false;
             return false;
         }
     }
@@ -89,7 +95,7 @@ namespace TorannMagic.Odyssey
         {
             if (!(__instance is CompMagicalCombatInterceptor))
                 return true;
-            __result = projectile != null && (__instance.parent.Map?.GetComponent<MapComponent_MagicalCombat>()?.TryInterceptProjectile(__instance.parent, projectile, (Vector3)originField.GetValue(projectile), lastExactPos, newExactPos) ?? false);
+            __result = projectile != null && (CompMagicalCombatInterceptor.CombatField(__instance.parent.Map)?.TryInterceptProjectile(__instance.parent, projectile, (Vector3)originField.GetValue(projectile), lastExactPos, newExactPos) ?? false);
             return false;
         }
     }
@@ -102,7 +108,7 @@ namespace TorannMagic.Odyssey
             if (!(__instance is CompMagicalCombatInterceptor))
                 return true;
             // Native Bombardment explodes with Bomb.defaultDamage: charge that same nominal damage once.
-            __result = __instance.parent.Map?.GetComponent<MapComponent_MagicalCombat>()?.TryInterceptBombardment(__instance.parent, bombardment.instigator, projectile.targetCell, DamageDefOf.Bomb.defaultDamage, projectile) ?? false;
+            __result = CompMagicalCombatInterceptor.CombatField(__instance.parent.Map)?.TryInterceptBombardment(__instance.parent, bombardment.instigator, projectile.targetCell, DamageDefOf.Bomb.defaultDamage, projectile) ?? false;
             return false;
         }
     }

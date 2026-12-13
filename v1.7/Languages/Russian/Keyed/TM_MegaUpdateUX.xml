@@ -63,6 +63,8 @@
 
   <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>Переключение между поселенцами с классами</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>Автопереключение Гримуара при выборе другой пешки (нажмите, чтобы закрепить текущую)</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>Гримуар закреплён на текущей пешке (нажмите, чтобы включить автопереключение)</TM_Grimoire_AutoFollowPinnedTip>
   <TM_Grimoire_SearchHint>Поиск заклинаний и навыков...</TM_Grimoire_SearchHint>
   <TM_Grimoire_LearnedOnly>Изучено</TM_Grimoire_LearnedOnly>
   <TM_Grimoire_PlanMode>План ОН</TM_Grimoire_PlanMode>

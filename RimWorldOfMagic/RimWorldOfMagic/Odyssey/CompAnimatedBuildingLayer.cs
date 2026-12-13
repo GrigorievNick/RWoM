@@ -57,8 +57,37 @@ namespace TorannMagic.Odyssey
         private bool materialsLoaded;
         private float smoothedActivity = 1f;
         private int lastSampleTick = -1;
+        private Thing cachedCompOwner;
+        private int cachedCompCount = -1;
+        private CompCrystalGlow cachedGlow;
+        private CompPowerTrader cachedPower;
+        private CompRefuelable cachedRefuel;
 
         public CompProperties_AnimatedBuildingLayer Props => (CompProperties_AnimatedBuildingLayer)props;
+
+        private void EnsureSiblingComps()
+        {
+            var p = parent as ThingWithComps;
+            var comps = p?.AllComps;
+            int count = comps?.Count ?? 0;
+            if (ReferenceEquals(cachedCompOwner, parent) && cachedCompCount == count)
+                return;
+            cachedCompOwner = parent;
+            cachedCompCount = count;
+            cachedGlow = null;
+            cachedPower = null;
+            cachedRefuel = null;
+            if (comps == null) return;
+            for (int i = 0; i < count; i++)
+            {
+                switch (comps[i])
+                {
+                    case CompCrystalGlow gl: cachedGlow ??= gl; break;
+                    case CompPowerTrader pw: cachedPower ??= pw; break;
+                    case CompRefuelable rf: cachedRefuel ??= rf; break;
+                }
+            }
+        }
 
         private void EnsureMaterials()
         {
@@ -79,23 +108,23 @@ namespace TorannMagic.Odyssey
             if (parent is Building_GravEngine gravEngine && gravEngine.cooldownCompleteTick > Find.TickManager.TicksGame)
                 return 0f;
 
-            var glow = parent.GetComp<CompCrystalGlow>();
-            if (glow != null)
-                return Mathf.Clamp01(glow.Level);
+            EnsureSiblingComps();
+            if (cachedGlow != null)
+                return Mathf.Clamp01(cachedGlow.Level);
 
-            var power = parent.GetComp<CompPowerTrader>();
-            if (power != null)
-                return power.PowerOn ? 1f : 0f;
+            if (cachedPower != null)
+                return cachedPower.PowerOn ? 1f : 0f;
 
-            var refuel = parent.GetComp<CompRefuelable>();
-            if (refuel != null)
-                return refuel.HasFuel ? 1f : 0f;
+            if (cachedRefuel != null)
+                return cachedRefuel.HasFuel ? 1f : 0f;
 
             return 1f;
         }
 
         private float SampleActivity(int now)
         {
+            if (lastSampleTick == now && lastSampleTick >= 0)
+                return smoothedActivity;
             float target = TargetActivity();
             if (lastSampleTick < 0 || now < lastSampleTick)
             {

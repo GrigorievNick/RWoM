@@ -63,6 +63,8 @@
 
   <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>在拥有职业的殖民者之间切换</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>切换选中的殖民者时自动切换魔典（点击可锁定当前殖民者）</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>魔典已锁定当前殖民者（点击恢复跟随选中的殖民者）</TM_Grimoire_AutoFollowPinnedTip>
   <TM_Grimoire_SearchHint>搜索法术与技能...</TM_Grimoire_SearchHint>
   <TM_Grimoire_LearnedOnly>已学会</TM_Grimoire_LearnedOnly>
   <TM_Grimoire_PlanMode>规划点数</TM_Grimoire_PlanMode>

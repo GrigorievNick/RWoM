@@ -272,16 +272,18 @@ namespace TorannMagic
             Pawn nextBody = eligible[nextIdx];
             if (nextBody == null || nextBody == activeBody) return false;
 
-            if (nextBody.Spawned && nextBody.Map == Find.CurrentMap && Find.Selector != null)
+            var sel = SafeSelector;
+            if (nextBody.Spawned && nextBody.Map == Find.CurrentMap && sel != null)
             {
-                Find.Selector.ClearSelection();
-                Find.Selector.Select(nextBody, playSound: false, forceDesignatorDeselect: false);
+                sel.ClearSelection();
+                sel.Select(nextBody, playSound: false, forceDesignatorDeselect: false);
             }
 
             if (SpiritHostActivities.GrimoireOwner(nextBody) is Pawn spiritOwner && spiritOwner != nextBody)
-                OpenForHost(spiritOwner, nextBody);
+                BindPawn(spiritOwner, nextBody);
             else
-                OpenFor(nextBody);
+                BindPawn(nextBody, null);
+            CaptureObservedSelection();
             return true;
         }
 
@@ -292,11 +294,27 @@ namespace TorannMagic
                 : null;
             bool canSwitch = eligible != null && eligible.Count > 1;
 
-            float switcherW = canSwitch ? 62f : 0f;
+            float switcherW = canSwitch ? 92f : 30f;
             Text.Font = GameFont.Medium;
             Label(new Rect(rowRect.x, rowRect.y, rowRect.width - switcherW, rowRect.height),
                 "Grimoire", TextAnchor.MiddleLeft, Utils.TMIsekaiUI.HeaderGold);
             Text.Font = GameFont.Small;
+
+            Rect pinBtn = new Rect(rowRect.xMax - switcherW + 2f, rowRect.y + 3f, 26f, 24f);
+            Color prevColor = GUI.color;
+            GUI.color = followSelectedPawn ? new Color(0.55f, 0.92f, 0.65f) : new Color(0.95f, 0.78f, 0.35f);
+            if (Widgets.ButtonText(pinBtn, followSelectedPawn ? "⇄" : "📌"))
+            {
+                SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                followSelectedPawn = !followSelectedPawn;
+                CaptureObservedSelection();
+            }
+            GUI.color = prevColor;
+            TooltipHandler.TipRegion(pinBtn, UxTr(
+                followSelectedPawn ? "TM_Grimoire_AutoFollowTip" : "TM_Grimoire_AutoFollowPinnedTip",
+                followSelectedPawn
+                    ? "Auto-switch Grimoire when selecting another colonist (click to pin current pawn)"
+                    : "Grimoire pinned to current pawn (click to auto-follow selected colonist)"));
 
             if (canSwitch)
             {

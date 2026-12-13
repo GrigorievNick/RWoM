@@ -37,8 +37,15 @@ namespace TorannMagic
             };
         }
 
+        public override void WindowUpdate()
+        {
+            base.WindowUpdate();
+            SyncWithSelectedPawnIfChanged();
+        }
+
         public override void DoWindowContents(Rect inRect)
         {
+            SyncWithSelectedPawnIfChanged();
             if (pawn == null || pawn.Destroyed ||
                 (possessionHost != null && SpiritHostActivities.GrimoireOwner(possessionHost) != pawn)) { Close(); return; }
             EnsureFilters();

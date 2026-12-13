@@ -63,6 +63,8 @@
 
   <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>Alternar entre colonos com classe</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>Alternar automaticamente o Grimório ao selecionar outro colono (clique para fixar o atual)</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>Grimório fixado no colono atual (clique para seguir o colono selecionado)</TM_Grimoire_AutoFollowPinnedTip>
   <TM_Grimoire_SearchHint>Buscar magias e melhorias...</TM_Grimoire_SearchHint>
   <TM_Grimoire_LearnedOnly>Aprendidas</TM_Grimoire_LearnedOnly>
   <TM_Grimoire_PlanMode>Plano PH</TM_Grimoire_PlanMode>

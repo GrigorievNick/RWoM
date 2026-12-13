@@ -246,6 +246,7 @@ namespace TorannMagic.Odyssey
             readonly Faction faction;
             readonly IntVec3 position;
             readonly Rot4 rotation;
+            readonly CompManaNetworkEndpoint endpoint;
             readonly ManaNetworkMode manaMode, fuelMode;
             public Placement(Thing thing)
             {
@@ -254,7 +255,7 @@ namespace TorannMagic.Odyssey
                 faction = thing.Faction;
                 position = thing.Position;
                 rotation = thing.Rotation;
-                var endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
+                endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
                 if (endpoint != null)
                 {
                     manaMode = endpoint.ManaMode;
@@ -268,7 +269,6 @@ namespace TorannMagic.Odyssey
                 {
                     if (!thing.Spawned || thing.Destroyed || thing.Map != map || thing.Faction != faction || thing.Position != position || thing.Rotation != rotation)
                         return false;
-                    var endpoint = thing.TryGetComp<CompManaNetworkEndpoint>();
                     return endpoint == null || (endpoint.ManaMode == manaMode && endpoint.FuelMode == fuelMode);
                 }
             }
