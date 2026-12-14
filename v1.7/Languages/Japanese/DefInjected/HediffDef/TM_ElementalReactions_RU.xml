@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ElementalPrimerHD.label>元素共鳴</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>残留する元素エネルギーが対象を満たし、複合属性の呪文反応を引き起こす準備が整っている。</TM_ElementalPrimerHD.description>
+  <TM_Reaction_ThermalShockHD.label>熱衝撃</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>炎と氷の急激な熱反応によって装甲が脆くなり、組織が焼灼された状態。</TM_Reaction_ThermalShockHD.description>
+  <TM_Reaction_EclipseHD.label>黄昏の蝕</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>光と影の魔力の眩い衝突により、視覚と照準が損なわれている。</TM_Reaction_EclipseHD.description>
+  <TM_Reaction_CrimsonShatterHD.label>紅の砕氷</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>血と氷の反応で結晶化した血の破片が動きを阻害している。</TM_Reaction_CrimsonShatterHD.description>
+  <TM_Reaction_WildfireHD.label>秘術の野火</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>自然と炎の反応により、制御された翠琥珀の胞子が対象を焼き続けている。</TM_Reaction_WildfireHD.description>
+</LanguageData>

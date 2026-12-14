@@ -29,6 +29,8 @@ namespace TorannMagic.Implants
                 if (rawMarketVal >= 1450f) return true;
                 if (ImplantThingDef.defName != null && ImplantThingDef.defName.IndexOf("Sovereign", StringComparison.OrdinalIgnoreCase) >= 0)
                     return true;
+                if (string.Equals(ImplantThingDef.defName, "TM_LeylineHeart", StringComparison.Ordinal))
+                    return true;
                 if (ImplantThingDef.defName != null && ImplantThingDef.defName.IndexOf("Archotech", StringComparison.OrdinalIgnoreCase) >= 0)
                     return true;
                 return false;
@@ -380,6 +382,94 @@ namespace TorannMagic.Implants
                     receiver.inventory.innerContainer.TryAdd(refunded);
                 }
             }
+        }
+
+        private static readonly string[] SovereignImplantDefNames =
+        {
+            "TM_SovereignMageArm",
+            "TM_SovereignStriderLeg",
+            "TM_SovereignOculus",
+            "TM_SovereignSpine",
+            "TM_LeylineHeart"
+        };
+
+        private static readonly string[] NonSovereignImplantDefNames =
+        {
+            "TM_RunicMageArm",
+            "TM_AetherMageArm",
+            "TM_RunicStriderLeg",
+            "TM_AetherStriderLeg",
+            "TM_ArcaneOculus",
+            "TM_RunicSpine",
+            "TM_RunicHeart",
+            "TM_AetherLung",
+            "TM_AlchemicalLiver",
+            "TM_PurifierKidney"
+        };
+
+        public static bool TryRepairLegacySovereignFilter(ThingFilter filter)
+        {
+            if (filter == null) return false;
+            ThingDef arcaneOculus = DefDatabase<ThingDef>.GetNamedSilentFail("TM_ArcaneOculus");
+            if (arcaneOculus == null || !filter.Allows(arcaneOculus))
+                return false;
+
+            var nonSovereign = new List<ThingDef>();
+            for (int i = 0; i < NonSovereignImplantDefNames.Length; i++)
+            {
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(NonSovereignImplantDefNames[i]);
+                if (td != null) nonSovereign.Add(td);
+            }
+            if (nonSovereign.Count == 0 || !nonSovereign.All(filter.Allows))
+                return false;
+
+            var sovereign = new List<ThingDef>();
+            for (int i = 0; i < SovereignImplantDefNames.Length; i++)
+            {
+                ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(SovereignImplantDefNames[i]);
+                if (td != null) sovereign.Add(td);
+            }
+            if (sovereign.Count == 0 || sovereign.Any(filter.Allows))
+                return false;
+
+            for (int i = 0; i < sovereign.Count; i++)
+                filter.SetAllow(sovereign[i], true);
+            return true;
+        }
+
+        public static int RepairLegacySovereignStockpileFilters(Map map)
+        {
+            if (map == null) return 0;
+            int repaired = 0;
+            var seen = new HashSet<ThingFilter>();
+
+            var groups = map.haulDestinationManager?.AllGroupsListForReading;
+            if (groups != null)
+            {
+                for (int i = 0; i < groups.Count; i++)
+                {
+                    SlotGroup sg = groups[i];
+                    ThingFilter f = (sg?.parent as IStoreSettingsParent)?.GetStoreSettings()?.filter ?? sg?.Settings?.filter;
+                    if (f != null && seen.Add(f) && TryRepairLegacySovereignFilter(f))
+                        repaired++;
+                }
+            }
+
+            var zones = map.zoneManager?.AllZones;
+            if (zones != null)
+            {
+                for (int i = 0; i < zones.Count; i++)
+                {
+                    if (zones[i] is IStoreSettingsParent sp)
+                    {
+                        ThingFilter f = sp.GetStoreSettings()?.filter;
+                        if (f != null && seen.Add(f) && TryRepairLegacySovereignFilter(f))
+                            repaired++;
+                    }
+                }
+            }
+
+            return repaired;
         }
     }
 }

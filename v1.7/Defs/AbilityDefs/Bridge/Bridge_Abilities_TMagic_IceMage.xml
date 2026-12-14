@@ -193,7 +193,7 @@ Recharge time: 12s
 Range: 28
 Shots: 1</description>
     <spellId>rwom.tm_frostray</spellId>
-    <iconPath>Spells/FrostRay</iconPath>
+    <iconPath>UI/tm_frostray</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -231,7 +231,7 @@ Recharge time: 10s
 Range: 30
 Shots: 1</description>
     <spellId>rwom.tm_frostray_i</spellId>
-    <iconPath>Spells/FrostRay</iconPath>
+    <iconPath>UI/tm_frostray</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -269,7 +269,7 @@ Recharge time: 8s
 Range: 32
 Shots: 2</description>
     <spellId>rwom.tm_frostray_ii</spellId>
-    <iconPath>Spells/FrostRay</iconPath>
+    <iconPath>UI/tm_frostray</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -307,7 +307,7 @@ Recharge time: 8s
 Range: 34
 Shots: 3</description>
     <spellId>rwom.tm_frostray_iii</spellId>
-    <iconPath>Spells/FrostRay</iconPath>
+    <iconPath>UI/tm_frostray</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -341,7 +341,7 @@ Shots: 3</description>
     <label>Snowball</label>
     <description>Launch a massive ball of ice and snow that damages and freezes a large area upon impact.</description>
     <spellId>rwom.tm_snowball</spellId>
-    <iconPath>Spells/Snowball</iconPath>
+    <iconPath>UI/tm_snowball</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility</verbClass>
@@ -375,7 +375,7 @@ Shots: 3</description>
     <label>Icebolt</label>
     <description>Launches a bolt of ice specially created to shatter into glass-like shards upon impact, causing damage and severe bleeding.</description>
     <spellId>rwom.tm_icebolt</spellId>
-    <iconPath>Spells/Icebolt</iconPath>
+    <iconPath>UI/tm_icebolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility</verbClass>

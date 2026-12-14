@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImportedElementChoice>昇華する属性を選択</TM_ImportedElementChoice>
+  <TM_ImportedElementChoiceHint>すでに両属性の奥義を習得しています。どちらの系統を「昇華」扱いとするか選択してください（両方の呪文はそのまま保持され、捧げ物も不要です）。</TM_ImportedElementChoiceHint>
+</LanguageData>

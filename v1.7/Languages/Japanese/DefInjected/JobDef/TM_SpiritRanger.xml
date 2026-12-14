@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCastAnimalFriend.reportString>TargetBと絆を結んでいる。</TM_SpiritCastAnimalFriend.reportString>
+  <TM_SpiritCastPoisonTrap.reportString>TargetAに毒罠を仕掛けている。</TM_SpiritCastPoisonTrap.reportString>
+  <TM_SpiritCastSafeTrail.reportString>TargetBへの安全なる獣道を印している。</TM_SpiritCastSafeTrail.reportString>
+  <TM_SpiritArrowStorm.reportString>TargetBへ矢の嵐を放っている。</TM_SpiritArrowStorm.reportString>
+</LanguageData>

@@ -48,7 +48,7 @@ Level 1: Moving +15%, Manipulation +15%
 Level 2: Moving +20%, Manipulation +20%, Breathing +10%
 Level 3: Moving +25%, Manipulation +25%, Breathing +15%, Blood pumping +10%, Blood filtration +10%</description>
     <spellId>rwom.tm_bladeart</spellId>
-    <iconPath>UI/bodytraining</iconPath>
+    <iconPath>UI/tm_bladeart</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_BladeArt</verbClass>

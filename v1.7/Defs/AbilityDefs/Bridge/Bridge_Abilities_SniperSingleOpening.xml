@@ -5,7 +5,7 @@
     <label>single opening</label>
     <description>Aim for five seconds, then fire three ordinary bullets at one enemy over nine seconds. Each deals 120% weapon damage. Moving, changing weapon or losing sight ends the sequence. Range is capped at 45 cells. The shooter takes 20% more incoming damage while aiming.</description>
     <spellId>rwom.tm_snipersingleopening</spellId>
-    <iconPath>UI/headshot</iconPath>
+    <iconPath>UI/tm_snipersingleopening</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_SniperSingleOpening</verbClass>

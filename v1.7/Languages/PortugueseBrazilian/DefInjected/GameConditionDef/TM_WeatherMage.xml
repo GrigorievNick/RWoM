@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>Chuva Fértil</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>As plantas expostas ao ar livre crescem mais rápido e prosperam sob esta chuva mágica.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>Frente Quente</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>Uma frente quente mágica eleva a temperatura externa neste mapa.</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>Frente Fria</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>Uma frente fria mágica reduz a temperatura externa neste mapa.</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>Aurora arcana</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>Correntes etéreas ondulam pela aurora, acelerando a recuperação de mana e o aprendizado dos magos aliados.</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>Céu Santuário</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>Uma cúpula atmosférica Ascendida modera temperaturas externas extremas, nutre as plantações e fortalece os magos aliados.</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

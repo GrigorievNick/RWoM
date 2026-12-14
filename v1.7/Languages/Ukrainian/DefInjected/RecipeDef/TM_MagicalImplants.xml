@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InstallRunicMageArm.label>встановити рунну маго-руку</TM_InstallRunicMageArm.label>
+  <TM_InstallRunicMageArm.description>Хірургічно встановити рунну маго-руку.</TM_InstallRunicMageArm.description>
+  <TM_InstallRunicMageArm.jobString>Встановлює рунну маго-руку.</TM_InstallRunicMageArm.jobString>
+  <TM_InstallAetherMageArm.label>встановити ефірну маго-руку</TM_InstallAetherMageArm.label>
+  <TM_InstallAetherMageArm.description>Хірургічно встановити ефірну маго-руку.</TM_InstallAetherMageArm.description>
+  <TM_InstallAetherMageArm.jobString>Встановлює ефірну маго-руку.</TM_InstallAetherMageArm.jobString>
+  <TM_InstallSovereignMageArm.label>встановити суверенну аркаллеум-руку</TM_InstallSovereignMageArm.label>
+  <TM_InstallSovereignMageArm.description>Хірургічно встановити суверенну аркаллеум-руку.</TM_InstallSovereignMageArm.description>
+  <TM_InstallSovereignMageArm.jobString>Встановлює суверенну аркаллеум-руку.</TM_InstallSovereignMageArm.jobString>
+  <TM_InstallRunicStriderLeg.label>встановити рунну ногу мандрівника</TM_InstallRunicStriderLeg.label>
+  <TM_InstallRunicStriderLeg.description>Хірургічно встановити рунну ногу мандрівника.</TM_InstallRunicStriderLeg.description>
+  <TM_InstallRunicStriderLeg.jobString>Встановлює рунну ногу мандрівника.</TM_InstallRunicStriderLeg.jobString>
+  <TM_InstallAetherStriderLeg.label>встановити ефірну ногу мандрівника</TM_InstallAetherStriderLeg.label>
+  <TM_InstallAetherStriderLeg.description>Хірургічно встановити ефірну ногу мандрівника.</TM_InstallAetherStriderLeg.description>
+  <TM_InstallAetherStriderLeg.jobString>Встановлює ефірну ногу мандрівника.</TM_InstallAetherStriderLeg.jobString>
+  <TM_InstallSovereignStriderLeg.label>встановити суверенну ногу мандрівника</TM_InstallSovereignStriderLeg.label>
+  <TM_InstallSovereignStriderLeg.description>Хірургічно встановити суверенну ногу мандрівника.</TM_InstallSovereignStriderLeg.description>
+  <TM_InstallSovereignStriderLeg.jobString>Встановлює суверенну ногу мандрівника.</TM_InstallSovereignStriderLeg.jobString>
+  <TM_InstallArcaneOculus.label>встановити око провидця</TM_InstallArcaneOculus.label>
+  <TM_InstallArcaneOculus.description>Хірургічно встановити око провидця.</TM_InstallArcaneOculus.description>
+  <TM_InstallArcaneOculus.jobString>Встановлює око провидця.</TM_InstallArcaneOculus.jobString>
+  <TM_InstallSovereignOculus.label>встановити суверенне око провидця</TM_InstallSovereignOculus.label>
+  <TM_InstallSovereignOculus.description>Хірургічно встановити суверенне око провидця.</TM_InstallSovereignOculus.description>
+  <TM_InstallSovereignOculus.jobString>Встановлює суверенне око провидця.</TM_InstallSovereignOculus.jobString>
+  <TM_InstallRunicSpine.label>встановити рунний хребет</TM_InstallRunicSpine.label>
+  <TM_InstallRunicSpine.description>Хірургічно встановити рунний хребет.</TM_InstallRunicSpine.description>
+  <TM_InstallRunicSpine.jobString>Встановлює рунний хребет.</TM_InstallRunicSpine.jobString>
+  <TM_InstallSovereignSpine.label>встановити суверенний лей-хребет</TM_InstallSovereignSpine.label>
+  <TM_InstallSovereignSpine.description>Хірургічно встановити суверенний лей-хребет.</TM_InstallSovereignSpine.description>
+  <TM_InstallSovereignSpine.jobString>Встановлює суверенний лей-хребет.</TM_InstallSovereignSpine.jobString>
+  <TM_InstallRunicHeart.label>встановити рунне мана-серце</TM_InstallRunicHeart.label>
+  <TM_InstallRunicHeart.description>Хірургічно встановити рунне мана-серце.</TM_InstallRunicHeart.description>
+  <TM_InstallRunicHeart.jobString>Встановлює рунне мана-серце.</TM_InstallRunicHeart.jobString>
+  <TM_InstallLeylineHeart.label>встановити мана-серце лей-лінії</TM_InstallLeylineHeart.label>
+  <TM_InstallLeylineHeart.description>Хірургічно встановити мана-серце лей-лінії.</TM_InstallLeylineHeart.description>
+  <TM_InstallLeylineHeart.jobString>Встановлює мана-серце лей-лінії.</TM_InstallLeylineHeart.jobString>
+  <TM_InstallAetherLung.label>встановити ефірну легеню</TM_InstallAetherLung.label>
+  <TM_InstallAetherLung.description>Хірургічно встановити ефірну легеню.</TM_InstallAetherLung.description>
+  <TM_InstallAetherLung.jobString>Встановлює ефірну легеню.</TM_InstallAetherLung.jobString>
+  <TM_InstallAlchemicalLiver.label>встановити алхімічну печінку</TM_InstallAlchemicalLiver.label>
+  <TM_InstallAlchemicalLiver.description>Хірургічно встановити алхімічну печінку.</TM_InstallAlchemicalLiver.description>
+  <TM_InstallAlchemicalLiver.jobString>Встановлює алхімічну печінку.</TM_InstallAlchemicalLiver.jobString>
+  <TM_InstallPurifierKidney.label>встановити очисну нирку</TM_InstallPurifierKidney.label>
+  <TM_InstallPurifierKidney.description>Хірургічно встановити очисну нирку.</TM_InstallPurifierKidney.description>
+  <TM_InstallPurifierKidney.jobString>Встановлює очисну нирку.</TM_InstallPurifierKidney.jobString>
+</LanguageData>

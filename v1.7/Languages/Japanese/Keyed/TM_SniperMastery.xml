@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SniperMasteryHint>{0}を習得するには、いずれかのルートを完了してください。敵対ポーンに「装甲破砕弾」を命中させるか、研究設備で作業を行ってください。研究シフトはゲーム内時間1時間の研究で1回分となり、途中で中断しても累計されます。</TM_SniperMasteryHint>
+  <TM_SniperMasteryHits>装甲破砕弾の命中: {0}/{1}</TM_SniperMasteryHits>
+  <TM_SniperMasteryResearch>研究シフト完了: {0}/{1}</TM_SniperMasteryResearch>
+  <TM_SniperMasteryPartial>次のシフト進行度: {0}%</TM_SniperMasteryPartial>
+  <TM_SniperMasteryClaim>スナイパーの達人技を習得</TM_SniperMasteryClaim>
+  <TM_SniperMasteryLearned>達人技を習得しました: {0}。</TM_SniperMasteryLearned>
+</LanguageData>

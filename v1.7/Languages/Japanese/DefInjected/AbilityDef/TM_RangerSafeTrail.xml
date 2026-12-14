@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_RangerSafeTrail.label>安全なる獣道</TM_Bridge_RangerSafeTrail.label>
+  <TM_Bridge_RangerSafeTrail.description>視界内の通行可能なルートを最大8セルにわたり8秒間マークする。最初に踏み入れた味方2人はルート上の移動速度が15%上昇する。閉じた扉や障害物があると道は途切れる。基本消費スタミナ：20%。クールダウン：40秒。</TM_Bridge_RangerSafeTrail.description>
+</LanguageData>

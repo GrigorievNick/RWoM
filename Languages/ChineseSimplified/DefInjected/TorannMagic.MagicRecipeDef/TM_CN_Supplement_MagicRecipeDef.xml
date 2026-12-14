@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_ArcaneAugmentationMR.description>为多名殖民者施加多重奥术增益效果。
+施法者人数：3
+最大目标数：10
+法力消耗：每人40
+失败概率：15%
+失败反噬：6</TM_ArcaneAugmentationMR.description>
+  <TM_ArcaneAugmentationMR.jobString>正在施加奥术增幅</TM_ArcaneAugmentationMR.jobString>
+  <TM_ArcaneAugmentationMR.label>附魔仪式：奥术增幅</TM_ArcaneAugmentationMR.label>
+  <TM_ArcaneInspirationMR.description>在奥术启示中探寻灵感。
+施法者人数：1
+法力消耗：每人50
+失败概率：15%
+失败反噬：6</TM_ArcaneInspirationMR.description>
+  <TM_ArcaneInspirationMR.jobString>正在潜心探寻奥术启示</TM_ArcaneInspirationMR.jobString>
+  <TM_ArcaneInspirationMR.label>附魔仪式：奥术灵感</TM_ArcaneInspirationMR.label>
+  <TM_BeastialRageMR.description>激怒地图上的掠食野兽，并将它们的狂怒引向你的敌人。
+施法者人数：2
+法力消耗：每人40
+失败概率：35%
+失败反噬：10</TM_BeastialRageMR.description>
+  <TM_BeastialRageMR.jobString>正在激怒掠食野兽</TM_BeastialRageMR.jobString>
+  <TM_BeastialRageMR.label>附魔仪式：猛兽狂怒</TM_BeastialRageMR.label>
+  <TM_BlightWildlifeMR.description>令地图上所有野生动物感染瘟疫。
+施法者人数：3
+法力消耗：每人40
+失败概率：15%
+失败反噬：6</TM_BlightWildlifeMR.description>
+  <TM_BlightWildlifeMR.jobString>正在诅咒野生动物</TM_BlightWildlifeMR.jobString>
+  <TM_BlightWildlifeMR.label>附魔仪式：野兽瘟疫</TM_BlightWildlifeMR.label>
+  <TM_CallOfTheWildMR.description>吸引野生动物迁入此地。
+施法者人数：2
+法力消耗：每人60
+失败概率：20%
+失败反噬：12</TM_CallOfTheWildMR.description>
+  <TM_CallOfTheWildMR.jobString>正在引导事件气运</TM_CallOfTheWildMR.jobString>
+  <TM_CallOfTheWildMR.label>变化仪式：野性呼唤</TM_CallOfTheWildMR.label>
+  <TM_ColdSnapMR.description>令整张地图笼罩在寒潮之中。
+施法者人数：3
+法力消耗：每人50
+失败概率：5%
+失败反噬：0</TM_ColdSnapMR.description>
+  <TM_ColdSnapMR.jobString>正在唤来寒潮</TM_ColdSnapMR.jobString>
+  <TM_ColdSnapMR.label>变化仪式：寒潮降临</TM_ColdSnapMR.label>
+  <TM_CreateGiantSkeletonMR.description>用一堆尸体拼合并唤醒一具巨型骷髅；它将在5天内保卫殖民地，直至被摧毁。
+施法者人数：4
+法力消耗：每人50
+失败概率：25%
+失败反噬：12</TM_CreateGiantSkeletonMR.description>
+  <TM_CreateGiantSkeletonMR.jobString>正在唤醒巨型骷髅</TM_CreateGiantSkeletonMR.jobString>
+  <TM_CreateGiantSkeletonMR.label>咒法仪式：巨型骷髅</TM_CreateGiantSkeletonMR.label>
+  <TM_CreateSkeletonMR.description>用一具尸体唤醒一名骷髅兵；它将在5天内保卫殖民地，直至被摧毁。
+施法者人数：1
+法力消耗：每人50
+失败概率：10%
+失败反噬：8</TM_CreateSkeletonMR.description>
+  <TM_CreateSkeletonMR.jobString>正在唤醒骷髅兵</TM_CreateSkeletonMR.jobString>
+  <TM_CreateSkeletonMR.label>咒法仪式：骷髅兵</TM_CreateSkeletonMR.label>
+  <TM_DivineBlessingMR.description>祈求至高神力垂怜饱受病痛折磨的角色。
+施法者人数：3
+法力消耗：每人60
+失败概率：40%
+失败反噬：0</TM_DivineBlessingMR.description>
+  <TM_DivineBlessingMR.jobString>正在祈求神圣祝福</TM_DivineBlessingMR.jobString>
+  <TM_DivineBlessingMR.label>附魔仪式：神圣祝福</TM_DivineBlessingMR.label>
+  <TM_HealingRainMR.description>降下甘霖，以治愈之雨洗礼整张地图。
+施法者人数：1
+法力消耗：每人60
+失败概率：20%
+失败反噬：10</TM_HealingRainMR.description>
+  <TM_HealingRainMR.jobString>正在凝聚治愈之雨</TM_HealingRainMR.jobString>
+  <TM_HealingRainMR.label>变化仪式：治愈之雨</TM_HealingRainMR.label>
+  <TM_HeatWaveMR.description>令整张地图笼罩在热浪之中。
+施法者人数：3
+法力消耗：每人50
+失败概率：5%
+失败反噬：0</TM_HeatWaveMR.description>
+  <TM_HeatWaveMR.jobString>正在唤来热浪</TM_HeatWaveMR.jobString>
+  <TM_HeatWaveMR.label>变化仪式：热浪来袭</TM_HeatWaveMR.label>
+  <TM_MeteorFallMR.description>牵引多颗陨石坠落在附近区域。
+施法者人数：3
+法力消耗：每人60
+失败概率：15%
+失败反噬：0</TM_MeteorFallMR.description>
+  <TM_MeteorFallMR.jobString>正在召唤陨石群</TM_MeteorFallMR.jobString>
+  <TM_MeteorFallMR.label>咒法仪式：牵引陨石</TM_MeteorFallMR.label>
+  <TM_NameWindMR.description>在接下来数日内令整张地图刮起强劲疾风。
+施法者人数：1
+法力消耗：每人40
+失败概率：10%
+失败反噬：6</TM_NameWindMR.description>
+  <TM_NameWindMR.jobString>正在呼唤狂风</TM_NameWindMR.jobString>
+  <TM_NameWindMR.label>变化仪式：风之真名</TM_NameWindMR.label>
+  <TM_NaturesGiftMR.description>引发随机的自然事件。
+施法者人数：3
+法力消耗：每人40
+失败概率：25%
+失败反噬：12</TM_NaturesGiftMR.description>
+  <TM_NaturesGiftMR.jobString>正在引导事件气运</TM_NaturesGiftMR.jobString>
+  <TM_NaturesGiftMR.label>变化仪式：自然馈赠</TM_NaturesGiftMR.label>
+  <TM_PsychicSootheMR.description>释放抚慰人心的心灵波动。
+施法者人数：3
+法力消耗：每人50
+失败概率：25%
+失败反噬：10</TM_PsychicSootheMR.description>
+  <TM_PsychicSootheMR.jobString>正在构筑心灵抚慰波</TM_PsychicSootheMR.jobString>
+  <TM_PsychicSootheMR.label>变化仪式：心灵抚慰</TM_PsychicSootheMR.label>
+  <TM_RuunbledMR.description>召唤一件秘法神兵。
+施法者人数：3
+法力消耗：每人60
+失败概率：50%
+失败反噬：10</TM_RuunbledMR.description>
+  <TM_RuunbledMR.jobString>正在召唤秘法武器</TM_RuunbledMR.jobString>
+  <TM_RuunbledMR.label>咒法仪式：秘法武器</TM_RuunbledMR.label>
+  <TM_SummonDemonMR.description>唤来一名强大的恶魔强敌迎战。
+施法者人数：6
+法力消耗：每人40
+失败概率：20%
+失败反噬：20</TM_SummonDemonMR.description>
+  <TM_SummonDemonMR.jobString>正在召唤恶魔</TM_SummonDemonMR.jobString>
+  <TM_SummonDemonMR.label>咒法仪式：召唤恶魔 *挑战*</TM_SummonDemonMR.label>
+  <TM_SummonSpiritMR.description>召唤一道游荡的灵体。
+施法者人数：3
+法力消耗：每人40
+失败概率：25%
+失败反噬：15</TM_SummonSpiritMR.description>
+  <TM_SummonSpiritMR.jobString>正在召唤灵体</TM_SummonSpiritMR.jobString>
+  <TM_SummonSpiritMR.label>咒法仪式：附身灵体</TM_SummonSpiritMR.label>
+  <TM_SummonWanderingLichMR.description>吸引一名游荡巫妖的注意并将其引至此地。
+施法者人数：6
+法力消耗：每人40
+失败概率：20%
+失败反噬：20</TM_SummonWanderingLichMR.description>
+  <TM_SummonWanderingLichMR.jobString>正在召唤巫妖</TM_SummonWanderingLichMR.jobString>
+  <TM_SummonWanderingLichMR.label>咒法仪式：召唤游荡巫妖 *挑战*</TM_SummonWanderingLichMR.label>
+  <TM_TerrestrialBeaconMR.description>偏转天外坠落物的飞行轨迹，使其降落在附近。
+施法者人数：2
+法力消耗：每人60
+失败概率：25%
+失败反噬：12</TM_TerrestrialBeaconMR.description>
+  <TM_TerrestrialBeaconMR.jobString>正在引导事件气运</TM_TerrestrialBeaconMR.jobString>
+  <TM_TerrestrialBeaconMR.label>变化仪式：大地信标</TM_TerrestrialBeaconMR.label>
+
+</LanguageData>

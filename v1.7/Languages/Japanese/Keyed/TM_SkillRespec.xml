@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>振り直し</TM_Respec_Btn>
+  <TM_Respec_Tooltip>消費した{0}のスキル強化をすべてリセットし、{1} SPを返還します。レベル、経験値、クラス段階、試練、習得済みアビリティは維持されます。</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>{0}が消費した{1}のスキル強化をすべてリセットし、{2} SPを返還しますか？
+
+レベル、経験値、クラス段階、達成済みの試練、および解放済み・巻物で習得したアビリティはすべて維持されます。</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}：{2}のスキルポイントを {1} SP 返還しました。</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>返還できる消費済みスキルポイントがありません。</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>徴兵中、ダウン中、詠唱中、または精神崩壊中はスキルポイントをリセットできません。</TM_Respec_UnavailableCombat>
+</LanguageData>

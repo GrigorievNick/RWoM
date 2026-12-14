@@ -4,12 +4,12 @@
   <TM_ProgressionWeatherMasteryTrial>Conjure Frente Quente e Frente Fria com sucesso e depois leia o tomo de mestre.</TM_ProgressionWeatherMasteryTrial>
   <TM_ProgressionWeatherUnavailable>As condições atuais do mapa impedem este feitiço.</TM_ProgressionWeatherUnavailable>
   <TM_ProgressionWeatherTrialProgress>Feitiços conjurados com sucesso {0}/2</TM_ProgressionWeatherTrialProgress>
-  <TM_ProgressionWeatherAttunementHint>Peaceful alternative: at a large magic circle, complete a barometric attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionWeatherAttunementHint>
-  <TM_ProgressionWeatherAttunementAction>weather mage attunement: 100 silver, 1 hour (peaceful trial)</TM_ProgressionWeatherAttunementAction>
-  <TM_ProgressionWeatherAttunementNeedsOffering>Requires a reachable stack of at least 100 silver, or 100 silver already carried.</TM_ProgressionWeatherAttunementNeedsOffering>
-  <TM_ProgressionWeatherAscensionRequirements>Requires a Master weather mage, a large magic circle, and one Gem of Arcane Insight. The ritual takes one game hour; completion consumes the gem, unlocks Sovereign Sky, and allows inscribing master weather tomes.</TM_ProgressionWeatherAscensionRequirements>
-  <TM_ProgressionWeatherAscensionAction>Ascend as weather mage</TM_ProgressionWeatherAscensionAction>
-  <TM_ProgressionWeatherAscensionNeedsOffering>A Gem of Arcane Insight must be reachable or already carried.</TM_ProgressionWeatherAscensionNeedsOffering>
+  <TM_ProgressionWeatherAttunementHint>Alternativa pacífica: em um círculo mágico grande, conclua um exercício de sintonia barométrica por 100 de prata e uma hora de jogo. Conclui a prova atual, mas não substitui o livro nem avança a etapa.</TM_ProgressionWeatherAttunementHint>
+  <TM_ProgressionWeatherAttunementAction>sintonia de mago do clima: 100 de prata, 1 hora (prova pacífica)</TM_ProgressionWeatherAttunementAction>
+  <TM_ProgressionWeatherAttunementNeedsOffering>Requer uma pilha acessível com pelo menos 100 de prata ou 100 de prata já carregadas.</TM_ProgressionWeatherAttunementNeedsOffering>
+  <TM_ProgressionWeatherAscensionRequirements>Requer um mago do clima Mestre, um círculo mágico grande e uma Pedra da perspicácia mágica. O ritual leva uma hora de jogo; a conclusão consome a pedra, desbloqueia Céu Soberano e permite escrever tomos de mestre do clima.</TM_ProgressionWeatherAscensionRequirements>
+  <TM_ProgressionWeatherAscensionAction>Ascender como mago do clima</TM_ProgressionWeatherAscensionAction>
+  <TM_ProgressionWeatherAscensionNeedsOffering>Uma Pedra da perspicácia mágica deve estar acessível ou já carregada.</TM_ProgressionWeatherAscensionNeedsOffering>
   <TM_WeatherDismissFrontLabel>Encerrar frente mágica</TM_WeatherDismissFrontLabel>
   <TM_WeatherDismissFrontDesc>Dissipa {0} ({1} °C) e restaura a temperatura externa neutra.</TM_WeatherDismissFrontDesc>
   <TM_WeatherFrontDismissed>{0} dissipou a frente mágica e restaurou o clima neutro.</TM_WeatherFrontDismissed>
@@ -21,48 +21,48 @@
   <TM_WeatherFrontTier_2>Reforçada</TM_WeatherFrontTier_2>
   <TM_WeatherFrontTier_3>Forte</TM_WeatherFrontTier_3>
   <TM_WeatherFrontTier_4>Intensa</TM_WeatherFrontTier_4>
-  <TM_WeatherSovereignPurged>{0} invoked Sovereign Sky and purged {1}.</TM_WeatherSovereignPurged>
-  <TM_WeatherSovereignActivated>{0} established a Sanctuary Sky over the colony.</TM_WeatherSovereignActivated>
-  <TM_WeatherClearSkies_pwr>Tailwind purge</TM_WeatherClearSkies_pwr>
-  <TM_WeatherClearSkies_pwr_desc>Grants unroofed allies a tailwind movement buff (+0.15 / +0.30 / +0.45 c/s); at rank 2+, disperses non-forced hazardous precipitation such as toxic rain.</TM_WeatherClearSkies_pwr_desc>
-  <TM_WeatherClearSkies_eff>Wind economy</TM_WeatherClearSkies_eff>
-  <TM_WeatherClearSkies_eff_desc>Reduces mana cost and recharge time by 10% per rank.</TM_WeatherClearSkies_eff_desc>
-  <TM_WeatherClearSkies_ver>Barometric calm</TM_WeatherClearSkies_ver>
-  <TM_WeatherClearSkies_ver_desc>Holds clear skies longer (+6h per rank) and sweeps away nearby gas and smoke.</TM_WeatherClearSkies_ver_desc>
-  <TM_WeatherFertileRain_pwr>Verdant downpour</TM_WeatherFertileRain_pwr>
-  <TM_WeatherFertileRain_pwr_desc>Increases the exposed plant growth bonus from +20% to +30% / +40% / +50%.</TM_WeatherFertileRain_pwr_desc>
-  <TM_WeatherFertileRain_eff>Sustained cloudbank</TM_WeatherFertileRain_eff>
-  <TM_WeatherFertileRain_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends rain duration to 11h / 14h / 18h.</TM_WeatherFertileRain_eff_desc>
-  <TM_WeatherFertileRain_ver>Cleansing rain</TM_WeatherFertileRain_ver>
-  <TM_WeatherFertileRain_ver_desc>Boosts outdoor harvest yield (+5% / +10% / +15%); at rank 2+, purges crop blight and dampens outdoor fires.</TM_WeatherFertileRain_ver_desc>
-  <TM_WeatherWarmFront_pwr>Thermal surge</TM_WeatherWarmFront_pwr>
-  <TM_WeatherWarmFront_pwr_desc>Raises the temperature shift to +12 / +16 / +20 °C, plus an extra +2 °C per rank while countering a cold snap.</TM_WeatherWarmFront_pwr_desc>
-  <TM_WeatherWarmFront_eff>Anchored warm front</TM_WeatherWarmFront_eff>
-  <TM_WeatherWarmFront_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends front duration by +4h per rank.</TM_WeatherWarmFront_eff_desc>
-  <TM_WeatherWarmFront_ver>Sunlit chinook</TM_WeatherWarmFront_ver>
-  <TM_WeatherWarmFront_ver_desc>Unroofed allies gain +5% / +10% / +15% work speed and +0.10 / +0.20 / +0.30 c/s movement speed.</TM_WeatherWarmFront_ver_desc>
-  <TM_WeatherCoolFront_pwr>Polar draft</TM_WeatherCoolFront_pwr>
-  <TM_WeatherCoolFront_pwr_desc>Strengthens cooling to -12 / -16 / -20 °C, plus an extra -2 °C per rank while countering a heat wave.</TM_WeatherCoolFront_pwr_desc>
-  <TM_WeatherCoolFront_eff>Anchored cool front</TM_WeatherCoolFront_eff>
-  <TM_WeatherCoolFront_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends front duration by +4h per rank.</TM_WeatherCoolFront_eff_desc>
-  <TM_WeatherCoolFront_ver>Biting headwind</TM_WeatherCoolFront_ver>
-  <TM_WeatherCoolFront_ver_desc>Buffets outdoor enemies with a freezing headwind (-0.25 / -0.50 / -0.75 c/s move speed and -1.5 / -3.0 / -4.5 shooting accuracy).</TM_WeatherCoolFront_ver_desc>
-  <TM_WeatherDisperseFallout_pwr>Deep dispersion</TM_WeatherDisperseFallout_pwr>
-  <TM_WeatherDisperseFallout_pwr_desc>Cuts remaining condition time by 60% / 70% / 80% with a lower floor; rank 3 completely ends eligible conditions with 12h or less left.</TM_WeatherDisperseFallout_pwr_desc>
-  <TM_WeatherDisperseFallout_eff>Atmospheric channeling</TM_WeatherDisperseFallout_eff>
-  <TM_WeatherDisperseFallout_eff_desc>Reduces mana cost and recharge time by 10% per rank.</TM_WeatherDisperseFallout_eff_desc>
-  <TM_WeatherDisperseFallout_ver>Broadened spectrum</TM_WeatherDisperseFallout_ver>
-  <TM_WeatherDisperseFallout_ver_desc>Expands dispersal to local cold snaps &amp; heat waves (rank 1), volcanic winters, flashstorms &amp; smogs (rank 2), and any local natural calamity (rank 3).</TM_WeatherDisperseFallout_ver_desc>
-  <TM_WeatherAurora_pwr>Aetheric brilliance</TM_WeatherAurora_pwr>
-  <TM_WeatherAurora_pwr_desc>Allied mages on the map gain +15% / +30% / +45% mana regeneration and +10% / +20% / +30% class XP gain during the aurora.</TM_WeatherAurora_pwr_desc>
-  <TM_WeatherAurora_eff>Enduring aurora</TM_WeatherAurora_eff>
-  <TM_WeatherAurora_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends aurora duration to 11h / 14h / 18h.</TM_WeatherAurora_eff_desc>
-  <TM_WeatherAurora_ver>Astral refraction</TM_WeatherAurora_ver>
-  <TM_WeatherAurora_ver_desc>Allows casting in twilight (rank 1–2) or full daylight (rank 3); rank 2+ boosts allied psychic sensitivity and dazzles outdoor enemy aim.</TM_WeatherAurora_ver_desc>
-  <TM_WeatherSovereignSky_pwr>Sanctuary dome</TM_WeatherSovereignSky_pwr>
-  <TM_WeatherSovereignSky_pwr_desc>Widens temperature stabilization (±9 / ±12 / ±15 °C toward 21 °C) and increases crop growth &amp; allied mana regen by +5% per rank.</TM_WeatherSovereignSky_pwr_desc>
-  <TM_WeatherSovereignSky_eff>Eternal horizon</TM_WeatherSovereignSky_eff>
-  <TM_WeatherSovereignSky_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends Sanctuary Sky by +6h per rank.</TM_WeatherSovereignSky_eff_desc>
-  <TM_WeatherSovereignSky_ver>Total reclamation</TM_WeatherSovereignSky_ver>
-  <TM_WeatherSovereignSky_ver_desc>Accelerates blight cleansing and allied mage XP gain (+5% per rank); rank 3 purges up to two active local calamities in one cast.</TM_WeatherSovereignSky_ver_desc>
+  <TM_WeatherSovereignPurged>{0} invocou Céu Soberano e expurgou {1}.</TM_WeatherSovereignPurged>
+  <TM_WeatherSovereignActivated>{0} estabeleceu um Céu Santuário sobre a colônia.</TM_WeatherSovereignActivated>
+  <TM_WeatherClearSkies_pwr>Impulso de vento a favor</TM_WeatherClearSkies_pwr>
+  <TM_WeatherClearSkies_pwr_desc>Concede aos aliados ao ar livre um bônus de movimento com vento a favor (+0.15 / +0.30 / +0.45 c/s); no nível 2+, dispersa precipitações perigosas não forçadas, como chuva tóxica.</TM_WeatherClearSkies_pwr_desc>
+  <TM_WeatherClearSkies_eff>Economia eólica</TM_WeatherClearSkies_eff>
+  <TM_WeatherClearSkies_eff_desc>Reduz o custo de mana e o tempo de recarga em 10% por nível.</TM_WeatherClearSkies_eff_desc>
+  <TM_WeatherClearSkies_ver>Calma barométrica</TM_WeatherClearSkies_ver>
+  <TM_WeatherClearSkies_ver_desc>Mantém o céu limpo por mais tempo (+6h por nível) e dissipa gases e fumaça próximos.</TM_WeatherClearSkies_ver_desc>
+  <TM_WeatherFertileRain_pwr>Aguaceiro verdejante</TM_WeatherFertileRain_pwr>
+  <TM_WeatherFertileRain_pwr_desc>Aumenta o bônus de crescimento das plantas expostas de +20% para +30% / +40% / +50%.</TM_WeatherFertileRain_pwr_desc>
+  <TM_WeatherFertileRain_eff>Banco de nuvens sustentado</TM_WeatherFertileRain_eff>
+  <TM_WeatherFertileRain_eff_desc>Reduz o custo de mana e a recarga em 10% por nível e estende a duração da chuva para 11h / 14h / 18h.</TM_WeatherFertileRain_eff_desc>
+  <TM_WeatherFertileRain_ver>Chuva purificadora</TM_WeatherFertileRain_ver>
+  <TM_WeatherFertileRain_ver_desc>Aumenta o rendimento das colheitas ao ar livre (+5% / +10% / +15%); no nível 2+, elimina pragas das lavouras e abafa incêndios externos.</TM_WeatherFertileRain_ver_desc>
+  <TM_WeatherWarmFront_pwr>Surto térmico</TM_WeatherWarmFront_pwr>
+  <TM_WeatherWarmFront_pwr_desc>Eleva a variação de temperatura para +12 / +16 / +20 °C, mais +2 °C extras por nível ao conter uma onda de frio, mantendo os graus +4 / +8 °C selecionáveis.</TM_WeatherWarmFront_pwr_desc>
+  <TM_WeatherWarmFront_eff>Frente quente ancorada</TM_WeatherWarmFront_eff>
+  <TM_WeatherWarmFront_eff_desc>Reduz o custo de mana e a recarga em 10% por nível e estende a duração da frente em +4h por nível.</TM_WeatherWarmFront_eff_desc>
+  <TM_WeatherWarmFront_ver>Brisa solar quente</TM_WeatherWarmFront_ver>
+  <TM_WeatherWarmFront_ver_desc>Aliados ao ar livre ganham +5% / +10% / +15% de velocidade de trabalho e +0.10 / +0.20 / +0.30 c/s de velocidade de movimento.</TM_WeatherWarmFront_ver_desc>
+  <TM_WeatherCoolFront_pwr>Corrente polar</TM_WeatherCoolFront_pwr>
+  <TM_WeatherCoolFront_pwr_desc>Intensifica o resfriamento para -12 / -16 / -20 °C, mais -2 °C extras por nível ao conter uma onda de calor, mantendo os graus -4 / -8 °C selecionáveis.</TM_WeatherCoolFront_pwr_desc>
+  <TM_WeatherCoolFront_eff>Frente fria ancorada</TM_WeatherCoolFront_eff>
+  <TM_WeatherCoolFront_eff_desc>Reduz o custo de mana e a recarga em 10% por nível e estende a duração da frente em +4h por nível.</TM_WeatherCoolFront_eff_desc>
+  <TM_WeatherCoolFront_ver>Vento contrário cortante</TM_WeatherCoolFront_ver>
+  <TM_WeatherCoolFront_ver_desc>Atinge inimigos ao ar livre com um vento contrário congelante (-0.25 / -0.50 / -0.75 c/s de velocidade de movimento e -1.5 / -3.0 / -4.5 de precisão de tiro).</TM_WeatherCoolFront_ver_desc>
+  <TM_WeatherDisperseFallout_pwr>Dispersão profunda</TM_WeatherDisperseFallout_pwr>
+  <TM_WeatherDisperseFallout_pwr_desc>Reduz o tempo restante da condição em 60% / 70% / 80% com um limite mínimo menor; o nível 3 encerra completamente condições elegíveis com 12h ou menos restantes.</TM_WeatherDisperseFallout_pwr_desc>
+  <TM_WeatherDisperseFallout_eff>Canalização atmosférica</TM_WeatherDisperseFallout_eff>
+  <TM_WeatherDisperseFallout_eff_desc>Reduz o custo de mana e o tempo de recarga em 10% por nível.</TM_WeatherDisperseFallout_eff_desc>
+  <TM_WeatherDisperseFallout_ver>Espectro ampliado</TM_WeatherDisperseFallout_ver>
+  <TM_WeatherDisperseFallout_ver_desc>Amplia a dispersão para ondas de frio e calor locais (nível 1), invernos vulcânicos, tempestades de raios e névoa densa (nível 2) e qualquer calamidade natural local (nível 3).</TM_WeatherDisperseFallout_ver_desc>
+  <TM_WeatherAurora_pwr>Brilho etéreo</TM_WeatherAurora_pwr>
+  <TM_WeatherAurora_pwr_desc>Magos aliados no mapa ganham +15% / +30% / +45% de regeneração de mana e +10% / +20% / +30% de ganho de XP de classe durante a aurora.</TM_WeatherAurora_pwr_desc>
+  <TM_WeatherAurora_eff>Aurora duradoura</TM_WeatherAurora_eff>
+  <TM_WeatherAurora_eff_desc>Reduz o custo de mana e a recarga em 10% por nível e estende a duração da aurora para 11h / 14h / 18h.</TM_WeatherAurora_eff_desc>
+  <TM_WeatherAurora_ver>Refração astral</TM_WeatherAurora_ver>
+  <TM_WeatherAurora_ver_desc>Permite conjurar no crepúsculo (nível 1–2) ou em plena luz do dia (nível 3); no nível 2+ aumenta a sensibilidade psíquica aliada e ofusca a mira inimiga ao ar livre.</TM_WeatherAurora_ver_desc>
+  <TM_WeatherSovereignSky_pwr>Domo do santuário</TM_WeatherSovereignSky_pwr>
+  <TM_WeatherSovereignSky_pwr_desc>Amplia a estabilização de temperatura (±9 / ±12 / ±15 °C em direção a 21 °C) e aumenta o crescimento das lavouras e a regeneração de mana aliada em +5% por nível.</TM_WeatherSovereignSky_pwr_desc>
+  <TM_WeatherSovereignSky_eff>Horizonte eterno</TM_WeatherSovereignSky_eff>
+  <TM_WeatherSovereignSky_eff_desc>Reduz o custo de mana e a recarga em 10% por nível e estende Céu Santuário em +6h por nível.</TM_WeatherSovereignSky_eff_desc>
+  <TM_WeatherSovereignSky_ver>Restauração total</TM_WeatherSovereignSky_ver>
+  <TM_WeatherSovereignSky_ver_desc>Acelera a purificação de pragas e o ganho de XP dos magos aliados (+5% por nível); o nível 3 expurga até duas calamidades locais ativas em uma única conjuração.</TM_WeatherSovereignSky_ver_desc>
 </LanguageData>

@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_GladiatorManeuver</defName>
     <label>maneuver</label>
-    <uiIconPath>UI/sprint2</uiIconPath>
+    <uiIconPath>UI/tm_gladiatormaneuver</uiIconPath>
     <description>Increase movement speed by 8% for 8 seconds.</description>
     <staminaCost>0.12</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
@@ -41,7 +41,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_GladiatorSweep</defName>
     <label>sweeping blow</label>
-    <uiIconPath>UI/cleave</uiIconPath>
+    <uiIconPath>UI/tm_gladiatorsweep</uiIconPath>
     <description>Strike a chosen adjacent enemy and up to one enemy beside them for 65% weapon damage each.</description>
     <staminaCost>0.15</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

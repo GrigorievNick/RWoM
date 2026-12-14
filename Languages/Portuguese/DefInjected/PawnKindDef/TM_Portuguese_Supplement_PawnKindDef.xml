@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CovenAcolyte.label>acólito do coven</TM_CovenAcolyte.label>
+  <TM_CovenArchmage.label>arquimago do coven</TM_CovenArchmage.label>
+  <TM_CovenInvoker.label>invocador do coven</TM_CovenInvoker.label>
+  <TM_FleshGolemK.lifeStages.0.labelPlural>golens de carne</TM_FleshGolemK.lifeStages.0.labelPlural>
+  <TM_FleshGolemK.lifeStages.1.labelPlural>golens de carne</TM_FleshGolemK.lifeStages.1.labelPlural>
+  <TM_FleshGolemK.lifeStages.2.labelPlural>golens de carne</TM_FleshGolemK.lifeStages.2.labelPlural>
+  <TM_FleshGolemK.lifeStages.3.labelPlural>golens de carne</TM_FleshGolemK.lifeStages.3.labelPlural>
+  <TM_GraniteGolemK.lifeStages.0.labelPlural>golens de granito</TM_GraniteGolemK.lifeStages.0.labelPlural>
+  <TM_GraniteGolemK.lifeStages.1.labelPlural>golens de granito</TM_GraniteGolemK.lifeStages.1.labelPlural>
+  <TM_GraniteGolemK.lifeStages.2.labelPlural>golens de granito</TM_GraniteGolemK.lifeStages.2.labelPlural>
+  <TM_GraniteGolemK.lifeStages.3.labelPlural>golens de granito</TM_GraniteGolemK.lifeStages.3.labelPlural>
+  <TM_GuildShadowmage.label>arcanista da guilda</TM_GuildShadowmage.label>
+  <TM_GuildSpellblade.label>lâmina arcana da guilda</TM_GuildSpellblade.label>
+  <TM_GuildStalker.label>perseguidor da guilda</TM_GuildStalker.label>
+  <TM_HollowGolemK.lifeStages.0.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.0.labelPlural>
+  <TM_HollowGolemK.lifeStages.1.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.1.labelPlural>
+  <TM_HollowGolemK.lifeStages.10.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.10.labelPlural>
+  <TM_HollowGolemK.lifeStages.11.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.11.labelPlural>
+  <TM_HollowGolemK.lifeStages.12.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.12.labelPlural>
+  <TM_HollowGolemK.lifeStages.2.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.2.labelPlural>
+  <TM_HollowGolemK.lifeStages.3.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.3.labelPlural>
+  <TM_HollowGolemK.lifeStages.4.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.4.labelPlural>
+  <TM_HollowGolemK.lifeStages.5.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.5.labelPlural>
+  <TM_HollowGolemK.lifeStages.6.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.6.labelPlural>
+  <TM_HollowGolemK.lifeStages.7.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.7.labelPlural>
+  <TM_HollowGolemK.lifeStages.8.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.8.labelPlural>
+  <TM_HollowGolemK.lifeStages.9.labelPlural>golens vazios</TM_HollowGolemK.lifeStages.9.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.0.labelPlural>golens de calcário</TM_LimestoneGolemK.lifeStages.0.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.1.labelPlural>golens de calcário</TM_LimestoneGolemK.lifeStages.1.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.2.labelPlural>golens de calcário</TM_LimestoneGolemK.lifeStages.2.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.3.labelPlural>golens de calcário</TM_LimestoneGolemK.lifeStages.3.labelPlural>
+  <TM_MaharalGolemK.lifeStages.0.labelPlural>golens Maharal</TM_MaharalGolemK.lifeStages.0.labelPlural>
+  <TM_MaharalGolemK.lifeStages.1.labelPlural>golens Maharal</TM_MaharalGolemK.lifeStages.1.labelPlural>
+  <TM_MaharalGolemK.lifeStages.2.labelPlural>golens Maharal</TM_MaharalGolemK.lifeStages.2.labelPlural>
+  <TM_MaharalGolemK.lifeStages.3.labelPlural>golens Maharal</TM_MaharalGolemK.lifeStages.3.labelPlural>
+  <TM_MarbleGolemK.lifeStages.0.labelPlural>golens de mármore</TM_MarbleGolemK.lifeStages.0.labelPlural>
+  <TM_MarbleGolemK.lifeStages.1.labelPlural>golens de mármore</TM_MarbleGolemK.lifeStages.1.labelPlural>
+  <TM_MarbleGolemK.lifeStages.2.labelPlural>golens de mármore</TM_MarbleGolemK.lifeStages.2.labelPlural>
+  <TM_MarbleGolemK.lifeStages.3.labelPlural>golens de mármore</TM_MarbleGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.0.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.0.labelPlural>
+  <TM_MechaGolemK.lifeStages.1.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.1.labelPlural>
+  <TM_MechaGolemK.lifeStages.10.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.10.labelPlural>
+  <TM_MechaGolemK.lifeStages.11.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.11.labelPlural>
+  <TM_MechaGolemK.lifeStages.12.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.12.labelPlural>
+  <TM_MechaGolemK.lifeStages.2.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.2.labelPlural>
+  <TM_MechaGolemK.lifeStages.3.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.4.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.4.labelPlural>
+  <TM_MechaGolemK.lifeStages.5.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.5.labelPlural>
+  <TM_MechaGolemK.lifeStages.6.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.6.labelPlural>
+  <TM_MechaGolemK.lifeStages.7.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.7.labelPlural>
+  <TM_MechaGolemK.lifeStages.8.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.8.labelPlural>
+  <TM_MechaGolemK.lifeStages.9.labelPlural>mecagolens</TM_MechaGolemK.lifeStages.9.labelPlural>
+  <TM_OrderChampion.label>campeão da ordem</TM_OrderChampion.label>
+  <TM_OrderKnight.label>cavaleiro da ordem</TM_OrderKnight.label>
+  <TM_OrderRecruit.label>recruta da ordem</TM_OrderRecruit.label>
+  <TM_Poppi.labelFemale>Poppi fêmea</TM_Poppi.labelFemale>
+  <TM_Poppi.labelFemalePlural>Poppis fêmeas</TM_Poppi.labelFemalePlural>
+  <TM_Poppi.labelMale>Poppi macho</TM_Poppi.labelMale>
+  <TM_Poppi.labelMalePlural>Poppis machos</TM_Poppi.labelMalePlural>
+  <TM_Poppi.lifeStages.0.labelFemale>Poppi fêmea</TM_Poppi.lifeStages.0.labelFemale>
+  <TM_Poppi.lifeStages.0.labelFemalePlural>Poppis fêmeas</TM_Poppi.lifeStages.0.labelFemalePlural>
+  <TM_Poppi.lifeStages.0.labelMale>Poppi macho</TM_Poppi.lifeStages.0.labelMale>
+  <TM_Poppi.lifeStages.0.labelMalePlural>Poppis machos</TM_Poppi.lifeStages.0.labelMalePlural>
+  <TM_Poppi.lifeStages.1.labelFemale>Poppi fêmea</TM_Poppi.lifeStages.1.labelFemale>
+  <TM_Poppi.lifeStages.1.labelFemalePlural>Poppis fêmeas</TM_Poppi.lifeStages.1.labelFemalePlural>
+  <TM_Poppi.lifeStages.1.labelMale>Poppi macho</TM_Poppi.lifeStages.1.labelMale>
+  <TM_Poppi.lifeStages.1.labelMalePlural>Poppis machos</TM_Poppi.lifeStages.1.labelMalePlural>
+  <TM_Poppi.lifeStages.2.labelFemale>Poppi fêmea</TM_Poppi.lifeStages.2.labelFemale>
+  <TM_Poppi.lifeStages.2.labelFemalePlural>Poppis fêmeas</TM_Poppi.lifeStages.2.labelFemalePlural>
+  <TM_Poppi.lifeStages.2.labelMale>Poppi macho</TM_Poppi.lifeStages.2.labelMale>
+  <TM_Poppi.lifeStages.2.labelMalePlural>Poppis machos</TM_Poppi.lifeStages.2.labelMalePlural>
+  <TM_SandstoneGolemK.lifeStages.0.labelPlural>golens de arenito</TM_SandstoneGolemK.lifeStages.0.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.1.labelPlural>golens de arenito</TM_SandstoneGolemK.lifeStages.1.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.2.labelPlural>golens de arenito</TM_SandstoneGolemK.lifeStages.2.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.3.labelPlural>golens de arenito</TM_SandstoneGolemK.lifeStages.3.labelPlural>
+  <TM_SilkGolemK.label>golem de seda</TM_SilkGolemK.label>
+  <TM_SilkGolemK.lifeStages.0.labelPlural>golens de seda</TM_SilkGolemK.lifeStages.0.labelPlural>
+  <TM_SilkGolemK.lifeStages.1.labelPlural>golens de seda</TM_SilkGolemK.lifeStages.1.labelPlural>
+  <TM_SilkGolemK.lifeStages.2.labelPlural>golens de seda</TM_SilkGolemK.lifeStages.2.labelPlural>
+  <TM_SilkGolemK.lifeStages.3.labelPlural>golens de seda</TM_SilkGolemK.lifeStages.3.labelPlural>
+  <TM_SlateGolemK.lifeStages.0.labelPlural>golens de ardósia</TM_SlateGolemK.lifeStages.0.labelPlural>
+  <TM_SlateGolemK.lifeStages.1.labelPlural>golens de ardósia</TM_SlateGolemK.lifeStages.1.labelPlural>
+  <TM_SlateGolemK.lifeStages.2.labelPlural>golens de ardósia</TM_SlateGolemK.lifeStages.2.labelPlural>
+  <TM_SlateGolemK.lifeStages.3.labelPlural>golens de ardósia</TM_SlateGolemK.lifeStages.3.labelPlural>
+  <TM_SpiritBear.lifeStages.0.labelPlural>ursos espirituais</TM_SpiritBear.lifeStages.0.labelPlural>
+  <TM_SpiritMongoose.lifeStages.0.labelPlural>mangustos espirituais</TM_SpiritMongoose.lifeStages.0.labelPlural>
+  <TM_SpiritWolf.lifeStages.0.labelPlural>lobos espirituais</TM_SpiritWolf.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.0.labelPlural>golens de pedra</TM_StoneGolemK.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.1.labelPlural>golens de pedra</TM_StoneGolemK.lifeStages.1.labelPlural>
+  <TM_StoneGolemK.lifeStages.2.labelPlural>golens de pedra</TM_StoneGolemK.lifeStages.2.labelPlural>
+  <TM_StoneGolemK.lifeStages.3.labelPlural>golens de pedra</TM_StoneGolemK.lifeStages.3.labelPlural>
+  <TM_StrawGolemK.label>golem de palha</TM_StrawGolemK.label>
+  <TM_StrawGolemK.lifeStages.0.labelPlural>golens de palha</TM_StrawGolemK.lifeStages.0.labelPlural>
+  <TM_StrawGolemK.lifeStages.1.labelPlural>golens de palha</TM_StrawGolemK.lifeStages.1.labelPlural>
+  <TM_StrawGolemK.lifeStages.2.labelPlural>golens de palha</TM_StrawGolemK.lifeStages.2.labelPlural>
+  <TM_StrawGolemK.lifeStages.3.labelPlural>golens de palha</TM_StrawGolemK.lifeStages.3.labelPlural>
+  <TM_TowerServitorKind.label>servo de cozinha de pedra</TM_TowerServitorKind.label>
+  <TM_Undead.labelPlural>mortos-vivos</TM_Undead.labelPlural>
+  <TM_WoodGolemK.label>golem de madeira</TM_WoodGolemK.label>
+  <TM_WoodGolemK.lifeStages.0.labelPlural>golens de madeira</TM_WoodGolemK.lifeStages.0.labelPlural>
+  <TM_WoodGolemK.lifeStages.1.labelPlural>golens de madeira</TM_WoodGolemK.lifeStages.1.labelPlural>
+  <TM_WoodGolemK.lifeStages.2.labelPlural>golens de madeira</TM_WoodGolemK.lifeStages.2.labelPlural>
+  <TM_WoodGolemK.lifeStages.3.labelPlural>golens de madeira</TM_WoodGolemK.lifeStages.3.labelPlural>
+</LanguageData>

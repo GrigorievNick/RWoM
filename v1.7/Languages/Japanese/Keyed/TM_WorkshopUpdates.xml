@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ShowWorkshopUpdateNotifications>Steam ワークショップのMod更新通知を表示（メインメニューと静かなゲーム内通知）</TM_ShowWorkshopUpdateNotifications>
+  <TM_ShowWorkshopUpdateNotificationsDesc>バックグラウンドでSteam ワークショップとRWoMリリースマニフェストを確認し、A RimWorld of Magic、RWoM Core、RWoM Integrations、Kure's Class Expansionの更新を検知します。新ビルド公開時にメインメニューと静かな情報アラートでお知らせします。</TM_ShowWorkshopUpdateNotificationsDesc>
+
+  <TM_WorkshopUpdate_CheckingShort>確認中...</TM_WorkshopUpdate_CheckingShort>
+  <TM_WorkshopUpdate_CheckBtn>更新を確認</TM_WorkshopUpdate_CheckBtn>
+  <TM_WorkshopUpdate_ChangelogBtn>更新履歴</TM_WorkshopUpdate_ChangelogBtn>
+  <TM_WorkshopUpdate_BannerTooltipHeader>導入済みの RWoM エコシステムモジュール:</TM_WorkshopUpdate_BannerTooltipHeader>
+  <TM_WorkshopUpdate_NotActive>無効</TM_WorkshopUpdate_NotActive>
+  <TM_WorkshopUpdate_UpdateTo>更新あり: {0}</TM_WorkshopUpdate_UpdateTo>
+  <TM_WorkshopUpdate_UpToDate>最新</TM_WorkshopUpdate_UpToDate>
+  <TM_WorkshopUpdate_UpdatedOn>更新日: {0}</TM_WorkshopUpdate_UpdatedOn>
+  <TM_WorkshopUpdate_BadgeAvailable>更新あり！</TM_WorkshopUpdate_BadgeAvailable>
+  <TM_WorkshopUpdate_BadgeUpToDate>最新</TM_WorkshopUpdate_BadgeUpToDate>
+
+  <TM_WorkshopUpdate_WindowTitleAvailable>A RimWorld of Magic — Steam ワークショップの更新があります</TM_WorkshopUpdate_WindowTitleAvailable>
+  <TM_WorkshopUpdate_WindowTitleStatus>A RimWorld of Magic — 現在のバージョンと更新履歴</TM_WorkshopUpdate_WindowTitleStatus>
+  <TM_WorkshopUpdate_WindowSubtitleAvailable>有効なRWoMモジュールに新しいビルドが公開されています。まだ自動ダウンロードされていない場合はSteam / RimWorldを再起動してください。</TM_WorkshopUpdate_WindowSubtitleAvailable>
+  <TM_WorkshopUpdate_WindowSubtitleUpToDate>有効なすべてのRWoMモジュールは最新のワークショップビルドと一致しています。</TM_WorkshopUpdate_WindowSubtitleUpToDate>
+  <TM_WorkshopUpdate_OpenWorkshopBtn>ワークショップ</TM_WorkshopUpdate_OpenWorkshopBtn>
+  <TM_WorkshopUpdate_RecentChangesHeader>最近のアップデートとリリースノート</TM_WorkshopUpdate_RecentChangesHeader>
+  <TM_WorkshopUpdate_CloseBtn>閉じる</TM_WorkshopUpdate_CloseBtn>
+  <TM_WorkshopUpdate_SkipVersionBtn>この更新をスキップ</TM_WorkshopUpdate_SkipVersionBtn>
+  <TM_WorkshopUpdate_RemindLaterBtn>後で通知</TM_WorkshopUpdate_RemindLaterBtn>
+  <TM_WorkshopUpdate_NoChangelogLoaded>リリースノートがまだ読み込まれていません。「更新を確認」または「ワークショップ」をクリックして最新の変更履歴を確認してください。</TM_WorkshopUpdate_NoChangelogLoaded>
+
+  <TM_WorkshopUpdate_AlertLabel>RWoM 更新あり</TM_WorkshopUpdate_AlertLabel>
+  <TM_WorkshopUpdate_AlertDescHeader>有効な A RimWorld of Magic エコシステムModにSteam ワークショップの新しいアップデートがあります:</TM_WorkshopUpdate_AlertDescHeader>
+  <TM_WorkshopUpdate_AlertDescFooter>クリックすると更新履歴の全文表示、Steam ワークショップを開く、またはこの通知を非表示にできます。</TM_WorkshopUpdate_AlertDescFooter>
+</LanguageData>

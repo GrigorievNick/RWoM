@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>死灵瘴气</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>由腐烂尸体与死灵法术散发出的阴冷翠灰死气。随粘稠魔力流飘移，可愈合亡灵伤势并加速死灵法师回蓝，但会令活人受寒；与仙灵恩泽相遇时会相互湮灭净化。</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>狂野以太</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>魔力风暴与高阶毁灭法术留下的狂暴紫红奥术余烬。能显著加速法力恢复并增幅法术威力，但长时间暴露会引发奥术过载。</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>仙灵恩泽</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>由仙灵树、知识之树、波玛纳灌木与知识之木雕像散发出的青金生命精华。能抚慰心神、加速回蓝、自由穿过过滤格栅，并在接触时净化死灵瘴气与虚空迷雾。</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>虚空迷雾</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>从虚空异象、恶魔传送门以及鲜血与暗影仪式中渗出的深红浓雾。能强化暗黑学派施法者，但会令普通殖民者陷入不安与恐惧。</TM_Impurity_VoidHaze.description>
+</LanguageData>

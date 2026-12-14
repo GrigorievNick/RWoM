@@ -142,7 +142,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_Cooler</defName>
     <label>Magical cooler</label>
-    <uiIconPath>Other/cooler</uiIconPath>
+    <uiIconPath>UI/tm_cooler</uiIconPath>
     <description>Creates a dimensional pocket that taps into the Plane of Ice, reducing heat in a confined area. The cooler must be sustained by the mage - reduces max mana by 25 while active.</description>
     <manaCost>0.25</manaCost>
 	<learnItem>SpellOf_Cooler</learnItem>
@@ -245,7 +245,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_PowerNode</defName>
     <label>Arcane Power Node</label>
-    <uiIconPath>Other/energynode_1</uiIconPath>
+    <uiIconPath>UI/tm_powernode</uiIconPath>
     <description>Creates an energy node that slowly releases arcane energy in the form of electricity. Can be used as a power source. The power node must be sustained by the mage - reduces max mana by 25 and mana regen by 25% while active.</description>
     <manaCost>0.25</manaCost>
 	<learnItem>SpellOf_PowerNode</learnItem>
@@ -1343,7 +1343,7 @@ Mentored mages will gain class XP.  The amount of XP gained depends on the socia
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_TeachMight</defName>
     <label>Combat Training</label>
-    <uiIconPath>UI/teachbook</uiIconPath>
+    <uiIconPath>UI/tm_teachmight</uiIconPath>
     <description>Train a fighter of lesser level to increase their combat skill. 
 		
 Trained fighters will gain class XP.  The amount of XP gained depends on the social status and difference in levels between the two fighters.</description>
@@ -1978,7 +1978,7 @@ Autocast only triggers when the target has 80% or greater chance of being downed
    <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_MageLight</defName>
     <label>Magelight</label>
-    <uiIconPath>Other/magelight</uiIconPath>
+    <uiIconPath>UI/tm_magelight</uiIconPath>
     <description>Creates a small orb of light that banishes the darkness. Magelight will remain in the proximity of the casting mage. This spell has an upkeep cost of 10 mana and 5% mana regen.
 
 Magelight grants a 20% vision bonus; only the caster benefits from this bonus.

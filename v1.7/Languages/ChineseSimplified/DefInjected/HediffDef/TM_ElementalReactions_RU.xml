@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ElementalPrimerHD.label>元素共鸣</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>残余的元素能量附着于目标身上，随时可能触发跨元素法术反应。</TM_ElementalPrimerHD.description>
+  <TM_Reaction_ThermalShockHD.label>热冲击</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>烈焰与寒霜剧烈交替引发热冲击，令护甲脆化并灼伤组织。</TM_Reaction_ThermalShockHD.description>
+  <TM_Reaction_EclipseHD.label>暮光之蚀</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>圣光与暗影魔法剧烈碰撞，干扰目标的视线与瞄准。</TM_Reaction_EclipseHD.description>
+  <TM_Reaction_CrimsonShatterHD.label>猩红碎裂</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>鲜血与寒霜反应后凝结的血晶碎片，严重阻碍目标行动。</TM_Reaction_CrimsonShatterHD.description>
+  <TM_Reaction_WildfireHD.label>奥术野火</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>自然与火焰反应后在目标身上蔓延燃烧的翠珀色魔力孢子。</TM_Reaction_WildfireHD.description>
+</LanguageData>

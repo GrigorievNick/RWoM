@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritFirebolt.reportString>宿主を介してファイアボルトを詠唱している。</TM_SpiritFirebolt.reportString>
+  <TM_SpiritIcebolt.reportString>宿主を介してアイスボルトを詠唱している。</TM_SpiritIcebolt.reportString>
+  <TM_SpiritFireball.reportString>宿主を介してファイアボールを詠唱している。</TM_SpiritFireball.reportString>
+  <TM_SpiritSnowball.reportString>宿主を介してスノーボールを詠唱している。</TM_SpiritSnowball.reportString>
+  <TM_SpiritFireclaw.reportString>宿主を介してファイアクローを詠唱している。</TM_SpiritFireclaw.reportString>
+  <TM_SpiritBlizzard.reportString>宿主を介してブリザードを詠唱している。</TM_SpiritBlizzard.reportString>
+  <TM_SpiritFrostRay.reportString>宿主を介してフロストレイを詠唱している。</TM_SpiritFrostRay.reportString>
+  <TM_SpiritFrostRay_I.reportString>宿主を介してフロストレイを詠唱している。</TM_SpiritFrostRay_I.reportString>
+  <TM_SpiritFrostRay_II.reportString>宿主を介してフロストレイを詠唱している。</TM_SpiritFrostRay_II.reportString>
+  <TM_SpiritFrostRay_III.reportString>宿主を介してフロストレイを詠唱している。</TM_SpiritFrostRay_III.reportString>
+  <TM_SpiritFirestorm.reportString>宿主を介してファイアストームを詠唱している。</TM_SpiritFirestorm.reportString>
+</LanguageData>

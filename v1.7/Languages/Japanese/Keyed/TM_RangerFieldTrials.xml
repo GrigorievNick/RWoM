@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RangerMasteryHint>自身の罠にかかった敵 {0}/8 ・ 備蓄区の消火完了 {1}/12</TM_RangerMasteryHint>
+  <TM_RangerFireHint>コロニーの備蓄ゾーンに保管対象となっている可燃物資の上、または隣接セルの制御不能な火災を消火してください（12×12区画ごとに1日1回カウント。自派閥が起こした火は対象外）。</TM_RangerFireHint>
+  <TM_RangerMasteryClaim>{0}を習得する</TM_RangerMasteryClaim>
+  <TM_RangerAscensionHint>戦士レベル {0}/30 ・ 「安全なる獣道」を使った味方の退避 {1}/8 ・ 動物治療シフト {2}/10</TM_RangerAscensionHint>
+  <TM_RangerWoundHint>医者としてコロニーの動物が負った実際の傷を手当てしてください。完了した治療シフトは1日1回カウントされます。</TM_RangerWoundHint>
+  <TM_RangerChooseUltimate>昇華技を選択</TM_RangerChooseUltimate>
+  <TM_RangerEarnedUltimate>習得した昇華技: {0}</TM_RangerEarnedUltimate>
+</LanguageData>

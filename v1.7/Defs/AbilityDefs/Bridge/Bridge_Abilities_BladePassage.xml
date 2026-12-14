@@ -5,7 +5,7 @@
     <label>blade passage</label>
     <description>Cross a clear path toward an enemy within 6/8/10 cells and strike once for 90% melee weapon damage. Requires an empty landing cell beside the target. Base stamina cost: 20%. Cooldown: 30 seconds. Base recovery: 1 second.</description>
     <spellId>rwom.tm_bladepassage</spellId>
-    <iconPath>UI/phased</iconPath>
+    <iconPath>UI/tm_bladepassage</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_BladePassage</verbClass>

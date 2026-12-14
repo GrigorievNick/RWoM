@@ -33,7 +33,7 @@ namespace TorannMagic.Factions
     internal static class AcademyOccupierRelations
     {
         static void Prefix(Faction __instance,Faction other,out bool __state)
-            => __state=other!=null && __instance.RelationWith(other,true)==null;
+            => __state=other!=null && __instance!=other && __instance.RelationWith(other,true)==null;
         static void Postfix(Faction __instance,Faction other,bool __state)
         {
             if(!__state||!ReclaimedFactions.IsOccupierPair(__instance.def.defName,other.def.defName))return;

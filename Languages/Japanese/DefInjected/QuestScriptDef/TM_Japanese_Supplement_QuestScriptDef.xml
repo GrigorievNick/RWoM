@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;[asker_faction_name]の[asker_faction_leaderTitle]である[asker_nameFull]から通信が届いた。どうやら[siteFaction_pawnsPlural]が近くに前哨基地を築き、[asker_faction_name]の村がアーティファクトを引き渡さなければ村を襲撃すると脅迫しているらしい。その野営地は[siteFaction_name]が支配している。
+\n[asker_nameDef]は我々にこの卑劣な無法者どもの排除――すなわち連中を殲滅するか前哨基地から追い払うことを依頼している。[asker_label]によれば、[sitePart0_description]とのことだ。
+\n首尾よく達成すれば、[asker_label]はアーティファクトの一部を報酬として送ってくれる。[allRewardsDescriptions]</li>
+  </TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+    <li>questName-&gt;[asker_nameDef]と秘術盗賊団</li>
+    <li>questName-&gt;[enemyFaction_pawnsPlural]の秘術盗賊キャンプ</li>
+    <li>questName-&gt;秘術盗賊団のキャンプ</li>
+    <li>questName-&gt;秘術襲撃者のキャンプ</li>
+    <li>questName-&gt;秘術盗賊団の討伐</li>
+    <li>questName-&gt;[asker_nameDef]の魔法アーティファクト防衛支援</li>
+  </TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.11.node.nodes.0.label>クエスト期限切れ：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.11.node.nodes.0.label>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.12.node.nodes.0.label>クエスト失敗：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.12.node.nodes.0.label>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>クエスト期限切れ：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>クエスト期限切れ：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>秘術盗賊団は[asker_faction_name]から秘術のアーティファクトをまんまと奪い去った。[asker_label]はあなたの不作為に不満を抱いている。</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>秘術盗賊団は[asker_faction_name]から秘術のアーティファクトをまんまと奪い去った。[asker_label]はあなたに不満を抱いている。</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>報酬の到着</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>報酬が届いた</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>秘術盗賊団を壊滅させた！
+
+[asker_faction_name]からの報酬が届いた。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>秘術盗賊団を壊滅させた！
+
+[asker_faction_name]からの報酬が届けられた。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>クエスト失敗：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>クエスト失敗：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>あなたの襲撃が失敗に終わった直後、秘術盗賊団はただちに村を襲っていくつものアーティファクトを奪い去った。[asker_label]はあなたに失望している。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>あなたの襲撃が失敗に終わった直後、秘術盗賊団はただちに反撃に出ていくつものアーティファクトを奪い去った。[asker_label]はあなたに失望している。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>
+</LanguageData>

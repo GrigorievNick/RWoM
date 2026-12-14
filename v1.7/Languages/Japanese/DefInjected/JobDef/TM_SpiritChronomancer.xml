@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPrediction.reportString>未来を予知している。</TM_SpiritPrediction.reportString>
+  <TM_SpiritAlterFate.reportString>運命を改変している。</TM_SpiritAlterFate.reportString>
+  <TM_SpiritAccelerateTime.reportString>時間を加速させている。</TM_SpiritAccelerateTime.reportString>
+  <TM_SpiritReverseTime.reportString>時間を逆行させている。</TM_SpiritReverseTime.reportString>
+  <TM_SpiritChronostaticField.reportString>時間静止フィールドを展開している。</TM_SpiritChronostaticField.reportString>
+  <TM_SpiritChronostaticField_I.reportString>時間静止フィールドを展開している。</TM_SpiritChronostaticField_I.reportString>
+  <TM_SpiritChronostaticField_II.reportString>時間静止フィールドを展開している。</TM_SpiritChronostaticField_II.reportString>
+  <TM_SpiritChronostaticField_III.reportString>時間静止フィールドを展開している。</TM_SpiritChronostaticField_III.reportString>
+  <TM_SpiritTimeMark.reportString>時の刻印を設置している。</TM_SpiritTimeMark.reportString>
+  <TM_SpiritRecall.reportString>時の刻印へ回帰している。</TM_SpiritRecall.reportString>
+</LanguageData>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AncientSpiritAdultBS.titleFemale>Espíritu ancestral</TM_AncientSpiritAdultBS.titleFemale>
+  <TM_AncientSpiritAdultBS.titleShortFemale>Espíritu ancestral</TM_AncientSpiritAdultBS.titleShortFemale>
+  <TM_GolemAdultBS.titleFemale>Golem</TM_GolemAdultBS.titleFemale>
+  <TM_GolemAdultBS.titleShortFemale>Golem</TM_GolemAdultBS.titleShortFemale>
+  <TM_GolemChildBS.titleFemale>Golem</TM_GolemChildBS.titleFemale>
+  <TM_GolemChildBS.titleShortFemale>Golem</TM_GolemChildBS.titleShortFemale>
+  <TM_LostSpiritAdultBS.titleFemale>Espíritu perdido</TM_LostSpiritAdultBS.titleFemale>
+  <TM_LostSpiritAdultBS.titleShortFemale>Espíritu perdido</TM_LostSpiritAdultBS.titleShortFemale>
+  <TM_RegretSpiritAdultBS.titleFemale>Espíritu del arrepentimiento</TM_RegretSpiritAdultBS.titleFemale>
+  <TM_RegretSpiritAdultBS.titleShortFemale>Espíritu del arrepentimiento</TM_RegretSpiritAdultBS.titleShortFemale>
+  <TM_SpiritChildBS.titleFemale>Espíritu</TM_SpiritChildBS.titleFemale>
+  <TM_SpiritChildBS.titleShortFemale>Espíritu</TM_SpiritChildBS.titleShortFemale>
+  <TM_UndeadAdultBS.titleFemale>No muerta</TM_UndeadAdultBS.titleFemale>
+  <TM_UndeadAdultBS.titleShortFemale>No muerta</TM_UndeadAdultBS.titleShortFemale>
+  <TM_UndeadAdultBS_Brute.titleFemale>Bruta no muerta</TM_UndeadAdultBS_Brute.titleFemale>
+  <TM_UndeadAdultBS_Brute.titleShortFemale>Bruta no muerta</TM_UndeadAdultBS_Brute.titleShortFemale>
+  <TM_UndeadAdultBS_GhostEye.titleFemale>Ojo fantasma</TM_UndeadAdultBS_GhostEye.titleFemale>
+  <TM_UndeadAdultBS_GhostEye.titleShortFemale>Ojo fantasma</TM_UndeadAdultBS_GhostEye.titleShortFemale>
+  <TM_UndeadAdultBS_GhostMind.titleFemale>Mente fantasma</TM_UndeadAdultBS_GhostMind.titleFemale>
+  <TM_UndeadAdultBS_GhostMind.titleShortFemale>Mente fantasma</TM_UndeadAdultBS_GhostMind.titleShortFemale>
+  <TM_UndeadAdultBS_Servant.titleFemale>Sirvienta no muerta</TM_UndeadAdultBS_Servant.titleFemale>
+  <TM_UndeadAdultBS_Servant.titleShortFemale>Sirvienta no muerta</TM_UndeadAdultBS_Servant.titleShortFemale>
+  <TM_UndeadChildBS.titleFemale>No muerta</TM_UndeadChildBS.titleFemale>
+  <TM_UndeadChildBS.titleShortFemale>No muerta</TM_UndeadChildBS.titleShortFemale>
+  <TM_VengefulSpiritAdultBS.titleFemale>Espíritu vengativo</TM_VengefulSpiritAdultBS.titleFemale>
+  <TM_VengefulSpiritAdultBS.titleShortFemale>Espíritu vengativo</TM_VengefulSpiritAdultBS.titleShortFemale>
+</LanguageData>

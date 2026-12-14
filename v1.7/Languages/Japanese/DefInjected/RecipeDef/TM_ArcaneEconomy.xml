@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>未完成の魔導書を製本する（秘術布）</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>デビルストランドの代わりにマナウィーブ、デーモンハイド、ハイパーウィーブ、またはシンスレッドを用いて『未完成の魔導書』を製本する。極寒・乾燥・軌道バイオームのコロニーでも熟達段階の典籍を筆写できるようになる。</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>未完成の魔導書を製本している。</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>未完成の達人の典籍を製本する（秘術布）</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>デビルストランドの代わりにマナウィーブ、デーモンハイド、ハイパーウィーブ、またはシンスレッドを用いて『未完成の達人の典籍』を製本する。</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>未完成の達人の典籍を製本している。</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>未完成の武術教本を製本する（秘術布）</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>デビルストランドの代わりにマナウィーブ、デーモンハイド、ハイパーウィーブ、またはシンスレッドを用いて『未完成の武術教本』を製本する。</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>未完成の武術教本を製本している。</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+  <TM_BrewManaPotion_ArcaneStove.label>マナポーションを煎じる</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>魔導コンロの制御されたレイラインの炎で直接マナポーションを醸造する。</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>マナポーションを煎じている。</TM_BrewManaPotion_ArcaneStove.jobString>
+  <TM_Brew_StaminaTonic.label>活力のスタミナ強壮剤を醸造する</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>すり潰したポマナまたは薬草を未加工マジサイトと共に蒸留し、スタミナを回復する武術強壮剤を作る。</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>活力のスタミナ強壮剤を醸造している。</TM_Brew_StaminaTonic.jobString>
+  <TM_Brew_ChiElixir.label>経絡の気エリクサーを醸造する</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>薬草エキスと微細に砕いたヒスイ／マジサイトを浸出し、気を回復する武術エリクサーを作る。</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>経絡の気エリクサーを醸造している。</TM_Brew_ChiElixir.jobString>
+  <TM_Brew_PsiDraught.label>サイオニック集中霊薬を醸造する</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>サイオニックエネルギーとRoyaltyのサイフォーカスを回復する神経・秘術霊薬を合成する。</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>サイオニック集中霊薬を醸造している。</TM_Brew_PsiDraught.jobString>
+  <TM_Brew_BloodVessel.label>真紅の血晶瓶を蒸留する</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>有機的な生命エッセンスとマジサイトを錬金術で凝縮し、ブラッドメイジ用の長期保存可能な『真紅の血晶瓶』を作る。</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>真紅の血晶瓶を蒸留している。</TM_Brew_BloodVessel.jobString>
+  <TM_Cook_MealPomanaLavish.label>ポマナのグレーズ饗宴料理を作る</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>苦味のあるすり潰したポマナと生食材を調理し、心情を高めマナとスタミナを+12%回復する秘術の美食料理を作る。</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>ポマナのグレーズ饗宴料理を作っている。</TM_Cook_MealPomanaLavish.jobString>
+  <TM_Make_ChemfuelFromPomanaMash.label>すり潰したポマナから化合燃料を精製する</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>バイオ燃料精製機で余剰のすり潰したポマナ果肉から揮発性の化合燃料を精製する。</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>すり潰したポマナから化合燃料を精製している。</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

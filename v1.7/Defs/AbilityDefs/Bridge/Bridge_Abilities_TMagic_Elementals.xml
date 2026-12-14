@@ -5,7 +5,7 @@
     <label>elemental icebolt</label>
     <description>Bolt of ice specially created to shatter into glass like shards upon impact, causing severe bleeding and damage in a small area.</description>
     <spellId>rwom.tm_elemental_icebolt</spellId>
-    <iconPath>Spells/Icebolt</iconPath>
+    <iconPath>UI/tm_elemental_icebolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility</verbClass>
@@ -45,7 +45,7 @@
     <label>Firebolt</label>
     <description>Bolt of  magic fire. Sets fire to the target.</description>
     <spellId>rwom.tm_elemental_firebolt</spellId>
-    <iconPath>Spells/firebolt</iconPath>
+    <iconPath>UI/tm_elemental_firebolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility</verbClass>

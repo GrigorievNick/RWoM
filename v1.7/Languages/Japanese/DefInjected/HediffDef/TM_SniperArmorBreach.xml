@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SniperArmorBreach.label>装甲の亀裂</TM_SniperArmorBreach.label>
+  <TM_SniperArmorBreach.description>味方の攻撃はこの対象の装甲に生じた隙を突くことができる。命中するたび、射手の派閥に対して6秒間持続する個別の亀裂が生じる。</TM_SniperArmorBreach.description>
+</LanguageData>

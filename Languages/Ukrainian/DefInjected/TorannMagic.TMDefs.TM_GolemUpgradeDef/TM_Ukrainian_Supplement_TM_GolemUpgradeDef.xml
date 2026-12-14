@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_SilkEnergyEfficiency.description>Підвищує енергоефективність на 8% за рівень. Початкова енергоефективність — 40%.</TM_Golem_SilkEnergyEfficiency.description>
+  <TM_Golem_SilkEnergyEfficiency.label>енергоефективність</TM_Golem_SilkEnergyEfficiency.label>
+  <TM_Golem_SilkEnergyRate.description>Збільшує швидкість відновлення енергії на 10% за рівень. Початкова швидкість — 20 од./год.</TM_Golem_SilkEnergyRate.description>
+  <TM_Golem_SilkEnergyRate.label>відновлення енергії</TM_Golem_SilkEnergyRate.label>
+  <TM_Golem_SilkLifeStage.description>Підвищує характеристики:
+Швидкість:	+[20%/30%/40%]
+Здоров'я:	+[20%/40%/60%]</TM_Golem_SilkLifeStage.description>
+  <TM_Golem_SilkLifeStage.label>рівень каркаса</TM_Golem_SilkLifeStage.label>
+  <TM_Golem_SilkMaxEnergy.description>Збільшує максимальний запас енергії на 100 за рівень. Початковий запас — 300.</TM_Golem_SilkMaxEnergy.description>
+  <TM_Golem_SilkMaxEnergy.label>запас енергії</TM_Golem_SilkMaxEnergy.label>
+  <TM_Golem_SilkRepair.label>відновити деталь</TM_Golem_SilkRepair.label>
+  <TM_Golem_SilkSkills.description>Підвищує рівень навички нагляду на 1 за рівень. Початковий рівень — 7.</TM_Golem_SilkSkills.description>
+  <TM_Golem_SilkSkills.label>Покращення навичок</TM_Golem_SilkSkills.label>
+  <TM_Golem_StrawArmor.description>Підвищує загальний захист:
+Тупа:		+[6,11,15]%
+Гостра:		+[5,9,13]%
+Теплова:	+[4,7,10]%</TM_Golem_StrawArmor.description>
+  <TM_Golem_StrawArmor.label>броня</TM_Golem_StrawArmor.label>
+  <TM_Golem_StrawEnergyEfficiency.description>Підвищує енергоефективність на 6% за рівень. Початкова енергоефективність — 30%.</TM_Golem_StrawEnergyEfficiency.description>
+  <TM_Golem_StrawEnergyEfficiency.label>енергоефективність</TM_Golem_StrawEnergyEfficiency.label>
+  <TM_Golem_StrawEnergyRate.description>Збільшує швидкість відновлення енергії на 20% за рівень. Початкова швидкість — 20 од./год.</TM_Golem_StrawEnergyRate.description>
+  <TM_Golem_StrawEnergyRate.label>відновлення енергії</TM_Golem_StrawEnergyRate.label>
+  <TM_Golem_StrawLifeStage.description>Підвищує характеристики:
+Швидкість:	+[20%/30%/40%]
+Здоров'я:	+[20%/40%/50%]</TM_Golem_StrawLifeStage.description>
+  <TM_Golem_StrawLifeStage.label>рівень каркаса</TM_Golem_StrawLifeStage.label>
+  <TM_Golem_StrawMaxEnergy.description>Збільшує максимальний запас енергії на 100 за рівень. Початковий запас — 300.</TM_Golem_StrawMaxEnergy.description>
+  <TM_Golem_StrawMaxEnergy.label>запас енергії</TM_Golem_StrawMaxEnergy.label>
+  <TM_Golem_StrawRepair.label>відновити деталь</TM_Golem_StrawRepair.label>
+  <TM_Golem_StrawScarecrow.description>Відлякує шкідників. Прискорює ріст посівів у радіусі 6 клітинок.</TM_Golem_StrawScarecrow.description>
+  <TM_Golem_StrawScarecrow.label>Опудало</TM_Golem_StrawScarecrow.label>
+  <TM_Golem_StrawSeed.description>Підвищує навичку рослинництва голема на 2 за рівень. Початковий рівень — 0.</TM_Golem_StrawSeed.description>
+  <TM_Golem_StrawSeed.label>Хліборобство</TM_Golem_StrawSeed.label>
+  <TM_Golem_WoodArmor.description>Підвищує загальний захист:
+Тупа:		+[9,17,23]%
+Гостра:		+[8,15,21]%
+Теплова:	+[4,7,10]%</TM_Golem_WoodArmor.description>
+  <TM_Golem_WoodArmor.label>броня</TM_Golem_WoodArmor.label>
+  <TM_Golem_WoodEnergyEfficiency.description>Підвищує енергоефективність на 5% за рівень. Початкова енергоефективність — 25%.</TM_Golem_WoodEnergyEfficiency.description>
+  <TM_Golem_WoodEnergyEfficiency.label>енергоефективність</TM_Golem_WoodEnergyEfficiency.label>
+  <TM_Golem_WoodEnergyRate.description>Збільшує швидкість відновлення енергії на 15% за рівень. Початкова швидкість — 25 од./год.</TM_Golem_WoodEnergyRate.description>
+  <TM_Golem_WoodEnergyRate.label>відновлення енергії</TM_Golem_WoodEnergyRate.label>
+  <TM_Golem_WoodLifeStage.description>Підвищує характеристики:
+Швидкість:	+[20%/30%/40%]
+Здоров'я:	+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
+  <TM_Golem_WoodLifeStage.label>рівень каркаса</TM_Golem_WoodLifeStage.label>
+  <TM_Golem_WoodMaxEnergy.description>Збільшує максимальний запас енергії на 100 за рівень. Початковий запас — 400.</TM_Golem_WoodMaxEnergy.description>
+  <TM_Golem_WoodMaxEnergy.label>запас енергії</TM_Golem_WoodMaxEnergy.label>
+  <TM_Golem_WoodRepair.label>відновити деталь</TM_Golem_WoodRepair.label>
+  <TM_Golem_WoodSkills.description>Підвищує рівні навичок будівництва й тваринництва на 2 за рівень, а кулінарії — на 1 за рівень.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.label>Покращення навичок</TM_Golem_WoodSkills.label>
+</LanguageData>

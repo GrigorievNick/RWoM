@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DarkClouds.description>不祥的阴影笼罩了大地；幽暗云层中潜伏着诡谲的气息，诅咒着一切生灵。</DarkClouds.description>
+  <DarkClouds.endMessage>阴霾黑云正在散去。</DarkClouds.endMessage>
+  <DarkClouds.label>阴霾黑云</DarkClouds.label>
+  <DarkClouds.letterText>不祥的阴影笼罩了大地；幽暗云层中潜伏着诡谲的气息，诅咒着一切生灵。</DarkClouds.letterText>
+  <DarkThunderstorm.description>这些黑云深处潜藏着充满恶意的狂暴能量。</DarkThunderstorm.description>
+  <DarkThunderstorm.endMessage>狂暴雷暴正在退去。</DarkThunderstorm.endMessage>
+  <DarkThunderstorm.label>狂暴雷暴</DarkThunderstorm.label>
+  <DemonAssault.description>末日将至——狂暴的恶魔正在进攻你的殖民地！\n如同毁灭降临的先兆，烈火与灰烬已开始从天而降。\n\n这些地狱魔物拥有多样的攻击手段与棘手的战术。\n不过恶魔无法在凡间长久停留，大约3小时后便会被迫退回地狱位面。击败它们，或是撑过这场噩梦。\n留给你准备的时间已经不多了。\n\n祝你好运！</DemonAssault.description>
+  <DemonAssault.endMessage>恶魔已退回它们的炼狱位面。</DemonAssault.endMessage>
+  <DemonAssault.label>恶魔袭击</DemonAssault.label>
+  <DemonAssault.letterText>末日将至——狂暴的恶魔正在进攻你的殖民地！\n如同毁灭降临的先兆，烈火与灰烬已开始从天而降。\n\n这些地狱魔物拥有多样的攻击手段与棘手的战术。\n不过恶魔无法在凡间长久停留，大约3小时后便会被迫退回地狱位面。击败它们，或是撑过这场噩梦。\n留给你准备的时间已经不多了。\n\n祝你好运！</DemonAssault.letterText>
+  <DivineBlessing.description>至高神明回应了你祈求怜悯的祷告。</DivineBlessing.description>
+  <DivineBlessing.endMessage>仁慈的神圣气息渐渐消散了。</DivineBlessing.endMessage>
+  <DivineBlessing.label>神圣赐福</DivineBlessing.label>
+  <DivineBlessing.letterText>至高神明回应了你祈求怜悯的祷告，降下诸多祝福以对抗现有的病痛与灾厄。</DivineBlessing.letterText>
+  <ElementalAssault.letterText>敌对的元素生物撕开了通往你所在世界的裂口，正准备通过元素裂隙派遣突击队！\n\n异界能量从裂隙泄漏进大气，引发剧烈的天象动荡。不同元素裂隙将产生以下效果：\n\n火焰裂隙：流星雨与热浪。\n大地裂隙：毒雾弥漫，并使动物陷入狂暴。\n寒冰裂隙：冰雹风暴与气温骤降。\n狂风裂隙：闪电风暴。\n\n摧毁裂隙以终结这场噩梦！</ElementalAssault.letterText>
+  <ManaDrain.letterText>行星的天体排列正在偏移，引发了魔力退潮。\n\n所有具有魔法亲和的生灵都会缓慢流失法力，一旦法力枯竭还会染上躯体病症。</ManaDrain.letterText>
+  <ManaSurge.letterText>行星的天体排列发生偏移，引发了魔力涌动。所有具有魔法亲和的生灵恢复法力的速度都会大幅提升。</ManaSurge.letterText>
+  <TM_ManaStorm.description>混沌力量引发了一场危险的魔力风暴。在魔力风暴期间，任何企图动用法力在施法者体外实现魔法意图的行为，都会按照法术的法力消耗比例对施法者造成反噬伤害，且该伤害会在吟唱开始前生效。未成形的法力运用以及作用于体内的魔法（例如法力转移或驱散附魔）不受影响。事件持续期间无法使用魔法阵或施法媒介；与此同时，技能能量消耗减半，且取消法力消耗减免上限。</TM_ManaStorm.description>
+  <TM_ManaStorm.endMessage>魔法环境正在恢复正常。</TM_ManaStorm.endMessage>
+  <TM_ManaStorm.label>魔力风暴</TM_ManaStorm.label>
+  <TM_ManaStorm.letterText>混沌力量掀起了危险的魔力狂潮。\n\n在魔力风暴期间，任何企图动用法力在施法者体外实现魔法意图的行为，都会按照法术的法力消耗比例对施法者造成反噬伤害，且该伤害会在吟唱开始前生效。未成形的法力运用以及作用于体内的魔法（例如法力转移或驱散附魔）不受影响。事件持续期间无法使用魔法阵或施法媒介；与此同时，技能能量消耗减半，且取消法力消耗减免上限。</TM_ManaStorm.letterText>
+  <TargetedPredatorInsanity.description>一道心灵脉冲激怒了附近的掠食动物……并驱使它们扑向怀有敌意的人类。</TargetedPredatorInsanity.description>
+  <TargetedPredatorInsanity.endMessage>掠食者狂暴脉冲消退了。</TargetedPredatorInsanity.endMessage>
+  <TargetedPredatorInsanity.label>掠食者狂暴</TargetedPredatorInsanity.label>
+  <TargetedPredatorInsanity.letterText>你激怒了附近所有的掠食动物，并驱使它们集中攻击你的敌人。但请注意：即使你的敌人被消灭或撤离，狂暴的野兽仍会继续猎杀。</TargetedPredatorInsanity.letterText>
+  <WanderingLich.description>一名古老的巫妖游荡至此，正准备袭击你的殖民地。\n\n巫妖自身便拥有强大的实力，但它们真正的恐怖之处在于将死者尸骸转化为活死人大军的能力。\n\n这名远古巫妖憎恶一切生命，而你们这群顽强苟活的“生灵”至今仍未被掐灭。它会试图唤醒大批亡灵大军来冲垮你的防线，彻底终结你们的求生故事。\n\n巫妖会周期性地召唤新的骷髅战士进攻殖民地；若放任巫妖在露天尸体旁完成仪式，生成巨型骷髅的概率将会提高。倘若成群的亡灵迟迟未能攻破殖民地，巫妖最终将亲自发起进攻。</WanderingLich.description>
+  <WanderingLich.endMessage>巫妖的攻势即将结束。</WanderingLich.endMessage>
+  <WanderingLich.label>流浪巫妖</WanderingLich.label>
+  <WanderingLich.letterText>一名古老的巫妖游荡至此，正准备袭击你的殖民地。\n\n巫妖自身便拥有强大的实力，但它们真正的恐怖之处在于将死者尸骸转化为活死人大军的能力。\n\n这名远古巫妖憎恶一切生命，而你们这群顽强苟活的“生灵”至今仍未被掐灭。它会试图唤醒大批亡灵大军来冲垮你的防线，彻底终结你们的求生故事。\n\n巫妖会周期性地召唤新的骷髅战士进攻殖民地；若放任巫妖在露天尸体旁完成仪式，生成巨型骷髅的概率将会提高。倘若成群的亡灵迟迟未能攻破殖民地，巫妖最终将亲自发起进攻。</WanderingLich.letterText>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritBloodShield.reportString>血の盾を形成している。</TM_SpiritBloodShield.reportString>
+  <TM_SpiritBloodMoon.reportString>ブラッドムーンを呼び起こしている。</TM_SpiritBloodMoon.reportString>
+  <TM_SpiritBloodMoon_I.reportString>ブラッドムーンを呼び起こしている。</TM_SpiritBloodMoon_I.reportString>
+  <TM_SpiritBloodMoon_II.reportString>ブラッドムーンを呼び起こしている。</TM_SpiritBloodMoon_II.reportString>
+  <TM_SpiritBloodMoon_III.reportString>ブラッドムーンを呼び起こしている。</TM_SpiritBloodMoon_III.reportString>
+  <TM_SpiritRend.reportString>対象を引き裂いている。</TM_SpiritRend.reportString>
+  <TM_SpiritRend_I.reportString>対象を引き裂いている。</TM_SpiritRend_I.reportString>
+  <TM_SpiritRend_II.reportString>対象を引き裂いている。</TM_SpiritRend_II.reportString>
+  <TM_SpiritRend_III.reportString>対象を引き裂いている。</TM_SpiritRend_III.reportString>
+  <TM_SpiritBloodForBlood.reportString>血を移し替えている。</TM_SpiritBloodForBlood.reportString>
+  <TM_SpiritIgniteBlood.reportString>血を発火させている。</TM_SpiritIgniteBlood.reportString>
+</LanguageData>

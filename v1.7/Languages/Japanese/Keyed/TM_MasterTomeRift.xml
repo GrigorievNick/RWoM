@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TomeRaidChoice>襲撃者部隊</TM_TomeRaidChoice>
+  <TM_TomeRiftChoice>限定エレメンタルの亀裂</TM_TomeRiftChoice>
+  <TM_TomeRiftLocked>現在の脅威レベル、または敵対エレメンタル派閥不在のためエレメンタルの亀裂を選択できません</TM_TomeRiftLocked>
+  <TM_TomeRiftDescription>{0}の近くにエレメンタルの亀裂が開きます。ゲーム内時間1時間の後、{1}体のエレメンタルの守護者（脅威ポイント約{2}）が一斉に出現し、直後に亀裂は閉じます。2日以内にこの集団を撃退すると「{3}」を獲得できます。</TM_TomeRiftDescription>
+</LanguageData>

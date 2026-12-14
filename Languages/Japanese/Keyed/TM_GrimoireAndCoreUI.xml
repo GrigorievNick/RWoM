@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire>グリモワール</TM_Grimoire>
+  <TM_Learn>習得</TM_Learn>
+  <TM_GrimoireDesc>このキャラクターのグリモワールを開き、クラスレベル、リソース、アビリティを確認します。</TM_GrimoireDesc>
+  <TM_GrimoireOpen>グリモワールを開く</TM_GrimoireOpen>
+  <TM_GrimoireTabHint>グリモワールウィンドウはすでに開いています。</TM_GrimoireTabHint>
+  <TM_GrimoireIsekaiHint>Jelly CreativeによるIsekai Levelingネイティブ連携により、最大マナ・スタミナ、回復速度、クールダウン、リソース消費にボーナスが付与されています。</TM_GrimoireIsekaiHint>
+  <TM_GrimoireTabModeDesc>有効時: アビリティバーにグリモワールボタンを表示します。無効時: 情報タブの「グリモワール」から同じウィンドウを開きます。</TM_GrimoireTabModeDesc>
+  <TM_AIMarkingDesc>中立や友好的な来訪者を含む、入植者以外の魔術師や戦士の頭上にクラスアイコンを表示します。</TM_AIMarkingDesc>
+  <TM_AIFighterMarkingDesc>旧オプション: 単独での効果はありません。現在、入植者以外の戦士アイコンはAI魔術師アイコン表示設定に従います。</TM_AIFighterMarkingDesc>
+  <TM_AIFriendlyMarkingDesc>自コロニーの入植者である魔術師や戦士の頭上にクラスアイコンを表示します。</TM_AIFriendlyMarkingDesc>
+  <XPMultiplierDesc>アビリティ使用時に獲得する魔法・武術経験値の倍率です。</XPMultiplierDesc>
+  <NeedMultiplierDesc>マナ自然回復速度の倍率です。</NeedMultiplierDesc>
+  <MagicyteChanceDesc>採掘時に未加工マギサイトを入手できる確率です。</MagicyteChanceDesc>
+  <TM_DeathRetaliationIsLethalDesc>回復効果を除き、死の報復を発動したポーン自身に致死的な自傷ダメージが発生することを許可します。無効にしても他者へのダメージが非致死になるわけではありません。</TM_DeathRetaliationIsLethalDesc>
+  <TM_DeathRetaliationChanceDesc>ダウンした敵対的な魔術師または戦士が死の報復を準備する確率です。囚人は報復を行いません。</TM_DeathRetaliationChanceDesc>
+  <TM_DeathRetaliationDelayDesc>死の報復が開始されてから発動するまでのカウントダウン倍率です。値が高いほど発動までの猶予が長くなります。</TM_DeathRetaliationDelayDesc>
+  <TM_enableAutocastDesc>AC（自動詠唱）トグルがオンになっている入植者の魔法・武術アビリティの自動使用を有効にします。</TM_enableAutocastDesc>
+  <TM_autocastUndraftedThresholdDesc>非徴兵時に自動詠唱を行うための最低マナ/スタミナ割合です。通常のNPCの自動詠唱判定にも使用されます。</TM_autocastUndraftedThresholdDesc>
+  <TM_autocastDraftedThresholdDesc>徴兵中かつ自由射撃オンのときに自動詠唱を行うための最低マナ/スタミナ割合です。モンクはスタミナ閾値を無視します。</TM_autocastDraftedThresholdDesc>
+  <TM_autocastEvaluationFrequencyDesc>自動詠唱判定を行う基本間隔（ゲーム内秒）です。値が大きいほど判定頻度が下がり、実際の間隔にはランダムな揺らぎが加わります。</TM_autocastEvaluationFrequencyDesc>
+  <TM_autocastAnimalsDesc>治療など対応する自動ターゲット探索の対象に動物を含めます。</TM_autocastAnimalsDesc>
+  <AICanCastDesc>入植者以外の魔術師や戦士がAI制御のアビリティを使用できるようにします。</AICanCastDesc>
+  <AIHardModeDesc>多くのNPC魔法・武術アビリティを強化し、NPC魔術師が達人呪文を習得している確率を高めます。</AIHardModeDesc>
+  <TM_AggressiveAICastingDesc>NPCのアビリティ使用頻度を高め、基本クールダウンとマナ/スタミナ消費量を半減させます。</TM_AggressiveAICastingDesc>
+  <TM_SlavesCanScribeDesc>通常のクラス条件を満たしている場合、奴隷がクラス書や破損したクラス写本を執筆できるようにします。</TM_SlavesCanScribeDesc>
+  <TM_UndeadUpkeepMultiplierDesc>アンデッド維持によるマナ回復ペナルティの倍率です。0にすると維持ペナルティが無効になります。</TM_UndeadUpkeepMultiplierDesc>
+  <TM_ParacyteSoftCapDesc>マナ回復速度の低下が始まる前に許容される局所パラサイト負荷の上限です。パラサイト植物1株につき1、設定有効時は魔術師1人につき2として計算されます。</TM_ParacyteSoftCapDesc>
+  <TM_ParacyteMagesCountDesc>マナ回復ペナルティ計算時、マップ上の魔術師1人をパラサイト2株分として数えます（動物、野生人、フェイスレスを除く）。</TM_ParacyteMagesCountDesc>
+  <unrestrictedBloodTypesForBloodMagicDesc>他の呪文条件を無視することなく、異種族の血液タイプでも血液採取や血液発火を使用できるようにします。</unrestrictedBloodTypesForBloodMagicDesc>
+  <TM_UnrestrictedWeaponCopyDesc>テクノマンサーが工業時代未満の技術レベルの遠距離武器や非標準の射撃挙動を持つ遠距離武器も複製できるようにします。近接武器は引き続き対象外です。</TM_UnrestrictedWeaponCopyDesc>
+  <TM_ClassOptionsDesc>有効にする魔法・武術クラスおよび補助特性を選択し、出現確率を調整します。</TM_ClassOptionsDesc>
+  <TM_FactionOptionsDesc>派閥ごとの魔術師・戦士の出現倍率を調整します。</TM_FactionOptionsDesc>
+  <TM_EventOptionsDesc>エレメンタルリフト、彷徨えるリッチ、悪魔襲撃イベントの難易度設定を開きます。</TM_EventOptionsDesc>
+  <TM_GolemOptionsDesc>ゴーレムの表示設定（休眠フレーム、入植者バー表示、画面振動）を構成します。</TM_GolemOptionsDesc>
+  <TM_DisplayOptionsDesc>アイコン、カメラ挙動、グリモワール配置、アンデッドの外見、衣服の描画順を設定します。</TM_DisplayOptionsDesc>
+  <TM_LevelUp>強化</TM_LevelUp>
+  <TM_HeaderMight>武術</TM_HeaderMight>
+  <TM_StatsMight>戦闘能力値</TM_StatsMight>
+  <TM_MCU_PointsToLearn>必要: {0}pt </TM_MCU_PointsToLearn>
+  <TM_MCU_NextLevel>次のレベル:</TM_MCU_NextLevel>
+  <TM_GrimoireLearned>習得済み</TM_GrimoireLearned>
+  <TM_GrimoireRankMax>最大ランク</TM_GrimoireRankMax>
+  <TM_GrimoireRank>ランク</TM_GrimoireRank>
+  <TM_GrimoireClassicRules>クラシックルール</TM_GrimoireClassicRules>
+  <TM_GrimoireClassicRequirements>クラシックルール: 呪文はグリモワール内でクラスポイントを消費して習得します。一部の呪文は対応するスクロールや書物を先に読む必要があります。</TM_GrimoireClassicRequirements>
+  <TM_GrimoireLearningItems>必要な学習アイテム:</TM_GrimoireLearningItems>
+  <TM_GrimoireNoLearningItems>学習アイテムは不要です。</TM_GrimoireNoLearningItems>
+  <TM_GrimoireScrollUnspecified>未指定のスクロール</TM_GrimoireScrollUnspecified>
+  <TM_ProgressionOpenGrimoire>グリモワールを開く</TM_ProgressionOpenGrimoire>
+  <TM_ProgressionOpenGrimoireDesc>クラスのグリモワールを開きます。</TM_ProgressionOpenGrimoireDesc>
+  <TM_ProgressionEnrollMage>魔術師になる（新成長システム）</TM_ProgressionEnrollMage>
+  <TM_ProgressionEnrollMageDesc>魔術師の道を歩み始め、グリモワールで基本呪文を2つ選択します。各クラスの専門系統は書物を通じて学びます。「魔法の素質」は「魔術師」の天職に置き換わります。</TM_ProgressionEnrollMageDesc>
+  <TM_SleepingSpells>未解決の呪文</TM_SleepingSpells>
+  <TM_SleepingSpellsDesc>現在のバージョンに定義が存在しない習得済み呪文です。自動詠唱ではスキップされ、呪文定義が復活すると再び使用可能になります。</TM_SleepingSpellsDesc>
+  <TM_ProgressionBookUnavailable>この書物は新クラス成長システム用であり、入門していないポーンは使用できません。</TM_ProgressionBookUnavailable>
+  <TM_ProgressionStageLocked>この呪文はまだ到達していない成長段階によってロックされています。</TM_ProgressionStageLocked>
+  <TM_ProgressionTrialDone>試練達成済み。</TM_ProgressionTrialDone>
+  <TM_ProgressionTrialPending>試練未達成。</TM_ProgressionTrialPending>
+  <TM_ProgressionSharedLearning>共通習得</TM_ProgressionSharedLearning>
+  <TM_FoldReality_ver>クールダウン短縮</TM_FoldReality_ver>
+  <TM_FoldReality_ver_desc>スキルレベルごとにクールダウンを5%短縮します。</TM_FoldReality_ver_desc>
+  <TM_CallAnimalsSkill_pwr>威力</TM_CallAnimalsSkill_pwr>
+  <TM_CallAnimalsSkill_pwr_desc>1レベルごとに主効果が+10%向上します。</TM_CallAnimalsSkill_pwr_desc>
+  <TM_CallAnimalsSkill_eff>効率</TM_CallAnimalsSkill_eff>
+  <TM_CallAnimalsSkill_eff_desc>1レベルごとにマナ消費が-8%軽減されます。</TM_CallAnimalsSkill_eff_desc>
+  <TM_SpiritVerbatum>スピリット</TM_SpiritVerbatum>
+  <TM_AncientSpiritVerbatum>古代のスピリット</TM_AncientSpiritVerbatum>
+  <TM_VengefulSpiritVerbatum>復讐のスピリット</TM_VengefulSpiritVerbatum>
+  <TM_LostSpiritVerbatum>迷えるスピリット</TM_LostSpiritVerbatum>
+  <TM_RegretSpiritVerbatum>悔恨のスピリット</TM_RegretSpiritVerbatum>
+  <TM_BaseSpiritDesc>未知の力によってこの現世に繋ぎ止められた彷徨えるスピリット。その起源にまつわる出来事は不明ですが、生者から答えや正義、あるいは救済を求めずにはいられないほど強い因縁を宿しています。</TM_BaseSpiritDesc>
+  <TM_AncientSpiritDesc>悠久の時を生きたことで自らの目的すら忘却したスピリット。独自の目的を追い求め、霊力制御の極致に達しています。最大霊力が50増加します。</TM_AncientSpiritDesc>
+  <TM_VengefulSpiritDesc>怨恨と憎悪に満ち、生者に同じ苦痛を与えることだけを望むスピリット。「スピリットディストーション」や「スピリットストーム」で高い威力を発揮しますが、生者の肉体に憑依した際の調和が難しくなります。スピリットストームの攻撃速度+25%、ディストートスピリットのダメージボーナス+6%、適合性-1。</TM_VengefulSpiritDesc>
+  <TM_LostSpiritDesc>自らの目的を見出せず、実存的な苦悩を抱えて現世を彷徨うスピリット。他者の大義に寄り添いやすく、波長が合う魂と容易に調和します。また「スピリットラリー」の持続時間・範囲・最大対象数・ボーナスが10%向上し、適合性が+2増加します。</TM_LostSpiritDesc>
+  <TM_RegretSpiritDesc>自らの使命を記憶していながらも、手遅れになる前に過ちを正せなかったスピリット。深い悲しみと後悔を抱えながら今も目的を果たす術を探して世界を彷徨っています。「ドレインスピリット」の効果が20%向上します。</TM_RegretSpiritDesc>
+  <baseMageChance>魔法の素質の出現率: </baseMageChance>
+  <baseFighterChance>武術の素質の出現率: </baseFighterChance>
+  <advMageChance>魔術師の出現率: </advMageChance>
+  <advFighterChance>戦士の出現率: </advFighterChance>
+  <supportTraitChance>補助特性の出現率</supportTraitChance>
+  <TM_ClassWarning>**クラス設定の変更は新規ゲーム開始時のみ行ってください**</TM_ClassWarning>
+  <TM_RequiresRestart>**変更を反映するにはゲームの再起動が必要です**</TM_RequiresRestart>
+  <TM_EnabledClasses>有効なクラス</TM_EnabledClasses>
+  <TM_EnabledMages>魔術師クラス</TM_EnabledMages>
+  <TM_EnabledFighters>武術クラス</TM_EnabledFighters>
+  <TM_Arcanist>アルカニスト</TM_Arcanist>
+  <TM_FireMage>ファイアメイジ</TM_FireMage>
+  <TM_IceMage>アイスメイジ</TM_IceMage>
+  <TM_LitMage>ライトニングメイジ</TM_LitMage>
+  <TM_Geomancer>ジオマンサー</TM_Geomancer>
+  <TM_Druid>ドルイド</TM_Druid>
+  <TM_Paladin>パラディン</TM_Paladin>
+  <TM_Priest>プリースト</TM_Priest>
+  <TM_Bard>バード</TM_Bard>
+  <TM_Summoner>サモナー</TM_Summoner>
+  <TM_Necromancer>ネクロマンサー</TM_Necromancer>
+  <TM_Demonkin>デーモンキン</TM_Demonkin>
+  <TM_Gladiator>グラディエーター</TM_Gladiator>
+  <TM_Bladedancer>ブレードダンサー</TM_Bladedancer>
+  <TM_Sniper>スナイパー</TM_Sniper>
+  <TM_Ranger>レンジャー</TM_Ranger>
+  <TM_Faceless>フェイスレス</TM_Faceless>
+  <TM_Psionic>サイオニック</TM_Psionic>
+  <TM_Technomancer>テクノマンサー</TM_Technomancer>
+  <TM_DeathKnight>デスナイト</TM_DeathKnight>
+  <TM_BloodMage>ブラッドメイジ</TM_BloodMage>
+  <TM_Enchanter>エンチャンター</TM_Enchanter>
+  <TM_Chronomancer>クロノマンサー</TM_Chronomancer>
+  <TM_Monk>モンク</TM_Monk>
+  <TM_Wanderer>ワンダラー</TM_Wanderer>
+  <TM_Wayfarer>ウェイファーラー</TM_Wayfarer>
+  <TM_ChaosMage>カオスメイジ</TM_ChaosMage>
+  <TM_Commander>コマンダー</TM_Commander>
+  <TM_SuperSoldier>スーパーソルジャー</TM_SuperSoldier>
+  <TM_ArcaneConduit>魔力の導管</TM_ArcaneConduit>
+  <TM_ManaWell>マナの泉</TM_ManaWell>
+  <TM_Boundless>無尽蔵</TM_Boundless>
+  <TM_Brightmage>ブライトメイジ</TM_Brightmage>
+  <TM_Shaman>シャーマン</TM_Shaman>
+  <TM_Shadow>シャドウ</TM_Shadow>
+  <TM_Golemancer>ゴーレマンサー</TM_Golemancer>
+  <TM_Apothecary>アポセカリー</TM_Apothecary>
+  <TM_Empath>エンパス</TM_Empath>
+  <TM_Enlightened>啓発されし者</TM_Enlightened>
+  <TM_Cursed>呪われし者</TM_Cursed>
+  <TM_FaeBlood>妖精の血脈</TM_FaeBlood>
+  <TM_GiantsBlood>巨人の血脈</TM_GiantsBlood>
+  <TM_CustomClasses>カスタムクラス</TM_CustomClasses>
+  <TM_DisplayOptions>表示設定</TM_DisplayOptions>
+  <showLevelUpMessage>レベルアップメッセージを表示</showLevelUpMessage>
+  <TM_CameraSnap>テレポート後にカメラを追従</TM_CameraSnap>
+  <TM_CameraSnapDesc>テレポート（ブリンク、フェイズストライク等）後に選択中のポーンへカメラを移動します。</TM_CameraSnapDesc>
+  <AIMarking>AI魔術師のアイコン表示</AIMarking>
+  <AIFighterMarking>AI戦士のアイコン表示</AIFighterMarking>
+  <AIFriendlyMarking>自軍ポーンのアイコン表示</AIFriendlyMarking>
+  <showClassIconOnColonistBar>入植者バーにクラスアイコンを表示</showClassIconOnColonistBar>
+  <classIconSize>クラスアイコンのサイズ</classIconSize>
+  <TM_shrinkIcons>アイコン縮小</TM_shrinkIcons>
+  <TM_shrinkIconsDesc>多数のアビリティを持つポーンを選択した際、アイコンサイズを縮小して表示します。</TM_shrinkIconsDesc>
+  <showMagicGizmo>マナ/スタミナ/サイキックエネルギーをギズモ表示</showMagicGizmo>
+  <showUndeadPawnChange>アンデッドポーンの外見変化</showUndeadPawnChange>
+  <showUndeadPawnChangeDesc>アンデッド化したポーンに腐敗段階の外見を適用します。無効にすると生前の外見のまま表示されます。</showUndeadPawnChangeDesc>
+  <showUndeadAnimalChange>アンデッド動物の外見変化</showUndeadAnimalChange>
+  <showUndeadAnimalChangeDesc>アンデッド化した動物に初期腐敗段階の外見を適用します。無効にすると生前の外見のまま表示されます。</showUndeadAnimalChangeDesc>
+  <TM_AlterClothingDepth>衣服の描画深度を調整</TM_AlterClothingDepth>
+  <TM_AlterClothingDepthDesc>有効にすると、以下の設定によって衣服の前後描画順（他の衣服の上または下）を調整します。</TM_AlterClothingDepthDesc>
+  <TM_offsetApplyAt>オフセット適用閾値</TM_offsetApplyAt>
+  <TM_offsetApplyAtDesc>合計深度がこの値を超えた衣服にオフセットを適用します。多層衣服がマントと髪の両方より上に描画されてしまう場合の調整に使用します。</TM_offsetApplyAtDesc>
+  <TM_offsetMultilayerClothing>多層衣服オフセット</TM_offsetMultilayerClothing>
+  <TM_offsetMultilayerClothingDesc>計算されたオフセットが極端に大きい場合（他のすべての衣服の上に表示される場合）にのみ多層衣服の描画深度を調整します。主にマントの描画順補正用です。</TM_offsetMultilayerClothingDesc>
+  <TM_CloakDepth>マントの描画深度</TM_CloakDepth>
+  <TM_CloakDepthDesc>マントが他の衣服の上または下に表示されるよう描画深度を調整します。調整が必要な場合でも通常はごく小さな値（0.001程度）です。</TM_CloakDepthDesc>
+  <TM_CloakDepthNorth>マントの描画深度（北向き）</TM_CloakDepthNorth>
+  <TM_CloakDepthNorthDesc>キャラクターが北（上）を向いているときのマントの描画深度を調整します。調整が必要な場合でも通常はごく小さな値（0.001程度）です。</TM_CloakDepthNorthDesc>
+  <TM_EventOptions>イベント設定</TM_EventOptions>
+  <riftChallenge>エレメンタルリフトの難易度:</riftChallenge>
+  <lichChallenge>彷徨えるリッチの難易度:</lichChallenge>
+  <demonChallenge>悪魔襲撃の難易度:</demonChallenge>
+  <TM_GolemOptions>ゴーレム設定</TM_GolemOptions>
+  <TM_GolemShowDormantFrameWhileActive>稼働中も休眠フレームを表示</TM_GolemShowDormantFrameWhileActive>
+  <TM_GolemShowDormantFrameWhileActiveDesc>ゴーレムが稼働している間、休眠位置に休眠状態のゴーレムの輪郭を表示します。</TM_GolemShowDormantFrameWhileActiveDesc>
+  <TM_GolemShowColonistBar>入植者バーにゴーレムを表示</TM_GolemShowColonistBar>
+  <TM_GolemShowColonistBarDesc>有効にすると、他の入植者と並んで入植者バーにゴーレムが表示されます。全種類のゴーレムに適用されます。</TM_GolemShowColonistBarDesc>
+  <TM_FactionOptions>派閥設定</TM_FactionOptions>
+  <TM_ExtraOptions>追加設定</TM_ExtraOptions>
+  <TM_Header>魔法</TM_Header>
+  <TM_Level>レベル</TM_Level>
+  <TM_PointsAvail>使用可能ポイント</TM_PointsAvail>
+  <TM_GolemDoScreenShake>ゴーレムの画面振動</TM_GolemDoScreenShake>
+  <TM_GolemDoScreenShakeDesc>無効にすると、ゴーレムの起動・停止時に画面が揺れなくなります。</TM_GolemDoScreenShakeDesc>
+  <TM_SetVerbatum>セット</TM_SetVerbatum>
+  <TM_UndeadVerbatum>アンデッド</TM_UndeadVerbatum>
+  <TM_GrimoireResources>リソース</TM_GrimoireResources>
+  <TM_GrimoireTabMode>アビリティバーにグリモワールを表示</TM_GrimoireTabMode>
+  <TM_ProgressionArcanistAscensionRequirements>達人アルカニスト、大魔法陣、および「フォールドリアリティ」の学習スクロールが必要です。所要時間はゲーム内1時間。完了時にのみスクロールが消費され究極呪文が解放されます。</TM_ProgressionArcanistAscensionRequirements>
+  <TM_ProgressionArcanistAttunementHint>平和的な代替手段: 大魔法陣でシルバー100とゲーム内1時間を使い同調訓練を行えます。現在の試練のみを達成し、書物や段階進行自体は別途必要です。</TM_ProgressionArcanistAttunementHint>
+  <TM_ProgressionFireAscensionRequirements>達人ファイアメイジ、大魔法陣、および「ファイアストーム」の学習スクロールが必要です。儀式はゲーム内1時間かかり、完了時にのみスクロールが消費されます（中断時は保持）。昇華によりファイアストームが解放されます。</TM_ProgressionFireAscensionRequirements>
+  <TM_ProgressionIceAscensionRequirements>達人アイスメイジ、大魔法陣、および「ブリザード」の学習スクロールが必要です。儀式はゲーム内1時間かかり、完了時にのみスクロールが消費されブリザードが解放されます。</TM_ProgressionIceAscensionRequirements>
+  <TM_ProgressionIceAttunementHint>平和的な代替手段: 大魔法陣でシルバー100とゲーム内1時間を使い同調訓練を行えます。現在の試練のみを達成し、書物や段階進行自体は別途必要です。</TM_ProgressionIceAttunementHint>
+  <TM_ProgressionLightningAscensionRequirements>達人ライトニングメイジ、大魔法陣、および「アイ・オブ・ザ・ストーム」の学習スクロールが必要です。所要時間はゲーム内1時間。完了時にのみスクロールが消費され究極呪文が解放されます。</TM_ProgressionLightningAscensionRequirements>
+  <TM_ProgressionLightningAttunementHint>平和的な代替手段: 大魔法陣でシルバー100とゲーム内1時間を使い同調訓練を行えます。現在の試練のみが完了し、書物は引き続き必要です。</TM_ProgressionLightningAttunementHint>
+  <TM_ProgressionNecromancerAscensionRequirements>達人ネクロマンサー、大魔法陣、および「リッチフォーム」の学習スクロールが必要です。儀式はゲーム内1時間かかり、完了時にのみスクロールが消費されます（中断時は保持）。昇華によりリッチフォーム変身が解放され、情熱と時間割も維持されます。</TM_ProgressionNecromancerAscensionRequirements>
+  <TM_ProgressionArcanistTrialProgress>マジックミサイルのダメージ: {0}/20。</TM_ProgressionArcanistTrialProgress>
+  <TM_ProgressionBloodMageTrialProgress>イグナイトブラッドのダメージ: {0}/20。</TM_ProgressionBloodMageTrialProgress>
+  <TM_ProgressionBrightmageTrialProgress>ライトランスのダメージ: {0}/20。</TM_ProgressionBrightmageTrialProgress>
+  <TM_ProgressionShamanTrialProgress>ヒーリングトーテムの回復量: {0}/8。</TM_ProgressionShamanTrialProgress>
+  <TM_ProgressionSummonerTrialProgress>召喚維持時間: {0}/600 ティック。</TM_ProgressionSummonerTrialProgress>
+  <TM_ProgressionIceTrialProgress>アイスボルトのダメージ: {0}/20。スノーボール命中対象: {1}/2。</TM_ProgressionIceTrialProgress>
+  <TM_ProgressionAscensionRequirements>達人プリースト、大魔法陣、および「リザレクション」の学習スクロールが必要です。儀式はゲーム内1時間かかり、完了時にのみスクロールが捧げられます（中断時は保持）。</TM_ProgressionAscensionRequirements>
+  <TM_ProgressionNextBook>試練を達成したら、{0} を読んで次の段階へ進んでください。</TM_ProgressionNextBook>
+  <TM_ProgressionNoviceChoices>初級呪文の選択: {0} / {1}</TM_ProgressionNoviceChoices>
+  <TM_ProgressionPriestVow>プリーストの誓約: 信徒を癒やすこと。味方を傷つけると治癒の恩寵が弱まります。</TM_ProgressionPriestVow>
+  <TM_ProgressionServantTime>従僕の支配残り時間: {0} 時間</TM_ProgressionServantTime>
+  <TM_ProgressionFireboltDamage>ファイアボルト試練ダメージ: {0}</TM_ProgressionFireboltDamage>
+  <TM_ProgressionFireboltTrial>ファイアボルトの試練: 敵対生物にファイアボルトで実ダメージを合計100与える。味方、囚人、建造物はカウントされません。</TM_ProgressionFireboltTrial>
+  <TM_ProgressionFireclawTrial>1回のファイアクローで2体の異なる敵対生物にダメージを与える。味方、囚人、建造物はカウントされません。</TM_ProgressionFireclawTrial>
+  <TM_ProgressionFoundationBook>{0} を始めるには {1} を読んでください。</TM_ProgressionFoundationBook>
+  <TM_ProgressionNecromancerControlTrial>支配の試練: 同じ自分のアンデッド従僕を1日間維持する。術者と従僕が同じマップにいる間のみ時間が進みます。マップ離脱やキャラバン移動中は一時停止し、従僕を失うか入れ替えるとリセットされます。</TM_ProgressionNecromancerControlTrial>
+  <TM_ProgressionNecromancerDeathMarkTrial>デスマークの試練: 自分が付与したデスマークが有効な敵対者を撃破する（とどめは味方が刺しても可）。味方や囚人はカウントされません。</TM_ProgressionNecromancerDeathMarkTrial>
+  <TM_ProgressionPriestHealingTrial>治癒の試練: 「アドバンスドヒール」で他の生存している友好的な人型ポーンを治療する。詠唱前の負傷合計が20以上であり、1回の詠唱で10以上回復させる必要があります。</TM_ProgressionPriestHealingTrial>
+  <TM_ProgressionPriestPurificationTrial>浄化の試練: 自身の「ピュリファイ」で、他の生存している友好的な人型ポーンの既存の永久負傷または古傷を完全に除去する。部分的な治療、自己治療、アイテムによる発動では達成になりません。</TM_ProgressionPriestPurificationTrial>
+  <TM_ProgressionLightningTrialProgress>ライトニングボルトのダメージ: {0}/20。ライトニングクラウド対象数: {1}/2。</TM_ProgressionLightningTrialProgress>
+  <TM_MaxMPLabel>最大エネルギー増加: {0}%</TM_MaxMPLabel>
+  <TM_MPRegenRateLabel>エネルギー回復速度増加: {0}%</TM_MPRegenRateLabel>
+  <TM_CoolDownLabel>クールダウン短縮: {0}%</TM_CoolDownLabel>
+  <TM_MPCostLabel>アビリティ消費軽減: {0}%</TM_MPCostLabel>
+  <TM_XPGainLabel>獲得経験値増加: {0}%</TM_XPGainLabel>
+  <TM_ArcaneResLabel>アビリティ耐性: {0}%</TM_ArcaneResLabel>
+  <TM_ArcaneDmgLabel>アビリティ威力ボーナス: {0}%</TM_ArcaneDmgLabel>
+  <TM_ArcaneSpectre>アルカナスペクター</TM_ArcaneSpectre>
+  <TM_PhantomShift>ファントムシフト</TM_PhantomShift>
+  <TM_ArcalleumCooldown>アルカレウムによるクールダウン軽減: {0}%</TM_ArcalleumCooldown>
+  <TM_EA_Hediff>{0}: 命中時 {2}% で {1}</TM_EA_Hediff>
+  <TM_EA_Damage>{0}: 命中時 {4}% で {1}-{2} {3}ダメージ</TM_EA_Damage>
+  <TM_Enchanted>エンチャント付与！</TM_Enchanted>
+  <TM_Use>{0}を使用</TM_Use>
+  <TM_Read>{0}を読む</TM_Read>
+  <TM_Inject>{0}を注入</TM_Inject>
+  <TM_MCU_BaseMana>基本マナ回復: {0}</TM_MCU_BaseMana>
+  <TM_MCU_BaseRegen>マナ回復ボーナス: {0}</TM_MCU_BaseRegen>
+  <TM_MCU_ManaSurge>マナサージ: +{0}</TM_MCU_ManaSurge>
+  <TM_MCU_Syrrium>シリウム増強: +{0}</TM_MCU_Syrrium>
+  <TM_MCU_EnergyDrainBonus>補正後マナ回復: {0}</TM_MCU_EnergyDrainBonus>
+  <TM_MCU_RegenBonus>エネルギー回復ボーナス: +{0}</TM_MCU_RegenBonus>
+  <TM_MCU_ManaWeakness>マナ衰弱: -{0}</TM_MCU_ManaWeakness>
+  <TM_MCU_Minion>ミニオン維持: -{0}</TM_MCU_Minion>
+  <TM_MCU_Sprite>スプライト維持: -{0}</TM_MCU_Sprite>
+  <TM_MCU_Undead>アンデッド維持: -{0}</TM_MCU_Undead>
+  <TM_MCU_ManaDrain>マナ流出: -{0}</TM_MCU_ManaDrain>
+  <TM_MCU_ManaSickness>マナ酔い: -{0}</TM_MCU_ManaSickness>
+  <TM_MCU_Paracyte>パラサイト吸収: -{0}</TM_MCU_Paracyte>
+  <TM_MCU_ManaNet>合計マナ維持収支: {0}</TM_MCU_ManaNet>
+  <TM_MCU_CurrentLevel>現在のレベル:</TM_MCU_CurrentLevel>
+  <TM_GrimoireSub>クラスレベル・マナ・アビリティを一覧表示します。</TM_GrimoireSub>
+  <TM_Stats>能力値</TM_Stats>
+  <TM_SlavesCanScribe>奴隷によるクラス書の執筆を許可</TM_SlavesCanScribe>
+  <AU_DISABLED>無効</AU_DISABLED>
+  <TM_ProgressionArcanistAscension>アルカニスト昇華の儀式</TM_ProgressionArcanistAscension>
+  <TM_ProgressionArcanistAttunement>アルカニスト同調の儀式</TM_ProgressionArcanistAttunement>
+  <TM_ProgressionBardAscension>バード昇華の儀式</TM_ProgressionBardAscension>
+  <TM_ProgressionBardAttunement>バード同調の儀式</TM_ProgressionBardAttunement>
+  <TM_ProgressionBloodMageAscension>ブラッドメイジ昇華の儀式</TM_ProgressionBloodMageAscension>
+  <TM_ProgressionBloodMageAttunement>ブラッドメイジ同調の儀式</TM_ProgressionBloodMageAttunement>
+  <TM_ProgressionBrightmageAscension>ブライトメイジ昇華の儀式</TM_ProgressionBrightmageAscension>
+  <TM_ProgressionBrightmageAttunement>ブライトメイジ同調の儀式</TM_ProgressionBrightmageAttunement>
+  <TM_ProgressionChronomancerAscension>クロノマンサー昇華の儀式</TM_ProgressionChronomancerAscension>
+  <TM_ProgressionChronomancerAttunement>クロノマンサー同調の儀式</TM_ProgressionChronomancerAttunement>
+  <TM_ProgressionDruidAscension>ドルイド昇華の儀式</TM_ProgressionDruidAscension>
+  <TM_ProgressionDruidAttunement>ドルイド同調の儀式</TM_ProgressionDruidAttunement>
+  <TM_ProgressionEmpathAscension>エンパス昇華の儀式</TM_ProgressionEmpathAscension>
+  <TM_ProgressionEmpathAttunement>エンパス同調の儀式</TM_ProgressionEmpathAttunement>
+  <TM_ProgressionEnchanterAscension>エンチャンター昇華の儀式</TM_ProgressionEnchanterAscension>
+  <TM_ProgressionEnchanterAttunement>エンチャンター同調の儀式</TM_ProgressionEnchanterAttunement>
+  <TM_ProgressionFireAscension>ファイアメイジ昇華の儀式</TM_ProgressionFireAscension>
+  <TM_ProgressionFireAttunement>ファイアメイジ同調の儀式</TM_ProgressionFireAttunement>
+  <TM_ProgressionFireAttunementHint>必要な供物を所持品に入れた状態で魔法陣にて同調を行ってください。</TM_ProgressionFireAttunementHint>
+  <TM_ProgressionFireFoundationTrial>ファイアメイジ基礎の試練</TM_ProgressionFireFoundationTrial>
+  <TM_ProgressionFireMasteryTrial>ファイアメイジ達人の試練</TM_ProgressionFireMasteryTrial>
+  <TM_ProgressionGeomancerAscension>ジオマンサー昇華の儀式</TM_ProgressionGeomancerAscension>
+  <TM_ProgressionGeomancerAttunement>ジオマンサー同調の儀式</TM_ProgressionGeomancerAttunement>
+  <TM_ProgressionGolemancerAscension>ゴーレマンサー昇華の儀式</TM_ProgressionGolemancerAscension>
+  <TM_ProgressionGolemancerAttunement>ゴーレマンサー同調の儀式</TM_ProgressionGolemancerAttunement>
+  <TM_ProgressionIceAscension>アイスメイジ昇華の儀式</TM_ProgressionIceAscension>
+  <TM_ProgressionIceAttunement>アイスメイジ同調の儀式</TM_ProgressionIceAttunement>
+  <TM_ProgressionLightningAscension>ストームキャスター昇華の儀式</TM_ProgressionLightningAscension>
+  <TM_ProgressionLightningAttunement>ストームキャスター同調の儀式</TM_ProgressionLightningAttunement>
+  <TM_ProgressionNecromancerAscension>ネクロマンサー昇華の儀式</TM_ProgressionNecromancerAscension>
+  <TM_ProgressionNecromancerAttunement>ネクロマンサー同調の儀式</TM_ProgressionNecromancerAttunement>
+  <TM_ProgressionNecromancerAttunementHint>必要な供物を所持品に入れた状態で魔法陣にて同調を行ってください。</TM_ProgressionNecromancerAttunementHint>
+  <TM_ProgressionNecromancerFoundationTrial>ネクロマンサー基礎の試練</TM_ProgressionNecromancerFoundationTrial>
+  <TM_ProgressionNecromancerMasteryTrial>ネクロマンサー達人の試練</TM_ProgressionNecromancerMasteryTrial>
+  <TM_ProgressionPaladinAscension>パラディン昇華の儀式</TM_ProgressionPaladinAscension>
+  <TM_ProgressionPaladinAttunement>パラディン同調の儀式</TM_ProgressionPaladinAttunement>
+  <TM_ProgressionPriestAscension>プリースト昇華の儀式</TM_ProgressionPriestAscension>
+  <TM_ProgressionPriestAscensionRequirements>プリースト昇華条件:</TM_ProgressionPriestAscensionRequirements>
+  <TM_ProgressionPriestAttunement>プリースト同調の儀式</TM_ProgressionPriestAttunement>
+  <TM_ProgressionPriestAttunementHint>必要な供物を所持品に入れた状態で魔法陣にて同調を行ってください。</TM_ProgressionPriestAttunementHint>
+  <TM_ProgressionPriestFoundationTrial>プリースト基礎の試練</TM_ProgressionPriestFoundationTrial>
+  <TM_ProgressionPriestMasteryTrial>プリースト達人の試練</TM_ProgressionPriestMasteryTrial>
+  <TM_ProgressionShamanAscension>シャーマン昇華の儀式</TM_ProgressionShamanAscension>
+  <TM_ProgressionShamanAttunement>シャーマン同調の儀式</TM_ProgressionShamanAttunement>
+  <TM_ProgressionSummonerAscension>サモナー昇華の儀式</TM_ProgressionSummonerAscension>
+  <TM_ProgressionSummonerAttunement>サモナー同調の儀式</TM_ProgressionSummonerAttunement>
+  <TM_ProgressionSuccubusAscension>サキュバス昇華の儀式</TM_ProgressionSuccubusAscension>
+  <TM_ProgressionSuccubusAttunement>サキュバス同調の儀式</TM_ProgressionSuccubusAttunement>
+  <TM_ProgressionTechnomancerAscension>テクノマンサー昇華の儀式</TM_ProgressionTechnomancerAscension>
+  <TM_ProgressionTechnomancerAttunement>テクノマンサー同調の儀式</TM_ProgressionTechnomancerAttunement>
+  <TM_ProgressionWarlockAscension>ウォーロック昇華の儀式</TM_ProgressionWarlockAscension>
+  <TM_ProgressionWarlockAttunement>ウォーロック同調の儀式</TM_ProgressionWarlockAttunement>
+  <TM_ProgressionGeomancerTrialProgress>隆起させた壁: {0}</TM_ProgressionGeomancerTrialProgress>
+  <TM_ProgressionDruidTrialProgress>鎮めた動物: {0}</TM_ProgressionDruidTrialProgress>
+  <TM_ProgressionAscension>昇華</TM_ProgressionAscension>
+  <TM_ArcaneBolt_pwr_desc>アルカナボルトのダメージを増加させます。</TM_ArcaneBolt_pwr_desc>
+  <TM_ArcaneBolt_eff_desc>アルカナボルトのマナ消費を軽減します。</TM_ArcaneBolt_eff_desc>
+  <TM_ArcaneBolt_ver_desc>クールダウンが増加し始めるまでのアルカナボルト連続詠唱回数を増やします。</TM_ArcaneBolt_ver_desc>
+  <TM_MageLight_pwr_desc>メイジライトの照明半径と明るさを増加させます。</TM_MageLight_pwr_desc>
+  <TM_MageLight_eff_desc>メイジライトのマナ維持費を軽減します。</TM_MageLight_eff_desc>
+  <TM_MageLight_ver_desc>1レベルごとにメイジライトのクールダウンを10%短縮します。</TM_MageLight_ver_desc>
+  <TM_Extinguish_pwr_desc>消火範囲を拡大します。</TM_Extinguish_pwr_desc>
+  <TM_Extinguish_eff_desc>エクスティングイッシュのマナ消費を軽減します。</TM_Extinguish_eff_desc>
+  <TM_Extinguish_ver_desc>エクスティングイッシュの消火効果を高めます。</TM_Extinguish_ver_desc>
+  <TM_Heater_pwr_desc>ヒーターの暖房出力を増加させます。</TM_Heater_pwr_desc>
+  <TM_Heater_eff_desc>ヒーターのマナ維持費を軽減します。</TM_Heater_eff_desc>
+  <TM_Heater_ver_desc>ヒーターの持続時間を延長します。</TM_Heater_ver_desc>
+  <TM_Cooler_pwr_desc>クーラーの冷房出力を増加させます。</TM_Cooler_pwr_desc>
+  <TM_Cooler_eff_desc>クーラーのマナ維持費を軽減します。</TM_Cooler_eff_desc>
+  <TM_Cooler_ver_desc>1レベルごとにクーラーのクールダウンを10%短縮します。</TM_Cooler_ver_desc>
+  <TM_SmokeCloud_pwr_desc>スモーククラウドの範囲を拡大します。</TM_SmokeCloud_pwr_desc>
+  <TM_SmokeCloud_eff_desc>スモーククラウドのマナ消費を軽減します。</TM_SmokeCloud_eff_desc>
+  <TM_SmokeCloud_ver_desc>スモーククラウドの持続時間を延長します。</TM_SmokeCloud_ver_desc>
+  <TM_SynthToggleLabel>自動合成: マナ + 化合燃料</TM_SynthToggleLabel>
+  <TM_SynthToggleDesc>蓄えられたマナと化合燃料をこのタンク内で徐々にマゴ燃料へ変換します（1日あたり約50）。タンクが目標値に達している間や原料不足時は一時停止します。</TM_SynthToggleDesc>
+  <TM_SynthLoad>化合燃料を装填 ({0})</TM_SynthLoad>
+  <TM_SynthLoadDesc>合成装置近くのスタックから化合燃料を取り出し、燃料ホッパーへ装填します。</TM_SynthLoadDesc>
+  <TM_SynthInspect>化合燃料ホッパー: {0} — マゴ燃料を 50/日 で合成中</TM_SynthInspect>
+  <TM_PoolInspect>ビーコンネットワーク総量: マナ {0}/{1}、マゴ燃料 {2}/{3}（タンク {4} 基）</TM_PoolInspect>
+</LanguageData>

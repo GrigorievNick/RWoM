@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicalThrusterFuelName>マゴ燃料</TM_MagicalThrusterFuelName>
+  <TM_MagicalThrusterFuelAmount>{0} / {1} マゴ燃料</TM_MagicalThrusterFuelAmount>
+  <TM_MagicalThrusterFuelRange>マゴ燃料による航続距離: {0} / {1}</TM_MagicalThrusterFuelRange>
+</LanguageData>

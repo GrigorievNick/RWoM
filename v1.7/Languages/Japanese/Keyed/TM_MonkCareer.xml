@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadMonkRestorative>回復瞑想 ― 伝統的な治癒の瞑想を習得する。</TM_ReadMonkRestorative>
+  <TM_ReadMonkCultivation>錬気瞑想 ― 600ティック中断せず瞑想すると、「掌印」のランクに応じて気を6/8/10獲得する。</TM_ReadMonkCultivation>
+  <TM_MonkFoundationTrial>敵の詠唱・準備を中断させる: {0}/8、または異なる傷を手当てする: {1}/20。</TM_MonkFoundationTrial>
+  <TM_MonkAdeptTrial>24時間以内に錬気瞑想と医療処置の両方を行う: {0}/10日。</TM_MonkAdeptTrial>
+  <TM_MonkMasterTrial>素手での救出搬送: {0}/8、または居住区の消火を行った日数: {1}/10。武術レベル {2}/30。</TM_MonkMasterTrial>
+  <TM_MonkSealRank>掌印: ランク {0}/3</TM_MonkSealRank>
+  <TM_MonkAdvance>修行段階を進める</TM_MonkAdvance>
+  <TM_MonkMeridianUnavailable>昇華段階への到達、素手状態、60%の気、および経絡クールダウン完了が必要です。</TM_MonkMeridianUnavailable>
+</LanguageData>

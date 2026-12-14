@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Transcendent.description>自らの運命を塗り替える力を持つ者は畏怖と尊敬の対象である。彼らを滅ぼすか、その背後に従うか、さもなくばその御前にひれ伏すがよい。</TM_Transcendent.description>
+  <TM_Transcendent.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_TM_Transcendent)           -&gt;永劫の魔力の海を漂いながら、[deity0_name]は物質界を見下ろし、少数の者が機械とアルコテックの力を用いて大多数の者を虐げる苦悶と争いの光景を目にした。均衡を取り戻すことを望んだ[deity0_name]は、全人類の本質に[deity0_possessive]力の糸を織り込み、魔法に触れる才覚とそれを行使する意志を授けた。</li>
+    <li>episode(uses=1,tag=meme_TM_Transcendent)     -&gt;善人にも悪人にも等しく授けられた魔法は思慮なく乱用され、大地を引き裂かんばかりの苦痛と混沌を万人に招いた。人類にはまだ自らを律する成熟がないと悟った[deity0_name]は、マナの流れを細流へと絞り、使い手たちの記憶から魔法の知識を消し去った。かくして魔法は稀有な力となり、その行使には担い手の献身と精力が求められるようになった。</li>
+    <li>intro(tag=meme_TM_Transcendent)              -&gt;[place_summary][place_name]の地にて、[deity0_name]の[diety0_type]なる[altarRoomLabel]で真なる誕生の儀式が始まった。恐怖に震えながらも必死に縋る[founderName]は、純粋な意志の力のみで道を切り拓かんと烈しい熱意をもって手を伸ばした。その計り知れぬ精神の強さを目にした[diety0_name]は、[founderName]に魔法との繋がりを授けた。</li>
+    <li>conflict(tag=meme_TM_Transcendent)           -&gt;残虐な[foeLeader]がこの力を奪い取ろうと企て、数多の命を奪いながら[place_name]へと迫った。</li>
+    <li>founderJoin(tag=meme_TM_Transcendent)        -&gt;[deity0_name]は[founderName]に魔法の道を学び、[founder_possessive]一族を守るよう命じた。[founderName]は寝食を忘れて[altarRoomLabel]に籠もり、[deity0_name]との交感にすべての時間を捧げた。</li>
+    <li>victory(tag=meme_TM_Transcendent)            -&gt;悪意の大海に呑まれた[foeLeader]は、[founderName]を討つべく[foeLeader_possessive]軍勢を率いて[place_name]へ進軍した。だが審判の日、[diety0_name]との[founder_possessive]交感を終えて姿を現した[founderName]は[TM_stormType]と[TM_stormType]の嵐を呼び起こし、[foeLeader]の軍勢を跡形もなく壊滅させた。かくして魔法の血脈は根を下ろし、[place_summary]の隅々へと広がり始めたのである。</li>
+    <li>setup(tag=meme_TM_Transcendent)              -&gt;[founderName]は都市惑星の支配者たちのために幾多の戦場を駆け、数え切れぬ悲嘆と絶望、そして死を目の当たりにした。その無意味さに疲れ果てた[founder_pronoun]は武器を捨て去り、暴力ではなく平和と繁栄を追い求めて[founder_possessive]未来を築くと[diety0_name]に誓った。</li>
+    <li>story(uses=1,tag=meme_TM_Transcendent)       -&gt;[founderName]は平和の道こそ永遠の命へ至る真の道であると説き、守護神[diety0_name]から強大な[diety0_type]の魔法を授けられた。</li>
+    <li>lessonIntro(tag=meme_TM_Transcendent)         -&gt;真に己を強めるためには、まず我らの成長を阻害する技術や機械仕掛けを捨て去らねばならない。そのとき初めて、生き延びるための闘争が我らを変革するのだ。</li>
+    <li>lesson(tag=meme_TM_Transcendent)              -&gt;試練を乗り越えることでこそ、我らは成長し進化する。</li>
+    <li>lessonReinforcement(tag=meme_TM_Transcendent) -&gt;真の力を得るためには、安逸を与えて我らを弱者のままに留める道具を手放さねばならない。</li>
+    <li>archistBasis(tag=meme_TM_Transcendent)       -&gt;アルコテックが現れたとき、彼らは外見など一切意に介さず、精神こそが肉体という器を超越することを我らに示した。</li>
+    <li>archistFact(tag=meme_TM_Transcendent)        -&gt;アルコテックでさえ人類の内に眠る魔法の種までは予見しておらず、悟りへ至るための彼らの導きは思わぬ転機を迎えることとなった。</li>
+    <li>archistProphecy(tag=meme_TM_Transcendent)    -&gt;[inTheEnd]、人類は魔法の啓示と繋がりを通じて、新たなる悟りの境地へと到達することができたのである。</li>
+    <li>animistFact(tag=meme_TM_Transcendent)        -&gt;魔法が満ちるにつれて霊界はかつてないほど近づいている。魔力に秀でた者ならば霊の帳を一時的に押し開くことができ、代償さえ払えばその境界を越えることすら叶うのだ。</li>
+  </TM_Transcendent.descriptionMaker.rules.rulesStrings>
+  <TM_Transcendent.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;超越</li>
+    <li>memeAdjective-&gt;王者</li>
+    <li>memeAdjective-&gt;英雄</li>
+    <li>memeAdjective-&gt;魔導</li>
+    <li>memeAdjective-&gt;至高</li>
+    <li>memeAdjective-&gt;魔術</li>
+    <li>memeAdjective-&gt;詠唱</li>
+    <li>memeCreed-&gt;同胞団</li>
+    <li>memeCreed-&gt;結社</li>
+    <li>memeCreed-&gt;ギルド</li>
+    <li>memeCreed-&gt;選ばれし者</li>
+    <li>memeCreed-&gt;導師団</li>
+    <li>memeConcept-&gt;魔法</li>
+    <li>memeConcept-&gt;天賦の才</li>
+    <li>memeConcept-&gt;選民</li>
+    <li>memeConcept-&gt;呪詛</li>
+    <li>memeConcept-&gt;厄災</li>
+    <li>memeLeaderNoun-&gt;アークメイジ</li>
+    <li>memeLeaderNoun-&gt;マスター</li>
+    <li>memeLeaderNoun-&gt;魔導師</li>
+    <li>memeLeaderNoun-&gt;メイジ</li>
+    <li>memeLeaderNoun-&gt;魔導皇帝</li>
+    <li>memeLeaderAdjective-&gt;選ばれし</li>
+    <li>memeLeaderAdjective-&gt;超越せし</li>
+    <li>memeLeaderAdjective-&gt;聖別されし</li>
+    <li>memeLeaderAdjective-&gt;秘術の</li>
+    <li>memeMoralist-&gt;占術師</li>
+    <li>memeMoralist-&gt;代弁者</li>
+    <li>memeMoralist-&gt;伝承師</li>
+    <li>memeMoralist-&gt;執事長</li>
+    <li>memeMoralist-&gt;管財人</li>
+    <li>TM_stormType-&gt;業火</li>
+    <li>TM_stormType-&gt;氷雪</li>
+    <li>TM_stormType-&gt;暴風</li>
+    <li>TM_stormType-&gt;礫石</li>
+    <li>TM_stormType-&gt;雷電</li>
+    <li>TM_stormType-&gt;混沌</li>
+    <li>TM_stormType-&gt;巌石</li>
+    <li>TM_stormType-&gt;激情</li>
+    <li>TM_stormType-&gt;純粋な秘術魔力</li>
+    <li>TM_stormType-&gt;憤怒</li>
+    <li>TM_stormType-&gt;精霊</li>
+    <li>TM_stormType-&gt;激流</li>
+  </TM_Transcendent.generalRules.rulesStrings>
+  <TM_Transcendent.label>超越主義</TM_Transcendent.label>
+</LanguageData>

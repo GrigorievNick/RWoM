@@ -125,25 +125,80 @@ namespace TorannMagic.Hud
             return false;
         }
 
+        public static bool IsAutocastEnabledForDisplay(Pawn pawn, MagicPower power)
+        {
+            if (power == null) return false;
+            if (power.abilityDef != null)
+            {
+                SpellKnowledge entry = AbilityKnowledgeComp.FromPawn(pawn)?.Find(SpellIds.Of(power.abilityDef));
+                if (entry != null) return entry.autocast;
+            }
+            return power.AutoCast;
+        }
+
+        public static bool IsAutocastEnabledForDisplay(Pawn pawn, MightPower power)
+        {
+            if (power == null) return false;
+            if (power.abilityDef != null)
+            {
+                SpellKnowledge entry = AbilityKnowledgeComp.FromPawn(pawn)?.Find(SpellIds.Of(power.abilityDef));
+                if (entry != null) return entry.autocast;
+            }
+            return power.AutoCast;
+        }
+
+        public static Rect GetAutocastBadgeRect(Rect rect, bool shrink)
+        {
+            float w = shrink ? 14f : 50f;
+            float h = shrink ? 14f : 16f;
+            float pad = shrink ? 1f : 2f;
+            return new Rect(rect.xMax - w - pad, rect.y + pad, w, h);
+        }
+
+        public static string GetAutocastTooltipText(bool enabled)
+        {
+            string folder = LanguageDatabase.activeLanguage?.folderName;
+            if (!string.IsNullOrEmpty(folder) && folder.IndexOf("Japanese", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                string jpKey = enabled ? "TM_Autocast_ToggleOnTip" : "TM_Autocast_ToggleOffTip";
+                if (LanguageDatabase.activeLanguage?.keyedReplacements?.ContainsKey(jpKey) == true)
+                    return jpKey.Translate().ToString();
+                return enabled
+                    ? "自動使用: オン (このボタンを左クリック、またはアイコンを右クリックで切替)"
+                    : "自動使用: オフ (このボタンを左クリック、またはアイコンを右クリックで切替)";
+            }
+            if (enabled)
+            {
+                return "TM_Autocast_ToggleOnTip".CanTranslate()
+                    ? "TM_Autocast_ToggleOnTip".Translate().ToString()
+                    : "Auto-use: ON (click [AUTO] or right-click gizmo to toggle)";
+            }
+            return "TM_Autocast_ToggleOffTip".CanTranslate()
+                ? "TM_Autocast_ToggleOffTip".Translate().ToString()
+                : "Auto-use: OFF (click [AUTO] or right-click gizmo to toggle)";
+        }
+
         public static TMGizmoBadgeKind ClassifyBadge(Pawn pawn, TMAbilityDef def, CompAbilityUserMagic compMagic, CompAbilityUserMight compMight, MagicPower magicPower, MightPower mightPower)
         {
             if (magicPower != null && compMagic?.Mana != null)
             {
+                bool autoOn = IsAutocastEnabledForDisplay(pawn, magicPower);
                 if (IsSustainedToggleAbility(def, magicPower.autocasting))
                 {
-                    bool active = IsSustainedAbilityCurrentlyActive(pawn, def, compMagic, compMight, magicPower.AutoCast);
+                    bool active = IsSustainedAbilityCurrentlyActive(pawn, def, compMagic, compMight, autoOn);
                     return active ? TMGizmoBadgeKind.SustainedActive : TMGizmoBadgeKind.SustainedOff;
                 }
-                return magicPower.AutoCast ? TMGizmoBadgeKind.AutocastOn : TMGizmoBadgeKind.AutocastOff;
+                return autoOn ? TMGizmoBadgeKind.AutocastOn : TMGizmoBadgeKind.AutocastOff;
             }
             if (mightPower != null && compMight?.Stamina != null)
             {
+                bool autoOn = IsAutocastEnabledForDisplay(pawn, mightPower);
                 if (IsSustainedToggleAbility(def, mightPower.autocasting))
                 {
-                    bool active = IsSustainedAbilityCurrentlyActive(pawn, def, compMagic, compMight, mightPower.AutoCast);
+                    bool active = IsSustainedAbilityCurrentlyActive(pawn, def, compMagic, compMight, autoOn);
                     return active ? TMGizmoBadgeKind.SustainedActive : TMGizmoBadgeKind.SustainedOff;
                 }
-                return mightPower.AutoCast ? TMGizmoBadgeKind.AutocastOn : TMGizmoBadgeKind.AutocastOff;
+                return autoOn ? TMGizmoBadgeKind.AutocastOn : TMGizmoBadgeKind.AutocastOff;
             }
             // Sustained ability without a power entry in DrawAutoCastForGizmo
             if (def != null && (def.upkeepEnergyCost > 0.0001f || def.upkeepRegenCost > 0.0001f))
@@ -180,46 +235,61 @@ namespace TorannMagic.Hud
                     Widgets.DrawBox(rect.ContractedBy(1f), 1);
                 }
 
-                string badgeText;
-                Color bg;
-                Color border;
-                Color textCol;
-                switch (kind)
+                if (kind == TMGizmoBadgeKind.AutocastOn || kind == TMGizmoBadgeKind.AutocastOff)
                 {
-                    case TMGizmoBadgeKind.AutocastOn:
-                        badgeText = shrink ? "A" : "AUTO";
-                        bg = AutocastOnBg;
-                        border = AutocastOnBorder;
-                        textCol = new Color(0.75f, 1f, 0.82f);
-                        break;
-                    case TMGizmoBadgeKind.AutocastOff:
-                        badgeText = shrink ? "A" : "AUTO";
-                        bg = AutocastOffBg;
-                        border = AutocastOffBorder;
-                        textCol = new Color(0.66f, 0.68f, 0.74f, 0.85f);
-                        break;
-                    case TMGizmoBadgeKind.SustainedActive:
-                        badgeText = shrink ? "●" : "AURA";
-                        bg = SustainedOnBg;
-                        border = SustainedOnBorder;
-                        textCol = new Color(0.80f, 0.98f, 1f);
-                        break;
-                    default:
-                        badgeText = shrink ? "○" : "AURA";
-                        bg = SustainedOffBg;
-                        border = SustainedOffBorder;
-                        textCol = new Color(0.72f, 0.68f, 0.62f, 0.78f);
-                        break;
+                    bool isOn = kind == TMGizmoBadgeKind.AutocastOn;
+                    Rect pill = GetAutocastBadgeRect(rect, shrink);
+                    bool hovered = Mouse.IsOver(pill);
+                    Color bg = isOn ? AutocastOnBg : AutocastOffBg;
+                    Color border = isOn ? AutocastOnBorder : (hovered ? new Color(0.72f, 0.78f, 0.88f, 0.95f) : AutocastOffBorder);
+                    Color textCol = isOn ? new Color(0.80f, 1f, 0.86f) : (hovered ? Color.white : new Color(0.76f, 0.79f, 0.85f, 0.95f));
+                    Widgets.DrawBoxSolid(pill, bg);
+                    GUI.color = border;
+                    Widgets.DrawBox(pill, 1);
+                    GUI.color = Color.white;
+                    Texture2D checkTex = isOn ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex;
+                    if (shrink)
+                    {
+                        if (checkTex != null)
+                        {
+                            GUI.DrawTexture(pill.ContractedBy(1f), checkTex);
+                        }
+                        else
+                        {
+                            GUI.color = textCol;
+                            Widgets.Label(pill, isOn ? "✓" : "×");
+                        }
+                    }
+                    else
+                    {
+                        GUI.color = textCol;
+                        Widgets.Label(new Rect(pill.x + 1f, pill.y, 34f, pill.height), "AUTO");
+                        GUI.color = Color.white;
+                        if (checkTex != null)
+                        {
+                            GUI.DrawTexture(new Rect(pill.xMax - 14f, pill.y + 1.5f, 13f, 13f), checkTex);
+                        }
+                    }
+                    return;
                 }
+
+                string badgeText = kind == TMGizmoBadgeKind.SustainedActive
+                    ? (shrink ? "●" : "AURA")
+                    : (shrink ? "○" : "AURA");
+                Color auraBg = kind == TMGizmoBadgeKind.SustainedActive ? SustainedOnBg : SustainedOffBg;
+                Color auraBorder = kind == TMGizmoBadgeKind.SustainedActive ? SustainedOnBorder : SustainedOffBorder;
+                Color auraTextCol = kind == TMGizmoBadgeKind.SustainedActive
+                    ? new Color(0.80f, 0.98f, 1f)
+                    : new Color(0.72f, 0.68f, 0.62f, 0.78f);
 
                 float w = shrink ? 14f : 34f;
                 float h = shrink ? 13f : 15f;
-                Rect pill = new Rect(rect.xMax - w - 2f, rect.y + 2f, w, h);
-                Widgets.DrawBoxSolid(pill, bg);
-                GUI.color = border;
-                Widgets.DrawBox(pill, 1);
-                GUI.color = textCol;
-                Widgets.Label(pill, badgeText);
+                Rect auraPill = new Rect(rect.xMax - w - 2f, rect.y + 2f, w, h);
+                Widgets.DrawBoxSolid(auraPill, auraBg);
+                GUI.color = auraBorder;
+                Widgets.DrawBox(auraPill, 1);
+                GUI.color = auraTextCol;
+                Widgets.Label(auraPill, badgeText);
             }
             finally
             {

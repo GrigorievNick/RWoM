@@ -18,7 +18,8 @@ namespace TorannMagic
         public bool learned = false;
         public bool autocast = false;
         public int learnCost = 2;
-        private int interactionTick = 0;
+        private int interactionTick = -10;
+        private int lastInteractionFrame = -1;
         public int maxLevel = 3;
         public int costToLevel = 1;
 
@@ -30,10 +31,17 @@ namespace TorannMagic
             }
             set
             {
-                if (interactionTick < Find.TickManager.TicksGame)
+                int nowTick = Find.TickManager?.TicksGame ?? 0;
+                int frame = -1;
+                try { frame = UnityEngine.Time.frameCount; } catch { }
+                bool allow = (frame > 0)
+                    ? (frame != lastInteractionFrame)
+                    : (interactionTick < nowTick);
+                if (allow)
                 {
                     autocast = value;
-                    interactionTick = Find.TickManager.TicksGame + 5;
+                    interactionTick = nowTick + 5;
+                    if (frame > 0) lastInteractionFrame = frame;
                 }
             }
         }

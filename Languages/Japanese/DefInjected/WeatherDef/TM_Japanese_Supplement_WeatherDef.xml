@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HailstormWD.description>大地を死の氷粒で覆い尽くす猛烈な雹嵐。移動速度と命中精度が著しく低下する。</TM_HailstormWD.description>
+  <TM_HailstormWD.label>雹嵐</TM_HailstormWD.label>
+  <TM_HealingRainWD.description>治癒の力を宿した穏やかな雨。この雨に濡れているあらゆる生物は少しずつ傷が癒えていく。</TM_HealingRainWD.description>
+  <TM_HealingRainWD.label>癒やしの雨</TM_HealingRainWD.label>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadSuperSoldierCloseQuarters>近接戦闘訓練</TM_ReadSuperSoldierCloseQuarters>
+  <TM_ReadSuperSoldierFieldAid>野戦救急医療</TM_ReadSuperSoldierFieldAid>
+  <TM_SoldierMaintenance>摩耗した武器を手入れする（{0}/20）か、医薬品で味方の傷を手当てする（{1}/10）。</TM_SoldierMaintenance>
+  <TM_SoldierTraining>選択した武器種で異なる敵に命中させる（{0}/10）か、味方の傷を手当てする（{1}/20）。</TM_SoldierTraining>
+  <TM_SoldierShifts>戦闘または医療処置を行った日を8日達成する（{0}/8）。戦士レベル {1}/30。</TM_SoldierShifts>
+  <TM_SoldierSurgeon>野戦軍医（治療品質+15%）</TM_SoldierSurgeon>
+  <TM_SoldierMarksman>特等射手（選択した武器種の命中率+7%）</TM_SoldierMarksman>
+  <TM_SoldierChooseSchool>恒久的な武器専門分野を選択</TM_SoldierChooseSchool>
+  <TM_SoldierAdvance>訓練段階を進める</TM_SoldierAdvance>
+  <TM_SoldierService>摩耗した武器を手入れする</TM_SoldierService>
+  <TM_SoldierNeedsMedicine>処置可能な新しい傷と、自身の所持品内に医薬品が必要です。</TM_SoldierNeedsMedicine>
+</LanguageData>

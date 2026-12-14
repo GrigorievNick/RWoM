@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+    <li>questDescription->[asker_faction_name]的[asker_faction_leaderTitle][asker_nameFull]向我们发来求援讯息。据悉，一群[siteFaction_pawnsPlural]在附近扎下了哨站，并威胁说除非[asker_faction_name]村落交出所有神器，否则便要大举进攻。该营地由[siteFaction_name]控制。
+
+[asker_nameDef]请求我们铲除这伙卑劣的暴徒——将其全数歼灭或逐出哨站。[asker_label]表示：[sitePart0_description]。
+
+若我们顺利完成任务，[asker_label]愿将部分神器赠予我们作为酬谢：[allRewardsDescriptions]</li>
+  </TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+    <li>questName->[asker_nameDef]与奥术强盗</li>
+    <li>questName->[enemyFaction_pawnsPlural]的奥术强盗营地</li>
+    <li>questName->奥术强盗营地</li>
+    <li>questName->奥术劫掠者营地</li>
+    <li>questName->剿灭奥术强盗</li>
+    <li>questName->协助[asker_nameDef]守护魔法神器</li>
+  </TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.11.node.nodes.0.label>任务已过期：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.11.node.nodes.0.label>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.12.node.nodes.0.label>任务失败：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.12.node.nodes.0.label>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>任务已过期：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>任务已过期：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>奥术强盗成功从[asker_faction_name]掠走了奥术神器。[asker_label]对你十分不满。</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>奥术强盗成功从[asker_faction_name]掠走了奥术神器。[asker_label]对你十分不满。</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>报酬已送达</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>报酬已送达</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>你击败了奥术强盗！
+
+来自[asker_faction_name]的报酬已经送达。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>你击败了奥术强盗！
+
+来自[asker_faction_name]的报酬已经送达。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>任务失败：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>任务失败：[resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>在你进攻受挫后，奥术强盗立刻发动袭击并夺走了数件神器。[asker_label]对你深感失望。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>在你进攻受挫后，奥术强盗立刻发动袭击并夺走了数件神器。[asker_label]对你深感失望。</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>
+</LanguageData>

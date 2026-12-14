@@ -26,7 +26,8 @@ namespace TorannMagic.ClassProgression
         internal static IEnumerable<string> Candidates(Pawn pawn)
         {
             if (!ClassIdentity.TryGetState(pawn, out var state)
-                || state.NeedsLegacyElementChoice || (state.Disciplines.Count != 1 && !state.ElementalPair)
+                || (state.Vocation & Vocation.Mage) == 0
+                || state.NeedsLegacyElementChoice
                 || state.Disciplines.Any(d => d?.Stage == InitiationStage.Ascended)) yield break;
             foreach (var path in state.Disciplines)
                 if (path != null && path.Domain == DisciplineDomain.Magic && path.Stage == InitiationStage.Master
@@ -43,7 +44,7 @@ namespace TorannMagic.ClassProgression
         private static readonly HashSet<Pawn> inFlight = new HashSet<Pawn>();
         private static bool IsMageAscensionSubject(Pawn subject)
             => subject != null && !subject.Dead
-                && ClassIdentity.TryGetState(subject, out var state) && state.Vocation == Vocation.Mage
+                && ClassIdentity.TryGetState(subject, out var state) && (state.Vocation & Vocation.Mage) != 0
                 && CandidateClassId(subject) != null && !ClassInitiation.HasLegacyClass(subject);
 
         public static Pawn ResolveLearner(Pawn actor)

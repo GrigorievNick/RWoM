@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicalGravEngine.label>魔法グラヴエンジン</TM_MagicalGravEngine.label>
+  <TM_MagicalGravEngine.description>標準のグラヴエンジンと同等の揚力を持つ建造可能な魔導グラヴエンジンです。専用の魔法グラヴフィールド拡張器のみを使用しますが、通常のグラヴシップ設備および魔法スラスターに対応しています。マゴ燃料100とマナ500を貯蔵可能（初期状態は空）で、マナビーコンを通じて両方のリソースを供給できます。魔術師がマナを充填できるほか、マゴ燃料をマナへ変換することも可能です。発進時の追加手数料はかかりません。入植者はコアに近づいて「帰還の刻印」を受けられます。刻印1つにつき維持費として1日あたりマゴ燃料1を消費し、帰還時にはポーン1人につきマゴ燃料10を消費します。動物・囚人・積荷を含むキャラバン全体を帰還させることも可能です。</TM_MagicalGravEngine.description>
+  <TM_MagicalGravExtender.label>魔法グラヴフィールド拡張器</TM_MagicalGravExtender.label>
+  <TM_MagicalGravExtender.description>魔法グラヴエンジンのフィールド範囲と船体下部構造の支持上限を拡張します。支持容量・範囲・設置数上限は導入されているグラヴシップの規則に準拠します。通常のグラヴエンジンとはリンクできません。</TM_MagicalGravExtender.description>
+</LanguageData>

@@ -5,7 +5,7 @@
     <label>maneuver</label>
     <description>Increase movement speed by 8% for 8 seconds.</description>
     <spellId>rwom.tm_gladiatormaneuver</spellId>
-    <iconPath>UI/sprint2</iconPath>
+    <iconPath>UI/tm_gladiatormaneuver</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_GladiatorManeuver</verbClass>
@@ -37,7 +37,7 @@
     <label>sweeping blow</label>
     <description>Strike a chosen adjacent enemy and up to one enemy beside them for 65% weapon damage each.</description>
     <spellId>rwom.tm_gladiatorsweep</spellId>
-    <iconPath>UI/cleave</iconPath>
+    <iconPath>UI/tm_gladiatorsweep</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_GladiatorSweep</verbClass>

@@ -6,4 +6,15 @@
   <TM_TravelSafety_Heat>опасная жара</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>эфирная оболочка скоро исчезнет</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>Точка назначения больше не безопасна. Отдайте новый приказ на перемещение, чтобы подтвердить риск.</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0} не может применить «Проход клинка» к этой цели: нет свободной прямой траектории рывка.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} не может применить «Проход клинка» в пустую землю: выберите стоящего на ногах врага для рывка с ударом.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} не может применить «Проход клинка» к {1}: цель уже повержена.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} не может применить «Проход клинка» к {1}: цель должна быть активно враждебной.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} не может применить «Проход клинка» к {1}: вы уже вплотную к цели (нужна хотя бы 1 свободная клетка для рывка).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} не может применить «Проход клинка» к {1}: прямую линию рывка преграждает закрытая дверь.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} не может применить «Проход клинка» к {1}: прямая линия рывка перекрыта стеной или непроходимой местностью.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} не может применить «Проход клинка» к {1}: на прямой линии рывка стоит {2}.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} не может применить «Проход клинка» к {1}: клетка перед целью занята ({2}) — выберите открытый угол атаки.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} не может применить «Проход клинка» к {1}: прямо перед целью нет свободной клетки для остановки.</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>Ни один поселенец не принял приказ «{0}»: его выполняют работающие поселенцы в радиусе 6 клеток от указанного места (навык общения повышает шанс принятия прочих приказов).</TM_CommanderNoTakers>
 </LanguageData>

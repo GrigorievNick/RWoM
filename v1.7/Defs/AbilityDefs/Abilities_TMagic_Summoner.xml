@@ -23,7 +23,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_SummonMinion</defName>
     <label>Summon Minion</label>
-    <uiIconPath>PawnKind/minion_south</uiIconPath>
+    <uiIconPath>UI/tm_summonminion</uiIconPath>
     <description>Summons minions to assist in daily tasks.</description>
     <manaCost>0.40</manaCost>
 	<efficiencyReductionPercent>.06</efficiencyReductionPercent>

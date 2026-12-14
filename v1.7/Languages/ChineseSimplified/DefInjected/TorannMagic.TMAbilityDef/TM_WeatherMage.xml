@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherClearSkies.label>晴空万里</TM_WeatherClearSkies.label>
+  <TM_WeatherClearSkies.description>驱散当地的雨、雾、雪或雷暴，并结束当前生效的魔法降雨或锋面。升级后可为友军提供顺风加速、驱散毒雨等危险降水、清除附近气体并延长晴朗天气持续时间。受保护的外部强制天气不受影响。</TM_WeatherClearSkies.description>
+  <TM_WeatherFertileRain.label>丰饶之雨</TM_WeatherFertileRain.label>
+  <TM_WeatherFertileRain.description>唤来持续8小时的魔法甘霖，使露天植物生长速度提高20%（升级最高可达50%）。升级后可延长持续时间、提高室外采收产量，并清除枯萎病与室外火灾。需要适宜的室外温度。</TM_WeatherFertileRain.description>
+  <TM_WeatherWarmFront.label>暖锋</TM_WeatherWarmFront.label>
+  <TM_WeatherWarmFront.description>使当前地图室外温度升高 8 °C（升级最高可达 20 °C，并在寒流期间提供额外御寒缓冲），持续8小时。会替换当前生效的冷锋；对已生效的暖锋再次施放或使用“撤除锋面”可使温度恢复常态。升级后可延长持续时间，并提升友军室外工作与移动速度。</TM_WeatherWarmFront.description>
+  <TM_WeatherCoolFront.label>冷锋</TM_WeatherCoolFront.label>
+  <TM_WeatherCoolFront.description>使当前地图室外温度降低 8 °C（升级最高可达 20 °C，并在热浪期间提供额外降温缓冲），持续8小时。会替换当前生效的暖锋；对已生效的冷锋再次施放或使用“撤除锋面”可使温度恢复常态。升级后可延长持续时间，并以刺骨逆风吹袭室外敌人，降低其移速与远程命中率。</TM_WeatherCoolFront.description>
+  <TM_WeatherDisperseFallout.label>驱散天灾</TM_WeatherDisperseFallout.label>
+  <TM_WeatherDisperseFallout.description>将当地有毒尘埃的剩余时间减半（基础等级下至少保留6小时）。威力升级最高可削减80%剩余时间，并直接终结剩余12小时以内的天灾；通用升级可将驱散范围扩展至当地寒流、热浪、火山冬天、闪暴及自然大气灾害。全球性、建筑源绑定及任务天气受保护。</TM_WeatherDisperseFallout.description>
+  <TM_WeatherAurora.label>奥术极光</TM_WeatherAurora.label>
+  <TM_WeatherAurora.description>在当前地图上空唤来持续8小时的绚丽极光，提供观赏极光的心情加成。威力升级可将奥术光辉注入天穹，加速友方法师法力恢复与职业经验获取；通用升级可将施放时段从夜晚扩展至黎明黄昏乃至白昼，并令室外敌人目眩失准。</TM_WeatherAurora.description>
+  <TM_WeatherSovereignSky.label>统御天穹</TM_WeatherSovereignSky.label>
+  <TM_WeatherSovereignSky.description>飞升气象奇术：立即涤除一项非任务、非建筑源的当地大气灾祸（包括持久自然毒尘、火山冬天、寒流或热浪），并展开持续16小时的“庇护天穹”，将室外温度调和至 21 °C 附近，加速露天作物生长、清除枯萎病并大幅强化友方法师。</TM_WeatherSovereignSky.description>
+</LanguageData>

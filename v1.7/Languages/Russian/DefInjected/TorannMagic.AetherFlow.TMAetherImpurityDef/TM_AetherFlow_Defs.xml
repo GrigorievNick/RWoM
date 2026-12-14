@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>некротические миазмы</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>Холодная пепельно-изумрудная эссенция смерти, источаемая гниющими трупами и некромантией. Переносится вязкими потоками маны, исцеляя раны нежити и ускоряя регенерацию некромантов, но пробирая живых могильным холодом. Взаимно аннигилирует при встрече с благодатью Анимы.</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>дикий эфир</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>Нестабильный фиолетово-пурпурный магический осадок после эфирных бурь и мощных боевых заклинаний. Ускоряет восстановление маны и усиливает урон чар, но при долгом вдыхании вызывает эфирную перегрузку.</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>благодать Анимы</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>Светящаяся бирюзово-золотая жизненная эссенция от древ Анимы, древ познания, кустов поманы и статуэток из мана-дерева. Успокаивает разум, ускоряет регенерацию маны, свободно проходит сквозь фильтры решёток и выжигает некротические миазмы при соприкосновении.</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>дымка Пустоты</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>Тяжёлая багрово-фиолетовая дымка, сочащаяся из аномалий Пустоты, демонических врат и ритуалов крови или тени. Питает адептов тёмных школ, но вселяет тревожный ужас в обычных поселенцев.</TM_Impurity_VoidHaze.description>
+</LanguageData>

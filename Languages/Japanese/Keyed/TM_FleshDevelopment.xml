@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Flesh_Casting>{0}を準備中。</TM_Flesh_Casting>
+  <TM_Flesh_HealthLevel>レベル {0}</TM_Flesh_HealthLevel>
+  <TM_Flesh_HealthRank>ランク {0}/{1}</TM_Flesh_HealthRank>
+  <TM_Flesh_HealthMobility>移動速度: +{0}%</TM_Flesh_HealthMobility>
+  <TM_Flesh_HealthStrength>近接ダメージ: +{0}%</TM_Flesh_HealthStrength>
+  <TM_Flesh_HealthIndustry>全般作業速度: +{0}%（工芸を含む）</TM_Flesh_HealthIndustry>
+  <TM_Flesh_HealthCapacity>最大渇望: +{0}（合計: {1}）</TM_Flesh_HealthCapacity>
+  <TM_Flesh_Title>肉体進化</TM_Flesh_Title>
+  <TM_Flesh_Open>このアンデッドの永続的な肉体進化ツリーを開きます。</TM_Flesh_Open>
+  <TM_Flesh_Stats>レベル {0}   •   経験値 {1}/{2}   •   スキルポイント: {3}</TM_Flesh_Stats>
+  <TM_Flesh_Experience>経験値</TM_Flesh_Experience>
+  <TM_Flesh_Thirst>渇望: {0}/{1}</TM_Flesh_Thirst>
+  <TM_Flesh_Stop>このアンデッドの饗宴を停止</TM_Flesh_Stop>
+  <TM_Flesh_StopAll>支配下すべての饗宴を停止</TM_Flesh_StopAll>
+  <TM_Flesh_StopDesc>術者はいつでも「肉の饗宴」を終了させられます。渇望とクールダウンはそのまま残ります。</TM_Flesh_StopDesc>
+  <TM_Flesh_Rage>饗宴の狂乱: 渇望が20%まで下がるか術者が停止を命じるまで噛みつき続けます。</TM_Flesh_Rage>
+  <TM_Flesh_Gate>肉の饗宴の解放条件 — 以下のすべてのスキルを最大ランクにする:</TM_Flesh_Gate>
+  <TM_Flesh_Upgrade>強化 (1ポイント)</TM_Flesh_Upgrade>
+  <TM_Flesh_Use>使用</TM_Flesh_Use>
+  <TM_Flesh_Cooldown>あと {0} 秒で使用可能</TM_Flesh_Cooldown>
+  <TM_Flesh_Ready>使用可能</TM_Flesh_Ready>
+  <TM_Flesh_Active>効果中: {0} 秒</TM_Flesh_Active>
+  <TM_Flesh_Devour>肉喰らい</TM_Flesh_Devour>
+  <TM_Flesh_DevourDesc>近接距離の死体を貪り食います。獲得経験値は残りの肉量と鮮度に応じて決まり、肉5ごとに渇望が1減少します。生きた有機体の標的に対してはランクに応じて4/6/8ダメージを与えますが経験値は得られません。クールダウン: 5秒。生きた標的への噛みつきが命中すると毒蓄積を1%与えます（毒耐性で軽減）。</TM_Flesh_DevourDesc>
+  <TM_Flesh_Restore>肉体再生</TM_Flesh_Restore>
+  <TM_Flesh_RestoreDesc>負傷、古傷、欠損した生体部位を完全に再生します。インプラントはそのまま維持されます。コスト: 現在レベルの経験値すべて（0より大きい必要があります）。レベルとスキルポイントは失われません。ランク別クールダウン: 1000/900/800秒。</TM_Flesh_RestoreDesc>
+  <TM_Flesh_Empower>肉体強化</TM_Flesh_Empower>
+  <TM_Flesh_EmpowerDesc>詠唱準備: 2秒（中断時はコスト消費なし）。ランクに応じて移動速度と全般作業速度が+10/20/30%上昇します。コスト: 渇望+10。持続時間およびクールダウン: 300秒。終了時に10%の確率で生体の四肢に最大HPの10%の損傷を受けます。</TM_Flesh_EmpowerDesc>
+  <TM_Flesh_Harden>皮膚硬化</TM_Flesh_Harden>
+  <TM_Flesh_HardenDesc>詠唱準備: 2秒（中断時はコスト消費なし）。ランクに応じて刺突・打撲防御が+20/35/50パーセントポイント上昇します。コスト: 渇望+15。持続時間およびクールダウン: 300秒。効果終了時、胴体に最大HPの半分に相当するダメージを受けます。</TM_Flesh_HardenDesc>
+  <TM_Flesh_Feast>肉の饗宴</TM_Flesh_Feast>
+  <TM_Flesh_FeastDesc>詠唱準備: 5秒（中断時はコスト消費なし）。最大1ランク。他の全スキルを最大ランクにする必要があります。発動時に渇望が50%になり、60秒間毎秒+1ずつ渇望が増加します。近接攻撃命中時、20%の確率で重要臓器を含む有機部位を喰いちぎります。渇望が最大に達すると制御不能の狂乱状態に陥り、渇望が0になると饗宴は終了します。クールダウン: 1000秒。饗宴中の近接攻撃はすべて噛みつきとなり、命中時に30%の個別確率で残存する有機部位の傷口を感染させます。空振りや完全防御された攻撃では発動しません。また生きた標的への命中時に毒蓄積を1%与えます（毒耐性で軽減）。</TM_Flesh_FeastDesc>
+  <TM_Flesh_Mobility>俊敏な肉体</TM_Flesh_Mobility>
+  <TM_Flesh_MobilityDesc>1ランクごとに移動速度が+2%上昇します。全10ランクで合計+20%。</TM_Flesh_MobilityDesc>
+  <TM_Flesh_Strength>強靭な肉体</TM_Flesh_Strength>
+  <TM_Flesh_StrengthDesc>1ランクごとに近接ダメージが+3%上昇します。全10ランクで合計+30%。</TM_Flesh_StrengthDesc>
+  <TM_Flesh_Industry>勤勉な肉体</TM_Flesh_Industry>
+  <TM_Flesh_IndustryDesc>1ランクごとに工芸を含む全般作業速度が+2%上昇します。全10ランクで合計+20%。</TM_Flesh_IndustryDesc>
+  <TM_Flesh_Capacity>肉体容量</TM_Flesh_Capacity>
+  <TM_Flesh_CapacityDesc>1ランクごとに最大渇望が10増加します。全8ランクで20 → 100。自然増加する渇望: +10/日。渇望80%で移動・作業速度−10%、最大値で−20%。</TM_Flesh_CapacityDesc>
+  <TM_FleshRejectUnavailable>このアンデッドが生存・起立しており、あなたの支配下にあり、精神崩壊状態でない必要があります。</TM_FleshRejectUnavailable>
+  <TM_FleshRejectUnlearned>このスキルはまだ習得していません。</TM_FleshRejectUnlearned>
+  <TM_FleshRejectCooldown>このスキルはクールダウン中です。</TM_FleshRejectCooldown>
+  <TM_FleshRejectActive>この効果はすでに発動中です。</TM_FleshRejectActive>
+  <TM_FleshRejectNoExperience>肉体再生には現在レベルの経験値が必要です。</TM_FleshRejectNoExperience>
+  <TM_Flesh_ActiveKind>アクティブ</TM_Flesh_ActiveKind>
+  <TM_Flesh_PassiveKind>パッシブ</TM_Flesh_PassiveKind>
+  <TM_Flesh_NoPoints>スキルポイントが不足しています</TM_Flesh_NoPoints>
+  <TM_Flesh_MaxRank>最大ランク</TM_Flesh_MaxRank>
+  <TM_Flesh_ThirstLabel>渇望</TM_Flesh_ThirstLabel>
+  <TM_Flesh_ThirstTip>蓄積する飢え: 1日あたり+10。肉を喰らうと渇望が減少します。80%以上で移動・作業速度-10%、最大値で-20%。</TM_Flesh_ThirstTip>
+  <TM_Flesh_DebugLevelUp>+1 レベル</TM_Flesh_DebugLevelUp>
+  <TM_Flesh_StatTotal>総合肉体補正倍率: {0}</TM_Flesh_StatTotal>
+  <TM_Flesh_HealthRemaining>残り {0} 秒</TM_Flesh_HealthRemaining>
+  <TM_Flesh_HealthRage>制御不能の狂乱</TM_Flesh_HealthRage>
+  <TM_Flesh_HealthEmpower>移動速度・全般作業速度: +{0}%。</TM_Flesh_HealthEmpower>
+  <TM_Flesh_HealthHarden>刺突・打撲防御: +{0}パーセントポイント。</TM_Flesh_HealthHarden>
+  <TM_Flesh_HealthFeast>肉の饗宴が発動中です。現在の渇望: {1}/{2}。渇望が20%まで下がるか術者が停止させるまで狂乱が続きます。</TM_Flesh_HealthFeast>
+  <TM_Flesh_BiteRules>饗宴時以外のアンデッドの近接攻撃は10%の確率で痛烈な噛みつき（ダメージ+50%）になります。噛みつきが命中すると毒蓄積を1%与えます（毒耐性で軽減）。</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>死体の自動捕食</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>渇望が50%以上のとき、近くにある対象可能な死体に自動で「肉喰らい」を使用します。準備完了時は手動でも命令できます。</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>武器の自動装備</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>素手のとき、近くにある適切な武器を自動的に拾って装備します。</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>死体の自動捕食（一括）</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>このネクロマンサーが支配するすべてのアンデッドに対する一括切り替えです。オフにすると、支配下のアンデッドは死体の自動捕食を停止し、進行中の自動捕食も中断されます。</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>貴重な死体を保護</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>高価値・希少な死体（スランボ、ゾウ、希少な毛皮や特殊な解体産物を持つ生物など）、備蓄ゾーンや冷凍庫に保管された新鮮な動物の死体、および運搬・剥ぎ取り指定された死体を自動「肉喰らい」の対象外にします。手動での「肉喰らい」命令は引き続き可能です。</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>支配下の全アンデッドの発動中の「肉の饗宴」を即座に終了し、進行中の自動死体捕食を中断します。自動捕食をオフのままにするには「死体の自動捕食（一括）」を使用してください。</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>現在「肉の饗宴」を発動中、または死体を自動捕食中の支配下アンデッドはいません。</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>支配下のアンデッド: {0}（人型 {1}、動物 {2}、捕食または饗宴中 {3}）</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>アンデッドのマナ維持費: 無効または無料。</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>マナ維持費: {0}（純回復量: +{1}）— 人型アンデッドをあと約{2}体維持可能（合計約{3}体、または動物戦力換算で約{4}）。</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>マナ維持費: {0}（純回復量: {1}）— 維持上限を人型アンデッド約{2}体分超過しています（マナが減少中）。</TM_Flesh_SummaryOverload>
+</LanguageData>

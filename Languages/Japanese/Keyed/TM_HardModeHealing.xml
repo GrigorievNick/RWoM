@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HardModeHealing>ハードモード: 魔法治療の減衰</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>直接的な魔法治療の基本効果を低下させ（基本45%）、連続して治療を受けると効果が逓減（最低10%まで）する「魔法治療疲労」を付与することで、コロニーの医師や医薬品の重要性を保ちます。</TM_HardModeHealingDesc>
+</LanguageData>

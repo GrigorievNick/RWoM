@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxIntensity>Інтенсивність VFX та світіння заклять:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Регулює яскравість і прозорість багатошарових композицій заклять, подвійного світіння, кіл підготовки та підлоги святилищ. Типове значення (85%) зберігає чітку тактичну читабельність без перевтоми для очей.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>Показувати 2.5D кола підготовки та індикатор цілі закляття</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Малює перспективне рунічне коло перед руками заклинача під час підготовки, а також стриману мітку приземлення з мінііконкою закляття, що показує місце удару та саме закляття.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Показувати підлогу святилищ під пішаками та світіння тіл Аватарів</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Відмальовує священні, гармонійні й ритуальні кола під стінами та пішаками (черга 2900), а також контурне світіння силуету для Лічів, Духів і Вознесених магів.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Показувати індикатори рангу I–III, ціну ресурсу та секунди перезаряджання на кнопках</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Додає акуратне оздоблення кутів за школою, позначки рангу I–III, значок вартості ресурсу зверху праворуч (червоніє за нестачі) та точний числовий таймер перезаряджання на кнопках здібностей.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Увімкнути міжстихійні реакції заклять (Термоудар, Ланцюговий розряд, Затемнення, Багряний розкол, Дикий пал)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>Послідовні влучання доповнювальних шкіл магії протягом 7 с викликають тактичні комбо-реакції із внутрішнім перезаряджанням 2 с на ціль.</TM_EnableElementalReactionsDesc>
+  <TM_VfxPreview_Title>▶ Перегляд:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Наживо переглянути візуальні шари здібності, індикатор підготовки та масштабування за рангами</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Ранг:</TM_VfxPreview_Rank>
+  <TM_VisualAspect_Header>Візуальний аспект стихії (палітра VFX)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>Типово для школи</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0} має володіти магією, щоб налаштуватися на сувій візуального аспекту.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0} уже відкрив візуальний аспект «{1}».</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0} відкрив візуальний аспект «{1}»! Перемикати палітри ефектів можна будь-коли в Гримуарі.</TM_AspectScroll_Learned>
+  <TM_Reaction_Melt>Термоудар!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>Ланцюговий розряд!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>Затемнення!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>Багряний розкол!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>Дикий пал!</TM_Reaction_Wildfire>
+  <TM_Primer_Fire>Вогонь</TM_Primer_Fire>
+  <TM_Primer_Ice>Мороз</TM_Primer_Ice>
+  <TM_Primer_Lightning>Блискавка</TM_Primer_Lightning>
+  <TM_Primer_Holy>Світло</TM_Primer_Holy>
+  <TM_Primer_Shadow>Тінь</TM_Primer_Shadow>
+  <TM_Primer_Blood>Кров</TM_Primer_Blood>
+  <TM_Primer_Nature>Природа</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>Немає відсутніх частин корпусу для відновлення</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>Показувати сповіщення «Доступний розвиток у Гримуарі» (вільні очки та випробування)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Показує сповіщення праворуч на екрані, коли в поселенців накопичилося 4+ невитрачених очок Гримуара або завершено випробування ступеня. Можна вимкнути у великих пізніх колоніях із багатьма високорівневими магами.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Показувати сповіщення про критичний стан големів, дефіцит мани нежиті та заряд порталів</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Вмикає або приховує сповіщення праворуч про критично пошкоджених чи виснажених големів, дефіцит мани некромантів для утримання нежиті та низький заряд магічних порталів.</TM_ShowTacticalStatusAlertsDesc>
+</LanguageData>

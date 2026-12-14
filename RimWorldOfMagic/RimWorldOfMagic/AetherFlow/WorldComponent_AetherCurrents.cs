@@ -1,0 +1,572 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace TorannMagic.AetherFlow
+{
+    public enum AetherFrontKind : byte
+    {
+        None = 0,
+        Surge = 1,          // High-density Aether Crest (Mana Surge)
+        Drain = 2,          // Low-density Aether Hollow (Mana Drain)
+        Storm = 3,          // Rotating Arcane Cyclone (Mana Storm + Wild Surge)
+        ImpurityPlume = 4   // Drifting Necrotic / Void / Anima front
+    }
+
+    public struct WorldAetherSample
+    {
+        public float BaseLeylineStrength;      // 0..1.6f (>= 1.12f = Confluence Node)
+        public float EffectiveDensity;         // 0.10f..2.80f (1.0f = 100% baseline)
+        public Vector2 LocalWind2D;            // Projected (east -> x, north -> z) viscous drift speed
+        public Vector3 SphereTangent3D;        // Unit-sphere tangent velocity for 3D globe streamlines
+        public AetherFrontKind DominantFront;
+        public int DominantImpuritySlot;       // -1 or 0..3
+        public float DominantImpurityStrength; // 0..1f
+        public bool IsConfluence => BaseLeylineStrength >= 1.12f;
+        public bool IsDeadZone => BaseLeylineStrength <= 0.28f;
+    }
+
+    public sealed class AetherFrontSystem : IExposable
+    {
+        public int Id;
+        public AetherFrontKind Kind;
+        public Vector3 CenterDir = Vector3.up;      // Unit vector on planet sphere
+        public Vector3 DriftAxis = Vector3.forward; // Rotation axis on sphere
+        public float AngularSpeedRadPerHour = 0.018f;
+        public float RadiusRad = 0.26f;             // Angular radius on unit sphere (~15 deg)
+        public float Intensity = 0.65f;             // Density delta or storm amplitude
+        public int ImpuritySlot = -1;
+        public float ImpurityStrength = 0f;
+        public int SpawnTick;
+        public int ExpiryTick;
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref Id, "id", 0);
+            Scribe_Values.Look(ref Kind, "kind", AetherFrontKind.Surge);
+            Scribe_Values.Look(ref CenterDir, "center", Vector3.up);
+            Scribe_Values.Look(ref DriftAxis, "axis", Vector3.forward);
+            Scribe_Values.Look(ref AngularSpeedRadPerHour, "angSpeed", 0.018f);
+            Scribe_Values.Look(ref RadiusRad, "radius", 0.26f);
+            Scribe_Values.Look(ref Intensity, "intensity", 0.65f);
+            Scribe_Values.Look(ref ImpuritySlot, "impSlot", -1);
+            Scribe_Values.Look(ref ImpurityStrength, "impStr", 0f);
+            Scribe_Values.Look(ref SpawnTick, "spawnTick", 0);
+            Scribe_Values.Look(ref ExpiryTick, "expiryTick", 0);
+        }
+
+        public Vector3 DirectionAtOffsetTicks(int ticksOffset)
+        {
+            if (ticksOffset == 0 || Mathf.Abs(AngularSpeedRadPerHour) < 1e-6f)
+                return CenterDir.normalized;
+            float hours = ticksOffset / 2500f;
+            float angleDeg = (AngularSpeedRadPerHour * hours) * Mathf.Rad2Deg;
+            Vector3 axis = DriftAxis.sqrMagnitude > 1e-6f ? DriftAxis.normalized : Vector3.up;
+            return (Quaternion.AngleAxis(angleDeg, axis) * CenterDir).normalized;
+        }
+    }
+
+    public struct LeylineBelt
+    {
+        public Vector3 Normal;
+        public float WaveFreq;
+        public float WaveAmp;
+        public float Phase;
+        public float WidthRad;
+        public float FlowSpeed;
+    }
+
+    /// <summary>
+    /// Global planetary Leyline topography + moving barometric Aether Fronts &amp; Arcane Cyclones.
+    /// Zero-bloat analytical spherical field + compact front list (Save Diet compliant).
+    /// </summary>
+    public sealed class WorldComponent_AetherCurrents : WorldComponent
+    {
+        private const int StepIntervalTicks = 600; // Every 10 in-game minutes
+        private const int TargetActiveFronts = 9;
+
+        private List<AetherFrontSystem> activeFronts = new List<AetherFrontSystem>();
+        private int nextFrontId = 1;
+        private int lastSteppedTick = -1;
+        private int lastForecastAlertTick = -99999;
+
+        private LeylineBelt[] cachedBelts;
+        private int cachedBeltSeed = int.MinValue;
+        private int presentationVersion;
+
+        // UI state for World Forecast Preview slider (0..72 hours ahead when Astrolabe/Observatory is active)
+        public static int ForecastLeadHours { get; set; }
+
+        public int PresentationVersion => presentationVersion;
+        public IReadOnlyList<AetherFrontSystem> ActiveFronts => activeFronts;
+
+        public WorldComponent_AetherCurrents(World world) : base(world)
+        {
+        }
+
+        public static WorldComponent_AetherCurrents Current =>
+            Find.World?.components != null ? Find.World.GetComponent<WorldComponent_AetherCurrents>() : null;
+
+        public override void FinalizeInit(bool fromLoad)
+        {
+            base.FinalizeInit(fromLoad);
+            EnsureBelts();
+            if (!fromLoad && activeFronts.Count == 0)
+            {
+                SeedInitialFronts(Find.TickManager?.TicksGame ?? 0);
+            }
+            presentationVersion++;
+        }
+
+        public override void WorldComponentTick()
+        {
+            if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow)
+                return;
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            if (lastSteppedTick >= 0 && now - lastSteppedTick < StepIntervalTicks)
+                return;
+
+            int elapsed = lastSteppedTick < 0 ? StepIntervalTicks : Mathf.Max(1, now - lastSteppedTick);
+            lastSteppedTick = now;
+            AdvanceGlobalFronts(now, elapsed);
+        }
+
+        public void AdvanceGlobalFronts(int now, int elapsedTicks)
+        {
+            EnsureBelts();
+            if (activeFronts == null) activeFronts = new List<AetherFrontSystem>();
+
+            for (int i = activeFronts.Count - 1; i >= 0; i--)
+            {
+                var f = activeFronts[i];
+                if (f == null || (f.ExpiryTick > 0 && now >= f.ExpiryTick))
+                {
+                    activeFronts.RemoveAt(i);
+                    continue;
+                }
+                f.CenterDir = f.DirectionAtOffsetTicks(elapsedTicks);
+                // Gently steer drift axis toward local leyline stream so fronts ride the planetary currents!
+                Vector3 leyVel = EvaluateBaseLeylineVelocity(f.CenterDir, out _);
+                if (leyVel.sqrMagnitude > 1e-5f)
+                {
+                    Vector3 desiredAxis = Vector3.Cross(f.CenterDir, leyVel.normalized);
+                    if (desiredAxis.sqrMagnitude > 1e-5f)
+                        f.DriftAxis = Vector3.Slerp(f.DriftAxis.normalized, desiredAxis.normalized, 0.18f).normalized;
+                }
+            }
+
+            if (activeFronts.Count < TargetActiveFronts)
+            {
+                SpawnRandomFront(now, activeFronts.Count);
+            }
+
+            presentationVersion++;
+            CheckAstrolabeEarlyWarning(now);
+        }
+
+        public void InjectRegionalPerturbation(PlanetTile tile, AetherFrontKind kind, float intensity, int impuritySlot, float impurityStrength, int durationTicks = 90000)
+        {
+            if (!tile.Valid || world?.grid == null) return;
+            Vector3 dir = world.grid.GetTileCenter(tile).normalized;
+            if (dir.sqrMagnitude < 0.5f) return;
+            EnsureBelts();
+            Vector3 leyVel = EvaluateBaseLeylineVelocity(dir, out _);
+            Vector3 axis = Vector3.Cross(dir, leyVel.sqrMagnitude > 1e-5f ? leyVel.normalized : Vector3.right);
+            if (axis.sqrMagnitude < 1e-5f) axis = Vector3.up;
+
+            int now = Find.TickManager?.TicksGame ?? 0;
+            activeFronts.Add(new AetherFrontSystem
+            {
+                Id = nextFrontId++,
+                Kind = kind,
+                CenterDir = dir,
+                DriftAxis = axis.normalized,
+                AngularSpeedRadPerHour = 0.014f,
+                RadiusRad = 0.19f,
+                Intensity = Mathf.Clamp(intensity, 0.15f, 1.40f),
+                ImpuritySlot = impuritySlot,
+                ImpurityStrength = Mathf.Clamp01(impurityStrength),
+                SpawnTick = now,
+                ExpiryTick = now + Mathf.Max(15000, durationTicks)
+            });
+            presentationVersion++;
+        }
+
+        public WorldAetherSample SampleTile(PlanetTile tile, int ticksAhead = 0)
+        {
+            if (!tile.Valid || world?.grid == null)
+                return DefaultSample();
+
+            Vector3 center = world.grid.GetTileCenter(tile);
+            if (center.sqrMagnitude < 1e-4f)
+                return DefaultSample();
+
+            float biomeOffset = 0f;
+            try
+            {
+                Tile wsTile = world.grid[tile];
+                if (wsTile?.PrimaryBiome != null)
+                {
+                    string bn = wsTile.PrimaryBiome.defName ?? string.Empty;
+                    if (wsTile.PrimaryBiome.inVacuum) biomeOffset -= 0.35f;
+                    else if (bn.IndexOf("TemperateForest", StringComparison.OrdinalIgnoreCase) >= 0 || bn.IndexOf("Tropical", StringComparison.OrdinalIgnoreCase) >= 0)
+                        biomeOffset += 0.08f;
+                    else if (bn.IndexOf("IceSheet", StringComparison.OrdinalIgnoreCase) >= 0 || bn.IndexOf("ExtremeDesert", StringComparison.OrdinalIgnoreCase) >= 0)
+                        biomeOffset -= 0.10f;
+                }
+                if (wsTile != null && wsTile.hilliness >= Hilliness.LargeHills)
+                    biomeOffset += 0.06f; // Magicyte-bearing mountain roots conduct planetary aether
+            }
+            catch
+            {
+            }
+
+            return SampleDirection(center.normalized, ticksAhead, biomeOffset);
+        }
+
+        public WorldAetherSample SampleDirection(Vector3 unitDir, int ticksAhead = 0, float biomeOffset = 0f)
+        {
+            EnsureBelts();
+            unitDir = unitDir.sqrMagnitude > 1e-5f ? unitDir.normalized : Vector3.up;
+
+            Vector3 tangentVel = EvaluateBaseLeylineVelocity(unitDir, out float leyStrength);
+            float density = Mathf.Clamp(0.62f + leyStrength * 0.58f + biomeOffset, 0.25f, 1.95f);
+
+            AetherFrontKind domFront = AetherFrontKind.None;
+            float domFrontWeight = 0.08f;
+            int domImpSlot = -1;
+            float domImpStr = 0f;
+
+            int now = (Find.TickManager?.TicksGame ?? 0) + ticksAhead;
+            if (activeFronts != null)
+            {
+                for (int i = 0; i < activeFronts.Count; i++)
+                {
+                    var f = activeFronts[i];
+                    if (f == null) continue;
+                    if (f.ExpiryTick > 0 && now >= f.ExpiryTick && ticksAhead > 0) continue;
+
+                    Vector3 fDir = f.DirectionAtOffsetTicks(ticksAhead);
+                    float dot = Mathf.Clamp(Vector3.Dot(unitDir, fDir), -1f, 1f);
+                    float angDist = Mathf.Acos(dot);
+                    if (angDist >= f.RadiusRad) continue;
+
+                    float t = 1f - (angDist / Mathf.Max(0.04f, f.RadiusRad));
+                    float bell = t * t * (3f - 2f * t); // Smoothstep bell profile
+                    float w = bell * f.Intensity;
+
+                    switch (f.Kind)
+                    {
+                        case AetherFrontKind.Surge:
+                            density += w * 0.85f;
+                            break;
+                        case AetherFrontKind.Drain:
+                            density -= w * 0.72f;
+                            break;
+                        case AetherFrontKind.Storm:
+                            density += w * 0.55f;
+                            // Add cyclonic tangential swirl around storm eye!
+                            Vector3 radial = Vector3.ProjectOnPlane(unitDir - fDir, unitDir);
+                            if (radial.sqrMagnitude > 1e-6f)
+                            {
+                                Vector3 swirl = Vector3.Cross(unitDir, radial.normalized);
+                                tangentVel += swirl * (bell * 0.55f);
+                            }
+                            if (bell * 0.65f > domImpStr)
+                            {
+                                domImpSlot = TMAetherImpurityRegistry.SlotWildSurge;
+                                domImpStr = Mathf.Clamp01(bell * 0.65f);
+                            }
+                            break;
+                        case AetherFrontKind.ImpurityPlume:
+                            if (f.ImpuritySlot >= 0 && bell * f.ImpurityStrength > domImpStr)
+                            {
+                                domImpSlot = f.ImpuritySlot;
+                                domImpStr = Mathf.Clamp01(bell * f.ImpurityStrength);
+                            }
+                            break;
+                    }
+
+                    if (w > domFrontWeight)
+                    {
+                        domFrontWeight = w;
+                        domFront = f.Kind;
+                    }
+                }
+            }
+
+            density = Mathf.Clamp(density, 0.12f, 2.75f);
+
+            // Project 3D spherical tangent velocity onto local map (East -> X, North -> Z) frame
+            Vector3 north = Vector3.ProjectOnPlane(Vector3.up, unitDir);
+            if (north.sqrMagnitude < 1e-5f)
+                north = Vector3.ProjectOnPlane(Vector3.forward, unitDir);
+            north.Normalize();
+            Vector3 east = Vector3.Cross(north, unitDir).normalized;
+
+            float vx = Vector3.Dot(tangentVel, east);
+            float vz = Vector3.Dot(tangentVel, north);
+
+            return new WorldAetherSample
+            {
+                BaseLeylineStrength = leyStrength,
+                EffectiveDensity = density,
+                LocalWind2D = new Vector2(vx, vz),
+                SphereTangent3D = tangentVel,
+                DominantFront = domFront,
+                DominantImpuritySlot = domImpSlot,
+                DominantImpurityStrength = domImpStr
+            };
+        }
+
+        public static bool HasAstrolabeForecast(out Building provider)
+        {
+            provider = null;
+            if (Verse.Current.ProgramState != ProgramState.Playing || Find.Maps == null) return false;
+            for (int i = 0; i < Find.Maps.Count; i++)
+            {
+                Map m = Find.Maps[i];
+                var comp = m?.GetComponent<MapComponent_AetherFlow>();
+                if (comp != null && comp.TryGetActiveAstrolabeOrObservatory(out provider))
+                    return true;
+            }
+            return false;
+        }
+
+        private void CheckAstrolabeEarlyWarning(int now)
+        {
+            if (now - lastForecastAlertTick < 30000) return; // At most once per 12h
+            if (!HasAstrolabeForecast(out Building astrolabe) || astrolabe?.Map == null) return;
+
+            PlanetTile homeTile = astrolabe.Map.Tile;
+            if (!homeTile.Valid) return;
+
+            WorldAetherSample nowSample = SampleTile(homeTile, 0);
+            if (nowSample.DominantFront == AetherFrontKind.Storm || nowSample.DominantFront == AetherFrontKind.Drain)
+                return;
+
+            // Look 24 hours ahead (60,000 ticks)
+            WorldAetherSample ahead = SampleTile(homeTile, 60000);
+            if (ahead.DominantFront == AetherFrontKind.Storm || ahead.DominantFront == AetherFrontKind.Drain)
+            {
+                lastForecastAlertTick = now;
+                string kindLabel = ahead.DominantFront == AetherFrontKind.Storm
+                    ? "TM_AetherFront_Storm".TranslateSimple()
+                    : "TM_AetherFront_Drain".TranslateSimple();
+                Messages.Message(
+                    "TM_AetherAstrolabeEarlyWarning".Translate(astrolabe.LabelCap, kindLabel),
+                    new LookTargets(astrolabe),
+                    MessageTypeDefOf.CautionInput,
+                    historical: false);
+            }
+        }
+
+        private Vector3 EvaluateBaseLeylineVelocity(Vector3 unitDir, out float totalStrength)
+        {
+            EnsureBelts();
+            Vector3 vel = Vector3.zero;
+            float sum = 0f;
+            int activeBeltsOnTile = 0;
+
+            for (int i = 0; i < cachedBelts.Length; i++)
+            {
+                ref readonly LeylineBelt b = ref cachedBelts[i];
+                // Build orthonormal basis in belt's plane for wavy harmonic meander
+                Vector3 refUp = Mathf.Abs(Vector3.Dot(b.Normal, Vector3.up)) < 0.9f ? Vector3.up : Vector3.right;
+                Vector3 u = Vector3.Cross(b.Normal, refUp).normalized;
+                Vector3 v = Vector3.Cross(b.Normal, u).normalized;
+
+                float lon = Mathf.Atan2(Vector3.Dot(unitDir, v), Vector3.Dot(unitDir, u));
+                float latFromBelt = Mathf.Asin(Mathf.Clamp(Vector3.Dot(unitDir, b.Normal), -1f, 1f));
+                float meander = Mathf.Sin(lon * b.WaveFreq + b.Phase) * b.WaveAmp;
+                float dist = Mathf.Abs(latFromBelt - meander);
+
+                if (dist < b.WidthRad)
+                {
+                    float t = 1f - (dist / b.WidthRad);
+                    float ridge = t * t * (3f - 2f * t);
+                    sum += ridge * 0.82f;
+                    if (ridge > 0.35f) activeBeltsOnTile++;
+
+                    Vector3 tangent = Vector3.Cross(b.Normal, unitDir);
+                    if (tangent.sqrMagnitude > 1e-6f)
+                        vel += tangent.normalized * (b.FlowSpeed * (0.45f + 0.75f * ridge));
+                }
+                else
+                {
+                    // Wide Gaussian outer skirt so neighbouring regions feel clear directional leyline trade winds
+                    float skirt = Mathf.Exp(-(dist - b.WidthRad) * 2.4f);
+                    sum += skirt * 0.14f;
+                    Vector3 tangent = Vector3.Cross(b.Normal, unitDir);
+                    if (tangent.sqrMagnitude > 1e-6f)
+                        vel += tangent.normalized * (b.FlowSpeed * (0.14f + 0.32f * skirt));
+                }
+            }
+
+            // Planetary Coriolis trade-drift baseline so open regions never stall at 0.01 c/s stagnant calm
+            Vector3 zonal = Vector3.Cross(Vector3.up, unitDir);
+            if (zonal.sqrMagnitude < 1e-4f)
+                zonal = Vector3.Cross(Vector3.right, unitDir);
+            float latBand = Mathf.Cos(unitDir.y * Mathf.PI * 1.35f);
+            vel += zonal.normalized * (0.14f * (Mathf.Abs(latBand) < 0.25f ? Mathf.Sign(latBand + 0.01f) * 0.45f : latBand));
+
+            // Guarantee a perceptible living breeze everywhere outside an exact cyclone eye cancellation
+            float mag = vel.magnitude;
+            if (mag < 0.15f)
+            {
+                Vector3 fallbackDir = mag > 1e-4f ? (vel / mag) : zonal.normalized;
+                vel = fallbackDir * Mathf.Lerp(0.15f, 0.22f, Mathf.Clamp01(sum));
+            }
+
+            // Confluence bonus where 2+ planetary leylines cross!
+            if (activeBeltsOnTile >= 2)
+                sum += 0.34f * (activeBeltsOnTile - 1);
+
+            totalStrength = Mathf.Clamp(sum, 0.10f, 1.70f);
+            return vel;
+        }
+
+        private void EnsureBelts()
+        {
+            int seed = world?.info != null ? GenText.StableStringHash(world.info.seedString ?? "rwom") ^ world.info.Seed : 1337;
+            if (cachedBelts != null && cachedBeltSeed == seed) return;
+            cachedBeltSeed = seed;
+
+            Rand.PushState(seed ^ 0x5A17E31);
+            try
+            {
+                cachedBelts = new LeylineBelt[4];
+                for (int i = 0; i < cachedBelts.Length; i++)
+                {
+                    Vector3 n = new Vector3(
+                        Rand.Range(-1f, 1f),
+                        Rand.Range(-0.85f, 0.85f),
+                        Rand.Range(-1f, 1f));
+                    if (n.sqrMagnitude < 1e-3f) n = Vector3.up;
+                    cachedBelts[i] = new LeylineBelt
+                    {
+                        Normal = n.normalized,
+                        WaveFreq = Rand.Range(2, 5),
+                        WaveAmp = Rand.Range(0.08f, 0.17f),
+                        Phase = Rand.Range(0f, Mathf.PI * 2f),
+                        WidthRad = Rand.Range(0.22f, 0.34f),
+                        FlowSpeed = Rand.Range(0.24f, 0.40f) * (i % 2 == 0 ? 1f : -1f)
+                    };
+                }
+            }
+            finally
+            {
+                Rand.PopState();
+            }
+        }
+
+        private void SeedInitialFronts(int now)
+        {
+            int seed = (cachedBeltSeed ^ 0x2F91C3) + now;
+            Rand.PushState(seed);
+            try
+            {
+                for (int i = 0; i < TargetActiveFronts; i++)
+                {
+                    SpawnRandomFront(now, i);
+                }
+            }
+            finally
+            {
+                Rand.PopState();
+            }
+        }
+
+        private void SpawnRandomFront(int now, int salt)
+        {
+            EnsureBelts();
+            Rand.PushState((cachedBeltSeed ^ (now * 31)) + salt * 7919 + nextFrontId);
+            try
+            {
+                Vector3 dir = Rand.UnitVector3;
+                if (dir.sqrMagnitude < 0.5f) dir = Vector3.forward;
+                dir.Normalize();
+
+                Vector3 leyVel = EvaluateBaseLeylineVelocity(dir, out _);
+                Vector3 axis = Vector3.Cross(dir, leyVel.sqrMagnitude > 1e-5f ? leyVel.normalized : Vector3.up);
+                if (axis.sqrMagnitude < 1e-5f) axis = Vector3.right;
+
+                float roll = Rand.Value;
+                AetherFrontKind kind;
+                int impSlot = -1;
+                float impStr = 0f;
+                if (roll < 0.36f)
+                {
+                    kind = AetherFrontKind.Surge;
+                    if (Rand.Chance(0.45f)) { impSlot = TMAetherImpurityRegistry.SlotAnimaGrace; impStr = 0.45f; }
+                }
+                else if (roll < 0.66f)
+                {
+                    kind = AetherFrontKind.Drain;
+                }
+                else if (roll < 0.85f)
+                {
+                    kind = AetherFrontKind.Storm;
+                    impSlot = TMAetherImpurityRegistry.SlotWildSurge;
+                    impStr = 0.70f;
+                }
+                else
+                {
+                    kind = AetherFrontKind.ImpurityPlume;
+                    impSlot = Rand.Chance(0.5f) ? TMAetherImpurityRegistry.SlotNecrotic : TMAetherImpurityRegistry.SlotVoidHaze;
+                    impStr = 0.60f;
+                }
+
+                activeFronts.Add(new AetherFrontSystem
+                {
+                    Id = nextFrontId++,
+                    Kind = kind,
+                    CenterDir = dir,
+                    DriftAxis = axis.normalized,
+                    AngularSpeedRadPerHour = Rand.Range(0.011f, 0.024f),
+                    RadiusRad = Rand.Range(0.20f, 0.34f),
+                    Intensity = Rand.Range(0.48f, 0.92f),
+                    ImpuritySlot = impSlot,
+                    ImpurityStrength = impStr,
+                    SpawnTick = now,
+                    ExpiryTick = now + Rand.Range(120000, 360000) // 2 to 6 in-game days
+                });
+            }
+            finally
+            {
+                Rand.PopState();
+            }
+        }
+
+        private static WorldAetherSample DefaultSample()
+        {
+            return new WorldAetherSample
+            {
+                BaseLeylineStrength = 0.65f,
+                EffectiveDensity = 1.00f,
+                LocalWind2D = new Vector2(0.12f, 0.06f),
+                SphereTangent3D = new Vector3(0.12f, 0f, 0.06f),
+                DominantFront = AetherFrontKind.None,
+                DominantImpuritySlot = -1,
+                DominantImpurityStrength = 0f
+            };
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref activeFronts, "TM_aetherFronts", LookMode.Deep);
+            Scribe_Values.Look(ref nextFrontId, "TM_nextAetherFrontId", 1);
+            Scribe_Values.Look(ref lastSteppedTick, "TM_lastAetherStepTick", -1);
+            Scribe_Values.Look(ref lastForecastAlertTick, "TM_lastAetherForecastAlert", -99999);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                activeFronts ??= new List<AetherFrontSystem>();
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>簡単な食事の目標数（{0}）</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>このマップ上で魔導コンロが維持すべき簡単な食事の備蓄数を設定します。</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>簡単な食事 {0}個</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>このマップ上の簡単な食事: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

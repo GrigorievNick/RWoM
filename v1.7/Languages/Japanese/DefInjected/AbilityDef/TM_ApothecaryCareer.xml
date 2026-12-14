@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_ApothecaryAntitoxin.label>解毒剤</TM_Bridge_ApothecaryAntitoxin.label>
+  <TM_Bridge_ApothecaryGoldenHour.label>ゴールデンアワー救急キット</TM_Bridge_ApothecaryGoldenHour.label>
+  <TM_Bridge_ApothecaryAntitoxin.description>接触した対象の食中毒を20%軽減する。1回の発症につき1度のみ有効。最大薬草ストックの20%を消費する。クールダウン：40秒。</TM_Bridge_ApothecaryAntitoxin.description>
+  <TM_Bridge_ApothecaryGoldenHour.description>その場に留まり、8セル以内の味方最大4人を20秒間処置する。味方1人につき負ったばかりの傷を最大20ポイント治癒し、出血量を半減させる。薬草ストックの60%と、所持品または手の届く範囲にある薬草4個を消費する。クールダウン：2日。</TM_Bridge_ApothecaryGoldenHour.description>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbandonedAcademy.description>Três colonos chegam a uma academia mágica esquecida. Uma galeria circular coberta envolve quatro jardins tomados pela vegetação e abertos ao céu. Dormitórios, salas de aula, a biblioteca, depósitos, a enfermaria e a ala de quimerologia ficam além de portas seladas. Elementais menores assombram os corredores; o coven sombrio controla a biblioteca e os laboratórios, enquanto a guilda de assassinos ocupa um acampamento e um depósito. Reconquiste a academia sala por sala. Com Anomaly, trôpegos habitam a quimerologia; caso contrário, ela contém criaturas do RWoM. Usa um mapa normal de colônia e o clima local. Não exige progressão beta.</TM_AbandonedAcademy.description>
+  <TM_AbandonedAcademy.label>A Academia Abandonada</TM_AbandonedAcademy.label>
+  <TM_AbandonedAcademy.scenario.summary>Três colonos em uma ala residencial segura. Colonos sem classe recebem uma classe mágica aleatória. Explore uma academia circular em um único mapa. Abra portas seladas, derrote seus habitantes e reconquiste suas salas.</TM_AbandonedAcademy.scenario.summary>
+  <TM_LoneSpirit.description>Você desperta sem corpo. O mundo dos vivos segue ao seu redor. Encontre um receptáculo e decida o que será sua segunda existência. Requer progressão beta de classes.</TM_LoneSpirit.description>
+  <TM_LoneSpirit.label>Espírito Solitário</TM_LoneSpirit.label>
+  <TM_LoneSpirit.scenario.summary>Um espírito etéreo. Nenhum hospedeiro preparado: encontre um corpo por conta própria. Requer progressão beta de classes.</TM_LoneSpirit.scenario.summary>
+  <TM_VillageGraveyardSpirits.description>Três almas despertam entre as sepulturas de um vilarejo esquecido. As covas estão abertas, com os corpos ao alcance. Escolha seus receptáculos e recomece. Requer progressão beta de classes.</TM_VillageGraveyardSpirits.description>
+  <TM_VillageGraveyardSpirits.label>Espíritos do Cemitério do Vilarejo</TM_VillageGraveyardSpirits.label>
+  <TM_VillageGraveyardSpirits.scenario.summary>Três espíritos etéreos, três covas abertas e três corpos expostos. Possua-os quando desejar. Requer progressão beta de classes.</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

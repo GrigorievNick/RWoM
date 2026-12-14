@@ -5,7 +5,7 @@
     <label>breakthrough hunt</label>
     <description>Prepare a hunt with your bonded animal within 12 cells. Mark the chosen enemy and up to two nearby enemies in bow range (maximum 30 cells). After 5 seconds of aiming, release six arrows over 20 seconds for 70% bow damage each. The animal covers two hostile weapon hits, up to 25 damage per hit. Move speed falls by 20% during the volley. Base cost: 60% stamina, cooldown: two days. Interrupted preparation costs 6% stamina.</description>
     <spellId>rwom.tm_rangerbreakthrough</spellId>
-    <iconPath>UI/arrowstorm</iconPath>
+    <iconPath>UI/tm_rangerbreakthrough</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_RangerBreakthrough</verbClass>

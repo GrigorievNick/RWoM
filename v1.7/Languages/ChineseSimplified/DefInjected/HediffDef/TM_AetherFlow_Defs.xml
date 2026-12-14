@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>奥术以太过载</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>高浓度或狂野以太过度充斥神经系统。轻度饱和会引起耳鸣头痛，重度高压则会扰乱肢体协调。</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>微麻刺痛</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>魔力过饱和</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>临界过载</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>禁魔静谧</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>在隔绝环境魔力流的禁魔真空室内获得的宁静解脱。对患有魔力过敏症的殖民者而言，没有背景奥术压迫令其头脑格外清醒舒畅。</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>舒缓清明</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>死灵瘴寒</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>吸入死灵瘴气引发的刺骨寒意。可通过以太过滤格栅阻挡，或用仙灵恩泽净化。</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>阴冷</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>僵冷麻木</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>仙灵恩泽</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>从神圣林木或知识之木雕像流淌而来的温暖生命共鸣，可加快伤口自然愈合并增强免疫力。</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>生机共鸣</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>虚空迷雾惊惧</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>伴随深红虚空迷雾低语的压抑气息。暗黑学派施法者不受影响，但普通人会感到心神不宁。</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>心神不宁</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>梦魇缠身</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>仙灵坩埚暖流</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>燃烧仙灵水晶的魔力坩埚散发出的温和工坊气场，可缓解疲劳、加速伤口愈合并鼓舞工匠心情。</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>心旷神怡</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>以太禁魔</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>由死灵或虚空谐振引发的禁魔干扰，彻底切断施法者与环境魔网的连接。在持续期间完全禁止施放魔法并打断吟唱，但不造成物理伤害。</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>禁魔</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>反魔清明</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>无魔法与武技天赋的普通战士在以太真空区（&lt;20% 魔力浓度）中获得的纯粹专注。承受魔法伤害 -40%，免疫死灵与虚空瘴气，并提升射击精度、瞄准速度与移速。</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>清明专注</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>狂野以太超频</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>高频狂野以太放电大幅加快普通战斗员的射击冷却、瞄准与近战攻速，命中时可引爆目标脚下的高浓魔力或瘴气口袋。</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>超频</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>审判官破魔供能</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>为普通枪弹与近战武器注入死灵或虚空破魔电荷，命中敌方法师时燃烧其法力并施加以太禁魔。</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>猎魔手</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>仙灵生物再生</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>持续释放仙灵恩泽微流，减轻疼痛、抵御敌对瘴气并快速愈合普通战士的战斗创伤。</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>再生中</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+</LanguageData>

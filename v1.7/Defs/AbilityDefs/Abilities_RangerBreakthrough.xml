@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_RangerBreakthrough</defName>
     <label>breakthrough hunt</label>
-    <uiIconPath>UI/arrowstorm</uiIconPath>
+    <uiIconPath>UI/tm_rangerbreakthrough</uiIconPath>
     <description>Prepare a hunt with your bonded animal within 12 cells. Mark the chosen enemy and up to two nearby enemies in bow range (maximum 30 cells). After 5 seconds of aiming, release six arrows over 20 seconds for 70% bow damage each. The animal covers two hostile weapon hits, up to 25 damage per hit. Move speed falls by 20% during the volley. Base cost: 60% stamina, cooldown: two days. Interrupted preparation costs 6% stamina.</description>
     <abilityClass>TorannMagic.ClassProgression.RangerHuntAbility</abilityClass>
     <staminaCost>0.60</staminaCost>

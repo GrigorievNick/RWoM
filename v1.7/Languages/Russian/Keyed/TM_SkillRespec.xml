@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>Сброс</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Сбросить все вложенные очки навыков ветки «{0}» и вернуть {1} ОН. Уровень, опыт, ступени класса, испытания и открытые способности сохраняются.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>Сбросить все вложенные улучшения ветки «{1}» у {0} и вернуть {2} ОН?
+
+Уровень, опыт, ступени посвящения, выполненные испытания и все открытые или изученные по свиткам способности сохранятся.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: возвращено {1} ОН ({2}).</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>Нет вложенных очков навыков для возврата.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>Нельзя сбрасывать очки навыков в режиме призыва, без сознания, во время чтения способности или нервного срыва.</TM_Respec_UnavailableCombat>
+</LanguageData>

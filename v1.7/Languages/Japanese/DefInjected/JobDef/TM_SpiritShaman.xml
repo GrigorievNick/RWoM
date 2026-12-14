@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritChainLightning.reportString>チェインライトニングを詠唱している。</TM_SpiritChainLightning.reportString>
+  <TM_SpiritSummonTotemEarth.reportString>大地のトーテムを召喚している。</TM_SpiritSummonTotemEarth.reportString>
+  <TM_SpiritSummonTotemLightning.reportString>雷のトーテムを召喚している。</TM_SpiritSummonTotemLightning.reportString>
+  <TM_SpiritSummonTotemHealing.reportString>治癒のトーテムを召喚している。</TM_SpiritSummonTotemHealing.reportString>
+  <TM_SpiritEnrage.reportString>激昂を詠唱している。</TM_SpiritEnrage.reportString>
+  <TM_SpiritHex.reportString>呪詛を詠唱している。</TM_SpiritHex.reportString>
+  <TM_SpiritHex_I.reportString>呪詛を詠唱している。</TM_SpiritHex_I.reportString>
+  <TM_SpiritHex_II.reportString>呪詛を詠唱している。</TM_SpiritHex_II.reportString>
+  <TM_SpiritHex_III.reportString>呪詛を詠唱している。</TM_SpiritHex_III.reportString>
+  <TM_SpiritHex_Pain.reportString>苦痛を与えている。</TM_SpiritHex_Pain.reportString>
+  <TM_SpiritHex_CriticalFail.reportString>凶運を呼び込んでいる。</TM_SpiritHex_CriticalFail.reportString>
+  <TM_SpiritHex_MentalAssault.reportString>精神を攻撃している。</TM_SpiritHex_MentalAssault.reportString>
+  <TM_SpiritGuardianSpirit.reportString>守護精霊を召喚している。</TM_SpiritGuardianSpirit.reportString>
+  <TM_SpiritDismissGuardianSpirit.reportString>守護精霊を帰還させている。</TM_SpiritDismissGuardianSpirit.reportString>
+</LanguageData>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>魔導書百科事典</TM_WikiTitle>
+  <TM_WikiSearch>検索:</TM_WikiSearch>
+  <TM_WikiEmpty>一致する項目が見つかりません。</TM_WikiEmpty>
+  <TM_WikiTab_Path>現在の道</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>クラス</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>呪文</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>武術・戦技</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>魔物図鑑</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>システム解説</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>戻る</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>進む</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>名称、タグ、説明文で検索...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>情報カード</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>関連項目</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>関連アイテム＆設備</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>ロードアウト管理を開く</TM_WikiOpenLoadouts>
+  <TM_WikiFilter_All>すべて</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>魔法</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>武術</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>ハイブリッド</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>このポーン</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>習得済み</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>巻物</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>初級</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>オデッセイ</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>スタミナ</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>パッシブ</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>ゴーレム</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>召喚生物</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>敵対生物</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>基本要素</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>魔導工作</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC連携</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>シミュレーター付き</TM_WikiFilter_Interactive>
+  <TM_WikiDomain_Magic>魔法</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>武術</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>ハイブリッド</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>クラシック</TM_WikiClassicTag>
+  <TM_WikiOnPawn>ポーンが保持中</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>習得済み</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>未習得</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>対話型シミュレーター</TM_WikiInteractiveTag>
+  <TM_WikiResearched>研究済み</TM_WikiResearched>
+  <TM_WikiLocked>未解放</TM_WikiLocked>
+  <TM_WikiManaShort>{0} MP</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} SP</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>パッシブ</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0}ランク</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>選択中のポーンの現在段階: {0}。</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>使用可能クラス: {0}。</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>必要装備: {0}。</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>パッシブアビリティ: 習得すると自動的に効果を発揮し、アクティブ発動スロットを占有しません。</TM_WikiPassiveNote>
+  <TM_WikiRankInspector>ランク別性能インスペクター</TM_WikiRankInspector>
+  <TM_WikiRankBase>基礎</TM_WikiRankBase>
+  <TM_WikiStat_Mana>マナ</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>スタミナ</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>クールダウン</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>準備時間</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>射程</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>効果半径</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>暴力制限対象</TM_WikiStat_Violent>
+  <TM_WikiYes>はい</TM_WikiYes>
+  <TM_WikiNo>いいえ</TM_WikiNo>
+  <TM_WikiSeconds>{0}秒</TM_WikiSeconds>
+  <TM_WikiCells>{0}セル</TM_WikiCells>
+  <TM_WikiSelf>自身</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>このポーンは「マナアレルギー」のため利用不可</TM_WikiBlockedByManaAllergy>
+  <TM_WikiStageStepper>段階別進行ガイド</TM_WikiStageStepper>
+  <TM_WikiStageBook>必要な書物: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>昇華の捧げ物: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>この段階で解放される呪文:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>この段階で新規追加されるアクティブ呪文はありません（クラスのパッシブや試練を確認してください）。</TM_WikiStageNoSpells>
+  <TM_WikiBestiaryCat_Golems>ゴーレム</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>召喚生物</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>敵対生物</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>耐久×{0} ・ 速度 {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>戦闘ステータス</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>体力倍率</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>移動速度</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>体格サイズ</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>装甲（鋭利）</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>装甲（打撃）</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>市場価値</TM_WikiStat_MarketValue>
+  <TM_WikiMechCat_Core>基本システム</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>魔導クラフト</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>オデッセイ宇宙魔導</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>DLC連携要素</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>魔導燃料ネットワーク</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>軌道・宇宙環境支援</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>軌道・宇宙専用呪文</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>必要な研究</TM_WikiResearchStatus>
+  <TM_WikiMech_HardModeHealing_Title>ハードモード魔法治癒</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>魔法による戦闘中の即時完全回復を防ぐ、Mod設定の任意難易度モードです。\n\n有効にすると魔法治癒の初期効率が45%になり、対象に「秘術治癒疲労」が蓄積します。連続で魔法治癒を行うと疲労が時間経過で減衰するまで最低10%まで回復効率が低下します。「ヒール」「上級治癒」「治癒の魔法陣」「リジェネレイト」「治癒のトーテム」「鎮痛香油」「聖なる怒り」「内なる治癒」および治癒呪文アイテムに適用されます。</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>治癒疲労シミュレーター</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>現在のMod設定: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>有効</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>無効（100%治癒）</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>基礎治癒量: {0} HP</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>ヒールを詠唱（疲労+25%）</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>再生パルス（疲労+4%）</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>リセット</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>秘術治癒疲労: {0}% ・ 次回の治癒倍率: {1}%（{2} HP）</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>直近の詠唱では {1} HP中 {0} HP（{2}%）を回復しました。{3}回の詠唱による総回復量: {4} HP。</TM_WikiSim_LastCast>
+  <TM_WikiMech_ManaAllergy_Title>マナアレルギー（特性＆Biotech遺伝子）</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>「マナアレルギー」の特性またはBiotech遺伝子を持つポーンは、肉体が秘術エネルギーを拒絶します。\n\n制限事項: 魔術師として覚醒できず、魔法クラスの書物、洞察の宝玉（魔法）、呪文の巻物を読めず、Ideologyの魔力授与儀式を受けられず、「蘇生」「リバースタイム」や蘇生呪文アイテムによる蘇生も受けられません。\n\n恩恵: 移動速度+0.15、近接回避+4、毒素耐性+15%、精神感応性-25%、さらにすべての武術（戦士）クラスを制限なく習得可能です。</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>適合性チェッカー</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>選択中のポーン（{0}）: {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>マナアレルギーあり</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>マナアレルギーなし</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>マナアレルギー状態をシミュレート: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>魔法の書物・巻物・洞察の宝玉（魔法）</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>魔法による蘇生・リバースタイム</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>武術・戦士クラス＆武術教本</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>利用可能</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>利用不可</TM_WikiSim_Blocked>
+  <TM_WikiMech_AbilityBar_Title>アビリティバー＆ロードアウト</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>高レベルの魔術師や複合クラスのコマンドバーをすっきり整理できます。\n\n「アビリティバー」ボタンをクリックすると、すべてのRWoMアビリティを一括非表示にしたり、最大6種類のカスタムロードアウト（例: 戦闘用、治療用、内政用）を作成したりできます。Shiftキーを押しながらボタンをクリックすると、メニューを開かずにロードアウトを素早く切り替えられます。ロードアウトは呪文の強化段階を自動認識し、セーブデータに保存されます。</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>現在のロードアウト状態</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>{0}の現在モード: {1}（保存済みロードアウト: {2}件）</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>全RWoMアビリティを非表示中</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>全アビリティを表示中</TM_WikiSim_Bar_All>
+  <TM_WikiMech_ArcaneVat_Title>魔導培養槽（中世Biotech設備）</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>電力や工業部品の代わりに「未加工マジサイト」で直接稼働する、中世技術・独立稼働型のBiotech培養槽です。\n\n電線不要で太陽フレアの影響も受けず、ポーンや胚を実際に育成している間のみ1日あたり未加工マジサイトを4個消費します。「秘術鍛造」の研究で解放されます。</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>未加工マジサイト燃料計算機</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>育成日数: {0}日間</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>必要な未加工マジサイト推定量: {0}個（1日4個消費、最大容量60＝満タン1回で15日稼働）。必要電力: 0 W。</TM_WikiSim_Vat_Result>
+  <TM_WikiMech_Progression_Title>クラス進行と専門系統</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>肉体進化（アンデッドの従僕）</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>蘇生されたアンデッドは「肉体進化」を通じて成長し、「捕食」や特化した戦闘・労働特性を解放できます。\n\nアンデッド従僕の武器自動装備は初期状態でオフになっているため、コマンドバーで「自動装備」を有効にしない限りコロニーの武器を勝手に持ち出すことはありません。</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_ColonyAtlas_Title>コロニー・アトラス、知識の樹、発展の手記</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>「コロニー・アトラス」（画面下部のアトラスタブ）は、拠点全体のすべての入植者を恒久的に強化する共有パッシブ成長ツリーです。\n\n知識の樹: 「知識の樹」研究プロジェクトで解放されます。オークの木と同様に約30日で成長し、伐採すると「知識の木材」を収穫できます。知識の木材は魔力を帯びた堅木で、書写素材としても、洗練された魔導家具・彫刻・壁・扉の建材としても利用可能です。\n\n発展の手記: 書写台にて「知識の木材」と「未加工マジサイト」から作成（単体または4個まとめ製作レシピ）できるほか、クエスト報酬としても獲得できます。アトラスタブ内で発展の手記を消費し、内政・戦闘・秘術・生存ボーナスを備えた接続ノードを次々と解放していきましょう。</TM_WikiMech_ColonyAtlas_Body>
+  <TM_ShowClassAura>魔術師と戦士の足元にクラスオーラを表示</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>魔法および武術クラスを持つポーンの足元に淡い色のオーラを描画します。プレイヤーの入植者は徴兵中のみ表示され、敵対および中立ポーンは常時表示されます。</TM_ShowClassAuraDesc>
+  <TM_OpenModGuide>クラス＆魔法ガイド（魔導書百科事典）</TM_OpenModGuide>
+  <TM_OpenModGuideDesc>すべてのクラス、呪文、武術技、召喚生物、ゴーレム、およびシステム解説を網羅した「A RimWorld of Magic」対話型ガイドを開きます。</TM_OpenModGuideDesc>
+</LanguageData>

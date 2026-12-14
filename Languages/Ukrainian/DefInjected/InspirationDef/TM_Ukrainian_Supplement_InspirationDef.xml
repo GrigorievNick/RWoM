@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EntertainAuraID.label>розважений</TM_EntertainAuraID.label>
+  <TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Приємно поспілкувався(-лася) з [RECIPIENT_nameDef].</li>
+  </TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+  <TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Приємно поспілкувався(-лася) з [INITIATOR_nameDef].</li>
+  </TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+  <TM_EntertainID.label>розважений</TM_EntertainID.label>
+  <TM_EntertainID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Розважав(-ла) [RECIPIENT_nameDef].</li>
+  </TM_EntertainID.logRulesInitiator.rulesStrings>
+  <TM_EntertainID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] розважив(-ла) мене.</li>
+  </TM_EntertainID.logRulesRecipient.rulesStrings>
+  <TM_MagicLore.label>обговорювали магічні теорії та практики</TM_MagicLore.label>
+  <TM_MagicLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Навчав(-ла) [RECIPIENT_nameDef] магії.</li>
+  </TM_MagicLore.logRulesInitiator.rulesStrings>
+  <TM_MagicLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Вивчав(-ла) магічні теорії у [INITIATOR_nameDef].</li>
+  </TM_MagicLore.logRulesRecipient.rulesStrings>
+  <TM_MightLore.label>обговорювали бойові прийоми</TM_MightLore.label>
+  <TM_MightLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Навчав(-ла) [RECIPIENT_nameDef] бойових прийомів.</li>
+  </TM_MightLore.logRulesInitiator.rulesStrings>
+  <TM_MightLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Відпрацьовував(-ла) бойові прийоми з [INITIATOR_nameDef].</li>
+  </TM_MightLore.logRulesRecipient.rulesStrings>
+  <TM_Speech_BestowMagic.label>промова дарування магії</TM_Speech_BestowMagic.label>
+  <TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;магію</li>
+    <li>speechtopic-&gt;мир через силу</li>
+    <li>speechtopic-&gt;магів</li>
+    <li>speechtopic-&gt;порядок</li>
+    <li>speechtopic-&gt;силу захищати</li>
+    <li>speechtopic-&gt;магію та магів</li>
+    <li>speechtopic-&gt;благословення магії</li>
+    <li>speechtopic-&gt;наступний етап еволюції людства</li>
+    <li>crazy-&gt;переможно вигукнув(-ла)</li>
+    <li>crazy-&gt;почав(-ла) скандувати</li>
+    <li>crazy-&gt;підніс(-есла) спів до небес</li>
+    <li>crazy-&gt;підбадьорливо поклав(-ла) руку на плече мага</li>
+    <li>crazy-&gt;героїчно усміхнувся(-лася)</li>
+    <li>crazy-&gt;розмахував(-ла) посохом</li>
+    <li>crazy-&gt;прошепотів(-ла) мантру</li>
+    <li>crazy-&gt;промовив(-ла) благословення</li>
+    <li>crazy-&gt;простягнув(-ла) руки до небес</li>
+    <li>doing-&gt;осягнення</li>
+    <li>doing-&gt;вивчення</li>
+    <li>doing-&gt;розуміння</li>
+    <li>doing-&gt;використання</li>
+    <li>doing-&gt;захист</li>
+    <li>doing-&gt;вивільнення</li>
+    <li>doing-&gt;підтримку</li>
+    <li>doing-&gt;здобуття</li>
+  </TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+  <TM_Speech_SeverMagic.label>промова відсікання магії</TM_Speech_SeverMagic.label>
+  <TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;магію</li>
+    <li>speechtopic-&gt;мир через силу</li>
+    <li>speechtopic-&gt;магів</li>
+    <li>speechtopic-&gt;хаос</li>
+    <li>speechtopic-&gt;спокусу влади</li>
+    <li>speechtopic-&gt;магію та магів</li>
+    <li>speechtopic-&gt;звабу магії</li>
+    <li>speechtopic-&gt;блукаючу біогенетичну пошесть</li>
+    <li>crazy-&gt;маніакально закричав(-ла)</li>
+    <li>crazy-&gt;почав(-ла) скандувати</li>
+    <li>crazy-&gt;підніс(-есла) спів до небес</li>
+    <li>crazy-&gt;плюнув(-ла) магові межи очі</li>
+    <li>crazy-&gt;зловісно захихотів(-ла)</li>
+    <li>crazy-&gt;розмахував(-ла) клинком</li>
+    <li>crazy-&gt;невпинно бурмотів(-ла)</li>
+    <li>crazy-&gt;зухвало вигукнув(-ла)</li>
+    <li>crazy-&gt;здригався(-лася) в судомах</li>
+    <li>doing-&gt;приборкання</li>
+    <li>doing-&gt;врівноваження</li>
+    <li>doing-&gt;пожертву заради подолання</li>
+    <li>doing-&gt;усунення спокуси</li>
+    <li>doing-&gt;стримування</li>
+    <li>doing-&gt;визволення від</li>
+    <li>doing-&gt;непохитний опір</li>
+    <li>doing-&gt;відкидання</li>
+  </TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+</LanguageData>

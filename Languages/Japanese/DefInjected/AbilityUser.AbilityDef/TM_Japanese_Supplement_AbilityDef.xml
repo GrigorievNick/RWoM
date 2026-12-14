@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Forge_Verb.description>魔導鍛冶炉でのアイテム複製に使用される対象指定機能。</Forge_Verb.description>
+  <Forge_Verb.label>魔導鍛冶炉の対象指定</Forge_Verb.label>
+  <TM_Artifact_TraitInfuse.description>封印された特性を人間型のポーンに注入する。</TM_Artifact_TraitInfuse.description>
+  <TM_Artifact_TraitInfuse.label>魂の注入</TM_Artifact_TraitInfuse.label>
+  <TM_Artifact_TraitThief.description>他のポーンから特性を奪い取る。</TM_Artifact_TraitThief.description>
+  <TM_Artifact_TraitThief.label>魂の捕食</TM_Artifact_TraitThief.label>
+</LanguageData>

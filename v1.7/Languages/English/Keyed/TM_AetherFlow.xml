@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>Enable Mana Currents, Aether Engineering &amp; Crystals update (Aether Flow)</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>Master switch for the Mana Currents &amp; Aether Engineering update. Turning this off completely disables planetary leylines, local 1:1 mana &amp; miasma currents, sculpture mana emission, aether walls, pumps, conduits, reservoirs, crystallizers, the Mana Crucible, mortar shells, and hides their research and build/crafting menus.</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>Physical 1:1 Cell Mana Depletion (mages consume ambient room mana when regenerating)</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>Standalone mana physics toggle (independent from AI Hard Mode). When off (default), room aether density scales mana regen smoothly without being consumed. When on, regenerating mana physically drains aether from the room down to 0% vacuum unless replenished by open air, Arcane Ducts, Aether Grates, Reservoirs, or magical sculptures.</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>Local Aether viscosity (syrupy resistance):</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>Controls how thick and syrupy ambient mana currents feel. Higher viscosity makes mana move more slowly and linger longer inside rooms and vortexes.</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>Local Aether density: {0}% (×{1} mana recovery)</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>Local Aether flow: {0}% (×{1} arcane efficiency)</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>Toggle Mana Flow &amp; Aether Impurity overlay.
+
+Displays live 1:1 viscous mana density, animated currents, dissolved miasmas, and arcane duct/wall shielding.</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>Toggle Planetary Leylines &amp; Aether Fronts overlay.
+
+Displays planetary Leyline rivers, Confluence nodes, and moving Mana Surge, Drain, and Storm fronts (with 72h forecast if an Aether Astrolabe is active).</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>stagnant</TM_AetherDir_Calm>
+  <TM_AetherDir_N>N</TM_AetherDir_N>
+  <TM_AetherDir_NE>NE</TM_AetherDir_NE>
+  <TM_AetherDir_E>E</TM_AetherDir_E>
+  <TM_AetherDir_SE>SE</TM_AetherDir_SE>
+  <TM_AetherDir_S>S</TM_AetherDir_S>
+  <TM_AetherDir_SW>SW</TM_AetherDir_SW>
+  <TM_AetherDir_W>W</TM_AetherDir_W>
+  <TM_AetherDir_NW>NW</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>Aether Currents · {0} (Ambient {1}%)</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>Leyline Confluence</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>Aether Calm</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>Leyline Stream</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>Flow &amp; Density</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>Impurities</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>Ducts &amp; Walls</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% Vacuum</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% Baseline</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ Surge</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>Aether Shielded Barrier (0% permeability)</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>Aether: {0}% (Anti-Magic Vacuum)</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>Aether: {0}% · Drift {1} c/s ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>Impurity: {0} ({1}%)</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>Arcane Duct (superconducting channel)</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>Aether Filter Grate (blocks harmful miasmas)</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>Planetary Leylines &amp; Aether Fronts</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>Ambient Aether: {0}% · Drift: {1} · Front: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>Topography: {0} (Leyline resonance {1}%)</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>Hover or select any planet tile to inspect Leyline strength and Aether Fronts.</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>Forecast: +{0}h ahead (via {1})</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>Calm Stream</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>Mana Surge Crest</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>Mana Drain Hollow</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>Arcane Cyclone</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>Miasma Plume</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0} forecast: an approaching {1} front will reach your colony within ~24 hours!</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>Aether resonance: +{0}%/s ambient mana emission</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>Aether resonance: +{0}%/s ambient mana &amp; +{1}%/s purifying Anima Grace</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>Aether Valve Open</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>Open or seal the Aether Filter Grate. When sealed, blocks 100% of mana and miasma currents just like an insulated anti-magic wall.</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>Purify Harmful Miasmas</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>When enabled, crystalline wards block Necrotic Miasma, Wild Aether, and Void Haze while allowing pure mana and Anima Grace to flow into your sanctum.</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>Valve: Open</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>Valve: Sealed (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>Miasma Filter: Active</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>Miasma Filter: Bypassed</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>Mode: Pressurize Forward</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>Mode: Anti-Magic Vacuum</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>Switch between Pressurize Forward (pumping dense mana into a sanctum or Arcane Duct up to 245%) and Anti-Magic Vacuum (evacuating all mana behind the pump down to 0% silence).</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · Intake: {1}% -&gt; Output: {2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>Mode: Auto-Buffer</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>Mode: Siphon &amp; Capture</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>Mode: Vent &amp; Release</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>Cycle reservoir mode:
+• Auto-Buffer: stores surplus mana during Surges (&gt;130%) and releases it during Drains (&lt;88%).
+• Siphon &amp; Capture: actively draws ambient mana and captures dissolved miasmas.
+• Vent &amp; Release: floods surrounding cells with stored mana and captured miasma.</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>Stored Aether: {0} / {1} ({2}%) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>Captured essence: {0} ({1} u)</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>Ambient Aether: {0}% · +24h: {1}% ({2}) · +48h: {3}% ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>Any (mana &amp; miasmas)</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>Pure mana only</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>All impurities (air scrub)</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>Necrotic miasma</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>Wild aether</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>Anima grace</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>Void haze</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>Pure Mana</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>Intake: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>Choose which mana or miasma fraction this pump extracts from the surrounding air and pushes into connected Aether Conduits.</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>Intake: {0} · Flow: {1}/s ({2} pipe nodes)</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>Selected fraction: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>Valve closed</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>Valve open · Discharging: {0} ({1}/s)</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>Valve open · Connected to conduit (idle)</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>Not connected to an Aether Conduit</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>Restrict which mana or miasma fraction this reservoir accepts from connected Aether Conduits.</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>Flush tank</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>Discard stored fluid so the reservoir can accept a different mana or miasma fraction.</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>Filter: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>Choose which incoming mana or miasma fraction this crystallizer condenses into solid crystals.</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>Reset chamber</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>Clear the partial condensation batch so another fluid type can enter.</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>Awaiting fluid from conduit · Filter: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>Condensing {0}: {1}% ({2}/{3}) · Filter: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>Pure Crystal (+300% speed)</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>Anima Crystal (+180% &amp; comfort)</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>Wild Crystal (+400% overclock)</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>Necrotic Crystal (+350% &amp; undead)</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>Void Crystal (+300% &amp; circles)</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>Fuel: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>Select which crystal type colonists load into this Mana Crucible. Switching fuel safely ejects any whole mismatched crystals.</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>Out of crystal fuel · Selected: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>Active: {0} · Work speed: +{1}% · Remaining: {2} d</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>Combat ability cooldown multiplier:</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>Scales cooldowns of all active combat spells and martial maneuvers (and synchronizes enemy AI combat casting cadence) without altering strategic rituals, crafting, global travel, or toggle stances. Default: 50%.</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>Silenced by disruptive Aether Resonance — cannot weave spells!</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>Local Aether depleted ({0}%) — step into fresh mana current to cast heavy spells</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>Aether pocket depleted ({0}%)!</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>Aether Silenced!</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>Aether Belt</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>Active crystal module: {0} ({1} charges left).
+
+Click to switch or load another Mana/Miasma Crystal (Pure = 110-HP shooting barrier, Wild = weapon overclock &amp; pocket detonation, Necrotic/Void = Inquisitor mana-burn &amp; spell silence on hit, Anima = field bio-regenerator).
+
+Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>Load crystal mode: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>Aura interference (non-gifted pawns only)</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>Module: {0} · Crystal charge: {1} · Barrier: {2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>Anti-magic dome offline (unpowered)</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>Anti-magic vacuum dome active ({0}m) · Draining {1} aether/step</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>Beam feed: {0} · Pressurized buffer: {1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

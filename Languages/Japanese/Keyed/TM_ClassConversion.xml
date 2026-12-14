@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConvertClassicClass>ベータ版成長システムへ変換</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>従来のクラス特性を対応する天職（ボケーション）へ置き換え、各系統を「健康」タブに表示します。既存のレベル、経験値、ポイント、習得済みアビリティはすべて維持されます。変換後はベータ版クラス成長設定が適用されます。続行しますか？</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>変換には、保存された成長データが一意に定まる対応クラスと、除去可能なクラス特性が必要です。</TM_ConvertClassicClassUnavailable>
+</LanguageData>

@@ -155,7 +155,18 @@ namespace TorannMagic.Golems
 
         public void RegenPowerSelf()
         {
-            AddEnergy(ChargePerHour / 2500f);
+            float baseStep = ChargePerHour / 2500f;
+            if (baseStep <= 0f) return;
+            float aetherMult = 1f;
+            if (parent != null && parent.Spawned && parent.Map != null)
+            {
+                var flow = AetherFlow.MapComponent_AetherFlow.For(parent.Map);
+                if (flow != null)
+                {
+                    aetherMult = flow.EvaluateOrConsumeStructureAetherFactor(parent.Position, baseStep * 0.035f);
+                }
+            }
+            AddEnergy(baseStep * aetherMult);
         }
 
         public override void PostDraw()
@@ -180,6 +191,14 @@ namespace TorannMagic.Golems
         {
             string text = "PowerBatteryStored".Translate() + ": " + StoredEnergy.ToString("F0") + " / " + StoredEnergyMax.ToString("F0") + " Wd";
             text += "\n" + "PowerBatteryEfficiency".Translate() + ": " + (ConversionEfficiency * 100f).ToString("F0") + "%";
+            if (parent != null && parent.Spawned && parent.Map != null)
+            {
+                var flow = AetherFlow.MapComponent_AetherFlow.For(parent.Map);
+                if (flow != null && flow.PreviewStructureAetherFactor(parent.Position, out int pct, out float eff))
+                {
+                    text += "\n" + "TM_AetherStructureInspect".Translate(pct, eff.ToString("F2"));
+                }
+            }
             return text;
         }
 

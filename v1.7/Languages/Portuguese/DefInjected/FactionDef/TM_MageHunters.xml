@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunters.label>caçadores de magos</TM_MageHunters.label>
+  <TM_MageHunters.description>Os caçadores de magos treinam para combater feiticeiros. As vanguardas com armadura de placas seguram a linha enquanto os batedores vestidos de cabedal perseguem a presa e os especialistas em supressão mantêm os magos sob pressão.</TM_MageHunters.description>
+  <TM_MageHunters.pawnSingular>caçador de magos</TM_MageHunters.pawnSingular>
+  <TM_MageHunters.pawnsPlural>caçadores de magos</TM_MageHunters.pawnsPlural>
+  <TM_MageHunters.leaderTitle>marechal da caça</TM_MageHunters.leaderTitle>
+</LanguageData>

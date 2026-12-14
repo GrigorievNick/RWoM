@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_BladePassage</defName>
     <label>blade passage</label>
-    <uiIconPath>UI/phased</uiIconPath>
+    <uiIconPath>UI/tm_bladepassage</uiIconPath>
     <description>Cross a clear path toward an enemy within 6/8/10 cells and strike once for 90% melee weapon damage. Requires an empty landing cell beside the target. Base stamina cost: 20%. Cooldown: 30 seconds. Base recovery: 1 second.</description>
     <staminaCost>0.20</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

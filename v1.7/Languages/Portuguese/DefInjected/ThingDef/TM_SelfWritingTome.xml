@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>tomo autoescritor</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Um livro encantado cuja pena consegue copiar, comparar e aperfeiçoar ideias. Instala-o num atril de cobre para ajudar na investigação.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>atril autoescritor</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Um atril de cobre que suporta um tomo autoescritor. Abastece-o com magicita bruta e coloca-o numa sala fechada com uma bancada de investigação adequada ao projeto atual da colónia. Livros diferentes guardados em estantes na mesma sala aceleram o seu trabalho, até cinco títulos. Apenas um atril pode investigar de cada vez.</TM_SelfWritingLectern.description>
+</LanguageData>

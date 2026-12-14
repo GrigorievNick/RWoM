@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>未完成の達人の典籍</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>昇華したメイジが自身の学派の知識を書き記し、『達人の典籍』へと仕上げることができる白紙の書物。</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>{0_label}を記す</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

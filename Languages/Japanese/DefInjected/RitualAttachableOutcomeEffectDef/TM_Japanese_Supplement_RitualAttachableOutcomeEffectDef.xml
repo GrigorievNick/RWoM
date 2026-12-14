@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RechargeMana.effectDesc>参加したすべてのメイジのマナを50〜100回復する。</TM_RechargeMana.effectDesc>
+  <TM_RechargeMana.label>マナ充填</TM_RechargeMana.label>
+  <TM_RechargeMana.letterInfoText>参加したすべてのメイジのマナが{AMOUNT}回復した。</TM_RechargeMana.letterInfoText>
+</LanguageData>

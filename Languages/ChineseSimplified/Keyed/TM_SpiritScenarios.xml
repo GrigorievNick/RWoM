@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritStartTitle>新生灵体</TM_SpiritStartTitle>
+  <TM_SpiritStartRequirement>此剧本以无形灵体开局，需要启用 RWoM 新版职业进阶（测试版）。请在开局前前往模组设置启用该选项，本剧本不会自动更改设置。所选角色会保留其身份与手动指派的职业，不会直接获得满级职业。</TM_SpiritStartRequirement>
+  <TM_SpiritStartReady>新版职业进阶已启用，可以继续开局。</TM_SpiritStartReady>
+  <TM_SpiritStartDisabled>游玩此剧本前，请先在 RWoM 设置中启用新版职业进阶。</TM_SpiritStartDisabled>
+  <TM_LoneSpiritStart>你没有肉身，也没有现成的躯壳。善用灵体能力、节省能量，在生者或死者之中寻找宿主吧。</TM_LoneSpiritStart>
+  <TM_GraveyardSpiritsStart>三道灵魂苏醒了。附近有三座敞开的坟墓与暴露在外的遗体。使用“灵体附身”选择躯壳吧——亡者之躯在被附身期间会重新活动，灵体离开后便会再次死去。</TM_GraveyardSpiritsStart>
+</LanguageData>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>秘術融合の適応</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>秘術で接合されたインプラントが生きた神経や組織へ馴染む際に生じる残留レイライン共鳴。外科手術の麻酔とは異なり、被施術者は意識を保ったまま即座に戦闘できる。</TM_ArcaneImplantAdaptationHD.description>
+  <TM_RunicMageArmHD.label>ルーン魔導義手</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>マジサイトの導管が刻まれた多関節義手。詠唱の印と武器の反動を安定させる。</TM_RunicMageArmHD.description>
+  <TM_AetherMageArmHD.label>エーテル魔導義手</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>マナウィーブとヒスイで精製された義手。内部のレイライン繊維が詠唱、武器の取り回し、武術の打撃を加速させる。</TM_AetherMageArmHD.description>
+  <TM_SovereignMageArmHD.label>至高のアルカレウム義手</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>共鳴するマナの唸りを宿すアルカレウム製の名匠義手。操作能力、呪文・技の回転率、秘術の威力、クールダウン無効化率を劇的に高める。</TM_SovereignMageArmHD.description>
+  <TM_RunicStriderLegHD.label>ルーンストライダー義足</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>マジサイト補助機構を備えた義足。バネのような歩幅の安定性と俊敏な足運びをもたらす。</TM_RunicStriderLegHD.description>
+  <TM_AetherStriderLegHD.label>エーテルストライダー義足</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>マナウィーブの緩衝機構を備えた秘術義足。重装鎧の負担を軽減しつつ、疾走速度と近接回避を高める。</TM_AetherStriderLegHD.description>
+  <TM_SovereignStriderLegHD.label>至高のストライダー義足</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>荒れた地形をも軽やかに滑走するアルカレウム懸架式義足。移動速度、回避反射、運搬重量、武術のスタミナ効率を高める。</TM_SovereignStriderLegHD.description>
+  <TM_ArcaneOculusHD.label>秘術の魔眼</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>真視のルーンを宿した多面カットの水晶義眼。遠距離命中率と魔法耐性を高め、周囲の透明化や影の幻術を見破る。</TM_ArcaneOculusHD.description>
+  <TM_SovereignOculusHD.label>至高の予見の魔眼</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>マナの奔流を直接知覚する星界宝玉の魔眼。卓越した視覚、戦闘精度、クラス習熟、広範囲の真視能力をもたらす。</TM_SovereignOculusHD.description>
+  <TM_RunicSpineHD.label>ルーン脊椎</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>肉体とサイオニックの活力を全身へ巡らせる付与魔術の脊柱。スタミナ上限と運搬力を拡張する。</TM_RunicSpineHD.description>
+  <TM_SovereignSpineHD.label>至高のレイライン脊椎</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>あらゆる神経経絡を大容量のスタミナおよびマナ貯蔵核へと繋ぐアルカレウム製の脊椎格子。</TM_SovereignSpineHD.description>
+  <TM_RunicHeartHD.label>ルーン・マナ心臓</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>心停止の危険なく酸素を含んだ血液と周囲のマナを循環させる水晶の人工心臓。</TM_RunicHeartHD.description>
+  <TM_LeylineHeartHD.label>レイライン・マナ心臓</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>惑星のレイラインと調和して脈動する至高のアルカレウム心核。最大マナを拡張し、マナ回復を加速させ、魔力衰弱を急速に浄化する。</TM_LeylineHeartHD.description>
+  <TM_AetherLungHD.label>エーテル肺</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>空気中の毒素や瘴気をろ過しつつ、武術のスタミナ消費を抑えるマナウィーブ製の呼吸器官。</TM_AetherLungHD.description>
+  <TM_AlchemicalLiverHD.label>錬金肝臓</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>血中の毒素、マナ酔い、さらにマナポーションやシリウムによる薬物耐性を中和する付与魔術の変成器官。</TM_AlchemicalLiverHD.description>
+  <TM_PurifierKidneyHD.label>浄化の腎臓</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>感染症に対する免疫反応を強化し、敵対的な魔法の悪影響を減衰させるルーンろ過器官。</TM_PurifierKidneyHD.description>
+</LanguageData>

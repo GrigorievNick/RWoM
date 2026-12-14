@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Berserk.baseInspectLine>精神状态：狂暴</TM_Berserk.baseInspectLine>
+  <TM_Berserk.label>狂暴</TM_Berserk.label>
+  <TM_Berserk.recoveryMessage>{0}的狂暴状态已经平息。</TM_Berserk.recoveryMessage>
+  <TM_PanicFlee.baseInspectLine>精神状态：恐慌逃窜</TM_PanicFlee.baseInspectLine>
+  <TM_PanicFlee.label>恐慌逃窜</TM_PanicFlee.label>
+  <TM_WanderConfused.baseInspectLine>精神状态：迷茫游荡</TM_WanderConfused.baseInspectLine>
+  <TM_WanderConfused.label>迷茫游荡</TM_WanderConfused.label>
+  <TM_WanderConfused.recoveryMessage>{0}不再迷茫了。</TM_WanderConfused.recoveryMessage>
+  <TM_WanderPsychotic.baseInspectLine>精神状态：精神错乱游荡</TM_WanderPsychotic.baseInspectLine>
+  <TM_WanderPsychotic.label>精神错乱游荡</TM_WanderPsychotic.label>
+  <TM_WanderPsychotic.recoveryMessage>{0}不再处于精神错乱的游荡状态。</TM_WanderPsychotic.recoveryMessage>
+  <TM_WanderSad.baseInspectLine>精神状态：悲伤游荡</TM_WanderSad.baseInspectLine>
+  <TM_WanderSad.label>悲伤游荡</TM_WanderSad.label>
+  <TM_WanderSad.recoveryMessage>{0}不再悲伤游荡了。</TM_WanderSad.recoveryMessage>
+</LanguageData>

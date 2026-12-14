@@ -31,6 +31,8 @@ namespace TorannMagic.ClassProgression
         private static string[] Options(string id) => id switch {
             SniperFoundation.Id => SniperChoices, BladeCareer.Id => BladeChoices, RangerCareer.Id => RangerChoices, ClassId => GladiatorChoices, _ => AdditionalMartialRegistry.ForId(id)?.Choices ?? System.Array.Empty<string>()
         };
+        internal static string ClassIdForBook(Thing book) => ClassFor(book);
+        internal static string[] ChoiceOptions(string id) => Options(id);
         private Thing Book => job.targetA.Thing;
         internal static bool Eligible(Pawn pawn, Thing book)
         {
@@ -39,8 +41,10 @@ namespace TorannMagic.ClassProgression
                 book.stackCount <= 0 || !book.def.destroyable || DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationWarrior") == null) return false;
             if (AdditionalMartialRegistry.ForBook(book.def.defName)?.SupportsBook(book.def) == false) return false;
             if (!ClassIdentity.TryGetState(pawn, out var state)) return ClassEnrollment.UnenrolledWarrior(pawn);
-            return state.Disciplines.Count == 0 && !ClassInitiation.HasLegacyClass(pawn)
-                && ((state.Vocation & Vocation.Warrior) != 0 || pawn.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy));
+            if (ClassInitiation.HasLegacyClass(pawn)) return false;
+            if (state.Disciplines.Count == 0)
+                return (state.Vocation & Vocation.Warrior) != 0 || pawn.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy);
+            return MulticlassSystem.CanUseCrossDomainMightBookWithGift(pawn, ClassFor(book));
         }
 
         internal static IEnumerable<FloatMenuOption> Choices(Pawn pawn, Thing book)
@@ -129,7 +133,30 @@ namespace TorannMagic.ClassProgression
             return options.Length != 0 && GrantFoundation(pawn,id,options[0],null);
         }
 
-        private static bool GrantFoundation(Pawn pawn, string id, string choice, Thing book)
+        internal static bool CanGrantMulticlassFoundation(Pawn pawn, string id, string choice)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed || string.IsNullOrEmpty(id) || !Options(id).Contains(choice))
+                return false;
+            if (ClassInitiation.HasLegacyClass(pawn)) return false;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || state.Find(id) != null) return false;
+            if (id == PsionicMartialPath.Career && !PsionicMartialPath.CanAwaken(pawn)) return false;
+            bool sniper = id == SniperFoundation.Id;
+            bool blade = id == BladeCareer.Id;
+            bool ranger = id == RangerCareer.Id;
+            var extra = AdditionalMartialRegistry.ForId(id);
+            var def = extra == null ? DefDatabase<TMAbilityDef>.GetNamedSilentFail(ranger ? "TM_RangerTraining" : blade ? "TM_BladeFocus" : sniper ? "TM_SniperFocus" : choice == Classic ? "TM_Sprint" : "TM_GladiatorManeuver") : null;
+            if ((extra == null && def == null) || (ranger && TorannMagicDefOf.TM_AnimalFriend == null) || (blade && DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_BladePassage") == null)) return false;
+            TM_PawnTracker.EnsureClassComps(pawn);
+            var might = pawn.GetCompAbilityUserMight();
+            if (might == null) return false;
+            if (extra != null && !extra.CanEnroll(might, choice)) return false;
+            return true;
+        }
+
+        internal static bool GrantMulticlassFoundation(Pawn pawn, string id, string choice)
+            => CanGrantMulticlassFoundation(pawn, id, choice) && GrantFoundation(pawn, id, choice, null, multiclass: true);
+
+        private static bool GrantFoundation(Pawn pawn, string id, string choice, Thing book, bool multiclass = false)
         {
             bool sniper = id == SniperFoundation.Id;
             bool blade = id == BladeCareer.Id;
@@ -139,7 +166,7 @@ namespace TorannMagic.ClassProgression
             if ((extra == null && def == null) || (ranger && TorannMagicDefOf.TM_AnimalFriend == null) || (blade && DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_BladePassage") == null)) return false;
             TM_PawnTracker.EnsureClassComps(pawn);
             var might = pawn.GetCompAbilityUserMight();
-            if (might == null || (book != null ? !Eligible(pawn,book) : !ClassEnrollment.HasNoPriorOwnership(pawn))) return false;
+            if (might == null || (!multiclass && (book != null ? !Eligible(pawn,book) : !ClassEnrollment.HasNoPriorOwnership(pawn)))) return false;
             if (extra != null && !extra.CanEnroll(might,choice)) return false;
             var existing = might.ExistingMightData;
             if (blade && existing != null)
@@ -172,7 +199,11 @@ namespace TorannMagic.ClassProgression
                 if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
             }
             if (comp.State == null) comp.BeginNewProgression(Vocation.Warrior);
-            if (!comp.State.ChooseMartialFoundation(id, choice == Options(id)[1]))
+            bool reforged = Options(id).Length > 1 && choice == Options(id)[1];
+            bool added = comp.State.Disciplines.Count == 0
+                ? comp.State.ChooseMartialFoundation(id, reforged)
+                : comp.State.TryAddMartialFoundation(id, reforged);
+            if (!added)
                 throw new System.InvalidOperationException("Martial initiation changed during payment");
             if (sniper)
             {
@@ -198,10 +229,7 @@ namespace TorannMagic.ClassProgression
             var chosenOwner = might.MightData.MightPowersG.FirstOrDefault(p => p.TMabilityDefs.Contains(def));
             if (chosenOwner != null) chosenOwner.learned = true;
             ClassEnrollment.ConsumePotentials(pawn);
-            var traits = pawn.story.traits;
-            var warrior = DefDatabase<TraitDef>.GetNamed("TM_VocationWarrior");
-            foreach (var old in traits.allTraits.Where(t => t.def != warrior && t.def.defName.StartsWith("TM_Vocation")).ToList()) traits.RemoveTrait(old);
-            if (!traits.HasTrait(warrior)) traits.GainTrait(new Trait(warrior));
+            ClassEnrollment.SyncVocationTrait(pawn, comp.State.Vocation);
             // The GainTrait hook usually syncs the class genes, but a pawn that
             // already carries the vocation trait fires no event on re-rolls:
             // sync explicitly so the chosen martial class consumes its latent

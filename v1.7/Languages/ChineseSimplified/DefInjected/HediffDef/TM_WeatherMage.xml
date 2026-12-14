@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>天穹共鸣</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>气象法师与头顶苍穹的感应：地下幽闭的石顶会压抑其专注，而自然的风雨降水与魔法天象则会令其步伐轻快、法力充盈。</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>穹顶压抑</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>晴空平和</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>活络天象</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>清爽顺风</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>“晴空万里”唤来的清爽微风加快了室外移动速度。</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>甘霖赐福</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>滋养万物的魔法甘霖润泽作物并提高采收产量。</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>和煦暖风</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>温和的暖流令室外劳作的双手灵巧、步伐轻快。</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>刺骨逆风</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>凛冽的迎面狂风吹袭暴露在室外的敌人，迟滞其推进并扰乱远程瞄准。</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>极光共鸣</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>谐律天光敏锐了心灵与奥术感知。</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>极光眩目</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>变幻流转的天光帷幕干扰了室外敌人的瞄准。</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

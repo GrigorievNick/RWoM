@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Aspect_AzulaBlueFlame.label>アズーラの蒼炎</TM_Aspect_AzulaBlueFlame.label>
+  <TM_Aspect_AzulaBlueFlame.description>秘術および炎魔術のオーラ波長を精錬し、苛烈なコバルトサファイアの蒼炎へと変える。</TM_Aspect_AzulaBlueFlame.description>
+  <TM_Aspect_NecroGhostfire.label>幻影の死霊炎</TM_Aspect_NecroGhostfire.label>
+  <TM_Aspect_NecroGhostfire.description>呪文、魔法陣、アバターの輝きに、妖しく淡いエメラルド色の幽冥火を宿らせる。</TM_Aspect_NecroGhostfire.description>
+  <TM_Aspect_CrimsonLightning.label>深紅の雷嵐</TM_Aspect_CrimsonLightning.label>
+  <TM_Aspect_CrimsonLightning.description>詠唱の印章、飛翔体、着弾の閃光に、荒れ狂う真紅の電弧を奔らせる。</TM_Aspect_CrimsonLightning.description>
+  <TM_Aspect_GoldenFrost.label>陽光の金霜</TM_Aspect_GoldenFrost.label>
+  <TM_Aspect_GoldenFrost.description>氷晶の破片と魔法陣の印章を、まばゆい琥珀金の輝きへと変成させる。</TM_Aspect_GoldenFrost.description>
+  <TM_Aspect_StarlightArcane.label>星界の煌めき</TM_Aspect_StarlightArcane.label>
+  <TM_Aspect_StarlightArcane.description>呪文の術式と飛翔の軌跡を、紫藍に輝く星界のきらめきで包み込む。</TM_Aspect_StarlightArcane.description>
+  <TM_Aspect_EmeraldStorm.label>翡翠の疾風</TM_Aspect_EmeraldStorm.label>
+  <TM_Aspect_EmeraldStorm.description>魔力の放出と印章に、澄み切った翡翠色の風の輝きを吹き込む。</TM_Aspect_EmeraldStorm.description>
+</LanguageData>

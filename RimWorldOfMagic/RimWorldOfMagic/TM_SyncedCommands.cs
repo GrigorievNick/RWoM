@@ -189,6 +189,20 @@ namespace TorannMagic
             ClassTomeQuestOffer.RequestEncounter(pawn, profileId, rift);
         }
 
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void RespecSkillPoints(Pawn pawn, bool magic)
+        {
+            if (pawn == null) return;
+            if (TM_SkillPointRespec.TryRespec(pawn, magic, out int refunded) && pawn.Faction == Faction.OfPlayer)
+            {
+                string branch = (magic ? "TM_Header" : "TM_HeaderMight").Translate().ToString();
+                string msg = LanguageDatabase.activeLanguage != null && "TM_Respec_DoneMessage".CanTranslate()
+                    ? "TM_Respec_DoneMessage".Translate(pawn.LabelShortCap, refunded, branch).ToString()
+                    : $"{pawn.LabelShortCap}: refunded {refunded} {branch} skill points.";
+                Messages.Message(msg, pawn, MessageTypeDefOf.PositiveEvent, historical: false);
+            }
+        }
+
         // ==================== SUPPORT CLASS SPECIALIZATIONS ====================
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -475,6 +489,12 @@ namespace TorannMagic
         public static void AwakenDualShadow(Pawn pawn, Thing circle)
         {
             ClassProgression.CombatClassModernization.TryAwakenDualShadow(pawn, circle);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void PerformMulticlassCircleRitual(Pawn pawn, Thing circle, Thing book, string targetKey, int choiceIndex)
+        {
+            ClassProgression.MulticlassSystem.TryPerformCircleRitual(pawn, circle, book, targetKey, choiceIndex);
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]

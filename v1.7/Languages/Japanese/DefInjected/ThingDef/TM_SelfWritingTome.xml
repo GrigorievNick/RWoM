@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>自動筆記の典籍</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>羽ペンが自ら着想を書き写し、照合し、洗練させる魔法の書物。銅製の書見台に据え付けることで研究を補助させられる。</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>自動筆記の書見台</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>『自動筆記の典籍』を据え付けた銅製の書見台。未加工マジサイトを補給し、コロニーの現在の研究プロジェクトに適した研究卓がある部屋に設置する。同じ部屋の本棚に異なる書物が保管されていると最大5種類まで作業が加速する。同時に研究を行える書見台は1基のみ。</TM_SelfWritingLectern.description>
+</LanguageData>

@@ -118,6 +118,29 @@ namespace TorannMagic.TMDefs
             "TM_SuppressiveAura", "TM_Nightshade", "TM_SpiritOfLight"
         };
 
+        private static readonly HashSet<string> TacticalCombatMobility = new HashSet<string>
+        {
+            "TM_Blink", "TM_ShadowWalk", "TM_Transpose", "TM_FoldReality"
+        };
+
+        private static readonly HashSet<string> StrategicNonCombatManual = new HashSet<string>
+        {
+            "TM_Summon", "TM_PoisonTrap", "TM_RangerSafeTrail",
+            "TM_Branding", "TM_SiphonBrand", "TM_FitnessBrand", "TM_EmotionBrand",
+            "TM_VitalityBrand", "TM_ProtectionBrand", "TM_AwarenessBrand", "TM_DispelBranding",
+            "TM_Golemancy", "TM_CreateGolem"
+        };
+
+        public static bool IsNonCombatForCooldown(TMAbilityDef def)
+        {
+            if (def == null || string.IsNullOrEmpty(def.defName)) return true;
+            string baseName = BaseName(def.defName);
+            if (MaintainedNoAutocast.Contains(baseName)) return true;
+            if (StrategicNonCombatManual.Contains(baseName)) return true;
+            if (UtilityNoAI.Contains(baseName) && !TacticalCombatMobility.Contains(baseName)) return true;
+            return false;
+        }
+
         public static bool IsManualOnly(TMAbilityDef def)
         {
             return def != null && NoAutocast.Contains(BaseName(def.defName));
@@ -282,6 +305,21 @@ namespace TorannMagic.TMDefs
                 ac.minRange = 4f;
                 ac.maxRange = 40f;
                 ac.advancedConditionDefs = new List<string> { "TM_3EnemiesWithin6Cells" };
+            }
+            else if (baseName == "TM_Extinguish")
+            {
+                ac.type = AutocastType.OnCell;
+                ac.targetType = "LocalTargetInfo";
+                ac.drafted = true;
+                ac.undrafted = true;
+                ac.AIUsable = false;
+                ac.targetFriendly = true;
+                ac.targetNeutral = true;
+                ac.targetEnemy = true;
+                ac.targetNoFaction = true;
+                ac.includeSelf = true;
+                ac.requiresLoS = true;
+                ac.maxRange = def.MainVerb != null && def.MainVerb.range > 0f ? def.MainVerb.range : 35f;
             }
             else if (UtilityNoAI.Contains(baseName))
             {

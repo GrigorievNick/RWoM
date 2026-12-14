@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowMagic.comps.1.label>道德指引者在场</TM_BestowMagic.comps.1.label>
+  <TM_BestowMagic.comps.2.label>参与人数</TM_BestowMagic.comps.2.label>
+  <TM_BestowMagic.comps.3.expectedThingLabelTip>祭坛或文化象征</TM_BestowMagic.comps.3.expectedThingLabelTip>
+  <TM_BestowMagic.comps.3.label>始于祭坛或文化象征</TM_BestowMagic.comps.3.label>
+  <TM_BestowMagic.comps.4.label>房间观感</TM_BestowMagic.comps.4.label>
+  <TM_BestowMagic.description>旁观的奴隶将获得100%压制。根据仪式质量，参与者将在{MOODDAYS}天内获得{MINMOOD}至{MAXMOOD}的心情修正。</TM_BestowMagic.description>
+  <TM_BestowMagic.outcomeChances.0.description>{0}搞砸了。寻虚者未能建立起魔法连接。</TM_BestowMagic.outcomeChances.0.description>
+  <TM_BestowMagic.outcomeChances.0.label>失败</TM_BestowMagic.outcomeChances.0.label>
+  <TM_BestowMagic.outcomeChances.1.description>{0}圆满成功。寻虚者成功赐下了魔法火花。</TM_BestowMagic.outcomeChances.1.description>
+  <TM_BestowMagic.outcomeChances.1.label>成功</TM_BestowMagic.outcomeChances.1.label>
+  <TM_BestowMagic.outcomeChances.2.description>{0}完美无瑕——庄严的典礼重申了我们的信仰，赐下了魔法天赋并带来了启迪幻象。</TM_BestowMagic.outcomeChances.2.description>
+  <TM_BestowMagic.outcomeChances.2.label>启迪</TM_BestowMagic.outcomeChances.2.label>
+  <TM_BestowMagicClass.comps.1.label>道德指引者在场</TM_BestowMagicClass.comps.1.label>
+  <TM_BestowMagicClass.comps.2.label>参与人数</TM_BestowMagicClass.comps.2.label>
+  <TM_BestowMagicClass.comps.3.expectedThingLabelTip>祭坛或文化象征</TM_BestowMagicClass.comps.3.expectedThingLabelTip>
+  <TM_BestowMagicClass.comps.3.label>始于祭坛或文化象征</TM_BestowMagicClass.comps.3.label>
+  <TM_BestowMagicClass.comps.4.label>房间观感</TM_BestowMagicClass.comps.4.label>
+  <TM_BestowMagicClass.description>旁观的奴隶将获得100%压制。根据仪式质量，参与者将在{MOODDAYS}天内获得{MINMOOD}至{MAXMOOD}的心情修正。</TM_BestowMagicClass.description>
+  <TM_BestowMagicClass.outcomeChances.0.description>{0}虽然完成了，但平淡乏味，缺乏真正的情感共鸣与魔力气势。</TM_BestowMagicClass.outcomeChances.0.description>
+  <TM_BestowMagicClass.outcomeChances.0.label>平淡</TM_BestowMagicClass.outcomeChances.0.label>
+  <TM_BestowMagicClass.outcomeChances.1.description>{0}顺利成功。一名天赋异禀的同伴迈出了重要一步，将成为殖民地更加强大的助力。</TM_BestowMagicClass.outcomeChances.1.description>
+  <TM_BestowMagicClass.outcomeChances.1.label>鼓舞</TM_BestowMagicClass.outcomeChances.1.label>
+  <TM_BestowMagicClass.outcomeChances.2.description>{0}振奋人心——在奥术与情感能量交织的壮丽奇观中，殖民地又迎来了一位强大的法师。</TM_BestowMagicClass.outcomeChances.2.description>
+  <TM_BestowMagicClass.outcomeChances.2.label>激昂</TM_BestowMagicClass.outcomeChances.2.label>
+  <TM_SeverMagic.comps.1.label>道德指引者在场</TM_SeverMagic.comps.1.label>
+  <TM_SeverMagic.comps.2.label>参与人数</TM_SeverMagic.comps.2.label>
+  <TM_SeverMagic.comps.3.expectedThingLabelTip>祭坛或文化象征</TM_SeverMagic.comps.3.expectedThingLabelTip>
+  <TM_SeverMagic.comps.3.label>始于祭坛或文化象征</TM_SeverMagic.comps.3.label>
+  <TM_SeverMagic.comps.4.label>房间观感</TM_SeverMagic.comps.4.label>
+  <TM_SeverMagic.description>旁观的奴隶将获得100%压制。根据仪式质量，参与者将在{MOODDAYS}天内获得{MINMOOD}至{MAXMOOD}的心情修正。</TM_SeverMagic.description>
+  <TM_SeverMagic.outcomeChances.0.description>{0}搞砸了。受术法师在恐惧与绝望中发动了反击。</TM_SeverMagic.outcomeChances.0.description>
+  <TM_SeverMagic.outcomeChances.0.label>拙劣</TM_SeverMagic.outcomeChances.0.label>
+  <TM_SeverMagic.outcomeChances.1.description>{0}酿成了致命惨剧。仪式的本意是剥夺法师的魔力，而非夺走其性命。</TM_SeverMagic.outcomeChances.1.description>
+  <TM_SeverMagic.outcomeChances.1.label>致命</TM_SeverMagic.outcomeChances.1.label>
+  <TM_SeverMagic.outcomeChances.2.description>{0}顺利成功。寻虚者有效地斩断了该法师的魔力。</TM_SeverMagic.outcomeChances.2.description>
+  <TM_SeverMagic.outcomeChances.2.label>成功</TM_SeverMagic.outcomeChances.2.label>
+  <TM_SeverMagic.outcomeChances.3.description>{0}完美无瑕——庄严的典礼为受术者带来了怜悯与解脱。</TM_SeverMagic.outcomeChances.3.description>
+  <TM_SeverMagic.outcomeChances.3.label>完美</TM_SeverMagic.outcomeChances.3.label>
+</LanguageData>

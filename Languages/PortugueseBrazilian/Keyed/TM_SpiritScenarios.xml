@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritStartTitle>Uma nova existência</TM_SpiritStartTitle>
+  <TM_SpiritStartRequirement>Este cenário começa com espíritos etéreos e exige a progressão de classe beta do RWoM. Ative-a nas configurações do mod antes de iniciar. Este cenário não altera essa configuração automaticamente. Seus personagens escolhidos mantêm suas identidades e quaisquer classes atribuídas deliberadamente; nenhuma classe totalmente treinada é concedida.</TM_SpiritStartRequirement>
+  <TM_SpiritStartReady>A progressão de classe beta está ativada. Você pode continuar.</TM_SpiritStartReady>
+  <TM_SpiritStartDisabled>Ative a progressão de classe beta nas configurações do RWoM para jogar este cenário.</TM_SpiritStartDisabled>
+  <TM_LoneSpiritStart>Você não tem corpo nem receptáculo preparado. Use suas habilidades espirituais, preserve sua energia e encontre um hospedeiro entre os vivos ou os mortos.</TM_LoneSpiritStart>
+  <TM_GraveyardSpiritsStart>Três almas despertaram. Três covas abertas e corpos expostos jazem por perto. Use Possessão Espiritual para escolher um receptáculo. Um corpo morto é animado enquanto ocupado e morre novamente quando seu espírito o deixa.</TM_GraveyardSpiritsStart>
+</LanguageData>

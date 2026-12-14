@@ -2,7 +2,7 @@
 <Defs>
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_ApothecaryAntitoxin</defName><label>Antitoxin</label><description>Reduce food poisoning by 20% on contact. Once per illness. Costs 20% of maximum herbs. Cooldown 40 seconds.</description>
-    <uiIconPath>UI/health-capsule</uiIconPath><abilityClass>TorannMagic.ClassProgression.ApothecaryAntitoxinAbility</abilityClass>
+    <uiIconPath>UI/tm_apothecaryantitoxin</uiIconPath><abilityClass>TorannMagic.ClassProgression.ApothecaryAntitoxinAbility</abilityClass>
     <staminaCost>0</staminaCost><requiredHediff>TM_ApothecaryHerbsHD</requiredHediff><hediffCost>20</hediffCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_ApothecaryAntitoxin</verbClass>
@@ -21,7 +21,7 @@
   </TorannMagic.TMAbilityDef>
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_ApothecaryGoldenHour</defName><label>Golden Hour kit</label><description>Stand still and treat up to four allies within eight cells for 20 seconds. Heal up to 20 points of recent wounds per ally and halve bleeding. Costs 60% herbs and four herbal medicines carried or within reach. Cooldown two days.</description>
-    <uiIconPath>UI/health-capsule</uiIconPath><abilityClass>TorannMagic.ClassProgression.ApothecaryKitAbility</abilityClass>
+    <uiIconPath>UI/tm_apothecarygoldenhour</uiIconPath><abilityClass>TorannMagic.ClassProgression.ApothecaryKitAbility</abilityClass>
     <staminaCost>0</staminaCost><requiredHediff>TM_ApothecaryHerbsHD</requiredHediff><hediffCost>60</hediffCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_ApothecaryKit</verbClass>

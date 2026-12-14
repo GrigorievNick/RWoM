@@ -148,7 +148,7 @@ Drafted: uses an internal focus-LED to fire micro lasers at the technomancers ta
  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_TechnoTurret</defName>
     <label>Mark-IV Turret</label>
-    <uiIconPath>Other/TechnoTurret</uiIconPath>
+    <uiIconPath>UI/tm_technoturret</uiIconPath>
     <description>Deploys and establishes a neural link to the Mark-IV turret. The Mark-IV is remotely controlled by the caster. Rockets and mortars consume mana per shot.
 
 The Mark-IV will automatically miniaturize itself when it takes critical damage and can cause neural feedback to the technomancer controlling the system.</description>
@@ -246,7 +246,7 @@ The Mark-IV will automatically miniaturize itself when it takes critical damage 
  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
     <defName>TM_TechnoWeapon</defName>
     <label>Engineer Weapon</label>
-    <uiIconPath>Items/weapons/technoweapon</uiIconPath>
+    <uiIconPath>UI/tm_technoweapon</uiIconPath>
     <description>The technomancer applies their knowledge of engineering and magic to create a modified version of an existing weapon.  This weapon is molded out of raw mana and physically anchored to the technomancer as an extension of their body.
 Because of this, the weapon will disintegrate if separated from the technomancer.  This weapon will be automatically equipped by the technomancer once created.
 

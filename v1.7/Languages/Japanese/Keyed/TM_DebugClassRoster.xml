@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RosterPreferred>全クラス（新基礎システムを優先）</TM_RosterPreferred>
+  <TM_RosterFoundations>新基礎システムのみ</TM_RosterFoundations>
+  <TM_RosterClassicNative>標準クラシック（旧方式を維持）</TM_RosterClassicNative>
+  <TM_RosterMigration>標準クラシック（ロード時の変換を許可）</TM_RosterMigration>
+  <TM_RosterAddons>クラシック追加クラス（Kureを含む）</TM_RosterAddons>
+  <TM_RosterReport>クラス名簿生成: {1}人中{0}人の入植者を生成しました。各クラスの詳細はログを確認してください。</TM_RosterReport>
+</LanguageData>

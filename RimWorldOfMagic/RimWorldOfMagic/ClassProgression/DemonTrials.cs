@@ -18,7 +18,8 @@ namespace TorannMagic.ClassProgression
         static DisciplineProgress Owned(Pawn caster, string profile, bool mastery, AbilityUser.AbilityDef ability, Pawn body = null, Map fieldMap = null)
         {
             if (caster == null || caster.Dead || (fieldMap == null && (body ?? caster).Spawned != true) || caster.Faction == null || caster.story?.traits?.HasTrait(TorannMagicDefOf.Faceless) == true
-                || !ClassIdentity.TryGetState(caster, out var state) || (state.Vocation & Vocation.Mage) == 0 || state.Disciplines.Count != 1) return null;
+                || !ClassIdentity.TryGetState(caster, out var state) || (state.Vocation & Vocation.Mage) == 0
+                || (state.Find("rwom.warlock") != null && state.Find("rwom.succubus") != null)) return null;
             if (ClassIdentity.Profile(profile)?.domain != DisciplineDomain.Magic) return null;
             var path = state.Find(profile);
             if (path?.Domain != DisciplineDomain.Magic || path.Stage != (mastery ? InitiationStage.Adept : InitiationStage.Foundation) || path.CompletedTrials.Contains(Trial(profile, mastery))) return null;

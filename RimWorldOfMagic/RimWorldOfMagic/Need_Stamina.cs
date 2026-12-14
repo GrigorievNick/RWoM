@@ -198,6 +198,7 @@ namespace TorannMagic
                         }
                     }
                     amount = RoyaltyResourceRecovery.Gain(pawn, amount);
+                    amount *= AetherFlow.AetherTacticalCombatUtility.GetFighterAetherStaminaRegenFactor(pawn);
                     this.modifiedStaminaGain = amount - this.baseStaminaGain;
                     // Upkeep can reduce capacity between need ticks (e.g. a new animal bond).
                     // Clamp the excess once, before applying the ordinary regeneration rate.

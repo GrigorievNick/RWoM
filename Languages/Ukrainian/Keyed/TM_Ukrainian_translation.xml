@@ -735,11 +735,11 @@
 Рівень 3: може викликати героїчне натхнення для занять магією або могутністю.</TM_Inspire_ver_desc>
   <TM_Inspire_pwr_desc>Збільшує, як часто бард буде намагатися надихнути колег-колоністів.</TM_Inspire_pwr_desc>
   <TM_Lullaby_eff_desc>Знижує витрати мани на колискову на 8% за кожне очко навички.</TM_Lullaby_eff_desc>
-  <TM_Lullaby_pwr_desc>Increases chance lullaby is effective by 10% per skill point.
-Level 0: 40%
-Level 1: 50%
-Level 2: 60%
-Level 3: 70%</TM_Lullaby_pwr_desc>
+  <TM_Lullaby_pwr_desc>Підвищує шанс успішної дії колискової на 10% за кожне очко навички.
+Рівень 0: 40%
+Рівень 1: 50%
+Рівень 2: 60%
+Рівень 3: 70%</TM_Lullaby_pwr_desc>
   <TM_Lullaby_ver_desc>Колискова знижує свідомість діючих пішаків-спрацьовує навіть у тому випадку, якщо колискова пручалася.
 Рівень 0: N / A
 Рівень 1: -10% свідомості
@@ -1636,7 +1636,7 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
 Рівень 1: 15%
 Рівень 2: 30%
 Рівень 3: 45%</TM_Spite_ver_desc>
-  <TM_LifeSteal_pwr_desc>Melee attacks life steal 15% of the damage dealt; each skill level increases the amount by 2%</TM_LifeSteal_pwr_desc>
+  <TM_LifeSteal_pwr_desc>Атаки ближнього бою відновлюють здоров'я в обсязі 15% від завданої шкоди; кожен рівень навички збільшує цей показник на 2%</TM_LifeSteal_pwr_desc>
   <TM_LifeSteal_eff_desc>Краде витривалість і породжує ненависть пропорційно завданої шкоди.
 Рівень 0: 0%
 Рівень 1: 5%

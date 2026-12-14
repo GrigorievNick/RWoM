@@ -6,7 +6,7 @@
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_Chi</defName>
     <label>Ch'i</label>
-    <uiIconPath>UI/ChiBurst</uiIconPath>
+    <uiIconPath>UI/tm_chi</uiIconPath>
     <description>Ch'i, or spirit, is the life force that resides in all living things. Monks cultivate and harness this force to perform their art. Balancing the rhythm and flow of Ch'i takes time and is generally gained through dedicated meditation.</description>
     <staminaCost>0.00</staminaCost>
 	<shouldInitialize>false</shouldInitialize>

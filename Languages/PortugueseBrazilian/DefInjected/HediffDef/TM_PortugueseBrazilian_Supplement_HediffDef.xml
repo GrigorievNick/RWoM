@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Blizzard.comps.1.oldLabel>cicatriz de nevasca</Blizzard.comps.1.oldLabel>
+  <Blizzard.labelNounPretty>{0} em {1}</Blizzard.labelNounPretty>
+  <FrostRay.comps.1.oldLabel>queimadura de frio</FrostRay.comps.1.oldLabel>
+  <FrostRay.labelNounPretty>{0} em {1}</FrostRay.labelNounPretty>
+  <Iceshard.comps.1.oldLabel>cicatriz gélida</Iceshard.comps.1.oldLabel>
+  <Iceshard.labelNounPretty>{0} em {1}</Iceshard.labelNounPretty>
+  <ManaPotionTolerance.stages.0.label>pequena</ManaPotionTolerance.stages.0.label>
+  <ManaPotionTolerance.stages.1.label>leve</ManaPotionTolerance.stages.1.label>
+  <ManaPotionTolerance.stages.2.label>moderada</ManaPotionTolerance.stages.2.label>
+  <ManaPotionTolerance.stages.3.label>alta</ManaPotionTolerance.stages.3.label>
+  <Snowball.comps.1.oldLabel>cicatriz de congelamento</Snowball.comps.1.oldLabel>
+  <Snowball.labelNounPretty>{0} em {1}</Snowball.labelNounPretty>
+  <TM_ArcaneHD.labelNounPretty>{0} em {1}</TM_ArcaneHD.labelNounPretty>
+  <TM_BitAssistHD.description>Assistência fornecida pelo Tecnobit.</TM_BitAssistHD.description>
+  <TM_BitAssistHD.label>assistência do bit</TM_BitAssistHD.label>
+  <TM_BitAssistHD.stages.0.label>I</TM_BitAssistHD.stages.0.label>
+  <TM_BitAssistHD.stages.1.label>II</TM_BitAssistHD.stages.1.label>
+  <TM_BitAssistHD.stages.10.label>XI</TM_BitAssistHD.stages.10.label>
+  <TM_BitAssistHD.stages.11.label>XII</TM_BitAssistHD.stages.11.label>
+  <TM_BitAssistHD.stages.12.label>XIII</TM_BitAssistHD.stages.12.label>
+  <TM_BitAssistHD.stages.13.label>XIV</TM_BitAssistHD.stages.13.label>
+  <TM_BitAssistHD.stages.14.label>XV</TM_BitAssistHD.stages.14.label>
+  <TM_BitAssistHD.stages.2.label>III</TM_BitAssistHD.stages.2.label>
+  <TM_BitAssistHD.stages.3.label>IV</TM_BitAssistHD.stages.3.label>
+  <TM_BitAssistHD.stages.4.label>V</TM_BitAssistHD.stages.4.label>
+  <TM_BitAssistHD.stages.5.label>VI</TM_BitAssistHD.stages.5.label>
+  <TM_BitAssistHD.stages.6.label>VII</TM_BitAssistHD.stages.6.label>
+  <TM_BitAssistHD.stages.7.label>VIII</TM_BitAssistHD.stages.7.label>
+  <TM_BitAssistHD.stages.8.label>IX</TM_BitAssistHD.stages.8.label>
+  <TM_BitAssistHD.stages.9.label>X</TM_BitAssistHD.stages.9.label>
+  <TM_BlazingPowerHD.comps.1.oldLabel>queimadura radiante</TM_BlazingPowerHD.comps.1.oldLabel>
+  <TM_BlazingPowerHD.labelNounPretty>{0} em {1}</TM_BlazingPowerHD.labelNounPretty>
+  <TM_BloodyCutHD.labelNounPretty>{0} em {1}</TM_BloodyCutHD.labelNounPretty>
+  <TM_ChiBurnHD.labelNounPretty>{0} em {1}</TM_ChiBurnHD.labelNounPretty>
+  <TM_ChiFistHD.labelNounPretty>{0} em {1}</TM_ChiFistHD.labelNounPretty>
+  <TM_DeathBoltHD.comps.1.oldLabel>derretido</TM_DeathBoltHD.comps.1.oldLabel>
+  <TM_DeathBoltHD.comps.1.permanentLabel>derretido</TM_DeathBoltHD.comps.1.permanentLabel>
+  <TM_DecayDamage.comps.1.permanentLabel>sem vida</TM_DecayDamage.comps.1.permanentLabel>
+  <TM_DecayDamage.labelNounPretty>{0} em {1}</TM_DecayDamage.labelNounPretty>
+  <TM_DisablingBlowHD.labelNounPretty>{0} em {1}</TM_DisablingBlowHD.labelNounPretty>
+  <TM_DisablingShot_HD.comps.2.oldLabel>ferimento a bala</TM_DisablingShot_HD.comps.2.oldLabel>
+  <TM_DisablingShot_HD.labelNounPretty>{0} em {1}</TM_DisablingShot_HD.labelNounPretty>
+  <TM_Dismember.labelNounPretty>{0} em {1}</TM_Dismember.labelNounPretty>
+  <TM_Firebolt.comps.1.oldLabel>queimadura</TM_Firebolt.comps.1.oldLabel>
+  <TM_Firebolt.labelNounPretty>{0} em {1}</TM_Firebolt.labelNounPretty>
+  <TM_Frozen.comps.1.permanentLabel>queimadura de frio</TM_Frozen.comps.1.permanentLabel>
+  <TM_Frozen.labelNounPretty>{0} em {1}</TM_Frozen.labelNounPretty>
+  <TM_GrapplingHook.comps.2.oldLabel>laceração</TM_GrapplingHook.comps.2.oldLabel>
+  <TM_GrapplingHook.labelNounPretty>{0} em {1}</TM_GrapplingHook.labelNounPretty>
+  <TM_HealingFatigueHD.description>Curas mágicas repetidas saturaram o corpo deste peão com mana residual. Novas curas mágicas diretas são significativamente menos eficazes até a fadiga diminuir; cuidados médicos convencionais não são afetados.</TM_HealingFatigueHD.description>
+  <TM_HealingFatigueHD.label>fadiga de cura mágica</TM_HealingFatigueHD.label>
+  <TM_HealingFatigueHD.stages.0.label>leve</TM_HealingFatigueHD.stages.0.label>
+  <TM_HealingFatigueHD.stages.1.label>moderada</TM_HealingFatigueHD.stages.1.label>
+  <TM_HealingFatigueHD.stages.2.label>saturada</TM_HealingFatigueHD.stages.2.label>
+  <TM_Holy.comps.1.oldLabel>marca sagrada</TM_Holy.comps.1.oldLabel>
+  <TM_Holy.labelNounPretty>{0} em {1}</TM_Holy.labelNounPretty>
+  <TM_LightDD.labelNounPretty>{0} em {1}</TM_LightDD.labelNounPretty>
+  <TM_Lightning.comps.1.oldLabel>queimadura elétrica</TM_Lightning.comps.1.oldLabel>
+  <TM_Lightning.labelNounPretty>{0} em {1}</TM_Lightning.labelNounPretty>
+  <TM_LightningCloud.comps.1.oldLabel>cicatriz de raio</TM_LightningCloud.comps.1.oldLabel>
+  <TM_LightningCloud.labelNounPretty>{0} em {1}</TM_LightningCloud.labelNounPretty>
+  <TM_MagicMissile.comps.1.oldLabel>queimadura arcana</TM_MagicMissile.comps.1.oldLabel>
+  <TM_MagicMissile.labelNounPretty>{0} em {1}</TM_MagicMissile.labelNounPretty>
+  <TM_ManaMine.comps.1.oldLabel>cicatriz de explosão de mana</TM_ManaMine.comps.1.oldLabel>
+  <TM_ManaMine.labelNounPretty>{0} em {1}</TM_ManaMine.labelNounPretty>
+  <TM_NanoStimulantHD.description>Estimulante de aprimoramento de combate; seguido por um breve período de abstinência.</TM_NanoStimulantHD.description>
+  <TM_NanoStimulantHD.label>nanoestimulante</TM_NanoStimulantHD.label>
+  <TM_NanoStimulantHD.stages.0.label>I</TM_NanoStimulantHD.stages.0.label>
+  <TM_NanoStimulantHD.stages.1.label>II</TM_NanoStimulantHD.stages.1.label>
+  <TM_NanoStimulantHD.stages.10.label>XI</TM_NanoStimulantHD.stages.10.label>
+  <TM_NanoStimulantHD.stages.11.label>XII</TM_NanoStimulantHD.stages.11.label>
+  <TM_NanoStimulantHD.stages.12.label>XIII</TM_NanoStimulantHD.stages.12.label>
+  <TM_NanoStimulantHD.stages.13.label>XIV</TM_NanoStimulantHD.stages.13.label>
+  <TM_NanoStimulantHD.stages.14.label>XV</TM_NanoStimulantHD.stages.14.label>
+  <TM_NanoStimulantHD.stages.2.label>III</TM_NanoStimulantHD.stages.2.label>
+  <TM_NanoStimulantHD.stages.3.label>IV</TM_NanoStimulantHD.stages.3.label>
+  <TM_NanoStimulantHD.stages.4.label>V</TM_NanoStimulantHD.stages.4.label>
+  <TM_NanoStimulantHD.stages.5.label>VI</TM_NanoStimulantHD.stages.5.label>
+  <TM_NanoStimulantHD.stages.6.label>VII</TM_NanoStimulantHD.stages.6.label>
+  <TM_NanoStimulantHD.stages.7.label>VIII</TM_NanoStimulantHD.stages.7.label>
+  <TM_NanoStimulantHD.stages.8.label>IX</TM_NanoStimulantHD.stages.8.label>
+  <TM_NanoStimulantHD.stages.9.label>X</TM_NanoStimulantHD.stages.9.label>
+  <TM_NanoStimulantWithdrawalHD.description>Abstinência após o efeito do nanoestimulante terminar.</TM_NanoStimulantWithdrawalHD.description>
+  <TM_NanoStimulantWithdrawalHD.label>abstinência de estimulante</TM_NanoStimulantWithdrawalHD.label>
+  <TM_OverdriveHD.description>Componentes eletrônicos e mecanismos sobrecarregados operam em níveis perigosos.</TM_OverdriveHD.description>
+  <TM_OverdriveHD.label>sobrecarga</TM_OverdriveHD.label>
+  <TM_OverdriveHD.stages.0.label>I</TM_OverdriveHD.stages.0.label>
+  <TM_OverdriveHD.stages.1.label>II</TM_OverdriveHD.stages.1.label>
+  <TM_OverdriveHD.stages.2.label>III</TM_OverdriveHD.stages.2.label>
+  <TM_OverdriveHD.stages.3.label>IV</TM_OverdriveHD.stages.3.label>
+  <TM_OverdriveHD_I.description>Componentes eletrônicos e mecanismos sobrecarregados operam em níveis perigosos.</TM_OverdriveHD_I.description>
+  <TM_OverdriveHD_I.label>sobrecarga</TM_OverdriveHD_I.label>
+  <TM_OverdriveHD_I.stages.0.label>I</TM_OverdriveHD_I.stages.0.label>
+  <TM_OverdriveHD_I.stages.1.label>II</TM_OverdriveHD_I.stages.1.label>
+  <TM_OverdriveHD_I.stages.2.label>III</TM_OverdriveHD_I.stages.2.label>
+  <TM_OverdriveHD_I.stages.3.label>IV</TM_OverdriveHD_I.stages.3.label>
+  <TM_OverdriveHD_II.description>Componentes eletrônicos e mecanismos sobrecarregados operam em níveis perigosos.</TM_OverdriveHD_II.description>
+  <TM_OverdriveHD_II.label>sobrecarga</TM_OverdriveHD_II.label>
+  <TM_OverdriveHD_II.stages.0.label>I</TM_OverdriveHD_II.stages.0.label>
+  <TM_OverdriveHD_II.stages.1.label>II</TM_OverdriveHD_II.stages.1.label>
+  <TM_OverdriveHD_II.stages.2.label>III</TM_OverdriveHD_II.stages.2.label>
+  <TM_OverdriveHD_II.stages.3.label>IV</TM_OverdriveHD_II.stages.3.label>
+  <TM_OverdriveHD_III.description>Componentes eletrônicos e mecanismos sobrecarregados operam em níveis perigosos.</TM_OverdriveHD_III.description>
+  <TM_OverdriveHD_III.label>sobrecarga</TM_OverdriveHD_III.label>
+  <TM_OverdriveHD_III.stages.0.label>I</TM_OverdriveHD_III.stages.0.label>
+  <TM_OverdriveHD_III.stages.1.label>II</TM_OverdriveHD_III.stages.1.label>
+  <TM_OverdriveHD_III.stages.2.label>III</TM_OverdriveHD_III.stages.2.label>
+  <TM_OverdriveHD_III.stages.3.label>IV</TM_OverdriveHD_III.stages.3.label>
+  <TM_PartRemovalHD.labelNounPretty>{0} em {1}</TM_PartRemovalHD.labelNounPretty>
+  <TM_Poison_HD.comps.1.oldLabel>envenenamento</TM_Poison_HD.comps.1.oldLabel>
+  <TM_ReprogrammedFibMechanites_HD.description>Mecanitas fibrosas reprogramadas para causar menos estresse ao hospedeiro.</TM_ReprogrammedFibMechanites_HD.description>
+  <TM_ReprogrammedFibMechanites_HD.label>mecanitas fibrosas reprogramadas</TM_ReprogrammedFibMechanites_HD.label>
+  <TM_ReprogrammedFibMechanites_HD.stages.0.label>(fibrosas)</TM_ReprogrammedFibMechanites_HD.stages.0.label>
+  <TM_ReprogrammedFibMechanites_HD.stages.1.label>(fibrosas)</TM_ReprogrammedFibMechanites_HD.stages.1.label>
+  <TM_ReprogrammedLymMechanites_HD.description>Mecanitas linfáticas reprogramadas para causar menos estresse ao hospedeiro.</TM_ReprogrammedLymMechanites_HD.description>
+  <TM_ReprogrammedLymMechanites_HD.label>mecanitas linfáticas reprogramadas</TM_ReprogrammedLymMechanites_HD.label>
+  <TM_ReprogrammedLymMechanites_HD.stages.0.label>(linfáticas)</TM_ReprogrammedLymMechanites_HD.stages.0.label>
+  <TM_ReprogrammedLymMechanites_HD.stages.1.label>(linfáticas)</TM_ReprogrammedLymMechanites_HD.stages.1.label>
+  <TM_ReprogrammedSenMechanites_HD.description>Mecanitas sensoriais reprogramadas para causar menos estresse ao hospedeiro.</TM_ReprogrammedSenMechanites_HD.description>
+  <TM_ReprogrammedSenMechanites_HD.label>mecanitas sensoriais reprogramadas</TM_ReprogrammedSenMechanites_HD.label>
+  <TM_ReprogrammedSenMechanites_HD.stages.0.label>(sensoriais)</TM_ReprogrammedSenMechanites_HD.stages.0.label>
+  <TM_ReprogrammedSenMechanites_HD.stages.1.label>(sensoriais)</TM_ReprogrammedSenMechanites_HD.stages.1.label>
+  <TM_ShroudOfUndeathHD.description>Reduz o custo de manutenção de mortos-vivos deste necromante e aumenta o movimento e o poder de ataque dos mortos-vivos próximos.</TM_ShroudOfUndeathHD.description>
+  <TM_ShroudOfUndeathHD.label>Mortalha dos Mortos-Vivos</TM_ShroudOfUndeathHD.label>
+  <TM_SpiritHD.labelNounPretty>{0} em {1}</TM_SpiritHD.labelNounPretty>
+  <TM_StrawGolem_ArmorHD.description>Melhora a proteção física.</TM_StrawGolem_ArmorHD.description>
+  <TM_StrawGolem_ArmorHD.label>armadura</TM_StrawGolem_ArmorHD.label>
+  <TM_StrawGolem_ArmorHD.stages.0.label>I</TM_StrawGolem_ArmorHD.stages.0.label>
+  <TM_StrawGolem_ArmorHD.stages.1.label>II</TM_StrawGolem_ArmorHD.stages.1.label>
+  <TM_StrawGolem_ArmorHD.stages.2.label>III</TM_StrawGolem_ArmorHD.stages.2.label>
+  <TM_SymbiosisDamage.comps.2.permanentLabel>lesão residual</TM_SymbiosisDamage.comps.2.permanentLabel>
+  <TM_SymbiosisDamage.labelNounPretty>{0} em {1}</TM_SymbiosisDamage.labelNounPretty>
+  <TM_TechnoBitHD.description>Uma pequena esfera flutuante que auxilia o Tecnomante.</TM_TechnoBitHD.description>
+  <TM_TechnoBitHD.label>Tecnobit</TM_TechnoBitHD.label>
+  <TM_TechnoShieldHD.description>Um escudo que redireciona energia cinética; o escudo pode ser perfurado por um projétil com força suficiente.</TM_TechnoShieldHD.description>
+  <TM_TechnoShieldHD.label>escudo cinético</TM_TechnoShieldHD.label>
+  <TM_TechnoShieldHD_I.description>Um escudo que redireciona energia cinética; o escudo pode ser perfurado por um projétil com força suficiente.</TM_TechnoShieldHD_I.description>
+  <TM_TechnoShieldHD_I.label>escudo cinético</TM_TechnoShieldHD_I.label>
+  <TM_TechnoShieldHD_II.description>Um escudo que redireciona energia cinética; o escudo pode ser perfurado por um projétil com força suficiente.</TM_TechnoShieldHD_II.description>
+  <TM_TechnoShieldHD_II.label>escudo cinético</TM_TechnoShieldHD_II.label>
+  <TM_TechnoShieldHD_III.description>Um escudo que redireciona energia cinética; o escudo pode ser perfurado por um projétil com força suficiente.</TM_TechnoShieldHD_III.description>
+  <TM_TechnoShieldHD_III.label>escudo cinético</TM_TechnoShieldHD_III.label>
+  <TM_ThrumboCleave.comps.2.oldLabel>cicatriz</TM_ThrumboCleave.comps.2.oldLabel>
+  <TM_ThrumboCleave.labelNounPretty>{0} em {1}</TM_ThrumboCleave.labelNounPretty>
+  <TM_TormentHD.comps.1.oldLabel>perturbação mental</TM_TormentHD.comps.1.oldLabel>
+  <TM_ToxinHD.labelNounPretty>{0} em {1}</TM_ToxinHD.labelNounPretty>
+  <TM_UndeadShroudHD.description>As forças da morte-viva envolvem este peão.</TM_UndeadShroudHD.description>
+  <TM_UndeadShroudHD.label>Manto Morto-Vivo</TM_UndeadShroudHD.label>
+  <TM_Whirlwind_Knockdown.comps.2.oldLabel>corte profundo</TM_Whirlwind_Knockdown.comps.2.oldLabel>
+  <TM_Whirlwind_Knockdown.labelNounPretty>{0} em {1}</TM_Whirlwind_Knockdown.labelNounPretty>
+  <TM_WoodGolem_ArmorHD.description>Melhora a proteção física.</TM_WoodGolem_ArmorHD.description>
+  <TM_WoodGolem_ArmorHD.label>armadura</TM_WoodGolem_ArmorHD.label>
+  <TM_WoodGolem_ArmorHD.stages.0.label>I</TM_WoodGolem_ArmorHD.stages.0.label>
+  <TM_WoodGolem_ArmorHD.stages.1.label>II</TM_WoodGolem_ArmorHD.stages.1.label>
+  <TM_WoodGolem_ArmorHD.stages.2.label>III</TM_WoodGolem_ArmorHD.stages.2.label>
+  <TM_arcaneSpectre.comps.2.oldLabel>cicatriz pálida</TM_arcaneSpectre.comps.2.oldLabel>
+  <TM_arcaneSpectre.labelNounPretty>{0} em {1}</TM_arcaneSpectre.labelNounPretty>
+</LanguageData>

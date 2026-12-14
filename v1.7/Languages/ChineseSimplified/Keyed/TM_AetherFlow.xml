@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>启用魔力洋流、以太电气工程与魔晶系统更新（Aether Flow）</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>魔力洋流与以太工程更新的总开关。关闭后将彻底禁用全球魔网、局部 1:1 魔力与瘴气流动、雕像魔力辐射、以太墙体、抽泵、导管、储罐、结晶器、魔力坩埚与迫击炮弹，并隐藏对应的研究项目及建造/制作菜单。</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>物理 1:1 单元格魔力消耗（法师回蓝将真实抽干房间环境魔力）</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>独立的魔力物理开关（与 AI 困难模式无关）。默认关闭时，环境魔力仅提供回蓝倍率而不被消耗；开启后，法师恢复法力会真实抽干封闭房间的以太直至 0% 真空，需通过外部空气、导管、过滤格栅、储魔罐或魔力雕像补充。</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>局部以太粘滞度（糖浆阻力）：</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>控制环境魔力流动的浓稠程度。粘滞度越高，魔力流动越平缓粘稠，在房间与施法漩涡中停留更久。</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>局部以太浓度：{0}%（×{1} 法力恢复）</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>局部以太流：{0}%（×{1} 奥术效率）</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>切换魔力流与以太杂质图层。
+
+实时显示 1:1 粘滞魔力浓度、流动轨迹、溶解瘴气以及奥术导管与墙体屏蔽。</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>切换行星魔网与以太锋面图层。
+
+显示全球魔网脉络、交汇节点以及移动的魔力潮汐、枯竭与风暴锋面（激活以太星盘后可预览 72 小时预报）。</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>静滞</TM_AetherDir_Calm>
+  <TM_AetherDir_N>北</TM_AetherDir_N>
+  <TM_AetherDir_NE>东北</TM_AetherDir_NE>
+  <TM_AetherDir_E>东</TM_AetherDir_E>
+  <TM_AetherDir_SE>东南</TM_AetherDir_SE>
+  <TM_AetherDir_S>南</TM_AetherDir_S>
+  <TM_AetherDir_SW>西南</TM_AetherDir_SW>
+  <TM_AetherDir_W>西</TM_AetherDir_W>
+  <TM_AetherDir_NW>西北</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>以太洋流 · {0}（环境 {1}%）</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>魔网交汇点</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>魔力贫瘠带</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>魔网支流</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>流动与浓度</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>以太杂质</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>导管与屏蔽</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% 禁魔真空</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% 基准</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ 潮汐过载</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>禁魔屏蔽障壁（0% 渗透率）</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>魔力：{0}%（禁魔真空）</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>魔力：{0}% · 流速 {1} 格/秒 ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>溶解杂质：{0}（{1}%）</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>奥术导管（超导魔力通道）</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>以太过滤格栅（拦截有害瘴气）</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>行星魔网与以太锋面</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>环境魔力：{0}% · 漂移：{1} · 锋面：{2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>地脉地形：{0}（魔网共鸣 {1}%）</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>悬停或选择任意星球地块以查看魔网强度与以太锋面。</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>星盘预报：未来 +{0} 小时（来自 {1}）</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>平稳魔流</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>魔力潮汐波峰</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>魔力枯竭低压带</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>奥术气旋风暴</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>以太瘴气羽流</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0}预警：一股【{1}】锋面预计将在约 24 小时内抵达殖民地！</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>以太共鸣：向周围持续散发 +{0}%/秒 魔力</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>以太共鸣：向周围散发 +{0}%/秒 魔力与 +{1}%/秒 净化仙灵恩泽</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>开启以太阀门</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>开启或封闭以太过滤格栅。关闭时将像禁魔隔墙一样 100% 阻断魔力与瘴气流动。</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>过滤有害瘴气</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>启用后，晶格结界会阻挡死灵瘴气、狂野以太与虚空迷雾，同时允许纯净魔力与仙灵恩泽流入圣所。</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>阀门：开启</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>阀门：封闭 (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>瘴气过滤：启用</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>瘴气过滤：旁路</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>模式：正向增压注魔</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>模式：抽空禁魔真空</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>在【正向增压注魔】（向圣所或导管泵入最高 245% 浓稠魔力）与【抽空禁魔真空】（将泵体后方密室抽干至 0% 禁魔静默）之间切换。</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · 进气端：{1}% -&gt; 出气端：{2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>模式：自动稳压缓冲</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>模式：主动虹吸收集</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>模式：释放倾泻</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>切换储魔罐模式：
+• 自动稳压缓冲：在魔力潮汐（&gt;130%）时吸收盈余，在枯竭（&lt;88%）时自动补给。
+• 主动虹吸收集：持续抽取周围魔力并收集溶解的瘴气。
+• 释放倾泻：向周围释放储存的魔力与瘴气。</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>储存以太：{0} / {1}（{2}%）· {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>封存精华：{0}（{1} 单位）</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>当前魔力：{0}% · +24小时：{1}%（{2}）· +48小时：{3}%（{4}）</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>全部（魔力与瘴气）</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>仅纯净魔力</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>全部杂质（净化空气）</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>死灵瘴气</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>狂野以太</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>仙灵恩泽</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>虚空迷雾</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>纯净魔力</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>抽取筛选：{0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>选择该泵从周围空气中抽取并压入以太管道的魔力或瘴气类型。</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>抽取：{0} · 流量：{1}/秒（管网节点：{2}）</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>当前筛选：{0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>阀门已关闭</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>阀门开启 · 正在排放：{0}（{1}/秒）</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>阀门开启 · 已连接管网（待机）</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>未连接以太管道</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>限制该储魔罐从以太管道接收的魔力或瘴气种类。</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>排空储罐</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>清空当前储存的流体，以便接收其他种类的魔力或瘴气。</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>筛选：{0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>选择结晶器从管网接收并凝结为固态水晶的魔力或瘴气类型。</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>清空结晶室</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>清除当前未完成的凝结批次，以便换用其他流体。</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>等待管道输入 · 筛选：{0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>正在凝结 {0}：{1}%（{2}/{3}）· 筛选：{4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>纯净魔晶（+300%速度）</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>仙灵水晶（+180%与安宁）</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>狂野水晶（+400%超频）</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>死灵水晶（+350%与亡灵修复）</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>虚空水晶（+300%与法阵增幅）</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>坩埚燃料：{0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>选择殖民者装填进魔力坩埚的水晶种类。切换模式时会安全弹出已装填的完整异种水晶。</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>缺少水晶燃料 · 已选：{0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>运行中：{0} · 工作台加速：+{1}% · 剩余：{2} 天</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>战斗技能冷却时间倍率：</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>调整所有战斗法术与武技的冷却时间（并同步加快敌方 AI 法师与战士的施放节奏），不影响复活、制造、全球传送与维持型光环。默认：50%。</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>处于以太禁魔静默状态——无法编织法术！</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>局部以太枯竭（{0}%）——请移动至充沛魔流位置再施放高阶法术</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>以太匮乏（{0}%）！</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>以太禁魔！</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>以太腰带</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>当前晶锭模块：{0}（剩余充能：{1}）。
+
+点击切换或装填其他魔晶（纯净=可向外射击的110点护盾；狂野=武器超频与魔力口袋引爆；死灵/虚空=审判官烧蓝与命中禁魔；仙灵=战地再生）。
+
+仅限无魔法/武技职业的普通战斗员使用。</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>装填晶锭模式：{0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>天赋灵光排斥（仅限无职业凡人）</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>模块：{0} · 晶锭充能：{1} · 护盾：{2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>禁魔穹顶已离线（未通电）</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>禁魔真空穹顶激活（半径 {0}）· 每步抽取 {1} 以太</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>光束供能：{0} · 加压缓冲：{1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>pergamino de aspecto: Llama azul de Azula</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Llama azul de Azula» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_NecroGhostfire.label>pergamino de aspecto: Necrollama fantasmal</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Necrollama fantasmal» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_CrimsonLightning.label>pergamino de aspecto: Tempestad carmesí</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Tempestad carmesí» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_GoldenFrost.label>pergamino de aspecto: Escarcha dorada solar</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Escarcha dorada solar» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_StarlightArcane.label>pergamino de aspecto: Luz estelar astral</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Luz estelar astral» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_EmeraldStorm.label>pergamino de aspecto: Vendaval de jade</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>Un raro pergamino de resonancia cromática. Leerlo desbloquea permanentemente el aspecto visual «Vendaval de jade» en el grimorio del mago, permitiéndole cambiar la paleta de efectos de sus hechizos en cualquier momento.</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>Leer {0_label}</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+</LanguageData>

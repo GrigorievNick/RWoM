@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Arcanist.degreeDatas.0.labelFemale>Арканіст</Arcanist.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.0.labelFemale>Мечниця</Bladedancer.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.1.labelFemale>Майстриня клинка</Bladedancer.degreeDatas.1.labelFemale>
+  <Bladedancer.degreeDatas.2.labelFemale>Танцюристка з клинками</Bladedancer.degreeDatas.2.labelFemale>
+  <Bladedancer.degreeDatas.3.labelFemale>Легендарна танцюристка з клинками</Bladedancer.degreeDatas.3.labelFemale>
+  <BloodMage.degreeDatas.0.labelFemale>Маг крові</BloodMage.degreeDatas.0.labelFemale>
+  <ChaosMage.degreeDatas.0.labelFemale>Маг хаосу</ChaosMage.degreeDatas.0.labelFemale>
+  <Chronomancer.degreeDatas.0.labelFemale>Хрономант</Chronomancer.degreeDatas.0.labelFemale>
+  <DeathKnight.degreeDatas.0.labelFemale>Лицар смерті</DeathKnight.degreeDatas.0.labelFemale>
+  <Druid.degreeDatas.0.labelFemale>Друїд</Druid.degreeDatas.0.labelFemale>
+  <Enchanter.degreeDatas.0.labelFemale>Зачаровувачка</Enchanter.degreeDatas.0.labelFemale>
+  <Faceless.degreeDatas.0.labelFemale>Безлика</Faceless.degreeDatas.0.labelFemale>
+  <Geomancer.degreeDatas.0.labelFemale>Геомант</Geomancer.degreeDatas.0.labelFemale>
+  <Gladiator.degreeDatas.0.labelFemale>Гладіатор</Gladiator.degreeDatas.0.labelFemale>
+  <HeartOfFrost.degreeDatas.0.labelFemale>Маг льоду</HeartOfFrost.degreeDatas.0.labelFemale>
+  <InnerFire.degreeDatas.0.labelFemale>Маг вогню</InnerFire.degreeDatas.0.labelFemale>
+  <Lich.degreeDatas.0.labelFemale>Ліч</Lich.degreeDatas.0.labelFemale>
+  <Necromancer.degreeDatas.0.labelFemale>Некромант</Necromancer.degreeDatas.0.labelFemale>
+  <Paladin.degreeDatas.0.labelFemale>Паладин</Paladin.degreeDatas.0.labelFemale>
+  <PhysicalProdigy.degreeDatas.0.labelFemale>фізично обдарована</PhysicalProdigy.degreeDatas.0.labelFemale>
+  <Priest.degreeDatas.0.labelFemale>Священик</Priest.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.0.labelFemale>Ліснича</Ranger.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.1.labelFemale>Мисливиця</Ranger.degreeDatas.1.labelFemale>
+  <Ranger.degreeDatas.2.labelFemale>Розвідниця</Ranger.degreeDatas.2.labelFemale>
+  <Ranger.degreeDatas.3.labelFemale>Рейнджер</Ranger.degreeDatas.3.labelFemale>
+  <StormBorn.degreeDatas.0.labelFemale>Маг блискавки</StormBorn.degreeDatas.0.labelFemale>
+  <Succubus.degreeDatas.0.labelFemale>Суккуб</Succubus.degreeDatas.0.labelFemale>
+  <Summoner.degreeDatas.0.labelFemale>Закликачка</Summoner.degreeDatas.0.labelFemale>
+  <TM_Apothecary.degreeDatas.0.labelFemale>Аптекарка</TM_Apothecary.degreeDatas.0.labelFemale>
+  <TM_ArcaneConduitTD.degreeDatas.0.labelFemale>Магічний провідник</TM_ArcaneConduitTD.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.0.labelFemale>Конферансьє</TM_Bard.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.1.labelFemale>Артистка естради</TM_Bard.degreeDatas.1.labelFemale>
+  <TM_Bard.degreeDatas.2.labelFemale>Менестрель</TM_Bard.degreeDatas.2.labelFemale>
+  <TM_Bard.degreeDatas.3.labelFemale>Бард</TM_Bard.degreeDatas.3.labelFemale>
+  <TM_BoundlessTD.degreeDatas.0.labelFemale>Безмежна</TM_BoundlessTD.degreeDatas.0.labelFemale>
+  <TM_Brightmage.degreeDatas.0.labelFemale>Маг світла</TM_Brightmage.degreeDatas.0.labelFemale>
+  <TM_Commander.degreeDatas.0.labelFemale>Командор</TM_Commander.degreeDatas.0.labelFemale>
+  <TM_CursedTD.degreeDatas.0.labelFemale>Проклята</TM_CursedTD.degreeDatas.0.labelFemale>
+  <TM_Empath.degreeDatas.0.labelFemale>Емпат</TM_Empath.degreeDatas.0.labelFemale>
+  <TM_EnlightenedTD.degreeDatas.0.labelFemale>Просвітлена</TM_EnlightenedTD.degreeDatas.0.labelFemale>
+  <TM_FaeBloodTD.degreeDatas.0.labelFemale>Кров фейрі</TM_FaeBloodTD.degreeDatas.0.labelFemale>
+  <TM_GiantsBloodTD.degreeDatas.0.labelFemale>Кров гігантів</TM_GiantsBloodTD.degreeDatas.0.labelFemale>
+  <TM_Gifted.degreeDatas.0.labelFemale>магічно обдарована</TM_Gifted.degreeDatas.0.labelFemale>
+  <TM_Golemancer.degreeDatas.0.labelFemale>Големант</TM_Golemancer.degreeDatas.0.labelFemale>
+  <TM_ManaAllergyTD.degreeDatas.0.description>Організм [PAWN_nameDef] люто відторгає арканну ману. [PAWN_pronoun] ніколи не зможе пробудитися як маг, опанувати магічні класи чи бути воскрешеним(-ою) магічними засобами, проте цей природний опір дарує трохи підвищену фізичну спритність і стійкість.</TM_ManaAllergyTD.degreeDatas.0.description>
+  <TM_ManaAllergyTD.degreeDatas.0.label>алергія на ману</TM_ManaAllergyTD.degreeDatas.0.label>
+  <TM_ManaWellTD.degreeDatas.0.labelFemale>Колодязь мани</TM_ManaWellTD.degreeDatas.0.labelFemale>
+  <TM_Monk.degreeDatas.0.labelFemale>Монахиня</TM_Monk.degreeDatas.0.labelFemale>
+  <TM_OKWithDeath.degreeDatas.0.labelFemale>Спокійно ставиться до смерті</TM_OKWithDeath.degreeDatas.0.labelFemale>
+  <TM_Possessed.degreeDatas.0.labelFemale>одержима</TM_Possessed.degreeDatas.0.labelFemale>
+  <TM_Possessor.degreeDatas.0.labelFemale>Дух</TM_Possessor.degreeDatas.0.labelFemale>
+  <TM_Psionic.degreeDatas.0.labelFemale>Псіонік</TM_Psionic.degreeDatas.0.labelFemale>
+  <TM_Shaman.degreeDatas.0.labelFemale>Шаманка</TM_Shaman.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.0.labelFemale>Стрілець-снайпер</TM_Sniper.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.1.labelFemale>Снайпер</TM_Sniper.degreeDatas.1.labelFemale>
+  <TM_Sniper.degreeDatas.2.labelFemale>Майстерний снайпер</TM_Sniper.degreeDatas.2.labelFemale>
+  <TM_Sniper.degreeDatas.3.labelFemale>Легендарний снайпер</TM_Sniper.degreeDatas.3.labelFemale>
+  <TM_SuperSoldier.degreeDatas.0.labelFemale>Суперсолдат</TM_SuperSoldier.degreeDatas.0.labelFemale>
+  <TM_TheShadow.degreeDatas.0.labelFemale>Тінь</TM_TheShadow.degreeDatas.0.labelFemale>
+  <TM_Wanderer.degreeDatas.0.labelFemale>Мандрівниця</TM_Wanderer.degreeDatas.0.labelFemale>
+  <TM_Wayfarer.degreeDatas.0.labelFemale>Подорожня</TM_Wayfarer.degreeDatas.0.labelFemale>
+  <Technomancer.degreeDatas.0.labelFemale>Техномант</Technomancer.degreeDatas.0.labelFemale>
+  <Undead.degreeDatas.0.labelFemale>Нежить</Undead.degreeDatas.0.labelFemale>
+  <Warlock.degreeDatas.0.labelFemale>Чорнокнижниця</Warlock.degreeDatas.0.labelFemale>
+</LanguageData>

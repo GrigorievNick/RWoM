@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>оправити незавершений фоліант магії (арканна тканина)</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>Оправити незавершену книгу магії з манатканини, демонічної шкіри, гіпертканини або синттканини замість дияволотканини — це дає змогу колоніям у крижаних, посушливих або орбітальних біомах писати томи адепта.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>Оправляє незавершений фоліант магії.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>оправити незавершений фоліант майстра (арканна тканина)</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>Оправити незавершений фоліант майстра з манатканини, демонічної шкіри, гіпертканини або синттканини замість дияволотканини.</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>Оправляє незавершений фоліант майстра.</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>оправити незавершений бойовий трактат (арканна тканина)</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>Оправити незавершений бойовий посібник із манатканини, демонічної шкіри, гіпертканини або синттканини замість дияволотканини.</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>Оправляє незавершений бойовий трактат.</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+  <TM_BrewManaPotion_ArcaneStove.label>зварити зілля мани на печі</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>Виварити зілля мани безпосередньо на контрольованому лей-полум’ї магічної печі.</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>Варить зілля мани.</TM_BrewManaPotion_ArcaneStove.jobString>
+  <TM_Brew_StaminaTonic.label>зварити тонік бадьорості</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>Дистилювати пюре з помани або лікувальні трави з необробленим магіцитом у воїнський тонік відновлення витривалості.</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>Варить тонік бадьорості.</TM_Brew_StaminaTonic.jobString>
+  <TM_Brew_ChiElixir.label>зварити еліксир меридіанів ці</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>Настояти трав’яні екстракти з меленим нефритом або магіцитом у воїнський еліксир відновлення Ці.</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>Варить еліксир меридіанів ці.</TM_Brew_ChiElixir.jobString>
+  <TM_Brew_PsiDraught.label>зварити настій псі-концентрації</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>Синтезувати нейро-арканний настій, що відновлює псіонічну енергію та псі-фокус Royalty.</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>Варить настій псі-концентрації.</TM_Brew_PsiDraught.jobString>
+  <TM_Brew_BloodVessel.label>дистилювати багряний фіал крові</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>Алхімічно сконденсувати органічну життєву силу та магіцит у придатний до тривалого зберігання Багряний фіал крові для магів крові.</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>Дистилює багряний фіал крові.</TM_Brew_BloodVessel.jobString>
+  <TM_Cook_MealPomanaLavish.label>приготувати глазурований бенкет із помани</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>Перетворити гірке пюре з помани та сирі продукти на вишукану арканну страву, що піднімає настрій і відновлює +12% мани та витривалості.</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>Готує глазурований бенкет із помани.</TM_Cook_MealPomanaLavish.jobString>
+  <TM_Make_ChemfuelFromPomanaMash.label>переробити пюре з помани на хімпаливо</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>Перегнати надлишки пюре з помани на летке хімпаливо на заводі біопалива.</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>Переганяє пюре з помани на хімпаливо.</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

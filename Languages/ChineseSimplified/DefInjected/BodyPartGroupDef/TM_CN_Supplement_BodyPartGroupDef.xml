@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Demon_Horns.label>恶魔角</Demon_Horns.label>
+  <Demon_LeftArm.label>左臂</Demon_LeftArm.label>
+  <Demon_Legs.label>腿部</Demon_Legs.label>
+  <Demon_RightArm.label>右臂</Demon_RightArm.label>
+  <Demon_Wings.label>双翼</Demon_Wings.label>
+  <Flesh_Arms.label>猛击双臂</Flesh_Arms.label>
+  <Flesh_Eyes.label>眼部</Flesh_Eyes.label>
+  <Flesh_Horns.label>兽角</Flesh_Horns.label>
+  <Flesh_LeftArm_Brace.label>护腕</Flesh_LeftArm_Brace.label>
+  <Flesh_LeftArm_Cleaver.label>砍刀</Flesh_LeftArm_Cleaver.label>
+  <Flesh_RightArm_Brace.label>护腕</Flesh_RightArm_Brace.label>
+  <Flesh_RightArm_Cleaver.label>砍刀</Flesh_RightArm_Cleaver.label>
+  <Flesh_Tusks.label>獠牙</Flesh_Tusks.label>
+  <Golem_Arms.label>猛击双臂</Golem_Arms.label>
+  <Golem_Eyes.label>眼部</Golem_Eyes.label>
+  <Hollow_Axe.label>空洞战斧</Hollow_Axe.label>
+  <Hollow_Claws.label>空洞利爪</Hollow_Claws.label>
+  <Hollow_Decay.label>凋零之触</Hollow_Decay.label>
+  <Hollow_FocusGems.label>聚能宝石</Hollow_FocusGems.label>
+  <Hollow_Staff.label>空洞法杖</Hollow_Staff.label>
+  <Maharal_Arms.label>双臂</Maharal_Arms.label>
+  <Mecha_Base.label>机体冲撞</Mecha_Base.label>
+  <Mecha_LeftArm.label>左臂</Mecha_LeftArm.label>
+  <Mecha_LeftArm_Axe.label>机械战斧</Mecha_LeftArm_Axe.label>
+  <Mecha_LeftArm_Sword.label>机械战剑</Mecha_LeftArm_Sword.label>
+  <Mecha_RightArm.label>右臂</Mecha_RightArm.label>
+  <Mecha_RightArm_Hammer.label>机械重锤</Mecha_RightArm_Hammer.label>
+  <Sentinel_Claws.label>利爪</Sentinel_Claws.label>
+  <Sentinel_Teeth.label>利齿</Sentinel_Teeth.label>
+  <Stone_Arms.label>双臂</Stone_Arms.label>
+  <Straw_Arms.label>双臂</Straw_Arms.label>
+  <TM_PoppiSnuggle.label>牙齿</TM_PoppiSnuggle.label>
+  <TM_Silk_Arms.label>双臂</TM_Silk_Arms.label>
+  <TM_Wood_Base.label>移动底座</TM_Wood_Base.label>
+  <TM_Wood_Manipulator.label>中枢力场</TM_Wood_Manipulator.label>
+</LanguageData>

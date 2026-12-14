@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AcademyStartText>Entraste en la academia abandonada a través de sus dormitorios del sur. Aquí dispones de camas, cocina y suministros. Una galería anular techada conduce a las alas selladas; en el centro, cuatro jardines invadidos por la maleza se abren bajo el cielo.\n\nSelecciona una puerta sellada y asigna a un colono para descifrarla. Prepárate antes: elementales menores rondan los pasillos, el aquelarre oscuro ocupa la biblioteca y los laboratorios, el gremio de asesinos mantiene un campamento y un almacén, y especímenes peligrosos aguardan en quimerología.\n\nEste es un mapa de colonia normal. Las salas recuperadas comparten las rutas habituales de trabajo y suministros. Las plantas exteriores dependen del clima y las estaciones locales. Cargar partida no repone enemigos ni botín. Los sellos mantienen en estasis a los ocupantes aún no descubiertos hasta que se revela su sala.</TM_AcademyStartText>
+  <TM_AcademyUnlock>Descifrar sello</TM_AcademyUnlock>
+  <TM_AcademyUnlockDesc>Asigna a un colono para trabajar en la puerta durante 1200 ticks. No se requiere ninguna clase en particular. El progreso se conserva si se interrumpe. Puede haber enemigos esperando tras la puerta.</TM_AcademyUnlockDesc>
+  <TM_AcademyUnlocked>Sello abierto.</TM_AcademyUnlocked>
+  <TM_AcademySealProgress>Descifrado: {0}</TM_AcademySealProgress>
+  <TM_AcademyWing>Ala sellada</TM_AcademyWing>
+  <TM_AcademyGallery>Galería anular</TM_AcademyGallery>
+  <TM_AcademyGarden>Invernadero abierto</TM_AcademyGarden>
+  <TM_AcademyRoom0>Almacén principal</TM_AcademyRoom0>
+  <TM_AcademyRoom1>Aula</TM_AcademyRoom1>
+  <TM_AcademyRoom2>Alojamiento de saqueadores</TM_AcademyRoom2>
+  <TM_AcademyRoom3>Biblioteca</TM_AcademyRoom3>
+  <TM_AcademyRoom4>Archivo de libros</TM_AcademyRoom4>
+  <TM_AcademyRoom5>Aposentos de profesores</TM_AcademyRoom5>
+  <TM_AcademyRoom6>Aula</TM_AcademyRoom6>
+  <TM_AcademyRoom7>Aposentos de profesores</TM_AcademyRoom7>
+  <TM_AcademyRoom8>Enfermería</TM_AcademyRoom8>
+  <TM_AcademyRoom9>Consultorios médicos</TM_AcademyRoom9>
+  <TM_AcademyRoom10>Quimerología</TM_AcademyRoom10>
+  <TM_AcademyRoom11>Salas de observación</TM_AcademyRoom11>
+  <TM_AcademyRoom12>Laboratorio</TM_AcademyRoom12>
+  <TM_AcademyRoom13>Despacho del profesor</TM_AcademyRoom13>
+  <TM_AcademyRoom14>Taller arcano</TM_AcademyRoom14>
+  <TM_AcademyRoom15>Depósito de suministros</TM_AcademyRoom15>
+  <TM_AcademyRoom16>Cocina y comedor</TM_AcademyRoom16>
+  <TM_AcademyRoom17>Dormitorio sur</TM_AcademyRoom17>
+  <TM_AcademyRoom19>Dormitorio sur</TM_AcademyRoom19>
+  <TM_AcademyRoom20>Habitaciones residenciales</TM_AcademyRoom20>
+  <TM_AcademyRoom21>Aposentos de profesores</TM_AcademyRoom21>
+  <TM_AcademyRoom22>Dormitorio de estudiantes</TM_AcademyRoom22>
+  <TM_AcademyRoom23>Aula</TM_AcademyRoom23>
+</LanguageData>

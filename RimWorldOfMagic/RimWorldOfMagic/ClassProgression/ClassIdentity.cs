@@ -315,7 +315,7 @@ namespace TorannMagic.ClassProgression
             if (TryGetState(pawn, out var state))
             {
                 var path = state.Find("rwom.necromancer");
-                return state.Vocation == Vocation.Mage && state.Disciplines.Count == 1
+                return (state.Vocation & Vocation.Mage) != 0
                     && path?.Domain == DisciplineDomain.Magic
                     && path.Stage >= InitiationStage.Foundation && path.Stage <= InitiationStage.Ascended;
             }
@@ -401,10 +401,12 @@ namespace TorannMagic.ClassProgression
         public static bool TryGetDemonBranch(Pawn pawn, out bool warlock)
         {
             warlock = false;
-            if (!TryGetState(pawn, out var state) || state.Vocation != Vocation.Mage || state.Disciplines.Count != 1) return false;
-            var path = state.Disciplines[0];
-            if (path?.Domain != DisciplineDomain.Magic || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended
-                || (path.ClassId != "rwom.warlock" && path.ClassId != "rwom.succubus")) return false;
+            if (!TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0) return false;
+            var w = state.Find("rwom.warlock");
+            var s = state.Find("rwom.succubus");
+            if (w != null && s != null) return false;
+            var path = w ?? s;
+            if (path?.Domain != DisciplineDomain.Magic || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended) return false;
             warlock = path.ClassId == "rwom.warlock";
             return true;
         }

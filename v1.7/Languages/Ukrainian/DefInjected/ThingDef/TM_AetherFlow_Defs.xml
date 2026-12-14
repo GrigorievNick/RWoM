@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RawMagicyte.stuffProps.stuffAdjective>із магіциту</RawMagicyte.stuffProps.stuffAdjective>
+  <TM_ArcaneDuct.label>рунний манапровід</TM_ArcaneDuct.label>
+  <TM_ArcaneDuct.description>Підпідлоговий рунний канал із магіциту, що проводить в'язкі потоки ефіру крізь суцільні стіни з пласталі чи скелі без порушення теплоізоляції.</TM_ArcaneDuct.description>
+  <TM_AetherGrate.label>ефірна решітка-фільтр</TM_AetherGrate.label>
+  <TM_AetherGrate.description>Вбудована у стіну магічна решітка, що пропускає ману зі збереженням тепла й герметичності та фільтрує шкідливі міазми.</TM_AetherGrate.description>
+  <TM_AetherPump.label>селективна помпа мани</TM_AetherPump.label>
+  <TM_AetherPump.description>Двоколбовий селективний компресор. Дозволяє обрати фракцію мани чи міазмів для всмоктування й перекачування по трубопроводу.</TM_AetherPump.description>
+  <TM_AetherReservoir.label>резервуар мани</TM_AetherReservoir.label>
+  <TM_AetherReservoir.description>Кульовий газгольдер високого тиску. Зберігає чисту ману або обрану міазму з трубопроводу та живить кристалізатори й виходи.</TM_AetherReservoir.description>
+  <TM_AetherAstrolabe.label>ефірна астролябія</TM_AetherAstrolabe.label>
+  <TM_AetherAstrolabe.description>Інженерний гіроскопічний барометр лей-ліній під скляним куполом. Відкриває 72-годинний прогноз потоків мани на мапі світу.</TM_AetherAstrolabe.description>
+  <TM_AetherConductingWall.label>провідна для мани стіна</TM_AetherConductingWall.label>
+  <TM_AetherConductingWall.description>Укріплена стіна з подвійними касетами та верхньою шиною. Тримає дах і тепло, вільно пропускаючи потоки мани.</TM_AetherConductingWall.description>
+  <TM_AetherBlockingWall.label>блокуюча ману стіна</TM_AetherBlockingWall.label>
+  <TM_AetherBlockingWall.description>Важка стіна з мідною кліткою Фарадея. Повністю блокує рух мани та будь-яких міазмів (0% проникності).</TM_AetherBlockingWall.description>
+  <TM_AetherFilteringWall.label>фільтруюча ману стіна</TM_AetherFilteringWall.label>
+  <TM_AetherFilteringWall.description>Стіна з вугільно-магіцитовою стільниковою мембраною. Вільно пропускає чисту ману, але на 100% затримує всі домішки й міазми.</TM_AetherFilteringWall.description>
+  <TM_AetherConduit.label>трубопровід для помпи</TM_AetherConduit.label>
+  <TM_AetherConduit.description>Герметичний трубопровід за зразком ванільних кондуїтів. Прокладається під стінами й підлогою, маршрутизуючи потік від помпи до споживачів.</TM_AetherConduit.description>
+  <TM_AetherOutlet.label>вихідний канал помпи</TM_AetherOutlet.label>
+  <TM_AetherOutlet.description>Стовпчик-дифузор із ручним вентилем. Випускає подану по трубі ману або відкачані міазми в повітря.</TM_AetherOutlet.description>
+  <TM_AetherCrystallizer.label>кристалізатор мани та міазмів</TM_AetherCrystallizer.label>
+  <TM_AetherCrystallizer.description>Кріогенний конденсаційний чан, що автоматично згущує 100 од. накачаної по трубі мани або міазми у тверді кристали.</TM_AetherCrystallizer.description>
+  <TM_ManaCrucible.label>мана-тигель</TM_ManaCrucible.label>
+  <TM_ManaCrucible.description>Компактна колона-прискорювач цеху: спалює 1 чистий манакристал на добу, даючи +300% швидкості виробничим верстатам у радіусі 6 клітинок і виділяючи вихлоп Дикого ефіру. Підтримує також 4 домішкові кристали.</TM_ManaCrucible.description>
+  <TM_ManaCrystal_Pure.label>чистий манакристал</TM_ManaCrystal_Pure.label>
+  <TM_ManaCrystal_Pure.description>Грановані злитки згущеної чистої мани. Основне паливо Мана-Тигля (+300% швидкості виробництва на добу).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Necrotic.label>кристал некро-міазми</TM_ManaCrystal_Necrotic.label>
+  <TM_ManaCrystal_Necrotic.description>Смарагдово-темні злитки некро-міазми для некро-режиму Тигля (+350%), мінометних снарядів або нейтралізації з кристалом Аніми.</TM_ManaCrystal_Necrotic.description>
+  <TM_ManaCrystal_Wild.label>кристал дикого ефіру</TM_ManaCrystal_Wild.label>
+  <TM_ManaCrystal_Wild.description>Фіолетові злитки дикого ефіру з бур або вихлопу Тигля для форсажу +400%, ЕМІ-снарядів або перегонки в чисті кристали.</TM_ManaCrystal_Wild.description>
+  <TM_ManaCrystal_Anima.label>кристал благодаті Аніми</TM_ManaCrystal_Anima.label>
+  <TM_ManaCrystal_Anima.description>Бірюзово-золотисті злитки Аніми для режиму затишку Тигля (+180% і +6 настрою), очисних снарядів або нейтралізації некро-кристалів.</TM_ManaCrystal_Anima.description>
+  <TM_ManaCrystal_Void.label>кристал серпанку Порожнечі</TM_ManaCrystal_Void.label>
+  <TM_ManaCrystal_Void.description>Багряні злитки Порожнечі для +300% швидкості верстатів і +35% ККД кіл магії та големів, снарядів жаху або нейтралізації.</TM_ManaCrystal_Void.description>
+  <TM_Shell_NecroticMiasma.label>снаряд некро-міазми</TM_Shell_NecroticMiasma.label>
+  <TM_Shell_NecroticMiasma.description>Мінометний снаряд, що утворює хмару некро-міазми: сковує холодом живих ворогів і лікує союзну нежить.</TM_Shell_NecroticMiasma.description>
+  <TM_Bullet_Shell_NecroticMiasma.label>снаряд некро-міазми</TM_Bullet_Shell_NecroticMiasma.label>
+  <TM_Shell_WildSurge.label>штормовий ЕМІ-снаряд дикого ефіру</TM_Shell_WildSurge.label>
+  <TM_Shell_WildSurge.description>Мінометний снаряд із потужним ЕМІ-розрядом проти механоїдів та хмарою ефірного перевантаження.</TM_Shell_WildSurge.description>
+  <TM_Bullet_Shell_WildSurge.label>штормовий ЕМІ-снаряд дикого ефіру</TM_Bullet_Shell_WildSurge.label>
+  <TM_Shell_AnimaGrace.label>очисний снаряд Аніми</TM_Shell_AnimaGrace.label>
+  <TM_Shell_AnimaGrace.description>Мінометний снаряд, що очищує зону від ворожих міазмів, лікує живих союзників і обпікає нежить.</TM_Shell_AnimaGrace.description>
+  <TM_Bullet_Shell_AnimaGrace.label>очисний снаряд Аніми</TM_Bullet_Shell_AnimaGrace.label>
+  <TM_Shell_VoidHaze.label>снаряд жаху Порожнечі</TM_Shell_VoidHaze.label>
+  <TM_Shell_VoidHaze.description>Мінометний снаряд із багряним кристалом Порожнечі, що випалює ману ворогів і сіє жах.</TM_Shell_VoidHaze.description>
+  <TM_Bullet_Shell_VoidHaze.label>снаряд жаху Порожнечі</TM_Bullet_Shell_VoidHaze.label>
+  <TM_Weapon_GrenadeNecroMute.label>некро-гранати ефірної німоти</TM_Weapon_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeNecroMute.description>Нелетальні антимагічні гранати за аналогією з ЕМІ, заповнені кристалами некро-міазмів. Не завдають фізичної шкоди, випалюють 28% мани, зривають каст і накладають на магів 12 секунд ефірної німоти.</TM_Weapon_GrenadeNecroMute.description>
+  <TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>кинути некро-гранату німоти</TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>
+  <TM_Proj_GrenadeNecroMute.label>некро-граната ефірної німоти</TM_Proj_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeVoidMute.label>порожнинні гранати ефірної німоти</TM_Weapon_GrenadeVoidMute.label>
+  <TM_Weapon_GrenadeVoidMute.description>Нелетальні антимагічні гранати з кристалами Порожнечі. Без фізичної шкоди схлопують ману в зоні вибуху до 0% вакууму, випалюють 40% мани, накладають 14 с ефірної німоти на магів і дають «Антимагічну ясність» звичайним бійцям.</TM_Weapon_GrenadeVoidMute.description>
+  <TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>кинути порожнинну гранату німоти</TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>
+  <TM_Proj_GrenadeVoidMute.label>порожнинна граната ефірної німоти</TM_Proj_GrenadeVoidMute.label>
+  <TM_Apparel_AetherModularBelt.label>поясний ефірний розрядник</TM_Apparel_AetherModularBelt.label>
+  <TM_Apparel_AetherModularBelt.description>Поясний кристалічний конденсатор спеціально для звичайних бійців без класів. Приймає будь-який із 5 манакристалів: Чистий (стрілецький щит 110 од.), Дикий (-35% прицілювання/перезарядка та підрив кишень мани), Некро/Порожнеча (кулі випалюють ману й вішають 4 с німоти), Аніма (бойова регенерація).</TM_Apparel_AetherModularBelt.description>
+  <TM_AetherFieldSuppressor.label>польовий придушувач ефіру</TM_AetherFieldSuppressor.label>
+  <TM_AetherFieldSuppressor.description>Тактичний антимагічний пілон, що висмоктує ману в радіусі 6.9 клітинок до вакууму: блокує важкі закляття ворожих магів, дає «Антимагічну ясність» звичайним бійцям і подає зібраний ефір у трубопровід.</TM_AetherFieldSuppressor.description>
+  <TM_AetherArcTurret.label>ефірна променева турель</TM_AetherArcTurret.label>
+  <TM_AetherArcTurret.description>Автоматична турель без витрат сталі на ствол, що стріляє стисненим ефіром із підключеного трубопроводу й змінює ефект променя залежно від поданої магічної фракції або міазму.</TM_AetherArcTurret.description>
+  <TM_Gun_AetherArcTurret.label>ефірний дуговий випромінювач</TM_Gun_AetherArcTurret.label>
+  <TM_Gun_AetherArcTurret.description>Дворельсовий призматичний випромінювач ефірної турелі.</TM_Gun_AetherArcTurret.description>
+  <TM_Bullet_AetherArcTurret.label>ефірний імпульс</TM_Bullet_AetherArcTurret.label>
+</LanguageData>

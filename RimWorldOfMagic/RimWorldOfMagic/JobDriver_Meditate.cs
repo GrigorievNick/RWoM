@@ -175,7 +175,7 @@ namespace TorannMagic
                         CompAbilityUserMight comp = SkillOwner?.GetCompAbilityUserMight();
                         if (TM_Calc.IsPawnInjured(this.pawn, 0))
                         {
-                            TM_Action.DoAction_HealPawn(this.pawn, this.pawn, 1, Rand.Range(.25f, .4f) * chiMultiplier * (1+ (.1f *pwrVal)));
+                            TM_Action.DoAction_HealPawn(this.pawn, this.pawn, 1, Rand.Range(.25f, .4f) * chiMultiplier * (1+ (.1f *pwrVal)), applyMagicalFatigue: false);
                             chiHD.Severity -= 1f;
                             comp.MightUserXP += (int)(2 * chiMultiplier);
                         }

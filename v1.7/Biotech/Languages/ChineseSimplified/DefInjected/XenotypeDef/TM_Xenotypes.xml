@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>灵裔</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>灵魂在凡世与灵界帷幕之间共鸣的人类光耀支系。灵裔天生觉醒魔法潜能，拥有启迪血脉、敏锐的心灵敏感度与温和的共情能力，但空灵的体魄在物理上较为脆弱。</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>天生具备魔法潜能、启迪血脉与高度心灵共鸣的空灵人类，代价是体魄较为脆弱。</TM_Xenotype_Spiritborn.descriptionShort>
+  <TM_Xenotype_Faekin.label>妖精裔</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>传承古老森林妖精血统的优雅后裔。妖精裔步履轻捷、魅力天成，能与自然和谐地引导法力，极适合成为德鲁伊、吟游诗人与元素法师，但不擅承受正面重击。</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>敏捷优雅的妖精血脉后裔，天生具备魔法潜能，但体质较为娇弱。</TM_Xenotype_Faekin.descriptionShort>
+  <TM_Xenotype_Giantsblood.label>巨人裔</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>神话太古巨人的魁梧后裔。天生拥有战士耐力、巨人之血、不可阻挡的架势与钢铁般的强韧体魄，在近身战场上所向披靡。</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>肩宽体壮的武道猛将，天生拥有战士耐力、巨人之血与坚不可摧的韧性。</TM_Xenotype_Giantsblood.descriptionShort>
+  <TM_Xenotype_Demonkin.label>魔裔</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>数代前受异界魔火浸染的凡人后裔。魔裔拥有深厚的法力蓄池、穿透黑夜的视力以及对火焰与毒素的抗性，但血脉中也潜藏着暴烈易怒的性情。</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>受异界浸染的施法者，拥有深厚法力池、夜视能力与火焰抗性，但性情炽烈易怒。</TM_Xenotype_Demonkin.descriptionShort>
+  <TM_Xenotype_ManaPariah.label>斥魔血裔</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>经过基因改造的猎巫战士，全身细胞主动排斥原始法力。斥魔血裔携带遗传性魔力过敏，同时觉醒了战士耐力、迅捷步法与战场生存力，是猎杀失控施法者的精锐先锋。</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>排斥魔力的武道专精战士，专为凭速度、耐力与坚韧猎杀施法者而培育。</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

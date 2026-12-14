@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>Máx. de classes por colono (limite multiclasse):</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>Número máximo de classes mágicas ou marciais distintas que um único colono pode despertar (1 = apenas uma classe; padrão: 2, máx.: 6). Classes adicionais podem ser despertadas por um ritual no Círculo Mágico (no estágio Adepto ou Nível 10+) ou com Gemas de Intuição de domínio cruzado.</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0} já despertou este caminho. Realize um Ritual de Despertar Multiclasse em um Círculo Mágico para aprender uma classe adicional.</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0} despertou «{1}»! Leia um livro de classe compatível ou realize um ritual no Círculo Mágico para desbloquear uma classe adicional.</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0} atingiu o limite multiclasse ({1}/{2} classes — ajustável nas configurações do mod).</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>Despertar Multiclasse (limite atingido: {0}/{1} classes)</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>Despertar Multiclasse (requer estágio Adepto em uma classe existente)</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>Despertar Multiclasse (requer nível {0} de Magia ou Vigor, atual: {1})</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>Despertar Multiclasse (coloque um livro/pergaminho de classe não aprendida + {0} Magicita bruta perto do círculo)</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>Despertar Multiclasse: {0} ({1})</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>necessário {0}/{1} de Magicita bruta perto do círculo</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0} despertou uma classe adicional através do Círculo Mágico: {1}!</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>Limite de Ascensão multiclasse: 1 habilidade suprema Ascendida ativa; disciplinas secundárias evoluem até Mestre.</TM_Multiclass_AscensionCapHint>
+</LanguageData>

@@ -6,4 +6,15 @@
   <TM_TravelSafety_Heat>calor perigoso</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>o invólucro etéreo está prestes a desaparecer</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>O destino não é mais seguro. Dê uma nova ordem de deslocamento para confirmar o risco.</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0} não pode usar Passagem da lâmina nesse alvo: não há uma linha de investida livre.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} não pode usar Passagem da lâmina no chão vazio: clique diretamente em um inimigo em pé para avançar e golpear.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} não pode usar Passagem da lâmina em {1}: o alvo já está derrubado.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} não pode usar Passagem da lâmina em {1}: o alvo precisa ser ativamente hostil.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} não pode usar Passagem da lâmina em {1}: já está corpo a corpo (é preciso ao menos 1 célula de espaço para investir).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} não pode usar Passagem da lâmina em {1}: uma porta fechada bloqueia a linha reta de investida.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} não pode usar Passagem da lâmina em {1}: uma parede ou terreno intransponível bloqueia a linha reta de investida.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} não pode usar Passagem da lâmina em {1}: {2} está na linha reta de investida.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} não pode usar Passagem da lâmina em {1}: a célula de parada em frente ao alvo está bloqueada por {2} — tente um ângulo aberto.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} não pode usar Passagem da lâmina em {1}: não há célula livre para parar diretamente em frente ao alvo.</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>Nenhum colono aceitou a ordem {0}: colonos trabalhando em um raio de 6 células do ponto marcado a aceitam (Social aumenta a chance em outras ordens).</TM_CommanderNoTakers>
 </LanguageData>

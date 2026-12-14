@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_FleshEnergyEfficiency.description>レベルごとにエネルギー効率が10%上昇する（初期エネルギー効率: 50%）。</TM_Golem_FleshEnergyEfficiency.description>
+  <TM_Golem_FleshEnergyEfficiency.label>筋繊維効率</TM_Golem_FleshEnergyEfficiency.label>
+  <TM_Golem_FleshEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（初期充電速度: 100エネルギー/時）。</TM_Golem_FleshEnergyRate.description>
+  <TM_Golem_FleshEnergyRate.label>エネルギー合成</TM_Golem_FleshEnergyRate.label>
+  <TM_Golem_FleshLifeStage.description>基本能力を強化し、「四肢切断」アビリティを追加する。
+移動:	+[20%/35%/50%]
+耐久力:		+[30%/50%/70%]
+
+四肢切断
+消費憤怒:	25
+クールダウン:	13秒
+射程:	1セル</TM_Golem_FleshLifeStage.description>
+  <TM_Golem_FleshLifeStage.label>人造躯体出力</TM_Golem_FleshLifeStage.label>
+  <TM_Golem_FleshMaxEnergy.description>レベルごとに最大エネルギーが400増加する（初期最大エネルギー: 800）。</TM_Golem_FleshMaxEnergy.description>
+  <TM_Golem_FleshMaxEnergy.label>筋持久力</TM_Golem_FleshMaxEnergy.label>
+  <TM_Golem_FleshRestore.label>部位修復</TM_Golem_FleshRestore.label>
+  <TM_Golem_Flesh_ChestCage.description>装甲を強化する:
+打撃:	28%
+刺突:	10%
+熱:	5%</TM_Golem_Flesh_ChestCage.description>
+  <TM_Golem_Flesh_ChestCage.label>胸部外骨格ケージ</TM_Golem_Flesh_ChestCage.label>
+  <TM_Golem_Flesh_EyesT1.description>視覚効率が100%上昇する。</TM_Golem_Flesh_EyesT1.description>
+  <TM_Golem_Flesh_EyesT1.label>四眼視覚</TM_Golem_Flesh_EyesT1.label>
+  <TM_Golem_Flesh_EyesT2.description>敵を恐怖に陥れて減速させるアビリティを解放する。
+
+邪眼
+消費憤怒:	10
+クールダウン:	2.2秒
+射程:	40</TM_Golem_Flesh_EyesT2.description>
+  <TM_Golem_Flesh_EyesT2.label>邪眼</TM_Golem_Flesh_EyesT2.label>
+  <TM_Golem_Flesh_Horns.description>刺突攻撃および突進アビリティを追加する。
+
+猛牛突進
+消費憤怒:	5
+クールダウン:	10秒</TM_Golem_Flesh_Horns.description>
+  <TM_Golem_Flesh_Horns.label>角</TM_Golem_Flesh_Horns.label>
+  <TM_Golem_Flesh_LeftArmBrace.description>防御率（ブロック率）が20%上昇する。右腕のブレースと重複する。</TM_Golem_Flesh_LeftArmBrace.description>
+  <TM_Golem_Flesh_LeftArmBrace.label>左腕ブレース</TM_Golem_Flesh_LeftArmBrace.label>
+  <TM_Golem_Flesh_LeftArmCleaver.description>植物の収穫が可能になる。
+		
+範囲薙ぎ裂き
+消費憤怒:	15
+ダメージ:	15
+範囲:	2セル</TM_Golem_Flesh_LeftArmCleaver.description>
+  <TM_Golem_Flesh_LeftArmCleaver.label>左腕大鉈（収穫）</TM_Golem_Flesh_LeftArmCleaver.label>
+  <TM_Golem_Flesh_LegPlates.description>装甲を強化する:
+打撃:	10%
+刺突:	15%
+熱:	8%</TM_Golem_Flesh_LegPlates.description>
+  <TM_Golem_Flesh_LegPlates.label>脚部装甲板</TM_Golem_Flesh_LegPlates.label>
+  <TM_Golem_Flesh_RightArmBrace.description>防御率（ブロック率）が20%上昇する。左腕のブレースと重複する。</TM_Golem_Flesh_RightArmBrace.description>
+  <TM_Golem_Flesh_RightArmBrace.label>右腕ブレース</TM_Golem_Flesh_RightArmBrace.label>
+  <TM_Golem_Flesh_RightArmCleaver.description>樹木の伐採が可能になる。
+
+範囲薙ぎ裂き
+消費憤怒:	15
+ダメージ:	15
+範囲:	2セル</TM_Golem_Flesh_RightArmCleaver.description>
+  <TM_Golem_Flesh_RightArmCleaver.label>右腕大鉈（伐採）</TM_Golem_Flesh_RightArmCleaver.label>
+  <TM_Golem_Flesh_ShoulderPlates.description>装甲を強化する:
+打撃:	14%
+刺突:	12%
+熱:	10%</TM_Golem_Flesh_ShoulderPlates.description>
+  <TM_Golem_Flesh_ShoulderPlates.label>肩部装甲板</TM_Golem_Flesh_ShoulderPlates.label>
+  <TM_Golem_Flesh_SkullPlate.description>装甲を強化する:
+打撃:	12%
+刺突:	18%
+熱:	8%</TM_Golem_Flesh_SkullPlate.description>
+  <TM_Golem_Flesh_SkullPlate.label>頭蓋装甲板</TM_Golem_Flesh_SkullPlate.label>
+  <TM_Golem_Flesh_SpineGuard.description>装甲を強化する:
+打撃:	12%
+刺突:	14%
+熱:	5%</TM_Golem_Flesh_SpineGuard.description>
+  <TM_Golem_Flesh_SpineGuard.label>脊椎ガード</TM_Golem_Flesh_SpineGuard.label>
+  <TM_Golem_Flesh_Tusks.description>強力な噛みつき攻撃を追加する。</TM_Golem_Flesh_Tusks.description>
+  <TM_Golem_Flesh_Tusks.label>牙</TM_Golem_Flesh_Tusks.label>
+  <TM_Golem_Flesh_Wings.description>ゴーレムを加速させるアビリティを追加する。
+
+ヘイスト
+消費憤怒:	15
+クールダウン:	6秒
+攻撃速度と移動速度が2倍になる</TM_Golem_Flesh_Wings.description>
+  <TM_Golem_Flesh_Wings.label>翼</TM_Golem_Flesh_Wings.label>
+  <TM_Golem_HollowAffinityArcane.description>ホロウゴーレム内部の秘術エネルギーをさらに高める。この親和性によりゴーレムの両眼が赤紫色に輝く。秘術親和により追加能力を得る:
+移動: +[15/25/30]%
+耐久力:	+[55/85/100]%
+*ゴーレム1体につき付与できる親和属性は1種類のみ*</TM_Golem_HollowAffinityArcane.description>
+  <TM_Golem_HollowAffinityArcane.label>秘術親和</TM_Golem_HollowAffinityArcane.label>
+  <TM_Golem_HollowAffinityDeath.description>ホロウゴーレム内部の秘術エネルギーに死の魔力を織り込む。この親和性によりゴーレムの両眼が緑色に輝く。死の親和により追加能力を得る:
+移動: +[10/15/20]%
+耐久力:	+[65/90/110]%
+*ゴーレム1体につき付与できる親和属性は1種類のみ*</TM_Golem_HollowAffinityDeath.description>
+  <TM_Golem_HollowAffinityDeath.label>死の親和</TM_Golem_HollowAffinityDeath.label>
+  <TM_Golem_HollowAffinityFire.description>ホロウゴーレム内部の秘術エネルギーに炎の元素を織り込む。この親和性によりゴーレムの両眼が赤橙色に輝く。炎の親和により追加能力を得る:
+移動: +[25/40/50]%
+耐久力:	+[40/60/75]%
+*ゴーレム1体につき付与できる親和属性は1種類のみ*</TM_Golem_HollowAffinityFire.description>
+  <TM_Golem_HollowAffinityFire.label>炎の親和</TM_Golem_HollowAffinityFire.label>
+  <TM_Golem_HollowAffinityIce.description>ホロウゴーレム内部の秘術エネルギーに水の元素を織り込む。この親和性によりゴーレムの両眼が淡い青色に輝く。水の親和により追加能力を得る:
+移動: +[20/30/35]%
+耐久力:	+[50/75/90]%
+*ゴーレム1体につき付与できる親和属性は1種類のみ*</TM_Golem_HollowAffinityIce.description>
+  <TM_Golem_HollowAffinityIce.label>水の親和</TM_Golem_HollowAffinityIce.label>
+  <TM_Golem_HollowAxe.description>一振りごとに複数の敵を切り裂く巨大な戦斧を追加する。ホロウアックスは武器スロットを占有する（装備できる武器は1つのみ）。</TM_Golem_HollowAxe.description>
+  <TM_Golem_HollowAxe.label>ホロウアックス</TM_Golem_HollowAxe.label>
+  <TM_Golem_HollowBreastPlate.description>胸部および胴体の装甲を強化する:
+打撃:	+24%
+刺突:	+36%
+熱:	+16%
+耐久:	+12%</TM_Golem_HollowBreastPlate.description>
+  <TM_Golem_HollowBreastPlate.label>胸甲</TM_Golem_HollowBreastPlate.label>
+  <TM_Golem_HollowCloak.description>フェードクロークは着用者の基本移動速度を常時上昇させ、わずかな防護効果を与える。またエネルギーを消費してマップ上の別の地点へ瞬時に転移できる。敵の近くへフェード転移した場合、転移先周辺の敵それぞれに腐朽の衝撃波を浴びせる。
+
+打撃:	+12%
+刺突:	+6%
+熱:	+18%
+調和: +10%
+移動速度 +1セル/秒
+
+フェード・ディケイ
+消費エネルギー:	30
+クールダウン:	10秒
+最小射程:	10セル
+最大射程:	200セル
+腐朽半径:	4セル
+命中率:	80%</TM_Golem_HollowCloak.description>
+  <TM_Golem_HollowCloak.label>フェードクローク</TM_Golem_HollowCloak.label>
+  <TM_Golem_HollowCrown.description>着用者の意志を常時強化して魔法攻撃から守り、わずかな物理防護も与える。アクティブ効果として他者の呪文の魔力を検知し、無効化・反射する。
+
+呪文反射
+消費エネルギー:	50
+クールダウン:	6.6秒
+射程:	100セル
+反射した呪文のマナコストに応じてダメージと効果範囲が変動する</TM_Golem_HollowCrown.description>
+  <TM_Golem_HollowCrown.label>覚醒の王冠</TM_Golem_HollowCrown.label>
+  <TM_Golem_HollowEnergyEfficiency.description>レベルごとにエネルギー効率が10%上昇する（初期エネルギー効率: 50%）。</TM_Golem_HollowEnergyEfficiency.description>
+  <TM_Golem_HollowEnergyEfficiency.label>マナ変換器</TM_Golem_HollowEnergyEfficiency.label>
+  <TM_Golem_HollowEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（初期充電速度: 30エネルギー/時）。</TM_Golem_HollowEnergyRate.description>
+  <TM_Golem_HollowEnergyRate.label>マナ集積器</TM_Golem_HollowEnergyRate.label>
+  <TM_Golem_HollowFGArcane.description>秘術のフォーカスジェムにより、闇のエネルギーを巨大なシャドウボルトへと凝縮できるようになる。爆発を伴う単発のシャドウボルトを標的に放つ。超長射程。
+
+消費エネルギー: 50
+最小射程: 10
+最大射程: 120
+*使用できるフォーカスジェムは1つのみ*</TM_Golem_HollowFGArcane.description>
+  <TM_Golem_HollowFGArcane.label>フォーカスジェム: 秘術</TM_Golem_HollowFGArcane.label>
+  <TM_Golem_HollowFGDeath.description>死のフォーカスジェムにより、死のエネルギーを放つフィールドでゴーレムを包む。周囲の敵へ定期的に落雷のような死の一撃を浴びせ、ゴーレムから10セル以内でポーンが死亡すると追加の一撃が発生する。
+
+消費エネルギー: 10
+射程: 10
+*使用できるフォーカスジェムは1つのみ*</TM_Golem_HollowFGDeath.description>
+  <TM_Golem_HollowFGDeath.label>フォーカスジェム: 死</TM_Golem_HollowFGDeath.label>
+  <TM_Golem_HollowFGFire.description>炎のフォーカスジェムにより、炎の元素を激しいファイアボルトの斉射へと凝縮できるようになる。標的から8セル以内の敵に向けて20発のファイアボルトを放つ。
+
+消費エネルギー: 20
+最小射程: 6
+最大射程: 80
+*使用できるフォーカスジェムは1つのみ*</TM_Golem_HollowFGFire.description>
+  <TM_Golem_HollowFGFire.label>フォーカスジェム: 炎</TM_Golem_HollowFGFire.label>
+  <TM_Golem_HollowFGIce.description>氷のフォーカスジェムにより、氷の元素を高速連射されるアイスボルトの奔流へと凝縮できるようになる。標的から12セル以内の敵に向けて20発のアイスボルトを放つ。
+
+消費エネルギー: 30
+最小射程: 8
+最大射程: 80
+*使用できるフォーカスジェムは1つのみ*</TM_Golem_HollowFGIce.description>
+  <TM_Golem_HollowFGIce.label>フォーカスジェム: 氷</TM_Golem_HollowFGIce.label>
+  <TM_Golem_HollowFlamesOfDevouringApathy.description>25セル以内の室温を能動的に調整し、あらゆる汚れを消滅させる。淡く神秘的な光を放つ。これらの効果はホロウゴーレムが休眠状態のときのみ有効となる。
+		*この強化は「消えゆく炎の宝珠」とスロットを共有しており、導入すると既存のものを置き換える*</TM_Golem_HollowFlamesOfDevouringApathy.description>
+  <TM_Golem_HollowFlamesOfDevouringApathy.label>虚無を喰らう炎</TM_Golem_HollowFlamesOfDevouringApathy.label>
+  <TM_Golem_HollowHelm.description>頭部および頭蓋を保護する:
+打撃:	+26%
+刺突:	+9%
+熱:	+11%
+耐久:	+15%</TM_Golem_HollowHelm.description>
+  <TM_Golem_HollowHelm.label>兜</TM_Golem_HollowHelm.label>
+  <TM_Golem_HollowMaxEnergy.description>レベルごとに最大エネルギーが500増加する（初期最大エネルギー: 2500）。</TM_Golem_HollowMaxEnergy.description>
+  <TM_Golem_HollowMaxEnergy.label>マナセル</TM_Golem_HollowMaxEnergy.label>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.description>マップ上でポーンが死亡するたびに、現在進行中の研究技術に研究ポイントが加算される。また切り替えによって25セル以内の火災を検知して吸収・消火でき、淡い銀色の光を放つ。これらの効果はホロウゴーレムが休眠状態のときのみ有効となる。
+		*この強化は「虚無を喰らう炎」とスロットを共有しており、導入すると既存のものを置き換える*</TM_Golem_HollowOrbOfExtinguishedFlames.description>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.label>消えゆく炎の宝珠</TM_Golem_HollowOrbOfExtinguishedFlames.label>
+  <TM_Golem_HollowPGArcane.description>秘術の守護ジェムにより、敵の遠距離攻撃者を「絶望の淵」と呼ばれる逆転シールドで包囲できるようになる。「絶望の淵」は外部からの飛翔体を通すが、内部から外への飛翔体をすべて遮断する。
+		
+消費エネルギー:	40
+クールダウン:	360
+射程:		60
+持続時間:	20秒
+*使用できる守護ジェムは1つのみ*</TM_Golem_HollowPGArcane.description>
+  <TM_Golem_HollowPGArcane.label>守護ジェム: 秘術</TM_Golem_HollowPGArcane.label>
+  <TM_Golem_HollowPGDeath.description>死の守護ジェムにより、ゴーレムの周囲に呪いのオーラを纏わせる。15セル以内の敵に意志力と戦闘能力を低下させる呪いを付与する。影響を受ける敵の数にかかわらず、消費エネルギーは常に10となる。
+		
+オーラ範囲:	15
+脈動間隔:	12秒
+消費エネルギー:	1パルスあたり10
+*使用できる守護ジェムは1つのみ*</TM_Golem_HollowPGDeath.description>
+  <TM_Golem_HollowPGDeath.label>守護ジェム: 死</TM_Golem_HollowPGDeath.label>
+  <TM_Golem_HollowPGDoom.description>死の深淵の守護ジェムにより、定命の重みで敵を呪う。36セル以内の敵に移動速度を低下させる呪いを付与する。
+		
+オーラ範囲:	36
+脈動間隔:	10秒
+消費エネルギー:	対象1体あたり8
+*使用できる守護ジェムは1つのみ*</TM_Golem_HollowPGDoom.description>
+  <TM_Golem_HollowPGDoom.label>守護ジェム: 死の深淵</TM_Golem_HollowPGDoom.label>
+  <TM_Golem_HollowPGFire.description>炎の守護ジェムにより、「燃え盛る怒り」の炎の盾でゴーレム自身を包み込めるようになる。「燃え盛る怒り」はあらゆる攻撃の被ダメージを35%軽減し、傷を焼灼し、よろめきを防ぎ、周囲の敵を焼き払う。
+
+消費エネルギー: 120
+クールダウン: 1200秒
+持続時間: 100秒
+*使用できる守護ジェムは1つのみ*</TM_Golem_HollowPGFire.description>
+  <TM_Golem_HollowPGFire.label>守護ジェム: 炎</TM_Golem_HollowPGFire.label>
+  <TM_Golem_HollowPGIce.description>水の守護ジェムにより、ゴーレムが飛来する攻撃を回避できるようになる。回避率はゴーレムのエネルギー残量割合に比例し、回避するたびにエネルギーを5消費する。ゴーレムのエネルギーがアビリティ使用に必要な最低閾値を上回っている限り常時発動する。
+		*使用できる守護ジェムは1つのみ*</TM_Golem_HollowPGIce.description>
+  <TM_Golem_HollowPGIce.label>守護ジェム: 水</TM_Golem_HollowPGIce.label>
+  <TM_Golem_HollowRestore.label>部位修復</TM_Golem_HollowRestore.label>
+  <TM_Golem_HollowShoulders.description>肩、襟元、首周りを保護する:
+打撃:	+10%
+刺突:	+23%
+熱:	+7%
+耐久:	+8%</TM_Golem_HollowShoulders.description>
+  <TM_Golem_HollowShoulders.label>肩当て</TM_Golem_HollowShoulders.label>
+  <TM_Golem_HollowStaff.description>遠距離の魔法攻撃を可能にする。ホロウスタッフは武器スロットを占有する（装備できる武器は1つのみ）。</TM_Golem_HollowStaff.description>
+  <TM_Golem_HollowStaff.label>ホロウスタッフ</TM_Golem_HollowStaff.label>
+  <TM_Golem_MaharalArmor.description>全体の防護性能を高める:
+打撃:	+[9,16,21]%
+刺突:	+[13,22,29]%
+熱:	+[8,14,18]%</TM_Golem_MaharalArmor.description>
+  <TM_Golem_MaharalArmor.label>装甲</TM_Golem_MaharalArmor.label>
+  <TM_Golem_MaharalEnergyEfficiency.description>レベルごとにエネルギー効率が10%上昇する（初期エネルギー効率: 50%）。</TM_Golem_MaharalEnergyEfficiency.description>
+  <TM_Golem_MaharalEnergyEfficiency.label>エネルギー効率</TM_Golem_MaharalEnergyEfficiency.label>
+  <TM_Golem_MaharalEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（初期充電速度: 30エネルギー/時）。</TM_Golem_MaharalEnergyRate.description>
+  <TM_Golem_MaharalEnergyRate.label>エネルギー再生</TM_Golem_MaharalEnergyRate.label>
+  <TM_Golem_MaharalHeat.description>休眠状態の間、ゴーレムが熱を発生させられるようにする。</TM_Golem_MaharalHeat.description>
+  <TM_Golem_MaharalHeat.label>発熱機構</TM_Golem_MaharalHeat.label>
+  <TM_Golem_MaharalLifeStage.description>能力値を強化する:
+移動:	+[20%/30%/40%]
+耐久力:		+[20%/40%/50%]</TM_Golem_MaharalLifeStage.description>
+  <TM_Golem_MaharalLifeStage.label>フレーム段階</TM_Golem_MaharalLifeStage.label>
+  <TM_Golem_MaharalMaxEnergy.description>レベルごとに最大エネルギーが100増加する（初期最大エネルギー: 800）。</TM_Golem_MaharalMaxEnergy.description>
+  <TM_Golem_MaharalMaxEnergy.label>エネルギー貯蔵</TM_Golem_MaharalMaxEnergy.label>
+  <TM_Golem_MaharalPower.description>休眠状態の間、ゴーレムが余剰電力を発電できるようにする。</TM_Golem_MaharalPower.description>
+  <TM_Golem_MaharalPower.label>発電機構</TM_Golem_MaharalPower.label>
+  <TM_Golem_MaharalRepair.label>部位修復</TM_Golem_MaharalRepair.label>
+  <TM_Golem_MechaAxe.description>軽装の敵集団を薙ぎ払うのに適した素早い斬撃を追加する。DPS 16.4、装甲貫通 1.15。
+		*この強化はメカソードとスロットを共有しており、導入するとメカソードを置き換える*</TM_Golem_MechaAxe.description>
+  <TM_Golem_MechaAxe.label>メカアックス</TM_Golem_MechaAxe.label>
+  <TM_Golem_MechaBallisticPlate.description>レベルごとに装甲が強化されるが、移動速度が低下する:
+打撃:	+[24,37,49]%
+刺突:	+[35,53,68]%
+熱:	+[40,60,75]%
+移動:	-[.3c,.5c,.6c]%</TM_Golem_MechaBallisticPlate.description>
+  <TM_Golem_MechaBallisticPlate.label>防弾装甲板</TM_Golem_MechaBallisticPlate.label>
+  <TM_Golem_MechaEarthCore.description>ゴーレムの能力値を常時強化し、シールドを展開するアビリティを追加する。
+装甲:		+[10%/18%/25%]
+クールダウン:	+[5%/10%/15%]
+修復ボーナス:	+[60%/120%/180%]
+エネルギー消費:	+[5%/10%/15%]
+演算処理:	+[15%/30%/45%]
+
+シールドプロトコル
+クールダウン:	10秒
+消費エネルギー:	10
+シールド耐久:	120</TM_Golem_MechaEarthCore.description>
+  <TM_Golem_MechaEarthCore.label>アースコア</TM_Golem_MechaEarthCore.label>
+  <TM_Golem_MechaEarthShard.description>ゴーレムの能力値を強化する:
+耐久力:		+[40%/80%/120%]</TM_Golem_MechaEarthShard.description>
+  <TM_Golem_MechaEarthShard.label>アースシャード</TM_Golem_MechaEarthShard.label>
+  <TM_Golem_MechaEnergyEfficiency.description>レベルごとにエネルギー効率が10%上昇する（初期エネルギー効率: 50%）。</TM_Golem_MechaEnergyEfficiency.description>
+  <TM_Golem_MechaEnergyEfficiency.label>エネルギー変換器</TM_Golem_MechaEnergyEfficiency.label>
+  <TM_Golem_MechaEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（電力網未接続時の初期充電速度: 50エネルギー/時）。電力網に接続すると充電速度がさらに上昇する。</TM_Golem_MechaEnergyRate.description>
+  <TM_Golem_MechaEnergyRate.label>電導ニューロコア</TM_Golem_MechaEnergyRate.label>
+  <TM_Golem_MechaExtinguisher.description>火災を素早く消火する機能を追加する。</TM_Golem_MechaExtinguisher.description>
+  <TM_Golem_MechaExtinguisher.label>消火装置</TM_Golem_MechaExtinguisher.label>
+  <TM_Golem_MechaFlameCore.description>ゴーレムの能力値を常時強化し、周囲の汚れを焼き払うアビリティを追加する。
+移動:	+[0.5c/0.9c/1.2c]
+演算処理:	+[10%/20%/30%]
+アビリティ威力:	+[10%/20%/30%]
+エネルギー消費:	+[10%/20%/30%]
+
+清掃プロトコル
+クールダウン:	6秒
+範囲:	2セル
+消費エネルギー:	汚れ1つにつき4</TM_Golem_MechaFlameCore.description>
+  <TM_Golem_MechaFlameCore.label>フレイムコア</TM_Golem_MechaFlameCore.label>
+  <TM_Golem_MechaFlameShard.description>ゴーレムの能力値を強化する:
+移動:	+[15%/30%/40%]
+耐久力:		+[15%/30%/40%]</TM_Golem_MechaFlameShard.description>
+  <TM_Golem_MechaFlameShard.label>フレイムシャード</TM_Golem_MechaFlameShard.label>
+  <TM_Golem_MechaGatlingCannon.description>12点バーストの銃撃を放つ。
+クールダウン:	5秒
+消費エネルギー:	40
+射程:		40</TM_Golem_MechaGatlingCannon.description>
+  <TM_Golem_MechaGatlingCannon.label>ガトリング砲</TM_Golem_MechaGatlingCannon.label>
+  <TM_Golem_MechaHammer.description>ゴーレムの拳を上回る苛烈な打撃攻撃を追加する。</TM_Golem_MechaHammer.description>
+  <TM_Golem_MechaHammer.label>メカハンマー</TM_Golem_MechaHammer.label>
+  <TM_Golem_MechaLightningCore.description>ゴーレムの能力値を常時強化し、外殻に反射放電コーティングを施して近接攻撃者を電撃でスタンさせる。
+移動:	+[1.2c/1.8c/2.2c]
+クールダウン:	-[15%/30%/45%]
+エネルギー消費:	+[10%/20%/30%]
+演算処理:	-[5%/10%/15%]</TM_Golem_MechaLightningCore.description>
+  <TM_Golem_MechaLightningCore.label>ライトニングコア</TM_Golem_MechaLightningCore.label>
+  <TM_Golem_MechaLightningShard.description>ゴーレムの能力値を強化する:
+移動:	+[25%/50%/75%]</TM_Golem_MechaLightningShard.description>
+  <TM_Golem_MechaLightningShard.label>ライトニングシャード</TM_Golem_MechaLightningShard.label>
+  <TM_Golem_MechaMaxEnergy.description>レベルごとに最大エネルギーが500増加する（初期最大エネルギー: 1000）。</TM_Golem_MechaMaxEnergy.description>
+  <TM_Golem_MechaMaxEnergy.label>エネルギーセル</TM_Golem_MechaMaxEnergy.label>
+  <TM_Golem_MechaMiningLaser.description>指定された壁や岩盤を採掘できるようにする。
+消費エネルギー: [20,18,16,14]
+レーザー出力: [40,50,60,70]</TM_Golem_MechaMiningLaser.description>
+  <TM_Golem_MechaMiningLaser.label>採掘レーザー</TM_Golem_MechaMiningLaser.label>
+  <TM_Golem_MechaRepair.label>部位修復</TM_Golem_MechaRepair.label>
+  <TM_Golem_MechaSword.description>防御を打ち破り四肢を切断するのに適した強力な斬撃を追加する。DPS 20、装甲貫通 0.5。
+		*この強化はメカアックスとスロットを共有しており、導入するとメカアックスを置き換える*</TM_Golem_MechaSword.description>
+  <TM_Golem_MechaSword.label>メカソード</TM_Golem_MechaSword.label>
+  <TM_Golem_MechaWaterCore.description>ゴーレムの能力値を常時強化し、自律修復機構を追加する。
+装甲:		+[5%/10%/15%]
+クールダウン:	-[10%/20%/30%]
+修復ボーナス:	+[100%/200%/300%]
+エネルギー消費:	-[15%/30%/45%]
+
+自律修復
+クールダウン:	3秒
+消費エネルギー:	10(休眠時)、30(稼働時)
+修復量:	8</TM_Golem_MechaWaterCore.description>
+  <TM_Golem_MechaWaterCore.label>ウォーターコア</TM_Golem_MechaWaterCore.label>
+  <TM_Golem_MechaWaterShard.description>ゴーレムの能力値を強化する:
+移動:	+[10%/15%/20%]
+耐久力:		+[30%/50%/70%]</TM_Golem_MechaWaterShard.description>
+  <TM_Golem_MechaWaterShard.label>ウォーターシャード</TM_Golem_MechaWaterShard.label>
+  <TM_Golem_SilkEnergyEfficiency.description>レベルごとにエネルギー効率が8%上昇する（初期エネルギー効率: 40%）。</TM_Golem_SilkEnergyEfficiency.description>
+  <TM_Golem_SilkEnergyEfficiency.label>エネルギー効率</TM_Golem_SilkEnergyEfficiency.label>
+  <TM_Golem_SilkEnergyRate.description>レベルごとにエネルギー充電速度が10%上昇する（初期充電速度: 20エネルギー/時）。</TM_Golem_SilkEnergyRate.description>
+  <TM_Golem_SilkEnergyRate.label>エネルギー再生</TM_Golem_SilkEnergyRate.label>
+  <TM_Golem_SilkLifeStage.description>能力値を強化する:
+移動:	+[20%/30%/40%]
+耐久力:		+[20%/40%/60%]</TM_Golem_SilkLifeStage.description>
+  <TM_Golem_SilkLifeStage.label>フレーム段階</TM_Golem_SilkLifeStage.label>
+  <TM_Golem_SilkMaxEnergy.description>レベルごとに最大エネルギーが100増加する（初期最大エネルギー: 300）。</TM_Golem_SilkMaxEnergy.description>
+  <TM_Golem_SilkMaxEnergy.label>エネルギー貯蔵</TM_Golem_SilkMaxEnergy.label>
+  <TM_Golem_SilkRepair.label>部位修復</TM_Golem_SilkRepair.label>
+  <TM_Golem_SilkSkills.description>強化レベルごとに看守スキルが1上昇する（初期スキルレベル: 7）。</TM_Golem_SilkSkills.description>
+  <TM_Golem_SilkSkills.label>スキル強化</TM_Golem_SilkSkills.label>
+  <TM_Golem_StoneCompactor.description>ゴーレムが岩の塊を砕いて使用可能な石材ブロックへ加工できるようにする。岩の塊をゴーレムに投入すると自動で処理が進むが、ゴーレムが休眠状態である必要がある。</TM_Golem_StoneCompactor.description>
+  <TM_Golem_StoneCompactor.label>岩石破砕機</TM_Golem_StoneCompactor.label>
+  <TM_Golem_StoneEnergyEfficiency.description>レベルごとにエネルギー効率が10%上昇する（初期エネルギー効率: 50%）。</TM_Golem_StoneEnergyEfficiency.description>
+  <TM_Golem_StoneEnergyEfficiency.label>エネルギー効率</TM_Golem_StoneEnergyEfficiency.label>
+  <TM_Golem_StoneEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（初期充電速度: 20エネルギー/時）。</TM_Golem_StoneEnergyRate.description>
+  <TM_Golem_StoneEnergyRate.label>エネルギー再生</TM_Golem_StoneEnergyRate.label>
+  <TM_Golem_StoneHardening.description>全体の防護性能を高める:
+打撃:	+[4,8,12]%
+刺突:	+[11,22,33]%
+熱:	+[6,12,18]%</TM_Golem_StoneHardening.description>
+  <TM_Golem_StoneHardening.label>硬化処理</TM_Golem_StoneHardening.label>
+  <TM_Golem_StoneLifeStage.description>能力値を強化する:
+移動:	+[10%/20%/30%]
+耐久力:		+[40%/70%/100%]</TM_Golem_StoneLifeStage.description>
+  <TM_Golem_StoneLifeStage.label>フレーム段階</TM_Golem_StoneLifeStage.label>
+  <TM_Golem_StoneMaxEnergy.description>レベルごとに最大エネルギーが120増加する（初期最大エネルギー: 800）。</TM_Golem_StoneMaxEnergy.description>
+  <TM_Golem_StoneMaxEnergy.label>エネルギー貯蔵</TM_Golem_StoneMaxEnergy.label>
+  <TM_Golem_StoneRepair.label>部位修復</TM_Golem_StoneRepair.label>
+  <TM_Golem_StoneToBricks.description>時間経過で岩の塊を石材ブロックへと変換する。</TM_Golem_StoneToBricks.description>
+  <TM_Golem_StoneToBricks.label>石材加工</TM_Golem_StoneToBricks.label>
+  <TM_Golem_StrawArmor.description>全体の防護性能を高める:
+打撃:	+[6,11,15]%
+刺突:	+[5,9,13]%
+熱:	+[4,7,10]%</TM_Golem_StrawArmor.description>
+  <TM_Golem_StrawArmor.label>装甲</TM_Golem_StrawArmor.label>
+  <TM_Golem_StrawEnergyEfficiency.description>レベルごとにエネルギー効率が6%上昇する（初期エネルギー効率: 30%）。</TM_Golem_StrawEnergyEfficiency.description>
+  <TM_Golem_StrawEnergyEfficiency.label>エネルギー効率</TM_Golem_StrawEnergyEfficiency.label>
+  <TM_Golem_StrawEnergyRate.description>レベルごとにエネルギー充電速度が20%上昇する（初期充電速度: 20エネルギー/時）。</TM_Golem_StrawEnergyRate.description>
+  <TM_Golem_StrawEnergyRate.label>エネルギー再生</TM_Golem_StrawEnergyRate.label>
+  <TM_Golem_StrawLifeStage.description>能力値を強化する:
+移動:	+[20%/30%/40%]
+耐久力:		+[20%/40%/50%]</TM_Golem_StrawLifeStage.description>
+  <TM_Golem_StrawLifeStage.label>フレーム段階</TM_Golem_StrawLifeStage.label>
+  <TM_Golem_StrawMaxEnergy.description>レベルごとに最大エネルギーが100増加する（初期最大エネルギー: 300）。</TM_Golem_StrawMaxEnergy.description>
+  <TM_Golem_StrawMaxEnergy.label>エネルギー貯蔵</TM_Golem_StrawMaxEnergy.label>
+  <TM_Golem_StrawRepair.label>部位修復</TM_Golem_StrawRepair.label>
+  <TM_Golem_StrawScarecrow.description>招かれざる害虫を追い払い、半径6セル以内の作物の成長速度を上昇させる。</TM_Golem_StrawScarecrow.description>
+  <TM_Golem_StrawScarecrow.label>かかし</TM_Golem_StrawScarecrow.label>
+  <TM_Golem_StrawSeed.description>レベルごとにゴーレムの栽培スキルが2上昇する（初期栽培スキル: 0）。</TM_Golem_StrawSeed.description>
+  <TM_Golem_StrawSeed.label>農耕強化</TM_Golem_StrawSeed.label>
+  <TM_Golem_WoodArmor.description>全体の防護性能を高める:
+打撃:	+[9,17,23]%
+刺突:	+[8,15,21]%
+熱:	+[4,7,10]%</TM_Golem_WoodArmor.description>
+  <TM_Golem_WoodArmor.label>装甲</TM_Golem_WoodArmor.label>
+  <TM_Golem_WoodEnergyEfficiency.description>レベルごとにエネルギー効率が5%上昇する（初期エネルギー効率: 25%）。</TM_Golem_WoodEnergyEfficiency.description>
+  <TM_Golem_WoodEnergyEfficiency.label>エネルギー効率</TM_Golem_WoodEnergyEfficiency.label>
+  <TM_Golem_WoodEnergyRate.description>レベルごとにエネルギー充電速度が15%上昇する（初期充電速度: 25エネルギー/時）。</TM_Golem_WoodEnergyRate.description>
+  <TM_Golem_WoodEnergyRate.label>エネルギー再生</TM_Golem_WoodEnergyRate.label>
+  <TM_Golem_WoodLifeStage.description>能力値を強化する:
+移動:	+[20%/30%/40%]
+耐久力:		+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
+  <TM_Golem_WoodLifeStage.label>フレーム段階</TM_Golem_WoodLifeStage.label>
+  <TM_Golem_WoodMaxEnergy.description>レベルごとに最大エネルギーが100増加する（初期最大エネルギー: 400）。</TM_Golem_WoodMaxEnergy.description>
+  <TM_Golem_WoodMaxEnergy.label>エネルギー貯蔵</TM_Golem_WoodMaxEnergy.label>
+  <TM_Golem_WoodRepair.label>部位修復</TM_Golem_WoodRepair.label>
+  <TM_Golem_WoodSkills.description>強化レベルごとに建築スキルと調教スキルが2、料理スキルが1上昇する。</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.label>スキル強化</TM_Golem_WoodSkills.label>
+  <TM_HollowGolem_CoAArcane.description>能力値を常時強化し、「腐朽の接触」の命中ごとに20 + 5×レベルのエネルギーを回復するよう改良する。
+クールダウン:	-[12%/24%/36%]
+アビリティ威力:		+[10%/20%/30%]
+演算処理:		+[15%/30%/45%]
+被ダメージ倍率:	[85%/80%/75%]
+*使用できる紋章は1種類のみだが、複数段階まで強化可能*</TM_HollowGolem_CoAArcane.description>
+  <TM_HollowGolem_CoAArcane.label>紋章: 秘術</TM_HollowGolem_CoAArcane.label>
+  <TM_HollowGolem_CoADeath.description>能力値を常時強化し、「腐朽の接触」の効果を50%高めて2回連続で打撃を与えるよう改良する。
+装甲:		+[5%/10%/15%]
+クールダウン:	-[8%/16%/24%]
+アビリティ威力:	+[10%/20%/30%]
+演算処理:	+[15%/30%/45%]
+被ダメージ倍率:	[85%/80%/75%]
+*使用できる紋章は1種類のみだが、複数段階まで強化可能*</TM_HollowGolem_CoADeath.description>
+  <TM_HollowGolem_CoADeath.label>紋章: 死</TM_HollowGolem_CoADeath.label>
+  <TM_HollowGolem_CoAFire.description>能力値を常時強化し、「腐朽の接触」に10 + 5×レベルの追加火傷ダメージを付与する:
+移動:	+[0.2c/0.3c/0.35c]
+熱装甲:	+[30%/50%/60%]
+クールダウン:	-[10%/20%/30%]
+演算処理:	+[10%/20%/30%]
+被ダメージ倍率:	[85%/80%/75%]
+
+炎吸収
+消費エネルギー:	0
+クールダウン:	2.5秒
+射程:	4セル
+炎1つあたりの耐久回復量: 10
+*使用できる紋章は1種類のみだが、複数段階まで強化可能*</TM_HollowGolem_CoAFire.description>
+  <TM_HollowGolem_CoAFire.label>紋章: 炎</TM_HollowGolem_CoAFire.label>
+  <TM_HollowGolem_CoAIce.description>能力値を常時強化し、「腐朽の接触」でゴーレム自身と周囲の味方1体の耐久力をそれぞれ8 + 4×レベル回復するよう改良する。
+装甲:		+[5%/10%/15%]
+クールダウン:	-[10%/20%/30%]
+演算処理:	+[10%/20%/30%]
+被ダメージ倍率:	[85%/80%/75%]
+*使用できる紋章は1種類のみだが、複数段階まで強化可能*</TM_HollowGolem_CoAIce.description>
+  <TM_HollowGolem_CoAIce.label>紋章: 水</TM_HollowGolem_CoAIce.label>
+</LanguageData>

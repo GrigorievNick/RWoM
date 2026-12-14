@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritMonkMeridian.reportString>静寂の経絡を導いている。</TM_SpiritMonkMeridian.reportString>
+  <TM_SpiritPalmSeal.reportString>TargetBに掌印を叩き込んでいる。</TM_SpiritPalmSeal.reportString>
+  <TM_SpiritMeditate.reportString>霊の導きのもとで瞑想している。</TM_SpiritMeditate.reportString>
+  <TM_SpiritTigerStrike.reportString>TargetBに猛虎撃を繰り出している。</TM_SpiritTigerStrike.reportString>
+  <TM_SpiritDragonStrike.reportString>龍撃を繰り出している。</TM_SpiritDragonStrike.reportString>
+  <TM_SpiritChiBurst.reportString>気功波を放っている。</TM_SpiritChiBurst.reportString>
+</LanguageData>

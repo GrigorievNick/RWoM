@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>嵐の改変</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>アルケインバリア</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>障壁1区画あたりの耐久値 +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>障壁が消滅するまでの持続時間 +5% / +10% / +15%</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>刻印: 覚醒</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>刻印による能力値上昇ボーナス +3% / +6% / +9%</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>無心の境地</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>味方対象への混乱持続時間 −5% / −10% / −15%</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>ブラー（霞み）</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>回避ボーナス +1 / +2 / +3%ポイント</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>この効果による予約マナ −5% / −10% / −15%</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>ブリーチングチャージ</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>破壊可能な建造物へのダメージ +5% / +10% / +15%</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>設置射程 +0.5 / +1 / +1.5セル</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>茨の茂み</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>茨のダメージ +3% / +6% / +9%</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>影響を受ける有効セル数の追加 +1 / +2 / +3セル</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>バックショット</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>散弾1発あたりのダメージ +3% / +6% / +9%</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>燃え盛る怒り</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>敵への継続炎ダメージ +3% / +6% / +9%</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>傷の焼灼</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>焼灼によって生じる火傷ダメージ −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>バッテリー充電</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>バッテリーへ供給する電力量 +5% / +10% / +15%</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>射程 +1 / +2 / +3セル</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>ダートデビル（清掃旋風）</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>清掃旋風の移動速度 +5% / +10% / +15%</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>効果持続時間 +5% / +10% / +15%</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>土壌乾燥</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>影響を受ける有効セル数の追加 +1 / +2 / +3セル</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>電磁パルス（EMP）</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>EMPダメージ +3% / +6% / +9%</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>刻印: 感情</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>刻印による心情ボーナス +3% / +6% / +9%</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>魅了のオーラ</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>社交影響力・取引・交渉ボーナス +3% / +6% / +9%</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>この効果による予約マナ −5% / −10% / −15%</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>感情の忘却</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>記憶1つを消去するごとの心情消費 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>豊穣の大地</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>影響を受ける有効セル数の追加 +1 / +2 / +3セル</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>闘士の集中</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>痛みによるショック閾値ボーナス +1 / +2 / +3%ポイント</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>この効果による予約スタミナ −5% / −10% / −15%</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>刻印: 体躯</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>刻印による能力値上昇ボーナス +3% / +6% / +9%</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>飛行転移</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>射程 +1 / +2 / +3セル</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>装備修復</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>一定間隔ごとに修復する耐久値 +5% / +10% / +15%</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>この効果による予約スタミナ −5% / −10% / −15%</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>ヒートシールド</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>防護効果の持続時間 +5% / +10% / +15%</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>強打</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>近接ダメージボーナス +1 / +2 / +3%ポイント</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>この効果による予約スタミナ −5% / −10% / −15%</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>至福の香草</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>薬草効果の持続時間 +5% / +10% / +15%</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>明晰の香草</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>薬草効果の持続時間 +5% / +10% / +15%</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>点火</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>発生する熱量 +3% / +6% / +9%</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>内なる治癒</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>この構えによる治癒速度ボーナス +5% / +10% / +15%</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>この効果による予約スタミナ −5% / −10% / −15%</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>透明化</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>効果持続時間 +5% / +10% / +15%</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>レギオン（戦技模倣）</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>技を模倣できる射程 +1 / +2 / +3セル</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>広域ライトスキップ</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>味方を集める半径 +0.25 / +0.5 / +0.75セル</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>集団ライトスキップ</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>味方を集める半径 +0.25 / +0.5 / +0.75セル</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>ライトニングトラップ</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>罠発動時のダメージ +3% / +6% / +9%</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>設置射程 +1 / +2 / +3セル</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>魔法の衣装戸棚</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>マナシールド</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>吸収ダメージ1あたりのマナ消費 −3% / −6% / −9%</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>メカナイト再プログラミング</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>Mk203擲弾発射器</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>主爆発ダメージ +3% / +6% / +9%</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>ナノ興奮剤</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>効果持続時間 +5% / +10% / +15%</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>ピストルホイップ</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>柄頭打ち</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>魔導パワーノード</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>供給電力量 +5% / +10% / +15%</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>設置射程 +1 / +2 / +3セル</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>刻印: 守護</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>刻印強度1単位あたりの防御回数 +3% / +6% / +9%</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>変身術: ダイアウルフ</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>効果持続時間 +5% / +10% / +15%</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>刻印: 吸収</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>刻印による吸収・供給量 +3% / +6% / +9%</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>マナ吸収</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>マナ転送時の損失 −5% / −10% / −15%</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>射程 +1 / +2 / +3セル</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>瞬間凍結</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>冷気ダメージ +3% / +6% / +9%</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>魔導修繕</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>対象の耐久値回復量 +5% / +10% / +15%</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>強靭な足腰</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>運搬容量ボーナス +2 / +4 / +6 kg</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>この構えによる追加疲労 −5% / −10% / −15%</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>サンライト（陽光）</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>設置射程 +1 / +2 / +3セル</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>制圧射撃</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>1発あたりのダメージ +3% / +6% / +9%</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>魔法指導</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>指導完了までに必要な時間 −5% / −10% / −15%</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>指導開始の射程 +1 / +2 / +3セル</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>武術指導</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>指導完了までに必要な時間 −5% / −10% / −15%</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>指導開始の射程 +1 / +2 / +3セル</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>テンペストストライク</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>強靭な皮膚</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>打撃・鋭利・熱防御ボーナス +1 / +2 / +3%ポイント</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>快適温度範囲の上下限拡張 +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>投げナイフ</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>射程 +1 / +2 / +3セル</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>タイムマーク（時の刻印）</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>設置した刻印の有効時間 +5% / +10% / +15%</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>マナ譲渡</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>マナ転送時の損失 −5% / −10% / −15%</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>射程 +1 / +2 / +3セル</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>刻印: 活力</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>刻印によるステータス上昇ボーナス +3% / +6% / +9%</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>土壌湿潤</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>影響を受ける有効セル数の追加 +1 / +2 / +3セル</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>抗毒素</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>現在の食中毒進行度の除去量 21% / 22% / 23%</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>ゴールデンアワー救急キット</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>包帯処置後の追加止血保護時間 +60 / +120 / +180ティック</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>閃刃突破</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>射程 +1 / +2 / +3セル</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>七歩の型</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>型終了後の消耗持続時間 342 / 324 / 306ティック</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>最大スタミナに対する発動コスト割合 57.6% / 55.2% / 52.8%</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>作業班指揮</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>作業命令の持続時間 1890 / 1980 / 2070ティック</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>作業員の招集半径 7 / 7 / 8セル</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>集結地点</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>設置射程 +1 / +2 / +3セル</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>全員帰還: 緊急退避</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>作戦完了までの時間 1260 / 1320 / 1380ティック</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>設置射程 15 / 15 / 16セル</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>全員帰還: 緊急作業</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>作戦完了までの時間 1260 / 1320 / 1380ティック</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>設置射程 15 / 15 / 16セル</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>模倣した技</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>模倣技によるダメージまたは治癒量 +3% / +6% / +9%</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>技を観察・研究する際の準備時間 −5% / −10% / −15%</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>機動歩法</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>薙ぎ払い</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>掌印</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>直撃ダメージ +3% / +6% / +9%</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>静寂の経絡</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>発動成功後の自身クールダウン −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>運動エネルギーの坩堝</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>サイオニック衝撃波1回あたりの直撃ダメージ +5% / +10% / +15%</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>突破狩猟</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>最大スタミナに対する発動コスト割合 57.6% / 55.2% / 52.8%</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>安全なる獣道</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>獣道の持続時間 504 / 528 / 552ティック</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>グリッド軸に沿った獣道の最大長 9 / 10 / 11セル</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>装甲破砕弾</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>1発あたりのダメージ +3% / +6% / +9%</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>使用ごとのスタミナ消費 −4% / −8% / −12%</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>精密狙撃</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>1発あたりのダメージ +3% / +6% / +9%</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>一閃の隙</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>最大スタミナに対する発動コスト割合 57.6% / 55.2% / 52.8%</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>野戦応急処置</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>自己治療の品質ボーナス（品質上限50%） +5% / +10% / +15%</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>レインメーカー（雨乞い）</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>準備時間 −5% / −10% / −15%</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>刻印術</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>選択した刻印の効果強度 +3% / +6% / +9%</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>準備時間 −3% / −6% / −9%</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>薬草術</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>薬草効果の持続時間 +5% / +10% / +15%</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>ライトスキップ</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>味方を集める半径 +0.25 / +0.5 / +0.75セル</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>変身術</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>効果持続時間 +5% / +10% / +15%</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>詠唱ごとのマナ消費 −4% / −8% / −12%</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>銃火器戦技</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>バックショット散弾または擲弾の主爆発ダメージ +3% / +6% / +9%</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>準備時間 −5% / −10% / −15%</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxIntensity>法术特效与辉光强度：</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>控制多层法术构图、双通道辉光、读条法阵与圣所地面的亮度及不透明度。默认值（85%）可在保持清晰战术辨识度的同时避免刺眼。</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>显示 2.5D 读条法阵与目标落点预示</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>在施法读条期间于施法者双手前方绘制透视符文法阵，并在落点显示克制的瞄准标记与微型法术图标，直观提示即将落下的法术与位置。</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>显示角色脚下圣所法阵与化身轮廓辉光</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>在墙体与角色下方（渲染队列 2900）绘制神圣、谐律与仪式法阵，并为巫妖、灵体与飞升法师渲染贴合身形的轮廓辉光。</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>显示技能按钮阶位星标、资源消耗角标与冷却秒数</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>为技能按钮添加细腻的学派边角装饰、I–III 阶强化星标、右上角资源消耗角标（不足时变红）以及精确的数字冷却倒计时。</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>启用跨元素法术反应（热冲击、连锁导电、日月蚀、猩红碎裂、野火燎原）</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>7秒内由互补魔法学派连续命中同一目标时将触发战术连携反应（每个目标有2秒内置冷却）。</TM_EnableElementalReactionsDesc>
+  <TM_VfxPreview_Title>▶ 预览：</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>实时预览此能力的视觉图层、读条预示与阶位缩放效果</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>阶位：</TM_VfxPreview_Rank>
+  <TM_VisualAspect_Header>元素视觉形态（特效配色）</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>学派默认</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0}必须先觉醒魔法潜能，才能调谐视觉形态卷轴。</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0}已经解锁了“{1}”视觉形态。</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0}解锁了“{1}”视觉形态！可随时在魔典中切换法术特效配色。</TM_AspectScroll_Learned>
+  <TM_Reaction_Melt>热冲击！</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>连锁导电！</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>日月蚀！</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>猩红碎裂！</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>野火燎原！</TM_Reaction_Wildfire>
+  <TM_Primer_Fire>火焰</TM_Primer_Fire>
+  <TM_Primer_Ice>寒霜</TM_Primer_Ice>
+  <TM_Primer_Lightning>雷暴</TM_Primer_Lightning>
+  <TM_Primer_Holy>圣光</TM_Primer_Holy>
+  <TM_Primer_Shadow>暗影</TM_Primer_Shadow>
+  <TM_Primer_Blood>鲜血</TM_Primer_Blood>
+  <TM_Primer_Nature>自然</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>没有缺失的机体部件需要修复</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>显示“魔典成长就绪”提醒（未用点数与试炼完成）</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>当殖民者累计拥有4点以上未分配的魔典技能点或已完成阶段试炼时，在屏幕右侧显示提醒。后期拥有大量高阶法师的大型殖民地可取消勾选。</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>显示魔像危急状态、亡灵法力赤字与传送门充能提醒</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>开启或关闭屏幕右侧关于魔像重创或能量枯竭、死灵法师亡灵维持法力赤字以及奥术传送门充能过低的战术提醒。</TM_ShowTacticalStatusAlertsDesc>
+</LanguageData>

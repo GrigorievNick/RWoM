@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadRangerTraining>「レンジャー訓練」を学ぶ ― 伝統的な野戦技術と作業効率のトレードオフ（恒久）</TM_ReadRangerTraining>
+  <TM_ReadRangerTrailLore>「獣道の知識」を学ぶ ― 屋外での物資運搬時に移動速度が上昇（恒久）</TM_ReadRangerTrailLore>
+  <TM_TrailLoreName>獣道の知識</TM_TrailLoreName>
+  <TM_TrailLoreTraining>屋根のない屋外で運搬作業として物資を運んでいる間、移動速度が2%上昇します。1ランクごとに+2%ポイント増加し、最大10%に達します。</TM_TrailLoreTraining>
+</LanguageData>

@@ -1,0 +1,1578 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
+using RimWorld;
+using RimWorld.Planet;
+using TorannMagic;
+using TorannMagic.AetherFlow;
+using TorannMagic.ModOptions;
+using TorannMagic.TMDefs;
+using UnityEngine;
+using Verse;
+using static RWoM.RegressionTests.GrimoireProgressionTests;
+
+namespace RWoM.RegressionTests;
+
+internal static class AetherFlowTests
+{
+    public static IEnumerable<TestCase> Cases()
+    {
+        yield return new("AetherFlow.XmlDefsTexturesPatchesAndMagicyteSculptureStuffProps", XmlDefsTexturesPatchesAndMagicyteSculptureStuffProps);
+        yield return new("AetherFlow.PlanetaryLeylinesDeterminismFrontAdvectionForecastAndScribe", PlanetaryLeylinesDeterminismFrontAdvectionForecastAndScribe);
+        yield return new("AetherFlow.Viscous1To1SolverWallsDuctsFilterGratesAndAnimaNecroticAnnihilation", Viscous1To1SolverWallsDuctsFilterGratesAndAnimaNecroticAnnihilation);
+        yield return new("AetherFlow.DefaultTacticalScalingVsHardcore1To1DepletionAndSettingsScribe", DefaultTacticalScalingVsHardcore1To1DepletionAndSettingsScribe);
+        yield return new("AetherFlow.MagicalSculpturesManaWoodMagicyteArcalleumAndEngineeringPumpsReservoirs", MagicalSculpturesManaWoodMagicyteArcalleumAndEngineeringPumpsReservoirs);
+        yield return new("AetherFlow.WindwardCrestLeewardWakeMicroLeylinesAndStructureCoupling", WindwardCrestLeewardWakeMicroLeylinesAndStructureCoupling);
+        yield return new("AetherFlow.VanillaWalls1x1ConductingBlockingFilteringAnd8LanguageParity", VanillaWalls1x1ConductingBlockingFilteringAnd8LanguageParity);
+        yield return new("AetherFlow.SelectivePumpConduitNetworkOutletReservoirCrystallizerAndScribe", SelectivePumpConduitNetworkOutletReservoirCrystallizerAndScribe);
+        yield return new("AetherFlow.ManaCrucibleSpeedBonusNonStackingExhaustAltCrystalsSafeEjectAndMortarShells", ManaCrucibleSpeedBonusNonStackingExhaustAltCrystalsSafeEjectAndMortarShells);
+        yield return new("AetherFlow.MassSpellcastingSquadVortexInflowWallOcclusionAndHardcoreRoomDepletion", MassSpellcastingSquadVortexInflowWallOcclusionAndHardcoreRoomDepletion);
+        yield return new("AetherFlow.TacticalPocketDepletionStarvationAndAiMageReposition", TacticalPocketDepletionStarvationAndAiMageReposition);
+        yield return new("AetherFlow.CombatCooldownScalingAndNonCombatPreservation", CombatCooldownScalingAndNonCombatPreservation);
+        yield return new("AetherFlow.NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting", NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting);
+        yield return new("AetherFlow.AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel", AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel);
+    }
+
+    private sealed class AetherSandbox : IDisposable
+    {
+        private readonly Game? previousGame = Current.Game;
+        private readonly bool prevEnable;
+        private readonly bool prevHardcore;
+        private readonly float prevViscosity;
+        private readonly Func<Map, IntVec3, Vector2?>? prevWindHook = MapComponent_AetherFlow.ExternalWindProvider;
+        private readonly Action<Pawn, IntVec3, TMAbilityDef, float>? prevSpellHook = MapComponent_AetherFlow.ExternalSpellAtmosphereHook;
+
+        public readonly Game Game;
+        public readonly World World;
+        public readonly Map Map;
+        public readonly MapComponent_AetherFlow Flow;
+
+        public AetherSandbox(int mapWidth = 20, int mapHeight = 20)
+        {
+            Settings.Instance ??= new Settings();
+            prevEnable = Settings.Instance.enableAetherFlow;
+            prevHardcore = Settings.Instance.hardcoreAetherConservation;
+            prevViscosity = Settings.Instance.aetherViscosity;
+
+            Settings.Instance.enableAetherFlow = true;
+            Settings.Instance.hardcoreAetherConservation = false;
+            Settings.Instance.aetherViscosity = 1.0f;
+
+            Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(Game, "tickManager", new TickManager());
+            Set(Game, "uniqueIDsManager", new UniqueIDsManager());
+            Set(Game, "maps", new List<Map>());
+            Set(Game.tickManager, "ticksGameInt", 2000);
+            Game.tickManager.gameStartAbsTick = 2000;
+
+            World = (World)RuntimeHelpers.GetUninitializedObject(typeof(World));
+            World.info = new WorldInfo { seedString = "aether-test-seed" };
+            World.components = new List<WorldComponent>();
+            var worldCurr = new WorldComponent_AetherCurrents(World);
+            World.components.Add(worldCurr);
+            Set(Game, "worldInt", World);
+            Current.Game = Game;
+
+            Map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            Map.uniqueID = 77;
+            Map.info = new MapInfo { Size = new IntVec3(mapWidth, 1, mapHeight) };
+            Map.cellIndices = new CellIndices(Map);
+            Map.thingGrid = new ThingGrid(Map);
+            Map.roofGrid = new RoofGrid(Map);
+            Map.fogGrid = new FogGrid(Map);
+            Map.edificeGrid = new EdificeGrid(Map);
+            Map.coverGrid = new CoverGrid(Map);
+            Map.listerThings = new ListerThings(ListerThingsUse.Region);
+            Map.listerBuildings = new ListerBuildings();
+            Map.mapPawns = new MapPawns(Map);
+            Map.gameConditionManager = new GameConditionManager(Map);
+            Map.components = new List<MapComponent>();
+
+            Flow = new MapComponent_AetherFlow(Map);
+            Map.components.Add(Flow);
+            Game.Maps.Add(Map);
+            Flow.FinalizeInit();
+        }
+
+        public void Dispose()
+        {
+            MapComponent_AetherFlow.ExternalWindProvider = prevWindHook;
+            MapComponent_AetherFlow.ExternalSpellAtmosphereHook = prevSpellHook;
+            if (Settings.Instance != null)
+            {
+                Settings.Instance.enableAetherFlow = prevEnable;
+                Settings.Instance.hardcoreAetherConservation = prevHardcore;
+                Settings.Instance.aetherViscosity = prevViscosity;
+            }
+            Current.Game = previousGame;
+        }
+    }
+
+    private static void XmlDefsTexturesPatchesAndMagicyteSculptureStuffProps(RuntimeFixture f)
+    {
+        string defsPath = Path.Combine(f.Repository, "v1.7", "Defs", "AetherFlow", "TM_AetherFlow_Defs.xml");
+        Check.Equal(true, File.Exists(defsPath), "TM_AetherFlow_Defs.xml exists");
+        XDocument doc = XDocument.Load(defsPath);
+        Check.NotNull(doc.Root, "TM_AetherFlow_Defs.xml root");
+
+        var impurities = doc.Root!.Elements("TorannMagic.AetherFlow.TMAetherImpurityDef")
+            .Select(e => e.Element("defName")?.Value)
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToHashSet();
+        foreach (string expected in new[] { "TM_Impurity_NecroticMiasma", "TM_Impurity_WildSurge", "TM_Impurity_AnimaGrace", "TM_Impurity_VoidHaze" })
+            Check.Equal(true, impurities.Contains(expected), "Defined TMAetherImpurityDef " + expected);
+
+        var buildings = doc.Root.Elements("ThingDef")
+            .Select(e => e.Element("defName")?.Value)
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToHashSet();
+        foreach (string b in new[] { "TM_ArcaneDuct", "TM_AetherGrate", "TM_AetherPump", "TM_AetherReservoir", "TM_AetherAstrolabe" })
+            Check.Equal(true, buildings.Contains(b), "Defined Aether Engineering building " + b);
+
+        var hediffs = doc.Root.Elements("HediffDef")
+            .Select(e => e.Element("defName")?.Value)
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToHashSet();
+        foreach (string h in new[] { "TM_AetherOverloadHD", "TM_AetherSilenceHD", "TM_AetherNecroticChillHD", "TM_AetherAnimaGraceHD", "TM_AetherVoidDreadHD" })
+            Check.Equal(true, hediffs.Contains(h), "Defined Aether exposure HediffDef " + h);
+
+        // Verify all 9 generated PNG textures exist and have PNG magic bytes
+        string texRoot = Path.Combine(f.Repository, "v1.7", "Textures");
+        string[] relPngs =
+        [
+            Path.Combine("UI", "tm_overlay_manaflow.png"),
+            Path.Combine("Buildings", "AetherFlow", "ArcaneDuct.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherGrate.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherPump_north.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherPump_east.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherPump_south.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherPump_west.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherReservoir.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherAstrolabe.png"),
+        ];
+        foreach (string rel in relPngs)
+        {
+            string full = Path.Combine(texRoot, rel);
+            Check.Equal(true, File.Exists(full), "Texture exists: " + rel);
+            byte[] bytes = File.ReadAllBytes(full);
+            Check.Equal(true, bytes.Length > 200 && bytes[0] == 0x89 && bytes[1] == 0x50, "Valid PNG header: " + rel);
+        }
+
+        // Verify PlanetLayerDef Surface patch
+        string patchPath = Path.Combine(f.Repository, "v1.7", "Patches", "World_AetherCurrentsLayer.xml");
+        Check.Equal(true, File.Exists(patchPath), "World_AetherCurrentsLayer.xml exists");
+        string patchXml = File.ReadAllText(patchPath);
+        Check.Equal(true, patchXml.Contains("PlanetLayerDef[defName=\"Surface\"]/worldDrawLayers", StringComparison.Ordinal), "Surface worldDrawLayers XPath");
+        Check.Equal(true, patchXml.Contains("TorannMagic.AetherFlow.WorldLayer_AetherCurrents", StringComparison.Ordinal), "WorldLayer_AetherCurrents patched");
+
+        // Verify RawMagicyte now has Stony stuffProps for carving Magicyte sculptures while keeping deep mining values
+        string stonesPath = Path.Combine(f.Repository, "v1.7", "Defs", "ThingDefs", "Item_EnchantmentStones.xml");
+        XDocument stonesDoc = XDocument.Load(stonesPath);
+        XElement? rawMag = stonesDoc.Root!.Elements("ThingDef")
+            .FirstOrDefault(e => e.Element("defName")?.Value == "RawMagicyte");
+        Check.NotNull(rawMag, "RawMagicyte ThingDef exists");
+        Check.Equal("0.35", rawMag!.Element("deepCommonality")?.Value, "RawMagicyte deepCommonality preserved");
+        Check.Equal("18", rawMag.Element("deepCountPerPortion")?.Value, "RawMagicyte deepCountPerPortion preserved");
+        XElement? stuffProps = rawMag.Element("stuffProps");
+        Check.NotNull(stuffProps, "RawMagicyte has stuffProps enabled for carving sculptures");
+        Check.Equal("false", stuffProps!.Element("canSuggestUseDefaultStuff")?.Value, "RawMagicyte excluded from default wall auto-stuff");
+        var cats = stuffProps.Element("categories")?.Elements("li").Select(x => x.Value).ToList() ?? [];
+        Check.Equal(true, cats.Contains("Stony"), "RawMagicyte stuffProps includes Stony category for Sculptor's Table");
+    }
+
+    private static void PlanetaryLeylinesDeterminismFrontAdvectionForecastAndScribe(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox();
+        var wc = WorldComponent_AetherCurrents.Current!;
+        Check.NotNull(wc, "WorldComponent_AetherCurrents attached");
+        wc.FinalizeInit(fromLoad: false);
+        Check.Equal(true, wc.ActiveFronts.Count >= 6, "Initial planetary Aether Fronts seeded");
+
+        // Determinism check: second world with same seed produces identical base leyline strength at any direction
+        var world2 = (World)RuntimeHelpers.GetUninitializedObject(typeof(World));
+        world2.info = new WorldInfo { seedString = "aether-test-seed" };
+        var wc2 = new WorldComponent_AetherCurrents(world2);
+        Vector3 probeDir = new Vector3(0.42f, 0.61f, -0.67f).normalized;
+        float ley1 = wc.SampleDirection(probeDir, 0).BaseLeylineStrength;
+        float ley2 = wc2.SampleDirection(probeDir, 0).BaseLeylineStrength;
+        Check.Equal(true, Mathf.Abs(ley1 - ley2) < 1e-5f, "Deterministic planetary leyline topography from world seed");
+
+        // Forecast +24h reflects moving front drift
+        AetherFrontSystem firstFront = wc.ActiveFronts[0];
+        Vector3 nowCenter = firstFront.DirectionAtOffsetTicks(0);
+        Vector3 futureCenter = firstFront.DirectionAtOffsetTicks(60000);
+        Check.Equal(true, Vector3.Distance(nowCenter, futureCenter) > 0.05f, "Front drifts across planet sphere over 24h forecast");
+
+        // Scribe round-trip of WorldComponent_AetherCurrents
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            string tmpFile = Path.Combine(f.WorkingDirectory, "aether_world_scribe.xml");
+            try
+            {
+                Scribe.saver.InitSaving(tmpFile, "WorldTest");
+                wc.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var wcLoaded = new WorldComponent_AetherCurrents(world2);
+            try
+            {
+                Scribe.loader.InitLoading(tmpFile);
+                wcLoaded.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+
+            Check.Equal(wc.ActiveFronts.Count, wcLoaded.ActiveFronts.Count, "Loaded front count matches saved");
+            Check.Equal(firstFront.Kind, wcLoaded.ActiveFronts[0].Kind, "Loaded front kind matches saved");
+            Check.Equal(true, Vector3.Distance(firstFront.CenterDir, wcLoaded.ActiveFronts[0].CenterDir) < 1e-4f, "Loaded front position matches saved");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+        }
+    }
+
+    private static void Viscous1To1SolverWallsDuctsFilterGratesAndAnimaNecroticAnnihilation(RuntimeFixture fixture)
+    {
+        _ = fixture;
+        TMAetherImpurityRegistry.EnsureInitialized();
+        var solver = new ViscousAetherSolver(24, 24, initialDensity: 1.40f);
+
+        // Build a 100% shielded roofed Plasteel box from (8,8) to (14,14) with 0% vacuum inside
+        for (int z = 8; z <= 14; z++)
+        {
+            for (int x = 8; x <= 14; x++)
+            {
+                int idx = solver.CellToIndex(x, z);
+                solver.RoofMask[idx] = 1;
+                bool isWall = x == 8 || x == 14 || z == 8 || z == 14;
+                if (isWall)
+                {
+                    solver.Permeability[idx] = 0.00f;
+                    solver.ConsumeDensityImmediate(idx, 10f);
+                }
+                else
+                {
+                    solver.ConsumeDensityImmediate(idx, 10f); // 0% interior vacuum
+                }
+            }
+        }
+
+        Vector2 wind = new Vector2(0.18f, 0.05f);
+        for (int step = 0; step < 35; step++)
+            solver.StepSimulation(1.40f, wind, -1, 0f, 1.0f);
+
+        float sealedInterior = solver.SampleIndex(solver.CellToIndex(11, 11)).Density;
+        Check.Equal(true, sealedInterior < 0.01f, $"0% Plasteel/Mountain shield blocks viscous mana completely (got {sealedInterior:F4})");
+
+        // Now lay an Arcane Duct straight through the west wall (8,11) and (9,11)!
+        solver.DuctMask[solver.CellToIndex(8, 11)] = 1;
+        solver.DuctMask[solver.CellToIndex(9, 11)] = 1;
+        for (int step = 0; step < 90; step++)
+            solver.StepSimulation(1.40f, wind, -1, 0f, 1.0f);
+
+        float ductFedInterior = solver.SampleIndex(solver.CellToIndex(11, 11)).Density;
+        Check.Equal(true, ductFedInterior > 0.38f, $"Arcane Duct conducts viscous mana through 0% wall into sanctum (got {ductFedInterior:F3})");
+
+        // Test Filter Grate blocking Necrotic Miasma while allowing pure mana & Anima Grace
+        var filterSolver = new ViscousAetherSolver(12, 12, initialDensity: 1.0f);
+        for (int z = 0; z < 12; z++)
+            filterSolver.Permeability[filterSolver.CellToIndex(6, z)] = 0f;
+        int grateIdx = filterSolver.CellToIndex(6, 6);
+        filterSolver.Permeability[grateIdx] = 0.96f;
+        filterSolver.FilterGrateMask[grateIdx] = 1;
+
+        int westIdx = filterSolver.CellToIndex(5, 6);
+        int eastIdx = filterSolver.CellToIndex(7, 6);
+        for (int step = 0; step < 25; step++)
+        {
+            filterSolver.AddImpurityImmediate(westIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.90f);
+            filterSolver.AddDensityImmediate(westIdx, 0.40f);
+            filterSolver.StepSimulation(1.0f, new Vector2(0.22f, 0f), -1, 0f, 1.0f);
+        }
+        Check.Equal(true, filterSolver.SampleIndex(eastIdx).Impurity0 < 0.005f, "Aether Filter Grate blocks Necrotic Miasma");
+
+        for (int step = 0; step < 25; step++)
+        {
+            filterSolver.AddImpurityImmediate(westIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.90f);
+            filterSolver.AddDensityImmediate(westIdx, 0.40f);
+            filterSolver.StepSimulation(1.0f, new Vector2(0.22f, 0f), -1, 0f, 1.0f);
+        }
+        Check.Equal(true, filterSolver.SampleIndex(eastIdx).Impurity2 > 0.12f, "Aether Filter Grate allows purifying Anima Grace through");
+
+        // Mutual Annihilation: Anima Grace (Slot 2) annihilates Necrotic Miasma (Slot 0) on collision!
+        var clashSolver = new ViscousAetherSolver(10, 10, initialDensity: 1.0f);
+        int cIdx = clashSolver.CellToIndex(5, 5);
+        clashSolver.AddImpurityImmediate(cIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.80f);
+        clashSolver.AddImpurityImmediate(cIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.80f);
+        for (int step = 0; step < 8; step++)
+            clashSolver.StepSimulation(1.0f, Vector2.zero, -1, 0f, 1.0f);
+        Check.Equal(true, clashSolver.SampleIndex(cIdx).Impurity0 < 0.15f, "Anima Grace annihilates Necrotic Miasma on colliding front");
+
+        // Quantized stride-2 Scribe byte[] round-trip
+        int saveProbe = solver.CellToIndex(4, 4);
+        solver.AddDensityImmediate(saveProbe, 1.10f);
+        float beforeSave = solver.SampleIndex(saveProbe).Density;
+        byte[] payload = solver.ExportQuantizedDensityBytes(stride: 2);
+        var restored = new ViscousAetherSolver(24, 24, initialDensity: 0.20f);
+        restored.ImportQuantizedDensityBytes(payload, stride: 2);
+        Check.Equal(true, Mathf.Abs(restored.SampleIndex(saveProbe).Density - beforeSave) < 0.08f, "Quantized stride-2 save/load preserves local aether field");
+    }
+
+    private static void DefaultTacticalScalingVsHardcore1To1DepletionAndSettingsScribe(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(16, 16);
+        var created = PawnWithComps(true, false);
+        Pawn mage = created.pawn;
+        mage.thingIDNumber = 88101;
+        mage.SetPositionDirect(new IntVec3(8, 0, 8));
+        Set(mage, "mapIndexOrState", (sbyte)0);
+
+        int cellIdx = sb.Flow.Solver.CellToIndex(8, 8);
+
+        // 1. Default Option 1 (hardcoreAetherConservation = false): scales regen without depleting cell density
+        Settings.Instance.hardcoreAetherConservation = false;
+        sb.Flow.Solver.ConsumeDensityImmediate(cellIdx, 10f); // 0% vacuum
+        float vacFactor = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.15f, out _);
+        Check.Equal(true, Mathf.Abs(vacFactor - 0.15f) < 0.02f, $"0% vacuum yields 0.15x tactical regen (got {vacFactor:F3})");
+
+        sb.Flow.Solver.AddDensityImmediate(cellIdx, 1.00f); // 100% baseline
+        float baseFactor = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.25f, out _);
+        Check.Equal(true, Mathf.Abs(baseFactor - 1.00f) < 0.02f, "100% baseline yields 1.00x regen");
+        Check.Equal(true, Mathf.Abs(sb.Flow.SampleCell(mage.Position).Density - 1.00f) < 0.01f, "Default mode does NOT deplete cell aether");
+
+        sb.Flow.Solver.AddDensityImmediate(cellIdx, 1.25f); // 225% surge
+        float surgeFactor = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.25f, out _);
+        Check.Equal(true, surgeFactor > 1.80f, $"225% surge node yields ~1.85x regen (got {surgeFactor:F3})");
+
+        // 2. Hardcore Mode Option 2 (hardcoreAetherConservation = true): physically depletes cell aether 1:1!
+        Settings.Instance.hardcoreAetherConservation = true;
+        sb.Flow.Solver.ConsumeDensityImmediate(cellIdx, 10f);
+        sb.Flow.Solver.AddDensityImmediate(cellIdx, 0.52f);
+        float draw1 = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.15f, out _);
+        Check.Equal(true, draw1 >= 0.99f, "First draw satisfied from pocket");
+        Check.Equal(true, sb.Flow.SampleCell(mage.Position).Density < 0.20f, "Hardcore mode physically depleted cell density");
+
+        float draw2 = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.15f, out _);
+        Check.Equal(true, draw2 < 0.45f, $"Depleted cell chokes hardcore mana recovery (got {draw2:F3})");
+        float draw3 = sb.Flow.EvaluateOrConsumeMageRegenFactor(mage, 0.15f, out _);
+        Check.Equal(true, draw3 < 0.01f, "0% vacuum in Hardcore mode stops mana regeneration completely");
+
+        // 3. Settings independence & Scribe persistence (completely separate from AIHardMode / hardModeHealing / Challenge preset!)
+        Settings.Instance.hardcoreAetherConservation = false;
+        Settings.Instance.AIHardMode = true;
+        Settings.Instance.hardModeHealing = true;
+        SettingsHubDrawer.ApplyChallengePreset(Settings.Instance);
+        Check.Equal(true, Settings.Instance.AIHardMode, "Challenge preset toggles AIHardMode");
+        Check.Equal(false, Settings.Instance.hardcoreAetherConservation, "Mana depletion toggle remains independent from mod Hard Mode / Challenge preset");
+        SettingsHubDrawer.ApplyDefaultPreset(Settings.Instance);
+        Check.Equal(false, Settings.Instance.hardcoreAetherConservation, "Default preset keeps tactical non-depleting mode");
+
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            Settings toSave = Settings.Instance;
+            toSave.hardcoreAetherConservation = true;
+            toSave.aetherViscosity = 1.45f;
+            string setFile = Path.Combine(f.WorkingDirectory, "aether_settings_scribe.xml");
+            try
+            {
+                Scribe.saver.InitSaving(setFile, "SettingsTest");
+                Scribe_Deep.Look(ref toSave, "settings");
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var prevInstance = Settings.Instance;
+            Settings? loadedSettings = null;
+            try
+            {
+                Scribe.loader.InitLoading(setFile);
+                Scribe_Deep.Look(ref loadedSettings, "settings");
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.NotNull(loadedSettings, "Settings loaded via Scribe");
+            Check.Equal(true, loadedSettings!.hardcoreAetherConservation, "hardcoreAetherConservation persisted via Scribe");
+            Check.Equal(true, Mathf.Abs(loadedSettings.aetherViscosity - 1.45f) < 0.01f, "aetherViscosity persisted via Scribe");
+            Settings.Instance = prevInstance;
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+        }
+    }
+
+    private static ThingDef MakeHeadlessThingDef(string name, Type? thingClass = null, int sizeX = 1, int sizeZ = 1)
+    {
+        var d = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        d.defName = name;
+        d.label = name;
+        d.thingClass = thingClass ?? typeof(ThingWithComps);
+        d.category = ThingCategory.Building;
+        d.size = new IntVec2(sizeX, sizeZ);
+        d.comps = [];
+        return d;
+    }
+
+    private static void MagicalSculpturesManaWoodMagicyteArcalleumAndEngineeringPumpsReservoirs(RuntimeFixture fixture)
+    {
+        using var sb = new AetherSandbox(20, 20);
+
+        ThingDef smallSculptDef = MakeHeadlessThingDef("SculptureSmall", typeof(Building_Art), 1, 1);
+        smallSculptDef.comps.Add(new CompProperties { compClass = typeof(CompQuality) });
+        ThingDef grandSculptDef = MakeHeadlessThingDef("SculptureGrand", typeof(Building_Art), 3, 3);
+        grandSculptDef.comps.Add(new CompProperties { compClass = typeof(CompQuality) });
+
+        ThingDef manaWood = MakeHeadlessThingDef("TM_KnowledgeWood");
+        ThingDef rawMagicyte = MakeHeadlessThingDef("RawMagicyte");
+        ThingDef arcalleum = MakeHeadlessThingDef("TM_Arcalleum");
+        ThingDef plainSteel = MakeHeadlessThingDef("Steel");
+
+        static Building_Art MakeSculpture(ThingDef def, ThingDef stuff, QualityCategory qc, IntVec3 pos)
+        {
+            var art = (Building_Art)Activator.CreateInstance(typeof(Building_Art))!;
+            art.def = def;
+            art.SetStuffDirect(stuff);
+            art.InitializeComps();
+            var qComp = art.GetComp<CompQuality>();
+            Set(qComp, "qualityInt", qc);
+            art.SetPositionDirect(pos);
+            Set(art, "mapIndexOrState", (sbyte)0);
+            return art;
+        }
+
+        var steelArt = MakeSculpture(smallSculptDef, plainSteel, QualityCategory.Normal, new IntVec3(3, 0, 3));
+        Check.Equal(false, MapComponent_AetherFlow.TryGetSculptureManaEmission(steelArt, out _, out _, out _), "Ordinary Steel sculpture does not emit mana");
+
+        var manaWoodSmall = MakeSculpture(smallSculptDef, manaWood, QualityCategory.Normal, new IntVec3(6, 0, 6));
+        Check.Equal(true, MapComponent_AetherFlow.TryGetSculptureManaEmission(manaWoodSmall, out float mwEmit, out int mwImp, out float mwGrace), "Mana-Wood sculpture emits mana");
+        Check.Equal(TMAetherImpurityRegistry.SlotAnimaGrace, mwImp, "Mana-Wood sculpture also radiates purifying Anima Grace");
+        Check.Equal(true, mwEmit > 0.03f && mwGrace > 0.02f, "Mana-Wood emission positive");
+
+        var magicyteSmall = MakeSculpture(smallSculptDef, rawMagicyte, QualityCategory.Normal, new IntVec3(8, 0, 6));
+        Check.Equal(true, MapComponent_AetherFlow.TryGetSculptureManaEmission(magicyteSmall, out float magEmit, out int magImp, out _), "Magicyte sculpture emits mana");
+        Check.Equal(-1, magImp, "Magicyte sculpture emits pure mana without impurity");
+        Check.Equal(true, magEmit > mwEmit, "Magicyte pure mana output exceeds Mana-Wood base mana output");
+
+        var arcalleumGrandLeg = MakeSculpture(grandSculptDef, arcalleum, QualityCategory.Legendary, new IntVec3(10, 0, 10));
+        Check.Equal(true, MapComponent_AetherFlow.TryGetSculptureManaEmission(arcalleumGrandLeg, out float arcGrandEmit, out _, out _), "Arcalleum Grand Legendary sculpture emits mana");
+        Check.Equal(true, arcGrandEmit > magEmit * 6.5f, "Grand Legendary Arcalleum sculpture scales strongly by size (4x) and quality (2x)");
+
+        // Register Mana-Wood sculpture in a 0% depleted cell and step simulation -> verifies live emission into world!
+        int artIdx = sb.Flow.Solver.CellToIndex(6, 6);
+        sb.Flow.Solver.ConsumeDensityImmediate(artIdx, 10f);
+        sb.Flow.RegisterThing(manaWoodSmall);
+        sb.Flow.StepNowSynchronously(4);
+        LocalAetherCellSample afterArt = sb.Flow.SampleCell(new IntVec3(6, 0, 6));
+        Check.Equal(true, afterArt.Density > 0.10f && afterArt.Impurity2 > 0.04f, "Registered Mana-Wood sculpture actively charges surrounding world with mana & Anima Grace");
+
+        // Engineering Pump: PressurizeForward vs VacuumBehind
+        ThingDef pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building), 1, 1);
+        pumpDef.passability = Traversability.Impassable;
+        pumpDef.fillPercent = 1f;
+        pumpDef.comps.Add(new CompProperties_AetherPump { transferRatePerStep = 0.25f, maxTargetDensity = 2.40f });
+        var pumpBldg = new Building { def = pumpDef };
+        pumpBldg.SetPositionDirect(new IntVec3(14, 0, 10));
+        pumpBldg.Rotation = Rot4.East; // Intake = (13,10), Output = (15,10)
+        Set(pumpBldg, "mapIndexOrState", (sbyte)0);
+        var pumpComp = new CompAetherPump { parent = pumpBldg, props = pumpDef.comps[0] };
+        Set(pumpBldg, "comps", new List<ThingComp> { pumpComp });
+
+        // PressurizeForward pumps from (13,10) into (15,10)
+        pumpComp.Mode = AetherPumpMode.PressurizeForward;
+        for (int i = 0; i < 12; i++)
+        {
+            sb.Flow.Solver.AddDensityImmediate(sb.Flow.Solver.CellToIndex(13, 10), 0.30f);
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        }
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(15, 0, 10)).Density > 1.85f, "Aether Pump in Pressurize mode builds high-density sanctum (>185%)");
+
+        // VacuumBehind evacuates (13,10) down to <5% anti-magic vacuum!
+        pumpComp.Mode = AetherPumpMode.VacuumBehind;
+        for (int i = 0; i < 12; i++)
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(13, 0, 10)).Density < 0.05f, "Aether Pump in Vacuum mode evacuates intake room to <5% anti-magic silence");
+
+        // Engineering Reservoir: SiphonIn captures miasma, VentOut releases stored mana + miasma
+        var resProps = new CompProperties_AetherReservoir { maxStoredAether = 120f, transferPerStep = 0.35f };
+        var resBldg = new Building { def = MakeHeadlessThingDef("TM_AetherReservoir", typeof(Building)) };
+        resBldg.SetPositionDirect(new IntVec3(12, 0, 15));
+        Set(resBldg, "mapIndexOrState", (sbyte)0);
+        var resComp = new CompAetherReservoir { parent = resBldg, props = resProps };
+        Set(resBldg, "comps", new List<ThingComp> { resComp });
+
+        int resIdx = sb.Flow.Solver.CellToIndex(12, 15);
+        sb.Flow.Solver.AddDensityImmediate(resIdx, 1.20f);
+        sb.Flow.Solver.AddImpurityImmediate(resIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.85f);
+        resComp.Mode = AetherReservoirMode.SiphonIn;
+        for (int i = 0; i < 8; i++)
+            resComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(true, resComp.StoredAether > 1.5f && resComp.StoredImpuritySlot == TMAetherImpurityRegistry.SlotNecrotic,
+            "Aether Reservoir in Siphon mode stores aether and captures Necrotic Miasma");
+
+        sb.Flow.Solver.ConsumeDensityImmediate(resIdx, 10f);
+        resComp.Mode = AetherReservoirMode.VentOut;
+        for (int i = 0; i < 6; i++)
+            resComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(12, 0, 15)).Density > 0.40f, "Aether Reservoir in Vent mode releases stored aether into room");
+
+        // Optional ExternalWindProvider & ExternalSpellAtmosphereHook delegation
+        bool windQueried = false;
+        bool spellNotified = false;
+        MapComponent_AetherFlow.ExternalWindProvider = (_, _) => { windQueried = true; return new Vector2(8.0f, -4.0f); };
+        MapComponent_AetherFlow.ExternalSpellAtmosphereHook = (_, _, _, _) => { spellNotified = true; };
+
+        var caster = PawnWithComps(true, false).pawn;
+        caster.SetPositionDirect(new IntVec3(10, 0, 10));
+        Set(caster, "mapIndexOrState", (sbyte)0);
+        TMAbilityDef windDef = fixture.AddAbility("TM_WindBlast_Test");
+        windDef.manaCost = 0.45f;
+        sb.Flow.RecordSpellCastRipple(caster, new IntVec3(13, 0, 10), 0.45f, windDef);
+        sb.Flow.StepNowSynchronously(1);
+        Check.Equal(true, windQueried && spellNotified, "Atmosphere Overhaul external wind & spell hooks execute cleanly");
+    }
+
+    private static void WindwardCrestLeewardWakeMicroLeylinesAndStructureCoupling(RuntimeFixture fixture)
+    {
+        _ = fixture;
+        // 1. Finite-volume windward compression crest, leeward wake shadow, and corner deflection around a cliff barrier
+        var cliffSolver = new ViscousAetherSolver(28, 22, initialDensity: 1.00f);
+        for (int z = 6; z <= 15; z++)
+        {
+            int wallIdx = cliffSolver.CellToIndex(13, z);
+            cliffSolver.Permeability[wallIdx] = 0.00f;
+            cliffSolver.SetDensityImmediate(wallIdx, 0f);
+        }
+
+        Vector2 eastFlow = new Vector2(0.32f, 0.00f);
+        for (int s = 0; s < 32; s++)
+            cliffSolver.StepSimulation(1.00f, eastFlow, -1, 0f, 1.0f);
+
+        LocalAetherCellSample windward = cliffSolver.SampleIndex(cliffSolver.CellToIndex(12, 10));
+        LocalAetherCellSample leeward = cliffSolver.SampleIndex(cliffSolver.CellToIndex(14, 10));
+        LocalAetherCellSample northCorner = cliffSolver.SampleIndex(cliffSolver.CellToIndex(12, 15));
+
+        Check.Equal(true, windward.Density > 1.12f,
+            $"Eastward flow compresses windward mana crest against cliff (>112%, got {windward.Density * 100f:F1}%)");
+        Check.Equal(true, leeward.Density < 0.86f,
+            $"Obstacle casts lower-density leeward aerodynamic shadow (<86%, got {leeward.Density * 100f:F1}%)");
+        Check.Equal(true, windward.Density - leeward.Density > 0.30f,
+            $"Strong windward-to-leeward contrast across obstacle (>30%, got {(windward.Density - leeward.Density) * 100f:F1}%)");
+        Check.Equal(true, Mathf.Abs(northCorner.VelocityZ) > 0.03f,
+            $"Tangential corner deflection steers current laterally around cliff edge (vz={northCorner.VelocityZ:F3})");
+
+        // 2. Natural micro-leyline channels sculpt open terrain immediately on FinalizeInit (no flat constant map!)
+        using var openMap = new AetherSandbox(64, 64);
+        float minOpen = 99f, maxOpen = 0f, maxSpeed = 0f;
+        for (int z = 6; z < 58; z += 2)
+        {
+            for (int x = 6; x < 58; x += 2)
+            {
+                LocalAetherCellSample s = openMap.Flow.SampleCell(new IntVec3(x, 0, z));
+                if (s.Density < minOpen) minOpen = s.Density;
+                if (s.Density > maxOpen) maxOpen = s.Density;
+                if (s.Speed > maxSpeed) maxSpeed = s.Speed;
+            }
+        }
+        Check.Equal(true, (maxOpen - minOpen) > 0.25f,
+            $"Open terrain exhibits pronounced micro-leyline rivers and troughs (spread={(maxOpen - minOpen) * 100f:F1}%)");
+        Check.Equal(true, maxSpeed > 0.10f,
+            $"Open terrain maintains brisk directional mana flow (maxSpeed={maxSpeed:F3} cells/step)");
+
+        // 3. Magical structure efficiency scaling & hardcore physical depletion (Golems / Circles / Capacitors)
+        IntVec3 structCell = new IntVec3(20, 0, 20);
+        int structIdx = openMap.Flow.Solver.CellToIndex(20, 20);
+
+        Settings.Instance.hardcoreAetherConservation = false;
+        openMap.Flow.Solver.SetDensityImmediate(structIdx, 0.00f);
+        float vacEff = openMap.Flow.EvaluateOrConsumeStructureAetherFactor(structCell, 0.10f);
+        Check.Equal(true, Mathf.Abs(vacEff - 0.25f) < 0.02f, $"0% vacuum yields 0.25x structure efficiency (got {vacEff:F3})");
+
+        openMap.Flow.Solver.SetDensityImmediate(structIdx, 2.25f);
+        float surgeEff = openMap.Flow.EvaluateOrConsumeStructureAetherFactor(structCell, 0.10f);
+        Check.Equal(true, surgeEff > 1.70f, $"225% pressurized sanctum yields ~1.75x structure efficiency (got {surgeEff:F3})");
+        Check.Equal(true, Mathf.Abs(openMap.Flow.SampleCell(structCell).Density - 2.25f) < 0.01f,
+            "Default mode does not deplete cell mana for structure operation");
+
+        Settings.Instance.hardcoreAetherConservation = true;
+        openMap.Flow.Solver.SetDensityImmediate(structIdx, 0.30f);
+        float hc1 = openMap.Flow.EvaluateOrConsumeStructureAetherFactor(structCell, 0.20f);
+        Check.Equal(true, hc1 >= 0.99f && openMap.Flow.SampleCell(structCell).Density < 0.12f,
+            "Standalone hardcore depletion physically consumes cell mana during structure charging");
+        float hc2 = openMap.Flow.EvaluateOrConsumeStructureAetherFactor(structCell, 0.20f);
+        Check.Equal(true, hc2 < 0.60f, "Depleted cell throttles hardcore structure charging");
+    }
+
+    private static Building SpawnSandboxBuilding(AetherSandbox sb, ThingDef def, IntVec3 pos, List<ThingComp>? comps = null)
+    {
+        var b = new Building { def = def };
+        b.SetPositionDirect(pos);
+        Set(b, "mapIndexOrState", (sbyte)0);
+        if (comps != null)
+        {
+            foreach (ThingComp tc in comps)
+                tc.parent = b;
+            Set(b, "comps", comps);
+        }
+        sb.Map.thingGrid.Register(b);
+        sb.Flow.RegisterThing(b);
+        return b;
+    }
+
+    private static void VanillaWalls1x1ConductingBlockingFilteringAnd8LanguageParity(RuntimeFixture f)
+    {
+        string defsPath = Path.Combine(f.Repository, "v1.7", "Defs", "AetherFlow", "TM_AetherFlow_Defs.xml");
+        XDocument doc = XDocument.Load(defsPath);
+        var thingDefs = doc.Root!.Elements("ThingDef")
+            .Select(e => e.Element("defName")?.Value)
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToHashSet();
+
+        string[] expectedThingDefs =
+        [
+            "TM_AetherConductingWall",
+            "TM_AetherBlockingWall",
+            "TM_AetherFilteringWall",
+            "TM_AetherPump",
+            "TM_AetherConduit",
+            "TM_AetherOutlet",
+            "TM_AetherReservoir",
+            "TM_AetherAstrolabe",
+            "TM_AetherCrystallizer",
+            "TM_ManaCrucible",
+            "TM_ManaCrystal_Pure",
+            "TM_ManaCrystal_Necrotic",
+            "TM_ManaCrystal_Wild",
+            "TM_ManaCrystal_Anima",
+            "TM_ManaCrystal_Void",
+            "TM_Shell_NecroticMiasma",
+            "TM_Shell_WildSurge",
+            "TM_Shell_AnimaGrace",
+            "TM_Shell_VoidHaze",
+            "TM_Bullet_Shell_NecroticMiasma",
+            "TM_Bullet_Shell_WildSurge",
+            "TM_Bullet_Shell_AnimaGrace",
+            "TM_Bullet_Shell_VoidHaze",
+        ];
+        foreach (string td in expectedThingDefs)
+            Check.Equal(true, thingDefs.Contains(td), "Defined ThingDef: " + td);
+
+        var recipeDefs = doc.Root.Elements("RecipeDef")
+            .Select(e => e.Element("defName")?.Value)
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToHashSet();
+        foreach (string rd in new[]
+        {
+            "TM_MakeShell_NecroticMiasma",
+            "TM_MakeShell_WildSurge",
+            "TM_MakeShell_AnimaGrace",
+            "TM_MakeShell_VoidHaze",
+            "TM_NeutralizeNecroticAnimaCrystals",
+            "TM_NeutralizeWildVoidCrystals",
+            "TM_DistillSlagToPureCrystal",
+        })
+        {
+            Check.Equal(true, recipeDefs.Contains(rd), "Defined RecipeDef: " + rd);
+        }
+
+        // Verify dedicated TM_AetherEngineering research project depending on Electricity + TM_ManaStorage
+        XElement? aetherEngResearch = doc.Root.Elements("ResearchProjectDef")
+            .FirstOrDefault(e => e.Element("defName")?.Value == "TM_AetherEngineering");
+        Check.NotNull(aetherEngResearch, "Defined ResearchProjectDef TM_AetherEngineering");
+        var engPrereqs = aetherEngResearch!.Element("prerequisites")!.Elements("li").Select(x => x.Value).ToHashSet();
+        Check.Equal(true, engPrereqs.Contains("Electricity") && engPrereqs.Contains("TM_ManaStorage"),
+            "TM_AetherEngineering requires both Electricity and TM_ManaStorage");
+
+        foreach (string elecBldg in new[]
+        {
+            "TM_AetherPump", "TM_AetherConduit", "TM_AetherOutlet",
+            "TM_AetherAstrolabe", "TM_AetherCrystallizer", "TM_ManaCrucible"
+        })
+        {
+            XElement bNode = doc.Root.Elements("ThingDef").Single(e => e.Element("defName")?.Value == elecBldg);
+            var reqs = bNode.Element("researchPrerequisites")!.Elements("li").Select(x => x.Value).ToHashSet();
+            Check.Equal(true, reqs.Contains("TM_AetherEngineering"), $"{elecBldg} requires TM_AetherEngineering");
+        }
+        XElement resNode = doc.Root.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_AetherReservoir");
+        Check.Equal(true, resNode.Element("researchPrerequisites")!.Elements("li").Any(x => x.Value == "TM_ManaStorage"),
+            "Non-electric TM_AetherReservoir stays on TM_ManaStorage");
+
+        // Verify all new production PNG textures (4x4 Linked Wall Atlases + CutoutComplex _m masks + MenuIcons + Conduit + Buildings + Crystals + Shells)
+        string texRoot = Path.Combine(f.Repository, "v1.7", "Textures");
+        string[] pngs =
+        [
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingWall_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingWall_Atlas_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConductingWall_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingWall_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingWall_Atlas_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBlockingWall_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringWall_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringWall_Atlas_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherFilteringWall_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWall_Blueprint_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConduit_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConduit_Blueprint_Atlas.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherConduit_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherPump.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherOutlet.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherReservoir.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherAstrolabe.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherCrystallizer.png"),
+            Path.Combine("Buildings", "AetherFlow", "ManaCrucible.png"),
+            Path.Combine("Items", "AetherFlow", "ManaCrystal_Pure.png"),
+            Path.Combine("Items", "AetherFlow", "ManaCrystal_Necrotic.png"),
+            Path.Combine("Items", "AetherFlow", "ManaCrystal_Wild.png"),
+            Path.Combine("Items", "AetherFlow", "ManaCrystal_Anima.png"),
+            Path.Combine("Items", "AetherFlow", "ManaCrystal_Void.png"),
+            Path.Combine("Items", "AetherFlow", "AetherShell_Necrotic.png"),
+            Path.Combine("Items", "AetherFlow", "AetherShell_Wild.png"),
+            Path.Combine("Items", "AetherFlow", "AetherShell_Anima.png"),
+            Path.Combine("Items", "AetherFlow", "AetherShell_Void.png"),
+            Path.Combine("Items", "AetherFlow", "Projectile_AetherShell.png"),
+        ];
+        foreach (string rel in pngs)
+        {
+            string full = Path.Combine(texRoot, rel);
+            Check.Equal(true, File.Exists(full), "Production PNG exists: " + rel);
+            byte[] b = File.ReadAllBytes(full);
+            Check.Equal(true, b.Length > 150 && b[0] == 0x89 && b[1] == 0x50, "Valid PNG header: " + rel);
+        }
+
+        // Verify 8-language Keyed & 7-language DefInjected completeness
+        string langRoot = Path.Combine(f.Repository, "v1.7", "Languages");
+        string[] allLangs = ["English", "Russian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian", "Ukrainian"];
+        int enKeyCount = XDocument.Load(Path.Combine(langRoot, "English", "Keyed", "TM_AetherFlow.xml")).Root!.Elements().Count();
+        Check.Equal(true, enKeyCount >= 100, $"English Keyed has >=100 entries (got {enKeyCount})");
+        foreach (string lang in allLangs)
+        {
+            XDocument kd = XDocument.Load(Path.Combine(langRoot, lang, "Keyed", "TM_AetherFlow.xml"));
+            Check.Equal(enKeyCount, kd.Root!.Elements().Count(), $"Keyed count parity for {lang}");
+            if (lang != "English")
+            {
+                foreach (string dt in new[] { "ThingDef", "RecipeDef", "HediffDef", "ThoughtDef", "ResearchProjectDef" })
+                {
+                    string diPath = Path.Combine(langRoot, lang, "DefInjected", dt, "TM_AetherFlow_Defs.xml");
+                    Check.Equal(true, File.Exists(diPath), $"{lang} DefInjected/{dt} exists");
+                    Check.Equal(true, XDocument.Load(diPath).Root!.Elements().Any(), $"{lang} DefInjected/{dt} non-empty");
+                }
+            }
+        }
+
+        // Physics verification of the 3 walls (#1 Conducting, #2 Blocking, #3 Filtering pure-mana-only)
+        using var sb = new AetherSandbox(18, 16);
+        sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+        ThingDef blockWallDef = MakeHeadlessThingDef("TM_AetherBlockingWall", typeof(Building), 1, 1);
+        blockWallDef.passability = Traversability.Impassable;
+        blockWallDef.fillPercent = 1f;
+        ThingDef condWallDef = MakeHeadlessThingDef("TM_AetherConductingWall", typeof(Building), 1, 1);
+        condWallDef.passability = Traversability.Impassable;
+        condWallDef.fillPercent = 1f;
+        ThingDef filtWallDef = MakeHeadlessThingDef("TM_AetherFilteringWall", typeof(Building), 1, 1);
+        filtWallDef.passability = Traversability.Impassable;
+        filtWallDef.fillPercent = 1f;
+
+        // Build enclosed roofed 7x7 room (9,5)..(15,11) using Blocking Wall (#2)
+        var roofArr = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(sb.Map.roofGrid)!;
+        var constructedRoof = new RoofDef { defName = "RoofConstructed_Test", isThickRoof = false };
+        Building? gateTile = null;
+        for (int z = 5; z <= 11; z++)
+        {
+            for (int x = 9; x <= 15; x++)
+            {
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = constructedRoof;
+                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(x, z), 0f);
+                if (x == 9 || x == 15 || z == 5 || z == 11)
+                {
+                    Building wb = SpawnSandboxBuilding(sb, blockWallDef, new IntVec3(x, 0, z));
+                    if (x == 9 && z == 8) gateTile = wb;
+                }
+            }
+        }
+
+        sb.Flow.MarkFullTopologyDirty();
+        for (int step = 0; step < 25; step++)
+        {
+            int wIdx = sb.Flow.Solver.CellToIndex(8, 8);
+            sb.Flow.Solver.SetDensityImmediate(wIdx, 1.50f);
+            sb.Flow.Solver.AddImpurityImmediate(wIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.90f);
+            sb.Flow.Solver.AddImpurityImmediate(wIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.90f);
+            sb.Flow.Solver.AddVelocityImmediate(wIdx, 0.30f, 0f);
+            sb.Flow.StepNowSynchronously(1);
+        }
+        LocalAetherCellSample eastBlocked = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
+        Check.Equal(true, eastBlocked.Density < 0.005f && eastBlocked.Impurity0 < 0.002f,
+            $"#2 Blocking Wall blocks 100% of mana and miasmas (density={eastBlocked.Density:F4})");
+
+        // Replace (9,8) with Filtering Wall (#3): passes pure mana, blocks ALL 4 impurities (even Anima Grace!)
+        sb.Map.thingGrid.Deregister(gateTile!);
+        sb.Flow.UnregisterThing(gateTile!, gateTile!.OccupiedRect());
+        Building filtTile = SpawnSandboxBuilding(sb, filtWallDef, new IntVec3(9, 0, 8));
+        for (int step = 0; step < 35; step++)
+        {
+            int wIdx = sb.Flow.Solver.CellToIndex(8, 8);
+            sb.Flow.Solver.SetDensityImmediate(wIdx, 1.60f);
+            sb.Flow.Solver.AddImpurityImmediate(wIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.95f);
+            sb.Flow.Solver.AddImpurityImmediate(wIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.95f);
+            sb.Flow.Solver.AddVelocityImmediate(wIdx, 0.30f, 0f);
+            sb.Flow.StepNowSynchronously(1);
+        }
+        LocalAetherCellSample eastFiltered = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
+        Check.Equal(true, eastFiltered.Density > 0.30f,
+            $"#3 Filtering Wall allows normal pure mana through (got {eastFiltered.Density:F3})");
+        Check.Equal(true, eastFiltered.Impurity1 < 0.005f && eastFiltered.Impurity2 < 0.005f,
+            $"#3 Filtering Wall blocks ALL impurities including Wild & Anima (i1={eastFiltered.Impurity1:F4}, i2={eastFiltered.Impurity2:F4})");
+
+        // Replace (9,8) with Conducting Wall (#1): freely conducts both mana and dissolved impurities!
+        sb.Map.thingGrid.Deregister(filtTile);
+        sb.Flow.UnregisterThing(filtTile, filtTile.OccupiedRect());
+        SpawnSandboxBuilding(sb, condWallDef, new IntVec3(9, 0, 8));
+        for (int step = 0; step < 30; step++)
+        {
+            int wIdx = sb.Flow.Solver.CellToIndex(8, 8);
+            sb.Flow.Solver.SetDensityImmediate(wIdx, 1.60f);
+            sb.Flow.Solver.AddImpurityImmediate(wIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.95f);
+            sb.Flow.Solver.AddVelocityImmediate(wIdx, 0.30f, 0f);
+            sb.Flow.StepNowSynchronously(1);
+        }
+        LocalAetherCellSample eastConducted = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
+        Check.Equal(true, eastConducted.Density > 0.50f && eastConducted.Impurity1 > 0.08f,
+            $"#1 Conducting Wall freely passes mana and dissolved currents (rho={eastConducted.Density:F3}, i1={eastConducted.Impurity1:F3})");
+
+        // Verify distinct streamline color bands across density regimes, conduits, and all 4 impurities
+        Check.Equal(AetherStreamlineRenderer.BandVacuumIndigo,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 0.20f }, AetherOverlaySubMode.FlowAndDensity),
+            "Depleted <45% stream uses Vacuum Indigo band");
+        Check.Equal(AetherStreamlineRenderer.BandLowSapphire,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 0.65f }, AetherOverlaySubMode.FlowAndDensity),
+            "Calm 45-80% stream uses Low Sapphire band");
+        Check.Equal(AetherStreamlineRenderer.BandPureCyan,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.00f }, AetherOverlaySubMode.FlowAndDensity),
+            "Normal pure mana stream uses Pure Cyan band");
+        Check.Equal(AetherStreamlineRenderer.BandLeylineViolet,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.35f }, AetherOverlaySubMode.FlowAndDensity),
+            "Concentrated leyline crest uses Leyline Violet band");
+        Check.Equal(AetherStreamlineRenderer.BandSurgeSolarGold,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.85f }, AetherOverlaySubMode.FlowAndDensity),
+            "Overcharged sanctum surge uses Solar Gold band");
+        Check.Equal(AetherStreamlineRenderer.BandNecroticEmerald,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.0f, Impurity0 = 0.22f }, AetherOverlaySubMode.FlowAndDensity),
+            "Necrotic miasma stream uses Toxic Emerald band");
+        Check.Equal(AetherStreamlineRenderer.BandWildMagenta,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.0f, Impurity1 = 0.18f }, AetherOverlaySubMode.FlowAndDensity),
+            "Wild Surge / Crucible exhaust stream uses Electric Magenta band");
+        Check.Equal(AetherStreamlineRenderer.BandAnimaTealGold,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.2f, Impurity2 = 0.16f }, AetherOverlaySubMode.FlowAndDensity),
+            "Anima Grace stream uses Mint-Gold band");
+        Check.Equal(AetherStreamlineRenderer.BandVoidCrimson,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.0f, Impurity3 = 0.20f }, AetherOverlaySubMode.FlowAndDensity),
+            "Void Haze stream uses Crimson band");
+        Check.Equal(AetherStreamlineRenderer.BandDuctAmber,
+            AetherStreamlineRenderer.EvaluateLocalStreamBand(new LocalAetherCellSample { Density = 1.0f, HasPipeConduit = true }, AetherOverlaySubMode.FlowAndDensity),
+            "Pure pipe conduit / duct cell uses Amber-Copper band");
+    }
+
+    private static void SelectivePumpConduitNetworkOutletReservoirCrystallizerAndScribe(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(24, 20);
+        sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+        ThingDef conduitDef = MakeHeadlessThingDef("TM_AetherConduit", typeof(Building), 1, 1);
+        ThingDef pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building), 1, 1);
+        var pumpProps = new CompProperties_AetherPump { transferRatePerStep = 0.45f, maxTargetDensity = 2.45f };
+        ThingDef outletDef = MakeHeadlessThingDef("TM_AetherOutlet", typeof(Building), 1, 1);
+        var outletProps = new CompProperties_AetherOutlet { maxDischargePerStep = 1.60f };
+        ThingDef crystDef = MakeHeadlessThingDef("TM_AetherCrystallizer", typeof(Building), 2, 2);
+        var crystProps = new CompProperties_AetherCrystallizer { unitsPerCrystal = 2.0f, maxAcceptPerStep = 1.50f };
+        ThingDef resDef = MakeHeadlessThingDef("TM_AetherReservoir", typeof(Building), 1, 1);
+        var resProps = new CompProperties_AetherReservoir { maxStoredAether = 50f, transferPerStep = 0.40f };
+
+        // 1.Selective Pump (#4) at (4,10) -> Conduit (#5) (5,10)..(9,10) -> Crystallizer (#9, 2x2) at (10,10)
+        var pumpComp = new CompAetherPump { props = pumpProps };
+        Building pumpBldg = SpawnSandboxBuilding(sb, pumpDef, new IntVec3(4, 0, 10), [pumpComp]);
+        pumpComp.parent = pumpBldg;
+
+        for (int x = 5; x <= 9; x++)
+            SpawnSandboxBuilding(sb, conduitDef, new IntVec3(x, 0, 10));
+
+        var crystComp = new CompAetherCrystallizer { props = crystProps };
+        Building crystBldg = SpawnSandboxBuilding(sb, crystDef, new IntVec3(10, 0, 10), [crystComp]);
+        crystComp.parent = crystBldg;
+
+        AetherPipeNetwork? net = sb.Flow.GetPipeNetworkFor(pumpBldg);
+        Check.NotNull(net, "Pump connected to AetherPipeNetwork");
+        Check.Equal(net, sb.Flow.GetPipeNetworkFor(crystBldg), "2x2 Crystallizer shares same AetherPipeNetwork via conduit chain");
+
+        // Pollute intake cell (4,10) with BOTH Necrotic Miasma (0.80) AND Wild Surge (0.85), select WildSurge ONLY on Pump!
+        pumpComp.SelectedFluid = AetherFluidSelection.WildSurge;
+        int intakeIdx = sb.Flow.Solver.CellToIndex(4, 10);
+        sb.Flow.Solver.AddImpurityImmediate(intakeIdx, TMAetherImpurityRegistry.SlotNecrotic, 0.80f);
+        sb.Flow.Solver.AddImpurityImmediate(intakeIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.90f);
+        float necroBefore = sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Impurity0;
+
+        for (int i = 0; i < 6; i++)
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+
+        LocalAetherCellSample afterPump = sb.Flow.SampleCell(new IntVec3(4, 0, 10));
+        Check.Equal(true, Mathf.Abs(afterPump.Impurity0 - necroBefore) < 0.001f, "Selective Pump set to WildSurge ignores Necrotic Miasma");
+        Check.Equal(true, afterPump.Impurity1 < 0.35f, "Selective Pump extracted Wild Surge from workshop air");
+        Check.Equal(true, crystComp.TotalCrystalsProduced >= 1, "Crystallizer condensed pumped Wild Surge into solid crystal");
+        Check.Equal("TM_ManaCrystal_Wild", crystComp.LastProducedCrystalDefName, "Crystallizer produced TM_ManaCrystal_Wild");
+
+        // 2. Connect Reservoir (#7) at (8,11) & Outlet (#6) at (9,11) to the same conduit line, test PureManaOnly routing to Outlet
+        crystComp.TargetFilter = AetherFluidSelection.NecroticMiasma; // Crystallizer won't take pure mana now
+        var resComp = new CompAetherReservoir { props = resProps, Mode = AetherReservoirMode.VentOut }; // Reservoir won't absorb
+        Building resBldg = SpawnSandboxBuilding(sb, resDef, new IntVec3(8, 0, 11), [resComp]);
+        resComp.parent = resBldg;
+
+        var outletComp = new CompAetherOutlet { props = outletProps };
+        Building outletBldg = SpawnSandboxBuilding(sb, outletDef, new IntVec3(15, 0, 10), [outletComp]);
+        outletComp.parent = outletBldg;
+        for (int x = 12; x <= 14; x++)
+            SpawnSandboxBuilding(sb, conduitDef, new IntVec3(x, 0, 10));
+
+        sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(15, 10), 0.10f);
+        sb.Flow.Solver.SetDensityImmediate(intakeIdx, 2.00f);
+        pumpComp.SelectedFluid = AetherFluidSelection.PureManaOnly;
+        for (int i = 0; i < 6; i++)
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(15, 0, 10)).Density > 0.30f,
+            "Pump -> Conduit -> Outlet discharges pure mana at remote outlet cell");
+
+        // 3. Scribe persistence of Pump, Reservoir & Crystallizer state
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            crystComp.PurgeChamber();
+            crystComp.TargetFilter = AetherFluidSelection.AnimaGrace;
+            crystComp.AcceptFluidFromPipe(TMAetherImpurityRegistry.SlotAnimaGrace, 1.25f);
+
+            string tmpFile = Path.Combine(f.WorkingDirectory, "aether_pipe_comps_scribe.xml");
+            try
+            {
+                Scribe.saver.InitSaving(tmpFile, "PipeCompsTest");
+                pumpComp.PostExposeData();
+                crystComp.PostExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var loadedPump = new CompAetherPump { props = pumpProps };
+            var loadedCryst = new CompAetherCrystallizer { props = crystProps };
+            try
+            {
+                Scribe.loader.InitLoading(tmpFile);
+                loadedPump.PostExposeData();
+                loadedCryst.PostExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+
+            Check.Equal(AetherFluidSelection.PureManaOnly, loadedPump.SelectedFluid, "Pump SelectedFluid persisted via Scribe");
+            Check.Equal(AetherFluidSelection.AnimaGrace, loadedCryst.TargetFilter, "Crystallizer TargetFilter persisted via Scribe");
+            Check.Equal(TMAetherImpurityRegistry.SlotAnimaGrace, loadedCryst.ActiveBatchSlot, "Crystallizer ActiveBatchSlot persisted via Scribe");
+            Check.Equal(true, Mathf.Abs(loadedCryst.AccumulatedUnits - 1.25f) < 0.01f, "Crystallizer AccumulatedUnits persisted via Scribe");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+        }
+    }
+
+    private static void ManaCrucibleSpeedBonusNonStackingExhaustAltCrystalsSafeEjectAndMortarShells(RuntimeFixture f)
+    {
+        _ = f;
+        StatDef? prevStat = StatDefOf.WorkTableWorkSpeedFactor;
+        StatDefOf.WorkTableWorkSpeedFactor ??= new StatDef { defName = "WorkTableWorkSpeedFactor", parts = new List<StatPart>() };
+        try
+        {
+        StatPart_ManaCrucible.EnsureRegistered();
+        using var sb = new AetherSandbox(22, 22);
+        sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+        ThingDef benchDef = MakeHeadlessThingDef("ElectricSmithy_Test", typeof(Building_WorkTable), 2, 1);
+        benchDef.building = new BuildingProperties();
+        Building nearBench = SpawnSandboxBuilding(sb, benchDef, new IntVec3(10, 0, 12));
+        Building farBench = SpawnSandboxBuilding(sb, benchDef, new IntVec3(20, 0, 20));
+
+        ThingDef crucDef = MakeHeadlessThingDef("TM_ManaCrucible", typeof(Building), 1, 1);
+        var crucProps = new CompProperties_ManaCrucible { effectRadius = 5.9f };
+        var cruc1 = new CompManaCrucible { props = crucProps };
+        Building crucBldg1 = SpawnSandboxBuilding(sb, crucDef, new IntVec3(10, 0, 10), [cruc1]);
+        cruc1.parent = crucBldg1;
+
+        var part = StatDefOf.WorkTableWorkSpeedFactor?.parts?.OfType<StatPart_ManaCrucible>().FirstOrDefault();
+        Check.NotNull(part, "StatPart_ManaCrucible registered on WorkTableWorkSpeedFactor");
+
+        // 1. Unfueled Crucible gives +0%
+        float valUnfueled = 1.0f;
+        part!.TransformValue(StatRequest.For(nearBench), ref valUnfueled);
+        Check.Equal(true, Mathf.Abs(valUnfueled - 1.0f) < 0.001f, "Unfueled Mana Crucible grants +0% speed");
+
+        // 2. Pure Mana Crystal grants +300% (+3.00f -> 4.00f total) to nearby bench, +0% to far bench, and does NOT stack with 2nd crucible!
+        cruc1.LoadCrystalsDirect(AetherCrucibleFuelMode.Pure, 1.0f);
+        float valNear = 1.0f;
+        part.TransformValue(StatRequest.For(nearBench), ref valNear);
+        Check.Equal(true, Mathf.Abs(valNear - 4.0f) < 0.01f, $"Pure Mana Crucible grants +300% speed (1.0 -> 4.0, got {valNear:F2})");
+
+        float valFar = 1.0f;
+        part.TransformValue(StatRequest.For(farBench), ref valFar);
+        Check.Equal(true, Mathf.Abs(valFar - 1.0f) < 0.01f, "Workbench outside 5.9 radius unaffected");
+
+        var cruc2 = new CompManaCrucible { props = crucProps };
+        Building crucBldg2 = SpawnSandboxBuilding(sb, crucDef, new IntVec3(11, 0, 10), [cruc2]);
+        cruc2.parent = crucBldg2;
+        cruc2.LoadCrystalsDirect(AetherCrucibleFuelMode.Pure, 1.0f);
+
+        float valTwoCrucibles = 1.0f;
+        part.TransformValue(StatRequest.For(nearBench), ref valTwoCrucibles);
+        Check.Equal(true, Mathf.Abs(valTwoCrucibles - 4.0f) < 0.01f, "Two Pure Mana Crucibles do NOT stack (+300% cap)");
+
+        // 3. Approved 11-A Exhaust: Pure Mana Crucible emits Wild Surge slag into workshop air & burns 1 crystal / 60,000 ticks!
+        sb.Flow.StepNowSynchronously(10);
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(10, 0, 10)).Impurity1 > 0.04f,
+            "11-A: Pure Mana Crucible emits polluted Wild Surge exhaust while operating");
+
+        for (int t = 0; t < 30000; t++)
+            cruc1.CompTick(); // 0.5 day = 0.5 crystal consumed
+        Check.Equal(true, Mathf.Abs(cruc1.RemainingCrystals - 0.50f) < 0.02f, "Pure Mana Crucible consumes 1.0 crystal per 60,000 ticks");
+
+        // 4. Approved 12-1 Alternative Fuels & Strict Anti-Transmutation Ejection Check!
+        cruc2.SetFuelMode(AetherCrucibleFuelMode.Wild, ejectMismatchedWholeCrystals: true);
+        Check.Equal("TM_ManaCrystal_Pure", cruc2.LastEjectedCrystalDefName, "Switching away from Pure ejects Pure crystal");
+        Check.Equal(1, cruc2.LastEjectedCrystalCount, "Exact whole crystal count ejected");
+
+        cruc2.LoadCrystalsDirect(AetherCrucibleFuelMode.Wild, 2.0f);
+        float valOverclock = 1.0f;
+        part.TransformValue(StatRequest.For(nearBench), ref valOverclock);
+        Check.Equal(true, Mathf.Abs(valOverclock - 5.0f) < 0.01f, "12-1: Wild Crystal overclock grants +400% speed (1.0 -> 5.0)");
+
+        // Switching from Wild (2 crystals) back to Pure MUST eject TM_ManaCrystal_Wild (NOT Pure!)
+        cruc2.SetFuelMode(AetherCrucibleFuelMode.Pure, ejectMismatchedWholeCrystals: true);
+        Check.Equal("TM_ManaCrystal_Wild", cruc2.LastEjectedCrystalDefName, "Anti-transmutation: ejecting Wild fuel returns TM_ManaCrystal_Wild, never Pure");
+        Check.Equal(2, cruc2.LastEjectedCrystalCount, "Ejected exact 2 Wild crystals");
+        Check.Equal(true, cruc2.RemainingCrystals < 0.001f, "Crucible fuel emptied after eject");
+
+        // Void crystal boosts nearby magical structure efficiency by +35%
+        Settings.Instance!.hardcoreAetherConservation = false;
+        sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(11, 11), 1.00f);
+        float baseStructEff = sb.Flow.EvaluateOrConsumeStructureAetherFactor(new IntVec3(11, 0, 11), 0.1f);
+        cruc2.LoadCrystalsDirect(AetherCrucibleFuelMode.Void, 1.0f);
+        float voidStructEff = sb.Flow.EvaluateOrConsumeStructureAetherFactor(new IntVec3(11, 0, 11), 0.1f);
+        Check.Equal(true, Mathf.Abs((voidStructEff - baseStructEff) - 0.35f) < 0.02f, "12-1: Void Crystal boosts nearby arcane circle/golem efficiency by +35%");
+
+        // 5. Approved 12-2 Aether Mortar Shell Detonation (Necrotic cloud + Anima purifying blast)
+        IntVec3 blastPos = new IntVec3(16, 0, 16);
+        AetherShellUtility.DetonateAetherPayload(sb.Map, blastPos, TMAetherImpurityRegistry.SlotNecrotic, 4.2f, 0.90f);
+        Check.Equal(true, sb.Flow.SampleCell(blastPos).Impurity0 > 0.70f, "12-2: Necrotic Miasma shell blankets target zone in Necrotic Miasma");
+
+        AetherShellUtility.DetonateAetherPayload(sb.Map, blastPos, TMAetherImpurityRegistry.SlotAnimaGrace, 4.6f, 0.92f);
+        LocalAetherCellSample purified = sb.Flow.SampleCell(blastPos);
+        Check.Equal(true, purified.Impurity0 < 0.15f && purified.Impurity2 > 0.70f,
+            "12-2: Anima Purifying shell scrubs Necrotic Miasma and saturates impact zone with Anima Grace");
+
+        // 6. Master Disable Switch (enableAetherFlow = false): shuts down Crucible, Research, Build Designators, and Recipes!
+        var mockEngResearch = new ResearchProjectDef { defName = "TM_AetherEngineering" };
+        var mockRecipe = new RecipeDef { defName = "TM_MakeShell_WildSurge" };
+        Settings.Instance.enableAetherFlow = false;
+        AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
+        Check.Equal(false, AetherFlowToggleUtility.IsEnabled, "Master switch disables AetherFlowToggleUtility.IsEnabled");
+        Check.Equal(false, cruc1.IsBurningCrystal, "Disabled Aether Flow pauses Mana Crucible burning");
+
+        float valDisabled = 1.0f;
+        part.TransformValue(StatRequest.For(nearBench), ref valDisabled);
+        Check.Equal(true, Mathf.Abs(valDisabled - 1.0f) < 0.001f, "Disabled Aether Flow removes Mana Crucible speed bonus");
+
+        bool canStart = true;
+        AetherFlow_ResearchCanStartNow_Patch.Postfix(mockEngResearch, ref canStart);
+        Check.Equal(false, canStart, "Disabled Aether Flow blocks TM_AetherEngineering CanStartNow");
+
+        var visibleList = new List<ResearchProjectDef> { mockEngResearch };
+        AetherFlow_VisibleResearchProjects_Patch.Postfix(ref visibleList);
+        Check.Equal(0, visibleList.Count, "Disabled Aether Flow hides TM_AetherEngineering from VisibleResearchProjects");
+
+        var unlockedList = new List<Def> { crucDef, benchDef };
+        AetherFlow_ResearchUnlockedDefs_Patch.Postfix(ref unlockedList);
+        Check.Equal(1, unlockedList.Count, "Disabled Aether Flow strips Aether defs from ResearchProjectDef.UnlockedDefs");
+
+        bool recAvail = true;
+        AetherFlow_RecipeAvailableNow_Patch.Postfix(mockRecipe, ref recAvail);
+        Check.Equal(false, recAvail, "Disabled Aether Flow disables Aether recipes via AvailableNow");
+
+        Settings.Instance.enableAetherFlow = true;
+        AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
+        float valReenabled = 1.0f;
+        part.TransformValue(StatRequest.For(nearBench), ref valReenabled);
+        Check.Equal(true, valReenabled > 3.9f, "Re-enabling Aether Flow immediately restores Mana Crucible bonus");
+        }
+        finally
+        {
+            StatDefOf.WorkTableWorkSpeedFactor = prevStat;
+        }
+    }
+
+    private static void MassSpellcastingSquadVortexInflowWallOcclusionAndHardcoreRoomDepletion(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(28, 24);
+        sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+        // Uniform 1.00f calm baseline across the 28x24 battlefield so mass-casting flow dynamics are measured cleanly
+        MapComponent_AetherFlow.ExternalWindProvider = (_, _) => Vector2.zero;
+        for (int i = 0; i < sb.Flow.Solver.CellCount; i++)
+        {
+            sb.Flow.Solver.SetDensityImmediate(i, 1.00f);
+        }
+
+        // Build a sealed roofed Blocking Wall (#2:D2) vault at (4,7)..(8,14) RIGHT NEXT TO the mage squad at x=10!
+        ThingDef blockWallDef = MakeHeadlessThingDef("TM_AetherBlockingWall", typeof(Building), 1, 1);
+        blockWallDef.passability = Traversability.Impassable;
+        blockWallDef.fillPercent = 1f;
+        var roofArr = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(sb.Map.roofGrid)!;
+        var constructedRoof = new RoofDef { defName = "RoofConstructed_MassTest", isThickRoof = false };
+
+        for (int z = 7; z <= 14; z++)
+        {
+            for (int x = 4; x <= 8; x++)
+            {
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = constructedRoof;
+                if (x == 4 || x == 8 || z == 7 || z == 14)
+                    SpawnSandboxBuilding(sb, blockWallDef, new IntVec3(x, 0, z));
+            }
+        }
+        sb.Flow.MarkFullTopologyDirty();
+
+        // Create a squad of 6 mage pawns lined up at x=10, z=8..13 firing eastward toward enemy cluster at (20, 10)
+        var squad = new List<Pawn>(6);
+        for (int m = 0; m < 6; m++)
+        {
+            Pawn p = PawnWithComps(true, false).pawn;
+            p.SetPositionDirect(new IntVec3(10, 0, 8 + m));
+            Set(p, "mapIndexOrState", (sbyte)0);
+            squad.Add(p);
+        }
+
+        TMAbilityDef fireball = f.AddAbility("TM_Fireball_MassTest");
+        fireball.manaCost = 0.32f;
+        TMAbilityDef lightning = f.AddAbility("TM_LightningBolt_MassTest");
+        lightning.manaCost = 0.28f;
+        TMAbilityDef deathBolt = f.AddAbility("TM_DeathBolt_MassTest");
+        deathBolt.manaCost = 0.30f;
+        TMAbilityDef shadowBolt = f.AddAbility("TM_ShadowBolt_MassTest");
+        shadowBolt.manaCost = 0.25f;
+        TMAbilityDef[] spellRotation = [fireball, lightning, fireball, deathBolt, shadowBolt, lightning];
+
+        float vaultDensityBefore = sb.Flow.SampleCell(new IntVec3(6, 0, 10)).Density;
+
+        // 1. Mass Salvo: 6 mages x 5 volleys = 30 combat spells cast with interleaved fluid steps!
+        IntVec3 enemyTarget = new IntVec3(20, 0, 10);
+        for (int volley = 0; volley < 5; volley++)
+        {
+            for (int m = 0; m < squad.Count; m++)
+            {
+                sb.Flow.RecordSpellCastRipple(squad[m], enemyTarget + new IntVec3(0, 0, (m % 3) - 1), spellRotation[m].manaCost, spellRotation[m]);
+            }
+            sb.Flow.StepNowSynchronously(1);
+        }
+
+        // Verify A: Firing line (10, 10) experienced deep local ambient mana depletion crater (< 0.28f)!
+        LocalAetherCellSample crater = sb.Flow.SampleCell(new IntVec3(10, 0, 10));
+        Check.Equal(true, crater.Density < 0.28f,
+            $"Mass spellcasting by 6-mage squad craters local ambient mana (<28%, got {crater.Density:F3})");
+
+        // Verify B: Surrounding mana physically rushes INWARD toward the depleted firing line (east of casters at x=13 flows west: VelocityX < -0.025f)!
+        LocalAetherCellSample eastInflow = sb.Flow.SampleCell(new IntVec3(13, 0, 10));
+        Check.Equal(true, eastInflow.VelocityX < -0.025f,
+            $"Surrounding ambient mana flows inward toward mass-casting crater (vx={eastInflow.VelocityX:F4})");
+
+        // Verify C: Cumulative Wild Aether (> 25%) + Necrotic/Void residue built up across firing line AND target impact zone!
+        Check.Equal(true, crater.Impurity1 > 0.25f,
+            $"Mass combat spellcasting (<0.45 MP spells) accumulates crackling Wild Aether turbulence (got {crater.Impurity1:F3})");
+        LocalAetherCellSample impactSample = sb.Flow.SampleCell(enemyTarget);
+        Check.Equal(true, impactSample.Impurity1 > 0.18f && impactSample.Impurity0 > 0.12f,
+            $"Target impact zone accumulates multi-school spell shockwave residue (wild={impactSample.Impurity1:F3}, necro={impactSample.Impurity0:F3})");
+
+        // Verify D: Sealed Blocking Wall (#2:D2) vault 2 cells away at (6, 10) suffered ZERO mana drain and ZERO miasma leakage!
+        LocalAetherCellSample vaultAfter = sb.Flow.SampleCell(new IntVec3(6, 0, 10));
+        Check.Equal(true, vaultAfter.Density >= vaultDensityBefore - 0.01f
+            && vaultAfter.Impurity0 < 0.0001f && vaultAfter.Impurity1 < 0.0001f && vaultAfter.Impurity3 < 0.0001f,
+            $"Blocking Wall vault right beside 30-spell mass battle has 0 drain & 0 miasma leak (rho={vaultAfter.Density:F3}, i1={vaultAfter.Impurity1:F4})");
+
+        // Verify E: Default Tactical mode scales post-battle mana regen down in the depleted crater (< 0.45x)!
+        Settings.Instance!.hardcoreAetherConservation = false;
+        float craterRegenMult = sb.Flow.EvaluateOrConsumeMageRegenFactor(squad[2], 0.05f, out _);
+        Check.Equal(true, craterRegenMult < 0.45f,
+            $"Default mode throttles post-salvo mana regen inside depleted firing line crater (got {craterRegenMult:F2}x)");
+
+        // 2. Hardcore 1:1 Depletion Mode: move all 6 mages INSIDE the sealed 3x6 vault interior (5..7, 8..13) and regenerate mana!
+        Settings.Instance.hardcoreAetherConservation = true;
+        for (int m = 0; m < squad.Count; m++)
+        {
+            squad[m].SetPositionDirect(new IntVec3(6, 0, 8 + m));
+        }
+        // Run 25 squad regen ticks + viscous fluid diffusion inside the sealed unventilated 18-cell room
+        float lastSquadFactor = 1f;
+        for (int tick = 0; tick < 25; tick++)
+        {
+            float sum = 0f;
+            for (int m = 0; m < squad.Count; m++)
+                sum += sb.Flow.EvaluateOrConsumeMageRegenFactor(squad[m], 0.08f, out _);
+            lastSquadFactor = sum / squad.Count;
+            sb.Flow.StepNowSynchronously(1);
+        }
+        float drainedVaultRho = sb.Flow.SampleCell(new IntVec3(6, 0, 10)).Density;
+        Check.Equal(true, drainedVaultRho < 0.06f && lastSquadFactor < 0.20f,
+            $"Hardcore 1:1 mode: 6 mages regenerating inside sealed room drain ambient mana to vacuum (rho={drainedVaultRho:F3}, regen={lastSquadFactor:F2}x)");
+
+        // Now connect an external Selective Pump (#4:B) -> Conduit (#5:A) under the Blocking Wall -> Pump Outlet (#6:C) inside the vault!
+        ThingDef pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building), 1, 1);
+        var pumpComp = new CompAetherPump { props = new CompProperties_AetherPump { transferRatePerStep = 0.65f, maxTargetDensity = 2.40f }, SelectedFluid = AetherFluidSelection.PureManaOnly };
+        SpawnSandboxBuilding(sb, pumpDef, new IntVec3(2, 0, 10), [pumpComp]);
+
+        ThingDef conduitDef = MakeHeadlessThingDef("TM_AetherConduit", typeof(Building), 1, 1);
+        for (int x = 3; x <= 5; x++)
+            SpawnSandboxBuilding(sb, conduitDef, new IntVec3(x, 0, 10));
+
+        ThingDef outletDef = MakeHeadlessThingDef("TM_AetherOutlet", typeof(Building), 1, 1);
+        var outletComp = new CompAetherOutlet { props = new CompProperties_AetherOutlet { maxDischargePerStep = 1.80f } };
+        SpawnSandboxBuilding(sb, outletDef, new IntVec3(6, 0, 10), [outletComp]);
+
+        for (int step = 0; step < 10; step++)
+        {
+            sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(2, 10), 1.80f);
+            sb.Flow.StepNowSynchronously(1);
+        }
+        float refilledVaultRho = sb.Flow.SampleCell(new IntVec3(6, 0, 10)).Density;
+        float restoredMageRegen = sb.Flow.EvaluateOrConsumeMageRegenFactor(squad[2], 0.08f, out _);
+        Check.Equal(true, refilledVaultRho > 0.25f && restoredMageRegen > 0.95f,
+            $"Pump -> Conduit -> Outlet replenishes sealed squad room & restores Hardcore mana regen (rho={refilledVaultRho:F2}, regen={restoredMageRegen:F2}x)");
+    }
+
+    private static void TacticalPocketDepletionStarvationAndAiMageReposition(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+        using var sb = new AetherSandbox(24, 24);
+        for (int i = 0; i < sb.Flow.Solver.CellCount; i++)
+            sb.Flow.Solver.SetDensityImmediate(i, 1.00f);
+
+        var (mage, magicComp, _) = PawnWithComps(true, false);
+        mage.SetPositionDirect(new IntVec3(12, 0, 12));
+        Set(mage, "mapIndexOrState", (sbyte)0);
+
+        TMAbilityDef bolt = f.AddAbility("TM_PocketStarve_Bolt");
+        bolt.manaCost = 0.28f;
+        MagicAbility abil = new MagicAbility(magicComp) { Def = bolt };
+
+        // Baseline at 100% ambient density: 1.0x cost, 1.0x warmup, not blocked
+        Check.Equal(1.0f, AetherTacticalCombatUtility.GetMageCellManaCostFactor(mage, bolt), "100% density gives 1.0x MP cost");
+        Check.Equal(1.0f, AetherTacticalCombatUtility.GetMageCellWarmupFactor(mage, bolt), "100% density gives 1.0x warmup");
+        Check.Equal(false, AetherTacticalCombatUtility.BlocksSpellCast(mage, abil, out _), "100% density allows heavy spell");
+
+        // Cast #1 drains center + 3x3 neighbors noticeably
+        sb.Flow.RecordSpellCastRipple(mage, new IntVec3(18, 0, 12), 0.28f, bolt);
+        float after1Center = sb.Flow.SampleCell(new IntVec3(12, 0, 12)).Density;
+        float after1Neighbor = sb.Flow.SampleCell(new IntVec3(13, 0, 12)).Density;
+        Check.Equal(true, after1Center < 0.55f && after1Neighbor < 0.70f,
+            $"First spell sucks center ({after1Center:F2}) and 3x3 neighbors ({after1Neighbor:F2})");
+
+        // Cast #2 hollows out the 3x3 pocket into Aether Starvation (<30%) and center into Deep Vacuum (<12%)!
+        sb.Flow.RecordSpellCastRipple(mage, new IntVec3(18, 0, 12), 0.28f, bolt);
+        float after2Center = sb.Flow.SampleCell(new IntVec3(12, 0, 12)).Density;
+        float after2Neighbor = sb.Flow.SampleCell(new IntVec3(13, 0, 12)).Density;
+        Check.Equal(true, after2Center < 0.12f && after2Neighbor < 0.30f,
+            $"Second spell hollows 3x3 pocket forcing reposition (center={after2Center:F2}, neighbor={after2Neighbor:F2})");
+
+        // Verify Deep Vacuum blocks heavy (>=0.20 MP) spell while Aether Starvation cell (13,12) penalizes MP cost & warmup!
+        Check.Equal(true, AetherTacticalCombatUtility.BlocksSpellCast(mage, abil, out string vacReason) && !string.IsNullOrEmpty(vacReason),
+            "Deep Aether Vacuum (<12%) blocks heavy combat spells until mage steps aside");
+
+        mage.SetPositionDirect(new IntVec3(13, 0, 12)); // ~16-24% Starvation ring
+        Check.Equal(false, AetherTacticalCombatUtility.BlocksSpellCast(mage, abil, out _), "12..30% Starvation ring still allows cast at penalty");
+        Check.Equal(true, AetherTacticalCombatUtility.GetMageCellManaCostFactor(mage, bolt) > 1.45f, "Starvation ring increases MP cost (>1.45x)");
+        Check.Equal(1.50f, AetherTacticalCombatUtility.GetMageCellWarmupFactor(mage, bolt), "Starvation ring slows cast warmup (+50%)");
+
+        // Stepping 4 cells sideways into fresh 100% mana restores normal casting; 160% leyline crest grants bonus!
+        mage.SetPositionDirect(new IntVec3(16, 0, 12));
+        Check.Equal(1.0f, AetherTacticalCombatUtility.GetMageCellManaCostFactor(mage, bolt), "Stepping 4 cells sideways restores 1.0x MP cost");
+        sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(16, 12), 1.65f);
+        Check.Equal(true, AetherTacticalCombatUtility.GetMageCellManaCostFactor(mage, bolt) < 0.90f
+            && AetherTacticalCombatUtility.GetMageCellWarmupFactor(mage, bolt) < 0.90f,
+            "Leyline crest (>=135%) rewards tactical positioning with faster & cheaper casts");
+
+        // AI Mage Reposition cell finder picks a fresh cell (>=50% density) outside the drained 3x3 pocket!
+        mage.SetPositionDirect(new IntVec3(12, 0, 12));
+        bool foundRepo = AetherTacticalCombatUtility.TryFindBestNearbyAetherCombatCell(mage, null, sb.Flow, after2Center, out IntVec3 repoCell);
+        Check.Equal(true, foundRepo && repoCell.IsValid && repoCell.DistanceTo(new IntVec3(12, 0, 12)) >= 2.1f
+            && sb.Flow.SampleCell(repoCell).Density >= 0.50f,
+            $"AI mage finds fresh mana combat cell outside depleted 3x3 pocket (cell={repoCell}, rho={sb.Flow.SampleCell(repoCell).Density:F2})");
+    }
+
+    private static void CombatCooldownScalingAndNonCombatPreservation(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+        var saved = Settings.Instance;
+        try
+        {
+            Settings.Instance = new Settings
+            {
+                abilityCooldownMultiplier = 1.0f,
+                combatAbilityCooldownMultiplier = 0.50f
+            };
+
+            static TMAbilityDef GetOrAdd(RuntimeFixture fix, string name, float recharge)
+            {
+                var d = DefDatabase<TMAbilityDef>.GetNamedSilentFail(name) ?? fix.AddAbility(name);
+                d.MainVerb = new AbilityUser.VerbProperties_Ability { SecondsToRecharge = recharge };
+                return d;
+            }
+
+            TMAbilityDef combatSpell = GetOrAdd(f, "TM_Firebolt", 10f);
+            TMAbilityDef combatMartial = GetOrAdd(f, "TM_Whirlwind", 16f);
+            TMAbilityDef combatBlink = GetOrAdd(f, "TM_Blink", 12f);
+            TMAbilityDef utilityRitual = GetOrAdd(f, "TM_Resurrection", 300f);
+            TMAbilityDef toggleStance = GetOrAdd(f, "TM_ManaShield", 10f);
+
+            Check.Equal(true, TorannMagic.Compatibility.AbilityTiming.IsCombatAbility(combatSpell), "Firebolt classified as combat ability");
+            Check.Equal(true, TorannMagic.Compatibility.AbilityTiming.IsCombatAbility(combatMartial), "Whirlwind classified as combat ability");
+            Check.Equal(true, TorannMagic.Compatibility.AbilityTiming.IsCombatAbility(combatBlink), "Blink classified as tactical combat mobility");
+            Check.Equal(false, TorannMagic.Compatibility.AbilityTiming.IsCombatAbility(utilityRitual),
+                $"Resurrection excluded from combat CD cut (defName={utilityRitual.defName}, nonCombat={TM_AutocastDefaults.IsNonCombatForCooldown(utilityRitual)})");
+            Check.Equal(false, TorannMagic.Compatibility.AbilityTiming.IsCombatAbility(toggleStance), "Maintained toggle aura excluded from combat CD cut");
+
+            Check.Equal(300, TorannMagic.Compatibility.AbilityTiming.CooldownFor(combatSpell, 600), "Combat spell 10s (600t) reduced 50% to 5s (300t)");
+            Check.Equal(480, TorannMagic.Compatibility.AbilityTiming.CooldownFor(combatMartial, 960), "Combat martial 16s (960t) reduced 50% to 8s (480t)");
+            Check.Equal(18000, TorannMagic.Compatibility.AbilityTiming.CooldownFor(utilityRitual, 18000), "Non-combat ritual preserves full 300s (18000t)");
+        }
+        finally
+        {
+            Settings.Instance = saved;
+        }
+    }
+
+    private static void NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+        using var sb = new AetherSandbox(28, 28);
+        for (int i = 0; i < sb.Flow.Solver.CellCount; i++)
+            sb.Flow.Solver.SetDensityImmediate(i, 1.00f);
+
+        // Register tactical combat HediffDefs & ThingDefs from XML if not yet in headless fixture DB
+        string defsPath = Path.Combine(f.Repository, "v1.7", "Defs", "AetherFlow", "TM_AetherFlow_Defs.xml");
+        XDocument doc = XDocument.Load(defsPath);
+        foreach (string hName in new[] { "TM_AetherMuteHD", "TM_AntimagicClarityHD", "TM_AetherBeltWildOverclockHD", "TM_AetherBeltInquisitorHD", "TM_AetherBeltAnimaRegenHD" })
+        {
+            Check.Equal(true, doc.Root!.Elements("HediffDef").Any(e => (string?)e.Element("defName") == hName), $"{hName} present in XML");
+            if (DefDatabase<HediffDef>.GetNamedSilentFail(hName) == null)
+                DefDatabase<HediffDef>.Add(new HediffDef { defName = hName, hediffClass = typeof(HediffWithComps), initialSeverity = 0.4f, maxSeverity = 1.0f });
+        }
+        foreach (string tName in new[] { "TM_Weapon_GrenadeNecroMute", "TM_Weapon_GrenadeVoidMute", "TM_Apparel_AetherModularBelt", "TM_AetherFieldSuppressor", "TM_AetherArcTurret" })
+        {
+            Check.Equal(true, doc.Root!.Elements("ThingDef").Any(e => (string?)e.Element("defName") == tName), $"{tName} present in XML");
+        }
+
+        // 1. Verify DamageWorker_AetherSilenceBlast deals strictly 0.0 physical HP damage!
+        TorannMagicDefOf.TM_Mana ??= new NeedDef { defName = "TM_Mana", needClass = typeof(Need_Mana) };
+        static void AttachManaNeed(Pawn p, float level = 1.0f)
+        {
+            var mana = new Need_Mana(p) { def = TorannMagicDefOf.TM_Mana };
+            ((IList<Need>)p.needs.AllNeeds).Add(mana);
+            mana.CurLevel = level;
+        }
+
+        var (enemyMage, enemyMagic, _) = PawnWithComps(true, false);
+        AttachManaNeed(enemyMage, 1.0f);
+        enemyMage.SetPositionDirect(new IntVec3(14, 0, 14));
+        Set(enemyMage, "mapIndexOrState", (sbyte)0);
+        ((IList<Pawn>)sb.Map.mapPawns.AllPawnsSpawned).Add(enemyMage);
+
+        var ordinarySoldier = PawnWithComps(false, false).pawn;
+        ordinarySoldier.SetPositionDirect(new IntVec3(15, 0, 14));
+        Set(ordinarySoldier, "mapIndexOrState", (sbyte)0);
+        ((IList<Pawn>)sb.Map.mapPawns.AllPawnsSpawned).Add(ordinarySoldier);
+        Check.Equal(true, AetherTacticalCombatUtility.IsNonGiftedPawn(ordinarySoldier), "Ordinary pawn without classes recognized as non-gifted");
+        Check.Equal(false, AetherTacticalCombatUtility.IsNonGiftedPawn(enemyMage), "Mage is not classified as non-gifted");
+
+        var silenceWorker = new DamageWorker_AetherSilenceBlast();
+        var dmgRes = silenceWorker.Apply(new DamageInfo(DamageDefOf.Bomb, 50f), enemyMage);
+        Check.Equal(0f, dmgRes.totalDamageDealt, "Silence blast DamageWorker deals 0 physical HP damage");
+
+        // 2. Detonate Void Silence Grenade at (14,14): mutes mage, burns 40% mana, collapses cell to 0% vacuum, grants Antimagic Clarity to ordinary soldier!
+        int silenced = Projectile_AetherSilenceGrenade.DetonateSilenceGrenade(sb.Map, new IntVec3(14, 0, 14), isVoidCollapse: true, radius: 3.8f, muteSeverity: 1.0f, manaBurnFraction: 0.40f);
+        Check.Equal(1, silenced, "Void Silence Grenade silences the mage in radius");
+        Check.Equal(true, AetherTacticalCombatUtility.IsAetherMuted(enemyMage), "Mage receives TM_AetherMuteHD");
+        Check.Equal(true, enemyMagic.Mana.CurLevel <= 0.61f, $"Void Silence Grenade burns 40% mana (left={enemyMagic.Mana.CurLevel:F2})");
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(14, 0, 14)).Density < 0.05f, "Void Silence Grenade collapses ambient mana to 0% vacuum");
+        Check.Equal(true, ordinarySoldier.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("TM_AntimagicClarityHD")),
+            "Non-gifted soldier inside Void grenade crater gains Antimagic Clarity");
+
+        TMAbilityDef testSpell = f.AddAbility("TM_MutedTestSpell");
+        testSpell.manaCost = 0.05f; // Even cheap spells are blocked by Aether Mute!
+        MagicAbility mageAbil = new MagicAbility(enemyMagic) { Def = testSpell };
+        Check.Equal(true, AetherTacticalCombatUtility.BlocksSpellCast(enemyMage, mageAbil, out _), "TM_AetherMuteHD blocks all spellcasting");
+
+        // 3. Antimagic Clarity reduces incoming magical damage on non-gifted pawn by -40%!
+        DamageDef magicDmgDef = new DamageDef { defName = "TM_ShadowBoltDmg", harmsHealth = true };
+        DamageInfo incomingSpellDmg = new DamageInfo(magicDmgDef, 50f, 0f, -1f, enemyMage);
+        AetherCombat_PawnPreApplyDamage_Patch.Prefix(ordinarySoldier, ref incomingSpellDmg);
+        Check.Equal(true, Mathf.Abs(incomingSpellDmg.Amount - 30f) < 0.1f,
+            $"Antimagic Clarity reduces 50 magical damage by 40% to 30 (got {incomingSpellDmg.Amount:F1})");
+
+        // 4. Non-Mage Modular Aether Belt: Pure shield absorbs damage, Inquisitor mutes mage on bullet hit, Mage wearer is rejected!
+        ThingDef beltDef = MakeHeadlessThingDef("TM_Apparel_AetherModularBelt", typeof(Apparel_AetherModularBelt));
+        var beltProps = new CompProperties_AetherModularBelt { maxShieldEnergy = 1.10f, baseShieldRechargePerTick = 0.0022f };
+        var belt = new Apparel_AetherModularBelt { def = beltDef, thingIDNumber = 88990 };
+        var beltComp = new CompAetherModularBelt { parent = belt, props = beltProps };
+        Set(belt, "comps", new List<ThingComp> { beltComp });
+        ordinarySoldier.apparel ??= new Pawn_ApparelTracker(ordinarySoldier);
+        ordinarySoldier.apparel.WornApparel.Add(belt);
+        Set(belt, "holdingOwner", ordinarySoldier.apparel.GetDirectlyHeldThings());
+
+        DamageDef bulletDmgDef = DamageDefOf.Bullet ?? new DamageDef { defName = "Bullet", isRanged = true, harmsHealth = true };
+        beltComp.ConfigureForTestingOrRaider(AetherCrucibleFuelMode.Pure, 1.5f);
+        Check.Equal(true, beltComp.WearerEligibleNonMage, "Non-gifted soldier eligible for Modular Aether Belt");
+        Check.Equal(true, belt.CheckPreAbsorbDamage(new DamageInfo(bulletDmgDef, 25f)), "Pure Aether Belt absorbs incoming bullet while allowing wearer to shoot");
+        Check.Equal(true, beltComp.ShieldEnergy < 1.10f, "Absorbing 25 damage drains Pure Belt shield energy");
+
+        // Switch belt to Void Inquisitor mode and shoot an unsilenced mage!
+        var (freshEnemyMage, freshEnemyMagic, _) = PawnWithComps(true, false);
+        AttachManaNeed(freshEnemyMage, 1.0f);
+        freshEnemyMage.SetPositionDirect(new IntVec3(20, 0, 14));
+        Set(freshEnemyMage, "mapIndexOrState", (sbyte)0);
+        ((IList<Pawn>)sb.Map.mapPawns.AllPawnsSpawned).Add(freshEnemyMage);
+
+        beltComp.ConfigureForTestingOrRaider(AetherCrucibleFuelMode.Void, 1.5f);
+        DamageInfo rifleHit = new DamageInfo(bulletDmgDef, 18f, 0.2f, -1f, ordinarySoldier);
+        AetherCombat_PawnPreApplyDamage_Patch.Prefix(freshEnemyMage, ref rifleHit);
+        Check.Equal(true, AetherTacticalCombatUtility.IsAetherMuted(freshEnemyMage) && freshEnemyMagic.Mana.CurLevel < 0.90f,
+            "Inquisitor Belt rifle hit silences enemy mage and burns mana");
+
+        // 5. Smart AI Grenadier Target Prioritization: picks unsilenced enemy mage over already-muted mage!
+        Faction playerFac = new Faction { def = new FactionDef { defName = "TestPlayer", isPlayer = true }, loadID = 1 };
+        Faction raiderFac = new Faction { def = new FactionDef { defName = "TestPirates", techLevel = TechLevel.Industrial }, loadID = 2 };
+        Set(playerFac, "relations", new List<FactionRelation> { new() { other = raiderFac, kind = FactionRelationKind.Hostile } });
+        Set(raiderFac, "relations", new List<FactionRelation> { new() { other = playerFac, kind = FactionRelationKind.Hostile } });
+        Set(enemyMage, "factionInt", playerFac);       // At (14,14), ALREADY muted!
+        Set(freshEnemyMage, "factionInt", playerFac);  // At (20,14), clear mute to test AI choice!
+        freshEnemyMage.health.hediffSet.hediffs.RemoveAll(h => h.def.defName == "TM_AetherMuteHD");
+
+        var aiGrenadier = PawnWithComps(false, false).pawn;
+        aiGrenadier.SetPositionDirect(new IntVec3(17, 0, 10));
+        Set(aiGrenadier, "mapIndexOrState", (sbyte)0);
+        Set(aiGrenadier, "factionInt", raiderFac);
+        ((IList<Pawn>)sb.Map.mapPawns.AllPawnsSpawned).Add(aiGrenadier);
+
+        ThingDef voidGrenDef = MakeHeadlessThingDef("TM_Weapon_GrenadeVoidMute", typeof(ThingWithComps));
+        voidGrenDef.equipmentType = EquipmentType.Primary;
+        if (DefDatabase<ThingDef>.GetNamedSilentFail("TM_Weapon_GrenadeVoidMute") == null)
+            DefDatabase<ThingDef>.Add(voidGrenDef);
+        else
+            DefDatabase<ThingDef>.GetNamed("TM_Weapon_GrenadeVoidMute").equipmentType = EquipmentType.Primary;
+        aiGrenadier.equipment = new Pawn_EquipmentTracker(aiGrenadier);
+        aiGrenadier.equipment.AllEquipmentListForReading.Add(new ThingWithComps { def = DefDatabase<ThingDef>.GetNamed("TM_Weapon_GrenadeVoidMute"), thingIDNumber = 88991 });
+
+        Pawn? chosenAiTarget = AetherRaiderCombatAI.FindBestUnsilencedEnemyMageTarget(aiGrenadier);
+        Check.Same(freshEnemyMage, chosenAiTarget, "AI Silence Grenadier prioritizes unsilenced enemy mage over already-silenced mage");
+
+        // 6. Field Aether Suppressor -> Conduit -> Piped Aether Arc Turret harvests battlefield mana into turret shots!
+        sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(6, 20), 1.40f);
+        ThingDef suppDef = MakeHeadlessThingDef("TM_AetherFieldSuppressor", typeof(Building), 1, 1);
+        var suppComp = new CompAetherFieldSuppressor { props = new CompProperties_AetherFieldSuppressor { suppressRadius = 4.5f, drainPerCellStep = 0.80f } };
+        SpawnSandboxBuilding(sb, suppDef, new IntVec3(6, 0, 20), [suppComp]);
+
+        ThingDef condDef = MakeHeadlessThingDef("TM_AetherConduit", typeof(Building), 1, 1);
+        SpawnSandboxBuilding(sb, condDef, new IntVec3(7, 0, 20));
+
+        ThingDef turrDef = MakeHeadlessThingDef("TM_AetherArcTurret", typeof(Building), 1, 1);
+        var turrComp = new CompAetherTurretFeed { props = new CompProperties_AetherTurretFeed { maxBufferUnits = 30f, unitsPerBurst = 0.8f } };
+        turrComp.SetChargeForTesting(2.0f, -1);
+        SpawnSandboxBuilding(sb, turrDef, new IntVec3(8, 0, 20), [turrComp]);
+
+        sb.Flow.StepNowSynchronously(2);
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(6, 0, 20)).Density < 0.25f, "Field Aether Suppressor creates anti-magic vacuum dome");
+        Check.Equal(true, turrComp.BufferedUnits > 3.0f, $"Field Suppressor routes harvested battlefield mana down conduit into Aether Arc Turret (buf={turrComp.BufferedUnits:F2})");
+    }
+
+    private static void AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel(RuntimeFixture fx)
+    {
+        Type? harmonyType = Type.GetType("HarmonyLib.Harmony, 0Harmony", throwOnError: false);
+        Type? harmonyPatchAttrType = Type.GetType("HarmonyLib.HarmonyPatch, 0Harmony", throwOnError: false);
+        Check.NotNull(harmonyType, "0Harmony HarmonyLib.Harmony loaded in test runtime");
+        Check.NotNull(harmonyPatchAttrType, "0Harmony HarmonyLib.HarmonyPatch loaded in test runtime");
+
+        const string testHarmonyId = "rwom.regression.attribute_patch_audit";
+        object harmony = Activator.CreateInstance(harmonyType!, testHarmonyId)!;
+        MethodInfo createProcessor = harmonyType!.GetMethod("CreateClassProcessor", [typeof(Type)])!;
+        MethodInfo unpatchAll = harmonyType.GetMethod("UnpatchAll", [typeof(string)])!;
+
+        var failures = new List<string>();
+        int patchedCount = 0;
+        try
+        {
+            Type[] allTypes;
+            try
+            {
+                allTypes = typeof(TorannMagicMod).Assembly.GetTypes();
+            }
+            catch (ReflectionTypeLoadException rtle)
+            {
+                allTypes = rtle.Types.Where(t => t != null).ToArray()!;
+            }
+
+            var patchClasses = allTypes
+                .Where(t => t != null && t.IsClass && t.GetCustomAttributes(harmonyPatchAttrType!, inherit: false).Length > 0)
+                .ToList();
+
+            Check.Equal(true, patchClasses.Contains(typeof(ManaCrucible_EjectFuel_Patch)),
+                "ManaCrucible_EjectFuel_Patch discovered in TorannMagic assembly");
+
+            foreach (Type patchClass in patchClasses)
+            {
+                try
+                {
+                    object processor = createProcessor.Invoke(harmony, [patchClass])!;
+                    processor.GetType().GetMethod("Patch", Type.EmptyTypes)!.Invoke(processor, null);
+                    patchedCount++;
+                }
+                catch (TargetInvocationException tie) when (tie.InnerException != null)
+                {
+                    failures.Add($"{patchClass.FullName}: {tie.InnerException.GetType().Name}: {tie.InnerException.Message}");
+                }
+                catch (Exception ex)
+                {
+                    failures.Add($"{patchClass.FullName}: {ex.GetType().Name}: {ex.Message}");
+                }
+            }
+
+            Check.Equal(true, failures.Count == 0,
+                failures.Count == 0
+                    ? $"All {patchedCount} [HarmonyPatch] classes applied cleanly"
+                    : "Harmony patch failures:\n" + string.Join("\n", failures));
+
+            // Verify live patched CompRefuelable.EjectFuel() intercepts Mana Crucible and ejects loaded crystal type!
+            using var sb = new AetherSandbox(8, 8);
+            var refuelComp = new CompRefuelable { props = new CompProperties_Refuelable { fuelCapacity = 5f } };
+            var crucibleComp = new CompManaCrucible { props = new CompProperties_ManaCrucible() };
+            SpawnSandboxBuilding(sb, MakeHeadlessThingDef("TM_ManaCrucible", typeof(Building), 1, 1), new IntVec3(4, 0, 4), [refuelComp, crucibleComp]);
+
+            crucibleComp.LoadCrystalsDirect(AetherCrucibleFuelMode.Wild, 3.0f);
+            Check.Equal(true, crucibleComp.RemainingCrystals > 2.9f, "Mana Crucible loaded with 3 Wild Crystals");
+
+            refuelComp.EjectFuel();
+            Check.Equal(true, crucibleComp.RemainingCrystals < 0.01f, "CompRefuelable.EjectFuel() intercepted by ManaCrucible_EjectFuel_Patch");
+            Check.Equal("TM_ManaCrystal_Wild", crucibleComp.LastEjectedCrystalDefName, "EjectFuel() ejected exact Wild Crystal fuel type");
+            Check.Equal(3, crucibleComp.LastEjectedCrystalCount, "EjectFuel() ejected all 3 whole Wild Crystals");
+        }
+        finally
+        {
+            unpatchAll.Invoke(harmony, [testHarmonyId]);
+        }
+    }
+}

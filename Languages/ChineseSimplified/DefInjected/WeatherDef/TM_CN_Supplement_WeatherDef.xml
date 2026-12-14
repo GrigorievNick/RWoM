@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HailstormWD.description>猛烈的冰雹风暴，用致命的冰砾席卷大片土地。移动速度与射击精度都会受到严重阻碍。</TM_HailstormWD.description>
+  <TM_HailstormWD.label>冰雹风暴</TM_HailstormWD.label>
+  <TM_HealingRainWD.description>带有治愈力量的温润细雨。暴露在治愈之雨中的任何生物都会缓慢愈合伤口。</TM_HealingRainWD.description>
+  <TM_HealingRainWD.label>治愈之雨</TM_HealingRainWD.label>
+</LanguageData>

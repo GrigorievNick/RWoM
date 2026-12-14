@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneAugmentationMR.description>入植者に多数の秘術強化バフを付与する。
+術者数: 3
+最大対象数: 10
+消費マナ: 各40
+失敗率: 15%
+失敗時の反動: 6</TM_ArcaneAugmentationMR.description>
+  <TM_ArcaneAugmentationMR.jobString>秘術強化を付与している。</TM_ArcaneAugmentationMR.jobString>
+  <TM_ArcaneAugmentationMR.label>付与術: 秘術強化</TM_ArcaneAugmentationMR.label>
+  <TM_ArcaneInspirationMR.description>秘術の啓示を探求し、意欲を得る。
+術者数: 1
+消費マナ: 各50
+失敗率: 15%
+失敗時の反動: 6</TM_ArcaneInspirationMR.description>
+  <TM_ArcaneInspirationMR.jobString>秘術の深淵を探求している。</TM_ArcaneInspirationMR.jobString>
+  <TM_ArcaneInspirationMR.label>付与術: 秘術の啓示</TM_ArcaneInspirationMR.label>
+  <TM_BeastialRageMR.description>マップ上の肉食獣を激昂させ、その怒りを敵へと向けさせる。
+術者数: 2
+消費マナ: 各40
+失敗率: 35%
+失敗時の反動: 10</TM_BeastialRageMR.description>
+  <TM_BeastialRageMR.jobString>肉食獣を激昂させている。</TM_BeastialRageMR.jobString>
+  <TM_BeastialRageMR.label>付与術: 捕食者の狂乱</TM_BeastialRageMR.label>
+  <TM_BlightWildlifeMR.description>マップ上のすべての野生動物にペストを蔓延させる。
+術者数: 3
+消費マナ: 各40
+失敗率: 15%
+失敗時の反動: 6</TM_BlightWildlifeMR.description>
+  <TM_BlightWildlifeMR.jobString>野生動物に呪詛をかけている。</TM_BlightWildlifeMR.jobString>
+  <TM_BlightWildlifeMR.label>付与術: 野生動物への疫病</TM_BlightWildlifeMR.label>
+  <TM_CallOfTheWildMR.description>野生動物の注意を引き寄せる。
+術者数: 2
+消費マナ: 各60
+失敗率: 20%
+失敗時の反動: 12</TM_CallOfTheWildMR.description>
+  <TM_CallOfTheWildMR.jobString>事象の確率を改変している。</TM_CallOfTheWildMR.jobString>
+  <TM_CallOfTheWildMR.label>変成術: 野生の呼び声</TM_CallOfTheWildMR.label>
+  <TM_ColdSnapMR.description>マップ全体を寒波で包み込む。
+術者数: 3
+消費マナ: 各50
+失敗率: 5%
+失敗時の反動: 0</TM_ColdSnapMR.description>
+  <TM_ColdSnapMR.jobString>寒波を呼び起こしている。</TM_ColdSnapMR.jobString>
+  <TM_ColdSnapMR.label>変成術: 寒波</TM_ColdSnapMR.label>
+  <TM_CreateGiantSkeletonMR.description>死体の山から巨大な動くスケルトンを創り出す。スケルトンは5日間、または破壊されるまでコロニーを防衛する。
+術者数: 4
+消費マナ: 各50
+失敗率: 25%
+失敗時の反動: 12</TM_CreateGiantSkeletonMR.description>
+  <TM_CreateGiantSkeletonMR.jobString>スケルトンに命を吹き込んでいる。</TM_CreateGiantSkeletonMR.jobString>
+  <TM_CreateGiantSkeletonMR.label>召喚術: ジャイアントスケルトン</TM_CreateGiantSkeletonMR.label>
+  <TM_CreateSkeletonMR.description>1体の死体から動くスケルトンを創り出す。スケルトンは5日間、または破壊されるまでコロニーを防衛する。
+術者数: 1
+消費マナ: 各50
+失敗率: 10%
+失敗時の反動: 8</TM_CreateSkeletonMR.description>
+  <TM_CreateSkeletonMR.jobString>スケルトンに命を吹き込んでいる。</TM_CreateSkeletonMR.jobString>
+  <TM_CreateSkeletonMR.label>召喚術: スケルトン</TM_CreateSkeletonMR.label>
+  <TM_DivineBlessingMR.description>高次の存在に祈りを捧げ、病や傷に苦しむポーンへの慈悲を請う。
+術者数: 3
+消費マナ: 各60
+失敗率: 40%
+失敗時の反動: 0</TM_DivineBlessingMR.description>
+  <TM_DivineBlessingMR.jobString>神聖なる祝福を請うている。</TM_DivineBlessingMR.jobString>
+  <TM_DivineBlessingMR.label>付与術: 神聖なる祝福</TM_DivineBlessingMR.label>
+  <TM_HealingRainMR.description>マップ全体を癒やしの雨で洗い流す。
+術者数: 1
+消費マナ: 各60
+失敗率: 20%
+失敗時の反動: 10</TM_HealingRainMR.description>
+  <TM_HealingRainMR.jobString>癒やしの雨を形作っている。</TM_HealingRainMR.jobString>
+  <TM_HealingRainMR.label>変成術: 癒やしの雨</TM_HealingRainMR.label>
+  <TM_HeatWaveMR.description>マップ全体を熱波で包み込む。
+術者数: 3
+消費マナ: 各50
+失敗率: 5%
+失敗時の反動: 0</TM_HeatWaveMR.description>
+  <TM_HeatWaveMR.jobString>熱波を呼び起こしている。</TM_HeatWaveMR.jobString>
+  <TM_HeatWaveMR.label>変成術: 熱波</TM_HeatWaveMR.label>
+  <TM_MeteorFallMR.description>付近に複数の隕石を落下させる。
+術者数: 3
+消費マナ: 各60
+失敗率: 15%
+失敗時の反動: 0</TM_MeteorFallMR.description>
+  <TM_MeteorFallMR.jobString>隕石を呼び降ろしている。</TM_MeteorFallMR.jobString>
+  <TM_MeteorFallMR.label>召喚術: 隕石招来</TM_MeteorFallMR.label>
+  <TM_NameWindMR.description>数日間にわたりマップ全域に強風を吹き荒れさせる。
+術者数: 1
+消費マナ: 各40
+失敗率: 10%
+失敗時の反動: 6</TM_NameWindMR.description>
+  <TM_NameWindMR.jobString>強風を呼び起こしている。</TM_NameWindMR.jobString>
+  <TM_NameWindMR.label>変成術: 風の呼び名</TM_NameWindMR.label>
+  <TM_NaturesGiftMR.description>ランダムな事象を発生させる。
+術者数: 3
+消費マナ: 各40
+失敗率: 25%
+失敗時の反動: 12</TM_NaturesGiftMR.description>
+  <TM_NaturesGiftMR.jobString>事象の確率を改変している。</TM_NaturesGiftMR.jobString>
+  <TM_NaturesGiftMR.label>変成術: 自然の恵み</TM_NaturesGiftMR.label>
+  <TM_PsychicSootheMR.description>心を鎮める精神波動を生み出す。
+術者数: 3
+消費マナ: 各50
+失敗率: 25%
+失敗時の反動: 10</TM_PsychicSootheMR.description>
+  <TM_PsychicSootheMR.jobString>精神鎮静の波動を生み出している。</TM_PsychicSootheMR.jobString>
+  <TM_PsychicSootheMR.label>変成術: 精神鎮静</TM_PsychicSootheMR.label>
+  <TM_RuunbledMR.description>神秘の武器を召喚する。
+術者数: 3
+消費マナ: 各60
+失敗率: 50%
+失敗時の反動: 10</TM_RuunbledMR.description>
+  <TM_RuunbledMR.jobString>神秘の武器を召喚している。</TM_RuunbledMR.jobString>
+  <TM_RuunbledMR.label>召喚術: 神秘の武器</TM_RuunbledMR.label>
+  <TM_SummonDemonMR.description>悪魔の敵を呼び寄せて戦う。
+術者数: 6
+消費マナ: 各40
+失敗率: 20%
+失敗時の反動: 20</TM_SummonDemonMR.description>
+  <TM_SummonDemonMR.jobString>デーモンを召喚している。</TM_SummonDemonMR.jobString>
+  <TM_SummonDemonMR.label>召喚術: デーモン召喚 *試練*</TM_SummonDemonMR.label>
+  <TM_SummonSpiritMR.description>彷徨えるスピリットを召喚する。
+術者数: 3
+消費マナ: 各40
+失敗率: 25%
+失敗時の反動: 15</TM_SummonSpiritMR.description>
+  <TM_SummonSpiritMR.jobString>スピリットを召喚している。</TM_SummonSpiritMR.jobString>
+  <TM_SummonSpiritMR.label>召喚術: 憑依のスピリット</TM_SummonSpiritMR.label>
+  <TM_SummonWanderingLichMR.description>彷徨えるリッチの注意を引き寄せる。
+術者数: 6
+消費マナ: 各40
+失敗率: 20%
+失敗時の反動: 20</TM_SummonWanderingLichMR.description>
+  <TM_SummonWanderingLichMR.jobString>リッチを召喚している。</TM_SummonWanderingLichMR.jobString>
+  <TM_SummonWanderingLichMR.label>召喚術: 彷徨えるリッチ召喚 *試練*</TM_SummonWanderingLichMR.label>
+  <TM_TerrestrialBeaconMR.description>落下物の軌道を変え、付近に着弾させる。
+術者数: 2
+消費マナ: 各60
+失敗率: 25%
+失敗時の反動: 12</TM_TerrestrialBeaconMR.description>
+  <TM_TerrestrialBeaconMR.jobString>事象の確率を改変している。</TM_TerrestrialBeaconMR.jobString>
+  <TM_TerrestrialBeaconMR.label>変成術: 地上の導標</TM_TerrestrialBeaconMR.label>
+</LanguageData>

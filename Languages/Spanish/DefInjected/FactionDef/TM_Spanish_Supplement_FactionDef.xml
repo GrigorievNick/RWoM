@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AssassinGuild.description>Un gremio clandestino cuyos tiradores, arcanistas y guerreros magos de las sombras aseguran campamentos, almacenes y rutas ocultas. Inicialmente hostil, acepta la reconciliación diplomática y comercia con armas de precisión, equipo ligero, medicinas y suministros arcanos selectos.</TM_AssassinGuild.description>
+  <TM_AssassinGuild.label>gremio de asesinos</TM_AssassinGuild.label>
+  <TM_AssassinGuild.leaderTitle>maestre del gremio</TM_AssassinGuild.leaderTitle>
+  <TM_AssassinGuild.pawnSingular>agente del gremio</TM_AssassinGuild.pawnSingular>
+  <TM_AssassinGuild.pawnsPlural>agentes del gremio</TM_AssassinGuild.pawnsPlural>
+  <TM_DarkCoven.description>Un círculo reservado de magos de fuego, nigromantes y brujos. El aquelarre reclama bibliotecas y laboratorios prohibidos. Su hostilidad puede superarse mediante la diplomacia; las colonias reconciliadas pueden comerciar por reactivos, equipo mágico y suministros de hechicería.</TM_DarkCoven.description>
+  <TM_DarkCoven.label>aquelarre oscuro</TM_DarkCoven.label>
+  <TM_DarkCoven.leaderTitle>archimago</TM_DarkCoven.leaderTitle>
+  <TM_DarkCoven.pawnSingular>mago del aquelarre</TM_DarkCoven.pawnSingular>
+  <TM_DarkCoven.pawnsPlural>magos del aquelarre</TM_DarkCoven.pawnsPlural>
+  <TM_WarriorOrder.description>Una orden neutral de gladiadores disciplinados, danzantes de espadas y comandantes. Sus asentamientos entrenan guerreros y aprovisionan expediciones. La orden comercia con armas, armaduras, manuales de combate y suministros de campaña.</TM_WarriorOrder.description>
+  <TM_WarriorOrder.label>orden de guerreros</TM_WarriorOrder.label>
+  <TM_WarriorOrder.leaderTitle>mariscal</TM_WarriorOrder.leaderTitle>
+  <TM_WarriorOrder.pawnSingular>guerrero de la orden</TM_WarriorOrder.pawnSingular>
+  <TM_WarriorOrder.pawnsPlural>guerreros de la orden</TM_WarriorOrder.pawnsPlural>
+</LanguageData>

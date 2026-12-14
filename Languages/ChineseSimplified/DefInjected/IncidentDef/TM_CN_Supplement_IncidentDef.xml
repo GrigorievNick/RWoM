@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DemonAssault.label>恶魔袭击</DemonAssault.label>
+  <DemonAssault.letterLabel>恶魔袭击</DemonAssault.letterLabel>
+  <DemonAssault.letterText>末日将至——狂暴的恶魔正在进攻你的殖民地！\n如同毁灭降临的先兆，烈火与灰烬已开始从天而降。\n\n这些地狱魔物拥有多样的攻击手段与棘手的战术。\n不过恶魔无法在凡间长久停留，大约3小时后便会被迫退回地狱位面。击败它们，或是撑过这场噩梦。\n留给你准备的时间已经不多了。\n\n祝你好运！</DemonAssault.letterText>
+  <TM_ManaStorm.label>魔力风暴</TM_ManaStorm.label>
+  <TM_ManaStorm.letterLabel>魔力风暴</TM_ManaStorm.letterLabel>
+  <TM_ManaStorm.letterText>混沌力量掀起了危险的魔力狂潮。\n\n在魔力风暴期间，任何企图动用法力在施法者体外实现魔法意图的行为，都会按照法术的法力消耗比例对施法者造成反噬伤害，且该伤害会在吟唱开始前生效。未成形的法力运用以及作用于体内的魔法（例如法力转移或驱散附魔）不受影响。事件持续期间无法使用魔法阵或施法媒介；与此同时，技能能量消耗减半，且取消法力消耗减免上限。</TM_ManaStorm.letterText>
+  <WanderingLich.label>流浪巫妖</WanderingLich.label>
+  <WanderingLich.letterLabel>流浪巫妖</WanderingLich.letterLabel>
+  <WanderingLich.letterText>一名古老的巫妖游荡至此，正准备袭击你的殖民地。\n\n巫妖自身便拥有强大的实力，但它们真正的恐怖之处在于将死者尸骸转化为活死人大军的能力。\n\n这名远古巫妖憎恶一切生命，而你们这群顽强苟活的“生灵”至今仍未被掐灭。它会试图唤醒大批亡灵大军来冲垮你的防线，彻底终结你们的求生故事。\n\n巫妖会周期性地召唤新的骷髅战士进攻殖民地；若放任巫妖在露天尸体旁完成仪式，生成巨型骷髅的概率将会提高。倘若成群的亡灵迟迟未能攻破殖民地，巫妖最终将亲自发起进攻。</WanderingLich.letterText>
+</LanguageData>

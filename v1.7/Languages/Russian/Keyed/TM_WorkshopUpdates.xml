@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ShowWorkshopUpdateNotifications>Показывать уведомления об обновлениях модов в Мастерской Steam (главное меню и тихий алерт в игре)</TM_ShowWorkshopUpdateNotifications>
+  <TM_ShowWorkshopUpdateNotificationsDesc>Фоново проверяет Мастерскую Steam и манифест релизов RWoM на наличие обновлений для A RimWorld of Magic, RWoM Core, RWoM Integrations и Kure's Class Expansion. Показывает окно в главном меню и тихое информационное оповещение в игре при выходе новой версии.</TM_ShowWorkshopUpdateNotificationsDesc>
+
+  <TM_WorkshopUpdate_CheckingShort>Проверка...</TM_WorkshopUpdate_CheckingShort>
+  <TM_WorkshopUpdate_CheckBtn>Проверить</TM_WorkshopUpdate_CheckBtn>
+  <TM_WorkshopUpdate_ChangelogBtn>Что нового</TM_WorkshopUpdate_ChangelogBtn>
+  <TM_WorkshopUpdate_BannerTooltipHeader>Установленные модули экосистемы RWoM:</TM_WorkshopUpdate_BannerTooltipHeader>
+  <TM_WorkshopUpdate_NotActive>не активен</TM_WorkshopUpdate_NotActive>
+  <TM_WorkshopUpdate_UpdateTo>Обновление: {0}</TM_WorkshopUpdate_UpdateTo>
+  <TM_WorkshopUpdate_UpToDate>Актуально</TM_WorkshopUpdate_UpToDate>
+  <TM_WorkshopUpdate_UpdatedOn>Обновлено: {0}</TM_WorkshopUpdate_UpdatedOn>
+  <TM_WorkshopUpdate_BadgeAvailable>Доступно обновление!</TM_WorkshopUpdate_BadgeAvailable>
+  <TM_WorkshopUpdate_BadgeUpToDate>Актуально</TM_WorkshopUpdate_BadgeUpToDate>
+
+  <TM_WorkshopUpdate_WindowTitleAvailable>A RimWorld of Magic — Доступно обновление в Мастерской Steam</TM_WorkshopUpdate_WindowTitleAvailable>
+  <TM_WorkshopUpdate_WindowTitleStatus>A RimWorld of Magic — Установленные версии и список изменений</TM_WorkshopUpdate_WindowTitleStatus>
+  <TM_WorkshopUpdate_WindowSubtitleAvailable>Для одного или нескольких активных модулей RWoM в Мастерской Steam вышла новая сборка. Перезапустите Steam / RimWorld, если обновление ещё не скачалось.</TM_WorkshopUpdate_WindowSubtitleAvailable>
+  <TM_WorkshopUpdate_WindowSubtitleUpToDate>Все активные модули экосистемы RWoM соответствуют последней версии из Мастерской.</TM_WorkshopUpdate_WindowSubtitleUpToDate>
+  <TM_WorkshopUpdate_OpenWorkshopBtn>Мастерская</TM_WorkshopUpdate_OpenWorkshopBtn>
+  <TM_WorkshopUpdate_RecentChangesHeader>Последние обновления и примечания к релизу</TM_WorkshopUpdate_RecentChangesHeader>
+  <TM_WorkshopUpdate_CloseBtn>Закрыть</TM_WorkshopUpdate_CloseBtn>
+  <TM_WorkshopUpdate_SkipVersionBtn>Пропустить версию</TM_WorkshopUpdate_SkipVersionBtn>
+  <TM_WorkshopUpdate_RemindLaterBtn>Напомнить позже</TM_WorkshopUpdate_RemindLaterBtn>
+  <TM_WorkshopUpdate_NoChangelogLoaded>Список изменений ещё не загружен. Нажмите «Проверить» или «Мастерская», чтобы открыть список изменений в Steam Workshop.</TM_WorkshopUpdate_NoChangelogLoaded>
+
+  <TM_WorkshopUpdate_AlertLabel>Обновление RWoM</TM_WorkshopUpdate_AlertLabel>
+  <TM_WorkshopUpdate_AlertDescHeader>В Мастерской Steam доступно обновление для одного или нескольких активных модов экосистемы A RimWorld of Magic:</TM_WorkshopUpdate_AlertDescHeader>
+  <TM_WorkshopUpdate_AlertDescFooter>Нажмите на это уведомление, чтобы открыть полный список изменений, страницу Steam Workshop или скрыть оповещение.</TM_WorkshopUpdate_AlertDescFooter>
+</LanguageData>

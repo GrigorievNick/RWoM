@@ -41,6 +41,11 @@ namespace TorannMagic.ClassProgression
         internal static int SafeDegree(TraitDef trait, int preferredDegree = 0)
             => SafeDegreeData(trait, preferredDegree)?.degree ?? preferredDegree;
 
+        private static bool CustomDomainMatchesVocation(DisciplineDomain domain, Vocation vocation)
+            => (domain == DisciplineDomain.Magic && (vocation & Vocation.Mage) != 0)
+               || (domain == DisciplineDomain.Might && (vocation & Vocation.Warrior) != 0)
+               || (domain == DisciplineDomain.WarriorMage && (vocation & (Vocation.Mage | Vocation.Warrior)) != 0);
+
         internal static float CustomDisciplineFactor(Pawn pawn, StatDef stat)
         {
             if (pawn == null || stat == null || pawn.story?.traits == null
@@ -54,9 +59,7 @@ namespace TorannMagic.ClassProgression
                 if (path == null || path.Stage < InitiationStage.Foundation || path.Stage > InitiationStage.Ascended)
                     continue;
                 if (!CustomClassProgression.IsCustomProfileId(path.ClassId)) continue;
-                bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
-                    || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
-                if (!domainOk) continue;
+                if (!CustomDomainMatchesVocation(path.Domain, state.Vocation)) continue;
                 TraitDef trait = CustomClassProgression.FindClassByProfileId(path.ClassId)?.classTrait;
                 if (trait == null || HasNativeSource(pawn, trait)) continue;
                 var factors = SafeDegreeData(trait)?.statFactors;
@@ -215,9 +218,7 @@ namespace TorannMagic.ClassProgression
                 else if (CustomClassProgression.IsCustomProfileId(path.ClassId))
                 {
                     var customCls = CustomClassProgression.FindClassByProfileId(path.ClassId);
-                    bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
-                        || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
-                    name = domainOk ? customCls?.classTrait?.defName : null;
+                    name = CustomDomainMatchesVocation(path.Domain, state.Vocation) ? customCls?.classTrait?.defName : null;
                 }
                 else if (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0)
                 {
@@ -263,9 +264,7 @@ namespace TorannMagic.ClassProgression
                 else if (CustomClassProgression.IsCustomProfileId(path.ClassId))
                 {
                     var customCls = CustomClassProgression.FindClassByProfileId(path.ClassId);
-                    bool domainOk = (path.Domain == DisciplineDomain.Magic && (state.Vocation & Vocation.Mage) != 0)
-                        || (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0);
-                    name = domainOk ? customCls?.classTrait?.defName : null;
+                    name = CustomDomainMatchesVocation(path.Domain, state.Vocation) ? customCls?.classTrait?.defName : null;
                 }
                 else if (path.Domain == DisciplineDomain.Might && (state.Vocation & Vocation.Warrior) != 0)
                 {

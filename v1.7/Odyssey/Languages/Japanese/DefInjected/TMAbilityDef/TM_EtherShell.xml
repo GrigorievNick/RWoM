@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EtherShell.label>エーテルシェル</TM_EtherShell.label>
+  <TM_EtherShell.description>術者または味方のポーンを1日間、真空と極低温から保護します。完全な真空耐性を付与し、真空熱傷を防ぎ、最低快適温度を300°C引き下げます。銃弾、炎、高温からは保護せず、負傷も治療しません。効果中は重複や更新はできません。射程: 12マス。詠唱準備: 1秒。クールダウン: 60秒。消費マナ: 効率補正前で25%。</TM_EtherShell.description>
+</LanguageData>

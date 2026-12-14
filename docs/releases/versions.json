@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.69"
+      "version": "1.7.2.83"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.25"
+      "version": "1.7.2.29"
     }
   ],
   "history": [
@@ -800,6 +800,150 @@
         "content"
       ],
       "note": "Hotfix 1.7.2.69: Grimoire auto-follow selected pawn & Summon Minion/Spirit skill rows, Colony Atlas $0 undead exclusion & +$450 cap, 80+ Mana Beacon Combat Shield O(1)/AABB optimization, and Necromancer undead collapse faction release + GetGizmos/GetInspectTabs fault isolation"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "1.7.2.70",
+      "components": [
+        "content"
+      ],
+      "note": "375 remastered Vanilla + RWoM ability icons with live Old-style Classic toggle, Multi-Classing rituals & cross-domain Gems of Insight, Zombie apparel/work/modded weapon policy retention, Shadow turret targeting & clickable AUTO toggle fixes, Blade Passage hints, and 100% 8-language localization parity"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "1.7.2.26",
+      "components": [
+        "integrations"
+      ],
+      "note": "Multiplayer sync for Multi-Classing rituals and complete 100% 8-language localization across RoyaltyCompat, ModernCCCompat, AchievementsCompat, DiscordPresenceCompat, GizmoFinder, and WeaponSpecialization"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "1.7.2.71",
+      "components": [
+        "content"
+      ],
+      "note": "Add global Leylines & local 1:1 viscous Aether Flow simulation, Mana Flow & Impurity overlays, magical sculpture mana emission (Mana-Wood, Magicyte, Arcalleum), 5 Aether Engineering buildings, standalone 1:1 mana depletion toggle, and 8-language localization"
+    },
+    {
+      "date": "2026-12-13",
+      "version": "1.7.2.27",
+      "components": [
+        "integrations"
+      ],
+      "note": "Add optional Atmosphere Overhaul wind & thermal bridge for Aether Currents"
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.72",
+      "components": [
+        "content"
+      ],
+      "note": "Aether Currents v2: less syrupy responsive 1:1 finite-volume flow, windward cliff crests & leeward shadows, natural micro-leyline rivers, sleek directional local & viewport globe streamlines, and Magic Circle / Capacitor / Golem structure coupling across 8 languages."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.73",
+      "components": [
+        "content"
+      ],
+      "note": "Vanilla-style Aether Flow 1x1 CutoutComplex walls (Conducting, Blocking, Filtering), Selective Pump & Conduit pipe networks, Pump Outlet, Reservoir, redrawn Astrolabe, Mana/Miasma Crystallizer, 5 Crystal ingots, Mana Crucible (+300% workbench speed, Wild Surge exhaust, 4 alt crystal fuels), 4 Aether mortar shells, 3 crystal neutralization recipes, and 8-language localization."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.74",
+      "components": [
+        "content"
+      ],
+      "note": "10-band vivid dark-rimmed mana streamline palette and per-segment local & world current color differentiation by density, leyline surge, conduits, and dissolved impurities."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.75",
+      "components": [
+        "content"
+      ],
+      "note": "Dedicated TM_AetherEngineering (Industrial, tab TMagic) research project requiring Electricity and TM_ManaStorage for electric Aether Flow machines, pipe network, Mana Crucible, and crystal recipes across all 8 languages."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.76",
+      "components": [
+        "content"
+      ],
+      "note": "Master Mod Settings toggle completely disables Aether Flow simulation, overlays, sculpture aura, Mana Crucible, Architect build designators, crafting recipes, trader crystal pools, and TM_AetherEngineering research."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.77",
+      "components": [
+        "content"
+      ],
+      "note": "Wall-occluded spell-cast mana suction vortex, cumulative Wild Aether battlefield buildup under mass spellcasting, and thread-safe 1:1 cell mana depletion during simultaneous squad regeneration."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.78",
+      "components": [
+        "content"
+      ],
+      "note": "Tactical 3x3 spell pocket depletion and Aether Starvation, -50% combat ability cooldowns and faster AI combat cadence, non-lethal Necrotic/Void Aether Silence grenades, Non-Mage Modular Aether Belt, Antimagic Clarity, Field Aether Suppressor, piped Aether Arc Turret, and AI anti-mage grenadier targeting."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.79",
+      "components": [
+        "content"
+      ],
+      "note": "Pure Vanilla RimWorld sprites for Field Aether Suppressor (1:A), Modular Aether Belt (2:B), and simplified Mini-Turret-style Aether Arc Turret (Turret A with 192x192 Y-tripod base and East-facing twin-rail emitter)."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.80",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Extinguish autocast fire targeting, Weather Mage Sovereign Sky cold-cache temperature recursion, Troubadour WarriorMage stamina gate and Mage's Ballad mana restore (plus custom power empty skill label NRE), Spirit aspect ability and GotoWander job admission, and Kure indoor structure/supply spawning."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.28",
+      "components": [
+        "integrations"
+      ],
+      "note": "Fix EcosystemIntegrations SafeIsHostile self-faction RelationWith error during Weather Mage Fertile Rain."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.81",
+      "components": [
+        "content"
+      ],
+      "note": "Add in-game version banner and Steam Workshop update notifications (Mod Options, Main Menu, quiet Alert) across 8 languages, enable Weather Mage in Classic mode and Give trait, fix Sovereign Tier III magical implant stockpile techLevel and legacy filters, and exclude Monk Ch'i meditation from Hard Mode Magical Healing Fatigue."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.82",
+      "components": [
+        "content"
+      ],
+      "note": "Fix ManaCrucible_EjectFuel_Patch Prefix signature for void CompRefuelable.EjectFuel, add drawRotated=false and outline defringing for single-sprite Aether buildings, and embed Aether Flow banner in About.xml."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.83",
+      "components": [
+        "content"
+      ],
+      "note": "Add Grimoire Respec (skill point reset) across 8 languages, render inline FiniteSkillTrees upgrade rows on common skill and novice spell cards, preserve scroll/novice ability ranks across save loads, and fix Wanderer/Wayfarer multiclassing in the Grimoire (including automatic repair for existing saves)."
+    },
+    {
+      "date": "2026-12-14",
+      "version": "1.7.2.29",
+      "components": [
+        "integrations"
+      ],
+      "note": "Register Multiplayer sync for RespecSkillPoints alongside Atmosphere Overhaul adapter, EcosystemIntegrations SafeIsHostile self-faction guard, and 8-language parity."
     }
   ]
 }

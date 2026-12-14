@@ -413,7 +413,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_FrostRay</defName>
         <label>Frost Ray</label>
-        <uiIconPath>Spells/FrostRay</uiIconPath>
+        <uiIconPath>UI/tm_frostray</uiIconPath>
 		<description>Rapidly extending ray of super cooled particles that damages and freezes targets.
 		
 Recharge time: 12s
@@ -461,7 +461,7 @@ Shots: 1</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_FrostRay_I</defName>
         <label>Frost Ray</label>
-        <uiIconPath>Spells/FrostRay</uiIconPath>
+        <uiIconPath>UI/tm_frostray</uiIconPath>
 		<description>Rapidly extending ray of super cooled particles that damages and freezes targets.
 		
 Recharge time: 10s
@@ -508,7 +508,7 @@ Shots: 1</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_FrostRay_II</defName>
         <label>Frost Ray</label>
-        <uiIconPath>Spells/FrostRay</uiIconPath>
+        <uiIconPath>UI/tm_frostray</uiIconPath>
 		<description>Rapidly extending ray of super cooled particles that damages and freezes targets.
 		
 Recharge time: 8s
@@ -555,7 +555,7 @@ Shots: 2</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_FrostRay_III</defName>
         <label>Frost Ray</label>
-        <uiIconPath>Spells/FrostRay</uiIconPath>
+        <uiIconPath>UI/tm_frostray</uiIconPath>
 		<description>Rapidly extending ray of super cooled particles that damages and freezes targets.
 		
 Recharge time: 8s
@@ -624,7 +624,7 @@ Shots: 3</description>
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Snowball</defName>
         <label>Snowball</label>
-        <uiIconPath>Spells/Snowball</uiIconPath>
+        <uiIconPath>UI/tm_snowball</uiIconPath>
         <description>Launch a massive ball of ice and snow that damages and freezes a large area upon impact.</description>
         <manaCost>0.35</manaCost>
 		<efficiencyReductionPercent>.08</efficiencyReductionPercent>
@@ -690,7 +690,7 @@ Shots: 3</description>
     <defName>TM_Icebolt</defName>
     <label>Icebolt</label>
     <description>Launches a bolt of ice specially created to shatter into glass-like shards upon impact, causing damage and severe bleeding.</description>
-	<uiIconPath>Spells/Icebolt</uiIconPath>
+	<uiIconPath>UI/tm_icebolt</uiIconPath>
     <manaCost>0.20</manaCost>
 	<efficiencyReductionPercent>.08</efficiencyReductionPercent>
 		<learnChance>.5</learnChance>

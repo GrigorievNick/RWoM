@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_ArcaneConstruction.description>解锁多种魔法设施与工作台的研究，可用于制造独特的魔法物品并施展特殊效果。</TM_ArcaneConstruction.description>
+  <TM_ArcaneConstruction.label>奥术设施</TM_ArcaneConstruction.label>
+  <TM_ArcaneForging.description>研究利用奥术力量锻造各类物品与装备的方法。完成此项研究还将解锁魔纹布的制作工艺——一种能够强化奥术力量的特殊材料。</TM_ArcaneForging.description>
+  <TM_ArcaneForging.label>奥术锻炉</TM_ArcaneForging.label>
+  <TM_ArcaneFundamentals.description>研究奥术力量如何与物质位面以及其他魔法师相互关联的基础理论。</TM_ArcaneFundamentals.description>
+  <TM_ArcaneFundamentals.label>奥术基础</TM_ArcaneFundamentals.label>
+  <TM_FleshGolemEquipmentRD.description>研究可加装于血肉魔像身上的武器与护甲，以进一步强化其战力或扩展其职能。</TM_FleshGolemEquipmentRD.description>
+  <TM_FleshGolemEquipmentRD.label>血肉组件</TM_FleshGolemEquipmentRD.label>
+  <TM_FleshGolemRD.description>从生物学角度切入魔像制造，研究如何将死去生物的血肉与骨骼塑造成双足行走的活化造物。只需一张简易的屠宰台即可拼合制造血肉魔像。</TM_FleshGolemRD.description>
+  <TM_FleshGolemRD.label>血肉魔像</TM_FleshGolemRD.label>
+  <TM_ForgeReplication.description>为奥术锻炉增设复制技术，使其能够提取任意可制作物品的构造蓝图，并直接在锻炉中加以复制。</TM_ForgeReplication.description>
+  <TM_ForgeReplication.label>锻炉复制</TM_ForgeReplication.label>
+  <TM_HollowGolemArtifactsRD.description>研究如何将奥术神器与魔像机制融为一体，使虚空魔像能够用自身的魔力为神器供能。</TM_HollowGolemArtifactsRD.description>
+  <TM_HollowGolemArtifactsRD.label>虚空神器</TM_HollowGolemArtifactsRD.label>
+  <TM_HollowGolemEquipmentRD.description>研究可装配于虚空魔像身上的武器与护甲，以进一步强化其战力或扩展其职能。</TM_HollowGolemEquipmentRD.description>
+  <TM_HollowGolemEquipmentRD.label>虚空装备</TM_HollowGolemEquipmentRD.label>
+  <TM_HollowGolemRD.description>从纯粹魔法的角度切入魔像制造，研究如何赋予纯粹能量以活性。制造此类魔像需要使用奥术锻炉。</TM_HollowGolemRD.description>
+  <TM_HollowGolemRD.label>虚空魔像</TM_HollowGolemRD.label>
+  <TM_MagicCircle.description>深入研究魔网地脉的几何构造与对称法则，使多名魔法师能够汇聚彼此的魔力，引发不可思议的宏大法术效果。</TM_MagicCircle.description>
+  <TM_MagicCircle.label>魔法阵</TM_MagicCircle.label>
+  <TM_ManaStorage.description>研发储存法力的方法与设施。</TM_ManaStorage.description>
+  <TM_ManaStorage.label>法力储存</TM_ManaStorage.label>
+  <TM_MechaGolemEquipmentRD.description>研究制造各类外挂组件与护甲的工艺，以进一步强化机械魔像。</TM_MechaGolemEquipmentRD.description>
+  <TM_MechaGolemEquipmentRD.label>机械组件</TM_MechaGolemEquipmentRD.label>
+  <TM_MechaGolemRD.description>将电气工程、机械工程与魔像工艺相结合，打造出机器人般的机械魔像。制造机械魔像的零部件需要使用机械加工台。</TM_MechaGolemRD.description>
+  <TM_MechaGolemRD.label>机械魔像</TM_MechaGolemRD.label>
+  <TM_PlantCultivation.description>钻研植物学知识，掌握培育魔法植物的技巧，并利用其产出的资源来辅助或供给奥术技艺。</TM_PlantCultivation.description>
+  <TM_PlantCultivation.label>灵植栽培</TM_PlantCultivation.label>
+
+</LanguageData>

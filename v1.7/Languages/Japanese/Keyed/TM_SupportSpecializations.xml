@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SupportOnCooldown>再充填中（残り{0}秒）。</TM_SupportOnCooldown>
+  <TM_SupportNotEnoughMana>マナが不足しています（必要量: {0}）。</TM_SupportNotEnoughMana>
+  <TM_SupportNotEnoughStamina>スタミナが不足しています（必要量: {0}）。</TM_SupportNotEnoughStamina>
+  <TM_SupportNotEnoughMood>心情が低すぎます（{0}%以上必要）。</TM_SupportNotEnoughMood>
+  <TM_BardRepertoireLabel>レパートリー: {0}</TM_BardRepertoireLabel>
+  <TM_BardRepertoireDesc>「演芸」および「戦いの賛歌」で使用する楽想モチーフを選択します（マナ消費・クールダウンなし）。
+
+現在のモチーフ: {0}</TM_BardRepertoireDesc>
+  <TM_BardCadence_Rest>安息のバラード（＋休息・免疫・平静）</TM_BardCadence_Rest>
+  <TM_BardCadence_Work>労働の律動（＋作業・建築速度）</TM_BardCadence_Work>
+  <TM_BardCadence_Marksman>射手の行進曲（＋命中・照準・移動速度）</TM_BardCadence_Marksman>
+  <TM_BardCadence_Bastion>不屈の賛歌（−被ダメージ、＋回避・痛み耐性）</TM_BardCadence_Bastion>
+  <TM_BardCadenceShort_Rest>安息</TM_BardCadenceShort_Rest>
+  <TM_BardCadenceShort_Work>労働</TM_BardCadenceShort_Work>
+  <TM_BardCadenceShort_Marksman>射手</TM_BardCadenceShort_Marksman>
+  <TM_BardCadenceShort_Bastion>堅陣</TM_BardCadenceShort_Bastion>
+  <TM_BardRepertoireChanged>{0}はレパートリーを「{1}」に切り替えました。</TM_BardRepertoireChanged>
+  <TM_BardFinaleLabel>クレッシェンド・フィナーレ</TM_BardFinaleLabel>
+  <TM_BardFinaleDesc>蓄積した「戦いの賛歌」の詩節を轟く終曲として解放します（マナ20、クールダウン45秒）: 周囲の味方の恐慌やスタンを解除して「最高潮の決意」を付与し、周囲の敵をスタンさせます。</TM_BardFinaleDesc>
+  <TM_BardFinaleNeedHymn>有効な「戦いの賛歌」または賛歌の詩節が付与された周囲の味方が必要です。</TM_BardFinaleNeedHymn>
+  <TM_BardFinaleCast>{0}がクレッシェンド・フィナーレを奏でました（味方{1}人を鼓舞、敵{2}体をスタン）！</TM_BardFinaleCast>
+  <TM_BardConcertLabel>外交演奏</TM_BardConcertLabel>
+  <TM_BardConcertDesc>訪問客・トレーダーまたはコロニーの囚人のために演奏します（マナ25、クールダウン120秒）。訪問者に対しては「銀舌の使節」（＋取引・交渉）と派閥友好度（1日1回、+2〜+4）をもたらし、囚人に対しては心を鎮めて勧誘抵抗を低下させます。</TM_BardConcertDesc>
+  <TM_BardConcertInvalidTarget>射程内の訪問客・トレーダーまたはコロニーの囚人を選択してください。</TM_BardConcertInvalidTarget>
+  <TM_BardConcertEnvoyDone>{0}は外交演奏で{1}を魅了しました！</TM_BardConcertEnvoyDone>
+  <TM_BardConcertPrisonerDone>{0}の演奏が囚人{1}の心を鎮めました（抵抗値が{2}低下）。</TM_BardConcertPrisonerDone>
+  <TM_PriestWardModeLabel>加護の聖印: {0}（{1}/{2}）</TM_PriestWardModeLabel>
+  <TM_PriestWardModeDesc>授ける予防型の神聖なる加護を選択するか、有効な加護を解除します。
+
+• 生命の加護: 治癒を早め、重傷や致命傷となる一撃を一度防いで出血を止めます。
+• 清浄の加護: 免疫獲得速度（+18〜+35%）と毒素耐性（+30〜+60%）を強化します。
+有効な加護: {1}/{2}。</TM_PriestWardModeDesc>
+  <TM_PriestWardType_Life>生命の加護</TM_PriestWardType_Life>
+  <TM_PriestWardType_Purity>清浄の加護</TM_PriestWardType_Purity>
+  <TM_PriestWardCastLabel>{0}を授ける</TM_PriestWardCastLabel>
+  <TM_PriestWardCastDesc>味方に24時間持続する予防型の「{0}」を付与します（マナ15、時間ごとに軽微なマナ維持コスト、最大{1}人まで同時維持）。</TM_PriestWardCastDesc>
+  <TM_PriestWardApplied>{0}は{2}に「{1}」を授けました。</TM_PriestWardApplied>
+  <TM_PriestWardTriggered>神聖なる「生命の加護」が{0}を重傷の一撃から守り、出血を封じました！</TM_PriestWardTriggered>
+  <TM_PriestWardDismissOne>{0}の加護を解除</TM_PriestWardDismissOne>
+  <TM_PriestWardDismissAll>有効な加護をすべて解除</TM_PriestWardDismissAll>
+  <TM_PriestPrayerLabel>慈悲の祈り</TM_PriestPrayerLabel>
+  <TM_PriestPrayerDesc>味方に迅速な癒やしの祈りを捧げます（マナ22、クールダウン35秒）: 食中毒を浄化し、薬物離脱症状を和らげ、12時間の間「慈悲の安らぎ」（免疫獲得速度+20〜+35%、痛み-15〜-25%）を付与します。</TM_PriestPrayerDesc>
+  <TM_PriestPrayerApplied>{0}の祈りが{1}に慈悲の安らぎをもたらしました。</TM_PriestPrayerApplied>
+  <TM_EmpathCalmLabel>精神崩壊の鎮静</TM_EmpathCalmLabel>
+  <TM_EmpathCalmDesc>感情の乱れを吸収し、非敵対ポーンの発生中の精神崩壊を即座に終了させて穏やかな明晰さを残します（心情{0}%消費、クールダウン60秒）。</TM_EmpathCalmDesc>
+  <TM_EmpathCalmNeedBreak>対象が現在精神崩壊を起こしている必要があります。</TM_EmpathCalmNeedBreak>
+  <TM_EmpathCalmSuccess>{0}は{1}の感情の嵐を吸収し、精神崩壊を鎮めました。</TM_EmpathCalmSuccess>
+  <TM_EmpathBurdenLabel>重荷の分有</TM_EmpathBurdenLabel>
+  <TM_EmpathBurdenDesc>苦悩する味方が抱える最も重い負の記憶を和らげた形でエンパス自身へと引き受け、味方に深い心の安らぎを与えます（心情12%消費、クールダウン90秒）。</TM_EmpathBurdenDesc>
+  <TM_EmpathBurdenNone>{0}には現在取り除くべき重い悲しみがありません。</TM_EmpathBurdenNone>
+  <TM_EmpathBurdenSuccess>{0}は{1}から「{2}」の重荷を引き受けました。</TM_EmpathBurdenSuccess>
+  <TM_EmpathKindleLabel>情熱の点火</TM_EmpathKindleLabel>
+  <TM_EmpathKindleDesc>意欲を消費せずに味方を導きます（心情22%消費、クールダウン24時間）: 選択したスキルの情熱段階を3日間+1引き上げ、「灯された情熱」（習得速度+25〜+50%）を付与します。</TM_EmpathKindleDesc>
+  <TM_EmpathKindleSuccess>{0}は3日間、{1}の「{2}」への情熱に火を灯しました！</TM_EmpathKindleSuccess>
+  <TM_SymbiosisSurgeLabel>共生サージ</TM_SymbiosisSurgeLabel>
+  <TM_SymbiosisSurgeDesc>リンク中のエンパスから明晰な精神波動を送り込みます（エンパスの心情10%消費、クールダウン30秒）: スタンやよろめきを解除し、12秒間、意識+15%、痛み-50%、移動速度+0.35を付与します。</TM_SymbiosisSurgeDesc>
+  <TM_SymbiosisSurgeApplied>{0}が{1}へ共生サージを注ぎ込みました！</TM_SymbiosisSurgeApplied>
+  <TM_SymbiosisSeverLabel>共生リンク解除</TM_SymbiosisSeverLabel>
+  <TM_SymbiosisSeverDesc>距離を問わず共生リンクを安全に切断し、致命的な反動なしにエンパスを覚醒させます。</TM_SymbiosisSeverDesc>
+  <TM_SymbiosisBacklashSaved>{0}は精神的な反動を受けながらも、共生崩壊の致命傷を生き延びました！</TM_SymbiosisBacklashSaved>
+  <TM_EnchanterRuneLabel>ルーン: {0}</TM_EnchanterRuneLabel>
+  <TM_EnchanterRuneDesc>「エンチャントウェポン」で刻むルーンを選択します（近接・遠距離武器の両方に対応し、副武装の切り替え後も維持され、イージス防具ルーンも選択可能）。また、生成した石や付与効果を個別に解除できます。</TM_EnchanterRuneDesc>
+  <TM_EnchanterRune_Random>ランダム属性</TM_EnchanterRune_Random>
+  <TM_EnchanterRune_Fire>炎熱</TM_EnchanterRune_Fire>
+  <TM_EnchanterRune_Ice>氷霜</TM_EnchanterRune_Ice>
+  <TM_EnchanterRune_Lit>雷電</TM_EnchanterRune_Lit>
+  <TM_EnchanterRune_Dark>暗影</TM_EnchanterRune_Dark>
+  <TM_EnchanterRune_Aegis>イージス（防具強化）</TM_EnchanterRune_Aegis>
+  <TM_EnchanterRuneSelected>{0}はルーン波長を「{1}」に同調しました。</TM_EnchanterRuneSelected>
+  <TM_EnchanterNoWeaponToEnchant>武器属性ルーンを付与するには{0}が武器を装備している必要があります（またはイージス防具ルーンを選択してください）。</TM_EnchanterNoWeaponToEnchant>
+  <TM_EnchanterDispelStoneItem>生成石を消去: {0}</TM_EnchanterDispelStoneItem>
+  <TM_EnchanterDispelPawnItem>{0}のルーンを解除</TM_EnchanterDispelPawnItem>
+  <TM_EnchanterDispelBenchItem>作業台の付与を解除: {0}</TM_EnchanterDispelBenchItem>
+  <TM_EnchanterArtificeLabel>秘術工匠印</TM_EnchanterArtificeLabel>
+  <TM_EnchanterArtificeDesc>作業台または研究設備に持続型の秘術ルーンを刻みます（マナ25、クールダウン30秒、最大{0}台まで維持可能）。使用者の作業・研究速度が+18〜+32%上昇し、製作物の品質が20〜35%の確率で1段階向上します。</TM_EnchanterArtificeDesc>
+  <TM_EnchanterArtificeInvalid>コロニーの作業台または研究設備を選択してください。</TM_EnchanterArtificeInvalid>
+  <TM_EnchanterArtificeBound>{0}は{1}に秘術工匠印のルーンを刻みました。</TM_EnchanterArtificeBound>
+  <TM_EnchanterArtificeQualityUp>秘術工匠印の力で{0}の品質が「{1}」に昇華しました！</TM_EnchanterArtificeQualityUp>
+  <TM_CommanderFocusLabel>集中砲火指示</TM_CommanderFocusLabel>
+  <TM_CommanderFocusDesc>射線内の優先敵対目標を指定します（スタミナ15、クールダウン25秒）: 対象を15秒間マークし（被ダメージ+15〜+25%、回避-5〜-8）、周囲の味方射手に命中精度+3と照準遅延-15%を付与します。</TM_CommanderFocusDesc>
+  <TM_CommanderFocusInvalid>射程内の視認可能な敵対目標を選択してください。</TM_CommanderFocusInvalid>
+  <TM_CommanderFocusApplied>{0}が{1}への集中砲火を命じました！</TM_CommanderFocusApplied>
+  <TM_ApothecaryBrewLabel>予防薬湯の振る舞い</TM_ApothecaryBrewLabel>
+  <TM_ApothecaryBrewDesc>温かい薬草煎じ薬を調合して周囲の味方に振る舞います（薬草ストック20＆スタミナ15消費、クールダウン12時間）: 24時間の間、免疫獲得速度+15〜+26%、快適温度範囲の拡大（-5〜-10°C / +4〜+8°C）、毒素耐性+20〜+35%、心情+4を付与します。</TM_ApothecaryBrewDesc>
+  <TM_ApothecaryBrewLowHerbs>薬草ストックが20以上必要です（現在: {0}）。</TM_ApothecaryBrewLowHerbs>
+  <TM_ApothecaryBrewApplied>{0}は{1}人の入植者に予防薬湯を振る舞いました。</TM_ApothecaryBrewApplied>
+</LanguageData>

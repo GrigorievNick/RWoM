@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardRestBalladTD.stages.0.label>舒缓歌谣</TM_BardRestBalladTD.stages.0.label>
+  <TM_BardRestBalladTD.stages.0.description>那首温柔的旋律仿佛将我肩头的紧绷与疲惫一扫而空。</TM_BardRestBalladTD.stages.0.description>
+  <TM_BardCaptiveSongTD.stages.0.label>慰藉演出</TM_BardCaptiveSongTD.stages.0.label>
+  <TM_BardCaptiveSongTD.stages.0.description>即便身处此地，仍有人奏响令我想起故乡与善意的乐曲。</TM_BardCaptiveSongTD.stages.0.description>
+  <TM_PriestReliefTD.stages.0.label>慈悲祈祷</TM_PriestReliefTD.stages.0.label>
+  <TM_PriestReliefTD.stages.0.description>温暖的光芒抚平了我的病痛，让我的呼吸平静下来。</TM_PriestReliefTD.stages.0.description>
+  <TM_EmpathSoothingTD.stages.0.label>共情宁静</TM_EmpathSoothingTD.stages.0.label>
+  <TM_EmpathSoothingTD.stages.0.description>有人穿过我脑海中的风暴，将我带回了清醒的自我。</TM_EmpathSoothingTD.stages.0.description>
+  <TM_EmpathBurdenLiftedTD.stages.0.label>悲伤得以分担</TM_EmpathBurdenLiftedTD.stages.0.label>
+  <TM_EmpathBurdenLiftedTD.stages.0.description>当悲痛沉重得难以独自承受时，一位共情师替我分担了它。</TM_EmpathBurdenLiftedTD.stages.0.description>
+  <TM_EmpathSharedBurdenTD.stages.0.label>背负他人悲伤</TM_EmpathSharedBurdenTD.stages.0.label>
+  <TM_EmpathSharedBurdenTD.stages.0.description>我将他人心碎的苦楚接过一分背在自己心上，好让对方能够喘息。</TM_EmpathSharedBurdenTD.stages.0.description>
+  <TM_ApothecaryTeaTD.stages.0.label>温热草药茶</TM_ApothecaryTeaTD.stages.0.label>
+  <TM_ApothecaryTeaTD.stages.0.description>一杯芬芳的药剂师草本热茶让我从里到外都暖和了起来。</TM_ApothecaryTeaTD.stages.0.description>
+</LanguageData>

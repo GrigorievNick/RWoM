@@ -736,6 +736,9 @@ namespace TorannMagic
         //Golemancer
         public static TraitDef TM_Golemancer;
 
+        //Weather Mage
+        public static TraitDef TM_WeatherMage;
+
         public static TMAbilityDef TM_Golemancy;
         public static HediffDef TM_GolemancyVersatilityHD;
         public static HediffDef TM_GolemancyPowerHD;

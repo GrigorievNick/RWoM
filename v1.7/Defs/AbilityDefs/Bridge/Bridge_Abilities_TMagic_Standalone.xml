@@ -72,7 +72,7 @@
     <label>Magical cooler</label>
     <description>Creates a dimensional pocket that taps into the Plane of Ice, reducing heat in a confined area. The cooler must be sustained by the mage - reduces max mana by 25 while active.</description>
     <spellId>rwom.tm_cooler</spellId>
-    <iconPath>Other/cooler</iconPath>
+    <iconPath>UI/tm_cooler</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>
@@ -139,7 +139,7 @@
     <label>Arcane Power Node</label>
     <description>Creates an energy node that slowly releases arcane energy in the form of electricity. Can be used as a power source. The power node must be sustained by the mage - reduces max mana by 25 and mana regen by 25% while active.</description>
     <spellId>rwom.tm_powernode</spellId>
-    <iconPath>Other/energynode_1</iconPath>
+    <iconPath>UI/tm_powernode</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>
@@ -827,7 +827,7 @@ Mentored mages will gain class XP.  The amount of XP gained depends on the socia
 		
 Trained fighters will gain class XP.  The amount of XP gained depends on the social status and difference in levels between the two fighters.</description>
     <spellId>rwom.tm_teachmight</spellId>
-    <iconPath>UI/teachbook</iconPath>
+    <iconPath>UI/tm_teachmight</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Teach</verbClass>
@@ -1243,7 +1243,7 @@ Magelight grants a 20% vision bonus; only the caster benefits from this bonus.
 
 Magelight can be dispelled by using this ability on the caster.</description>
     <spellId>rwom.tm_magelight</spellId>
-    <iconPath>Other/magelight</iconPath>
+    <iconPath>UI/tm_magelight</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_MageLight</verbClass>

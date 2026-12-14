@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>洗点</TM_Respec_Btn>
+  <TM_Respec_Tooltip>重置已投入的所有{0}技能点升级并返还 {1} 点技能点。等级、经验、职业阶位、试炼与已解锁技能均会保留。</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>确定要重置 {0} 已投入的所有{1}技能点升级并返还 {2} 点技能点吗？
+
+等级、经验、职业阶位、已完成试炼以及所有已解锁或通过卷轴习得的技能均会保留。</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}：已返还 {1} 点{2}技能点。</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>当前没有可返还的已投入技能点。</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>征召、倒地、施法或精神异常状态下无法重置技能点。</TM_Respec_UnavailableCombat>
+</LanguageData>

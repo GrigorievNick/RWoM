@@ -120,11 +120,13 @@ namespace TorannMagic.FleshDevelopment
 
         private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>(System.StringComparer.Ordinal);
 
+        internal static void ClearIconCache() => IconCache.Clear();
+
         internal static Texture2D Icon(string name)
         {
             if (!IconCache.TryGetValue(name, out Texture2D tex) || tex == null)
             {
-                tex = ContentFinder<Texture2D>.Get("UI/FleshDevelopment/" + name, true);
+                tex = TMAbilityIconTheme.GetUiTexture("UI/FleshDevelopment/" + name, true);
                 IconCache[name] = tex;
             }
             return tex;

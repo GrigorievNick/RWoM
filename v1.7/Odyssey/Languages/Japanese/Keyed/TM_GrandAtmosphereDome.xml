@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GrandDomeRitual>大気ドームを起動（儀式）</TM_GrandDomeRitual>
+  <TM_GrandDomeUnavailable>燃料が入った稼働可能なドームと、最大マナの20%を残しつつ10%を消費できる魔術師が必要です。</TM_GrandDomeUnavailable>
+  <TM_GrandDomeUnarmed>非稼働: 起動の儀式が必要</TM_GrandDomeUnarmed>
+  <TM_GrandDomeStandby>待機中: 別のドームがこのマップを保護中</TM_GrandDomeStandby>
+  <TM_GrandDomeActive>稼働中: ローカルマップ全域に大気を展開中</TM_GrandDomeActive>
+  <TM_GrandDomeLowFuel>大気ドームの燃料残量が低下しています: 残り {0} 日分。</TM_GrandDomeLowFuel>
+  <TM_GrandDomeExhausted>大気ドームの燃料が尽きました。燃料を補給して新たに起動の儀式を行ってください。</TM_GrandDomeExhausted>
+</LanguageData>

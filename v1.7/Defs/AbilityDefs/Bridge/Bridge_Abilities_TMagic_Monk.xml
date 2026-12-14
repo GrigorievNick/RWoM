@@ -5,7 +5,7 @@
     <label>Ch'i</label>
     <description>Ch'i, or spirit, is the life force that resides in all living things. Monks cultivate and harness this force to perform their art. Balancing the rhythm and flow of Ch'i takes time and is generally gained through dedicated meditation.</description>
     <spellId>rwom.tm_chi</spellId>
-    <iconPath>UI/ChiBurst</iconPath>
+    <iconPath>UI/tm_chi</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>

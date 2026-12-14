@@ -32,7 +32,8 @@ namespace TorannMagic.Compatibility
             typeof(Projectile_Sunlight), typeof(Projectile_DryGround), typeof(Projectile_WetGround),
             typeof(Projectile_SmokeCloud), typeof(Projectile_Extinguish), typeof(Projectile_EMP),
             typeof(Projectile_FertileLands), typeof(Projectile_Sabotage),
-            typeof(Projectile_Heater), typeof(Projectile_Cooler), typeof(Projectile_PowerNode), typeof(Projectile_ChargeBattery)
+            typeof(Projectile_Heater), typeof(Projectile_Cooler), typeof(Projectile_PowerNode), typeof(Projectile_ChargeBattery),
+            typeof(Projectile_FireSuppressionFlask)
         };
 
         // Generic JecsLite classes also carry unrelated abilities, so these entries
@@ -47,14 +48,67 @@ namespace TorannMagic.Compatibility
             "Projectile_TM_SpawnThing", "Projectile_Warlock"
         };
 
+        private static readonly HashSet<string> SkyOnlyCarrierDefs = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "Projectile_TargetMarker",
+            "Projectile_Daybreak",
+            "Projectile_Balefire",
+            "Projectile_ThunderCall",
+            "Projectile_Levinflight",
+            "Projectile_SpiralDiveA",
+            "Projectile_OrbitalEMP",
+            "Projectile_LivingArtillery",
+            "Projectile_Stardiver",
+            "Projectile_WallDrop",
+            "Projectile_WallDrop_I",
+            "Projectile_WallDrop_II",
+            "Projectile_WallDrop_III",
+            "Projectile_SlowCooker"
+        };
+
+        private static readonly HashSet<Type> SkyOnlyProjectileTypes = new HashSet<Type>
+        {
+            typeof(Projectile_OrbitalStrike),
+            typeof(Projectile_HolyWrath),
+            typeof(Projectile_Firestorm),
+            typeof(Projectile_ThunderStrike)
+        };
+
+        private static bool IsSkyOnlyCarrier(Projectile_AbilityBase projectile)
+        {
+            if (projectile == null) return false;
+            if (SkyOnlyProjectileTypes.Contains(projectile.GetType())) return true;
+            string defName = projectile.def?.defName;
+            return !string.IsNullOrEmpty(defName) && SkyOnlyCarrierDefs.Contains(defName);
+        }
+
+        private static bool HasLocalSpawnPayload(Projectile_AbilityBase projectile, TMAbilityDef ability)
+            => (projectile?.localSpawnThings != null && projectile.localSpawnThings.Count > 0)
+               || (ability?.MainVerb?.thingsToSpawn != null && ability.MainVerb.thingsToSpawn.Count > 0);
+
+        private static bool IsKurePackageCarrier(Projectile_AbilityBase projectile)
+        {
+            if (!ModsConfig.IsActive("Kure.AROM")) return false;
+            string projPkg = projectile?.def?.modContentPack?.PackageId;
+            if (!string.IsNullOrEmpty(projPkg) && projPkg.Equals("kure.arom", StringComparison.OrdinalIgnoreCase))
+                return true;
+            string abPkg = projectile?.localAbilityDef?.modContentPack?.PackageId;
+            return !string.IsNullOrEmpty(abPkg) && abPkg.Equals("kure.arom", StringComparison.OrdinalIgnoreCase);
+        }
+
         internal static bool IsIndoorEffect(Projectile_AbilityBase projectile)
-            => IndoorEffects.Contains(projectile.GetType())
-                || (projectile.localAbilityDef is TMAbilityDef ability && projectile.def != null &&
-                    (IndoorGenericDefs.Contains(projectile.def.defName) ||
-                     // Contact herbal doses and self-targeted local effects (e.g. Kure Belt Pouch) share a generic carrier.
-                     projectile.def.defName == "Projectile_Default" &&
-                     (ability.defName == "TM_HerbalClarity" || ability.defName == "TM_HerbalBliss"
-                      || ability.MainVerb?.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)));
+        {
+            if (projectile == null || IsSkyOnlyCarrier(projectile)) return false;
+            if (IndoorEffects.Contains(projectile.GetType())) return true;
+            if (!(projectile.localAbilityDef is TMAbilityDef ability) || projectile.def == null) return false;
+            return IndoorGenericDefs.Contains(projectile.def.defName)
+                || HasLocalSpawnPayload(projectile, ability)
+                || IsKurePackageCarrier(projectile)
+                // Contact herbal doses and self-targeted local effects (e.g. Kure Belt Pouch) share a generic carrier.
+                || (projectile.def.defName == "Projectile_Default"
+                    && (ability.defName == "TM_HerbalClarity" || ability.defName == "TM_HerbalBliss"
+                        || ability.MainVerb?.AbilityTargetCategory == AbilityTargetCategory.TargetSelf));
+        }
     }
 }
 #endif

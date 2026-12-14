@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>resonancia celeste</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>La sintonía de un mago climático con el cielo abierto. Los techos subterráneos de piedra pesan sobre su concentración, mientras que las precipitaciones activas y los cielos mágicos vigorizan su paso y su magia.</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>cielo cerrado</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>cielo en calma</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>cielo vivo</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>viento de cola fresco</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>Una brisa fresca y vigorizante invocada por Cielos despejados acelera el movimiento al aire libre.</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>bendición de lluvia fértil</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>La lluvia mágica nutritiva enriquece los cultivos y mejora el rendimiento de la cosecha.</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>brisa cálida</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>Una suave corriente templada mantiene ágiles las manos y ligeros los pasos al aire libre.</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>vendaval helado en contra</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>Un vendaval gélido azota a los enemigos al descubierto, frenando su avance y desviando su puntería a distancia.</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>resonancia de aurora</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>El resplandor armónico del cielo agudiza la sensibilidad psíquica y arcana.</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>deslumbramiento de aurora</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>Cortinas cambiantes de luz celeste interfieren con la puntería de los enemigos al aire libre.</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

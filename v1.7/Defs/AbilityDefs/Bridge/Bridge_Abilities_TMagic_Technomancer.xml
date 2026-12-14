@@ -43,7 +43,7 @@ Drafted: uses an internal focus-LED to fire micro lasers at the technomancers ta
 
 The Mark-IV will automatically miniaturize itself when it takes critical damage and can cause neural feedback to the technomancer controlling the system.</description>
     <spellId>rwom.tm_technoturret</spellId>
-    <iconPath>Other/TechnoTurret</iconPath>
+    <iconPath>UI/tm_technoturret</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>
@@ -79,7 +79,7 @@ Weapon specialists also have access to modified ammunition and nano stimulants f
 
 To create a techno weapon: target a weapon on the ground. Targeted weapon must be ranged, with an industrial or higher tech level, and use standard firing action.</description>
     <spellId>rwom.tm_technoweapon</spellId>
-    <iconPath>Items/weapons/technoweapon</iconPath>
+    <iconPath>UI/tm_technoweapon</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_TechnoWeapon</verbClass>

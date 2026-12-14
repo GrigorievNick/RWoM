@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>この巻物を使用するには、大気のあるマップ上で行動可能な魔術師と隣接する空きセルが必要です。</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>巻物の力で{0}が召喚されました。</TM_WildSummoningResult>
+</LanguageData>

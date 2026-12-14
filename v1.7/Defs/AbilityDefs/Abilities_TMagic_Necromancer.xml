@@ -1078,7 +1078,7 @@ Movement speed: -2.0 c/s</description>
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_DeathBolt</defName>
         <label>Death Bolt</label>
-        <uiIconPath>Spells/deathbolt</uiIconPath>
+        <uiIconPath>UI/tm_deathbolt</uiIconPath>
         <description>Launches bolts of power carrying the anguish of the dead; causes intense pain to any living creatures caught in the blast.
 
 Explosion Radius: 1.6m
@@ -1128,7 +1128,7 @@ Range: 40</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_DeathBolt_I</defName>
         <label>Death Bolt (I)</label>
-        <uiIconPath>Spells/deathbolt</uiIconPath>
+        <uiIconPath>UI/tm_deathbolt</uiIconPath>
         <description>Launches bolts of power carrying the anguish of the dead; causes intense pain to any living creatures caught in the blast.
 
 Explosion Radius: 2m
@@ -1178,7 +1178,7 @@ Range 40</description>
 	    <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_DeathBolt_II</defName>
         <label>Death Bolt (II)</label>
-        <uiIconPath>Spells/deathbolt</uiIconPath>
+        <uiIconPath>UI/tm_deathbolt</uiIconPath>
         <description>Launches bolts of power carrying the anguish of the dead; causes intense pain to any living creatures caught in the blast.
 
 Explosion Radius: 2m
@@ -1228,7 +1228,7 @@ Range 40</description>
 	    <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_DeathBolt_III</defName>
         <label>Death Bolt (III)</label>
-        <uiIconPath>Spells/deathbolt</uiIconPath>
+        <uiIconPath>UI/tm_deathbolt</uiIconPath>
         <description>Launches bolts of power carrying the anguish of the dead; causes intense pain to any living creatures caught in the blast.
 
 Explosion Radius: 2.4m

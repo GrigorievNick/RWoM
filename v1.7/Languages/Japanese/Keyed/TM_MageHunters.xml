@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunterQuarry>メイジハンターたちは{PAWN_labelShort}を狙っています。</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>メイジハンターがフィールド抑圧機を展開しました。</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>魔力抑圧フィールドが脈動しています。</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>魔力抑圧フィールドは次の脈動まで待機中です。</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>フィールド抑圧機がこの一帯の魔法を封じています。</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>捕らわれた魔術師を発見</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>斥候がハンターの収容キャンプで{PAWN_labelShort}を発見しました。現地へ向かい、仲間を救出できます。</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>{PAWN_labelShort}を解放する</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>囚人のもとへ到達できません。</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort}を解放しました。</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>捕虜が寝返った</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort}はメイジハンター側に加わりました。取り戻すには同じポーンを捕縛して再勧誘してください。</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>隠されたハンターキャンプ</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>斥候がマップ{0}端付近にメイジハンターを確認しました。彼らは波状攻撃で増援を送り込んできます。さらなる増援を呼ばれる前に偵察を送り込んでキャンプを発見してください。</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>北</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>東</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>南</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>西</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>隠されたキャンプを発見しました。これ以上増援を呼ばれることはありません。</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>ハンターの増援が到着しました（{0}/{1}）。</TM_MageHunterCampWave>
+</LanguageData>

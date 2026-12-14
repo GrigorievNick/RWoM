@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritRaiseUndead.reportString>宿主を介してアンデッドを蘇らせている。</TM_SpiritRaiseUndead.reportString>
+  <TM_SpiritDeathMark.reportString>宿主を介して死の刻印を刻んでいる。</TM_SpiritDeathMark.reportString>
+  <TM_SpiritDeathMark_I.reportString>宿主を介して死の刻印を刻んでいる。</TM_SpiritDeathMark_I.reportString>
+  <TM_SpiritDeathMark_II.reportString>宿主を介して死の刻印を刻んでいる。</TM_SpiritDeathMark_II.reportString>
+  <TM_SpiritDeathMark_III.reportString>宿主を介して死の刻印を刻んでいる。</TM_SpiritDeathMark_III.reportString>
+  <TM_SpiritConsumeCorpse.reportString>宿主を介して死体を喰らっている。</TM_SpiritConsumeCorpse.reportString>
+  <TM_SpiritConsumeCorpse_I.reportString>宿主を介して死体を喰らっている。</TM_SpiritConsumeCorpse_I.reportString>
+  <TM_SpiritConsumeCorpse_II.reportString>宿主を介して死体を喰らっている。</TM_SpiritConsumeCorpse_II.reportString>
+  <TM_SpiritConsumeCorpse_III.reportString>宿主を介して死体を喰らっている。</TM_SpiritConsumeCorpse_III.reportString>
+  <TM_SpiritConsumeCorpse_Mass.reportString>宿主を介して死体を喰らっている。</TM_SpiritConsumeCorpse_Mass.reportString>
+  <TM_SpiritCorpseExplosion.reportString>宿主を介して死体爆破を仕掛けている。</TM_SpiritCorpseExplosion.reportString>
+  <TM_SpiritCorpseExplosion_I.reportString>宿主を介して死体爆破を仕掛けている。</TM_SpiritCorpseExplosion_I.reportString>
+  <TM_SpiritCorpseExplosion_II.reportString>宿主を介して死体爆破を仕掛けている。</TM_SpiritCorpseExplosion_II.reportString>
+  <TM_SpiritCorpseExplosion_III.reportString>宿主を介して死体爆破を仕掛けている。</TM_SpiritCorpseExplosion_III.reportString>
+  <TM_SpiritFogOfTorment.reportString>宿主を介して苦悶の霧を詠唱している。</TM_SpiritFogOfTorment.reportString>
+  <TM_SpiritDeathBolt.reportString>宿主を介してデスボルトを詠唱している。</TM_SpiritDeathBolt.reportString>
+  <TM_SpiritDeathBolt_I.reportString>宿主を介してデスボルトを詠唱している。</TM_SpiritDeathBolt_I.reportString>
+  <TM_SpiritDeathBolt_II.reportString>宿主を介してデスボルトを詠唱している。</TM_SpiritDeathBolt_II.reportString>
+  <TM_SpiritDeathBolt_III.reportString>宿主を介してデスボルトを詠唱している。</TM_SpiritDeathBolt_III.reportString>
+</LanguageData>

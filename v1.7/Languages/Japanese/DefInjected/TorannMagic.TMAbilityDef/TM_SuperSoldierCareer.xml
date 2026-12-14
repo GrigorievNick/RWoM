@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SuperSoldierFieldDressing.label>野戦応急処置</TM_SuperSoldierFieldDressing.label>
+  <TM_SuperSoldierFieldDressing.description>所持品から医薬品を1個消費して、自身の負ったばかりの傷1箇所を処置する。治療品質の上限は50%。</TM_SuperSoldierFieldDressing.description>
+</LanguageData>

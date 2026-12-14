@@ -8,7 +8,7 @@
 		<li>1.7</li>
 	</supportedVersions>
 	<packageId>Torann.ARimworldOfMagic</packageId>
-	<modVersion>1.7.2.69</modVersion>
+	<modVersion>1.7.2.83</modVersion>
 	<url>https://ludeon.com/forums/index.php?topic=37161.0</url>
 	<modDependenciesByVersion>
 		<v1.6>
@@ -75,36 +75,38 @@
 	<incompatibleWith>
 		<li>jecrell.jecstools</li>
 	</incompatibleWith>
-	<description><![CDATA[[img]https://images.steamusercontent.com/ugc/10172696784972477713/0CF87253012F99C7FB2AF528749B60D513BFECEC/[/img]
+	<description><![CDATA[[img]https://images.steamusercontent.com/ugc/14240885239181532708/7B8FE71FBB44E839F618B7A3B375CB2968197763/[/img]
 
-[b]Magic for your colony[/b]
-Mages, warriors, summons, scrolls, staves and enchanted equipment. Odyssey adds magical ships, mana networks, life support and shields.
+[b]Magic for your colony — modernized for RimWorld 1.7[/b]
+Turn survivors into mages, martial specialists, hybrid Warrior-Mages, summoners and something beyond. Craft scrolls, staves and arcane implants, raise layered golems and undead servants, trigger 2.5D spell VFX and cross-elemental reactions, and take magic into orbit with Odyssey gravships, mana networks, life support and shields.
 
-[img]https://images.steamusercontent.com/ugc/15284087167230911780/B4EDF06D1C3DCFE3CBFF2ED7C82AEF12BC7A76C8/[/img]
+[img]https://images.steamusercontent.com/ugc/11487562675588534501/FE7B60B025EBCBBB59C2634DC85A8A0A88A75507/[/img]
 
-[b]Classes & skills[/b]
-36 base progression paths and 200+ spell/skill families, grouping ranks. Addon classes are extra. Spirit rebirth is a separate ritual path.
+[b]36+ Classes, Multi-Classing & 375 Remastered Icons[/b]
+36 base progression paths, 200+ ranked spell & skill families, and 375 crisp 128×128 Vanilla + RWoM ability icons (with a live 1-click Old-style Classic icon toggle in Mod Settings). Combine up to 6 classes on a single pawn through Magic Circle Awakening Rituals and Cross-Domain Gems of Insight in both Classic Mode and Class Progression 2.0, including custom addon classes.
 
-[img]https://images.steamusercontent.com/ugc/13924547871489888852/C358ED5524C6DA83EF3F6C3E6EEB0315F262554E/[/img]
+[img]https://images.steamusercontent.com/ugc/17612984684342992319/3B99963538CA99F79279295186740195648FEED7/[/img]
 
-[b]New progression · optional beta[/b]
-Books unlock class stages; practical trials lead to mastery and ascension. The Grimoire shows resources and requirements. Existing progression is retained; class addons stay classic.
+[b]Class Progression 2.0, Colony Atlas, Golem Grimoire & Quality of Life[/b]
+Books unlock class stages while practical trials lead to Mastery and Ascension. Manage dual Mana & Stamina pools, live spell rehearsals, clickable [b]AUTO[/b] autocast toggles and a built-in 5-tab interactive Wiki inside the Unified Grimoire. Unlock colony-wide constellation passives in the Colony Atlas, queue 1-click cross-workbench golem upgrades in the Golem Grimoire, and retain apparel, work and modded weapon/loadout policies on re-animated undead.
 
-[img]https://images.steamusercontent.com/ugc/16867629445839424729/09D218B0FFC71EC75B5B04C06C230C25AA19A7B7/[/img]
+[img]https://images.steamusercontent.com/ugc/16855884771160226561/5364EE2396CB14269A34944A48A6B4CBAC12AD97/[/img]
 
-[b]Spirit gameplay[/b]
-An ascended Necromancer can return a deceased colonist as a Spirit. Keep identity and progression; use former class skills through a host. Soul Stones allow recovery: one week in a new host.
+[b]1:1 Aether Flow, Pipe Engineering, +300% Crucible & Anti-Mage Gear[/b]
+Planetary leylines and 1:1 room mana currents drift across a 10-color streamline overlay and 72h Astrolabe globe forecast, reacting to Conducting, Blocking & Filtering Walls, spells, and Mana-Wood / Arcalleum sculptures. Route mana or 4 dissolved miasmas via Selective Pumps, Conduits and Reservoirs into Crystallizers to condense 5 crystal fuels and boost workshops by +300% to +400% in the Mana Crucible. Active -50% combat cooldowns and pocket depletion reward tactical movement, balanced by Non-Mage 5-mode Modular Aether Belts, 0-HP Necro/Void Silence Grenades, crystal Mortar Shells, Field Suppressors and piped Aether Arc Turrets (fully toggleable in Mod Settings).
 
-[img]https://images.steamusercontent.com/ugc/15915068878910789735/FAA567AAB25035E0E225B07F1F583E15EB2B680C/[/img]
+[img]https://images.steamusercontent.com/ugc/14588810342482397446/99237E14B132633D0714191FFE9CF21E5AA42A11/[/img]
 
-[b]Optional integrations[/b]
-VGE 1/2, VPE/VEF, Kure, HAR, Pawnmorpher, Giddy-Up, Simple Sidearms, Multiplayer, MedPod, Hellsing, Isekai Dungeons and Logging Framework.
+[b]Spirit Rebirth, Odyssey Space Magic, Integrations & 8 Languages[/b]
+An ascended Necromancer can return a fallen colonist as a Spirit that retains its identity and former class skills through hosts and recovers inside indestructible Soul Stones. Odyssey adds Magical Grav Engines, Mana Beacons, Atmosphere Domes, Oxygen and Mana Turrets. Configure everything in a live-searchable 6-tab Settings Hub.
+[b]Optional Integrations:[/b] VGE 1/2, VPE/VEF, Kure's Class Expansion, HAR, Pawnmorpher, Giddy-Up, Simple Sidearms, Character Editor, Multiplayer, MedPod, Hellsing, Isekai Dungeons and Logging Framework.
+[b]Bundled languages (full 1.7 parity):[/b] English · Русский · 简体中文 · 日本語 · Español · Português · Português (Brasil) · Українська.
 
 [h2]Important · RimWorld 1.7[/h2]
 Requires: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077]Harmony[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3312959701]JecsLite[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833946439]RWoM Core[/url]
 Optional adapters: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3833946677]RWoM Integrations[/url]. Install matching package releases; load Integrations after Content and its target mods. Do not combine JecsLite with original JecsTools.
 
-Beta progression is off by default; changing it requires a restart. Keep save backups. DLC is only needed for its features; space content requires Odyssey. Keep Integrations enabled on VGE saves that use its components.
+Class Progression 2.0 and Multi-Classing limits (1–6 classes per pawn) can be configured in Mod Settings; restarting is required after switching progression mode. Keep save backups. DLC is only needed for its features; space content requires Odyssey. Keep Integrations enabled on VGE saves that use its components.
 
 [b]Compatibility:[/b] Multiplayer coverage varies by ability/mod setup. Full CE compatibility is unverified, including Techno Weapon and Super Soldier specializations. ISEKAI RPG LEVELING's tested name gate does not recognize this fork.
 

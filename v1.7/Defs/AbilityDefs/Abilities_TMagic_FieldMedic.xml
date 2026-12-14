@@ -6,7 +6,7 @@
     <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_MedicalSupply</defName>
         <label>Resupply</label>
-        <uiIconPath>UI/bloodgift</uiIconPath>
+        <uiIconPath>UI/tm_medicalsupply</uiIconPath>
         <description>Resupply the Field Medic's medical supplies.
 
 The Field Medic will use one item from target stockpile and convert it into personal medical supplies he can use to fuel his abilities.
@@ -162,7 +162,7 @@ The Field Medic gains increased base movement speed, tending speed and tending q
 	<TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_CombatDrugs</defName>
         <label>Combat Drugs</label>
-        <uiIconPath>UI/bloodgift</uiIconPath> 
+        <uiIconPath>UI/tm_combatdrugs</uiIconPath> 
         <description>Gives combat drugs to an ally
 
 The Field Medic throws a syringe of improvised combat drugs to an ally.

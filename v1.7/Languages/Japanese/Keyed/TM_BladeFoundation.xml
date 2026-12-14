@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadBladeFocus>「剣への集中」を学ぶ ― 近接戦闘力が向上する代わりに射撃命中率と作業速度が低下（恒久）</TM_ReadBladeFocus>
+  <TM_ReadBladeMemory>「刃の記憶」を学ぶ ― 標的を切り替えた際に追加ダメージ（恒久）</TM_ReadBladeMemory>
+  <TM_BladeMemoryName>刃の記憶</TM_BladeMemoryName>
+  <TM_BladeMemoryTraining>隣接する別の敵へ標的を切り替えた直後の近接武器攻撃で、主ダメージが2%増加します。鍛錬により1ランクごとに+2%ポイント増加し、最大10%に達します（6秒に1回発動）。</TM_BladeMemoryTraining>
+</LanguageData>

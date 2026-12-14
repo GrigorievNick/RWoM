@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerServiceOpen>开启勤务通道</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>信件揭示了通往厨房的路线。在图书馆的空旷处开辟通道，或定位已开启的入口。勤务层有两名敌对的石仆看守，进入前请做好准备。重复开启不会重置该楼层或刷新战利品。</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>通道需要在图书馆中央走廊附近留出 3×3 的空地。请腾出空间后再试。</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>未曾开席的晚宴</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>两名石仆仍在看守厨房。它们收到的最后一道命令是：晚宴开始前不得放任何人入内。返回通道依然敞开，必要时可先行撤退整备。
+
+击败两名守卫，然后前往东南房间调查管家的账册。修缮厨房与宴会厅，接收东北储藏室中的物资。被击败的守卫与战利品不会刷新。</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>请先制服敌对的石仆，再调查账册。</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>这场最后的晚宴原本是为索回圣物的使节准备的，桌上摆好了十二副餐具。塔主下令在收到他的信号前锁死厨房，然而信号终究没有到来。
+
+账册里夹着一纸手令：“严禁端上任何来自温室的食材。根须已经侵入补给水道，在切断源头之前切勿砍伐它们。”
+
+守卫已被解除。现在你可以修缮并使用厨房与储藏室了。账册暗示厨房后方还连着一座温室，那条路线属于后续章节，目前尚无法开启。</TM_TowerKitchenStory>
+</LanguageData>

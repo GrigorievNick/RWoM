@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_BladeSevenSteps.label>七歩の型</TM_Bridge_BladeSevenSteps.label>
+  <TM_Bridge_BladeSevenSteps.description>最大12セルの通行可能な直線ルートを選択する。5秒の準備の後、最大14秒かけてルートを踏破する。最大3体の敵に武器ダメージ55%の近接攻撃を最大7回（敵1体につき最大3回）繰り出す。型の最中は受けるダメージが15%増加し、終了後6秒間は移動速度が20%低下する。消費スタミナ：60%、クールダウン：2日。準備を中断するとスタミナを6%消費し、短いクールダウンが発生する。</TM_Bridge_BladeSevenSteps.description>
+</LanguageData>

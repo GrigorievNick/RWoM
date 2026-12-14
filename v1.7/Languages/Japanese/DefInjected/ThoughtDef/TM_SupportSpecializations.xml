@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardRestBalladTD.stages.0.label>安らぎのバラード</TM_BardRestBalladTD.stages.0.label>
+  <TM_BardRestBalladTD.stages.0.description>あの優しい旋律のおかげで、肩の緊張がすっと抜けた。</TM_BardRestBalladTD.stages.0.description>
+  <TM_BardCaptiveSongTD.stages.0.label>慰めの演奏</TM_BardCaptiveSongTD.stages.0.label>
+  <TM_BardCaptiveSongTD.stages.0.description>こんな場所にいても、故郷や優しさを思い出させてくれる音楽を奏でてくれた人がいた。</TM_BardCaptiveSongTD.stages.0.description>
+  <TM_PriestReliefTD.stages.0.label>慈悲の祈り</TM_PriestReliefTD.stages.0.label>
+  <TM_PriestReliefTD.stages.0.description>温かい光が吐き気を和らげ、呼吸を落ち着かせてくれた。</TM_PriestReliefTD.stages.0.description>
+  <TM_EmpathSoothingTD.stages.0.label>共感の静穏</TM_EmpathSoothingTD.stages.0.label>
+  <TM_EmpathSoothingTD.stages.0.description>誰かが心の中の嵐を抜けて手を差し伸べ、私を自分自身へと引き戻してくれた。</TM_EmpathSoothingTD.stages.0.description>
+  <TM_EmpathBurdenLiftedTD.stages.0.label>分かち合われ軽くなった悲しみ</TM_EmpathBurdenLiftedTD.stages.0.label>
+  <TM_EmpathBurdenLiftedTD.stages.0.description>一人では抱えきれないほど重かった悲しみを、エンパスが一緒に背負ってくれた。</TM_EmpathBurdenLiftedTD.stages.0.description>
+  <TM_EmpathSharedBurdenTD.stages.0.label>他者の悲しみを背負う</TM_EmpathSharedBurdenTD.stages.0.label>
+  <TM_EmpathSharedBurdenTD.stages.0.description>あの人がまた息をつけるよう、心の痛みの欠片を自分の身に引き受けた。</TM_EmpathSharedBurdenTD.stages.0.description>
+  <TM_ApothecaryTeaTD.stages.0.label>温かい薬草茶</TM_ApothecaryTeaTD.stages.0.label>
+  <TM_ApothecaryTeaTD.stages.0.description>香り高い薬師のお茶が、体の芯から温めてくれた。</TM_ApothecaryTeaTD.stages.0.description>
+</LanguageData>

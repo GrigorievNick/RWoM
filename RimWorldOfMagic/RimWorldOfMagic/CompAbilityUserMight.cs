@@ -134,7 +134,7 @@ namespace TorannMagic
             return new Command_Toggle {
                 defaultLabel=(label+(on?"Enabled":"Disabled")).Translate(),
                 defaultDesc=(mind?"TM_MindAttackToggleDesc":"TM_AugmentationsToggleDesc").Translate(),
-                Order=mind?-89:-90,icon=ContentFinder<Texture2D>.Get("UI/"+image+(on?"":"_off"),true),
+                Order=mind?-89:-90,icon=TMAbilityIconTheme.GetUiTexture("UI/"+image+(on?"":"_off"),true),
                 isActive=Enabled,toggleAction=activate
             };
         }
@@ -146,7 +146,7 @@ namespace TorannMagic
                 defaultLabel = (useCleaveToggle ? "TM_CleaveEnabled" : "TM_CleaveDisabled").Translate(),
                 defaultDesc = "TM_CleaveToggleDesc".Translate(),
                 Order = -90,
-                icon = ContentFinder<Texture2D>.Get(useCleaveToggle ? "UI/cleave" : "UI/cleavetoggle_off", true),
+                icon = TMAbilityIconTheme.GetUiTexture(useCleaveToggle ? "UI/cleave" : "UI/cleavetoggle_off", true),
                 isActive = () => useCleaveToggle,
                 toggleAction = action
             };
@@ -166,7 +166,7 @@ namespace TorannMagic
             return new Command_Toggle {
                 defaultLabel=(useCQCToggle?"TM_CQCEnabled":"TM_CQCDisabled").Translate(),
                 defaultDesc="TM_CQCToggleDesc".Translate(), Order=-90,
-                icon=ContentFinder<Texture2D>.Get("UI/cqc",true),
+                icon=TMAbilityIconTheme.GetUiTexture("UI/cqc",true),
                 isActive=()=>useCQCToggle,toggleAction=action
             };
         }
@@ -487,8 +487,8 @@ namespace TorannMagic
                                 }
                                 else if (ModOptions.Settings.Instance.AICasting)
                                 {
-                                    float tickMult = ModOptions.Settings.Instance.AIAggressiveCasting ? 1f : 2f;
-                                    this.autocastTick = Find.TickManager.TicksGame + (int)(Rand.Range(.75f * ModOptions.Settings.Instance.autocastEvaluationFrequency, 1.25f * ModOptions.Settings.Instance.autocastEvaluationFrequency) * tickMult);
+                                    float tickMult = (ModOptions.Settings.Instance.AIAggressiveCasting ? 1f : 2f) * Compatibility.AbilityTiming.AICombatCadenceFactor;
+                                    this.autocastTick = Find.TickManager.TicksGame + Mathf.Max(45, (int)(Rand.Range(.75f * ModOptions.Settings.Instance.autocastEvaluationFrequency, 1.25f * ModOptions.Settings.Instance.autocastEvaluationFrequency) * tickMult));
                                     if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out _))
                                     {
                                         AutoCast.AutoCastContext.SelectionRestoreAllowed = false;
@@ -500,7 +500,7 @@ namespace TorannMagic
                         }
                         if (AutoCast.TM_AutocastCombat.RequiresCombat(this.Pawn) && ModOptions.Settings.Instance.AICasting && ModOptions.Settings.Instance.AIAggressiveCasting && Find.TickManager.TicksGame > this.nextAICastAttemptTick) //Aggressive AI Casting
                         {
-                            this.nextAICastAttemptTick = Find.TickManager.TicksGame + Rand.Range(300, 500);
+                            this.nextAICastAttemptTick = Find.TickManager.TicksGame + Mathf.Max(75, Mathf.RoundToInt(Rand.Range(300, 500) * Compatibility.AbilityTiming.AICombatCadenceFactor));
                             if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out _) && this.Pawn.jobs != null && !AutoCast.TM_AutocastCombat.IsAbilityJob(this.Pawn.CurJob))
                             {
                                 IEnumerable<AbilityUserAIProfileDef> enumerable = this.Pawn.EligibleAIProfiles();
@@ -835,7 +835,7 @@ namespace TorannMagic
 
         public void LevelUp(bool hideNotification = false)
         {
-            if (!this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer))
+            if (!TM_Calc.IsCrossClass(this.Pawn, false))
             {
                 if (this.MightUserLevel < (this.customClass?.maxFighterLevel ?? 200))
                 {
@@ -1305,65 +1305,73 @@ namespace TorannMagic
             }
             else
             {
+                bool syncScrollOwners = this.MightData != null && !this.MightData.EditorSkillsConfigured;
+                void RestoreScrollSkill(TMAbilityDef baseDef, MightPower explicitOwner = null)
+                {
+                    if (baseDef == null) return;
+                    MightPower owner = explicitOwner ?? this.MightData?.ReturnMatchingMightPower(baseDef);
+                    if (syncScrollOwners && owner != null) owner.learned = true;
+                    TMAbilityDef activeDef = owner?.abilityDef as TMAbilityDef ?? baseDef;
+                    if (owner?.TMabilityDefs != null)
+                    {
+                        for (int k = 0; k < owner.TMabilityDefs.Count; k++)
+                        {
+                            if (owner.TMabilityDefs[k] != null && owner.TMabilityDefs[k] != activeDef)
+                                this.RemovePawnAbility(owner.TMabilityDefs[k]);
+                        }
+                    }
+                    this.RemovePawnAbility(activeDef);
+                    this.AddPawnAbility(activeDef);
+                }
+
                 if (this.skill_Sprint == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.Gladiator))
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_Sprint);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_Sprint);
+                    var sprintOwner = this.MightData?.MightPowersG?.FirstOrDefault(p => p?.TMabilityDefs?.Contains(TorannMagicDefOf.TM_Sprint) == true);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_Sprint, sprintOwner);
                 }
                 if (this.skill_GearRepair == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_GearRepair);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_GearRepair);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_GearRepair);
                 }
                 if (this.skill_InnerHealing == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_InnerHealing);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_InnerHealing);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_InnerHealing);
                 }
                 if (this.skill_StrongBack == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_StrongBack);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_StrongBack);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_StrongBack);
                 }
                 if (this.skill_HeavyBlow == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_HeavyBlow);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_HeavyBlow);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_HeavyBlow);
                 }
                 if (this.skill_ThickSkin == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_ThickSkin);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_ThickSkin);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_ThickSkin);
                 }
                 if (this.skill_FightersFocus == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_FightersFocus);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_FightersFocus);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_FightersFocus);
                 }
                 if (this.skill_Teach == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_TeachMight);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_TeachMight);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_TeachMight);
                 }
                 if (this.skill_ThrowingKnife == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_ThrowingKnife);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_ThrowingKnife);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_ThrowingKnife);
                 }
                 if (this.skill_BurningFury == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_BurningFury);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_BurningFury);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_BurningFury);
                 }
                 if (this.skill_PommelStrike == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_PommelStrike);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_PommelStrike);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_PommelStrike);
                 }
                 if (this.skill_TempestStrike == true)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_TempestStrike);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_TempestStrike);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_TempestStrike);
                 }
                 if (this.skill_Legion == true)
                 {
@@ -1375,28 +1383,23 @@ namespace TorannMagic
                 }
                 if (this.skill_PistolWhip)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_PistolWhip);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_PistolWhip);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_PistolWhip);
                 }
                 if (this.skill_SuppressingFire)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_SuppressingFire);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_SuppressingFire);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_SuppressingFire);
                 }
                 if (this.skill_Mk203GL)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_Mk203GL);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_Mk203GL);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_Mk203GL);
                 }
                 if (this.skill_Buckshot)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_Buckshot);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_Buckshot);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_Buckshot);
                 }
                 if (this.skill_BreachingCharge)
                 {
-                    this.RemovePawnAbility(TorannMagicDefOf.TM_BreachingCharge);
-                    this.AddPawnAbility(TorannMagicDefOf.TM_BreachingCharge);
+                    RestoreScrollSkill(TorannMagicDefOf.TM_BreachingCharge);
                 }
                 if (this.IsMightUser && this.MightData.MightPowersCustomAll != null && this.MightData.MightPowersCustomAll.Count > 0)
                 {
@@ -4679,6 +4682,10 @@ namespace TorannMagic
 
             //finalize
             this.maxSP = Mathf.Clamp(1 + _maxSP, 0f, 5f);
+            if (physicalBody && this.Stamina != null && this.Stamina.CurLevel > this.maxSP)
+            {
+                this.Stamina.CurLevel = this.maxSP;
+            }
             this.spRegenRate = 1f + _spRegenRate;
             this.coolDown = Mathf.Clamp(1f + _coolDown, .25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
@@ -5525,6 +5532,8 @@ namespace TorannMagic
         }
 
         private Dictionary<string, Command> gizmoCommands = new Dictionary<string, Command>();
+        internal void ClearGizmoCommandCache() => gizmoCommands?.Clear();
+
         public Command GetGizmoCommands(string key)
         {
             if (key=="psiAugmentation") return MakePsionicToggle(false,TogglePsionicAugmentation);
@@ -5544,7 +5553,7 @@ namespace TorannMagic
                         Order = 52,
                         defaultLabel = TM_TextPool.TM_PromoteWayfarer,
                         defaultDesc = TM_TextPool.TM_PromoteWayfarerDesc,
-                        icon = ContentFinder<Texture2D>.Get("UI/wayfarer", true),
+                        icon = TMAbilityIconTheme.GetUiTexture("UI/wayfarer", true),
                     };
                     gizmoCommands.Add(key, itemWayfarer);
                 }
@@ -5568,7 +5577,7 @@ namespace TorannMagic
                         defaultLabel = label,
                         defaultDesc = desc,
                         Order = -90,
-                        icon = ContentFinder<Texture2D>.Get("UI/" + toggle, true),
+                        icon = TMAbilityIconTheme.GetUiTexture("UI/" + toggle, true),
                         isActive = (() => this.useCQCToggle),
                         toggleAction = ToggleCQC
                     };

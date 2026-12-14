@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfEmpathy.label>破れた手稿：エンパス</Torn_BookOfEmpathy.label>
+  <Torn_BookOfEmpathy.description>新たなメイジに共感とマインドキラーの手ほどきを授ける。読むと基礎段階の入門が完了し、手稿は消費される。</Torn_BookOfEmpathy.description>
+  <Torn_BookOfEmpathy.comps.1.useLabel>{0_label}を読む</Torn_BookOfEmpathy.comps.1.useLabel>
+  <BookOfEmpathy.label>秘術の典籍：エンパス</BookOfEmpathy.label>
+  <BookOfEmpathy.description>基礎の試練を修めたエンパスに抑圧のオーラを伝授する。読むと熟達段階の入門が完了し、典籍は消費される。</BookOfEmpathy.description>
+  <BookOfEmpathy.comps.1.useLabel>{0_label}を読む</BookOfEmpathy.comps.1.useLabel>
+  <TM_MasterTomeEmpath.label>達人の典籍：エンパス</TM_MasterTomeEmpath.label>
+  <TM_MasterTomeEmpath.description>達人の試練を修めたエンパスに情熱の刈り取りと派生アビリティである情熱の鼓舞を伝授する。読むと達人段階の入門が完了し、典籍は消費される。トレーダーやクエスト報酬から入手可能。同じ学派の昇華したメイジはこの典籍を筆写できる。</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.comps.1.useLabel>{0_label}を読む</TM_MasterTomeEmpath.comps.1.useLabel>
+</LanguageData>

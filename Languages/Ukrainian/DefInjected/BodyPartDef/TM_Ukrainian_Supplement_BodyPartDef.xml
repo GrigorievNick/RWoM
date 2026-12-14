@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Silk_SlotA.label>шовкове ядро (а)</Silk_SlotA.label>
+  <Silk_SlotB.label>шовкове ядро (б)</Silk_SlotB.label>
+  <Straw_Core.label>ядро солом'яного голема</Straw_Core.label>
+  <Straw_Face.label>обличчя</Straw_Face.label>
+  <Straw_SlotA.label>солом'яне ядро (а)</Straw_SlotA.label>
+  <Straw_SlotB.label>солом'яне ядро (б)</Straw_SlotB.label>
+  <TM_Silk_Core.label>магічне ядро</TM_Silk_Core.label>
+  <TM_Wood_Back.label>спинна пластина</TM_Wood_Back.label>
+  <TM_Wood_Base.label>рухома основа</TM_Wood_Base.label>
+  <TM_Wood_Body.label>корпус</TM_Wood_Body.label>
+  <TM_Wood_Chest.label>нагрудна пластина</TM_Wood_Chest.label>
+  <TM_Wood_Core.label>магічне ядро</TM_Wood_Core.label>
+  <TM_Wood_Focus.label>джерело свідомості</TM_Wood_Focus.label>
+  <TM_Wood_Manipulator.label>силовий проєктор</TM_Wood_Manipulator.label>
+  <TM_Wood_Reserves.label>резерви енергії</TM_Wood_Reserves.label>
+  <Wood_SlotA.label>дерев'яне ядро (а)</Wood_SlotA.label>
+  <Wood_SlotB.label>дерев'яне ядро (б)</Wood_SlotB.label>
+</LanguageData>

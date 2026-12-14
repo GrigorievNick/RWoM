@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RefineMagofuel.label>マゴ燃料を精製 x100</TM_RefineMagofuel.label>
+  <TM_RefineMagofuel.description>バイオ燃料精製装置で化合燃料100にマギサイト50を融合させ、マゴ燃料100を精製します。知力スキル4が必要です。マナは消費しません。</TM_RefineMagofuel.description>
+  <TM_RefineMagofuel.jobString>マゴ燃料を精製中。</TM_RefineMagofuel.jobString>
+</LanguageData>

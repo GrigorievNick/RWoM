@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>労働のリズム</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>近くのバードが奏でる軽快な作業の律動。手先と足取りを揃え、労働と建築を加速させる。</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>安息のバラード</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>張り詰めた神経を解きほぐし、休息を深め、病からの回復を助ける穏やかな旋律。</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>射手の行進曲</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>戦歌に織り込まれた歯切れ良い武のテンポ。狙いを安定させ、足運びを軽快にする。</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>不屈の賛歌</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>戦歌に織り込まれた力強い防衛の合唱。痛みと敵の打撃に耐える持久力を鍛え上げる。</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>クレッシェンドの決意</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>戦歌の轟くフィナーレに鼓舞され、痛みや動揺、敵の猛攻を跳ね除けている。</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>銀舌の使節</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>外交演奏を経て堂々たる魅力を纏い、より有利な取引や交渉を引き出せる状態。</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>聖なる護符：生命</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>プリーストが維持する聖光の守護印。傷の回復を早め、重傷または致命傷となる一撃を一度迎撃して大量出血を封じる。</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>聖なる護符：清浄</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>プリーストが維持する聖光の浄化印。感染症、疾病、毒素の曝露から肉体を守る。</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>救済の恩寵</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>『聖なる護符：生命』が重い一撃を吸収した後に残る余光。痛みを和らげ、失血を抑える。</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>聖別された大地</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>プリーストの治癒の魔法陣の中に立ち、痛みの緩和、出血の抑制、免疫力の強化を受けている。</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>聖なる戒め</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>聖別された大地の中で聖なる光に阻まれ、力が削がれている。</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>慈悲の安らぎ</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>プリーストの慈悲の祈りに癒やされ、病苦や禁断症状の痛みが和らぎ回復が早まっている。</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>灯された情熱</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>エンパスの導きに触発されて一時的な情熱が目覚め、スキルの習熟が加速している。</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>共生の奔流</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>繋がったエンパスから送り込まれた意志力の奔流により、意識が研ぎ澄まされ痛みが抑えられている。</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>共生の反動</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>致命的な逆流を避けるため深い共生リンクを緊急切断したことで生じた精神的負荷。</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>イージスのルーン</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>エンチャンターが衣服や鎧に織り込んだ防護の秘術ルーン。斬撃・打撲・熱による衝撃を逸らす。</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>秘術の工匠印</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>この作業台に刻まれたエンチャンターのルーンに導かれ、作業、研究、職人の精度が加速している。</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>集中砲火目標</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>敵コマンダーの戦術指示で名指しされ、集中射撃や打撃に対して弱点が晒されている。</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>集中射撃連携</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>コマンダーの目標指示に導かれ、照準精度と目標捕捉速度が高まっている。</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>予防の薬草煎じ茶</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>薬師が淹れた温かい薬草茶によって活力が満ち、免疫力、毒素耐性、悪天候への耐性が高まっている。</TM_ApothecaryInfusionHD.description>
+</LanguageData>

@@ -132,7 +132,7 @@
     <defName>TM_WeatherClearSkies</defName>
     <label>Clear skies</label>
     <description>Dispels local rain, fog, snow, or thunderstorms, and ends active magical rain or fronts. Upgrades grant a tailwind movement boost, disperse hazardous precipitation such as toxic rain, clear nearby gas, and hold clear weather longer. External forced weather is protected.</description>
-    <uiIconPath>UI/whirlwind</uiIconPath>
+    <uiIconPath>UI/tm_weatherclearskies</uiIconPath>
     <manaCost>0.20</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -159,7 +159,7 @@
     <defName>TM_WeatherFertileRain</defName>
     <label>Fertile rain</label>
     <description>Calls eight hours of magical rain and boosts exposed plant growth by 20% (up to 50% with upgrades). Upgrades extend duration, improve outdoor harvest yield, and purge crop blight and outdoor fires. Requires suitable outdoor temperatures.</description>
-    <uiIconPath>UI/rain</uiIconPath>
+    <uiIconPath>UI/tm_weatherfertilerain</uiIconPath>
     <manaCost>0.35</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -186,7 +186,7 @@
     <defName>TM_WeatherWarmFront</defName>
     <label>Warm front</label>
     <description>Raises outdoor map temperature by 8 °C (up to 20 °C with upgrades, plus extra shielding during a cold snap) for eight hours. Replaces an active cool front; recasting an active warm front or using Dismiss Front returns temperature to neutral. Upgrades extend duration and boost allied outdoor work and movement speed.</description>
-    <uiIconPath>UI/sunfire</uiIconPath>
+    <uiIconPath>UI/tm_weatherwarmfront</uiIconPath>
     <manaCost>0.40</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -213,7 +213,7 @@
     <defName>TM_WeatherCoolFront</defName>
     <label>Cool front</label>
     <description>Lowers outdoor map temperature by 8 °C (up to 20 °C with upgrades, plus extra shielding during a heat wave) for eight hours. Replaces an active warm front; recasting an active cool front or using Dismiss Front returns temperature to neutral. Upgrades extend duration and buffet outdoor enemies with a chilling headwind that slows movement and degrades ranged accuracy.</description>
-    <uiIconPath>UI/blizzard</uiIconPath>
+    <uiIconPath>UI/tm_weathercoolfront</uiIconPath>
     <manaCost>0.40</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -240,7 +240,7 @@
     <defName>TM_WeatherDisperseFallout</defName>
     <label>Disperse fallout</label>
     <description>Halves the time remaining on local toxic fallout, leaving at least six hours at base level. Power upgrades cut up to 80% of remaining time and finish off conditions with 12 hours or less left; Versatility upgrades expand dispersal to local cold snaps, heat waves, volcanic winters, flashstorms, and natural atmospheric hazards. World-wide, causer-bound, and quest conditions remain protected.</description>
-    <uiIconPath>UI/purify</uiIconPath>
+    <uiIconPath>UI/tm_weatherdispersefallout</uiIconPath>
     <manaCost>0.60</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -267,7 +267,7 @@
     <defName>TM_WeatherAurora</defName>
     <label>Aurora</label>
     <description>Summons a radiant aurora over this map for eight hours, granting the aurora mood bonus. Power upgrades infuse the sky with arcane brilliance that accelerates allied mage mana regeneration and class XP gain; Versatility widens the casting window from night into twilight or daytime and dazzles outdoor enemies.</description>
-    <uiIconPath>UI/rayoflight</uiIconPath>
+    <uiIconPath>UI/tm_weatheraurora</uiIconPath>
     <manaCost>0.50</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>
@@ -294,7 +294,7 @@
     <defName>TM_WeatherSovereignSky</defName>
     <label>Sovereign sky</label>
     <description>Ascended atmospheric working: immediately purges an active non-quest, non-causer local atmospheric calamity (including permanent natural fallout, volcanic winter, cold snap, or heat wave) and establishes a 16-hour Sanctuary Sky that moderates outdoor temperatures toward 21 °C, accelerates exposed crop growth, purges blight, and empowers allied mages.</description>
-    <uiIconPath>UI/sunlight</uiIconPath>
+    <uiIconPath>UI/tm_weathersovereignsky</uiIconPath>
     <manaCost>0.75</manaCost>
     <efficiencyReductionPercent>0.10</efficiencyReductionPercent>
     <canCopy>false</canCopy>

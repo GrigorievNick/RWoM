@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Caravan_Arcane_Basic.label>秘術品収集商</Caravan_Arcane_Basic.label>
+  <TM_AssassinGuild_Base.label>ギルド補給商</TM_AssassinGuild_Base.label>
+  <TM_AssassinGuild_Caravan.label>ギルド補給商</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>ギルド補給商</TM_AssassinGuild_Visitor.label>
+  <TM_DarkCoven_Base.label>結社の触媒商人</TM_DarkCoven_Base.label>
+  <TM_DarkCoven_Caravan.label>結社の触媒商人</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>結社の触媒商人</TM_DarkCoven_Visitor.label>
+  <TM_WarriorOrder_Base.label>戦士団の補給係</TM_WarriorOrder_Base.label>
+  <TM_WarriorOrder_Caravan.label>戦士団の補給係</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>戦士団の補給係</TM_WarriorOrder_Visitor.label>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerServiceOpen>Abrir passagem de serviço</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>A carta revela uma rota para as cozinhas. Crie uma passagem em uma área livre da biblioteca ou localize a existente. Dois servos de pedra hostis guardam o andar de serviço: prepare-se antes de entrar. Reabrir nunca redefine o andar nem seus saques.</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>A passagem precisa de um espaço livre de 3×3 perto do corredor central da biblioteca. Libere algum espaço e tente novamente.</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>O banquete que nunca começou</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>Dois servos de pedra ainda guardam as cozinhas. Sua última ordem foi não deixar ninguém entrar até que o banquete começasse. A passagem de retorno continua aberta: recue e prepare-se se necessário.\n\nDesative ambos os guardas e depois investigue o livro-razão do mordomo na sala sudeste. Restaure as cozinhas e o salão de banquetes; reivindique as provisões nos depósitos a nordeste. Guardas derrotados e saques não reaparecem.</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>Desative os servos de pedra hostis antes de estudar o livro-razão.</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>O último banquete foi preparado para emissários que exigiam a devolução de uma relíquia. Doze lugares foram postos à mesa. O guardião ordenou que as cozinhas ficassem trancadas até o seu sinal. O sinal nunca veio.\n\nUma ordem está guardada dentro do livro-razão: «Não sirvam nada do conservatório. Suas raízes alcançaram os canais de suprimento. Não as cortem antes de deter a origem.»\n\nOs guardas estão desativados. Você pode restaurar e usar as cozinhas e os depósitos. O livro-razão menciona um conservatório além das cozinhas. Essa rota pertence a um capítulo futuro e ainda não pode ser aberta.</TM_TowerKitchenStory>
+</LanguageData>

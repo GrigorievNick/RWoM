@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicApparel.label>魔法の衣服</TM_MagicApparel.label>
+  <TM_MagicArtifacts.label>魔法のアーティファクト</TM_MagicArtifacts.label>
+  <TM_MagicEquipment.label>魔法の装備</TM_MagicEquipment.label>
+  <TM_MagicItems.label>魔法アイテム</TM_MagicItems.label>
+  <TM_MagicWeapons.label>魔法の武器</TM_MagicWeapons.label>
+  <TM_MagicWeaponsFoci.label>魔導触媒</TM_MagicWeaponsFoci.label>
+  <TM_MagicWeaponsMelee.label>近接</TM_MagicWeaponsMelee.label>
+  <TM_MagicWeaponsRanged.label>遠距離</TM_MagicWeaponsRanged.label>
+  <TM_Magicyte.label>精製マジサイト</TM_Magicyte.label>
+  <TM_Scrolls.label>巻物</TM_Scrolls.label>
+  <TM_SkillBooks.label>技能書</TM_SkillBooks.label>
+</LanguageData>

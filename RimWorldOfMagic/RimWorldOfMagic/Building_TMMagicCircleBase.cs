@@ -393,6 +393,26 @@ namespace TorannMagic
             {
                 //rotate magic circle (draw) and do effects until job is complete
                 this.activeDuration--;
+                if (this.Map != null && (Find.TickManager.TicksGame % 15 == 0))
+                {
+                    var flow = AetherFlow.MapComponent_AetherFlow.For(this.Map);
+                    if (flow != null)
+                    {
+                        IntVec3 cCenter = GetCircleCenter;
+                        float eff = flow.EvaluateOrConsumeStructureAetherFactor(cCenter, 0.04f);
+                        if (eff >= 1.25f && this.activeDuration > 2)
+                        {
+                            // High-aether sanctums & Leyline Confluences accelerate active circle ritual channeling!
+                            int bonusTicks = eff >= 1.55f ? 3 : 2;
+                            this.activeDuration = Mathf.Max(1, this.activeDuration - bonusTicks);
+                        }
+                        // Swirl ambient mana currents inward toward the active ritual center
+                        foreach (IntVec3 adj in GenAdj.CardinalDirections)
+                        {
+                            flow.InjectAetherAt(cCenter + adj * 2, 0f, -1, 0f, -adj.x * 0.14f, -adj.z * 0.14f);
+                        }
+                    }
+                }
                 if(this.nextCircleEffect <= Find.TickManager.TicksGame)
                 {
                     Vector3 rndPos = GetCircleCenter.ToVector3Shifted();
@@ -1301,6 +1321,15 @@ namespace TorannMagic
             if (bonuses.Count > 0)
             {
                 sb.AppendLine($"{Golems.GolemComponentOrderPlanner.Tr("TM_CircleInspect_MaterialBonus", "Material resonance")}: {string.Join(", ", bonuses)}");
+            }
+
+            if (Spawned && Map != null)
+            {
+                var flow = AetherFlow.MapComponent_AetherFlow.For(Map);
+                if (flow != null && flow.PreviewStructureAetherFactor(GetCircleCenter, out int aetherPct, out float aetherEff))
+                {
+                    sb.AppendLine("TM_AetherStructureInspect".Translate(aetherPct, aetherEff.ToString("F2")));
+                }
             }
 
             if (BillStack != null && BillStack.Count > 0)

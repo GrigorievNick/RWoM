@@ -5,7 +5,7 @@
     <label>Summon Minion</label>
     <description>Summons minions to assist in daily tasks.</description>
     <spellId>rwom.tm_summonminion</spellId>
-    <iconPath>PawnKind/minion_south</iconPath>
+    <iconPath>UI/tm_summonminion</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>

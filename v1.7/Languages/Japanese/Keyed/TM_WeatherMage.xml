@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>「晴天祈願」と「豊穣の雨」を両方とも成功させてから、天候魔術師の完全版教本を読んでください。</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>「温暖前線」と「寒冷前線」を両方とも成功させてから、達人の書を読んでください。</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>現在のマップ環境条件によりこの呪文は使用できません。</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>詠唱成功した呪文 {0}/2</TM_ProgressionWeatherTrialProgress>
+  <TM_ProgressionWeatherAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、気圧同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionWeatherAttunementHint>
+  <TM_ProgressionWeatherAttunementAction>天候魔術師同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionWeatherAttunementAction>
+  <TM_ProgressionWeatherAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionWeatherAttunementNeedsOffering>
+  <TM_ProgressionWeatherAscensionRequirements>「達人」段階の天候魔術師、大魔法陣、および「秘術の洞察の宝玉」1個が必要です。儀式にはゲーム内時間で1時間かかり、完了時に宝玉を消費して「蒼穹の覇権（ソヴリン・スカイ）」を解放し、天候魔術の達人の書を書写できるようになります。</TM_ProgressionWeatherAscensionRequirements>
+  <TM_ProgressionWeatherAscensionAction>天候魔術師として昇華する</TM_ProgressionWeatherAscensionAction>
+  <TM_ProgressionWeatherAscensionNeedsOffering>「秘術の洞察の宝玉」が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionWeatherAscensionNeedsOffering>
+  <TM_WeatherDismissFrontLabel>魔法前線を解除</TM_WeatherDismissFrontLabel>
+  <TM_WeatherDismissFrontDesc>展開中の「{0}」（{1} °C）を解除し、このマップの屋外気温を通常状態へ戻します。</TM_WeatherDismissFrontDesc>
+  <TM_WeatherFrontDismissed>{0}は魔法前線を霧散させ、自然な気流を取り戻しました。</TM_WeatherFrontDismissed>
+  <TM_WeatherFrontIntensityLabel>前線強度: {0} °C</TM_WeatherFrontIntensityLabel>
+  <TM_WeatherFrontIntensityDesc>展開中の「{0}」（{1} °C）の気温変化幅をマナ消費やクールダウンなしで調整します。威力ランクを上げるとより強力な段階が解放され、穏やかな季節調整（±4 / ±8 °C）も引き続き自由に選択できます。</TM_WeatherFrontIntensityDesc>
+  <TM_WeatherFrontTuned>{0}は「{1}」を {2} °C に調整しました。</TM_WeatherFrontTuned>
+  <TM_WeatherFrontTier_0>微弱</TM_WeatherFrontTier_0>
+  <TM_WeatherFrontTier_1>標準</TM_WeatherFrontTier_1>
+  <TM_WeatherFrontTier_2>強化</TM_WeatherFrontTier_2>
+  <TM_WeatherFrontTier_3>強力</TM_WeatherFrontTier_3>
+  <TM_WeatherFrontTier_4>最大出力</TM_WeatherFrontTier_4>
+  <TM_WeatherSovereignPurged>{0}は「蒼穹の覇権」を発動し、「{1}」を浄化しました。</TM_WeatherSovereignPurged>
+  <TM_WeatherSovereignActivated>{0}はコロニー上空に「聖域の空」を展開しました。</TM_WeatherSovereignActivated>
+  <TM_WeatherClearSkies_pwr>追い風の浄化</TM_WeatherClearSkies_pwr>
+  <TM_WeatherClearSkies_pwr_desc>屋根のない屋外にいる味方に追い風の移動速度バフ（+0.15 / +0.30 / +0.45 セル/秒）を付与します。ランク2以上では有毒な雨など強制イベント以外の危険な降水を吹き払います。</TM_WeatherClearSkies_pwr_desc>
+  <TM_WeatherClearSkies_eff>風力の節約</TM_WeatherClearSkies_eff>
+  <TM_WeatherClearSkies_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減します。</TM_WeatherClearSkies_eff_desc>
+  <TM_WeatherClearSkies_ver>気圧の静穏</TM_WeatherClearSkies_ver>
+  <TM_WeatherClearSkies_ver_desc>晴天の持続時間を延長し（1ランクにつき+6時間）、周囲のガスや煙を吹き払います。</TM_WeatherClearSkies_ver_desc>
+  <TM_WeatherFertileRain_pwr>翠緑の慈雨</TM_WeatherFertileRain_pwr>
+  <TM_WeatherFertileRain_pwr_desc>雨を受ける屋外植物の成長速度ボーナスを +20% から +30% / +40% / +50% へ引き上げます。</TM_WeatherFertileRain_pwr_desc>
+  <TM_WeatherFertileRain_eff>持続する雨雲</TM_WeatherFertileRain_eff>
+  <TM_WeatherFertileRain_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減し、降雨時間を 11時間 / 14時間 / 18時間 へ延長します。</TM_WeatherFertileRain_eff_desc>
+  <TM_WeatherFertileRain_ver>浄化の雨</TM_WeatherFertileRain_ver>
+  <TM_WeatherFertileRain_ver_desc>屋外作物の収穫量を増加させます（+5% / +10% / +15%）。ランク2以上では作物の疫病を浄化し、屋外の火災を鎮めます。</TM_WeatherFertileRain_ver_desc>
+  <TM_WeatherWarmFront_pwr>熱気流の奔流</TM_WeatherWarmFront_pwr>
+  <TM_WeatherWarmFront_pwr_desc>より強力な暖房段階（+12 / +16 / +20 °C、極寒対策時は有効段階ごとにさらに+2 °C）を解放しつつ、「前線強度」ボタンから +4 / +8 °C も自由に選択できるようにします。</TM_WeatherWarmFront_pwr_desc>
+  <TM_WeatherWarmFront_eff>定着した温暖前線</TM_WeatherWarmFront_eff>
+  <TM_WeatherWarmFront_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減し、前線の持続時間を1ランクにつき+4時間延長します。</TM_WeatherWarmFront_eff_desc>
+  <TM_WeatherWarmFront_ver>陽だまりの春風</TM_WeatherWarmFront_ver>
+  <TM_WeatherWarmFront_ver_desc>屋根のない屋外にいる味方の作業速度が +5% / +10% / +15%、移動速度が +0.10 / +0.20 / +0.30 セル/秒上昇します。</TM_WeatherWarmFront_ver_desc>
+  <TM_WeatherCoolFront_pwr>極地の冷気流</TM_WeatherCoolFront_pwr>
+  <TM_WeatherCoolFront_pwr_desc>より強力な冷房段階（-12 / -16 / -20 °C、猛暑対策時は有効段階ごとにさらに-2 °C）を解放しつつ、「前線強度」ボタンから -4 / -8 °C も自由に選択できるようにします。</TM_WeatherCoolFront_pwr_desc>
+  <TM_WeatherCoolFront_eff>定着した寒冷前線</TM_WeatherCoolFront_eff>
+  <TM_WeatherCoolFront_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減し、前線の持続時間を1ランクにつき+4時間延長します。</TM_WeatherCoolFront_eff_desc>
+  <TM_WeatherCoolFront_ver>凍てつく向かい風</TM_WeatherCoolFront_ver>
+  <TM_WeatherCoolFront_ver_desc>屋外の敵に凍える向かい風を浴びせます（移動速度 -0.25 / -0.50 / -0.75 セル/秒、射撃精度 -1.5 / -3.0 / -4.5）。</TM_WeatherCoolFront_ver_desc>
+  <TM_WeatherDisperseFallout_pwr>深層大気浄化</TM_WeatherDisperseFallout_pwr>
+  <TM_WeatherDisperseFallout_pwr_desc>異常気象の残り持続時間をより低い下限まで 60% / 70% / 80% 削減します。ランク3では残り12時間以下の対象異常気象を完全に終了させます。</TM_WeatherDisperseFallout_pwr_desc>
+  <TM_WeatherDisperseFallout_eff>大気魔力誘導</TM_WeatherDisperseFallout_eff>
+  <TM_WeatherDisperseFallout_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減します。</TM_WeatherDisperseFallout_eff_desc>
+  <TM_WeatherDisperseFallout_ver>広域対応波長</TM_WeatherDisperseFallout_ver>
+  <TM_WeatherDisperseFallout_ver_desc>浄化対象を拡大します: ランク1で局地的な寒波・熱波、ランク2で死の灰・火山灰の冬・フラッシュストーム・スモッグ、ランク3であらゆる局地的な自然災害に対応。</TM_WeatherDisperseFallout_ver_desc>
+  <TM_WeatherAurora_pwr>エーテルの輝き</TM_WeatherAurora_pwr>
+  <TM_WeatherAurora_pwr_desc>オーロラ発生中、マップ上の味方魔術師のマナ回復速度が +15% / +30% / +45%、クラス経験値獲得量が +10% / +20% / +30% 上昇します。</TM_WeatherAurora_pwr_desc>
+  <TM_WeatherAurora_eff>久遠のオーロラ</TM_WeatherAurora_eff>
+  <TM_WeatherAurora_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減し、オーロラの持続時間を 11時間 / 14時間 / 18時間 へ延長します。</TM_WeatherAurora_eff_desc>
+  <TM_WeatherAurora_ver>星光の屈折</TM_WeatherAurora_ver>
+  <TM_WeatherAurora_ver_desc>薄明時（ランク1〜2）または昼間（ランク3）でも詠唱可能になります。ランク2以上では味方の精神感応性を高め、屋外にいる敵の照準を眩惑します。</TM_WeatherAurora_ver_desc>
+  <TM_WeatherSovereignSky_pwr>聖域の天蓋</TM_WeatherSovereignSky_pwr>
+  <TM_WeatherSovereignSky_pwr_desc>気温安定化幅を拡大し（21 °C に向かって ±9 / ±12 / ±15 °C 補正）、1ランクごとに作物の成長速度と味方のマナ回復速度を+5%引き上げます。</TM_WeatherSovereignSky_pwr_desc>
+  <TM_WeatherSovereignSky_eff>常世の地平</TM_WeatherSovereignSky_eff>
+  <TM_WeatherSovereignSky_eff_desc>1ランクごとにマナ消費とクールダウンを10%軽減し、「聖域の空」の持続時間を1ランクにつき+6時間延長します。</TM_WeatherSovereignSky_eff_desc>
+  <TM_WeatherSovereignSky_ver>完全なる天象回復</TM_WeatherSovereignSky_ver>
+  <TM_WeatherSovereignSky_ver_desc>疫病浄化と味方魔術師の獲得経験値を強化します（1ランクにつき+5%）。ランク3では1回の詠唱で発生中の局地災害を最大2つまで同時に浄化します。</TM_WeatherSovereignSky_ver_desc>
+</LanguageData>

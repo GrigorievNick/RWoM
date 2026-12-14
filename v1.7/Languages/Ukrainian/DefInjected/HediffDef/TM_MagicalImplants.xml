@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>арканна адаптація імпланта</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>Залишковий резонанс лей-ліній під час зрощення магічно вживленого імпланта з живими нервами й тканинами. На відміну від хірургічного наркозу, пацієнт залишається при повній свідомості та готовий до бою.</TM_ArcaneImplantAdaptationHD.description>
+  <TM_RunicMageArmHD.label>рунна маго-рука</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>Шарнірний протез руки з каналами з магіциту, що стабілізує жести заклять і гасить віддачу зброї.</TM_RunicMageArmHD.description>
+  <TM_AetherMageArmHD.label>ефірна маго-рука</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>Витончений протез руки з манатканини та нефриту, чиї внутрішні нитки лей-ліній прискорюють чаклування, поводження зі зброєю та воїнські удари.</TM_AetherMageArmHD.description>
+  <TM_SovereignMageArmHD.label>суверенна аркаллеум-рука</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>Майстерний протез руки з аркаллеуму, що гуде від резонансу мани. Значно підвищує маніпуляцію, темп заклять і прийомів, силу магії та шанс миттєвого скидання перезаряджання.</TM_SovereignMageArmHD.description>
+  <TM_RunicStriderLegHD.label>рунна нога мандрівника</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>Посилений магіцитом протез ноги, що забезпечує пружний крок і моторну роботу ніг.</TM_RunicStriderLegHD.description>
+  <TM_AetherStriderLegHD.label>ефірна нога мандрівника</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>Арканний протез ноги з амортизацією з манатканини, що полегшує носіння важкої броні, підвищує швидкість бігу та ухилення в ближньому бою.</TM_AetherStriderLegHD.description>
+  <TM_SovereignStriderLegHD.label>суверенна нога мандрівника</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>Підвісний протез ноги з аркаллеуму, що легко ковзає пересіченою місцевістю, підвищуючи швидкість, ухилення, вантажопідйомність та економію витривалості.</TM_SovereignStriderLegHD.description>
+  <TM_ArcaneOculusHD.label>око провидця</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>Грановане кристалічне око з рунами істинного зору. Підвищує влучність стрільби, опір магії та викриває невидимість і тіньові чари поблизу.</TM_ArcaneOculusHD.description>
+  <TM_SovereignOculusHD.label>суверенне око провидця</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>Астральне самоцвітне око, що безпосередньо сприймає течії мани, забезпечуючи чудовий зір, бойову точність, швидше навчання класу та широке поле істинного зору.</TM_SovereignOculusHD.description>
+  <TM_RunicSpineHD.label>рунний хребет</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>Зачарований хребет, що проводить фізичну й псіонічну снагу по всьому тілу, розширюючи запас витривалості та вантажопідйомність.</TM_RunicSpineHD.description>
+  <TM_SovereignSpineHD.label>суверенний лей-хребет</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>Хребтовий каркас з аркаллеуму, що з’єднує кожен нервовий меридіан із містким резервуаром витривалості та мани.</TM_SovereignSpineHD.description>
+  <TM_RunicHeartHD.label>рунне мана-серце</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>Кристалічне штучне серце, що перекачує насичену киснем кров і фонову ману без ризику серцевого нападу.</TM_RunicHeartHD.description>
+  <TM_LeylineHeartHD.label>мана-серце лей-лінії</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>Суверенне серцеве ядро з аркаллеуму, що пульсує в унісон із планетарними лей-лініями. Розширює запас мани, прискорює її відновлення та швидко усуває таємну слабкість.</TM_LeylineHeartHD.description>
+  <TM_AetherLungHD.label>ефірна легеня</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>Дихальний орган із манатканини, що фільтрує повітряні токсини й міазми та зменшує витрату витривалості.</TM_AetherLungHD.description>
+  <TM_AlchemicalLiverHD.label>алхімічна печінка</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>Зачарований орган трансмутації, що нейтралізує токсини в крові, хворобу мани та хімічну толерантність до зілля мани й сиріуму.</TM_AlchemicalLiverHD.description>
+  <TM_PurifierKidneyHD.label>очисна нирка</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>Рунічний орган фільтрації, що зміцнює імунну відповідь проти інфекцій і послаблює ворожі магічні недуги.</TM_PurifierKidneyHD.description>
+</LanguageData>

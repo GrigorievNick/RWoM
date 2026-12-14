@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>死霊の瘴気</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>腐敗した死体や死霊術から漂う冷たい翠灰色の死気。粘性マナ気流に乗って漂い、アンデッドの傷を癒やして死霊術師の回復を高めますが、生者には悪寒を与えます。アニマの恵みと接触すると対消滅します。</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>野生エーテル</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>マナ嵐や高出力の破壊魔法が残す不安定な紫紅の魔力残滓。マナ回復と呪文威力を高めますが、長時間浴びると魔力過負荷を引き起こします。</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>アニマの恵み</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>アニマの木、知識の樹、ポマナ低木、マナ木の彫刻から放たれる青金の生命エッセンス。心を癒やし、マナ回復を高め、濾過格子を自在に通過して死霊の瘴気を浄化します。</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>虚空の靄</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>虚空の異常体や悪魔の門、血・影の儀式から滲み出る深紅の重い靄。闇の学派の術者を強化する一方、一般の入植者には不気味な恐怖を与えます。</TM_Impurity_VoidHaze.description>
+</LanguageData>

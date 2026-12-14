@@ -6,6 +6,7 @@ using RimWorld;
 using TorannMagic.ClassProgression;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace TorannMagic
 {
@@ -349,15 +350,24 @@ namespace TorannMagic
             float descWidth = view.width - 24f - IconSize - 10f;
             float descHeight = PowerDescriptionHeight(power, view.width);
             string title = MagicTitle(power);
-            float headerHeight = PowerHeaderHeight(title, view.width);
+            bool showAutoBtn = CanShowMagicAutocastButton(ability, power);
+            float extraRightW = showAutoBtn ? 64f : 0f;
+            float headerHeight = PowerHeaderHeight(title, view.width, extraRightW);
             bool directClassAccess = HasClassicClassUpgradeAccess(power);
             List<MagicPowerSkill> skills = GetMagicSkills(power, ability, directClassAccess);
             float skillRows = 0f;
             foreach (MagicPowerSkill sk in skills)
             {
-                int displayLevel = MagicSkillDisplayLevel(ability, sk, directClassAccess);
+                int displayLevel = MagicSkillDisplayLevel(ability, sk, directClassAccess) + StagedMagicSkillExtra(ability, sk);
                 int displayMax = MagicSkillDisplayMax(sk, directClassAccess);
                 skillRows += SkillRowHeight(SkillRowText(sk.label, displayLevel, displayMax, sk.desc), view.width - 16f - 50f) + 10f;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ability);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, skills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int dispRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl) + StagedFiniteSkillExtra(finiteId, false, fl);
+                skillRows += SkillRowHeight(FiniteSkillRowText(finiteId, fl, dispRank), view.width - 16f - 50f) + 10f;
             }
             float cardHeight = Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
 
@@ -374,12 +384,26 @@ namespace TorannMagic
             }
 
             float titleX = icon.xMax + 10f;
-            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 178f, headerHeight - 12f),
+            Label(new Rect(titleX, card.y + 8f, Mathf.Max(40f, card.width - (titleX - card.x) - 178f - extraRightW), headerHeight - 12f),
                 title,
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.LabelGold);
 
             Rect action = new Rect(card.xMax - 142f, card.y + 8f, 132f, 24f);
             Rect prevBtn = new Rect(action.x - 28f, card.y + 8f, 24f, 24f);
+            if (showAutoBtn)
+            {
+                Rect autoBtn = new Rect(prevBtn.x - 64f, card.y + 8f, 60f, 24f);
+                bool autoNow = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
+                if (DrawGrimoireAutocastButton(autoBtn, autoNow))
+                {
+                    AutoCast.AutocastPolicy.ToggleAutocast(magic, power);
+                    bool autoNext = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
+                    if (autoNext != autoNow)
+                    {
+                        (autoNext ? SoundDefOf.Checkbox_TurnedOn : SoundDefOf.Checkbox_TurnedOff).PlayOneShotOnCamera();
+                    }
+                }
+            }
             if (Widgets.ButtonText(prevBtn, "▶"))
                 TriggerSpellPreview(ability);
             TooltipHandler.TipRegion(prevBtn, "TM_VfxPreview_Tooltip".CanTranslate() ? "TM_VfxPreview_Tooltip".Translate().ToString() : "Preview ability VFX");
@@ -411,6 +435,29 @@ namespace TorannMagic
                     else TM_SyncedCommands.UpgradeMagicSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
                 else if (powerLearnedNow && displayLevel >= displayMax)
+                {
+                    Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
+                }
+                sy += rowH + 10f;
+            }
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int baseRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl);
+                int stagedExtra = StagedFiniteSkillExtra(finiteId, false, fl);
+                int displayRank = baseRank + stagedExtra;
+                bool ownsOrStaged = ClassProgression.FiniteSkillTrees.Owns(pawn, finiteId) || IsStagedMagicLearned(power);
+                bool canUp = powerLearnedNow && ownsOrStaged && displayRank < 3 && points >= 1;
+                string skillText = FiniteSkillRowText(finiteId, fl, displayRank);
+                float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
+                Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
+                Text.Font = GameFont.Tiny;
+                Label(skillLabel, skillText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
+                if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
+                {
+                    if (planModeActive) StageFiniteSkill(finiteId, false, fl);
+                    else ClassProgression.ProgressionCommands.BuySkill(pawn, finiteId, fl, baseRank);
+                }
+                else if (powerLearnedNow && displayRank >= 3)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -484,7 +531,7 @@ namespace TorannMagic
                 || TM_ClassState.IsIndependentCustomCantrip(magic, power)
                 || chaosSnapshot.Contains(power))
                 return true;
-            List<MagicPower> classGroup = magic.customClass == null ? GetMagicClassGroup() : null;
+            List<MagicPower> classGroup = GetMagicClassGroup();
             if (classGroup != null && classGroup.Contains(power)) return true;
             List<TMAbilityDef> ownDefs = OwnMagicClassDefs();
             return power.TMabilityDefs != null && power.TMabilityDefs.Any(d => d is TMAbilityDef tm && ownDefs.Contains(tm));
@@ -601,12 +648,23 @@ namespace TorannMagic
             float descWidth = view.width - 24f - IconSize - 10f;
             float descHeight = PowerDescriptionHeight(power, view.width);
             string title = MightTitle(power);
-            float headerHeight = PowerHeaderHeight(title, view.width);
+            bool showAutoBtn = CanShowMightAutocastButton(ability, power);
+            float extraRightW = showAutoBtn ? 64f : 0f;
+            float headerHeight = PowerHeaderHeight(title, view.width, extraRightW);
             List<MightPowerSkill> skills = GetMightSkills(ability);
             float skillRows = 0f;
             foreach (MightPowerSkill sk in skills)
             {
-                skillRows += SkillRowHeight(MightSkillRow(ability, sk), view.width - 16f - 50f) + 10f;
+                int stagedExtra = StagedMightSkillExtra(ability, sk);
+                string rowText = stagedExtra > 0 ? MightSkillRow(ability, sk) + $" (+{stagedExtra})" : MightSkillRow(ability, sk);
+                skillRows += SkillRowHeight(rowText, view.width - 16f - 50f) + 10f;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ability);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, skills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int dispRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl) + StagedFiniteSkillExtra(finiteId, true, fl);
+                skillRows += SkillRowHeight(FiniteSkillRowText(finiteId, fl, dispRank), view.width - 16f - 50f) + 10f;
             }
             float cardHeight = Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
 
@@ -623,12 +681,26 @@ namespace TorannMagic
             }
 
             float titleX = icon.xMax + 10f;
-            Label(new Rect(titleX, card.y + 8f, card.width - (titleX - card.x) - 178f, headerHeight - 12f),
+            Label(new Rect(titleX, card.y + 8f, Mathf.Max(40f, card.width - (titleX - card.x) - 178f - extraRightW), headerHeight - 12f),
                 title,
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.LabelGold);
 
             Rect action = new Rect(card.xMax - 142f, card.y + 8f, 132f, 24f);
             Rect prevBtn = new Rect(action.x - 28f, card.y + 8f, 24f, 24f);
+            if (showAutoBtn)
+            {
+                Rect autoBtn = new Rect(prevBtn.x - 64f, card.y + 8f, 60f, 24f);
+                bool autoNow = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
+                if (DrawGrimoireAutocastButton(autoBtn, autoNow))
+                {
+                    AutoCast.AutocastPolicy.ToggleAutocast(might, power);
+                    bool autoNext = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(pawn, power);
+                    if (autoNext != autoNow)
+                    {
+                        (autoNext ? SoundDefOf.Checkbox_TurnedOn : SoundDefOf.Checkbox_TurnedOff).PlayOneShotOnCamera();
+                    }
+                }
+            }
             if (Widgets.ButtonText(prevBtn, "▶"))
                 TriggerSpellPreview(ability);
             TooltipHandler.TipRegion(prevBtn, "TM_VfxPreview_Tooltip".CanTranslate() ? "TM_VfxPreview_Tooltip".Translate().ToString() : "Preview ability VFX");
@@ -660,6 +732,29 @@ namespace TorannMagic
                     else TM_SyncedCommands.UpgradeMightSkill(pawn, ability?.defName, skill.label, skill.level);
                 }
                 else if (powerLearnedNow && skill.level + stagedExtra >= skill.levelMax)
+                {
+                    Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
+                }
+                sy += rowH + 10f;
+            }
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int baseRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl);
+                int stagedExtra = StagedFiniteSkillExtra(finiteId, true, fl);
+                int displayRank = baseRank + stagedExtra;
+                bool ownsOrStaged = ClassProgression.FiniteSkillTrees.Owns(pawn, finiteId) || IsStagedMightLearned(power);
+                bool canUp = powerLearnedNow && ownsOrStaged && displayRank < 3 && points >= 1;
+                string skillText = FiniteSkillRowText(finiteId, fl, displayRank);
+                float rowH = SkillRowHeight(skillText, card.width - 16f - 50f);
+                Rect skillLabel = new Rect(card.x + 16f, sy, card.width - 16f - 50f, rowH);
+                Text.Font = GameFont.Tiny;
+                Label(skillLabel, skillText, TextAnchor.UpperLeft, stagedExtra > 0 ? TorannMagic.Utils.TMIsekaiUI.LabelGold : (canUp ? Color.white : TextGray));
+                if (canUp && Widgets.ButtonText(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "+", true, false, true))
+                {
+                    if (planModeActive) StageFiniteSkill(finiteId, true, fl);
+                    else ClassProgression.ProgressionCommands.BuySkill(pawn, finiteId, fl, baseRank);
+                }
+                else if (powerLearnedNow && displayRank >= 3)
                 {
                     Label(new Rect(card.xMax - 52f, sy - 2f, 36f, 20f), "max", TextAnchor.MiddleCenter, TextGray);
                 }
@@ -725,19 +820,35 @@ namespace TorannMagic
 
         private List<MightPower> GetMightClassGroup()
         {
-            if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var extraState) &&
-                ClassProgression.AdditionalMartialRegistry.Current(extraState, out _) is ClassProgression.AdditionalMartialPath extra)
-                return extra.Powers(might).Where(power => power.learned).ToList();
-            if (might != null && might.IsMightUser && ClassProgression.CustomClassProgression.ActiveMightPowers(pawn, might.MightData) is List<MightPower> customMight)
-                return customMight;
-            if (might != null && might.IsMightUser && ClassProgression.RangerCareer.Path(pawn) != null) return might.MightData.MightPowersR.Where(p => p.learned).ToList();
-            if (might != null && might.IsMightUser && ClassProgression.BladeCareer.Path(pawn) != null) return might.MightData.MightPowersB.Where(p => p.learned).ToList();
-            if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var sniper)
-                && sniper.Find(ClassProgression.SniperFoundation.Id) != null) return might.MightData.MightPowersS.Where(p => p.learned).ToList();
-            if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var current)
-                && current.Find("rwom.gladiator") != null) return might.MightData.MightPowersG.Where(p => p.learned).ToList();
-            if (might != null && might.IsMightUser && ClassProgression.WandererLessons.Path(pawn) is ClassProgression.DisciplineProgress path)
-                return might.MightData.MightPowersW.Concat(ClassProgression.WandererLessons.MartialPicks(might, path)).Distinct().ToList();
+            if (might != null && might.IsMightUser && ClassProgression.ClassIdentity.TryGetState(pawn, out var mState))
+            {
+                var combined = new List<MightPower>();
+                void Append(IEnumerable<MightPower> seq)
+                {
+                    if (seq == null) return;
+                    foreach (var p in seq)
+                        if (p != null && !combined.Contains(p)) combined.Add(p);
+                }
+
+                foreach (var (extra, _) in ClassProgression.AdditionalMartialRegistry.AllActive(mState))
+                    Append(extra.Powers(might).Where(power => power.learned));
+                if (ClassProgression.CustomClassProgression.ActiveMightPowers(pawn, might.MightData) is List<MightPower> customMight)
+                    Append(customMight);
+                if (ClassProgression.RangerCareer.Path(pawn) != null)
+                    Append(might.MightData.MightPowersR.Where(p => p.learned));
+                if (ClassProgression.BladeCareer.Path(pawn) != null)
+                    Append(might.MightData.MightPowersB.Where(p => p.learned));
+                if (mState.Find(ClassProgression.SniperFoundation.Id) != null)
+                    Append(might.MightData.MightPowersS.Where(p => p.learned));
+                if (mState.Find("rwom.gladiator") != null)
+                    Append(might.MightData.MightPowersG.Where(p => p.learned));
+                if (ClassProgression.WandererLessons.Path(pawn) is ClassProgression.DisciplineProgress wPath
+                    && (wPath.Domain & ClassProgression.DisciplineDomain.Might) != 0)
+                    Append(might.MightData.MightPowersW.Concat(ClassProgression.WandererLessons.MartialPicks(might, wPath)));
+
+                if (combined.Count > 0)
+                    return combined;
+            }
             if (might != null && might.IsMightUser)
             {
                 var classic = TM_ClassGroups.GetMightClassGroup(pawn, might.MightData) ?? new List<MightPower>();
@@ -1038,22 +1149,28 @@ namespace TorannMagic
                     foreach (SkillRecord skill in pawn.skills.skills)
                         key = key * 31 + skill.Level;
                 key = key * 31 + (AbilityKnowledgeComp.ActiveFor(pawn)?.Spells.Count ?? 0);
+                key = key * 31 + (ClassProgression.ClassIdentity.Component(pawn)?.State?.Revision ?? 0);
+                key = key * 31 + TotalStagedActionsCount;
                 if (HasMagicPage && magic.MagicData != null)
                 {
                     foreach (MagicPower p in magic.MagicData.AllMagicPowers)
                     {
-                        key = key * 31 + p.level;
+                        key = key * 31 + p.level + (p.learned ? 7 : 0);
                     }
-                    foreach (MagicPowerSkill cs in magic.MagicData.MagicPowerSkill_Cantrips)
+                    foreach (MagicPowerSkill cs in magic.MagicData.AllMagicPowerSkills)
                     {
-                        key = key * 31 + cs.level;
+                        key = key * 31 + (cs?.level ?? 0);
                     }
                 }
                 if (might != null && might.IsMightUser && might.MightData != null)
                 {
                     foreach (MightPower p in might.MightData.AllMightPowers)
                     {
-                        key = key * 31 + p.level;
+                        key = key * 31 + p.level + (p.learned ? 7 : 0);
+                    }
+                    foreach (MightPowerSkill ms in might.MightData.AllMightPowerSkills)
+                    {
+                        key = key * 31 + (ms?.level ?? 0);
                     }
                 }
             }
@@ -1123,6 +1240,7 @@ namespace TorannMagic
 
         private void EnsureFilters()
         {
+            ClassProgression.ClassEnrollment.ReconcileStrandedWandererTraits(pawn);
             var progression = ClassProgression.ClassIdentity.Component(pawn)?.State;
             var activeChaos = new HashSet<MagicPower>(TM_ChaosProgression.ActivePowers(magic));
             var learnedMagic = new HashSet<MagicPower>(HasMagicPage
@@ -1184,12 +1302,18 @@ namespace TorannMagic
             List<TMAbilityDef> ownDefs = OwnMagicClassDefs();
             var claimed = new HashSet<AbilityUser.AbilityDef>();
             AddRenderable(allowed, claimed, chaosSnapshot, magicFilter, null);
-            List<MagicPower> classGroup = magic.customClass == null ? GetMagicClassGroup() : null;
-            AddRenderable(allowed, claimed, classGroup?.Where(p => p?.learned == true), magicFilter, null);
+            List<MagicPower> classGroup = GetMagicClassGroup();
+            if (magic.customClass == null)
+                AddRenderable(allowed, claimed, classGroup?.Where(p => p?.learned == true), magicFilter, null);
             AddRenderable(allowed, claimed, all.Where(p => p?.learned == true), magicFilter, ownDefs);
+            if (magic.customClass != null)
+                AddRenderable(allowed, claimed, classGroup?.Where(p => p?.learned == true), magicFilter, null);
             AddRenderable(allowed, claimed, all.Where(p => p?.learned == true), magicFilter, null);
-            AddRenderable(allowed, claimed, classGroup, magicFilter, null);
+            if (magic.customClass == null)
+                AddRenderable(allowed, claimed, classGroup, magicFilter, null);
             AddRenderable(allowed, claimed, all, magicFilter, ownDefs);
+            if (magic.customClass != null)
+                AddRenderable(allowed, claimed, classGroup, magicFilter, null);
             AddRenderable(allowed, claimed, all, magicFilter, null);
             allowed.RemoveWhere(p => !Odyssey.SpaceSpellProgression.Visible(p));
             allowed.RemoveWhere(p => !p.learned && !magic.MagicData.AllMagicPowersWithSkills.Contains(p));
@@ -1227,12 +1351,18 @@ namespace TorannMagic
             List<MightPower> all = might.MightData.AllMightPowers;
             List<TMAbilityDef> ownDefs = OwnMightClassDefs();
             var claimed = new HashSet<AbilityUser.AbilityDef>();
-            List<MightPower> classGroup = might.customClass == null ? GetMightClassGroup() : null;
-            AddRenderableMight(allowed, claimed, classGroup?.Where(p => p?.learned == true), mightFilter, null);
+            List<MightPower> classGroup = GetMightClassGroup();
+            if (might.customClass == null)
+                AddRenderableMight(allowed, claimed, classGroup?.Where(p => p?.learned == true), mightFilter, null);
             AddRenderableMight(allowed, claimed, all.Where(p => p?.learned == true), mightFilter, ownDefs);
+            if (might.customClass != null)
+                AddRenderableMight(allowed, claimed, classGroup?.Where(p => p?.learned == true), mightFilter, null);
             AddRenderableMight(allowed, claimed, all.Where(p => p?.learned == true), mightFilter, null);
-            AddRenderableMight(allowed, claimed, classGroup, mightFilter, null);
+            if (might.customClass == null)
+                AddRenderableMight(allowed, claimed, classGroup, mightFilter, null);
             AddRenderableMight(allowed, claimed, all, mightFilter, ownDefs);
+            if (might.customClass != null)
+                AddRenderableMight(allowed, claimed, classGroup, mightFilter, null);
             AddRenderableMight(allowed, claimed, all, mightFilter, null);
             allowed.RemoveWhere(p => !p.learned && !might.MightData.AllMightPowersWithSkills.Contains(p));
             return allowed;
@@ -1271,6 +1401,11 @@ namespace TorannMagic
             {
                 defs.AddRange(magic.customClass.classMageAbilities);
             }
+            foreach (var cc in TM_ClassState.CurrentCustomClasses(pawn, true))
+            {
+                if (cc?.classMageAbilities != null)
+                    defs.AddRange(cc.classMageAbilities);
+            }
             if (magic.AdvancedClasses != null)
             {
                 foreach (TMDefs.TM_CustomClass cc in magic.AdvancedClasses)
@@ -1294,6 +1429,11 @@ namespace TorannMagic
             if (might.customClass?.classFighterAbilities != null)
             {
                 defs.AddRange(might.customClass.classFighterAbilities);
+            }
+            foreach (var cc in TM_ClassState.CurrentCustomClasses(pawn, false))
+            {
+                if (cc?.classFighterAbilities != null)
+                    defs.AddRange(cc.classFighterAbilities);
             }
             if (might.AdvancedClasses != null)
             {
@@ -1343,35 +1483,143 @@ namespace TorannMagic
             return 26f + rows + 14f + 12f;
         }
 
-        private float MagicPowerCardHeight(float width, MagicPower power)
+        private bool CanShowMagicAutocastButton(TMAbilityDef ability, MagicPower power)
+        {
+            if (ModOptions.Settings.Instance?.autocastEnabled != true || ability == null || power == null || ability == TorannMagicDefOf.TM_IncitePassion)
+                return false;
+            bool learned = power.learned || AutoCast.AutocastPolicy.EnabledForAICast(power, AbilityKnowledgeComp.FromPawn(pawn));
+            if (!learned || !TMDefs.TM_AutocastDefaults.CanConfigureAutocast(ability) || TMDefs.TM_AutocastDefaults.IsManualOnly(ability))
+                return false;
+            if (power.autocasting == null)
+                power.autocasting = TMDefs.TM_AutocastDefaults.For(ability, false);
+            return AutoCast.AutocastPolicy.HasPlayerToggle(ability, power.autocasting)
+                && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(ability, power.autocasting);
+        }
+
+        private bool CanShowMightAutocastButton(TMAbilityDef ability, MightPower power)
+        {
+            if (ModOptions.Settings.Instance?.autocastEnabled != true || ability == null || power == null)
+                return false;
+            bool learned = power.learned || AutoCast.AutocastPolicy.EnabledForAICast(power, AbilityKnowledgeComp.FromPawn(pawn));
+            if (!learned || !TMDefs.TM_AutocastDefaults.CanConfigureAutocast(ability) || TMDefs.TM_AutocastDefaults.IsManualOnly(ability))
+                return false;
+            if (power.autocasting == null)
+                power.autocasting = TMDefs.TM_AutocastDefaults.For(ability, true);
+            return AutoCast.AutocastPolicy.HasPlayerToggle(ability, power.autocasting)
+                && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(ability, power.autocasting);
+        }
+
+        private static bool DrawGrimoireAutocastButton(Rect rect, bool autoOn)
+        {
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            Color prevColor = GUI.color;
+            try
+            {
+                bool hovered = Mouse.IsOver(rect);
+                Color bg = autoOn
+                    ? new Color(0.08f, 0.32f, 0.17f, 0.95f)
+                    : new Color(0.13f, 0.14f, 0.18f, 0.90f);
+                Color border = autoOn
+                    ? new Color(0.26f, 0.88f, 0.50f, 0.98f)
+                    : (hovered ? new Color(0.72f, 0.78f, 0.88f, 0.95f) : new Color(0.40f, 0.44f, 0.52f, 0.75f));
+                Color textCol = autoOn
+                    ? new Color(0.82f, 1f, 0.88f)
+                    : (hovered ? Color.white : new Color(0.78f, 0.80f, 0.86f));
+
+                Widgets.DrawBoxSolid(rect, bg);
+                GUI.color = border;
+                Widgets.DrawBox(rect, 1);
+                Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = textCol;
+                Widgets.Label(new Rect(rect.x + 3f, rect.y, 38f, rect.height), "AUTO");
+                GUI.color = Color.white;
+                Texture2D checkTex = autoOn ? Widgets.CheckboxOnTex : Widgets.CheckboxOffTex;
+                if (checkTex != null)
+                {
+                    GUI.DrawTexture(new Rect(rect.xMax - 18f, rect.y + 5f, 14f, 14f), checkTex);
+                }
+                MouseoverSounds.DoRegion(rect, SoundDefOf.Mouseover_Command);
+                TooltipHandler.TipRegion(rect, Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoOn));
+                return Widgets.ButtonInvisible(rect);
+            }
+            finally
+            {
+                Text.Font = prevFont;
+                Text.Anchor = prevAnchor;
+                GUI.color = prevColor;
+            }
+        }
+
+        private static string PrimaryAbilityDefName(List<AbilityUser.AbilityDef> defs, TMAbilityDef fallback)
+            => (defs != null && defs.Count > 0 ? defs[0]?.defName : null) ?? fallback?.defName;
+
+        public int GetInlineFiniteSkillLineCount(string finiteId, int legacySkillCount)
+        {
+            if (legacySkillCount > 0 || string.IsNullOrEmpty(finiteId) || pawn == null) return 0;
+            if (!ClassProgression.ClassIdentity.TryGetState(pawn, out _)) return 0;
+            if (ClassProgression.FiniteSkillTrees.OwnerId(finiteId) != finiteId) return 0;
+            int lines = ClassProgression.FiniteSkillTrees.LineCount(finiteId);
+            if (lines <= 0) return 0;
+            string keyA = "TM_Finite_" + finiteId + "_A";
+            if (LanguageDatabase.activeLanguage != null && !keyA.CanTranslate()) return 0;
+            return lines;
+        }
+
+        private static string FiniteSkillRowText(string finiteId, int line, int displayRank)
+        {
+            string key = "TM_Finite_" + finiteId + (line == 0 ? "_A" : "_B");
+            string desc = LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : key;
+            return displayRank + " / 3  —  " + desc;
+        }
+
+        public float MagicPowerCardHeight(float width, MagicPower power)
         {
             TMAbilityDef ability = (TMAbilityDef)power.abilityDef;
             float descHeight = PowerDescriptionHeight(power, width);
-            float headerHeight = PowerHeaderHeight(MagicTitle(power), width);
+            float extraRightW = CanShowMagicAutocastButton(ability, power) ? 64f : 0f;
+            float headerHeight = PowerHeaderHeight(MagicTitle(power), width, extraRightW);
             bool directClassAccess = HasClassicClassUpgradeAccess(power);
             List<MagicPowerSkill> skills = GetMagicSkills(power, ability, directClassAccess);
             float skillRows = 0f;
             foreach (MagicPowerSkill s in skills)
             {
-                int displayLevel = MagicSkillDisplayLevel(ability, s, directClassAccess);
+                int displayLevel = MagicSkillDisplayLevel(ability, s, directClassAccess) + StagedMagicSkillExtra(ability, s);
                 int displayMax = MagicSkillDisplayMax(s, directClassAccess);
                 skillRows += SkillRowHeight(SkillRowText(s.label, displayLevel, displayMax, s.desc), width - 16f - 50f) + 10f;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ability);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, skills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int dispRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl) + StagedFiniteSkillExtra(finiteId, false, fl);
+                skillRows += SkillRowHeight(FiniteSkillRowText(finiteId, fl, dispRank), width - 16f - 50f) + 10f;
             }
             return Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
         }
 
-        private float MightPowerCardHeight(float width, MightPower power)
+        public float MightPowerCardHeight(float width, MightPower power)
         {
             TMAbilityDef ability = (TMAbilityDef)power.abilityDef;
             float descHeight = PowerDescriptionHeight(power, width);
-            float headerHeight = PowerHeaderHeight(MightTitle(power), width);
+            float extraRightW = CanShowMightAutocastButton(ability, power) ? 64f : 0f;
+            float headerHeight = PowerHeaderHeight(MightTitle(power), width, extraRightW);
+            List<MightPowerSkill> skills = GetMightSkills(ability);
             float skillRows = 0f;
-            MightPowerSkill s = might.MightData.GetSkill_Power(ability);
-            if (s != null) skillRows += SkillRowHeight(MightSkillRow(ability, s), width - 16f - 50f) + 10f;
-            s = might.MightData.GetSkill_Efficiency(ability);
-            if (s != null) skillRows += SkillRowHeight(MightSkillRow(ability, s), width - 16f - 50f) + 10f;
-            s = might.MightData.GetSkill_Versatility(ability);
-            if (s != null) skillRows += SkillRowHeight(MightSkillRow(ability, s), width - 16f - 50f) + 10f;
+            foreach (MightPowerSkill s in skills)
+            {
+                int stagedExtra = StagedMightSkillExtra(ability, s);
+                string rowText = stagedExtra > 0 ? MightSkillRow(ability, s) + $" (+{stagedExtra})" : MightSkillRow(ability, s);
+                skillRows += SkillRowHeight(rowText, width - 16f - 50f) + 10f;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ability);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, skills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                int dispRank = ClassProgression.FiniteSkillTrees.Rank(pawn, finiteId, fl) + StagedFiniteSkillExtra(finiteId, true, fl);
+                skillRows += SkillRowHeight(FiniteSkillRowText(finiteId, fl, dispRank), width - 16f - 50f) + 10f;
+            }
             return Mathf.Max(IconSize, headerHeight + descHeight) + skillRows + 16f + 8f;
         }
 
@@ -1434,22 +1682,39 @@ namespace TorannMagic
             {
                 return ClassProgression.SpiritProgression.HasGrimoire(pawn) ? "TM_SpiritIdentity".Translate().ToString() : "unawakened";
             }
+            var labels = new List<string>();
             List<TraitDef> magicTraits = TM_Data.MagicTraits;
             for (int i = 0; i < magicTraits.Count; i++)
             {
-                if (pawn.story.traits.HasTrait(magicTraits[i]))
+                if (magicTraits[i] != null && pawn.story.traits.HasTrait(magicTraits[i]))
                 {
-                    return magicTraits[i].degreeDatas[0].label;
+                    string lbl = magicTraits[i].degreeDatas[0].label;
+                    if (!string.IsNullOrEmpty(lbl) && !labels.Contains(lbl)) labels.Add(lbl);
                 }
             }
             List<TraitDef> mightTraits = TM_Data.MightTraits;
             for (int i = 0; i < mightTraits.Count; i++)
             {
-                if (pawn.story.traits.HasTrait(mightTraits[i]))
+                if (mightTraits[i] != null && pawn.story.traits.HasTrait(mightTraits[i]))
                 {
-                    return mightTraits[i].degreeDatas[0].label;
+                    string lbl = mightTraits[i].degreeDatas[0].label;
+                    if (!string.IsNullOrEmpty(lbl) && !labels.Contains(lbl)) labels.Add(lbl);
                 }
             }
+            if (TM_ClassUtility.CustomClasses != null)
+            {
+                foreach (var cc in TM_ClassUtility.CustomClasses)
+                {
+                    if (cc?.classTrait != null && pawn.story.traits.HasTrait(cc.classTrait))
+                    {
+                        string lbl = ClassProgression.CustomClassProgression.DisplayLabel(cc);
+                        if (!string.IsNullOrEmpty(lbl) && !labels.Any(x => string.Equals(x, lbl, StringComparison.OrdinalIgnoreCase)))
+                            labels.Add(lbl);
+                    }
+                }
+            }
+            if (labels.Count > 0)
+                return string.Join(" / ", labels);
             return ClassProgression.SpiritProgression.HasGrimoire(pawn) ? "TM_SpiritIdentity".Translate().ToString() : "unawakened";
         }
 

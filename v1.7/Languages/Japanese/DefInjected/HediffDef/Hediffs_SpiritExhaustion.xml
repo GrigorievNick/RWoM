@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>霊的消耗</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>霊にエネルギーを吸い取られた状態。1日の間、移動と意識が30%低下する。回復する前に再び吸収されると長期の昏睡状態に陥る。</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>霊的消耗</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>回復する前に再び霊からエネルギーを吸い取られた状態。30日間の昏睡状態に陥る。</TM_SpiritExhaustionComa.description>
+</LanguageData>

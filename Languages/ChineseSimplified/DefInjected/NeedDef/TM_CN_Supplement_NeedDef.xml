@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Chemical_Syrrium.description>此人觉得自己必须依靠希瑞姆才能成为理想中的自己；戒断反应主要表现为自我怀疑与不安，但也可能引发严重的脑损伤。</Chemical_Syrrium.description>
+  <Chemical_Syrrium.label>希瑞姆</Chemical_Syrrium.label>
+  <TM_GolemEnergy.description>魔像当前的能量水平。</TM_GolemEnergy.description>
+  <TM_GolemEnergy.label>能量</TM_GolemEnergy.label>
+  <TM_GolemRage.description>魔像当前的狂怒水平。</TM_GolemRage.description>
+  <TM_GolemRage.label>狂怒</TM_GolemRage.label>
+  <TM_SpiritND.description>当前的灵力水平。</TM_SpiritND.description>
+  <TM_SpiritND.label>灵力</TM_SpiritND.label>
+  <TM_Travel.description>游历需求反映角色离开殖民地外出闯荡的时间，可通过派遣其参加远行队来满足。</TM_Travel.description>
+  <TM_Travel.label>游历</TM_Travel.label>
+</LanguageData>

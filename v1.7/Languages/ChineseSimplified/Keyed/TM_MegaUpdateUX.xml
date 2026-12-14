@@ -72,4 +72,6 @@
   <TM_Grimoire_PlanReset>重置</TM_Grimoire_PlanReset>
   <TM_Atlas_ShiftClickPath>Shift+左键解锁整条路径</TM_Atlas_ShiftClickPath>
   <TM_Atlas_PathCostSummary>最短路径（{0} 节点）：共 {1} 发展笔记（{2}）</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>自动施放：已开启（点击 [AUTO] 按钮或右键点击技能图标切换）</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>自动施放：已关闭（点击 [AUTO] 按钮或右键点击技能图标切换）</TM_Autocast_ToggleOffTip>
 </LanguageData>

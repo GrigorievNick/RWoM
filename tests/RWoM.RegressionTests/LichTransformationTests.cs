@@ -173,10 +173,13 @@ internal static class LichTransformationTests
         Set(w.Pawn, "mapIndexOrState", (sbyte)0); Set(w.Pawn.health, "healthState", PawnHealthState.Down);
         Check.Equal(false, LichTransformation.TryTransform(w.Pawn, w.Ability), "downed pawn rejected");
         Set(w.Pawn.health, "healthState", PawnHealthState.Mobile);
-        w.Progression.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
-        Check.Equal(false, LichTransformation.TryTransform(w.Pawn, w.Ability), "ineligible mixed disciplines rejected");
+        w.Pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Priest));
+        Check.Equal(false, LichTransformation.TryTransform(w.Pawn, w.Ability), "mixed legacy class trait rejected");
         Check.Equal(false, w.Path.LichFormActive || w.Magic.MagicData.MagicPowersN[6].learned || w.Magic.spell_Flight, "rejections grant no form, Death Bolt or Flight");
         Check.Equal(0, w.Pawn.health.hediffSet.hediffs.Count, "rejections grant no health effect");
+        w.Pawn.story.traits.allTraits.Clear();
+        w.Progression.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
+        Check.Equal(true, LichTransformation.TryTransform(w.Pawn, w.Ability), "multi-class Beta Necromancer can activate earned Lich Form");
     }
 
     static void Resources(RuntimeFixture f)

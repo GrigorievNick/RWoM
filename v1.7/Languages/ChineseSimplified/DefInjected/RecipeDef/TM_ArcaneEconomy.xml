@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>装订未完成的奥术之书（奥术织物）</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>使用魔纹布、恶魔皮、超织物或合成纤维代替魔菇布装订未完成的奥术之书——使极寒、干旱或轨道生态区的殖民地也能抄写进阶典籍。</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>正在装订未完成的奥术之书。</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>装订空白大师典籍（奥术织物）</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>使用魔纹布、恶魔皮、超织物或合成纤维代替魔菇布装订空白大师典籍。</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>正在装订空白大师典籍。</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>装订未完成的战争之书（奥术织物）</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>使用魔纹布、恶魔皮、超织物或合成纤维代替魔菇布装订未完成的战争之书。</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>正在装订未完成的战争之书。</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+  <TM_BrewManaPotion_ArcaneStove.label>熬制魔法药剂</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>在奥术灶台受控的地脉炉火上直接熬制一瓶魔法药剂。</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>正在熬制魔法药剂。</TM_BrewManaPotion_ArcaneStove.jobString>
+  <TM_Brew_StaminaTonic.label>熬制强身体力补剂</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>将波玛纳果泥或草药与粗糙的魔法原石蒸馏调配成恢复体力的武道补剂。</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>正在熬制强身体力补剂。</TM_Brew_StaminaTonic.jobString>
+  <TM_Brew_ChiElixir.label>熬制通脉真气灵液</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>将草药萃取液与研碎的翡翠或魔法原石浸渍熬制成恢复真气的武道灵液。</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>正在熬制通脉真气灵液。</TM_Brew_ChiElixir.jobString>
+  <TM_Brew_PsiDraught.label>调配灵能专注药饮</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>合成一剂可恢复灵能能量与皇权精神力的神经奥术药饮。</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>正在调配灵能专注药饮。</TM_Brew_PsiDraught.jobString>
+  <TM_Brew_BloodVessel.label>提炼猩红血瓶</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>以炼金术将有机生命精华与魔法原石凝缩成可长期保存的猩红血瓶，供鲜血法师使用。</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>正在提炼猩红血瓶。</TM_Brew_BloodVessel.jobString>
+  <TM_Cook_MealPomanaLavish.label>烹制糖渍波玛纳盛宴</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>将苦涩的波玛纳果泥与新鲜食材烹制成提振心情的奥术美食盛宴，食用后可恢复12%法力与体力。</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>正在烹制糖渍波玛纳盛宴。</TM_Cook_MealPomanaLavish.jobString>
+  <TM_Make_ChemfuelFromPomanaMash.label>用波玛纳果泥提炼化合燃料</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>在生物燃料精炼厂将多余的波玛纳果泥提炼为高能化合燃料。</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>正在用波玛纳果泥提炼化合燃料。</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

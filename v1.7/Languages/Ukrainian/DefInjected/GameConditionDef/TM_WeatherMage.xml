@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>Родючий дощ</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>Рослини просто неба ростуть швидше та буяють під цим магічним дощем.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>Теплий фронт</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>Магічний теплий фронт підвищує температуру повітря надворі на цій карті.</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>Прохолодний фронт</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>Магічний прохолодний фронт знижує температуру повітря надворі на цій карті.</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>Ефірне сяйво</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>Потоки ефіру в небесному сяйві прискорюють відновлення мани та навчання союзних магів.</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>Небесний покрив</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>Вознесений атмосферний купол пом’якшує екстремальні температури надворі, живить посіви та посилює союзних магів.</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

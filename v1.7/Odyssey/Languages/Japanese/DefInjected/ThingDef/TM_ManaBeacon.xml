@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaBeacon.label>マナビーコン</TM_ManaBeacon.label>
+  <TM_ManaBeacon.description>壁越しであっても半径5マス以内の接続された自軍建造物間でマナとマゴ燃料を中継します。近くのビーコン同士を繋いでネットワークを拡張でき、電力を消費せずに各ネットワークで毎秒最大10マナと5マゴ燃料を転送します。接続された建造物ごとに各リソースの「送出・受領・オフ」を個別に設定でき、受領側の建造物は設定された目標貯蔵量に従います。</TM_ManaBeacon.description>
+</LanguageData>

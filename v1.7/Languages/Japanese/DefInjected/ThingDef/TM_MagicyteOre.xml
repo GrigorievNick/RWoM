@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MineableMagicyte.label>マジサイト鉱石</TM_MineableMagicyte.label>
+  <TM_MineableMagicyte.description>マジサイトの結晶が脈状に走る岩石。採掘し切ると1鉱床あたり15〜100個の未加工マジサイトが得られ、さらに1%の確率で付呪の宝玉も産出する。岩石を破壊した場合は中身を回収できない。</TM_MineableMagicyte.description>
+</LanguageData>

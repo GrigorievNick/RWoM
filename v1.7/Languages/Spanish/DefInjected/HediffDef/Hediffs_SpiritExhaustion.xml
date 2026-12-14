@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>agotamiento espiritual</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>Un espíritu drenó la energía de esta criatura. El movimiento y la consciencia se reducen un 30% durante un día. Otro drenaje antes de recuperarse provocará un coma prolongado.</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>agotamiento espiritual</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>Un espíritu volvió a drenar a esta criatura antes de que pudiera recuperarse. Permanecerá en coma durante 30 días.</TM_SpiritExhaustionComa.description>
+</LanguageData>

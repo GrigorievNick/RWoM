@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemActive.headerTip>稼働状態</TM_GolemActive.headerTip>
+  <TM_GolemAge.label>稼働年数</TM_GolemAge.label>
+  <TM_GolemMaster.label>担当者：</TM_GolemMaster.label>
+  <TM_GolemNeeds.label>エネルギー</TM_GolemNeeds.label>
+</LanguageData>

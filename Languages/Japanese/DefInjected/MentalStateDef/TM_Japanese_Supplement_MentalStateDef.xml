@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Berserk.baseInspectLine>精神状態：狂乱</TM_Berserk.baseInspectLine>
+  <TM_Berserk.label>狂乱</TM_Berserk.label>
+  <TM_Berserk.recoveryMessage>{0}の狂乱状態が収まった。</TM_Berserk.recoveryMessage>
+  <TM_PanicFlee.baseInspectLine>精神状態：恐慌逃走</TM_PanicFlee.baseInspectLine>
+  <TM_PanicFlee.label>恐慌逃走</TM_PanicFlee.label>
+  <TM_WanderConfused.baseInspectLine>精神状態：混乱して彷徨中</TM_WanderConfused.baseInspectLine>
+  <TM_WanderConfused.label>混乱彷徨</TM_WanderConfused.label>
+  <TM_WanderConfused.recoveryMessage>{0}の混乱が収まった。</TM_WanderConfused.recoveryMessage>
+  <TM_WanderPsychotic.baseInspectLine>精神状態：錯乱して彷徨中</TM_WanderPsychotic.baseInspectLine>
+  <TM_WanderPsychotic.label>錯乱彷徨</TM_WanderPsychotic.label>
+  <TM_WanderPsychotic.recoveryMessage>{0}は錯乱状態から立ち直った。</TM_WanderPsychotic.recoveryMessage>
+  <TM_WanderSad.baseInspectLine>精神状態：悲嘆に暮れて彷徨中</TM_WanderSad.baseInspectLine>
+  <TM_WanderSad.label>悲嘆彷徨</TM_WanderSad.label>
+  <TM_WanderSad.recoveryMessage>{0}は悲しみによる彷徨から立ち直った。</TM_WanderSad.recoveryMessage>
+</LanguageData>

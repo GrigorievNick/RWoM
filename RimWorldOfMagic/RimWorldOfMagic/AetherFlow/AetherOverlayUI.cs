@@ -1,0 +1,930 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using HarmonyLib;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Verse;
+
+namespace TorannMagic.AetherFlow
+{
+    /// <summary>
+    /// 3D Planet Globe overlay layer rendering Leyline currents, Confluence nodes, barometric Aether Fronts,
+    /// and animated spherical streamlines when World Mana Flow overlay is enabled.
+    /// </summary>
+    public sealed class WorldLayer_AetherCurrents : WorldDrawLayer
+    {
+        private const int ChunkSize = 2500;
+        private const int GlobeStreamCount = 420;
+        private const int StreamTrailNodes = 6;
+
+        private static readonly float[] GlobeNodeWidthProfile =
+        {
+            0.24f,
+            0.50f,
+            0.74f,
+            0.92f,
+            1.15f, // Sleek directional lance head
+            0.14f  // Leading tip
+        };
+
+        private struct GlobeParticle
+        {
+            public Vector3 Dir0, Dir1, Dir2, Dir3, Dir4, Dir5;
+            public float Age;
+            public float MaxAge;
+            public bool Active;
+        }
+
+        private static readonly List<Vector3> TmpTileVerts = new List<Vector3>(8);
+        private readonly List<int[]> chunkTileIds = new List<int[]>();
+        private readonly List<Color32[]> chunkColors = new List<Color32[]>();
+        private bool staticBuilt;
+        private int lastUploadedVersion = -1;
+        private int lastUploadedForecastHours = -1;
+
+        private GlobeParticle[] globeParticles;
+        private Mesh globeStreamMesh;
+        private Material globeStreamMat;
+        private Material globeTileMat;
+        private bool globePrewarmed;
+        private float lastStreamRealtime = -1f;
+        private uint rng = 0x51A7F30Du;
+        private int viewportCursor;
+
+        private readonly List<Vector3> sVerts = new List<Vector3>(GlobeStreamCount * StreamTrailNodes * 2);
+        private readonly List<Vector2> sUvs = new List<Vector2>(GlobeStreamCount * StreamTrailNodes * 2);
+        private readonly List<int> sTris = new List<int>(GlobeStreamCount * (StreamTrailNodes - 1) * 12);
+
+        public override bool Visible =>
+            base.Visible
+            && MapComponent_AetherFlow.ShowWorldManaOverlay
+            && (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow);
+
+        public override IEnumerable Regenerate()
+        {
+            foreach (object item in base.Regenerate())
+                yield return item;
+
+            staticBuilt = false;
+            lastUploadedVersion = -1;
+            chunkTileIds.Clear();
+            chunkColors.Clear();
+        }
+
+        public override void Render()
+        {
+            if (!Visible || planetLayer == null || planetLayer.TilesCount <= 0)
+                return;
+
+            if (ShouldRegenerate)
+                RegenerateNow();
+
+            var comp = WorldComponent_AetherCurrents.Current;
+            if (comp == null) return;
+
+            EnsureTileGeometry();
+            int leadHours = WorldComponent_AetherCurrents.HasAstrolabeForecast(out _)
+                ? WorldComponent_AetherCurrents.ForecastLeadHours
+                : 0;
+
+            if (lastUploadedVersion != comp.PresentationVersion || lastUploadedForecastHours != leadHours)
+            {
+                lastUploadedVersion = comp.PresentationVersion;
+                lastUploadedForecastHours = leadHours;
+                UploadGlobeColors(comp, leadHours * 2500);
+            }
+
+            base.Render();
+            DrawGlobeStreamlines(comp, leadHours * 2500);
+        }
+
+        private void EnsureTileGeometry()
+        {
+            if (staticBuilt) return;
+            for (int i = 0; i < subMeshes.Count; i++)
+                subMeshes[i]?.Clear(MeshParts.All);
+            subMeshes.Clear();
+            chunkTileIds.Clear();
+            chunkColors.Clear();
+
+            if (globeTileMat == null)
+            {
+                globeTileMat = new Material(WorldMaterials.VertexColorTransparent)
+                {
+                    name = "TM_WorldAetherTileMat",
+                    color = Color.white,
+                    renderQueue = 3524
+                };
+            }
+
+            int total = planetLayer.TilesCount;
+            float radius = planetLayer.Radius * 1.0035f;
+
+            for (int start = 0; start < total; start += ChunkSize)
+            {
+                int end = Mathf.Min(total, start + ChunkSize);
+                Mesh chunkMesh = new Mesh { name = "TM_WorldAetherChunk_" + subMeshes.Count };
+                chunkMesh.MarkDynamic();
+                LayerSubMesh sm = new LayerSubMesh(chunkMesh, globeTileMat);
+                subMeshes.Add(sm);
+                List<int> vertTileMap = new List<int>((end - start) * 6);
+
+                for (int tid = start; tid < end; tid++)
+                {
+                    PlanetTile pt = planetLayer.PlanetTileForID(tid);
+                    TmpTileVerts.Clear();
+                    planetLayer.GetTileVertices(pt, TmpTileVerts);
+                    if (TmpTileVerts.Count < 3) continue;
+
+                    int vStart = sm.verts.Count;
+                    for (int i = 0; i < TmpTileVerts.Count; i++)
+                    {
+                        sm.verts.Add(TmpTileVerts[i].normalized * radius);
+                        sm.colors.Add(new Color32(0, 0, 0, 0));
+                        vertTileMap.Add(tid);
+                    }
+                    for (int i = 1; i < TmpTileVerts.Count - 1; i++)
+                    {
+                        sm.tris.Add(vStart + i + 1);
+                        sm.tris.Add(vStart + i);
+                        sm.tris.Add(vStart);
+                    }
+                }
+
+                if (sm.verts.Count > 65000) sm.mesh.indexFormat = IndexFormat.UInt32;
+                if (sm.verts.Count > 0) sm.FinalizeMesh(MeshParts.All);
+                chunkTileIds.Add(vertTileMap.ToArray());
+                chunkColors.Add(new Color32[vertTileMap.Count]);
+            }
+
+            staticBuilt = true;
+        }
+
+        private void UploadGlobeColors(WorldComponent_AetherCurrents comp, int ticksAhead)
+        {
+            int total = planetLayer.TilesCount;
+            Color32[] perTile = new Color32[total];
+            WorldGrid grid = Find.WorldGrid;
+
+            for (int tid = 0; tid < total; tid++)
+            {
+                PlanetTile pt = planetLayer.PlanetTileForID(tid);
+                Vector3 dir = grid.GetTileCenter(pt).normalized;
+                WorldAetherSample s = comp.SampleDirection(dir, ticksAhead);
+
+                Color c;
+                float alpha;
+                if (s.DominantFront == AetherFrontKind.Storm)
+                {
+                    c = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity), new Color(0.94f, 0.34f, 1.00f), 0.58f);
+                    alpha = 0.60f;
+                }
+                else if (s.DominantFront == AetherFrontKind.ImpurityPlume && s.DominantImpuritySlot >= 0)
+                {
+                    Color ic = TMAetherImpurityRegistry.GetSlot(s.DominantImpuritySlot)?.overlayColor ?? Color.cyan;
+                    c = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity), ic, Mathf.Clamp01(s.DominantImpurityStrength * 0.88f));
+                    alpha = 0.54f;
+                }
+                else
+                {
+                    c = AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity);
+                    float contrast = Mathf.Max(
+                        Mathf.Clamp01(s.BaseLeylineStrength / 1.25f),
+                        Mathf.Clamp01(Mathf.Abs(s.EffectiveDensity - 0.95f) * 1.15f));
+                    alpha = Mathf.Lerp(0.26f, 0.56f, contrast);
+                }
+
+                perTile[tid] = new Color(c.r, c.g, c.b, alpha);
+            }
+
+            int subCount = Mathf.Min(subMeshes.Count, chunkTileIds.Count);
+            for (int ch = 0; ch < subCount; ch++)
+            {
+                int[] mapIds = chunkTileIds[ch];
+                Color32[] cols = chunkColors[ch];
+                for (int v = 0; v < mapIds.Length; v++)
+                    cols[v] = perTile[mapIds[v]];
+                subMeshes[ch].mesh.colors32 = cols;
+            }
+        }
+
+        private static Vector3 FollowSphericalSpacing(Vector3 leader, Vector3 follower, float maxAngleRad)
+        {
+            float dot = Mathf.Clamp(Vector3.Dot(leader, follower), -1f, 1f);
+            float ang = Mathf.Acos(dot);
+            if (ang <= maxAngleRad || ang < 1e-5f)
+                return follower;
+            return Vector3.Slerp(leader, follower, maxAngleRad / ang).normalized;
+        }
+
+        private Vector3 SampleVisibleGlobeDirection(Camera cam, Vector3 sphereOrigin, float sphereRadius, Vector3 camDir)
+        {
+            const int cols = 10;
+            const int rows = 8;
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                int bucket = (viewportCursor++) % (cols * rows);
+                float u = ((bucket % cols) + NextFloat()) / cols;
+                float v = ((bucket / cols) + NextFloat()) / rows;
+                Ray ray = cam.ViewportPointToRay(new Vector3(Mathf.Lerp(0.02f, 0.98f, u), Mathf.Lerp(0.04f, 0.96f, v), 0f));
+                Vector3 oc = ray.origin - sphereOrigin;
+                float b = Vector3.Dot(oc, ray.direction);
+                float c = Vector3.Dot(oc, oc) - sphereRadius * sphereRadius;
+                float disc = b * b - c;
+                if (disc >= 0f)
+                {
+                    float t = -b - Mathf.Sqrt(disc);
+                    if (t > 0f)
+                    {
+                        Vector3 hit = ray.origin + ray.direction * t;
+                        return (hit - sphereOrigin).normalized;
+                    }
+                }
+            }
+            Vector3 rnd = RandomUnitVector();
+            return Vector3.Dot(rnd, camDir) < 0f ? -rnd : rnd;
+        }
+
+        private void DrawGlobeStreamlines(WorldComponent_AetherCurrents comp, int ticksAhead)
+        {
+            Camera cam = Find.WorldCamera;
+            if (cam == null) return;
+
+            globeParticles ??= new GlobeParticle[GlobeStreamCount];
+            if (globeStreamMesh == null)
+            {
+                globeStreamMesh = new Mesh { name = "TM_WorldAetherStreamMesh" };
+                globeStreamMesh.MarkDynamic();
+            }
+            if (globeStreamMat == null)
+            {
+                Shader sh = ShaderDatabase.Transparent != null
+                    ? ShaderDatabase.Transparent
+                    : ShaderDatabase.MoteGlow;
+                globeStreamMat = new Material(sh)
+                {
+                    mainTexture = AetherStreamlineRenderer.GetOrBuildRibbonTexture(),
+                    color = new Color(1f, 1f, 1f, 0.86f),
+                    renderQueue = 3900
+                };
+            }
+
+            float now = Time.realtimeSinceStartup;
+            float dt = lastStreamRealtime < 0f ? 0.033f : Mathf.Clamp(now - lastStreamRealtime, 0f, 0.08f);
+            lastStreamRealtime = now;
+
+            Vector3 origin = planetLayer.Origin;
+            float surfR = planetLayer.Radius;
+            Vector3 camOffset = cam.transform.position - origin;
+            Vector3 camDir = camOffset.sqrMagnitude > 1e-4f ? camOffset.normalized : Vector3.back;
+            float camAlt = Mathf.Max(40f, camOffset.magnitude - surfR);
+            float zoomScale = Mathf.Clamp(camAlt / 360f, 0.28f, 1.55f);
+
+            float r = surfR * 1.007f;
+            float baseHalfW = surfR * 0.0022f * Mathf.Pow(zoomScale, 0.75f);
+            float nodeAngleRad = 0.015f * Mathf.Pow(zoomScale, 0.80f);
+            float angularSpeedScale = 0.22f * Mathf.Pow(zoomScale, 0.65f);
+
+            int subSteps = 1;
+            if (!globePrewarmed)
+            {
+                globePrewarmed = true;
+                subSteps = 14;
+                dt = 0.04f;
+            }
+
+            for (int step = 0; step < subSteps; step++)
+            {
+                for (int i = 0; i < GlobeStreamCount; i++)
+                {
+                    ref GlobeParticle p = ref globeParticles[i];
+                    bool outOfView = false;
+                    if (p.Active)
+                    {
+                        if (Vector3.Dot(p.Dir0, camDir) < 0.05f)
+                        {
+                            outOfView = true;
+                        }
+                        else
+                        {
+                            Vector3 vp = cam.WorldToViewportPoint(origin + p.Dir0 * r);
+                            if (vp.z <= 0f || vp.x < -0.10f || vp.x > 1.10f || vp.y < -0.10f || vp.y > 1.10f)
+                                outOfView = true;
+                        }
+                    }
+
+                    if (!p.Active || p.Age >= p.MaxAge || outOfView)
+                    {
+                        Vector3 startDir = SampleVisibleGlobeDirection(cam, origin, surfR, camDir);
+                        WorldAetherSample initS = comp.SampleDirection(startDir, ticksAhead);
+                        Vector3 tang = Vector3.ProjectOnPlane(initS.SphereTangent3D, startDir);
+                        Vector3 backStep = tang.sqrMagnitude > 1e-6f
+                            ? tang.normalized * nodeAngleRad
+                            : Vector3.Cross(startDir, Vector3.up).normalized * nodeAngleRad;
+
+                        p.Dir0 = startDir;
+                        p.Dir1 = (startDir - backStep).normalized;
+                        p.Dir2 = (startDir - backStep * 2f).normalized;
+                        p.Dir3 = (startDir - backStep * 3f).normalized;
+                        p.Dir4 = (startDir - backStep * 4f).normalized;
+                        p.Dir5 = (startDir - backStep * 5f).normalized;
+                        p.MaxAge = 2.4f + NextFloat() * 2.0f;
+                        p.Age = !p.Active ? NextFloat() * (p.MaxAge * 0.85f) : 0.02f;
+                        p.Active = true;
+                    }
+
+                    WorldAetherSample sample = comp.SampleDirection(p.Dir0, ticksAhead);
+                    Vector3 tangVel = Vector3.ProjectOnPlane(sample.SphereTangent3D, p.Dir0);
+                    if (dt > 0.001f && tangVel.sqrMagnitude > 1e-6f)
+                    {
+                        Vector3 nextDir = (p.Dir0 + tangVel * (dt * angularSpeedScale)).normalized;
+                        p.Dir0 = nextDir;
+                        p.Dir1 = FollowSphericalSpacing(p.Dir0, p.Dir1, nodeAngleRad);
+                        p.Dir2 = FollowSphericalSpacing(p.Dir1, p.Dir2, nodeAngleRad);
+                        p.Dir3 = FollowSphericalSpacing(p.Dir2, p.Dir3, nodeAngleRad);
+                        p.Dir4 = FollowSphericalSpacing(p.Dir3, p.Dir4, nodeAngleRad);
+                        p.Dir5 = FollowSphericalSpacing(p.Dir4, p.Dir5, nodeAngleRad);
+                        p.Age += dt;
+                    }
+                    else
+                    {
+                        p.Age += dt * 1.6f;
+                    }
+                }
+            }
+
+            sVerts.Clear();
+            sUvs.Clear();
+            sTris.Clear();
+
+            Vector3[] dirs = new Vector3[StreamTrailNodes];
+            for (int i = 0; i < GlobeStreamCount; i++)
+            {
+                ref readonly GlobeParticle p = ref globeParticles[i];
+                if (!p.Active || Vector3.Dot(p.Dir0, camDir) < 0.05f) continue;
+                if ((p.Dir0 - p.Dir5).sqrMagnitude < 1e-6f) continue;
+
+                float fade = Mathf.Sin(Mathf.Clamp01(p.Age / p.MaxAge) * Mathf.PI);
+                if (fade < 0.08f) continue;
+
+                WorldAetherSample sample = comp.SampleDirection(p.Dir0, ticksAhead);
+                int band;
+                if (sample.DominantFront == AetherFrontKind.Storm)
+                    band = AetherStreamlineRenderer.BandWildMagenta;
+                else if (sample.DominantImpuritySlot >= 0 && sample.DominantImpurityStrength >= 0.10f)
+                    band = AetherStreamlineRenderer.MapImpuritySlotToBand(sample.DominantImpuritySlot);
+                else if (sample.EffectiveDensity >= 1.48f)
+                    band = AetherStreamlineRenderer.BandSurgeSolarGold;
+                else if (sample.EffectiveDensity >= 1.16f)
+                    band = AetherStreamlineRenderer.BandLeylineViolet;
+                else if (sample.EffectiveDensity < 0.50f)
+                    band = AetherStreamlineRenderer.BandVacuumIndigo;
+                else if (sample.EffectiveDensity < 0.82f)
+                    band = AetherStreamlineRenderer.BandLowSapphire;
+                else
+                    band = AetherStreamlineRenderer.BandPureCyan;
+
+                AetherStreamlineRenderer.GetBandVRange(band, out float v0Uv, out float v1Uv);
+                float hwBase = baseHalfW * Mathf.Lerp(0.55f, 1.08f, fade);
+
+                dirs[0] = p.Dir5;
+                dirs[1] = p.Dir4;
+                dirs[2] = p.Dir3;
+                dirs[3] = p.Dir2;
+                dirs[4] = p.Dir1;
+                dirs[5] = p.Dir0;
+
+                int baseV = sVerts.Count;
+                for (int n = 0; n < StreamTrailNodes; n++)
+                {
+                    Vector3 d = dirs[n];
+                    Vector3 tang = n == 0 ? (dirs[1] - dirs[0]) : (n == StreamTrailNodes - 1 ? (dirs[n] - dirs[n - 1]) : (dirs[n + 1] - dirs[n - 1]));
+                    Vector3 side = Vector3.Cross(d, tang);
+                    if (side.sqrMagnitude < 1e-8f) side = Vector3.Cross(d, Vector3.up);
+                    float hw = hwBase * GlobeNodeWidthProfile[n];
+                    side = side.normalized * hw;
+
+                    Vector3 centerPos = origin + d * r;
+                    float u = n / (float)(StreamTrailNodes - 1);
+                    sVerts.Add(centerPos - side);
+                    sVerts.Add(centerPos + side);
+                    sUvs.Add(new Vector2(u, v0Uv));
+                    sUvs.Add(new Vector2(u, v1Uv));
+                }
+
+                for (int n = 0; n < StreamTrailNodes - 1; n++)
+                {
+                    int v0 = baseV + n * 2;
+                    sTris.Add(v0);
+                    sTris.Add(v0 + 2);
+                    sTris.Add(v0 + 1);
+                    sTris.Add(v0 + 1);
+                    sTris.Add(v0 + 2);
+                    sTris.Add(v0 + 3);
+
+                    sTris.Add(v0 + 1);
+                    sTris.Add(v0 + 2);
+                    sTris.Add(v0);
+                    sTris.Add(v0 + 3);
+                    sTris.Add(v0 + 2);
+                    sTris.Add(v0 + 1);
+                }
+            }
+
+            if (sVerts.Count == 0) return;
+
+            globeStreamMesh.Clear();
+            globeStreamMesh.SetVertices(sVerts);
+            globeStreamMesh.SetUVs(0, sUvs);
+            globeStreamMesh.SetTriangles(sTris, 0, calculateBounds: true);
+            Graphics.DrawMesh(globeStreamMesh, Matrix4x4.identity, globeStreamMat, WorldCameraManager.WorldLayer, cam);
+        }
+
+        private Vector3 RandomUnitVector()
+        {
+            float z = NextFloat() * 2f - 1f;
+            float a = NextFloat() * Mathf.PI * 2f;
+            float r = Mathf.Sqrt(Mathf.Max(0f, 1f - z * z));
+            return new Vector3(r * Mathf.Cos(a), z, r * Mathf.Sin(a));
+        }
+
+        private float NextFloat()
+        {
+            rng ^= rng << 13;
+            rng ^= rng >> 17;
+            rng ^= rng << 5;
+            return (rng & 0x00FFFFFFu) / (float)0x01000000u;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class AetherOverlayUI
+    {
+        private static Texture2D overlayIconTex;
+
+        public static Texture2D OverlayIcon
+        {
+            get
+            {
+                if (overlayIconTex != null) return overlayIconTex;
+                overlayIconTex = ContentFinder<Texture2D>.Get("UI/tm_overlay_manaflow", reportFailure: false);
+                if (overlayIconTex == null)
+                    overlayIconTex = BuildProceduralOverlayIcon();
+                return overlayIconTex;
+            }
+        }
+
+        private static Texture2D BuildProceduralOverlayIcon()
+        {
+            const int sz = 32;
+            Texture2D tex = new Texture2D(sz, sz, TextureFormat.RGBA32, mipChain: false)
+            {
+                name = "TM_ProceduralManaFlowIcon",
+                filterMode = FilterMode.Bilinear
+            };
+            Color32[] px = new Color32[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                float ny = (y + 0.5f) / sz;
+                for (int x = 0; x < sz; x++)
+                {
+                    float nx = (x + 0.5f) / sz;
+                    // Draw 3 wavy arcane stream ribbons!
+                    float a = 0f;
+                    for (int wave = -1; wave <= 1; wave++)
+                    {
+                        float cy = 0.5f + wave * 0.24f + Mathf.Sin(nx * Mathf.PI * 2f + wave * 0.8f) * 0.08f;
+                        float d = Mathf.Abs(ny - cy);
+                        if (d < 0.075f && nx > 0.10f && nx < 0.90f)
+                            a = Mathf.Max(a, 1f - d / 0.075f);
+                    }
+                    Color col = Color.Lerp(new Color(0.25f, 0.84f, 0.96f), new Color(0.76f, 0.48f, 1.00f), nx);
+                    px[y * sz + x] = new Color(col.r, col.g, col.b, Mathf.Clamp01(a));
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            return tex;
+        }
+
+        public static string FormatCompassDirection(float vx, float vz)
+        {
+            float spd = Mathf.Sqrt(vx * vx + vz * vz);
+            if (spd < 0.008f) return "TM_AetherDir_Calm".TranslateSimple();
+            float ang = Mathf.Atan2(vz, vx) * Mathf.Rad2Deg;
+            if (ang < 0f) ang += 360f;
+            int oct = Mathf.RoundToInt(ang / 45f) % 8;
+            return oct switch
+            {
+                0 => "TM_AetherDir_E".TranslateSimple(),
+                1 => "TM_AetherDir_NE".TranslateSimple(),
+                2 => "TM_AetherDir_N".TranslateSimple(),
+                3 => "TM_AetherDir_NW".TranslateSimple(),
+                4 => "TM_AetherDir_W".TranslateSimple(),
+                5 => "TM_AetherDir_SW".TranslateSimple(),
+                6 => "TM_AetherDir_S".TranslateSimple(),
+                _ => "TM_AetherDir_SE".TranslateSimple()
+            };
+        }
+
+        public static void DrawLocalMapOverlayHUD(Map map)
+        {
+            if (map == null || !MapComponent_AetherFlow.ShowManaFlowOverlay) return;
+            if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow) return;
+            var comp = MapComponent_AetherFlow.For(map);
+            if (comp == null) return;
+
+            // 1. Compact Sub-Mode Selector & Color Legend Card (top-right, clear of colonist bar & alerts)
+            DrawLocalLegendAndSubModeCard(map, comp);
+
+            // 2. Vanilla Beauty/Temperature-style Floating Cell Readout beside mouse cursor!
+            if (Find.WindowStack != null && !Find.WindowStack.MouseObscuredNow)
+            {
+                IntVec3 cell = UI.MouseCell();
+                if (cell.InBounds(map) && !cell.Fogged(map))
+                {
+                    DrawHoveredCellReadout(cell, comp.SampleCell(cell));
+                }
+            }
+        }
+
+        private static void DrawLocalLegendAndSubModeCard(Map map, MapComponent_AetherFlow comp)
+        {
+            const float w = 328f;
+            const float h = 98f;
+            Rect card = new Rect(UI.screenWidth - w - 14f, 112f, w, h);
+
+            Widgets.DrawWindowBackground(card);
+            Rect inner = card.ContractedBy(8f);
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            WorldAetherSample ws = WorldComponent_AetherCurrents.Current != null && map.Tile.Valid
+                ? WorldComponent_AetherCurrents.Current.SampleTile(map.Tile, 0)
+                : new WorldAetherSample { EffectiveDensity = 1f, BaseLeylineStrength = 0.65f };
+
+            string tileTag = ws.IsConfluence
+                ? "TM_AetherTile_Confluence".TranslateSimple()
+                : (ws.IsDeadZone ? "TM_AetherTile_DeadZone".TranslateSimple() : "TM_AetherTile_Standard".TranslateSimple());
+
+            GUI.color = new Color(0.82f, 0.92f, 1.00f);
+            Widgets.Label(new Rect(inner.x, inner.y, inner.width, 18f),
+                "TM_AetherOverlay_Header".Translate(tileTag, Mathf.RoundToInt(ws.EffectiveDensity * 100f)));
+            GUI.color = Color.white;
+
+            // 3 Sub-mode pills: [Flow & Density] [Impurities] [Ducts & Shielding]
+            float btnW = (inner.width - 8f) / 3f;
+            float btnY = inner.y + 22f;
+            DrawSubModeButton(new Rect(inner.x, btnY, btnW, 24f), AetherOverlaySubMode.FlowAndDensity, "TM_AetherSubMode_Flow".TranslateSimple());
+            DrawSubModeButton(new Rect(inner.x + btnW + 4f, btnY, btnW, 24f), AetherOverlaySubMode.Impurities, "TM_AetherSubMode_Impurities".TranslateSimple());
+            DrawSubModeButton(new Rect(inner.x + (btnW + 4f) * 2f, btnY, btnW, 24f), AetherOverlaySubMode.PermeabilityAndDucts, "TM_AetherSubMode_Ducts".TranslateSimple());
+
+            // 5-stop color legend bar
+            float barY = btnY + 30f;
+            const int stops = 24;
+            float segW = inner.width / stops;
+            for (int i = 0; i < stops; i++)
+            {
+                float rho = (i / (float)(stops - 1)) * 2.35f;
+                Color c = AetherOverlayDrawer.EvaluateDensityColor(rho);
+                Widgets.DrawBoxSolid(new Rect(inner.x + i * segW, barY, segW + 1f, 9f), c);
+            }
+
+            Text.Font = GameFont.Tiny;
+            GUI.color = new Color(0.80f, 0.84f, 0.90f);
+            Text.Anchor = TextAnchor.UpperLeft;
+            Widgets.Label(new Rect(inner.x, barY + 11f, 100f, 18f), "TM_AetherLegend_Vacuum".TranslateSimple());
+            Text.Anchor = TextAnchor.UpperCenter;
+            Widgets.Label(new Rect(inner.x + inner.width * 0.5f - 55f, barY + 11f, 110f, 18f), "TM_AetherLegend_Normal".TranslateSimple());
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(inner.xMax - 110f, barY + 11f, 110f, 18f), "TM_AetherLegend_Surge".TranslateSimple());
+
+            GUI.color = Color.white;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+
+        private static void DrawSubModeButton(Rect r, AetherOverlaySubMode mode, string label)
+        {
+            bool active = MapComponent_AetherFlow.OverlaySubMode == mode;
+            Color prev = GUI.color;
+            if (active)
+                Widgets.DrawBoxSolidWithOutline(r, new Color(0.20f, 0.44f, 0.56f, 0.92f), new Color(0.55f, 0.90f, 1.00f));
+            else
+                Widgets.DrawBoxSolidWithOutline(r, new Color(0.12f, 0.15f, 0.20f, 0.85f), new Color(0.32f, 0.38f, 0.46f));
+
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = active ? new Color(0.95f, 1.00f, 1.00f) : new Color(0.75f, 0.80f, 0.86f);
+            Widgets.Label(r, label);
+            GUI.color = prev;
+
+            if (Widgets.ButtonInvisible(r))
+            {
+                MapComponent_AetherFlow.OverlaySubMode = mode;
+            }
+        }
+
+        private static void DrawHoveredCellReadout(IntVec3 cell, LocalAetherCellSample s)
+        {
+            Vector2 mouse = Event.current.mousePosition;
+            int pct = Mathf.RoundToInt(s.Density * 100f);
+            float stepsPerSec = 60f / MapComponent_AetherFlow.FluidStepIntervalTicks;
+            float cellsPerSec = s.Speed * stepsPerSec;
+            string dir = FormatCompassDirection(s.VelocityX, s.VelocityZ);
+
+            string line1;
+            if (s.Permeability <= 0.001f && !s.HasDuct)
+                line1 = "TM_AetherCursor_SealedBarrier".TranslateSimple();
+            else if (pct <= 8)
+                line1 = "TM_AetherCursor_Vacuum".Translate(pct);
+            else
+                line1 = "TM_AetherCursor_DensityFlow".Translate(pct, cellsPerSec.ToString("F2"), dir);
+
+            string line2 = null;
+            int domSlot = s.DominantImpurity(out float impStr);
+            if (domSlot >= 0 && impStr >= 0.03f)
+            {
+                string impName = TMAetherImpurityRegistry.GetSlot(domSlot)?.LabelCap ?? "Miasma";
+                line2 = "TM_AetherCursor_Impurity".Translate(impName, Mathf.RoundToInt(impStr * 100f));
+            }
+            else if (s.HasDuct)
+            {
+                line2 = "TM_AetherCursor_DuctActive".TranslateSimple();
+            }
+            else if (s.HasFilterGrate)
+            {
+                line2 = "TM_AetherCursor_FilterGrate".TranslateSimple();
+            }
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+
+            float w1 = Text.CalcSize(line1).x;
+            float w2 = line2 != null ? Text.CalcSize(line2).x : 0f;
+            float boxW = Mathf.Max(w1, w2) + 18f;
+            float boxH = line2 != null ? 40f : 24f;
+
+            float bx = Mathf.Min(mouse.x + 18f, UI.screenWidth - boxW - 8f);
+            float by = Mathf.Max(8f, mouse.y - boxH - 8f);
+            Rect box = new Rect(bx, by, boxW, boxH);
+
+            Widgets.DrawBoxSolidWithOutline(box, new Color(0.07f, 0.10f, 0.14f, 0.90f), new Color(0.42f, 0.78f, 0.92f, 0.75f));
+            GUI.color = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.Density), Color.white, 0.45f);
+            Widgets.Label(new Rect(box.x + 8f, box.y + 3f, box.width - 14f, 18f), line1);
+
+            if (line2 != null)
+            {
+                GUI.color = domSlot >= 0
+                    ? (TMAetherImpurityRegistry.GetSlot(domSlot)?.streamlineColor ?? Color.cyan)
+                    : new Color(0.96f, 0.82f, 0.38f);
+                Widgets.Label(new Rect(box.x + 8f, box.y + 20f, box.width - 14f, 18f), line2);
+            }
+
+            GUI.color = Color.white;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+
+        public static void DrawWorldGlobeOverlayHUD()
+        {
+            if (!MapComponent_AetherFlow.ShowWorldManaOverlay || !WorldRendererUtility.WorldRendered)
+                return;
+            var wc = WorldComponent_AetherCurrents.Current;
+            if (wc == null) return;
+
+            bool hasForecast = WorldComponent_AetherCurrents.HasAstrolabeForecast(out Building provider);
+            if (!hasForecast)
+                WorldComponent_AetherCurrents.ForecastLeadHours = 0;
+
+            float cardW = 360f;
+            float cardH = hasForecast ? 132f : 96f;
+            Rect card = new Rect(UI.screenWidth - cardW - 14f, 24f, cardW, cardH);
+            Widgets.DrawWindowBackground(card);
+            Rect inner = card.ContractedBy(10f);
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            Text.Font = GameFont.Small;
+            GUI.color = new Color(0.75f, 0.92f, 1.00f);
+            Widgets.Label(new Rect(inner.x, inner.y, inner.width, 22f), "TM_AetherWorld_Title".TranslateSimple());
+
+            Text.Font = GameFont.Tiny;
+            GUI.color = Color.white;
+
+            PlanetTile selTile = Find.WorldSelector?.SelectedTile ?? PlanetTile.Invalid;
+            if (!selTile.Valid)
+                selTile = GenWorld.MouseTile();
+
+            if (selTile.Valid)
+            {
+                WorldAetherSample s = wc.SampleTile(selTile, WorldComponent_AetherCurrents.ForecastLeadHours * 2500);
+                string frontStr = s.DominantFront switch
+                {
+                    AetherFrontKind.Surge => "TM_AetherFront_Surge".TranslateSimple(),
+                    AetherFrontKind.Drain => "TM_AetherFront_Drain".TranslateSimple(),
+                    AetherFrontKind.Storm => "TM_AetherFront_Storm".TranslateSimple(),
+                    AetherFrontKind.ImpurityPlume => "TM_AetherFront_Plume".TranslateSimple(),
+                    _ => "TM_AetherFront_Calm".TranslateSimple()
+                };
+                string dir = FormatCompassDirection(s.LocalWind2D.x, s.LocalWind2D.y);
+                Widgets.Label(new Rect(inner.x, inner.y + 24f, inner.width, 20f),
+                    "TM_AetherWorld_TileReadout".Translate(Mathf.RoundToInt(s.EffectiveDensity * 100f), dir, frontStr));
+                string leyStr = s.IsConfluence
+                    ? "TM_AetherTile_Confluence".TranslateSimple()
+                    : (s.IsDeadZone ? "TM_AetherTile_DeadZone".TranslateSimple() : "TM_AetherTile_Standard".TranslateSimple());
+                GUI.color = new Color(0.78f, 0.84f, 0.92f);
+                Widgets.Label(new Rect(inner.x, inner.y + 42f, inner.width, 18f),
+                    "TM_AetherWorld_LeylineStatus".Translate(leyStr, Mathf.RoundToInt(s.BaseLeylineStrength * 100f)));
+            }
+            else
+            {
+                GUI.color = new Color(0.78f, 0.84f, 0.92f);
+                Widgets.Label(new Rect(inner.x, inner.y + 26f, inner.width, 32f), "TM_AetherWorld_HoverHint".TranslateSimple());
+            }
+
+            if (hasForecast)
+            {
+                GUI.color = new Color(0.95f, 0.84f, 0.48f);
+                int hrs = WorldComponent_AetherCurrents.ForecastLeadHours;
+                Widgets.Label(new Rect(inner.x, inner.y + 64f, inner.width, 18f),
+                    "TM_AetherWorld_ForecastSlider".Translate(hrs, provider?.LabelCap ?? "Astrolabe"));
+                float nextHrs = Widgets.HorizontalSlider(new Rect(inner.x, inner.y + 84f, inner.width, 20f), hrs, 0f, 72f, roundTo: 3f);
+                int rounded = Mathf.RoundToInt(nextHrs);
+                if (rounded != hrs)
+                {
+                    WorldComponent_AetherCurrents.ForecastLeadHours = rounded;
+                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>( PlanetLayer.Selected );
+                }
+            }
+
+            GUI.color = Color.white;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+    }
+
+    // ==================== Non-Destructive Harmony Hooks ====================
+
+    [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
+    public static class AetherOverlay_PlaySettings_Patch
+    {
+        public static void Postfix(WidgetRow row, bool worldView)
+        {
+            if (row == null) return;
+            if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow)
+                return;
+
+            if (worldView)
+            {
+                bool prev = MapComponent_AetherFlow.ShowWorldManaOverlay;
+                row.ToggleableIcon(
+                    ref MapComponent_AetherFlow.ShowWorldManaOverlay,
+                    AetherOverlayUI.OverlayIcon,
+                    "TM_ToggleWorldManaFlowTooltip".Translate(),
+                    SoundDefOf.Mouseover_ButtonToggle);
+                if (prev != MapComponent_AetherFlow.ShowWorldManaOverlay && PlanetLayer.Selected != null)
+                {
+                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>(PlanetLayer.Selected);
+                }
+            }
+            else
+            {
+                row.ToggleableIcon(
+                    ref MapComponent_AetherFlow.ShowManaFlowOverlay,
+                    AetherOverlayUI.OverlayIcon,
+                    "TM_ToggleLocalManaFlowTooltip".Translate(),
+                    SoundDefOf.Mouseover_ButtonToggle);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(MapInterface), nameof(MapInterface.MapInterfaceOnGUI_BeforeMainTabs))]
+    public static class AetherOverlay_MapInterfaceOnGUI_Patch
+    {
+        public static void Postfix()
+        {
+            if (!AetherFlowToggleUtility.IsEnabled)
+            {
+                MapComponent_AetherFlow.ShowManaFlowOverlay = false;
+                return;
+            }
+            if (Find.CurrentMap == null || WorldRendererUtility.WorldRendered) return;
+
+            KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
+            if (kb != null && kb.KeyDownEvent)
+            {
+                MapComponent_AetherFlow.ShowManaFlowOverlay = !MapComponent_AetherFlow.ShowManaFlowOverlay;
+                Event.current?.Use();
+            }
+
+            if (MapComponent_AetherFlow.ShowManaFlowOverlay)
+            {
+                AetherOverlayUI.DrawLocalMapOverlayHUD(Find.CurrentMap);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(WorldInterface), nameof(WorldInterface.WorldInterfaceOnGUI))]
+    public static class AetherOverlay_WorldInterfaceOnGUI_Patch
+    {
+        public static void Postfix()
+        {
+            if (!AetherFlowToggleUtility.IsEnabled)
+            {
+                MapComponent_AetherFlow.ShowWorldManaOverlay = false;
+                return;
+            }
+            if (!WorldRendererUtility.WorldRendered) return;
+            if (MapComponent_AetherFlow.ShowWorldManaOverlay)
+            {
+                AetherOverlayUI.DrawWorldGlobeOverlayHUD();
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_Art), nameof(Building_Art.GetInspectString))]
+    public static class AetherSculpture_GetInspectString_Patch
+    {
+        public static void Postfix(Building_Art __instance, ref string __result)
+        {
+            if (__instance == null || !__instance.Spawned) return;
+            if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow) return;
+            if (!MapComponent_AetherFlow.TryGetSculptureManaEmission(__instance, out float aetherStep, out int impSlot, out float impStep))
+                return;
+
+            // 2 steps/sec * 60 = 120 steps per minute; display intuitive %/sec aura output
+            int pctPerSec = Mathf.Max(1, Mathf.RoundToInt(aetherStep * 2f * 100f));
+            string line = impSlot == TMAetherImpurityRegistry.SlotAnimaGrace && impStep > 0f
+                ? "TM_AetherSculptureInspectWithGrace".Translate(pctPerSec, Mathf.Max(1, Mathf.RoundToInt(impStep * 2f * 100f)))
+                : "TM_AetherSculptureInspectPure".Translate(pctPerSec);
+
+            __result = string.IsNullOrEmpty(__result) ? line : (__result + "\n" + line);
+        }
+    }
+
+    [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
+    public static class AetherTopology_BuildingSpawn_Patch
+    {
+        public static void Postfix(Building __instance, Map map)
+        {
+            MapComponent_AetherFlow.For(map)?.RegisterThing(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(Building), nameof(Building.DeSpawn))]
+    public static class AetherTopology_BuildingDeSpawn_Patch
+    {
+        public static void Prefix(Building __instance, out (Map map, CellRect rect) __state)
+        {
+            __state = (__instance?.Map, __instance != null ? __instance.OccupiedRect() : default);
+        }
+
+        public static void Postfix(Building __instance, (Map map, CellRect rect) __state)
+        {
+            if (__state.map != null)
+                MapComponent_AetherFlow.For(__state.map)?.UnregisterThing(__instance, __state.rect);
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_Door), "DoorOpen")]
+    public static class AetherTopology_DoorOpen_Patch
+    {
+        public static void Postfix(Building_Door __instance)
+        {
+            if (__instance?.Map != null)
+                MapComponent_AetherFlow.For(__instance.Map)?.MarkRectDirty(__instance.OccupiedRect());
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_Door), "DoorTryClose")]
+    public static class AetherTopology_DoorClose_Patch
+    {
+        public static void Postfix(Building_Door __instance, bool __result)
+        {
+            if (__result && __instance?.Map != null)
+                MapComponent_AetherFlow.For(__instance.Map)?.MarkRectDirty(__instance.OccupiedRect());
+        }
+    }
+
+    [HarmonyPatch(typeof(RoofGrid), nameof(RoofGrid.SetRoof))]
+    public static class AetherTopology_RoofGrid_Patch
+    {
+        private static readonly AccessTools.FieldRef<RoofGrid, Map> MapField =
+            AccessTools.FieldRefAccess<RoofGrid, Map>("map");
+
+        public static void Postfix(RoofGrid __instance, IntVec3 c)
+        {
+            Map m = __instance != null ? MapField(__instance) : null;
+            if (m != null)
+                MapComponent_AetherFlow.For(m)?.MarkCellDirty(c);
+        }
+    }
+}

@@ -40,10 +40,14 @@ namespace TorannMagic.Compatibility
             List<ApplyMentalStates> mentalStates, AbilityUser.AbilityDef abilityDef)
         {
             // A missed/lost external target is not an instruction to debuff the
-            // caster. Keep actual self-target casts and unrelated frameworks intact.
+            // caster. Keep actual self-target casts, sniper-shot stance buffs
+            // (which reuse a weapon projectile with Mpdef == null), and unrelated frameworks intact.
             // This wrapper is used only by the base impact, not intentional custom
             // calls such as a derived projectile healing its caster on a hit.
-            if (projectile.localAbilityDef is TMAbilityDef && victim == caster
+            bool intentionalSniperCasterEffect = projectile.Mpdef == null
+                && (projectile.localAbilityDef as TMAbilityDef)?.MainVerb?.verbClass != null
+                && typeof(Verb_SniperShot).IsAssignableFrom(((TMAbilityDef)projectile.localAbilityDef).MainVerb.verbClass);
+            if (!intentionalSniperCasterEffect && projectile.localAbilityDef is TMAbilityDef && victim == caster
                 && projectile.intendedTarget.HasThing && projectile.intendedTarget.Thing != caster)
                 return;
             projectile.ApplyHediffsAndMentalStates(victim, caster, mentalStates, abilityDef);

@@ -57,10 +57,13 @@ internal static class NecromancerIdentityTests
         Check.Equal(0, p.pawn.story.traits.allTraits.Count, "resolution grants no trait");
         progression.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
         p.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Lich));
-        Check.Equal(false, ClassIdentity.IsNecromancer(p.pawn), "unsupported multiple paths cannot fall back to stale trait");
+        Check.Equal(true, ClassIdentity.IsNecromancer(p.pawn), "multi-class mage retains saved necromancer identity");
+        Check.Equal(false, ClassIdentity.IsLich(p.pawn), "multi-class state cannot fall back to stale Lich trait");
+        typeof(ClassProgressionState).GetMethod("RenounceNecromancy", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(progression.State, null);
+        Check.Equal(false, ClassIdentity.IsNecromancer(p.pawn), "state without necromancer cannot fall back to stale trait");
         var hybrid = PawnWithComps(false, false);
         Enroll(hybrid.pawn, Vocation.WarriorMage);
-        Check.Equal(false, ClassIdentity.IsNecromancer(hybrid.pawn), "hybrid gameplay remains disabled");
+        Check.Equal(true, ClassIdentity.IsNecromancer(hybrid.pawn), "hybrid WarriorMage necromancer identity enabled");
         var previousSkeleton = TorannMagicDefOf.TM_SkeletonLichR;
         try
         {

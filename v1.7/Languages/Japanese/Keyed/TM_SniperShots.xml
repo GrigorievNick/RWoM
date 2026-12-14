@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SniperObserve>観測: 脅威確認 {0}/10、区画測量 {1}/10</TM_SniperObserve>
+  <TM_SniperChooseShot>実戦射撃技を選択</TM_SniperChooseShot>
+  <TM_SniperPickHeadshot>ヘッドショット ― 伝統的な急所狙撃（恒久）</TM_SniperPickHeadshot>
+  <TM_SniperPickAimed>精密狙撃 ― 通常弾1発で武器ダメージの110/125/140%を与える（恒久）</TM_SniperPickAimed>
+  <TM_SniperReconHint>同じ位置から3秒間観測を行います。10体の異なる敵対ポーンを識別するか、視認可能な10区画を測量してください（12〜35セル先の対象を指定）。</TM_SniperReconHint>
+  <TM_SniperTrainRank>武術ポイントを1消費して次のランクを鍛錬します。</TM_SniperTrainRank>
+</LanguageData>

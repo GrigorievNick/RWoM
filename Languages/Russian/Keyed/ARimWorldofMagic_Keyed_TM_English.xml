@@ -2358,7 +2358,6 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
   <TM_ProgressionPaladinAscension>Ритуал вознесения: Паладин</TM_ProgressionPaladinAscension>
   <TM_ProgressionPaladinAscensionRequirements>Нужны паладин ступени мастера, большой магический круг и обучающий свиток Holy Wrath. Ритуал длится один игровой час; свиток расходуется и ульта открывается только при завершении.</TM_ProgressionPaladinAscensionRequirements>
   <TM_ProgressionPaladinAttunement>Ритуал настройки: Паладин</TM_ProgressionPaladinAttunement>
-  <TM_ProgressionPaladinAttunementHint>Мирная альтернатива: упражнение настройки на большом магическом круге за 100 серебра и один игровой час. Оно завершает текущее испытание, но не заменяет книгу и не повышает ступень.</TM_ProgressionPaladinAttunementHint>
   <TM_ProgressionPaladinFoundationTrial>Одним Heal вылечите не менее 8 фактической тяжести ран другого свободного союзника.</TM_ProgressionPaladinFoundationTrial>
   <TM_ProgressionPaladinMasteryTrial>Наложите своё усиление Ray of Hope на другого свободного союзника, у которого этого усиления ещё нет.</TM_ProgressionPaladinMasteryTrial>
   <TM_ProgressionPriestAscension>Ритуал вознесения: Жрец</TM_ProgressionPriestAscension>

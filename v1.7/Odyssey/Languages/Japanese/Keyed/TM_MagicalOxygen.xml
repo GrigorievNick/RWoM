@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_OxygenMode>供給源: {0}</TM_OxygenMode>
+  <TM_OxygenModeMana>マナ</TM_OxygenModeMana>
+  <TM_OxygenModeMagicyte>マギサイト</TM_OxygenModeMagicyte>
+  <TM_OxygenModeDesc>内蔵バッファのマナか内蔵ストレージのマギサイトのいずれかを選択します。もう一方のリソースへの自動切り替えは行われません。</TM_OxygenModeDesc>
+  <TM_OxygenBuffer>マナ: {0} / {1}</TM_OxygenBuffer>
+  <TM_OxygenPaidMagicyte>結晶の残りチャージ: {0} マナ</TM_OxygenPaidMagicyte>
+  <TM_OxygenStatusRunning>大気フィールド稼働中</TM_OxygenStatusRunning>
+  <TM_OxygenStatusIdle>大気フィールド待機中</TM_OxygenStatusIdle>
+  <TM_OxygenStatusEmpty>選択中のリソースが枯渇</TM_OxygenStatusEmpty>
+  <TM_OxygenStatusOff>電源オフまたは故障中</TM_OxygenStatusOff>
+  <TM_OxygenCapacity>維持可能面積: {0} マス / 毎秒消費マナ: {1}</TM_OxygenCapacity>
+  <TM_OxygenPressure>大気フィールド強度: {0}</TM_OxygenPressure>
+  <TM_OxygenOutput>出力先: {0}</TM_OxygenOutput>
+  <TM_OxygenOutputDesc>マナビーコン経由での大気展開か、接続されたVGE酸素タンクへの供給かを選択します。両モードは個別に動作します。パイプ出力にはVGEパイプで接続された酸素タンクが必要で、満杯または未接続時は消費が停止します。マナとマギサイトの選択は別途行います。</TM_OxygenOutputDesc>
+  <TM_OxygenOutputAtmosphere>大気フィールド</TM_OxygenOutputAtmosphere>
+  <TM_OxygenOutputPipe>VGE酸素ネットワーク</TM_OxygenOutputPipe>
+  <TM_OxygenPipeInfo>パイプ出力: 0.1マナ/秒で最大1酸素/秒を供給。VGE酸素タンクを接続してください（貯蔵された酸素は標準ポンプで使用されます）。</TM_OxygenPipeInfo>
+  <TM_OxygenPipePending>送出待ちの精製済み酸素: {0}</TM_OxygenPipePending>
+</LanguageData>

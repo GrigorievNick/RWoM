@@ -293,6 +293,8 @@ namespace TorannMagic.ClassProgression
         {
             if (pawn == null || pawn.Dead || path == null || !IsCustomProfileId(path.ClassId)) return false;
             if (path.Stage < InitiationStage.Foundation || path.Stage >= InitiationStage.Ascended) return false;
+            if (path.Stage == InitiationStage.Master && ClassIdentity.TryGetState(pawn, out var state) && state.HasAscendedDiscipline)
+                return false;
             var cls = FindClassByProfileId(path.ClassId);
             if (cls == null) return false;
             return CurrentLevel(pawn, cls) >= RequiredLevelForNextStage(path.Stage);
@@ -524,14 +526,16 @@ namespace TorannMagic.ClassProgression
         {
             var result = new List<TM_CustomClass>();
             if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || TM_ClassUtility.CustomClasses == null) return result;
-            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0
-                || state.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn)) return result;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || ClassInitiation.HasLegacyClass(pawn)) return result;
+            bool freshMage = (state.Vocation & Vocation.Mage) != 0 && state.Disciplines.Count == 0;
+            if (!freshMage && !MulticlassSystem.CanUseCrossDomainMagicBookWithGift(pawn)) return result;
             for (int i = 0; i < TM_ClassUtility.CustomClasses.Count; i++)
             {
                 var cls = TM_ClassUtility.CustomClasses[i];
                 if (cls == null || cls.isAdvancedClass || !cls.isMage || !cls.shouldShow || cls.classTrait == null || IsBuiltInTrait(cls.classTrait))
                     continue;
-                if (ProfileForTrait(cls.classTrait) != null && !result.Contains(cls))
+                var profile = ProfileForTrait(cls.classTrait);
+                if (profile != null && state.Find(profile.profileId) == null && !result.Contains(cls))
                     result.Add(cls);
             }
             return result;
@@ -543,13 +547,26 @@ namespace TorannMagic.ClassProgression
             if (pawn == null || pawn.Dead || pawn.Downed || pawn.Destroyed || !pawn.Spawned
                 || book?.def == null || book.Destroyed || !book.def.destroyable || book.stackCount < 1)
                 return false;
-            if (!ClassIdentity.TryGetState(pawn, out var state) || state.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn))
+            if (!ClassIdentity.TryGetState(pawn, out var state) || ClassInitiation.HasLegacyClass(pawn))
                 return false;
-            if (forMagic && (state.Vocation & Vocation.Mage) == 0) return false;
-            if (!forMagic && (state.Vocation & Vocation.Warrior) == 0) return false;
 
             var cls = FindBaseClassForBook(book.def, forMagic);
-            if (cls == null || ProfileForTrait(cls.classTrait) == null) return false;
+            var profile = cls == null ? null : ProfileForTrait(cls.classTrait);
+            if (cls == null || profile == null || state.Find(profile.profileId) != null) return false;
+
+            if (state.Disciplines.Count == 0)
+            {
+                if (forMagic && (state.Vocation & Vocation.Mage) == 0) return false;
+                if (!forMagic && (state.Vocation & Vocation.Warrior) == 0) return false;
+            }
+            else
+            {
+                bool crossOk = forMagic
+                    ? MulticlassSystem.CanUseCrossDomainMagicBookWithGift(pawn, profile.profileId)
+                    : MulticlassSystem.CanUseCrossDomainMightBookWithGift(pawn, profile.profileId);
+                if (!crossOk) return false;
+            }
+
             matchedClass = cls;
             return true;
         }
@@ -574,7 +591,11 @@ namespace TorannMagic.ClassProgression
 
             var profile = ProfileForTrait(cls.classTrait);
             var comp = ClassIdentity.Component(pawn);
-            if (profile == null || comp?.State == null || comp.State.Disciplines.Count != 0 || ClassInitiation.HasLegacyClass(pawn))
+            if (profile == null || comp?.State == null || comp.State.Find(profile.profileId) != null || ClassInitiation.HasLegacyClass(pawn))
+                return false;
+            if (comp.State.Disciplines.Count != 0
+                && !(cls.isMage && MulticlassSystem.CanUseCrossDomainMagicBookWithGift(pawn, profile.profileId))
+                && !(cls.isFighter && MulticlassSystem.CanUseCrossDomainMightBookWithGift(pawn, profile.profileId)))
                 return false;
 
             Utils.TM_PawnTracker.EnsureClassComps(pawn);
@@ -592,13 +613,43 @@ namespace TorannMagic.ClassProgression
             }
             if (!payment.Destroyed) { ClassInitiation.RestoreUnpaidBook(pawn, payment, holder); return false; }
 
+            return CommitCustomBaseDiscipline(pawn, cls);
+        }
+
+        internal static bool CanGrantMulticlassCustomBase(Pawn pawn, TM_CustomClass cls)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed || cls == null || cls.isAdvancedClass || cls.classTrait == null)
+                return false;
+            if (cls.isMage && ManaAllergy.HasManaAllergy(pawn)) return false;
+            if (ClassInitiation.HasLegacyClass(pawn)) return false;
+            var profile = ProfileForTrait(cls.classTrait);
+            return profile != null && ClassIdentity.TryGetState(pawn, out var state) && state.Find(profile.profileId) == null;
+        }
+
+        internal static bool GrantMulticlassCustomBase(Pawn pawn, TM_CustomClass cls)
+            => CanGrantMulticlassCustomBase(pawn, cls) && CommitCustomBaseDiscipline(pawn, cls);
+
+        private static bool CommitCustomBaseDiscipline(Pawn pawn, TM_CustomClass cls)
+        {
+            var profile = ProfileForTrait(cls.classTrait);
+            var comp = ClassIdentity.Component(pawn);
+            if (profile == null || comp?.State == null) return false;
+
+            Utils.TM_PawnTracker.EnsureClassComps(pawn);
+            var magic = cls.isMage ? pawn.GetCompAbilityUserMagic() : null;
+            var might = cls.isFighter ? pawn.GetCompAbilityUserMight() : null;
+            if ((cls.isMage && magic == null) || (cls.isFighter && might == null)) return false;
+
             if (!comp.State.TryAddAdvancedClass(profile.profileId, profile.domain)) return false;
 
             int customIdx = TM_ClassUtility.CustomClasses?.IndexOf(cls) ?? -1;
             if (cls.isMage)
             {
-                if (customIdx >= 0) magic.customIndex = customIdx;
-                magic.customClass = cls;
+                if (magic.customClass == null)
+                {
+                    if (customIdx >= 0) magic.customIndex = customIdx;
+                    magic.customClass = cls;
+                }
                 var data = magic.MagicData;
                 var powers = ResolveMagicPowers(data, cls);
                 foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
@@ -614,8 +665,11 @@ namespace TorannMagic.ClassProgression
             }
             if (cls.isFighter)
             {
-                if (customIdx >= 0) might.customIndex = customIdx;
-                might.customClass = cls;
+                if (might.customClass == null)
+                {
+                    if (customIdx >= 0) might.customIndex = customIdx;
+                    might.customClass = cls;
+                }
                 var data = might.MightData;
                 var powers = ResolveMightPowers(data, cls);
                 foreach (var spell in profile.spells.Where(s => s?.ability != null && s.stage == InitiationStage.Foundation))
@@ -631,14 +685,7 @@ namespace TorannMagic.ClassProgression
             }
 
             ClassEnrollment.ConsumePotentials(pawn);
-            var vocationTrait = DefDatabase<TraitDef>.GetNamedSilentFail("TM_Vocation" + comp.State.Vocation);
-            if (vocationTrait != null && pawn.story?.traits != null)
-            {
-                foreach (var old in pawn.story.traits.allTraits.Where(t => t.def != vocationTrait && t.def.defName.StartsWith("TM_Vocation")).ToList())
-                    pawn.story.traits.RemoveTrait(old);
-                if (!pawn.story.traits.HasTrait(vocationTrait))
-                    pawn.story.traits.GainTrait(new Trait(vocationTrait));
-            }
+            ClassEnrollment.SyncVocationTrait(pawn, comp.State.Vocation);
 
             Utils.TM_PawnTracker.ResolveComps(pawn);
             if (cls.isMage)

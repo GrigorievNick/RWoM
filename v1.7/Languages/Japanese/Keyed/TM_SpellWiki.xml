@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>専門系統と最低段階</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>クラシッククラスの呪文リスト</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>クラス専用アビリティ</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>初級魔術師。開始時の呪文として異なるものを最大2つまで選択可能。</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>カオスメイジが一時的に引き当てる可能性のある呪文です。</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>習得用巻物（習得時に消費）</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>この系統のみ標準の習得ルートを使用可能</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>標準の巻物対象者には魔術師とワンダラーが含まれます。</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>必要な読者の特性（いずれか1つ）</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>この巻物はクラス段階を問わず、専門系統外でも呪文を習得させられます。</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>「刻印術」を習得した「熟練」以上のゴーレマンサー。「刻印術」習得時にランダムな刻印が2つ付与される場合もあります。</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>標準の巻物では読者の「暴力」作業制限がチェックされます。</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>巻物の読み取り権限が明示されたカスタムクラス</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>読み込み済みのカスタム魔術師クラスに、この制限付き巻物を指定しているものはありません。</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>カスタム魔術師クラスは自身の初級呪文（キャントリップ）権限または巻物に記載された読者特性を参照します。</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>上位アビリティによって付与</TM_SpellWikiParent>
+  <TM_SpellWikiChain>次のアビリティ使用後に発動可能</TM_SpellWikiChain>
+  <TM_SpellWikiItem>呪文を習得せずにアイテムから発動</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>生物固有のアビリティ</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>フェイスレスはこのアビリティの模倣技（エコー）を再現できます。</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>このアビリティには単独の習得ルートが記載されていません。</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>魔導書からの利用にはOdyssey DLC、軌道技術、および上級書写の研究が必要です。</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>ネクロマンサーがリッチに変成した際に付与されます。</TM_SpellWikiLich>
+  <TM_SpellWikiAura>「エンチャントボディ」を習得したエンチャンター。</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>「変身術」の汎用性ランク3を習得したエンチャンター。</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>「リコール」によって付与されます。帰還には有効なタイムマークが必要です。</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>「ライトスキップ」の威力ランク1を習得した光魔術師。</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>「ライトスキップ」の威力ランク2を習得した光魔術師。</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>テクノマンサーの「テクノウェポン」特化によって付与されます。</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>選択中のポーンの段階</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>魔法系ワンダラーは、試練とクラスの書物を経て候補に提示された場合にこの呪文を選択できます（最大6つの候補から2つまで選択）。</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>他の系統では段階進行を通じてこの呪文を習得できません。別ルートがある場合は個別に表示されます。</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>記載された魔法系統以外の読者は、巻物を読んでもこの呪文を習得できません。</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>大魔法陣で行う昇華の儀式によって習得します。消費される捧げ物</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>魔術師が魔法レベル20に到達すると習得します。</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>生存しているパートナーとの「ソウルボンド」によって提供される転移コマンドです。</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>このクラスリストからは他のクラシッククラスへ提供されません。上記の代替ルートを確認してください。</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>系統進行が有効な場合、この系統のみ巻物を学べます</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>クラシックルール下では、通常の魔術師と魔法系ワンダラーが刻印の巻物を読めます。カスタムクラスはそれぞれの巻物権限に従います。</TM_SpellWikiClassicBrand>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>Respec</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Reset all spent {0} skill point upgrades and refund {1} SP. Level, XP, class stages, trials, and unlocked abilities are preserved.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>Reset all spent {1} skill point upgrades on {0} and refund {2} SP?
+
+Level, XP, class initiation stages, completed trials, and unlocked or scroll-learned abilities are preserved.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: refunded {1} {2} skill points.</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>No spent skill point upgrades available to refund.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>Cannot reset skill points while drafted, downed, casting, or in a mental state.</TM_Respec_UnavailableCombat>
+</LanguageData>

@@ -136,6 +136,8 @@ namespace TorannMagic.AutoCast
             }
             if (name == "TM_FirstAid" || name == "TM_CauterizeWound")
                 return pawn?.health != null && pawn.health.HasHediffsNeedingTend(false);
+            if (name == "TM_Extinguish")
+                return caster?.Map != null && target.IsValid && TM_Calc.HasExtinguishableFireNear(caster.Map, target.Cell, 3.6f);
             // Disease/mechanite usefulness is already skill-aware in TM_Calc;
             // enforce it here as well for jobs created by external AI profiles.
             return true;

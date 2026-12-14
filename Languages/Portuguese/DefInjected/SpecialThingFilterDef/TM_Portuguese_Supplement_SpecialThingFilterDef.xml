@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>Permite cadáveres de animais erguidos como mortos-vivos por necromantes. Estes cadáveres apresentam o estado «Morto-vivo» no separador de saúde do cadáver. Quando desmarcado, os cadáveres de animais mortos-vivos são excluídos do transporte e das tarefas de talho.</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>permitir cadáveres de animais mortos-vivos</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>Permite cadáveres de peões erguidos como mortos-vivos por necromantes. Estes cadáveres apresentam o estado «Morto-vivo» no separador de saúde do cadáver; os filtros de cadáveres de colonos e forasteiros não se lhes aplicam. Quando desmarcado, os cadáveres de mortos-vivos são excluídos do transporte e das tarefas de talho.</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>permitir cadáveres de mortos-vivos</TM_AllowUndeadCorpse.label>
+</LanguageData>

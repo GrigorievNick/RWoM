@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>ліве вухо</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>ліве око</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>праве вухо</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>праве око</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>ліва нога</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>ліва стопа</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>права нога</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>права стопа</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.customLabel>ліве плече</TM_SilkGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>ліва рука</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>ліва кисть</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.customLabel>праве плече</TM_SilkGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>права рука</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>права кисть</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_SilkGolem.label>шовковий голем</TM_SilkGolem.label>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>ліва нога</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>ліва стопа</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>права нога</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>права стопа</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.customLabel>ліве плече</TM_StrawGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>ліва рука</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>ліва кисть</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.customLabel>праве плече</TM_StrawGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>права рука</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>права кисть</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_StrawGolem.label>солом'яний голем</TM_StrawGolem.label>
+  <TM_WoodGolem.label>дерев'яний голем</TM_WoodGolem.label>
+</LanguageData>

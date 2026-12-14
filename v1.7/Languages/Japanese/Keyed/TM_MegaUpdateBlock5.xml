@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Mastery_permafrost>永久凍土の核（ダメージ+25%）</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>極寒ホワイトアウト（半径+30%、マナ-20%）</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>アーク過負荷（ダメージ+25%）</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>連鎖する雷嵐（半径+20%、クールダウン-20%）</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>アルケインランス（ダメージ+30%）</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>アストラル斉射（マナ-15%、クールダウン-25%）</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>破砕衝撃波（爆発威力+35%、岩塊残骸なし）</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>星辰鉱脈核（高純度マジサイト＆鉱石脈を生成）</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>オーバークロック回路（ダメージ+25%、クールダウン-15%）</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>強化外殻（マナ-25%）</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>紅蓮の火葬焔（炎上ダメージ+30%）</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>鮮血の還流（マナ＆クールダウン-15%）</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>魂裂き（ダメージ+30%）</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>墓所の凍気（半径+25%、マナ-20%）</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>巨神の盟約（エレメンタル威力+25%）</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>次元導管（マナ-25%、クールダウン-20%）</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>鉄茨の棘（出血ダメージ+30%）</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>翠緑の開花（マナ＆クールダウン-20%）</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>精霊の奔流（連鎖ダメージ+25%）</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>トーテム共鳴（マナ-15%、クールダウン-20%）</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>ソーラーランス（ダメージ+30%）</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>光輝の光輪（半径+20%、マナ-20%）</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>時間加速（クールダウン-25%）</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>クロノアンカー（マナ-25%）</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>深淵の棘（闇ダメージ+30%）</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>虚空の吸血（マナ-20%、クールダウン-15%）</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>セイレーンの引力（引き寄せ半径+25%）</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>畏怖の魅了（マナ-20%、クールダウン-25%）</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>エントロピー奔流（混沌ダメージ+30%）</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>安定化フラックス（マナ-25%、クールダウン-20%）</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>金剛の稜堡（障壁出力+35%）</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>ルーン砲撃（マナ-15%、クールダウン-20%）</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>聖なる浄化（浄化半径+25%）</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>慈愛の恩寵（マナ＆クールダウン-25%）</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>季節風の祝福（天候威力+25%）</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>暴風の怒り（マナ＆クールダウン-20%）</TM_Mastery_tempest_fury>
+  <TM_AbilityOnCooldown>クールダウン: {0}秒</TM_AbilityOnCooldown>
+  <TM_MissingReagents>魔法陣の近くに触媒が不足しています</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>生者の偽装</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>生きた肉体の幻影を織り上げ、戦闘の合間にリッチが非戦闘のコロニー労働（研究・工芸・医療・運搬）を行えるようにします。緩やかなマナ維持コストを消費します。</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>{0}は「生者の偽装」を維持するのに十分なマナがありません。</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>鮮血の小瓶を封入</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>血魔力を35ポイント凝縮し、長期保存可能な「深紅の小瓶」を作成します（使用時に血魔力+45＆マナ+15%回復）。</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>少なくとも45の血魔力が必要です。</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>サイドアーム連射</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>副武装から徹甲弾を素早く3点バースト射撃し、標的をよろめかせます。</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>監視射撃ドクトリン</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>戦術的な監視射撃態勢に入ります（18秒間、射撃精度+5、照準時間-25%）。</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>野戦衛生興奮剤</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>緊急用の戦闘興奮剤を投与します（移動速度+0.85、痛み-30%、さらに出血中の傷を1箇所即座に止血）。</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>暗影の蝕</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>生ける影を身に纏います（近接回避+8、移動速度+1.05、近接命中+4。シャドウ魔法と統合されている場合は効果が+35%増幅）。</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>シャドウの秘術半身を覚醒させる（影の書 ＋ 未加工マジサイト50）</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0}はシャドウの武術と秘術の両半身を一つに統合しました！</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>契約悪魔の守護者を召喚（未加工マジサイト120）</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0}は魔法陣を通じて契約を結んだ悪魔を召喚しました！</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>聖骨箱による魂の再形成</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>{0}の魂は結ばれたリッチの聖骨箱（フィラクテリー）へと引き戻され、真の死を免れました！</TM_PhylacteryReform_Desc>
+  <TM_SpellStaff_Recharge>杖を再充填（{0}/{1}）</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>1チャージあたり未加工マジサイトを{0}個使用して消費された杖のチャージを回復します（完全充填には未加工マジサイト最大{1}個）。</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>{0}を再充填（+{1}チャージ、未加工マジサイト{2}個）</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>訓練を積んだ魔術師が必要です</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>{1}×{0}が必要です</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>大事業: レイライン灯火の点火（マジサイト250 ＋ ゴールド15）</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>大事業: ゴーレムコア過負荷稼働（マジサイト200 ＋ アルカリウム10）</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>大事業: 次元の亀裂遠征（マジサイト300 ＋ ヒスイ20）</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>レイライン灯火が点火されました！5日間、コロニーのすべての魔術師と戦士のエネルギー回復速度+30%、獲得XP+20%。</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>ゴーレムコアの過負荷稼働が完了しました！コロニーのゴーレム{0}体を100%まで再充電し、3日間ゴーレムの速度が上昇します。</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>次元遠征の亀裂から魔法陣に秘術の遺物が具現化しました！</TM_Megaproject_PlanarReturned>
+</LanguageData>

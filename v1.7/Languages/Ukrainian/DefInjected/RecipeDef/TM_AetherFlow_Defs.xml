@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>виготовити снаряди некро-міазми x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>Зібрати 2 снаряди некро-міазми зі сталі та 1 кристала некро-міазми.</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>Виготовляє снаряди некро-міазми.</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>виготовити ЕМІ-снаряди дикого ефіру x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>Зібрати 2 ЕМІ-снаряди дикого ефіру зі сталі та 1 кристала дикого ефіру.</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>Виготовляє снаряди дикого ефіру.</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>виготовити очисні снаряди Аніми x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>Зібрати 2 очисні снаряди Аніми зі сталі та 1 кристала Аніми.</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>Виготовляє очисні снаряди Аніми.</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>виготовити снаряди жаху Порожнечі x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>Зібрати 2 снаряди жаху Порожнечі зі сталі та 1 кристала Порожнечі.</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>Виготовляє снаряди Порожнечі.</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>нейтралізувати некро- та Аніма-кристал (x2 чистих)</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>З'єднати 1 кристал некро-міазми й 1 кристал Аніми для отримання 2 чистих манакристалів.</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>Нейтралізує протилежні кристали.</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>нейтралізувати дикий і порожнинний кристал (x2 чистих)</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>З'єднати 1 кристал дикого ефіру й 1 кристал Порожнечі в 2 чисті манакристали.</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>Нейтралізує дикий і порожнинний кристали.</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>перегнати 3 домішкові кристали в 1 чистий манакристал</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>Очистити будь-які 3 домішкові кристали в 1 чистий манакристал.</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>Переганяє домішкові кристали в чисту ману.</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

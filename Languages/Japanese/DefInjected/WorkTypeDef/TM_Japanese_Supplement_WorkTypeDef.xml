@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Magic.description>秘術および魔力を要する作業を行う。</TM_Magic.description>
+  <TM_Magic.gerundLabel>魔法作業</TM_Magic.gerundLabel>
+  <TM_Magic.label>魔法</TM_Magic.label>
+  <TM_Magic.labelShort>魔法</TM_Magic.labelShort>
+  <TM_Magic.pawnLabel>魔術師</TM_Magic.pawnLabel>
+  <TM_Magic.verb>魔法作業を行う</TM_Magic.verb>
+</LanguageData>

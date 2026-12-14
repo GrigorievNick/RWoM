@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>大空の共鳴</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>頭上の空に対するウェザーメイジの同調。地下の岩天井は集中力を重く圧迫する一方、生きた降水や魔法の空は足取りと魔術を活気づける。</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>閉ざされた空</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>穏やかな空</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>生きた空</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>爽やかな追い風</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>『晴天招来』が呼び起こした清々しい風が、屋外での足取りを速めている。</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>豊穣の雨の祝福</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>恵みの魔法の雨が作物を潤し、収穫量を高めている。</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>暖かいフェーン風</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>穏やかな暖流が屋外での手先を軽やかにし、足取りを弾ませている。</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>凍てつく向かい風</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>凍える逆風が屋外の敵に吹き付け、前進を遅らせ遠距離射撃の狙いを狂わせている。</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>オーロラ共鳴</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>調和した天の光が精神および秘術への感応度を研ぎ澄ませている。</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>オーロラの眩惑</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>揺らめく天の光の幕が、屋外にいる敵の照準を妨げている。</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

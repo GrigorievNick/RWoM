@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>知識の樹</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>淡い銀色の樹皮と青紫に輝く葉冠を持つ希少な古の秘術広葉樹。オークの木と同じ堂々たる速度（30日）で育ち、伐採すると共鳴する記憶を宿した木材『知識の木材』が得られる。これを用いてコロニーアトラス用の『発展の手記』を製本できる。</TM_TreeOfKnowledge.description>
+  <TM_KnowledgeWood.label>知識の木材</TM_KnowledgeWood.label>
+  <TM_KnowledgeWood.stuffProps.stuffAdjective>知識の木材製</TM_KnowledgeWood.stuffProps.stuffAdjective>
+  <TM_KnowledgeWood.description>『知識の樹』から伐り出された淡い銀灰色の木材。木目に沿ってほのかな青紫の心材年輪が走り、書写台での『発展の手記』の作成に適した繊細な秘術共鳴を宿すほか、輝く彫刻や気品ある魔導家具・壁・扉の建材としても優れている。</TM_KnowledgeWood.description>
+  <TM_DevelopmentNotes.label>発展の手記</TM_DevelopmentNotes.label>
+  <TM_DevelopmentNotes.description>『知識の木材』から漉いた紙葉にマジサイトインクでコロニーの教義、秘術図譜、実地研究を克明に記し製本した冊子。『アトラス』タブで直接消費することで、コロニー全体に及ぶ恒久的なパッシブボーナスを解放できる。\n\n書写台で作成できるほか、クエスト報酬としても入手できる。</TM_DevelopmentNotes.description>
+</LanguageData>

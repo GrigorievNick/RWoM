@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ShowWorkshopUpdateNotifications>Mostrar notificaciones de actualización de Steam Workshop (menú principal y alerta silenciosa en partida)</TM_ShowWorkshopUpdateNotifications>
+  <TM_ShowWorkshopUpdateNotificationsDesc>Comprueba en segundo plano Steam Workshop y el manifiesto de versiones de RWoM para A RimWorld of Magic, RWoM Core, RWoM Integrations y Kure's Class Expansion. Muestra una ventana en el menú principal y una alerta informativa silenciosa en partida cuando hay una versión más reciente.</TM_ShowWorkshopUpdateNotificationsDesc>
+
+  <TM_WorkshopUpdate_CheckingShort>Comprobando...</TM_WorkshopUpdate_CheckingShort>
+  <TM_WorkshopUpdate_CheckBtn>Buscar actualizaciones</TM_WorkshopUpdate_CheckBtn>
+  <TM_WorkshopUpdate_ChangelogBtn>Novedades</TM_WorkshopUpdate_ChangelogBtn>
+  <TM_WorkshopUpdate_BannerTooltipHeader>Módulos instalados del ecosistema RWoM:</TM_WorkshopUpdate_BannerTooltipHeader>
+  <TM_WorkshopUpdate_NotActive>no activo</TM_WorkshopUpdate_NotActive>
+  <TM_WorkshopUpdate_UpdateTo>Actualización: {0}</TM_WorkshopUpdate_UpdateTo>
+  <TM_WorkshopUpdate_UpToDate>Actualizado</TM_WorkshopUpdate_UpToDate>
+  <TM_WorkshopUpdate_UpdatedOn>Actualizado: {0}</TM_WorkshopUpdate_UpdatedOn>
+  <TM_WorkshopUpdate_BadgeAvailable>¡Actualización disponible!</TM_WorkshopUpdate_BadgeAvailable>
+  <TM_WorkshopUpdate_BadgeUpToDate>Actualizado</TM_WorkshopUpdate_BadgeUpToDate>
+
+  <TM_WorkshopUpdate_WindowTitleAvailable>A RimWorld of Magic — Actualización disponible en Steam Workshop</TM_WorkshopUpdate_WindowTitleAvailable>
+  <TM_WorkshopUpdate_WindowTitleStatus>A RimWorld of Magic — Versiones instaladas y novedades</TM_WorkshopUpdate_WindowTitleStatus>
+  <TM_WorkshopUpdate_WindowSubtitleAvailable>Uno o más módulos activos de RWoM tienen una versión más reciente en Steam Workshop. Reinicia Steam / RimWorld si aún no se ha descargado.</TM_WorkshopUpdate_WindowSubtitleAvailable>
+  <TM_WorkshopUpdate_WindowSubtitleUpToDate>Todos los módulos activos del ecosistema RWoM coinciden con la última versión de Workshop.</TM_WorkshopUpdate_WindowSubtitleUpToDate>
+  <TM_WorkshopUpdate_OpenWorkshopBtn>Steam Workshop</TM_WorkshopUpdate_OpenWorkshopBtn>
+  <TM_WorkshopUpdate_RecentChangesHeader>Actualizaciones recientes y notas de versión</TM_WorkshopUpdate_RecentChangesHeader>
+  <TM_WorkshopUpdate_CloseBtn>Cerrar</TM_WorkshopUpdate_CloseBtn>
+  <TM_WorkshopUpdate_SkipVersionBtn>Omitir versión</TM_WorkshopUpdate_SkipVersionBtn>
+  <TM_WorkshopUpdate_RemindLaterBtn>Recordar después</TM_WorkshopUpdate_RemindLaterBtn>
+  <TM_WorkshopUpdate_NoChangelogLoaded>Aún no hay notas de versión en caché. Pulsa «Buscar actualizaciones» o «Steam Workshop» para ver las notas de cambios.</TM_WorkshopUpdate_NoChangelogLoaded>
+
+  <TM_WorkshopUpdate_AlertLabel>Actualización de RWoM</TM_WorkshopUpdate_AlertLabel>
+  <TM_WorkshopUpdate_AlertDescHeader>Hay una actualización más reciente en Steam Workshop para uno o más mods activos del ecosistema A RimWorld of Magic:</TM_WorkshopUpdate_AlertDescHeader>
+  <TM_WorkshopUpdate_AlertDescFooter>Haz clic en esta alerta para abrir el registro de cambios completo, ver Steam Workshop o descartar este aviso.</TM_WorkshopUpdate_AlertDescFooter>
+</LanguageData>

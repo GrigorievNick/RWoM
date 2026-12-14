@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>Reiniciar</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Reinicia todas las mejoras de puntos de habilidad gastados en {0} y devuelve {1} PH. Se conservan el nivel, la EXP, las etapas de clase, las pruebas y las habilidades desbloqueadas.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>¿Reiniciar todas las mejoras de puntos de habilidad de {1} en {0} y devolver {2} PH?
+
+Se conservarán el nivel, la EXP, las etapas de iniciación, las pruebas completadas y todas las habilidades desbloqueadas o aprendidas por pergamino.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: se devolvieron {1} puntos de habilidad ({2}).</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>No hay mejoras de puntos de habilidad gastados para devolver.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>No se pueden reiniciar los puntos de habilidad estando reclutado, abatido, lanzando una habilidad o en estado mental.</TM_Respec_UnavailableCombat>
+</LanguageData>

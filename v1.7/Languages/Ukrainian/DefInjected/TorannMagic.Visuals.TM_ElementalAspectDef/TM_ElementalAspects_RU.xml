@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Aspect_AzulaBlueFlame.label>Синє полум’я Азули</TM_Aspect_AzulaBlueFlame.label>
+  <TM_Aspect_AzulaBlueFlame.description>Переналаштовує спектр арканних і піромантичних чарів у насичене кобальтово-сапфірове полум’я.</TM_Aspect_AzulaBlueFlame.description>
+  <TM_Aspect_NecroGhostfire.label>Примарний некро-вогонь</TM_Aspect_NecroGhostfire.label>
+  <TM_Aspect_NecroGhostfire.description>Наповнює закляття, магічні кола та сяйво аватара моторошним блідо-смарагдовим спектральним вогнем.</TM_Aspect_NecroGhostfire.description>
+  <TM_Aspect_CrimsonLightning.label>Багряна блискавка</TM_Aspect_CrimsonLightning.label>
+  <TM_Aspect_CrimsonLightning.description>Пронизує рунічні печатки, снаряди та спалахи влучань нестримними багряно-червоними розрядами.</TM_Aspect_CrimsonLightning.description>
+  <TM_Aspect_GoldenFrost.label>Золотий лід</TM_Aspect_GoldenFrost.label>
+  <TM_Aspect_GoldenFrost.description>Перетворює кристалічні уламки та магічні печатки на сяйливе бурштиново-золоте світло.</TM_Aspect_GoldenFrost.description>
+  <TM_Aspect_StarlightArcane.label>Зоряний аркан</TM_Aspect_StarlightArcane.label>
+  <TM_Aspect_StarlightArcane.description>Огортає матриці заклять і шлейфи польоту яскравим фіолетово-індиговим астральним мерехтінням.</TM_Aspect_StarlightArcane.description>
+  <TM_Aspect_EmeraldStorm.label>Смарагдовий шторм</TM_Aspect_EmeraldStorm.label>
+  <TM_Aspect_EmeraldStorm.description>Наповнює магічні розряди та захисні кола чистим нефритово-бірюзовим сяйвом вітру.</TM_Aspect_EmeraldStorm.description>
+</LanguageData>

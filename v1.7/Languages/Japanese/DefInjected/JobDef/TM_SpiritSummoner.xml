@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritSummonMinion.reportString>宿主を介して使い魔を召喚している。</TM_SpiritSummonMinion.reportString>
+  <TM_SpiritSummonElemental.reportString>宿主を介してエレメンタルを召喚している。</TM_SpiritSummonElemental.reportString>
+  <TM_SpiritSummonPylon.reportString>宿主を介して防衛パイロンを召喚している。</TM_SpiritSummonPylon.reportString>
+  <TM_SpiritSummonExplosive.reportString>宿主を介してマナ地雷を召喚している。</TM_SpiritSummonExplosive.reportString>
+  <TM_SpiritSummonPoppi.reportString>宿主を介してポッピを召喚している。</TM_SpiritSummonPoppi.reportString>
+  <TM_SpiritPack.reportString>宿主を介して霊狼の群れを召喚している。</TM_SpiritPack.reportString>
+  <TM_SpiritPack_I.reportString>宿主を介して霊狼の群れを召喚している。</TM_SpiritPack_I.reportString>
+  <TM_SpiritPack_II.reportString>宿主を介して霊狼の群れを召喚している。</TM_SpiritPack_II.reportString>
+  <TM_SpiritPack_III.reportString>宿主を介して霊狼の群れを召喚している。</TM_SpiritPack_III.reportString>
+  <TM_SpiritDismissMinion.reportString>宿主を介して使い魔を帰還させている。</TM_SpiritDismissMinion.reportString>
+</LanguageData>

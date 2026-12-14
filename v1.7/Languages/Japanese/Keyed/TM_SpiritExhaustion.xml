@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>1ランクごとに「スピリットドレイン」のクールダウンを10%短縮します。</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>1ランクごとに発動コストを軽減し、他の手段から得る霊力を10%増加させます。</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>1ランクごとに詠唱維持時間を15%短縮します。</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

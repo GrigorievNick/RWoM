@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspect_LucidEcho.label>霊相：澄明なる反響</TM_SpiritAspect_LucidEcho.label>
+  <TM_SpiritAspect_LucidEcho.description>極端な歪みに染まっていない澄み切った均衡の魂。最大霊力+15、全体学習速度+10%を付与する。</TM_SpiritAspect_LucidEcho.description>
+  <TM_SpiritAspect_Dreamer.label>霊相：夢見人</TM_SpiritAspect_Dreamer.label>
+  <TM_SpiritAspect_Dreamer.description>穏やかな夢を漂う静穏な霊。心を落ち着かせ（精神崩壊しきい値-8%、精神感応度-50%）、精神崩壊を鎮める『静穏の触れ合い』を付与する。</TM_SpiritAspect_Dreamer.description>
+  <TM_SpiritAspect_Guardian.label>霊相：守護霊</TM_SpiritAspect_Guardian.label>
+  <TM_SpiritAspect_Guardian.description>護りを司る祖霊の魂。医療処置を高め（治療速度+15%、治療品質+10%）、受けるダメージを20%軽減し、止血と創傷治癒を行う『エーテル治癒』を付与する。</TM_SpiritAspect_Guardian.description>
+  <TM_SpiritAspect_WildSpirit.label>霊相：野生の霊</TM_SpiritAspect_WildSpirit.label>
+  <TM_SpiritAspect_WildSpirit.description>生きた荒野に同調する俊敏な魂。移動速度（+12%）、植物作業速度（+20%）、動物調教（+25%）を高め、『霊狼召喚』を付与する。</TM_SpiritAspect_WildSpirit.description>
+  <TM_SpiritAspect_RestlessWraith.label>霊相：荒ぶる怨霊</TM_SpiritAspect_RestlessWraith.label>
+  <TM_SpiritAspect_RestlessWraith.description>戦火あるいは死霊術の中で鍛えられた復讐の魂。日常作業（作業速度-10%）を代償に戦闘力を高め（近接ダメージ+15%、照準遅延-10%）、敵を恐怖させる『怪異の憑依』を付与する。</TM_SpiritAspect_RestlessWraith.description>
+</LanguageData>

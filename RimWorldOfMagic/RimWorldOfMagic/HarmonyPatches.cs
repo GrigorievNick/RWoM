@@ -94,8 +94,12 @@ namespace TorannMagic
                  new HarmonyMethod(patchType, nameof(Pawn_Gizmo_TogglePatch)), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(CompPowerPlant), "CompTick"), null,
                  new HarmonyMethod(patchType, nameof(PowerCompTick_Overdrive_Postfix)), null);
-            SafePatch(harmonyInstance, AccessTools.Method(typeof(Building_TurretGun), "Tick"), null,
+            SafePatch(harmonyInstance, AccessTools.Method(typeof(Building_TurretGun), "Tick"),
+                 new HarmonyMethod(patchType, nameof(TurretGunTick_StealthAndSmoke_Prefix)),
                  new HarmonyMethod(patchType, nameof(TurretGunTick_Overdrive_Postfix)), null);
+            SafePatch(harmonyInstance, AccessTools.Method(typeof(Building_TurretGun), "BeginBurst"),
+                 new HarmonyMethod(patchType, nameof(TurretGunBeginBurst_StealthAndSmoke_Prefix)),
+                 null, null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(CompRefuelable), "PostDraw"), new HarmonyMethod(patchType, nameof(CompRefuelable_DrawBar_Prefix)),
                  null, null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(AutoUndrafter), "ShouldAutoUndraft"), new HarmonyMethod(patchType, nameof(AutoUndrafter_Undead_Prefix)),
@@ -4382,7 +4386,12 @@ namespace TorannMagic
                     }
 
                     bool canBecomeClassless = false;
-                    if (ModOptions.Settings.Instance.Wanderer && __instance.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted) && __instance.ageTracker.AgeBiologicalYears >= 4)
+                    bool hasBetaState = ClassProgression.ClassIdentity.TryGetState(__instance, out var betaGizmoState);
+                    bool canPromoteWanderer = !hasBetaState
+                        || (betaGizmoState.Disciplines.Count == 0 && !ClassProgression.ClassInitiation.HasLegacyClass(__instance))
+                        || ((betaGizmoState.Vocation & ClassProgression.Vocation.Mage) == 0
+                            && (betaGizmoState.Find("rwom.wanderer") != null || ClassProgression.MulticlassSystem.CountOwnedClasses(__instance) < ClassProgression.MulticlassSystem.MaxClassesAllowed));
+                    if (ModOptions.Settings.Instance.Wanderer && canPromoteWanderer && __instance.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted) && __instance.ageTracker.AgeBiologicalYears >= 4)
                     {
                         Command_Action itemWanderer = compMagic == null ? null : (Command_Action)compMagic.GetGizmoCommands("wanderer");
                         if (itemWanderer != null)
@@ -4392,7 +4401,11 @@ namespace TorannMagic
                         }
                     }
 
-                    if (ModOptions.Settings.Instance.Wayfarer && __instance.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy) && __instance.ageTracker.AgeBiologicalYears >= 4)
+                    bool canPromoteWayfarer = !hasBetaState
+                        || (betaGizmoState.Disciplines.Count == 0 && !ClassProgression.ClassInitiation.HasLegacyClass(__instance))
+                        || ((betaGizmoState.Vocation & ClassProgression.Vocation.Warrior) == 0
+                            && (betaGizmoState.Find("rwom.wanderer") != null || ClassProgression.MulticlassSystem.CountOwnedClasses(__instance) < ClassProgression.MulticlassSystem.MaxClassesAllowed));
+                    if (ModOptions.Settings.Instance.Wayfarer && canPromoteWayfarer && __instance.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy) && __instance.ageTracker.AgeBiologicalYears >= 4)
                     {
                         Command_Action itemWayfarer = compMight == null ? null : (Command_Action)compMight.GetGizmoCommands("wayfarer");
                         if (itemWayfarer != null)
@@ -7523,6 +7536,8 @@ namespace TorannMagic
             {
                 HediffDef def = hediffs[i]?.def;
                 if (def != null && (def == TorannMagicDefOf.TM_InvisibilityHD
+                    || def == TorannMagicDefOf.TM_ShadowCloakHD
+                    || def == TorannMagicDefOf.TM_ShadowSlayerCloakHD
                     || def == TorannMagicDefOf.TM_DisguiseHD
                     || def == TorannMagicDefOf.TM_DisguiseHD_I
                     || def == TorannMagicDefOf.TM_DisguiseHD_II
@@ -7545,15 +7560,211 @@ namespace TorannMagic
             return hidden;
         }
 
+        private static readonly FieldInfo InvisibilityLastDisruptedField =
+            AccessTools.Field(typeof(HediffComp_Invisibility), "lastDisrupted");
+        private static readonly FieldInfo InvisibilityWasForcedVisibleField =
+            AccessTools.Field(typeof(HediffComp_Invisibility), "wasForcedVisibleLastTick");
+        private static readonly MethodInfo InvisibilityBecomeInvisibleMethod =
+            AccessTools.Method(typeof(HediffComp_Invisibility), "BecomeInvisible", new[] { typeof(bool) });
+
+        [ThreadStatic]
+        private static List<IntVec3> turretSightDestCells;
+        [ThreadStatic]
+        private static List<IntVec3> turretSightSourceCells;
+
+        internal static void RefreshPawnInvisibility(Pawn pawn, Hediff cloakHediff)
+        {
+            if (pawn == null) return;
+            HediffComp_Invisibility invisComp = cloakHediff?.TryGetComp<HediffComp_Invisibility>();
+            if (invisComp != null)
+            {
+                InvisibilityLastDisruptedField?.SetValue(invisComp, -99999);
+                InvisibilityWasForcedVisibleField?.SetValue(invisComp, false);
+                InvisibilityBecomeInvisibleMethod?.Invoke(invisComp, new object[] { true });
+            }
+            if (pawn.Spawned && pawn.Map?.attackTargetsCache != null)
+            {
+                pawn.Map.attackTargetsCache.UpdateTarget(pawn);
+            }
+        }
+
+        internal static bool CellBlocksTurretSightBySmokeOrShadow(IntVec3 cell, Map map)
+        {
+            if (map == null || !cell.InBounds(map))
+            {
+                return false;
+            }
+            if (map.gasGrid != null && cell.AnyGas(map, GasType.BlindSmoke))
+            {
+                return true;
+            }
+            ThingDef shadowFog = TorannMagicDefOf.Fog_Shadows;
+            if (shadowFog != null && map.thingGrid != null)
+            {
+                List<Thing> things = map.thingGrid.ThingsListAtFast(cell);
+                if (things != null)
+                {
+                    for (int i = 0; i < things.Count; i++)
+                    {
+                        if (things[i]?.def == shadowFog)
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        internal static bool IsConcealedFromTurretBySmokeOrShadow(Thing seer, LocalTargetInfo target)
+        {
+            Map map = seer?.Map;
+            if (seer == null || map == null || !seer.Position.InBounds(map))
+            {
+                return false;
+            }
+            if (CellBlocksTurretSightBySmokeOrShadow(seer.Position, map))
+            {
+                return true;
+            }
+            Func<IntVec3, bool> validator = c => !CellBlocksTurretSightBySmokeOrShadow(c, map);
+            if (target.HasThing && target.Thing != null)
+            {
+                Thing targetThing = target.Thing;
+                if (!targetThing.Spawned || targetThing.Map != map)
+                {
+                    return false;
+                }
+                if (CellBlocksTurretSightBySmokeOrShadow(targetThing.Position, map))
+                {
+                    return true;
+                }
+                List<IntVec3> destCells = turretSightDestCells ?? (turretSightDestCells = new List<IntVec3>(8));
+                destCells.Clear();
+                ShootLeanUtility.CalcShootableCellsOf(destCells, targetThing, seer.Position);
+                for (int i = 0; i < destCells.Count; i++)
+                {
+                    IntVec3 dest = destCells[i];
+                    if (!CellBlocksTurretSightBySmokeOrShadow(dest, map)
+                        && GenSight.LineOfSight(seer.Position, dest, map, skipFirstCell: true, validator))
+                    {
+                        return false;
+                    }
+                }
+                List<IntVec3> sourceCells = turretSightSourceCells ?? (turretSightSourceCells = new List<IntVec3>(8));
+                sourceCells.Clear();
+                ShootLeanUtility.LeanShootingSourcesFromTo(seer.Position, targetThing.Position, map, sourceCells);
+                for (int j = 0; j < sourceCells.Count; j++)
+                {
+                    IntVec3 src = sourceCells[j];
+                    if (!src.CanBeSeenOver(map) || CellBlocksTurretSightBySmokeOrShadow(src, map))
+                    {
+                        continue;
+                    }
+                    for (int k = 0; k < destCells.Count; k++)
+                    {
+                        IntVec3 dest = destCells[k];
+                        if (!CellBlocksTurretSightBySmokeOrShadow(dest, map)
+                            && GenSight.LineOfSight(src, dest, map, skipFirstCell: true, validator))
+                        {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            }
+            if (target.Cell.IsValid && target.Cell.InBounds(map))
+            {
+                if (CellBlocksTurretSightBySmokeOrShadow(target.Cell, map))
+                {
+                    return true;
+                }
+                return !GenSight.LineOfSight(seer.Position, target.Cell, map, skipFirstCell: true, validator);
+            }
+            return false;
+        }
+
+        internal static bool ShouldTurretDropAutoTarget(Building_Turret turret, LocalTargetInfo currentTarget)
+        {
+            if (turret == null || !turret.Spawned || turret.Map == null || !currentTarget.IsValid)
+            {
+                return false;
+            }
+            if (currentTarget.Thing is Pawn targetPawn)
+            {
+                if (!targetPawn.Spawned || targetPawn.Dead || targetPawn.Map != turret.Map
+                    || IsHiddenFromTargeting(targetPawn) || targetPawn.IsPsychologicallyInvisible())
+                {
+                    return true;
+                }
+            }
+            Verb attackVerb = (turret is Building_TurretGun tg && tg.gun == null) ? null : turret.AttackVerb;
+            if (attackVerb == null || !attackVerb.ProjectileFliesOverhead())
+            {
+                if (IsConcealedFromTurretBySmokeOrShadow(turret, currentTarget))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        internal static void DropTurretAutoTarget(Building_TurretGun turret, ref LocalTargetInfo currentTargetInt, ref int burstWarmupTicksLeft)
+        {
+            currentTargetInt = LocalTargetInfo.Invalid;
+            burstWarmupTicksLeft = 0;
+            Verb attackVerb = (turret != null && turret.gun != null) ? turret.AttackVerb : null;
+            if (attackVerb != null && attackVerb.state == VerbState.Bursting)
+            {
+                attackVerb.Reset();
+            }
+        }
+
+        public static void TurretGunTick_StealthAndSmoke_Prefix(Building_TurretGun __instance, ref LocalTargetInfo ___currentTargetInt, ref int ___burstWarmupTicksLeft)
+        {
+            if (__instance == null || !__instance.Spawned || __instance.Map == null) return;
+            if (!___currentTargetInt.IsValid || __instance.ForcedTarget.IsValid) return;
+            if (ShouldTurretDropAutoTarget(__instance, ___currentTargetInt))
+            {
+                DropTurretAutoTarget(__instance, ref ___currentTargetInt, ref ___burstWarmupTicksLeft);
+            }
+        }
+
+        public static bool TurretGunBeginBurst_StealthAndSmoke_Prefix(Building_TurretGun __instance, ref LocalTargetInfo ___currentTargetInt, ref int ___burstWarmupTicksLeft)
+        {
+            if (__instance == null || !__instance.Spawned || __instance.Map == null) return true;
+            if (!___currentTargetInt.IsValid || __instance.ForcedTarget.IsValid) return true;
+            if (ShouldTurretDropAutoTarget(__instance, ___currentTargetInt))
+            {
+                DropTurretAutoTarget(__instance, ref ___currentTargetInt, ref ___burstWarmupTicksLeft);
+                return false;
+            }
+            return true;
+        }
+
         [HarmonyPatch(typeof(AttackTargetFinder), "CanSee", null)]
         public class AttackTargetFinder_CanSee_Patch
         {
-            public static bool Prefix(Thing target, ref bool __result)
+            public static bool Prefix(Thing seer, Thing target, ref bool __result)
             {
-                if (target is Pawn targetPawn && IsHiddenFromTargeting(targetPawn))
+                if (target is Pawn targetPawn)
                 {
-                    __result = false;
-                    return false;
+                    if (IsHiddenFromTargeting(targetPawn)
+                        || (seer is Building_Turret && targetPawn.IsPsychologicallyInvisible()))
+                    {
+                        __result = false;
+                        return false;
+                    }
+                }
+                if (seer is Building_Turret turretSeer && target != null && seer.Map != null && target.Map == seer.Map)
+                {
+                    Verb attackVerb = (turretSeer is Building_TurretGun tg && tg.gun == null) ? null : turretSeer.AttackVerb;
+                    if ((attackVerb == null || !attackVerb.ProjectileFliesOverhead())
+                        && IsConcealedFromTurretBySmokeOrShadow(turretSeer, target))
+                    {
+                        __result = false;
+                        return false;
+                    }
                 }
                 return true;
             }

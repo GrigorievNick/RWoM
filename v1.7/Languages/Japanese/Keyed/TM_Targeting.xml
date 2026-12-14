@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}: 対象が射程外です ― もう一度クリックすると接近して「{1}」を発動します。</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}: 射線が通っていません ― もう一度クリックすると射線内へ移動して「{1}」を発動します。</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>再クリックで移動して発動</TM_ConfirmApproachCursor>
+</LanguageData>

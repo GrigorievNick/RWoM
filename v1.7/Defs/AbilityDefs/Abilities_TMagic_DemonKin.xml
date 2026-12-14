@@ -572,7 +572,7 @@ Warlocks and Succubi dominate their foes in different ways. Warlocks will attemp
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Attraction</defName>
         <label>Attraction</label>
-        <uiIconPath>UI/repulsion</uiIconPath>
+        <uiIconPath>UI/tm_attraction</uiIconPath>
         <description>Creates a large shadow well that draws all nearby pawns into its center. Shadows will cling to any creature affected by Attraction, drastically reducing their movement speed for a short time.
 
 Cast time: 3s
@@ -621,7 +621,7 @@ Cooldown: 60</description>
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Attraction_I</defName>
         <label>Attraction</label>
-        <uiIconPath>UI/repulsion</uiIconPath>
+        <uiIconPath>UI/tm_attraction</uiIconPath>
         <description>Creates a large shadow well that draws all nearby pawns into its center. Shadows will cling to any creature affected by Attraction, drastically reducing their movement speed for a short time.
 
 Cast time: 2.6s
@@ -669,7 +669,7 @@ Cooldown: 55</description>
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Attraction_II</defName>
         <label>Attraction</label>
-        <uiIconPath>UI/repulsion</uiIconPath>
+        <uiIconPath>UI/tm_attraction</uiIconPath>
         <description>Creates a large shadow well that draws all nearby pawns into its center. Shadows will cling to any creature affected by Attraction, drastically reducing their movement speed for a short time.
 
 Cast time: 2.3s
@@ -717,7 +717,7 @@ Cooldown: 50</description>
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Attraction_III</defName>
         <label>Attraction</label>
-        <uiIconPath>UI/repulsion</uiIconPath>
+        <uiIconPath>UI/tm_attraction</uiIconPath>
         <description>Creates a large shadow well that draws all nearby pawns into its center. Shadows will cling to any creature affected by Attraction, drastically reducing their movement speed for a short time.
 
 Cast time: 2s

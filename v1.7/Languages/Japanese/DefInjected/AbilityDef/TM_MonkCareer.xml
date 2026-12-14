@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_MonkPalmSeal.label>掌印</TM_Bridge_MonkPalmSeal.label>
+  <TM_Bridge_MonkPalmSeal.description>隣接する敵に素手で一撃を放ち、16/22/28の霊的ダメージを与えて1秒間行動を中断させる。基本消費気：20、クールダウン：30秒。</TM_Bridge_MonkPalmSeal.description>
+  <TM_Bridge_MonkSilentMeridian.label>静寂の経絡</TM_Bridge_MonkSilentMeridian.label>
+  <TM_Bridge_MonkSilentMeridian.description>素手のままその場に留まる。5秒の準備の後、12秒かけて3回の波動を放ち、5セル以内の視界内にいる敵最大4体にそれぞれ12の霊的ダメージを与える。最初の波動は2秒間スタンさせ、リソース1種を最大値の15%まで吸収する。消費気：60%、クールダウン：2日。</TM_Bridge_MonkSilentMeridian.description>
+</LanguageData>

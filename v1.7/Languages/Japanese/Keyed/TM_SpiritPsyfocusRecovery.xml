@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>精神力転化</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>スピリットのサイフォーカスを30%ポイント消費し、最大霊力の25%を回復します。再使用には6時間かかります。</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>スピリットが消耗しすぎており、サイフォーカスを引き出せません。</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>あと{0}で使用可能。</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>霊力はすでに満タンです。</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>スピリットに30%以上のサイフォーカスが必要です。</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AcademyStartText>你们穿过南侧宿舍进入了这座废弃的魔法学院。这里留有床铺、厨房与补给。带顶的环形长廊通往各个被封印的侧翼，中央则是四座露天的荒芜花园。
+
+选中被封印的大门并指派一名殖民者破译封印。在此之前请做好准备：低阶元素游荡在走廊之中，黑暗女巫集会占据了图书馆与实验室，刺客公会盘踞在营地与仓库，而嵌合体研究室内仍关押着危险的实验体。
+
+这是一张常规殖民地地图，清理后的房间可以连成日常工作与补给路线。室外的作物受当地气候与季节影响。读档不会刷新敌人或战利品。在房间被开启前，结界会将未发现的生物封存在休眠状态。</TM_AcademyStartText>
+  <TM_AcademyUnlock>破译封印</TM_AcademyUnlock>
+  <TM_AcademyUnlockDesc>指派一名殖民者在门前作业1200刻。无需特定职业，中断后进度会保留。门后可能潜伏着敌人。</TM_AcademyUnlockDesc>
+  <TM_AcademyUnlocked>封印已解开。</TM_AcademyUnlocked>
+  <TM_AcademySealProgress>破译进度：{0}</TM_AcademySealProgress>
+  <TM_AcademyWing>封印侧翼</TM_AcademyWing>
+  <TM_AcademyGallery>环形长廊</TM_AcademyGallery>
+  <TM_AcademyGarden>露天温室</TM_AcademyGarden>
+  <TM_AcademyRoom0>主仓库</TM_AcademyRoom0>
+  <TM_AcademyRoom1>教室</TM_AcademyRoom1>
+  <TM_AcademyRoom2>劫掠者营房</TM_AcademyRoom2>
+  <TM_AcademyRoom3>图书馆</TM_AcademyRoom3>
+  <TM_AcademyRoom4>典籍档案馆</TM_AcademyRoom4>
+  <TM_AcademyRoom5>导师居室</TM_AcademyRoom5>
+  <TM_AcademyRoom6>教室</TM_AcademyRoom6>
+  <TM_AcademyRoom7>导师居室</TM_AcademyRoom7>
+  <TM_AcademyRoom8>医务室</TM_AcademyRoom8>
+  <TM_AcademyRoom9>诊疗室</TM_AcademyRoom9>
+  <TM_AcademyRoom10>嵌合体研究室</TM_AcademyRoom10>
+  <TM_AcademyRoom11>观察室</TM_AcademyRoom11>
+  <TM_AcademyRoom12>实验室</TM_AcademyRoom12>
+  <TM_AcademyRoom13>导师办公室</TM_AcademyRoom13>
+  <TM_AcademyRoom14>奥术工坊</TM_AcademyRoom14>
+  <TM_AcademyRoom15>杂物库房</TM_AcademyRoom15>
+  <TM_AcademyRoom16>厨房与餐厅</TM_AcademyRoom16>
+  <TM_AcademyRoom17>南侧宿舍</TM_AcademyRoom17>
+  <TM_AcademyRoom19>南侧宿舍</TM_AcademyRoom19>
+  <TM_AcademyRoom20>生活居室</TM_AcademyRoom20>
+  <TM_AcademyRoom21>导师居室</TM_AcademyRoom21>
+  <TM_AcademyRoom22>学徒宿舍</TM_AcademyRoom22>
+  <TM_AcademyRoom23>教室</TM_AcademyRoom23>
+</LanguageData>

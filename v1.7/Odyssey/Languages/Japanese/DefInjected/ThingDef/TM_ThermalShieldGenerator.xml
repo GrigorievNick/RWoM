@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ThermalShieldGenerator.label>熱シールド発生器</TM_ThermalShieldGenerator.label>
+  <TM_ThermalShieldGenerator.description>地上・宇宙を問わず、本体および接続されたマナビーコンから半径5マス以内を寒冷から保護します。容量100の内蔵マナバッファのマナのみを使用します。同一の接続ネットワーク内で稼働する発生器は1基のみで、追加の発生器は待機状態になります。寒冷セル1マスあたり毎秒0.001マナ（寒冷セル100マスで毎秒0.1マナ）を消費します。最大出力時は実効体感温度を最低21°Cまで引き上げ、マナ不足時は21°Cに向けた部分的な保護を提供します。高温域の冷却、酸素供給、部屋の物理的な暖房は行いません。</TM_ThermalShieldGenerator.description>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>允许曾被死灵法师唤醒为亡灵的动物尸体。此类尸体的健康面板上带有“不死者”状态标记。取消勾选时，亡灵动物尸体将被排除在搬运与屠宰清单之外。</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>允许亡灵动物尸体</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>允许曾被死灵法师唤醒为亡灵的类人尸体。此类尸体的健康面板上带有“不死者”状态标记；殖民者尸体与陌生人尸体开关对其无效。取消勾选时，亡灵尸体将被排除在搬运与屠宰清单之外。</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>允许亡灵尸体</TM_AllowUndeadCorpse.label>
+</LanguageData>

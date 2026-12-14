@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaGene.label>マナ</TM_ManaGene.label>
+  <TM_StaminaGene.label>スタミナ</TM_StaminaGene.label>
+  <TM_ManaGene.description>クラスを持たない保有者に「魔法の素質」を与え、魔術師クラスを習得できるようにします。すでにクラスを持つポーンに対しては魔法能力の標識としてのみ機能し、別のクラスや追加の素質は付与しません。保有者の子供は「秘められし魔導」の遺伝子を持って生まれることがあります。</TM_ManaGene.description>
+  <TM_StaminaGene.description>クラスを持たない保有者に「武術の素質」を与え、戦士クラスを習得できるようにします。すでにクラスを持つポーンに対しては武術能力の標識としてのみ機能し、別のクラスや追加の素質は付与しません。保有者の子供は「眠れる武人」の遺伝子を持って生まれることがあります。</TM_StaminaGene.description>
+</LanguageData>

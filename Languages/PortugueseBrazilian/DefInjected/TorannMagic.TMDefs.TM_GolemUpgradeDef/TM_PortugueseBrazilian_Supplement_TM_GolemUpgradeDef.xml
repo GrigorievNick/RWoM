@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Golem_SilkEnergyEfficiency.description>Aumenta a eficiência energética em 8% por nível. A eficiência inicial é de 40%.</TM_Golem_SilkEnergyEfficiency.description>
+  <TM_Golem_SilkEnergyEfficiency.label>eficiência energética</TM_Golem_SilkEnergyEfficiency.label>
+  <TM_Golem_SilkEnergyRate.description>Aumenta a taxa de recarga de energia em 10% por nível. A recarga inicial é de 20 de energia/hora.</TM_Golem_SilkEnergyRate.description>
+  <TM_Golem_SilkEnergyRate.label>regeneração de energia</TM_Golem_SilkEnergyRate.label>
+  <TM_Golem_SilkLifeStage.description>Aumenta os atributos:
+Movimento:	+[20%/30%/40%]
+Vida:		+[20%/40%/60%]</TM_Golem_SilkLifeStage.description>
+  <TM_Golem_SilkLifeStage.label>nível de estrutura</TM_Golem_SilkLifeStage.label>
+  <TM_Golem_SilkMaxEnergy.description>Aumenta a energia máxima em 100 por nível. A energia máxima inicial é de 300.</TM_Golem_SilkMaxEnergy.description>
+  <TM_Golem_SilkMaxEnergy.label>armazenamento de energia</TM_Golem_SilkMaxEnergy.label>
+  <TM_Golem_SilkRepair.label>restaurar peça</TM_Golem_SilkRepair.label>
+  <TM_Golem_SilkSkills.description>Aumenta o nível da perícia de supervisão em 1 por nível. Começa com nível 7.</TM_Golem_SilkSkills.description>
+  <TM_Golem_SilkSkills.label>Aprimoramento de Perícias</TM_Golem_SilkSkills.label>
+  <TM_Golem_StrawArmor.description>Aumenta a proteção geral:
+Contundente:	+[6,11,15]%
+Cortante:	+[5,9,13]%
+Térmica:	+[4,7,10]%</TM_Golem_StrawArmor.description>
+  <TM_Golem_StrawArmor.label>armadura</TM_Golem_StrawArmor.label>
+  <TM_Golem_StrawEnergyEfficiency.description>Aumenta a eficiência energética em 6% por nível. A eficiência inicial é de 30%.</TM_Golem_StrawEnergyEfficiency.description>
+  <TM_Golem_StrawEnergyEfficiency.label>eficiência energética</TM_Golem_StrawEnergyEfficiency.label>
+  <TM_Golem_StrawEnergyRate.description>Aumenta a taxa de recarga de energia em 20% por nível. A recarga inicial é de 20 de energia/hora.</TM_Golem_StrawEnergyRate.description>
+  <TM_Golem_StrawEnergyRate.label>regeneração de energia</TM_Golem_StrawEnergyRate.label>
+  <TM_Golem_StrawLifeStage.description>Aumenta os atributos:
+Movimento:	+[20%/30%/40%]
+Vida:		+[20%/40%/50%]</TM_Golem_StrawLifeStage.description>
+  <TM_Golem_StrawLifeStage.label>nível de estrutura</TM_Golem_StrawLifeStage.label>
+  <TM_Golem_StrawMaxEnergy.description>Aumenta a energia máxima em 100 por nível. A energia máxima inicial é de 300.</TM_Golem_StrawMaxEnergy.description>
+  <TM_Golem_StrawMaxEnergy.label>armazenamento de energia</TM_Golem_StrawMaxEnergy.label>
+  <TM_Golem_StrawRepair.label>restaurar peça</TM_Golem_StrawRepair.label>
+  <TM_Golem_StrawScarecrow.description>Afugenta pragas indesejadas. Aumenta a velocidade de crescimento das lavouras em um raio de 6 células.</TM_Golem_StrawScarecrow.description>
+  <TM_Golem_StrawScarecrow.label>Espantalho</TM_Golem_StrawScarecrow.label>
+  <TM_Golem_StrawSeed.description>Aumenta a perícia de Plantas do golem em 2 por nível. Começa com nível 0.</TM_Golem_StrawSeed.description>
+  <TM_Golem_StrawSeed.label>Agricultura</TM_Golem_StrawSeed.label>
+  <TM_Golem_WoodArmor.description>Aumenta a proteção geral:
+Contundente:	+[9,17,23]%
+Cortante:	+[8,15,21]%
+Térmica:	+[4,7,10]%</TM_Golem_WoodArmor.description>
+  <TM_Golem_WoodArmor.label>armadura</TM_Golem_WoodArmor.label>
+  <TM_Golem_WoodEnergyEfficiency.description>Aumenta a eficiência energética em 5% por nível. A eficiência inicial é de 25%.</TM_Golem_WoodEnergyEfficiency.description>
+  <TM_Golem_WoodEnergyEfficiency.label>eficiência energética</TM_Golem_WoodEnergyEfficiency.label>
+  <TM_Golem_WoodEnergyRate.description>Aumenta a taxa de recarga de energia em 15% por nível. A recarga inicial é de 25 de energia/hora.</TM_Golem_WoodEnergyRate.description>
+  <TM_Golem_WoodEnergyRate.label>regeneração de energia</TM_Golem_WoodEnergyRate.label>
+  <TM_Golem_WoodLifeStage.description>Aumenta os atributos:
+Movimento:	+[20%/30%/40%]
+Vida:		+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
+  <TM_Golem_WoodLifeStage.label>nível de estrutura</TM_Golem_WoodLifeStage.label>
+  <TM_Golem_WoodMaxEnergy.description>Aumenta a energia máxima em 100 por nível. A energia máxima inicial é de 400.</TM_Golem_WoodMaxEnergy.description>
+  <TM_Golem_WoodMaxEnergy.label>armazenamento de energia</TM_Golem_WoodMaxEnergy.label>
+  <TM_Golem_WoodRepair.label>restaurar peça</TM_Golem_WoodRepair.label>
+  <TM_Golem_WoodSkills.description>Aumenta o nível das perícias de construção e adestramento em 2 por nível e de culinária em 1 por nível.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.label>Aprimoramento de Perícias</TM_Golem_WoodSkills.label>
+</LanguageData>

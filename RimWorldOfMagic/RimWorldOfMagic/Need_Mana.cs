@@ -581,6 +581,16 @@ namespace TorannMagic
                         }
 
                         amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn,true,amount);
+                        if (amount > 0f && comp.Mana.CurLevel < MaxLevel && pawn.Spawned && pawn.Map != null)
+                        {
+                            var aetherFlow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
+                            if (aetherFlow != null)
+                            {
+                                float needed = Mathf.Min(amount, MaxLevel - comp.Mana.CurLevel);
+                                float aetherFactor = aetherFlow.EvaluateOrConsumeMageRegenFactor(pawn, needed, out float impOffset);
+                                amount *= Mathf.Max(0f, aetherFactor + impOffset);
+                            }
+                        }
                         this.lastGainPct = amount;
 
                         if (comp.Mana.CurLevel < MaxLevel || (spiritOwner && amount < 0f))
@@ -715,6 +725,17 @@ namespace TorannMagic
             });
             var bd = Hud.TMUpkeepBreakdown.BuildMana(this.pawn);
             string detail = Hud.TMUpkeepBreakdown.FormatTooltipSection(bd);
+            if (this.pawn != null && this.pawn.Spawned && this.pawn.Map != null)
+            {
+                var aetherFlow = AetherFlow.MapComponent_AetherFlow.For(this.pawn.Map);
+                if (aetherFlow != null && aetherFlow.PreviewMageRegenFactor(this.pawn, out int aetherPct, out float aetherMult))
+                {
+                    string aetherLine = "TM_AetherManaTooltipLine".CanTranslate()
+                        ? "TM_AetherManaTooltipLine".Translate(aetherPct, aetherMult.ToString("0.00")).Resolve()
+                        : $"Local Aether density: {aetherPct}% (×{aetherMult:0.00} mana recovery)";
+                    detail = string.IsNullOrEmpty(detail) ? aetherLine : (detail + "\n" + aetherLine);
+                }
+            }
             return string.IsNullOrEmpty(detail) ? header : header + "\n\n" + detail;
         }
 

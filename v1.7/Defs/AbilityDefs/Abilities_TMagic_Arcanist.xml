@@ -278,7 +278,7 @@ Requires 40 mana to maintain and reduces mana regeneration by 30%; cast again to
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_MagicMissile</defName>
         <label>Magic Missile</label>
-        <uiIconPath>Spells/MagicMissile</uiIconPath>
+        <uiIconPath>UI/tm_magicmissile</uiIconPath>
         <description>Fire a wave of magic missiles at enemies.
 		
 Chance to confuse: 3%
@@ -330,7 +330,7 @@ Damage: 4</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_MagicMissile_I</defName>
         <label>Magic Missile</label>
-        <uiIconPath>Spells/MagicMissile</uiIconPath>
+        <uiIconPath>UI/tm_magicmissile</uiIconPath>
         <description>Fire a wave of magic missiles at enemies.
 		
 Chance to confuse: 5%
@@ -381,7 +381,7 @@ Damage: 5</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_MagicMissile_II</defName>
         <label>Magic Missile</label>
-        <uiIconPath>Spells/MagicMissile</uiIconPath>
+        <uiIconPath>UI/tm_magicmissile</uiIconPath>
         <description>Fire a wave of magic missiles at enemies.
 		
 Chance to confuse: 7%
@@ -432,7 +432,7 @@ Damage: 6</description>
 	<TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_MagicMissile_III</defName>
         <label>Magic Missile</label>
-        <uiIconPath>Spells/MagicMissile</uiIconPath>
+        <uiIconPath>UI/tm_magicmissile</uiIconPath>
         <description>Fire a wave of magic missiles at enemies.
 		
 Chance to confuse: 9%

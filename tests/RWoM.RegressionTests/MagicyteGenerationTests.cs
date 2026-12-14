@@ -79,7 +79,11 @@ internal static class MagicyteGenerationTests
             Check.Equal(placed.Count,removed.Count,"one host removed per spawned ore");
             Check.Equal(true,removed.All(t=>t.def==host)&&placed.All(c=>c.InBounds(map)&&c.x>=5),"existing ore strip untouched, in-map natural hosts only");
             int count=placed.Count;
-            map.listerThings.ThingsOfDef(ore).Add((Thing)RuntimeHelpers.GetUninitializedObject(typeof(Thing)));
+            ore.thingClass??=typeof(Building);
+            ore.comps??=[];
+            var existingOre=(Thing)RuntimeHelpers.GetUninitializedObject(typeof(Thing));
+            existingOre.def=ore;
+            map.listerThings.Add(existingOre);
             method.Invoke(null,[map,2]);Check.Equal(count,placed.Count,"existing magicyte prevents repeated generation");
         }
         finally { MapGenerator.mapBeingGenerated=previous;DefDatabase<ThingDef>.Clear();foreach(var d in old)DefDatabase<ThingDef>.Add(d);placed.Clear();removed.Clear(); }

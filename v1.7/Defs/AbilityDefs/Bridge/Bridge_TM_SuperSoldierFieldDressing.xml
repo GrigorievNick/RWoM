@@ -4,7 +4,7 @@
     <label>field dressing</label>
     <description>Spend one medicine from personal inventory to dress one of your own fresh wounds. Quality is capped at 50%.</description>
     <spellId>rwom.tm_supersoldierfielddressing</spellId>
-    <iconPath>UI/firstaid</iconPath>
+    <iconPath>UI/tm_supersoldierfielddressing</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_SuperSoldierFieldDressing</verbClass>

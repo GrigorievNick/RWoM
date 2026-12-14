@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RawMagicyte.stuffProps.stuffAdjective>из магицита</RawMagicyte.stuffProps.stuffAdjective>
+  <TM_ArcaneDuct.label>рунный манапровод</TM_ArcaneDuct.label>
+  <TM_ArcaneDuct.description>Подпольный рунный канал из магицита, проводящий вязкие потоки эфира с минимальным сопротивлением — даже сквозь сплошные стены из пластали или глубокую скальную породу без нарушения теплоизоляции и герметичности.</TM_ArcaneDuct.description>
+  <TM_AetherGrate.label>эфирная решётка-фильтр</TM_AetherGrate.label>
+  <TM_AetherGrate.description>Встраиваемая в стену магическая решётка, пропускающая потоки маны внутрь зала при сохранении комнатной температуры и крыши. Оснащена переключаемым кристаллическим фильтром, задерживающим некротические миазмы, дикий эфир и дымку Пустоты, но свободно пропускающим чистую ману и благодать Анимы.</TM_AetherGrate.description>
+  <TM_AetherPump.label>селективный насос маны</TM_AetherPump.label>
+  <TM_AetherPump.description>Двухколбовый селективный компрессор. Позволяет выбрать, какую именно фракцию всасывать из воздуха (чистую ману, все примеси или конкретную миазму, например выхлоп Дикого эфира от Мана-Тигля) и перекачивать по трубопроводу в резервуары, кристаллизаторы или выходные каналы.</TM_AetherPump.description>
+  <TM_AetherReservoir.label>резервуар маны</TM_AetherReservoir.label>
+  <TM_AetherReservoir.description>Шаровой газгольдер высокого давления в стальной раме. Накапливает чистую ману или выбранную примесь из трубопровода (либо из комнаты) и подаёт запас в кристаллизаторы или выходные каналы.</TM_AetherReservoir.description>
+  <TM_AetherAstrolabe.label>эфирная астролябия</TM_AetherAstrolabe.label>
+  <TM_AetherAstrolabe.description>Инженерный гироскопический барометр лей-линий под стеклянным куполом с манометрами. Открывает 72-часовой прогноз потоков маны на карте мира и показывает сводку эфирной погоды на 24 и 48 часов.</TM_AetherAstrolabe.description>
+  <TM_AetherConductingWall.label>проводящая ману стена</TM_AetherConductingWall.label>
+  <TM_AetherConductingWall.description>Укреплённая стена с двойными продувочными кассетами и верхней проводящей шиной. Держит крышу и температуру помещения, защищая от врагов, но свободно пропускает потоки маны сквозь стену.</TM_AetherConductingWall.description>
+  <TM_AetherBlockingWall.label>блокирующая ману стена</TM_AetherBlockingWall.label>
+  <TM_AetherBlockingWall.description>Тяжёлая стена с заземлённой медной клеткой Фарадея. Полностью блокирует движение маны и любых миазмов (0% пропускаемости) — идеальна для изоляции цехов с Мана-Тиглем и бункеров.</TM_AetherBlockingWall.description>
+  <TM_AetherFilteringWall.label>фильтрующая ману стена</TM_AetherFilteringWall.label>
+  <TM_AetherFilteringWall.description>Стена со сплошной угольно-магицитовой сотовой мембраной на защёлках. Свободно пропускает нормальную чистую ману внутрь базы, но на 100% задерживает любые примеси и миазмы.</TM_AetherFilteringWall.description>
+  <TM_AetherConduit.label>трубопровод для насоса</TM_AetherConduit.label>
+  <TM_AetherConduit.description>Герметичный трубопровод в стиле стандартных кондуитов колонии. Свободно прокладывается под стенами, дверями и полами, передавая накачанную селективным насосом ману или миазму к резервуарам, кристаллизаторам и выходным каналам.</TM_AetherConduit.description>
+  <TM_AetherOutlet.label>выходной канал насоса</TM_AetherOutlet.label>
+  <TM_AetherOutlet.description>Щелевой столбик-диффузор с ручным запорным штурвалом. Выпускает поступающую по трубопроводу ману или откачанные миазмы в воздух — позволяет нагнетать ману в святилища или уводить грязный выхлоп Мана-Тигля за пределы базы.</TM_AetherOutlet.description>
+  <TM_AetherCrystallizer.label>кристаллизатор маны и миазмов</TM_AetherCrystallizer.label>
+  <TM_AetherCrystallizer.description>Криогенный конденсационный чан, подключаемый к трубопроводу насоса. Автоматически без участия пешек сгущает 100 ед. накачанной чистой маны или миазмы в твёрдые манакристаллы и примесные кристаллы.</TM_AetherCrystallizer.description>
+  <TM_ManaCrucible.label>мана-тигель</TM_ManaCrucible.label>
+  <TM_ManaCrucible.description>Компактная колонна-ускоритель цеха: сжигает 1 чистый манакристалл в сутки и даёт +300% к скорости работы всех производственных зданий в радиусе 6 клеток (не стакается). При сжигании чистого кристалла выделяет в воздух загрязнённый Дикий эфир — изолируйте цех Блокирующими стенами и откачивайте выхлоп Селективным насосом! Также поддерживает 4 примесных кристалла: Анима (+180% и +6 настроения), Дикий эфир (+400% форсаж), Некро-миазма (+350% и ремонт нежити), Пустота (+300% и усиление кругов/големов).</TM_ManaCrucible.description>
+  <TM_ManaCrystal_Pure.label>чистый манакристалл</TM_ManaCrystal_Pure.label>
+  <TM_ManaCrystal_Pure.description>Гранёные полупрозрачные слитки сгущённой чистой маны из кристаллизатора. Основное топливо Мана-Тигля (+300% скорости производства на 24 часа за 1 кристалл).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Necrotic.label>кристалл некро-миазмы</TM_ManaCrystal_Necrotic.label>
+  <TM_ManaCrystal_Necrotic.description>Изумрудно-тёмные слитки сгущённой некротической миазмы. Питают Мана-Тигель в некро-режиме (+350% скорости и ремонт нежити), идут на миномётные снаряды некро-миазмы или нейтрализуются кристаллом Анимы в 2 чистых манакристалла.</TM_ManaCrystal_Necrotic.description>
+  <TM_ManaCrystal_Wild.label>кристалл дикого эфира</TM_ManaCrystal_Wild.label>
+  <TM_ManaCrystal_Wild.description>Искрящиеся фиолетовые слитки из эфирных бурь или выхлопа Мана-Тигля. Дают 12 часов экстремального форсажа Тигля (+400%), заряжают ЭМИ-снаряды дикого эфира или перегоняются в чистые манакристаллы.</TM_ManaCrystal_Wild.description>
+  <TM_ManaCrystal_Anima.label>кристалл благодати Анимы</TM_ManaCrystal_Anima.label>
+  <TM_ManaCrystal_Anima.description>Тёплые бирюзово-золотистые слитки потоков Анимы. Питают Мана-Тигель в режиме уюта (+180% скорости, +6 к настроению и ускоренное заживление), заряжают очищающие снаряды или нейтрализуют некро-кристаллы в чистую ману.</TM_ManaCrystal_Anima.description>
+  <TM_ManaCrystal_Void.label>кристалл пелены Пустоты</TM_ManaCrystal_Void.label>
+  <TM_ManaCrystal_Void.description>Тяжёлые багровые слитки сгущённой пелены Пустоты. Дают +300% скорости станкам и +35% эффективности соседним кругам магии, конденсаторам и станциям големов, заряжают снаряды ужаса Пустоты или гасят кристаллы Дикого эфира.</TM_ManaCrystal_Void.description>
+  <TM_Shell_NecroticMiasma.label>снаряд некро-миазмы</TM_Shell_NecroticMiasma.label>
+  <TM_Shell_NecroticMiasma.description>Миномётный снаряд с дроблёным кристаллом некро-миазмы. При взрыве образует густое облако смерти, сковывающее ознобом живых врагов и исцеляющее союзную нежить.</TM_Shell_NecroticMiasma.description>
+  <TM_Bullet_Shell_NecroticMiasma.label>снаряд некро-миазмы</TM_Bullet_Shell_NecroticMiasma.label>
+  <TM_Shell_WildSurge.label>штормовой ЭМИ-снаряд дикого эфира</TM_Shell_WildSurge.label>
+  <TM_Shell_WildSurge.description>Миномётный снаряд с нестабильным кристаллом дикого эфира. Вызывает мощный ЭМИ-разряд (оглушает механоидов, турели и щиты) и накрывает зону облаком эфирной перегрузки.</TM_Shell_WildSurge.description>
+  <TM_Bullet_Shell_WildSurge.label>штормовой ЭМИ-снаряд дикого эфира</TM_Bullet_Shell_WildSurge.label>
+  <TM_Shell_AnimaGrace.label>очищающий снаряд Анимы</TM_Shell_AnimaGrace.label>
+  <TM_Shell_AnimaGrace.description>Миномётный снаряд с кристаллом благодати Анимы. Выжигает враждебные миазмы в зоне попадания, подлечивает раны живых союзников и обжигает нежить.</TM_Shell_AnimaGrace.description>
+  <TM_Bullet_Shell_AnimaGrace.label>очищающий снаряд Анимы</TM_Bullet_Shell_AnimaGrace.label>
+  <TM_Shell_VoidHaze.label>снаряд ужаса Пустоты</TM_Shell_VoidHaze.label>
+  <TM_Shell_VoidHaze.description>Миномётный снаряд с багровым кристаллом Пустоты. Накрывает цель облаком гнетущего ужаса, выжигающим ману вражеских заклинателей и подрывающим рассудок.</TM_Shell_VoidHaze.description>
+  <TM_Bullet_Shell_VoidHaze.label>снаряд ужаса Пустоты</TM_Bullet_Shell_VoidHaze.label>
+  <TM_Weapon_GrenadeNecroMute.label>некро-гранаты эфирной немоты</TM_Weapon_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeNecroMute.description>Нелетальные антимагические гранаты по типу ЭМИ, заполненные сжатыми кристаллами некро-миазмов. Взрыв не наносит физического урона здоровью, но накрывает область некротическими миазмами, выжигает 28% маны, сбивает подготовку каста и вешает на магов 12 секунд эфирной немоты.</TM_Weapon_GrenadeNecroMute.description>
+  <TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>бросить некро-гранату немоты</TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>
+  <TM_Proj_GrenadeNecroMute.label>некро-граната эфирной немоты</TM_Proj_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeVoidMute.label>пустотные гранаты эфирной немоты</TM_Weapon_GrenadeVoidMute.label>
+  <TM_Weapon_GrenadeVoidMute.description>Нелетальные антимагические гранаты по типу ЭМИ, заряженные кристаллами пелены Пустоты. Взрыв не наносит физических ран, мгновенно схлопывая ману в зоне поражения до 0% вакуума, выжигая 40% маны, прерывая заклинания и накладывая на магов 14 секунд эфирной немоты — одновременно даруя «Антимагическую ясность» обычным солдатам внутри воронки.</TM_Weapon_GrenadeVoidMute.description>
+  <TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>бросить пустотную гранату немоты</TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>
+  <TM_Proj_GrenadeVoidMute.label>пустотная граната эфирной немоты</TM_Proj_GrenadeVoidMute.label>
+  <TM_Apparel_AetherModularBelt.label>поясной эфирный разрядник</TM_Apparel_AetherModularBelt.label>
+  <TM_Apparel_AetherModularBelt.description>Поясной кристаллический конденсатор, разработанный специально для обычных бойцов без дара магии и воинских классов. Принимает любой из 5 видов манакристаллов:
+• Чистый кристалл: энергощит на 110 ед., позволяющий вести стрельбу изнутри и быстрее заряжающийся в потоках маны.
+• Дикий эфир: -35% перезарядка и прицеливание; попадания бьют дугой и взрывают густые карманы маны/миазмов.
+• Некротический / Пустотный (Инквизитор): пули и удары выжигают ману и вешают 4 с эфирной немоты.
+• Благодать Анимы: боевой био-регенератор, гасящий боль, миазмы и кровотечения.</TM_Apparel_AetherModularBelt.description>
+  <TM_AetherFieldSuppressor.label>полевой подавитель эфира</TM_AetherFieldSuppressor.label>
+  <TM_AetherFieldSuppressor.description>Тактический антимагический пилон, непрерывно высасывающий ману в радиусе 6.9 клеток до глубокого вакуума. Вражеские маги под куполом страдают от эфирного голодания и не могут плести тяжёлые заклинания, обычные стрелки получают «Антимагическую ясность» (+точность, +скорость, -40% магического урона), а собранный эфир может сразу откачиваться в подключённый трубопровод.</TM_AetherFieldSuppressor.description>
+  <TM_AetherArcTurret.label>эфирная лучевая турель</TM_AetherArcTurret.label>
+  <TM_AetherArcTurret.description>Автоматическая турель, не требующая стали для замены ствола и стреляющая сжатым эфиром напрямую из подключённого трубопровода и резервуаров (либо медленно втягивающая его из воздуха). Меняет боевой эффект луча в зависимости от поданной фракции: Чистая мана — бронебойные копья, Дикий эфир — цепные ЭМИ-дуги, Некротика/Пустота — эфирная немота и выжигание маны, Благодать Анимы — выжигание нежити и очистка миазмов.</TM_AetherArcTurret.description>
+  <TM_Gun_AetherArcTurret.label>эфирный дуговой излучатель</TM_Gun_AetherArcTurret.label>
+  <TM_Gun_AetherArcTurret.description>Двухрельсовый призматический излучатель эфирной лучевой турели.</TM_Gun_AetherArcTurret.description>
+  <TM_Bullet_AetherArcTurret.label>эфирный импульс</TM_Bullet_AetherArcTurret.label>
+</LanguageData>

@@ -32,8 +32,13 @@ namespace TorannMagic
             public override void DoWindowContents(Rect area)
             {
                 Text.Font=GameFont.Medium;
-                Widgets.Label(new Rect(0,0,area.width-40,42),"TM_FiniteTitle".Translate());
+                Widgets.Label(new Rect(0,0,area.width-210f,42),"TM_FiniteTitle".Translate());
                 Text.Font=GameFont.Small;
+                if (selected != null)
+                {
+                    bool selMagic = !FiniteSkillTrees.IsMight(families[selected].First());
+                    DrawPopupRespecButton(new Rect(area.width - 200f, 6f, 156f, 28f), owner, selMagic);
+                }
                 area.yMin+=46f;
                 if(selected==null){Widgets.Label(area,"TM_FiniteEmpty".Translate());return;}
                 float width=area.width*.36f;
@@ -106,6 +111,45 @@ namespace TorannMagic
                     }
                 }
                 finally { Widgets.EndScrollView(); }
+            }
+
+            private static void DrawPopupRespecButton(Rect rect, Pawn targetPawn, bool magicBranch)
+            {
+                bool canRespec = TM_SkillPointRespec.CanRespec(targetPawn, magicBranch, out int refundable, out string disableKey);
+                string baseLbl = LanguageDatabase.activeLanguage != null && "TM_Respec_Btn".CanTranslate()
+                    ? "TM_Respec_Btn".Translate().ToString()
+                    : "Respec";
+                string btnLabel = refundable > 0 ? $"{baseLbl} (+{refundable})" : baseLbl;
+
+                string branchLabel = (magicBranch ? "TM_Header" : "TM_HeaderMight").Translate().ToString();
+                string tip = canRespec
+                    ? (LanguageDatabase.activeLanguage != null && "TM_Respec_Tooltip".CanTranslate()
+                        ? "TM_Respec_Tooltip".Translate(branchLabel, refundable).ToString()
+                        : $"Reset all spent {branchLabel} skill point upgrades and refund {refundable} SP.")
+                    : (!string.IsNullOrEmpty(disableKey) && LanguageDatabase.activeLanguage != null && disableKey.CanTranslate()
+                        ? disableKey.Translate().ToString()
+                        : "No spent skill point upgrades available to refund right now.");
+                TooltipHandler.TipRegion(rect, tip);
+
+                bool prevEnabled = GUI.enabled;
+                GUI.enabled = prevEnabled && canRespec;
+                try
+                {
+                    if (Widgets.ButtonText(rect, btnLabel) && canRespec)
+                    {
+                        string confirm = LanguageDatabase.activeLanguage != null && "TM_Respec_Confirm".CanTranslate()
+                            ? "TM_Respec_Confirm".Translate(targetPawn.LabelShortCap, branchLabel, refundable).ToString()
+                            : $"Reset all spent {branchLabel} skill point upgrades on {targetPawn.LabelShortCap} and refund {refundable} SP?\n\nLevel, XP, class stages, trials, and unlocked abilities are preserved.";
+                        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(confirm, () =>
+                        {
+                            TM_SyncedCommands.RespecSkillPoints(targetPawn, magicBranch);
+                        }));
+                    }
+                }
+                finally
+                {
+                    GUI.enabled = prevEnabled;
+                }
             }
         }
     }

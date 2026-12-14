@@ -563,7 +563,7 @@ The first, and every third stone after, will always be subterranean unless there
     <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_Sentinel</defName>
         <label>Sentinel</label>
-        <uiIconPath>PawnKind/gargoyle_south</uiIconPath>
+        <uiIconPath>UI/tm_sentinel</uiIconPath>
         <description>Creates a stone sentinel to defend an area. Sentinels will remain dormant until an enemy is within range, then they will break free of their stone prison to defend their terrain.
 		
 Using this ability on a dormant sentinel will dismiss the sentinel. Each sentinel reduces max MP by 20.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>研究プロジェクトが選択されていません。</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>選択中のプロジェクトはまだ前提条件を満たしていません。</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>書見台の電源がオフになっています。</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>書見台には未加工マジサイトが必要です。</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>同じ密閉された部屋の中に適切な研究設備が必要です。</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>別の書見台が現在研究を行っています。</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>{0}を研究中\n蔵書数 {1}/{2}。作業効率 {3}。</TM_SelfWritingTomeActive>
+</LanguageData>

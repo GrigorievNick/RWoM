@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Seers.description>この謎めいた派閥についてはほとんど知られていない。ある程度の技術を持っているようだが、それに依存してはいない。簡素な道具を使い、銃火器で自衛している。\n\n交易や信頼関係、生存といった現実的な営みには関わるものの、彼らの真の目的は判然としない。\n\n旅人の噂や他派閥から集めた情報によれば、彼らは神秘的な力とアーティファクトの知識を持ち、実際に操っているという。</Seers.description>
+  <Seers.label>秘術の結社</Seers.label>
+  <Seers.leaderTitle>魔導王</Seers.leaderTitle>
+  <Seers.pawnSingular>見者</Seers.pawnSingular>
+  <Seers.pawnsPlural>見者たち</Seers.pawnsPlural>
+  <TM_AssassinGuild.description>狙撃手、アルカニスト、そして影のウォリアーメイジたちが野営地や倉庫、秘密の経路を掌握する秘密ギルド。初期状態では敵対しているが外交による和解を受け入れ、精密武器、軽装防具、医薬品、選りすぐりの秘術物資を取引する。</TM_AssassinGuild.description>
+  <TM_AssassinGuild.label>暗殺者ギルド</TM_AssassinGuild.label>
+  <TM_AssassinGuild.leaderTitle>ギルドマスター</TM_AssassinGuild.leaderTitle>
+  <TM_AssassinGuild.pawnSingular>ギルド工作員</TM_AssassinGuild.pawnSingular>
+  <TM_AssassinGuild.pawnsPlural>ギルド工作員</TM_AssassinGuild.pawnsPlural>
+  <TM_DarkCoven.description>ファイアメイジ、ネクロマンサー、ウォーロックが集う秘密結社。禁断の図書館や実験室を占拠している。外交によって敵対関係を解消でき、和解したコロニーは触媒や魔法装備、魔術資材を取引できる。</TM_DarkCoven.description>
+  <TM_DarkCoven.label>闇の魔術結社</TM_DarkCoven.label>
+  <TM_DarkCoven.leaderTitle>アークメイジ</TM_DarkCoven.leaderTitle>
+  <TM_DarkCoven.pawnSingular>結社の魔術師</TM_DarkCoven.pawnSingular>
+  <TM_DarkCoven.pawnsPlural>結社の魔術師</TM_DarkCoven.pawnsPlural>
+  <TM_ElementalFaction.description>元素の次元界から召喚されたエレメンタルの精霊たち。A RimWorld of Magicの特定のイベントや動作に必要な派閥です。</TM_ElementalFaction.description>
+  <TM_ElementalFaction.fixedName>エレメンタル</TM_ElementalFaction.fixedName>
+  <TM_ElementalFaction.label>エレメンタル</TM_ElementalFaction.label>
+  <TM_ElementalFaction.leaderTitle>首領</TM_ElementalFaction.leaderTitle>
+  <TM_ElementalFaction.pawnSingular>エレメンタル</TM_ElementalFaction.pawnSingular>
+  <TM_ElementalFaction.pawnsPlural>エレメンタル</TM_ElementalFaction.pawnsPlural>
+  <TM_SkeletalFaction.description>秘術の力によって蘇生されたスケルトンおよびアンデッド。A RimWorld of Magicの特定のイベントや動作に必要な派閥です。</TM_SkeletalFaction.description>
+  <TM_SkeletalFaction.fixedName>スケルトン軍団</TM_SkeletalFaction.fixedName>
+  <TM_SkeletalFaction.label>スケルトン</TM_SkeletalFaction.label>
+  <TM_SkeletalFaction.leaderTitle>首領</TM_SkeletalFaction.leaderTitle>
+  <TM_SkeletalFaction.pawnSingular>スケルトン</TM_SkeletalFaction.pawnSingular>
+  <TM_SkeletalFaction.pawnsPlural>スケルトン</TM_SkeletalFaction.pawnsPlural>
+  <TM_SummonedFaction.description>秘術の力によって異次元や別界から召喚された存在。A RimWorld of Magicの特定のイベントや動作に必要な派閥です。</TM_SummonedFaction.description>
+  <TM_SummonedFaction.fixedName>召喚体</TM_SummonedFaction.fixedName>
+  <TM_SummonedFaction.label>召喚体</TM_SummonedFaction.label>
+  <TM_SummonedFaction.leaderTitle>首領</TM_SummonedFaction.leaderTitle>
+  <TM_SummonedFaction.pawnSingular>召喚体</TM_SummonedFaction.pawnSingular>
+  <TM_SummonedFaction.pawnsPlural>召喚体</TM_SummonedFaction.pawnsPlural>
+  <TM_WarriorOrder.description>規律あるグラディエーター、ブレードダンサー、コマンダーから成る中立の武門騎士団。その拠点では戦士を鍛え上げ、遠征隊に物資を供給している。武器、防具、武術教範、野戦物資を取引する。</TM_WarriorOrder.description>
+  <TM_WarriorOrder.label>戦士団</TM_WarriorOrder.label>
+  <TM_WarriorOrder.leaderTitle>元帥</TM_WarriorOrder.leaderTitle>
+  <TM_WarriorOrder.pawnSingular>戦士団の戦士</TM_WarriorOrder.pawnSingular>
+  <TM_WarriorOrder.pawnsPlural>戦士団の戦士</TM_WarriorOrder.pawnsPlural>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicApparel.label>魔法服饰</TM_MagicApparel.label>
+  <TM_MagicArtifacts.label>魔法神器</TM_MagicArtifacts.label>
+  <TM_MagicEquipment.label>魔法装备</TM_MagicEquipment.label>
+  <TM_MagicWeapons.label>魔法武器</TM_MagicWeapons.label>
+  <TM_MagicWeaponsFoci.label>施法媒介</TM_MagicWeaponsFoci.label>
+  <TM_MagicWeaponsMelee.label>近战魔法武器</TM_MagicWeaponsMelee.label>
+  <TM_MagicWeaponsRanged.label>远程魔法武器</TM_MagicWeaponsRanged.label>
+</LanguageData>

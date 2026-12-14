@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfWeather.label>破れた手稿：ウェザーメイジ</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>まだ学派を選んでいないメイジに最初の2つの天候呪文を伝授する。</Torn_BookOfWeather.description>
+  <BookOfWeather.label>秘術の典籍：ウェザーメイジ</BookOfWeather.label>
+  <BookOfWeather.description>天候の試練を修めた見習いに2種類の魔法の前線を伝授する。</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>達人の典籍：ウェザーメイジ</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>両方の魔法の前線を極めた熟達者に災厄霧散とオーロラ招来を伝授する。読むと典籍は消費される。昇華したウェザーメイジはこの典籍を筆写できる。</TM_MasterTomeWeather.description>
+</LanguageData>

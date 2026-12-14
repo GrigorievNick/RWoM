@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-14",
+  "mods": [
+    {
+      "id": "content",
+      "packageId": "Torann.ARimworldOfMagic",
+      "workshopId": 3823345404,
+      "name": "A RimWorld of Magic",
+      "version": "1.7.2.83",
+      "updatedDate": "2026-12-14",
+      "changelog": [
+        {
+          "version": "1.7.2.83",
+          "date": "2026-12-14",
+          "note": "Add Grimoire Respec (skill point reset) across 8 languages, render inline FiniteSkillTrees upgrade rows on common skill and novice spell cards, preserve scroll/novice ability ranks across save loads, and fix Wanderer/Wayfarer multiclassing in the Grimoire (including automatic repair for existing saves)."
+        },
+        {
+          "version": "1.7.2.82",
+          "date": "2026-12-14",
+          "note": "Fix ManaCrucible_EjectFuel_Patch Prefix signature for void CompRefuelable.EjectFuel, add drawRotated=false and outline defringing for single-sprite Aether buildings, and embed Aether Flow banner in About.xml."
+        },
+        {
+          "version": "1.7.2.81",
+          "date": "2026-12-14",
+          "note": "Add in-game version banner and Steam Workshop update notifications (Mod Options, Main Menu, quiet Alert) across 8 languages, enable Weather Mage in Classic mode and Give trait, fix Sovereign Tier III magical implant stockpile techLevel and legacy filters, and exclude Monk Ch'i meditation from Hard Mode Magical Healing Fatigue."
+        },
+        {
+          "version": "1.7.2.80",
+          "date": "2026-12-14",
+          "note": "Fix Extinguish autocast fire targeting, Weather Mage Sovereign Sky cold-cache temperature recursion, Troubadour WarriorMage stamina gate and Mage's Ballad mana restore, Spirit aspect ability and GotoWander job admission, and Kure indoor structure/supply spawning."
+        },
+        {
+          "version": "1.7.2.79",
+          "date": "2026-12-14",
+          "note": "Pure Vanilla RimWorld sprites for Field Aether Suppressor, Modular Aether Belt, and simplified Mini-Turret-style Aether Arc Turret."
+        },
+        {
+          "version": "1.7.2.78",
+          "date": "2026-12-14",
+          "note": "Tactical 3x3 spell pocket depletion and Aether Starvation, -50% combat ability cooldowns, non-lethal Necrotic/Void Aether Silence grenades, Non-Mage Modular Aether Belt, Field Aether Suppressor, and piped Aether Arc Turret."
+        },
+        {
+          "version": "1.7.2.76",
+          "date": "2026-12-14",
+          "note": "Master Mod Settings toggle to completely enable or disable the Aether Flow ambient mana system, overlays, buildings, recipes, and research."
+        },
+        {
+          "version": "1.7.2.73",
+          "date": "2026-12-14",
+          "note": "Aether Flow architecture: Conducting, Blocking, and Filtering walls, Selective Pump & Conduit pipe networks, Reservoir, Crystallizer, 5 Crystal ingots, Mana Crucible, and 4 Aether mortar shells across 8 languages."
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "packageId": "huginn.rwom.core",
+      "workshopId": 3833946439,
+      "name": "RWoM Core",
+      "version": "1.7.2.3",
+      "updatedDate": "2026-11-28",
+      "changelog": [
+        {
+          "version": "1.7.2.3",
+          "date": "2026-11-28",
+          "note": "Shared core framework updates, synchronization primitives, and RimWorld 1.7 Waylith runtime stability."
+        }
+      ]
+    },
+    {
+      "id": "integrations",
+      "packageId": "huginn.rwom.integrations",
+      "workshopId": 3833946677,
+      "name": "RWoM Integrations",
+      "version": "1.7.2.29",
+      "updatedDate": "2026-12-14",
+      "changelog": [
+        {
+          "version": "1.7.2.29",
+          "date": "2026-12-14",
+          "note": "Register Multiplayer sync for RespecSkillPoints alongside Atmosphere Overhaul adapter, EcosystemIntegrations SafeIsHostile self-faction guard, and 8-language parity."
+        },
+        {
+          "version": "1.7.2.28",
+          "date": "2026-12-14",
+          "note": "Fix EcosystemIntegrations SafeIsHostile self-faction RelationWith error during Weather Mage Fertile Rain."
+        },
+        {
+          "version": "1.7.2.27",
+          "date": "2026-12-11",
+          "note": "Expanded cross-mod integrations, Character Editor synchronization, and localization parity."
+        }
+      ]
+    },
+    {
+      "id": "kure",
+      "packageId": "Kure.AROM",
+      "workshopId": 3823397177,
+      "name": "Kure's Rimworld of Magic Class Expansion Pack (1.7)",
+      "version": "",
+      "updatedDate": "2026-12-14",
+      "changelog": [
+        {
+          "version": "1.7",
+          "date": "2026-12-14",
+          "note": "RimWorld 1.7 compatibility updates for Kure's expansion classes, Troubadour songs, and multi-class progression."
+        }
+      ]
+    }
+  ]
+}

@@ -131,6 +131,27 @@ namespace TorannMagic
             base.Tick();
             if (Find.TickManager.TicksGame % 120 == 0 && this.CapacitorIsOn)
             {
+                // Passively harvest surplus ambient mana when placed on a Leyline river, windward crest, or pressurized sanctum!
+                var flow = AetherFlow.MapComponent_AetherFlow.For(this.Map);
+                if (flow != null && this.ArcaneEnergyCur < this.TargetArcaneEnergyPct)
+                {
+                    var sample = flow.SampleCell(this.Position);
+                    if (sample.Density > 1.16f)
+                    {
+                        float excess = sample.Density - 1.15f;
+                        if (ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.hardcoreAetherConservation)
+                        {
+                            float siphoned = flow.TryConsumeAetherAt(this.Position, Mathf.Min(0.18f, excess * 0.35f));
+                            if (siphoned > 0f)
+                                this.AddEnergy(siphoned * 2.4f);
+                        }
+                        else
+                        {
+                            this.AddEnergy(Mathf.Min(0.65f, excess * 0.55f));
+                        }
+                    }
+                }
+
                 List<Pawn> mapPawns = this.Map.mapPawns.AllPawnsSpawned.ToList();
                 Pawn pawn = null;
                 for(int i = 0; i < mapPawns.Count; i++)
@@ -174,6 +195,21 @@ namespace TorannMagic
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Psi_Arcane, this.DrawPos, this.Map, Rand.Range(.3f, .5f), 0.1f, .02f, .1f, 0, Rand.Range(5, 7), direction, direction);
             }
             TM_MoteMaker.ThrowManaPuff(comp.Pawn.DrawPos, comp.Pawn.Map, 1f);
+        }
+
+        public override string GetInspectString()
+        {
+            string baseStr = base.GetInspectString();
+            if (Spawned && Map != null)
+            {
+                var flow = AetherFlow.MapComponent_AetherFlow.For(Map);
+                if (flow != null && flow.PreviewStructureAetherFactor(Position, out int pct, out float eff))
+                {
+                    string line = "TM_AetherStructureInspect".Translate(pct, eff.ToString("F2"));
+                    return string.IsNullOrEmpty(baseStr) ? line : (baseStr + "\n" + line);
+                }
+            }
+            return baseStr;
         }
     }
 }

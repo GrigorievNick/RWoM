@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Flight.label>飛行中</Flight.label>
+  <TM_Demon_Lifestage.label>デーモン</TM_Demon_Lifestage.label>
+  <TM_Elemental_Lifestage.label>エレメンタル</TM_Elemental_Lifestage.label>
+  <TM_FleshGolemLS.label>フレッシュゴーレム</TM_FleshGolemLS.label>
+  <TM_FleshGolemLS1.label>フレッシュゴーレム</TM_FleshGolemLS1.label>
+  <TM_FleshGolemLS2.label>フレッシュゴーレム</TM_FleshGolemLS2.label>
+  <TM_FleshGolemLS3.label>フレッシュゴーレム</TM_FleshGolemLS3.label>
+  <TM_GiantSkeleton_Lifestage.label>ジャイアントスケルトン</TM_GiantSkeleton_Lifestage.label>
+  <TM_GreaterElemental_Lifestage.label>グレーターエレメンタル</TM_GreaterElemental_Lifestage.label>
+  <TM_GreaterMinion_Lifestage.label>グレーターミニオン</TM_GreaterMinion_Lifestage.label>
+  <TM_GreaterSentinel_Lifestage.label>グレーターセンチネル</TM_GreaterSentinel_Lifestage.label>
+  <TM_HollowGolemLS.label>ホロウゴーレム</TM_HollowGolemLS.label>
+  <TM_HollowGolemLS_AA1.label>秘術同調 I</TM_HollowGolemLS_AA1.label>
+  <TM_HollowGolemLS_AA2.label>秘術同調 II</TM_HollowGolemLS_AA2.label>
+  <TM_HollowGolemLS_AA3.label>秘術同調 III</TM_HollowGolemLS_AA3.label>
+  <TM_HollowGolemLS_DA1.label>死同調 I</TM_HollowGolemLS_DA1.label>
+  <TM_HollowGolemLS_DA2.label>死同調 II</TM_HollowGolemLS_DA2.label>
+  <TM_HollowGolemLS_DA3.label>死同調 III</TM_HollowGolemLS_DA3.label>
+  <TM_HollowGolemLS_FA1.label>炎同調 I</TM_HollowGolemLS_FA1.label>
+  <TM_HollowGolemLS_FA2.label>炎同調 II</TM_HollowGolemLS_FA2.label>
+  <TM_HollowGolemLS_FA3.label>炎同調 III</TM_HollowGolemLS_FA3.label>
+  <TM_HollowGolemLS_IA1.label>水同調 I</TM_HollowGolemLS_IA1.label>
+  <TM_HollowGolemLS_IA2.label>水同調 II</TM_HollowGolemLS_IA2.label>
+  <TM_HollowGolemLS_IA3.label>水同調 III</TM_HollowGolemLS_IA3.label>
+  <TM_LesserDemon_Lifestage.label>レッサーデーモン</TM_LesserDemon_Lifestage.label>
+  <TM_LesserElemental_Lifestage.label>レッサーエレメンタル</TM_LesserElemental_Lifestage.label>
+  <TM_LesserSentinel_Lifestage.label>レッサーセンチネル</TM_LesserSentinel_Lifestage.label>
+  <TM_MaharalGolemLS.label>マハラールゴーレム</TM_MaharalGolemLS.label>
+  <TM_MaharalGolemLS1.label>マハラールゴーレム</TM_MaharalGolemLS1.label>
+  <TM_MaharalGolemLS2.label>マハラールゴーレム</TM_MaharalGolemLS2.label>
+  <TM_MaharalGolemLS3.label>マハラールゴーレム</TM_MaharalGolemLS3.label>
+  <TM_MechaGolemLS.label>メカゴーレム</TM_MechaGolemLS.label>
+  <TM_MechaGolemLS_ES1.label>大地の結晶メカゴーレム</TM_MechaGolemLS_ES1.label>
+  <TM_MechaGolemLS_ES2.label>大地の結晶メカゴーレム</TM_MechaGolemLS_ES2.label>
+  <TM_MechaGolemLS_ES3.label>大地の結晶メカゴーレム</TM_MechaGolemLS_ES3.label>
+  <TM_MechaGolemLS_FS1.label>火炎の結晶メカゴーレム</TM_MechaGolemLS_FS1.label>
+  <TM_MechaGolemLS_FS2.label>火炎の結晶メカゴーレム</TM_MechaGolemLS_FS2.label>
+  <TM_MechaGolemLS_FS3.label>火炎の結晶メカゴーレム</TM_MechaGolemLS_FS3.label>
+  <TM_MechaGolemLS_LS1.label>雷光の結晶メカゴーレム</TM_MechaGolemLS_LS1.label>
+  <TM_MechaGolemLS_LS2.label>雷光の結晶メカゴーレム</TM_MechaGolemLS_LS2.label>
+  <TM_MechaGolemLS_LS3.label>雷光の結晶メカゴーレム</TM_MechaGolemLS_LS3.label>
+  <TM_MechaGolemLS_WS1.label>水流の結晶メカゴーレム</TM_MechaGolemLS_WS1.label>
+  <TM_MechaGolemLS_WS2.label>水流の結晶メカゴーレム</TM_MechaGolemLS_WS2.label>
+  <TM_MechaGolemLS_WS3.label>水流の結晶メカゴーレム</TM_MechaGolemLS_WS3.label>
+  <TM_Minion_Lifestage.label>ミニオン</TM_Minion_Lifestage.label>
+  <TM_Sentinel_Lifestage.label>センチネル</TM_Sentinel_Lifestage.label>
+  <TM_SilkGolemLS.label>シルクゴーレム</TM_SilkGolemLS.label>
+  <TM_SilkGolemLS1.label>シルクゴーレム</TM_SilkGolemLS1.label>
+  <TM_SilkGolemLS2.label>シルクゴーレム</TM_SilkGolemLS2.label>
+  <TM_SilkGolemLS3.label>シルクゴーレム</TM_SilkGolemLS3.label>
+  <TM_SkeletonLich_Lifestage.label>スケルトンリッチ</TM_SkeletonLich_Lifestage.label>
+  <TM_Skeleton_Lifestage.label>スケルトン</TM_Skeleton_Lifestage.label>
+  <TM_SpiritAnimal.label>成体</TM_SpiritAnimal.label>
+  <TM_SpiritLS.label>スピリット</TM_SpiritLS.label>
+  <TM_StoneGolemLS.label>ストーンゴーレム</TM_StoneGolemLS.label>
+  <TM_StoneGolemLS1.label>ストーンゴーレム</TM_StoneGolemLS1.label>
+  <TM_StoneGolemLS2.label>ストーンゴーレム</TM_StoneGolemLS2.label>
+  <TM_StoneGolemLS3.label>ストーンゴーレム</TM_StoneGolemLS3.label>
+  <TM_StrawGolemLS.label>ストローゴーレム</TM_StrawGolemLS.label>
+  <TM_StrawGolemLS1.label>ストローゴーレム</TM_StrawGolemLS1.label>
+  <TM_StrawGolemLS2.label>ストローゴーレム</TM_StrawGolemLS2.label>
+  <TM_StrawGolemLS3.label>ストローゴーレム</TM_StrawGolemLS3.label>
+  <TM_WoodGolemLS.label>ウッドゴーレム</TM_WoodGolemLS.label>
+  <TM_WoodGolemLS1.label>ウッドゴーレム</TM_WoodGolemLS1.label>
+  <TM_WoodGolemLS2.label>ウッドゴーレム</TM_WoodGolemLS2.label>
+  <TM_WoodGolemLS3.label>ウッドゴーレム</TM_WoodGolemLS3.label>
+</LanguageData>

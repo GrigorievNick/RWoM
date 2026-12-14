@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCastBladeSpin.reportString>回転斬りを繰り出している。</TM_SpiritCastBladeSpin.reportString>
+  <TM_SpiritCastSeismicSlash.reportString>TargetBへ向けて震地斬を放っている。</TM_SpiritCastSeismicSlash.reportString>
+  <TM_SpiritCastBladePassage.reportString>TargetBへ向けて閃刃歩で斬り込んでいる。</TM_SpiritCastBladePassage.reportString>
+  <TM_SpiritCastPhaseStrike.reportString>TargetBへフェイズストライクを繰り出している。</TM_SpiritCastPhaseStrike.reportString>
+</LanguageData>

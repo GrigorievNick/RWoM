@@ -1,0 +1,2136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_60mmMortar.description>携帯型迫撃砲システムを用い、交戦が始まる前に敵標的を制圧・弱体化させる。60mm迫撃砲はスーパーソルジャーが容易に携行でき、素早く展開して3発の曲射砲撃を放つことができる。</TM_60mmMortar.description>
+  <TM_60mmMortar.label>60mm迫撃砲</TM_60mmMortar.label>
+  <TM_AMP.description>祝福: 魔力身体強化――通称「AMP」。肉体への負荷増大と引き換えに、短時間だけ身体能力を劇的に引き上げる。
+
+持続時間:		30〜40秒
+身体能力:	約+30%
+肉体負荷:	+40%
+痛み:		-20%</TM_AMP.description>
+  <TM_AMP.label>AMP</TM_AMP.label>
+  <TM_AMP_I.description>祝福: 魔力身体強化――通称「AMP」。肉体への負荷増大と引き換えに、身体能力を劇的に引き上げる。
+		
+持続時間:		30〜40秒
+身体能力:	約+50%
+肉体負荷:	+60%
+痛み:		-20%</TM_AMP_I.description>
+  <TM_AMP_I.label>AMP</TM_AMP_I.label>
+  <TM_AMP_II.description>祝福: 魔力身体強化――通称「AMP」。肉体への負荷増大と引き換えに、身体能力を劇的に引き上げる。
+		
+持続時間:		50〜60秒
+身体能力:	約+65%
+肉体負荷:	+60%
+痛み:		-30%</TM_AMP_II.description>
+  <TM_AMP_II.label>AMP</TM_AMP_II.label>
+  <TM_AMP_III.description>祝福: 魔力身体強化――通称「AMP」。肉体への負荷増大と引き換えに、身体能力を劇的に引き上げる。
+		
+持続時間:		50〜60秒
+身体能力:	約+80%
+肉体負荷:	+100%
+痛み:		-40%</TM_AMP_III.description>
+  <TM_AMP_III.label>AMP</TM_AMP_III.label>
+  <TM_AccelerateTime.description>「時間加速」は対象周囲にあらゆる物質を急速に経年変化させるフィールドを展開する。
+
+無生物に使用した場合、効果は即座に現れて物品を大きく劣化させ、場合によっては基本素材へと分解させる。この用途には範囲効果がなく、中心にある物体のみが影響を受ける。
+
+生体組織は急激な変化に抵抗するため、より段階的な作用となる。影響を受けた生きたポーンは移動速度と操作能力が上昇する。中立要素（植物）は急速に成長する。
+
+地面または敵対者に使用した場合、範囲内のすべての敵が急速老化の呪いを受ける。これにより対象の睡眠と活力が奪われ、他の健康状態の進行が早まり、加齢に伴う疾患を発症させることがある。
+
+味方のポーンに使用した場合は範囲効果がなく、主要対象のみが影響を受ける。味方ポーンの老化進行ははるかに緩やかであり、「リバースタイム（時間逆行）」で解除できる。</TM_AccelerateTime.description>
+  <TM_AccelerateTime.label>時間加速</TM_AccelerateTime.label>
+  <TM_AdvancedHeal.description>神聖なる力を呼び起こし、対象の傷を大きく癒やす。基本効果では最大3箇所の傷の耐久を14回復する。欠損部位からの出血も即座に封じる。</TM_AdvancedHeal.description>
+  <TM_AdvancedHeal.label>上級治癒</TM_AdvancedHeal.label>
+  <TM_AlterFate.description>時の流れを改変し、予知された災厄を回避する。このアビリティで未来を形作るには正確な「予知」が不可欠となる。熟練したクロノマンサーは環境事象が発生した後であってもそれを覆すことができる。
+	
+「運命改変」は環境異変に対して特に有効だが、逆効果となって事象が別のものへ変化したり、さらに深刻化したり、悪名高い「バタフライ効果」を引き起こしたりする危険もある。</TM_AlterFate.description>
+  <TM_AlterFate.label>運命改変</TM_AlterFate.label>
+  <TM_AlterStorm.description>天候を改変して新たな気象条件を生み出す。雨を伴う嵐は癒やしの雨へ、降雪は雹嵐へと変化する。雹嵐はマップ上の敵へ向けて部分的に誘導できるが、一度始まったこの天候は自然に収まるまで続き、「レインメーカー」で干渉することはできない。</TM_AlterStorm.description>
+  <TM_AlterStorm.label>嵐の改変</TM_AlterStorm.label>
+  <TM_AnimalFriend.description>荒野を我が家とするレンジャーは、野生の生き物と絆を結ぶことができる。
+		
+レンジャーが結べる絆は1体のみであり、絆の維持中は最大スタミナが30減少する。新たな絆を結ぶと既存の絆は断たれ、絆を失った動物は永久に立ち去ってしまう。試行に失敗すると動物が人狩り状態になることがある。すでに絆を結んでいる動物に再度使用すると、その動物がコロニーに定住する可能性がある（定住率は動物の野生度と絆を結んでいた期間に依存する）。
+
+身体能力の強化は絆を結んだ相棒の動物にのみ適用され、その見返りとして動物は自身の能力の限りを尽くしてレンジャーを助ける。
+絆を結んだ動物にこのアビリティを使用することで絆を解除することもできる。</TM_AnimalFriend.description>
+  <TM_AnimalFriend.label>動物との絆</TM_AnimalFriend.label>
+  <TM_AntiArmor.description>ここぞという局面に備えてスナイパーが携行する対装甲徹甲弾。着弾して砕け散ると同時にナノマシンを放出し、接触したあらゆる装甲を食い破る。軽装の標的にはさほど効果がないが、着弾時の抵抗でナノマシンが起動する重装甲の標的には追加ダメージを与える。重装甲標的とはすべてのメカノイド、または刺突装甲が100%を超える対象を指す。</TM_AntiArmor.description>
+  <TM_AntiArmor.label>徹甲弾</TM_AntiArmor.label>
+  <TM_ArcaneBarrier.description>指定地点に術者に対して水平方向の秘術障壁を展開する。障壁は60秒間持続する。</TM_ArcaneBarrier.description>
+  <TM_ArcaneBarrier.label>アルケインバリア</TM_ArcaneBarrier.label>
+  <TM_ArcaneBolt.description>純粋な秘術エネルギーの弾を放つ。術者の魔法レベルに応じて威力が徐々に成長していく。
+
+洗練されていない性質の呪文であるため効率は劣るが、暴力作業が可能なあらゆる魔術師が習得・詠唱できる。</TM_ArcaneBolt.description>
+  <TM_ArcaneBolt.label>アルケインボルト</TM_ArcaneBolt.label>
+  <TM_ArrowStorm.description>標的に向けて5本の矢を一斉に放つ。
+射程: 32</TM_ArrowStorm.description>
+  <TM_ArrowStorm.label>アローストーム</TM_ArrowStorm.label>
+  <TM_ArrowStorm_I.description>標的に向けて6本の矢を一斉に放つ。
+射程: 34</TM_ArrowStorm_I.description>
+  <TM_ArrowStorm_I.label>アローストーム (I)</TM_ArrowStorm_I.label>
+  <TM_ArrowStorm_II.description>標的に向けて7本の矢を素早く一斉射撃する。
+射程: 36</TM_ArrowStorm_II.description>
+  <TM_ArrowStorm_II.label>アローストーム (II)</TM_ArrowStorm_II.label>
+  <TM_ArrowStorm_III.description>標的に向けて8本の矢を素早く一斉射撃する。
+射程: 38</TM_ArrowStorm_III.description>
+  <TM_ArrowStorm_III.label>アローストーム (III)</TM_ArrowStorm_III.label>
+  <TM_Artifact_Conviction.description>圧倒的な信念でポーンの心を屈服させ、自陣営へと加わらせる。この力は術者自身にも重い代償を強いる。
+		
+「感化」を使用すると宝珠は砕け散る。</TM_Artifact_Conviction.description>
+  <TM_Artifact_Conviction.label>感化</TM_Artifact_Conviction.label>
+  <TM_Attraction.description>周囲のすべてのポーンを中心へと引き寄せる巨大な影の渦を生み出す。影響を受けた生物には影がまとわりつき、短時間だけ移動速度を大幅に低下させる。
+
+詠唱時間: 3秒
+射程: 40
+クールダウン: 60</TM_Attraction.description>
+  <TM_Attraction.label>引力</TM_Attraction.label>
+  <TM_Attraction_I.description>周囲のすべてのポーンを中心へと引き寄せる巨大な影の渦を生み出す。影響を受けた生物には影がまとわりつき、短時間だけ移動速度を大幅に低下させる。
+
+詠唱時間: 2.6秒
+射程: 45
+クールダウン: 55</TM_Attraction_I.description>
+  <TM_Attraction_I.label>引力</TM_Attraction_I.label>
+  <TM_Attraction_II.description>周囲のすべてのポーンを中心へと引き寄せる巨大な影の渦を生み出す。影響を受けた生物には影がまとわりつき、短時間だけ移動速度を大幅に低下させる。
+
+詠唱時間: 2.3秒
+射程: 50
+クールダウン: 50</TM_Attraction_II.description>
+  <TM_Attraction_II.label>引力</TM_Attraction_II.label>
+  <TM_Attraction_III.description>周囲のすべてのポーンを中心へと引き寄せる巨大な影の渦を生み出す。影響を受けた生物には影がまとわりつき、短時間だけ移動速度を大幅に低下させる。
+
+詠唱時間: 2秒
+射程: 55
+クールダウン: 45</TM_Attraction_III.description>
+  <TM_Attraction_III.label>引力</TM_Attraction_III.label>
+  <TM_AwarenessBrand.description>別のポーンに「覚醒の刻印」を刻み、視覚・聴覚・会話・知力を強化する。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_AwarenessBrand.description>
+  <TM_AwarenessBrand.label>刻印: 覚醒</TM_AwarenessBrand.label>
+  <TM_BardTraining.description>演芸、喜劇、社交、そして鼓舞の鍛錬を積むことでバードの技量を磨き上げる。段階が上がるごとに技能レベルを反映してバードの特性が変化する。
+	
+ランク:
+エンターテイナー: 社交影響力 +10%、交渉能力 +20%、取引価格改善 +10%、
+痛みショック閾値 -10%、運搬容量 -10、作業速度 -10%
+
+パフォーマー: 社交影響力 +20%、交渉能力 +30%、取引価格改善 +15%、
+痛みショック閾値 -12%、運搬容量 -15、作業速度 -12%
+
+ミンストレル: 社交影響力 +30%、交渉能力 +35%、取引価格改善 +20%、
+痛みショック閾値 -14%、運搬容量 -18、作業速度 -14%
+
+バード: 社交影響力 +35%、交渉能力 +40%、取引価格改善 +25%、
+痛みショック閾値 -15%、運搬容量 -20、作業速度 -15%</TM_BardTraining.description>
+  <TM_BardTraining.label>バード修練</TM_BardTraining.label>
+  <TM_BattleHymn.description>魂を奮い立たせる戦いの賛歌を奏で、周囲の味方を鼓舞して強化する。詩節を重ねるごとに効果が増し、味方の戦闘力をさらに押し上げる。詩節ごとに9%の追加マナを消費する（鍛錬により軽減可能）。
+	
+「戦いの賛歌」にはごく低い確率で戦闘能力をさらに高める意欲を発生させる効果がある。
+	
+スキルを使用すると効果のオン・オフを切り替える。</TM_BattleHymn.description>
+  <TM_BattleHymn.label>戦いの賛歌</TM_BattleHymn.label>
+  <TM_BestowMight.description>単一の対象を祝福し、身体能力を大幅に引き上げる。
+		
+持続時間:		30〜40秒
+身体能力:	+40%
+肉体負荷:	+50%
+痛み:		-40%</TM_BestowMight.description>
+  <TM_BestowMight.label>剛力の祝福</TM_BestowMight.label>
+  <TM_BestowMight_I.description>単一の対象を祝福し、身体能力を大幅に引き上げる。
+		
+持続時間:		50〜60秒
+身体能力:	+60%
+肉体負荷:	+60%
+痛み:		-50%</TM_BestowMight_I.description>
+  <TM_BestowMight_I.label>剛力の祝福 (I)</TM_BestowMight_I.label>
+  <TM_BestowMight_II.description>単一の対象を祝福し、身体能力を大幅に引き上げる。
+		
+持続時間:		50〜60秒
+身体能力:	+80%
+肉体負荷:	+70%
+痛み:		-60%</TM_BestowMight_II.description>
+  <TM_BestowMight_II.label>剛力の祝福 (II)</TM_BestowMight_II.label>
+  <TM_BestowMight_III.description>単一の対象を祝福し、身体能力を大幅に引き上げる。
+		
+持続時間:		100〜115秒
+身体能力:	約+100%
+肉体負荷:	+100%
+痛み:		-70%</TM_BestowMight_III.description>
+  <TM_BestowMight_III.label>剛力の祝福 (III)</TM_BestowMight_III.label>
+  <TM_BladeArt.description>身体能力を高める肉体鍛錬。
+
+レベル0: 移動 +10%、操作 +10%
+レベル1: 移動 +15%、操作 +15%
+レベル2: 移動 +20%、操作 +20%、呼吸 +10%
+レベル3: 移動 +25%、操作 +25%、呼吸 +15%、血液循環 +10%、血液ろ過 +10%</TM_BladeArt.description>
+  <TM_BladeArt.label>肉体鍛錬</TM_BladeArt.label>
+  <TM_BladeFocus.description>近接武器の技術と熟練度を高め、ブレードダンサーとしての格を引き上げる修練。レベルが上がるごとに技能段階を反映してブレードダンサーの特性が変化する。
+
+ランク:
+剣士: 移動速度 +0.15c/s、精神崩壊閾値 -3%、近接命中率 +3%、回避率 +5%、射撃命中率 -20%、全体作業速度 -10%
+ブレードマスター: 移動速度 +0.2c/s、精神崩壊閾値 -5%、近接命中率 +6%、回避率 +10%、射撃命中率 -25%、全体作業速度 -8%
+ブレードダンサー: 移動速度 +0.3c/s、精神崩壊閾値 -8%、近接命中率 +10%、回避率 +15%、射撃命中率 -28%、全体作業速度 -6%、痛みショック閾値 +5%
+伝説のブレードダンサー: 移動速度 +0.4c/s、精神崩壊閾値 -10%、近接命中率 +15%、回避率 +20%、射撃命中率 -30%、全体作業速度 -5%、痛みショック閾値 +10%</TM_BladeFocus.description>
+  <TM_BladeFocus.label>剣技修練</TM_BladeFocus.label>
+  <TM_BladeSpin.description>剣の達人の姿が一瞬霞み、鋼の連撃で周囲のすべての標的を斬りつける。</TM_BladeSpin.description>
+  <TM_BladeSpin.label>回転斬り</TM_BladeSpin.label>
+  <TM_BlankMind.description>ポーンの記憶を白紙に戻してあらゆる精神崩壊状態から立ち直らせるが、意識を立て直すまでの短時間だけ混乱状態を招く。敵に使用した場合は精神凍結を引き起こし、短時間スタンさせる。
+		
+範囲効果は主要対象が味方ポーンではない場合にのみ適用される。味方ポーンは良い記憶と悪い記憶の両方を失う。</TM_BlankMind.description>
+  <TM_BlankMind.label>無心の境地</TM_BlankMind.label>
+  <TM_Blink.description>指定した地点へ術者を瞬時に転移させる。
+		
+詠唱時間: 0.5秒
+クールダウン: 10秒
+射程: 30</TM_Blink.description>
+  <TM_Blink.label>ブリンク</TM_Blink.label>
+  <TM_Blink_I.description>指定した地点へ術者を瞬時に転移させる。
+		
+詠唱時間: 0.3秒
+クールダウン: 8秒
+射程: 50</TM_Blink_I.description>
+  <TM_Blink_I.label>ブリンク</TM_Blink_I.label>
+  <TM_Blink_II.description>指定した地点へ術者を瞬時に転移させる。
+		
+詠唱時間: 0.1秒
+クールダウン: 6秒
+射程: 70</TM_Blink_II.description>
+  <TM_Blink_II.label>ブリンク</TM_Blink_II.label>
+  <TM_Blink_III.description>指定した地点へ術者を瞬時に転移させる。
+		
+詠唱時間: 0秒
+クールダウン: 5秒
+射程: 90</TM_Blink_III.description>
+  <TM_Blink_III.label>ブリンク</TM_Blink_III.label>
+  <TM_Blizzard.description>死をもたらす猛吹雪を呼び起こし、敵を氷の下へと生き埋めにする。</TM_Blizzard.description>
+  <TM_Blizzard.label>ブリザード</TM_Blizzard.label>
+  <TM_BloodForBlood.description>対象の血液に呪いをかけて加熱・加速させ、あらゆる毛穴から噴き出させる。この呪いには複数の作用がある。
+
+対象から噴き出した血は霧となって術者に吸収され、回復エネルギーとして術者の傷を癒やし血液量を補填する。また術者の古傷や恒久的な傷跡も徐々に治癒していく。
+
+血が体外へ抜け出る過程で対象自身の負傷も治癒されるが、対象は脈動ごとに血液を失っていくため、通常の失血と同様に大量の血を失えば行動不能または死に至る。
+
+対象が出血しているほど、術者と対象双方における血液移動および治癒の速度が上昇する。味方と敵のどちらに使用しても効果自体は同じだが、同盟や中立のポーンをダウンまたは死亡させると派閥の憤激を招く。</TM_BloodForBlood.description>
+  <TM_BloodForBlood.label>血には血を</TM_BloodForBlood.label>
+  <TM_BloodGift.description>血とマナを融合させ、血魔術を行使するための複合魔力を生み出す。「血の生贄」を使用すると、血を即座に引き出すために自らの身体へ数条の深い切り傷を刻み、マナと掛け合わせて即座に血魔力を生成する。
+	
+ブラッドメイジはマナを使わずとも出血中の傷口から徐々に血魔力を生成でき、さらに鍛錬によって周囲に流れた新鮮な血液を血魔術の糧にする術も習得できる。
+
+出血が止まっている間、ブラッドメイジの血魔力は徐々に失われていく。</TM_BloodGift.description>
+  <TM_BloodGift.label>血の生贄</TM_BloodGift.label>
+  <TM_BloodMoon.description>対象範囲を血魔術で包み込み、憤怒と恐怖の悪魔たちを呼び出して範囲内の敵を蹂躙させる。</TM_BloodMoon.description>
+  <TM_BloodMoon.label>ブラッドムーン</TM_BloodMoon.label>
+  <TM_BloodMoon_I.description>対象範囲を血魔術で包み込み、憤怒と恐怖の悪魔たちを呼び出して範囲内の敵を蹂躙させる。</TM_BloodMoon_I.description>
+  <TM_BloodMoon_I.label>ブラッドムーン I</TM_BloodMoon_I.label>
+  <TM_BloodMoon_II.description>対象範囲を血魔術で包み込み、憤怒と恐怖の悪魔たちを呼び出して範囲内の敵を蹂躙させる。</TM_BloodMoon_II.description>
+  <TM_BloodMoon_II.label>ブラッドムーン II</TM_BloodMoon_II.label>
+  <TM_BloodMoon_III.description>対象範囲を血魔術で包み込み、憤怒と恐怖の悪魔たちを呼び出して範囲内の敵を蹂躙させる。</TM_BloodMoon_III.description>
+  <TM_BloodMoon_III.label>ブラッドムーン III</TM_BloodMoon_III.label>
+  <TM_BloodShield.description>術者の血のエネルギーから形成された障壁で対象を包み込む。シールドのエネルギーは保護対象のポーンを徐々に再生させる。シールドがダメージを受けるとそのエネルギーの一部は散逸するが、同時に保護対象へ瞬間的な治癒効果をもたらす。
+		
+血の繋がりにより、シールドが吸収したダメージ（および持続治癒の負荷）の一部は術者へと跳ね返る。シールドを維持するブラッドメイジに血魔力が残っている限り反射負荷は血魔力から差し引かれるが、血魔力が尽きている場合はブラッドメイジ自身が物理的な傷を負う。
+		
+ブラッドメイジは自分自身にブラッドシールドを張ることはできない。</TM_BloodShield.description>
+  <TM_BloodShield.label>ブラッドシールド</TM_BloodShield.label>
+  <TM_Blur.description>術者周囲の光を歪めることで、あらゆる攻撃を回避する確率を20%追加する。維持にはマナ20を要し、マナ回復速度が10%低下する。再使用するとブラーを解除する。</TM_Blur.description>
+  <TM_Blur.label>ブラー</TM_Blur.label>
+  <TM_BowTraining.description>弓使用時のダメージと命中精度を高める修練。
+	
+レベル0: 聴覚・視覚 +20%、弓ダメージ +20%
+レベル1: 聴覚・視覚 +40%、弓ダメージ +40%
+レベル2: 聴覚・視覚 +60%、呼吸 +15%、弓ダメージ +60%
+レベル3: 聴覚・視覚 +80%、呼吸 +25%、血液ろ過 +10%、弓ダメージ +80%</TM_BowTraining.description>
+  <TM_BowTraining.label>弓術修練</TM_BowTraining.label>
+  <TM_Branding.description>刻印術はポーンに一時的な魔法の紋様を刻み、術者と被刻印者の間に魔力の繋がりを築く技術である。種類が異なる限り、1人のポーンに複数の刻印を同時に刻むことができる。術者は望むだけ多くの刻印を維持できるが、刻印1つごとに術者のエネルギー回復速度が差し引かれる。術者のマナが尽きると刻印は休眠状態となる。刻印は特殊な呪文体系であり、各刻印は個別に習得する必要がある。「刻印術」のスキル強化はすべての種類の刻印に適用される。</TM_Branding.description>
+  <TM_Branding.label>刻印術</TM_Branding.label>
+  <TM_BreachingCharge.description>建造物の破壊や敵集団の足止めに特化した特殊爆薬を投擲する。建造物に対して30倍のダメージを与える。</TM_BreachingCharge.description>
+  <TM_BreachingCharge.label>ブリーチングチャージ</TM_BreachingCharge.label>
+  <TM_BriarPatch.description>棘だらけの蔓が生い茂る危険地帯を作り出す。効果範囲を通過するあらゆる移動が減速し、茨の茂みを踏み越える生物は軽微なダメージを受けることがある。</TM_BriarPatch.description>
+  <TM_BriarPatch.label>茨の茂み</TM_BriarPatch.label>
+  <TM_Buckshot.description>多数の散弾を同時に撃ち出すショットガン弾薬。圧倒的な弾数は至近距離で凄まじい威力を発揮するが、距離が離れると急速に拡散する。</TM_Buckshot.description>
+  <TM_Buckshot.label>バックショット</TM_Buckshot.label>
+  <TM_BurningFury.description>持続型戦技「燃え盛る怒り」の発動・解除を切り替える。
+	
+「燃え盛る怒り」は周囲の敵と術者自身に継続的な火傷ダメージを与える代わりに、出血中の傷を焼灼して塞ぎ、術者に強力な戦闘強化を付与する。
+
+燃え盛る怒り:
+移動 +10%
+呼吸 +40%
+血液循環 +40%
+痛みショック閾値 +40%
+装甲（熱） +100%
+
+発動中はよろめきを無効化し、受けるあらゆるダメージを35%軽減する。
+
+このアビリティはスタミナを継続消費し、スタミナが0になると自動解除される。</TM_BurningFury.description>
+  <TM_BurningFury.label>燃え盛る怒り</TM_BurningFury.label>
+  <TM_CQC.description>兵士の基本訓練である近接格闘術（CQC）。近接射程内の敵に対して苛烈な連撃コンボを滑らかに叩き込むことができる。</TM_CQC.description>
+  <TM_CQC.label>CQC</TM_CQC.label>
+  <TM_CallAnimalsSkill.description>野生動物の小群を術者の位置へと引き寄せる。</TM_CallAnimalsSkill.description>
+  <TM_CallAnimalsSkill.label>動物招集</TM_CallAnimalsSkill.label>
+  <TM_Cantrips.description>ワンダラーは固有のクラス専用呪文を持たない代わりに、汎用呪文すなわちキャントリップの扱いに長けている。
+	
+多くの魔術師はキャントリップを単なる便利な小技と見なして追加の鍛錬を省みないが、ワンダラーは異なる道を取る。時間と労力を注いでキャントリップの本質を究めることで、ほぼすべての汎用アビリティの利便性・威力・効率を強化することができる。
+
+詳細は各スキル説明を参照。</TM_Cantrips.description>
+  <TM_Cantrips.label>キャントリップ</TM_Cantrips.label>
+  <TM_CauterizeWound.description>炎の元素を呼び起こし、患者の傷口を瞬時に焼き塞ぐ。ただし高い確率で火傷の傷跡が残る。</TM_CauterizeWound.description>
+  <TM_CauterizeWound.label>傷の焼灼</TM_CauterizeWound.label>
+  <TM_ChainLightning.description>最初の標的に命中した後、周囲へと枝分かれして連鎖する強力な電撃を放つ。</TM_ChainLightning.description>
+  <TM_ChainLightning.label>チェインライトニング</TM_ChainLightning.label>
+  <TM_ChaosTradition.description>「混沌の流儀」は、カオスメイジが自らの思考回路を再定義して使用可能な魔法アビリティを入れ替える修練である。その名の通り習得されるアビリティを制御することはできず、完全にランダムに選出される。またカオスメイジが詠唱するあらゆるアビリティには、秘術の揺らぎが生じる可能性がある。</TM_ChaosTradition.description>
+  <TM_ChaosTradition.label>混沌の流儀</TM_ChaosTradition.label>
+  <TM_ChargeBattery.description>純粋な魔力を電力へと変換する。バッテリーまたはゴーレムに対してのみ使用可能。400Wdを発電する。</TM_ChargeBattery.description>
+  <TM_ChargeBattery.label>バッテリー充電</TM_ChargeBattery.label>
+  <TM_Chi.description>「気」とは生けるすべてのものに宿る生命エネルギーである。モンクはこの力を養い、制御することで武術を体現する。気のリズムと流れを整えるには時間を要し、主にひたむきな瞑想を通じて蓄えられる。</TM_Chi.description>
+  <TM_Chi.label>気</TM_Chi.label>
+  <TM_ChiBurst.description>対象範囲へ膨大な気を撃ち出し、範囲内にいるすべてのポーンのエネルギーを過負荷にかけて乱す。
+
+「気功波」は戦士および魔術師のアビリティを中断させ、乱されたエネルギー量に応じたダメージを与える。気、マナ、血魔力、スタミナ、憎悪、サイオニックエネルギーのすべてが対象となる。
+
+ごく低い確率で対象ポーンの精神状態を乱すことがある（抵抗判定あり）。</TM_ChiBurst.description>
+  <TM_ChiBurst.label>気功波</TM_ChiBurst.label>
+  <TM_ChronostaticField.description>時間静止フィールド（タイムバブルとも呼ばれる）を展開し、範囲内のすべての生きた生物を通常の時間の流れから切り離す。本来の時間の流れに戻るまで、影響を受けた生物への一切の干渉は不可能となる。
+
+半径: 3
+射程: 40
+詠唱時間: 1秒</TM_ChronostaticField.description>
+  <TM_ChronostaticField.label>時間静止フィールド</TM_ChronostaticField.label>
+  <TM_ChronostaticField_I.description>時間静止フィールド（タイムバブルとも呼ばれる）を展開し、範囲内のすべての生きた生物を通常の時間の流れから切り離す。本来の時間の流れに戻るまで、影響を受けた生物への一切の干渉は不可能となる。
+
+半径: 3.5
+射程: 44
+詠唱時間: 0.8秒</TM_ChronostaticField_I.description>
+  <TM_ChronostaticField_I.label>時間静止フィールド (I)</TM_ChronostaticField_I.label>
+  <TM_ChronostaticField_II.description>時間静止フィールド（タイムバブルとも呼ばれる）を展開し、範囲内のすべての生きた生物を通常の時間の流れから切り離す。本来の時間の流れに戻るまで、影響を受けた生物への一切の干渉は不可能となる。
+
+半径: 4
+射程: 48
+詠唱時間: 0.6秒</TM_ChronostaticField_II.description>
+  <TM_ChronostaticField_II.label>時間静止フィールド (II)</TM_ChronostaticField_II.label>
+  <TM_ChronostaticField_III.description>時間静止フィールド（タイムバブルとも呼ばれる）を展開し、範囲内のすべての生きた生物を通常の時間の流れから切り離す。本来の時間の流れに戻るまで、影響を受けた生物への一切の干渉は不可能となる。
+
+半径: 4.5
+射程: 50
+詠唱時間: 0.5秒</TM_ChronostaticField_III.description>
+  <TM_ChronostaticField_III.label>時間静止フィールド (III)</TM_ChronostaticField_III.label>
+  <TM_Cleave.description>標的に隣接する複数の敵をまとめて巻き込む豪快な薙ぎ払いを繰り出す。グラディエーターに十分なスタミナがある限り、近接攻撃を行うたびに自動発動判定が行われる。発動率は武器の質量から算出され、重い武器ほど発生しやすい。</TM_Cleave.description>
+  <TM_Cleave.label>クリーヴ</TM_Cleave.label>
+  <TM_CombatDrugs.description>味方に戦闘薬を投与する。
+
+衛生兵が即席の戦闘用薬剤入り注射器を味方へ投げ渡す。
+効果は常に有益なものだが、内容は変動することがある。</TM_CombatDrugs.description>
+  <TM_CombatDrugs.label>戦闘薬投与</TM_CombatDrugs.label>
+  <TM_CommanderAura.description>コマンダーオーラのオン・オフを切り替える。周囲すべてのポーンの心情を改善する代わりに生産性を低下させる。このオーラが有効な間、コマンダーは精神的ストレスで精神崩壊を起こしたポーンのもとへ赴き、激励の演説を行って立ち直らせようとする。この方法で精神崩壊から復帰したポーンは「カタルシス」を得ない。維持にはスタミナ80を要する。</TM_CommanderAura.description>
+  <TM_CommanderAura.label>コマンダー</TM_CommanderAura.label>
+  <TM_CompVerb.description>二次対象指定に使用される内部機能。</TM_CompVerb.description>
+  <TM_CompVerb.label>二次対象指定</TM_CompVerb.label>
+  <TM_ConsumeCorpse.description>死体またはアンデッドを捕食してマナを回復する。衣服・所持品・装備はその場に残るが、死体を構成する肉体素材（肉・革）はすべて消費される。
+		
+消費マナ: 3
+射程: 50
+クールダウン: 20秒
+詠唱時間: 2秒</TM_ConsumeCorpse.description>
+  <TM_ConsumeCorpse.label>死体捕食</TM_ConsumeCorpse.label>
+  <TM_ConsumeCorpse_I.description>死体またはアンデッドを捕食してマナを回復する。衣服・所持品・装備はその場に残るが、死体を構成する肉体素材（肉・革）はすべて消費される。
+		
+消費マナ: 2.5
+射程: 60
+クールダウン: 18秒
+詠唱時間: 1.8秒</TM_ConsumeCorpse_I.description>
+  <TM_ConsumeCorpse_I.label>死体捕食 (I)</TM_ConsumeCorpse_I.label>
+  <TM_ConsumeCorpse_II.description>死体またはアンデッドを捕食してマナを回復する。衣服・所持品・装備はその場に残るが、死体を構成する肉体素材（肉・革）はすべて消費される。
+		
+消費マナ: 2
+射程: 70
+クールダウン: 16秒
+詠唱時間: 1.5秒</TM_ConsumeCorpse_II.description>
+  <TM_ConsumeCorpse_II.label>死体捕食 (II)</TM_ConsumeCorpse_II.label>
+  <TM_ConsumeCorpse_III.description>死体またはアンデッドを捕食してマナを回復する。衣服・所持品・装備はその場に残るが、死体を構成する肉体素材（肉・革）はすべて消費される。
+		
+消費マナ: 1.5
+射程: 80
+クールダウン: 15秒
+詠唱時間: 1.2秒</TM_ConsumeCorpse_III.description>
+  <TM_ConsumeCorpse_III.label>死体捕食 (III)</TM_ConsumeCorpse_III.label>
+  <TM_ConsumeCorpse_Mass.description>範囲内の複数の死体またはアンデッドをまとめて捕食し、マナを回復する。衣服・所持品・装備はその場に残るが、死体を構成する肉体素材（肉・革）はすべて消費される。</TM_ConsumeCorpse_Mass.description>
+  <TM_ConsumeCorpse_Mass.label>死体捕食: 集団</TM_ConsumeCorpse_Mass.label>
+  <TM_ControlSpiritStorm.description>スピリットストームを指定した地点へと誘導する。</TM_ControlSpiritStorm.description>
+  <TM_ControlSpiritStorm.label>スピリットストーム制御</TM_ControlSpiritStorm.label>
+  <TM_Cooler.description>氷の次元界へ繋がる次元ポケットを生成し、閉鎖空間の熱を奪って冷却する。魔術師による維持が必要であり、発動中は最大マナが25減少する。</TM_Cooler.description>
+  <TM_Cooler.label>魔導クーラー</TM_Cooler.label>
+  <TM_CorpseExplosion.description>死体またはアンデッドの内部成分に秘術エネルギーを混ぜ合わせ、短い遅延の後に爆発させる。装備品が呪文で直接消滅することはないが、爆発の衝撃で破壊されることがある。
+		
+消費マナ: 20%
+射程: 40
+クールダウン: 10秒
+詠唱時間: 2秒</TM_CorpseExplosion.description>
+  <TM_CorpseExplosion.label>死体爆破</TM_CorpseExplosion.label>
+  <TM_CorpseExplosion_I.description>死体またはアンデッドの内部成分に秘術エネルギーを混ぜ合わせ、短い遅延の後に爆発させる。装備品が呪文で直接消滅することはないが、爆発の衝撃で破壊されることがある。
+		
+消費マナ: 22%
+射程: 50
+クールダウン: 7秒
+詠唱時間: 1.5秒</TM_CorpseExplosion_I.description>
+  <TM_CorpseExplosion_I.label>死体爆破 (I)</TM_CorpseExplosion_I.label>
+  <TM_CorpseExplosion_II.description>死体またはアンデッドの内部成分に秘術エネルギーを混ぜ合わせ、短い遅延の後に爆発させる。装備品が呪文で直接消滅することはないが、爆発の衝撃で破壊されることがある。
+		
+消費マナ: 24%
+射程: 60
+クールダウン: 5秒
+詠唱時間: 1秒</TM_CorpseExplosion_II.description>
+  <TM_CorpseExplosion_II.label>死体爆破 (II)</TM_CorpseExplosion_II.label>
+  <TM_CorpseExplosion_III.description>死体またはアンデッドの内部成分に秘術エネルギーを混ぜ合わせ、短い遅延の後に爆発させる。装備品が呪文で直接消滅することはないが、爆発の衝撃で破壊されることがある。
+		
+消費マナ: 25%
+射程: 70
+クールダウン: 4秒
+詠唱時間: 0.5秒</TM_CorpseExplosion_III.description>
+  <TM_CorpseExplosion_III.label>死体爆破 (III)</TM_CorpseExplosion_III.label>
+  <TM_CureDisease.description>大半の疾病や感染症を治癒できる可能性を持つ。</TM_CureDisease.description>
+  <TM_CureDisease.label>疾病治癒</TM_CureDisease.label>
+  <TM_DeathBolt.description>死者の苦悶を宿した魔力弾を放ち、爆発に巻き込まれたあらゆる生きた生物に激しい苦痛を与える。
+
+爆発半径: 1.6m
+クールダウン: 15秒
+発射数: 2
+射程: 40</TM_DeathBolt.description>
+  <TM_DeathBolt.label>デスボルト</TM_DeathBolt.label>
+  <TM_DeathBolt_I.description>死者の苦悶を宿した魔力弾を放ち、爆発に巻き込まれたあらゆる生きた生物に激しい苦痛を与える。
+
+爆発半径: 2m
+クールダウン: 14秒
+発射数: 2
+射程: 40</TM_DeathBolt_I.description>
+  <TM_DeathBolt_I.label>デスボルト (I)</TM_DeathBolt_I.label>
+  <TM_DeathBolt_II.description>死者の苦悶を宿した魔力弾を放ち、爆発に巻き込まれたあらゆる生きた生物に激しい苦痛を与える。
+
+爆発半径: 2m
+クールダウン: 13秒
+発射数: 3
+射程: 40</TM_DeathBolt_II.description>
+  <TM_DeathBolt_II.label>デスボルト (II)</TM_DeathBolt_II.label>
+  <TM_DeathBolt_III.description>死者の苦悶を宿した魔力弾を放ち、爆発に巻き込まれたあらゆる生きた生物に激しい苦痛を与える。
+
+爆発半径: 2.4m
+クールダウン: 12秒
+発射数: 3
+射程: 50</TM_DeathBolt_III.description>
+  <TM_DeathBolt_III.label>デスボルト (III)</TM_DeathBolt_III.label>
+  <TM_DeathMark.description>走馬灯のように一生を脳裏に明滅させる呪いの刻印を対象に刻む。呪われた犠牲者は集中力と戦意を失い、攻撃速度が低下する。また死の刻印を受けた対象への「デスボルト」が強化される。メカノイドには効果がない。
+		
+最大対象数: 4
+詠唱時間: 3秒
+クールダウン: 120秒
+射程: 34</TM_DeathMark.description>
+  <TM_DeathMark.label>死の刻印</TM_DeathMark.label>
+  <TM_DeathMark_I.description>走馬灯のように一生を脳裏に明滅させる呪いの刻印を対象に刻む。呪われた犠牲者は集中力と戦意を失い、攻撃速度が低下する。また死の刻印を受けた対象への「デスボルト」が強化される。メカノイドには効果がない。
+		
+最大対象数: 5
+詠唱時間: 2.5秒
+クールダウン: 90秒
+射程: 38</TM_DeathMark_I.description>
+  <TM_DeathMark_I.label>死の刻印 (I)</TM_DeathMark_I.label>
+  <TM_DeathMark_II.description>走馬灯のように一生を脳裏に明滅させる呪いの刻印を対象に刻む。呪われた犠牲者は集中力と戦意を失い、攻撃速度が低下する。また死の刻印を受けた対象への「デスボルト」が強化される。メカノイドには効果がない。
+		
+最大対象数: 6
+詠唱時間: 2秒
+クールダウン: 60秒
+射程: 42</TM_DeathMark_II.description>
+  <TM_DeathMark_II.label>死の刻印 (II)</TM_DeathMark_II.label>
+  <TM_DeathMark_III.description>走馬灯のように一生を脳裏に明滅させる呪いの刻印を対象に刻む。呪われた犠牲者は集中力と戦意を失い、攻撃速度が低下する。また死の刻印を受けた対象への「デスボルト」が強化される。メカノイドには効果がない。
+		
+最大対象数: 7
+詠唱時間: 1.8秒
+クールダウン: 45秒
+射程: 46</TM_DeathMark_III.description>
+  <TM_DeathMark_III.label>死の刻印 (III)</TM_DeathMark_III.label>
+  <TM_DirtDevil.description>風の元素による小さな真空旋風を生み出し、周囲の汚れや残骸を探し出して霧散させる。</TM_DirtDevil.description>
+  <TM_DirtDevil.label>ダートデビル</TM_DirtDevil.label>
+  <TM_DisablingShot.description>殺傷ではなく敵の無力化を目的とした射撃。電撃を放つ非致死性弾を発射し、標的を数秒間麻痺させる。重装甲の標的には効果がない。
+	
+射程: 20
+発射遅延: 2.5秒
+クールダウン: 45秒</TM_DisablingShot.description>
+  <TM_DisablingShot.label>無力化射撃</TM_DisablingShot.label>
+  <TM_DisablingShot_I.description>殺傷ではなく敵の無力化を目的とした射撃。電撃を放つ非致死性弾を発射し、標的を数秒間麻痺させる。重装甲の標的には効果がない。
+	
+射程: 22
+発射遅延: 2.3秒
+クールダウン: 43秒</TM_DisablingShot_I.description>
+  <TM_DisablingShot_I.label>無力化射撃 (I)</TM_DisablingShot_I.label>
+  <TM_DisablingShot_II.description>殺傷ではなく敵の無力化を目的とした射撃。電撃を放つ非致死性弾を発射し、標的を数秒間麻痺させる。重装甲の標的には効果がない。
+	
+射程: 25
+発射遅延: 2.1秒
+クールダウン: 41秒</TM_DisablingShot_II.description>
+  <TM_DisablingShot_II.label>無力化射撃 (II)</TM_DisablingShot_II.label>
+  <TM_DisablingShot_III.description>殺傷ではなく敵の無力化を目的とした射撃。電撃を放つ非致死性弾を発射し、標的を数秒間麻痺させる。重装甲の標的には効果がない。
+	
+射程: 27
+発射遅延: 2秒
+クールダウン: 40秒</TM_DisablingShot_III.description>
+  <TM_DisablingShot_III.label>無力化射撃 (III)</TM_DisablingShot_III.label>
+  <TM_Discord.description>ランダムで耳障りな精神信号によって犠牲者の五感を絶え間なく責め立てる詠唱維持型アビリティ。この感覚過負荷は精神の安定を徐々に蝕み、やがては対象の精神的調和を完全に崩壊させる。引き起こされる症状は様々だが、反復ごとに激しさを増していく。
+		
+症状にはめまい、吐き気、視覚・聴覚の喪失、嘔吐、敵味方の識別不能、算数能力の喪失、他者への嫌悪、運動機能の喪失、理性の崩壊、政治談義への衝動、発作、脳出血、そして頭蓋爆裂などが含まれる。味方ポーンを対象とした場合は結果が異なることがある。使用前に担当セラピストへ相談されたし。</TM_Discord.description>
+  <TM_Discord.label>ディスコード</TM_Discord.label>
+  <TM_Disguise.description>フェイスレスが光と動きを巧みに操り、観察者の目には自らの姿が無意味な背景であるかのように錯覚させる。観察者は無意識レベルでフェイスレスを取るに足らない無害な物体として認識から除外するため、事実上の透明化となる。
+	
+すでにフェイスレスを脅威として認識しているポーンを欺くことはできない。</TM_Disguise.description>
+  <TM_Disguise.label>欺瞞偽装</TM_Disguise.label>
+  <TM_DismissCooler.description>魔導クーラーを消去する。</TM_DismissCooler.description>
+  <TM_DismissCooler.label>クーラー解除</TM_DismissCooler.label>
+  <TM_DismissEarthSprites.description>稼働中のアーススプライトを帰還させる。</TM_DismissEarthSprites.description>
+  <TM_DismissEarthSprites.label>アーススプライト帰還</TM_DismissEarthSprites.label>
+  <TM_DismissEnchanterStones.description>最も古い付与魔術石を消滅させる。</TM_DismissEnchanterStones.description>
+  <TM_DismissEnchanterStones.label>付与魔術石の消去</TM_DismissEnchanterStones.label>
+  <TM_DismissFertileLands.description>大地に豊穣をもたらしているドルイドの魔力を解除する。</TM_DismissFertileLands.description>
+  <TM_DismissFertileLands.label>豊穣の大地の解除</TM_DismissFertileLands.label>
+  <TM_DismissGuardianSpirit.description>守護精霊を解き放ち、精霊界へと帰還させる。</TM_DismissGuardianSpirit.description>
+  <TM_DismissGuardianSpirit.label>守護精霊の帰還</TM_DismissGuardianSpirit.label>
+  <TM_DismissHeater.description>魔導ヒーターを消去する。</TM_DismissHeater.description>
+  <TM_DismissHeater.label>ヒーター解除</TM_DismissHeater.label>
+  <TM_DismissLightningTrap.description>ライトニングトラップを解除する。</TM_DismissLightningTrap.description>
+  <TM_DismissLightningTrap.label>ライトニングトラップ解除</TM_DismissLightningTrap.label>
+  <TM_DismissMinion.description>召喚中のミニオンを帰還させる。</TM_DismissMinion.description>
+  <TM_DismissMinion.label>ミニオン帰還</TM_DismissMinion.label>
+  <TM_DismissPowerNode.description>魔導パワーノードを消去する。</TM_DismissPowerNode.description>
+  <TM_DismissPowerNode.label>パワーノード解除</TM_DismissPowerNode.label>
+  <TM_DismissSunlight.description>サンライトを消去する。</TM_DismissSunlight.description>
+  <TM_DismissSunlight.label>サンライト解除</TM_DismissSunlight.label>
+  <TM_DismissUndead.description>アンデッドを消滅させる。</TM_DismissUndead.description>
+  <TM_DismissUndead.label>アンデッド解除</TM_DismissUndead.label>
+  <TM_DispelBranding.description>発動中のすべての刻印を解除する。</TM_DispelBranding.description>
+  <TM_DispelBranding.label>刻印解除</TM_DispelBranding.label>
+  <TM_DispelEnchantWeapon.description>このエンチャンターが維持しているすべての武器付与効果を解除する。</TM_DispelEnchantWeapon.description>
+  <TM_DispelEnchantWeapon.label>武器付与の解除</TM_DispelEnchantWeapon.label>
+  <TM_DispelLivingWall.description>リビングウォールを解除する。</TM_DispelLivingWall.description>
+  <TM_DispelLivingWall.label>リビングウォール解除</TM_DispelLivingWall.label>
+  <TM_DispelStoneskin.description>このポーンが維持しているすべてのストーンスキンを解除する。</TM_DispelStoneskin.description>
+  <TM_DispelStoneskin.label>ストーンスキン解除</TM_DispelStoneskin.label>
+  <TM_DistortSpirit.description>広範囲にわたって生きたポーンの魂と肉体の均衡を歪める。霊的歪みに陥ったポーンはあらゆる要因から受けるダメージが20%増加する。
+	
+射程: 35
+詠唱時間: 3秒
+クールダウン: 60秒</TM_DistortSpirit.description>
+  <TM_DistortSpirit.label>ディストートスピリット (I)</TM_DistortSpirit.label>
+  <TM_DistortSpirit_I.description>広範囲にわたって生きたポーンの魂と肉体の均衡を歪める。霊的歪みに陥ったポーンはあらゆる要因から受けるダメージが20%増加する。
+	
+射程: 40
+詠唱時間: 2秒
+クールダウン: 45秒</TM_DistortSpirit_I.description>
+  <TM_DistortSpirit_I.label>ディストートスピリット (II)</TM_DistortSpirit_I.label>
+  <TM_DistortSpirit_II.description>広範囲にわたって生きたポーンの魂と肉体の均衡を歪める。霊的歪みに陥ったポーンはあらゆる要因から受けるダメージが20%増加する。
+	
+射程: 45
+詠唱時間: 1.5秒
+クールダウン: 30秒</TM_DistortSpirit_II.description>
+  <TM_DistortSpirit_II.label>ディストートスピリット (III)</TM_DistortSpirit_II.label>
+  <TM_DistortSpirit_III.description>広範囲にわたって生きたポーンの魂と肉体の均衡を歪める。霊的歪みに陥ったポーンはあらゆる要因から受けるダメージが20%増加する。
+	
+射程: 50
+詠唱時間: 1秒
+クールダウン: 20秒</TM_DistortSpirit_III.description>
+  <TM_DistortSpirit_III.label>ディストートスピリット (IV)</TM_DistortSpirit_III.label>
+  <TM_Dominate.description>影に命じて敵を生きた悪夢で包み込み、最も深い恐怖の中へと突き落とす。支配されたポーンの恐怖を間近で目撃した周囲の敵もまた恐怖に屈し、自らの精神を影に支配させてしまうことがある。
+		
+ウォーロックとサキュバスでは敵を支配する作用が異なる。ウォーロックは敵の精神を打ち砕こうとし、サキュバスは犠牲者の身体能力を削ぎ落とす。</TM_Dominate.description>
+  <TM_Dominate.label>精神支配</TM_Dominate.label>
+  <TM_DragonStrike.description>モンクが敵との間合いを一気に詰める跳躍攻撃。
+
+アクティブ発動（消費気8）: 宙を跳躍し、離れた敵に強烈な飛び蹴りを叩き込む。相手との距離が近いほど「龍撃」のダメージが増加し、5セル以内の相手であれば後方に吹き飛ばす。
+
+パッシブ発動（消費スタミナ10）: 複数の敵を薙ぎ払う回し蹴りを放つ。標的の周囲に複数の敵がいる状態で通常攻撃を行うと確率で発動する。</TM_DragonStrike.description>
+  <TM_DragonStrike.label>龍撃</TM_DragonStrike.label>
+  <TM_DryGround.description>地面に熱を注ぎ込み、一帯の土壌から水分の大半を蒸発させる。ぬかるんだ地面にのみ有効。</TM_DryGround.description>
+  <TM_DryGround.label>土壌乾燥</TM_DryGround.label>
+  <TM_EMP.description>指定地点に電磁パルスを発生させ、メカノイドを短時間機能停止に陥らせる。</TM_EMP.description>
+  <TM_EMP.label>EMP</TM_EMP.label>
+  <TM_EarthSprites.description>地形を改変するアーススプライトを呼び出す。スプライトは不注意な者なら見落としてしまう小さな光の粒として現れるが、岩盤や石材を基本素材へと分解したり、土壌の肥沃度を高めたりする勤勉な働き手である。
+		
+一度召喚されると、ジオマンサーが帰還させるまで隣接セルへと移動しながら地形作業を続ける。アーススプライトは単純な指示しか理解できずランダムに次の作業場所へ移動するが、周囲に作業可能な場所がなくなると召喚は終了する。「earth sprites」と名付けられたゾーン内に召喚した場合は、そのゾーン内の近隣セルでのみ活動する。
+
+働きへの対価としてアーススプライトは継続的かつ多量のマナ供給を求め、ジオマンサーがこれを維持できなくなると消え去る。マナ量にかかわらず、1人のジオマンサーが同時に使役できるアーススプライトは1体のみ。</TM_EarthSprites.description>
+  <TM_EarthSprites.label>アーススプライト</TM_EarthSprites.label>
+  <TM_EarthernHammer.description>重力の法則を操り、周囲の大地から巨岩を射出する。反転させられる重力エネルギーには限りがあり、近くにある地表の岩はごくわずかなエネルギーで投げられる一方、地下から引き抜く岩ははるかに多くのエネルギーを必要とする。
+		
+1発目および以降3発ごとの岩は常に地下から引き抜かれるが、重力エネルギーが不足している場合は残りのエネルギーで周囲の地表の岩を投擲しようとする。急激な重力変動により、術後のジオマンサーは一時的に方向感覚を失う。</TM_EarthernHammer.description>
+  <TM_EarthernHammer.label>大地の鎚</TM_EarthernHammer.label>
+  <TM_Elemental_Firebolt.description>魔法の炎の弾。対象に引火させる。</TM_Elemental_Firebolt.description>
+  <TM_Elemental_Firebolt.label>ファイアボルト</TM_Elemental_Firebolt.label>
+  <TM_Elemental_Icebolt.description>着弾時にガラスのような鋭い破片となって砕け散る特殊な氷の弾。狭い範囲にダメージと深刻な出血を引き起こす。</TM_Elemental_Icebolt.description>
+  <TM_Elemental_Icebolt.label>エレメンタル・アイスボルト</TM_Elemental_Icebolt.label>
+  <TM_Elixir.description>強力な薬草、植物抽出液、その他の有機素材を調合して作られる薬草エリクサー。成分を混ぜ合わせた瞬間に起こる化学反応こそがその高い効能の源であるが、半減期が短いため大量生産や流通には向かない。調合直後に服用すれば、死の淵にあるポーンすら引き戻せるほど強力な回復効果を発揮する。効果はほぼ1日持続する。</TM_Elixir.description>
+  <TM_Elixir.label>エリクサー</TM_Elixir.label>
+  <TM_Emergency.description>衛生兵が患者のもとへ急行する。
+
+30秒間、基本移動速度、治療速度、治療品質が上昇し、痛みが軽減される。</TM_Emergency.description>
+  <TM_Emergency.label>緊急救命</TM_Emergency.label>
+  <TM_EmotionBrand.description>別のポーンに「感情の刻印」を刻み、その心情を改善する。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_EmotionBrand.description>
+  <TM_EmotionBrand.label>刻印: 感情</TM_EmotionBrand.label>
+  <TM_Empathy.description>エンパスは周囲の人々の感情を自らの内で共鳴させることで、他者の気持ちをより深く理解したり自身の感情を伝えたりする力を持つ。この生来の能力は秘術の力によって増幅されており、エンパスの近くにいるポーンは良いものも悪いものも含めてエンパスの感情の残響を時折受け取る。エンパスが良い感情を抱いているほど、周囲のポーンにも好意的な共感感情が伝わりやすくなる。共感能力を極めれば極めて有効な心情管理手段となるが、未熟でストレスを抱えたエンパスはコロニー全体を絶望へ引きずり込みかねない。</TM_Empathy.description>
+  <TM_Empathy.label>共感</TM_Empathy.label>
+  <TM_Encase.description>指定範囲を石壁の輪で取り囲み、戦場の一画を分断・孤立させる。
+
+半径: 3
+射程: 50
+詠唱時間: 1.5秒</TM_Encase.description>
+  <TM_Encase.label>エンケース</TM_Encase.label>
+  <TM_Encase_I.description>指定範囲を石壁の輪で取り囲み、戦場の一画を分断・孤立させる。
+		
+半径: 4
+射程: 55
+詠唱時間: 1.3秒</TM_Encase_I.description>
+  <TM_Encase_I.label>エンケース I</TM_Encase_I.label>
+  <TM_Encase_II.description>指定範囲を石壁の輪で取り囲み、戦場の一画を分断・孤立させる。
+		
+半径: 5
+射程: 60
+詠唱時間: 1.1秒</TM_Encase_II.description>
+  <TM_Encase_II.label>エンケース II</TM_Encase_II.label>
+  <TM_Encase_III.description>指定範囲を石壁の輪で取り囲み、戦場の一画を分断・孤立させる。
+		
+半径: 6
+射程: 65
+詠唱時間: 1.0秒</TM_Encase_III.description>
+  <TM_Encase_III.label>エンケース III</TM_Encase_III.label>
+  <TM_EnchantWeapon.description>対象ポーンが装備している近接武器に魔力を付与し、属性効果を宿らせる。
+
+炎付与: 追加の火傷ダメージを与え、対象に引火させることがある。
+氷付与: 命中部位の効率を低下させる。
+雷付与: 敵をスタンさせることがある。
+闇付与: 敵を盲目状態にすることがある。
+		
+付与された武器の維持には詠唱コストと同量の最大マナ割り当てが必要となる。同時に維持できる武器付与の数はエンチャンターのマナ容量によってのみ制限される。
+
+付与効果はポーンがその武器を手にしている間のみ持続し、落としたり別の武器に持ち替えたりすると消滅する。近接武器にのみ有効。</TM_EnchantWeapon.description>
+  <TM_EnchantWeapon.label>エンチャントウェポン</TM_EnchantWeapon.label>
+  <TM_EnchantedAura.description>心の壁を解きほぐす魅惑的なオーラを放ち、社交のやり取りや他者からの評価を改善する。この呪文は維持型であり、最大MPが20、マナ回復速度が30%減少する。
+	
+発動中に再使用すると付与を解除する。同時に維持できる自己付与はこの系統のうち1種類のみ。</TM_EnchantedAura.description>
+  <TM_EnchantedAura.label>魅了のオーラ</TM_EnchantedAura.label>
+  <TM_EnchantedBody.description>余分な腕を生やして操作能力と攻撃速度を高める。この付与を施したエンチャンターはかなり悍ましい姿になるため、他のポーンを怯えさせることがある。維持型呪文であり、最大MPが20、マナ回復速度が30%減少する。
+	
+発動中に再使用すると付与を解除する。同時に維持できる自己付与はこの系統のうち1種類のみ。
+
+*「魔導肉体」の全スキル強化は「魅了のオーラ」にも適用される</TM_EnchantedBody.description>
+  <TM_EnchantedBody.label>魔導肉体</TM_EnchantedBody.label>
+  <TM_EnchanterStone.description>原材料からアーティファクトを創り出し、魔法特性を宿らせる。エンチャンターは望むだけ多くのアーティファクトを生成できるが、1個につき最大MPが20減少する。
+	
+アーティファクトの恩恵はそれを装備しているポーンに付与される。アーティファクトは固有の装備スロットを使用する。
+
+岩の塊、スチール、シルバーなどの未加工資源に対して使用する。使用可能な全資源の一覧はスキル説明を参照。</TM_EnchanterStone.description>
+  <TM_EnchanterStone.label>付与魔術石</TM_EnchanterStone.label>
+  <TM_Enrage.description>対象に呪詛をかけ、その感情（心情）を戦闘の狂乱へと燃え上がらせる。すべての感情を燃やし尽くすと呪詛は自然に消滅する。敵対対象の精神が影響を受けやすい状態であれば、即座に狂戦士化させる。
+
+激昂状態のポーンは移動と操作が上昇し、痛み耐性が高まり、よろめかなくなり、激昂の深刻度に応じた割合（20〜50%）だけ近接ダメージが増加する。</TM_Enrage.description>
+  <TM_Enrage.label>激昂</TM_Enrage.label>
+  <TM_Entertain.description>多彩な芸を用いて仲間の入植者を楽しませる。このスキルはパッシブ効果とアクティブ効果の2要素から成り、パッシブ効果によりバードは日常会話の中で他の入植者を楽しませることができる。
+
+このコマンドはアクティブ効果のオン・オフを切り替える。
+	
+有効化するとコロニー全体に意識を巡らせ、思い悩んでいるポーンを見つけて演芸で元気づけようとする。能動的な演芸に成功するとバードは魔術師経験値を得る。維持中は最大マナが30減少する。演芸は通常の作業として実行され、「看守」作業の優先度に従う。</TM_Entertain.description>
+  <TM_Entertain.label>演芸</TM_Entertain.label>
+  <TM_Explosion.description>光に覆われし漆黒よ、夜を纏いし爆炎よ！紅魔の名のもとに原初の崩壊を顕現せしめよ。終焉の王国の地に力の根源を隠匿せし者よ、我が前に統べよ！エクスプロージョン！</TM_Explosion.description>
+  <TM_Explosion.label>エクスプロージョン！</TM_Explosion.label>
+  <TM_Extinguish.description>指定地点から火の元素を取り除き、望まぬ火災を瞬時に消火する。</TM_Extinguish.description>
+  <TM_Extinguish.label>消火</TM_Extinguish.label>
+  <TM_EyeOfTheStorm.description>純粋な電撃エネルギーの球体を解き放ち、その進路上にあるすべてを殲滅する。</TM_EyeOfTheStorm.description>
+  <TM_EyeOfTheStorm.label>アイ・オブ・ザ・ストーム</TM_EyeOfTheStorm.label>
+  <TM_FadeEmotions.description>エンパス自身と対象の心情を消費して、対象から負の記憶を取り除く。最初の1つ目以降、追加で負の記憶を1つ消去するごとに対象の心情を30消費する。対象の心情が30未満になるか、残っている負の記憶がなくなると効果は終了する（最初の記憶の消去でも常に対象の心情を30消費する）。状況由来の心情補正には効果がない。</TM_FadeEmotions.description>
+  <TM_FadeEmotions.label>感情の忘却</TM_FadeEmotions.label>
+  <TM_FertileLands.description>ドルイドの魔力を一帯の大地に注ぎ込み、肥沃度を高める。維持が必要なアビリティであり、マナ回復速度が40%低下する。ドルイド1人につき1箇所のみ維持可能。</TM_FertileLands.description>
+  <TM_FertileLands.label>豊穣の大地</TM_FertileLands.label>
+  <TM_FieldTraining.description>ウェイファーラーはクラス専用アビリティを持たない代わりに、汎用戦技の扱いに秀でている。
+
+多くの戦士は汎用戦技を追加修練の不要な補助技と見なして顧みないが、ウェイファーラーは異なるアプローチを取る。時間と労力を費やしてこれらの戦技の理解を深めることで、ほぼすべての汎用アビリティの利便性・威力・効率を高めることができる。
+
+詳細は各スキル説明を参照。</TM_FieldTraining.description>
+  <TM_FieldTraining.label>武術訓練</TM_FieldTraining.label>
+  <TM_FightersFocus.description>持続型戦技「闘士の集中」の発動・解除を切り替える。精神崩壊閾値を5%改善し、痛みショック閾値を20%引き上げる。維持にはスタミナ15を要する。</TM_FightersFocus.description>
+  <TM_FightersFocus.label>闘士の集中</TM_FightersFocus.label>
+  <TM_FireSuppressionFlask.description>炎を素早く窒息消火する消火剤入りキャニスターを投擲する。
+		
+射程: 20
+クールダウン: 30
+半径: 6</TM_FireSuppressionFlask.description>
+  <TM_FireSuppressionFlask.label>消火フラスコ</TM_FireSuppressionFlask.label>
+  <TM_FireSuppressionFlask_I.description>炎を素早く窒息消火する消火剤入りキャニスターを投擲する。
+		
+射程: 25
+クールダウン: 20
+半径: 8</TM_FireSuppressionFlask_I.description>
+  <TM_FireSuppressionFlask_I.label>消火フラスコ</TM_FireSuppressionFlask_I.label>
+  <TM_FireSuppressionFlask_II.description>炎を素早く窒息消火する消火剤入りキャニスターを投擲する。
+		
+射程: 30
+クールダウン: 15
+半径: 10</TM_FireSuppressionFlask_II.description>
+  <TM_FireSuppressionFlask_II.label>消火フラスコ</TM_FireSuppressionFlask_II.label>
+  <TM_FireSuppressionFlask_III.description>炎を素早く窒息消火する消火剤入りキャニスターを投擲する。
+		
+射程: 34
+クールダウン: 10
+半径: 11</TM_FireSuppressionFlask_III.description>
+  <TM_FireSuppressionFlask_III.label>消火フラスコ</TM_FireSuppressionFlask_III.label>
+  <TM_Fireball.description>巨大で緩やかに飛翔する火球を放ち、着弾地点に猛火の大爆発と壊滅的な被害をもたらす。</TM_Fireball.description>
+  <TM_Fireball.label>ファイアボール</TM_Fireball.label>
+  <TM_Firebolt.description>超高温のマグマの弾を放ち、対象にダメージを与えて引火させる。</TM_Firebolt.description>
+  <TM_Firebolt.label>ファイアボルト</TM_Firebolt.label>
+  <TM_Fireclaw.description>奔流となってうねる炎の爪を生み出し、敵陣を薙ぎ払って進路上に破壊と炎の爪痕を残す。</TM_Fireclaw.description>
+  <TM_Fireclaw.label>ファイアクロー</TM_Fireclaw.label>
+  <TM_Firestorm.description>炎の元素の猛威を極限まで呼び起こし、死と破壊をもたらす炎の隕石嵐を降り注がせる。</TM_Firestorm.description>
+  <TM_Firestorm.label>ファイアストーム</TM_Firestorm.label>
+  <TM_FirstAid.description>血清による遺伝子強化の恩恵としてスーパーソルジャーが行える自己応急処置。意識的にエネルギーを集中させて自身の傷を素早く手当てできる。部位欠損などの重篤な損傷は処置できない。</TM_FirstAid.description>
+  <TM_FirstAid.label>自己応急処置</TM_FirstAid.label>
+  <TM_FitnessBrand.description>別のポーンに「体躯の刻印」を刻み、身体能力を向上させる。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_FitnessBrand.description>
+  <TM_FitnessBrand.label>刻印: 体躯</TM_FitnessBrand.label>
+  <TM_Flight.description>指定地点へと素早く飛行して移動する。</TM_Flight.description>
+  <TM_Flight.label>飛行</TM_Flight.label>
+  <TM_FogOfTorment.description>範囲内にいるすべての生きた生物に苦痛と責め苦を与える霧を生み出す。霧の中にいるアンデッドはペナルティを一切受けず、徐々に回復する。</TM_FogOfTorment.description>
+  <TM_FogOfTorment.label>苦悶の霧</TM_FogOfTorment.label>
+  <TM_FoldReality.description>現実空間を折り畳んでプレイヤー管理下の別マップへ通じるゲートウェイを開き、指定セルから半径7セル以内のすべてのポーンとアイテムを術者のもとへ瞬時に転移させる。</TM_FoldReality.description>
+  <TM_FoldReality.label>ゲートウェイ</TM_FoldReality.label>
+  <TM_Fortitude.description>被弾ごとに一定量のダメージを軽減する。
+基本軽減量: 5</TM_Fortitude.description>
+  <TM_Fortitude.label>剛健</TM_Fortitude.label>
+  <TM_FrostRay.description>超低温粒子の光線を急速照射し、対象にダメージを与えて凍結させる。
+		
+クールダウン: 12秒
+射程: 28
+照射数: 1</TM_FrostRay.description>
+  <TM_FrostRay.label>フロストレイ</TM_FrostRay.label>
+  <TM_FrostRay_I.description>超低温粒子の光線を急速照射し、対象にダメージを与えて凍結させる。
+		
+クールダウン: 10秒
+射程: 30
+照射数: 1</TM_FrostRay_I.description>
+  <TM_FrostRay_I.label>フロストレイ</TM_FrostRay_I.label>
+  <TM_FrostRay_II.description>超低温粒子の光線を急速照射し、対象にダメージを与えて凍結させる。
+		
+クールダウン: 8秒
+射程: 32
+照射数: 2</TM_FrostRay_II.description>
+  <TM_FrostRay_II.label>フロストレイ</TM_FrostRay_II.label>
+  <TM_FrostRay_III.description>超低温粒子の光線を急速照射し、対象にダメージを与えて凍結させる。
+		
+クールダウン: 8秒
+射程: 34
+照射数: 3</TM_FrostRay_III.description>
+  <TM_FrostRay_III.label>フロストレイ</TM_FrostRay_III.label>
+  <TM_GearRepair.description>持続型戦技「装備修復」の発動・解除を切り替える。装備中の衣服と武器を徐々に修復する。維持にはスタミナ20を要する。</TM_GearRepair.description>
+  <TM_GearRepair.label>装備修復</TM_GearRepair.label>
+  <TM_Golemancy.description>ゴーレム術とは、術者との繋がりを築くルーンや紋様を介して物体へ魔力エネルギーを注ぎ込む秘術である。このエネルギー連結は主に物体の起動、エネルギー変換、情報収集の目的で用いられる。
+
+ゴーレムとゴーレマンサーを紐付けると双方の能力が強化される。1体のゴーレムを割り当てられるポーンは1人のみだが、1人のポーンに複数のゴーレムを割り当てることは可能であり、ゴーレム術の恩恵は割り当て済みのゴーレムにのみ適用される。
+
+対応する研究を完了すると、それぞれの作業台でゴーレムを製作できるようになる。各ゴーレムの種類と対応作業台については研究タブを参照。</TM_Golemancy.description>
+  <TM_Golemancy.label>ゴーレム術</TM_Golemancy.label>
+  <TM_Grapple.description>鉤縄で相手を強引に引っ掛けてグラディエーターのもとへ引き寄せ、強烈な足払いで転倒させる。
+		
+準備時間: 1秒
+射程: 15</TM_Grapple.description>
+  <TM_Grapple.label>グラップル</TM_Grapple.label>
+  <TM_Grapple_I.description>鉤縄で相手を強引に引っ掛けてグラディエーターのもとへ引き寄せ、強烈な足払いで転倒させる。
+準備時間: 0.6秒
+射程: 17</TM_Grapple_I.description>
+  <TM_Grapple_I.label>グラップル</TM_Grapple_I.label>
+  <TM_Grapple_II.description>鉤縄で相手を強引に引っ掛けてグラディエーターのもとへ引き寄せ、強烈な足払いで転倒させる。
+		
+準備時間: 0.4秒
+射程: 20</TM_Grapple_II.description>
+  <TM_Grapple_II.label>グラップル</TM_Grapple_II.label>
+  <TM_Grapple_III.description>鉤縄で相手を強引に引っ掛けてグラディエーターのもとへ引き寄せ、強烈な足払いで転倒させる。
+		
+準備時間: 0.2秒
+射程: 23</TM_Grapple_III.description>
+  <TM_Grapple_III.label>グラップル</TM_Grapple_III.label>
+  <TM_GraveBlade.description>冥府の墓底から霊体の刃が突き出し、敵を斬り裂く。
+
+射程: 35
+詠唱時間: 1.6秒
+半径: 3.0</TM_GraveBlade.description>
+  <TM_GraveBlade.label>墓標の刃</TM_GraveBlade.label>
+  <TM_GraveBlade_I.description>冥府の墓底から霊体の刃が突き出し、敵を斬り裂く。
+
+射程: 38
+詠唱時間: 1.4秒
+半径: 3.4</TM_GraveBlade_I.description>
+  <TM_GraveBlade_I.label>墓標の刃 I</TM_GraveBlade_I.label>
+  <TM_GraveBlade_II.description>冥府の墓底から霊体の刃が突き出し、敵を斬り裂く。
+
+射程: 41
+詠唱時間: 1.2秒
+半径: 3.8</TM_GraveBlade_II.description>
+  <TM_GraveBlade_II.label>墓標の刃 II</TM_GraveBlade_II.label>
+  <TM_GraveBlade_III.description>冥府の墓底から霊体の刃が突き出し、敵を斬り裂く。
+
+射程: 44
+詠唱時間: 1秒
+半径: 4.2</TM_GraveBlade_III.description>
+  <TM_GraveBlade_III.label>墓標の刃 III</TM_GraveBlade_III.label>
+  <TM_GuardianSpirit.description>守護精霊を召喚する。守護精霊はそれぞれ固有の強みと能力を備えた力強い動物の姿で顕現する。
+
+スピリットベア ― 防御と剛健の象徴。この危険な猛獣を無視しようとする者に挑発の咆哮を浴びせる。
+
+スピリットマングース ― 狡知と俊敏の象徴。精霊界をすり抜けて死角から必殺の奇襲を繰り出す。
+
+スピリットクロウ ― 魔術と洞察の象徴。敵に呪詛をかけ、主の知恵を高める。
+		
+一度決まった守護精霊の種類は固定されるが、「精霊束縛の巻物」を使えば強制的に変更できる。</TM_GuardianSpirit.description>
+  <TM_GuardianSpirit.label>守護精霊</TM_GuardianSpirit.label>
+  <TM_HarvestPassion.description>対象ポーンから作業への情熱を奪い取ろうと試みる。発動には術者自身の有効な「意欲」を1つ犠牲にする必要がある。対象ポーンの娯楽が完全に奪われると、情熱を術者へ移し替える判定が始まる。反復ごとに術者自身の娯楽も消費され、情熱を奪い取る前に術者の娯楽が尽きるとアビリティは終了する。効果中は術者と対象の双方が激しい精神的ショックを受ける。刈り取られる情熱の種類は常にランダムである。</TM_HarvestPassion.description>
+  <TM_HarvestPassion.label>情熱の刈り取り</TM_HarvestPassion.label>
+  <TM_Headshot.description>頭部や心臓などの急所を狙い撃つ必殺の一撃。人型・非人型を問わず有効だが、急所臓器が厚い装甲で保護されている標的に対しては成功率が低下する。</TM_Headshot.description>
+  <TM_Headshot.label>ヘッドショット</TM_Headshot.label>
+  <TM_Heal.description>神聖なる力を呼び起こし、対象の傷を癒やす。基本効果では最大3箇所の傷の耐久を8回復する。欠損部位の損傷は治癒できない。</TM_Heal.description>
+  <TM_Heal.label>ヒール</TM_Heal.label>
+  <TM_HealingCircle.description>内部にいる味方ポーンを癒やす光の魔法陣を展開する。基本効果では回復対象1人につき傷1箇所の耐久を10回復する。欠損部位の損傷は治癒できない。
+		
+魔法陣半径: 3
+射程: 30</TM_HealingCircle.description>
+  <TM_HealingCircle.label>治癒の魔法陣</TM_HealingCircle.label>
+  <TM_HealingCircle_I.description>内部にいる味方ポーンを癒やす光の魔法陣を展開する。基本効果では回復対象1人につき傷1箇所の耐久を10回復する。欠損部位の損傷は治癒できない。
+		
+魔法陣半径: 4
+射程: 35</TM_HealingCircle_I.description>
+  <TM_HealingCircle_I.label>治癒の魔法陣 (I)</TM_HealingCircle_I.label>
+  <TM_HealingCircle_II.description>内部にいる味方ポーンを癒やす光の魔法陣を展開する。基本効果では回復対象1人につき傷1箇所の耐久を10回復する。欠損部位の損傷は治癒できない。
+		
+魔法陣半径: 5.5
+射程: 40</TM_HealingCircle_II.description>
+  <TM_HealingCircle_II.label>治癒の魔法陣 (II)</TM_HealingCircle_II.label>
+  <TM_HealingCircle_III.description>内部にいる味方ポーンを癒やす光の魔法陣を展開する。基本効果では回復対象1人につき傷1箇所の耐久を10回復する。欠損部位の損傷は治癒できない。
+		
+魔法陣半径: 7
+射程: 45</TM_HealingCircle_III.description>
+  <TM_HealingCircle_III.label>治癒の魔法陣 (III)</TM_HealingCircle_III.label>
+  <TM_HeatShield.description>味方に耐熱障壁を張り、熱ダメージに対する75%の追加防護を与えて引火を防ぐ。最大6体まで効果があり、約30秒間持続する。</TM_HeatShield.description>
+  <TM_HeatShield.label>ヒートシールド</TM_HeatShield.label>
+  <TM_Heater.description>炎の次元界へ繋がる次元ポケットを生成し、閉鎖空間に持続的な熱を供給する。魔術師による維持が必要であり、発動中は最大マナが25減少する。</TM_Heater.description>
+  <TM_Heater.label>魔導ヒーター</TM_Heater.label>
+  <TM_HeavyBlow.description>持続型戦技「強打」の発動・解除を切り替える。あらゆる攻撃のダメージが20%増加する。維持にはスタミナ30を要する。</TM_HeavyBlow.description>
+  <TM_HeavyBlow.label>強打</TM_HeavyBlow.label>
+  <TM_HerbalBliss.description>おそらくルシフェリウムに次いでこの宙域で最も危険とされる薬物のひとつを投与する。「至福の香草」は服用者を陶酔の境地へ誘い、ほぼすべての感情と痛みを覆い隠す。現地の植物抽出液と素材の独創的な調合によって作られるが、「知らぬが仏」の言葉通り、服用者は習得済みスキルを徐々に失っていき、作用中はスキルの習得速度も著しく抑制される。
+		
+*近くにいるポーンの心情が5%未満になると自動発動可能。</TM_HerbalBliss.description>
+  <TM_HerbalBliss.label>至福の香草</TM_HerbalBliss.label>
+  <TM_HerbalClarity.description>服用者の精神を秘術へと開かせる調合薬を投与する。マナ回復速度が最大300%上昇し、精神感応度が最大50%上昇する代わりに、精神的安定性が低下する。効果は数日間続くが時間経過とともに効力が薄れていく。マナ枯渇イベントと重なると魔術師にとって危険、場合によっては致命的となり得るため注意して使用すること。
+		
+*近くにいる魔術師のマナが20未満になると自動発動可能。</TM_HerbalClarity.description>
+  <TM_HerbalClarity.label>明晰の香草</TM_HerbalClarity.label>
+  <TM_Herbalist.description>薬草学の鍛錬により、薬師が調合に用いる各種素材を見分けて効率よく採取できるようになる。</TM_Herbalist.description>
+  <TM_Herbalist.label>薬草術</TM_Herbalist.label>
+  <TM_Hex.description>ヘックス (I) ― 対象ポーンに呪詛を刻み、呪詛状態の標的に対して追加効果を作用させられるようにする。ゲーム内6時間で効果が切れる。
+
+最大対象数: 4
+半径: 3
+射程: 36
+詠唱時間: 1秒</TM_Hex.description>
+  <TM_Hex.label>ヘックス</TM_Hex.label>
+  <TM_Hex_CriticalFail.description>呪詛状態のすべての標的に極度の凶運をもたらす短時間の呪いをかける。</TM_Hex_CriticalFail.description>
+  <TM_Hex_CriticalFail.label>凶運 (ヘックス)</TM_Hex_CriticalFail.label>
+  <TM_Hex_I.description>ヘックス (II) ― 対象ポーンに呪詛を刻み、呪詛状態の標的に対して追加効果を作用させられるようにする。ゲーム内6時間で効果が切れる。
+
+最大対象数: 5
+半径: 3
+射程: 40
+詠唱時間: 0.8秒</TM_Hex_I.description>
+  <TM_Hex_I.label>ヘックス</TM_Hex_I.label>
+  <TM_Hex_II.description>ヘックス (III) ― 対象ポーンに呪詛を刻み、呪詛状態の標的に対して追加効果を作用させられるようにする。ゲーム内6時間で効果が切れる。
+
+最大対象数: 5
+半径: 4
+射程: 43
+詠唱時間: 0.7秒</TM_Hex_II.description>
+  <TM_Hex_II.label>ヘックス</TM_Hex_II.label>
+  <TM_Hex_III.description>ヘックス (IV) ― 対象ポーンに呪詛を刻み、呪詛状態の標的に対して追加効果を作用させられるようにする。ゲーム内6時間で効果が切れる。
+
+最大対象数: 6
+半径: 4
+射程: 45
+詠唱時間: 0.6秒</TM_Hex_III.description>
+  <TM_Hex_III.label>ヘックス</TM_Hex_III.label>
+  <TM_Hex_MentalAssault.description>呪詛状態のすべての標的に、精神を押し潰しかねないほど激しい感情の奔流を引き起こす。</TM_Hex_MentalAssault.description>
+  <TM_Hex_MentalAssault.label>精神侵攻 (ヘックス)</TM_Hex_MentalAssault.label>
+  <TM_Hex_Pain.description>呪詛状態のすべてのポーンに激痛を与える。</TM_Hex_Pain.description>
+  <TM_Hex_Pain.label>激痛 (ヘックス)</TM_Hex_Pain.label>
+  <TM_HoldTheLine.description>周囲すべてのポーンに戦線維持の号令を下す。影響を受けたポーンはダメージ耐性、痛み耐性、精神的安定性、射撃速度が上昇する代わりに移動速度が低下する。
+
+クールダウン: 200秒
+最大対象数: 7
+範囲: 10
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_HoldTheLine.description>
+  <TM_HoldTheLine.label>戦線を維持せよ！</TM_HoldTheLine.label>
+  <TM_HoldTheLine_I.description>周囲すべてのポーンに戦線維持の号令を下す。影響を受けたポーンはダメージ耐性、痛み耐性、精神的安定性、射撃速度が上昇する代わりに移動速度が低下する。
+
+クールダウン: 180秒
+最大対象数: 8
+範囲: 12
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_HoldTheLine_I.description>
+  <TM_HoldTheLine_I.label>戦線を維持せよ！</TM_HoldTheLine_I.label>
+  <TM_HoldTheLine_II.description>周囲すべてのポーンに戦線維持の号令を下す。影響を受けたポーンはダメージ耐性、痛み耐性、精神的安定性、射撃速度が上昇する代わりに移動速度が低下する。
+
+クールダウン: 160秒
+最大対象数: 9
+範囲: 14
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_HoldTheLine_II.description>
+  <TM_HoldTheLine_II.label>戦線を維持せよ！</TM_HoldTheLine_II.label>
+  <TM_HoldTheLine_III.description>周囲すべてのポーンに戦線維持の号令を下す。影響を受けたポーンはダメージ耐性、痛み耐性、精神的安定性、射撃速度が上昇する代わりに移動速度が低下する。
+
+クールダウン: 150秒
+最大対象数: 10
+範囲: 15
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_HoldTheLine_III.description>
+  <TM_HoldTheLine_III.label>戦線を維持せよ！</TM_HoldTheLine_III.label>
+  <TM_HolyWrath.description>地上に聖なる怒りを呼び降ろす。</TM_HolyWrath.description>
+  <TM_HolyWrath.label>聖なる怒り</TM_HolyWrath.label>
+  <TM_Icebolt.description>着弾時にガラスのような鋭い破片となって砕け散る特殊な氷の弾を放ち、ダメージと深刻な出血を引き起こす。</TM_Icebolt.description>
+  <TM_Icebolt.label>アイスボルト</TM_Icebolt.label>
+  <TM_Ignite.description>一点に膨大な熱量を凝縮して解き放つ。放出された熱は周囲の生物に引火させることがあり、死体には必ず着火する。また密閉された屋内であれば室温を急激に上昇させる。</TM_Ignite.description>
+  <TM_Ignite.label>点火</TM_Ignite.label>
+  <TM_IgniteBlood.description>露出したあらゆる血液を激しい閃光炎で発火・燃焼させる。炎は周囲の血だまりへと次々に燃え広がる。</TM_IgniteBlood.description>
+  <TM_IgniteBlood.label>イグナイトブラッド</TM_IgniteBlood.label>
+  <TM_IncitePassion.description>術者の作業情熱を対象へと譲渡する。このアビリティは常に成功する。奴隷は使用できない。アビリティアイコンを右クリックすることで譲渡する情熱を選択でき、未指定の場合はランダムな情熱が譲渡される。</TM_IncitePassion.description>
+  <TM_IncitePassion.label>情熱の付与</TM_IncitePassion.label>
+  <TM_InnerHealing.description>持続型戦技「内なる治癒」の発動・解除を切り替える。身体エネルギーを犠牲にして自然治癒速度と免疫獲得速度を高める。維持にはスタミナ10を要する。</TM_InnerHealing.description>
+  <TM_InnerHealing.label>内なる治癒</TM_InnerHealing.label>
+  <TM_Inspire.description>バードが周囲のポーンたちを鼓舞する。このアビリティは常時発動する。</TM_Inspire.description>
+  <TM_Inspire.label>インスパイア</TM_Inspire.label>
+  <TM_Invisibility.description>20秒間透明化する。露骨な干渉行動をとると即座に呪文が解ける。発動時にすべての敵対ターゲット指定から術者を外す。</TM_Invisibility.description>
+  <TM_Invisibility.label>透明化</TM_Invisibility.label>
+  <TM_Legion.description>他の戦士からアビリティを1つ模倣する。模倣したアビリティの強化と制限がすべて適用される。同時に保持できるアビリティは1つのみ。</TM_Legion.description>
+  <TM_Legion.label>レギオン</TM_Legion.label>
+  <TM_LichForm.description>ネクロマンサーをアンデッドのリッチへと変貌させ、不死の存在と強大な秘術の力を得る。一度使用すると二度と元には戻れない。
+		
+恩恵:
+最大マナ: +50
+マナ回復速度: +50%
+疾病への超常的免疫、ダメージ耐性、自然再生を得て、マナによって生命維持される（睡眠と食事が不要になる）
+習得アビリティ: 飛行
+習得アビリティ: デスボルト
+
+代償:
+看護、社交、動物、消火、芸術、雑用に関わる作業が一切行えなくなる。
+戦闘と研究以外のすべての作業情熱を失う。
+学習速度が40%低下し、全体作業速度が75%低下する。
+移動速度: -2.0 c/s</TM_LichForm.description>
+  <TM_LichForm.label>リッチ化</TM_LichForm.label>
+  <TM_LifeSteal.description>近接戦闘で斬りつけた敵から魂の力を吸い取り、デスナイト自身の生命力と活力を回復する。</TM_LifeSteal.description>
+  <TM_LifeSteal.label>ライフスティール</TM_LifeSteal.label>
+  <TM_LightBurst.description>閃光を炸裂させ、巻き込まれたポーンの目をくらませて方向感覚を奪う。混乱したポーンは敵味方の区別がつかなくなり、近くにいる味方へ発砲することがある。蓄積された光エネルギーによって強化される。</TM_LightBurst.description>
+  <TM_LightBurst.label>ライトバースト</TM_LightBurst.label>
+  <TM_LightLance.description>光を強烈なビームへと収束させ、進路上のあらゆるものを焼き払う。蓄積された光エネルギーによって強化される。</TM_LightLance.description>
+  <TM_LightLance.label>ライトランス</TM_LightLance.label>
+  <TM_LightSkip.description>光の波に乗ってほぼ瞬時に移動する。術者の現在地と移動先のどちらにも屋根があってはならない。</TM_LightSkip.description>
+  <TM_LightSkip.label>ライトスキップ</TM_LightSkip.label>
+  <TM_LightSkipGlobal.description>術者と半径5セル以内のすべての味方が光の波に乗ってワールドマップ上（最大300タイル）を跳躍し、別の稼働中マップへ転移するか目的地でキャラバンを編成する。屋根の下にいるポーンは転移しない。</TM_LightSkipGlobal.description>
+  <TM_LightSkipGlobal.label>広域ライトスキップ</TM_LightSkipGlobal.label>
+  <TM_LightSkipMass.description>術者と半径5セル以内のすべての味方が光の波に乗ってほぼ瞬時に移動する。屋根の下にいるポーンは転移しない。</TM_LightSkipMass.description>
+  <TM_LightSkipMass.label>集団ライトスキップ</TM_LightSkipMass.label>
+  <TM_LightningBolt.description>標的に向けて稲妻の一撃を放つ。</TM_LightningBolt.description>
+  <TM_LightningBolt.label>ライトニングボルト</TM_LightningBolt.label>
+  <TM_LightningCloud.description>電撃を帯びた雷雲領域を生み出し、その霧の中にいるあらゆる対象にダメージとスタンを与える。</TM_LightningCloud.description>
+  <TM_LightningCloud.label>雷雲</TM_LightningCloud.label>
+  <TM_LightningStorm.description>指定地点の上空に苛烈かつ制御不能な雷嵐を発生させる。</TM_LightningStorm.description>
+  <TM_LightningStorm.label>ライトニングストーム</TM_LightningStorm.label>
+  <TM_LightningTrap.description>硬化させた秘術の外殻に雷の元素を封じ込め、罠として設置する。周囲に張り巡らされた魔力の糸に敵が触れると起動する。持続時間に制限はないが、1人の魔術師が同時に維持できる罠は1つのみ。</TM_LightningTrap.description>
+  <TM_LightningTrap.label>ライトニングトラップ</TM_LightningTrap.label>
+  <TM_LivingWall.description>壁に意志と目的を宿らせて半自律的な存在へと変える。「リビングウォール」は射程内に入った敵を攻撃し、損傷を受けると自己修復する。壁に宿った存在は隣接する壁へと移動でき、繋がっている一連の壁全体を自身の身体の延長として扱うため、最も近い敵に最も近い壁区画へと移動しようとする。分断された壁の間は移動できず、上下左右に隣接する壁区画へのみ移動可能。宿る壁の規模にかかわらず、1人の術者が維持できるリビングウォールは1体のみだが、1つの壁構造物に複数の術者のリビングウォールが同時に宿ることは可能である。</TM_LivingWall.description>
+  <TM_LivingWall.label>リビングウォール</TM_LivingWall.label>
+  <TM_Lullaby.description>心を穏やかに鎮める感情の波を放ち、不安と意識を洗い流して指定範囲内の生物を眠りに誘う。メカノイドには効果がない。</TM_Lullaby.description>
+  <TM_Lullaby.label>子守歌</TM_Lullaby.label>
+  <TM_Lullaby_I.description>心を穏やかに鎮める感情の波を放ち、不安と意識を洗い流して指定範囲内の生物を眠りに誘う。</TM_Lullaby_I.description>
+  <TM_Lullaby_I.label>子守歌 (I)</TM_Lullaby_I.label>
+  <TM_Lullaby_II.description>心を穏やかに鎮める感情の波を放ち、不安と意識を洗い流して指定範囲内の生物を眠りに誘う。</TM_Lullaby_II.description>
+  <TM_Lullaby_II.label>子守歌 (II)</TM_Lullaby_II.label>
+  <TM_Lullaby_III.description>心を穏やかに鎮める感情の波を放ち、不安と意識を洗い流して指定範囲内の生物を眠りに誘う。</TM_Lullaby_III.description>
+  <TM_Lullaby_III.label>子守歌</TM_Lullaby_III.label>
+  <TM_MageLight.description>闇を払う小さな光の球を生み出す。メイジライトは詠唱した魔術師のすぐ近くに留まり続ける。維持コストとして最大マナ10とマナ回復速度5%を消費する。
+
+メイジライトは20%の視覚ボーナスをもたらす（恩恵を受けるのは術者本人のみ）。
+
+術者自身に対して再使用すると解除できる。</TM_MageLight.description>
+  <TM_MageLight.label>メイジライト</TM_MageLight.label>
+  <TM_MagicMissile.description>敵に向けてマジックミサイルの斉射を放つ。
+		
+混乱付与率: 3%
+詠唱時間: 2.5秒
+射程: 24
+発射数: 2.8秒間で14発
+ダメージ: 4</TM_MagicMissile.description>
+  <TM_MagicMissile.label>マジックミサイル</TM_MagicMissile.label>
+  <TM_MagicMissile_I.description>敵に向けてマジックミサイルの斉射を放つ。
+		
+混乱付与率: 5%
+詠唱時間: 2秒
+射程: 28
+発射数: 2.83秒間で17発
+ダメージ: 5</TM_MagicMissile_I.description>
+  <TM_MagicMissile_I.label>マジックミサイル</TM_MagicMissile_I.label>
+  <TM_MagicMissile_II.description>敵に向けてマジックミサイルの斉射を放つ。
+		
+混乱付与率: 7%
+詠唱時間: 1.5秒
+射程: 32
+発射数: 2.67秒間で20発
+ダメージ: 6</TM_MagicMissile_II.description>
+  <TM_MagicMissile_II.label>マジックミサイル</TM_MagicMissile_II.label>
+  <TM_MagicMissile_III.description>敵に向けてマジックミサイルの斉射を放つ。
+		
+混乱付与率: 9%
+詠唱時間: 1秒
+射程: 36
+発射数: 2.4秒間で24発
+ダメージ: 7</TM_MagicMissile_III.description>
+  <TM_MagicMissile_III.label>マジックミサイル</TM_MagicMissile_III.label>
+  <TM_MagicWardrobe.description>着用中のすべての衣服を次元ポケットに収納する簡便なアビリティ。再使用すると収納していた衣服を着用し、現在着ている衣服を代わりに収納する。あらゆる衣服に有効だが、武器や所持品には機能しない。装備の保管や装備セットの素早い切り替えに重宝する。</TM_MagicWardrobe.description>
+  <TM_MagicWardrobe.label>魔法の衣装戸棚</TM_MagicWardrobe.label>
+  <TM_ManaShield.description>術者のマナを源とする防護障壁を展開する。ダメージ吸収効率は1ダメージにつきマナ1。攻撃を吸収するだけのマナが足りなくなると障壁は砕け散る。
+
+障壁の展開中に再詠唱すると解除する。シールドベルトと併用可能であり、いかなる種類の呪文詠唱も妨げない。</TM_ManaShield.description>
+  <TM_ManaShield.label>マナシールド</TM_ManaShield.label>
+  <TM_MechaniteReprogramming.description>繊維状または感覚系のメカナイトを再プログラミングし、宿主の生体システムと調和させる。これによりメカナイト活動中に宿主へかかる負担が大幅に軽減される。</TM_MechaniteReprogramming.description>
+  <TM_MechaniteReprogramming.label>メカナイト再プログラミング</TM_MechaniteReprogramming.label>
+  <TM_MedicalSupply.description>衛生兵の医療物資を補充する。
+
+対象の備蓄から医薬品を1個消費し、衛生兵のアビリティを駆動するための個人用医療物資へと変換する。
+
+獲得できる物資量はアイテムの医療効能の2乗×20に等しい:
+医薬品 ― 医療物資 20
+薬草 ― 医療物資 4.9
+先進医薬品 ― 医療物資 51.2
+
+鍛錬により、蓄えた医療物資を通常の医薬品へと逆変換することも可能になる。</TM_MedicalSupply.description>
+  <TM_MedicalSupply.label>医療物資補充</TM_MedicalSupply.label>
+  <TM_Medigel.description>対象の傷口に治癒ジェルを塗布し、回復を早めて感染症を防ぐ。傷は時間経過とともに徐々に治癒し、痛みもわずかに和らぐ。</TM_Medigel.description>
+  <TM_Medigel.label>メディジェル</TM_Medigel.label>
+  <TM_Meditate.description>瞑想はモンクの生命力を回復させる行為であり、高い「気」を維持するうえで欠かせない要素である。
+	
+瞑想によって気を生成するには、あらかじめ肉体的・精神的な不調を浄化しておく必要がある。モンクが不調（負傷、疾病、心情悪化、薬物依存症）を抱えている場合、瞑想はその不調を取り除くために気を集中させる。不調の浄化は瞑想中にのみ行われる。</TM_Meditate.description>
+  <TM_Meditate.label>瞑想</TM_Meditate.label>
+  <TM_Meteor.description>大気圏および宇宙空間から岩石・塵・残骸を集めて隕石を形成し、指定地点へ落下させて敵を押し潰す。
+		
+隕石の核は常に希少価値の高い鉱物で構成される。
+
+半径: 2
+詠唱時間: 5秒</TM_Meteor.description>
+  <TM_Meteor.label>メテオ</TM_Meteor.label>
+  <TM_Meteor_I.description>大気圏および宇宙空間から岩石・塵・残骸を集めて隕石を形成し、指定地点へ落下させて敵を押し潰す。
+		
+隕石の核は常に希少価値の高い鉱物で構成される。
+
+半径: 3
+詠唱時間: 4.6秒</TM_Meteor_I.description>
+  <TM_Meteor_I.label>メテオ I</TM_Meteor_I.label>
+  <TM_Meteor_II.description>大気圏および宇宙空間から岩石・塵・残骸を集めて隕石を形成し、指定地点へ落下させて敵を押し潰す。
+		
+隕石の核は常に希少価値の高い鉱物で構成される。
+
+半径: 4
+詠唱時間: 4.2秒</TM_Meteor_II.description>
+  <TM_Meteor_II.label>メテオ II</TM_Meteor_II.label>
+  <TM_Meteor_III.description>大気圏および宇宙空間から岩石・塵・残骸を集めて隕石を形成し、指定地点へ落下させて敵を押し潰す。
+		
+隕石の核は常に希少価値の高い鉱物で構成される。
+
+半径: 5
+詠唱時間: 3.8秒</TM_Meteor_III.description>
+  <TM_Meteor_III.label>メテオ III</TM_Meteor_III.label>
+  <TM_Mimic.description>魔術師または戦士からランダムなアビリティを1つ模倣する。同時に保持できるアビリティは1つのみ。模倣したアビリティは使用後も保持され、「ミミック」を再使用すると新しいアビリティに置き換わる。</TM_Mimic.description>
+  <TM_Mimic.label>ミミック</TM_Mimic.label>
+  <TM_MindKiller.description>共感の絶叫を放ち、周囲すべてのポーンに激しい感情の奔流を浴びせる。反応は様々だが、大半の生きた生物はこの圧倒的な感情の昂ぶりに耐えきれず、敵対ポーンが狂戦士化することもある。影響を受けたポーンの心情が高いほど放出される感情エネルギーも増大する。未強化の状態では近くにいる味方も巻き込むおそれがある。</TM_MindKiller.description>
+  <TM_MindKiller.label>マインドキラー</TM_MindKiller.label>
+  <TM_MindOverBody.description>自らの身体能力への制御を高め、肉体的・精神的ストレスの双方に対する強靭さを養う精神鍛錬。ダメージ軽減量は着用している防具の重量（kg）に応じて低下する。
+
+「心頭滅却」は意識、移動、操作、近接命中率、回避率、装甲貫通、精神崩壊閾値、痛みショック閾値を向上させるパッシブ強化である。</TM_MindOverBody.description>
+  <TM_MindOverBody.label>心頭滅却</TM_MindOverBody.label>
+  <TM_Mk203GL.description>銃身下部装着型のMk203擲弾発射器からグレネードを発射する。</TM_Mk203GL.description>
+  <TM_Mk203GL.label>Mk203擲弾発射器</TM_Mk203GL.label>
+  <TM_MoveOut.description>周囲すべてのポーンに前進の号令を下す。影響を受けたポーンは即座に移動速度が上昇し、よろめきやスタンを受けなくなる。号令の効果が切れると体力を回復するまで一時的に移動速度が低下する。
+
+クールダウン: 120秒
+最大対象数: 10
+範囲: 14
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_MoveOut.description>
+  <TM_MoveOut.label>前進せよ！</TM_MoveOut.label>
+  <TM_MoveOut_I.description>周囲すべてのポーンに前進の号令を下す。影響を受けたポーンは即座に移動速度が上昇し、よろめきやスタンを受けなくなる。号令の効果が切れると体力を回復するまで一時的に移動速度が低下する。
+	
+クールダウン: 110秒
+最大対象数: 12
+範囲: 16
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_MoveOut_I.description>
+  <TM_MoveOut_I.label>前進せよ！</TM_MoveOut_I.label>
+  <TM_MoveOut_II.description>周囲すべてのポーンに前進の号令を下す。影響を受けたポーンは即座に移動速度が上昇し、よろめきやスタンを受けなくなる。号令の効果が切れると体力を回復するまで一時的に移動速度が低下する。
+
+クールダウン: 100秒
+最大対象数: 14
+範囲: 18
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_MoveOut_II.description>
+  <TM_MoveOut_II.label>前進せよ！</TM_MoveOut_II.label>
+  <TM_MoveOut_III.description>周囲すべてのポーンに前進の号令を下す。影響を受けたポーンは即座に移動速度が上昇し、よろめきやスタンを受けなくなる。号令の効果が切れると体力を回復するまで一時的に移動速度が低下する。
+
+クールダウン: 90秒
+最大対象数: 15
+範囲: 20
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_MoveOut_III.description>
+  <TM_MoveOut_III.label>前進せよ！</TM_MoveOut_III.label>
+  <TM_NanoStimulant.description>使用者の戦闘能力を一時的に引き上げるナノマシン注射剤。テクノマンサー自身の固有の生体・遺伝構成に合わせて特別合成されているため化学的依存性はないが、他のポーンにとっては有害となる。
+
+ナノマシンは体内のマナと活力を燃料とするため急速な疲労を招く。
+
+ナノマシンが燃え尽きる際、血小板を形成して出血を焼灼・止血し、軽微な傷も治癒する。ただし進行中の疾病や感染症がある場合はその進行を早めてしまう。</TM_NanoStimulant.description>
+  <TM_NanoStimulant.label>ナノ興奮剤</TM_NanoStimulant.label>
+  <TM_Nightshade.description>武器や飛翔体にナイトシェイド毒を塗布する。攻撃ごとに毒が蓄積し、遠距離攻撃の毒付与効率は近接攻撃の40%となる。毒に侵された犠牲者は幻覚と息切れに苦しみ、中毒が重度に達すると臓器損傷を受ける。
+		
+維持にはスタミナ30を要し、スタミナ回復速度が50%低下する。</TM_Nightshade.description>
+  <TM_Nightshade.label>ナイトシェイド</TM_Nightshade.label>
+  <TM_OrbitalStrike.description>軌道爆撃衛星ネットワークをハッキングし、目標座標を入力する。ランダムな秘術シグネチャで通信痕跡を偽装することにより、テクノマンサーは身元を特定されて締め出されることなく高度な衛星システムを操り続けることができる。
+		
+射程: 70
+準備時間: 3秒
+半径: 2.5</TM_OrbitalStrike.description>
+  <TM_OrbitalStrike.label>オービタルストライク</TM_OrbitalStrike.label>
+  <TM_OrbitalStrike_I.description>軌道爆撃衛星ネットワークをハッキングし、目標座標を入力する。ランダムな秘術シグネチャで通信痕跡を偽装することにより、テクノマンサーは身元を特定されて締め出されることなく高度な衛星システムを操り続けることができる。
+		
+射程: 80
+準備時間: 2.1秒
+半径: 4.2</TM_OrbitalStrike_I.description>
+  <TM_OrbitalStrike_I.label>オービタルストライク I</TM_OrbitalStrike_I.label>
+  <TM_OrbitalStrike_II.description>軌道爆撃衛星ネットワークをハッキングし、目標座標を入力する。ランダムな秘術シグネチャで通信痕跡を偽装することにより、テクノマンサーは身元を特定されて締め出されることなく高度な衛星システムを操り続けることができる。
+		
+射程: 90
+準備時間: 1.8秒
+半径: 5.0</TM_OrbitalStrike_II.description>
+  <TM_OrbitalStrike_II.label>オービタルストライク II</TM_OrbitalStrike_II.label>
+  <TM_OrbitalStrike_III.description>軌道爆撃衛星ネットワークをハッキングし、目標座標を入力する。ランダムな秘術シグネチャで通信痕跡を偽装することにより、テクノマンサーは身元を特定されて締め出されることなく高度な衛星システムを操り続けることができる。
+		
+射程: 100
+準備時間: 1.6秒
+半径: 5.6</TM_OrbitalStrike_III.description>
+  <TM_OrbitalStrike_III.label>オービタルストライク III</TM_OrbitalStrike_III.label>
+  <TM_Overdrive.description>合成ナノマシンを対象の機械・電気・AIシステムに注入し、限界を超えたオーバードライブ稼働を行わせる。作用中は定期的にシステムへ損傷が発生する。
+
+対象可能: 発電機、タレット、ロボット、アンドロイド、メカノイド。</TM_Overdrive.description>
+  <TM_Overdrive.label>オーバードライブ</TM_Overdrive.label>
+  <TM_Overwhelm.description>パラディンから神聖なる力を解き放ち、周囲すべての生物の肉体的・精神的感覚を圧倒する。</TM_Overwhelm.description>
+  <TM_Overwhelm.label>オーバーウェルム</TM_Overwhelm.label>
+  <TM_P_RayofHope.description>術者の周囲に希望のオーラを展開し、定期的に味方を強化する。
+		
+希望の光: 働き手を支え、身体能力と心情を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 200〜223秒
+操作・移動: +15%
+心情ボーナス:	+3
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_P_RayofHope.description>
+  <TM_P_RayofHope.label>希望の光</TM_P_RayofHope.label>
+  <TM_P_RayofHope_I.description>術者の周囲に希望のオーラを展開し、定期的に味方を強化する。
+		
+希望の光: 働き手を支え、身体能力と心情を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 200〜223秒
+操作・移動: +18%
+心情ボーナス:	+4
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_P_RayofHope_I.description>
+  <TM_P_RayofHope_I.label>希望の光</TM_P_RayofHope_I.label>
+  <TM_P_RayofHope_II.description>術者の周囲に希望のオーラを展開し、定期的に味方を強化する。
+		
+希望の光: 働き手を支え、身体能力と心情を高める秘術強化。
+	
+付与間隔: 80〜90秒	
+持続時間: 500〜600秒
+操作・移動: +20%
+心情ボーナス:	+5
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_P_RayofHope_II.description>
+  <TM_P_RayofHope_II.label>希望の光</TM_P_RayofHope_II.label>
+  <TM_P_RayofHope_III.description>術者の周囲に希望のオーラを展開し、定期的に味方を強化する。
+		
+希望の光: 働き手を支え、身体能力と心情を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	500〜600秒
+操作・移動: +22%
+心情ボーナス:	+5
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_P_RayofHope_III.description>
+  <TM_P_RayofHope_III.label>希望の光</TM_P_RayofHope_III.label>
+  <TM_PhaseStrike.description>ブレードダンサーの研ぎ澄まされた集中力を刃先と一体化させて現実の狭間をすり抜け、指定地点に現れて無防備な敵へ苛烈な一閃を叩き込む。
+
+準備時間: 0.3秒
+クールダウン: 25秒
+射程: 30</TM_PhaseStrike.description>
+  <TM_PhaseStrike.label>フェイズストライク</TM_PhaseStrike.label>
+  <TM_PhaseStrike_I.description>ブレードダンサーの研ぎ澄まされた集中力を刃先と一体化させて現実の狭間をすり抜け、指定地点に現れて無防備な敵へ苛烈な一閃を叩き込む。
+	
+準備時間: 0.2秒
+クールダウン: 23秒
+射程: 35</TM_PhaseStrike_I.description>
+  <TM_PhaseStrike_I.label>フェイズストライク (I)</TM_PhaseStrike_I.label>
+  <TM_PhaseStrike_II.description>ブレードダンサーの研ぎ澄まされた集中力を刃先と一体化させて現実の狭間をすり抜け、指定地点に現れて無防備な敵へ苛烈な一閃を叩き込む。
+		
+準備時間: 0.1秒
+クールダウン: 21秒
+射程: 40</TM_PhaseStrike_II.description>
+  <TM_PhaseStrike_II.label>フェイズストライク (II)</TM_PhaseStrike_II.label>
+  <TM_PhaseStrike_III.description>ブレードダンサーの研ぎ澄まされた集中力を刃先と一体化させて現実の狭間をすり抜け、指定地点に現れて無防備な敵へ苛烈な一閃を叩き込む。
+
+準備時間: 0秒
+クールダウン: 20秒
+射程: 45</TM_PhaseStrike_III.description>
+  <TM_PhaseStrike_III.label>フェイズストライク (III)</TM_PhaseStrike_III.label>
+  <TM_PistolSpec.description>武器専門化: ピストル
+
+命中精度、ダメージ、連射間隔、発射弾数、射程など、ピストルのあらゆる性能を向上させる。
+スーパーソルジャーが専門カテゴリの武器を装備すると自動的に適用され、専門化が適用された武器には名称の末尾に「++」が付く。
+
+専門化されたピストルを装備したスーパーソルジャーは固有タレント「ダブルタップ」を得て、時折クールダウンを無視して即座に次のバースト射撃を開始する（発動時にスタミナを消費する）。</TM_PistolSpec.description>
+  <TM_PistolSpec.label>ピストル専門化</TM_PistolSpec.label>
+  <TM_PistolWhip.description>ピストルの銃把を鈍器として叩きつける不意打ちの一撃。命中すると対象をスタンさせて短時間朦朧とさせ、武装解除させることもある。</TM_PistolWhip.description>
+  <TM_PistolWhip.label>ピストルホイップ</TM_PistolWhip.label>
+  <TM_Poison.description>対象の血流へと入り込む速効性の毒素。対象が動き回るほど毒の致死性が増す。メカノイドには効果がない。</TM_Poison.description>
+  <TM_Poison.label>毒</TM_Poison.label>
+  <TM_PoisonFlask.description>有毒な調合液を投げつけ、濃厚な毒ガスの雲を炸裂させる。毒ガスは散逸するまでしばらくその場に滞留し、煙を吸い込んだ者の喉と肺に腐食ダメージを与える。</TM_PoisonFlask.description>
+  <TM_PoisonFlask.label>毒のフラスコ</TM_PoisonFlask.label>
+  <TM_PoisonTrap.description>ドルイド由来の毒薬を塗った木製の罠を設置する。罠は永続するが、1人のレンジャーが同時に設置できる数には上限がある。
+
+毒にかかった敵は0.66秒ごとに1〜8の毒ダメージを受け、移動速度も低下する。動物がこの罠を踏んで作動させることはない。</TM_PoisonTrap.description>
+  <TM_PoisonTrap.label>毒罠</TM_PoisonTrap.label>
+  <TM_Polymorph.description>指定範囲内のポーンをランダムな獣へと変身させる。変身させられた生物は自らの窮状を認識して憤怒するだけの自我を残している。味方は徴兵して操作できるが、明確な指示がない間は動物としての習性を見せることがある。
+		
+味方にも使用できるが大半は不快感を示す。エンチャンター自身に使用することはできない。
+
+すでにポリモーフ状態の対象に再使用すると変身を解除する。また変身形態が死亡した場合も呪文は解け、味方や中立ポーンであれば元の姿に戻るが、ポリモーフ状態の敵が死亡した場合は変身が恒久化する。
+
+ポリモーフ中は既存の傷が一時的に覆い隠され、変身中に受けた傷はすべて変身解除時に消滅する。
+
+最大対象数: 4
+半径: 3
+射程: 36
+詠唱時間: 3秒</TM_Polymorph.description>
+  <TM_Polymorph.label>ポリモーフ</TM_Polymorph.label>
+  <TM_Polymorph_I.description>指定範囲内のポーンをランダムな獣へと変身させる。変身させられた生物は自らの窮状を認識して憤怒するだけの自我を残している。味方は徴兵して操作できるが、明確な指示がない間は動物としての習性を見せることがある。
+		
+味方にも使用できるが大半は不快感を示す。エンチャンター自身に使用することはできない。
+
+すでにポリモーフ状態の対象に再使用すると変身を解除する。また変身形態が死亡した場合も呪文は解け、味方や中立ポーンであれば元の姿に戻るが、ポリモーフ状態の敵が死亡した場合は変身が恒久化する。
+
+ポリモーフ中は既存の傷が一時的に覆い隠され、変身中に受けた傷はすべて変身解除時に消滅する。
+
+最大対象数: 5
+半径: 3
+射程: 38
+詠唱時間: 2.8秒</TM_Polymorph_I.description>
+  <TM_Polymorph_I.label>ポリモーフ (I)</TM_Polymorph_I.label>
+  <TM_Polymorph_II.description>指定範囲内のポーンをランダムな獣へと変身させる。変身させられた生物は自らの窮状を認識して憤怒するだけの自我を残している。味方は徴兵して操作できるが、明確な指示がない間は動物としての習性を見せることがある。
+		
+味方にも使用できるが大半は不快感を示す。エンチャンター自身に使用することはできない。
+
+すでにポリモーフ状態の対象に再使用すると変身を解除する。また変身形態が死亡した場合も呪文は解け、味方や中立ポーンであれば元の姿に戻るが、ポリモーフ状態の敵が死亡した場合は変身が恒久化する。
+
+ポリモーフ中は既存の傷が一時的に覆い隠され、変身中に受けた傷はすべて変身解除時に消滅する。
+
+最大対象数: 5
+半径: 4
+射程: 40
+詠唱時間: 2.6秒</TM_Polymorph_II.description>
+  <TM_Polymorph_II.label>ポリモーフ (II)</TM_Polymorph_II.label>
+  <TM_Polymorph_III.description>指定範囲内のポーンをランダムな獣へと変身させる。変身させられた生物は自らの窮状を認識して憤怒するだけの自我を残している。味方は徴兵して操作できるが、明確な指示がない間は動物としての習性を見せることがある。
+		
+味方にも使用できるが大半は不快感を示す。エンチャンター自身に使用することはできない。
+
+すでにポリモーフ状態の対象に再使用すると変身を解除する。また変身形態が死亡した場合も呪文は解け、味方や中立ポーンであれば元の姿に戻るが、ポリモーフ状態の敵が死亡した場合は変身が恒久化する。
+
+ポリモーフ中は既存の傷が一時的に覆い隠され、変身中に受けた傷はすべて変身解除時に消滅する。
+
+最大対象数: 6
+半径: 4
+射程: 42
+詠唱時間: 2.4秒</TM_Polymorph_III.description>
+  <TM_Polymorph_III.label>ポリモーフ</TM_Polymorph_III.label>
+  <TM_PommelStrike.description>軽微なダメージを与えつつ対象を短時間スタンさせる非致死性の近接打撃。
+	
+対象ポーンを即座にダウンさせることがあり、対象が受けている痛みが強いほどスタンではなくダウンを奪う確率が高まる。
+
+自動発動（AC）は、この一撃で対象をダウンさせられる確率が80%以上のときにのみ発動する。</TM_PommelStrike.description>
+  <TM_PommelStrike.label>柄頭打ち</TM_PommelStrike.label>
+  <TM_Possess.description>人形遣いのように心身の技を駆使して対象ポーンに極度の自己疑念を植え付け、精神的暗示と強制によって意のままに操る。
+		
+露骨に不審な行動を目撃されない限り、周囲の敵がこの支配に即座に気づく可能性は低い。ただし発覚した場合、中立や友好派閥は支配されたポーンの攻撃行動を敵対行為と見なす。
+
+自己疑念を抱き得る人間並みの知性を持つ生物にのみ有効。</TM_Possess.description>
+  <TM_Possess.label>精神傀儡</TM_Possess.label>
+  <TM_PowerNode.description>秘術エネルギーを電力として徐々に放出するエネルギーノードを生成し、電源として利用できるようにする。魔術師による維持が必要であり、発動中は最大マナが25、マナ回復速度が25%減少する。</TM_PowerNode.description>
+  <TM_PowerNode.label>魔導パワーノード</TM_PowerNode.label>
+  <TM_Prediction.description>未来の出来事を読み解くために意識を割く「予知」を有効にする。「予知」は2つの要素から成る。
+	
+第1の要素は自己認識と直感の高まりであり、クロノマンサーに攻撃を当てることを不気味なほど困難にするが、注意力が分散するため身体の鋭敏さと移動速度が低下する。
+
+第2の要素は重大な事象の予知である。鳥の飛翔、砂塵の雲、風の音といった兆候がクロノマンサーの意識に浮かび上がり、起こり得る未来を描く一枚のタペストリーとして織り上げられる。
+
+いずれも絶対無謬ではないが、鍛錬によって予知の精度を高め、維持に必要な集中負荷を軽減できる。
+
+発動中はマナ回復速度が50%低下する。</TM_Prediction.description>
+  <TM_Prediction.label>予知</TM_Prediction.label>
+  <TM_ProtectionBrand.description>別のポーンに「守護の刻印」を刻み、攻撃を吸収させる。守護のルーンは一定周期で再充電される。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_ProtectionBrand.description>
+  <TM_ProtectionBrand.label>刻印: 守護</TM_ProtectionBrand.label>
+  <TM_ProvisionerAura.description>兵站官オーラのオン・オフを切り替える。周囲のポーンの休息効率を高め、空腹の進行を抑える。強化により装備修復、自然治癒速度の上昇、エネルギー回復促進の効果も追加できる。維持にはスタミナ60を要する。</TM_ProvisionerAura.description>
+  <TM_ProvisionerAura.label>兵站官</TM_ProvisionerAura.label>
+  <TM_PsionicAugmentation.description>サイオニックパワーとは、精神エネルギーを運動エネルギーや位置エネルギーとして物理的に発現させる力である。サイオニックはこの力を全身に巡らせて身体動作を補強することで、最も効率よくその真価を引き出す。
+	
+鍛錬を積んだサイオニックは精神力と肉体力を融合させ、驚異的な身体能力を発揮する。サイオニック強化は第二の天性となり、戦闘の内外を問わず自然に作用する。</TM_PsionicAugmentation.description>
+  <TM_PsionicAugmentation.label>サイオニック身体強化</TM_PsionicAugmentation.label>
+  <TM_PsionicBarrier.description>使用者の周囲の狭い範囲で運動エネルギーを弾き返すサイオニックバリアを展開する。バリアの維持には絶え間ない精神集中を要するため、展開中のサイオニックは他のいかなる行動もとることができない。
+
+このアビリティの強化には2ポイントを要する。</TM_PsionicBarrier.description>
+  <TM_PsionicBarrier.label>サイオニックバリア</TM_PsionicBarrier.label>
+  <TM_PsionicBarrier_Projected.description>運動エネルギーを弾き返す狭い範囲のサイオニックバリアを展開する。バリアの維持には絶え間ない精神集中を要するため、展開中のサイオニックは他のいかなる行動もとることができない。
+
+このバリアは指定した離れた地点へ投影することができる。</TM_PsionicBarrier_Projected.description>
+  <TM_PsionicBarrier_Projected.label>サイオニックバリア</TM_PsionicBarrier_Projected.label>
+  <TM_PsionicBlast.description>物体に衝突すると小規模な爆発を起こす不安定なサイオニックエネルギーを撃ち出す。利用可能なエネルギー残量に応じて最大5連射まで放たれる。
+		
+準備時間:	2秒
+クールダウン:	12秒
+射程:		28</TM_PsionicBlast.description>
+  <TM_PsionicBlast.label>サイオニックブラスト</TM_PsionicBlast.label>
+  <TM_PsionicBlast_I.description>物体に衝突すると小規模な爆発を起こす不安定なサイオニックエネルギーを撃ち出す。利用可能なエネルギー残量に応じて最大5連射まで放たれる。
+		
+準備時間:	1.6秒
+クールダウン:	10秒
+射程:		34</TM_PsionicBlast_I.description>
+  <TM_PsionicBlast_I.label>サイオニックブラスト I</TM_PsionicBlast_I.label>
+  <TM_PsionicBlast_II.description>物体に衝突すると小規模な爆発を起こす不安定なサイオニックエネルギーを撃ち出す。利用可能なエネルギー残量に応じて最大5連射まで放たれる。
+		
+準備時間:	1.2秒
+クールダウン:	8秒
+射程:		40</TM_PsionicBlast_II.description>
+  <TM_PsionicBlast_II.label>サイオニックブラスト II</TM_PsionicBlast_II.label>
+  <TM_PsionicBlast_III.description>物体に衝突すると小規模な爆発を起こす不安定なサイオニックエネルギーを撃ち出す。利用可能なエネルギー残量に応じて最大5連射まで放たれる。
+		
+準備時間:	0.8秒
+クールダウン:	6秒
+射程:		46</TM_PsionicBlast_III.description>
+  <TM_PsionicBlast_III.label>サイオニックブラスト III</TM_PsionicBlast_III.label>
+  <TM_PsionicDash.description>圧倒的なエネルギーを全身に漲らせ、爆発的な推進力で疾走する。踏み出す一歩ごとにエネルギーの衝撃波が放たれる。</TM_PsionicDash.description>
+  <TM_PsionicDash.label>サイオニックダッシュ</TM_PsionicDash.label>
+  <TM_PsionicStorm.description>あらゆる精神の枷を解き放ち、抑制なきサイオニックパワーを暴風として炸裂させる。その性質上莫大なエネルギーを消費するため、攻撃後しばらくの間はサイオニックパワーを行使できない無防備な状態となる。</TM_PsionicStorm.description>
+  <TM_PsionicStorm.label>サイオニックストーム</TM_PsionicStorm.label>
+  <TM_PsychicShock.description>あらゆる精神障壁を取り払って強烈なサイキック波動を放つ。波動に巻き込まれたポーンは精神エネルギーの奔流に晒され、短時間ウォーロックの意志に屈服する。
+		
+ウォーロックは他者の精神を媒介にしてサイキック波動を連鎖させ、精神エネルギーが触れたあらゆる敵の精神を破壊しようとする。この精神攻撃を受けたポーンは短時間混乱状態となり、反射した精神エネルギーを浴びた場合はウォーロック自身も混乱することがある。威力はウォーロックの精神感応度に応じて強化され、精神感応度が低い相手には効かないことがある。</TM_PsychicShock.description>
+  <TM_PsychicShock.label>サイキックショック</TM_PsychicShock.label>
+  <TM_Purify.description>神聖なる力を呼び起こし、肉体・精神・魂に刻まれた傷跡を浄化する。</TM_Purify.description>
+  <TM_Purify.label>浄化</TM_Purify.label>
+  <TM_Rainmaker.description>大気の状態を改変して雨を降らせる。すでに雨が降っている場合は雨を止ませる。</TM_Rainmaker.description>
+  <TM_Rainmaker.label>レインメーカー</TM_Rainmaker.label>
+  <TM_RaiseUndead.description>死体からアンデッドを蘇らせる。かつて生きていた生体生物の死体にのみ有効。
+
+蘇ったアンデッドは無期限にネクロマンサーの支配下に置かれる。人間型アンデッド1体につき基本マナ回復速度の30%、動物アンデッドは戦闘力100ごとに15%のマナ維持費が発生する。
+
+支配できるアンデッドの数に上限はないが、維持するためのマナが尽きると、維持可能な数に収まるまでアンデッドが自動的に消費・消滅する。</TM_RaiseUndead.description>
+  <TM_RaiseUndead.label>アンデッド蘇生</TM_RaiseUndead.label>
+  <TM_RangerTraining.description>レンジャーの専門技術を磨く修練。レベルが上がるごとに技能段階を反映してレンジャーの特性が強化される。
+	
+ランク:
+山林兵: 移動速度 +0.15c/s、照準遅延 -15%、免疫獲得速度 +20%、快適温度 ±10°C、毒物耐性改善（感応度 -10%）、
+動物手懐け・訓練 +5%、解体速度 +5%、精錬・建築速度 -10%
+
+ハンター: 移動速度 +0.2c/s、照準遅延 -20%、免疫獲得速度 +25%、快適温度 ±15°C、毒物耐性改善（感応度 -15%）、
+動物手懐け・訓練 +8%、解体速度 +10%、精錬・建築速度 -15%
+
+スカウト: 移動速度 +0.25c/s、照準遅延 -30%、免疫獲得速度 +30%、快適温度 ±18°C、毒物耐性改善（感応度 -20%）、
+動物手懐け・訓練 +10%、解体速度 +15%、精錬・建築速度 -18%
+
+レンジャー: 移動速度 +0.3c/s、照準遅延 -40%、免疫獲得速度 +35%、快適温度 ±25°C、毒物耐性改善（感応度 -25%）、
+動物手懐け・訓練 +12%、解体速度 +20%、精錬・建築速度 -20%</TM_RangerTraining.description>
+  <TM_RangerTraining.label>レンジャー修練</TM_RangerTraining.label>
+  <TM_RayofHope.description>術者の周囲に温もりのオーラを展開し、定期的に味方の心身を奮い立たせる。
+		
+内なる炎: 心に炎を灯し、ポーンの持久力と各種耐性を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 200〜223秒
+睡眠・食事消費: -10%
+自然治癒: +20%
+精神崩壊耐性: +3%
+耐寒性能: +6°C
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_RayofHope.description>
+  <TM_RayofHope.label>内なる炎</TM_RayofHope.label>
+  <TM_RayofHope_I.description>術者の周囲に温もりのオーラを展開し、定期的に味方の心身を奮い立たせる。
+		
+内なる炎: 心に炎を灯し、ポーンの持久力と各種耐性を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 200〜223秒
+睡眠・食事消費: -14%
+自然治癒: +25%
+精神崩壊耐性: +4%
+耐寒性能: +8°C
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_RayofHope_I.description>
+  <TM_RayofHope_I.label>内なる炎</TM_RayofHope_I.label>
+  <TM_RayofHope_II.description>術者の周囲に温もりのオーラを展開し、定期的に味方の心身を奮い立たせる。
+		
+内なる炎: 心に炎を灯し、ポーンの持久力と各種耐性を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 500〜600秒
+睡眠・食事消費: -17%
+自然治癒: +28%
+精神崩壊耐性: +4%
+耐寒性能: +9°C
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_RayofHope_II.description>
+  <TM_RayofHope_II.label>内なる炎</TM_RayofHope_II.label>
+  <TM_RayofHope_III.description>術者の周囲に温もりのオーラを展開し、定期的に味方の心身を奮い立たせる。
+		
+内なる炎: 心に炎を灯し、ポーンの持久力と各種耐性を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間: 500〜600秒
+睡眠・食事消費: -20%
+自然治癒: +30%
+精神崩壊耐性: +5%
+耐寒性能: +10°C
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_RayofHope_III.description>
+  <TM_RayofHope_III.label>内なる炎</TM_RayofHope_III.label>
+  <TM_Recall.description>術者を過去の一時点の状態へと回帰させる。有効な「タイムマーク」が存在しない場合は使用できない。</TM_Recall.description>
+  <TM_Recall.label>リコール</TM_Recall.label>
+  <TM_Refraction.description>通過する飛翔体に干渉する光の壁を展開する。敵の飛翔体は狙った標的から軌道が逸らされ、味方の飛翔体は光エネルギーの一部を用いて鏡像の複製弾を生み出すことがある。壁は約25秒間、またはエネルギーが尽きるまで持続する。蓄積された光エネルギーによって強化される。</TM_Refraction.description>
+  <TM_Refraction.label>屈折の壁</TM_Refraction.label>
+  <TM_Regenerate.description>時間の経過とともに自然治癒力として作用し、継続適用すれば重傷であっても回復させる。基本効果では5秒ごとに傷1箇所の耐久を4回復する。物理的な負傷のみを治癒し、破壊・欠損した部位の再生はできない。</TM_Regenerate.description>
+  <TM_Regenerate.label>リジェネレイト</TM_Regenerate.label>
+  <TM_RegrowLimb.description>欠損部位の再生手術に必要な「生命の種」を生成する。再生手術の選択肢は、備蓄ゾーン内に必要な素材（生命の種×1、マナポーション、医薬品）がすべて揃っているときにのみ患者の「手術」タブに表示される。必ずこの呪文を習得したドルイドに執刀させ、手術開始時点でドルイドのマナが90以上あることを確認すること。</TM_RegrowLimb.description>
+  <TM_RegrowLimb.label>四肢再生</TM_RegrowLimb.label>
+  <TM_Rend.description>犠牲者の血液を激しく暴走させて全身の傷口から噴出させ、大量出血を引き起こす。
+		
+射程: 35
+半径: 3
+最大対象数: 3
+クールダウン: 40
+詠唱時間: 1.5秒</TM_Rend.description>
+  <TM_Rend.label>レンド</TM_Rend.label>
+  <TM_Rend_I.description>犠牲者の血液を激しく暴走させて全身の傷口から噴出させ、大量出血を引き起こす。
+		
+射程: 38
+半径: 4
+最大対象数: 4
+クールダウン: 30
+詠唱時間: 1.3秒</TM_Rend_I.description>
+  <TM_Rend_I.label>レンド I</TM_Rend_I.label>
+  <TM_Rend_II.description>犠牲者の血液を激しく暴走させて全身の傷口から噴出させ、大量出血を引き起こす。
+		
+射程: 41
+半径: 4
+最大対象数: 5
+クールダウン: 20
+詠唱時間: 1.1秒</TM_Rend_II.description>
+  <TM_Rend_II.label>レンド (II)</TM_Rend_II.label>
+  <TM_Rend_III.description>犠牲者の血液を激しく暴走させて全身の傷口から噴出させ、大量出血を引き起こす。
+		
+射程: 44
+半径: 5
+最大対象数: 5
+クールダウン: 10
+詠唱時間: 1秒</TM_Rend_III.description>
+  <TM_Rend_III.label>レンド</TM_Rend_III.label>
+  <TM_Repulsion.description>指定セルに斥力エネルギーの爆発を発生させ、中心から周囲の生物を激しく吹き飛ばす。
+
+詠唱時間: 1秒
+射程: 40
+クールダウン: 30秒
+半径: 5</TM_Repulsion.description>
+  <TM_Repulsion.label>斥力</TM_Repulsion.label>
+  <TM_Repulsion_I.description>指定セルに斥力エネルギーの爆発を発生させ、中心から周囲の生物を激しく吹き飛ばす。
+
+詠唱時間: 0.8秒
+射程: 47
+クールダウン: 25秒
+半径: 6</TM_Repulsion_I.description>
+  <TM_Repulsion_I.label>斥力</TM_Repulsion_I.label>
+  <TM_Repulsion_II.description>指定セルに斥力エネルギーの爆発を発生させ、中心から周囲の生物を激しく吹き飛ばす。
+
+詠唱時間: 0.6秒
+射程: 54
+クールダウン: 20秒
+半径: 7</TM_Repulsion_II.description>
+  <TM_Repulsion_II.label>斥力</TM_Repulsion_II.label>
+  <TM_Repulsion_III.description>指定セルに斥力エネルギーの爆発を発生させ、中心から周囲の生物を激しく吹き飛ばす。
+
+詠唱時間: 0.5秒
+射程: 60
+クールダウン: 15秒
+半径: 8</TM_Repulsion_III.description>
+  <TM_Repulsion_III.label>斥力</TM_Repulsion_III.label>
+  <TM_Resurrection.description>死亡して間もないポーンに再び命を吹き込む。プリーストと蘇生対象双方に甚大な負担がかかり、体力が戻るまでの数日間は衰弱状態となる。また蘇生には代償が伴い、蘇生されたポーンは保有スキルの最大35%を失ううえ、後遺症を発症することがある。</TM_Resurrection.description>
+  <TM_Resurrection.label>蘇生</TM_Resurrection.label>
+  <TM_Reversal.description>短時間、あらゆる近接攻撃および飛翔体攻撃の運動エネルギーを反転させ、フェイスレスへのダメージを無効化して跳ね返す。直接作用型の呪文や爆発攻撃は反転できない。</TM_Reversal.description>
+  <TM_Reversal.label>リバーサル</TM_Reversal.label>
+  <TM_ReverseTime.description>「リバースタイム」は対象周囲にあらゆる物質の自然劣化を逆行させるフィールドを展開する。時の作用を遡らせることは加速よりも困難であり、より多くのエネルギーを消費するうえ一度に単一の対象にしか適用できない。
+
+無生物に使用した場合、効果は即座に現れて物品の耐久を再生し、素材を以前の状態へと復元する。腐敗しかけた食料、劣化した装備、死体着の浄化・復元にも利用できる。
+
+生体組織は急激な変化に抵抗するため、より段階的な作用となる。影響を受けた生きたポーンは移動速度と操作能力が低下し、生物学的年齢が若返っていく。組織が発症前の状態へと戻るため、時間逆行の有効期間内に生じた負傷・疾病・加齢疾患の多くを取り除くことができる。
+
+警告: 死亡状態を覆すために使用した場合、クロノマンサーと死から引き戻されたポーンの双方が記憶とスキルの喪失を被る。
+
+「リバースタイム」の効果は「時間加速」で解除・相殺できる。</TM_ReverseTime.description>
+  <TM_ReverseTime.label>リバースタイム</TM_ReverseTime.label>
+  <TM_RifleSpec.description>武器専門化: ライフル
+
+命中精度、ダメージ、連射間隔、発射弾数、射程など、ライフルのあらゆる性能を向上させる。
+スーパーソルジャーが専門カテゴリの武器を装備すると自動的に適用され、専門化が適用された武器には名称の末尾に「++」が付く。</TM_RifleSpec.description>
+  <TM_RifleSpec.label>ライフル専門化</TM_RifleSpec.label>
+  <TM_RuneCarving.description>ルーン彫刻は物体に恒久的な魔力を宿らせる秘術である。古来より武器や防具に魔法特性を授けるために用いられてきたが、ゴーレマンサーはより繊細な同様の手法を用いて身体部位の効率を高める。強化対象となる部位は限られているが、義肢などの派生部位であっても強化できる。
+
+ルーン彫刻には備蓄ゾーン内の追加素材（マギサイト225、マナポーション2、医薬品1）が必要となる。成功率はゴーレマンサーの工芸スキル・芸術スキル・アビリティ強化段階によって決まる。外科処置の一種であるため術者の「医者」作業が有効である必要があり、工芸または芸術のいずれかが作業不可の場合は決して成功しない。
+
+ルーンを刻むには対象ポーンを選択し、健康タブの「手術」からルーン彫刻手術を登録する（必要素材がすべて揃っていないと選択肢は表示されない）。</TM_RuneCarving.description>
+  <TM_RuneCarving.label>ルーン彫刻</TM_RuneCarving.label>
+  <TM_Sabotage.description>狭い範囲内にある対象の機械的安全装置、論理回路、その他介入可能なシステムを強制上書きする。性能低下、一時停止、自爆、致命的故障、さらには敵味方識別能力の喪失まで様々な誤作動を引き起こす。
+
+対象可能: バッテリー、発電機、タレット、ロボット、アンドロイド、メカノイド。</TM_Sabotage.description>
+  <TM_Sabotage.label>サボタージュ</TM_Sabotage.label>
+  <TM_Scorn.description>悪魔の力を解放して一時的に有翼の悪魔形態へと半変身し、離れた地点へ飛翔して闇の猛威で敵を粉砕する。
+		
+使用後もしばらくの間サキュバスは半悪魔形態を維持し、身体能力の強化とダメージ吸収シールドを得る。</TM_Scorn.description>
+  <TM_Scorn.label>スコーン</TM_Scorn.label>
+  <TM_SeismicSlash.description>非情なる刃の魂を解き放ち、一直線上の空間そのものを切り裂く斬撃を放つ。</TM_SeismicSlash.description>
+  <TM_SeismicSlash.label>震地斬</TM_SeismicSlash.label>
+  <TM_Sentinel.description>指定地点を防衛する石像のセンチネルを生成する。センチネルは敵が射程内に入るまで石像のまま休眠し、敵が近づくと石の殻を砕いて現れ一帯を防衛する。
+		
+休眠中のセンチネルに再使用すると解除する。センチネル1体につき最大MPが20減少する。
+
+*外観上の仕様: センチネルは常に術者に背を向けた向きで配置される。</TM_Sentinel.description>
+  <TM_Sentinel.label>センチネル</TM_Sentinel.label>
+  <TM_Shadow.description>術者の周囲に影のオーラを展開し、定期的に味方を強化する。
+		
+シャドウ: 働き手の身体能力を高める代わりに心情を低下させる秘術強化。
+
+付与間隔:	80〜90秒
+持続時間:	500〜600秒
+操作・視覚・聴覚・血液ろ過: +10%
+移動・意識:	+5%
+心情ペナルティ: -3
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Shadow.description>
+  <TM_Shadow.label>シャドウ</TM_Shadow.label>
+  <TM_ShadowBolt.description>シャドウボルトを放つ。弾道上にいるあらゆる生物を影の力で蝕み、着弾時には闇の奔流となって影のエネルギーが炸裂する。
+		
+詠唱時間: 2秒
+クールダウン: 20秒
+射程: 40</TM_ShadowBolt.description>
+  <TM_ShadowBolt.label>シャドウボルト</TM_ShadowBolt.label>
+  <TM_ShadowBolt_I.description>シャドウボルトを放つ。弾道上にいるあらゆる生物を影の力で蝕み、着弾時には闇の奔流となって影のエネルギーが炸裂する。
+		
+詠唱時間: 1.8秒
+クールダウン: 18秒
+射程: 45</TM_ShadowBolt_I.description>
+  <TM_ShadowBolt_I.label>シャドウボルト</TM_ShadowBolt_I.label>
+  <TM_ShadowBolt_II.description>シャドウボルトを放つ。弾道上にいるあらゆる生物を影の力で蝕み、着弾時には闇の奔流となって影のエネルギーが炸裂する。
+		
+詠唱時間: 1.6秒
+クールダウン: 16秒
+射程: 50</TM_ShadowBolt_II.description>
+  <TM_ShadowBolt_II.label>シャドウボルト</TM_ShadowBolt_II.label>
+  <TM_ShadowBolt_III.description>シャドウボルトを放つ。弾道上にいるあらゆる生物を影の力で蝕み、着弾時には闇の奔流となって影のエネルギーが炸裂する。
+		
+詠唱時間: 1.5秒
+クールダウン: 15秒
+射程: 55</TM_ShadowBolt_III.description>
+  <TM_ShadowBolt_III.label>シャドウボルト</TM_ShadowBolt_III.label>
+  <TM_ShadowCall.description>ソウルボンドを結んでいる宿主の魂に命じ、術者の現在地へと転移させる。</TM_ShadowCall.description>
+  <TM_ShadowCall.label>シャドウコール</TM_ShadowCall.label>
+  <TM_ShadowSlayer.description>熟練したスナイパーは隠密行動と陣取りの達人であり、一撃を放つべき絶好の時と場所を心得ている。
+
+シャドウスレイヤーの隠密フィールドは長時間持続する透明化技術である。通常の光学迷彩とは異なり予測型迷彩に依存しているため、発砲などの急激・攻撃的な動作を行うと急速に効果が切れる。</TM_ShadowSlayer.description>
+  <TM_ShadowSlayer.label>シャドウスレイヤー</TM_ShadowSlayer.label>
+  <TM_ShadowStep.description>影を渡り、ソウルボンドを結んでいる宿主の位置へと瞬時に移動する。</TM_ShadowStep.description>
+  <TM_ShadowStep.label>シャドウステップ</TM_ShadowStep.label>
+  <TM_ShadowStrike.description>瞬時に標的の背後へと回り込み、単体へ壊滅的な一撃を叩き込む。術者は5秒間の加速を得て、5秒後に攻撃開始地点へと帰還する。確率で3倍ダメージのクリティカルヒットが発生する（武器が重いほど発生率が低下し、遠距離武器では発生しない）。</TM_ShadowStrike.description>
+  <TM_ShadowStrike.label>シャドウストライク</TM_ShadowStrike.label>
+  <TM_ShadowWalk.description>誰にも悟られずに影を潜り抜け、別のポーンの影から瞬時に姿を現す。</TM_ShadowWalk.description>
+  <TM_ShadowWalk.label>シャドウウォーク</TM_ShadowWalk.label>
+  <TM_Shadow_I.description>術者の周囲に影のオーラを展開し、定期的に味方を強化する。
+		
+シャドウ: 働き手の身体能力を高める代わりに心情を低下させる秘術強化。
+
+付与間隔:	80〜90秒
+持続時間:	500〜600秒
+操作・視覚・聴覚・会話: +20%
+移動・意識・代謝・血液ろ過: +10%
+心情ペナルティ:	-4
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Shadow_I.description>
+  <TM_Shadow_I.label>シャドウ</TM_Shadow_I.label>
+  <TM_Shadow_II.description>術者の周囲に影のオーラを展開し、定期的に味方を強化する。
+		
+シャドウ: 働き手の身体能力を高める代わりに心情を低下させる秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	1100〜1250秒
+操作・視覚・聴覚・会話: +25%
+移動・代謝・血液ろ過: +15%
+意識:	+10%
+心情ペナルティ:	-6
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Shadow_II.description>
+  <TM_Shadow_II.label>シャドウ</TM_Shadow_II.label>
+  <TM_Shadow_III.description>術者の周囲に影のオーラを展開し、定期的に味方を強化する。
+		
+シャドウ: 働き手の身体能力を高める代わりに心情を低下させる秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	1100〜1250秒
+操作・視覚・聴覚・会話: +25%
+移動・代謝・血液ろ過: +20%
+意識:	+15%
+心情ペナルティ:	-8
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Shadow_III.description>
+  <TM_Shadow_III.label>シャドウ</TM_Shadow_III.label>
+  <TM_Shapeshift.description>ランダムな生物の姿へと変身する。エンチャンターは自我と行動の制御を維持し、変身中に受けたダメージは変身解除時にすべて消滅する。変身形態が倒された場合も変身が解けるだけで、エンチャンター本体は無傷のまま戻る。
+	
+ただし軽微な副作用もあり、動物に変身するとその動物の本能や習性を引き継ぐため、明確な指示を与えていない間は徘徊するなど動物らしい行動をとる。</TM_Shapeshift.description>
+  <TM_Shapeshift.label>変身術</TM_Shapeshift.label>
+  <TM_ShapeshiftDW.description>ダイアウルフの姿へと変身する。エンチャンターは自我と大半の行動制御を維持し、変身中に受けたダメージは変身解除時にすべて消滅する。変身形態が倒された場合も変身が解けるだけで、エンチャンター本体は無傷のまま戻る。
+	
+ただし軽微な副作用もあり、動物に変身するとその動物の本能や習性を引き継ぐため、明確な指示を与えていない間は徘徊するなど動物らしい行動をとる。
+	
+ダイアウルフは魔力と特別な結びつきを持つ特異な獣であり、この形態の間、エンチャンターはわずかな魔力を使って一時的に現実位相から姿を消すことができる。</TM_ShapeshiftDW.description>
+  <TM_ShapeshiftDW.label>変身術: ダイアウルフ</TM_ShapeshiftDW.label>
+  <TM_ShatterSentinel.description>このポーンが維持しているすべてのセンチネルを激しい爆発とともに粉砕する。</TM_ShatterSentinel.description>
+  <TM_ShatterSentinel.label>センチネル破砕</TM_ShatterSentinel.label>
+  <TM_Shield.description>50秒間、またはシールドが破壊されるまでパラディンをダメージから保護する。
+最大100ダメージまで吸収する。</TM_Shield.description>
+  <TM_Shield.label>シールド</TM_Shield.label>
+  <TM_ShieldOther.description>60秒間、またはシールドが破壊されるまで対象をダメージから保護する。
+最大80ダメージまで吸収する。
+術者のレベル1ごとに吸収量がさらに0.5増加する。</TM_ShieldOther.description>
+  <TM_ShieldOther.label>シールド・アザー</TM_ShieldOther.label>
+  <TM_Shield_I.description>50秒間、またはシールドが破壊されるまでパラディンをダメージから保護する。
+最大125ダメージまで吸収する。
+クールダウンが30秒に短縮される。</TM_Shield_I.description>
+  <TM_Shield_I.label>シールド</TM_Shield_I.label>
+  <TM_Shield_II.description>50秒間、またはシールドが破壊されるまでパラディンをダメージから保護する。
+最大135ダメージまで吸収する。
+クールダウンが27秒に短縮される。</TM_Shield_II.description>
+  <TM_Shield_II.label>シールド</TM_Shield_II.label>
+  <TM_Shield_III.description>50秒間、またはシールドが破壊されるまでパラディンをダメージから保護する。
+最大150ダメージまで吸収する。
+クールダウンが25秒に短縮される。</TM_Shield_III.description>
+  <TM_Shield_III.label>シールド</TM_Shield_III.label>
+  <TM_ShotgunSpec.description>武器専門化: ショットガン
+
+命中精度、ダメージ、連射間隔、発射弾数、射程など、ショットガンのあらゆる性能を向上させる。
+スーパーソルジャーが専門カテゴリの武器を装備すると自動的に適用され、専門化が適用された武器には名称の末尾に「++」が付く。</TM_ShotgunSpec.description>
+  <TM_ShotgunSpec.label>ショットガン専門化</TM_ShotgunSpec.label>
+  <TM_Shroud.description>「闇の帳」は周囲のエネルギーを喰らう、実体化した悪意と恐怖の外套である。
+	
+多彩な機能を備えており、デスナイトの修練における中核を成す。第一に、あらゆるダメージ種別に対する防御ボーナスを与え、武器ダメージもわずかに増加させる。
+
+第二に、実体化して攻撃者へ霊的ダメージによる反撃を行う。
+
+さらに、デスナイトに迫る飛翔体を虚無へと呑み込んで無効化する（ただし6セル未満の至近距離から放たれた飛翔体は無効化できない）。
+
+これらすべての機能は「憎悪」が高まるほど強化され、そもそも機能させるには十分な憎悪が蓄積されている必要がある。</TM_Shroud.description>
+  <TM_Shroud.label>闇の帳</TM_Shroud.label>
+  <TM_SigilDrain.description>発動するとすべての刻印の効果が反転し、被刻印者ではなく術者自身にボーナスをもたらすようになる。被刻印者には中程度の痛みが生じ、術者は維持している刻印の数に応じた強化を得る。再使用すると吸収を停止する。</TM_SigilDrain.description>
+  <TM_SigilDrain.label>シジルドレイン</TM_SigilDrain.label>
+  <TM_SigilSurge.description>発動するとすべての刻印が過充電状態となり効果が大幅に強化される。ゴーレマンサー自身に中程度の痛みが生じ、各刻印のエネルギー消費が3倍になる。再使用すると過充電を停止する。</TM_SigilSurge.description>
+  <TM_SigilSurge.label>シジルサージ</TM_SigilSurge.label>
+  <TM_SiphonBrand.description>別の魔術師に「吸収の刻印」を刻み、そのマナを定期的に術者へと移し替える。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_SiphonBrand.description>
+  <TM_SiphonBrand.label>刻印: 吸収</TM_SiphonBrand.label>
+  <TM_SiphonMana.description>別の術者から魔力エネルギーを吸い取る。対象が魔術師でない場合は代わりに身体能力を奪い取り、生命力を奪いすぎると死に至らしめることもある。</TM_SiphonMana.description>
+  <TM_SiphonMana.label>マナ吸収</TM_SiphonMana.label>
+  <TM_SmokeCloud.description>空気中の水分と塵の粒子を引き寄せて発火させ、一帯を一時的に覆い隠す煙幕を張る。</TM_SmokeCloud.description>
+  <TM_SmokeCloud.label>煙幕</TM_SmokeCloud.label>
+  <TM_SnapFreeze.description>一点からほぼすべての熱を奪い去り、範囲内の生きた対象を瞬間凍結させる。生物は凍傷を負い、大半の植物は枯死する。また密閉された屋内であれば室温を急激に低下させる。</TM_SnapFreeze.description>
+  <TM_SnapFreeze.label>瞬間凍結</TM_SnapFreeze.label>
+  <TM_SniperFocus.description>スナイパーとしての技術と格を引き上げる修練。レベルが上がるごとに技能段階を反映してスナイパーの特性が変化する。
+	
+ランク:
+シャープシューター: 移動速度 +0.1c/s、照準遅延 -10%、射撃命中率 +2%、研究・作業速度 -10%、動物手懐け・訓練 -10%
+スナイパー: 移動速度 +0.15c/s、照準遅延 -15%、射撃命中率 +4%、研究・作業速度 -13%、動物手懐け・訓練 -13%
+マスタースナイパー: 移動速度 +0.2c/s、照準遅延 -22%、射撃命中率 +6%、研究・作業速度 -15%、動物手懐け・訓練 -15%
+伝説のスナイパー: 移動速度 +0.25c/s、照準遅延 -30%、射撃命中率 +8%、研究・作業速度 -16%、動物手懐け・訓練 -16%</TM_SniperFocus.description>
+  <TM_SniperFocus.label>スナイパー修練</TM_SniperFocus.label>
+  <TM_Snowball.description>氷と雪の巨大な塊を撃ち出し、着弾時に広範囲へダメージと凍結をもたらす。</TM_Snowball.description>
+  <TM_Snowball.label>スノーボール</TM_Snowball.label>
+  <TM_SoL_CreateLight.description>「光の精霊」に指示して指定範囲を明るく照らさせる。発動中は光の精霊の光エネルギー回復速度が70%低下する。任意の地点に再使用すると照明を解除する。</TM_SoL_CreateLight.description>
+  <TM_SoL_CreateLight.label>光源生成</TM_SoL_CreateLight.label>
+  <TM_SoL_Equalize.description>「光の精霊」と術者の間で光エネルギーの残量を均等化する。</TM_SoL_Equalize.description>
+  <TM_SoL_Equalize.label>光量均等化</TM_SoL_Equalize.label>
+  <TM_Soothe.description>術者の周囲に安らぎのオーラを展開し、定期的に味方を強化する。
+		
+癒やしのそよ風: 働き手を支え、痛みと疲労を和らげて集中力を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	200〜223秒
+意識:	+10%
+心情ボーナス:	+2
+睡眠消費・痛み:	-10%
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Soothe.description>
+  <TM_Soothe.label>癒やしのそよ風</TM_Soothe.label>
+  <TM_SootheAnimal.description>自然を統べる力で動物の感情状態を掌握する。二面性を持つアビリティであり、穏やかな動物に使えば人狩りの狂乱へと駆り立て、すでに狂乱している動物に使えば鎮静化させる。いずれかの派閥に属する動物には効果がない。
+		
+射程: 65
+クールダウン: 80秒
+最大対象数: 4
+効果範囲: 7</TM_SootheAnimal.description>
+  <TM_SootheAnimal.label>動物鎮静</TM_SootheAnimal.label>
+  <TM_SootheAnimal_I.description>自然を統べる力で動物の感情状態を掌握する。二面性を持つアビリティであり、穏やかな動物に使えば人狩りの狂乱へと駆り立て、すでに狂乱している動物に使えば鎮静化させる。いずれかの派閥に属する動物には効果がない。
+		
+射程: 70
+クールダウン: 75秒
+最大対象数: 6
+効果範囲: 8</TM_SootheAnimal_I.description>
+  <TM_SootheAnimal_I.label>動物鎮静 (I)</TM_SootheAnimal_I.label>
+  <TM_SootheAnimal_II.description>自然を統べる力で動物の感情状態を掌握する。二面性を持つアビリティであり、穏やかな動物に使えば人狩りの狂乱へと駆り立て、すでに狂乱している動物に使えば鎮静化させる。いずれかの派閥に属する動物には効果がない。
+		
+射程: 75
+クールダウン: 68秒
+最大対象数: 7
+効果範囲: 9</TM_SootheAnimal_II.description>
+  <TM_SootheAnimal_II.label>動物鎮静 (II)</TM_SootheAnimal_II.label>
+  <TM_SootheAnimal_III.description>自然を統べる力で動物の感情状態を掌握する。二面性を持つアビリティであり、穏やかな動物に使えば人狩りの狂乱へと駆り立て、すでに狂乱している動物に使えば鎮静化させる。いずれかの派閥に属する動物には効果がない。
+		
+射程: 80
+クールダウン: 60秒
+最大対象数: 7
+効果範囲: 10</TM_SootheAnimal_III.description>
+  <TM_SootheAnimal_III.label>動物鎮静 (III)</TM_SootheAnimal_III.label>
+  <TM_Soothe_I.description>術者の周囲に安らぎのオーラを展開し、定期的に味方を強化する。
+		
+癒やしのそよ風: 働き手を支え、痛みと疲労を和らげて集中力を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	200〜223秒
+意識:	+12%
+心情ボーナス:	+3
+睡眠消費・痛み:	-12%
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Soothe_I.description>
+  <TM_Soothe_I.label>癒やしのそよ風</TM_Soothe_I.label>
+  <TM_Soothe_II.description>術者の周囲に安らぎのオーラを展開し、定期的に味方を強化する。
+		
+癒やしのそよ風: 働き手を支え、痛みと疲労を和らげて集中力を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	500〜600秒
+意識:	+14%
+心情ボーナス:	+4
+睡眠消費・痛み:	-14%
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Soothe_II.description>
+  <TM_Soothe_II.label>癒やしのそよ風</TM_Soothe_II.label>
+  <TM_Soothe_III.description>術者の周囲に安らぎのオーラを展開し、定期的に味方を強化する。
+		
+癒やしのそよ風: 働き手を支え、痛みと疲労を和らげて集中力を高める秘術強化。
+	
+付与間隔:	80〜90秒	
+持続時間:	500〜600秒
+意識:	+15%
+心情ボーナス:	+5
+睡眠消費・痛み:	-15%
+
+維持にはマナ40を要し、マナ回復速度が30%低下する。再詠唱で解除。味方に強化を付与するたびに術者は経験値を得る。</TM_Soothe_III.description>
+  <TM_Soothe_III.label>癒やしのそよ風</TM_Soothe_III.label>
+  <TM_SoothingBalm.description>開いた傷口に薬師の鎮静軟膏を塗布し、感染症を防ぎ、血液凝固を促して痛みを和らげる。副作用として幻覚、多幸感、意識低下を伴うことがある。</TM_SoothingBalm.description>
+  <TM_SoothingBalm.label>鎮静軟膏</TM_SoothingBalm.label>
+  <TM_SoulBond.description>悪魔または悪魔の力を宿す者が、契約の担い手（宿主）となる別のポーンとソウルボンド（魂の契約）を結ぶ。この絆により宿主の魂から悪魔の血を引く者へエネルギーが供給され、その見返りとして宿主の負の感情は陶酔の中で洗い流される。また、宿主のもとへ転移したり宿主を呼び寄せたりする繋がりも形成される。
+		
+現在の宿主に対してアビリティを再使用すればいつでも契約を解除でき、別の宿主と契約を結ぶと以前の契約は解除される。いずれか一方が死亡または消滅した場合も契約は終了する。
+
+サキュバスとウォーロックでは契約の性質が異なり、ウォーロックの絆は精神的な相互関係を築く一方、サキュバスの絆は肉体的な性質を持つ。術者が維持できる契約は1人のみであり、宿主側は精神・肉体の各系統につき1つずつまでしか契約を受け入れられない。</TM_SoulBond.description>
+  <TM_SoulBond.label>ソウルボンド</TM_SoulBond.label>
+  <TM_SpellMending.description>対象に魔力を付与し、着用中の装備品を分子レベルで徐々に再構築・修復させる。再構築には着用者から装備の「記憶」を引き出す必要があるため、装備を身に着けている必要があり、作用中は対象ポーンに肉体的負荷がかかって動作が鈍くなる。数時間後に効果は自然消滅する。</TM_SpellMending.description>
+  <TM_SpellMending.label>魔導修繕</TM_SpellMending.label>
+  <TM_SpiritDrain.label>スピリットドレイン</TM_SpiritDrain.label>
+  <TM_SpiritOfLight.description>術者を助け守護する「光の精霊」を召喚する。維持にはマナ60を要し、マナ回復速度が75%低下する。再使用すると精霊を帰還させる。光の精霊は光エネルギーを蓄え、それを消費して各種行動をとる。
+		
+光の精霊は自律的に行動して術者を支援し、以下の働きを行う:
+o 攻撃の偏向防御
+o ダウンした味方の傷の焼灼止血
+o 敵への攻撃（徴兵中のみ）
+o 周囲の味方の心情改善
+o 娯楽の付与
+o 術者の夢の守護</TM_SpiritOfLight.description>
+  <TM_SpiritOfLight.label>光の精霊</TM_SpiritOfLight.label>
+  <TM_SpiritPossession.description>生者または死者の肉体に憑依する。肉体に宿っている間は霊力の減衰が抑えられる。死体や動物には自由に憑依できるがそれ自体では霊力を生み出さず、生きた魂を宿す肉体のみが霊力を生成する。ただしすでに魂が宿っている肉体への憑依は難易度が高く、本来の宿主の魂との間で葛藤が生じることがある。霊力が残っているうちに肉体を離れれば再び彷徨えるスピリットへ戻るが、霊力が完全に尽きると消滅する。スピリットが肉体を離れると、その肉体は元の状態または元の持ち主へと戻る。霊力は物理攻撃による吸収、「スピリットドレイン」、または瞑想によって獲得でき、「スピリットドレイン」で対象を殺害すると大量の霊力を吸収する。憑依中の肉体は自然治癒せず、霊力を獲得したときにのみ傷や病が癒やされる。</TM_SpiritPossession.description>
+  <TM_SpiritPossession.label>憑依</TM_SpiritPossession.label>
+  <TM_SpiritRally.description>死して間もないポーンの魂に助力を求め、短時間だけスピリットウルフの姿を借りて術者と共に戦わせる。周囲に死体がある場所で詠唱したときにのみ有効であり、死体1体につき1体のスピリットが顕現する。
+
+詠唱時間: 2秒
+クールダウン: 45秒</TM_SpiritRally.description>
+  <TM_SpiritRally.label>スピリットラリー (I)</TM_SpiritRally.label>
+  <TM_SpiritRally_I.description>死して間もないポーンの魂に助力を求め、短時間だけスピリットウルフの姿を借りて術者と共に戦わせる。周囲に死体がある場所で詠唱したときにのみ有効であり、死体1体につき1体のスピリットが顕現する。
+
+詠唱時間: 1秒
+クールダウン: 30秒</TM_SpiritRally_I.description>
+  <TM_SpiritRally_I.label>スピリットラリー (II)</TM_SpiritRally_I.label>
+  <TM_SpiritRally_II.description>死して間もないポーンの魂に助力を求め、短時間だけスピリットウルフの姿を借りて術者と共に戦わせる。周囲に死体がある場所で詠唱したときにのみ有効であり、死体1体につき1体のスピリットが顕現する。
+
+詠唱時間: 0.5秒
+クールダウン: 20秒</TM_SpiritRally_II.description>
+  <TM_SpiritRally_II.label>スピリットラリー (III)</TM_SpiritRally_II.label>
+  <TM_SpiritRally_III.description>死して間もないポーンの魂に助力を求め、短時間だけスピリットウルフの姿を借りて術者と共に戦わせる。周囲に死体がある場所で詠唱したときにのみ有効であり、死体1体につき1体のスピリットが顕現する。
+
+詠唱時間: 0秒
+クールダウン: 15秒</TM_SpiritRally_III.description>
+  <TM_SpiritRally_III.label>スピリットラリー (IV)</TM_SpiritRally_III.label>
+  <TM_SpiritStorm.description>喪失・悪意・復讐の霊を引き寄せる霊的導標を生み出す。怒れる霊の群れは瞬く間に現実と希望を引き裂く大渦へと発達し、その嵐に渦巻く怨霊たちは生者の魂を求めて苦悶を叩きつける。生成後の短い間、スピリットストームの進行方向を誘導できる。</TM_SpiritStorm.description>
+  <TM_SpiritStorm.label>スピリットストーム</TM_SpiritStorm.label>
+  <TM_SpiritWolves.description>スピリットウルフの群れを顕現させる。スピリットウルフは装甲を無視してスタンを与える霊的ダメージを浴びせる。
+
+射程: 50
+詠唱時間: 3秒
+クールダウン: 120秒</TM_SpiritWolves.description>
+  <TM_SpiritWolves.label>スピリットウルフの群れ</TM_SpiritWolves.label>
+  <TM_SpiritWolves_I.description>スピリットウルフの群れを顕現させる。スピリットウルフは装甲を無視してスタンを与える霊的ダメージを浴びせる。
+
+射程: 55
+詠唱時間: 2.7秒
+クールダウン: 110秒</TM_SpiritWolves_I.description>
+  <TM_SpiritWolves_I.label>スピリットウルフの群れ (I)</TM_SpiritWolves_I.label>
+  <TM_SpiritWolves_II.description>スピリットウルフの群れを顕現させる。スピリットウルフは装甲を無視してスタンを与える霊的ダメージを浴びせる。
+
+射程: 60
+詠唱時間: 2.5秒
+クールダウン: 100秒</TM_SpiritWolves_II.description>
+  <TM_SpiritWolves_II.label>スピリットウルフの群れ (II)</TM_SpiritWolves_II.label>
+  <TM_SpiritWolves_III.description>スピリットウルフの群れを顕現させる。スピリットウルフは装甲を無視してスタンを与える霊的ダメージを浴びせる。
+		
+射程: 65
+詠唱時間: 2.4秒
+クールダウン: 90秒</TM_SpiritWolves_III.description>
+  <TM_SpiritWolves_III.label>スピリットウルフの群れ (III)</TM_SpiritWolves_III.label>
+  <TM_Spite.description>蓄えた憎悪を解き放ち、標的に向けて怨恨の衝撃波を撃ち出す。発動には「憎悪」が必要。
+		
+準備時間: 1秒
+クールダウン: 5秒
+射程: 21</TM_Spite.description>
+  <TM_Spite.label>怨恨</TM_Spite.label>
+  <TM_Spite_I.description>蓄えた憎悪を解き放ち、標的に向けて怨恨の衝撃波を撃ち出す。発動には「憎悪」が必要。
+		
+準備時間: 0.8秒
+クールダウン: 4秒
+射程: 24</TM_Spite_I.description>
+  <TM_Spite_I.label>怨恨 I</TM_Spite_I.label>
+  <TM_Spite_II.description>蓄えた憎悪を解き放ち、標的に向けて怨恨の衝撃波を撃ち出す。発動には「憎悪」が必要。
+		
+準備時間: 0.6秒
+クールダウン: 3秒
+射程: 27</TM_Spite_II.description>
+  <TM_Spite_II.label>怨恨 II</TM_Spite_II.label>
+  <TM_Spite_III.description>蓄えた憎悪を解き放ち、標的に向けて怨恨の衝撃波を撃ち出す。発動には「憎悪」が必要。
+		
+準備時間: 0.4秒
+クールダウン: 2秒
+射程: 30</TM_Spite_III.description>
+  <TM_Spite_III.label>怨恨 III</TM_Spite_III.label>
+  <TM_Sprint.description>持続型戦技「スプリント」の発動・解除を切り替える。移動速度が大幅に上昇する代わりに疲労が早まる。維持にはスタミナ30を要し、スタミナ回復速度が20%低下する。</TM_Sprint.description>
+  <TM_Sprint.label>スプリント</TM_Sprint.label>
+  <TM_Sprint_I.description>持続型戦技「スプリント」の発動・解除を切り替える。移動速度が大幅に上昇する代わりに疲労が早まる。維持にはスタミナ30を要し、スタミナ回復速度が20%低下する。
+
+発動時に10秒間の回避強化（回避率25%）と5秒間のアドレナリンを得る。
+解除時にスタミナが即座に20返還され、5秒間エネルギー回復速度が+20%上昇する。</TM_Sprint_I.description>
+  <TM_Sprint_I.label>スプリント</TM_Sprint_I.label>
+  <TM_Sprint_II.description>持続型戦技「スプリント」の発動・解除を切り替える。移動速度が大幅に上昇する代わりに疲労が早まる。維持にはスタミナ30を要し、スタミナ回復速度が20%低下する。
+	
+発動時に自身へ10秒間の回避率35%と8秒間のアドレナリンを付与し、5セル以内の味方全員にも10秒間の回避率25%を付与する。
+解除時にスタミナが即座に35返還され、8秒間エネルギー回復速度が+30%上昇する。</TM_Sprint_II.description>
+  <TM_Sprint_II.label>スプリント</TM_Sprint_II.label>
+  <TM_Sprint_III.description>持続型戦技「スプリント」の発動・解除を切り替える。移動速度が大幅に上昇する代わりに疲労が早まる。維持にはスタミナ30を要し、スタミナ回復速度が20%低下する。
+	
+発動時に自身へ10秒間の回避率40%と10秒間のアドレナリンを付与し、10セル以内の味方全員にも10秒間の回避率30%を付与する。
+解除時にスタミナが即座に40返還され、10秒間エネルギー回復速度が+40%上昇する。</TM_Sprint_III.description>
+  <TM_Sprint_III.label>スプリント</TM_Sprint_III.label>
+  <TM_StayAlert.description>周囲すべてのポーンに厳重警戒の号令を下す。影響を受けたポーンは即座に睡眠欲求が回復し、視覚効率が上昇する。
+
+クールダウン: 120秒
+最大対象数: 10
+範囲: 14
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_StayAlert.description>
+  <TM_StayAlert.label>警戒を怠るな！</TM_StayAlert.label>
+  <TM_StayAlert_I.description>周囲すべてのポーンに厳重警戒の号令を下す。影響を受けたポーンは即座に睡眠欲求が回復し、視覚効率が上昇する。
+	
+クールダウン: 110秒
+最大対象数: 12
+範囲: 16
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_StayAlert_I.description>
+  <TM_StayAlert_I.label>警戒を怠るな！</TM_StayAlert_I.label>
+  <TM_StayAlert_II.description>周囲すべてのポーンに厳重警戒の号令を下す。影響を受けたポーンは即座に睡眠欲求が回復し、視覚効率が上昇する。
+
+クールダウン: 100秒
+最大対象数: 14
+範囲: 18
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_StayAlert_II.description>
+  <TM_StayAlert_II.label>警戒を怠るな！</TM_StayAlert_II.label>
+  <TM_StayAlert_III.description>周囲すべてのポーンに厳重警戒の号令を下す。影響を受けたポーンは即座に睡眠欲求が回復し、視覚効率が上昇する。
+
+クールダウン: 90秒
+最大対象数: 15
+範囲: 20
+
+コマンダーの社交スキルが10未満の場合、ポーンが命令を拒否することがある（社交スキル5なら範囲内の各ポーンにつき50%の確率で拒否される）。
+号令は心情ペナルティを引き起こし、号令を重ねるごとに悪化する。
+号令の効果はコマンダー自身には適用されない。</TM_StayAlert_III.description>
+  <TM_StayAlert_III.label>警戒を怠るな！</TM_StayAlert_III.label>
+  <TM_Stoneskin.description>対象ポーンにストーンスキンを付与する。ストーンスキンの各チャージは、どれほど強大あるいは軽微な一撃であっても攻撃1回分を完全に吸収する。非実体型の防護であるため、被護者の戦闘行動を一切妨げない。
+		
+維持には一定のマナ予約が必要であり、付与対象1人につき術者の最大マナが15減少する。利用可能なマナ量にかかわらず、同時に維持できる人数には上限がある。
+
+すでにストーンスキンがかかっている対象に再使用すると、全チャージを解除して呪文を終了し、予約マナを術者へ返還する。</TM_Stoneskin.description>
+  <TM_Stoneskin.label>ストーンスキン</TM_Stoneskin.label>
+  <TM_StrongBack.description>持続型戦技「強靭な足腰」の発動・解除を切り替える。運搬容量が40、所持品重量上限が50%増加する代わりに疲労速度が10%早まる。維持にはスタミナ20を要する。</TM_StrongBack.description>
+  <TM_StrongBack.label>強靭な足腰</TM_StrongBack.label>
+  <TM_Summon.description>対象オブジェクトを術者の位置へと引き寄せる。
+		
+詠唱時間: 3秒
+クールダウン: 20秒
+射程: 70</TM_Summon.description>
+  <TM_Summon.label>サモン</TM_Summon.label>
+  <TM_SummonDemon.description>肉体と精神双方のソウルボンドを操り、真なる悪魔の力を顕現させる。この闇の力は重い代償を伴うため、絶体絶命の局面でのみ使用を検討すべきである。
+ 
+サキュバスが肉体の供物を繋ぎ止めることで召喚が始まり、ウォーロックが悪魔契約の条項を完遂することで召喚が成立する。</TM_SummonDemon.description>
+  <TM_SummonDemon.label>デーモン召喚</TM_SummonDemon.label>
+  <TM_SummonElemental.description>力の次元界から強大なエレメンタルを呼び出し、敵を粉砕させる。召喚されたエレメンタルはその場を防衛し、近くに敵がいれば即座に交戦する。ただし周囲に敵がいないとすぐに退屈して持ち場から徘徊し始め、「運搬」や「清掃」といった下等な雑務には一切従事しない。強大な召喚魔力を要するため現世に留まれる時間は短く、出現する属性はランダムとなる。</TM_SummonElemental.description>
+  <TM_SummonElemental.label>エレメンタル召喚</TM_SummonElemental.label>
+  <TM_SummonExplosive.description>圧縮した純粋なマナから魔法地雷を生成し、指定地点に繋ぎ止める。地雷を維持する魔力の繋がりが尽きると無害に消滅する。</TM_SummonExplosive.description>
+  <TM_SummonExplosive.label>魔法地雷召喚</TM_SummonExplosive.label>
+  <TM_SummonMinion.description>日々の雑務を手伝うミニオンを召喚する。</TM_SummonMinion.description>
+  <TM_SummonMinion.label>ミニオン召喚</TM_SummonMinion.label>
+  <TM_SummonPoppi.description>狂気の門の彼方から獰猛なポッピの群れを召喚する。狂乱したポッピたちは敵陣へと嬉々として飛び込んでいく。</TM_SummonPoppi.description>
+  <TM_SummonPoppi.label>ポッピ召喚</TM_SummonPoppi.label>
+  <TM_SummonPylon.description>魔力エネルギーを具現化させ、指定地点に固定された自動防衛タレットを形成する。タレットは秘術の奔流を焦点へ集束させ、純粋なエネルギー弾を連射する。物質界に繋ぎ止めている魔力の糸が尽きると無害に魔力へと還るが、攻撃を受けて破壊された場合は爆発を伴うことがある。</TM_SummonPylon.description>
+  <TM_SummonPylon.label>防衛パイロン召喚</TM_SummonPylon.label>
+  <TM_SummonSpiritAnimalMass.description>短時間、各精霊獣を1体ずつ同時に召喚する。</TM_SummonSpiritAnimalMass.description>
+  <TM_SummonSpiritAnimalMass.label>精霊獣召喚</TM_SummonSpiritAnimalMass.label>
+  <TM_SummonTotemEarth.description>指定地点に大地のトーテムを設置する。ゲーム内1時間持続し、3〜4秒ごとに震動を起こして5セル以内のすべてのポーンをよろめかせる。</TM_SummonTotemEarth.description>
+  <TM_SummonTotemEarth.label>トーテム: 大地</TM_SummonTotemEarth.label>
+  <TM_SummonTotemHealing.description>指定地点に治癒のトーテムを設置する。ゲーム内1時間持続し、周囲のポーンを定期的に回復する。</TM_SummonTotemHealing.description>
+  <TM_SummonTotemHealing.label>トーテム: 治癒</TM_SummonTotemHealing.label>
+  <TM_SummonTotemLightning.description>指定地点に雷のトーテムを設置する。ゲーム内1時間持続し、2〜3秒ごとに40m以内の敵へ電撃を放つ。</TM_SummonTotemLightning.description>
+  <TM_SummonTotemLightning.label>トーテム: 雷</TM_SummonTotemLightning.label>
+  <TM_Summon_I.description>対象オブジェクトを術者の位置へと引き寄せる。
+		
+詠唱時間: 2.7秒
+クールダウン: 18秒
+射程: 80</TM_Summon_I.description>
+  <TM_Summon_I.label>サモン</TM_Summon_I.label>
+  <TM_Summon_II.description>対象オブジェクトを術者の位置へと引き寄せる。
+		
+詠唱時間: 2.5秒
+クールダウン: 16秒
+射程: 90</TM_Summon_II.description>
+  <TM_Summon_II.label>サモン</TM_Summon_II.label>
+  <TM_Summon_III.description>対象オブジェクトを術者の位置へと引き寄せる。
+		
+詠唱時間: 2.4秒
+クールダウン: 15秒
+射程: 100</TM_Summon_III.description>
+  <TM_Summon_III.label>サモン</TM_Summon_III.label>
+  <TM_Sunfire.description>対象範囲を灼熱の光の斬撃で幾重にも焼き裂く。蓄積された光エネルギーによって強化される。
+
+詠唱時間: 3秒
+射程: 50
+クールダウン: 60秒
+半径: 5
+回数: 13</TM_Sunfire.description>
+  <TM_Sunfire.label>サンファイア</TM_Sunfire.label>
+  <TM_Sunfire_I.description>対象範囲を灼熱の光の斬撃で幾重にも焼き裂く。蓄積された光エネルギーによって強化される。
+
+詠唱時間: 2.7秒
+射程: 55
+クールダウン: 55秒
+半径: 6
+回数: 14</TM_Sunfire_I.description>
+  <TM_Sunfire_I.label>サンファイア (I)</TM_Sunfire_I.label>
+  <TM_Sunfire_II.description>対象範囲を灼熱の光の斬撃で幾重にも焼き裂く。蓄積された光エネルギーによって強化される。
+
+詠唱時間: 2.4秒
+射程: 60
+クールダウン: 50秒
+半径: 7
+回数: 15</TM_Sunfire_II.description>
+  <TM_Sunfire_II.label>サンファイア (II)</TM_Sunfire_II.label>
+  <TM_Sunfire_III.description>対象範囲を灼熱の光の斬撃で幾重にも焼き裂く。蓄積された光エネルギーによって強化される。
+
+詠唱時間: 2.2秒
+射程: 65
+クールダウン: 45秒
+半径: 8
+回数: 16</TM_Sunfire_III.description>
+  <TM_Sunfire_III.label>サンファイア (III)</TM_Sunfire_III.label>
+  <TM_Sunlight.description>植物が育つほど強力な太陽光の柱を生み出す。魔術師による維持が必要であり、発動中は最大マナが40、マナ回復速度が40%減少する。</TM_Sunlight.description>
+  <TM_Sunlight.label>サンライト</TM_Sunlight.label>
+  <TM_SuppressingFire.description>銃弾の嵐で敵陣地を制圧する。</TM_SuppressingFire.description>
+  <TM_SuppressingFire.label>制圧射撃</TM_SuppressingFire.label>
+  <TM_SuppressiveAura.description>エンパスの周囲に他者の感情を抑制するオーラを展開し、エンパスが望む感情だけを感じさせるようにする。鍛錬を積めば好意的な感情を通しつつ負の感情だけを抑え込めるようになる。副次作用としてエンパス自身の感情が伝播することがある。感情抑制下にあるポーンは精神崩壊を起こさない。</TM_SuppressiveAura.description>
+  <TM_SuppressiveAura.label>鎮圧のオーラ</TM_SuppressiveAura.label>
+  <TM_Symbiosis.description>エンパス自身の運命を対象と結び合わせる。エンパスは自らの意志を投射して対象ポーンの精神を補強するため、自分自身の肉体を動かせない虚脱状態へと入る（既存の効果やオーラは維持される）。見返りとして対象は揺るぎない感情の安定と精神力を得る。宿主が負傷すると共生者であるエンパスも肉体的余波を受けることがあり、共生中に宿主が死亡するとエンパスも死亡する。エンパスの心情が尽きると終了するほか、宿主と共生者が近くにいる状態なら手動で解除できる。</TM_Symbiosis.description>
+  <TM_Symbiosis.label>シンビオシス</TM_Symbiosis.label>
+  <TM_TaskMasterAura.description>現場監督オーラのオン・オフを切り替える。作業速度、食事速度、運搬容量が上昇する代わりに社交頻度が下がり、厳しい監視下に置かれたポーンは心情ペナルティを受ける。維持にはスタミナ70を要する。</TM_TaskMasterAura.description>
+  <TM_TaskMasterAura.label>現場監督</TM_TaskMasterAura.label>
+  <TM_Taunt.description>周囲の標的を挑発し、このポーンを攻撃させる。</TM_Taunt.description>
+  <TM_Taunt.label>挑発</TM_Taunt.label>
+  <TM_TeachMagic.description>自分よりレベルの低い魔術師を指導し、魔法技能を高める。
+		
+指導を受けた魔術師はクラス経験値を獲得する。獲得量は両者の社交関係とレベル差に応じて変動する。</TM_TeachMagic.description>
+  <TM_TeachMagic.label>魔法指導</TM_TeachMagic.label>
+  <TM_TeachMight.description>自分よりレベルの低い戦士を鍛え、武術技能を高める。
+		
+指導を受けた戦士はクラス経験値を獲得する。獲得量は両者の社交関係とレベル差に応じて変動する。</TM_TeachMight.description>
+  <TM_TeachMight.label>武術指導</TM_TeachMight.label>
+  <TM_TechnoBit.description>テクノビットはテクノマンサーの様々な作業を補助し、追加の支援機能を提供する小型自律オーブである。補助モードはオン・オフを切り替えられ、無効時は一切の動作を行わない。
+	
+非徴兵時: 工芸・採掘・建築作業を補助するほか、周囲の建造物、アンドロイド、メカノイドを修理する。
+
+徴兵時: 内蔵フォーカスLEDからテクノマンサーの標的へマイクロレーザーを照射し、さらに周囲の機械系ポーンや建造物を高速修理する。</TM_TechnoBit.description>
+  <TM_TechnoBit.label>テクノビット</TM_TechnoBit.label>
+  <TM_TechnoShield.description>飛来する飛翔体を弾き返す運動エネルギーフィールドで対象を包む。飛翔体の運動エネルギーに応じて偏向防御を行うため、重い砲弾ほど逸らしにくく、低出力のシールドを貫通する。
+		
+偏向処理にかかる運動エネルギー量は、その飛翔体が本来与えるダメージ量に基づいて算出される。</TM_TechnoShield.description>
+  <TM_TechnoShield.label>キネティックシールド</TM_TechnoShield.label>
+  <TM_TechnoTurret.description>マークIVタレットを展開し、神経リンクを確立して術者が遠隔制御する。ロケット弾および迫撃砲弾は1発ごとにマナを消費する。
+
+マークIVは致命的な損傷を受けると自動的に小型収納形態へ戻り、制御中のテクノマンサーへ神経フィードバックの反動を与えることがある。</TM_TechnoTurret.description>
+  <TM_TechnoTurret.label>マークIVタレット</TM_TechnoTurret.label>
+  <TM_TechnoWeapon.description>工学と魔法の知識を応用し、既存の銃器を改変した魔導銃器を構築する。この武器は純粋なマナから成形され、テクノマンサーの身体の一部として物理的に結合される。
+そのためテクノマンサーの手から離れると分解して消滅し、生成と同時に自動装備される。
+
+銃器専門スキルを伸ばせば特殊弾薬やナノ興奮剤も利用可能となり、戦闘能力をさらに高められる。
+
+構築方法: 地面に置かれた武器を指定する（工業時代以上の技術レベルで、標準的な射撃挙動を持つ遠距離武器である必要がある）。</TM_TechnoWeapon.description>
+  <TM_TechnoWeapon.label>魔導銃器構築</TM_TechnoWeapon.label>
+  <TM_Teleport.description>集団転移呪文。長距離移動のための仮設ポータルを開く。ただし短時間後にポータルが崩壊する際、生成地点で反動爆発が発生するため注意が必要。</TM_Teleport.description>
+  <TM_Teleport.label>テレポート</TM_Teleport.label>
+  <TM_TempestStrike.description>高速の連撃を次々に叩き込む。1撃ごとにスタミナを20消費し、スタミナが不足するか5回攻撃すると終了する。
+	
+近接武器を装備している場合はエネルギーの刃を飛ばす。
+	
+使い捨てではない通常の武器を装備しているときにのみ使用可能。</TM_TempestStrike.description>
+  <TM_TempestStrike.label>テンペストストライク</TM_TempestStrike.label>
+  <TM_ThickSkin.description>持続型戦技「強靭な皮膚」の発動・解除を切り替える。全装甲値が10%上昇し、快適温度範囲がわずかに広がる。維持にはスタミナ30を要し、スタミナ回復速度が15%低下する。</TM_ThickSkin.description>
+  <TM_ThickSkin.label>強靭な皮膚</TM_ThickSkin.label>
+  <TM_ThrowingKnife.description>隠し持った投げナイフによる遠距離攻撃。あらゆる装備武器を補完できるよう設計されている。</TM_ThrowingKnife.description>
+  <TM_ThrowingKnife.label>投げナイフ</TM_ThrowingKnife.label>
+  <TM_ThunderStrike.description>稲妻が生じるほどの膨大な「気」を一撃に込め、電撃を纏った打撃を放つ。</TM_ThunderStrike.description>
+  <TM_ThunderStrike.label>サンダーストライク</TM_ThunderStrike.label>
+  <TM_TigerStrike.description>単一の敵に高速の連打を叩き込む近接拳技。近接射程内かつ素手である必要がある。
+
+アクティブ発動（消費気12）: 4連続の高速打撃を繰り出す。鍛錬によってスタン、エネルギー吸収、あるいは重要臓器を破壊する急所突きなどの追撃を追加できる。
+
+パッシブ発動（消費スタミナ8）: 習得済みの打撃種別（物理・スタン・吸収・急所）による連打を繰り出す。通常攻撃時、または「虎撃」自体から連鎖して確率発動する。</TM_TigerStrike.description>
+  <TM_TigerStrike.label>虎撃</TM_TigerStrike.label>
+  <TM_TimeMark.description>特定時点における自身の状態を記録し、その時点へと自らを回帰させる。このアビリティは時間そのものを書き換えるものではなく、クロノマンサー以外の何ものにも影響しない。クロノマンサーは「リコール」発動時点の記憶を保持するため、致死攻撃による自動発動時は自らの死の記憶によって精神崩壊を起こすことがある。
+
+時の刻印には有効期限（約1日）があり、期限が切れると再付与が必要となる。刻印が有効な間、最大MPが40減少し、マナ回復速度が30%低下する。
+
+自動発動（AC）をオンにすると常時刻印を維持しようとする（ダウン・死亡時の自動回帰トリガー自体はAC設定にかかわらず、「リコール」習得済みかつ刻印有効であれば常に作動する）。
+
+回帰時の肉体的整合性を保つため、部位の欠損・追加や恒久的な傷跡といった永続状態はそのまま維持される。「リコール」後、「リコール」自体を除くすべてのクロノマンサー呪文のクールダウンがリセットされる。</TM_TimeMark.description>
+  <TM_TimeMark.label>タイムマーク</TM_TimeMark.label>
+  <TM_Totems.description>トーテムとは元素の精霊を物質界へ繋ぎ止め、トーテム周囲の事象へ干渉させる魔術体系である。このスキルはあらゆる種類のトーテムに対する制御力を高める。</TM_Totems.description>
+  <TM_Totems.label>トーテム術</TM_Totems.label>
+  <TM_TransferMana.description>ある術者から別の対象へと魔力エネルギーを分け与える。魔術師ではない対象に与えた場合は短時間ランダムかつ大幅な身体強化をもたらすが、過剰に注ぎ込むと有害、場合によっては致命的となり得る。</TM_TransferMana.description>
+  <TM_TransferMana.label>マナ譲渡</TM_TransferMana.label>
+  <TM_Transmutate.description>ある素材を同等以上の価値を持つ別の素材へと変換する。生成される新素材の量は元素材の価値に基づいて算出され、変換過程で一部が消費される。
+
+初期状態では未加工資源（シルバー、スチール、毛皮、布など）と石材ブロックにのみ有効だが、強化によって他の物品も変換できるようになる。
+
+詳細は各スキル説明を参照。</TM_Transmutate.description>
+  <TM_Transmutate.label>トランスミューテート</TM_Transmutate.label>
+  <TM_Transpose.description>対象ポーンと瞬時に位置を入れ替える。入れ替わった直後、フェイスレスと対象の双方が一時的な方向感覚喪失に陥り、フェイスレスは短時間「リバーサル」を得る。
+準備時間: 0.8秒
+射程: 40
+クールダウン: 15</TM_Transpose.description>
+  <TM_Transpose.label>トランスポーズ</TM_Transpose.label>
+  <TM_Transpose_I.description>対象ポーンと瞬時に位置を入れ替える。入れ替わった直後、フェイスレスと対象の双方が一時的な方向感覚喪失に陥り、フェイスレスは短時間「リバーサル」を得る。
+準備時間: 0.6秒
+射程: 44
+クールダウン: 13</TM_Transpose_I.description>
+  <TM_Transpose_I.label>トランスポーズ I</TM_Transpose_I.label>
+  <TM_Transpose_II.description>対象ポーンと瞬時に位置を入れ替える。入れ替わった直後、フェイスレスと対象の双方が一時的な方向感覚喪失に陥り、フェイスレスは短時間「リバーサル」を得る。
+準備時間: 0.4秒
+射程: 47
+クールダウン: 11</TM_Transpose_II.description>
+  <TM_Transpose_II.label>トランスポーズ II</TM_Transpose_II.label>
+  <TM_Transpose_III.description>対象ポーンと瞬時に位置を入れ替える。入れ替わった直後、フェイスレスと対象の双方が一時的な方向感覚喪失に陥り、フェイスレスは短時間「リバーサル」を得る。
+準備時間: 0.2秒
+射程: 50
+クールダウン: 9</TM_Transpose_III.description>
+  <TM_Transpose_III.label>トランスポーズ III</TM_Transpose_III.label>
+  <TM_ValiantCharge.description>天使の翼を広げて離れた地点へと飛翔し、着地と同時に神聖なる力で大地を砕く。</TM_ValiantCharge.description>
+  <TM_ValiantCharge.label>ヴァリアントチャージ</TM_ValiantCharge.label>
+  <TM_VeilOfShadows.description>調合液を投げつけ、術者と周囲一帯を煙と影で包み込む。術者は「影の外套」（透明化）を得て、影の雲は自動兵器の照準を遮断し遠距離攻撃の命中率を60%低下させる。</TM_VeilOfShadows.description>
+  <TM_VeilOfShadows.label>影のヴェール</TM_VeilOfShadows.label>
+  <TM_VitalityBrand.description>別のポーンに「活力の刻印」を刻み、全身の健康、治癒速度、疾病耐性を向上させる。
+		
+刻印は魔法のタトゥーのように紋様や彫刻を介して2人のポーンを結びつける半恒久的な魔術である。維持には絶え間ないマナの供給を要するが、術者が維持できなくなった場合は休眠状態へと移行する。術者が死亡するか刻印解除を選択すると刻印は消滅する。</TM_VitalityBrand.description>
+  <TM_VitalityBrand.label>刻印: 活力</TM_VitalityBrand.label>
+  <TM_WandererCraft.description>地道な労働と創意工夫を通じて能力を高める。詳細は各スキル説明を参照。</TM_WandererCraft.description>
+  <TM_WandererCraft.label>ワンダラーの心得</TM_WandererCraft.label>
+  <TM_WaveOfFear.description>敵を竦み上がらせる恐怖の波動を解き放つ。さらに闇・光耐性と移動速度を大きく低下させ、攻撃速度も鈍らせる。
+	
+発動自体に「憎悪」は不要だが、憎悪の蓄積段階に応じて有効範囲が大きく広がる。</TM_WaveOfFear.description>
+  <TM_WaveOfFear.label>恐怖の波動</TM_WaveOfFear.label>
+  <TM_WayfarerCraft.description>鍛錬と地道な労働を通じて能力を高める。詳細は各スキル説明を参照。</TM_WayfarerCraft.description>
+  <TM_WayfarerCraft.label>ウェイファーラーの心得</TM_WayfarerCraft.label>
+  <TM_Weapon_WintersFury.description>身を切るような冬の猛威を宿した黒雲のうねりでマップ全体を覆い尽くす。</TM_Weapon_WintersFury.description>
+  <TM_Weapon_WintersFury.label>冬の猛威</TM_Weapon_WintersFury.label>
+  <TM_WetGround.description>砂地に水を注ぎ込み、耕作可能な土壌へと変える。</TM_WetGround.description>
+  <TM_WetGround.label>土壌湿潤</TM_WetGround.label>
+  <TM_Whirlwind.description>狂乱の突撃を繰り出し、鋼と死の猛烈な旋風となって前方へ斬り進む。</TM_Whirlwind.description>
+  <TM_Whirlwind.label>ワールウィンド</TM_Whirlwind.label>
+</LanguageData>

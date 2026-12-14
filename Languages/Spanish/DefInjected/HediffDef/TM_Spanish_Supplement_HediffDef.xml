@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Blizzard.comps.0.labelSolidTendedWell>entablillada</Blizzard.comps.0.labelSolidTendedWell>
+  <Blizzard.comps.0.labelTendedWell>vendada</Blizzard.comps.0.labelTendedWell>
+  <Blizzard.comps.0.labelTendedWellInner>suturada</Blizzard.comps.0.labelTendedWellInner>
+  <Blizzard.comps.1.oldLabel>destruida en una ventisca</Blizzard.comps.1.oldLabel>
+  <Blizzard.comps.1.permanentLabel>destruida en una ventisca</Blizzard.comps.1.permanentLabel>
+  <FrostRay.comps.0.labelSolidTendedWell>entablillada</FrostRay.comps.0.labelSolidTendedWell>
+  <FrostRay.comps.0.labelTendedWell>vendada</FrostRay.comps.0.labelTendedWell>
+  <FrostRay.comps.0.labelTendedWellInner>suturada</FrostRay.comps.0.labelTendedWellInner>
+  <FrostRay.comps.1.oldLabel>cicatriz de congelación</FrostRay.comps.1.oldLabel>
+  <FrostRay.comps.1.permanentLabel>cicatriz de congelación</FrostRay.comps.1.permanentLabel>
+  <Iceshard.comps.0.labelSolidTendedWell>entablillada</Iceshard.comps.0.labelSolidTendedWell>
+  <Iceshard.comps.0.labelTendedWell>vendada</Iceshard.comps.0.labelTendedWell>
+  <Iceshard.comps.0.labelTendedWellInner>suturada</Iceshard.comps.0.labelTendedWellInner>
+  <Iceshard.comps.1.oldLabel>cicatriz de fragmento de hielo</Iceshard.comps.1.oldLabel>
+  <Iceshard.comps.1.permanentLabel>cicatriz de fragmento de hielo</Iceshard.comps.1.permanentLabel>
+  <ManaPotionTolerance.stages.0.label>mínima</ManaPotionTolerance.stages.0.label>
+  <ManaPotionTolerance.stages.1.label>pequeña</ManaPotionTolerance.stages.1.label>
+  <ManaPotionTolerance.stages.2.label>grande</ManaPotionTolerance.stages.2.label>
+  <ManaPotionTolerance.stages.3.label>severa</ManaPotionTolerance.stages.3.label>
+  <Shadow.stages.0.label>inquietud</Shadow.stages.0.label>
+  <Snowball.comps.0.labelSolidTendedWell>entablillada</Snowball.comps.0.labelSolidTendedWell>
+  <Snowball.comps.0.labelTendedWell>vendada</Snowball.comps.0.labelTendedWell>
+  <Snowball.comps.0.labelTendedWellInner>suturada</Snowball.comps.0.labelTendedWellInner>
+  <Snowball.comps.1.oldLabel>cicatriz de congelación</Snowball.comps.1.oldLabel>
+  <Snowball.comps.1.permanentLabel>cicatriz de congelación</Snowball.comps.1.permanentLabel>
+  <TM_AdrenalineHD.stages.0.label>I</TM_AdrenalineHD.stages.0.label>
+  <TM_AdrenalineHD.stages.1.label>II</TM_AdrenalineHD.stages.1.label>
+  <TM_AdrenalineHD.stages.2.label>III</TM_AdrenalineHD.stages.2.label>
+  <TM_AdrenalineHD.stages.3.label>IV</TM_AdrenalineHD.stages.3.label>
+  <TM_ApothecaryHerbsHD.stages.0.label></TM_ApothecaryHerbsHD.stages.0.label>
+  <TM_ArcaneHD.comps.0.labelSolidTendedWell>entablillada</TM_ArcaneHD.comps.0.labelSolidTendedWell>
+  <TM_ArcaneHD.comps.0.labelTendedWell>vendada</TM_ArcaneHD.comps.0.labelTendedWell>
+  <TM_ArcaneHD.comps.0.labelTendedWellInner>suturada</TM_ArcaneHD.comps.0.labelTendedWellInner>
+  <TM_ArcaneHD.comps.1.permanentLabel>destruida por poder arcano</TM_ArcaneHD.comps.1.permanentLabel>
+  <TM_ArcaneSickness.stages.0.label>leve</TM_ArcaneSickness.stages.0.label>
+  <TM_ArcaneSickness.stages.1.label>leve</TM_ArcaneSickness.stages.1.label>
+  <TM_ArcaneSickness.stages.4.label>extrema</TM_ArcaneSickness.stages.4.label>
+  <TM_ArcaneSickness.stages.5.label>extrema</TM_ArcaneSickness.stages.5.label>
+  <TM_ArmRegrowth.comps.1.tools.0.label>brazo regenerado</TM_ArmRegrowth.comps.1.tools.0.label>
+  <TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>brazo regenerado</TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>
+  <TM_BestowMagicClassHD.stages.0.label></TM_BestowMagicClassHD.stages.0.label>
+  <TM_BirdflightHD.stages.0.label></TM_BirdflightHD.stages.0.label>
+  <TM_BirdflightHD.stages.1.label></TM_BirdflightHD.stages.1.label>
+  <TM_BlazingPowerHD.comps.0.labelSolidTendedWell>entablillada</TM_BlazingPowerHD.comps.0.labelSolidTendedWell>
+  <TM_BlazingPowerHD.comps.0.labelTendedWell>vendada</TM_BlazingPowerHD.comps.0.labelTendedWell>
+  <TM_BlazingPowerHD.comps.0.labelTendedWellInner>suturada</TM_BlazingPowerHD.comps.0.labelTendedWellInner>
+  <TM_BlazingPowerHD.comps.1.oldLabel>destruida por poder abrasador</TM_BlazingPowerHD.comps.1.oldLabel>
+  <TM_BlazingPowerHD.comps.1.permanentLabel>destruida por poder abrasador</TM_BlazingPowerHD.comps.1.permanentLabel>
+  <TM_BloodForBloodHD.stages.0.label></TM_BloodForBloodHD.stages.0.label>
+  <TM_BloodHD.stages.0.label></TM_BloodHD.stages.0.label>
+  <TM_BloodShieldHD.stages.0.label></TM_BloodShieldHD.stages.0.label>
+  <TM_BloodyCutHD.comps.0.labelSolidTendedWell>entablillada</TM_BloodyCutHD.comps.0.labelSolidTendedWell>
+  <TM_BloodyCutHD.comps.0.labelTendedWell>vendada</TM_BloodyCutHD.comps.0.labelTendedWell>
+  <TM_BloodyCutHD.comps.0.labelTendedWellInner>suturada</TM_BloodyCutHD.comps.0.labelTendedWellInner>
+  <TM_BloodyCutHD.comps.2.permanentLabel>cicatriz de corte</TM_BloodyCutHD.comps.2.permanentLabel>
+  <TM_BullChargeHD.stages.0.label></TM_BullChargeHD.stages.0.label>
+  <TM_ChiBurnHD.comps.0.labelSolidTendedWell>entablillada</TM_ChiBurnHD.comps.0.labelSolidTendedWell>
+  <TM_ChiBurnHD.comps.0.labelTendedWell>vendada</TM_ChiBurnHD.comps.0.labelTendedWell>
+  <TM_ChiBurnHD.comps.0.labelTendedWellInner>suturada</TM_ChiBurnHD.comps.0.labelTendedWellInner>
+  <TM_ChiBurnHD.comps.1.permanentLabel>destruida</TM_ChiBurnHD.comps.1.permanentLabel>
+  <TM_ChiFistHD.comps.0.labelSolidTendedWell>entablillada</TM_ChiFistHD.comps.0.labelSolidTendedWell>
+  <TM_ChiFistHD.comps.0.labelTendedWell>atendida</TM_ChiFistHD.comps.0.labelTendedWell>
+  <TM_ChiFistHD.comps.0.labelTendedWellInner>suturada</TM_ChiFistHD.comps.0.labelTendedWellInner>
+  <TM_ChiFistHD.comps.1.permanentLabel>destruida</TM_ChiFistHD.comps.1.permanentLabel>
+  <TM_ChiHD.stages.0.label></TM_ChiHD.stages.0.label>
+  <TM_CombatDrugsAccuracy_HD.stages.0.label></TM_CombatDrugsAccuracy_HD.stages.0.label>
+  <TM_CombatDrugsAwareness_HD.stages.0.label></TM_CombatDrugsAwareness_HD.stages.0.label>
+  <TM_CombatDrugsMoving_HD.stages.0.label></TM_CombatDrugsMoving_HD.stages.0.label>
+  <TM_CombatDrugsPain_HD.stages.0.label></TM_CombatDrugsPain_HD.stages.0.label>
+  <TM_CommanderAuraHD.stages.0.label></TM_CommanderAuraHD.stages.0.label>
+  <TM_CommanderHD_I.stages.0.label></TM_CommanderHD_I.stages.0.label>
+  <TM_CommanderHD_II.stages.0.label></TM_CommanderHD_II.stages.0.label>
+  <TM_CommanderHD_III.stages.0.label></TM_CommanderHD_III.stages.0.label>
+  <TM_ControlledChaosHD.stages.1.label></TM_ControlledChaosHD.stages.1.label>
+  <TM_DeathBoltHD.comps.0.labelSolidTendedWell>entablillada</TM_DeathBoltHD.comps.0.labelSolidTendedWell>
+  <TM_DeathBoltHD.comps.0.labelTendedWell>vendada</TM_DeathBoltHD.comps.0.labelTendedWell>
+  <TM_DeathBoltHD.comps.0.labelTendedWellInner>suturada</TM_DeathBoltHD.comps.0.labelTendedWellInner>
+  <TM_DeathBoltHD.comps.1.oldLabel>derretida</TM_DeathBoltHD.comps.1.oldLabel>
+  <TM_DeathBoltHD.comps.1.permanentLabel>derretida</TM_DeathBoltHD.comps.1.permanentLabel>
+  <TM_DeathFieldHD.stages.0.label></TM_DeathFieldHD.stages.0.label>
+  <TM_DecayDamage.comps.0.labelSolidTendedWell>tratada</TM_DecayDamage.comps.0.labelSolidTendedWell>
+  <TM_DecayDamage.comps.0.labelTendedWell>vendada</TM_DecayDamage.comps.0.labelTendedWell>
+  <TM_DecayDamage.comps.0.labelTendedWellInner>atendida</TM_DecayDamage.comps.0.labelTendedWellInner>
+  <TM_DecayDamage.comps.1.permanentLabel>sin vida</TM_DecayDamage.comps.1.permanentLabel>
+  <TM_DecayHD.stages.0.label></TM_DecayHD.stages.0.label>
+  <TM_DemonHD.stages.0.label></TM_DemonHD.stages.0.label>
+  <TM_DemonHD.stages.1.label></TM_DemonHD.stages.1.label>
+  <TM_DemonHD.stages.2.label></TM_DemonHD.stages.2.label>
+  <TM_DemonicPriceHD.stages.0.label></TM_DemonicPriceHD.stages.0.label>
+  <TM_DisablingBlowHD.comps.0.labelSolidTendedWell>entablillada</TM_DisablingBlowHD.comps.0.labelSolidTendedWell>
+  <TM_DisablingBlowHD.comps.0.labelTendedWell>vendada</TM_DisablingBlowHD.comps.0.labelTendedWell>
+  <TM_DisablingBlowHD.comps.0.labelTendedWellInner>suturada</TM_DisablingBlowHD.comps.0.labelTendedWellInner>
+  <TM_DisablingBlowHD.comps.2.permanentLabel>aplastada</TM_DisablingBlowHD.comps.2.permanentLabel>
+  <TM_DisablingShot_HD.comps.0.labelSolidTendedWell>entablillada</TM_DisablingShot_HD.comps.0.labelSolidTendedWell>
+  <TM_DisablingShot_HD.comps.0.labelTendedWell>vendada</TM_DisablingShot_HD.comps.0.labelTendedWell>
+  <TM_DisablingShot_HD.comps.0.labelTendedWellInner>suturada</TM_DisablingShot_HD.comps.0.labelTendedWellInner>
+  <TM_DisablingShot_HD.comps.2.oldLabel>arrancada de un disparo</TM_DisablingShot_HD.comps.2.oldLabel>
+  <TM_DisablingShot_HD.comps.2.permanentLabel>arrancada de un disparo</TM_DisablingShot_HD.comps.2.permanentLabel>
+  <TM_Dismember.comps.0.labelSolidTendedWell>entablillada</TM_Dismember.comps.0.labelSolidTendedWell>
+  <TM_Dismember.comps.0.labelTendedWell>vendada</TM_Dismember.comps.0.labelTendedWell>
+  <TM_Dismember.comps.0.labelTendedWellInner>suturada</TM_Dismember.comps.0.labelTendedWellInner>
+  <TM_DoomFieldHD.stages.0.label></TM_DoomFieldHD.stages.0.label>
+  <TM_EmotionBrandHD.stages.1.label></TM_EmotionBrandHD.stages.1.label>
+  <TM_EmotionSuppressionHD.stages.0.label></TM_EmotionSuppressionHD.stages.0.label>
+  <TM_EnchantedBodyHD.stages.2.label>Brazos y ojo</TM_EnchantedBodyHD.stages.2.label>
+  <TM_EnchantedBodyHD.stages.3.label>Brazos y ojo ++</TM_EnchantedBodyHD.stages.3.label>
+  <TM_EnergyRegenHD.stages.0.label></TM_EnergyRegenHD.stages.0.label>
+  <TM_EvasionHD.stages.0.label></TM_EvasionHD.stages.0.label>
+  <TM_Firebolt.comps.0.labelSolidTendedWell>entablillada</TM_Firebolt.comps.0.labelSolidTendedWell>
+  <TM_Firebolt.comps.0.labelTendedWell>vendada</TM_Firebolt.comps.0.labelTendedWell>
+  <TM_Firebolt.comps.0.labelTendedWellInner>suturada</TM_Firebolt.comps.0.labelTendedWellInner>
+  <TM_Firebolt.comps.1.oldLabel>cicatriz de quemadura</TM_Firebolt.comps.1.oldLabel>
+  <TM_Firebolt.comps.1.permanentLabel>cicatriz de quemadura</TM_Firebolt.comps.1.permanentLabel>
+  <TM_FleshGolem_BracerGuardHD.stages.0.label></TM_FleshGolem_BracerGuardHD.stages.0.label>
+  <TM_FleshGolem_ChestCageHD.stages.0.label></TM_FleshGolem_ChestCageHD.stages.0.label>
+  <TM_FleshGolem_EyesT1HD.stages.0.label></TM_FleshGolem_EyesT1HD.stages.0.label>
+  <TM_FleshGolem_HasteHD.stages.0.label></TM_FleshGolem_HasteHD.stages.0.label>
+  <TM_FleshGolem_LegPlatesHD.stages.0.label></TM_FleshGolem_LegPlatesHD.stages.0.label>
+  <TM_FleshGolem_ShoulderPlatesHD.stages.0.label></TM_FleshGolem_ShoulderPlatesHD.stages.0.label>
+  <TM_FleshGolem_SkullPlateHD.stages.0.label></TM_FleshGolem_SkullPlateHD.stages.0.label>
+  <TM_FleshGolem_SpineGuardHD.stages.0.label></TM_FleshGolem_SpineGuardHD.stages.0.label>
+  <TM_Frozen.comps.0.labelSolidTendedWell>atendida</TM_Frozen.comps.0.labelSolidTendedWell>
+  <TM_Frozen.comps.0.labelTendedWell>atendida</TM_Frozen.comps.0.labelTendedWell>
+  <TM_Frozen.comps.0.labelTendedWellInner>atendida</TM_Frozen.comps.0.labelTendedWellInner>
+  <TM_Frozen.comps.1.permanentLabel>congelación</TM_Frozen.comps.1.permanentLabel>
+  <TM_GolemHD.stages.0.label></TM_GolemHD.stages.0.label>
+  <TM_GolemancyEfficiencyHD.stages.0.label></TM_GolemancyEfficiencyHD.stages.0.label>
+  <TM_GolemancyPowerHD.stages.0.label></TM_GolemancyPowerHD.stages.0.label>
+  <TM_GolemancyVersatilityHD.stages.0.label></TM_GolemancyVersatilityHD.stages.0.label>
+  <TM_GrapplingHook.comps.0.labelSolidTendedWell>entablillada</TM_GrapplingHook.comps.0.labelSolidTendedWell>
+  <TM_GrapplingHook.comps.0.labelTendedWell>vendada</TM_GrapplingHook.comps.0.labelTendedWell>
+  <TM_GrapplingHook.comps.0.labelTendedWellInner>suturada</TM_GrapplingHook.comps.0.labelTendedWellInner>
+  <TM_GrapplingHook.comps.2.oldLabel>arrancada</TM_GrapplingHook.comps.2.oldLabel>
+  <TM_GrapplingHook.comps.2.permanentLabel>arrancada</TM_GrapplingHook.comps.2.permanentLabel>
+  <TM_HTLShieldHD.stages.0.label></TM_HTLShieldHD.stages.0.label>
+  <TM_HandRegrowth.comps.1.tools.0.label>mano regenerada</TM_HandRegrowth.comps.1.tools.0.label>
+  <TM_HandRegrowth.comps.HediffComp_VerbGiver.tools.0.label>mano regenerada</TM_HandRegrowth.comps.HediffComp_VerbGiver.tools.0.label>
+  <TM_HarvestPassionHD.stages.0.label></TM_HarvestPassionHD.stages.0.label>
+  <TM_HasteHD.stages.0.label></TM_HasteHD.stages.0.label>
+  <TM_HateHD.stages.0.label></TM_HateHD.stages.0.label>
+  <TM_HateHD.stages.1.label></TM_HateHD.stages.1.label>
+  <TM_HateHD.stages.2.label></TM_HateHD.stages.2.label>
+  <TM_HateHD.stages.3.label></TM_HateHD.stages.3.label>
+  <TM_HateHD.stages.4.label></TM_HateHD.stages.4.label>
+  <TM_HateHD_I.stages.0.label></TM_HateHD_I.stages.0.label>
+  <TM_HateHD_I.stages.1.label></TM_HateHD_I.stages.1.label>
+  <TM_HateHD_I.stages.2.label></TM_HateHD_I.stages.2.label>
+  <TM_HateHD_I.stages.3.label></TM_HateHD_I.stages.3.label>
+  <TM_HateHD_I.stages.4.label></TM_HateHD_I.stages.4.label>
+  <TM_HateHD_II.stages.0.label></TM_HateHD_II.stages.0.label>
+  <TM_HateHD_II.stages.1.label></TM_HateHD_II.stages.1.label>
+  <TM_HateHD_II.stages.2.label></TM_HateHD_II.stages.2.label>
+  <TM_HateHD_II.stages.3.label></TM_HateHD_II.stages.3.label>
+  <TM_HateHD_II.stages.4.label></TM_HateHD_II.stages.4.label>
+  <TM_HateHD_III.stages.0.label></TM_HateHD_III.stages.0.label>
+  <TM_HateHD_III.stages.1.label></TM_HateHD_III.stages.1.label>
+  <TM_HateHD_III.stages.2.label></TM_HateHD_III.stages.2.label>
+  <TM_HateHD_III.stages.3.label></TM_HateHD_III.stages.3.label>
+  <TM_HateHD_III.stages.4.label></TM_HateHD_III.stages.4.label>
+  <TM_HateHD_IV.stages.0.label></TM_HateHD_IV.stages.0.label>
+  <TM_HateHD_IV.stages.1.label></TM_HateHD_IV.stages.1.label>
+  <TM_HateHD_IV.stages.2.label></TM_HateHD_IV.stages.2.label>
+  <TM_HateHD_IV.stages.3.label></TM_HateHD_IV.stages.3.label>
+  <TM_HateHD_IV.stages.4.label></TM_HateHD_IV.stages.4.label>
+  <TM_HateHD_V.stages.0.label></TM_HateHD_V.stages.0.label>
+  <TM_HateHD_V.stages.1.label></TM_HateHD_V.stages.1.label>
+  <TM_HateHD_V.stages.2.label></TM_HateHD_V.stages.2.label>
+  <TM_HateHD_V.stages.3.label></TM_HateHD_V.stages.3.label>
+  <TM_HateHD_V.stages.4.label></TM_HateHD_V.stages.4.label>
+  <TM_HealingFatigueHD.description>La curación mágica repetida ha saturado el cuerpo de este peón con maná residual. La curación mágica directa adicional es mucho menos eficaz hasta que remita la fatiga; la atención médica convencional no se ve afectada.</TM_HealingFatigueHD.description>
+  <TM_HealingFatigueHD.label>fatiga de curación mágica</TM_HealingFatigueHD.label>
+  <TM_HealingFatigueHD.stages.0.label>leve</TM_HealingFatigueHD.stages.0.label>
+  <TM_HealingFatigueHD.stages.1.label>moderada</TM_HealingFatigueHD.stages.1.label>
+  <TM_HealingFatigueHD.stages.2.label>saturada</TM_HealingFatigueHD.stages.2.label>
+  <TM_HeartRegrowth.stages.0.label>en reformación</TM_HeartRegrowth.stages.0.label>
+  <TM_HeatShieldHD.stages.0.label></TM_HeatShieldHD.stages.0.label>
+  <TM_HediffEnchantment_arcalleumCooldown.stages.0.label></TM_HediffEnchantment_arcalleumCooldown.stages.0.label>
+  <TM_HediffEnchantment_arcaneDmg.stages.0.label></TM_HediffEnchantment_arcaneDmg.stages.0.label>
+  <TM_HediffEnchantment_arcaneRes.stages.0.label></TM_HediffEnchantment_arcaneRes.stages.0.label>
+  <TM_HediffEnchantment_arcaneSpectre.stages.0.label></TM_HediffEnchantment_arcaneSpectre.stages.0.label>
+  <TM_HediffEnchantment_combatDmg.stages.0.label></TM_HediffEnchantment_combatDmg.stages.0.label>
+  <TM_HediffEnchantment_coolDown.stages.0.label></TM_HediffEnchantment_coolDown.stages.0.label>
+  <TM_HediffEnchantment_dmgBonus.stages.0.label></TM_HediffEnchantment_dmgBonus.stages.0.label>
+  <TM_HediffEnchantment_dmgResistance.stages.0.label></TM_HediffEnchantment_dmgResistance.stages.0.label>
+  <TM_HediffEnchantment_energyCost.stages.0.label></TM_HediffEnchantment_energyCost.stages.0.label>
+  <TM_HediffEnchantment_energyRegen.stages.0.label></TM_HediffEnchantment_energyRegen.stages.0.label>
+  <TM_HediffEnchantment_fireImmunity.stages.0.label></TM_HediffEnchantment_fireImmunity.stages.0.label>
+  <TM_HediffEnchantment_maxEnergy.stages.0.label></TM_HediffEnchantment_maxEnergy.stages.0.label>
+  <TM_HediffEnchantment_maxMP.stages.0.label></TM_HediffEnchantment_maxMP.stages.0.label>
+  <TM_HediffEnchantment_maxSP.stages.0.label></TM_HediffEnchantment_maxSP.stages.0.label>
+  <TM_HediffEnchantment_mpCost.stages.0.label></TM_HediffEnchantment_mpCost.stages.0.label>
+  <TM_HediffEnchantment_mpRegenRate.stages.0.label></TM_HediffEnchantment_mpRegenRate.stages.0.label>
+  <TM_HediffEnchantment_phantomShift.stages.0.label></TM_HediffEnchantment_phantomShift.stages.0.label>
+  <TM_HediffEnchantment_spCoolDown.stages.0.label></TM_HediffEnchantment_spCoolDown.stages.0.label>
+  <TM_HediffEnchantment_spCost.stages.0.label></TM_HediffEnchantment_spCost.stages.0.label>
+  <TM_HediffEnchantment_spRegenRate.stages.0.label></TM_HediffEnchantment_spRegenRate.stages.0.label>
+  <TM_HediffEnchantment_xpGain.stages.0.label></TM_HediffEnchantment_xpGain.stages.0.label>
+  <TM_HexHD.stages.0.label></TM_HexHD.stages.0.label>
+  <TM_Hex_CriticalFailHD.stages.0.label></TM_Hex_CriticalFailHD.stages.0.label>
+  <TM_HoldTheLineHD.stages.0.label></TM_HoldTheLineHD.stages.0.label>
+  <TM_HoldTheLineHD.stages.1.label></TM_HoldTheLineHD.stages.1.label>
+  <TM_HoldTheLineHD.stages.2.label></TM_HoldTheLineHD.stages.2.label>
+  <TM_HoldTheLineHD.stages.3.label></TM_HoldTheLineHD.stages.3.label>
+  <TM_HollowGolem_BreastPlateHD.stages.0.label></TM_HollowGolem_BreastPlateHD.stages.0.label>
+  <TM_HollowGolem_CloakHD.stages.0.label></TM_HollowGolem_CloakHD.stages.0.label>
+  <TM_HollowGolem_CrownHD.stages.0.label></TM_HollowGolem_CrownHD.stages.0.label>
+  <TM_HollowGolem_HelmHD.stages.0.label></TM_HollowGolem_HelmHD.stages.0.label>
+  <TM_HollowGolem_ShoulderHD.stages.0.label></TM_HollowGolem_ShoulderHD.stages.0.label>
+  <TM_Holy.comps.0.labelSolidTendedWell>entablillada</TM_Holy.comps.0.labelSolidTendedWell>
+  <TM_Holy.comps.0.labelTendedWell>vendada</TM_Holy.comps.0.labelTendedWell>
+  <TM_Holy.comps.0.labelTendedWellInner>suturada</TM_Holy.comps.0.labelTendedWellInner>
+  <TM_Holy.comps.1.oldLabel>destruida por poder sagrado</TM_Holy.comps.1.oldLabel>
+  <TM_Holy.comps.1.permanentLabel>destruida por poder sagrado</TM_Holy.comps.1.permanentLabel>
+  <TM_LightCapacitanceHD.stages.0.label></TM_LightCapacitanceHD.stages.0.label>
+  <TM_LightDD.comps.0.labelSolidTendedWell>entablillada</TM_LightDD.comps.0.labelSolidTendedWell>
+  <TM_LightDD.comps.0.labelTendedWell>vendada</TM_LightDD.comps.0.labelTendedWell>
+  <TM_LightDD.comps.0.labelTendedWellInner>suturada</TM_LightDD.comps.0.labelTendedWellInner>
+  <TM_LightDD.comps.1.permanentLabel>quemada por la luz</TM_LightDD.comps.1.permanentLabel>
+  <TM_Lightning.comps.0.labelSolidTendedWell>entablillada</TM_Lightning.comps.0.labelSolidTendedWell>
+  <TM_Lightning.comps.0.labelTendedWell>vendada</TM_Lightning.comps.0.labelTendedWell>
+  <TM_Lightning.comps.0.labelTendedWellInner>suturada</TM_Lightning.comps.0.labelTendedWellInner>
+  <TM_Lightning.comps.1.oldLabel>alcanzada por un rayo</TM_Lightning.comps.1.oldLabel>
+  <TM_Lightning.comps.1.permanentLabel>alcanzada por un rayo</TM_Lightning.comps.1.permanentLabel>
+  <TM_LightningCloud.comps.0.labelSolidTendedWell>entablillada</TM_LightningCloud.comps.0.labelSolidTendedWell>
+  <TM_LightningCloud.comps.0.labelTendedWell>vendada</TM_LightningCloud.comps.0.labelTendedWell>
+  <TM_LightningCloud.comps.0.labelTendedWellInner>suturada</TM_LightningCloud.comps.0.labelTendedWellInner>
+  <TM_LightningCloud.comps.1.oldLabel>electrocutada</TM_LightningCloud.comps.1.oldLabel>
+  <TM_LightningCloud.comps.1.permanentLabel>electrocutada</TM_LightningCloud.comps.1.permanentLabel>
+  <TM_MageLightHD.stages.0.label></TM_MageLightHD.stages.0.label>
+  <TM_MagicMissile.comps.0.labelSolidTendedWell>entablillada</TM_MagicMissile.comps.0.labelSolidTendedWell>
+  <TM_MagicMissile.comps.0.labelTendedWell>vendada</TM_MagicMissile.comps.0.labelTendedWell>
+  <TM_MagicMissile.comps.0.labelTendedWellInner>suturada</TM_MagicMissile.comps.0.labelTendedWellInner>
+  <TM_MagicMissile.comps.1.oldLabel>tocada por lo arcano</TM_MagicMissile.comps.1.oldLabel>
+  <TM_MagicMissile.comps.1.permanentLabel>tocada por lo arcano</TM_MagicMissile.comps.1.permanentLabel>
+  <TM_MagicSeverenceHD.stages.0.label></TM_MagicSeverenceHD.stages.0.label>
+  <TM_ManaMine.comps.0.labelSolidTendedWell>entablillada</TM_ManaMine.comps.0.labelSolidTendedWell>
+  <TM_ManaMine.comps.0.labelTendedWell>vendada</TM_ManaMine.comps.0.labelTendedWell>
+  <TM_ManaMine.comps.0.labelTendedWellInner>suturada</TM_ManaMine.comps.0.labelTendedWellInner>
+  <TM_ManaMine.comps.1.oldLabel>destruida por una explosión de maná</TM_ManaMine.comps.1.oldLabel>
+  <TM_ManaMine.comps.1.permanentLabel>destruida por una explosión de maná</TM_ManaMine.comps.1.permanentLabel>
+  <TM_Mecha-Golem_BallisticPlateHD.stages.0.label></TM_Mecha-Golem_BallisticPlateHD.stages.0.label>
+  <TM_Mecha-Golem_BallisticPlateHD.stages.1.label></TM_Mecha-Golem_BallisticPlateHD.stages.1.label>
+  <TM_Mecha-Golem_BallisticPlateHD.stages.2.label></TM_Mecha-Golem_BallisticPlateHD.stages.2.label>
+  <TM_Mecha-Golem_EarthCoreHD.stages.0.label>Mk.1</TM_Mecha-Golem_EarthCoreHD.stages.0.label>
+  <TM_Mecha-Golem_EarthCoreHD.stages.1.label>Mk.2</TM_Mecha-Golem_EarthCoreHD.stages.1.label>
+  <TM_Mecha-Golem_EarthCoreHD.stages.2.label>Mk.3</TM_Mecha-Golem_EarthCoreHD.stages.2.label>
+  <TM_Mecha-Golem_FlameCoreHD.stages.0.label>Mk.1</TM_Mecha-Golem_FlameCoreHD.stages.0.label>
+  <TM_Mecha-Golem_FlameCoreHD.stages.1.label>Mk.2</TM_Mecha-Golem_FlameCoreHD.stages.1.label>
+  <TM_Mecha-Golem_FlameCoreHD.stages.2.label>Mk.3</TM_Mecha-Golem_FlameCoreHD.stages.2.label>
+  <TM_Mecha-Golem_GatlingCannonHD.stages.0.label></TM_Mecha-Golem_GatlingCannonHD.stages.0.label>
+  <TM_Mecha-Golem_LightningCoreHD.stages.0.label>Mk.1</TM_Mecha-Golem_LightningCoreHD.stages.0.label>
+  <TM_Mecha-Golem_LightningCoreHD.stages.1.label>Mk.2</TM_Mecha-Golem_LightningCoreHD.stages.1.label>
+  <TM_Mecha-Golem_LightningCoreHD.stages.2.label>Mk.3</TM_Mecha-Golem_LightningCoreHD.stages.2.label>
+  <TM_Mecha-Golem_WaterCoreHD.stages.0.label>Mk.1</TM_Mecha-Golem_WaterCoreHD.stages.0.label>
+  <TM_Mecha-Golem_WaterCoreHD.stages.1.label>Mk.2</TM_Mecha-Golem_WaterCoreHD.stages.1.label>
+  <TM_Mecha-Golem_WaterCoreHD.stages.2.label>Mk.3</TM_Mecha-Golem_WaterCoreHD.stages.2.label>
+  <TM_MedicalSupplyHD.comps.0.regenPerTickUpgradeName>Los suministros médicos no están destinados a regenerarse</TM_MedicalSupplyHD.comps.0.regenPerTickUpgradeName>
+  <TM_MedicalSupplyHD.stages.0.label></TM_MedicalSupplyHD.stages.0.label>
+  <TM_MoveOutHD.stages.1.label></TM_MoveOutHD.stages.1.label>
+  <TM_MoveOutHD.stages.2.label></TM_MoveOutHD.stages.2.label>
+  <TM_MoveOutHD.stages.3.label></TM_MoveOutHD.stages.3.label>
+  <TM_MoveOutHD.stages.4.label></TM_MoveOutHD.stages.4.label>
+  <TM_MuteHD.stages.0.label></TM_MuteHD.stages.0.label>
+  <TM_NightshadeHD.stages.0.label></TM_NightshadeHD.stages.0.label>
+  <TM_NightshadeToxinHD.stages.0.label></TM_NightshadeToxinHD.stages.0.label>
+  <TM_OutOfBodyHD.stages.0.label></TM_OutOfBodyHD.stages.0.label>
+  <TM_PainHD.comps.0.labelSolidTendedWell>entablillada</TM_PainHD.comps.0.labelSolidTendedWell>
+  <TM_PainHD.comps.0.labelTendedWell>vendada</TM_PainHD.comps.0.labelTendedWell>
+  <TM_PainHD.comps.0.labelTendedWellInner>suturada</TM_PainHD.comps.0.labelTendedWellInner>
+  <TM_PainHD.comps.1.permanentLabel>marchita</TM_PainHD.comps.1.permanentLabel>
+  <TM_Poison_HD.comps.0.labelSolidTendedWell>entablillado</TM_Poison_HD.comps.0.labelSolidTendedWell>
+  <TM_Poison_HD.comps.0.labelTendedWell>vendado</TM_Poison_HD.comps.0.labelTendedWell>
+  <TM_Poison_HD.comps.0.labelTendedWellInner>suturado</TM_Poison_HD.comps.0.labelTendedWellInner>
+  <TM_Poison_HD.comps.1.oldLabel>marchitado</TM_Poison_HD.comps.1.oldLabel>
+  <TM_Poison_HD.comps.1.permanentLabel>marchitado</TM_Poison_HD.comps.1.permanentLabel>
+  <TM_PomanaSenseHD.stages.0.label></TM_PomanaSenseHD.stages.0.label>
+  <TM_ProtectionBrandHD.stages.1.label></TM_ProtectionBrandHD.stages.1.label>
+  <TM_ProvisionerAuraHD.stages.0.label></TM_ProvisionerAuraHD.stages.0.label>
+  <TM_PsionicInjuryHD.comps.0.labelSolidTendedWell>entablillada</TM_PsionicInjuryHD.comps.0.labelSolidTendedWell>
+  <TM_PsionicInjuryHD.comps.0.labelTendedWell>vendada</TM_PsionicInjuryHD.comps.0.labelTendedWell>
+  <TM_PsionicInjuryHD.comps.0.labelTendedWellInner>suturada</TM_PsionicInjuryHD.comps.0.labelTendedWellInner>
+  <TM_PsionicInjuryHD.comps.1.permanentLabel>destruida por poder psiónico</TM_PsionicInjuryHD.comps.1.permanentLabel>
+  <TM_RendHD.stages.0.label></TM_RendHD.stages.0.label>
+  <TM_ReprogrammedFibMechanites_HD.stages.0.label>(fibroso)</TM_ReprogrammedFibMechanites_HD.stages.0.label>
+  <TM_ReprogrammedFibMechanites_HD.stages.1.label>(fibroso)</TM_ReprogrammedFibMechanites_HD.stages.1.label>
+  <TM_ReprogrammedLymMechanites_HD.stages.0.label>(linfático)</TM_ReprogrammedLymMechanites_HD.stages.0.label>
+  <TM_ReprogrammedLymMechanites_HD.stages.1.label>(linfático)</TM_ReprogrammedLymMechanites_HD.stages.1.label>
+  <TM_ReprogrammedSenMechanites_HD.stages.0.label>(sensorial)</TM_ReprogrammedSenMechanites_HD.stages.0.label>
+  <TM_ReprogrammedSenMechanites_HD.stages.1.label>(sensorial)</TM_ReprogrammedSenMechanites_HD.stages.1.label>
+  <TM_SeverityHasteHD.stages.0.label></TM_SeverityHasteHD.stages.0.label>
+  <TM_ShadowCloakHD.stages.0.label></TM_ShadowCloakHD.stages.0.label>
+  <TM_ShadowHD.comps.0.labelSolidTendedWell>entablillada</TM_ShadowHD.comps.0.labelSolidTendedWell>
+  <TM_ShadowHD.comps.0.labelTendedWell>vendada</TM_ShadowHD.comps.0.labelTendedWell>
+  <TM_ShadowHD.comps.0.labelTendedWellInner>suturada</TM_ShadowHD.comps.0.labelTendedWellInner>
+  <TM_ShadowHD.comps.1.permanentLabel>tocada por la sombra</TM_ShadowHD.comps.1.permanentLabel>
+  <TM_ShadowSlayerCloakHD.stages.0.label></TM_ShadowSlayerCloakHD.stages.0.label>
+  <TM_SiphonBrandHD.stages.1.label></TM_SiphonBrandHD.stages.1.label>
+  <TM_SpiritDistortionHD.stages.0.label></TM_SpiritDistortionHD.stages.0.label>
+  <TM_SpiritHD.comps.0.labelSolidTendedWell>entablillada</TM_SpiritHD.comps.0.labelSolidTendedWell>
+  <TM_SpiritHD.comps.0.labelTendedWell>vendada</TM_SpiritHD.comps.0.labelTendedWell>
+  <TM_SpiritHD.comps.0.labelTendedWellInner>suturada</TM_SpiritHD.comps.0.labelTendedWellInner>
+  <TM_SpiritHD.comps.1.permanentLabel>drenada de espíritu</TM_SpiritHD.comps.1.permanentLabel>
+  <TM_StayAlertHD.stages.0.label></TM_StayAlertHD.stages.0.label>
+  <TM_SuppressiveAuraHD.stages.0.label></TM_SuppressiveAuraHD.stages.0.label>
+  <TM_SymbiosisDamage.comps.0.labelSolidTendedWell>entablillada</TM_SymbiosisDamage.comps.0.labelSolidTendedWell>
+  <TM_SymbiosisDamage.comps.0.labelTendedWell>atendida</TM_SymbiosisDamage.comps.0.labelTendedWell>
+  <TM_SymbiosisDamage.comps.0.labelTendedWellInner>atendida</TM_SymbiosisDamage.comps.0.labelTendedWellInner>
+  <TM_SymbiosisDamage.comps.2.permanentLabel>lesión residual</TM_SymbiosisDamage.comps.2.permanentLabel>
+  <TM_SyrriumSenseHD.stages.0.label></TM_SyrriumSenseHD.stages.0.label>
+  <TM_SyrriumSenseHD.stages.1.label></TM_SyrriumSenseHD.stages.1.label>
+  <TM_TaskMasterAuraHD.stages.0.label></TM_TaskMasterAuraHD.stages.0.label>
+  <TM_TauntHD.stages.0.label></TM_TauntHD.stages.0.label>
+  <TM_ThrumboCleave.comps.0.labelSolidTendedWell>entablillada</TM_ThrumboCleave.comps.0.labelSolidTendedWell>
+  <TM_ThrumboCleave.comps.0.labelTendedWell>vendada</TM_ThrumboCleave.comps.0.labelTendedWell>
+  <TM_ThrumboCleave.comps.0.labelTendedWellInner>suturada</TM_ThrumboCleave.comps.0.labelTendedWellInner>
+  <TM_ThrumboCleave.comps.2.oldLabel>cicatriz</TM_ThrumboCleave.comps.2.oldLabel>
+  <TM_ThrumboCleave.comps.2.permanentLabel>cicatriz</TM_ThrumboCleave.comps.2.permanentLabel>
+  <TM_TormentHD.comps.0.labelSolidTendedWell>entablillada</TM_TormentHD.comps.0.labelSolidTendedWell>
+  <TM_TormentHD.comps.0.labelTendedWell>vendada</TM_TormentHD.comps.0.labelTendedWell>
+  <TM_TormentHD.comps.0.labelTendedWellInner>suturada</TM_TormentHD.comps.0.labelTendedWellInner>
+  <TM_TormentHD.comps.1.oldLabel>podrida</TM_TormentHD.comps.1.oldLabel>
+  <TM_TormentHD.comps.1.permanentLabel>podrida</TM_TormentHD.comps.1.permanentLabel>
+  <TM_ToxinHD.comps.0.labelSolidTendedWell>atendida</TM_ToxinHD.comps.0.labelSolidTendedWell>
+  <TM_ToxinHD.comps.0.labelTendedWell>atendida</TM_ToxinHD.comps.0.labelTendedWell>
+  <TM_ToxinHD.comps.0.labelTendedWellInner>atendida</TM_ToxinHD.comps.0.labelTendedWellInner>
+  <TM_ToxinHD.comps.2.permanentLabel>tejido tóxico</TM_ToxinHD.comps.2.permanentLabel>
+  <TM_VitalityBoostHD.stages.0.label></TM_VitalityBoostHD.stages.0.label>
+  <TM_Whirlwind_Knockdown.comps.0.labelSolidTendedWell>entablillada</TM_Whirlwind_Knockdown.comps.0.labelSolidTendedWell>
+  <TM_Whirlwind_Knockdown.comps.0.labelTendedWell>vendada</TM_Whirlwind_Knockdown.comps.0.labelTendedWell>
+  <TM_Whirlwind_Knockdown.comps.0.labelTendedWellInner>suturada</TM_Whirlwind_Knockdown.comps.0.labelTendedWellInner>
+  <TM_Whirlwind_Knockdown.comps.2.oldLabel>cercenada</TM_Whirlwind_Knockdown.comps.2.oldLabel>
+  <TM_Whirlwind_Knockdown.comps.2.permanentLabel>cercenada</TM_Whirlwind_Knockdown.comps.2.permanentLabel>
+  <TM_arcaneSpectre.comps.0.labelSolidTendedWell>entablillada</TM_arcaneSpectre.comps.0.labelSolidTendedWell>
+  <TM_arcaneSpectre.comps.0.labelTendedWell>vendada</TM_arcaneSpectre.comps.0.labelTendedWell>
+  <TM_arcaneSpectre.comps.0.labelTendedWellInner>suturada</TM_arcaneSpectre.comps.0.labelTendedWellInner>
+  <TM_arcaneSpectre.comps.2.oldLabel>cicatriz pálida</TM_arcaneSpectre.comps.2.oldLabel>
+  <TM_arcaneSpectre.comps.2.permanentLabel>cicatriz pálida</TM_arcaneSpectre.comps.2.permanentLabel>
+</LanguageData>

@@ -201,12 +201,18 @@ namespace TorannMagic.ClassProgression
             int now = Find.TickManager?.TicksGame ?? 0;
             float durMult = 1f + circle.DurationModifier;
             var mapComp = map.components != null ? map.GetComponent<MapComponent_ArcaneMegaprojects>() : null;
+            var localAether = AetherFlow.MapComponent_AetherFlow.For(map);
+            var worldAether = AetherFlow.WorldComponent_AetherCurrents.Current;
+            IntVec3 circleCenter = SafeResolveCircleCenter(circle, map);
 
             switch (kind)
             {
                 case ArcaneMegaprojectKind.LeylineBeacon:
                     if (mapComp != null)
                         mapComp.LeylineSurgeUntilTick = Mathf.Max(mapComp.LeylineSurgeUntilTick, now) + Mathf.RoundToInt(GenDate.TicksPerDay * 5f * durMult);
+                    localAether?.InjectAetherAt(circleCenter, 1.25f, AetherFlow.TMAetherImpurityRegistry.SlotAnimaGrace, 0.55f);
+                    if (map.Tile.Valid)
+                        worldAether?.InjectRegionalPerturbation(map.Tile, AetherFlow.AetherFrontKind.Surge, 0.95f, AetherFlow.TMAetherImpurityRegistry.SlotAnimaGrace, 0.45f, Mathf.RoundToInt(GenDate.TicksPerDay * 5f * durMult));
                     Messages.Message(Tr("TM_Megaproject_LeylineActivated", "Leyline Beacon ignited! All colony mages and fighters gain +30% energy regeneration and +20% XP for 5 days."),
                         circle, MessageTypeDefOf.PositiveEvent, false);
                     break;
@@ -214,19 +220,40 @@ namespace TorannMagic.ClassProgression
                 case ArcaneMegaprojectKind.GolemCoreOverclock:
                     if (mapComp != null)
                         mapComp.GolemOverclockUntilTick = Mathf.Max(mapComp.GolemOverclockUntilTick, now) + Mathf.RoundToInt(GenDate.TicksPerDay * 3f * durMult);
+                    localAether?.TryConsumeAetherAt(circleCenter, 0.95f);
+                    if (map.Tile.Valid)
+                        worldAether?.InjectRegionalPerturbation(map.Tile, AetherFlow.AetherFrontKind.Drain, 0.60f, -1, 0f, Mathf.RoundToInt(GenDate.TicksPerDay * 2f * durMult));
                     int recharged = RechargeAllColonyGolems(map);
                     Messages.Message(Tr("TM_Megaproject_GolemOverclockActivated", "Golem Core Overclock complete! Recharged {0} colony golems to 100% and boosted golem speed for 3 days.", recharged),
                         circle, MessageTypeDefOf.PositiveEvent, false);
                     break;
 
                 case ArcaneMegaprojectKind.PlanarExpedition:
-                    SpawnPlanarExpeditionCache(map, circle.GetCircleCenter.InBounds(map) ? circle.GetCircleCenter : circle.Position);
+                    SpawnPlanarExpeditionCache(map, circleCenter);
+                    localAether?.InjectAetherAt(circleCenter, 0.65f, AetherFlow.TMAetherImpurityRegistry.SlotWildSurge, 0.70f);
+                    if (map.Tile.Valid)
+                        worldAether?.InjectRegionalPerturbation(map.Tile, AetherFlow.AetherFrontKind.ImpurityPlume, 0.80f, AetherFlow.TMAetherImpurityRegistry.SlotWildSurge, 0.65f, Mathf.RoundToInt(GenDate.TicksPerDay * 3f));
                     Messages.Message(Tr("TM_Megaproject_PlanarReturned", "Planar Expedition rift materialized arcane relics at the Magic Circle!"),
                         circle, MessageTypeDefOf.PositiveEvent, false);
                     break;
             }
             FleckMaker.ThrowLightningGlow(circle.DrawPos, map, 3f);
             return true;
+        }
+
+        private static IntVec3 SafeResolveCircleCenter(Building_TMMagicCircleBase circle, Map map)
+        {
+            if (circle == null) return IntVec3.Invalid;
+            try
+            {
+                IntVec3 c = circle.GetCircleCenter;
+                if (map != null && c.InBounds(map))
+                    return c;
+            }
+            catch
+            {
+            }
+            return circle.Position;
         }
 
         private static int RechargeAllColonyGolems(Map map)

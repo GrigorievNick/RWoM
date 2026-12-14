@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>Permite los cadáveres de animales alzados como no muertos por nigromantes. Estos cadáveres llevan el estado «No muerto», visible en la pestaña de salud del cadáver. Si se desmarca, los cadáveres de animales no muertos quedan excluidos del transporte y de las tareas de despiece.</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>permitir cadáveres de animales no muertos</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>Permite los cadáveres de peones alzados como no muertos por nigromantes. Estos cadáveres llevan el estado «No muerto», visible en la pestaña de salud del cadáver; las opciones de cadáveres de colonos o desconocidos no se les aplican. Si se desmarca, los cadáveres de no muertos quedan excluidos del transporte y de las tareas de despiece.</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>permitir cadáveres de no muertos</TM_AllowUndeadCorpse.label>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EtherShell_eff>効率</TM_EtherShell_eff>
+  <TM_EtherShell_eff_desc>1レベルごとにマナ消費を10%軽減します（最大3レベル）。</TM_EtherShell_eff_desc>
+  <TM_EtherShell_AlreadyProtected>このポーンにはすでにエーテルシェルが付与されています。</TM_EtherShell_AlreadyProtected>
+  <TM_EtherShell_Unavailable>エーテルシェルは使用できません。</TM_EtherShell_Unavailable>
+  <TM_EtherShell_ver>持続時間</TM_EtherShell_ver>
+  <TM_EtherShell_ver_desc>1レベルごとに基本持続時間の25%を追加します（30・36・42時間）。スクロールと杖は24時間固定です。</TM_EtherShell_ver_desc>
+</LanguageData>

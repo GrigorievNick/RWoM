@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>vigor alquímico</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>Vigor marcial alquímico que recorre los músculos, acelerando la recuperación de aguante y la resistencia física.</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>claridad de meridianos</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>Flujo armonizado por los meridianos que mejora los reflejos marciales, la esquiva y la circulación interna de chi.</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>resonancia psiónica</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>Resonancia neuroarcana intensificada que amplifica la concentración psiónica y el poder de combate.</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>doctrina de fuego de cobertura</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>Concentración de control de tiro de Supersoldado Ascendido que otorga mayor precisión balística y adquisición rápida de objetivos.</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>estimulante de médico de combate</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>Estimulante de combate de emergencia que atenúa el dolor y aumenta la velocidad de carrera bajo fuego enemigo.</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>eclipse umbrío</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>Envuelto en sombras vivas que combinan letalidad marcial con evasión planar.</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>reconstrucción desde filacteria</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>Recién reconstituido a partir de una filacteria de liche tras evitar la muerte verdadera. El receptáculo corpóreo se está estabilizando.</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>sobrecarga de núcleo arcano</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>Sobrecargado mediante un megaproyecto del círculo mágico que acelera los servomecanismos de locomoción y trabajo.</TM_GolemOverclockHD.description>
+</LanguageData>

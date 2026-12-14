@@ -214,7 +214,7 @@ Recharge 40s</description>
     <label>Anti-Armor</label>
     <description>The sniper carries anti armor rounds for those special occasions. When this ammunition shatters, it releases nanites that will shred any armor they make contact with. Relatively ineffective against soft targets but does extra damage to armored targets, as long as the resistance on impact activates the nanites. Armored targets may be any mechanoid or a target with a Sharp armor rating above 100%.</description>
     <spellId>rwom.tm_antiarmor</spellId>
-    <iconPath>Spells/InfernoCannonShot</iconPath>
+    <iconPath>UI/tm_antiarmor</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SniperShot</verbClass>

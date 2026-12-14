@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>Макс. класів на пішака (ліміт мультикласу):</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>Максимальна кількість магічних або бойових класів, які може пробудити один пішак (1 = лише один клас; за замовчуванням: 2, макс.: 6). Додаткові класи відкриваються ритуалом на Магічному колі (зі ступеня Адепта або 10-го рівня) чи міждоменними Каменями прозріння.</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0} вже пробудив(ла) цей шлях. Проведіть ритуал пробудження мультикласу на Магічному колі, щоб опанувати додатковий клас.</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0} пробудив(ла) рису «{1}»! Прочитайте відповідну книгу класу або проведіть ритуал на Магічному колі, щоб відкрити додатковий клас.</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0} вже досяг(ла) ліміту мультикласу ({1}/{2} класів — можна змінити в налаштуваннях мода).</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>Пробудження мультикласу (досягнуто ліміту: {0}/{1} класів)</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>Пробудження мультикласу (потрібен ступінь Адепта в наявному класі)</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>Пробудження мультикласу (потрібен {0}-й рівень магії або бою, поточний: {1})</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>Пробудження мультикласу (покладіть невивчену книгу/сувій класу + {0} необробленого магіциту біля кола)</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>Пробудження мультикласу: {0} ({1})</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>потрібно {0}/{1} необробленого магіциту біля кола</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0} пробудив(ла) додатковий клас через Магічне коло: {1}!</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>Ліміт Вознесіння мультикласу: активне 1 вище Вознесіння; вторинні дисципліни розвиваються до ступеня Майстра.</TM_Multiclass_AscensionCapHint>
+</LanguageData>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>ポーンごとの最大クラス数（マルチクラス上限）：</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>1人のポーンが覚醒できる魔法・武術クラスの最大数です（1＝単一クラスのみ、標準：2、最大：6）。追加クラスは熟達者段階（またはレベル10以上）で魔法陣の儀式を行うか、異系統の洞察の宝玉を使用することで解放できます。</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0}はすでにこの系統を覚醒しています。追加クラスを習得するには魔法陣でマルチクラス覚醒の儀式を行ってください。</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0}は「{1}」に目覚めました！対応するクラス書を読むか、魔法陣で儀式を行って追加クラスを解放できます。</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0}はマルチクラスの上限に達しています（{1}/{2}クラス — Mod設定で変更可能）。</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>マルチクラス覚醒（上限到達：{0}/{1}クラス）</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>マルチクラス覚醒（既存クラスが熟達者段階に達している必要があります）</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>マルチクラス覚醒（魔法または武術レベル{0}が必要、現在：{1}）</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>マルチクラス覚醒（未習得のクラス書／断章と未加工マジサイト{0}個を魔法陣の近くに置いてください）</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>マルチクラス覚醒：{0}（{1}）</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>魔法陣の近くに未加工マジサイトが{0}/{1}個必要</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0}は魔法陣を通じて追加クラス「{1}」に覚醒しました！</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>マルチクラス昇華制限：昇華奥義は1つのみ有効。副クラスは達人段階まで成長します。</TM_Multiclass_AscensionCapHint>
+</LanguageData>

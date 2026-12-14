@@ -4,12 +4,12 @@
   <TM_ProgressionWeatherMasteryTrial>成功施放暖锋和冷锋，然后阅读大师典籍。</TM_ProgressionWeatherMasteryTrial>
   <TM_ProgressionWeatherUnavailable>当前地图条件无法施放此法术。</TM_ProgressionWeatherUnavailable>
   <TM_ProgressionWeatherTrialProgress>已成功施放法术 {0}/2</TM_ProgressionWeatherTrialProgress>
-  <TM_ProgressionWeatherAttunementHint>Peaceful alternative: at a large magic circle, complete a barometric attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionWeatherAttunementHint>
-  <TM_ProgressionWeatherAttunementAction>weather mage attunement: 100 silver, 1 hour (peaceful trial)</TM_ProgressionWeatherAttunementAction>
-  <TM_ProgressionWeatherAttunementNeedsOffering>Requires a reachable stack of at least 100 silver, or 100 silver already carried.</TM_ProgressionWeatherAttunementNeedsOffering>
-  <TM_ProgressionWeatherAscensionRequirements>Requires a Master weather mage, a large magic circle, and one Gem of Arcane Insight. The ritual takes one game hour; completion consumes the gem, unlocks Sovereign Sky, and allows inscribing master weather tomes.</TM_ProgressionWeatherAscensionRequirements>
-  <TM_ProgressionWeatherAscensionAction>Ascend as weather mage</TM_ProgressionWeatherAscensionAction>
-  <TM_ProgressionWeatherAscensionNeedsOffering>A Gem of Arcane Insight must be reachable or already carried.</TM_ProgressionWeatherAscensionNeedsOffering>
+  <TM_ProgressionWeatherAttunementHint>和平替代方式：在大型魔法阵上花费 100 白银和一个游戏小时完成气压调谐练习。此举仅完成当前试炼，不代替阅读典籍，也不直接提升阶段。</TM_ProgressionWeatherAttunementHint>
+  <TM_ProgressionWeatherAttunementAction>气象法师调谐：100白银，1小时（和平试炼）</TM_ProgressionWeatherAttunementAction>
+  <TM_ProgressionWeatherAttunementNeedsOffering>需要一堆可到达且至少有 100 白银的物品，或已随身携带 100 白银。</TM_ProgressionWeatherAttunementNeedsOffering>
+  <TM_ProgressionWeatherAscensionRequirements>需要大师阶气象法师、大型魔法阵和一颗奥术洞察宝石。仪式耗时一个游戏小时；完成后将消耗宝石，解锁“统御天穹”，并允许抄写精通典籍：气象法师。</TM_ProgressionWeatherAscensionRequirements>
+  <TM_ProgressionWeatherAscensionAction>气象法师飞升</TM_ProgressionWeatherAscensionAction>
+  <TM_ProgressionWeatherAscensionNeedsOffering>需要一颗可到达或已随身携带的奥术洞察宝石。</TM_ProgressionWeatherAscensionNeedsOffering>
   <TM_WeatherDismissFrontLabel>解除魔法锋面</TM_WeatherDismissFrontLabel>
   <TM_WeatherDismissFrontDesc>驱散当前的{0}（{1} °C），使室外温度恢复正常。</TM_WeatherDismissFrontDesc>
   <TM_WeatherFrontDismissed>{0}驱散了魔法锋面，使气温恢复中立。</TM_WeatherFrontDismissed>
@@ -21,48 +21,48 @@
   <TM_WeatherFrontTier_2>强化</TM_WeatherFrontTier_2>
   <TM_WeatherFrontTier_3>强效</TM_WeatherFrontTier_3>
   <TM_WeatherFrontTier_4>激涌</TM_WeatherFrontTier_4>
-  <TM_WeatherSovereignPurged>{0} invoked Sovereign Sky and purged {1}.</TM_WeatherSovereignPurged>
-  <TM_WeatherSovereignActivated>{0} established a Sanctuary Sky over the colony.</TM_WeatherSovereignActivated>
-  <TM_WeatherClearSkies_pwr>Tailwind purge</TM_WeatherClearSkies_pwr>
-  <TM_WeatherClearSkies_pwr_desc>Grants unroofed allies a tailwind movement buff (+0.15 / +0.30 / +0.45 c/s); at rank 2+, disperses non-forced hazardous precipitation such as toxic rain.</TM_WeatherClearSkies_pwr_desc>
-  <TM_WeatherClearSkies_eff>Wind economy</TM_WeatherClearSkies_eff>
-  <TM_WeatherClearSkies_eff_desc>Reduces mana cost and recharge time by 10% per rank.</TM_WeatherClearSkies_eff_desc>
-  <TM_WeatherClearSkies_ver>Barometric calm</TM_WeatherClearSkies_ver>
-  <TM_WeatherClearSkies_ver_desc>Holds clear skies longer (+6h per rank) and sweeps away nearby gas and smoke.</TM_WeatherClearSkies_ver_desc>
-  <TM_WeatherFertileRain_pwr>Verdant downpour</TM_WeatherFertileRain_pwr>
-  <TM_WeatherFertileRain_pwr_desc>Increases the exposed plant growth bonus from +20% to +30% / +40% / +50%.</TM_WeatherFertileRain_pwr_desc>
-  <TM_WeatherFertileRain_eff>Sustained cloudbank</TM_WeatherFertileRain_eff>
-  <TM_WeatherFertileRain_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends rain duration to 11h / 14h / 18h.</TM_WeatherFertileRain_eff_desc>
-  <TM_WeatherFertileRain_ver>Cleansing rain</TM_WeatherFertileRain_ver>
-  <TM_WeatherFertileRain_ver_desc>Boosts outdoor harvest yield (+5% / +10% / +15%); at rank 2+, purges crop blight and dampens outdoor fires.</TM_WeatherFertileRain_ver_desc>
-  <TM_WeatherWarmFront_pwr>Thermal surge</TM_WeatherWarmFront_pwr>
-  <TM_WeatherWarmFront_pwr_desc>Raises the temperature shift to +12 / +16 / +20 °C, plus an extra +2 °C per rank while countering a cold snap.</TM_WeatherWarmFront_pwr_desc>
-  <TM_WeatherWarmFront_eff>Anchored warm front</TM_WeatherWarmFront_eff>
-  <TM_WeatherWarmFront_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends front duration by +4h per rank.</TM_WeatherWarmFront_eff_desc>
-  <TM_WeatherWarmFront_ver>Sunlit chinook</TM_WeatherWarmFront_ver>
-  <TM_WeatherWarmFront_ver_desc>Unroofed allies gain +5% / +10% / +15% work speed and +0.10 / +0.20 / +0.30 c/s movement speed.</TM_WeatherWarmFront_ver_desc>
-  <TM_WeatherCoolFront_pwr>Polar draft</TM_WeatherCoolFront_pwr>
-  <TM_WeatherCoolFront_pwr_desc>Strengthens cooling to -12 / -16 / -20 °C, plus an extra -2 °C per rank while countering a heat wave.</TM_WeatherCoolFront_pwr_desc>
-  <TM_WeatherCoolFront_eff>Anchored cool front</TM_WeatherCoolFront_eff>
-  <TM_WeatherCoolFront_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends front duration by +4h per rank.</TM_WeatherCoolFront_eff_desc>
-  <TM_WeatherCoolFront_ver>Biting headwind</TM_WeatherCoolFront_ver>
-  <TM_WeatherCoolFront_ver_desc>Buffets outdoor enemies with a freezing headwind (-0.25 / -0.50 / -0.75 c/s move speed and -1.5 / -3.0 / -4.5 shooting accuracy).</TM_WeatherCoolFront_ver_desc>
-  <TM_WeatherDisperseFallout_pwr>Deep dispersion</TM_WeatherDisperseFallout_pwr>
-  <TM_WeatherDisperseFallout_pwr_desc>Cuts remaining condition time by 60% / 70% / 80% with a lower floor; rank 3 completely ends eligible conditions with 12h or less left.</TM_WeatherDisperseFallout_pwr_desc>
-  <TM_WeatherDisperseFallout_eff>Atmospheric channeling</TM_WeatherDisperseFallout_eff>
-  <TM_WeatherDisperseFallout_eff_desc>Reduces mana cost and recharge time by 10% per rank.</TM_WeatherDisperseFallout_eff_desc>
-  <TM_WeatherDisperseFallout_ver>Broadened spectrum</TM_WeatherDisperseFallout_ver>
-  <TM_WeatherDisperseFallout_ver_desc>Expands dispersal to local cold snaps &amp; heat waves (rank 1), volcanic winters, flashstorms &amp; smogs (rank 2), and any local natural calamity (rank 3).</TM_WeatherDisperseFallout_ver_desc>
-  <TM_WeatherAurora_pwr>Aetheric brilliance</TM_WeatherAurora_pwr>
-  <TM_WeatherAurora_pwr_desc>Allied mages on the map gain +15% / +30% / +45% mana regeneration and +10% / +20% / +30% class XP gain during the aurora.</TM_WeatherAurora_pwr_desc>
-  <TM_WeatherAurora_eff>Enduring aurora</TM_WeatherAurora_eff>
-  <TM_WeatherAurora_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends aurora duration to 11h / 14h / 18h.</TM_WeatherAurora_eff_desc>
-  <TM_WeatherAurora_ver>Astral refraction</TM_WeatherAurora_ver>
-  <TM_WeatherAurora_ver_desc>Allows casting in twilight (rank 1–2) or full daylight (rank 3); rank 2+ boosts allied psychic sensitivity and dazzles outdoor enemy aim.</TM_WeatherAurora_ver_desc>
-  <TM_WeatherSovereignSky_pwr>Sanctuary dome</TM_WeatherSovereignSky_pwr>
-  <TM_WeatherSovereignSky_pwr_desc>Widens temperature stabilization (±9 / ±12 / ±15 °C toward 21 °C) and increases crop growth &amp; allied mana regen by +5% per rank.</TM_WeatherSovereignSky_pwr_desc>
-  <TM_WeatherSovereignSky_eff>Eternal horizon</TM_WeatherSovereignSky_eff>
-  <TM_WeatherSovereignSky_eff_desc>Reduces mana cost and cooldown by 10% per rank and extends Sanctuary Sky by +6h per rank.</TM_WeatherSovereignSky_eff_desc>
-  <TM_WeatherSovereignSky_ver>Total reclamation</TM_WeatherSovereignSky_ver>
-  <TM_WeatherSovereignSky_ver_desc>Accelerates blight cleansing and allied mage XP gain (+5% per rank); rank 3 purges up to two active local calamities in one cast.</TM_WeatherSovereignSky_ver_desc>
+  <TM_WeatherSovereignPurged>{0} 施展统御天穹，涤除了{1}。</TM_WeatherSovereignPurged>
+  <TM_WeatherSovereignActivated>{0} 在殖民地上空展开了庇护天穹。</TM_WeatherSovereignActivated>
+  <TM_WeatherClearSkies_pwr>顺风涤荡</TM_WeatherClearSkies_pwr>
+  <TM_WeatherClearSkies_pwr_desc>为露天盟友提供清爽顺风移速加成（+0.15 / +0.30 / +0.45 格/秒）；2 级及以上时可驱散毒雨等非强制性危险降水。</TM_WeatherClearSkies_pwr_desc>
+  <TM_WeatherClearSkies_eff>驭风节流</TM_WeatherClearSkies_eff>
+  <TM_WeatherClearSkies_eff_desc>每级使法力消耗与冷却时间降低 10%。</TM_WeatherClearSkies_eff_desc>
+  <TM_WeatherClearSkies_ver>气压宁定</TM_WeatherClearSkies_ver>
+  <TM_WeatherClearSkies_ver_desc>延长晴朗天气的维持时间（每级 +6 小时），并吹散附近的气体与烟雾。</TM_WeatherClearSkies_ver_desc>
+  <TM_WeatherFertileRain_pwr>翠绿甘霖</TM_WeatherFertileRain_pwr>
+  <TM_WeatherFertileRain_pwr_desc>将露天植物的生长速度加成从 +20% 提高至 +30% / +40% / +50%。</TM_WeatherFertileRain_pwr_desc>
+  <TM_WeatherFertileRain_eff>绵延云层</TM_WeatherFertileRain_eff>
+  <TM_WeatherFertileRain_eff_desc>每级使法力消耗与冷却时间降低 10%，并将降雨持续时间延长至 11 / 14 / 18 小时。</TM_WeatherFertileRain_eff_desc>
+  <TM_WeatherFertileRain_ver>净世甘霖</TM_WeatherFertileRain_ver>
+  <TM_WeatherFertileRain_ver_desc>提高室外采收产量（+5% / +10% / +15%）；2 级及以上时可清除作物枯萎病并压制室外火灾。</TM_WeatherFertileRain_ver_desc>
+  <TM_WeatherWarmFront_pwr>暖流激涌</TM_WeatherWarmFront_pwr>
+  <TM_WeatherWarmFront_pwr_desc>解锁更高档位的可选升温幅度（+12 / +16 / +20 °C，对抗极寒天气时每个激活档位额外 +2 °C），同时仍可通过“锋面强度”按钮选用 +4 / +8 °C 档位。</TM_WeatherWarmFront_pwr_desc>
+  <TM_WeatherWarmFront_eff>稳固暖锋</TM_WeatherWarmFront_eff>
+  <TM_WeatherWarmFront_eff_desc>每级使法力消耗与冷却时间降低 10%，并使锋面持续时间延长 4 小时。</TM_WeatherWarmFront_eff_desc>
+  <TM_WeatherWarmFront_ver>和煦暖风</TM_WeatherWarmFront_ver>
+  <TM_WeatherWarmFront_ver_desc>露天盟友获得 +5% / +10% / +15% 工作速度与 +0.10 / +0.20 / +0.30 格/秒移动速度。</TM_WeatherWarmFront_ver_desc>
+  <TM_WeatherCoolFront_pwr>极地寒流</TM_WeatherCoolFront_pwr>
+  <TM_WeatherCoolFront_pwr_desc>解锁更高档位的可选降温幅度（-12 / -16 / -20 °C，对抗酷热天气时每个激活档位额外 -2 °C），同时仍可通过“锋面强度”按钮选用 -4 / -8 °C 档位。</TM_WeatherCoolFront_pwr_desc>
+  <TM_WeatherCoolFront_eff>稳固冷锋</TM_WeatherCoolFront_eff>
+  <TM_WeatherCoolFront_eff_desc>每级使法力消耗与冷却时间降低 10%，并使锋面持续时间延长 4 小时。</TM_WeatherCoolFront_eff_desc>
+  <TM_WeatherCoolFront_ver>刺骨逆风</TM_WeatherCoolFront_ver>
+  <TM_WeatherCoolFront_ver_desc>以凛冽逆风吹袭室外敌人（移动速度 -0.25 / -0.50 / -0.75 格/秒，射击精度 -1.5 / -3.0 / -4.5）。</TM_WeatherCoolFront_ver_desc>
+  <TM_WeatherDisperseFallout_pwr>深层驱散</TM_WeatherDisperseFallout_pwr>
+  <TM_WeatherDisperseFallout_pwr_desc>将天灾剩余持续时间削减 60% / 70% / 80% 并降低保底剩余时长；3 级时可直接终结剩余时间不超过 12 小时的符合条件天灾。</TM_WeatherDisperseFallout_pwr_desc>
+  <TM_WeatherDisperseFallout_eff>大气导流</TM_WeatherDisperseFallout_eff>
+  <TM_WeatherDisperseFallout_eff_desc>每级使法力消耗与冷却时间降低 10%。</TM_WeatherDisperseFallout_eff_desc>
+  <TM_WeatherDisperseFallout_ver>广谱涤除</TM_WeatherDisperseFallout_ver>
+  <TM_WeatherDisperseFallout_ver_desc>将驱散范围扩展至当地寒流与热浪（1 级）、火山冬天、闪暴与烟霾（2 级），以及一切当地自然灾祸（3 级）。</TM_WeatherDisperseFallout_ver_desc>
+  <TM_WeatherAurora_pwr>以太光辉</TM_WeatherAurora_pwr>
+  <TM_WeatherAurora_pwr_desc>极光持续期间，地图上的友方法师获得 +15% / +30% / +45% 法力恢复速度与 +10% / +20% / +30% 职业经验获取。</TM_WeatherAurora_pwr_desc>
+  <TM_WeatherAurora_eff>恒久极光</TM_WeatherAurora_eff>
+  <TM_WeatherAurora_eff_desc>每级使法力消耗与冷却时间降低 10%，并将极光持续时间延长至 11 / 14 / 18 小时。</TM_WeatherAurora_eff_desc>
+  <TM_WeatherAurora_ver>星界折射</TM_WeatherAurora_ver>
+  <TM_WeatherAurora_ver_desc>允许在晨昏时段（1–2 级）或白昼（3 级）施放；2 级及以上时提升友军心灵敏感度，并使室外敌人目眩失准。</TM_WeatherAurora_ver_desc>
+  <TM_WeatherSovereignSky_pwr>庇护穹顶</TM_WeatherSovereignSky_pwr>
+  <TM_WeatherSovereignSky_pwr_desc>扩大温度调和幅度（向 21 °C 回调 ±9 / ±12 / ±15 °C），且每级使作物生长速度与友方法师法力恢复额外提高 +5%。</TM_WeatherSovereignSky_pwr_desc>
+  <TM_WeatherSovereignSky_eff>永恒天际</TM_WeatherSovereignSky_eff>
+  <TM_WeatherSovereignSky_eff_desc>每级使法力消耗与冷却时间降低 10%，并使庇护天穹持续时间每级延长 +6 小时。</TM_WeatherSovereignSky_eff_desc>
+  <TM_WeatherSovereignSky_ver>万象重明</TM_WeatherSovereignSky_ver>
+  <TM_WeatherSovereignSky_ver_desc>加快枯萎病清除速度并提高友方法师经验获取（每级 +5%）；3 级时单次施放最多可涤除两项当前生效的当地天灾。</TM_WeatherSovereignSky_ver_desc>
 </LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>tomo autoescritor</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Um livro encantado cuja pena pode copiar, comparar e refinar ideias. Instale-o em um púlpito de cobre para auxiliar na pesquisa.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>púlpito autoescritor</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Um púlpito de cobre que sustenta um tomo autoescritor. Abasteça-o com magicita bruta e coloque-o em um cômodo fechado com uma bancada de pesquisa adequada ao projeto atual da colônia. Livros diferentes guardados em estantes no mesmo cômodo aceleram seu trabalho, até cinco títulos. Apenas um púlpito pode pesquisar por vez.</TM_SelfWritingLectern.description>
+</LanguageData>

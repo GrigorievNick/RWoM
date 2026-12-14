@@ -83,6 +83,11 @@ internal static class UserReportedBugFixesTests
         yield return new("UserBugFixes.WeatherMage.UpgradesFrontNeutralToggleRainmakerGuardAndAscension", WeatherMageUpgradesFrontNeutralToggleRainmakerGuardAndAscension);
         yield return new("UserBugFixes.Spirit.PossessionProjectsMentalTraitsSuppressesHostMentalKeepsPhysicalAndRestores", SpiritPossessionProjectsMentalTraitsSuppressesHostMentalKeepsPhysicalAndRestores);
         yield return new("UserBugFixes.Batch.RoyaltySeniorityLichMassConsumeAndWeatherFrontIntensity", RoyaltySeniorityLichMassConsumeAndWeatherFrontIntensity);
+        yield return new("UserBugFixes.Batch.ShadowTurretAutocastAndAbilityIcons", ShadowTurretAutocastAndAbilityIcons);
+        yield return new("UserBugFixes.Multiclass.CircleRitualInsightGemsAscensionCapAndClassicParity", MulticlassCircleRitualInsightGemsAscensionCapAndClassicParity);
+        yield return new("UserBugFixes.Undead.PolicyRetentionApparelModdedWeaponWorkAndDroppedGear", UndeadPolicyRetentionApparelModdedWeaponWorkAndDroppedGear);
+        yield return new("UserBugFixes.Icons.ClassicIconThemeToggleOverridesAndScribeDefaultNew", ClassicIconThemeToggleOverridesAndScribeDefaultNew);
+        yield return new("UserBugFixes.Localization.EightLanguageCompleteXmlAndKeyedParity", EightLanguageCompleteXmlAndKeyedParity);
     }
 
     private static void CeEquipmentCacheAndSmokeRewardFallback(RuntimeFixture f)
@@ -3911,7 +3916,7 @@ internal static class UserReportedBugFixesTests
             Check.Equal(2, reloaded.GetSkill_Versatility(abDefs[4]).level, "Disperse Fallout ver 2 persists across Scribe");
 
             // Legacy 6-spell Weather Mage save backfills 7th Ascended ultimate TM_WeatherSovereignSky without losing learned flags
-            var mpWeatherField = typeof(MagicData).GetField("magicPowerWeather", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            var mpWeatherField = typeof(MagicData).GetField("magicPowerWeather", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)!;
             ((List<MagicPower>)mpWeatherField.GetValue(reloaded)!).RemoveAll(p => p.TMabilityDefs.Contains(abDefs[6]));
             Check.Equal(6, ((List<MagicPower>)mpWeatherField.GetValue(reloaded)!).Count, "simulate legacy 6-spell magicPowerWeather save");
             Check.Equal(7, reloaded.MagicPowersWeather.Count, "MagicPowersWeather backfills 7th Ascended ultimate on existing saves");
@@ -4578,6 +4583,1042 @@ internal static class UserReportedBugFixesTests
             Current.Game = savedGame2;
             DefDatabase<GameConditionDef>.Clear();
             foreach (var cd in savedCondDefs) DefDatabase<GameConditionDef>.Add(cd);
+        }
+    }
+
+    private static void ShadowTurretAutocastAndAbilityIcons(RuntimeFixture f)
+    {
+        // 1. Verify all 359 ability icons & Bridge icons resolve cleanly with zero LoadFolders duplicates
+        var tRoot = Directory.GetFiles(Path.Combine(f.Repository, "Textures"), "*.png", SearchOption.AllDirectories)
+            .Select(p => Path.GetRelativePath(Path.Combine(f.Repository, "Textures"), p).Replace('\\', '/'))
+            .Select(p => p[..^4].ToLowerInvariant())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var t17 = Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Textures"), "*.png", SearchOption.AllDirectories)
+            .Select(p => Path.GetRelativePath(Path.Combine(f.Repository, "v1.7/Textures"), p).Replace('\\', '/'))
+            .Select(p => p[..^4].ToLowerInvariant())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var tOdyssey = Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Odyssey/Textures"), "*.png", SearchOption.AllDirectories)
+            .Select(p => Path.GetRelativePath(Path.Combine(f.Repository, "v1.7/Odyssey/Textures"), p).Replace('\\', '/'))
+            .Select(p => p[..^4].ToLowerInvariant())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var dups = tRoot.Intersect(t17, StringComparer.OrdinalIgnoreCase).ToList();
+        Check.Equal(0, dups.Count, "Zero duplicate PNG texture paths between Textures/ and v1.7/Textures/");
+
+        var allTex = new HashSet<string>(tRoot, StringComparer.OrdinalIgnoreCase);
+        allTex.UnionWith(t17);
+        allTex.UnionWith(tOdyssey);
+
+        var abIcons = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (string xmlFile in Directory.GetFiles(Path.Combine(f.Repository, "v1.7"), "*.xml", SearchOption.AllDirectories))
+        {
+            string norm = xmlFile.Replace('\\', '/');
+            if (norm.Contains("/Languages/") || norm.Contains("/Patches/") || norm.Contains("/Bridge/")) continue;
+            var root = XDocument.Load(xmlFile).Root;
+            if (root == null) continue;
+            foreach (var el in root.Elements())
+            {
+                if (el.Name.LocalName == "AbilityDef")
+                {
+                    Check.Equal(true, el.Element("uiIconPath") == null, $"Vanilla AbilityDef {el.Element("defName")?.Value} must use <iconPath>, not <uiIconPath>");
+                    string? vIcon = el.Element("iconPath")?.Value?.Trim();
+                    if (!string.IsNullOrEmpty(vIcon))
+                    {
+                        Check.Equal(true, allTex.Contains(vIcon), $"Vanilla AbilityDef {el.Element("defName")?.Value} iconPath '{vIcon}' exists on disk");
+                    }
+                    continue;
+                }
+                if (el.Name.LocalName is not ("TorannMagic.TMAbilityDef" or "AbilityUser.AbilityDef")) continue;
+                string? dn = el.Element("defName")?.Value?.Trim();
+                string? ui = el.Element("uiIconPath")?.Value?.Trim();
+                if (!string.IsNullOrEmpty(dn) && !string.IsNullOrEmpty(ui))
+                {
+                    abIcons[dn] = ui;
+                    Check.Equal(true, allTex.Contains(ui), $"Ability {dn} uiIconPath '{ui}' exists on disk");
+                }
+            }
+        }
+        Check.Equal(true, abIcons.Count >= 350, "Scanned 350+ v1.7 TMAbilityDef uiIconPath entries");
+
+        foreach (string brFile in Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Bridge"), "*.xml", SearchOption.AllDirectories))
+        {
+            var root = XDocument.Load(brFile).Root;
+            if (root == null) continue;
+            foreach (var el in root.Elements("AbilityDef"))
+            {
+                string? dn = el.Element("defName")?.Value?.Trim();
+                string? ic = el.Element("iconPath")?.Value?.Trim();
+                string? ab = el.Element("verbProperties")?.Element("abilityDef")?.Value?.Trim();
+                if (!string.IsNullOrEmpty(dn) && !string.IsNullOrEmpty(ic))
+                {
+                    Check.Equal(true, allTex.Contains(ic), $"Bridge {dn} iconPath '{ic}' exists on disk");
+                    if (!string.IsNullOrEmpty(ab) && abIcons.TryGetValue(ab, out string? expectedUi))
+                    {
+                        Check.Equal(expectedUi, ic, $"Bridge {dn} iconPath matches {ab} uiIconPath");
+                    }
+                }
+            }
+        }
+
+        // Verify newly split PNGs (e.g. TM_DeathBolt, TM_GladiatorSweep, TM_SpiritAbility_CallWolf) are 128x128 PNGs
+        foreach (string sampleRel in new[] { "v1.7/Textures/UI/tm_deathbolt.png", "v1.7/Textures/UI/tm_gladiatorsweep.png", "v1.7/Textures/UI/tm_spiritability_callwolf.png" })
+        {
+            byte[] pngBytes = File.ReadAllBytes(Path.Combine(f.Repository, sampleRel));
+            Check.Equal(true, pngBytes.Length > 500 && pngBytes[0] == 0x89 && pngBytes[1] == 0x50, $"{sampleRel} valid PNG header");
+            int pngW = (pngBytes[16] << 24) | (pngBytes[17] << 16) | (pngBytes[18] << 8) | pngBytes[19];
+            int pngH = (pngBytes[20] << 24) | (pngBytes[21] << 16) | (pngBytes[22] << 8) | pngBytes[23];
+            Check.Equal(128, pngW, $"{sampleRel} width 128");
+            Check.Equal(128, pngH, $"{sampleRel} height 128");
+        }
+
+        // 2. Verify 8-language localization parity across v1.7, modular root Languages, DLC modules, and Integrations + autocast tooltip keys
+        string[] bundledLangs = ["English", "Russian", "Ukrainian", "ChineseSimplified", "Spanish", "Portuguese", "PortugueseBrazilian", "Japanese"];
+        var enV17KeyedFiles = Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Languages/English/Keyed"), "*.xml");
+        Check.Equal(true, enV17KeyedFiles.Length >= 66, "English v1.7/Languages/Keyed has >= 66 files");
+        var enRootModularFiles = Directory.GetFiles(Path.Combine(f.Repository, "Languages/English/Keyed"), "*.xml")
+            .Where(p => !string.Equals(Path.GetFileName(p), "TM_English.xml", StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+        var ruV17DefFiles = Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Languages/Russian/DefInjected"), "*.xml", SearchOption.AllDirectories)
+            .Select(p => Path.GetRelativePath(Path.Combine(f.Repository, "v1.7/Languages/Russian/DefInjected"), p))
+            .ToArray();
+        Check.Equal(true, ruV17DefFiles.Length >= 159, "Russian v1.7/Languages/DefInjected has >= 159 files");
+
+        foreach (string lang in bundledLangs)
+        {
+            var uxRoot = XDocument.Load(Path.Combine(f.Repository, $"v1.7/Languages/{lang}/Keyed/TM_MegaUpdateUX.xml")).Root!;
+            Check.Equal(true, !string.IsNullOrWhiteSpace(uxRoot.Element("TM_Autocast_ToggleOnTip")?.Value), $"{lang} defines TM_Autocast_ToggleOnTip");
+            Check.Equal(true, !string.IsNullOrWhiteSpace(uxRoot.Element("TM_Autocast_ToggleOffTip")?.Value), $"{lang} defines TM_Autocast_ToggleOffTip");
+
+            foreach (string enFile in enV17KeyedFiles)
+            {
+                string fname = Path.GetFileName(enFile);
+                string locPath = Path.Combine(f.Repository, $"v1.7/Languages/{lang}/Keyed/{fname}");
+                Check.Equal(true, File.Exists(locPath), $"{lang} v1.7/Keyed/{fname} exists");
+                var enKeys = XDocument.Load(enFile).Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
+                var locKeys = XDocument.Load(locPath).Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
+                Check.Equal(0, enKeys.Except(locKeys).Count(), $"{lang} v1.7/Keyed/{fname} has full English key parity");
+            }
+
+            foreach (string enModFile in enRootModularFiles)
+            {
+                string fname = Path.GetFileName(enModFile);
+                string locPath = Path.Combine(f.Repository, $"Languages/{lang}/Keyed/{fname}");
+                Check.Equal(true, File.Exists(locPath), $"{lang} Languages/Keyed/{fname} exists");
+                var enKeys = XDocument.Load(enModFile).Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
+                var locKeys = XDocument.Load(locPath).Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
+                Check.Equal(0, enKeys.Except(locKeys).Count(), $"{lang} Languages/Keyed/{fname} has full English key parity");
+            }
+
+            foreach (string integFile in new[] { "GizmoFinder.xml", "WeaponSpecialization.xml" })
+            {
+                string integPath = Path.Combine(f.Repository, $"TorannMagic.Integrations/v1.7/Languages/{lang}/Keyed/{integFile}");
+                Check.Equal(true, File.Exists(integPath), $"{lang} Integrations Keyed/{integFile} exists");
+            }
+
+            if (lang != "English")
+            {
+                foreach (string relDef in ruV17DefFiles)
+                {
+                    string locDef = Path.Combine(f.Repository, $"v1.7/Languages/{lang}/DefInjected", relDef);
+                    Check.Equal(true, File.Exists(locDef), $"{lang} v1.7/DefInjected/{relDef} exists");
+                }
+                Check.Equal(true, File.Exists(Path.Combine(f.Repository, $"v1.7/Biotech/Languages/{lang}/DefInjected/XenotypeDef/TM_Xenotypes.xml")),
+                    $"{lang} Biotech TM_Xenotypes.xml exists");
+                Check.Equal(true, File.Exists(Path.Combine(f.Repository, $"v1.7/Anomaly/Languages/{lang}/DefInjected/RecipeDef/TM_AnomalyRecipes.xml")),
+                    $"{lang} Anomaly TM_AnomalyRecipes.xml exists");
+                Check.Equal(true, File.Exists(Path.Combine(f.Repository, $"v1.7/Odyssey/Languages/{lang}/Keyed/TM_StellarObservatory.xml")),
+                    $"{lang} Odyssey TM_StellarObservatory.xml exists");
+            }
+        }
+
+        var prevLang = LanguageDatabase.activeLanguage;
+        try
+        {
+            var jpLang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+            jpLang.folderName = "Japanese";
+            jpLang.keyedReplacements = new Dictionary<string, LoadedLanguage.KeyedReplacement>();
+            LanguageDatabase.activeLanguage = jpLang;
+            string jpOn = TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastTooltipText(true);
+            string jpOff = TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastTooltipText(false);
+            Check.Equal(true, jpOn.Contains("自動使用") && jpOff.Contains("自動使用"), "Japanese active language receives native 自動使用 tooltip text");
+        }
+        finally
+        {
+            LanguageDatabase.activeLanguage = prevLang;
+        }
+
+        UnityEngine.Rect normalBadge = TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBadgeRect(new UnityEngine.Rect(0f, 0f, 75f, 75f), false);
+        UnityEngine.Rect shrunkBadge = TorannMagic.Hud.TMAbilityBarOverlay.GetAutocastBadgeRect(new UnityEngine.Rect(0f, 0f, 36f, 36f), true);
+        Check.Equal(true, normalBadge.width >= 40f && normalBadge.height >= 15f, "Normal gizmo autocast button rect is clickable pill");
+        Check.Equal(true, shrunkBadge.width >= 13f && shrunkBadge.height >= 13f, "Shrunk gizmo autocast button rect is clickable icon");
+
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+        var (autoPawn, autoMagic, _) = GrimoireProgressionTests.PawnWithComps(true, false);
+        var manaNeed = (Need_Mana)RuntimeHelpers.GetUninitializedObject(typeof(Need_Mana));
+        TorannMagicDefOf.TM_Mana ??= new NeedDef { defName = "TM_Mana", label = "mana" };
+        manaNeed.def = TorannMagicDefOf.TM_Mana;
+        autoPawn.needs = (Pawn_NeedsTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_NeedsTracker));
+        GrimoireProgressionTests.Set(autoPawn.needs, "pawn", autoPawn);
+        GrimoireProgressionTests.Set(autoPawn.needs, "needs", new List<Need> { manaNeed });
+
+        var knowledge = new AbilityKnowledgeComp { parent = autoPawn };
+        autoPawn.AllComps.Add(knowledge);
+        var fireboltDef = TorannMagicDefOf.TM_Firebolt ?? new TMAbilityDef { defName = "TM_Firebolt", label = "firebolt" };
+        // Simulate a knowledge-learned power whose legacy .learned flag is false and .autocasting was null
+        var rawPower = autoMagic.MagicData.AllMagicPowers.FirstOrDefault(p => p?.abilityDef == fireboltDef);
+        if (rawPower == null)
+        {
+            rawPower = new MagicPower(new List<AbilityUser.AbilityDef> { fireboltDef });
+            autoMagic.MagicData.MagicPowersIF.Add(rawPower);
+        }
+        rawPower.learned = false;
+        rawPower.autocast = false;
+        rawPower.autocasting = null;
+        var kEntry = knowledge.GetOrCreate(SpellIds.Of(fireboltDef), 0);
+        kEntry.learned = true;
+        kEntry.autocast = false;
+
+        var resolveMagicMethod = typeof(TM_Action).GetMethod("ResolveGizmoAutocastMagicPower", BindingFlags.NonPublic | BindingFlags.Static)!;
+        var resolvedPower = (MagicPower?)resolveMagicMethod.Invoke(null, [autoPawn, autoMagic.MagicData, fireboltDef]);
+        Check.NotNull(resolvedPower, "ResolveGizmoAutocastMagicPower finds knowledge-learned power and hydrates autocasting");
+        Check.Equal(TorannMagic.Hud.TMGizmoBadgeKind.AutocastOff,
+            TorannMagic.Hud.TMAbilityBarOverlay.ClassifyBadge(autoPawn, fireboltDef, autoMagic, null, resolvedPower, null),
+            "Badge starts as AutocastOff");
+
+        kEntry.autocast = true;
+        Check.Equal(TorannMagic.Hud.TMGizmoBadgeKind.AutocastOn,
+            TorannMagic.Hud.TMAbilityBarOverlay.ClassifyBadge(autoPawn, fireboltDef, autoMagic, null, resolvedPower, null),
+            "Badge reflects AbilityKnowledgeComp autocast=true");
+
+        // 3. Verify Shadow Cloak, Veil of Shadows Fog_Shadows & Smoke Cloud BlindSmoke break and prevent turret targeting
+        var prevGame = Current.Game;
+        var prevShadowCloak = TorannMagicDefOf.TM_ShadowCloakHD;
+        var prevSlayerCloak = TorannMagicDefOf.TM_ShadowSlayerCloakHD;
+        var prevFogShadows = TorannMagicDefOf.Fog_Shadows;
+        try
+        {
+            TorannMagicDefOf.TM_ShadowCloakHD ??= new HediffDef { defName = "TM_ShadowCloakHD", hediffClass = typeof(HediffWithComps) };
+            TorannMagicDefOf.TM_ShadowSlayerCloakHD ??= new HediffDef { defName = "TM_ShadowSlayerCloakHD", hediffClass = typeof(HediffWithComps) };
+            if (TorannMagicDefOf.Fog_Shadows == null)
+            {
+                var fogDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                fogDef.defName = "Fog_Shadows";
+                fogDef.category = ThingCategory.Gas;
+                fogDef.altitudeLayer = AltitudeLayer.Gas;
+                fogDef.size = IntVec2.One;
+                TorannMagicDefOf.Fog_Shadows = fogDef;
+            }
+
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            var tm = new TickManager();
+            GrimoireProgressionTests.Set(tm, "ticksGameInt", 5000);
+            GrimoireProgressionTests.Set(Current.Game, "tickManager", tm);
+            GrimoireProgressionTests.Set(Current.Game, "uniqueIDsManager", new UniqueIDsManager());
+
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.info = new MapInfo { Size = new IntVec3(24, 1, 24) };
+            map.cellIndices = new CellIndices(map);
+            map.edificeGrid = new EdificeGrid(map);
+            map.thingGrid = new ThingGrid(map);
+            map.coverGrid = new CoverGrid(map);
+            map.gasGrid = new GasGrid(map);
+            map.mapPawns = new MapPawns(map);
+            GrimoireProgressionTests.Set(Current.Game, "maps", new List<Map> { map });
+
+            var playerFac = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true }, Name = "Colony", loadID = 1 };
+            var pirateFac = new Faction { def = new FactionDef { defName = "Pirate", permanentEnemy = true }, Name = "Pirates", loadID = 2 };
+            playerFac.SetRelation(new FactionRelation(pirateFac, FactionRelationKind.Hostile));
+            pirateFac.SetRelation(new FactionRelation(playerFac, FactionRelationKind.Hostile));
+
+            var (shadowPawn, _, _) = GrimoireProgressionTests.PawnWithComps(false, true);
+            shadowPawn.thingIDNumber = 77401;
+            GrimoireProgressionTests.Set(shadowPawn, "factionInt", playerFac);
+            GrimoireProgressionTests.Set(shadowPawn, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(shadowPawn, "positionInt", new IntVec3(12, 0, 5));
+            shadowPawn.def.size = IntVec2.One;
+            map.thingGrid.Register(shadowPawn);
+            ((IList<Pawn>)map.mapPawns.AllPawnsSpawned).Add(shadowPawn);
+
+            var turretDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            turretDef.defName = "Turret_MiniTurret_Test";
+            turretDef.size = IntVec2.One;
+            turretDef.category = ThingCategory.Building;
+            var turret = (Building_TurretGun)RuntimeHelpers.GetUninitializedObject(typeof(Building_TurretGun));
+            turret.def = turretDef;
+            turret.thingIDNumber = 77402;
+            GrimoireProgressionTests.Set(turret, "factionInt", pirateFac);
+            GrimoireProgressionTests.Set(turret, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(turret, "positionInt", new IntVec3(5, 0, 5));
+            GrimoireProgressionTests.Set(turret, "forcedTarget", LocalTargetInfo.Invalid);
+
+            // Baseline: unobstructed non-cloaked pawn is NOT dropped during turret warmup
+            LocalTargetInfo curTarget = new LocalTargetInfo(shadowPawn);
+            int warmupLeft = 90;
+            TorannMagicMod.TurretGunTick_StealthAndSmoke_Prefix(turret, ref curTarget, ref warmupLeft);
+            Check.Equal(true, curTarget.IsValid && curTarget.Thing == shadowPawn, "Unconcealed pawn remains targeted during turret warmup");
+            Check.Equal(90, warmupLeft, "Warmup ticks preserved when target is visible");
+
+            // Case A: Smoke Cloud deposits BlindSmoke between turret (5,0,5) and pawn (12,0,5) -> breaks lock & blocks CanSee
+            map.gasGrid.SetDirect(new IntVec3(8, 0, 5), 255u);
+            Check.Equal(true, new IntVec3(8, 0, 5).AnyGas(map, GasType.BlindSmoke), "BlindSmoke present on gasGrid");
+            bool canSee = true;
+            bool runOrig = TorannMagicMod.AttackTargetFinder_CanSee_Patch.Prefix(turret, shadowPawn, ref canSee);
+            Check.Equal(false, runOrig, "AttackTargetFinder.CanSee short-circuits for smoke-blocked turret");
+            Check.Equal(false, canSee, "Turret cannot see pawn through BlindSmoke");
+
+            TorannMagicMod.TurretGunTick_StealthAndSmoke_Prefix(turret, ref curTarget, ref warmupLeft);
+            Check.Equal(false, curTarget.IsValid, "Turret immediately drops warming-up target when Smoke Cloud blocks LOS");
+            Check.Equal(0, warmupLeft, "Turret resets burstWarmupTicksLeft on Smoke Cloud concealment");
+
+            // Clear gasGrid and test Case B: Fog_Shadows Thing on pawn cell (12,0,5) blocks BeginBurst & drops target
+            map.gasGrid = new GasGrid(map);
+            var fogThing = (Thing)RuntimeHelpers.GetUninitializedObject(typeof(Thing));
+            fogThing.def = TorannMagicDefOf.Fog_Shadows;
+            fogThing.thingIDNumber = 77403;
+            GrimoireProgressionTests.Set(fogThing, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(fogThing, "positionInt", new IntVec3(12, 0, 5));
+            map.thingGrid.Register(fogThing);
+
+            curTarget = new LocalTargetInfo(shadowPawn);
+            warmupLeft = 10;
+            bool allowBurst = TorannMagicMod.TurretGunBeginBurst_StealthAndSmoke_Prefix(turret, ref curTarget, ref warmupLeft);
+            Check.Equal(false, allowBurst, "BeginBurst aborted when target is inside Veil of Shadows Fog_Shadows");
+            Check.Equal(false, curTarget.IsValid, "BeginBurst clears currentTargetInt when concealed by Fog_Shadows");
+            map.thingGrid.Deregister(fogThing);
+
+            // Case C: TM_ShadowCloakHD hides pawn from IsHiddenFromTargeting, FindNearbyEnemy, AttackTargetFinder & active turret lock
+            GrimoireProgressionTests.Set(tm, "ticksGameInt", 5001);
+            var cloak = (HediffWithComps)RuntimeHelpers.GetUninitializedObject(typeof(HediffWithComps));
+            cloak.def = TorannMagicDefOf.TM_ShadowCloakHD;
+            cloak.pawn = shadowPawn;
+            cloak.comps = new List<HediffComp>();
+            shadowPawn.health.hediffSet.hediffs.Add(cloak);
+
+            bool isHidden = (bool)typeof(TorannMagicMod).GetMethod("IsHiddenFromTargeting", BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, [shadowPawn])!;
+            Check.Equal(true, isHidden, "TM_ShadowCloakHD marks Shadow pawn hidden from targeting");
+            Check.Equal(null, TM_Calc.FindNearbyEnemy(new IntVec3(5, 0, 5), map, pirateFac, 30f, 0f),
+                "FindNearbyEnemy skips Shadow-cloaked pawn");
+
+            curTarget = new LocalTargetInfo(shadowPawn);
+            warmupLeft = 45;
+            TorannMagicMod.TurretGunTick_StealthAndSmoke_Prefix(turret, ref curTarget, ref warmupLeft);
+            Check.Equal(false, curTarget.IsValid, "Turret drops active target lock when pawn enters TM_ShadowCloakHD");
+            Check.Equal(0, warmupLeft, "Turret resets warmup when pawn enters TM_ShadowCloakHD");
+
+            // Forced target (e.g. player-manned turret ordered explicitly) is respected
+            GrimoireProgressionTests.Set(turret, "forcedTarget", new LocalTargetInfo(shadowPawn));
+            curTarget = new LocalTargetInfo(shadowPawn);
+            warmupLeft = 30;
+            TorannMagicMod.TurretGunTick_StealthAndSmoke_Prefix(turret, ref curTarget, ref warmupLeft);
+            Check.Equal(true, curTarget.IsValid, "Explicit forcedTarget is not cleared by auto-target drop prefix");
+
+            // Also verify Projectile_SmokeCloud & Verb_VeilOfShadows pass postExplosionGasAmount=255 and null-safe Cantrip lookup
+            string smokeSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Projectile_SmokeCloud.cs"));
+            Check.Equal(true, smokeSrc.Contains("GasType.BlindSmoke, null, 255") && smokeSrc.Contains("compMagic?.MagicData?.MagicPowerSkill_Cantrips"),
+                "Projectile_SmokeCloud guards null Cantrips for Shadow casters and emits 255 BlindSmoke density");
+            string veilSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Verb_VeilOfShadows.cs"));
+            Check.Equal(true, veilSrc.Contains("GasType.BlindSmoke, null, 255") && veilSrc.Contains("RefreshPawnInvisibility"),
+                "Verb_VeilOfShadows emits 255 BlindSmoke density alongside Fog_Shadows and refreshes invisibility");
+        }
+        finally
+        {
+            Current.Game = prevGame;
+            TorannMagicDefOf.TM_ShadowCloakHD = prevShadowCloak;
+            TorannMagicDefOf.TM_ShadowSlayerCloakHD = prevSlayerCloak;
+            TorannMagicDefOf.Fog_Shadows = prevFogShadows;
+        }
+    }
+
+    private static void MulticlassCircleRitualInsightGemsAscensionCapAndClassicParity(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(NeedDefOf));
+        using var patch = new HealthCheckPatchScope();
+        using var uiPause = new SpiritRebirthRuntimeTests.UiPauseScope();
+
+        var oldGame = Current.Game;
+        var oldSettings = Settings.Instance;
+        bool oldFeature = ClassProgressionFeature.Enabled;
+        var oldProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToArray();
+        var oldDesignations = DefDatabase<DesignationDef>.AllDefsListForReading.ToArray();
+        var oldTraits = DefDatabase<TraitDef>.AllDefsListForReading.ToArray();
+        var oldThings = DefDatabase<ThingDef>.AllDefsListForReading.ToArray();
+        var oldAbilities = DefDatabase<TMAbilityDef>.AllDefsListForReading.Select(a => (a, a.abilityClass, a.shouldInitialize)).ToList();
+        var oldCustomClasses = TM_ClassUtility.CustomClasses?.ToList();
+        var oldGifted = TorannMagicDefOf.TM_Gifted;
+        var oldProdigy = TorannMagicDefOf.PhysicalProdigy;
+        var oldRawMagicyte = TorannMagicDefOf.RawMagicyte;
+
+        try
+        {
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            GrimoireProgressionTests.Set(game, "tickManager", new TickManager());
+            GrimoireProgressionTests.Set(game, "uniqueIDsManager", new UniqueIDsManager());
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.info = new MapInfo();
+            GrimoireProgressionTests.Set(map.info, "sizeInt", new IntVec3(30, 1, 30));
+            map.cellIndices = new CellIndices(map);
+            map.thingGrid = new ThingGrid(map);
+            map.listerThings = new ListerThings(ListerThingsUse.Global);
+            DefDatabase<DesignationDef>.Add(new DesignationDef { defName = "MulticlassBookDesignation" });
+            map.designationManager = new DesignationManager(map);
+            map.listerMergeables = new ListerMergeables(map);
+            map.reservationManager = new Verse.AI.ReservationManager(map);
+            map.physicalInteractionReservationManager = new PhysicalInteractionReservationManager();
+            GrimoireProgressionTests.Set(game, "maps", new List<Map> { map });
+            Current.Game = game;
+
+            var settings = new Settings();
+            Settings.Instance = settings;
+            Check.Equal(2, settings.maxClassesPerPawn, "Default maxClassesPerPawn is 2");
+            Check.Equal(2, MulticlassSystem.MaxClassesAllowed, "Default MulticlassSystem.MaxClassesAllowed is 2");
+
+            foreach (var (ab, _, _) in oldAbilities)
+            {
+                ab.abilityClass = typeof(AbilityUser.PawnAbility);
+                ab.shouldInitialize = true;
+            }
+            if (DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_BladePassage") == null)
+            {
+                var bp = f.AddAbility("TM_BladePassage");
+                bp.abilityClass = typeof(AbilityUser.PawnAbility);
+                bp.shouldInitialize = true;
+            }
+
+            TraitDef EnsureTrait(string name)
+            {
+                var td = DefDatabase<TraitDef>.GetNamedSilentFail(name);
+                if (td == null)
+                {
+                    td = new TraitDef { defName = name, degreeDatas = [new TraitDegreeData { degree = 0, label = name }] };
+                    DefDatabase<TraitDef>.Add(td);
+                }
+                else if (td.degreeDatas == null || td.degreeDatas.Count == 0)
+                {
+                    td.degreeDatas = [new TraitDegreeData { degree = 0, label = name }];
+                }
+                return td;
+            }
+
+            EnsureTrait("TM_VocationMage");
+            EnsureTrait("TM_VocationWarrior");
+            EnsureTrait("TM_VocationWarriorMage");
+            TorannMagicDefOf.TM_Gifted = EnsureTrait("TM_Gifted");
+            TorannMagicDefOf.PhysicalProdigy = EnsureTrait("PhysicalProdigy");
+            TorannMagicDefOf.InnerFire = EnsureTrait("InnerFire");
+            TorannMagicDefOf.Chronomancer = EnsureTrait("Chronomancer");
+            TorannMagicDefOf.Gladiator = EnsureTrait("Gladiator");
+            TorannMagicDefOf.Bladedancer = EnsureTrait("Bladedancer");
+
+            ThingDef RegisterItem(string name, int stackLimit = 75)
+            {
+                var existing = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                if (existing != null)
+                {
+                    existing.destroyable = true;
+                    existing.stackLimit = stackLimit;
+                    return existing;
+                }
+                var d = MakeBookDef(name);
+                d.stackLimit = stackLimit;
+                DefDatabase<ThingDef>.Add(d);
+                return d;
+            }
+
+            var rawMagDef = RegisterItem("RawMagicyte", 500);
+            TorannMagicDefOf.RawMagicyte = rawMagDef;
+            var gemMagicDef = RegisterItem("GemstoneOfInsight_Magic", 10);
+            var gemMightDef = RegisterItem("GemstoneOfInsight_Might", 10);
+            var tornFireDef = RegisterItem("Torn_BookOfInnerFire", 10);
+            var fullFireDef = RegisterItem("BookOfInnerFire", 10);
+            var masterFireDef = RegisterItem("TM_MasterTomeFire", 10);
+            var tornChronoDef = RegisterItem("Torn_BookOfChronomancer", 10);
+            var fullChronoDef = RegisterItem("BookOfChronomancer", 10);
+            var masterChronoDef = RegisterItem("TM_MasterTomeChronomancer", 10);
+            var bladeBookDef = RegisterItem("BookOfBladedancer", 10);
+            var gladBookDef = RegisterItem("BookOfGladiator", 10);
+
+            var xmlRoot = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/CustomDefs/TM_ClassDisciplines.xml")).Root!;
+            ClassDisciplineDef BuildProfileFromXml(string profId, TraitDef trait, string listName, ThingDef fBook, ThingDef aBook, ThingDef mBook)
+            {
+                var node = xmlRoot.Elements().Single(e => (string?)e.Element("profileId") == profId);
+                return new ClassDisciplineDef
+                {
+                    defName = "MulticlassTest_" + profId.Replace('.', '_'),
+                    profileId = profId,
+                    label = profId,
+                    domain = DisciplineDomain.Magic,
+                    legacyTrait = trait,
+                    magicPowerList = listName,
+                    foundationBook = fBook,
+                    adeptBook = aBook,
+                    adeptTrialId = node.Element("adeptTrialId")!.Value,
+                    masterBook = mBook,
+                    masterTrialId = node.Element("masterTrialId")!.Value,
+                    spells = node.Element("spells")!.Elements().Select(e => new DisciplineSpell
+                    {
+                        ability = DefDatabase<TMAbilityDef>.GetNamed(e.Element("ability")!.Value),
+                        stage = Enum.Parse<InitiationStage>(e.Element("stage")!.Value)
+                    }).ToList()
+                };
+            }
+
+            var fireProfile = BuildProfileFromXml("rwom.fire", TorannMagicDefOf.InnerFire, "magicPowerIF", tornFireDef, fullFireDef, masterFireDef);
+            var chronoProfile = BuildProfileFromXml("rwom.chronomancer", TorannMagicDefOf.Chronomancer, "magicPowerC", tornChronoDef, fullChronoDef, masterChronoDef);
+            DefDatabase<ClassDisciplineDef>.Clear();
+            DefDatabase<ClassDisciplineDef>.Add(fireProfile);
+            DefDatabase<ClassDisciplineDef>.Add(chronoProfile);
+            TM_ClassUtility.CustomClasses = [];
+
+            var playerFac = new Faction { def = new FactionDef { isPlayer = true } };
+            var circleDef = MakeBookDef("TestMulticlassMagicCircle");
+            circleDef.thingClass = typeof(Building_TMMagicCircle);
+            var circle = (Building_TMMagicCircle)RuntimeHelpers.GetUninitializedObject(typeof(Building_TMMagicCircle));
+            circle.def = circleDef;
+            GrimoireProgressionTests.Set(circle, "factionInt", playerFac);
+            GrimoireProgressionTests.Set(circle, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(circle, "positionInt", new IntVec3(10, 0, 10));
+            GrimoireProgressionTests.Set(circle, "mageList", new List<Pawn>());
+
+            (Pawn pawn, CompAbilityUserMagic magic, CompAbilityUserMight might, CompClassProgression prog) MakeBetaPawn(Vocation voc)
+            {
+                var p = GrimoireProgressionTests.PawnWithComps(true, true);
+                p.pawn.def.race.body = new BodyDef { corePart = new BodyPartRecord { def = new BodyPartDef { defName = "MulticlassCore", hitPoints = 40 } } };
+                p.pawn.mindState = new Verse.AI.Pawn_MindState(p.pawn);
+                GrimoireProgressionTests.Set(p.pawn, "factionInt", playerFac);
+                GrimoireProgressionTests.Set(p.pawn, "mapIndexOrState", (sbyte)0);
+                GrimoireProgressionTests.Set(p.pawn, "positionInt", new IntVec3(10, 0, 11));
+                p.pawn.inventory = new Pawn_InventoryTracker(p.pawn);
+                var prog = new CompClassProgression { parent = p.pawn };
+                p.pawn.AllComps.Add(prog);
+                Check.Equal(true, prog.BeginNewProgression(voc), "BeginNewProgression " + voc);
+                return (p.pawn, p.magic, p.might, prog);
+            }
+
+            // =========================================================================
+            // 1. Beta Mage + Mage via Magic Circle Ritual, Independent Adept Advancement & 1-Ascension Cap
+            // =========================================================================
+            ClassProgressionFeature.Enabled = true;
+            settings.newProgressionBeta = true;
+            settings.maxClassesPerPawn = 2;
+
+            var (mage1, magic1, _, prog1) = MakeBetaPawn(Vocation.Mage);
+            var fireBook1 = AddBookToInventory(mage1, tornFireDef, 1);
+            Check.Equal(true, ClassInitiation.CompleteBook(mage1, fireBook1), "Enroll Fire Foundation");
+            Check.Equal(1, MulticlassSystem.CountOwnedClasses(mage1), "1 owned Beta class initially");
+
+            var chronoBook1 = AddBookToInventory(mage1, tornChronoDef, 1);
+            var magStack1 = AddBookToInventory(mage1, rawMagDef, 49);
+
+            // Blocked at Foundation stage (requires Adept)
+            Check.Equal(false, MulticlassSystem.MeetsCircleExperienceGate(mage1, out _), "Circle ritual requires Adept stage");
+            Check.Equal(false, MulticlassSystem.TryPerformCircleRitual(mage1, circle, chronoBook1, "beta.magic:rwom.chronomancer"),
+                "Foundation pawn cannot awaken 2nd class at circle");
+            Check.Equal(1, chronoBook1.stackCount, "Book untouched when gate refuses");
+            Check.Equal(49, magStack1.stackCount, "Magicyte untouched when gate refuses");
+
+            // Advance Fire to Adept
+            var firePath1 = prog1.State.Find("rwom.fire");
+            firePath1.RecordCompletedTrial(fireProfile.adeptTrialId);
+            Check.Equal(true, prog1.State.TryAdvanceAfterTrial("rwom.fire", InitiationStage.Foundation, fireProfile.adeptTrialId), "Fire advances to Adept");
+            Check.Equal(true, MulticlassSystem.MeetsCircleExperienceGate(mage1, out _), "Adept pawn meets circle experience gate");
+
+            // Blocked with 49/50 Raw Magicyte
+            Check.Equal(false, MulticlassSystem.TryPerformCircleRitual(mage1, circle, chronoBook1, "beta.magic:rwom.chronomancer"),
+                "49 Raw Magicyte is insufficient for 50-cost same-domain ritual");
+            Check.Equal(1, chronoBook1.stackCount, "Book untouched on insufficient magicyte");
+
+            // Add 10 more Magicyte (split across 2 inventory stacks: 49 + 10 = 59) -> consumes 1 book + 50 magicyte, leaving 9!
+            var magStack2 = AddBookToInventory(mage1, rawMagDef, 10);
+            Check.Equal(true, MulticlassSystem.TryPerformCircleRitual(mage1, circle, chronoBook1, "beta.magic:rwom.chronomancer"),
+                "Adept Fire Mage awakens Chronomancer via Magic Circle across split Magicyte stacks");
+            Check.Equal(true, chronoBook1.Destroyed, "Chronomancer book consumed");
+            Check.Equal(9, mage1.inventory.innerContainer.Where(t => t.def == rawMagDef).Sum(t => t.stackCount),
+                "Exactly 50 Raw Magicyte consumed across split stacks (59 -> 9)");
+            Check.Equal(2, MulticlassSystem.CountOwnedClasses(mage1), "Mage now owns 2 Beta classes");
+            Check.NotNull(prog1.State.Find("rwom.chronomancer"), "Chronomancer discipline added");
+
+            // Both spell trees visible in ClassSpellAccess.ClassPowers
+            var classPowers1 = ClassSpellAccess.ClassPowers(mage1, magic1.MagicData);
+            Check.Equal(true, classPowers1.Any(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Firebolt)), "Fire spells remain in Grimoire");
+            Check.Equal(true, classPowers1.Any(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Prediction) && p.learned),
+                "Chronomancer Foundation spell learned & visible in Grimoire");
+
+            // Secondary Chronomancer advances independently to Adept & Master via books!
+            var chronoPath1 = prog1.State.Find("rwom.chronomancer");
+            chronoPath1.RecordCompletedTrial(chronoProfile.adeptTrialId);
+            var fullChronoBook = AddBookToInventory(mage1, fullChronoDef, 1);
+            Check.Equal(true, ClassInitiation.CanUseAdept(mage1, fullChronoBook, out _), "Multi-class Mage can use Adept book for 2nd discipline");
+            Check.Equal(true, ClassInitiation.CompleteBook(mage1, fullChronoBook), "Chronomancer advances to Adept via book");
+            Check.Equal(InitiationStage.Adept, chronoPath1.Stage, "Chronomancer is now Adept");
+
+            chronoPath1.RecordCompletedTrial(chronoProfile.masterTrialId);
+            var masterChronoBook = AddBookToInventory(mage1, masterChronoDef, 1);
+            Check.Equal(true, ClassInitiation.CompleteBook(mage1, masterChronoBook), "Chronomancer advances to Master via tome");
+            Check.Equal(InitiationStage.Master, chronoPath1.Stage, "Chronomancer is now Master");
+
+            // Advance Fire to Master & Ascended -> enforces 1-Ascension limit across all disciplines!
+            firePath1.RecordCompletedTrial(fireProfile.masterTrialId);
+            Check.Equal(true, prog1.State.TryAdvanceAfterTrial("rwom.fire", InitiationStage.Adept, fireProfile.masterTrialId), "Fire reaches Master");
+            firePath1.RecordCompletedTrial("rwom.fire.ascension");
+            Check.Equal(true, prog1.State.TryAdvanceAfterTrial("rwom.fire", InitiationStage.Master, "rwom.fire.ascension"), "Primary Fire ascends");
+            Check.Equal(true, prog1.State.HasAscendedDiscipline, "HasAscendedDiscipline is true");
+
+            chronoPath1.RecordCompletedTrial("rwom.chronomancer.ascension");
+            Check.Equal(false, prog1.State.TryAdvanceAfterTrial("rwom.chronomancer", InitiationStage.Master, "rwom.chronomancer.ascension"),
+                "Secondary Master discipline cannot ascend once 1 discipline is already Ascended");
+            Check.Equal(InitiationStage.Master, chronoPath1.Stage, "Secondary discipline stays capped at Master");
+            Check.Equal<string?>(null, ClassAscension.CandidateClassId(mage1), "ClassAscension offers no 2nd ascension");
+
+            // =========================================================================
+            // 2. Beta Cross-Domain Mage + Warrior via GemstoneOfInsight_Might + BookOfBladedancer & Save/Load
+            // =========================================================================
+            var (mage2, _, might2, prog2) = MakeBetaPawn(Vocation.Mage);
+            Check.Equal(true, ClassInitiation.CompleteBook(mage2, AddBookToInventory(mage2, tornFireDef, 1)), "Enroll Fire Foundation on mage2");
+
+            var sameGem = new ThingWithComps { def = gemMagicDef, stackCount = 1 };
+            Check.Equal(false, new CompUseEffect_GemOfInsight { parent = sameGem }.CanBeUsedBy(mage2).Accepted,
+                "Existing Mage cannot use GemstoneOfInsight_Magic");
+
+            var mightGem = new ThingWithComps { def = gemMightDef, stackCount = 1 };
+            var useMightGem = new CompUseEffect_GemOfInsight { parent = mightGem };
+            Check.Equal(true, useMightGem.CanBeUsedBy(mage2).Accepted, "Existing pure Mage CAN use GemstoneOfInsight_Might");
+            useMightGem.DoEffect(mage2);
+            Check.Equal(true, mightGem.Destroyed, "GemstoneOfInsight_Might consumed");
+            Check.Equal(true, mage2.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy), "PhysicalProdigy granted to Mage");
+
+            var bladeBook = AddBookToInventory(mage2, bladeBookDef, 1);
+            var learnBlade = new CompUseEffect_LearnMight { parent = bladeBook };
+            Check.Equal(true, learnBlade.CanBeUsedBy(mage2).Accepted, "Mage with PhysicalProdigy can read BookOfBladedancer");
+            learnBlade.DoEffect(mage2);
+            Check.Equal(Vocation.WarriorMage, prog2.State.Vocation, "Vocation upgraded to WarriorMage");
+            Check.Equal(false, mage2.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy), "PhysicalProdigy consumed upon learning Bladedancer");
+            Check.Equal(true, mage2.story.traits.HasTrait(DefDatabase<TraitDef>.GetNamed("TM_VocationWarriorMage")), "TM_VocationWarriorMage trait synced");
+            Check.NotNull(prog2.State.Find("rwom.fire"), "Fire discipline retained");
+            Check.NotNull(prog2.State.Find("rwom.bladedancer"), "Bladedancer discipline added");
+            Check.Equal(true, might2.MightData.MightPowersB.Any(p => p.learned), "Bladedancer foundation skill learned");
+
+            // At 2/2 cap, 3rd class is refused
+            Check.Equal(false, MulticlassSystem.MeetsCircleExperienceGate(mage2, out string capReason) || string.IsNullOrEmpty(capReason),
+                "2/2 pawn blocked at maxClassesPerPawn=2");
+
+            // Scribe round-trip preserves WarriorMage + both disciplines
+            var savedState = prog2.State;
+            string statePath = Path.Combine(f.WorkingDirectory, "multiclass-warriormage.xml");
+            try { Scribe.saver.InitSaving(statePath, "test"); Scribe_Deep.Look(ref savedState, "state"); Scribe.saver.FinalizeSaving(); }
+            finally { Scribe.ForceStop(); }
+            ClassProgressionState? loadedState = null;
+            try { Scribe.loader.InitLoading(statePath); Scribe_Deep.Look(ref loadedState, "state"); Scribe.loader.FinalizeLoading(); }
+            finally { Scribe.ForceStop(); }
+            Check.NotNull(loadedState, "Multi-class state loaded from XML");
+            Check.Equal(Vocation.WarriorMage, loadedState!.Vocation, "Saved Vocation.WarriorMage preserved");
+            Check.NotNull(loadedState.Find("rwom.fire"), "Saved Fire discipline preserved");
+            Check.NotNull(loadedState.Find("rwom.bladedancer"), "Saved Bladedancer discipline preserved");
+
+            // =========================================================================
+            // 3. Beta Warrior + Warrior Grimoire Might Aggregation (Gladiator + Bladedancer)
+            // =========================================================================
+            var (war1, _, warMight1, warProg1) = MakeBetaPawn(Vocation.Warrior);
+            var gladBook = AddBookToInventory(war1, gladBookDef, 1);
+            new CompUseEffect_LearnMight { parent = gladBook }.DoEffect(war1);
+            Check.NotNull(warProg1.State.Find("rwom.gladiator"), "Enroll Gladiator Foundation");
+            var gladPath = warProg1.State.Find("rwom.gladiator");
+            gladPath.RecordCompletedTrial("rwom.gladiator.relief");
+            Check.Equal(true, warProg1.State.TryAdvanceAfterTrial("rwom.gladiator", InitiationStage.Foundation, "rwom.gladiator.relief"),
+                "Gladiator reaches Adept");
+
+            AddBookToInventory(war1, rawMagDef, 50);
+            var warBladeBook = AddBookToInventory(war1, bladeBookDef, 1);
+            Check.Equal(true, MulticlassSystem.TryPerformCircleRitual(war1, circle, warBladeBook, "beta.martial:rwom.bladedancer", 0),
+                "Adept Gladiator awakens Bladedancer via Magic Circle");
+            warMight1.SetIsMightUser();
+
+            var grimoireWar = (Window_TMGrimoire)RuntimeHelpers.GetUninitializedObject(typeof(Window_TMGrimoire));
+            GrimoireProgressionTests.Set(grimoireWar, "pawn", war1);
+            GrimoireProgressionTests.Set(grimoireWar, "might", warMight1);
+            var mightGroup = (List<MightPower>)typeof(Window_TMGrimoire)
+                .GetMethod("GetMightClassGroup", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(grimoireWar, null)!;
+            Check.Equal(true, mightGroup.Any(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)),
+                "Grimoire displays Gladiator Sprint");
+            Check.Equal(true, mightGroup.Any(p => p.TMabilityDefs.Any(d => d.defName == "TM_BladeFocus")),
+                "Grimoire simultaneously displays Bladedancer Blade Focus");
+
+            // =========================================================================
+            // 4. Classic Mode Multi-Class (Level 10 Gate, Cross-Domain Cost, Grimoire Group & Reference Parity)
+            // =========================================================================
+            ClassProgressionFeature.Enabled = false;
+            settings.newProgressionBeta = false;
+            settings.maxClassesPerPawn = 3;
+
+            var classicBundle = GrimoireProgressionTests.PawnWithComps(true, true);
+            var classicPawn = classicBundle.pawn;
+            classicPawn.def.race.body = new BodyDef { corePart = new BodyPartRecord { def = new BodyPartDef { defName = "ClassicMulticlassCore", hitPoints = 40 } } };
+            GrimoireProgressionTests.Set(classicPawn, "factionInt", playerFac);
+            GrimoireProgressionTests.Set(classicPawn, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(classicPawn, "positionInt", new IntVec3(10, 0, 11));
+            classicPawn.inventory = new Pawn_InventoryTracker(classicPawn);
+            classicPawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.InnerFire));
+            classicBundle.magic.SetIsMagicUser();
+
+            // Single-trait reference parity
+            var singleGroup = TM_ClassGroups.GetMagicClassGroup(classicPawn, classicBundle.magic.MagicData);
+            Check.Same(classicBundle.magic.MagicData.MagicPowersIF, singleGroup, "Single Classic trait preserves exact list reference");
+
+            // Level 9 refused, Level 10 accepted
+            classicBundle.magic.MagicData.MagicUserLevel = 9;
+            var classicChronoBook = AddBookToInventory(classicPawn, tornChronoDef, 1);
+            AddBookToInventory(classicPawn, rawMagDef, 150);
+            Check.Equal(false, MulticlassSystem.TryPerformCircleRitual(classicPawn, circle, classicChronoBook, "classic.trait:Chronomancer"),
+                "Classic Level 9 pawn refused by Level 10 gate");
+
+            classicBundle.magic.MagicData.MagicUserLevel = 10;
+            Check.Equal(true, MulticlassSystem.TryPerformCircleRitual(classicPawn, circle, classicChronoBook, "classic.trait:Chronomancer"),
+                "Classic Level 10 Fire Mage awakens Chronomancer for 50 Raw Magicyte");
+            Check.Equal(true, classicPawn.story.traits.HasTrait(TorannMagicDefOf.Chronomancer), "Classic pawn gains Chronomancer trait");
+            Check.Equal(100, classicPawn.inventory.innerContainer.Where(t => t.def == rawMagDef).Sum(t => t.stackCount),
+                "Same-domain Classic ritual consumed 50 Raw Magicyte (150 -> 100)");
+
+            var multiMagicGroup = TM_ClassGroups.GetMagicClassGroup(classicPawn, classicBundle.magic.MagicData);
+            Check.Equal(true, multiMagicGroup.Any(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Firebolt)), "Classic Grimoire keeps Fire spells");
+            Check.Equal(true, multiMagicGroup.Any(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Prediction)), "Classic Grimoire includes Chronomancer spells");
+
+            // Cross-domain Classic ritual without Insight Gem costs 100 Raw Magicyte
+            var classicBladeBook = AddBookToInventory(classicPawn, bladeBookDef, 1);
+            Check.Equal(true, MulticlassSystem.TryPerformCircleRitual(classicPawn, circle, classicBladeBook, "classic.trait:Bladedancer"),
+                "Classic Mage awakens cross-domain Bladedancer for 100 Raw Magicyte without Insight Gem");
+            Check.Equal(true, classicPawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer), "Classic pawn gains Bladedancer trait");
+            Check.Equal(0, classicPawn.inventory.innerContainer.Where(t => t.def == rawMagDef).Sum(t => t.stackCount),
+                "Cross-domain Classic ritual without Insight Gem consumed remaining 100 Raw Magicyte");
+            Check.Equal(3, MulticlassSystem.CountOwnedClasses(classicPawn), "Classic pawn now owns 3 classes");
+        }
+        finally
+        {
+            Current.Game = oldGame;
+            Settings.Instance = oldSettings;
+            ClassProgressionFeature.Enabled = oldFeature;
+            TorannMagicDefOf.TM_Gifted = oldGifted;
+            TorannMagicDefOf.PhysicalProdigy = oldProdigy;
+            TorannMagicDefOf.RawMagicyte = oldRawMagicyte;
+            if (oldCustomClasses != null) TM_ClassUtility.CustomClasses = oldCustomClasses;
+            DefDatabase<DesignationDef>.Clear(); foreach (var d in oldDesignations) DefDatabase<DesignationDef>.Add(d);
+            DefDatabase<ClassDisciplineDef>.Clear(); foreach (var d in oldProfiles) DefDatabase<ClassDisciplineDef>.Add(d);
+            DefDatabase<TraitDef>.Clear(); foreach (var d in oldTraits) DefDatabase<TraitDef>.Add(d);
+            DefDatabase<ThingDef>.Clear(); foreach (var d in oldThings) DefDatabase<ThingDef>.Add(d);
+            foreach (var (ab, cls, init) in oldAbilities) { ab.abilityClass = cls; ab.shouldInitialize = init; }
+        }
+    }
+
+    private sealed class MockWeaponPolicy : ILoadReferenceable
+    {
+        public int id;
+        public string label = string.Empty;
+        public string GetUniqueLoadID() => "MockWeaponPolicy_" + id;
+    }
+
+    private sealed class MockAssignLink
+    {
+        public int zone;
+        public Pawn? colonist;
+        public int loadoutId;
+        public ApparelPolicy? outfit;
+    }
+
+    private sealed class MockWeaponPolicyGameComponent : GameComponent
+    {
+        public List<MockWeaponPolicy> AllPolicies = new();
+        public Dictionary<Pawn, MockWeaponPolicy> AssignedByPawn = new();
+        public Dictionary<int, MockWeaponPolicy> AssignedByThingId = new();
+        public List<MockAssignLink> AssignLinks = new();
+
+        public MockWeaponPolicyGameComponent(Game game) { }
+    }
+
+    private sealed class CompMockSidearmWeaponPolicy : ThingComp
+    {
+        public List<string> rememberedWeapons = new();
+        public MockWeaponPolicy? activeWeaponPolicy;
+        public int primaryMode;
+    }
+
+    private static void UndeadPolicyRetentionApparelModdedWeaponWorkAndDroppedGear(RuntimeFixture f)
+    {
+        var oldGame = Current.Game;
+        var oldUndeadTrait = TorannMagicDefOf.Undead;
+        var oldUndeadHd = TorannMagicDefOf.TM_UndeadHD;
+        try
+        {
+            UndeadPolicyRetention.ClearFallbackStore();
+
+            var undeadTrait = DefDatabase<TraitDef>.GetNamedSilentFail("Undead")
+                ?? new TraitDef { defName = "Undead", degreeDatas = [new TraitDegreeData { degree = 0, label = "undead" }] };
+            TorannMagicDefOf.Undead = undeadTrait;
+            var undeadHd = DefDatabase<HediffDef>.GetNamedSilentFail("TM_UndeadHD")
+                ?? new HediffDef { defName = "TM_UndeadHD", hediffClass = typeof(HediffWithComps) };
+            TorannMagicDefOf.TM_UndeadHD = undeadHd;
+
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Current.Game.components = new List<GameComponent>();
+
+            var outfitDb = (OutfitDatabase)RuntimeHelpers.GetUninitializedObject(typeof(OutfitDatabase));
+            var outfitsList = new List<ApparelPolicy>();
+            typeof(OutfitDatabase).GetField("outfits", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(outfitDb, outfitsList);
+            var anythingOutfit = new ApparelPolicy(1, "Anything") { filter = new ThingFilter() };
+            var undeadDefaultOutfit = new ApparelPolicy(67, "Undead") { filter = new ThingFilter() };
+            var customZombieArmor = new ApparelPolicy(3, "Zombie Heavy Armor") { filter = new ThingFilter() };
+            outfitsList.AddRange([anythingOutfit, undeadDefaultOutfit, customZombieArmor]);
+            Current.Game.outfitDatabase = outfitDb;
+
+            var retentionGc = new GameComponent_UndeadPolicyRetention(Current.Game);
+            var modWeaponGc = new MockWeaponPolicyGameComponent(Current.Game);
+            var meleePolicy = new MockWeaponPolicy { id = 10, label = "Zombie Breacher Melee" };
+            var defaultWeaponPolicy = new MockWeaponPolicy { id = 1, label = "Default Weapons" };
+            modWeaponGc.AllPolicies.AddRange([defaultWeaponPolicy, meleePolicy]);
+            Current.Game.components.Add(retentionGc);
+            Current.Game.components.Add(modWeaponGc);
+
+            var playerFac = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+            var zombie = GrimoireProgressionTests.PawnWithComps(false, false).pawn;
+            zombie.thingIDNumber = 7742;
+            GrimoireProgressionTests.Set(zombie, "factionInt", playerFac);
+            zombie.story.traits.allTraits.Add(new Trait(undeadTrait, 0, false));
+            zombie.health.hediffSet.hediffs.Add(new HediffWithComps { pawn = zombie, def = undeadHd });
+
+            zombie.outfits = new Pawn_OutfitTracker(zombie) { CurrentApparelPolicy = customZombieArmor };
+            zombie.playerSettings = (Pawn_PlayerSettings)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_PlayerSettings));
+            zombie.playerSettings.hostilityResponse = HostilityResponseMode.Ignore;
+
+            // Attach modded ThingComp (SimpleSidearms / CompWeaponPolicy equivalent)
+            var modComp = new CompMockSidearmWeaponPolicy
+            {
+                parent = zombie,
+                rememberedWeapons = ["MeleeWeapon_BreachAxe", "Gun_Autopistol"],
+                activeWeaponPolicy = meleePolicy,
+                primaryMode = 2
+            };
+            zombie.AllComps.Add(modComp);
+
+            // Register zombie in modded GameComponent dictionaries & BetterPawnControl-style AssignLink list
+            modWeaponGc.AssignedByPawn[zombie] = meleePolicy;
+            modWeaponGc.AssignedByThingId[zombie.thingIDNumber] = meleePolicy;
+            modWeaponGc.AssignLinks.Add(new MockAssignLink { zone = 0, colonist = zombie, loadoutId = 10, outfit = customZombieArmor });
+
+            // 1. Capture pre-death snapshot (runs in Pawn.Kill Prefix Priority.First)
+            UndeadPolicyRetention.CapturePreDeath(zombie);
+
+            // 2. Simulate what Pawn.Kill + third-party policy mods do on death:
+            //    - Remove zombie from modded weapon/loadout dictionaries & BPC AssignLinks
+            //    - Clear modded ThingComp weapon memory / active policy
+            //    - Overwrite outfit back to default "Anything" / "Undead" and reset hostilityResponse
+            modWeaponGc.AssignedByPawn.Remove(zombie);
+            modWeaponGc.AssignedByThingId.Remove(zombie.thingIDNumber);
+            modWeaponGc.AssignLinks.RemoveAll(l => l.colonist == zombie);
+            modComp.rememberedWeapons.Clear();
+            modComp.activeWeaponPolicy = defaultWeaponPolicy;
+            modComp.primaryMode = 0;
+            zombie.outfits.CurrentApparelPolicy = undeadDefaultOutfit;
+            zombie.playerSettings.hostilityResponse = HostilityResponseMode.Attack;
+
+            // 3. Re-animate zombie (Projectile_RaiseUndead -> RestoreOnReanimate)
+            UndeadPolicyRetention.RestoreOnReanimate(zombie, alreadyUndead: true);
+
+            Check.Same(customZombieArmor, zombie.outfits.CurrentApparelPolicy,
+                "Re-animated zombie retains its custom ApparelPolicy");
+            Check.Equal(HostilityResponseMode.Ignore, zombie.playerSettings.hostilityResponse,
+                "Re-animated zombie retains its pre-death HostilityResponseMode");
+            Check.Equal(true, modWeaponGc.AssignedByPawn.TryGetValue(zombie, out var restoredPawnPol) && ReferenceEquals(restoredPawnPol, meleePolicy),
+                "Re-animated zombie restores Pawn-keyed modded WeaponPolicy dictionary entry");
+            Check.Equal(true, modWeaponGc.AssignedByThingId.TryGetValue(zombie.thingIDNumber, out var restoredIdPol) && ReferenceEquals(restoredIdPol, meleePolicy),
+                "Re-animated zombie restores thingIDNumber-keyed modded WeaponPolicy dictionary entry");
+            Check.Equal(1, modWeaponGc.AssignLinks.Count(l => l.colonist == zombie && l.loadoutId == 10 && l.outfit == customZombieArmor),
+                "Re-animated zombie restores BetterPawnControl-style AssignLink entry");
+            Check.Equal(2, modComp.rememberedWeapons.Count,
+                "Re-animated zombie restores modded ThingComp weapon memory list");
+            Check.Same(meleePolicy, modComp.activeWeaponPolicy,
+                "Re-animated zombie restores modded ThingComp activeWeaponPolicy reference");
+            Check.Equal(2, modComp.primaryMode,
+                "Re-animated zombie restores modded ThingComp primary weapon mode");
+
+            // 4. Verify post-save/load resolution when transient LiveDict & LiveValue are null (simulating reload while zombie is a corpse!)
+            var snap = UndeadPolicyRetention.TryGetSnapshot(zombie)!;
+            Check.NotNull(snap, "Snapshot stored in GameComponent_UndeadPolicyRetention");
+            foreach (var rec in snap.ModDictRecords)
+            {
+                rec.LiveDict = null;
+                rec.LiveManager = null;
+                rec.LiveValue = null;
+            }
+            foreach (var crec in snap.ModCompRecords)
+                crec.LiveFieldSnapshots.Clear();
+
+            modWeaponGc.AssignedByPawn.Remove(zombie);
+            modWeaponGc.AssignedByThingId.Remove(zombie.thingIDNumber);
+            modComp.activeWeaponPolicy = null;
+            zombie.outfits.CurrentApparelPolicy = anythingOutfit;
+            snap.SavedOutfit = null; // Force ID/label lookup from OutfitDatabase
+
+            UndeadPolicyRetention.RestoreOnReanimate(zombie, alreadyUndead: true);
+
+            Check.Same(customZombieArmor, zombie.outfits.CurrentApparelPolicy,
+                "Post-load re-animation resolves ApparelPolicy from OutfitDatabase by id/label");
+            Check.Same(meleePolicy, modWeaponGc.AssignedByPawn[zombie],
+                "Post-load re-animation resolves modded WeaponPolicy from manager policy list by uniqueLoadID/id/label");
+            Check.Same(meleePolicy, modComp.activeWeaponPolicy,
+                "Post-load re-animation resolves modded ThingComp WeaponPolicy by uniqueLoadID/id/label");
+
+            // 5. Also verify explicit 'Anything' (DefaultOutfit) is preserved on an already-undead zombie!
+            zombie.outfits.CurrentApparelPolicy = anythingOutfit;
+            UndeadPolicyRetention.CapturePreDeath(zombie);
+            zombie.outfits.CurrentApparelPolicy = undeadDefaultOutfit;
+            UndeadPolicyRetention.RestoreOnReanimate(zombie, alreadyUndead: true);
+            Check.Same(anythingOutfit, zombie.outfits.CurrentApparelPolicy,
+                "Re-animated zombie explicitly assigned to DefaultOutfit ('Anything') keeps 'Anything'");
+        }
+        finally
+        {
+            UndeadPolicyRetention.ClearFallbackStore();
+            Current.Game = oldGame;
+            TorannMagicDefOf.Undead = oldUndeadTrait;
+            TorannMagicDefOf.TM_UndeadHD = oldUndeadHd;
+        }
+    }
+
+    private static void ClassicIconThemeToggleOverridesAndScribeDefaultNew(RuntimeFixture f)
+    {
+        var freshSettings = new Settings();
+        Check.Equal(false, freshSettings.useClassicAbilityIcons,
+            "New (Vanilla + RWoM) ability icons are enabled by default (useClassicAbilityIcons == false)");
+
+        // Verify classic candidate path resolution for standard UI/, FleshDevelopment/, Spells/ repoints, and UI/ repoints
+        Check.Equal("UI_Classic/firestorm", TMAbilityIconTheme.ResolveCandidateClassicPath("UI/firestorm"),
+            "Standard UI/<name> resolves to UI_Classic/<name>");
+        Check.Equal("UI_Classic/FleshDevelopment/01-devour-flesh", TMAbilityIconTheme.ResolveCandidateClassicPath("UI/FleshDevelopment/01-devour-flesh"),
+            "FleshDevelopment UI icon resolves to UI_Classic/FleshDevelopment/<name>");
+        Check.Equal("Spells/fireball4", TMAbilityIconTheme.ResolveCandidateClassicPath("UI/tm_fireball"),
+            "Repointed bespoke Fireball icon restores legacy Spells/fireball4 path");
+        Check.Equal("Spells/deathbolt", TMAbilityIconTheme.ResolveCandidateClassicPath("UI/tm_deathbolt"),
+            "Repointed bespoke Death Bolt icon restores legacy Spells/deathbolt path");
+        Check.Equal("UI_Classic/cleave", TMAbilityIconTheme.ResolveCandidateClassicPath("UI/tm_gladiatorsweep"),
+            "Repointed bespoke Gladiator Sweep icon restores legacy UI_Classic/cleave path");
+
+        // Verify UI_Classic directory exists on disk with all 300 extracted original PNGs
+        string classicDir = Path.Combine(f.Repository, "v1.7/Textures/UI_Classic");
+        Check.Equal(true, Directory.Exists(classicDir), "v1.7/Textures/UI_Classic exists");
+        int classicPngCount = Directory.GetFiles(classicDir, "*.png", SearchOption.AllDirectories).Length;
+        Check.Equal(true, classicPngCount >= 300, $"v1.7/Textures/UI_Classic contains {classicPngCount} original Old-style PNGs (>= 300)");
+
+        // Verify DisplayOptionsWindow.ApplyDefaultPreset resets useClassicAbilityIcons back to false
+        freshSettings.useClassicAbilityIcons = true;
+        SettingsHubDrawer.ApplyDefaultPreset(freshSettings);
+        Check.Equal(false, freshSettings.useClassicAbilityIcons,
+            "Default preset restores New (Vanilla + RWoM) ability icons");
+    }
+
+    private static void EightLanguageCompleteXmlAndKeyedParity(RuntimeFixture f)
+    {
+        string[] allLanguages =
+        [
+            "English",
+            "Russian",
+            "ChineseSimplified",
+            "Japanese",
+            "Spanish",
+            "Portuguese",
+            "PortugueseBrazilian",
+            "Ukrainian"
+        ];
+
+        string[] scanRoots =
+        [
+            Path.Combine(f.Repository, "Languages"),
+            Path.Combine(f.Repository, "v1.7/Languages"),
+            Path.Combine(f.Repository, "v1.7/Odyssey/Languages"),
+            Path.Combine(f.Repository, "v1.7/Biotech/Languages"),
+            Path.Combine(f.Repository, "v1.7/Anomaly/Languages"),
+            Path.Combine(f.Repository, "TorannMagic.Integrations/v1.7")
+        ];
+
+        int totalXmlChecked = 0;
+        foreach (string root in scanRoots)
+        {
+            if (!Directory.Exists(root)) continue;
+            foreach (string xmlFile in Directory.GetFiles(root, "*.xml", SearchOption.AllDirectories))
+            {
+                if (!xmlFile.Replace('\\', '/').Contains("/Languages/")) continue;
+                var doc = XDocument.Load(xmlFile);
+                Check.Equal("LanguageData", doc.Root!.Name.LocalName, $"Language XML root must be <LanguageData>: {xmlFile}");
+                var seen = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var el in doc.Root.Elements())
+                {
+                    Check.Equal(true, seen.Add(el.Name.LocalName),
+                        $"No duplicate XML tag <{el.Name.LocalName}> inside {xmlFile}");
+                }
+                totalXmlChecked++;
+            }
+        }
+        Check.Equal(true, totalXmlChecked >= 4800, $"Validated {totalXmlChecked} language XML files (>= 4800)");
+
+        HashSet<string> CollectCoreKeyed(string lang)
+        {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            string[] dirs =
+            [
+                Path.Combine(f.Repository, "Languages", lang, "Keyed"),
+                Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed"),
+                Path.Combine(f.Repository, "v1.7/Odyssey/Languages", lang, "Keyed"),
+                Path.Combine(f.Repository, "v1.7/Biotech/Languages", lang, "Keyed"),
+                Path.Combine(f.Repository, "v1.7/Anomaly/Languages", lang, "Keyed")
+            ];
+            foreach (string dir in dirs)
+            {
+                if (!Directory.Exists(dir)) continue;
+                foreach (string xf in Directory.GetFiles(dir, "*.xml", SearchOption.TopDirectoryOnly))
+                {
+                    var doc = XDocument.Load(xf);
+                    foreach (var el in doc.Root!.Elements())
+                        keys.Add(el.Name.LocalName);
+                }
+            }
+            return keys;
+        }
+
+        var masterKeys = CollectCoreKeyed("English");
+        masterKeys.UnionWith(CollectCoreKeyed("Russian"));
+        Check.Equal(true, masterKeys.Count >= 3860, $"Master Keyed set contains {masterKeys.Count} keys (>= 3860)");
+
+        foreach (string lang in allLanguages)
+        {
+            var langKeys = CollectCoreKeyed(lang);
+            var missing = masterKeys.Where(k => !langKeys.Contains(k)).ToList();
+            Check.Equal(0, missing.Count,
+                $"{lang} has 100% Core/v1.7/DLC Keyed parity (missing: {string.Join(", ", missing.Take(10))})");
+        }
+
+        foreach (string compat in new[] { "RoyaltyCompat", "ModernCCCompat" })
+        {
+            string compatLangRoot = Path.Combine(f.Repository, "TorannMagic.Integrations/v1.7", compat, "Languages");
+            var masterCompatKeys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (string refLang in new[] { "English", "Russian" })
+            {
+                string refDir = Path.Combine(compatLangRoot, refLang, "Keyed");
+                if (!Directory.Exists(refDir)) continue;
+                foreach (string xf in Directory.GetFiles(refDir, "*.xml"))
+                    foreach (var el in XDocument.Load(xf).Root!.Elements())
+                        masterCompatKeys.Add(el.Name.LocalName);
+            }
+            foreach (string lang in allLanguages)
+            {
+                string dir = Path.Combine(compatLangRoot, lang, "Keyed");
+                Check.Equal(true, Directory.Exists(dir), $"{compat} Keyed dir exists for {lang}");
+                var lk = new HashSet<string>(StringComparer.Ordinal);
+                foreach (string xf in Directory.GetFiles(dir, "*.xml"))
+                    foreach (var el in XDocument.Load(xf).Root!.Elements())
+                        lk.Add(el.Name.LocalName);
+                var missing = masterCompatKeys.Where(k => !lk.Contains(k)).ToList();
+                Check.Equal(0, missing.Count,
+                    $"{compat} {lang} has 100% Keyed parity (missing: {string.Join(", ", missing.Take(10))})");
+            }
         }
     }
 }

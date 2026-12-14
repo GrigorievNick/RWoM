@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReservoirCharge>貯蔵マナ: {0} / {1}</TM_ReservoirCharge>
+  <TM_ReservoirReserve>個人予備マナ: {0}</TM_ReservoirReserve>
+  <TM_ReservoirConvert>マゴ燃料を変換</TM_ReservoirConvert>
+  <TM_ReservoirConvertDesc>マゴ燃料から最大 {0} の貯蔵マナへ変換します。実際に受け入れられたチャージ分のみ燃料を消費します。</TM_ReservoirConvertDesc>
+  <TM_ReservoirReserveLabel>予備マナ保持率: {0}</TM_ReservoirReserveLabel>
+  <TM_ReservoirReserveDesc>魔術師がこのタンクにマナを充填する際、自身の手元に最低限残しておくマナの割合を設定します。</TM_ReservoirReserveDesc>
+  <TM_ReservoirChargeJob>タンクにマナを充填</TM_ReservoirChargeJob>
+  <TM_ReservoirUnavailable>個人予備マナを上回るマナを持つ行動可能な味方の魔術師が必要です。</TM_ReservoirUnavailable>
+  <TM_ReservoirFuelReserveLabel>保護マゴ燃料: {0}</TM_ReservoirFuelReserveLabel>
+  <TM_ReservoirFuelReserveDesc>一定量の燃料を通常の消費設備・変換・儀式から保護します。航行および生命維持装置はこの予備分を使用できます。生命維持によって予備燃料が使い果たされる場合があるため、帰還用の燃料を保証するものではありません。許可された生命維持用の変換で生成されたマナは通常どおり共有されます。</TM_ReservoirFuelReserveDesc>
+  <TM_ReservoirFuelReserveInspect>保護マゴ燃料: {0} / 通常消費可能分: {1}\n航行と生命維持は保護分を使用可能（帰還用燃料は保証されません）。</TM_ReservoirFuelReserveInspect>
+</LanguageData>

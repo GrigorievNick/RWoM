@@ -735,11 +735,11 @@ Nível 2: pode causar aprendizagem e inspiração social
 Nível 3: Pode causar inspiração heroica para praticar magia ou poder.</TM_Inspire_ver_desc>
   <TM_Inspire_pwr_desc>Aumenta a frequência com que o bardo vai tentar inspirar os colegas colonos.</TM_Inspire_pwr_desc>
   <TM_Lullaby_eff_desc>Reduz os custos do maná por berço em 8% por cada ponto de habilidade.</TM_Lullaby_eff_desc>
-  <TM_Lullaby_pwr_desc>Increases chance lullaby is effective by 10% per skill point.
-Level 0: 40%
-Level 1: 50%
-Level 2: 60%
-Level 3: 70%</TM_Lullaby_pwr_desc>
+  <TM_Lullaby_pwr_desc>Aumenta a chance de eficácia de Berço em 10% por ponto de habilidade.
+Nível 0: 40%
+Nível 1: 50%
+Nível 2: 60%
+Nível 3: 70%</TM_Lullaby_pwr_desc>
   <TM_Lullaby_ver_desc>O berço reduz a consciência dos peões que funcionam, mesmo que o berço resistisse.
 Nível 0: N/A
 Nível 1: -10% da consciência
@@ -1636,7 +1636,7 @@ Nível 0:0%
 Nível 1:15%
 Nível 2:30%
 Nível 3:45%</TM_Spite_ver_desc>
-  <TM_LifeSteal_pwr_desc>Melee attacks life steal 15% of the damage dealt; each skill level increases the amount by 2%</TM_LifeSteal_pwr_desc>
+  <TM_LifeSteal_pwr_desc>Ataques corpo a corpo roubam vida equivalente a 15% do dano causado; cada nível de habilidade aumenta esse valor em 2%.</TM_LifeSteal_pwr_desc>
   <TM_LifeSteal_eff_desc>Rouba resistência e gera ódio proporcional ao urônio aplicado.
 Nível 0:0%
 Nível 1:5%

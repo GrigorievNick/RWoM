@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcanePathway.roles.0.label>寻虚者</TM_ArcanePathway.roles.0.label>
+  <TM_ArcanePathway.roles.0.missingDesc>一名寻虚者</TM_ArcanePathway.roles.0.missingDesc>
+  <TM_ArcanePathway.roles.1.label>受启迪的天赋者</TM_ArcanePathway.roles.1.label>
+  <TM_ArcanePathway.roles.1.missingDesc>一名拥有魔法天赋特性且获得奥术之道灵感的殖民者</TM_ArcanePathway.roles.1.missingDesc>
+  <TM_ArcanePathway.roles.2.label>教诲师</TM_ArcanePathway.roles.2.label>
+  <TM_ArcanePathway.spectatorFilter.description>旁观者必须愿意观看这场仪式。</TM_ArcanePathway.spectatorFilter.description>
+  <TM_BestowMagic.roles.0.label>寻虚者</TM_BestowMagic.roles.0.label>
+  <TM_BestowMagic.roles.0.missingDesc>一名寻虚者</TM_BestowMagic.roles.0.missingDesc>
+  <TM_BestowMagic.roles.1.label>无天赋者</TM_BestowMagic.roles.1.label>
+  <TM_BestowMagic.roles.1.missingDesc>一名尚未拥有武技或魔法天赋的殖民者</TM_BestowMagic.roles.1.missingDesc>
+  <TM_BestowMagic.roles.2.label>教诲师</TM_BestowMagic.roles.2.label>
+  <TM_BestowMagic.spectatorFilter.description>旁观者必须愿意观看这场仪式。</TM_BestowMagic.spectatorFilter.description>
+  <TM_SeverMagic.roles.0.label>寻虚者</TM_SeverMagic.roles.0.label>
+  <TM_SeverMagic.roles.0.missingDesc>一名寻虚者</TM_SeverMagic.roles.0.missingDesc>
+  <TM_SeverMagic.roles.1.label>法师</TM_SeverMagic.roles.1.label>
+  <TM_SeverMagic.roles.1.missingDesc>一名法师</TM_SeverMagic.roles.1.missingDesc>
+  <TM_SeverMagic.roles.2.label>教诲师</TM_SeverMagic.roles.2.label>
+  <TM_SeverMagic.spectatorFilter.description>旁观者必须愿意观看这场仪式。</TM_SeverMagic.spectatorFilter.description>
+</LanguageData>

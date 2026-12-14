@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonic.label>tónico de aguante vigorizante</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>Un tónico marcial alquímico elaborado con esencia de pomana y polvo de magicita. Restaura al instante un 45% de aguante y aumenta su regeneración en +25% durante 8 horas sin riesgo de adicción.</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>elixir de chi de meridianos</TM_ChiElixir.label>
+  <TM_ChiElixir.description>Una infusión herbal arcana concebida para monjes y artistas marciales. Restaura de inmediato +35 de chi y +25% de aguante, otorgando +4 de esquiva cuerpo a cuerpo y -12% a los enfriamientos marciales durante 8 horas.</TM_ChiElixir.description>
+  <TM_PsiDraught.label>brebaje de enfoque psiónico</TM_PsiDraught.label>
+  <TM_PsiDraught.description>Un reluciente brebaje neuroarcano que restaura +40 de energía psiónica (y +20% de psifoco de Royalty con psienlace) mientras aumenta el poder psiónico y arcano en +15% durante 8 horas.</TM_PsiDraught.description>
+  <TM_BloodVessel.label>vial de sangre carmesí</TM_BloodVessel.label>
+  <TM_BloodVessel.description>Un vial arcano sellado herméticamente con vitalidad carmesí concentrada. Los magos de sangre pueden embotellar el exceso de Magia de sangre entre incursiones o elaborarlos alquímicamente; beber uno restaura +45 de Magia de sangre y +15% de maná al instante.</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>festín de pomana glaseada</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>Puré amargo de pomana caramelizado sobre calor arcano con ingredientes frescos hasta lograr un plato gourmet revitalizante. Aporta nutrición completa, el beneficio de humor de una comida suntuosa y restaura suavemente +12% de maná y +12% de aguante.</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>filacteria de liche</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>Un relicario de almas de obsidiana y oro grabado con runas nigrománticas de contención. Al vincularse a un liche de la colonia y cargarse con 100 de magicita sin refinar, intercepta cualquier destrucción letal y reconstruye el cuerpo del liche junto a la filacteria (enfriamiento de recarga de la matriz de alma: 3 días).</TM_LichPhylactery.description>
+</LanguageData>

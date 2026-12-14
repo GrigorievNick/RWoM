@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;[asker_nameFull], [asker_faction_leaderTitle] фракції [asker_faction_name], надіслав(-ла) нам повідомлення. Схоже, [siteFaction_pawnsPlural] облаштували неподалік форпост і погрожують напасти на поселення, якщо жителі [asker_faction_name] не віддадуть свої артефакти. Табір контролює [siteFaction_name].
+\n[asker_nameDef] просить нас усунути цих мерзенних розбійників — знищити їх або вигнати з форпосту. [asker_label] повідомляє, що [sitePart0_description].
+\nУ разі успіху [asker_label] надішле нам частину артефактів; [allRewardsDescriptions]</li>
+  </TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+    <li>questName-&gt;Арканні бандити [asker_nameDef]</li>
+    <li>questName-&gt;Табір арканних бандитів ([enemyFaction_pawnsPlural])</li>
+    <li>questName-&gt;Табір арканних бандитів</li>
+    <li>questName-&gt;Табір арканних налітників</li>
+    <li>questName-&gt;Знищити арканних бандитів</li>
+    <li>questName-&gt;Допомога [asker_nameDef] у захисті магічних артефактів</li>
+  </TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>Термін завдання минув: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>Термін завдання минув: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>Арканні бандити успішно викрали артефакти у фракції [asker_faction_name]. [asker_label] невдоволений(-а) вашою бездіяльністю.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>Арканні бандити успішно викрали артефакти у фракції [asker_faction_name]. [asker_label] невдоволений(-а) вами.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>Нагорода прибула</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>Нагороду доставлено</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>Ви розгромили арканних бандитів!
+
+Нагороду від [asker_faction_name] вже доставлено.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>Ви розгромили арканних бандитів!
+
+Винагороду від [asker_faction_name] вже доставлено.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>Завдання провалено: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>Завдання провалено: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>Після вашого невдалого штурму арканні бандити одразу перейшли в атаку й викрали кілька артефактів. [asker_label] розчарований(-а) вами.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>Після вашого невдалого нападу арканні бандити одразу перейшли в атаку й викрали кілька артефактів. [asker_label] розчарований(-а) вами.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>
+</LanguageData>

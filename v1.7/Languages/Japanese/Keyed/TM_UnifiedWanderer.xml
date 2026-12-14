@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ChooseUnifiedWanderer>ワンダラーを選択</TM_ChooseUnifiedWanderer>
+  <TM_ConfirmUnifiedWanderer>魔法戦士となり、初級呪文（キャントリップ）と野戦スキルの両方を鍛錬しますか？これによりクラス選択枠が確定します（書物は不要です）。</TM_ConfirmUnifiedWanderer>
+  <TM_WandererSurvey>中継地点を測量する</TM_WandererSurvey>
+  <TM_WandererSurveyInfo>12セル離れた中継地点を測量してから、任意の完全版クラス書物を学習してください。達人段階では24セル移動して測量を行い、達人の書を学習します。測量には自身の道が使用する各リソースを10%ずつ消費します。各書物からは6つのスキルが提示され、その中から2つを選択できます。</TM_WandererSurveyInfo>
+  <TM_WandererLessons>スキルを選択（残り{0}）</TM_WandererLessons>
+  <TM_BestowRecipientUnavailable>{0}はすでにこの素質を持っているか、クラスを選択済みです。</TM_BestowRecipientUnavailable>
+</LanguageData>

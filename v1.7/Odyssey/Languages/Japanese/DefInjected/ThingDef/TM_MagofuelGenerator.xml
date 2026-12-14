@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagofuelGenerator.label>マゴ燃料発電機</TM_MagofuelGenerator.label>
+  <TM_MagofuelGenerator.description>マゴ燃料を燃焼させて電力網に3000 Wを供給します。稼働中は1日あたり燃料3を消費し、毎秒6の熱を放出します。真空中でも稼働可能です。電源オフ、故障、切断、燃料切れの間は停止します。停止や移設を行ってもコア内の未燃焼燃料は保持されます。</TM_MagofuelGenerator.description>
+</LanguageData>

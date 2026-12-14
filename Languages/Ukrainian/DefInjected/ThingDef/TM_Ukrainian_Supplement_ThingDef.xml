@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BookOfArcanist.comps.1.useLabel>Читати</BookOfArcanist.comps.1.useLabel>
+  <BookOfBard.comps.1.useLabel>Читати</BookOfBard.comps.1.useLabel>
+  <BookOfBladedancer.comps.1.useLabel>Читати</BookOfBladedancer.comps.1.useLabel>
+  <BookOfDruid.comps.1.useLabel>Читати</BookOfDruid.comps.1.useLabel>
+  <BookOfGladiator.comps.1.useLabel>Читати</BookOfGladiator.comps.1.useLabel>
+  <BookOfHeartOfFrost.comps.1.useLabel>Читати</BookOfHeartOfFrost.comps.1.useLabel>
+  <BookOfInnerFire.comps.1.useLabel>Читати</BookOfInnerFire.comps.1.useLabel>
+  <BookOfNecromancer.comps.1.useLabel>Читати</BookOfNecromancer.comps.1.useLabel>
+  <BookOfPriest.comps.1.useLabel>Читати</BookOfPriest.comps.1.useLabel>
+  <BookOfQuestion.comps.1.useLabel>Читати</BookOfQuestion.comps.1.useLabel>
+  <BookOfRanger.comps.1.useLabel>Читати</BookOfRanger.comps.1.useLabel>
+  <BookOfSniper.comps.1.useLabel>Читати</BookOfSniper.comps.1.useLabel>
+  <BookOfStormBorn.comps.1.useLabel>Читати</BookOfStormBorn.comps.1.useLabel>
+  <BookOfSummoner.comps.1.useLabel>Читати</BookOfSummoner.comps.1.useLabel>
+  <BookOfValiant.comps.1.useLabel>Читати</BookOfValiant.comps.1.useLabel>
+  <GemstoneOfInsight_Magic.comps.1.useLabel>Використати</GemstoneOfInsight_Magic.comps.1.useLabel>
+  <GemstoneOfInsight_Might.comps.1.useLabel>Використати</GemstoneOfInsight_Might.comps.1.useLabel>
+  <Gun_Mark-IV.verbs.0.label>збройова система Mark-IV</Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.verbs.0.label>збройова система Mark-IV</Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label>збройова система Mark-IV</Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>збройова система Mark-IV</Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+  <Launcher_DefensePylon.verbs.0.label>точка енергетичного фокусу</Launcher_DefensePylon.verbs.0.label>
+  <Launcher_DefensePylon_I.verbs.0.label>точка енергетичного фокусу</Launcher_DefensePylon_I.verbs.0.label>
+  <Launcher_DefensePylon_II.verbs.0.label>точка енергетичного фокусу</Launcher_DefensePylon_II.verbs.0.label>
+  <Launcher_DefensePylon_III.verbs.0.label>точка енергетичного фокусу</Launcher_DefensePylon_III.verbs.0.label>
+  <Mote_Arcane.label>частинка</Mote_Arcane.label>
+  <Mote_ArcaneDaggers.label>частинка</Mote_ArcaneDaggers.label>
+  <Mote_Barrier.label>частинка</Mote_Barrier.label>
+  <Mote_BloodSquirt.label>частинка</Mote_BloodSquirt.label>
+  <Mote_Bolt.label>частинка</Mote_Bolt.label>
+  <Mote_CrossStrike.label>частинка</Mote_CrossStrike.label>
+  <Mote_Disease.label>частинка</Mote_Disease.label>
+  <Mote_DiseaseExplosion.label>частинка</Mote_DiseaseExplosion.label>
+  <Mote_Enchanting.label>частинка</Mote_Enchanting.label>
+  <Mote_Exclamation.label>частинка</Mote_Exclamation.label>
+  <Mote_Flame.label>частинка</Mote_Flame.label>
+  <Mote_ManaPuff.label>частинка</Mote_ManaPuff.label>
+  <Mote_MultiStrike.label>частинка</Mote_MultiStrike.label>
+  <Mote_Note.label>частинка</Mote_Note.label>
+  <Mote_Poison.label>частинка</Mote_Poison.label>
+  <Mote_PowerBeamBlue.label>частинка</Mote_PowerBeamBlue.label>
+  <Mote_PowerBeamGold.label>частинка</Mote_PowerBeamGold.label>
+  <Mote_Regen.label>частинка</Mote_Regen.label>
+  <Mote_ScreamMote.label>частинка</Mote_ScreamMote.label>
+  <Mote_Siphon.label>частинка</Mote_Siphon.label>
+  <Mote_Twinkle.label>частинка</Mote_Twinkle.label>
+  <Projectile_BlazingEnergy.label>палаюча енергія</Projectile_BlazingEnergy.label>
+  <Seer_FireRing.verbs.0.label>Перстень сили вогню</Seer_FireRing.verbs.0.label>
+  <Seer_IceRing.verbs.0.label>Перстень сили льоду</Seer_IceRing.verbs.0.label>
+  <Seer_LightningRing.verbs.0.label>Перстень сили блискавки</Seer_LightningRing.verbs.0.label>
+  <SkillOf_FightersFocus.comps.1.useLabel>Читати</SkillOf_FightersFocus.comps.1.useLabel>
+  <SkillOf_GearRepair.comps.1.useLabel>Читати</SkillOf_GearRepair.comps.1.useLabel>
+  <SkillOf_HeavyBlow.comps.1.useLabel>Читати</SkillOf_HeavyBlow.comps.1.useLabel>
+  <SkillOf_InnerHealing.comps.1.useLabel>Читати</SkillOf_InnerHealing.comps.1.useLabel>
+  <SkillOf_Sprint.comps.1.useLabel>Читати</SkillOf_Sprint.comps.1.useLabel>
+  <SkillOf_StrongBack.comps.1.useLabel>Читати</SkillOf_StrongBack.comps.1.useLabel>
+  <SkillOf_ThickSkin.comps.1.useLabel>Читати</SkillOf_ThickSkin.comps.1.useLabel>
+  <SpellOf_BattleHymn.comps.1.useLabel>Читати</SpellOf_BattleHymn.comps.1.useLabel>
+  <SpellOf_Blink.comps.1.useLabel>Читати</SpellOf_Blink.comps.1.useLabel>
+  <SpellOf_Blizzard.comps.1.useLabel>Читати</SpellOf_Blizzard.comps.1.useLabel>
+  <SpellOf_CauterizeWound.comps.1.useLabel>Читати</SpellOf_CauterizeWound.comps.1.useLabel>
+  <SpellOf_ChargeBattery.comps.1.useLabel>Читати</SpellOf_ChargeBattery.comps.1.useLabel>
+  <SpellOf_Cooler.comps.1.useLabel>Читати</SpellOf_Cooler.comps.1.useLabel>
+  <SpellOf_DryGround.comps.1.useLabel>Читати</SpellOf_DryGround.comps.1.useLabel>
+  <SpellOf_EMP.comps.1.useLabel>Читати</SpellOf_EMP.comps.1.useLabel>
+  <SpellOf_Extinguish.comps.1.useLabel>Читати</SpellOf_Extinguish.comps.1.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.1.useLabel>Читати</SpellOf_EyeOfTheStorm.comps.1.useLabel>
+  <SpellOf_FertileLands.comps.1.useLabel>Читати</SpellOf_FertileLands.comps.1.useLabel>
+  <SpellOf_Firestorm.comps.1.useLabel>Читати</SpellOf_Firestorm.comps.1.useLabel>
+  <SpellOf_FoldReality.comps.1.useLabel>Читати</SpellOf_FoldReality.comps.1.useLabel>
+  <SpellOf_Heal.comps.1.useLabel>Читати</SpellOf_Heal.comps.1.useLabel>
+  <SpellOf_Heater.comps.1.useLabel>Читати</SpellOf_Heater.comps.1.useLabel>
+  <SpellOf_HolyWrath.comps.1.useLabel>Читати</SpellOf_HolyWrath.comps.1.useLabel>
+  <SpellOf_LichForm.comps.1.useLabel>Читати</SpellOf_LichForm.comps.1.useLabel>
+  <SpellOf_ManaShield.comps.1.useLabel>Читати</SpellOf_ManaShield.comps.1.useLabel>
+  <SpellOf_PowerNode.comps.1.useLabel>Читати</SpellOf_PowerNode.comps.1.useLabel>
+  <SpellOf_Rain.comps.1.useLabel>Читати</SpellOf_Rain.comps.1.useLabel>
+  <SpellOf_RegrowLimb.comps.1.useLabel>Читати</SpellOf_RegrowLimb.comps.1.useLabel>
+  <SpellOf_Resurrection.comps.1.useLabel>Читати</SpellOf_Resurrection.comps.1.useLabel>
+  <SpellOf_SiphonMana.comps.1.useLabel>Читати</SpellOf_SiphonMana.comps.1.useLabel>
+  <SpellOf_SmokeCloud.comps.1.useLabel>Читати</SpellOf_SmokeCloud.comps.1.useLabel>
+  <SpellOf_SpellMending.comps.1.useLabel>Читати</SpellOf_SpellMending.comps.1.useLabel>
+  <SpellOf_SummonMinion.comps.1.useLabel>Читати</SpellOf_SummonMinion.comps.1.useLabel>
+  <SpellOf_SummonPoppi.comps.1.useLabel>Читати</SpellOf_SummonPoppi.comps.1.useLabel>
+  <SpellOf_Sunlight.comps.1.useLabel>Читати</SpellOf_Sunlight.comps.1.useLabel>
+  <SpellOf_Teleport.comps.1.useLabel>Читати</SpellOf_Teleport.comps.1.useLabel>
+  <SpellOf_TransferMana.comps.1.useLabel>Читати</SpellOf_TransferMana.comps.1.useLabel>
+  <SpellOf_WetGround.comps.1.useLabel>Читати</SpellOf_WetGround.comps.1.useLabel>
+  <TM_AcademySeal.description>Захищені чарами двері. Призначте поселенця розшифрувати печатку перед тим, як зайти. Перерваний поступ зберігається. Двері та навколишні захищені стіни неможливо зруйнувати. Вміст за дверима не поновлюється.</TM_AcademySeal.description>
+  <TM_AcademySeal.label>запечатані двері академії</TM_AcademySeal.label>
+  <TM_AcademyWardWall.description>Опорна стіна під захистом охоронних чарів академії. Зачарування унеможливлює її розбирання чи пошкодження. Досліджуйте академію крізь запечатані двері.</TM_AcademyWardWall.description>
+  <TM_AcademyWardWall.label>захищена чарами стіна академії</TM_AcademyWardWall.label>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>Використати: {0_label}</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.li.useLabel>Використати осколок вилучення</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_OrbOfEternal.li.useLabel>Активувати Сферу Вічного</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_BlazingPowerStaff.verbs.0.label>Посох палаючої сили</TM_BlazingPowerStaff.verbs.0.label>
+  <TM_CombatManual.description>Посібник, що описує різноманітні бойові прийоми та техніки.</TM_CombatManual.description>
+  <TM_CombatManual.label>бойовий посібник</TM_CombatManual.label>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>Розлам</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_Decimation.li.enchantedAction.actionLabel>Розкол</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_DefenderStaff.verbs.0.label>Посох захисника</TM_DefenderStaff.verbs.0.label>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>Отрута</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.li.enchantedAction.actionLabel>Отрута</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonR.meatLabel>демонічна плоть</TM_DemonR.meatLabel>
+  <TM_DemonR.race.meatLabel>демонічна плоть</TM_DemonR.race.meatLabel>
+  <TM_Dire_WolfR.meatLabel>вовчатина</TM_Dire_WolfR.meatLabel>
+  <TM_Dire_WolfR.race.meatLabel>вовчатина</TM_Dire_WolfR.race.meatLabel>
+  <TM_DiscipleHood.description>Прикрашений символами й сигілами, які мають глибоке значення на обраному шляху учня, цей каптур стає полотном сакрального мистецтва. Кожен стібок оповідає про пройдені випробування, здобуту мудрість і невпинний шлях до вищого розуміння. Каптур слугує не лише фізичним покриттям, а й метафізичним бар'єром, що захищає учня від мирської суєти.
+
+Каптур учня зачарований і надає додаткові переваги навченим магам і бійцям:
+Макс. енергія: +25%
+Відновлення енергії: +5%
+Витрати енергії: -5%
+Приріст досвіду класу: +10%
+Опір магії: +15%</TM_DiscipleHood.description>
+  <TM_DiscipleHood.label>Каптур учня</TM_DiscipleHood.label>
+  <TM_DiscipleRobe.description>Убрання ревного послідовника — цей стрій із безліччю кишень, сумок і ременів дає змогу учневі бути готовим до будь-якої ситуації. Ті, хто носить робу учня, цінують захист і пристосовуваність.
+
+Роба учня зачарована й надає додаткові переваги навченим магам і бійцям:
+Макс. енергія: +20%
+Відновлення енергії: +5%
+Витрати енергії: -5%
+Приріст досвіду класу: +10%
+Опір магії: +30%</TM_DiscipleRobe.description>
+  <TM_DiscipleRobe.label>Роба учня</TM_DiscipleRobe.label>
+  <TM_DragonSlayer.description>Цей шедевр ковальської майстерності й витривалості поєднує багатошарові пластини поверх броньованої сітки, забезпечуючи неперевершений захист. Блискучі заклепки та зубчасті грані утворюють візерунок, що нагадує ефірне полум'я навколо безстрашного воїна. Викувані в горнилі небезпек, лати вбивці драконів є символом непокори лускатим тиранам, які затьмарюють небо, і механічним потворам, що плюндрують землю. Наповнений чарами обладунок випромінює магічну міць, яка веде воїна до перемоги крізь вогонь і ікла.
+
+Лати вбивці драконів зачаровані й надають додаткові переваги навченим магам і бійцям:
+Макс. енергія: +30
+Відновлення енергії: +20%
+Перезаряджання здібностей: -20%
+Витрати енергії: -20%
+Опір магії: +30%
+Шкода здібностей: +30%</TM_DragonSlayer.description>
+  <TM_DragonSlayer.label>Лати вбивці драконів</TM_DragonSlayer.label>
+  <TM_Earth_ElementalR.meatLabel>стихійний пил</TM_Earth_ElementalR.meatLabel>
+  <TM_Earth_ElementalR.race.meatLabel>стихійний пил</TM_Earth_ElementalR.race.meatLabel>
+  <TM_ElephantBow.verbs.0.label>Лук зі слонової кістки</TM_ElephantBow.verbs.0.label>
+  <TM_FireWand.verbs.0.label>Жезл вогню</TM_FireWand.verbs.0.label>
+  <TM_Fire_ElementalR.meatLabel>стихійний пил</TM_Fire_ElementalR.meatLabel>
+  <TM_Fire_ElementalR.race.meatLabel>стихійний пил</TM_Fire_ElementalR.race.meatLabel>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>Дарувати міць</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>Дарувати міць</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GreaterEarth_ElementalR.meatLabel>стихійний пил</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_GreaterEarth_ElementalR.race.meatLabel>стихійний пил</TM_GreaterEarth_ElementalR.race.meatLabel>
+  <TM_GreaterFire_ElementalR.meatLabel>стихійний пил</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.race.meatLabel>стихійний пил</TM_GreaterFire_ElementalR.race.meatLabel>
+  <TM_GreaterMinionR.meatLabel>таємниче м'ясо</TM_GreaterMinionR.meatLabel>
+  <TM_GreaterMinionR.race.meatLabel>таємниче м'ясо</TM_GreaterMinionR.race.meatLabel>
+  <TM_GreaterWind_ElementalR.meatLabel>стихійний пил</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_GreaterWind_ElementalR.race.meatLabel>стихійний пил</TM_GreaterWind_ElementalR.race.meatLabel>
+  <TM_Greater_SentinelR.meatLabel>кам'яна плоть</TM_Greater_SentinelR.meatLabel>
+  <TM_Greater_SentinelR.race.meatLabel>кам'яна плоть</TM_Greater_SentinelR.race.meatLabel>
+  <TM_Grimoire.description>Книга, що розкриває таїнства магії. Такі томи допомагають читачеві опанувати арканні сили.</TM_Grimoire.description>
+  <TM_Grimoire.label>гримуар</TM_Grimoire.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>тіньовий болт</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>вогняний цвіт</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>крижаний цвіт</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>палаюча енергія</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+  <TM_HoodOfProtection.description>Простий каптур, що посилює як магічний, так і звичайний захист. Насичення тканини чарами ще до пошиття забезпечує вищу ефективність зачарування.
+
+Каптур захисту зачарований і надає додаткові переваги навченим магам і бійцям:
+Опір магії: +10%</TM_HoodOfProtection.description>
+  <TM_HoodOfProtection.label>Каптур захисту</TM_HoodOfProtection.label>
+  <TM_IceWand.verbs.0.label>Жезл льоду</TM_IceWand.verbs.0.label>
+  <TM_LesserDemonR.meatLabel>демонічна плоть</TM_LesserDemonR.meatLabel>
+  <TM_LesserDemonR.race.meatLabel>демонічна плоть</TM_LesserDemonR.race.meatLabel>
+  <TM_LesserEarth_ElementalR.meatLabel>стихійний пил</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_LesserEarth_ElementalR.race.meatLabel>стихійний пил</TM_LesserEarth_ElementalR.race.meatLabel>
+  <TM_LesserFire_ElementalR.meatLabel>стихійний пил</TM_LesserFire_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.race.meatLabel>стихійний пил</TM_LesserFire_ElementalR.race.meatLabel>
+  <TM_LesserWind_ElementalR.meatLabel>стихійний пил</TM_LesserWind_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.race.meatLabel>стихійний пил</TM_LesserWind_ElementalR.race.meatLabel>
+  <TM_Lesser_SentinelR.meatLabel>кам'яна плоть</TM_Lesser_SentinelR.meatLabel>
+  <TM_Lesser_SentinelR.race.meatLabel>кам'яна плоть</TM_Lesser_SentinelR.race.meatLabel>
+  <TM_LightningWand.verbs.0.label>Жезл блискавки</TM_LightningWand.verbs.0.label>
+  <TM_MageTowerEntrance.description>Захищений чарами перехід між поверхами вежі. Використовуйте його для переміщення людей або припасів. Його неможливо розібрати.</TM_MageTowerEntrance.description>
+  <TM_MageTowerEntrance.label>вхід до вежі мага</TM_MageTowerEntrance.label>
+  <TM_MageTowerExit.description>Перехід назад на попередній поверх або у двір. Скористайтеся меню подорожі, щоб забрати із собою людей і припаси.</TM_MageTowerExit.description>
+  <TM_MageTowerExit.label>зворотні сходи</TM_MageTowerExit.label>
+  <TM_MageTowerLibraryStair.description>Захищений печаткою перехід до бібліотеки вежі. Призначте поселенця розшифрувати печатку, щоб відкрити шлях; перерваний поступ зберігається. Розібрати перехід неможливо.</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerLibraryStair.label>запечатані сходи до бібліотеки</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerServiceStair.description>Архів відкрив перехід до кухонь. На службовому поверсі досі чатують двоє ворожих кам'яних слуг. Підготуйте загін перед входом; зворотний перехід залишається відкритим.</TM_MageTowerServiceStair.description>
+  <TM_MageTowerServiceStair.label>службові сходи</TM_MageTowerServiceStair.label>
+  <TM_MantleOfProtection.description>Вільна мантія-накидка, яку носять поверх іншого одягу задля додаткового захисту від негоди й небезпек. Мантія захисту насичена охоронними рунами, що зміцнюють її оборону, а вплетені в тканину під час пошиття арканні самоцвіти надають їй неперевершеної сили чарів.
+
+Цей плащ зачарований і надає додаткові переваги навченим магам:
+Приріст досвіду класу: +20%
+Опір магії: +30%</TM_MantleOfProtection.description>
+  <TM_MantleOfProtection.label>Мантія захисту</TM_MantleOfProtection.label>
+  <TM_MinionR.meatLabel>таємниче м'ясо</TM_MinionR.meatLabel>
+  <TM_MinionR.race.meatLabel>таємниче м'ясо</TM_MinionR.race.meatLabel>
+  <TM_Necromancer_Body.description>Це темне містичне вбрання створене з похмурою вишуканістю, поєднуючи кістяні мотиви й тіньові чари, щоб одночасно захищати носія та слугувати провідником нечестивих сил некроманта. Саван женця душ свідчить про владу некроманта над силами смерті й огортає його зловісною аурою. Хоча носити саван може будь-хто, його особливі властивості посилюють контроль некроманта над нежиттю.
+
+Некроманти черпають додаткову міць із символізму цього темного вбрання:
+Макс. енергія: +40
+Відновлення енергії: +30%
+Арканна потужність: +30%
+
+Саван нежиті: зменшує витрати на утримання нежиті на 30% для цього некроманта та підвищує швидкість руху й силу атаки нежиті поблизу на 15%</TM_Necromancer_Body.description>
+  <TM_Necromancer_Body.label>Саван женця душ</TM_Necromancer_Body.label>
+  <TM_Necromancer_Hood.description>Це зловісне вбрання виткане з тіньових тканин і просякнуте темними чарами, приховуючи обличчя некроманта під покровом тканини й кістки. Каптур женця душ не лише захищає носія від сторонніх поглядів, а й уособлює зв'язок некроманта з потойбіччям. Його моторошна аура пасує тим, хто приборкує сили нежиті та крокує шляхами некромантії.
+
+Некроманти черпають додаткову міць із символізму цього предмета:
+Макс. енергія: +20
+Відновлення енергії: +5%
+
+Саван нежиті: зменшує витрати на утримання нежиті на 20% для цього некроманта та підвищує швидкість руху й силу атаки нежиті поблизу на 10%</TM_Necromancer_Hood.description>
+  <TM_Necromancer_Hood.label>Каптур женця душ</TM_Necromancer_Hood.label>
+  <TM_Necromancer_Mask.description>Створена з моторошною витонченістю, ця тривожна маска поєднує темні матеріали й арканні символи, ховаючи обличчя некроманта за примарним ликом. Її зловісна аура ідеально пасує тим, хто володарює над силами нежиті.
+
+Некроманти черпають додаткову міць із символізму цього предмета:
+Макс. енергія: +10
+Відновлення енергії: +5%
+
+Саван нежиті: зменшує витрати на утримання нежиті на 10% для цього некроманта та підвищує швидкість руху й силу атаки нежиті поблизу на 5%</TM_Necromancer_Mask.description>
+  <TM_Necromancer_Mask.label>Маска женця душ</TM_Necromancer_Mask.label>
+  <TM_PistolSpec_Base0.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base0.verbs.0.label>
+  <TM_PistolSpec_Base1.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base1.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base10.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base11.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base11.verbs.0.label>
+  <TM_PistolSpec_Base11.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base12.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base12.verbs.0.label>
+  <TM_PistolSpec_Base12.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base13.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base13.verbs.0.label>
+  <TM_PistolSpec_Base13.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base14.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base14.verbs.0.label>
+  <TM_PistolSpec_Base14.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base15.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base15.verbs.0.label>
+  <TM_PistolSpec_Base15.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base16.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base16.verbs.0.label>
+  <TM_PistolSpec_Base16.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base17.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base17.verbs.0.label>
+  <TM_PistolSpec_Base17.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base18.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base18.verbs.0.label>
+  <TM_PistolSpec_Base18.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base19.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base19.verbs.0.label>
+  <TM_PistolSpec_Base19.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base2.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base2.verbs.0.label>
+  <TM_PistolSpec_Base2.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base3.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base3.verbs.0.label>
+  <TM_PistolSpec_Base3.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base4.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base4.verbs.0.label>
+  <TM_PistolSpec_Base4.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base5.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base5.verbs.0.label>
+  <TM_PistolSpec_Base5.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base6.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base6.verbs.0.label>
+  <TM_PistolSpec_Base6.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base7.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base7.verbs.0.label>
+  <TM_PistolSpec_Base7.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base8.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base8.verbs.0.label>
+  <TM_PistolSpec_Base8.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base9.verbs.0.label>пістолет фахівця</TM_PistolSpec_Base9.verbs.0.label>
+  <TM_PistolSpec_Base9.verbs.Verb_Shoot.label>пістолет фахівця</TM_PistolSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base0.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base0.verbs.0.label>
+  <TM_RifleSpec_Base1.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base1.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base10.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base11.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base11.verbs.0.label>
+  <TM_RifleSpec_Base11.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base12.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base12.verbs.0.label>
+  <TM_RifleSpec_Base12.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base13.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base13.verbs.0.label>
+  <TM_RifleSpec_Base13.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base14.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base14.verbs.0.label>
+  <TM_RifleSpec_Base14.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base15.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base15.verbs.0.label>
+  <TM_RifleSpec_Base15.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base16.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base16.verbs.0.label>
+  <TM_RifleSpec_Base16.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base17.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base17.verbs.0.label>
+  <TM_RifleSpec_Base17.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base18.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base18.verbs.0.label>
+  <TM_RifleSpec_Base18.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base19.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base19.verbs.0.label>
+  <TM_RifleSpec_Base19.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base2.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base2.verbs.0.label>
+  <TM_RifleSpec_Base2.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base3.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base3.verbs.0.label>
+  <TM_RifleSpec_Base3.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base4.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base4.verbs.0.label>
+  <TM_RifleSpec_Base4.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base5.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base5.verbs.0.label>
+  <TM_RifleSpec_Base5.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base6.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base6.verbs.0.label>
+  <TM_RifleSpec_Base6.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base7.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base7.verbs.0.label>
+  <TM_RifleSpec_Base7.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base8.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base8.verbs.0.label>
+  <TM_RifleSpec_Base8.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base9.verbs.0.label>гвинтівка фахівця</TM_RifleSpec_Base9.verbs.0.label>
+  <TM_RifleSpec_Base9.verbs.Verb_Shoot.label>гвинтівка фахівця</TM_RifleSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>Стрімкість</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>Прудкість</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_SagesMask.description>Ця маска — захопливе поєднання таємничості й мудрості, ретельно створене, щоб приховати обличчя носія. Тонкі лінії, вигравіювані на її поверхні, сплітаються в химерний танець прадавніх символів, утворюючи лик мудрості та сили. Такі маски приглушують фізичні відчуття власника, даруючи підвищену зосередженість і концентрацію.
+
+Маска безтурботності зачарована й надає додаткові переваги навченим магам і бійцям:
+Витрати енергії: -10%
+Відновлення енергії: +10%
+Приріст досвіду класу: +10%
+Арканна потужність: +10%</TM_SagesMask.description>
+  <TM_SagesMask.label>Маска безтурботності</TM_SagesMask.label>
+  <TM_SentinelR.meatLabel>кам'яна плоть</TM_SentinelR.meatLabel>
+  <TM_SentinelR.race.meatLabel>кам'яна плоть</TM_SentinelR.race.meatLabel>
+  <TM_ShotgunSpec_Base0.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base0.verbs.0.label>
+  <TM_ShotgunSpec_Base1.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base1.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base10.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base11.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base11.verbs.0.label>
+  <TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base12.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base12.verbs.0.label>
+  <TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base13.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base13.verbs.0.label>
+  <TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base14.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base14.verbs.0.label>
+  <TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base15.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base15.verbs.0.label>
+  <TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base16.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base16.verbs.0.label>
+  <TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base17.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base17.verbs.0.label>
+  <TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base18.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base18.verbs.0.label>
+  <TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base19.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base19.verbs.0.label>
+  <TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base2.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base2.verbs.0.label>
+  <TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base3.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base3.verbs.0.label>
+  <TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base4.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base4.verbs.0.label>
+  <TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base5.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base5.verbs.0.label>
+  <TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base6.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base6.verbs.0.label>
+  <TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base7.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base7.verbs.0.label>
+  <TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base8.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base8.verbs.0.label>
+  <TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base9.verbs.0.label>дробовик фахівця</TM_ShotgunSpec_Base9.verbs.0.label>
+  <TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>дробовик фахівця</TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_SilkGolem.description>Маса тканини й ниток, сформована в подібну до слимака постать; єдина виразна риса — її приязне, жваве обличчя.</TM_SilkGolem.description>
+  <TM_SilkGolem.label>шовковий голем</TM_SilkGolem.label>
+  <TM_SilkGolem.tools.0.label>важкий удар</TM_SilkGolem.tools.0.label>
+  <TM_SilkGolem_Workstation.description>Шовкові големи втілюють базові принципи големантії та являють собою прості конструкції з тканини й шовку з гнучкою, невизначеною формою. Основне призначення шовкового голема — нагляд за в'язнями та соціальні завдання, але через незахищене тіло він погано підходить для важкої праці чи бою.
+
+У сплячому стані голема можна модифікувати або покращувати. Шовковий голем повільно відновлює енергію самостійно. Активація триває до 2 секунд.</TM_SilkGolem_Workstation.description>
+  <TM_SilkGolem_Workstation.label>сплячий шовковий голем</TM_SilkGolem_Workstation.label>
+  <TM_SpiritCrow.lifeStages.4.label>дух крука</TM_SpiritCrow.lifeStages.4.label>
+  <TM_StrawGolem.description>Голем, створений із суміші простих підручних матеріалів у подобі людини.</TM_StrawGolem.description>
+  <TM_StrawGolem.label>солом'яний голем</TM_StrawGolem.label>
+  <TM_StrawGolem.tools.0.label>лівий кулак</TM_StrawGolem.tools.0.label>
+  <TM_StrawGolem.tools.1.label>правий кулак</TM_StrawGolem.tools.1.label>
+  <TM_StrawGolem_Workstation.description>Солом'яні големи втілюють базові принципи големантії — це прості гуманоїдні конструкції з дерева й сіна. Простий і недорогий, солом'яний голем почувається як удома на полях і здатен засівати нові культури. Завдяки малій вазі та гнучким матеріалам він чудово прибирає поселення від сміття, проте вкрай легко займається. Солом'яний голем прискорює ріст рослин поблизу як в активному, так і в сплячому стані.
+
+У сплячому стані голема можна модифікувати або покращувати. Солом'яний голем повільно відновлює енергію самостійно. Активація триває до 3 секунд.</TM_StrawGolem_Workstation.description>
+  <TM_StrawGolem_Workstation.label>сплячий солом'яний голем</TM_StrawGolem_Workstation.label>
+  <TM_SummonedPawn.meatLabel>м'ясо</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawn.race.meatLabel>м'ясо</TM_SummonedPawn.race.meatLabel>
+  <TM_TechnoWeapon_Base0.verbs.0.label>технозброя</TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base1.verbs.0.label>технозброя</TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.0.label>технозброя</TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base3.verbs.0.label>технозброя</TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base4.verbs.0.label>технозброя</TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base5.verbs.0.label>технозброя</TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base6.verbs.0.label>технозброя</TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base7.verbs.0.label>технозброя</TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base8.verbs.0.label>технозброя</TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base9.verbs.0.label>технозброя</TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>технозброя</TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+  <TM_ThrumBow.verbs.0.label>Лук із рогу трумбо</TM_ThrumBow.verbs.0.label>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>Стрімкість</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>Ефект: Стрімкість</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_TowerArchive.description>Останній лист колишнього хранителя лежить на кам'яній кафедрі. Виберіть її, щоб прочитати вцілілий запис.</TM_TowerArchive.description>
+  <TM_TowerArchive.label>архів хранителя</TM_TowerArchive.label>
+  <TM_TowerBurntCatalogue.description>Обгорілий каталог серед зруйнованих стелажів. Обшукайте його, щоб знайти фрагмент печатки архіву.</TM_TowerBurntCatalogue.description>
+  <TM_TowerBurntCatalogue.label>обгорілий каталог</TM_TowerBurntCatalogue.label>
+  <TM_TowerDeskClue.description>Вицвілі робочі нотатки в кабінеті хранителя. Обшукайте їх, щоб знайти останній фрагмент печатки архіву.</TM_TowerDeskClue.description>
+  <TM_TowerDeskClue.label>робочі нотатки хранителя</TM_TowerDeskClue.label>
+  <TM_TowerKitchenLedger.description>Запис про бенкет, який так і не відбувся. Знешкодьте двох ворожих слуг, а потім відправте поселенця оглянути книгу обліку.</TM_TowerKitchenLedger.description>
+  <TM_TowerKitchenLedger.label>книга обліку управителя</TM_TowerKitchenLedger.label>
+  <TM_TowerLamp.description>Вцілілі охоронні чари випромінюють м'яке світло. Світильник прив'язаний до мурування вежі, його не можна перенести чи розібрати.</TM_TowerLamp.description>
+  <TM_TowerLamp.label>охоронний світильник вежі</TM_TowerLamp.label>
+  <TM_TowerScatteredNotes.description>Розкидані аркуші біля повалених полиць. Обшукайте їх, щоб знайти фрагмент печатки архіву.</TM_TowerScatteredNotes.description>
+  <TM_TowerScatteredNotes.label>розрізнені записи учнів</TM_TowerScatteredNotes.label>
+  <TM_TowerServitor.description>Потрісканий кам'яний слуга. Його останній наказ — нікого не впускати до початку бенкету. Гості так і не прийшли, але наказ залишився чинним.</TM_TowerServitor.description>
+  <TM_TowerServitor.label>кам'яний кухонний слуга</TM_TowerServitor.label>
+  <TM_TowerServitor.tools.0.label>кам'яний кулак</TM_TowerServitor.tools.0.label>
+  <TM_Undead.description>Ожилий мрець, керований темною магією.</TM_Undead.description>
+  <TM_Undead.label>нежить</TM_Undead.label>
+  <TM_Undead.tools.0.label>ліва долоня</TM_Undead.tools.0.label>
+  <TM_Undead.tools.1.label>права долоня</TM_Undead.tools.1.label>
+  <TM_Undead.tools.2.label>голова</TM_Undead.tools.2.label>
+  <TM_UnfinishedSilkGolem.description>Незавершений шовковий голем.</TM_UnfinishedSilkGolem.description>
+  <TM_UnfinishedSilkGolem.label>незавершений шовковий голем</TM_UnfinishedSilkGolem.label>
+  <TM_UnfinishedSilkGolemUpgrade.description>Незавершене покращення шовкового голема.</TM_UnfinishedSilkGolemUpgrade.description>
+  <TM_UnfinishedSilkGolemUpgrade.label>незавершене покращення шовкового голема</TM_UnfinishedSilkGolemUpgrade.label>
+  <TM_UnfinishedStrawGolem.description>Незавершений солом'яний голем.</TM_UnfinishedStrawGolem.description>
+  <TM_UnfinishedStrawGolem.label>незавершений солом'яний голем</TM_UnfinishedStrawGolem.label>
+  <TM_UnfinishedStrawGolemUpgrade.description>Незавершене покращення солом'яного голема.</TM_UnfinishedStrawGolemUpgrade.description>
+  <TM_UnfinishedStrawGolemUpgrade.label>незавершене покращення солом'яного голема</TM_UnfinishedStrawGolemUpgrade.label>
+  <TM_UnfinishedWoodGolem.description>Незавершений дерев'яний голем.</TM_UnfinishedWoodGolem.description>
+  <TM_UnfinishedWoodGolem.label>незавершений дерев'яний голем</TM_UnfinishedWoodGolem.label>
+  <TM_UnfinishedWoodGolemUpgrade.description>Незавершене покращення дерев'яного голема.</TM_UnfinishedWoodGolemUpgrade.description>
+  <TM_UnfinishedWoodGolemUpgrade.label>незавершене покращення дерев'яного голема</TM_UnfinishedWoodGolemUpgrade.label>
+  <TM_Wind_ElementalR.meatLabel>стихійний пил</TM_Wind_ElementalR.meatLabel>
+  <TM_Wind_ElementalR.race.meatLabel>стихійний пил</TM_Wind_ElementalR.race.meatLabel>
+  <TM_WinterStaff.verbs.0.label>Посох панування зими</TM_WinterStaff.verbs.0.label>
+  <TM_WoodGolem.description>Магічна енергія, втілена в конструкції з дерева й каменю.</TM_WoodGolem.description>
+  <TM_WoodGolem.label>дерев'яний голем</TM_WoodGolem.label>
+  <TM_WoodGolem.tools.0.label>духовна сила</TM_WoodGolem.tools.0.label>
+  <TM_WoodGolem.tools.1.label>удар каркасом</TM_WoodGolem.tools.1.label>
+  <TM_WoodGolem_Workstation.description>Дерев'яні големи втілюють базові принципи големантії — це прості порожнисті сферичні конструкції з дерева, каменю та сталі, всередині яких міститься магічне ядро. Дерев'яний голем здатен виконувати просте ремесло, догляд за тваринами, куховарство та синтез препаратів. Недорога й проста будова дає йому змогу закривати багато ролей на ранніх етапах розвитку колонії, однак він малоефективний і легко руйнується.
+
+У сплячому стані голема можна модифікувати або покращувати. Дерев'яний голем повільно відновлює енергію самостійно. Активація триває до 4 секунд.</TM_WoodGolem_Workstation.description>
+  <TM_WoodGolem_Workstation.label>сплячий дерев'яний голем</TM_WoodGolem_Workstation.label>
+  <Torn_BookOfArcanist.comps.1.useLabel>Читати</Torn_BookOfArcanist.comps.1.useLabel>
+  <Torn_BookOfBard.comps.1.useLabel>Читати</Torn_BookOfBard.comps.1.useLabel>
+  <Torn_BookOfHeartOfFrost.comps.1.useLabel>Читати</Torn_BookOfHeartOfFrost.comps.1.useLabel>
+  <Torn_BookOfInnerFire.comps.1.useLabel>Читати</Torn_BookOfInnerFire.comps.1.useLabel>
+  <Torn_BookOfNature.comps.1.useLabel>Читати</Torn_BookOfNature.comps.1.useLabel>
+  <Torn_BookOfPriest.comps.1.useLabel>Читати</Torn_BookOfPriest.comps.1.useLabel>
+  <Torn_BookOfStormBorn.comps.1.useLabel>Читати</Torn_BookOfStormBorn.comps.1.useLabel>
+  <Torn_BookOfSummoner.comps.1.useLabel>Читати</Torn_BookOfSummoner.comps.1.useLabel>
+  <Torn_BookOfUndead.comps.1.useLabel>Читати</Torn_BookOfUndead.comps.1.useLabel>
+  <Torn_BookOfValiant.comps.1.useLabel>Читати</Torn_BookOfValiant.comps.1.useLabel>
+  <UnfinishedAdvArcane.comps.1.useLabel>Писати</UnfinishedAdvArcane.comps.1.useLabel>
+  <UnfinishedArcane.comps.1.useLabel>Писати</UnfinishedArcane.comps.1.useLabel>
+  <UnfinishedMartial.comps.1.useLabel>Писати</UnfinishedMartial.comps.1.useLabel>
+</LanguageData>

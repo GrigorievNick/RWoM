@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Forge_ArcalleumFromBioferrite.label>将生物铁转化为奥金</TM_Forge_ArcalleumFromBioferrite.label>
+  <TM_Forge_ArcalleumFromBioferrite.description>在奥术锻炉的强烈魔晶焊剂下涤除生物铁中的黑暗心灵共鸣，结晶出纯净的奥金锭。</TM_Forge_ArcalleumFromBioferrite.description>
+  <TM_Forge_ArcalleumFromBioferrite.jobString>正在将生物铁转化为奥金。</TM_Forge_ArcalleumFromBioferrite.jobString>
+  <TM_Forge_ManaweaveFromBioferrite.label>用生物铁纺制魔纹布</TM_Forge_ManaweaveFromBioferrite.label>
+  <TM_Forge_ManaweaveFromBioferrite.description>将柔韧的生物铁细丝与布料、魔晶粉尘混纺成坚韧的奥术魔纹布。</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.jobString>正在用生物铁纺制魔纹布。</TM_Forge_ManaweaveFromBioferrite.jobString>
+  <TM_Forge_ImplanterFromShard.label>锻造大型奥术植入器（超凡碎片）</TM_Forge_ImplanterFromShard.label>
+  <TM_Forge_ImplanterFromShard.description>驾驭黑暗超凡碎片，辅以生物铁外壳与魔法原石锻造一次性大型奥术植入器，可瞬间融合任何仿生体、超凡造物或至尊人工器官。</TM_Forge_ImplanterFromShard.description>
+  <TM_Forge_ImplanterFromShard.jobString>正在用超凡碎片锻造大型奥术植入器。</TM_Forge_ImplanterFromShard.jobString>
+</LanguageData>

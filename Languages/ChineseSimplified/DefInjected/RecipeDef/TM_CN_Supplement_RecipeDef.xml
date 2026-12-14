@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AdministerOrbOfTheEternal.description>施展永恒宝珠的力量。这是一次性的魔力灌注，能够愈合伤口、再生肢体并治愈疾病。治愈能量会锁定并消除目标当前最严重的一项健康状况。</AdministerOrbOfTheEternal.description>
+  <AdministerOrbOfTheEternal.jobString>正在使用永恒宝珠。</AdministerOrbOfTheEternal.jobString>
+  <AdministerOrbOfTheEternal.label>施用永恒宝珠</AdministerOrbOfTheEternal.label>
+  <AdministerShardOfExtraction.description>从目标体内提取武技与奥术精华。这是一次性物品，会永久移除目标的职业并将其转化为精华。服用精华可获得职业经验。提取完成后裂片将会损毁。</AdministerShardOfExtraction.description>
+  <AdministerShardOfExtraction.jobString>正在使用提取裂片。</AdministerShardOfExtraction.jobString>
+  <AdministerShardOfExtraction.label>施用提取裂片</AdministerShardOfExtraction.label>
+  <ArcaneForge_ChunkToMagicyte.description>向石块中灌注法力以制造魔法原石。</ArcaneForge_ChunkToMagicyte.description>
+  <ArcaneForge_ChunkToMagicyte.jobString>正在向石块灌注法力。</ArcaneForge_ChunkToMagicyte.jobString>
+  <ArcaneForge_ChunkToMagicyte.label>灌注石块</ArcaneForge_ChunkToMagicyte.label>
+  <ArcaneForge_ElephantBow.description>一把由象牙塑形而成的长弓。象牙内部经过掏空以降低刚度并减轻重量，再浸泡于魔法原石混合液中软化以增强柔韧性。相比大弓，象牙长弓在远距离目标的射程与精度上均有显著提升，只是操控难度略高。
+
+象牙长弓铭刻有小型附魔，是许多老练游侠与猎人的趁手武器。
+
+此武器带有附魔，可为受训的法师与战士提供额外加成：
+能量上限：+5%
+能量恢复：+5%
+伤害加成：+10%
+技能冷却：-10%</ArcaneForge_ElephantBow.description>
+  <ArcaneForge_ElephantBow.jobString>正在锻造象牙长弓。</ArcaneForge_ElephantBow.jobString>
+  <ArcaneForge_ElephantBow.label>象牙长弓</ArcaneForge_ElephantBow.label>
+  <ArcaneForge_ElephantSpear.description>使用象牙打造的长矛，通常是猎头者或部落首领专属的身份象征。矛杆上铭刻有小型附魔，可进一步强化使用者的战斗能力。
+
+此武器带有附魔，可为受训的法师与战士提供额外加成：
+能量上限：+10%
+伤害加成：+10%
+奥术抗性：+20%</ArcaneForge_ElephantSpear.description>
+  <ArcaneForge_ElephantSpear.jobString>正在锻造象牙长矛。</ArcaneForge_ElephantSpear.jobString>
+  <ArcaneForge_ElephantSpear.label>象牙长矛</ArcaneForge_ElephantSpear.label>
+  <ArcaneForge_Replication.description>用于复制物品细节与构造的设计存储数据。</ArcaneForge_Replication.description>
+  <ArcaneForge_Replication.jobString>正在复制物品。</ArcaneForge_Replication.jobString>
+  <ArcaneForge_Replication.label>熔炉复制</ArcaneForge_Replication.label>
+  <ArcaneForge_Replication_Restore.description>用于复制物品细节与构造的设计存储数据。</ArcaneForge_Replication_Restore.description>
+  <ArcaneForge_Replication_Restore.jobString>正在复制物品。</ArcaneForge_Replication_Restore.jobString>
+  <ArcaneForge_Replication_Restore.label>熔炉复制</ArcaneForge_Replication_Restore.label>
+  <ArcaneForge_ThrumBow.description>一把由敲击兽角塑形而成的长弓。兽角内部经过掏空以减轻重量，再浸泡于魔法原石混合液中软化，赋予其惊人的柔韧性。弓身还嵌有附魔与贯穿全弓的奥术雕纹。据说这把弓近乎拥有灵智，能通过与持有者的心灵链接锁定预期目标，射出的箭矢几乎百发百中——不过这种效果也容易令使用者高估自身的真实实力。
+
+此武器带有附魔，可为受训的法师与战士提供额外加成：
+能量上限：+20%
+能量恢复：+10%
+伤害加成：+20%
+技能冷却：-10%
+职业经验获取：-20%</ArcaneForge_ThrumBow.description>
+  <ArcaneForge_ThrumBow.jobString>正在锻造敲击兽长弓。</ArcaneForge_ThrumBow.jobString>
+  <ArcaneForge_ThrumBow.label>敲击兽长弓</ArcaneForge_ThrumBow.label>
+  <ArcaneForge_ThrumboAxe.description>以魔法原石扣件将敲击兽角熔接而成的战斧。扣件可储存奥术潜能，并在挥斧时将其转化为物理冲击力，挥出足以劈开多名敌人的雷霆重击。斧柄上同样蚀刻着强化持有者力量的魔法符文。
+
+此武器带有附魔，可为受训的法师与战士提供额外加成：
+能量上限：+10%
+伤害加成：+20%
+奥术抗性：+30%</ArcaneForge_ThrumboAxe.description>
+  <ArcaneForge_ThrumboAxe.jobString>正在锻造敲击兽战斧。</ArcaneForge_ThrumboAxe.jobString>
+  <ArcaneForge_ThrumboAxe.label>敲击兽战斧</ArcaneForge_ThrumboAxe.label>
+  <ArcaneForge_ThrumboSaber.description>由敲击兽角锻造并灌注了奥术能量的锋锐军刀。敲击兽军刀比金属刀剑更加轻盈，锋刃足以切开除最厚重装甲外的一切防护。由于兼顾极速与致命杀伤力，众多剑术大师都对其青睐有加。其上的附魔还有几率令使用者加速，在短时间内使攻击速度翻倍。
+
+此武器带有附魔，可为受训的法师与战士提供额外加成：
+技能冷却：-10%
+伤害加成：+10%
+命中时触发急速（25%）</ArcaneForge_ThrumboSaber.description>
+  <ArcaneForge_ThrumboSaber.jobString>正在锻造敲击兽军刀。</ArcaneForge_ThrumboSaber.jobString>
+  <ArcaneForge_ThrumboSaber.label>敲击兽军刀</ArcaneForge_ThrumboSaber.label>
+  <CutArcaneWonderGem.description>将魔法原石切割精炼为能够承载各类附魔的附魔宝石。</CutArcaneWonderGem.description>
+  <CutArcaneWonderGem.jobString>正在切割奇迹宝石。</CutArcaneWonderGem.jobString>
+  <CutArcaneWonderGem.label>奇迹宝石</CutArcaneWonderGem.label>
+  <CutMajorArcaneWonderGem.description>将魔法原石切割精炼为能够承载各类附魔的大型附魔宝石。</CutMajorArcaneWonderGem.description>
+  <CutMajorArcaneWonderGem.jobString>正在切割大型奇迹宝石。</CutMajorArcaneWonderGem.jobString>
+  <CutMajorArcaneWonderGem.label>大型奇迹宝石</CutMajorArcaneWonderGem.label>
+  <CutMinorArcaneWonderGem.description>将粗糙的魔法原石切割精炼为能够承载各类附魔的小型附魔宝石。</CutMinorArcaneWonderGem.description>
+  <CutMinorArcaneWonderGem.jobString>正在切割小型奇迹宝石。</CutMinorArcaneWonderGem.jobString>
+  <CutMinorArcaneWonderGem.label>小型奇迹宝石</CutMinorArcaneWonderGem.label>
+  <TM_ExtractSyrrium.description>熬煮波玛纳希瑞姆，直至能从波玛纳果泥中分离提取出希瑞姆。</TM_ExtractSyrrium.description>
+  <TM_ExtractSyrrium.jobString>正在提取希瑞姆。</TM_ExtractSyrrium.jobString>
+  <TM_ExtractSyrrium.label>提取希瑞姆</TM_ExtractSyrrium.label>
+  <TM_FleshGolem_ChestCage.description>在血肉魔像胸前嫁接一副由人类尸骨制成的骨笼，以强化正面护甲。</TM_FleshGolem_ChestCage.description>
+  <TM_FleshGolem_ChestCage.jobString>正在加装胸骨护笼。</TM_FleshGolem_ChestCage.jobString>
+  <TM_FleshGolem_ChestCage.label>加装胸骨护笼</TM_FleshGolem_ChestCage.label>
+  <TM_FleshGolem_DigestiveOrgans.description>每增设一套消化系统，可使魔像吸收与利用能量的效率提高10%。</TM_FleshGolem_DigestiveOrgans.description>
+  <TM_FleshGolem_DigestiveOrgans.jobString>正在植入消化器官。</TM_FleshGolem_DigestiveOrgans.jobString>
+  <TM_FleshGolem_DigestiveOrgans.label>植入消化器官</TM_FleshGolem_DigestiveOrgans.label>
+  <TM_FleshGolem_EnergySynthesis.description>提高能量在魔像体内循环输布的速度。</TM_FleshGolem_EnergySynthesis.description>
+  <TM_FleshGolem_EnergySynthesis.jobString>正在改善肌肉代谢。</TM_FleshGolem_EnergySynthesis.jobString>
+  <TM_FleshGolem_EnergySynthesis.label>强化营养吸收</TM_FleshGolem_EnergySynthesis.label>
+  <TM_FleshGolem_EyesT1.description>在原有双眼下方再植入一对眼球，可提升视力并降低魔像被完全致盲的概率。</TM_FleshGolem_EyesT1.description>
+  <TM_FleshGolem_EyesT1.jobString>正在植入眼球。</TM_FleshGolem_EyesT1.jobString>
+  <TM_FleshGolem_EyesT1.label>植入四重眼</TM_FleshGolem_EyesT1.label>
+  <TM_FleshGolem_EyesT2.description>在血肉魔像额头凿出眼窝，嵌入塑造成眼球形状的魔法原石，并在周围蚀刻奥术符印，使魔像与眼球建立魔法连接。邪眼能够将血肉魔像压抑的狂怒具现化，诅咒目标使其虚弱无力。</TM_FleshGolem_EyesT2.description>
+  <TM_FleshGolem_EyesT2.jobString>正在雕琢邪眼。</TM_FleshGolem_EyesT2.jobString>
+  <TM_FleshGolem_EyesT2.label>雕琢邪眼</TM_FleshGolem_EyesT2.label>
+  <TM_FleshGolem_Horns.description>在血肉魔像的颅骨上加装兽角，赋予其致命的顶撞攻击，并使其能够冲锋陷阵。</TM_FleshGolem_Horns.description>
+  <TM_FleshGolem_Horns.jobString>正在加装兽角。</TM_FleshGolem_Horns.jobString>
+  <TM_FleshGolem_Horns.label>加装兽角</TM_FleshGolem_Horns.label>
+  <TM_FleshGolem_LeftArm_Bracer.description>在血肉魔像左臂加装金属护腕，提高钝击伤害并使其能够格挡攻击。</TM_FleshGolem_LeftArm_Bracer.description>
+  <TM_FleshGolem_LeftArm_Bracer.jobString>正在打造魔像护腕。</TM_FleshGolem_LeftArm_Bracer.jobString>
+  <TM_FleshGolem_LeftArm_Bracer.label>打造魔像左护腕</TM_FleshGolem_LeftArm_Bracer.label>
+  <TM_FleshGolem_LeftArm_Cleaver.description>在血肉魔像左臂加装金属砍刀，赋予其范围劈砍攻击，并使其能够收割植物。</TM_FleshGolem_LeftArm_Cleaver.description>
+  <TM_FleshGolem_LeftArm_Cleaver.jobString>正在打造魔像砍刀。</TM_FleshGolem_LeftArm_Cleaver.jobString>
+  <TM_FleshGolem_LeftArm_Cleaver.label>打造魔像左砍刀</TM_FleshGolem_LeftArm_Cleaver.label>
+  <TM_FleshGolem_LegPlates.description>在血肉魔像双腿周围嫁接金属护板。</TM_FleshGolem_LegPlates.description>
+  <TM_FleshGolem_LegPlates.jobString>正在嫁接腿部护板。</TM_FleshGolem_LegPlates.jobString>
+  <TM_FleshGolem_LegPlates.label>嫁接腿部护板</TM_FleshGolem_LegPlates.label>
+  <TM_FleshGolem_LifeStage.description>切除多余或无用的身体部位与器官，替换为额外的肌肉组织、筋腱与骨骼，进一步将血肉魔像塑造成致命的憎恶巨兽。每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[20%/35%/50%]
+生命值：	+[30%/50%/70%]
+
+此外，该升级还能让血肉魔像宣泄狂怒，直接撕扯下敌人的肢体。</TM_FleshGolem_LifeStage.description>
+  <TM_FleshGolem_LifeStage.jobString>正在强化血肉魔像。</TM_FleshGolem_LifeStage.jobString>
+  <TM_FleshGolem_LifeStage.label>强化构造体生物质</TM_FleshGolem_LifeStage.label>
+  <TM_FleshGolem_MuscleTissue.description>向魔像身上嫁接肌肉组织，以增强力量与耐力。</TM_FleshGolem_MuscleTissue.description>
+  <TM_FleshGolem_MuscleTissue.jobString>正在嫁接肌肉组织。</TM_FleshGolem_MuscleTissue.jobString>
+  <TM_FleshGolem_MuscleTissue.label>嫁接肌肉组织</TM_FleshGolem_MuscleTissue.label>
+  <TM_FleshGolem_RestorePart.description>修复无需特定升级即可还原的缺失魔像身体部位。</TM_FleshGolem_RestorePart.description>
+  <TM_FleshGolem_RestorePart.jobString>正在修补魔像部位。</TM_FleshGolem_RestorePart.jobString>
+  <TM_FleshGolem_RestorePart.label>修复身体部位</TM_FleshGolem_RestorePart.label>
+  <TM_FleshGolem_RightArm_Bracer.description>在血肉魔像右臂加装金属护腕，提高钝击伤害并使其能够格挡攻击。</TM_FleshGolem_RightArm_Bracer.description>
+  <TM_FleshGolem_RightArm_Bracer.jobString>正在打造魔像护腕。</TM_FleshGolem_RightArm_Bracer.jobString>
+  <TM_FleshGolem_RightArm_Bracer.label>打造魔像右护腕</TM_FleshGolem_RightArm_Bracer.label>
+  <TM_FleshGolem_RightArm_Cleaver.description>在血肉魔像右臂加装金属砍刀，赋予其范围劈砍攻击，并使其能够砍伐树木。</TM_FleshGolem_RightArm_Cleaver.description>
+  <TM_FleshGolem_RightArm_Cleaver.jobString>正在打造魔像砍刀。</TM_FleshGolem_RightArm_Cleaver.jobString>
+  <TM_FleshGolem_RightArm_Cleaver.label>打造魔像右砍刀</TM_FleshGolem_RightArm_Cleaver.label>
+  <TM_FleshGolem_ShoulderPlates.description>在血肉魔像双肩嫁接金属护板。</TM_FleshGolem_ShoulderPlates.description>
+  <TM_FleshGolem_ShoulderPlates.jobString>正在嫁接肩部护板。</TM_FleshGolem_ShoulderPlates.jobString>
+  <TM_FleshGolem_ShoulderPlates.label>嫁接肩部护板</TM_FleshGolem_ShoulderPlates.label>
+  <TM_FleshGolem_SkullPlate.description>在血肉魔像颅骨周围嫁接金属护板。</TM_FleshGolem_SkullPlate.description>
+  <TM_FleshGolem_SkullPlate.jobString>正在嫁接颅骨护板。</TM_FleshGolem_SkullPlate.jobString>
+  <TM_FleshGolem_SkullPlate.label>嫁接颅骨护板</TM_FleshGolem_SkullPlate.label>
+  <TM_FleshGolem_SpineGuard.description>沿血肉魔像脊柱嫁接由尸骨制成的骨甲外壳，以强化背部护甲。</TM_FleshGolem_SpineGuard.description>
+  <TM_FleshGolem_SpineGuard.jobString>正在加装脊椎骨板。</TM_FleshGolem_SpineGuard.jobString>
+  <TM_FleshGolem_SpineGuard.label>加装脊椎护甲</TM_FleshGolem_SpineGuard.label>
+  <TM_FleshGolem_Tusks.description>在血肉魔像的下颚植入獠牙。</TM_FleshGolem_Tusks.description>
+  <TM_FleshGolem_Tusks.jobString>正在加装魔像獠牙。</TM_FleshGolem_Tusks.jobString>
+  <TM_FleshGolem_Tusks.label>加装獠牙</TM_FleshGolem_Tusks.label>
+  <TM_FleshGolem_Wings.description>在血肉魔像背部嫁接双翼以提高速度与平衡性。这对翅膀并非用于飞行，而是帮助魔像在战斗中抵消庞大躯体的笨重惯性。</TM_FleshGolem_Wings.description>
+  <TM_FleshGolem_Wings.jobString>正在加装双翼。</TM_FleshGolem_Wings.jobString>
+  <TM_FleshGolem_Wings.label>加装双翼</TM_FleshGolem_Wings.label>
+  <TM_HollowGolem_AffinityArcane.description>强化魔像的奥术共鸣；眼部呈洋红色光芒。奥术亲和在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[15/25/30]%
+生命值：	+[55/85/100]%</TM_HollowGolem_AffinityArcane.description>
+  <TM_HollowGolem_AffinityArcane.jobString>正在赋予元素亲和。</TM_HollowGolem_AffinityArcane.jobString>
+  <TM_HollowGolem_AffinityArcane.label>亲和：奥术</TM_HollowGolem_AffinityArcane.label>
+  <TM_HollowGolem_AffinityDeath.description>强化魔像与死亡魔法的联系；眼部呈绿色光芒。死亡亲和在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[10/15/20]%
+生命值：	+[65/90/110]%</TM_HollowGolem_AffinityDeath.description>
+  <TM_HollowGolem_AffinityDeath.jobString>正在制作魔像升级。</TM_HollowGolem_AffinityDeath.jobString>
+  <TM_HollowGolem_AffinityDeath.label>亲和：死亡</TM_HollowGolem_AffinityDeath.label>
+  <TM_HollowGolem_AffinityFire.description>强化魔像与火元素的联系；眼部呈橙色光芒。火焰亲和在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[25/40/50]%
+生命值：	+[40/60/75]%</TM_HollowGolem_AffinityFire.description>
+  <TM_HollowGolem_AffinityFire.jobString>正在赋予元素亲和。</TM_HollowGolem_AffinityFire.jobString>
+  <TM_HollowGolem_AffinityFire.label>亲和：火焰</TM_HollowGolem_AffinityFire.label>
+  <TM_HollowGolem_AffinityIce.description>强化魔像与水元素的联系；眼部呈浅蓝色光芒。流水亲和在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[20/30/35]%
+生命值：	+[50/75/90]%</TM_HollowGolem_AffinityIce.description>
+  <TM_HollowGolem_AffinityIce.jobString>正在赋予元素亲和。</TM_HollowGolem_AffinityIce.jobString>
+  <TM_HollowGolem_AffinityIce.label>亲和：流水</TM_HollowGolem_AffinityIce.label>
+  <TM_HollowGolem_Armor.description>升级魔像的护甲：
+钝击：	+24%
+利器：	+36%
+热能：	+16%
+生命：	+12%</TM_HollowGolem_Armor.description>
+  <TM_HollowGolem_Armor.jobString>正在制作魔像部件。</TM_HollowGolem_Armor.jobString>
+  <TM_HollowGolem_Armor.label>空洞胸甲</TM_HollowGolem_Armor.label>
+  <TM_HollowGolem_Axe.description>将一把敲击兽战斧融合至空洞魔像的奥术肢体上。挥动时，战斧会释放出一道奥术能量波，足以劈开多名敌人并穿透几乎任何护甲。</TM_HollowGolem_Axe.description>
+  <TM_HollowGolem_Axe.jobString>正在制作空洞战斧。</TM_HollowGolem_Axe.jobString>
+  <TM_HollowGolem_Axe.label>空洞战斧</TM_HollowGolem_Axe.label>
+  <TM_HollowGolem_Cloak.description>为空洞魔像装备隐遁披风，使其能够瞬间移动至另一位置。
+
+钝击：	+12%
+利器：	+6%
+热能：	+18%
+调和：	+10%
+移动速度：+1格/秒
+
+技能：隐遁</TM_HollowGolem_Cloak.description>
+  <TM_HollowGolem_Cloak.jobString>正在制作魔像部件。</TM_HollowGolem_Cloak.jobString>
+  <TM_HollowGolem_Cloak.label>隐遁披风</TM_HollowGolem_Cloak.label>
+  <TM_HollowGolem_CoAArcane.description>为空洞魔像装配奥术调谐纹章，每级升级 [1/2/3] 提供以下加成：
+技能冷却：	-[12%/24%/36%]
+技能伤害：	+[10%/20%/30%]
+处理效率：	+[15%/30%/45%]
+受击承伤：	[85%/80%/75%]
+
+此外，凋零之触每次命中可恢复 20 + 5×等级 点能量。</TM_HollowGolem_CoAArcane.description>
+  <TM_HollowGolem_CoAArcane.jobString>正在制作魔像升级。</TM_HollowGolem_CoAArcane.jobString>
+  <TM_HollowGolem_CoAArcane.label>纹章：奥术</TM_HollowGolem_CoAArcane.label>
+  <TM_HollowGolem_CoADeath.description>为空洞魔像装配死亡调谐纹章，每级升级 [1/2/3] 提供以下加成：
+护甲：		+[5%/10%/15%]
+技能冷却：	-[8%/16%/24%]
+技能伤害：	+[10%/20%/30%]
+处理效率：	-[5%/10%/15%]
+受击承伤：	[85%/80%/75%]
+
+此外，凋零之触的效果提高50%并会连击两次。</TM_HollowGolem_CoADeath.description>
+  <TM_HollowGolem_CoADeath.jobString>正在制作魔像升级。</TM_HollowGolem_CoADeath.jobString>
+  <TM_HollowGolem_CoADeath.label>纹章：死亡</TM_HollowGolem_CoADeath.label>
+  <TM_HollowGolem_CoAFire.description>为空洞魔像装配火焰调谐纹章，每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[0.2格/0.3格/0.35格]
+热能护甲：	+[30%/50%/60%]
+处理效率：	+[10%/20%/30%]
+技能冷却：	-[10%/20%/30%]
+受击承伤：	[85%/80%/75%]
+
+此外，凋零之触会造成额外灼烧伤害，且魔像可吸收附近的火焰来恢复生命值。</TM_HollowGolem_CoAFire.description>
+  <TM_HollowGolem_CoAFire.jobString>正在制作魔像升级。</TM_HollowGolem_CoAFire.jobString>
+  <TM_HollowGolem_CoAFire.label>纹章：火焰</TM_HollowGolem_CoAFire.label>
+  <TM_HollowGolem_CoAIce.description>为空洞魔像装配流水调谐纹章，每级升级 [1/2/3] 提供以下加成：
+护甲：		+[5%/10%/15%]
+技能冷却：	-[10%/20%/30%]
+处理效率：	+[10%/20%/30%]
+受击承伤：	[85%/80%/75%]
+
+此外，凋零之触会为魔像自身以及 10 + 3×等级 格内的一名友方目标治疗 10 + 4×等级 点生命值。</TM_HollowGolem_CoAIce.description>
+  <TM_HollowGolem_CoAIce.jobString>正在制作魔像升级。</TM_HollowGolem_CoAIce.jobString>
+  <TM_HollowGolem_CoAIce.label>纹章：流水</TM_HollowGolem_CoAIce.label>
+  <TM_HollowGolem_Crown.description>为空洞魔像装备觉醒王冠，使其能够侦测并消解敌方目标的魔法。</TM_HollowGolem_Crown.description>
+  <TM_HollowGolem_Crown.jobString>正在制作魔像部件。</TM_HollowGolem_Crown.jobString>
+  <TM_HollowGolem_Crown.label>觉醒王冠</TM_HollowGolem_Crown.label>
+  <TM_HollowGolem_EnergyCell.description>开辟一处法力囊腔，以储存额外法力。</TM_HollowGolem_EnergyCell.description>
+  <TM_HollowGolem_EnergyCell.jobString>正在开辟法力囊腔。</TM_HollowGolem_EnergyCell.jobString>
+  <TM_HollowGolem_EnergyCell.label>法力电池</TM_HollowGolem_EnergyCell.label>
+  <TM_HollowGolem_EnergyCharge.description>使魔像的法力恢复速度每小时提高6点。</TM_HollowGolem_EnergyCharge.description>
+  <TM_HollowGolem_EnergyCharge.jobString>正在校准法力极性。</TM_HollowGolem_EnergyCharge.jobString>
+  <TM_HollowGolem_EnergyCharge.label>法力极性</TM_HollowGolem_EnergyCharge.label>
+  <TM_HollowGolem_EnergyConverter.description>使魔像吸收与利用法力的效率提高10%。</TM_HollowGolem_EnergyConverter.description>
+  <TM_HollowGolem_EnergyConverter.jobString>正在制作法力滤器。</TM_HollowGolem_EnergyConverter.jobString>
+  <TM_HollowGolem_EnergyConverter.label>法力转换器</TM_HollowGolem_EnergyConverter.label>
+  <TM_HollowGolem_FGArcane.description>为空洞魔像镶嵌一枚凝聚浓缩奥术能量的宝石，使其能够发射凝聚暗影能量的暗影箭。暗影箭可锁定最远120格外的敌人，消耗50点能量。暗影箭飞行较慢，但命中时会引发猛烈的暗影能量爆炸。每具魔像只能镶嵌一枚聚能宝石。</TM_HollowGolem_FGArcane.description>
+  <TM_HollowGolem_FGArcane.jobString>正在制作魔像部件。</TM_HollowGolem_FGArcane.jobString>
+  <TM_HollowGolem_FGArcane.label>聚能宝石：奥术</TM_HollowGolem_FGArcane.label>
+  <TM_HollowGolem_FGDeath.description>为空洞魔像镶嵌一枚蕴含死亡精华的宝石，使魔像周身环绕散发死气的力场。死亡力场会周期性打击附近的敌人——这是唯一无需主动施放的聚能宝石技能。可打击魔像周围10格内的敌人，每次打击消耗10点能量。每具魔像只能镶嵌一枚聚能宝石。</TM_HollowGolem_FGDeath.description>
+  <TM_HollowGolem_FGDeath.jobString>正在制作魔像部件。</TM_HollowGolem_FGDeath.jobString>
+  <TM_HollowGolem_FGDeath.label>聚能宝石：死亡</TM_HollowGolem_FGDeath.label>
+  <TM_HollowGolem_FGFire.description>为空洞魔像镶嵌一枚火元素聚能宝石，使其能够施展烈焰繁花技能。烈焰繁花会生成25枚爆裂火弹，打击6至70格外的敌群，消耗20点能量。每具魔像只能镶嵌一枚聚能宝石。</TM_HollowGolem_FGFire.description>
+  <TM_HollowGolem_FGFire.jobString>正在制作魔像部件。</TM_HollowGolem_FGFire.jobString>
+  <TM_HollowGolem_FGFire.label>聚能宝石：火焰</TM_HollowGolem_FGFire.label>
+  <TM_HollowGolem_FGIce.description>为空洞魔像镶嵌一枚蕴含水元素之力的宝石，使其能够施展冰霜繁花技能。冰霜繁花会迸射出20枚冰锥，打击8至80格外的敌群，消耗30点能量。冰锥会造成严重流血，对密集的轻甲目标效果尤佳。每具魔像只能镶嵌一枚聚能宝石。</TM_HollowGolem_FGIce.description>
+  <TM_HollowGolem_FGIce.jobString>正在制作魔像部件。</TM_HollowGolem_FGIce.jobString>
+  <TM_HollowGolem_FGIce.label>聚能宝石：寒冰</TM_HollowGolem_FGIce.label>
+  <TM_HollowGolem_FlamesOfDevouringApathy.description>吞噬冷漠之焰可赋予空洞魔像调节周围温度的能力。火焰还会焚净25格内的一切污物，并散发出微弱的神秘光芒。这些效果仅在空洞魔像处于休眠状态时生效。吞噬冷漠之焰与熄灭余烬宝珠共用同一组件槽位，无法同时使用。</TM_HollowGolem_FlamesOfDevouringApathy.description>
+  <TM_HollowGolem_FlamesOfDevouringApathy.jobString>正在制作魔像部件。</TM_HollowGolem_FlamesOfDevouringApathy.jobString>
+  <TM_HollowGolem_FlamesOfDevouringApathy.label>吞噬冷漠之焰</TM_HollowGolem_FlamesOfDevouringApathy.label>
+  <TM_HollowGolem_Helm.description>保护头部以提升魔像的护甲：
+钝击：	+26%
+利器：	+9%
+热能：	+11%
+生命：	+15%</TM_HollowGolem_Helm.description>
+  <TM_HollowGolem_Helm.jobString>正在制作魔像部件。</TM_HollowGolem_Helm.jobString>
+  <TM_HollowGolem_Helm.label>空洞头盔</TM_HollowGolem_Helm.label>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.description>为空洞魔像装备熄灭余烬宝珠后，它便能窥探死亡帷幕之后的奥秘以汲取知识——地图上每有一名单位阵亡，当前研究项目都会获得研究点数。该宝珠还可切换为侦测并吞噬25格内的任何火焰，并散发微弱的银光。这些效果仅在空洞魔像处于休眠状态时生效。吞噬冷漠之焰与熄灭余烬宝珠共用同一组件槽位，无法同时使用。</TM_HollowGolem_OrbOfExtinguishedFlames.description>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.jobString>正在制作魔像部件。</TM_HollowGolem_OrbOfExtinguishedFlames.jobString>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.label>熄灭余烬宝珠</TM_HollowGolem_OrbOfExtinguishedFlames.label>
+  <TM_HollowGolem_PGArcane.description>为魔像装备一枚奥术护符，解锁绝望之井技能。绝望之井会用反向护盾笼罩一片区域，允许外部弹体射入，但阻挡内部弹体射出。</TM_HollowGolem_PGArcane.description>
+  <TM_HollowGolem_PGArcane.jobString>正在制作魔像部件。</TM_HollowGolem_PGArcane.jobString>
+  <TM_HollowGolem_PGArcane.label>守护宝石：奥术</TM_HollowGolem_PGArcane.label>
+  <TM_HollowGolem_PGDeath.description>为魔像装备一枚死亡护符，使魔像周身环绕死亡灵光。附近的敌人可能受到诅咒侵袭，削弱其意志力与战斗能力。</TM_HollowGolem_PGDeath.description>
+  <TM_HollowGolem_PGDeath.jobString>正在制作魔像部件。</TM_HollowGolem_PGDeath.jobString>
+  <TM_HollowGolem_PGDeath.label>守护宝石：死亡</TM_HollowGolem_PGDeath.label>
+  <TM_HollowGolem_PGDoom.description>为魔像装备一枚死渊护符，在迟滞力场中减缓附近敌人的移动速度。该效果每15秒可触发一次，影响30格内的敌人。</TM_HollowGolem_PGDoom.description>
+  <TM_HollowGolem_PGDoom.jobString>正在制作魔像部件。</TM_HollowGolem_PGDoom.jobString>
+  <TM_HollowGolem_PGDoom.label>守护宝石：死渊</TM_HollowGolem_PGDoom.label>
+  <TM_HollowGolem_PGFire.description>为魔像装备一枚火焰护符，提供防护性火焰结界。炽燃狂怒可使所受一切攻击的伤害降低35%，烧灼止血伤口，免疫踉跄减速，并灼烧附近的敌人。每具魔像只能佩戴一枚守护宝石。
+
+冷却时间：	1200秒
+持续时间：	100秒
+能量消耗：	50</TM_HollowGolem_PGFire.description>
+  <TM_HollowGolem_PGFire.jobString>正在制作魔像部件。</TM_HollowGolem_PGFire.jobString>
+  <TM_HollowGolem_PGFire.label>守护宝石：火焰</TM_HollowGolem_PGFire.label>
+  <TM_HollowGolem_PGWater.description>为魔像装备一枚流水护符，使魔像能够闪避攻击。闪避几率与魔像当前能量百分比成正比，每次成功闪避消耗5点能量。</TM_HollowGolem_PGWater.description>
+  <TM_HollowGolem_PGWater.jobString>正在制作魔像部件。</TM_HollowGolem_PGWater.jobString>
+  <TM_HollowGolem_PGWater.label>守护宝石：流水</TM_HollowGolem_PGWater.label>
+  <TM_HollowGolem_RepairComponent.description>修复无需特定升级即可还原的缺失魔像部件。</TM_HollowGolem_RepairComponent.description>
+  <TM_HollowGolem_RepairComponent.jobString>正在制作魔像部件。</TM_HollowGolem_RepairComponent.jobString>
+  <TM_HollowGolem_RepairComponent.label>部件修复</TM_HollowGolem_RepairComponent.label>
+  <TM_HollowGolem_Shoulder.description>加装保护肩部与颈部的护甲以提升魔像防护：
+钝击：	+10%
+利器：	+23%
+热能：	+7%
+生命：	+8%</TM_HollowGolem_Shoulder.description>
+  <TM_HollowGolem_Shoulder.jobString>正在制作魔像部件。</TM_HollowGolem_Shoulder.jobString>
+  <TM_HollowGolem_Shoulder.label>空洞护肩</TM_HollowGolem_Shoulder.label>
+  <TM_HollowGolem_Staff.description>将闪耀权杖与守护者权杖融合至空洞魔像身上，铸成空洞法杖。空洞魔像可使用这根法杖发射魔法弹体，且不消耗能量。</TM_HollowGolem_Staff.description>
+  <TM_HollowGolem_Staff.jobString>正在制作空洞法杖。</TM_HollowGolem_Staff.jobString>
+  <TM_HollowGolem_Staff.label>空洞法杖</TM_HollowGolem_Staff.label>
+  <TM_MaharalGolem_Armor.description>每级升级 [1,2,3] 提高魔像的护甲：
+钝击：	+[9,16,21]%
+利器：	+[13,22,29]%
+热能：	+[8,14,18]%</TM_MaharalGolem_Armor.description>
+  <TM_MaharalGolem_Armor.jobString>正在制作魔像部件。</TM_MaharalGolem_Armor.jobString>
+  <TM_MaharalGolem_Armor.label>护甲强化</TM_MaharalGolem_Armor.label>
+  <TM_MaharalGolem_EnergyConverter.description>使魔像吸收与利用能量的效率提高10%。</TM_MaharalGolem_EnergyConverter.description>
+  <TM_MaharalGolem_EnergyConverter.jobString>正在组装能量转换器。</TM_MaharalGolem_EnergyConverter.jobString>
+  <TM_MaharalGolem_EnergyConverter.label>能量转换器</TM_MaharalGolem_EnergyConverter.label>
+  <TM_MaharalGolem_EnergyMax.description>制造一枚能量电池，每枚可使能量上限提高120点。</TM_MaharalGolem_EnergyMax.description>
+  <TM_MaharalGolem_EnergyMax.jobString>正在制造能量电池。</TM_MaharalGolem_EnergyMax.jobString>
+  <TM_MaharalGolem_EnergyMax.label>能量电池</TM_MaharalGolem_EnergyMax.label>
+  <TM_MaharalGolem_EnergyRegen.description>使魔像的能量恢复速度每小时提高4点。</TM_MaharalGolem_EnergyRegen.description>
+  <TM_MaharalGolem_EnergyRegen.jobString>正在组装能量发生器。</TM_MaharalGolem_EnergyRegen.jobString>
+  <TM_MaharalGolem_EnergyRegen.label>能量发生器</TM_MaharalGolem_EnergyRegen.label>
+  <TM_MaharalGolem_Heat.description>进一步强化显圣真名符文，使玛哈拉尔魔像能够向外散发余热。</TM_MaharalGolem_Heat.description>
+  <TM_MaharalGolem_Heat.jobString>正在制作魔像升级。</TM_MaharalGolem_Heat.jobString>
+  <TM_MaharalGolem_Heat.label>余热释放</TM_MaharalGolem_Heat.label>
+  <TM_MaharalGolem_LifeStage.description>每级升级 [1,2,3] 改良并强化魔像机体骨架：
+移动速度：	+[10/20/30]%
+生命值：	+[40/70/100]%</TM_MaharalGolem_LifeStage.description>
+  <TM_MaharalGolem_LifeStage.jobString>正在改良魔像机体骨架。</TM_MaharalGolem_LifeStage.jobString>
+  <TM_MaharalGolem_LifeStage.label>机体阶位</TM_MaharalGolem_LifeStage.label>
+  <TM_MaharalGolem_Power.description>进一步强化显圣真名符文，使玛哈拉尔魔像能够向外输出富余电力。</TM_MaharalGolem_Power.description>
+  <TM_MaharalGolem_Power.jobString>正在制作魔像升级。</TM_MaharalGolem_Power.jobString>
+  <TM_MaharalGolem_Power.label>电力输出</TM_MaharalGolem_Power.label>
+  <TM_MaharalGolem_RepairBlock.description>修复无需特定升级即可还原的缺失魔像部件。</TM_MaharalGolem_RepairBlock.description>
+  <TM_MaharalGolem_RepairBlock.jobString>正在制作魔像部件。</TM_MaharalGolem_RepairBlock.jobString>
+  <TM_MaharalGolem_RepairBlock.label>部件修复</TM_MaharalGolem_RepairBlock.label>
+  <TM_MakeArcalleum.description>将钢铁、翡翠、白银与魔法原石熔炼为奥金合金。</TM_MakeArcalleum.description>
+  <TM_MakeArcalleum.jobString>正在熔炼奥金。</TM_MakeArcalleum.jobString>
+  <TM_MakeArcalleum.label>奥金</TM_MakeArcalleum.label>
+  <TM_MakeManaweave.description>将法力、魔法原石与布料编织成魔纹布。</TM_MakeManaweave.description>
+  <TM_MakeManaweave.jobString>正在编织魔纹布。</TM_MakeManaweave.jobString>
+  <TM_MakeManaweave.label>魔纹布</TM_MakeManaweave.label>
+  <TM_Mecha-Golem_Axe.description>锻造一柄战斧并安装至左臂挂载接口。</TM_Mecha-Golem_Axe.description>
+  <TM_Mecha-Golem_Axe.jobString>正在制作魔像部件。</TM_Mecha-Golem_Axe.jobString>
+  <TM_Mecha-Golem_Axe.label>机械战斧</TM_Mecha-Golem_Axe.label>
+  <TM_Mecha-Golem_BallisticPlate.description>为魔像加装防弹装甲板以升级躯干护甲；会带来一定的移动速度惩罚。</TM_Mecha-Golem_BallisticPlate.description>
+  <TM_Mecha-Golem_BallisticPlate.jobString>正在制作魔像部件。</TM_Mecha-Golem_BallisticPlate.jobString>
+  <TM_Mecha-Golem_BallisticPlate.label>防弹装甲板</TM_Mecha-Golem_BallisticPlate.label>
+  <TM_Mecha-Golem_EarthCore.description>大地核心处理器在每级升级 [1/2/3] 提供以下加成：
+护甲：		+[10%/18%/25%]
+技能冷却：	+[5%/10%/15%]
+治疗加成：	+[60%/120%/180%]
+能量消耗：	+[5%/10%/15%]
+处理效率：	+[15%/30%/45%]
+
+此外，大地核心还赋予魔像开启护盾抵御伤害的能力。</TM_Mecha-Golem_EarthCore.description>
+  <TM_Mecha-Golem_EarthCore.jobString>正在制作魔像升级。</TM_Mecha-Golem_EarthCore.jobString>
+  <TM_Mecha-Golem_EarthCore.label>大地核心处理器</TM_Mecha-Golem_EarthCore.label>
+  <TM_Mecha-Golem_EarthShard.description>大地裂片构造体底座在每级升级 [1/2/3] 提供以下加成：
+生命值：	+[40%/80%/120%]</TM_Mecha-Golem_EarthShard.description>
+  <TM_Mecha-Golem_EarthShard.jobString>正在制作魔像升级。</TM_Mecha-Golem_EarthShard.jobString>
+  <TM_Mecha-Golem_EarthShard.label>大地裂片底座</TM_Mecha-Golem_EarthShard.label>
+  <TM_Mecha-Golem_EnergyCell.description>制造一枚动力电池并安装至机械魔像体内。</TM_Mecha-Golem_EnergyCell.description>
+  <TM_Mecha-Golem_EnergyCell.jobString>正在制造动力电池。</TM_Mecha-Golem_EnergyCell.jobString>
+  <TM_Mecha-Golem_EnergyCell.label>动力电池</TM_Mecha-Golem_EnergyCell.label>
+  <TM_Mecha-Golem_EnergyCharge.description>使魔像的充能速度每小时提高10点。</TM_Mecha-Golem_EnergyCharge.description>
+  <TM_Mecha-Golem_EnergyCharge.jobString>正在升级电神经回路。</TM_Mecha-Golem_EnergyCharge.jobString>
+  <TM_Mecha-Golem_EnergyCharge.label>电神经核心</TM_Mecha-Golem_EnergyCharge.label>
+  <TM_Mecha-Golem_EnergyConverter.description>使魔像吸收与利用能量的效率提高10%。</TM_Mecha-Golem_EnergyConverter.description>
+  <TM_Mecha-Golem_EnergyConverter.jobString>正在制作能量循环器。</TM_Mecha-Golem_EnergyConverter.jobString>
+  <TM_Mecha-Golem_EnergyConverter.label>能量转换器</TM_Mecha-Golem_EnergyConverter.label>
+  <TM_Mecha-Golem_Extinguisher.description>加装内置蒸汽喷口，可迅速扑灭魔像自身及周围的火焰。</TM_Mecha-Golem_Extinguisher.description>
+  <TM_Mecha-Golem_Extinguisher.jobString>正在制作魔像部件。</TM_Mecha-Golem_Extinguisher.jobString>
+  <TM_Mecha-Golem_Extinguisher.label>灭火喷口</TM_Mecha-Golem_Extinguisher.label>
+  <TM_Mecha-Golem_FlameCore.description>烈焰核心处理器在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[0.5格/0.9格/1.2格]
+处理效率：	+[10%/20%/30%]
+技能伤害：	+[10%/20%/30%]
+能量消耗：	+[10%/20%/30%]
+
+此外，烈焰核心还能让魔像吸附并焚毁附近的污物，在此过程中回收能量。</TM_Mecha-Golem_FlameCore.description>
+  <TM_Mecha-Golem_FlameCore.jobString>正在制作魔像升级。</TM_Mecha-Golem_FlameCore.jobString>
+  <TM_Mecha-Golem_FlameCore.label>烈焰核心处理器</TM_Mecha-Golem_FlameCore.label>
+  <TM_Mecha-Golem_FlameShard.description>烈焰裂片构造体底座在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[15%/30%/40%]
+生命值：	+[15%/30%/40%]</TM_Mecha-Golem_FlameShard.description>
+  <TM_Mecha-Golem_FlameShard.jobString>正在制作魔像升级。</TM_Mecha-Golem_FlameShard.jobString>
+  <TM_Mecha-Golem_FlameShard.label>烈焰裂片底座</TM_Mecha-Golem_FlameShard.label>
+  <TM_Mecha-Golem_GatlingCannon.description>在机械魔像的右肩挂架上安装一挺转管机炮。</TM_Mecha-Golem_GatlingCannon.description>
+  <TM_Mecha-Golem_GatlingCannon.jobString>正在制作魔像部件。</TM_Mecha-Golem_GatlingCannon.jobString>
+  <TM_Mecha-Golem_GatlingCannon.label>加特林机炮</TM_Mecha-Golem_GatlingCannon.label>
+  <TM_Mecha-Golem_Hammer.description>锻造一柄重锤并安装至右臂挂载接口。</TM_Mecha-Golem_Hammer.description>
+  <TM_Mecha-Golem_Hammer.jobString>正在制作魔像部件。</TM_Mecha-Golem_Hammer.jobString>
+  <TM_Mecha-Golem_Hammer.label>机械重锤</TM_Mecha-Golem_Hammer.label>
+  <TM_Mecha-Golem_LightningCore.description>雷霆核心处理器在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[1.2格/1.8格/2.2格]
+技能冷却：	-[15%/30%/45%]
+能量消耗：	+[10%/20%/30%]
+处理效率：	-[5%/10%/15%]
+
+此外，雷霆核心使魔像能够以电击反击近战攻击者，令其短暂眩晕。</TM_Mecha-Golem_LightningCore.description>
+  <TM_Mecha-Golem_LightningCore.jobString>正在制作魔像升级。</TM_Mecha-Golem_LightningCore.jobString>
+  <TM_Mecha-Golem_LightningCore.label>雷霆核心处理器</TM_Mecha-Golem_LightningCore.label>
+  <TM_Mecha-Golem_LightningShard.description>雷霆裂片构造体底座在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[25%/50%/75%]</TM_Mecha-Golem_LightningShard.description>
+  <TM_Mecha-Golem_LightningShard.jobString>正在制作魔像升级。</TM_Mecha-Golem_LightningShard.jobString>
+  <TM_Mecha-Golem_LightningShard.label>雷霆裂片底座</TM_Mecha-Golem_LightningShard.label>
+  <TM_Mecha-Golem_MiningLaser.description>制造一门采矿激光器并安装至左肩挂架。</TM_Mecha-Golem_MiningLaser.description>
+  <TM_Mecha-Golem_MiningLaser.jobString>正在制作魔像部件。</TM_Mecha-Golem_MiningLaser.jobString>
+  <TM_Mecha-Golem_MiningLaser.label>采矿激光器</TM_Mecha-Golem_MiningLaser.label>
+  <TM_Mecha-Golem_RepairComponent.description>修复无需特定升级即可还原的缺失魔像部件。</TM_Mecha-Golem_RepairComponent.description>
+  <TM_Mecha-Golem_RepairComponent.jobString>正在制作魔像部件。</TM_Mecha-Golem_RepairComponent.jobString>
+  <TM_Mecha-Golem_RepairComponent.label>修复组件</TM_Mecha-Golem_RepairComponent.label>
+  <TM_Mecha-Golem_Sword.description>锻造一柄利剑并安装至左臂挂载接口。</TM_Mecha-Golem_Sword.description>
+  <TM_Mecha-Golem_Sword.jobString>正在制作魔像部件。</TM_Mecha-Golem_Sword.jobString>
+  <TM_Mecha-Golem_Sword.label>机械战剑</TM_Mecha-Golem_Sword.label>
+  <TM_Mecha-Golem_WaterCore.description>流水核心处理器在每级升级 [1/2/3] 提供以下加成：
+护甲：		+[5%/10%/15%]
+技能冷却：	-[10%/20%/30%]
+治疗加成：	+[100%/200%/300%]
+能量消耗：	-[15%/30%/45%]
+
+此外，流水核心使魔像在激活状态下能够快速再生生命值，并能在休眠状态下修复机体生命值。</TM_Mecha-Golem_WaterCore.description>
+  <TM_Mecha-Golem_WaterCore.jobString>正在制作魔像升级。</TM_Mecha-Golem_WaterCore.jobString>
+  <TM_Mecha-Golem_WaterCore.label>流水核心处理器</TM_Mecha-Golem_WaterCore.label>
+  <TM_Mecha-Golem_WaterShard.description>流水裂片构造体底座在每级升级 [1/2/3] 提供以下加成：
+移动速度：	+[10%/15%/20%]
+生命值：	+[30%/50%/70%]</TM_Mecha-Golem_WaterShard.description>
+  <TM_Mecha-Golem_WaterShard.jobString>正在制作魔像升级。</TM_Mecha-Golem_WaterShard.jobString>
+  <TM_Mecha-Golem_WaterShard.label>流水裂片底座</TM_Mecha-Golem_WaterShard.label>
+  <TM_RuneCarveBodyPart.description>在身体部位上铭刻符文。</TM_RuneCarveBodyPart.description>
+  <TM_RuneCarveBodyPart.jobString>正在铭刻符文。</TM_RuneCarveBodyPart.jobString>
+  <TM_RuneCarveBodyPart.label>铭刻符文</TM_RuneCarveBodyPart.label>
+  <TM_ShroudOfUndeath_Recipe.description>制作夺魂者裹尸布——一套能够增幅死灵法术的神秘装束。</TM_ShroudOfUndeath_Recipe.description>
+  <TM_ShroudOfUndeath_Recipe.jobString>正在制作夺魂者裹尸布。</TM_ShroudOfUndeath_Recipe.jobString>
+  <TM_ShroudOfUndeath_Recipe.label>制作夺魂者裹尸布</TM_ShroudOfUndeath_Recipe.label>
+  <TM_SilkGolem_EnergyConverter.description>使魔像吸收与利用能量的效率提高8%。</TM_SilkGolem_EnergyConverter.description>
+  <TM_SilkGolem_EnergyConverter.jobString>正在组装能量转换器。</TM_SilkGolem_EnergyConverter.jobString>
+  <TM_SilkGolem_EnergyConverter.label>能量转换器</TM_SilkGolem_EnergyConverter.label>
+  <TM_SilkGolem_EnergyMax.description>制造一枚能量电池，每枚可使能量上限提高100点。</TM_SilkGolem_EnergyMax.description>
+  <TM_SilkGolem_EnergyMax.jobString>正在制造能量电池。</TM_SilkGolem_EnergyMax.jobString>
+  <TM_SilkGolem_EnergyMax.label>能量电池</TM_SilkGolem_EnergyMax.label>
+  <TM_SilkGolem_EnergyRegen.description>使魔像的能量恢复速度提高10%。</TM_SilkGolem_EnergyRegen.description>
+  <TM_SilkGolem_EnergyRegen.jobString>正在组装能量发生器。</TM_SilkGolem_EnergyRegen.jobString>
+  <TM_SilkGolem_EnergyRegen.label>能量发生器</TM_SilkGolem_EnergyRegen.label>
+  <TM_SilkGolem_LifeStage.description>每级升级 [1,2,3] 改良并强化魔像机体骨架：
+移动速度：	+[20/30/40]%
+生命值：	+[20/40/60]%</TM_SilkGolem_LifeStage.description>
+  <TM_SilkGolem_LifeStage.jobString>正在改良魔像机体骨架。</TM_SilkGolem_LifeStage.jobString>
+  <TM_SilkGolem_LifeStage.label>机体阶位</TM_SilkGolem_LifeStage.label>
+  <TM_SilkGolem_RepairBlock.description>修复无需特定升级即可还原的缺失魔像部件。</TM_SilkGolem_RepairBlock.description>
+  <TM_SilkGolem_RepairBlock.jobString>正在制作魔像部件。</TM_SilkGolem_RepairBlock.jobString>
+  <TM_SilkGolem_RepairBlock.label>部件修复</TM_SilkGolem_RepairBlock.label>
+  <TM_SilkGolem_Skills.description>使丝绸魔像的监管技能提高1级。</TM_SilkGolem_Skills.description>
+  <TM_SilkGolem_Skills.jobString>正在制作魔像升级。</TM_SilkGolem_Skills.jobString>
+  <TM_SilkGolem_Skills.label>技能强化</TM_SilkGolem_Skills.label>
+  <TM_StoneGolem_Armor.description>每次升级提高魔像的护甲：
+钝击：	+4%
+利器：	+11%
+热能：	+6%</TM_StoneGolem_Armor.description>
+  <TM_StoneGolem_Armor.jobString>正在制作魔像部件。</TM_StoneGolem_Armor.jobString>
+  <TM_StoneGolem_Armor.label>岩壳硬化</TM_StoneGolem_Armor.label>
+  <TM_StoneGolem_Compactor.description>为岩石魔像加装碎石压块机，可将石块碾压成可用的石砖。</TM_StoneGolem_Compactor.description>
+  <TM_StoneGolem_Compactor.jobString>正在制作魔像升级。</TM_StoneGolem_Compactor.jobString>
+  <TM_StoneGolem_Compactor.label>碎石压块机</TM_StoneGolem_Compactor.label>
+  <TM_StoneGolem_EnergyConverter.description>使魔像吸收与利用能量的效率提高10%。</TM_StoneGolem_EnergyConverter.description>
+  <TM_StoneGolem_EnergyConverter.jobString>正在组装能量转换器。</TM_StoneGolem_EnergyConverter.jobString>
+  <TM_StoneGolem_EnergyConverter.label>能量转换器</TM_StoneGolem_EnergyConverter.label>
+  <TM_StoneGolem_EnergyMax.description>制造一枚能量电池，每枚可使能量上限提高120点。</TM_StoneGolem_EnergyMax.description>
+  <TM_StoneGolem_EnergyMax.jobString>正在制造能量电池。</TM_StoneGolem_EnergyMax.jobString>
+  <TM_StoneGolem_EnergyMax.label>能量电池</TM_StoneGolem_EnergyMax.label>
+  <TM_StoneGolem_EnergyRegen.description>使魔像的能量恢复速度每小时提高4点。</TM_StoneGolem_EnergyRegen.description>
+  <TM_StoneGolem_EnergyRegen.jobString>正在组装能量发生器。</TM_StoneGolem_EnergyRegen.jobString>
+  <TM_StoneGolem_EnergyRegen.label>能量发生器</TM_StoneGolem_EnergyRegen.label>
+  <TM_StoneGolem_GraniteBricks.description>将花岗岩石块装入魔像体内，碾压成可用的花岗岩砖。</TM_StoneGolem_GraniteBricks.description>
+  <TM_StoneGolem_GraniteBricks.jobString>正在装填花岗岩。</TM_StoneGolem_GraniteBricks.jobString>
+  <TM_StoneGolem_GraniteBricks.label>碾碎花岗岩</TM_StoneGolem_GraniteBricks.label>
+  <TM_StoneGolem_LifeStage.description>每级升级 [1,2,3] 改良并强化魔像机体骨架：
+移动速度：	+[10/20/30]%
+生命值：	+[40/70/100]%</TM_StoneGolem_LifeStage.description>
+  <TM_StoneGolem_LifeStage.jobString>正在改良魔像机体骨架。</TM_StoneGolem_LifeStage.jobString>
+  <TM_StoneGolem_LifeStage.label>机体阶位</TM_StoneGolem_LifeStage.label>
+  <TM_StoneGolem_LimestoneBricks.description>将石灰岩石块装入魔像体内，碾压成可用的石灰岩砖。</TM_StoneGolem_LimestoneBricks.description>
+  <TM_StoneGolem_LimestoneBricks.jobString>正在装填石灰岩。</TM_StoneGolem_LimestoneBricks.jobString>
+  <TM_StoneGolem_LimestoneBricks.label>碾碎石灰岩</TM_StoneGolem_LimestoneBricks.label>
+  <TM_StoneGolem_MarbleBricks.description>将大理石块装入魔像体内，碾压成可用的大理石砖。</TM_StoneGolem_MarbleBricks.description>
+  <TM_StoneGolem_MarbleBricks.jobString>正在装填大理石。</TM_StoneGolem_MarbleBricks.jobString>
+  <TM_StoneGolem_MarbleBricks.label>碾碎大理石</TM_StoneGolem_MarbleBricks.label>
+  <TM_StoneGolem_RepairBlock.description>修复无需特定升级即可还原的缺失魔像部件。</TM_StoneGolem_RepairBlock.description>
+  <TM_StoneGolem_RepairBlock.jobString>正在制作魔像部件。</TM_StoneGolem_RepairBlock.jobString>
+  <TM_StoneGolem_RepairBlock.label>部件修复</TM_StoneGolem_RepairBlock.label>
+  <TM_StoneGolem_SandstoneBricks.description>将砂岩石块装入魔像体内，碾压成可用的砂岩砖。</TM_StoneGolem_SandstoneBricks.description>
+  <TM_StoneGolem_SandstoneBricks.jobString>正在装填砂岩。</TM_StoneGolem_SandstoneBricks.jobString>
+  <TM_StoneGolem_SandstoneBricks.label>碾碎砂岩</TM_StoneGolem_SandstoneBricks.label>
+  <TM_StoneGolem_SlateBricks.description>将板岩石块装入魔像体内，碾压成可用的板岩砖。</TM_StoneGolem_SlateBricks.description>
+  <TM_StoneGolem_SlateBricks.jobString>正在装填板岩。</TM_StoneGolem_SlateBricks.jobString>
+  <TM_StoneGolem_SlateBricks.label>碾碎板岩</TM_StoneGolem_SlateBricks.label>
+  <TM_StrawGolem_Armor.description>每级升级 [1,2,3] 提高魔像的护甲：
+钝击：	+[6,11,15]%
+利器：	+[5,9,13]%
+热能：	+[4,7,10]%</TM_StrawGolem_Armor.description>
+  <TM_StrawGolem_Armor.jobString>正在制作魔像部件。</TM_StrawGolem_Armor.jobString>
+  <TM_StrawGolem_Armor.label>护甲强化</TM_StrawGolem_Armor.label>
+  <TM_StrawGolem_EnergyConverter.description>使魔像吸收与利用能量的效率提高6%。</TM_StrawGolem_EnergyConverter.description>
+  <TM_StrawGolem_EnergyConverter.jobString>正在组装能量转换器。</TM_StrawGolem_EnergyConverter.jobString>
+  <TM_StrawGolem_EnergyConverter.label>能量转换器</TM_StrawGolem_EnergyConverter.label>
+  <TM_StrawGolem_EnergyMax.description>制造一枚能量电池，每枚可使能量上限提高100点。</TM_StrawGolem_EnergyMax.description>
+  <TM_StrawGolem_EnergyMax.jobString>正在制造能量电池。</TM_StrawGolem_EnergyMax.jobString>
+  <TM_StrawGolem_EnergyMax.label>能量电池</TM_StrawGolem_EnergyMax.label>
+  <TM_StrawGolem_EnergyRegen.description>使魔像的能量恢复速度提高20%。</TM_StrawGolem_EnergyRegen.description>
+  <TM_StrawGolem_EnergyRegen.jobString>正在组装能量发生器。</TM_StrawGolem_EnergyRegen.jobString>
+  <TM_StrawGolem_EnergyRegen.label>能量发生器</TM_StrawGolem_EnergyRegen.label>
+  <TM_StrawGolem_LifeStage.description>每级升级 [1,2,3] 改良并强化魔像机体骨架：
+移动速度：	+[20/30/40]%
+生命值：	+[20/40/50]%</TM_StrawGolem_LifeStage.description>
+  <TM_StrawGolem_LifeStage.jobString>正在改良魔像机体骨架。</TM_StrawGolem_LifeStage.jobString>
+  <TM_StrawGolem_LifeStage.label>机体阶位</TM_StrawGolem_LifeStage.label>
+  <TM_StrawGolem_RepairBlock.description>修复无需特定升级即可还原的缺失魔像部件。</TM_StrawGolem_RepairBlock.description>
+  <TM_StrawGolem_RepairBlock.jobString>正在制作魔像部件。</TM_StrawGolem_RepairBlock.jobString>
+  <TM_StrawGolem_RepairBlock.label>部件修复</TM_StrawGolem_RepairBlock.label>
+  <TM_StrawGolem_Scarecrow.description>稻草魔像可驱赶害虫，从而加快周围植物的生长速度。</TM_StrawGolem_Scarecrow.description>
+  <TM_StrawGolem_Scarecrow.jobString>正在制作魔像升级。</TM_StrawGolem_Scarecrow.jobString>
+  <TM_StrawGolem_Scarecrow.label>稻草人驱虫</TM_StrawGolem_Scarecrow.label>
+  <TM_StrawGolem_Seed.description>使魔像的种植技能提高2级。</TM_StrawGolem_Seed.description>
+  <TM_StrawGolem_Seed.jobString>正在制作魔像升级。</TM_StrawGolem_Seed.jobString>
+  <TM_StrawGolem_Seed.label>农艺强化</TM_StrawGolem_Seed.label>
+  <TM_WoodGolem_Armor.description>每次升级提高魔像的护甲：
+钝击：	+[9,17,23]%
+利器：	+[8,15,21]%
+热能：	+[4,7,10]%</TM_WoodGolem_Armor.description>
+  <TM_WoodGolem_Armor.jobString>正在制作魔像部件。</TM_WoodGolem_Armor.jobString>
+  <TM_WoodGolem_Armor.label>木质硬化</TM_WoodGolem_Armor.label>
+  <TM_WoodGolem_EnergyConverter.description>使魔像吸收与利用能量的效率提高5%。</TM_WoodGolem_EnergyConverter.description>
+  <TM_WoodGolem_EnergyConverter.jobString>正在组装能量转换器。</TM_WoodGolem_EnergyConverter.jobString>
+  <TM_WoodGolem_EnergyConverter.label>能量转换器</TM_WoodGolem_EnergyConverter.label>
+  <TM_WoodGolem_EnergyMax.description>制造一枚能量电池，每枚可使能量上限提高100点。</TM_WoodGolem_EnergyMax.description>
+  <TM_WoodGolem_EnergyMax.jobString>正在制造能量电池。</TM_WoodGolem_EnergyMax.jobString>
+  <TM_WoodGolem_EnergyMax.label>能量电池</TM_WoodGolem_EnergyMax.label>
+  <TM_WoodGolem_EnergyRegen.description>使魔像的能量恢复速度每小时提高15%。</TM_WoodGolem_EnergyRegen.description>
+  <TM_WoodGolem_EnergyRegen.jobString>正在组装能量发生器。</TM_WoodGolem_EnergyRegen.jobString>
+  <TM_WoodGolem_EnergyRegen.label>能量发生器</TM_WoodGolem_EnergyRegen.label>
+  <TM_WoodGolem_LifeStage.description>每级升级 [1,2,3] 改良并强化魔像机体骨架：
+移动速度：	+[20/30/40]%
+生命值：	+[20/40/60]%</TM_WoodGolem_LifeStage.description>
+  <TM_WoodGolem_LifeStage.jobString>正在改良魔像机体骨架。</TM_WoodGolem_LifeStage.jobString>
+  <TM_WoodGolem_LifeStage.label>机体阶位</TM_WoodGolem_LifeStage.label>
+  <TM_WoodGolem_RepairBlock.description>修复无需特定升级即可还原的缺失魔像部件。</TM_WoodGolem_RepairBlock.description>
+  <TM_WoodGolem_RepairBlock.jobString>正在制作魔像部件。</TM_WoodGolem_RepairBlock.jobString>
+  <TM_WoodGolem_RepairBlock.label>部件修复</TM_WoodGolem_RepairBlock.label>
+  <TM_WoodGolem_Skills.description>使木质魔像的烹饪、建造与驯兽技能提高2级。</TM_WoodGolem_Skills.description>
+  <TM_WoodGolem_Skills.jobString>正在制作魔像升级。</TM_WoodGolem_Skills.jobString>
+  <TM_WoodGolem_Skills.label>技能强化</TM_WoodGolem_Skills.label>
+  <UniversalRegrowth.description>运用德鲁伊的自然神力使身体部位再生。</UniversalRegrowth.description>
+  <UniversalRegrowth.jobString>正在再生身体部位。</UniversalRegrowth.jobString>
+  <UniversalRegrowth.label>再生身体部位（限定德鲁伊，需要消耗90%法力）</UniversalRegrowth.label>
+</LanguageData>

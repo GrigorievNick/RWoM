@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RechargeMana.effectDesc>为所有参与仪式的法师恢复50至100点法力。</TM_RechargeMana.effectDesc>
+  <TM_RechargeMana.label>法力充盈</TM_RechargeMana.label>
+  <TM_RechargeMana.letterInfoText>所有参与仪式的法师恢复了{AMOUNT}点法力。</TM_RechargeMana.letterInfoText>
+</LanguageData>

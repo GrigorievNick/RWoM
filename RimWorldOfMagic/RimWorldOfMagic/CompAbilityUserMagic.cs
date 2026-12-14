@@ -887,53 +887,64 @@ namespace TorannMagic
                         }
                         else if (ModOptions.Settings.Instance.AICasting)
                         {
-                            float tickMult = ModOptions.Settings.Instance.AIAggressiveCasting ? 1f : 2f;
-                            this.autocastTick = Find.TickManager.TicksGame + (int)(Rand.Range(.75f * ModOptions.Settings.Instance.autocastEvaluationFrequency, 1.25f * ModOptions.Settings.Instance.autocastEvaluationFrequency) * tickMult);
-                            if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out _))
+                            float tickMult = (ModOptions.Settings.Instance.AIAggressiveCasting ? 1f : 2f) * Compatibility.AbilityTiming.AICombatCadenceFactor;
+                            this.autocastTick = Find.TickManager.TicksGame + Mathf.Max(45, (int)(Rand.Range(.75f * ModOptions.Settings.Instance.autocastEvaluationFrequency, 1.25f * ModOptions.Settings.Instance.autocastEvaluationFrequency) * tickMult));
+                            if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out Thing aiOpp))
                             {
-                                AutoCast.AutoCastContext.SelectionRestoreAllowed = false;
-                                try { ResolveAIAutoCast(); }
-                                finally { AutoCast.AutoCastContext.SelectionRestoreAllowed = true; }
+                                if (!AetherFlow.AetherTacticalCombatUtility.TryTacticalAIMageReposition(this.Pawn, aiOpp))
+                                {
+                                    AutoCast.AutoCastContext.SelectionRestoreAllowed = false;
+                                    try { ResolveAIAutoCast(); }
+                                    finally { AutoCast.AutoCastContext.SelectionRestoreAllowed = true; }
+                                }
                             }
                         }
                     }
                 }
                 if (AutoCast.TM_AutocastCombat.RequiresCombat(this.Pawn) && ModOptions.Settings.Instance.AICasting && ModOptions.Settings.Instance.AIAggressiveCasting && Find.TickManager.TicksGame > this.nextAICastAttemptTick) //Aggressive AI Casting
                 {
-                    this.nextAICastAttemptTick = Find.TickManager.TicksGame + Rand.Range(300, 500);
-                    if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out _) && this.Pawn.jobs != null && !AutoCast.TM_AutocastCombat.IsAbilityJob(this.Pawn.CurJob))
+                    float aiCadence = Compatibility.AbilityTiming.AICombatCadenceFactor;
+                    this.nextAICastAttemptTick = Find.TickManager.TicksGame + Mathf.Max(75, Mathf.RoundToInt(Rand.Range(300, 500) * aiCadence));
+                    if (AutoCast.TM_AutocastCombat.TryGetCombatOpponent(this.Pawn, out Thing aggOpp) && this.Pawn.jobs != null && !AutoCast.TM_AutocastCombat.IsAbilityJob(this.Pawn.CurJob))
                     {
-                        IEnumerable<AbilityUserAIProfileDef> enumerable = this.Pawn.EligibleAIProfiles();
-                        if (enumerable != null && enumerable.Count() > 0)
+                        if (AetherFlow.AetherTacticalCombatUtility.TryTacticalAIMageReposition(this.Pawn, aggOpp))
                         {
-                            foreach (AbilityUserAIProfileDef item in enumerable)
+                            // Repositioning out of depleted mana pocket before next spell salvo
+                        }
+                        else
+                        {
+                            IEnumerable<AbilityUserAIProfileDef> enumerable = this.Pawn.EligibleAIProfiles();
+                            if (enumerable != null && enumerable.Count() > 0)
                             {
-                                if (item != null)
+                                foreach (AbilityUserAIProfileDef item in enumerable)
                                 {
-                                    AbilityAIDef useThisAbility = null;
-                                    if (item.decisionTree != null)
+                                    if (item != null)
                                     {
-                                        useThisAbility = item.decisionTree.RecursivelyGetAbility(this.Pawn);
-                                    }
-                                    if (useThisAbility != null)
-                                    {
-                                        ThingComp val = this.Pawn.AllComps.FirstOrDefault((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
-                                        CompAbilityUser compAbilityUser = val as CompAbilityUser;
-                                        if (compAbilityUser != null)
+                                        AbilityAIDef useThisAbility = null;
+                                        if (item.decisionTree != null)
                                         {
-                                            PawnAbility pawnAbility = compAbilityUser.AbilityData?.AllPowers?.FirstOrDefault((PawnAbility ability) => ability?.Def == useThisAbility.ability);
-                                            string reason = "";
-                                            if (pawnAbility != null && pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
+                                            useThisAbility = item.decisionTree.RecursivelyGetAbility(this.Pawn);
+                                        }
+                                        if (useThisAbility != null)
+                                        {
+                                            ThingComp val = this.Pawn.AllComps.FirstOrDefault((ThingComp comp) => ((object)comp).GetType() == item.compAbilityUserClass);
+                                            CompAbilityUser compAbilityUser = val as CompAbilityUser;
+                                            if (compAbilityUser != null)
                                             {
-                                                LocalTargetInfo target = useThisAbility.Worker.TargetAbilityFor(useThisAbility, this.Pawn);
-                                                if (target.IsValid && pawnAbility.Def is TMAbilityDef aiDef
-                                                    && AutoCast.TM_AutocastCombat.AllowsAutomaticCast(this.Pawn, aiDef, target)
-#if RW17
-                                                    && Compatibility.AbilityCastSafety.CanAutocast(pawnAbility.Verb, target)
-#endif
-                                                    )
+                                                PawnAbility pawnAbility = compAbilityUser.AbilityData?.AllPowers?.FirstOrDefault((PawnAbility ability) => ability?.Def == useThisAbility.ability);
+                                                string reason = "";
+                                                if (pawnAbility != null && pawnAbility.CanCastPowerCheck(AbilityContext.AI, out reason))
                                                 {
-                                                    AutoCast.DoJob.Execute(pawnAbility.UseAbility(AbilityContext.AI, target), this.Pawn);
+                                                    LocalTargetInfo target = useThisAbility.Worker.TargetAbilityFor(useThisAbility, this.Pawn);
+                                                    if (target.IsValid && pawnAbility.Def is TMAbilityDef aiDef
+                                                        && AutoCast.TM_AutocastCombat.AllowsAutomaticCast(this.Pawn, aiDef, target)
+#if RW17
+                                                        && Compatibility.AbilityCastSafety.CanAutocast(pawnAbility.Verb, target)
+#endif
+                                                        )
+                                                    {
+                                                        AutoCast.DoJob.Execute(pawnAbility.UseAbility(AbilityContext.AI, target), this.Pawn);
+                                                    }
                                                 }
                                             }
                                         }
@@ -1184,7 +1195,7 @@ namespace TorannMagic
 
         public void LevelUp(bool hideNotification = false)
         {
-            if (!(this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) || this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer)))
+            if (!TM_Calc.IsCrossClass(this.Pawn, true))
             {
                 if (this.MagicUserLevel < (this.customClass?.maxMageLevel ?? 200))
                 {
@@ -2497,6 +2508,30 @@ namespace TorannMagic
                         this.AddPawnAbility(TorannMagicDefOf.TM_ChaosTradition);
                         TM_Calc.AssignChaosMagicPowers(this, !abilityUser.IsColonist);
                     }
+                    flag2 = TorannMagicDefOf.TM_WeatherMage != null && abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_WeatherMage);
+                    if (flag2)
+                    {
+                        var weatherPowers = this.MagicData.MagicPowersWeather;
+                        for (int i = 0; i < weatherPowers.Count; i++)
+                        {
+                            MagicPower mp = weatherPowers[i];
+                            if (mp?.abilityDef == null) continue;
+                            if (mp.abilityDef.defName == ClassProgression.WeatherMageProgression.SovereignSky)
+                            {
+                                mp.learned = false;
+                                continue;
+                            }
+                            mp.learned = true;
+                            this.AddPawnAbility(mp.abilityDef);
+                        }
+                        if (!abilityUser.IsColonist && TorannMagicDefOf.TM_WeatherSovereignSky != null)
+                        {
+                            if ((ModOptions.Settings.Instance.AIHardMode && Rand.Chance(hardModeMasterChance)) || Rand.Chance(masterChance))
+                            {
+                                this.AddPawnAbility(TorannMagicDefOf.TM_WeatherSovereignSky);
+                            }
+                        }
+                    }
                 }
                 AssignAdvancedClassAbilities(true);
             }
@@ -2604,16 +2639,27 @@ namespace TorannMagic
                 {
                     if (this.spell_Rain == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.HeartOfFrost))
                     {
-                        this.RemovePawnAbility(TorannMagicDefOf.TM_Rainmaker);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Rainmaker);
-
+                        var rainOwner = this.MagicData.MagicPowersHoF.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Rainmaker));
+                        var currentRain = rainOwner?.abilityDef ?? TorannMagicDefOf.TM_Rainmaker;
+                        if (rainOwner != null)
+                        {
+                            foreach (var d in rainOwner.TMabilityDefs)
+                                if (d != currentRain) this.RemovePawnAbility(d);
+                        }
+                        this.RemovePawnAbility(currentRain);
+                        this.AddPawnAbility(currentRain);
                     }
                     if (this.spell_Blink == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.Arcanist))
                     {
-                        var currentBlink = this.MagicData.MagicPowersA.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink))?.abilityDef
-                            ?? TorannMagicDefOf.TM_Blink;
+                        var blinkOwner = this.MagicData.MagicPowersA.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Blink));
+                        var currentBlink = blinkOwner?.abilityDef ?? TorannMagicDefOf.TM_Blink;
                         if (!abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage))
                         {
+                            if (blinkOwner != null)
+                            {
+                                foreach (var d in blinkOwner.TMabilityDefs)
+                                    if (d != currentBlink) this.RemovePawnAbility(d);
+                            }
                             this.RemovePawnAbility(currentBlink);
                             this.AddPawnAbility(currentBlink);
                         }
@@ -2629,6 +2675,11 @@ namespace TorannMagic
                             }
                             if (!hasAbility)
                             {
+                                if (blinkOwner != null)
+                                {
+                                    foreach (var d in blinkOwner.TMabilityDefs)
+                                        if (d != currentBlink) this.RemovePawnAbility(d);
+                                }
                                 this.RemovePawnAbility(currentBlink);
                                 this.AddPawnAbility(currentBlink);
                             }
@@ -2636,19 +2687,33 @@ namespace TorannMagic
                     }
                     if (this.spell_Teleport == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.Arcanist))
                     {
-                        if (!(abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage) && this.MagicData.MagicPowersA.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Teleport).learned))
+                        var tpOwner = this.MagicData.MagicPowersA.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Teleport));
+                        var currentTp = tpOwner?.abilityDef ?? TorannMagicDefOf.TM_Teleport;
+                        if (!(abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage) && tpOwner?.learned == true))
                         {
-                            this.RemovePawnAbility(TorannMagicDefOf.TM_Teleport);
-                            this.AddPawnAbility(TorannMagicDefOf.TM_Teleport);
+                            if (tpOwner != null)
+                            {
+                                foreach (var d in tpOwner.TMabilityDefs)
+                                    if (d != currentTp) this.RemovePawnAbility(d);
+                            }
+                            this.RemovePawnAbility(currentTp);
+                            this.AddPawnAbility(currentTp);
                         }
                     }
                     
                     if (this.spell_Heal == true && !abilityUser.story.traits.HasTrait(TorannMagicDefOf.Paladin))
                     {
+                        var healOwner = this.MagicData.MagicPowersP.FirstOrDefault(x => x.TMabilityDefs.Contains(TorannMagicDefOf.TM_Heal));
+                        var currentHeal = healOwner?.abilityDef ?? TorannMagicDefOf.TM_Heal;
                         if (!abilityUser.story.traits.HasTrait(TorannMagicDefOf.ChaosMage))
                         {
-                            this.RemovePawnAbility(TorannMagicDefOf.TM_Heal);
-                            this.AddPawnAbility(TorannMagicDefOf.TM_Heal);
+                            if (healOwner != null)
+                            {
+                                foreach (var d in healOwner.TMabilityDefs)
+                                    if (d != currentHeal) this.RemovePawnAbility(d);
+                            }
+                            this.RemovePawnAbility(currentHeal);
+                            this.AddPawnAbility(currentHeal);
                         }
                         else
                         {
@@ -2662,8 +2727,8 @@ namespace TorannMagic
                             }
                             if (!hasAbility)
                             {
-                                this.RemovePawnAbility(TorannMagicDefOf.TM_Heal);
-                                this.AddPawnAbility(TorannMagicDefOf.TM_Heal);
+                                this.RemovePawnAbility(currentHeal);
+                                this.AddPawnAbility(currentHeal);
                             }
                         }
                     }
@@ -3733,7 +3798,11 @@ namespace TorannMagic
             }
             float floor = .5f * magicDef.manaCost;
             float normalCost = Mathf.Max(adjustedManaCost,floor);
-            return upkeep ? normalCost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,normalCost,magicDef.manaCost,floor);
+            if (!upkeep)
+            {
+                normalCost *= AetherFlow.AetherTacticalCombatUtility.GetMageCellManaCostFactor(Pawn, magicDef);
+            }
+            return upkeep ? normalCost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,normalCost,magicDef.manaCost,Mathf.Min(floor, normalCost));
         }
 
         public override List<HediffDef> IgnoredHediffs()
@@ -8601,9 +8670,11 @@ namespace TorannMagic
                 defaultLabel = (combat ? "TM_TechnoWeapon_ver" : repair ? "TM_TechnoBitRepair" : enabled() ? "TM_TechnoBitEnabled" : "TM_TechnoBitDisabled").Translate(),
                 defaultDesc = (combat ? "TM_ElementalShotToggleDesc" : repair ? "TM_TechnoBitRepairDesc" : "TM_TechnoBitToggleDesc").Translate(),
                 Order = combat || repair ? -88 : -89,
-                icon = ContentFinder<Texture2D>.Get("UI/" + icon)
+                icon = TMAbilityIconTheme.GetUiTexture("UI/" + icon)
             };
         }
+
+        internal void ClearGizmoCommandCache() => gizmoCommands?.Clear();
 
         public Command GetGizmoCommands(string key)
         {
@@ -8621,7 +8692,7 @@ namespace TorannMagic
                         Order = 61,
                         defaultLabel = TM_TextPool.TM_RemoveSymbiosis,
                         defaultDesc = TM_TextPool.TM_RemoveSymbiosisDesc,
-                        icon = ContentFinder<Texture2D>.Get("UI/remove_spiritpossession", true),
+                        icon = TMAbilityIconTheme.GetUiTexture("UI/remove_spiritpossession", true),
                     };
                     gizmoCommands.Add(key, itemSymbiosis);
                 }
@@ -8636,7 +8707,7 @@ namespace TorannMagic
                         Order = 51,
                         defaultLabel = TM_TextPool.TM_PromoteWanderer,
                         defaultDesc = TM_TextPool.TM_PromoteWandererDesc,
-                        icon = ContentFinder<Texture2D>.Get("UI/wanderer", true),
+                        icon = TMAbilityIconTheme.GetUiTexture("UI/wanderer", true),
                     };
                     gizmoCommands.Add(key, itemWanderer);
                 }

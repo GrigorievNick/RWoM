@@ -93,8 +93,16 @@ namespace TorannMagic
                 Snapshot after = Capture(pawn);
                 if (before.MagicReady && magic != null && Keys(before.Magic) != Keys(after.Magic))
                     ReconcileMagic(magic, before.Magic, after.Magic);
+                else if (!before.MagicReady && magic != null && magic.TickConditionsMet
+                    && pawn.Spawned && Current.ProgramState == ProgramState.Playing
+                    && pawn.needs != null && pawn.health?.hediffSet != null)
+                    magic.PostInitializeTick();
                 if (before.MightReady && might != null && Keys(before.Might) != Keys(after.Might))
                     ReconcileMight(might, before.Might, after.Might);
+                else if (!before.MightReady && might != null && might.TickConditionsMet
+                    && pawn.Spawned && Current.ProgramState == ProgramState.Playing
+                    && pawn.needs != null && pawn.health?.hediffSet != null)
+                    might.PostInitializeTick();
             }
             finally { state.Reconciling = false; }
         }
@@ -376,9 +384,10 @@ namespace TorannMagic
         {
             var data = comp.MightData;
             if (data == null) return;
+            SyncMightScrollOwners(comp);
             var families = data.AllMightPowers.Select(p => p.TMabilityDefs).ToList();
             var keep = Expand(after.SelectMany(c => c.Abilities), families);
-            keep.UnionWith(Expand(data.MightPowersStandalone.Concat(data.MightPowersCustomStandalone).Where(p => p.learned).SelectMany(p => p.TMabilityDefs), families));
+            keep.UnionWith(Expand(SharedMightPowers(comp).Where(p => p.learned).SelectMany(p => p.TMabilityDefs), families));
             var removed = Expand(before.SelectMany(c => c.Abilities), families);
             removed.ExceptWith(keep);
             RemoveRuntime(comp, removed);
@@ -427,12 +436,20 @@ namespace TorannMagic
             ReconcileMagic(comp, newData ? new List<ClassEntry>() : classes, classes);
             foreach (var power in SharedMagicPowers(comp)
                 .Concat(TM_ChaosProgression.ActivePowers(comp)).Where(p => p.learned))
+            {
+                if (power.TMabilityDefs != null && power.TMabilityDefs.Count > 1)
+                {
+                    foreach (var d in power.TMabilityDefs)
+                        if (d != null && d != power.abilityDef) comp.RemovePawnAbility(d);
+                }
                 Grant(comp, power.abilityDef, power.TMabilityDefs);
+            }
             comp.RestoreSavedCooldowns();
         }
 
         public static void RestoreCurrentMightRuntime(CompAbilityUserMight comp, bool newData = false)
         {
+            SyncMightScrollOwners(comp);
             var classes = MightClasses(comp.Pawn, comp.MightData);
             RestoreEmptyClassicMightStarter(comp, classes);
             if (newData)
@@ -441,7 +458,7 @@ namespace TorannMagic
                     if (saved?.Def == null) continue;
                     var owner = comp.MightData.AllMightPowers.FirstOrDefault(p => p.TMabilityDefs.Contains(saved.Def));
                     if (owner == null || (!classes.Any(c => Matches(c.Abilities, owner.TMabilityDefs))
-                        && !comp.MightData.MightPowersStandalone.Contains(owner) && !comp.MightData.MightPowersCustomStandalone.Contains(owner))) continue;
+                        && !SharedMightPowers(comp).Contains(owner))) continue;
                     owner.learned = true;
                     owner.level = Math.Max(owner.level, owner.TMabilityDefs.IndexOf(saved.Def));
                 }
@@ -452,7 +469,11 @@ namespace TorannMagic
                 ClassProgression.BladeCareer.Restore(comp);
                 ClassProgression.RangerCareer.Restore(comp);
                 if (ClassProgression.ClassIdentity.TryGetState(comp.Pawn, out var martialState))
-                    { ClassProgression.AdditionalMartialRegistry.Current(martialState, out var discipline)?.Restore(comp, discipline); ClassProgression.CustomClassProgression.RestoreMightRuntime(comp); }
+                {
+                    foreach (var (handler, discipline) in ClassProgression.AdditionalMartialRegistry.AllActive(martialState))
+                        handler.Restore(comp, discipline);
+                    ClassProgression.CustomClassProgression.RestoreMightRuntime(comp);
+                }
             }
             ReconcileMight(comp, newData ? new List<ClassEntry>() : classes, classes);
             foreach (var power in ClassProgression.WandererLessons.MartialPicks(comp, ClassProgression.WandererLessons.Path(comp.Pawn)))
@@ -465,9 +486,16 @@ namespace TorannMagic
             // owners remain authoritative when rebuilding the ability bar.
             var restoredPowers = comp.MightData.EditorSkillsConfigured
                 ? comp.MightData.AllMightPowers
-                : comp.MightData.MightPowersStandalone.Concat(comp.MightData.MightPowersCustomStandalone);
+                : SharedMightPowers(comp);
             foreach (var power in restoredPowers.Where(p => p.learned))
+            {
+                if (power.TMabilityDefs != null && power.TMabilityDefs.Count > 1)
+                {
+                    foreach (var d in power.TMabilityDefs)
+                        if (d != null && d != power.abilityDef) comp.RemovePawnAbility(d);
+                }
                 Grant(comp, power.abilityDef, power.TMabilityDefs);
+            }
             comp.RestoreSavedCooldowns();
         }
 
@@ -500,7 +528,8 @@ namespace TorannMagic
             "TM_TechnoWeapon",
             "TM_BloodMoon",
             "TM_Shapeshift",
-            "TM_Recall"
+            "TM_Recall",
+            "TM_WeatherSovereignSky"
         };
 
         private static bool IsClassicTomeLockedPower(MagicPower power)
@@ -509,17 +538,17 @@ namespace TorannMagic
             return power.TMabilityDefs != null && power.TMabilityDefs.Any(d => d?.defName != null && ClassicTomeLockedAbilityDefs.Contains(d.defName));
         }
 
-        private static void SyncClassicStandaloneScrollOwners(CompAbilityUserMagic comp)
+        public static void SyncStandaloneMagicFlags(CompAbilityUserMagic comp)
         {
             var data = comp?.MagicData;
-            if (data == null) return;
+            if (data == null || data.EditorSkillsConfigured) return;
             if (comp.spell_Sunlight && TorannMagicDefOf.TM_Sunlight != null)
             {
                 var sunlight = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sunlight));
                 if (sunlight != null && !sunlight.learned)
                 {
                     sunlight.learned = true;
-                    if (!comp.spell_PowerNode && !data.EditorSkillsConfigured && TorannMagicDefOf.TM_PowerNode != null)
+                    if (!comp.spell_PowerNode && TorannMagicDefOf.TM_PowerNode != null)
                     {
                         var powerNode = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_PowerNode));
                         if (powerNode != null && powerNode.learned)
@@ -530,11 +559,46 @@ namespace TorannMagic
                     }
                 }
             }
-            if (comp.spell_Extinguish && TorannMagicDefOf.TM_Extinguish != null)
+            foreach (var ability in ClassProgression.ClassSpellAccess.FlagAbilities(comp))
             {
-                var extinguish = data.MagicPowersStandalone.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Extinguish));
-                if (extinguish != null) extinguish.learned = true;
+                if (ability == null || ability == TorannMagicDefOf.TM_TimeMark) continue;
+                var standalone = data.MagicPowersStandalone.FirstOrDefault(p => p?.TMabilityDefs?.Contains(ability) == true);
+                if (standalone != null && !standalone.learned && ReferenceEquals(PreferredMagicOwner(comp, ability), standalone))
+                    standalone.learned = true;
             }
+        }
+
+        private static void SyncClassicStandaloneScrollOwners(CompAbilityUserMagic comp)
+            => SyncStandaloneMagicFlags(comp);
+
+        public static void SyncMightScrollOwners(CompAbilityUserMight comp)
+        {
+            var data = comp?.MightData;
+            if (data == null || data.EditorSkillsConfigured) return;
+            void Mark(bool flag, TMAbilityDef def, IEnumerable<MightPower> pool = null)
+            {
+                if (!flag || def == null) return;
+                var owner = (pool ?? data.MightPowersStandalone)?.FirstOrDefault(p => p?.TMabilityDefs?.Contains(def) == true);
+                if (owner != null) owner.learned = true;
+            }
+            Mark(comp.skill_Sprint, TorannMagicDefOf.TM_Sprint, data.MightPowersG);
+            Mark(comp.skill_GearRepair, TorannMagicDefOf.TM_GearRepair);
+            Mark(comp.skill_InnerHealing, TorannMagicDefOf.TM_InnerHealing);
+            Mark(comp.skill_StrongBack, TorannMagicDefOf.TM_StrongBack);
+            Mark(comp.skill_HeavyBlow, TorannMagicDefOf.TM_HeavyBlow);
+            Mark(comp.skill_ThickSkin, TorannMagicDefOf.TM_ThickSkin);
+            Mark(comp.skill_FightersFocus, TorannMagicDefOf.TM_FightersFocus);
+            Mark(comp.skill_Teach, TorannMagicDefOf.TM_TeachMight);
+            Mark(comp.skill_ThrowingKnife, TorannMagicDefOf.TM_ThrowingKnife);
+            Mark(comp.skill_BurningFury, TorannMagicDefOf.TM_BurningFury);
+            Mark(comp.skill_PommelStrike, TorannMagicDefOf.TM_PommelStrike);
+            Mark(comp.skill_TempestStrike, TorannMagicDefOf.TM_TempestStrike);
+            Mark(comp.skill_Legion, TorannMagicDefOf.TM_Legion);
+            Mark(comp.skill_PistolWhip, TorannMagicDefOf.TM_PistolWhip, data.MightPowersSS);
+            Mark(comp.skill_SuppressingFire, TorannMagicDefOf.TM_SuppressingFire, data.MightPowersSS);
+            Mark(comp.skill_Mk203GL, TorannMagicDefOf.TM_Mk203GL, data.MightPowersSS);
+            Mark(comp.skill_Buckshot, TorannMagicDefOf.TM_Buckshot, data.MightPowersSS);
+            Mark(comp.skill_BreachingCharge, TorannMagicDefOf.TM_BreachingCharge, data.MightPowersSS);
         }
 
         private static void RestoreEmptyClassicFullTome(CompAbilityUserMagic comp, List<ClassEntry> classes)
@@ -681,8 +745,47 @@ namespace TorannMagic
         }
 
         private static IEnumerable<MagicPower> SharedMagicPowers(CompAbilityUserMagic comp)
-            => comp.MagicData.MagicPowersStandalone.Concat(comp.MagicData.MagicPowersCustomStandalone)
-                .Concat(comp.MagicData.MagicPowersCustom.Where(p => IsIndependentCustomCantrip(comp, p))).Distinct();
+        {
+            var data = comp.MagicData;
+            var list = data.MagicPowersStandalone
+                .Concat(data.MagicPowersCustomStandalone)
+                .Concat(data.MagicPowersCustom.Where(p => IsIndependentCustomCantrip(comp, p)))
+                .ToList();
+            if (!HasTrait(comp.Pawn, "ChaosMage"))
+            {
+                void AddFlaggedShared(bool flag, TMAbilityDef def, List<MagicPower> pool)
+                {
+                    if (!flag || def == null || pool == null) return;
+                    var owner = pool.FirstOrDefault(p => p?.learned == true && p.TMabilityDefs?.Contains(def) == true);
+                    if (owner != null && !list.Contains(owner)) list.Add(owner);
+                }
+                AddFlaggedShared(comp.spell_Rain, TorannMagicDefOf.TM_Rainmaker, data.MagicPowersHoF);
+                AddFlaggedShared(comp.spell_Blink, TorannMagicDefOf.TM_Blink, data.MagicPowersA);
+                AddFlaggedShared(comp.spell_Teleport, TorannMagicDefOf.TM_Teleport, data.MagicPowersA);
+                AddFlaggedShared(comp.spell_Heal, TorannMagicDefOf.TM_Heal, data.MagicPowersP);
+                AddFlaggedShared(comp.spell_SummonMinion, TorannMagicDefOf.TM_SummonMinion, data.MagicPowersS);
+            }
+            return list.Distinct();
+        }
+
+        private static IEnumerable<MightPower> SharedMightPowers(CompAbilityUserMight comp)
+        {
+            var data = comp.MightData;
+            var list = data.MightPowersStandalone.Concat(data.MightPowersCustomStandalone).ToList();
+            void AddFlagged(bool flag, TMAbilityDef def, List<MightPower> pool)
+            {
+                if (!flag || def == null || pool == null) return;
+                var owner = pool.FirstOrDefault(p => p?.TMabilityDefs?.Contains(def) == true);
+                if (owner != null && !list.Contains(owner)) list.Add(owner);
+            }
+            AddFlagged(comp.skill_Sprint, TorannMagicDefOf.TM_Sprint, data.MightPowersG);
+            AddFlagged(comp.skill_PistolWhip, TorannMagicDefOf.TM_PistolWhip, data.MightPowersSS);
+            AddFlagged(comp.skill_SuppressingFire, TorannMagicDefOf.TM_SuppressingFire, data.MightPowersSS);
+            AddFlagged(comp.skill_Mk203GL, TorannMagicDefOf.TM_Mk203GL, data.MightPowersSS);
+            AddFlagged(comp.skill_Buckshot, TorannMagicDefOf.TM_Buckshot, data.MightPowersSS);
+            AddFlagged(comp.skill_BreachingCharge, TorannMagicDefOf.TM_BreachingCharge, data.MightPowersSS);
+            return list;
+        }
 
         public static void ResetMagicRuntime(CompAbilityUserMagic comp)
         {

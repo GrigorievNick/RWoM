@@ -6,4 +6,15 @@
   <TM_TravelSafety_Heat>calor peligroso</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>la envoltura etérea está a punto de desaparecer</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>El destino ya no es seguro. Da una nueva orden de desplazamiento para confirmar el riesgo.</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0} no puede usar Paso de la hoja sobre ese objetivo: no hay una línea de embestida despejada.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} no puede usar Paso de la hoja sobre suelo vacío: haz clic directamente en un enemigo en pie para embestir y golpear.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} no puede usar Paso de la hoja sobre {1}: el objetivo ya está abatido.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} no puede usar Paso de la hoja sobre {1}: el objetivo debe ser activamente hostil.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} no puede usar Paso de la hoja sobre {1}: ya está cuerpo a cuerpo (se necesita al menos 1 casilla de distancia para embestir).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} no puede usar Paso de la hoja sobre {1}: una puerta cerrada bloquea la línea recta de embestida.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} no puede usar Paso de la hoja sobre {1}: un muro o terreno infranqueable bloquea la línea recta de embestida.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} no puede usar Paso de la hoja sobre {1}: {2} se interpone en la línea recta de embestida.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} no puede usar Paso de la hoja sobre {1}: la casilla de llegada frente al objetivo está bloqueada por {2}; prueba desde un ángulo despejado.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} no puede usar Paso de la hoja sobre {1}: no hay una casilla libre donde detenerse justo frente al objetivo.</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>Ningún colono aceptó la orden {0}: la aceptan los colonos que estén trabajando a 6 casillas o menos del punto marcado (Social aumenta la probabilidad en otras órdenes).</TM_CommanderNoTakers>
 </LanguageData>

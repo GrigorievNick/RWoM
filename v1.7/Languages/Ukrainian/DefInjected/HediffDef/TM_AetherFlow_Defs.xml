@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>ефірне перевантаження</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>Перенасичення нервової системи надщільним або диким ефіром, що викликає біль і порушення координації.</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>поколювання</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>насичення</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>перевантаження</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>ефірна тиша</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>Благословенний спокій усередині антимагічного вакуумного залу для колоністів з алергією на ману.</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>полегшення</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>могильний холод міазмів</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>Крижане заціпеніння від вдихання некротичних міазмів. Захищають ефірні решітки-фільтри або благодать Аніми.</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>озноб</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>заціпеніння</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>благодать Аніми</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>М'яке життєдайне тепло потоків Аніми від священних дерев або статуеток із мана-дерева.</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>гармонія</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>трепет серпанку Порожнечі</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>Гнітючий шепіт багряного серпанку Порожнечі, що тривожить звичайних поселенців.</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>тривога</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>пригнічення</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>тепло тигля Аніми</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>Затишна аура цеху від Мана-Тигля на кристалі Аніми, що прискорює загоєння й піднімає настрій.</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>натхнення</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>ефірна німота</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>Деструктивний некротичний або порожнинний резонанс, що відтинає мага від плетіння мани та блокує закляття без фізичної шкоди.</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>німота</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>антимагічна ясність</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>Бойова зосередженість звичайних бійців без класів в ефірному вакуумі (&lt;20% мани). Дає -40% вхідної магічної шкоди, імунітет до міазмів, кращу влучність і швидкість руху.</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>зосередженість</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>оверклок дикого ефіру</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>Високочастотний розряд дикого ефіру, що прискорює стрільбу, прицілювання та удари й підриває густі кишені мани під ціллю.</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>прискорений</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>живлення розрядника інквізитора</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>Насичує кулі та удари зарядом, що випалює ману й накладає ефірну німоту на ворожих магів при влучанні.</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>мисливець на магів</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>біо-регенератор Аніми</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>Польова мікро-інфузія благодаті Аніми: тамує біль, захищає від міазмів і швидко загоює рани в бою.</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>регенерація</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+</LanguageData>

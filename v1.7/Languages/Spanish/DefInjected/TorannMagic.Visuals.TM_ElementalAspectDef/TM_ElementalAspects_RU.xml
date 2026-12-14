@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Aspect_AzulaBlueFlame.label>Llama azul de Azula</TM_Aspect_AzulaBlueFlame.label>
+  <TM_Aspect_AzulaBlueFlame.description>Refina las longitudes de onda arcanas y pirománticas en una intensa llamarada de cobalto y zafiro.</TM_Aspect_AzulaBlueFlame.description>
+  <TM_Aspect_NecroGhostfire.label>Necrollama fantasmal</TM_Aspect_NecroGhostfire.label>
+  <TM_Aspect_NecroGhostfire.description>Imbuye los hechizos, círculos y resplandores de avatar con un sobrecogedor fuego espectral verde esmeralda pálido.</TM_Aspect_NecroGhostfire.description>
+  <TM_Aspect_CrimsonLightning.label>Tempestad carmesí</TM_Aspect_CrimsonLightning.label>
+  <TM_Aspect_CrimsonLightning.description>Canaliza arcos volátiles escarlata y carmesí a través de los sellos de lanzamiento, proyectiles e impactos.</TM_Aspect_CrimsonLightning.description>
+  <TM_Aspect_GoldenFrost.label>Escarcha dorada solar</TM_Aspect_GoldenFrost.label>
+  <TM_Aspect_GoldenFrost.description>Transmuta los fragmentos cristalinos y los sellos mágicos en una radiante luz ámbar y dorada.</TM_Aspect_GoldenFrost.description>
+  <TM_Aspect_StarlightArcane.label>Luz estelar astral</TM_Aspect_StarlightArcane.label>
+  <TM_Aspect_StarlightArcane.description>Envuelve las matrices de conjuros y las estelas de vuelo en un luminoso fulgor astral violeta e índigo.</TM_Aspect_StarlightArcane.description>
+  <TM_Aspect_EmeraldStorm.label>Vendaval de jade</TM_Aspect_EmeraldStorm.label>
+  <TM_Aspect_EmeraldStorm.description>Infunde las descargas mágicas y los sellos con una nítida luminiscencia eólica de jade y turquesa.</TM_Aspect_EmeraldStorm.description>
+</LanguageData>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ShroudOfUndeath_Recipe.description>Confecciona a Mortalha do Ceifador de Almas — um traje místico que amplia a arte da necromancia.</TM_ShroudOfUndeath_Recipe.description>
+  <TM_ShroudOfUndeath_Recipe.jobString>confeccionando Mortalha</TM_ShroudOfUndeath_Recipe.jobString>
+  <TM_ShroudOfUndeath_Recipe.label>confeccionar mortalha do ceifador de almas</TM_ShroudOfUndeath_Recipe.label>
+  <TM_SilkGolem_EnergyConverter.description>Aumenta em 8% a eficiência da energia absorvida e utilizada pelo golem.</TM_SilkGolem_EnergyConverter.description>
+  <TM_SilkGolem_EnergyConverter.jobString>construindo conversor de energia</TM_SilkGolem_EnergyConverter.jobString>
+  <TM_SilkGolem_EnergyConverter.label>conversor de energia</TM_SilkGolem_EnergyConverter.label>
+  <TM_SilkGolem_EnergyMax.description>Cria uma célula de energia que aumenta a energia máxima em 100 por célula.</TM_SilkGolem_EnergyMax.description>
+  <TM_SilkGolem_EnergyMax.jobString>criando célula de energia</TM_SilkGolem_EnergyMax.jobString>
+  <TM_SilkGolem_EnergyMax.label>célula de energia</TM_SilkGolem_EnergyMax.label>
+  <TM_SilkGolem_EnergyRegen.description>Aumenta a taxa de regeneração de energia do golem em 10%.</TM_SilkGolem_EnergyRegen.description>
+  <TM_SilkGolem_EnergyRegen.jobString>construindo gerador de energia</TM_SilkGolem_EnergyRegen.jobString>
+  <TM_SilkGolem_EnergyRegen.label>gerador de energia</TM_SilkGolem_EnergyRegen.label>
+  <TM_SilkGolem_LifeStage.description>Melhora e refina a estrutura do golem a cada nível [1,2,3]:
+Movimento:	+[20/30/40]%
+Vida:		+[20/40/60]%</TM_SilkGolem_LifeStage.description>
+  <TM_SilkGolem_LifeStage.jobString>melhorando estrutura do golem</TM_SilkGolem_LifeStage.jobString>
+  <TM_SilkGolem_LifeStage.label>nível de estrutura</TM_SilkGolem_LifeStage.label>
+  <TM_SilkGolem_RepairBlock.description>Substitui partes faltantes do golem que não exigem melhoria.</TM_SilkGolem_RepairBlock.description>
+  <TM_SilkGolem_RepairBlock.jobString>fabricando peça de golem</TM_SilkGolem_RepairBlock.jobString>
+  <TM_SilkGolem_RepairBlock.label>Restauração de peça</TM_SilkGolem_RepairBlock.label>
+  <TM_SilkGolem_Skills.description>O golem de seda melhora a qualidade de supervisão em 1 ponto de perícia.</TM_SilkGolem_Skills.description>
+  <TM_SilkGolem_Skills.jobString>fabricando melhoria de golem</TM_SilkGolem_Skills.jobString>
+  <TM_SilkGolem_Skills.label>Perícias</TM_SilkGolem_Skills.label>
+  <TM_StrawGolem_Armor.description>Cada melhoria aumenta a armadura do golem por nível [1,2,3]:
+Contundente:	+[6,11,15]%
+Cortante:	+[5,9,13]%
+Térmica:	+[4,7,10]%</TM_StrawGolem_Armor.description>
+  <TM_StrawGolem_Armor.jobString>fabricando peça de golem</TM_StrawGolem_Armor.jobString>
+  <TM_StrawGolem_Armor.label>Armadura</TM_StrawGolem_Armor.label>
+  <TM_StrawGolem_EnergyConverter.description>Aumenta em 6% a eficiência da energia absorvida e utilizada pelo golem.</TM_StrawGolem_EnergyConverter.description>
+  <TM_StrawGolem_EnergyConverter.jobString>construindo conversor de energia</TM_StrawGolem_EnergyConverter.jobString>
+  <TM_StrawGolem_EnergyConverter.label>conversor de energia</TM_StrawGolem_EnergyConverter.label>
+  <TM_StrawGolem_EnergyMax.description>Cria uma célula de energia que aumenta a energia máxima em 100 por célula.</TM_StrawGolem_EnergyMax.description>
+  <TM_StrawGolem_EnergyMax.jobString>criando célula de energia</TM_StrawGolem_EnergyMax.jobString>
+  <TM_StrawGolem_EnergyMax.label>célula de energia</TM_StrawGolem_EnergyMax.label>
+  <TM_StrawGolem_EnergyRegen.description>Aumenta a taxa de regeneração de energia do golem em 20%.</TM_StrawGolem_EnergyRegen.description>
+  <TM_StrawGolem_EnergyRegen.jobString>construindo gerador de energia</TM_StrawGolem_EnergyRegen.jobString>
+  <TM_StrawGolem_EnergyRegen.label>gerador de energia</TM_StrawGolem_EnergyRegen.label>
+  <TM_StrawGolem_LifeStage.description>Melhora e refina a estrutura do golem a cada nível [1,2,3]:
+Movimento:	+[20/30/40]%
+Vida:		+[20/40/50]%</TM_StrawGolem_LifeStage.description>
+  <TM_StrawGolem_LifeStage.jobString>melhorando estrutura do golem</TM_StrawGolem_LifeStage.jobString>
+  <TM_StrawGolem_LifeStage.label>nível de estrutura</TM_StrawGolem_LifeStage.label>
+  <TM_StrawGolem_RepairBlock.description>Substitui partes faltantes do golem que não exigem melhoria.</TM_StrawGolem_RepairBlock.description>
+  <TM_StrawGolem_RepairBlock.jobString>fabricando peça de golem</TM_StrawGolem_RepairBlock.jobString>
+  <TM_StrawGolem_RepairBlock.label>Restauração de peça</TM_StrawGolem_RepairBlock.label>
+  <TM_StrawGolem_Scarecrow.description>O golem de palha afugenta pragas indesejadas para aumentar a velocidade de crescimento das plantas próximas.</TM_StrawGolem_Scarecrow.description>
+  <TM_StrawGolem_Scarecrow.jobString>fabricando melhoria de golem</TM_StrawGolem_Scarecrow.jobString>
+  <TM_StrawGolem_Scarecrow.label>Espantalho</TM_StrawGolem_Scarecrow.label>
+  <TM_StrawGolem_Seed.description>Melhora a perícia agrícola (plantas) do golem em 2.</TM_StrawGolem_Seed.description>
+  <TM_StrawGolem_Seed.jobString>fabricando melhoria de golem</TM_StrawGolem_Seed.jobString>
+  <TM_StrawGolem_Seed.label>Agricultura</TM_StrawGolem_Seed.label>
+  <TM_WoodGolem_Armor.description>Cada melhoria aumenta a armadura do golem:
+Contundente:	+[9,17,23]%
+Cortante:	+[8,15,21]%
+Térmica:	+[4,7,10]%</TM_WoodGolem_Armor.description>
+  <TM_WoodGolem_Armor.jobString>fabricando peça de golem</TM_WoodGolem_Armor.jobString>
+  <TM_WoodGolem_Armor.label>Endurecimento</TM_WoodGolem_Armor.label>
+  <TM_WoodGolem_EnergyConverter.description>Aumenta em 5% a eficiência da energia absorvida e utilizada pelo golem.</TM_WoodGolem_EnergyConverter.description>
+  <TM_WoodGolem_EnergyConverter.jobString>construindo conversor de energia</TM_WoodGolem_EnergyConverter.jobString>
+  <TM_WoodGolem_EnergyConverter.label>conversor de energia</TM_WoodGolem_EnergyConverter.label>
+  <TM_WoodGolem_EnergyMax.description>Cria uma célula de energia que aumenta a energia máxima em 100 por célula.</TM_WoodGolem_EnergyMax.description>
+  <TM_WoodGolem_EnergyMax.jobString>criando célula de energia</TM_WoodGolem_EnergyMax.jobString>
+  <TM_WoodGolem_EnergyMax.label>célula de energia</TM_WoodGolem_EnergyMax.label>
+  <TM_WoodGolem_EnergyRegen.description>Aumenta a taxa de regeneração de energia do golem em 15% por hora.</TM_WoodGolem_EnergyRegen.description>
+  <TM_WoodGolem_EnergyRegen.jobString>construindo gerador de energia</TM_WoodGolem_EnergyRegen.jobString>
+  <TM_WoodGolem_EnergyRegen.label>gerador de energia</TM_WoodGolem_EnergyRegen.label>
+  <TM_WoodGolem_LifeStage.description>Melhora e refina a estrutura do golem a cada nível [1,2,3]:
+Movimento:	+[20/30/40]%
+Vida:		+[20/40/60]%</TM_WoodGolem_LifeStage.description>
+  <TM_WoodGolem_LifeStage.jobString>melhorando estrutura do golem</TM_WoodGolem_LifeStage.jobString>
+  <TM_WoodGolem_LifeStage.label>nível de estrutura</TM_WoodGolem_LifeStage.label>
+  <TM_WoodGolem_RepairBlock.description>Substitui partes faltantes do golem que não exigem melhoria.</TM_WoodGolem_RepairBlock.description>
+  <TM_WoodGolem_RepairBlock.jobString>fabricando peça de golem</TM_WoodGolem_RepairBlock.jobString>
+  <TM_WoodGolem_RepairBlock.label>Restauração de peça</TM_WoodGolem_RepairBlock.label>
+  <TM_WoodGolem_Skills.description>O golem de madeira melhora a qualidade de culinária, construção e adestramento em 2 pontos de perícia.</TM_WoodGolem_Skills.description>
+  <TM_WoodGolem_Skills.jobString>fabricando melhoria de golem</TM_WoodGolem_Skills.jobString>
+  <TM_WoodGolem_Skills.label>Perícias</TM_WoodGolem_Skills.label>
+</LanguageData>

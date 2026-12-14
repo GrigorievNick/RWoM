@@ -22,6 +22,8 @@ namespace TorannMagic
         private readonly Dictionary<string, int> stagedMightPowerLevels = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> stagedMagicSkills = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> stagedMightSkills = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> stagedFiniteMagicSkills = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly Dictionary<string, int> stagedFiniteMightSkills = new Dictionary<string, int>(StringComparer.Ordinal);
         private int stagedMagicCostTotal;
         private int stagedMightCostTotal;
 
@@ -70,7 +72,8 @@ namespace TorannMagic
             stagedMagicStats.Values.Sum() + stagedMightStats.Values.Sum()
             + stagedMagicLearns.Count + stagedMightLearns.Count
             + stagedMagicPowerLevels.Values.Sum() + stagedMightPowerLevels.Values.Sum()
-            + stagedMagicSkills.Values.Sum() + stagedMightSkills.Values.Sum();
+            + stagedMagicSkills.Values.Sum() + stagedMightSkills.Values.Sum()
+            + stagedFiniteMagicSkills.Values.Sum() + stagedFiniteMightSkills.Values.Sum();
 
         public int EffectiveAvailableMagicPoints
             => Mathf.Max(0, (magic?.MagicData?.MagicAbilityPoints ?? 0) - stagedMagicCostTotal);
@@ -94,6 +97,8 @@ namespace TorannMagic
             stagedMightPowerLevels.Clear();
             stagedMagicSkills.Clear();
             stagedMightSkills.Clear();
+            stagedFiniteMagicSkills.Clear();
+            stagedFiniteMightSkills.Clear();
             stagedMagicCostTotal = 0;
             stagedMightCostTotal = 0;
             viewHeightKey = long.MinValue;
@@ -179,6 +184,23 @@ namespace TorannMagic
             stagedMightCostTotal += skill.costToLevel;
         }
 
+        public void StageFiniteSkill(string abilityDefName, bool mightBranch, int line)
+        {
+            if (string.IsNullOrEmpty(abilityDefName) || !ClassProgression.FiniteSkillTrees.HasLine(abilityDefName, line)) return;
+            bool stagedLearn = ClassProgression.ClassIdentity.TryGetState(pawn, out _)
+                && (mightBranch ? stagedMightLearns.Contains(abilityDefName) : stagedMagicLearns.Contains(abilityDefName));
+            if (!ClassProgression.FiniteSkillTrees.Owns(pawn, abilityDefName) && !stagedLearn) return;
+            string key = SkillStageKey(abilityDefName, line.ToString());
+            var dict = mightBranch ? stagedFiniteMightSkills : stagedFiniteMagicSkills;
+            dict.TryGetValue(key, out int extra);
+            int curRank = ClassProgression.FiniteSkillTrees.Rank(pawn, abilityDefName, line);
+            int avail = mightBranch ? EffectiveAvailableMightPoints : EffectiveAvailableMagicPoints;
+            if (curRank + extra >= 3 || avail < 1) return;
+            dict[key] = extra + 1;
+            if (mightBranch) stagedMightCostTotal += 1;
+            else stagedMagicCostTotal += 1;
+        }
+
         public void CommitStagedPlan()
         {
             if (pawn == null) return;
@@ -247,6 +269,18 @@ namespace TorannMagic
                     var skill = ab == null ? null : GetMightSkills(ab).FirstOrDefault(s => s.label == skillLabel);
                     if (skill == null) break;
                     TM_SyncedCommands.UpgradeMightSkill(pawn, baseAbilityName, skillLabel, skill.level);
+                }
+            }
+            foreach (var kv in stagedFiniteMagicSkills.Concat(stagedFiniteMightSkills))
+            {
+                int sep = kv.Key.IndexOf('|');
+                if (sep <= 0) continue;
+                string baseAbilityName = kv.Key.Substring(0, sep);
+                if (!int.TryParse(kv.Key.Substring(sep + 1), out int line)) continue;
+                for (int i = 0; i < kv.Value; i++)
+                {
+                    int rank = ClassProgression.FiniteSkillTrees.Rank(pawn, baseAbilityName, line);
+                    ClassProgression.ProgressionCommands.BuySkill(pawn, baseAbilityName, line, rank);
                 }
             }
 
@@ -414,13 +448,21 @@ namespace TorannMagic
             if (ab.defName != null && ab.defName.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0) return true;
             string desc = power.abilityDescDef?.description;
             if (!string.IsNullOrEmpty(desc) && desc.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
-            foreach (var sk in GetMagicSkills(ab))
+            var mSkills = GetMagicSkills(ab);
+            foreach (var sk in mSkills)
             {
                 if (sk == null) continue;
                 string skLbl = LanguageDatabase.activeLanguage != null && sk.label != null && sk.label.CanTranslate() ? sk.label.Translate().ToString() : sk.label;
                 string skDesc = LanguageDatabase.activeLanguage != null && sk.desc != null && sk.desc.CanTranslate() ? sk.desc.Translate().ToString() : sk.desc;
                 if (!string.IsNullOrEmpty(skLbl) && skLbl.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
                 if (!string.IsNullOrEmpty(skDesc) && skDesc.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ab);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, mSkills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                string rowText = FiniteSkillRowText(finiteId, fl, 0);
+                if (!string.IsNullOrEmpty(rowText) && rowText.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
             }
             return false;
         }
@@ -436,13 +478,21 @@ namespace TorannMagic
             if (ab.defName != null && ab.defName.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0) return true;
             string desc = MightPowerDescription(power);
             if (!string.IsNullOrEmpty(desc) && desc.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
-            foreach (var sk in GetMightSkills(ab))
+            var wSkills = GetMightSkills(ab);
+            foreach (var sk in wSkills)
             {
                 if (sk == null) continue;
                 string skLbl = LanguageDatabase.activeLanguage != null && sk.label != null && sk.label.CanTranslate() ? sk.label.Translate().ToString() : sk.label;
                 string skDesc = LanguageDatabase.activeLanguage != null && sk.desc != null && sk.desc.CanTranslate() ? sk.desc.Translate().ToString() : sk.desc;
                 if (!string.IsNullOrEmpty(skLbl) && skLbl.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
                 if (!string.IsNullOrEmpty(skDesc) && skDesc.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
+            }
+            string finiteId = PrimaryAbilityDefName(power.TMabilityDefs, ab);
+            int finiteLines = GetInlineFiniteSkillLineCount(finiteId, wSkills.Count);
+            for (int fl = 0; fl < finiteLines; fl++)
+            {
+                string rowText = FiniteSkillRowText(finiteId, fl, 0);
+                if (!string.IsNullOrEmpty(rowText) && rowText.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0) return true;
             }
             return false;
         }
@@ -470,5 +520,55 @@ namespace TorannMagic
 
         private int StagedMightSkillExtra(TMAbilityDef ability, MightPowerSkill skill)
             => planModeActive && ability?.defName != null && skill?.label != null && stagedMightSkills.TryGetValue(SkillStageKey(ability.defName, skill.label), out int v) ? v : 0;
+
+        private int StagedFiniteSkillExtra(string abilityDefName, bool mightBranch, int line)
+        {
+            if (!planModeActive || string.IsNullOrEmpty(abilityDefName)) return 0;
+            var dict = mightBranch ? stagedFiniteMightSkills : stagedFiniteMagicSkills;
+            return dict.TryGetValue(SkillStageKey(abilityDefName, line.ToString()), out int v) ? v : 0;
+        }
+
+        private void DrawBranchRespecButton(Rect rect, bool mage)
+        {
+            bool canRespec = ClassProgression.TM_SkillPointRespec.CanRespec(pawn, mage, out int refundable, out string disableKey);
+            string baseLbl = UxTr("TM_Respec_Btn", "Respec");
+            string btnLabel = refundable > 0 ? $"{baseLbl} (+{refundable})" : baseLbl;
+            string branchLabel = (mage ? "TM_Header" : "TM_HeaderMight").Translate().ToString();
+
+            string tip = canRespec
+                ? (LanguageDatabase.activeLanguage != null && "TM_Respec_Tooltip".CanTranslate()
+                    ? "TM_Respec_Tooltip".Translate(branchLabel, refundable).ToString()
+                    : $"Reset all spent {branchLabel} skill point upgrades and refund {refundable} SP.")
+                : (!string.IsNullOrEmpty(disableKey) && LanguageDatabase.activeLanguage != null && disableKey.CanTranslate()
+                    ? disableKey.Translate().ToString()
+                    : "No spent skill point upgrades available to refund right now.");
+            TooltipHandler.TipRegion(rect, tip);
+
+            GameFont prevFont = Text.Font;
+            bool prevEnabled = GUI.enabled;
+            Text.Font = GameFont.Tiny;
+            GUI.enabled = prevEnabled && canRespec;
+            try
+            {
+                if (Widgets.ButtonText(rect, btnLabel) && canRespec)
+                {
+                    string confirm = LanguageDatabase.activeLanguage != null && "TM_Respec_Confirm".CanTranslate()
+                        ? "TM_Respec_Confirm".Translate(pawn.LabelShortCap, branchLabel, refundable).ToString()
+                        : $"Reset all spent {branchLabel} skill point upgrades on {pawn.LabelShortCap} and refund {refundable} SP?\n\nLevel, XP, class stages, trials, and unlocked abilities are preserved.";
+                    Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(confirm, () =>
+                    {
+                        ResetStagedPlan();
+                        TM_SyncedCommands.RespecSkillPoints(pawn, mage);
+                        filtersBuilt = false;
+                        viewHeightKey = long.MinValue;
+                    }));
+                }
+            }
+            finally
+            {
+                GUI.enabled = prevEnabled;
+                Text.Font = prevFont;
+            }
+        }
     }
 }

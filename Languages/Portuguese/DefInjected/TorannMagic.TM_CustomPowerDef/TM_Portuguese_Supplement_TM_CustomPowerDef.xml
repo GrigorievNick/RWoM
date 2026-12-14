@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CombatDrugs.customPower.skills.0.description>Aumenta o número de efeitos aplicados:
+Nível 0: 1 efeito
+Nível 1: 2 efeitos
+Nível 2: 3 efeitos
+Nível 3: todos os 4 efeitos</TM_CombatDrugs.customPower.skills.0.description>
+  <TM_CombatDrugs.customPower.skills.1.description>Dura 120s mais 20s por nível de habilidade.</TM_CombatDrugs.customPower.skills.1.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.0.description>Aumenta a mana restaurada por Consumir cadáver em 7% por nível de habilidade.</TM_ConsumeCorpse_Mass.customPower.skills.0.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.1.description>Consumir cadáver também cura as feridas físicas do conjurador.
+A quantidade de cura varia conforme o tipo (humano ou animal) e o estado de conservação do cadáver ou morto-vivo consumido.
+Aumenta o dano causado a mortos-vivos inimigos em 15% por nível de habilidade.</TM_ConsumeCorpse_Mass.customPower.skills.1.description>
+  <TM_Discord.customPower.skills.0.description>Intensifica a sobrecarga sensorial, desgastando gradualmente a estabilidade psíquica do alvo.</TM_Discord.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.0.description>Aumenta o dano sofrido por um alvo sob distorção espiritual em 5% por nível de habilidade.</TM_DistortSpirit.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.1.description>Reduz a energia espiritual necessária para lançar Distorção Espiritual em 10% e aumenta o número máximo de alvos afetados em 1 por nível de habilidade. O máximo base é de 5 alvos.</TM_DistortSpirit.customPower.skills.1.description>
+  <TM_DistortSpirit.customPower.skills.2.description>Distorção Espiritual também aplica uma pequena drenagem espiritual no nível 1. Nos níveis 2 e 3, a drenagem espiritual aumenta e o conjurador absorve a energia espiritual. Treinar esta habilidade custa 2 pontos.</TM_DistortSpirit.customPower.skills.2.description>
+  <TM_Empathy.customPower.skills.0.description>Aumenta a força de vontade do empata, reduzindo a suscetibilidade de sucumbir às próprias emoções e aumentando a probabilidade de transmitir emoções positivas.
+Resistência a colapso mental: [0,5,9,12,13,15]%
+Probabilidade de vibração positiva: [5,10,15,20,25]%</TM_Empathy.customPower.skills.0.description>
+  <TM_Empathy.customPower.skills.1.description>Aumenta a penetração mágica de todas as habilidades em 10% por nível de habilidade.</TM_Empathy.customPower.skills.1.description>
+  <TM_Empathy.customPower.skills.2.description>Aumenta o alcance da empatia em 3 células e acelera a frequência das vibrações emocionais em 2s por nível de habilidade. A frequência predefinida é uma vez a cada 21s.</TM_Empathy.customPower.skills.2.description>
+  <TM_Explosion.customPower.skills.0.description>Aumenta o dano de Explosão em 2% por nível de habilidade.</TM_Explosion.customPower.skills.0.description>
+  <TM_Explosion.customPower.skills.1.description>Reduz o custo de energia de Explosão em 1% por nível de habilidade.</TM_Explosion.customPower.skills.1.description>
+  <TM_Explosion.customPower.skills.2.description>Reduz o tempo de ativação de Explosão em 1% e aumenta o raio de Explosão em 1 célula nos níveis 10/20/30; a predefinição é de 12 células.</TM_Explosion.customPower.skills.2.description>
+  <TM_FireSuppressionFlask.customPower.skills.0.description>Reduz a quantidade de ingredientes necessários para criar um frasco extintor em 15% por nível de habilidade.</TM_FireSuppressionFlask.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.0.description>Aumenta em 5% a probabilidade de colher uma paixão assim que a recreação do alvo se esgota. A probabilidade base é de 25% a cada 0,75s. Também aumenta em 30% por nível de habilidade a probabilidade de colher paixões adicionais (se possível), com probabilidade base de 10%. A tentativa termina quando a recreação do conjurador se esgota.</TM_HarvestPassion.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.1.description>Aumenta em 1% a probabilidade de receber um surto de inspiração. A probabilidade base é de 2% por hora de jogo.</TM_HarvestPassion.customPower.skills.1.description>
+  <TM_HarvestPassion.customPower.skills.2.description>Reduz a quantidade de recreação drenada ao conjurador por ciclo em 20% por nível de habilidade e aumenta a recreação drenada ao alvo por ciclo em 15% por nível de habilidade.</TM_HarvestPassion.customPower.skills.2.description>
+  <TM_MedicalSupply.customPower.skills.0.description>Aumenta a quantidade máxima de provisões médicas transportadas em 10 por nível de habilidade.</TM_MedicalSupply.customPower.skills.0.description>
+  <TM_Medigel.customPower.skills.0.description>Reduz o custo de energia de Medigel em 5% por nível de habilidade.</TM_Medigel.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.0.description>Aumenta o máximo de alvos em 2 e a intensidade geral dos efeitos em 20% por nível de habilidade. A partir do grau 1, peões amigáveis não são afetados. O máximo base de alvos é 8.</TM_MindKiller.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.1.description>Aumenta o raio de efeito e a probabilidade de sucesso:
+Raio: [15,17,19,21]c
+Probabilidade: [50,60,70,80]%</TM_MindKiller.customPower.skills.1.description>
+  <TM_MindKiller.customPower.skills.2.description>Reduz a quantidade de humor consumida na ativação em 5% por nível de habilidade.</TM_MindKiller.customPower.skills.2.description>
+  <TM_ShieldOther.customPower.skills.0.description>Reduz o custo de mana do Escudo em 8% do custo base.</TM_ShieldOther.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.0.description>Aumenta a sensibilidade psíquica e a consciência em forma espiritual e aumenta em 10% por nível a energia obtida através do toque espiritual:
+Sensibilidade: +[40%, 65%, 85%, 100%]
+Consciência: +[0%, 15%, 25%, 40%]</TM_SpiritPossession.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.1.description>Reduz o custo da possessão espiritual em 15% por grau e melhora a compatibilidade com um corpo ocupado. Para espíritos beta, também reduz a perda passiva de energia fora de um corpo em 15% por grau (até 45%). Não reduz os custos de trabalho ou dano.</TM_SpiritPossession.customPower.skills.1.description>
+  <TM_SpiritPossession.customPower.skills.2.description>Adiciona 20 pontos percentuais à probabilidade de possessão bem-sucedida e aumenta a energia espiritual máxima em 15 por grau.</TM_SpiritPossession.customPower.skills.2.description>
+  <TM_SpiritRally.customPower.skills.0.description>Aumenta o número máximo de aliados espirituais invocados em 2 por nível de habilidade e reduz as penalizações de invocação. Máximo base: 7.</TM_SpiritRally.customPower.skills.0.description>
+  <TM_SpiritRally.customPower.skills.1.description>Reduz o custo de energia espiritual em 12% por nível de habilidade.</TM_SpiritRally.customPower.skills.1.description>
+  <TM_SpiritRally.customPower.skills.2.description>Aumenta o raio e a duração da mobilização espiritual:
+Nível 0: 8c, 15s
+Nível 1: 10c, 18s
+Nível 2: 12c, 21s
+Nível 3: 14c, 24s</TM_SpiritRally.customPower.skills.2.description>
+  <TM_SpiritStorm.customPower.skills.0.description>Aumenta o dano causado pela tempestade espiritual em 12% por nível de habilidade.</TM_SpiritStorm.customPower.skills.0.description>
+  <TM_SpiritStorm.customPower.skills.1.description>Reduz o custo de energia espiritual para criar uma tempestade espiritual em 10% por nível de habilidade.</TM_SpiritStorm.customPower.skills.1.description>
+  <TM_SpiritStorm.customPower.skills.2.description>Aumenta o raio da tempestade espiritual em 1 célula por nível de habilidade. Raio base: 4 células.</TM_SpiritStorm.customPower.skills.2.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.0.description>Os animais espirituais invocados recebem melhorias superiores a cada nível de habilidade.</TM_SummonSpiritAnimalMass.customPower.skills.0.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.1.description>Reduz a energia espiritual necessária em 10% por nível de habilidade.</TM_SummonSpiritAnimalMass.customPower.skills.1.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.2.description>Aumenta a duração dos animais espirituais em 5s por nível de habilidade. Duração base: 20s.</TM_SummonSpiritAnimalMass.customPower.skills.2.description>
+  <TM_SuppressiveAura.customPower.skills.0.description>Aumenta a duração da supressão emocional em 20% e a probabilidade de permitir emoções positivas em 10% por nível de habilidade.</TM_SuppressiveAura.customPower.skills.0.description>
+  <TM_SuppressiveAura.customPower.skills.1.description>Imita sensações de alegria e conforto para as transmitir aos peões afetados; cada nível de habilidade aumenta a quantidade transmitida.</TM_SuppressiveAura.customPower.skills.1.description>
+  <TM_SuppressiveAura.customPower.skills.2.description>Aumenta o raio da aura supressora em 15% por nível de habilidade; no nível 3, os efeitos aplicam-se a todos os membros de uma caravana.</TM_SuppressiveAura.customPower.skills.2.description>
+  <TM_Symbiosis.customPower.skills.0.description>Aumenta a consciência do hospedeiro a cada nível de habilidade.
+Nível 0: +70%
+Nível 1: +100%
+Nível 2: +125%
+Nível 3: +150%</TM_Symbiosis.customPower.skills.0.description>
+  <TM_Symbiosis.customPower.skills.1.description>Reduz o custo de humor para iniciar a simbiose em 35% e regenera as necessidades de humor, recreação, descanso e alimentação em 0,1% por nível de habilidade a cada 3 segundos.</TM_Symbiosis.customPower.skills.1.description>
+  <TM_Symbiosis.customPower.skills.2.description>Reforça o invólucro protetor que rodeia o hospedeiro e reduz a percentagem de dano absorvido transferida para o corpo do simbionte.
+Nível 0: 25% absorvido, 100% transferido
+Nível 1: 30% absorvido, 80% transferido
+Nível 2: 35% absorvido, 60% transferido
+Nível 3: 40% absorvido, 50% transferido</TM_Symbiosis.customPower.skills.2.description>
+  <TM_Taunt.customPower.skills.0.description>Aumenta a probabilidade de sucesso de Provocar e o número máximo de alvos.
+Nível 0: 60%, máx. 5 alvos
+Nível 1: 65%, máx. 6 alvos
+Nível 2: 70%, máx. 7 alvos
+Nível 3: 75%, máx. 8 alvos</TM_Taunt.customPower.skills.0.description>
+  <TM_Taunt.customPower.skills.1.description>Reduz o custo de energia em 10% por nível de habilidade.</TM_Taunt.customPower.skills.1.description>
+  <TM_Taunt.customPower.skills.2.description>Aumenta o raio de Provocar em 2 células; a predefinição é de 15 células.</TM_Taunt.customPower.skills.2.description>
+</LanguageData>

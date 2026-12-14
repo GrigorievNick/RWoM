@@ -46,10 +46,10 @@ namespace TorannMagic
             return StageTitle(label, power.TMabilityDefs, power.level, power.maxLevel, power.learned);
         }
 
-        private static float PowerHeaderHeight(string title, float cardWidth)
+        private static float PowerHeaderHeight(string title, float cardWidth, float extraRightWidth = 0f)
         {
             Text.Font = GameFont.Small;
-            return Mathf.Max(32f, Text.CalcHeight(title, Mathf.Max(40f, cardWidth - IconSize - 170f)) + 16f);
+            return Mathf.Max(32f, Text.CalcHeight(title, Mathf.Max(40f, cardWidth - IconSize - 198f - extraRightWidth)) + 16f);
         }
     }
 }

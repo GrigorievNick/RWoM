@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellItem_InvalidTarget>有効な対象を選択してください。</TM_SpellItem_InvalidTarget>
+  <TM_SpellItem_OutOfRange>対象が射程外です。</TM_SpellItem_OutOfRange>
+  <TM_SpellItem_NoLineOfSight>射線が通っていません。</TM_SpellItem_NoLineOfSight>
+  <TM_SpellItem_NoInjuries>自然治癒可能な傷がありません。</TM_SpellItem_NoInjuries>
+  <TM_SpellItem_Occupied>目標地点が塞がっています。</TM_SpellItem_Occupied>
+  <TM_SpellItem_SameCell>別の目標地点を選択してください。</TM_SpellItem_SameCell>
+  <TM_SpellItem_HostileTarget>敵対的な対象は治療できません。</TM_SpellItem_HostileTarget>
+  <TM_SpellItem_UndeadTarget>アンデッドやメカノイドは治療できません。</TM_SpellItem_UndeadTarget>
+  <TM_SpellItem_NotHeld>アイテムを使用者の所持品に入れるか装備している必要があります。</TM_SpellItem_NotHeld>
+  <TM_SpellItem_CannotUse>このポーンはそのアイテムを使用できません。</TM_SpellItem_CannotUse>
+  <TM_SpellItem_Empty>残り使用回数がありません。</TM_SpellItem_Empty>
+  <TM_SpellItem_Cooldown>アイテムはクールダウン中です。</TM_SpellItem_Cooldown>
+  <TM_SpellItem_Busy>すでにアイテムの呪文を詠唱中です。</TM_SpellItem_Busy>
+  <TM_SpellItem_Uses>残り回数: {0}/{1}</TM_SpellItem_Uses>
+  <TM_SpellItem_CastLabel>{0} {1}</TM_SpellItem_CastLabel>
+  <TM_SpellItem_Description>アイテムに封じられた固定呪文を発動します。マナ消費や呪文の習得は必要ありません。</TM_SpellItem_Description>
+  <TM_SpellItem_Casting>{0}で詠唱中。</TM_SpellItem_Casting>
+  <TM_SpellItem_NoTreatment>治療可能な症状がないか、すでに同じ効果が発動中です。</TM_SpellItem_NoTreatment>
+  <TM_SpellItem_EnterPortal>ポータルに入る</TM_SpellItem_EnterPortal>
+  <TM_SpellItem_RequiredKnowledge>このアイテムを作成するには {0} を習得している必要があります。</TM_SpellItem_RequiredKnowledge>
+</LanguageData>

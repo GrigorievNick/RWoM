@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>スピリット</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>スピリット作業</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>ポイント</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>スピリットはアビリティの使用で経験値を得て、魔法ポイントを呪文やパッシブに振り分けます。「霊力制御」は自然減少する霊力消費を抑え、「霊体操作」は憑依能力を高めて霊力上限を増加させます。蘇生死体を含む肉体に憑依している間、スピリットはボーナス適用前で1日あたり10の霊力を回復します。</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>運搬と清掃</TM_SpiritWork0>
+  <TM_SpiritWork1>栽培・伐採</TM_SpiritWork1>
+  <TM_SpiritWork2>採掘</TM_SpiritWork2>
+  <TM_SpiritWork3>建築</TM_SpiritWork3>
+  <TM_SpiritWork4>医療</TM_SpiritWork4>
+  <TM_SpiritWork5>調教</TM_SpiritWork5>
+  <TM_SpiritWork6>料理</TM_SpiritWork6>
+  <TM_SpiritWork7>狩猟</TM_SpiritWork7>
+  <TM_SpiritWork8>工芸・鍛冶・裁縫</TM_SpiritWork8>
+  <TM_SpiritWork9>芸術</TM_SpiritWork9>
+  <TM_SpiritWork10>看守と社交</TM_SpiritWork10>
+  <TM_SpiritWork11>研究</TM_SpiritWork11>
+  <TM_SpiritWork12>魔術作業</TM_SpiritWork12>
+  <TM_SpiritWork13>基本作業と看護</TM_SpiritWork13>
+  <TM_SpiritWork14>その他の作業</TM_SpiritWork14>
+  <TM_SpiritWorkRules>これらのランクは肉体を持たない霊体状態のときに適用されます。スピリットが元々行える作業はペナルティなしで始まり、それ以外の作業は実効スキル−20（下限0）から始まります。経歴や必要スキル条件は通常どおり適用されます。</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>作業能力: {0}%。作業1日あたりの追加霊力消費: {1}。</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>スキルペナルティ: {0}。作業1日あたりの追加霊力消費: {1}。</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>作業速度: {0}%。</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>スキルペナルティ: {0}。スキル不要作業の速度: {1}%。</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>スキルペナルティ: {0}。</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>霊体時の実効スキル: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>マナ容量</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>霊力容量</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>1ランクごとに最大霊力が10増加します。</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

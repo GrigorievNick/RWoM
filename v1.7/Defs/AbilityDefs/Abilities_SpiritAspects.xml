@@ -4,7 +4,7 @@
     <defName>TM_SpiritAbility_SereneTouch</defName>
     <label>serene touch</label>
     <description>Spend 30 spirit energy to share a tranquil dream with a colonist or animal, immediately ending their mental break.</description>
-    <iconPath>UI/blankmind</iconPath>
+    <iconPath>UI/tm_spiritability_serenetouch</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>30000</cooldownTicksRange>
@@ -38,7 +38,7 @@
     <defName>TM_SpiritAbility_EtherealMend</defName>
     <label>ethereal mend</label>
     <description>Spend 45 spirit energy to channel restorative spirit essence into a wounded ally, stopping bleeding and healing up to 3 injuries.</description>
-    <iconPath>UI/innerhealing</iconPath>
+    <iconPath>UI/tm_spiritability_etherealmend</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>120000</cooldownTicksRange>
@@ -72,7 +72,7 @@
     <defName>TM_SpiritAbility_CallWolf</defName>
     <label>call spirit wolf</label>
     <description>Spend 40 spirit energy to manifest a temporary spirit wolf companion to fight by your side.</description>
-    <iconPath>UI/spiritwolf</iconPath>
+    <iconPath>UI/tm_spiritability_callwolf</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>180000</cooldownTicksRange>
@@ -103,7 +103,7 @@
     <defName>TM_SpiritAbility_Haunt</defName>
     <label>haunt</label>
     <description>Spend 20 spirit energy to project spectral terror into a living humanoid, forcing them to flee in panic.</description>
-    <iconPath>UI/distortspirit</iconPath>
+    <iconPath>UI/tm_spiritability_haunt</iconPath>
     <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>7500</cooldownTicksRange>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>Виснаження духом</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>Дух витягнув із цієї істоти енергію. Протягом доби рухливість і свідомість знижені на 30%. Повторне виснаження до відновлення спричинить тривалу кому.</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>Кома виснаження духом</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>Дух знову витягнув енергію перш ніж істота встигла відновитися. Вона перебуватиме в комі 30 днів.</TM_SpiritExhaustionComa.description>
+</LanguageData>

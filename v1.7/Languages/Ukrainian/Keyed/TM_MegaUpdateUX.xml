@@ -72,4 +72,6 @@
   <TM_Grimoire_PlanReset>Скинути</TM_Grimoire_PlanReset>
   <TM_Atlas_ShiftClickPath>Shift+Клік — відкрити шлях</TM_Atlas_ShiftClickPath>
   <TM_Atlas_PathCostSummary>Шлях ({0} вузл.): {1} Нотаток ({2})</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>Автозастосування: УВІМК (натисніть [AUTO] або ПКМ по іконці здібності)</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>Автозастосування: ВИМК (натисніть [AUTO] або ПКМ по іконці здібності)</TM_Autocast_ToggleOffTip>
 </LanguageData>

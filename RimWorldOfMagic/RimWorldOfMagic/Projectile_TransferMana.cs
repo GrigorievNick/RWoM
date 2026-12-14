@@ -44,15 +44,23 @@ namespace TorannMagic
 
             if (hitPawn != null && !hitPawn.Dead && compHitPawn != null)
             {
+                float arcaneDmg = (compCaster != null && compCaster.IsMagicUser)
+                    ? compCaster.arcaneDmg
+                    : (caster?.GetCompAbilityUserMight()?.mightPwr ?? 1f);
                 if (compHitPawn.IsMagicUser && compHitPawn.MagicData != null && compHitPawn.Mana != null)
                 {
-                    float arcaneDmg = compCaster?.arcaneDmg ?? 1f;
                     MagicPowerSkill regen = compHitPawn.MagicData.MagicPowerSkill_global_regen.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_global_regen_pwr");
                     float baseline = (.2f + .01f * (regen?.level ?? 0)) * arcaneDmg;
-                    compHitPawn.Mana.CurLevel += ClassProgression.FiniteSkillEffects.Transfer(manaPaid, baseline, lossRank);
+                    float restored = (paid || def?.defName == "Projectile_TransferMana" || localAbilityDef == TorannMagicDefOf.TM_TransferMana)
+                        ? ClassProgression.FiniteSkillEffects.Transfer(manaPaid, baseline, lossRank)
+                        : baseline;
+                    compHitPawn.Mana.CurLevel += restored;
                     manaPaid = 0f;
-                    TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
-                    TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                    if (hitPawn.Spawned && hitPawn.Map != null)
+                    {
+                        TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                        TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                    }
                     if(compCaster?.MagicData != null && (compCaster.MagicData.MagicPowerSkill_Cantrips.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Cantrips_pwr")?.level ?? 0) >= 6)
                     {
                         float sev = Rand.Range(0, 10) * arcaneDmg;
@@ -63,13 +71,15 @@ namespace TorannMagic
                         HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_Breathing, sev);
                         sev = Rand.Range(0, 10) * arcaneDmg;
                         HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_Sight, sev);
-                        TM_MoteMaker.ThrowManaPuff(hitPawn.Position.ToVector3(), hitPawn.Map, 1f);
-                        TM_MoteMaker.ThrowManaPuff(hitPawn.Position.ToVector3(), hitPawn.Map, 1f);
+                        if (hitPawn.Spawned && hitPawn.Map != null)
+                        {
+                            TM_MoteMaker.ThrowManaPuff(hitPawn.Position.ToVector3(), hitPawn.Map, 1f);
+                            TM_MoteMaker.ThrowManaPuff(hitPawn.Position.ToVector3(), hitPawn.Map, 1f);
+                        }
                     }
                 }
                 else
                 {
-                    float arcaneDmg = compCaster?.arcaneDmg ?? 1f;
                     float sev = Rand.Range(0, 10) * arcaneDmg;
                     HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_Manipulation, sev);
                     sev = Rand.Range(0, 10) * arcaneDmg;
@@ -78,8 +88,11 @@ namespace TorannMagic
                     HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_Breathing, sev);
                     sev = Rand.Range(0, 10) * arcaneDmg;
                     HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_Sight, sev);
-                    TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
-                    TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                    if (hitPawn.Spawned && hitPawn.Map != null)
+                    {
+                        TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                        TM_MoteMaker.ThrowManaPuff(hitPawn.DrawPos, hitPawn.Map, 1f);
+                    }
                 }
             }
             Destroy();

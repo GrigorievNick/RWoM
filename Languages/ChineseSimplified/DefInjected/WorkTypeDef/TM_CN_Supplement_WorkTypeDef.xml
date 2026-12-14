@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Magic.description>执行依赖奥术与魔法的各类工作。</TM_Magic.description>
+  <TM_Magic.gerundLabel>施展魔法</TM_Magic.gerundLabel>
+  <TM_Magic.label>魔法</TM_Magic.label>
+  <TM_Magic.labelShort>魔法</TM_Magic.labelShort>
+  <TM_Magic.pawnLabel>魔法师</TM_Magic.pawnLabel>
+  <TM_Magic.verb>施展魔法</TM_Magic.verb>
+</LanguageData>

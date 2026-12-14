@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ChargeStructure.gerund>充能奥术设施</ChargeStructure.gerund>
+  <ChargeStructure.label>为奥术设施充能</ChargeStructure.label>
+  <ChargeStructure.verb>充能奥术设施</ChargeStructure.verb>
+  <DoBillsArcaneForge.gerund>进行魔法制作</DoBillsArcaneForge.gerund>
+  <DoBillsArcaneForge.label>进行魔法制作</DoBillsArcaneForge.label>
+  <DoBillsArcaneForge.verb>魔法制作</DoBillsArcaneForge.verb>
+  <DoBillsGolemBuilding.gerund>改造魔像</DoBillsGolemBuilding.gerund>
+  <DoBillsGolemBuilding.label>改造魔像</DoBillsGolemBuilding.label>
+  <DoBillsGolemBuilding.verb>改造魔像</DoBillsGolemBuilding.verb>
+  <DoCommanderMotivate.gerund>鼓舞同伴</DoCommanderMotivate.gerund>
+  <DoCommanderMotivate.label>鼓舞同伴</DoCommanderMotivate.label>
+  <DoCommanderMotivate.verb>鼓舞</DoCommanderMotivate.verb>
+</LanguageData>

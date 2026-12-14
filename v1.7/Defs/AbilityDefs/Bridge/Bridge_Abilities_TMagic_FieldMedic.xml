@@ -14,7 +14,7 @@ glitterworld medicine - 51.2 medical supplies
 
 The Field Medic can train to convert his equipment back into common medicine</description>
     <spellId>rwom.tm_medicalsupply</spellId>
-    <iconPath>UI/bloodgift</iconPath>
+    <iconPath>UI/tm_medicalsupply</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_MedicalSupply</verbClass>
@@ -127,7 +127,7 @@ The Field Medic gains increased base movement speed, tending speed and tending q
 The Field Medic throws a syringe of improvised combat drugs to an ally.
 The effects are always positive but may vary.</description>
     <spellId>rwom.tm_combatdrugs</spellId>
-    <iconPath>UI/bloodgift</iconPath>
+    <iconPath>UI/tm_combatdrugs</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="TorannMagic.Verb_ApplyRandomHediffFromList_Properties">
       <verbClass>TorannMagic.Verb_ApplyRandomHediffFromList</verbClass>

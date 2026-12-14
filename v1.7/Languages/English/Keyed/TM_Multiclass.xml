@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>Max classes per pawn (Multi-class limit):</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>Maximum number of distinct magic or martial classes a single pawn can awaken (1 = single class only; default: 2, max: 6). Additional classes can be awakened via a Magic Circle ritual (at Adept stage or Level 10+) or cross-domain Gemstones of Insight.</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0} is already awakened in this path. Perform a Multi-Class Awakening Ritual at a Magic Circle to learn an additional class.</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0} has awakened {1}! Read a matching class book or perform a Magic Circle ritual to unlock an additional class.</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0} has reached the multi-class limit ({1}/{2} classes — adjustable in Mod Settings).</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>Multi-Class Awakening (limit reached: {0}/{1} classes)</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>Multi-Class Awakening (requires Adept stage in an existing class)</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>Multi-Class Awakening (requires Magic or Might level {0}, current: {1})</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>Multi-Class Awakening (place an unlearned class script/book + {0} Raw Magicyte near circle)</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>Multi-Class Awakening: {0} ({1})</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>need {0}/{1} Raw Magicyte near circle</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0} has awakened an additional class through the Magic Circle: {1}!</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>Multi-Class Ascension limit: 1 Ascended ultimate active; secondary disciplines progress up to Master.</TM_Multiclass_AscensionCapHint>
+</LanguageData>

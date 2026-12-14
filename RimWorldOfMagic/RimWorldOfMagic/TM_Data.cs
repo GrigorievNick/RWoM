@@ -302,7 +302,8 @@ namespace TorannMagic
                     TorannMagicDefOf.TM_Wanderer,
                     TorannMagicDefOf.TM_Brightmage,
                     TorannMagicDefOf.TM_Shaman,
-                    TorannMagicDefOf.TM_Golemancer
+                    TorannMagicDefOf.TM_Golemancer,
+                    TorannMagicDefOf.TM_WeatherMage
                     };
                     foreach (TMDefs.TM_CustomClass cc in TM_ClassUtility.CustomClasses)
                     {
@@ -347,6 +348,7 @@ namespace TorannMagic
                     if (ModOptions.Settings.Instance.Brightmage) { magicTraits.Add(TorannMagicDefOf.TM_Brightmage); }
                     if (ModOptions.Settings.Instance.Shaman) { magicTraits.Add(TorannMagicDefOf.TM_Shaman); }
                     if (ModOptions.Settings.Instance.Golemancer) { magicTraits.Add(TorannMagicDefOf.TM_Golemancer); }
+                    if (ModOptions.Settings.Instance.WeatherMage) { magicTraits.Add(TorannMagicDefOf.TM_WeatherMage); }
                     foreach (TMDefs.TM_CustomClass cc in TM_ClassUtility.CustomClasses)
                     {
                         if (cc.isMage && !magicTraits.Contains(cc.classTrait) && ModOptions.Settings.Instance.CustomClass[cc.classTrait.ToString()])

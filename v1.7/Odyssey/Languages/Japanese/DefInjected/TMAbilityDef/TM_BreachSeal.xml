@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BreachSeal.label>ブリーチシール</TM_BreachSeal.label>
+  <TM_BreachSeal.description>選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。射程: 15マス。詠唱準備: 1秒。クールダウン: 60秒。消費マナ: 効率補正前で30%。</TM_BreachSeal.description>
+</LanguageData>

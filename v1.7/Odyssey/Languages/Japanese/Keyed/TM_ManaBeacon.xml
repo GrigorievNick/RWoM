@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaNetworkModeOff>オフ</TM_ManaNetworkModeOff>
+  <TM_ManaNetworkModeSend>送出</TM_ManaNetworkModeSend>
+  <TM_ManaNetworkModeReceive>受領</TM_ManaNetworkModeReceive>
+  <TM_ManaNetworkManaMode>マナ: {0}</TM_ManaNetworkManaMode>
+  <TM_ManaNetworkFuelMode>マゴ燃料: {0}</TM_ManaNetworkFuelMode>
+  <TM_ManaNetworkModeDesc>この建造物が近くのマナビーコンを通じてこのリソースを送出・受領・無視のいずれで扱うかを選択します。</TM_ManaNetworkModeDesc>
+  <TM_ManaNetworkTarget>マナ目標値: {0}</TM_ManaNetworkTarget>
+  <TM_ManaNetworkTargetDesc>確保したいマナ貯蔵量を容量の10%〜100%で設定します。</TM_ManaNetworkTargetDesc>
+  <TM_ManaNetworkConnected>ビーコンネットワーク: 接続済み</TM_ManaNetworkConnected>
+  <TM_ManaNetworkDisconnected>ビーコンネットワーク: 未接続</TM_ManaNetworkDisconnected>
+  <TM_ManaBeaconInspect>接続ビーコン数: {0}\n範囲: 5マス\nネットワーク転送速度: 毎秒 10 マナ・5 マゴ燃料</TM_ManaBeaconInspect>
+  <TM_ManaNetworkUnsupportedFuel>マゴ燃料転送不可: 燃料設定に互換性がありません。</TM_ManaNetworkUnsupportedFuel>
+  <TM_ManaNetworkManaPriority>マナ優先度: {0}</TM_ManaNetworkManaPriority>
+  <TM_ManaNetworkFuelPriority>マゴ燃料優先度: {0}</TM_ManaNetworkFuelPriority>
+  <TM_ManaNetworkPriorityDesc>優先度の高い施設から順にビーコンの自動転送を受け取ります。同じ優先度の施設は順番に受け取ります。マナとマゴ燃料の優先度は独立しており、変更は次の転送パルスから適用されます。</TM_ManaNetworkPriorityDesc>
+  <TM_ManaNetworkPriority1>1: 通常</TM_ManaNetworkPriority1>
+  <TM_ManaNetworkPriority2>2: 中</TM_ManaNetworkPriority2>
+  <TM_ManaNetworkPriority3>3: 高</TM_ManaNetworkPriority3>
+</LanguageData>

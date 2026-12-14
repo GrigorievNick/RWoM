@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_FacelessEcho.label>借用の技</TM_Bridge_FacelessEcho.label>
+  <TM_Bridge_FacelessEcho.description>射程18セル以内で、最後に模倣した技を再現する。属性および武術の反響は12ダメージを与え、医療の反響は傷1箇所を4ポイント治癒する。消費スタミナ：20%、クールダウン：30秒。</TM_Bridge_FacelessEcho.description>
+</LanguageData>

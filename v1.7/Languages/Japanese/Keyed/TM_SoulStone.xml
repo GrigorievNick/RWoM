@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SoulStoneOccupiedLabel>{0}（{1}）</TM_SoulStoneOccupiedLabel>
+  <TM_SoulStoneContainedSpirit>封じられた魂: {0}</TM_SoulStoneContainedSpirit>
+  <TM_SoulStoneRecoveryDebt>宿主に移植後、自発的に離脱できるようになるまで生きた宿主の中で丸7日間の回復期間が必要です。</TM_SoulStoneRecoveryDebt>
+  <TM_SoulStoneAbandonWarning>ソウルストーンをこのマップに置き去りにすると、以下の魂は永久に失われます: {0}。</TM_SoulStoneAbandonWarning>
+</LanguageData>

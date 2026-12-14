@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Snuggle.label>すり寄り</Snuggle.label>
+  <TM_ClawSweep.label>爪裂き</TM_ClawSweep.label>
+  <TM_DeathGaze.label>死の凝視</TM_DeathGaze.label>
+  <TM_DecayTouch.label>腐朽の接触</TM_DecayTouch.label>
+  <TM_DecimationSlam.label>強撃叩きつけ</TM_DecimationSlam.label>
+  <TM_GolemSmash.label>強打</TM_GolemSmash.label>
+  <TM_NullCleave.label>魔力断ちの斬撃</TM_NullCleave.label>
+  <TM_ShadowBurn.label>影灼き</TM_ShadowBurn.label>
+  <TM_Spectral.label>幽体攻撃</TM_Spectral.label>
+  <TM_SpiritTap.label>霊力吸収</TM_SpiritTap.label>
+  <TM_ThrumboCleave.label>なぎ払い</TM_ThrumboCleave.label>
+</LanguageData>

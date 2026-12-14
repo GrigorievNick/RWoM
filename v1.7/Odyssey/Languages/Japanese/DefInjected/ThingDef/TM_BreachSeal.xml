@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BreachSealWall.label>ブリーチシール</TM_BreachSealWall.label>
+  <TM_BreachSealWall.description>選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。</TM_BreachSealWall.description>
+  <SpellOf_BreachSeal.label>ブリーチシール — 学習スクロール</SpellOf_BreachSeal.label>
+  <SpellOf_BreachSeal.description>汎用呪文を習得可能な魔術師に「ブリーチシール」を習得させます。選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。</SpellOf_BreachSeal.description>
+  <TM_CastScroll_BreachSeal.label>ブリーチシール — 詠唱スクロール</TM_CastScroll_BreachSeal.label>
+  <TM_CastScroll_BreachSeal.description>選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。所持品から使用し、発動成功時のみスクロールを1つ消費します。マナや魔法の習得を問わず誰でも使用可能です。射程: 15マス。詠唱準備: 1秒。クールダウン: 60秒。</TM_CastScroll_BreachSeal.description>
+  <TM_SpellStaff_BreachSeal.label>ブリーチシール — 充填杖</TM_SpellStaff_BreachSeal.label>
+  <TM_SpellStaff_BreachSeal.description>選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。メイン武器として装備して使用します。使用回数は10回で再充填はできず、最後の使用後に消滅します。マナや魔法の習得を問わず誰でも使用可能です。射程: 15マス。詠唱準備: 1秒。クールダウン: 60秒。</TM_SpellStaff_BreachSeal.description>
+</LanguageData>

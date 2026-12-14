@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_FleshProgressHD.description>このアンデッドは死体を喰らうことで成長します。現在のレベル、経験値、利用可能なスキルポイントは以下に表示されます。</TM_FleshProgressHD.description>
+  <TM_FleshMobilityHD.description>進化した肉体により移動速度が向上しています。習得ランクとボーナスは以下に表示されます。</TM_FleshMobilityHD.description>
+  <TM_FleshStrengthHD.description>進化した肉体により近接ダメージが増加しています。習得ランクとボーナスは以下に表示されます。</TM_FleshStrengthHD.description>
+  <TM_FleshIndustryHD.description>進化した肉体により全般作業速度が向上しています。習得ランクとボーナスは以下に表示されます。</TM_FleshIndustryHD.description>
+  <TM_FleshCapacityHD.description>進化した肉体により最大渇望が増加しています。習得ランクと現在の容量は以下に表示されます。</TM_FleshCapacityHD.description>
+  <TM_FleshEmpowerHD.description>肉体強化により移動速度と全般作業速度が一時的に上昇しています。発動ランク、ボーナス、残り時間は以下に表示されます。</TM_FleshEmpowerHD.description>
+  <TM_FleshHardenHD.description>皮膚硬化により刺突・打撲防御が一時的に上昇しています。発動ランク、ボーナス、残り時間は以下に表示されます。</TM_FleshHardenHD.description>
+  <TM_FleshFeastHD.description>肉の饗宴が発動中です。残り時間、渇望、および制御不能の狂乱状態は以下に表示されます。</TM_FleshFeastHD.description>
+</LanguageData>

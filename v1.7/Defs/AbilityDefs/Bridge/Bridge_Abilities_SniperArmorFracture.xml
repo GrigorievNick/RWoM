@@ -5,7 +5,7 @@
     <label>armor fracture</label>
     <description>Fire one ordinary bullet. A hit opens a breach for your squad for six seconds, reducing effective armor by 10, 15 or 20 percentage points by rank. Each hit stacks and expires separately. Costs 20 stamina. Cooldown: 30 seconds.</description>
     <spellId>rwom.tm_sniperarmorfracture</spellId>
-    <iconPath>Spells/InfernoCannonShot</iconPath>
+    <iconPath>UI/tm_sniperarmorfracture</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_SniperArmorFracture</verbClass>

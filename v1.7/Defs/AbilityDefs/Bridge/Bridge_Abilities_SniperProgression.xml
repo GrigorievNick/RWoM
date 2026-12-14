@@ -5,7 +5,7 @@
     <label>aimed shot</label>
     <description>Fire a single ordinary bullet at a hostile target for 110/125/140% weapon damage, using the weapon’s range, accuracy and cover rules.</description>
     <spellId>rwom.tm_sniperaimedshot</spellId>
-    <iconPath>UI/headshot</iconPath>
+    <iconPath>UI/tm_sniperaimedshot</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_SniperAimedShot</verbClass>

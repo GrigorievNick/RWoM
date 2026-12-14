@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>活力強壮</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>錬金術による武の活力が筋肉を駆け巡り、スタミナ回復と身体持久力を高めている。</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>経絡の澄明</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>調和した経絡の流れが武術の反射神経、回避タイミング、体内の気の巡りを高めている。</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>サイオニック共鳴</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>高まった神経・秘術共鳴がサイオニックの集中力と戦闘力を増幅させている。</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>監視射撃ドクトリン</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>昇華したスーパーソルジャーの射撃統制集中により、弾道精度と目標捕捉速度が高まっている。</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>衛生兵用戦闘興奮剤</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>戦場用の緊急戦闘興奮剤が痛みを抑え、砲火の下での疾走速度を高めている。</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>暗影の蝕</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>生きた影を纏い、武の致死性と次元跳躍的な回避力を融合させている。</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>聖骨箱からの魂再構成</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>真の死を免れ、リッチの聖骨箱から再構成されたばかりの状態。肉体の器が安定しつつある。</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>魔導核オーバークロック</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>魔法陣の大型儀式『ゴーレム核オーバークロック』によって過給され、移動および作業サーボが加速している。</TM_GolemOverclockHD.description>
+</LanguageData>

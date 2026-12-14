@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadFacelessInfiltrator>潜入者 ― 変装の持続時間が20%延長される。</TM_ReadFacelessInfiltrator>
+  <TM_ReadFacelessUnderstudy>代役者 ― 模倣技（エコー）の威力が20%強化される。</TM_ReadFacelessUnderstudy>
+  <TM_FacelessOrigins>異なる3系統の模倣スタイルを研究する: {0}/3。</TM_FacelessOrigins>
+  <TM_FacelessPractice>異なる日に模倣技を使って敵を負傷させるか味方を治療する: {0}/{1}。</TM_FacelessPractice>
+  <TM_FacelessRescue>または負傷した異なる味方を救出する: {0}/{1}。</TM_FacelessRescue>
+  <TM_FacelessSample>模倣中の技: {0}</TM_FacelessSample>
+  <TM_FacelessVirtuoso>名演者 ― 保持している模倣技の効果を50%強化する。</TM_FacelessVirtuoso>
+</LanguageData>

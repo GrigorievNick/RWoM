@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardRestBalladTD.stages.0.label>balada reconfortante</TM_BardRestBalladTD.stages.0.label>
+  <TM_BardRestBalladTD.stages.0.description>Esa suave melodía me quitó toda la tensión de los hombros.</TM_BardRestBalladTD.stages.0.description>
+  <TM_BardCaptiveSongTD.stages.0.label>interpretación consoladora</TM_BardCaptiveSongTD.stages.0.label>
+  <TM_BardCaptiveSongTD.stages.0.description>Incluso aquí, alguien tocó una música que me recordó a mi hogar y a la bondad.</TM_BardCaptiveSongTD.stages.0.description>
+  <TM_PriestReliefTD.stages.0.label>plegaria misericordiosa</TM_PriestReliefTD.stages.0.label>
+  <TM_PriestReliefTD.stages.0.description>Una luz cálida alivió mi malestar y serenó mi respiración.</TM_PriestReliefTD.stages.0.description>
+  <TM_EmpathSoothingTD.stages.0.label>calma empática</TM_EmpathSoothingTD.stages.0.label>
+  <TM_EmpathSoothingTD.stages.0.description>Alguien atravesó la tormenta en mi mente y me devolvió la serenidad.</TM_EmpathSoothingTD.stages.0.description>
+  <TM_EmpathBurdenLiftedTD.stages.0.label>pena compartida y aliviada</TM_EmpathBurdenLiftedTD.stages.0.label>
+  <TM_EmpathBurdenLiftedTD.stages.0.description>Un émpata me ayudó a sobrellevar mi dolor cuando parecía demasiado pesado para cargarlo a solas.</TM_EmpathBurdenLiftedTD.stages.0.description>
+  <TM_EmpathSharedBurdenTD.stages.0.label>cargando con el dolor ajeno</TM_EmpathSharedBurdenTD.stages.0.label>
+  <TM_EmpathSharedBurdenTD.stages.0.description>Tomé sobre mí una parte del sufrimiento de otra persona para que pudiera volver a respirar.</TM_EmpathSharedBurdenTD.stages.0.description>
+  <TM_ApothecaryTeaTD.stages.0.label>infusión herbal caliente</TM_ApothecaryTeaTD.stages.0.label>
+  <TM_ApothecaryTeaTD.stages.0.description>Una taza aromática de infusión de boticario me reconfortó por dentro.</TM_ApothecaryTeaTD.stages.0.description>
+</LanguageData>

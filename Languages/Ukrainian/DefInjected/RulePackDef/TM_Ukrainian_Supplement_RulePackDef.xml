@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <NamerRitualGifting.rulePack.rulesStrings>
+    <li>r_ritualName-&gt;[ritNoun] [keyDeity]</li>
+    <li>r_ritualName-&gt;[ritNoun] [chosenTheme]</li>
+    <li>r_ritualName-&gt;[ritNoun] [memeConcept]</li>
+    <li>r_ritualName-&gt;[memeAdjective] [ritNoun]</li>
+    <li>ritNoun-&gt;обдарування</li>
+    <li>ritNoun-&gt;сходження</li>
+    <li>ritNoun-&gt;становлення</li>
+    <li>ritNoun-&gt;просвітлення</li>
+    <li>ritNoun-&gt;поєднання</li>
+    <li>ritNoun-&gt;зв'язування</li>
+    <li>ritNoun-&gt;злиття</li>
+    <li>ritNoun-&gt;поклик</li>
+    <li>ritNoun-&gt;ясність</li>
+    <li>ritNoun-&gt;вознесіння</li>
+    <li>ritNoun-&gt;пробудження</li>
+    <li>ritNoun-&gt;заклик</li>
+  </NamerRitualGifting.rulePack.rulesStrings>
+  <NamerRitualMindMutilation.rulePack.rulesStrings>
+    <li>r_ritualName-&gt;[ritNoun] [keyDeity]</li>
+    <li>r_ritualName-&gt;[ritNoun] [chosenTheme]</li>
+    <li>r_ritualName-&gt;[ritNoun] [memeConcept]</li>
+    <li>r_ritualName-&gt;[memeAdjective] [ritNoun]</li>
+    <li>ritNoun-&gt;скалічення духу</li>
+    <li>ritNoun-&gt;розсічення душі</li>
+    <li>ritNoun-&gt;розтин душі</li>
+    <li>ritNoun-&gt;відсікання</li>
+    <li>ritNoun-&gt;розрив розуму</li>
+    <li>ritNoun-&gt;шматування свідомості</li>
+    <li>ritNoun-&gt;нівечення душі</li>
+    <li>ritNoun-&gt;вирізання розуму</li>
+    <li>ritNoun-&gt;краяння духу</li>
+    <li>ritNoun-&gt;роздирання душі</li>
+    <li>ritNoun-&gt;приглушення</li>
+    <li>ritNoun-&gt;втихомирення</li>
+    <li>ritNoun-&gt;придушення</li>
+  </NamerRitualMindMutilation.rulePack.rulesStrings>
+  <TM_Book_Pools.rulePack.rulesStrings>
+    <li>subject_bookType-&gt;гримуар</li>
+    <li>subject_bookType-&gt;том</li>
+    <li>subject_bookType-&gt;кодекс</li>
+    <li>subject_bookType-&gt;антологія</li>
+    <li>subject_bookType-&gt;сувій</li>
+    <li>subject_bookType-&gt;хроніка</li>
+    <li>subject_bookType-&gt;посібник</li>
+    <li>subject_teachingType-&gt;кодекс</li>
+    <li>subject_teachingType-&gt;атлас</li>
+    <li>subject_teachingType-&gt;збірник</li>
+    <li>subject_teachingType-&gt;сувій</li>
+    <li>subject_teachingType-&gt;хроніка</li>
+    <li>subject_teachingType-&gt;посібник</li>
+    <li>subject_teachingType-&gt;техніка</li>
+    <li>TM_randNoun_Magic-&gt;Смерть</li>
+    <li>TM_randNoun_Magic-&gt;Життя</li>
+    <li>TM_randNoun_Magic-&gt;Любов</li>
+    <li>TM_randNoun_Magic-&gt;Мудрість</li>
+    <li>TM_randNoun_Magic-&gt;Заклинання</li>
+    <li>TM_randNoun_Magic-&gt;Оберіг</li>
+    <li>TM_randNoun_Magic-&gt;Зілля</li>
+    <li>TM_randNoun_Magic-&gt;Жезл</li>
+    <li>TM_randNoun_Magic-&gt;Закляття</li>
+    <li>TM_randNoun_Magic-&gt;Ритуал</li>
+    <li>TM_randNoun_Magic-&gt;Алхімія</li>
+    <li>TM_randNoun_Magic-&gt;Чаклунство</li>
+    <li>TM_randNoun_Magic-&gt;Чарівник</li>
+    <li>TM_randNoun_Magic-&gt;Відьма</li>
+    <li>TM_randNoun_Magic-&gt;Чародійка</li>
+    <li>TM_randNoun_Magic-&gt;Містик</li>
+    <li>TM_randNoun_Magic-&gt;Закликання</li>
+    <li>TM_randNoun_Magic-&gt;Талісман</li>
+    <li>TM_randNoun_Magic-&gt;Амулет</li>
+    <li>TM_randNoun_Magic-&gt;Сигіл</li>
+    <li>TM_randNoun_Magic-&gt;Гримуар</li>
+    <li>TM_randNoun_Magic-&gt;Таїнства</li>
+    <li>TM_randNoun_Magic-&gt;Призов</li>
+    <li>TM_randNoun_Magic-&gt;Наврочення</li>
+    <li>TM_randNoun_Magic-&gt;Прокляття</li>
+    <li>TM_randNoun_Magic-&gt;Ворожіння</li>
+    <li>TM_randNoun_Magic-&gt;Некромантія</li>
+    <li>TM_randNoun_Magic-&gt;Книга заклинань</li>
+    <li>TM_randNoun_Magic-&gt;Фамільяр</li>
+    <li>TM_randNoun_Magic-&gt;Еліксир</li>
+    <li>TM_randNoun_Magic-&gt;Ковен</li>
+    <li>TM_randNoun_Magic-&gt;Оракул</li>
+    <li>TM_randNoun_Magic-&gt;Провидець</li>
+    <li>TM_randNoun_Magic-&gt;Руни</li>
+    <li>subject_Magic-&gt;Смерть</li>
+    <li>subject_Magic-&gt;Життя</li>
+    <li>subject_Magic-&gt;Сила</li>
+    <li>subject_Magic-&gt;Вогонь</li>
+    <li>subject_Magic-&gt;Лід</li>
+    <li>subject_Magic-&gt;Блискавка</li>
+    <li>subject_Magic-&gt;Таємне знання</li>
+    <li>subject_Magic-&gt;Магія</li>
+    <li>subject_Magic-&gt;Вітер</li>
+    <li>subject_Magic-&gt;Земля</li>
+    <li>subject_Magic-&gt;Вода</li>
+    <li>subject_Magic-&gt;Дух</li>
+    <li>subject_Magic-&gt;Темрява</li>
+    <li>subject_Magic-&gt;Світло</li>
+    <li>subject_Magic-&gt;Час</li>
+    <li>subject_Magic-&gt;Ілюзія</li>
+    <li>subject_Magic-&gt;Зцілення</li>
+    <li>subject_Magic-&gt;Перетворення</li>
+    <li>subject_Magic-&gt;Закликання</li>
+    <li>subject_Magic-&gt;Алхімія</li>
+    <li>subject_Magic-&gt;Некромантія</li>
+    <li>subject_Magic-&gt;Чари</li>
+    <li>subject_Magic-&gt;Руни</li>
+    <li>subject_Magic-&gt;Ворожіння</li>
+    <li>subject_Magic-&gt;Містицизм</li>
+    <li>subject_Magic-&gt;Астральна проєкція</li>
+    <li>subject_Magic-&gt;Телекінез</li>
+    <li>subject_Magic-&gt;Телепатія</li>
+    <li>subject_Magic-&gt;Перевертництво</li>
+    <li>subject_Magic-&gt;Стихії</li>
+    <li>subject_Magic-&gt;Портали</li>
+    <li>subject_Magic-&gt;Сновидіння</li>
+    <li>subject_Magic-&gt;Сигіли</li>
+    <li>subject_Magic-&gt;Фамільяри</li>
+    <li>subject_Magic-&gt;Наврочення</li>
+    <li>subject_Magic-&gt;Прокляття</li>
+    <li>subject_Magic-&gt;Зілля</li>
+    <li>subject_Magic-&gt;Обереги</li>
+    <li>TM_randAdjective_Magic-&gt;Стародавній</li>
+    <li>TM_randAdjective_Magic-&gt;Чарівний</li>
+    <li>TM_randAdjective_Magic-&gt;Натхненний</li>
+    <li>TM_randAdjective_Magic-&gt;Палкий</li>
+    <li>TM_randAdjective_Magic-&gt;Зловісний</li>
+    <li>TM_randAdjective_Magic-&gt;Хаотичний</li>
+    <li>TM_randAdjective_Magic-&gt;Таємничий</li>
+    <li>TM_randAdjective_Magic-&gt;Загадковий</li>
+    <li>TM_randAdjective_Magic-&gt;Арканний</li>
+    <li>TM_randAdjective_Magic-&gt;Могутній</li>
+    <li>TM_randAdjective_Magic-&gt;Ефірний</li>
+    <li>TM_randAdjective_Magic-&gt;Заборонений</li>
+    <li>TM_randAdjective_Magic-&gt;Вигадливий</li>
+    <li>TM_randAdjective_Magic-&gt;Езотеричний</li>
+    <li>TM_randAdjective_Magic-&gt;Божественний</li>
+    <li>TM_randAdjective_Magic-&gt;Примарний</li>
+    <li>TM_randTheme_Magic-&gt;знання</li>
+    <li>TM_randTheme_Magic-&gt;розуміння</li>
+    <li>TM_randTheme_Magic-&gt;сила</li>
+    <li>TM_randTheme_Magic-&gt;переображення</li>
+    <li>TM_randTheme_Magic-&gt;таємниця</li>
+    <li>TM_randTheme_Magic-&gt;просвітлення</li>
+    <li>TM_randTheme_Magic-&gt;рівновага</li>
+    <li>TM_randTheme_Magic-&gt;захист</li>
+    <li>TM_randTheme_Magic-&gt;зцілення</li>
+    <li>TM_randTheme_Magic-&gt;мудрість</li>
+    <li>TM_randTheme_Magic-&gt;відкриття</li>
+    <li>TM_randTheme_Magic-&gt;творення</li>
+    <li>TM_randTheme_Magic-&gt;спадщина</li>
+    <li>TM_randTheme_Magic-&gt;алхімія</li>
+    <li>TM_randTheme_Magic-&gt;доля</li>
+    <li>TM_randTheme_Magic-&gt;гармонія</li>
+    <li>TM_randTheme_Magic-&gt;природа</li>
+    <li>TM_randNoun_Might-&gt;Битва</li>
+    <li>TM_randNoun_Might-&gt;Війна</li>
+    <li>TM_randNoun_Might-&gt;Сутичка</li>
+    <li>TM_randNoun_Might-&gt;Боротьба</li>
+    <li>TM_randNoun_Might-&gt;Конфлікт</li>
+    <li>TM_randNoun_Might-&gt;Завоювання</li>
+    <li>TM_randNoun_Might-&gt;Перемога</li>
+    <li>TM_randNoun_Might-&gt;Тріумф</li>
+    <li>TM_randNoun_Might-&gt;Слава</li>
+    <li>TM_randNoun_Might-&gt;Звитяга</li>
+    <li>TM_randNoun_Might-&gt;Героїзм</li>
+    <li>TM_randNoun_Might-&gt;Зброя</li>
+    <li>TM_randNoun_Might-&gt;Щит</li>
+    <li>TM_randNoun_Might-&gt;Обладунок</li>
+    <li>TM_randNoun_Might-&gt;Меч</li>
+    <li>TM_randNoun_Might-&gt;Сокира</li>
+    <li>TM_randNoun_Might-&gt;Спис</li>
+    <li>TM_randNoun_Might-&gt;Лук</li>
+    <li>TM_randNoun_Might-&gt;Стріла</li>
+    <li>TM_randNoun_Might-&gt;Виклик</li>
+    <li>TM_randNoun_Might-&gt;Бій</li>
+    <li>TM_randNoun_Might-&gt;Воїн</li>
+    <li>TM_randNoun_Might-&gt;Гладіатор</li>
+    <li>TM_randNoun_Might-&gt;Найманець</li>
+    <li>TM_randNoun_Might-&gt;Лицар</li>
+    <li>TM_randNoun_Might-&gt;Чемпіон</li>
+    <li>TM_randNoun_Might-&gt;Солдат</li>
+    <li>TM_randNoun_Might-&gt;Боєць</li>
+    <li>TM_randNoun_Might-&gt;Самурай</li>
+    <li>TM_randNoun_Might-&gt;Ніндзя</li>
+    <li>TM_randNoun_Might-&gt;Асасин</li>
+    <li>TM_randNoun_Might-&gt;Командос</li>
+    <li>TM_randNoun_Might-&gt;Берсерк</li>
+    <li>TM_randNoun_Might-&gt;Паладин</li>
+    <li>subject_Might-&gt;Битва</li>
+    <li>subject_Might-&gt;Війна</li>
+    <li>subject_Might-&gt;Конфлікт</li>
+    <li>subject_Might-&gt;Бій</li>
+    <li>subject_Might-&gt;Сутичка</li>
+    <li>subject_Might-&gt;Боротьба</li>
+    <li>subject_Might-&gt;Завоювання</li>
+    <li>subject_Might-&gt;Перемога</li>
+    <li>subject_Might-&gt;Тріумф</li>
+    <li>subject_Might-&gt;Слава</li>
+    <li>subject_Might-&gt;Звитяга</li>
+    <li>subject_Might-&gt;Героїзм</li>
+    <li>subject_Might-&gt;Озброєння</li>
+    <li>subject_Might-&gt;Тактика</li>
+    <li>subject_Might-&gt;Стратегія</li>
+    <li>subject_Might-&gt;Військова справа</li>
+    <li>subject_Might-&gt;Зіткнення</li>
+    <li>subject_Might-&gt;Штурм</li>
+    <li>subject_Might-&gt;Оборона</li>
+    <li>subject_Might-&gt;Бойові мистецтва</li>
+    <li>subject_Might-&gt;Двобій</li>
+    <li>subject_Might-&gt;Бої на арені</li>
+    <li>subject_Might-&gt;Військове ремесло</li>
+    <li>subject_Might-&gt;Фехтування</li>
+    <li>subject_Might-&gt;Стрільба з лука</li>
+    <li>subject_Might-&gt;Рукопашний бій</li>
+    <li>subject_Might-&gt;Ближній бій</li>
+    <li>subject_Might-&gt;Кодекс воїна</li>
+    <li>subject_Might-&gt;Командування</li>
+    <li>subject_Might-&gt;Засідка</li>
+    <li>subject_Might-&gt;Облога</li>
+    <li>subject_Might-&gt;Партизанська війна</li>
+    <li>subject_Might-&gt;Шикування</li>
+    <li>subject_Might-&gt;Поле бою</li>
+    <li>subject_Might-&gt;Дух воїна</li>
+    <li>TM_randAdjective_Might-&gt;Легендарний</li>
+    <li>TM_randAdjective_Might-&gt;Героїчний</li>
+    <li>TM_randAdjective_Might-&gt;Безстрашний</li>
+    <li>TM_randAdjective_Might-&gt;Доблесний</li>
+    <li>TM_randAdjective_Might-&gt;Вправний</li>
+    <li>TM_randAdjective_Might-&gt;Хоробрий</li>
+    <li>TM_randAdjective_Might-&gt;Лютий</li>
+    <li>TM_randAdjective_Might-&gt;Грізний</li>
+    <li>TM_randAdjective_Might-&gt;Могутній</li>
+    <li>TM_randAdjective_Might-&gt;Стрімкий</li>
+    <li>TM_randAdjective_Might-&gt;Спритний</li>
+    <li>TM_randAdjective_Might-&gt;Хитрий</li>
+    <li>TM_randAdjective_Might-&gt;Завзятий</li>
+    <li>TM_randAdjective_Might-&gt;Живучий</li>
+    <li>TM_randAdjective_Might-&gt;Стійкий</li>
+    <li>TM_randAdjective_Might-&gt;Відважний</li>
+    <li>TM_randAdjective_Might-&gt;Рішучий</li>
+    <li>TM_randAdjective_Might-&gt;Сміливий</li>
+    <li>TM_randAdjective_Might-&gt;Незламний</li>
+    <li>TM_randAdjective_Might-&gt;Пильний</li>
+    <li>TM_randAdjective_Might-&gt;Нестримний</li>
+    <li>TM_randAdjective_Might-&gt;Невблаганний</li>
+    <li>TM_randAdjective_Might-&gt;Нещадний</li>
+    <li>TM_randAdjective_Might-&gt;Тактичний</li>
+    <li>TM_randAdjective_Might-&gt;Стратегічний</li>
+    <li>TM_randAdjective_Might-&gt;Дисциплінований</li>
+    <li>TM_randAdjective_Might-&gt;Шляхетний</li>
+    <li>TM_randAdjective_Might-&gt;Жорстокий</li>
+    <li>TM_randAdjective_Might-&gt;Смертоносний</li>
+    <li>TM_randAdjective_Might-&gt;Величний</li>
+    <li>TM_randAdjective_Might-&gt;Безжальний</li>
+    <li>TM_randTheme_Might-&gt;Перемога</li>
+    <li>TM_randTheme_Might-&gt;Честь</li>
+    <li>TM_randTheme_Might-&gt;Звитяга</li>
+    <li>TM_randTheme_Might-&gt;Мужність</li>
+    <li>TM_randTheme_Might-&gt;Слава</li>
+    <li>TM_randTheme_Might-&gt;Стратегія</li>
+    <li>TM_randTheme_Might-&gt;Тактика</li>
+    <li>TM_randTheme_Might-&gt;Лідерство</li>
+    <li>TM_randTheme_Might-&gt;Побратимство</li>
+    <li>TM_randTheme_Might-&gt;Самопожертва</li>
+    <li>TM_randTheme_Might-&gt;Єдність</li>
+    <li>TM_randTheme_Might-&gt;Хоробрість</li>
+    <li>TM_randTheme_Might-&gt;Стійкість</li>
+    <li>TM_randTheme_Might-&gt;Обов'язок</li>
+    <li>TM_randTheme_Might-&gt;Справедливість</li>
+    <li>TM_randTheme_Might-&gt;Повага</li>
+    <li>TM_randTheme_Might-&gt;Товариськість</li>
+    <li>TM_randTheme_Might-&gt;Вірність</li>
+    <li>TM_randTheme_Might-&gt;Тренування</li>
+    <li>TM_randTheme_Might-&gt;Підготовка</li>
+    <li>TM_randTheme_Might-&gt;Боєготовність</li>
+    <li>TM_randTheme_Might-&gt;Розв'язання конфліктів</li>
+    <li>TM_randTheme_Might-&gt;Витривалість</li>
+    <li>TM_randTheme_Might-&gt;Майстерність</li>
+    <li>TM_randTheme_Might-&gt;Дух воїна</li>
+    <li>TM_randTheme_Might-&gt;Поле бою</li>
+    <li>TM_randTheme_Might-&gt;Командування</li>
+    <li>TM_randTheme_Might-&gt;Спадщина</li>
+    <li>TM_randTheme_Might-&gt;Бойові мистецтва</li>
+    <li>TM_randTheme_Might-&gt;Володіння зброєю</li>
+    <li>TM_randTheme_Might-&gt;Виживання</li>
+    <li>TM_randTheme_Might-&gt;Режим вишколу</li>
+    <li>TM_randTheme_Might-&gt;Бойова дисципліна</li>
+    <li>TM_randTheme_Might-&gt;Міць</li>
+    <li>TM_randTheme_Might-&gt;Гарт</li>
+    <li>TM_randTheme_Might-&gt;Наполегливість</li>
+    <li>TM_randTheme_Might-&gt;Уміння</li>
+    <li>TM_randTheme_Might-&gt;Вишкіл</li>
+  </TM_Book_Pools.rulePack.rulesStrings>
+  <TM_Description_CombatTechnique.rulePack.rulesStrings>
+    <li>subject-&gt;[subject_Might]</li>
+    <li>object-&gt;[subject_teachingType]</li>
+    <li>desc-&gt;[discussion].
+
+[anecdote].
+
+[quality_statement].</li>
+    <li>discussion-&gt;Цей [object] містить [useful_information] про предмет «[subject]»[detail]</li>
+    <li>discussion-&gt;Цей [object] утверджує авторитет автора в питанні «[subject]»[detail]</li>
+    <li>discussion-&gt;Ті, хто шукає [understanding_synonym] «[subject]», незмінно звертаються до цієї праці — це [notable_adjective] [textbook][detail]</li>
+    <li>discussion-&gt;[object_adjective] [object] на тему «[subject]»[detail]</li>
+    <li>object_adjective-&gt;запилений</li>
+    <li>object_adjective-&gt;стародавній</li>
+    <li>object_adjective-&gt;пошарпаний</li>
+    <li>detail-&gt;. У ньому особливо докладно розбираються тонкощі опанування дисципліни «[subject]»</li>
+    <li>detail-&gt;. Це стисла, але змістовна настанова зі складної теми</li>
+    <li>detail-&gt;. У передмові сказано, що за часів [ANYPAWN_label] цей підхід вважався новим словом у ремеслі</li>
+    <li>detail-&gt;. На [note_location] є помітка: «Справжні [students] мистецтва „[subject]“ не можуть оминути книгу [ANYPAWN_label]»</li>
+    <li>detail-&gt;. Матеріал викладено крок за кроком і легко простежується</li>
+    <li>detail(quality[less_than]4)-&gt;, хоча автор часом надто квапиться з висновками</li>
+    <li>detail(quality[greater_than]3)-&gt;. Це ґрунтовна праця, написана з рідкісною ретельністю</li>
+    <li>detail(quality[greater_than]4)-&gt;. Сторінки цього видання ([object]) виготовлені з тонких металевих пластин</li>
+    <li>detail(quality[greater_than]5)-&gt;. Увесь [object] обплетений ланцюгами</li>
+    <li>detail-&gt;. На обкладинці цього видання ([object]) видно дивні подряпини</li>
+    <li>detail-&gt;. Обкладинку цього видання ([object]) псують засохлі плями крові</li>
+    <li>detail(quality[less_than]3)-&gt;, хоча авторська риторика інколи відвертає увагу від суті</li>
+    <li>detail(quality[less_than]3)-&gt;, а частину сторінок узагалі вирвано</li>
+    <li>students-&gt;учні</li>
+    <li>students-&gt;шанувальники</li>
+    <li>students-&gt;практики</li>
+    <li>students-&gt;воїни</li>
+    <li>students-&gt;бійці</li>
+    <li>quality_statement-&gt;[exterior_quality] [page_quality]</li>
+    <li>anecdote-&gt;У відокремленому додзьо досвідчений [author_type] на ім'я [ANYPAWN_label], уславлений [ANYPAWN_possessive] невтомним прагненням розвивати [skill_combat], узяв собі молодого учня. Щоранку вони сходилися в місці, знаному як [combatLocation], щоб відпрацьовувати нові бойові прийоми. [ANYPAWN_label] демонстрував кожен рух із бездоганною точністю, пояснюючи, як саме техніка набуває смертоносної ефективності</li>
+    <li>anecdote-&gt;За легендами, [ANYPAWN_nameFull] був знаним майстром ([author_type]). Цей [object] дає змогу зрозуміти, як [ANYPAWN_label] довів [skill_combat] до досконалості</li>
+    <li>anecdote-&gt;Хроніки свідчать, що мешканці світу [worldname] й досі згадують [ANYPAWN_nameFull] та [ANYPAWN_possessive] пристрасть до бою. Цей [object] навчає розвивати [skill_combat]</li>
+    <li>anecdote-&gt;За архівними записами відомо, що фатальний двобій із ворожим воєначальником обірвав життя майстра ([author_type]) на ім'я [ANYPAWN_nameFull]. Цей [object] зберіг останні настанови [ANYPAWN_label] про те, як гартувати [skill_combat]</li>
+    <li>anecdote-&gt;Згідно із записами, [ANYPAWN_nameFull] провів останні дні, навчаючи учнів у славетній академії світу [worldname]. Цю книгу укладено за [ANYPAWN_possessive] лекціями про [skill_combat]</li>
+    <li>anecdote-&gt;У гамірному місті серед високих будівель був потайний вхід у [combatLocation], відомий лише втаємниченим. Там, серед зброї всіх видів, незворушний [author_type] наставляв учнів, навчаючи їх опановувати [skill_combat] плавними й вивіреними рухами</li>
+    <li>student_learn-&gt;осягнути</li>
+    <li>student_learn-&gt;вивчити</li>
+    <li>student_learn-&gt;опанувати</li>
+    <li>student_learn-&gt;зрозуміти</li>
+    <li>student_learn-&gt;побачити суть</li>
+    <li>student_learn-&gt;взяти під контроль</li>
+    <li>author_type-&gt;боєць</li>
+    <li>author_type-&gt;ніндзя</li>
+    <li>author_type-&gt;воїн</li>
+    <li>author_type-&gt;воєначальник</li>
+    <li>author_type-&gt;завойовник</li>
+    <li>author_type-&gt;гладіатор</li>
+    <li>author_type-&gt;лицар смерті</li>
+    <li>author_type-&gt;самурай</li>
+    <li>author_type-&gt;найманець</li>
+    <li>author_type-&gt;дуелянт</li>
+    <li>author_type-&gt;берсерк</li>
+    <li>author_type-&gt;слідопит</li>
+    <li>author_type-&gt;рубака</li>
+    <li>author_type-&gt;тінь</li>
+    <li>author_type-&gt;танцюрист із клинками</li>
+    <li>skill_combat-&gt;швидкість</li>
+    <li>skill_combat-&gt;силу</li>
+    <li>skill_combat-&gt;хитрість</li>
+    <li>skill_combat-&gt;влучність</li>
+    <li>skill_combat-&gt;витривалість</li>
+    <li>skill_combat-&gt;спритність</li>
+    <li>skill_combat-&gt;стійкість</li>
+    <li>skill_combat-&gt;точність</li>
+    <li>skill_combat-&gt;стратегію</li>
+    <li>skill_combat-&gt;тактику</li>
+    <li>skill_combat-&gt;лють</li>
+    <li>skill_combat-&gt;оборону</li>
+    <li>skill_combat-&gt;рівновагу</li>
+    <li>skill_combat-&gt;пильність</li>
+    <li>skill_combat-&gt;техніку</li>
+    <li>skill_combat-&gt;реакцію</li>
+    <li>skill_combat-&gt;міць</li>
+    <li>skill_combat-&gt;зосередженість</li>
+    <li>skill_combat-&gt;дисципліну</li>
+    <li>combatLocation-&gt;усамітнене додзьо</li>
+    <li>combatLocation-&gt;стародавнє поле битви</li>
+    <li>combatLocation-&gt;покинуту арену</li>
+    <li>combatLocation-&gt;гірську вершину</li>
+    <li>combatLocation-&gt;прихований храм</li>
+    <li>combatLocation-&gt;густий ліс</li>
+    <li>combatLocation-&gt;вітряне плато</li>
+    <li>combatLocation-&gt;підземну залу</li>
+    <li>textbook-&gt;підручник</li>
+    <li>textbook-&gt;посібник</li>
+    <li>textbook(p=6)-&gt;фоліант</li>
+    <li>textbook-&gt;довідник</li>
+    <li>textbook-&gt;компендіум</li>
+    <li>textbook-&gt;трактат</li>
+    <li>textbook-&gt;настановник</li>
+    <li>object-&gt;трактат</li>
+    <li>note_location-&gt;передній обкладинці</li>
+    <li>note_location-&gt;звороті обкладинки</li>
+    <li>note_location-&gt;першій сторінці</li>
+    <li>note_location-&gt;останній сторінці</li>
+    <li>note_location-&gt;берегах сторінок</li>
+    <li>note_location-&gt;титульному аркуші</li>
+    <li>useful_information-&gt;корисні відомості</li>
+    <li>useful_information-&gt;цінні спостереження</li>
+    <li>useful_information-&gt;практичні поради</li>
+    <li>useful_information-&gt;важливі подробиці</li>
+    <li>understanding_synonym-&gt;знання дисципліни</li>
+    <li>understanding_synonym-&gt;розуміння дисципліни</li>
+    <li>understanding_synonym-&gt;майстерність у справі</li>
+    <li>understanding_synonym-&gt;мистецтво</li>
+    <li>notable_adjective-&gt;славетний</li>
+    <li>notable_adjective-&gt;маловідомий</li>
+    <li>notable_adjective-&gt;класичний</li>
+    <li>notable_adjective-&gt;позачасовий</li>
+    <li>notable_adjective-&gt;вишуканий</li>
+    <li>notable_adjective-&gt;практичний</li>
+    <li>exterior_quality(quality[greater_than]4)-&gt;Зовні цю книгу оправлено з неабиякою майстерністю, а</li>
+    <li>exterior_quality(quality[greater_than]4)-&gt;Справжній шедевр палітурного мистецтва: книга сяє, а</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)-&gt;Ця книга бачила кращі часи, проте</li>
+    <li>exterior_quality(quality[less_than]2)-&gt;На перший погляд книга здається добротною, але</li>
+    <li>page_quality-&gt;сторінки [page_condition]</li>
+    <li>page_condition(quality[greater_than]4)-&gt;[page_excellent]</li>
+    <li>page_condition(quality[less_than]5,quality[greater_than]1)-&gt;[page_decent]</li>
+    <li>page_condition(quality[less_than]2)-&gt;[page_awful]</li>
+    <li>page_excellent-&gt;мовби ніколи не торкані рукою</li>
+    <li>page_excellent-&gt;у чудовому стані</li>
+    <li>page_excellent-&gt;бездоганно чисті</li>
+    <li>page_decent-&gt;у цілком пристойному стані</li>
+    <li>page_decent-&gt;читабельні, хоч і пом'яті</li>
+    <li>page_awful-&gt;сильно пошкоджені</li>
+    <li>page_awful-&gt;вкриті темними плямами</li>
+    <li>page_awful-&gt;майже нерозбірливі</li>
+    <li>worldname-&gt;[glitterworld]</li>
+    <li>worldname-&gt;[urbworld]</li>
+    <li>worldname-&gt;[deadworld]</li>
+    <li>worldname-&gt;[rimworld]</li>
+    <li>worldname-&gt;[coreworld]</li>
+    <li>worldname-&gt;[warworld]</li>
+    <li>worldname-&gt;[iceworld]</li>
+    <li>worldname-&gt;[medievalworld]</li>
+    <li>glitterworld-&gt;Kalthas IV</li>
+    <li>urbworld-&gt;Euterpe</li>
+    <li>deadworld-&gt;Callos IX</li>
+    <li>rimworld-&gt;Filson</li>
+    <li>coreworld-&gt;Novaroma</li>
+    <li>warworld-&gt;Kemia</li>
+    <li>iceworld-&gt;Yttak</li>
+    <li>medievalworld-&gt;Chelis</li>
+  </TM_Description_CombatTechnique.rulePack.rulesStrings>
+  <TM_Description_Grimoire.rulePack.rulesStrings>
+    <li>subject-&gt;[subject_Magic]</li>
+    <li>object-&gt;[subject_bookType]</li>
+    <li>desc-&gt;[discussion].
+
+[anecdote].
+
+[quality_statement].</li>
+    <li>discussion-&gt;Цей [object] містить [useful_information] про предмет «[subject]»[detail]</li>
+    <li>discussion-&gt;Цей [object] закріплює за автором славу знавця у сфері «[subject]»[detail]</li>
+    <li>discussion-&gt;Ті, хто шукає [understanding_synonym] «[subject]», нерідко звертаються до цієї праці — це [notable_adjective] [textbook][detail]</li>
+    <li>discussion-&gt;[object_adjective] [object], присвячений темі «[subject]»[detail]</li>
+    <li>object_adjective-&gt;запилений</li>
+    <li>object_adjective-&gt;стародавній</li>
+    <li>object_adjective-&gt;пошарпаний</li>
+    <li>detail-&gt;. У ньому особливо докладно розбираються тонкощі керування силою «[subject]»</li>
+    <li>detail-&gt;. Це стисла, але змістовна настанова з непростої теми</li>
+    <li>detail-&gt;. У передмові сказано, що за часів [ANYPAWN_label] це вважалося цілком новим підходом</li>
+    <li>detail-&gt;. На [note_location] є помітка: «Справжні [students] мистецтва „[subject]“ не можуть оминути книгу [ANYPAWN_label]»</li>
+    <li>detail-&gt;. Матеріал викладається крок за кроком і читається напрочуд легко</li>
+    <li>detail(quality[less_than]4)-&gt;, хоча автор часом надто захоплюється риторикою</li>
+    <li>detail(quality[greater_than]3)-&gt;. Це ґрунтовна праця, написана з великою увагою до теми</li>
+    <li>detail(quality[greater_than]4)-&gt;. Сторінки цього видання ([object]) виготовлені з людської шкіри</li>
+    <li>detail(quality[greater_than]5)-&gt;. Увесь [object] вкритий сяйливими рунами</li>
+    <li>detail-&gt;. На обкладинці цього видання ([object]) помітні дивні подряпини</li>
+    <li>detail-&gt;. Обкладинку цього видання ([object]) псують засохлі плями крові</li>
+    <li>students-&gt;учні</li>
+    <li>students-&gt;шанувальники</li>
+    <li>students-&gt;практики</li>
+    <li>students-&gt;маги</li>
+    <li>students-&gt;чарівники</li>
+    <li>quality_statement-&gt;[exterior_quality] [page_quality]</li>
+    <li>anecdote-&gt;У місці, знаному як [magicLocation], [author_adjective] [author_type] на ім'я [ANYPAWN_nameFull], відомий [ANYPAWN_possessive] [author_skillLevel] у царині «[subject]», узяв собі учня. Щоранку вони мандрували просторами ([magicLocation]), відкриваючи нові [phenomena]. Маг дбайливо розплутував кожне явище, шепочучи прадавні заклинання, і пояснював учневі саму сутність магії</li>
+    <li>anecdote-&gt;Згідно з поміткою на [note_location], [ANYPAWN_nameFull] уславився як майстер численних дисциплін</li>
+    <li>anecdote-&gt;На [note_location] сказано, що жителі світу [worldname] й досі згадують [ANYPAWN_nameFull] та [ANYPAWN_possessive] любов до мистецтва «[subject]»</li>
+    <li>anecdote-&gt;Згідно з поміткою на [note_location], автора, [ANYPAWN_nameFull], невдовзі після публікації погубив фатальний нещасний випадок із переплетенням енергій</li>
+    <li>anecdote-&gt;З короткого викладу видно, що [ANYPAWN_nameFull] провів останні роки, викладаючи в академії на світі [coreworld]. Цю книгу укладено за [ANYPAWN_possessive] лекціями</li>
+    <li>anecdote-&gt;У гамірному місті існував таємний перехід у [magicLocation], відомий лише втаємниченим. Там, серед полиць із працями з усіх гілок магії, ексцентричний [author_type] наставляв учнів, навчаючи їх [student_learn] мистецтво «[subject]» через [author_action]</li>
+    <li>author_item-&gt;уламок</li>
+    <li>author_item-&gt;темряву</li>
+    <li>author_item-&gt;світло</li>
+    <li>author_item-&gt;фрагмент</li>
+    <li>author_item-&gt;ілюзію</li>
+    <li>author_item-&gt;чари</li>
+    <li>author_item-&gt;руну</li>
+    <li>author_item-&gt;портал</li>
+    <li>author_item-&gt;сигіл</li>
+    <li>author_item-&gt;прокляття</li>
+    <li>author_item-&gt;оберіг</li>
+    <li>author_event-&gt;Хаос</li>
+    <li>author_event-&gt;Сум'яття</li>
+    <li>author_event-&gt;Катастрофа</li>
+    <li>author_event-&gt;Лихо</li>
+    <li>author_event-&gt;Паніка</li>
+    <li>student_learn-&gt;осягати</li>
+    <li>student_learn-&gt;вивчати</li>
+    <li>student_learn-&gt;опановувати</li>
+    <li>student_learn-&gt;розуміти</li>
+    <li>student_learn-&gt;підкорювати собі</li>
+    <li>student_learn-&gt;приборкувати</li>
+    <li>author_adjective-&gt;літній</li>
+    <li>author_adjective-&gt;зловісний</li>
+    <li>author_adjective-&gt;прекрасний</li>
+    <li>author_adjective-&gt;мудрий</li>
+    <li>author_adjective-&gt;стародавній</li>
+    <li>author_adjective-&gt;могутній</li>
+    <li>author_adjective-&gt;забутий</li>
+    <li>author_adjective-&gt;таємничий</li>
+    <li>author_type-&gt;чарівник</li>
+    <li>author_type-&gt;чародій</li>
+    <li>author_type-&gt;відьмак</li>
+    <li>author_type-&gt;чорнокнижник</li>
+    <li>author_type-&gt;маг</li>
+    <li>author_type-&gt;заклинач</li>
+    <li>author_type-&gt;некромант</li>
+    <li>author_type-&gt;архімаг</li>
+    <li>author_skillLevel-&gt;майстерністю</li>
+    <li>author_skillLevel-&gt;перевагою</li>
+    <li>author_skillLevel-&gt;глибоким знанням</li>
+    <li>author_skillLevel-&gt;рідкісним хистом</li>
+    <li>author_action-&gt;вплітання уз контролю просто в заклинання</li>
+    <li>author_action-&gt;створення зіль, що змінюють саму реальність</li>
+    <li>author_action-&gt;закликання фамільярів, які шепочуть таємниці ефіру</li>
+    <li>author_action-&gt;кування артефактів, що утримують космічну енергію</li>
+    <li>author_action-&gt;різьблення рун у камені для зв'язування стихій</li>
+    <li>phenomena-&gt;таємниці</li>
+    <li>phenomena-&gt;дива</li>
+    <li>phenomena-&gt;аномалії</li>
+    <li>phenomena-&gt;загадки</li>
+    <li>phenomena-&gt;явища</li>
+    <li>magicLocation-&gt;усамітнений гай</li>
+    <li>magicLocation-&gt;ширяюча бібліотека</li>
+    <li>magicLocation-&gt;зачарований сад</li>
+    <li>magicLocation-&gt;астральний план</li>
+    <li>magicLocation-&gt;стародавнє місто</li>
+    <li>magicLocation-&gt;ефірне царство</li>
+    <li>textbook-&gt;підручник</li>
+    <li>textbook-&gt;посібник</li>
+    <li>textbook-&gt;фоліант</li>
+    <li>textbook-&gt;компендіум</li>
+    <li>textbook-&gt;трактат</li>
+    <li>textbook-&gt;настановник</li>
+    <li>note_location-&gt;передній обкладинці</li>
+    <li>note_location-&gt;звороті обкладинки</li>
+    <li>note_location-&gt;першій сторінці</li>
+    <li>note_location-&gt;останній сторінці</li>
+    <li>note_location-&gt;берегах сторінок</li>
+    <li>note_location-&gt;титульному аркуші</li>
+    <li>useful_information-&gt;корисні відомості</li>
+    <li>useful_information-&gt;цінні спостереження</li>
+    <li>useful_information-&gt;практичні поради</li>
+    <li>useful_information-&gt;важливі подробиці</li>
+    <li>understanding_synonym-&gt;знання царини</li>
+    <li>understanding_synonym-&gt;розуміння царини</li>
+    <li>understanding_synonym-&gt;майстерність у сфері</li>
+    <li>understanding_synonym-&gt;мистецтво</li>
+    <li>notable_adjective-&gt;славетний</li>
+    <li>notable_adjective-&gt;забутий</li>
+    <li>notable_adjective-&gt;класичний</li>
+    <li>notable_adjective-&gt;позачасовий</li>
+    <li>notable_adjective-&gt;вишуканий</li>
+    <li>notable_adjective-&gt;малопомітний</li>
+    <li>exterior_quality(quality[greater_than]4)-&gt;Зовні цю книгу оправлено з неабиякою майстерністю, а</li>
+    <li>exterior_quality(quality[greater_than]4)-&gt;Справжній шедевр палітурного мистецтва: книга сяє, а</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)-&gt;Ця книга бачила кращі часи, проте</li>
+    <li>exterior_quality(quality[less_than]2)-&gt;На перший погляд книга здається добротною, але</li>
+    <li>page_quality-&gt;сторінки [page_condition]</li>
+    <li>page_condition(quality[greater_than]4)-&gt;[page_excellent]</li>
+    <li>page_condition(quality[less_than]5,quality[greater_than]1)-&gt;[page_decent]</li>
+    <li>page_condition(quality[less_than]2)-&gt;[page_awful]</li>
+    <li>page_excellent-&gt;мовби ніколи не торкані рукою</li>
+    <li>page_excellent-&gt;у чудовому стані</li>
+    <li>page_excellent-&gt;бездоганно чисті</li>
+    <li>page_decent-&gt;у цілком пристойному стані</li>
+    <li>page_decent-&gt;читабельні, хоч і пом'яті</li>
+    <li>page_awful-&gt;сильно пошкоджені</li>
+    <li>page_awful-&gt;вкриті темними плямами</li>
+    <li>page_awful-&gt;майже нерозбірливі</li>
+    <li>worldname-&gt;[glitterworld]</li>
+    <li>worldname-&gt;[urbworld]</li>
+    <li>worldname-&gt;[deadworld]</li>
+    <li>worldname-&gt;[rimworld]</li>
+    <li>worldname-&gt;[coreworld]</li>
+    <li>worldname-&gt;[warworld]</li>
+    <li>worldname-&gt;[iceworld]</li>
+    <li>worldname-&gt;[medievalworld]</li>
+    <li>glitterworld-&gt;Kalthas IV</li>
+    <li>urbworld-&gt;Euterpe</li>
+    <li>deadworld-&gt;Callos IX</li>
+    <li>rimworld-&gt;Filson</li>
+    <li>coreworld-&gt;Novaroma</li>
+    <li>warworld-&gt;Kemia</li>
+    <li>iceworld-&gt;Yttak</li>
+    <li>medievalworld-&gt;Chelis</li>
+  </TM_Description_Grimoire.rulePack.rulesStrings>
+  <TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+    <li>r_roleName(p=7)-&gt;[firstPart][secondPart]</li>
+    <li>firstPart-&gt;пустото-</li>
+    <li>firstPart-&gt;ніщо-</li>
+    <li>firstPart-&gt;тайно-</li>
+    <li>firstPart-&gt;зоре-</li>
+    <li>firstPart-&gt;узло-</li>
+    <li>firstPart-&gt;душе-</li>
+    <li>firstPart-&gt;духо-</li>
+    <li>firstPart-&gt;мисле-</li>
+    <li>secondPart-&gt;володар</li>
+    <li>secondPart-&gt;шукач</li>
+    <li>secondPart-&gt;обранець</li>
+    <li>secondPart-&gt;закликач</li>
+    <li>secondPart-&gt;слідопит</li>
+    <li>secondPart-&gt;маніпулятор</li>
+    <li>secondPart-&gt;відсікач</li>
+    <li>secondPart-&gt;стирач</li>
+    <li>secondPart-&gt;розум</li>
+    <li>secondPart-&gt;шепотій</li>
+    <li>secondPart-&gt;вісник</li>
+    <li>secondPart-&gt;речник</li>
+    <li>secondPart-&gt;хранитель</li>
+    <li>secondPart-&gt;слуга</li>
+    <li>secondPart-&gt;сутність</li>
+    <li>secondPart-&gt;єдиний</li>
+    <li>secondPart-&gt;провідник</li>
+  </TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+  <TM_Namer_CombatTechniques.rulePack.rulesStrings>
+    <li>title-&gt;[titleBasic]</li>
+    <li>title(p=2)-&gt;[titleAuthored]</li>
+    <li>title(p=2)-&gt;[titleAuthoredNoSubject]</li>
+    <li>title(length_subject_primary[less_than]20,p=4)-&gt;[titleAuthoredOneSubject]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleBasicTwoSubjects]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleAuthoredTwoSubjects]</li>
+    <li>titleBasic(p=6)-&gt;[TM_randAdjective_Might] [TM_randTopic_Might]</li>
+    <li>titleBasic(p=6)-&gt;[TM_randNoun_Might]: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Уроки: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] воїна: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Майстерність: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Бойове мистецтво: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Поглиблені техніки: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Розкриття сили: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Практичний [TM_teachingType]: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Шлях: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Прозріння про [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Розгадка: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Таємниці: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Опанування: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] героя про [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] воєначальника про [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] воїна про [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] бійця про [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Стародавній [TM_teachingType]: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType]: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Стародавні теорії: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Дослідження воїна: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;[TM_teachingType] бійців: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Приховані техніки: [TM_randTopic_Might]</li>
+    <li>titleBasic-&gt;Заборонені техніки [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;Виживання [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;[TM_teachingType] [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;Становлення [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Битви [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_randAdjective_Might] шлях битв [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Стратегії [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Спадщина [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_randAdjective_Might] [TM_teachingType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_teachingType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Бойовий [TM_teachingType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Хроніки [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Таємниці [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredOneSubject-&gt;Погляди [ANYPAWN_nameIndef] на [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_teachingType] [ANYPAWN_nameIndef] про [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_randAdjective_Might] [TM_teachingType] [ANYPAWN_nameIndef]: [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef] про [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_teachingType] [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Прозріння [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Погляди [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Аналіз [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Підхід [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Відкриття [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Роздуми [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Дослідження [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Розвідка [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Праці [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_randAdjective_Might] [TM_teachingType] [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;[subjectsTuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Уроки: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Приборкання: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Посібник воїна: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Майстерність: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Бойове мистецтво: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Поглиблені техніки: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Розкриття сили: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Практичний посібник: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Дослідження: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Осягнення: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Подорож крізь [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Шлях: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Прозріння: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Розгадка: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Таємниці: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Опанування: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Трактат воїна: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Фоліант бійця: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Стародавні теорії: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Студії воїна: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Бійцівське мистецтво: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Потаємні секрети: [subject_tuple]</li>
+    <li>subjectsTuple(has_subject_secondary==true,p=6)-&gt;[TM_randTopic_Might] та [TM_randTopic_Might]</li>
+    <li>subjectsTuple-&gt;[TM_randTopic_Might], [TM_randTopic_Might] і [TM_randTheme_Might]</li>
+    <li>subjectsTuple-&gt;[TM_randTopic_Might] та [TM_randTheme_Might]</li>
+  </TM_Namer_CombatTechniques.rulePack.rulesStrings>
+  <TM_Namer_Grimoire.rulePack.rulesStrings>
+    <li>title-&gt;[titleBasic]</li>
+    <li>title(p=2)-&gt;[titleAuthored]</li>
+    <li>title(p=2)-&gt;[titleAuthoredNoSubject]</li>
+    <li>title(length_subject_primary[less_than]20,p=4)-&gt;[titleAuthoredOneSubject]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleBasicTwoSubjects]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleAuthoredTwoSubjects]</li>
+    <li>titleBasic(p=6)-&gt;[TM_randAdjective_Magic] [TM_randTopic_Magic]</li>
+    <li>titleBasic(p=6)-&gt;[TM_randNoun_Magic]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Уроки: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Приборкання: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;[TM_bookType] мага: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Майстерність: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Містичне мистецтво: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Поглиблені техніки: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Вивільнення сили: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Практичний [TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Дослідження: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Осягнення: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Подорож крізь [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Шлях: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Прозріння: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Розгадка: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Таємниці: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Опанування: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Стародавнє вчення: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Арканний [TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Астральний [TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;[TM_bookType] чародія: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Фоліант чарівника: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Стародавній [TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;[TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Стародавні теорії: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Моторошні студії: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Відьомський [TM_bookType]: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Потаємні секрети: [TM_randTopic_Magic]</li>
+    <li>titleBasic-&gt;Заборонені таїнства [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;Книга [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;[TM_bookType] [ANYPAWN_nameIndef]</li>
+    <li>titleBasic-&gt;Таємниці [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Студії [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_randAdjective_Magic] пошук [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Роздуми [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Спадщина [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_randAdjective_Magic] [TM_bookType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;[TM_bookType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Моторошний [TM_bookType] [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Думки [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Хроніки [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject-&gt;Таємниці [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredOneSubject-&gt;Прозріння [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;Погляди [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;Дослідження [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;Праці [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_bookType] [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_randAdjective_Magic] [TM_bookType] [ANYPAWN_nameIndef]: [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef] про [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_bookType] [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Прозріння [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Погляди [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Аналіз [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Підхід [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Відкриття [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Роздуми [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Дослідження [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Розвідка [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;Праці [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleAuthoredOneSubject-&gt;[TM_randAdjective_Magic] [TM_bookType] [ANYPAWN_nameIndef]: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;[subjectsTuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Уроки: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Приборкання: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Посібник мага: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Майстерність: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Містичне мистецтво: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Поглиблені техніки: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Вивільнення сили: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Практичний посібник: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Дослідження: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Осягнення: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Подорож крізь [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Шлях: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Прозріння: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Розгадка: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Таємниці: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Опанування: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Стародавнє вчення: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Арканний компендіум: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Трактат чародія: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Фоліант чарівника: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Стародавній фоліант: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Гримуар: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Стародавні теорії: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Моторошні студії: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Відьомське вчення: [subject_tuple]</li>
+    <li>titleBasicTwoSubjects-&gt;Потаємні секрети: [subject_tuple]</li>
+    <li>subjectsTuple(has_subject_secondary==true,p=6)-&gt;[TM_randTopic_Magic] та [TM_randTopic_Magic]</li>
+    <li>subjectsTuple-&gt;[TM_randTopic_Magic], [TM_randTopic_Magic] і [TM_randTheme_Magic]</li>
+    <li>subjectsTuple-&gt;[TM_randTopic_Magic] та [TM_randTheme_Magic]</li>
+  </TM_Namer_Grimoire.rulePack.rulesStrings>
+</LanguageData>

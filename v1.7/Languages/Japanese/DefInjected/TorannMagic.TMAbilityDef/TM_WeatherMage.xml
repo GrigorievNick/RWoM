@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherClearSkies.label>晴天招来</TM_WeatherClearSkies.label>
+  <TM_WeatherClearSkies.description>局地的な雨、霧、雪、雷雨を晴らし、発動中の魔法の雨や前線を解除する。強化すると追い風による移動速度上昇を付与し、有毒な雨などの危険な降水を散らし、周囲のガスを浄化して晴天をより長く維持する。外部要因で強制された天候は保護される。</TM_WeatherClearSkies.description>
+  <TM_WeatherFertileRain.label>豊穣の雨</TM_WeatherFertileRain.label>
+  <TM_WeatherFertileRain.description>8時間にわたり魔法の雨を降らせ、屋外の植物の成長速度を20%（強化で最大50%）高める。強化すると持続時間が延び、屋外の収穫量が増加し、作物の枯れ病や屋外の火災を一掃する。適切な屋外気温が必要。</TM_WeatherFertileRain.description>
+  <TM_WeatherWarmFront.label>温暖前線</TM_WeatherWarmFront.label>
+  <TM_WeatherWarmFront.description>8時間にわたりマップの屋外気温を8°C（強化で最大20°C、寒波の間はさらに追加保護）上昇させる。発動中の寒冷前線を上書きし、温暖前線の再詠唱または前線解除を行うと気温は通常に戻る。強化すると持続時間が延び、屋外の味方の作業速度と移動速度が上昇する。</TM_WeatherWarmFront.description>
+  <TM_WeatherCoolFront.label>寒冷前線</TM_WeatherCoolFront.label>
+  <TM_WeatherCoolFront.description>8時間にわたりマップの屋外気温を8°C（強化で最大20°C、熱波の間はさらに追加保護）低下させる。発動中の温暖前線を上書きし、寒冷前線の再詠唱または前線解除を行うと気温は通常に戻る。強化すると持続時間が延び、屋外の敵に凍てつく向かい風を浴びせて移動速度と遠距離命中率を低下させる。</TM_WeatherCoolFront.description>
+  <TM_WeatherDisperseFallout.label>災厄霧散</TM_WeatherDisperseFallout.label>
+  <TM_WeatherDisperseFallout.description>局地的な死の灰の残り時間を半減させる（基本レベルでは最低6時間残る）。威力強化で残り時間を最大80%削減し、残り12時間以下の異常気象を完全に終了させる。汎用性強化で局地的な寒波、熱波、火山性冬、フラッシュストーム、自然の大気災害にも対象が広がる。ワールド全体・発生源オブジェクト紐付き・クエスト由来の気象条件は保護される。</TM_WeatherDisperseFallout.description>
+  <TM_WeatherAurora.label>オーロラ招来</TM_WeatherAurora.label>
+  <TM_WeatherAurora.description>マップ上空に8時間輝くオーロラを呼び起こし、オーロラによる心情ボーナスを与える。威力強化で空に秘術の輝きを満ち渡らせ、味方メイジのマナ回復速度とクラス経験値獲得量を高める。汎用性強化で夜間だけでなく薄暮や日中にも詠唱可能になり、屋外の敵の目を眩ませる。</TM_WeatherAurora.description>
+  <TM_WeatherSovereignSky.label>天穹の支配</TM_WeatherSovereignSky.label>
+  <TM_WeatherSovereignSky.description>昇華せし大気魔術の極致。クエストや発生源に紐付かない局地的な大気災害（永続的な自然の死の灰、火山性冬、寒波、熱波を含む）を即座に浄化し、16時間にわたり『聖域の空』を展開して屋外気温を21°Cへと穏やかに保ち、屋外作物の成長促進、枯れ病の浄化、味方メイジの強化をもたらす。</TM_WeatherSovereignSky.description>
+</LanguageData>

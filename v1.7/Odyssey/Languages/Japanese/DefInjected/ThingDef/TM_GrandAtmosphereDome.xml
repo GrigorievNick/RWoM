@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GrandAtmosphereDome.label>大型大気ドーム</TM_GrandAtmosphereDome.label>
+  <TM_GrandAtmosphereDome.description>露天の真空空間を含め、ローカルマップ全体に呼吸可能な大気を維持します。魔術師が60秒間の起動儀式を行い、完了時に個人最大マナの20%以上を手元に残しつつ10%を消費する必要があります。マップ面積にかかわらず1日あたりマゴ燃料100を消費し、本体には200まで貯蔵可能です。運搬または接続されたマナビーコン経由で補給できます。1マップにつき稼働するドームは1基のみで、他の起動済みドームは燃料を消費せず待機します。電源オフ、故障、所有権喪失、燃料切れが発生すると再度の儀式が必要です。真空中での呼吸・植物育成・燃焼を可能にしますが、暖房、戦闘防御、足場の生成は行いません。</TM_GrandAtmosphereDome.description>
+</LanguageData>

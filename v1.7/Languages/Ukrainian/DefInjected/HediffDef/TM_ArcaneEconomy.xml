@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>бадьорість тоніка</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>Алхімічний приплив воїнських сил у м’язах, що прискорює відновлення витривалості та зміцнює стійкість.</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>ясність меридіанів</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>Гармонізований потік меридіанів, що підвищує бойові рефлекси, ухилення та циркуляцію Ці.</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>псіонічний резонанс</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>Посилений нейро-арканний резонанс, що зміцнює псіонічну концентрацію та бойову міць.</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>доктрина вогневого прикриття</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>Вогнева концентрація Вознесеного Суперсолдата: підвищена влучність стрільби та швидке захоплення цілей.</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>стимулятор військового медика</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>Екстрений польовий стимулятор, що притлумлює біль і прискорює ривок під вогнем.</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>тіньове затемнення</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>Покрив живої тіні, що поєднує смертоносність клинка з планарним ухиленням.</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>відродження з філактерії</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>Нещодавнє відновлення оболонки Ліча з філактерії після відвернення справжньої смерті. Тілесна посудина стабілізується.</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>форсаж арканного ядра</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>Надзарядження від мегапроєкту магічного кола «Форсаж ядра голема», що прискорює приводи руху та роботи.</TM_GolemOverclockHD.description>
+</LanguageData>

@@ -1,89 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_SupportOnCooldown>Recharging ({0}s remaining).</TM_SupportOnCooldown>
-  <TM_SupportNotEnoughMana>Not enough mana (requires {0}).</TM_SupportNotEnoughMana>
-  <TM_SupportNotEnoughStamina>Not enough stamina (requires {0}).</TM_SupportNotEnoughStamina>
-  <TM_SupportNotEnoughMood>Mood is too low (requires at least {0}%).</TM_SupportNotEnoughMood>
-  <TM_BardRepertoireLabel>Repertoire: {0}</TM_BardRepertoireLabel>
-  <TM_BardRepertoireDesc>Choose the active musical motif for Entertain and Battle Hymn with zero mana cost or cooldown.
+  <TM_SupportOnCooldown>Recarregando ({0}s restantes).</TM_SupportOnCooldown>
+  <TM_SupportNotEnoughMana>Mana insuficiente (requer {0}).</TM_SupportNotEnoughMana>
+  <TM_SupportNotEnoughStamina>Vigor insuficiente (requer {0}).</TM_SupportNotEnoughStamina>
+  <TM_SupportNotEnoughMood>Humor muito baixo (requer pelo menos {0}%).</TM_SupportNotEnoughMood>
+  <TM_BardRepertoireLabel>Repertório: {0}</TM_BardRepertoireLabel>
+  <TM_BardRepertoireDesc>Escolha o motivo musical ativo para Divertir e Hino de batalha sem custo de mana nem recarga.
 
-Current motif: {0}</TM_BardRepertoireDesc>
-  <TM_BardCadence_Rest>Ballad of Respite (+rest, immunity &amp; calm)</TM_BardCadence_Rest>
-  <TM_BardCadence_Work>Rhythm of Labor (+work &amp; construction speed)</TM_BardCadence_Work>
-  <TM_BardCadence_Marksman>Marksman's March (+accuracy, aim &amp; move speed)</TM_BardCadence_Marksman>
-  <TM_BardCadence_Bastion>Anthem of Resolve (-incoming damage, +dodge &amp; pain threshold)</TM_BardCadence_Bastion>
-  <TM_BardCadenceShort_Rest>Respite</TM_BardCadenceShort_Rest>
-  <TM_BardCadenceShort_Work>Labor</TM_BardCadenceShort_Work>
-  <TM_BardCadenceShort_Marksman>Marksman</TM_BardCadenceShort_Marksman>
-  <TM_BardCadenceShort_Bastion>Bastion</TM_BardCadenceShort_Bastion>
-  <TM_BardRepertoireChanged>{0} shifted repertoire to {1}.</TM_BardRepertoireChanged>
-  <TM_BardFinaleLabel>Crescendo Finale</TM_BardFinaleLabel>
-  <TM_BardFinaleDesc>Discharge accumulated Battle Hymn verses into a thunderous finale (20 mana, 45s cooldown): clears panic and stuns on nearby allies, grants Crescendo Resolve, and stuns nearby enemies.</TM_BardFinaleDesc>
-  <TM_BardFinaleNeedHymn>Requires active Battle Hymn or nearby allies with Battle Hymn verses.</TM_BardFinaleNeedHymn>
-  <TM_BardFinaleCast>{0} unleashed a Crescendo Finale ({1} allies bolstered, {2} enemies stunned)!</TM_BardFinaleCast>
-  <TM_BardConcertLabel>Diplomatic Performance</TM_BardConcertLabel>
-  <TM_BardConcertDesc>Perform for a visiting guest/trader or a colony prisoner (25 mana, 120s cooldown). Grants Silver-Tongued Envoy (+trade &amp; negotiation) and faction goodwill (+2..+4 once per day) with visitors, or calms prisoners and lowers recruitment resistance.</TM_BardConcertDesc>
-  <TM_BardConcertInvalidTarget>Select a visiting guest/trader or a colony prisoner within range.</TM_BardConcertInvalidTarget>
-  <TM_BardConcertEnvoyDone>{0} charmed {1} with a diplomatic performance!</TM_BardConcertEnvoyDone>
-  <TM_BardConcertPrisonerDone>{0} soothed prisoner {1} (resistance reduced by {2}).</TM_BardConcertPrisonerDone>
-  <TM_PriestWardModeLabel>Ward Seal: {0} ({1}/{2})</TM_PriestWardModeLabel>
-  <TM_PriestWardModeDesc>Select which proactive Sacred Ward to bestow, or dismiss active wards.
+Motivo atual: {0}</TM_BardRepertoireDesc>
+  <TM_BardCadence_Rest>Balada de Descanso (+descanso, imunidade e calma)</TM_BardCadence_Rest>
+  <TM_BardCadence_Work>Ritmo de Trabalho (+velocidade de trabalho e construção)</TM_BardCadence_Work>
+  <TM_BardCadence_Marksman>Marcha do Atirador (+precisão, mira e velocidade de movimento)</TM_BardCadence_Marksman>
+  <TM_BardCadence_Bastion>Hino da Determinação (-dano recebido, +esquiva e limiar de dor)</TM_BardCadence_Bastion>
+  <TM_BardCadenceShort_Rest>Descanso</TM_BardCadenceShort_Rest>
+  <TM_BardCadenceShort_Work>Trabalho</TM_BardCadenceShort_Work>
+  <TM_BardCadenceShort_Marksman>Atirador</TM_BardCadenceShort_Marksman>
+  <TM_BardCadenceShort_Bastion>Bastião</TM_BardCadenceShort_Bastion>
+  <TM_BardRepertoireChanged>{0} mudou o repertório para {1}.</TM_BardRepertoireChanged>
+  <TM_BardFinaleLabel>Final em Crescendo</TM_BardFinaleLabel>
+  <TM_BardFinaleDesc>Descarrega as estrofes acumuladas do Hino de batalha em um final estrondoso (20 de mana, 45s de recarga): remove pânico e atordoamento de aliados próximos, concede Determinação em Crescendo e atordoa inimigos próximos.</TM_BardFinaleDesc>
+  <TM_BardFinaleNeedHymn>Requer Hino de batalha ativo ou aliados próximos sob estrofes do Hino de batalha.</TM_BardFinaleNeedHymn>
+  <TM_BardFinaleCast>{0} desencadeou um Final em Crescendo ({1} aliados fortalecidos, {2} inimigos atordoados)!</TM_BardFinaleCast>
+  <TM_BardConcertLabel>Apresentação Diplomática</TM_BardConcertLabel>
+  <TM_BardConcertDesc>Apresenta-se para um visitante/comerciante ou um prisioneiro da colônia (25 de mana, 120s de recarga). Concede Emissário Eloquente (+comércio e negociação) e boa vontade da facção (+2..+4 uma vez por dia) com visitantes, ou acalma prisioneiros e reduz a resistência ao recrutamento.</TM_BardConcertDesc>
+  <TM_BardConcertInvalidTarget>Selecione um visitante/comerciante ou um prisioneiro da colônia dentro do alcance.</TM_BardConcertInvalidTarget>
+  <TM_BardConcertEnvoyDone>{0} encantou {1} com uma apresentação diplomática!</TM_BardConcertEnvoyDone>
+  <TM_BardConcertPrisonerDone>{0} acalmou o prisioneiro {1} (resistência reduzida em {2}).</TM_BardConcertPrisonerDone>
+  <TM_PriestWardModeLabel>Selo de Proteção: {0} ({1}/{2})</TM_PriestWardModeLabel>
+  <TM_PriestWardModeDesc>Selecione qual Proteção Sagrada preventiva conceder ou dissipe proteções ativas.
 
-• Life: accelerates healing and intercepts a severe/life-threatening blow, sealing bleeding.
-• Purity: fortifies immunity (+18..+35%) and toxin resistance (+30..+60%).
-Active wards: {1}/{2}.</TM_PriestWardModeDesc>
-  <TM_PriestWardType_Life>Ward of Life</TM_PriestWardType_Life>
-  <TM_PriestWardType_Purity>Ward of Purity</TM_PriestWardType_Purity>
-  <TM_PriestWardCastLabel>Bestow {0}</TM_PriestWardCastLabel>
-  <TM_PriestWardCastDesc>Place a proactive {0} on an ally for 24 hours (15 mana, light hourly mana upkeep, up to {1} active wards).</TM_PriestWardCastDesc>
-  <TM_PriestWardApplied>{0} bestowed {1} upon {2}.</TM_PriestWardApplied>
-  <TM_PriestWardTriggered>Sacred Ward of Life shielded {0} from a severe blow and sealed their bleeding!</TM_PriestWardTriggered>
-  <TM_PriestWardDismissOne>Dismiss ward on {0}</TM_PriestWardDismissOne>
-  <TM_PriestWardDismissAll>Dismiss all active wards</TM_PriestWardDismissAll>
-  <TM_PriestPrayerLabel>Prayer of Relief</TM_PriestPrayerLabel>
-  <TM_PriestPrayerDesc>Offer a swift restorative prayer over an ally (22 mana, 35s cooldown): clears food poisoning, eases chemical withdrawal, and grants Merciful Relief (+20..+35% immunity gain, -15..25% pain) for 12 hours.</TM_PriestPrayerDesc>
-  <TM_PriestPrayerApplied>{0}'s prayer brought merciful relief to {1}.</TM_PriestPrayerApplied>
-  <TM_EmpathCalmLabel>Calm Break</TM_EmpathCalmLabel>
-  <TM_EmpathCalmDesc>Absorb emotional turmoil to immediately end a non-hostile pawn's active mental break (costs {0}% mood, 60s cooldown) and leave them with soothing clarity.</TM_EmpathCalmDesc>
-  <TM_EmpathCalmNeedBreak>Target must currently be in a mental break.</TM_EmpathCalmNeedBreak>
-  <TM_EmpathCalmSuccess>{0} absorbed {1}'s emotional storm and ended their mental break.</TM_EmpathCalmSuccess>
-  <TM_EmpathBurdenLabel>Share Burden</TM_EmpathBurdenLabel>
-  <TM_EmpathBurdenDesc>Draw the heaviest negative memory from a troubled ally onto the empath in softened form (costs 12% mood, 90s cooldown), granting the ally deep emotional relief.</TM_EmpathBurdenDesc>
-  <TM_EmpathBurdenNone>{0} has no heavy sorrow to lift right now.</TM_EmpathBurdenNone>
-  <TM_EmpathBurdenSuccess>{0} lifted the weight of '{2}' from {1}.</TM_EmpathBurdenSuccess>
-  <TM_EmpathKindleLabel>Kindle Passion</TM_EmpathKindleLabel>
-  <TM_EmpathKindleDesc>Mentor an ally without sacrificing an inspiration (costs 22% mood, 24h cooldown): choose a skill to elevate by +1 passion tier and grant Kindled Passion (+25..+50% learning speed) for 3 days.</TM_EmpathKindleDesc>
-  <TM_EmpathKindleSuccess>{0} kindled {1}'s passion for {2} for 3 days!</TM_EmpathKindleSuccess>
-  <TM_SymbiosisSurgeLabel>Symbiotic Surge</TM_SymbiosisSurgeLabel>
-  <TM_SymbiosisSurgeDesc>Project a surge of mental clarity from the linked empath (10% empath mood, 30s cooldown): clears stun/stagger and grants +15% consciousness, -50% pain, and +0.35 move speed for 12s.</TM_SymbiosisSurgeDesc>
-  <TM_SymbiosisSurgeApplied>{0} channeled a Symbiotic Surge into {1}!</TM_SymbiosisSurgeApplied>
-  <TM_SymbiosisSeverLabel>Sever Symbiosis</TM_SymbiosisSeverLabel>
-  <TM_SymbiosisSeverDesc>Safely sever the symbiotic link at any distance, waking the empath without fatal feedback.</TM_SymbiosisSeverDesc>
-  <TM_SymbiosisBacklashSaved>{0} survived fatal symbiotic feedback with psychic backlash!</TM_SymbiosisBacklashSaved>
-  <TM_EnchanterRuneLabel>Rune: {0}</TM_EnchanterRuneLabel>
-  <TM_EnchanterRuneDesc>Choose the rune imbued by Enchant Weapon (supports melee &amp; ranged weapons, persists across sidearm swaps, and offers Aegis Armor runes), or selectively dispel individual stones and enchantments.</TM_EnchanterRuneDesc>
-  <TM_EnchanterRune_Random>Random Elemental</TM_EnchanterRune_Random>
-  <TM_EnchanterRune_Fire>Flame</TM_EnchanterRune_Fire>
-  <TM_EnchanterRune_Ice>Frost</TM_EnchanterRune_Ice>
-  <TM_EnchanterRune_Lit>Lightning</TM_EnchanterRune_Lit>
-  <TM_EnchanterRune_Dark>Shadow</TM_EnchanterRune_Dark>
-  <TM_EnchanterRune_Aegis>Aegis (Armor)</TM_EnchanterRune_Aegis>
-  <TM_EnchanterRuneSelected>{0} attuned runes to {1}.</TM_EnchanterRuneSelected>
-  <TM_EnchanterNoWeaponToEnchant>{0} needs an equipped weapon for elemental weapon runes (or select Aegis Armor rune).</TM_EnchanterNoWeaponToEnchant>
-  <TM_EnchanterDispelStoneItem>Dismiss stone: {0}</TM_EnchanterDispelStoneItem>
-  <TM_EnchanterDispelPawnItem>Dispel rune on {0}</TM_EnchanterDispelPawnItem>
-  <TM_EnchanterDispelBenchItem>Unbind bench: {0}</TM_EnchanterDispelBenchItem>
-  <TM_EnchanterArtificeLabel>Arcane Artifice</TM_EnchanterArtificeLabel>
-  <TM_EnchanterArtificeDesc>Inscribe sustained arcane runes onto a workbench or research bench (25 mana, 30s cooldown, up to {0} active benches). Grants +18..+32% work/research speed to its user and a 20..35% chance to upgrade crafted item quality by +1 tier.</TM_EnchanterArtificeDesc>
-  <TM_EnchanterArtificeInvalid>Select a colony workbench or research bench.</TM_EnchanterArtificeInvalid>
-  <TM_EnchanterArtificeBound>{0} inscribed Arcane Artifice runes onto {1}.</TM_EnchanterArtificeBound>
-  <TM_EnchanterArtificeQualityUp>Arcane Artifice elevated {0} to {1} quality!</TM_EnchanterArtificeQualityUp>
-  <TM_CommanderFocusLabel>Focus Fire</TM_CommanderFocusLabel>
-  <TM_CommanderFocusDesc>Designate a hostile priority target in line of sight (15 stamina, 25s cooldown): marks the target for 15s (+15..+25% incoming damage, -5..-8 dodge) and grants nearby allied shooters +3 accuracy and -15% aiming delay.</TM_CommanderFocusDesc>
-  <TM_CommanderFocusInvalid>Select a visible hostile target within range.</TM_CommanderFocusInvalid>
-  <TM_CommanderFocusApplied>{0} called Focus Fire on {1}!</TM_CommanderFocusApplied>
-  <TM_ApothecaryBrewLabel>Preventive Infusion</TM_ApothecaryBrewLabel>
-  <TM_ApothecaryBrewDesc>Brew and share a warm herbal infusion with nearby allies (costs 20 herb stock &amp; 15 stamina, 12h cooldown): grants +15..+26% immunity gain, wider temperature comfort (-5..-10°C / +4..+8°C), +20..+35% toxin resistance, and +4 mood for 24 hours.</TM_ApothecaryBrewDesc>
-  <TM_ApothecaryBrewLowHerbs>Requires at least 20 herb stock (current: {0}).</TM_ApothecaryBrewLowHerbs>
-  <TM_ApothecaryBrewApplied>{0} shared a preventive herbal infusion with {1} colonists.</TM_ApothecaryBrewApplied>
+• Vida: acelera a cicatrização e intercepta um golpe grave ou letal, estancando sangramentos.
+• Pureza: fortalece a imunidade (+18..+35%) e a resistência a toxinas (+30..+60%).
+Proteções ativas: {1}/{2}.</TM_PriestWardModeDesc>
+  <TM_PriestWardType_Life>Proteção da Vida</TM_PriestWardType_Life>
+  <TM_PriestWardType_Purity>Proteção da Pureza</TM_PriestWardType_Purity>
+  <TM_PriestWardCastLabel>Conceder {0}</TM_PriestWardCastLabel>
+  <TM_PriestWardCastDesc>Coloca uma {0} preventiva em um aliado por 24 horas (15 de mana, leve manutenção horária de mana, até {1} proteções ativas).</TM_PriestWardCastDesc>
+  <TM_PriestWardApplied>{0} concedeu {1} a {2}.</TM_PriestWardApplied>
+  <TM_PriestWardTriggered>A Proteção Sagrada da Vida protegeu {0} de um golpe grave e estancou seu sangramento!</TM_PriestWardTriggered>
+  <TM_PriestWardDismissOne>Dissipar proteção em {0}</TM_PriestWardDismissOne>
+  <TM_PriestWardDismissAll>Dissipar todas as proteções ativas</TM_PriestWardDismissAll>
+  <TM_PriestPrayerLabel>Prece de Alívio</TM_PriestPrayerLabel>
+  <TM_PriestPrayerDesc>Oferece uma prece restauradora rápida sobre um aliado (22 de mana, 35s de recarga): remove intoxicação alimentar, alivia abstinência química e concede Alívio Misericordioso (+20..+35% de ganho de imunidade, -15..25% de dor) por 12 horas.</TM_PriestPrayerDesc>
+  <TM_PriestPrayerApplied>A prece de {0} trouxe alívio misericordioso a {1}.</TM_PriestPrayerApplied>
+  <TM_EmpathCalmLabel>Acalmar Colapso</TM_EmpathCalmLabel>
+  <TM_EmpathCalmDesc>Absorve a turbulência emocional para encerrar imediatamente o colapso mental ativo de um peão não hostil (custa {0}% de humor, 60s de recarga), deixando-o com clareza reconfortante.</TM_EmpathCalmDesc>
+  <TM_EmpathCalmNeedBreak>O alvo deve estar atualmente em um colapso mental.</TM_EmpathCalmNeedBreak>
+  <TM_EmpathCalmSuccess>{0} absorveu a tempestade emocional de {1} e encerrou seu colapso mental.</TM_EmpathCalmSuccess>
+  <TM_EmpathBurdenLabel>Compartilhar Fardo</TM_EmpathBurdenLabel>
+  <TM_EmpathBurdenDesc>Transfere a memória negativa mais pesada de um aliado aflito para o empata de forma atenuada (custa 12% de humor, 90s de recarga), concedendo ao aliado profundo alívio emocional.</TM_EmpathBurdenDesc>
+  <TM_EmpathBurdenNone>{0} não tem nenhuma tristeza pesada para aliviar no momento.</TM_EmpathBurdenNone>
+  <TM_EmpathBurdenSuccess>{0} aliviou o peso de «{2}» de {1}.</TM_EmpathBurdenSuccess>
+  <TM_EmpathKindleLabel>Despertar Paixão</TM_EmpathKindleLabel>
+  <TM_EmpathKindleDesc>Orienta um aliado sem sacrificar uma inspiração (custa 22% de humor, 24h de recarga): escolha uma perícia para elevar em +1 grau de paixão e conceder Paixão Despertada (+25..+50% de velocidade de aprendizado) por 3 dias.</TM_EmpathKindleDesc>
+  <TM_EmpathKindleSuccess>{0} despertou a paixão de {1} por {2} por 3 dias!</TM_EmpathKindleSuccess>
+  <TM_SymbiosisSurgeLabel>Surto Simbiótico</TM_SymbiosisSurgeLabel>
+  <TM_SymbiosisSurgeDesc>Projeta um surto de clareza mental a partir do empata vinculado (10% de humor do empata, 30s de recarga): remove atordoamento/desequilíbrio e concede +15% de consciência, -50% de dor e +0.35 de velocidade de movimento por 12s.</TM_SymbiosisSurgeDesc>
+  <TM_SymbiosisSurgeApplied>{0} canalizou um Surto Simbiótico em {1}!</TM_SymbiosisSurgeApplied>
+  <TM_SymbiosisSeverLabel>Romper Simbiose</TM_SymbiosisSeverLabel>
+  <TM_SymbiosisSeverDesc>Rompe com segurança o vínculo simbiótico a qualquer distância, despertando o empata sem retorno fatal.</TM_SymbiosisSeverDesc>
+  <TM_SymbiosisBacklashSaved>{0} sobreviveu ao retorno simbiótico fatal sofrendo apenas ricochete psíquico!</TM_SymbiosisBacklashSaved>
+  <TM_EnchanterRuneLabel>Runa: {0}</TM_EnchanterRuneLabel>
+  <TM_EnchanterRuneDesc>Escolha a runa infundida por Encantar arma (compatível com armas corpo a corpo e à distância, persiste ao trocar de arma secundária e inclui runas de Armadura da Égide) ou dissipe seletivamente pedras e encantamentos individuais.</TM_EnchanterRuneDesc>
+  <TM_EnchanterRune_Random>Elemental Aleatória</TM_EnchanterRune_Random>
+  <TM_EnchanterRune_Fire>Chama</TM_EnchanterRune_Fire>
+  <TM_EnchanterRune_Ice>Gelo</TM_EnchanterRune_Ice>
+  <TM_EnchanterRune_Lit>Relâmpago</TM_EnchanterRune_Lit>
+  <TM_EnchanterRune_Dark>Sombra</TM_EnchanterRune_Dark>
+  <TM_EnchanterRune_Aegis>Égide (Armadura)</TM_EnchanterRune_Aegis>
+  <TM_EnchanterRuneSelected>{0} sintonizou as runas com {1}.</TM_EnchanterRuneSelected>
+  <TM_EnchanterNoWeaponToEnchant>{0} precisa de uma arma equipada para runas elementais de arma (ou selecione a runa Égide (Armadura)).</TM_EnchanterNoWeaponToEnchant>
+  <TM_EnchanterDispelStoneItem>Dissipar pedra: {0}</TM_EnchanterDispelStoneItem>
+  <TM_EnchanterDispelPawnItem>Dissipar runa em {0}</TM_EnchanterDispelPawnItem>
+  <TM_EnchanterDispelBenchItem>Desvincular bancada: {0}</TM_EnchanterDispelBenchItem>
+  <TM_EnchanterArtificeLabel>Artifício Arcano</TM_EnchanterArtificeLabel>
+  <TM_EnchanterArtificeDesc>Inscreve runas arcanas contínuas em uma bancada de trabalho ou de pesquisa (25 de mana, 30s de recarga, até {0} bancadas ativas). Concede +18..+32% de velocidade de trabalho/pesquisa ao usuário e 20..35% de chance de elevar a qualidade do item produzido em +1 nível.</TM_EnchanterArtificeDesc>
+  <TM_EnchanterArtificeInvalid>Selecione uma bancada de trabalho ou de pesquisa da colônia.</TM_EnchanterArtificeInvalid>
+  <TM_EnchanterArtificeBound>{0} inscreveu runas de Artifício Arcano em {1}.</TM_EnchanterArtificeBound>
+  <TM_EnchanterArtificeQualityUp>Artifício Arcano elevou {0} para a qualidade {1}!</TM_EnchanterArtificeQualityUp>
+  <TM_CommanderFocusLabel>Fogo Concentrado</TM_CommanderFocusLabel>
+  <TM_CommanderFocusDesc>Designa um alvo hostil prioritário na linha de visão (15 de vigor, 25s de recarga): marca o alvo por 15s (+15..+25% de dano recebido, -5..-8 de esquiva) e concede aos atiradores aliados próximos +3 de precisão e -15% de tempo de mira.</TM_CommanderFocusDesc>
+  <TM_CommanderFocusInvalid>Selecione um alvo hostil visível dentro do alcance.</TM_CommanderFocusInvalid>
+  <TM_CommanderFocusApplied>{0} ordenou Fogo Concentrado em {1}!</TM_CommanderFocusApplied>
+  <TM_ApothecaryBrewLabel>Infusão Preventiva</TM_ApothecaryBrewLabel>
+  <TM_ApothecaryBrewDesc>Prepara e compartilha uma infusão herbal quente com os aliados próximos (custa 20 do estoque de ervas e 15 de vigor, 12h de recarga): concede +15..+26% de ganho de imunidade, maior conforto térmico (-5..-10°C / +4..+8°C), +20..+35% de resistência a toxinas e +4 de humor por 24 horas.</TM_ApothecaryBrewDesc>
+  <TM_ApothecaryBrewLowHerbs>Requer pelo menos 20 no estoque de ervas (atual: {0}).</TM_ApothecaryBrewLowHerbs>
+  <TM_ApothecaryBrewApplied>{0} compartilhou uma infusão herbal preventiva com {1} colonos.</TM_ApothecaryBrewApplied>
 </LanguageData>

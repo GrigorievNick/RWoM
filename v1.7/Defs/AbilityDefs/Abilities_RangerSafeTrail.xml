@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_RangerSafeTrail</defName>
     <label>Safe Trail</label>
-    <uiIconPath>UI/rangertraining</uiIconPath>
+    <uiIconPath>UI/tm_rangersafetrail</uiIconPath>
     <description>Mark a visible, walkable route up to eight cells long for eight seconds. The first two allies to enter gain 15% movement speed while on the route. A closed door or obstruction breaks the trail. Base cost: 20% stamina. Cooldown: 40 seconds.</description>
     <staminaCost>0.20</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

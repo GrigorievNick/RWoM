@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>丰饶之雨</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>露天作物在这场魔法甘霖下加速生长、茁壮繁茂。</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>暖锋</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>魔法暖锋提升了当前地图的室外温度。</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>冷锋</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>魔法冷锋降低了当前地图的室外温度。</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>奥术极光</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>以太之流在极光中荡漾，加速友方法师的法力恢复与职业领悟。</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>庇护天穹</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>飞升气象天穹调和了极端的室外温度，滋养农作物并强化友方法师。</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

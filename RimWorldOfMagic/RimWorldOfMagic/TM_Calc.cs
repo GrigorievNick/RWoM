@@ -640,8 +640,35 @@ namespace TorannMagic
 
         public static bool IsCrossClass(Pawn pawn, bool forMagic)
         {
-            if (pawn.story != null && pawn.story.traits != null)
+            if (pawn?.story?.traits != null)
             {
+                if (ClassProgression.ClassIdentity.TryGetState(pawn, out var state))
+                {
+                    if (forMagic && (state.Vocation & ClassProgression.Vocation.Mage) != 0) return false;
+                    if (!forMagic && (state.Vocation & ClassProgression.Vocation.Warrior) != 0) return false;
+                }
+                else
+                {
+                    if (forMagic)
+                    {
+                        bool ownsRealMagic = TM_ClassGroups.MagicEntriesField.Any(e =>
+                        {
+                            var td = DefDatabase<TraitDef>.GetNamedSilentFail(e.trait);
+                            return td != null && pawn.story.traits.HasTrait(td);
+                        }) || TM_ClassState.CurrentCustomClasses(pawn, true).Count > 0;
+                        if (ownsRealMagic) return false;
+                    }
+                    else
+                    {
+                        bool ownsRealMight = TM_ClassGroups.MightEntriesField.Any(e =>
+                        {
+                            var td = DefDatabase<TraitDef>.GetNamedSilentFail(e.trait);
+                            return td != null && pawn.story.traits.HasTrait(td);
+                        }) || TM_ClassState.CurrentCustomClasses(pawn, false).Count > 0;
+                        if (ownsRealMight) return false;
+                    }
+                }
+
                 if (pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless) && forMagic)
                 {
                     return true;
@@ -1514,7 +1541,10 @@ namespace TorannMagic
                 Pawn targetPawn = mapPawns[i];
                 if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
                 {
-                    if (targetPawn.Position != position && !targetPawn.IsPrisoner && targetPawn.Faction.HostileTo(faction))
+                    if (targetPawn.Position != position && !targetPawn.IsPrisoner
+                        && targetPawn.Faction != null && faction != null && targetPawn.Faction.HostileTo(faction)
+                        && !TorannMagicMod.IsHiddenFromTargeting(targetPawn)
+                        && !targetPawn.IsPsychologicallyInvisible())
                     {
                         float dist = (position - targetPawn.Position).LengthHorizontal;
                         if (dist <= radius && dist > minRange)
@@ -4533,8 +4563,129 @@ namespace TorannMagic
             return GetAutocastTarget(caster, autocasting, potentialTarget, ability, null);
         }
 
+        internal static bool HasExtinguishableFireNear(Map map, IntVec3 center, float radius = 3.6f)
+        {
+            if (map == null || !center.IsValid || !center.InBounds(map)) return false;
+            List<Thing> fires = map.listerThings?.ThingsOfDef(RimWorld.ThingDefOf.Fire);
+            if (fires != null)
+            {
+                for (int i = 0; i < fires.Count; i++)
+                {
+                    Thing f = fires[i];
+                    if (f != null && f.def == RimWorld.ThingDefOf.Fire && f.Spawned && !f.Destroyed && f.Map == map && f.Position.InHorDistOf(center, radius))
+                        return true;
+                }
+            }
+            IReadOnlyList<Pawn> pawns = map.mapPawns?.AllPawnsSpawned;
+            if (pawns != null)
+            {
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p != null && p.Spawned && !p.Destroyed && p.Position.InHorDistOf(center, radius) && p.IsBurning())
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        private static LocalTargetInfo FindExtinguishAutocastTarget(Pawn caster, TM_Autocast autocasting, TMAbilityDef ability, Verb castingVerb)
+        {
+            if (caster?.Map == null || !caster.Spawned || autocasting == null) return LocalTargetInfo.Invalid;
+            Map map = caster.Map;
+            float verbRange = ability?.MainVerb != null && ability.MainVerb.range > 0f ? ability.MainVerb.range : 35f;
+            float maxRange = autocasting.maxRange > 0f ? Mathf.Min(autocasting.maxRange, verbRange) : verbRange;
+            float minRange = Mathf.Max(0f, autocasting.minRange);
+
+            if (autocasting.type == AutocastType.OnSelf)
+            {
+                if (!HasExtinguishableFireNear(map, caster.Position, 3.6f)) return LocalTargetInfo.Invalid;
+                LocalTargetInfo selfTarget = caster;
+#if RW17
+                if (castingVerb != null && !Compatibility.AbilityCastSafety.CanAutocast(castingVerb, selfTarget)) return LocalTargetInfo.Invalid;
+#endif
+                return selfTarget;
+            }
+
+            bool drafted = caster.Drafted;
+            Area_Home home = map.areaManager?.Home;
+            bool returnCell = autocasting.type == AutocastType.OnCell || autocasting.GetTargetType == typeof(LocalTargetInfo);
+
+            // Priority 1: burning allies/self within range.
+            IReadOnlyList<Pawn> pawns = map.mapPawns?.AllPawnsSpawned;
+            Pawn bestBurningPawn = null;
+            float bestPawnDist = float.MaxValue;
+            if (pawns != null)
+            {
+                for (int i = 0; i < pawns.Count; i++)
+                {
+                    Pawn p = pawns[i];
+                    if (p == null || !p.Spawned || p.Destroyed || p.Dead || !p.IsBurning()) continue;
+                    if (p == caster && !autocasting.includeSelf && !returnCell) continue;
+                    if (p.Faction != caster.Faction && (p.HostileTo(caster) || (!autocasting.targetNeutral && p.Faction != null) || (!autocasting.targetNoFaction && p.Faction == null)))
+                        continue;
+                    float dist = (p.Position - caster.Position).LengthHorizontal;
+                    if (dist < minRange || dist > maxRange || dist >= bestPawnDist) continue;
+                    if (autocasting.requiresLoS && !HasLoSFromTo(caster.Position, p.Position, caster, minRange, verbRange)) continue;
+                    LocalTargetInfo candidate = returnCell ? new LocalTargetInfo(p.Position) : new LocalTargetInfo(p);
+#if RW17
+                    if (castingVerb != null && !Compatibility.AbilityCastSafety.CanAutocast(castingVerb, candidate)) continue;
+#endif
+                    bestBurningPawn = p;
+                    bestPawnDist = dist;
+                }
+            }
+            if (bestBurningPawn != null)
+                return returnCell ? new LocalTargetInfo(bestBurningPawn.Position) : new LocalTargetInfo(bestBurningPawn);
+
+            // Priority 2: closest active fire (when undrafted, require Home area, attached friendly thing, or close proximity).
+            List<Thing> fires = map.listerThings?.ThingsOfDef(RimWorld.ThingDefOf.Fire);
+            Thing bestFire = null;
+            float bestFireDist = float.MaxValue;
+            if (fires != null)
+            {
+                for (int i = 0; i < fires.Count; i++)
+                {
+                    Thing f = fires[i];
+                    if (f == null || f.def != RimWorld.ThingDefOf.Fire || !f.Spawned || f.Destroyed || f.Map != map) continue;
+                    float dist = (f.Position - caster.Position).LengthHorizontal;
+                    if (dist < minRange || dist > maxRange || dist >= bestFireDist) continue;
+                    if (!drafted)
+                    {
+                        bool inHome = home != null && home[f.Position];
+                        bool attachedFriendly = f is RimWorld.Fire fireObj && fireObj.parent != null && fireObj.parent.Faction == caster.Faction;
+                        if (!inHome && !attachedFriendly && dist > 12f) continue;
+                    }
+                    if (autocasting.requiresLoS && !HasLoSFromTo(caster.Position, f.Position, caster, minRange, verbRange)) continue;
+                    LocalTargetInfo candidate = returnCell ? new LocalTargetInfo(f.Position) : new LocalTargetInfo(f);
+#if RW17
+                    if (castingVerb != null && !Compatibility.AbilityCastSafety.CanAutocast(castingVerb, candidate)) continue;
+#endif
+                    bestFire = f;
+                    bestFireDist = dist;
+                }
+            }
+            if (bestFire != null)
+                return returnCell ? new LocalTargetInfo(bestFire.Position) : new LocalTargetInfo(bestFire);
+
+            return LocalTargetInfo.Invalid;
+        }
+
         public static LocalTargetInfo GetAutocastTarget(Pawn caster, TM_Autocast autocasting, LocalTargetInfo potentialTarget, TMAbilityDef ability, Verb castingVerb)
         {
+            if (ability != null && BaseAbilityDefName(ability.defName) == "TM_Extinguish")
+            {
+                if (autocasting.type == AutocastType.OnTarget && potentialTarget.IsValid)
+                {
+                    if (!HasExtinguishableFireNear(caster?.Map, potentialTarget.Cell, 3.6f))
+                        return LocalTargetInfo.Invalid;
+                }
+                else
+                {
+                    return FindExtinguishAutocastTarget(caster, autocasting, ability, castingVerb);
+                }
+            }
+
             LocalTargetInfo target = new LocalTargetInfo();
 
             if (autocasting.type == AutocastType.OnTarget && potentialTarget.IsValid)

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MakeCastScroll_BreachSeal.label>ブリーチシールの詠唱スクロールを作成</TM_MakeCastScroll_BreachSeal.label>
+  <TM_MakeCastScroll_BreachSeal.description>「ブリーチシール」を習得した魔術師が必要です。選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。所持品から使用し、発動成功時のみスクロールを1つ消費します。マナや魔法の習得を問わず誰でも使用可能です。</TM_MakeCastScroll_BreachSeal.description>
+  <TM_MakeCastScroll_BreachSeal.jobString>ブリーチシールの詠唱スクロールを作成中。</TM_MakeCastScroll_BreachSeal.jobString>
+  <TM_MakeSpellStaff_BreachSeal.label>ブリーチシールの充填杖を作成</TM_MakeSpellStaff_BreachSeal.label>
+  <TM_MakeSpellStaff_BreachSeal.description>「ブリーチシール」を習得した魔術師が必要です。選択した3×3範囲のうち、船体コアから最も遠い縁に最大3マスの気密魔法壁を生成します。自軍が所有する船体プラットフォームと無傷の床が必要です。各壁の耐久力は300で、1日間持続します。既存の味方の気密壁は維持され、発動中のシールの持続時間は更新できません。床や屋根の修復や酸素供給は行いません。メイン武器として装備して使用します。使用回数は10回で再充填はできず、最後の使用後に消滅します。マナや魔法の習得を問わず誰でも使用可能です。</TM_MakeSpellStaff_BreachSeal.description>
+  <TM_MakeSpellStaff_BreachSeal.jobString>ブリーチシールの充填杖を作成中。</TM_MakeSpellStaff_BreachSeal.jobString>
+</LanguageData>

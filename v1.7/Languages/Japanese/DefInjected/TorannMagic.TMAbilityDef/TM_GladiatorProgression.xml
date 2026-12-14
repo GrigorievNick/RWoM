@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GladiatorManeuver.label>機動</TM_GladiatorManeuver.label>
+  <TM_GladiatorManeuver.description>8秒間、移動速度を8%上昇させる。</TM_GladiatorManeuver.description>
+  <TM_GladiatorSweep.label>なぎ払い</TM_GladiatorSweep.label>
+  <TM_GladiatorSweep.description>隣接する指定した敵1体と、その隣にいる敵最大1体に、それぞれ武器ダメージの65%を与える。</TM_GladiatorSweep.description>
+</LanguageData>

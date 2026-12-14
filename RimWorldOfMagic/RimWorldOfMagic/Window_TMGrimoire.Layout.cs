@@ -131,8 +131,9 @@ namespace TorannMagic
             Rect panel = new Rect(0f, y, view.width, ClassProgressHeight - 10f);
             Utils.TMIsekaiUI.Panel(panel);
             Text.Font = GameFont.Tiny;
-            Label(new Rect(10f, y + 6f, view.width - 20f, 20f),
+            Label(new Rect(10f, y + 6f, Mathf.Max(40f, view.width - 132f), 20f),
                 (mage ? "TM_Header" : "TM_HeaderMight").Translate(), TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
+            DrawBranchRespecButton(new Rect(view.width - 116f, y + 4f, 108f, 22f), mage);
             Label(new Rect(10f, y + 28f, view.width - 20f, 20f),
                 "TM_Level".Translate() + ": " + level, TextAnchor.UpperLeft, Color.white);
             string ptsDisplay = stagedCost > 0

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AssassinGuild_Base.label>proveedor del gremio</TM_AssassinGuild_Base.label>
+  <TM_AssassinGuild_Caravan.label>proveedor del gremio</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>proveedor del gremio</TM_AssassinGuild_Visitor.label>
+  <TM_DarkCoven_Base.label>mercader de reactivos del aquelarre</TM_DarkCoven_Base.label>
+  <TM_DarkCoven_Caravan.label>mercader de reactivos del aquelarre</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>mercader de reactivos del aquelarre</TM_DarkCoven_Visitor.label>
+  <TM_WarriorOrder_Base.label>intendente de la orden</TM_WarriorOrder_Base.label>
+  <TM_WarriorOrder_Caravan.label>intendente de la orden</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>intendente de la orden</TM_WarriorOrder_Visitor.label>
+</LanguageData>

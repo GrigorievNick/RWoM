@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EtherGateSummon>エーテルの従僕を召喚</TM_EtherGateSummon>
+  <TM_EtherGateSummonDesc>マゴ燃料100を消費し、1日間活動する運搬用の従僕を召喚します。食事・睡眠・空気は不要です。初期採掘スキル10での採掘、初期建築スキル5での建築も行います。作業優先順位: 建築 → 指定された採掘 → 運搬。</TM_EtherGateSummonDesc>
+  <TM_EtherGateUnavailable>エーテルゲートがマップ上に設置され、自派閥が所有しており、電源が入っている必要があります。</TM_EtherGateUnavailable>
+  <TM_EtherGateNoFuel>マゴ燃料が100必要です。</TM_EtherGateNoFuel>
+  <TM_EtherGateNoLanding>ゲートの隣に従僕が現れる安全な空きスペースがありません。</TM_EtherGateNoLanding>
+  <TM_EtherGateFailed>召喚に失敗しました。マゴ燃料は消費されませんでした。</TM_EtherGateFailed>
+  <TM_EtherGateBusy>召喚処理が進行中です。</TM_EtherGateBusy>
+  <TM_EtherServantRemaining>残り時間: {0}</TM_EtherServantRemaining>
+</LanguageData>

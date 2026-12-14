@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowClassRitual.description>ヴォイドシーカーが魔法の素質を持つポーンを導き、メイジへと覚醒させる儀式。参列者が見守る中、対象者はヴォイドシーカーの導きを受けて己のひらめきを具現化しようと試みる。完遂すれば、対象者はひらめいた魔法クラスを習得する。</TM_BestowClassRitual.description>
+  <TM_BestowClassRitual.label>秘術の道</TM_BestowClassRitual.label>
+  <TM_BestowMagicRitual.description>ヴォイドシーカーが対象者と魔法との繋がりを架け渡そうと試みる儀式。参列者が見守る中、ヴォイドシーカーは導きの言葉を述べ、魔法の煌めきを授けようと試み、結びの言葉で締めくくる。この儀式は失敗することがあり、特定の日付にのみ執り行える。</TM_BestowMagicRitual.description>
+  <TM_BestowMagicRitual.label>魔力授与</TM_BestowMagicRitual.label>
+  <TM_IdeoRole_VoidSeeker.description>魔法との繋がりに干渉する特異な力を備えた神秘的な導き手。</TM_IdeoRole_VoidSeeker.description>
+  <TM_IdeoRole_VoidSeeker.label>ヴォイドシーカー</TM_IdeoRole_VoidSeeker.label>
+  <TM_Mages_Abhorrent.comps.1.description>自らメイジを殺した</TM_Mages_Abhorrent.comps.1.description>
+  <TM_Mages_Abhorrent.comps.2.description>コロニーがメイジを殺した</TM_Mages_Abhorrent.comps.2.description>
+  <TM_Mages_Abhorrent.comps.4.description>魔法を使用した</TM_Mages_Abhorrent.comps.4.description>
+  <TM_Mages_Abhorrent.comps.5.description>コロニー内のメイジ</TM_Mages_Abhorrent.comps.5.description>
+  <TM_Mages_Abhorrent.comps.6.description>コロニー内のメイジ</TM_Mages_Abhorrent.comps.6.description>
+  <TM_Mages_Abhorrent.description>魔法は忌むべき穢れであり、この世から根絶せねばならない。メイジによるエネルギーの歪曲は自然の摂理に反している。敵のメイジを討つことはいかなる状況であれ正当化される。自由の身のメイジをコロニーに住まわせるなど我らの信仰への冒涜だ。メイジは速やかに処刑するか、処分できるまで奴隷として縛りつけておくべきである。魔法の使用は絶対禁制であり、メイジは憎悪の対象となる。</TM_Mages_Abhorrent.description>
+  <TM_Mages_Abhorrent.label>魔法の忌避</TM_Mages_Abhorrent.label>
+  <TM_Mages_Approve.comps.1.description>魔法の行使</TM_Mages_Approve.comps.1.description>
+  <TM_Mages_Approve.comps.2.description>魔法の行使</TM_Mages_Approve.comps.2.description>
+  <TM_Mages_Approve.comps.3.description>コロニー内のメイジ</TM_Mages_Approve.comps.3.description>
+  <TM_Mages_Approve.comps.5.description>魔力断絶の儀式を行った</TM_Mages_Approve.comps.5.description>
+  <TM_Mages_Approve.description>魔法は強力で有用な資源であり、その可能性を捨てるなど狂気の沙汰だ。メイジがいればこの資源を活用し、暮らしの質を高めることができる。コロニーへの貢献度を考えれば、メイジは貴族に準ずる敬意をもって遇されるべきだ。力を持つ者が持たざる者を多少低く見たとしても理解され容認される。この神秘の力についての知識をさらに深めるよう力を注ぐべきである。</TM_Mages_Approve.description>
+  <TM_Mages_Approve.label>魔法の容認</TM_Mages_Approve.label>
+  <TM_Mages_Disapprove.comps.0.description>魔法使用の統制</TM_Mages_Disapprove.comps.0.description>
+  <TM_Mages_Disapprove.comps.1.description>メイジの統制</TM_Mages_Disapprove.comps.1.description>
+  <TM_Mages_Disapprove.description>未知で予測不能な力に頼ることは避けるべきだ。科学と技術こそが未来であり、その恩恵は誰もが享受し、誰もが貢献できる。コロニー内の自由民メイジは全体の10%以下かつ最も信頼のおける住民のみに制限し、呪文の使用も1日5回までに抑えるべきだ。メイジは身の程を弁えさせるため奴隷とし、常に軽蔑の目で見られることになる。この規律を守ることでコロニーは繁栄し、誰もが幸福になれるだろう。</TM_Mages_Disapprove.description>
+  <TM_Mages_Disapprove.label>魔法の制限</TM_Mages_Disapprove.label>
+  <TM_Mages_Venerated.comps.11.description>魔力断絶の儀式を行った</TM_Mages_Venerated.comps.11.description>
+  <TM_Mages_Venerated.comps.2.description>自らメイジを殺した</TM_Mages_Venerated.comps.2.description>
+  <TM_Mages_Venerated.comps.3.description>コロニーがメイジを殺した</TM_Mages_Venerated.comps.3.description>
+  <TM_Mages_Venerated.comps.5.description>魔法を使用した</TM_Mages_Venerated.comps.5.description>
+  <TM_Mages_Venerated.comps.6.description>魔法を目撃した</TM_Mages_Venerated.comps.6.description>
+  <TM_Mages_Venerated.comps.7.description>コロニー内のメイジ</TM_Mages_Venerated.comps.7.description>
+  <TM_Mages_Venerated.comps.8.description>メイジの囚人</TM_Mages_Venerated.comps.8.description>
+  <TM_Mages_Venerated.comps.9.description>メイジの奴隷</TM_Mages_Venerated.comps.9.description>
+  <TM_Mages_Venerated.description>魔法は驚異にして神秘、強大にして無限である。日常の雑事をこなすことも、瞬きの間に敵を灰燼に帰すこともできる。創造と破壊の双方の源であり、崇敬に値する。この力に触れられる者は神性に触れし祝福されし者であり、他の誰よりも高く尊ばれねばならない。たとえ敵であってもメイジを殺めることは忌まわしく、最後の手段としてのみ許される。メイジは篤く敬われ、魔力を持たぬ者は劣った存在とみなされる。魔法こそ我らが救済への道を示す！その行使は我らの大義を支えるものであり、魔法の祝福を万人に広める決意を持たねばならない。</TM_Mages_Venerated.description>
+  <TM_Mages_Venerated.label>魔法の崇拝</TM_Mages_Venerated.label>
+  <TM_SeverenceRitual.description>ヴォイドシーカーが対象から魔力を断ち切る儀式。参列者が見守る中、ヴォイドシーカーは結束の演説を行い、メイジから魔力を切り離し、結びの言葉を述べる。儀式の手際が悪いと、対象が最後の報復呪文を放つことがある。成功すれば対象は魔法から解放される。</TM_SeverenceRitual.description>
+  <TM_SeverenceRitual.label>魔力断絶</TM_SeverenceRitual.label>
+</LanguageData>

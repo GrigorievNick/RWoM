@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCastManeuver.reportString>グラディエーターの機動を行っている。</TM_SpiritCastManeuver.reportString>
+  <TM_SpiritCastFirstAid.reportString>傷の手当てをしている。</TM_SpiritCastFirstAid.reportString>
+  <TM_SpiritCastPommelStrike.reportString>柄頭打ちを繰り出している。</TM_SpiritCastPommelStrike.reportString>
+  <TM_SpiritCastSprint.reportString>疾走の構えを切り替えている。</TM_SpiritCastSprint.reportString>
+  <TM_SpiritCastStrongBack.reportString>荷を背負う体勢を整えている。</TM_SpiritCastStrongBack.reportString>
+  <TM_SpiritCastHeavyBlow.reportString>強打の構えを調整している。</TM_SpiritCastHeavyBlow.reportString>
+  <TM_SpiritCastThickSkin.reportString>衝撃に身構えている。</TM_SpiritCastThickSkin.reportString>
+  <TM_SpiritCastFightersFocus.reportString>近接戦闘に集中している。</TM_SpiritCastFightersFocus.reportString>
+  <TM_SpiritCastGearRepair.reportString>着用装備を手入れしている。</TM_SpiritCastGearRepair.reportString>
+  <TM_SpiritCastInnerHealing.reportString>自己回復に集中している。</TM_SpiritCastInnerHealing.reportString>
+  <TM_SpiritCastHeadshot.reportString>TargetBの頭部に狙いを定めている。</TM_SpiritCastHeadshot.reportString>
+  <TM_SpiritCastDisablingShot.reportString>TargetBへ無力化射撃を放っている。</TM_SpiritCastDisablingShot.reportString>
+  <TM_SpiritCastAntiArmor.reportString>TargetBへ徹甲弾を放っている。</TM_SpiritCastAntiArmor.reportString>
+  <TM_SpiritCastShadowSlayer.reportString>シャドウスレイヤーの隠密外套を起動している。</TM_SpiritCastShadowSlayer.reportString>
+</LanguageData>

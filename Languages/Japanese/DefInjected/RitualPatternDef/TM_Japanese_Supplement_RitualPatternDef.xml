@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowMagicClassRitual.ritualExpectedDesc>{0}（{1}）は一刻も早く「秘術の道」の儀式を執り行いたいと望んでいる。</TM_BestowMagicClassRitual.ritualExpectedDesc>
+  <TM_GiftingRitual.ritualExpectedDesc>{0}（{1}）は一刻も早く「魔力授与」の儀式を執り行いたいと望んでいる。</TM_GiftingRitual.ritualExpectedDesc>
+  <TM_SeverenceRitual.ritualExpectedDesc>{0}（{1}）は一刻も早く「魔力断絶」の儀式を執り行いたいと望んでいる。</TM_SeverenceRitual.ritualExpectedDesc>
+</LanguageData>

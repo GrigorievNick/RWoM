@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Arcanist.degreeDatas.0.labelFemale>奥术法师</Arcanist.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.0.labelFemale>刀锋舞者</Bladedancer.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.1.labelFemale>熟练的刀锋舞者</Bladedancer.degreeDatas.1.labelFemale>
+  <Bladedancer.degreeDatas.2.labelFemale>刀锋舞者大师</Bladedancer.degreeDatas.2.labelFemale>
+  <Bladedancer.degreeDatas.3.labelFemale>传奇刀锋舞者</Bladedancer.degreeDatas.3.labelFemale>
+  <BloodMage.degreeDatas.0.description>[PAWN_nameDef]是一名血法师，潜心钻研操控生灵鲜血的黑暗技艺，以此增强[PAWN_possessive]力量。
+
+身为血法师，[PAWN_nameDef]已学会掌控体内的生命之力，并随[PAWN_possessive]意志加以驱使。[PAWN_possessive]生命感应使其更容易与其他生灵打交道，但对无法立竿见影的劳作缺乏耐心。</BloodMage.degreeDatas.0.description>
+  <BloodMage.degreeDatas.0.label>血法师</BloodMage.degreeDatas.0.label>
+  <BloodMage.degreeDatas.0.labelFemale>血法师</BloodMage.degreeDatas.0.labelFemale>
+  <ChaosMage.degreeDatas.0.description>[PAWN_nameDef]摒弃了一切既定的魔法流派，在追寻[PAWN_possessive]力量之路上拒绝承认客观定式——世无定法，万法皆允。这一道统使[PAWN_nameDef]得以涉猎任何类型的魔法，尽管[PAWN_pronoun]永远无法真正精通其中任何一门。</ChaosMage.degreeDatas.0.description>
+  <ChaosMage.degreeDatas.0.label>混沌法师</ChaosMage.degreeDatas.0.label>
+  <ChaosMage.degreeDatas.0.labelFemale>混沌法师</ChaosMage.degreeDatas.0.labelFemale>
+  <Chronomancer.degreeDatas.0.description>[PAWN_nameDef]是一名时间法师。借由奥术视界，[PAWN_pronoun]能够窥见现实曾经的过去与可能的未来，并在不同时间态之间干涉万物。</Chronomancer.degreeDatas.0.description>
+  <Chronomancer.degreeDatas.0.label>时间法师</Chronomancer.degreeDatas.0.label>
+  <Chronomancer.degreeDatas.0.labelFemale>时间法师</Chronomancer.degreeDatas.0.labelFemale>
+  <DeathKnight.degreeDatas.0.description>[PAWN_nameDef]是一名死亡骑士——厄运的先驱，亦是步步逼近、不可避免的死亡与腐朽的化身。[PAWN_possessive]肃杀阴沉的气质令大多数人感到不安，而认同[PAWN_possessive]行事手段的人更是寥寥无几。</DeathKnight.degreeDatas.0.description>
+  <DeathKnight.degreeDatas.0.label>死亡骑士</DeathKnight.degreeDatas.0.label>
+  <DeathKnight.degreeDatas.0.labelFemale>死亡骑士</DeathKnight.degreeDatas.0.labelFemale>
+  <Druid.degreeDatas.0.labelFemale>德鲁伊</Druid.degreeDatas.0.labelFemale>
+  <Enchanter.degreeDatas.0.description>[PAWN_nameDef]是一名附魔师，与物质和材料的内在构造相协调。[PAWN_pronoun]能随[PAWN_possessive]意志重塑物质——往往是以超乎自然的方式；只要倾注足够的心力，[PAWN_possessive]物质转化之力甚至可以永久维持。</Enchanter.degreeDatas.0.description>
+  <Enchanter.degreeDatas.0.label>附魔师</Enchanter.degreeDatas.0.label>
+  <Enchanter.degreeDatas.0.labelFemale>附魔师</Enchanter.degreeDatas.0.labelFemale>
+  <Faceless.degreeDatas.0.description>[PAWN_nameDef]是伪装与模仿的大师，能够捕捉并复现他人的肌肉动作与思维方式，将其化为己用。</Faceless.degreeDatas.0.description>
+  <Faceless.degreeDatas.0.label>无面者</Faceless.degreeDatas.0.label>
+  <Faceless.degreeDatas.0.labelFemale>无面者</Faceless.degreeDatas.0.labelFemale>
+  <Geomancer.degreeDatas.0.description>[PAWN_nameDef]与大地及自然秩序相协调，从物质位面汲取力量并将其与奥术能量交织融合。[PAWN_pronoun]能够按[PAWN_pronoun]所需强化或塑形岩石与大地元素。</Geomancer.degreeDatas.0.description>
+  <Geomancer.degreeDatas.0.label>大地法师</Geomancer.degreeDatas.0.label>
+  <Geomancer.degreeDatas.0.labelFemale>大地法师</Geomancer.degreeDatas.0.labelFemale>
+  <Gladiator.degreeDatas.0.labelFemale>斗士</Gladiator.degreeDatas.0.labelFemale>
+  <HeartOfFrost.degreeDatas.0.labelFemale>冰系魔法师</HeartOfFrost.degreeDatas.0.labelFemale>
+  <InnerFire.degreeDatas.0.labelFemale>火系魔法师</InnerFire.degreeDatas.0.labelFemale>
+  <Lich.degreeDatas.0.labelFemale>巫妖</Lich.degreeDatas.0.labelFemale>
+  <Necromancer.degreeDatas.0.labelFemale>死灵法师</Necromancer.degreeDatas.0.labelFemale>
+  <Paladin.degreeDatas.0.labelFemale>圣骑士</Paladin.degreeDatas.0.labelFemale>
+  <PhysicalProdigy.degreeDatas.0.labelFemale>身体技巧</PhysicalProdigy.degreeDatas.0.labelFemale>
+  <Priest.degreeDatas.0.labelFemale>牧师</Priest.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.0.labelFemale>樵夫</Ranger.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.1.labelFemale>猎人</Ranger.degreeDatas.1.labelFemale>
+  <Ranger.degreeDatas.2.labelFemale>侦查者</Ranger.degreeDatas.2.labelFemale>
+  <Ranger.degreeDatas.3.labelFemale>漫游者</Ranger.degreeDatas.3.labelFemale>
+  <StormBorn.degreeDatas.0.labelFemale>雷系魔法师</StormBorn.degreeDatas.0.labelFemale>
+  <Succubus.degreeDatas.0.description>[PAWN_nameDef]体内流淌着奇特的血脉，赋予了她超凡的身体素质。她还拥有极其迷人而异域的面容，令人移不开视线。魅魔更倾向于利用自身的天赋优势驱使他人代劳。然而，[PAWN_possessive]魅魔魅力也是一把双刃剑，容易招致部分人的嫉妒甚至敌视，使他们厌恶[PAWN_objective]。</Succubus.degreeDatas.0.description>
+  <Succubus.degreeDatas.0.label>魅魔</Succubus.degreeDatas.0.label>
+  <Succubus.degreeDatas.0.labelFemale>魅魔</Succubus.degreeDatas.0.labelFemale>
+  <Summoner.degreeDatas.0.labelFemale>召唤师</Summoner.degreeDatas.0.labelFemale>
+  <TM_Apothecary.degreeDatas.0.description>[PAWN_nameDef]是一名药剂师，受过调配药物、药膏、酊剂与成瘾品的专业训练。[PAWN_possessive]职业要求严苛的自律与专注，而[PAWN_pronoun]也已学会将[PAWN_possessive]自律运用到更广泛的身体技能之中。经过训练，[PAWN_pronoun]还能掌握多种战斗技巧，与[PAWN_possessive]草药技艺相辅相成。</TM_Apothecary.degreeDatas.0.description>
+  <TM_Apothecary.degreeDatas.0.label>药剂师</TM_Apothecary.degreeDatas.0.label>
+  <TM_Apothecary.degreeDatas.0.labelFemale>药剂师</TM_Apothecary.degreeDatas.0.labelFemale>
+  <TM_ArcaneConduitTD.degreeDatas.0.description>[PAWN_nameDef]对法力的潮汐流转异常敏锐，[PAWN_pronoun]恢复法力的速度比常人快40%，但[PAWN_possessive]最大法力上限降低20点。</TM_ArcaneConduitTD.degreeDatas.0.description>
+  <TM_ArcaneConduitTD.degreeDatas.0.label>奥术导管</TM_ArcaneConduitTD.degreeDatas.0.label>
+  <TM_ArcaneConduitTD.degreeDatas.0.labelFemale>奥术导管</TM_ArcaneConduitTD.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.0.labelFemale>杂耍者</TM_Bard.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.1.labelFemale>演奏者</TM_Bard.degreeDatas.1.labelFemale>
+  <TM_Bard.degreeDatas.2.labelFemale>艺人</TM_Bard.degreeDatas.2.labelFemale>
+  <TM_Bard.degreeDatas.3.labelFemale>吟游诗人</TM_Bard.degreeDatas.3.labelFemale>
+  <TM_BoundlessTD.degreeDatas.0.description>[PAWN_nameDef]精通武艺，施展战技招式的频率提高40%；然而，[PAWN_possessive]过人天赋也助长了傲慢的心态，使[PAWN_possessive]经验获取降低25%，并招致其他战士对[PAWN_objective]的反感。</TM_BoundlessTD.degreeDatas.0.description>
+  <TM_BoundlessTD.degreeDatas.0.label>武艺无双</TM_BoundlessTD.degreeDatas.0.label>
+  <TM_BoundlessTD.degreeDatas.0.labelFemale>武艺无双</TM_BoundlessTD.degreeDatas.0.labelFemale>
+  <TM_Brightmage.degreeDatas.0.description>[PAWN_nameDef]是一名光辉法师，能够驾驭光明之力净化邪恶。[PAWN_pronoun]对待任何事务都怀着无与伦比的热忱，这也往往让[PAWN_objective]冲锋在前。身为光辉法师使其对阳光与光明产生了依赖，正因如此，[PAWN_nameDef]对阴暗与暗影造物怀有强烈的憎恶。</TM_Brightmage.degreeDatas.0.description>
+  <TM_Brightmage.degreeDatas.0.label>光辉法师</TM_Brightmage.degreeDatas.0.label>
+  <TM_Brightmage.degreeDatas.0.labelFemale>光辉法师</TM_Brightmage.degreeDatas.0.labelFemale>
+  <TM_Commander.degreeDatas.0.description>身为指挥官，[PAWN_nameDef]展现出超凡的领袖魅力与沉稳气魄，令周围的人心甘情愿追随[PAWN_possessive]号令。指挥官凭借自身的存在感便能鼓舞身旁的盟友；而在紧要关头，他们更能直接下达作战命令，带领部下夺取胜利。由于[PAWN_nameDef]习惯了发号施令让他人听从[PAWN_possessive]差遣，[PAWN_pronoun]认为琐碎杂务有失[PAWN_possessive]身份，亲自干活时往往敷衍了事。</TM_Commander.degreeDatas.0.description>
+  <TM_Commander.degreeDatas.0.label>指挥官</TM_Commander.degreeDatas.0.label>
+  <TM_Commander.degreeDatas.0.labelFemale>指挥官</TM_Commander.degreeDatas.0.labelFemale>
+  <TM_CursedTD.degreeDatas.0.description>[PAWN_nameDef]身受魔力诅咒——奔涌不息的灼热魔力时刻折磨着[PAWN_possessive]身心，唯有不断宣泄奥术能量方能换来片刻舒缓。[PAWN_nameDef]会缓慢累积奥术虚弱，直至逼近精神恍惚的临界点，且处于该阈值时随时可能陷入恍惚瘫痪。施放原本会引发奥术虚弱的魔法技能时，反而会按比例减轻[PAWN_pronoun]身上的奥术虚弱及诅咒的影响。</TM_CursedTD.degreeDatas.0.description>
+  <TM_CursedTD.degreeDatas.0.label>魔力诅咒</TM_CursedTD.degreeDatas.0.label>
+  <TM_CursedTD.degreeDatas.0.labelFemale>魔力诅咒</TM_CursedTD.degreeDatas.0.labelFemale>
+  <TM_Empath.degreeDatas.0.description>[PAWN_nameDef]是一名共情者，能够感知并引导[PAWN_objective]周围之人的情绪。[PAWN_possessive]能力与魔法一脉相承，却在更深层的本能层面上改变着[PAWN_objective]。经过训练，[PAWN_nameDef]依然能成长为一名老练的施法者。无论祸福，共情者都拥有极强的精神存在感，也能轻易洞悉他人的心绪；其能力的强弱很大程度上取决于突破他人心理防线的造诣。</TM_Empath.degreeDatas.0.description>
+  <TM_Empath.degreeDatas.0.label>共情者</TM_Empath.degreeDatas.0.label>
+  <TM_Empath.degreeDatas.0.labelFemale>共情者</TM_Empath.degreeDatas.0.labelFemale>
+  <TM_EnlightenedTD.degreeDatas.0.description>[PAWN_nameDef]蒙受魔法眷顾，能够在驾驭奥术力量的同时免受大部分副作用的侵扰。心灵敏感度提高50%，且施展任何魔法技能所承受的奥术虚弱减半。</TM_EnlightenedTD.degreeDatas.0.description>
+  <TM_EnlightenedTD.degreeDatas.0.label>魔法启迪</TM_EnlightenedTD.degreeDatas.0.label>
+  <TM_EnlightenedTD.degreeDatas.0.labelFemale>魔法启迪</TM_EnlightenedTD.degreeDatas.0.labelFemale>
+  <TM_FaeBloodTD.degreeDatas.0.description>[PAWN_nameDef]是妖精一族的后裔，天生与奥术能量亲和。[PAWN_possessive]魔法抗性降低40%，但法力回复速度与最大法力上限均提高20%，法术消耗降低10%。</TM_FaeBloodTD.degreeDatas.0.description>
+  <TM_FaeBloodTD.degreeDatas.0.label>妖精血脉</TM_FaeBloodTD.degreeDatas.0.label>
+  <TM_FaeBloodTD.degreeDatas.0.labelFemale>妖精血脉</TM_FaeBloodTD.degreeDatas.0.labelFemale>
+  <TM_GiantsBloodTD.degreeDatas.0.description>[PAWN_nameDef]是巨人一族的后裔——天生神力、体魄雄健，只是耐力恢复较慢。[PAWN_possessive]最大体力上限提高80%，但体力回复速度降低40%。使用近战武器或徒手攻击时额外造成25%伤害。</TM_GiantsBloodTD.degreeDatas.0.description>
+  <TM_GiantsBloodTD.degreeDatas.0.label>巨人血脉</TM_GiantsBloodTD.degreeDatas.0.label>
+  <TM_GiantsBloodTD.degreeDatas.0.labelFemale>巨人血脉</TM_GiantsBloodTD.degreeDatas.0.labelFemale>
+  <TM_Gifted.degreeDatas.0.description>[PAWN_nameDef]拥有魔法天赋。通过研读神秘残章中的奥秘，[PAWN_pronoun]可以唤醒这份天赋并成为一名魔法师。</TM_Gifted.degreeDatas.0.description>
+  <TM_Gifted.degreeDatas.0.label>魔法天赋</TM_Gifted.degreeDatas.0.label>
+  <TM_Gifted.degreeDatas.0.labelFemale>魔法天赋</TM_Gifted.degreeDatas.0.labelFemale>
+  <TM_Golemancer.degreeDatas.0.description>魔像师擅长借由强力的符文与符印编织魔力，将意志与使命注入器物之中。[PAWN_nameDef]亦不例外：[PAWN_pronoun]能够刻绘强化基础机械结构的符文、改变有机物质的化学性质，甚至赋予凡俗材料生命，将其塑造成栩栩如生的巨兽造物。魔像师通过符印传导魔力时最为得心应手，直接将法力转化为纯粹能量则较为吃力，但同时也拥有更高的魔法抗性。大多数魔像师觉得石头比活人有趣得多，也几乎不在乎环境整洁。</TM_Golemancer.degreeDatas.0.description>
+  <TM_Golemancer.degreeDatas.0.label>魔像师</TM_Golemancer.degreeDatas.0.label>
+  <TM_Golemancer.degreeDatas.0.labelFemale>魔像师</TM_Golemancer.degreeDatas.0.labelFemale>
+  <TM_ManaAllergyTD.degreeDatas.0.description>[PAWN_nameDef]的躯体对奥术魔力有着剧烈的排异反应。[PAWN_pronoun]永远无法觉醒为法师、学习魔法职业，也无法通过魔法手段复活；但这种天生的魔力抗性也赋予了略微更高的敏捷度与身体韧性。</TM_ManaAllergyTD.degreeDatas.0.description>
+  <TM_ManaAllergyTD.degreeDatas.0.label>魔力过敏</TM_ManaAllergyTD.degreeDatas.0.label>
+  <TM_ManaWellTD.degreeDatas.0.description>[PAWN_nameDef]对法力的潮汐流转具有更强的定力，使[PAWN_objective]能够额外容纳40点法力上限，但[PAWN_possessive]法力回复速度降低20%。</TM_ManaWellTD.degreeDatas.0.description>
+  <TM_ManaWellTD.degreeDatas.0.label>法力源泉</TM_ManaWellTD.degreeDatas.0.label>
+  <TM_ManaWellTD.degreeDatas.0.labelFemale>法力源泉</TM_ManaWellTD.degreeDatas.0.labelFemale>
+  <TM_Monk.degreeDatas.0.description>[PAWN_nameDef]是一名武僧，潜心修习贯通宇宙万物的生命能量——“气”。[PAWN_pronoun]驾驭真气施展超凡招式，突破[PAWN_possessive]肉体极限。此外，[PAWN_nameDef]还能扰乱他人的气息流转，干扰其对法术与战技的掌控。</TM_Monk.degreeDatas.0.description>
+  <TM_Monk.degreeDatas.0.label>武僧</TM_Monk.degreeDatas.0.label>
+  <TM_Monk.degreeDatas.0.labelFemale>武僧</TM_Monk.degreeDatas.0.labelFemale>
+  <TM_OKWithDeath.degreeDatas.0.description>[PAWN_nameDef]已坦然接受死亡只是生命的自然一环，得知盟友阵亡或目睹不死者时不会感到沮丧。</TM_OKWithDeath.degreeDatas.0.description>
+  <TM_OKWithDeath.degreeDatas.0.label>淡看生死</TM_OKWithDeath.degreeDatas.0.label>
+  <TM_OKWithDeath.degreeDatas.0.labelFemale>淡看生死</TM_OKWithDeath.degreeDatas.0.labelFemale>
+  <TM_Possessed.degreeDatas.0.description>[PAWN_nameDef]的躯体正被另一名角色的灵体所寄宿。附身活人躯体时，两道灵魂共同支配同一具身体，从而引发内在的精神冲突；若双方性格相投，冲突便会缓和，反之则会愈发激烈。附身亡者遗体不会产生精神冲突，但会缓慢消耗附身灵体的能量。灵体可通过冥想或汲取灵能来补充能量。</TM_Possessed.degreeDatas.0.description>
+  <TM_Possessed.degreeDatas.0.label>被附身</TM_Possessed.degreeDatas.0.label>
+  <TM_Possessed.degreeDatas.0.labelFemale>被附身</TM_Possessed.degreeDatas.0.labelFemale>
+  <TM_Possessor.degreeDatas.0.description>[PAWN_nameDef]的躯体正被另一名角色的灵体所寄宿。附身活人躯体时，两道灵魂共同支配同一具身体，从而引发内在的精神冲突；若双方性格相投，冲突便会缓和，反之则会愈发激烈。附身亡者遗体不会产生精神冲突，但会缓慢消耗附身灵体的能量。灵体可通过冥想或汲取灵能来补充能量。</TM_Possessor.degreeDatas.0.description>
+  <TM_Possessor.degreeDatas.0.label>灵体</TM_Possessor.degreeDatas.0.label>
+  <TM_Possessor.degreeDatas.0.labelFemale>灵体</TM_Possessor.degreeDatas.0.labelFemale>
+  <TM_Psionic.degreeDatas.0.description>[PAWN_nameDef]是一名超能者——无需借助灵能增幅器，便能将精神意志具现为纯粹能量。[PAWN_pronoun]既可将超能能量外放投射，也更擅长将其作为[PAWN_possessive]躯体的延伸来强化自身。正因如此，施展超能能量时，[PAWN_pronoun]更偏爱卸下累赘的武器轻装上阵。
+
+觉醒超能之力后，[PAWN_nameDef]变得越发寡言少交，更喜欢不受他人掣肘地独来独往。
+
+*超能能量的回复速度取决于心灵敏感度——若心灵敏感度降至0，超能能量将停止回复。</TM_Psionic.degreeDatas.0.description>
+  <TM_Psionic.degreeDatas.0.label>超能者</TM_Psionic.degreeDatas.0.label>
+  <TM_Psionic.degreeDatas.0.labelFemale>超能者</TM_Psionic.degreeDatas.0.labelFemale>
+  <TM_Shaman.degreeDatas.0.description>比起大多数法师，萨满在运用奥术力量时更讲究顺应和谐——他们顺着魔力的潮汐流转行事，以调和或强化自然秩序。[PAWN_nameDef]与灵界气脉相连，对大自然及其元素有着格外敏锐的共鸣。</TM_Shaman.degreeDatas.0.description>
+  <TM_Shaman.degreeDatas.0.label>萨满</TM_Shaman.degreeDatas.0.label>
+  <TM_Shaman.degreeDatas.0.labelFemale>萨满</TM_Shaman.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.0.labelFemale>神射手</TM_Sniper.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.1.labelFemale>狙击手</TM_Sniper.degreeDatas.1.labelFemale>
+  <TM_Sniper.degreeDatas.2.labelFemale>狙击大师</TM_Sniper.degreeDatas.2.labelFemale>
+  <TM_Sniper.degreeDatas.3.labelFemale>传奇狙击手</TM_Sniper.degreeDatas.3.labelFemale>
+  <TM_SuperSoldier.degreeDatas.0.description>[PAWN_nameDef]是一名受过严格特训的士兵，专精于手枪、霰弹枪或步枪作战。[PAWN_possessive]武器专精辅以一整套标准战术训练。超级士兵受训保持高度侵略性，并认为武力是解决一切争端最直接的手段。</TM_SuperSoldier.degreeDatas.0.description>
+  <TM_SuperSoldier.degreeDatas.0.label>超级士兵</TM_SuperSoldier.degreeDatas.0.label>
+  <TM_SuperSoldier.degreeDatas.0.labelFemale>超级士兵</TM_SuperSoldier.degreeDatas.0.labelFemale>
+  <TM_TheShadow.degreeDatas.0.description>[PAWN_nameDef]是一名亲和暗影魔法的混血恶魔。历经严苛的战斗训练与体能锤炼，[PAWN_pronoun]将[PAWN_possessive]独特天赋发挥得淋漓尽致，使[PAWN_objective]成为了完美的刺客。</TM_TheShadow.degreeDatas.0.description>
+  <TM_TheShadow.degreeDatas.0.label>暗影</TM_TheShadow.degreeDatas.0.label>
+  <TM_TheShadow.degreeDatas.0.labelFemale>暗影</TM_TheShadow.degreeDatas.0.labelFemale>
+  <TM_Wanderer.degreeDatas.0.description>[PAWN_nameDef]是一名流浪法师——常被称作“野路子巫师”的边缘混血施法者。[PAWN_possessive]随性洒脱的性格阻碍了其钻研正统职业专精；取而代之的是，[PAWN_pronoun]学会了精进各式各样的实用戏法，使[PAWN_objective]能够从容应对任何局面。
+
+流浪法师热爱在路上的生活，随远行队出行时会获得心情加成，且有流浪法师随行的远行队无视任何世界地格的移动速度惩罚。然而，漂泊天性也使他们在殖民地久居过长时承受心情惩罚。</TM_Wanderer.degreeDatas.0.description>
+  <TM_Wanderer.degreeDatas.0.label>流浪法师</TM_Wanderer.degreeDatas.0.label>
+  <TM_Wanderer.degreeDatas.0.labelFemale>流浪法师</TM_Wanderer.degreeDatas.0.labelFemale>
+  <TM_Wayfarer.degreeDatas.0.description>[PAWN_nameDef]是一名浪人——自律而老辣的武者，尤擅奇招巧技与街头搏杀。[PAWN_possessive]随性不羁的性格令[PAWN_objective]未曾修习正统流派专精；取而代之的是，[PAWN_pronoun]将众多通用战技锤炼得炉火纯青，使[PAWN_objective]能够随机应变。
+
+浪人向往广阔天地，随远行队出行时会获得心情加成，且有浪人随行的远行队行进速度提高25%。然而，若在殖民地久居过长，浪人也会因束缚而承受心情惩罚。</TM_Wayfarer.degreeDatas.0.description>
+  <TM_Wayfarer.degreeDatas.0.label>浪人</TM_Wayfarer.degreeDatas.0.label>
+  <TM_Wayfarer.degreeDatas.0.labelFemale>浪人</TM_Wayfarer.degreeDatas.0.labelFemale>
+  <Technomancer.degreeDatas.0.description>[PAWN_nameDef]领悟到魔法与科学本是同源之力的两面，能够运用奥术能量直接与科技组件交互。[PAWN_pronoun]擅长操控精密机械、电子设备与计算系统来达成[PAWN_possessive]目的，但与生物系统打交道时较为吃力。</Technomancer.degreeDatas.0.description>
+  <Technomancer.degreeDatas.0.label>科技法师</Technomancer.degreeDatas.0.label>
+  <Technomancer.degreeDatas.0.labelFemale>科技法师</Technomancer.degreeDatas.0.labelFemale>
+  <Undead.degreeDatas.0.labelFemale>不死者</Undead.degreeDatas.0.labelFemale>
+  <Warlock.degreeDatas.0.description>[PAWN_nameDef]是一名术士——能够凭借自身独特的奥术亲和驱使物理与恶魔之力。术士与魅魔流淌着同源的混血基因，但身为男性，[PAWN_pronoun]获得的是精神层面的强化，包括千里眼与念动力。术士在社交互动中偶尔能凭精神力量扭转交谈结果，无论实际交谈过程如何。</Warlock.degreeDatas.0.description>
+  <Warlock.degreeDatas.0.label>术士</Warlock.degreeDatas.0.label>
+  <Warlock.degreeDatas.0.labelFemale>术士</Warlock.degreeDatas.0.labelFemale>
+
+</LanguageData>

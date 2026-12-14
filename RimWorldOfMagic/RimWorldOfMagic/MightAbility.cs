@@ -144,7 +144,10 @@ namespace TorannMagic
             int maxCastingTicks = Compatibility.AbilityTiming.MaxCastingTicks(this);
             if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)// for AI
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks/2f);
+                float aiFactor = Compatibility.AbilityTiming.IsCombatAbility(this.mightDef) && Compatibility.AbilityTiming.CombatCooldownMultiplier < 0.75f
+                    ? 0.78f
+                    : 0.50f;
+                this.CooldownTicksLeft = Mathf.Max(60, Mathf.RoundToInt(maxCastingTicks * aiFactor));
             }
             else
             {

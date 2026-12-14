@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_Start_ElementalDefenders.description>建立通往另一存在位面的连接，吸引那里的元素生物前来保卫殖民地。持续约4小时。</TM_Start_ElementalDefenders.description>
+  <TM_Start_ElementalDefenders.label>元素守卫</TM_Start_ElementalDefenders.label>
+  <TM_Start_ManaStorm.description>制造并几乎在瞬间释放一个临时法力空腔。法力试图涌入填补空腔，却被迫急剧逸散，从而引发剧烈的魔力乱流——这一现象被称为法力风暴。法力风暴期间魔力会急速逸散，任何试图在此期间引导法力的人都可能受到重创；但对甘愿冒着反噬风险的人而言，法力也将变得更加充沛易得。法力风暴持续6至40小时不等。</TM_Start_ManaStorm.description>
+  <TM_Start_ManaStorm.label>法力风暴</TM_Start_ManaStorm.label>
+
+</LanguageData>

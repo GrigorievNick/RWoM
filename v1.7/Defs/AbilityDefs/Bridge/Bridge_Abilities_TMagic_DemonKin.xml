@@ -310,7 +310,7 @@ Cast time: 3s
 Range: 40
 Cooldown: 60</description>
     <spellId>rwom.tm_attraction</spellId>
-    <iconPath>UI/repulsion</iconPath>
+    <iconPath>UI/tm_attraction</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Attraction</verbClass>
@@ -348,7 +348,7 @@ Cast time: 2.6s
 Range: 45
 Cooldown: 55</description>
     <spellId>rwom.tm_attraction_i</spellId>
-    <iconPath>UI/repulsion</iconPath>
+    <iconPath>UI/tm_attraction</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Attraction</verbClass>
@@ -386,7 +386,7 @@ Cast time: 2.3s
 Range: 50
 Cooldown: 50</description>
     <spellId>rwom.tm_attraction_ii</spellId>
-    <iconPath>UI/repulsion</iconPath>
+    <iconPath>UI/tm_attraction</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Attraction</verbClass>
@@ -424,7 +424,7 @@ Cast time: 2s
 Range: 55
 Cooldown: 45</description>
     <spellId>rwom.tm_attraction_iii</spellId>
-    <iconPath>UI/repulsion</iconPath>
+    <iconPath>UI/tm_attraction</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_Attraction</verbClass>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CoreReturnUnavailable>紐づけられたコアが利用不能・無効、または自軍の所有ではなくなっています。</TM_CoreReturnUnavailable>
+  <TM_CoreReturnUnpaid>帰還の刻印が非アクティブです: 維持用のマゴ燃料が不足しています。</TM_CoreReturnUnpaid>
+  <TM_CoreReturnRebindConfirm>{0}がこのコアに到達したあと、帰還の刻印を上書きしますか？</TM_CoreReturnRebindConfirm>
+  <TM_CoreReturnNoCandidates>このマップ上に未登録の対象可能な入植者がいません。</TM_CoreReturnNoCandidates>
+  <TM_CoreReturnConfirm>マゴ燃料 {1} を消費して {0} 人を {2} へ帰還させますか？装備品と運搬中のアイテムも一緒に転送されます。</TM_CoreReturnConfirm>
+  <TM_CoreReturnStranding>警告: 行動可能な入植者がいなくなり、動物または囚人がキャラバンに取り残されます。</TM_CoreReturnStranding>
+  <TM_CoreReturnMarkedOnly>刻印を持つポーンのみ帰還</TM_CoreReturnMarkedOnly>
+  <TM_CoreReturnIncludeCaravans>所属キャラバン全体を帰還に含める</TM_CoreReturnIncludeCaravans>
+  <TM_CoreReturnStatus>帰還の刻印: {0}
+維持費: マゴ燃料 {1}/日
+利用可能なマゴ燃料: {2}</TM_CoreReturnStatus>
+  <TM_CoreReturnMark>刻印を付与</TM_CoreReturnMark>
+  <TM_CoreReturnMarkDesc>このコアへ近づいて帰還の刻印を受ける入植者を選択します。刻印1つにつき1日あたりマゴ燃料1を消費します。</TM_CoreReturnMarkDesc>
+  <TM_CoreReturnAll>全員帰還</TM_CoreReturnAll>
+  <TM_CoreReturnAllDesc>各マップやキャラバンから刻印済みのポーンを帰還させます。確定前に対象一覧と消費燃料を確認してください。</TM_CoreReturnAllDesc>
+  <TM_CoreReturnSingle>コアへ帰還</TM_CoreReturnSingle>
+  <TM_CoreReturnSingleDesc>このポーンを所持品および運搬中のアイテムごと帰還させます。コスト: マゴ燃料 {0}。</TM_CoreReturnSingleDesc>
+  <TM_CoreReturnUnbind>帰還の刻印を解除</TM_CoreReturnUnbind>
+  <TM_CoreReturnUnbindDesc>このポーンの紐づけを解除し、維持費の消費を停止します。</TM_CoreReturnUnbindDesc>
+  <TM_CoreReturnUnbindConfirm>{0}から帰還の刻印を解除しますか？</TM_CoreReturnUnbindConfirm>
+  <TM_CoreReturnCaravan>キャラバン全体を帰還</TM_CoreReturnCaravan>
+  <TM_CoreReturnCaravanDesc>キャラバンの全メンバー、動物、囚人、積荷をすべて帰還させます。コスト: メンバー1人につきマゴ燃料 {0}。</TM_CoreReturnCaravanDesc>
+  <TM_CoreReturnChanged>選択対象の状態が変化しました。帰還内容を再度確認してください。</TM_CoreReturnChanged>
+  <TM_CoreReturnBlockDowned>現在刻印できません: ダウン中。</TM_CoreReturnBlockDowned>
+  <TM_CoreReturnBlockMental>現在刻印できません: 精神崩壊中。</TM_CoreReturnBlockMental>
+  <TM_CoreReturnBlockCapacity>現在刻印できません: 移動不能。</TM_CoreReturnBlockCapacity>
+  <TM_CoreReturn_InvalidSelection>選択されたポーンの中に帰還対象外となった者がいます。</TM_CoreReturn_InvalidSelection>
+  <TM_CoreReturn_AlreadyNear>選択されたポーンはすでにコアの近くにいます。</TM_CoreReturn_AlreadyNear>
+  <TM_CoreReturn_NoLanding>コア周辺に安全で空いている着地マスが不足しています。</TM_CoreReturn_NoLanding>
+  <TM_CoreReturn_NoFuel>接続されたタンク内のマゴ燃料が帰還全体の必要量に足りません。</TM_CoreReturn_NoFuel>
+  <TM_CoreReturn_Busy>別の帰還処理または燃料支払いが進行中です。</TM_CoreReturn_Busy>
+  <TM_CoreReturn_Failed>帰還に失敗しました。復旧の詳細はログを確認してください。</TM_CoreReturn_Failed>
+  <TM_CoreReturn_UnsupportedTransport>シャトルを携行しているキャラバンはコア帰還を使用できません。</TM_CoreReturn_UnsupportedTransport>
+  <TM_CoreReturn_CarriedPawn>帰還する前に抱えているポーンを下ろしてください。同行者は個別に計算する必要があります。</TM_CoreReturn_CarriedPawn>
+</LanguageData>

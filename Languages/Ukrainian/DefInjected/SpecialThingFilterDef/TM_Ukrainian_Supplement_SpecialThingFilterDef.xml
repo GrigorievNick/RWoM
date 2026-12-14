@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>Дозволити трупи тварин, піднятих некромантами як нежить. Такі трупи мають позначку «Нежить» у вкладці здоров'я. Якщо прапорець знято, трупи тварин-нежиті виключаються з перенесення та завдань на білування.</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>дозволити трупи тварин-нежиті</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>Дозволити трупи персонажів, піднятих некромантами як нежить. Такі трупи мають позначку «Нежить» у вкладці здоров'я; перемикачі трупів колоністів і чужинців на них не діють. Якщо прапорець знято, трупи нежиті виключаються з перенесення та завдань на розроблення.</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>дозволити трупи нежиті</TM_AllowUndeadCorpse.label>
+</LanguageData>

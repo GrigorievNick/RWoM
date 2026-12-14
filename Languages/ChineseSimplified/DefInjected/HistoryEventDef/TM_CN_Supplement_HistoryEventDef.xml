@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowClassEvent.label>启迪魔法职业</TM_BestowClassEvent.label>
+  <TM_BestowMagicEvent.label>赐予魔法天赋</TM_BestowMagicEvent.label>
+  <TM_KilledFighter.label>击杀了战士</TM_KilledFighter.label>
+  <TM_KilledHumanlike.label>击杀了人类</TM_KilledHumanlike.label>
+  <TM_KilledMage.label>击杀了法师</TM_KilledMage.label>
+  <TM_OffensiveMagic.label>攻击性或粗鄙地动用魔法</TM_OffensiveMagic.label>
+  <TM_SeverMagicEvent.label>断绝了法师的魔力</TM_SeverMagicEvent.label>
+  <TM_UsedMagic.label>使用了魔法技能</TM_UsedMagic.label>
+  <TM_UsedManeuver.label>使用了武技技能</TM_UsedManeuver.label>
+</LanguageData>

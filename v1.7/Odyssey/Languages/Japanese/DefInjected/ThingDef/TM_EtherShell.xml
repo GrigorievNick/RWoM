@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <SpellOf_EtherShell.label>エーテルシェル</SpellOf_EtherShell.label>
+  <SpellOf_EtherShell.description>汎用呪文を習得可能な魔術師に「エーテルシェル」を習得させます。術者または味方のポーンを1日間、真空と極低温から保護します。完全な真空耐性を付与し、真空熱傷を防ぎ、最低快適温度を300°C引き下げます。銃弾、炎、高温からは保護せず、負傷も治療しません。効果中は重複や更新はできません。</SpellOf_EtherShell.description>
+  <TM_CastScroll_EtherShell.label>エーテルシェルの詠唱スクロール</TM_CastScroll_EtherShell.label>
+  <TM_CastScroll_EtherShell.description>術者または味方のポーンを1日間、真空と極低温から保護します。完全な真空耐性を付与し、真空熱傷を防ぎ、最低快適温度を300°C引き下げます。銃弾、炎、高温からは保護せず、負傷も治療しません。効果中は重複や更新はできません。所持品から使用し、発動成功時にスクロールを1つ消費します。マナや魔法の習得を問わず誰でも使用可能です。持続時間は1日間固定。射程: 12マス。詠唱準備: 1秒。クールダウン: 60秒。</TM_CastScroll_EtherShell.description>
+  <TM_SpellStaff_EtherShell.label>エーテルシェルの充填杖</TM_SpellStaff_EtherShell.label>
+  <TM_SpellStaff_EtherShell.description>術者または味方のポーンを1日間、真空と極低温から保護します。完全な真空耐性を付与し、真空熱傷を防ぎ、最低快適温度を300°C引き下げます。銃弾、炎、高温からは保護せず、負傷も治療しません。効果中は重複や更新はできません。メイン武器として装備して使用します。使用回数は10回で再充填はできず、最後の使用後に消滅します。マナや魔法の習得を問わず誰でも使用可能です。持続時間は1日間固定。射程: 12マス。詠唱準備: 1秒。クールダウン: 60秒。</TM_SpellStaff_EtherShell.description>
+</LanguageData>

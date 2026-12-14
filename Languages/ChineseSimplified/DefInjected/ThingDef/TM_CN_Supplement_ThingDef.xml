@@ -1,0 +1,1548 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BookOfApothecary.comps.0.useLabel>阅读</BookOfApothecary.comps.0.useLabel>
+  <BookOfApothecary.description>教会一个具有身体技巧的角色如何成为一名药剂师。</BookOfApothecary.description>
+  <BookOfApothecary.label>战斗指南: 药剂师</BookOfApothecary.label>
+  <BookOfArcanist.comps.0.useLabel>阅读</BookOfArcanist.comps.0.useLabel>
+  <BookOfBard.comps.0.useLabel>阅读</BookOfBard.comps.0.useLabel>
+  <BookOfBladedancer.comps.0.useLabel>阅读</BookOfBladedancer.comps.0.useLabel>
+  <BookOfChaos.comps.0.useLabel>阅读</BookOfChaos.comps.0.useLabel>
+  <BookOfChaos.description>教会一个具有魔法天赋的角色如何成为混沌法师——能够适应并驾驭一切派系的魔法。</BookOfChaos.description>
+  <BookOfChaos.label>神秘残章: 混沌法师</BookOfChaos.label>
+  <BookOfChronomancer.comps.0.useLabel>阅读</BookOfChronomancer.comps.0.useLabel>
+  <BookOfChronomancer.description>教会一个具有魔法天赋的角色如何成为时间法师，洞悉并操控跨越时间的现实。</BookOfChronomancer.description>
+  <BookOfChronomancer.label>神秘残章: 时间法师</BookOfChronomancer.label>
+  <BookOfCommander.comps.0.useLabel>阅读</BookOfCommander.comps.0.useLabel>
+  <BookOfCommander.description>教会一个具有身体技巧的角色如何成为富有魅力的领袖与指挥官。</BookOfCommander.description>
+  <BookOfCommander.label>战斗指南: 指挥官</BookOfCommander.label>
+  <BookOfDeathKnight.comps.0.useLabel>阅读</BookOfDeathKnight.comps.0.useLabel>
+  <BookOfDeathKnight.description>教会一个具有身体技巧的角色拥抱宿命，成为一名死亡骑士。</BookOfDeathKnight.description>
+  <BookOfDeathKnight.label>战斗指南: 死亡骑士</BookOfDeathKnight.label>
+  <BookOfDemons.comps.0.useLabel>阅读</BookOfDemons.comps.0.useLabel>
+  <BookOfDemons.description>详细记载了与恶魔缔结契约以换取力量的仪式。这份契约会将契约者与恶魔精华真正绑定在一起，并改变其基因构造。这种绑定对男性和女性会产生截然不同的影响。只有具有魔法天赋的使用者才能让恶魔同意缔结契约。
+
+*第一页底部潦草地写着一行批注* 手稿中并未写明恶魔能从这份契约中得到什么……慎用。</BookOfDemons.description>
+  <BookOfDemons.label>神秘残章: 恶魔学</BookOfDemons.label>
+  <BookOfDruid.comps.0.useLabel>阅读</BookOfDruid.comps.0.useLabel>
+  <BookOfEarth.comps.0.useLabel>阅读</BookOfEarth.comps.0.useLabel>
+  <BookOfEarth.description>教会一个具有魔法天赋的角色掌握大地之力，将物理法则、自然元素与奥术融会贯通并加以改写。</BookOfEarth.description>
+  <BookOfEarth.label>神秘残章: 大地</BookOfEarth.label>
+  <BookOfEnchanter.comps.0.useLabel>阅读</BookOfEnchanter.comps.0.useLabel>
+  <BookOfEnchanter.description>教会一个具有魔法天赋的角色如何成为附魔师，操控物质与材料以达成己愿。</BookOfEnchanter.description>
+  <BookOfEnchanter.label>神秘残章: 附魔师</BookOfEnchanter.label>
+  <BookOfFaceless.comps.0.useLabel>阅读</BookOfFaceless.comps.0.useLabel>
+  <BookOfFaceless.description>教会一个具有身体技巧的角色如何随任何局势调整自身的形态与战斗风格。</BookOfFaceless.description>
+  <BookOfFaceless.label>战斗指南: 无面者</BookOfFaceless.label>
+  <BookOfGladiator.comps.0.useLabel>阅读</BookOfGladiator.comps.0.useLabel>
+  <BookOfGolemancy.comps.0.useLabel>阅读</BookOfGolemancy.comps.0.useLabel>
+  <BookOfGolemancy.description>教会一个具有魔法天赋的角色如何成为魔像师——一种利用印记与符文将奥术能量注入凡物的隐世法师。</BookOfGolemancy.description>
+  <BookOfGolemancy.label>神秘残章: 魔像师</BookOfGolemancy.label>
+  <BookOfHeartOfFrost.comps.0.useLabel>阅读</BookOfHeartOfFrost.comps.0.useLabel>
+  <BookOfHemomancy.comps.0.useLabel>阅读</BookOfHemomancy.comps.0.useLabel>
+  <BookOfHemomancy.description>教会一个具有魔法天赋的角色如何成为血法师，以鲜血之力驱动魔法。</BookOfHemomancy.description>
+  <BookOfHemomancy.label>神秘残章: 血魔法</BookOfHemomancy.label>
+  <BookOfInnerFire.comps.0.useLabel>阅读</BookOfInnerFire.comps.0.useLabel>
+  <BookOfMagitech.comps.0.useLabel>阅读</BookOfMagitech.comps.0.useLabel>
+  <BookOfMagitech.description>教会一个具有魔法天赋的角色科技法师之道，洞悉科学与魔法之间的联系。</BookOfMagitech.description>
+  <BookOfMagitech.label>神秘残章: 科技法师</BookOfMagitech.label>
+  <BookOfMonk.comps.0.useLabel>阅读</BookOfMonk.comps.0.useLabel>
+  <BookOfMonk.description>教会一个具有身体技巧的角色将心智与肉体锤炼成致命的武器。</BookOfMonk.description>
+  <BookOfMonk.label>战斗指南: 武僧</BookOfMonk.label>
+  <BookOfNecromancer.comps.0.useLabel>阅读</BookOfNecromancer.comps.0.useLabel>
+  <BookOfPriest.comps.0.useLabel>阅读</BookOfPriest.comps.0.useLabel>
+  <BookOfPsionic.comps.0.useLabel>阅读</BookOfPsionic.comps.0.useLabel>
+  <BookOfPsionic.description>教会一个具有身体技巧的角色如何驾驭灵能之力。
+
+*书页底部有用木炭刻下的一行注脚：“似乎只有心灵敏感度较高的人才能学会操控灵能……要么如此，要么就得想办法强行激发心灵活动。”</BookOfPsionic.description>
+  <BookOfPsionic.label>战斗指南: 灵能者</BookOfPsionic.label>
+  <BookOfQuestion.comps.0.useLabel>阅读</BookOfQuestion.comps.0.useLabel>
+  <BookOfRanger.comps.0.useLabel>阅读</BookOfRanger.comps.0.useLabel>
+  <BookOfShadow.comps.0.useLabel>阅读</BookOfShadow.comps.0.useLabel>
+  <BookOfShadow.description>夜深人静之时，刀锋的倒影映出恐惧——暗影苏醒了。</BookOfShadow.description>
+  <BookOfShadow.label>神秘残章: 暗影</BookOfShadow.label>
+  <BookOfShamanism.comps.0.useLabel>阅读</BookOfShamanism.comps.0.useLabel>
+  <BookOfShamanism.description>教会一个具有魔法天赋的角色如何成为萨满——专注于仪式魔法以施展强力诅咒与祝福，并借由图腾延伸自身影响力的部族导师。</BookOfShamanism.description>
+  <BookOfShamanism.label>神秘残章: 萨满</BookOfShamanism.label>
+  <BookOfSniper.comps.0.useLabel>阅读</BookOfSniper.comps.0.useLabel>
+  <BookOfStormBorn.comps.0.useLabel>阅读</BookOfStormBorn.comps.0.useLabel>
+  <BookOfSummoner.comps.0.useLabel>阅读</BookOfSummoner.comps.0.useLabel>
+  <BookOfSuperSoldier.comps.0.useLabel>注射</BookOfSuperSoldier.comps.0.useLabel>
+  <BookOfSuperSoldier.description>为角色注射强化身体机能的血清。在血清生效并分阶段演化的数日内，受术者会暂时失去行动能力。血清大约需要100天才能完全发挥效力。任何角色都可以注射超级士兵血清，但只有具有身体技巧的角色才能获得超级士兵特性。此血清会削弱魔法威力和潜能。</BookOfSuperSoldier.description>
+  <BookOfSuperSoldier.label>血清: 超级士兵</BookOfSuperSoldier.label>
+  <BookOfTheSun.comps.0.useLabel>阅读</BookOfTheSun.comps.0.useLabel>
+  <BookOfTheSun.description>教会一个具有魔法天赋的角色如何成为光明法师。光明法师操控日光之力，施展炽烈而极具破坏力的魔法。</BookOfTheSun.description>
+  <BookOfTheSun.label>神秘残章: 光明法师</BookOfTheSun.label>
+  <BookOfValiant.comps.0.useLabel>阅读</BookOfValiant.comps.0.useLabel>
+  <Bullet_ES_Fire.label>元素射击 - 火焰</Bullet_ES_Fire.label>
+  <Bullet_ES_Ice.label>元素射击 - 寒冰</Bullet_ES_Ice.label>
+  <Bullet_ES_Lit.label>元素射击 - 闪电</Bullet_ES_Lit.label>
+  <Bullet_Mark-IV.label>Mark-IV弹药</Bullet_Mark-IV.label>
+  <Bullet_Shell_TechnoTurretExplosive.label>高爆炮弹</Bullet_Shell_TechnoTurretExplosive.label>
+  <FlyingObject_60mmMortar.label>60毫米迫击炮弹</FlyingObject_60mmMortar.label>
+  <FlyingObject_Advanced.label>飞行物体</FlyingObject_Advanced.label>
+  <FlyingObject_DemonBolt.label>恶魔烈焰</FlyingObject_DemonBolt.label>
+  <FlyingObject_DemonFlight.label>飞行目标</FlyingObject_DemonFlight.label>
+  <FlyingObject_DirtDevil.label>飞行目标</FlyingObject_DirtDevil.label>
+  <FlyingObject_DragonStrike.label>升龙击</FlyingObject_DragonStrike.label>
+  <FlyingObject_FreezingWinds.label>凛冽寒风</FlyingObject_FreezingWinds.label>
+  <FlyingObject_LightLance.label>光之长枪</FlyingObject_LightLance.label>
+  <FlyingObject_LightningTrap.label>闪电</FlyingObject_LightningTrap.label>
+  <FlyingObject_LivingWall.label>活化墙体</FlyingObject_LivingWall.label>
+  <FlyingObject_PsiStorm.label>灵能风暴</FlyingObject_PsiStorm.label>
+  <FlyingObject_PsionicDash.label>灵能冲刺</FlyingObject_PsionicDash.label>
+  <FlyingObject_PsionicLeap.label>灵能跃击</FlyingObject_PsionicLeap.label>
+  <FlyingObject_PsionicStorm.label>灵能风暴</FlyingObject_PsionicStorm.label>
+  <FlyingObject_RocketSmall.label>小型火箭弹</FlyingObject_RocketSmall.label>
+  <FlyingObject_ShadowBolt.label>暗影箭</FlyingObject_ShadowBolt.label>
+  <FlyingObject_Spinning.label>旋转飞行物</FlyingObject_Spinning.label>
+  <FlyingObject_SpinningBone.label>旋转骨骸</FlyingObject_SpinningBone.label>
+  <FlyingObject_SpiritOfLight.label>光之灵</FlyingObject_SpiritOfLight.label>
+  <FlyingObject_SpiritStorm.label>灵魂风暴</FlyingObject_SpiritStorm.label>
+  <FlyingObject_SpiritWolves.label>狼之灵群</FlyingObject_SpiritWolves.label>
+  <FlyingObject_TimeDelay.label>时间气泡</FlyingObject_TimeDelay.label>
+  <Fog_Shadows.label>暗影迷雾</Fog_Shadows.label>
+  <GemstoneOfInsight_Magic.comps.0.useLabel>使用</GemstoneOfInsight_Magic.comps.0.useLabel>
+  <GemstoneOfInsight_Might.comps.0.useLabel>使用</GemstoneOfInsight_Might.comps.0.useLabel>
+  <Gun_Mark-IV.description>Mark-IV武器系统的炮管与火控装置。</Gun_Mark-IV.description>
+  <Gun_Mark-IV.label>Mark-IV武器系统</Gun_Mark-IV.label>
+  <Gun_Mark-IV.verbs.0.label>Mark-IV武器系统</Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.description>Mark-IV武器系统的炮管与火控装置。</Gun_Mark-IV_RL.description>
+  <Gun_Mark-IV_RL.label>Mark-IV武器系统</Gun_Mark-IV_RL.label>
+  <Gun_Mark-IV_RL.verbs.0.label>Mark-IV武器系统</Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.description>Mark-IV武器系统的炮管与火控装置。</Gun_Mark-IV_RL_MTR.description>
+  <Gun_Mark-IV_RL_MTR.label>Mark-IV武器系统</Gun_Mark-IV_RL_MTR.label>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label>Mark-IV武器系统</Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>Mark-IV武器系统</Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+  <Launcher_DefensePylon.verbs.0.label>能量焦点</Launcher_DefensePylon.verbs.0.label>
+  <Launcher_DefensePylon_I.verbs.0.label>能量焦点</Launcher_DefensePylon_I.verbs.0.label>
+  <Launcher_DefensePylon_II.verbs.0.label>能量焦点</Launcher_DefensePylon_II.verbs.0.label>
+  <Launcher_DefensePylon_III.verbs.0.label>能量焦点</Launcher_DefensePylon_III.verbs.0.label>
+  <MagicArtifact_RerollSpiritBond.comps.2.useLabel>使用 {0_label}</MagicArtifact_RerollSpiritBond.comps.2.useLabel>
+  <MagicArtifact_RerollSpiritBond.description>这张卷轴可用于更换萨满的灵魂动物。新的契约将随机选择一种新的灵魂类型进行绑定。</MagicArtifact_RerollSpiritBond.description>
+  <MagicArtifact_RerollSpiritBond.label>灵魂绑定卷轴</MagicArtifact_RerollSpiritBond.label>
+  <ParagonHelm.description>一顶附有强力魔法的头盔，旨在彰显英勇战团中的精锐武士身份。
+
+典范战盔带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+能量消耗：-5%
+职业经验获取：+15%
+最大能量：+5%
+魔法抗性：+10%</ParagonHelm.description>
+  <ParagonHelm.label>典范战盔</ParagonHelm.label>
+  <Projectile_AccelerateTime.label>时间加速</Projectile_AccelerateTime.label>
+  <Projectile_ArcaneBolt.label>奥术飞弹</Projectile_ArcaneBolt.label>
+  <Projectile_Attraction.label>魅引</Projectile_Attraction.label>
+  <Projectile_BlazingEnergy.label>炽耀能量</Projectile_BlazingEnergy.label>
+  <Projectile_BloodMoon.label>血月投射物</Projectile_BloodMoon.label>
+  <Projectile_BloodMoon_I.label>血月投射物</Projectile_BloodMoon_I.label>
+  <Projectile_BloodMoon_II.label>血月投射物</Projectile_BloodMoon_II.label>
+  <Projectile_BloodMoon_III.label>血月投射物</Projectile_BloodMoon_III.label>
+  <Projectile_BreachingCharge.label>破门炸药</Projectile_BreachingCharge.label>
+  <Projectile_BriarPatch.label>荆棘丛生</Projectile_BriarPatch.label>
+  <Projectile_Buckshot.label>鹿弹弹丸</Projectile_Buckshot.label>
+  <Projectile_ChainLightning.label>闪电链</Projectile_ChainLightning.label>
+  <Projectile_ChronostaticField.label>时间气泡</Projectile_ChronostaticField.label>
+  <Projectile_ChronostaticField_I.label>时间气泡</Projectile_ChronostaticField_I.label>
+  <Projectile_ChronostaticField_II.label>时间气泡</Projectile_ChronostaticField_II.label>
+  <Projectile_ChronostaticField_III.label>时间气泡</Projectile_ChronostaticField_III.label>
+  <Projectile_ConsumeCorpse_Mass.label>群体攥取死亡</Projectile_ConsumeCorpse_Mass.label>
+  <Projectile_Cooler.label>生成魔法冷却器</Projectile_Cooler.label>
+  <Projectile_CreateLight.label>创造光芒</Projectile_CreateLight.label>
+  <Projectile_DarkBolt.label>暗影箭</Projectile_DarkBolt.label>
+  <Projectile_Default.label>默认投射物</Projectile_Default.label>
+  <Projectile_DirtDevil.label>除尘旋风</Projectile_DirtDevil.label>
+  <Projectile_DistortSpirit.label>扭曲灵体</Projectile_DistortSpirit.label>
+  <Projectile_DragonStrike.label>升龙击</Projectile_DragonStrike.label>
+  <Projectile_EarthernHammer.label>大地之锤</Projectile_EarthernHammer.label>
+  <Projectile_ElephantBow.label>象牙弓箭</Projectile_ElephantBow.label>
+  <Projectile_Encase.label>岩封投射物</Projectile_Encase.label>
+  <Projectile_Encase_I.label>岩封投射物</Projectile_Encase_I.label>
+  <Projectile_Encase_II.label>岩封投射物</Projectile_Encase_II.label>
+  <Projectile_Encase_III.label>岩封投射物</Projectile_Encase_III.label>
+  <Projectile_Explosion.label>爆炸</Projectile_Explosion.label>
+  <Projectile_FireBlossomBolt.label>燃烧之箭</Projectile_FireBlossomBolt.label>
+  <Projectile_FireDousingFlask.label>灭火药瓶</Projectile_FireDousingFlask.label>
+  <Projectile_FireDousingFlask_I.label>灭火药瓶</Projectile_FireDousingFlask_I.label>
+  <Projectile_FireDousingFlask_II.label>灭火药瓶</Projectile_FireDousingFlask_II.label>
+  <Projectile_FireDousingFlask_III.label>灭火药瓶</Projectile_FireDousingFlask_III.label>
+  <Projectile_FreezingWinds.label>凛冽寒风</Projectile_FreezingWinds.label>
+  <Projectile_Geomancer.label>地卜投射物</Projectile_Geomancer.label>
+  <Projectile_GraveBlade.label>墓穴之刃</Projectile_GraveBlade.label>
+  <Projectile_GraveBlade_I.label>墓穴之刃</Projectile_GraveBlade_I.label>
+  <Projectile_GraveBlade_II.label>墓穴之刃</Projectile_GraveBlade_II.label>
+  <Projectile_GraveBlade_III.label>墓穴之刃</Projectile_GraveBlade_III.label>
+  <Projectile_Heater.label>生成魔法加热器</Projectile_Heater.label>
+  <Projectile_IceBlossomBolt.label>冰箭术</Projectile_IceBlossomBolt.label>
+  <Projectile_IgniteBlood.label>引燃血液</Projectile_IgniteBlood.label>
+  <Projectile_LightLance.label>光之长枪</Projectile_LightLance.label>
+  <Projectile_LightLaser.label>光之射线</Projectile_LightLaser.label>
+  <Projectile_LightSkip.label>光跃</Projectile_LightSkip.label>
+  <Projectile_LightSkipMass.label>群体光跃</Projectile_LightSkipMass.label>
+  <Projectile_Lightning.label>闪电</Projectile_Lightning.label>
+  <Projectile_Mk203GL.label>榴弹</Projectile_Mk203GL.label>
+  <Projectile_OrbitalStrike.label>轨道打击</Projectile_OrbitalStrike.label>
+  <Projectile_OrbitalStrike_I.label>轨道打击</Projectile_OrbitalStrike_I.label>
+  <Projectile_OrbitalStrike_II.label>轨道打击</Projectile_OrbitalStrike_II.label>
+  <Projectile_OrbitalStrike_III.label>轨道打击</Projectile_OrbitalStrike_III.label>
+  <Projectile_PoisonFlask.label>毒药瓶</Projectile_PoisonFlask.label>
+  <Projectile_Possess.label>夺舍投射物</Projectile_Possess.label>
+  <Projectile_PowerNode.label>生成奥术电源节点</Projectile_PowerNode.label>
+  <Projectile_PsionicDash.label>灵能冲刺</Projectile_PsionicDash.label>
+  <Projectile_PsionicStorm.label>灵能风暴</Projectile_PsionicStorm.label>
+  <Projectile_PsychicShock.label>心灵震击</Projectile_PsychicShock.label>
+  <Projectile_Refraction.label>光线折射</Projectile_Refraction.label>
+  <Projectile_Repulsion.label>斥力冲击</Projectile_Repulsion.label>
+  <Projectile_Repulsion_I.label>斥力冲击</Projectile_Repulsion_I.label>
+  <Projectile_Repulsion_II.label>斥力冲击</Projectile_Repulsion_II.label>
+  <Projectile_Repulsion_III.label>斥力冲击</Projectile_Repulsion_III.label>
+  <Projectile_ReverseShield.label>逆向护盾</Projectile_ReverseShield.label>
+  <Projectile_Sabotage.label>机械破坏投射物</Projectile_Sabotage.label>
+  <Projectile_Scorn.label>蔑视</Projectile_Scorn.label>
+  <Projectile_Sentinel.label>哨卫投射物</Projectile_Sentinel.label>
+  <Projectile_ShadowBolt.label>暗影箭</Projectile_ShadowBolt.label>
+  <Projectile_ShadowStrike.label>暗影突袭</Projectile_ShadowStrike.label>
+  <Projectile_SpiritOfLight.label>光之灵</Projectile_SpiritOfLight.label>
+  <Projectile_SpiritPossession.label>灵魂附体</Projectile_SpiritPossession.label>
+  <Projectile_SpiritStorm.label>灵魂风暴</Projectile_SpiritStorm.label>
+  <Projectile_SpiritWolves.label>狼之灵群</Projectile_SpiritWolves.label>
+  <Projectile_SpiritWolves_I.label>狼之灵群</Projectile_SpiritWolves_I.label>
+  <Projectile_SpiritWolves_II.label>狼之灵群</Projectile_SpiritWolves_II.label>
+  <Projectile_SpiritWolves_III.label>狼之灵群</Projectile_SpiritWolves_III.label>
+  <Projectile_Spite.label>怨恨</Projectile_Spite.label>
+  <Projectile_SummonDemon.label>召唤恶魔</Projectile_SummonDemon.label>
+  <Projectile_SummonSpiritAnimals.label>召唤灵魂动物</Projectile_SummonSpiritAnimals.label>
+  <Projectile_Sunfire.label>阳炎</Projectile_Sunfire.label>
+  <Projectile_Sunfire_I.label>阳炎</Projectile_Sunfire_I.label>
+  <Projectile_Sunfire_II.label>阳炎</Projectile_Sunfire_II.label>
+  <Projectile_Sunfire_III.label>阳炎</Projectile_Sunfire_III.label>
+  <Projectile_TMEMPGrenade.label>微型电磁手雷</Projectile_TMEMPGrenade.label>
+  <Projectile_TMFragGrenade.label>微型破片手雷</Projectile_TMFragGrenade.label>
+  <Projectile_TM_BitTechLaser.label>科技微型激光</Projectile_TM_BitTechLaser.label>
+  <Projectile_TechnoTurret.label>Mark-IV投射物</Projectile_TechnoTurret.label>
+  <Projectile_TempestStrike.label>疾风连击</Projectile_TempestStrike.label>
+  <Projectile_ThrowingKnife.label>飞刀</Projectile_ThrowingKnife.label>
+  <Projectile_ThrumArrow.label>敲击兽角弓箭</Projectile_ThrumArrow.label>
+  <Projectile_ThunderStrike.label>雷霆击</Projectile_ThunderStrike.label>
+  <Projectile_Warlock.label>术士投射物</Projectile_Warlock.label>
+  <Projectile_WaveOfFear.label>恐惧之潮</Projectile_WaveOfFear.label>
+  <RoyalHelm.description>一顶巴布特式战盔，旨在不遮挡视野与发声的前提下提供最大程度的防护。这顶头盔是勇者战铠套装的配套部件，在提供可观物理防护的同时进一步强化穿戴者的奥术潜能。
+
+勇者战盔带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+能量消耗：-5%
+职业经验获取：+10%</RoyalHelm.description>
+  <RoyalHelm.label>勇者战盔</RoyalHelm.label>
+  <Seer_FireRing.verbs.0.label>火元素指环</Seer_FireRing.verbs.0.label>
+  <Seer_IceRing.verbs.0.label>冰元素指环</Seer_IceRing.verbs.0.label>
+  <Seer_LightningRing.verbs.0.label>雷元素指环</Seer_LightningRing.verbs.0.label>
+  <SkillOf_BurningFury.comps.0.useLabel>阅读</SkillOf_BurningFury.comps.0.useLabel>
+  <SkillOf_BurningFury.description>教会一名战士职业角色如何开启燃怒光环。无法从事暴力的角色无法学习此战技。</SkillOf_BurningFury.description>
+  <SkillOf_BurningFury.label>战技: 燃怒光环</SkillOf_BurningFury.label>
+  <SkillOf_FightersFocus.comps.0.useLabel>阅读</SkillOf_FightersFocus.comps.0.useLabel>
+  <SkillOf_GearRepair.comps.0.useLabel>阅读</SkillOf_GearRepair.comps.0.useLabel>
+  <SkillOf_HeavyBlow.comps.0.useLabel>阅读</SkillOf_HeavyBlow.comps.0.useLabel>
+  <SkillOf_HerbalBliss.comps.0.useLabel>阅读</SkillOf_HerbalBliss.comps.0.useLabel>
+  <SkillOf_HerbalBliss.description>教会一名药剂师如何配制极乐剂——一种能让人陷入极乐状态、几乎完全屏蔽一切负面情绪与痛苦的药剂。该药剂同时会导致技能退化，并大幅减缓技能学习速度。</SkillOf_HerbalBliss.description>
+  <SkillOf_HerbalBliss.label>药剂师配方: 极乐剂</SkillOf_HerbalBliss.label>
+  <SkillOf_HerbalClarity.comps.0.useLabel>阅读</SkillOf_HerbalClarity.comps.0.useLabel>
+  <SkillOf_HerbalClarity.description>教会一名药剂师如何配制清明剂——一种能降低奥术阻滞、为魔法师大幅提升法力恢复速度并提高心灵敏感度的药剂，但也可能导致精神稳定性下降。</SkillOf_HerbalClarity.description>
+  <SkillOf_HerbalClarity.label>药剂师配方: 清明剂</SkillOf_HerbalClarity.label>
+  <SkillOf_InnerHealing.comps.0.useLabel>阅读</SkillOf_InnerHealing.comps.0.useLabel>
+  <SkillOf_Legion.comps.0.useLabel>阅读</SkillOf_Legion.comps.0.useLabel>
+  <SkillOf_Legion.description>教会一名战士如何复制其他战士职业的战斗技能。</SkillOf_Legion.description>
+  <SkillOf_Legion.label>战技: 军团效仿</SkillOf_Legion.label>
+  <SkillOf_PommelStrike.comps.0.useLabel>阅读</SkillOf_PommelStrike.comps.0.useLabel>
+  <SkillOf_PommelStrike.description>教会一名战士职业角色如何发动非致命重击以眩晕或击晕目标。</SkillOf_PommelStrike.description>
+  <SkillOf_PommelStrike.label>战技: 剑柄猛击</SkillOf_PommelStrike.label>
+  <SkillOf_Sprint.comps.0.useLabel>阅读</SkillOf_Sprint.comps.0.useLabel>
+  <SkillOf_StrongBack.comps.0.useLabel>阅读</SkillOf_StrongBack.comps.0.useLabel>
+  <SkillOf_Taunt.comps.0.useLabel>阅读</SkillOf_Taunt.comps.0.useLabel>
+  <SkillOf_Taunt.description>教会一名战士职业角色如何嘲讽附近的敌人。</SkillOf_Taunt.description>
+  <SkillOf_Taunt.label>战技: 嘲讽</SkillOf_Taunt.label>
+  <SkillOf_TempestStrike.comps.0.useLabel>阅读</SkillOf_TempestStrike.comps.0.useLabel>
+  <SkillOf_TempestStrike.description>教会一名战士职业角色使用武器进行快速连续打击的技巧。</SkillOf_TempestStrike.description>
+  <SkillOf_TempestStrike.label>战技: 疾风连击</SkillOf_TempestStrike.label>
+  <SkillOf_ThickSkin.comps.0.useLabel>阅读</SkillOf_ThickSkin.comps.0.useLabel>
+  <SkillOf_ThrowingKnife.comps.0.useLabel>阅读</SkillOf_ThrowingKnife.comps.0.useLabel>
+  <SkillOf_ThrowingKnife.description>教会一名战士职业角色飞刀投掷技能。无法从事暴力的角色无法学习此战技。</SkillOf_ThrowingKnife.description>
+  <SkillOf_ThrowingKnife.label>战技: 飞刀投掷</SkillOf_ThrowingKnife.label>
+  <SpellOf_AlterStorm.comps.0.useLabel>阅读</SpellOf_AlterStorm.comps.0.useLabel>
+  <SpellOf_AlterStorm.description>教会一名冰系魔法师如何改变风暴形态以产生不同的效果。</SpellOf_AlterStorm.description>
+  <SpellOf_AlterStorm.label>冰系技能: 改写风暴</SpellOf_AlterStorm.label>
+  <SpellOf_ArcaneBolt.comps.0.useLabel>阅读</SpellOf_ArcaneBolt.comps.0.useLabel>
+  <SpellOf_ArcaneBolt.description>教会一名魔法师如何强力投射奥术能量。</SpellOf_ArcaneBolt.description>
+  <SpellOf_ArcaneBolt.label>法师技能: 奥术飞弹</SpellOf_ArcaneBolt.label>
+  <SpellOf_BattleHymn.comps.0.useLabel>阅读</SpellOf_BattleHymn.comps.0.useLabel>
+  <SpellOf_BlankMind.comps.0.useLabel>阅读</SpellOf_BlankMind.comps.0.useLabel>
+  <SpellOf_BlankMind.description>教会一名附魔师如何抹除记忆以使角色脱离精神崩溃状态，或对敌人造成长时间眩晕。</SpellOf_BlankMind.description>
+  <SpellOf_BlankMind.label>附魔师技能: 空白心智</SpellOf_BlankMind.label>
+  <SpellOf_Blink.comps.0.useLabel>阅读</SpellOf_Blink.comps.0.useLabel>
+  <SpellOf_Blizzard.comps.0.useLabel>阅读</SpellOf_Blizzard.comps.0.useLabel>
+  <SpellOf_BloodMoon.comps.0.useLabel>阅读</SpellOf_BloodMoon.comps.0.useLabel>
+  <SpellOf_BloodMoon.description>教会一名血法师如何召唤一群凶残的血魔。</SpellOf_BloodMoon.description>
+  <SpellOf_BloodMoon.label>血法师技能: 血月</SpellOf_BloodMoon.label>
+  <SpellOf_Blur.comps.0.useLabel>阅读</SpellOf_Blur.comps.0.useLabel>
+  <SpellOf_Blur.description>教会一名魔法师如何扭曲身体周围的光线以模糊自身身形。</SpellOf_Blur.description>
+  <SpellOf_Blur.label>法师技能: 朦胧术</SpellOf_Blur.label>
+  <SpellOf_BrandAwareness.comps.0.useLabel>阅读</SpellOf_BrandAwareness.comps.0.useLabel>
+  <SpellOf_BrandAwareness.description>教会一名魔像师铭刻感知烙印所需的符印。</SpellOf_BrandAwareness.description>
+  <SpellOf_BrandAwareness.label>魔像师技能: 感知烙印</SpellOf_BrandAwareness.label>
+  <SpellOf_BrandEmotion.comps.0.useLabel>阅读</SpellOf_BrandEmotion.comps.0.useLabel>
+  <SpellOf_BrandEmotion.description>教会一名魔像师铭刻情感烙印所需的符印。</SpellOf_BrandEmotion.description>
+  <SpellOf_BrandEmotion.label>魔像师技能: 情感烙印</SpellOf_BrandEmotion.label>
+  <SpellOf_BrandFitness.comps.0.useLabel>阅读</SpellOf_BrandFitness.comps.0.useLabel>
+  <SpellOf_BrandFitness.description>教会一名魔像师铭刻体魄烙印所需的符印。</SpellOf_BrandFitness.description>
+  <SpellOf_BrandFitness.label>魔像师技能: 体魄烙印</SpellOf_BrandFitness.label>
+  <SpellOf_BrandProtection.comps.0.useLabel>阅读</SpellOf_BrandProtection.comps.0.useLabel>
+  <SpellOf_BrandProtection.description>教会一名魔像师铭刻守护烙印所需的符印。</SpellOf_BrandProtection.description>
+  <SpellOf_BrandProtection.label>魔像师技能: 守护烙印</SpellOf_BrandProtection.label>
+  <SpellOf_BrandSiphon.comps.0.useLabel>阅读</SpellOf_BrandSiphon.comps.0.useLabel>
+  <SpellOf_BrandSiphon.description>教会一名魔像师铭刻虹吸烙印所需的符印。</SpellOf_BrandSiphon.description>
+  <SpellOf_BrandSiphon.label>魔像师技能: 虹吸烙印</SpellOf_BrandSiphon.label>
+  <SpellOf_BrandVitality.comps.0.useLabel>阅读</SpellOf_BrandVitality.comps.0.useLabel>
+  <SpellOf_BrandVitality.description>教会一名魔像师铭刻活力烙印所需的符印。</SpellOf_BrandVitality.description>
+  <SpellOf_BrandVitality.label>魔像师技能: 活力烙印</SpellOf_BrandVitality.label>
+  <SpellOf_BriarPatch.comps.0.useLabel>阅读</SpellOf_BriarPatch.comps.0.useLabel>
+  <SpellOf_BriarPatch.description>教会一名德鲁伊如何快速催生出一片带刺藤蔓构成的障碍区。</SpellOf_BriarPatch.description>
+  <SpellOf_BriarPatch.label>德鲁伊技能: 荆棘丛生</SpellOf_BriarPatch.label>
+  <SpellOf_CauterizeWound.comps.0.useLabel>阅读</SpellOf_CauterizeWound.comps.0.useLabel>
+  <SpellOf_ChargeBattery.comps.0.useLabel>阅读</SpellOf_ChargeBattery.comps.0.useLabel>
+  <SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>阅读</SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>
+  <SpellOf_ConsumeCorpse_Mass.description>教会一名死灵法师如何扩展攥取死亡的范围，同时吞噬区域内的多具尸体。</SpellOf_ConsumeCorpse_Mass.description>
+  <SpellOf_ConsumeCorpse_Mass.label>死灵法师技能: 群体攥取死亡</SpellOf_ConsumeCorpse_Mass.label>
+  <SpellOf_Cooler.comps.0.useLabel>阅读</SpellOf_Cooler.comps.0.useLabel>
+  <SpellOf_DirtDevil.comps.0.useLabel>阅读</SpellOf_DirtDevil.comps.0.useLabel>
+  <SpellOf_DirtDevil.description>教会一名魔法师如何召唤一道自动搜寻并清理居住区内污物的旋风。</SpellOf_DirtDevil.description>
+  <SpellOf_DirtDevil.label>法师技能: 除尘旋风</SpellOf_DirtDevil.label>
+  <SpellOf_Discord.comps.0.useLabel>阅读</SpellOf_Discord.comps.0.useLabel>
+  <SpellOf_Discord.description>教会一名吟游诗人如何扰乱目标角色的精神和谐。</SpellOf_Discord.description>
+  <SpellOf_Discord.label>吟游诗人技能: 不谐杂音</SpellOf_Discord.label>
+  <SpellOf_DryGround.comps.0.useLabel>阅读</SpellOf_DryGround.comps.0.useLabel>
+  <SpellOf_EMP.comps.0.useLabel>阅读</SpellOf_EMP.comps.0.useLabel>
+  <SpellOf_Extinguish.comps.0.useLabel>阅读</SpellOf_Extinguish.comps.0.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.0.useLabel>阅读</SpellOf_EyeOfTheStorm.comps.0.useLabel>
+  <SpellOf_FadeEmotions.comps.0.useLabel>阅读</SpellOf_FadeEmotions.comps.0.useLabel>
+  <SpellOf_FadeEmotions.description>这张卷轴记载了共情者如何运用自身能力梳理负面记忆中的情绪，使目标角色放下执念、走出阴霾。</SpellOf_FadeEmotions.description>
+  <SpellOf_FadeEmotions.label>共情者技能: 淡化情绪</SpellOf_FadeEmotions.label>
+  <SpellOf_FertileLands.comps.0.useLabel>阅读</SpellOf_FertileLands.comps.0.useLabel>
+  <SpellOf_Firestorm.comps.0.useLabel>阅读</SpellOf_Firestorm.comps.0.useLabel>
+  <SpellOf_FoldReality.comps.0.useLabel>阅读</SpellOf_FoldReality.comps.0.useLabel>
+  <SpellOf_GuardianSpirit.comps.0.useLabel>阅读</SpellOf_GuardianSpirit.comps.0.useLabel>
+  <SpellOf_GuardianSpirit.description>教会一名萨满如何唤出自己的守护兽灵。</SpellOf_GuardianSpirit.description>
+  <SpellOf_GuardianSpirit.label>萨满技能: 守护兽灵</SpellOf_GuardianSpirit.label>
+  <SpellOf_Heal.comps.0.useLabel>阅读</SpellOf_Heal.comps.0.useLabel>
+  <SpellOf_HeatShield.comps.0.useLabel>阅读</SpellOf_HeatShield.comps.0.useLabel>
+  <SpellOf_HeatShield.description>教会一名火系魔法师如何构筑抵御高温与火焰的防护屏障。</SpellOf_HeatShield.description>
+  <SpellOf_HeatShield.label>火系技能: 隔热护盾</SpellOf_HeatShield.label>
+  <SpellOf_Heater.comps.0.useLabel>阅读</SpellOf_Heater.comps.0.useLabel>
+  <SpellOf_HolyWrath.comps.0.useLabel>阅读</SpellOf_HolyWrath.comps.0.useLabel>
+  <SpellOf_Ignite.comps.0.useLabel>阅读</SpellOf_Ignite.comps.0.useLabel>
+  <SpellOf_Ignite.description>教会一名魔法师如何在目标位置聚集高温并引燃火焰。</SpellOf_Ignite.description>
+  <SpellOf_Ignite.label>法师技能: 引燃术</SpellOf_Ignite.label>
+  <SpellOf_Invisibility.comps.0.useLabel>阅读</SpellOf_Invisibility.comps.0.useLabel>
+  <SpellOf_Invisibility.description>教会一名魔法师如何操控光线以进入隐形状态。</SpellOf_Invisibility.description>
+  <SpellOf_Invisibility.label>法师技能: 隐形术</SpellOf_Invisibility.label>
+  <SpellOf_LichForm.comps.0.useLabel>阅读</SpellOf_LichForm.comps.0.useLabel>
+  <SpellOf_LightningTrap.comps.0.useLabel>阅读</SpellOf_LightningTrap.comps.0.useLabel>
+  <SpellOf_LightningTrap.description>教会一名魔法师如何布置一座释放闪电束的魔法陷阱。</SpellOf_LightningTrap.description>
+  <SpellOf_LightningTrap.label>法师技能: 雷电陷阱</SpellOf_LightningTrap.label>
+  <SpellOf_LivingWall.comps.0.useLabel>阅读</SpellOf_LivingWall.comps.0.useLabel>
+  <SpellOf_LivingWall.description>教会一名魔像师如何赋予墙体自主意志以守护防线。</SpellOf_LivingWall.description>
+  <SpellOf_LivingWall.label>魔像师技能: 活化墙体</SpellOf_LivingWall.label>
+  <SpellOf_MageLight.comps.0.useLabel>阅读</SpellOf_MageLight.comps.0.useLabel>
+  <SpellOf_MageLight.description>教会一名魔法师如何创造一团小巧的照明光球。</SpellOf_MageLight.description>
+  <SpellOf_MageLight.label>法师技能: 法师之光</SpellOf_MageLight.label>
+  <SpellOf_MagicWardrobe.comps.0.useLabel>阅读</SpellOf_MagicWardrobe.comps.0.useLabel>
+  <SpellOf_MagicWardrobe.description>教会一名魔法师如何开辟一处次元口袋以存放一套备用装备。</SpellOf_MagicWardrobe.description>
+  <SpellOf_MagicWardrobe.label>法师技能: 魔法衣橱</SpellOf_MagicWardrobe.label>
+  <SpellOf_ManaShield.comps.0.useLabel>阅读</SpellOf_ManaShield.comps.0.useLabel>
+  <SpellOf_MechaniteReprogramming.comps.0.useLabel>阅读</SpellOf_MechaniteReprogramming.comps.0.useLabel>
+  <SpellOf_MechaniteReprogramming.description>教会一名科技法师如何重新编程纤维机械虫或感官机械虫，使其转化为强化宿主机能的助力。</SpellOf_MechaniteReprogramming.description>
+  <SpellOf_MechaniteReprogramming.label>科技法师技能: 机械重编程</SpellOf_MechaniteReprogramming.label>
+  <SpellOf_Meteor.comps.0.useLabel>阅读</SpellOf_Meteor.comps.0.useLabel>
+  <SpellOf_Meteor.description>教会一名地卜师如何召唤一颗巨大的陨石，将目标区域掩埋在岩石与碎砾之下。</SpellOf_Meteor.description>
+  <SpellOf_Meteor.label>地卜师技能: 陨石术</SpellOf_Meteor.label>
+  <SpellOf_OrbitalStrike.comps.0.useLabel>阅读</SpellOf_OrbitalStrike.comps.0.useLabel>
+  <SpellOf_OrbitalStrike.description>教会一名科技法师如何接入远古卫星与轨道武器系统，并引导其发动轨道打击。</SpellOf_OrbitalStrike.description>
+  <SpellOf_OrbitalStrike.label>科技法师技能: 轨道打击</SpellOf_OrbitalStrike.label>
+  <SpellOf_Overdrive.comps.0.useLabel>阅读</SpellOf_Overdrive.comps.0.useLabel>
+  <SpellOf_Overdrive.description>教会一名科技法师如何对机械、电力及自动装置进行超频或绕过安全限制，使其在短时间内以极高效率运转。</SpellOf_Overdrive.description>
+  <SpellOf_Overdrive.label>科技法师技能: 超载驱动</SpellOf_Overdrive.label>
+  <SpellOf_PowerNode.comps.0.useLabel>阅读</SpellOf_PowerNode.comps.0.useLabel>
+  <SpellOf_PsychicShock.comps.0.useLabel>阅读</SpellOf_PsychicShock.comps.0.useLabel>
+  <SpellOf_PsychicShock.description>教会一名术士如何运用灵能力量释放强烈的心灵震击，压垮目标并在附近角色之间引发震荡共鸣。</SpellOf_PsychicShock.description>
+  <SpellOf_PsychicShock.label>术士技能: 心灵震击</SpellOf_PsychicShock.label>
+  <SpellOf_Rain.comps.0.useLabel>阅读</SpellOf_Rain.comps.0.useLabel>
+  <SpellOf_Recall.comps.0.useLabel>阅读</SpellOf_Recall.comps.0.useLabel>
+  <SpellOf_Recall.description>教会一名时间法师如何将自身躯体回溯至过去的某个状态。</SpellOf_Recall.description>
+  <SpellOf_Recall.label>时间法师技能: 时间回溯</SpellOf_Recall.label>
+  <SpellOf_RegrowLimb.comps.0.useLabel>阅读</SpellOf_RegrowLimb.comps.0.useLabel>
+  <SpellOf_Resurrection.comps.0.useLabel>阅读</SpellOf_Resurrection.comps.0.useLabel>
+  <SpellOf_Sabotage.comps.0.useLabel>阅读</SpellOf_Sabotage.comps.0.useLabel>
+  <SpellOf_Sabotage.description>教会一名科技法师如何在几乎任何机械系统中制造反馈回路，引发灾难性的故障。</SpellOf_Sabotage.description>
+  <SpellOf_Sabotage.label>科技法师技能: 机械破坏</SpellOf_Sabotage.label>
+  <SpellOf_Scorn.comps.0.useLabel>阅读</SpellOf_Scorn.comps.0.useLabel>
+  <SpellOf_Scorn.description>教会一名魅魔如何彻底宣泄恶魔之心深藏的恶意。</SpellOf_Scorn.description>
+  <SpellOf_Scorn.label>魅魔技能: 蔑视</SpellOf_Scorn.label>
+  <SpellOf_Shapeshift.comps.0.useLabel>阅读</SpellOf_Shapeshift.comps.0.useLabel>
+  <SpellOf_Shapeshift.description>教会一名附魔师如何在不迷失自我意识的前提下改变自身形态。</SpellOf_Shapeshift.description>
+  <SpellOf_Shapeshift.label>附魔师技能: 变形术</SpellOf_Shapeshift.label>
+  <SpellOf_ShieldOther.comps.0.useLabel>阅读</SpellOf_ShieldOther.comps.0.useLabel>
+  <SpellOf_ShieldOther.description>教会一名神圣系施法者（圣骑士、牧师等）如何为他人施加护盾以抵御伤害。</SpellOf_ShieldOther.description>
+  <SpellOf_ShieldOther.label>神圣技能: 庇护他人</SpellOf_ShieldOther.label>
+  <SpellOf_SiphonMana.comps.0.useLabel>阅读</SpellOf_SiphonMana.comps.0.useLabel>
+  <SpellOf_SmokeCloud.comps.0.useLabel>阅读</SpellOf_SmokeCloud.comps.0.useLabel>
+  <SpellOf_SnapFreeze.comps.0.useLabel>阅读</SpellOf_SnapFreeze.comps.0.useLabel>
+  <SpellOf_SnapFreeze.description>教会一名魔法师如何瞬间抽空目标区域的全部热量。</SpellOf_SnapFreeze.description>
+  <SpellOf_SnapFreeze.label>法师技能: 急速冻结</SpellOf_SnapFreeze.label>
+  <SpellOf_SpellMending.comps.0.useLabel>阅读</SpellOf_SpellMending.comps.0.useLabel>
+  <SpellOf_SpiritOfLight.comps.0.useLabel>阅读</SpellOf_SpiritOfLight.comps.0.useLabel>
+  <SpellOf_SpiritOfLight.description>教会一名光明法师如何召唤光之灵。</SpellOf_SpiritOfLight.description>
+  <SpellOf_SpiritOfLight.label>光明法师技能: 光之灵</SpellOf_SpiritOfLight.label>
+  <SpellOf_SummonMinion.comps.0.useLabel>阅读</SpellOf_SummonMinion.comps.0.useLabel>
+  <SpellOf_SummonPoppi.comps.0.useLabel>阅读</SpellOf_SummonPoppi.comps.0.useLabel>
+  <SpellOf_Sunlight.comps.0.useLabel>阅读</SpellOf_Sunlight.comps.0.useLabel>
+  <SpellOf_TechnoShield.comps.0.useLabel>阅读</SpellOf_TechnoShield.comps.0.useLabel>
+  <SpellOf_TechnoShield.description>教会一名科技法师如何在目标周围展开单向力场，既能偏转来袭投射物，又能提高向外射出投射物的初速。</SpellOf_TechnoShield.description>
+  <SpellOf_TechnoShield.label>科技法师技能: 动能护盾</SpellOf_TechnoShield.label>
+  <SpellOf_Teleport.comps.0.useLabel>阅读</SpellOf_Teleport.comps.0.useLabel>
+  <SpellOf_TransferMana.comps.0.useLabel>阅读</SpellOf_TransferMana.comps.0.useLabel>
+  <SpellOf_WetGround.comps.0.useLabel>阅读</SpellOf_WetGround.comps.0.useLabel>
+  <TM_60mmMortar_Base.description>60毫米迫击炮是一种单兵便携、可快速架设的曲射火力系统。由于整套系统较重，炮弹通常会分摊携带。该系统专为曲射支援设计，只有外行才会尝试用它进行直瞄射击——那样不仅准度极差，还会使炮手直接暴露在敌火之下。
+
+受限于炮管承压能力与发射药装药量，该系统的射程与火力均不及固定式重型迫击炮。</TM_60mmMortar_Base.description>
+  <TM_60mmMortar_Base.label>60毫米迫击炮管</TM_60mmMortar_Base.label>
+  <TM_AcademySeal.description>一扇受结界保护的大门。进入前需指派一名殖民者破译其封印；若中途被打断，破译进度会保留。大门及其周围的结界墙无法被摧毁，门后的敌人与战利品也不会重新刷新。</TM_AcademySeal.description>
+  <TM_AcademySeal.label>封印的学院大门</TM_AcademySeal.label>
+  <TM_AcademyWardWall.description>受学院结界庇护的承重墙体。其上的附魔使其免遭拆除与破坏。请通过封印的大门深入探索。</TM_AcademyWardWall.description>
+  <TM_AcademyWardWall.label>学院结界墙</TM_AcademyWardWall.label>
+  <TM_ActiveLightPod.label>光束舱</TM_ActiveLightPod.label>
+  <TM_Arcalleum.description>一种由钢铁、翡翠、白银和魔法原石熔炼而成的金属合金。其独特的成分赋予了它神秘的特性，既增强了弹性，又能让传导其中的魔法能量产生共鸣。这种合金的高弹性使其成为钝击防护的绝佳选择，但用于制造利刃武器则表现平平。奥术合金极难制造，需要一座能够将所有原料熔化并融合的锻炉。
+
+奥术合金不仅因其出色的防护性能而备受追捧，更因其能够重置任何技能冷却时间的特性而受到战士与魔法师的青睐。每穿戴1千克奥术合金装备，使用技能后立即重置冷却时间的概率便提高1%（最高50%）。</TM_Arcalleum.description>
+  <TM_Arcalleum.label>奥术合金</TM_Arcalleum.label>
+  <TM_Arcalleum.stuffProps.stuffAdjective>奥术合金</TM_Arcalleum.stuffProps.stuffAdjective>
+  <TM_ArcaneCapacitor.description>奥术电容器能够将法力以势能的形式储存起来，供魔法师日后取用。被指派了魔法工作的魔法师会为电容器充能，直至达到设定的储量上限；只有当魔法师自身法力高于最大值的90%时才会执行充能工作。
+
+当电容器内的法力比例超过魔法师的250%时，它会自动向范围内未征召的魔法师传输法力。处于征召状态的魔法师则会强制从电容器中汲取法力，直至电容器耗尽或自身法力达到90%以上。
+
+放电过程中会损耗部分法力。
+转换效率：71%</TM_ArcaneCapacitor.description>
+  <TM_ArcaneCapacitor.label>奥术电容器</TM_ArcaneCapacitor.label>
+  <TM_Artifact_BracersOfDefense.description>由硬化材料打造而成的护腕，使穿戴者能够格挡物理攻击。格挡概率为40%。
+
+附魔效果：
+魔法抗性 10%</TM_Artifact_BracersOfDefense.description>
+  <TM_Artifact_BracersOfDefense.label>防御护腕</TM_Artifact_BracersOfDefense.label>
+  <TM_Artifact_BracersOfDeflection.description>由反应式材料打造而成的护腕，使穿戴者能够格挡攻击并偏转投射物。格挡概率为30%，所有被格挡的攻击都会反弹向8格范围内的敌人。
+
+附魔效果：
+魔法抗性 10%</TM_Artifact_BracersOfDeflection.description>
+  <TM_Artifact_BracersOfDeflection.label>偏转护腕</TM_Artifact_BracersOfDeflection.label>
+  <TM_Artifact_BracersOfThePacifist.description>这对护腕外表看似只是裹着皮革的薄布，不起眼的外观下却蕴藏着惊人的力量。只有拒绝暴力的角色才能佩戴此物品。
+
+附魔效果：
+最大能量 +40%
+能量恢复 +40%
+魔法抗性 +50%
+奥术恢复 - 缩短从奥术虚弱中恢复所需的时间</TM_Artifact_BracersOfThePacifist.description>
+  <TM_Artifact_BracersOfThePacifist.label>和平主义者护腕</TM_Artifact_BracersOfThePacifist.label>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>使用 {0_label}</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.description>这枚神秘的碎片能够提取角色的武技或奥术天赋并将其转化为精华。碎片在使用后会被摧毁。
+
+*注意：此物品会完全移除角色的职业以及所有相关的技能与法术。在进行灵魂提取后，该角色可以学习其他职业。</TM_Artifact_ClassExtraction.description>
+  <TM_Artifact_ClassExtraction.label>灵魂提取碎片</TM_Artifact_ClassExtraction.label>
+  <TM_Artifact_ClassExtraction.li.useLabel>使用灵魂提取碎片</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_Gold.description>灌注了黄金精华的魔法指环。此指环可提升佩戴者的谈判能力。</TM_Artifact_Gold.description>
+  <TM_Artifact_Gold.label>威权指环</TM_Artifact_Gold.label>
+  <TM_Artifact_Granite.description>灌注了花岗岩精华的魔法指环。此指环可提升佩戴者的负重能力与操作能力。</TM_Artifact_Granite.description>
+  <TM_Artifact_Granite.label>勤劳指环</TM_Artifact_Granite.label>
+  <TM_Artifact_Iron.description>灌注了精铁精华的魔法吊坠。此吊坠可通过魔力提升佩戴者的防御力。</TM_Artifact_Iron.description>
+  <TM_Artifact_Iron.label>次级防护护符</TM_Artifact_Iron.label>
+  <TM_Artifact_Jade.description>灌注了翡翠精华的魔法指环。此指环可加快佩戴者从奥术虚弱中恢复的速度。</TM_Artifact_Jade.description>
+  <TM_Artifact_Jade.label>奥术恢复指环</TM_Artifact_Jade.label>
+  <TM_Artifact_Limestone.description>灌注了石灰岩精华的魔法吊坠。佩戴者可获得更敏锐的视力并能在黑暗中视物。此吊坠会散发柔和的微光。</TM_Artifact_Limestone.description>
+  <TM_Artifact_Limestone.label>猫眼吊坠</TM_Artifact_Limestone.label>
+  <TM_Artifact_Magicyte.description>灌注了魔法原石精华的魔法指环。此指环可加快学习速度。</TM_Artifact_Magicyte.description>
+  <TM_Artifact_Magicyte.label>知识指环</TM_Artifact_Magicyte.label>
+  <TM_Artifact_Marble.description>灌注了大理石精华的魔法吊坠。此吊坠可改善佩戴者的精神状态并提供心灵锚点，偶尔还能帮助佩戴者脱离精神崩溃状态。</TM_Artifact_Marble.description>
+  <TM_Artifact_Marble.label>护心吊坠</TM_Artifact_Marble.label>
+  <TM_Artifact_Medicine.description>这枚护符能改善佩戴者的健康状况，增强对疾病的免疫力并加快伤口愈合。</TM_Artifact_Medicine.description>
+  <TM_Artifact_Medicine.label>健康护符</TM_Artifact_Medicine.label>
+  <TM_Artifact_NecroticOrb.description>一件能够增幅维持亡灵所需死灵能量的神器。死灵宝珠的作用类似于蓄电池：当由维持着亡灵的角色装备时，它会像一名亡灵仆从那样从死灵法师身上汲取并储存能量，但同时会使维持所有亡灵的总消耗降低25%。当死灵法师自身能量耗尽时，宝珠便会释放储存的能量来继续维持亡灵。
+
+每名角色只能装备一颗宝珠。宝珠仅在由正在维持亡灵的角色装备时生效。</TM_Artifact_NecroticOrb.description>
+  <TM_Artifact_NecroticOrb.label>死灵宝珠</TM_Artifact_NecroticOrb.label>
+  <TM_Artifact_OrbOfConviction.description>信念宝珠又称“叛徒饰物”、“疯狂宝珠”或“窃心者”，是一件强大而危险的神器。当施法者将自身的信念与魔力注满宝珠后，便可将这份意志强加于他人。
+
+若施放成功，目标将立即加入施法者所在的派系，但会陷入心灵休克状态。
+
+唯有最强大的魔法师才能驾驭这件神器的力量，且即便如此也需付出沉重的代价。法术施放完毕后宝珠便会向内坍缩损毁，仅可使用一次。</TM_Artifact_OrbOfConviction.description>
+  <TM_Artifact_OrbOfConviction.label>信念宝珠</TM_Artifact_OrbOfConviction.label>
+  <TM_Artifact_OrbOfEternal.comps.1.useLabel>使用永恒宝珠</TM_Artifact_OrbOfEternal.comps.1.useLabel>
+  <TM_Artifact_OrbOfEternal.description>一团预先封存的一次性魔法能量，专为治愈创伤、再生残肢与根除疾病而炼制。这股治疗能量会自动锁定并治愈目标当前最为严重的一项健康病症。
+
+自古以来，魔法师、统治者与权贵阶层便利用永恒宝珠延年益寿。由于其炼制工艺被严密保守，这种宝珠极为珍贵而罕见。</TM_Artifact_OrbOfEternal.description>
+  <TM_Artifact_OrbOfEternal.label>永恒宝珠</TM_Artifact_OrbOfEternal.label>
+  <TM_Artifact_OrbOfEternal.li.useLabel>激活永恒宝珠</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_Artifact_OrbOfSouls.description>灵魂宝珠是一件强大而危险的神器。它无需外部能源，便能抽取拥有特性之人的灵魂。
+
+若抽取成功，灵魂宝珠会吸收目标身上的全部特性，而目标则会失去这些被吸收的特性。这一过程几乎必定致命。
+
+装满后的灵魂宝珠可用于将吸收的特性转移至另一名类人角色身上。</TM_Artifact_OrbOfSouls.description>
+  <TM_Artifact_OrbOfSouls.label>灵魂宝珠（空）</TM_Artifact_OrbOfSouls.label>
+  <TM_Artifact_OrbOfSouls_Full.description>灵魂宝珠是一件强大而危险的神器。这颗宝珠已吸收了灵魂特性，可用于将这些特性灌注到另一名类人角色身上。
+
+相互冲突的特性无法转移给目标角色。若目标角色已拥有超过7个特性，则每次灌注特性时有75%的概率随机替换掉一个原有特性。
+
+特性释放完毕后，宝珠便会向内坍缩并损毁。</TM_Artifact_OrbOfSouls_Full.description>
+  <TM_Artifact_OrbOfSouls_Full.label>灵魂宝珠（已充盈）</TM_Artifact_OrbOfSouls_Full.label>
+  <TM_Artifact_RingOfBlood.description>一枚镶嵌着暗色宝石的指环，深红与漆黑的暗流在石面下缓缓旋动。此类指环最初由一位远古血族创造，用于扩充鲜血储备，血法师也可借其储存血魔法之力。
+
+鲜血指环的威能取决于佩戴者的威名，并会随着每一名被击倒或杀死的人类而不断成长。</TM_Artifact_RingOfBlood.description>
+  <TM_Artifact_RingOfBlood.label>鲜血指环</TM_Artifact_RingOfBlood.label>
+  <TM_Artifact_RingOfEternalBlue.description>一枚仿佛脉动着柔和蓝光的指环。它能提升心灵敏感度，并与佩戴者自身的心灵敏感度产生共鸣。
+
+永恒湛蓝指环会按佩戴者的心灵敏感度比例提高灵能者的能量上限。</TM_Artifact_RingOfEternalBlue.description>
+  <TM_Artifact_RingOfEternalBlue.label>永恒湛蓝指环</TM_Artifact_RingOfEternalBlue.label>
+  <TM_Artifact_RingOfKeenIntellect.description>一枚能够拓展心智、提升思维敏锐度，但也会加重精神压力的指环。
+
+附魔效果：
+经验获取 +25%</TM_Artifact_RingOfKeenIntellect.description>
+  <TM_Artifact_RingOfKeenIntellect.label>敏锐才思指环</TM_Artifact_RingOfKeenIntellect.label>
+  <TM_Artifact_RingOfMalice.description>这枚指环散发着阴暗的气息，触手永远冰冷刺骨。恶意指环能够提高死亡骑士的基础怒恨值与最大怒恨上限。
+
+恶意指环的威能取决于佩戴者的威名，并会随着每一次承受或造成的创伤而不断成长。</TM_Artifact_RingOfMalice.description>
+  <TM_Artifact_RingOfMalice.label>恶意指环</TM_Artifact_RingOfMalice.label>
+  <TM_Artifact_Sandstone.description>灌注了砂岩精华的魔法吊坠。此吊坠可提升佩戴者的睡眠质量，并防止路过的人打扰其安眠。</TM_Artifact_Sandstone.description>
+  <TM_Artifact_Sandstone.label>安眠护符</TM_Artifact_Sandstone.label>
+  <TM_Artifact_Silver.description>灌注了白银精华的魔法吊坠。这件昂贵的神器被称为水银吊坠，据说能赋予佩戴者更敏捷的身手。</TM_Artifact_Silver.description>
+  <TM_Artifact_Silver.label>水银吊坠</TM_Artifact_Silver.label>
+  <TM_Artifact_Slate.description>灌注了板岩精华的魔法吊坠。这枚板岩修补吊坠会缓慢修复佩戴者身上所有已穿戴装备的耐久度。</TM_Artifact_Slate.description>
+  <TM_Artifact_Slate.label>修补吊坠</TM_Artifact_Slate.label>
+  <TM_Artifact_Steel.description>灌注了钢铁精华的魔法吊坠。此吊坠可通过魔力提升佩戴者的防御力。</TM_Artifact_Steel.description>
+  <TM_Artifact_Steel.label>防护护符</TM_Artifact_Steel.label>
+  <TM_Artifact_Wood.description>灌注了草木精华的魔法指环。佩戴者不会因复杂地形而减速，且在远行队中拥有更强的觅食能力。</TM_Artifact_Wood.description>
+  <TM_Artifact_Wood.label>寻路者指环</TM_Artifact_Wood.label>
+  <TM_BlazingPowerStaff.verbs.0.label>闪耀权杖</TM_BlazingPowerStaff.verbs.0.label>
+  <TM_CombatManual.description>一本记载了多种战斗技巧的手册。</TM_CombatManual.description>
+  <TM_CombatManual.label>战斗手册</TM_CombatManual.label>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>破甲碎裂</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_Decimation.description>一柄附着强力魔法的双手钉头锤，其重击足以撕裂任何被击中物质的内部结构。整把锤子宛如由整块金属浑然铸就，握柄处仅缠着朴素的皮革。锤头表面蚀刻着精细入微的符文，甚至透出几分精致感。握在手中时便能感受到其卓越的工艺——尽管分量沉重得令人敬畏，重心却异常平衡，挥舞起来扎实稳健。每一次打击都有概率使目标陷入脆弱状态，令其在后续攻击中承受更高伤害。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+40
+魔法抗性：+40%
+伤害加成：+30%
+命中时附加脆弱（50%）</TM_Decimation.description>
+  <TM_Decimation.label>湮灭重锤</TM_Decimation.label>
+  <TM_Decimation.li.enchantedAction.actionLabel>破甲碎裂</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_Decimation.tools.0.label>握柄</TM_Decimation.tools.0.label>
+  <TM_Decimation.tools.1.label>锤头</TM_Decimation.tools.1.label>
+  <TM_DefenderStaff.verbs.0.label>守护者权杖</TM_DefenderStaff.verbs.0.label>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>剧毒</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.description>一柄能够注入龙葵剧毒的致命短刃。恶魔之牙轻巧灵便、攻速极快，并能从锻造所用的材料属性中获益；不过它的基础伤害低于其他高阶武器。得益于独特的锻造工艺，它承载了数项强力附魔，可大幅增幅使用者的技艺。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+能量消耗：-10%
+技能冷却：-15%
+伤害加成：+25%
+命中时附加龙葵剧毒（20%）</TM_DemonFang.description>
+  <TM_DemonFang.label>恶魔之牙</TM_DemonFang.label>
+  <TM_DemonFang.li.enchantedAction.actionLabel>剧毒</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonFang.tools.0.label>尖端</TM_DemonFang.tools.0.label>
+  <TM_DemonFang.tools.1.label>刀刃</TM_DemonFang.tools.1.label>
+  <TM_DemonR.description>从地狱深渊释放而出的恶魔，会将肆无忌惮的恶意倾泻在途经的一切生灵身上。恶魔无法沟通也无法被奴役——要么将其毁灭，要么被其毁灭。</TM_DemonR.description>
+  <TM_DemonR.label>恶魔</TM_DemonR.label>
+  <TM_DemonR.meatLabel>恶魔血肉</TM_DemonR.meatLabel>
+  <TM_DemonR.race.meatLabel>恶魔血肉</TM_DemonR.race.meatLabel>
+  <TM_DemonR.tools.0.label>左爪</TM_DemonR.tools.0.label>
+  <TM_DemonR.tools.1.label>右爪</TM_DemonR.tools.1.label>
+  <TM_DemonR.tools.2.label>蹄</TM_DemonR.tools.2.label>
+  <TM_Demonhide.description>剥自恶魔身上的皮。这种材料异常坚韧，其微孔网状结构能够迅速散热，并比大多数非金属材料更有效地缓冲冲击。恶魔之血对魔法具有抗性，由恶魔皮革制成的皮料也吸收了部分魔法抗性。任何铭刻在恶魔皮革上的附魔都会得到天然强化。这种材料只有两个缺点：一是只能从恶魔尸骸上获取，因此既稀有又昂贵；二是它的保温隔热性能极差。</TM_Demonhide.description>
+  <TM_Demonhide.label>恶魔皮革</TM_Demonhide.label>
+  <TM_Demonhide.stuffProps.stuffAdjective>恶魔皮革</TM_Demonhide.stuffProps.stuffAdjective>
+  <TM_Demonscale.description>从恶魔躯体上撬下的鳞片，轻便且能对各类攻击提供全面的防护。恶魔鳞片是抵御魔法的天然屏障，也能极好地阻隔高温与火焰；身穿足够多恶魔鳞片护甲的战士甚至能免疫除最猛烈烈焰以外的一切火焰伤害。恶魔鳞片可以熔炼，由这种精炼金属锻造的武器是极佳的利刃兵器。铭刻在恶魔鳞片装备上的附魔会得到天然强化。</TM_Demonscale.description>
+  <TM_Demonscale.label>恶魔鳞片</TM_Demonscale.label>
+  <TM_Demonscale.stuffProps.stuffAdjective>恶魔鳞片</TM_Demonscale.stuffProps.stuffAdjective>
+  <TM_DimensionalManaPocket.description>次元法力囊能够储存巨量法力，并拥有广阔的法力分配覆盖范围，但在急需分配法力时的传输速度慢于奥术电容器。
+
+被指派了魔法工作的魔法师会向次元法力囊中注入法力，直至达到设定的储量上限；只有当魔法师自身法力高于最大值的90%时才会执行此工作。
+
+次元法力囊会向范围内法力低于40%的未征召角色以及法力低于80%的已征召魔法师补充法力。
+
+充能与放电过程中均会损耗部分法力。
+转换效率：80%</TM_DimensionalManaPocket.description>
+  <TM_DimensionalManaPocket.label>次元法力囊</TM_DimensionalManaPocket.label>
+  <TM_Dire_WolfR.description>成群结队游荡于北方荒原的恐狼，既不畏惧人类也不惧怕大地懒。它们生有剃刀般锋利的獠牙与钢丝般坚韧的皮毛，凶猛程度不亚于任何已知生物。恐狼常与古老神话相伴，据说与奥术力量有着独特的联系。</TM_Dire_WolfR.description>
+  <TM_Dire_WolfR.label>恐狼</TM_Dire_WolfR.label>
+  <TM_Dire_WolfR.meatLabel>狼肉</TM_Dire_WolfR.meatLabel>
+  <TM_Dire_WolfR.race.meatLabel>狼肉</TM_Dire_WolfR.race.meatLabel>
+  <TM_Dire_WolfR.tools.0.label>左爪</TM_Dire_WolfR.tools.0.label>
+  <TM_Dire_WolfR.tools.1.label>右爪</TM_Dire_WolfR.tools.1.label>
+  <TM_Dire_WolfR.tools.3.label>头部</TM_Dire_WolfR.tools.3.label>
+  <TM_DiscipleHood.description>这顶兜帽上绣有在门徒修行之路上寓意深远的符印与徽记，宛如一幅神圣工艺的画卷。每一针每一线都诉说着历经的试炼、收获的智慧，以及迈向更高悟境的漫漫征途。它不仅是遮蔽风雨的衣物，更是一道形而上的屏障，为门徒隔绝尘世的纷扰与杂念。
+
+门徒兜帽带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+25%
+能量恢复：+5%
+能量消耗：-5%
+职业经验获取：+10%
+魔法抗性：+15%</TM_DiscipleHood.description>
+  <TM_DiscipleHood.label>门徒兜帽</TM_DiscipleHood.label>
+  <TM_DiscipleRobe.description>虔诚门徒的标准装束——整套长袍配有各式口袋、行囊与束带，让穿戴者足以从容应对任何突发状况。身着门徒长袍之人尤为看重防护与应变能力。
+
+门徒长袍带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+20%
+能量恢复：+5%
+能量消耗：-5%
+职业经验获取：+10%
+魔法抗性：+30%</TM_DiscipleRobe.description>
+  <TM_DiscipleRobe.label>门徒长袍</TM_DiscipleRobe.label>
+  <TM_DragonSlayer.description>这件集精湛工艺与坚韧防护于一身的杰作，在装甲网衬之上层层叠覆精巧的甲片，提供无与伦比的防御力。闪亮的铆钉与凌厉的甲缘勾勒出宛如无畏战士沐浴在空灵烈焰中的纹路。千锤百炼于危难熔炉之中的屠龙板甲，象征着对遮天蔽日的覆鳞暴君与蹂躏大地的机械憎恶的不屈抗争。灌注其中的附魔能量散发着浩瀚魔威，宛如指路明灯——护佑身穿此甲的勇士在烈焰与利齿之间凯旋。
+
+屠龙板甲带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+30
+能量恢复：+20%
+技能冷却：-20%
+能量消耗：-20%
+魔法抗性：+30%
+技能伤害：+30%</TM_DragonSlayer.description>
+  <TM_DragonSlayer.label>屠龙板甲</TM_DragonSlayer.label>
+  <TM_DreamcatcherBuckskin.description>由缝合皮革拼制而成的鹿皮外衣，饰有兽骨信物并浸润着神秘能量。捕梦者鹿皮衣主要由部族秘术导师穿戴，象征着自然与灵界之间如梦似幻的联结。
+
+秘术施法者能从这套服饰的象征意涵中汲取额外力量：
+最大能量：+40
+职业经验获取：+30%
+魔法抗性：+25%</TM_DreamcatcherBuckskin.description>
+  <TM_DreamcatcherBuckskin.label>捕梦者鹿皮衣</TM_DreamcatcherBuckskin.label>
+  <TM_DreamcatcherCoronet.description>以兽皮拼制、顶端饰有雄伟鹿角冠冕的头饰。佩戴此冠标志着持有者作为部族精神领袖的地位。相传捕梦者礼装能让具有天赋的使用者透过灵魂动物的双眼审视自然。
+
+秘术施法者能从这件头饰的象征意涵中汲取额外力量：
+最大能量：+25
+职业经验获取：+20%
+魔法抗性：+20%</TM_DreamcatcherCoronet.description>
+  <TM_DreamcatcherCoronet.label>捕梦者鹿角冠</TM_DreamcatcherCoronet.label>
+  <TM_EStone_wonder.description>一块可供魔法师用来为物品灌注魔法能量的魔法宝石。这颗宝石嗡鸣着强烈的力量，可用于为物品注入魔法潜能，为所有附魔属性类别提供中等加成。</TM_EStone_wonder.description>
+  <TM_EStone_wonder.label>中型奇迹宝石</TM_EStone_wonder.label>
+  <TM_EStone_wonder.stuffProps.stuffAdjective>中型奇迹宝石</TM_EStone_wonder.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_major.description>一块可供魔法师用来为物品灌注魔法能量的魔法宝石。这颗宝石嗡鸣着强烈的力量，可用于为物品注入魔法潜能，为所有附魔属性类别提供大幅加成。</TM_EStone_wonder_major.description>
+  <TM_EStone_wonder_major.label>大型奇迹宝石</TM_EStone_wonder_major.label>
+  <TM_EStone_wonder_major.stuffProps.stuffAdjective>大型奇迹宝石</TM_EStone_wonder_major.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_minor.description>一块可供魔法师用来为物品灌注魔法能量的魔法宝石。这颗宝石嗡鸣着强烈的力量，可用于为物品注入魔法潜能，为所有附魔属性类别提供小幅加成。</TM_EStone_wonder_minor.description>
+  <TM_EStone_wonder_minor.label>小型奇迹宝石</TM_EStone_wonder_minor.label>
+  <TM_EStone_wonder_minor.stuffProps.stuffAdjective>小型奇迹宝石</TM_EStone_wonder_minor.stuffProps.stuffAdjective>
+  <TM_EarthTotem.description>饰有对称雕纹的萨满图腾，散发着厚重稳固的气息。它与大地的联结使其能够引发地震波，震慑并迟滞附近的敌人。</TM_EarthTotem.description>
+  <TM_EarthTotem.label>大地图腾</TM_EarthTotem.label>
+  <TM_Earth_ElementalR.meatLabel>元素尘埃</TM_Earth_ElementalR.meatLabel>
+  <TM_Earth_ElementalR.race.meatLabel>元素尘埃</TM_Earth_ElementalR.race.meatLabel>
+  <TM_ElementalRift_Defenders.description>由虚空行者开启的元素裂隙。</TM_ElementalRift_Defenders.description>
+  <TM_ElementalRift_Defenders.label>元素裂隙</TM_ElementalRift_Defenders.label>
+  <TM_ElephantBow.description>由大象獠牙制成的长弓。象牙内部经掏空处理以降低刚度与重量，并浸泡在魔法原石混合液中软化以增强韧性。与大弓相比，象牙弓在远距离射击的射程与精度上均有显著提升，只是操控难度略高。
+
+象牙弓上铭刻着轻度附魔，深受众多经验丰富的漫游者与猎人青睐。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+5
+能量恢复：+5%
+伤害加成：+10%
+技能冷却：-10%</TM_ElephantBow.description>
+  <TM_ElephantBow.label>象牙弓</TM_ElephantBow.label>
+  <TM_ElephantBow.tools.0.label>弓臂</TM_ElephantBow.tools.0.label>
+  <TM_ElephantBow.verbs.0.label>象牙弓</TM_ElephantBow.verbs.0.label>
+  <TM_ElephantSpear.description>采用大象獠牙打造的长矛，通常是部族首领或精锐猎手专属的身份象征。矛杆上铭刻着轻度附魔，可进一步强化使用者的战斗能力。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+10
+伤害加成：+10%
+魔法抗性：+20%</TM_ElephantSpear.description>
+  <TM_ElephantSpear.label>象牙长矛</TM_ElephantSpear.label>
+  <TM_ElephantSpear.tools.0.label>矛杆</TM_ElephantSpear.tools.0.label>
+  <TM_ElephantSpear.tools.1.label>矛尖</TM_ElephantSpear.tools.1.label>
+  <TM_ElephantSpear.tools.2.label>矛刃</TM_ElephantSpear.tools.2.label>
+  <TM_ElephantTusk.description>这根象牙被削磨成一柄适合近身搏斗的长猎刀，兼顾刺击与劈砍。刀柄缠有皮革并配有小型配重块以改善手感，轻巧的刀身使出刀极为迅捷；但较轻的分量与偏软的骨刃使其难以应对身披重甲的敌人。</TM_ElephantTusk.description>
+  <TM_ElephantTusk.label>象牙猎刀</TM_ElephantTusk.label>
+  <TM_ElephantTusk.tools.0.label>刀柄</TM_ElephantTusk.tools.0.label>
+  <TM_ElephantTusk.tools.1.label>刀尖</TM_ElephantTusk.tools.1.label>
+  <TM_ElephantTusk.tools.2.label>刀刃</TM_ElephantTusk.tools.2.label>
+  <TM_Faceless_Projectile.label>精神诱导投射物</TM_Faceless_Projectile.label>
+  <TM_FireWand.verbs.0.label>火焰法杖</TM_FireWand.verbs.0.label>
+  <TM_Fire_ElementalR.meatLabel>元素尘埃</TM_Fire_ElementalR.meatLabel>
+  <TM_Fire_ElementalR.race.meatLabel>元素尘埃</TM_Fire_ElementalR.race.meatLabel>
+  <TM_FleshGolem.description>由其他生物的血肉、骨骼与器官拼合而成，并通过生物工程与魔法赋予基础自主行动能力的魔像。</TM_FleshGolem.description>
+  <TM_FleshGolem.label>血肉魔像</TM_FleshGolem.label>
+  <TM_FleshGolem.tools.0.label>顶撞</TM_FleshGolem.tools.0.label>
+  <TM_FleshGolem.tools.1.label>獠牙</TM_FleshGolem.tools.1.label>
+  <TM_FleshGolem.tools.2.label>左拳</TM_FleshGolem.tools.2.label>
+  <TM_FleshGolem.tools.3.label>左护臂</TM_FleshGolem.tools.3.label>
+  <TM_FleshGolem.tools.4.label>左砍肉刀</TM_FleshGolem.tools.4.label>
+  <TM_FleshGolem.tools.5.label>右拳</TM_FleshGolem.tools.5.label>
+  <TM_FleshGolem.tools.6.label>右护臂</TM_FleshGolem.tools.6.label>
+  <TM_FleshGolem.tools.7.label>右砍肉刀</TM_FleshGolem.tools.7.label>
+  <TM_FleshGolem_Workstation.description>处于休眠状态的血肉魔像。血肉魔像是由有机物质拼合而成的双足造物，主要由已故生物的躯体部位构成。它是令人生畏的战斗单位，拥有多种攻击手段与强化杀伤力的技能。除搬运与清洁等基础工作外，血肉魔像还可利用加装的砍肉刀砍伐树木或收割作物。
+
+处于休眠状态时，可对魔像进行改装或升级。血肉魔像会缓慢自行恢复能量，为其投放鲜肉可加快充能速度。</TM_FleshGolem_Workstation.description>
+  <TM_FleshGolem_Workstation.label>休眠的血肉魔像</TM_FleshGolem_Workstation.label>
+  <TM_GiantSkeletonR.description>一具庞大无比的骷髅；这头憎恶造物要么由巨兽骸骨制成，要么由众多小型生物的骨骸拼合而成。它由死灵法术唤醒，体内寄宿着在世间游荡了无数岁月的复仇怨灵——久到只剩下对一切生灵单纯而执拗的憎恨。</TM_GiantSkeletonR.description>
+  <TM_GiantSkeletonR.label>巨型骷髅</TM_GiantSkeletonR.label>
+  <TM_GiantSkeletonR.tools.0.label>左拳</TM_GiantSkeletonR.tools.0.label>
+  <TM_GiantSkeletonR.tools.1.label>右拳</TM_GiantSkeletonR.tools.1.label>
+  <TM_GiantSkeletonR.tools.2.label>牙齿</TM_GiantSkeletonR.tools.2.label>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>激励</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.description>一柄为应对各类强敌而设计的单手战槌。荣耀战槌的锤首一端呈锯齿状钝面，可将挥击的力量集中于数个受力点；另一端则由弯曲如利爪的破甲尖刺平衡配重，专门用于刺穿厚重护甲。荣耀战槌因其附魔而得名——它能在战斗中赋予持有者强力的激励祝福。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+20
+魔法抗性：+20%
+伤害加成：+10%
+命中时触发激励（15%）</TM_GloryMaul.description>
+  <TM_GloryMaul.label>荣耀战槌</TM_GloryMaul.label>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>激励</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GloryMaul.tools.0.label>钩爪尖刺</TM_GloryMaul.tools.0.label>
+  <TM_GloryMaul.tools.1.label>锤首</TM_GloryMaul.tools.1.label>
+  <TM_GraniteGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_GraniteGolem.description>
+  <TM_GraniteGolem.label>花岗岩魔像</TM_GraniteGolem.label>
+  <TM_GraniteGolem.tools.0.label>猛砸</TM_GraniteGolem.tools.0.label>
+  <TM_GraniteGolem.tools.1.label>左拳</TM_GraniteGolem.tools.1.label>
+  <TM_GraniteGolem.tools.2.label>右拳</TM_GraniteGolem.tools.2.label>
+  <TM_GreaterEarth_ElementalR.meatLabel>元素尘埃</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_GreaterEarth_ElementalR.race.meatLabel>元素尘埃</TM_GreaterEarth_ElementalR.race.meatLabel>
+  <TM_GreaterFire_ElementalR.meatLabel>元素尘埃</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.race.meatLabel>元素尘埃</TM_GreaterFire_ElementalR.race.meatLabel>
+  <TM_GreaterMinionR.meatLabel>神秘肉块</TM_GreaterMinionR.meatLabel>
+  <TM_GreaterMinionR.race.meatLabel>神秘肉块</TM_GreaterMinionR.race.meatLabel>
+  <TM_GreaterWind_ElementalR.meatLabel>元素尘埃</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_GreaterWind_ElementalR.race.meatLabel>元素尘埃</TM_GreaterWind_ElementalR.race.meatLabel>
+  <TM_Greater_SentinelR.description>这块曾经毫无生命的岩石如今正凶猛地守卫着自己的领地。原本看似与巨石融为一体的四肢如今已能活动自如……肆意撕裂大地与血肉。</TM_Greater_SentinelR.description>
+  <TM_Greater_SentinelR.label>大型石像哨卫</TM_Greater_SentinelR.label>
+  <TM_Greater_SentinelR.meatLabel>碎石</TM_Greater_SentinelR.meatLabel>
+  <TM_Greater_SentinelR.race.meatLabel>碎石</TM_Greater_SentinelR.race.meatLabel>
+  <TM_Greater_SentinelR.tools.0.label>利爪</TM_Greater_SentinelR.tools.0.label>
+  <TM_Greater_SentinelR.tools.1.label>利齿</TM_Greater_SentinelR.tools.1.label>
+  <TM_Grimoire.description>一本揭示魔法奥秘的典籍。这些书卷能帮助读者驾驭奥术之力。</TM_Grimoire.description>
+  <TM_Grimoire.label>魔典</TM_Grimoire.label>
+  <TM_Hail.label>冰雹</TM_Hail.label>
+  <TM_HealingTotem.description>饰有流畅相生纹样的萨满图腾。治疗图腾能够吸引友善的灵体，为附近的盟友恢复活力与健康。</TM_HealingTotem.description>
+  <TM_HealingTotem.label>治疗图腾</TM_HealingTotem.label>
+  <TM_HollowGolem.description>由凝聚的魔力与奥术催化剂制成的魔像。包裹中空魔像的铠甲将魔力核心锚定于实体空间并保护其结构完整。中空魔像能够驾驭海量魔法能量以应对多种用途，是迄今研制出的通用性最强的魔像之一。它会像寄生魔棘一样从大气中吸收魔法能量，其造成的环境法力衰减相当于10株寄生魔棘。</TM_HollowGolem.description>
+  <TM_HollowGolem.label>中空魔像</TM_HollowGolem.label>
+  <TM_HollowGolem.tools.0.label>利爪</TM_HollowGolem.tools.0.label>
+  <TM_HollowGolem.tools.1.label>凋零之触</TM_HollowGolem.tools.1.label>
+  <TM_HollowGolem.tools.2.label>中空战斧</TM_HollowGolem.tools.2.label>
+  <TM_HollowGolem.tools.3.label>中空法杖</TM_HollowGolem.tools.3.label>
+  <TM_HollowGolem.verbs.0.label>炽耀能量</TM_HollowGolem.verbs.0.label>
+  <TM_HollowGolem.verbs.1.label>燃烧之箭</TM_HollowGolem.verbs.1.label>
+  <TM_HollowGolem.verbs.2.label>寒冰碎片</TM_HollowGolem.verbs.2.label>
+  <TM_HollowGolem.verbs.3.label>暗影箭</TM_HollowGolem.verbs.3.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>暗影箭</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>燃烧之箭</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>寒冰碎片</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>炽耀能量</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+  <TM_HollowGolem_Workstation.description>处于休眠状态的中空魔像。中空魔像由凝聚的法力核心与束缚、保护它的多件铠甲组成；在休眠状态下，它看起来就像一副空荡荡的全身铠甲。这种魔像会汲取环境中的法力作为动力，从而导致附近魔法师的法力恢复速度下降，甚至变为负值；该削减效果会与在场魔法师及寄生魔棘的影响叠加。除搬运与清洁等基础工作外，中空魔像还可加装组件以提供照明、加快研究速度以及充当迫击炮系统。作为由活化法力构成的造物，它们能够驾驭多种形态的魔法能量，而不受凡人躯体的脆弱所限。
+
+处于休眠状态时，可对魔像进行改装或升级。中空魔像会缓慢自行恢复能量，也可开启设置由附近的魔法师为其注入法力。</TM_HollowGolem_Workstation.description>
+  <TM_HollowGolem_Workstation.label>休眠的中空魔像</TM_HollowGolem_Workstation.label>
+  <TM_HoodOfProtection.description>一顶简洁的兜帽，可同时提升魔法与物理防护能力。在织造兜帽前先向布料中灌注附魔的工艺，使其能够获得更出色的附魔加成效果。
+
+庇护兜帽带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+魔法抗性：+10%</TM_HoodOfProtection.description>
+  <TM_HoodOfProtection.label>庇护兜帽</TM_HoodOfProtection.label>
+  <TM_IceWand.verbs.0.label>冰霜法杖</TM_IceWand.verbs.0.label>
+  <TM_LesserDemonR.description>从地狱深渊释放而出的次级恶魔，会将肆无忌惮的恶意倾泻在途经的一切生灵身上。恶魔无法沟通也无法被奴役——要么将其毁灭，要么被其毁灭。</TM_LesserDemonR.description>
+  <TM_LesserDemonR.label>次级恶魔</TM_LesserDemonR.label>
+  <TM_LesserDemonR.meatLabel>恶魔血肉</TM_LesserDemonR.meatLabel>
+  <TM_LesserDemonR.race.meatLabel>恶魔血肉</TM_LesserDemonR.race.meatLabel>
+  <TM_LesserDemonR.tools.0.label>左爪</TM_LesserDemonR.tools.0.label>
+  <TM_LesserDemonR.tools.1.label>右爪</TM_LesserDemonR.tools.1.label>
+  <TM_LesserDemonR.tools.2.label>蹄</TM_LesserDemonR.tools.2.label>
+  <TM_LesserEarth_ElementalR.meatLabel>元素尘埃</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_LesserEarth_ElementalR.race.meatLabel>元素尘埃</TM_LesserEarth_ElementalR.race.meatLabel>
+  <TM_LesserFire_ElementalR.meatLabel>元素尘埃</TM_LesserFire_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.race.meatLabel>元素尘埃</TM_LesserFire_ElementalR.race.meatLabel>
+  <TM_LesserWind_ElementalR.meatLabel>元素尘埃</TM_LesserWind_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.race.meatLabel>元素尘埃</TM_LesserWind_ElementalR.race.meatLabel>
+  <TM_Lesser_SentinelR.description>这块曾经毫无生命的岩石如今正凶猛地守卫着自己的领地。原本看似与巨石融为一体的四肢如今已能活动自如……肆意撕裂大地与血肉。</TM_Lesser_SentinelR.description>
+  <TM_Lesser_SentinelR.label>小型石像哨卫</TM_Lesser_SentinelR.label>
+  <TM_Lesser_SentinelR.meatLabel>碎石</TM_Lesser_SentinelR.meatLabel>
+  <TM_Lesser_SentinelR.race.meatLabel>碎石</TM_Lesser_SentinelR.race.meatLabel>
+  <TM_Lesser_SentinelR.tools.0.label>利爪</TM_Lesser_SentinelR.tools.0.label>
+  <TM_Lesser_SentinelR.tools.1.label>利齿</TM_Lesser_SentinelR.tools.1.label>
+  <TM_LightPod.description>沿着一道光束进行远距传送。</TM_LightPod.description>
+  <TM_LightPod.label>光束通道</TM_LightPod.label>
+  <TM_LightPodIncoming.label>光束（降落）</TM_LightPodIncoming.label>
+  <TM_LightPodLeaving.label>光束（升空）</TM_LightPodLeaving.label>
+  <TM_LightningTotem.description>雕满繁复奇异花纹的萨满图腾，周身跃动着狂暴的元素闪电。</TM_LightningTotem.description>
+  <TM_LightningTotem.label>闪电图腾</TM_LightningTotem.label>
+  <TM_LightningWand.verbs.0.label>雷霆法杖</TM_LightningWand.verbs.0.label>
+  <TM_LimestoneGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_LimestoneGolem.description>
+  <TM_LimestoneGolem.label>石灰岩魔像</TM_LimestoneGolem.label>
+  <TM_LimestoneGolem.tools.0.label>猛砸</TM_LimestoneGolem.tools.0.label>
+  <TM_LimestoneGolem.tools.1.label>左拳</TM_LimestoneGolem.tools.1.label>
+  <TM_LimestoneGolem.tools.2.label>右拳</TM_LimestoneGolem.tools.2.label>
+  <TM_MageLightTD.description>由魔法师创造的光源。</TM_MageLightTD.description>
+  <TM_MageLightTD.label>法师之光</TM_MageLightTD.label>
+  <TM_MageTowerEntrance.description>连接高塔各层、受结界保护的通道。可通过它前往其他楼层或运送物资。无法拆除。</TM_MageTowerEntrance.description>
+  <TM_MageTowerEntrance.label>法师塔入口</TM_MageTowerEntrance.label>
+  <TM_MageTowerExit.description>通往上一层或庭院的通道。可通过其通行菜单携带人员与物资。</TM_MageTowerExit.description>
+  <TM_MageTowerExit.label>返回阶梯</TM_MageTowerExit.label>
+  <TM_MageTowerLibraryStair.description>连接高塔各层、受结界保护的通道。可通过它前往其他楼层或运送物资。无法拆除。</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerLibraryStair.label>封印的图书馆阶梯</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerServiceStair.description>档案揭示了一条通往厨房的通道。两名敌对的石像仆役仍在守卫仆役层。进入前请做好准备；返回通道仍保持开启。</TM_MageTowerServiceStair.description>
+  <TM_MageTowerServiceStair.label>仆役层阶梯</TM_MageTowerServiceStair.label>
+  <TM_MagicArtifact_MagicEssence.comps.0.useLabel>使用 {0_label}</TM_MagicArtifact_MagicEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MagicEssence.description>纯粹魔法技艺的精华。吸收此精华可获得奥术经验。</TM_MagicArtifact_MagicEssence.description>
+  <TM_MagicArtifact_MagicEssence.label>魔法精华</TM_MagicArtifact_MagicEssence.label>
+  <TM_MagicArtifact_MightEssence.comps.0.useLabel>使用 {0_label}</TM_MagicArtifact_MightEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MightEssence.description>纯粹武技的精华。吸收此精华可获得武技经验。</TM_MagicArtifact_MightEssence.description>
+  <TM_MagicArtifact_MightEssence.label>武技精华</TM_MagicArtifact_MightEssence.label>
+  <TM_MaharalGolem.description>由塑形石料外裹皮革制成的魔像。</TM_MaharalGolem.description>
+  <TM_MaharalGolem.label>玛哈拉尔魔像</TM_MaharalGolem.label>
+  <TM_MaharalGolem.tools.0.label>左拳</TM_MaharalGolem.tools.0.label>
+  <TM_MaharalGolem.tools.1.label>右拳</TM_MaharalGolem.tools.1.label>
+  <TM_MaharalGolem_Workstation.description>玛哈拉尔魔像运用了魔像术的基础原理，是以皮革包裹黏土制成的简易构装体，能够承担基础劳作与防卫任务。在休眠形态下，经过强化的玛哈拉尔魔像可以散发少量热量与能量。
+
+处于休眠状态时，可对魔像进行改装或升级。玛哈拉尔魔像会缓慢自行恢复能量。激活此魔像最多需要5秒。</TM_MaharalGolem_Workstation.description>
+  <TM_MaharalGolem_Workstation.label>休眠的玛哈拉尔魔像</TM_MaharalGolem_Workstation.label>
+  <TM_Manaweave.description>魔纹布是一种融合了魔法原石并精心织入奥术符文的布料。魔纹布继承了普通布料的诸多物理特性，同时对物理冲击具备额外的反应缓冲能力。这种织物最独特之处在于它能作为法力导体，增强附魔效果，并天然提供对光明与黑暗魔法的防护。
+
+制作这种材料极其困难且耗费心力，唯有天资卓越且学识渊博的魔法师才能织造。</TM_Manaweave.description>
+  <TM_Manaweave.label>魔纹布</TM_Manaweave.label>
+  <TM_Manaweave.stuffProps.stuffAdjective>魔纹布</TM_Manaweave.stuffProps.stuffAdjective>
+  <TM_MantleOfProtection.description>一件宽松的斗篷式外衣，穿在其他衣物之外以提供抵御恶劣天气与各类危险的额外防护。庇护披风中注入了护卫符文以进一步强化防御；在制作过程中将奥术宝石织入布料的独特工艺，赋予了它无与伦比的附魔承载效果。
+
+此披风带有魔法附魔，可为受训的魔法师提供额外加成：
+职业经验获取：+20%
+魔法抗性：+30%</TM_MantleOfProtection.description>
+  <TM_MantleOfProtection.label>庇护披风</TM_MantleOfProtection.label>
+  <TM_MarbleGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_MarbleGolem.description>
+  <TM_MarbleGolem.label>大理石魔像</TM_MarbleGolem.label>
+  <TM_MarbleGolem.tools.0.label>猛砸</TM_MarbleGolem.tools.0.label>
+  <TM_MarbleGolem.tools.1.label>左拳</TM_MarbleGolem.tools.1.label>
+  <TM_MarbleGolem.tools.2.label>右拳</TM_MarbleGolem.tools.2.label>
+  <TM_MechaGolem.description>由原材料锻造而成，通过电路与魔法的结合获得基础自主行动能力的魔像。</TM_MechaGolem.description>
+  <TM_MechaGolem.label>机甲魔像</TM_MechaGolem.label>
+  <TM_MechaGolem.tools.0.label>躯体冲撞</TM_MechaGolem.tools.0.label>
+  <TM_MechaGolem.tools.1.label>左拳</TM_MechaGolem.tools.1.label>
+  <TM_MechaGolem.tools.2.label>机甲战斧</TM_MechaGolem.tools.2.label>
+  <TM_MechaGolem.tools.3.label>机甲长剑</TM_MechaGolem.tools.3.label>
+  <TM_MechaGolem.tools.4.label>右拳</TM_MechaGolem.tools.4.label>
+  <TM_MechaGolem.tools.5.label>机甲战锤</TM_MechaGolem.tools.5.label>
+  <TM_MechaGolem_Workstation.description>处于休眠状态的机甲魔像。机甲魔像将工业工程学与魔法特性相结合，赋予机械构装体自主行动的能力。这种魔像可接入现有电网以加快充能速度。除搬运与清洁等基础工作外，机甲魔像还可装备采矿激光器，快速钻探可开采的岩层。其武备融合了工业级与常规武器及护甲。
+
+处于休眠状态时，可对魔像进行改装或升级。机甲魔像会缓慢自行恢复能量，接入电源可加快充能速度；当电网电力不足时，魔像也可反过来向电网供电。</TM_MechaGolem_Workstation.description>
+  <TM_MechaGolem_Workstation.label>休眠的机甲魔像</TM_MechaGolem_Workstation.label>
+  <TM_Meteorite.label>陨石</TM_Meteorite.label>
+  <TM_Meteorite_I.label>陨石</TM_Meteorite_I.label>
+  <TM_Meteorite_II.label>陨石</TM_Meteorite_II.label>
+  <TM_Meteorite_III.label>陨石</TM_Meteorite_III.label>
+  <TM_MinionR.meatLabel>神秘肉块</TM_MinionR.meatLabel>
+  <TM_MinionR.race.meatLabel>神秘肉块</TM_MinionR.race.meatLabel>
+  <TM_Necromancer_Body.description>这套幽暗诡秘的法袍以阴森而典雅的工艺织就，将骸骨纹饰与暗影附魔融为一体，既能提供防护，又可作为引导死灵法师亵渎之力的媒介。夺魂者裹尸袍彰显着死灵法师对死亡之力的掌控，在其拨弄生死界限之时为其披上一层不祥的威压光环。虽然任何人皆可穿戴此袍，但其独特属性可大幅增强死灵法师对亡灵仆从的统御。
+
+死灵法师能从这件暗黑法袍的象征意涵中汲取额外力量：
+最大能量：+40
+能量恢复：+30%
+奥术强度：+30%
+
+亡灵帷幕：使该死灵法师维持亡灵的法力消耗降低30%，并使附近亡灵的移动速度与攻击威力提高15%</TM_Necromancer_Body.description>
+  <TM_Necromancer_Body.label>夺魂者裹尸袍</TM_Necromancer_Body.label>
+  <TM_Necromancer_Hood.description>这件不祥的头饰由暗影织物编织并灌注了黑暗附魔，将死灵法师的面容深藏于布料与白骨构成的帷幕之下。夺魂者风帽不仅能遮挡窥探的视线，更是死灵法师与冥界交感共鸣的象征。其阴森的气息与诡谲的造型，格外契合那些驾驭亡灵之力、践行死灵法术的人。
+
+死灵法师能从这件物品的象征意涵中汲取额外力量：
+最大能量：+20
+能量恢复：+5%
+
+亡灵帷幕：使该死灵法师维持亡灵的法力消耗降低20%，并使附近亡灵的移动速度与攻击威力提高10%</TM_Necromancer_Hood.description>
+  <TM_Necromancer_Hood.label>夺魂者风帽</TM_Necromancer_Hood.label>
+  <TM_Necromancer_Mask.description>这副令人心悸的面具以诡异而典雅的手法打造，融合了幽暗材质与奥术符文，将死灵法师的面容掩藏在阴魂不散的假面之后。其阴森的气息与险恶的造型，格外契合那些驾驭不死之力、行走于死灵秘术之路的人。
+
+死灵法师能从这件物品的象征意涵中汲取额外力量：
+最大能量：+10
+能量恢复：+5%
+
+亡灵帷幕：使该死灵法师维持亡灵的法力消耗降低10%，并使附近亡灵的移动速度与攻击威力提高5%</TM_Necromancer_Mask.description>
+  <TM_Necromancer_Mask.label>夺魂者面具</TM_Necromancer_Mask.label>
+  <TM_PistolSpec_Base0.description>专精射手手中的手枪。</TM_PistolSpec_Base0.description>
+  <TM_PistolSpec_Base0.label>手枪专精武器</TM_PistolSpec_Base0.label>
+  <TM_PistolSpec_Base0.tools.0.label>枪托猛击</TM_PistolSpec_Base0.tools.0.label>
+  <TM_PistolSpec_Base0.verbs.0.label>手枪专精武器</TM_PistolSpec_Base0.verbs.0.label>
+  <TM_PistolSpec_Base1.description>专精射手手中的手枪。</TM_PistolSpec_Base1.description>
+  <TM_PistolSpec_Base1.label>手枪专精武器</TM_PistolSpec_Base1.label>
+  <TM_PistolSpec_Base1.tools.0.label>枪托猛击</TM_PistolSpec_Base1.tools.0.label>
+  <TM_PistolSpec_Base1.verbs.0.label>手枪专精武器</TM_PistolSpec_Base1.verbs.0.label>
+  <TM_PistolSpec_Base10.description>专精射手手中的手枪。</TM_PistolSpec_Base10.description>
+  <TM_PistolSpec_Base10.label>手枪专精武器</TM_PistolSpec_Base10.label>
+  <TM_PistolSpec_Base10.tools.0.label>枪托猛击</TM_PistolSpec_Base10.tools.0.label>
+  <TM_PistolSpec_Base10.verbs.0.label>手枪专精武器</TM_PistolSpec_Base10.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base11.description>专精射手手中的手枪。</TM_PistolSpec_Base11.description>
+  <TM_PistolSpec_Base11.label>手枪专精武器</TM_PistolSpec_Base11.label>
+  <TM_PistolSpec_Base11.tools.0.label>枪托猛击</TM_PistolSpec_Base11.tools.0.label>
+  <TM_PistolSpec_Base11.verbs.0.label>手枪专精武器</TM_PistolSpec_Base11.verbs.0.label>
+  <TM_PistolSpec_Base11.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base12.description>专精射手手中的手枪。</TM_PistolSpec_Base12.description>
+  <TM_PistolSpec_Base12.label>手枪专精武器</TM_PistolSpec_Base12.label>
+  <TM_PistolSpec_Base12.tools.0.label>枪托猛击</TM_PistolSpec_Base12.tools.0.label>
+  <TM_PistolSpec_Base12.verbs.0.label>手枪专精武器</TM_PistolSpec_Base12.verbs.0.label>
+  <TM_PistolSpec_Base12.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base13.description>专精射手手中的手枪。</TM_PistolSpec_Base13.description>
+  <TM_PistolSpec_Base13.label>手枪专精武器</TM_PistolSpec_Base13.label>
+  <TM_PistolSpec_Base13.tools.0.label>枪托猛击</TM_PistolSpec_Base13.tools.0.label>
+  <TM_PistolSpec_Base13.verbs.0.label>手枪专精武器</TM_PistolSpec_Base13.verbs.0.label>
+  <TM_PistolSpec_Base13.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base14.description>专精射手手中的手枪。</TM_PistolSpec_Base14.description>
+  <TM_PistolSpec_Base14.label>手枪专精武器</TM_PistolSpec_Base14.label>
+  <TM_PistolSpec_Base14.tools.0.label>枪托猛击</TM_PistolSpec_Base14.tools.0.label>
+  <TM_PistolSpec_Base14.verbs.0.label>手枪专精武器</TM_PistolSpec_Base14.verbs.0.label>
+  <TM_PistolSpec_Base14.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base15.description>专精射手手中的手枪。</TM_PistolSpec_Base15.description>
+  <TM_PistolSpec_Base15.label>手枪专精武器</TM_PistolSpec_Base15.label>
+  <TM_PistolSpec_Base15.tools.0.label>枪托猛击</TM_PistolSpec_Base15.tools.0.label>
+  <TM_PistolSpec_Base15.verbs.0.label>手枪专精武器</TM_PistolSpec_Base15.verbs.0.label>
+  <TM_PistolSpec_Base15.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base16.description>专精射手手中的手枪。</TM_PistolSpec_Base16.description>
+  <TM_PistolSpec_Base16.label>手枪专精武器</TM_PistolSpec_Base16.label>
+  <TM_PistolSpec_Base16.tools.0.label>枪托猛击</TM_PistolSpec_Base16.tools.0.label>
+  <TM_PistolSpec_Base16.verbs.0.label>手枪专精武器</TM_PistolSpec_Base16.verbs.0.label>
+  <TM_PistolSpec_Base16.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base17.description>专精射手手中的手枪。</TM_PistolSpec_Base17.description>
+  <TM_PistolSpec_Base17.label>手枪专精武器</TM_PistolSpec_Base17.label>
+  <TM_PistolSpec_Base17.tools.0.label>枪托猛击</TM_PistolSpec_Base17.tools.0.label>
+  <TM_PistolSpec_Base17.verbs.0.label>手枪专精武器</TM_PistolSpec_Base17.verbs.0.label>
+  <TM_PistolSpec_Base17.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base18.description>专精射手手中的手枪。</TM_PistolSpec_Base18.description>
+  <TM_PistolSpec_Base18.label>手枪专精武器</TM_PistolSpec_Base18.label>
+  <TM_PistolSpec_Base18.tools.0.label>枪托猛击</TM_PistolSpec_Base18.tools.0.label>
+  <TM_PistolSpec_Base18.verbs.0.label>手枪专精武器</TM_PistolSpec_Base18.verbs.0.label>
+  <TM_PistolSpec_Base18.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base19.description>专精射手手中的手枪。</TM_PistolSpec_Base19.description>
+  <TM_PistolSpec_Base19.label>手枪专精武器</TM_PistolSpec_Base19.label>
+  <TM_PistolSpec_Base19.tools.0.label>枪托猛击</TM_PistolSpec_Base19.tools.0.label>
+  <TM_PistolSpec_Base19.verbs.0.label>手枪专精武器</TM_PistolSpec_Base19.verbs.0.label>
+  <TM_PistolSpec_Base19.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base2.description>专精射手手中的手枪。</TM_PistolSpec_Base2.description>
+  <TM_PistolSpec_Base2.label>手枪专精武器</TM_PistolSpec_Base2.label>
+  <TM_PistolSpec_Base2.tools.0.label>枪托猛击</TM_PistolSpec_Base2.tools.0.label>
+  <TM_PistolSpec_Base2.verbs.0.label>手枪专精武器</TM_PistolSpec_Base2.verbs.0.label>
+  <TM_PistolSpec_Base2.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base3.description>专精射手手中的手枪。</TM_PistolSpec_Base3.description>
+  <TM_PistolSpec_Base3.label>手枪专精武器</TM_PistolSpec_Base3.label>
+  <TM_PistolSpec_Base3.tools.0.label>枪托猛击</TM_PistolSpec_Base3.tools.0.label>
+  <TM_PistolSpec_Base3.verbs.0.label>手枪专精武器</TM_PistolSpec_Base3.verbs.0.label>
+  <TM_PistolSpec_Base3.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base4.description>专精射手手中的手枪。</TM_PistolSpec_Base4.description>
+  <TM_PistolSpec_Base4.label>手枪专精武器</TM_PistolSpec_Base4.label>
+  <TM_PistolSpec_Base4.tools.0.label>枪托猛击</TM_PistolSpec_Base4.tools.0.label>
+  <TM_PistolSpec_Base4.verbs.0.label>手枪专精武器</TM_PistolSpec_Base4.verbs.0.label>
+  <TM_PistolSpec_Base4.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base5.description>专精射手手中的手枪。</TM_PistolSpec_Base5.description>
+  <TM_PistolSpec_Base5.label>手枪专精武器</TM_PistolSpec_Base5.label>
+  <TM_PistolSpec_Base5.tools.0.label>枪托猛击</TM_PistolSpec_Base5.tools.0.label>
+  <TM_PistolSpec_Base5.verbs.0.label>手枪专精武器</TM_PistolSpec_Base5.verbs.0.label>
+  <TM_PistolSpec_Base5.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base6.description>专精射手手中的手枪。</TM_PistolSpec_Base6.description>
+  <TM_PistolSpec_Base6.label>手枪专精武器</TM_PistolSpec_Base6.label>
+  <TM_PistolSpec_Base6.tools.0.label>枪托猛击</TM_PistolSpec_Base6.tools.0.label>
+  <TM_PistolSpec_Base6.verbs.0.label>手枪专精武器</TM_PistolSpec_Base6.verbs.0.label>
+  <TM_PistolSpec_Base6.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base7.description>专精射手手中的手枪。</TM_PistolSpec_Base7.description>
+  <TM_PistolSpec_Base7.label>手枪专精武器</TM_PistolSpec_Base7.label>
+  <TM_PistolSpec_Base7.tools.0.label>枪托猛击</TM_PistolSpec_Base7.tools.0.label>
+  <TM_PistolSpec_Base7.verbs.0.label>手枪专精武器</TM_PistolSpec_Base7.verbs.0.label>
+  <TM_PistolSpec_Base7.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base8.description>专精射手手中的手枪。</TM_PistolSpec_Base8.description>
+  <TM_PistolSpec_Base8.label>手枪专精武器</TM_PistolSpec_Base8.label>
+  <TM_PistolSpec_Base8.tools.0.label>枪托猛击</TM_PistolSpec_Base8.tools.0.label>
+  <TM_PistolSpec_Base8.verbs.0.label>手枪专精武器</TM_PistolSpec_Base8.verbs.0.label>
+  <TM_PistolSpec_Base8.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base9.description>专精射手手中的手枪。</TM_PistolSpec_Base9.description>
+  <TM_PistolSpec_Base9.label>手枪专精武器</TM_PistolSpec_Base9.label>
+  <TM_PistolSpec_Base9.tools.0.label>枪托猛击</TM_PistolSpec_Base9.tools.0.label>
+  <TM_PistolSpec_Base9.verbs.0.label>手枪专精武器</TM_PistolSpec_Base9.verbs.0.label>
+  <TM_PistolSpec_Base9.verbs.Verb_Shoot.label>手枪专精武器</TM_PistolSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Plant_Briar.description>由纠缠盘错的木质枝条构成的危险障碍，布满了锋利的尖刺，会减缓任何踏过者的移动速度。这些尖刺锋利如剃刀，甚至能刺穿厚实的衣物。</TM_Plant_Briar.description>
+  <TM_Plant_Briar.label>荆棘藤蔓</TM_Plant_Briar.label>
+  <TM_Plant_Paracyte.description>寄生魔棘是一种经过基因改造的灌木，能够通过奥术蒸腾作用吸收周围的法力并将其聚集在晶蛹中。随着植株成熟，晶蛹会硬化为可供采集的魔法原石。植株的其余部分由近乎玻璃质感的尖刺和坚硬茎干组成。
+
+寄生魔棘极难栽培，只有技艺娴熟的草药师才能安全地种植与收割；但尽管培育困难，它却有着精致的美感，沿着晶莹的边缘折射出空灵的微光。
+
+注意：如果地图上的寄生魔棘数量超过软上限，将会降低地图上所有魔法师的法力恢复速度。可在模组设置中查看软上限数值。当地图上的总数低于软上限时，寄生魔棘不会影响法力恢复。</TM_Plant_Paracyte.description>
+  <TM_Plant_Paracyte.label>寄生魔棘</TM_Plant_Paracyte.label>
+  <TM_Plant_Pomanasyrrium.description>传说波玛纳灌木具有神秘的特性，能赋予食用其果实者智慧、洞察力与清明的心智。然而它极难种植，产量也远不如其他栽培作物，因此并不受农夫和种植者的青睐。
+
+它结出的果实通常被称为波玛纳果，可直接生食，味道相当可口，但营养价值较低。与仙馐果类似，食用后会产生轻微的愉悦感，有助于保持良好的精神状态。</TM_Plant_Pomanasyrrium.description>
+  <TM_Plant_Pomanasyrrium.label>波玛纳灌木</TM_Plant_Pomanasyrrium.label>
+  <TM_PoisonTrap.description>由木枝与细绳制成的陷阱，在外行眼中与地形浑然一体，但其散发的气味对动物而言则是鲜明的警告。当目标触发陷阱时，德鲁伊毒素微粒会喷洒到空气中，在造成中毒伤害的同时削弱受害者的行动能力。</TM_PoisonTrap.description>
+  <TM_PoisonTrap.label>毒素陷阱</TM_PoisonTrap.label>
+  <TM_Projectile_PsionicBarrier.label>灵能屏障</TM_Projectile_PsionicBarrier.label>
+  <TM_Projectile_PsionicBlast.label>灵能冲击</TM_Projectile_PsionicBlast.label>
+  <TM_Psionic_Projectile.label>灵能飞弹</TM_Psionic_Projectile.label>
+  <TM_RawPomanaMash.description>从生波玛纳果中提取西瑞姆精粹时产生的苦涩且难以下咽的副产物。这种副产物仍保留了一定的营养价值，但通常只留作动物饲料或制作餐食的营养基底。</TM_RawPomanaMash.description>
+  <TM_RawPomanaMash.label>波玛纳果泥</TM_RawPomanaMash.label>
+  <TM_RawPomanasyrrium.description>一种拳头大小的果实，色泽从落日橙渐变为暗紫罗兰色。波玛纳果颇为珍稀，通常被视为美味佳肴，多在餐后生食享用。生食时会带来温和的愉悦感与精神舒畅，并被证实能够打通精神脉络、拓展意识。</TM_RawPomanasyrrium.description>
+  <TM_RawPomanasyrrium.label>波玛纳果</TM_RawPomanasyrrium.label>
+  <TM_RifleSpec_Base0.description>专精射手手中的步枪。</TM_RifleSpec_Base0.description>
+  <TM_RifleSpec_Base0.label>步枪专精武器</TM_RifleSpec_Base0.label>
+  <TM_RifleSpec_Base0.tools.0.label>步枪枪托</TM_RifleSpec_Base0.tools.0.label>
+  <TM_RifleSpec_Base0.verbs.0.label>步枪专精武器</TM_RifleSpec_Base0.verbs.0.label>
+  <TM_RifleSpec_Base1.description>专精射手手中的步枪。</TM_RifleSpec_Base1.description>
+  <TM_RifleSpec_Base1.label>步枪专精武器</TM_RifleSpec_Base1.label>
+  <TM_RifleSpec_Base1.tools.0.label>步枪枪托</TM_RifleSpec_Base1.tools.0.label>
+  <TM_RifleSpec_Base1.verbs.0.label>步枪专精武器</TM_RifleSpec_Base1.verbs.0.label>
+  <TM_RifleSpec_Base10.description>专精射手手中的步枪。</TM_RifleSpec_Base10.description>
+  <TM_RifleSpec_Base10.label>步枪专精武器</TM_RifleSpec_Base10.label>
+  <TM_RifleSpec_Base10.tools.0.label>步枪枪托</TM_RifleSpec_Base10.tools.0.label>
+  <TM_RifleSpec_Base10.verbs.0.label>步枪专精武器</TM_RifleSpec_Base10.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base11.description>专精射手手中的步枪。</TM_RifleSpec_Base11.description>
+  <TM_RifleSpec_Base11.label>步枪专精武器</TM_RifleSpec_Base11.label>
+  <TM_RifleSpec_Base11.tools.0.label>步枪枪托</TM_RifleSpec_Base11.tools.0.label>
+  <TM_RifleSpec_Base11.verbs.0.label>步枪专精武器</TM_RifleSpec_Base11.verbs.0.label>
+  <TM_RifleSpec_Base11.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base12.description>专精射手手中的步枪。</TM_RifleSpec_Base12.description>
+  <TM_RifleSpec_Base12.label>步枪专精武器</TM_RifleSpec_Base12.label>
+  <TM_RifleSpec_Base12.tools.0.label>步枪枪托</TM_RifleSpec_Base12.tools.0.label>
+  <TM_RifleSpec_Base12.verbs.0.label>步枪专精武器</TM_RifleSpec_Base12.verbs.0.label>
+  <TM_RifleSpec_Base12.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base13.description>专精射手手中的步枪。</TM_RifleSpec_Base13.description>
+  <TM_RifleSpec_Base13.label>步枪专精武器</TM_RifleSpec_Base13.label>
+  <TM_RifleSpec_Base13.tools.0.label>步枪枪托</TM_RifleSpec_Base13.tools.0.label>
+  <TM_RifleSpec_Base13.verbs.0.label>步枪专精武器</TM_RifleSpec_Base13.verbs.0.label>
+  <TM_RifleSpec_Base13.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base14.description>专精射手手中的步枪。</TM_RifleSpec_Base14.description>
+  <TM_RifleSpec_Base14.label>步枪专精武器</TM_RifleSpec_Base14.label>
+  <TM_RifleSpec_Base14.tools.0.label>步枪枪托</TM_RifleSpec_Base14.tools.0.label>
+  <TM_RifleSpec_Base14.verbs.0.label>步枪专精武器</TM_RifleSpec_Base14.verbs.0.label>
+  <TM_RifleSpec_Base14.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base15.description>专精射手手中的步枪。</TM_RifleSpec_Base15.description>
+  <TM_RifleSpec_Base15.label>步枪专精武器</TM_RifleSpec_Base15.label>
+  <TM_RifleSpec_Base15.tools.0.label>步枪枪托</TM_RifleSpec_Base15.tools.0.label>
+  <TM_RifleSpec_Base15.verbs.0.label>步枪专精武器</TM_RifleSpec_Base15.verbs.0.label>
+  <TM_RifleSpec_Base15.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base16.description>专精射手手中的步枪。</TM_RifleSpec_Base16.description>
+  <TM_RifleSpec_Base16.label>步枪专精武器</TM_RifleSpec_Base16.label>
+  <TM_RifleSpec_Base16.tools.0.label>步枪枪托</TM_RifleSpec_Base16.tools.0.label>
+  <TM_RifleSpec_Base16.verbs.0.label>步枪专精武器</TM_RifleSpec_Base16.verbs.0.label>
+  <TM_RifleSpec_Base16.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base17.description>专精射手手中的步枪。</TM_RifleSpec_Base17.description>
+  <TM_RifleSpec_Base17.label>步枪专精武器</TM_RifleSpec_Base17.label>
+  <TM_RifleSpec_Base17.tools.0.label>步枪枪托</TM_RifleSpec_Base17.tools.0.label>
+  <TM_RifleSpec_Base17.verbs.0.label>步枪专精武器</TM_RifleSpec_Base17.verbs.0.label>
+  <TM_RifleSpec_Base17.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base18.description>专精射手手中的步枪。</TM_RifleSpec_Base18.description>
+  <TM_RifleSpec_Base18.label>步枪专精武器</TM_RifleSpec_Base18.label>
+  <TM_RifleSpec_Base18.tools.0.label>步枪枪托</TM_RifleSpec_Base18.tools.0.label>
+  <TM_RifleSpec_Base18.verbs.0.label>步枪专精武器</TM_RifleSpec_Base18.verbs.0.label>
+  <TM_RifleSpec_Base18.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base19.description>专精射手手中的步枪。</TM_RifleSpec_Base19.description>
+  <TM_RifleSpec_Base19.label>步枪专精武器</TM_RifleSpec_Base19.label>
+  <TM_RifleSpec_Base19.tools.0.label>步枪枪托</TM_RifleSpec_Base19.tools.0.label>
+  <TM_RifleSpec_Base19.verbs.0.label>步枪专精武器</TM_RifleSpec_Base19.verbs.0.label>
+  <TM_RifleSpec_Base19.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base2.description>专精射手手中的步枪。</TM_RifleSpec_Base2.description>
+  <TM_RifleSpec_Base2.label>步枪专精武器</TM_RifleSpec_Base2.label>
+  <TM_RifleSpec_Base2.tools.0.label>步枪枪托</TM_RifleSpec_Base2.tools.0.label>
+  <TM_RifleSpec_Base2.verbs.0.label>步枪专精武器</TM_RifleSpec_Base2.verbs.0.label>
+  <TM_RifleSpec_Base2.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base3.description>专精射手手中的步枪。</TM_RifleSpec_Base3.description>
+  <TM_RifleSpec_Base3.label>步枪专精武器</TM_RifleSpec_Base3.label>
+  <TM_RifleSpec_Base3.tools.0.label>步枪枪托</TM_RifleSpec_Base3.tools.0.label>
+  <TM_RifleSpec_Base3.verbs.0.label>步枪专精武器</TM_RifleSpec_Base3.verbs.0.label>
+  <TM_RifleSpec_Base3.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base4.description>专精射手手中的步枪。</TM_RifleSpec_Base4.description>
+  <TM_RifleSpec_Base4.label>步枪专精武器</TM_RifleSpec_Base4.label>
+  <TM_RifleSpec_Base4.tools.0.label>步枪枪托</TM_RifleSpec_Base4.tools.0.label>
+  <TM_RifleSpec_Base4.verbs.0.label>步枪专精武器</TM_RifleSpec_Base4.verbs.0.label>
+  <TM_RifleSpec_Base4.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base5.description>专精射手手中的步枪。</TM_RifleSpec_Base5.description>
+  <TM_RifleSpec_Base5.label>步枪专精武器</TM_RifleSpec_Base5.label>
+  <TM_RifleSpec_Base5.tools.0.label>步枪枪托</TM_RifleSpec_Base5.tools.0.label>
+  <TM_RifleSpec_Base5.verbs.0.label>步枪专精武器</TM_RifleSpec_Base5.verbs.0.label>
+  <TM_RifleSpec_Base5.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base6.description>专精射手手中的步枪。</TM_RifleSpec_Base6.description>
+  <TM_RifleSpec_Base6.label>步枪专精武器</TM_RifleSpec_Base6.label>
+  <TM_RifleSpec_Base6.tools.0.label>步枪枪托</TM_RifleSpec_Base6.tools.0.label>
+  <TM_RifleSpec_Base6.verbs.0.label>步枪专精武器</TM_RifleSpec_Base6.verbs.0.label>
+  <TM_RifleSpec_Base6.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base7.description>专精射手手中的步枪。</TM_RifleSpec_Base7.description>
+  <TM_RifleSpec_Base7.label>步枪专精武器</TM_RifleSpec_Base7.label>
+  <TM_RifleSpec_Base7.tools.0.label>步枪枪托</TM_RifleSpec_Base7.tools.0.label>
+  <TM_RifleSpec_Base7.verbs.0.label>步枪专精武器</TM_RifleSpec_Base7.verbs.0.label>
+  <TM_RifleSpec_Base7.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base8.description>专精射手手中的步枪。</TM_RifleSpec_Base8.description>
+  <TM_RifleSpec_Base8.label>步枪专精武器</TM_RifleSpec_Base8.label>
+  <TM_RifleSpec_Base8.tools.0.label>步枪枪托</TM_RifleSpec_Base8.tools.0.label>
+  <TM_RifleSpec_Base8.verbs.0.label>步枪专精武器</TM_RifleSpec_Base8.verbs.0.label>
+  <TM_RifleSpec_Base8.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base9.description>专精射手手中的步枪。</TM_RifleSpec_Base9.description>
+  <TM_RifleSpec_Base9.label>步枪专精武器</TM_RifleSpec_Base9.label>
+  <TM_RifleSpec_Base9.tools.0.label>步枪枪托</TM_RifleSpec_Base9.tools.0.label>
+  <TM_RifleSpec_Base9.verbs.0.label>步枪专精武器</TM_RifleSpec_Base9.verbs.0.label>
+  <TM_RifleSpec_Base9.verbs.Verb_Shoot.label>步枪专精武器</TM_RifleSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>迅捷</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.description>这柄巨剑从剑柄到剑尖皆蚀刻着繁复玄奥的符文。它由某种未知的材质锻造而成，剑刃锋利如剃刀，重量却远比庞大的外形轻盈得多。尽管剑身硕大，挥舞起来却得心应手，剑体几近嗡鸣着澎湃的力量。它的来历令人难以揣度——或许出自早已失传的远古科技，又或许由某种神秘伟力凭空铸就。唯一的线索是剑柄上以优雅字体铭刻的一个小词：“Ruunbled”。无从得知这是制造厂商、铸剑宗师的名字，抑或魔剑本身的名号；但毫无疑问，这柄武器代表着同类型兵器的巅峰。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+技能冷却：-20%
+能量消耗：-20%
+伤害加成：+25%
+魔法抗性：+25%
+命中时触发急速（20%）
+偏转（30%）
+顺劈打击</TM_Ruunbled.description>
+  <TM_Ruunbled.label>卢恩魔刃</TM_Ruunbled.label>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>迅捷</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_Ruunbled.tools.0.label>剑首</TM_Ruunbled.tools.0.label>
+  <TM_Ruunbled.tools.1.label>剑尖</TM_Ruunbled.tools.1.label>
+  <TM_Ruunbled.tools.2.label>剑刃</TM_Ruunbled.tools.2.label>
+  <TM_SagesMask.description>这副面具巧妙融合了神秘与睿智，经精心雕琢以遮蔽佩戴者的面容。面具表面蚀刻着纤细的纹路，远古符文与富有韵律的线条交织成一幅充满智慧与威严的面相。此类面具旨在适度抑制佩戴者的外在感官，从而赋予其更高的专注力与定力。
+
+宁静面具带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+能量消耗：-10%
+能量恢复：+10%
+职业经验获取：+10%
+奥术强度：+10%</TM_SagesMask.description>
+  <TM_SagesMask.label>宁静面具</TM_SagesMask.label>
+  <TM_SandstoneGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_SandstoneGolem.description>
+  <TM_SandstoneGolem.label>砂岩魔像</TM_SandstoneGolem.label>
+  <TM_SandstoneGolem.tools.0.label>猛砸</TM_SandstoneGolem.tools.0.label>
+  <TM_SandstoneGolem.tools.1.label>左拳</TM_SandstoneGolem.tools.1.label>
+  <TM_SandstoneGolem.tools.2.label>右拳</TM_SandstoneGolem.tools.2.label>
+  <TM_ScornIncoming.label>蔑视降临</TM_ScornIncoming.label>
+  <TM_ScornLeaving.label>蔑视升空</TM_ScornLeaving.label>
+  <TM_Sentinel.description>这尊由岩石雕琢而成的塑像外形狰狞可怖。塑像比常人略矮，表面看似刀工粗犷，但仔细观察便会发现它的双目、耳朵与利爪刻画得异常精细。
+
+当你靠近塑像时，岩石哨卫眼中一抹诡异的幽光似乎正追随着你的身影，让人隐隐觉得自己正被注视着。</TM_Sentinel.description>
+  <TM_Sentinel.label>石像哨卫</TM_Sentinel.label>
+  <TM_SentinelR.description>这块曾经毫无生命的岩石如今正凶猛地守卫着自己的领地。原本看似与巨石融为一体的四肢如今已能活动自如……肆意撕裂大地与血肉。</TM_SentinelR.description>
+  <TM_SentinelR.label>石像哨卫</TM_SentinelR.label>
+  <TM_SentinelR.meatLabel>碎石</TM_SentinelR.meatLabel>
+  <TM_SentinelR.race.meatLabel>碎石</TM_SentinelR.race.meatLabel>
+  <TM_SentinelR.tools.0.label>利爪</TM_SentinelR.tools.0.label>
+  <TM_SentinelR.tools.1.label>利齿</TM_SentinelR.tools.1.label>
+  <TM_ShotgunSpec_Base0.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base0.description>
+  <TM_ShotgunSpec_Base0.label>霰弹枪专精武器</TM_ShotgunSpec_Base0.label>
+  <TM_ShotgunSpec_Base0.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base0.tools.0.label>
+  <TM_ShotgunSpec_Base0.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base0.verbs.0.label>
+  <TM_ShotgunSpec_Base1.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base1.description>
+  <TM_ShotgunSpec_Base1.label>霰弹枪专精武器</TM_ShotgunSpec_Base1.label>
+  <TM_ShotgunSpec_Base1.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base1.tools.0.label>
+  <TM_ShotgunSpec_Base1.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base1.verbs.0.label>
+  <TM_ShotgunSpec_Base10.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base10.description>
+  <TM_ShotgunSpec_Base10.label>霰弹枪专精武器</TM_ShotgunSpec_Base10.label>
+  <TM_ShotgunSpec_Base10.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base10.tools.0.label>
+  <TM_ShotgunSpec_Base10.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base10.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base11.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base11.description>
+  <TM_ShotgunSpec_Base11.label>霰弹枪专精武器</TM_ShotgunSpec_Base11.label>
+  <TM_ShotgunSpec_Base11.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base11.tools.0.label>
+  <TM_ShotgunSpec_Base11.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base11.verbs.0.label>
+  <TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base12.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base12.description>
+  <TM_ShotgunSpec_Base12.label>霰弹枪专精武器</TM_ShotgunSpec_Base12.label>
+  <TM_ShotgunSpec_Base12.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base12.tools.0.label>
+  <TM_ShotgunSpec_Base12.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base12.verbs.0.label>
+  <TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base13.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base13.description>
+  <TM_ShotgunSpec_Base13.label>霰弹枪专精武器</TM_ShotgunSpec_Base13.label>
+  <TM_ShotgunSpec_Base13.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base13.tools.0.label>
+  <TM_ShotgunSpec_Base13.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base13.verbs.0.label>
+  <TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base14.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base14.description>
+  <TM_ShotgunSpec_Base14.label>霰弹枪专精武器</TM_ShotgunSpec_Base14.label>
+  <TM_ShotgunSpec_Base14.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base14.tools.0.label>
+  <TM_ShotgunSpec_Base14.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base14.verbs.0.label>
+  <TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base15.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base15.description>
+  <TM_ShotgunSpec_Base15.label>霰弹枪专精武器</TM_ShotgunSpec_Base15.label>
+  <TM_ShotgunSpec_Base15.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base15.tools.0.label>
+  <TM_ShotgunSpec_Base15.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base15.verbs.0.label>
+  <TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base16.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base16.description>
+  <TM_ShotgunSpec_Base16.label>霰弹枪专精武器</TM_ShotgunSpec_Base16.label>
+  <TM_ShotgunSpec_Base16.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base16.tools.0.label>
+  <TM_ShotgunSpec_Base16.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base16.verbs.0.label>
+  <TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base17.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base17.description>
+  <TM_ShotgunSpec_Base17.label>霰弹枪专精武器</TM_ShotgunSpec_Base17.label>
+  <TM_ShotgunSpec_Base17.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base17.tools.0.label>
+  <TM_ShotgunSpec_Base17.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base17.verbs.0.label>
+  <TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base18.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base18.description>
+  <TM_ShotgunSpec_Base18.label>霰弹枪专精武器</TM_ShotgunSpec_Base18.label>
+  <TM_ShotgunSpec_Base18.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base18.tools.0.label>
+  <TM_ShotgunSpec_Base18.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base18.verbs.0.label>
+  <TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base19.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base19.description>
+  <TM_ShotgunSpec_Base19.label>霰弹枪专精武器</TM_ShotgunSpec_Base19.label>
+  <TM_ShotgunSpec_Base19.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base19.tools.0.label>
+  <TM_ShotgunSpec_Base19.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base19.verbs.0.label>
+  <TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base2.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base2.description>
+  <TM_ShotgunSpec_Base2.label>霰弹枪专精武器</TM_ShotgunSpec_Base2.label>
+  <TM_ShotgunSpec_Base2.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base2.tools.0.label>
+  <TM_ShotgunSpec_Base2.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base2.verbs.0.label>
+  <TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base3.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base3.description>
+  <TM_ShotgunSpec_Base3.label>霰弹枪专精武器</TM_ShotgunSpec_Base3.label>
+  <TM_ShotgunSpec_Base3.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base3.tools.0.label>
+  <TM_ShotgunSpec_Base3.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base3.verbs.0.label>
+  <TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base4.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base4.description>
+  <TM_ShotgunSpec_Base4.label>霰弹枪专精武器</TM_ShotgunSpec_Base4.label>
+  <TM_ShotgunSpec_Base4.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base4.tools.0.label>
+  <TM_ShotgunSpec_Base4.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base4.verbs.0.label>
+  <TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base5.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base5.description>
+  <TM_ShotgunSpec_Base5.label>霰弹枪专精武器</TM_ShotgunSpec_Base5.label>
+  <TM_ShotgunSpec_Base5.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base5.tools.0.label>
+  <TM_ShotgunSpec_Base5.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base5.verbs.0.label>
+  <TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base6.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base6.description>
+  <TM_ShotgunSpec_Base6.label>霰弹枪专精武器</TM_ShotgunSpec_Base6.label>
+  <TM_ShotgunSpec_Base6.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base6.tools.0.label>
+  <TM_ShotgunSpec_Base6.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base6.verbs.0.label>
+  <TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base7.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base7.description>
+  <TM_ShotgunSpec_Base7.label>霰弹枪专精武器</TM_ShotgunSpec_Base7.label>
+  <TM_ShotgunSpec_Base7.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base7.tools.0.label>
+  <TM_ShotgunSpec_Base7.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base7.verbs.0.label>
+  <TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base8.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base8.description>
+  <TM_ShotgunSpec_Base8.label>霰弹枪专精武器</TM_ShotgunSpec_Base8.label>
+  <TM_ShotgunSpec_Base8.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base8.tools.0.label>
+  <TM_ShotgunSpec_Base8.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base8.verbs.0.label>
+  <TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base9.description>专精射手手中的霰弹枪。</TM_ShotgunSpec_Base9.description>
+  <TM_ShotgunSpec_Base9.label>霰弹枪专精武器</TM_ShotgunSpec_Base9.label>
+  <TM_ShotgunSpec_Base9.tools.0.label>枪身猛砸</TM_ShotgunSpec_Base9.tools.0.label>
+  <TM_ShotgunSpec_Base9.verbs.0.label>霰弹枪专精武器</TM_ShotgunSpec_Base9.verbs.0.label>
+  <TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>霰弹枪专精武器</TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_SilkGolem.description>由布料与丝线编织成蛞蝓般轮廓的构装体，唯一鲜明的特征是它友善而富于表情的面庞。</TM_SilkGolem.description>
+  <TM_SilkGolem.label>丝绸魔像</TM_SilkGolem.label>
+  <TM_SilkGolem.tools.0.label>撞击</TM_SilkGolem.tools.0.label>
+  <TM_SilkGolem_Workstation.description>丝绸魔像运用了魔像术的基础原理，是由布料与丝绸织成的简易构装体，形态不定却柔韧灵巧。丝绸魔像的主要职责是看守与社交类工作，但缺乏防护的躯体使其不适合繁重体力劳动或正面战斗。
+
+处于休眠状态时，可对魔像进行改装或升级。丝绸魔像会缓慢自行恢复能量。激活此魔像最多需要2秒。</TM_SilkGolem_Workstation.description>
+  <TM_SilkGolem_Workstation.label>休眠的丝绸魔像</TM_SilkGolem_Workstation.label>
+  <TM_SkeletonLichR.description>远古巫妖枯槁褪色的骸骨，凝聚着纯粹的恶毒与仇恨之魂；无论它生前曾是何种存在，如今都已荡然无存——它唯一的目的便是毁灭一切生命，代之以亡灵死寂。</TM_SkeletonLichR.description>
+  <TM_SkeletonLichR.label>骷髅巫妖</TM_SkeletonLichR.label>
+  <TM_SkeletonLichR.tools.0.label>左手</TM_SkeletonLichR.tools.0.label>
+  <TM_SkeletonLichR.tools.1.label>右手</TM_SkeletonLichR.tools.1.label>
+  <TM_SkeletonLichR.tools.2.label>死亡凝视</TM_SkeletonLichR.tools.2.label>
+  <TM_SkeletonR.description>借由死灵法术之力唤起的躯壳；它们唯一的本能便是服从主人并毁灭一切生灵。</TM_SkeletonR.description>
+  <TM_SkeletonR.label>骷髅</TM_SkeletonR.label>
+  <TM_SkeletonR.tools.0.label>左拳</TM_SkeletonR.tools.0.label>
+  <TM_SkeletonR.tools.1.label>右拳</TM_SkeletonR.tools.1.label>
+  <TM_SkeletonR.tools.2.label>牙齿</TM_SkeletonR.tools.2.label>
+  <TM_SlateGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_SlateGolem.description>
+  <TM_SlateGolem.label>板岩魔像</TM_SlateGolem.label>
+  <TM_SlateGolem.tools.0.label>猛砸</TM_SlateGolem.tools.0.label>
+  <TM_SlateGolem.tools.1.label>左拳</TM_SlateGolem.tools.1.label>
+  <TM_SlateGolem.tools.2.label>右拳</TM_SlateGolem.tools.2.label>
+  <TM_SpiritBearR.description>熊之灵象征着坚毅与力量。自古以来，这种兽灵便备受尊崇，为身处逆境的人们赋予挺身而出的勇气。熊之灵是强化体魄与力量的强大向导，并会积极守护弱小。</TM_SpiritBearR.description>
+  <TM_SpiritBearR.label>熊之灵</TM_SpiritBearR.label>
+  <TM_SpiritBearR.tools.0.label>左掌</TM_SpiritBearR.tools.0.label>
+  <TM_SpiritBearR.tools.1.label>右掌</TM_SpiritBearR.tools.1.label>
+  <TM_SpiritBearR.tools.2.label>撕咬</TM_SpiritBearR.tools.2.label>
+  <TM_SpiritBearR.tools.3.label>头部</TM_SpiritBearR.tools.3.label>
+  <TM_SpiritCrow.lifeStages.4.label>渡鸦之灵</TM_SpiritCrow.lifeStages.4.label>
+  <TM_SpiritCrowR.description>渡鸦是与生命奥秘及魔法息息相关的灵魂动物。渡鸦之灵能带来洞察力与实现意图的途径；它也是命运的征兆，尽管未必总是吉兆。若渡鸦选择你作为契约或图腾兽灵，它便会助你开拓视界、蜕变升华并深化与魔法的联结。</TM_SpiritCrowR.description>
+  <TM_SpiritCrowR.label>渡鸦之灵</TM_SpiritCrowR.label>
+  <TM_SpiritCrowR.tools.0.label>利爪</TM_SpiritCrowR.tools.0.label>
+  <TM_SpiritCrowR.tools.1.label>喙</TM_SpiritCrowR.tools.1.label>
+  <TM_SpiritCrowR.tools.2.label>头部</TM_SpiritCrowR.tools.2.label>
+  <TM_SpiritMongooseR.description>猫鼬之灵机敏而善于应变。它代表着对周遭世界永不满足的好奇心，同时又懂得三思而后行。猫鼬凭借狡黠与敏捷向敌人发动致命突袭，或迅速运送物资；它也是所有灵魂动物中最爱嬉戏的一种。</TM_SpiritMongooseR.description>
+  <TM_SpiritMongooseR.label>猫鼬之灵</TM_SpiritMongooseR.label>
+  <TM_SpiritMongooseR.tools.0.label>左爪</TM_SpiritMongooseR.tools.0.label>
+  <TM_SpiritMongooseR.tools.1.label>右爪</TM_SpiritMongooseR.tools.1.label>
+  <TM_SpiritMongooseR.tools.3.label>头部</TM_SpiritMongooseR.tools.3.label>
+  <TM_SpiritTD.description>被某种未知力量锚定在物质位面的游荡灵魂。</TM_SpiritTD.description>
+  <TM_SpiritTD.label>游魂</TM_SpiritTD.label>
+  <TM_SpiritTD.tools.0.label>灵体汲取</TM_SpiritTD.tools.0.label>
+  <TM_SpiritWolfR.description>应强大萨满的召唤而在物质界凝聚成形的狼之灵。独行的狼本就是危险的掠食者，成群狩猎时更是令人畏惧的力量。在短暂存续后或被击败时，狼之灵便会消散回归以太。</TM_SpiritWolfR.description>
+  <TM_SpiritWolfR.label>狼之灵</TM_SpiritWolfR.label>
+  <TM_SpiritWolfR.tools.0.label>左爪</TM_SpiritWolfR.tools.0.label>
+  <TM_SpiritWolfR.tools.1.label>右爪</TM_SpiritWolfR.tools.1.label>
+  <TM_SpiritWolfR.tools.3.label>头部</TM_SpiritWolfR.tools.3.label>
+  <TM_StoneGolem.description>由岩石雕琢并以魔法赋予生命的基础魔像。</TM_StoneGolem.description>
+  <TM_StoneGolem.label>岩石魔像</TM_StoneGolem.label>
+  <TM_StoneGolem.tools.0.label>猛砸</TM_StoneGolem.tools.0.label>
+  <TM_StoneGolem.tools.1.label>左拳</TM_StoneGolem.tools.1.label>
+  <TM_StoneGolem.tools.2.label>右拳</TM_StoneGolem.tools.2.label>
+  <TM_StoneGolem_Workstation.description>岩石魔像运用了魔像术的基础原理，是将岩石雕琢成人形的简易构装体。尽管造价低廉、构造粗犷，岩石魔像极度依赖魔法符文来维持行动；沉重的材质与对魔力驱动的依赖使其行动迟缓，但也极难被摧毁。在休眠形态下，岩石魔像可加装碎石压块机，自动将岩石粉碎并压制成砖块——该工序需要消耗能量，并需先将石块装入魔像体内。
+
+处于休眠状态时，可对魔像进行改装或升级。岩石魔像会缓慢自行恢复能量。激活此魔像最多需要10秒。</TM_StoneGolem_Workstation.description>
+  <TM_StoneGolem_Workstation.label>休眠的岩石魔像</TM_StoneGolem_Workstation.label>
+  <TM_StrawGolem.description>由多种基础材料扎制成人形的魔像。</TM_StrawGolem.description>
+  <TM_StrawGolem.label>稻草魔像</TM_StrawGolem.label>
+  <TM_StrawGolem.tools.0.label>左拳</TM_StrawGolem.tools.0.label>
+  <TM_StrawGolem.tools.1.label>右拳</TM_StrawGolem.tools.1.label>
+  <TM_StrawGolem_Workstation.description>稻草魔像运用了魔像术的基础原理，是由木料与干草扎制成人形的简易构装体。简单而廉价的稻草魔像在田间如鱼得水，能够播种作物。轻巧柔韧的材质使其非常擅长清理殖民地内的杂物与污迹，但极其易燃。无论处于活动还是休眠形态，稻草魔像都能促进周围植物生长。
+
+处于休眠状态时，可对魔像进行改装或升级。稻草魔像会缓慢自行恢复能量。激活此魔像最多需要3秒。</TM_StrawGolem_Workstation.description>
+  <TM_StrawGolem_Workstation.label>休眠的稻草魔像</TM_StrawGolem_Workstation.label>
+  <TM_SummonedPawn.meatLabel>肉</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawn.race.meatLabel>肉</TM_SummonedPawn.race.meatLabel>
+  <TM_Syrrium.description>西瑞姆精粹是通过熬煮波玛纳果泥、将有效成分从果肉中分离提纯而成的蒸馏液。服用西瑞姆精粹产生的效果比生食波玛纳果强烈得多。其化学作用使其归属于成瘾品，可能引发轻度化学依赖；但更易令人沉迷的是心理上的依赖——有些人在停药后会觉得自己能力下降，从而不断服用以维持自信与心理平衡。
+
+大多数人将波玛纳能赋予洞察力与心智清明的说法当作传说或幻想，但对其化学成分的研究表明，这些效果确实存在——至少对魔法师而言如此。获取西瑞姆精粹正是人们培育波玛纳灌木的主要原因。经过恰当提纯的西瑞姆精粹能够拓宽魔法师的法力上限，加速法力流转，并降低施展奥术力量时的消耗。这些效果不会与生食波玛纳果获得的增益叠加。</TM_Syrrium.description>
+  <TM_Syrrium.ingestible.ingestCommandString>饮用 {0}</TM_Syrrium.ingestible.ingestCommandString>
+  <TM_Syrrium.ingestible.ingestReportString>正在饮用 {0}。</TM_Syrrium.ingestible.ingestReportString>
+  <TM_Syrrium.label>西瑞姆精粹</TM_Syrrium.label>
+  <TM_TechnoTurret_Base.description>Mark-IV炮塔是一种可部署炮塔，能够提供重型武器系统级别的火力。它在未部署时通过微型化技术缩小体积，方便使用者随身携带。Mark-IV的核心部件是物质转换器，可在微型化状态下利用纯粹能量维修炮塔并补充弹药，实现基础的能量-物质转换。然而，即便采用玻璃钢与超织物加固武器系统，材料本身仍难以承受转换过程中的巨大压力，极易发生故障与零件损毁。
+
+科技法师随后改造了这套系统，利用自身对奥术能量的操控，在炮塔部署期间为其供给弹药，并为维修及微型化过程提供能量。
+
+由于重量过大，Mark-IV在部署状态下无法移动。</TM_TechnoTurret_Base.description>
+  <TM_TechnoTurret_Base.label>Mark-IV炮塔</TM_TechnoTurret_Base.label>
+  <TM_TechnoTurret_Base_RL.description>Mark-IV炮塔是一种可部署炮塔，能够提供重型武器系统级别的火力。它在未部署时通过微型化技术缩小体积，方便使用者随身携带。Mark-IV的核心部件是物质转换器，可在微型化状态下利用纯粹能量维修炮塔并补充弹药，实现基础的能量-物质转换。然而，即便采用玻璃钢与超织物加固武器系统，材料本身仍难以承受转换过程中的巨大压力，极易发生故障与零件损毁。
+
+科技法师随后改造了这套系统，利用自身对奥术能量的操控，在炮塔部署期间为其供给弹药，并为维修及微型化过程提供能量。
+
+由于重量过大，Mark-IV在部署状态下无法移动。</TM_TechnoTurret_Base_RL.description>
+  <TM_TechnoTurret_Base_RL.label>Mark-IV炮塔</TM_TechnoTurret_Base_RL.label>
+  <TM_TechnoTurret_Base_RL_MTR.description>Mark-IV炮塔是一种可部署炮塔，能够提供重型武器系统级别的火力。它在未部署时通过微型化技术缩小体积，方便使用者随身携带。Mark-IV的核心部件是物质转换器，可在微型化状态下利用纯粹能量维修炮塔并补充弹药，实现基础的能量-物质转换。然而，即便采用玻璃钢与超织物加固武器系统，材料本身仍难以承受转换过程中的巨大压力，极易发生故障与零件损毁。
+
+科技法师随后改造了这套系统，利用自身对奥术能量的操控，在炮塔部署期间为其供给弹药，并为维修及微型化过程提供能量。
+
+由于重量过大，Mark-IV在部署状态下无法移动。</TM_TechnoTurret_Base_RL_MTR.description>
+  <TM_TechnoTurret_Base_RL_MTR.label>Mark-IV炮塔</TM_TechnoTurret_Base_RL_MTR.label>
+  <TM_TechnoWeapon_Base0.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base0.description>
+  <TM_TechnoWeapon_Base0.label>工程改造武器</TM_TechnoWeapon_Base0.label>
+  <TM_TechnoWeapon_Base0.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base0.tools.0.label>
+  <TM_TechnoWeapon_Base0.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base1.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base1.description>
+  <TM_TechnoWeapon_Base1.label>工程改造武器</TM_TechnoWeapon_Base1.label>
+  <TM_TechnoWeapon_Base1.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base1.tools.0.label>
+  <TM_TechnoWeapon_Base1.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base2.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base2.description>
+  <TM_TechnoWeapon_Base2.label>工程改造武器</TM_TechnoWeapon_Base2.label>
+  <TM_TechnoWeapon_Base2.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base2.tools.0.label>
+  <TM_TechnoWeapon_Base2.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base3.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base3.description>
+  <TM_TechnoWeapon_Base3.label>工程改造武器</TM_TechnoWeapon_Base3.label>
+  <TM_TechnoWeapon_Base3.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base3.tools.0.label>
+  <TM_TechnoWeapon_Base3.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base4.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base4.description>
+  <TM_TechnoWeapon_Base4.label>工程改造武器</TM_TechnoWeapon_Base4.label>
+  <TM_TechnoWeapon_Base4.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base4.tools.0.label>
+  <TM_TechnoWeapon_Base4.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base5.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base5.description>
+  <TM_TechnoWeapon_Base5.label>工程改造武器</TM_TechnoWeapon_Base5.label>
+  <TM_TechnoWeapon_Base5.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base5.tools.0.label>
+  <TM_TechnoWeapon_Base5.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base6.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base6.description>
+  <TM_TechnoWeapon_Base6.label>工程改造武器</TM_TechnoWeapon_Base6.label>
+  <TM_TechnoWeapon_Base6.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base6.tools.0.label>
+  <TM_TechnoWeapon_Base6.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base7.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base7.description>
+  <TM_TechnoWeapon_Base7.label>工程改造武器</TM_TechnoWeapon_Base7.label>
+  <TM_TechnoWeapon_Base7.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base7.tools.0.label>
+  <TM_TechnoWeapon_Base7.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base8.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base8.description>
+  <TM_TechnoWeapon_Base8.label>工程改造武器</TM_TechnoWeapon_Base8.label>
+  <TM_TechnoWeapon_Base8.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base8.tools.0.label>
+  <TM_TechnoWeapon_Base8.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base9.description>经科技法师改造强化的武器。</TM_TechnoWeapon_Base9.description>
+  <TM_TechnoWeapon_Base9.label>工程改造武器</TM_TechnoWeapon_Base9.label>
+  <TM_TechnoWeapon_Base9.tools.0.label>枪身猛砸</TM_TechnoWeapon_Base9.tools.0.label>
+  <TM_TechnoWeapon_Base9.verbs.0.label>工程改造武器</TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>工程改造武器</TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+  <TM_ThrumBow.description>由敲击兽角塑形而成的长弓。兽角内部经掏空减重，并浸泡在魔法原石混合液中软化，赋予其惊人的柔韧度。弓身嵌有附魔纹章，奥术雕纹贯通全弓。据说此弓近乎拥有自我意识，能通过与持有者的精神链接锁定目标——由此弓射出的箭矢几乎百发百中，不过这种神效有时也会令使用者高估自身的真实箭术。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+20
+能量恢复：+10%
+伤害加成：+20%
+技能冷却：-10%
+职业经验获取：-20%</TM_ThrumBow.description>
+  <TM_ThrumBow.label>敲击兽角弓</TM_ThrumBow.label>
+  <TM_ThrumBow.tools.0.label>弓臂</TM_ThrumBow.tools.0.label>
+  <TM_ThrumBow.verbs.0.label>敲击兽角弓</TM_ThrumBow.verbs.0.label>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>迅捷</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.description>由敲击兽角锻造并灌注了奥术能量的锋锐刀刃。敲击兽角军刀比金属刀剑更为轻盈，其锋刃足以切开除最厚重装甲以外的一切防护。许多剑术大师都钟爱这柄兼具速度与杀伤力的武器；其上的进阶附魔还能令使用者身手倍增，在短时间内使攻击速度翻倍。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+技能冷却：-10%
+伤害加成：+10%
+命中时触发急速（25%）</TM_ThrumboSaber.description>
+  <TM_ThrumboSaber.label>敲击兽角军刀</TM_ThrumboSaber.label>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>效果：迅捷</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.tools.0.label>刀首</TM_ThrumboSaber.tools.0.label>
+  <TM_ThrumboSaber.tools.1.label>刀尖</TM_ThrumboSaber.tools.1.label>
+  <TM_ThrumboSaber.tools.2.label>刀刃</TM_ThrumboSaber.tools.2.label>
+  <TM_TowerArchive.description>前任守塔人的绝笔信静静置于石制讲台之上。选中它即可阅读残存的记录。</TM_TowerArchive.description>
+  <TM_TowerArchive.label>守塔人档案台</TM_TowerArchive.label>
+  <TM_TowerBurntCatalogue.description>残破书架间一本被烧焦的目录册。搜寻它以获取档案封印的碎片。</TM_TowerBurntCatalogue.description>
+  <TM_TowerBurntCatalogue.label>烧焦的目录册</TM_TowerBurntCatalogue.label>
+  <TM_TowerDeskClue.description>守塔人书房中褪色的工作笔记。搜寻它们以获取档案封印的最后一块碎片。</TM_TowerDeskClue.description>
+  <TM_TowerDeskClue.label>守塔人的工作笔记</TM_TowerDeskClue.label>
+  <TM_TowerKitchenLedger.description>记载着一场从未举行的宴会。击败两名敌对的石像仆役后，派遣一名殖民者前来查阅。</TM_TowerKitchenLedger.description>
+  <TM_TowerKitchenLedger.label>总管账簿</TM_TowerKitchenLedger.label>
+  <TM_TowerLamp.description>残存的结界洒下柔和的光芒。它与高塔的石墙融为一体，无法移动或拆除。</TM_TowerLamp.description>
+  <TM_TowerLamp.label>高塔结界灯</TM_TowerLamp.label>
+  <TM_TowerScatteredNotes.description>倒塌书架旁散落的书页。搜寻它们以获取档案封印的碎片。</TM_TowerScatteredNotes.description>
+  <TM_TowerScatteredNotes.label>散落的学徒笔记</TM_TowerScatteredNotes.label>
+  <TM_TowerServitor.description>一尊风化斑驳的石像仆役。它收到的最后一道命令是在宴会开始前不准任何人进入。宾客从未到来，但命令依旧生效。</TM_TowerServitor.description>
+  <TM_TowerServitor.label>石像厨房仆役</TM_TowerServitor.label>
+  <TM_TowerServitor.tools.0.label>石拳</TM_TowerServitor.tools.0.label>
+  <TM_Trap_Lightning.description>将元素闪电封存于奥术屏障之内制成的魔法陷阱；一旦敌人触动附近的奥术丝线，便会瞬间倾泻其中禁锢的雷电能量。</TM_Trap_Lightning.description>
+  <TM_Trap_Lightning.label>雷电陷阱</TM_Trap_Lightning.label>
+  <TM_UnfinishedFleshGolem.description>一具未完成的血肉魔像。</TM_UnfinishedFleshGolem.description>
+  <TM_UnfinishedFleshGolem.label>未完成的血肉魔像</TM_UnfinishedFleshGolem.label>
+  <TM_UnfinishedFleshGolemUpgrade.description>一件未完成的血肉魔像升级组件。</TM_UnfinishedFleshGolemUpgrade.description>
+  <TM_UnfinishedFleshGolemUpgrade.label>未完成的血肉魔像升级件</TM_UnfinishedFleshGolemUpgrade.label>
+  <TM_UnfinishedHollowGolem.description>一具未完成的中空魔像。</TM_UnfinishedHollowGolem.description>
+  <TM_UnfinishedHollowGolem.label>未完成的中空魔像</TM_UnfinishedHollowGolem.label>
+  <TM_UnfinishedHollowGolemUpgrade.description>一件未完成的中空魔像升级组件。</TM_UnfinishedHollowGolemUpgrade.description>
+  <TM_UnfinishedHollowGolemUpgrade.label>未完成的中空魔像升级件</TM_UnfinishedHollowGolemUpgrade.label>
+  <TM_UnfinishedMaharalGolem.description>一具未完成的玛哈拉尔魔像。</TM_UnfinishedMaharalGolem.description>
+  <TM_UnfinishedMaharalGolem.label>未完成的玛哈拉尔魔像</TM_UnfinishedMaharalGolem.label>
+  <TM_UnfinishedMaharalGolemUpgrade.description>一件未完成的玛哈拉尔魔像升级组件。</TM_UnfinishedMaharalGolemUpgrade.description>
+  <TM_UnfinishedMaharalGolemUpgrade.label>未完成的玛哈拉尔魔像升级件</TM_UnfinishedMaharalGolemUpgrade.label>
+  <TM_UnfinishedMechaGolem.description>一具未完成的机甲魔像。</TM_UnfinishedMechaGolem.description>
+  <TM_UnfinishedMechaGolem.label>未完成的机甲魔像</TM_UnfinishedMechaGolem.label>
+  <TM_UnfinishedMechaGolemUpgrade.description>一件未完成的机甲魔像升级组件。</TM_UnfinishedMechaGolemUpgrade.description>
+  <TM_UnfinishedMechaGolemUpgrade.label>未完成的机甲魔像升级件</TM_UnfinishedMechaGolemUpgrade.label>
+  <TM_UnfinishedSilkGolem.description>一具未完成的丝绸魔像。</TM_UnfinishedSilkGolem.description>
+  <TM_UnfinishedSilkGolem.label>未完成的丝绸魔像</TM_UnfinishedSilkGolem.label>
+  <TM_UnfinishedSilkGolemUpgrade.description>一件未完成的丝绸魔像升级组件。</TM_UnfinishedSilkGolemUpgrade.description>
+  <TM_UnfinishedSilkGolemUpgrade.label>未完成的丝绸魔像升级件</TM_UnfinishedSilkGolemUpgrade.label>
+  <TM_UnfinishedStoneGolem.description>一具未完成的岩石魔像。</TM_UnfinishedStoneGolem.description>
+  <TM_UnfinishedStoneGolem.label>未完成的岩石魔像</TM_UnfinishedStoneGolem.label>
+  <TM_UnfinishedStoneGolemUpgrade.description>一件未完成的岩石魔像升级组件。</TM_UnfinishedStoneGolemUpgrade.description>
+  <TM_UnfinishedStoneGolemUpgrade.label>未完成的岩石魔像升级件</TM_UnfinishedStoneGolemUpgrade.label>
+  <TM_UnfinishedStrawGolem.description>一具未完成的稻草魔像。</TM_UnfinishedStrawGolem.description>
+  <TM_UnfinishedStrawGolem.label>未完成的稻草魔像</TM_UnfinishedStrawGolem.label>
+  <TM_UnfinishedStrawGolemUpgrade.description>一件未完成的稻草魔像升级组件。</TM_UnfinishedStrawGolemUpgrade.description>
+  <TM_UnfinishedStrawGolemUpgrade.label>未完成的稻草魔像升级件</TM_UnfinishedStrawGolemUpgrade.label>
+  <TM_UnfinishedWoodGolem.description>一具未完成的木制魔像。</TM_UnfinishedWoodGolem.description>
+  <TM_UnfinishedWoodGolem.label>未完成的木制魔像</TM_UnfinishedWoodGolem.label>
+  <TM_UnfinishedWoodGolemUpgrade.description>一件未完成的木制魔像升级组件。</TM_UnfinishedWoodGolemUpgrade.description>
+  <TM_UnfinishedWoodGolemUpgrade.label>未完成的木制魔像升级件</TM_UnfinishedWoodGolemUpgrade.label>
+  <TM_Wind_ElementalR.meatLabel>元素尘埃</TM_Wind_ElementalR.meatLabel>
+  <TM_Wind_ElementalR.race.meatLabel>元素尘埃</TM_Wind_ElementalR.race.meatLabel>
+  <TM_WinterStaff.description>一柄顶部镶嵌着冰晶碎片王冠的蓝钢权杖。触碰杖身时永远冰冷刺骨，仿佛时刻提醒着持有者它凛冽的寒冬威权。此杖拥有双重威能：既能大幅增强魔法师与生俱来的魔力，又能在任何环境下唤起冰雹风暴。然而这份力量亦有代价——握持此杖时会不断吸取持有者的体温与能量，若持有者是魔法师，这股寒意还会进一步扩散至周围的大气之中。唯有魔法师才能激发此权杖的力量。
+
+此武器带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+80
+技能冷却：-30%
+魔法抗性：+20%
+奥术伤害：+50%
+
+附带技能：冰雹风暴</TM_WinterStaff.description>
+  <TM_WinterStaff.label>凛冬统御</TM_WinterStaff.label>
+  <TM_WinterStaff.tools.0.label>杖身</TM_WinterStaff.tools.0.label>
+  <TM_WinterStaff.tools.1.label>杖首</TM_WinterStaff.tools.1.label>
+  <TM_WinterStaff.verbs.0.label>凛冬统御</TM_WinterStaff.verbs.0.label>
+  <TM_WizardHat.description>适合任何巫师或魔女佩戴的经典尖顶帽。帽内设有隐蔽的储物夹层，并能提供社交与成瘾品制作加成。
+
+巫师帽带有魔法附魔，可为受训的魔法师与战士提供额外加成：
+最大能量：+5%
+奥术强度：+5%</TM_WizardHat.description>
+  <TM_WizardHat.label>巫师帽</TM_WizardHat.label>
+  <TM_WoodGolem.description>将魔法能量注入木石结构中制成的魔像。</TM_WoodGolem.description>
+  <TM_WoodGolem.label>木制魔像</TM_WoodGolem.label>
+  <TM_WoodGolem.tools.0.label>灵力冲击</TM_WoodGolem.tools.0.label>
+  <TM_WoodGolem.tools.1.label>框架猛砸</TM_WoodGolem.tools.1.label>
+  <TM_WoodGolem_Workstation.description>木制魔像运用了魔像术的基础原理，是由木材、石料与钢铁拼合成中空球形的简易构装体，框架内部包裹着一枚魔法核心。木制魔像能够承担基础制作、照料动物、烹饪与药物合成工作。低廉的造价使其能在殖民地早期胜任多种职责，但效率较低且容易损毁。
+
+处于休眠状态时，可对魔像进行改装或升级。木制魔像会缓慢自行恢复能量。激活此魔像最多需要4秒。</TM_WoodGolem_Workstation.description>
+  <TM_WoodGolem_Workstation.label>休眠的木制魔像</TM_WoodGolem_Workstation.label>
+  <TableArcaneForge.description>奥术锻炉使魔法师能够驾驭纯粹的奥术能量来凭空塑造成型物品。
+
+从科学角度来看，奥术锻炉可被称为物质重构机，尽管其确切原理至今成谜。唯有具备操控奥术能量能力的人才能使用奥术锻炉。
+
+使用奥术锻炉能大幅提高制作速度，但会消耗法力。成品质地取决于魔法师的智识技能与职业等级。</TableArcaneForge.description>
+  <TableArcaneForge.label>奥术锻炉</TableArcaneForge.label>
+  <TableMagicCircle.description>魔法阵是一种通过将物质界与奥术能量汇聚于焦点来增幅魔法的构筑物。它看似简洁，实则刻满了繁复的符文，建造精度极高。
+
+魔法师可借助魔法阵增强自身力量，或与其他魔法师合力引发独特而强大的法术效果。魔法阵最多可容纳六名魔法师共同施法。
+
+建造所用的材料会直接影响魔法阵的品质：
+岩石（任意）：无加成
+钢铁：无加成
+木材：无加成
+翡翠：成功率 +30%
+白银：返还25%材料消耗
+玻璃钢：事件点数 +15%，持续时间 +10%
+黄金：事件点数 +20%，持续时间 +20%，返还15%材料消耗
+铀：持续时间与成功率 +20%
+奥术合金：成功率 +15%，返还25%法力消耗
+
+*管理提示：当魔法阵检测到足以执行仪式的魔法师时会自动充能。</TableMagicCircle.description>
+  <TableMagicCircle.label>魔法阵</TableMagicCircle.label>
+  <TableSmallMagicCircle.description>魔法聚能点是研究魔力脉络与奥术互联的副产物。聚能点能让魔法师直观感知自身与盖亚及其他魔法师的联结，从而更深入地与自然、秩序和混沌互动。聚能点可将两名魔法师的奥术力量连接起来以举行强力仪式。
+
+建造所用的材料会直接影响法阵的品质：
+岩石（任意）：无加成
+钢铁：无加成
+木材：无加成
+翡翠：成功率 +15%
+白银：返还15%材料消耗
+玻璃钢：事件点数 +15%
+黄金：事件点数 +10%，持续时间 +15%，返还10%材料消耗
+铀：持续时间与成功率 +10%
+奥术合金：成功率 +10%，返还10%法力消耗
+
+*管理提示：当法阵检测到足以执行仪式的魔法师时会自动充能。无法强制魔法师在聚能点工作，但条件满足时他们会自行前往举行仪式。</TableSmallMagicCircle.description>
+  <TableSmallMagicCircle.label>魔法聚能点</TableSmallMagicCircle.label>
+  <Torn_BookOfArcanist.comps.0.useLabel>阅读</Torn_BookOfArcanist.comps.0.useLabel>
+  <Torn_BookOfBard.comps.0.useLabel>阅读</Torn_BookOfBard.comps.0.useLabel>
+  <Torn_BookOfChaos.comps.0.useLabel>阅读</Torn_BookOfChaos.comps.0.useLabel>
+  <Torn_BookOfChaos.description>教会一个具有魔法天赋的角色混沌魔法的传承。</Torn_BookOfChaos.description>
+  <Torn_BookOfChaos.label>手稿残页: 混沌</Torn_BookOfChaos.label>
+  <Torn_BookOfChronomancer.comps.0.useLabel>阅读</Torn_BookOfChronomancer.comps.0.useLabel>
+  <Torn_BookOfChronomancer.description>教会一个具有魔法天赋的角色如何成为时间法师，洞悉并操控跨越时间的现实。
+这份奥术手稿并不完整，阅读者可能无法从中学到部分乃至全部时间法师技能。</Torn_BookOfChronomancer.description>
+  <Torn_BookOfChronomancer.label>手稿残页: 时间魔法</Torn_BookOfChronomancer.label>
+  <Torn_BookOfDemons.comps.0.useLabel>阅读</Torn_BookOfDemons.comps.0.useLabel>
+  <Torn_BookOfDemons.description>详细记载了与恶魔缔结契约以换取力量的仪式。这份契约会将契约者与恶魔精华真正绑定在一起，并改变其基因构造。这种绑定对男性和女性会产生截然不同的影响。只有具有魔法天赋的使用者才能让恶魔同意缔结契约。
+
+*第一页底部潦草地写着一行批注* 手稿中并未写明恶魔能从这份契约中得到什么……慎用。
+
+这份奥术手稿并不完整，未能阐明完整的契约流程；阅读后可能无法立即解锁全部恶魔学技能。</Torn_BookOfDemons.description>
+  <Torn_BookOfDemons.label>手稿残页: 恶魔学</Torn_BookOfDemons.label>
+  <Torn_BookOfEarth.comps.0.useLabel>阅读</Torn_BookOfEarth.comps.0.useLabel>
+  <Torn_BookOfEarth.description>教会一个具有魔法天赋的角色将物理法则、自然元素与奥术融会贯通。
+这份奥术手稿并不完整，阅读者可能无法从中学到部分乃至全部地卜师技能。</Torn_BookOfEarth.description>
+  <Torn_BookOfEarth.label>手稿残页: 地卜术</Torn_BookOfEarth.label>
+  <Torn_BookOfEnchanter.comps.0.useLabel>阅读</Torn_BookOfEnchanter.comps.0.useLabel>
+  <Torn_BookOfEnchanter.description>教会一个具有魔法天赋的角色如何成为附魔师，操控物质与材料以达成己愿。
+这份奥术手稿并不完整，阅读者可能无法从中学到部分乃至全部附魔师技能。</Torn_BookOfEnchanter.description>
+  <Torn_BookOfEnchanter.label>手稿残页: 附魔师</Torn_BookOfEnchanter.label>
+  <Torn_BookOfGolemancy.comps.0.useLabel>阅读</Torn_BookOfGolemancy.comps.0.useLabel>
+  <Torn_BookOfGolemancy.description>教会一个具有魔法天赋的角色如何成为魔像师——一种利用印记与符文将奥术能量注入凡物的隐世法师。</Torn_BookOfGolemancy.description>
+  <Torn_BookOfGolemancy.label>手稿残页: 魔像师</Torn_BookOfGolemancy.label>
+  <Torn_BookOfHeartOfFrost.comps.0.useLabel>阅读</Torn_BookOfHeartOfFrost.comps.0.useLabel>
+  <Torn_BookOfHemomancy.comps.0.useLabel>阅读</Torn_BookOfHemomancy.comps.0.useLabel>
+  <Torn_BookOfHemomancy.description>教会一个具有魔法天赋的角色如何成为血法师，以鲜血之力驱动魔法。
+这份奥术手稿并不完整，阅读者可能无法从中学到部分乃至全部血法师技能。</Torn_BookOfHemomancy.description>
+  <Torn_BookOfHemomancy.label>手稿残页: 血魔法</Torn_BookOfHemomancy.label>
+  <Torn_BookOfInnerFire.comps.0.useLabel>阅读</Torn_BookOfInnerFire.comps.0.useLabel>
+  <Torn_BookOfMagitech.comps.0.useLabel>阅读</Torn_BookOfMagitech.comps.0.useLabel>
+  <Torn_BookOfMagitech.description>教会一个具有魔法天赋的角色科技法师之道，洞悉科学与魔法之间的联系。
+这份奥术手稿并不完整，阅读者无法直接习得科技法师的辅助技能，但仍可选择其主修的科技魔法路线。</Torn_BookOfMagitech.description>
+  <Torn_BookOfMagitech.label>手稿残页: 科技魔法</Torn_BookOfMagitech.label>
+  <Torn_BookOfNature.comps.0.useLabel>阅读</Torn_BookOfNature.comps.0.useLabel>
+  <Torn_BookOfPriest.comps.0.useLabel>阅读</Torn_BookOfPriest.comps.0.useLabel>
+  <Torn_BookOfShamanism.comps.0.useLabel>阅读</Torn_BookOfShamanism.comps.0.useLabel>
+  <Torn_BookOfShamanism.description>教会一个具有魔法天赋的角色如何成为萨满——专注于仪式魔法以施展强力诅咒与祝福，并借由图腾延伸自身影响力的部族导师。</Torn_BookOfShamanism.description>
+  <Torn_BookOfShamanism.label>手稿残页: 萨满</Torn_BookOfShamanism.label>
+  <Torn_BookOfStormBorn.comps.0.useLabel>阅读</Torn_BookOfStormBorn.comps.0.useLabel>
+  <Torn_BookOfSummoner.comps.0.useLabel>阅读</Torn_BookOfSummoner.comps.0.useLabel>
+  <Torn_BookOfTheSun.comps.0.useLabel>阅读</Torn_BookOfTheSun.comps.0.useLabel>
+  <Torn_BookOfTheSun.description>教会一个具有魔法天赋的角色如何成为光明法师。光明法师操控日光之力，施展炽烈而极具破坏力的魔法。</Torn_BookOfTheSun.description>
+  <Torn_BookOfTheSun.label>手稿残页: 光明法师</Torn_BookOfTheSun.label>
+  <Torn_BookOfUndead.comps.0.useLabel>阅读</Torn_BookOfUndead.comps.0.useLabel>
+  <Torn_BookOfValiant.comps.0.useLabel>阅读</Torn_BookOfValiant.comps.0.useLabel>
+  <UnfinishedAdvArcane.comps.0.useLabel>书写</UnfinishedAdvArcane.comps.0.useLabel>
+  <UnfinishedArcane.comps.0.useLabel>书写</UnfinishedArcane.comps.0.useLabel>
+  <UnfinishedMartial.comps.0.useLabel>书写</UnfinishedMartial.comps.0.useLabel>
+</LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GlobalCooldown>アビリティのクールダウン</TM_GlobalCooldown>
+  <TM_GlobalWarmup>アビリティの詠唱・準備時間</TM_GlobalWarmup>
+  <TM_GlobalTimingDesc>敵や追加クラスを含むすべてのRWoMアビリティに適用されます。100%が標準で、低い値ほど高速になります。既に発生中のクールダウンには反映されません。</TM_GlobalTimingDesc>
+</LanguageData>

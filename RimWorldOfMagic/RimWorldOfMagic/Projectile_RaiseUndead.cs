@@ -104,16 +104,7 @@ namespace TorannMagic
                                         }
                                         if (undeadPawn.Dead)
                                         {
-                                            //if(undeadPawn.workSettings != null && undeadPawn.story != null && undeadPawn.story.traits != null && undeadPawn.story.traits.HasTrait(TorannMagicDefOf.Undead))
-                                            //{
-                                            //    Log.Message("copying old priorities");
-                                            //    DefMap<WorkTypeDef, int> tmppriorities = Traverse.Create(root: undeadPawn.workSettings).Field(name: "priorities").GetValue<DefMap<WorkTypeDef, int>>();
-                                            //    priorities = new DefMap<WorkTypeDef, int>();
-                                            //    foreach(WorkTypeDef item in from w in DefDatabase<WorkTypeDef>.AllDefs select w)
-                                            //    {
-                                            //        priorities[item] = tmppriorities[item];
-                                            //    }                                                    
-                                            //}
+                                            UndeadPolicyRetention.CaptureIfMissingBeforeResurrect(undeadPawn);
                                             if (!ResurrectionUtility.TryResurrect(undeadPawn)) { z++; continue; }
                                         }
                                         raisedPawns++;
@@ -253,11 +244,7 @@ namespace TorannMagic
                                             {
                                                 TM_MoteMaker.ThrowPoisonMote(undeadPawn.Position.ToVector3Shifted(), map, Rand.Range(.4f, .6f));
                                             }
-                                            //if(priorities != null)
-                                            //{
-                                            //    Log.Message("loading priorities");
-                                            //    Traverse.Create(root: undeadPawn).Field(name: "priorities").SetValue(priorities);
-                                            //}
+                                            UndeadPolicyRetention.RestoreOnReanimate(undeadPawn, alreadyUndead);
                                         }
                                     }
                                     else

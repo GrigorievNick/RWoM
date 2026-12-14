@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <JobDriver_AssistMagicCircle.reportString>正在筹备法阵仪式。</JobDriver_AssistMagicCircle.reportString>
+  <JobDriver_Discord.reportString>正在制造不和。</JobDriver_Discord.reportString>
+  <JobDriver_DoFor.reportString>正在准备攻击。</JobDriver_DoFor.reportString>
+  <JobDriver_DoMagicBill.reportString>正在TargetA处进行魔法作业。</JobDriver_DoMagicBill.reportString>
+  <JobDriver_FleshChop.reportString>正在砍伐植物与树木。</JobDriver_FleshChop.reportString>
+  <JobDriver_FleshHarvest.reportString>正在收割植物。</JobDriver_FleshHarvest.reportString>
+  <JobDriver_GolemAbilityJob.reportString>正在施展魔像技能。</JobDriver_GolemAbilityJob.reportString>
+  <JobDriver_GolemAttackStatic.reportString>正在锁定TargetA。</JobDriver_GolemAttackStatic.reportString>
+  <JobDriver_GolemDespawn.reportString>正在休眠停机。</JobDriver_GolemDespawn.reportString>
+  <JobDriver_GolemDespawnWait.reportString>正在休眠停机。</JobDriver_GolemDespawnWait.reportString>
+  <JobDriver_GolemSelfTend.reportString>正在自我修护。</JobDriver_GolemSelfTend.reportString>
+  <JobDriver_GotoAndCast.reportString>正在执行魔法作业。</JobDriver_GotoAndCast.reportString>
+  <JobDriver_MechaMine.reportString>正在执行采矿协议。</JobDriver_MechaMine.reportString>
+  <JobDriver_PlaceLightningTrap.reportString>正在布置闪电陷阱。</JobDriver_PlaceLightningTrap.reportString>
+  <JobDriver_PsionicBarrier.reportString>正在投射灵能屏障。</JobDriver_PsionicBarrier.reportString>
+  <JobDriver_SpiritDrain.reportString>正在汲取灵力。</JobDriver_SpiritDrain.reportString>
+  <JobDriver_SummonDemon.reportString>正在标记祭品。</JobDriver_SummonDemon.reportString>
+  <JobDriver_TM_Command.reportString>正在鼓舞同伴。</JobDriver_TM_Command.reportString>
+  <JobDriver_TM_GotoAndWait.reportString>正在原地待命。</JobDriver_TM_GotoAndWait.reportString>
+  <JobDriver_TM_Meditate.reportString>正在深度冥想。</JobDriver_TM_Meditate.reportString>
+  <JobDriver_TM_Teach.reportString>正在训练与指导。</JobDriver_TM_Teach.reportString>
+  <TMCastIdeoAbility.reportString>正在施展文化技能。</TMCastIdeoAbility.reportString>
+  <TM_BestowClass.reportString>正在指引TargetA踏上奥术之道。</TM_BestowClass.reportString>
+  <TM_BestowMagic.reportString>正在向TargetA赐予魔法天赋。</TM_BestowMagic.reportString>
+  <TM_SearchTowerClue.reportString>正在搜寻废弃图书馆。</TM_SearchTowerClue.reportString>
+  <TM_SeverMagic.reportString>正在断绝TargetA与魔法的联系。</TM_SeverMagic.reportString>
+  <TM_StudyTowerSeal.reportString>正在破译图书馆结界。</TM_StudyTowerSeal.reportString>
+  <TM_UnlockAcademySeal.reportString>正在破译学院封印。</TM_UnlockAcademySeal.reportString>
+</LanguageData>

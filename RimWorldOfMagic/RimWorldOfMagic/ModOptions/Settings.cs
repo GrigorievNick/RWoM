@@ -18,6 +18,7 @@ namespace TorannMagic.ModOptions
     {
         public float xpMultiplier = 1f;
         public float abilityCooldownMultiplier = 1f;
+        public float combatAbilityCooldownMultiplier = 0.50f;
         public float abilityWarmupMultiplier = 1f;
         public float needMultiplier = 1f;        
         public bool AICasting = true;
@@ -27,6 +28,7 @@ namespace TorannMagic.ModOptions
         public bool grimoireOnAbilityBar = true;  // false = Grimoire becomes an inspect-pane tab instead of a gizmo
         public bool newProgressionBeta = true;    // Only used at startup.
         internal bool progressionStartupChoicePending = true;
+        public int maxClassesPerPawn = 2;
         public float baseMageChance = 1f;
         public float baseFighterChance = 1f;
         public float advMageChance = 0.5f;
@@ -60,9 +62,16 @@ namespace TorannMagic.ModOptions
         public bool showWarmupTelegraph = true;
         public bool showAvatarAndGroundVfx = true;
         public bool showEnhancedGizmoFrames = true;
+        public bool useClassicAbilityIcons = false;
         public bool enableElementalReactions = true;
+        public bool enableAetherFlow = true;
+        public bool hardcoreAetherConservation = false;
+        public float aetherViscosity = 1.0f;
         public bool showGrimoireMilestoneAlert = true;
         public bool showTacticalStatusAlerts = true;
+        public bool showWorkshopUpdateNotifications = true;
+        public string dismissedWorkshopUpdateSignature = string.Empty;
+        public string lastSeenInstalledRWoMVersion = string.Empty;
         public float classIconSize = 1f;
         public float atlasWidthFactor = 1f;
         public bool shrinkIcons = false;
@@ -117,6 +126,7 @@ namespace TorannMagic.ModOptions
         public bool Shaman = true;
         public bool Golemancer = true;
         public bool Empath = true;
+        public bool WeatherMage = true;
 
         public bool Gladiator = true;
         public bool Bladedancer = true;
@@ -156,11 +166,17 @@ namespace TorannMagic.ModOptions
             Settings.Instance = this;
         }
 
+        public static int ClampMaxClassesPerPawn(int val)
+            => Mathf.Clamp(val, 1, 6);
+
         public static float ClampAtlasWidthFactor(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.01f ? 1f : val, 0.35f, 1f);
 
         public static float ClampVfxIntensity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) ? 0.85f : val, 0.20f, 1.35f);
+
+        public static float ClampAetherViscosity(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.05f ? 1.0f : val, 0.40f, 2.00f);
 
         public static float EffectiveAtlasWidth(float screenWidth, float factor)
         {
@@ -173,6 +189,8 @@ namespace TorannMagic.ModOptions
         {
             Scribe_Values.Look<float>(ref this.xpMultiplier, "xpMultiplier", 1f, false);
             Scribe_Values.Look(ref abilityCooldownMultiplier, "abilityCooldownMultiplier", 1f);
+            Scribe_Values.Look(ref combatAbilityCooldownMultiplier, "combatAbilityCooldownMultiplier", 0.50f);
+            combatAbilityCooldownMultiplier = Mathf.Clamp(float.IsNaN(combatAbilityCooldownMultiplier) || float.IsInfinity(combatAbilityCooldownMultiplier) ? 0.50f : combatAbilityCooldownMultiplier, 0.20f, 1.50f);
             Scribe_Values.Look(ref abilityWarmupMultiplier, "abilityWarmupMultiplier", 1f);
             Scribe_Values.Look<float>(ref this.needMultiplier, "needMultiplier", 1f, false);            
             Scribe_Values.Look<bool>(ref this.AICasting, "AICasting", true, false);
@@ -184,6 +202,8 @@ namespace TorannMagic.ModOptions
             // instance (without a file to load) starts enabled and pending.
             Scribe_Values.Look(ref newProgressionBeta, "newProgressionBeta", false, forceSave: true);
             Scribe_Values.Look(ref progressionStartupChoicePending, "progressionStartupChoicePending", false);
+            Scribe_Values.Look(ref maxClassesPerPawn, "maxClassesPerPawn", 2);
+            maxClassesPerPawn = ClampMaxClassesPerPawn(maxClassesPerPawn);
             Scribe_Values.Look<bool>(ref this.AIMarking, "AIMarking", true, false);
             Scribe_Values.Look<bool>(ref this.AIFighterMarking, "AIFighterMarking", false, false);
             Scribe_Values.Look<bool>(ref this.AIFriendlyMarking, "AIFriendlyMarking", false, false);
@@ -209,9 +229,19 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showWarmupTelegraph, "showWarmupTelegraph", true, false);
             Scribe_Values.Look<bool>(ref this.showAvatarAndGroundVfx, "showAvatarAndGroundVfx", true, false);
             Scribe_Values.Look<bool>(ref this.showEnhancedGizmoFrames, "showEnhancedGizmoFrames", true, false);
+            Scribe_Values.Look<bool>(ref this.useClassicAbilityIcons, "useClassicAbilityIcons", false, false);
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
+            Scribe_Values.Look<bool>(ref this.enableAetherFlow, "enableAetherFlow", true, false);
+            Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
+            Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
+            this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);
             Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
             Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);
+            Scribe_Values.Look<bool>(ref this.showWorkshopUpdateNotifications, "showWorkshopUpdateNotifications", true, false);
+            Scribe_Values.Look<string>(ref this.dismissedWorkshopUpdateSignature, "dismissedWorkshopUpdateSignature", string.Empty, false);
+            Scribe_Values.Look<string>(ref this.lastSeenInstalledRWoMVersion, "lastSeenInstalledRWoMVersion", string.Empty, false);
+            this.dismissedWorkshopUpdateSignature ??= string.Empty;
+            this.lastSeenInstalledRWoMVersion ??= string.Empty;
             Scribe_Values.Look<float>(ref this.classIconSize, "classIconSize", 1f, false);
             Scribe_Values.Look<float>(ref this.atlasWidthFactor, "atlasWidthFactor", 1f, false);
             Scribe_Values.Look<bool>(ref this.unrestrictedBloodTypes, "unrestrictedBloodTypes", true, false);
@@ -280,6 +310,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.Shaman, "Shaman", true, false);
             Scribe_Values.Look<bool>(ref this.Golemancer, "Golemancer", true, false);
             Scribe_Values.Look<bool>(ref this.Empath, "Empath", true, false);
+            Scribe_Values.Look<bool>(ref this.WeatherMage, "WeatherMage", true, false);
             Scribe_Values.Look<bool>(ref this.Apothecary, "Apothecary", true, false);
             Scribe_Collections.Look(ref this.CustomClass, "CustomClass");
             Scribe_Values.Look<bool>(ref this.ManaWell, "ManaWell", true, false);

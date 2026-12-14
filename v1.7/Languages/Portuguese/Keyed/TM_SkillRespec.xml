@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>Redefinir</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Repõe todas as melhorias de pontos de habilidade gastos em {0} e devolve {1} PH. Nível, EXP, etapas de classe, provações e habilidades desbloqueadas são preservados.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>Repor todas as melhorias de pontos de habilidade de {1} em {0} e devolver {2} PH?
+
+O nível, a EXP, as etapas de iniciação, as provações concluídas e todas as habilidades desbloqueadas ou aprendidas por pergaminho serão preservados.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: {1} pontos de habilidade ({2}) devolvidos.</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>Não há melhorias de pontos de habilidade gastos para devolver.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>Não é possível repor pontos de habilidade enquanto recrutado, caído, a conjurar ou em colapso mental.</TM_Respec_UnavailableCombat>
+</LanguageData>

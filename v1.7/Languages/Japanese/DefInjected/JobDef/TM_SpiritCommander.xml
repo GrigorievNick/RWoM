@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCommanderCrew.reportString>作業班を統率している。</TM_SpiritCommanderCrew.reportString>
+  <TM_SpiritCommanderRally.reportString>味方を集結させている。</TM_SpiritCommanderRally.reportString>
+  <TM_SpiritCommanderMove.reportString>味方に前進を命じている。</TM_SpiritCommanderMove.reportString>
+  <TM_SpiritCommanderAlert.reportString>味方に警戒維持を命じている。</TM_SpiritCommanderAlert.reportString>
+  <TM_SpiritCommanderHold.reportString>味方に戦線維持を命じている。</TM_SpiritCommanderHold.reportString>
+  <TM_SpiritCommanderProvisionerAura.reportString>指揮オーラを調整している。</TM_SpiritCommanderProvisionerAura.reportString>
+  <TM_SpiritCommanderTaskMasterAura.reportString>指揮オーラを調整している。</TM_SpiritCommanderTaskMasterAura.reportString>
+  <TM_SpiritCommanderCommanderAura.reportString>指揮オーラを調整している。</TM_SpiritCommanderCommanderAura.reportString>
+</LanguageData>

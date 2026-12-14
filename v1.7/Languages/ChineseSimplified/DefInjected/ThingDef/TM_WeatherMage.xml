@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfWeather.label>残破手稿：气象法师</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>向尚未选择学派的法师传授前两个气象法术。</Torn_BookOfWeather.description>
+  <BookOfWeather.label>奥术典籍：气象法师</BookOfWeather.label>
+  <BookOfWeather.description>在学徒完成气象试炼后，向其传授冷暖两种魔法锋面。</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>精通典籍：气象法师</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>在进阶法师精通冷暖两种魔法锋面后，向其传授驱散天灾与奥术极光。阅读后会消耗典籍。飞升气象法师可抄写此书。</TM_MasterTomeWeather.description>
+</LanguageData>

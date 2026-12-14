@@ -1,0 +1,1583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AIFighterMarking>AI 战士标记</AIFighterMarking>
+  <AIFighterMarkingDesc>在 AI 战士旁显示一个小型职业图标</AIFighterMarkingDesc>
+  <AIFriendlyMarking>标记受控角色</AIFriendlyMarking>
+  <AIMarkingDesc>在 AI 魔法师旁显示一个小型职业图标</AIMarkingDesc>
+  <DeathExplosionField>{0}</DeathExplosionField>
+  <LetterLabelRitualFail>仪式失败</LetterLabelRitualFail>
+  <LetterLabelRuneCarvingFail>符文雕刻失败</LetterLabelRuneCarvingFail>
+  <LetterRitualFail>你的法师未能激活群体仪式“{0}”。本次仪式的成功率为 {1}%。所有投入材料均已损耗。</LetterRitualFail>
+  <LetterRitualFailDamage>你的法师未能激活群体仪式“{0}”，并遭受了最高 {2} 点伤害的魔力反噬。本次仪式的成功率为 {1}%。所有投入材料均已损耗。</LetterRitualFailDamage>
+  <LetterRuneCarvingFail>{0} 刚刚尝试对 {2} 进行{1}，但失败了，因为 {4}{3}。\n\n若要成功进行符文雕刻，必须满足以下条件：\n\n1. 主刀者必须是一名法师\n2. 该法师必须已学会“符文雕刻”技能。\n3. 必须拥有至少 {5} 点法力才能完成符文雕刻。\n4. 该法师必须能够从事艺术与制作工作。\n5. 满足以上所有条件后，仍需判定雕刻是否成功——符文雕刻基础成功率为 70%，并随制作技能、艺术技能与符文雕刻技能等级提升。</LetterRuneCarvingFail>
+  <MustBeUnarmed>{0} 必须徒手才能施展{1}</MustBeUnarmed>
+  <TM_60mmMortar_eff>迫击炮专家</TM_60mmMortar_eff>
+  <TM_60mmMortar_eff_desc>每级使部署 60mm 迫击炮系统的能量消耗降低 8%，命中精度提高 10%。</TM_60mmMortar_eff_desc>
+  <TM_60mmMortar_pwr>高爆装药</TM_60mmMortar_pwr>
+  <TM_60mmMortar_pwr_desc>提高爆炸伤害与爆炸半径。
+0 级：14-20 伤害，2 格半径
+1 级：15-22 伤害，2.35 格半径
+2 级：16-24 伤害，2.7 格半径
+3 级：17-26 伤害，3.05 格半径</TM_60mmMortar_pwr_desc>
+  <TM_60mmMortar_ver>优质炮弹</TM_60mmMortar_ver>
+  <TM_60mmMortar_ver_desc>提高最大射程并缩短每发炮弹之间的间隔。3 级时将单次齐射发数提高至 4 发。</TM_60mmMortar_ver_desc>
+  <TM_AbandoningMap>你的殖民者正在放弃 {0}，是否要移除该地图？</TM_AbandoningMap>
+  <TM_AbilityDescAdjustedBloodCost>当前鲜血消耗：{0} </TM_AbilityDescAdjustedBloodCost>
+  <TM_AbilityDescAdjustedChiCost>当前真气消耗：{0} </TM_AbilityDescAdjustedChiCost>
+  <TM_AbilityDescAdjustedResourceCost>当前{0}消耗：{1} </TM_AbilityDescAdjustedResourceCost>
+  <TM_AbilityDescBaseBloodCost>基础鲜血消耗：{0} </TM_AbilityDescBaseBloodCost>
+  <TM_AbilityDescBaseChiCost>基础真气消耗：{0} </TM_AbilityDescBaseChiCost>
+  <TM_AbilityDescBaseResourceCost>基础{0}消耗：{1} </TM_AbilityDescBaseResourceCost>
+  <TM_AccelerateTime_eff>正向操控</TM_AccelerateTime_eff>
+  <TM_AccelerateTime_eff_desc>每级使施放“时间加速”所需的法力降低 8%。</TM_AccelerateTime_eff_desc>
+  <TM_AccelerateTime_pwr>相对论</TM_AccelerateTime_pwr>
+  <TM_AccelerateTime_pwr_desc>增强“时间加速”的效力。
+
+目标角色衰老速度加快 10%，敌对角色会在更年轻时提前患上衰老疾病，且其他影响健康的症状也会加速恶化。同时额外损耗目标装备 100 点耐久度。</TM_AccelerateTime_pwr_desc>
+  <TM_AccelerateTime_ver>时流易变</TM_AccelerateTime_ver>
+  <TM_AccelerateTime_ver_desc>提升“时间加速”的上限：增加最大敌方目标数、降低被抵抗几率并延长时场持续时间。
+
+0 级：2 个目标，50% 成功率，100% 持续时间
+1 级：3 个目标，60% 成功率，110% 持续时间
+2 级：4 个目标，70% 成功率，120% 持续时间
+3 级：5 个目标，80% 成功率，130% 持续时间</TM_AccelerateTime_ver_desc>
+  <TM_ActivateGolem>激活</TM_ActivateGolem>
+  <TM_ActivateGolemDesc>开始激活这具魔像——激活后，魔像将如普通角色一般行动。休眠状态下正在进行的任何升级或维修都将被放弃。至少需要 {0} 点能量才能激活。</TM_ActivateGolemDesc>
+  <TM_ActivateGolemDisabled>已禁用 - {0}</TM_ActivateGolemDisabled>
+  <TM_ActivatesGolem_Time>激活魔像——通常需要短暂时间。若魔像正在接受升级改造，则无法激活。</TM_ActivatesGolem_Time>
+  <TM_AggressiveAICasting>激进 AI 施法</TM_AggressiveAICasting>
+  <TM_AlreadyHasSymbiote>{0} 已经拥有共生体了。</TM_AlreadyHasSymbiote>
+  <TM_AlreadyLearnedAbility>{0} 已经学会了{1}。</TM_AlreadyLearnedAbility>
+  <TM_AlterClothingDepth>调整衣物绘制层级</TM_AlterClothingDepth>
+  <TM_AlterClothingDepthDesc>启用后，以下选项将改变衣物的绘制先后顺序（显示在其他衣物上方或下方）。</TM_AlterClothingDepthDesc>
+  <TM_AlterFate_eff>微妙干涉</TM_AlterFate_eff>
+  <TM_AlterFate_eff_desc>每级使施展“篡改命运”所需的法力消耗降低 10%。</TM_AlterFate_eff_desc>
+  <TM_AlterFate_pwr>占卜先知</TM_AlterFate_pwr>
+  <TM_AlterFate_pwr_desc>提高使用“篡改命运”时获得有利结果的几率。篡改命运的首要目标是阻止预言成真；在 3 级时，还可在环境灾害（热浪、闪暴等）发生后的短时间内将其逆转消除。
+
+0 级：25% 阻止几率
+1 级：30% 阻止几率
+2 级：35% 阻止几率
+3 级：40% 阻止几率；可逆转环境状况</TM_AlterFate_pwr_desc>
+  <TM_AlterGameConditionFailed>{0} 未能改变{1}。</TM_AlterGameConditionFailed>
+  <TM_AncientSpiritDesc>这道远古灵体已存在了无尽岁月，早已遗忘了最初的使命。远古灵体追寻着自身的目标，并已炉火纯青地掌握了灵体能量的操控。最大灵体能量提高 50 点。</TM_AncientSpiritDesc>
+  <TM_AncientSpiritVerbatum>远古灵体</TM_AncientSpiritVerbatum>
+  <TM_AnimalAlreadyHasBond>{0} 已经与另一名游侠缔结了契约。</TM_AnimalAlreadyHasBond>
+  <TM_AnimalHasAllegience>这只动物已经效忠于其他势力。</TM_AnimalHasAllegience>
+  <TM_Apothecary>药剂师</TM_Apothecary>
+  <TM_ApothecaryHerbsGizmoLabel>草药</TM_ApothecaryHerbsGizmoLabel>
+  <TM_ArcalleumCooldown>奥金冷却：{0}%</TM_ArcalleumCooldown>
+  <TM_ArcaneBolt_eff_desc>降低奥术飞弹的法力消耗。</TM_ArcaneBolt_eff_desc>
+  <TM_ArcaneBolt_pwr_desc>提高奥术飞弹的伤害。</TM_ArcaneBolt_pwr_desc>
+  <TM_ArcaneBolt_ver_desc>增加奥术飞弹在冷却时间递增前的连续施放次数。</TM_ArcaneBolt_ver_desc>
+  <TM_ArcaneConduit>奥术导管</TM_ArcaneConduit>
+  <TM_ArcaneTatoo>奥术纹身</TM_ArcaneTatoo>
+  <TM_Arcanist>奥术法师</TM_Arcanist>
+  <TM_ArmorHarmony>美德</TM_ArmorHarmony>
+  <TM_AssaultPending>元素生物正从裂隙中涌出！</TM_AssaultPending>
+  <TM_AssignGolemRestPosition>休眠位置</TM_AssignGolemRestPosition>
+  <TM_AssignGolemRestPositionDesc>指定魔像停用休眠时应前往的位置。</TM_AssignGolemRestPositionDesc>
+  <TM_Attraction_eff>招引暗影</TM_Attraction_eff>
+  <TM_Attraction_eff_desc>每点技能使“引力深渊”的法力消耗降低 8%。</TM_Attraction_eff_desc>
+  <TM_Attraction_pwr>洞开深渊</TM_Attraction_pwr>
+  <TM_Attraction_pwr_desc>每级使“引力深渊”的作用半径扩大 1.5 格。</TM_Attraction_pwr_desc>
+  <TM_Attraction_ver>暗影利爪</TM_Attraction_ver>
+  <TM_Attraction_ver_desc>每级使引力场持续时间延长 2 秒，减速持续时间延长 25%。</TM_Attraction_ver_desc>
+  <TM_AugmentationsDisabled>灵能强化已关闭</TM_AugmentationsDisabled>
+  <TM_AugmentationsEnabled>灵能强化已开启</TM_AugmentationsEnabled>
+  <TM_AugmentationsToggleDesc>开启或关闭灵能强化的自动触发。若关闭，灵能武者将不会自动使用强化技能。</TM_AugmentationsToggleDesc>
+  <TM_Bard>吟游诗人</TM_Bard>
+  <TM_BaseSpiritDesc>一道受某种未知力量锚定在此界的彷徨灵体。其诞生的原委已不可考，但执念深重，驱使着它向生者寻求答案、公义或救赎。</TM_BaseSpiritDesc>
+  <TM_Bladedancer>剑舞者</TM_Bladedancer>
+  <TM_BloodForBlood_eff>血脉相连</TM_BloodForBlood_eff>
+  <TM_BloodForBlood_eff_desc>每级使使用“以血还血”所需的鲜血魔力消耗降低 6%。</TM_BloodForBlood_eff_desc>
+  <TM_BloodForBlood_pwr>嗜血成性</TM_BloodForBlood_pwr>
+  <TM_BloodForBlood_pwr_desc>使“以血还血”的持续时间延长 10%。</TM_BloodForBlood_pwr_desc>
+  <TM_BloodForBlood_ver>生命脉动</TM_BloodForBlood_ver>
+  <TM_BloodForBlood_ver_desc>每级使“以血还血”每次触发的治疗量提高 0.35 点（基础 1 点）。
+
+“以血还血”每次跳动时都会从施法者身上散发出一道治疗波，治疗附近的友方角色。每级还会扩大治疗脉冲的半径：
+0 级：无
+1 级：1 格半径
+2 级：2 格半径
+3 级：3 格半径</TM_BloodForBlood_ver_desc>
+  <TM_BloodGift_eff>鲜血献祭</TM_BloodGift_eff>
+  <TM_BloodGift_eff_desc>每点技能使鲜血献祭的法力消耗降低 6%，并使所有鲜血魔法的鲜血消耗降低 3%。</TM_BloodGift_eff_desc>
+  <TM_BloodGift_pwr>鲜血即力量</TM_BloodGift_pwr>
+  <TM_BloodGift_pwr_desc>每点技能使所有鲜血魔法造成的伤害提高 10%。</TM_BloodGift_pwr_desc>
+  <TM_BloodGift_ver>纯净之血</TM_BloodGift_ver>
+  <TM_BloodGift_ver_desc>使通过鲜血献祭或流血获取的鲜血魔力提高 10%。提升此技能等级还允许鲜血法师在施放鲜血献祭时汲取地面上的新鲜血液：
+0 级：无
+1 级：1 格半径
+2 级：3 格半径
+3 级：5 格半径</TM_BloodGift_ver_desc>
+  <TM_BloodMage>鲜血法师</TM_BloodMage>
+  <TM_BloodMoon_eff>饥渴</TM_BloodMoon_eff>
+  <TM_BloodMoon_eff_desc>鲜血恐魔急切地等待你的召唤：每点技能使施展“血月”所需的鲜血魔力降低 4%，并使鲜血恐魔的攻击频率提高 5%。</TM_BloodMoon_eff_desc>
+  <TM_BloodMoon_pwr>满月</TM_BloodMoon_pwr>
+  <TM_BloodMoon_pwr_desc>加深夜幕，唤来更强大的鲜血恐魔，每级使其体型与伤害提高 15%。</TM_BloodMoon_pwr_desc>
+  <TM_BloodMoon_ver>永夜</TM_BloodMoon_ver>
+  <TM_BloodMoon_ver_desc>每点技能使“血月”的持续时间延长 10%。</TM_BloodMoon_ver_desc>
+  <TM_BloodShield_eff>血涌</TM_BloodShield_eff>
+  <TM_BloodShield_eff_desc>每级使施展“鲜血护盾”所需的鲜血魔力消耗降低 6%。</TM_BloodShield_eff_desc>
+  <TM_BloodShield_pwr>浓稠之血</TM_BloodShield_pwr>
+  <TM_BloodShield_pwr_desc>每点技能使鲜血护盾的强度提高 10%。</TM_BloodShield_pwr_desc>
+  <TM_BloodShield_ver>凝血愈创</TM_BloodShield_ver>
+  <TM_BloodShield_ver_desc>每级使鲜血护盾产生的治疗量提高 15%。</TM_BloodShield_ver_desc>
+  <TM_BondedAnimalReleaseToColony>{0} 与 {1} 之间的契约已解除，但 {0} 选择留在殖民地。</TM_BondedAnimalReleaseToColony>
+  <TM_BondedPawnNotSpawned>无法链接至契约角色 {0}，其灵魂正处于转移状态。</TM_BondedPawnNotSpawned>
+  <TM_BonusDamage>额外伤害：{0}</TM_BonusDamage>
+  <TM_BookCausesWeakness>研读这本魔典会使读者染上奥术虚弱。</TM_BookCausesWeakness>
+  <TM_BookExperienceCombat>战技职业经验获取</TM_BookExperienceCombat>
+  <TM_BookExperienceGrimoire>魔法职业经验获取</TM_BookExperienceGrimoire>
+  <TM_Boundless>无拘无束</TM_Boundless>
+  <TM_Branding_eff>烙印大师</TM_Branding_eff>
+  <TM_Branding_eff_desc>每级使维持印记带来的法力恢复惩罚降低 10%。</TM_Branding_eff_desc>
+  <TM_Branding_pwr>强效烙印</TM_Branding_pwr>
+  <TM_Branding_pwr_desc>提高每种印记的效果强度。</TM_Branding_pwr_desc>
+  <TM_Brightmage>光明法师</TM_Brightmage>
+  <TM_BrokenOutOfMentalState>{0} 在心灵护印的庇护下摆脱了{1}精神状态。</TM_BrokenOutOfMentalState>
+  <TM_BuckshotFireCount>霰弹弹丸数：{0}</TM_BuckshotFireCount>
+  <TM_CQCDisabled>近身格斗已关闭</TM_CQCDisabled>
+  <TM_CQCEnabled>近身格斗已开启</TM_CQCEnabled>
+  <TM_CQCToggleDesc>开启或关闭近身格斗（CQC）的自动触发；该技能仅在近战交锋中触发。</TM_CQCToggleDesc>
+  <TM_CQC_eff>迅捷</TM_CQC_eff>
+  <TM_CQC_eff_desc>每级使近身格斗的能量消耗降低 10%。</TM_CQC_eff_desc>
+  <TM_CQC_pwr>劲力</TM_CQC_pwr>
+  <TM_CQC_pwr_desc>每级使近身格斗打击伤害提高 2 点（基础伤害 10-14）。</TM_CQC_pwr_desc>
+  <TM_CQC_ver>平衡</TM_CQC_ver>
+  <TM_CQC_ver_desc>提高触发近身格斗反击的几率：
+0 级：20%
+1 级：25%
+2 级：28%
+3 级：30%</TM_CQC_ver_desc>
+  <TM_CameraSnap>传送后镜头跟随</TM_CameraSnap>
+  <TM_CameraSnapDesc>角色使用传送类技能（闪烁、次元之刃等）后，将镜头自动移至当前选中的角色位置</TM_CameraSnapDesc>
+  <TM_CanNotTeachCombat>{0} 无法向 {1} 传授战技，因为 {1} 不是战士。</TM_CanNotTeachCombat>
+  <TM_CanNotTeachCombatDislike>由于对 {1} 心存不满，{0} 拒绝向 {1} 传授战技。</TM_CanNotTeachCombatDislike>
+  <TM_CanNotTeachMagic>{0} 无法指导 {1} 修习魔法，因为 {1} 不是法师。</TM_CanNotTeachMagic>
+  <TM_CanNotTeachMagicDislike>由于对 {1} 心存不满，{0} 拒绝指导 {1} 修习魔法。</TM_CanNotTeachMagicDislike>
+  <TM_CancelPolymorph>解除变形</TM_CancelPolymorph>
+  <TM_CancelPolymorphDesc>使施法者恢复到变形前的原始形态。</TM_CancelPolymorphDesc>
+  <TM_CannotAlterWeatherType>无法由{0}转化为其他天气类型</TM_CannotAlterWeatherType>
+  <TM_CannotCastUnderRoof>{0} 无法在屋顶下使用{1}。</TM_CannotCastUnderRoof>
+  <TM_CannotCreateStone>{0} 尚无法用{1}制作附魔石。</TM_CannotCreateStone>
+  <TM_CannotEnchantArtifact>{0} 无法为 {1} 附魔，该物品已无法继续强化附魔。</TM_CannotEnchantArtifact>
+  <TM_CannotMimicBloodMage>无法复制鲜血法师的技能。</TM_CannotMimicBloodMage>
+  <TM_CannotPossess>{0} 无法附身{1}。</TM_CannotPossess>
+  <TM_CannotPossessNow>{0} 无法附身当前状态下的 {1}。</TM_CannotPossessNow>
+  <TM_CannotSoulBondAnother>{0} 无法与 {1} 建立灵魂链接。{1} 已经与他人维持着此类链接。</TM_CannotSoulBondAnother>
+  <TM_CannotSoulBondThing>无法与目标建立灵魂链接。{0} 只能与拥有近似灵魂的存活角色缔结灵魂链接并从中获益。</TM_CannotSoulBondThing>
+  <TM_CannotSoulBondUndead>{0} 无法与亡灵建立灵魂链接。</TM_CannotSoulBondUndead>
+  <TM_CannotSoulBondUnwilling>无法与 {1} 建立灵魂链接。{0} 只能与自愿的角色（同一派系）缔结灵魂链接。</TM_CannotSoulBondUnwilling>
+  <TM_Cantrips_eff>戏法精通</TM_Cantrips_eff>
+  <TM_Cantrips_eff_desc>每点技能使最大法力维持占用降低 3%，能量恢复惩罚降低 3%。
+15 级：流浪者获得体力，并可学习无职业限制的通用战技。</TM_Cantrips_eff_desc>
+  <TM_Cantrips_pwr>戏法威力</TM_Cantrips_pwr>
+  <TM_Cantrips_pwr_desc>为通用戏法赋予额外威力：
+1 级：烟云蔽日可使敌人致盲
+2 级：奥术飞弹最低连发数提高至 2 发
+3 级：清洁旋风移动速度加快 33%
+4 级：熄灭可对元素生物造成伤害，并对恶魔造成高额伤害
+5 级：传送、圣光术与召唤仆从获得 1 级职业威力强化
+6 级：法力转移与法力虹吸必定附加增益/减益效果
+7 级：奥术飞弹最低连发数提高至 3 发
+8 级：拼补修复速度提高 25%
+9 级：闪电陷阱触发效果持续更久，并铺出一层积雪
+10 级：传送、圣光术与召唤仆从获得 2 级职业威力强化
+11 级：魔法热源会向敌人喷吐火焰
+12 级：魔法冷源会减缓附近敌人的移动速度
+13 级：奥术电源节点会电击附近的敌人
+14 级：唤雨者将召来猛烈雷暴（代替普通降雨），雷击会集中轰击敌人
+15 级：传送、圣光术与召唤仆从获得 3 级职业威力强化</TM_Cantrips_pwr_desc>
+  <TM_Cantrips_ver>戏法妙用</TM_Cantrips_ver>
+  <TM_Cantrips_ver_desc>为通用戏法增添额外功能与妙用：
+1 级：闪烁可震晕目标区域周围的敌人
+2 级：烟云蔽日半径扩大 2 格
+3 级：法力护盾效率提高 25%
+4 级：清洁旋风持续时间延长 25%
+5 级：传送、圣光术与召唤仆从获得 1 级职业通用强化
+6 级：魔法冷源、魔法热源与奥术电源节点提供小幅增益
+7 级：法力护盾效率提高 40%
+8 级：拼补不再对目标施加负面效果
+9 级：魔法冷源、魔法热源与奥术电源节点提供额外增益
+10 级：传送、圣光术与召唤仆从获得 2 级职业通用强化
+11 级：模糊身影闪避率从 20% 提高至 30%
+12 级：隐身术持续时间延长 25%，并在开启时治疗自身
+13 级：法师之光每 7-13 秒向 24 格内的敌人射出一道闪电
+14 级：电磁脉冲有 40% 几率尝试对机器人与机械族触发“破坏”效果
+15 级：传送、圣光术与召唤仆从获得 3 级职业通用强化</TM_Cantrips_ver_desc>
+  <TM_CarvingFailedChance>符文雕刻失败。</TM_CarvingFailedChance>
+  <TM_CasterMute>{0} 处于禁魔沉默状态，无法施放法术。</TM_CasterMute>
+  <TM_CeaseToExist>{0} 已烟消云散……</TM_CeaseToExist>
+  <TM_ChainLightning_eff>电离大气</TM_ChainLightning_eff>
+  <TM_ChainLightning_eff_desc>每点技能使法力消耗降低 6%。</TM_ChainLightning_eff_desc>
+  <TM_ChainLightning_pwr>风暴之父</TM_ChainLightning_pwr>
+  <TM_ChainLightning_pwr_desc>每点技能使连锁闪电的伤害提高 10%。</TM_ChainLightning_pwr_desc>
+  <TM_ChainLightning_ver>交织雷弧</TM_ChainLightning_ver>
+  <TM_ChainLightning_ver_desc>每点技能使连锁闪电的分叉或弹跳次数增加 1 次。</TM_ChainLightning_ver_desc>
+  <TM_ChaosMage>混沌法师</TM_ChaosMage>
+  <TM_ChaosTradition_eff>变幻无常</TM_ChaosTradition_eff>
+  <TM_ChaosTradition_eff_desc>混沌法师在变幻中如鱼得水——每级都会在使用“混沌传承”时带来额外收益。升级需消耗 2 点技能点。
+
+0 级：随机更换所有已学技能
+1 级：获得持续 24 小时的 +8 心情加成
+2 级：恢复最多 40 点法力
+3 级：施加可叠加的属性强化增益</TM_ChaosTradition_eff_desc>
+  <TM_ChaosTradition_pwr>混沌洪流</TM_ChaosTradition_pwr>
+  <TM_ChaosTradition_pwr_desc>提高狂野魔法触发有益激涌的几率，并降低反噬几率。不影响恒为 3% 的中性事件几率。升级需消耗 2 点技能点。
+
+0 级：(+)2% : (-)5%
+1 级：(+)3% : (-)4%
+2 级：(+)4% : (-)3%
+3 级：(+)5% : (-)2%</TM_ChaosTradition_pwr_desc>
+  <TM_ChaosTradition_ver>千变万化</TM_ChaosTradition_ver>
+  <TM_ChaosTradition_ver_desc>增加混沌法师通过“混沌传承”同时习得的技能数量。“混沌传承”本身永远不会被移除。升级需消耗 2 点技能点。
+
+0 级：2 个技能
+1 级：3 个技能
+2 级：4 个技能
+3 级：5 个技能</TM_ChaosTradition_ver_desc>
+  <TM_ChargeManaStorage>蓄能：{0}%</TM_ChargeManaStorage>
+  <TM_Chi_eff>聚气凝神</TM_Chi_eff>
+  <TM_Chi_eff_desc>每点技能使使用真气技能所需的真气消耗降低 6%。</TM_Chi_eff_desc>
+  <TM_Chi_pwr>破气爆裂</TM_Chi_pwr>
+  <TM_Chi_pwr_desc>使单次燃烧的最大能量上限提高 20%（基础上限为 50 点能量）。
+受影响的角色每被燃烧 1 点能量便承受 0.4 点伤害并陷入眩晕。</TM_Chi_pwr_desc>
+  <TM_Chi_ver>灵气丹田</TM_Chi_ver>
+  <TM_Chi_ver_desc>每点技能使真气自然衰减速度降低 20%。</TM_Chi_ver_desc>
+  <TM_Chronomancer>时空法师</TM_Chronomancer>
+  <TM_ChronostaticField_eff>精准时机</TM_ChronostaticField_eff>
+  <TM_ChronostaticField_eff_desc>每级使施放“时滞力场”的法力消耗降低 6%。</TM_ChronostaticField_eff_desc>
+  <TM_ChronostaticField_pwr>时间循环</TM_ChronostaticField_pwr>
+  <TM_ChronostaticField_pwr_desc>每级使“时滞力场”的持续时间延长 20%（基础持续时间 26 秒）。</TM_ChronostaticField_pwr_desc>
+  <TM_ChronostaticField_ver>捕时之网</TM_ChronostaticField_ver>
+  <TM_ChronostaticField_ver_desc>每级使“时滞力场”被抵抗的几率降低 10%。抵抗几率受施法者法术强度与目标抗性影响。
+
+0 级：60%
+1 级：70%
+2 级：80%
+3 级：90%</TM_ChronostaticField_ver_desc>
+  <TM_ClassOptions>职业选项</TM_ClassOptions>
+  <TM_ClassWarning>**请仅在开始新游戏时更改职业启用设置**</TM_ClassWarning>
+  <TM_CleaveDisabled>顺劈斩已关闭</TM_CleaveDisabled>
+  <TM_CleaveEnabled>顺劈斩已开启</TM_CleaveEnabled>
+  <TM_CleaveToggleDesc>开启或关闭角斗士“顺劈斩”的自动触发；该技能仅在近战交锋中触发。</TM_CleaveToggleDesc>
+  <TM_CloakDepth>披风绘制层级</TM_CloakDepth>
+  <TM_CloakDepthDesc>调整披风的绘制层级，使其显示在其他衣物上方或下方。若需微调，数值通常极小（如 0.001）。</TM_CloakDepthDesc>
+  <TM_CloakDepthNorth>披风绘制层级（朝北）</TM_CloakDepthNorth>
+  <TM_CloakDepthNorthDesc>调整角色面朝北方（背面朝上）时披风相对于其他衣物的绘制层级。若需微调，数值通常极小（如 0.001）。</TM_CloakDepthNorthDesc>
+  <TM_CombatDrugs_pwr>强效药力</TM_CombatDrugs_pwr>
+  <TM_CombatDrugs_pwr_desc>增加药剂同时生效的效果数量：
+0 级：1 种效果
+1 级：2 种效果
+2 级：3 种效果
+3 级：全部 4 种效果</TM_CombatDrugs_pwr_desc>
+  <TM_CombatDrugs_ver>药效稳定</TM_CombatDrugs_ver>
+  <TM_CombatDrugs_ver_desc>基础持续 120 秒，每级额外延长 20 秒。</TM_CombatDrugs_ver_desc>
+  <TM_Commander>指挥官</TM_Commander>
+  <TM_CommanderAura_eff>统帅威仪</TM_CommanderAura_eff>
+  <TM_CommanderAura_eff_desc>每点技能使激活能量消耗与维持消耗降低 10%。</TM_CommanderAura_eff_desc>
+  <TM_CommanderAura_pwr>远见卓识</TM_CommanderAura_pwr>
+  <TM_CommanderAura_pwr_desc>增强指挥官光环的效果，并使鼓舞演说之间的间隔缩短 10%。</TM_CommanderAura_pwr_desc>
+  <TM_CommanderAura_ver>感召魅力</TM_CommanderAura_ver>
+  <TM_CommanderAura_ver_desc>每点技能使指挥官光环的作用半径扩大 2 格（基础 15 格），并使角色身上的光环持续时间延长 10%（基础为游戏时间 0.5 小时）。</TM_CommanderAura_ver_desc>
+  <TM_Cooler_eff_desc>降低魔法冷源的法力维持占用。</TM_Cooler_eff_desc>
+  <TM_Cooler_pwr_desc>增强魔法冷源的制冷功率。</TM_Cooler_pwr_desc>
+  <TM_Cooler_ver_desc>每级使魔法冷源的冷却时间缩短 10%。</TM_Cooler_ver_desc>
+  <TM_CreateAreas>自动创建法术活动区</TM_CreateAreas>
+  <TM_CreateAreasDesc>自动为大地精灵、物质转化与生命之种创建专用活动区。这些区域是相关技能发挥精细自动功能所必需的，且不会删除已有区域。玩家也可稍后手动创建这些区域，但区域名称必须严格命名为 "earth sprites"、"transmutate" 和 "regrowth seed"。运作机制：大地精灵始终会在 "earth sprites" 区域内选择新的地形改造点；当“物质转化”设为自动施放时，附魔师只会转化位于 "transmutate" 区域内的装备；当技能就绪时，德鲁伊会自动在 "regrowth seed" 区域生成新的生命之种（建议在该区域下方重叠设置生命之种储存区）。</TM_CreateAreasDesc>
+  <TM_CritChance>{0} 暴击：{1}</TM_CritChance>
+  <TM_Cursed>受诅咒</TM_Cursed>
+  <TM_CustomClasses>自定义职业</TM_CustomClasses>
+  <TM_DeActivateGolem>休眠</TM_DeActivateGolem>
+  <TM_DeActivateGolemDesc>命令魔像进入休眠状态。魔像将尝试返回其指定的休眠位置；若该位置无法到达，则会在当前位置原地休眠。若休眠位置可达，再次下达此命令将跳过返回指令，使魔像立即在当前位置休眠。</TM_DeActivateGolemDesc>
+  <TM_DeActivatesGolem_Time>停用魔像——魔像将返回其休眠位置，可能需要一定时间。</TM_DeActivatesGolem_Time>
+  <TM_DeathKnight>死亡骑士</TM_DeathKnight>
+  <TM_DeathRetaliationChance>死亡自爆反击几率</TM_DeathRetaliationChance>
+  <TM_DeathRetaliationDelay>死亡自爆延迟倍率</TM_DeathRetaliationDelay>
+  <TM_DeathRetaliationIsLethal>死亡自爆必定致命</TM_DeathRetaliationIsLethal>
+  <TM_Demonkin>恶魔血裔</TM_Demonkin>
+  <TM_Disguise_eff>百衲伪装</TM_Disguise_eff>
+  <TM_Disguise_eff_desc>每级使施展“欺瞒伪装”所需的体力消耗降低 10%。</TM_Disguise_eff_desc>
+  <TM_Disguise_pwr>形体映照</TM_Disguise_pwr>
+  <TM_Disguise_pwr_desc>降低维持视觉伪装期间的移动速度惩罚：
+0 级：-40% 移动速度
+1 级：-20% 移动速度
+2 级：0% 移动速度
+3 级：+20% 移动速度</TM_Disguise_pwr_desc>
+  <TM_Disguise_ver>欺瞒假面</TM_Disguise_ver>
+  <TM_Disguise_ver_desc>每级使“欺瞒伪装”的持续时间延长 8 秒（默认持续 30 秒）。</TM_Disguise_ver_desc>
+  <TM_DisplayOptions>显示选项</TM_DisplayOptions>
+  <TM_DistortSpirit_eff>灵能统筹</TM_DistortSpirit_eff>
+  <TM_DistortSpirit_eff_desc>每级使施放“灵魂扭曲”所需的灵体能量降低 10%，并使最大受影响目标数增加 1 个（基础上限为 5 个目标）。</TM_DistortSpirit_eff_desc>
+  <TM_DistortSpirit_pwr>剧烈扭曲</TM_DistortSpirit_pwr>
+  <TM_DistortSpirit_pwr_desc>每级使处于灵魂扭曲状态下的角色所受伤害提高 5%。</TM_DistortSpirit_pwr_desc>
+  <TM_DistortSpirit_ver>灵体撕裂</TM_DistortSpirit_ver>
+  <TM_DistortSpirit_ver_desc>1 级时，“灵魂扭曲”还会附加少量灵能汲取；2 级与 3 级时，灵能汲取量进一步提升，且施法者会吸收汲取到的灵体能量。升级需消耗 2 点技能点。</TM_DistortSpirit_ver_desc>
+  <TM_DoesNotHaveArcanePathwayInspiration>{0} 已不再拥有灵感状态。</TM_DoesNotHaveArcanePathwayInspiration>
+  <TM_Dominate_eff>暗影敕令</TM_Dominate_eff>
+  <TM_Dominate_eff_desc>使“支配”的法力消耗降低 6%，并将支配效果扩散至新宿主所需的严重度消耗降低 20%。</TM_Dominate_eff_desc>
+  <TM_Dominate_pwr>漆黑深渊</TM_Dominate_pwr>
+  <TM_Dominate_pwr_desc>增强“支配”的威力并提高其扩散频率。魅魔会削弱目标的身体与战斗能力；术士则会加剧目标精神崩溃的种类与频率，并降低其意识水平。</TM_Dominate_pwr_desc>
+  <TM_Dominate_ver>厄运将至</TM_Dominate_ver>
+  <TM_Dominate_ver_desc>加深支配暗影，延长“支配”的持续时间并扩大传染半径。
+0 级：15-30 秒，3 格半径
+1 级：25-40 秒，4 格半径
+2 级：35-50 秒，5 格半径
+3 级：45-60 秒，6 格半径</TM_Dominate_ver_desc>
+  <TM_DormantPositionUnreachable>所选位置无法到达或已被占用——已取消</TM_DormantPositionUnreachable>
+  <TM_DragonStrike_eff>潜龙在渊</TM_DragonStrike_eff>
+  <TM_DragonStrike_eff_desc>每级使“升龙击”的体力与真气消耗降低 10%。</TM_DragonStrike_eff_desc>
+  <TM_DragonStrike_pwr>神龙之怒</TM_DragonStrike_pwr>
+  <TM_DragonStrike_pwr_desc>每级使“升龙击”的伤害提高 10%。</TM_DragonStrike_pwr_desc>
+  <TM_DragonStrike_ver>踏风飞步</TM_DragonStrike_ver>
+  <TM_DragonStrike_ver_desc>每级使“升龙击”的被动触发几率提高 5%（基础 30%，仅在面对多名敌人时触发），并使击退附近目标的距离每级提高 15%。</TM_DragonStrike_ver_desc>
+  <TM_Druid>德鲁伊</TM_Druid>
+  <TM_EA_Damage>{0}：命中时有 {4}% 几率造成 {1}-{2} 点{3}伤害</TM_EA_Damage>
+  <TM_EA_Hediff>{0}：命中时有 {2}% 几率施加{1}</TM_EA_Hediff>
+  <TM_EarthSprites_eff>灵巧妖精</TM_EarthSprites_eff>
+  <TM_EarthSprites_eff_desc>每级使召唤“大地精灵”的初始法力消耗降低 6%。</TM_EarthSprites_eff_desc>
+  <TM_EarthSprites_pwr>树灵之力</TM_EarthSprites_pwr>
+  <TM_EarthSprites_pwr_desc>每级使大地精灵的工作速度提高 20%。此技能最高可升至 5 级。</TM_EarthSprites_pwr_desc>
+  <TM_EarthSprites_ver>法力分流</TM_EarthSprites_ver>
+  <TM_EarthSprites_ver_desc>每级使大地精灵占用的法力恢复惩罚降低 7%。
+0 级：-60% 法力恢复
+1 级：-53% 法力恢复
+2 级：-46% 法力恢复
+3 级：-39% 法力恢复</TM_EarthSprites_ver_desc>
+  <TM_EarthernHammer_eff>松软土层</TM_EarthernHammer_eff>
+  <TM_EarthernHammer_eff_desc>每级使“大地之锤”的法力消耗降低 6%。</TM_EarthernHammer_eff_desc>
+  <TM_EarthernHammer_pwr>沉重岩钢</TM_EarthernHammer_pwr>
+  <TM_EarthernHammer_pwr_desc>提高地卜师可操控的岩石重量上限。从地底拔出岩石需占用 3 点重量；投掷附近的地表石块需占用 1 点重量。
+0 级：8 点重量
+1 级：10 点重量
+2 级：12 点重量
+3 级：14 点重量</TM_EarthernHammer_pwr_desc>
+  <TM_EarthernHammer_ver>重力改写</TM_EarthernHammer_ver>
+  <TM_EarthernHammer_ver_desc>缩短每次投掷之间的间隔，并缩短施法者自身承受的硬直时间。</TM_EarthernHammer_ver_desc>
+  <TM_ElementalShotToggleDesc>开启或关闭元素射击。开启后，武器射出的弹药偶尔会附带元素属性，消耗少量法力。</TM_ElementalShotToggleDesc>
+  <TM_Elixir_eff>药材精省</TM_Elixir_eff>
+  <TM_Elixir_eff_desc>每级使炼制灵药所需的草药原料减少 8%。</TM_Elixir_eff_desc>
+  <TM_Elixir_pwr>浓郁药力</TM_Elixir_pwr>
+  <TM_Elixir_pwr_desc>使灵药强效阶段的持续时间延长 2.4 小时。</TM_Elixir_pwr_desc>
+  <TM_Elixir_ver>药理调和</TM_Elixir_ver>
+  <TM_Elixir_ver_desc>调配得当的草药灵药可拓展出更丰富的疗效：
+0 级：生效期间减缓休息值下降并加快生命恢复
+1 级：主动抑制伤口感染
+2 级：主动对抗各类疾病
+3 级：缓慢治愈永久性伤疤</TM_Elixir_ver_desc>
+  <TM_Empath>共情师</TM_Empath>
+  <TM_Empathy_eff>群体疏导</TM_Empathy_eff>
+  <TM_Empathy_eff_desc>每级使共情范围扩大 3 格，情绪共鸣频率加快 2 秒（默认每 21 秒一次）。</TM_Empathy_eff_desc>
+  <TM_Empathy_pwr>积极心念</TM_Empathy_pwr>
+  <TM_Empathy_pwr_desc>增强共情师的意志力，降低其被负面情绪吞没的风险，并提高传递积极情绪的几率。
+精神崩溃抗性：[0,5,9,12,13,15]%
+积极共鸣几率：[5,10,15,20,25]%</TM_Empathy_pwr_desc>
+  <TM_Empathy_ver>洞若观火</TM_Empathy_ver>
+  <TM_Empathy_ver_desc>每级使所有技能的法术穿透提高 10%。</TM_Empathy_ver_desc>
+  <TM_EnabledClasses>启用的职业</TM_EnabledClasses>
+  <TM_EnabledFighters>战士职业</TM_EnabledFighters>
+  <TM_EnabledMages>法师职业</TM_EnabledMages>
+  <TM_Encase_eff>塑岩成模</TM_Encase_eff>
+  <TM_Encase_eff_desc>每级使施展“岩牢囚禁”所需的体力消耗降低 8%。</TM_Encase_eff_desc>
+  <TM_Encase_pwr>坚不可摧</TM_Encase_pwr>
+  <TM_Encase_pwr_desc>生成更坚固的岩石墙体，使其更难被击破。</TM_Encase_pwr_desc>
+  <TM_Encase_ver>恒久磐石</TM_Encase_ver>
+  <TM_Encase_ver_desc>每级使“岩牢囚禁”的持续时间延长 4 秒。
+0 级：30 秒
+1 级：34 秒
+2 级：38 秒
+3 级：42 秒</TM_Encase_ver_desc>
+  <TM_EnchantWeapon_eff>元素编织</TM_EnchantWeapon_eff>
+  <TM_EnchantWeapon_eff_desc>每级使“武器附魔”的法力消耗降低 10%。</TM_EnchantWeapon_eff_desc>
+  <TM_EnchantWeapon_pwr>元素锋芒</TM_EnchantWeapon_pwr>
+  <TM_EnchantWeapon_pwr_desc>提升武器附魔的威力。
+火焰：平均伤害 +33%
+寒冰：平均伤害 +25%
+眩晕：眩晕时长 +25%
+暗影：触发几率 +10%</TM_EnchantWeapon_pwr_desc>
+  <TM_EnchantedBody_eff>顺应之躯</TM_EnchantedBody_eff>
+  <TM_EnchantedBody_eff_desc>每级使“魔化之躯”与“魅惑光环”的法力维持占用降低 20%。</TM_EnchantedBody_eff_desc>
+  <TM_EnchantedBody_pwr>心胜于物</TM_EnchantedBody_pwr>
+  <TM_EnchantedBody_pwr_desc>每级使“魔化之躯”与“魅惑光环”的效果强度提高约 33%。</TM_EnchantedBody_pwr_desc>
+  <TM_EnchantedBody_ver>魔力适应</TM_EnchantedBody_ver>
+  <TM_EnchantedBody_ver_desc>每级使“魔化之躯”与“魅惑光环”带来的法力恢复惩罚降低 20%。</TM_EnchantedBody_ver_desc>
+  <TM_Enchanter>附魔师</TM_Enchanter>
+  <TM_EnchanterStone_eff>亚原子操控</TM_EnchanterStone_eff>
+  <TM_EnchanterStone_eff_desc>每级使凝聚“附魔师之石”所需的法力降低 10%，并使最大法力维持占用减少 2 点。</TM_EnchanterStone_eff_desc>
+  <TM_EnchanterStone_ver>万物皆材</TM_EnchanterStone_ver>
+  <TM_EnchanterStone_ver_desc>允许附魔师使用更多种类的资源凝聚附魔石。升级需消耗 2 点技能点。
+0 级：岩石块（板岩、砂岩、石灰岩、大理石、花岗岩）
+1 级：钢铁、白银、*铁
+2 级：草药、翡翠、木材
+3 级：黄金、魔法原石</TM_EnchanterStone_ver_desc>
+  <TM_EndSymbiosis>结束共生</TM_EndSymbiosis>
+  <TM_EndSymbiosisDesc>共情师将意志从宿主身上剥离并回归本体。仅当宿主位于共生体本体附近时才可执行此操作。</TM_EndSymbiosisDesc>
+  <TM_EndingGameCondition>{0} 成功终结了{1}。</TM_EndingGameCondition>
+  <TM_Enlightened>启迪明悟</TM_Enlightened>
+  <TM_Enrage_eff>挑衅煽动</TM_Enrage_eff>
+  <TM_Enrage_eff_desc>每点技能使“激怒”的法力消耗降低 6%。</TM_Enrage_eff_desc>
+  <TM_Enrage_pwr>狂怒不止</TM_Enrage_pwr>
+  <TM_Enrage_pwr_desc>每点技能使“激怒”的严重度提高 0.05（基础严重度 0.25，上限 0.5）。</TM_Enrage_pwr_desc>
+  <TM_Enrage_ver>冷冽狂怒</TM_Enrage_ver>
+  <TM_Enrage_ver_desc>减少“激怒”消耗的情绪量；在 3 级时，“激怒”还可消耗娱乐值以大幅延长持续时间。</TM_Enrage_ver_desc>
+  <TM_EventOptions>事件选项</TM_EventOptions>
+  <TM_Explosion_eff>咏唱专精</TM_Explosion_eff>
+  <TM_Explosion_eff_desc>每级使“爆裂魔法”的能量消耗降低 1%。</TM_Explosion_eff_desc>
+  <TM_Explosion_pwr>毁灭爆破</TM_Explosion_pwr>
+  <TM_Explosion_pwr_desc>每级使“爆裂魔法”的伤害提高 2%。</TM_Explosion_pwr_desc>
+  <TM_Explosion_ver>魔眼精调</TM_Explosion_ver>
+  <TM_Explosion_ver_desc>每级使“爆裂魔法”的吟唱启动时间缩短 1%，并在 10/20/30 级时分别使爆炸半径扩大 1 格（默认 12 格）。</TM_Explosion_ver_desc>
+  <TM_Extinguish_eff_desc>降低熄灭的法力消耗。</TM_Extinguish_eff_desc>
+  <TM_Extinguish_pwr_desc>扩大熄灭的作用范围。</TM_Extinguish_pwr_desc>
+  <TM_Extinguish_ver_desc>提高熄灭的灭火效能。</TM_Extinguish_ver_desc>
+  <TM_ExtraOptions>附加选项</TM_ExtraOptions>
+  <TM_Faceless>无面者</TM_Faceless>
+  <TM_FactionOptions>派系选项</TM_FactionOptions>
+  <TM_FaeBlood>妖精血统</TM_FaeBlood>
+  <TM_FieldTraining_eff>均衡调息</TM_FieldTraining_eff>
+  <TM_FieldTraining_eff_desc>每点技能使最大体力维持占用降低 3%，能量恢复惩罚降低 3%。
+15 级：行者获得法力，并可学习法师通用戏法。</TM_FieldTraining_eff_desc>
+  <TM_FieldTraining_pwr>致命杀伤</TM_FieldTraining_pwr>
+  <TM_FieldTraining_pwr_desc>为通用战技赋予额外威力：
+1 级：强力打击伤害提高 25%
+2 级：剑柄打击击倒敌人的几率翻倍（非致命）
+3 级：飞刀对囚犯立即施加镇静效果，对敌对角色施加毒素
+4 级：燃烧之怒强度提高 50%
+5 级：冲刺移动速度加成提高至 40%
+6 级：强力打击伤害提高 27.5%
+7 级：战斗专注在近战命中时有 20% 几率缴械目标
+8 级：风暴打击获得 20% 伤害加成
+9 级：将“军团模仿”的威力等级提升至 1 级
+10 级：冲刺移动速度加成提高至 50%
+11 级：强力打击伤害提高 30%
+12 级：飞刀一次投出 3 把而非 1 把
+13 级：将“军团模仿”的威力等级提升至 2 级
+14 级：燃烧之怒强度提高 100%
+15 级：冲刺移动速度加成提高至 60%</TM_FieldTraining_pwr_desc>
+  <TM_FieldTraining_ver>荒野求生</TM_FieldTraining_ver>
+  <TM_FieldTraining_ver_desc>为通用战技增添额外功能与生存能力：
+1 级：战斗专注使休息值消耗降低 20%
+2 级：石化皮肤使抗性提高 12%
+3 级：强壮后背使采矿速度提高 20%
+4 级：内在治疗恢复速率提高 65%
+5 级：装备维护在将装备完全修满时会移除“死人衣物”标记
+6 级：解锁“军团模仿”技能
+7 级：石化皮肤使抗性提高 14%
+8 级：强壮后背使建造速度提高 20%
+9 级：将“军团模仿”的通用等级提升至 1 级
+10 级：开启装备维护时，行者在日常社交互动中也会顺带修复他人的装备
+11 级：内在治疗可缓慢愈合疤痕与其他永久性损伤
+12 级：石化皮肤使抗性提高 15%，并长出可反伤近战攻击者的尖刺
+13 级：将“军团模仿”的通用等级提升至 2 级
+14 级：燃烧之怒的体力消耗降低 35%
+15 级：风暴打击每次攻击消耗的体力减少 25%</TM_FieldTraining_ver_desc>
+  <TM_FireMage>火系魔法师</TM_FireMage>
+  <TM_FireSuppressionFlask_eff>药材精省</TM_FireSuppressionFlask_eff>
+  <TM_FireSuppressionFlask_eff_desc>每级使制作灭火药剂所需的原料减少 15%。</TM_FireSuppressionFlask_eff_desc>
+  <TM_FirstAid_eff>本能包扎</TM_FirstAid_eff>
+  <TM_FirstAid_eff_desc>每级使使用“战地自救”的能量消耗降低 10%。</TM_FirstAid_eff_desc>
+  <TM_FirstAid_pwr>巨魔之血</TM_FirstAid_pwr>
+  <TM_FirstAid_pwr_desc>每级使单次包扎的伤口数量增加 1 处（基础包扎 2 处伤口）。</TM_FirstAid_pwr_desc>
+  <TM_FirstAid_ver>第二层皮肤</TM_FirstAid_ver>
+  <TM_FirstAid_ver_desc>提高“战地自救”的包扎质量：
+0 级：0-40%
+1 级：10-50%
+2 级：20-60%
+3 级：30-70%</TM_FirstAid_ver_desc>
+  <TM_FoundNoReplicateRecipe>无法解析 {0} 的结构图纸或制作配方。</TM_FoundNoReplicateRecipe>
+  <TM_FoundNoReplicateTarget>未检测到可供复制的有效物品。</TM_FoundNoReplicateTarget>
+  <TM_GameConditionAdded>{0} 在尝试改变{2}时引发了{1}。</TM_GameConditionAdded>
+  <TM_GameConditionChanged>{0} 不慎将{1}转变成了{2}！</TM_GameConditionChanged>
+  <TM_GameConditionMadePermanent>{0}已变为永久持续状态。</TM_GameConditionMadePermanent>
+  <TM_Geomancer>地卜师</TM_Geomancer>
+  <TM_GiantsBlood>巨人血脉</TM_GiantsBlood>
+  <TM_Gladiator>角斗士</TM_Gladiator>
+  <TM_GolemAbilities>{0}的技能</TM_GolemAbilities>
+  <TM_GolemAbilitiesButton>技能</TM_GolemAbilitiesButton>
+  <TM_GolemAbilityEnabledDesc>切换是否启用{0}：{1}</TM_GolemAbilityEnabledDesc>
+  <TM_GolemAbilityMinimum>技能能量阈值：</TM_GolemAbilityMinimum>
+  <TM_GolemAbilityMinimumDesc>设定魔像使用耗能技能所需的最低能量百分比；当能量低于该阈值时，魔像不会使用耗能技能。设为 100% 将完全禁用耗能技能。</TM_GolemAbilityMinimumDesc>
+  <TM_GolemActiveDefenseToggle>主动迎敌协议</TM_GolemActiveDefenseToggle>
+  <TM_GolemActiveDefenseToggleDesc>切换主动防御模式。当敌人进入威胁范围时，魔像将自动激活迎战。选中休眠中的魔像并打开“魔像”标签页即可调整威胁范围。</TM_GolemActiveDefenseToggleDesc>
+  <TM_GolemAssignArea>将魔像限制在此活动区内</TM_GolemAssignArea>
+  <TM_GolemAssignAreaDesc>允许活动区</TM_GolemAssignAreaDesc>
+  <TM_GolemAwakenMinimum>唤醒能量阈值：</TM_GolemAwakenMinimum>
+  <TM_GolemAwakenMinimumDesc>魔像自动唤醒并执行工作任务所需的能量百分比；设为 10% 或更低可禁用自动唤醒。</TM_GolemAwakenMinimumDesc>
+  <TM_GolemBillUnsuccessful>无法完成魔像配方“{0}”；材料已退还</TM_GolemBillUnsuccessful>
+  <TM_GolemCannotReturn>魔像无法返回指定休眠位置，该格无法到达或已被占用。</TM_GolemCannotReturn>
+  <TM_GolemCharge>能量：{0}%</TM_GolemCharge>
+  <TM_GolemChargesRemaining>剩余 {0} 次行动</TM_GolemChargesRemaining>
+  <TM_GolemDoScreenShake>魔像屏幕震动</TM_GolemDoScreenShake>
+  <TM_GolemDoScreenShakeDesc>关闭后，魔像在激活或休眠时不会引发屏幕震动。</TM_GolemDoScreenShakeDesc>
+  <TM_GolemDormantWhenUpgrading>升级期间保持休眠</TM_GolemDormantWhenUpgrading>
+  <TM_GolemDormantWhenUpgradingDesc>开启后，只要存在排队中的升级清单，魔像就会保持休眠状态。当改造清单正在施工中（存在未完成部件）时，魔像始终保持休眠。</TM_GolemDormantWhenUpgradingDesc>
+  <TM_GolemDraftedFollow>仅征召时跟随</TM_GolemDraftedFollow>
+  <TM_GolemDraftedFollowDesc>仅在主人处于征召状态时跟随主人。</TM_GolemDraftedFollowDesc>
+  <TM_GolemFollowsMaster>跟随主人</TM_GolemFollowsMaster>
+  <TM_GolemFollowsMasterDesc>开启后，魔像将优先跟随并保护其主人，优先级高于一切日常工作。需先为魔像指定主人。</TM_GolemFollowsMasterDesc>
+  <TM_GolemLight>照明</TM_GolemLight>
+  <TM_GolemLightDesc>切换照明开关</TM_GolemLightDesc>
+  <TM_GolemMasterDesc>指定一名魔像师作为此魔像的主人；指定主人后，魔像会以更智能的行为逻辑护卫该魔像师。</TM_GolemMasterDesc>
+  <TM_GolemMasterLabel>魔像师</TM_GolemMasterLabel>
+  <TM_GolemMinimumToActivate>能量不足，无法激活：{0} / {1}</TM_GolemMinimumToActivate>
+  <TM_GolemName>魔像名称</TM_GolemName>
+  <TM_GolemNameDesc>更改魔像名称</TM_GolemNameDesc>
+  <TM_GolemOptions>魔像选项</TM_GolemOptions>
+  <TM_GolemPartReplaced>部件“{0}”已替换原有的“{1}”；{2}部位同一时间只能安装一个同类型升级。</TM_GolemPartReplaced>
+  <TM_GolemRestMinimum>休眠充能阈值：</TM_GolemRestMinimum>
+  <TM_GolemRestMinimumDesc>当能量降至该百分比时，魔像将尝试返回休眠位置停机充能；能量降至 0% 时将强制原地休眠。</TM_GolemRestMinimumDesc>
+  <TM_GolemRestrictedAggression>受限追击</TM_GolemRestrictedAggression>
+  <TM_GolemRestrictedAggressionDesc>开启后，魔像不会穿过门或超出其允许活动区去激活或追击目标。</TM_GolemRestrictedAggressionDesc>
+  <TM_GolemShowColonistBar>在殖民者栏显示魔像</TM_GolemShowColonistBar>
+  <TM_GolemShowColonistBarDesc>开启后，激活的魔像将与其他殖民者一同显示在顶部殖民者栏中。适用于所有魔像类型。</TM_GolemShowColonistBarDesc>
+  <TM_GolemShowDormant>显示休眠框</TM_GolemShowDormant>
+  <TM_GolemShowDormantDesc>在此魔像的休眠位置上显示轮廓框。可在模组选项菜单中统一开关所有魔像的休眠框显示。</TM_GolemShowDormantDesc>
+  <TM_GolemShowDormantFrameWhileActive>激活时显示休眠框</TM_GolemShowDormantFrameWhileActive>
+  <TM_GolemShowDormantFrameWhileActiveDesc>当魔像处于激活状态时，在其指定的休眠位置显示休眠轮廓。</TM_GolemShowDormantFrameWhileActiveDesc>
+  <TM_GolemStationaryDefenseToggle>定点防御协议</TM_GolemStationaryDefenseToggle>
+  <TM_GolemStationaryDefenseToggleDesc>切换定点防御模式。魔像在使用定点防御武器时将继续保持休眠姿态。</TM_GolemStationaryDefenseToggleDesc>
+  <TM_GolemThreatRange>警戒范围：</TM_GolemThreatRange>
+  <TM_GolemThreatRangeDesc>设定魔像侦测敌对目标并激活迎战的距离，同时也决定已激活魔像主动交战的距离。设为 0 将阻止休眠魔像因附近威胁而自动唤醒。</TM_GolemThreatRangeDesc>
+  <TM_GolemUseAbilitiesWhileDormant>休眠时使用技能</TM_GolemUseAbilitiesWhileDormant>
+  <TM_GolemUseAbilitiesWhileDormantDesc>关闭后，处于休眠状态的魔像绝不会使用任何技能。</TM_GolemUseAbilitiesWhileDormantDesc>
+  <TM_GolemWorkTypeEnabledDesc>切换是否执行{0}</TM_GolemWorkTypeEnabledDesc>
+  <TM_Golemancer>魔像师</TM_Golemancer>
+  <TM_Golemancy_eff>中枢统御</TM_Golemancy_eff>
+  <TM_Golemancy_eff_desc>提升魔像的整体感知与反应水平。
+意识：+[10, 15, 19, 23, 26]%</TM_Golemancy_eff_desc>
+  <TM_Golemancy_pwr>构装强化</TM_Golemancy_pwr>
+  <TM_Golemancy_pwr_desc>提升魔像的移动速度与伤害减免。
+移动速度：+[10, 15, 19, 23, 26]%
+伤害减免：[5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
+  <TM_Golemancy_ver>心智升华</TM_Golemancy_ver>
+  <TM_Golemancy_ver_desc>提升魔像师自身的生产与恢复效率。
+工作速度：+[10, 15, 19, 23, 26]%
+研究速度：+[10, 15, 19, 23, 26]%
+伤势愈合：+[50, 60, 70, 80, 90]%</TM_Golemancy_ver_desc>
+  <TM_GraveBlade_eff>冥河摆渡</TM_GraveBlade_eff>
+  <TM_GraveBlade_eff_desc>每级使“墓穴之刃”的体力消耗降低 8%。</TM_GraveBlade_eff_desc>
+  <TM_GraveBlade_pwr>死门临界</TM_GraveBlade_pwr>
+  <TM_GraveBlade_pwr_desc>每级使每道墓穴之刃的伤害提高 12%。</TM_GraveBlade_pwr_desc>
+  <TM_GraveBlade_ver>血魂交融</TM_GraveBlade_ver>
+  <TM_GraveBlade_ver_desc>每点技能使每次打击有 10% 几率为施法者恢复相当于所造成伤害一半的生命，并/或令目标陷入恐惧。</TM_GraveBlade_ver_desc>
+  <TM_GrimoireResources>资源</TM_GrimoireResources>
+  <TM_GrimoireSub>职业等级、法力与技能总览。</TM_GrimoireSub>
+  <TM_GuardianSpirit_eff>灵魂纽带</TM_GuardianSpirit_eff>
+  <TM_GuardianSpirit_eff_desc>每点技能使守护灵的施放消耗、最大法力维持占用以及法力恢复消耗降低 6%。</TM_GuardianSpirit_eff_desc>
+  <TM_GuardianSpirit_pwr>显化守护灵</TM_GuardianSpirit_pwr>
+  <TM_GuardianSpirit_pwr_desc>提升守护灵各项技能的威力：
+巨熊之灵：增加嘲讽目标上限（4 -&gt; 9）、嘲讽几率（60% -&gt; 78%）与嘲讽范围（15 -&gt; 21）；提高伤害减免（4 -&gt; 7）
+灵獴之灵：提高暗影突袭伤害（11 -&gt; 16）与暴击率（40% -&gt; 65%）；延长暗影突袭后的隐身时长（1.5 秒 -&gt; 2.5 秒）与急速时长（2 秒 -&gt; 3 秒）
+渡鸦之灵：提高妖术命中率（50% -&gt; 75%）；提升“渡鸦洞见”精神增益提供的心灵敏感度与研究速度加成（20% -&gt; 30%）</TM_GuardianSpirit_pwr_desc>
+  <TM_GuardianSpirit_ver>灵契共鸣</TM_GuardianSpirit_ver>
+  <TM_GuardianSpirit_ver_desc>每点技能使守护灵的灵契增益效果提升 10%，强化移动、操作、愈合速率、疼痛无视与闪避率。</TM_GuardianSpirit_ver_desc>
+  <TM_HarvestPassion_eff>强势压迫</TM_HarvestPassion_eff>
+  <TM_HarvestPassion_eff_desc>每级使每次跳动抽取施法者自身娱乐值的消耗降低 20%，并使每次抽取目标娱乐值的量提高 15%。</TM_HarvestPassion_eff_desc>
+  <TM_HarvestPassion_pwr>热情猎手</TM_HarvestPassion_pwr>
+  <TM_HarvestPassion_pwr_desc>当目标娱乐值耗尽后，每级使夺取热情的几率提高 5%（基础每 0.75 秒 25% 几率）。同时每级使夺取额外热情（若目标仍有）的几率提高 30%（基础 10%）。当施法者自身娱乐值耗尽时施法结束。</TM_HarvestPassion_pwr_desc>
+  <TM_HarvestPassion_ver>绝望灵光</TM_HarvestPassion_ver>
+  <TM_HarvestPassion_ver_desc>每级使迸发灵感的几率提高 1%（基础为每游戏小时 2% 几率）。</TM_HarvestPassion_ver_desc>
+  <TM_Heater_eff_desc>降低魔法热源的法力维持占用。</TM_Heater_eff_desc>
+  <TM_Heater_pwr_desc>增强魔法热源的供暖热量。</TM_Heater_pwr_desc>
+  <TM_Heater_ver_desc>延长魔法热源的持续时间。</TM_Heater_ver_desc>
+  <TM_Herbalist_eff>草药保鲜</TM_Herbalist_eff>
+  <TM_Herbalist_eff_desc>每级使草药原料的腐败速率降低 10%。</TM_Herbalist_eff_desc>
+  <TM_Herbalist_pwr>药草行囊</TM_Herbalist_pwr>
+  <TM_Herbalist_pwr_desc>每级使药剂师草药的携带上限增加 10 点。</TM_Herbalist_pwr_desc>
+  <TM_Herbalist_ver>野外采药</TM_Herbalist_ver>
+  <TM_Herbalist_ver_desc>每级使收获植物时额外采集到的有效草药数量提高 10%。</TM_Herbalist_ver_desc>
+  <TM_Hex_eff>咒言秘咏</TM_Hex_eff>
+  <TM_Hex_eff_desc>每点技能使“妖术”的法力消耗降低 6%。</TM_Hex_eff_desc>
+  <TM_Hex_pwr>妖术大师</TM_Hex_pwr>
+  <TM_Hex_pwr_desc>使施加妖术的成功率提高 10%（基础成功率 40%）。</TM_Hex_pwr_desc>
+  <TM_Hex_ver>显化灵咒</TM_Hex_ver>
+  <TM_Hex_ver_desc>增强施加在受妖术影响目标身上的负面效果强度。</TM_Hex_ver_desc>
+  <TM_HoldTheLine_eff>统帅风范</TM_HoldTheLine_eff>
+  <TM_HoldTheLine_eff_desc>每级使下达“坚守阵线！”指令所需的体力降低 10%。</TM_HoldTheLine_eff_desc>
+  <TM_HoldTheLine_pwr>指挥威权</TM_HoldTheLine_pwr>
+  <TM_HoldTheLine_pwr_desc>提高“坚守阵线”的效果强度以及每名受影响角色获得的护盾值。该加成为固定数值，不会因受令角色人数而衰减。</TM_HoldTheLine_pwr_desc>
+  <TM_IceMage>冰系魔法师</TM_IceMage>
+  <TM_Icon_Custom>自定义职业</TM_Icon_Custom>
+  <TM_Icon_Fighter>战技职业</TM_Icon_Fighter>
+  <TM_Icon_Mage>魔法职业</TM_Icon_Mage>
+  <TM_Icon_Undead>复苏亡灵</TM_Icon_Undead>
+  <TM_IgniteBlood_eff>血焰星火</TM_IgniteBlood_eff>
+  <TM_IgniteBlood_eff_desc>每级使施展“点燃鲜血”所需的鲜血魔力消耗降低 6%。</TM_IgniteBlood_eff_desc>
+  <TM_IgniteBlood_pwr>大出血</TM_IgniteBlood_pwr>
+  <TM_IgniteBlood_pwr_desc>每级使“点燃鲜血”的伤害提高 12%。</TM_IgniteBlood_pwr_desc>
+  <TM_IgniteBlood_ver>燎原血火</TM_IgniteBlood_ver>
+  <TM_IgniteBlood_ver_desc>每点技能使“点燃鲜血”的燃烧速率提高 15%，加快火焰蔓延与脉冲跳动频率。</TM_IgniteBlood_ver_desc>
+  <TM_IgnoredOrder>已无视指令</TM_IgnoredOrder>
+  <TM_IncitePassionSelection>已选定 {0} 作为激发热情目标</TM_IncitePassionSelection>
+  <TM_IncompatibleWeapon>当前武器与此技能不兼容。</TM_IncompatibleWeapon>
+  <TM_IncompatibleWeaponType>{0} 无法使用{1}——武器类型不兼容。</TM_IncompatibleWeaponType>
+  <TM_Inject>注射 {0}</TM_Inject>
+  <TM_InsufficientManaForCarving>没有足够的法力完成符文雕刻——{0}至少需要 {1} 点法力。</TM_InsufficientManaForCarving>
+  <TM_InsufficientManaForJob>法力不足，无法开始工作：需要 50，当前 {0}</TM_InsufficientManaForJob>
+  <TM_InsufficientMaterialForArtifact>{0}数量不足，无法凝聚附魔师之石。</TM_InsufficientMaterialForArtifact>
+  <TM_InvalidAbility>{0} 无法使用{1}。</TM_InvalidAbility>
+  <TM_InvalidAction>{0} 无法使用{1}——参数无效。</TM_InvalidAction>
+  <TM_LastManaGainPct>法力恢复：{0}/5秒</TM_LastManaGainPct>
+  <TM_LastStaminaGainPct>体力恢复：{0}/5秒</TM_LastStaminaGainPct>
+  <TM_LearnFail_DisallowedTrait>存在冲突特性</TM_LearnFail_DisallowedTrait>
+  <TM_LearnFail_NoRequiredTrait>缺少所需特性</TM_LearnFail_NoRequiredTrait>
+  <TM_LearnFail_NotClass>未拥有基础职业特性</TM_LearnFail_NotClass>
+  <TM_LendColonist_UndeadFail>你们居然给我们送来死尸——这是在开什么玩笑！？</TM_LendColonist_UndeadFail>
+  <TM_LetterLabelPossessedCaughtStealing>行窃败露！</TM_LetterLabelPossessedCaughtStealing>
+  <TM_LevelUp>升级</TM_LevelUp>
+  <TM_LifeSteal_eff>双重汲取</TM_LifeSteal_eff>
+  <TM_LifeSteal_eff_desc>按所造成伤害的一定比例窃取体力并产生憎恨值。
+0 级：0%
+1 级：5%
+2 级：10%
+3 级：15%</TM_LifeSteal_eff_desc>
+  <TM_LifeSteal_pwr>无尽憎恨</TM_LifeSteal_pwr>
+  <TM_LifeSteal_pwr_desc>近战攻击可汲取所造成伤害 15% 的生命值；每级使生命汲取比例额外提高 2%。</TM_LifeSteal_pwr_desc>
+  <TM_LifeSteal_ver>邻近治愈</TM_LifeSteal_ver>
+  <TM_LifeSteal_ver_desc>每次攻击可按所造成伤害的一定比例治疗附近（3 格内）的一名盟友。
+0 级：0%
+1 级：11%
+2 级：12%
+3 级：13%</TM_LifeSteal_ver_desc>
+  <TM_LightBurst_eff>聚光透镜</TM_LightBurst_eff>
+  <TM_LightBurst_eff_desc>每点技能使法力消耗降低 8%。</TM_LightBurst_eff_desc>
+  <TM_LightBurst_pwr>强光辐照</TM_LightBurst_pwr>
+  <TM_LightBurst_pwr_desc>每级提高光束密度，使每次闪光爆裂的有效半径、感官伤害与眩晕迷失效果提升 15%。</TM_LightBurst_pwr_desc>
+  <TM_LightBurst_ver>流明倍增</TM_LightBurst_ver>
+  <TM_LightBurst_ver_desc>增加闪光爆裂次数，并使强光能够干扰机械族传感器。
+0 级：2 次闪光爆裂
+1 级：3 次闪光爆裂
+2 级：3 次闪光爆裂，对机械族生效
+3 级：4 次闪光爆裂，对机械族生效</TM_LightBurst_ver_desc>
+  <TM_LightLance_eff>光学聚焦</TM_LightLance_eff>
+  <TM_LightLance_eff_desc>每级使“光之矛”的能量消耗降低 8%。</TM_LightLance_eff_desc>
+  <TM_LightLance_pwr>贯日圣光</TM_LightLance_pwr>
+  <TM_LightLance_pwr_desc>每级使“光之矛”的持续时间延长 8%，伤害提高 15%。</TM_LightLance_pwr_desc>
+  <TM_LightLance_ver>灼热辐射</TM_LightLance_ver>
+  <TM_LightLance_ver_desc>每级使“光之矛”的作用半径扩大 15%。</TM_LightLance_ver_desc>
+  <TM_LightSkip_eff>乘光破浪</TM_LightSkip_eff>
+  <TM_LightSkip_eff_desc>每级使“光跃”的能量消耗降低 8%。</TM_LightSkip_eff_desc>
+  <TM_LightSkip_pwr>光速相对论</TM_LightSkip_pwr>
+  <TM_LightSkip_pwr_desc>解锁作用范围更广的进阶光跃技能。升级需消耗 2 点技能点。
+0 级：光跃——同一地图，仅限自身
+1 级：群体光跃——同一地图，施法者周围范围传送
+2 级：远程光跃——跨地图全球传送，施法者周围范围传送</TM_LightSkip_pwr_desc>
+  <TM_LitMage>雷系魔法师</TM_LitMage>
+  <TM_LivingWall_eff>坚毅不屈</TM_LivingWall_eff>
+  <TM_LivingWall_eff_desc>每级使活体城墙的最大法力维持占用降低 15%。</TM_LivingWall_eff_desc>
+  <TM_LivingWall_pwr>势不可挡</TM_LivingWall_pwr>
+  <TM_LivingWall_pwr_desc>提高活体城墙主要攻击机制的伤害与射程。</TM_LivingWall_pwr_desc>
+  <TM_LivingWall_ver>固若金汤</TM_LivingWall_ver>
+  <TM_LivingWall_ver_desc>每点技能提高活体城墙的移动速度与攻击频率。</TM_LivingWall_ver_desc>
+  <TM_LostSpiritDesc>迷途灵体在无休止的存在焦虑中徘徊于世间，无法寻获自身的使命。迷途灵体乐于投身他人的事业，也更容易与契合的躯体产生共鸣，同时还能强化“灵体集结”的威力：使灵体集结的持续时间、半径、最大目标数与增益效果提高 10%，躯体契合度提高 2 点。</TM_LostSpiritDesc>
+  <TM_LostSpiritVerbatum>迷途灵体</TM_LostSpiritVerbatum>
+  <TM_MCU_BaseMana>基础法力恢复：{0}</TM_MCU_BaseMana>
+  <TM_MCU_BaseRegen>法力恢复加成：{0}</TM_MCU_BaseRegen>
+  <TM_MCU_CurrentLevel>当前等级：</TM_MCU_CurrentLevel>
+  <TM_MCU_EnergyDrainBonus>实际法力恢复：{0}</TM_MCU_EnergyDrainBonus>
+  <TM_MCU_ManaDrain>法力流失：-{0}</TM_MCU_ManaDrain>
+  <TM_MCU_ManaNet>总法力维持占用：{0}</TM_MCU_ManaNet>
+  <TM_MCU_ManaSickness>法力不适：-{0}</TM_MCU_ManaSickness>
+  <TM_MCU_ManaSurge>法力激涌：+{0}</TM_MCU_ManaSurge>
+  <TM_MCU_ManaWeakness>奥术虚弱：-{0}</TM_MCU_ManaWeakness>
+  <TM_MCU_Minion>仆从维持：-{0}</TM_MCU_Minion>
+  <TM_MCU_NextLevel>下一等级：</TM_MCU_NextLevel>
+  <TM_MCU_Paracyte>寄魔晶汲取：-{0}</TM_MCU_Paracyte>
+  <TM_MCU_PointsToLearn>需 {0} 点</TM_MCU_PointsToLearn>
+  <TM_MCU_RegenBonus>能量恢复加成：+{0}</TM_MCU_RegenBonus>
+  <TM_MCU_Sprite>精灵维持：-{0}</TM_MCU_Sprite>
+  <TM_MCU_Syrrium>希瑞姆增幅：+{0}</TM_MCU_Syrrium>
+  <TM_MCU_Undead>亡灵维持：-{0}</TM_MCU_Undead>
+  <TM_MageLight_eff_desc>降低法师之光的法力维持占用。</TM_MageLight_eff_desc>
+  <TM_MageLight_pwr_desc>扩大法师之光的照明半径与亮度。</TM_MageLight_pwr_desc>
+  <TM_MageLight_ver_desc>每级使法师之光的冷却时间缩短 10%。</TM_MageLight_ver_desc>
+  <TM_ManaWell>魔力之井</TM_ManaWell>
+  <TM_MaxGolemUpgradeReached>{0}升级已达最高等级；材料已退还</TM_MaxGolemUpgradeReached>
+  <TM_MedicalSupply_ver>扩容药箱</TM_MedicalSupply_ver>
+  <TM_MedicalSupply_ver_desc>每级使医疗补给的最大携带上限增加 10 点。</TM_MedicalSupply_ver_desc>
+  <TM_Medigel_eff>战地军医</TM_Medigel_eff>
+  <TM_Medigel_eff_desc>每级使医疗凝胶的能量消耗降低 5%。</TM_Medigel_eff_desc>
+  <TM_Meditate_eff>深度冥想</TM_Meditate_eff>
+  <TM_Meditate_eff_desc>每级使冥想期间获取的真气提高 10%。</TM_Meditate_eff_desc>
+  <TM_Meditate_pwr>涤净冥想</TM_Meditate_pwr>
+  <TM_Meditate_pwr_desc>每级使伤口愈合、疾病康复与戒断缓解速率提高 10%。</TM_Meditate_pwr_desc>
+  <TM_Meditate_ver>焕新冥想</TM_Meditate_ver>
+  <TM_Meditate_ver_desc>使冥想期间获得的休息、娱乐与心情增益提高 10%。</TM_Meditate_ver_desc>
+  <TM_MessageRitualRoleCannotBeUndead>{0} 不能是亡灵。</TM_MessageRitualRoleCannotBeUndead>
+  <TM_MessageRitualRoleCannotHaveTrait>{0} 已拥有“{1}”特性。</TM_MessageRitualRoleCannotHaveTrait>
+  <TM_MessageRitualRoleMustBeColonist>{0} 必须是殖民者。</TM_MessageRitualRoleMustBeColonist>
+  <TM_MessageRitualRoleMustBeColonistOrPrisoner>{0} 必须是殖民者或囚犯。</TM_MessageRitualRoleMustBeColonistOrPrisoner>
+  <TM_MessageRitualRoleMustBeInspiredWith>{0} 当前未处于“{1}”灵感状态。</TM_MessageRitualRoleMustBeInspiredWith>
+  <TM_MessageRitualRoleMustBeMage>{0} 必须是法师。</TM_MessageRitualRoleMustBeMage>
+  <TM_MessageRitualRoleMustBeVoidseeker>{0} 必须是寻虚者。</TM_MessageRitualRoleMustBeVoidseeker>
+  <TM_MessageRitualRoleMustHaveTrait>{0} 必须拥有“{1}”特性。</TM_MessageRitualRoleMustHaveTrait>
+  <TM_MessageRitualRoleMustNotBeFighter>{0} 不能已经是战士。</TM_MessageRitualRoleMustNotBeFighter>
+  <TM_MessageRitualRoleMustNotBeMage>{0} 不能已经是法师。</TM_MessageRitualRoleMustNotBeMage>
+  <TM_Meteor_eff>撼地天星</TM_Meteor_eff>
+  <TM_Meteor_eff_desc>每级使“陨石术”的法力消耗降低基础值的 5%。</TM_Meteor_eff_desc>
+  <TM_Meteor_ver>真金核心</TM_Meteor_ver>
+  <TM_Meteor_ver_desc>提高陨石核心相邻格同时蕴含珍贵矿物的几率。
+0 级：0%
+1 级：15%
+2 级：30%
+3 级：45%</TM_Meteor_ver_desc>
+  <TM_MimicFailed>{0} 无法从该目标身上复制技能。</TM_MimicFailed>
+  <TM_Mimic_eff>灵巧心智</TM_Mimic_eff>
+  <TM_Mimic_eff_desc>每级使模仿其他角色所需的体力消耗降低 8%。</TM_Mimic_eff_desc>
+  <TM_Mimic_pwr>强化拟态</TM_Mimic_pwr>
+  <TM_Mimic_pwr_desc>此威力等级将应用于无面者所模仿的任何技能。</TM_Mimic_pwr_desc>
+  <TM_Mimic_ver>全能拟态</TM_Mimic_ver>
+  <TM_Mimic_ver_desc>此通用等级将应用于无面者所模仿的任何技能。</TM_Mimic_ver_desc>
+  <TM_MindAttackDisabled>精神攻击已关闭</TM_MindAttackDisabled>
+  <TM_MindAttackEnabled>精神攻击已开启</TM_MindAttackEnabled>
+  <TM_MindAttackToggleDesc>开启或关闭精神攻击的自动触发。</TM_MindAttackToggleDesc>
+  <TM_MindKiller_eff>冷酷凝视</TM_MindKiller_eff>
+  <TM_MindKiller_eff_desc>每级使施展技能消耗的心情值降低 5%。</TM_MindKiller_eff_desc>
+  <TM_MindKiller_pwr>精神窒息</TM_MindKiller_pwr>
+  <TM_MindKiller_pwr_desc>每级使最大目标数增加 2 个，整体效果强度提高 20%。1 级及以上时不再波及友方角色（基础上限为 8 个目标）。</TM_MindKiller_pwr_desc>
+  <TM_MindKiller_ver>风暴掌控</TM_MindKiller_ver>
+  <TM_MindKiller_ver_desc>扩大作用半径并提高成功率：
+半径：[15,17,19,21] 格
+成功率：[50,60,70,80]%</TM_MindKiller_ver_desc>
+  <TM_MindOverBody_pwr>武道真解</TM_MindOverBody_pwr>
+  <TM_MindOverBody_pwr_desc>每级为武僧的被动增益“心胜于物”额外叠加一层效果。</TM_MindOverBody_pwr_desc>
+  <TM_MindOverBody_ver>金刚不坏</TM_MindOverBody_ver>
+  <TM_MindOverBody_ver_desc>每级使单次最大伤害减免上限提高 2 点。穿戴衣物每有 1 千克重量，该减免值便降低 1 点。
+0 级：7 点伤害
+1 级：9 点伤害
+2 级：11 点伤害
+3 级：13 点伤害</TM_MindOverBody_ver_desc>
+  <TM_Monk>武僧</TM_Monk>
+  <TM_MoveOut_eff>统帅风范</TM_MoveOut_eff>
+  <TM_MoveOut_eff_desc>每级使下达“全速推进！”指令所需的体力降低 10%。</TM_MoveOut_eff_desc>
+  <TM_MoveOut_pwr>指挥威权</TM_MoveOut_pwr>
+  <TM_MoveOut_pwr_desc>每级使移动速度加成提高 10%。该加成为固定数值，不会因受令角色人数而衰减。</TM_MoveOut_pwr_desc>
+  <TM_MustHaveInspiration>{0} 必须拥有灵感才能使用{1}。</TM_MustHaveInspiration>
+  <TM_MustHaveWeaponType>{0} 当前装备的是 {1}，必须装备{2}才能使用此技能。</TM_MustHaveWeaponType>
+  <TM_Necromancer>死灵法师</TM_Necromancer>
+  <TM_NeedManaToActivatePortal>激活传送门：{0} / 0.70 法力</TM_NeedManaToActivatePortal>
+  <TM_Nightshade_eff>剧毒采炼</TM_Nightshade_eff>
+  <TM_Nightshade_eff_desc>每点技能使夜影剧毒的维持消耗降低 6%。</TM_Nightshade_eff_desc>
+  <TM_Nightshade_pwr>致命毒性</TM_Nightshade_pwr>
+  <TM_Nightshade_pwr_desc>每点技能使每次攻击附加的毒素严重度提高 20%。</TM_Nightshade_pwr_desc>
+  <TM_Nightshade_ver>毒囊储备</TM_Nightshade_ver>
+  <TM_Nightshade_ver_desc>每点技能使夜影毒素的最大储备剂量提高 20%。</TM_Nightshade_ver_desc>
+  <TM_NoExternalBodyPartsCanBleed>{0} 没有可供取血的身体部位。</TM_NoExternalBodyPartsCanBleed>
+  <TM_NoGolemPartToRestore>{0} 没有需要补全的缺失部件；材料已退还</TM_NoGolemPartToRestore>
+  <TM_NoGuardianSpiritToDismiss>{0} 没有可解散的守护灵。</TM_NoGuardianSpiritToDismiss>
+  <TM_NoMeleeWeaponToEnchant>{0} 未装备可附魔的近战武器。</TM_NoMeleeWeaponToEnchant>
+  <TM_NoPassionsToTransfer>未在 {0} 身上找到值得转移给 {1} 的技能热情。</TM_NoPassionsToTransfer>
+  <TM_NoRangedAttack>无远程攻击手段</TM_NoRangedAttack>
+  <TM_NoRequiredHediff>{0} 未处于施展此技能所需的“{1}”状态。</TM_NoRequiredHediff>
+  <TM_NoRequiredInspiration>{0} 未处于施展此技能所需的“{1}”灵感状态。</TM_NoRequiredInspiration>
+  <TM_NoRequiredNeed>{0} 缺少施展此技能所需的“{1}”需求属性。</TM_NoRequiredNeed>
+  <TM_NoRuneCarvingSpell>未掌握符文雕刻能力</TM_NoRuneCarvingSpell>
+  <TM_NoSpawnSentinelOnBuilding>{0} 无法在已有建筑上方生成石像哨卫。</TM_NoSpawnSentinelOnBuilding>
+  <TM_NoSpritesToDismiss>未检测到属于 {0} 的大地精灵——正在重置技能状态。</TM_NoSpritesToDismiss>
+  <TM_NoThingToTransmutate>{0} 在目标位置未发现可供转化的物资。</TM_NoThingToTransmutate>
+  <TM_NoTraitsApplied>无法为 {0} 赋予任何特性——灵魂宝珠只能赋予与现有特性不冲突的特性。</TM_NoTraitsApplied>
+  <TM_NotEnoughBlood>{0} 献祭积蓄的鲜血魔力不足，无法施放此法术。</TM_NotEnoughBlood>
+  <TM_NotEnoughChi>{0} 没有足够的真气施展此技能。</TM_NotEnoughChi>
+  <TM_NotEnoughEnergy>{0} 没有足够的{1}施展此技能。</TM_NotEnoughEnergy>
+  <TM_NotEnoughHate>{0} 没有足够的憎恨值使用{1}。</TM_NotEnoughHate>
+  <TM_NotEnoughManaToSustain>{0} 没有足够的法力维持{1}。</TM_NotEnoughManaToSustain>
+  <TM_NotEnoughMaxMana>{0} 的法力上限储备不足以维持{1}</TM_NotEnoughMaxMana>
+  <TM_NotEnoughPsionicEnergy>{0} 没有足够的灵能施展{1}。</TM_NotEnoughPsionicEnergy>
+  <TM_NotInspired>{0} 当前没有灵感。</TM_NotInspired>
+  <TM_NotPsychicSensitive>{0} 尝试觉醒为灵能武者，但似乎缺乏显化灵能所需的心灵敏感度。</TM_NotPsychicSensitive>
+  <TM_NothingEnchanted>{0} 无法使用{2}进一步强化 {1} 上的附魔</TM_NothingEnchanted>
+  <TM_NothingToDominate>未找到可施加“支配”的有效目标。</TM_NothingToDominate>
+  <TM_OrbitalStrike_eff>精密校准</TM_OrbitalStrike_eff>
+  <TM_OrbitalStrike_eff_desc>每级使“轨道打击”的法力消耗降低基础值的 5%。</TM_OrbitalStrike_eff_desc>
+  <TM_OrbitalStrike_pwr>饱和轰炸</TM_OrbitalStrike_pwr>
+  <TM_OrbitalStrike_pwr_desc>每级使爆炸伤害提高 20%（基础伤害 25）。</TM_OrbitalStrike_pwr_desc>
+  <TM_OrbitalStrike_ver>越权指令</TM_OrbitalStrike_ver>
+  <TM_OrbitalStrike_ver_desc>缩短轨道轰炸系统锁定目标坐标所需的校准时间。</TM_OrbitalStrike_ver_desc>
+  <TM_Overdrive_eff>纯净供能</TM_Overdrive_eff>
+  <TM_Overdrive_eff_desc>每级使“超载驱动”的法力消耗降低基础值的 8%。</TM_Overdrive_eff_desc>
+  <TM_Overdrive_pwr>极限超频</TM_Overdrive_pwr>
+  <TM_Overdrive_pwr_desc>提升“超载驱动”的强化幅度与持续时间。</TM_Overdrive_pwr_desc>
+  <TM_Overdrive_ver>损管保护</TM_Overdrive_ver>
+  <TM_Overdrive_ver_desc>降低对子系统造成过载损伤的频率与伤害，并延长超载驱动的持续时间。</TM_Overdrive_ver_desc>
+  <TM_P_RayofHope_eff>希望之光精通</TM_P_RayofHope_eff>
+  <TM_P_RayofHope_eff_desc>每级使“希望之光”的法力占用与恢复惩罚降低 10%。</TM_P_RayofHope_eff_desc>
+  <TM_Paladin>圣骑士</TM_Paladin>
+  <TM_ParacyteMagesCount>法师计入寄魔晶软上限（每名计 2 点）</TM_ParacyteMagesCount>
+  <TM_ParacyteSoftCap>寄魔晶软上限：</TM_ParacyteSoftCap>
+  <TM_PistolSpec_eff>双连速射</TM_PistolSpec_eff>
+  <TM_PistolSpec_eff_desc>提高每次手枪点射后无视射击冷却的几率。
+0 级：25%
+1 级：30%
+2 级：35%
+3 级：40%</TM_PistolSpec_eff_desc>
+  <TM_PistolSpec_pwr>手枪专精</TM_PistolSpec_pwr>
+  <TM_PistolSpec_pwr_desc>装备手枪时，每级获得以下属性提升：
+伤害 		+3%
+连发数 	+2%
+冷却时间 	-2.5%
+瞄准时间 	-2.5%
+连发间隔 	-3%
+射程 		+1%
+近距精度 	+1.5%
+中距精度 	+0.5%</TM_PistolSpec_pwr_desc>
+  <TM_PistolSpec_ver>枪柄猛击</TM_PistolSpec_ver>
+  <TM_PistolSpec_ver_desc>强化“枪柄打击”技能。
+0 级：（眩晕）6-9 伤害，（钝击）6-8 伤害，35% 缴械几率
+1 级：（眩晕）7-10 伤害，（钝击）7-9 伤害，40% 缴械几率，-10% 能量消耗
+2 级：（眩晕）8-11 伤害，（钝击）8-10 伤害，45% 缴械几率，-20% 能量消耗
+3 级：（眩晕）9-12 伤害，（钝击）9-11 伤害，50% 缴械几率，-30% 能量消耗</TM_PistolSpec_ver_desc>
+  <TM_PoisonFlask_eff>药材精省</TM_PoisonFlask_eff>
+  <TM_PoisonFlask_eff_desc>每级使制作毒雾药剂所需的原料减少 8%。</TM_PoisonFlask_eff_desc>
+  <TM_PoisonFlask_pwr>久驻毒云</TM_PoisonFlask_pwr>
+  <TM_PoisonFlask_pwr_desc>每级使毒雾药剂产生的毒雾持续时间延长 1 秒（基础 6 秒）。</TM_PoisonFlask_pwr_desc>
+  <TM_PoisonFlask_ver>蔓延毒云</TM_PoisonFlask_ver>
+  <TM_PoisonFlask_ver_desc>每级使毒雾药剂的毒雾半径扩大 0.8 格（基础 4 格）。</TM_PoisonFlask_ver_desc>
+  <TM_Polymorph_eff>浑然天成</TM_Polymorph_eff>
+  <TM_Polymorph_eff_desc>每级使施放“变形术”的法力消耗降低 6%。</TM_Polymorph_eff_desc>
+  <TM_Polymorph_pwr>削弱抗性</TM_Polymorph_pwr>
+  <TM_Polymorph_pwr_desc>降低目标抵抗变形的几率。抵抗率受目标魔法抗性与心灵敏感度影响，且可能激怒敌人使其陷入狂暴。
+
+修正前的基础命中/狂暴率：
+0 级：生物 50%，机械族 0%
+1 级：生物 60%，机械族 20%，狂暴 20%
+2 级：生物 70%，机械族 40%，狂暴 40%
+3 级：生物 80%，机械族 60%，狂暴 50%</TM_Polymorph_pwr_desc>
+  <TM_Polymorph_ver>形态塑控</TM_Polymorph_ver>
+  <TM_Polymorph_ver_desc>延长变形术的持续时间，并对敌我目标变形后的生物战力提供更精准的控制（压制敌人、强化盟友）。升级需消耗 2 点技能点。
+0 级：持续 30 秒，敌人战力上限 100 / 盟友战力下限 60
+1 级：持续 40 秒，敌人战力上限 80 / 盟友战力下限 100
+2 级：持续 50 秒，敌人战力上限 60 / 盟友战力下限 160
+3 级：永久持续，敌人战力上限 60 / 盟友战力下限 200</TM_Polymorph_ver_desc>
+  <TM_PortalNoGatewayLearned>{0} 尚未掌握“传送门”法术</TM_PortalNoGatewayLearned>
+  <TM_Possess_eff>主宰意志</TM_Possess_eff>
+  <TM_Possess_eff_desc>每级使“精神附身”的体力消耗降低基础值的 6%。</TM_Possess_eff_desc>
+  <TM_Possess_pwr>心智迷宫</TM_Possess_pwr>
+  <TM_Possess_pwr_desc>每级使附身持续时间延长 5 秒（默认持续 20 秒）。</TM_Possess_pwr_desc>
+  <TM_Possess_ver>神经同步</TM_Possess_ver>
+  <TM_Possess_ver_desc>减轻附身敌方角色时的负面惩罚，并提高附身友方角色时的增益加成。</TM_Possess_ver_desc>
+  <TM_PossessedCaughtStealing>{0} 指责你企图操控他人窃取 {1} 的财物！\n\n他们痛斥你卑劣的精神操控与盗窃行径，现已与你的派系敌对。</TM_PossessedCaughtStealing>
+  <TM_PredictionFeelsConfident>{0} 确信{1}已经成功化解了即将到来的{2}。</TM_PredictionFeelsConfident>
+  <TM_PredictionFeelsUnsure>{0} 不确定{1}是否对“{2}”的预言产生了影响。</TM_PredictionFeelsUnsure>
+  <TM_PredictionLetter>预言：{0}</TM_PredictionLetter>
+  <TM_PredictionTerrified>{0} 惊恐万分，{1}确信一场灭顶之灾即将降临……</TM_PredictionTerrified>
+  <TM_PredictionText>{0} 预见到在接下来的 {2} 小时内将会发生{1}。</TM_PredictionText>
+  <TM_PredictionUnease>{0} 对{1}在“{2}”预言上所做的改动感到隐隐不安，或许事情出了什么岔子……</TM_PredictionUnease>
+  <TM_Prediction_eff>时间长河</TM_Prediction_eff>
+  <TM_Prediction_eff_desc>降低维持“预言”所需的法力恢复惩罚。
+
+0 级：-50% 法力恢复
+1 级：-45% 法力恢复
+2 级：-40% 法力恢复
+3 级：-35% 法力恢复</TM_Prediction_eff_desc>
+  <TM_Prediction_pwr>先知卓识</TM_Prediction_pwr>
+  <TM_Prediction_pwr_desc>运用预知之力守护时空法师自身。
+此技能可减轻维持预知状态所需的心神负担，同时提升对预判危险的反应速度。
+
+0 级：-24% 意识，-10% 瞄准延迟，+3% 精神崩溃阈值，+5% 近战闪避率，5% 几率预判并规避物理攻击
+
+5 级：-10% 意识，-20% 瞄准延迟，+6% 精神崩溃阈值，+15% 近战闪避率，55% 几率预判并规避物理攻击</TM_Prediction_pwr_desc>
+  <TM_Prediction_ver>第三只眼</TM_Prediction_ver>
+  <TM_Prediction_ver_desc>每级使预见事件的几率提高 5%。每名时空法师同一时间只能预见 1 起事件。
+
+0 级：25%
+1 级：30%
+2 级：35%
+3 级：40%</TM_Prediction_ver_desc>
+  <TM_Priest>牧师</TM_Priest>
+  <TM_ProgressionArcanistAscension>奥术师飞升仪式</TM_ProgressionArcanistAscension>
+  <TM_ProgressionArcanistAttunement>奥术师调谐仪式</TM_ProgressionArcanistAttunement>
+  <TM_ProgressionAscension>飞升</TM_ProgressionAscension>
+  <TM_ProgressionBardAscension>吟游诗人飞升仪式</TM_ProgressionBardAscension>
+  <TM_ProgressionBardAttunement>吟游诗人调谐仪式</TM_ProgressionBardAttunement>
+  <TM_ProgressionBloodMageAscension>鲜血法师飞升仪式</TM_ProgressionBloodMageAscension>
+  <TM_ProgressionBloodMageAttunement>鲜血法师调谐仪式</TM_ProgressionBloodMageAttunement>
+  <TM_ProgressionBrightmageAscension>光明法师飞升仪式</TM_ProgressionBrightmageAscension>
+  <TM_ProgressionBrightmageAttunement>光明法师调谐仪式</TM_ProgressionBrightmageAttunement>
+  <TM_ProgressionChronomancerAscension>时空法师飞升仪式</TM_ProgressionChronomancerAscension>
+  <TM_ProgressionChronomancerAttunement>时空法师调谐仪式</TM_ProgressionChronomancerAttunement>
+  <TM_ProgressionDruidAscension>德鲁伊飞升仪式</TM_ProgressionDruidAscension>
+  <TM_ProgressionDruidAttunement>德鲁伊调谐仪式</TM_ProgressionDruidAttunement>
+  <TM_ProgressionDruidTrialProgress>已安抚动物：{0}</TM_ProgressionDruidTrialProgress>
+  <TM_ProgressionEmpathAscension>共情师飞升仪式</TM_ProgressionEmpathAscension>
+  <TM_ProgressionEmpathAttunement>共情师调谐仪式</TM_ProgressionEmpathAttunement>
+  <TM_ProgressionEnchanterAscension>附魔师飞升仪式</TM_ProgressionEnchanterAscension>
+  <TM_ProgressionEnchanterAttunement>附魔师调谐仪式</TM_ProgressionEnchanterAttunement>
+  <TM_ProgressionFireAscension>火焰法师飞升仪式</TM_ProgressionFireAscension>
+  <TM_ProgressionFireAttunement>火焰法师调谐仪式</TM_ProgressionFireAttunement>
+  <TM_ProgressionFireAttunementHint>随身携带所需祭品，在魔法阵上完成调谐仪式。</TM_ProgressionFireAttunementHint>
+  <TM_ProgressionFireFoundationTrial>火焰法师基础试炼</TM_ProgressionFireFoundationTrial>
+  <TM_ProgressionFireMasteryTrial>火焰法师精通试炼</TM_ProgressionFireMasteryTrial>
+  <TM_ProgressionGeomancerAscension>地卜师飞升仪式</TM_ProgressionGeomancerAscension>
+  <TM_ProgressionGeomancerAttunement>地卜师调谐仪式</TM_ProgressionGeomancerAttunement>
+  <TM_ProgressionGeomancerTrialProgress>已升起石墙：{0}</TM_ProgressionGeomancerTrialProgress>
+  <TM_ProgressionGolemancerAscension>魔像师飞升仪式</TM_ProgressionGolemancerAscension>
+  <TM_ProgressionGolemancerAttunement>魔像师调谐仪式</TM_ProgressionGolemancerAttunement>
+  <TM_ProgressionIceAscension>寒冰法师飞升仪式</TM_ProgressionIceAscension>
+  <TM_ProgressionIceAttunement>寒冰法师调谐仪式</TM_ProgressionIceAttunement>
+  <TM_ProgressionLightningAscension>雷电法师飞升仪式</TM_ProgressionLightningAscension>
+  <TM_ProgressionLightningAttunement>雷电法师调谐仪式</TM_ProgressionLightningAttunement>
+  <TM_ProgressionNecromancerAscension>死灵法师飞升仪式</TM_ProgressionNecromancerAscension>
+  <TM_ProgressionNecromancerAttunement>死灵法师调谐仪式</TM_ProgressionNecromancerAttunement>
+  <TM_ProgressionNecromancerAttunementHint>随身携带所需祭品，在魔法阵上完成调谐仪式。</TM_ProgressionNecromancerAttunementHint>
+  <TM_ProgressionNecromancerFoundationTrial>死灵法师基础试炼</TM_ProgressionNecromancerFoundationTrial>
+  <TM_ProgressionNecromancerMasteryTrial>死灵法师精通试炼</TM_ProgressionNecromancerMasteryTrial>
+  <TM_ProgressionPaladinAscension>圣骑士飞升仪式</TM_ProgressionPaladinAscension>
+  <TM_ProgressionPaladinAttunement>圣骑士调谐仪式</TM_ProgressionPaladinAttunement>
+  <TM_ProgressionPriestAscension>牧师飞升仪式</TM_ProgressionPriestAscension>
+  <TM_ProgressionPriestAscensionRequirements>牧师飞升条件：</TM_ProgressionPriestAscensionRequirements>
+  <TM_ProgressionPriestAttunement>牧师调谐仪式</TM_ProgressionPriestAttunement>
+  <TM_ProgressionPriestAttunementHint>随身携带所需祭品，在魔法阵上完成调谐仪式。</TM_ProgressionPriestAttunementHint>
+  <TM_ProgressionPriestFoundationTrial>牧师基础试炼</TM_ProgressionPriestFoundationTrial>
+  <TM_ProgressionPriestMasteryTrial>牧师精通试炼</TM_ProgressionPriestMasteryTrial>
+  <TM_ProgressionShamanAscension>萨满飞升仪式</TM_ProgressionShamanAscension>
+  <TM_ProgressionShamanAttunement>萨满调谐仪式</TM_ProgressionShamanAttunement>
+  <TM_ProgressionSuccubusAscension>魅魔飞升仪式</TM_ProgressionSuccubusAscension>
+  <TM_ProgressionSuccubusAttunement>魅魔调谐仪式</TM_ProgressionSuccubusAttunement>
+  <TM_ProgressionSummonerAscension>召唤师飞升仪式</TM_ProgressionSummonerAscension>
+  <TM_ProgressionSummonerAttunement>召唤师调谐仪式</TM_ProgressionSummonerAttunement>
+  <TM_ProgressionTechnomancerAscension>科技法师飞升仪式</TM_ProgressionTechnomancerAscension>
+  <TM_ProgressionTechnomancerAttunement>科技法师调谐仪式</TM_ProgressionTechnomancerAttunement>
+  <TM_ProgressionWarlockAscension>术士飞升仪式</TM_ProgressionWarlockAscension>
+  <TM_ProgressionWarlockAttunement>术士调谐仪式</TM_ProgressionWarlockAttunement>
+  <TM_PromoteWanderer>晋升为流浪者</TM_PromoteWanderer>
+  <TM_PromoteWandererDesc>将拥有魔法天赋的角色晋升为“流浪者”职业。流浪者没有专属职业法术，但可通过卷轴学习所有无职业限制的独立技能（戏法），并将戏法的潜力强化至超越常人的境界。
+
+*若要转职为专精法师职业，角色必须阅读神秘残章或奥术典籍。*
+
+**一旦晋升，该角色将无法再转为其他法师职业，此决定永久生效且不可逆转——包括选择流浪者职业。**</TM_PromoteWandererDesc>
+  <TM_PromoteWayfarer>晋升为行者</TM_PromoteWayfarer>
+  <TM_PromoteWayfarerDesc>将拥有身体技巧天赋的角色晋升为“行者”职业。行者没有专属职业战技，但可通过卷轴学习所有无职业限制的独立技能，并将通用战技的潜力强化至超越常人的境界。
+
+*若要转职为专精武技职业，角色必须阅读传授战斗流派的指南书籍。*
+
+**一旦晋升，该角色将无法再转为其他战士职业，此决定永久生效且不可逆转——包括选择行者职业。**</TM_PromoteWayfarerDesc>
+  <TM_ProvisionerAura_eff>精明统筹</TM_ProvisionerAura_eff>
+  <TM_ProvisionerAura_eff_desc>每点技能使激活能量消耗与维持消耗降低 12.5%。</TM_ProvisionerAura_eff_desc>
+  <TM_ProvisionerAura_pwr>熟稔军需</TM_ProvisionerAura_pwr>
+  <TM_ProvisionerAura_pwr_desc>全面提高指挥官后勤补给光环的各项效果。</TM_ProvisionerAura_pwr_desc>
+  <TM_ProvisionerAura_ver>军需调配</TM_ProvisionerAura_ver>
+  <TM_ProvisionerAura_ver_desc>拓展后勤补给光环的支援范围：
+0 级：减缓休息值与饱食度消耗
+1 级：自动维护已装备的武器与护甲
+2 级：加快自然伤势恢复
+3 级：额外提供 15% 体力与法力恢复速度加成</TM_ProvisionerAura_ver_desc>
+  <TM_Psionic>灵能武者</TM_Psionic>
+  <TM_PsionicAugmentation_eff>身法强化</TM_PsionicAugmentation_eff>
+  <TM_PsionicAugmentation_eff_desc>通过将灵能注入双腿与核心肌群，灵能武者可在短时间内爆发极高移动速度。
+
+战斗状态下，该强化可使灵能武者在短距离内迅猛突跃，并在落点将动能化作冲击攻击倾泻而出；突跃期间灵能武者受屏障护盾保护。
+此突跃攻击仅在灵能武者处于征召且徒手时触发。
+升级此技能可提升突跃距离与冲击威力。
+
+非战斗状态下，灵能武者会将心念能量注入步伐，在短时间内大幅提升移动速度。仅当灵能接近满值且工作目标距离较远时自动触发，不会打断当前工作。
+升级此技能可延长持续时间并提高移速加成。
+
+以上两种强化均自动触发。升级需消耗 2 点技能点。</TM_PsionicAugmentation_eff_desc>
+  <TM_PsionicAugmentation_pwr>操作强化</TM_PsionicAugmentation_pwr>
+  <TM_PsionicAugmentation_pwr_desc>通过以灵能强化肉体力量，灵能武者可大幅提升动作速度与打击力道。
+
+战斗状态下，该技能以灵能加持近战攻击，使灵能武者能轰出足以击退或震晕对手的重击。
+此重击仅在徒手近战时触发。
+升级此技能可提高伤害输出以及触发击退或眩晕的频率。
+
+非战斗状态下，灵能武者会大幅加快双手动作，显著提升操作能力。仅当灵能接近满值且从事受益于操作能力的工作时自动触发，不会打断当前工作。
+升级此技能可延长持续时间并提高操作能力加成。
+
+以上两种强化均自动触发。升级需消耗 2 点技能点。</TM_PsionicAugmentation_pwr_desc>
+  <TM_PsionicAugmentation_ver>心念强化</TM_PsionicAugmentation_ver>
+  <TM_PsionicAugmentation_ver_desc>灵能武者凝聚纯粹灵能碾碎远处的对手。该效果仅在战斗中触发，但可与其他战斗能力协同生效。
+此攻击的最小目标距离为 5 格。
+升级此技能可提高最大射程与伤害，并降低每次攻击消耗的灵能。
+
+此强化会自动触发，但至少需投入 1 级方可激活。升级需消耗 2 点技能点。</TM_PsionicAugmentation_ver_desc>
+  <TM_PsionicBarrierConversionRate></TM_PsionicBarrierConversionRate>
+  <TM_PsionicBarrierMaintenanceCost></TM_PsionicBarrierMaintenanceCost>
+  <TM_PsionicBarrier_eff>能量守恒</TM_PsionicBarrier_eff>
+  <TM_PsionicBarrier_eff_desc>每点技能使偏转投射物时消耗的灵能降低 10%。</TM_PsionicBarrier_eff_desc>
+  <TM_PsionicBarrier_pwr>能量共生</TM_PsionicBarrier_pwr>
+  <TM_PsionicBarrier_pwr_desc>屏障偏转投射物时，有一定几率改为消耗体力而非灵能。每级使该几率提高 15%。
+0 级：0%
+1 级：15%
+2 级：30%
+3 级：45%</TM_PsionicBarrier_pwr_desc>
+  <TM_PsionicBarrier_ver>屏障扩张</TM_PsionicBarrier_ver>
+  <TM_PsionicBarrier_ver_desc>每点技能使屏障半径扩大 0.75 格（默认半径 2.5 格）。</TM_PsionicBarrier_ver_desc>
+  <TM_PsionicBlastAddCost>后续冲击能量消耗：{0}</TM_PsionicBlastAddCost>
+  <TM_PsionicBlast_eff>身心合一</TM_PsionicBlast_eff>
+  <TM_PsionicBlast_eff_desc>每级使“灵能冲击”的体力消耗降低基础值的 8%。</TM_PsionicBlast_eff_desc>
+  <TM_PsionicBlast_pwr>灵能轰击</TM_PsionicBlast_pwr>
+  <TM_PsionicBlast_pwr_desc>强化灵能冲击，每级使其伤害提高 15%。</TM_PsionicBlast_pwr_desc>
+  <TM_PsionicBlast_ver>灵能倾泻</TM_PsionicBlast_ver>
+  <TM_PsionicBlast_ver_desc>每级使连续射出多发冲击波的几率提高 4%，并使每发额外冲击波消耗的灵能减少 1 点。</TM_PsionicBlast_ver_desc>
+  <TM_PsionicDash_eff>疾风冲刺</TM_PsionicDash_eff>
+  <TM_PsionicDash_eff_desc>每级使“灵能疾冲”的体力消耗降低 10%，灵能消耗减少 1 点。</TM_PsionicDash_eff_desc>
+  <TM_PsionicDash_pwr>超限灵能</TM_PsionicDash_pwr>
+  <TM_PsionicDash_pwr_desc>每级使“灵能疾冲”造成的所有伤害提高 10%。</TM_PsionicDash_pwr_desc>
+  <TM_PsionicDash_ver>长距突进</TM_PsionicDash_ver>
+  <TM_PsionicDash_ver_desc>每级使疾冲期间的突进步数增加 1 步。</TM_PsionicDash_ver_desc>
+  <TM_PsionicInitialCost>初始灵能消耗：{0}</TM_PsionicInitialCost>
+  <TM_PsionicStorm_eff>心神储备</TM_PsionicStorm_eff>
+  <TM_PsionicStorm_eff_desc>每级使施展“灵能风暴”所需的最低灵能门槛降低 5 点。
+0 级：65
+1 级：60
+2 级：55
+3 级：50</TM_PsionicStorm_eff_desc>
+  <TM_PsionicStorm_pwr>毁灭意志</TM_PsionicStorm_pwr>
+  <TM_PsionicStorm_pwr_desc>每点技能使“灵能风暴”期间释放的每道灵能冲击伤害提高 10%。</TM_PsionicStorm_pwr_desc>
+  <TM_PsionicStorm_ver>狂暴风暴</TM_PsionicStorm_ver>
+  <TM_PsionicStorm_ver_desc>每点技能使攻击频率提高 10%。</TM_PsionicStorm_ver_desc>
+  <TM_PsychicSensitivity>心灵敏感度：{0}</TM_PsychicSensitivity>
+  <TM_PsychicShock_eff>心灵控师</TM_PsychicShock_eff>
+  <TM_PsychicShock_eff_desc>每点技能使“心灵震荡”的法力消耗降低 6%。</TM_PsychicShock_eff_desc>
+  <TM_PsychicShock_pwr>主宰意志</TM_PsychicShock_pwr>
+  <TM_PsychicShock_pwr_desc>每级使心灵冲击的伤害提高 1 点。</TM_PsychicShock_pwr_desc>
+  <TM_PsychicShock_ver>精神错乱</TM_PsychicShock_ver>
+  <TM_PsychicShock_ver_desc>每级使“心灵震荡”及其次级脉冲的作用半径扩大 1 格（基础半径 6 格）。</TM_PsychicShock_ver_desc>
+  <TM_Ranger>游侠</TM_Ranger>
+  <TM_Read>阅读 {0}</TM_Read>
+  <TM_Recall_eff>完美回溯</TM_Recall_eff>
+  <TM_Recall_eff_desc>每级使维持占用消耗降低 8%。
+
+0 级：最大法力 -40，法力恢复 -30%
+1 级：最大法力 -36.8，法力恢复 -27.6%
+2 级：最大法力 -33.2，法力恢复 -25.2%
+3 级：最大法力 -30.4，法力恢复 -22.8%</TM_Recall_eff_desc>
+  <TM_Recall_pwr>时光保险</TM_Recall_pwr>
+  <TM_Recall_pwr_desc>使“回溯”具备自动触发能力。
+
+0 级：仅限手动触发
+1 级：死亡时有 50% 几率自动触发
+2 级：倒地时有 50% 几率自动触发
+3 级：死亡或倒地时 100% 自动触发</TM_Recall_pwr_desc>
+  <TM_Recall_ver>时间烙印</TM_Recall_ver>
+  <TM_Recall_ver_desc>每级使时间标记保持激活的持续时间延长 4 个游戏小时。
+
+0 级：20 小时
+1 级：24 小时
+2 级：28 小时
+3 级：32 小时</TM_Recall_ver_desc>
+  <TM_Refraction_eff>散射棱镜</TM_Refraction_eff>
+  <TM_Refraction_eff_desc>每级使“折光屏障”的能量消耗降低 6%。</TM_Refraction_eff_desc>
+  <TM_Refraction_pwr>折射系数</TM_Refraction_pwr>
+  <TM_Refraction_pwr_desc>使镜像反射弹丸的命中精度提高 20%，并使被折射偏转的敌方弹丸命中精度降低 15%。</TM_Refraction_pwr_desc>
+  <TM_Refraction_ver>余晖留驻</TM_Refraction_ver>
+  <TM_Refraction_ver_desc>每级使折光屏障的持续时间延长 10%（2.5 秒）。</TM_Refraction_ver_desc>
+  <TM_RegretSpiritDesc>悔恨之灵依然记得自己身为灵体的使命，却没能在一切无可挽回前弥补过错。如今它们满怀悲伤与悔恨在世间徘徊，仍在寻找完成夙愿的契机。悔恨之灵可使“灵能汲取”的效果增强 20%。</TM_RegretSpiritDesc>
+  <TM_RegretSpiritVerbatum>悔恨之灵</TM_RegretSpiritVerbatum>
+  <TM_RemovePossession>脱离躯体</TM_RemovePossession>
+  <TM_RemovePossessionDesc>灵体主动离开宿主躯体，该角色的各项属性与特征将恢复至被附身前的状态。</TM_RemovePossessionDesc>
+  <TM_Rend_eff>秘血利爪</TM_Rend_eff>
+  <TM_Rend_eff_desc>每级使施展“撕裂”所需的鲜血魔力消耗降低 5%。</TM_Rend_eff_desc>
+  <TM_Rend_pwr>锯齿血刃</TM_Rend_pwr>
+  <TM_Rend_pwr_desc>每点技能使“撕裂”的伤害提高 15%。</TM_Rend_pwr_desc>
+  <TM_Rend_ver>千刀万剐</TM_Rend_ver>
+  <TM_Rend_ver_desc>每级使“撕裂”的持续时间延长 20%，并增加溅出的鲜血量。</TM_Rend_ver_desc>
+  <TM_Replicate>复制扫描</TM_Replicate>
+  <TM_ReplicateDesc>奥术锻炉能够扫描单件物品并复刻其构造设计。扫描成功后，锻炉将保存该物品的设计蓝图，随后即可在奥术锻炉中直接制作该物品。\n\n制作复刻物品所需的原材料与原版一致，但无需满足任何前置研究项目或制作技能等级要求。所有复刻物品均要求较高的智识水平，且奥术锻炉只能由法师操作。\n\n*提示：锻炉扫描无需消耗材料，但重新加载存档后，当前扫描蓝图将恢复为默认配方。\n\n复刻没有使用次数限制，尤其适合用于制作尚未解锁科技研究的物品、绕过繁琐工艺门槛、享受奥术锻炉极高的制作速度，或借助高等级法师获得品质加成。</TM_ReplicateDesc>
+  <TM_ReplicateDisabled>复制已清除</TM_ReplicateDisabled>
+  <TM_ReplicateDisabledDesc>清除与当前复制蓝图相关的制作清单，以便重新扫描新物品。</TM_ReplicateDisabledDesc>
+  <TM_ReplicatedUnrecognizedIngredient>{0} 含有未指明的特殊原料，无法进行复制。</TM_ReplicatedUnrecognizedIngredient>
+  <TM_Repulsion_eff>灵巧心念</TM_Repulsion_eff>
+  <TM_Repulsion_eff_desc>每点技能使“斥力爆发”的法力消耗降低 8%。</TM_Repulsion_eff_desc>
+  <TM_Repulsion_pwr>磅礴意志</TM_Repulsion_pwr>
+  <TM_Repulsion_pwr_desc>每级使“斥力爆发”的推力提高 20%。目标承受的斥力大小与其距中心点的距离成比例。</TM_Repulsion_pwr_desc>
+  <TM_Repulsion_ver>猛烈震散</TM_Repulsion_ver>
+  <TM_Repulsion_ver_desc>根据作用在目标身上的斥力大小造成伤害（仅对敌人生效）。
+0 级：0%
+1 级：20%
+2 级：40%
+3 级：60%</TM_Repulsion_ver_desc>
+  <TM_RequiresHateAmount>所需憎恨值：{0}</TM_RequiresHateAmount>
+  <TM_RequiresRestart>**任何更改均需重启游戏后生效**</TM_RequiresRestart>
+  <TM_Reversal_eff>借力打力</TM_Reversal_eff>
+  <TM_Reversal_eff_desc>每级使“逆转反击”的体力消耗降低 10%。</TM_Reversal_eff_desc>
+  <TM_Reversal_pwr>持久逆转</TM_Reversal_pwr>
+  <TM_Reversal_pwr_desc>每级使“逆转反击”的持续时间延长 2 秒（默认持续 8 秒）。</TM_Reversal_pwr_desc>
+  <TM_Reversal_ver>动能吸收</TM_Reversal_ver>
+  <TM_Reversal_ver_desc>“逆转反击”会吸收一部分袭来的动能，为使用者恢复体力与生命值。</TM_Reversal_ver_desc>
+  <TM_ReverseTime_eff>逆向操控</TM_ReverseTime_eff>
+  <TM_ReverseTime_eff_desc>每级使“时间逆转”的法力消耗降低 8%。</TM_ReverseTime_eff_desc>
+  <TM_ReverseTime_pwr>改写历史</TM_ReverseTime_pwr>
+  <TM_ReverseTime_pwr_desc>提升“时间逆转”的效力。
+增加腐烂、衰败或装备受损耐久的回退量，加快健康状况的逆转恢复速率，并增强角色周围时间逆转力场的效能。</TM_ReverseTime_pwr_desc>
+  <TM_ReverseTime_ver>拒绝宿命</TM_ReverseTime_ver>
+  <TM_ReverseTime_ver_desc>每级使“时间逆转”的成功率与持续时间提高 10%。
+
+达到 3 级时，可对刚死去不久（约 2 个游戏小时内）的角色施放，尝试逆转导致其死亡的生理创伤。</TM_ReverseTime_ver_desc>
+  <TM_RifleSpec_eff>弹幕风暴</TM_RifleSpec_eff>
+  <TM_RifleSpec_eff_desc>每级使“火力压制”的射出弹药数增加 12.5%，能量消耗降低 8%。</TM_RifleSpec_eff_desc>
+  <TM_RifleSpec_pwr>步枪专精</TM_RifleSpec_pwr>
+  <TM_RifleSpec_pwr_desc>装备步枪时，每级获得以下属性提升：
+伤害 		+1%
+连发数 	+3%
+冷却时间 	-1%
+瞄准时间 	-1%
+连发间隔 	-2%
+射程 		+2%
+近距精度 	+1%
+中距精度 	+1%
+远距精度 	+1%</TM_RifleSpec_pwr_desc>
+  <TM_RifleSpec_ver>掷弹兵</TM_RifleSpec_ver>
+  <TM_RifleSpec_ver_desc>每级使 MK203 榴弹发射器的爆炸伤害提高 1.5 点，能量消耗降低 8%。</TM_RifleSpec_ver_desc>
+  <TM_RuneCarving>符文雕刻</TM_RuneCarving>
+  <TM_RuneCarvingFailed>{0} 未能成功为 {1} 的{2}雕刻符文——当时成功率为 {3}%</TM_RuneCarvingFailed>
+  <TM_RuneCarving_eff>符文宗师</TM_RuneCarving_eff>
+  <TM_RuneCarving_eff_desc>完成符文雕刻后，每点技能返还 10% 所消耗的法力。</TM_RuneCarving_eff_desc>
+  <TM_RuneCarving_pwr>深铭刻痕</TM_RuneCarving_pwr>
+  <TM_RuneCarving_pwr_desc>提高身体部位效率加成，但也会增加雕刻难度。升级需消耗 2 点技能点。
+0 级：20% 效率
+1 级：22% 效率，-5% 成功率
+2 级：24% 效率，-10% 成功率
+3 级：25% 效率，-15% 成功率</TM_RuneCarving_pwr_desc>
+  <TM_RuneCarving_ver>稳健巧手</TM_RuneCarving_ver>
+  <TM_RuneCarving_ver_desc>每级使符文雕刻的成功率提高 10%。</TM_RuneCarving_ver_desc>
+  <TM_Sabotage_eff>冗余链路</TM_Sabotage_eff>
+  <TM_Sabotage_eff_desc>每级使“机械破坏”的法力消耗降低 6%。</TM_Sabotage_eff_desc>
+  <TM_Sabotage_pwr>骇入程序</TM_Sabotage_pwr>
+  <TM_Sabotage_pwr_desc>增强“机械破坏”的效果威力。</TM_Sabotage_pwr_desc>
+  <TM_Sabotage_ver>代码宗师</TM_Sabotage_ver>
+  <TM_Sabotage_ver_desc>每级使“机械破坏”的成功率提高 10%（基础成功率 50%）。</TM_Sabotage_ver_desc>
+  <TM_Scorn_eff>恶魔之血</TM_Scorn_eff>
+  <TM_Scorn_eff_desc>每点技能使“蔑视天袭”的法力消耗降低 6%。</TM_Scorn_eff_desc>
+  <TM_Scorn_pwr>魔怒狂飙</TM_Scorn_pwr>
+  <TM_Scorn_pwr_desc>每级使“蔑视天袭”的伤害提高 15%。
+同时使恶魔护盾的吸收量提高 25%（基础吸收 60 点伤害）。</TM_Scorn_pwr_desc>
+  <TM_Scorn_ver>刻骨怨毒</TM_Scorn_ver>
+  <TM_Scorn_ver_desc>每点技能使“蔑视天袭”的落地冲击半径扩大 1 格（基础半径 5 格）。
+同时增强局部恶魔化变身的力量加成。</TM_Scorn_ver_desc>
+  <TM_SelectPassion>选择技能热情</TM_SelectPassion>
+  <TM_SelectTargetOnMap>{0}：在地图上选择目标……</TM_SelectTargetOnMap>
+  <TM_SentinelCannotReturn>属于 {0} 的石像哨卫无法返回其指定驻守位置（无法到达），已化作尘土消散。</TM_SentinelCannotReturn>
+  <TM_SentinelDeSpawn>{0} 因失去法力维持而化作尘土崩解。</TM_SentinelDeSpawn>
+  <TM_Sentinel_eff>磐石之心</TM_Sentinel_eff>
+  <TM_Sentinel_eff_desc>降低每尊石像哨卫的法力上限维持占用。
+0 级：-20 最大法力
+1 级：-18 最大法力
+2 级：-16 最大法力
+3 级：-15 最大法力</TM_Sentinel_eff_desc>
+  <TM_Sentinel_pwr>雕石巨匠</TM_Sentinel_pwr>
+  <TM_Sentinel_pwr_desc>提升石像哨卫的战斗力。升级需消耗 2 点技能点。
+0 级（次级哨卫）：威力 12，护甲 45%，速度 3.2 格/秒，生命值 75%
+1 级（标准哨卫）：威力 14，护甲 51%，速度 4 格/秒，生命值 100%
+2 级（高等哨卫）：威力 16，护甲 55%，速度 4.8 格/秒，生命值 125%</TM_Sentinel_pwr_desc>
+  <TM_Sentinel_ver>铁律阵列</TM_Sentinel_ver>
+  <TM_Sentinel_ver_desc>增加地卜师同一时间最多可维持的石像哨卫数量（仍需拥有充足的法力上限储备来维持每尊哨卫）。
+0 级：2 尊
+1 级：3 尊
+2 级：4 尊
+3 级：5 尊</TM_Sentinel_ver_desc>
+  <TM_SetVerbatum>设定</TM_SetVerbatum>
+  <TM_Shadow>暗影</TM_Shadow>
+  <TM_ShadowBolt_eff>黑暗之心</TM_ShadowBolt_eff>
+  <TM_ShadowBolt_eff_desc>每级使“暗影箭”的法力消耗降低 8%。</TM_ShadowBolt_eff_desc>
+  <TM_ShadowBolt_pwr>贪噬暗影</TM_ShadowBolt_pwr>
+  <TM_ShadowBolt_pwr_desc>每级使“暗影箭”的直接伤害提高 10%，并使暗影余震的范围与伤害提高 25%。</TM_ShadowBolt_pwr_desc>
+  <TM_ShadowBolt_ver>黑暗蔓延</TM_ShadowBolt_ver>
+  <TM_ShadowBolt_ver_desc>提高“暗影箭”的沿途擦伤伤害与影响半径。</TM_ShadowBolt_ver_desc>
+  <TM_ShadowSlayer_eff>预判缓存</TM_ShadowSlayer_eff>
+  <TM_ShadowSlayer_eff_desc>每级使激活暗影猎杀隐形力场的体力消耗降低 6%。</TM_ShadowSlayer_eff_desc>
+  <TM_ShadowSlayer_pwr>潜伏优势</TM_ShadowSlayer_pwr>
+  <TM_ShadowSlayer_pwr_desc>隐身生效期间，每级使每次射击造成的伤害提高 2 点。</TM_ShadowSlayer_pwr_desc>
+  <TM_ShadowSlayer_ver>固件升级</TM_ShadowSlayer_ver>
+  <TM_ShadowSlayer_ver_desc>每级使暗影猎杀隐形力场的持续时间延长 3 秒（默认持续 40 秒）。</TM_ShadowSlayer_ver_desc>
+  <TM_ShadowStrike_eff>隐匿逼近</TM_ShadowStrike_eff>
+  <TM_ShadowStrike_eff_desc>每点技能使体力消耗降低 4%。</TM_ShadowStrike_eff_desc>
+  <TM_ShadowStrike_pwr>狠辣刺杀</TM_ShadowStrike_pwr>
+  <TM_ShadowStrike_pwr_desc>每点技能使“暗影突袭”的伤害提高 5%。</TM_ShadowStrike_pwr_desc>
+  <TM_ShadowStrike_ver>剧毒暗影</TM_ShadowStrike_ver>
+  <TM_ShadowStrike_ver_desc>为“暗影突袭”赋予更高的生存与杀伤能力：
+0 级：无
+1 级：获得 2 秒隐身
+2 级：隐身时间 +1 秒
+3 级：发动暗影突袭时溅射夜影剧毒，使目标周围 2 米内的所有敌人中毒
+4 级：提高毒素严重度
+5 级：毒素溅射半径 +1 米</TM_ShadowStrike_ver_desc>
+  <TM_ShadowWalk_eff>明暗反差</TM_ShadowWalk_eff>
+  <TM_ShadowWalk_eff_desc>每点技能使施展“暗影步”所需的法力降低 8%。</TM_ShadowWalk_eff_desc>
+  <TM_ShadowWalk_pwr>残影随身</TM_ShadowWalk_pwr>
+  <TM_ShadowWalk_pwr_desc>施展“暗影步”后为施法者附加短暂的隐身效果。
+0 级：无
+1 级：2 秒隐身
+2 级：3 秒隐身
+3 级：4 秒隐身</TM_ShadowWalk_pwr_desc>
+  <TM_ShadowWalk_ver>暗影抚慰</TM_ShadowWalk_ver>
+  <TM_ShadowWalk_ver_desc>凝聚盈余暗影能量，为施法者与友方目标提供恢复与庇护。
+0 级：无
+1 级：治疗施法者
+2 级：治疗友方目标
+3 级：使友方目标短暂隐身</TM_ShadowWalk_ver_desc>
+  <TM_Shaman>萨满</TM_Shaman>
+  <TM_Shapeshift_eff>恒久变形</TM_Shapeshift_eff>
+  <TM_Shapeshift_eff_desc>每级使“变形术”的法力消耗降低基础值的 5%，持续时间延长 20%。升级需消耗 2 点技能点。
+3 级：变形形态将永久维持，直至主动解除。</TM_Shapeshift_eff_desc>
+  <TM_Shapeshift_pwr>强化形态</TM_Shapeshift_pwr>
+  <TM_Shapeshift_pwr_desc>附魔师在变形时会强化目标生物的肉体素质。修习此技能可在变形期间进一步增强体魄威力。升级需消耗 2 点技能点。
+0 级：身体能力 +25%，攻击速度 +10%，护甲 +10%
+1 级：身体能力 +35%，攻击速度 +10%，护甲 +15%
+2 级：身体能力 +40%，攻击速度 +15%，护甲 +15%
+3 级：身体能力 +50%，攻击速度 +15%，护甲 +20%
+</TM_Shapeshift_pwr_desc>
+  <TM_Shapeshift_ver>物竞天择</TM_Shapeshift_ver>
+  <TM_Shapeshift_ver_desc>允许变身为战斗力更强的生物（上下限数值均乘以法术强度倍率）。升级需消耗 2 点技能点。
+0 级：最低 80，最高 250
+1 级：最低 120，最高 320
+2 级：最低 150，最高 420
+3 级：最低 200，最高 500；解锁“恐狼变形”</TM_Shapeshift_ver_desc>
+  <TM_ShotgunSpec_eff>弹雨震撼</TM_ShotgunSpec_eff>
+  <TM_ShotgunSpec_eff_desc>每级使“霰弹射击”的弹丸数增加 3 颗，能量消耗降低 8%。</TM_ShotgunSpec_eff_desc>
+  <TM_ShotgunSpec_pwr>霰弹枪专精</TM_ShotgunSpec_pwr>
+  <TM_ShotgunSpec_pwr_desc>装备霰弹枪时，每级获得以下属性提升：
+伤害 		+2%
+冷却时间 	-3%
+瞄准时间 	-3%
+连发间隔 	-2%
+射程 		+1%
+贴身精度 	+1%
+近距精度 	+1.5%
+中距精度 	+0.5%</TM_ShotgunSpec_pwr_desc>
+  <TM_ShotgunSpec_ver>聚能爆破</TM_ShotgunSpec_ver>
+  <TM_ShotgunSpec_ver_desc>每级使“破门炸药”的伤害提高 15%，能量消耗降低 8%。</TM_ShotgunSpec_ver_desc>
+  <TM_Shroud_eff>翻涌憎恨</TM_Shroud_eff>
+  <TM_Shroud_eff_desc>死亡骑士受伤时产生的憎恨值提高 10%。
+
+同时使“黑暗帷幕”抵消投射物时消耗的憎恨值降低 25%，反击近战攻击者时消耗的憎恨值降低 12%。</TM_Shroud_eff_desc>
+  <TM_Shroud_pwr>至暗骑士</TM_Shroud_pwr>
+  <TM_Shroud_pwr_desc>每点技能使“黑暗帷幕”提供的防御加成与反击伤害提高约 20%（实际数值随当前憎恨值高低浮动）。</TM_Shroud_pwr_desc>
+  <TM_Shroud_ver>萦身暗影</TM_Shroud_ver>
+  <TM_Shroud_ver_desc>每点技能使“黑暗帷幕”触发近战反击的几率提高 10%，抵消投射物的几率提高 6%。
+基础反击率：0%
+基础抵消率：30%</TM_Shroud_ver_desc>
+  <TM_SigilDrain_eff>汲印宗师</TM_SigilDrain_eff>
+  <TM_SigilDrain_eff_desc>每点技能使“印记汲取”的法力维持消耗降低 20%。</TM_SigilDrain_eff_desc>
+  <TM_SigilDrain_pwr>强效汲取</TM_SigilDrain_pwr>
+  <TM_SigilDrain_pwr_desc>开启“印记汲取”时，提高施法者从每个已施加印记中吸收的能量。</TM_SigilDrain_pwr_desc>
+  <TM_SigilDrain_ver>反馈滤除</TM_SigilDrain_ver>
+  <TM_SigilDrain_ver_desc>开启“印记汲取”时，减轻每名受印记影响角色承受的疼痛感。</TM_SigilDrain_ver_desc>
+  <TM_SigilSurge_eff>激涌宗师</TM_SigilSurge_eff>
+  <TM_SigilSurge_eff_desc>每点技能使“印记激涌”的法力维持消耗降低 10%。</TM_SigilSurge_eff_desc>
+  <TM_SigilSurge_pwr>强效激涌</TM_SigilSurge_pwr>
+  <TM_SigilSurge_pwr_desc>提高“印记激涌”激活时可达到的增幅上限。</TM_SigilSurge_pwr_desc>
+  <TM_SigilSurge_ver>反噬抑制</TM_SigilSurge_ver>
+  <TM_SigilSurge_ver_desc>开启“印记激涌”时，减轻施法者自身承受的疼痛感。</TM_SigilSurge_ver_desc>
+  <TM_SlaveRefuses>{0} 拒绝执行此操作。</TM_SlaveRefuses>
+  <TM_SlaveScribeFail>{0} 身为奴隶，无法抄写秘典知识。</TM_SlaveScribeFail>
+  <TM_SlavesCanScribe>允许奴隶抄写职业典籍</TM_SlavesCanScribe>
+  <TM_SleepingSpells>未解析法术</TM_SleepingSpells>
+  <TM_SleepingSpellsDesc>当前版本中缺失定义的已学法术。自动施法将跳过该法术；若该法术在后续恢复定义，将自动重新可用。</TM_SleepingSpellsDesc>
+  <TM_SmokeCloud_eff_desc>降低烟云蔽日的法力消耗。</TM_SmokeCloud_eff_desc>
+  <TM_SmokeCloud_pwr_desc>扩大烟云蔽日的笼罩范围。</TM_SmokeCloud_pwr_desc>
+  <TM_SmokeCloud_ver_desc>延长烟云蔽日的持续时间。</TM_SmokeCloud_ver_desc>
+  <TM_Sniper>狙击手</TM_Sniper>
+  <TM_SoothingBalm_eff>药材精省</TM_SoothingBalm_eff>
+  <TM_SoothingBalm_eff_desc>每级使调配舒缓药膏所需的草药原料减少 8%。</TM_SoothingBalm_eff_desc>
+  <TM_SoothingBalm_pwr>愈创软膏</TM_SoothingBalm_pwr>
+  <TM_SoothingBalm_pwr_desc>每级使处理伤口的包扎质量提高 10%（基础 50-70%）。</TM_SoothingBalm_pwr_desc>
+  <TM_SoothingBalm_ver>止痛麻痹</TM_SoothingBalm_ver>
+  <TM_SoothingBalm_ver_desc>增加舒缓药膏单次包扎处理的伤口数量。</TM_SoothingBalm_ver_desc>
+  <TM_SoulBond_eff>灵魂纽带</TM_SoulBond_eff>
+  <TM_SoulBond_eff_desc>每点技能使施展“暗影步”与“暗影召回”的法力消耗降低 10%。</TM_SoulBond_eff_desc>
+  <TM_SoulBond_pwr>强化契约</TM_SoulBond_pwr>
+  <TM_SoulBond_pwr_desc>增强“灵魂链接”为恶魔血裔带来的属性收益。</TM_SoulBond_pwr_desc>
+  <TM_SoulBond_ver>灵魂缓冲</TM_SoulBond_ver>
+  <TM_SoulBond_ver_desc>减轻“灵魂链接”给宿主带来的负面负担。</TM_SoulBond_ver_desc>
+  <TM_SpellLocked>未解锁：使用卷轴学习{0}</TM_SpellLocked>
+  <TM_SpiritAnimalChange>{0} 的守护灵兽已从 {1} 变更为 {2}。</TM_SpiritAnimalChange>
+  <TM_SpiritDrain_eff>纯净灵能</TM_SpiritDrain_eff>
+  <TM_SpiritDrain_eff_desc>每级使从任意来源获取的灵体能量提高 10%。</TM_SpiritDrain_eff_desc>
+  <TM_SpiritDrain_pwr>损管分流</TM_SpiritDrain_pwr>
+  <TM_SpiritDrain_pwr_desc>每级使对敌人施加的灵能汲取量提高 15%，同时使对盟友造成的灵能汲取负担降低 15%。</TM_SpiritDrain_pwr_desc>
+  <TM_SpiritDrain_ver>急速吸纳</TM_SpiritDrain_ver>
+  <TM_SpiritDrain_ver_desc>每级使灵能汲取的作用时长缩短 15%；总汲取量与吸收到的总灵体能量保持不变。</TM_SpiritDrain_ver_desc>
+  <TM_SpiritOfLight_eff>恒光维系</TM_SpiritOfLight_eff>
+  <TM_SpiritOfLight_eff_desc>召唤者：每级使维持占用消耗降低 2%。
+光之灵：每级使光之灵消耗的光能降低 1%。</TM_SpiritOfLight_eff_desc>
+  <TM_SpiritOfLight_pwr>辉光放射</TM_SpiritOfLight_pwr>
+  <TM_SpiritOfLight_pwr_desc>光之灵：每级使伤害提高 3%，最大攻击射程增加 1 格。</TM_SpiritOfLight_pwr_desc>
+  <TM_SpiritOfLight_ver>采光蓄能</TM_SpiritOfLight_ver>
+  <TM_SpiritOfLight_ver_desc>光之灵：每级使最大光能上限增加 4 点，光能吸收效率提高 3%。</TM_SpiritOfLight_ver_desc>
+  <TM_SpiritPossession_eff>灵体控制</TM_SpiritPossession_eff>
+  <TM_SpiritPossession_eff_desc>每级使灵体附身的能量消耗降低 15%，并提高与所附躯体的契合度。对于新版进阶灵体，每级还会使体外状态的被动能量流失降低 15%（最高 45%），但不减少工作或受伤带来的能量损耗。</TM_SpiritPossession_eff_desc>
+  <TM_SpiritPossession_pwr>灵体威能</TM_SpiritPossession_pwr>
+  <TM_SpiritPossession_pwr_desc>提高处于灵体形态时的心灵敏感度与意识，并使通过“灵能分流”获取的能量每级提高 10%：
+心灵敏感度：+[40%, 65%, 85%, 100%]
+意识：+[0%, 15%, 25%, 40%]</TM_SpiritPossession_pwr_desc>
+  <TM_SpiritPossession_ver>灵体操控</TM_SpiritPossession_ver>
+  <TM_SpiritPossession_ver_desc>每级使附身成功率提高 20 个百分点，并使最大灵体能量上限增加 15 点。</TM_SpiritPossession_ver_desc>
+  <TM_SpiritRally_eff>众灵同心</TM_SpiritRally_eff>
+  <TM_SpiritRally_eff_desc>每级使灵体能量消耗降低 12%。</TM_SpiritRally_eff_desc>
+  <TM_SpiritRally_pwr>英灵大军</TM_SpiritRally_pwr>
+  <TM_SpiritRally_pwr_desc>每级使召唤的灵体盟友上限增加 2 名（基础上限 7 名），并减轻召唤惩罚。</TM_SpiritRally_pwr_desc>
+  <TM_SpiritRally_ver>灵域感召</TM_SpiritRally_ver>
+  <TM_SpiritRally_ver_desc>扩大“灵体集结”的作用半径并延长持续时间：
+0 级：8 格，15 秒
+1 级：10 格，18 秒
+2 级：12 格，21 秒
+3 级：14 格，24 秒</TM_SpiritRally_ver_desc>
+  <TM_SpiritStorm_eff>悲悯共鸣</TM_SpiritStorm_eff>
+  <TM_SpiritStorm_eff_desc>每级使召唤“灵魂风暴”所需的灵体能量消耗降低 10%。</TM_SpiritStorm_eff_desc>
+  <TM_SpiritStorm_pwr>狂灵乱舞</TM_SpiritStorm_pwr>
+  <TM_SpiritStorm_pwr_desc>每级使“灵魂风暴”造成的伤害提高 12%。</TM_SpiritStorm_pwr_desc>
+  <TM_SpiritStorm_ver>悲恸苦海</TM_SpiritStorm_ver>
+  <TM_SpiritStorm_ver_desc>每级使“灵魂风暴”的作用半径扩大 1 格（基础半径 4 格）。</TM_SpiritStorm_ver_desc>
+  <TM_SpiritVerbatum>灵体</TM_SpiritVerbatum>
+  <TM_SpiritWolves_eff>幽魂狼嚎</TM_SpiritWolves_eff>
+  <TM_SpiritWolves_eff_desc>每点技能使显化“幽灵狼群”的法力消耗降低 6%，持续时间延长 2 秒。</TM_SpiritWolves_eff_desc>
+  <TM_SpiritWolves_pwr>北境凶灵</TM_SpiritWolves_pwr>
+  <TM_SpiritWolves_pwr_desc>幽灵狼在召唤时获得狂怒状态；每点技能增强狂怒效果。</TM_SpiritWolves_pwr_desc>
+  <TM_SpiritWolves_ver>狼群头领</TM_SpiritWolves_ver>
+  <TM_SpiritWolves_ver_desc>每级使召唤出的幽灵狼数量增加 1 只。</TM_SpiritWolves_ver_desc>
+  <TM_Spite_eff>怨念不绝</TM_Spite_eff>
+  <TM_Spite_eff_desc>每级使“怨恨迸发”的体力消耗降低 10%。</TM_Spite_eff_desc>
+  <TM_Spite_pwr>刻骨恨意</TM_Spite_pwr>
+  <TM_Spite_pwr_desc>每级使“怨恨迸发”的伤害提高 10%。</TM_Spite_pwr_desc>
+  <TM_Spite_ver>心神震慑</TM_Spite_ver>
+  <TM_Spite_ver_desc>提高“怨恨迸发”冲垮目标情绪并使其短暂眩晕的几率。
+0 级：0%
+1 级：15%
+2 级：30%
+3 级：45%</TM_Spite_ver_desc>
+  <TM_Stats>属性</TM_Stats>
+  <TM_StatsMight>战技属性</TM_StatsMight>
+  <TM_StatsReport_Undead>亡灵：无价值</TM_StatsReport_Undead>
+  <TM_StayAlert_eff>统帅风范</TM_StayAlert_eff>
+  <TM_StayAlert_eff_desc>每级使下达“保持警戒！”指令所需的体力降低 10%。</TM_StayAlert_eff_desc>
+  <TM_StayAlert_pwr>指挥威权</TM_StayAlert_pwr>
+  <TM_StayAlert_pwr_desc>每级使每名受影响角色恢复的休息值提高 10%，并延长保持警戒的持续时间。该加成为固定数值，不会因受令角色人数而衰减。</TM_StayAlert_pwr_desc>
+  <TM_Stoneskin_eff>熟稔石肤</TM_Stoneskin_eff>
+  <TM_Stoneskin_eff_desc>使每个“石肤术”实例占用的最大法力减少 2 点。
+0 级：-15 最大法力
+1 级：-13 最大法力
+2 级：-11 最大法力
+3 级：-9 最大法力</TM_Stoneskin_eff_desc>
+  <TM_Stoneskin_pwr>层叠岩甲</TM_Stoneskin_pwr>
+  <TM_Stoneskin_pwr_desc>增加“石肤术”在消散前可抵挡的攻击次数。
+0 级：4 次攻击
+1 级：5 次攻击
+2 级：6 次攻击
+3 级：7 次攻击</TM_Stoneskin_pwr_desc>
+  <TM_Stoneskin_ver>岩甲共享</TM_Stoneskin_ver>
+  <TM_Stoneskin_ver_desc>增加地卜师可同时维持的“石肤术”目标数量（仍需拥有充足的法力上限储备来维持每道法术）。
+0 级：2 个
+1 级：3 个
+2 级：4 个
+3 级：5 个</TM_Stoneskin_ver_desc>
+  <TM_SummonSpiritAnimalMass_eff>灵兽亲和</TM_SummonSpiritAnimalMass_eff>
+  <TM_SummonSpiritAnimalMass_eff_desc>每级使所需的灵体能量降低 10%。</TM_SummonSpiritAnimalMass_eff_desc>
+  <TM_SummonSpiritAnimalMass_pwr>灵躯显化</TM_SummonSpiritAnimalMass_pwr>
+  <TM_SummonSpiritAnimalMass_pwr_desc>每级为召唤出的灵兽赋予更强的属性强化。</TM_SummonSpiritAnimalMass_pwr_desc>
+  <TM_SummonSpiritAnimalMass_ver>万物谐律</TM_SummonSpiritAnimalMass_ver>
+  <TM_SummonSpiritAnimalMass_ver_desc>每级使灵兽的持续时间延长 5 秒（基础持续 20 秒）。</TM_SummonSpiritAnimalMass_ver_desc>
+  <TM_Summoner>召唤师</TM_Summoner>
+  <TM_Sunfire_eff>烈阳充能</TM_Sunfire_eff>
+  <TM_Sunfire_eff_desc>每级使“阳炎天火”的能量消耗降低 6%。</TM_Sunfire_eff_desc>
+  <TM_Sunfire_pwr>深层灼烧</TM_Sunfire_pwr>
+  <TM_Sunfire_pwr_desc>每点技能使“阳炎天火”的伤害提高 25%，护甲穿透提高 10%。</TM_Sunfire_pwr_desc>
+  <TM_Sunfire_ver>持续炙烤</TM_Sunfire_ver>
+  <TM_Sunfire_ver_desc>每级使产生的光束数量增加 4 道，并使光束平均持续时间延长 10%。</TM_Sunfire_ver_desc>
+  <TM_SuperSoldier>超级士兵</TM_SuperSoldier>
+  <TM_SuperSoldierPathWarning>**只能选择一种武器专精路线；一旦选定，其余路线将永久锁定**</TM_SuperSoldierPathWarning>
+  <TM_SuppressingFireCount>已发射弹数：{0}</TM_SuppressingFireCount>
+  <TM_SuppressiveAura_eff>浩瀚灵光</TM_SuppressiveAura_eff>
+  <TM_SuppressiveAura_eff_desc>每级使压制光环的作用半径扩大 15%；在 3 级时，光环效果将覆盖所在远行队的全体成员。</TM_SuppressiveAura_eff_desc>
+  <TM_SuppressiveAura_pwr>绵长抚慰</TM_SuppressiveAura_pwr>
+  <TM_SuppressiveAura_pwr_desc>每级使负面情绪压制的持续时间延长 20%，并使放行积极情绪的几率提高 10%。</TM_SuppressiveAura_pwr_desc>
+  <TM_SuppressiveAura_ver>善意幻梦</TM_SuppressiveAura_ver>
+  <TM_SuppressiveAura_ver_desc>模拟愉悦与舒适感并传递给受影响的角色；每级提高所传递的娱乐值与舒适度。</TM_SuppressiveAura_ver_desc>
+  <TM_Symbiosis_eff>心灵交融</TM_Symbiosis_eff>
+  <TM_Symbiosis_eff_desc>使开启“共生”消耗的心情降低 35%，并每 3 秒为宿主恢复每级 0.1% 的心情、娱乐、休息与饱食度需求。</TM_Symbiosis_eff_desc>
+  <TM_Symbiosis_pwr>超觉意识</TM_Symbiosis_pwr>
+  <TM_Symbiosis_pwr_desc>随技能等级提高宿主角色的意识加成。
+0 级：+70%
+1 级：+100%
+2 级：+125%
+3 级：+150%
+</TM_Symbiosis_pwr_desc>
+  <TM_Symbiosis_ver>心灵护壳</TM_Symbiosis_ver>
+  <TM_Symbiosis_ver_desc>增强环绕宿主的防护外壳，并降低由共生体本体分摊承受的伤害比例。
+0 级：吸收 25% 伤害，100% 转移至本体
+1 级：吸收 30% 伤害，80% 转移至本体
+2 级：吸收 35% 伤害，60% 转移至本体
+3 级：吸收 40% 伤害，50% 转移至本体</TM_Symbiosis_ver_desc>
+  <TM_TabCustom>职业</TM_TabCustom>
+  <TM_TaskMasterAura_eff>大局为重</TM_TaskMasterAura_eff>
+  <TM_TaskMasterAura_eff_desc>每点技能使激活能量消耗与维持消耗降低 11%。</TM_TaskMasterAura_eff_desc>
+  <TM_TaskMasterAura_pwr>严苛教官</TM_TaskMasterAura_pwr>
+  <TM_TaskMasterAura_pwr_desc>提升督军光环下角色的工作效率。</TM_TaskMasterAura_pwr_desc>
+  <TM_TaskMasterAura_ver>洪亮号令</TM_TaskMasterAura_ver>
+  <TM_TaskMasterAura_ver_desc>每点技能使督军光环的作用半径扩大 2 格（基础 15 格），并使效果触发频率提高 5%。</TM_TaskMasterAura_ver_desc>
+  <TM_Taunt_eff>嘲讽语录</TM_Taunt_eff>
+  <TM_Taunt_eff_desc>每级使能量消耗降低 10%。</TM_Taunt_eff_desc>
+  <TM_Taunt_pwr>无畏挑衅</TM_Taunt_pwr>
+  <TM_Taunt_pwr_desc>提高嘲讽成功率与最大目标数量。
+0 级：60%，最多 5 个目标
+1 级：65%，最多 6 个目标
+2 级：70%，最多 7 个目标
+3 级：75%，最多 8 个目标</TM_Taunt_pwr_desc>
+  <TM_Taunt_ver>震天怒吼</TM_Taunt_ver>
+  <TM_Taunt_ver_desc>每级使嘲讽作用半径扩大 2 格（默认 15 格）。</TM_Taunt_ver_desc>
+  <TM_Taunting>嘲讽！</TM_Taunting>
+  <TM_TechnoBitDisabled>科技浮游单元已关闭</TM_TechnoBitDisabled>
+  <TM_TechnoBitEnabled>科技浮游单元已开启</TM_TechnoBitEnabled>
+  <TM_TechnoBitRepair>自动维修</TM_TechnoBitRepair>
+  <TM_TechnoBitRepairDesc>切换科技浮游单元的自动维修功能。</TM_TechnoBitRepairDesc>
+  <TM_TechnoBitToggleDesc>开启或关闭科技浮游单元；关闭后，浮游单元将停止一切行动。</TM_TechnoBitToggleDesc>
+  <TM_TechnoBit_eff>维修协议</TM_TechnoBit_eff>
+  <TM_TechnoBit_eff_desc>提高单次维修量、维修频率与搜寻半径，同时降低执行维修消耗的法力。
+
+征召状态下维修频率进一步加快。</TM_TechnoBit_eff_desc>
+  <TM_TechnoBit_pwr>进攻协议</TM_TechnoBit_pwr>
+  <TM_TechnoBit_ver>神经接口</TM_TechnoBit_ver>
+  <TM_TechnoShield_eff>能量循环器</TM_TechnoShield_eff>
+  <TM_TechnoShield_eff_desc>每点技能使生成动能护盾的法力消耗降低 6%。</TM_TechnoShield_eff_desc>
+  <TM_TechnoShield_pwr>动能电容</TM_TechnoShield_pwr>
+  <TM_TechnoShield_pwr_desc>加装在偏转来袭投射物时触发激涌的电容，提高单次可偏转的能量上限。</TM_TechnoShield_pwr_desc>
+  <TM_TechnoShield_ver>往复力场</TM_TechnoShield_ver>
+  <TM_TechnoShield_ver_desc>每级使动能护盾的总能量上限提高 30 点（基础 110 点）。</TM_TechnoShield_ver_desc>
+  <TM_TechnoTurret_eff>结构耐久</TM_TechnoTurret_eff>
+  <TM_TechnoTurret_pwr>凶猛火力</TM_TechnoTurret_pwr>
+  <TM_TechnoTurret_ver>武装挂载</TM_TechnoTurret_ver>
+  <TM_TechnoWeapon_eff>纳米注射</TM_TechnoWeapon_eff>
+  <TM_TechnoWeapon_eff_desc>全面强化纳米兴奋剂的各项增益效果。</TM_TechnoWeapon_eff_desc>
+  <TM_TechnoWeapon_pwr>强化军械</TM_TechnoWeapon_pwr>
+  <TM_TechnoWeapon_ver>元素弹药</TM_TechnoWeapon_ver>
+  <TM_Technomancer>科技法师</TM_Technomancer>
+  <TM_TechnomancerPathWarning>**只能选择一条科技奥术专精路线；一旦选定，其余路线将永久锁定**</TM_TechnomancerPathWarning>
+  <TM_ThunderStrike_eff>雷霆真意</TM_ThunderStrike_eff>
+  <TM_ThunderStrike_eff_desc>每级使“雷霆击”的真气消耗降低 10%。</TM_ThunderStrike_eff_desc>
+  <TM_ThunderStrike_pwr>雷神之怒</TM_ThunderStrike_pwr>
+  <TM_ThunderStrike_pwr_desc>每级使“雷霆击”的伤害提高 12%。</TM_ThunderStrike_pwr_desc>
+  <TM_ThunderStrike_ver>奔雷裂射</TM_ThunderStrike_ver>
+  <TM_ThunderStrike_ver_desc>充盈的雷电真气会从武僧身前呈扇形分叉迸射出更多雷弧。</TM_ThunderStrike_ver_desc>
+  <TM_TigerStrike_eff>行云流水</TM_TigerStrike_eff>
+  <TM_TigerStrike_eff_desc>使“猛虎击”的真气与体力消耗降低 10%。</TM_TigerStrike_eff_desc>
+  <TM_TigerStrike_pwr>猛虎之怒</TM_TigerStrike_pwr>
+  <TM_TigerStrike_pwr_desc>每级使“猛虎击”的伤害提高 15%，并使被动连击触发率提高 5%（基础 30%）。</TM_TigerStrike_pwr_desc>
+  <TM_TigerStrike_ver>猛虎诡袭</TM_TigerStrike_ver>
+  <TM_TigerStrike_ver_desc>每级为“猛虎击”增加 1 次额外打击，并解锁特殊附带打击几率：
+0 级：纯物理打击
+1 级：震晕（每击 10% 几率）
+2 级：汲能（每击 40% 几率）
+3 级：致命重击（每击 10% 几率）
+
+汲能打击会吸收目标能量（法力、体力）并转化为自身真气；
+致命重击会精准锁定要害器官，额外造成 40% 伤害。</TM_TigerStrike_ver_desc>
+  <TM_TooManySentinels>{0} 最多只能维持 {1} 尊石像哨卫，已移除最早生成的哨卫。</TM_TooManySentinels>
+  <TM_TooManyStoneskins>{0} 最多只能为 {1} 名角色维持石肤防护。{0} 当前正在以石肤术保护：{2}。</TM_TooManyStoneskins>
+  <TM_TooWeak>{0} 当前奥术虚弱过重，暂时无法研读。</TM_TooWeak>
+  <TM_Totems_eff>图腾行者</TM_Totems_eff>
+  <TM_Totems_pwr>图腾大师</TM_Totems_pwr>
+  <TM_Totems_ver>坚固图腾</TM_Totems_ver>
+  <TM_TraitorOrbRecruit>{0} 使用叛徒宝珠成功策反 {1} 加入了你的阵营。\n\n对 {2} 动用卑劣妖术激怒了 {3}，使你与该派系的关系因{5}降低了 {4} 点。</TM_TraitorOrbRecruit>
+  <TM_Transmutate_eff>转化节流</TM_Transmutate_eff>
+  <TM_Transmutate_eff_desc>每级使施展“物质转化”所需的法力消耗降低 12%。</TM_Transmutate_eff_desc>
+  <TM_Transmutate_pwr>转化效率</TM_Transmutate_pwr>
+  <TM_Transmutate_pwr_desc>转化原材料资源时，每级使价值损耗减少 5%（基础转化保留 70% 价值）。
+转化由可选材质制成的装备时，新材质价值可在原材质价值的 10% 至 300% 之间波动，每级提升该上下限范围。
+转化装备会损耗装备耐久度：
+0 级：-20% 耐久，10% -&gt; 300% 价值
+1 级：-10% 耐久，20% -&gt; 330% 价值
+2 级：无耐久损耗，20% -&gt; 360% 价值
+3 级：+10% 耐久，40% -&gt; 390% 价值
+
+若装备耐久度降至 0 以下则会直接崩解。装备转化必定清除“死人衣物”标记。</TM_Transmutate_pwr_desc>
+  <TM_Transmutate_ver>万物演化</TM_Transmutate_ver>
+  <TM_Transmutate_ver_desc>允许对更复杂的物品与材质进行物质转化：
+0 级：基础原材料（石材、钢铁、白银等）
+1 级：食物（生肉、大米、餐食）——固定转化为干肉饼或营养膏
+2 级：尸体——固定转化为营养膏
+3 级：装备——对由可选材质制成的装备生效，随机转化为同类别的其他材质。
+固定材质制成的装备则会恢复 30% + 10% ×“转化效率”等级的耐久度。在拥有创造灵感时使用物质转化可提升物品品质，但会消耗该灵感。</TM_Transmutate_ver_desc>
+  <TM_TransmutationLostCohesion>{0} 的材质在物质转化过程中失去内聚结构而彻底崩解了。</TM_TransmutationLostCohesion>
+  <TM_Transpose_eff>移形共识</TM_Transpose_eff>
+  <TM_Transpose_eff_desc>每级使“移形换位”的体力消耗降低基础值的 8%。</TM_Transpose_eff_desc>
+  <TM_Transpose_ver>空间推演</TM_Transpose_ver>
+  <TM_Transpose_ver_desc>1 级：无面者在换位后不再陷入眩晕迷失，并获得 3 秒“逆转反击”。
+2 级：友方目标在换位后不再陷入眩晕迷失，无面者获得 4 秒“逆转反击”。
+3 级：移形换位不再要求目标处于无面者视线内，无面者获得 5 秒“逆转反击”。</TM_Transpose_ver_desc>
+  <TM_UnableToLearnAdvancedClass>{0} 无法使用 {1}，因为{2}</TM_UnableToLearnAdvancedClass>
+  <TM_UnableToTransmutate>{0} 无法转化 {1}。</TM_UnableToTransmutate>
+  <TM_UnableToTravel>无法前往该目的地。</TM_UnableToTravel>
+  <TM_UndeadUpkeepMultiplier>亡灵维持消耗倍率</TM_UndeadUpkeepMultiplier>
+  <TM_UndeadVerbatum>亡灵</TM_UndeadVerbatum>
+  <TM_UnfinishedThingNoProduct>未完成的{0}</TM_UnfinishedThingNoProduct>
+  <TM_UnrestrictedWeaponCopy>解除科技武器复制限制</TM_UnrestrictedWeaponCopy>
+  <TM_UpgradesVerbatum>升级</TM_UpgradesVerbatum>
+  <TM_Use>使用 {0}</TM_Use>
+  <TM_VeilOfShadows_eff>暗影圣徒</TM_VeilOfShadows_eff>
+  <TM_VeilOfShadows_eff_desc>每点技能使“暗影帷幕”的体力消耗降低 6%。</TM_VeilOfShadows_eff_desc>
+  <TM_VeilOfShadows_pwr>附骨暗影</TM_VeilOfShadows_pwr>
+  <TM_VeilOfShadows_pwr_desc>每点技能使隐身与暗影迷雾的持续时间延长 1 秒（默认提供 10 秒隐身）。</TM_VeilOfShadows_pwr_desc>
+  <TM_VeilOfShadows_ver>深渊笼罩</TM_VeilOfShadows_ver>
+  <TM_VeilOfShadows_ver_desc>每点技能使暗影迷雾的半径扩大 10%，且暗影披风同时提供每点技能 20% 的移动与操作能力加成。</TM_VeilOfShadows_ver_desc>
+  <TM_VengefulSpiritDesc>复仇怨灵充斥着怨毒与憎恨，一心只想将自身的痛苦倾泻到生者身上。复仇怨灵在施展“灵魂扭曲”与“灵魂风暴”时能爆发更强威力，但在附身活体躯壳时更难协调共鸣：灵魂风暴攻击频率提高 25%，灵魂扭曲易伤加成提高 6%，躯体契合度降低 1 点。</TM_VengefulSpiritDesc>
+  <TM_VengefulSpiritVerbatum>复仇怨灵</TM_VengefulSpiritVerbatum>
+  <TM_ViolentCannotEquip>{0} 具备暴力能力，无法装备 {1}</TM_ViolentCannotEquip>
+  <TM_Wanderer>流浪者</TM_Wanderer>
+  <TM_WandererCraft_eff>奇才</TM_WandererCraft_eff>
+  <TM_WandererCraft_eff_desc>每点技能：
+技能消耗：-1%
+经验获取：+2%</TM_WandererCraft_eff_desc>
+  <TM_WandererCraft_pwr>求索</TM_WandererCraft_pwr>
+  <TM_WandererCraft_pwr_desc>每点技能：
+法术强度：+1%
+魔法抗性：+2%</TM_WandererCraft_pwr_desc>
+  <TM_WandererCraft_ver>博识</TM_WandererCraft_ver>
+  <TM_WandererCraft_ver_desc>每点技能：
+技能冷却：-1%
+法力恢复：+1%
+最大法力：+2%</TM_WandererCraft_ver_desc>
+  <TM_WarlockEmpathyDesc>我能感知到周围众人的情绪波动。</TM_WarlockEmpathyDesc>
+  <TM_WarlockEmpathyOverwhelmed>周围众人的情绪如潮水般令人窒息，我必须远离人群，或是设法屏蔽这些情绪。</TM_WarlockEmpathyOverwhelmed>
+  <TM_WaveOfFear_eff>凛冽憎恨</TM_WaveOfFear_eff>
+  <TM_WaveOfFear_eff_desc>每级使“恐惧波纹”的体力与憎恨值消耗降低 10%。</TM_WaveOfFear_eff_desc>
+  <TM_WaveOfFear_pwr>散布恐慌</TM_WaveOfFear_pwr>
+  <TM_WaveOfFear_pwr_desc>受影响的角色会被虚弱的恐惧攫住，导致瞄准时间延长，移动速度以及对暗影与光明攻击的护甲降低。升级此技能可增强该减益效果并延长持续时间。</TM_WaveOfFear_pwr_desc>
+  <TM_WaveOfFear_ver>恐惧蔓延</TM_WaveOfFear_ver>
+  <TM_WaveOfFear_ver_desc>每点技能使“恐惧波纹”的作用半径扩大 0.8 格（默认半径 4 格）。
+
+此外，每拥有 10% 憎恨值，半径额外扩大 0.7 格。</TM_WaveOfFear_ver_desc>
+  <TM_Wayfarer>行者</TM_Wayfarer>
+  <TM_WayfarerCraft_eff>巧思</TM_WayfarerCraft_eff>
+  <TM_WayfarerCraft_eff_desc>每点技能：
+技能消耗：-1%
+经验获取：+2%</TM_WayfarerCraft_eff_desc>
+  <TM_WayfarerCraft_pwr>淬炼</TM_WayfarerCraft_pwr>
+  <TM_WayfarerCraft_pwr_desc>每点技能：
+技能威力：+1%
+魔法抗性：+2%</TM_WayfarerCraft_pwr_desc>
+  <TM_WayfarerCraft_ver>坚韧</TM_WayfarerCraft_ver>
+  <TM_WayfarerCraft_ver_desc>每点技能：
+技能冷却：-1%
+体力恢复：+1%
+最大体力：+2%</TM_WayfarerCraft_ver_desc>
+  <TM_WildSurge>狂野激涌：{0}！</TM_WildSurge>
+  <TM_autocastAnimals>自动施法允许以动物为目标</TM_autocastAnimals>
+  <TM_autocastDraftedThreshold>自动施法最低能量百分比（征召时）</TM_autocastDraftedThreshold>
+  <TM_autocastEvaluationFrequency>自动施法判定频率</TM_autocastEvaluationFrequency>
+  <TM_autocastUndraftedThreshold>自动施法最低能量百分比（未征召时）</TM_autocastUndraftedThreshold>
+  <TM_enableAutocast>启用自动施法</TM_enableAutocast>
+  <TM_offsetApplyAt>层级偏移触发阈值</TM_offsetApplyAt>
+  <TM_offsetApplyAtDesc>当衣物总绘制层级高于此数值时对其应用偏移修正；若多层衣物同时遮挡了披风与头发，可通过此阈值调整。</TM_offsetApplyAtDesc>
+  <TM_offsetMultilayerClothing>多层衣物层级偏移</TM_offsetMultilayerClothing>
+  <TM_offsetMultilayerClothingDesc>调整多层衣物的显示深度，但仅在计算出的层级过高（会覆盖在所有其他衣物之上）时生效。主要用于修正披风的绘制层级。</TM_offsetMultilayerClothingDesc>
+  <TM_queueAutocast>自动施法排入工作队列</TM_queueAutocast>
+  <TM_queueAutocastDesc>非战斗且未征召状态下的自动施法任务将作为下一项工作排入队列，而不会直接打断当前工作。排队期间若延迟较长，技能目标可能失效或不再理想。闪烁、次元之刃或基于活动区的法术不受此限制。</TM_queueAutocastDesc>
+  <TM_shrinkIcons>缩小技能图标</TM_shrinkIcons>
+  <TM_shrinkIconsDesc>选中拥有大量技能的角色时，自动缩小底部技能图标尺寸</TM_shrinkIconsDesc>
+  <TabGolem>魔像</TabGolem>
+  <classIconSize>职业图标尺寸</classIconSize>
+  <classIconSizeDesc>调整顶部殖民者栏旁显示的职业图标大小</classIconSizeDesc>
+  <demonChallenge>恶魔突袭难度：</demonChallenge>
+  <lichChallenge>游荡巫妖难度：</lichChallenge>
+  <showClassIconOnColonistBar>在殖民者栏显示职业图标</showClassIconOnColonistBar>
+  <showLevelUpMessage>显示升级提示消息</showLevelUpMessage>
+  <showMagicGizmo>在指令栏显示法力/体力/灵能计量条</showMagicGizmo>
+  <showUndeadAnimalChange>改变亡灵动物外观</showUndeadAnimalChange>
+  <showUndeadAnimalChangeDesc>开启后，亡灵动物将呈现初级腐烂外观；若关闭，亡灵动物将保持生前的外观</showUndeadAnimalChangeDesc>
+  <showUndeadPawnChange>改变亡灵角色外观</showUndeadPawnChange>
+  <showUndeadPawnChangeDesc>开启后，亡灵角色将呈现不同程度的腐烂枯骨外观；若关闭，亡灵角色将保持生前的外观</showUndeadPawnChangeDesc>
+  <supportTraitChance>辅助特性出现频率</supportTraitChance>
+  <unrestrictedBloodTypesForBloodMagic>鲜血魔法不限制血液种类</unrestrictedBloodTypesForBloodMagic>
+</LanguageData>

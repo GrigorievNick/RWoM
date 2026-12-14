@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SiphonReserveDesc>マナを供出する魔術師が手元に残す最低マナ割合です。0%〜100%で設定できます。</TM_SiphonReserveDesc>
+  <TM_SiphonDonationDesc>1回の訪問で供出する最大マナ容量に対する割合上限です。0%〜100%で設定できます。再度の供出にはマナの完全回復が必要です。</TM_SiphonDonationDesc>
+  <TM_SiphonNeedsFullMana>再度供出するにはマナを最大まで回復する必要があります。</TM_SiphonNeedsFullMana>
+  <TM_SiphonReserveLabel>個人予備マナ</TM_SiphonReserveLabel>
+  <TM_SiphonNoTanks>マナを受け入れ可能な接続済みタンクがありません。</TM_SiphonNoTanks>
+  <TM_SiphonDonationLabel>1回あたりの最大供出量</TM_SiphonDonationLabel>
+  <TM_SiphonInspect>個人予備マナ: {0} / 1回あたりの最大供出量: {1}</TM_SiphonInspect>
+</LanguageData>

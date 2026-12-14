@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerStart>高塔的地契上写着三个名字——正是你们。塔主已不见踪影，起居层里留下了床铺、干粮和少量工具。
+
+通往图书馆的阶梯已被封印。选中阶梯并指派一名殖民者破译结界；工作中断后仍可继续，无需特定职业。下层通道通往塔外。可通过阶梯菜单在楼层之间调遣人员与物资。
+
+门上留有一张字条：“封闭图书馆是为了保护读书之人。在打开其余大门前，请谨记这一点。”
+
+第一章包含起居层与图书馆。</TM_TowerStart>
+  <TM_TowerEnter>进入下一层</TM_TowerEnter>
+  <TM_TowerReturn>返回上一层</TM_TowerReturn>
+  <TM_TowerSealed>图书馆的结界尚未破译。</TM_TowerSealed>
+  <TM_TowerStudyProgress>结界破译进度：{0}</TM_TowerStudyProgress>
+  <TM_TowerStudy>破译结界</TM_TowerStudy>
+  <TM_TowerStudyDesc>指派一名殖民者在阶梯处作业。需要2500刻工作量，无需特定职业或材料。中断后进度会保留。</TM_TowerStudyDesc>
+  <TM_TowerNoWorker>没有空闲的殖民者能够到达阶梯。</TM_TowerNoWorker>
+  <TM_TowerOpened>图书馆结界已解开，现在可以通行了。</TM_TowerOpened>
+  <TM_TowerRead>阅读塔主的信件</TM_TowerRead>
+  <TM_TowerReadDesc>阅读高塔档案馆中留存的记录。</TM_TowerReadDesc>
+  <TM_TowerArchiveTitle>塔主的绝笔信</TM_TowerArchiveTitle>
+  <TM_TowerArchiveText>致持有地契之人：
+
+我并未逃走。上层的大门由我亲手封闭，而我就在门的另一侧。图书馆的结界原本是为了阻止学徒追随我的脚步。既然你们解开了它，说明你们比他们更有耐心。
+
+拿走藏书吧，修缮这些房间。但在弄清上层封印关押着什么之前，切勿触碰它们。守在门前的东西，并非全在看守我的财宝。
+
+倘若有人登门声称我窃走了他们的圣物，不妨问问他们：那件圣物当初是用来囚禁什么的。
+
+——塔主
+
+信纸背面绘有勤务通道的路线。可在档案馆处使用“开启勤务通道”。石仆仍在看守厨房，进入前请先整备队伍。</TM_TowerArchiveText>
+  <TM_TowerArchiveRead>塔主的信件已阅读。</TM_TowerArchiveRead>
+  <TM_TowerArchiveUnread>档案馆中仍有一封未读的塔主信件。</TM_TowerArchiveUnread>
+  <TM_TowerEvacuate>在放弃高塔外部地图之前，请先将所有人员撤出高塔。</TM_TowerEvacuate>
+  <TM_TowerSearch>调查</TM_TowerSearch>
+  <TM_TowerSearchDesc>派遣一名殖民者检查这些痕迹。需要600刻工作量，中断后进度会保留。</TM_TowerSearchDesc>
+  <TM_TowerReread>重读已收集的笔记</TM_TowerReread>
+  <TM_TowerSearchProgress>调查进度：{0}</TM_TowerSearchProgress>
+  <TM_TowerClueDone>此处痕迹已调查完毕。</TM_TowerClueDone>
+  <TM_TowerTraceFound>塔主的线索</TM_TowerTraceFound>
+  <TM_TowerLibraryDiscovered>废弃图书馆</TM_TowerLibraryDiscovered>
+  <TM_TowerLibraryObjective>档案馆仍处于封印状态。请调查三处线索：西北书架间烧焦的目录、西南方散落的学徒笔记，以及东北书房中的工作手记。每处发现都会复原一部分档案馆封印。
+
+集齐三处线索后，前往北侧档案馆阅读塔主的信件即可开启暗藏的储物处。其余书架上留有书籍、卷轴、魔晶矿与旧衣物。再次进入不会刷新战利品。</TM_TowerLibraryObjective>
+  <TM_TowerArchiveLocked>档案馆已封印。已调查线索：{0}/3。请搜寻烧焦的目录、学徒笔记以及塔主的工作手记。</TM_TowerArchiveLocked>
+  <TM_TowerClue1>大火是从一座上锁的书柜内部燃起的。有人划掉了所有提及上层实验室的字句，并在页边写下一行批注：“切勿破坏装帧。”你复原了档案馆封印的第一部分。</TM_TowerClue1>
+  <TM_TowerClue2>一名学徒记述自己曾听见封闭多年的楼层传来脚步声。塔主命令所有人撤离，自己却拒绝同行。最后一页记载着档案馆封印的第二部分。</TM_TowerClue2>
+  <TM_TowerClue3>塔主的推算全都围绕着“收容与封锁”，而非召唤。被视作仇敌的名字旁记录着加固结界的款项。最后一段批注补全了档案馆封印。集齐全部三处线索后，返回北侧档案馆吧。</TM_TowerClue3>
+</LanguageData>

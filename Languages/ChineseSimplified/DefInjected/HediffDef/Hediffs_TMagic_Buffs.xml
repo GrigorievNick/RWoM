@@ -81,7 +81,7 @@
   <TM_HediffSprint_II.label>冲刺 (II)</TM_HediffSprint_II.label>
   <TM_HediffSprint_III.label>冲刺 (III)</TM_HediffSprint_III.label>
   <TM_HediffInvulnerable.label>绝对防御</TM_HediffInvulnerable.label>
-  <TM_HediffTimedInvulnerable.label>Invulnerable</TM_HediffTimedInvulnerable.label>
+  <TM_HediffTimedInvulnerable.label>绝对防御</TM_HediffTimedInvulnerable.label>
   <TM_HediffFortitude.label>刚毅</TM_HediffFortitude.label>
   <TM_ManaShieldHD.label>法力护盾</TM_ManaShieldHD.label>
 

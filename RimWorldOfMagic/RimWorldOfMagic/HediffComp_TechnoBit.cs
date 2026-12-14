@@ -184,7 +184,7 @@ namespace TorannMagic
                             Pawn damagedRobot = damagedThing as Pawn;
                             if (damagedRobot != null)
                             {
-                                TM_Action.DoAction_HealPawn(body, damagedRobot, 1, (4 + .4f * effScaled));
+                                TM_Action.DoAction_HealPawn(body, damagedRobot, 1, (4 + .4f * effScaled), applyMagicalFatigue: false);
                                 comp.Mana.CurLevel -= Math.Max(0f,.03f - .0006f * effScaled);
                                 comp.MagicUserXP += Rand.Range(4, 6);
                                 this.ticksBitWorking = 5;
@@ -211,7 +211,7 @@ namespace TorannMagic
                         Pawn damagedRobot = damagedThing as Pawn;
                         if (damagedRobot != null)
                         {
-                            TM_Action.DoAction_HealPawn(body, damagedRobot, 2, (8+.4f * effScaled));
+                            TM_Action.DoAction_HealPawn(body, damagedRobot, 2, (8+.4f * effScaled), applyMagicalFatigue: false);
                             comp.Mana.CurLevel -= Math.Max(0f,.05f - .0008f * effScaled);
                             comp.MagicUserXP += Rand.Range(9, 11);
                             this.ticksBitWorking = 5;

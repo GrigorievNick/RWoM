@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>некротичні міазми</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>Холодна попелясто-смарагдова есенція смерті від гнилих трупів і некромантії. Зцілює нежить, пробирає живих холодом і взаємно анігілює при зіткненні з благодаттю Аніми.</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>дикий ефір</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>Нестабільний фіолетовий магічний осад після ефірних бур і потужних заклять. Прискорює відновлення мани, але тривалий вплив викликає ефірне перевантаження.</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>благодать Аніми</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>Сяюча бірюзово-золота життєва есенція від дерев Аніми, дерев пізнання, кущів помани та статуеток із мана-дерева. Заспокоює розум, прискорює відновлення мани й очищує некротичні міазми.</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>серпанок Порожнечі</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>Важкий багряний серпанок від аномалій Порожнечі, демонічних брам і ритуалів крові чи тіні. Живить темних магів і вселяє тривогу у звичайних колоністів.</TM_Impurity_VoidHaze.description>
+</LanguageData>

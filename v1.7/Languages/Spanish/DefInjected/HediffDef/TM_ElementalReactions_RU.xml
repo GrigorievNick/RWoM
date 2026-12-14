@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ElementalPrimerHD.label>resonancia elemental</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>Energía elemental residual que prepara al objetivo para una reacción cruzada de hechizos.</TM_ElementalPrimerHD.description>
+  <TM_Reaction_ThermalShockHD.label>choque térmico</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>Armadura quebradiza y tejidos abrasados por una rápida reacción térmica de Fuego y Escarcha.</TM_Reaction_ThermalShockHD.description>
+  <TM_Reaction_EclipseHD.label>eclipse crepuscular</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>Colisión deslumbrante de magia de Luz y Sombra que merma la visión y la puntería.</TM_Reaction_EclipseHD.description>
+  <TM_Reaction_CrimsonShatterHD.label>fractura carmesí</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>Esquirlas de sangre cristalizada que entorpecen el movimiento tras una reacción de Sangre y Escarcha.</TM_Reaction_CrimsonShatterHD.description>
+  <TM_Reaction_WildfireHD.label>fuego salvaje arcano</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>Esporas esmeralda y ámbar que arden de forma controlada sobre el objetivo tras una reacción de Naturaleza y Fuego.</TM_Reaction_WildfireHD.description>
+</LanguageData>

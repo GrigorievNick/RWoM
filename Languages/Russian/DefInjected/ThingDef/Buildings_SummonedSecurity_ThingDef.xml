@@ -35,7 +35,7 @@
 
 	<Launcher_DefensePylon.description>Фокусная точка тайного защитного пилона, способного собирать и испускать всплески сырой магической энергии.</Launcher_DefensePylon.description>
 
-	<Launcher_DefensePylon.verbs.0.label>ㅤ</Launcher_DefensePylon.verbs.0.label>
+	<Launcher_DefensePylon.verbs.0.label></Launcher_DefensePylon.verbs.0.label>
 
 	<Bullet_DefensePylon.label>целенаправленная магическая энергия</Bullet_DefensePylon.label>
 
@@ -47,7 +47,7 @@
 
 	<Launcher_DefensePylon_I.description>Фокусная точка тайного защитного пилона, способного собирать и испускать всплески сырой магической энергии.</Launcher_DefensePylon_I.description>
 
-	<Launcher_DefensePylon_I.verbs.0.label>ㅤ</Launcher_DefensePylon_I.verbs.0.label>
+	<Launcher_DefensePylon_I.verbs.0.label></Launcher_DefensePylon_I.verbs.0.label>
 
 	<DefensePylon_II.label>магический защитный пилон (II)</DefensePylon_II.label>
 
@@ -57,7 +57,7 @@
 
 	<Launcher_DefensePylon_II.description>Фокусная точка тайного защитного пилона, способного собирать и испускать всплески сырой магической энергии.</Launcher_DefensePylon_II.description>
 
-	<Launcher_DefensePylon_II.verbs.0.label>ㅤ</Launcher_DefensePylon_II.verbs.0.label>
+	<Launcher_DefensePylon_II.verbs.0.label></Launcher_DefensePylon_II.verbs.0.label>
 
 	<DefensePylon_III.label>магический защитный пилон (III)</DefensePylon_III.label>
 
@@ -67,7 +67,7 @@
 
 	<Launcher_DefensePylon_III.description>Фокусная точка тайного защитного пилона, способного собирать и испускать всплески сырой магической энергии.</Launcher_DefensePylon_III.description>
 
-	<Launcher_DefensePylon_III.verbs.0.label>ㅤ</Launcher_DefensePylon_III.verbs.0.label>
+	<Launcher_DefensePylon_III.verbs.0.label></Launcher_DefensePylon_III.verbs.0.label>
 
 	<TM_ArcaneBarrier.label>Тайный барьер</TM_ArcaneBarrier.label>
 
@@ -91,21 +91,21 @@
 
 	<Gun_Mark-IV.description>Ствол и система управления огнём комплекса «Марк-IV».</Gun_Mark-IV.description>
 
-	<Gun_Mark-IV.verbs.0.label>ㅤ</Gun_Mark-IV.verbs.0.label>
+	<Gun_Mark-IV.verbs.0.label></Gun_Mark-IV.verbs.0.label>
 
 	<Gun_Mark-IV_RL.label>оружейная система «Марк-IV»</Gun_Mark-IV_RL.label>
 
 	<Gun_Mark-IV_RL.description>Ствол и система управления огнём комплекса «Марк-IV».</Gun_Mark-IV_RL.description>
 
-	<Gun_Mark-IV_RL.verbs.0.label>ㅤ</Gun_Mark-IV_RL.verbs.0.label>
+	<Gun_Mark-IV_RL.verbs.0.label></Gun_Mark-IV_RL.verbs.0.label>
 
 	<Gun_Mark-IV_RL_MTR.label>оружейная система «Марк-IV»</Gun_Mark-IV_RL_MTR.label>
 
 	<Gun_Mark-IV_RL_MTR.description>Ствол и система управления огнём комплекса «Марк-IV».</Gun_Mark-IV_RL_MTR.description>
 
-	<Gun_Mark-IV_RL_MTR.verbs.0.label>ㅤ</Gun_Mark-IV_RL_MTR.verbs.0.label>
+	<Gun_Mark-IV_RL_MTR.verbs.0.label></Gun_Mark-IV_RL_MTR.verbs.0.label>
 
-	<Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>ㅤ</Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+	<Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label></Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
 
 	<FlyingObject_RocketSmall.label>маленькая ракета</FlyingObject_RocketSmall.label>
 

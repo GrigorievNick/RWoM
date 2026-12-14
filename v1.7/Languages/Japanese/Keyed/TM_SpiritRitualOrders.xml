@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritBeginRitual>{0}の霊体転生の儀式（マジサイト300、シルバー50、4時間）</TM_SpiritBeginRitual>
+  <TM_SpiritFinishRitual>中断された{0}の霊体転生を完了する</TM_SpiritFinishRitual>
+  <TM_SpiritRitualUnreachable>ネクロマンサーから到達可能な遺体、大魔法陣、マジサイト300、およびシルバー50が必要です。</TM_SpiritRitualUnreachable>
+  <TM_SpiritRitualUnsafeEffect>{0} ― 遺体から{1}を分離できません</TM_SpiritRitualUnsafeEffect>
+  <TM_GrimoireRebirthCircle>大魔法陣にて、死亡した人間の入植者に対する霊体転生の儀式を指示できます。マジサイト{0}とシルバー{1}を用意してください。儀式には{2}かかります。</TM_GrimoireRebirthCircle>
+  <TM_GrimoireSpiritStone>スピリットが力尽きると、ソウルストーンに元のポーンの魂が収められます。生きた宿主に対してソウルストーンを使用してください。その肉体で{0}過ごすと自発的な離脱が可能になります（宿主を失うと回復期間はリセットされます）。</TM_GrimoireSpiritStone>
+  <TM_SpiritRitualRenounceNecromancy>{0}はスピリットとして蘇りますが、ネクロマンサーまたはリッチのクラスと呪文を永久に放棄することになります。総合レベル、経験値、未使用ポイント、および一般スキルは維持されます。儀式を続行しますか？</TM_SpiritRitualRenounceNecromancy>
+</LanguageData>

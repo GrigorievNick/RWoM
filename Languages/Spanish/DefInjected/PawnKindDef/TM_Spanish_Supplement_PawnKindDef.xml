@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CovenAcolyte.label>acólito del aquelarre</TM_CovenAcolyte.label>
+  <TM_CovenArchmage.label>archimago del aquelarre</TM_CovenArchmage.label>
+  <TM_CovenInvoker.label>invocador del aquelarre</TM_CovenInvoker.label>
+  <TM_Dire_Wolf.labelFemale>loba terrible</TM_Dire_Wolf.labelFemale>
+  <TM_Dire_Wolf.labelFemalePlural>lobas terribles</TM_Dire_Wolf.labelFemalePlural>
+  <TM_Dire_Wolf.labelMale>lobo terrible macho</TM_Dire_Wolf.labelMale>
+  <TM_Dire_Wolf.labelMalePlural>lobos terribles machos</TM_Dire_Wolf.labelMalePlural>
+  <TM_Dire_Wolf.lifeStages.0.labelFemale>cachorra de lobo terrible</TM_Dire_Wolf.lifeStages.0.labelFemale>
+  <TM_Dire_Wolf.lifeStages.0.labelFemalePlural>cachorras de lobo terrible</TM_Dire_Wolf.lifeStages.0.labelFemalePlural>
+  <TM_Dire_Wolf.lifeStages.0.labelMale>cachorro de lobo terrible macho</TM_Dire_Wolf.lifeStages.0.labelMale>
+  <TM_Dire_Wolf.lifeStages.0.labelMalePlural>cachorros de lobo terrible machos</TM_Dire_Wolf.lifeStages.0.labelMalePlural>
+  <TM_Dire_Wolf.lifeStages.1.label>lobo terrible</TM_Dire_Wolf.lifeStages.1.label>
+  <TM_Dire_Wolf.lifeStages.1.labelFemale>loba terrible</TM_Dire_Wolf.lifeStages.1.labelFemale>
+  <TM_Dire_Wolf.lifeStages.1.labelFemalePlural>lobas terribles</TM_Dire_Wolf.lifeStages.1.labelFemalePlural>
+  <TM_Dire_Wolf.lifeStages.1.labelMale>lobo terrible macho</TM_Dire_Wolf.lifeStages.1.labelMale>
+  <TM_Dire_Wolf.lifeStages.1.labelMalePlural>lobos terribles machos</TM_Dire_Wolf.lifeStages.1.labelMalePlural>
+  <TM_Dire_Wolf.lifeStages.1.labelPlural>lobos terribles</TM_Dire_Wolf.lifeStages.1.labelPlural>
+  <TM_Dire_Wolf.lifeStages.2.label>lobo terrible</TM_Dire_Wolf.lifeStages.2.label>
+  <TM_Dire_Wolf.lifeStages.2.labelFemale>loba terrible</TM_Dire_Wolf.lifeStages.2.labelFemale>
+  <TM_Dire_Wolf.lifeStages.2.labelFemalePlural>lobas terribles</TM_Dire_Wolf.lifeStages.2.labelFemalePlural>
+  <TM_Dire_Wolf.lifeStages.2.labelMale>lobo terrible macho</TM_Dire_Wolf.lifeStages.2.labelMale>
+  <TM_Dire_Wolf.lifeStages.2.labelMalePlural>lobos terribles machos</TM_Dire_Wolf.lifeStages.2.labelMalePlural>
+  <TM_Dire_Wolf.lifeStages.2.labelPlural>lobos terribles</TM_Dire_Wolf.lifeStages.2.labelPlural>
+  <TM_Earth_Elemental.labelPlural>elementales de tierra</TM_Earth_Elemental.labelPlural>
+  <TM_Fire_Elemental.labelPlural>elementales de fuego</TM_Fire_Elemental.labelPlural>
+  <TM_FleshGolemK.lifeStages.0.labelPlural>golems de carne</TM_FleshGolemK.lifeStages.0.labelPlural>
+  <TM_FleshGolemK.lifeStages.1.labelPlural>golems de carne</TM_FleshGolemK.lifeStages.1.labelPlural>
+  <TM_FleshGolemK.lifeStages.2.labelPlural>golems de carne</TM_FleshGolemK.lifeStages.2.labelPlural>
+  <TM_FleshGolemK.lifeStages.3.labelPlural>golems de carne</TM_FleshGolemK.lifeStages.3.labelPlural>
+  <TM_GiantSkeleton.labelPlural>esqueletos gigantes</TM_GiantSkeleton.labelPlural>
+  <TM_GraniteGolemK.lifeStages.0.labelPlural>golems de granito</TM_GraniteGolemK.lifeStages.0.labelPlural>
+  <TM_GraniteGolemK.lifeStages.1.labelPlural>golems de granito</TM_GraniteGolemK.lifeStages.1.labelPlural>
+  <TM_GraniteGolemK.lifeStages.2.labelPlural>golems de granito</TM_GraniteGolemK.lifeStages.2.labelPlural>
+  <TM_GraniteGolemK.lifeStages.3.labelPlural>golems de granito</TM_GraniteGolemK.lifeStages.3.labelPlural>
+  <TM_GreaterEarth_Elemental.labelPlural>elementales mayores de tierra</TM_GreaterEarth_Elemental.labelPlural>
+  <TM_GreaterFire_Elemental.labelPlural>elementales mayores de fuego</TM_GreaterFire_Elemental.labelPlural>
+  <TM_GreaterMinion.labelPlural>minions mayores</TM_GreaterMinion.labelPlural>
+  <TM_GreaterWater_Elemental.labelPlural>elementales mayores de agua</TM_GreaterWater_Elemental.labelPlural>
+  <TM_GreaterWind_Elemental.labelPlural>elementales mayores de viento</TM_GreaterWind_Elemental.labelPlural>
+  <TM_Greater_Sentinel.labelPlural>centinelas mayores</TM_Greater_Sentinel.labelPlural>
+  <TM_GuildShadowmage.label>arcanista del gremio</TM_GuildShadowmage.label>
+  <TM_GuildSpellblade.label>hoja hechizada del gremio</TM_GuildSpellblade.label>
+  <TM_GuildStalker.label>acechador del gremio</TM_GuildStalker.label>
+  <TM_HollowGolemK.lifeStages.0.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.0.labelPlural>
+  <TM_HollowGolemK.lifeStages.1.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.1.labelPlural>
+  <TM_HollowGolemK.lifeStages.10.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.10.labelPlural>
+  <TM_HollowGolemK.lifeStages.11.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.11.labelPlural>
+  <TM_HollowGolemK.lifeStages.12.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.12.labelPlural>
+  <TM_HollowGolemK.lifeStages.2.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.2.labelPlural>
+  <TM_HollowGolemK.lifeStages.3.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.3.labelPlural>
+  <TM_HollowGolemK.lifeStages.4.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.4.labelPlural>
+  <TM_HollowGolemK.lifeStages.5.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.5.labelPlural>
+  <TM_HollowGolemK.lifeStages.6.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.6.labelPlural>
+  <TM_HollowGolemK.lifeStages.7.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.7.labelPlural>
+  <TM_HollowGolemK.lifeStages.8.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.8.labelPlural>
+  <TM_HollowGolemK.lifeStages.9.labelPlural>golems hueco</TM_HollowGolemK.lifeStages.9.labelPlural>
+  <TM_LesserEarth_Elemental.labelPlural>elementales menores de tierra</TM_LesserEarth_Elemental.labelPlural>
+  <TM_LesserFire_Elemental.labelPlural>elementales menores de fuego</TM_LesserFire_Elemental.labelPlural>
+  <TM_LesserWater_Elemental.labelPlural>elementales menores de agua</TM_LesserWater_Elemental.labelPlural>
+  <TM_LesserWind_Elemental.labelPlural>elementales menores de viento</TM_LesserWind_Elemental.labelPlural>
+  <TM_Lesser_Sentinel.labelPlural>centinelas menores</TM_Lesser_Sentinel.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.0.labelPlural>golems de caliza</TM_LimestoneGolemK.lifeStages.0.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.1.labelPlural>golems de caliza</TM_LimestoneGolemK.lifeStages.1.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.2.labelPlural>golems de caliza</TM_LimestoneGolemK.lifeStages.2.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.3.labelPlural>golems de caliza</TM_LimestoneGolemK.lifeStages.3.labelPlural>
+  <TM_MaharalGolemK.lifeStages.0.labelPlural>golems de Maharal</TM_MaharalGolemK.lifeStages.0.labelPlural>
+  <TM_MaharalGolemK.lifeStages.1.labelPlural>golems de Maharal</TM_MaharalGolemK.lifeStages.1.labelPlural>
+  <TM_MaharalGolemK.lifeStages.2.labelPlural>golems de Maharal</TM_MaharalGolemK.lifeStages.2.labelPlural>
+  <TM_MaharalGolemK.lifeStages.3.labelPlural>golems de Maharal</TM_MaharalGolemK.lifeStages.3.labelPlural>
+  <TM_MarbleGolemK.lifeStages.0.labelPlural>golems de mármol</TM_MarbleGolemK.lifeStages.0.labelPlural>
+  <TM_MarbleGolemK.lifeStages.1.labelPlural>golems de mármol</TM_MarbleGolemK.lifeStages.1.labelPlural>
+  <TM_MarbleGolemK.lifeStages.2.labelPlural>golems de mármol</TM_MarbleGolemK.lifeStages.2.labelPlural>
+  <TM_MarbleGolemK.lifeStages.3.labelPlural>golems de mármol</TM_MarbleGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.0.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.0.labelPlural>
+  <TM_MechaGolemK.lifeStages.1.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.1.labelPlural>
+  <TM_MechaGolemK.lifeStages.10.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.10.labelPlural>
+  <TM_MechaGolemK.lifeStages.11.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.11.labelPlural>
+  <TM_MechaGolemK.lifeStages.12.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.12.labelPlural>
+  <TM_MechaGolemK.lifeStages.2.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.2.labelPlural>
+  <TM_MechaGolemK.lifeStages.3.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.4.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.4.labelPlural>
+  <TM_MechaGolemK.lifeStages.5.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.5.labelPlural>
+  <TM_MechaGolemK.lifeStages.6.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.6.labelPlural>
+  <TM_MechaGolemK.lifeStages.7.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.7.labelPlural>
+  <TM_MechaGolemK.lifeStages.8.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.8.labelPlural>
+  <TM_MechaGolemK.lifeStages.9.labelPlural>mecagolems</TM_MechaGolemK.lifeStages.9.labelPlural>
+  <TM_Minion.labelPlural>minions</TM_Minion.labelPlural>
+  <TM_OrderChampion.label>campeón de la orden</TM_OrderChampion.label>
+  <TM_OrderKnight.label>caballero de la orden</TM_OrderKnight.label>
+  <TM_OrderRecruit.label>recluta de la orden</TM_OrderRecruit.label>
+  <TM_Poppi.labelFemale>poppi hembra</TM_Poppi.labelFemale>
+  <TM_Poppi.labelFemalePlural>poppis hembra</TM_Poppi.labelFemalePlural>
+  <TM_Poppi.labelMale>poppi macho</TM_Poppi.labelMale>
+  <TM_Poppi.labelMalePlural>poppis macho</TM_Poppi.labelMalePlural>
+  <TM_Poppi.labelPlural>poppis</TM_Poppi.labelPlural>
+  <TM_Poppi.lifeStages.0.label>poppi</TM_Poppi.lifeStages.0.label>
+  <TM_Poppi.lifeStages.0.labelFemale>poppi hembra</TM_Poppi.lifeStages.0.labelFemale>
+  <TM_Poppi.lifeStages.0.labelFemalePlural>poppis hembra</TM_Poppi.lifeStages.0.labelFemalePlural>
+  <TM_Poppi.lifeStages.0.labelMale>poppi macho</TM_Poppi.lifeStages.0.labelMale>
+  <TM_Poppi.lifeStages.0.labelMalePlural>poppis macho</TM_Poppi.lifeStages.0.labelMalePlural>
+  <TM_Poppi.lifeStages.0.labelPlural>poppis</TM_Poppi.lifeStages.0.labelPlural>
+  <TM_Poppi.lifeStages.1.label>poppi</TM_Poppi.lifeStages.1.label>
+  <TM_Poppi.lifeStages.1.labelFemale>poppi hembra</TM_Poppi.lifeStages.1.labelFemale>
+  <TM_Poppi.lifeStages.1.labelFemalePlural>poppis hembra</TM_Poppi.lifeStages.1.labelFemalePlural>
+  <TM_Poppi.lifeStages.1.labelMale>poppi macho</TM_Poppi.lifeStages.1.labelMale>
+  <TM_Poppi.lifeStages.1.labelMalePlural>poppis macho</TM_Poppi.lifeStages.1.labelMalePlural>
+  <TM_Poppi.lifeStages.1.labelPlural>poppis</TM_Poppi.lifeStages.1.labelPlural>
+  <TM_Poppi.lifeStages.2.label>poppi</TM_Poppi.lifeStages.2.label>
+  <TM_Poppi.lifeStages.2.labelFemale>poppi hembra</TM_Poppi.lifeStages.2.labelFemale>
+  <TM_Poppi.lifeStages.2.labelFemalePlural>poppis hembra</TM_Poppi.lifeStages.2.labelFemalePlural>
+  <TM_Poppi.lifeStages.2.labelMale>poppi macho</TM_Poppi.lifeStages.2.labelMale>
+  <TM_Poppi.lifeStages.2.labelMalePlural>poppis macho</TM_Poppi.lifeStages.2.labelMalePlural>
+  <TM_Poppi.lifeStages.2.labelPlural>poppis</TM_Poppi.lifeStages.2.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.0.labelPlural>golems de arenisca</TM_SandstoneGolemK.lifeStages.0.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.1.labelPlural>golems de arenisca</TM_SandstoneGolemK.lifeStages.1.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.2.labelPlural>golems de arenisca</TM_SandstoneGolemK.lifeStages.2.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.3.labelPlural>golems de arenisca</TM_SandstoneGolemK.lifeStages.3.labelPlural>
+  <TM_Sentinel.labelPlural>centinelas</TM_Sentinel.labelPlural>
+  <TM_SilkGolemK.lifeStages.0.labelPlural>golems de seda</TM_SilkGolemK.lifeStages.0.labelPlural>
+  <TM_SilkGolemK.lifeStages.1.labelPlural>golems de seda</TM_SilkGolemK.lifeStages.1.labelPlural>
+  <TM_SilkGolemK.lifeStages.2.labelPlural>golems de seda</TM_SilkGolemK.lifeStages.2.labelPlural>
+  <TM_SilkGolemK.lifeStages.3.labelPlural>golems de seda</TM_SilkGolemK.lifeStages.3.labelPlural>
+  <TM_Skeleton.labelPlural>esqueletos</TM_Skeleton.labelPlural>
+  <TM_SkeletonLich.labelPlural>liches esqueléticos</TM_SkeletonLich.labelPlural>
+  <TM_SlateGolemK.lifeStages.0.labelPlural>golems de pizarra</TM_SlateGolemK.lifeStages.0.labelPlural>
+  <TM_SlateGolemK.lifeStages.1.labelPlural>golems de pizarra</TM_SlateGolemK.lifeStages.1.labelPlural>
+  <TM_SlateGolemK.lifeStages.2.labelPlural>golems de pizarra</TM_SlateGolemK.lifeStages.2.labelPlural>
+  <TM_SlateGolemK.lifeStages.3.labelPlural>golems de pizarra</TM_SlateGolemK.lifeStages.3.labelPlural>
+  <TM_SpiritBear.lifeStages.0.labelPlural>osos espirituales</TM_SpiritBear.lifeStages.0.labelPlural>
+  <TM_SpiritCrow.lifeStages.0.labelPlural>cuervos espirituales</TM_SpiritCrow.lifeStages.0.labelPlural>
+  <TM_SpiritCrow.lifeStages.1.labelPlural>cuervos espirituales</TM_SpiritCrow.lifeStages.1.labelPlural>
+  <TM_SpiritCrow.lifeStages.2.labelPlural>crías de cuervo</TM_SpiritCrow.lifeStages.2.labelPlural>
+  <TM_SpiritCrow.lifeStages.3.labelPlural>cuervos volantones</TM_SpiritCrow.lifeStages.3.labelPlural>
+  <TM_SpiritCrow.lifeStages.4.labelPlural>cuervos espirituales</TM_SpiritCrow.lifeStages.4.labelPlural>
+  <TM_SpiritMongoose.lifeStages.0.labelPlural>mangostas espirituales</TM_SpiritMongoose.lifeStages.0.labelPlural>
+  <TM_SpiritWolf.lifeStages.0.labelPlural>lobos espirituales</TM_SpiritWolf.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.0.labelPlural>golems de piedra</TM_StoneGolemK.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.1.labelPlural>golems de piedra</TM_StoneGolemK.lifeStages.1.labelPlural>
+  <TM_StoneGolemK.lifeStages.2.labelPlural>golems de piedra</TM_StoneGolemK.lifeStages.2.labelPlural>
+  <TM_StoneGolemK.lifeStages.3.labelPlural>golems de piedra</TM_StoneGolemK.lifeStages.3.labelPlural>
+  <TM_StrawGolemK.lifeStages.0.labelPlural>golems de paja</TM_StrawGolemK.lifeStages.0.labelPlural>
+  <TM_StrawGolemK.lifeStages.1.labelPlural>golems de paja</TM_StrawGolemK.lifeStages.1.labelPlural>
+  <TM_StrawGolemK.lifeStages.2.labelPlural>golems de paja</TM_StrawGolemK.lifeStages.2.labelPlural>
+  <TM_StrawGolemK.lifeStages.3.labelPlural>golems de paja</TM_StrawGolemK.lifeStages.3.labelPlural>
+  <TM_TowerServitorKind.label>sirviente de cocina de piedra</TM_TowerServitorKind.label>
+  <TM_Undead.labelPlural>no muertos</TM_Undead.labelPlural>
+  <TM_Water_Elemental.labelPlural>elementales de agua</TM_Water_Elemental.labelPlural>
+  <TM_Wind_Elemental.labelPlural>elementales de viento</TM_Wind_Elemental.labelPlural>
+  <TM_WoodGolemK.lifeStages.0.labelPlural>golems de madera</TM_WoodGolemK.lifeStages.0.labelPlural>
+  <TM_WoodGolemK.lifeStages.1.labelPlural>golems de madera</TM_WoodGolemK.lifeStages.1.labelPlural>
+  <TM_WoodGolemK.lifeStages.2.labelPlural>golems de madera</TM_WoodGolemK.lifeStages.2.labelPlural>
+  <TM_WoodGolemK.lifeStages.3.labelPlural>golems de madera</TM_WoodGolemK.lifeStages.3.labelPlural>
+</LanguageData>

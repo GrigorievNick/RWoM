@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>духонароджений</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>Сяйлива гілка людства, чиї душі резонують крізь завісу між світом смертних і планом духів. Духонароджені від природи пробуджують магічний потенціал, мають просвітлену кров, загострену псі-чутливість і лагідну емпатію, проте їхні ефірні тіла фізично тендітні.</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>Ефірні люди з високою псі-чутливістю, природженим даром магії та просвітленою кров’ю ціною тендітного тіла.</TM_Xenotype_Spiritborn.descriptionShort>
+  <TM_Xenotype_Faekin.label>фейкін</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>Граційні носії давньої крові лісових фей. Фейкіни стрімкі, чарівні та природно проводять потоки мани, розкриваючись як друїди, барди й стихійні маги, але уникають важких ударів передової.</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>Стрімкі й витончені нащадки фей із природним магічним потенціалом і тендітною статурою.</TM_Xenotype_Faekin.descriptionShort>
+  <TM_Xenotype_Giantsblood.label>велетнекровний</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>Могутні нащадки міфічних прадавніх велетнів. Наділені вродженою воїнською витривалістю, кров’ю гігантів, нестримною стійкістю та залізною живучістю, вони панують у ближньому бою.</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>Широкоплечі могутні воїни з уродженою витривалістю, кров’ю гігантів і незламною стійкістю.</TM_Xenotype_Giantsblood.descriptionShort>
+  <TM_Xenotype_Demonkin.label>демононароджений</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>Смертні, чий рід колись торкнулося демонічне полум’я інших планів. Демононароджені мають глибокі резервуари мани, нічний зір і стійкість до вогню й токсинів, але вирізняються запальною вдачею.</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>Заклиначі з планарною спадщиною, глибоким запасом мани, нічним зором, вогнестійкістю та палкою вдачею.</TM_Xenotype_Demonkin.descriptionShort>
+  <TM_Xenotype_ManaPariah.label>нуль-кровний</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>Виведені мисливці на відьом, чиї клітини активно відштовхують сиру ману. Нуль-кровні поєднують спадкову алергію на ману з пробудженою воїнською витривалістю, стрімкістю та живучістю в бою, блискуче діючи в антимагічному авангарді.</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>Антимагічні бійці, що відторгають ману й виведені для полювання на заклиначів завдяки швидкості, витривалості та стійкості.</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>orelha esquerda</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>olho esquerdo</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>orelha direita</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>olho direito</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>perna esquerda</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>pé esquerdo</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>perna direita</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>pé direito</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.customLabel>ombro esquerdo</TM_SilkGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>braço esquerdo</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>mão esquerda</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.customLabel>ombro direito</TM_SilkGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>braço direito</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>mão direita</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_SilkGolem.label>golem de seda</TM_SilkGolem.label>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>perna esquerda</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>pé esquerdo</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>perna direita</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>pé direito</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.customLabel>ombro esquerdo</TM_StrawGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>braço esquerdo</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>mão esquerda</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.customLabel>ombro direito</TM_StrawGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>braço direito</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>mão direita</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_StrawGolem.label>golem de palha</TM_StrawGolem.label>
+  <TM_WoodGolem.label>golem de madeira</TM_WoodGolem.label>
+</LanguageData>

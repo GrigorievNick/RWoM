@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SoulStoneChooseHost>{0}の宿主を選択</TM_SoulStoneChooseHost>
+  <TM_SoulStoneCannotImplant>到達可能で生きている入植者、コロニーの動物、囚人、または訪問者が必要です。</TM_SoulStoneCannotImplant>
+  <TM_SoulStoneHarmful>{0}を{1}に移植しますか？囚人や訪問者の肉体を乗っ取ることは敵対行為とみなされ、転移成功後にその派閥が敵対する可能性があります。</TM_SoulStoneHarmful>
+  <TM_SoulStoneRecoveryRemaining>霊体はこの肉体であと{0}回復する必要があります。</TM_SoulStoneRecoveryRemaining>
+  <TM_SoulStoneNoExitCell>宿主の周囲に霊体が出現できる空きスペースがありません。</TM_SoulStoneNoExitCell>
+</LanguageData>

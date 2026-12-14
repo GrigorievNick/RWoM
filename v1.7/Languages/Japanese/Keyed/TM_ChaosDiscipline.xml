@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ChaosAnchor>カオスアンカー: {0}</TM_ChaosAnchor>
+  <TM_ChaosNoAnchor>アンカーを解除</TM_ChaosNoAnchor>
+  <TM_ChaosProgress>引き当てた異なる2つの呪文を使用する（{0}/2）。熟練段階では、異なる2回の抽選から呪文を詠唱する（{1}/2）。</TM_ChaosProgress>
+  <TM_ChaosAscensionInfo>洞察の宝玉を捧げて昇華します。次回の抽選時に呪文を1つアンカー（固定保持）できるようになり、投資したポイントは返還されます。</TM_ChaosAscensionInfo>
+  <TM_ChaosAscensionAction>昇華: カオスアンカー</TM_ChaosAscensionAction>
+  <TM_ChaosAscensionNeedsOffering>洞察の宝玉が必要です</TM_ChaosAscensionNeedsOffering>
+</LanguageData>

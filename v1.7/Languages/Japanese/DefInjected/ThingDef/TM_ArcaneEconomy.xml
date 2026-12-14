@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonic.label>活力のスタミナ強壮剤</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>ポマナのエッセンスとマジサイト粉末から醸造された錬金武術強壮剤。中毒の危険なくスタミナを即座に45%回復し、8時間の間スタミナ自然回復速度を+25%高める。</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>経絡の気エリクサー</TM_ChiElixir.label>
+  <TM_ChiElixir.description>モンクや武術家向けに調合された穏やかな薬草・秘術煎じ薬。即座に気+35とスタミナ+25%を回復し、8時間の間、近接回避+4および武術クールダウン-12%を付与する。</TM_ChiElixir.description>
+  <TM_PsiDraught.label>サイオニック集中霊薬</TM_PsiDraught.label>
+  <TM_PsiDraught.description>きらめく神経・秘術霊薬。サイオニックエネルギー+40（サイリンク保持時はさらにRoyaltyのサイフォーカス+20%）を回復し、8時間の間サイオニックおよび秘術の威力を+15%高める。</TM_PsiDraught.description>
+  <TM_BloodVessel.label>真紅の血晶瓶</TM_BloodVessel.label>
+  <TM_BloodVessel.description>凝縮された真紅の生命力を封じた密閉秘術小瓶。ブラッドメイジは襲撃の合間に余剰の血魔術を瓶詰めするか錬金術で醸造でき、飲むと即座に血魔術+45とマナ+15%を回復する。</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>ポマナのグレーズ饗宴料理</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>苦味のあるすり潰したポマナを新鮮な食材と共に魔導の熱でキャラメリゼし、活力みなぎる美食へと昇華させた一皿。十分な栄養と豪華な食事の心情ボーナスを与え、マナ+12%とスタミナ+12%を穏やかに回復する。</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>リッチの聖骨箱</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>魂を繋ぎ止める死霊術のルーンが刻まれた黒曜石と黄金の聖遺物容器。コロニーのリッチと紐付けられ、未加工マジサイト100個が充填されている場合、どこで致死的な破壊を受けてもそれを迎撃し、聖骨箱の傍らにリッチの肉体を再構成する（魂術式の再充填クールダウン：3日）。</TM_LichPhylactery.description>
+</LanguageData>

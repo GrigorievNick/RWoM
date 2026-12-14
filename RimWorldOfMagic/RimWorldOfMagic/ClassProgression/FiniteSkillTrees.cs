@@ -26,6 +26,25 @@ namespace TorannMagic.ClassProgression
             => ranks?.Where(r => FiniteSkillTrees.HasLine(r.Key, 0) && FiniteSkillTrees.IsMight(r.Key) == might)
                 .Sum(r => Math.Max(0,Math.Min(3,r.Value))) ?? 0;
 
+        internal int Reset(bool might)
+        {
+            int refunded = ClearBranch(first, might) + ClearBranch(second, might);
+            return refunded;
+        }
+
+        private static int ClearBranch(Dictionary<string, int> ranks, bool might)
+        {
+            if (ranks == null || ranks.Count == 0) return 0;
+            int total = 0;
+            foreach (var key in ranks.Keys.ToList())
+            {
+                if (!FiniteSkillTrees.HasLine(key, 0) || FiniteSkillTrees.IsMight(key) != might) continue;
+                total += Math.Max(0, Math.Min(3, ranks[key]));
+                ranks.Remove(key);
+            }
+            return total;
+        }
+
         public void ExposeData()
         {
             Scribe_Collections.Look(ref first,"finiteSkillRanksA",LookMode.Value,LookMode.Value);

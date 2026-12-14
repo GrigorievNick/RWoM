@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AnimaMeditationMotes>アニマの木での瞑想エフェクト</TM_AnimaMeditationMotes>
+  <TM_AnimaMeditationMotesDesc>アニマの木の近くで瞑想している際に、秘術・サイオニック粒子の流れを表示する対象を設定します。マナ、スタミナ、サイフォーカスの回復ボーナスには影響しません。</TM_AnimaMeditationMotesDesc>
+  <TM_AnimaMeditationMotes_Off>オフ</TM_AnimaMeditationMotes_Off>
+  <TM_AnimaMeditationMotes_ClassUsersOnly>クラス所持者のみ</TM_AnimaMeditationMotes_ClassUsersOnly>
+  <TM_AnimaMeditationMotes_Everyone>全員</TM_AnimaMeditationMotes_Everyone>
+  <TM_Resource_Mana>マナ</TM_Resource_Mana>
+  <TM_Resource_Stamina>スタミナ</TM_Resource_Stamina>
+  <TM_Upkeep_Undead>アンデッド維持</TM_Upkeep_Undead>
+  <TM_Upkeep_Minions>召喚ミニオン</TM_Upkeep_Minions>
+  <TM_Upkeep_EarthSprites>アーススプライト</TM_Upkeep_EarthSprites>
+  <TM_Upkeep_Sigils>ゴーレマンサーの刻印</TM_Upkeep_Sigils>
+  <TM_Upkeep_Paracyte>パラサイト / 魔力密度</TM_Upkeep_Paracyte>
+  <TM_Upkeep_Syrrium>シリウム / ポマナ集中</TM_Upkeep_Syrrium>
+  <TM_Upkeep_SpiritStance>霊体投影の武術構え</TM_Upkeep_SpiritStance>
+  <TM_Upkeep_ReservedMax>予約上限</TM_Upkeep_ReservedMax>
+  <TM_Upkeep_NetRate>純回復量</TM_Upkeep_NetRate>
+  <TM_Upkeep_Day>日</TM_Upkeep_Day>
+  <TM_Upkeep_DayShort>日</TM_Upkeep_DayShort>
+  <TM_Upkeep_Header>有効な予約コストと補正:</TM_Upkeep_Header>
+  <TM_Upkeep_MaxShort>最大</TM_Upkeep_MaxShort>
+  <TM_AbilityBar_AutoOff>手動</TM_AbilityBar_AutoOff>
+  <TM_AbilityBar_AutoDrafted>徴兵時</TM_AbilityBar_AutoDrafted>
+  <TM_AbilityBar_AutoUndrafted>非徴兵時</TM_AbilityBar_AutoUndrafted>
+  <TM_Alert_UndeadUpkeep_Label>アンデッド維持マナ不足</TM_Alert_UndeadUpkeep_Label>
+  <TM_Alert_UndeadUpkeep_Desc>アンデッドの従僕を維持中のネクロマンサーまたはリッチのマナが危険域まで低下しています。マナ回復を改善するか従僕を解放しない限り、アンデッドが崩壊するかマナ酔いが発生します。</TM_Alert_UndeadUpkeep_Desc>
+  <TM_Alert_GolemCritical_Label>ゴーレム危機状態</TM_Alert_GolemCritical_Label>
+  <TM_Alert_GolemCritical_Desc>稼働中のコロニーのゴーレムがエネルギー枯渇寸前、重度の損傷、または構造部位の欠損状態にあります。充電と修理のためゴーレム作業台へ帰還させてください。</TM_Alert_GolemCritical_Desc>
+  <TM_Alert_ClassMilestone_Label>魔導書の成長準備完了</TM_Alert_ClassMilestone_Label>
+  <TM_Alert_ClassMilestone_Desc>1人以上の入植者がクラスの試練を達成したか、段階進行・書物クエストを解放したか、魔導書に4ポイント以上の未使用アビリティポイントを保有しています。</TM_Alert_ClassMilestone_Desc>
+  <TM_Alert_ElementalRift_Label>エレメンタルの亀裂が活動中！</TM_Alert_ElementalRift_Label>
+  <TM_Alert_ElementalRift_Desc>不安定なエレメンタルの亀裂がマップ上で活動しており、破壊されるまでエレメンタルの襲撃を放ち続けます。</TM_Alert_ElementalRift_Desc>
+  <TM_Alert_LowPortal_Label>魔導ポータルのチャージ低下</TM_Alert_LowPortal_Label>
+  <TM_Alert_LowPortal_Desc>接続済みの魔導ポータルのチャージが10%未満になっており、魔術師が再充填するまで入植者を転移させられない可能性があります。</TM_Alert_LowPortal_Desc>
+  <TM_Telegraph_Interrupted>詠唱中断: {0}！</TM_Telegraph_Interrupted>
+  <TM_Telegraph_DeathBlast>魔力爆発</TM_Telegraph_DeathBlast>
+  <TM_Settings_Search>検索:</TM_Settings_Search>
+  <TM_Settings_PresetChallenge>チャレンジ</TM_Settings_PresetChallenge>
+  <TM_Settings_PresetEasy>リラックス</TM_Settings_PresetEasy>
+  <TM_Settings_PresetDefault>標準</TM_Settings_PresetDefault>
+  <TM_SettingsTab_General>一般</TM_SettingsTab_General>
+  <TM_SettingsTab_AutocastAI>自動詠唱＆AI</TM_SettingsTab_AutocastAI>
+  <TM_SettingsTab_Display>表示＆演出</TM_SettingsTab_Display>
+  <TM_SettingsTab_Classes>クラス</TM_SettingsTab_Classes>
+  <TM_SettingsTab_Events>イベント＆報復</TM_SettingsTab_Events>
+  <TM_SettingsTab_GolemsFactions>ゴーレム＆派閥</TM_SettingsTab_GolemsFactions>
+  <TM_Settings_OpenAdvancedDisplay>衣服・外套の描画深度オフセット詳細設定...</TM_Settings_OpenAdvancedDisplay>
+  <TM_Settings_EnableAllClasses>全クラスを有効化</TM_Settings_EnableAllClasses>
+  <TM_Settings_DisableAllClasses>全クラスを無効化</TM_Settings_DisableAllClasses>
+  <TM_DeathRetaliationRadius>死亡時報復爆発の半径:</TM_DeathRetaliationRadius>
+  <TM_Grimoire_SwitchColonistTip>クラス対応の入植者を切り替えます</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>別の入植者を選択した際に魔導書を自動で切り替えます（クリックで現在のポーンに固定）</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>魔導書を現在のポーンに固定中（クリックで選択中の入植者への自動追従に戻す）</TM_Grimoire_AutoFollowPinnedTip>
+  <TM_Grimoire_SearchHint>呪文・スキルを検索...</TM_Grimoire_SearchHint>
+  <TM_Grimoire_LearnedOnly>習得済み</TM_Grimoire_LearnedOnly>
+  <TM_Grimoire_PlanMode>SP計画</TM_Grimoire_PlanMode>
+  <TM_Grimoire_PlanConfirm>適用</TM_Grimoire_PlanConfirm>
+  <TM_Grimoire_PlanReset>リセット</TM_Grimoire_PlanReset>
+  <TM_Atlas_ShiftClickPath>Shift+クリックで経路を一括解放</TM_Atlas_ShiftClickPath>
+  <TM_Atlas_PathCostSummary>経路（{0}ノード）: 手記 {1}（{2}）</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>自動使用: ON（[AUTO]をクリックするか、アビリティアイコンを右クリックで切替）</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>自動使用: OFF（[AUTO]をクリックするか、アビリティアイコンを右クリックで切替）</TM_Autocast_ToggleOffTip>
+</LanguageData>

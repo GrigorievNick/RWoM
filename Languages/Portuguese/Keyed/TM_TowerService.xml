@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerServiceOpen>Abrir passagem de serviço</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>A carta revela um caminho para as cozinhas. Cria uma passagem numa zona livre da biblioteca ou localiza a existente. Dois servos de pedra hostis guardam o piso de serviço: prepara-te antes de entrares. Reabrir nunca reinicia o piso nem o seu espólio.</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>A passagem precisa de um espaço livre de 3×3 perto do corredor central da biblioteca. Liberta espaço e tenta novamente.</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>O banquete que nunca começou</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>Dois servos de pedra ainda guardam as cozinhas. A última ordem que receberam foi não deixar entrar ninguém até o banquete começar. A passagem de regresso permanece aberta: recua e prepara-te se necessário.\n\nDesativa ambos os guardas e depois investiga o livro de registos do mordomo na sala a sudeste. Restaura as cozinhas e o salão de banquetes; reclama os mantimentos nas despensas a nordeste. Os guardas derrotados e o espólio não voltam a aparecer.</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>Desativa os servos de pedra hostis antes de estudares o livro de registos.</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>O último banquete foi preparado para emissários que exigiam a devolução de uma relíquia. Foram postos doze lugares. O guardião ordenou que as cozinhas ficassem trancadas até ao seu sinal. Nenhum sinal chegou.\n\nUma ordem está guardada dentro do livro de registos: «Não sirvam nada do conservatório. As suas raízes chegaram aos canais de abastecimento. Não as cortem antes de travar a origem.»\n\nOs guardas estão desativados. Podes restaurar e usar as cozinhas e as despensas. O livro de registos sugere um conservatório para lá das cozinhas. Esse caminho pertence a um capítulo futuro e ainda não pode ser aberto.</TM_TowerKitchenStory>
+</LanguageData>

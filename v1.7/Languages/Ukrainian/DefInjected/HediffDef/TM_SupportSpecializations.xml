@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>ритм праці</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>Бадьорий робочий мотив барда поблизу, що злагоджує рухи рук і кроків для швидшої праці та будівництва.</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>балада перепочинку</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>Лагідний мелодійний приспів, що знімає нервове напруження, поглиблює сон і допомагає одужанню.</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>стрілецький марш</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>Чіткий бойовий ритм, вплетений у бойовий гімн, що стабілізує приціл і пришвидшує крок.</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>гімн стійкості</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>Потужний захисний хор бойового гімну, що загартовує витривалість проти болю та ворожих ударів.</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>крещендо рішучості</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>Наснага від громового фіналу бойового гімну, що дозволяє ігнорувати біль, паніку та удари ворогів.</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>срібновустий посланець</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>Впевненість і привабливість після дипломатичного виступу, що допомагають укладати вигідніші угоди й вести переговори.</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>священний оберіг: життя</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>Захисна печатка святого світла, підтримувана жерцем. Прискорює загоєння ран і перехоплює тяжкий або смертельний удар, зупиняючи сильну кровотечу.</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>священний оберіг: чистота</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>Очисна печатка святого світла, підтримувана жерцем. Захищає тіло від інфекцій, хвороб і токсинів.</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>рятівна благодать</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>Залишкове сяйво після спрацювання Священного оберега життя, що притлумлює біль і стримує крововтрату.</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>освячена земля</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>Перебування в цілительному колі жерця: зменшує біль, уповільнює крововтрату та зміцнює імунітет.</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>священний трепет</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>Ослаблення святим світлом у межах освяченої землі.</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>милосердне полегшення</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>Заспокоєння після молитви полегшення жерця: пом’якшує симптоми хвороб і абстиненції та прискорює одужання.</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>пробуджена пристрасть</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>Натхнення від наставництва емпата, що пробуджує тимчасову пристрасть і прискорює опанування навичок.</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>імпульс симбіозу</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>Сфокусований сплеск сили волі пов’язаного емпата, що прояснює свідомість і пригнічує біль.</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>віддача симбіозу</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>Психічне виснаження від екстреного розриву глибокого симбіотичного зв’язку замість смертельного зворотного удару.</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>руна Егіди</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>Захисні арканні руни зачаровувача на одязі й обладунках, що відбивають ріжучі, ударні та теплові влучання.</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>чари майстерні</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>Рунічне підживлення робочого місця зачаровувачем, що прискорює працю, дослідження та майстерність ремісника.</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>пріоритетна ціль</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>Ціль виокремлена тактичним наказом командира, що відкриває її слабкі місця для зосередженого вогню та ударів.</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>координація вогню</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>Стрільба за цілевказанням командира: вища точність і швидше захоплення цілі.</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>профілактичний трав’яний настій</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>Зміцнення теплим трав’яним відваром аптекаря, що підвищує імунітет, стійкість до токсинів і витривалість у негоду.</TM_ApothecaryInfusionHD.description>
+</LanguageData>

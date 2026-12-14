@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAwarenessBrand.reportString>知覚の刻印を施している。</TM_SpiritAwarenessBrand.reportString>
+  <TM_SpiritEmotionBrand.reportString>感情の刻印を施している。</TM_SpiritEmotionBrand.reportString>
+  <TM_SpiritFitnessBrand.reportString>身体の刻印を施している。</TM_SpiritFitnessBrand.reportString>
+  <TM_SpiritProtectionBrand.reportString>防護の刻印を施している。</TM_SpiritProtectionBrand.reportString>
+  <TM_SpiritVitalityBrand.reportString>生命の刻印を施している。</TM_SpiritVitalityBrand.reportString>
+  <TM_SpiritSiphonBrand.reportString>吸魔の刻印を施している。</TM_SpiritSiphonBrand.reportString>
+  <TM_SpiritDispelBranding.reportString>刻印を解除している。</TM_SpiritDispelBranding.reportString>
+  <TM_SpiritSigilSurge.reportString>刻印の出力を高めている。</TM_SpiritSigilSurge.reportString>
+  <TM_SpiritSigilDrain.reportString>刻印の作用を反転させている。</TM_SpiritSigilDrain.reportString>
+  <TM_SpiritLivingWall.reportString>壁に命を吹き込んでいる。</TM_SpiritLivingWall.reportString>
+  <TM_SpiritDispelLivingWall.reportString>生ける壁の魔力を解除している。</TM_SpiritDispelLivingWall.reportString>
+</LanguageData>

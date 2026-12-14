@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>豊穣の雨</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>この魔法の雨の下では、屋外の植物がより早く健やかに育つ。</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>温暖前線</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>魔法の温暖前線がマップの屋外気温を上昇させている。</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>寒冷前線</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>魔法の寒冷前線がマップの屋外気温を低下させている。</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>秘術のオーロラ</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>オーロラを渡るエーテルの奔流が、味方メイジのマナ回復と研鑽を加速させている。</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>聖域の空</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>昇華せし大気の天蓋が過酷な屋外気温を和らげ、作物を育み、味方メイジに力を与えている。</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

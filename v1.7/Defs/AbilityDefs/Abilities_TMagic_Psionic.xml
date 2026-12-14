@@ -142,7 +142,7 @@ This ability requires 2 points to level.</description>
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_PsionicBarrier_Projected</defName>
     <label>Psionic Barrier</label>
-    <uiIconPath>UI/psionicbarrier</uiIconPath>
+    <uiIconPath>UI/tm_psionicbarrier_projected</uiIconPath>
     <description>The Psionic forms a psychic barrier that repels kinetic energy in a small area around the user. Using this ability requires constant concentration in order to maintain the barrier and the Psionic will be unable to perform any other action while this is active.
 
 This barrier can be projected to a designation location.</description>
@@ -260,7 +260,7 @@ This barrier can be projected to a designation location.</description>
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_PsionicBlast</defName>
         <label>Psionic Blast</label>
-        <uiIconPath>Spells/psiblast</uiIconPath>
+        <uiIconPath>UI/tm_psionicblast</uiIconPath>
         <description>Projects volatile psionic energy that creates a small detonation when it collides with a physical object. Up to five bursts may be projected, depending on how much energy is available to the psionic.
 		
 Cast time: 	2s
@@ -303,7 +303,7 @@ Range:		28</description>
 	 <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_PsionicBlast_I</defName>
         <label>Psionic Blast I</label>
-        <uiIconPath>Spells/psiblast</uiIconPath>
+        <uiIconPath>UI/tm_psionicblast</uiIconPath>
         <description>Projects volatile psionic energy that creates a small detonation when it collides with a physical object. Up to five bursts may be projected, depending on how much energy is available to the psionic.
 		
 Cast time: 	1.6s
@@ -346,7 +346,7 @@ Range:		34</description>
 	 <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_PsionicBlast_II</defName>
         <label>Psionic Blast II</label>
-		<uiIconPath>Spells/psiblast</uiIconPath>
+		<uiIconPath>UI/tm_psionicblast</uiIconPath>
         <description>Projects volatile psionic energy that creates a small detonation when it collides with a physical object. Up to five bursts may be projected, depending on how much energy is available to the psionic.
 		
 Cast time: 	1.2s
@@ -389,7 +389,7 @@ Range:		40</description>
 	 <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
         <defName>TM_PsionicBlast_III</defName>
         <label>Psionic Blast III</label>
-	    <uiIconPath>Spells/psiblast</uiIconPath>
+	    <uiIconPath>UI/tm_psionicblast</uiIconPath>
         <description>Projects volatile psionic energy that creates a small detonation when it collides with a physical object. Up to five bursts may be projected, depending on how much energy is available to the psionic.
 		
 Cast time: 	.8s

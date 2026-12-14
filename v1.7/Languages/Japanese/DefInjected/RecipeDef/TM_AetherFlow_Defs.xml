@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>死霊瘴気迫撃砲弾を製作 x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>鋼鉄と死霊瘴気の結晶1個から死霊瘴気迫撃砲弾を2発製作します。</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>死霊瘴気迫撃砲弾を製作中。</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>野生エーテルEMP迫撃砲弾を製作 x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>鋼鉄と野生エーテルの結晶1個から野生エーテルEMP迫撃砲弾を2発製作します。</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>野生エーテルEMP迫撃砲弾を製作中。</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>アニマ浄化迫撃砲弾を製作 x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>鋼鉄とアニマの恵み結晶1個からアニマ浄化迫撃砲弾を2発製作します。</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>アニマ浄化迫撃砲弾を製作中。</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>虚空畏怖迫撃砲弾を製作 x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>鋼鉄と虚空の靄結晶1個から虚空畏怖迫撃砲弾を2発製作します。</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>虚空畏怖迫撃砲弾を製作中。</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>死霊結晶とアニマ結晶を中和（純粋x2）</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>死霊瘴気の結晶1個とアニマの恵み結晶1個を反応させ、相反する属性を相殺して純粋マナ結晶を2個精製します。</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>相反する結晶を中和精製中。</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>野生結晶と虚空結晶を中和（純粋x2）</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>野生エーテルの結晶1個と虚空の靄結晶1個を反応させ、混沌と虚空を相殺して純粋マナ結晶を2個精製します。</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>野生結晶と虚空結晶を中和精製中。</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>不純物結晶3個を純粋マナ結晶へ再精製</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>任意の不純物結晶3個（マナ坩堝の排気から回収した野生エーテル結晶など）を蒸留し、純粋マナ結晶1個へと精製します。</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>不純物結晶を再精製中。</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

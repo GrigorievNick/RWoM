@@ -24,6 +24,7 @@ namespace TorannMagic
             foreach (var option in ClassProgression.IceAttunement.Options(myPawn, this)) yield return option;
             foreach (var option in ClassProgression.SpiritRebirthRitualJob.Options(myPawn, this)) yield return option;
             foreach (var option in ClassProgression.CombatClassModernization.GetCircleOptions(myPawn, this)) yield return option;
+            foreach (var option in ClassProgression.MulticlassSystem.GetCircleOptions(myPawn, this)) yield return option;
             foreach (var option in ClassProgression.LargeCircleMegaprojects.Options(myPawn, this)) yield return option;
         }
 

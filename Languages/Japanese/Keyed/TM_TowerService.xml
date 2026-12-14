@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerServiceOpen>業務用通路を開く</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>手紙によって厨房への経路が明らかになりました。図書室の開けた場所に通路を開くか、既存の通路を確認します。業務階は敵対的な石の従僕2体が警護しています。突入前に準備を整えてください。再度開いても階層や戦利品はリセットされません。</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>図書室の中央通路近くに3×3マスの空きスペースが必要です。場所を空けてから再度お試しください。</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>開かれなかった晩餐会</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>今も2体の石の従僕が厨房を守り続けています。彼らに下された最後の命令は「晩餐会が始まるまで何人も通すな」というものでした。帰還用の通路は開いたままなので、必要なら退却して態勢を立て直せます。\n\n2体の警護を無力化し、南東の部屋にある執事の帳簿を調査してください。厨房と晩餐広間を復旧し、北東の貯蔵庫にある食料を確保しましょう。倒した警護や戦利品は再出現しません。</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>帳簿を調べる前に、敵対的な石の従僕を無力化してください。</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>最後の晩餐会は、聖遺物の返還を求める使節団のために準備されていました。12人分の席が整えられ、管理人は自らの合図があるまで厨房を封鎖するよう命じましたが、その合図が送られることはありませんでした。\n\n帳簿には1枚の指示書が挟まれています。「温室のものは一切供してはならない。根が補給水路にまで達している。元を絶つ前に根を切断するな」\n\n警護は無力化され、厨房と貯蔵庫を復旧して利用できるようになりました。帳簿は厨房の奥にある温室の存在を示唆していますが、その経路は今後の章に属するため、現時点では開くことができません。</TM_TowerKitchenStory>
+</LanguageData>

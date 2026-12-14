@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ElementalPrimerHD.label>стихійний резонанс</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>Залишковий заряд стихії, що готує ціль до міжстихійної реакції заклять.</TM_ElementalPrimerHD.description>
+  <TM_Reaction_ThermalShockHD.label>термоудар</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>Крихка броня та обпалені тканини внаслідок різкого перепаду Вогню й Морозу.</TM_Reaction_ThermalShockHD.description>
+  <TM_Reaction_EclipseHD.label>сутінкове затемнення</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>Сліпуче зіткнення магії Світла й Тіні, що погіршує зір і влучність цілі.</TM_Reaction_EclipseHD.description>
+  <TM_Reaction_CrimsonShatterHD.label>багряний розкол</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>Кристалізовані уламки крові після реакції Крові та Морозу, що сковують рух.</TM_Reaction_CrimsonShatterHD.description>
+  <TM_Reaction_WildfireHD.label>дикий пал</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>Контрольоване горіння смарагдово-бурштинових магічних спор після реакції Природи й Вогню.</TM_Reaction_WildfireHD.description>
+</LanguageData>

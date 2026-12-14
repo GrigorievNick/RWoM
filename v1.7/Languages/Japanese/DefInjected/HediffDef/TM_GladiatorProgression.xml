@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GladiatorManeuverHD.label>機動中</TM_GladiatorManeuverHD.label>
+  <TM_LastCircleStance.label>最後の円陣を維持中</TM_LastCircleStance.label>
+  <TM_GladiatorManeuverHD.description>グラディエーターの移動速度が短時間上昇している。</TM_GladiatorManeuverHD.description>
+  <TM_LastCircleStance.description>最後の円陣を維持している間、グラディエーターの移動速度は低下する。</TM_LastCircleStance.description>
+</LanguageData>

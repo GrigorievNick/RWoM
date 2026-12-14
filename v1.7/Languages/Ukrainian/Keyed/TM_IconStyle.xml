@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>Стиль іконок здібностей</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>Миттєве перемикання між оновленими іконками 128x128 Vanilla + RWoM (типово) та класичними старими іконками (Old-style) без перезапуску гри.</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>Нові (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>Старі (Old-style)</TM_AbilityIconStyle_Classic>
+</LanguageData>

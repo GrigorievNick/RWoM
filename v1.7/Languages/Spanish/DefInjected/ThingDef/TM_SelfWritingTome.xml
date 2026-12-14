@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>tomo autoescribiente</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Un libro encantado cuya pluma puede copiar, comparar y refinar ideas. Instálalo en un atril de cobre para ayudar con la investigación.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>atril autoescribiente</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Un atril de cobre que sostiene un tomo autoescribiente. Aliméntalo con magicita sin refinar y colócalo en una habitación cerrada con una mesa de investigación adecuada para el proyecto actual de la colonia. Guardar libros distintos en estanterías de la misma sala acelera su trabajo, hasta cinco títulos. Solo un atril puede investigar a la vez.</TM_SelfWritingLectern.description>
+</LanguageData>

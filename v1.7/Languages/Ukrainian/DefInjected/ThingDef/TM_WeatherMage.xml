@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfWeather.label>уривок рукопису: погодний маг</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>Навчає перших двох погодних заклять мага, який ще не обрав дисципліну.</Torn_BookOfWeather.description>
+  <BookOfWeather.label>магічний фоліант: погодний маг</BookOfWeather.label>
+  <BookOfWeather.description>Навчає обох магічних фронтів після завершення погодного випробування учня.</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>том майстерності: погодний маг</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>Навчає розсіювання опадів і полярного сяйва після опанування обох магічних фронтів. Читання витрачає том. Вознесений погодний маг може написати копію.</TM_MasterTomeWeather.description>
+</LanguageData>

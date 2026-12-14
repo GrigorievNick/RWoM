@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneBolt_eff_desc>Reduz o custo de mana de Bolt mágico.</TM_ArcaneBolt_eff_desc>
+  <TM_ArcaneBolt_pwr_desc>Aumenta o dano de Bolt mágico.</TM_ArcaneBolt_pwr_desc>
+  <TM_ArcaneBolt_ver_desc>Aumenta o número de lançamentos de Bolt mágico antes de o tempo de recarga aumentar.</TM_ArcaneBolt_ver_desc>
+  <TM_Cooler_eff_desc>Reduz o custo de manutenção de mana de Cooler mágico.</TM_Cooler_eff_desc>
+  <TM_Cooler_pwr_desc>Aumenta a potência de arrefecimento de Cooler mágico.</TM_Cooler_pwr_desc>
+  <TM_Cooler_ver_desc>Reduz o tempo de recarga de Cooler mágico em 10% por nível.</TM_Cooler_ver_desc>
+  <TM_Extinguish_eff_desc>Reduz o custo de mana de Apagar.</TM_Extinguish_eff_desc>
+  <TM_Extinguish_pwr_desc>Aumenta a área de efeito de Apagar.</TM_Extinguish_pwr_desc>
+  <TM_Extinguish_ver_desc>Aumenta a eficácia de Apagar.</TM_Extinguish_ver_desc>
+  <TM_Heater_eff_desc>Reduz o custo de manutenção de mana de Aquecedor mágico.</TM_Heater_eff_desc>
+  <TM_Heater_pwr_desc>Aumenta a potência térmica de Aquecedor mágico.</TM_Heater_pwr_desc>
+  <TM_Heater_ver_desc>Prolonga a duração de Aquecedor mágico.</TM_Heater_ver_desc>
+  <TM_MageLight_eff_desc>Reduz o custo de manutenção de mana de Luz mágica.</TM_MageLight_eff_desc>
+  <TM_MageLight_pwr_desc>Aumenta o raio e o brilho de Luz mágica.</TM_MageLight_pwr_desc>
+  <TM_MageLight_ver_desc>Reduz o tempo de recarga de Luz mágica em 10% por nível.</TM_MageLight_ver_desc>
+  <TM_ProgressionArcanistAscension>Ritual de ascensão de arcanista</TM_ProgressionArcanistAscension>
+  <TM_ProgressionArcanistAttunement>Ritual de sintonização de arcanista</TM_ProgressionArcanistAttunement>
+  <TM_ProgressionAscension>Ascensão</TM_ProgressionAscension>
+  <TM_ProgressionBardAscension>Ritual de ascensão de bardo</TM_ProgressionBardAscension>
+  <TM_ProgressionBardAttunement>Ritual de sintonização de bardo</TM_ProgressionBardAttunement>
+  <TM_ProgressionBloodMageAscension>Ritual de ascensão de mago de sangue</TM_ProgressionBloodMageAscension>
+  <TM_ProgressionBloodMageAttunement>Ritual de sintonização de mago de sangue</TM_ProgressionBloodMageAttunement>
+  <TM_ProgressionBrightmageAscension>Ritual de ascensão de mago da luz</TM_ProgressionBrightmageAscension>
+  <TM_ProgressionBrightmageAttunement>Ritual de sintonização de mago da luz</TM_ProgressionBrightmageAttunement>
+  <TM_ProgressionChronomancerAscension>Ritual de ascensão de cronomante</TM_ProgressionChronomancerAscension>
+  <TM_ProgressionChronomancerAttunement>Ritual de sintonização de cronomante</TM_ProgressionChronomancerAttunement>
+  <TM_ProgressionDruidAscension>Ritual de ascensão de druida</TM_ProgressionDruidAscension>
+  <TM_ProgressionDruidAttunement>Ritual de sintonização de druida</TM_ProgressionDruidAttunement>
+  <TM_ProgressionDruidTrialProgress>Animais acalmados: {0}</TM_ProgressionDruidTrialProgress>
+  <TM_ProgressionEmpathAscension>Ritual de ascensão de empata</TM_ProgressionEmpathAscension>
+  <TM_ProgressionEmpathAttunement>Ritual de sintonização de empata</TM_ProgressionEmpathAttunement>
+  <TM_ProgressionEnchanterAscension>Ritual de ascensão de encantador</TM_ProgressionEnchanterAscension>
+  <TM_ProgressionEnchanterAttunement>Ritual de sintonização de encantador</TM_ProgressionEnchanterAttunement>
+  <TM_ProgressionFireAscension>Ritual de ascensão de mago do fogo</TM_ProgressionFireAscension>
+  <TM_ProgressionFireAttunement>Ritual de sintonização de mago do fogo</TM_ProgressionFireAttunement>
+  <TM_ProgressionFireAttunementHint>Realize a sintonização num círculo mágico mantendo a oferenda exigida no inventário.</TM_ProgressionFireAttunementHint>
+  <TM_ProgressionFireFoundationTrial>Prova de iniciação de mago do fogo</TM_ProgressionFireFoundationTrial>
+  <TM_ProgressionFireMasteryTrial>Prova de mestria de mago do fogo</TM_ProgressionFireMasteryTrial>
+  <TM_ProgressionGeomancerAscension>Ritual de ascensão de geomante</TM_ProgressionGeomancerAscension>
+  <TM_ProgressionGeomancerAttunement>Ritual de sintonização de geomante</TM_ProgressionGeomancerAttunement>
+  <TM_ProgressionGeomancerTrialProgress>Paredes erguidas: {0}</TM_ProgressionGeomancerTrialProgress>
+  <TM_ProgressionGolemancerAscension>Ritual de ascensão de golemante</TM_ProgressionGolemancerAscension>
+  <TM_ProgressionGolemancerAttunement>Ritual de sintonização de golemante</TM_ProgressionGolemancerAttunement>
+  <TM_ProgressionIceAscension>Ritual de ascensão de mago de gelo</TM_ProgressionIceAscension>
+  <TM_ProgressionIceAttunement>Ritual de sintonização de mago de gelo</TM_ProgressionIceAttunement>
+  <TM_ProgressionLightningAscension>Ritual de ascensão de mago do relâmpago</TM_ProgressionLightningAscension>
+  <TM_ProgressionLightningAttunement>Ritual de sintonização de mago do relâmpago</TM_ProgressionLightningAttunement>
+  <TM_ProgressionNecromancerAscension>Ritual de ascensão de necromante</TM_ProgressionNecromancerAscension>
+  <TM_ProgressionNecromancerAttunement>Ritual de sintonização de necromante</TM_ProgressionNecromancerAttunement>
+  <TM_ProgressionNecromancerAttunementHint>Realize a sintonização num círculo mágico mantendo a oferenda exigida no inventário.</TM_ProgressionNecromancerAttunementHint>
+  <TM_ProgressionNecromancerFoundationTrial>Prova de iniciação de necromante</TM_ProgressionNecromancerFoundationTrial>
+  <TM_ProgressionNecromancerMasteryTrial>Prova de mestria de necromante</TM_ProgressionNecromancerMasteryTrial>
+  <TM_ProgressionPaladinAscension>Ritual de ascensão de paladino</TM_ProgressionPaladinAscension>
+  <TM_ProgressionPaladinAttunement>Ritual de sintonização de paladino</TM_ProgressionPaladinAttunement>
+  <TM_ProgressionPriestAscension>Ritual de ascensão de sacerdote</TM_ProgressionPriestAscension>
+  <TM_ProgressionPriestAscensionRequirements>Requisitos de ascensão de sacerdote:</TM_ProgressionPriestAscensionRequirements>
+  <TM_ProgressionPriestAttunement>Ritual de sintonização de sacerdote</TM_ProgressionPriestAttunement>
+  <TM_ProgressionPriestAttunementHint>Realize a sintonização num círculo mágico mantendo a oferenda exigida no inventário.</TM_ProgressionPriestAttunementHint>
+  <TM_ProgressionPriestFoundationTrial>Prova de iniciação de sacerdote</TM_ProgressionPriestFoundationTrial>
+  <TM_ProgressionPriestMasteryTrial>Prova de mestria de sacerdote</TM_ProgressionPriestMasteryTrial>
+  <TM_ProgressionShamanAscension>Ritual de ascensão de xamã</TM_ProgressionShamanAscension>
+  <TM_ProgressionShamanAttunement>Ritual de sintonização de xamã</TM_ProgressionShamanAttunement>
+  <TM_ProgressionSuccubusAscension>Ritual de ascensão de súcubo</TM_ProgressionSuccubusAscension>
+  <TM_ProgressionSuccubusAttunement>Ritual de sintonização de súcubo</TM_ProgressionSuccubusAttunement>
+  <TM_ProgressionSummonerAscension>Ritual de ascensão de invocador</TM_ProgressionSummonerAscension>
+  <TM_ProgressionSummonerAttunement>Ritual de sintonização de invocador</TM_ProgressionSummonerAttunement>
+  <TM_ProgressionTechnomancerAscension>Ritual de ascensão de tecnomante</TM_ProgressionTechnomancerAscension>
+  <TM_ProgressionTechnomancerAttunement>Ritual de sintonização de tecnomante</TM_ProgressionTechnomancerAttunement>
+  <TM_ProgressionWarlockAscension>Ritual de ascensão de bruxo</TM_ProgressionWarlockAscension>
+  <TM_ProgressionWarlockAttunement>Ritual de sintonização de bruxo</TM_ProgressionWarlockAttunement>
+  <TM_SlavesCanScribe>Permitir que escravos escrevam tomos de classe</TM_SlavesCanScribe>
+  <TM_SleepingSpells>Feitiços adormecidos</TM_SleepingSpells>
+  <TM_SleepingSpellsDesc>Feitiço conhecido cuja definição está ausente na versão atual. É ignorado pelo lançamento automático e volta a ficar utilizável se o feitiço regressar.</TM_SleepingSpellsDesc>
+  <TM_SmokeCloud_eff_desc>Reduz o custo de mana de Nuvem de fumo.</TM_SmokeCloud_eff_desc>
+  <TM_SmokeCloud_pwr_desc>Aumenta o tamanho de Nuvem de fumo.</TM_SmokeCloud_pwr_desc>
+  <TM_SmokeCloud_ver_desc>Prolonga a duração de Nuvem de fumo.</TM_SmokeCloud_ver_desc>
+</LanguageData>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CombatDrugs.customPower.skills.0.description>付与される効果の数を増加させる:
+レベル0: 効果1つ
+レベル1: 効果2つ
+レベル2: 効果3つ
+レベル3: 全4種の効果</TM_CombatDrugs.customPower.skills.0.description>
+  <TM_CombatDrugs.customPower.skills.1.description>基本120秒に加え、スキルレベルごとに持続時間が20秒延長される。</TM_CombatDrugs.customPower.skills.1.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.0.description>スキルレベルごとに「死体捕食」によるマナ回復量が7%増加する。</TM_ConsumeCorpse_Mass.customPower.skills.0.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.1.description>「死体捕食」によって術者の肉体的な傷も治癒されるようになる。
+回復量は消費する死体またはアンデッドの種類（人間か動物か）と鮮度に応じて変動する。
+また、スキルレベルごとに敵対アンデッドへ与えるダメージが15%増加する。</TM_ConsumeCorpse_Mass.customPower.skills.1.description>
+  <TM_Discord.customPower.skills.0.description>感覚過負荷を強め、対象の精神的な安定性を徐々に蝕む。</TM_Discord.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.0.description>スキルレベルごとに、歪められた対象が受けるダメージを5%増加させる。</TM_DistortSpirit.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.1.description>スキルレベルごとに「ディストートスピリット」の消費霊力を10%軽減し、影響を受ける最大対象数を1体増やす（基本最大対象数: 5体）。</TM_DistortSpirit.customPower.skills.1.description>
+  <TM_DistortSpirit.customPower.skills.2.description>スキルレベル1で「ディストートスピリット」に少量の霊力吸収効果が付与される。スキルレベル2および3では吸収量が増加し、術者がその霊力を吸収できるようになる。このスキルの習得には2ポイントを要する。</TM_DistortSpirit.customPower.skills.2.description>
+  <TM_Empathy.customPower.skills.0.description>エンパスの精神力を高め、自身の感情に呑まれる脆弱性を抑えるとともに、好意的な感情を伝播させる確率を高める。
+精神崩壊耐性: [0,5,9,12,13,15]%
+好感情の共鳴率: [5,10,15,20,25]%</TM_Empathy.customPower.skills.0.description>
+  <TM_Empathy.customPower.skills.1.description>スキルレベルごとに、すべてのアビリティの呪文貫通力が10%増加する。</TM_Empathy.customPower.skills.1.description>
+  <TM_Empathy.customPower.skills.2.description>スキルレベルごとに共感の効果範囲が3セル広がり、感情共鳴の発生間隔が2秒短縮される（基本間隔: 21秒ごと）。</TM_Empathy.customPower.skills.2.description>
+  <TM_Explosion.customPower.skills.0.description>スキルレベルごとに「エクスプロージョン」のダメージが2%増加する。</TM_Explosion.customPower.skills.0.description>
+  <TM_Explosion.customPower.skills.1.description>スキルレベルごとに「エクスプロージョン」のエネルギー消費量が1%軽減される。</TM_Explosion.customPower.skills.1.description>
+  <TM_Explosion.customPower.skills.2.description>「エクスプロージョン」の発動所要時間を1%短縮し、レベル10/20/30で爆発半径が1セルずつ拡大する（基本半径: 12セル）。</TM_Explosion.customPower.skills.2.description>
+  <TM_FireSuppressionFlask.customPower.skills.0.description>スキルレベルごとに「消火フラスコ」の作製に必要な素材量が15%軽減される。</TM_FireSuppressionFlask.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.0.description>対象の娯楽が尽きた後、情熱を刈り取れる確率がスキルレベルごとに5%増加する（基本確率: 0.75秒ごとに25%）。また、追加の情熱を刈り取れる場合、その確率がスキルレベルごとに30%増加する（基本確率: 10%）。術者の娯楽が尽きると試行は終了する。</TM_HarvestPassion.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.1.description>突発的な意欲が発生する確率がスキルレベルごとに1%増加する（基本確率: ゲーム内1時間ごとに2%）。</TM_HarvestPassion.customPower.skills.1.description>
+  <TM_HarvestPassion.customPower.skills.2.description>反復ごとに消費される術者の娯楽量がスキルレベルごとに20%軽減され、対象から奪う娯楽量がスキルレベルごとに15%増加する。</TM_HarvestPassion.customPower.skills.2.description>
+  <TM_MedicalSupply.customPower.skills.0.description>スキルレベルごとに携行できる医療物資の最大数が10増加する。</TM_MedicalSupply.customPower.skills.0.description>
+  <TM_Medigel.customPower.skills.0.description>スキルレベルごとに「メディジェル」のエネルギー消費量が5%軽減される。</TM_Medigel.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.0.description>スキルレベルごとに最大対象数が2体増加し、効果全体の威力が20%上昇する。ランク1以上では味方のポーンが巻き込まれなくなる（基本最大対象数: 8体）。</TM_MindKiller.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.1.description>効果半径と成功率を上昇させる:
+半径: [15,17,19,21]セル
+成功率: [50,60,70,80]%</TM_MindKiller.customPower.skills.1.description>
+  <TM_MindKiller.customPower.skills.2.description>スキルレベルごとに発動時に消費する心情量が5%軽減される。</TM_MindKiller.customPower.skills.2.description>
+  <TM_ShieldOther.customPower.skills.0.description>「シールド」のマナ消費量を基本マナコストの8%分軽減する。</TM_ShieldOther.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.0.description>霊体状態での精神感応度と意識を高め、さらに「スピリットタップ」で得られる霊力量をレベルごとに10%増加させる:
+精神感応度: +[40%, 65%, 85%, 100%]
+意識: +[0%, 15%, 25%, 40%]</TM_SpiritPossession.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.1.description>ランクごとに「憑依」の消費コストを15%軽減し、憑依中の肉体との適合性を高める。ベータ版スピリットの場合、肉体外での自然霊力減衰もランクごとに15%軽減する（最大45%）。作業や被ダメージによる消費は軽減されない。</TM_SpiritPossession.customPower.skills.1.description>
+  <TM_SpiritPossession.customPower.skills.2.description>ランクごとに憑依の成功率が20%ポイント加算され、最大霊力が15増加する。</TM_SpiritPossession.customPower.skills.2.description>
+  <TM_SpiritRally.customPower.skills.0.description>スキルレベルごとに呼び出される味方スピリットの最大数が2体増加し、召喚ペナルティが軽減される（基本最大数: 7体）。</TM_SpiritRally.customPower.skills.0.description>
+  <TM_SpiritRally.customPower.skills.1.description>スキルレベルごとに霊力消費量が12%軽減される。</TM_SpiritRally.customPower.skills.1.description>
+  <TM_SpiritRally.customPower.skills.2.description>「スピリットラリー」の効果半径と持続時間を強化する:
+レベル0: 8セル、15秒
+レベル1: 10セル、18秒
+レベル2: 12セル、21秒
+レベル3: 14セル、24秒</TM_SpiritRally.customPower.skills.2.description>
+  <TM_SpiritStorm.customPower.skills.0.description>スキルレベルごとに「スピリットストーム」が与えるダメージを12%増加させる。</TM_SpiritStorm.customPower.skills.0.description>
+  <TM_SpiritStorm.customPower.skills.1.description>スキルレベルごとに「スピリットストーム」の生成に必要な霊力消費量を10%軽減する。</TM_SpiritStorm.customPower.skills.1.description>
+  <TM_SpiritStorm.customPower.skills.2.description>スキルレベルごとに「スピリットストーム」の半径を1セル拡大する（基本半径: 4セル）。</TM_SpiritStorm.customPower.skills.2.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.0.description>スキルレベルが上がるごとに、召喚される精霊獣の強化効果が高まる。</TM_SummonSpiritAnimalMass.customPower.skills.0.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.1.description>スキルレベルごとに必要な霊力が10%軽減される。</TM_SummonSpiritAnimalMass.customPower.skills.1.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.2.description>スキルレベルごとに精霊獣の持続時間が5秒延長される（基本持続時間: 20秒）。</TM_SummonSpiritAnimalMass.customPower.skills.2.description>
+  <TM_SuppressiveAura.customPower.skills.0.description>スキルレベルごとに感情抑制の持続時間が20%延び、好意的な感情を許容する確率が10%増加する。</TM_SuppressiveAura.customPower.skills.0.description>
+  <TM_SuppressiveAura.customPower.skills.1.description>対象ポーンへ楽しさと快適さの感覚を擬似的に分け与える。スキルレベルが上がるごとに伝播する楽しさと快適さの量が増加する。</TM_SuppressiveAura.customPower.skills.1.description>
+  <TM_SuppressiveAura.customPower.skills.2.description>スキルレベルごとに「鎮圧のオーラ」の効果半径が15%拡大する。レベル3ではキャラバンの全メンバーにも効果が及ぶようになる。</TM_SuppressiveAura.customPower.skills.2.description>
+  <TM_Symbiosis.customPower.skills.0.description>スキルレベルに応じて宿主ポーンの意識を上昇させる。
+レベル0: +70%
+レベル1: +100%
+レベル2: +125%
+レベル3: +150%</TM_Symbiosis.customPower.skills.0.description>
+  <TM_Symbiosis.customPower.skills.1.description>「シンビオシス（共生）」開始時の心情消費を35%軽減し、さらに3秒ごとに心情・娯楽・睡眠・食事の欲求をスキルレベルあたり0.1%回復させる。</TM_Symbiosis.customPower.skills.1.description>
+  <TM_Symbiosis.customPower.skills.2.description>宿主を覆う防護殻を強化し、吸収したダメージのうち共生者の肉体へ転嫁される割合を軽減する。
+レベル0: 25%吸収、100%転嫁
+レベル1: 30%吸収、80%転嫁
+レベル2: 35%吸収、60%転嫁
+レベル3: 40%吸収、50%転嫁</TM_Symbiosis.customPower.skills.2.description>
+  <TM_Taunt.customPower.skills.0.description>「挑発」の成功率と最大対象数を増加させる。
+レベル0: 60%、最大5体
+レベル1: 65%、最大6体
+レベル2: 70%、最大7体
+レベル3: 75%、最大8体</TM_Taunt.customPower.skills.0.description>
+  <TM_Taunt.customPower.skills.1.description>スキルレベルごとにエネルギー消費量を10%軽減する。</TM_Taunt.customPower.skills.1.description>
+  <TM_Taunt.customPower.skills.2.description>「挑発」の効果半径を2セル拡大する（基本半径: 15セル）。</TM_Taunt.customPower.skills.2.description>
+</LanguageData>

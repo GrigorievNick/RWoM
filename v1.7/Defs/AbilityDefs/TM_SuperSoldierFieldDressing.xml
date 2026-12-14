@@ -2,7 +2,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_SuperSoldierFieldDressing</defName>
     <label>field dressing</label>
-    <uiIconPath>UI/firstaid</uiIconPath>
+    <uiIconPath>UI/tm_supersoldierfielddressing</uiIconPath>
     <description>Spend one medicine from personal inventory to dress one of your own fresh wounds. Quality is capped at 50%.</description>
     <staminaCost>0.20</staminaCost>
     <efficiencyReductionPercent>.1</efficiencyReductionPercent>

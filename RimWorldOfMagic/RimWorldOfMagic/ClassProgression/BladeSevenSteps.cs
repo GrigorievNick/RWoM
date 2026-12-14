@@ -66,7 +66,7 @@ namespace TorannMagic.ClassProgression
         {
             var pawn = CasterPawn;
             if (target.HasThing || pawn?.Spawned != true || !ShortRoute(root,target.Cell) ||
-                !target.Cell.InBounds(pawn.Map) || !BladeAscension.HasForm(Ability?.Pawn ?? pawn) || Verb_BladePassage.Strike(pawn) == null ||
+                !target.Cell.InBounds(pawn.Map) || !BladeAscension.HasForm(Ability?.Pawn ?? pawn) || !Verb_BladePassage.HasMeleeWeapon(pawn) ||
                 !GenSight.LineOfSight(root,target.Cell,pawn.Map)) return false;
             return GenSight.PointsOnLineOfSight(root,target.Cell).Skip(1).All(cell => Clear(pawn,cell));
         }
@@ -100,7 +100,7 @@ namespace TorannMagic.ClassProgression
         {
             source ??= pawn;
             if (pawn?.Spawned != true || pawn.Dead || pawn.Downed || !BladeAscension.HasForm(source) ||
-                pawn.WorkTagIsDisabled(WorkTags.Violent) || Verb_BladePassage.Strike(pawn) == null) return false;
+                pawn.WorkTagIsDisabled(WorkTags.Violent) || !Verb_BladePassage.HasMeleeWeapon(pawn)) return false;
             var stamina = source.GetCompAbilityUserMight()?.Stamina;
             return BladeCareer.Path(source).BladeFormReadyAt <= Find.TickManager.TicksGame && stamina?.MaxLevel > 0 &&
                 stamina.CurLevel >= stamina.MaxLevel * CareerFiniteSkills.LaunchCost(source, "TM_BladeSevenSteps");
@@ -178,8 +178,7 @@ namespace TorannMagic.ClassProgression
             if (!Active || lastStep >= step) return;
             lastStep = step;
             if (hitIds.Count >= 7) return;
-            var strike = Verb_BladePassage.Strike(pawn);
-            if (strike == null) return;
+            if (!Verb_BladePassage.TryBuildStrikeDamage(pawn, .55f, out var damage)) return;
             var victim = GenAdj.AdjacentCells.Select(offset=>pawn.Position + offset)
                 .Where(cell=>cell.InBounds(pawn.Map)).Select(cell=>cell.GetFirstPawn(pawn.Map))
                 .Where(p=>p != null && p.Spawned && !p.Dead && !p.Downed && !p.IsPrisoner && p.HostileTo(pawn) &&
@@ -187,9 +186,6 @@ namespace TorannMagic.ClassProgression
                     (hitIds.Contains(p.thingIDNumber) || hitIds.Distinct().Count() < 3))
                 .OrderBy(p=>hitIds.Count(id=>id == p.thingIDNumber)).ThenBy(p=>p.thingIDNumber).FirstOrDefault();
             if (victim == null) return;
-            var damage = new DamageInfo(strike.verbProps.meleeDamageDef,
-                Mathf.Max(1f,.55f * strike.verbProps.AdjustedMeleeDamageAmount(strike,pawn)),
-                strike.verbProps.AdjustedArmorPenetration(strike,pawn),instigator:pawn,weapon:pawn.equipment.Primary.def);
             hitIds.Add(victim.thingIDNumber);
             var power = Source?.GetCompAbilityUserMight()?.AbilityData.Powers.OfType<BladeFormAbility>().FirstOrDefault();
             InfiniteCombat.Technique(power, ref damage);

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>ritmo de labor</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>Una cadencia de trabajo animada interpretada por un bardo cercano, que coordina manos y pasos para acelerar las tareas y la construcción.</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>balada de sosiego</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>Un estribillo melódico suave que calma los nervios crispados, profundiza el descanso y ayuda al cuerpo a recuperarse de las enfermedades.</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>marcha del tirador</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>Un tempo marcial preciso entrelazado en un himno de batalla, que estabiliza la puntería y agiliza el movimiento.</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>himno de determinación</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>Un coro defensivo resonante entrelazado en un himno de batalla, que endurece la resistencia frente al dolor y los golpes enemigos.</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>determinación en crescendo</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>Fortalecido por el estruendoso final de un himno de batalla, resistiendo el dolor, el pánico y los embates enemigos.</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>emisario elocuente</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>Sereno y carismático tras una actuación diplomática, logrando mejores acuerdos comerciales y negociaciones.</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>custodia sagrada: vida</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>Un sello protector de luz sagrada mantenido por un sacerdote. Acelera la curación de heridas e intercepta un golpe grave o mortal, sellando las hemorragias intensas al activarse.</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>custodia sagrada: pureza</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>Un sello purificador de luz sagrada mantenido por un sacerdote. Protege el cuerpo frente a infecciones, enfermedades y exposición tóxica.</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>gracia salvadora</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>Resplandor persistente tras activarse una Custodia sagrada de vida ante un golpe grave, mitigando el dolor y conteniendo la pérdida de sangre.</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>suelo consagrado</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>Dentro del círculo curativo de un sacerdote: alivia el dolor, frena las hemorragias y refuerza la inmunidad.</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>reprensión sagrada</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>Entorpecido por la luz sagrada dentro de suelo consagrado.</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>alivio misericordioso</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>Reconfortado por la plegaria de alivio de un sacerdote, que suaviza el malestar, los dolores de abstinencia y acelera la recuperación.</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>pasión avivada</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>Inspirado por la tutela de un émpata, despertando una pasión temporal y acelerando el dominio de habilidades.</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>impulso simbiótico</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>Una oleada concentrada de fuerza de voluntad proyectada por un émpata vinculado, que agudiza la consciencia y suprime el dolor.</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>retroceso simbiótico</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>Agotamiento psíquico causado por cortar abruptamente un vínculo simbiótico profundo en lugar de sufrir una retroalimentación letal.</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>runa de la égida</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>Runas arcanas protectoras tejidas sobre la vestimenta y la armadura por un encantador, que desvían impactos cortantes, contundentes y térmicos.</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>artificio arcano</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>Guiado por las runas inscritas por un encantador en este puesto de trabajo, acelerando la labor, la investigación y la precisión artesanal.</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>objetivo prioritario</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>Señalado por la orden táctica de un comandante enemigo, dejando sus puntos débiles expuestos al fuego y los golpes concentrados.</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>coordinación de fuego concentrado</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>Guiado por la designación de objetivo de un comandante, mejorando la puntería y la rapidez de adquisición.</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>infusión herbal preventiva</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>Fortalecido por una infusión herbal caliente de boticario que mejora la inmunidad, la resistencia a toxinas y la tolerancia al clima adverso.</TM_ApothecaryInfusionHD.description>
+</LanguageData>

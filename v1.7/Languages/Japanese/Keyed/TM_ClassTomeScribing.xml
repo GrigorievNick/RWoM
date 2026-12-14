@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>入門の書: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>熟練の書: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>{0}への入門書です。才能を持つポーンが読むことで、この系統を「基礎」段階から始められます。</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>{0}の修練教本です。「基礎」段階の魔術師が最初の試練を達成した後に読むことで、「熟練」へと進めます。</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>この書物を書写できるのは、自身の系統の「達人の書」を所持する「昇華」段階の魔術師のみです。</TM_MasterScribingRequiresAscended>
+</LanguageData>

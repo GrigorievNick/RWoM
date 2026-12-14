@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcanePathway.roles.0.label>ヴォイドシーカー</TM_ArcanePathway.roles.0.label>
+  <TM_ArcanePathway.roles.0.missingDesc>ヴォイドシーカー</TM_ArcanePathway.roles.0.missingDesc>
+  <TM_ArcanePathway.roles.1.label>啓示を受けた素質者</TM_ArcanePathway.roles.1.label>
+  <TM_ArcanePathway.roles.1.missingDesc>魔法の素質を持ち、メイジクラスへのひらめきを得ている入植者</TM_ArcanePathway.roles.1.missingDesc>
+  <TM_ArcanePathway.roles.2.label>導き手</TM_ArcanePathway.roles.2.label>
+  <TM_ArcanePathway.spectatorFilter.description>参列者は儀式を見守る意思がなければならない。</TM_ArcanePathway.spectatorFilter.description>
+  <TM_BestowMagic.roles.0.label>ヴォイドシーカー</TM_BestowMagic.roles.0.label>
+  <TM_BestowMagic.roles.0.missingDesc>ヴォイドシーカー</TM_BestowMagic.roles.0.missingDesc>
+  <TM_BestowMagic.roles.1.label>無才の者</TM_BestowMagic.roles.1.label>
+  <TM_BestowMagic.roles.1.missingDesc>武術・魔法いずれの素質も持たない入植者</TM_BestowMagic.roles.1.missingDesc>
+  <TM_BestowMagic.roles.2.label>導き手</TM_BestowMagic.roles.2.label>
+  <TM_BestowMagic.spectatorFilter.description>参列者は儀式を見守る意思がなければならない。</TM_BestowMagic.spectatorFilter.description>
+  <TM_SeverMagic.roles.0.label>ヴォイドシーカー</TM_SeverMagic.roles.0.label>
+  <TM_SeverMagic.roles.0.missingDesc>ヴォイドシーカー</TM_SeverMagic.roles.0.missingDesc>
+  <TM_SeverMagic.roles.1.label>メイジ</TM_SeverMagic.roles.1.label>
+  <TM_SeverMagic.roles.1.missingDesc>メイジ</TM_SeverMagic.roles.1.missingDesc>
+  <TM_SeverMagic.roles.2.label>導き手</TM_SeverMagic.roles.2.label>
+  <TM_SeverMagic.spectatorFilter.description>参列者は儀式を見守る意思がなければならない。</TM_SeverMagic.spectatorFilter.description>
+</LanguageData>

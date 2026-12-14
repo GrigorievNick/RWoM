@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerServiceOpen>Abrir pasaje de servicio</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>La carta revela una ruta hacia las cocinas. Crea un pasaje en una zona despejada de la biblioteca o localiza el ya existente. Dos sirvientes de piedra hostiles custodian la planta de servicio: prepárate antes de entrar. Volver a abrirlo nunca reinicia la planta ni su botín.</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>El pasaje necesita un espacio despejado de 3×3 cerca del pasillo central de la biblioteca. Despeja algo de espacio e inténtalo de nuevo.</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>El banquete que nunca empezó</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>Dos sirvientes de piedra siguen custodiando las cocinas. Su última orden fue no dejar pasar a nadie hasta que comenzara el banquete. El pasaje de regreso permanece abierto: retírate y prepárate si es necesario.\n\nInutiliza a ambos guardias y luego investiga el libro de cuentas del mayordomo en la sala sureste. Restaura las cocinas y el salón del banquete; reclama las provisiones de los almacenes del noreste. Los guardias derrotados y el botín no reaparecen.</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>Inutiliza a los sirvientes de piedra hostiles antes de estudiar el libro de cuentas.</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>El último banquete fue preparado para unos emisarios que exigían la devolución de una reliquia. Había doce cubiertos dispuestos. El guardián ordenó cerrar las cocinas hasta su señal. La señal nunca llegó.\n\nHay una orden guardada dentro del libro de cuentas: «No sirváis nada del invernadero. Sus raíces han llegado a los canales de suministro. No las cortéis antes de detener el origen».\n\nLos guardias han quedado inutilizados. Ya puedes restaurar y utilizar las cocinas y los almacenes. El libro de cuentas insinúa la existencia de un invernadero más allá de las cocinas. Esa ruta pertenece a un capítulo futuro y aún no puede abrirse.</TM_TowerKitchenStory>
+</LanguageData>

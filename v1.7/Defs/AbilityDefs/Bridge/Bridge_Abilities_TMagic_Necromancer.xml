@@ -715,7 +715,7 @@ Cooldown: 15s
 Bolts: 2
 Range: 40</description>
     <spellId>rwom.tm_deathbolt</spellId>
-    <iconPath>Spells/deathbolt</iconPath>
+    <iconPath>UI/tm_deathbolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Effect_DeathBolt</verbClass>
@@ -756,7 +756,7 @@ Cooldown: 14s
 Bolts: 2
 Range 40</description>
     <spellId>rwom.tm_deathbolt_i</spellId>
-    <iconPath>Spells/deathbolt</iconPath>
+    <iconPath>UI/tm_deathbolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Effect_DeathBolt</verbClass>
@@ -797,7 +797,7 @@ Cooldown: 13s
 Bolts: 3
 Range 40</description>
     <spellId>rwom.tm_deathbolt_ii</spellId>
-    <iconPath>Spells/deathbolt</iconPath>
+    <iconPath>UI/tm_deathbolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Effect_DeathBolt</verbClass>
@@ -838,7 +838,7 @@ Cooldown: 12s
 Bolts: 3
 Range: 50</description>
     <spellId>rwom.tm_deathbolt_iii</spellId>
-    <iconPath>Spells/deathbolt</iconPath>
+    <iconPath>UI/tm_deathbolt</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Effect_DeathBolt</verbClass>

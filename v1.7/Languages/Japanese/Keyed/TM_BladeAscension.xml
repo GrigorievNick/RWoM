@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BladeAscensionProgress>戦士レベル {0}/30 ・ 連撃ルート達成 {1}/6 ・ 医薬品搬送 {2}/10</TM_BladeAscensionProgress>
+  <TM_BladeRouteHint>「閃刃突破」で1体の敵に命中させた後、10秒以内に別の敵へ通常の近接ダメージを与えてください。</TM_BladeRouteHint>
+  <TM_BladeSupplyHint>「医者」作業を有効にした状態で、6セル以上離れた場所から医薬品を取りに行き、コロニーの医療用ベッドにいる味方の治療に使用してください。実際に消費された医薬品のみが1日1回カウントされます。</TM_BladeSupplyHint>
+  <TM_BladeAscend>昇華技を選択</TM_BladeAscend>
+  <TM_BladeUltimateOption>{0}（恒久的な選択）</TM_BladeUltimateOption>
+  <TM_BladeUltimateLearned>習得した昇華技: {0}</TM_BladeUltimateLearned>
+  <TM_BladeFormUnavailable>「七歩の型」、近接武器の装備、60%のスタミナ、およびクールダウン完了が必要です。</TM_BladeFormUnavailable>
+</LanguageData>

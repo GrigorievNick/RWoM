@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>Увімкнути оновлення потоків мани, ефірної інженерії та кристалів (Aether Flow)</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>Головний перемикач оновлення потоків мани. У разі вимкнення повністю відключає планетарні лей-лінії, локальну симуляцію руху мани й домішок (1:1), випромінювання мани статуетками, ефірні стіни, помпи, труби, резервуари, кристалізатори, мана-тигель, снаряди, а також приховує їхні дослідження та меню будівництва й крафту.</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>Фізичне виснаження мани клітинок 1:1 (маги осушують ефір приміщення під час відновлення)</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>Окремий перемикач фізики мани (не пов'язаний із хардкорним режимом ШІ). За замовчуванням вимкнено: щільність ефіру масштабує відновлення без виснаження кімнати. Якщо увімкнено, відновлення мани фізично викачує ефір із приміщення аж до 0% вакууму без припливу через канали, решітки, резервуари чи статуетки.</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>В'язкість локального ефіру («кисільність» потоку):</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>Визначає густоту й тягучість потоків мани. Вища в'язкість робить рух повільнішим і довше утримує ефір у кімнатах та вихорах заклять.</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>Локальна щільність ефіру: {0}% (×{1} до відновлення мани)</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>Потік локального ефіру: {0}% (×{1} ефірний ККД)</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>Шар руху мани та ефірних домішок.
+
+Показує щільність мани (1:1), плавні лінії течії, розчинені міазми, рунні канали та екранування стін.</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>Шар планетарних лей-ліній та ефірних фронтів.
+
+Показує ріки лей-ліній, вузли злиття та рухомі фронти припливу, відпливу й ефірних бур (із прогнозом до +72 год за наявності ефірної астролябії).</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>штиль</TM_AetherDir_Calm>
+  <TM_AetherDir_N>Пн</TM_AetherDir_N>
+  <TM_AetherDir_NE>ПнСх</TM_AetherDir_NE>
+  <TM_AetherDir_E>Сх</TM_AetherDir_E>
+  <TM_AetherDir_SE>ПдСх</TM_AetherDir_SE>
+  <TM_AetherDir_S>Пд</TM_AetherDir_S>
+  <TM_AetherDir_SW>ПдЗх</TM_AetherDir_SW>
+  <TM_AetherDir_W>Зх</TM_AetherDir_W>
+  <TM_AetherDir_NW>ПнЗх</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>Потоки мани · {0} (Фон {1}%)</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>Вузол лей-ліній</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>Ефірна пустка</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>Потік лей-лінії</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>Потік і щільн.</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>Домішки</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>Канали й стіни</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% Вакуум</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% Норма</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ Перегруз</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>Антимагічний екран (0% проникності)</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>Мана: {0}% (Антимагічний вакуум)</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>Мана: {0}% · Течія {1} кл/с ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>Домішка: {0} ({1}%)</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>Рунний манапровід (надпровідний канал)</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>Ефірна решітка-фільтр (блокує шкідливі міазми)</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>Планетарні лей-лінії та ефірні фронти</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>Щільність мани: {0}% · Дрейф: {1} · Фронт: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>Топографія: {0} (Резонанс лей-ліній {1}%)</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>Наведіть курсор або виберіть клітинку планети для аналізу лей-ліній та ефірних фронтів.</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>Прогноз: +{0} год уперед ({1})</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>Спокійний ефір</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>Гребінь припливу мани</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>Западина ефірного відпливу</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>Ефірний циклон (Буря)</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>Шлейф ефірних міазмів</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0} фіксує наближення фронту «{1}» до вашої колонії приблизно за 24 години!</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>Ефірний резонанс: випромінює +{0}%/с мани в навколишній простір</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>Ефірний резонанс: випромінює +{0}%/с мани та +{1}%/с очисної благодаті Аніми</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>Клапан ефіру відкрито</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>Відкрити або герметично перекрити ефірну решітку. У закритому стані блокує 100% потоків мани й домішок.</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>Фільтр шкідливих міазмів</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>Кристалічний фільтр затримує некротичні міазми, дикий ефір і серпанок Порожнечі, вільно пропускаючи чисту ману та благодать Аніми.</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>Клапан: Відкрито</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>Клапан: Закрито (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>Фільтр міазмів: Увімк</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>Фільтр міазмів: Вимк</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>Режим: Нагнітання мани</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>Режим: Відкачування у вакуум (0%)</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>Перемкнути режим помпи між Нагнітанням (закачування мани до 245% у зал магів) та Антимагічним вакуумом (відкачування ефіру з кімнати позаду до 0%).</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · Вхід: {1}% -&gt; Вихід: {2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>Режим: Авто-буфер</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>Режим: Поглинання та збір</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>Режим: Випуск у повітря</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>Перемкнути режим ефірного резервуара:
+• Авто-буфер: накопичує надлишок мани під час припливів (&gt;130%) і віддає при відпливах (&lt;88%).
+• Поглинання: втягує ману та збирає розчинені міазми.
+• Випуск: насичує простір накопиченою маною та домішками.</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>Запас ефіру: {0} / {1} ({2}%) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>Зібрана домішка: {0} ({1} од.)</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>Ефір зараз: {0}% · +24год: {1}% ({2}) · +48год: {3}% ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>Усе підряд (мана й домішки)</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>Лише чиста мана</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>Усі домішки (очищення повітря)</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>Некротичні міазми</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>Дикий ефір</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>Благодать Аніми</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>Серпанок Порожнечі</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>Чиста мана</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>Всмоктування: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>Оберіть, яку саме ману чи домішку помпа всмоктуватиме з повітря у підключений трубопровід.</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>Всмоктування: {0} · Потік: {1}/с (вузлів: {2})</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>Обрана фракція: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>Вентиль перекрито</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>Вентиль відкрито · Скидання: {0} ({1}/с)</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>Вентиль відкрито · Підключено до труби (очікування)</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>Не підключено до трубопроводу помпи</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>Обмежити тип мани чи домішки, який резервуар приймає з трубопроводу.</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>Очистити бак</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>Скинути накопичений ресурс для прийому іншої фракції.</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>Фільтр: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>Оберіть, яку фракцію з труби кристалізатор згущуватиме у тверді кристали.</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>Скинути камеру</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>Очистити незавершений цикл кристалізації для іншої фракції.</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>Очікування подачі з труби · Фільтр: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>Кристалізація ({0}): {1}% ({2}/{3}) · Фільтр: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>Чистий манакристал (+300%)</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>Кристал Аніми (+180% і затишок)</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>Дикий кристал (+400% форсаж)</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>Некро-кристал (+350% і нежить)</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>Кристал Порожнечі (+300% і кола)</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>Паливо: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>Оберіть тип кристалів для Мана-Тигля. При зміні режиму цілі кристали іншого типу безпечно вивантажуються.</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>Немає кристала · Обрано: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>Режим: {0} · Прискорення верстатів: +{1}% · Запас: {2} дн.</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>Множник перезарядження бойових здібностей:</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>Масштабує час перезарядження всіх бойових заклять і бойових прийомів воїнів (та синхронно прискорює бойовий темп ШІ), не зачіпаючи мирні ритуали, крафт, глобальні переміщення й аури-стійки. За замовчуванням: 50%.</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>Ефірна німота: зв'язок із плетінням мани розірвано!</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>Ефір навколо виснажено ({0}%) — змініть позицію у свіжий потік мани</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>Ефірне голодування ({0}%)!</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>Ефірна німота!</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>Ефірний пояс</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>Активний кристал: {0} (заряд: {1}).
+
+Натисніть, щоб обрати або зарядити інший манакристал (Чистий = стрілецький щит 110 од., Дикий = оверклок зброї та підрив кишень мани, Некро/Порожнеча = режим Інквізитора з випалюванням мани й німотою при влучанні, Аніма = бойовий біо-регенератор). Працює лише на звичайних пішаках без класів.</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>Зарядити режим: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>Конфлікт дару (лише для пішаків без класів)</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>Модуль: {0} · Заряд кристалів: {1} · Екран: {2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>Антимагічний купол вимкнено (немає живлення)</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>Купол вакууму активний (радіус {0}) · Відкачування {1} ефіру/крок</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>Живлення променя: {0} · Напірний буфер: {1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

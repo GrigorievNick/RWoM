@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicalOxygen.label>魔法酸素発生器</TM_MagicalOxygen.label>
+  <TM_MagicalOxygen.description>露天の真空空間であっても、本体および接続されたマナビーコンから半径5マス以内に呼吸可能な大気を生成します。電力や自動リソース切替を使わず、マナまたはマギサイトで稼働します。発生器1基につき毎秒0.1マナで250マスを維持でき、マギサイト1個で最大出力100秒分を賄えます。範囲がそれより広い場合、ネットワークに追加の発生器を接続しない限り気圧が部分的になります。本体にマナ100とマギサイト50を貯蔵可能です。暖房や温度保護機能はありません。1秒ごとの供給判定に1回失敗しても空気は維持されますが、2回連続で失敗すると真空に戻ります。真空でない惑星上では大気モードは待機状態となり、リソース消費・ネットワークへのマナ要求・燃料自動変換を行いません（VGEパイプ網への酸素出力モードは惑星上でもリソースを消費します）。</TM_MagicalOxygen.description>
+  <TM_MagicalOxygen.comps.2.fuelLabel>マギサイト</TM_MagicalOxygen.comps.2.fuelLabel>
+  <TM_MagicalOxygen.comps.2.fuelGizmoLabel>マギサイト</TM_MagicalOxygen.comps.2.fuelGizmoLabel>
+</LanguageData>

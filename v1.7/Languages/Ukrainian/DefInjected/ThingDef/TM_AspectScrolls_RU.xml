@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>сувій аспекту: Синє полум’я Азули</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Синє полум’я Азули» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_NecroGhostfire.label>сувій аспекту: Примарний некро-вогонь</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Примарний некро-вогонь» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_CrimsonLightning.label>сувій аспекту: Багряна блискавка</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Багряна блискавка» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_GoldenFrost.label>сувій аспекту: Золотий лід</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Золотий лід» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_StarlightArcane.label>сувій аспекту: Зоряний аркан</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Зоряний аркан» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_EmeraldStorm.label>сувій аспекту: Смарагдовий шторм</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>Рідкісний сувій хроматичного резонансу. Прочитання назавжди відкриває візуальний аспект «Смарагдовий шторм» у Гримуарі мага з можливістю будь-коли перемикати палітру ефектів заклять.</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>Прочитати {0_label}</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+</LanguageData>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonic.label>强身体力补剂</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>由波玛纳精华与魔晶粉尘熬制的炼金武道补剂。饮用后立即恢复45%体力，并在8小时内提高25%体力恢复速度，无成瘾风险。</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>通脉真气灵液</TM_ChiElixir.label>
+  <TM_ChiElixir.description>专为武僧与武术家调配的草本奥术灵液。立即恢复35点真气与25%体力，并在8小时内提供+4近战闪避与-12%武技冷却时间。</TM_ChiElixir.description>
+  <TM_PsiDraught.label>灵能专注药饮</TM_PsiDraught.label>
+  <TM_PsiDraught.description>闪烁微光的神经奥术药饮，立即恢复40点灵能能量（拥有心灵连接时额外恢复20%皇权精神力），并在8小时内提升15%灵能与奥术威力。</TM_PsiDraught.description>
+  <TM_BloodVessel.label>猩红血瓶</TM_BloodVessel.label>
+  <TM_BloodVessel.description>密封着浓缩猩红生命精华的奥术小瓶。鲜血法师可在战斗间隙将多余的鲜血魔力灌装入瓶，也可通过炼金提炼；饮用后立即恢复45点鲜血魔力与15%法力。</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>糖渍波玛纳盛宴</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>将苦涩的波玛纳果泥与新鲜食材在奥术炉火上焦糖化烹制而成的美味大餐。提供充足营养与奢侈大餐的心情加成，并温和恢复12%法力与12%体力。</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>巫妖命匣</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>刻有死灵锁魂符文的黑曜石鎏金灵魂圣匣。与殖民地巫妖绑定并充入100单位粗糙的魔法原石后，可在任何地点拦截致命毁灭，并在命匣旁重塑巫妖躯壳（灵魂矩阵充能冷却为3天）。</TM_LichPhylactery.description>
+</LanguageData>

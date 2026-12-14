@@ -2,7 +2,7 @@
 <Defs>
   <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
     <defName>TM_Bridge_ApothecaryAntitoxin</defName><label>Antitoxin</label><description>Reduce food poisoning by 20% on contact. Once per illness. Costs 20% of maximum herbs. Cooldown 40 seconds.</description>
-    <spellId>rwom.tm_apothecaryantitoxin</spellId><iconPath>UI/health-capsule</iconPath><displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <spellId>rwom.tm_apothecaryantitoxin</spellId><iconPath>UI/tm_apothecaryantitoxin</iconPath><displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_ApothecaryAntitoxin</verbClass>
       <hasStandardCommand>true</hasStandardCommand>
@@ -19,7 +19,7 @@
   </AbilityDef>
   <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
     <defName>TM_Bridge_ApothecaryGoldenHour</defName><label>Golden Hour kit</label><description>Stand still and treat up to four allies within eight cells for 20 seconds. Heal up to 20 points of recent wounds per ally and halve bleeding. Costs 60% herbs and four herbal medicines carried or within reach. Cooldown two days.</description>
-    <spellId>rwom.tm_apothecarygoldenhour</spellId><iconPath>UI/health-capsule</iconPath><displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <spellId>rwom.tm_apothecarygoldenhour</spellId><iconPath>UI/tm_apothecarygoldenhour</iconPath><displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_ApothecaryKit</verbClass>
       <hasStandardCommand>true</hasStandardCommand>

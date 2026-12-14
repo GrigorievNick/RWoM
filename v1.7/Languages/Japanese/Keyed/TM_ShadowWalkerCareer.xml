@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadShadowWalkerStrike>奇襲者 ― 「シャドウストライク」を習得して開始する。</TM_ReadShadowWalkerStrike>
+  <TM_ReadShadowWalkerPoison>毒使い ― 「ナイトシェイド」を習得して開始する。</TM_ReadShadowWalkerPoison>
+  <TM_ShadowWalkerHits>習得した技で異なる敵を攻撃または毒状態にする: {0}/{1}。</TM_ShadowWalkerHits>
+  <TM_ShadowWalkerCombo>毒状態の敵を攻撃するか、隠密中に習得した技を命中させる: 異なる敵 {0}/{1}体。</TM_ShadowWalkerCombo>
+  <TM_ShadowWalkerStrongStrike>必殺の影 ― 「シャドウストライク」のダメージが20%増加する。</TM_ShadowWalkerStrongStrike>
+  <TM_ShadowWalkerLongVeil>深き帳 ― 「影のヴェール」の持続時間が50%延長される。</TM_ShadowWalkerLongVeil>
+</LanguageData>

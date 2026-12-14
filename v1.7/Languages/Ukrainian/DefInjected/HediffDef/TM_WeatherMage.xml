@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>резонанс неба</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>Зв’язок погодного мага з небом угорі: кам’яні склепіння підземель тиснуть на концентрацію, тоді як опади та магічні небеса прискорюють крок і плетіння чарів.</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>закрите небо</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>спокійне небо</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>живе небо</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>попутний бриз</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>Свіжий бадьорий вітерець після очищення неба прискорює рух просто неба.</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>благословення дощу</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>Живильний магічний дощ підживлює посіви та підвищує врожайність.</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>теплий фен</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>Лагідний теплий потік повітря зігріває руки й полегшує ходу надворі.</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>крижаний зустрічний шквал</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>Пронизливий зустрічний вітер б’є у відкритих ворогів, уповільнюючи їхній наступ і збиваючи приціл.</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>резонанс сяйва</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>Гармонійне небесне світло загострює психічну й магічну чутливість.</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>відблиски сяйва</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>Минливі завіси небесного сяйва заважають ворогам прицілюватися просто неба.</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_FleshGolem_BullCharge.label>蛮牛冲撞</TM_FleshGolem_BullCharge.label>
+  <TM_FleshGolem_Dismember.label>肢解</TM_FleshGolem_Dismember.label>
+  <TM_FleshGolem_EyeCurse.label>邪眼衰弱</TM_FleshGolem_EyeCurse.label>
+  <TM_FleshGolem_LeftCleave.label>左臂劈斩</TM_FleshGolem_LeftCleave.label>
+  <TM_FleshGolem_RightCleave.label>右臂劈斩</TM_FleshGolem_RightCleave.label>
+  <TM_FleshGolem_WingHaste.label>疾速振翼</TM_FleshGolem_WingHaste.label>
+  <TM_HollowGolem_AbsorbFire.label>吞噬火焰</TM_HollowGolem_AbsorbFire.label>
+  <TM_HollowGolem_Awakening.label>觉醒反制</TM_HollowGolem_Awakening.label>
+  <TM_HollowGolem_BurningFury.label>炽焰狂怒</TM_HollowGolem_BurningFury.label>
+  <TM_HollowGolem_Fade.label>幽影闪烁</TM_HollowGolem_Fade.label>
+  <TM_HollowGolem_WellOfDespair.label>绝望之井</TM_HollowGolem_WellOfDespair.label>
+  <TM_Mecha-Golem_AbsorbFilth.label>废料转化</TM_Mecha-Golem_AbsorbFilth.label>
+  <TM_Mecha-Golem_GatlingCannon.label>机械魔像肩载加特林机炮</TM_Mecha-Golem_GatlingCannon.label>
+  <TM_Mecha-Golem_HealSelf.label>自我修复模块</TM_Mecha-Golem_HealSelf.label>
+  <TM_Mecha-Golem_MiningLaser.label>机械魔像肩载采矿激光</TM_Mecha-Golem_MiningLaser.label>
+  <TM_Mecha-Golem_ShieldSelf.label>能量护盾模块</TM_Mecha-Golem_ShieldSelf.label>
+
+</LanguageData>

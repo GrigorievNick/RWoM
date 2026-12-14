@@ -59,8 +59,20 @@ namespace TorannMagic.ClassProgression
         // consumes books nor grants abilities, traits, XP, points or hediffs.
         internal static bool Elemental(string id) => id == "rwom.fire" || id == "rwom.ice";
 
-        internal bool ElementalPair => disciplines.Count == 2 && Find("rwom.fire")?.Domain == DisciplineDomain.Magic
+        public bool HasAscendedDiscipline => disciplines.Exists(d => d != null && d.Stage == InitiationStage.Ascended);
+
+        internal bool ElementalPair => Find("rwom.fire")?.Domain == DisciplineDomain.Magic
             && Find("rwom.ice")?.Domain == DisciplineDomain.Magic;
+
+        internal void GrantVocation(Vocation added)
+        {
+            if (version != CurrentVersion || added == Vocation.None || (added & ~Vocation.WarriorMage) != 0) return;
+            if ((vocation & added) != added)
+            {
+                vocation |= added;
+                revision++;
+            }
+        }
 
         internal bool CanChooseFoundation(string id) => disciplines.Count == 0
             || (disciplines.Count == 1 && disciplines[0]?.Domain == DisciplineDomain.Magic
@@ -82,6 +94,22 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
+        internal bool TryAddMartialFoundation(string classId, bool reforged)
+        {
+            if (classId != JobDriver_GladiatorInitiation.ClassId && classId != SniperFoundation.Id && classId != BladeCareer.Id && classId != RangerCareer.Id && AdditionalMartialRegistry.ForId(classId) == null) return false;
+            if (version != CurrentVersion || vocation == Vocation.None || Find(classId) != null) return false;
+            vocation |= Vocation.Warrior;
+            disciplines.Add(new DisciplineProgress(classId, DisciplineDomain.Might) {
+                MartialAlternate = reforged && AdditionalMartialRegistry.ForId(classId) != null,
+                GladiatorManeuver = classId == JobDriver_GladiatorInitiation.ClassId && reforged,
+                SniperPatientAim = classId == SniperFoundation.Id && reforged,
+                BladeMemory = classId == BladeCareer.Id && reforged,
+                RangerTrailLore = classId == RangerCareer.Id && reforged
+            });
+            revision++;
+            return true;
+        }
+
         internal bool ChooseWanderer(Vocation route) => ChooseWandererPath(route, false);
 
         internal bool ChooseCorpseChild(Vocation route) => ChooseWandererPath(route, true);
@@ -92,6 +120,27 @@ namespace TorannMagic.ClassProgression
             if (route == Vocation.None || (route & ~Vocation.WarriorMage) != 0) return false;
             vocation = route;
             disciplines.Add(new DisciplineProgress("rwom.wanderer", (DisciplineDomain)route, corpseChild));
+            revision++;
+            return true;
+        }
+
+        internal bool TryAddOrExpandWanderer(Vocation addedRoute)
+        {
+            if (version != CurrentVersion || vocation == Vocation.None || addedRoute == Vocation.None || (addedRoute & ~Vocation.WarriorMage) != 0)
+                return false;
+            DisciplineDomain addedDomain = (DisciplineDomain)addedRoute;
+            var existing = Find("rwom.wanderer");
+            if (existing != null)
+            {
+                if ((existing.Domain & addedDomain) == addedDomain && (vocation & addedRoute) == addedRoute)
+                    return false;
+                vocation |= addedRoute;
+                existing.ExpandWandererDomain(addedDomain);
+                revision++;
+                return true;
+            }
+            vocation |= addedRoute;
+            disciplines.Add(new DisciplineProgress("rwom.wanderer", addedDomain, false));
             revision++;
             return true;
         }
@@ -135,7 +184,7 @@ namespace TorannMagic.ClassProgression
         {
             if (version != CurrentVersion || string.IsNullOrWhiteSpace(trialId)) return false;
             var path = Find(classId);
-            if (expected == InitiationStage.Master && ElementalPair && (NeedsLegacyElementChoice || disciplines.Exists(d => d.Stage == InitiationStage.Ascended))) return false;
+            if (expected == InitiationStage.Master && ((ElementalPair && NeedsLegacyElementChoice) || HasAscendedDiscipline)) return false;
             if (path == null || !path.TryAdvanceAfterTrial(expected, trialId)) return false;
             revision++;
             return true;
@@ -356,6 +405,12 @@ namespace TorannMagic.ClassProgression
             this.classId = classId;
             this.domain = domain;
             this.corpseChild = corpseChild;
+        }
+
+        internal void ExpandWandererDomain(DisciplineDomain added)
+        {
+            if (classId == "rwom.wanderer")
+                domain |= added;
         }
 
         // Completion is local to one direction: an Ice trial cannot finish Fire.

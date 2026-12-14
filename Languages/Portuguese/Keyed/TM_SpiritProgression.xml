@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>Espírito</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>Trabalho espiritual</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>ponto</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>Um espírito ganha experiência ao usar habilidades e gasta pontos mágicos em feitiços e passivas. Controlo Espiritual reduz a perda passiva de energia; Manipulação Espiritual melhora a possessão e aumenta a capacidade de energia. Enquanto possui um corpo, incluindo um cadáver reanimado, o espírito recupera 10 de energia por dia antes de bónus.</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>Transporte e limpeza</TM_SpiritWork0>
+  <TM_SpiritWork1>Agricultura e cultivo</TM_SpiritWork1>
+  <TM_SpiritWork2>Mineração</TM_SpiritWork2>
+  <TM_SpiritWork3>Construção</TM_SpiritWork3>
+  <TM_SpiritWork4>Medicina</TM_SpiritWork4>
+  <TM_SpiritWork5>Lidar com animais</TM_SpiritWork5>
+  <TM_SpiritWork6>Culinária</TM_SpiritWork6>
+  <TM_SpiritWork7>Caça</TM_SpiritWork7>
+  <TM_SpiritWork8>Artesanato, forja e alfaiataria</TM_SpiritWork8>
+  <TM_SpiritWork9>Arte</TM_SpiritWork9>
+  <TM_SpiritWork10>Guarda prisional e trabalho social</TM_SpiritWork10>
+  <TM_SpiritWork11>Investigação</TM_SpiritWork11>
+  <TM_SpiritWork12>Trabalho mágico</TM_SpiritWork12>
+  <TM_SpiritWork13>Trabalho básico e cuidado de doentes</TM_SpiritWork13>
+  <TM_SpiritWork14>Outros trabalhos</TM_SpiritWork14>
+  <TM_SpiritWorkRules>Estes graus aplicam-se fora de um corpo. Os trabalhos que os espíritos já podiam realizar começam sem penalização. Os restantes começam com −20 na competência efetiva, com o mínimo de 0. Continuam a aplicar-se os requisitos de historial e competência.</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>Capacidade de trabalho: {0}%. Energia adicional: {1} por dia trabalhado.</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>Penalização de competência: {0}. Energia adicional: {1} por dia trabalhado.</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>Velocidade de trabalho: {0}%.</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>Penalização de competência: {0}. Velocidade de trabalho sem competência: {1}%.</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>Penalização de competência: {0}.</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>Efetivo fora de um corpo: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>Capacidade de mana</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>Capacidade espiritual</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>Aumenta a energia espiritual máxima em 10 por grau.</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

@@ -5,7 +5,7 @@
     <label>Safe Trail</label>
     <description>Mark a visible, walkable route up to eight cells long for eight seconds. The first two allies to enter gain 15% movement speed while on the route. A closed door or obstruction breaks the trail. Base cost: 20% stamina. Cooldown: 40 seconds.</description>
     <spellId>rwom.tm_rangersafetrail</spellId>
-    <iconPath>UI/rangertraining</iconPath>
+    <iconPath>UI/tm_rangersafetrail</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_RangerSafeTrail</verbClass>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>相の巻物：アズーラの蒼炎</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『アズーラの蒼炎』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_NecroGhostfire.label>相の巻物：幻影の死霊炎</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『幻影の死霊炎』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_CrimsonLightning.label>相の巻物：深紅の雷嵐</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『深紅の雷嵐』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_GoldenFrost.label>相の巻物：陽光の金霜</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『陽光の金霜』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_StarlightArcane.label>相の巻物：星界の煌めき</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『星界の煌めき』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_EmeraldStorm.label>相の巻物：翡翠の疾風</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>希少な色彩共鳴の巻物。読むとメイジのグリモワールで視覚相『翡翠の疾風』が恒久的に解放され、いつでも呪文エフェクトの色調を切り替えられるようになる。</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>{0_label}を読む</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+</LanguageData>

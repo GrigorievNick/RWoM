@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <Forge_Verb.description>用于奥术锻炉的物品复制定位。</Forge_Verb.description>
+  <Forge_Verb.label>副目标指示器</Forge_Verb.label>
+  <TM_Artifact_TraitInfuse.description>将封印在宝珠中的特性注入一名类人角色体内。</TM_Artifact_TraitInfuse.description>
+  <TM_Artifact_TraitInfuse.label>灌注灵魂</TM_Artifact_TraitInfuse.label>
+  <TM_Artifact_TraitThief.description>窃取另一名角色身上的特性。</TM_Artifact_TraitThief.description>
+  <TM_Artifact_TraitThief.label>吞噬灵魂</TM_Artifact_TraitThief.label>
+
+</LanguageData>

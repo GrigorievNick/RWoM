@@ -325,7 +325,7 @@ Pain:		-40%</description>
     <label>Eye of the Storm</label>
     <description>Release a ball of pure electrical energy that annihilates everything it its path.</description>
     <spellId>rwom.tm_eyeofthestorm</spellId>
-    <iconPath>Spells/eyeofthestorm</iconPath>
+    <iconPath>UI/tm_eyeofthestorm</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Effect_EyeOfTheStorm</verbClass>

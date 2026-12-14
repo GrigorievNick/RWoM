@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BladeServiceHint>{0}を習得するには、「閃刃突破」を敵に命中させるか、損傷した異なる武器を手入れしてください。手入れするには武器を地面に置いてください（耐久度が10%回復します。自派閥が与えた損傷はカウントされません）。</TM_BladeServiceHint>
+  <TM_BladeServiceProgress>閃刃突破の命中 {0}/10 ・ 手入れした武器 {1}/20</TM_BladeServiceProgress>
+  <TM_BladeServiceOrder>武器を手入れする</TM_BladeServiceOrder>
+  <TM_BladeClaimAdept>{0}を習得する</TM_BladeClaimAdept>
+  <TM_BladeMasteryHint>{0}を習得するには、攻撃を受けてから4秒以内にダメージを与える近接反撃を8回決めるか、負傷してダウンした味方を自らの手で12回ベッドへ搬送してください（同じ負傷者は1日経過後に再度カウント可能）。</TM_BladeMasteryHint>
+  <TM_BladeMasteryProgress>反撃成功 {0}/8 ・ 救出搬送 {1}/12</TM_BladeMasteryProgress>
+  <TM_BladeMasteryClaim>{0}を習得する</TM_BladeMasteryClaim>
+  <TM_BladeMasteryLearned>達人技を習得: {0}</TM_BladeMasteryLearned>
+  <TM_BladePassageRank>{0} {1}/3 ・ {2}セル</TM_BladePassageRank>
+</LanguageData>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Seers.pawnSingular>秘能先知</Seers.pawnSingular>
+  <TM_AssassinGuild.description>一个由神射手、奥术师与暗影魔武士组成的隐秘公会，盘踞在各处营地、仓库与隐秘通道中。初始呈敌对状态，但接受外交和解；和解后可交易精密武器、轻型装备、医药与精选奥术补给。</TM_AssassinGuild.description>
+  <TM_AssassinGuild.label>刺客公会</TM_AssassinGuild.label>
+  <TM_AssassinGuild.leaderTitle>公会会长</TM_AssassinGuild.leaderTitle>
+  <TM_AssassinGuild.pawnSingular>公会特工</TM_AssassinGuild.pawnSingular>
+  <TM_AssassinGuild.pawnsPlural>公会特工</TM_AssassinGuild.pawnsPlural>
+  <TM_DarkCoven.description>由火焰法师、死灵法师与术士组成的诡秘结社，占据着禁忌的图书馆与实验室。可通过外交途径化解敌意；达成和解的殖民地可与其交易施法试剂、魔法装备与法术耗材。</TM_DarkCoven.description>
+  <TM_DarkCoven.label>黑暗女巫集会</TM_DarkCoven.label>
+  <TM_DarkCoven.leaderTitle>大法师</TM_DarkCoven.leaderTitle>
+  <TM_DarkCoven.pawnSingular>集会法师</TM_DarkCoven.pawnSingular>
+  <TM_DarkCoven.pawnsPlural>集会法师</TM_DarkCoven.pawnsPlural>
+  <TM_ElementalFaction.leaderTitle>首领</TM_ElementalFaction.leaderTitle>
+  <TM_ElementalFaction.pawnSingular>元素生物</TM_ElementalFaction.pawnSingular>
+  <TM_SkeletalFaction.description>由奥术力量唤醒的骷髅与亡灵生物。此派系用于《边缘魔法世界》中的特定事件与机制。</TM_SkeletalFaction.description>
+  <TM_SkeletalFaction.fixedName>亡灵骸骨</TM_SkeletalFaction.fixedName>
+  <TM_SkeletalFaction.label>骷髅亡灵</TM_SkeletalFaction.label>
+  <TM_SkeletalFaction.leaderTitle>首领</TM_SkeletalFaction.leaderTitle>
+  <TM_SkeletalFaction.pawnSingular>骷髅</TM_SkeletalFaction.pawnSingular>
+  <TM_SkeletalFaction.pawnsPlural>骷髅</TM_SkeletalFaction.pawnsPlural>
+  <TM_SummonedFaction.leaderTitle>首领</TM_SummonedFaction.leaderTitle>
+  <TM_SummonedFaction.pawnSingular>召唤生物</TM_SummonedFaction.pawnSingular>
+  <TM_WarriorOrder.description>由纪律严明的斗士、刀锋舞者与指挥官组成的中立教团。其聚落负责训练战士并为远征筹备补给。该教团交易武器、护甲、战斗指南与野战物资。</TM_WarriorOrder.description>
+  <TM_WarriorOrder.label>战士教团</TM_WarriorOrder.label>
+  <TM_WarriorOrder.leaderTitle>教团元帅</TM_WarriorOrder.leaderTitle>
+  <TM_WarriorOrder.pawnSingular>教团战士</TM_WarriorOrder.pawnSingular>
+  <TM_WarriorOrder.pawnsPlural>教团战士</TM_WarriorOrder.pawnsPlural>
+</LanguageData>

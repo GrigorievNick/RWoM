@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCastPistolWhip.reportString>TargetBを拳銃で殴りつけている。</TM_SpiritCastPistolWhip.reportString>
+  <TM_SpiritCastMk203GL.reportString>TargetBへグレネードを発射している。</TM_SpiritCastMk203GL.reportString>
+  <TM_SpiritCastBreachingCharge.reportString>TargetBへブリーチング爆薬を投げている。</TM_SpiritCastBreachingCharge.reportString>
+  <TM_SpiritCastSuperSoldierFieldDressing.reportString>野戦応急処置を施している。</TM_SpiritCastSuperSoldierFieldDressing.reportString>
+  <TM_SpiritCastBuckshot.reportString>TargetBへ散弾を撃ち込んでいる。</TM_SpiritCastBuckshot.reportString>
+  <TM_SpiritCastSuppressingFire.reportString>TargetBへ制圧射撃を行っている。</TM_SpiritCastSuppressingFire.reportString>
+  <TM_SpiritCast60mmMortar.reportString>60mm迫撃砲を展開している。</TM_SpiritCast60mmMortar.reportString>
+</LanguageData>

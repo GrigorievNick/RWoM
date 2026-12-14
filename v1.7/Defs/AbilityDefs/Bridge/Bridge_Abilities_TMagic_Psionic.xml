@@ -75,7 +75,7 @@ This ability requires 2 points to level.</description>
 
 This barrier can be projected to a designation location.</description>
     <spellId>rwom.tm_psionicbarrier_projected</spellId>
-    <iconPath>UI/psionicbarrier</iconPath>
+    <iconPath>UI/tm_psionicbarrier_projected</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBarrier</verbClass>
@@ -110,7 +110,7 @@ Cast time: 	2s
 Cooldown:	12s
 Range:		28</description>
     <spellId>rwom.tm_psionicblast</spellId>
-    <iconPath>Spells/psiblast</iconPath>
+    <iconPath>UI/tm_psionicblast</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
@@ -144,7 +144,7 @@ Cast time: 	1.6s
 Cooldown:	10s
 Range:		34</description>
     <spellId>rwom.tm_psionicblast_i</spellId>
-    <iconPath>Spells/psiblast</iconPath>
+    <iconPath>UI/tm_psionicblast</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
@@ -178,7 +178,7 @@ Cast time: 	1.2s
 Cooldown:	8s
 Range:		40</description>
     <spellId>rwom.tm_psionicblast_ii</spellId>
-    <iconPath>Spells/psiblast</iconPath>
+    <iconPath>UI/tm_psionicblast</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>
@@ -212,7 +212,7 @@ Cast time: 	.8s
 Cooldown:	6s
 Range:		46</description>
     <spellId>rwom.tm_psionicblast_iii</spellId>
-    <iconPath>Spells/psiblast</iconPath>
+    <iconPath>UI/tm_psionicblast</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_PsionicBlast</verbClass>

@@ -171,10 +171,16 @@ internal static class ClassTomeOfferTests
                 Check.Equal(true, ClassTomeQuestOffer.Candidate(GrimoireProgressionTests.PawnWithComps(true, false).pawn) == null, "classic pawn remains classic");
                 Check.Equal(true, ClassTomeQuestOffer.Candidate(null) == null, "absent pawn has no offer");
                 var hybrid = Enrolled("rwom.fire", InitiationStage.Adept, Vocation.WarriorMage);
-                Check.Equal(true, ClassTomeQuestOffer.Candidate(hybrid.pawn) == null, "unaudited hybrid excluded");
+                Check.Equal("rwom.fire", ClassTomeQuestOffer.Candidate(hybrid.pawn)?.profileId, "WarriorMage multi-class gets Adept magic tome offer");
+                var pureWarrior = GrimoireProgressionTests.PawnWithComps(false, true).pawn;
+                var wComp = new CompClassProgression { parent = pureWarrior };
+                pureWarrior.AllComps.Add(wComp);
+                wComp.BeginNewProgression(Vocation.Warrior);
+                wComp.State.TryAddFoundation("rwom.gladiator", DisciplineDomain.Might);
+                Check.Equal(true, ClassTomeQuestOffer.Candidate(pureWarrior) == null, "pure Warrior without Mage vocation gets no magic tome offer");
                 var multiple = Enrolled("rwom.fire", InitiationStage.Adept);
                 multiple.comp.State.TryAddFoundation("rwom.priest", DisciplineDomain.Magic);
-                Check.Equal(true, ClassTomeQuestOffer.Candidate(multiple.pawn) == null, "multiple paths excluded");
+                Check.Equal("rwom.fire", ClassTomeQuestOffer.Candidate(multiple.pawn)?.profileId, "multi-class mage gets tome offer for Adept discipline");
                 var legacy = Enrolled("rwom.fire", InitiationStage.Adept);
                 legacy.pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.InnerFire));
                 Check.Equal(true, ClassTomeQuestOffer.Candidate(legacy.pawn) == null, "mixed legacy class excluded");

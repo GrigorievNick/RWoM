@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WikiTitle>魔導書ガイド</TM_WikiTitle>
+  <TM_WikiBestiary>魔物図鑑</TM_WikiBestiary>
+  <TM_WikiSpells>呪文一覧</TM_WikiSpells>
+  <TM_WikiSearch>名前で検索</TM_WikiSearch>
+  <TM_WikiEmpty>該当する項目が見つかりません。</TM_WikiEmpty>
+  <TM_WikiConversionHelp>ベータ版の新進行システムが有効な状態で対象の旧クラス所持ポーンを選択し、変換コマンドを使用すると、旧クラス特性を対応する天職特性へ置き換えられます。レベルと経験値はそのまま引き継がれます。古いセーブデータをロードしただけでは旧特性が維持されます（変換確定後にベータ設定をオフにしても旧特性には戻りません）。</TM_WikiConversionHelp>
+</LanguageData>

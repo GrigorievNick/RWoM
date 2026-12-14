@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>Estilo de iconos de habilidades</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>Cambia en tiempo real entre los nuevos iconos remasterizados 128x128 Vanilla + RWoM (por defecto) y los iconos clásicos originales sin reiniciar el juego.</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>Nuevos (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>Clásicos (Old-style)</TM_AbilityIconStyle_Classic>
+</LanguageData>

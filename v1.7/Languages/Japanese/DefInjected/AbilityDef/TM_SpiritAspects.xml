@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>静穏の触れ合い</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>霊力を30消費して入植者または動物と安らかな夢を分かち合い、精神崩壊を即座に鎮める。</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>エーテル治癒</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>霊力を45消費して負傷した味方に癒やしの霊気を注ぎ込み、出血を止めて最大3箇所の傷を治癒する。</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>霊狼召喚</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>霊力を40消費して一時的な霊狼の相棒を顕現させ、共に戦わせる。</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>怪異の憑依</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>霊力を20消費して生きた人型生物に亡霊の恐怖を植え付け、パニック状態で逃走させる。</TM_SpiritAbility_Haunt.description>
+</LanguageData>

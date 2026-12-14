@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadCommanderProvisioner.reportString>コマンダーの戦術教義を学んでいる。</TM_ReadCommanderProvisioner.reportString>
+  <TM_ReadCommanderSignals.reportString>コマンダーの戦術教義を学んでいる。</TM_ReadCommanderSignals.reportString>
+  <TM_CommanderOperationJob.reportString>緊急作戦を指揮している。</TM_CommanderOperationJob.reportString>
+</LanguageData>

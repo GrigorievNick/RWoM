@@ -2,4 +2,5 @@
 <LanguageData>
   <TM_SpiritRebirth.reportString>正在举行灵魂重生仪式。</TM_SpiritRebirth.reportString>
   <TM_SpiritRebirthRecovery.reportString>正在完成中断的灵魂重生仪式。</TM_SpiritRebirthRecovery.reportString>
+  <TM_SpiritHostedDrain.reportString>正在通过宿主汲取灵魂之力。</TM_SpiritHostedDrain.reportString>
 </LanguageData>

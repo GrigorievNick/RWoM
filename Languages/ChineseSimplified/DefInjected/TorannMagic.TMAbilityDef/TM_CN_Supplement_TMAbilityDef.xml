@@ -1,0 +1,1300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_60mmMortar.description>在战斗打响之前，先用单兵迫击炮系统削弱敌方阵地。60毫米迫击炮便于超级士兵随身携行，可迅速架设并发射3发曲射炮弹。</TM_60mmMortar.description>
+  <TM_60mmMortar.label>60毫米迫击炮</TM_60mmMortar.label>
+  <TM_AccelerateTime.description>加速时间会在目标周围展开一片时间力场，使其中一切物质急剧老化。
+
+对无生命物体施放时效果立即生效，会大幅劣化物品耐久，甚至直接将其分解为基础原料。此用法无范围效果，仅影响中心格的物体。
+
+活体组织会抗拒剧变，因此效果呈渐进式展现。受影响的活体角色会获得移动速度与操作能力加成；中立自然物（植物）则会飞速生长。
+
+对地面位置或敌对目标施放时，区域内的所有敌人都会遭受急速衰老诅咒：不断流失休息度与能量、加速体内的各类病症恶化，并可能诱发衰老相关的顽疾。
+
+对友方角色施放时无范围效果，仅作用于主目标。友方角色的衰老过程要平缓得多，且可用“逆转时间”抵消。</TM_AccelerateTime.description>
+  <TM_AccelerateTime.label>加速时间</TM_AccelerateTime.label>
+  <TM_AlterFate.description>拨动时间洪流以规避预见到的灾难。此能力依赖于精准的“预知”来重塑未来。造诣高深的时间法师甚至能在环境灾害已经降临后将其逆转抹除。
+
+“改写命运”对各类环境状态最为有效。但此法术也可能适得其反——导致事件异变、事态恶化，乃至引发臭名昭著的“蝴蝶效应”。</TM_AlterFate.description>
+  <TM_AlterFate.label>改写命运</TM_AlterFate.label>
+  <TM_AlterStorm.description>改变当前天气以引发全新的气象状态。雷雨风暴将转化为治愈之雨；降雪天气将转化为冰雹风暴。施法者可部分引导冰雹风暴，驱使冰雹砸向地图上的敌人；但该天气一旦启动便只能顺其自然直至结束，无法再受“唤雨者”干预。</TM_AlterStorm.description>
+  <TM_AlterStorm.label>改变风暴</TM_AlterStorm.label>
+  <TM_ArcaneBolt.description>发射一枚未经雕琢的纯粹奥术能量弹。此技能的威力会随施法者的魔法等级缓慢成长。
+
+由于法术形态粗浅，奥术飞弹的法力效率不高，但任何具备暴力能力的魔法师都可以学习并施放它。</TM_ArcaneBolt.description>
+  <TM_ArcaneBolt.label>奥术飞弹</TM_ArcaneBolt.label>
+  <TM_Artifact_Conviction.description>以无可抗拒的信念之力折服目标角色，使其归顺你的阵营。施展此力会对施法者自身造成沉重的代价。
+
+使用“信念感召”后该宝珠将会碎裂销毁。</TM_Artifact_Conviction.description>
+  <TM_Artifact_Conviction.label>信念感召</TM_Artifact_Conviction.label>
+  <TM_Attraction.description>制造一口巨大的暗影旋涡，将周围所有角色拉向中心。暗影会缠绕所有受“暗影牵引”影响的生物，在短时间内大幅降低其移动速度。
+
+施放时间：3秒
+射程：40
+冷却时间：60秒</TM_Attraction.description>
+  <TM_Attraction.label>暗影牵引</TM_Attraction.label>
+  <TM_Attraction_I.description>制造一口巨大的暗影旋涡，将周围所有角色拉向中心。暗影会缠绕所有受“暗影牵引”影响的生物，在短时间内大幅降低其移动速度。
+
+施放时间：2.6秒
+射程：45
+冷却时间：55秒</TM_Attraction_I.description>
+  <TM_Attraction_I.label>暗影牵引</TM_Attraction_I.label>
+  <TM_Attraction_II.description>制造一口巨大的暗影旋涡，将周围所有角色拉向中心。暗影会缠绕所有受“暗影牵引”影响的生物，在短时间内大幅降低其移动速度。
+
+施放时间：2.3秒
+射程：50
+冷却时间：50秒</TM_Attraction_II.description>
+  <TM_Attraction_II.label>暗影牵引</TM_Attraction_II.label>
+  <TM_Attraction_III.description>制造一口巨大的暗影旋涡，将周围所有角色拉向中心。暗影会缠绕所有受“暗影牵引”影响的生物，在短时间内大幅降低其移动速度。
+
+施放时间：2秒
+射程：55
+冷却时间：45秒</TM_Attraction_III.description>
+  <TM_Attraction_III.label>暗影牵引</TM_Attraction_III.label>
+  <TM_AwarenessBrand.description>可将感知烙印铭刻在另一名角色身上，提升其视力、听力、语言与智力。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_AwarenessBrand.description>
+  <TM_AwarenessBrand.label>烙印：感知</TM_AwarenessBrand.label>
+  <TM_BlankMind.description>抹去角色近期的记忆情绪并使其脱离任何精神崩溃状态，但在其回过神来之前会引发短暂的迷茫。对敌人施放时会造成心智冻结，使其短暂眩晕。
+
+仅当主目标并非友方角色时才会触发范围效果。友方角色将同时失去正面与负面的记忆心情。</TM_BlankMind.description>
+  <TM_BlankMind.label>清空心智</TM_BlankMind.label>
+  <TM_BloodForBlood.description>诅咒目标的血液使其沸腾加速，直至从全身每一处毛孔渗出。此诅咒具有多重效果。
+
+从目标体内溢出的鲜血会化作血雾，被施法者吸收为恢复能量，用以愈合伤口并补充血液储备。此能力还会缓慢修复施法者身上的疤痕与其他永久性创伤。
+
+随着鲜血排出体外，目标自身的伤口与创伤同样会得到愈合。但每次脉冲都会令目标流失一部分血液——与其他失血创伤一样，失血过多会导致倒地乃至死亡。
+
+受害者流血越严重，施法者与受害者双方的能量转移与治疗速率就越高。对友军或敌人施放效果相同，但若以此击倒或杀死盟友及中立角色，将会激起派系愤怒。</TM_BloodForBlood.description>
+  <TM_BloodForBlood.label>以血还血</TM_BloodForBlood.label>
+  <TM_BloodGift.description>将自身鲜血与法力融合为施展鲜血魔法所需的血魔力。施展“鲜血献祭”会在自身割开数道深可见骨的伤口以迅速取血，并与法力结合，立即生成一定量的血魔力。
+
+血法师可从开放性流血伤口中无需消耗法力缓慢汲取血魔力；经过训练后，还能利用身旁暴露在地的新鲜血迹来供给鲜血魔法。
+
+当血法师不再流血时，体内的血魔力会随时间缓慢消退。</TM_BloodGift.description>
+  <TM_BloodGift.label>鲜血献祭</TM_BloodGift.label>
+  <TM_BloodMoon.description>以鲜血魔法笼罩目标区域，唤出狂怒与恐惧的恶魔猎杀身处其中的敌人。</TM_BloodMoon.description>
+  <TM_BloodMoon.label>血月</TM_BloodMoon.label>
+  <TM_BloodMoon_I.description>以鲜血魔法笼罩目标区域，唤出狂怒与恐惧的恶魔猎杀身处其中的敌人。</TM_BloodMoon_I.description>
+  <TM_BloodMoon_I.label>血月 I</TM_BloodMoon_I.label>
+  <TM_BloodMoon_II.description>以鲜血魔法笼罩目标区域，唤出狂怒与恐惧的恶魔猎杀身处其中的敌人。</TM_BloodMoon_II.description>
+  <TM_BloodMoon_II.label>血月 II</TM_BloodMoon_II.label>
+  <TM_BloodMoon_III.description>以鲜血魔法笼罩目标区域，唤出狂怒与恐惧的恶魔猎杀身处其中的敌人。</TM_BloodMoon_III.description>
+  <TM_BloodMoon_III.label>血月 III</TM_BloodMoon_III.label>
+  <TM_BloodShield.description>以施法者的鲜血能量凝聚屏障包裹目标。护盾的能量会缓慢为受保护的角色再生疗伤；护盾每承受一次伤害都会逸散部分能量，同时在受保护的角色身上激发一次瞬时治疗。
+
+由于鲜血连结的存在，护盾所吸收的一部分伤害（以及渐进治疗量）会反噬到施法者身上。只要维持护盾的血法师仍保有血魔力，反噬伤害便会优先扣除血魔力；但若血魔力耗尽，反噬伤害将直接对血法师造成肉体创伤。
+
+血法师无法对自己施放鲜血护盾。</TM_BloodShield.description>
+  <TM_BloodShield.label>鲜血护盾</TM_BloodShield.label>
+  <TM_Blur.description>扭曲施法者周围的光线，额外提供20%闪避一切攻击的概率。维持此法术需占用20点法力上限并降低10%法力回复速度。再次使用即可停用迷踪。</TM_Blur.description>
+  <TM_Blur.label>光学迷踪</TM_Blur.label>
+  <TM_Branding.description>烙印术可在目标角色身上铭刻一道临时魔法印记，在施法者与受印者之间建立魔力连接。只要烙印类型各不相同，同一名角色身上便可叠加多道烙印。施法者可维持任意数量的烙印，但每道烙印都会扣减施法者的能量回复速度；一旦施法者法力耗尽，所有烙印将转入休眠。烙印是一类独特的法术，每种烙印须单独学习，而烙印术的技能强化对所有类型的烙印均生效。</TM_Branding.description>
+  <TM_Branding.label>烙印术</TM_Branding.label>
+  <TM_BreachingCharge.description>投掷一枚特制定向炸药，极擅摧毁建筑工事或阻截密集敌群。对建筑物造成30倍伤害。</TM_BreachingCharge.description>
+  <TM_BreachingCharge.label>破障炸药</TM_BreachingCharge.label>
+  <TM_BriarPatch.description>催生一片布满荆棘藤蔓的险地。任何穿过该区域的单位移动速度都会降低，且涉足荆棘丛的生物可能受到轻微划伤。</TM_BriarPatch.description>
+  <TM_BriarPatch.label>荆棘丛</TM_BriarPatch.label>
+  <TM_Buckshot.description>发射多枚铅丸的霰弹。密集倾泻的弹丸在近距离极具毁灭性，但随距离增加会迅速散布。</TM_Buckshot.description>
+  <TM_Buckshot.label>鹿弹</TM_Buckshot.label>
+  <TM_BurningFury.description>开启或关闭持续性战技：炽焰狂怒。
+
+炽焰狂怒会周期性对周围敌人及施展者自身造成灼烧伤害，同时烧灼封闭流血伤口并为自身提供战斗强化。
+
+炽焰狂怒：
+移动速度 +10%
+呼吸能力 +40%
+血液循环 +40%
+疼痛阈值 +40%
+热能护甲 +100%
+
+生效期间，施展者免疫受击硬直，且受到的一切伤害降低35%。
+
+此技能会持续消耗体力，当体力降至0时自动解除。</TM_BurningFury.description>
+  <TM_BurningFury.label>炽焰狂怒</TM_BurningFury.label>
+  <TM_CQC.description>近身格斗（CQC）是士兵的标准战术训练，使其能在近战距离对敌人行云流水地施展一套凶狠的连击。</TM_CQC.description>
+  <TM_CQC.label>近身格斗</TM_CQC.label>
+  <TM_Cantrips.description>流浪法师没有专属职业法术，但极其擅长各类通用法术与戏法。
+
+大多数法师将戏法视作无需深究的日常小把戏，而流浪法师却另辟蹊径：通过倾注心血钻研戏法原理，流浪法师能全方位提升几乎所有通用技能的功能性、威力与效率。
+
+详情请参阅技能强化说明。</TM_Cantrips.description>
+  <TM_Cantrips.label>精通戏法</TM_Cantrips.label>
+  <TM_ChainLightning.description>释放一道强力闪电，命中首个目标后会分叉跃迁攻击周围敌人。</TM_ChainLightning.description>
+  <TM_ChainLightning.label>闪电链</TM_ChainLightning.label>
+  <TM_ChaosTradition.description>混沌道统是混沌法师重构自身思维回路、重新置换可用魔法技能的修行法门。正如其名，置换习得的法术完全不受控制，将在法术池中随机抽取。此外，混沌法师施放的每一个法术都有可能受到奥术乱流的异变影响。</TM_ChaosTradition.description>
+  <TM_ChaosTradition.label>混沌道统</TM_ChaosTradition.label>
+  <TM_Chi.description>“气”是蕴藏于万物生灵体内的生命本源。武僧吐纳修持并驾驭这股力量以施展武学。调和气的韵律与流转需要循序渐进，通常需借由专注冥想方能凝聚。</TM_Chi.description>
+  <TM_Chi.label>气</TM_Chi.label>
+  <TM_ChiBurst.description>向目标区域倾泻浩瀚真气，令范围内所有角色体内的能量过载紊乱。
+
+“真气爆发”会打断战士与法师正在施展的技能，并根据被扰乱的能量总量造成伤害——对气、法力、血魔力、体力、憎恨值及超能能量均有效。
+
+另有较低概率扰乱目标的精神状态。该效果可被抵抗。</TM_ChiBurst.description>
+  <TM_ChiBurst.label>真气爆发</TM_ChiBurst.label>
+  <TM_ChronostaticField.description>时滞力场（亦称时间气泡）令作用区域内的所有活体生物脱离正常的时间洪流。在它们回归自然时间流之前，外界无法与其发生任何交互。
+
+作用半径：3
+射程：40
+施放时间：1秒</TM_ChronostaticField.description>
+  <TM_ChronostaticField.label>时滞力场</TM_ChronostaticField.label>
+  <TM_ChronostaticField_I.description>时滞力场（亦称时间气泡）令作用区域内的所有活体生物脱离正常的时间洪流。在它们回归自然时间流之前，外界无法与其发生任何交互。
+
+作用半径：3.5
+射程：44
+施放时间：0.8秒</TM_ChronostaticField_I.description>
+  <TM_ChronostaticField_I.label>时滞力场 (I)</TM_ChronostaticField_I.label>
+  <TM_ChronostaticField_II.description>时滞力场（亦称时间气泡）令作用区域内的所有活体生物脱离正常的时间洪流。在它们回归自然时间流之前，外界无法与其发生任何交互。
+
+作用半径：4
+射程：48
+施放时间：0.6秒</TM_ChronostaticField_II.description>
+  <TM_ChronostaticField_II.label>时滞力场 (II)</TM_ChronostaticField_II.label>
+  <TM_ChronostaticField_III.description>时滞力场（亦称时间气泡）令作用区域内的所有活体生物脱离正常的时间洪流。在它们回归自然时间流之前，外界无法与其发生任何交互。
+
+作用半径：4.5
+射程：50
+施放时间：0.5秒</TM_ChronostaticField_III.description>
+  <TM_ChronostaticField_III.label>时滞力场 (III)</TM_ChronostaticField_III.label>
+  <TM_CombatDrugs.description>为一名友军注射战斗兴奋剂。
+
+战地医官向友军投掷一支临时调配的战斗药剂注射器。
+药效必定为正面增益，但具体强化项目随机。</TM_CombatDrugs.description>
+  <TM_CombatDrugs.label>战斗兴奋剂</TM_CombatDrugs.label>
+  <TM_CommanderAura.description>开启或关闭指挥官光环：提升周围所有角色的心情，但会略微降低其工作效率。光环开启期间，指挥官会主动寻找因心理压力而精神崩溃的角色，通过鼓舞演说帮其平复崩溃；以此方式恢复的角色不会获得“宣泄”心情加成。维持此光环需要占用80点体力上限。</TM_CommanderAura.description>
+  <TM_CommanderAura.label>指挥官光环</TM_CommanderAura.label>
+  <TM_CompVerb.description>用于副目标瞄准定位的辅助动作。</TM_CompVerb.description>
+  <TM_CompVerb.label>副目标指示器</TM_CompVerb.label>
+  <TM_ConsumeCorpse_Mass.description>批量吞噬一片区域内的尸体或不死者以补充法力。衣物、物品与装备会保留在原地，但属于躯体本身的有机物质（肉与皮革）将被彻底吞噬。</TM_ConsumeCorpse_Mass.description>
+  <TM_ConsumeCorpse_Mass.label>群体攥取死亡</TM_ConsumeCorpse_Mass.label>
+  <TM_ControlSpiritStorm.description>引导灵体风暴移向指定位置。</TM_ControlSpiritStorm.description>
+  <TM_ControlSpiritStorm.label>操控灵体风暴</TM_ControlSpiritStorm.label>
+  <TM_DirtDevil.description>召唤一团小型风元素旋风，自动搜寻并蒸发周围的尘土与污物。</TM_DirtDevil.description>
+  <TM_DirtDevil.label>除尘旋风</TM_DirtDevil.label>
+  <TM_Discord.description>持续引导的干扰技能，用混乱刺耳的信号不断轰击受害者的感官。这种感官过载会逐步瓦解目标的精神稳定性，最终令其心智防线彻底崩溃。具体效果因人而异，且会随每次脉冲愈演愈烈。
+
+可能引发的症状包括：头晕、恶心、视力与听力下降、呕吐、敌我不分、算术失能、厌恶他人、运动机能丧失、理智丧失、突然想键政、抽搐痉挛、脑溢血乃至颅骨爆裂。对友军施放时后果自负——使用前请咨询心理医生频道。</TM_Discord.description>
+  <TM_Discord.label>感官失谐</TM_Discord.label>
+  <TM_Disguise.description>无面者巧妙操控光线与动作，使自身外形在旁观者眼中变得毫无存在感；在潜意识层面上，任何观察者都会在认知上将其忽略为无关紧要的无害物体，从而达到近乎隐身的效果。
+
+对于已经将无面者视作威胁的敌人，此伪装无法奏效。</TM_Disguise.description>
+  <TM_Disguise.label>欺诈伪装</TM_Disguise.label>
+  <TM_DismissCooler.description>驱散一处魔法冷源。</TM_DismissCooler.description>
+  <TM_DismissCooler.label>关闭魔法冷源</TM_DismissCooler.label>
+  <TM_DismissEarthSprites.description>解散当前活跃的大地精灵。</TM_DismissEarthSprites.description>
+  <TM_DismissEarthSprites.label>解散大地精灵</TM_DismissEarthSprites.label>
+  <TM_DismissEnchanterStones.description>销毁最早制造的一枚附魔师之石。</TM_DismissEnchanterStones.description>
+  <TM_DismissEnchanterStones.label>销毁附魔师之石</TM_DismissEnchanterStones.label>
+  <TM_DismissGuardianSpirit.description>解除召唤，让守护灵兽回归灵界。</TM_DismissGuardianSpirit.description>
+  <TM_DismissGuardianSpirit.label>解散守护灵兽</TM_DismissGuardianSpirit.label>
+  <TM_DismissHeater.description>驱散一处魔法热源。</TM_DismissHeater.description>
+  <TM_DismissHeater.label>关闭魔法热源</TM_DismissHeater.label>
+  <TM_DismissLightningTrap.description>驱散一处雷电陷阱。</TM_DismissLightningTrap.description>
+  <TM_DismissLightningTrap.label>解除雷电陷阱</TM_DismissLightningTrap.label>
+  <TM_DismissPowerNode.description>驱散一处奥术电源节点。</TM_DismissPowerNode.description>
+  <TM_DismissPowerNode.label>关闭奥术电源节点</TM_DismissPowerNode.label>
+  <TM_DispelBranding.description>驱散所有生效中的烙印。</TM_DispelBranding.description>
+  <TM_DispelBranding.label>驱散烙印</TM_DispelBranding.label>
+  <TM_DispelEnchantWeapon.description>移除该附魔师维持的所有武器附魔。</TM_DispelEnchantWeapon.description>
+  <TM_DispelEnchantWeapon.label>驱散武器附魔</TM_DispelEnchantWeapon.label>
+  <TM_DispelLivingWall.description>驱散活化墙体。</TM_DispelLivingWall.description>
+  <TM_DispelLivingWall.label>驱散活化墙体</TM_DispelLivingWall.label>
+  <TM_DispelStoneskin.description>驱散该角色维持的所有石肤术。</TM_DispelStoneskin.description>
+  <TM_DispelStoneskin.label>驱散石肤术</TM_DispelStoneskin.label>
+  <TM_DistortSpirit.description>在大范围内扰乱活体角色灵与肉的平衡。陷入灵体扭曲的角色受到来自一切来源的伤害提高20%。
+
+射程：35
+施放时间：3秒
+冷却时间：60秒</TM_DistortSpirit.description>
+  <TM_DistortSpirit.label>灵体扭曲 (I)</TM_DistortSpirit.label>
+  <TM_DistortSpirit_I.description>在大范围内扰乱活体角色灵与肉的平衡。陷入灵体扭曲的角色受到来自一切来源的伤害提高20%。
+
+射程：40
+施放时间：2秒
+冷却时间：45秒</TM_DistortSpirit_I.description>
+  <TM_DistortSpirit_I.label>灵体扭曲 (II)</TM_DistortSpirit_I.label>
+  <TM_DistortSpirit_II.description>在大范围内扰乱活体角色灵与肉的平衡。陷入灵体扭曲的角色受到来自一切来源的伤害提高20%。
+
+射程：45
+施放时间：1.5秒
+冷却时间：30秒</TM_DistortSpirit_II.description>
+  <TM_DistortSpirit_II.label>灵体扭曲 (III)</TM_DistortSpirit_II.label>
+  <TM_DistortSpirit_III.description>在大范围内扰乱活体角色灵与肉的平衡。陷入灵体扭曲的角色受到来自一切来源的伤害提高20%。
+
+射程：50
+施放时间：1秒
+冷却时间：20秒</TM_DistortSpirit_III.description>
+  <TM_DistortSpirit_III.label>灵体扭曲 (IV)</TM_DistortSpirit_III.label>
+  <TM_Dominate.description>号令暗影将敌人吞没在活生生的梦魇之中，令其被内心最深处的恐惧所包围。距离受支配目标足够近、目睹其恐惧惨状的周围敌人也可能被恐惧感染，任由暗影支配自己的心智。
+
+术士与魅魔支配敌人的方式各有侧重：术士会试图击溃敌人的精神意志，而魅魔则会削弱受害者的身体战力。</TM_Dominate.description>
+  <TM_Dominate.label>梦魇支配</TM_Dominate.label>
+  <TM_DragonStrike.description>迅猛的腾跃突进技，使武僧能瞬间拉近与敌人的距离。
+
+主动施放（消耗8点气）：凌空跃起，向远处的对手踢出一记刚猛的飞踢。目标距离越近，“龙击”造成的伤害越高；若目标在5格以内，此击还会将其击退。
+
+被动触发（消耗10点体力）：使出一记回旋踢横扫多名对手。当主目标周围存在多名敌人时，任何普通近战攻击都有概率触发“龙击”。</TM_DragonStrike.description>
+  <TM_DragonStrike.label>龙击</TM_DragonStrike.label>
+  <TM_EarthSprites.description>唤出大地精灵改造地形。大地精灵形如微小的光点，不留神便难以察觉，但它们是勤恳的工匠——既能将岩石矿脉分解为基础矿物，也能改良土壤使其更加肥沃。
+
+一经召唤，它们便会持续改造地形，甚至自行转移到邻近地块继续作业，直至被大地法师解散。大地精灵只懂基础指令，会随机移向附近地块作业；若周围已无可改造的地块，召唤便会自动结束。若将大地精灵召唤在名为“earth sprites”的活动区域内，它们就只会在该区域内的相邻格子间移动。
+
+作为劳作的回报，大地精灵需要持续而可观的法力供给；若大地法师无力维持，大地精灵便会消散。无论法力多么充沛，每名大地法师同时只能召唤一队大地精灵。</TM_EarthSprites.description>
+  <TM_EarthSprites.label>大地精灵</TM_EarthSprites.label>
+  <TM_EarthernHammer.description>大地法师扭曲重力法则，将周围大地中的巨石如投石机般弹射砸向敌人。可逆转的重力能量总量有限：抛掷地表附近的石块只需极少能量，而从地底深处拔出巨岩则需要消耗多得多的能量。
+
+第一发及此后每第三发巨石必定从地底拔出；若剩余重力能量不足以拔出地下巨岩，大地法师便会用余下的能量抛掷地表附近的石块。剧烈的重力偏移会使大地法师在施法后短暂眩晕失衡。</TM_EarthernHammer.description>
+  <TM_EarthernHammer.label>大地重锤</TM_EarthernHammer.label>
+  <TM_Elixir.description>秘制灵药由强效草药、植物提取物与其他有机精华调配而成。其惊人药效源于各味原料混合瞬间的即时化学反应——由于有效成分半衰期极短，无法批量生产或长期保存。趁反应生效时立即服下，灵药强大的生机增益足以将濒死之人从鬼门关拉回，药效可持续近一整天。</TM_Elixir.description>
+  <TM_Elixir.label>秘制灵药</TM_Elixir.label>
+  <TM_Emergency.description>战地医官火速赶往救治伤员。
+
+在30秒内提升战地医官的基础移动速度、包扎速度与包扎质量，并减轻自身疼痛。</TM_Emergency.description>
+  <TM_Emergency.label>紧急救援</TM_Emergency.label>
+  <TM_EmotionBrand.description>可将情绪烙印铭刻在另一名角色身上，改善其日常心情与抗压能力。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_EmotionBrand.description>
+  <TM_EmotionBrand.label>烙印：情绪</TM_EmotionBrand.label>
+  <TM_Empathy.description>共情者能够感同身受地体会周围之人的喜怒哀乐，并与之产生情绪共鸣——既能借此洞悉他人的感受，也能将自身的心绪投射出去。在奥术力量的增幅下，这种天赋被进一步放大：身处共情者附近的角色会不时感染共情者散逸的情绪余波，无论喜忧。共情者自身心情越愉悦，周围角色获得正面共情心情的概率就越高。娴熟掌控共情之力可成为稳定全殖民地士气的利器，但一名未经训练又精神紧绷的共情者也可能令整座殖民地陷入绝望。</TM_Empathy.description>
+  <TM_Empathy.label>共情</TM_Empathy.label>
+  <TM_Encase.description>用一圈石墙将目标区域围困封锁，可有效分割并孤立战场区域。
+
+作用半径：3
+射程：50
+施放时间：1.5秒</TM_Encase.description>
+  <TM_Encase.label>石环禁锢</TM_Encase.label>
+  <TM_Encase_I.description>用一圈石墙将目标区域围困封锁，可有效分割并孤立战场区域。
+
+作用半径：4
+射程：55
+施放时间：1.3秒</TM_Encase_I.description>
+  <TM_Encase_I.label>石环禁锢 I</TM_Encase_I.label>
+  <TM_Encase_II.description>用一圈石墙将目标区域围困封锁，可有效分割并孤立战场区域。
+
+作用半径：5
+射程：60
+施放时间：1.1秒</TM_Encase_II.description>
+  <TM_Encase_II.label>石环禁锢 II</TM_Encase_II.label>
+  <TM_Encase_III.description>用一圈石墙将目标区域围困封锁，可有效分割并孤立战场区域。
+
+作用半径：6
+射程：65
+施放时间：1.0秒</TM_Encase_III.description>
+  <TM_Encase_III.label>石环禁锢 III</TM_Encase_III.label>
+  <TM_EnchantWeapon.description>为目标角色手持的近战武器施加元素附魔，赋予其特殊的元素属性：
+
+火焰附魔：造成额外灼烧伤害，并可能点燃目标。
+寒冰附魔：降低受击身体部位的机能效率。
+雷电附魔：有概率击晕敌人。
+暗影附魔：有概率致盲敌人。
+
+每把附魔武器都需要占用等同于施法消耗的法力上限来维持；可同时维持的武器附魔数量仅受附魔师的法力上限限制。
+
+仅当角色手持该附魔武器时附魔才会保持生效；若武器脱手掉落或切换为其他武器，附魔便会随之消散。武器附魔仅对近战武器有效。</TM_EnchantWeapon.description>
+  <TM_EnchantWeapon.label>武器附魔</TM_EnchantWeapon.label>
+  <TM_EnchantedAura.description>散发迷人的魔力光环，消融社交隔阂并改善社交互动与好感度。此为持续维持法术，会占用20点最大法力上限并降低30%法力回复速度。
+
+附魔生效期间再次使用此技能即可解除附魔。同一时间只能激活一种自身附魔形态。</TM_EnchantedAura.description>
+  <TM_EnchantedAura.label>附魔光环</TM_EnchantedAura.label>
+  <TM_EnchantedBody.description>幻化出额外的肢体以提升操作能力并加快攻击速度。这种骇人的异化外貌往往会令周围的人感到惊惧不安。此为持续维持法术，会占用20点最大法力上限并降低30%法力回复速度。
+
+附魔生效期间再次使用此技能即可解除附魔。同一时间只能激活一种自身附魔形态。
+
+*“附魔之躯”的所有技能强化同样适用于“附魔光环”。</TM_EnchantedBody.description>
+  <TM_EnchantedBody.label>附魔之躯</TM_EnchantedBody.label>
+  <TM_EnchanterStone.description>将原材料塑造成一件魔法饰品并为其灌注奥术属性。附魔师可制造任意数量的附魔师之石，但每存在一枚都会占用20点最大法力上限。
+
+装备该饰品的角色将获得其属性加成。附魔师之石使用独立的神器装备槽位。
+
+此技能需对石块、钢铁或白银等原材料施放——可用于炼制附魔师之石的完整材料列表请参阅技能强化说明。</TM_EnchanterStone.description>
+  <TM_EnchanterStone.label>附魔师之石</TM_EnchanterStone.label>
+  <TM_Enrage.description>对目标施加狂怒咒印，将其情绪（心情值）化作战斗狂怒的燃料；一旦情绪燃尽，咒印便会自行消退。心智防线脆弱的敌对目标会立即陷入狂暴自相残杀。
+
+处于激怒状态的角色移动速度、操作能力与疼痛抗性均得到提升，免疫受击硬直，并根据激怒严重度获得等比例的近战伤害加成（+20%至+50%近战伤害）。</TM_Enrage.description>
+  <TM_Enrage.label>激怒</TM_Enrage.label>
+  <TM_Explosion.description>比光明更幽暗的漆黑，披挂夜色的狂乱烈焰，以红魔一族之名，显现汝根源之崩坏吧！在终焉盛放的王国之中，将潜藏的力量根源召唤至吾面前——爆裂魔法！</TM_Explosion.description>
+  <TM_Explosion.label>爆裂魔法！</TM_Explosion.label>
+  <TM_FadeEmotions.description>消耗共情者与目标双方的心情值，抹除目标身上的负面记忆心情。消除第一条负面记忆固定消耗目标30点心情值；此后每额外消除一条负面记忆，都会继续消耗目标30点心情值。当目标的心情值低于30点或已无剩余负面记忆时效果结束。此能力对环境与处境造成的心情修正无效。</TM_FadeEmotions.description>
+  <TM_FadeEmotions.label>抚平情绪</TM_FadeEmotions.label>
+  <TM_FieldTraining.description>浪人没有专属职业战技，但将通用格斗技艺锤炼到了极致。
+
+大多数战士只把通用战技当作无需深造的辅助招式，而浪人却反其道而行之：通过倾注汗水与时间钻研这些基础武技，浪人能全方位提升几乎所有通用战技的功能性、威力与效率。
+
+详情请参阅技能强化说明。</TM_FieldTraining.description>
+  <TM_FieldTraining.label>实战锤炼</TM_FieldTraining.label>
+  <TM_FireSuppressionFlask.description>投掷一瓶装有强效阻燃液的药罐，迅速扑灭范围内的火焰。
+
+射程：20
+冷却时间：30秒
+作用半径：6</TM_FireSuppressionFlask.description>
+  <TM_FireSuppressionFlask.label>灭火药瓶</TM_FireSuppressionFlask.label>
+  <TM_FireSuppressionFlask_I.description>投掷一瓶装有强效阻燃液的药罐，迅速扑灭范围内的火焰。
+
+射程：25
+冷却时间：20秒
+作用半径：8</TM_FireSuppressionFlask_I.description>
+  <TM_FireSuppressionFlask_I.label>灭火药瓶</TM_FireSuppressionFlask_I.label>
+  <TM_FireSuppressionFlask_II.description>投掷一瓶装有强效阻燃液的药罐，迅速扑灭范围内的火焰。
+
+射程：30
+冷却时间：15秒
+作用半径：10</TM_FireSuppressionFlask_II.description>
+  <TM_FireSuppressionFlask_II.label>灭火药瓶</TM_FireSuppressionFlask_II.label>
+  <TM_FireSuppressionFlask_III.description>投掷一瓶装有强效阻燃液的药罐，迅速扑灭范围内的火焰。
+
+射程：34
+冷却时间：10秒
+作用半径：11</TM_FireSuppressionFlask_III.description>
+  <TM_FireSuppressionFlask_III.label>灭火药瓶</TM_FireSuppressionFlask_III.label>
+  <TM_FirstAid.description>得益于强化血清带来的基因改造，超级士兵能够主动凝聚体能，迅速包扎并处理自身伤口。自我急救无法修复缺失身体部位等重度残缺。</TM_FirstAid.description>
+  <TM_FirstAid.label>自我急救</TM_FirstAid.label>
+  <TM_FitnessBrand.description>可将体能烙印铭刻在另一名角色身上，强化其身体机能与运动表现。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_FitnessBrand.description>
+  <TM_FitnessBrand.label>烙印：体能</TM_FitnessBrand.label>
+  <TM_Golemancy.description>魔像术是通过铭刻符文与印记将魔力注入器物、并与施法者建立能量连结的技艺。这种魔力连结常用于驱动活化造物、转化能量或收集情报。
+
+魔像与魔像师结成配对后，双方的能力都会获得加成。每具魔像只能指派给一名角色，但同一名角色名下可指派多具魔像。魔像术的专精加成仅对已指派认主的魔像生效。
+
+完成相应研究后，即可在对应的工作台制作各类魔像。请在研究面板查看每种魔像所需的科技与工作台。</TM_Golemancy.description>
+  <TM_Golemancy.label>魔像术</TM_Golemancy.label>
+  <TM_GraveBlade.description>幽冥鬼刃破土而出，自墓穴深处刺击敌人。
+
+射程：35
+施放时间：1.6秒
+作用半径：3.0</TM_GraveBlade.description>
+  <TM_GraveBlade.label>墓穴之刃</TM_GraveBlade.label>
+  <TM_GraveBlade_I.description>幽冥鬼刃破土而出，自墓穴深处刺击敌人。
+
+射程：38
+施放时间：1.4秒
+作用半径：3.4</TM_GraveBlade_I.description>
+  <TM_GraveBlade_I.label>墓穴之刃 I</TM_GraveBlade_I.label>
+  <TM_GraveBlade_II.description>幽冥鬼刃破土而出，自墓穴深处刺击敌人。
+
+射程：41
+施放时间：1.2秒
+作用半径：3.8</TM_GraveBlade_II.description>
+  <TM_GraveBlade_II.label>墓穴之刃 II</TM_GraveBlade_II.label>
+  <TM_GraveBlade_III.description>幽冥鬼刃破土而出，自墓穴深处刺击敌人。
+
+射程：44
+施放时间：1秒
+作用半径：4.2</TM_GraveBlade_III.description>
+  <TM_GraveBlade_III.label>墓穴之刃 III</TM_GraveBlade_III.label>
+  <TM_GuardianSpirit.description>召唤一尊守护灵兽。守护灵兽会显化为拥有独特长处与技能的强力灵兽：
+
+灵熊——象征守护与坚毅；会对任何胆敢无视这头巨兽的敌人发出挑衅怒吼。
+
+灵獴——象征狡黠与敏捷；能够潜入灵界穿行，发动致命的暗影突袭。
+
+灵鸦——象征魔力与洞见；能够对敌人施加巫咒，并启迪宿主的智慧。
+
+守护灵兽的种类一旦确定便会保持固定，但可使用“缚灵卷轴”强行更换。</TM_GuardianSpirit.description>
+  <TM_GuardianSpirit.label>守护灵兽</TM_GuardianSpirit.label>
+  <TM_HarvestPassion.description>尝试从目标角色身上夺取一项工作兴趣火苗。施法者必须献祭自身当前激活的一项“灵感”才能启动此技能。一旦目标角色的娱乐值被彻底抽干，法术便会尝试将一项兴趣转移给施法者；在此期间每次判定也会消耗施法者自身的娱乐值。若在施法者娱乐值耗尽前仍未能成功转移兴趣，技能即告终止。法术生效期间，施法者与目标双方都会承受剧烈的精神创伤。夺取到的兴趣科目完全随机。</TM_HarvestPassion.description>
+  <TM_HarvestPassion.label>汲取热忱</TM_HarvestPassion.label>
+  <TM_HeatShield.description>为友军施加隔热屏障，提供75%额外热能伤害防护并防止起火燃烧。最多作用于6名目标，持续约30秒。</TM_HeatShield.description>
+  <TM_HeatShield.label>隔热护盾</TM_HeatShield.label>
+  <TM_HerbalBliss.description>施用边缘世界最危险的药物之一——其凶名恐怕仅次于路西法合剂。“极乐药剂”令服用者沉浸在飘飘欲仙的极乐之中，足以麻痹几乎一切负面情绪与肉体痛苦。药剂师可用当地植物提取物与草药巧妙调配此药。正如“无知即极乐”这句谚语所言，药效持续期间服用者不仅技能经验获取受到严重抑制，还会缓慢遗忘已习得的各项技能。
+
+*当附近有角色心情低于5%时，此技能可自动施放。</TM_HerbalBliss.description>
+  <TM_HerbalBliss.label>极乐药剂</TM_HerbalBliss.label>
+  <TM_HerbalClarity.description>施用一剂帮助服用者敞开身心接纳奥术能量的秘药。法力回复速度最高提升300%，心灵敏感度最高提升50%，但会降低精神稳定性。“澄明药剂”药效可持续数日，强度随时间逐步衰减。一旦遭遇法力枯竭等异常事件，服用此药对法师而言极度危险甚至可能致命——请谨慎使用。
+
+*当附近有法师法力低于20点时，此技能可自动施放。</TM_HerbalClarity.description>
+  <TM_HerbalClarity.label>澄明药剂</TM_HerbalClarity.label>
+  <TM_Herbalist.description>草药学训练使药剂师能够辨识并高效采集调配各类秘药所需的草本原料。</TM_Herbalist.description>
+  <TM_Herbalist.label>草药学</TM_Herbalist.label>
+  <TM_Hex.description>巫咒 (I) —— 对范围内的角色施加巫咒，后续可对受咒目标触发多种附属咒术效果。6游戏小时后消退。
+
+最大目标数：4
+作用半径：3
+射程：36
+施放时间：1秒</TM_Hex.description>
+  <TM_Hex.label>巫咒</TM_Hex.label>
+  <TM_Hex_CriticalFail.description>对所有身中巫咒的目标施加短暂的厄运诅咒，使其遭遇极度霉运与失误。</TM_Hex_CriticalFail.description>
+  <TM_Hex_CriticalFail.label>厄运失手（巫咒）</TM_Hex_CriticalFail.label>
+  <TM_Hex_I.description>巫咒 (II) —— 对范围内的角色施加巫咒，后续可对受咒目标触发多种附属咒术效果。6游戏小时后消退。
+
+最大目标数：5
+作用半径：3
+射程：40
+施放时间：0.8秒</TM_Hex_I.description>
+  <TM_Hex_I.label>巫咒</TM_Hex_I.label>
+  <TM_Hex_II.description>巫咒 (III) —— 对范围内的角色施加巫咒，后续可对受咒目标触发多种附属咒术效果。6游戏小时后消退。
+
+最大目标数：5
+作用半径：4
+射程：43
+施放时间：0.7秒</TM_Hex_II.description>
+  <TM_Hex_II.label>巫咒</TM_Hex_II.label>
+  <TM_Hex_III.description>巫咒 (IV) —— 对范围内的角色施加巫咒，后续可对受咒目标触发多种附属咒术效果。6游戏小时后消退。
+
+最大目标数：6
+作用半径：4
+射程：45
+施放时间：0.6秒</TM_Hex_III.description>
+  <TM_Hex_III.label>巫咒</TM_Hex_III.label>
+  <TM_Hex_MentalAssault.description>令所有身中巫咒的目标遭受剧烈乃至足以压垮理智的情绪冲击。</TM_Hex_MentalAssault.description>
+  <TM_Hex_MentalAssault.label>精神冲击（巫咒）</TM_Hex_MentalAssault.label>
+  <TM_Hex_Pain.description>令所有身中巫咒的目标承受剧烈痛楚。</TM_Hex_Pain.description>
+  <TM_Hex_Pain.label>剧痛折磨（巫咒）</TM_Hex_Pain.label>
+  <TM_HoldTheLine.description>向周围所有友军下达死守阵线的命令。受影响的角色获得伤害抗性、疼痛耐受、精神稳定性与射速加成，但移动速度降低。
+
+冷却时间：200秒
+最大目标数：7
+范围：10
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_HoldTheLine.description>
+  <TM_HoldTheLine.label>坚守阵线！</TM_HoldTheLine.label>
+  <TM_HoldTheLine_I.description>向周围所有友军下达死守阵线的命令。受影响的角色获得伤害抗性、疼痛耐受、精神稳定性与射速加成，但移动速度降低。
+
+冷却时间：180秒
+最大目标数：8
+范围：12
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_HoldTheLine_I.description>
+  <TM_HoldTheLine_I.label>坚守阵线！</TM_HoldTheLine_I.label>
+  <TM_HoldTheLine_II.description>向周围所有友军下达死守阵线的命令。受影响的角色获得伤害抗性、疼痛耐受、精神稳定性与射速加成，但移动速度降低。
+
+冷却时间：160秒
+最大目标数：9
+范围：14
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_HoldTheLine_II.description>
+  <TM_HoldTheLine_II.label>坚守阵线！</TM_HoldTheLine_II.label>
+  <TM_HoldTheLine_III.description>向周围所有友军下达死守阵线的命令。受影响的角色获得伤害抗性、疼痛耐受、精神稳定性与射速加成，但移动速度降低。
+
+冷却时间：150秒
+最大目标数：10
+范围：15
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_HoldTheLine_III.description>
+  <TM_HoldTheLine_III.label>坚守阵线！</TM_HoldTheLine_III.label>
+  <TM_Ignite.description>在焦点处汇聚惊人的高热并骤然释放。迸发的热浪可点燃附近生物，且必定引燃尸体；在封闭房间内施放时还会令室温急剧升高。</TM_Ignite.description>
+  <TM_Ignite.label>引燃术</TM_Ignite.label>
+  <TM_IgniteBlood.description>以猛烈的爆燃烈焰引燃并焚烧暴露在外的血迹，火焰还会沿附近的血迹继续蔓延。</TM_IgniteBlood.description>
+  <TM_IgniteBlood.label>引燃血液</TM_IgniteBlood.label>
+  <TM_IncitePassion.description>将施法者自身的一项工作兴趣火苗转移给目标角色。此技能必定成功，奴隶无法使用。右键点击技能图标可指定要转移的兴趣科目；若未指定，则随机转移一项兴趣。</TM_IncitePassion.description>
+  <TM_IncitePassion.label>激发热忱</TM_IncitePassion.label>
+  <TM_Invisibility.description>隐身20秒。任何直接攻击或明显交互动作都会立即破除隐身。施放瞬间会清除所有敌人对施法者的索敌锁定。</TM_Invisibility.description>
+  <TM_Invisibility.label>隐身术</TM_Invisibility.label>
+  <TM_Legion.description>复制另一名战士的一项战技。被复制技能的所有加成与限制条件均照常适用。同一时间只能储存一项复制技能。</TM_Legion.description>
+  <TM_Legion.label>百战摹仿</TM_Legion.label>
+  <TM_LifeSteal.description>在近战攻击命中敌人时汲取其灵能，为死亡骑士恢复生命值与能量。</TM_LifeSteal.description>
+  <TM_LifeSteal.label>生命汲取</TM_LifeSteal.label>
+  <TM_LightBurst.description>迸发刺眼强光，致盲并扰乱范围内的角色。陷入迷乱的角色将无法分辨敌我，可能会向身旁的友军开火。此技能受储存光能的强化。</TM_LightBurst.description>
+  <TM_LightBurst.label>强光爆裂</TM_LightBurst.label>
+  <TM_LightLance.description>将光芒聚焦为一道炽烈光束，灼烧路径上的一切目标。此技能受储存光能的强化。</TM_LightLance.description>
+  <TM_LightLance.label>光之枪</TM_LightLance.label>
+  <TM_LightSkip.description>施法者驾驭光波实现近乎瞬时的空间跃迁。施法者所在格与目标落点均不得位于屋顶之下。</TM_LightSkip.description>
+  <TM_LightSkip.label>光跃</TM_LightSkip.label>
+  <TM_LightSkipGlobal.description>施法者与周围5格半径内的所有友军驾驭光波跨越世界地图（最远300世界地格），直接传送至另一张已激活的地图，或在目的地组建远行队。位于屋顶下的角色不会被传送。</TM_LightSkipGlobal.description>
+  <TM_LightSkipGlobal.label>远距光跃</TM_LightSkipGlobal.label>
+  <TM_LightSkipMass.description>施法者与周围5格半径内的所有友军驾驭光波实现近乎瞬时的群体跃迁。位于屋顶下的角色不会被传送。</TM_LightSkipMass.description>
+  <TM_LightSkipMass.label>群体光跃</TM_LightSkipMass.label>
+  <TM_LightningTrap.description>将狂暴的雷元素封入硬化的奥术外壳中布设为陷阱。触发法术的奥术丝线向四周延展，一旦被敌人触动便会立即引爆。陷阱可持续存在直至触发，但每名法师同时只能维持一处雷电陷阱。</TM_LightningTrap.description>
+  <TM_LightningTrap.label>雷电陷阱</TM_LightningTrap.label>
+  <TM_LivingWall.description>将意志注入墙体使其附魔活化，具备半自主意识。活化墙体会痛击进入触及范围的敌人，并在受损时自我修复。寄宿于墙内的活化灵体可在任意正交相邻的墙体格之间游走，整段相连的墙体都是它躯体的延伸，并会自动移向距离最近敌人最近的那格墙体；但它无法跨越断开的墙体。无论相连墙体有多庞大，每名施法者同时只能维持一处活化墙体，而同一段墙体中可共存多个活化墙体。</TM_LivingWall.description>
+  <TM_LivingWall.label>活化墙体</TM_LivingWall.label>
+  <TM_MageLight.description>凝聚一颗驱散黑暗的小型光球，始终环绕在施法法师身旁。维持此法术需占用10点法力上限并降低5%法力回复速度。
+
+法师之光提供20%视力加成；仅施法者本人享受该加成。
+
+对施法者自身再次使用此技能即可驱散法师之光。</TM_MageLight.description>
+  <TM_MageLight.label>法师之光</TM_MageLight.label>
+  <TM_MagicWardrobe.description>将身上穿戴的所有衣物收纳进次元口袋的便捷法术。再次使用时，会换上口袋中封存的套装，并将当前穿戴的衣物存入其中。适用于所有衣物护甲，但不影响武器或手持物品，非常适合存放备用服装或在工作服与战甲之间一键换装。</TM_MagicWardrobe.description>
+  <TM_MagicWardrobe.label>魔法衣橱</TM_MagicWardrobe.label>
+  <TM_MechaniteReprogramming.description>重编程宿主体内的纤维机械虫或感官机械虫，使其与宿主的生理系统协调运作，从而大幅减轻机械虫活跃期间对宿主造成的身体负担与痛楚。</TM_MechaniteReprogramming.description>
+  <TM_MechaniteReprogramming.label>重编程机械虫</TM_MechaniteReprogramming.label>
+  <TM_MedicalSupply.description>补充战地医官的随身医疗补给。
+
+战地医官会消耗目标物资堆中的一份医药品，将其转化为施展各项医官技能所需的个人医疗补给。
+
+获得的补给量等于该医药品医疗效力的平方乘以20：
+医药 —— 20点医疗补给
+草药 —— 4.9点医疗补给
+闪耀世界医药 —— 51.2点医疗补给
+
+经过训练后，战地医官还能将剩余的医疗补给重新打包还原为普通医药。</TM_MedicalSupply.description>
+  <TM_MedicalSupply.label>补充医疗物资</TM_MedicalSupply.label>
+  <TM_Medigel.description>在目标的伤口上涂抹愈合凝胶，加速伤势恢复并抵御感染。伤口将随时间缓慢愈合，同时医疗凝胶还能略微减轻伤口疼痛。</TM_Medigel.description>
+  <TM_Medigel.label>医疗凝胶</TM_Medigel.label>
+  <TM_Meditate.description>冥想可恢复武僧的生命本源，是保持充沛真气的关键法门。
+
+唯有先涤除身心疾患，冥想方能凝聚真气。若武僧身染伤病（外伤、疾病、心情低落或药物成瘾），冥想会优先引导真气祛除这些负面状态——净化疾患只能在冥想入定状态下进行。</TM_Meditate.description>
+  <TM_Meditate.label>冥想</TM_Meditate.label>
+  <TM_Meteor.description>从大气层与外太空中聚拢岩石、尘埃与碎块凝成一颗陨石，由大地法师引导其坠落，将目标区域彻底掩埋。
+
+陨石核心必定由高价值矿石构成。
+
+作用半径：2
+施放时间：5秒</TM_Meteor.description>
+  <TM_Meteor.label>陨星术</TM_Meteor.label>
+  <TM_Meteor_I.description>从大气层与外太空中聚拢岩石、尘埃与碎块凝成一颗陨石，由大地法师引导其坠落，将目标区域彻底掩埋。
+
+陨石核心必定由高价值矿石构成。
+
+作用半径：3
+施放时间：4.6秒</TM_Meteor_I.description>
+  <TM_Meteor_I.label>陨星术 I</TM_Meteor_I.label>
+  <TM_Meteor_II.description>从大气层与外太空中聚拢岩石、尘埃与碎块凝成一颗陨石，由大地法师引导其坠落，将目标区域彻底掩埋。
+
+陨石核心必定由高价值矿石构成。
+
+作用半径：4
+施放时间：4.2秒</TM_Meteor_II.description>
+  <TM_Meteor_II.label>陨星术 II</TM_Meteor_II.label>
+  <TM_Meteor_III.description>从大气层与外太空中聚拢岩石、尘埃与碎块凝成一颗陨石，由大地法师引导其坠落，将目标区域彻底掩埋。
+
+陨石核心必定由高价值矿石构成。
+
+作用半径：5
+施放时间：3.8秒</TM_Meteor_III.description>
+  <TM_Meteor_III.label>陨星术 III</TM_Meteor_III.label>
+  <TM_Mimic.description>无面者从另一名法师或战士身上随机复制一项技能。同一时间只能储存一项复制技能；施放后该技能仍会保留，再次使用“模仿”将替换为新的技能。</TM_Mimic.description>
+  <TM_Mimic.label>模仿</TM_Mimic.label>
+  <TM_MindKiller.description>发出一声共情尖啸，将汹涌澎湃的情绪洪流灌入周围所有角色脑海。不同生物的反应各异，但绝大多数活体生灵都难以承受如此猛烈的情绪冲击，敌对角色甚至可能当场狂暴失控。受影响角色原本的心情值越高，引爆的情绪能量就越强烈。未升级强化前，此技能也会波及附近的友军。</TM_MindKiller.description>
+  <TM_MindKiller.label>心灵粉碎</TM_MindKiller.label>
+  <TM_MindOverBody.description>强化武僧对肉体机能的掌控力，并提高对身心双重压力的韧性。穿戴护甲的重量（千克）越重，此技能提供的伤害减免就越低。
+
+“心胜于物”是一项被动增益，可全面提升意识、移动速度、操作能力、近战命中率、近战闪避率、护甲穿透、精神崩溃阈值以及疼痛阈值。</TM_MindOverBody.description>
+  <TM_MindOverBody.label>心胜于物</TM_MindOverBody.label>
+  <TM_Mk203GL.description>使用Mk203下挂榴弹发射器发射一枚高爆榴弹。</TM_Mk203GL.description>
+  <TM_Mk203GL.label>Mk203下挂榴弹发射器</TM_Mk203GL.label>
+  <TM_MoveOut.description>向周围所有友军下达全速开拔的命令。受影响的角色将立即获得大幅移动速度加成并免疫硬直与眩晕；命令效果结束时移动速度会短暂下降，以便恢复体能。
+
+冷却时间：120秒
+最大目标数：10
+范围：14
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_MoveOut.description>
+  <TM_MoveOut.label>全速前进！</TM_MoveOut.label>
+  <TM_MoveOut_I.description>向周围所有友军下达全速开拔的命令。受影响的角色将立即获得大幅移动速度加成并免疫硬直与眩晕；命令效果结束时移动速度会短暂下降，以便恢复体能。
+
+冷却时间：110秒
+最大目标数：12
+范围：16
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_MoveOut_I.description>
+  <TM_MoveOut_I.label>全速前进！</TM_MoveOut_I.label>
+  <TM_MoveOut_II.description>向周围所有友军下达全速开拔的命令。受影响的角色将立即获得大幅移动速度加成并免疫硬直与眩晕；命令效果结束时移动速度会短暂下降，以便恢复体能。
+
+冷却时间：100秒
+最大目标数：14
+范围：18
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_MoveOut_II.description>
+  <TM_MoveOut_II.label>全速前进！</TM_MoveOut_II.label>
+  <TM_MoveOut_III.description>向周围所有友军下达全速开拔的命令。受影响的角色将立即获得大幅移动速度加成并免疫硬直与眩晕；命令效果结束时移动速度会短暂下降，以便恢复体能。
+
+冷却时间：90秒
+最大目标数：15
+范围：20
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_MoveOut_III.description>
+  <TM_MoveOut_III.label>全速前进！</TM_MoveOut_III.label>
+  <TM_NanoStimulant.description>注射一剂纳米机器人药剂，暂时强化使用者的各项战斗能力。这种兴奋剂由科技法师针对自身独特的生理与基因结构专门合成，不会产生化学成瘾，但对其他任何人都有害。
+
+纳米机器人由体内的法力与体能供能，因此会迅速引发疲劳。
+
+药效燃尽时，纳米机器人会聚合成人工血小板烧灼止血，甚至愈合细小伤口。但使用纳米兴奋剂也会加速体内任何现有疾病或感染的恶化。</TM_NanoStimulant.description>
+  <TM_NanoStimulant.label>纳米兴奋剂</TM_NanoStimulant.label>
+  <TM_Nightshade.description>在武器或弹药上涂抹龙葵剧毒。每次攻击都会附加一定量的龙葵毒素（远程攻击涂毒效率为近战攻击的40%）。中毒者会出现幻觉与呼吸急促，若毒性累积至重度还会造成内脏器官损伤。
+
+维持此技能需占用30点体力上限，并降低50%体力回复速度。</TM_Nightshade.description>
+  <TM_Nightshade.label>龙葵剧毒</TM_Nightshade.label>
+  <TM_OrbitalStrike.description>骇入轨道轰炸卫星网络并输入目标打击坐标。科技法师利用随机变幻的奥术特征码掩盖行踪，得以持续操纵高阶天基武器系统而不被识别封锁。
+
+射程：70
+预热时间：3秒
+爆炸半径：2.5</TM_OrbitalStrike.description>
+  <TM_OrbitalStrike.label>轨道打击</TM_OrbitalStrike.label>
+  <TM_OrbitalStrike_I.description>骇入轨道轰炸卫星网络并输入目标打击坐标。科技法师利用随机变幻的奥术特征码掩盖行踪，得以持续操纵高阶天基武器系统而不被识别封锁。
+
+射程：80
+预热时间：2.1秒
+爆炸半径：4.2</TM_OrbitalStrike_I.description>
+  <TM_OrbitalStrike_I.label>轨道打击 I</TM_OrbitalStrike_I.label>
+  <TM_OrbitalStrike_II.description>骇入轨道轰炸卫星网络并输入目标打击坐标。科技法师利用随机变幻的奥术特征码掩盖行踪，得以持续操纵高阶天基武器系统而不被识别封锁。
+
+射程：90
+预热时间：1.8秒
+爆炸半径：5.0</TM_OrbitalStrike_II.description>
+  <TM_OrbitalStrike_II.label>轨道打击 II</TM_OrbitalStrike_II.label>
+  <TM_OrbitalStrike_III.description>骇入轨道轰炸卫星网络并输入目标打击坐标。科技法师利用随机变幻的奥术特征码掩盖行踪，得以持续操纵高阶天基武器系统而不被识别封锁。
+
+射程：100
+预热时间：1.6秒
+爆炸半径：5.6</TM_OrbitalStrike_III.description>
+  <TM_OrbitalStrike_III.label>轨道打击 III</TM_OrbitalStrike_III.label>
+  <TM_Overdrive.description>向目标机械、电力或人工智能系统注入合成纳米机器人，强行驱动系统突破常规极限运行。超载期间会周期性对目标系统造成损耗伤害。
+
+适用目标：发电机、炮塔、机器人、仿生人及机械族。</TM_Overdrive.description>
+  <TM_Overdrive.label>超载</TM_Overdrive.label>
+  <TM_P_RayofHope.description>在施法者周围展开希望光环，周期性为一名友军施加增益。
+
+希望之光：辅助劳作者的奥术增幅，提升其身体机能与心情。
+
+触发间隔：	80-90秒
+持续时间：	200-223秒
+操作、移动：	+15%
+心情提升：	+3
+
+维持此光环需占用40点法力上限并降低30%法力回复速度；再次施放即可关闭。每次为友军施加增益时施法者都会获得经验值。</TM_P_RayofHope.description>
+  <TM_P_RayofHope.label>希望之光</TM_P_RayofHope.label>
+  <TM_P_RayofHope_I.description>在施法者周围展开希望光环，周期性为一名友军施加增益。
+
+希望之光：辅助劳作者的奥术增幅，提升其身体机能与心情。
+
+触发间隔：	80-90秒
+持续时间：	200-223秒
+操作、移动：	+18%
+心情提升：	+4
+
+维持此光环需占用40点法力上限并降低30%法力回复速度；再次施放即可关闭。每次为友军施加增益时施法者都会获得经验值。</TM_P_RayofHope_I.description>
+  <TM_P_RayofHope_I.label>希望之光</TM_P_RayofHope_I.label>
+  <TM_P_RayofHope_II.description>在施法者周围展开希望光环，周期性为一名友军施加增益。
+
+希望之光：辅助劳作者的奥术增幅，提升其身体机能与心情。
+
+触发间隔：	80-90秒
+持续时间：	500-600秒
+操作、移动：	+20%
+心情提升：	+5
+
+维持此光环需占用40点法力上限并降低30%法力回复速度；再次施放即可关闭。每次为友军施加增益时施法者都会获得经验值。</TM_P_RayofHope_II.description>
+  <TM_P_RayofHope_II.label>希望之光</TM_P_RayofHope_II.label>
+  <TM_P_RayofHope_III.description>在施法者周围展开希望光环，周期性为一名友军施加增益。
+
+希望之光：辅助劳作者的奥术增幅，提升其身体机能与心情。
+
+触发间隔：	80-90秒
+持续时间：	500-600秒
+操作、移动：	+22%
+心情提升：	+5
+
+维持此光环需占用40点法力上限并降低30%法力回复速度；再次施放即可关闭。每次为友军施加增益时施法者都会获得经验值。</TM_P_RayofHope_III.description>
+  <TM_P_RayofHope_III.label>希望之光</TM_P_RayofHope_III.label>
+  <TM_PistolSpec.description>武器专精：手枪
+
+全方位强化手枪的各项性能：精度、伤害、射击间隔、连发数、射程等。
+当超级士兵装备所属专精类别的武器时，武器专精会自动生效，受专精强化的武器名称后方会带有“++”标记。
+
+装备专精手枪的超级士兵还将获得独特的“莫桑比克双连击”天赋：射击后偶尔会无视冷却立即补射一轮，触发时消耗少量体力。</TM_PistolSpec.description>
+  <TM_PistolSpec.label>手枪专精</TM_PistolSpec.label>
+  <TM_PistolWhip.description>用手枪握把充当钝器突然猛砸敌人；命中后会击晕目标使其短暂恍惚，甚至可能打落其手中的武器。</TM_PistolWhip.description>
+  <TM_PistolWhip.label>枪托猛击</TM_PistolWhip.label>
+  <TM_PoisonFlask.description>投掷一瓶剧毒药剂，碎裂后爆散为浓密的毒雾。毒雾会在原地弥漫一段时间后消散；任何吸入毒气的人都会遭受咽喉与肺部的腐蚀伤害。</TM_PoisonFlask.description>
+  <TM_PoisonFlask.label>毒雾药瓶</TM_PoisonFlask.label>
+  <TM_Polymorph.description>将目标区域内的角色变形为随机野兽。被变形的生物仍保留一丝自我意识，足以认识到自身处境并因此暴怒。被变形的友军仍可征召指挥，但在无明确指令时可能表现出动物习性。
+
+可对友军施放变形术，但大多数人都会对此极为不满。附魔师无法用此法术变形自己。
+
+对已处于变形状态的生物再次施放“变形术”即可解除变形；若变形兽躯死亡，变形咒也会随之破除——友军与中立者的兽躯死亡后会恢复人形，但若被变形的敌人死亡，该变形将永久固化。
+
+变形期间原有的伤口会被暂时遮蔽，且在兽躯形态下新受的一切伤势都会在变形结束时烟消云散。
+
+最大目标数：4
+作用半径：3
+射程：36
+施放时间：3秒</TM_Polymorph.description>
+  <TM_Polymorph.label>变形术</TM_Polymorph.label>
+  <TM_Polymorph_I.description>将目标区域内的角色变形为随机野兽。被变形的生物仍保留一丝自我意识，足以认识到自身处境并因此暴怒。被变形的友军仍可征召指挥，但在无明确指令时仍会表现出动物习性。
+
+可对友军施放变形术，但大多数人都会对此极为不满。附魔师无法用此法术变形自己。
+
+对已处于变形状态的生物再次施放“变形术”即可解除变形；若变形兽躯死亡，变形咒也会随之破除——友军与中立者的兽躯死亡后会恢复人形，但若被变形的敌人死亡，该变形将永久固化。
+
+变形期间原有的伤口会被暂时遮蔽，且在兽躯形态下新受的一切伤势都会在变形结束时烟消云散。
+
+最大目标数：5
+作用半径：3
+射程：38
+施放时间：2.8秒</TM_Polymorph_I.description>
+  <TM_Polymorph_I.label>变形术 (I)</TM_Polymorph_I.label>
+  <TM_Polymorph_II.description>将目标区域内的角色变形为随机野兽。被变形的生物仍保留一丝自我意识，足以认识到自身处境并因此暴怒。被变形的友军仍可征召指挥，但在无明确指令时仍会表现出动物习性。
+
+可对友军施放变形术，但大多数人都会对此极为不满。附魔师无法用此法术变形自己。
+
+对已处于变形状态的生物再次施放“变形术”即可解除变形；若变形兽躯死亡，变形咒也会随之破除——友军与中立者的兽躯死亡后会恢复人形，但若被变形的敌人死亡，该变形将永久固化。
+
+变形期间原有的伤口会被暂时遮蔽，且在兽躯形态下新受的一切伤势都会在变形结束时烟消云散。
+
+最大目标数：5
+作用半径：4
+射程：40
+施放时间：2.6秒</TM_Polymorph_II.description>
+  <TM_Polymorph_II.label>变形术 (II)</TM_Polymorph_II.label>
+  <TM_Polymorph_III.description>将目标区域内的角色变形为随机野兽。被变形的生物仍保留一丝自我意识，足以认识到自身处境并因此暴怒。被变形的友军仍可征召指挥，但在无明确指令时仍会表现出动物习性。
+
+可对友军施放变形术，但大多数人都会对此极为不满。附魔师无法用此法术变形自己。
+
+对已处于变形状态的生物再次施放“变形术”即可解除变形；若变形兽躯死亡，变形咒也会随之破除——友军与中立者的兽躯死亡后会恢复人形，但若被变形的敌人死亡，该变形将永久固化。
+
+变形期间原有的伤口会被暂时遮蔽，且在兽躯形态下新受的一切伤势都会在变形结束时烟消云散。
+
+最大目标数：6
+作用半径：4
+射程：42
+施放时间：2.4秒</TM_Polymorph_III.description>
+  <TM_Polymorph_III.label>变形术</TM_Polymorph_III.label>
+  <TM_PommelStrike.description>非致命的近战重击，造成轻微伤害并在短时间内击晕目标。
+
+此技能可直接将目标角色击倒失去行动能力；目标当前承受的疼痛越高，被直接击倒（而非仅眩晕）的概率就越高。
+
+开启自动施放时，仅当目标有80%及以上概率被此击直接放倒时才会自动触发。</TM_PommelStrike.description>
+  <TM_PommelStrike.label>剑柄重击</TM_PommelStrike.label>
+  <TM_Possess.description>如同提线木偶师一般，无面者巧妙结合心智与肢体诱导，在目标内心植入强烈的自我怀疑，进而通过心理暗示与精神胁迫操控目标的一举一动。
+
+除非目睹明显的异常举动，否则周围的敌人很难立刻察觉这种操控。一旦败露，中立与友好派系会将被操控角色发动的攻击视作你的敌对行为。
+
+仅能操控拥有类人心智、会产生自我怀疑的生物。</TM_Possess.description>
+  <TM_Possess.label>精神操控</TM_Possess.label>
+  <TM_Prediction.description>开启“预知”——全神贯注破译未来征兆的持续法术。预知包含两个层面：
+
+其一是超乎常理的自我警觉与直觉，使时间法师极难被击中受伤；但这也会分散时间法师的注意力，降低其动作敏捷度与速度。
+
+其二是对重大事件的预判：飞鸟的轨迹、扬起的尘烟、风中的低语都会在时间法师眼中凸显出来，交织成一幅预示可能未来的织锦。
+
+这两种预知都并非万无一失，但勤加修习可提高预测准确度，并减轻维持预知所需的精力损耗。
+
+维持此能力会降低50%法力回复速度。</TM_Prediction.description>
+  <TM_Prediction.label>预知</TM_Prediction.label>
+  <TM_ProtectionBrand.description>可将防护烙印铭刻在另一名角色身上，为其吸收来袭攻击。防护符文会周期性重新充能。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_ProtectionBrand.description>
+  <TM_ProtectionBrand.label>烙印：防护</TM_ProtectionBrand.label>
+  <TM_ProvisionerAura.description>开启或关闭军需官光环：改善周围友军的休息效率并减缓饥饿消耗。经升级强化后，还可自动修补装备、加快自然愈合速度并提升能量回复。维持此光环需要占用60点体力上限。</TM_ProvisionerAura.description>
+  <TM_ProvisionerAura.label>军需官光环</TM_ProvisionerAura.label>
+  <TM_PsionicAugmentation.description>超能之力是精神能量以动能或势能形式在物质界的具现。超能者最拿手的运用方式便是将这股能量贯注全身，强化一举一动的爆发力。
+
+训练有素的超能者将超能之力与肉体力量融会贯通，足以展现惊世骇俗的身体壮举。无论在战斗内外，超能强化都已化作本能自然运转。</TM_PsionicAugmentation.description>
+  <TM_PsionicAugmentation.label>超能强化</TM_PsionicAugmentation.label>
+  <TM_PsionicBarrier.description>超能者在自身周围小范围内张开一道排斥动能的精神屏障。维持屏障需要全神贯注，生效期间超能者无法执行任何其他动作。
+
+升级此技能需要2点技能点。</TM_PsionicBarrier.description>
+  <TM_PsionicBarrier.label>超能屏障</TM_PsionicBarrier.label>
+  <TM_PsionicBarrier_Projected.description>超能者张开一道排斥小范围内动能冲击的精神屏障。维持屏障需要全神贯注，生效期间超能者无法执行任何其他动作。
+
+此屏障可远程投射展开在指定位置。</TM_PsionicBarrier_Projected.description>
+  <TM_PsionicBarrier_Projected.label>超能屏障</TM_PsionicBarrier_Projected.label>
+  <TM_PsionicBlast.description>投射极不稳定的超能能量弹，撞击实体目标时引发小型爆炸。根据超能者当前可用的超能能量，单次最多可连发五枚能量弹。
+
+施放时间：	2秒
+冷却时间：	12秒
+射程：		28</TM_PsionicBlast.description>
+  <TM_PsionicBlast.label>超能冲击</TM_PsionicBlast.label>
+  <TM_PsionicBlast_I.description>投射极不稳定的超能能量弹，撞击实体目标时引发小型爆炸。根据超能者当前可用的超能能量，单次最多可连发五枚能量弹。
+
+施放时间：	1.6秒
+冷却时间：	10秒
+射程：		34</TM_PsionicBlast_I.description>
+  <TM_PsionicBlast_I.label>超能冲击 I</TM_PsionicBlast_I.label>
+  <TM_PsionicBlast_II.description>投射极不稳定的超能能量弹，撞击实体目标时引发小型爆炸。根据超能者当前可用的超能能量，单次最多可连发五枚能量弹。
+
+施放时间：	1.2秒
+冷却时间：	8秒
+射程：		40</TM_PsionicBlast_II.description>
+  <TM_PsionicBlast_II.label>超能冲击 II</TM_PsionicBlast_II.label>
+  <TM_PsionicBlast_III.description>投射极不稳定的超能能量弹，撞击实体目标时引发小型爆炸。根据超能者当前可用的超能能量，单次最多可连发五枚能量弹。
+
+施放时间：	0.8秒
+冷却时间：	6秒
+射程：		46</TM_PsionicBlast_III.description>
+  <TM_PsionicBlast_III.label>超能冲击 III</TM_PsionicBlast_III.label>
+  <TM_PsionicDash.description>超能者将澎湃的能量灌注全身，以此推动自己爆发式高速突进。踏出的每一步都会向四周震荡出能量冲击波。</TM_PsionicDash.description>
+  <TM_PsionicDash.label>超能突进</TM_PsionicDash.label>
+  <TM_PsionicStorm.description>超能者撤去一切精神枷锁，毫无保留地倾泻全部超能之力。由于攻势过于狂暴，此招会耗尽巨量能量，并令超能者在随后的虚弱期内暂时无法动用超能能量。</TM_PsionicStorm.description>
+  <TM_PsionicStorm.label>超能风暴</TM_PsionicStorm.label>
+  <TM_PsychicShock.description>术士放开一切心智屏障，向外投射一道势不可挡的心灵能量波。卷入波纹的所有角色都会遭到精神力量的狂轰滥炸，并在短暂瞬间屈服于术士的意志。
+
+术士会借由他人的心灵作为跳板继续传导这道心灵冲击波，同时试图摧毁任何被心灵能量触及的敌人心智。遭受此等精神重击的角色会陷入短暂迷乱；若术士自己被反射回来的心灵能量波及，同样可能陷入迷乱。“心灵震击”受术士自身心灵敏感度的加成，对心灵敏感度较低的目标则可能失效。</TM_PsychicShock.description>
+  <TM_PsychicShock.label>心灵震击</TM_PsychicShock.label>
+  <TM_Recall.description>将施法者回溯至先前记录的时间节点。未布设有效“时间印记”时无法使用。</TM_Recall.description>
+  <TM_Recall.label>时间回溯</TM_Recall.label>
+  <TM_Refraction.description>升起一道光之障壁，对穿过障壁的弹体施加光学干涉：敌方弹体可能偏离原定弹道，而友方弹体则可汲取部分光能折射生成一枚镜像复制弹体。光墙持续约25秒，或在光能提前耗尽时消散。此技能受储存光能的强化。</TM_Refraction.description>
+  <TM_Refraction.label>光线折射</TM_Refraction.label>
+  <TM_Rend.description>驱使受害者体内的鲜血剧烈排斥宿主，破开多处伤口喷涌而出，造成大出血。
+
+射程：35
+作用半径：3
+最大目标数：3
+冷却时间：40秒
+施放时间：1.5秒</TM_Rend.description>
+  <TM_Rend.label>撕裂血液</TM_Rend.label>
+  <TM_Rend_I.description>驱使受害者体内的鲜血剧烈排斥宿主，破开多处伤口喷涌而出，造成大出血。
+
+射程：38
+作用半径：4
+最大目标数：4
+冷却时间：30秒
+施放时间：1.3秒</TM_Rend_I.description>
+  <TM_Rend_I.label>撕裂血液 I</TM_Rend_I.label>
+  <TM_Rend_II.description>驱使受害者体内的鲜血剧烈排斥宿主，破开多处伤口喷涌而出，造成大出血。
+
+射程：41
+作用半径：4
+最大目标数：5
+冷却时间：20秒
+施放时间：1.1秒</TM_Rend_II.description>
+  <TM_Rend_II.label>撕裂血液 (II)</TM_Rend_II.label>
+  <TM_Rend_III.description>驱使受害者体内的鲜血剧烈排斥宿主，破开多处伤口喷涌而出，造成大出血。
+
+射程：44
+作用半径：5
+最大目标数：5
+冷却时间：10秒
+施放时间：1秒</TM_Rend_III.description>
+  <TM_Rend_III.label>撕裂血液</TM_Rend_III.label>
+  <TM_Repulsion.description>术士在目标格引爆一股强劲的斥力能量，将中心周围的所有生物猛力震飞。
+
+施放时间：1秒
+射程：40
+冷却时间：30秒
+作用半径：5</TM_Repulsion.description>
+  <TM_Repulsion.label>斥力冲击</TM_Repulsion.label>
+  <TM_Repulsion_I.description>术士在目标格引爆一股强劲的斥力能量，将中心周围的所有生物猛力震飞。
+
+施放时间：0.8秒
+射程：47
+冷却时间：25秒
+作用半径：6</TM_Repulsion_I.description>
+  <TM_Repulsion_I.label>斥力冲击</TM_Repulsion_I.label>
+  <TM_Repulsion_II.description>术士在目标格引爆一股强劲的斥力能量，将中心周围的所有生物猛力震飞。
+
+施放时间：0.6秒
+射程：54
+冷却时间：20秒
+作用半径：7</TM_Repulsion_II.description>
+  <TM_Repulsion_II.label>斥力冲击</TM_Repulsion_II.label>
+  <TM_Repulsion_III.description>术士在目标格引爆一股强劲的斥力能量，将中心周围的所有生物猛力震飞。
+
+施放时间：0.5秒
+射程：60
+冷却时间：15秒
+作用半径：8</TM_Repulsion_III.description>
+  <TM_Repulsion_III.label>斥力冲击</TM_Repulsion_III.label>
+  <TM_Reversal.description>在短暂时间内反转所有近战攻击与弹体攻击的动能并反弹回去。生效期间无面者不会受到此类攻击的任何伤害。直接作用于目标的法术与爆炸冲击无法被反转。</TM_Reversal.description>
+  <TM_Reversal.label>动能反转</TM_Reversal.label>
+  <TM_ReverseTime.description>逆转时间会在目标周围展开一片时间力场，使其中一切物质逆转其自然衰败进程。逆转时间远比加速时间更为艰难——不仅消耗更多能量，且每次只能作用于单一目标。
+
+对无生命物体施放时效果立即生效，可修复物品耐久并将材料还原至先前的完好状态，可用于复原腐烂食物、受损装备及死人衣物。
+
+活体组织会抗拒剧变，因此效果呈渐进式展现。受影响的活体角色移动速度与操作能力会暂时降低，同时生理年龄开始倒退。随着组织回溯至患病受伤前的状态，近期产生的伤口、疾病与衰老病症都会被一并抹除。
+
+警告：若以此法术逆转死亡复活亡者，时间法师与复生者双方都会遭受记忆与技能等级损失。
+
+“逆转时间”可用“加速时间”驱散或抵消。</TM_ReverseTime.description>
+  <TM_ReverseTime.label>逆转时间</TM_ReverseTime.label>
+  <TM_RifleSpec.description>武器专精：步枪
+
+全方位强化步枪的各项性能：精度、伤害、射击间隔、连发数、射程等。
+当超级士兵装备所属专精类别的武器时，武器专精会自动生效，受专精强化的武器名称后方会带有“++”标记。</TM_RifleSpec.description>
+  <TM_RifleSpec.label>步枪专精</TM_RifleSpec.label>
+  <TM_RuneCarving.description>符文雕镌是将魔力永久铭刻于器物之上的奥术工艺。自古以来，工匠便会在武器与防具上镌刻符文以赋予魔法属性；而魔像师更将这种精密技艺延伸至活体手术，利用符文强化特定身体部位的机能。虽然只有特定部位支持符文雕镌，但这些部位的任何天然或仿生变体均可强化。
+
+符文雕镌需在储存区备妥额外耗材：225个魔法原石、2瓶法力药剂以及1份医药。手术成功率取决于魔像师的手工、艺术及此技能的强化等级。由于符文雕镌属于外科手术，施法者必须启用医疗工作；若手工或艺术任一技能被禁用，雕镌将必定失败。
+
+若要铭刻符文，请选中目标角色并在“健康 -&gt; 手术”列表中添加对应的符文雕镌手术（须备齐全部材料后手术选项才会显示）。</TM_RuneCarving.description>
+  <TM_RuneCarving.label>符文雕镌</TM_RuneCarving.label>
+  <TM_Sabotage.description>强行篡改小范围内目标机械的安全保护机制、逻辑回路及其他可利用的子系统。破坏引发的后果包括：机械性能下降、暂时停机、启动自毁、灾难性故障，乃至敌我识别失灵。
+
+适用目标：蓄电池、发电机、炮塔、机器人、仿生人及机械族。</TM_Sabotage.description>
+  <TM_Sabotage.label>系统破坏</TM_Sabotage.label>
+  <TM_Scorn.description>魅魔激发体内的恶魔之力，半魔化为长有双翼的恶魔，腾空扑向远处目标，在黑暗狂怒的洪流中碾碎敌人。
+
+施展此技能后的短时间内，魅魔会维持半恶魔形态，获得身体机能提升与伤害吸收护盾。</TM_Scorn.description>
+  <TM_Scorn.label>恶魔蔑视</TM_Scorn.label>
+  <TM_Sentinel.description>塑造一尊石像哨卫镇守指定区域。哨卫平时保持石雕休眠状态，一旦有敌人踏入警戒范围，便会挣脱岩石外壳迎战来敌。
+
+对处于休眠状态的哨卫再次使用此技能即可将其解散。每维持一尊哨卫占用20点最大法力上限。
+
+*外观提示：石像哨卫面朝的方向始终背对施法者。</TM_Sentinel.description>
+  <TM_Sentinel.label>石像哨卫</TM_Sentinel.label>
+  <TM_ShadowBolt.description>发射一枚暗影箭。路径上被擦碰的任何生物都会受到暗影侵蚀；命中目标时，暗影能量将化作狂暴的黑暗冲击波炸裂。
+
+施放时间：2秒
+冷却时间：20秒
+射程：40</TM_ShadowBolt.description>
+  <TM_ShadowBolt.label>暗影箭</TM_ShadowBolt.label>
+  <TM_ShadowBolt_I.description>发射一枚暗影箭。路径上被擦碰的任何生物都会受到暗影侵蚀；命中目标时，暗影能量将化作狂暴的黑暗冲击波炸裂。
+
+施放时间：1.8秒
+冷却时间：18秒
+射程：45</TM_ShadowBolt_I.description>
+  <TM_ShadowBolt_I.label>暗影箭</TM_ShadowBolt_I.label>
+  <TM_ShadowBolt_II.description>发射一枚暗影箭。路径上被擦碰的任何生物都会受到暗影侵蚀；命中目标时，暗影能量将化作狂暴的黑暗冲击波炸裂。
+
+施放时间：1.6秒
+冷却时间：16秒
+射程：50</TM_ShadowBolt_II.description>
+  <TM_ShadowBolt_II.label>暗影箭</TM_ShadowBolt_II.label>
+  <TM_ShadowBolt_III.description>发射一枚暗影箭。路径上被擦碰的任何生物都会受到暗影侵蚀；命中目标时，暗影能量将化作狂暴的黑暗冲击波炸裂。
+
+施放时间：1.5秒
+冷却时间：15秒
+射程：55</TM_ShadowBolt_III.description>
+  <TM_ShadowBolt_III.label>暗影箭</TM_ShadowBolt_III.label>
+  <TM_ShadowCall.description>号令缔结了灵魂契约的宿主瞬间传送至你的身旁。</TM_ShadowCall.description>
+  <TM_ShadowCall.label>暗影召唤</TM_ShadowCall.label>
+  <TM_ShadowSlayer.description>老练的狙击手精通潜行与走位，深谙何时何地打出致命一击。
+
+“暗影猎杀者”光学迷彩场可提供长时间的隐身效果。与常规隐身技术不同，这种潜行力场高度依赖预测性光学伪装——当使用者做出急速或剧烈动作（如开火射击）时，隐身时间会迅速消耗。</TM_ShadowSlayer.description>
+  <TM_ShadowSlayer.label>暗影猎杀者</TM_ShadowSlayer.label>
+  <TM_ShadowStep.description>踏入暗影，瞬间跃迁至灵魂契约宿主所在的位置。</TM_ShadowStep.description>
+  <TM_ShadowStep.label>暗影步</TM_ShadowStep.label>
+  <TM_ShadowStrike.description>瞬间闪现至目标身后发动毁灭性的单体刺杀，并获得5秒疾速状态；5秒后攻击者会自动返回发起突袭的原地。此攻击有概率打出3倍伤害暴击——所持武器越重，暴击率越低；远程武器无法触发暴击。</TM_ShadowStrike.description>
+  <TM_ShadowStrike.label>暗影突袭</TM_ShadowStrike.label>
+  <TM_ShadowWalk.description>无声潜入暗影，瞬间在另一名角色的影子里现身。</TM_ShadowWalk.description>
+  <TM_ShadowWalk.label>暗影潜行</TM_ShadowWalk.label>
+  <TM_Shapeshift.description>幻形化作一头随机生物。附魔师仍保留自我意识并可受控行动。幻形期间承受的一切伤害都会在变形咒结束时消散；即便幻形兽躯阵亡，变形也只会提前解除，附魔师本体毫发无伤。
+
+不过幻形也并非毫无副作用：化作野兽会使附魔师继承动物的本能习性，若未下达明确指令，便会像寻常动物一样四处游荡或自行觅食活动。</TM_Shapeshift.description>
+  <TM_Shapeshift.label>幻形</TM_Shapeshift.label>
+  <TM_ShapeshiftDW.description>幻形化作一头恐狼。附魔师仍保留自我意识并可掌控绝大部分行动。幻形期间承受的一切伤害都会在变形咒结束时消散；即便恐狼形态阵亡，变形也只会提前解除，附魔师本体毫发无伤。
+
+不过幻形也并非毫无副作用：化作野兽会使附魔师继承动物的本能习性，若未下达明确指令，便会像寻常动物一样四处游荡或自行活动。
+
+恐狼是一种与魔力有着特殊连结的奇异魔兽。处于恐狼形态时，附魔师可释放少量魔力，令恐狼短暂穿梭于现实与虚相位面之间。</TM_ShapeshiftDW.description>
+  <TM_ShapeshiftDW.label>幻形：恐狼</TM_ShapeshiftDW.label>
+  <TM_ShatterSentinel.description>引爆该角色维持的所有石像哨卫，使其在猛烈的碎石喷发中炸裂。</TM_ShatterSentinel.description>
+  <TM_ShatterSentinel.label>碎裂哨卫</TM_ShatterSentinel.label>
+  <TM_ShieldOther.description>为目标施加持续60秒（或直至护盾破碎）的防护护盾。
+最多吸收80点伤害。
+施法者每升1级，护盾额外吸收0.5点伤害。</TM_ShieldOther.description>
+  <TM_ShieldOther.label>庇护他人</TM_ShieldOther.label>
+  <TM_ShotgunSpec.description>武器专精：霰弹枪
+
+全方位强化霰弹枪的各项性能：精度、伤害、射击间隔、连发数、射程等。
+当超级士兵装备所属专精类别的武器时，武器专精会自动生效，受专精强化的武器名称后方会带有“++”标记。</TM_ShotgunSpec.description>
+  <TM_ShotgunSpec.label>霰弹枪专精</TM_ShotgunSpec.label>
+  <TM_Shroud.description>黑暗帷幕是一袭由实质化的恶意与恐惧织就的披风，不断吞噬周围的能量。
+
+帷幕兼具多重攻防职能，是死亡骑士修行体系的核心：首先，它能提供全类型伤害减免，并小幅提升武器伤害；
+
+其次，它能在受击时凝实反击，对攻击者造成灵能伤害；
+
+最后，帷幕还能将飞近死亡骑士的远程弹体吞入虚空直接抹消（距离不足6格射出的弹体无法被抹消）。
+
+上述所有效果都会随憎恨值的累积而愈发强大，且必须保有足够的憎恨值才能正常运转。</TM_Shroud.description>
+  <TM_Shroud.label>黑暗帷幕</TM_Shroud.label>
+  <TM_SigilDrain.description>激活后反转所有生效中烙印的效果，使烙印加成不再赋予受印者，而是尽数汇入施法者自身。此状态会令受印者承受中度疼痛，并根据施法者维持的每道烙印为其提供强化。再次使用即可停止汲取。</TM_SigilDrain.description>
+  <TM_SigilDrain.label>符印汲取</TM_SigilDrain.label>
+  <TM_SigilSurge.description>激活后令所有生效中的烙印进入超载激涌状态，大幅放大烙印效果。此状态会令魔像师自身承受中度疼痛，并使每道烙印的能量消耗翻至三倍。再次使用即可停止激涌。</TM_SigilSurge.description>
+  <TM_SigilSurge.label>符印激涌</TM_SigilSurge.label>
+  <TM_SiphonBrand.description>可将虹吸烙印铭刻在另一名魔法师身上，周期性将其法力抽取引流给施法者。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_SiphonBrand.description>
+  <TM_SiphonBrand.label>烙印：虹吸</TM_SiphonBrand.label>
+  <TM_SnapFreeze.description>瞬间抽干焦点处几乎所有的热量，令范围内的活物骤然冰封。生物可能遭受冻伤，绝大多数植物则会当场冻死；在封闭房间内施放时还会令室温急剧骤降。</TM_SnapFreeze.description>
+  <TM_SnapFreeze.label>急冻术</TM_SnapFreeze.label>
+  <TM_SoL_CreateLight.description>指示光之灵照亮指定区域。维持照明期间光之灵的光能回复速度降低70%。对任意位置再次使用此技能即可熄灭光源。</TM_SoL_CreateLight.description>
+  <TM_SoL_CreateLight.label>创造光源</TM_SoL_CreateLight.label>
+  <TM_SoL_Equalize.description>平均分配光之灵与施法者双方储存的光能。</TM_SoL_Equalize.description>
+  <TM_SoL_Equalize.label>光能均衡</TM_SoL_Equalize.label>
+  <TM_SoothingBalm.description>将药剂师调配的舒缓药膏涂敷于开放性伤口，可抵御感染、促进凝血止血并减轻疼痛。可能伴随出现幻觉、欣快感与意识下降等副作用。</TM_SoothingBalm.description>
+  <TM_SoothingBalm.label>舒缓药膏</TM_SoothingBalm.label>
+  <TM_SoulBond.description>恶魔或身怀恶魔血脉者可与另一名角色缔结灵魂契约，由对方承载并供养这道契约。宿主灵魂源源不断地向魔裔输送能量，作为交换，宿主的一切负面情绪都会被极乐所冲刷抚平。灵魂契约还建立起空间纽带，使魔裔能够瞬间跃迁至宿主身旁或将宿主召至面前。
+
+魔裔随时可对当前宿主再次使用此技能以解除契约；与新目标缔结契约也会自动取消原有契约；任一方死亡或毁灭时契约同样终止。
+
+魅魔与术士缔结的灵魂契约性质截然不同——术士的契约侧重精神层面的共鸣互馈，而魅魔的契约则源于肉体层面的交融。每名魔裔同时只能维持一道契约；每名宿主最多可同时承载精神与肉体契约各一道。</TM_SoulBond.description>
+  <TM_SoulBond.label>灵魂契约</TM_SoulBond.label>
+  <TM_SpiritDrain.label>汲取灵能</TM_SpiritDrain.label>
+  <TM_SpiritOfLight.description>召唤一尊光之灵协助并守护施法者。维持此法术需占用60点法力上限并降低75%法力回复速度；再次使用即可解散光之灵。光之灵能够积蓄光能，并消耗光能自动执行以下援助行动：
+
+• 偏转来袭攻击
+• 为倒地伤员烧灼止血
+• 攻击敌人（仅在征召状态下）
+• 改善附近友军的心情
+• 激发一阵愉悦感
+• 守护施法者的梦境</TM_SpiritOfLight.description>
+  <TM_SpiritOfLight.label>光之灵</TM_SpiritOfLight.label>
+  <TM_SpiritPossession.description>附身一具实体躯壳——无论生死。寄宿躯壳之内可减缓灵体能量的自然流失。无主的尸体或动物可自由附身，但本身不会产生灵体能量；唯有原本已有灵魂寄居的活体宿主才能自然产出灵体能量。然而，强行附身已有主人的躯体会更加困难，且附身灵体可能与宿主原本的灵魂发生精神抗争。当寄宿躯体死亡时，只要灵体仍有剩余能量，便会脱离躯壳重新化为游荡灵体；若灵体能量彻底枯竭，灵体便会魂飞魄散。当灵体主动离开躯体时，该躯体将恢复其原本的状态（死尸重归死亡，活人重归原主）。可通过近战伤敌汲能、施放“汲取灵能”或冥想来获取灵体能量；用“汲取灵能”击杀目标可一次性吸收大量灵能。被附身的躯体不会自然愈合，唯有在灵体获取灵体能量时才会随之修复伤病。</TM_SpiritPossession.description>
+  <TM_SpiritPossession.label>灵体附身</TM_SpiritPossession.label>
+  <TM_SpiritRally.description>呼唤新近逝去之人的残魂化作幽灵狼形态，在短时间内协助施法者作战。“百灵集结”必须在尸体附近施放方能奏效，每具尸体可唤出一道灵狼。
+
+施放时间：2秒
+冷却时间：45秒</TM_SpiritRally.description>
+  <TM_SpiritRally.label>百灵集结 (I)</TM_SpiritRally.label>
+  <TM_SpiritRally_I.description>呼唤新近逝去之人的残魂化作幽灵狼形态，在短时间内协助施法者作战。“百灵集结”必须在尸体附近施放方能奏效，每具尸体可唤出一道灵狼。
+
+施放时间：1秒
+冷却时间：30秒</TM_SpiritRally_I.description>
+  <TM_SpiritRally_I.label>百灵集结 (II)</TM_SpiritRally_I.label>
+  <TM_SpiritRally_II.description>呼唤新近逝去之人的残魂化作幽灵狼形态，在短时间内协助施法者作战。“百灵集结”必须在尸体附近施放方能奏效，每具尸体可唤出一道灵狼。
+
+施放时间：0.5秒
+冷却时间：20秒</TM_SpiritRally_II.description>
+  <TM_SpiritRally_II.label>百灵集结 (III)</TM_SpiritRally_II.label>
+  <TM_SpiritRally_III.description>呼唤新近逝去之人的残魂化作幽灵狼形态，在短时间内协助施法者作战。“百灵集结”必须在尸体附近施放方能奏效，每具尸体可唤出一道灵狼。
+
+施放时间：0秒
+冷却时间：15秒</TM_SpiritRally_III.description>
+  <TM_SpiritRally_III.label>百灵集结 (IV)</TM_SpiritRally_III.label>
+  <TM_SpiritStorm.description>立起一道引魂信标，招来充斥失落、怨毒与复仇执念的群灵。狂怒的怨灵群会迅速化作撕碎现实与希望的幽冥涡流，主动追索生者的灵魂倾泻痛苦。灵体风暴生成后的短时间内可手动操控其移动方向。</TM_SpiritStorm.description>
+  <TM_SpiritStorm.label>灵体风暴</TM_SpiritStorm.label>
+  <TM_SpiritWolves.description>显化一群奔袭而过的幽灵狼群。幽灵狼造成无视护甲并附带眩晕效果的灵能伤害。
+
+射程：50
+施放时间：3秒
+冷却时间：120秒</TM_SpiritWolves.description>
+  <TM_SpiritWolves.label>幽灵狼群</TM_SpiritWolves.label>
+  <TM_SpiritWolves_I.description>显化一群奔袭而过的幽灵狼群。幽灵狼造成无视护甲并附带眩晕效果的灵能伤害。
+
+射程：55
+施放时间：2.7秒
+冷却时间：110秒</TM_SpiritWolves_I.description>
+  <TM_SpiritWolves_I.label>幽灵狼群 (I)</TM_SpiritWolves_I.label>
+  <TM_SpiritWolves_II.description>显化一群奔袭而过的幽灵狼群。幽灵狼造成无视护甲并附带眩晕效果的灵能伤害。
+
+射程：60
+施放时间：2.5秒
+冷却时间：100秒</TM_SpiritWolves_II.description>
+  <TM_SpiritWolves_II.label>幽灵狼群 (II)</TM_SpiritWolves_II.label>
+  <TM_SpiritWolves_III.description>显化一群奔袭而过的幽灵狼群。幽灵狼造成无视护甲并附带眩晕效果的灵能伤害。
+
+射程：65
+施放时间：2.4秒
+冷却时间：90秒</TM_SpiritWolves_III.description>
+  <TM_SpiritWolves_III.label>幽灵狼群 (III)</TM_SpiritWolves_III.label>
+  <TM_Spite.description>宣泄积蓄的憎恨，向目标轰出一道怨毒冲击波。必须拥有足够的憎恨值才能施放。
+
+施放时间：1秒
+冷却时间：5秒
+射程：21</TM_Spite.description>
+  <TM_Spite.label>怨恨冲击</TM_Spite.label>
+  <TM_Spite_I.description>宣泄积蓄的憎恨，向目标轰出一道怨毒冲击波。必须拥有足够的憎恨值才能施放。
+
+施放时间：0.8秒
+冷却时间：4秒
+射程：24</TM_Spite_I.description>
+  <TM_Spite_I.label>怨恨冲击 I</TM_Spite_I.label>
+  <TM_Spite_II.description>宣泄积蓄的憎恨，向目标轰出一道怨毒冲击波。必须拥有足够的憎恨值才能施放。
+
+施放时间：0.6秒
+冷却时间：3秒
+射程：27</TM_Spite_II.description>
+  <TM_Spite_II.label>怨恨冲击 II</TM_Spite_II.label>
+  <TM_Spite_III.description>宣泄积蓄的憎恨，向目标轰出一道怨毒冲击波。必须拥有足够的憎恨值才能施放。
+
+施放时间：0.4秒
+冷却时间：2秒
+射程：30</TM_Spite_III.description>
+  <TM_Spite_III.label>怨恨冲击 III</TM_Spite_III.label>
+  <TM_StayAlert.description>向周围所有友军下达保持高度戒备的命令。受影响的角色立即恢复一定休息度并获得视力加成。
+
+冷却时间：120秒
+最大目标数：10
+范围：14
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_StayAlert.description>
+  <TM_StayAlert.label>保持警戒！</TM_StayAlert.label>
+  <TM_StayAlert_I.description>向周围所有友军下达保持高度戒备的命令。受影响的角色立即恢复一定休息度并获得视力加成。
+
+冷却时间：110秒
+最大目标数：12
+范围：16
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_StayAlert_I.description>
+  <TM_StayAlert_I.label>保持警戒！</TM_StayAlert_I.label>
+  <TM_StayAlert_II.description>向周围所有友军下达保持高度戒备的命令。受影响的角色立即恢复一定休息度并获得视力加成。
+
+冷却时间：100秒
+最大目标数：14
+范围：18
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_StayAlert_II.description>
+  <TM_StayAlert_II.label>保持警戒！</TM_StayAlert_II.label>
+  <TM_StayAlert_III.description>向周围所有友军下达保持高度戒备的命令。受影响的角色立即恢复一定休息度并获得视力加成。
+
+冷却时间：90秒
+最大目标数：15
+范围：20
+
+若指挥官的社交技能低于10级，部下可能抗命（例如社交5级时，范围内每名角色有50%概率拒绝服从）。
+军令会造成心情减益；连续下达军令会加重该减益。
+军令不会对指挥官自身生效。</TM_StayAlert_III.description>
+  <TM_StayAlert_III.label>保持警戒！</TM_StayAlert_III.label>
+  <TM_Stoneskin.description>为目标角色施加石肤术。每层石肤充能都可完全抵消一次来袭攻击——无论该次攻击威力多强或多弱。石肤术属于无形奥术防护，并非沉重的实体石壳，因此丝毫不会妨碍受术者的行动与战斗能力。
+
+维持石肤术需要持续占用法力储备，每个受术目标占用施法者15点最大法力上限；无论施法者法力多么充沛，同时可维持的石肤术目标数都有上限。
+
+对已拥有石肤术的目标再次施放石肤术，将移除其身上剩余的所有石肤层数并解除法术（返还占用的法力上限）。</TM_Stoneskin.description>
+  <TM_Stoneskin.label>石肤术</TM_Stoneskin.label>
+  <TM_SummonDemon.description>借由肉体与精神双重灵魂契约的献祭引导，在此界显化真正的恶魔伟力。这股黑暗力量索取的代价极为沉重，唯有在绝境之中方才值得动用。
+
+召唤仪式须由一名魅魔先行锚定肉体祭品以开启，再由一名术士缔结最终的恶魔契约条款方告完成。</TM_SummonDemon.description>
+  <TM_SummonDemon.label>召唤恶魔</TM_SummonDemon.label>
+  <TM_SummonSpiritAnimalMass.description>在短时间内同时召唤每种灵兽各1只助战。</TM_SummonSpiritAnimalMass.description>
+  <TM_SummonSpiritAnimalMass.label>召唤灵兽群</TM_SummonSpiritAnimalMass.label>
+  <TM_SummonTotemEarth.description>在目标位置立起一根大地图腾，持续1游戏小时。每隔3-4秒引发一次震颤，使周围5格内的所有敌人陷入硬直。</TM_SummonTotemEarth.description>
+  <TM_SummonTotemEarth.label>图腾：大地</TM_SummonTotemEarth.label>
+  <TM_SummonTotemHealing.description>在目标位置立起一根治疗图腾，持续1游戏小时，周期性治疗附近的友方角色。</TM_SummonTotemHealing.description>
+  <TM_SummonTotemHealing.label>图腾：治疗</TM_SummonTotemHealing.label>
+  <TM_SummonTotemLightning.description>在目标位置立起一根闪电图腾，持续1游戏小时。每隔2-3秒向40格范围内的敌人劈落电弧。</TM_SummonTotemLightning.description>
+  <TM_SummonTotemLightning.label>图腾：闪电</TM_SummonTotemLightning.label>
+  <TM_Sunfire.description>用灼热的烈光斩击交错切割目标区域。此技能受储存光能的强化。
+
+施放时间：3秒
+射程：50
+冷却时间：60秒
+作用半径：5
+斩击次数：13</TM_Sunfire.description>
+  <TM_Sunfire.label>阳炎斩</TM_Sunfire.label>
+  <TM_Sunfire_I.description>用灼热的烈光斩击交错切割目标区域。此技能受储存光能的强化。
+
+施放时间：2.7秒
+射程：55
+冷却时间：55秒
+作用半径：6
+斩击次数：14</TM_Sunfire_I.description>
+  <TM_Sunfire_I.label>阳炎斩 (I)</TM_Sunfire_I.label>
+  <TM_Sunfire_II.description>用灼热的烈光斩击交错切割目标区域。此技能受储存光能的强化。
+
+施放时间：2.4秒
+射程：60
+冷却时间：50秒
+作用半径：7
+斩击次数：15</TM_Sunfire_II.description>
+  <TM_Sunfire_II.label>阳炎斩 (II)</TM_Sunfire_II.label>
+  <TM_Sunfire_III.description>用灼热的烈光斩击交错切割目标区域。此技能受储存光能的强化。
+
+施放时间：2.2秒
+射程：65
+冷却时间：45秒
+作用半径：8
+斩击次数：16</TM_Sunfire_III.description>
+  <TM_Sunfire_III.label>阳炎斩 (III)</TM_Sunfire_III.label>
+  <TM_SuppressingFire.description>倾泻暴风骤雨般的弹幕压制敌方阵地。</TM_SuppressingFire.description>
+  <TM_SuppressingFire.label>压制火力</TM_SuppressingFire.label>
+  <TM_SuppressiveAura.description>在共情者周围展开一道抑制他人情绪波动的光环，使范围内的角色只能感受到共情者所允许的情绪。经过训练后，共情者可放行正面心情而只抑制负面情绪。光环的附带效应还可能将共情者自身的心绪投射给周围之人。处于情绪抑制状态的角色不会发生精神崩溃。</TM_SuppressiveAura.description>
+  <TM_SuppressiveAura.label>抑情光环</TM_SuppressiveAura.label>
+  <TM_Symbiosis.description>将共情者的命运与目标紧紧相连。共情者自身会进入意识放空的入定状态，暂时失去对本体的控制，转而将全部精神意志投射出去强化宿主的心神；在此期间共情者身上原有的增益或光环仍会照常维持。宿主将获得强大的情绪韧性与意识加成。作为代价，宿主受伤时共生者本体也可能承受一部分创伤反噬；若宿主在共生期间阵亡，共情者也会随之陪葬。当共情者的心情耗尽时共生会自动解除，或当宿主与共生者彼此靠近时也可手动解除。</TM_Symbiosis.description>
+  <TM_Symbiosis.label>心灵共生</TM_Symbiosis.label>
+  <TM_TaskMasterAura.description>开启或关闭督工光环：提高周围角色的工作速度、进食速度与负重上限，但会减少其社交互动，且受督工严密盯防的角色会承受一定心情惩罚。维持此光环需要占用70点体力上限。</TM_TaskMasterAura.description>
+  <TM_TaskMasterAura.label>督工光环</TM_TaskMasterAura.label>
+  <TM_Taunt.description>嘲讽附近的敌人，强迫其转而攻击施展者。</TM_Taunt.description>
+  <TM_Taunt.label>嘲讽</TM_Taunt.label>
+  <TM_TeachMagic.description>指导一名等级低于自己的魔法师，提升其魔法造诣。
+
+受指导的法师将获得职业经验值；经验获取量取决于双方的社交好感及等级差距。</TM_TeachMagic.description>
+  <TM_TeachMagic.label>传授魔法</TM_TeachMagic.label>
+  <TM_TeachMight.description>陪练指导一名等级低于自己的战士，提升其武技造诣。
+
+受训的战士将获得职业经验值；经验获取量取决于双方的社交好感及等级差距。</TM_TeachMight.description>
+  <TM_TeachMight.label>传授战技</TM_TeachMight.label>
+  <TM_TechnoBit.description>科技浮游炮是一颗自主悬浮的小型机械球体，能够协助科技法师完成多种日常作业并提供火力与维修支援。可随时开关浮游炮辅助模式，关闭期间不会执行任何动作。
+
+未征召时：科技浮游炮会协助制作、采矿与建造作业，并自动维修附近的建筑、仿生人与机械族。
+
+征召时：利用内置聚能激光头向科技法师锁定的目标连射微型激光束，并对附近的机械单位或建筑进行加速抢修。</TM_TechnoBit.description>
+  <TM_TechnoBit.label>科技浮游炮</TM_TechnoBit.label>
+  <TM_TechnoShield.description>在目标周围张开一道排斥来袭弹体的动能立场。动能护盾能否偏转弹体取决于弹体的动能大小——重型弹体更难被偏转，能够直接击穿低能级护盾。
+
+偏转消耗的护盾能量取决于该发弹体原本会造成的伤害量。</TM_TechnoShield.description>
+  <TM_TechnoShield.label>动能护盾</TM_TechnoShield.label>
+  <TM_TechnoTurret.description>部署一座“马克-IV”炮塔并与其建立神经连接，由施法者远程操控作战。发射火箭弹与迫击炮弹时每发消耗一定法力。
+
+当承受致命损伤时，“马克-IV”炮塔会自动微缩收纳，但可能会对维持系统的科技法师造成神经反冲伤害。</TM_TechnoTurret.description>
+  <TM_TechnoTurret.label>马克-IV炮塔</TM_TechnoTurret.label>
+  <TM_TechnoWeapon.description>科技法师结合工程学与奥术知识，以现有枪械为蓝本重构出一把强化版工程武器。该武器由纯粹法力塑形，并与科技法师的躯体建立物理锚定，犹如肢体的延伸——因此一旦脱离科技法师之手便会自行崩解。重构完成后将由科技法师自动装备。
+
+专精武器的科技法师还可解锁元素改装弹药与纳米兴奋剂，进一步提升单兵战力。
+
+制造方法：对地面上的一把武器施放。目标武器必须为工业级或更高科技等级、采用标准射击机制的远程武器。</TM_TechnoWeapon.description>
+  <TM_TechnoWeapon.label>工程武器</TM_TechnoWeapon.label>
+  <TM_TempestStrike.description>疾风骤雨般连续发动多次攻击，每次攻击消耗20点体力。当战士体力不足或打满5次攻击后，“疾风连斩”即告结束。
+
+手持近战武器施展时会挥出能量剑气。
+
+仅适用于攻击后不会消耗销毁的常规武器。</TM_TempestStrike.description>
+  <TM_TempestStrike.label>疾风连斩</TM_TempestStrike.label>
+  <TM_ThrowingKnife.description>掷出一把暗藏的飞刀进行远程打击，可作为任何主武器系统的灵巧补充。</TM_ThrowingKnife.description>
+  <TM_ThrowingKnife.label>投掷飞刀</TM_ThrowingKnife.label>
+  <TM_ThunderStrike.description>将沛然真气灌注于一击之中，激发出爆裂雷霆。</TM_ThunderStrike.description>
+  <TM_ThunderStrike.label>雷霆击</TM_ThunderStrike.label>
+  <TM_TigerStrike.description>对单一对手疾速倾泻多段猛击的近战武技。必须身处近战距离且徒手（未装备武器）方可施展。
+
+主动施放（消耗12点气）：连续打出4记迅猛快攻。经进一步修炼后，“虎袭”还可追加能够击晕敌人、抽干能量或精准重创要害器官的连段追击。
+
+被动触发（消耗8点体力）：对敌人打出多段连击，招式类型涵盖所有已修习的虎袭效果（物理、眩晕、汲能、破绽要害）。任何普通攻击乃至虎袭自身命中时均有概率触发。</TM_TigerStrike.description>
+  <TM_TigerStrike.label>虎袭</TM_TigerStrike.label>
+  <TM_TimeMark.description>时间法师能够将自己在某一特定时间节点的状态记录下来，并在日后将自身回溯至该节点。此法术不会改变外部世界的时间，也不会影响除时间法师本人以外的任何事物。时间回溯触发时，时间法师会完整保留回溯前的记忆——因此若因遭受致命一击而自动触发回溯，亲历自身死亡的恐怖记忆可能会令时间法师陷入精神崩溃。
+
+时间印记的有效期有限（约1天），过期后需重新布设。印记维持期间，最大法力上限降低40点，法力回复速度降低30%。
+
+开启自动施放后，时间法师会尝试时刻维持一枚有效的时间印记——无论是否开启自动施放，只要已习得回溯且印记尚在，倒地或濒死时的保命自动回溯都会照常触发。
+
+为保证回溯期间的肉体完整性，一切永久性状态（缺失或新安装的身体部位、永久性旧伤）均会按当前状态保留。触发时间回溯后，除“时间回溯”本身外，时间法师其余所有职业法术的冷却都会重置。</TM_TimeMark.description>
+  <TM_TimeMark.label>时间印记</TM_TimeMark.label>
+  <TM_Totems.description>图腾术是将元素灵体锚定于物质界、令其持续影响图腾周围万物的萨满法门。升级此技能可全面强化对所有类型图腾的掌控力。</TM_Totems.description>
+  <TM_Totems.label>图腾术</TM_Totems.label>
+  <TM_Transmutate.description>将一种材料点化转化为同等或更高价值的另一种材料。新材料的产出数量取决于原材料的市场总值，且转化过程中会损耗一部分材料价值。
+
+默认情况下仅对基础原材料（白银、钢铁、毛皮、布料等）与石砖有效，经升级强化后亦可转化其他类别的物品。
+
+详情请参阅技能强化说明。</TM_Transmutate.description>
+  <TM_Transmutate.label>物质转化</TM_Transmutate.label>
+  <TM_Transpose.description>与目标角色瞬间互换位置。移形换位后，无面者与目标都会短暂陷入方向迷乱，同时无面者将在短时间内获得“动能反转”防护。
+施放时间：0.8秒
+射程：40
+冷却时间：15秒</TM_Transpose.description>
+  <TM_Transpose.label>移形换位</TM_Transpose.label>
+  <TM_Transpose_I.description>与目标角色瞬间互换位置。移形换位后，无面者与目标都会短暂陷入方向迷乱，同时无面者将在短时间内获得“动能反转”防护。
+施放时间：0.6秒
+射程：44
+冷却时间：13秒</TM_Transpose_I.description>
+  <TM_Transpose_I.label>移形换位 I</TM_Transpose_I.label>
+  <TM_Transpose_II.description>与目标角色瞬间互换位置。移形换位后，无面者与目标都会短暂陷入方向迷乱，同时无面者将在短时间内获得“动能反转”防护。
+施放时间：0.4秒
+射程：47
+冷却时间：11秒</TM_Transpose_II.description>
+  <TM_Transpose_II.label>移形换位 II</TM_Transpose_II.label>
+  <TM_Transpose_III.description>与目标角色瞬间互换位置。移形换位后，无面者与目标都会短暂陷入方向迷乱，同时无面者将在短时间内获得“动能反转”防护。
+施放时间：0.2秒
+射程：50
+冷却时间：9秒</TM_Transpose_III.description>
+  <TM_Transpose_III.label>移形换位 III</TM_Transpose_III.label>
+  <TM_VeilOfShadows.description>投掷一瓶秘制烟雾药剂，将施法者与周围区域笼罩在浓烟与暗影之中。施法者获得“暗影斗篷”（隐身）状态；暗影烟云还能阻断自动武器系统的索敌锁定，并使穿过烟云的远程攻击命中率降低60%。</TM_VeilOfShadows.description>
+  <TM_VeilOfShadows.label>暗影帷幕</TM_VeilOfShadows.label>
+  <TM_VitalityBrand.description>可将活力烙印铭刻在另一名角色身上，提升其整体健康机能、伤口愈合速度与疾病免疫速度。
+
+烙印是一种半永久性的魔法形式，通常以类似魔法刺青的印记或雕纹在两名角色之间建立魔力连接。维持烙印需要持续的法力供给；若施法者无力维持，烙印将转入休眠状态。当施法者阵亡或主动驱散烙印时，烙印即告移除。</TM_VitalityBrand.description>
+  <TM_VitalityBrand.label>烙印：活力</TM_VitalityBrand.label>
+  <TM_WandererCraft.description>通过辛勤劳作与巧思创造锤炼自身属性。详情请参阅技能强化说明。</TM_WandererCraft.description>
+  <TM_WandererCraft.label>漂泊之道</TM_WandererCraft.label>
+  <TM_WaveOfFear.description>释放一道令人丧胆的恐惧波纹，吓得周围敌人瑟瑟发抖。“恐惧波纹”还会大幅降低受影响目标的光/暗抗性、移动速度与攻击速度。
+
+施放此技能无需消耗憎恨值，但当前憎恨值越高，其有效作用范围就越广。</TM_WaveOfFear.description>
+  <TM_WaveOfFear.label>恐惧波纹</TM_WaveOfFear.label>
+  <TM_WayfarerCraft.description>通过刻苦训练与勤勉劳作锤炼自身属性。详情请参阅技能强化说明。</TM_WayfarerCraft.description>
+  <TM_WayfarerCraft.label>浪人之道</TM_WayfarerCraft.label>
+  <TM_Weapon_WintersFury.description>唤来翻涌咆哮的幽暗寒云笼罩整张地图，将凛冬刺骨的怒火倾泻人间。</TM_Weapon_WintersFury.description>
+  <TM_Weapon_WintersFury.label>凛冬之怒</TM_Weapon_WintersFury.label>
+
+</LanguageData>

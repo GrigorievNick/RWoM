@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_LineageMagic>魔法の血統</TM_LineageMagic>
+  <TM_LineageMight>武術の血統</TM_LineageMight>
+  <TM_LineageActive>{0}（第{1}世代）\nアビリティダメージ: +{2}。リソース回復: +{3}。</TM_LineageActive>
+  <TM_LineageDormant>{0}（第{1}世代・休眠中）</TM_LineageDormant>
+</LanguageData>

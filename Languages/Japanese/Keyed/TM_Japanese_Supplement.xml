@@ -1,0 +1,2036 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AICanCast>AIのアビリティ使用</AICanCast>
+  <AIFighterMarkingDesc>AI戦士の横に小さなクラスアイコンを表示します</AIFighterMarkingDesc>
+  <AIHardMode>AIハードモード</AIHardMode>
+  <AIMarkingDesc>AIメイジの横に小さなクラスアイコンを表示します</AIMarkingDesc>
+  <CannotLearnSkill>このポーンにはこのスキルを習得させられません。</CannotLearnSkill>
+  <CannotLearnSpell>このポーンにはこの呪文を習得させられません。</CannotLearnSpell>
+  <DeathExplosionField>{0}</DeathExplosionField>
+  <DeathExplosionMax>最大ダメージ</DeathExplosionMax>
+  <DeathExplosionMin>最小ダメージ</DeathExplosionMin>
+  <DeathRadius>AIメイジの死の報復半径</DeathRadius>
+  <InvalidBattery>呪文失敗：建造物との接地を検知できませんでした（バッテリーではありません）。</InvalidBattery>
+  <InvalidMine>召喚地雷の設置場所が無効です ― 対象位置は通行可能で障害物がない場所でなければなりません。</InvalidMine>
+  <InvalidPortal>ポータルの設置場所が無効です ― 対象位置および隣接するすべてのマスが通行可能で障害物がない場所でなければなりません。</InvalidPortal>
+  <InvalidSummon>無効な場所への召喚を試みました ― 対象位置は通行可能で障害物がない場所でなければなりません。</InvalidSummon>
+  <InvalidTargetLocation>無効な対象位置です。</InvalidTargetLocation>
+  <LetterArcaneScriptCaravan>近隣の集落 {0} から特別な交易要請が届きました。先方が購入を希望している品は以下の通りです：\n\n  {1}\n\n見返りとして以下の品が提示されています：\n\n  {2}\n\nこの要請の有効期限：{3}\n\n取引に応じる場合は、要求された物資を持たせたキャラバンを派遣してください。ワールドマップで {0} を選択すると依頼内容を再確認できます。</LetterArcaneScriptCaravan>
+  <LetterLabelArcaneScriptCaravan>キャラバン交易要請</LetterLabelArcaneScriptCaravan>
+  <LetterLabelRegrowthSurgeryFail>手術失敗</LetterLabelRegrowthSurgeryFail>
+  <LetterLabelRitualFail>儀式失敗</LetterLabelRitualFail>
+  <LetterLabelRuneCarvingFail>ルーン刻印失敗</LetterLabelRuneCarvingFail>
+  <LetterRegrowthSurgeryFail>{0}は{2}に対して{1}を試みましたが、{4}{3}ため失敗しました。\n\nこの手術を成功させるには、以下の条件をすべて満たす必要があります：\n\n1. 執刀医がドルイドであること\n2. そのドルイドが呪文「四肢再生」を習得していること\n3. 手術の材料として「生命の種」があること\n4. 手術時点でドルイドが90以上のマナを保持していること\n5. 以上の条件をすべて満たした上で、ドルイドの医術スキルに応じた手術成功判定に成功すること\n\n健闘を祈ります、メイジよ！</LetterRegrowthSurgeryFail>
+  <LetterRitualFail>メイジたちは集団儀式「{0}」の発動に失敗しました。この儀式の成功率は{1}%でした。投入した資源はすべて失われました。</LetterRitualFail>
+  <LetterRitualFailDamage>メイジたちは集団儀式「{0}」の発動に失敗し、魔力の逆流を受けて最大{2}ダメージを負いました。この儀式の成功率は{1}%でした。投入した資源はすべて失われました。</LetterRitualFailDamage>
+  <LetterRuneCarvingFail>{0}は{2}に対して{1}を試みましたが、{4}{3}ため失敗しました。\n\nルーン刻印を成功させるには、以下の条件をすべて満たす必要があります：\n\n1. 施術者がメイジであること\n2. そのメイジがアビリティ「ルーン刻印」を習得していること\n3. ルーンの刻印を完了するために少なくとも{5}のマナがあること\n4. そのメイジが芸術と工芸の作業を行えること\n5. 以上の条件をすべて満たした上で、刻印の成功判定に通過すること（基礎成功率は70%で、工芸スキル・芸術スキル・ルーン刻印スキルに応じて上昇します）。</LetterRuneCarvingFail>
+  <MagicyteChance>マジサイト産出率</MagicyteChance>
+  <MentalStateByPsyker>{0}は精神攻撃に圧倒された。</MentalStateByPsyker>
+  <MineDeSpawn>マナ地雷を維持していた魔力結合が減衰し、地雷は安全に消滅しました。</MineDeSpawn>
+  <MinionFled>ミニオンの1体が元の次元へと逃げ帰りました。</MinionFled>
+  <MustBeUnarmed>{0}が{1}を使用するには素手でなければなりません</MustBeUnarmed>
+  <MustHaveBow>{0}は{1}を装備しています。{0}がこのアビリティを使用するには弓を装備する必要があります。</MustHaveBow>
+  <MustHaveGunpowderWeapon>{0}は有効な遠距離武器を装備していません。{0}がこのスキルを使用するには、より高度な銃火器を装備する必要があります。</MustHaveGunpowderWeapon>
+  <MustHaveMeleeWeapon>{0}は有効な近接武器を装備していません。{0}がこのスキルを使用するには近接武器を装備する必要があります。</MustHaveMeleeWeapon>
+  <MustHaveRangedWeapon>{0}は有効な遠距離武器を装備していません。{0}がこのスキルを使用するには遠距離武器を装備する必要があります。</MustHaveRangedWeapon>
+  <NeedMultiplier>マナ回復倍率</NeedMultiplier>
+  <NotABuilding>呪文失敗：対象が建造物ではありません。</NotABuilding>
+  <NotArcaneBook>この書物は秘術の魔導書として認識されません！</NotArcaneBook>
+  <NotCombatBook>この書物は武術の教本として認識されません！</NotCombatBook>
+  <NotFighterToLearnSkill>このポーンは武術の訓練を受けていないため、この巻物の技を習得できません。</NotFighterToLearnSkill>
+  <NotGiftedPawn>{0}は特性「魔法の才」を持たないため、このアイテムを使用できません。</NotGiftedPawn>
+  <NotMageToLearnSpell>このポーンは秘術の力に同調していないため、この巻物の内容を習得できません。</NotMageToLearnSpell>
+  <NotPhyAdeptPawn>このポーンは特性「武術の才」を持たないため、この武術流派を習得できません。</NotPhyAdeptPawn>
+  <NotRightTerrainType>この種類の地形は変換できません。</NotRightTerrainType>
+  <Poppi_fuelGrowth>化学抽出</Poppi_fuelGrowth>
+  <PortalCollapseFinal>ポータルが崩壊しました！</PortalCollapseFinal>
+  <PortalCollapseIn>ポータルはあと{0}秒で崩壊します。</PortalCollapseIn>
+  <PylonDeSpawn>防衛パイロンを維持していた魔力結合が尽き、パイロンは消滅しました。</PylonDeSpawn>
+  <TM_60mmMortar_eff>迫撃砲熟練</TM_60mmMortar_eff>
+  <TM_60mmMortar_eff_desc>スキルレベルごとに60mm迫撃砲展開時のエネルギー消費を8%軽減し、命中精度を10%向上させます。</TM_60mmMortar_eff_desc>
+  <TM_60mmMortar_pwr>高威力炸薬</TM_60mmMortar_pwr>
+  <TM_60mmMortar_pwr_desc>爆発ダメージと爆発半径を強化します。
+レベル 0: ダメージ 14-20、半径 2セル
+レベル 1: ダメージ 15-22、半径 2.35セル
+レベル 2: ダメージ 16-24、半径 2.7セル
+レベル 3: ダメージ 17-26、半径 3.05セル</TM_60mmMortar_pwr_desc>
+  <TM_60mmMortar_ver>高品質砲弾</TM_60mmMortar_ver>
+  <TM_60mmMortar_ver_desc>最大射程を延ばし、次弾発射までの間隔を短縮します。ランク3で発射弾数が4発に増加します。</TM_60mmMortar_ver_desc>
+  <TM_AMP_eff>魔力増幅効率</TM_AMP_eff>
+  <TM_AMP_eff_desc>レベルごとに「魔力増幅（AMP）」のマナ消費量を基礎マナ消費の8%分軽減します。</TM_AMP_eff_desc>
+  <TM_AbandoningMap>ポーンたちが{0}を放棄して離脱しています。このマップを削除しますか？</TM_AbandoningMap>
+  <TM_AbilityDescAdjustedBloodCost>補正後の血魔力消費: {0}</TM_AbilityDescAdjustedBloodCost>
+  <TM_AbilityDescAdjustedChiCost>補正後の気消費: {0}</TM_AbilityDescAdjustedChiCost>
+  <TM_AbilityDescAdjustedManaCost>補正後のマナ消費: {0}</TM_AbilityDescAdjustedManaCost>
+  <TM_AbilityDescAdjustedResourceCost>補正後の{0}消費: {1}</TM_AbilityDescAdjustedResourceCost>
+  <TM_AbilityDescAdjustedStaminaCost>補正後のスタミナ消費: {0}</TM_AbilityDescAdjustedStaminaCost>
+  <TM_AbilityDescBaseBloodCost>基礎血魔力消費: {0}</TM_AbilityDescBaseBloodCost>
+  <TM_AbilityDescBaseChiCost>基礎気消費: {0}</TM_AbilityDescBaseChiCost>
+  <TM_AbilityDescBaseManaCost>基礎マナ消費: {0}</TM_AbilityDescBaseManaCost>
+  <TM_AbilityDescBaseResourceCost>基礎{0}消費: {1}</TM_AbilityDescBaseResourceCost>
+  <TM_AbilityDescBaseStaminaCost>基礎スタミナ消費: {0}</TM_AbilityDescBaseStaminaCost>
+  <TM_AbilityDescPortalTime>ポータル崩壊まで: {0}秒</TM_AbilityDescPortalTime>
+  <TM_AbilityDescSummonDuration>召喚持続時間: {0}秒</TM_AbilityDescSummonDuration>
+  <TM_AccelerateTime_eff>順行制御</TM_AccelerateTime_eff>
+  <TM_AccelerateTime_eff_desc>スキルレベルごとに「時間加速」の詠唱に必要なマナを8%軽減します。</TM_AccelerateTime_eff_desc>
+  <TM_AccelerateTime_pwr>相対性</TM_AccelerateTime_pwr>
+  <TM_AccelerateTime_pwr_desc>「時間加速」の効力を高めます。
+
+対象の老化が10%早まり、敵ポーンはより若い年齢から加齢性疾患を患うようになり、健康状態に影響する各種症状の進行も加速します。さらに装備品の耐久値を追加で100劣化させます。</TM_AccelerateTime_pwr_desc>
+  <TM_AccelerateTime_ver>可変時空</TM_AccelerateTime_ver>
+  <TM_AccelerateTime_ver_desc>「時間加速」の最大敵対象数を増やし、抵抗率を下げ、時間場の持続時間を延ばします。
+
+レベル 0: 対象2体、成功率50%、持続時間100%
+レベル 1: 対象3体、成功率60%、持続時間110%
+レベル 2: 対象4体、成功率70%、持続時間120%
+レベル 3: 対象5体、成功率80%、持続時間130%</TM_AccelerateTime_ver_desc>
+  <TM_ActivateGolem>起動</TM_ActivateGolem>
+  <TM_ActivateGolemDesc>ゴーレムの起動プロセスを開始します ― 起動後、ゴーレムは通常のポーンのように行動します。休眠中に行われていた強化や修理作業は破棄されます。起動には最低{0}のエネルギーが必要です。</TM_ActivateGolemDesc>
+  <TM_ActivateGolemDisabled>使用不可 - {0}</TM_ActivateGolemDisabled>
+  <TM_ActivatesGolem_Time>ゴーレムを起動します ― 通常、起動にはわずかな時間がかかります。強化改造中のゴーレムは起動できません。</TM_ActivatesGolem_Time>
+  <TM_AdjustedCooldown>補正後クールダウン: {0}秒</TM_AdjustedCooldown>
+  <TM_AdvancedHeal_eff>高効率治癒</TM_AdvancedHeal_eff>
+  <TM_AdvancedHeal_eff_desc>レベルごとに「上級治癒」のマナ消費を8%軽減します。</TM_AdvancedHeal_eff_desc>
+  <TM_AdvancedHeal_pwr>治癒出力</TM_AdvancedHeal_pwr>
+  <TM_AdvancedHeal_pwr_desc>レベルごとに各負傷の回復量を3ポイント増加させます。</TM_AdvancedHeal_pwr_desc>
+  <TM_AdvancedHeal_ver>深層治癒</TM_AdvancedHeal_ver>
+  <TM_AdvancedHeal_ver_desc>レベルごとに一度に治療できる最大負傷数を1つ増やします。</TM_AdvancedHeal_ver_desc>
+  <TM_AggressiveAICasting>積極的AI詠唱</TM_AggressiveAICasting>
+  <TM_AlreadyHasSymbiote>{0}にはすでに共生体が存在します。</TM_AlreadyHasSymbiote>
+  <TM_AlreadyLearnedAbility>{0}はすでに{1}を習得しています。</TM_AlreadyLearnedAbility>
+  <TM_AlterFate_eff>精緻なる干渉</TM_AlterFate_eff>
+  <TM_AlterFate_eff_desc>スキルレベルごとに「運命改変」に必要なマナ消費を10%軽減します。</TM_AlterFate_eff_desc>
+  <TM_AlterFate_pwr>予言者</TM_AlterFate_pwr>
+  <TM_AlterFate_pwr_desc>「運命改変」使用時に好ましい結果を得る確率を高めます。運命改変の主目的は予知された事象を未然に防ぐことですが、レベル3では発生直後の環境現象（熱波、閃光嵐など）を短時間のうちに打ち消すことも可能になります。
+
+レベル 0: 阻止率 25%
+レベル 1: 阻止率 30%
+レベル 2: 阻止率 35%
+レベル 3: 阻止率 40%・環境現象の改変が可能</TM_AlterFate_pwr_desc>
+  <TM_AlterGameConditionFailed>{0}は{1}の改変に失敗しました。</TM_AlterGameConditionFailed>
+  <TM_AnimalAlreadyHasBond>{0}はすでに別のレンジャーと絆を結んでいます。</TM_AnimalAlreadyHasBond>
+  <TM_AnimalFriend_eff>鎮めの囁き</TM_AnimalFriend_eff>
+  <TM_AnimalFriend_eff_desc>スキルポイントごとに「動物の絆」の発動および維持にかかるスタミナ消費を15%軽減します。</TM_AnimalFriend_eff_desc>
+  <TM_AnimalFriend_pwr>動物共感</TM_AnimalFriend_pwr>
+  <TM_AnimalFriend_pwr_desc>レンジャーは動物の野生度を上回る共感レベルを持っている場合にのみ絆を結べます。また、共感レベルが上がると絆の成功率が上昇し、失敗時に人狩り化する確率が低下します。
+レベル 0: 野生度70%まで、人狩り化40%
+レベル 1: 野生度80%まで、人狩り化35%
+レベル 2: 野生度90%まで、人狩り化30%
+レベル 3: 野生度100%まで、人狩り化25%</TM_AnimalFriend_pwr_desc>
+  <TM_AnimalFriend_ver>強化されし絆</TM_AnimalFriend_ver>
+  <TM_AnimalFriend_ver_desc>レンジャーと相棒の動物との絆の力を高めます。
+レベル 0: 移動 +20%、操作 +20%、回避率 +15%
+レベル 1: 移動 +30%、操作 +30%、血液循環 +20%、回避率 +20%
+レベル 2: 移動 +40%、操作 +40%、血液循環 +30%、回避率 +27%
+レベル 3: 移動 +50%、操作 +50%、血液循環 +40%、回避率 +35%</TM_AnimalFriend_ver_desc>
+  <TM_AnimalHasAllegience>この動物はすでに別の勢力や役割に従っています。</TM_AnimalHasAllegience>
+  <TM_AnimalIncapableOfBond>{0}には{1}と絆を結ぶだけの知能がありません。</TM_AnimalIncapableOfBond>
+  <TM_AntiArmorDamage>{0} ダメージ: {1}、対メカノイド追加ダメージ: {2}</TM_AntiArmorDamage>
+  <TM_AntiArmor_eff>スタミナ効率</TM_AntiArmor_eff>
+  <TM_AntiArmor_eff_desc>スキルレベルごとに「対装甲弾」のスタミナ消費を基礎消費量の10%分軽減します。</TM_AntiArmor_eff_desc>
+  <TM_AntiArmor_pwr>ナナイト弾頭</TM_AntiArmor_pwr>
+  <TM_AntiArmor_pwr_desc>「対装甲弾」に使用されるナナイトを改良し、スキルポイントごとに装甲目標へのダメージをさらに50%増加させます。</TM_AntiArmor_pwr_desc>
+  <TM_AntiArmor_ver>炸裂徹甲弾</TM_AntiArmor_ver>
+  <TM_AntiArmor_ver_desc>炸裂弾によって生じる破片の数と威力を増加させます。対象が装甲を持たない場合は炸裂しません。</TM_AntiArmor_ver_desc>
+  <TM_ApothecaryHerbsGizmoLabel>薬草</TM_ApothecaryHerbsGizmoLabel>
+  <TM_ArcaneTatoo>秘術のタトゥー</TM_ArcaneTatoo>
+  <TM_ArmorHarmony>美徳</TM_ArmorHarmony>
+  <TM_ArrowStormDamage>{0} ダメージ: {1}、命中精度: {2}%</TM_ArrowStormDamage>
+  <TM_ArrowStorm_eff>滑らかな引き絞り</TM_ArrowStorm_eff>
+  <TM_ArrowStorm_eff_desc>スキルポイントごとに「アローストーム」のスタミナ消費を8%軽減します。</TM_ArrowStorm_eff_desc>
+  <TM_ArrowStorm_pwr>刻み矢</TM_ArrowStorm_pwr>
+  <TM_ArrowStorm_pwr_desc>スキルポイントごとに矢1本あたりのダメージを10%増加させます。</TM_ArrowStorm_pwr_desc>
+  <TM_ArrowStorm_ver>揺るぎなき集中</TM_ArrowStorm_ver>
+  <TM_ArrowStorm_ver_desc>スキルレベルごとに「アローストーム」の命中精度を5%加算します（例：精度60%の場合、レベル2で70%になります）。基礎精度は装備中の弓の精度に依存します。</TM_ArrowStorm_ver_desc>
+  <TM_AssaultPending>亀裂からエレメンタルが押し寄せてきます！</TM_AssaultPending>
+  <TM_AssignGolemRestPosition>休眠位置</TM_AssignGolemRestPosition>
+  <TM_AssignGolemRestPositionDesc>ゴーレムが停止・休眠する場所を指定します。</TM_AssignGolemRestPositionDesc>
+  <TM_Attraction_eff>手招く影</TM_Attraction_eff>
+  <TM_Attraction_eff_desc>スキルポイントごとに「引力場」のマナ消費を8%軽減します。</TM_Attraction_eff_desc>
+  <TM_Attraction_pwr>深淵の開放</TM_Attraction_pwr>
+  <TM_Attraction_pwr_desc>スキルレベルごとに「引力場」の効果半径を1.5セル拡大します。</TM_Attraction_pwr_desc>
+  <TM_Attraction_ver>影の鉤爪</TM_Attraction_ver>
+  <TM_Attraction_ver_desc>スキルレベルごとに「引力場」の持続時間を2秒延ばし、鈍足効果の持続時間を25%延長します。</TM_Attraction_ver_desc>
+  <TM_AugmentationsDisabled>身体強化：無効</TM_AugmentationsDisabled>
+  <TM_AugmentationsEnabled>身体強化：有効</TM_AugmentationsEnabled>
+  <TM_AugmentationsToggleDesc>サイオニック身体強化の自動使用を切り替えます。無効にすると、サイオニックは身体強化スキルを一切使用しません。</TM_AugmentationsToggleDesc>
+  <TM_BardTraining_pwr>バードの修練</TM_BardTraining_pwr>
+  <TM_BardTraining_pwr_desc>バードのクラス特性を次の段階へと昇格させます（芸人 -> 演者 -> 吟遊詩人 -> バード）。習得には2ポイント必要です。</TM_BardTraining_pwr_desc>
+  <TM_BattleHymn_eff>声楽家</TM_BattleHymn_eff>
+  <TM_BattleHymn_eff_desc>スキルレベルごとに「戦いの賛歌」の発動および維持にかかるマナ消費を6%軽減します。</TM_BattleHymn_eff_desc>
+  <TM_BattleHymn_pwr>英雄の合唱</TM_BattleHymn_pwr>
+  <TM_BattleHymn_pwr_desc>「戦いの賛歌」が持続する各節（反復）ごとの効果をスキルポイントあたり12%強化し、ひらめきを呼び起こす確率を1%高めます。</TM_BattleHymn_pwr_desc>
+  <TM_BattleHymn_ver>余韻の音色</TM_BattleHymn_ver>
+  <TM_BattleHymn_ver_desc>スキルポイントごとに「戦いの賛歌」の範囲を3セル拡大し（基礎17セル）、テンポ間隔を0.5秒短縮します（基礎5秒）。</TM_BattleHymn_ver_desc>
+  <TM_BestowMight_eff>熟練の祝福</TM_BestowMight_eff>
+  <TM_BestowMight_eff_desc>スキルポイントごとに「武威の祝福」のマナ消費を8%軽減します。</TM_BestowMight_eff_desc>
+  <TM_BladeArt_pwr>体術の極意</TM_BladeArt_pwr>
+  <TM_BladeArt_pwr_desc>身体制御の極意を深めます。各レベルの習得にはスキルポイントが2必要です。
+レベル 0: 移動 +10%、操作 +10%
+レベル 1: 移動 +15%、操作 +15%
+レベル 2: 移動 +20%、操作 +20%、呼吸 +10%
+レベル 3: 移動 +25%、操作 +25%、呼吸 +15%、血液循環 +10%</TM_BladeArt_pwr_desc>
+  <TM_BladeFocus_pwr>剣舞の極意</TM_BladeFocus_pwr>
+  <TM_BladeFocus_pwr_desc>ブレードダンサーとしての鍛錬を進めます。各レベルの習得にはスキルポイントが2必要で、クラス特性が強化されます。
+レベル 0: 近接命中 +3、移動 +0.15、精神崩壊閾値 -3%
+レベル 1: 近接命中 +6、移動 +0.20、精神崩壊閾値 -5%
+レベル 2: 近接命中 +10、移動 +0.30、精神崩壊閾値 -8%、痛みショック閾値 +5%
+レベル 3: 近接命中 +15、移動 +0.40、精神崩壊閾値 -10%、痛みショック閾値 +10%</TM_BladeFocus_pwr_desc>
+  <TM_BladeSpin_eff>無造作なる一閃</TM_BladeSpin_eff>
+  <TM_BladeSpin_eff_desc>スキルポイントごとに「ブレードスピン」のスタミナ消費を10%軽減します。</TM_BladeSpin_eff_desc>
+  <TM_BladeSpin_pwr>研ぎ澄まされし刃</TM_BladeSpin_pwr>
+  <TM_BladeSpin_pwr_desc>スキルレベルごとに斬撃回数を1回増やします（基礎2回）。
+また、レベルごとに「ブレードスピン」の命中率を4%上昇させます（基礎50%）。</TM_BladeSpin_pwr_desc>
+  <TM_BladeSpin_ver>間合いの拡張</TM_BladeSpin_ver>
+  <TM_BladeSpin_ver_desc>スキルレベルごとに「ブレードスピン」の半径を0.5セル拡大します（基礎2セル）。
+また、レベルごとに「ブレードスピン」の命中率を4%上昇させます（基礎50%）。</TM_BladeSpin_ver_desc>
+  <TM_Blink_eff>ブリンク効率</TM_Blink_eff>
+  <TM_Blink_eff_desc>レベルごとに「ブリンク」のマナ消費を基礎マナ消費の10%分軽減します。</TM_Blink_eff_desc>
+  <TM_Blizzard_eff>ブリザード効率</TM_Blizzard_eff>
+  <TM_Blizzard_eff_desc>レベルごとに「ブリザード」のマナ消費を基礎マナ消費の8%分軽減します。</TM_Blizzard_eff_desc>
+  <TM_Blizzard_pwr>ブリザード威力</TM_Blizzard_pwr>
+  <TM_Blizzard_pwr_desc>氷片と雪塊の降り注ぐ頻度を増加させます。
+スキルレベルごとに「ブリザード」の効果半径を0.5セル拡大します。</TM_Blizzard_pwr_desc>
+  <TM_Blizzard_ver>ブリザード応用</TM_Blizzard_ver>
+  <TM_Blizzard_ver_desc>レベルごとに「ブリザード」の持続時間を1.5秒延長します。
+スキルレベルごとに「ブリザード」の効果半径を0.5セル拡大します。</TM_Blizzard_ver_desc>
+  <TM_BloodForBlood_eff>血の絆</TM_BloodForBlood_eff>
+  <TM_BloodForBlood_eff_desc>スキルレベルごとに「血には血を」に必要な血魔力消費を6%軽減します。</TM_BloodForBlood_eff_desc>
+  <TM_BloodForBlood_pwr>血友病</TM_BloodForBlood_pwr>
+  <TM_BloodForBlood_pwr_desc>「血には血を」の持続時間を10%延長します。</TM_BloodForBlood_pwr_desc>
+  <TM_BloodForBlood_ver>生命の脈動</TM_BloodForBlood_ver>
+  <TM_BloodForBlood_ver_desc>スキルレベルごとに「血には血を」の回復量を0.35ポイント増加させます（基礎1ポイント）。
+
+「血には血を」の各発動ごとに術者から治癒の波動が放たれ、周囲の味方ポーンを回復できるようになります。スキルレベルに応じて治癒波動の半径が拡大します：
+レベル 0: なし
+レベル 1: 半径1セル
+レベル 2: 半径2セル
+レベル 3: 半径3セル</TM_BloodForBlood_ver_desc>
+  <TM_BloodGift_eff>血の供犠</TM_BloodGift_eff>
+  <TM_BloodGift_eff_desc>スキルポイントごとに「血の供犠」のマナ消費を6%軽減し、すべての血魔術の血魔力消費を3%軽減します。</TM_BloodGift_eff_desc>
+  <TM_BloodGift_pwr>血こそ力</TM_BloodGift_pwr>
+  <TM_BloodGift_pwr_desc>スキルポイントごとにすべての血魔術のダメージを10%増加させます。</TM_BloodGift_pwr_desc>
+  <TM_BloodGift_ver>純血</TM_BloodGift_ver>
+  <TM_BloodGift_ver_desc>「血の供犠」や出血によって得られる血魔力量を10%増加させます。スキルレベルが上がると、「血の供犠」詠唱時に周囲の地面にある鮮血からも力を引き出せるようになります：
+レベル 0: なし
+レベル 1: 半径1セル
+レベル 2: 半径3セル
+レベル 3: 半径5セル</TM_BloodGift_ver_desc>
+  <TM_BloodMoon_eff>渇望</TM_BloodMoon_eff>
+  <TM_BloodMoon_eff_desc>血の怪異が呼び声を待ちわび、スキルポイントごとに「ブラッドムーン」の血魔力消費を4%軽減し、血の怪異の攻撃頻度を5%高めます。</TM_BloodMoon_eff_desc>
+  <TM_BloodMoon_pwr>満月</TM_BloodMoon_pwr>
+  <TM_BloodMoon_pwr_desc>夜をより深く染め上げて強力な血の怪異を呼び出し、スキルレベルごとに体格とダメージを15%増加させます。</TM_BloodMoon_pwr_desc>
+  <TM_BloodMoon_ver>終わらぬ夜</TM_BloodMoon_ver>
+  <TM_BloodMoon_ver_desc>スキルポイントごとに「ブラッドムーン」の持続時間を10%延長します。</TM_BloodMoon_ver_desc>
+  <TM_BloodShield_eff>奔流する血</TM_BloodShield_eff>
+  <TM_BloodShield_eff_desc>スキルレベルごとに「ブラッドシールド」に必要な血魔力消費を6%軽減します。</TM_BloodShield_eff_desc>
+  <TM_BloodShield_pwr>凝固せし血</TM_BloodShield_pwr>
+  <TM_BloodShield_pwr_desc>スキルポイントごとに「ブラッドシールド」の耐久強度を10%増加させます。</TM_BloodShield_pwr_desc>
+  <TM_BloodShield_ver>傷口の凝血</TM_BloodShield_ver>
+  <TM_BloodShield_ver_desc>スキルレベルごとに「ブラッドシールド」が生み出す治癒量を15%増加させます。</TM_BloodShield_ver_desc>
+  <TM_BondedAnimalRelease>{0}と{1}の絆が解かれ、{0}は野生へと姿を消しました。</TM_BondedAnimalRelease>
+  <TM_BondedAnimalReleaseToColony>{0}と{1}の絆は解かれましたが、{0}はコロニーに留まることを選びました。</TM_BondedAnimalReleaseToColony>
+  <TM_BondedPawnNotSpawned>絆を結んだポーン{0}と接続できません（魂が転移中です）。</TM_BondedPawnNotSpawned>
+  <TM_BonusDamage>ボーナスダメージ: {0}</TM_BonusDamage>
+  <TM_BookCausesWeakness>この魔導書を学習すると、読者は「魔力衰弱」状態になります。</TM_BookCausesWeakness>
+  <TM_BookExperienceCombat>武術クラス経験値獲得量</TM_BookExperienceCombat>
+  <TM_BookExperienceGrimoire>魔法クラス経験値獲得量</TM_BookExperienceGrimoire>
+  <TM_BowTraining_pwr>弓術の極意</TM_BowTraining_pwr>
+  <TM_BowTraining_pwr_desc>弓の扱いを極めます。各レベルの習得にはスキルポイントが2必要です。
+レベル 0: 弓ダメージ +20%、視覚 +20%、聴覚 +20%
+レベル 1: 弓ダメージ +40%、視覚 +40%、聴覚 +40%
+レベル 2: 弓ダメージ +60%、視覚 +60%、聴覚 +60%、呼吸 +15%
+レベル 3: 弓ダメージ +80%、視覚 +80%、聴覚 +80%、呼吸 +25%、血液ろ過 +10%</TM_BowTraining_pwr_desc>
+  <TM_Branding_eff>刻印の達人</TM_Branding_eff>
+  <TM_Branding_eff_desc>スキルレベルごとにマナ自然回復ペナルティを10%軽減します。</TM_Branding_eff_desc>
+  <TM_Branding_pwr>出力強化</TM_Branding_pwr>
+  <TM_Branding_pwr_desc>各刻印の効果強度を高めます。</TM_Branding_pwr_desc>
+  <TM_BrokenOutOfMentalState>{0}は精神守護の助けによって精神状態「{1}」から立ち直りました。</TM_BrokenOutOfMentalState>
+  <TM_BuckshotFireCount>バックショット散弾数: {0}</TM_BuckshotFireCount>
+  <TM_CQCDisabled>近接格闘術（CQC）：無効</TM_CQCDisabled>
+  <TM_CQCEnabled>近接格闘術（CQC）：有効</TM_CQCEnabled>
+  <TM_CQCToggleDesc>近接格闘術（CQC）の自動発動を切り替えます。このアビリティは近接戦闘時にのみ発動します。</TM_CQCToggleDesc>
+  <TM_CQC_eff>俊敏</TM_CQC_eff>
+  <TM_CQC_eff_desc>スキルレベルごとにCQCのエネルギー消費を10%軽減します。</TM_CQC_eff_desc>
+  <TM_CQC_pwr>剛力</TM_CQC_pwr>
+  <TM_CQC_pwr_desc>スキルレベルごとにCQC打撃のダメージを2増加させます（基礎ダメージ10-14）。</TM_CQC_pwr_desc>
+  <TM_CQC_ver>体幹均衡</TM_CQC_ver>
+  <TM_CQC_ver_desc>CQC攻撃の発動確率を高めます：
+レベル 0: 20%
+レベル 1: 25%
+レベル 2: 28%
+レベル 3: 30%</TM_CQC_ver_desc>
+  <TM_CanNotTeachCombat>{1}は戦士ではないため、{0}は{1}に武術を指導できません。</TM_CanNotTeachCombat>
+  <TM_CanNotTeachCombatDislike>{0}は{1}への好感度が低いため、武術の指導を拒否しました。</TM_CanNotTeachCombatDislike>
+  <TM_CanNotTeachMagic>{1}はメイジではないため、{0}は{1}に魔法を指導できません。</TM_CanNotTeachMagic>
+  <TM_CanNotTeachMagicDislike>{0}は{1}への好感度が低いため、魔法の指導を拒否しました。</TM_CanNotTeachMagicDislike>
+  <TM_CancelPolymorph>変身を解除</TM_CancelPolymorph>
+  <TM_CancelPolymorphDesc>変身前の本来の姿へと戻ります。</TM_CancelPolymorphDesc>
+  <TM_CannontConsumeCorpseType>この種類の死体は吸収できません。</TM_CannontConsumeCorpseType>
+  <TM_CannotAlterWeatherType>{0}から別の天候へ変化させることはできません</TM_CannotAlterWeatherType>
+  <TM_CannotCastUnderRoof>{0}は屋根の下から{1}を使用できません。</TM_CannotCastUnderRoof>
+  <TM_CannotCreateStone>{0}はまだ{1}からアーティファクトを生成できません。</TM_CannotCreateStone>
+  <TM_CannotDrop>{0}を落とせません</TM_CannotDrop>
+  <TM_CannotEnchantArtifact>{0}は{1}に付呪できません。このアイテムはこれ以上付呪できません。</TM_CannotEnchantArtifact>
+  <TM_CannotMimicBloodMage>ブラッドメイジのアビリティは模倣できません。</TM_CannotMimicBloodMage>
+  <TM_CannotPossess>{0}は{1}に憑依できません。</TM_CannotPossess>
+  <TM_CannotPossessNow>現在の状態の{1}には、{0}は憑依できません。</TM_CannotPossessNow>
+  <TM_CannotReach>到達できません</TM_CannotReach>
+  <TM_CannotSoulBondAnother>{0}は{1}と魂の絆を結べません。{1}はすでに他の者とこの種の絆を維持しています。</TM_CannotSoulBondAnother>
+  <TM_CannotSoulBondThing>対象と魂の絆を結べません。{0}が魂の絆の恩恵を受けられるのは、近しい魂を持つ生きたポーンのみです。</TM_CannotSoulBondThing>
+  <TM_CannotSoulBondUndead>{0}はアンデッドと魂の絆を結べません。</TM_CannotSoulBondUndead>
+  <TM_CannotSoulBondUnwilling>{1}と魂の絆を結べません。{0}が魂の絆を結べるのは合意のあるポーン（同一派閥）のみです。</TM_CannotSoulBondUnwilling>
+  <TM_CannotUseGemOfInsight>{0}はすでに魔法または武術の特性を持っているかアンデッドであるため、この宝玉を使用できません。</TM_CannotUseGemOfInsight>
+  <TM_CannotUseOnLiving>この呪文は生者には使用できません。</TM_CannotUseOnLiving>
+  <TM_CantSummonSelf>自分自身を召喚することはできません。</TM_CantSummonSelf>
+  <TM_Cantrips_eff>初級呪文効率</TM_Cantrips_eff>
+  <TM_Cantrips_eff_desc>スキルポイントごとに最大MP予約コストを3%、エネルギー回復ペナルティを3%軽減します。
+レベル 15: ワンダラーがスタミナを獲得し、クラス不問の武術アビリティを習得できるようになります。</TM_Cantrips_eff_desc>
+  <TM_Cantrips_pwr>初級呪文威力</TM_Cantrips_pwr>
+  <TM_Cantrips_pwr_desc>初級呪文（キャントリップ）にさらなる威力を付与します：
+レベル 1: 「煙幕」が敵に盲目を付与
+レベル 2: 「アルケインボルト」の最低連射数が2に増加
+レベル 3: 「ダートデビル」の移動速度が33%上昇
+レベル 4: 「消火」がエレメンタルにダメージを与え、デーモンに大ダメージを与える
+レベル 5: 「テレポート」「ヒール」「ミニオン召喚」が威力レベル1のクラス強化を獲得
+レベル 6: 「マナ譲渡」と「マナ吸収」が常にバフ／デバフを付与
+レベル 7: 「アルケインボルト」の最低連射数が3に増加
+レベル 8: 「魔導修繕」の修復速度が25%上昇
+レベル 9: 「ライトニングトラップ」の発動効果が長持ちし、雪面を生成
+レベル 10: 「テレポート」「ヒール」「ミニオン召喚」が威力レベル2のクラス強化を獲得
+レベル 11: 「魔導ヒーター」が敵に炎を吐きかける
+レベル 12: 「魔導クーラー」が周囲の敵の移動速度を低下させる
+レベル 13: 「魔導パワーノード」が周囲の敵を感電させる
+レベル 14: 「雨乞い」が通常の雨の代わりに敵へ落雷を集中させる激しい雷雨を引き起こす
+レベル 15: 「テレポート」「ヒール」「ミニオン召喚」が威力レベル3のクラス強化を獲得</TM_Cantrips_pwr_desc>
+  <TM_Cantrips_ver>初級呪文応用</TM_Cantrips_ver>
+  <TM_Cantrips_ver_desc>初級呪文（キャントリップ）にさらなる実用性と応用効果を付与します：
+レベル 1: 「ブリンク」が着地地点周囲の敵をスタンさせる
+レベル 2: 「煙幕」の半径が2セル拡大
+レベル 3: 「マナシールド」の効率が25%向上
+レベル 4: 「ダートデビル」の持続時間が25%延長
+レベル 5: 「テレポート」「ヒール」「ミニオン召喚」が応用レベル1のクラス強化を獲得
+レベル 6: 「魔導クーラー」「魔導ヒーター」「魔導パワーノード」が小幅なバフを付与
+レベル 7: 「マナシールド」の効率が40%向上
+レベル 8: 「魔導修繕」が対象にデバフを与えなくなる
+レベル 9: 「魔導クーラー」「魔導ヒーター」「魔導パワーノード」が追加バフを付与
+レベル 10: 「テレポート」「ヒール」「ミニオン召喚」が応用レベル2のクラス強化を獲得
+レベル 11: 「ブラー」の回避率が20%から30%に上昇
+レベル 12: 「透明化」の持続時間が25%延長され、発動時に自己治癒を付与
+レベル 13: 「メイジライト」が7〜13秒ごとに24セル以内の敵へ電撃を放つ
+レベル 14: 「EMP」が40%の確率でロボットやメカノイドに「サボタージュ」を試みる
+レベル 15: 「テレポート」「ヒール」「ミニオン召喚」が応用レベル3のクラス強化を獲得</TM_Cantrips_ver_desc>
+  <TM_CarvingFailedChance>ルーンの刻印に失敗しました。</TM_CarvingFailedChance>
+  <TM_CasterMute>{0}は沈黙状態のため呪文を詠唱できません。</TM_CasterMute>
+  <TM_CeaseToExist>{0}の存在が消滅しました...</TM_CeaseToExist>
+  <TM_ChainLightning_eff>帯電大気</TM_ChainLightning_eff>
+  <TM_ChainLightning_eff_desc>スキルポイントごとにマナ消費を6%軽減します。</TM_ChainLightning_eff_desc>
+  <TM_ChainLightning_pwr>嵐の父</TM_ChainLightning_pwr>
+  <TM_ChainLightning_pwr_desc>スキルポイントごとに「チェインライトニング」のダメージを10%増加させます。</TM_ChainLightning_pwr_desc>
+  <TM_ChainLightning_ver>連鎖する稲妻</TM_ChainLightning_ver>
+  <TM_ChainLightning_ver_desc>スキルポイントごとに「チェインライトニング」が分岐・跳躍する回数を1回増やします。</TM_ChainLightning_ver_desc>
+  <TM_ChaosTradition_eff>変幻自在</TM_ChaosTradition_eff>
+  <TM_ChaosTradition_eff_desc>カオスメイジは変化の中でこそ輝きます ― 「混沌の流儀」を使用した際、スキルレベルごとに追加の恩恵を得ます。習得には2スキルポイント必要です。
+
+レベル 0: 習得中の全アビリティを入れ替える
+レベル 1: 24時間の間、心情+8のボーナスを得る
+レベル 2: 最大40のマナを獲得する
+レベル 3: 能力値を上昇させる累積バフを付与する</TM_ChaosTradition_eff_desc>
+  <TM_ChaosTradition_pwr>混沌の奔流</TM_ChaosTradition_pwr>
+  <TM_ChaosTradition_pwr_desc>ワイルドマジックが有益な魔力高揚を引き起こす確率を高め、暴走する確率を下げます（常に3%である中立事象の確率は変化しません）。習得には2スキルポイント必要です。
+
+レベル 0: (+)2% : (-)5%
+レベル 1: (+)3% : (-)4%
+レベル 2: (+)4% : (-)3%
+レベル 3: (+)5% : (-)2%</TM_ChaosTradition_pwr_desc>
+  <TM_ChaosTradition_ver>万象変化</TM_ChaosTradition_ver>
+  <TM_ChaosTradition_ver_desc>カオスメイジが「混沌の流儀」によって同時習得できるアビリティ数を増やします。「混沌の流儀」自体は決して消去されません。習得には2スキルポイント必要です。
+
+レベル 0: アビリティ2個
+レベル 1: アビリティ3個
+レベル 2: アビリティ4個
+レベル 3: アビリティ5個</TM_ChaosTradition_ver_desc>
+  <TM_ChargeManaStorage>充填率: {0}%</TM_ChargeManaStorage>
+  <TM_ChargePortal>ポータル充填率: {0}%</TM_ChargePortal>
+  <TM_CheckPointsForMoreInfo>各スキル項目にマウスカーソルを合わせると、強化内容の詳細を確認できます。</TM_CheckPointsForMoreInfo>
+  <TM_Chi_eff>生命の篩</TM_Chi_eff>
+  <TM_Chi_eff_desc>スキルポイントごとに気アビリティの使用に必要な気の消費量を6%軽減します。</TM_Chi_eff_desc>
+  <TM_Chi_pwr>破魔の奔流</TM_Chi_pwr>
+  <TM_Chi_pwr_desc>燃焼させる最大エネルギー量を20%増加させます（基礎最大値50）。
+対象ポーンは燃焼したエネルギー1につき0.4ダメージを受け、スタン状態になります。</TM_Chi_pwr_desc>
+  <TM_Chi_ver>霊気蓄電体</TM_Chi_ver>
+  <TM_Chi_ver_desc>スキルポイントごとに気の自然減衰を20%軽減します。</TM_Chi_ver_desc>
+  <TM_ChronostaticField_eff>好機の掌握</TM_ChronostaticField_eff>
+  <TM_ChronostaticField_eff_desc>スキルレベルごとに「時間静止場」の詠唱コストを6%軽減します。</TM_ChronostaticField_eff_desc>
+  <TM_ChronostaticField_pwr>タイムループ</TM_ChronostaticField_pwr>
+  <TM_ChronostaticField_pwr_desc>スキルレベルごとに「時間静止場」の持続時間を20%延長します（基礎持続時間26秒）。</TM_ChronostaticField_pwr_desc>
+  <TM_ChronostaticField_ver>時の捕縛者</TM_ChronostaticField_ver>
+  <TM_ChronostaticField_ver_desc>スキルレベルごとに「時間静止場」が抵抗される確率を10%低下させます。抵抗率は術者の呪文威力と対象の耐性によって補正されます。
+
+レベル 0: 60%
+レベル 1: 70%
+レベル 2: 80%
+レベル 3: 90%</TM_ChronostaticField_ver_desc>
+  <TM_ClassOptions>クラス設定</TM_ClassOptions>
+  <TM_CleaveChance>なぎ払い発動率 {0}%</TM_CleaveChance>
+  <TM_CleaveDisabled>なぎ払い：無効</TM_CleaveDisabled>
+  <TM_CleaveEnabled>なぎ払い：有効</TM_CleaveEnabled>
+  <TM_CleaveToggleDesc>グラディエーターの「なぎ払い」の自動使用を切り替えます。このアビリティは近接戦闘時にのみ発動します。</TM_CleaveToggleDesc>
+  <TM_Cleave_eff>なぎ払い効率</TM_Cleave_eff>
+  <TM_Cleave_eff_desc>「なぎ払い」発動時のスタミナ消費を基礎スタミナ消費の10%分軽減します。</TM_Cleave_eff_desc>
+  <TM_Cleave_pwr>なぎ払い威力</TM_Cleave_pwr>
+  <TM_Cleave_pwr_desc>「なぎ払い」は主対象に与えた元ダメージの一定割合を周囲の敵にも与えます。
+レベル 0: 35%
+レベル 1: 40%
+レベル 2: 45%
+レベル 3: 50%</TM_Cleave_pwr_desc>
+  <TM_Cleave_ver>なぎ払い応用</TM_Cleave_ver>
+  <TM_Cleave_ver_desc>レベルごとに「なぎ払い」が二連撃になる確率を15%増加させます（基礎確率0%）。</TM_Cleave_ver_desc>
+  <TM_CombatDrugs_pwr>薬効強度</TM_CombatDrugs_pwr>
+  <TM_CombatDrugs_pwr_desc>付与される強化効果の数を増やします：
+レベル 0: 効果1種
+レベル 1: 効果2種
+レベル 2: 効果3種
+レベル 3: 全4種の効果</TM_CombatDrugs_pwr_desc>
+  <TM_CombatDrugs_ver>安定化処方</TM_CombatDrugs_ver>
+  <TM_CombatDrugs_ver_desc>基礎120秒に加え、スキルレベルごとに持続時間が20秒延長されます。</TM_CombatDrugs_ver_desc>
+  <TM_CommandMakePortalStockpileDesc>ポータルの周囲に備蓄ゾーンを作成します。アイテム転送時、ポータルはこの備蓄ゾーン内のすべてのアイテムを転送します。</TM_CommandMakePortalStockpileDesc>
+  <TM_CommandMakePortalStockpileLabel>ポータル備蓄ゾーン</TM_CommandMakePortalStockpileLabel>
+  <TM_CommanderAura_eff>指揮官の仮面</TM_CommanderAura_eff>
+  <TM_CommanderAura_eff_desc>スキルポイントごとに発動エネルギー消費および維持コストを10%軽減します。</TM_CommanderAura_eff_desc>
+  <TM_CommanderAura_pwr>先見の指導者</TM_CommanderAura_pwr>
+  <TM_CommanderAura_pwr_desc>「コマンダーオーラ」の効果を高め、鼓舞演説の間隔を10%短縮します。</TM_CommanderAura_pwr_desc>
+  <TM_CommanderAura_ver>鼓舞するカリスマ</TM_CommanderAura_ver>
+  <TM_CommanderAura_ver_desc>スキルポイントごとに「コマンダーオーラ」の範囲を2セル拡大し（基礎15セル）、ポーンへのオーラ効果持続時間を10%延長します（基礎はゲーム内時間0.5時間）。</TM_CommanderAura_ver_desc>
+  <TM_ConsumeCorpse_eff>貪欲なる吸収</TM_ConsumeCorpse_eff>
+  <TM_ConsumeCorpse_eff_desc>スキルレベルごとに「死体吸収」で回復するマナ量を7%増加させます。</TM_ConsumeCorpse_eff_desc>
+  <TM_ConsumeCorpse_ver>治癒の吸収</TM_ConsumeCorpse_ver>
+  <TM_ConsumeCorpse_ver_desc>「死体吸収」が術者の肉体的な傷も癒やすようになります。
+回復量は吸収する死体やアンデッドの種類（人間か動物か）および鮮度に応じて変化します。
+さらに敵アンデッドに与えるダメージがスキルレベルごとに15%増加します。</TM_ConsumeCorpse_ver_desc>
+  <TM_CorpseExplosion_eff>死体操作の極意</TM_CorpseExplosion_eff>
+  <TM_CorpseExplosion_eff_desc>スキルレベルごとに「死体爆破」のマナ消費を8%軽減します。</TM_CorpseExplosion_eff_desc>
+  <TM_CorpseExplosion_pwr>凄惨なる爆破</TM_CorpseExplosion_pwr>
+  <TM_CorpseExplosion_pwr_desc>スキルレベルごとに「死体爆破」のダメージを5増加させ、爆発半径も10%拡大します。
+レベル 0: 18-30
+レベル 1: 23-35
+レベル 2: 28-40
+レベル 3: 32-45</TM_CorpseExplosion_pwr_desc>
+  <TM_CorpseExplosion_ver>揮発性毒素</TM_CorpseExplosion_ver>
+  <TM_CorpseExplosion_ver_desc>スキルポイントごとに爆発までの遅延を1秒短縮し、爆発半径も10%拡大します。</TM_CorpseExplosion_ver_desc>
+  <TM_CreateAreas>マップ専用エリアを自動作成</TM_CreateAreas>
+  <TM_CreateAreasDesc>大地の精霊、物質変換、再生の種のための専用ゾーンを自動作成します。これらのゾーンは対応するアビリティの高度な運用に必要です（既に作成済みのエリアは削除されません）。後から手動でゾーンを作成することも可能ですが、名前は厳密に "earth sprites"、"transmutate"、"regrowth seed" と一致している必要があります。仕組み：大地の精霊は常に "earth sprites" エリア内から次の地形改変地点を選びます。「物質変換」を自動詠唱に設定した場合、エンチャンターは "transmutate" エリア内の装備のみを変換します。ドルイドは呪文が使用可能なとき、"regrowth seed" エリアに新しい再生の種を自動生成します（ゾーンの下に種用の備蓄ゾーンを重ねると最適です）。</TM_CreateAreasDesc>
+  <TM_CritChance>{0} クリティカルヒット: {1}</TM_CritChance>
+  <TM_CureDiseaseTypeFail>この種類の病気は治療できません。</TM_CureDiseaseTypeFail>
+  <TM_CureDisease_eff>自然治癒</TM_CureDisease_eff>
+  <TM_CureDisease_eff_desc>スキルレベルごとに「疾病治療」のコストを10%軽減します。</TM_CureDisease_eff_desc>
+  <TM_CureDisease_pwr>的確なる処置</TM_CureDisease_pwr>
+  <TM_CureDisease_pwr_desc>「疾病治療」の有効性を高めます。スキルレベルが高いほど、進行度を軽減するだけでなく病気を完治させる確率が上がります。
+レベル 0: 成功率75%
+レベル 1: 理解済みの病気（「病理知識」対象）に対して成功率100%
+レベル 2: 対象の病気免疫獲得速度を3日間+15%強化
+レベル 3: 対象の病気免疫獲得速度を5日間+25%強化</TM_CureDisease_pwr_desc>
+  <TM_CureDisease_ver>病理知識</TM_CureDisease_ver>
+  <TM_CureDisease_ver_desc>疾病の研究により、ドルイドがより重篤な病を治療できるようになります。
+レベル 0: インフルエンザ、傷口感染
+レベル 1: 回虫、食中毒、マラリア
+レベル 2: 眠り病、筋肉寄生虫、殺人鬼化（スカリア）
+レベル 3: ペスト、腐血病</TM_CureDisease_ver_desc>
+  <TM_DamageAbsorbed>吸収 ({0} - {1})</TM_DamageAbsorbed>
+  <TM_DamageAbsorbedAll>吸収</TM_DamageAbsorbedAll>
+  <TM_DeActivateGolem>休眠</TM_DeActivateGolem>
+  <TM_DeActivateGolemDesc>ゴーレムに休眠状態へ移行するよう命じます。ゴーレムは指定された休眠位置への帰還を試みます。到達不能な場合は現在地で停止します。帰還可能な場合に再度このコマンドを実行すると、帰還命令を上書きして現在地で即座に停止します。</TM_DeActivateGolemDesc>
+  <TM_DeActivatesGolem_Time>ゴーレムを休眠させます ― 休眠位置まで移動するため、少し時間がかかる場合があります。</TM_DeActivatesGolem_Time>
+  <TM_DeactivatePortal>ポータルを停止</TM_DeactivatePortal>
+  <TM_DeathBolt_eff>永劫の研鑽</TM_DeathBolt_eff>
+  <TM_DeathBolt_eff_desc>スキルレベルごとに「デスボルト」のマナ消費を6%軽減します。</TM_DeathBolt_eff_desc>
+  <TM_DeathBolt_pwr>不浄なる威光</TM_DeathBolt_pwr>
+  <TM_DeathBolt_pwr_desc>スキルレベルごとに「デスボルト」のダメージを5、「広がる闇」のダメージを3増加させます。
+レベル 0: 18-35、広がる闇: 12-24
+レベル 1: 23-40、広がる闇: 15-27
+レベル 2: 28-45、広がる闇: 18-30
+レベル 3: 33-50、広がる闇: 21-33</TM_DeathBolt_pwr_desc>
+  <TM_DeathBolt_ver>広がる闇</TM_DeathBolt_ver>
+  <TM_DeathBolt_ver_desc>着弾地点からさらに遠くまで闇が拡散するようになります。</TM_DeathBolt_ver_desc>
+  <TM_DeathMark_eff>効率的な死の刻印</TM_DeathMark_eff>
+  <TM_DeathMark_eff_desc>スキルレベルごとに「死の刻印」のマナ消費を8%軽減します。</TM_DeathMark_eff_desc>
+  <TM_DeathMark_pwr>圧倒する死の刻印</TM_DeathMark_pwr>
+  <TM_DeathMark_pwr_desc>スキルレベルごとに「死の刻印」の深刻度を50%増加させます。</TM_DeathMark_pwr_desc>
+  <TM_DeathMark_ver>蝕む呪詛</TM_DeathMark_ver>
+  <TM_DeathMark_ver_desc>「死の刻印」が恐怖や狂乱の異常を引き起こすようになります。スキルポイントごとに追加の状態異常を付与する確率が10%上昇します。</TM_DeathMark_ver_desc>
+  <TM_DeathRetaliationChance>死の報復の発動率</TM_DeathRetaliationChance>
+  <TM_DeathRetaliationDelay>死の報復の遅延倍率</TM_DeathRetaliationDelay>
+  <TM_DeathRetaliationIsLethal>死の報復を常に致死性にする</TM_DeathRetaliationIsLethal>
+  <TM_DisablingShot_eff>スタミナ効率</TM_DisablingShot_eff>
+  <TM_DisablingShot_eff_desc>スキルレベルごとに「無力化射撃」のスタミナ消費を10%軽減します。</TM_DisablingShot_eff_desc>
+  <TM_DisablingShot_ver>鎮静剤配合</TM_DisablingShot_ver>
+  <TM_DisablingShot_ver_desc>無力化弾に即効性の鎮静剤を組み込み、麻酔銃としての機能を兼ね備えさせます。被弾から復帰した後も対象の移動速度を大幅に低下させます。試行錯誤と研究（大半は試行錯誤）によって、スナイパーは適切な投与量を習得します。
+レベル 0: 鎮静剤なし
+レベル 1: 10-15秒（弱）
+レベル 2: 20-25秒（中）
+レベル 3: 30-45秒（強）</TM_DisablingShot_ver_desc>
+  <TM_Disguise_eff>継ぎ接ぎの外套</TM_Disguise_eff>
+  <TM_Disguise_eff_desc>スキルレベルごとに「欺瞞」の発動に必要なスタミナ消費を10%軽減します。</TM_Disguise_eff_desc>
+  <TM_Disguise_pwr>身体模写</TM_Disguise_pwr>
+  <TM_Disguise_pwr_desc>視覚欺瞞中の移動速度ペナルティを軽減します：
+レベル 0: 移動 -40%
+レベル 1: 移動 -20%
+レベル 2: 移動 0%
+レベル 3: 移動 +20%</TM_Disguise_pwr_desc>
+  <TM_Disguise_ver>欺瞞の仮面</TM_Disguise_ver>
+  <TM_Disguise_ver_desc>スキルレベルごとに「欺瞞」の持続時間を8秒延長します（基礎持続時間30秒）。</TM_Disguise_ver_desc>
+  <TM_DistortSpirit_eff>霊波制御</TM_DistortSpirit_eff>
+  <TM_DistortSpirit_eff_desc>スキルレベルごとに「魂の歪曲」の詠唱に必要な霊力消費を10%軽減し、最大対象数を1体増やします（基礎最大5体）。</TM_DistortSpirit_eff_desc>
+  <TM_DistortSpirit_pwr>歪曲強度</TM_DistortSpirit_pwr>
+  <TM_DistortSpirit_pwr_desc>スキルレベルごとに歪曲状態のポーンが受ける被ダメージを5%増加させます。</TM_DistortSpirit_pwr_desc>
+  <TM_DistortSpirit_ver>魂の裂傷</TM_DistortSpirit_ver>
+  <TM_DistortSpirit_ver_desc>スキルレベル1で「魂の歪曲」が少量の霊力吸収も付与するようになります。レベル2および3では霊力吸収量が増加し、術者がその霊力を吸収します。習得には2ポイント必要です。</TM_DistortSpirit_ver_desc>
+  <TM_DoesNotHaveArcanePathwayInspiration>{0}はもはやひらめきを保持していません。</TM_DoesNotHaveArcanePathwayInspiration>
+  <TM_Dominate_eff>影の号令</TM_Dominate_eff>
+  <TM_Dominate_eff_desc>「精神支配」のマナ消費を6%軽減し、別の宿主へ支配が伝播する際の深刻度消費を20%軽減します。</TM_Dominate_eff_desc>
+  <TM_Dominate_pwr>漆黒の闇</TM_Dominate_pwr>
+  <TM_Dominate_pwr_desc>「精神支配」の効力と伝播頻度を高めます。サキュバスは身体能力・戦闘能力を低下させ、ウォーロックは精神崩壊の種類と頻度を増やしつつ意識レベルを低下させます。</TM_Dominate_pwr_desc>
+  <TM_Dominate_ver>迫り来る破滅</TM_Dominate_ver>
+  <TM_Dominate_ver_desc>支配の影を深め、「精神支配」の持続時間と伝播半径を拡大します。
+レベル 0: 15-30秒、半径3セル
+レベル 1: 25-40秒、半径4セル
+レベル 2: 35-50秒、半径5セル
+レベル 3: 45-60秒、半径6セル</TM_Dominate_ver_desc>
+  <TM_DormantPositionUnreachable>選択された位置に到達できないか塞がれています ― キャンセルします</TM_DormantPositionUnreachable>
+  <TM_DragonStrike_eff>潜龍</TM_DragonStrike_eff>
+  <TM_DragonStrike_eff_desc>スキルレベルごとに「ドラゴンストライク」のスタミナおよび気の消費を10%軽減します。</TM_DragonStrike_eff_desc>
+  <TM_DragonStrike_pwr>龍の怒り</TM_DragonStrike_pwr>
+  <TM_DragonStrike_pwr_desc>スキルレベルごとに「ドラゴンストライク」のダメージを10%増加させます。</TM_DragonStrike_pwr_desc>
+  <TM_DragonStrike_ver>飛龍の歩法</TM_DragonStrike_ver>
+  <TM_DragonStrike_ver_desc>スキルレベルごとに「ドラゴンストライク」のパッシブ発動率を5%上昇させます（基礎30%・複数の敵と対峙している時のみ発動）。さらに周囲の対象を吹き飛ばす距離がスキルレベルごとに15%伸びます。</TM_DragonStrike_ver_desc>
+  <TM_DropGem>{0}を外す</TM_DropGem>
+  <TM_EarthSprites_eff>気まぐれな妖精</TM_EarthSprites_eff>
+  <TM_EarthSprites_eff_desc>スキルレベルごとに「大地の精霊」の初回詠唱マナ消費を6%軽減します。</TM_EarthSprites_eff_desc>
+  <TM_EarthSprites_pwr>スプリガンの力</TM_EarthSprites_pwr>
+  <TM_EarthSprites_pwr_desc>スキルレベルごとに「大地の精霊」の作業速度を20%上昇させます。このスキルはレベル5まで強化可能です。</TM_EarthSprites_pwr_desc>
+  <TM_EarthSprites_ver>マナ適応</TM_EarthSprites_ver>
+  <TM_EarthSprites_ver_desc>スキルレベルごとに「大地の精霊」維持によるマナ自然回復ペナルティを7%軽減します。
+レベル 0: マナ回復 -60%
+レベル 1: マナ回復 -53%
+レベル 2: マナ回復 -46%
+レベル 3: マナ回復 -39%</TM_EarthSprites_ver_desc>
+  <TM_EarthernHammer_eff>緩んだ土壌</TM_EarthernHammer_eff>
+  <TM_EarthernHammer_eff_desc>スキルレベルごとに「アースハンマー」のマナ消費を6%軽減します。</TM_EarthernHammer_eff_desc>
+  <TM_EarthernHammer_pwr>重岩操作</TM_EarthernHammer_pwr>
+  <TM_EarthernHammer_pwr_desc>ジオマンサーが操作できる岩石の総重量を増やします。地中から岩を引き抜くには重量3、地表付近の岩を投擲するには重量1を消費します。
+レベル 0: 重量 8
+レベル 1: 重量 10
+レベル 2: 重量 12
+レベル 3: 重量 14</TM_EarthernHammer_pwr_desc>
+  <TM_EarthernHammer_ver>重力変調</TM_EarthernHammer_ver>
+  <TM_EarthernHammer_ver_desc>各投擲の間隔を短縮し、術者に発生する硬直（スタン）時間を短縮します。</TM_EarthernHammer_ver_desc>
+  <TM_Efficiency>ライトニングストーム効率</TM_Efficiency>
+  <TM_ElementalShotToggleDesc>「エレメンタルショット」の有効／無効を切り替えます。有効時、銃器の弾丸に時折属性効果が付与されます。属性弾の発射には少量のマナを消費します。</TM_ElementalShotToggleDesc>
+  <TM_Elixir_eff>調合効率</TM_Elixir_eff>
+  <TM_Elixir_eff_desc>スキルレベルごとにエリクサーの作製に必要な材料数を8%軽減します。</TM_Elixir_eff_desc>
+  <TM_Elixir_pwr>薬効持続</TM_Elixir_pwr>
+  <TM_Elixir_pwr_desc>エリクサーの高効力段階の持続時間を2.4時間延長します。</TM_Elixir_pwr_desc>
+  <TM_Elixir_ver>薬学調合</TM_Elixir_ver>
+  <TM_Elixir_ver_desc>適切な調合知識により、薬草エリクサーの効能が拡張されます：
+レベル 0: 効果中、睡眠欲求の減少を抑え自然治癒力を高める
+レベル 1: 感染症を積極的に抑制する
+レベル 2: 病気を積極的に抑制する
+レベル 3: 恒久的な傷（古傷）を徐々に治癒する</TM_Elixir_ver_desc>
+  <TM_Empathy_eff>集団セラピー</TM_Empathy_eff>
+  <TM_Empathy_eff_desc>スキルレベルごとに「共感」の範囲を3セル拡大し、感情波動の発生間隔を2秒短縮します（初期発生間隔は21秒ごと）。</TM_Empathy_eff_desc>
+  <TM_Empathy_pwr>前向きな思考</TM_Empathy_pwr>
+  <TM_Empathy_pwr_desc>エンパスの精神力を高め、感情に呑まれる危険を抑えるとともに好意的な感情を伝播させる確率を高めます。
+精神崩壊耐性: [0,5,9,12,13,15]%
+好感情波動の確率: [5,10,15,20,25]%</TM_Empathy_pwr_desc>
+  <TM_Empathy_ver>開かれた心</TM_Empathy_ver>
+  <TM_Empathy_ver_desc>スキルレベルごとに全アビリティの呪文貫通力を10%上昇させます。</TM_Empathy_ver_desc>
+  <TM_Encase_eff>鋳型形成</TM_Encase_eff>
+  <TM_Encase_eff_desc>スキルレベルごとに「岩牢封じ」のスタミナ消費を8%軽減します。</TM_Encase_eff_desc>
+  <TM_Encase_pwr>不屈の岩石</TM_Encase_pwr>
+  <TM_Encase_pwr_desc>より強固な種類の石材を生成し、破壊されにくくします。</TM_Encase_pwr_desc>
+  <TM_Encase_ver>持続する岩壁</TM_Encase_ver>
+  <TM_Encase_ver_desc>スキルレベルごとに「岩牢封じ」の持続時間を4秒延長します。
+レベル 0: 30秒
+レベル 1: 34秒
+レベル 2: 38秒
+レベル 3: 42秒</TM_Encase_ver_desc>
+  <TM_EnchantItem>{0}に付呪する</TM_EnchantItem>
+  <TM_EnchantWeapon_eff>属性織り</TM_EnchantWeapon_eff>
+  <TM_EnchantWeapon_eff_desc>スキルレベルごとに「武器付呪」のマナ消費を10%軽減します。</TM_EnchantWeapon_eff_desc>
+  <TM_EnchantWeapon_pwr>属性の刃</TM_EnchantWeapon_pwr>
+  <TM_EnchantWeapon_pwr_desc>武器付呪の威力を高めます。
+炎: 平均ダメージ +33%
+氷: 平均ダメージ +25%
+雷撃スタン: スタン時間 +25%
+闇: 付与確率 +10%</TM_EnchantWeapon_pwr_desc>
+  <TM_EnchantedBody_eff>順応する肉体</TM_EnchantedBody_eff>
+  <TM_EnchantedBody_eff_desc>スキルレベルごとに「付呪の肉体」および「魅了のオーラ」のマナ維持コストを20%軽減します。</TM_EnchantedBody_eff_desc>
+  <TM_EnchantedBody_pwr>精神による肉体超越</TM_EnchantedBody_pwr>
+  <TM_EnchantedBody_pwr_desc>スキルレベルごとに「付呪の肉体」および「魅了のオーラ」の効果を約33%強化します。</TM_EnchantedBody_pwr_desc>
+  <TM_EnchantedBody_ver>魔力適応</TM_EnchantedBody_ver>
+  <TM_EnchantedBody_ver_desc>スキルレベルごとに「付呪の肉体」および「魅了のオーラ」のマナ回復ペナルティを20%軽減します。</TM_EnchantedBody_ver_desc>
+  <TM_EnchanterStone_eff>亜原子制御</TM_EnchanterStone_eff>
+  <TM_EnchanterStone_eff_desc>スキルレベルごとに「エンチャンターストーン」の詠唱マナを10%軽減し、最大MP予約コストを2マナ軽減します。</TM_EnchanterStone_eff_desc>
+  <TM_EnchanterStone_ver>素材の神秘</TM_EnchanterStone_ver>
+  <TM_EnchanterStone_ver_desc>より多様な種類の資源からアーティファクトを生成できるようになります。習得には2アビリティポイント必要です。
+レベル 0: 岩塊（スレート、砂岩、石灰岩、大理石、花崗岩）
+レベル 1: スチール、シルバー、*鉄
+レベル 2: 薬草、ヒスイ、木材
+レベル 3: ゴールド、マジサイト</TM_EnchanterStone_ver_desc>
+  <TM_EndSymbiosis>共生を解除</TM_EndSymbiosis>
+  <TM_EndSymbiosisDesc>エンパスが宿主から意識を切り離し、自身の肉体へと戻ります。宿主が共生体（本体）の近くにいる場合のみ実行できます。</TM_EndSymbiosisDesc>
+  <TM_EndingGameCondition>{0}は{1}の終了に成功しました。</TM_EndingGameCondition>
+  <TM_Enrage_eff>扇動者</TM_Enrage_eff>
+  <TM_Enrage_eff_desc>スキルポイントごとに「激昂」のマナ消費を6%軽減します。</TM_Enrage_eff_desc>
+  <TM_Enrage_pwr>止められぬ憤怒</TM_Enrage_pwr>
+  <TM_Enrage_pwr_desc>スキルポイントごとに「激昂」の強度を0.05増加させます（基礎強度0.25、最大強度0.5）。</TM_Enrage_pwr_desc>
+  <TM_Enrage_ver>冷徹なる怒り</TM_Enrage_ver>
+  <TM_Enrage_ver_desc>「激昂」が消費する感情量を軽減します。レベル3では娯楽（喜び）も消費して持続時間を大幅に延ばせるようになります。</TM_Enrage_ver_desc>
+  <TM_Entertain_pwr>即興演芸</TM_Entertain_pwr>
+  <TM_Entertain_pwr_desc>バードが社交的な交流を行う頻度を高めます。</TM_Entertain_pwr_desc>
+  <TM_Entertain_ver>絶え間ない笑い</TM_Entertain_ver>
+  <TM_Entertain_ver_desc>他の入植者と好意的な会話が成立する確率を高めます。</TM_Entertain_ver_desc>
+  <TM_Exception>{0}が{1}を詠唱中に例外エラーが発生しました ― マナを返還してアビリティ処理を中断します。</TM_Exception>
+  <TM_ExceptionClose>{0}の終了処理中に例外エラーが発生しました ― アビリティを終了します。</TM_ExceptionClose>
+  <TM_ExceptionTick>{0}の実行中に例外エラーが発生しました ― アビリティを直ちに終了します。</TM_ExceptionTick>
+  <TM_Explosion_eff>詠唱短縮</TM_Explosion_eff>
+  <TM_Explosion_eff_desc>スキルレベルごとに「エクスプロージョン」のエネルギー消費を1%軽減します。</TM_Explosion_eff_desc>
+  <TM_Explosion_pwr>破壊の極致</TM_Explosion_pwr>
+  <TM_Explosion_pwr_desc>スキルレベルごとに「エクスプロージョン」のダメージを2%増加させます。</TM_Explosion_pwr_desc>
+  <TM_Explosion_ver>魔眼精密化</TM_Explosion_ver>
+  <TM_Explosion_ver_desc>スキルレベルごとに「エクスプロージョン」の発動所要時間を1%短縮し、レベル10／20／30で爆発半径を1セルずつ拡大します（初期12セル）。</TM_Explosion_ver_desc>
+  <TM_EyeOfTheStorm_eff>大気吸収</TM_EyeOfTheStorm_eff>
+  <TM_EyeOfTheStorm_eff_desc>大気中のエネルギーを利用して嵐を生み出し、スキルレベルごとにマナ消費を5%軽減します。</TM_EyeOfTheStorm_eff_desc>
+  <TM_EyeOfTheStorm_pwr>大地裂き</TM_EyeOfTheStorm_pwr>
+  <TM_EyeOfTheStorm_pwr_desc>レベルごとに「台風の目」の落雷頻度を20%高め、1発あたりのダメージを20%増加させます。</TM_EyeOfTheStorm_pwr_desc>
+  <TM_EyeOfTheStorm_ver>完全なる嵐</TM_EyeOfTheStorm_ver>
+  <TM_EyeOfTheStorm_ver_desc>スキルレベルごとに落雷半径を1拡大します（基礎半径5）。</TM_EyeOfTheStorm_ver_desc>
+  <TM_FailedRangerBond>{1}は{0}との絆の形成に失敗しました（成功率{2}%）</TM_FailedRangerBond>
+  <TM_FieldTraining_eff>均衡鍛錬</TM_FieldTraining_eff>
+  <TM_FieldTraining_eff_desc>スキルポイントごとに最大SP予約コストを3%、エネルギー回復ペナルティを3%軽減します。
+レベル 15: ウェイファーラーがマナを獲得し、メイジの初級呪文（キャントリップ）を習得できるようになります。</TM_FieldTraining_eff_desc>
+  <TM_FieldTraining_pwr>致死戦技</TM_FieldTraining_pwr>
+  <TM_FieldTraining_pwr_desc>武術アビリティにさらなる威力を付与します：
+レベル 1: 「強打」のダメージ増加が25%になる
+レベル 2: 「柄頭打ち」で敵を非致死ダウンさせる確率が2倍になる
+レベル 3: 「投げナイフ」が囚人には即効鎮静剤、敵対ポーンには毒を付与する
+レベル 4: 「燃え盛る怒り」の強度が50%上昇
+レベル 5: 「スプリント」の移動速度上昇が40%になる
+レベル 6: 「強打」のダメージ増加が27.5%になる
+レベル 7: 「闘士の集中」中、近接攻撃命中時に20%の確率で対象を武装解除する
+レベル 8: 「テンペストストライク」が20%のダメージボーナスを得る
+レベル 9: 「レギオン」の威力をレベル1に引き上げる
+レベル 10: 「スプリント」の移動速度上昇が50%になる
+レベル 11: 「強打」のダメージ増加が30%になる
+レベル 12: 「投げナイフ」が1本ではなく3本同時に投擲する
+レベル 13: 「レギオン」の威力をレベル2に引き上げる
+レベル 14: 「燃え盛る怒り」の強度が100%上昇
+レベル 15: 「スプリント」の移動速度上昇が60%になる</TM_FieldTraining_pwr_desc>
+  <TM_FieldTraining_ver>野戦生存術</TM_FieldTraining_ver>
+  <TM_FieldTraining_ver_desc>武術アビリティにさらなる実用性と応用効果を付与します：
+レベル 1: 「闘士の集中」が睡眠欲求の低下を20%軽減
+レベル 2: 「強靭な皮膚」が各種耐性を12%上昇
+レベル 3: 「強靭な足腰」が採掘速度を20%上昇
+レベル 4: 「内なる治癒」の回復速度が65%上昇
+レベル 5: 「装備修復」が完全修復した装備から「死者の衣服」属性を除去する
+レベル 6: アビリティ「レギオン」を習得する
+レベル 7: 「強靭な皮膚」が各種耐性を14%上昇
+レベル 8: 「強靭な足腰」が建築速度を20%上昇
+レベル 9: 「レギオン」の応用をレベル1に引き上げる
+レベル 10: 「装備修復」有効中、ウェイファーラーは日常会話の際に他ポーンの装備も修理する
+レベル 11: 「内なる治癒」が傷跡などの恒久的な傷を徐々に治癒する
+レベル 12: 「強靭な皮膚」が各種耐性を15%上昇させ、近接攻撃者を傷つける棘を生やす
+レベル 13: 「レギオン」の応用をレベル2に引き上げる
+レベル 14: 「燃え盛る怒り」のスタミナ消費が35%軽減
+レベル 15: 「テンペストストライク」の1攻撃あたりのスタミナ消費が25%軽減</TM_FieldTraining_ver_desc>
+  <TM_FireSuppressionFlask_eff>調合効率</TM_FireSuppressionFlask_eff>
+  <TM_FireSuppressionFlask_eff_desc>スキルレベルごとに消火フラスコの作製に必要な材料量を15%軽減します。</TM_FireSuppressionFlask_eff_desc>
+  <TM_Fireball_eff>ファイアボール効率</TM_Fireball_eff>
+  <TM_Fireball_eff_desc>レベルごとにマナ消費を8%軽減します。</TM_Fireball_eff_desc>
+  <TM_Fireball_pwr>ファイアボール威力</TM_Fireball_pwr>
+  <TM_Fireball_pwr_desc>レベルごとに二次爆発の回数を3回増やします。</TM_Fireball_pwr_desc>
+  <TM_Fireball_ver>ファイアボール応用</TM_Fireball_ver>
+  <TM_Fireball_ver_desc>レベル1で「ファイアボール」が恐怖を付与するようになり、レベル2・3で恐怖の強度が上昇します。恐怖は敵の戦闘能力を低下させ、パニック状態で逃走させることがあります。</TM_Fireball_ver_desc>
+  <TM_Firebolt_eff>ファイアボルト効率</TM_Firebolt_eff>
+  <TM_Firebolt_eff_desc>レベルごとに「ファイアボルト」のマナ消費を10%軽減します。</TM_Firebolt_eff_desc>
+  <TM_Firebolt_pwr>ファイアボルト威力</TM_Firebolt_pwr>
+  <TM_Firebolt_pwr_desc>レベルごとに「ファイアボルト」のダメージを5増加させます。</TM_Firebolt_pwr_desc>
+  <TM_Fireclaw_eff>ファイアクロー効率</TM_Fireclaw_eff>
+  <TM_Fireclaw_eff_desc>レベルごとにマナ消費を10%軽減します。</TM_Fireclaw_eff_desc>
+  <TM_Fireclaw_pwr>ファイアクロー威力</TM_Fireclaw_pwr>
+  <TM_Fireclaw_pwr_desc>スキルレベルごとに「ファイアクロー」の各炎条が与えるダメージを4増加させます。
+レベル 1: 4
+レベル 2: 8
+レベル 3: 12</TM_Fireclaw_pwr_desc>
+  <TM_Fireclaw_ver>ファイアクロー応用</TM_Fireclaw_ver>
+  <TM_Fireclaw_ver_desc>レベル1および2で炎爪の本数が増え、レベル3で爪撃の攻撃半径が拡大します。</TM_Fireclaw_ver_desc>
+  <TM_Firestorm_eff>ファイアストーム効率</TM_Firestorm_eff>
+  <TM_Firestorm_eff_desc>レベルごとにマナ消費を5%軽減します。</TM_Firestorm_eff_desc>
+  <TM_Firestorm_pwr>ファイアストーム威力</TM_Firestorm_pwr>
+  <TM_Firestorm_pwr_desc>あらゆる種類の隕石の落下頻度を増加させます。
+スキルレベルごとに「ファイアストーム」の半径を0.5セル拡大します。</TM_Firestorm_pwr_desc>
+  <TM_Firestorm_ver>ファイアストーム応用</TM_Firestorm_ver>
+  <TM_Firestorm_ver_desc>スキルレベルごとに「ファイアストーム」の持続時間を1秒延長します。
+スキルレベルごとに「ファイアストーム」の半径を0.5セル拡大します。
+隕石の着弾時に発生する破片の数を増加させます。</TM_Firestorm_ver_desc>
+  <TM_FirstAid_eff>応急手当の心得</TM_FirstAid_eff>
+  <TM_FirstAid_eff_desc>スキルレベルごとに「自己応急処置」のエネルギー消費を10%軽減します。</TM_FirstAid_eff_desc>
+  <TM_FirstAid_pwr>トロルの血脈</TM_FirstAid_pwr>
+  <TM_FirstAid_pwr_desc>スキルレベルごとに処置できる負傷の数を1つ増やします（基礎2箇所）。</TM_FirstAid_pwr_desc>
+  <TM_FirstAid_ver>第二の皮膚</TM_FirstAid_ver>
+  <TM_FirstAid_ver_desc>「自己応急処置」の治療品質を向上させます：
+レベル 0: 0-40%
+レベル 1: 10-50%
+レベル 2: 20-60%
+レベル 3: 30-70%</TM_FirstAid_ver_desc>
+  <TM_FogOfTorment_eff>不死の凶風</TM_FogOfTorment_eff>
+  <TM_FogOfTorment_eff_desc>スキルレベルごとに「苦悶の霧」のマナ消費を8%軽減します。</TM_FogOfTorment_eff_desc>
+  <TM_FogOfTorment_pwr>死に至る苦悶</TM_FogOfTorment_pwr>
+  <TM_FogOfTorment_pwr_desc>スキルレベルごとに「苦悶の霧」が与えるダメージと能力低下を33%増加させます。さらにアンデッドへの回復量もスキルレベルごとに50%増加します。
+レベル 0: ダメージ 2-4、回復 2
+レベル 1: ダメージ 3-5、回復 3
+レベル 2: ダメージ 4-6、回復 4
+レベル 3: ダメージ 5-7、回復 5</TM_FogOfTorment_pwr_desc>
+  <TM_FogOfTorment_ver>立ち籠める濃霧</TM_FogOfTorment_ver>
+  <TM_FogOfTorment_ver_desc>「苦悶の霧」の持続時間を延ばし、効果発生間隔を短縮し、効果半径を拡大します。
+レベル 0: 半径6、2秒ごと、持続24秒
+レベル 1: 半径7、1.7秒ごと、持続27秒
+レベル 2: 半径8、1.4秒ごと、持続30秒
+レベル 3: 半径9、1.1秒ごと、持続33秒</TM_FogOfTorment_ver_desc>
+  <TM_FoldReality_eff>空間折り畳み効率</TM_FoldReality_eff>
+  <TM_FoldReality_eff_desc>スキルレベルごとに「空間折り畳み（フォールド・リアリティ）」のマナ消費を6%軽減します。</TM_FoldReality_eff_desc>
+  <TM_Fortitude_pwr>不屈の威力</TM_Fortitude_pwr>
+  <TM_Fortitude_pwr_desc>スキルレベルごとにダメージ軽減量を1増加させます。</TM_Fortitude_pwr_desc>
+  <TM_Fortitude_ver>不屈の応用</TM_Fortitude_ver>
+  <TM_Fortitude_ver_desc>レベルごとに被ダメージ1あたりのスタミナ変換量を0.5増加させます。
+変換はダメージ軽減前の数値に基づいて行われます（基礎変換率は被ダメージ1につきスタミナ+1）。</TM_Fortitude_ver_desc>
+  <TM_FoundNoReplicateRecipe>{0}の設計図またはレシピを特定できませんでした。</TM_FoundNoReplicateRecipe>
+  <TM_FoundNoReplicateTarget>複製可能な有効なアイテムを検出できませんでした。</TM_FoundNoReplicateTarget>
+  <TM_FrostRay_eff>フロストレイ効率</TM_FrostRay_eff>
+  <TM_FrostRay_eff_desc>「フロストレイ」のマナ消費を基礎マナ消費の8%分軽減します。</TM_FrostRay_eff_desc>
+  <TM_GameConditionAdded>{0}は{2}を改変しようとした際、{1}を引き起こしてしまいました。</TM_GameConditionAdded>
+  <TM_GameConditionChanged>{0}は誤って{1}を{2}へと変質させてしまいました！</TM_GameConditionChanged>
+  <TM_GameConditionMadePermanent>{0}が恒久化してしまいました。</TM_GameConditionMadePermanent>
+  <TM_GatewayBeyondMaximumRange>対象タイルは「ゲートウェイ」の到達射程外です。</TM_GatewayBeyondMaximumRange>
+  <TM_GolemAbilities>{0}のアビリティ</TM_GolemAbilities>
+  <TM_GolemAbilitiesButton>アビリティ</TM_GolemAbilitiesButton>
+  <TM_GolemAbilityEnabledDesc>{0}の使用を切り替えます: {1}</TM_GolemAbilityEnabledDesc>
+  <TM_GolemAbilityMinimum>アビリティ使用閾値:</TM_GolemAbilityMinimum>
+  <TM_GolemAbilityMinimumDesc>エネルギーを消費するアビリティを使用するために必要な最低エネルギー割合を設定します。エネルギー割合がこの値未満のとき、ゴーレムはエネルギー消費アビリティを使用しません。100%に設定するとアビリティ使用を無効化します。</TM_GolemAbilityMinimumDesc>
+  <TM_GolemActiveDefenseToggle>迎撃プロトコル</TM_GolemActiveDefenseToggle>
+  <TM_GolemActiveDefenseToggleDesc>起動迎撃を切り替えます。敵が脅威検知範囲内に入るとゴーレムが起動します。脅威検知範囲は休眠中のゴーレムを選択して「ゴーレム」タブを開くことで調整できます。</TM_GolemActiveDefenseToggleDesc>
+  <TM_GolemAssignArea>ゴーレムの活動範囲をこのエリアに制限します</TM_GolemAssignArea>
+  <TM_GolemAssignAreaDesc>許可エリア</TM_GolemAssignAreaDesc>
+  <TM_GolemAwakenMinimum>自動起動閾値:</TM_GolemAwakenMinimum>
+  <TM_GolemAwakenMinimumDesc>ゴーレムが作業遂行のために自動起動するエネルギー割合です。10%以下に設定すると自動起動を無効化します。</TM_GolemAwakenMinimumDesc>
+  <TM_GolemBillUnsuccessful>ゴーレム加工レシピ「{0}」を完了できませんでした。資源は返還されました</TM_GolemBillUnsuccessful>
+  <TM_GolemCannotReturn>指定された休眠位置に到達できないか塞がれているため、ゴーレムは帰還できませんでした。</TM_GolemCannotReturn>
+  <TM_GolemCharge>エネルギー: {0}%</TM_GolemCharge>
+  <TM_GolemChargesRemaining>残り行動回数: {0}</TM_GolemChargesRemaining>
+  <TM_GolemDormantWhenUpgrading>強化待機中は休眠を維持</TM_GolemDormantWhenUpgrading>
+  <TM_GolemDormantWhenUpgradingDesc>有効にすると、予約された強化レシピがある間ゴーレムは休眠状態を維持します（進行中の未完了強化がある場合は常に休眠を維持します）。</TM_GolemDormantWhenUpgradingDesc>
+  <TM_GolemDraftedFollow>徴兵中のみ追従</TM_GolemDraftedFollow>
+  <TM_GolemDraftedFollowDesc>主人が徴兵されている間のみ追従します。</TM_GolemDraftedFollowDesc>
+  <TM_GolemFollowsMaster>主人に追従</TM_GolemFollowsMaster>
+  <TM_GolemFollowsMasterDesc>有効にすると、ゴーレムは他のあらゆる作業よりも主人への追従と護衛を最優先します。主人が割り当てられている必要があります。</TM_GolemFollowsMasterDesc>
+  <TM_GolemLight>照明</TM_GolemLight>
+  <TM_GolemLightDesc>照明の切り替え</TM_GolemLightDesc>
+  <TM_GolemMasterDesc>このゴーレムの主人としてゴーレマンサーを割り当てます。主人を指定すると、そのゴーレマンサーを守るための高度な護衛行動をとるようになります。</TM_GolemMasterDesc>
+  <TM_GolemMasterLabel>ゴーレマンサー</TM_GolemMasterLabel>
+  <TM_GolemMinimumToActivate>起動に必要なエネルギーが不足しています: {0} / {1}</TM_GolemMinimumToActivate>
+  <TM_GolemName>ゴーレム名</TM_GolemName>
+  <TM_GolemNameDesc>ゴーレムの名前を変更します</TM_GolemNameDesc>
+  <TM_GolemPartReplaced>強化「{0}」が「{1}」を置き換えました（{2}には同種の強化を1つしか装着できません）。</TM_GolemPartReplaced>
+  <TM_GolemRestMinimum>休眠帰還閾値:</TM_GolemRestMinimum>
+  <TM_GolemRestMinimumDesc>ゴーレムがエネルギー再充填のために休眠位置へ戻って停止しようとするエネルギー割合です。0%になるとその場で自動停止します。</TM_GolemRestMinimumDesc>
+  <TM_GolemRestrictedAggression>追跡制限</TM_GolemRestrictedAggression>
+  <TM_GolemRestrictedAggressionDesc>有効にすると、ゴーレムは扉の向こう側や許可ゾーン外の標的に対して起動・追跡を行わなくなります。</TM_GolemRestrictedAggressionDesc>
+  <TM_GolemShowDormant>休眠フレームを表示</TM_GolemShowDormant>
+  <TM_GolemShowDormantDesc>このゴーレムの休眠位置にフレームを表示します。Mod設定メニューから全ゴーレム一括で切り替えることもできます。</TM_GolemShowDormantDesc>
+  <TM_GolemStationaryDefenseToggle>固定防衛プロトコル</TM_GolemStationaryDefenseToggle>
+  <TM_GolemStationaryDefenseToggleDesc>固定防衛機能を切り替えます。固定防衛中、ゴーレムは休眠状態のまま防衛兵装を使用します。</TM_GolemStationaryDefenseToggleDesc>
+  <TM_GolemThreatRange>脅威検知範囲:</TM_GolemThreatRange>
+  <TM_GolemThreatRangeDesc>休眠中のゴーレムが敵対目標を検知して起動・交戦する距離を設定します（稼働中のゴーレムが脅威に交戦する距離にも使用されます）。0に設定すると、近くに脅威がいても自動起動しなくなります。</TM_GolemThreatRangeDesc>
+  <TM_GolemUseAbilitiesWhileDormant>休眠中のアビリティ使用</TM_GolemUseAbilitiesWhileDormant>
+  <TM_GolemUseAbilitiesWhileDormantDesc>無効にすると、休眠中のゴーレムは一切アビリティを使用しなくなります。</TM_GolemUseAbilitiesWhileDormantDesc>
+  <TM_GolemWorkTypeEnabledDesc>{0}の担当を切り替えます</TM_GolemWorkTypeEnabledDesc>
+  <TM_Golemancy_eff>精密制御</TM_Golemancy_eff>
+  <TM_Golemancy_eff_desc>ゴーレム全体の稼働意識を高めます。
+意識: +[10, 15, 19, 23, 26]%</TM_Golemancy_eff_desc>
+  <TM_Golemancy_pwr>フレーム強化</TM_Golemancy_pwr>
+  <TM_Golemancy_pwr_desc>ゴーレムの移動速度とダメージ軽減率を向上させます。
+移動速度: +[10, 15, 19, 23, 26]%
+ダメージ軽減: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
+  <TM_Golemancy_ver>思考回路強化</TM_Golemancy_ver>
+  <TM_Golemancy_ver_desc>ゴーレマンサー自身の生産効率を高めます。
+作業速度: +[10, 15, 19, 23, 26]%
+研究速度: +[10, 15, 19, 23, 26]%
+負傷治癒速度: +[50, 60, 70, 80, 90]%</TM_Golemancy_ver_desc>
+  <TM_Grapple_eff>グラップル効率</TM_Grapple_eff>
+  <TM_Grapple_eff_desc>レベルごとに「グラップル」のスタミナ消費を基礎スタミナ消費の10%分軽減します。</TM_Grapple_eff_desc>
+  <TM_GraveBlade_eff>冥府の渡し守</TM_GraveBlade_eff>
+  <TM_GraveBlade_eff_desc>スキルレベルごとに「グレイヴブレード」のスタミナ消費を8%軽減します。</TM_GraveBlade_eff_desc>
+  <TM_GraveBlade_pwr>死の淵</TM_GraveBlade_pwr>
+  <TM_GraveBlade_pwr_desc>スキルレベルごとに「グレイヴブレード」の各刃のダメージを12%増加させます。</TM_GraveBlade_pwr_desc>
+  <TM_GraveBlade_ver>血と魂</TM_GraveBlade_ver>
+  <TM_GraveBlade_ver_desc>各斬撃ごとにスキルポイントあたり10%の確率で与ダメージの半分だけ術者を回復し、さらに／または対象に恐怖を与えます。</TM_GraveBlade_ver_desc>
+  <TM_GuardianSpirit_eff>スピリットリンク</TM_GuardianSpirit_eff>
+  <TM_GuardianSpirit_eff_desc>スキルポイントごとに「守護精霊」の詠唱コスト、最大MP予約コスト、マナ回復ペナルティを6%軽減します。</TM_GuardianSpirit_eff_desc>
+  <TM_GuardianSpirit_pwr>守護精霊顕現</TM_GuardianSpirit_pwr>
+  <TM_GuardianSpirit_pwr_desc>守護精霊のアビリティ性能を強化します：
+スピリットベア: 挑発対象数増加 (4 -> 9)、挑発成功率上昇 (60% -> 78%)、挑発範囲拡大 (15 -> 21)、ダメージ軽減増加 (4 -> 7)
+スピリットマングース: シャドウストライクのダメージ増加 (11 -> 16)・クリティカル率上昇 (40% -> 65%)、発動後の透明化 (1.5秒 -> 2.5秒) と加速 (2秒 -> 3秒) の持続時間延長
+スピリットクロウ: 呪詛成功率上昇 (50% -> 75%)、精神バフ「鴉の慧眼」の精神感応度と研究速度ボーナス強化 (20% -> 30%)</TM_GuardianSpirit_pwr_desc>
+  <TM_GuardianSpirit_ver>精霊の絆</TM_GuardianSpirit_ver>
+  <TM_GuardianSpirit_ver_desc>スキルポイントごとに守護精霊との「精霊の絆」の効果（移動、操作、治癒速度、痛み無視、回避率）を10%強化します。</TM_GuardianSpirit_ver_desc>
+  <TM_HarvestPassion_eff>威圧収奪</TM_HarvestPassion_eff>
+  <TM_HarvestPassion_eff_desc>スキルレベルごとに各反復での術者の娯楽消費量を20%軽減し、対象の娯楽吸収量を15%増加させます。</TM_HarvestPassion_eff_desc>
+  <TM_HarvestPassion_pwr>情熱狩り</TM_HarvestPassion_pwr>
+  <TM_HarvestPassion_pwr_desc>対象の娯楽が枯渇した後に情熱を刈り取れる確率を5%上昇させます（基礎確率は0.75秒ごとに25%）。また、可能な場合に追加の情熱を刈り取る確率もスキルレベルごとに30%上昇します（基礎10%）。術者の娯楽が尽きると試行は終了します。</TM_HarvestPassion_pwr_desc>
+  <TM_HarvestPassion_ver>絶望の淵</TM_HarvestPassion_ver>
+  <TM_HarvestPassion_ver_desc>ひらめきが発生する確率を1%上昇させます（基礎確率はゲーム内1時間ごとに2%）。</TM_HarvestPassion_ver_desc>
+  <TM_Headshot_eff>スタミナ効率</TM_Headshot_eff>
+  <TM_Headshot_eff_desc>スキルレベルごとに「ヘッドショット」のスタミナ消費を基礎消費量の10%分軽減します。</TM_Headshot_eff_desc>
+  <TM_Headshot_pwr>改良弾薬</TM_Headshot_pwr>
+  <TM_Headshot_pwr_desc>改良弾薬によって弾速を高め、重要臓器を破壊する確率を引き上げます。スキルポイントごとに「ヘッドショット」のダメージが10%増加します。</TM_Headshot_pwr_desc>
+  <TM_Headshot_ver>アドレナリン</TM_Headshot_ver>
+  <TM_Headshot_ver_desc>「ヘッドショット」で標的を仕留めるたび、スナイパーにアドレナリンが迸ってスタミナが一定割合回復します。
+レベル 0: なし
+レベル 1: スタミナ10%回復
+レベル 2: スタミナ20%回復
+レベル 3: スタミナ30%回復</TM_Headshot_ver_desc>
+  <TM_Heal_eff>ヒール効率</TM_Heal_eff>
+  <TM_Heal_eff_desc>「ヒール」のマナ消費を基礎マナ消費の7%分軽減します。</TM_Heal_eff_desc>
+  <TM_Heal_pwr>ヒール威力</TM_Heal_pwr>
+  <TM_Heal_pwr_desc>レベルごとに各負傷の回復量を2ポイント増加させます。</TM_Heal_pwr_desc>
+  <TM_Heal_ver>ヒール応用</TM_Heal_ver>
+  <TM_Heal_ver_desc>レベルごとに1回の呪文で治療できる最大負傷数を1つ増やします。</TM_Heal_ver_desc>
+  <TM_HealingCircle_eff>高効率魔法陣</TM_HealingCircle_eff>
+  <TM_HealingCircle_eff_desc>スキルポイントごとに「ヒーリングサークル」のマナ消費を7%軽減します。</TM_HealingCircle_eff_desc>
+  <TM_HealingCircle_pwr>癒やしの波動</TM_HealingCircle_pwr>
+  <TM_HealingCircle_pwr_desc>各負傷の回復量を増加させ、さらにスキルポイントごとに「ヒーリングサークル」の持続時間を3秒延長します。
+レベル 0: 体力10回復
+レベル 1: 体力12回復
+レベル 2: 体力14回復
+レベル 3: 体力16回復
+レベル 4: 体力18回復</TM_HealingCircle_pwr_desc>
+  <TM_HealingCircle_ver>満ち潮</TM_HealingCircle_ver>
+  <TM_HealingCircle_ver_desc>1回の波動で治療できる負傷数を増やし、さらにスキルポイントごとに「ヒーリングサークル」の持続時間を3秒延長します。
+レベル 0: 負傷1箇所
+レベル 1: 負傷2箇所
+レベル 2: 負傷3箇所
+レベル 3: 負傷4箇所</TM_HealingCircle_ver_desc>
+  <TM_Herbalist_eff>保存処理</TM_Herbalist_eff>
+  <TM_Herbalist_eff_desc>スキルレベルごとに薬草材料の劣化速度を10%軽減します。</TM_Herbalist_eff_desc>
+  <TM_Herbalist_pwr>薬草袋</TM_Herbalist_pwr>
+  <TM_Herbalist_pwr_desc>スキルレベルごとに薬師の薬草携行上限を10増やします。</TM_Herbalist_pwr_desc>
+  <TM_Herbalist_ver>野草採取</TM_Herbalist_ver>
+  <TM_Herbalist_ver_desc>スキルレベルごとに収穫時に得られる有用な薬草素材の量を10%増加させます。</TM_Herbalist_ver_desc>
+  <TM_Hex_eff>呪文詠唱</TM_Hex_eff>
+  <TM_Hex_eff_desc>スキルポイントごとに「呪詛（ヘックス）」のマナ消費を6%軽減します。</TM_Hex_eff_desc>
+  <TM_Hex_pwr>呪術師</TM_Hex_pwr>
+  <TM_Hex_pwr_desc>「呪詛」の付与成功率を10%上昇させます（基礎確率40%）。</TM_Hex_pwr_desc>
+  <TM_Hex_ver>イアオの顕現</TM_Hex_ver>
+  <TM_Hex_ver_desc>呪詛を受けた対象に適用される追加効果の威力を高めます。</TM_Hex_ver_desc>
+  <TM_HoldTheLine_eff>指揮官の威風</TM_HoldTheLine_eff>
+  <TM_HoldTheLine_eff_desc>スキルレベルごとに「戦線死守！」の号令に必要なスタミナを10%軽減します。</TM_HoldTheLine_eff_desc>
+  <TM_HoldTheLine_pwr>指揮統率力</TM_HoldTheLine_pwr>
+  <TM_HoldTheLine_pwr_desc>「戦線死守！」の効果と各対象ポーンへのシールド量を増加させます。このボーナスは固定値であり、号令を受けるポーンの人数に左右されません。</TM_HoldTheLine_pwr_desc>
+  <TM_HolyWrath_eff>清らかなる心</TM_HolyWrath_eff>
+  <TM_HolyWrath_eff_desc>「聖なる怒り」のマナ消費を基礎マナ消費の5%分軽減します。</TM_HolyWrath_eff_desc>
+  <TM_HolyWrath_pwr>聖なる報復</TM_HolyWrath_pwr>
+  <TM_HolyWrath_pwr_desc>1レベルごとに2アビリティポイント必要です。スキルレベルごとに天罰の打撃数を1回増やします（基礎5回）。</TM_HolyWrath_pwr_desc>
+  <TM_HolyWrath_ver>贖罪の光</TM_HolyWrath_ver>
+  <TM_HolyWrath_ver_desc>1レベルごとに2アビリティポイント必要です。
+レベル 1: 「聖なる怒り」の範囲内にいる味方が一時的に無敵になる
+レベル 2: 範囲内の味方が少量回復する
+レベル 3: 効果範囲内のすべての味方に「武威の祝福」を付与する</TM_HolyWrath_ver_desc>
+  <TM_Icebolt_eff>アイスボルト効率</TM_Icebolt_eff>
+  <TM_Icebolt_eff_desc>レベルごとに「アイスボルト」のマナ消費を基礎マナ消費の8%分軽減します。</TM_Icebolt_eff_desc>
+  <TM_Icebolt_pwr>アイスボルト威力</TM_Icebolt_pwr>
+  <TM_Icebolt_pwr_desc>あらかじめ氷弾を剃刀のように鋭い氷片へ砕きやすくすることで、「アイスボルト」の殺傷力を高めます。
+レベル 0: 氷片1つにつき 2〜5 ダメージ
+レベル 1: 氷片1つにつき 4〜9 ダメージ
+レベル 2: 氷片1つにつき 6〜13 ダメージ
+レベル 3: 氷片1つにつき 8〜17 ダメージ</TM_Icebolt_pwr_desc>
+  <TM_Icebolt_ver>アイスボルト応用</TM_Icebolt_ver>
+  <TM_Icebolt_ver_desc>「アイスボルト」の圧縮率とサイズを高め、スキルレベルごとに着弾時に飛び散る氷片の数を増やします。
+レベル 0: 氷片 2〜3個
+レベル 1: 氷片 3〜8個
+レベル 2: 氷片 4〜14個
+レベル 3: 氷片 5〜20個</TM_Icebolt_ver_desc>
+  <TM_Icon_Custom>カスタムクラス</TM_Icon_Custom>
+  <TM_Icon_Fighter>武術クラス</TM_Icon_Fighter>
+  <TM_Icon_Mage>魔法クラス</TM_Icon_Mage>
+  <TM_Icon_Undead>使役アンデッド</TM_Icon_Undead>
+  <TM_IgniteBlood_eff>血の火花</TM_IgniteBlood_eff>
+  <TM_IgniteBlood_eff_desc>スキルレベルごとに「血液発火」に必要な血魔力消費を6%軽減します。</TM_IgniteBlood_eff_desc>
+  <TM_IgniteBlood_pwr>大出血</TM_IgniteBlood_pwr>
+  <TM_IgniteBlood_pwr_desc>スキルレベルごとに「血液発火」のダメージを12%増加させます。</TM_IgniteBlood_pwr_desc>
+  <TM_IgniteBlood_ver>野火の延焼</TM_IgniteBlood_ver>
+  <TM_IgniteBlood_ver_desc>スキルポイントごとに「血液発火」の燃焼速度を15%高めます（炎の延焼速度と燃焼ダメージの発生間隔に影響します）。</TM_IgniteBlood_ver_desc>
+  <TM_IgnoredOrder>命令を無視した</TM_IgnoredOrder>
+  <TM_IncitePassionSelection>「情熱の鼓舞」の対象に{0}を選択しました</TM_IncitePassionSelection>
+  <TM_IncompatibleWeapon>このアビリティに適合しない武器です。</TM_IncompatibleWeapon>
+  <TM_IncompatibleWeaponType>{0}は{1}を使用できません ― 適合しない武器です。</TM_IncompatibleWeaponType>
+  <TM_Inspire_pwr>カリスマ</TM_Inspire_pwr>
+  <TM_Inspire_pwr_desc>バードが仲間の入植者を鼓舞しようとする頻度を高めます。</TM_Inspire_pwr_desc>
+  <TM_Inspire_ver>劇作家</TM_Inspire_ver>
+  <TM_Inspire_ver_desc>バードが入植者を鼓舞する新たな手法を習得します。
+レベル 0: 一般的なひらめきを引き起こす
+レベル 1: 資源生産系の熱狂ひらめきを引き起こすことがある
+レベル 2: 学習および社交系のひらめきを引き起こすことがある
+レベル 3: 魔法または武術クラス向けの英雄的ひらめきを引き起こすことがある</TM_Inspire_ver_desc>
+  <TM_InsufficientManaForCarving>ルーン刻印を完了するためのマナが不足していました（{0}には{1}以上必要です）。</TM_InsufficientManaForCarving>
+  <TM_InsufficientManaForJob>作業を開始するためのマナが不足しています：必要 50、現在 {0}</TM_InsufficientManaForJob>
+  <TM_InsufficientManaForSurgery>手術を完了するためのマナが不足していました（90以上必要です）</TM_InsufficientManaForSurgery>
+  <TM_InsufficientMaterialForArtifact>「エンチャンターストーン」を作成するための{0}が不足しています。</TM_InsufficientMaterialForArtifact>
+  <TM_InvalidAbility>{0}は{1}を使用できませんでした。</TM_InvalidAbility>
+  <TM_InvalidAction>{0}は{1}を使用できません ― 無効なパラメーターです。</TM_InvalidAction>
+  <TM_InvalidCorpseType>この種類の死体には「死体吸収」を使用できません。</TM_InvalidCorpseType>
+  <TM_InvalidGatewayNotOccupied>「ゲートウェイ」は入植者が滞在しているマップタイルにのみ使用できます。</TM_InvalidGatewayNotOccupied>
+  <TM_InvalidGatewaySelection>「ゲートウェイ」の対象タイルが無効です。</TM_InvalidGatewaySelection>
+  <TM_InvalidResurrection>{0}は「蘇生」の有効な対象を見つけられませんでした。</TM_InvalidResurrection>
+  <TM_InvalidTarget>{0}はアビリティ「{1}」の有効な対象を見つけられませんでした。</TM_InvalidTarget>
+  <TM_ItemUseFailed>アイテムの使用に失敗しました。理由: {0}</TM_ItemUseFailed>
+  <TM_LastManaGainPct>マナ回復量: {0}/5秒</TM_LastManaGainPct>
+  <TM_LastStaminaGainPct>スタミナ回復量: {0}/5秒</TM_LastStaminaGainPct>
+  <TM_LearnFail_DisallowedTrait>相反する特性を持っている</TM_LearnFail_DisallowedTrait>
+  <TM_LearnFail_NoRequiredTrait>必要な特性が見つからない</TM_LearnFail_NoRequiredTrait>
+  <TM_LearnFail_NotClass>基礎クラスが見つからない</TM_LearnFail_NotClass>
+  <TM_LendColonist_UndeadFail>死体を送りつけてくるとは……何かの冗談のつもりか！？</TM_LendColonist_UndeadFail>
+  <TM_LetterLabelPossessedCaughtStealing>窃盗発覚！</TM_LetterLabelPossessedCaughtStealing>
+  <TM_LifeSteal_eff>連撃吸収</TM_LifeSteal_eff>
+  <TM_LifeSteal_eff_desc>与ダメージに比例してスタミナを奪い、憎悪を生成します。
+レベル 0: 0%
+レベル 1: 5%
+レベル 2: 10%
+レベル 3: 15%</TM_LifeSteal_eff_desc>
+  <TM_LifeSteal_pwr>尽きせぬ憎悪</TM_LifeSteal_pwr>
+  <TM_LifeSteal_pwr_desc>近接攻撃で与ダメージの15%を生命吸収します。スキルレベルごとに吸収率が2%上昇します。</TM_LifeSteal_pwr_desc>
+  <TM_LifeSteal_ver>近接波動治癒</TM_LifeSteal_ver>
+  <TM_LifeSteal_ver_desc>一撃ごとに周囲（3セル以内）の味方1体を、スキルレベルに応じた与ダメージ割合で回復できます。
+レベル 0: 0%
+レベル 1: 11%
+レベル 2: 12%
+レベル 3: 13%</TM_LifeSteal_ver_desc>
+  <TM_LightBurst_eff>集光レンズ</TM_LightBurst_eff>
+  <TM_LightBurst_eff_desc>スキルポイントごとにマナ消費を8%軽減します。</TM_LightBurst_eff_desc>
+  <TM_LightBurst_pwr>ルクス増幅</TM_LightBurst_pwr>
+  <TM_LightBurst_pwr_desc>スキルレベルごとに光密度が高まり、各閃光の効果半径、感覚器官ダメージ、および混乱効果が15%向上します。</TM_LightBurst_pwr_desc>
+  <TM_LightBurst_ver>ルーメン拡張</TM_LightBurst_ver>
+  <TM_LightBurst_ver_desc>閃光の発生回数を増やし、メカノイドのセンサーにも作用するよう改良します。
+レベル 0: 閃光2回
+レベル 1: 閃光3回
+レベル 2: 閃光3回・メカノイドにも有効
+レベル 3: 閃光4回・メカノイドにも有効</TM_LightBurst_ver_desc>
+  <TM_LightLance_eff>光学拡大</TM_LightLance_eff>
+  <TM_LightLance_eff_desc>スキルレベルごとに「ライトランス」のエネルギー消費を8%軽減します。</TM_LightLance_eff_desc>
+  <TM_LightLance_pwr>貫く閃光</TM_LightLance_pwr>
+  <TM_LightLance_pwr_desc>スキルレベルごとに「ライトランス」の持続時間を8%、ダメージを15%増加させます。</TM_LightLance_pwr_desc>
+  <TM_LightLance_ver>灼熱の放射</TM_LightLance_ver>
+  <TM_LightLance_ver_desc>スキルレベルごとに「ライトランス」の効果半径を15%拡大します。</TM_LightLance_ver_desc>
+  <TM_LightSkip_eff>光波乗り</TM_LightSkip_eff>
+  <TM_LightSkip_eff_desc>スキルレベルごとに「ライトスキップ」のエネルギー消費を8%軽減します。</TM_LightSkip_eff_desc>
+  <TM_LightSkip_pwr>相対光速</TM_LightSkip_pwr>
+  <TM_LightSkip_pwr_desc>より広範な転移が可能な派生アビリティを追加します。レベル上昇に2ポイント必要です。
+ランク 0: ライトスキップ ― 同一マップ内・自身のみ
+ランク 1: 集団ライトスキップ ― 同一マップ内・術者周囲の範囲転移
+ランク 2: 広域ライトスキップ ― ワールド全域・術者周囲の範囲転移</TM_LightSkip_pwr_desc>
+  <TM_LightningBolt_eff>ライトニングボルト効率</TM_LightningBolt_eff>
+  <TM_LightningBolt_eff_desc>「ライトニングボルト」のマナ消費を基礎マナ消費の8%分軽減します。</TM_LightningBolt_eff_desc>
+  <TM_LightningBolt_pwr>ライトニングボルト威力</TM_LightningBolt_pwr>
+  <TM_LightningBolt_pwr_desc>レベルごとに「ライトニングボルト」の基礎ダメージを6増加させます。</TM_LightningBolt_pwr_desc>
+  <TM_LightningBolt_ver>ライトニングボルト応用</TM_LightningBolt_ver>
+  <TM_LightningBolt_ver_desc>レベルごとに二次落雷の発生数を1〜4回増やします。</TM_LightningBolt_ver_desc>
+  <TM_LightningCloud_eff>ライトニングクラウド効率</TM_LightningCloud_eff>
+  <TM_LightningCloud_eff_desc>「ライトニングクラウド」のマナ消費を基礎マナ消費の6%分軽減します。</TM_LightningCloud_eff_desc>
+  <TM_LightningCloud_pwr>ライトニングクラウド威力</TM_LightningCloud_pwr>
+  <TM_LightningCloud_pwr_desc>レベルごとに「ライトニングクラウド」の電撃ダメージを1増加させます。</TM_LightningCloud_pwr_desc>
+  <TM_LightningCloud_ver>ライトニングクラウド応用</TM_LightningCloud_ver>
+  <TM_LightningCloud_ver_desc>レベルごとに「ライトニングクラウド」の持続時間を2秒延ばし、半径を1セル拡大します。</TM_LightningCloud_ver_desc>
+  <TM_LightningStorm_eff>ライトニングストーム効率</TM_LightningStorm_eff>
+  <TM_LightningStorm_eff_desc>「ライトニングストーム」のマナ消費を基礎マナ消費の6%分軽減します。</TM_LightningStorm_eff_desc>
+  <TM_LightningStorm_pwr>ライトニングストーム威力</TM_LightningStorm_pwr>
+  <TM_LightningStorm_pwr_desc>レベルごとに落雷頻度を20%高め、各落雷のダメージもわずかに増加させます。</TM_LightningStorm_pwr_desc>
+  <TM_LightningStorm_ver>ライトニングストーム応用</TM_LightningStorm_ver>
+  <TM_LightningStorm_ver_desc>レベルごとに「ライトニングストーム」の持続時間を1秒延長します。</TM_LightningStorm_ver_desc>
+  <TM_LivingWall_eff>不撓</TM_LivingWall_eff>
+  <TM_LivingWall_eff_desc>スキルレベルごとに最大マナ予約コストを15%軽減します。</TM_LivingWall_eff_desc>
+  <TM_LivingWall_pwr>不屈の猛威</TM_LivingWall_pwr>
+  <TM_LivingWall_pwr_desc>「リビングウォール」の主攻撃機構のダメージと射程を向上させます。</TM_LivingWall_pwr_desc>
+  <TM_LivingWall_ver>不壊の障壁</TM_LivingWall_ver>
+  <TM_LivingWall_ver_desc>スキルポイントごとに移動速度と攻撃頻度を向上させます。</TM_LivingWall_ver_desc>
+  <TM_Lullaby_eff>巧みな指捌き</TM_Lullaby_eff>
+  <TM_Lullaby_eff_desc>スキルポイントごとに「子守唄」のマナ消費を8%軽減します。</TM_Lullaby_eff_desc>
+  <TM_Lullaby_pwr>耳に残る旋律</TM_Lullaby_pwr>
+  <TM_Lullaby_pwr_desc>スキルポイントごとに「子守唄」が効力を発揮する確率を10%上昇させます。
+レベル 0: 40%
+レベル 1: 50%
+レベル 2: 60%
+レベル 3: 70%</TM_Lullaby_pwr_desc>
+  <TM_Lullaby_ver>共鳴旋律</TM_Lullaby_ver>
+  <TM_Lullaby_ver_desc>「子守唄」が対象ポーンの意識を低下させます（抵抗された場合でも効果を発揮します）。
+レベル 0: なし
+レベル 1: 意識 -10%
+レベル 2: 意識 -15%
+レベル 3: 意識 -20%</TM_Lullaby_ver_desc>
+  <TM_MagicLevelUp>{0}は魔法への理解をさらに深め、新たな魔法スキルを習得できるようになりました。</TM_MagicLevelUp>
+  <TM_MagicMissile_eff>マジックミサイル効率</TM_MagicMissile_eff>
+  <TM_MagicMissile_eff_desc>「マジックミサイル」のマナ消費を基礎マナ消費の8%分軽減します。</TM_MagicMissile_eff_desc>
+  <TM_MagicXPDesc>魔法経験値は呪文を使用することで獲得できます。獲得量は呪文の難度に応じます。また、マナが最大値に達している間も少しずつ経験値を獲得します。</TM_MagicXPDesc>
+  <TM_MasterSpellLocked>未解放：達人の巻物を使って「{0}」を習得してください</TM_MasterSpellLocked>
+  <TM_MaxGolemUpgradeReached>強化「{0}」はすでに上限に達しています。資源は返還されました</TM_MaxGolemUpgradeReached>
+  <TM_MedicalSupply_ver>携行容量</TM_MedicalSupply_ver>
+  <TM_MedicalSupply_ver_desc>スキルレベルごとに医療物資の最大携行数を10増やします。</TM_MedicalSupply_ver_desc>
+  <TM_Medigel_eff>衛生兵</TM_Medigel_eff>
+  <TM_Medigel_eff_desc>スキルレベルごとに「メディジェル」のエネルギー消費を5%軽減します。</TM_Medigel_eff_desc>
+  <TM_Meditate_eff>深き瞑想</TM_Meditate_eff>
+  <TM_Meditate_eff_desc>スキルレベルごとに瞑想中に獲得する気の量を10%増加させます。</TM_Meditate_eff_desc>
+  <TM_Meditate_pwr>浄化の瞑想</TM_Meditate_pwr>
+  <TM_Meditate_pwr_desc>スキルレベルごとに負傷、病気、および薬物依存からの回復速度を10%向上させます。</TM_Meditate_pwr_desc>
+  <TM_Meditate_ver>再生の瞑想</TM_Meditate_ver>
+  <TM_Meditate_ver_desc>瞑想中に得られる睡眠、娯楽、および心情ボーナスの獲得量を10%増加させます。</TM_Meditate_ver_desc>
+  <TM_MessageRitualRoleCannotBeUndead>{0}がアンデッドであってはなりません。</TM_MessageRitualRoleCannotBeUndead>
+  <TM_MessageRitualRoleCannotHaveTrait>{0}はすでに特性「{1}」を持っています。</TM_MessageRitualRoleCannotHaveTrait>
+  <TM_MessageRitualRoleMustBeColonist>{0}は入植者でなければなりません。</TM_MessageRitualRoleMustBeColonist>
+  <TM_MessageRitualRoleMustBeColonistOrPrisoner>{0}は入植者または囚人でなければなりません。</TM_MessageRitualRoleMustBeColonistOrPrisoner>
+  <TM_MessageRitualRoleMustBeInspiredWith>{0}は「{1}」のひらめきを得ていません。</TM_MessageRitualRoleMustBeInspiredWith>
+  <TM_MessageRitualRoleMustBeMage>{0}はメイジでなければなりません。</TM_MessageRitualRoleMustBeMage>
+  <TM_MessageRitualRoleMustBeVoidseeker>{0}はヴォイドシーカーでなければなりません。</TM_MessageRitualRoleMustBeVoidseeker>
+  <TM_MessageRitualRoleMustHaveTrait>{0}は特性「{1}」を持っていなければなりません。</TM_MessageRitualRoleMustHaveTrait>
+  <TM_MessageRitualRoleMustNotBeFighter>{0}がすでに戦士であってはなりません。</TM_MessageRitualRoleMustNotBeFighter>
+  <TM_MessageRitualRoleMustNotBeMage>{0}がすでにメイジであってはなりません。</TM_MessageRitualRoleMustNotBeMage>
+  <TM_Meteor_eff>大地揺るがし</TM_Meteor_eff>
+  <TM_Meteor_eff_desc>スキルレベルごとに「メテオ」のマナ消費を基礎消費量の5%分軽減します。</TM_Meteor_eff_desc>
+  <TM_Meteor_ver>黄金の核</TM_Meteor_ver>
+  <TM_Meteor_ver_desc>隕石の中心核に隣接するセルにも貴金属・希少鉱物が含まれる確率を高めます。
+レベル 0: 0%
+レベル 1: 15%
+レベル 2: 30%
+レベル 3: 45%</TM_Meteor_ver_desc>
+  <TM_MightLevelUp>{0}はさらなる強さを獲得し、新たな武術スキルを鍛錬できるようになりました。</TM_MightLevelUp>
+  <TM_MightXPDesc>武術経験値は武術スキルを使用することで獲得できます。獲得量はスキルの難度に応じます。また、十分に休息している間も少しずつ経験値を獲得します。</TM_MightXPDesc>
+  <TM_MimicFailed>{0}はこの対象からアビリティを模倣できません。</TM_MimicFailed>
+  <TM_Mimic_eff>柔軟な思考</TM_Mimic_eff>
+  <TM_Mimic_eff_desc>スキルレベルごとに他ポーンの「模倣」に必要なスタミナ消費を8%軽減します。</TM_Mimic_eff_desc>
+  <TM_Mimic_pwr>強化模倣</TM_Mimic_pwr>
+  <TM_Mimic_pwr_desc>この威力レベルが、フェイスレスの模倣したあらゆるアビリティに適用されます。</TM_Mimic_pwr_desc>
+  <TM_Mimic_ver>応用模倣</TM_Mimic_ver>
+  <TM_Mimic_ver_desc>この応用レベルが、フェイスレスの模倣したあらゆるアビリティに適用されます。</TM_Mimic_ver_desc>
+  <TM_MindAttackDisabled>精神攻撃：無効</TM_MindAttackDisabled>
+  <TM_MindAttackEnabled>精神攻撃：有効</TM_MindAttackEnabled>
+  <TM_MindAttackToggleDesc>精神攻撃の自動使用を切り替えます。</TM_MindAttackToggleDesc>
+  <TM_MindKiller_eff>冷徹な眼光</TM_MindKiller_eff>
+  <TM_MindKiller_eff_desc>スキルレベルごとに発動時に消費する心情量を5%軽減します。</TM_MindKiller_eff_desc>
+  <TM_MindKiller_pwr>精神窒息</TM_MindKiller_pwr>
+  <TM_MindKiller_pwr_desc>スキルレベルごとに最大対象数を2体増やし、効果全体の強度を20%高めます。ランク1以上では味方ポーンが巻き込まれなくなります（基礎最大対象数8体）。</TM_MindKiller_pwr_desc>
+  <TM_MindKiller_ver>精神嵐の制御</TM_MindKiller_ver>
+  <TM_MindKiller_ver_desc>効果半径と成功率を向上させます：
+半径: [15,17,19,21]セル
+成功率: [50,60,70,80]%</TM_MindKiller_ver_desc>
+  <TM_MindOverBody_pwr>武道修練</TM_MindOverBody_pwr>
+  <TM_MindOverBody_pwr_desc>スキルレベルごとにモンクのパッシブ強化「心頭滅却」の累積数を1段階追加します。</TM_MindOverBody_pwr_desc>
+  <TM_MindOverBody_ver>ダメージ無視</TM_MindOverBody_ver>
+  <TM_MindOverBody_ver_desc>スキルレベルごとに最大ダメージ軽減量を2増加させます（装備している衣服重量1kgにつき軽減量が1減少します）。
+レベル 0: 7ダメージ
+レベル 1: 9ダメージ
+レベル 2: 11ダメージ
+レベル 3: 13ダメージ</TM_MindOverBody_ver_desc>
+  <TM_MoveOut_eff>指揮官の威風</TM_MoveOut_eff>
+  <TM_MoveOut_eff_desc>スキルレベルごとに「前進せよ！」の号令に必要なスタミナを10%軽減します。</TM_MoveOut_eff_desc>
+  <TM_MoveOut_pwr>指揮統率力</TM_MoveOut_pwr>
+  <TM_MoveOut_pwr_desc>スキルレベルごとに移動速度ボーナスを10%増加させます。このボーナスは固定値であり、号令を受けるポーンの人数に左右されません。</TM_MoveOut_pwr_desc>
+  <TM_MustHaveInspiration>{0}が{1}を使用するにはひらめきが必要です。</TM_MustHaveInspiration>
+  <TM_MustHaveWeaponType>{0}は{1}を装備しています。{0}がこのアビリティを使用するには{2}を装備する必要があります。</TM_MustHaveWeaponType>
+  <TM_NeedManaForEnchant>付呪充填: {0} / 0.5 マナ</TM_NeedManaForEnchant>
+  <TM_NeedManaToActivatePortal>起動充填: {0} / 0.70 マナ</TM_NeedManaToActivatePortal>
+  <TM_NewProgressionBeta>新クラス進行システム（ベータ版）</TM_NewProgressionBeta>
+  <TM_NewProgressionBetaDesc>実験的な新クラス進行システムを有効にします。ゲーム起動時にのみ読み込まれるため、変更を反映するには再起動が必要です。無効時は従来のクラシッククラスシステムが使用されます。</TM_NewProgressionBetaDesc>
+  <TM_Nightshade_eff>毒草採取</TM_Nightshade_eff>
+  <TM_Nightshade_eff_desc>スキルポイントごとに「ナイトシェイド」の維持コストを6%軽減します。</TM_Nightshade_eff_desc>
+  <TM_Nightshade_pwr>猛毒濃縮</TM_Nightshade_pwr>
+  <TM_Nightshade_pwr_desc>スキルポイントごとに各攻撃の毒進行度を20%増加させます。</TM_Nightshade_pwr_desc>
+  <TM_Nightshade_ver>毒素備蓄</TM_Nightshade_ver>
+  <TM_Nightshade_ver_desc>スキルポイントごとに「ナイトシェイド」毒素の最大保有回数を20%増加させます。</TM_Nightshade_ver_desc>
+  <TM_NoExternalBodyPartsCanBleed>{0}には血を引き出せる身体部位がありません。</TM_NoExternalBodyPartsCanBleed>
+  <TM_NoGolemPartToRestore>{0}には修復すべき欠損部位がありませんでした。資源は返還されました</TM_NoGolemPartToRestore>
+  <TM_NoGuardianSpiritToDismiss>{0}には送還できる守護精霊がいません。</TM_NoGuardianSpiritToDismiss>
+  <TM_NoMeleeWeaponToEnchant>{0}は付呪対象の近接武器を装備していません。</TM_NoMeleeWeaponToEnchant>
+  <TM_NoMinionToDismiss>{0}には召喚中のミニオンがいません。</TM_NoMinionToDismiss>
+  <TM_NoPassionsToTransfer>{0}から{1}へ移せる有益な情熱が見つかりませんでした。</TM_NoPassionsToTransfer>
+  <TM_NoRangedAttack>遠距離攻撃なし</TM_NoRangedAttack>
+  <TM_NoRegrowthSpell>呪文「四肢再生」を習得していない</TM_NoRegrowthSpell>
+  <TM_NoRequiredHediff>{0}にはこのアビリティの実行に必要な健康状態「{1}」がありません。</TM_NoRequiredHediff>
+  <TM_NoRequiredInspiration>{0}にはこのアビリティの実行に必要なひらめき「{1}」がありません。</TM_NoRequiredInspiration>
+  <TM_NoRequiredNeed>{0}にはこのアビリティの実行に必要な欲求ゲージ「{1}」がありません。</TM_NoRequiredNeed>
+  <TM_NoRuneCarvingSpell>ルーン刻印を行えない</TM_NoRuneCarvingSpell>
+  <TM_NoSpawnSentinelOnBuilding>{0}は既存の建造物の上にセンチネルを生成できません。</TM_NoSpawnSentinelOnBuilding>
+  <TM_NoSpritesToDismiss>{0}に紐づく大地の精霊が検出されませんでした ― アビリティの状態をリセットします。</TM_NoSpritesToDismiss>
+  <TM_NoThingToTransmutate>{0}は対象位置に変換可能な資源を見つけられませんでした。</TM_NoThingToTransmutate>
+  <TM_NoTraitsApplied>{0}に特性を付与できませんでした。「魂の宝珠」は既存の特性と競合しない特性のみ付与できます。</TM_NoTraitsApplied>
+  <TM_NoValidPortalDestination>有効なポータル転送先が選択されていないため、割り当てずに終了しました。</TM_NoValidPortalDestination>
+  <TM_NoValidUndeadToDismiss>対象は「アンデッド送還」の有効な対象ではありません。</TM_NoValidUndeadToDismiss>
+  <TM_NotEnoughAbilityPoints>アビリティポイントが{1}必要です（現在の所持ポイント: {0}）。</TM_NotEnoughAbilityPoints>
+  <TM_NotEnoughBlood>{0}はこの呪文を詠唱するのに十分な血魔力を捧げていません。</TM_NotEnoughBlood>
+  <TM_NotEnoughChi>{0}にはこのアビリティを実行するのに十分な気がありません。</TM_NotEnoughChi>
+  <TM_NotEnoughEnergy>{0}にはこのアビリティを実行するのに十分な{1}がありません。</TM_NotEnoughEnergy>
+  <TM_NotEnoughHate>{0}には{1}を使用するのに十分な憎悪がありません。</TM_NotEnoughHate>
+  <TM_NotEnoughMana>{0}はこの呪文を詠唱するためのマナが不足しています。</TM_NotEnoughMana>
+  <TM_NotEnoughManaToSustain>{0}には{1}を維持するためのマナが不足しています。</TM_NotEnoughManaToSustain>
+  <TM_NotEnoughMaxMana>{0}には{1}を維持できるだけの最大マナ余力がありません</TM_NotEnoughMaxMana>
+  <TM_NotEnoughPsionicEnergy>{0}には{1}を使用するのに十分なサイオニックエネルギーがありません。</TM_NotEnoughPsionicEnergy>
+  <TM_NotEnoughStamina>{0}にはこのアビリティを実行するのに十分なスタミナがありません。</TM_NotEnoughStamina>
+  <TM_NotInspired>{0}はひらめきを得ていません。</TM_NotInspired>
+  <TM_NotMagicUser>魔法使いではない</TM_NotMagicUser>
+  <TM_NotPsychicSensitive>{0}はサイオニックへの覚醒を試みましたが、サイオニック能力を発現させるために必要な精神感応度を備えていないようです。</TM_NotPsychicSensitive>
+  <TM_NotSocialCapable>{0}は社交作業ができないため、バードになることはできません。</TM_NotSocialCapable>
+  <TM_NothingEnchanted>{0}は{2}を使って{1}の付呪を強化できませんでした</TM_NothingEnchanted>
+  <TM_NothingToDominate>「精神支配」の有効な対象が見つかりません。</TM_NothingToDominate>
+  <TM_NothingToRegenerate>「再生」の有効な対象が見つかりません。</TM_NothingToRegenerate>
+  <TM_OrbitalStrike_eff>精密軌道照準</TM_OrbitalStrike_eff>
+  <TM_OrbitalStrike_eff_desc>スキルレベルごとに「オービタルストライク」のマナ消費を基礎消費量の5%分軽減します。</TM_OrbitalStrike_eff_desc>
+  <TM_OrbitalStrike_pwr>オーバーキル</TM_OrbitalStrike_pwr>
+  <TM_OrbitalStrike_pwr_desc>スキルレベルごとに爆発ダメージを20%増加させます（基礎25ダメージ）。</TM_OrbitalStrike_pwr_desc>
+  <TM_OrbitalStrike_ver>認証バイパス</TM_OrbitalStrike_ver>
+  <TM_OrbitalStrike_ver_desc>軌道砲撃システムが目標座標へ照準を合わせるまでの所要時間を短縮します。</TM_OrbitalStrike_ver_desc>
+  <TM_OutOfLOS>アビリティ失敗：{0}から対象への射線が通っていません。</TM_OutOfLOS>
+  <TM_OutOfRange>対象位置が射程外です。</TM_OutOfRange>
+  <TM_Overdrive_eff>クリーン電力</TM_Overdrive_eff>
+  <TM_Overdrive_eff_desc>スキルレベルごとに「オーバードライブ」のマナ消費を基礎消費量の8%分軽減します。</TM_Overdrive_eff_desc>
+  <TM_Overdrive_pwr>オーバークロック</TM_Overdrive_pwr>
+  <TM_Overdrive_pwr_desc>「オーバードライブ」の効果と持続時間を向上させます。</TM_Overdrive_pwr_desc>
+  <TM_Overdrive_ver>ダメージ制御</TM_Overdrive_ver>
+  <TM_Overdrive_ver_desc>サブシステムに生じる損傷の頻度とダメージを軽減し、「オーバードライブ」の持続時間を延長します。</TM_Overdrive_ver_desc>
+  <TM_Overwhelm_eff>オーバーウェルム効率</TM_Overwhelm_eff>
+  <TM_Overwhelm_eff_desc>「オーバーウェルム」のマナ消費を基礎マナ消費の10%分軽減します。</TM_Overwhelm_eff_desc>
+  <TM_Overwhelm_pwr>オーバーウェルム威力</TM_Overwhelm_pwr>
+  <TM_Overwhelm_pwr_desc>「オーバーウェルム」のダメージ威力を高めます。</TM_Overwhelm_pwr_desc>
+  <TM_Overwhelm_ver>オーバーウェルム応用</TM_Overwhelm_ver>
+  <TM_Overwhelm_ver_desc>レベル1および3でより強力な聖印を呼び出します。
+レベル2でスタン効果が追加され、レベル3でスタン性能が強化されます。</TM_Overwhelm_ver_desc>
+  <TM_P_RayofHope_eff>希望の光効率</TM_P_RayofHope_eff>
+  <TM_P_RayofHope_eff_desc>レベルごとに「希望の光」のマナおよび自然回復維持コストを10%軽減します。</TM_P_RayofHope_eff_desc>
+  <TM_ParacyteMagesCount>メイジをソフトキャップに含める（1人につき2換算）</TM_ParacyteMagesCount>
+  <TM_ParacyteSoftCap>パラサイトのソフトキャップ:</TM_ParacyteSoftCap>
+  <TM_PhaseStrike_eff>次元刃</TM_PhaseStrike_eff>
+  <TM_PhaseStrike_eff_desc>スキルポイントごとに「フェイズストライク」のスタミナ消費を8%軽減します。</TM_PhaseStrike_eff_desc>
+  <TM_PhaseStrike_pwr>臨界位相</TM_PhaseStrike_pwr>
+  <TM_PhaseStrike_pwr_desc>スキルレベルごとにクリティカル発生率を15%上昇させます（基礎確率10%・クリティカル時は3倍ダメージ）。</TM_PhaseStrike_pwr_desc>
+  <TM_PhaseStrike_ver>位相拡張</TM_PhaseStrike_ver>
+  <TM_PhaseStrike_ver_desc>スキルレベルごとに「フェイズストライク」の効果半径を0.5セル拡大します。</TM_PhaseStrike_ver_desc>
+  <TM_PickupGem>付呪用に{0}を携行する</TM_PickupGem>
+  <TM_PistolSpec_eff>ダブルタップ</TM_PistolSpec_eff>
+  <TM_PistolSpec_eff_desc>ピストルの各連射後にクールダウンを無視する確率を高めます。
+レベル 0: 25%
+レベル 1: 30%
+レベル 2: 35%
+レベル 3: 40%</TM_PistolSpec_eff_desc>
+  <TM_PistolSpec_pwr>ピストル専門化</TM_PistolSpec_pwr>
+  <TM_PistolSpec_pwr_desc>装備中のピストルにスキルレベルごとに以下の強化が付与されます：
+ダメージ 		+3%
+発射弾数 	+2%
+クールダウン 	-2.5%
+準備時間 		-2.5%
+連射間隔 	-3%
+射程 		+1%
+精度（近） 	+1.5%
+精度（中）	+0.5%</TM_PistolSpec_pwr_desc>
+  <TM_PistolSpec_ver>ピストルホイップ強化</TM_PistolSpec_ver>
+  <TM_PistolSpec_ver_desc>アビリティ「ピストルホイップ」を強化します。
+レベル 0: （スタン）6-9ダメージ、（打撃）6-8ダメージ、武装解除率35%
+レベル 1: （スタン）7-10ダメージ、（打撃）7-9ダメージ、武装解除率40%、エネルギー消費 -10%
+レベル 2: （スタン）8-11ダメージ、（打撃）8-10ダメージ、武装解除率45%、エネルギー消費 -20%
+レベル 3: （スタン）9-12ダメージ、（打撃）9-11ダメージ、武装解除率50%、エネルギー消費 -30%</TM_PistolSpec_ver_desc>
+  <TM_PoisonFlask_eff>調合効率</TM_PoisonFlask_eff>
+  <TM_PoisonFlask_eff_desc>スキルレベルごとに毒霧フラスコの作製に必要な材料量を8%軽減します。</TM_PoisonFlask_eff_desc>
+  <TM_PoisonFlask_pwr>残留毒霧</TM_PoisonFlask_pwr>
+  <TM_PoisonFlask_pwr_desc>スキルレベルごとに毒霧フラスコの霧の持続時間を1秒延長します（基礎6秒）。</TM_PoisonFlask_pwr_desc>
+  <TM_PoisonFlask_ver>拡散毒霧</TM_PoisonFlask_ver>
+  <TM_PoisonFlask_ver_desc>スキルレベルごとに毒霧フラスコの霧の半径を0.8セル拡大します（基礎4セル）。</TM_PoisonFlask_ver_desc>
+  <TM_PoisonTrap_ver>罠増設</TM_PoisonTrap_ver>
+  <TM_PoisonTrap_ver_desc>レベルごとにレンジャーが同時設置できる有効な罠の上限を1個増やします（基礎上限2個）。</TM_PoisonTrap_ver_desc>
+  <TM_Poison_eff>毒素抽出法</TM_Poison_eff>
+  <TM_Poison_eff_desc>スキルレベルごとに「毒撃」のコストを10%軽減します。</TM_Poison_eff_desc>
+  <TM_Poison_pwr>猛毒化</TM_Poison_pwr>
+  <TM_Poison_pwr_desc>毒の威力を高め、犠牲者が1セル移動するごとに受けるダメージをスキルレベルあたり25%増加させます。</TM_Poison_pwr_desc>
+  <TM_Poison_ver>四肢麻痺</TM_Poison_ver>
+  <TM_Poison_ver_desc>毒の最小および最大深刻度を引き上げます（深刻度に応じて戦闘能力と移動能力が低下します）。また、レベルごとに毒の持続時間を10%延長します。
+レベル 0: (10%-40%)、持続45秒
+レベル 1: (20%-60%)、持続49.5秒
+レベル 2: (30%-80%)、持続54秒
+レベル 3: (40%-80%)、持続58.5秒</TM_Poison_ver_desc>
+  <TM_Polymorph_eff>滑らかな変容</TM_Polymorph_eff>
+  <TM_Polymorph_eff_desc>スキルレベルごとに「ポリモーフ」の詠唱コストを6%軽減します。</TM_Polymorph_eff_desc>
+  <TM_Polymorph_pwr>耐性打破</TM_Polymorph_pwr>
+  <TM_Polymorph_pwr_desc>対象の抵抗率を低下させます（抵抗率は対象の秘術耐性と精神感応度の影響を受けます）。敵を狂乱（バーサーク）させることがあります。
+
+補正前の基礎成功率：
+レベル 0: ポーン 50%、メカノイド 0%
+レベル 1: ポーン 60%、メカノイド 20%、狂乱 20%
+レベル 2: ポーン 70%、メカノイド 40%、狂乱 40%
+レベル 3: ポーン 80%、メカノイド 60%、狂乱 50%</TM_Polymorph_pwr_desc>
+  <TM_Polymorph_ver>変身形態制御</TM_Polymorph_ver>
+  <TM_Polymorph_ver_desc>「ポリモーフ」の持続時間を延ばし、敵および味方が変身する生物の戦闘力範囲をより有利に制御します。習得には2アビリティポイント必要です。
+レベル 0: 持続30秒、敵 100 / 味方 60
+レベル 1: 持続40秒、敵 80 / 味方 100
+レベル 2: 持続50秒、敵 60 / 味方 160
+レベル 3: 永続、敵 60 / 味方 200</TM_Polymorph_ver_desc>
+  <TM_PortalDestinationInvalid>無効な転送先セルです ― 転送先は既知かつ視界が通っているプレイヤー滞在マップでなければなりません。</TM_PortalDestinationInvalid>
+  <TM_PortalFailed>{0}はポータルの使用に失敗しました ― 問題が続く場合は一度ポータルを停止し、転送先を再設定してください。</TM_PortalFailed>
+  <TM_PortalNoGatewayLearned>{0}は呪文「ゲートウェイ」を習得していません</TM_PortalNoGatewayLearned>
+  <TM_PortalStockpile>アイテムを転送</TM_PortalStockpile>
+  <TM_Possess_eff>支配の意志</TM_Possess_eff>
+  <TM_Possess_eff_desc>スキルレベルごとに「憑依」のスタミナ消費を基礎消費量の6%分軽減します。</TM_Possess_eff_desc>
+  <TM_Possess_pwr>精神迷宮</TM_Possess_pwr>
+  <TM_Possess_pwr_desc>スキルレベルごとに「憑依」の持続時間を5秒延長します（初期持続時間20秒）。</TM_Possess_pwr_desc>
+  <TM_Possess_ver>神経同調</TM_Possess_ver>
+  <TM_Possess_ver_desc>敵ポーンに憑依した際の能力ペナルティを軽減し、味方ポーンに憑依した際のボーナスを強化します。</TM_Possess_ver_desc>
+  <TM_PossessedCaughtStealing>{0}はあなたが{1}から盗みを働こうとしたと非難しています！\n\n卑劣な精神操作と窃盗行為に激怒し、あなたの派閥と敵対関係になりました。</TM_PossessedCaughtStealing>
+  <TM_Power>ライトニングストーム威力</TM_Power>
+  <TM_PredictionFeelsConfident>{0}は{1}が{2}を未然に回避できたと確信している。</TM_PredictionFeelsConfident>
+  <TM_PredictionFeelsUnsure>{0}は{1}が{2}の予知に影響を与えられたか確信が持てない。</TM_PredictionFeelsUnsure>
+  <TM_PredictionLetter>予知: {0}</TM_PredictionLetter>
+  <TM_PredictionTerrified>{0}は戦慄している。{1}は何か破滅的な事態が起ころうとしていると確信している...</TM_PredictionTerrified>
+  <TM_PredictionText>{0}は今後{2}時間以内に{1}が発生すると予知しました。</TM_PredictionText>
+  <TM_PredictionUnease>{0}は{2}の予知に対して加えた{1}変更に一抹の不安を覚えている。何かが狂ってしまったのかもしれない...</TM_PredictionUnease>
+  <TM_Prediction_eff>時の奔流</TM_Prediction_eff>
+  <TM_Prediction_eff_desc>「予知」の維持にかかるマナ自然回復ペナルティを軽減します。
+
+レベル 0: マナ回復 -50%
+レベル 1: マナ回復 -45%
+レベル 2: マナ回復 -40%
+レベル 3: マナ回復 -35%</TM_Prediction_eff_desc>
+  <TM_Prediction_pwr>先読みの認知</TM_Prediction_pwr>
+  <TM_Prediction_pwr_desc>予知の力をクロノマンサー自身の護身へと応用します。
+予知状態の維持に必要な精神集中負担を軽減しつつ、予見した危険に対する反応速度を高めます。
+
+レベル 0: 意識 -24%、照準遅延 -10%、精神崩壊閾値 +3%、近接回避率 +5%、5%の確率で物理攻撃を予知して回避
+
+レベル 5: 意識 -10%、照準遅延 -20%、精神崩壊閾値 +6%、近接回避率 +15%、55%の確率で物理攻撃を予知して回避</TM_Prediction_pwr_desc>
+  <TM_Prediction_ver>第三の目</TM_Prediction_ver>
+  <TM_Prediction_ver_desc>スキルレベルごとにイベントを予知できる確率を5%上昇させます。各クロノマンサーが同時に予知できるイベントは1つまでです。
+
+レベル 0: 25%
+レベル 1: 30%
+レベル 2: 35%
+レベル 3: 40%</TM_Prediction_ver_desc>
+  <TM_PromoteWanderer>ワンダラーに昇格</TM_PromoteWanderer>
+  <TM_PromoteWandererDesc>才能を持つポーンを「ワンダラー」クラスに昇格させます。ワンダラーは専用クラスアビリティを持ちませんが、巻物を使ってクラス不問のあらゆる独立アビリティ（初級呪文）を習得でき、それらを通常の限界を超えて強化できます。
+
+*通常の魔法クラスになるには、破れた秘術の手稿または秘術の典籍を読む必要があります。*
+
+**一度昇格すると別の魔法クラスへ変更することはできません。この選択はワンダラーを含め恒久的であり、取り消しできません。**</TM_PromoteWandererDesc>
+  <TM_PromoteWayfarer>ウェイファーラーに昇格</TM_PromoteWayfarer>
+  <TM_PromoteWayfarerDesc>素質を持つポーンを「ウェイファーラー」クラスに昇格させます。ウェイファーラーは専用クラスアビリティを持ちませんが、巻物を使ってクラス不問のあらゆる独立アビリティを習得でき、武術アビリティを通常の限界を超えて強化できます。
+
+*通常の武術クラスになるには、武術流派を教える書物を読む必要があります。*
+
+**一度昇格すると別の武術クラスへ変更することはできません。この選択はウェイファーラーを含め恒久的であり、取り消しできません。**</TM_PromoteWayfarerDesc>
+  <TM_ProvisionerAura_eff>敏腕補給官</TM_ProvisionerAura_eff>
+  <TM_ProvisionerAura_eff_desc>スキルポイントごとに発動エネルギー消費および維持コストを12.5%軽減します。</TM_ProvisionerAura_eff_desc>
+  <TM_ProvisionerAura_pwr>熟練の兵站管理</TM_ProvisionerAura_pwr>
+  <TM_ProvisionerAura_pwr_desc>コマンダーの「補給オーラ」のあらゆる効果を強化します。</TM_ProvisionerAura_pwr_desc>
+  <TM_ProvisionerAura_ver>補給調達網</TM_ProvisionerAura_ver>
+  <TM_ProvisionerAura_ver_desc>補給支援の範囲を拡張します。
+レベル 0: 睡眠欲求と食事欲求の減少を抑える
+レベル 1: 装備中の武器や防具の耐久値を整備・維持する
+レベル 2: 自然治癒力を向上させる
+レベル 3: スタミナおよびマナの自然回復速度に+15%のボーナスを付与する</TM_ProvisionerAura_ver_desc>
+  <TM_PsionicAugmentation_eff>移動強化</TM_PsionicAugmentation_eff>
+  <TM_PsionicAugmentation_eff_desc>脚部と体幹にサイオニックパワーを注ぎ込むことで、短時間だけ移動速度を急加速させます。
+
+戦闘時には、短距離を高速跳躍して着地地点へその運動エネルギーを叩きつける攻撃が可能になります（跳躍中はバリアで保護されます）。
+この攻撃はサイオニックが徴兵中かつ素手のときにのみ発動します。
+このスキルを鍛えることで跳躍距離と衝撃威力が増加します。
+
+非戦闘時には歩法に精神エネルギーを込め、短時間だけ移動速度を飛躍的に高めます。サイオニックエネルギーが最大値に近く、十分な距離離れた作業対象があるときにのみ発動し、進行中の作業を中断しません。
+このスキルを鍛えることで持続時間と移動速度が向上します。
+
+いずれの強化も自動発動します。レベル上昇には2アビリティポイント必要です。</TM_PsionicAugmentation_eff_desc>
+  <TM_PsionicAugmentation_pwr>操作強化</TM_PsionicAugmentation_pwr>
+  <TM_PsionicAugmentation_pwr_desc>サイオニックパワーで筋力を補強し、動作の速度と力強さを引き上げます。
+
+戦闘時には近接攻撃をサイオニックエネルギーで強化し、相手を吹き飛ばしたりスタンさせたりする強烈な一撃を繰り出します。
+この攻撃はサイオニックが素手で近接戦闘を行っているときにのみ発動します。
+このスキルを鍛えることでダメージ出力とノックバック・スタンの発生頻度が向上します。
+
+非戦闘時には手の動きを超加速させ、操作能力を飛躍的に高めます。サイオニックエネルギーが最大値に近く、操作能力が影響する作業を行っているときにのみ発動し、進行中の作業を中断しません。
+このスキルを鍛えることで持続時間と操作ボーナス量が向上します。
+
+いずれの強化も自動発動します。レベル上昇には2アビリティポイント必要です。</TM_PsionicAugmentation_pwr_desc>
+  <TM_PsionicAugmentation_ver>精神撃強化</TM_PsionicAugmentation_ver>
+  <TM_PsionicAugmentation_ver_desc>サイオニックエネルギーを一点に集中し、純粋な念動力で敵を押し潰します。戦闘中にのみ発動しますが、他の戦闘手段と併用可能です。
+このアビリティの最小射程は5セルです。
+このスキルを鍛えることで最大射程とダメージが向上し、攻撃に必要なサイオニックエネルギー消費が軽減されます。
+
+この強化は自動発動しますが、有効化するには少なくとも1段階習得する必要があります。レベル上昇には2アビリティポイント必要です。</TM_PsionicAugmentation_ver_desc>
+  <TM_PsionicBarrierConversionRate></TM_PsionicBarrierConversionRate>
+  <TM_PsionicBarrierMaintenanceCost></TM_PsionicBarrierMaintenanceCost>
+  <TM_PsionicBarrier_eff>エネルギー温存</TM_PsionicBarrier_eff>
+  <TM_PsionicBarrier_eff_desc>スキルポイントごとに飛来物を偏向する際のサイオニックエネルギー消費を10%軽減します。</TM_PsionicBarrier_eff_desc>
+  <TM_PsionicBarrier_pwr>エネルギー共生</TM_PsionicBarrier_pwr>
+  <TM_PsionicBarrier_pwr_desc>バリアで飛来物を偏向した際、サイオニックエネルギーの代わりにスタミナを消費する確率が生じます。レベルごとに確率が15%上昇します。
+レベル 0: 0%
+レベル 1: 15%
+レベル 2: 30%
+レベル 3: 45%</TM_PsionicBarrier_pwr_desc>
+  <TM_PsionicBarrier_ver>バリア拡張</TM_PsionicBarrier_ver>
+  <TM_PsionicBarrier_ver_desc>スキルポイントごとにバリアの半径を0.75セル拡大します（初期半径2.5セル）。</TM_PsionicBarrier_ver_desc>
+  <TM_PsionicBlastAddCost>追撃ブラストのエネルギー消費: {0}</TM_PsionicBlastAddCost>
+  <TM_PsionicBlast_eff>心身合一</TM_PsionicBlast_eff>
+  <TM_PsionicBlast_eff_desc>レベルごとに「サイオニックブラスト」のスタミナ消費を基礎スタミナ消費の8%分軽減します。</TM_PsionicBlast_eff_desc>
+  <TM_PsionicBlast_pwr>念動破壊波</TM_PsionicBlast_pwr>
+  <TM_PsionicBlast_pwr_desc>「サイオニックブラスト」を強化し、レベルごとにダメージを15%増加させます。</TM_PsionicBlast_pwr_desc>
+  <TM_PsionicBlast_ver>エネルギー奔流</TM_PsionicBlast_ver>
+  <TM_PsionicBlast_ver_desc>レベルごとに連続ブラストが発生する確率を4%高め、追加ブラスト1発あたりのサイオニックエネルギー消費を1軽減します。</TM_PsionicBlast_ver_desc>
+  <TM_PsionicDash_eff>瞬足</TM_PsionicDash_eff>
+  <TM_PsionicDash_eff_desc>スキルレベルごとに「サイオニックダッシュ」のスタミナ消費を10%軽減し、サイオニックエネルギー消費を1減らします。</TM_PsionicDash_eff_desc>
+  <TM_PsionicDash_pwr>超念動突撃</TM_PsionicDash_pwr>
+  <TM_PsionicDash_pwr_desc>スキルレベルごとに「サイオニックダッシュ」の全ダメージ出力を10%増加させます。</TM_PsionicDash_pwr_desc>
+  <TM_PsionicDash_ver>長距離疾走</TM_PsionicDash_ver>
+  <TM_PsionicDash_ver_desc>スキルレベルごとにダッシュ中の移動ステップ数を1増やします。</TM_PsionicDash_ver_desc>
+  <TM_PsionicInitialCost>初回サイオニックエネルギー消費: {0}</TM_PsionicInitialCost>
+  <TM_PsionicStorm_eff>精神備蓄</TM_PsionicStorm_eff>
+  <TM_PsionicStorm_eff_desc>スキルレベルごとに「サイオニックストーム」の発動に必要な最低サイオニックエネルギーを5引き下げます。
+レベル 0: 65
+レベル 1: 60
+レベル 2: 55
+レベル 3: 50</TM_PsionicStorm_eff_desc>
+  <TM_PsionicStorm_pwr>破壊の意志</TM_PsionicStorm_pwr>
+  <TM_PsionicStorm_pwr_desc>スキルポイントごとに「サイオニックストーム」中に放たれる各サイオニックブラストのダメージを10%増加させます。</TM_PsionicStorm_pwr_desc>
+  <TM_PsionicStorm_ver>容赦なき嵐</TM_PsionicStorm_ver>
+  <TM_PsionicStorm_ver_desc>スキルポイントごとに発射速度を10%上昇させます。</TM_PsionicStorm_ver_desc>
+  <TM_PsychicSensitivity>精神感応度: {0}</TM_PsychicSensitivity>
+  <TM_PsychicShock_eff>メンタリスト</TM_PsychicShock_eff>
+  <TM_PsychicShock_eff_desc>スキルポイントごとに「サイキックショック」のマナ消費を6%軽減します。</TM_PsychicShock_eff_desc>
+  <TM_PsychicShock_pwr>圧倒する意志</TM_PsychicShock_pwr>
+  <TM_PsychicShock_pwr_desc>スキルレベルごとに精神衝撃のダメージを1ポイント増加させます。</TM_PsychicShock_pwr_desc>
+  <TM_PsychicShock_ver>狂気伝播</TM_PsychicShock_ver>
+  <TM_PsychicShock_ver_desc>「サイキックショック」および二次衝撃波の効果半径を1セル拡大します（基礎半径6セル）。</TM_PsychicShock_ver_desc>
+  <TM_Purify_eff>疑いなき清浄</TM_Purify_eff>
+  <TM_Purify_eff_desc>レベルごとに「浄化」のマナ消費を6%軽減します。</TM_Purify_eff_desc>
+  <TM_Purify_pwr>燃え上がる浄光</TM_Purify_pwr>
+  <TM_Purify_pwr_desc>「浄化」の効果を高めます。
+古傷（傷跡）を「2 + スキルレベル×2」ポイント回復します。脳損傷の治療にはスキルレベル1以上が必要で、スキルレベルごとに1ポイント回復します。\n\n
+失明や悪性腫瘍などの身体疾患はスキルレベルに応じて治癒または軽減されます。一度の「浄化」で完治しきらない場合でも、繰り返し使用することで段階的に軽減し完治へ導くことができます。\n\n
+また、スキルポイントごとに薬物依存の克服効果が高まります（完全な克服には複数回の使用が必要な場合があります）。</TM_Purify_pwr_desc>
+  <TM_Purify_ver>包括的浄化</TM_Purify_ver>
+  <TM_Purify_ver_desc>1回の使用で治療できる症状数を増やし、スキルレベルに応じて浄化可能な疾患・依存症の種類を拡張します：
+レベル 0: 
+身体疾患 - 白内障、難聴、毒素蓄積
+薬物依存 - スモークリーフ、アルコール
+レベル 1:
+身体疾患 - 失明、喘息、肝硬変、中度の薬物障害
+薬物依存 - ゴージュース、ウェイクアップ
+レベル 2:
+身体疾患 - 虚弱、腰痛、悪性腫瘍、重度の薬物障害
+薬物依存 - サイカイト
+レベル 3:
+身体疾患 - 脳・心臓疾患および麻痺症状
+薬物依存 - ルシフェリウムを含むあらゆる薬物依存</TM_Purify_ver_desc>
+  <TM_Rainmaker_eff>雨乞い効率</TM_Rainmaker_eff>
+  <TM_Rainmaker_eff_desc>レベルごとに「レインメーカー（雨乞い）」のマナ消費を基礎マナ消費の15%分軽減します。</TM_Rainmaker_eff_desc>
+  <TM_RaiseUndead_eff>死の欺き</TM_RaiseUndead_eff>
+  <TM_RaiseUndead_eff_desc>スキルレベルごとに「アンデッド蘇生」のマナ消費を5%軽減し、アンデッド維持コストを10%軽減します。</TM_RaiseUndead_eff_desc>
+  <TM_RaiseUndead_pwr>強化創造</TM_RaiseUndead_pwr>
+  <TM_RaiseUndead_pwr_desc>スキルレベルごとに1回の呪文で蘇生できるアンデッド数を1体増やし、習得済みスキル能力をスキルポイントあたり10%向上させます。
+レベル 0: 2体
+レベル 1: 3体
+レベル 2: 4体
+レベル 3: 5体</TM_RaiseUndead_pwr_desc>
+  <TM_RaiseUndead_ver>俊敏なる不死者</TM_RaiseUndead_ver>
+  <TM_RaiseUndead_ver_desc>スキルレベルごとにアンデッドの移動速度と行動速度を5%上昇させます。</TM_RaiseUndead_ver_desc>
+  <TM_RangerNotExperienced>{1}は{0}と絆を結べません。{0}の野生度は{2}%ですが、現在の{1}が絆を結べるのは野生度{3}%以下の生物のみです。「動物共感」にポイントを振ることで上限を引き上げられます。</TM_RangerNotExperienced>
+  <TM_RangerTraining_pwr>レンジャーの鍛錬</TM_RangerTraining_pwr>
+  <TM_RangerTraining_pwr_desc>レンジャーとしての鍛錬を進めます。各レベルの習得にはスキルポイントが2必要で、クラス特性が強化されます。
+レベル 0: 移動速度 +0.2セル/秒、免疫獲得 +20%、快適温度 ±10、照準遅延 -15%
+レベル 1: 移動速度 +0.3セル/秒、免疫獲得 +30%、快適温度 ±15、照準遅延 -20%
+レベル 2: 移動速度 +0.4セル/秒、免疫獲得 +40%、快適温度 ±20、照準遅延 -30%
+レベル 3: 移動速度 +0.5セル/秒、免疫獲得 +50%、快適温度 ±25、照準遅延 -40%</TM_RangerTraining_pwr_desc>
+  <TM_RayofHope_eff>内なる炎効率</TM_RayofHope_eff>
+  <TM_RayofHope_eff_desc>レベルごとに「内なる炎」のマナおよび自然回復維持コストを10%軽減します。</TM_RayofHope_eff_desc>
+  <TM_Recall_eff>完全記憶</TM_Recall_eff>
+  <TM_Recall_eff_desc>スキルレベルごとに維持コストを8%軽減します。
+
+レベル 0: 最大MP -40、マナ回復 -30%
+レベル 1: 最大MP -36.8、マナ回復 -27.6%
+レベル 2: 最大MP -33.2、マナ回復 -25.2%
+レベル 3: 最大MP -30.4、マナ回復 -22.8%</TM_Recall_eff_desc>
+  <TM_Recall_pwr>時の保険</TM_Recall_pwr>
+  <TM_Recall_pwr_desc>「リコール」を自動発動可能にします。
+
+レベル 0: 手動発動のみ
+レベル 1: 死亡時に50%の確率で自動発動
+レベル 2: ダウン時に50%の確率で自動発動
+レベル 3: 死亡またはダウン時に100%の確率で自動発動</TM_Recall_pwr_desc>
+  <TM_Recall_ver>時の刻印保持</TM_Recall_ver>
+  <TM_Recall_ver_desc>スキルレベルごとに時の刻印（タイムマーク）の有効持続時間をゲーム内時間で4時間延長します。
+
+レベル 0: 20時間
+レベル 1: 24時間
+レベル 2: 28時間
+レベル 3: 32時間</TM_Recall_ver_desc>
+  <TM_Refraction_eff>拡散分光</TM_Refraction_eff>
+  <TM_Refraction_eff_desc>スキルレベルごとに「屈折障壁」のエネルギー消費を6%軽減します。</TM_Refraction_eff_desc>
+  <TM_Refraction_pwr>屈折係数</TM_Refraction_pwr>
+  <TM_Refraction_pwr_desc>反射弾の命中精度を20%向上させ、屈折させた敵弾の命中精度を15%低下させます。</TM_Refraction_pwr_desc>
+  <TM_Refraction_ver>残光</TM_Refraction_ver>
+  <TM_Refraction_ver_desc>スキルレベルごとに「屈折障壁」の持続時間を10%（2.5秒）延長します。</TM_Refraction_ver_desc>
+  <TM_Regenerate_eff>高効率再生</TM_Regenerate_eff>
+  <TM_Regenerate_eff_desc>スキルレベルごとに「再生」のコストを7%軽減します。</TM_Regenerate_eff_desc>
+  <TM_Regenerate_pwr>強化再生</TM_Regenerate_pwr>
+  <TM_Regenerate_pwr_desc>レベルごとに「再生」の各ティック回復量を0.5増加させます（基礎回復量4）。</TM_Regenerate_pwr_desc>
+  <TM_Regenerate_ver>持続再生</TM_Regenerate_ver>
+  <TM_Regenerate_ver_desc>スキルレベルごとに「再生」の持続時間（下記範囲内でランダム）を延長します：
+レベル 0: 16秒 - 50秒
+レベル 1: 33秒 - 100秒
+レベル 2: 50秒 - 150秒
+レベル 3: 67秒 - 200秒</TM_Regenerate_ver_desc>
+  <TM_RegrowLimb_eff>四肢再生の極意</TM_RegrowLimb_eff>
+  <TM_RegrowLimb_eff_desc>スキルレベルごとに「四肢再生」（手術）に必要なマナを6%軽減します。四肢再生は全体のマナ消費軽減効果の影響を受けません。</TM_RegrowLimb_eff_desc>
+  <TM_RemovePossession>肉体から離脱</TM_RemovePossession>
+  <TM_RemovePossessionDesc>スピリットが自発的に肉体から離れ、対象ポーンの性質は憑依前の状態へと戻ります。</TM_RemovePossessionDesc>
+  <TM_Rend_eff>秘術の裂爪</TM_Rend_eff>
+  <TM_Rend_eff_desc>スキルレベルごとに「裂傷（レンド）」の血魔力消費を5%軽減します。</TM_Rend_eff_desc>
+  <TM_Rend_pwr>鋸歯の刃</TM_Rend_pwr>
+  <TM_Rend_pwr_desc>スキルポイントごとに「裂傷」のダメージを15%増加させます。</TM_Rend_pwr_desc>
+  <TM_Rend_ver>千裂き</TM_Rend_ver>
+  <TM_Rend_ver_desc>スキルレベルごとに「裂傷」の持続時間を20%延長し、発生する出血量を増やします。</TM_Rend_ver_desc>
+  <TM_Replicate>複製スキャン</TM_Replicate>
+  <TM_ReplicateDesc>魔導鍛冶炉は単一のアイテムをスキャンし、その構造を複製できます。成功するとスキャンしたアイテムの設計図が炉に記憶され、炉で製作できるようになります。\n\n複製アイテムの製作には通常と同じ素材が必要ですが、研究条件や工芸スキル要件はすべて無視されます。複製アイテムの製作には高い知力が必要であり、炉を操作できるのはメイジのみです。\n\n*注記：スキャン自体にコストはかかりませんが、セーブデータを再読み込みすると現在の設計図は初期レシピにリセットされます。\n\n複製に回数制限はありません。未研究のアイテムを作りたいとき、製作スキル要件を回避したいとき、魔導鍛冶炉の圧倒的な製作速度や高レベルメイジ操作時の品質ボーナスを活かしたいときに特に威力を発揮します。</TM_ReplicateDesc>
+  <TM_ReplicateDisabled>複製解除</TM_ReplicateDisabled>
+  <TM_ReplicateDisabledDesc>複製に関連する加工レシピを消去し、新しいアイテムの複製スキャンを行えるようにします。</TM_ReplicateDisabledDesc>
+  <TM_ReplicatedUnrecognizedIngredient>{0}には特定できない材料が含まれているため複製できません。</TM_ReplicatedUnrecognizedIngredient>
+  <TM_Repulsion_eff>俊敏な精神</TM_Repulsion_eff>
+  <TM_Repulsion_eff_desc>スキルポイントごとに「斥力波」のマナ消費を8%軽減します。</TM_Repulsion_eff_desc>
+  <TM_Repulsion_pwr>強固な意志</TM_Repulsion_pwr>
+  <TM_Repulsion_pwr_desc>スキルレベルごとに「斥力波」の吹き飛ばし威力を20%増加させます。対象に加わる力は中心からの距離に反比例します。</TM_Repulsion_pwr_desc>
+  <TM_Repulsion_ver>苛烈なる拡散</TM_Repulsion_ver>
+  <TM_Repulsion_ver_desc>ポーンに作用した斥力の強さに応じたダメージを与えます（このダメージは敵にのみ適用されます）。
+レベル 0: 0%
+レベル 1: 20%
+レベル 2: 40%
+レベル 3: 60%</TM_Repulsion_ver_desc>
+  <TM_RequiresHateAmount>必要憎悪: {0}</TM_RequiresHateAmount>
+  <TM_ResistedSpell>抵抗された！</TM_ResistedSpell>
+  <TM_ResurrectionTargetExpired>この遺体は腐敗が進み生命を維持できないため、「蘇生」では復元できません。</TM_ResurrectionTargetExpired>
+  <TM_Resurrection_eff>導きの光</TM_Resurrection_eff>
+  <TM_Resurrection_eff_desc>スキルレベルごとに「蘇生」のマナ消費を5%軽減し、蘇生時のスキル経験値損失量を2%軽減します。</TM_Resurrection_eff_desc>
+  <TM_Resurrection_ver>慈悲深き蘇生</TM_Resurrection_ver>
+  <TM_Resurrection_ver_desc>スキルレベルごとに蘇生後遺症を防ぐ確率を10%高め、スキル喪失量を10%軽減します。</TM_Resurrection_ver_desc>
+  <TM_Reversal_eff>運動量応用</TM_Reversal_eff>
+  <TM_Reversal_eff_desc>スキルレベルごとに「反転（リバーサル）」のスタミナ消費を10%軽減します。</TM_Reversal_eff_desc>
+  <TM_Reversal_pwr>反転持続</TM_Reversal_pwr>
+  <TM_Reversal_pwr_desc>スキルレベルごとに「反転」の持続時間を2秒延長します（初期持続時間8秒）。</TM_Reversal_pwr_desc>
+  <TM_Reversal_ver>運動吸収</TM_Reversal_ver>
+  <TM_Reversal_ver_desc>「反転」が運動エネルギーの一部を吸収し、使用者のスタミナと体力を回復するようになります。</TM_Reversal_ver_desc>
+  <TM_ReverseTime_eff>逆行制御</TM_ReverseTime_eff>
+  <TM_ReverseTime_eff_desc>スキルレベルごとに「時間逆行」のマナ消費を8%軽減します。</TM_ReverseTime_eff_desc>
+  <TM_ReverseTime_pwr>歴史改竄</TM_ReverseTime_pwr>
+  <TM_ReverseTime_pwr_desc>「時間逆行」の効力を高めます。
+腐敗・劣化・装備損傷の復元量が増加し、健康状態の巻き戻し速度とポーン周囲の逆行フィールドの効果が強化されます。</TM_ReverseTime_pwr_desc>
+  <TM_ReverseTime_ver>死の否定</TM_ReverseTime_ver>
+  <TM_ReverseTime_ver_desc>スキルレベルごとに「時間逆行」の成功率と持続時間を10%向上させます。
+
+スキルレベル3では、死亡直後（ゲーム内時間で約2時間以内）のポーンに使用して、死因となった肉体的損傷の巻き戻しを試みることができます。</TM_ReverseTime_ver_desc>
+  <TM_RifleSpec_eff>弾丸の嵐</TM_RifleSpec_eff>
+  <TM_RifleSpec_eff_desc>スキルレベルごとに「制圧射撃」の発射弾数を12.5%増やし、エネルギー消費を8%軽減します。</TM_RifleSpec_eff_desc>
+  <TM_RifleSpec_pwr>ライフル専門化</TM_RifleSpec_pwr>
+  <TM_RifleSpec_pwr_desc>装備中のライフルにスキルレベルごとに以下の強化が付与されます：
+ダメージ 		+1%
+発射弾数 	+3%
+クールダウン 	-1%
+準備時間 		-1%
+連射間隔 	-2%
+射程 		+2%
+精度（近） 	+1%
+精度（中）	+1%
+精度（遠）	+1%</TM_RifleSpec_pwr_desc>
+  <TM_RifleSpec_ver>擲弾手</TM_RifleSpec_ver>
+  <TM_RifleSpec_ver_desc>スキルレベルごとに「Mk203擲弾発射器」の爆発ダメージを1.5増加させ、エネルギー消費を8%軽減します。</TM_RifleSpec_ver_desc>
+  <TM_RuneCarving>ルーン刻印</TM_RuneCarving>
+  <TM_RuneCarvingFailed>{0}は{1}の{2}へのルーン刻印に失敗しました（成功率 {3}%）</TM_RuneCarvingFailed>
+  <TM_RuneCarving_eff>ルーンマスター</TM_RuneCarving_eff>
+  <TM_RuneCarving_eff_desc>ルーン刻印を行った後、スキルポイントあたり10%のマナが還元されます。</TM_RuneCarving_eff_desc>
+  <TM_RuneCarving_pwr>深き刻印</TM_RuneCarving_pwr>
+  <TM_RuneCarving_pwr_desc>部位効率ボーナスを高めますが、施術難度も上昇します。習得には2アビリティポイント必要です。
+レベル 0: 効率 +20%
+レベル 1: 効率 +22%、成功率 -5%
+レベル 2: 効率 +24%、成功率 -10%
+レベル 3: 効率 +25%、成功率 -15%</TM_RuneCarving_pwr_desc>
+  <TM_RuneCarving_ver>揺るぎなき手先</TM_RuneCarving_ver>
+  <TM_RuneCarving_ver_desc>スキルレベルごとにルーン刻印の成功率を10%上昇させます。</TM_RuneCarving_ver_desc>
+  <TM_Sabotage_eff>冗長接続</TM_Sabotage_eff>
+  <TM_Sabotage_eff_desc>スキルレベルごとに「サボタージュ」のマナ消費を6%軽減します。</TM_Sabotage_eff_desc>
+  <TM_Sabotage_pwr>ハッキングルーチン</TM_Sabotage_pwr>
+  <TM_Sabotage_pwr_desc>「サボタージュ」の効果を高めます。</TM_Sabotage_pwr_desc>
+  <TM_Sabotage_ver>コードの達人</TM_Sabotage_ver>
+  <TM_Sabotage_ver_desc>「サボタージュ」の成功率を10%上昇させます（基礎成功率50%）。</TM_Sabotage_ver_desc>
+  <TM_Scorn_eff>悪魔の血脈</TM_Scorn_eff>
+  <TM_Scorn_eff_desc>スキルポイントごとに「スコーン（蔑視の魔撃）」のマナ消費を6%軽減します。</TM_Scorn_eff_desc>
+  <TM_Scorn_pwr>魔憤</TM_Scorn_pwr>
+  <TM_Scorn_pwr_desc>スキルレベルごとに「スコーン」のダメージを15%増加させます。
+さらに悪魔のダメージシールド耐久値も25%増加します（基礎シールド吸収量60ダメージ）。</TM_Scorn_pwr_desc>
+  <TM_Scorn_ver>怨恨</TM_Scorn_ver>
+  <TM_Scorn_ver_desc>スキルポイントごとに「スコーン」の着弾半径を1セル拡大します（基礎半径5セル）。
+さらに部分悪魔変身の力も強化します。</TM_Scorn_ver_desc>
+  <TM_SeismicSlash_eff>澱みなき太刀筋</TM_SeismicSlash_eff>
+  <TM_SeismicSlash_eff_desc>スキルポイントごとに「サイズミックスラッシュ」のスタミナ消費を10%軽減します。</TM_SeismicSlash_eff_desc>
+  <TM_SeismicSlash_pwr>剛震波</TM_SeismicSlash_pwr>
+  <TM_SeismicSlash_pwr_desc>レベルごとに「サイズミックスラッシュ」のダメージを10%増加させます。</TM_SeismicSlash_pwr_desc>
+  <TM_SeismicSlash_ver>拡散衝撃波</TM_SeismicSlash_ver>
+  <TM_SeismicSlash_ver_desc>レベルごとに斬撃線に隣接するマスへの追撃判定数を2マス増やします（基礎2マス、最大レベルで周囲8マスすべてを判定。対象が存在しないマスへの追撃は空振りになります）。</TM_SeismicSlash_ver_desc>
+  <TM_SelectPassion>情熱を選択</TM_SelectPassion>
+  <TM_SelectPortalDestination>ポータルを起動</TM_SelectPortalDestination>
+  <TM_SelectTargetOnMap>{0}: マップ上で対象を選択...</TM_SelectTargetOnMap>
+  <TM_SentinelCannotReturn>{0}のセンチネルは指定位置へ到達できなくなったため帰還できず、塵となって崩れ去りました。</TM_SentinelCannotReturn>
+  <TM_SentinelDeSpawn>維持するマナが尽きたため、{0}は塵へと崩れ落ちました。</TM_SentinelDeSpawn>
+  <TM_Sentinel_eff>石の心臓</TM_Sentinel_eff>
+  <TM_Sentinel_eff_desc>センチネル1体あたりの維持コストを軽減します。
+レベル 0: 最大マナ -20
+レベル 1: 最大マナ -18
+レベル 2: 最大マナ -16
+レベル 3: 最大マナ -15</TM_Sentinel_eff_desc>
+  <TM_Sentinel_pwr>名匠の石工術</TM_Sentinel_pwr>
+  <TM_Sentinel_pwr_desc>センチネルの戦闘能力を強化します。レベル上昇には2アビリティポイント必要です。
+レベル 0（下位センチネル）: 威力 12、装甲 45%、速度 3.2セル/秒、耐久 75%
+レベル 1（センチネル）: 威力 14、装甲 51%、速度 4セル/秒、耐久 100%
+レベル 2（上位センチネル）: 威力 16、装甲 55%、速度 4.8セル/秒、耐久 125%</TM_Sentinel_pwr_desc>
+  <TM_Sentinel_ver>石像統制</TM_Sentinel_ver>
+  <TM_Sentinel_ver_desc>ジオマンサーが同時に維持できるセンチネルの最大数を増やします（各センチネルを維持するのに十分な最大マナ余力も必要です）。
+レベル 0: 2体
+レベル 1: 3体
+レベル 2: 4体
+レベル 3: 5体</TM_Sentinel_ver_desc>
+  <TM_ShadowBolt_eff>闇の心核</TM_ShadowBolt_eff>
+  <TM_ShadowBolt_eff_desc>スキルレベルごとに「シャドウボルト」のマナ消費を8%軽減します。</TM_ShadowBolt_eff_desc>
+  <TM_ShadowBolt_pwr>貪欲なる影</TM_ShadowBolt_pwr>
+  <TM_ShadowBolt_pwr_desc>スキルレベルごとに「シャドウボルト」の直撃ダメージを10%、闇の余波の範囲とダメージを25%増加させます。</TM_ShadowBolt_pwr_desc>
+  <TM_ShadowBolt_ver>広がる暗黒</TM_ShadowBolt_ver>
+  <TM_ShadowBolt_ver_desc>「シャドウボルト」の近接通過ダメージと効果半径を拡大します。</TM_ShadowBolt_ver_desc>
+  <TM_ShadowSlayer_eff>予測演算キャッシュ</TM_ShadowSlayer_eff>
+  <TM_ShadowSlayer_eff_desc>スキルレベルごとに「シャドウスレイヤー」クローク起動時のスタミナ消費を6%軽減します。</TM_ShadowSlayer_eff_desc>
+  <TM_ShadowSlayer_pwr>隠密の優位</TM_ShadowSlayer_pwr>
+  <TM_ShadowSlayer_pwr_desc>透明化が有効な間、スキルレベルごとに各射撃のダメージを2増加させます。</TM_ShadowSlayer_pwr_desc>
+  <TM_ShadowSlayer_ver>ソフトウェア更新</TM_ShadowSlayer_ver>
+  <TM_ShadowSlayer_ver_desc>スキルレベルごとに「シャドウスレイヤー」隠密フィールドの持続時間を3秒延長します（初期持続時間40秒）。</TM_ShadowSlayer_ver_desc>
+  <TM_ShadowStrike_eff>隠密接近</TM_ShadowStrike_eff>
+  <TM_ShadowStrike_eff_desc>スキルポイントごとにスタミナ消費を4%軽減します。</TM_ShadowStrike_eff_desc>
+  <TM_ShadowStrike_pwr>苛烈なる一撃</TM_ShadowStrike_pwr>
+  <TM_ShadowStrike_pwr_desc>スキルポイントごとに「シャドウストライク」のダメージを5%増加させます。</TM_ShadowStrike_pwr_desc>
+  <TM_ShadowStrike_ver>毒影の一閃</TM_ShadowStrike_ver>
+  <TM_ShadowStrike_ver_desc>「シャドウストライク」に生存力と殺傷力を追加します：
+レベル 0: なし
+レベル 1: 2秒間の透明化を獲得
+レベル 2: 透明化 +1秒
+レベル 3: 発動時に対象周囲2セルの敵全員へナイトシェイド毒を撒き散らす
+レベル 4: 毒の進行度を強化
+レベル 5: 毒飛沫の半径 +1セル</TM_ShadowStrike_ver_desc>
+  <TM_ShadowWalk_eff>明暗対比</TM_ShadowWalk_eff>
+  <TM_ShadowWalk_eff_desc>スキルポイントごとに「シャドウウォーク」のマナ消費を8%軽減します。</TM_ShadowWalk_eff_desc>
+  <TM_ShadowWalk_pwr>残影</TM_ShadowWalk_pwr>
+  <TM_ShadowWalk_pwr_desc>「シャドウウォーク」実行後、術者に短時間の透明化を付与します。
+レベル 0: なし
+レベル 1: 2秒間透明化
+レベル 2: 3秒間透明化
+レベル 3: 4秒間透明化</TM_ShadowWalk_pwr_desc>
+  <TM_ShadowWalk_ver>影の抱擁</TM_ShadowWalk_ver>
+  <TM_ShadowWalk_ver_desc>余剰の影を生み出し、術者および味方対象ポーンに回復と保護を与えます。
+レベル 0: なし
+レベル 1: 術者を回復
+レベル 2: 対象を回復
+レベル 3: 対象を短時間隠密状態にする</TM_ShadowWalk_ver_desc>
+  <TM_Shadow_eff>シャドウ効率</TM_Shadow_eff>
+  <TM_Shadow_eff_desc>レベルごとに「シャドウ」のマナおよび自然回復維持コストを10%軽減します。</TM_Shadow_eff_desc>
+  <TM_Shapeshift_eff>持続変身</TM_Shapeshift_eff>
+  <TM_Shapeshift_eff_desc>スキルレベルごとに「変身術」のマナ消費を基礎消費量の5%分軽減し、持続時間を20%延長します。習得には2アビリティポイント必要です。
+レベル 3: 解除するまで変身が永続になります。</TM_Shapeshift_eff_desc>
+  <TM_Shapeshift_pwr>強化形態</TM_Shapeshift_pwr>
+  <TM_Shapeshift_pwr_desc>エンチャンターが変身先生物の肉体特性を独自に改良し、変身中の身体能力をさらに高めます。習得には2アビリティポイント必要です。
+レベル 0: 身体能力 +25%、攻撃速度 +10%、装甲 +10%
+レベル 1: 身体能力 +35%、攻撃速度 +10%、装甲 +15%
+レベル 2: 身体能力 +40%、攻撃速度 +15%、装甲 +15%
+レベル 3: 身体能力 +50%、攻撃速度 +15%、装甲 +20%</TM_Shapeshift_pwr_desc>
+  <TM_Shapeshift_ver>自然淘汰</TM_Shapeshift_ver>
+  <TM_Shapeshift_ver_desc>より戦闘力の高い生物へ変身できるようになります（最小／最大値は呪文威力で乗算されます）。習得には2アビリティポイント必要です。
+レベル 0: 最小 80、最大 250
+レベル 1: 最小 120、最大 320
+レベル 2: 最小 150、最大 420
+レベル 3: 最小 200、最大 500・「変身術: ダイアウルフ」を解放</TM_Shapeshift_ver_desc>
+  <TM_ShieldBlockingPowers>{0}がこのアビリティを使用するには{1}を外す必要があります。</TM_ShieldBlockingPowers>
+  <TM_Shield_eff>シールド効率</TM_Shield_eff>
+  <TM_Shield_eff_desc>「シールド」のマナ消費を基礎マナ消費の8%分軽減します。</TM_Shield_eff_desc>
+  <TM_ShotgunSpec_eff>シェルショック</TM_ShotgunSpec_eff>
+  <TM_ShotgunSpec_eff_desc>スキルレベルごとに「バックショット」の散弾数を3発増やし、エネルギー消費を8%軽減します。</TM_ShotgunSpec_eff_desc>
+  <TM_ShotgunSpec_pwr>ショットガン専門化</TM_ShotgunSpec_pwr>
+  <TM_ShotgunSpec_pwr_desc>装備中のショットガンにスキルレベルごとに以下の強化が付与されます：
+ダメージ 		+2%
+クールダウン 	-3%
+準備時間 		-3%
+連射間隔 	-2%
+射程 		+1%
+精度（至近）	+1%
+精度（近） 	+1.5%
+精度（中）	+0.5%</TM_ShotgunSpec_pwr_desc>
+  <TM_ShotgunSpec_ver>成形炸薬</TM_ShotgunSpec_ver>
+  <TM_ShotgunSpec_ver_desc>スキルレベルごとに「ブリーチングチャージ」のダメージを15%増加させ、エネルギー消費を8%軽減します。</TM_ShotgunSpec_ver_desc>
+  <TM_Shroud_eff>渦巻く憎悪</TM_Shroud_eff>
+  <TM_Shroud_eff_desc>デスナイトが負傷した際に生成される憎悪の量を10%増加させます。
+
+また、「闇の帷」が飛来物を無効化する際の憎悪消費を25%、近接攻撃者へ反撃する際の憎悪消費を12%軽減します。</TM_Shroud_eff_desc>
+  <TM_Shroud_pwr>暗黒騎士</TM_Shroud_pwr>
+  <TM_Shroud_pwr_desc>スキルポイントごとに「闇の帷」の防御ボーナスと反撃ダメージを約20%増加させます（実際の数値は憎悪の蓄積量に応じて変動します）。</TM_Shroud_pwr_desc>
+  <TM_Shroud_ver>纏わりつく闇</TM_Shroud_ver>
+  <TM_Shroud_ver_desc>スキルポイントごとに「闇の帷」の近接反撃確率を10%、飛来物無効化確率を6%上昇させます。
+基礎反撃確率: 0%
+基礎無効化確率: 30%</TM_Shroud_ver_desc>
+  <TM_SigilDrain_eff>吸収の達人</TM_SigilDrain_eff>
+  <TM_SigilDrain_eff_desc>スキルポイントごとに「刻印吸収」のマナ維持コストを20%軽減します。</TM_SigilDrain_eff_desc>
+  <TM_SigilDrain_pwr>吸収出力</TM_SigilDrain_pwr>
+  <TM_SigilDrain_pwr_desc>「刻印吸収」中、付与された各刻印から術者が吸収するエネルギー量を増加させます。</TM_SigilDrain_pwr_desc>
+  <TM_SigilDrain_ver>逆流フィルター</TM_SigilDrain_ver>
+  <TM_SigilDrain_ver_desc>「刻印吸収」が有効な間、刻印された各ポーンが受ける痛みを軽減します。</TM_SigilDrain_ver_desc>
+  <TM_SigilSurge_eff>奔流の達人</TM_SigilSurge_eff>
+  <TM_SigilSurge_eff_desc>スキルポイントごとに「刻印奔流」のマナ維持コストを10%軽減します。</TM_SigilSurge_eff_desc>
+  <TM_SigilSurge_pwr>奔流出力</TM_SigilSurge_pwr>
+  <TM_SigilSurge_pwr_desc>「刻印奔流」有効時に到達できる出力上限を引き上げます。</TM_SigilSurge_pwr_desc>
+  <TM_SigilSurge_ver>反動軽減</TM_SigilSurge_ver>
+  <TM_SigilSurge_ver_desc>「刻印奔流」中に術者自身が受ける痛みを軽減します。</TM_SigilSurge_ver_desc>
+  <TM_Skills>武術スキル</TM_Skills>
+  <TM_SlaveRefuses>{0}はこの行動の実行を拒否しました。</TM_SlaveRefuses>
+  <TM_SlaveScribeFail>{0}は奴隷の身であるため文献の筆写を行えません。</TM_SlaveScribeFail>
+  <TM_SniperFocus_pwr>スナイパーの鍛錬</TM_SniperFocus_pwr>
+  <TM_SniperFocus_pwr_desc>スナイパーとしての鍛錬を進めます。各レベルの習得にはスキルポイントが2必要です。
+レベル 0: 命中精度 +3、照準遅延 -10%、移動 +10%
+レベル 1: 命中精度 +7、照準遅延 -15%、移動 +15%
+レベル 2: 命中精度 +11、照準遅延 -22%、移動 +20%
+レベル 3: 命中精度 +15、照準遅延 -30%、移動 +25%</TM_SniperFocus_pwr_desc>
+  <TM_Snowball_eff>スノーボール効率</TM_Snowball_eff>
+  <TM_Snowball_eff_desc>レベルごとに「スノーボール」のマナ消費を基礎マナ消費の8%分軽減します。</TM_Snowball_eff_desc>
+  <TM_Snowball_pwr>スノーボール威力</TM_Snowball_pwr>
+  <TM_Snowball_pwr_desc>「スノーボール」を巨大化させ、レベルごとに着弾範囲を0.7セル拡大し、ダメージを最大3増加させます。</TM_Snowball_pwr_desc>
+  <TM_Snowball_ver>スノーボール応用</TM_Snowball_ver>
+  <TM_Snowball_ver_desc>「スノーボール」の圧縮度を高め、着弾地点周辺へ飛び散る二次氷塊の数と威力を増幅します。
+レベル 0: なし
+レベル 1: 破片4個
+レベル 2: 破片8個
+レベル 3: 破片12個</TM_Snowball_ver_desc>
+  <TM_SootheAnimal_eff>動物懐柔</TM_SootheAnimal_eff>
+  <TM_SootheAnimal_eff_desc>スキルレベルごとに「動物鎮静」のコストを10%軽減します。</TM_SootheAnimal_eff_desc>
+  <TM_SootheAnimal_pwr>支配強化</TM_SootheAnimal_pwr>
+  <TM_SootheAnimal_pwr_desc>動物を狂乱させた際には秘術の強化バフを、鎮静化させた際には弱体デバフを付与します。効果の強さはスキルレベルに依存します（レベル0では付与されません）。</TM_SootheAnimal_pwr_desc>
+  <TM_Soothe_eff>鎮静効率</TM_Soothe_eff>
+  <TM_Soothe_eff_desc>レベルごとに「鎮静」のマナおよび自然回復維持コストを10%軽減します。</TM_Soothe_eff_desc>
+  <TM_SoothingBalm_eff>調合効率</TM_SoothingBalm_eff>
+  <TM_SoothingBalm_eff_desc>スキルレベルごとに鎮痛軟膏の作製に必要な材料量を8%軽減します。</TM_SoothingBalm_eff_desc>
+  <TM_SoothingBalm_pwr>処置軟膏</TM_SoothingBalm_pwr>
+  <TM_SoothingBalm_pwr_desc>スキルレベルごとに処置した傷の治療品質を10%向上させます（基礎50-70%）。</TM_SoothingBalm_pwr_desc>
+  <TM_SoothingBalm_ver>局所麻酔</TM_SoothingBalm_ver>
+  <TM_SoothingBalm_ver_desc>鎮痛軟膏で一度に処置できる負傷数を増やします。</TM_SoothingBalm_ver_desc>
+  <TM_SoulBond_eff>ソウルリンク</TM_SoulBond_eff>
+  <TM_SoulBond_eff_desc>スキルポイントごとに「シャドウステップ」および「シャドウコール」のマナ消費を10%軽減します。</TM_SoulBond_eff_desc>
+  <TM_SoulBond_pwr>絆の増幅</TM_SoulBond_pwr>
+  <TM_SoulBond_pwr_desc>「魂の絆」が魔族の術者にもたらす恩恵を強化します。</TM_SoulBond_pwr_desc>
+  <TM_SoulBond_ver>魂の緩衝</TM_SoulBond_ver>
+  <TM_SoulBond_ver_desc>「魂の絆」が宿主に与える負担を軽減します。</TM_SoulBond_ver_desc>
+  <TM_SpellLocked>未解放：巻物を使って「{0}」を習得してください</TM_SpellLocked>
+  <TM_Spells>魔法呪文</TM_Spells>
+  <TM_SpiritAnimalChange>{0}の守護精霊獣が{1}から{2}へ変化しました。</TM_SpiritAnimalChange>
+  <TM_SpiritDrain_eff>純粋霊力</TM_SpiritDrain_eff>
+  <TM_SpiritDrain_eff_desc>スキルレベルごとにあらゆる源から獲得する霊力量を10%増加させます。</TM_SpiritDrain_eff_desc>
+  <TM_SpiritDrain_pwr>波長制御</TM_SpiritDrain_pwr>
+  <TM_SpiritDrain_pwr_desc>スキルレベルごとに敵へ与える「霊力吸収」の効果を15%高めると同時に、味方への負担を15%軽減します。</TM_SpiritDrain_pwr_desc>
+  <TM_SpiritDrain_ver>急速吸収</TM_SpiritDrain_ver>
+  <TM_SpiritDrain_ver_desc>スキルレベルごとに「霊力吸収」の持続時間を15%短縮します（総吸収量および獲得霊力量は変化しません）。</TM_SpiritDrain_ver_desc>
+  <TM_SpiritOfLight_eff>光霊維持</TM_SpiritOfLight_eff>
+  <TM_SpiritOfLight_eff_desc>術者: スキルレベルごとに維持コストを2%軽減します。
+光の精霊: スキルレベルごとに光の精霊の光エネルギー消費を1%軽減します。</TM_SpiritOfLight_eff_desc>
+  <TM_SpiritOfLight_pwr>光輝放射</TM_SpiritOfLight_pwr>
+  <TM_SpiritOfLight_pwr_desc>光の精霊: スキルレベルごとにダメージを3%増加させ、最大攻撃射程を1伸ばします。</TM_SpiritOfLight_pwr_desc>
+  <TM_SpiritOfLight_ver>光エネルギー吸収</TM_SpiritOfLight_ver>
+  <TM_SpiritOfLight_ver_desc>光の精霊: スキルレベルごとに最大光エネルギーを4増やし、光エネルギー吸収効率を3%向上させます。</TM_SpiritOfLight_ver_desc>
+  <TM_SpiritPossession_eff>霊力制御</TM_SpiritPossession_eff>
+  <TM_SpiritPossession_eff_desc>ランクごとに霊体憑依のコストを15%軽減し、憑依中の肉体との適合率を高めます。ベータ進行のスピリットでは、肉体外にいる間の自然霊力減少もランクごとに15%軽減します（最大45%・作業や被ダメージによる消費は軽減されません）。</TM_SpiritPossession_eff_desc>
+  <TM_SpiritPossession_pwr>霊威</TM_SpiritPossession_pwr>
+  <TM_SpiritPossession_pwr_desc>霊体状態での精神感応度と意識を高め、レベルごとに「スピリットタップ」で得る霊力量を10%増加させます：
+精神感応度: +[40%, 65%, 85%, 100%]
+意識: +[0%, 15%, 25%, 40%]</TM_SpiritPossession_pwr_desc>
+  <TM_SpiritPossession_ver>霊体操作</TM_SpiritPossession_ver>
+  <TM_SpiritPossession_ver_desc>ランクごとに憑依成功率を20%ポイント加算し、最大霊力を15増加させます。</TM_SpiritPossession_ver_desc>
+  <TM_SpiritRally_eff>霊魂結集</TM_SpiritRally_eff>
+  <TM_SpiritRally_eff_desc>スキルレベルごとに霊力消費を12%軽減します。</TM_SpiritRally_eff_desc>
+  <TM_SpiritRally_pwr>精霊軍勢</TM_SpiritRally_pwr>
+  <TM_SpiritRally_pwr_desc>スキルレベルごとに召喚される味方精霊の最大数を2体増やし、召喚ペナルティを軽減します（基礎最大7体）。</TM_SpiritRally_pwr_desc>
+  <TM_SpiritRally_ver>霊域拡張</TM_SpiritRally_ver>
+  <TM_SpiritRally_ver_desc>「精霊の結集」の半径と持続時間を強化します：
+レベル 0: 8セル、15秒
+レベル 1: 10セル、18秒
+レベル 2: 12セル、21秒
+レベル 3: 14セル、24秒</TM_SpiritRally_ver_desc>
+  <TM_SpiritStorm_eff>霊的共鳴</TM_SpiritStorm_eff>
+  <TM_SpiritStorm_eff_desc>スキルレベルごとに「スピリットストーム」の生成にかかる霊力消費を10%軽減します。</TM_SpiritStorm_eff_desc>
+  <TM_SpiritStorm_pwr>霊嵐激化</TM_SpiritStorm_pwr>
+  <TM_SpiritStorm_pwr_desc>スキルレベルごとに「スピリットストーム」が与えるダメージを12%増加させます。</TM_SpiritStorm_pwr_desc>
+  <TM_SpiritStorm_ver>嘆きの海</TM_SpiritStorm_ver>
+  <TM_SpiritStorm_ver_desc>スキルレベルごとに「スピリットストーム」の半径を1セル拡大します（基礎半径4セル）。</TM_SpiritStorm_ver_desc>
+  <TM_SpiritWolves_eff>霊狼の遠吠え</TM_SpiritWolves_eff>
+  <TM_SpiritWolves_eff_desc>スキルポイントごとに「スピリットウルフ」顕現のマナ消費を6%軽減し、持続時間を2秒延長します。</TM_SpiritWolves_eff_desc>
+  <TM_SpiritWolves_pwr>極北の狩人</TM_SpiritWolves_pwr>
+  <TM_SpiritWolves_pwr_desc>召喚されたスピリットウルフが「激昂」を得るようになります。スキルポイントごとに激昂の効果が強化されます。</TM_SpiritWolves_pwr_desc>
+  <TM_SpiritWolves_ver>群れの長</TM_SpiritWolves_ver>
+  <TM_SpiritWolves_ver_desc>スキルレベルごとに召喚されるスピリットウルフの数を1体増やします。</TM_SpiritWolves_ver_desc>
+  <TM_Spite_eff>執念</TM_Spite_eff>
+  <TM_Spite_eff_desc>スキルレベルごとに「スパイト（怨撃）」のスタミナ消費を10%軽減します。</TM_Spite_eff_desc>
+  <TM_Spite_pwr>激情出力</TM_Spite_pwr>
+  <TM_Spite_pwr_desc>スキルレベルごとに「スパイト」のダメージを10%増加させます。</TM_Spite_pwr_desc>
+  <TM_Spite_ver>感情圧殺</TM_Spite_ver>
+  <TM_Spite_ver_desc>「スパイト」が対象の感情を圧倒し、短時間スタンさせる確率を高めます。
+レベル 0: 0%
+レベル 1: 15%
+レベル 2: 30%
+レベル 3: 45%</TM_Spite_ver_desc>
+  <TM_Sprint_eff>スプリント効率</TM_Sprint_eff>
+  <TM_Sprint_eff_desc>スキルレベルごとに「スプリント」の維持に必要なスタミナ消費を4.5軽減します。</TM_Sprint_eff_desc>
+  <TM_Sprint_pwr>スプリント威力</TM_Sprint_pwr>
+  <TM_Sprint_pwr_desc>「スプリント」の移動速度を高めますが、肉体的な疲労消耗も増加します。
+レベル 0: 速度 +30%、疲労度 +40%
+レベル 1: 速度 +40%、疲労度 +45%
+レベル 2: 速度 +50%、疲労度 +50%
+レベル 3: 速度 +60%、疲労度 +55%</TM_Sprint_pwr_desc>
+  <TM_StatsReport_Undead>アンデッド: 価値なし</TM_StatsReport_Undead>
+  <TM_StayAlert_eff>指揮官の威風</TM_StayAlert_eff>
+  <TM_StayAlert_eff_desc>スキルレベルごとに「警戒維持！」の号令に必要なスタミナを10%軽減します。</TM_StayAlert_eff_desc>
+  <TM_StayAlert_pwr>指揮統率力</TM_StayAlert_pwr>
+  <TM_StayAlert_pwr_desc>スキルレベルごとに影響を受けた各ポーンの休息回復量を10%増やし、警戒状態の持続時間を延長します。このボーナスは固定値であり、号令を受けるポーンの人数に左右されません。</TM_StayAlert_pwr_desc>
+  <TM_Stoneskin_eff>馴染む岩肌</TM_Stoneskin_eff>
+  <TM_Stoneskin_eff_desc>「ストーンスキン」1件あたりのマナ維持コストを2軽減します。
+レベル 0: 最大マナ -15
+レベル 1: 最大マナ -13
+レベル 2: 最大マナ -11
+レベル 3: 最大マナ -9</TM_Stoneskin_eff_desc>
+  <TM_Stoneskin_pwr>多層装甲</TM_Stoneskin_pwr>
+  <TM_Stoneskin_pwr_desc>「ストーンスキン」が消滅するまでに軽減できる攻撃回数を増やします。
+レベル 0: 攻撃4回
+レベル 1: 攻撃5回
+レベル 2: 攻撃6回
+レベル 3: 攻撃7回</TM_Stoneskin_pwr_desc>
+  <TM_Stoneskin_ver>岩肌の共有</TM_Stoneskin_ver>
+  <TM_Stoneskin_ver_desc>ジオマンサーが同時に維持できる「ストーンスキン」の最大対象数を増やします（各呪文を維持するのに十分な最大マナ余力も必要です）。
+レベル 0: 2体
+レベル 1: 3体
+レベル 2: 4体
+レベル 3: 5体</TM_Stoneskin_ver_desc>
+  <TM_SummonElemental_eff>精霊親和</TM_SummonElemental_eff>
+  <TM_SummonElemental_eff_desc>「エレメンタル召喚」のマナ消費を基礎マナ消費の6%分軽減します。</TM_SummonElemental_eff_desc>
+  <TM_SummonElemental_pwr>次元渡り</TM_SummonElemental_pwr>
+  <TM_SummonElemental_pwr_desc>召喚されるエレメンタルの位階と戦闘力を高めます。
+ランク3: 主召喚に加えて下位エレメンタル2体を随伴召喚します。</TM_SummonElemental_pwr_desc>
+  <TM_SummonElemental_ver>束縛の言霊</TM_SummonElemental_ver>
+  <TM_SummonElemental_ver_desc>スキルポイントごとに召喚持続時間を15秒延長します（基礎持続時間30秒）。</TM_SummonElemental_ver_desc>
+  <TM_SummonExplosive_eff>熟練生成</TM_SummonExplosive_eff>
+  <TM_SummonExplosive_eff_desc>スキルレベルごとにマナ地雷の生成にかかるマナ消費を8%軽減します。</TM_SummonExplosive_eff_desc>
+  <TM_SummonExplosive_pwr>改良反応炉</TM_SummonExplosive_pwr>
+  <TM_SummonExplosive_pwr_desc>スキルレベルごとに地雷の威力を20%増加させます。
+さらにスキルレベルごとに爆発半径を20%拡大します。</TM_SummonExplosive_pwr_desc>
+  <TM_SummonExplosive_ver>安定型地雷</TM_SummonExplosive_ver>
+  <TM_SummonExplosive_ver_desc>スキルポイントごとにマナ地雷が安定維持される時間を2分延長します（基礎持続時間4分・時間切れになると無害に消滅します）。</TM_SummonExplosive_ver_desc>
+  <TM_SummonMinion_eff>使役強制</TM_SummonMinion_eff>
+  <TM_SummonMinion_eff_desc>「ミニオン召喚」のマナ消費を基礎マナ消費の10%分軽減し、維持コストも10%軽減します。</TM_SummonMinion_eff_desc>
+  <TM_SummonMinion_pwr>魅力的な契約</TM_SummonMinion_pwr>
+  <TM_SummonMinion_pwr_desc>召喚されるミニオンの数または位階を強化します。
+レベル 0: ミニオンを1体召喚
+レベル 1: ミニオンを2体召喚
+レベル 2: 上位ミニオンを1体召喚
+レベル 3: 上位ミニオンを2体召喚</TM_SummonMinion_pwr_desc>
+  <TM_SummonMinion_ver>現場監督</TM_SummonMinion_ver>
+  <TM_SummonMinion_ver_desc>スキルポイントごとに召喚持続時間を10分延長します（基礎持続時間20分）。</TM_SummonMinion_ver_desc>
+  <TM_SummonPoppi_eff>ポッピ愛好家</TM_SummonPoppi_eff>
+  <TM_SummonPoppi_eff_desc>スキルポイントごとにポッピの群れを召喚するマナ消費を5%軽減します……とはいえ、幸せに値段なんてつけられませんよね？</TM_SummonPoppi_eff_desc>
+  <TM_SummonPoppi_pwr>みんな集まれ</TM_SummonPoppi_pwr>
+  <TM_SummonPoppi_pwr_desc>もっとたくさんのポッピを呼び出し、みんなにもふもふをお届けします。</TM_SummonPoppi_pwr_desc>
+  <TM_SummonPoppi_ver>もふもふ爆薬</TM_SummonPoppi_ver>
+  <TM_SummonPoppi_ver_desc>ポッピたちと過ごすひとときが、文字通りさらに爆発的な盛り上がりを見せます。</TM_SummonPoppi_ver_desc>
+  <TM_SummonPylon_eff>魔導成形</TM_SummonPylon_eff>
+  <TM_SummonPylon_eff_desc>防衛パイロン召喚のマナ消費を基礎マナ消費の8%分軽減します。</TM_SummonPylon_eff_desc>
+  <TM_SummonPylon_pwr>改良パイロン</TM_SummonPylon_pwr>
+  <TM_SummonPylon_pwr_desc>生成される防衛パイロンの射程と威力を向上させます。</TM_SummonPylon_pwr_desc>
+  <TM_SummonPylon_ver>高耐久パイロン</TM_SummonPylon_ver>
+  <TM_SummonPylon_ver_desc>スキルポイントごとに召喚持続時間を2分延長します（基礎持続時間4分）。</TM_SummonPylon_ver_desc>
+  <TM_SummonSpiritAnimalMass_eff>同族の絆</TM_SummonSpiritAnimalMass_eff>
+  <TM_SummonSpiritAnimalMass_eff_desc>スキルレベルごとに必要な霊力消費を10%軽減します。</TM_SummonSpiritAnimalMass_eff_desc>
+  <TM_SummonSpiritAnimalMass_pwr>精霊顕現</TM_SummonSpiritAnimalMass_pwr>
+  <TM_SummonSpiritAnimalMass_pwr_desc>スキルレベルごとに召喚される精霊獣の強化効果が高まります。</TM_SummonSpiritAnimalMass_pwr_desc>
+  <TM_SummonSpiritAnimalMass_ver>調和</TM_SummonSpiritAnimalMass_ver>
+  <TM_SummonSpiritAnimalMass_ver_desc>スキルレベルごとに精霊獣の持続時間を5秒延長します（基礎持続時間20秒）。</TM_SummonSpiritAnimalMass_ver_desc>
+  <TM_Summon_eff>引き寄せ効率</TM_Summon_eff>
+  <TM_Summon_eff_desc>レベルごとに「引き寄せ召喚」のマナ消費を基礎マナ消費の10%分軽減します。</TM_Summon_eff_desc>
+  <TM_SummonedCreatureLimitExceeded>{0}の最大召喚数上限を超えたため、最も古い召喚生物を送還します。</TM_SummonedCreatureLimitExceeded>
+  <TM_Sunfire_eff>太陽炉駆動</TM_Sunfire_eff>
+  <TM_Sunfire_eff_desc>スキルレベルごとに「サンファイア」のエネルギー消費を6%軽減します。</TM_Sunfire_eff_desc>
+  <TM_Sunfire_pwr>深層焼灼</TM_Sunfire_pwr>
+  <TM_Sunfire_pwr_desc>スキルポイントごとに「サンファイア」のダメージを25%、装甲貫通力を10%増加させます。</TM_Sunfire_pwr_desc>
+  <TM_Sunfire_ver>持続照射</TM_Sunfire_ver>
+  <TM_Sunfire_ver_desc>スキルレベルごとに発生する太陽光線の数を4本増やし、光線の平均持続時間を10%延長します。</TM_Sunfire_ver_desc>
+  <TM_SunlightCollapse>{0}が維持できなくなったため、サンライト（陽光）が消滅しました。</TM_SunlightCollapse>
+  <TM_SuperSoldierPathWarning>**選択できる武器専門化は1種類のみです。一度道を選択すると他の専門化ルートはすべて閉ざされます**</TM_SuperSoldierPathWarning>
+  <TM_SuppressingFireCount>発射弾数: {0}</TM_SuppressingFireCount>
+  <TM_SuppressiveAura_eff>広大なるオーラ</TM_SuppressiveAura_eff>
+  <TM_SuppressiveAura_eff_desc>スキルレベルごとに「抑圧のオーラ」の半径を15%拡大します。レベル3ではキャラバンの全メンバーにも効果が適用されます。</TM_SuppressiveAura_eff_desc>
+  <TM_SuppressiveAura_pwr>残響する抑圧</TM_SuppressiveAura_pwr>
+  <TM_SuppressiveAura_pwr_desc>スキルレベルごとに感情抑圧の持続時間を20%延ばし、好意的な感情を許容する確率を10%上昇させます。</TM_SuppressiveAura_pwr_desc>
+  <TM_SuppressiveAura_ver>至福の虚構</TM_SuppressiveAura_ver>
+  <TM_SuppressiveAura_ver_desc>娯楽と快適さの感覚を擬似生成して対象ポーンへ分け与えます。スキルレベルごとに付与される娯楽・快適量が増加します。</TM_SuppressiveAura_ver_desc>
+  <TM_Symbiosis_eff>精神交感</TM_Symbiosis_eff>
+  <TM_Symbiosis_eff_desc>「共生」開始時の心情消費を35%軽減し、3秒ごとに心情・娯楽・睡眠・食事の各欲求をスキルレベルあたり0.1%回復させます。</TM_Symbiosis_eff_desc>
+  <TM_Symbiosis_pwr>覚醒拡張</TM_Symbiosis_pwr>
+  <TM_Symbiosis_pwr_desc>スキルレベルごとに宿主ポーンの意識を向上させます。
+レベル 0: +70%
+レベル 1: +100%
+レベル 2: +125%
+レベル 3: +150%</TM_Symbiosis_pwr_desc>
+  <TM_Symbiosis_ver>防護殻</TM_Symbiosis_ver>
+  <TM_Symbiosis_ver_desc>宿主を包む防護殻を強化し、吸収したダメージのうち共生体（本体）へ転嫁される割合を軽減します。
+レベル 0: 25%吸収、100%転嫁
+レベル 1: 30%吸収、80%転嫁
+レベル 2: 35%吸収、60%転嫁
+レベル 3: 40%吸収、50%転嫁</TM_Symbiosis_ver_desc>
+  <TM_TabCustom>クラス</TM_TabCustom>
+  <TM_TabMagic>魔法</TM_TabMagic>
+  <TM_TabMight>武術</TM_TabMight>
+  <TM_TaskMasterAura_eff>大義のために</TM_TaskMasterAura_eff>
+  <TM_TaskMasterAura_eff_desc>スキルポイントごとに発動エネルギー消費および維持コストを11%軽減します。</TM_TaskMasterAura_eff_desc>
+  <TM_TaskMasterAura_pwr>鬼教官</TM_TaskMasterAura_pwr>
+  <TM_TaskMasterAura_pwr_desc>「督戦オーラ」の影響下にあるポーンの作業効率を向上させます。</TM_TaskMasterAura_pwr_desc>
+  <TM_TaskMasterAura_ver>号令発声</TM_TaskMasterAura_ver>
+  <TM_TaskMasterAura_ver_desc>スキルポイントごとに「督戦オーラ」の範囲を2セル拡大し（基礎15セル）、効果付与頻度を5%高めます。</TM_TaskMasterAura_ver_desc>
+  <TM_Taunt_eff>罵倒語録</TM_Taunt_eff>
+  <TM_Taunt_eff_desc>スキルレベルごとにエネルギー消費を10%軽減します。</TM_Taunt_eff_desc>
+  <TM_Taunt_pwr>挑戦者</TM_Taunt_pwr>
+  <TM_Taunt_pwr_desc>「挑発」の成功率と最大対象数を増加させます。
+レベル 0: 60%、最大5体
+レベル 1: 65%、最大6体
+レベル 2: 70%、最大7体
+レベル 3: 75%、最大8体</TM_Taunt_pwr_desc>
+  <TM_Taunt_ver>轟く咆哮</TM_Taunt_ver>
+  <TM_Taunt_ver_desc>「挑発」の半径を2セル拡大します（初期15セル）。</TM_Taunt_ver_desc>
+  <TM_Taunting>挑発！</TM_Taunting>
+  <TM_TechnoBitDisabled>テクノビット：無効</TM_TechnoBitDisabled>
+  <TM_TechnoBitEnabled>テクノビット：有効</TM_TechnoBitEnabled>
+  <TM_TechnoBitRepair>修理</TM_TechnoBitRepair>
+  <TM_TechnoBitRepairDesc>テクノビットの修理機能を切り替えます。</TM_TechnoBitRepairDesc>
+  <TM_TechnoBitToggleDesc>テクノビットの有効／無効を切り替えます。無効時、テクノビットは一切の動作を行いません。</TM_TechnoBitToggleDesc>
+  <TM_TechnoBit_eff>修復プロトコル</TM_TechnoBit_eff>
+  <TM_TechnoBit_eff_desc>修理量・修理頻度・探索半径を向上させると同時に、修理にかかるマナ消費を軽減します。
+
+徴兵中は修理頻度がさらに上昇します。</TM_TechnoBit_eff_desc>
+  <TM_TechnoBit_pwr>攻撃プロトコル</TM_TechnoBit_pwr>
+  <TM_TechnoBit_pwr_desc>テクノビットがテクノマンサーのマナを変換し、標的へマイクロレーザーの連射を浴びせます。スキルレベルごとに射程が伸び、射撃間隔と1攻撃あたりのマナ消費が減少します。
+レベル 0: 射程25、3秒ごとに3発、6マナ
+レベル 3: 射程30、2.75秒ごとに4発、5.5マナ
+レベル 5: 射程35、2.5秒ごとに5発、5マナ
+レベル 8: 射程40、2.25秒ごとに6発、4.5マナ</TM_TechnoBit_pwr_desc>
+  <TM_TechnoBit_ver>神経インターフェース</TM_TechnoBit_ver>
+  <TM_TechnoBit_ver_desc>テクノビットとのインターフェースを改良し、建築・工芸・採掘作業中の支援効果を高めつつエネルギー（マナ）消費を軽減します。
+
+スキルポイントごとに支援効果が20%向上し、マナ消費が4%軽減されます。</TM_TechnoBit_ver_desc>
+  <TM_TechnoShield_eff>パワーサイクラー</TM_TechnoShield_eff>
+  <TM_TechnoShield_eff_desc>スキルポイントごとに運動エネルギー障壁を展開するマナ消費を6%軽減します。</TM_TechnoShield_eff_desc>
+  <TM_TechnoShield_pwr>キネティックコンデンサ</TM_TechnoShield_pwr>
+  <TM_TechnoShield_pwr_desc>飛来物の偏向時に出力を高めるコンデンサを追加し、偏向可能なエネルギー許容量を増加させます。</TM_TechnoShield_pwr_desc>
+  <TM_TechnoShield_ver>往復力場</TM_TechnoShield_ver>
+  <TM_TechnoShield_ver_desc>スキルレベルごとに「キネティックシールド」の最大エネルギー量を30ポイント増加させます（基礎110ポイント）。</TM_TechnoShield_ver_desc>
+  <TM_TechnoTurret_eff>高耐久設計</TM_TechnoTurret_eff>
+  <TM_TechnoTurret_eff_desc>レベルごとにMark-IVタレットの耐久値を30増加させます。
+レベルごとに持続時間を15秒延長します。
+レベルごとにロケット弾および迫撃砲のマナ消費を9%軽減します。
+フェイルセーフ作動による停止時の神経フィードバック負荷を軽減します。</TM_TechnoTurret_eff_desc>
+  <TM_TechnoTurret_pwr>火力強化</TM_TechnoTurret_pwr>
+  <TM_TechnoTurret_pwr_desc>レベルごとにバースト射撃弾数を1.2発増やします。
+レベルごとに準備時間を6%短縮します。
+レベルごとに全距離帯の命中精度を3%向上させます。</TM_TechnoTurret_pwr_desc>
+  <TM_TechnoTurret_ver>重武装化</TM_TechnoTurret_ver>
+  <TM_TechnoTurret_ver_desc>Mark-IVタレットに兵装システムを追加・改良します。
+レベルごとに機関砲の射程が3伸びます。
+レベル 2: ロケットランチャーを追加（以降のレベルで発射速度向上）
+レベル 3: ロケットを2発発射・小型迫撃砲を追加（以降のレベルで迫撃砲の射程と発射速度向上）
+レベル 5: ロケットを3発発射</TM_TechnoTurret_ver_desc>
+  <TM_TechnoWeapon_eff>ナナイト注入</TM_TechnoWeapon_eff>
+  <TM_TechnoWeapon_eff_desc>「ナノ興奮剤」のあらゆる効果を強化します。</TM_TechnoWeapon_eff_desc>
+  <TM_TechnoWeapon_pwr>魔導工学兵装強化</TM_TechnoWeapon_pwr>
+  <TM_TechnoWeapon_pwr_desc>魔導改造武器の全性能をスキルレベルごとに強化します：ダメージ・射程・準備時間・クールダウンが4%向上、全距離の命中精度が2%向上、1バーストあたりの発射弾数が4%増加（四捨五入）。</TM_TechnoWeapon_pwr_desc>
+  <TM_TechnoWeapon_ver>エレメンタルショット</TM_TechnoWeapon_ver>
+  <TM_TechnoWeapon_ver_desc>スキルレベルごとに属性弾の発生確率を2%高め（基礎20%）、1発あたりのマナ消費を8%軽減します。この機能はオン／オフを切り替えられます。
+
+炎弾: 引火しない爆発を発生させる（2マナ）
+
+氷弾: 命中部位の効率を低下させる（1.5マナ）
+
+雷弾: 対象をスタンさせる（1マナ）</TM_TechnoWeapon_ver_desc>
+  <TM_TechnomancerPathWarning>**選択できるテクノマンシー専門ルートは1種類のみです。一度道を選択すると他のルートはすべて閉ざされます**</TM_TechnomancerPathWarning>
+  <TM_Teleport_eff>テレポート効率</TM_Teleport_eff>
+  <TM_Teleport_eff_desc>レベルごとに「テレポート」のマナ消費を基礎マナ消費の10%分軽減します。</TM_Teleport_eff_desc>
+  <TM_Teleport_pwr>テレポート威力</TM_Teleport_pwr>
+  <TM_Teleport_pwr_desc>転移門により多くの魔力を注ぎ込み、レベルごとに移動可能距離を33%延長します。
+また、レベルごとにポータルの開放時間を20秒延長します。</TM_Teleport_pwr_desc>
+  <TM_Teleport_ver>テレポート応用</TM_Teleport_ver>
+  <TM_Teleport_ver_desc>転送術式を洗練させ、スキルレベルごとに輸送可能重量を400追加します（レベル3では600）。
+また、レベルごとにポータルの開放時間を20秒延長します。</TM_Teleport_ver_desc>
+  <TM_ThunderStrike_eff>雷気</TM_ThunderStrike_eff>
+  <TM_ThunderStrike_eff_desc>スキルレベルごとに「サンダーストライク」の気消費を10%軽減します。</TM_ThunderStrike_eff_desc>
+  <TM_ThunderStrike_pwr>雷神の怒り</TM_ThunderStrike_pwr>
+  <TM_ThunderStrike_pwr_desc>スキルレベルごとに「サンダーストライク」のダメージを12%増加させます。</TM_ThunderStrike_pwr_desc>
+  <TM_ThunderStrike_ver>雷砕拡散</TM_ThunderStrike_ver>
+  <TM_ThunderStrike_ver_desc>充填された雷気が増幅され、モンクから扇状に分岐して広がる追加の雷撃を生み出します。</TM_ThunderStrike_ver_desc>
+  <TM_TigerStrike_eff>流水の構え</TM_TigerStrike_eff>
+  <TM_TigerStrike_eff_desc>「タイガーストライク」の気およびスタミナ消費を10%軽減します。</TM_TigerStrike_eff_desc>
+  <TM_TigerStrike_pwr>猛虎の怒り</TM_TigerStrike_pwr>
+  <TM_TigerStrike_pwr_desc>スキルレベルごとに「タイガーストライク」のダメージを15%増加させ、パッシブ連撃発動率を5%上昇させます（基礎30%）。</TM_TigerStrike_pwr_desc>
+  <TM_TigerStrike_ver>猛虎の狡知</TM_TigerStrike_ver>
+  <TM_TigerStrike_ver_desc>スキルレベルごとに「タイガーストライク」の攻撃回数が1回追加され、さらに特殊な追撃効果が発動する確率を得ます。
+レベル 0: 物理攻撃のみ
+レベル 1: スタン（1撃ごとに10%）
+レベル 2: エネルギー吸収（1撃ごとに40%）
+レベル 3: 致命打（1撃ごとに10%）
+
+エネルギー吸収は対象のエネルギー（マナ・スタミナ）を奪って気へと変換します。
+致命打は急所部位を正確に突き、追加で40%のダメージを与えます。</TM_TigerStrike_ver_desc>
+  <TM_TooManySentinels>{0}が維持できるセンチネルの上限は{1}体です。最も古いセンチネルを解除します。</TM_TooManySentinels>
+  <TM_TooManyStoneskins>{0}が「ストーンスキン」を維持できるのは{1}体までです。現在、{0}は{2}を「ストーンスキン」で守っています。</TM_TooManyStoneskins>
+  <TM_TooManyTraps>{0}が設置できる罠の上限は{1}個です。最も古い罠を解除します。</TM_TooManyTraps>
+  <TM_TooWeak>{0}は「魔力衰弱」が重すぎるため、今は学習できません。</TM_TooWeak>
+  <TM_Totems_eff>トーテムの担い手</TM_Totems_eff>
+  <TM_Totems_eff_desc>スキルレベルごとにトーテム生成のマナ消費を6%軽減します。</TM_Totems_eff_desc>
+  <TM_Totems_pwr>トーテムマスター</TM_Totems_pwr>
+  <TM_Totems_pwr_desc>各トーテムの威力を9%強化します：
+雷のトーテム: 射程とダメージが増加
+大地のトーテム: よろめき付与の頻度と持続時間が増加
+治癒のトーテム: 射程と回復量が増加</TM_Totems_pwr_desc>
+  <TM_Totems_ver>耐久トーテム</TM_Totems_ver>
+  <TM_Totems_ver_desc>スキルポイントごとにトーテムの持続時間を15%延長します（基礎持続時間はゲーム内1時間）。</TM_Totems_ver_desc>
+  <TM_TraitorOrbRecruit>{0}は「背信者の宝珠」を用いて{1}を懐柔し、仲間に引き入れることに成功しました。\n\n{2}に対する邪悪な魔法の行使は{3}を激怒させ、同派閥との友好度が{4}低下しました（{5}）。</TM_TraitorOrbRecruit>
+  <TM_Transmutate_eff>変換コスト軽減</TM_Transmutate_eff>
+  <TM_Transmutate_eff_desc>スキルレベルごとに「物質変換」に必要なマナ消費を12%軽減します。</TM_Transmutate_eff_desc>
+  <TM_Transmutate_pwr>変換効率</TM_Transmutate_pwr>
+  <TM_Transmutate_pwr_desc>資源に対して「物質変換」を行った際に失われる価値損失をスキルレベルごとに5%軽減します（基礎変換価値70%）。
+素材指定のある装備品を変換する場合、元の素材の10%〜300%の価値を持つ素材へ変換され、レベルごとにこの価値範囲が向上します。
+装備品の変換時には耐久値が変動します：
+レベル 0: HP -20%、価値 10% -> 300%
+レベル 1: HP -10%、価値 20% -> 330%
+レベル 2: 劣化なし、価値 20% -> 360%
+レベル 3: HP +10%、価値 40% -> 390%
+
+耐久値が0を下回った装備品は崩壊して消滅します。装備品の物質変換は常に「死者の衣服」属性を除去します。</TM_Transmutate_pwr_desc>
+  <TM_Transmutate_ver>応用素材変換</TM_Transmutate_ver>
+  <TM_Transmutate_ver_desc>より複雑な対象に対して「物質変換」を行えるようになります。
+レベル 0: 未加工資源（石材、スチール、シルバーなど）
+レベル 1: 食料（肉、米、食事）― 常にペミカンまたは栄養補給ペーストへ変換される
+レベル 2: 死体 ― 常に栄養補給ペーストへ変換される
+レベル 3: 装備品 ― 素材指定のある装備品を同カテゴリのランダムな別素材へ変換する。
+固定素材のみで作られた装備品は「30% + 10% × 変換効率スキルレベル」分の耐久値が修理されます。「創造のひらめき」を得ている状態で使用するとアイテムの品質が1段階向上しますが、ひらめきは終了します。</TM_Transmutate_ver_desc>
+  <TM_TransmutationLostCohesion>{0}の物質結合が変換中に失われ、崩壊して消滅しました。</TM_TransmutationLostCohesion>
+  <TM_Transpose_eff>共通基盤</TM_Transpose_eff>
+  <TM_Transpose_eff_desc>レベルごとに「位置交換（トランスポーズ）」のスタミナ消費を基礎スタミナ消費の8%分軽減します。</TM_Transpose_eff_desc>
+  <TM_Transpose_ver>位相補外</TM_Transpose_ver>
+  <TM_Transpose_ver_desc>レベル 1: 位置交換後にフェイスレス自身が混乱しなくなり、3秒間の「反転」を得る
+レベル 2: 位置交換後に味方対象も混乱しなくなり、フェイスレスは4秒間の「反転」を得る
+レベル 3: 対象への視線が通っていなくても位置交換が可能になり、フェイスレスは5秒間の「反転」を得る</TM_Transpose_ver_desc>
+  <TM_UnableToLearnAdvancedClass>{0}は{2}ため、{1}を適用できませんでした</TM_UnableToLearnAdvancedClass>
+  <TM_UnableToTransmutate>{0}は{1}を物質変換できません。</TM_UnableToTransmutate>
+  <TM_UnableToTravel>この目的地へは移動できません。</TM_UnableToTravel>
+  <TM_UndeadCollapsed>{0}には{1}を維持するマナがありません。{1}はマナへと還元され、{0}の魔力を補充しました。</TM_UndeadCollapsed>
+  <TM_UndeadUpkeepMultiplier>アンデッド維持コスト</TM_UndeadUpkeepMultiplier>
+  <TM_UnfinishedThingNoProduct>未完成の{0}</TM_UnfinishedThingNoProduct>
+  <TM_UnrestrictedWeaponCopy>テクノウェポン制限解除</TM_UnrestrictedWeaponCopy>
+  <TM_UpgradesVerbatum>アップグレード</TM_UpgradesVerbatum>
+  <TM_UsePortal>ポータルを使用</TM_UsePortal>
+  <TM_ValiantCharge_eff>ヴァリアントチャージ効率</TM_ValiantCharge_eff>
+  <TM_ValiantCharge_eff_desc>「ヴァリアントチャージ」のマナ消費を基礎マナ消費の8%分軽減します。</TM_ValiantCharge_eff_desc>
+  <TM_ValiantCharge_pwr>ヴァリアントチャージ威力</TM_ValiantCharge_pwr>
+  <TM_ValiantCharge_pwr_desc>レベルごとに「ヴァリアントチャージ」のダメージを1〜4増加させます。</TM_ValiantCharge_pwr_desc>
+  <TM_ValiantCharge_ver>ヴァリアントチャージ応用</TM_ValiantCharge_ver>
+  <TM_ValiantCharge_ver_desc>突撃の衝撃力を高め、衝撃範囲と飛散する破片量を拡大します。
+レベル2でスタン効果が付与されます。</TM_ValiantCharge_ver_desc>
+  <TM_VeilOfShadows_eff>影の聖者</TM_VeilOfShadows_eff>
+  <TM_VeilOfShadows_eff_desc>スキルポイントごとに「影の帳」のスタミナ消費を6%軽減します。</TM_VeilOfShadows_eff_desc>
+  <TM_VeilOfShadows_pwr>纏わりつく影</TM_VeilOfShadows_pwr>
+  <TM_VeilOfShadows_pwr_desc>スキルポイントごとに透明化および影の霧の持続時間を1秒延長します（初期透明化時間10秒）。</TM_VeilOfShadows_pwr_desc>
+  <TM_VeilOfShadows_ver>圧倒する暗闇</TM_VeilOfShadows_ver>
+  <TM_VeilOfShadows_ver_desc>スキルポイントごとに影の霧の半径を10%拡大し、さらに影の外套が移動および操作にスキルポイントあたり20%のボーナスを付与します。</TM_VeilOfShadows_ver_desc>
+  <TM_Versatility>ライトニングストーム応用</TM_Versatility>
+  <TM_ViolentCannotEquip>{0}は暴力作業が可能なため、{1}を装備できません</TM_ViolentCannotEquip>
+  <TM_WandererCraft_eff>神童</TM_WandererCraft_eff>
+  <TM_WandererCraft_eff_desc>スキルポイントごとに：
+アビリティ消費: -1%
+獲得経験値: +2%</TM_WandererCraft_eff_desc>
+  <TM_WandererCraft_pwr>魔術実験</TM_WandererCraft_pwr>
+  <TM_WandererCraft_pwr_desc>スキルポイントごとに：
+アビリティ威力: +1%
+アビリティ耐性: +2%</TM_WandererCraft_pwr_desc>
+  <TM_WandererCraft_ver>精神拡張</TM_WandererCraft_ver>
+  <TM_WandererCraft_ver_desc>スキルポイントごとに：
+アビリティクールダウン: -1%
+マナ自然回復: +1%
+最大マナ: +2%</TM_WandererCraft_ver_desc>
+  <TM_WarlockEmpathyDesc>周囲にいる者たちの感情が流れ込んでくるのを感じる。</TM_WarlockEmpathyDesc>
+  <TM_WarlockEmpathyOverwhelmed>周囲の者たちの感情が激しすぎて押し潰されそうだ。人混みから離れるか、この感情を遮断する方法を見つけなければならない。</TM_WarlockEmpathyOverwhelmed>
+  <TM_WaveOfFear_eff>凍てつく憎悪</TM_WaveOfFear_eff>
+  <TM_WaveOfFear_eff_desc>スキルレベルごとに「恐怖の波動」のスタミナおよび憎悪消費を10%軽減します。</TM_WaveOfFear_eff_desc>
+  <TM_WaveOfFear_pwr>恐怖扇動</TM_WaveOfFear_pwr>
+  <TM_WaveOfFear_pwr_desc>影響を受けたポーンは激しい恐怖に囚われ、照準時間が増加し、移動速度および闇・光属性攻撃に対する防御が低下します。このスキルを鍛えることでデバフの効果と持続時間が向上します。</TM_WaveOfFear_pwr_desc>
+  <TM_WaveOfFear_ver>恐怖伝染</TM_WaveOfFear_ver>
+  <TM_WaveOfFear_ver_desc>スキルポイントごとに「恐怖の波動」の効果半径を0.8セル拡大します（初期半径4セル）。
+
+さらに憎悪10%ごとに半径が0.7セル拡大します。</TM_WaveOfFear_ver_desc>
+  <TM_WayfarerCraft_eff>策士</TM_WayfarerCraft_eff>
+  <TM_WayfarerCraft_eff_desc>スキルポイントごとに：
+アビリティ消費: -1%
+獲得経験値: +2%</TM_WayfarerCraft_eff_desc>
+  <TM_WayfarerCraft_pwr>肉体錬成</TM_WayfarerCraft_pwr>
+  <TM_WayfarerCraft_pwr_desc>スキルポイントごとに：
+アビリティ威力: +1%
+アビリティ耐性: +2%</TM_WayfarerCraft_pwr_desc>
+  <TM_WayfarerCraft_ver>持久鍛錬</TM_WayfarerCraft_ver>
+  <TM_WayfarerCraft_ver_desc>スキルポイントごとに：
+アビリティクールダウン: -1%
+スタミナ自然回復: +1%
+最大SP: +2%</TM_WayfarerCraft_ver_desc>
+  <TM_WeaponDamage>{0} ダメージ: {1}</TM_WeaponDamage>
+  <TM_WhirlwindDamage>ワールウィンドの1ヒットダメージ: {0}</TM_WhirlwindDamage>
+  <TM_Whirlwind_eff>ワールウィンド効率</TM_Whirlwind_eff>
+  <TM_Whirlwind_eff_desc>スキルレベルごとに「ワールウィンド」のスタミナ消費を基礎消費量の15%分軽減します。</TM_Whirlwind_eff_desc>
+  <TM_Whirlwind_pwr>ワールウィンド威力</TM_Whirlwind_pwr>
+  <TM_Whirlwind_pwr_desc>スキルレベルごとに「ワールウィンド」のダメージを10%増加させます。</TM_Whirlwind_pwr_desc>
+  <TM_Whirlwind_ver>ワールウィンド応用</TM_Whirlwind_ver>
+  <TM_Whirlwind_ver_desc>スキルレベルごとに各ヒットで敵を転倒（ノックダウン）させる確率を5%追加します（基礎確率0%）。</TM_Whirlwind_ver_desc>
+  <TM_WildSurge>ワイルドサージ: {0}！</TM_WildSurge>
+  <TM_autocastAnimals>自動詠唱の対象に動物を含める</TM_autocastAnimals>
+  <TM_autocastDraftedThreshold>自動詠唱の最低エネルギー割合（徴兵中）</TM_autocastDraftedThreshold>
+  <TM_autocastEvaluationFrequency>自動詠唱の判定頻度</TM_autocastEvaluationFrequency>
+  <TM_autocastUndraftedThreshold>自動詠唱の最低エネルギー割合（非徴兵時）</TM_autocastUndraftedThreshold>
+  <TM_enableAutocast>自動詠唱を有効にする</TM_enableAutocast>
+  <TM_global_eff_pwr>精神集中</TM_global_eff_pwr>
+  <TM_global_eff_pwr_desc>レベルごとに全アビリティのマナ消費をさらに2.5%軽減します。</TM_global_eff_pwr_desc>
+  <TM_global_endurance_pwr>持久力</TM_global_endurance_pwr>
+  <TM_global_endurance_pwr_desc>レベルごとに最大スタミナを4増加させます。</TM_global_endurance_pwr_desc>
+  <TM_global_refresh_pwr>健脚体躯</TM_global_refresh_pwr>
+  <TM_global_refresh_pwr_desc>レベルごとにスタミナ自然回復速度を5%向上させます。</TM_global_refresh_pwr_desc>
+  <TM_global_regen_pwr>明鏡止水</TM_global_regen_pwr>
+  <TM_global_regen_pwr_desc>レベルごとにマナ自然回復速度を5%向上させます。</TM_global_regen_pwr_desc>
+  <TM_global_seff_pwr>身体協調</TM_global_seff_pwr>
+  <TM_global_seff_pwr_desc>レベルごとに全アビリティのスタミナ消費をさらに3%軽減します。</TM_global_seff_pwr_desc>
+  <TM_global_spirit_pwr>精神力</TM_global_spirit_pwr>
+  <TM_global_spirit_pwr_desc>スキルレベルごとに最大マナを4増加させます。</TM_global_spirit_pwr_desc>
+  <TM_global_strength_pwr>筋力</TM_global_strength_pwr>
+  <TM_global_strength_pwr_desc>レベルごとに武術アビリティのダメージを5%増加させます。</TM_global_strength_pwr_desc>
+  <TM_queueAutocast>自動詠唱を予約キューに追加</TM_queueAutocast>
+  <TM_queueAutocastDesc>非暴力かつ非徴兵時の自動詠唱ジョブを、現在の作業を中断するのではなく次の予約作業としてキューに追加します。遅延の長さによっては予約されたアビリティが無効または非効率になる場合があります。「ブリンク」「フェイズストライク」およびゾーン指定型のジョブなど一部のアビリティは対象外です。</TM_queueAutocastDesc>
+  <TabEnchantment>付呪</TabEnchantment>
+  <TabGolem>ゴーレム</TabGolem>
+  <TerraformFailed>地形を変換できませんでした。</TerraformFailed>
+  <TerraformNotSandOrGravel>地形を変換できません（砂地または砂利である必要があります）。</TerraformNotSandOrGravel>
+  <XPMultiplier>メイジ経験値獲得倍率</XPMultiplier>
+  <classIconSizeDesc>入植者バーに表示されるクラスアイコンのサイズを変更します</classIconSizeDesc>
+  <showAbilitiesOnMultiSelect>複数ポーン選択時もアビリティを表示する</showAbilitiesOnMultiSelect>
+  <unrestrictedBloodTypesForBloodMagic>血魔術の血液型制限を解除する</unrestrictedBloodTypesForBloodMagic>
+</LanguageData>

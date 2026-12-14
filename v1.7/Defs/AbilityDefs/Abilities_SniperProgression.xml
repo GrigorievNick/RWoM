@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_SniperAimedShot</defName>
     <label>aimed shot</label>
-    <uiIconPath>UI/headshot</uiIconPath>
+    <uiIconPath>UI/tm_sniperaimedshot</uiIconPath>
     <description>Fire a single ordinary bullet at a hostile target for 110/125/140% weapon damage, using the weapon’s range, accuracy and cover rules.</description>
     <staminaCost>0.25</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

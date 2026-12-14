@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_SniperArmorFracture.label>破甲射撃</TM_Bridge_SniperArmorFracture.label>
+  <TM_Bridge_SniperArmorFracture.description>通常弾を1発放つ。命中すると6秒間、味方全体が利用できる装甲の亀裂を生じさせ、ランクに応じて有効装甲値を10・15・20パーセントポイント低下させる。亀裂は命中ごとに累積し、個別に持続時間が経過する。消費スタミナ：20。クールダウン：30秒。</TM_Bridge_SniperArmorFracture.description>
+</LanguageData>

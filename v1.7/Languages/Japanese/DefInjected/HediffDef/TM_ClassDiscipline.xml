@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ClassDiscipline.label>クラス学派</TM_ClassDiscipline.label>
+  <TM_ClassDiscipline.description>入門済みの学派。進行状況はポーンのデータに保存されており、この健康項目は表示用である。</TM_ClassDiscipline.description>
+</LanguageData>

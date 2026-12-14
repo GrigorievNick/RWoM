@@ -13,7 +13,8 @@ namespace TorannMagic
         {
             if (!ClassIdentity.TryGetState(pawn, out var state)) return "TM_GrimoireClassicRequirements".Translate();
             string text = ClassIdentity.Stages(state);
-            if (AdditionalMartialRegistry.Current(state, out var extraPath) is AdditionalMartialPath extra)
+            if (state.Disciplines.Count > 1 && state.HasAscendedDiscipline && LanguageDatabase.activeLanguage != null && "TM_Multiclass_AscensionCapHint".CanTranslate()) text += "\n" + "TM_Multiclass_AscensionCapHint".Translate();
+            foreach (var (extra, extraPath) in AdditionalMartialRegistry.AllActive(state))
                 text += "\n" + extra.Requirements(pawn, extraPath);
             foreach (var customPath in state.Disciplines.Where(d => d != null && CustomClassProgression.IsCustomProfileId(d.ClassId)))
             {
@@ -74,7 +75,7 @@ namespace TorannMagic
                 if (ultimate != null) text += "\n" + "TM_RangerEarnedUltimate".Translate(ultimate.LabelCap);
             }
             var profile = ClassIdentity.Profile("rwom.priest");
-            foreach (var available in ClassInitiation.FoundationProfiles.Where(p => state.CanChooseFoundation(p.profileId)))
+            foreach (var available in ClassInitiation.FoundationProfiles.Where(p => state.CanChooseFoundation(p.profileId) || MulticlassSystem.CanUseCrossDomainMagicBookWithGift(pawn, p.profileId)))
                     text += "\n" + "TM_ProgressionFoundationBook".Translate(ClassIdentity.DisciplineLabel(available.profileId), available.foundationBook.LabelCap);
             if (state.ElementalPair) text += "\n" + "TM_ElementalHybridAscension".Translate();
             if (state.NeedsLegacyElementChoice) text += "\n" + "TM_ImportedElementChoiceHint".Translate();
@@ -100,7 +101,7 @@ namespace TorannMagic
             else if (sniper != null && sniper.Stage >= InitiationStage.Master)
             {
                 text += "\n" + "TM_SniperMasteryLearned".Translate(TorannMagicDefOf.TM_DisablingShot.LabelCap);
-                if (sniper.Stage == InitiationStage.Master)
+                if (sniper.Stage == InitiationStage.Master && !state.HasAscendedDiscipline)
                 {
                     text += "\n" + "TM_SniperAscensionRequirements".Translate(
                         pawn.GetCompAbilityUserMight()?.ExistingMightData?.MightUserLevel ?? 0,
@@ -271,8 +272,12 @@ namespace TorannMagic
                 : sniper?.ShotChoice == SniperShotChoice.Aimed ? 104f
                 : sniper?.ShotChoice == SniperShotChoice.Headshot ? 52f : 0f;
             if (sniper?.Stage == InitiationStage.Adept && SniperMastery.Ready(pawn)) sniperHeight += 40f;
-            if (sniper?.Stage == InitiationStage.Master) sniperHeight += 40f;
-            return 68f + (AdditionalMartialRegistry.Current(state, out var extraPath)?.ControlsHeight(pawn,extraPath) ?? 0f) + (state.Find(RangerCareer.Id)?.Stage == InitiationStage.Foundation || RangerMastery.Ready(pawn) || RangerAscension.Ready(pawn) ? 48f : 0f) + (state.Find(BladeCareer.Id) != null ? 52f : 0f) + (state.Find(BladeCareer.Id)?.Stage == InitiationStage.Foundation || BladeMastery.Ready(pawn) || BladeAscension.Ready(pawn) ? 40f : 0f) + sniperHeight + (JobDriver_GladiatorDefense.Path(pawn) is DisciplineProgress gladiator ? (gladiator.Stage >= InitiationStage.Adept && gladiator.Defense == GladiatorDefense.Cover ? 80f : 40f) : 0f) + (WandererLessons.Path(pawn)?.Lessons?.Remaining > 0 ? 40f : 0f) + (JobDriver_WandererSurvey.Eligible(pawn) ? 40f : 0f) + (ClassEnrollment.CanChooseWanderer(pawn) ? 184f + 36f * AdditionalMartialRegistry.Paths.Length : 0f) + (state.Find("rwom.chaos")?.Stage == InitiationStage.Ascended ? 40f : 0f) + FoundationBookChoices().Count() * 36f + (state.NoviceSpells.Count < 2 ? NoviceLearning.Options.Count() * 36f : 0f)
+            if (sniper?.Stage == InitiationStage.Master && !state.HasAscendedDiscipline) sniperHeight += 40f;
+            float extraHeight = 0f;
+            foreach (var (extraHandler, extraPath) in AdditionalMartialRegistry.AllActive(state)) extraHeight += extraHandler.ControlsHeight(pawn, extraPath);
+            var gladiator = JobDriver_GladiatorDefense.Path(pawn);
+            float gladiatorHeight = gladiator == null ? 0f : ((gladiator.Stage == InitiationStage.Foundation || gladiator.Defense == GladiatorDefense.Cover ? 40f : 0f) + (gladiator.Stage == InitiationStage.Adept ? 40f : 0f) + (gladiator.Stage == InitiationStage.Master && !state.HasAscendedDiscipline ? 40f : 0f) + (gladiator.Ultimate == GladiatorUltimate.LastCircle ? 40f : 0f));
+            return 68f + extraHeight + (state.Find(RangerCareer.Id)?.Stage == InitiationStage.Foundation || RangerMastery.Ready(pawn) || (RangerAscension.Ready(pawn) && !state.HasAscendedDiscipline) ? 48f : 0f) + (state.Find(BladeCareer.Id) != null ? 52f : 0f) + (state.Find(BladeCareer.Id)?.Stage == InitiationStage.Foundation || BladeMastery.Ready(pawn) || (BladeAscension.Ready(pawn) && !state.HasAscendedDiscipline) ? 40f : 0f) + sniperHeight + gladiatorHeight + (WandererLessons.Path(pawn)?.Lessons?.Remaining > 0 ? 40f : 0f) + (JobDriver_WandererSurvey.Eligible(pawn) ? 40f : 0f) + (ClassEnrollment.CanChooseWanderer(pawn) ? 184f + 36f * AdditionalMartialRegistry.Paths.Length : 0f) + (!ClassEnrollment.CanChooseWanderer(pawn) && ClassEnrollment.CanChooseMulticlassWanderer(pawn, out _) ? 40f : 0f) + (state.Find("rwom.chaos")?.Stage == InitiationStage.Ascended ? 40f : 0f) + FoundationBookChoices().Count() * 36f + (state.NoviceSpells.Count < 2 ? NoviceLearning.Options.Count() * 36f : 0f)
                 + (state.NeedsLegacyElementChoice ? 40f : 0f)
                 + (CorpseChild.Path(pawn) != null || ClassEnrollment.CanChooseWanderer(pawn) ? 40f : 0f)
                 + (ClassTomeQuestOffer.Candidate(pawn) != null || ClassTomeQuestOffer.Existing(pawn) != null ? 40f : 0f)
@@ -352,6 +357,24 @@ namespace TorannMagic
                             })))).ToList()));
                 y += 40f;
             }
+            else if (ClassEnrollment.CanChooseMulticlassWanderer(pawn, out var mcWandererRoute))
+            {
+                var routes = new System.Collections.Generic.List<Vocation>();
+                if ((mcWandererRoute & Vocation.Mage) != 0) routes.Add(Vocation.Mage);
+                if ((mcWandererRoute & Vocation.Warrior) != 0) routes.Add(Vocation.Warrior);
+                if (routes.Count > 1) routes.Add(Vocation.WarriorMage);
+                if (Widgets.ButtonText(new Rect(0f, y, width, 32f), "TM_ChooseUnifiedWanderer".Translate()))
+                {
+                    Find.WindowStack.Add(new FloatMenu(routes
+                        .Select(route => new FloatMenuOption(("TM_ProgressionVocation_" + route).Translate(), () =>
+                            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                                "TM_ChooseUnifiedWanderer".Translate() + " — " + ("TM_ProgressionVocation_" + route).Translate(), () =>
+                                {
+                                    if (ClassEnrollment.TryEnrollMulticlassWanderer(pawn, route)) Close();
+                                })))).ToList()));
+                }
+                y += 40f;
+            }
             return y;
         }
 
@@ -427,7 +450,8 @@ namespace TorannMagic
                     })).ToList()));
                 y+=40f;
             }
-            AdditionalMartialRegistry.Current(state,out var extraPath)?.DrawControls(pawn,extraPath,width,ref y);
+            foreach (var (extraHandler, extraPath) in AdditionalMartialRegistry.AllActive(state))
+                extraHandler.DrawControls(pawn, extraPath, width, ref y);
             foreach (var customPath in state.Disciplines.Where(d => d != null && CustomClassProgression.CanAdvanceStage(pawn, d)).ToList())
             {
                 var nextStage = (InitiationStage)((int)customPath.Stage + 1);
@@ -456,7 +480,7 @@ namespace TorannMagic
                     RangerMastery.Claim(pawn);
                 y += 48f;
             }
-            else if (RangerAscension.Ready(pawn))
+            else if (RangerAscension.Ready(pawn) && !state.HasAscendedDiscipline)
             {
                 if (Widgets.ButtonText(new Rect(0f,y,width,40f), "TM_RangerChooseUltimate".Translate()))
                 {
@@ -508,7 +532,7 @@ namespace TorannMagic
                     BladeMastery.Claim(pawn);
                 y += 40f;
             }
-            else if (BladeAscension.Ready(pawn))
+            else if (BladeAscension.Ready(pawn) && !state.HasAscendedDiscipline)
             {
                 if (Widgets.ButtonText(new Rect(0f,y,width,32f), "TM_BladeAscend".Translate()))
                 {
@@ -541,7 +565,7 @@ namespace TorannMagic
             {
                 DrawSniperTraining(width, ref y, breach: false);
                 DrawSniperTraining(width, ref y, breach: true);
-                if (sniper.Stage == InitiationStage.Master)
+                if (sniper.Stage == InitiationStage.Master && !state.HasAscendedDiscipline)
                 {
                     if (SniperAscension.Ready(pawn))
                     {
@@ -602,7 +626,7 @@ namespace TorannMagic
                 }
                 y += 40f;
             }
-            if (gladiator?.Stage == InitiationStage.Master)
+            if (gladiator?.Stage == InitiationStage.Master && !state.HasAscendedDiscipline)
             {
                 if (!GladiatorAscension.Qualified(pawn))
                     Widgets.Label(new Rect(0f,y,width,32f),"TM_GladiatorLevelGate".Translate());

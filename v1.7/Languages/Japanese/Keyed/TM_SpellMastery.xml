@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MasteryRitual>{0}を特化: {1}（マジサイト{2}{3}）</TM_MasteryRitual>
+  <TM_Mastery_focus>収束（主爆発ダメージ+25%）</TM_Mastery_focus>
+  <TM_Mastery_reach>拡散（主爆発半径+25%）</TM_Mastery_reach>
+  <TM_Mastery_depth>深層治癒（傷1箇所あたりの回復量+25%）</TM_Mastery_depth>
+  <TM_Mastery_breadth>広域治癒（追加で傷をもう1箇所治療）</TM_Mastery_breadth>
+  <TM_MasteryCurrent>{0}の特化: {1}</TM_MasteryCurrent>
+  <TM_MasteryHint>大魔法陣にて同じコストで特化を選択または変更できます。捧げ物は魔術師の所持品に入れるか、魔法陣の中心から5セル以内に置いてください。</TM_MasteryHint>
+</LanguageData>

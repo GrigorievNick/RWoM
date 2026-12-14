@@ -72,4 +72,6 @@
   <TM_Grimoire_PlanReset>Reset</TM_Grimoire_PlanReset>
   <TM_Atlas_ShiftClickPath>Shift+Click to unlock path</TM_Atlas_ShiftClickPath>
   <TM_Atlas_PathCostSummary>Path ({0} nodes): {1} Notes ({2})</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>Auto-use: ON (click [AUTO] or right-click ability icon to toggle)</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>Auto-use: OFF (click [AUTO] or right-click ability icon to toggle)</TM_Autocast_ToggleOffTip>
 </LanguageData>

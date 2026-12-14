@@ -17,7 +17,8 @@ namespace TorannMagic.ClassProgression
                 foreach (var power in data.MagicPowersCM) if (!result.Contains(power)) result.Add(power);
             foreach (var direction in state.Disciplines)
             {
-                if (CustomClassProgression.IsCustomProfileId(direction?.ClassId))
+                if (direction == null || (direction.Domain & DisciplineDomain.Magic) == 0) continue;
+                if (CustomClassProgression.IsCustomProfileId(direction.ClassId))
                 {
                     var customClass = CustomClassProgression.FindClassByProfileId(direction.ClassId);
                     if (customClass != null && customClass.isMage)
@@ -84,7 +85,7 @@ namespace TorannMagic.ClassProgression
                     if (spell?.ability == null || !power.TMabilityDefs.Contains(spell.ability)) continue;
                     profiled = true;
                     var path = state.Find(profile.profileId);
-                    if (path != null && path.Domain == profile.domain
+                    if (path != null && (path.Domain & profile.domain) == profile.domain
                         && path.Stage >= InitiationStage.Foundation && path.Stage <= InitiationStage.Ascended
                         && spell.stage >= InitiationStage.Foundation && spell.stage <= InitiationStage.Ascended
                         && path.Stage >= spell.stage) return true;
@@ -288,6 +289,7 @@ namespace TorannMagic.ClassProgression
             if (!mage) return true;
             var chaos = ChaosDiscipline.Path(comp.Pawn);
             if (chaos != null && comp.ExistingMagicData != null) ChaosDiscipline.RestoreView(comp,chaos);
+            TM_ClassState.SyncStandaloneMagicFlags(comp);
             TM_ClassState.RestoreSharedMagicProgression(comp);
             var sharedCooldowns = new Dictionary<AbilityUser.AbilityDef, int>();
             if (ClassIdentity.TryGetDemonBranch(comp.Pawn, out _))

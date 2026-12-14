@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_PathGuide>クラス進行ガイド</TM_PathGuide>
+  <TM_PathGuideStartTitle>クラスへの入門</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>素質を持つ入植者を選択し、「魔術師になる」を選んで確定します。魔導書（グリモワール）で基本呪文を2つ選んでください。その後、魔術師を選択した状態で入門の書を右クリックすると専門系統を学べます。身体能力の才を持つポーンは武術教本から戦士の道を選べます。</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>達人の書の使い方</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>魔術師はその書物の系統で「熟練」に到達し、さらに達人の試練を達成している必要があります。該当の魔術師を選択し、達人の書を右クリックして学習してください。読破すると書物を1冊消費して「達人」段階へ進みます（2冊目を読んでも同じ系統をさらに進めることはできません）。ワンダラーは遠征調査後に任意の系統の達人の書を学べます。</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>既存セーブデータとクラスの引き継ぎ</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>既存のクラスは維持されます。新クラス進行を有効にした状態でセーブデータをロードすると、対応クラスがインポートされ、習得済みアビリティに応じて開始段階が決定されます。習得済みアビリティとそのランクはポーンにそのまま引き継がれます。その他のクラスは従来のクラシックルールで継続します。炎と氷の複合魔術師が両方の最終奥義を習得済みだった場合は、魔導書で昇華扱いにする系統を選択してください。</TM_PathGuideOld>
+  <TM_PathGuideBook>書物: {0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} ・ 完了</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} ・ 現在の段階</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} ・ 今後の段階</TM_PathGuideLater>
+  <TM_PathGuideNext>次のステップ</TM_PathGuideNext>
+  <TM_PathGuideStudy>{0}を学ぶ</TM_PathGuideStudy>
+  <TM_PathGuideRelief>救援訓練を開始する</TM_PathGuideRelief>
+  <TM_PathGuideCover>味方をかばう</TM_PathGuideCover>
+  <TM_PathGuideHold>陣形維持の訓練を行う</TM_PathGuideHold>
+  <TM_PathGuideEvac>退避訓練を開始する</TM_PathGuideEvac>
+  <TM_PathGuideCircle>ラストサークルを発動する</TM_PathGuideCircle>
+</LanguageData>

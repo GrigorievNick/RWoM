@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneBolt_eff_desc>Зменшує витрати мани на «Магічний болт».</TM_ArcaneBolt_eff_desc>
+  <TM_ArcaneBolt_pwr_desc>Збільшує шкоду «Магічного болта».</TM_ArcaneBolt_pwr_desc>
+  <TM_ArcaneBolt_ver_desc>Збільшує кількість застосувань «Магічного болта» до зростання часу перезаряджання.</TM_ArcaneBolt_ver_desc>
+  <TM_Cooler_eff_desc>Зменшує витрати мани на підтримання «Магічного кулера».</TM_Cooler_eff_desc>
+  <TM_Cooler_pwr_desc>Підсилює охолодження «Магічного кулера».</TM_Cooler_pwr_desc>
+  <TM_Cooler_ver_desc>Скорочує перезаряджання «Магічного кулера» на 10% за рівень.</TM_Cooler_ver_desc>
+  <TM_Extinguish_eff_desc>Зменшує витрати мани на «Гасіння».</TM_Extinguish_eff_desc>
+  <TM_Extinguish_pwr_desc>Збільшує область дії «Гасіння».</TM_Extinguish_pwr_desc>
+  <TM_Extinguish_ver_desc>Підвищує ефективність «Гасіння».</TM_Extinguish_ver_desc>
+  <TM_GrimoireResources>Ресурси</TM_GrimoireResources>
+  <TM_Heater_eff_desc>Зменшує витрати мани на підтримання «Магічного нагрівача».</TM_Heater_eff_desc>
+  <TM_Heater_pwr_desc>Підсилює обігрів «Магічного нагрівача».</TM_Heater_pwr_desc>
+  <TM_Heater_ver_desc>Подовжує тривалість дії «Магічного нагрівача».</TM_Heater_ver_desc>
+  <TM_LevelUp>Покращити</TM_LevelUp>
+  <TM_MageLight_eff_desc>Зменшує витрати мани на підтримання «Магічного світла».</TM_MageLight_eff_desc>
+  <TM_MageLight_pwr_desc>Збільшує радіус і яскравість «Магічного світла».</TM_MageLight_pwr_desc>
+  <TM_MageLight_ver_desc>Скорочує перезаряджання «Магічного світла» на 10% за рівень.</TM_MageLight_ver_desc>
+  <TM_ProgressionArcanistAscension>Ритуал вознесіння: Арканіст</TM_ProgressionArcanistAscension>
+  <TM_ProgressionArcanistAttunement>Ритуал налаштування: Арканіст</TM_ProgressionArcanistAttunement>
+  <TM_ProgressionAscension>Вознесіння</TM_ProgressionAscension>
+  <TM_ProgressionBardAscension>Ритуал вознесіння: Бард</TM_ProgressionBardAscension>
+  <TM_ProgressionBardAttunement>Ритуал налаштування: Бард</TM_ProgressionBardAttunement>
+  <TM_ProgressionBloodMageAscension>Ритуал вознесіння: Маг крові</TM_ProgressionBloodMageAscension>
+  <TM_ProgressionBloodMageAttunement>Ритуал налаштування: Маг крові</TM_ProgressionBloodMageAttunement>
+  <TM_ProgressionBrightmageAscension>Ритуал вознесіння: Маг світла</TM_ProgressionBrightmageAscension>
+  <TM_ProgressionBrightmageAttunement>Ритуал налаштування: Маг світла</TM_ProgressionBrightmageAttunement>
+  <TM_ProgressionChronomancerAscension>Ритуал вознесіння: Хрономант</TM_ProgressionChronomancerAscension>
+  <TM_ProgressionChronomancerAttunement>Ритуал налаштування: Хрономант</TM_ProgressionChronomancerAttunement>
+  <TM_ProgressionDruidAscension>Ритуал вознесіння: Друїд</TM_ProgressionDruidAscension>
+  <TM_ProgressionDruidAttunement>Ритуал налаштування: Друїд</TM_ProgressionDruidAttunement>
+  <TM_ProgressionDruidTrialProgress>Заспокоєно тварин: {0}</TM_ProgressionDruidTrialProgress>
+  <TM_ProgressionEmpathAscension>Ритуал вознесіння: Емпат</TM_ProgressionEmpathAscension>
+  <TM_ProgressionEmpathAttunement>Ритуал налаштування: Емпат</TM_ProgressionEmpathAttunement>
+  <TM_ProgressionEnchanterAscension>Ритуал вознесіння: Зачаровувач</TM_ProgressionEnchanterAscension>
+  <TM_ProgressionEnchanterAttunement>Ритуал налаштування: Зачаровувач</TM_ProgressionEnchanterAttunement>
+  <TM_ProgressionFireAscension>Ритуал вознесіння: Маг вогню</TM_ProgressionFireAscension>
+  <TM_ProgressionFireAttunement>Ритуал налаштування: Маг вогню</TM_ProgressionFireAttunement>
+  <TM_ProgressionFireAttunementHint>Проведіть налаштування на магічному колі, тримаючи потрібне підношення в інвентарі.</TM_ProgressionFireAttunementHint>
+  <TM_ProgressionFireFoundationTrial>Випробування учнівства: Маг вогню</TM_ProgressionFireFoundationTrial>
+  <TM_ProgressionFireMasteryTrial>Випробування майстерності: Маг вогню</TM_ProgressionFireMasteryTrial>
+  <TM_ProgressionGeomancerAscension>Ритуал вознесіння: Геомант</TM_ProgressionGeomancerAscension>
+  <TM_ProgressionGeomancerAttunement>Ритуал налаштування: Геомант</TM_ProgressionGeomancerAttunement>
+  <TM_ProgressionGeomancerTrialProgress>Зведено стін: {0}</TM_ProgressionGeomancerTrialProgress>
+  <TM_ProgressionGolemancerAscension>Ритуал вознесіння: Големант</TM_ProgressionGolemancerAscension>
+  <TM_ProgressionGolemancerAttunement>Ритуал налаштування: Големант</TM_ProgressionGolemancerAttunement>
+  <TM_ProgressionIceAscension>Ритуал вознесіння: Маг льоду</TM_ProgressionIceAscension>
+  <TM_ProgressionIceAttunement>Ритуал налаштування: Маг льоду</TM_ProgressionIceAttunement>
+  <TM_ProgressionLightningAscension>Ритуал вознесіння: Маг блискавки</TM_ProgressionLightningAscension>
+  <TM_ProgressionLightningAttunement>Ритуал налаштування: Маг блискавки</TM_ProgressionLightningAttunement>
+  <TM_ProgressionNecromancerAscension>Ритуал вознесіння: Некромант</TM_ProgressionNecromancerAscension>
+  <TM_ProgressionNecromancerAttunement>Ритуал налаштування: Некромант</TM_ProgressionNecromancerAttunement>
+  <TM_ProgressionNecromancerAttunementHint>Проведіть налаштування на магічному колі, тримаючи потрібне підношення в інвентарі.</TM_ProgressionNecromancerAttunementHint>
+  <TM_ProgressionNecromancerFoundationTrial>Випробування учнівства: Некромант</TM_ProgressionNecromancerFoundationTrial>
+  <TM_ProgressionNecromancerMasteryTrial>Випробування майстерності: Некромант</TM_ProgressionNecromancerMasteryTrial>
+  <TM_ProgressionPaladinAscension>Ритуал вознесіння: Паладин</TM_ProgressionPaladinAscension>
+  <TM_ProgressionPaladinAttunement>Ритуал налаштування: Паладин</TM_ProgressionPaladinAttunement>
+  <TM_ProgressionPriestAscension>Ритуал вознесіння: Священик</TM_ProgressionPriestAscension>
+  <TM_ProgressionPriestAscensionRequirements>Вимоги вознесіння (Священик):</TM_ProgressionPriestAscensionRequirements>
+  <TM_ProgressionPriestAttunement>Ритуал налаштування: Священик</TM_ProgressionPriestAttunement>
+  <TM_ProgressionPriestAttunementHint>Проведіть налаштування на магічному колі, тримаючи потрібне підношення в інвентарі.</TM_ProgressionPriestAttunementHint>
+  <TM_ProgressionPriestFoundationTrial>Випробування учнівства: Священик</TM_ProgressionPriestFoundationTrial>
+  <TM_ProgressionPriestMasteryTrial>Випробування майстерності: Священик</TM_ProgressionPriestMasteryTrial>
+  <TM_ProgressionShamanAscension>Ритуал вознесіння: Шаман</TM_ProgressionShamanAscension>
+  <TM_ProgressionShamanAttunement>Ритуал налаштування: Шаман</TM_ProgressionShamanAttunement>
+  <TM_ProgressionSuccubusAscension>Ритуал вознесіння: Суккуб</TM_ProgressionSuccubusAscension>
+  <TM_ProgressionSuccubusAttunement>Ритуал налаштування: Суккуб</TM_ProgressionSuccubusAttunement>
+  <TM_ProgressionSummonerAscension>Ритуал вознесіння: Закликач</TM_ProgressionSummonerAscension>
+  <TM_ProgressionSummonerAttunement>Ритуал налаштування: Закликач</TM_ProgressionSummonerAttunement>
+  <TM_ProgressionTechnomancerAscension>Ритуал вознесіння: Техномант</TM_ProgressionTechnomancerAscension>
+  <TM_ProgressionTechnomancerAttunement>Ритуал налаштування: Техномант</TM_ProgressionTechnomancerAttunement>
+  <TM_ProgressionWarlockAscension>Ритуал вознесіння: Чорнокнижник</TM_ProgressionWarlockAscension>
+  <TM_ProgressionWarlockAttunement>Ритуал налаштування: Чорнокнижник</TM_ProgressionWarlockAttunement>
+  <TM_SlavesCanScribe>Дозволити рабам переписувати класові томи</TM_SlavesCanScribe>
+  <TM_SleepingSpells>Невизначені заклинання</TM_SleepingSpells>
+  <TM_SleepingSpellsDesc>Вивчене заклинання, визначення якого відсутнє в поточній версії. Автозастосування його пропускає, і воно знову стане доступним, якщо заклинання повернеться.</TM_SleepingSpellsDesc>
+  <TM_SmokeCloud_eff_desc>Зменшує витрати мани на «Хмару диму».</TM_SmokeCloud_eff_desc>
+  <TM_SmokeCloud_pwr_desc>Збільшує розмір «Хмари диму».</TM_SmokeCloud_pwr_desc>
+  <TM_SmokeCloud_ver_desc>Подовжує тривалість дії «Хмари диму».</TM_SmokeCloud_ver_desc>
+  <TM_Stats>Характеристики</TM_Stats>
+  <TM_StatsMight>Бойові характеристики</TM_StatsMight>
+</LanguageData>

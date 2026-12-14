@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplanter_Lesser.label>implantador arcano menor</TM_ArcaneImplanter_Lesser.label>
+  <TM_ArcaneImplanter_Lesser.description>Un sello rúnico de injerto de un solo uso que fusiona al instante cualquier órgano natural, prótesis estándar o implante mágico de nivel I–II en un receptor mediante resonancia arcana.\n\nNo requiere cama quirúrgica, no consume medicinas, tiene un 100% de éxito y no provoca coma anestésico, permitiendo que los colonos heridos regresen de inmediato al combate.</TM_ArcaneImplanter_Lesser.description>
+  <TM_ArcaneImplanter.label>implantador arcano mayor</TM_ArcaneImplanter.label>
+  <TM_ArcaneImplanter.description>Una matriz soberana de injerto de arcalleum de un solo uso capaz de vincular CUALQUIER prótesis, biónica espacial, artefacto arqueotecnológico, implante de mods u órgano sustituto en cuestión de segundos.\n\nGarantiza un 100% de éxito sin cama quirúrgica, medicinas, riesgo de fallo quirúrgico ni coma anestésico, sellando al instante amputaciones recientes en pleno combate.</TM_ArcaneImplanter.description>
+  <TM_RunicMageArm.label>brazo mágico rúnico</TM_RunicMageArm.label>
+  <TM_RunicMageArm.description>Un brazo protésico rúnico articulado (105% de eficiencia, -6% de demora de puntería/lanzamiento, -5% de enfriamiento de habilidades).</TM_RunicMageArm.description>
+  <TM_AetherMageArm.label>brazo mágico etéreo</TM_AetherMageArm.label>
+  <TM_AetherMageArm.description>Un brazo protésico arcano de tejido de maná y jade (120% de eficiencia, -12% de demora de puntería/lanzamiento, -8% de enfriamiento, +8% de poder arcano/marcial).</TM_AetherMageArm.description>
+  <TM_SovereignMageArm.label>brazo soberano de arcalleum</TM_SovereignMageArm.label>
+  <TM_SovereignMageArm.description>Un brazo protésico magistral de arcalleum (135% de eficiencia, -18% de demora de puntería/lanzamiento, -12% de enfriamiento, +15% de poder arcano/marcial, +8% de anulación de enfriamiento).</TM_SovereignMageArm.description>
+  <TM_RunicStriderLeg.label>pierna de caminante rúnica</TM_RunicStriderLeg.label>
+  <TM_RunicStriderLeg.description>Una pierna protésica asistida con magicita (105% de eficiencia, +0.15 de velocidad de movimiento, +2 de esquiva cuerpo a cuerpo).</TM_RunicStriderLeg.description>
+  <TM_AetherStriderLeg.label>pierna de caminante etérea</TM_AetherStriderLeg.label>
+  <TM_AetherStriderLeg.description>Una pierna protésica de tejido de maná (120% de eficiencia, +0.35 de velocidad de movimiento, +4 de esquiva cuerpo a cuerpo, +15 kg de capacidad de carga).</TM_AetherStriderLeg.description>
+  <TM_SovereignStriderLeg.label>pierna de caminante soberana</TM_SovereignStriderLeg.label>
+  <TM_SovereignStriderLeg.description>Una pierna con suspensión de arcalleum (135% de eficiencia, +0.55 de velocidad de movimiento, +7 de esquiva cuerpo a cuerpo, +30 kg de capacidad de carga, -6% de coste de aguante).</TM_SovereignStriderLeg.description>
+  <TM_ArcaneOculus.label>óculo arcano</TM_ArcaneOculus.label>
+  <TM_ArcaneOculus.description>Un ojo protésico cristalino imbuido con runas de visión verdadera (125% de vista, +2 de precisión de tiro, +10% de resistencia arcana, revela enemigos invisibles en un radio de 14 casillas).</TM_ArcaneOculus.description>
+  <TM_SovereignOculus.label>óculo vidente soberano</TM_SovereignOculus.label>
+  <TM_SovereignOculus.description>Un óculo de gema astral (140% de vista, +4 de precisión de tiro, +18% de resistencia arcana, +10% de experiencia de clase, revela enemigos invisibles en un radio de 22 casillas).</TM_SovereignOculus.description>
+  <TM_RunicSpine.label>columna rúnica</TM_RunicSpine.label>
+  <TM_RunicSpine.description>Una columna vertebral encantada (115% de eficiencia espinal, +35 kg de capacidad de carga, +15% de aguante máximo y regeneración, +10% de sensibilidad psíquica).</TM_RunicSpine.description>
+  <TM_SovereignSpine.label>columna ley soberana</TM_SovereignSpine.label>
+  <TM_SovereignSpine.description>Un armazón espinal de arcalleum (130% de eficiencia, +60 kg de capacidad de carga, +25% de aguante máximo y regeneración, +10% de maná máximo, +20% de sensibilidad psíquica).</TM_SovereignSpine.description>
+  <TM_RunicHeart.label>corazón de maná rúnico</TM_RunicHeart.label>
+  <TM_RunicHeart.description>Un corazón sustituto cristalino inmune a infartos (110% de bombeo de sangre, +12% de maná máximo, +15% de regeneración de maná).</TM_RunicHeart.description>
+  <TM_LeylineHeart.label>corazón de maná de línea ley</TM_LeylineHeart.label>
+  <TM_LeylineHeart.description>Un núcleo cardíaco soberano de arcalleum (125% de bombeo de sangre, +25% de maná máximo, +30% de regeneración de maná, -8% de coste de maná, purga la debilidad arcana).</TM_LeylineHeart.description>
+  <TM_AetherLung.label>pulmón etéreo</TM_AetherLung.label>
+  <TM_AetherLung.description>Un pulmón sustituto de tejido de maná (120% de respiración, +25% de resistencia tóxica, -8% de coste de aguante, +10% de regeneración de aguante).</TM_AetherLung.description>
+  <TM_AlchemicalLiver.label>hígado alquímico</TM_AlchemicalLiver.label>
+  <TM_AlchemicalLiver.description>Un hígado de transmutación encantado (125% de filtración sanguínea, +20% de resistencia tóxica, purga activamente la enfermedad de maná y la tolerancia a pociones y al sirrio).</TM_AlchemicalLiver.description>
+  <TM_PurifierKidney.label>riñón purificador</TM_PurifierKidney.label>
+  <TM_PurifierKidney.description>Un riñón de filtración rúnico (125% de filtración sanguínea, +18% de velocidad de inmunidad, +10% de resistencia arcana).</TM_PurifierKidney.description>
+</LanguageData>

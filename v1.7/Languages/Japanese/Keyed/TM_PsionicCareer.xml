@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadPsionicProjector>サイキック投影を学ぶ</TM_ReadPsionicProjector>
+  <TM_ReadPsionicAccelerator>運動加速を学ぶ</TM_ReadPsionicAccelerator>
+  <TM_PsionicFoundationTrial>敵との戦闘で運動エネルギーダメージを合計{0}/200吸収または与えるか、異なる建造物の災害修理を{1}/20件完了する。</TM_PsionicFoundationTrial>
+  <TM_PsionicAdeptTrial>負傷した異なる味方を{0}/10人救出するか、味方がダウンしている間に緊急物資搬送を{1}/30回完了する（1時間に1回カウント）。</TM_PsionicAdeptTrial>
+  <TM_PsionicMasterTrial>サイオニック勤務を{0}/12日間完了する。武術レベル {1}/30。</TM_PsionicMasterTrial>
+  <TM_PsionicAdvance>次の段階へ進む</TM_PsionicAdvance>
+  <TM_PsionicCrucibleUnavailable>60%のサイエネルギーと30%のスタミナが必要です。</TM_PsionicCrucibleUnavailable>
+  <TM_PsionicProjectorInfo>「投影」専攻は迎撃時のサイエネルギー消費を10%節約しますが、衝撃波のダメージが10%低下します。</TM_PsionicProjectorInfo>
+  <TM_PsionicAcceleratorInfo>「加速」専攻は衝撃波のダメージが8%増加しますが、障壁を展開している間はサイエネルギーの自然回復が一時停止します。</TM_PsionicAcceleratorInfo>
+</LanguageData>

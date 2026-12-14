@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>encadernar livro arcano inacabado (tecidos arcanos)</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>Encaderna um livro arcano inacabado usando tecido de mana, couro demoníaco, hipertecido ou fio sintético em vez de fio diabólico — permitindo que colônias em biomas congelados, áridos ou orbitais escrevam tomos de Adepto.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>Encadernando livro arcano inacabado.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>encadernar tomo de maestria inacabado (tecidos arcanos)</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>Encaderna um tomo de maestria inacabado usando tecido de mana, couro demoníaco, hipertecido ou fio sintético em vez de fio diabólico.</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>Encadernando tomo de maestria inacabado.</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>encadernar manual de combate inacabado (tecidos arcanos)</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>Encaderna um manual de combate inacabado usando tecido de mana, couro demoníaco, hipertecido ou fio sintético em vez de fio diabólico.</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>Encadernando manual de combate inacabado.</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+  <TM_BrewManaPotion_ArcaneStove.label>ferver poção de mana</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>Prepara uma poção de mana diretamente sobre a chama ley controlada de um fogão arcano.</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>Fervendo poção de mana.</TM_BrewManaPotion_ArcaneStove.jobString>
+  <TM_Brew_StaminaTonic.label>preparar tônico revigorante de vigor</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>Destila polpa de pomana ou medicina herbal com magicita bruta em um tônico marcial que restaura o vigor.</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>Preparando tônico revigorante de vigor.</TM_Brew_StaminaTonic.jobString>
+  <TM_Brew_ChiElixir.label>preparar elixir de chi dos meridianos</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>Infunde extratos herbais e jade/magicita finamente moídos em um elixir marcial que restaura o Chi.</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>Preparando elixir de chi dos meridianos.</TM_Brew_ChiElixir.jobString>
+  <TM_Brew_PsiDraught.label>preparar elixir de foco psiônico</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>Sintetiza uma poção neuroarcana que restaura energia psiônica e psifoco do Royalty.</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>Preparando elixir de foco psiônico.</TM_Brew_PsiDraught.jobString>
+  <TM_Brew_BloodVessel.label>destilar frasco de sangue carmesim</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>Condensa alquimicamente vitalidade orgânica e magicita em um frasco de sangue carmesim durável para magos de sangue.</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>Destilando frasco de sangue carmesim.</TM_Brew_BloodVessel.jobString>
+  <TM_Cook_MealPomanaLavish.label>cozinhar banquete de pomana glaceada</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>Transforma polpa amarga de pomana e alimentos crus em um banquete gourmet arcano que melhora o humor e restaura +12% de mana e vigor.</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>Cozinhando banquete de pomana glaceada.</TM_Cook_MealPomanaLavish.jobString>
+  <TM_Make_ChemfuelFromPomanaMash.label>refinar quimicombustível de polpa de pomana</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>Refina o excedente de polpa de pomana em quimicombustível volátil em uma refinaria de biocombustível.</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>Refinando quimicombustível de polpa de pomana.</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

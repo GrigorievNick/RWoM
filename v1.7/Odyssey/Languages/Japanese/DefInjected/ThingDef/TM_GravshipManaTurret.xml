@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>グラヴシップ・マナタレット</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>グラヴシップ用の自動防衛タレットです。マナビーコンを介して送出モードのタンクに接続して使用します。容量30のマナ蓄電器を備え、魔力弾1発につき3マナを消費します。ネットワークから切断されていても蓄えられたチャージが残っている限り射撃可能です。</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>魔力収束レンズ</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>マナタレットに蓄えられたマナを魔力弾へと収束させるレンズです。</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>タレット魔力弾</TM_GravshipManaBolt.label>
+</LanguageData>

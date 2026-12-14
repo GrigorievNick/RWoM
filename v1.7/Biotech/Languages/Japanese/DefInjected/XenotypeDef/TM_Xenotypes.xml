@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>スピリットボーン</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>定命の世界と霊界の狭間で魂を共鳴させる、光輝を宿した人類の亜種です。スピリットボーンは生まれながらに魔法の素質、啓発されし血脈、高いサイキック感受性、そして穏やかな共感力を備えていますが、その霊的な肉体は物理的に脆いという弱点を持ちます。</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>生まれながらの魔術の才、啓発されし血脈、高いサイキック感受性を持つ一方、華奢な肉体を持つ霊的ゼノタイプ。</TM_Xenotype_Spiritborn.descriptionShort>
+  <TM_Xenotype_Faekin.label>フェイキン</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>古の森に棲む妖精の血を継ぐ優美な一族です。フェイキンは軽やかに駆け、自然と周囲を魅了し、調和のうちにマナを操ります。前線での重い打撃を避けつつ、ドルイドやバード、元素魔術師として真価を発揮します。</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>天性の魔術適性と俊敏さ・魅力を備える一方、打たれ弱い妖精の末裔。</TM_Xenotype_Faekin.descriptionShort>
+  <TM_Xenotype_Giantsblood.label>ジャイアントボーン</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>神話時代の原初の巨人の血を引く屈強な末裔です。生まれながらの戦士のスタミナ、巨人の血脈、揺るぎない体幹、そして鉄壁の耐久力を兼ね備え、近接戦の戦場を圧倒します。</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>天性のスタミナと巨人の血脈、不屈の頑健さを誇る近接戦特化の巨躯の戦士。</TM_Xenotype_Giantsblood.descriptionShort>
+  <TM_Xenotype_Demonkin.label>デーモンキン</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>何世代も前に異界の魔炎に触れた定命の者の末裔です。深いマナの泉、闇を射抜く夜目、そして炎と毒への耐性を備えていますが、その肌の下には激しい気性が燻っています。</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>異界の血脈を受け継ぎ、豊富なマナ・暗視能力・火炎および毒耐性を備えた術師。</TM_Xenotype_Demonkin.descriptionShort>
+  <TM_Xenotype_ManaPariah.label>ナルブラッド</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>細胞レベルで生のマナを拒絶するよう造り出された対魔術師ハンターです。遺伝性のマナアレルギーと引き換えに、覚醒した武術スタミナ、俊足、戦場での高い生存力を備え、対魔術の前衛として無類の強さを発揮します。</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>マナを拒絶する体質と引き換えに、高い機動力・スタミナ・耐久力を得た対魔術戦士。</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

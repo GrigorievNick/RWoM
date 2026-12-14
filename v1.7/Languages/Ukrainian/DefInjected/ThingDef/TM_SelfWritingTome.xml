@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>самописний том</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Зачарована книга, чиє перо здатне копіювати, зіставляти й удосконалювати ідеї. Встановіть том у мідний пюпітр, щоб він допомагав із дослідженнями.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>пюпітр самописного тома</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Мідний пюпітр із самописним томом. Заправте його необробленим магіцитом і поставте в кімнаті з дослідницьким столом, придатним для поточного проєкту колонії. Різні книги у книжкових шафах тієї самої кімнати прискорюють роботу (враховується до п’яти різних назв). Одночасно досліджувати може лише один пюпітр.</TM_SelfWritingLectern.description>
+</LanguageData>

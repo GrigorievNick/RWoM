@@ -63,11 +63,28 @@ namespace TorannMagic.ClassProgression
                 DefDatabase<ClassDisciplineDef>.AllDefsListForReading.Any(profile => profile.profileId == path.ClassId && profile.domain == path.Domain);
         }
 
+        private static bool SecondaryMasterComplete(DisciplineProgress path)
+        {
+            if (path == null || path.Stage < InitiationStage.Master) return false;
+            if (CustomClassProgression.IsCustomProfileId(path.ClassId))
+            {
+                var cp = CustomClassProgression.Profile(path.ClassId);
+                return cp == null || cp.domain == path.Domain;
+            }
+            if (path.Domain == DisciplineDomain.Might && (path.ClassId == JobDriver_GladiatorInitiation.ClassId
+                || path.ClassId == SniperFoundation.Id || path.ClassId == BladeCareer.Id
+                || path.ClassId == RangerCareer.Id || AdditionalMartialRegistry.ForId(path.ClassId) != null))
+                return true;
+            return path.ClassId?.StartsWith("rwom.", StringComparison.Ordinal) == true &&
+                DefDatabase<ClassDisciplineDef>.AllDefsListForReading.Any(profile => profile.profileId == path.ClassId && profile.domain == path.Domain);
+        }
+
         internal static bool Eligible(Pawn pawn, ClassProgressionState career)
         {
             var complete = Vocation.None;
+            bool anyAscended = career.HasAscendedDiscipline;
             foreach (var path in career.Disciplines)
-                if (Finished(path)) complete |= (Vocation)path.Domain;
+                if (Finished(path) || (anyAscended && SecondaryMasterComplete(path))) complete |= (Vocation)path.Domain;
             if ((complete & career.Vocation) != career.Vocation) return false;
             if ((career.Vocation & Vocation.Mage) != 0) {
                 var mage = pawn.GetCompAbilityUserMagic();

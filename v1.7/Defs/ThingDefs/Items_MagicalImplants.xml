@@ -208,7 +208,6 @@
     <defName>TM_SovereignMageArm</defName>
     <label>sovereign arcalleum arm</label>
     <description>A masterwork arcalleum prosthetic arm (135% efficiency, -18% aiming/cast delay, -12% cooldown, +15% arcane/martial power, +8% cooldown nullification).</description>
-    <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Items/artifact_bracers_metal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -317,7 +316,6 @@
     <defName>TM_SovereignStriderLeg</defName>
     <label>sovereign strider leg</label>
     <description>An arcalleum suspension leg (135% efficiency, +0.55 move speed, +7 melee dodge, +30 kg carry weight, -6% stamina cost).</description>
-    <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Items/artifact_quicksilver</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -392,7 +390,6 @@
     <defName>TM_SovereignOculus</defName>
     <label>sovereign seer oculus</label>
     <description>An astral gemstone oculus (140% sight, +4 shooting accuracy, +18% arcane resistance, +10% class XP gain, reveals invisible enemies within 22 cells).</description>
-    <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Items/Gemstones/arcane_major</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -464,7 +461,6 @@
     <defName>TM_SovereignSpine</defName>
     <label>sovereign ley-spine</label>
     <description>An arcalleum spinal lattice (130% efficiency, +60 kg carry capacity, +25% max stamina &amp; regen, +10% max mana, +20% psychic sensitivity).</description>
-    <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Items/Gemstones/arcane_essence</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -539,7 +535,6 @@
     <defName>TM_LeylineHeart</defName>
     <label>leyline mana-heart</label>
     <description>A sovereign arcalleum heart core (125% blood pumping, +25% max mana, +30% mana regen, -8% mana cost, purges Arcane Weakness).</description>
-    <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Items/Gemstones/bloodgem_major</texPath>
       <graphicClass>Graphic_Single</graphicClass>

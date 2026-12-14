@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerStart>A escritura da torre tem três nomes: os vossos. Não há sinal do guardião. Nos aposentos restam camas, mantimentos e algumas ferramentas.\n\nA escadaria para a biblioteca está selada. Seleciona-a e destaca um colono para decifrar a proteção; o trabalho interrompido pode ser retomado. Não é necessária nenhuma classe específica. A passagem inferior conduz ao exterior. Usa as escadarias para enviar pessoas e mantimentos entre os pisos.\n\nUma nota na porta diz: «A biblioteca foi fechada para proteger o leitor. Lembra-te disso antes de abrires as outras portas.»\n\nO capítulo um inclui os aposentos e a biblioteca.</TM_TowerStart>
+  <TM_TowerEnter>Entrar no piso seguinte</TM_TowerEnter>
+  <TM_TowerReturn>Regressar ao piso anterior</TM_TowerReturn>
+  <TM_TowerSealed>A proteção da biblioteca ainda não foi decifrada.</TM_TowerSealed>
+  <TM_TowerStudyProgress>Proteção decifrada: {0}</TM_TowerStudyProgress>
+  <TM_TowerStudy>Decifrar a proteção</TM_TowerStudy>
+  <TM_TowerStudyDesc>Escolhe um colono para trabalhar na escadaria. Requer 2500 ticks de trabalho e não exige classe nem materiais específicos. O progresso mantém-se se for interrompido.</TM_TowerStudyDesc>
+  <TM_TowerNoWorker>Nenhum colono disponível consegue chegar à escadaria.</TM_TowerNoWorker>
+  <TM_TowerOpened>A proteção da biblioteca está aberta. A escadaria já pode ser utilizada.</TM_TowerOpened>
+  <TM_TowerRead>Ler a carta do guardião</TM_TowerRead>
+  <TM_TowerReadDesc>Lê o registo sobrevivente do arquivo da torre.</TM_TowerReadDesc>
+  <TM_TowerArchiveTitle>A última carta do guardião</TM_TowerArchiveTitle>
+  <TM_TowerArchiveText>A quem detiver a escritura,\n\nNão fugi. As portas superiores foram fechadas pela minha mão e permaneço do outro lado. A proteção da biblioteca destinava-se a impedir os meus aprendizes de me seguirem. Se a quebraram, têm mais paciência do que eles tiveram.\n\nLevem os livros. Reparem as salas. Deixem os selos superiores em paz até compreenderem o que contêm. Nem tudo o que guarda essas portas está a guardar os meus tesouros.\n\nSe alguém chegar a afirmar que lhe roubei a relíquia, perguntem-lhe o que essa relíquia servia para aprisionar.\n\n— O Guardião\n\nNo verso está assinalada uma passagem de serviço. Usa «Abrir passagem de serviço» no arquivo. Servos de pedra ainda guardam as cozinhas; prepara o teu grupo antes de entrares.</TM_TowerArchiveText>
+  <TM_TowerArchiveRead>A carta do guardião foi lida.</TM_TowerArchiveRead>
+  <TM_TowerArchiveUnread>Uma carta do guardião continua por ler.</TM_TowerArchiveUnread>
+  <TM_TowerEvacuate>Retira toda a gente da torre antes de abandonares o mapa exterior.</TM_TowerEvacuate>
+  <TM_TowerSearch>Investigar</TM_TowerSearch>
+  <TM_TowerSearchDesc>Envia um colono para examinar estes vestígios. Requer 600 ticks de trabalho. O progresso interrompido é mantido.</TM_TowerSearchDesc>
+  <TM_TowerReread>Ler as notas recuperadas</TM_TowerReread>
+  <TM_TowerSearchProgress>Investigação: {0}</TM_TowerSearchProgress>
+  <TM_TowerClueDone>Este vestígio já foi investigado.</TM_TowerClueDone>
+  <TM_TowerTraceFound>Um vestígio do guardião</TM_TowerTraceFound>
+  <TM_TowerLibraryDiscovered>A biblioteca abandonada</TM_TowerLibraryDiscovered>
+  <TM_TowerLibraryObjective>O arquivo permanece selado. Investiga três vestígios: o catálogo chamuscado nas estantes a noroeste, as notas espalhadas de aprendizes a sudoeste e os apontamentos de trabalho no gabinete a nordeste. Cada um restaura parte do selo do arquivo.\n\nQuando recuperares os três, lê a carta do guardião no arquivo norte para abrires o seu cofre. Outras estantes contêm livros, pergaminhos, magicita e roupa velha. Nada é reposto ao voltar a entrar.</TM_TowerLibraryObjective>
+  <TM_TowerArchiveLocked>Arquivo selado. Vestígios investigados: {0}/3. Procura o catálogo chamuscado, as notas dos aprendizes e os apontamentos de trabalho do guardião.</TM_TowerArchiveLocked>
+  <TM_TowerClue1>O fogo começou dentro de uma estante trancada. Alguém riscou todas as referências ao laboratório superior e escreveu uma única instrução na margem: «Não destruam o vínculo.» Recuperas a primeira parte do selo do arquivo.</TM_TowerClue1>
+  <TM_TowerClue2>Um aprendiz descreve ter ouvido passos vindos de um piso selado há anos. O guardião ordenou que todos partissem, mas recusou-se a ir com eles. A última página contém a segunda parte do selo do arquivo.</TM_TowerClue2>
+  <TM_TowerClue3>Os cálculos do guardião dizem respeito a contenção, não a invocação. Nomes de supostos inimigos surgem ao lado de pagamentos para reforçar as proteções. Uma anotação final restaura o selo do arquivo. Investiga os três vestígios e regressa ao arquivo norte.</TM_TowerClue3>
+</LanguageData>

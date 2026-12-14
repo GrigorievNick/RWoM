@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Transcendent.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_TM_Transcendent)           -&gt;Ширяючи у вічності магії, [deity0_name] споглядав(-ла) фізичні світи й бачив(-ла) страждання та чвари, де небагато хто використовував силу машин і архотехнологій, аби гнобити багатьох. Прагнучи відновити рівновагу, [deity0_name] вплів(-ела) нитки [deity0_possessive] сили в сутність усього людства, дарувавши йому здатність торкатися магії та волю її застосовувати.</li>
+    <li>episode(uses=1,tag=meme_TM_Transcendent)     -&gt;Магія, дарована і добру, і злу, застосовувалася бездумно й загрожувала розколоти землю, сіючи біль і хаос. [deity0_name], бачачи, що людство ще не досягло зрілості для самоконтролю, звузив(-ла) потік мани до тонкого струмочка, стерши знання про її застосування з розуму носіїв. Так магія стала рідкісним даром, доступним лише завдяки відданості та енергії її хранителів.</li>
+    <li>intro(tag=meme_TM_Transcendent)              -&gt;У [place_summary] [place_name] розпочався ритуал істинного народження біля [diety0_type] [altarRoomLabel] [deity0_name], де охоплений(-а) жахом, але сповнений(-а) відчайдушної рішучості [founderName] із несамовитим запалом проклав(-ла) шлях чистою силою волі. [diety0_name], побачивши цю незбагненну міць духу, дарував(-ла) [founderName] зв'язок із магією.</li>
+    <li>conflict(tag=meme_TM_Transcendent)           -&gt;Жорстокий(-а) [foeLeader] спробував(-ла) захопити цю силу, вбивши багатьох на шляху до [place_name].</li>
+    <li>founderJoin(tag=meme_TM_Transcendent)        -&gt;[deity0_name] звелів(-ла) [founderName] опанувати шляхи магії та захистити [founder_possessive] плем'я. [founderName] проводив(-ла) кожну вільну годину в єднанні з [deity0_name] біля [altarRoomLabel].</li>
+    <li>victory(tag=meme_TM_Transcendent)            -&gt;Поглинутий(-а) океаном злості, [foeLeader] повів(-ела) [foeLeader_possessive] війська на [place_name], щоб убити [founderName]. Та в день розплати [founderName] вийшов(-ла) зі свого єднання з [diety0_name] і закликав(-ла) бурю з [TM_stormType] та [TM_stormType], ущент знищивши армії [foeLeader]. Так рід магії пустив коріння й почав ширитися всім краєм [place_summary].</li>
+    <li>setup(tag=meme_TM_Transcendent)              -&gt;[founderName] бився(-лася) в численних битвах за володарів урбсвіту, бачачи багато горя, розпачу та смерті. Виснажений(-а) цією безглуздістю, [founder_pronoun] відкинув(-ла) зброю та присягнув(-ла) [diety0_name] будувати [founder_possessive] майбутнє в пошуках миру й добробуту, а не насильства.</li>
+    <li>story(uses=1,tag=meme_TM_Transcendent)       -&gt;[founderName] проповідував(-ла) мирний шлях як істинну дорогу до вічного життя й отримав(-ла) могутню [diety0_type] магію від божества-покровителя [diety0_name].</li>
+    <li>lessonIntro(tag=meme_TM_Transcendent)         -&gt;Щоб здобути справжню силу, ми спершу мусимо відмовитися від технологій і пристроїв, які стримують наш розвиток. Лише тоді боротьба за виживання змінить нас.</li>
+    <li>lesson(tag=meme_TM_Transcendent)              -&gt;Ми зростаємо й пристосовуємося, долаючи випробування.</li>
+    <li>lessonReinforcement(tag=meme_TM_Transcendent) -&gt;Щоб осягнути істинну могутність, ми маємо полишити речі, які дають зручну стабільність і дозволяють нам залишатися слабкими.</li>
+    <li>archistBasis(tag=meme_TM_Transcendent)       -&gt;Коли з'явилися архотехи, їх ніколи не обходила зовнішність; вони показали нам, що розум стоїть вище за фізичну оболонку.</li>
+    <li>archistFact(tag=meme_TM_Transcendent)        -&gt;Архотехи не передбачили зерна магії в людстві, тому їхні настанови щодо досягнення просвітлення набули несподіваного повороту.</li>
+    <li>archistProphecy(tag=meme_TM_Transcendent)    -&gt;[inTheEnd] людство змогло досягти нової форми просвітлення через одкровення та зв'язок із магією.</li>
+    <li>animistFact(tag=meme_TM_Transcendent)        -&gt;Із проникненням магії світ духів стає дедалі ближчим; завісу духів можна на мить прочинити для сильних у магії, а то й перетнути — якщо сплатити ціну.</li>
+  </TM_Transcendent.descriptionMaker.rules.rulesStrings>
+  <TM_Transcendent.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;трансцендентний</li>
+    <li>memeAdjective-&gt;чемпіонський</li>
+    <li>memeAdjective-&gt;героїчний</li>
+    <li>memeAdjective-&gt;магічний</li>
+    <li>memeAdjective-&gt;вищий</li>
+    <li>memeAdjective-&gt;чаклунський</li>
+    <li>memeAdjective-&gt;заклинальний</li>
+    <li>memeCreed-&gt;братерство</li>
+    <li>memeCreed-&gt;згин</li>
+    <li>memeCreed-&gt;гільдія</li>
+    <li>memeCreed-&gt;обрані</li>
+    <li>memeCreed-&gt;майстри</li>
+    <li>memeConcept-&gt;магія</li>
+    <li>memeConcept-&gt;обдаровані</li>
+    <li>memeConcept-&gt;обрані</li>
+    <li>memeConcept-&gt;прокляті</li>
+    <li>memeConcept-&gt;уражені</li>
+    <li>memeLeaderNoun-&gt;архімаг</li>
+    <li>memeLeaderNoun-&gt;майстер</li>
+    <li>memeLeaderNoun-&gt;чарівник</li>
+    <li>memeLeaderNoun-&gt;маг</li>
+    <li>memeLeaderNoun-&gt;імператор</li>
+    <li>memeLeaderAdjective-&gt;обраний</li>
+    <li>memeLeaderAdjective-&gt;трансцендентний</li>
+    <li>memeLeaderAdjective-&gt;освячений</li>
+    <li>memeLeaderAdjective-&gt;арканний</li>
+    <li>memeMoralist-&gt;провидець</li>
+    <li>memeMoralist-&gt;речник</li>
+    <li>memeMoralist-&gt;хранитель знань</li>
+    <li>memeMoralist-&gt;сенешаль</li>
+    <li>memeMoralist-&gt;управитель</li>
+    <li>TM_stormType-&gt;вогню</li>
+    <li>TM_stormType-&gt;льоду</li>
+    <li>TM_stormType-&gt;вітру</li>
+    <li>TM_stormType-&gt;щебеню</li>
+    <li>TM_stormType-&gt;блискавок</li>
+    <li>TM_stormType-&gt;хаосу</li>
+    <li>TM_stormType-&gt;каміння</li>
+    <li>TM_stormType-&gt;емоцій</li>
+    <li>TM_stormType-&gt;чистої арканної енергії</li>
+    <li>TM_stormType-&gt;люті</li>
+    <li>TM_stormType-&gt;духів</li>
+    <li>TM_stormType-&gt;води</li>
+  </TM_Transcendent.generalRules.rulesStrings>
+</LanguageData>

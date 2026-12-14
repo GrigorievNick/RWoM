@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadApothecaryHerbalist>野草採集を学ぶ</TM_ReadApothecaryHerbalist>
+  <TM_ReadApothecaryFreshStock>鮮度保持を学ぶ</TM_ReadApothecaryFreshStock>
+  <TM_ApothecaryGatherInfo>収穫量 +5%。</TM_ApothecaryGatherInfo>
+  <TM_ApothecaryFreshInfo>薬草の腐敗速度 −10%。</TM_ApothecaryFreshInfo>
+  <TM_ApothecaryStock>薬草ストック: {0}/{1}</TM_ApothecaryStock>
+  <TM_ApothecaryTrialGather>健康で成熟した異なる植物を30株収穫し、薬草を得る（{0}/30）。</TM_ApothecaryTrialGather>
+  <TM_ApothecaryTrialTreat>負傷直後の異なる傷を20箇所手当てする（{0}/20）か、抗毒素で食中毒を12回緩和する（{1}/12）。</TM_ApothecaryTrialTreat>
+  <TM_ApothecaryTrialShift>12日間の医療勤務を完了する（{0}/12）。昇華には武術レベル30が必要です（{1}/30）。</TM_ApothecaryTrialShift>
+  <TM_ApothecaryClaim>次の段階へ進む</TM_ApothecaryClaim>
+  <TM_ApothecaryKitUnavailable>到達可能な範囲に薬草（医薬品）が4個と、60%の薬草ストックが必要です。</TM_ApothecaryKitUnavailable>
+  <TM_ApothecaryAntitoxinLow>20%の薬草ストックが必要です。</TM_ApothecaryAntitoxinLow>
+</LanguageData>

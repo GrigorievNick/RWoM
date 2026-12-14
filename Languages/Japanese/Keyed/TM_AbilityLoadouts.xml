@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityBar_Button>アビリティバー</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>習得済みのRWoMアビリティを非表示にするか、アビリティセットを切り替えます。Shift+クリックでセットを順送りします。</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>アビリティバー — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>すべて</TM_AbilityBar_All>
+  <TM_AbilityBar_New>新規</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>セット {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>設定...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>全表示モード</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>すべて再表示</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>有効</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>有効化</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>削除</TM_AbilityBar_Delete>
+</LanguageData>

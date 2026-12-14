@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InstallRunicMageArm.label>instalar brazo mágico rúnico</TM_InstallRunicMageArm.label>
+  <TM_InstallRunicMageArm.description>Instala quirúrgicamente un brazo mágico rúnico.</TM_InstallRunicMageArm.description>
+  <TM_InstallRunicMageArm.jobString>Instalando brazo mágico rúnico.</TM_InstallRunicMageArm.jobString>
+  <TM_InstallAetherMageArm.label>instalar brazo mágico etéreo</TM_InstallAetherMageArm.label>
+  <TM_InstallAetherMageArm.description>Instala quirúrgicamente un brazo mágico etéreo.</TM_InstallAetherMageArm.description>
+  <TM_InstallAetherMageArm.jobString>Instalando brazo mágico etéreo.</TM_InstallAetherMageArm.jobString>
+  <TM_InstallSovereignMageArm.label>instalar brazo soberano de arcalleum</TM_InstallSovereignMageArm.label>
+  <TM_InstallSovereignMageArm.description>Instala quirúrgicamente un brazo soberano de arcalleum.</TM_InstallSovereignMageArm.description>
+  <TM_InstallSovereignMageArm.jobString>Instalando brazo soberano de arcalleum.</TM_InstallSovereignMageArm.jobString>
+  <TM_InstallRunicStriderLeg.label>instalar pierna de caminante rúnica</TM_InstallRunicStriderLeg.label>
+  <TM_InstallRunicStriderLeg.description>Instala quirúrgicamente una pierna de caminante rúnica.</TM_InstallRunicStriderLeg.description>
+  <TM_InstallRunicStriderLeg.jobString>Instalando pierna de caminante rúnica.</TM_InstallRunicStriderLeg.jobString>
+  <TM_InstallAetherStriderLeg.label>instalar pierna de caminante etérea</TM_InstallAetherStriderLeg.label>
+  <TM_InstallAetherStriderLeg.description>Instala quirúrgicamente una pierna de caminante etérea.</TM_InstallAetherStriderLeg.description>
+  <TM_InstallAetherStriderLeg.jobString>Instalando pierna de caminante etérea.</TM_InstallAetherStriderLeg.jobString>
+  <TM_InstallSovereignStriderLeg.label>instalar pierna de caminante soberana</TM_InstallSovereignStriderLeg.label>
+  <TM_InstallSovereignStriderLeg.description>Instala quirúrgicamente una pierna de caminante soberana.</TM_InstallSovereignStriderLeg.description>
+  <TM_InstallSovereignStriderLeg.jobString>Instalando pierna de caminante soberana.</TM_InstallSovereignStriderLeg.jobString>
+  <TM_InstallArcaneOculus.label>instalar óculo arcano</TM_InstallArcaneOculus.label>
+  <TM_InstallArcaneOculus.description>Instala quirúrgicamente un óculo arcano.</TM_InstallArcaneOculus.description>
+  <TM_InstallArcaneOculus.jobString>Instalando óculo arcano.</TM_InstallArcaneOculus.jobString>
+  <TM_InstallSovereignOculus.label>instalar óculo vidente soberano</TM_InstallSovereignOculus.label>
+  <TM_InstallSovereignOculus.description>Instala quirúrgicamente un óculo vidente soberano.</TM_InstallSovereignOculus.description>
+  <TM_InstallSovereignOculus.jobString>Instalando óculo vidente soberano.</TM_InstallSovereignOculus.jobString>
+  <TM_InstallRunicSpine.label>instalar columna rúnica</TM_InstallRunicSpine.label>
+  <TM_InstallRunicSpine.description>Instala quirúrgicamente una columna rúnica.</TM_InstallRunicSpine.description>
+  <TM_InstallRunicSpine.jobString>Instalando columna rúnica.</TM_InstallRunicSpine.jobString>
+  <TM_InstallSovereignSpine.label>instalar columna ley soberana</TM_InstallSovereignSpine.label>
+  <TM_InstallSovereignSpine.description>Instala quirúrgicamente una columna ley soberana.</TM_InstallSovereignSpine.description>
+  <TM_InstallSovereignSpine.jobString>Instalando columna ley soberana.</TM_InstallSovereignSpine.jobString>
+  <TM_InstallRunicHeart.label>instalar corazón de maná rúnico</TM_InstallRunicHeart.label>
+  <TM_InstallRunicHeart.description>Instala quirúrgicamente un corazón de maná rúnico.</TM_InstallRunicHeart.description>
+  <TM_InstallRunicHeart.jobString>Instalando corazón de maná rúnico.</TM_InstallRunicHeart.jobString>
+  <TM_InstallLeylineHeart.label>instalar corazón de maná de línea ley</TM_InstallLeylineHeart.label>
+  <TM_InstallLeylineHeart.description>Instala quirúrgicamente un corazón de maná de línea ley.</TM_InstallLeylineHeart.description>
+  <TM_InstallLeylineHeart.jobString>Instalando corazón de maná de línea ley.</TM_InstallLeylineHeart.jobString>
+  <TM_InstallAetherLung.label>instalar pulmón etéreo</TM_InstallAetherLung.label>
+  <TM_InstallAetherLung.description>Instala quirúrgicamente un pulmón etéreo.</TM_InstallAetherLung.description>
+  <TM_InstallAetherLung.jobString>Instalando pulmón etéreo.</TM_InstallAetherLung.jobString>
+  <TM_InstallAlchemicalLiver.label>instalar hígado alquímico</TM_InstallAlchemicalLiver.label>
+  <TM_InstallAlchemicalLiver.description>Instala quirúrgicamente un hígado alquímico.</TM_InstallAlchemicalLiver.description>
+  <TM_InstallAlchemicalLiver.jobString>Instalando hígado alquímico.</TM_InstallAlchemicalLiver.jobString>
+  <TM_InstallPurifierKidney.label>instalar riñón purificador</TM_InstallPurifierKidney.label>
+  <TM_InstallPurifierKidney.description>Instala quirúrgicamente un riñón purificador.</TM_InstallPurifierKidney.description>
+  <TM_InstallPurifierKidney.jobString>Instalando riñón purificador.</TM_InstallPurifierKidney.jobString>
+</LanguageData>

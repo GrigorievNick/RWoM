@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPsionicBarrier.reportString>サイオニックバリアを展開している。</TM_SpiritPsionicBarrier.reportString>
+  <TM_SpiritProjectedBarrier.reportString>TargetBにサイオニックバリアを投影している。</TM_SpiritProjectedBarrier.reportString>
+  <TM_SpiritPsionicBlast.reportString>TargetBへサイオニック斉射を放っている。</TM_SpiritPsionicBlast.reportString>
+  <TM_SpiritPsionicDash.reportString>サイオニックダッシュの準備をしている。</TM_SpiritPsionicDash.reportString>
+  <TM_SpiritPsionicStorm.reportString>サイオニックストームの準備をしている。</TM_SpiritPsionicStorm.reportString>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StellarRitual>星見の占術を開始（儀式）</TM_StellarRitual>
+  <TM_StellarIdle>待機中: 占術の儀式が必要</TM_StellarIdle>
+  <TM_StellarSearching>探索中: 残り {0}</TM_StellarSearching>
+  <TM_StellarWaiting>探索完了: 条件を満たす軌道目的地を待機中</TM_StellarWaiting>
+  <TM_StellarCooldown>魔法天文台の共通クールダウン: {0}</TM_StellarCooldown>
+  <TM_StellarUnavailable>稼働中の天文台、魔術師、ネットワーク上のマナ100とマゴ燃料50、対象可能な軌道目的地、および共通クールダウンの終了が必要です。</TM_StellarUnavailable>
+  <TM_StellarDiscovery>星見の占術による発見</TM_StellarDiscovery>
+</LanguageData>

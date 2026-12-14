@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>奥术融合适应期</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>奥术植入体与活体神经组织融合时残留的地脉共鸣。与外科手术麻醉不同，受术者全程保持清醒且可立即投入战斗。</TM_ArcaneImplantAdaptationHD.description>
+  <TM_RunicMageArmHD.label>符文法师义肢臂</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>刻有魔晶导流槽的铰接式义肢手臂，可稳定施法手势并抑制武器后坐力。</TM_RunicMageArmHD.description>
+  <TM_AetherMageArmHD.label>以太法师义肢臂</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>由魔纹布与翡翠精制而成的义肢手臂，内部的地脉丝线可加速施法、武器操控与武技打击。</TM_AetherMageArmHD.description>
+  <TM_SovereignMageArmHD.label>至尊奥金义肢臂</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>回荡着澎湃魔力嗡鸣的大师级奥金义肢臂。大幅提升操作能力、施法与战技节奏、奥术威力及冷却重置概率。</TM_SovereignMageArmHD.description>
+  <TM_RunicStriderLegHD.label>符文行者义肢腿</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>由魔晶驱动的义肢腿，提供轻盈稳健的步幅与敏捷的步法。</TM_RunicStriderLegHD.description>
+  <TM_AetherStriderLegHD.label>以太行者义肢腿</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>带有魔纹布缓冲结构的奥术义肢腿，减轻重甲负担并提升冲刺速度与近战闪避。</TM_AetherStriderLegHD.description>
+  <TM_SovereignStriderLegHD.label>至尊行者义肢腿</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>悬浮缓冲结构的奥金义肢腿，能在崎岖地形上如履平地，提升移动速度、闪避反应、负重能力与武技体力效率。</TM_SovereignStriderLegHD.description>
+  <TM_ArcaneOculusHD.label>奥术真视之眼</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>铭刻真视符文的多面水晶义眼。提升远程命中率、增强奥术抗性，并看破附近的隐形与暗影幻象。</TM_ArcaneOculusHD.description>
+  <TM_SovereignOculusHD.label>至尊先知真眼</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>能够直接洞察魔力流向的星界宝石义眼，提供卓越视力、战斗精准度、职业领悟与广域真视能力。</TM_SovereignOculusHD.description>
+  <TM_RunicSpineHD.label>符文脊柱</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>将体能与灵能传导至全身的附魔脊柱，扩展体力上限与负重力量。</TM_RunicSpineHD.description>
+  <TM_SovereignSpineHD.label>至尊地脉脊柱</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>奥金脊柱晶格，将全身每一条神经经脉与高容量体力及法力蓄池相连。</TM_SovereignSpineHD.description>
+  <TM_RunicHeartHD.label>符文魔力之心</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>泵送富氧血液与环境魔力的水晶人工心脏，永无心脏病发作之虞。</TM_RunicHeartHD.description>
+  <TM_LeylineHeartHD.label>地脉魔力之心</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>与行星地脉同频搏动的至尊奥金心核。大幅扩展法力上限、加速法力恢复，并迅速涤除法力空虚。</TM_LeylineHeartHD.description>
+  <TM_AetherLungHD.label>以太义肺</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>由魔纹布编织的呼吸器官，过滤空气中的毒素与瘴气，并降低武技体力消耗。</TM_AetherLungHD.description>
+  <TM_AlchemicalLiverHD.label>炼金义肝</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>附魔转化器官，能够中和血液毒素、法力反噬，以及魔法药剂与希瑞姆产生的药物耐受性。</TM_AlchemicalLiverHD.description>
+  <TM_PurifierKidneyHD.label>净魔义肾</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>符文过滤器官，强化对抗感染的免疫反应并削弱敌对魔法负面状态。</TM_PurifierKidneyHD.description>
+</LanguageData>

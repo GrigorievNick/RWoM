@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>每名小人最大职业数（兼职上限）：</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>单个小人可觉醒的不同魔法或武技职业数量上限（1 = 禁止兼职；默认：2，最高：6）。可在达到学徒阶段（或10级以上）后通过魔法阵仪式，或使用跨系启迪宝石来解锁额外职业。</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0}已觉醒该体系。请在魔法阵举行兼职觉醒仪式以学习额外职业。</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0}觉醒了「{1}」！阅读对应的职业典籍或在魔法阵举行仪式即可解锁额外职业。</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0}已达到兼职数量上限（{1}/{2}个职业——可在模组设置中调整）。</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>兼职觉醒（已达上限：{0}/{1}个职业）</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>兼职觉醒（需要现有职业达到学徒阶段）</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>兼职觉醒（需要魔法或武技达到{0}级，当前：{1}）</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>兼职觉醒（请在魔法阵旁放置未学习的职业典籍/残卷 + {0}原魔晶）</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>兼职觉醒：{0}（{1}）</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>魔法阵旁原魔晶不足：{0}/{1}</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0}通过魔法阵觉醒了额外职业：{1}！</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>兼职飞升限制：每名小人最多激活1项飞升终极技；副职业最高可进阶至大师阶段。</TM_Multiclass_AscensionCapHint>
+</LanguageData>

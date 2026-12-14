@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_SniperSingleOpening.label>一閃の隙</TM_Bridge_SniperSingleOpening.label>
+  <TM_Bridge_SniperSingleOpening.description>現在位置を保ち、敵1体を視界に捉え続けて狙いを定める。5秒の準備の後、9秒かけて武器ダメージ120%の単発弾を3発撃ち込む。射程は武器本来の射程と45セルのいずれか短い方に制限される。照準中は受けるダメージが20%増加する。基本消費スタミナ：60%。クールダウン：2日。準備を中断するとスタミナを6%消費し、短縮されたクールダウンが発生する。</TM_Bridge_SniperSingleOpening.description>
+</LanguageData>

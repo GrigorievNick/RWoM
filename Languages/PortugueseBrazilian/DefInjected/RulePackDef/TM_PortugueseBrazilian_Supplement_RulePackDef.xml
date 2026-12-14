@@ -1,0 +1,1391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <NamerRitualGifting.rulePack.rulesStrings>
+    <li>r_ritualName->[ritNoun] de [keyDeity]</li>
+    <li>r_ritualName->[ritNoun] de [chosenTheme]</li>
+    <li>r_ritualName->[ritNoun] de [memeConcept]</li>
+    <li>r_ritualName->[ritNoun] [memeAdjective]</li>
+    <li>ritNoun->dádiva</li>
+    <li>ritNoun->ascensão</li>
+    <li>ritNoun->transformação</li>
+    <li>ritNoun->iluminação</li>
+    <li>ritNoun->travessia</li>
+    <li>ritNoun->conexão</li>
+    <li>ritNoun->fusão</li>
+    <li>ritNoun->chamado</li>
+    <li>ritNoun->clareza</li>
+    <li>ritNoun->elevação</li>
+    <li>ritNoun->despertar</li>
+    <li>ritNoun->evocação</li>
+  </NamerRitualGifting.rulePack.rulesStrings>
+  <NamerRitualMindMutilation.rulePack.rulesStrings>
+    <li>r_ritualName->[ritNoun] de [keyDeity]</li>
+    <li>r_ritualName->[ritNoun] de [chosenTheme]</li>
+    <li>r_ritualName->[ritNoun] de [memeConcept]</li>
+    <li>r_ritualName->[ritNoun] [memeAdjective]</li>
+    <li>ritNoun->mutilação espiritual</li>
+    <li>ritNoun->corte da alma</li>
+    <li>ritNoun->retalhamento da alma</li>
+    <li>ritNoun->ruptura</li>
+    <li>ritNoun->dilaceração mental</li>
+    <li>ritNoun->ruptura da mente</li>
+    <li>ritNoun->laceração da alma</li>
+    <li>ritNoun->incisão mental</li>
+    <li>ritNoun->golpe espiritual</li>
+    <li>ritNoun->despedaçamento da alma</li>
+    <li>ritNoun->silenciamento</li>
+    <li>ritNoun->aquietamento</li>
+    <li>ritNoun->supressão</li>
+  </NamerRitualMindMutilation.rulePack.rulesStrings>
+  <TM_Book_Pools.rulePack.rulesStrings>
+    <li>subject_bookType->grimório</li>
+    <li>subject_bookType->tomo</li>
+    <li>subject_bookType->códice</li>
+    <li>subject_bookType->antologia</li>
+    <li>subject_bookType->maço</li>
+    <li>subject_bookType->crônica</li>
+    <li>subject_bookType->guia</li>
+    <li>subject_teachingType->códice</li>
+    <li>subject_teachingType->ilustração</li>
+    <li>subject_teachingType->coletânea</li>
+    <li>subject_teachingType->maço</li>
+    <li>subject_teachingType->crônica</li>
+    <li>subject_teachingType->guia</li>
+    <li>subject_teachingType->tratado</li>
+    <li>TM_randNoun_Magic->Morte</li>
+    <li>TM_randNoun_Magic->Vida</li>
+    <li>TM_randNoun_Magic->Amor</li>
+    <li>TM_randNoun_Magic->Sabedoria</li>
+    <li>TM_randNoun_Magic->Feitiço</li>
+    <li>TM_randNoun_Magic->Talismã</li>
+    <li>TM_randNoun_Magic->Poção</li>
+    <li>TM_randNoun_Magic->Varinha</li>
+    <li>TM_randNoun_Magic->Encantamento</li>
+    <li>TM_randNoun_Magic->Ritual</li>
+    <li>TM_randNoun_Magic->Alquimia</li>
+    <li>TM_randNoun_Magic->Feitiçaria</li>
+    <li>TM_randNoun_Magic->Mago</li>
+    <li>TM_randNoun_Magic->Bruxa</li>
+    <li>TM_randNoun_Magic->Encantadora</li>
+    <li>TM_randNoun_Magic->Místico</li>
+    <li>TM_randNoun_Magic->Conjuração</li>
+    <li>TM_randNoun_Magic->Berloque</li>
+    <li>TM_randNoun_Magic->Amuleto</li>
+    <li>TM_randNoun_Magic->Sigilo</li>
+    <li>TM_randNoun_Magic->Grimório</li>
+    <li>TM_randNoun_Magic->Arcanos</li>
+    <li>TM_randNoun_Magic->Invocação</li>
+    <li>TM_randNoun_Magic->Praga</li>
+    <li>TM_randNoun_Magic->Maldição</li>
+    <li>TM_randNoun_Magic->Adivinhação</li>
+    <li>TM_randNoun_Magic->Necromancia</li>
+    <li>TM_randNoun_Magic->Livro de Feitiços</li>
+    <li>TM_randNoun_Magic->Familiar</li>
+    <li>TM_randNoun_Magic->Elixir</li>
+    <li>TM_randNoun_Magic->Coven</li>
+    <li>TM_randNoun_Magic->Oráculo</li>
+    <li>TM_randNoun_Magic->Vidente</li>
+    <li>TM_randNoun_Magic->Runas</li>
+    <li>subject_Magic->Morte</li>
+    <li>subject_Magic->Vida</li>
+    <li>subject_Magic->Poder</li>
+    <li>subject_Magic->Fogo</li>
+    <li>subject_Magic->Gelo</li>
+    <li>subject_Magic->Relâmpago</li>
+    <li>subject_Magic->Poder</li>
+    <li>subject_Magic->o Arcano</li>
+    <li>subject_Magic->Magia</li>
+    <li>subject_Magic->Vento</li>
+    <li>subject_Magic->Terra</li>
+    <li>subject_Magic->Água</li>
+    <li>subject_Magic->Espírito</li>
+    <li>subject_Magic->Trevas</li>
+    <li>subject_Magic->Luz</li>
+    <li>subject_Magic->Tempo</li>
+    <li>subject_Magic->Ilusão</li>
+    <li>subject_Magic->Cura</li>
+    <li>subject_Magic->Transformação</li>
+    <li>subject_Magic->Invocação</li>
+    <li>subject_Magic->Alquimia</li>
+    <li>subject_Magic->Necromancia</li>
+    <li>subject_Magic->Encantamentos</li>
+    <li>subject_Magic->Runas</li>
+    <li>subject_Magic->Adivinhação</li>
+    <li>subject_Magic->Misticismo</li>
+    <li>subject_Magic->Projeção Astral</li>
+    <li>subject_Magic->Telecinese</li>
+    <li>subject_Magic->Telepatia</li>
+    <li>subject_Magic->Metamorfose</li>
+    <li>subject_Magic->Elementais</li>
+    <li>subject_Magic->Portais</li>
+    <li>subject_Magic->Viagem Onírica</li>
+    <li>subject_Magic->Sigilos</li>
+    <li>subject_Magic->Familiares</li>
+    <li>subject_Magic->Sortilégios</li>
+    <li>subject_Magic->Maldições</li>
+    <li>subject_Magic->Poções</li>
+    <li>subject_Magic->Amuletos</li>
+    <li>TM_randAdjective_Magic->Ancestral</li>
+    <li>TM_randAdjective_Magic->Mágico</li>
+    <li>TM_randAdjective_Magic->Inspirado</li>
+    <li>TM_randAdjective_Magic->Fervoroso</li>
+    <li>TM_randAdjective_Magic->Nefasto</li>
+    <li>TM_randAdjective_Magic->Caótico</li>
+    <li>TM_randAdjective_Magic->Misterioso</li>
+    <li>TM_randAdjective_Magic->Enigmático</li>
+    <li>TM_randAdjective_Magic->Arcano</li>
+    <li>TM_randAdjective_Magic->Poderoso</li>
+    <li>TM_randAdjective_Magic->Etéreo</li>
+    <li>TM_randAdjective_Magic->Proibido</li>
+    <li>TM_randAdjective_Magic->Intrincado</li>
+    <li>TM_randAdjective_Magic->Esotérico</li>
+    <li>TM_randAdjective_Magic->Divino</li>
+    <li>TM_randAdjective_Magic->Espectral</li>
+    <li>TM_randTheme_Magic->conhecimento</li>
+    <li>TM_randTheme_Magic->compreensão</li>
+    <li>TM_randTheme_Magic->poder</li>
+    <li>TM_randTheme_Magic->transformação</li>
+    <li>TM_randTheme_Magic->mistério</li>
+    <li>TM_randTheme_Magic->iluminação</li>
+    <li>TM_randTheme_Magic->equilíbrio</li>
+    <li>TM_randTheme_Magic->proteção</li>
+    <li>TM_randTheme_Magic->cura</li>
+    <li>TM_randTheme_Magic->sabedoria</li>
+    <li>TM_randTheme_Magic->descoberta</li>
+    <li>TM_randTheme_Magic->criação</li>
+    <li>TM_randTheme_Magic->legado</li>
+    <li>TM_randTheme_Magic->alquimia</li>
+    <li>TM_randTheme_Magic->destino</li>
+    <li>TM_randTheme_Magic->harmonia</li>
+    <li>TM_randTheme_Magic->natureza</li>
+    <li>TM_randNoun_Might->Batalha</li>
+    <li>TM_randNoun_Might->Guerra</li>
+    <li>TM_randNoun_Might->Luta</li>
+    <li>TM_randNoun_Might->Contenda</li>
+    <li>TM_randNoun_Might->Conflito</li>
+    <li>TM_randNoun_Might->Conquista</li>
+    <li>TM_randNoun_Might->Vitória</li>
+    <li>TM_randNoun_Might->Triunfo</li>
+    <li>TM_randNoun_Might->Glória</li>
+    <li>TM_randNoun_Might->Bravura</li>
+    <li>TM_randNoun_Might->Heroísmo</li>
+    <li>TM_randNoun_Might->Arma</li>
+    <li>TM_randNoun_Might->Escudo</li>
+    <li>TM_randNoun_Might->Armadura</li>
+    <li>TM_randNoun_Might->Espada</li>
+    <li>TM_randNoun_Might->Machado</li>
+    <li>TM_randNoun_Might->Lança</li>
+    <li>TM_randNoun_Might->Arco</li>
+    <li>TM_randNoun_Might->Flecha</li>
+    <li>TM_randNoun_Might->Desafio</li>
+    <li>TM_randNoun_Might->Combate</li>
+    <li>TM_randNoun_Might->Guerreiro</li>
+    <li>TM_randNoun_Might->Gladiador</li>
+    <li>TM_randNoun_Might->Mercenário</li>
+    <li>TM_randNoun_Might->Cavaleiro</li>
+    <li>TM_randNoun_Might->Campeão</li>
+    <li>TM_randNoun_Might->Soldado</li>
+    <li>TM_randNoun_Might->Lutador</li>
+    <li>TM_randNoun_Might->Samurai</li>
+    <li>TM_randNoun_Might->Ninja</li>
+    <li>TM_randNoun_Might->Assassino</li>
+    <li>TM_randNoun_Might->Comando</li>
+    <li>TM_randNoun_Might->Berserker</li>
+    <li>TM_randNoun_Might->Paladino</li>
+    <li>subject_Might->Batalha</li>
+    <li>subject_Might->Guerra</li>
+    <li>subject_Might->Conflito</li>
+    <li>subject_Might->Combate</li>
+    <li>subject_Might->Luta</li>
+    <li>subject_Might->Contenda</li>
+    <li>subject_Might->Conquista</li>
+    <li>subject_Might->Vitória</li>
+    <li>subject_Might->Triunfo</li>
+    <li>subject_Might->Glória</li>
+    <li>subject_Might->Bravura</li>
+    <li>subject_Might->Heroísmo</li>
+    <li>subject_Might->Armamento</li>
+    <li>subject_Might->Tática</li>
+    <li>subject_Might->Estratégia</li>
+    <li>subject_Might->Arte da Guerra</li>
+    <li>subject_Might->Escaramuça</li>
+    <li>subject_Might->Assalto</li>
+    <li>subject_Might->Defesa</li>
+    <li>subject_Might->Artes Marciais</li>
+    <li>subject_Might->Duelo</li>
+    <li>subject_Might->Combate de Arena</li>
+    <li>subject_Might->Milícia</li>
+    <li>subject_Might->Esgrima</li>
+    <li>subject_Might->Arqueria</li>
+    <li>subject_Might->Corpo a Corpo</li>
+    <li>subject_Might->Combate Próximo</li>
+    <li>subject_Might->Código do Guerreiro</li>
+    <li>subject_Might->Comando</li>
+    <li>subject_Might->Emboscada</li>
+    <li>subject_Might->Cerco</li>
+    <li>subject_Might->Guerra de Guerrilha</li>
+    <li>subject_Might->Formação</li>
+    <li>subject_Might->Campo de Batalha</li>
+    <li>subject_Might->Espírito Guerreiro</li>
+    <li>TM_randAdjective_Might->Lendário</li>
+    <li>TM_randAdjective_Might->Heroico</li>
+    <li>TM_randAdjective_Might->Destemido</li>
+    <li>TM_randAdjective_Might->Valente</li>
+    <li>TM_randAdjective_Might->Hábil</li>
+    <li>TM_randAdjective_Might->Bravo</li>
+    <li>TM_randAdjective_Might->Feroz</li>
+    <li>TM_randAdjective_Might->Formidável</li>
+    <li>TM_randAdjective_Might->Poderoso</li>
+    <li>TM_randAdjective_Might->Veloz</li>
+    <li>TM_randAdjective_Might->Ágil</li>
+    <li>TM_randAdjective_Might->Astuto</li>
+    <li>TM_randAdjective_Might->Tenaz</li>
+    <li>TM_randAdjective_Might->Resiliente</li>
+    <li>TM_randAdjective_Might->Firme</li>
+    <li>TM_randAdjective_Might->Audaz</li>
+    <li>TM_randAdjective_Might->Aguerrido</li>
+    <li>TM_randAdjective_Might->Ousado</li>
+    <li>TM_randAdjective_Might->Inflexível</li>
+    <li>TM_randAdjective_Might->Vigilante</li>
+    <li>TM_randAdjective_Might->Imparável</li>
+    <li>TM_randAdjective_Might->Implacável</li>
+    <li>TM_randAdjective_Might->Impiedoso</li>
+    <li>TM_randAdjective_Might->Tático</li>
+    <li>TM_randAdjective_Might->Estratégico</li>
+    <li>TM_randAdjective_Might->Disciplinado</li>
+    <li>TM_randAdjective_Might->Honrado</li>
+    <li>TM_randAdjective_Might->Selvagem</li>
+    <li>TM_randAdjective_Might->Letal</li>
+    <li>TM_randAdjective_Might->Nobre</li>
+    <li>TM_randAdjective_Might->Cruel</li>
+    <li>TM_randTheme_Might->Vitória</li>
+    <li>TM_randTheme_Might->Honra</li>
+    <li>TM_randTheme_Might->Bravura</li>
+    <li>TM_randTheme_Might->Coragem</li>
+    <li>TM_randTheme_Might->Glória</li>
+    <li>TM_randTheme_Might->Estratégia</li>
+    <li>TM_randTheme_Might->Tática</li>
+    <li>TM_randTheme_Might->Liderança</li>
+    <li>TM_randTheme_Might->Irmandade</li>
+    <li>TM_randTheme_Might->Sacrifício</li>
+    <li>TM_randTheme_Might->União</li>
+    <li>TM_randTheme_Might->Valentia</li>
+    <li>TM_randTheme_Might->Resiliência</li>
+    <li>TM_randTheme_Might->Dever</li>
+    <li>TM_randTheme_Might->Justiça</li>
+    <li>TM_randTheme_Might->Respeito</li>
+    <li>TM_randTheme_Might->Camaradagem</li>
+    <li>TM_randTheme_Might->Lealdade</li>
+    <li>TM_randTheme_Might->Treinamento</li>
+    <li>TM_randTheme_Might->Preparação</li>
+    <li>TM_randTheme_Might->Prontidão de Combate</li>
+    <li>TM_randTheme_Might->Resolução de Conflitos</li>
+    <li>TM_randTheme_Might->Resistência</li>
+    <li>TM_randTheme_Might->Maestria</li>
+    <li>TM_randTheme_Might->Espírito Guerreiro</li>
+    <li>TM_randTheme_Might->Campo de Batalha</li>
+    <li>TM_randTheme_Might->Comando</li>
+    <li>TM_randTheme_Might->Legado</li>
+    <li>TM_randTheme_Might->Artes de Combate</li>
+    <li>TM_randTheme_Might->Domínio das Armas</li>
+    <li>TM_randTheme_Might->Sobrevivência</li>
+    <li>TM_randTheme_Might->Regime de Treinamento</li>
+    <li>TM_randTheme_Might->Disciplina Marcial</li>
+    <li>TM_randTheme_Might->Força</li>
+    <li>TM_randTheme_Might->Vigor</li>
+    <li>TM_randTheme_Might->Perseverança</li>
+    <li>TM_randTheme_Might->Perícia</li>
+    <li>TM_randTheme_Might->Treinamento</li>
+  </TM_Book_Pools.rulePack.rulesStrings>
+  <TM_Description_CombatTechnique.rulePack.rulesStrings>
+    <li>subject->[subject_Might]</li>
+    <li>object->[subject_teachingType]</li>
+    <li>desc->[discussion].\n\n[anecdote]. \n\n[quality_statement].</li>
+    <li>discussion->Este [object] oferece [useful_information] sobre [subject][detail]</li>
+    <li>discussion->Este [object] afirma a autoridade do autor sobre [subject][detail]</li>
+    <li>discussion->Quem busca [understanding_synonym] [subject] recorre a este [textbook] [notable_adjective][detail]</li>
+    <li>discussion->Um [object] [object_adjective] sobre [subject][detail]</li>
+    <li>object_adjective->empoeirado</li>
+    <li>object_adjective->ancestral</li>
+    <li>object_adjective->gasto</li>
+    <li>detail->. As instruções centram-se nos aspectos mais sutis de dominar [subject]</li>
+    <li>detail->. É uma instrução sucinta sobre um tema complexo</li>
+    <li>detail->. A introdução refere que, quando [ANYPAWN_label] o escreveu, tratava-se de uma aplicação inovadora na área</li>
+    <li>detail->. Uma citação na [note_location] diz: «Os verdadeiros [students] de [subject] não podem ignorar a obra de [ANYPAWN_label]»</li>
+    <li>students->estudantes</li>
+    <li>students->apreciadores</li>
+    <li>students->praticantes</li>
+    <li>students->guerreiros</li>
+    <li>students->lutadores</li>
+    <li>detail->. Conduz o leitor pelo tema passo a passo</li>
+    <li>detail(quality[less_than]4)->, embora o autor apresse a explicação</li>
+    <li>detail(quality[greater_than]3)->. É um tratamento abrangente da matéria</li>
+    <li>detail(quality[greater_than]4)->. As páginas deste [object] são feitas de finas lâminas de metal</li>
+    <li>detail(quality[greater_than]5)->. O [object] está envolto em correntes</li>
+    <li>detail->. Há arranhões estranhos na capa deste [object]</li>
+    <li>detail->. Sangue seco mancha a capa deste [object]</li>
+    <li>detail(quality[less_than]3)->, embora a retórica do autor distraia do conceito central</li>
+    <li>detail(quality[less_than]3)->, tendo algumas páginas sido arrancadas</li>
+    <li>quality_statement->[exterior_quality] [page_quality]</li>
+    <li>anecdote->Em uma clareira isolada, um experiente [author_type] chamado [ANYPAWN_label], célebre pela busca implacável de [ANYPAWN_possessive] por [skill_combat], acolheu um jovem aprendiz. Todas as manhãs encontravam-se em [combatLocation] para praticar novas técnicas de batalha. [ANYPAWN_label] demonstrava cada golpe com maestria, explicando as nuances que conferiam precisão letal às técnicas. O aprendiz compreendeu que o combate não dependia apenas de [skill_combat] ou [skill_combat], mas também de entender o ritmo da batalha e executá-lo com rigor absoluto</li>
+    <li>anecdote->Segundo as lendas, [ANYPAWN_nameFull] foi um célebre [author_type]. Este [object] revela como [ANYPAWN_label] dominou [skill_combat]</li>
+    <li>anecdote->Segundo as crônicas, o povo de [worldname] ainda fala de [ANYPAWN_nameFull] e recorda o amor de [ANYPAWN_possessive] pelo combate. Este [object] contém instruções para dominar [skill_combat]</li>
+    <li>anecdote->Segundo os arquivos, um duelo fatídico contra um senhor da guerra rival pôs fim à vida de [author_type] [ANYPAWN_nameFull]. Este [object] reúne as últimas palavras de [ANYPAWN_label], o [author_type], transmitindo as técnicas de [ANYPAWN_possessive] para desenvolver [skill_combat]</li>
+    <li>anecdote->Segundo os registros, [ANYPAWN_nameFull] passou os últimos dias de [ANYPAWN_possessive] ensinando na renomada academia de [worldname]. Este livro baseia-se nas preleções de [ANYPAWN_possessive] sobre [skill_combat]</li>
+    <li>anecdote->Em uma cidade movimentada, entre edifícios imponentes, havia uma entrada oculta para [combatLocation] acessível apenas a quem conhecia a senha. Nesse recinto de combate erguia-se um antigo dojo cujas paredes exibiam armas de todo o tipo. O mestre, um estoico [author_type] de olhar cintilante, guiava alunos dedicados pelos segredos do combate, ensinando-os a dominar [skill_combat] ao ilustrar cada movimento com graça fluida</li>
+    <li>anecdote->Um jovem [author_type] deparou-se com este manuscrito ancestral no sótão do avô de [ANYPAWN_possessive]. Este [object] descreve os métodos implacáveis que o senhor da guerra [ANYPAWN_nameFull] empregou para arrasar uma cidade vizinha graças à extraordinária [skill_combat] de [ANYPAWN_possessive]</li>
+    <li>student_learn->decifrar</li>
+    <li>student_learn->aprender</li>
+    <li>student_learn->compreender</li>
+    <li>student_learn->dominar</li>
+    <li>student_learn->enxergar</li>
+    <li>student_learn->visualizar</li>
+    <li>student_learn->assumir o controle de</li>
+    <li>student_learn->entender</li>
+    <li>student_learn->adquirir</li>
+    <li>student_learn->assimilar</li>
+    <li>student_learn->alcançar</li>
+    <li>student_learn->interiorizar</li>
+    <li>student_learn->absorver</li>
+    <li>student_learn->obter</li>
+    <li>student_learn->captar</li>
+    <li>student_learn->comandar</li>
+    <li>student_learn->sondar</li>
+    <li>author_adjective->idoso</li>
+    <li>author_adjective->sinistro</li>
+    <li>author_adjective->belo</li>
+    <li>author_adjective->encarquilhado</li>
+    <li>author_adjective->misterioso</li>
+    <li>author_adjective->enigmático</li>
+    <li>author_adjective->sábio</li>
+    <li>author_adjective->ancestral</li>
+    <li>author_adjective->poderoso</li>
+    <li>author_adjective->esquecido</li>
+    <li>author_adjective->arcano</li>
+    <li>author_adjective->lendário</li>
+    <li>author_adjective->sombrio</li>
+    <li>author_adjective->mítico</li>
+    <li>author_type->lutador</li>
+    <li>author_type->ninja</li>
+    <li>author_type->guerreiro</li>
+    <li>author_type->senhor da guerra</li>
+    <li>author_type->conquistador</li>
+    <li>author_type->gladiador</li>
+    <li>author_type->cavaleiro da morte</li>
+    <li>author_type->samurai</li>
+    <li>author_type->mercenário</li>
+    <li>author_type->duelista</li>
+    <li>author_type->berserker</li>
+    <li>author_type->ranger</li>
+    <li>author_type->brigão</li>
+    <li>author_type->sombra</li>
+    <li>author_type->mestre da lâmina</li>
+    <li>skill_combat->velocidade</li>
+    <li>skill_combat->força</li>
+    <li>skill_combat->astúcia</li>
+    <li>skill_combat->pontaria</li>
+    <li>skill_combat->resistência</li>
+    <li>skill_combat->agilidade</li>
+    <li>skill_combat->destreza</li>
+    <li>skill_combat->resiliência</li>
+    <li>skill_combat->precisão</li>
+    <li>skill_combat->estratégia</li>
+    <li>skill_combat->tática</li>
+    <li>skill_combat->ferocidade</li>
+    <li>skill_combat->defesa</li>
+    <li>skill_combat->equilíbrio</li>
+    <li>skill_combat->percepção</li>
+    <li>skill_combat->técnica</li>
+    <li>skill_combat->tempo de reação</li>
+    <li>skill_combat->poder</li>
+    <li>skill_combat->foco</li>
+    <li>skill_combat->disciplina</li>
+    <li>skill_combat->coordenação</li>
+    <li>skill_combat->agressividade</li>
+    <li>skill_combat->reflexos</li>
+    <li>skill_combat->firmeza</li>
+    <li>combatLocation->um dojo isolado</li>
+    <li>combatLocation->um antigo campo de batalha</li>
+    <li>combatLocation->uma ilha deserta</li>
+    <li>combatLocation->um castelo fortificado</li>
+    <li>combatLocation->um campo de treinamento oculto</li>
+    <li>combatLocation->uma floresta densa</li>
+    <li>combatLocation->um pico montanhoso</li>
+    <li>combatLocation->uma arena abandonada</li>
+    <li>combatLocation->uma clareira ensolarada</li>
+    <li>combatLocation->uma gruta mística</li>
+    <li>combatLocation->um planalto varrido pelo vento</li>
+    <li>combatLocation->um mosteiro remoto</li>
+    <li>combatLocation->um vasto deserto</li>
+    <li>combatLocation->a margem tranquila de um lago</li>
+    <li>combatLocation->uma câmara subterrânea</li>
+    <li>combatLocation->um desfiladeiro sombrio</li>
+    <li>combatLocation->uma ruína labiríntica</li>
+    <li>combatLocation->um mercado movimentado</li>
+    <li>combatLocation->uma falésia perigosa</li>
+    <li>combatLocation->um templo sagrado</li>
+    <li>textbook->compêndio introdutório</li>
+    <li>textbook->manual</li>
+    <li>textbook(p=6)->livro</li>
+    <li>textbook->caderno prático</li>
+    <li>textbook->livro de referência</li>
+    <li>textbook->compêndio</li>
+    <li>textbook->guia</li>
+    <li>textbook->livreto</li>
+    <li>textbook->obra de consulta</li>
+    <li>textbook->relato</li>
+    <li>textbook->vade-mécum</li>
+    <li>textbook->tratado prático</li>
+    <li>textbook->volume</li>
+    <li>note_location->capa</li>
+    <li>note_location->contracapa</li>
+    <li>note_location->orelha frontal</li>
+    <li>note_location->orelha traseira</li>
+    <li>note_location->primeira página</li>
+    <li>note_location->última página</li>
+    <li>note_location->margem</li>
+    <li>note_location->folha de rosto</li>
+    <li>note_location->nota de rodapé</li>
+    <li>note_location->nota final</li>
+    <li>note_location->biografia do autor</li>
+    <li>note->nota</li>
+    <li>note->adenda</li>
+    <li>note->pós-escrito</li>
+    <li>note->posfácio</li>
+    <li>note->apêndice</li>
+    <li>note->epílogo</li>
+    <li>note->nota de rodapé</li>
+    <li>note->nota final</li>
+    <li>useful_information->apontamentos úteis</li>
+    <li>useful_information->informações úteis</li>
+    <li>useful_information->fatos interessantes</li>
+    <li>useful_information->observações valiosas</li>
+    <li>useful_information->noções práticas</li>
+    <li>useful_information->conselhos úteis</li>
+    <li>useful_information->detalhes esclarecedores</li>
+    <li>understanding_synonym->conhecimento sobre</li>
+    <li>understanding_synonym->aperfeiçoamento em</li>
+    <li>understanding_synonym->compreensão de</li>
+    <li>understanding_synonym->estudo aprofundado de</li>
+    <li>understanding_synonym->erudição em</li>
+    <li>understanding_synonym->perícia em</li>
+    <li>understanding_synonym->uma filosofia de</li>
+    <li>understanding_synonym->a ética de</li>
+    <li>notable_adjective->célebre</li>
+    <li>notable_adjective->obscuro</li>
+    <li>notable_adjective->icônico</li>
+    <li>notable_adjective->clássico</li>
+    <li>notable_adjective->comum</li>
+    <li>notable_adjective->familiar</li>
+    <li>notable_adjective->atemporal</li>
+    <li>notable_adjective->assimétrico</li>
+    <li>notable_adjective->harmonioso</li>
+    <li>notable_adjective->elegante</li>
+    <li>notable_adjective->simples</li>
+    <li>notable_adjective->funcional</li>
+    <li>notable_adjective->urbano</li>
+    <li>notable_adjective->reluzente</li>
+    <li>notable_adjective->primitivo</li>
+    <li>notable_adjective->decorativo</li>
+    <li>exterior_quality(quality[greater_than]4)->O exterior deste livro tem uma encadernação requintada e</li>
+    <li>exterior_quality(quality[greater_than]4)->Obra-prima da arte tipográfica, este livro reluz e</li>
+    <li>exterior_quality(quality[greater_than]4)->A capa de couro é rústica, mas</li>
+    <li>exterior_quality(quality[greater_than]4)->Embora a capa seja muito discreta,</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Este manual já viu melhores dias, mas</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Apesar de ser um exemplar usado,</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Este livro já passou por muitos donos, mas</li>
+    <li>exterior_quality(quality[less_than]2)->A frente deste livro parece atraente, mas</li>
+    <li>exterior_quality(quality[less_than]2)->Alguém arrancou o primeiro terço do livro e</li>
+    <li>exterior_quality(quality[less_than]2)->A capa está encharcada em um líquido de odor intenso e</li>
+    <li>exterior_quality(quality[less_than]2)->À primeira vista nada parece errado com o livro, mas</li>
+    <li>page_quality->as páginas [page_condition]</li>
+    <li>page_condition(quality[greater_than]4)->[page_excellent]</li>
+    <li>page_condition(quality[less_than]5,quality[greater_than]1)->[page_decent]</li>
+    <li>page_condition(quality[less_than]2)->[page_awful]</li>
+    <li>page_excellent->estão em estado impecável, como se nunca tivessem sido tocadas</li>
+    <li>page_excellent->estão em excelente estado</li>
+    <li>page_excellent->estão imaculadas</li>
+    <li>page_excellent->estão claras e limpas</li>
+    <li>page_excellent->estão extraordinariamente bem conservadas</li>
+    <li>page_decent->estão em bom estado</li>
+    <li>page_decent->são legíveis, embora amassadas</li>
+    <li>page_decent->são perfeitamente legíveis</li>
+    <li>page_decent->estão razoáveis, embora ligeiramente marcadas</li>
+    <li>page_awful->parecem escritas em pergaminho quebradiço</li>
+    <li>page_awful->estão muito danificadas</li>
+    <li>page_awful->estão manchadas com uma substância escura</li>
+    <li>page_awful->estão ilegíveis</li>
+    <li>page_awful->foram anotadas em uma caligrafia indecifrável</li>
+    <li>worldname->[glitterworld]</li>
+    <li>worldname->[urbworld]</li>
+    <li>worldname->[deadworld]</li>
+    <li>worldname->[shellworld]</li>
+    <li>worldname->[ruinworld]</li>
+    <li>worldname->[medievalworld]</li>
+    <li>worldname->[steamworld]</li>
+    <li>worldname->[midworld]</li>
+    <li>worldname->[rimworld]</li>
+    <li>worldname->[coreworld]</li>
+    <li>worldname->[toxicworld]</li>
+    <li>worldname->[glassworld]</li>
+    <li>worldname->[transcendentworld]</li>
+    <li>worldname->[indworld]</li>
+    <li>worldname->[prisonworld]</li>
+    <li>worldname->[feudalworld]</li>
+    <li>worldname->[trashworld]</li>
+    <li>worldname->[iceworld]</li>
+    <li>worldname->[dinoworld]</li>
+    <li>worldname->[warworld]</li>
+    <li>worldname->[oceanicworld]</li>
+    <li>worldname->[mineworld]</li>
+    <li>worldname->[animalworld]</li>
+    <li>worldname->[asteroid]</li>
+    <li>worldname->[animalworld]</li>
+    <li>feralworld->[animalworld]</li>
+    <li>milworld->[warworld]</li>
+    <li>animalworld->Sorne</li>
+    <li>animalworld->Rhydell</li>
+    <li>animalworld->Zoutera</li>
+    <li>animalworld->Thylacine</li>
+    <li>animalworld->Jiai</li>
+    <li>animalworld->Mundo de Steller</li>
+    <li>animalworld->Aukton</li>
+    <li>asteroid->Iwamura</li>
+    <li>asteroid->Atura</li>
+    <li>asteroid->Widdershins</li>
+    <li>asteroid->Ranomi</li>
+    <li>asteroid->Aesh 265</li>
+    <li>asteroid->Taxlos</li>
+    <li>asteroid->Aryn Sigma</li>
+    <li>coreworld->Novaroma</li>
+    <li>coreworld->Lutuni</li>
+    <li>coreworld->Zeglar</li>
+    <li>coreworld->Novaroma</li>
+    <li>coreworld->Cormora Prime</li>
+    <li>coreworld->Glossolia</li>
+    <li>coreworld->Barbaros</li>
+    <li>deadworld->Callos IX</li>
+    <li>deadworld->Haspia</li>
+    <li>deadworld->Gost IV</li>
+    <li>deadworld->Berimund</li>
+    <li>deadworld->Ardar</li>
+    <li>deadworld->Kremhild</li>
+    <li>deadworld->Melisandz</li>
+    <li>deathworld->Creticon</li>
+    <li>deathworld->Zartza</li>
+    <li>deathworld->Rayth</li>
+    <li>deathworld->Spectra</li>
+    <li>deathworld->JNovahex</li>
+    <li>deathworld->Carthago</li>
+    <li>deathworld->Grimcore</li>
+    <li>dinoworld->Oubanyen</li>
+    <li>dinoworld->Zoutera</li>
+    <li>dinoworld->Einio</li>
+    <li>dinoworld->Baryonyx</li>
+    <li>dinoworld->N'cilo</li>
+    <li>dinoworld->Venator</li>
+    <li>dinoworld->Brach</li>
+    <li>feudalworld->Aracena VI</li>
+    <li>feudalworld->Nuchadus</li>
+    <li>feudalworld->Filson</li>
+    <li>feudalworld->Fieth</li>
+    <li>feudalworld->Bloch Regis</li>
+    <li>feudalworld->Carlosphere</li>
+    <li>feudalworld->Magna Dijou</li>
+    <li>glassworld->Ceti V</li>
+    <li>glassworld->Thebes XIV</li>
+    <li>glassworld->Naga</li>
+    <li>glassworld->Merv</li>
+    <li>glassworld->Perse</li>
+    <li>glassworld->Shechem</li>
+    <li>glassworld->Yelhazor</li>
+    <li>glitterworld->Kalthas IV</li>
+    <li>glitterworld->Amen-Ti</li>
+    <li>glitterworld->Sophiamunda</li>
+    <li>glitterworld->Rogia</li>
+    <li>glitterworld->Utmaior</li>
+    <li>glitterworld->Caspian</li>
+    <li>glitterworld->Kenerella</li>
+    <li>iceworld->Yttak</li>
+    <li>iceworld->Dedchenko</li>
+    <li>iceworld->Baltoro</li>
+    <li>iceworld->Furtwale</li>
+    <li>iceworld->Jaqua</li>
+    <li>iceworld->Christensen</li>
+    <li>iceworld->Barnes</li>
+    <li>indworld->Irithir</li>
+    <li>indworld->Nova China</li>
+    <li>indworld->Hudders</li>
+    <li>indworld->Iver</li>
+    <li>indworld->Achesta</li>
+    <li>indworld->Oods</li>
+    <li>indworld->Iladelf</li>
+    <li>medievalworld->Chelis</li>
+    <li>medievalworld->Vinna</li>
+    <li>medievalworld->Cassone</li>
+    <li>medievalworld->Jork</li>
+    <li>medievalworld->Cochmar</li>
+    <li>medievalworld->Alin</li>
+    <li>medievalworld->Dubrognago</li>
+    <li>midworld->Khalderia</li>
+    <li>midworld->Elsin</li>
+    <li>midworld->Haihan</li>
+    <li>midworld->Seolure</li>
+    <li>midworld->Panga</li>
+    <li>midworld->Nova Londres CXI</li>
+    <li>midworld->San Delenda</li>
+    <li>mineworld->Xanides</li>
+    <li>mineworld->Bingham</li>
+    <li>mineworld->Saarhi</li>
+    <li>mineworld->Grasbeg</li>
+    <li>mineworld->Chuqui</li>
+    <li>mineworld->Olimpia</li>
+    <li>mineworld->Orme</li>
+    <li>oceanicworld->Wavia</li>
+    <li>oceanicworld->Wadka</li>
+    <li>oceanicworld->Gichen</li>
+    <li>oceanicworld->Porto Yam</li>
+    <li>oceanicworld->Baia</li>
+    <li>oceanicworld->Thonis</li>
+    <li>oceanicworld->Moaui</li>
+    <li>prisonworld->Yttak</li>
+    <li>prisonworld->Aldgate</li>
+    <li>prisonworld->Borren</li>
+    <li>prisonworld->Hoalo</li>
+    <li>prisonworld->Casmina</li>
+    <li>prisonworld->Porto Basil</li>
+    <li>prisonworld->Chateau D'Ouen</li>
+    <li>rimworld->Filson</li>
+    <li>rimworld->La Grand</li>
+    <li>rimworld->Dalles</li>
+    <li>rimworld->Twig Falls</li>
+    <li>rimworld->Velha Boise</li>
+    <li>rimworld->Portão do Diabo</li>
+    <li>rimworld->Laramiere</li>
+    <li>ruinworld->Terra</li>
+    <li>ruinworld->Ilwaba</li>
+    <li>ruinworld->Xennoa</li>
+    <li>ruinworld->Pichu</li>
+    <li>ruinworld->Perdida</li>
+    <li>ruinworld->Hisarlik</li>
+    <li>ruinworld->Helike</li>
+    <li>shellworld->Boccocarro</li>
+    <li>shellworld->Destria</li>
+    <li>shellworld->Trophic</li>
+    <li>shellworld->Matrio</li>
+    <li>shellworld->Samen</li>
+    <li>shellworld->Xinthia</li>
+    <li>shellworld->Ferbine</li>
+    <li>steamworld->Corliss</li>
+    <li>steamworld->Borassic</li>
+    <li>steamworld->Savery II</li>
+    <li>steamworld->Heron</li>
+    <li>steamworld->Malmesburi</li>
+    <li>steamworld->Architonnerre</li>
+    <li>steamworld->Escapement</li>
+    <li>toxicworld->Scylla</li>
+    <li>toxicworld->Mauro</li>
+    <li>toxicworld->Cerospor</li>
+    <li>toxicworld->Oxy VI</li>
+    <li>toxicworld->Sangwine</li>
+    <li>toxicworld->Soleno</li>
+    <li>toxicworld->Imbatus</li>
+    <li>transcendentworld->Xaroh</li>
+    <li>transcendentworld->Immanence VI</li>
+    <li>transcendentworld->Qabba</li>
+    <li>transcendentworld->Einsof</li>
+    <li>transcendentworld->Mitvo</li>
+    <li>transcendentworld->Samydi</li>
+    <li>transcendentworld->Samsarr</li>
+    <li>trashworld->Bagua 5</li>
+    <li>trashworld->Puobell</li>
+    <li>trashworld->Deni IX</li>
+    <li>trashworld->Garbsh</li>
+    <li>trashworld->Tra'age</li>
+    <li>trashworld->Reepsyk</li>
+    <li>trashworld->Mystras</li>
+    <li>urbworld->Euterpe</li>
+    <li>urbworld->Avenna</li>
+    <li>urbworld->Essalon</li>
+    <li>urbworld->Enike</li>
+    <li>urbworld->Adocia</li>
+    <li>urbworld->N'toch</li>
+    <li>urbworld->Barca</li>
+    <li>warworld->Kemia</li>
+    <li>warworld->Vanu</li>
+    <li>warworld->Samnium</li>
+    <li>warworld->Kyrus</li>
+    <li>warworld->Punica</li>
+    <li>warworld->Cimbria XII</li>
+    <li>warworld->Barkitos</li>
+  </TM_Description_CombatTechnique.rulePack.rulesStrings>
+  <TM_Description_Grimoire.rulePack.rulesStrings>
+    <li>subject->[subject_Magic]</li>
+    <li>object->[subject_bookType]</li>
+    <li>desc->[discussion].\n\n[anecdote]. \n\n[quality_statement].</li>
+    <li>discussion->Este [object] oferece [useful_information] sobre [subject][detail]</li>
+    <li>discussion->Este [object] afirma a autoridade do autor sobre [subject][detail]</li>
+    <li>discussion->Quem busca [understanding_synonym] [subject] recorre a este [textbook] [notable_adjective][detail]</li>
+    <li>discussion->Um [object] [object_adjective] sobre [subject][detail]</li>
+    <li>object_adjective->empoeirado</li>
+    <li>object_adjective->ancestral</li>
+    <li>object_adjective->gasto</li>
+    <li>detail->. As instruções centram-se nos aspectos mais sutis de manipular [subject]</li>
+    <li>detail->. É uma instrução sucinta sobre um tema complexo</li>
+    <li>detail->. A introdução refere que, quando [ANYPAWN_label] o escreveu, tratava-se de uma aplicação inovadora na área</li>
+    <li>detail->. Uma citação na [note_location] diz: «Os verdadeiros [students] de [subject] não podem ignorar a obra de [ANYPAWN_label]»</li>
+    <li>students->estudantes</li>
+    <li>students->apreciadores</li>
+    <li>students->praticantes</li>
+    <li>students->magos</li>
+    <li>students->feiticeiros</li>
+    <li>detail->. Conduz o leitor pelo tema passo a passo</li>
+    <li>detail(quality[less_than]4)->, embora o autor apresse a explicação</li>
+    <li>detail(quality[greater_than]3)->. É um tratamento abrangente da matéria</li>
+    <li>detail(quality[greater_than]4)->. As páginas deste [object] são feitas de pele humana</li>
+    <li>detail(quality[greater_than]5)->. O [object] está coberto de runas cintilantes</li>
+    <li>detail->. Há arranhões estranhos na capa deste [object]</li>
+    <li>detail->. Sangue seco mancha a capa deste [object]</li>
+    <li>detail(quality[less_than]3)->, embora a retórica do autor distraia do conceito central</li>
+    <li>detail(quality[less_than]3)->, tendo algumas páginas sido arrancadas</li>
+    <li>quality_statement->[exterior_quality] [page_quality]</li>
+    <li>anecdote->Em [magicLocation], [author_adjective] [author_type] chamado [ANYPAWN_nameFull], célebre pelo [author_skillLevel] de [ANYPAWN_possessive] em [subject], acolheu um jovem aprendiz. Todas as manhãs percorriam [magicLocation], descobrindo novos [phenomena]. O mago desvendava cuidadosamente cada um desses [phenomena], sussurrando encantamentos ancestrais que faziam os [phenomena] cintilar com luz mágica. O aprendiz compreendeu que [subject] não se resumia a feitiços, mas exigia compreender a essência da magia e cultivá-la com respeito</li>
+    <li>anecdote->Segundo a [note_location], [ANYPAWN_nameFull] ficou conhecido como mestre de inúmeras disciplinas</li>
+    <li>anecdote->Segundo a [note_location], o povo de [worldname] ainda fala de [ANYPAWN_nameFull] e recorda o amor de [ANYPAWN_possessive] por [subject]</li>
+    <li>anecdote->Segundo a [note_location], um insólito acidente de entrelaçamento arcano vitimou o autor, [ANYPAWN_nameFull], pouco depois da publicação</li>
+    <li>anecdote->Segundo o [precis_synonym], [ANYPAWN_nameFull] passou os dias de [ANYPAWN_possessive] ensinando na academia de [coreworld]. Este livro baseia-se nas preleções de [ANYPAWN_possessive]</li>
+    <li>anecdote->Segundo o [precis_synonym], o conhecimento de [ANYPAWN_nameFull] sobre [subject] era tão afamado que as pessoas interpelavam [ANYPAWN_objective] na rua para questionar [ANYPAWN_objective] acerca do tema</li>
+    <li>anecdote->Em uma cidade movimentada, entre edifícios imponentes, havia um portal oculto para [magicLocation] acessível apenas a quem conhecia o segredo. Nesse domínio mágico erguia-se uma estrutura antiga repleta de estantes com obras sobre todos os ramos imagináveis da magia. O bibliotecário, um excêntrico [author_type] com um brilho no olhar de [ANYPAWN_possessive], guiava alunos ávidos pelo labirinto de [phenomena]. [ANYPAWN_pronoun] ensinava-os a [student_learn] [subject] [author_action]</li>
+    <li>anecdote->Um jovem aprendiz encontrou um antigo [textbook] no sótão de [ANYPAWN_possessive]. No entusiasmo de [ANYPAWN_possessive], [ANYPAWN_pronoun] tentou lançar um feitiço muito além da compreensão de [ANYPAWN_possessive]. [author_event] instalou-se, quase destruindo [ANYPAWN_label]. Este [object] é a obra de vida do mestre [author_type] [ANYPAWN_nameFull], onde [ANYPAWN_pronoun] registrou a odisseia de [ANYPAWN_possessive] pelas maravilhas da magia</li>
+    <li>anecdote->No auge de uma batalha feroz, um inexperiente [author_type] encontrou um misterioso [author_item] no campo de batalha. Movido pela curiosidade, [ANYPAWN_pronoun] ativou-o, libertando uma torrente incontrolável de [subject]. [author_event] irrompeu, semeando destruição entre os combatentes. Este [object] guarda as crônicas do lendário [author_type] [ANYPAWN_nameFull], que documentou a jornada de [ANYPAWN_possessive] para dominar a arte de [subject] em meio a tais acontecimentos imprevisíveis</li>
+    <li>author_item->estilhaço</li>
+    <li>author_item->manto de trevas</li>
+    <li>author_item->foco de luz</li>
+    <li>author_item->fragmento</li>
+    <li>author_item->espelho ilusório</li>
+    <li>author_item->encantamento</li>
+    <li>author_item->artefato rúnico</li>
+    <li>author_item->portal</li>
+    <li>author_item->sigilo</li>
+    <li>author_item->sortilégio</li>
+    <li>author_item->objeto amaldiçoado</li>
+    <li>author_item->amuleto</li>
+    <li>author_event->O caos</li>
+    <li>author_event->O tumulto</li>
+    <li>author_event->O desastre</li>
+    <li>author_event->A calamidade</li>
+    <li>author_event->Uma catástrofe</li>
+    <li>author_event->O pandemônio</li>
+    <li>student_learn->decifrar</li>
+    <li>student_learn->aprender</li>
+    <li>student_learn->compreender</li>
+    <li>student_learn->dominar</li>
+    <li>student_learn->enxergar</li>
+    <li>student_learn->visualizar</li>
+    <li>student_learn->assumir o controle de</li>
+    <li>student_learn->entender</li>
+    <li>student_learn->adquirir</li>
+    <li>student_learn->assimilar</li>
+    <li>student_learn->alcançar</li>
+    <li>student_learn->interiorizar</li>
+    <li>student_learn->absorver</li>
+    <li>student_learn->obter</li>
+    <li>student_learn->captar</li>
+    <li>student_learn->comandar</li>
+    <li>student_learn->sondar</li>
+    <li>author_adjective->um idoso</li>
+    <li>author_adjective->um sinistro</li>
+    <li>author_adjective->um belo</li>
+    <li>author_adjective->um encarquilhado</li>
+    <li>author_adjective->um misterioso</li>
+    <li>author_adjective->um enigmático</li>
+    <li>author_adjective->um sábio</li>
+    <li>author_adjective->um ancestral</li>
+    <li>author_adjective->um poderoso</li>
+    <li>author_adjective->um esquecido</li>
+    <li>author_adjective->um arcano</li>
+    <li>author_adjective->um lendário</li>
+    <li>author_adjective->um sombrio</li>
+    <li>author_adjective->um mítico</li>
+    <li>author_type->feiticeiro</li>
+    <li>author_type->arcanista</li>
+    <li>author_type->bruxo</li>
+    <li>author_type->ocultista</li>
+    <li>author_type->mago</li>
+    <li>author_type->encantador</li>
+    <li>author_type->conjurador</li>
+    <li>author_type->ilusionista</li>
+    <li>author_type->taumaturgo</li>
+    <li>author_type->necromante</li>
+    <li>author_type->arquimago</li>
+    <li>author_type->místico</li>
+    <li>author_type->conjurador de feitiços</li>
+    <li>author_skillLevel->domínio</li>
+    <li>author_skillLevel->conhecimento sólido</li>
+    <li>author_skillLevel->supremacia</li>
+    <li>author_skillLevel->proficiência</li>
+    <li>author_skillLevel->virtuosismo</li>
+    <li>author_skillLevel->talento</li>
+    <li>author_skillLevel->perícia</li>
+    <li>author_skillLevel->competência</li>
+    <li>author_skillLevel->destreza</li>
+    <li>author_skillLevel->capacidade</li>
+    <li>author_skillLevel->habilidade</li>
+    <li>author_skillLevel->discernimento</li>
+    <li>author_action->invocando familiares que sussurravam segredos do éter</li>
+    <li>author_action->abrindo janelas temporais ao longo da história</li>
+    <li>author_action->tecendo fios de controle por todo o feitiço</li>
+    <li>author_action->preparando poções que alteravam a realidade</li>
+    <li>author_action->entoando feitiços que ecoavam através das dimensões</li>
+    <li>author_action->esculpindo ilusões capazes de enganar até as mentes mais perspicazes</li>
+    <li>author_action->tecendo sonhos que moldavam destinos</li>
+    <li>author_action->forjando artefatos que canalizavam energias cósmicas</li>
+    <li>author_action->sussurrando encantamentos que despertavam espíritos ancestrais</li>
+    <li>author_action->pintando feitiços em telas que ganhavam vida</li>
+    <li>author_action->dançando rituais sob céus enluarados para dobrar o destino</li>
+    <li>author_action->gravando runas na pedra para subjugar forças elementais</li>
+    <li>author_action->entoando hinos que curavam feridas e apaziguavam almas</li>
+    <li>author_action->colocando elementais frente a frente em combate mortal</li>
+    <li>phenomena->mistérios</li>
+    <li>phenomena->fenômenos</li>
+    <li>phenomena->segredos</li>
+    <li>phenomena->enigmas</li>
+    <li>phenomena->prodígios</li>
+    <li>phenomena->maravilhas</li>
+    <li>phenomena->curiosidades</li>
+    <li>phenomena->anomalias</li>
+    <li>phenomena->manifestações</li>
+    <li>phenomena->singularidades</li>
+    <li>phenomena->revelações</li>
+    <li>phenomena->milagres</li>
+    <li>magicLocation->uma clareira isolada</li>
+    <li>magicLocation->uma biblioteca flutuante</li>
+    <li>magicLocation->um jardim encantado</li>
+    <li>magicLocation->um plano elemental</li>
+    <li>magicLocation->um abismo flamejante</li>
+    <li>magicLocation->um plano astral</li>
+    <li>magicLocation->uma cidade ancestral</li>
+    <li>magicLocation->um palácio espectral</li>
+    <li>magicLocation->um oásis cintilante</li>
+    <li>magicLocation->um vale oculto</li>
+    <li>magicLocation->bosques sombrios sussurrantes</li>
+    <li>magicLocation->uma caverna iluminada pelas estrelas</li>
+    <li>magicLocation->uma fenda cósmica</li>
+    <li>magicLocation->uma torre crepuscular</li>
+    <li>magicLocation->uma cidadela submersa</li>
+    <li>magicLocation->um labirinto esmeralda</li>
+    <li>magicLocation->um reino etéreo</li>
+    <li>textbook->compêndio introdutório</li>
+    <li>textbook->manual</li>
+    <li>textbook->tratado escolar</li>
+    <li>textbook(p=6)->livro</li>
+    <li>textbook->caderno prático</li>
+    <li>textbook->compêndio</li>
+    <li>textbook->guia</li>
+    <li>textbook->livreto</li>
+    <li>textbook->enciclopédia</li>
+    <li>textbook->vade-mécum</li>
+    <li>textbook->tratado prático</li>
+    <li>textbook->volume</li>
+    <li>note_location->capa</li>
+    <li>note_location->contracapa</li>
+    <li>note_location->orelha frontal</li>
+    <li>note_location->orelha traseira</li>
+    <li>note_location->primeira página</li>
+    <li>note_location->última página</li>
+    <li>note_location->margem</li>
+    <li>note_location->folha de rosto</li>
+    <li>note_location->nota de rodapé</li>
+    <li>note_location->nota final</li>
+    <li>note_location->biografia do autor</li>
+    <li>note->nota</li>
+    <li>note->adenda</li>
+    <li>note->pós-escrito</li>
+    <li>note->posfácio</li>
+    <li>note->apêndice</li>
+    <li>note->epílogo</li>
+    <li>note->nota de rodapé</li>
+    <li>note->nota final</li>
+    <li>useful_information->apontamentos úteis</li>
+    <li>useful_information->informações úteis</li>
+    <li>useful_information->fatos interessantes</li>
+    <li>useful_information->observações valiosas</li>
+    <li>useful_information->noções práticas</li>
+    <li>useful_information->conselhos úteis</li>
+    <li>useful_information->detalhes esclarecedores</li>
+    <li>understanding_synonym->conhecimento sobre</li>
+    <li>understanding_synonym->aperfeiçoamento em</li>
+    <li>understanding_synonym->compreensão de</li>
+    <li>understanding_synonym->aptidões em</li>
+    <li>understanding_synonym->técnicas de</li>
+    <li>understanding_synonym->perícia em</li>
+    <li>understanding_synonym->uma filosofia de</li>
+    <li>understanding_synonym->a ética de</li>
+    <li>notable_adjective->célebre</li>
+    <li>notable_adjective->obscuro</li>
+    <li>notable_adjective->icônico</li>
+    <li>notable_adjective->clássico</li>
+    <li>notable_adjective->comum</li>
+    <li>notable_adjective->familiar</li>
+    <li>notable_adjective->atemporal</li>
+    <li>notable_adjective->assimétrico</li>
+    <li>notable_adjective->harmonioso</li>
+    <li>notable_adjective->elegante</li>
+    <li>notable_adjective->simples</li>
+    <li>notable_adjective->funcional</li>
+    <li>notable_adjective->urbano</li>
+    <li>notable_adjective->reluzente</li>
+    <li>notable_adjective->primitivo</li>
+    <li>notable_adjective->decorativo</li>
+    <li>exterior_quality(quality[greater_than]4)->O exterior deste livro tem uma encadernação requintada e</li>
+    <li>exterior_quality(quality[greater_than]4)->Obra-prima da arte tipográfica, este livro reluz e</li>
+    <li>exterior_quality(quality[greater_than]4)->A capa de couro é rústica, mas</li>
+    <li>exterior_quality(quality[greater_than]4)->Embora a capa seja muito discreta,</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Este manual já viu melhores dias, mas</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Apesar de ser um exemplar usado,</li>
+    <li>exterior_quality(quality[less_than]5,quality[greater_than]1)->Este livro já passou por muitos donos, mas</li>
+    <li>exterior_quality(quality[less_than]2)->A frente deste livro parece atraente, mas</li>
+    <li>exterior_quality(quality[less_than]2)->Alguém arrancou o primeiro terço do livro e</li>
+    <li>exterior_quality(quality[less_than]2)->A capa está encharcada em um líquido de odor intenso e</li>
+    <li>exterior_quality(quality[less_than]2)->À primeira vista nada parece errado com o livro, mas</li>
+    <li>page_quality->as páginas [page_condition]</li>
+    <li>page_condition(quality[greater_than]4)->[page_excellent]</li>
+    <li>page_condition(quality[less_than]5,quality[greater_than]1)->[page_decent]</li>
+    <li>page_condition(quality[less_than]2)->[page_awful]</li>
+    <li>page_excellent->estão em estado impecável, como se nunca tivessem sido tocadas</li>
+    <li>page_excellent->estão em excelente estado</li>
+    <li>page_excellent->estão imaculadas</li>
+    <li>page_excellent->estão claras e limpas</li>
+    <li>page_excellent->estão extraordinariamente bem conservadas</li>
+    <li>page_decent->estão em bom estado</li>
+    <li>page_decent->são legíveis, embora amassadas</li>
+    <li>page_decent->são perfeitamente legíveis</li>
+    <li>page_decent->estão razoáveis, embora ligeiramente marcadas</li>
+    <li>page_awful->parecem escritas em pergaminho quebradiço</li>
+    <li>page_awful->estão muito danificadas</li>
+    <li>page_awful->estão manchadas com uma substância escura</li>
+    <li>page_awful->estão ilegíveis</li>
+    <li>page_awful->foram anotadas em uma caligrafia indecifrável</li>
+    <li>worldname->[glitterworld]</li>
+    <li>worldname->[urbworld]</li>
+    <li>worldname->[deadworld]</li>
+    <li>worldname->[shellworld]</li>
+    <li>worldname->[ruinworld]</li>
+    <li>worldname->[medievalworld]</li>
+    <li>worldname->[steamworld]</li>
+    <li>worldname->[midworld]</li>
+    <li>worldname->[rimworld]</li>
+    <li>worldname->[coreworld]</li>
+    <li>worldname->[toxicworld]</li>
+    <li>worldname->[glassworld]</li>
+    <li>worldname->[transcendentworld]</li>
+    <li>worldname->[indworld]</li>
+    <li>worldname->[prisonworld]</li>
+    <li>worldname->[feudalworld]</li>
+    <li>worldname->[trashworld]</li>
+    <li>worldname->[iceworld]</li>
+    <li>worldname->[dinoworld]</li>
+    <li>worldname->[warworld]</li>
+    <li>worldname->[oceanicworld]</li>
+    <li>worldname->[mineworld]</li>
+    <li>worldname->[animalworld]</li>
+    <li>worldname->[asteroid]</li>
+    <li>worldname->[animalworld]</li>
+    <li>feralworld->[animalworld]</li>
+    <li>milworld->[warworld]</li>
+    <li>animalworld->Sorne</li>
+    <li>animalworld->Rhydell</li>
+    <li>animalworld->Zoutera</li>
+    <li>animalworld->Thylacine</li>
+    <li>animalworld->Jiai</li>
+    <li>animalworld->Mundo de Steller</li>
+    <li>animalworld->Aukton</li>
+    <li>asteroid->Iwamura</li>
+    <li>asteroid->Atura</li>
+    <li>asteroid->Widdershins</li>
+    <li>asteroid->Ranomi</li>
+    <li>asteroid->Aesh 265</li>
+    <li>asteroid->Taxlos</li>
+    <li>asteroid->Aryn Sigma</li>
+    <li>coreworld->Novaroma</li>
+    <li>coreworld->Lutuni</li>
+    <li>coreworld->Zeglar</li>
+    <li>coreworld->Novaroma</li>
+    <li>coreworld->Cormora Prime</li>
+    <li>coreworld->Glossolia</li>
+    <li>coreworld->Barbaros</li>
+    <li>deadworld->Callos IX</li>
+    <li>deadworld->Haspia</li>
+    <li>deadworld->Gost IV</li>
+    <li>deadworld->Berimund</li>
+    <li>deadworld->Ardar</li>
+    <li>deadworld->Kremhild</li>
+    <li>deadworld->Melisandz</li>
+    <li>deathworld->Creticon</li>
+    <li>deathworld->Zartza</li>
+    <li>deathworld->Rayth</li>
+    <li>deathworld->Spectra</li>
+    <li>deathworld->JNovahex</li>
+    <li>deathworld->Carthago</li>
+    <li>deathworld->Grimcore</li>
+    <li>dinoworld->Oubanyen</li>
+    <li>dinoworld->Zoutera</li>
+    <li>dinoworld->Einio</li>
+    <li>dinoworld->Baryonyx</li>
+    <li>dinoworld->N'cilo</li>
+    <li>dinoworld->Venator</li>
+    <li>dinoworld->Brach</li>
+    <li>feudalworld->Aracena VI</li>
+    <li>feudalworld->Nuchadus</li>
+    <li>feudalworld->Filson</li>
+    <li>feudalworld->Fieth</li>
+    <li>feudalworld->Bloch Regis</li>
+    <li>feudalworld->Carlosphere</li>
+    <li>feudalworld->Magna Dijou</li>
+    <li>glassworld->Ceti V</li>
+    <li>glassworld->Thebes XIV</li>
+    <li>glassworld->Naga</li>
+    <li>glassworld->Merv</li>
+    <li>glassworld->Perse</li>
+    <li>glassworld->Shechem</li>
+    <li>glassworld->Yelhazor</li>
+    <li>glitterworld->Kalthas IV</li>
+    <li>glitterworld->Amen-Ti</li>
+    <li>glitterworld->Sophiamunda</li>
+    <li>glitterworld->Rogia</li>
+    <li>glitterworld->Utmaior</li>
+    <li>glitterworld->Caspian</li>
+    <li>glitterworld->Kenerella</li>
+    <li>iceworld->Yttak</li>
+    <li>iceworld->Dedchenko</li>
+    <li>iceworld->Baltoro</li>
+    <li>iceworld->Furtwale</li>
+    <li>iceworld->Jaqua</li>
+    <li>iceworld->Christensen</li>
+    <li>iceworld->Barnes</li>
+    <li>indworld->Irithir</li>
+    <li>indworld->Nova China</li>
+    <li>indworld->Hudders</li>
+    <li>indworld->Iver</li>
+    <li>indworld->Achesta</li>
+    <li>indworld->Oods</li>
+    <li>indworld->Iladelf</li>
+    <li>medievalworld->Chelis</li>
+    <li>medievalworld->Vinna</li>
+    <li>medievalworld->Cassone</li>
+    <li>medievalworld->Jork</li>
+    <li>medievalworld->Cochmar</li>
+    <li>medievalworld->Alin</li>
+    <li>medievalworld->Dubrognago</li>
+    <li>midworld->Khalderia</li>
+    <li>midworld->Elsin</li>
+    <li>midworld->Haihan</li>
+    <li>midworld->Seolure</li>
+    <li>midworld->Panga</li>
+    <li>midworld->Nova Londres CXI</li>
+    <li>midworld->San Delenda</li>
+    <li>mineworld->Xanides</li>
+    <li>mineworld->Bingham</li>
+    <li>mineworld->Saarhi</li>
+    <li>mineworld->Grasbeg</li>
+    <li>mineworld->Chuqui</li>
+    <li>mineworld->Olimpia</li>
+    <li>mineworld->Orme</li>
+    <li>oceanicworld->Wavia</li>
+    <li>oceanicworld->Wadka</li>
+    <li>oceanicworld->Gichen</li>
+    <li>oceanicworld->Porto Yam</li>
+    <li>oceanicworld->Baia</li>
+    <li>oceanicworld->Thonis</li>
+    <li>oceanicworld->Moaui</li>
+    <li>prisonworld->Yttak</li>
+    <li>prisonworld->Aldgate</li>
+    <li>prisonworld->Borren</li>
+    <li>prisonworld->Hoalo</li>
+    <li>prisonworld->Casmina</li>
+    <li>prisonworld->Porto Basil</li>
+    <li>prisonworld->Chateau D'Ouen</li>
+    <li>rimworld->Filson</li>
+    <li>rimworld->La Grand</li>
+    <li>rimworld->Dalles</li>
+    <li>rimworld->Twig Falls</li>
+    <li>rimworld->Velha Boise</li>
+    <li>rimworld->Portão do Diabo</li>
+    <li>rimworld->Laramiere</li>
+    <li>ruinworld->Terra</li>
+    <li>ruinworld->Ilwaba</li>
+    <li>ruinworld->Xennoa</li>
+    <li>ruinworld->Pichu</li>
+    <li>ruinworld->Perdida</li>
+    <li>ruinworld->Hisarlik</li>
+    <li>ruinworld->Helike</li>
+    <li>shellworld->Boccocarro</li>
+    <li>shellworld->Destria</li>
+    <li>shellworld->Trophic</li>
+    <li>shellworld->Matrio</li>
+    <li>shellworld->Samen</li>
+    <li>shellworld->Xinthia</li>
+    <li>shellworld->Ferbine</li>
+    <li>steamworld->Corliss</li>
+    <li>steamworld->Borassic</li>
+    <li>steamworld->Savery II</li>
+    <li>steamworld->Heron</li>
+    <li>steamworld->Malmesburi</li>
+    <li>steamworld->Architonnerre</li>
+    <li>steamworld->Escapement</li>
+    <li>toxicworld->Scylla</li>
+    <li>toxicworld->Mauro</li>
+    <li>toxicworld->Cerospor</li>
+    <li>toxicworld->Oxy VI</li>
+    <li>toxicworld->Sangwine</li>
+    <li>toxicworld->Soleno</li>
+    <li>toxicworld->Imbatus</li>
+    <li>transcendentworld->Xaroh</li>
+    <li>transcendentworld->Immanence VI</li>
+    <li>transcendentworld->Qabba</li>
+    <li>transcendentworld->Einsof</li>
+    <li>transcendentworld->Mitvo</li>
+    <li>transcendentworld->Samydi</li>
+    <li>transcendentworld->Samsarr</li>
+    <li>trashworld->Bagua 5</li>
+    <li>trashworld->Puobell</li>
+    <li>trashworld->Deni IX</li>
+    <li>trashworld->Garbsh</li>
+    <li>trashworld->Tra'age</li>
+    <li>trashworld->Reepsyk</li>
+    <li>trashworld->Mystras</li>
+    <li>urbworld->Euterpe</li>
+    <li>urbworld->Avenna</li>
+    <li>urbworld->Essalon</li>
+    <li>urbworld->Enike</li>
+    <li>urbworld->Adocia</li>
+    <li>urbworld->N'toch</li>
+    <li>urbworld->Barca</li>
+    <li>warworld->Kemia</li>
+    <li>warworld->Vanu</li>
+    <li>warworld->Samnium</li>
+    <li>warworld->Kyrus</li>
+    <li>warworld->Punica</li>
+    <li>warworld->Cimbria XII</li>
+    <li>warworld->Barkitos</li>
+  </TM_Description_Grimoire.rulePack.rulesStrings>
+  <TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+    <li>r_roleName(p=7)->[secondPart] [firstPart]</li>
+    <li>firstPart->do vazio</li>
+    <li>firstPart->do nulo</li>
+    <li>firstPart->do oculto</li>
+    <li>firstPart->das estrelas</li>
+    <li>firstPart->do vínculo</li>
+    <li>firstPart->das almas</li>
+    <li>firstPart->dos espíritos</li>
+    <li>firstPart->da mente</li>
+    <li>secondPart->mestre</li>
+    <li>secondPart->buscador</li>
+    <li>secondPart->tocado</li>
+    <li>secondPart->invocador</li>
+    <li>secondPart->desbravador</li>
+    <li>secondPart->manipulador</li>
+    <li>secondPart->ceifador</li>
+    <li>secondPart->apagador</li>
+    <li>secondPart->intelecto</li>
+    <li>secondPart->sussurrador</li>
+    <li>secondPart->arauto</li>
+    <li>secondPart->porta-voz</li>
+    <li>secondPart->guardião</li>
+    <li>secondPart->servo</li>
+    <li>secondPart->ente</li>
+    <li>secondPart->escolhido</li>
+    <li>secondPart->guia</li>
+  </TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+  <TM_Namer_CombatTechniques.rulePack.rulesStrings>
+    <li>title->[titleBasic]</li>
+    <li>title(p=2)->[titleAuthored]</li>
+    <li>title(p=2)->[titleAuthoredNoSubject]</li>
+    <li>title(length_subject_primary[less_than]20,p=4)->[titleAuthoredOneSubject]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)->[titleBasicTwoSubjects]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)->[titleAuthoredTwoSubjects]</li>
+    <li>titleBasic(p=6)->[TM_randTopic_Might] [TM_randAdjective_Might]</li>
+    <li>titleBasic(p=6)->[TM_randNoun_Might] de [TM_randTopic_Might]</li>
+    <li>titleBasic->Lições de [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] do Guerreiro sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->Maestria em [TM_randTopic_Might]</li>
+    <li>titleBasic->A Arte Marcial de [TM_randTopic_Might]</li>
+    <li>titleBasic->Técnicas Avançadas de [TM_randTopic_Might]</li>
+    <li>titleBasic->Despertar o Poder de [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] Prático de [TM_randTopic_Might]</li>
+    <li>titleBasic->O Caminho de [TM_randTopic_Might]</li>
+    <li>titleBasic->Perspectivas sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->Desvendar [TM_randTopic_Might]</li>
+    <li>titleBasic->Segredos de [TM_randTopic_Might]</li>
+    <li>titleBasic->Dominar [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] do Herói sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] do Senhor da Guerra sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] do Guerreiro para [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] do Lutador sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] Ancestral de [TM_randTopic_Might]</li>
+    <li>titleBasic->[TM_teachingType] de [TM_randTopic_Might]</li>
+    <li>titleBasic->Teorias Ancestrais sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->Estudos do Guerreiro sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->O [TM_teachingType] dos Lutadores sobre [TM_randTopic_Might]</li>
+    <li>titleBasic->As Técnicas Ocultas de [TM_randTopic_Might]</li>
+    <li>titleBasic->As Técnicas Proibidas de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->A Sobrevivência de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->O [TM_teachingType] de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->Tornar-se [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->As Batalhas de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->As Batalhas de [ANYPAWN_nameIndef]: [TM_randAdjective_Might]</li>
+    <li>titleAuthoredNoSubject->As Estratégias de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O Legado de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_teachingType] [TM_randAdjective_Might] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_teachingType] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->A Obra — [TM_teachingType] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_teachingType] Marcial de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->A Herança de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->As Crônicas de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->Os Segredos de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredOneSubject->Perspectivas de [ANYPAWN_nameIndef] sobre [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject->[TM_bteachingType] de [ANYPAWN_nameIndef] sobre [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject->[TM_teachingType] [TM_randAdjective_Might] de [ANYPAWN_nameIndef] sobre [TM_randTopic_Might]</li>
+    <li>titleAuthoredOneSubject->[ANYPAWN_nameIndef] acerca de [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_teachingType] de [ANYPAWN_nameIndef] para [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Apontamentos de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Perspectivas de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Análise de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Abordagem de [ANYPAWN_nameIndef] a [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Descobertas de [ANYPAWN_nameIndef] em [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Reflexões de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Estudo de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Investigação de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Pesquisa de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_teachingType] de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_teachingType] [TM_randAdjective_Might] de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->[subjectsTuple]</li>
+    <li>titleBasicTwoSubjects->Lições sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Controlar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Guia do Guerreiro para [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Maestria em [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->A Arte Marcial de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Técnicas Avançadas em [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Despertar o Poder de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Guia Prático de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Explorar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Compreender [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Jornada por [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->O Caminho de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Perspectivas sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Desvendar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Segredos de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Dominar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Tratado do Guerreiro sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Tomo do Lutador sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Teorias Ancestrais sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Estudos do Guerreiro sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->[subject_tuple] dos Lutadores</li>
+    <li>titleBasicTwoSubjects->Os Segredos Ocultos de [subject_tuple]</li>
+    <li>subjectsTuple(has_subject_secondary==true,p=6)->[TM_randTopic_Might] e [TM_randTopic_Might]</li>
+    <li>subjectsTuple->[TM_randTopic_Might], [TM_randTopic_Might] e [TM_randTheme_Might]</li>
+    <li>subjectsTuple->[TM_randTopic_Might] e [TM_randTheme_Might]</li>
+  </TM_Namer_CombatTechniques.rulePack.rulesStrings>
+  <TM_Namer_Grimoire.rulePack.rulesStrings>
+    <li>title->[titleBasic]</li>
+    <li>title(p=2)->[titleAuthored]</li>
+    <li>title(p=2)->[titleAuthoredNoSubject]</li>
+    <li>title(length_subject_primary[less_than]20,p=4)->[titleAuthoredOneSubject]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)->[titleBasicTwoSubjects]</li>
+    <li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)->[titleAuthoredTwoSubjects]</li>
+    <li>titleBasic(p=6)->[TM_randTopic_Magic] [TM_randAdjective_Magic]</li>
+    <li>titleBasic(p=6)->[TM_randNoun_Magic] de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Lições de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Controlar [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] do Mago sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->Maestria em [TM_randTopic_Magic]</li>
+    <li>titleBasic->A Arte Mística de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Técnicas Avançadas em [TM_randTopic_Magic]</li>
+    <li>titleBasic->Despertar o Poder de [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] Prático de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Explorar [TM_randTopic_Magic]</li>
+    <li>titleBasic->Compreender [TM_randTopic_Magic]</li>
+    <li>titleBasic->Jornada por [TM_randTopic_Magic]</li>
+    <li>titleBasic->O Caminho de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Perspectivas sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->Desvendar [TM_randTopic_Magic]</li>
+    <li>titleBasic->Segredos de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Dominar [TM_randTopic_Magic]</li>
+    <li>titleBasic->Estudo Ancestral de [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] Arcano de [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] Astral de [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] do Feiticeiro sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] dos Magos sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] Ancestral de [TM_randTopic_Magic]</li>
+    <li>titleBasic->[TM_bookType] de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Teorias Ancestrais sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->Estudos Esotéricos sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->O [TM_bookType] das Bruxas sobre [TM_randTopic_Magic]</li>
+    <li>titleBasic->Os Segredos Ocultos de [TM_randTopic_Magic]</li>
+    <li>titleBasic->Os Mistérios Proibidos de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->O Livro de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->O [TM_bookType] de [ANYPAWN_nameIndef]</li>
+    <li>titleBasic->Os Segredos de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->Os Estudos de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->Os Estudos de [ANYPAWN_nameIndef]: [TM_randAdjective_Magic]</li>
+    <li>titleAuthoredNoSubject->As Reflexões de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O Legado de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_bookType] [TM_randAdjective_Magic] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_bookType] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->A Obra — [TM_bookType] de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->O [TM_bookType] Esotérico de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->A Herança de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->As Meditações de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->As Crônicas de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredNoSubject->Os Segredos de [ANYPAWN_nameIndef]</li>
+    <li>titleAuthoredOneSubject->Apontamentos de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->Perspectivas de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->Estudo de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->Investigação de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->[TM_bookType] de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->[TM_bookType] [TM_randAdjective_Magic] de [ANYPAWN_nameIndef] sobre [TM_randTopic_Magic]</li>
+    <li>titleAuthoredOneSubject->[ANYPAWN_nameIndef] acerca de [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_bookType] de [ANYPAWN_nameIndef] para [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Apontamentos de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Perspectivas de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Análise de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Abordagem de [ANYPAWN_nameIndef] a [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Descobertas de [ANYPAWN_nameIndef] em [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Reflexões de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Estudo de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Investigação de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->Pesquisa de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_bookType] de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleAuthoredOneSubject->[TM_bookType] [TM_randAdjective_Magic] de [ANYPAWN_nameIndef] sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->[subjectsTuple]</li>
+    <li>titleBasicTwoSubjects->Lições sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Controlar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Guia do Mago para [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Maestria em [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->A Arte Mística de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Técnicas Avançadas em [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Despertar o Poder de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Guia Prático de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Explorar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Compreender [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Jornada por [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->O Caminho de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Perspectivas sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Desvendar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Segredos de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Dominar [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Estudo Ancestral de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Compêndio Arcano de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Tratado do Feiticeiro sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Tomo do Mago sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Tomo Ancestral de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Grimório de [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Teorias Ancestrais sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->Estudos Esotéricos sobre [subject_tuple]</li>
+    <li>titleBasicTwoSubjects->[subject_tuple] das Bruxas</li>
+    <li>titleBasicTwoSubjects->Os Segredos Ocultos de [subject_tuple]</li>
+    <li>subjectsTuple(has_subject_secondary==true,p=6)->[TM_randTopic_Magic] e [TM_randTopic_Magic]</li>
+    <li>subjectsTuple->[TM_randTopic_Magic], [TM_randTopic_Magic] e [TM_randTheme_Magic]</li>
+    <li>subjectsTuple->[TM_randTopic_Magic] e [TM_randTheme_Magic]</li>
+  </TM_Namer_Grimoire.rulePack.rulesStrings>
+</LanguageData>

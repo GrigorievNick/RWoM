@@ -378,4 +378,71 @@ namespace TorannMagic.Alerts
             }
         }
     }
+
+    public class Alert_TMWorkshopUpdateAvailable : Alert
+    {
+        public AlertPriority ConfiguredPriority => defaultPriority;
+
+        public Alert_TMWorkshopUpdateAvailable()
+        {
+            // Strictly informational priority (no loud threat sound / no stinger).
+            defaultPriority = AlertPriority.Medium;
+        }
+
+        public override string GetLabel()
+            => ModOptions.TM_WorkshopUpdateMonitor.Tr("TM_WorkshopUpdate_AlertLabel", "RWoM update available");
+
+        public override TaggedString GetExplanation()
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine(ModOptions.TM_WorkshopUpdateMonitor.Tr(
+                "TM_WorkshopUpdate_AlertDescHeader",
+                "A newer Steam Workshop update is available for one or more active A RimWorld of Magic ecosystem mods:"));
+            sb.AppendLine();
+
+            var snapshot = ModOptions.TM_WorkshopUpdateMonitor.GetSnapshot();
+            for (int i = 0; i < snapshot.Count; i++)
+            {
+                var m = snapshot[i];
+                if (!m.IsActive || !m.UpdateAvailable) continue;
+                string curVer = !string.IsNullOrWhiteSpace(m.InstalledVersion) ? "v" + m.InstalledVersion : "1.7";
+                sb.AppendLine($"• {m.DisplayName}: {curVer} → {m.EffectiveAvailableLabel}");
+                if (m.Changelog != null && m.Changelog.Count > 0 && !string.IsNullOrWhiteSpace(m.Changelog[0].Note))
+                {
+                    sb.AppendLine($"  {m.Changelog[0].Note}");
+                }
+            }
+
+            sb.AppendLine();
+            sb.Append(ModOptions.TM_WorkshopUpdateMonitor.Tr(
+                "TM_WorkshopUpdate_AlertDescFooter",
+                "Click this alert to open the full changelog, view Steam Workshop Change Notes, or dismiss this notification."));
+            return sb.ToString();
+        }
+
+        protected override void OnClick()
+        {
+            ModOptions.Window_TMWorkshopUpdates.Open();
+        }
+
+        public override AlertReport GetReport()
+        {
+            try
+            {
+                if (Current.ProgramState != ProgramState.Playing)
+                    return AlertReport.Inactive;
+                if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.showWorkshopUpdateNotifications)
+                    return AlertReport.Inactive;
+
+                ModOptions.TM_WorkshopUpdateMonitor.NotifyPlayingCheck();
+                return ModOptions.TM_WorkshopUpdateMonitor.HasActionableUpdate
+                    ? AlertReport.Active
+                    : AlertReport.Inactive;
+            }
+            catch
+            {
+                return AlertReport.Inactive;
+            }
+        }
+    }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneGrowthVat.label>魔導培養槽</TM_ArcaneGrowthVat.label>
+  <TM_ArcaneGrowthVat.description>錬金液で満たされ、未加工マギサイトの力を注ぎ込まれた中世の魔導培養器です。電力を必要とせずに胚の妊娠育成や子供の成長促進を行えます。\n\n成長促進または育成中は、未加工マギサイトと栄養の両方を継続的に供給する必要があります。胚の育成には子供の成長促進の2倍の栄養を消費します。\n\n胚は9日間育成されると赤ん坊として誕生します。子供の成長促進は18歳まで可能です。培養槽で育った子供は通常よりもスキルが低くなり、獲得する情熱も少なくなります。</TM_ArcaneGrowthVat.description>
+</LanguageData>

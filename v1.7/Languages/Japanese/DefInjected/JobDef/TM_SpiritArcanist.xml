@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritBlink.reportString>宿主を介してブリンクを発動している。</TM_SpiritBlink.reportString>
+  <TM_SpiritBlink_I.reportString>宿主を介してブリンクを発動している。</TM_SpiritBlink_I.reportString>
+  <TM_SpiritBlink_II.reportString>宿主を介してブリンクを発動している。</TM_SpiritBlink_II.reportString>
+  <TM_SpiritBlink_III.reportString>宿主を介してブリンクを発動している。</TM_SpiritBlink_III.reportString>
+  <TM_SpiritSummon.reportString>宿主を介して対象を呼び寄せている。</TM_SpiritSummon.reportString>
+  <TM_SpiritSummon_I.reportString>宿主を介して対象を呼び寄せている。</TM_SpiritSummon_I.reportString>
+  <TM_SpiritSummon_II.reportString>宿主を介して対象を呼び寄せている。</TM_SpiritSummon_II.reportString>
+  <TM_SpiritSummon_III.reportString>宿主を介して対象を呼び寄せている。</TM_SpiritSummon_III.reportString>
+  <TM_SpiritMagicMissile.reportString>宿主を介してマジックミサイルを詠唱している。</TM_SpiritMagicMissile.reportString>
+  <TM_SpiritMagicMissile_I.reportString>宿主を介してマジックミサイルを詠唱している。</TM_SpiritMagicMissile_I.reportString>
+  <TM_SpiritMagicMissile_II.reportString>宿主を介してマジックミサイルを詠唱している。</TM_SpiritMagicMissile_II.reportString>
+  <TM_SpiritMagicMissile_III.reportString>宿主を介してマジックミサイルを詠唱している。</TM_SpiritMagicMissile_III.reportString>
+  <TM_SpiritTeleport.reportString>宿主を介して転移ポータルを開いている。</TM_SpiritTeleport.reportString>
+  <TM_SpiritFoldReality.reportString>宿主を介して現実を折り畳んでいる。</TM_SpiritFoldReality.reportString>
+</LanguageData>

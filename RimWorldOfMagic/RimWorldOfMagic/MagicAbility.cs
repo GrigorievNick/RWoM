@@ -139,7 +139,10 @@ namespace TorannMagic
             int maxCastingTicks = Compatibility.AbilityTiming.MaxCastingTicks(this);
             if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)// for AI
             {
-                this.CooldownTicksLeft = Mathf.RoundToInt(maxCastingTicks/2f);
+                float aiFactor = Compatibility.AbilityTiming.IsCombatAbility(this.magicDef) && Compatibility.AbilityTiming.CombatCooldownMultiplier < 0.75f
+                    ? 0.78f
+                    : 0.50f;
+                this.CooldownTicksLeft = Mathf.Max(60, Mathf.RoundToInt(maxCastingTicks * aiFactor));
             }
             else
             {
@@ -252,7 +255,17 @@ namespace TorannMagic
                     : magicDef.requiredHediff != null ? ActualHediffCost(magicDef, this.MagicUser)
                     : magicDef.requiredNeed != null ? ActualNeedCost(magicDef, this.MagicUser)
                     : (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost);
-                CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, CoreBridge.ResolveAbilityTarget(this, this.Pawn), castResId, castResCost);
+                LocalTargetInfo castTarget = CoreBridge.ResolveAbilityTarget(this, this.Pawn);
+                CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, castTarget, castResId, castResCost);
+                if (body != null && body.Spawned && body.Map != null)
+                {
+                    float aetherRippleCost = magicDef != null && magicDef.manaCost > 0f
+                        ? (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost)
+                        : Mathf.Clamp(castResCost * 0.01f, 0.08f, 0.65f);
+                    AetherFlow.MapComponent_AetherFlow.For(body.Map)?.RecordSpellCastRipple(
+                        body, castTarget.IsValid ? castTarget.Cell : body.Position, aetherRippleCost, this.magicDef);
+                    AetherFlow.AetherTacticalCombatUtility.NotifyMageSpellCastInPocket(body, this.magicDef);
+                }
                 if(magicDef.chainedAbility != null)
                 {
                     if (magicDef.chainedAbilityTraitRequirements != null && magicDef.chainedAbilityTraitRequirements.Count > 0)
@@ -522,6 +535,11 @@ namespace TorannMagic
             bool result;
             if (flag)
             {
+                if (AetherFlow.AetherTacticalCombatUtility.BlocksSpellCast(base.Pawn, this, out string aetherBlockReason))
+                {
+                    reason = aetherBlockReason;
+                    return false;
+                }
                 reason = "";
                 TMAbilityDef tmAbilityDef;
                 bool flag1 = base.Def != null && (tmAbilityDef = (base.Def as TMAbilityDef)) != null;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>miasma necrótico</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>Esencia de muerte verde ceniza exhalada por cadáveres en descomposición y magia nigromántica. Cura a los no-muertos, enfría a los vivos y se aniquila al chocar con la Gracia de Ánima.</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>éter salvaje</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>Residuo arcano violeta volátil dejado por tormentas de maná y conjuros pesados. Potencia el maná, pero provoca sobrecarga arcana tras una exposición prolongada.</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>gracia de ánima</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>Esencia vital turquesa-dorada irradiada por árboles de Ánima, árboles del conocimiento y esculturas de madera de maná. Calma la mente, potencia el maná y purifica el miasma necrótico.</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>bruma del vacío</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>Densa bruma carmesí que emana de anomalías del Vacío, portales demoníacos y magia de sangre o sombras. Fortalece a los magos oscuros e inquieta a los demás.</TM_Impurity_VoidHaze.description>
+</LanguageData>

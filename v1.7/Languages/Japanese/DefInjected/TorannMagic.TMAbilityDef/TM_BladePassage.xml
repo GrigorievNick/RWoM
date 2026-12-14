@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BladePassage.label>閃刃歩</TM_BladePassage.label>
+  <TM_BladePassage.description>6/8/10セル以内の敵へ向かって障害物のない直線を駆け抜け、近接武器ダメージの90%で一撃を与える。対象の隣に空いている着地セルが必要。消費スタミナ：20%。クールダウン：30秒。基本硬直：1秒。</TM_BladePassage.description>
+</LanguageData>

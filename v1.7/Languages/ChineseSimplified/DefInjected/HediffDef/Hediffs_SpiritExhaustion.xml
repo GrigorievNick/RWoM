@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>灵能枯竭</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>灵体抽干了此生物的精力。在一天内移动能力与意识降低30%。若在恢复前再次被汲取，将陷入长期昏迷。</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>灵能枯竭昏迷</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>在恢复前再次遭到灵体汲取，此生物将陷入长达30天的昏迷。</TM_SpiritExhaustionComa.description>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>霊力が不足しています（必要量: {0}）。</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>対象が精神崩壊を起こしている必要があります。</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0}は{1}に穏やかな夢を分かち合い、精神崩壊を鎮めました。</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0}は癒やしの霊気を{1}へと注ぎ込みました。</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>{0}の幽玄なる気配に怯えた。</TM_SpiritAspectHauntReason>
+</LanguageData>

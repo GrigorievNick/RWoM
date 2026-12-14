@@ -13,6 +13,11 @@ namespace RWoM.RegressionTests;
 
 internal static class BladePassageTests
 {
+    private sealed class ModdedMeleeVerbStub : Verb_MeleeAttack
+    {
+        protected override DamageWorker.DamageResult ApplyMeleeDamageToTarget(LocalTargetInfo target) => new();
+    }
+
     private static int hits, teleports;
     private static float amount;
     private static Thing? recipient;
@@ -87,26 +92,61 @@ internal static class BladePassageTests
             var verb=new Verb_BladePassage{caster=actor,verbProps=new VerbProperties_Ability{range=6}};
             var cast=typeof(Verb_BladePassage).GetMethod("TryCastShot",BindingFlags.Instance|BindingFlags.NonPublic)!;
             bool Fire(){Set(verb,"currentTarget",new LocalTargetInfo(target));return (bool)cast.Invoke(verb,null)!;}
+            var explain=typeof(Verb_BladePassage).GetMethod("ExplainRefusal",BindingFlags.Static|BindingFlags.NonPublic)!;
+            string RefusalKey(LocalTargetInfo lti)
+            {
+                object?[] eArgs=[actor,actor,origin,lti,null,null];
+                explain.Invoke(null,eArgs);
+                return (string)eArgs[4]!;
+            }
             hits=teleports=0;
             actor.equipment=new Pawn_EquipmentTracker(actor);
             Check.Equal(false,Fire(),"cannot use unarmed");
+            Check.Equal("MustHaveMeleeWeapon",RefusalKey(target),"unarmed refusal hint");
             actor.equipment.AddEquipment(weapon);
+            Check.Equal("TM_BladePassage_NeedTargetPawn",RefusalKey(new LocalTargetInfo(origin+IntVec3.East*3)),"empty cell refusal hint");
             Set(target,"positionInt",origin+IntVec3.East*7);
             Check.Equal(false,Fire(),"cannot exceed six cells");
+            Check.Equal("TM_OutOfRange",RefusalKey(target),"out-of-range refusal hint");
             Set(target,"positionInt",origin+IntVec3.East);Check.Equal(false,Fire(),"no passage in place");
+            Check.Equal("TM_BladePassage_TooClose",RefusalKey(target),"adjacent melee refusal hint");
             Set(target,"positionInt",origin+IntVec3.East*6);
-            Set(target,"factionInt",actor.Faction);Check.Equal(false,Fire(),"ally rejected");Set(target,"factionInt",hostile);
+            Set(target,"factionInt",actor.Faction);Check.Equal(false,Fire(),"ally rejected");
+            Check.Equal("TM_BladePassage_TargetNotHostile",RefusalKey(target),"non-hostile refusal hint");
+            Set(target,"factionInt",hostile);
             var door=new Building_Door{def=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef))};
             door.def.size=new IntVec2(1,1);door.def.building=new BuildingProperties();door.def.fillPercent=1;
             Set(door,"positionInt",origin+IntVec3.East*2);Set(door,"mapIndexOrState",(sbyte)index);map.edificeGrid.Register(door);
-            Check.Equal(false,Fire(),"closed door blocks cast");map.edificeGrid.DeRegister(door);
-            Set(door,"positionInt",origin+IntVec3.East);map.edificeGrid.Register(door);
+            Check.Equal(false,Fire(),"closed door blocks cast");
+            Check.Equal("TM_BladePassage_ClosedDoor",RefusalKey(target),"closed door refusal hint");
+            map.edificeGrid.DeRegister(door);
+            var wallA = new Building {def=door.def};
+            Set(wallA,"positionInt",origin+IntVec3.East);Set(wallA,"mapIndexOrState",(sbyte)index);map.edificeGrid.Register(wallA);
             var corner = new Building {def=door.def};
             Set(corner,"positionInt",origin+IntVec3.North);Set(corner,"mapIndexOrState",(sbyte)index);map.edificeGrid.Register(corner);
             Set(target,"positionInt",origin+IntVec3.East*3+IntVec3.North*3);
             Check.Equal(false,Fire(),"two solid corner cells block diagonal passage");
-            map.edificeGrid.DeRegister(door);map.edificeGrid.DeRegister(corner);
+            Check.Equal("TM_BladePassage_PathBlockedObstacle",RefusalKey(target),"wall corner refusal hint");
+            map.edificeGrid.DeRegister(wallA);map.edificeGrid.DeRegister(corner);
             Set(target,"positionInt",origin+IntVec3.East*6);
+
+            var laneBlocker=PawnWithComps(false,false).pawn;laneBlocker.kindDef=new PawnKindDef{race=laneBlocker.def};
+            laneBlocker.thingIDNumber=7591;laneBlocker.def.size=IntVec2.One;
+            Set(laneBlocker,"mapIndexOrState",(sbyte)index);Set(laneBlocker,"positionInt",origin+IntVec3.East*3);
+            map.thingGrid.Register(laneBlocker);
+            Check.Equal(false,Fire(),"pawn in dash lane blocks cast");
+            Check.Equal("TM_BladePassage_PathBlockedPawn",RefusalKey(target),"pawn in lane refusal hint");
+            map.thingGrid.Deregister(laneBlocker);
+
+            var sandbagDef=(ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            sandbagDef.defName="TestSandbags";sandbagDef.label="sandbags";sandbagDef.size=IntVec2.One;
+            sandbagDef.category=ThingCategory.Building;sandbagDef.passability=Traversability.PassThroughOnly;
+            var sandbag=new Building{def=sandbagDef,thingIDNumber=7592};
+            Set(sandbag,"mapIndexOrState",(sbyte)index);Set(sandbag,"positionInt",origin+IntVec3.East*5);
+            map.thingGrid.Register(sandbag);
+            Check.Equal(false,Fire(),"cover on landing tile blocks cast");
+            Check.Equal("TM_BladePassage_LandingBlockedThing",RefusalKey(target),"cover on landing tile refusal hint");
+            map.thingGrid.Deregister(sandbag);
             Check.Equal(origin,actor.Position,"refusals preserve position");
             Check.Equal(oldCount,(int)countField.GetValue(path)!,"refusals cannot train");
             Patch(typeof(Thing).GetMethod("DirtyMapMesh",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public)!,nameof(SkipDrawing));
@@ -117,6 +157,22 @@ internal static class BladePassageTests
             Check.Same(weapon,actor.equipment.Primary,"equipped weapon");Check.Equal(true,weaponDef.IsMeleeWeapon,"melee weapon");
             var flags=BindingFlags.Static|BindingFlags.NonPublic;
             Check.NotNull(typeof(Verb_BladePassage).GetMethod("Strike",flags)!.Invoke(null,[actor]),"fixture supplies melee damage verb");
+
+            var moddedVerb=new ModdedMeleeVerbStub{caster=actor,verbTracker=eq.verbTracker,verbProps=new VerbProperties{verbClass=typeof(ModdedMeleeVerbStub)},tool=tool};
+            Set(eq.verbTracker,"verbs",new List<Verb>{moddedVerb});
+            Check.Same(moddedVerb,typeof(Verb_BladePassage).GetMethod("Strike",flags)!.Invoke(null,[actor]),"Strike accepts non-Verb_MeleeAttackDamage Verb_MeleeAttack subclass");
+            Check.Equal(true,verb.CanHitTargetFrom(origin,target),"CanHitTargetFrom succeeds with modded Verb_MeleeAttack");
+            object?[] buildArgs=[actor,0.9f,default(DamageInfo)];
+            Check.Equal(true,(bool)typeof(Verb_BladePassage).GetMethod("TryBuildStrikeDamage",flags)!.Invoke(null,buildArgs)!,"TryBuildStrikeDamage succeeds with modded Verb_MeleeAttack");
+            Check.Equal(18f,((DamageInfo)buildArgs[2]!).Amount,"modded Verb_MeleeAttack preserves 90% weapon damage");
+
+            Set(eq.verbTracker,"verbs",new List<Verb>());
+            Check.Equal(true,(bool)typeof(Verb_BladePassage).GetMethod("HasMeleeWeapon",flags)!.Invoke(null,[actor])!,"HasMeleeWeapon accepts verb-less non-ranged primary weapon matching BladeSpin");
+            Check.Equal(true,verb.CanHitTargetFrom(origin,target),"CanHitTargetFrom succeeds with verb-less primary melee weapon");
+            object?[] fallbackArgs=[actor,0.9f,default(DamageInfo)];
+            Check.Equal(true,(bool)typeof(Verb_BladePassage).GetMethod("TryBuildStrikeDamage",flags)!.Invoke(null,fallbackArgs)!,"TryBuildStrikeDamage falls back to tool/weapon power");
+            Check.Equal(18f,((DamageInfo)fallbackArgs[2]!).Amount,"tool fallback preserves 90% weapon damage");
+            Set(eq.verbTracker,"verbs",new List<Verb>{melee});
             var args=new object[]{actor,origin,target,IntVec3.Invalid};
             Check.Equal(true,(bool)typeof(Verb_BladePassage).GetMethod("Landing",flags)!.Invoke(null,args)!,
                 $"landing (hostile {target.HostileTo(actor)}, fog {target.Position.Fogged(map)}, LoS {GenSight.LineOfSight(origin,target.Position,map)}, stand {(target.Position-IntVec3.East).StandableBy(map,actor)})");

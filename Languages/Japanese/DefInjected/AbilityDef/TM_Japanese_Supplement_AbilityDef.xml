@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Start_ElementalDefenders.description>異次元との繋がりを開き、そこに棲むエレメンタルを引き寄せてコロニーを防衛させる。効果は約4時間持続する。</TM_Start_ElementalDefenders.description>
+  <TM_Start_ElementalDefenders.label>エレメンタルの守護者</TM_Start_ElementalDefenders.label>
+  <TM_Start_ManaStorm.description>一時的なマナのポケットを生成し、ほぼ即座に解放する。ポケットを満たそうとしたマナが急激に拡散を強いられることで激しいマナの乱流が生じ、「マナストーム」と呼ばれる現象を引き起こす。マナストームの間はマナが急激に拡散しようとするため、この間にマナを引き出そうとする者は深刻なダメージを受けるおそれがある。一方で反動の危険を冒す覚悟がある者にとっては、通常より容易にマナを引き出せる状態ともなる。マナストームは6〜40時間持続する。</TM_Start_ManaStorm.description>
+  <TM_Start_ManaStorm.label>マナストーム</TM_Start_ManaStorm.label>
+</LanguageData>

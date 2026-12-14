@@ -1,0 +1,2155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== 1. Aether Impurities (4 Dissolved Channels) ==================== -->
+
+  <TorannMagic.AetherFlow.TMAetherImpurityDef>
+    <defName>TM_Impurity_NecroticMiasma</defName>
+    <label>necrotic miasma</label>
+    <description>Cold emerald-ash death essence exhaled by rotting corpses and necromantic spells. Drifts along viscous aether currents, mending undead injuries and accelerating Necromancer recovery while chilling living mortals. Mutually annihilates on contact with Anima Grace.</description>
+    <slotIndex>0</slotIndex>
+    <overlayColor>(0.26, 0.82, 0.52, 0.65)</overlayColor>
+    <streamlineColor>(0.42, 0.95, 0.64, 0.88)</streamlineColor>
+    <annihilatesWithDefName>TM_Impurity_AnimaGrace</annihilatesWithDefName>
+    <annihilationRate>0.42</annihilationRate>
+    <decayPerStep>0.0035</decayPerStep>
+    <viscosityFactor>1.15</viscosityFactor>
+    <harmfulFilterable>true</harmfulFilterable>
+    <minExposureDensity>0.20</minExposureDensity>
+    <severityPerInterval>0.045</severityPerInterval>
+    <livingExposureHediff>TM_AetherNecroticChillHD</livingExposureHediff>
+    <healsUndead>true</healsUndead>
+  </TorannMagic.AetherFlow.TMAetherImpurityDef>
+
+  <TorannMagic.AetherFlow.TMAetherImpurityDef>
+    <defName>TM_Impurity_WildSurge</defName>
+    <label>wild aether</label>
+    <description>Volatile violet-magenta arcane fallout left behind by Mana Storms, heavy destructive spellfire, and Mana Crucible exhaust. Accelerates mana recovery and spell potency, but prolonged exposure induces dangerous Arcane Overload.</description>
+    <slotIndex>1</slotIndex>
+    <overlayColor>(0.82, 0.32, 1.00, 0.68)</overlayColor>
+    <streamlineColor>(0.92, 0.56, 1.00, 0.92)</streamlineColor>
+    <decayPerStep>0.0050</decayPerStep>
+    <viscosityFactor>0.85</viscosityFactor>
+    <harmfulFilterable>true</harmfulFilterable>
+    <minExposureDensity>0.25</minExposureDensity>
+    <severityPerInterval>0.060</severityPerInterval>
+    <livingExposureHediff>TM_AetherOverloadHD</livingExposureHediff>
+    <arcaneDmgBonusAtFull>0.35</arcaneDmgBonusAtFull>
+    <manaRegenBonusAtFull>0.25</manaRegenBonusAtFull>
+    <volatileOverload>true</volatileOverload>
+  </TorannMagic.AetherFlow.TMAetherImpurityDef>
+
+  <TorannMagic.AetherFlow.TMAetherImpurityDef>
+    <defName>TM_Impurity_AnimaGrace</defName>
+    <label>anima grace</label>
+    <description>Luminous teal-golden life essence radiated by Anima Trees, Trees of Knowledge, Pomana bushes, and Mana-Wood sculptures. Soothes living minds, boosts mana recovery, and purifies Necrotic Miasma and Void Haze on contact.</description>
+    <slotIndex>2</slotIndex>
+    <overlayColor>(0.35, 0.92, 0.84, 0.60)</overlayColor>
+    <streamlineColor>(0.62, 1.00, 0.92, 0.90)</streamlineColor>
+    <annihilatesWithDefName>TM_Impurity_NecroticMiasma</annihilatesWithDefName>
+    <annihilationRate>0.42</annihilationRate>
+    <decayPerStep>0.0040</decayPerStep>
+    <viscosityFactor>1.00</viscosityFactor>
+    <harmfulFilterable>false</harmfulFilterable>
+    <minExposureDensity>0.18</minExposureDensity>
+    <severityPerInterval>0.060</severityPerInterval>
+    <livingExposureHediff>TM_AetherAnimaGraceHD</livingExposureHediff>
+    <manaRegenBonusAtFull>0.22</manaRegenBonusAtFull>
+    <blessesNatureAndHealing>true</blessesNatureAndHealing>
+  </TorannMagic.AetherFlow.TMAetherImpurityDef>
+
+  <TorannMagic.AetherFlow.TMAetherImpurityDef>
+    <defName>TM_Impurity_VoidHaze</defName>
+    <label>void haze</label>
+    <description>Heavy crimson-violet miasma seeping from Void anomalies, demonic portals, and dark blood or shadow rituals. Empowers dark-discipline casters while unsettling uninitiated minds with creeping dread.</description>
+    <slotIndex>3</slotIndex>
+    <overlayColor>(0.80, 0.18, 0.32, 0.66)</overlayColor>
+    <streamlineColor>(0.96, 0.34, 0.48, 0.90)</streamlineColor>
+    <decayPerStep>0.0038</decayPerStep>
+    <viscosityFactor>1.20</viscosityFactor>
+    <harmfulFilterable>true</harmfulFilterable>
+    <minExposureDensity>0.22</minExposureDensity>
+    <severityPerInterval>0.045</severityPerInterval>
+    <livingExposureHediff>TM_AetherVoidDreadHD</livingExposureHediff>
+    <arcaneDmgBonusAtFull>0.25</arcaneDmgBonusAtFull>
+    <empowersDarkDisciplines>true</empowersDarkDisciplines>
+  </TorannMagic.AetherFlow.TMAetherImpurityDef>
+
+  <!-- ==================== 2. Aether Exposure & Crucible Hediffs / Thoughts ==================== -->
+
+  <HediffDef>
+    <defName>TM_AetherOverloadHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>arcane overload</label>
+    <description>Oversaturation of dense or volatile wild aether coursing through the body's nervous system. Mild saturation sharpens spellwork at the cost of buzzing headaches, while extreme pressure disrupts coordination.</description>
+    <defaultLabelColor>(0.88, 0.44, 1.00)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.6</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>tingling</label>
+        <minSeverity>0.05</minSeverity>
+        <painOffset>0.03</painOffset>
+      </li>
+      <li>
+        <label>saturated</label>
+        <minSeverity>0.40</minSeverity>
+        <painOffset>0.09</painOffset>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>overcharged</label>
+        <minSeverity>0.75</minSeverity>
+        <painOffset>0.18</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.12</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AetherSilenceHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>aether silence</label>
+    <description>Blessed relief inside an anti-magic vacuum chamber shielded from ambient mana currents. For individuals suffering from Mana Allergy, the absence of background arcane pressure brings profound calm and clarity.</description>
+    <defaultLabelColor>(0.52, 0.84, 0.98)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.25</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-2.4</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>soothed</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>TM_AetherSilenceTD</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>TM_AetherSilenceHD</hediff>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <li>
+        <label>anti-magic sanctuary</label>
+        <description>Finally, quiet! My skin isn't crawling with stray mana currents in this shielded room.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>TM_AetherNecroticChillHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>necrotic miasma chill</label>
+    <description>Bone-numbing chill caused by breathing stagnant necrotic miasma drifting from corpses or death magic. Can be blocked with Filtering Walls or purified by Anima Grace.</description>
+    <defaultLabelColor>(0.42, 0.86, 0.58)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.8</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>chilled</label>
+        <minSeverity>0.05</minSeverity>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.05</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>numbed</label>
+        <minSeverity>0.45</minSeverity>
+        <painOffset>0.06</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AetherAnimaGraceHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>anima grace</label>
+    <description>Gentle harmonic warmth absorbed from Anima Grace currents flowing from sacred trees or Mana-Wood sculptures. Accelerates natural healing and steadies the spirit.</description>
+    <defaultLabelColor>(0.45, 0.96, 0.86)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.10</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-2.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>harmonized</label>
+        <naturalHealingFactor>1.18</naturalHealingFactor>
+        <statOffsets>
+          <ImmunityGainSpeed>0.06</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>TM_AetherAnimaGraceTD</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>TM_AetherAnimaGraceHD</hediff>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <li>
+        <label>anima grace</label>
+        <description>A warm, living hum hangs in the air here, like standing beside an ancient sacred grove.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <HediffDef>
+    <defName>TM_AetherVoidDreadHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>void haze dread</label>
+    <description>Oppressive whispers carried on crimson void haze. Dark-discipline casters shrug off the haze, while uninitiated colonists suffer unease and shaken focus.</description>
+    <defaultLabelColor>(0.88, 0.28, 0.42)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.05</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.8</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>uneasy</label>
+        <minSeverity>0.05</minSeverity>
+        <statOffsets>
+          <MentalBreakThreshold>0.04</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <label>haunted</label>
+        <minSeverity>0.45</minSeverity>
+        <statOffsets>
+          <MentalBreakThreshold>0.10</MentalBreakThreshold>
+        </statOffsets>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.06</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 12-1 Anima Crucible Workshop Comfort Aura (+6 Mood & +25% Healing) -->
+  <HediffDef>
+    <defName>TM_CrucibleAnimaAuraHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>anima crucible warmth</label>
+    <description>Soothing workshop aura radiated by a Mana Crucible burning an Anima Grace crystal. Relieves fatigue, accelerates wound recovery, and uplifts artisans at work.</description>
+    <defaultLabelColor>(0.48, 0.98, 0.88)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.35</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-3.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>inspired</label>
+        <naturalHealingFactor>1.25</naturalHealingFactor>
+        <statOffsets>
+          <ImmunityGainSpeed>0.08</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>TM_CrucibleAnimaAuraTD</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>TM_CrucibleAnimaAuraHD</hediff>
+    <validWhileDespawned>false</validWhileDespawned>
+    <stages>
+      <li>
+        <label>anima crucible warmth</label>
+        <description>Working beside the Anima-fueled Mana Crucible feels peaceful and invigorating.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ==================== 3. KeyBinding & Research ==================== -->
+
+  <KeyBindingDef>
+    <defName>TM_Key_ToggleAetherOverlay</defName>
+    <category>GameMapCamera</category>
+    <label>toggle mana flow overlay</label>
+    <defaultKeyCodeA>None</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <ResearchProjectDef>
+    <defName>TM_AetherEngineering</defName>
+    <label>aether engineering</label>
+    <tab>TMagic</tab>
+    <description>Combines electrical power with arcane mana storage to build Selective Aether Pumps, Pump Conduits and Outlets, the 72-hour Aether Astrolabe scanner, the cryogenic Aether Crystallizer, the Mana Crucible workshop accelerator, crystal-charged mortar shells, non-lethal Necrotic and Void Aether Silence Grenades, the Non-Mage Modular Aether Belt, the Field Aether Suppressor, and the piped Aether Arc Turret.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>2.0</researchViewX>
+    <researchViewY>0.5</researchViewY>
+    <prerequisites>
+      <li>Electricity</li>
+      <li>TM_ManaStorage</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <!-- ==================== 4. Legacy Save-Compatible Prototypes ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ArcaneDuct</defName>
+    <label>arcane duct</label>
+    <description>Sub-floor magicyte rune conduit that channels viscous aether currents through walls while preserving room insulation.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ArcaneDuct</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ArcaneDuct</uiIconPath>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>65</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+      <RawMagicyte>2</RawMagicyte>
+    </costList>
+    <building>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <clearBuildingArea>false</clearBuildingArea>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherGrate</defName>
+    <label>aether filter grate</label>
+    <description>Wall-mounted arcane lattice that lets viscous mana currents pass while filtering harmful miasmas.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherGrate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherGrate</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <blockLight>true</blockLight>
+    <holdsRoof>true</holdsRoof>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>450</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <RawMagicyte>8</RawMagicyte>
+    </costList>
+    <building>
+      <canPlaceOverWall>true</canPlaceOverWall>
+      <isAirtight>true</isAirtight>
+    </building>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherGrate" />
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 5. Vanilla-Style Aether Walls (#1, #2, #3) ==================== -->
+
+  <ThingDef ParentName="BuildingBase" Name="TM_AetherWallBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <replaceTags>
+      <li>Wall</li>
+    </replaceTags>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <drawStyleCategory>Walls</drawStyleCategory>
+    <tickerType>Never</tickerType>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <useStuffTerrainAffordance>true</useStuffTerrainAffordance>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <holdsRoof>true</holdsRoof>
+    <designationCategory>TM_RWoM</designationCategory>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <blockLight>true</blockLight>
+    <canOverlapZones>false</canOverlapZones>
+    <fertility>0</fertility>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <building>
+      <paintable>true</paintable>
+      <isInert>true</isInert>
+      <isWall>true</isWall>
+      <isPlaceOverableWall>true</isPlaceOverableWall>
+      <ai_chillDestination>false</ai_chillDestination>
+      <supportsWallAttachments>true</supportsWallAttachments>
+      <isAirtight>true</isAirtight>
+      <blueprintGraphicData>
+        <texPath>Buildings/AetherFlow/AetherWall_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <researchPrerequisites>
+      <li>TM_ArcaneConstruction</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #1 Conducting Wall (1:A3) -->
+  <ThingDef ParentName="TM_AetherWallBase">
+    <defName>TM_AetherConductingWall</defName>
+    <label>aether conducting wall</label>
+    <description>Reinforced wall fitted with dual magicyte-lined vent cassettes and an upper conductive busbar. Holds up roofs and seals room temperature against weather and raiders while allowing ambient mana currents to pass freely through the wall.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConductingWall_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <linkType>CornerFiller</linkType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <linkFlags>
+        <li>Wall</li>
+        <li>Rock</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+        <edgeTop>Damage/Edge</edgeTop>
+        <edgeBot>Damage/Edge</edgeBot>
+        <edgeLeft>Damage/Edge</edgeLeft>
+        <edgeRight>Damage/Edge</edgeRight>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConductingWall_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <WorkToBuild>220</WorkToBuild>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costStuffCount>5</costStuffCount>
+    <costList>
+      <RawMagicyte>2</RawMagicyte>
+    </costList>
+  </ThingDef>
+
+  <!-- #2 Blocking Faraday Wall (2:D2) -->
+  <ThingDef ParentName="TM_AetherWallBase">
+    <defName>TM_AetherBlockingWall</defName>
+    <label>aether blocking wall</label>
+    <description>Heavy wall clad in a grounded copper Faraday mesh shield. Completely blocks 100% of mana and miasma flow (0% permeability), making it ideal for isolating Mana Crucible exhaust rooms, necrotic chambers, and anti-magic vaults.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherBlockingWall_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <linkType>CornerFiller</linkType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <linkFlags>
+        <li>Wall</li>
+        <li>Rock</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+        <edgeTop>Damage/Edge</edgeTop>
+        <edgeBot>Damage/Edge</edgeBot>
+        <edgeLeft>Damage/Edge</edgeLeft>
+        <edgeRight>Damage/Edge</edgeRight>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherBlockingWall_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>580</MaxHitPoints>
+      <WorkToBuild>280</WorkToBuild>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <costStuffCount>5</costStuffCount>
+    <costList>
+      <Steel>4</Steel>
+    </costList>
+  </ThingDef>
+
+  <!-- #3 Filtering Honeycomb Wall (3:C2) -->
+  <ThingDef ParentName="TM_AetherWallBase">
+    <defName>TM_AetherFilteringWall</defName>
+    <label>aether filtering wall</label>
+    <description>Wall equipped with a continuous charcoal-magicyte honeycomb membrane cassette. Allows normal pure mana currents to flow freely into the base while blocking 100% of dissolved impurities and miasmas.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFilteringWall_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <linkType>CornerFiller</linkType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <linkFlags>
+        <li>Wall</li>
+        <li>Rock</li>
+      </linkFlags>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+        <edgeTop>Damage/Edge</edgeTop>
+        <edgeBot>Damage/Edge</edgeBot>
+        <edgeLeft>Damage/Edge</edgeLeft>
+        <edgeRight>Damage/Edge</edgeRight>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherFilteringWall_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>380</MaxHitPoints>
+      <WorkToBuild>340</WorkToBuild>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costStuffCount>5</costStuffCount>
+    <costList>
+      <Steel>5</Steel>
+      <RawMagicyte>4</RawMagicyte>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
+  <!-- ==================== 6. Pressurized Pump, Conduit, Outlet, Reservoir, Astrolabe, Crystallizer & Crucible ==================== -->
+
+  <!-- #4 Selective Pump (4:B) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherPump</defName>
+    <label>selective aether pump</label>
+    <description>Twin-flask selective siphon compressor. Lets you choose exactly which fraction to extract from the surrounding room air — Pure Mana, All Impurities, or a specific miasma such as Wild Aether exhaust — and pumps it through connected Aether Conduits to Crystallizers, Reservoirs, or Pump Outlets.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherPump</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <shadowData>
+        <volume>(0.7, 0.6, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherPump</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1100</WorkToBuild>
+      <Mass>16</Mass>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <RawMagicyte>12</RawMagicyte>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
+        <transferRatePerStep>0.22</transferRatePerStep>
+        <maxTargetDensity>2.45</maxTargetDensity>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #5 Pump Conduit (5:A) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherConduit</defName>
+    <label>aether pump conduit</label>
+    <description>Insulated steel-and-magicyte pipeline modeled after standard colony conduits. Runs cleanly beneath walls, doors, and floors, routing mana or miasmas drawn by Selective Pumps directly to Reservoirs, Crystallizers, and Pump Outlets.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConduit_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <linkType>Transmitter</linkType>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <damageData>
+        <rect>(0,0.35,1,0.3)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConduit_MenuIcon</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canLandGravshipOn>true</canLandGravshipOn>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData>
+        <texPath>Buildings/AetherFlow/AetherConduit_Blueprint_Atlas</texPath>
+      </blueprintGraphicData>
+    </building>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>Conduits</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>45</WorkToBuild>
+      <Flammability>0.1</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <costList>
+      <Steel>2</Steel>
+      <RawMagicyte>1</RawMagicyte>
+    </costList>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <clearBuildingArea>false</clearBuildingArea>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #6 Pump Outlet (6:C) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherOutlet</defName>
+    <label>aether pump outlet</label>
+    <description>Slotted diffuser bollard with a manual shutoff handwheel. Releases mana or scrubbed miasmas arriving through an Aether Conduit network into the surrounding air — useful for pressurizing mage sanctums or venting Mana Crucible exhaust outdoors.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherOutlet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <shadowData>
+        <volume>(0.4, 0.6, 0.4)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherOutlet</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>450</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>0.05</Flammability>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <RawMagicyte>4</RawMagicyte>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherOutlet">
+        <maxDischargePerStep>1.60</maxDischargePerStep>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #7 Aether Reservoir (7:D) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherReservoir</defName>
+    <label>aether reservoir</label>
+    <description>Spherical high-pressure storage vessel mounted in a structural steel cradle. Stores pure mana or a single captured miasma fraction from connected Aether Conduits (or ambient room surges) and feeds Crystallizers or Pump Outlets on demand.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherReservoir</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <shadowData>
+        <volume>(0.7, 0.8, 0.7)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherReservoir</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>22</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <RawMagicyte>20</RawMagicyte>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ManaStorage</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherReservoir">
+        <maxStoredAether>150</maxStoredAether>
+        <transferPerStep>0.35</transferPerStep>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #8 Aether Astrolabe / Leyline Scanner (8:C) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherAstrolabe</defName>
+    <label>aether astrolabe</label>
+    <description>Glass-domed gyroscopic leyline barometer with precision pressure gauges. Unlocks the 72-hour Leyline &amp; Aether Front forecast slider on the World Map and displays 24h and 48h mana weather forecasts for the colony.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherAstrolabe</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.4, 0.9, 1.4)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherAstrolabe</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.1</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <RawMagicyte>25</RawMagicyte>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <Gold>2</Gold>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>150</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherAstrolabe" />
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #9 Mana & Miasma Crystallizer (9:C) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherCrystallizer</defName>
+    <label>aether crystallizer</label>
+    <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 100 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals without requiring colonist labor.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherCrystallizer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <shadowData>
+        <volume>(1.5, 1.0, 1.5)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherCrystallizer</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsProduction</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>360</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>42</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>85</Steel>
+      <RawMagicyte>30</RawMagicyte>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.5</glowRadius>
+        <glowColor>(75, 215, 245, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherCrystallizer">
+        <unitsPerCrystal>100</unitsPerCrystal>
+        <maxAcceptPerStep>2.40</maxAcceptPerStep>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #11 Mana Crucible (11:E + 11-A Wild Surge Exhaust + 12-1 Alternative Crystal Modes) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ManaCrucible</defName>
+    <label>mana crucible</label>
+    <description>Compact workshop accelerator pillar that burns 1 Pure Mana Crystal per day to grant +300% work speed to all production workbenches within 6 cells (non-stacking). While operating on pure crystals, it vents volatile Wild Aether exhaust into the room — enclose the workshop with Aether Blocking Walls and evacuate the exhaust with a Selective Pump! Can also burn specialized Impurity Crystals for Anima workshop comfort (+180% speed &amp; +6 mood), Wild overclock (+400% speed), Necrotic undead maintenance (+350% speed), or Void arcane circle amplification.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ManaCrucible</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.08,1.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(0.65, 0.85, 0.65)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ManaCrucible</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.48</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>320</MaxHitPoints>
+      <WorkToBuild>2600</WorkToBuild>
+      <Mass>24</Mass>
+      <Flammability>0.05</Flammability>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <Plasteel>20</Plasteel>
+      <RawMagicyte>35</RawMagicyte>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.0</fuelConsumptionRate>
+        <fuelCapacity>5.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+            <li>TM_ManaCrystal_Anima</li>
+            <li>TM_ManaCrystal_Wild</li>
+            <li>TM_ManaCrystal_Necrotic</li>
+            <li>TM_ManaCrystal_Void</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>2</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(78, 224, 255, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ManaCrucible">
+        <effectRadius>5.9</effectRadius>
+        <pureSpeedOffset>3.00</pureSpeedOffset>
+        <animaSpeedOffset>1.80</animaSpeedOffset>
+        <wildSpeedOffset>4.00</wildSpeedOffset>
+        <necroticSpeedOffset>3.50</necroticSpeedOffset>
+        <voidSpeedOffset>3.00</voidSpeedOffset>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowManaCrucibleRadius</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- ==================== 7. Condensed Mana & Impurity Crystals (#10, 10:E) ==================== -->
+
+  <ThingDef ParentName="ResourceBase" Name="TM_AetherCrystalBase" Abstract="True">
+    <soundInteract>Standard_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>0.15</Mass>
+      <Flammability>0.0</Flammability>
+      <DeteriorationRate>0.2</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeTags>
+      <li>ExoticMisc</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_AetherCrystalBase">
+    <defName>TM_ManaCrystal_Pure</defName>
+    <label>pure mana crystal</label>
+    <description>Cut translucent bars of condensed pure aether precipitated inside an Aether Crystallizer. Primary fuel for the Mana Crucible (+300% production speed for 24 hours per crystal).</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/ManaCrystal_Pure</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>65</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_AetherCrystalBase">
+    <defName>TM_ManaCrystal_Necrotic</defName>
+    <label>necrotic miasma crystal</label>
+    <description>Emerald-dark crystal ingots condensed from necrotic miasma. Fuels the Mana Crucible in Necrotic mode (+350% speed &amp; undead repair), arms Necrotic Miasma mortar shells, or neutralizes with an Anima Grace crystal into 2 Pure Mana Crystals.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/ManaCrystal_Necrotic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>52</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_AetherCrystalBase">
+    <defName>TM_ManaCrystal_Wild</defName>
+    <label>wild aether crystal</label>
+    <description>Crackling violet crystal bars condensed from Mana Storm fallout or Mana Crucible exhaust. Fuels 12-hour +400% Crucible Overclock, arms EMP-charged Wild Aether mortar shells, or distills into Pure Mana Crystals.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/ManaCrystal_Wild</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>52</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_AetherCrystalBase">
+    <defName>TM_ManaCrystal_Anima</defName>
+    <label>anima grace crystal</label>
+    <description>Warm teal-golden crystal ingots condensed from sacred Anima currents. Fuels the Mana Crucible in Harmonized mode (+180% speed, +6 artisan mood &amp; faster healing), arms purifying Anima mortar shells, or neutralizes Necrotic crystals into Pure Mana Crystals.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/ManaCrystal_Anima</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>60</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_AetherCrystalBase">
+    <defName>TM_ManaCrystal_Void</defName>
+    <label>void haze crystal</label>
+    <description>Dense crimson crystal ingots condensed from Void Haze. Fuels the Mana Crucible in Void mode (+300% speed &amp; +35% efficiency for nearby Magic Circles, Capacitors, and Golem stations), arms Void Dread mortar shells, or neutralizes with Wild Aether crystals.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/ManaCrystal_Void</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>55</MarketValue>
+    </statBases>
+  </ThingDef>
+
+  <!-- ==================== 8. Aether Mortar Shells & Projectiles (#12-2) ==================== -->
+
+  <!-- 8.1 Necrotic Miasma Shell -->
+  <ThingDef ParentName="ShellBase">
+    <defName>TM_Shell_NecroticMiasma</defName>
+    <label>necrotic miasma shell</label>
+    <description>Artillery mortar shell packed with pulverized necrotic miasma crystals. Detonates in a drifting emerald death-cloud that chills and weakens living raiders while mending allied undead wounds.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/AetherShell_Necrotic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherShellExplosive">
+        <explosiveRadius>2.9</explosiveRadius>
+        <explosiveDamageType>Smoke</explosiveDamageType>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+        <impuritySlot>0</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+      </li>
+    </comps>
+    <projectileWhenLoaded>TM_Bullet_Shell_NecroticMiasma</projectileWhenLoaded>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_Bullet_Shell_NecroticMiasma</defName>
+    <label>necrotic miasma shell</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherShell</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Projectile_AetherShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(90, 235, 145)</color>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Smoke</damageDef>
+      <speed>41</speed>
+      <explosionRadius>2.9</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherShellModExtension">
+        <impuritySlot>0</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+        <centerConcentration>0.90</centerConcentration>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 8.2 Wild Aether Storm / EMP Shell -->
+  <ThingDef ParentName="ShellBase">
+    <defName>TM_Shell_WildSurge</defName>
+    <label>wild aether storm shell</label>
+    <description>Artillery mortar shell charged with volatile Wild Aether crystals. Unleashes an EMP arcane discharge that stuns mechanoids, turrets, and shields while saturating the area with overcharging Wild Aether.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/AetherShell_Wild</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherShellExplosive">
+        <explosiveRadius>3.2</explosiveRadius>
+        <explosiveDamageType>EMP</explosiveDamageType>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+        <impuritySlot>1</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+      </li>
+    </comps>
+    <projectileWhenLoaded>TM_Bullet_Shell_WildSurge</projectileWhenLoaded>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_Bullet_Shell_WildSurge</defName>
+    <label>wild aether storm shell</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherShell</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Projectile_AetherShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(215, 110, 255)</color>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>EMP</damageDef>
+      <speed>41</speed>
+      <explosionRadius>3.2</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>Explosion_EMP</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherShellModExtension">
+        <impuritySlot>1</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+        <centerConcentration>0.90</centerConcentration>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 8.3 Anima Grace Purifying Shell -->
+  <ThingDef ParentName="ShellBase">
+    <defName>TM_Shell_AnimaGrace</defName>
+    <label>anima purifying shell</label>
+    <description>Artillery mortar shell filled with luminous Anima Grace crystals. Scrubs hostile miasmas from the impact zone, mends living allies' wounds, and scorches hostile undead.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/AetherShell_Anima</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherShellExplosive">
+        <explosiveRadius>2.9</explosiveRadius>
+        <explosiveDamageType>Smoke</explosiveDamageType>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+        <impuritySlot>2</impuritySlot>
+        <cloudRadius>4.8</cloudRadius>
+      </li>
+    </comps>
+    <projectileWhenLoaded>TM_Bullet_Shell_AnimaGrace</projectileWhenLoaded>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_Bullet_Shell_AnimaGrace</defName>
+    <label>anima purifying shell</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherShell</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Projectile_AetherShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(125, 250, 225)</color>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Smoke</damageDef>
+      <speed>41</speed>
+      <explosionRadius>2.9</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherShellModExtension">
+        <impuritySlot>2</impuritySlot>
+        <cloudRadius>4.8</cloudRadius>
+        <centerConcentration>0.92</centerConcentration>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 8.4 Void Haze Dread Shell -->
+  <ThingDef ParentName="ShellBase">
+    <defName>TM_Shell_VoidHaze</defName>
+    <label>void dread shell</label>
+    <description>Artillery mortar shell loaded with crimson Void Haze crystals. Blankets the target zone in creeping void dread that saps enemy mana and destabilizes morale.</description>
+    <graphicData>
+      <texPath>Items/AetherFlow/AetherShell_Void</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherShellExplosive">
+        <explosiveRadius>2.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>14</damageAmountBase>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+        <impuritySlot>3</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+      </li>
+    </comps>
+    <projectileWhenLoaded>TM_Bullet_Shell_VoidHaze</projectileWhenLoaded>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_Bullet_Shell_VoidHaze</defName>
+    <label>void dread shell</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherShell</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Projectile_AetherShell</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(235, 75, 105)</color>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <speed>41</speed>
+      <explosionRadius>2.9</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherShellModExtension">
+        <impuritySlot>3</impuritySlot>
+        <cloudRadius>4.4</cloudRadius>
+        <centerConcentration>0.90</centerConcentration>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ==================== 9. Mortar Shell & Crystal Neutralization Recipes (#12-2 & #12-3) ==================== -->
+
+  <RecipeDef Name="TM_AetherRecipeBase" Abstract="True">
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Smelt</effectWorking>
+    <soundWorking>Recipe_Smelt</soundWorking>
+    <workSkill>Crafting</workSkill>
+    <researchPrerequisite>TM_AetherEngineering</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_MakeShell_NecroticMiasma</defName>
+    <label>make necrotic miasma shells x2</label>
+    <description>Assemble 2 necrotic miasma mortar shells from steel casings and 1 necrotic miasma crystal.</description>
+    <jobString>Making necrotic miasma shells.</jobString>
+    <workAmount>700</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li>TableGemcutting</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Necrotic</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>TM_ManaCrystal_Necrotic</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Shell_NecroticMiasma>2</TM_Shell_NecroticMiasma>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_MakeShell_WildSurge</defName>
+    <label>make wild aether storm shells x2</label>
+    <description>Assemble 2 wild aether EMP storm mortar shells from steel casings and 1 wild aether crystal.</description>
+    <jobString>Making wild aether storm shells.</jobString>
+    <workAmount>700</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li>TableGemcutting</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Wild</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>TM_ManaCrystal_Wild</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Shell_WildSurge>2</TM_Shell_WildSurge>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_MakeShell_AnimaGrace</defName>
+    <label>make anima purifying shells x2</label>
+    <description>Assemble 2 purifying Anima Grace mortar shells from steel casings and 1 Anima Grace crystal.</description>
+    <jobString>Making anima purifying shells.</jobString>
+    <workAmount>700</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li>TableGemcutting</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Anima</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>TM_ManaCrystal_Anima</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Shell_AnimaGrace>2</TM_Shell_AnimaGrace>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_MakeShell_VoidHaze</defName>
+    <label>make void dread shells x2</label>
+    <description>Assemble 2 Void Haze dread mortar shells from steel casings and 1 Void Haze crystal.</description>
+    <jobString>Making void dread shells.</jobString>
+    <workAmount>700</workAmount>
+    <recipeUsers>
+      <li>TableMachining</li>
+      <li>TableGemcutting</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Void</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>TM_ManaCrystal_Void</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_Shell_VoidHaze>2</TM_Shell_VoidHaze>
+    </products>
+  </RecipeDef>
+
+  <!-- 12-3 Crystal Neutralization & Slag Distillation Recipes -->
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_NeutralizeNecroticAnimaCrystals</defName>
+    <label>neutralize necrotic &amp; anima crystals (x2 pure)</label>
+    <description>React 1 Necrotic Miasma Crystal against 1 Anima Grace Crystal, mutually annihilating their opposing imprints to yield 2 Pure Mana Crystals.</description>
+    <jobString>Neutralizing opposing mana crystals.</jobString>
+    <workAmount>600</workAmount>
+    <recipeUsers>
+      <li>TableGemcutting</li>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Necrotic</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Anima</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_ManaCrystal_Necrotic</li>
+        <li>TM_ManaCrystal_Anima</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_ManaCrystal_Pure>2</TM_ManaCrystal_Pure>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_NeutralizeWildVoidCrystals</defName>
+    <label>neutralize wild &amp; void crystals (x2 pure)</label>
+    <description>React 1 Wild Aether Crystal against 1 Void Haze Crystal, cancelling chaotic surge against void pressure to yield 2 Pure Mana Crystals.</description>
+    <jobString>Neutralizing wild and void crystals.</jobString>
+    <workAmount>600</workAmount>
+    <recipeUsers>
+      <li>TableGemcutting</li>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Wild</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>TM_ManaCrystal_Void</li></thingDefs></filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_ManaCrystal_Wild</li>
+        <li>TM_ManaCrystal_Void</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_ManaCrystal_Pure>2</TM_ManaCrystal_Pure>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_AetherRecipeBase">
+    <defName>TM_DistillSlagToPureCrystal</defName>
+    <label>distill 3 impurity crystals into pure crystal</label>
+    <description>Purify any 3 Impurity Crystals (such as Wild Aether slag recovered from Mana Crucible exhaust) into 1 clean Pure Mana Crystal.</description>
+    <jobString>Distilling impurity crystals into pure mana crystal.</jobString>
+    <workAmount>900</workAmount>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <recipeUsers>
+      <li>TableGemcutting</li>
+      <li>DrugLab</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Necrotic</li>
+            <li>TM_ManaCrystal_Wild</li>
+            <li>TM_ManaCrystal_Anima</li>
+            <li>TM_ManaCrystal_Void</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_ManaCrystal_Necrotic</li>
+        <li>TM_ManaCrystal_Wild</li>
+        <li>TM_ManaCrystal_Anima</li>
+        <li>TM_ManaCrystal_Void</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_ManaCrystal_Pure>1</TM_ManaCrystal_Pure>
+    </products>
+  </RecipeDef>
+
+  <!-- ==================== 10. Tactical Aether Combat, Non-Mage Gear, Silence Grenades & Turrets ==================== -->
+
+  <!-- 10.1 Zero-HP Non-Lethal Aether Silence DamageDef -->
+  <DamageDef>
+    <defName>TM_AetherSilenceBlast</defName>
+    <label>aether silence pulse</label>
+    <workerClass>TorannMagic.AetherFlow.DamageWorker_AetherSilenceBlast</workerClass>
+    <externalViolence>true</externalViolence>
+    <harmsHealth>true</harmsHealth>
+    <isExplosive>true</isExplosive>
+    <defaultDamage>1</defaultDamage>
+    <makesBlood>false</makesBlood>
+    <buildingDamageFactor>0</buildingDamageFactor>
+    <plantDamageFactor>0</plantDamageFactor>
+    <corpseDamageFactor>0</corpseDamageFactor>
+    <explosionHeatEnergyPerCell>0</explosionHeatEnergyPerCell>
+    <explosionCellFleck>BlastEMP</explosionCellFleck>
+    <soundExplosion>Explosion_EMP</soundExplosion>
+    <combatLogRules>Damage_EMP</combatLogRules>
+  </DamageDef>
+
+  <!-- 10.2 Tactical Combat Hediffs (Aether Mute, Antimagic Clarity & Modular Belt Modes) -->
+  <HediffDef>
+    <defName>TM_AetherMuteHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>aether silence</label>
+    <description>Disruptive necrotic or void resonance severing connection to ambient mana weave. Completely prevents casting magical spells and interrupts active incantations without causing physical injury.</description>
+    <defaultLabelColor>(0.58, 0.94, 0.86)</defaultLabelColor>
+    <isBad>true</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.50</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-70.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>silenced</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AntimagicClarityHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>antimagic clarity</label>
+    <description>Unclouded combat focus experienced by ordinary non-gifted combatants inside an aether vacuum (&lt;20% mana density). Grants -40% incoming magical damage, immunity to necrotic and void miasmas, sharper aim, and faster movement.</description>
+    <defaultLabelColor>(0.42, 0.90, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.40</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-12.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>focused</label>
+        <statOffsets>
+          <ShootingAccuracyPawn>3.0</ShootingAccuracyPawn>
+          <AimingDelayFactor>-0.15</AimingDelayFactor>
+          <MoveSpeed>0.55</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AetherBeltWildOverclockHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>wild aether overclock</label>
+    <description>High-frequency wild aether discharge accelerating weapon cycling, aiming reflexes, and melee strikes for a non-gifted combatant. Hits detonate dense mana or miasma pockets under the target.</description>
+    <defaultLabelColor>(0.88, 0.46, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.45</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-35.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>overclocked</label>
+        <statOffsets>
+          <RangedCooldownFactor>-0.35</RangedCooldownFactor>
+          <AimingDelayFactor>-0.35</AimingDelayFactor>
+          <MeleeCooldownFactor>-0.20</MeleeCooldownFactor>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AetherBeltInquisitorHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>inquisitor disruptor feed</label>
+    <description>Imbues ordinary ranged rounds and melee strikes with mana-burning necrotic or void charge that silences enemy spellcasters on hit.</description>
+    <defaultLabelColor>(0.94, 0.34, 0.48)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.45</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-35.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>mage-hunter</label>
+        <statOffsets>
+          <ShootingAccuracyPawn>2.0</ShootingAccuracyPawn>
+          <MeleeHitChance>2.0</MeleeHitChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_AetherBeltAnimaRegenHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>anima bio-regenerator</label>
+    <description>Continuous Anima Grace micro-infusion dulling pain, shielding against hostile miasmas, and rapidly mending combat wounds on a non-gifted wearer.</description>
+    <defaultLabelColor>(0.44, 0.96, 0.86)</defaultLabelColor>
+    <isBad>false</isBad>
+    <maxSeverity>1.0</maxSeverity>
+    <initialSeverity>0.45</initialSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-35.0</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>regenerating</label>
+        <painFactor>0.75</painFactor>
+        <naturalHealingFactor>2.2</naturalHealingFactor>
+        <statOffsets>
+          <ImmunityGainSpeed>0.20</ImmunityGainSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- 10.3 Non-Lethal Necrotic & Void Aether Silence Grenades (EMP-style Anti-Mage Grenades) -->
+  <ThingDef ParentName="BaseMakeableGrenade">
+    <defName>TM_Weapon_GrenadeNecroMute</defName>
+    <label>necrotic silence grenades</label>
+    <description>Non-lethal anti-mage canisters filled with pressurized Necrotic Miasma crystals. Detonation deals zero physical damage, instead blanketing the blast zone in necrotic miasma, burning 28% mana, interrupting spell warmups, and inflicting 12 seconds of Aether Silence on spellcasters.</description>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Items/AetherFlow/Grenade_NecroMute</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.25</uiIconScale>
+    <soundInteract>Interact_Grenade</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <Mass>1.0</Mass>
+      <RangedWeapon_Cooldown>2.45</RangedWeapon_Cooldown>
+      <WorkToMake>14000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>16</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <TM_ManaCrystal_Necrotic>2</TM_ManaCrystal_Necrotic>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>TM_AetherEngineering</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>TableGemcutting</li>
+      </recipeUsers>
+    </recipeMaker>
+    <weaponTags>
+      <li>TM_GrenadeAetherSilence</li>
+    </weaponTags>
+    <thingCategories>
+      <li>Grenades</li>
+    </thingCategories>
+    <verbs>
+      <li>
+        <label>throw necrotic silence grenade</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>13.9</range>
+        <forcedMissRadius>1.6</forcedMissRadius>
+        <warmupTime>1.25</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>TM_Proj_GrenadeNecroMute</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <smeltable>true</smeltable>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>TM_Proj_GrenadeNecroMute</defName>
+    <label>necrotic silence grenade</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherSilenceGrenade</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Proj_GrenadeNecroMute</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <explosionRadius>3.6</explosionRadius>
+      <damageDef>TM_AetherSilenceBlast</damageDef>
+      <explosionDelay>75</explosionDelay>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherSilenceGrenadeExtension">
+        <isVoidCollapse>false</isVoidCollapse>
+        <cloudRadius>3.6</cloudRadius>
+        <muteSeverity>0.85</muteSeverity>
+        <manaBurnFraction>0.28</manaBurnFraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMakeableGrenade">
+    <defName>TM_Weapon_GrenadeVoidMute</defName>
+    <label>void silence grenades</label>
+    <description>Non-lethal anti-mage canisters charged with Void Haze crystals. Detonation deals zero physical injury, instantly collapsing ambient mana across the blast zone to 0% vacuum, burning 40% mana, interrupting spellcasts, inflicting 14 seconds of Aether Silence on mages, and granting Antimagic Clarity to ordinary soldiers inside the crater.</description>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Items/AetherFlow/Grenade_VoidMute</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.25</uiIconScale>
+    <soundInteract>Interact_Grenade</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <Mass>1.0</Mass>
+      <RangedWeapon_Cooldown>2.55</RangedWeapon_Cooldown>
+      <WorkToMake>15000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>16</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <TM_ManaCrystal_Void>2</TM_ManaCrystal_Void>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>TM_AetherEngineering</researchPrerequisite>
+      <recipeUsers>
+        <li>TableMachining</li>
+        <li>TableGemcutting</li>
+      </recipeUsers>
+    </recipeMaker>
+    <weaponTags>
+      <li>TM_GrenadeAetherSilence</li>
+    </weaponTags>
+    <thingCategories>
+      <li>Grenades</li>
+    </thingCategories>
+    <verbs>
+      <li>
+        <label>throw void silence grenade</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>13.9</range>
+        <forcedMissRadius>1.6</forcedMissRadius>
+        <warmupTime>1.25</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <defaultProjectile>TM_Proj_GrenadeVoidMute</defaultProjectile>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+      </li>
+    </verbs>
+    <smeltable>true</smeltable>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>TM_Proj_GrenadeVoidMute</defName>
+    <label>void silence grenade</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherSilenceGrenade</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Proj_GrenadeVoidMute</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <explosionRadius>3.8</explosionRadius>
+      <damageDef>TM_AetherSilenceBlast</damageDef>
+      <explosionDelay>75</explosionDelay>
+    </projectile>
+    <modExtensions>
+      <li Class="TorannMagic.AetherFlow.AetherSilenceGrenadeExtension">
+        <isVoidCollapse>true</isVoidCollapse>
+        <cloudRadius>3.8</cloudRadius>
+        <muteSeverity>1.00</muteSeverity>
+        <manaBurnFraction>0.40</manaBurnFraction>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 10.4 Non-Mage Modular Aether Belt (5 Crystal Modes) -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>TM_Apparel_AetherModularBelt</defName>
+    <label>modular aether belt</label>
+    <description>Waist-mounted crystal capacitor engineered specifically for non-gifted combatants (mages and martial class adepts experience aura interference). Accepts any of the 5 Mana or Miasma Crystals:\n- Pure Crystal: 110-HP kinetic &amp; arcane barrier that allows firing guns out and recharges faster in dense mana streams.\n- Wild Crystal: -35% ranged cooldown &amp; aim delay; hits arc shock damage and detonate dense mana/miasma pockets.\n- Necrotic / Void Crystal (Inquisitor): bullets and melee hits burn enemy mana and inflict 4s Aether Silence.\n- Anima Crystal: field bio-regenerator that dulls pain, blocks miasmas, and mends wounds in combat.</description>
+    <thingClass>TorannMagic.AetherFlow.Apparel_AetherModularBelt</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/AetherModularBelt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <tickerType>Normal</tickerType>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <Mass>2.2</Mass>
+      <WorkToMake>12000</WorkToMake>
+      <Flammability>0.3</Flammability>
+      <EquipDelay>1.8</EquipDelay>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <TM_ManaCrystal_Pure>1</TM_ManaCrystal_Pure>
+    </costList>
+    <recipeMaker>
+      <unfinishedThingDef>UnfinishedBelt</unfinishedThingDef>
+      <researchPrerequisite>TM_AetherEngineering</researchPrerequisite>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <tags>
+        <li>TM_AetherBeltNonMage</li>
+      </tags>
+      <developmentalStageFilter>Adult</developmentalStageFilter>
+    </apparel>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherModularBelt">
+        <maxShieldEnergy>1.10</maxShieldEnergy>
+        <baseShieldRechargePerTick>0.0022</baseShieldRechargePerTick>
+        <ticksPerCrystalCharge>180000</ticksPerCrystalCharge>
+      </li>
+    </comps>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+  </ThingDef>
+
+  <!-- 10.5 Field Aether Suppressor (Anti-Magic Security Dome & Pipe Harvester) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherFieldSuppressor</defName>
+    <label>field aether suppressor</label>
+    <description>Powered anti-magic tactical pylon that continuously drains ambient mana within a 6.9-cell radius down to near-zero vacuum. Enemy spellcasters inside the dome suffer Aether Starvation and cannot weave heavy spells, friendly non-gifted soldiers gain Antimagic Clarity (+accuracy, +speed, -40% magic damage), and harvested mana can be routed down attached Pump Conduits.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFieldSuppressor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.15,1.15)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <rect>(0.15,0.15,0.7,0.7)</rect>
+      </damageData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>14</Mass>
+      <Flammability>0.3</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <TM_ManaCrystal_Void>1</TM_ManaCrystal_Void>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <specialDisplayRadius>6.9</specialDisplayRadius>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>220</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherFieldSuppressor">
+        <suppressRadius>6.9</suppressRadius>
+        <drainPerCellStep>0.80</drainPerCellStep>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 10.6 Piped Aether Arc Turret (Adapts Beam Effect to Pumped Mana / Miasma Type) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherArcTurret</defName>
+    <label>aether arc turret</label>
+    <description>Automated arcane turret that requires no steel barrel replacement, firing pressurized aether drawn directly from attached Pump Conduits and Reservoirs (or siphoned slowly from ambient air). Dynamically changes its beam effect based on the fluid pumped into it: Pure Mana fires high-penetration lances, Wild Aether chains EMP shocks, Necrotic/Void inflicts Aether Silence and burns mana, and Anima Grace sears undead and purges miasmas.</description>
+    <thingClass>TorannMagic.AetherFlow.Building_AetherArcTurret</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <drawHighlight>true</drawHighlight>
+    <drawHighlightOnlyForHostile>true</drawHighlightOnlyForHostile>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherArcTurret_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <rect>(0.2,0.2,0.6,0.6)</rect>
+      </damageData>
+      <shadowData>
+        <volume>(0.27,0.25,0.27)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherArcTurret_MenuIcon</uiIconPath>
+    <uiIconScale>0.90</uiIconScale>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <thingCategories>
+      <li>BuildingsSecurity</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkToBuild>4200</WorkToBuild>
+      <Mass>16</Mass>
+      <Beauty>0</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <costList>
+      <Steel>85</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <TM_ManaCrystal_Pure>2</TM_ManaCrystal_Pure>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <building>
+      <combatPower>65</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>TM_Gun_AetherArcTurret</turretGunDef>
+      <turretBurstCooldownTime>3.2</turretBurstCooldownTime>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>TM_AetherEngineering</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>180</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherTurretFeed">
+        <maxBufferUnits>30</maxBufferUnits>
+        <unitsPerBurst>0.80</unitsPerBurst>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>TM_Gun_AetherArcTurret</defName>
+    <label>aether arc emitter</label>
+    <description>Twin-rail crystal prism emitter mounted on an Aether Arc Turret.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherArcTurret_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.84</AccuracyTouch>
+      <AccuracyShort>0.79</AccuracyShort>
+      <AccuracyMedium>0.66</AccuracyMedium>
+      <AccuracyLong>0.50</AccuracyLong>
+      <RangedWeapon_Cooldown>3.2</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>5</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>TM_Bullet_AetherArcTurret</defaultProjectile>
+        <warmupTime>0</warmupTime>
+        <range>27.9</range>
+        <ticksBetweenBurstShots>9</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>6</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>TM_Bullet_AetherArcTurret</defName>
+    <label>aether arc lance</label>
+    <thingClass>TorannMagic.AetherFlow.Projectile_AetherArcBolt</thingClass>
+    <graphicData>
+      <texPath>Items/AetherFlow/Projectile_AetherArcBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.42</armorPenetrationBase>
+      <speed>78</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

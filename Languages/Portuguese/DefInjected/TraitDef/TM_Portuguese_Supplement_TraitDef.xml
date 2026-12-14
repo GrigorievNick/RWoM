@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Arcanist.degreeDatas.0.labelFemale>Arcanista</Arcanist.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.0.labelFemale>Espadachim</Bladedancer.degreeDatas.0.labelFemale>
+  <Bladedancer.degreeDatas.1.labelFemale>Mestra da lâmina</Bladedancer.degreeDatas.1.labelFemale>
+  <Bladedancer.degreeDatas.2.labelFemale>Dançarina das lâminas</Bladedancer.degreeDatas.2.labelFemale>
+  <Bladedancer.degreeDatas.3.labelFemale>Lendária dançarina das lâminas</Bladedancer.degreeDatas.3.labelFemale>
+  <BloodMage.degreeDatas.0.labelFemale>Maga de sangue</BloodMage.degreeDatas.0.labelFemale>
+  <ChaosMage.degreeDatas.0.labelFemale>Maga do Caos</ChaosMage.degreeDatas.0.labelFemale>
+  <Chronomancer.degreeDatas.0.labelFemale>Cronomante</Chronomancer.degreeDatas.0.labelFemale>
+  <DeathKnight.degreeDatas.0.labelFemale>Cavaleira da Morte</DeathKnight.degreeDatas.0.labelFemale>
+  <Druid.degreeDatas.0.labelFemale>Druida</Druid.degreeDatas.0.labelFemale>
+  <Enchanter.degreeDatas.0.labelFemale>Encantadora</Enchanter.degreeDatas.0.labelFemale>
+  <Faceless.degreeDatas.0.labelFemale>Sem rosto</Faceless.degreeDatas.0.labelFemale>
+  <Geomancer.degreeDatas.0.labelFemale>Geomante</Geomancer.degreeDatas.0.labelFemale>
+  <Gladiator.degreeDatas.0.labelFemale>Gladiadora</Gladiator.degreeDatas.0.labelFemale>
+  <HeartOfFrost.degreeDatas.0.labelFemale>Maga de gelo</HeartOfFrost.degreeDatas.0.labelFemale>
+  <InnerFire.degreeDatas.0.labelFemale>Maga do Fogo</InnerFire.degreeDatas.0.labelFemale>
+  <Lich.degreeDatas.0.labelFemale>Lich</Lich.degreeDatas.0.labelFemale>
+  <Necromancer.degreeDatas.0.labelFemale>Necromante</Necromancer.degreeDatas.0.labelFemale>
+  <Paladin.degreeDatas.0.labelFemale>Paladina</Paladin.degreeDatas.0.labelFemale>
+  <PhysicalProdigy.degreeDatas.0.labelFemale>adepta física</PhysicalProdigy.degreeDatas.0.labelFemale>
+  <Priest.degreeDatas.0.labelFemale>Sacerdotisa</Priest.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.0.labelFemale>Guarda-florestal</Ranger.degreeDatas.0.labelFemale>
+  <Ranger.degreeDatas.1.labelFemale>Caçadora</Ranger.degreeDatas.1.labelFemale>
+  <Ranger.degreeDatas.2.labelFemale>Batedora</Ranger.degreeDatas.2.labelFemale>
+  <Ranger.degreeDatas.3.labelFemale>Ranger</Ranger.degreeDatas.3.labelFemale>
+  <StormBorn.degreeDatas.0.labelFemale>Maga do relâmpago</StormBorn.degreeDatas.0.labelFemale>
+  <Succubus.degreeDatas.0.labelFemale>Súcubo</Succubus.degreeDatas.0.labelFemale>
+  <Summoner.degreeDatas.0.labelFemale>Invocadora</Summoner.degreeDatas.0.labelFemale>
+  <TM_Apothecary.degreeDatas.0.labelFemale>Boticária</TM_Apothecary.degreeDatas.0.labelFemale>
+  <TM_ArcaneConduitTD.degreeDatas.0.labelFemale>Condutora Arcana</TM_ArcaneConduitTD.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.0.labelFemale>Animadora</TM_Bard.degreeDatas.0.labelFemale>
+  <TM_Bard.degreeDatas.1.labelFemale>Artista</TM_Bard.degreeDatas.1.labelFemale>
+  <TM_Bard.degreeDatas.2.labelFemale>Menestrel</TM_Bard.degreeDatas.2.labelFemale>
+  <TM_Bard.degreeDatas.3.labelFemale>Barda</TM_Bard.degreeDatas.3.labelFemale>
+  <TM_BoundlessTD.degreeDatas.0.labelFemale>Ilimitada</TM_BoundlessTD.degreeDatas.0.labelFemale>
+  <TM_Brightmage.degreeDatas.0.labelFemale>Maga da Luz</TM_Brightmage.degreeDatas.0.labelFemale>
+  <TM_Commander.degreeDatas.0.labelFemale>Comandante</TM_Commander.degreeDatas.0.labelFemale>
+  <TM_CursedTD.degreeDatas.0.labelFemale>Amaldiçoada</TM_CursedTD.degreeDatas.0.labelFemale>
+  <TM_Empath.degreeDatas.0.labelFemale>Empata</TM_Empath.degreeDatas.0.labelFemale>
+  <TM_EnlightenedTD.degreeDatas.0.labelFemale>Iluminada</TM_EnlightenedTD.degreeDatas.0.labelFemale>
+  <TM_FaeBloodTD.degreeDatas.0.labelFemale>Sangue feérico</TM_FaeBloodTD.degreeDatas.0.labelFemale>
+  <TM_GiantsBloodTD.degreeDatas.0.labelFemale>Sangue de gigantes</TM_GiantsBloodTD.degreeDatas.0.labelFemale>
+  <TM_Gifted.degreeDatas.0.labelFemale>magicamente dotada</TM_Gifted.degreeDatas.0.labelFemale>
+  <TM_Golemancer.degreeDatas.0.labelFemale>Golemante</TM_Golemancer.degreeDatas.0.labelFemale>
+  <TM_ManaAllergyTD.degreeDatas.0.description>O corpo de [PAWN_nameDef] rejeita violentamente a mana arcana. [PAWN_pronoun] nunca poderá despertar como mago, aprender classes mágicas nem ser ressuscitado por meios mágicos, mas esta resistência natural concede agilidade física e resiliência ligeiramente superiores.</TM_ManaAllergyTD.degreeDatas.0.description>
+  <TM_ManaAllergyTD.degreeDatas.0.label>alergia a mana</TM_ManaAllergyTD.degreeDatas.0.label>
+  <TM_ManaWellTD.degreeDatas.0.labelFemale>Poço de Mana</TM_ManaWellTD.degreeDatas.0.labelFemale>
+  <TM_Monk.degreeDatas.0.labelFemale>Monja</TM_Monk.degreeDatas.0.labelFemale>
+  <TM_OKWithDeath.degreeDatas.0.labelFemale>Indiferente à morte</TM_OKWithDeath.degreeDatas.0.labelFemale>
+  <TM_Possessed.degreeDatas.0.labelFemale>possuída</TM_Possessed.degreeDatas.0.labelFemale>
+  <TM_Possessor.degreeDatas.0.labelFemale>Espírito</TM_Possessor.degreeDatas.0.labelFemale>
+  <TM_Psionic.degreeDatas.0.labelFemale>Psiónica</TM_Psionic.degreeDatas.0.labelFemale>
+  <TM_Shaman.degreeDatas.0.labelFemale>Xamã</TM_Shaman.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.0.labelFemale>Atiradora furtiva</TM_Sniper.degreeDatas.0.labelFemale>
+  <TM_Sniper.degreeDatas.1.labelFemale>Atiradora de elite</TM_Sniper.degreeDatas.1.labelFemale>
+  <TM_Sniper.degreeDatas.2.labelFemale>Atiradora magistral</TM_Sniper.degreeDatas.2.labelFemale>
+  <TM_Sniper.degreeDatas.3.labelFemale>Atiradora lendária</TM_Sniper.degreeDatas.3.labelFemale>
+  <TM_SuperSoldier.degreeDatas.0.labelFemale>Supersoldada</TM_SuperSoldier.degreeDatas.0.labelFemale>
+  <TM_TheShadow.degreeDatas.0.labelFemale>Sombra</TM_TheShadow.degreeDatas.0.labelFemale>
+  <TM_Wanderer.degreeDatas.0.labelFemale>Errante</TM_Wanderer.degreeDatas.0.labelFemale>
+  <TM_Wayfarer.degreeDatas.0.labelFemale>Andante</TM_Wayfarer.degreeDatas.0.labelFemale>
+  <Technomancer.degreeDatas.0.labelFemale>Tecnomante</Technomancer.degreeDatas.0.labelFemale>
+  <Undead.degreeDatas.0.labelFemale>Morta-viva</Undead.degreeDatas.0.labelFemale>
+  <Warlock.degreeDatas.0.labelFemale>Bruxa</Warlock.degreeDatas.0.labelFemale>
+</LanguageData>

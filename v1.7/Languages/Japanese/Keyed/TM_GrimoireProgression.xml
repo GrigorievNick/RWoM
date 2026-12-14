@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GrimoireClassicRules>クラシック進行: 既存のクラスルールに従ってアビリティを習得・強化します。</TM_GrimoireClassicRules>
+  <TM_GrimoireClassicRequirements>このクラスには段階進行の条件はありません。既存のスキルポイントおよび巻物による習得ルールが適用されます。</TM_GrimoireClassicRequirements>
+  <TM_GrimoireLearningItems>未習得アビリティの習得用巻物</TM_GrimoireLearningItems>
+  <TM_GrimoireNoLearningItems>巻物に対応する未習得アビリティは表示されていません。</TM_GrimoireNoLearningItems>
+  <TM_GrimoireScrollUnspecified>呪文の巻物が必要ですが、このアビリティには対応アイテムが指定されていません。</TM_GrimoireScrollUnspecified>
+  <TM_ProgressionVocation_Mage>魔術師</TM_ProgressionVocation_Mage>
+  <TM_ProgressionVocation_Warrior>戦士</TM_ProgressionVocation_Warrior>
+  <TM_ProgressionVocation_WarriorMage>魔法戦士</TM_ProgressionVocation_WarriorMage>
+  <TM_ProgressionStage_Foundation>基礎</TM_ProgressionStage_Foundation>
+  <TM_ProgressionStage_Adept>熟練</TM_ProgressionStage_Adept>
+  <TM_ProgressionStage_Master>達人</TM_ProgressionStage_Master>
+  <TM_ProgressionStage_Ascended>昇華</TM_ProgressionStage_Ascended>
+  <TM_ProgressionSharedLearning>各クラス系統は既存のスキルポイント枠を共有します。</TM_ProgressionSharedLearning>
+  <TM_ProgressionStageLocked>より上位の進行段階が必要です</TM_ProgressionStageLocked>
+  <TM_ProgressionBookUnavailable>この書物ではまだ現在の進行経路を先へ進められません。</TM_ProgressionBookUnavailable>
+  <TM_ProgressionNoviceChoices>初級呪文の選択: {0}/{1}。慎重に選んでください。</TM_ProgressionNoviceChoices>
+  <TM_ProgressionOpenGrimoire>魔導書</TM_ProgressionOpenGrimoire>
+  <TM_ProgressionOpenGrimoireDesc>クラスの進行段階、呪文、リソースを確認します。</TM_ProgressionOpenGrimoireDesc>
+  <TM_ProgressionEnrollMage>魔術師になる</TM_ProgressionEnrollMage>
+  <TM_ProgressionEnrollMageDesc>魔術師の道を歩み始め、魔導書で基本呪文を2つ選択します。各クラスの専門系統は書物を通じて習得します。これにより「魔法の素質」特性が「魔術師」の天職へと置き換わります。</TM_ProgressionEnrollMageDesc>
+  <TM_ProgressionFoundationBook>{0}を始めるには、{1}を読んでください。</TM_ProgressionFoundationBook>
+  <TM_ProgressionPriestHealingTrial>治癒の試練: 自身の「上級治癒」呪文を使用して、生きている友好的な別の人間型ポーンを治療してください。詠唱前の負傷の合計深刻度が20以上あり、1回の詠唱で10以上回復させる必要があります。</TM_ProgressionPriestHealingTrial>
+  <TM_ProgressionTrialDone>試練達成済み</TM_ProgressionTrialDone>
+  <TM_ProgressionTrialPending>試練未達成</TM_ProgressionTrialPending>
+  <TM_ProgressionNextBook>試練を達成した後、{0}を読むと次の段階へ進めます。</TM_ProgressionNextBook>
+  <TM_ProgressionPriestVow>プリーストの誓戒: 暴力作業が不可になります。移動速度、免疫獲得速度、治療速度、治療品質、手術成功率が向上する代わりに、痛みによるショック閾値が低下します。</TM_ProgressionPriestVow>
+  <TM_ProgressionPriestPurificationTrial>浄化の試練: 自身の「浄化」呪文を使用して、生きている友好的な別の人間型ポーンが抱える既存の古傷や恒久的な傷跡を完全に除去してください。部分的な治療、自己治療、アイテムからの発動はカウントされません。</TM_ProgressionPriestPurificationTrial>
+  <TM_ProgressionAscensionAction>プリーストとして昇華する</TM_ProgressionAscensionAction>
+  <TM_ProgressionAscensionNeedsOffering>「蘇生」の習得用巻物が到達可能な地面にあるか、既に所持している必要があります。</TM_ProgressionAscensionNeedsOffering>
+  <TM_ProgressionAscensionUnavailable>昇華条件を満たしていないか、魔法陣を利用できません。</TM_ProgressionAscensionUnavailable>
+  <TM_ProgressionAscensionRequirements>「達人」段階のプリースト、大魔法陣、および「蘇生」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかります。巻物は儀式完了時にのみ消費され、中断された場合は失われません。</TM_ProgressionAscensionRequirements>
+  <TM_ProgressionNecromancerControlTrial>支配の試練: 自身が所有する同じアンデッドの従僕を1日間維持してください。自身と従僕が同じマップにいる間のみ時間が進みます。マップを離れるかキャラバン移動中は進行が一時停止し、従僕を失うか入れ替えるとリセットされます。</TM_ProgressionNecromancerControlTrial>
+  <TM_ProgressionServantTime>支配維持時間: {0} / 24時間</TM_ProgressionServantTime>
+  <TM_ProgressionNecromancerDeathMarkTrial>死の刻印の試練: 自身の「死の刻印」が付与されている間に敵対者を撃破してください。とどめは味方が刺しても構いません。味方や囚人はカウントされません。</TM_ProgressionNecromancerDeathMarkTrial>
+  <TM_ProgressionNecromancerAscensionAction>ネクロマンサーとして昇華する</TM_ProgressionNecromancerAscensionAction>
+  <TM_ProgressionNecromancerAscensionNeedsOffering>「リッチ変成」の習得用巻物が到達可能な地面にあるか、既に所持している必要があります。</TM_ProgressionNecromancerAscensionNeedsOffering>
+  <TM_ProgressionNecromancerAscensionRequirements>「達人」段階のネクロマンサー、大魔法陣、および「リッチ変成」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかります。巻物は完了時にのみ消費され、中断時は保持されます。昇華すると「リッチ変成」が解放されます（情熱と時間割は維持されます）。</TM_ProgressionNecromancerAscensionRequirements>
+  <TM_ProgressionFireboltTrial>ファイアボルトの試練: 敵対生物に「ファイアボルト」で実ダメージを合計100与えてください。味方、囚人、建造物はカウントされません。</TM_ProgressionFireboltTrial>
+  <TM_ProgressionFireboltDamage>ファイアボルト累計ダメージ: {0} / 100</TM_ProgressionFireboltDamage>
+  <TM_ProgressionFireclawTrial>1回の「ファイアクロー」で異なる2体の敵対生物にダメージを与えてください。味方、囚人、建造物はカウントされません。</TM_ProgressionFireclawTrial>
+  <TM_ProgressionFireAscensionAction>炎魔術師として昇華する</TM_ProgressionFireAscensionAction>
+  <TM_ProgressionFireAscensionNeedsOffering>「ファイアストーム」の習得用巻物が到達可能な地面にあるか、既に所持している必要があります。</TM_ProgressionFireAscensionNeedsOffering>
+  <TM_ProgressionFireAscensionRequirements>「達人」段階の炎魔術師、大魔法陣、および「ファイアストーム」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかります。巻物は完了時にのみ消費され、中断時は保持されます。昇華すると「ファイアストーム」が解放されます。</TM_ProgressionFireAscensionRequirements>
+  <TM_TomeQuestRequest>達人の書を探索する</TM_TomeQuestRequest>
+  <TM_TomeQuestView>書物クエストを確認</TM_TomeQuestView>
+  <TM_TomeQuestRequestDesc>自身の系統の「達人の書」を獲得できる任意の襲撃クエストを要請します。受諾するまで敵は現れません。勝利すると書物が授与されますが、読むにはクラスの試練を達成する必要があります。トレーダーからの購入も引き続き可能です。</TM_TomeQuestRequestDesc>
+  <TM_TomeQuestUnavailable>ここでは適切な書物クエストを発生させられません。本拠地のコロニーで再度試してください（トレーダーも達人の書を販売します）。</TM_TomeQuestUnavailable>
+  <TM_TomeQuestPeaceful>ストーリーテラーの設定により戦闘クエストが無効になっています。達人の書はトレーダーから入手可能です。</TM_TomeQuestPeaceful>
+  <TM_TomeQuestCooldown>前回の書物クエストからゲーム内で1日経過するまで次の要請はできません。</TM_TomeQuestCooldown>
+  <TM_TomeQuestBusy>この魔術師または拠点では、既に進行中の書物クエストがあります。</TM_TomeQuestBusy>
+  <TM_TomeQuestTitle>争奪の古写本: {0}</TM_TomeQuestTitle>
+  <TM_TomeQuestDescription>{0}が{1}人の人型襲撃者（脅威ポイント約{2}）に狙われています。受諾するとゲーム内時間1時間の準備の後、マップ端から敵が侵入します。2日以内にこの部隊を撃退してください（死亡・ダウン・捕縛・撤退のいずれも有効、味方が戦っても構いません）。勝利すると「{3}」が1冊授与されます。入植者を選択し「達人の書を受け取る」から配達先の本拠地マップを指定してください。勝利前に遭遇マップを失うか放棄するとクエスト失敗となります（クラスの進行状況はリセットされません）。失敗または報酬受取から1日後に再要請が可能です。書物を入手してもクラスの試練自体は省略されません。</TM_TomeQuestDescription>
+  <TM_ClassTomeClaim>達人の書を受け取る</TM_ClassTomeClaim>
+  <TM_ClassTomeClaimDesc>獲得した書物の配達先となる本拠地を選択します。同じ報酬は1回のみ受け取れます。</TM_ClassTomeClaimDesc>
+  <TM_ClassTomePendingDesc>達人の書を受け取る準備が整いました。任意の入植者を選択し、「達人の書を受け取る」から配達先の本拠地を指定してください。報酬は受け取るまで保持されます。</TM_ClassTomePendingDesc>
+  <TM_ClassTomeDelivered>達人の書が配達されました。</TM_ClassTomeDelivered>
+  <TM_ProgressionIceFoundationTrial>敵対生物に「アイスボルト」で実ダメージを合計20与えるか、自身以外の味方に「鎮静」オーラを付与してください。</TM_ProgressionIceFoundationTrial>
+  <TM_ProgressionIceMasteryTrial>「スノーボール」で異なる2体の敵対生物にダメージを与えるか、自身の「レインメーカー」で天候変化を成功させてください（別々の詠唱でもカウントされます）。</TM_ProgressionIceMasteryTrial>
+  <TM_ProgressionIceTrialProgress>アイスボルトダメージ: {0}/20。スノーボール命中対象: {1}/2。</TM_ProgressionIceTrialProgress>
+  <TM_ProgressionIceAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionIceAttunementHint>
+  <TM_ProgressionIceAscensionAction>氷魔術師として昇華する</TM_ProgressionIceAscensionAction>
+  <TM_ProgressionIceAscensionNeedsOffering>「ブリザード」の習得用巻物が到達可能な地面にあるか、既に所持している必要があります。</TM_ProgressionIceAscensionNeedsOffering>
+  <TM_ProgressionIceAscensionRequirements>「達人」段階の氷魔術師、大魔法陣、および「ブリザード」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「ブリザード」が解放されます。</TM_ProgressionIceAscensionRequirements>
+  <TM_ProgressionIceAttunementAction>冷気同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionIceAttunementAction>
+  <TM_ProgressionIceAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionIceAttunementNeedsOffering>
+  <TM_ProgressionLightningFoundationTrial>敵対生物に「ライトニングボルト」で実ダメージを合計20与えるか、自身以外の味方に「AMP（電流増幅）」を付与または強化してください。</TM_ProgressionLightningFoundationTrial>
+  <TM_ProgressionLightningMasteryTrial>「ライトニングクラウド」で異なる2体の敵対生物にダメージを与えてください（別々の詠唱でも有効。スタン効果のみではカウントされません）。</TM_ProgressionLightningMasteryTrial>
+  <TM_ProgressionLightningTrialProgress>ライトニングボルトダメージ: {0}/20。ライトニングクラウド命中対象: {1}/2。</TM_ProgressionLightningTrialProgress>
+  <TM_ProgressionLightningAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。現在の試練のみ達成扱いとなり、書物は引き続き必要です。</TM_ProgressionLightningAttunementHint>
+  <TM_ProgressionLightningAscensionAction>雷魔術師として昇華する</TM_ProgressionLightningAscensionAction>
+  <TM_ProgressionLightningAscensionNeedsOffering>「嵐の目」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionLightningAscensionNeedsOffering>
+  <TM_ProgressionLightningAscensionRequirements>「達人」段階の雷魔術師、大魔法陣、および「嵐の目」の習得用巻物が必要です。所要時間はゲーム内1時間で、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionLightningAscensionRequirements>
+  <TM_ProgressionLightningAttunementAction>雷嵐同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionLightningAttunementAction>
+  <TM_ProgressionLightningAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionLightningAttunementNeedsOffering>
+  <TM_ProgressionArcanistFoundationTrial>敵対生物に「マジックミサイル」で実ダメージを合計20与えるか、「ブリンク」で8セル以上の転移を成功させてください。</TM_ProgressionArcanistFoundationTrial>
+  <TM_ProgressionArcanistMasteryTrial>拘束されていない別の味方に自身の「シャドウ」オーラを付与するか、「サモン」で8セル以上離れた場所からアイテムを引き寄せてください（失敗や移動距離ゼロの発動はカウントされません）。</TM_ProgressionArcanistMasteryTrial>
+  <TM_ProgressionArcanistTrialProgress>マジックミサイルダメージ: {0}/20。</TM_ProgressionArcanistTrialProgress>
+  <TM_ProgressionArcanistAscensionAction>アルカニストとして昇華する</TM_ProgressionArcanistAscensionAction>
+  <TM_ProgressionArcanistAscensionNeedsOffering>「空間折り畳み（フォールド・リアリティ）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionArcanistAscensionNeedsOffering>
+  <TM_ProgressionArcanistAscensionRequirements>「達人」段階のアルカニスト、大魔法陣、および「空間折り畳み」の習得用巻物が必要です。所要時間はゲーム内1時間で、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionArcanistAscensionRequirements>
+  <TM_ProgressionArcanistAttunementAction>秘術同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionArcanistAttunementAction>
+  <TM_ProgressionArcanistAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionArcanistAttunementHint>
+  <TM_ProgressionArcanistAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionArcanistAttunementNeedsOffering>
+  <TM_ProgressionPaladin>パラディン</TM_ProgressionPaladin>
+  <TM_ProgressionPaladinFoundationTrial>1回の「ヒール」で、拘束されていない別の味方の負傷深刻度を実際に8以上回復させてください。</TM_ProgressionPaladinFoundationTrial>
+  <TM_ProgressionPaladinMasteryTrial>拘束されていない別の味方に、自身の「希望の光（レイ・オブ・ホープ）」バフを新規に付与してください。</TM_ProgressionPaladinMasteryTrial>
+  <TM_ProgressionPaladinAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionPaladinAttunementHint>
+  <TM_ProgressionPaladinAscensionAction>パラディンとして昇華する</TM_ProgressionPaladinAscensionAction>
+  <TM_ProgressionPaladinAscensionNeedsOffering>「聖なる怒り（ホーリー・ラース）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionPaladinAscensionNeedsOffering>
+  <TM_ProgressionPaladinAscensionRequirements>「達人」段階のパラディン、大魔法陣、および「聖なる怒り」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionPaladinAscensionRequirements>
+  <TM_ProgressionPaladinAttunementAction>パラディン同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionPaladinAttunementAction>
+  <TM_ProgressionPaladinAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionPaladinAttunementNeedsOffering>
+  <TM_ProgressionSummoner>サマナー</TM_ProgressionSummoner>
+  <TM_ProgressionSummonerFoundationTrial>自身が召喚した同一の生存ミニオンと稼働中のパイロンを、同じマップ上で600ティック（通常速度で10秒間）同時に維持してください。</TM_ProgressionSummonerFoundationTrial>
+  <TM_ProgressionSummonerMasteryTrial>自身が召喚した魔法地雷を敵対生物に踏ませ、起爆信管を作動させてください。</TM_ProgressionSummonerMasteryTrial>
+  <TM_ProgressionSummonerAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionSummonerAttunementHint>
+  <TM_ProgressionSummonerAscensionAction>サマナーとして昇華する</TM_ProgressionSummonerAscensionAction>
+  <TM_ProgressionSummonerAscensionNeedsOffering>「ポッピ召喚」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionSummonerAscensionNeedsOffering>
+  <TM_ProgressionSummonerAscensionRequirements>「達人」段階のサマナー、大魔法陣、および「ポッピ召喚」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionSummonerAscensionRequirements>
+  <TM_ProgressionSummonerAttunementAction>サマナー同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionSummonerAttunementAction>
+  <TM_ProgressionSummonerAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionSummonerAttunementNeedsOffering>
+  <TM_ProgressionSummonerTrialProgress>召喚維持時間: {0}/600ティック。</TM_ProgressionSummonerTrialProgress>
+  <TM_ProgressionDruid>ドルイド</TM_ProgressionDruid>
+  <TM_ProgressionDruidFoundationTrial>自身の「動物鎮静」を使って、自派閥外の生きている人狩り状態の動物を鎮めてください。</TM_ProgressionDruidFoundationTrial>
+  <TM_ProgressionDruidMasteryTrial>合計8以上の負傷深刻度を持つ、拘束されていない生きている別の人間型の味方に「リジェネレイト（再生）」を付与または強化してください。</TM_ProgressionDruidMasteryTrial>
+  <TM_ProgressionDruidAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionDruidAttunementHint>
+  <TM_ProgressionDruidAscensionAction>ドルイドとして昇華する</TM_ProgressionDruidAscensionAction>
+  <TM_ProgressionDruidAscensionNeedsOffering>「四肢再生」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionDruidAscensionNeedsOffering>
+  <TM_ProgressionDruidAscensionRequirements>「達人」段階のドルイド、大魔法陣、および「四肢再生」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionDruidAscensionRequirements>
+  <TM_ProgressionDruidAttunementAction>ドルイド同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionDruidAttunementAction>
+  <TM_ProgressionDruidAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionDruidAttunementNeedsOffering>
+  <TM_ProgressionBard>バード</TM_ProgressionBard>
+  <TM_ProgressionBardFoundationTrial>拘束されていない生きている別の人間型の味方を「演芸」で楽しませ、演奏の記憶を新規付与または更新してください。</TM_ProgressionBardFoundationTrial>
+  <TM_ProgressionBardMasteryTrial>自身の「インスパイア（鼓舞）」オーラによって、拘束されていない生きている別の人間型の味方に新しい「意欲」を発生させてください。</TM_ProgressionBardMasteryTrial>
+  <TM_ProgressionBardAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionBardAttunementHint>
+  <TM_ProgressionBardAscensionAction>バードとして昇華する</TM_ProgressionBardAscensionAction>
+  <TM_ProgressionBardAscensionNeedsOffering>「戦いの賛歌（バトル・ヒム）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionBardAscensionNeedsOffering>
+  <TM_ProgressionBardAscensionRequirements>「達人」段階のバード、大魔法陣、および「戦いの賛歌」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionBardAscensionRequirements>
+  <TM_ProgressionBardAttunementAction>バード同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionBardAttunementAction>
+  <TM_ProgressionBardAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionBardAttunementNeedsOffering>
+  <TM_ProgressionChooseDemonBranch>{0}を選択 ― {1}を読む（書物を1冊消費）</TM_ProgressionChooseDemonBranch>
+  <TM_ProgressionWarlockFoundationTrial>自派閥に属する、拘束されていない生きている別の人間と双方向の「ソウルボンド（魂の絆）」を新たに結んでください。</TM_ProgressionWarlockFoundationTrial>
+  <TM_ProgressionWarlockMasteryTrial>自身の「斥力（リパルジョン）」で、生きている敵対ポーンを吹き飛ばしてください。</TM_ProgressionWarlockMasteryTrial>
+  <TM_ProgressionWarlockAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionWarlockAttunementHint>
+  <TM_ProgressionWarlockAscensionRequirements>「達人」段階のウォーロック、大魔法陣、および「サイキックショック」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionWarlockAscensionRequirements>
+  <TM_ProgressionSuccubusFoundationTrial>自派閥に属する、拘束されていない生きている別の人間と双方向の「ソウルボンド（魂の絆）」を新たに結んでください。</TM_ProgressionSuccubusFoundationTrial>
+  <TM_ProgressionSuccubusMasteryTrial>自身の「引力（アトラクション）」で、生きている敵対ポーンへの重力減速効果を強めてください。</TM_ProgressionSuccubusMasteryTrial>
+  <TM_ProgressionSuccubusAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionSuccubusAttunementHint>
+  <TM_ProgressionSuccubusAscensionRequirements>「達人」段階のサキュバス、大魔法陣、および「スコーン（嘲罵）」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて奥義が解放されます。</TM_ProgressionSuccubusAscensionRequirements>
+  <TM_ProgressionWarlock>ウォーロック</TM_ProgressionWarlock>
+  <TM_ProgressionWarlockAscensionAction>ウォーロックとして昇華する</TM_ProgressionWarlockAscensionAction>
+  <TM_ProgressionWarlockAscensionNeedsOffering>「サイキックショック」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionWarlockAscensionNeedsOffering>
+  <TM_ProgressionWarlockAttunementAction>ウォーロック同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionWarlockAttunementAction>
+  <TM_ProgressionWarlockAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionWarlockAttunementNeedsOffering>
+  <TM_ProgressionSuccubus>サキュバス</TM_ProgressionSuccubus>
+  <TM_ProgressionSuccubusAscensionAction>サキュバスとして昇華する</TM_ProgressionSuccubusAscensionAction>
+  <TM_ProgressionSuccubusAscensionNeedsOffering>「スコーン（嘲罵）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionSuccubusAscensionNeedsOffering>
+  <TM_ProgressionSuccubusAttunementAction>サキュバス同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionSuccubusAttunementAction>
+  <TM_ProgressionSuccubusAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionSuccubusAttunementNeedsOffering>
+  <TM_ProgressionGeomancer>ジオマンサー</TM_ProgressionGeomancer>
+  <TM_ProgressionGeomancerFoundationTrial>拘束されていない生きている別の人間型の味方に、自身の「ストーンスキン」の守護を新規に付与してください。</TM_ProgressionGeomancerFoundationTrial>
+  <TM_ProgressionGeomancerMasteryTrial>1回の自身の「エンケース（岩牢）」詠唱で、異なる新しい石壁セルを3マス以上生成してください。</TM_ProgressionGeomancerMasteryTrial>
+  <TM_ProgressionGeomancerAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionGeomancerAttunementHint>
+  <TM_ProgressionGeomancerAscensionAction>ジオマンサーとして昇華する</TM_ProgressionGeomancerAscensionAction>
+  <TM_ProgressionGeomancerAscensionNeedsOffering>「メテオ」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionGeomancerAscensionNeedsOffering>
+  <TM_ProgressionGeomancerAscensionRequirements>「達人」段階のジオマンサー、大魔法陣、および「メテオ」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「メテオ」が解放されます。</TM_ProgressionGeomancerAscensionRequirements>
+  <TM_ProgressionGeomancerAttunementAction>ジオマンサー同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionGeomancerAttunementAction>
+  <TM_ProgressionGeomancerAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionGeomancerAttunementNeedsOffering>
+  <TM_ProgressionTechnomancer>テクノマンサー</TM_ProgressionTechnomancer>
+  <TM_ProgressionTechnomancerFoundationTrial>自身の「テクノビット」に、損傷した自派閥の建造物を実際に修理させてください。</TM_ProgressionTechnomancerFoundationTrial>
+  <TM_ProgressionTechnomancerMasteryTrial>拘束されていない生きている別の人間型の味方に、自身の「テクノシールド」を付与または強化してください。</TM_ProgressionTechnomancerMasteryTrial>
+  <TM_ProgressionTechnomancerAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionTechnomancerAttunementHint>
+  <TM_ProgressionTechnomancerAscensionAction>テクノマンサーとして昇華する</TM_ProgressionTechnomancerAscensionAction>
+  <TM_ProgressionTechnomancerAscensionNeedsOffering>「オービタルストライク」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionTechnomancerAscensionNeedsOffering>
+  <TM_ProgressionTechnomancerAscensionRequirements>「達人」段階のテクノマンサー、大魔法陣、および「オービタルストライク」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「オービタルストライク」が解放されます。</TM_ProgressionTechnomancerAscensionRequirements>
+  <TM_ProgressionTechnomancerAttunementAction>テクノマンサー同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionTechnomancerAttunementAction>
+  <TM_ProgressionTechnomancerAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionTechnomancerAttunementNeedsOffering>
+  <TM_ProgressionBloodMage>血魔術師</TM_ProgressionBloodMage>
+  <TM_ProgressionBloodMageFoundationTrial>負傷を負っている拘束されていない生きている別の人間型の味方に、自身の「ブラッドシールド」を付与または強化してください。</TM_ProgressionBloodMageFoundationTrial>
+  <TM_ProgressionBloodMageMasteryTrial>生きている敵対ポーンに自身の「イグナイトブラッド（血液発火）」で実ダメージを合計20与えてください。</TM_ProgressionBloodMageMasteryTrial>
+  <TM_ProgressionBloodMageAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionBloodMageAttunementHint>
+  <TM_ProgressionBloodMageAscensionAction>血魔術師として昇華する</TM_ProgressionBloodMageAscensionAction>
+  <TM_ProgressionBloodMageAscensionNeedsOffering>「ブラッドムーン」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionBloodMageAscensionNeedsOffering>
+  <TM_ProgressionBloodMageAscensionRequirements>「達人」段階の血魔術師、大魔法陣、および「ブラッドムーン」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「ブラッドムーン」が解放されます。</TM_ProgressionBloodMageAscensionRequirements>
+  <TM_ProgressionBloodMageAttunementAction>血魔術師同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionBloodMageAttunementAction>
+  <TM_ProgressionBloodMageAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionBloodMageAttunementNeedsOffering>
+  <TM_ProgressionBloodMageTrialProgress>イグナイトブラッドダメージ: {0}/20。</TM_ProgressionBloodMageTrialProgress>
+  <TM_ProgressionEnchanter>エンチャンター</TM_ProgressionEnchanter>
+  <TM_ProgressionEnchanterFoundationTrial>自身の「トランスミューテート（物質変換）」を使用して原材料スタックの一部または全部を消費し、別の資源を1個以上生成してください。</TM_ProgressionEnchanterFoundationTrial>
+  <TM_ProgressionEnchanterMasteryTrial>拘束されていない生きている別の人間型の味方が装備している近接武器に、自身の「エンチャントウェポン」で新しい付与効果を掛けてください。</TM_ProgressionEnchanterMasteryTrial>
+  <TM_ProgressionEnchanterAscensionAction>エンチャンターとして昇華する</TM_ProgressionEnchanterAscensionAction>
+  <TM_ProgressionEnchanterAscensionNeedsOffering>「変身術（シェイプシフト）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionEnchanterAscensionNeedsOffering>
+  <TM_ProgressionEnchanterAscensionRequirements>「達人」段階のエンチャンター、大魔法陣、および「変身術」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「変身術」が解放されます。</TM_ProgressionEnchanterAscensionRequirements>
+  <TM_ProgressionEnchanterAttunementAction>エンチャンター同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionEnchanterAttunementAction>
+  <TM_ProgressionEnchanterAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionEnchanterAttunementHint>
+  <TM_ProgressionEnchanterAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionEnchanterAttunementNeedsOffering>
+  <TM_ProgressionChronomancer>クロノマンサー</TM_ProgressionChronomancer>
+  <TM_ProgressionChronomancerFoundationTrial>自身の「予知（プレディクション）」を有効にした状態で、標準イベントの予知に成功してイベントキューへ登録してください（予知を有効化するだけでは達成になりません）。</TM_ProgressionChronomancerFoundationTrial>
+  <TM_ProgressionChronomancerMasteryTrial>自身の「リバースタイム（時間逆行）」を使用して、マップ上の非敵対アイテムの耐久値を回復させるか、食料の腐敗進行度を減少させてください。</TM_ProgressionChronomancerMasteryTrial>
+  <TM_ProgressionChronomancerAscensionAction>クロノマンサーとして昇華する</TM_ProgressionChronomancerAscensionAction>
+  <TM_ProgressionChronomancerAscensionNeedsOffering>「リコール（時間遡行）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionChronomancerAscensionNeedsOffering>
+  <TM_ProgressionChronomancerAscensionRequirements>「達人」段階のクロノマンサー、大魔法陣、および「リコール」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「タイムマーク」経由の「リコール」が解放されます。</TM_ProgressionChronomancerAscensionRequirements>
+  <TM_ProgressionChronomancerAttunementAction>クロノマンサー同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionChronomancerAttunementAction>
+  <TM_ProgressionChronomancerAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionChronomancerAttunementHint>
+  <TM_ProgressionChronomancerAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionChronomancerAttunementNeedsOffering>
+  <TM_ProgressionBrightmage>光魔術師</TM_ProgressionBrightmage>
+  <TM_ProgressionBrightmageFoundationTrial>生きている敵対ポーンに自身の「ライトランス」で実ダメージを合計20与えてください。</TM_ProgressionBrightmageFoundationTrial>
+  <TM_ProgressionBrightmageMasteryTrial>自身の「ライトバースト」で、生きている敵対ポーンに実際の盲目状態を付与または強化してください。</TM_ProgressionBrightmageMasteryTrial>
+  <TM_ProgressionBrightmageAscensionAction>光魔術師として昇華する</TM_ProgressionBrightmageAscensionAction>
+  <TM_ProgressionBrightmageAscensionNeedsOffering>「光の精霊（スピリット・オブ・ライト）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionBrightmageAscensionNeedsOffering>
+  <TM_ProgressionBrightmageAscensionRequirements>「達人」段階の光魔術師、大魔法陣、および「光の精霊」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「光の精霊」が解放されます。</TM_ProgressionBrightmageAscensionRequirements>
+  <TM_ProgressionBrightmageAttunementAction>光魔術師同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionBrightmageAttunementAction>
+  <TM_ProgressionBrightmageTrialProgress>ライトランスダメージ: {0}/20。</TM_ProgressionBrightmageTrialProgress>
+  <TM_ProgressionBrightmageAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionBrightmageAttunementHint>
+  <TM_ProgressionBrightmageAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionBrightmageAttunementNeedsOffering>
+  <TM_ProgressionShaman>シャーマン</TM_ProgressionShaman>
+  <TM_ProgressionShamanFoundationTrial>自身が召喚した「治癒のトーテム」によって、拘束されていない生きている味方の負傷深刻度を合計8以上回復させてください。</TM_ProgressionShamanFoundationTrial>
+  <TM_ProgressionShamanMasteryTrial>自身の「ヘックス（呪詛）」呪文で、生きている生身の敵対ポーンに新しい呪詛を付与してください。</TM_ProgressionShamanMasteryTrial>
+  <TM_ProgressionShamanAscensionAction>シャーマンとして昇華する</TM_ProgressionShamanAscensionAction>
+  <TM_ProgressionShamanAscensionNeedsOffering>「守護精霊（ガーディアン・スピリット）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionShamanAscensionNeedsOffering>
+  <TM_ProgressionShamanAscensionRequirements>「達人」段階のシャーマン、大魔法陣、および「守護精霊」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「守護精霊」が解放されます。</TM_ProgressionShamanAscensionRequirements>
+  <TM_ProgressionShamanAttunementAction>シャーマン同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionShamanAttunementAction>
+  <TM_ProgressionShamanTrialProgress>治癒のトーテム回復量: {0}/8。</TM_ProgressionShamanTrialProgress>
+  <TM_ProgressionShamanAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionShamanAttunementHint>
+  <TM_ProgressionShamanAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionShamanAttunementNeedsOffering>
+  <TM_ProgressionGolemancer>ゴーレマンサー</TM_ProgressionGolemancer>
+  <TM_ProgressionGolemancerFoundationTrial>マナを消費する本来のルーン彫刻を完了し、生きている味方に新しいルーンまたは秘術タトゥーを刻んでください。</TM_ProgressionGolemancerFoundationTrial>
+  <TM_ProgressionGolemancerMasteryTrial>拘束されていない生きている別の味方に、「覚醒」「感情」「体躯」「守護」「活力」のいずれかの刻印を自らの手で新規に付与してください（既存の刻印の更新や上書きはカウントされません）。</TM_ProgressionGolemancerMasteryTrial>
+  <TM_ProgressionGolemancerAscensionAction>ゴーレマンサーとして昇華する</TM_ProgressionGolemancerAscensionAction>
+  <TM_ProgressionGolemancerAscensionNeedsOffering>「リビングウォール（生ける城壁）」の習得用巻物が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionGolemancerAscensionNeedsOffering>
+  <TM_ProgressionGolemancerAscensionRequirements>「達人」段階のゴーレマンサー、大魔法陣、および「リビングウォール」の習得用巻物が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ巻物が消費されて「リビングウォール」が解放されます。</TM_ProgressionGolemancerAscensionRequirements>
+  <TM_ProgressionGolemancerAttunementAction>ゴーレマンサー同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionGolemancerAttunementAction>
+  <TM_ProgressionGolemancerAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionGolemancerAttunementHint>
+  <TM_ProgressionGolemancerAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionGolemancerAttunementNeedsOffering>
+  <TM_ProgressionEmpath>エンパス</TM_ProgressionEmpath>
+  <TM_ProgressionEmpathFoundationTrial>恒久習得した自身の「マインドキラー」を使用して、敵対対象の心情を実際に低下させてください。</TM_ProgressionEmpathFoundationTrial>
+  <TM_ProgressionEmpathMasteryTrial>自身の「鎮圧のオーラ（サプレッシブ・オーラ）」を使用して、拘束されていない生きている別の味方に新しい感情保護を付与してください（既存の保護の更新はカウントされません）。</TM_ProgressionEmpathMasteryTrial>
+  <TM_ProgressionEmpathAttunementHint>非戦闘の代替手段: 大魔法陣にてシルバー100とゲーム内時間1時間を費やし、同調修練を完了できます。完了するのは現在の試練のみで、書物の読破や段階進行自体は別途必要です。</TM_ProgressionEmpathAttunementHint>
+  <TM_ProgressionEmpathAscensionAction>エンパスとして昇華する</TM_ProgressionEmpathAscensionAction>
+  <TM_ProgressionEmpathAscensionNeedsOffering>「秘術の洞察の宝玉」が到達可能な場所にあるか、既に所持している必要があります。</TM_ProgressionEmpathAscensionNeedsOffering>
+  <TM_ProgressionEmpathAscensionRequirements>「達人」段階のエンパス、大魔法陣、および「秘術の洞察の宝玉」1個が必要です。儀式にはゲーム内時間で1時間かかり、完了時にのみ宝玉が消費されて「シンビオシス（共生）」が解放されます（宿主や共生リンク自体は自動生成されません）。</TM_ProgressionEmpathAscensionRequirements>
+  <TM_ProgressionEmpathAttunementAction>エンパス同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionEmpathAttunementAction>
+  <TM_ProgressionEmpathAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionEmpathAttunementNeedsOffering>
+  <TM_SpiritRebirthCastUnavailable>スピリットの現在の形態ではこのアビリティを使用できません。</TM_SpiritRebirthCastUnavailable>
+</LanguageData>

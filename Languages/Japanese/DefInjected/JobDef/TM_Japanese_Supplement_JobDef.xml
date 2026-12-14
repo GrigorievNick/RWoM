@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ChargePortal.reportString>ポータルに魔力を充填中。</ChargePortal.reportString>
+  <DeactivatePortal.reportString>ポータルを停止中。</DeactivatePortal.reportString>
+  <JobDriver_AddEnchantingGem.reportString>エンチャント用にTargetAを装備中。</JobDriver_AddEnchantingGem.reportString>
+  <JobDriver_AssistMagicCircle.reportString>魔法陣の儀式を準備中。</JobDriver_AssistMagicCircle.reportString>
+  <JobDriver_Discord.reportString>不和を引き起こし中。</JobDriver_Discord.reportString>
+  <JobDriver_DoFor.reportString>攻撃を準備中。</JobDriver_DoFor.reportString>
+  <JobDriver_DoMagicBill.reportString>TargetAで魔術作業中。</JobDriver_DoMagicBill.reportString>
+  <JobDriver_EnchantItem.reportString>TargetAにエンチャント付与中。</JobDriver_EnchantItem.reportString>
+  <JobDriver_Entertain.reportString>周囲を楽しませ中。</JobDriver_Entertain.reportString>
+  <JobDriver_FleshChop.reportString>草木を伐採中。</JobDriver_FleshChop.reportString>
+  <JobDriver_FleshHarvest.reportString>植物を収穫中。</JobDriver_FleshHarvest.reportString>
+  <JobDriver_GolemAbilityJob.reportString>アビリティを使用中。</JobDriver_GolemAbilityJob.reportString>
+  <JobDriver_GolemAttackStatic.reportString>TargetAを照準中。</JobDriver_GolemAttackStatic.reportString>
+  <JobDriver_GolemDespawn.reportString>休眠移行中。</JobDriver_GolemDespawn.reportString>
+  <JobDriver_GolemDespawnWait.reportString>休眠移行中。</JobDriver_GolemDespawnWait.reportString>
+  <JobDriver_GolemSelfTend.reportString>自己修復中。</JobDriver_GolemSelfTend.reportString>
+  <JobDriver_GotoAndCast.reportString>魔法作業を実行中。</JobDriver_GotoAndCast.reportString>
+  <JobDriver_MechaMine.reportString>採掘プロトコル実行中。</JobDriver_MechaMine.reportString>
+  <JobDriver_PlaceLightningTrap.reportString>雷の罠を設置中。</JobDriver_PlaceLightningTrap.reportString>
+  <JobDriver_PsionicBarrier.reportString>サイオニック障壁を展開中。</JobDriver_PsionicBarrier.reportString>
+  <JobDriver_RemoveEnchantingGem.reportString>エンチャント用のTargetAを解除中。</JobDriver_RemoveEnchantingGem.reportString>
+  <JobDriver_SleepNow.reportString>睡眠中（子守唄）。</JobDriver_SleepNow.reportString>
+  <JobDriver_SpiritDrain.reportString>霊力を吸収中。</JobDriver_SpiritDrain.reportString>
+  <JobDriver_SummonDemon.reportString>生贄に印を刻み中。</JobDriver_SummonDemon.reportString>
+  <JobDriver_TM_Command.reportString>仲間を鼓舞中。</JobDriver_TM_Command.reportString>
+  <JobDriver_TM_GotoAndWait.reportString>指定地点で待機中。</JobDriver_TM_GotoAndWait.reportString>
+  <JobDriver_TM_Meditate.reportString>深い瞑想中。</JobDriver_TM_Meditate.reportString>
+  <JobDriver_TM_Teach.reportString>指導・鍛錬中。</JobDriver_TM_Teach.reportString>
+  <PlacePoisonTrap.reportString>毒の罠を設置中。</PlacePoisonTrap.reportString>
+  <PortalDestination.reportString>ポータルの行き先を指定中。</PortalDestination.reportString>
+  <PortalStockpile.reportString>ポータルから物資を転送中。</PortalStockpile.reportString>
+  <TMCastAbilitySelf.reportString>アビリティを使用中。</TMCastAbilitySelf.reportString>
+  <TMCastAbilityVerb.reportString>アビリティを使用中。</TMCastAbilityVerb.reportString>
+  <TMCastIdeoAbility.reportString>儀式アビリティを使用中。</TMCastIdeoAbility.reportString>
+  <TM_BestowClass.reportString>TargetAを秘術の道へと導き中。</TM_BestowClass.reportString>
+  <TM_BestowMagic.reportString>TargetAに魔法の才を授与中。</TM_BestowMagic.reportString>
+  <TM_ItemPortalTravel.reportString>ポータルへ進入中。</TM_ItemPortalTravel.reportString>
+  <TM_SearchTowerClue.reportString>廃墟の図書室を調査中。</TM_SearchTowerClue.reportString>
+  <TM_SeverMagic.reportString>TargetAから魔力を断ち切り中。</TM_SeverMagic.reportString>
+  <TM_SpellItemCast.reportString>アイテムの呪文を詠唱中。</TM_SpellItemCast.reportString>
+  <TM_StudyTowerSeal.reportString>図書室の結界を解読中。</TM_StudyTowerSeal.reportString>
+  <TM_UnlockAcademySeal.reportString>学院の封印を解読中。</TM_UnlockAcademySeal.reportString>
+  <UsePortal.reportString>ポータルを使用中。</UsePortal.reportString>
+</LanguageData>

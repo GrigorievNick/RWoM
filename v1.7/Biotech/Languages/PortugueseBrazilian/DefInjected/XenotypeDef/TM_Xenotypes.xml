@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>nascido do espírito</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>Uma linhagem luminosa da humanidade cujas almas ressoam através do véu entre o mundo mortal e o plano espiritual. Os nascidos do espírito despertam naturalmente com potencial mágico, sangue iluminado, alta sensibilidade psíquica e empatia serena, embora seus corpos etéreos sejam fisicamente delicados.</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>Humanos etéreos e psiquicamente ressonantes abençoados com dom mágico inato e sangue iluminado, ao custo de corpos frágeis.</TM_Xenotype_Spiritborn.descriptionShort>
+  <TM_Xenotype_Faekin.label>estirpe feérica</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>Portadores graciosos de uma antiga ancestralidade feérica silvestre. Movem-se com agilidade, encantam sem esforço e canalizam mana com harmonia natural, destacando-se como druidas, bardos e elementalistas enquanto evitam golpes pesados na linha de frente.</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>Descendentes ágeis e graciosos de linhagem feérica com potencial mágico natural e constituição delicada.</TM_Xenotype_Faekin.descriptionShort>
+  <TM_Xenotype_Giantsblood.label>nascido de gigantes</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>Imponentes descendentes de míticos gigantes primordiais. Nascidos com vigor guerreiro inato, sangue de gigante, postura inabalável e resistência férrea, dominam os combates corpo a corpo.</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>Colossos marciais com vigor guerreiro inato, sangue de gigante e resistência inabalável.</TM_Xenotype_Giantsblood.descriptionShort>
+  <TM_Xenotype_Demonkin.label>estirpe demoníaca</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>Mortais tocados há gerações pelo fogo demoníaco planar. Possuem profundos reservatórios de mana, visão que atravessa a noite e resistência ao fogo e às toxinas, embora um temperamento explosivo ferva sob sua pele.</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>Conjuradores de herança planar com profundos poços de mana, visão noturna, resistência ao fogo e gênio feroz.</TM_Xenotype_Demonkin.descriptionShort>
+  <TM_Xenotype_ManaPariah.label>sangue nulo</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>Caçadores de bruxas geneticamente projetados cujas células repelem ativamente a mana bruta. Os sangue nulo carregam alergia hereditária a mana junto com vigor marcial desperto, velocidade e durabilidade em combate, destacando-se como vanguardas antimagia.</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>Especialistas marciais que repelem mana, criados para caçar conjuradores renegados com velocidade, vigor e resistência.</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

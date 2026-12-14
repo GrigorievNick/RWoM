@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagofuelReservoir.label>マゴ燃料タンク</TM_MagofuelReservoir.label>
+  <TM_MagofuelReservoir.description>マゴ燃料と個別のマナチャージを貯蔵します。マゴ燃料をマナへ変換できるほか、魔術師が設定した個人予備マナを手元に残しつつタンクへマナを充填することも可能です。発電やマナから燃料への逆変換はできません。</TM_MagofuelReservoir.description>
+</LanguageData>

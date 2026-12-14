@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AssassinGuild_Base.label>公会军需商</TM_AssassinGuild_Base.label>
+  <TM_AssassinGuild_Caravan.label>公会军需商</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>公会军需商</TM_AssassinGuild_Visitor.label>
+  <TM_DarkCoven_Base.label>集会试剂商人</TM_DarkCoven_Base.label>
+  <TM_DarkCoven_Caravan.label>集会试剂商人</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>集会试剂商人</TM_DarkCoven_Visitor.label>
+  <TM_WarriorOrder_Base.label>教团军需官</TM_WarriorOrder_Base.label>
+  <TM_WarriorOrder_Caravan.label>教团军需官</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>教团军需官</TM_WarriorOrder_Visitor.label>
+</LanguageData>

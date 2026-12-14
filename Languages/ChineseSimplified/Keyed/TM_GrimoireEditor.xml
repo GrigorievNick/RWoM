@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EditorTitle>魔典编辑器</TM_EditorTitle>
+  <TM_EditorOpen>打开魔典编辑器</TM_EditorOpen>
+  <TM_EditorOpenTip>编辑此角色的 RWoM 职业与成长进度。编辑器始终绑定于标题栏所示的角色。</TM_EditorOpenTip>
+  <TM_EditorDev>开发：魔典编辑器</TM_EditorDev>
+  <TM_EditorNoClass>无职业</TM_EditorNoClass>
+  <TM_EditorClassTab>职业与进阶</TM_EditorClassTab>
+  <TM_EditorProgressTab>等级与点数</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>法术与招式</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>魔法等级</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>武技等级</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>已学技能：{0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>统计已习得的不同法术与招式系列（含被动技能）。高阶形态与重复条目不计为额外技能。</TM_EditorCountTip>
+  <TM_EditorClassTip>当前的 RWoM 职业、基础分支与进阶阶段。法师、战士与魔战士为基础分支，不直接赋予专精或额外等级。</TM_EditorClassTip>
+  <TM_EditorBeta>新版职业进阶（测试版）</TM_EditorBeta>
+  <TM_EditorModeTip>选择下一次指派职业时采用的进阶体系。须先在 RWoM 设置中启用新版职业进阶。仅勾选此项不会直接改动角色。</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>按名称或内部标识符筛选职业。选中条目后点击应用以更改职业。</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>按名称搜索法术与招式。将鼠标悬停在卡片上可查看能力说明。</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>更改职业会重置已投入的技能强化。应用前请确认重置规则。</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>经典体系下更改职业会重置经验、等级与强化。新版进阶体系下仅在相同的魔法或武技分支内保留经验与等级，重置强化并重新计算可用点数；新分支从零开始。通过卷轴独立习得的法术予以保留。灵体转化与基因绑定的职业需通过各自支持的操作更改。更改职业会放弃编辑器所有分页中未应用的草稿。</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>应用职业更改</TM_EditorApplyClass>
+  <TM_EditorXP>总经验值</TM_EditorXP>
+  <TM_EditorPoints>可用点数</TM_EditorPoints>
+  <TM_EditorLevelTip>在此职业允许的范围内设置等级。必要时会将总经验调整至所选等级对应的区间。可用点数需单独编辑。</TM_EditorLevelTip>
+  <TM_EditorXPTip>累计总经验值。应用时会被限制在所选等级的经验区间内，以免下一游戏刻回退所选等级。不会消耗学习物品或资源。</TM_EditorXPTip>
+  <TM_EditorPointsTip>未分配的强化点数。修改此数值不会自动购买或移除任何技能强化。</TM_EditorPointsTip>
+  <TM_EditorApply>应用更改</TM_EditorApply>
+  <TM_EditorDiscard>放弃并重新加载</TM_EditorDiscard>
+  <TM_EditorApplied>更改已应用。</TM_EditorApplied>
+  <TM_EditorDraftHint>修改内容在点击应用前仅保存在草稿中。关闭窗口会放弃未应用的更改。</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>另一名角色的魔典编辑器正处于打开状态。是否放弃其未应用的更改并切换到当前所选角色？</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>当前无法编辑此角色。请先结束正在进行的形态转化或灵体附身。</TM_EditorUnavailable>
+  <TM_EditorStale>打开草稿期间该角色的成长数据已发生变化。请先重新加载当前数值再应用更改。</TM_EditorStale>
+  <TM_EditorRange>数值超出允许范围。等级与点数不能为负数。</TM_EditorRange>
+  <TM_EditorMissingBranch>编辑此成长分支前，请先指派对应的魔法或武技职业。</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>指派新版进阶职业前，请先在 RWoM 设置中启用新版职业进阶。</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>此职业或形态转化不支持通过编辑器直接指派。</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>已习得</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>应用更改时赋予或遗忘此技能。遗忘技能会同时重置其阶位与强化等级。</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>高级编辑模式</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>绕过职业阶段的学习限制，但仍需拥有对应的魔法或武技分支。此选项不会开启开发者模式。</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>技能阶位</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>选择该技能系列下的具体能力变体。0 为第一阶；现有冷却时间会保留。</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>威力</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>效率</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>通用</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>在该技能允许的范围内设置强化等级。上限为 0 表示无此项强化。编辑器修改不会消耗或返还技能点。</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>自动施放偏好</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>保存此技能的自动施放设置。仅支持自动施放的能力可使用此功能。</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>将此技能的待定修改应用到角色、魔典与能力按钮。</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>返回技能列表</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>返回列表并放弃对此技能未应用的更改。</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>此技能受当前职业进阶阶段限制而未解锁。</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>全局强化</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>应用所有待定的全局强化。不会消耗或返还技能点，也不会自动回满当前法力与体力。</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>放弃待定的全局强化修改，并重新加载角色当前数值。</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>资源</TM_EditorResourceTab>
+  <TM_EditorMana>法力</TM_EditorMana>
+  <TM_EditorStamina>体力</TM_EditorStamina>
+  <TM_EditorFill>填满</TM_EditorFill>
+  <TM_EditorResourceTip>按魔典相同的单位编辑当前资源量（100 = 1 个基础池）。“填满”会将当前常规上限填入草稿，点击“应用更改”后生效。若不改动法力栏，现有的超载法力会保留。此操作不会改变资源上限或恢复速度。</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>放弃待定的资源修改并重新读取角色当前资源量。</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>此角色尚未拥有法力或体力需求。请先指派职业并等待 RWoM 初始化资源。</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>应用时重置 RWoM 能力冷却</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>清除当前及已保存的 RWoM 魔法与武技冷却时间。已学技能及其强化保持不变。仅在点击“应用更改”时生效。</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>此阶段需要通过专门的晋升或转化操作解锁。</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>请先完成该阶段的试炼，或明确开启高级编辑模式绕过限制。</TM_EditorTrialRequired>
+  <TM_EditorStages>职业阶段</TM_EditorStages>
+  <TM_EditorStagesTip>查看新版学派分支、当前所处阶段以及已记录的试炼进度。</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>尚未选择新版学派分支。请先选择一个职业。</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>晋升一阶</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>将此魔法学派晋升至进阶或精通阶段，并在不消耗典籍、经验或点数的情况下授予对应阶段技能。常规编辑需先完成试炼；高级编辑模式会一并将其标记为已完成。确认后立即生效。</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>入门</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>进阶</TM_EditorStageAdept>
+  <TM_EditorStageMaster>精通</TM_EditorStageMaster>
+  <TM_EditorStageAscended>飞升</TM_EditorStageAscended>
+  <TM_EditorAscend>授予飞升</TM_EditorAscend>
+  <TM_EditorAscendTip>在不消耗仪式祭品的情况下授予此学派的飞升阶段与终极能力。高级模式还会一并记录飞升试炼完成。每个角色仅限一个符合条件的魔法学派飞升。此操作仅授予能力，不会自动施放或将角色转化为巫妖。确认后立即生效。</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>选择晋升方向</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>通过职业原有的授予逻辑选择下一武技阶段及其专精。高级模式可直接完成试炼。飞升仍需达到武技 30 级，如有需要请先单独修改等级。经验值与技能点予以保留。确认后立即生效。</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>此项晋升需要武技等级达到 30 级。如有需要可在“等级与点数”分页中修改。</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>职业拒绝了该选择：可能缺少前置能力，或与保留的成长记录冲突。编辑器未完成该试炼。</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>最后防线</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>掩护盟友</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>选择超级士兵的武器流派。此操作只授予对应专精，不改变等级、经验或进阶阶段。该学派只能选择一次武器流派。</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>未习得</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>遗忘此法术还会取消当前的时间印记，并清除已保存的返回坐标、健康与需求快照。角色当前的健康与需求不会改变。</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>无法更新该能力。编辑器已恢复原先的技能数据与能力按钮，当前草稿仍保持打开。</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>无法授予该阶段的能力。已恢复原先的阶段、试炼与技能数据，您可以重试。</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>应用本页中的等级、经验与可用点数。其他分页中的待定修改予以保留。</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>放弃本页中待定的等级、经验与点数修改，并重新加载角色当前数值。其他分页中的待定修改予以保留。</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>关闭编辑器并放弃所有未应用的更改。已应用的更改仍保留在角色身上。</TM_EditorCloseTip>
+  <TM_EditorLineage>血脉传承</TM_EditorLineage>
+  <TM_EditorLineageMagic>魔法世代</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>武技世代</TM_EditorLineageMight>
+  <TM_EditorLineageBack>返回等级页</TM_EditorLineageBack>
+  <TM_EditorLineageHint>请分别为各分支输入世代数。输入 0 并点击“应用更改”可清除继承的血脉。</TM_EditorLineageHint>
+  <TM_EditorLineageClear>清除</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>请输入非负整数。</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>无继承血脉。</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>第 {0} 代。能力伤害 +{1}，资源恢复 +{2}。</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>第 {0} 代（潜伏）。激活后，能力伤害 +{1}，资源恢复 +{2}。</TM_EditorLineageDormantPreview>
+</LanguageData>

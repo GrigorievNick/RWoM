@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Chemical_ManaPotion.description>マナポーションの成分と作用に依存症となっており、継続して摂取しなければ深刻な禁断症状に苦しむことになる。</Chemical_ManaPotion.description>
+  <Chemical_ManaPotion.label>マナポーション</Chemical_ManaPotion.label>
+  <Chemical_Syrrium.description>理想の自分でいるためにはシリウムが欠かせないと信じ込んでいる。禁断症状の大部分は自己不信と不安感だが、深刻な脳損傷を引き起こすこともある。</Chemical_Syrrium.description>
+  <Chemical_Syrrium.label>シリウム</Chemical_Syrrium.label>
+  <TM_GolemEnergy.description>ゴーレムのエネルギー残量。</TM_GolemEnergy.description>
+  <TM_GolemEnergy.label>エネルギー</TM_GolemEnergy.label>
+  <TM_GolemRage.description>ゴーレムの怒りゲージ。</TM_GolemRage.description>
+  <TM_GolemRage.label>怒り</TM_GolemRage.label>
+  <TM_Mana.description>現在のマナ残量。</TM_Mana.description>
+  <TM_Mana.label>マナ</TM_Mana.label>
+  <TM_SpiritND.description>現在の霊力残量。</TM_SpiritND.description>
+  <TM_SpiritND.label>霊力</TM_SpiritND.label>
+  <TM_Stamina.description>現在のスタミナ残量。</TM_Stamina.description>
+  <TM_Stamina.label>スタミナ</TM_Stamina.label>
+  <TM_Travel.description>旅への欲求は、コロニーを離れて過ごした時間を表す。キャラバン隊に送り出すことで満たされる。</TM_Travel.description>
+  <TM_Travel.label>旅</TM_Travel.label>
+</LanguageData>

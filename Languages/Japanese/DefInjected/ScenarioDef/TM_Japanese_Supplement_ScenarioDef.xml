@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbandonedAcademy.description>3人の入植者が忘れ去られた魔法学院へと辿り着く。屋根付きの環状回廊が空に開けた4つの荒れ果てた露天温室を囲み、封印された扉の向こうには学生寮、講義室、図書館、倉庫、医務室、そしてキメラ学研究棟が眠っている。回廊には下級エレメンタルが徘徊し、闇の魔術結社が図書館と実験室を占拠し、暗殺者ギルドが野営地と補給庫を押さえている。一部屋ずつ学院を奪還せよ。Anomaly導入時はシャンブラーがキメラ学棟に巣食い、未導入時はRWoMの魔物が潜む。通常のコロニーマップと現地の気候を使用し、ベータ版クラス成長システムは必須ではない。</TM_AbandonedAcademy.description>
+  <TM_AbandonedAcademy.label>打ち捨てられた魔法学院</TM_AbandonedAcademy.label>
+  <TM_AbandonedAcademy.scenario.summary>安全な居住区から始まる3人の入植者。クラスを持たない入植者にはランダムな魔法クラスが付与される。1つのマップに広がる環状の魔法学院を探索し、封印された扉を解き、巣食う敵を討ち払って各部屋を奪還せよ。</TM_AbandonedAcademy.scenario.summary>
+  <TM_LoneSpirit.description>あなたは肉体を持たぬまま目覚める。周囲では生者の世界が変わらず営まれている。器となる体を見つけ出し、二度目の生をどのように歩むか選び取れ。ベータ版クラス成長システムが必須です。</TM_LoneSpirit.description>
+  <TM_LoneSpirit.label>孤独なスピリット</TM_LoneSpirit.label>
+  <TM_LoneSpirit.scenario.summary>1体の実体なきスピリット。用意された宿主はいない――自らの手で器を見つけ出せ。ベータ版クラス成長システムが必須です。</TM_LoneSpirit.scenario.summary>
+  <TM_VillageGraveyardSpirits.description>忘れ去られた村の墓地で3つの魂が目覚める。墓は暴かれており、手の届くところに遺体が横たわっている。それぞれの器を選び、再び歩み始めよ。ベータ版クラス成長システムが必須です。</TM_VillageGraveyardSpirits.description>
+  <TM_VillageGraveyardSpirits.label>村の墓地のスピリットたち</TM_VillageGraveyardSpirits.label>
+  <TM_VillageGraveyardSpirits.scenario.summary>3体の実体なきスピリット、掘り返された3つの墓、そして晒された3体の遺体。任意のタイミングで憑依できる。ベータ版クラス成長システムが必須です。</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

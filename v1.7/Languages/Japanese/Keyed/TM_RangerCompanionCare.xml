@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_RangerCareHint>同じ絆動物を12日間世話してください（{0}/12）。1日1回、同じマップ上で様子を見に行きます。相棒を変更すると未完了の試練はリセットされます。「動物の友」で動物を解放または交代させると恒久的に離別する場合があります。</TM_RangerCareHint>
+  <TM_RangerCareOrder>{0}を世話する</TM_RangerCareOrder>
+  <TM_RangerClaimTrap>「毒罠」を習得する</TM_RangerClaimTrap>
+</LanguageData>

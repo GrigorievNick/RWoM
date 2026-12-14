@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>强身补剂</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>炼金武道活力在肌肉间奔涌，加速体力恢复并增强身体耐力。</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>经脉通明</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>调和畅通的经脉气机提升了武道反应、闪避时机与内在真气运转。</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>灵能共鸣</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>高涨的神经奥术共鸣强化了灵能专注与战斗威力。</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>火力掩护教范</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>飞升超级士兵的火控专注状态，大幅提升弹道精度与目标锁定速度。</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>战地军医兴奋剂</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>战场应急战斗兴奋剂，压制疼痛并提升火力下的冲刺与包扎速度。</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>幽影蚀日</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>披覆活体暗影，将刀锋杀意与位面闪避融为一体。</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>命匣魂体初凝</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>抵御真正死亡后刚由巫妖命匣重塑躯壳，肉身容器正在趋于稳定。</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>奥术核心超频</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>经魔法阵“魔像核心超频”大型仪式充能，大幅加快移动与作业伺服机构。</TM_GolemOverclockHD.description>
+</LanguageData>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>vigor alquímico</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>Vigor marcial alquímico que percorre os músculos, acelerando a recuperação de resistência e a capacidade física.</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>clareza dos meridianos</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>Fluxo harmonizado nos meridianos que melhora os reflexos marciais, a esquiva e a circulação interna de Chi.</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>ressonância psiónica</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>Ressonância neuro-arcana intensificada que amplifica o foco psiónico e o poder de combate.</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>doutrina de fogo de cobertura</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>Concentração de controlo de tiro de Super Soldado Ascendido que concede maior precisão balística e aquisição rápida de alvos.</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>estimulante de médico de combate</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>Estimulante de emergência em campo de batalha que suprime a dor e acelera a corrida sob fogo.</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>eclipse umbral</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>Envolto em sombra viva, combinando letalidade marcial com evasão planar.</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>reconstituição por filactério</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>Recentemente reconstituído a partir de um filactério de Lich após evitar a morte verdadeira. O receptáculo corpóreo está a estabilizar.</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>sobrecarga do núcleo arcano</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>Sobrecarregado por um megaprojeto do Círculo Mágico, acelerando os servomecanismos de locomoção e trabalho.</TM_GolemOverclockHD.description>
+</LanguageData>

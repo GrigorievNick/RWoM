@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SmallMagicalThruster.label>小型魔法スラスター</TM_SmallMagicalThruster.label>
+  <TM_SmallMagicalThruster.description>グラヴシップの航続距離を伸ばすマゴ燃料スラスターです。同じグラヴシップに搭載されたタンクから、接続されたマナビーコン経由でマゴ燃料を受け取ります。内蔵タンクを持たず、マナ・化合燃料・アストロ燃料は使用できません。リンクされたグラヴエンジン、船体下部構造、および屋外に面した障害物のない噴射口が必要です。燃料はグラヴシップの発進時に消費されます。</TM_SmallMagicalThruster.description>
+  <TM_LargeMagicalThruster.label>大型魔法スラスター</TM_LargeMagicalThruster.label>
+  <TM_LargeMagicalThruster.description>グラヴシップの航続距離を伸ばすマゴ燃料スラスターです。同じグラヴシップに搭載されたタンクから、接続されたマナビーコン経由でマゴ燃料を受け取ります。内蔵タンクを持たず、マナ・化合燃料・アストロ燃料は使用できません。リンクされたグラヴエンジン、船体下部構造、および屋外に面した障害物のない噴射口が必要です。燃料はグラヴシップの発進時に消費されます。</TM_LargeMagicalThruster.description>
+</LanguageData>

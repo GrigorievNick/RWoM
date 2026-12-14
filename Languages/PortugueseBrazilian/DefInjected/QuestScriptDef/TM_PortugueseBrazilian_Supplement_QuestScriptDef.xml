@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+    <li>questDescription->[asker_nameFull], [asker_faction_leaderTitle] de [asker_faction_name], nos enviou uma mensagem. Ao que parece, [siteFaction_pawnsPlural] montaram um posto avançado nas proximidades e ameaçam atacar o vilarejo a menos que [asker_faction_name] entregue seus artefatos. O acampamento é controlado por [siteFaction_name].
+\n[asker_nameDef] está nos pedindo para eliminar esses bandidos vis, o que significa destruí-los ou expulsá-los de seu posto avançado. [asker_label] informa que [sitePart0_description].
+\nSe tivermos sucesso, [asker_label] nos enviará alguns dos artefatos; [allRewardsDescriptions]</li>
+  </TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+    <li>questName->Os Bandidos Arcanos de [asker_nameDef]</li>
+    <li>questName->Acampamento de Bandidos Arcanos de [enemyFaction_pawnsPlural]</li>
+    <li>questName->O Acampamento de Bandidos Arcanos</li>
+    <li>questName->O Acampamento de Saqueadores Arcanos</li>
+    <li>questName->Destruir os Bandidos Arcanos</li>
+    <li>questName->Ajudar [asker_nameDef] a Proteger Artefatos Mágicos</li>
+  </TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>Missão expirada: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>Missão expirada: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>Os bandidos arcanos roubaram com sucesso os artefatos de [asker_faction_name]. [asker_label] está descontente com sua omissão.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>Os bandidos arcanos roubaram com sucesso os artefatos de [asker_faction_name]. [asker_label] está descontente com vocês.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>Recompensa chegou</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>Pagamento entregue</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>Vocês derrotaram os bandidos arcanos!
+
+A recompensa de [asker_faction_name] chegou.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>Vocês derrotaram os bandidos arcanos!
+
+O pagamento de [asker_faction_name] foi entregue.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>Missão fracassada: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>Missão fracassada: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>Após seu ataque malsucedido, os bandidos arcanos atacaram imediatamente e roubaram vários artefatos. [asker_label] está decepcionado com vocês.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>Após sua investida malsucedida, os bandidos arcanos partiram logo para o ataque e roubaram vários artefatos. [asker_label] está decepcionado com vocês.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CombatShieldStatusStandby>待機中: 別の戦闘シールド発生器が稼働中</TM_CombatShieldStatusStandby>
+  <TM_CombatShieldStatus>ネットワークシールド: {0} / {1} HP</TM_CombatShieldStatus>
+  <TM_CombatShieldSourceHP>この装置のシールド: {0} / {1} HP</TM_CombatShieldSourceHP>
+  <TM_CombatShieldReboot>シールド再起動まで: {0} 秒</TM_CombatShieldReboot>
+  <TM_CombatShieldNetworkHP>ネットワークシールド: {0} / {1}</TM_CombatShieldNetworkHP>
+  <TM_CombatShieldPeace>平時モード: 維持費10%（HP回復コストは通常通り）</TM_CombatShieldPeace>
+  <TM_CombatShieldCombat>戦闘モード: 通常維持費</TM_CombatShieldCombat>
+</LanguageData>

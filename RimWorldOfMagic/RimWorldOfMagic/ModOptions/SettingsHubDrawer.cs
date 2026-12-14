@@ -107,6 +107,10 @@ namespace TorannMagic.ModOptions
 
                 y += 34f;
 
+                // Installed Module Versions & Steam Workshop Update Banner
+                TM_WorkshopUpdateMonitor.DrawSettingsBanner(new Rect(canvas.x, y, canvas.width, 32f));
+                y += 36f;
+
                 bool searching = !string.IsNullOrWhiteSpace(SearchQuery);
                 if (!searching)
                 {
@@ -227,6 +231,8 @@ namespace TorannMagic.ModOptions
                 s.needMultiplier, 0f, 10f, "0", "10", 0.1f, w, ref y, q);
             s.abilityCooldownMultiplier = DrawSlider("TM_GlobalCooldown", "Global ability cooldown:", s.abilityCooldownMultiplier.ToString("P0"), "TM_GlobalTimingDesc",
                 Compatibility.AbilityTiming.SafeMultiplier(s.abilityCooldownMultiplier), 0.1f, 5f, "10%", "500%", 0.1f, w, ref y, q);
+            s.combatAbilityCooldownMultiplier = DrawSlider("TM_CombatCooldown", "Combat ability cooldown multiplier:", Compatibility.AbilityTiming.CombatCooldownMultiplier.ToString("P0"), "TM_CombatCooldownDesc",
+                Compatibility.AbilityTiming.CombatCooldownMultiplier, 0.2f, 1.5f, "20%", "150%", 0.05f, w, ref y, q);
             s.abilityWarmupMultiplier = DrawSlider("TM_GlobalWarmup", "Global ability warmup:", s.abilityWarmupMultiplier.ToString("P0"), "TM_GlobalTimingDesc",
                 Compatibility.AbilityTiming.SafeMultiplier(s.abilityWarmupMultiplier), 0.1f, 5f, "10%", "500%", 0.1f, w, ref y, q);
 
@@ -243,6 +249,14 @@ namespace TorannMagic.ModOptions
             }
             _ = beforeBeta;
 
+            s.maxClassesPerPawn = Settings.ClampMaxClassesPerPawn(Mathf.RoundToInt(DrawSlider(
+                "TM_MaxClassesPerPawn",
+                "Max classes per pawn (Multi-class limit):",
+                Settings.ClampMaxClassesPerPawn(s.maxClassesPerPawn).ToString(),
+                "TM_MaxClassesPerPawnDesc",
+                Settings.ClampMaxClassesPerPawn(s.maxClassesPerPawn),
+                1f, 6f, "1", "6", 1f, w, ref y, q)));
+
             s.magicyteChance = DrawSlider("MagicyteChance", "Raw Magicyte mining yield chance:", s.magicyteChance.ToString("P1"), "MagicyteChanceDesc",
                 s.magicyteChance, 0f, 0.05f, "0%", "5%", 0.001f, w, ref y, q);
             s.undeadUpkeepMultiplier = DrawSlider("TM_UndeadUpkeepMultiplier", "Undead mana upkeep multiplier:", s.undeadUpkeepMultiplier.ToString("P0"), "TM_UndeadUpkeepMultiplierDesc",
@@ -256,6 +270,23 @@ namespace TorannMagic.ModOptions
             DrawCheckbox("TM_CreateAreas", "Auto-create Earth Sprite & Elemental Rift areas", "TM_CreateAreasDesc", ref s.autoCreateAreas, w, ref y, q);
             DrawCheckbox("TM_SlavesCanScribe", "Allow slaves to scribe class tomes", "TM_SlavesCanScribeDesc", ref s.SlavesCanScribe, w, ref y, q);
             DrawCheckbox("TM_EnableElementalReactions", "Enable cross-elemental spell reactions (Melt, Conduct, Eclipse, Crimson Shatter, Wildfire)", "TM_EnableElementalReactionsDesc", ref s.enableElementalReactions, w, ref y, q);
+            bool prevAetherEnabled = s.enableAetherFlow;
+            DrawCheckbox("TM_EnableAetherFlow", "Enable Mana Currents, Aether Engineering & Crystals system (Aether Flow)", "TM_EnableAetherFlowDesc", ref s.enableAetherFlow, w, ref y, q);
+            if (prevAetherEnabled != s.enableAetherFlow)
+            {
+                AetherFlow.AetherFlowToggleUtility.NotifySettingSyncIfNeeded();
+            }
+            if (s.enableAetherFlow)
+            {
+                DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, w, ref y, q);
+                s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
+                    "TM_AetherViscosity",
+                    "Local Aether viscosity (syrupy resistance):",
+                    Settings.ClampAetherViscosity(s.aetherViscosity).ToString("P0"),
+                    "TM_AetherViscosityDesc",
+                    Settings.ClampAetherViscosity(s.aetherViscosity),
+                    0.40f, 2.00f, "40%", "200%", 0.05f, w, ref y, q));
+            }
             y += 8f;
         }
 
@@ -284,6 +315,14 @@ namespace TorannMagic.ModOptions
         private static void DrawDisplaySection(Settings s, float w, ref float y, string q, bool showHeader)
         {
             if (showHeader) DrawSectionHeader(Tr("TM_SettingsTab_Display", "Display & Visuals"), w, ref y);
+
+            string iconStyleLabel = Tr("TM_AbilityIconStyle", "Ability icon style");
+            string iconStyleDesc = "TM_AbilityIconStyleDesc".CanTranslate() ? "TM_AbilityIconStyleDesc".Translate().Resolve() : "old-style classic new vanilla rwom ability icons";
+            if (MatchesFilter(q, iconStyleLabel, iconStyleDesc, DisplayOptionsWindow.IconStyleLabel(false), DisplayOptionsWindow.IconStyleLabel(true), "icon", "old", "classic"))
+            {
+                DisplayOptionsWindow.DrawAbilityIconStyleSelector(new Rect(4f, y, w - 8f, 28f));
+                y += 32f;
+            }
 
             string animaLabel = Tr("TM_AnimaMeditationMotes", "Anima tree meditation visuals");
             string animaDesc = "TM_AnimaMeditationMotesDesc".CanTranslate() ? "TM_AnimaMeditationMotesDesc".Translate().Resolve() : "anima meditation motes";
@@ -316,6 +355,7 @@ namespace TorannMagic.ModOptions
             DrawCheckbox("showLevelUpMessage", "Show level-up notification messages", null, ref s.showLevelUpMessage, w, ref y, q);
             DrawCheckbox("TM_ShowGrimoireMilestoneAlert", "Show 'Grimoire progression ready' alert (unspent points / stage trials)", "TM_ShowGrimoireMilestoneAlertDesc", ref s.showGrimoireMilestoneAlert, w, ref y, q);
             DrawCheckbox("TM_ShowTacticalStatusAlerts", "Show Golem critical, Undead mana deficit & Portal charge alerts", "TM_ShowTacticalStatusAlertsDesc", ref s.showTacticalStatusAlerts, w, ref y, q);
+            DrawCheckbox("TM_ShowWorkshopUpdateNotifications", "Show Steam Workshop mod update notifications (Main Menu & quiet in-game alert)", "TM_ShowWorkshopUpdateNotificationsDesc", ref s.showWorkshopUpdateNotifications, w, ref y, q);
 
             DrawCheckbox("AIMarking", "Show class marker over hostile AI spellcasters", "TM_AIMarkingDesc", ref s.AIMarking, w, ref y, q);
             DrawCheckbox("AIFighterMarking", "Show class marker over hostile AI martial fighters", "TM_AIFighterMarkingDesc", ref s.AIFighterMarking, w, ref y, q);
@@ -373,6 +413,7 @@ namespace TorannMagic.ModOptions
                 (TraitLabel(TorannMagicDefOf.TM_Shaman, "Shaman"), () => s.Shaman, v => s.Shaman = v),
                 (TraitLabel(TorannMagicDefOf.TM_Golemancer, "Golemancer"), () => s.Golemancer, v => s.Golemancer = v),
                 (TraitLabel(TorannMagicDefOf.TM_Empath, "Empath"), () => s.Empath, v => s.Empath = v),
+                (TraitLabel(TorannMagicDefOf.TM_WeatherMage, "Weather Mage"), () => s.WeatherMage, v => s.WeatherMage = v),
 
                 (TraitLabel(TorannMagicDefOf.Gladiator, "Gladiator"), () => s.Gladiator, v => s.Gladiator = v),
                 (TraitLabel(TorannMagicDefOf.Bladedancer, "Bladedancer"), () => s.Bladedancer, v => s.Bladedancer = v),
@@ -517,7 +558,7 @@ namespace TorannMagic.ModOptions
         {
             s.Arcanist = s.FireMage = s.IceMage = s.LitMage = s.Geomancer = s.Druid = s.Paladin = s.Priest = s.Bard =
                 s.Summoner = s.Necromancer = s.Technomancer = s.Demonkin = s.BloodMage = s.Enchanter = s.Chronomancer =
-                s.ChaosMage = s.Wanderer = s.Brightmage = s.Shaman = s.Golemancer = s.Empath = enabled;
+                s.ChaosMage = s.Wanderer = s.Brightmage = s.Shaman = s.Golemancer = s.Empath = s.WeatherMage = enabled;
             s.Gladiator = s.Bladedancer = s.Sniper = s.Ranger = s.Faceless = s.Psionic = s.DeathKnight = s.Monk =
                 s.Wayfarer = s.Commander = s.SuperSoldier = s.Shadow = s.Apothecary = enabled;
             s.ArcaneConduit = s.ManaWell = s.Boundless = s.Enlightened = s.Cursed = s.FaeBlood = s.GiantsBlood = enabled;
@@ -532,6 +573,7 @@ namespace TorannMagic.ModOptions
         {
             s.xpMultiplier = 1f;
             s.abilityCooldownMultiplier = 1f;
+            s.combatAbilityCooldownMultiplier = 0.50f;
             s.abilityWarmupMultiplier = 1f;
             s.needMultiplier = 1f;
             s.deathExplosionRadius = 3f;
@@ -568,9 +610,16 @@ namespace TorannMagic.ModOptions
             s.showWarmupTelegraph = true;
             s.showAvatarAndGroundVfx = true;
             s.showEnhancedGizmoFrames = true;
+            s.useClassicAbilityIcons = false;
+            TMAbilityIconTheme.ApplyActiveTheme();
             s.enableElementalReactions = true;
+            s.enableAetherFlow = true;
+            s.hardcoreAetherConservation = false;
+            s.aetherViscosity = 1.0f;
             s.showGrimoireMilestoneAlert = true;
             s.showTacticalStatusAlerts = true;
+            s.showWorkshopUpdateNotifications = true;
+            s.maxClassesPerPawn = 2;
         }
 
         public static void ApplyRelaxedPreset(Settings s)

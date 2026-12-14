@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SelfWritingTome.label>自书魔典</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>一本羽毛笔能够自行誊录、比对并推演思路的附魔典籍。将其安装在铜制诵书台上可辅助研究。</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>自书诵书台</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>安置自书魔典的铜制诵书台。为其补充粗糙的魔法原石，并放置在设有匹配当前研究项目的研究台房间内。同一房间书柜中存放的不同书籍可加快其研究速度（最多计入5种不同书名）。同一时间只能有一座诵书台开展研究。</TM_SelfWritingLectern.description>
+</LanguageData>

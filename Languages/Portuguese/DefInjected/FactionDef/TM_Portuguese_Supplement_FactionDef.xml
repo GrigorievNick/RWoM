@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AssassinGuild.description>Uma guilda clandestina cujos atiradores, arcanistas e guerreiros-magos das sombras controlam acampamentos, armazéns e rotas ocultas. Inicialmente hostil, aceita reconciliação diplomática e negoceia armas de precisão, equipamento leve, medicamentos e provisões arcanas selecionadas.</TM_AssassinGuild.description>
+  <TM_AssassinGuild.label>guilda de assassinos</TM_AssassinGuild.label>
+  <TM_AssassinGuild.leaderTitle>mestre da guilda</TM_AssassinGuild.leaderTitle>
+  <TM_AssassinGuild.pawnSingular>agente da guilda</TM_AssassinGuild.pawnSingular>
+  <TM_AssassinGuild.pawnsPlural>agentes da guilda</TM_AssassinGuild.pawnsPlural>
+  <TM_DarkCoven.description>Um círculo secreto de magos do fogo, necromantes e bruxos. O coven reclama bibliotecas e laboratórios proibidos. A sua hostilidade pode ser superada através da diplomacia; colónias reconciliadas podem negociar reagentes, equipamento mágico e provisões de feitiçaria.</TM_DarkCoven.description>
+  <TM_DarkCoven.label>coven sombrio</TM_DarkCoven.label>
+  <TM_DarkCoven.leaderTitle>arquimago</TM_DarkCoven.leaderTitle>
+  <TM_DarkCoven.pawnSingular>mago do coven</TM_DarkCoven.pawnSingular>
+  <TM_DarkCoven.pawnsPlural>magos do coven</TM_DarkCoven.pawnsPlural>
+  <TM_ElementalFaction.leaderTitle>líder</TM_ElementalFaction.leaderTitle>
+  <TM_SkeletalFaction.leaderTitle>líder</TM_SkeletalFaction.leaderTitle>
+  <TM_SummonedFaction.leaderTitle>líder</TM_SummonedFaction.leaderTitle>
+  <TM_WarriorOrder.description>Uma ordem neutra de gladiadores, mestres da lâmina e comandantes disciplinados. Os seus povoados treinam guerreiros e abastecem expedições. A ordem negoceia armas, armaduras, manuais de combate e provisões de campanha.</TM_WarriorOrder.description>
+  <TM_WarriorOrder.label>ordem de guerreiros</TM_WarriorOrder.label>
+  <TM_WarriorOrder.leaderTitle>marechal</TM_WarriorOrder.leaderTitle>
+  <TM_WarriorOrder.pawnSingular>guerreiro da ordem</TM_WarriorOrder.pawnSingular>
+  <TM_WarriorOrder.pawnsPlural>guerreiros da ordem</TM_WarriorOrder.pawnsPlural>
+</LanguageData>

@@ -349,7 +349,7 @@ Using this ability on a dormant sentinel will dismiss the sentinel. Each sentine
 
 *Aesthetic note: sentinels will always face away from the caster.</description>
     <spellId>rwom.tm_sentinel</spellId>
-    <iconPath>PawnKind/gargoyle_south</iconPath>
+    <iconPath>UI/tm_sentinel</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Verb_SB</verbClass>

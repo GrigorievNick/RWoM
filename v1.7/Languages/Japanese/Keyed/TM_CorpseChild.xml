@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CorpseChild>屍の子</TM_CorpseChild>
+  <TM_CorpseChildConsume>死体を吸収する</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>人間型の死体を吸収してクラス経験値を獲得します。才能やクラスを持っていた遺体からはアビリティを習得できることもあります。この道はクラスの書物ではなく死体の吸収によって進行します。</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} XP • アクティブ {2} • パッシブ {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>パッシブアビリティを習得: {0}。</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>死体を吸収しました。{1}は {0} XPを獲得しました。</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>現在この遺体は吸収できません。</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>先に魔導書内で保留中のアビリティを選択するか破棄してください。</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>この道では死体を吸収することでのみ新しいアビリティを習得します。</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>残りの候補を破棄する</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>吸収鍛錬 {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>1ランクごとにアビリティ獲得率が2.5%ポイント上昇します。段階到達には通常の遺体3体、才能を持つ遺体2体、クラス経験のある遺体3体が必要です。進行状況: {0}、{1}、{2}。</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>{0}からクラスポイントを5消費する</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>選択中の系統ではこのランクを習得できません。</TM_CorpseChildCannotTrain>
+</LanguageData>

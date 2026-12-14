@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AncientSpiritAdultBS.description>[PAWN_nameDef] existe há incontáveis séculos e há muito esqueceu o seu propósito original. Os espíritos ancestrais perseguem os seus próprios objetivos e tornam-se mestres na manipulação da energia espiritual. A reserva máxima de energia espiritual aumenta em 50.</TM_AncientSpiritAdultBS.description>
+  <TM_AncientSpiritAdultBS.titleFemale>Espírito ancestral</TM_AncientSpiritAdultBS.titleFemale>
+  <TM_AncientSpiritAdultBS.titleShortFemale>Espírito ancestral</TM_AncientSpiritAdultBS.titleShortFemale>
+  <TM_GolemAdultBS.description>[PAWN_nameDef] é um golem moldado a partir de matérias-primas e animado por magia.</TM_GolemAdultBS.description>
+  <TM_GolemAdultBS.titleFemale>Golem</TM_GolemAdultBS.titleFemale>
+  <TM_GolemAdultBS.titleShortFemale>Golem</TM_GolemAdultBS.titleShortFemale>
+  <TM_GolemChildBS.description>[PAWN_nameDef] é um golem moldado a partir de matérias-primas e animado por magia.</TM_GolemChildBS.description>
+  <TM_GolemChildBS.titleFemale>Golem</TM_GolemChildBS.titleFemale>
+  <TM_GolemChildBS.titleShortFemale>Golem</TM_GolemChildBS.titleShortFemale>
+  <TM_LostSpiritAdultBS.description>Os espíritos perdidos vagueiam pelo mundo num tormento existencial constante, sem compreenderem o seu propósito. Apegaram-se facilmente às memórias dos mortais e sofrem tanto com os sentimentos alheios como com os próprios.</TM_LostSpiritAdultBS.description>
+  <TM_LostSpiritAdultBS.titleFemale>Espírito perdido</TM_LostSpiritAdultBS.titleFemale>
+  <TM_LostSpiritAdultBS.titleShortFemale>Espírito perdido</TM_LostSpiritAdultBS.titleShortFemale>
+  <TM_RegretSpiritAdultBS.description>Um espírito do remorso ainda se lembra do seu propósito, mas não conseguiu emendar os seus erros em vida. Agora a sua existência é alimentada pela amargura, pela culpa e por pensamentos incessantes sobre o passado.</TM_RegretSpiritAdultBS.description>
+  <TM_RegretSpiritAdultBS.titleFemale>Espírito do remorso</TM_RegretSpiritAdultBS.titleFemale>
+  <TM_RegretSpiritAdultBS.titleShortFemale>Espírito do remorso</TM_RegretSpiritAdultBS.titleShortFemale>
+  <TM_SpiritChildBS.description>[PAWN_nameDef] é um espírito errante mantido neste mundo por uma força desconhecida. As circunstâncias da origem de [PAWN_possessive] permanecem envoltas em mistério.</TM_SpiritChildBS.description>
+  <TM_SpiritChildBS.titleFemale>Espírito</TM_SpiritChildBS.titleFemale>
+  <TM_SpiritChildBS.titleShortFemale>Espírito</TM_SpiritChildBS.titleShortFemale>
+  <TM_UndeadAdultBS.description>[PAWN_nameDef] é um morto-vivo comum sem quaisquer traços invulgares.</TM_UndeadAdultBS.description>
+  <TM_UndeadAdultBS.titleFemale>Morta-viva</TM_UndeadAdultBS.titleFemale>
+  <TM_UndeadAdultBS.titleShortFemale>Morta-viva</TM_UndeadAdultBS.titleShortFemale>
+  <TM_UndeadAdultBS_Brute.description>Um bruto morto-vivo é uma variante especial de morto-vivo com aptidões reforçadas para combate corpo a corpo e mineração, mas tão desajeitado que o artesanato e a culinária lhe custam imenso.</TM_UndeadAdultBS_Brute.description>
+  <TM_UndeadAdultBS_Brute.titleFemale>Morta-viva</TM_UndeadAdultBS_Brute.titleFemale>
+  <TM_UndeadAdultBS_Brute.titleShortFemale>Bruta morta-viva</TM_UndeadAdultBS_Brute.titleShortFemale>
+  <TM_UndeadAdultBS_GhostEye.description>Olho espectral é uma variante especial de morto-vivo com alguma aptidão para o tiro, mas com penalizações em combate corpo a corpo e mineração.</TM_UndeadAdultBS_GhostEye.description>
+  <TM_UndeadAdultBS_GhostEye.titleFemale>Olho espectral</TM_UndeadAdultBS_GhostEye.titleFemale>
+  <TM_UndeadAdultBS_GhostEye.titleShortFemale>Olho espectral</TM_UndeadAdultBS_GhostEye.titleShortFemale>
+  <TM_UndeadAdultBS_GhostMind.description>Mente espectral é uma variante especial de morto-vivo com aptidões elevadas para artesanato e culinária, mas com penalizações em combate corpo a corpo e mineração.</TM_UndeadAdultBS_GhostMind.description>
+  <TM_UndeadAdultBS_GhostMind.titleFemale>Mente espectral</TM_UndeadAdultBS_GhostMind.titleFemale>
+  <TM_UndeadAdultBS_GhostMind.titleShortFemale>Mente espectral</TM_UndeadAdultBS_GhostMind.titleShortFemale>
+  <TM_UndeadAdultBS_Servant.description>Um servo morto-vivo é uma variante especial de morto-vivo bem adaptada ao trabalho braçal, mas extremamente fraca em combate.</TM_UndeadAdultBS_Servant.description>
+  <TM_UndeadAdultBS_Servant.titleFemale>Serva morta-viva</TM_UndeadAdultBS_Servant.titleFemale>
+  <TM_UndeadAdultBS_Servant.titleShortFemale>Serva morta-viva</TM_UndeadAdultBS_Servant.titleShortFemale>
+  <TM_UndeadChildBS.description>[PAWN_nameDef] é agora um morto-vivo; o passado de quem outrora habitou este corpo foi apagado e substituído pela vontade do necromante.</TM_UndeadChildBS.description>
+  <TM_UndeadChildBS.titleFemale>Morta-viva</TM_UndeadChildBS.titleFemale>
+  <TM_UndeadChildBS.titleShortFemale>Morta-viva</TM_UndeadChildBS.titleShortFemale>
+  <TM_VengefulSpiritAdultBS.description>[PAWN_nameDef] é um espírito vingativo consumido pelo rancor e pelo ódio, desejando apenas descarregar o seu sofrimento sobre os vivos. Estes espíritos sabem drenar a energia espiritual de quem os rodeia.</TM_VengefulSpiritAdultBS.description>
+  <TM_VengefulSpiritAdultBS.titleFemale>Espírito vingativo</TM_VengefulSpiritAdultBS.titleFemale>
+  <TM_VengefulSpiritAdultBS.titleShortFemale>Espírito vingativo</TM_VengefulSpiritAdultBS.titleShortFemale>
+</LanguageData>

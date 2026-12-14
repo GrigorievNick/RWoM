@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritRebirth.reportString>霊への転生の儀式を執り行っている。</TM_SpiritRebirth.reportString>
+  <TM_SpiritRebirthRecovery.reportString>中断された霊への転生の儀式を完遂している。</TM_SpiritRebirthRecovery.reportString>
+  <TM_SpiritHostedDrain.reportString>宿主を介して霊力を吸い取っている。</TM_SpiritHostedDrain.reportString>
+</LanguageData>

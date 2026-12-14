@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ShieldManaBuffer>マナバッファ: {0} / {1}</TM_ShieldManaBuffer>
+  <TM_ThermalFieldStrength>防寒保護: {0}</TM_ThermalFieldStrength>
+  <TM_ThermalStatusStandby>待機中: 別の熱シールド発生器が稼働中</TM_ThermalStatusStandby>
+</LanguageData>

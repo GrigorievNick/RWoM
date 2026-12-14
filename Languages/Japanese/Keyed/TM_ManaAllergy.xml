@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ManaAllergyBlocksMagic>{0}はマナアレルギー体質のため、魔法を習得できません。</TM_ManaAllergyBlocksMagic>
+  <TM_ManaAllergyBlocksResurrection>{0}のマナアレルギーが魔法による蘇生を拒絶しました。</TM_ManaAllergyBlocksResurrection>
+</LanguageData>

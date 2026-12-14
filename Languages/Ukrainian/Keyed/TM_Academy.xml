@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AcademyStartText>Ви увійшли до покинутої академії через південний гуртожиток. Тут є ліжка, кухня та припаси. Крита кільцева галерея веде до запечатаних крил; у центрі під відкритим небом лежать чотири зарослі сади.
+
+Виберіть запечатані двері та призначте поселенця для розшифрування. Підготуйтеся заздалегідь: коридорами блукають малі елементалі, бібліотеку й лабораторії зайняв темний ковен, табір і склад утримує гільдія вбивць, а в химерології залишилися небезпечні піддослідні.
+
+Це одна звичайна карта колонії. Очищені приміщення об’єднуються у звичні маршрути роботи та постачання. Рослини надворі залежать від місцевого клімату й пори року. Завантаження збереження не відновлює ворогів чи здобич. Печаті утримують невиявлених мешканців у стазисі до відкриття їхніх кімнат.</TM_AcademyStartText>
+  <TM_AcademyUnlock>Розшифрувати печать</TM_AcademyUnlock>
+  <TM_AcademyUnlockDesc>Призначити поселенця для роботи біля дверей протягом 1200 тактів. Певний клас не потрібен. Перервана робота зберігається. За дверима можуть чекати вороги.</TM_AcademyUnlockDesc>
+  <TM_AcademyUnlocked>Печать знято.</TM_AcademyUnlocked>
+  <TM_AcademySealProgress>Розшифровано: {0}</TM_AcademySealProgress>
+  <TM_AcademyWing>Запечатане крило</TM_AcademyWing>
+  <TM_AcademyGallery>Кільцева галерея</TM_AcademyGallery>
+  <TM_AcademyGarden>Відкрита оранжерея</TM_AcademyGarden>
+  <TM_AcademyRoom0>Основний склад</TM_AcademyRoom0>
+  <TM_AcademyRoom1>Навчальна аудиторія</TM_AcademyRoom1>
+  <TM_AcademyRoom2>Зайнятий мародерами корпус</TM_AcademyRoom2>
+  <TM_AcademyRoom3>Бібліотека</TM_AcademyRoom3>
+  <TM_AcademyRoom4>Книжковий архів</TM_AcademyRoom4>
+  <TM_AcademyRoom5>Покої викладачів</TM_AcademyRoom5>
+  <TM_AcademyRoom6>Навчальна аудиторія</TM_AcademyRoom6>
+  <TM_AcademyRoom7>Покої викладачів</TM_AcademyRoom7>
+  <TM_AcademyRoom8>Лікарня</TM_AcademyRoom8>
+  <TM_AcademyRoom9>Медичні кабінети</TM_AcademyRoom9>
+  <TM_AcademyRoom10>Химерологія</TM_AcademyRoom10>
+  <TM_AcademyRoom11>Кімнати спостереження</TM_AcademyRoom11>
+  <TM_AcademyRoom12>Лабораторія</TM_AcademyRoom12>
+  <TM_AcademyRoom13>Кабінет викладача</TM_AcademyRoom13>
+  <TM_AcademyRoom14>Магічна майстерня</TM_AcademyRoom14>
+  <TM_AcademyRoom15>Господарський склад</TM_AcademyRoom15>
+  <TM_AcademyRoom16>Кухня та їдальня</TM_AcademyRoom16>
+  <TM_AcademyRoom17>Південний гуртожиток</TM_AcademyRoom17>
+  <TM_AcademyRoom19>Південний гуртожиток</TM_AcademyRoom19>
+  <TM_AcademyRoom20>Житлові кімнати</TM_AcademyRoom20>
+  <TM_AcademyRoom21>Покої викладачів</TM_AcademyRoom21>
+  <TM_AcademyRoom22>Гуртожиток учнів</TM_AcademyRoom22>
+  <TM_AcademyRoom23>Навчальна аудиторія</TM_AcademyRoom23>
+</LanguageData>

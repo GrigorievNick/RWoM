@@ -47,6 +47,14 @@ namespace TorannMagic
                 && !config.includeSelf && config.requiresLoS && !config.AIUsable && !config.hostileCasterOnly
                 && (config.advancedConditionDefs == null || config.advancedConditionDefs.Count == 0))
                 power.autocasting = TMDefs.TM_AutocastDefaults.For(def, false).CopyForOwner();
+            if (power.abilityDef is TMAbilityDef extinguish && TM_Calc.BaseAbilityDefName(extinguish.defName) == "TM_Extinguish"
+                && config != null && config.type == TMDefs.AutocastType.OnSelf
+                && config.magicUser && !config.mightUser && config.drafted && config.undrafted
+                && config.targetType == "Pawn" && config.minRange == 0f && config.maxRange == 0f
+                && !config.targetFriendly && config.targetNeutral && !config.targetEnemy && config.targetNoFaction
+                && !config.includeSelf && config.requiresLoS && !config.AIUsable && !config.hostileCasterOnly
+                && (config.advancedConditionDefs == null || config.advancedConditionDefs.Count == 0))
+                power.autocasting = TMDefs.TM_AutocastDefaults.For(extinguish, false).CopyForOwner();
         }
 
         public static void Sanitize(MightPower power)

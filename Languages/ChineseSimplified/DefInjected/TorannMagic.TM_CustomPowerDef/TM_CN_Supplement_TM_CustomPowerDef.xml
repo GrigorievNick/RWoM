@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_CombatDrugs.customPower.skills.0.description>增加施加的增益效果数量：
+0级：1种效果
+1级：2种效果
+2级：3种效果
+3级：全部4种效果</TM_CombatDrugs.customPower.skills.0.description>
+  <TM_CombatDrugs.customPower.skills.1.description>持续120秒，且每级额外延长20秒。</TM_CombatDrugs.customPower.skills.1.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.0.description>每技能等级使“攥取死亡”恢复的法力值提高7%。</TM_ConsumeCorpse_Mass.customPower.skills.0.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.1.description>“攥取死亡”同时还会治愈施法者身上的外伤。
+治疗量取决于所吞噬尸体或不死者的类型（人类或动物）及其新鲜度。
+此外，每技能等级使对敌方不死者造成的伤害提高15%。</TM_ConsumeCorpse_Mass.customPower.skills.1.description>
+  <TM_Discord.customPower.skills.0.description>加剧感官过载，逐步削弱目标的精神稳定性。</TM_Discord.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.0.description>每技能等级使处于灵体扭曲状态的目标所受伤害额外提高5%。</TM_DistortSpirit.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.1.description>每技能等级降低施放“灵体扭曲”所需的灵体能量消耗10%，并使最大作用目标数增加1名。基础最大目标数为5名。</TM_DistortSpirit.customPower.skills.1.description>
+  <TM_DistortSpirit.customPower.skills.2.description>在1级时，“灵体扭曲”还会附加少量灵能汲取效果；在2级与3级时，灵能汲取量进一步提高，且施法者会吸收所汲取的灵体能量。升级此技能每级需要2点技能点。</TM_DistortSpirit.customPower.skills.2.description>
+  <TM_Empathy.customPower.skills.0.description>强化共情者的意志力，降低被自身负面情绪吞噬的概率，并提高传递正面情绪的概率。
+精神崩溃抗性：[0,5,9,12,13,15]%
+正面情绪共鸣率：[5,10,15,20,25]%</TM_Empathy.customPower.skills.0.description>
+  <TM_Empathy.customPower.skills.1.description>每技能等级使所有技能的法术穿透提高10%。</TM_Empathy.customPower.skills.1.description>
+  <TM_Empathy.customPower.skills.2.description>每技能等级使共情范围扩大3格，并使情绪波动间隔缩短2秒。默认触发间隔为每21秒一次。</TM_Empathy.customPower.skills.2.description>
+  <TM_Explosion.customPower.skills.0.description>每技能等级使爆裂魔法的伤害提高2%。</TM_Explosion.customPower.skills.0.description>
+  <TM_Explosion.customPower.skills.1.description>每技能等级使爆裂魔法的能量消耗降低1%。</TM_Explosion.customPower.skills.1.description>
+  <TM_Explosion.customPower.skills.2.description>每级缩短爆裂魔法1%的吟唱准备时间，并在10/20/30级时各增加1格爆炸半径；基础爆炸半径为12格。</TM_Explosion.customPower.skills.2.description>
+  <TM_FireSuppressionFlask.customPower.skills.0.description>每技能等级降低制作灭火药瓶所需的材料消耗15%。</TM_FireSuppressionFlask.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.0.description>当目标的娱乐值耗尽后，每次判定成功夺取兴趣火苗的概率提高5%（基础为每0.75秒25%概率）。同时每技能等级使额外夺取更多兴趣火苗（若条件允许）的概率提高30%（基础概率为10%）。一旦施法者自身的娱乐值耗尽，此次尝试即告结束。</TM_HarvestPassion.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.1.description>每级使灵光一现触发灵感的概率提高1%。基础概率为每游戏小时2%。</TM_HarvestPassion.customPower.skills.1.description>
+  <TM_HarvestPassion.customPower.skills.2.description>每技能等级使每次判定消耗的施法者自身娱乐值降低20%，并使每次抽干目标娱乐值的幅度提高15%。</TM_HarvestPassion.customPower.skills.2.description>
+  <TM_MedicalSupply.customPower.skills.0.description>每技能等级使随身携带的医疗补给上限增加10点。</TM_MedicalSupply.customPower.skills.0.description>
+  <TM_Medigel.customPower.skills.0.description>每技能等级使医疗凝胶的消耗降低5%。</TM_Medigel.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.0.description>每技能等级使最大目标数增加2名，并使整体效果强度提高20%。达到1级及以上时不再波及友方角色。基础最大目标数为8名。</TM_MindKiller.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.1.description>扩大作用半径并提高生效概率：
+作用半径：[15,17,19,21]格
+生效概率：[50,60,70,80]%</TM_MindKiller.customPower.skills.1.description>
+  <TM_MindKiller.customPower.skills.2.description>每技能等级使施放技能所消耗的心情值降低5%。</TM_MindKiller.customPower.skills.2.description>
+  <TM_ShieldOther.customPower.skills.0.description>每级使护盾的法力消耗降低基础法力消耗的8%。</TM_ShieldOther.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.0.description>提高处于灵体形态时的心灵敏感度与意识，并使灵能汲取获得的能量每级提高10%：
+心灵敏感度：+[40%, 65%, 85%, 100%]
+意识：+[0%, 15%, 25%, 40%]</TM_SpiritPossession.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.1.description>每阶降低“灵体附身”的能量消耗15%，并提高与所寄宿躯体的契合度。对于新版进阶体系下的灵体，每阶还会使体外灵体状态的被动能量流失降低15%（最高45%），但不降低工作或受击的能量消耗。</TM_SpiritPossession.customPower.skills.1.description>
+  <TM_SpiritPossession.customPower.skills.2.description>每阶使成功附身的概率提高20个百分点，并增加15点最大灵体能量上限。</TM_SpiritPossession.customPower.skills.2.description>
+  <TM_SpiritRally.customPower.skills.0.description>每技能等级使召唤的灵狼盟友上限增加2只，并减轻召唤惩罚。基础上限为7只。</TM_SpiritRally.customPower.skills.0.description>
+  <TM_SpiritRally.customPower.skills.1.description>每技能等级使灵体能量消耗降低12%。</TM_SpiritRally.customPower.skills.1.description>
+  <TM_SpiritRally.customPower.skills.2.description>扩大“百灵集结”的作用半径并延长持续时间：
+0级：8格，15秒
+1级：10格，18秒
+2级：12格，21秒
+3级：14格，24秒</TM_SpiritRally.customPower.skills.2.description>
+  <TM_SpiritStorm.customPower.skills.0.description>每技能等级使“灵体风暴”造成的伤害提高12%。</TM_SpiritStorm.customPower.skills.0.description>
+  <TM_SpiritStorm.customPower.skills.1.description>每技能等级使创造灵体风暴所需的灵体能量消耗降低10%。</TM_SpiritStorm.customPower.skills.1.description>
+  <TM_SpiritStorm.customPower.skills.2.description>每技能等级使灵体风暴的作用半径扩大1格。基础半径为4格。</TM_SpiritStorm.customPower.skills.2.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.0.description>每提升一级技能等级，召唤出的灵兽都会获得更强的属性强化。</TM_SummonSpiritAnimalMass.customPower.skills.0.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.1.description>每技能等级使所需的灵体能量消耗降低10%。</TM_SummonSpiritAnimalMass.customPower.skills.1.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.2.description>每技能等级使灵兽的持续时间延长5秒。基础持续时间为20秒。</TM_SummonSpiritAnimalMass.customPower.skills.2.description>
+  <TM_SuppressiveAura.customPower.skills.0.description>每技能等级使情绪抑制的持续时间延长20%，并使放行正面情绪的概率提高10%。</TM_SuppressiveAura.customPower.skills.0.description>
+  <TM_SuppressiveAura.customPower.skills.1.description>模拟愉悦与舒适感并传递给受影响的角色；每提升一级技能等级都会增加传递的娱乐与舒适度。</TM_SuppressiveAura.customPower.skills.1.description>
+  <TM_SuppressiveAura.customPower.skills.2.description>每技能等级使抑情光环的作用半径扩大15%；达到3级时，光环效果将覆盖远行队中的所有成员。</TM_SuppressiveAura.customPower.skills.2.description>
+  <TM_Symbiosis.customPower.skills.0.description>按技能等级提高宿主角色的意识：
+0级：+70%
+1级：+100%
+2级：+125%
+3级：+150%</TM_Symbiosis.customPower.skills.0.description>
+  <TM_Symbiosis.customPower.skills.1.description>开启心灵共生所需的心情消耗降低35%，且每技能等级每3秒为宿主额外恢复0.1%的心情、娱乐、休息与饮食需求。</TM_Symbiosis.customPower.skills.1.description>
+  <TM_Symbiosis.customPower.skills.2.description>强化环绕宿主的防护屏障，并降低吸收伤害中传导至共生者躯体的比例：
+0级：吸收25%，传导100%
+1级：吸收30%，传导80%
+2级：吸收35%，传导60%
+3级：吸收40%，传导50%</TM_Symbiosis.customPower.skills.2.description>
+  <TM_Taunt.customPower.skills.0.description>提高嘲讽的成功率与最大目标数量：
+0级：成功率60%，最多5名目标
+1级：成功率65%，最多6名目标
+2级：成功率70%，最多7名目标
+3级：成功率75%，最多8名目标</TM_Taunt.customPower.skills.0.description>
+  <TM_Taunt.customPower.skills.1.description>每技能等级降低10%能量消耗。</TM_Taunt.customPower.skills.1.description>
+  <TM_Taunt.customPower.skills.2.description>每级使嘲讽的作用半径扩大2格；基础半径为15格。</TM_Taunt.customPower.skills.2.description>
+
+</LanguageData>

@@ -15,8 +15,8 @@ namespace TorannMagic.ClassProgression
 
         internal static IEnumerable<ClassDisciplineDef> Candidates(Pawn pawn)
         {
-            if (!ClassIdentity.TryGetState(pawn, out var state) || state.Vocation != Vocation.Mage
-                || (state.Disciplines.Count != 1 && !state.ElementalPair) || ClassInitiation.HasLegacyClass(pawn)) yield break;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0
+                || ClassInitiation.HasLegacyClass(pawn)) yield break;
             foreach (var path in state.Disciplines)
             {
                 if (path.Stage != InitiationStage.Adept || path.Domain != DisciplineDomain.Magic

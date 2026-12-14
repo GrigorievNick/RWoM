@@ -203,6 +203,7 @@ namespace TorannMagic.ClassProgression
         {
             base.PostSpawnSetup(respawningAfterLoad);
             if (!ClassProgressionFeature.Enabled) return;
+            ClassEnrollment.ReconcileStrandedWandererTraits(parent as Pawn);
             var summoner = state?.Find("rwom.summoner");
             if (summoner != null) summoner.SummonerTrials.LastActive = false;
             NecromancerControlTrial.PauseOwner(parent as Pawn);

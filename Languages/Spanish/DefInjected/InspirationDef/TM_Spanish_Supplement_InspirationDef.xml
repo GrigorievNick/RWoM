@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EntertainAuraID.label>entretuvo</TM_EntertainAuraID.label>
+  <TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Tuvo una charla entretenida con [RECIPIENT_nameDef].</li>
+  </TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+  <TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Tuvo una charla entretenida con [INITIATOR_nameDef].</li>
+  </TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+  <TM_EntertainID.label>entretuvo</TM_EntertainID.label>
+  <TM_EntertainID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Entretuvo a [RECIPIENT_nameDef].</li>
+  </TM_EntertainID.logRulesInitiator.rulesStrings>
+  <TM_EntertainID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Se entretuvo con [INITIATOR_nameDef].</li>
+  </TM_EntertainID.logRulesRecipient.rulesStrings>
+  <TM_MagicLore.label>habló de teorías y prácticas mágicas</TM_MagicLore.label>
+  <TM_MagicLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Instruyó a [RECIPIENT_nameDef] en magia.</li>
+  </TM_MagicLore.logRulesInitiator.rulesStrings>
+  <TM_MagicLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Aprendió teorías mágicas de [INITIATOR_nameDef].</li>
+  </TM_MagicLore.logRulesRecipient.rulesStrings>
+  <TM_MightLore.label>habló de técnicas de combate</TM_MightLore.label>
+  <TM_MightLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;Enseñó técnicas de combate a [RECIPIENT_nameDef].</li>
+  </TM_MightLore.logRulesInitiator.rulesStrings>
+  <TM_MightLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;Recibió entrenamiento de combate de [INITIATOR_nameDef].</li>
+  </TM_MightLore.logRulesRecipient.rulesStrings>
+  <TM_Speech_BestowMagic.label>discurso de concesión de magia</TM_Speech_BestowMagic.label>
+  <TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;la magia</li>
+    <li>speechtopic-&gt;la paz mediante el poder</li>
+    <li>speechtopic-&gt;los magos</li>
+    <li>speechtopic-&gt;el orden</li>
+    <li>speechtopic-&gt;el poder de proteger</li>
+    <li>speechtopic-&gt;la magia y los magos</li>
+    <li>speechtopic-&gt;las bendiciones de la magia</li>
+    <li>speechtopic-&gt;la siguiente etapa de la evolución humana</li>
+    <li>crazy-&gt;rugió de victoria</li>
+    <li>crazy-&gt;rompió a entonar un cántico</li>
+    <li>crazy-&gt;cantó hacia los cielos</li>
+    <li>crazy-&gt;puso una mano tranquilizadora sobre el mago</li>
+    <li>crazy-&gt;sonrió con heroísmo</li>
+    <li>crazy-&gt;blandió un bastón</li>
+    <li>crazy-&gt;murmuró un mantra</li>
+    <li>crazy-&gt;ofreció una bendición</li>
+    <li>crazy-&gt;alzó la mano hacia los cielos</li>
+    <li>doing-&gt;alcanzar</li>
+    <li>doing-&gt;aprender</li>
+    <li>doing-&gt;comprender</li>
+    <li>doing-&gt;usar</li>
+    <li>doing-&gt;proteger</li>
+    <li>doing-&gt;liberar</li>
+    <li>doing-&gt;apoyar</li>
+    <li>doing-&gt;obtener</li>
+  </TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+  <TM_Speech_SeverMagic.label>discurso de separación de la magia</TM_Speech_SeverMagic.label>
+  <TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;la magia</li>
+    <li>speechtopic-&gt;la paz mediante el poder</li>
+    <li>speechtopic-&gt;los magos</li>
+    <li>speechtopic-&gt;el caos</li>
+    <li>speechtopic-&gt;la tentación del poder</li>
+    <li>speechtopic-&gt;la magia y los magos</li>
+    <li>speechtopic-&gt;la seducción de la magia</li>
+    <li>speechtopic-&gt;un cáncer biogenético errante</li>
+    <li>crazy-&gt;gritó como un maníaco</li>
+    <li>crazy-&gt;rompió a entonar un cántico</li>
+    <li>crazy-&gt;cantó hacia los cielos</li>
+    <li>crazy-&gt;escupió en el ojo del mago</li>
+    <li>crazy-&gt;soltó una carcajada</li>
+    <li>crazy-&gt;blandió una espada</li>
+    <li>crazy-&gt;murmuró de forma repetitiva</li>
+    <li>crazy-&gt;gritó con desafío</li>
+    <li>crazy-&gt;tuvo espasmos incontrolables</li>
+    <li>doing-&gt;controlar</li>
+    <li>doing-&gt;equilibrar</li>
+    <li>doing-&gt;sacrificar</li>
+    <li>doing-&gt;eliminar la tentación de</li>
+    <li>doing-&gt;manipular</li>
+    <li>doing-&gt;liberar</li>
+    <li>doing-&gt;mantenerse firme ante</li>
+    <li>doing-&gt;rechazar</li>
+  </TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+</LanguageData>

@@ -2481,7 +2481,6 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ProgressionPaladinAscension>Paladin ascension ritual</TM_ProgressionPaladinAscension>
   <TM_ProgressionPaladinAscensionRequirements>Requires a Master paladin, a large magic circle and a Holy Wrath learning scroll. The ritual takes one game hour; only completion consumes the scroll and unlocks the ultimate.</TM_ProgressionPaladinAscensionRequirements>
   <TM_ProgressionPaladinAttunement>Paladin attunement ritual</TM_ProgressionPaladinAttunement>
-  <TM_ProgressionPaladinAttunementHint>Peaceful alternative: at a large magic circle, complete an attunement exercise for 100 silver and one game hour. It completes the current trial, not the book or stage.</TM_ProgressionPaladinAttunementHint>
   <TM_ProgressionPaladinFoundationTrial>With one Heal, restore at least 8 actual injury severity on another free ally.</TM_ProgressionPaladinFoundationTrial>
   <TM_ProgressionPaladinMasteryTrial>Newly apply your Ray of Hope buff to another free ally.</TM_ProgressionPaladinMasteryTrial>
   <TM_ProgressionPriestAscension>Priest ascension ritual</TM_ProgressionPriestAscension>

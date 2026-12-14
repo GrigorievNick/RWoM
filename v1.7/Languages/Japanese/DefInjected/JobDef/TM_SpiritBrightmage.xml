@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritSunfire.reportString>宿主を介してサンファイアを呼び降ろしている。</TM_SpiritSunfire.reportString>
+  <TM_SpiritSunfire_I.reportString>宿主を介してサンファイアを呼び降ろしている。</TM_SpiritSunfire_I.reportString>
+  <TM_SpiritSunfire_II.reportString>宿主を介してサンファイアを呼び降ろしている。</TM_SpiritSunfire_II.reportString>
+  <TM_SpiritSunfire_III.reportString>宿主を介してサンファイアを呼び降ろしている。</TM_SpiritSunfire_III.reportString>
+  <TM_SpiritLightBurst.reportString>宿主を介してライトバーストを詠唱している。</TM_SpiritLightBurst.reportString>
+  <TM_SpiritLightLance.reportString>宿主を介してライトランスを詠唱している。</TM_SpiritLightLance.reportString>
+  <TM_SpiritRefraction.reportString>宿主を介して屈折の壁を詠唱している。</TM_SpiritRefraction.reportString>
+  <TM_SpiritLightSkip.reportString>宿主を介して光転移している。</TM_SpiritLightSkip.reportString>
+  <TM_SpiritLightSkipMass.reportString>宿主を介して集団を光転移させている。</TM_SpiritLightSkipMass.reportString>
+  <TM_SpiritLightSkipGlobal.reportString>光転移のワールド目的地を選んでいる。</TM_SpiritLightSkipGlobal.reportString>
+  <TM_SpiritSoL_CreateLight.reportString>光の精霊に指示を出している。</TM_SpiritSoL_CreateLight.reportString>
+  <TM_SpiritSoL_Equalize.reportString>光の精霊と光を分かち合っている。</TM_SpiritSoL_Equalize.reportString>
+  <TM_SpiritSpiritOfLight.reportString>宿主を介して光の精霊を召喚している。</TM_SpiritSpiritOfLight.reportString>
+</LanguageData>

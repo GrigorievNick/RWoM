@@ -4,7 +4,7 @@
     <defName>TM_MonkPalmSeal</defName>
     <label>Palm seal</label>
     <description>Strike an adjacent enemy unarmed for 16/22/28 spiritual damage and interrupt for one second. Base cost 20 chi; cooldown 30 seconds.</description>
-    <uiIconPath>UI/tigerstrike</uiIconPath>
+    <uiIconPath>UI/tm_monkpalmseal</uiIconPath>
     <chiCost>.20</chiCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_MonkPalmSeal</verbClass>
@@ -33,7 +33,7 @@
     <defName>TM_MonkSilentMeridian</defName>
     <label>Silent meridian</label>
     <description>Remain unarmed and stationary. After five seconds three pulses over twelve seconds deal 12 spiritual damage each to up to four enemies in sight within five cells. The first stuns for two seconds and drains up to 15% of one resource. Costs 60% chi; cooldown two days.</description>
-    <uiIconPath>UI/ChiBurst</uiIconPath>
+    <uiIconPath>UI/tm_monksilentmeridian</uiIconPath>
     <chiCost>.60</chiCost>
     <abilityClass>TorannMagic.ClassProgression.MonkMeridianAbility</abilityClass>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCastGladiatorSweep.reportString>TargetBへなぎ払いを繰り出している。</TM_SpiritCastGladiatorSweep.reportString>
+  <TM_SpiritCastGrapple.reportString>TargetBを鉤縄で引き寄せている。</TM_SpiritCastGrapple.reportString>
+  <TM_SpiritCastWhirlwind.reportString>TargetBへ向けて旋風撃を放っている。</TM_SpiritCastWhirlwind.reportString>
+  <TM_SpiritCastLastCircle.reportString>最後の円陣に備えている。</TM_SpiritCastLastCircle.reportString>
+  <TM_SpiritGladiatorCover.reportString>TargetAを援護している。</TM_SpiritGladiatorCover.reportString>
+  <TM_SpiritGladiatorRelief.reportString>TargetAと救援訓練を行っている。</TM_SpiritGladiatorRelief.reportString>
+  <TM_SpiritGladiatorEvacuation.reportString>TargetAと退避訓練を行っている。</TM_SpiritGladiatorEvacuation.reportString>
+</LanguageData>

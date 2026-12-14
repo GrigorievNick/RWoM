@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <TM_Golem_FleshEnergyEfficiency.description>每级提高10%能量效率。初始能量效率为50%。</TM_Golem_FleshEnergyEfficiency.description>
+  <TM_Golem_FleshEnergyEfficiency.label>肌肉效率</TM_Golem_FleshEnergyEfficiency.label>
+  <TM_Golem_FleshEnergyRate.description>每级提高20%充能速率。初始充能速率为每小时100点能量。</TM_Golem_FleshEnergyRate.description>
+  <TM_Golem_FleshEnergyRate.label>能量合成</TM_Golem_FleshEnergyRate.label>
+  <TM_Golem_FleshLifeStage.description>提升基础属性并赋予“肢解”技能。
+移动速度：	+[20%/35%/50%]
+生命值：		+[30%/50%/70%]
+
+肢解
+怒气消耗：	25
+冷却时间：	13秒
+射程：	1格</TM_Golem_FleshLifeStage.description>
+  <TM_Golem_FleshLifeStage.label>血肉构造强化</TM_Golem_FleshLifeStage.label>
+  <TM_Golem_FleshMaxEnergy.description>每级增加400点能量上限。初始能量上限为800点。</TM_Golem_FleshMaxEnergy.description>
+  <TM_Golem_FleshMaxEnergy.label>肌肉耐力</TM_Golem_FleshMaxEnergy.label>
+  <TM_Golem_FleshRestore.label>修复部件</TM_Golem_FleshRestore.label>
+  <TM_Golem_Flesh_ChestCage.description>提高护甲：
+钝器护甲：	28%
+利器护甲：	10%
+热能护甲：	5%</TM_Golem_Flesh_ChestCage.description>
+  <TM_Golem_Flesh_ChestCage.label>骨质胸甲</TM_Golem_Flesh_ChestCage.label>
+  <TM_Golem_Flesh_EyesT1.description>提高100%视力。</TM_Golem_Flesh_EyesT1.description>
+  <TM_Golem_Flesh_EyesT1.label>四目视觉</TM_Golem_Flesh_EyesT1.label>
+  <TM_Golem_Flesh_EyesT2.description>赋予一项令敌人恐惧并减速的技能。
+
+邪眼
+怒气消耗：	10
+冷却时间：	2.2秒
+射程：	40</TM_Golem_Flesh_EyesT2.description>
+  <TM_Golem_Flesh_EyesT2.label>邪眼</TM_Golem_Flesh_EyesT2.label>
+  <TM_Golem_Flesh_Horns.description>增加穿刺攻击与冲锋技能。
+
+蛮牛冲撞
+怒气消耗：	5
+冷却时间：	10秒</TM_Golem_Flesh_Horns.description>
+  <TM_Golem_Flesh_Horns.label>巨角</TM_Golem_Flesh_Horns.label>
+  <TM_Golem_Flesh_LeftArmBrace.description>提高20%格挡概率，可与右臂护腕叠加。</TM_Golem_Flesh_LeftArmBrace.description>
+  <TM_Golem_Flesh_LeftArmBrace.label>左臂护腕</TM_Golem_Flesh_LeftArmBrace.label>
+  <TM_Golem_Flesh_LeftArmCleaver.description>可收获作物
+
+范围顺劈
+怒气消耗：	15
+伤害：	15
+溅射范围：	2格</TM_Golem_Flesh_LeftArmCleaver.description>
+  <TM_Golem_Flesh_LeftArmCleaver.label>左臂（收割）斩骨刀</TM_Golem_Flesh_LeftArmCleaver.label>
+  <TM_Golem_Flesh_LegPlates.description>提高护甲：
+钝器护甲：	10%
+利器护甲：	15%
+热能护甲：	8%</TM_Golem_Flesh_LegPlates.description>
+  <TM_Golem_Flesh_LegPlates.label>腿部骨板</TM_Golem_Flesh_LegPlates.label>
+  <TM_Golem_Flesh_RightArmBrace.description>提高20%格挡概率，可与左臂护腕叠加。</TM_Golem_Flesh_RightArmBrace.description>
+  <TM_Golem_Flesh_RightArmBrace.label>右臂护腕</TM_Golem_Flesh_RightArmBrace.label>
+  <TM_Golem_Flesh_RightArmCleaver.description>可砍伐树木
+
+范围顺劈
+怒气消耗：	15
+伤害：	15
+溅射范围：	2格</TM_Golem_Flesh_RightArmCleaver.description>
+  <TM_Golem_Flesh_RightArmCleaver.label>右臂（伐木）斩骨刀</TM_Golem_Flesh_RightArmCleaver.label>
+  <TM_Golem_Flesh_ShoulderPlates.description>提高护甲：
+钝器护甲：	14%
+利器护甲：	12%
+热能护甲：	10%</TM_Golem_Flesh_ShoulderPlates.description>
+  <TM_Golem_Flesh_ShoulderPlates.label>肩部骨板</TM_Golem_Flesh_ShoulderPlates.label>
+  <TM_Golem_Flesh_SkullPlate.description>提高护甲：
+钝器护甲：	12%
+利器护甲：	18%
+热能护甲：	8%</TM_Golem_Flesh_SkullPlate.description>
+  <TM_Golem_Flesh_SkullPlate.label>颅骨护板</TM_Golem_Flesh_SkullPlate.label>
+  <TM_Golem_Flesh_SpineGuard.description>提高护甲：
+钝器护甲：	12%
+利器护甲：	14%
+热能护甲：	5%</TM_Golem_Flesh_SpineGuard.description>
+  <TM_Golem_Flesh_SpineGuard.label>脊柱护甲</TM_Golem_Flesh_SpineGuard.label>
+  <TM_Golem_Flesh_Tusks.description>增加强力的撕咬攻击。</TM_Golem_Flesh_Tusks.description>
+  <TM_Golem_Flesh_Tusks.label>獠牙</TM_Golem_Flesh_Tusks.label>
+  <TM_Golem_Flesh_Wings.description>赋予可使魔像进入疾速状态的技能。
+
+疾速振翼
+怒气消耗：	15
+冷却时间：	6秒
+攻击速度与移动速度翻倍</TM_Golem_Flesh_Wings.description>
+  <TM_Golem_Flesh_Wings.label>肉翼</TM_Golem_Flesh_Wings.label>
+  <TM_Golem_HollowAffinityArcane.description>进一步强化虚空魔像体内的奥术能量。此项亲和会使魔像的双眼散发品红色光芒。奥术亲和为魔像提供额外属性：
+移动速度：+[15/25/30]%
+生命值：	+[55/85/100]%
+*每具魔像只能选择一种亲和类型*</TM_Golem_HollowAffinityArcane.description>
+  <TM_Golem_HollowAffinityArcane.label>奥术亲和</TM_Golem_HollowAffinityArcane.label>
+  <TM_Golem_HollowAffinityDeath.description>使虚空魔像体内的奥术能量与死亡魔法交织融合。此项亲和会使魔像的双眼散发幽绿光芒。死亡亲和为魔像提供额外属性：
+移动速度：+[10/15/20]%
+生命值：	+[65/90/110]%
+*每具魔像只能选择一种亲和类型*</TM_Golem_HollowAffinityDeath.description>
+  <TM_Golem_HollowAffinityDeath.label>死亡亲和</TM_Golem_HollowAffinityDeath.label>
+  <TM_Golem_HollowAffinityFire.description>使虚空魔像体内的奥术能量与火元素交织融合。此项亲和会使魔像的双眼散发橘红光芒。火焰亲和为魔像提供额外属性：
+移动速度：+[25/40/50]%
+生命值：	+[40/60/75]%
+*每具魔像只能选择一种亲和类型*</TM_Golem_HollowAffinityFire.description>
+  <TM_Golem_HollowAffinityFire.label>火焰亲和</TM_Golem_HollowAffinityFire.label>
+  <TM_Golem_HollowAffinityIce.description>使虚空魔像体内的奥术能量与水元素交织融合。此项亲和会使魔像的双眼散发淡蓝光芒。流水亲和为魔像提供额外属性：
+移动速度：+[20/30/35]%
+生命值：	+[50/75/90]%
+*每具魔像只能选择一种亲和类型*</TM_Golem_HollowAffinityIce.description>
+  <TM_Golem_HollowAffinityIce.label>流水亲和</TM_Golem_HollowAffinityIce.label>
+  <TM_Golem_HollowAxe.description>装配一柄巨型战斧，每次挥砍都能横扫多名敌人。虚空战斧占用武器槽位；同时只能装备一件武器。</TM_Golem_HollowAxe.description>
+  <TM_Golem_HollowAxe.label>虚空战斧</TM_Golem_HollowAxe.label>
+  <TM_Golem_HollowBreastPlate.description>提高胸腔与躯干的护甲：
+钝器护甲：	+24%
+利器护甲：	+36%
+热能护甲：	+16%
+命中率：	+12%</TM_Golem_HollowBreastPlate.description>
+  <TM_Golem_HollowBreastPlate.label>胸甲</TM_Golem_HollowBreastPlate.label>
+  <TM_Golem_HollowCloak.description>幽影披风可被动提升穿戴者的基础移动速度并提供少量防护，同时允许穿戴者消耗能量瞬间移动至地图上的另一位置。若穿戴者闪烁至敌人附近，落点周围的每名敌人都会受到凋零冲击。
+
+钝器护甲：	+12%
+利器护甲：	+6%
+热能护甲：	+18%
+共鸣：	+10%
+移动速度：	+1格/秒
+
+幽影凋零
+能量消耗：	30
+冷却时间：	10秒
+最小射程：	10格
+最大射程：	200格
+凋零半径：	4格
+命中率：	80%</TM_Golem_HollowCloak.description>
+  <TM_Golem_HollowCloak.label>幽影披风</TM_Golem_HollowCloak.label>
+  <TM_Golem_HollowCrown.description>被动强化穿戴者的意志以抵御魔法攻击，并提供轻微的物理防护。主动技能可侦测并反制敌方法术。
+
+法术反射
+能量消耗：	50
+冷却时间：	6.6秒
+射程：	100格
+伤害与作用半径取决于被反射法术的法力消耗</TM_Golem_HollowCrown.description>
+  <TM_Golem_HollowCrown.label>觉醒王冠</TM_Golem_HollowCrown.label>
+  <TM_Golem_HollowEnergyEfficiency.description>每级提高10%能量效率。初始能量效率为50%。</TM_Golem_HollowEnergyEfficiency.description>
+  <TM_Golem_HollowEnergyEfficiency.label>魔力转换器</TM_Golem_HollowEnergyEfficiency.label>
+  <TM_Golem_HollowEnergyRate.description>每级提高20%充能速率。初始充能速率为每小时30点能量。</TM_Golem_HollowEnergyRate.description>
+  <TM_Golem_HollowEnergyRate.label>魔力牵引器</TM_Golem_HollowEnergyRate.label>
+  <TM_Golem_HollowFGArcane.description>奥术聚能宝石使魔像能够将暗影能量凝聚成一枚巨型暗影箭，向目标发射单发高爆暗影弹，射程极远。
+
+能量消耗：50
+最小射程：10
+最大射程：120
+*同时只能装备一颗聚能宝石*</TM_Golem_HollowFGArcane.description>
+  <TM_Golem_HollowFGArcane.label>聚能宝石：奥术</TM_Golem_HollowFGArcane.label>
+  <TM_Golem_HollowFGDeath.description>死亡聚能宝石在魔像周围环绕散发死亡能量的力场，周期性打击附近的敌人。每当有角色在魔像周围10格内死亡时，还会额外触发一次打击。
+
+能量消耗：10
+范围：10
+*同时只能装备一颗聚能宝石*</TM_Golem_HollowFGDeath.description>
+  <TM_Golem_HollowFGDeath.label>聚能宝石：死亡</TM_Golem_HollowFGDeath.label>
+  <TM_Golem_HollowFGFire.description>火焰聚能宝石使魔像能够将火元素凝聚为狂暴的火弹连射，向目标周围8格内的敌人发射20枚火弹。
+
+能量消耗：20
+最小射程：6
+最大射程：80
+*同时只能装备一颗聚能宝石*</TM_Golem_HollowFGFire.description>
+  <TM_Golem_HollowFGFire.label>聚能宝石：火焰</TM_Golem_HollowFGFire.label>
+  <TM_Golem_HollowFGIce.description>寒冰聚能宝石使魔像能够将冰元素凝聚为密集的冰箭洪流，向目标周围12格内的敌人发射20枚冰箭。
+
+能量消耗：30
+最小射程：8
+最大射程：80
+*同时只能装备一颗聚能宝石*</TM_Golem_HollowFGIce.description>
+  <TM_Golem_HollowFGIce.label>聚能宝石：寒冰</TM_Golem_HollowFGIce.label>
+  <TM_Golem_HollowFlamesOfDevouringApathy.description>主动调节周围温度，并清除25格内的所有污物，同时散发出微弱的神秘光芒。这些效果仅在虚空魔像处于休眠状态时生效。
+*此升级与“熄焰宝珠”共用同一槽位，安装后会移除已有的熄焰宝珠*</TM_Golem_HollowFlamesOfDevouringApathy.description>
+  <TM_Golem_HollowFlamesOfDevouringApathy.label>噬漠之焰</TM_Golem_HollowFlamesOfDevouringApathy.label>
+  <TM_Golem_HollowHelm.description>保护头部与颅骨：
+钝器护甲：	+26%
+利器护甲：	+9%
+热能护甲：	+11%
+命中率：	+15%</TM_Golem_HollowHelm.description>
+  <TM_Golem_HollowHelm.label>头盔</TM_Golem_HollowHelm.label>
+  <TM_Golem_HollowMaxEnergy.description>每级增加500点能量上限。初始能量上限为2500点。</TM_Golem_HollowMaxEnergy.description>
+  <TM_Golem_HollowMaxEnergy.label>魔力核心舱</TM_Golem_HollowMaxEnergy.label>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.description>地图上每有一名角色被击杀，当前正在进行的研究项目都会获得额外研究点数。该宝珠还可切换开关，自动侦测并吞噬25格内的所有火焰，同时散发柔和的银色微光。这些效果仅在虚空魔像处于休眠状态时生效。
+*此升级与“噬漠之焰”共用同一槽位，安装后会移除已有的噬漠之焰*</TM_Golem_HollowOrbOfExtinguishedFlames.description>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.label>熄焰宝珠</TM_Golem_HollowOrbOfExtinguishedFlames.label>
+  <TM_Golem_HollowPGArcane.description>奥术守护宝石使魔像能够用名为“绝望之井”的反向护盾笼罩敌方远程射手。“绝望之井”允许外部弹体射入，但会阻挡内部射出的一切弹体。
+
+能量消耗：	40
+冷却时间：	360
+射程：		60
+持续时间：	20秒
+*同时只能装备一颗守护宝石*</TM_Golem_HollowPGArcane.description>
+  <TM_Golem_HollowPGArcane.label>守护宝石：奥术</TM_Golem_HollowPGArcane.label>
+  <TM_Golem_HollowPGDeath.description>死亡守护宝石在魔像周围环绕诅咒光环。15格内的敌人会受到侵蚀意志力与战斗能力的诅咒。无论波及多少名敌人，每次脉冲的能量消耗固定为10点。
+
+光环范围：	15
+脉冲间隔：	12秒
+能量消耗：	每次脉冲10点能量
+*同时只能装备一颗守护宝石*</TM_Golem_HollowPGDeath.description>
+  <TM_Golem_HollowPGDeath.label>守护宝石：死亡</TM_Golem_HollowPGDeath.label>
+  <TM_Golem_HollowPGDoom.description>死亡深渊守护宝石以死亡的重压诅咒敌人。36格内的敌人会受到降低移动速度的诅咒。
+
+光环范围：	36
+脉冲间隔：	10秒
+能量消耗：	每名目标8点能量
+*同时只能装备一颗守护宝石*</TM_Golem_HollowPGDoom.description>
+  <TM_Golem_HollowPGDoom.label>守护宝石：死亡深渊</TM_Golem_HollowPGDoom.label>
+  <TM_Golem_HollowPGFire.description>火焰守护宝石使魔像能够以“炽焰狂怒”护盾将自身包裹在烈焰之中。“炽焰狂怒”可减免35%所受一切攻击伤害、烧灼止血、免疫硬直，并灼烧周围敌人。
+
+能量消耗：120
+冷却时间：1200秒
+持续时间：100秒
+*同时只能装备一颗守护宝石*</TM_Golem_HollowPGFire.description>
+  <TM_Golem_HollowPGFire.label>守护宝石：火焰</TM_Golem_HollowPGFire.label>
+  <TM_Golem_HollowPGIce.description>流水守护宝石使魔像能够闪避来袭的攻击，闪避概率与魔像当前的能量百分比成正比。每次成功闪避消耗5点能量。只要魔像的剩余能量高于施放技能所需的最低阈值，该效果便会持续生效。
+*同时只能装备一颗守护宝石*</TM_Golem_HollowPGIce.description>
+  <TM_Golem_HollowPGIce.label>守护宝石：流水</TM_Golem_HollowPGIce.label>
+  <TM_Golem_HollowRestore.label>修复部件</TM_Golem_HollowRestore.label>
+  <TM_Golem_HollowShoulders.description>保护肩部、领口与颈部：
+钝器护甲：	+10%
+利器护甲：	+23%
+热能护甲：	+7%
+命中率：	+8%</TM_Golem_HollowShoulders.description>
+  <TM_Golem_HollowShoulders.label>肩甲</TM_Golem_HollowShoulders.label>
+  <TM_Golem_HollowStaff.description>赋予远程魔法攻击能力。虚空法杖占用武器槽位；同时只能装备一件武器。</TM_Golem_HollowStaff.description>
+  <TM_Golem_HollowStaff.label>虚空法杖</TM_Golem_HollowStaff.label>
+  <TM_Golem_MaharalArmor.description>提高整体防护：
+钝器护甲：	+[9,16,21]%
+利器护甲：	+[13,22,29]%
+热能护甲：	+[8,14,18]%</TM_Golem_MaharalArmor.description>
+  <TM_Golem_MaharalArmor.label>护甲强化</TM_Golem_MaharalArmor.label>
+  <TM_Golem_MaharalEnergyEfficiency.description>每级提高10%能量效率。初始能量效率为50%。</TM_Golem_MaharalEnergyEfficiency.description>
+  <TM_Golem_MaharalEnergyEfficiency.label>能量效率</TM_Golem_MaharalEnergyEfficiency.label>
+  <TM_Golem_MaharalEnergyRate.description>每级提高20%充能速率。初始充能速率为每小时30点能量。</TM_Golem_MaharalEnergyRate.description>
+  <TM_Golem_MaharalEnergyRate.label>能量回复</TM_Golem_MaharalEnergyRate.label>
+  <TM_Golem_MaharalHeat.description>使魔像在休眠状态下能够散发热量。</TM_Golem_MaharalHeat.description>
+  <TM_Golem_MaharalHeat.label>供暖模块</TM_Golem_MaharalHeat.label>
+  <TM_Golem_MaharalLifeStage.description>提升基础属性：
+移动速度：	+[20%/30%/40%]
+生命值：		+[20%/40%/50%]</TM_Golem_MaharalLifeStage.description>
+  <TM_Golem_MaharalLifeStage.label>躯干阶位</TM_Golem_MaharalLifeStage.label>
+  <TM_Golem_MaharalMaxEnergy.description>每级增加100点能量上限。初始能量上限为800点。</TM_Golem_MaharalMaxEnergy.description>
+  <TM_Golem_MaharalMaxEnergy.label>能量储备</TM_Golem_MaharalMaxEnergy.label>
+  <TM_Golem_MaharalPower.description>使魔像在休眠状态下能够输出多余的电力。</TM_Golem_MaharalPower.description>
+  <TM_Golem_MaharalPower.label>发电模块</TM_Golem_MaharalPower.label>
+  <TM_Golem_MaharalRepair.label>修复部件</TM_Golem_MaharalRepair.label>
+  <TM_Golem_MechaAxe.description>增加迅捷的劈砍攻击，适合清理无甲敌群。秒伤16.4，护甲穿透1.15。
+*此升级与“机械战剑”共用同一槽位，安装后会移除已有的机械战剑*</TM_Golem_MechaAxe.description>
+  <TM_Golem_MechaAxe.label>机械战斧</TM_Golem_MechaAxe.label>
+  <TM_Golem_MechaBallisticPlate.description>每级提高护甲，但略微降低移动速度：
+钝器护甲：	+[24,37,49]%
+利器护甲：	+[35,53,68]%
+热能护甲：	+[40,60,75]%
+移动速度：	-[0.3,0.5,0.6]格/秒</TM_Golem_MechaBallisticPlate.description>
+  <TM_Golem_MechaBallisticPlate.label>防弹装甲板</TM_Golem_MechaBallisticPlate.label>
+  <TM_Golem_MechaEarthCore.description>被动提升魔像属性，并赋予开启能量护盾的能力。
+护甲：		+[10%/18%/25%]
+技能冷却：	+[5%/10%/15%]
+治疗加成：	+[60%/120%/180%]
+能量消耗：	+[5%/10%/15%]
+运算能力：	+[15%/30%/45%]
+
+护盾协议
+冷却时间：	10秒
+能量消耗：	10
+护盾容量：	120</TM_Golem_MechaEarthCore.description>
+  <TM_Golem_MechaEarthCore.label>大地核心</TM_Golem_MechaEarthCore.label>
+  <TM_Golem_MechaEarthShard.description>提升魔像属性：
+生命值：		+[40%/80%/120%]</TM_Golem_MechaEarthShard.description>
+  <TM_Golem_MechaEarthShard.label>大地碎片</TM_Golem_MechaEarthShard.label>
+  <TM_Golem_MechaEnergyEfficiency.description>每级提高10%能量效率。初始能量效率为50%。</TM_Golem_MechaEnergyEfficiency.description>
+  <TM_Golem_MechaEnergyEfficiency.label>能量转换器</TM_Golem_MechaEnergyEfficiency.label>
+  <TM_Golem_MechaEnergyRate.description>每级提高20%充能速率。未连接电网时初始充能速率为每小时50点能量；接入电网可大幅提高充能速率。</TM_Golem_MechaEnergyRate.description>
+  <TM_Golem_MechaEnergyRate.label>电气神经核心</TM_Golem_MechaEnergyRate.label>
+  <TM_Golem_MechaExtinguisher.description>赋予快速扑灭火焰的能力。</TM_Golem_MechaExtinguisher.description>
+  <TM_Golem_MechaExtinguisher.label>灭火器</TM_Golem_MechaExtinguisher.label>
+  <TM_Golem_MechaFlameCore.description>被动提升魔像属性，并赋予焚毁周围污物的能力。
+移动速度：	+[0.5/0.9/1.2]格/秒
+运算能力：	+[10%/20%/30%]
+技能伤害：	+[10%/20%/30%]
+能量消耗：	+[10%/20%/30%]
+
+清洁协议
+冷却时间：	6秒
+范围：	2格
+能量消耗：	每处污物4点</TM_Golem_MechaFlameCore.description>
+  <TM_Golem_MechaFlameCore.label>烈焰核心</TM_Golem_MechaFlameCore.label>
+  <TM_Golem_MechaFlameShard.description>提升魔像属性：
+移动速度：	+[15%/30%/40%]
+生命值：		+[15%/30%/40%]</TM_Golem_MechaFlameShard.description>
+  <TM_Golem_MechaFlameShard.label>烈焰碎片</TM_Golem_MechaFlameShard.label>
+  <TM_Golem_MechaGatlingCannon.description>发射一轮12连发的机炮弹幕。
+冷却时间：	5秒
+能量消耗：	40
+射程：		40</TM_Golem_MechaGatlingCannon.description>
+  <TM_Golem_MechaGatlingCannon.label>加特林机炮</TM_Golem_MechaGatlingCannon.label>
+  <TM_Golem_MechaHammer.description>增加威猛无匹的钝击攻击，威力远胜魔像原本的双拳。</TM_Golem_MechaHammer.description>
+  <TM_Golem_MechaHammer.label>机械战锤</TM_Golem_MechaHammer.label>
+  <TM_Golem_MechaLightningCore.description>被动提升魔像属性，并在魔像外壳上覆以反击电镀层，释放电弧击晕近战攻击者。
+移动速度：	+[1.2/1.8/2.2]格/秒
+技能冷却：	-[15%/30%/45%]
+能量消耗：	+[10%/20%/30%]
+运算能力：	-[5%/10%/15%]</TM_Golem_MechaLightningCore.description>
+  <TM_Golem_MechaLightningCore.label>雷霆核心</TM_Golem_MechaLightningCore.label>
+  <TM_Golem_MechaLightningShard.description>提升魔像属性：
+移动速度：	+[25%/50%/75%]</TM_Golem_MechaLightningShard.description>
+  <TM_Golem_MechaLightningShard.label>雷霆碎片</TM_Golem_MechaLightningShard.label>
+  <TM_Golem_MechaMaxEnergy.description>每级增加500点能量上限。初始能量上限为1000点。</TM_Golem_MechaMaxEnergy.description>
+  <TM_Golem_MechaMaxEnergy.label>蓄能电池舱</TM_Golem_MechaMaxEnergy.label>
+  <TM_Golem_MechaMiningLaser.description>使魔像能够开采已标记的岩壁与矿脉。
+能量消耗：[20,18,16,14]
+激光功率：[40,50,60,70]</TM_Golem_MechaMiningLaser.description>
+  <TM_Golem_MechaMiningLaser.label>采矿激光</TM_Golem_MechaMiningLaser.label>
+  <TM_Golem_MechaRepair.label>修复部件</TM_Golem_MechaRepair.label>
+  <TM_Golem_MechaSword.description>增加强力的斩击攻击，擅长突破防线并斩断肢体。秒伤20，护甲穿透0.5。
+*此升级与“机械战斧”共用同一槽位，安装后会移除已有的机械战斧*</TM_Golem_MechaSword.description>
+  <TM_Golem_MechaSword.label>机械战剑</TM_Golem_MechaSword.label>
+  <TM_Golem_MechaWaterCore.description>被动提升魔像属性，并加装自动修复机构。
+护甲：		+[5%/10%/15%]
+技能冷却：	-[10%/20%/30%]
+治疗加成：	+[100%/200%/300%]
+能量消耗：	-[15%/30%/45%]
+
+自动修复
+冷却时间：	3秒
+能量消耗：	10（休眠）、30（激活）
+单次修复量：	8</TM_Golem_MechaWaterCore.description>
+  <TM_Golem_MechaWaterCore.label>流水核心</TM_Golem_MechaWaterCore.label>
+  <TM_Golem_MechaWaterShard.description>提升魔像属性：
+移动速度：	+[10%/15%/20%]
+生命值：		+[30%/50%/70%]</TM_Golem_MechaWaterShard.description>
+  <TM_Golem_MechaWaterShard.label>流水碎片</TM_Golem_MechaWaterShard.label>
+  <TM_Golem_SilkEnergyEfficiency.description>每级提高8%能量效率。初始能量效率为40%。</TM_Golem_SilkEnergyEfficiency.description>
+  <TM_Golem_SilkEnergyEfficiency.label>能量效率</TM_Golem_SilkEnergyEfficiency.label>
+  <TM_Golem_SilkEnergyRate.description>每级提高10%充能速率。初始充能速率为每小时20点能量。</TM_Golem_SilkEnergyRate.description>
+  <TM_Golem_SilkEnergyRate.label>能量回复</TM_Golem_SilkEnergyRate.label>
+  <TM_Golem_SilkLifeStage.description>提升基础属性：
+移动速度：	+[20%/30%/40%]
+生命值：		+[20%/40%/60%]</TM_Golem_SilkLifeStage.description>
+  <TM_Golem_SilkLifeStage.label>躯干阶位</TM_Golem_SilkLifeStage.label>
+  <TM_Golem_SilkMaxEnergy.description>每级增加100点能量上限。初始能量上限为300点。</TM_Golem_SilkMaxEnergy.description>
+  <TM_Golem_SilkMaxEnergy.label>能量储备</TM_Golem_SilkMaxEnergy.label>
+  <TM_Golem_SilkRepair.label>修复部件</TM_Golem_SilkRepair.label>
+  <TM_Golem_SilkSkills.description>每级将监管技能等级提高1级。初始技能等级为7。</TM_Golem_SilkSkills.description>
+  <TM_Golem_SilkSkills.label>技能强化</TM_Golem_SilkSkills.label>
+  <TM_Golem_StoneCompactor.description>使魔像能够将石块压碎成可用的石砖。将石块装入魔像后该工序会自动进行，但需要魔像处于休眠状态。</TM_Golem_StoneCompactor.description>
+  <TM_Golem_StoneCompactor.label>碎石压砖机</TM_Golem_StoneCompactor.label>
+  <TM_Golem_StoneEnergyEfficiency.description>每级提高10%能量效率。初始能量效率为50%。</TM_Golem_StoneEnergyEfficiency.description>
+  <TM_Golem_StoneEnergyEfficiency.label>能量效率</TM_Golem_StoneEnergyEfficiency.label>
+  <TM_Golem_StoneEnergyRate.description>每级提高20%充能速率。初始充能速率为每小时20点能量。</TM_Golem_StoneEnergyRate.description>
+  <TM_Golem_StoneEnergyRate.label>能量回复</TM_Golem_StoneEnergyRate.label>
+  <TM_Golem_StoneHardening.description>提高整体防护：
+钝器护甲：	+[4,8,12]%
+利器护甲：	+[11,22,33]%
+热能护甲：	+[6,12,18]%</TM_Golem_StoneHardening.description>
+  <TM_Golem_StoneHardening.label>岩层硬化</TM_Golem_StoneHardening.label>
+  <TM_Golem_StoneLifeStage.description>提升基础属性：
+移动速度：	+[10%/20%/30%]
+生命值：		+[40%/70%/100%]</TM_Golem_StoneLifeStage.description>
+  <TM_Golem_StoneLifeStage.label>躯干阶位</TM_Golem_StoneLifeStage.label>
+  <TM_Golem_StoneMaxEnergy.description>每级增加120点能量上限。初始能量上限为800点。</TM_Golem_StoneMaxEnergy.description>
+  <TM_Golem_StoneMaxEnergy.label>能量储备</TM_Golem_StoneMaxEnergy.label>
+  <TM_Golem_StoneRepair.label>修复部件</TM_Golem_StoneRepair.label>
+  <TM_Golem_StoneToBricks.description>随时间推移将石块加工转化为石砖。</TM_Golem_StoneToBricks.description>
+  <TM_Golem_StoneToBricks.label>石砖加工</TM_Golem_StoneToBricks.label>
+  <TM_Golem_StrawArmor.description>提高整体防护：
+钝器护甲：	+[6,11,15]%
+利器护甲：	+[5,9,13]%
+热能护甲：	+[4,7,10]%</TM_Golem_StrawArmor.description>
+  <TM_Golem_StrawArmor.label>护甲强化</TM_Golem_StrawArmor.label>
+  <TM_Golem_StrawEnergyEfficiency.description>每级提高6%能量效率。初始能量效率为30%。</TM_Golem_StrawEnergyEfficiency.description>
+  <TM_Golem_StrawEnergyEfficiency.label>能量效率</TM_Golem_StrawEnergyEfficiency.label>
+  <TM_Golem_StrawEnergyRate.description>每级提高20%充能速率。初始充能速率为每小时20点能量。</TM_Golem_StrawEnergyRate.description>
+  <TM_Golem_StrawEnergyRate.label>能量回复</TM_Golem_StrawEnergyRate.label>
+  <TM_Golem_StrawLifeStage.description>提升基础属性：
+移动速度：	+[20%/30%/40%]
+生命值：		+[20%/40%/50%]</TM_Golem_StrawLifeStage.description>
+  <TM_Golem_StrawLifeStage.label>躯干阶位</TM_Golem_StrawLifeStage.label>
+  <TM_Golem_StrawMaxEnergy.description>每级增加100点能量上限。初始能量上限为300点。</TM_Golem_StrawMaxEnergy.description>
+  <TM_Golem_StrawMaxEnergy.label>能量储备</TM_Golem_StrawMaxEnergy.label>
+  <TM_Golem_StrawRepair.label>修复部件</TM_Golem_StrawRepair.label>
+  <TM_Golem_StrawScarecrow.description>驱赶害虫，提高周围6格半径内农作物的生长速度。</TM_Golem_StrawScarecrow.description>
+  <TM_Golem_StrawScarecrow.label>稻草人</TM_Golem_StrawScarecrow.label>
+  <TM_Golem_StrawSeed.description>每级将魔像的种植技能提高2级。初始种植技能为0。</TM_Golem_StrawSeed.description>
+  <TM_Golem_StrawSeed.label>农耕精通</TM_Golem_StrawSeed.label>
+  <TM_Golem_WoodArmor.description>提高整体防护：
+钝器护甲：	+[9,17,23]%
+利器护甲：	+[8,15,21]%
+热能护甲：	+[4,7,10]%</TM_Golem_WoodArmor.description>
+  <TM_Golem_WoodArmor.label>护甲强化</TM_Golem_WoodArmor.label>
+  <TM_Golem_WoodEnergyEfficiency.description>每级提高5%能量效率。初始能量效率为25%。</TM_Golem_WoodEnergyEfficiency.description>
+  <TM_Golem_WoodEnergyEfficiency.label>能量效率</TM_Golem_WoodEnergyEfficiency.label>
+  <TM_Golem_WoodEnergyRate.description>每级提高15%充能速率。初始充能速率为每小时25点能量。</TM_Golem_WoodEnergyRate.description>
+  <TM_Golem_WoodEnergyRate.label>能量回复</TM_Golem_WoodEnergyRate.label>
+  <TM_Golem_WoodLifeStage.description>提升基础属性：
+移动速度：	+[20%/30%/40%]
+生命值：		+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
+  <TM_Golem_WoodLifeStage.label>躯干阶位</TM_Golem_WoodLifeStage.label>
+  <TM_Golem_WoodMaxEnergy.description>每级增加100点能量上限。初始能量上限为400点。</TM_Golem_WoodMaxEnergy.description>
+  <TM_Golem_WoodMaxEnergy.label>能量储备</TM_Golem_WoodMaxEnergy.label>
+  <TM_Golem_WoodRepair.label>修复部件</TM_Golem_WoodRepair.label>
+  <TM_Golem_WoodSkills.description>每级将建造与驯兽技能等级提高2级，烹饪技能等级提高1级。</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodSkills.label>技能强化</TM_Golem_WoodSkills.label>
+  <TM_HollowGolem_CoAArcane.description>被动提升属性，并强化“腐朽之触”，使其每次命中恢复（20 + 5×等级）点能量。
+技能冷却：	-[12%/24%/36%]
+技能伤害：		+[10%/20%/30%]
+运算能力：		+[15%/30%/45%]
+承受伤害：	[85%/80%/75%]
+*同时只能装备一种纹章，但可多次升级*</TM_HollowGolem_CoAArcane.description>
+  <TM_HollowGolem_CoAArcane.label>纹章：奥术</TM_HollowGolem_CoAArcane.label>
+  <TM_HollowGolem_CoADeath.description>被动提升属性，并强化“腐朽之触”，使其威力提高50%并连击两次。
+护甲：		+[5%/10%/15%]
+技能冷却：	-[8%/16%/24%]
+技能伤害：	+[10%/20%/30%]
+运算能力：	+[15%/30%/45%]
+承受伤害：	[85%/80%/75%]
+*同时只能装备一种纹章，但可多次升级*</TM_HollowGolem_CoADeath.description>
+  <TM_HollowGolem_CoADeath.label>纹章：死亡</TM_HollowGolem_CoADeath.label>
+  <TM_HollowGolem_CoAFire.description>被动提升属性，并强化“腐朽之触”，使其额外造成（10 + 5×等级）点灼烧伤害：
+移动速度：	+[0.2/0.3/0.35]格/秒
+热能护甲：	+[30%/50%/60%]
+技能冷却：	-[10%/20%/30%]
+运算能力：	+[10%/20%/30%]
+承受伤害：	[85%/80%/75%]
+
+吞噬火焰
+能量消耗：	0
+冷却时间：	2.5秒
+范围：	4格
+每吞噬一处火焰恢复生命值：10
+*同时只能装备一种纹章，但可多次升级*</TM_HollowGolem_CoAFire.description>
+  <TM_HollowGolem_CoAFire.label>纹章：火焰</TM_HollowGolem_CoAFire.label>
+  <TM_HollowGolem_CoAIce.description>被动提升属性，并强化“腐朽之触”，使其为魔像自身及附近另一名友军各恢复（8 + 4×等级）点生命值。
+护甲：		+[5%/10%/15%]
+技能冷却：	-[10%/20%/30%]
+运算能力：	+[10%/20%/30%]
+承受伤害：	[85%/80%/75%]
+*同时只能装备一种纹章，但可多次升级*</TM_HollowGolem_CoAIce.description>
+  <TM_HollowGolem_CoAIce.label>纹章：流水</TM_HollowGolem_CoAIce.label>
+
+</LanguageData>

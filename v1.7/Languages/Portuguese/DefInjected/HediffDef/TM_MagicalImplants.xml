@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>adaptação de fusão arcana</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>Ressonância residual de linhas ley enquanto um implante ligado por magia se integra nos nervos e tecidos vivos. Ao contrário da anestesia cirúrgica, o recetor permanece totalmente consciente e pronto para combater.</TM_ArcaneImplantAdaptationHD.description>
+  <TM_RunicMageArmHD.label>braço mágico rúnico</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>Um braço protético articulado gravado com condutas de magicita que estabilizam os gestos dos feitiços e o recuo das armas.</TM_RunicMageArmHD.description>
+  <TM_AetherMageArmHD.label>braço mágico etéreo</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>Um braço protético refinado de tecido de mana e jade cujos filamentos internos de linhas ley aceleram o lançamento de feitiços, o manuseamento de armas e os golpes marciais.</TM_AetherMageArmHD.description>
+  <TM_SovereignMageArmHD.label>braço soberano de arcalleum</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>Um braço protético magistral de arcalleum que vibra com mana ressonante. Aumenta drasticamente a manipulação, a cadência de feitiços e técnicas, o impacto arcano e a anulação de tempos de recarga.</TM_SovereignMageArmHD.description>
+  <TM_RunicStriderLegHD.label>perna de caminheiro rúnica</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>Uma perna protética assistida por magicita que oferece estabilidade elástica na passada e agilidade de movimentos.</TM_RunicStriderLegHD.description>
+  <TM_AetherStriderLegHD.label>perna de caminheiro etérea</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>Uma perna arcana amortecida com tecido de mana que alivia o peso de armaduras pesadas enquanto aumenta a velocidade de corrida e a esquiva corpo a corpo.</TM_AetherStriderLegHD.description>
+  <TM_SovereignStriderLegHD.label>perna de caminheiro soberana</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>Uma perna de suspensão em arcalleum que desliza sem esforço por terrenos acidentados, melhorando a velocidade, os reflexos de esquiva, a capacidade de carga e a economia de resistência.</TM_SovereignStriderLegHD.description>
+  <TM_ArcaneOculusHD.label>óculo arcano</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>Um olho cristalino facetado imbuído com runas de visão verdadeira. Apura a precisão à distância, reforça a resistência arcana e perfura invisibilidade ou ilusões de sombra próximas.</TM_ArcaneOculusHD.description>
+  <TM_SovereignOculusHD.label>óculo vidente soberano</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>Um óculo de gema astral que perceciona diretamente as correntes de mana, proporcionando visão superior, precisão de combate, aprendizagem de classe e visão verdadeira de grande alcance.</TM_SovereignOculusHD.description>
+  <TM_RunicSpineHD.label>coluna rúnica</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>Uma coluna vertebral encantada que conduz vigor físico e psiónico por todo o corpo, expandindo a capacidade de resistência e a força de transporte.</TM_RunicSpineHD.description>
+  <TM_SovereignSpineHD.label>coluna ley soberana</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>Uma treliça espinal de arcalleum que liga cada meridiano nervoso a um reservatório de resistência e mana de alta capacidade.</TM_SovereignSpineHD.description>
+  <TM_RunicHeartHD.label>coração de mana rúnico</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>Um coração substituto cristalino que faz circular sangue oxigenado e mana ambiente sem risco de paragem cardíaca.</TM_RunicHeartHD.description>
+  <TM_LeylineHeartHD.label>coração de mana de linha ley</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>Um núcleo cardíaco soberano de arcalleum que pulsa em harmonia com as linhas ley planetárias. Expande a mana máxima, acelera a sua recuperação e purga rapidamente a fraqueza arcana.</TM_LeylineHeartHD.description>
+  <TM_AetherLungHD.label>pulmão etéreo</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>Um órgão respiratório de tecido de mana que filtra toxinas e miasmas do ar enquanto reduz o esforço marcial de resistência.</TM_AetherLungHD.description>
+  <TM_AlchemicalLiverHD.label>fígado alquímico</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>Um órgão de transmutação encantado que neutraliza toxinas sanguíneas, a doença de mana e a tolerância química a poções de mana e ao sírio.</TM_AlchemicalLiverHD.description>
+  <TM_PurifierKidneyHD.label>rim purificador</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>Um órgão de filtração rúnico que fortalece a resposta imunitária contra infeções e atenua aflições mágicas hostis.</TM_PurifierKidneyHD.description>
+</LanguageData>

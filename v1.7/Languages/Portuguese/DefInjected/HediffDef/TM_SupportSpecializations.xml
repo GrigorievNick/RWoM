@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>ritmo de trabalho</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>Uma cadência de trabalho animada tocada por um bardo próximo, coordenando mãos e passos para acelerar o trabalho e a construção.</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>balada de repouso</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>Um refrão melódico suave que acalma os nervos desgastados, aprofunda o descanso e ajuda o corpo a recuperar de doenças.</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>marcha do atirador</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>Um compasso marcial preciso entrelaçado num hino de batalha, estabilizando a pontaria e acelerando a movimentação.</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>hino de firmeza</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>Um coro defensivo ressonante entrelaçado num hino de batalha, fortalecendo a resistência contra a dor e os golpes recebidos.</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>firmeza em crescendo</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>Revigorado pelo final estrondoso de um hino de batalha, resistindo à dor, ao pânico e aos golpes inimigos.</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>emissário eloquente</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>Confiante e carismático após uma atuação diplomática, conseguindo melhores negócios comerciais e negociações.</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>proteção sagrada: vida</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>Um selo protetor de luz sagrada mantido por um sacerdote. Acelera a cicatrização e interceta um golpe grave ou fatal, estancando hemorragias severas ao ativar-se.</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>proteção sagrada: pureza</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>Um selo purificador de luz sagrada mantido por um sacerdote. Protege o corpo contra infeções, doenças e exposição tóxica.</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>graça salvadora</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>Resplendor persistente após uma Proteção Sagrada da Vida ter absorvido um golpe grave, atenuando a dor e contendo a perda de sangue.</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>solo consagrado</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>No interior do círculo curativo de um sacerdote, aliviando a dor, abrandando hemorragias e fortalecendo a imunidade.</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>repreensão sagrada</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>Debilitado pela luz sagrada em solo consagrado.</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>alívio misericordioso</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>Confortado pela prece de alívio de um sacerdote, atenuando enjoos, dores de abstinência e acelerando a recuperação.</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>paixão despertada</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>Inspirado pela orientação de um empata, despertando entusiasmo temporário e acelerando o domínio de competências.</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>impulso simbiótico</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>Um impulso focado de força de vontade projetado por um empata ligado, apurando a consciência e suprimindo a dor.</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>ricochete simbiótico</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>Tensão psíquica resultante do corte abrupto de uma ligação simbiótica profunda em vez de sofrer um retorno fatal.</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>runa da égide</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>Runas arcanas protetoras tecidas sobre o vestuário e a armadura por um encantador, desviando impactos cortantes, contundentes e térmicos.</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>artifício arcano</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>Orientado pelas runas inscritas por um encantador nesta bancada, acelerando o trabalho, a investigação e a precisão artesanal.</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>alvo prioritário</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>Assinalado pela ordem tática de um comandante inimigo, expondo pontos fracos ao fogo e aos golpes concentrados.</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>coordenação de fogo concentrado</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>Orientado pela designação de alvo de um comandante, apurando a pontaria e a aquisição de alvos.</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>infusão herbal preventiva</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>Fortalecido por uma infusão herbal quente de boticário, melhorando a imunidade, a resistência a toxinas e a tolerância ao mau tempo.</TM_ApothecaryInfusionHD.description>
+</LanguageData>

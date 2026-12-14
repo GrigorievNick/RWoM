@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CraftDevelopmentNotes.label>発展の手記を筆写する</TM_CraftDevelopmentNotes.label>
+  <TM_CraftDevelopmentNotes.description>『知識の木材』を上質な紙葉へと圧延し、マジサイトインクで書き記してコロニーアトラス用の『発展の手記』を作成する。</TM_CraftDevelopmentNotes.description>
+  <TM_CraftDevelopmentNotes.jobString>発展の手記を筆写している。</TM_CraftDevelopmentNotes.jobString>
+  <TM_CraftDevelopmentNotesBulk.label>発展の手記を筆写する x4</TM_CraftDevelopmentNotesBulk.label>
+  <TM_CraftDevelopmentNotesBulk.description>『知識の木材』とマジサイトインクをまとめて使い、製本された『発展の手記』を4冊作成する。</TM_CraftDevelopmentNotesBulk.description>
+  <TM_CraftDevelopmentNotesBulk.jobString>発展の手記を筆写している（x4）。</TM_CraftDevelopmentNotesBulk.jobString>
+</LanguageData>

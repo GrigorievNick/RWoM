@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneBolt_pwr>ダメージ</TM_ArcaneBolt_pwr>
+  <TM_ArcaneBolt_eff>マナ効率</TM_ArcaneBolt_eff>
+  <TM_ArcaneBolt_ver>連続詠唱容量</TM_ArcaneBolt_ver>
+  <TM_MageLight_pwr>照明範囲</TM_MageLight_pwr>
+  <TM_MageLight_eff>マナ効率</TM_MageLight_eff>
+  <TM_MageLight_ver>クールダウン</TM_MageLight_ver>
+  <TM_Extinguish_pwr>効果範囲</TM_Extinguish_pwr>
+  <TM_Extinguish_eff>マナ効率</TM_Extinguish_eff>
+  <TM_Extinguish_ver>消火威力</TM_Extinguish_ver>
+  <TM_Heater_pwr>暖房出力</TM_Heater_pwr>
+  <TM_Heater_eff>マナ効率</TM_Heater_eff>
+  <TM_Heater_ver>持続時間</TM_Heater_ver>
+  <TM_Cooler_pwr>冷房出力</TM_Cooler_pwr>
+  <TM_Cooler_eff>マナ効率</TM_Cooler_eff>
+  <TM_Cooler_ver>クールダウン</TM_Cooler_ver>
+  <TM_SmokeCloud_pwr>煙幕範囲</TM_SmokeCloud_pwr>
+  <TM_SmokeCloud_eff>マナ効率</TM_SmokeCloud_eff>
+  <TM_SmokeCloud_ver>持続時間</TM_SmokeCloud_ver>
+</LanguageData>

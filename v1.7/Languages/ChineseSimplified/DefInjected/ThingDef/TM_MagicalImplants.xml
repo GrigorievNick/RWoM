@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplanter_Lesser.label>小型奥术植入器</TM_ArcaneImplanter_Lesser.label>
+  <TM_ArcaneImplanter_Lesser.description>一次性符文嫁接印章，可通过奥术共鸣瞬间将任何天然器官、常规义肢或 I–II 阶魔法义肢融合植入受术者体内。
+
+无需手术床、不消耗药品、成功率100%，且不会引发麻醉昏迷——让负伤的殖民者能够立即重返战场。</TM_ArcaneImplanter_Lesser.description>
+  <TM_ArcaneImplanter.label>大型奥术植入器</TM_ArcaneImplanter.label>
+  <TM_ArcaneImplanter.description>一次性至尊奥金嫁接矩阵，可在数秒内将任何义肢、太空仿生体、超凡造物、模组植入体或人工器官融合植入受术者体内。
+
+无需手术床与药品，无手术失败风险与麻醉昏迷，保证100%植入成功——在战场上即可瞬间封合新近断肢创口。</TM_ArcaneImplanter.description>
+  <TM_RunicMageArm.label>符文法师义肢臂</TM_RunicMageArm.label>
+  <TM_RunicMageArm.description>铰接式符文义肢臂（部件效率 105%，瞄准/施法延迟 -6%，能力冷却时间 -5%）。</TM_RunicMageArm.description>
+  <TM_AetherMageArm.label>以太法师义肢臂</TM_AetherMageArm.label>
+  <TM_AetherMageArm.description>魔纹布与翡翠打造的奥术义肢臂（部件效率 120%，瞄准/施法延迟 -12%，冷却时间 -8%，奥术/武技威力 +8%）。</TM_AetherMageArm.description>
+  <TM_SovereignMageArm.label>至尊奥金义肢臂</TM_SovereignMageArm.label>
+  <TM_SovereignMageArm.description>大师级奥金义肢臂（部件效率 135%，瞄准/施法延迟 -18%，冷却时间 -12%，奥术/武技威力 +15%，冷却重置几率 +8%）。</TM_SovereignMageArm.description>
+  <TM_RunicStriderLeg.label>符文行者义肢腿</TM_RunicStriderLeg.label>
+  <TM_RunicStriderLeg.description>魔晶驱动的义肢腿（部件效率 105%，移动速度 +0.15，近战闪避 +2）。</TM_RunicStriderLeg.description>
+  <TM_AetherStriderLeg.label>以太行者义肢腿</TM_AetherStriderLeg.label>
+  <TM_AetherStriderLeg.description>魔纹布缓冲义肢腿（部件效率 120%，移动速度 +0.35，近战闪避 +4，负重能力 +15 千克）。</TM_AetherStriderLeg.description>
+  <TM_SovereignStriderLeg.label>至尊行者义肢腿</TM_SovereignStriderLeg.label>
+  <TM_SovereignStriderLeg.description>悬浮式奥金义肢腿（部件效率 135%，移动速度 +0.55，近战闪避 +7，负重能力 +30 千克，体力消耗 -6%）。</TM_SovereignStriderLeg.description>
+  <TM_ArcaneOculus.label>奥术真视之眼</TM_ArcaneOculus.label>
+  <TM_ArcaneOculus.description>铭刻真视符文的水晶义眼（视觉 125%，射击精度 +2，奥术抗性 +10%，显形14格内的隐身敌人）。</TM_ArcaneOculus.description>
+  <TM_SovereignOculus.label>至尊先知真眼</TM_SovereignOculus.label>
+  <TM_SovereignOculus.description>洞察魔力之流的星界宝石义眼（视觉 140%，射击精度 +4，奥术抗性 +18%，职业经验获取 +10%，显形22格内的隐身敌人）。</TM_SovereignOculus.description>
+  <TM_RunicSpine.label>符文脊柱</TM_RunicSpine.label>
+  <TM_RunicSpine.description>附魔脊椎柱（脊柱效率 115%，负重能力 +35 千克，最大体力与恢复 +15%，心灵敏感度 +10%）。</TM_RunicSpine.description>
+  <TM_SovereignSpine.label>至尊地脉脊柱</TM_SovereignSpine.label>
+  <TM_SovereignSpine.description>奥金脊柱晶格（部件效率 130%，负重能力 +60 千克，最大体力与恢复 +25%，最大法力 +10%，心灵敏感度 +20%）。</TM_SovereignSpine.description>
+  <TM_RunicHeart.label>符文魔力之心</TM_RunicHeart.label>
+  <TM_RunicHeart.description>免疫心脏病发作的水晶人工心脏（血液泵送 110%，最大法力 +12%，法力恢复 +15%）。</TM_RunicHeart.description>
+  <TM_LeylineHeart.label>地脉魔力之心</TM_LeylineHeart.label>
+  <TM_LeylineHeart.description>至尊奥金心核（血液泵送 125%，最大法力 +25%，法力恢复 +30%，法力消耗 -8%，持续净化法力空虚）。</TM_LeylineHeart.description>
+  <TM_AetherLung.label>以太义肺</TM_AetherLung.label>
+  <TM_AetherLung.description>魔纹布人工肺（呼吸 120%，毒素抗性 +25%，体力消耗 -8%，体力恢复 +10%）。</TM_AetherLung.description>
+  <TM_AlchemicalLiver.label>炼金义肝</TM_AlchemicalLiver.label>
+  <TM_AlchemicalLiver.description>附魔转化人工肝（血液过滤 125%，毒素抗性 +20%，主动清除法力反噬以及药剂/希瑞姆耐受性）。</TM_AlchemicalLiver.description>
+  <TM_PurifierKidney.label>净魔义肾</TM_PurifierKidney.label>
+  <TM_PurifierKidney.description>符文过滤人工肾（血液过滤 125%，免疫获得速度 +18%，奥术抗性 +10%）。</TM_PurifierKidney.description>
+</LanguageData>

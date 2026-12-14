@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestiaryAttacks>自然攻撃: {0}。</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>関連形態: {0}。</TM_BestiaryRelated>
+  <TM_BestiaryGolem>ゴーレムは専用の作業台で起動されます。フレームの種類によって利用可能な強化モジュールと担当できる作業が決まります。</TM_BestiaryGolem>
+  <TM_BestiaryElemental>魔術師は味方としてエレメンタルを召喚できます。また、エレメンタルの亀裂からは敵対的なエレメンタルが出現します。各属性には下位・通常・上位の形態が存在します。</TM_BestiaryElemental>
+  <TM_BestiaryDemon>悪魔の襲撃イベント中に出現します。どちらのデーモンも距離を詰めて戦うほか遠距離攻撃も可能で、大型のデーモンは連射攻撃を放ちます。</TM_BestiaryDemon>
+  <TM_BestiaryMinion>魔術師はコロニーの雑務を手伝うミニオンを召喚できます。呪文の強化により上位ミニオンを生み出すことも可能です。</TM_BestiaryMinion>
+  <TM_BestiarySentinel>脅威が近づくと石像からセンチネルが姿を現します。呪文の威力ランクに応じて3種類のセンチネルのいずれかが出現します。</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>彷徨えるリッチのイベント中、リッチはスケルトンやジャイアントスケルトンをコロニーへ差し向けることがあります。</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>これら3種の精霊獣は、精霊獣の集団召喚や絆を結んだ守護精霊として姿を現します。</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>スピリットウルフは、スピリットウルフ召喚の呪文や「精霊の結集」によって戦場へ呼び出せます。</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>変身術を習得した術者はこのダイアウルフの姿に変身できます。</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>魔法陣で行う憑依霊の儀式によって彷徨える霊体を召喚します。霊体は憑依によって宿主の肉体を通じて行動できます。</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>召喚されたポッピは標的に向かって跳びかかります。死亡時に爆発し、周囲の標的に火傷を負わせます。</TM_BestiaryPoppi>
+  <TM_BestiaryTower>旧バージョンの魔術師の塔セーブデータ互換用に保持されている守護者です。新規ゲームでは通常の遭遇はありません。</TM_BestiaryTower>
+  <TM_BestiaryEther>オデッセイ要素。エーテルゲートで魔導燃料を100消費し、この友好的な作業者を1日間召喚できます。</TM_BestiaryEther>
+  <TM_BestiaryStation>作業台: {0}。</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>利用可能な強化: {0}。</TM_BestiaryUpgrades>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunters.label>メイジハンター団</TM_MageHunters.label>
+  <TM_MageHunters.description>メイジハンターは術者との戦いに特化した訓練を積んでいる。板金鎧を纏った前衛が戦線を支え、革装の追跡者が獲物を追い詰め、魔力制圧の専門家がメイジを絶えず封じ込める。</TM_MageHunters.description>
+  <TM_MageHunters.pawnSingular>メイジハンター</TM_MageHunters.pawnSingular>
+  <TM_MageHunters.pawnsPlural>メイジハンター</TM_MageHunters.pawnsPlural>
+  <TM_MageHunters.leaderTitle>狩猟元帥</TM_MageHunters.leaderTitle>
+</LanguageData>

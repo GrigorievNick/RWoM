@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>Дух</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>Роботи духа</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>очко</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>Дух здобуває досвід за застосування здібностей і витрачає очки магії на закляття та пасивні навички. «Контроль духа» зменшує пасивну втрату енергії; «Керування духом» покращує вселення та збільшує запас енергії. Перебуваючи в тілі, зокрема в оживленому трупі, дух відновлює 10 енергії на добу до врахування бонусів.</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>Перенесення та прибирання</TM_SpiritWork0>
+  <TM_SpiritWork1>Рослинництво</TM_SpiritWork1>
+  <TM_SpiritWork2>Гірництво</TM_SpiritWork2>
+  <TM_SpiritWork3>Будівництво</TM_SpiritWork3>
+  <TM_SpiritWork4>Медицина</TM_SpiritWork4>
+  <TM_SpiritWork5>Тваринництво</TM_SpiritWork5>
+  <TM_SpiritWork6>Кулінарія</TM_SpiritWork6>
+  <TM_SpiritWork7>Полювання</TM_SpiritWork7>
+  <TM_SpiritWork8>Ремесло, ковальство та кравецтво</TM_SpiritWork8>
+  <TM_SpiritWork9>Мистецтво</TM_SpiritWork9>
+  <TM_SpiritWork10>Нагляд і спілкування</TM_SpiritWork10>
+  <TM_SpiritWork11>Дослідження</TM_SpiritWork11>
+  <TM_SpiritWork12>Магічні роботи</TM_SpiritWork12>
+  <TM_SpiritWork13>Прості роботи та догляд</TM_SpiritWork13>
+  <TM_SpiritWork14>Інші роботи</TM_SpiritWork14>
+  <TM_SpiritWorkRules>Ці ранги діють поза тілом. Роботи, які духи вже могли виконувати раніше, починаються без штрафу. Інші роботи починаються зі штрафом −20 до ефективної навички (мінімум 0). Обмеження біографії та вимоги до навичок зберігаються.</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>Ефективність роботи: {0}%. Додаткова витрата енергії: {1} за добу роботи.</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>Штраф до навички: {0}. Додаткова витрата енергії: {1} за добу роботи.</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>Швидкість роботи: {0}%.</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>Штраф до навички: {0}. Швидкість робіт без навички: {1}%.</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>Штраф до навички: {0}.</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>Ефективна навичка поза тілом: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>Запас мани</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>Запас духа</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>Збільшує максимальний запас енергії духа на 10 за ранг.</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

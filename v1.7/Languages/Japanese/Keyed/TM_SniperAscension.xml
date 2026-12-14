@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SniperAscensionRequirements>武術レベル {0}/30。いずれかの試練を達成: 救出援護 {1}/6、または退避訓練の完了 {2}/8。</TM_SniperAscensionRequirements>
+  <TM_SniperAscensionDrillHint>12セル以上離れたコロニーのベッドを2つ選択してください。スナイパーが各配置で予行演習を行います（完了した訓練は1日1回カウント）。</TM_SniperAscensionDrillHint>
+  <TM_SniperAscensionLearned>習得した昇華技: {0}。</TM_SniperAscensionLearned>
+  <TM_SniperAscend>昇華技を選択</TM_SniperAscend>
+  <TM_SniperChooseCloak>{0} ― 隠密重視（恒久的な選択）</TM_SniperChooseCloak>
+  <TM_SniperChooseOpening>{0} ― 継続火力重視（恒久的な選択）</TM_SniperChooseOpening>
+  <TM_SniperBeginDrill>退避訓練を実施する</TM_SniperBeginDrill>
+  <TM_SniperDrillFirst>1つ目のコロニーのベッドを選択してください。</TM_SniperDrillFirst>
+  <TM_SniperDrillSecond>1つ目から12セル以上離れた2つ目のコロニーのベッドを選択してください。</TM_SniperDrillSecond>
+  <TM_SniperAscensionRescueHint>脅威が発生している間、遠距離武器を装備したスナイパーを徴兵し、別の入植者が負傷した味方を救出用ベッドへ搬送する際、そのベッドを35セル以内の射線内に収めて援護してください（救出された味方1人につき1回カウント）。</TM_SniperAscensionRescueHint>
+  <TM_SniperOpeningUnavailable>「一閃の隙」、60%のスタミナ、およびクールダウン完了が必要です。</TM_SniperOpeningUnavailable>
+</LanguageData>

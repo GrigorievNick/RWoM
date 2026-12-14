@@ -1,89 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <TM_SupportOnCooldown>Recharging ({0}s remaining).</TM_SupportOnCooldown>
-  <TM_SupportNotEnoughMana>Not enough mana (requires {0}).</TM_SupportNotEnoughMana>
-  <TM_SupportNotEnoughStamina>Not enough stamina (requires {0}).</TM_SupportNotEnoughStamina>
-  <TM_SupportNotEnoughMood>Mood is too low (requires at least {0}%).</TM_SupportNotEnoughMood>
-  <TM_BardRepertoireLabel>Repertoire: {0}</TM_BardRepertoireLabel>
-  <TM_BardRepertoireDesc>Choose the active musical motif for Entertain and Battle Hymn with zero mana cost or cooldown.
+  <TM_SupportOnCooldown>充能中（剩余 {0} 秒）。</TM_SupportOnCooldown>
+  <TM_SupportNotEnoughMana>法力不足（需要 {0}）。</TM_SupportNotEnoughMana>
+  <TM_SupportNotEnoughStamina>体力不足（需要 {0}）。</TM_SupportNotEnoughStamina>
+  <TM_SupportNotEnoughMood>心情过低（至少需要 {0}%）。</TM_SupportNotEnoughMood>
+  <TM_BardRepertoireLabel>曲目：{0}</TM_BardRepertoireLabel>
+  <TM_BardRepertoireDesc>免费且无冷却地切换“娱乐”与“战歌”的当前乐章主题。
 
-Current motif: {0}</TM_BardRepertoireDesc>
-  <TM_BardCadence_Rest>Ballad of Respite (+rest, immunity &amp; calm)</TM_BardCadence_Rest>
-  <TM_BardCadence_Work>Rhythm of Labor (+work &amp; construction speed)</TM_BardCadence_Work>
-  <TM_BardCadence_Marksman>Marksman's March (+accuracy, aim &amp; move speed)</TM_BardCadence_Marksman>
-  <TM_BardCadence_Bastion>Anthem of Resolve (-incoming damage, +dodge &amp; pain threshold)</TM_BardCadence_Bastion>
-  <TM_BardCadenceShort_Rest>Respite</TM_BardCadenceShort_Rest>
-  <TM_BardCadenceShort_Work>Labor</TM_BardCadenceShort_Work>
-  <TM_BardCadenceShort_Marksman>Marksman</TM_BardCadenceShort_Marksman>
-  <TM_BardCadenceShort_Bastion>Bastion</TM_BardCadenceShort_Bastion>
-  <TM_BardRepertoireChanged>{0} shifted repertoire to {1}.</TM_BardRepertoireChanged>
-  <TM_BardFinaleLabel>Crescendo Finale</TM_BardFinaleLabel>
-  <TM_BardFinaleDesc>Discharge accumulated Battle Hymn verses into a thunderous finale (20 mana, 45s cooldown): clears panic and stuns on nearby allies, grants Crescendo Resolve, and stuns nearby enemies.</TM_BardFinaleDesc>
-  <TM_BardFinaleNeedHymn>Requires active Battle Hymn or nearby allies with Battle Hymn verses.</TM_BardFinaleNeedHymn>
-  <TM_BardFinaleCast>{0} unleashed a Crescendo Finale ({1} allies bolstered, {2} enemies stunned)!</TM_BardFinaleCast>
-  <TM_BardConcertLabel>Diplomatic Performance</TM_BardConcertLabel>
-  <TM_BardConcertDesc>Perform for a visiting guest/trader or a colony prisoner (25 mana, 120s cooldown). Grants Silver-Tongued Envoy (+trade &amp; negotiation) and faction goodwill (+2..+4 once per day) with visitors, or calms prisoners and lowers recruitment resistance.</TM_BardConcertDesc>
-  <TM_BardConcertInvalidTarget>Select a visiting guest/trader or a colony prisoner within range.</TM_BardConcertInvalidTarget>
-  <TM_BardConcertEnvoyDone>{0} charmed {1} with a diplomatic performance!</TM_BardConcertEnvoyDone>
-  <TM_BardConcertPrisonerDone>{0} soothed prisoner {1} (resistance reduced by {2}).</TM_BardConcertPrisonerDone>
-  <TM_PriestWardModeLabel>Ward Seal: {0} ({1}/{2})</TM_PriestWardModeLabel>
-  <TM_PriestWardModeDesc>Select which proactive Sacred Ward to bestow, or dismiss active wards.
+当前主题：{0}</TM_BardRepertoireDesc>
+  <TM_BardCadence_Rest>休憩歌谣（+休息效率、免疫力与心境平和）</TM_BardCadence_Rest>
+  <TM_BardCadence_Work>劳作节拍（+工作与建造速度）</TM_BardCadence_Work>
+  <TM_BardCadence_Marksman>射手进行曲（+命中精度、瞄准与移动速度）</TM_BardCadence_Marksman>
+  <TM_BardCadence_Bastion>坚毅赞歌（-所受伤害，+闪避与疼痛阈值）</TM_BardCadence_Bastion>
+  <TM_BardCadenceShort_Rest>休憩</TM_BardCadenceShort_Rest>
+  <TM_BardCadenceShort_Work>劳作</TM_BardCadenceShort_Work>
+  <TM_BardCadenceShort_Marksman>射手</TM_BardCadenceShort_Marksman>
+  <TM_BardCadenceShort_Bastion>坚毅</TM_BardCadenceShort_Bastion>
+  <TM_BardRepertoireChanged>{0} 将演奏曲目切换为：{1}。</TM_BardRepertoireChanged>
+  <TM_BardFinaleLabel>雷鸣终章</TM_BardFinaleLabel>
+  <TM_BardFinaleDesc>将积蓄的战歌诗节倾泻为雷鸣般的终章（20 法力，45 秒冷却）：清除附近盟友的恐慌与眩晕，赋予“终章壮志”，并震晕附近的敌人。</TM_BardFinaleDesc>
+  <TM_BardFinaleNeedHymn>需要处于激活状态的战歌，或附近有携带战歌诗节的盟友。</TM_BardFinaleNeedHymn>
+  <TM_BardFinaleCast>{0} 奏响了雷鸣终章（鼓舞了 {1} 名盟友，震晕了 {2} 名敌人）！</TM_BardFinaleCast>
+  <TM_BardConcertLabel>外交演出</TM_BardConcertLabel>
+  <TM_BardConcertDesc>为来访宾客/商人或殖民地囚犯献上一场演出（25 法力，120 秒冷却）。对访客施放可获得“巧舌特使”（+贸易与谈判能力）及派系好感（每天限一次 +2..+4）；对囚犯施放可安抚情绪并降低招募抵抗。</TM_BardConcertDesc>
+  <TM_BardConcertInvalidTarget>请选择射程内的一名来访宾客/商人或殖民地囚犯。</TM_BardConcertInvalidTarget>
+  <TM_BardConcertEnvoyDone>{0} 用一场外交演出折服了 {1}！</TM_BardConcertEnvoyDone>
+  <TM_BardConcertPrisonerDone>{0} 安抚了囚犯 {1}（招募抵抗降低了 {2}）。</TM_BardConcertPrisonerDone>
+  <TM_PriestWardModeLabel>神圣护印：{0}（{1}/{2}）</TM_PriestWardModeLabel>
+  <TM_PriestWardModeDesc>选择要赐予的预防性神圣护印，或解除已生效的护印。
 
-• Life: accelerates healing and intercepts a severe/life-threatening blow, sealing bleeding.
-• Purity: fortifies immunity (+18..+35%) and toxin resistance (+30..+60%).
-Active wards: {1}/{2}.</TM_PriestWardModeDesc>
-  <TM_PriestWardType_Life>Ward of Life</TM_PriestWardType_Life>
-  <TM_PriestWardType_Purity>Ward of Purity</TM_PriestWardType_Purity>
-  <TM_PriestWardCastLabel>Bestow {0}</TM_PriestWardCastLabel>
-  <TM_PriestWardCastDesc>Place a proactive {0} on an ally for 24 hours (15 mana, light hourly mana upkeep, up to {1} active wards).</TM_PriestWardCastDesc>
-  <TM_PriestWardApplied>{0} bestowed {1} upon {2}.</TM_PriestWardApplied>
-  <TM_PriestWardTriggered>Sacred Ward of Life shielded {0} from a severe blow and sealed their bleeding!</TM_PriestWardTriggered>
-  <TM_PriestWardDismissOne>Dismiss ward on {0}</TM_PriestWardDismissOne>
-  <TM_PriestWardDismissAll>Dismiss all active wards</TM_PriestWardDismissAll>
-  <TM_PriestPrayerLabel>Prayer of Relief</TM_PriestPrayerLabel>
-  <TM_PriestPrayerDesc>Offer a swift restorative prayer over an ally (22 mana, 35s cooldown): clears food poisoning, eases chemical withdrawal, and grants Merciful Relief (+20..+35% immunity gain, -15..25% pain) for 12 hours.</TM_PriestPrayerDesc>
-  <TM_PriestPrayerApplied>{0}'s prayer brought merciful relief to {1}.</TM_PriestPrayerApplied>
-  <TM_EmpathCalmLabel>Calm Break</TM_EmpathCalmLabel>
-  <TM_EmpathCalmDesc>Absorb emotional turmoil to immediately end a non-hostile pawn's active mental break (costs {0}% mood, 60s cooldown) and leave them with soothing clarity.</TM_EmpathCalmDesc>
-  <TM_EmpathCalmNeedBreak>Target must currently be in a mental break.</TM_EmpathCalmNeedBreak>
-  <TM_EmpathCalmSuccess>{0} absorbed {1}'s emotional storm and ended their mental break.</TM_EmpathCalmSuccess>
-  <TM_EmpathBurdenLabel>Share Burden</TM_EmpathBurdenLabel>
-  <TM_EmpathBurdenDesc>Draw the heaviest negative memory from a troubled ally onto the empath in softened form (costs 12% mood, 90s cooldown), granting the ally deep emotional relief.</TM_EmpathBurdenDesc>
-  <TM_EmpathBurdenNone>{0} has no heavy sorrow to lift right now.</TM_EmpathBurdenNone>
-  <TM_EmpathBurdenSuccess>{0} lifted the weight of '{2}' from {1}.</TM_EmpathBurdenSuccess>
-  <TM_EmpathKindleLabel>Kindle Passion</TM_EmpathKindleLabel>
-  <TM_EmpathKindleDesc>Mentor an ally without sacrificing an inspiration (costs 22% mood, 24h cooldown): choose a skill to elevate by +1 passion tier and grant Kindled Passion (+25..+50% learning speed) for 3 days.</TM_EmpathKindleDesc>
-  <TM_EmpathKindleSuccess>{0} kindled {1}'s passion for {2} for 3 days!</TM_EmpathKindleSuccess>
-  <TM_SymbiosisSurgeLabel>Symbiotic Surge</TM_SymbiosisSurgeLabel>
-  <TM_SymbiosisSurgeDesc>Project a surge of mental clarity from the linked empath (10% empath mood, 30s cooldown): clears stun/stagger and grants +15% consciousness, -50% pain, and +0.35 move speed for 12s.</TM_SymbiosisSurgeDesc>
-  <TM_SymbiosisSurgeApplied>{0} channeled a Symbiotic Surge into {1}!</TM_SymbiosisSurgeApplied>
-  <TM_SymbiosisSeverLabel>Sever Symbiosis</TM_SymbiosisSeverLabel>
-  <TM_SymbiosisSeverDesc>Safely sever the symbiotic link at any distance, waking the empath without fatal feedback.</TM_SymbiosisSeverDesc>
-  <TM_SymbiosisBacklashSaved>{0} survived fatal symbiotic feedback with psychic backlash!</TM_SymbiosisBacklashSaved>
-  <TM_EnchanterRuneLabel>Rune: {0}</TM_EnchanterRuneLabel>
-  <TM_EnchanterRuneDesc>Choose the rune imbued by Enchant Weapon (supports melee &amp; ranged weapons, persists across sidearm swaps, and offers Aegis Armor runes), or selectively dispel individual stones and enchantments.</TM_EnchanterRuneDesc>
-  <TM_EnchanterRune_Random>Random Elemental</TM_EnchanterRune_Random>
-  <TM_EnchanterRune_Fire>Flame</TM_EnchanterRune_Fire>
-  <TM_EnchanterRune_Ice>Frost</TM_EnchanterRune_Ice>
-  <TM_EnchanterRune_Lit>Lightning</TM_EnchanterRune_Lit>
-  <TM_EnchanterRune_Dark>Shadow</TM_EnchanterRune_Dark>
-  <TM_EnchanterRune_Aegis>Aegis (Armor)</TM_EnchanterRune_Aegis>
-  <TM_EnchanterRuneSelected>{0} attuned runes to {1}.</TM_EnchanterRuneSelected>
-  <TM_EnchanterNoWeaponToEnchant>{0} needs an equipped weapon for elemental weapon runes (or select Aegis Armor rune).</TM_EnchanterNoWeaponToEnchant>
-  <TM_EnchanterDispelStoneItem>Dismiss stone: {0}</TM_EnchanterDispelStoneItem>
-  <TM_EnchanterDispelPawnItem>Dispel rune on {0}</TM_EnchanterDispelPawnItem>
-  <TM_EnchanterDispelBenchItem>Unbind bench: {0}</TM_EnchanterDispelBenchItem>
-  <TM_EnchanterArtificeLabel>Arcane Artifice</TM_EnchanterArtificeLabel>
-  <TM_EnchanterArtificeDesc>Inscribe sustained arcane runes onto a workbench or research bench (25 mana, 30s cooldown, up to {0} active benches). Grants +18..+32% work/research speed to its user and a 20..35% chance to upgrade crafted item quality by +1 tier.</TM_EnchanterArtificeDesc>
-  <TM_EnchanterArtificeInvalid>Select a colony workbench or research bench.</TM_EnchanterArtificeInvalid>
-  <TM_EnchanterArtificeBound>{0} inscribed Arcane Artifice runes onto {1}.</TM_EnchanterArtificeBound>
-  <TM_EnchanterArtificeQualityUp>Arcane Artifice elevated {0} to {1} quality!</TM_EnchanterArtificeQualityUp>
-  <TM_CommanderFocusLabel>Focus Fire</TM_CommanderFocusLabel>
-  <TM_CommanderFocusDesc>Designate a hostile priority target in line of sight (15 stamina, 25s cooldown): marks the target for 15s (+15..+25% incoming damage, -5..-8 dodge) and grants nearby allied shooters +3 accuracy and -15% aiming delay.</TM_CommanderFocusDesc>
-  <TM_CommanderFocusInvalid>Select a visible hostile target within range.</TM_CommanderFocusInvalid>
-  <TM_CommanderFocusApplied>{0} called Focus Fire on {1}!</TM_CommanderFocusApplied>
-  <TM_ApothecaryBrewLabel>Preventive Infusion</TM_ApothecaryBrewLabel>
-  <TM_ApothecaryBrewDesc>Brew and share a warm herbal infusion with nearby allies (costs 20 herb stock &amp; 15 stamina, 12h cooldown): grants +15..+26% immunity gain, wider temperature comfort (-5..-10°C / +4..+8°C), +20..+35% toxin resistance, and +4 mood for 24 hours.</TM_ApothecaryBrewDesc>
-  <TM_ApothecaryBrewLowHerbs>Requires at least 20 herb stock (current: {0}).</TM_ApothecaryBrewLowHerbs>
-  <TM_ApothecaryBrewApplied>{0} shared a preventive herbal infusion with {1} colonists.</TM_ApothecaryBrewApplied>
+• 生命：加速伤口愈合，并能拦截一次重创或致命一击，封住出血。
+• 纯净：强化免疫力（+18..+35%）与毒素抗性（+30..+60%）。
+当前激活护印：{1}/{2}。</TM_PriestWardModeDesc>
+  <TM_PriestWardType_Life>神圣护印：生命</TM_PriestWardType_Life>
+  <TM_PriestWardType_Purity>神圣护印：纯净</TM_PriestWardType_Purity>
+  <TM_PriestWardCastLabel>赐予{0}</TM_PriestWardCastLabel>
+  <TM_PriestWardCastDesc>为一名盟友施加持续 24 小时的预防性{0}（15 法力，每小时消耗少量维持法力，最多同时维持 {1} 个护印）。</TM_PriestWardCastDesc>
+  <TM_PriestWardApplied>{0} 为 {2} 赐予了{1}。</TM_PriestWardApplied>
+  <TM_PriestWardTriggered>神圣生命护印为 {0} 挡下了一次重击，并封住了出血伤口！</TM_PriestWardTriggered>
+  <TM_PriestWardDismissOne>解除 {0} 身上的护印</TM_PriestWardDismissOne>
+  <TM_PriestWardDismissAll>解除所有已激活的护印</TM_PriestWardDismissAll>
+  <TM_PriestPrayerLabel>慈悲祈祷</TM_PriestPrayerLabel>
+  <TM_PriestPrayerDesc>为一名盟友献上迅捷的恢复祈祷（22 法力，35 秒冷却）：清除食物中毒，缓解成瘾品戒断反应，并赋予持续 12 小时的“慈悲抚慰”（+20..+35% 免疫力增长，-15..25% 疼痛）。</TM_PriestPrayerDesc>
+  <TM_PriestPrayerApplied>{0} 的祈祷为 {1} 带来了慈悲抚慰。</TM_PriestPrayerApplied>
+  <TM_EmpathCalmLabel>平息崩溃</TM_EmpathCalmLabel>
+  <TM_EmpathCalmDesc>吸纳情绪风暴，立即终止一名非敌对角色当前的精神崩溃（消耗 {0}% 心情，60 秒冷却），使其重归宁静澄明。</TM_EmpathCalmDesc>
+  <TM_EmpathCalmNeedBreak>目标当前必须处于精神崩溃状态。</TM_EmpathCalmNeedBreak>
+  <TM_EmpathCalmSuccess>{0} 吸纳了 {1} 的情绪风暴，平息了其精神崩溃。</TM_EmpathCalmSuccess>
+  <TM_EmpathBurdenLabel>分担重负</TM_EmpathBurdenLabel>
+  <TM_EmpathBurdenDesc>将困扰盟友的最沉重负面记忆以弱化形式转移至共情师自身（消耗 12% 心情，90 秒冷却），让盟友如释重负。</TM_EmpathBurdenDesc>
+  <TM_EmpathBurdenNone>{0} 目前没有需要分担的沉重悲伤。</TM_EmpathBurdenNone>
+  <TM_EmpathBurdenSuccess>{0} 为 {1} 卸下了“{2}”的心理重负。</TM_EmpathBurdenSuccess>
+  <TM_EmpathKindleLabel>点燃热情</TM_EmpathKindleLabel>
+  <TM_EmpathKindleDesc>无需消耗灵感即可指导一名盟友（消耗 22% 心情，24 小时冷却）：选择一项技能使其热情提高 1 阶，并赋予持续 3 天的“燃起的热情”（+25..+50% 学习速度）。</TM_EmpathKindleDesc>
+  <TM_EmpathKindleSuccess>{0} 点燃了 {1} 对{2}的热情，持续 3 天！</TM_EmpathKindleSuccess>
+  <TM_SymbiosisSurgeLabel>共生激涌</TM_SymbiosisSurgeLabel>
+  <TM_SymbiosisSurgeDesc>从链接中的共情师投射出一股清明意志洪流（消耗共情师 10% 心情，30 秒冷却）：清除眩晕与踉跄，并在 12 秒内提供 +15% 意识、-50% 疼痛与 +0.35 移动速度。</TM_SymbiosisSurgeDesc>
+  <TM_SymbiosisSurgeApplied>{0} 向 {1} 注入了共生激涌！</TM_SymbiosisSurgeApplied>
+  <TM_SymbiosisSeverLabel>切断共生</TM_SymbiosisSeverLabel>
+  <TM_SymbiosisSeverDesc>在任意距离安全切断共生链接，唤醒共情师且不引发致命反噬。</TM_SymbiosisSeverDesc>
+  <TM_SymbiosisBacklashSaved>{0} 以心灵反噬为代价，从致命的共生反馈中幸存下来！</TM_SymbiosisBacklashSaved>
+  <TM_EnchanterRuneLabel>符文：{0}</TM_EnchanterRuneLabel>
+  <TM_EnchanterRuneDesc>选择“武器附魔”所注入的符文（支持近战与远程武器，切换副武器时依然保留，并可选用神盾护甲符文），或单独驱散指定的附魔石与附魔效果。</TM_EnchanterRuneDesc>
+  <TM_EnchanterRune_Random>随机元素</TM_EnchanterRune_Random>
+  <TM_EnchanterRune_Fire>烈焰</TM_EnchanterRune_Fire>
+  <TM_EnchanterRune_Ice>寒霜</TM_EnchanterRune_Ice>
+  <TM_EnchanterRune_Lit>雷电</TM_EnchanterRune_Lit>
+  <TM_EnchanterRune_Dark>暗影</TM_EnchanterRune_Dark>
+  <TM_EnchanterRune_Aegis>神盾（护甲）</TM_EnchanterRune_Aegis>
+  <TM_EnchanterRuneSelected>{0} 将附魔符文调谐为：{1}。</TM_EnchanterRuneSelected>
+  <TM_EnchanterNoWeaponToEnchant>{0} 需要装备武器才能施加元素武器符文（或改选神盾护甲符文）。</TM_EnchanterNoWeaponToEnchant>
+  <TM_EnchanterDispelStoneItem>解散附魔石：{0}</TM_EnchanterDispelStoneItem>
+  <TM_EnchanterDispelPawnItem>驱散 {0} 身上的符文</TM_EnchanterDispelPawnItem>
+  <TM_EnchanterDispelBenchItem>解除工作台附魔：{0}</TM_EnchanterDispelBenchItem>
+  <TM_EnchanterArtificeLabel>匠艺附魔</TM_EnchanterArtificeLabel>
+  <TM_EnchanterArtificeDesc>在工作台或研究台上铭刻持久的奥术符文（25 法力，30 秒冷却，最多同时激活 {0} 座工作台）。为使用者提供 +18..+32% 工作/研究速度，并有 20..35% 几率使制作出的物品品质提升 1 阶。</TM_EnchanterArtificeDesc>
+  <TM_EnchanterArtificeInvalid>请选择一座殖民地工作台或研究台。</TM_EnchanterArtificeInvalid>
+  <TM_EnchanterArtificeBound>{0} 在 {1} 上铭刻了匠艺附魔符文。</TM_EnchanterArtificeBound>
+  <TM_EnchanterArtificeQualityUp>匠艺附魔将 {0} 的品质提升到了{1}！</TM_EnchanterArtificeQualityUp>
+  <TM_CommanderFocusLabel>集火指令</TM_CommanderFocusLabel>
+  <TM_CommanderFocusDesc>指定视线内的一名敌对优先目标（15 体力，25 秒冷却）：标记目标 15 秒（+15..+25% 所受伤害，-5..-8 闪避），并使附近的友方射手获得 +3 射击精度与 -15% 瞄准延迟。</TM_CommanderFocusDesc>
+  <TM_CommanderFocusInvalid>请选择射程内可见的敌对目标。</TM_CommanderFocusInvalid>
+  <TM_CommanderFocusApplied>{0} 下令对 {1} 集中火力！</TM_CommanderFocusApplied>
+  <TM_ApothecaryBrewLabel>防病草药浸剂</TM_ApothecaryBrewLabel>
+  <TM_ApothecaryBrewDesc>熬制温热的草药浸剂并与附近盟友分享（消耗 20 草药储备与 15 体力，12 小时冷却）：在 24 小时内提供 +15..+26% 免疫力增长、更宽广的舒适温度范围（-5..-10°C / +4..+8°C）、+20..+35% 毒素抗性以及 +4 心情。</TM_ApothecaryBrewDesc>
+  <TM_ApothecaryBrewLowHerbs>至少需要 20 点草药储备（当前：{0}）。</TM_ApothecaryBrewLowHerbs>
+  <TM_ApothecaryBrewApplied>{0} 与 {1} 名殖民者分享了防病草药浸剂。</TM_ApothecaryBrewApplied>
 </LanguageData>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>エーテル過負荷</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>高密度または野生のエーテルが神経系に過剰蓄積した状態。軽度では頭痛が生じ、重度になると運動協調が乱れます。</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>痺れ</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>飽和</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>過負荷</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>エーテルの静寂</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>環境マナ気流から遮蔽された反魔法真空室で得られる安らぎ。マナアレルギーを持つ者にとって、背景魔力の消失は深い平穏と明晰さをもたらします。</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>安堵</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>死霊瘴気の悪寒</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>滞留した死霊の瘴気を吸い込むことで生じる骨まで凍える悪寒。エーテル濾過格子やアニマの恵みで防げます。</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>悪寒</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>凍え</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>アニマの恵み</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>聖なる木やマナ木の彫刻から流れる穏やかな生命の温もり。自然治癒と免疫獲得を早めます。</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>調和</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>虚空の畏怖</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>深紅の虚空の靄が運ぶ重苦しい囁き。闇の術者は影響を受けませんが、一般人は不安と集中力低下に苛まれます。</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>不安</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>畏怖</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>アニマ坩堝の温もり</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>アニマ結晶を燃やすマナ坩堝が放つ穏やかな工房オーラ。疲労を和らげ、傷の治癒を早め、職人の気分を高めます。</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>活気</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>エーテル沈黙</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>死霊または虚空の共鳴によって周囲のマナ網との接続が遮断された状態。物理ダメージを与えずに魔法の詠唱を完全に封じ、詠唱中の呪文を中断させます。</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>沈黙</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>対魔の明鏡</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>魔法・武術クラスを持たない一般戦闘員がエーテル真空域（マナ濃度20%未満）で得る澄み切った集中状態。被魔法ダメージ -40%、死霊・虚空瘴気への耐性、射撃命中率・照準速度・移動速度の上昇を得ます。</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>明鏡止水</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>野生エーテル加速</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>高周波の野生エーテル放電により一般戦闘員の射撃・照準・近接速度を大幅に加速します。命中時に標的足元の高濃度マナや瘴気ポケットを起爆します。</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>加速中</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>異端審問ディスラプター</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>通常の銃弾や近接攻撃に死霊・虚空の破魔電荷を付与し、命中した敵魔術師のマナを焼き切ってエーテル沈黙を与えます。</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>魔術師狩り</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>アニマ生体再生</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>アニマの恵みの微細注入により痛みを和らげ、瘴気を防ぎ、一般戦闘員の戦闘負傷を急速に治癒します。</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>再生中</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+</LanguageData>

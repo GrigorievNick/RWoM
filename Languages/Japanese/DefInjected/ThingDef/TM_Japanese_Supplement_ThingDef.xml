@@ -1,0 +1,2311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <AncientMail.description>古の設計図に基づいて鍛え上げられた、平均以上の物理防御力を備える鎖帷子。装甲には左右対称に秘術のルーンが刻まれており、着用者に大いなる力を授ける。鍛造を終えるとこのルーンに古の霊魂が宿り、あらゆる攻撃に追随して追加の秘術ダメージを与える機会をもたらす。しかしその力には代償があり、すべてのアビリティのエネルギー消費が増加するうえ、絶え間ない悪夢に苛まれて精神的な抵抗力が徐々に蝕まれていく。
+
+『古の鎖帷子』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +8%
+エネルギー回復速度: +10%
+エネルギー消費: +15%
+秘術耐性: +20%
+
+アルカナスペクターによる増強: 50%の確率で+20%のボーナスダメージを与える</AncientMail.description>
+  <AncientMail.label>古の鎖帷子</AncientMail.label>
+  <ArcaneHood.description>魔術的な特性と軽さ、そして快適な着心地からメイジに好まれるフード。織り上げる前の生地にあらかじめ魔力を浸透させる製法により、高いエンチャント効果を発揮する。
+
+『秘術のフード』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +10%
+エネルギー回復速度: +10%
+秘術耐性: +10%</ArcaneHood.description>
+  <ArcaneHood.label>秘術のフード</ArcaneHood.label>
+  <ArchMageRobe.description>さらなる力と叡智にふさわしい最高位の魔術師のために、高次の種族が設計したローブ。軽やかにたなびく生地は、まるで巨大な有翼獣の翼に運ばれているかのように着用者の歩みを押し進める。
+
+『大魔導師のローブ』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +25
+エネルギー回復速度: +25%
+クールダウン: -20%
+エネルギー消費: -10%
+秘術耐性: +15%
+アビリティ威力: +20%</ArchMageRobe.description>
+  <ArchMageRobe.label>大魔導師のローブ</ArchMageRobe.label>
+  <BookOfApothecary.comps.0.useLabel>読む</BookOfApothecary.comps.0.useLabel>
+  <BookOfApothecary.description>武術の素質を持つポーンに、アポセカリー（薬師）となる術を伝授する。</BookOfApothecary.description>
+  <BookOfApothecary.label>戦闘様式：アポセカリー</BookOfApothecary.label>
+  <BookOfArcanist.comps.0.useLabel>読む</BookOfArcanist.comps.0.useLabel>
+  <BookOfArcanist.comps.1.useLabel>読む</BookOfArcanist.comps.1.useLabel>
+  <BookOfArcanist.description>魔法の素質を持つポーンに、純粋な秘術の力を操る術を伝授する。</BookOfArcanist.description>
+  <BookOfArcanist.label>秘術の典籍：アルカニスト</BookOfArcanist.label>
+  <BookOfBard.comps.0.useLabel>読む</BookOfBard.comps.0.useLabel>
+  <BookOfBard.comps.1.useLabel>読む</BookOfBard.comps.1.useLabel>
+  <BookOfBard.description>魔法の素質を持つポーンに、バードとなる術を伝授する。バードは単純労働を行えなくなり、該当する作業種別は無効化される。</BookOfBard.description>
+  <BookOfBard.label>秘術の典籍：バード</BookOfBard.label>
+  <BookOfBladedancer.comps.0.useLabel>読む</BookOfBladedancer.comps.0.useLabel>
+  <BookOfBladedancer.comps.1.useLabel>読む</BookOfBladedancer.comps.1.useLabel>
+  <BookOfBladedancer.description>武術の素質を持つポーンに、ブレードダンサーとしての鍛錬法を伝授する。</BookOfBladedancer.description>
+  <BookOfBladedancer.label>戦闘様式：ブレードダンサー</BookOfBladedancer.label>
+  <BookOfChaos.comps.0.useLabel>読む</BookOfChaos.comps.0.useLabel>
+  <BookOfChaos.description>魔法の素質を持つポーンに、あらゆる魔法体系へ順応できるカオスメイジとなる術を伝授する。</BookOfChaos.description>
+  <BookOfChaos.label>秘術の典籍：カオスメイジ</BookOfChaos.label>
+  <BookOfChronomancer.comps.0.useLabel>読む</BookOfChronomancer.comps.0.useLabel>
+  <BookOfChronomancer.description>魔法の素質を持つポーンに、時を超えて現実を見通し干渉するクロノマンサーとなる術を伝授する。</BookOfChronomancer.description>
+  <BookOfChronomancer.label>秘術の典籍：クロノマンサー</BookOfChronomancer.label>
+  <BookOfCommander.comps.0.useLabel>読む</BookOfCommander.comps.0.useLabel>
+  <BookOfCommander.description>武術の素質を持つポーンに、カリスマあふれる指揮官となる術を伝授する。</BookOfCommander.description>
+  <BookOfCommander.label>戦闘様式：コマンダー</BookOfCommander.label>
+  <BookOfDeathKnight.comps.0.useLabel>読む</BookOfDeathKnight.comps.0.useLabel>
+  <BookOfDeathKnight.description>武術の素質を持つポーンに、逃れ得ぬ死の宿命を受け入れデスナイトとなる術を伝授する。</BookOfDeathKnight.description>
+  <BookOfDeathKnight.label>戦闘様式：デスナイト</BookOfDeathKnight.label>
+  <BookOfDemons.comps.0.useLabel>読む</BookOfDemons.comps.0.useLabel>
+  <BookOfDemons.description>力を得るために悪魔と契約を結ぶ手順を詳述した書物。この契約は文字通りの意味で契約者を悪魔の精髄と結びつけ、遺伝子構造にまで変質をもたらす。その影響は男性と女性で異なる形で現れる。悪魔が契約に応じるのは、使用者が魔法の素質を備えている場合のみである。
+
+*最初のページの下部に殴り書きされた注記* この手稿には、契約の見返りに悪魔側が何を得るのかが明確に記されていない……使用には細心の注意を払うこと。</BookOfDemons.description>
+  <BookOfDemons.label>秘術の典籍：悪魔学</BookOfDemons.label>
+  <BookOfDruid.comps.0.useLabel>読む</BookOfDruid.comps.0.useLabel>
+  <BookOfDruid.comps.1.useLabel>読む</BookOfDruid.comps.1.useLabel>
+  <BookOfDruid.description>魔法の素質を持つポーンに、ドルイドとなる術を伝授する。</BookOfDruid.description>
+  <BookOfDruid.label>秘術の典籍：ドルイド</BookOfDruid.label>
+  <BookOfEarth.comps.0.useLabel>読む</BookOfEarth.comps.0.useLabel>
+  <BookOfEarth.description>魔法の素質を持つポーンに、物理法則と元素を秘術と融合・改変して大地を極める術を伝授する。</BookOfEarth.description>
+  <BookOfEarth.label>秘術の典籍：ジオマンサー</BookOfEarth.label>
+  <BookOfEnchanter.comps.0.useLabel>読む</BookOfEnchanter.comps.0.useLabel>
+  <BookOfEnchanter.description>魔法の素質を持つポーンに、物質や素材を自在に操って目的に従わせるエンチャンターとなる術を伝授する。</BookOfEnchanter.description>
+  <BookOfEnchanter.label>秘術の典籍：エンチャンター</BookOfEnchanter.label>
+  <BookOfFaceless.comps.0.useLabel>読む</BookOfFaceless.comps.0.useLabel>
+  <BookOfFaceless.description>武術の素質を持つポーンに、己の姿と戦闘スタイルをあらゆる状況に適応させる術を伝授する。</BookOfFaceless.description>
+  <BookOfFaceless.label>戦闘型：フェイスレス</BookOfFaceless.label>
+  <BookOfGladiator.comps.0.useLabel>読む</BookOfGladiator.comps.0.useLabel>
+  <BookOfGladiator.comps.1.useLabel>読む</BookOfGladiator.comps.1.useLabel>
+  <BookOfGladiator.description>武術の素質を持つポーンに、グラディエーターの戦闘型を修練する術を伝授する。</BookOfGladiator.description>
+  <BookOfGladiator.label>戦闘型：グラディエーター</BookOfGladiator.label>
+  <BookOfGolemancy.comps.0.useLabel>読む</BookOfGolemancy.comps.0.useLabel>
+  <BookOfGolemancy.description>魔法の素質を持つポーンに、印章とルーンを用いてありふれた物体へ秘術エネルギーを吹き込む隠遁の魔術師――ゴーレマンサーとなる術を伝授する。</BookOfGolemancy.description>
+  <BookOfGolemancy.label>秘術の典籍：ゴーレマンサー</BookOfGolemancy.label>
+  <BookOfHeartOfFrost.comps.0.useLabel>読む</BookOfHeartOfFrost.comps.0.useLabel>
+  <BookOfHeartOfFrost.comps.1.useLabel>読む</BookOfHeartOfFrost.comps.1.useLabel>
+  <BookOfHeartOfFrost.description>魔法の素質を持つポーンに、氷と水の元素を操る術を伝授する。</BookOfHeartOfFrost.description>
+  <BookOfHeartOfFrost.label>秘術の典籍：アイスメイジ</BookOfHeartOfFrost.label>
+  <BookOfHemomancy.comps.0.useLabel>読む</BookOfHemomancy.comps.0.useLabel>
+  <BookOfHemomancy.description>魔法の素質を持つポーンに、血の力を魔力の糧とする血魔術師――ブラッドメイジとなる術を伝授する。</BookOfHemomancy.description>
+  <BookOfHemomancy.label>秘術の典籍：ブラッドメイジ</BookOfHemomancy.label>
+  <BookOfInnerFire.comps.0.useLabel>読む</BookOfInnerFire.comps.0.useLabel>
+  <BookOfInnerFire.comps.1.useLabel>読む</BookOfInnerFire.comps.1.useLabel>
+  <BookOfInnerFire.description>魔法の素質を持つポーンに、炎の元素を操る術を伝授する。</BookOfInnerFire.description>
+  <BookOfInnerFire.label>秘術の典籍：ファイアメイジ</BookOfInnerFire.label>
+  <BookOfMagitech.comps.0.useLabel>読む</BookOfMagitech.comps.0.useLabel>
+  <BookOfMagitech.description>魔法の素質を持つポーンに、科学と魔法の繋がりを見通すテクノマンサーの道を伝授する。</BookOfMagitech.description>
+  <BookOfMagitech.label>秘術の典籍：テクノマンサー</BookOfMagitech.label>
+  <BookOfMonk.comps.0.useLabel>読む</BookOfMonk.comps.0.useLabel>
+  <BookOfMonk.description>武術の素質を持つポーンに、心身を研ぎ澄ませて必殺の武器へと鍛え上げる術を伝授する。</BookOfMonk.description>
+  <BookOfMonk.label>戦闘様式：モンク</BookOfMonk.label>
+  <BookOfNecromancer.comps.0.useLabel>読む</BookOfNecromancer.comps.0.useLabel>
+  <BookOfNecromancer.comps.1.useLabel>読む</BookOfNecromancer.comps.1.useLabel>
+  <BookOfNecromancer.description>魔法の素質を持つポーンに、ネクロマンサーとなる術を伝授する。*注記: ネクロマンサーは後の段階でリッチへ変貌できるが、リッチは戦闘と研究以外のあらゆる作業を行えなくなる。また、他の多くの魔法クラスはネクロマンサーを嫌悪する。慎重に選択すること。</BookOfNecromancer.description>
+  <BookOfNecromancer.label>秘術の典籍：ネクロマンサー</BookOfNecromancer.label>
+  <BookOfPriest.comps.0.useLabel>読む</BookOfPriest.comps.0.useLabel>
+  <BookOfPriest.comps.1.useLabel>読む</BookOfPriest.comps.1.useLabel>
+  <BookOfPriest.description>魔法の素質を持つポーンに、プリーストとなる術を伝授する。プリーストは暴力行為を行えなくなり、戦闘系スキルは無効化される。</BookOfPriest.description>
+  <BookOfPriest.label>秘術の典籍：プリースト</BookOfPriest.label>
+  <BookOfPsionic.comps.0.useLabel>読む</BookOfPsionic.comps.0.useLabel>
+  <BookOfPsionic.description>武術の素質を持つポーンに、サイオニックの力を操る術を伝授する。
+
+*ページ下部に木炭で刻まれた脚注がある: 「サイオニックエネルギーの制御を習得できるのは高い精神感応性を持つ者だけのようだ……そうでなければ、精神活動を強制的に活性化させる手段を見つけるしかない」</BookOfPsionic.description>
+  <BookOfPsionic.label>戦闘能力：サイオニック</BookOfPsionic.label>
+  <BookOfQuestion.comps.0.useLabel>読む</BookOfQuestion.comps.0.useLabel>
+  <BookOfQuestion.comps.1.useLabel>読む</BookOfQuestion.comps.1.useLabel>
+  <BookOfQuestion.description>魔法の素質を持つポーンに、魔法の力を操る術を伝授する……</BookOfQuestion.description>
+  <BookOfQuestion.label>秘術の手稿：???</BookOfQuestion.label>
+  <BookOfRanger.comps.0.useLabel>読む</BookOfRanger.comps.0.useLabel>
+  <BookOfRanger.comps.1.useLabel>読む</BookOfRanger.comps.1.useLabel>
+  <BookOfRanger.description>武術の素質を持つポーンに、レンジャーとしての鍛錬法を伝授する。</BookOfRanger.description>
+  <BookOfRanger.label>戦闘様式：レンジャー</BookOfRanger.label>
+  <BookOfShadow.comps.0.useLabel>読む</BookOfShadow.comps.0.useLabel>
+  <BookOfShadow.description>深更の闇の中、刃の反射に恐怖が映し出される――そして影が目覚める。</BookOfShadow.description>
+  <BookOfShadow.label>秘術の典籍：シャドウ</BookOfShadow.label>
+  <BookOfShamanism.comps.0.useLabel>読む</BookOfShamanism.comps.0.useLabel>
+  <BookOfShamanism.description>魔法の素質を持つポーンに、儀式魔法によって強力な呪いと祝福を編み出し、トーテムを通じて影響力を広げる部族の導き手――シャーマンとなる術を伝授する。</BookOfShamanism.description>
+  <BookOfShamanism.label>秘術の典籍：シャーマン</BookOfShamanism.label>
+  <BookOfSniper.comps.0.useLabel>読む</BookOfSniper.comps.0.useLabel>
+  <BookOfSniper.comps.1.useLabel>読む</BookOfSniper.comps.1.useLabel>
+  <BookOfSniper.description>武術の素質を持つポーンに、スナイパーとしての鍛錬法を伝授する。</BookOfSniper.description>
+  <BookOfSniper.label>戦闘様式：スナイパー</BookOfSniper.label>
+  <BookOfStormBorn.comps.0.useLabel>読む</BookOfStormBorn.comps.0.useLabel>
+  <BookOfStormBorn.comps.1.useLabel>読む</BookOfStormBorn.comps.1.useLabel>
+  <BookOfStormBorn.description>魔法の素質を持つポーンに、雷の元素を操る術を伝授する。</BookOfStormBorn.description>
+  <BookOfStormBorn.label>秘術の典籍：ライトニングメイジ</BookOfStormBorn.label>
+  <BookOfSummoner.comps.0.useLabel>読む</BookOfSummoner.comps.0.useLabel>
+  <BookOfSummoner.comps.1.useLabel>読む</BookOfSummoner.comps.1.useLabel>
+  <BookOfSummoner.description>魔法の素質を持つポーンに、サモナーとなる術を伝授する。</BookOfSummoner.description>
+  <BookOfSummoner.label>秘術の典籍：サモナー</BookOfSummoner.label>
+  <BookOfSuperSoldier.comps.0.useLabel>投与する</BookOfSuperSoldier.comps.0.useLabel>
+  <BookOfSuperSoldier.description>身体能力を強化する血清をポーンに注射する。血清が定着し複数の段階を経て発達するまでの数日間、投与されたポーンは行動不能になる。血清が完全に適合するまでには約100日を要する。どのポーンにも投与できるが、『スーパーソルジャー』特性を獲得できるのは武術の素質を持つポーンのみである。この血清は魔法の威力と潜在能力を低下させる。</BookOfSuperSoldier.description>
+  <BookOfSuperSoldier.label>血清：スーパーソルジャー</BookOfSuperSoldier.label>
+  <BookOfTheSun.comps.0.useLabel>読む</BookOfTheSun.comps.0.useLabel>
+  <BookOfTheSun.description>魔法の素質を持つポーンに、ブライトメイジとなる術を伝授する。ブライトメイジは太陽光の力を操り、強烈で破壊的な光魔法を生み出す。</BookOfTheSun.description>
+  <BookOfTheSun.label>秘術の典籍：ブライトメイジ</BookOfTheSun.label>
+  <BookOfValiant.comps.0.useLabel>読む</BookOfValiant.comps.0.useLabel>
+  <BookOfValiant.comps.1.useLabel>読む</BookOfValiant.comps.1.useLabel>
+  <BookOfValiant.description>魔法の素質を持つポーンに、パラディンとなる術を伝授する。</BookOfValiant.description>
+  <BookOfValiant.label>神聖の典籍：パラディン</BookOfValiant.label>
+  <Buff_AMP.label>AMP</Buff_AMP.label>
+  <Buff_RayofHope.label>希望の光</Buff_RayofHope.label>
+  <Buff_Shadow.label>シャドウ</Buff_Shadow.label>
+  <Buff_Soothe.label>安らぎの微風</Buff_Soothe.label>
+  <Bullet_DefensePylon.label>収束魔力弾</Bullet_DefensePylon.label>
+  <Bullet_ES_Fire.label>エレメンタルショット - 炎</Bullet_ES_Fire.label>
+  <Bullet_ES_Ice.label>エレメンタルショット - 氷</Bullet_ES_Ice.label>
+  <Bullet_ES_Lit.label>エレメンタルショット - 雷</Bullet_ES_Lit.label>
+  <Bullet_Mark-IV.label>Mark-IV弾</Bullet_Mark-IV.label>
+  <Bullet_Shell_TechnoTurretExplosive.label>榴弾</Bullet_Shell_TechnoTurretExplosive.label>
+  <DarkRobe.description>魔法の先触れが身にまとうローブ。このローブの着用者は、生来の魔力を高めるためなら肉体的な犠牲も厭わない覚悟を示す。
+
+『魔術師のローブ』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +17.5%
+エネルギー回復速度: +10%
+クールダウン: -15%
+エネルギー消費: -15%
+クラス経験値獲得量: +10%
+秘術威力: +10%</DarkRobe.description>
+  <DarkRobe.label>魔術師のローブ</DarkRobe.label>
+  <DefensePylon.description>魔法の防衛パイロン。魔力を物質化して土台を形成し、秘術の奔流を焦点へと集束させて純粋なエネルギー弾を連射する。</DefensePylon.description>
+  <DefensePylon.label>魔導防衛パイロン</DefensePylon.label>
+  <DefensePylon_I.description>魔法の防衛パイロン。魔力を物質化して土台を形成し、秘術の奔流を焦点へと集束させて純粋なエネルギー弾を連射する。</DefensePylon_I.description>
+  <DefensePylon_I.label>魔導防衛パイロン (I)</DefensePylon_I.label>
+  <DefensePylon_II.description>魔法の防衛パイロン。魔力を物質化して土台を形成し、秘術の奔流を焦点へと集束させて純粋なエネルギー弾を連射する。</DefensePylon_II.description>
+  <DefensePylon_II.label>魔導防衛パイロン (II)</DefensePylon_II.label>
+  <DefensePylon_III.description>魔法の防衛パイロン。魔力を物質化して土台を形成し、秘術の奔流を焦点へと集束させて純粋なエネルギー弾を連射する。</DefensePylon_III.description>
+  <DefensePylon_III.label>魔導防衛パイロン (III)</DefensePylon_III.label>
+  <DemonLordCloak.description>かつて星界の悪魔の使節を務めた黒騎士のために仕立てられたと伝わる、強大な秘術の力で強化された外套。その生地は「視覚的なノイズ」としか形容できない揺らぎを帯びて焦点を合わせづらく、布のひだは自然法則に縛られないかのように不自然にうねる。この外套をまとって戦場を生き延びた数少ない者たちは、外套が独自の意識を持ち、確実な破滅から身を守ってくれたと口を揃える。狂人の幻覚に過ぎないと一笑に付す者も多いが、着用者への攻撃を完全に無効化する力を秘めているという噂は絶えない――もっとも、それを確実に再現できた者は誰もいない。
+
+『覇王の外套』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +40%
+エネルギー回復速度: +40%
+クールダウン: -20%
+
+ファントムシフトによる増強: 20%の確率で攻撃を回避する</DemonLordCloak.description>
+  <DemonLordCloak.label>覇王の外套</DemonLordCloak.label>
+  <FlyingObject_60mmMortar.label>60mm迫撃砲弾</FlyingObject_60mmMortar.label>
+  <FlyingObject_Advanced.label>多機能飛翔体</FlyingObject_Advanced.label>
+  <FlyingObject_DeathBolt.label>爆発</FlyingObject_DeathBolt.label>
+  <FlyingObject_DemonBolt.label>悪魔の炎</FlyingObject_DemonBolt.label>
+  <FlyingObject_DemonFlight.label>飛翔体</FlyingObject_DemonFlight.label>
+  <FlyingObject_DirtDevil.label>飛翔体</FlyingObject_DirtDevil.label>
+  <FlyingObject_DragonStrike.label>ドラゴンストライク</FlyingObject_DragonStrike.label>
+  <FlyingObject_EyeOfTheStorm.label>飛翔体</FlyingObject_EyeOfTheStorm.label>
+  <FlyingObject_Flight.label>飛翔体</FlyingObject_Flight.label>
+  <FlyingObject_FreezingWinds.label>凍てつく風</FlyingObject_FreezingWinds.label>
+  <FlyingObject_Leap.label>跳躍</FlyingObject_Leap.label>
+  <FlyingObject_LightLance.label>ライトランス</FlyingObject_LightLance.label>
+  <FlyingObject_LightningTrap.label>電撃</FlyingObject_LightningTrap.label>
+  <FlyingObject_LivingWall.label>リビングウォール</FlyingObject_LivingWall.label>
+  <FlyingObject_PsiStorm.label>サイストーム</FlyingObject_PsiStorm.label>
+  <FlyingObject_PsionicDash.label>サイオニックダッシュ</FlyingObject_PsionicDash.label>
+  <FlyingObject_PsionicLeap.label>サイオニックリープ</FlyingObject_PsionicLeap.label>
+  <FlyingObject_PsionicStorm.label>サイストーム</FlyingObject_PsionicStorm.label>
+  <FlyingObject_RocketSmall.label>小型ロケット弾</FlyingObject_RocketSmall.label>
+  <FlyingObject_ShadowBolt.label>シャドウボルト</FlyingObject_ShadowBolt.label>
+  <FlyingObject_Spinning.label>回転飛翔体</FlyingObject_Spinning.label>
+  <FlyingObject_SpinningBone.label>回転する骨</FlyingObject_SpinningBone.label>
+  <FlyingObject_SpiritOfLight.label>光の精霊</FlyingObject_SpiritOfLight.label>
+  <FlyingObject_SpiritStorm.label>スピリットストーム</FlyingObject_SpiritStorm.label>
+  <FlyingObject_SpiritWolves.label>スピリットウルフ</FlyingObject_SpiritWolves.label>
+  <FlyingObject_TimeDelay.label>時間停止球</FlyingObject_TimeDelay.label>
+  <FlyingObject_ValiantCharge.label>飛翔体</FlyingObject_ValiantCharge.label>
+  <FlyingObject_Whirlwind.label>飛翔体</FlyingObject_Whirlwind.label>
+  <Fog_Poison.label>レンジャーの毒罠</Fog_Poison.label>
+  <Fog_Shadows.label>影の霧</Fog_Shadows.label>
+  <Fog_Torment.label>苦悶の霧</Fog_Torment.label>
+  <GemstoneOfInsight_Magic.comps.0.useLabel>使用する</GemstoneOfInsight_Magic.comps.0.useLabel>
+  <GemstoneOfInsight_Magic.comps.1.useLabel>使用する</GemstoneOfInsight_Magic.comps.1.useLabel>
+  <GemstoneOfInsight_Magic.description>使用者に秘術の霊気を宿らせ、『魔法の素質』特性を付与する。
+
+**注記: 使用者が7つを超える特性を持っている場合はランダムな特性1つを上書きする。また、すでに魔法クラスや武術クラスの特性を持つポーンは使用できない**</GemstoneOfInsight_Magic.description>
+  <GemstoneOfInsight_Magic.label>洞察の宝玉（魔法）</GemstoneOfInsight_Magic.label>
+  <GemstoneOfInsight_Might.comps.0.useLabel>使用する</GemstoneOfInsight_Might.comps.0.useLabel>
+  <GemstoneOfInsight_Might.comps.1.useLabel>使用する</GemstoneOfInsight_Might.comps.1.useLabel>
+  <GemstoneOfInsight_Might.description>使用者に戦士の魂を宿らせ、『武術の素質』特性を付与する。
+
+**注記: 使用者が7つを超える特性を持っている場合はランダムな特性1つを上書きする。また、すでに魔法クラスや武術クラスの特性を持つポーンは使用できない**</GemstoneOfInsight_Might.description>
+  <GemstoneOfInsight_Might.label>洞察の宝玉（武術）</GemstoneOfInsight_Might.label>
+  <Gun_Mark-IV.description>Mark-IV兵器システムの砲身および火器管制装置。</Gun_Mark-IV.description>
+  <Gun_Mark-IV.label>Mark-IV兵器システム</Gun_Mark-IV.label>
+  <Gun_Mark-IV.verbs.0.label>Mark-IV兵器システム</Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.description>Mark-IV兵器システムの砲身および火器管制装置。</Gun_Mark-IV_RL.description>
+  <Gun_Mark-IV_RL.label>Mark-IV兵器システム</Gun_Mark-IV_RL.label>
+  <Gun_Mark-IV_RL.verbs.0.label>Mark-IV兵器システム</Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.description>Mark-IV兵器システムの砲身および火器管制装置。</Gun_Mark-IV_RL_MTR.description>
+  <Gun_Mark-IV_RL_MTR.label>Mark-IV兵器システム</Gun_Mark-IV_RL_MTR.label>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label>Mark-IV兵器システム</Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>Mark-IV兵器システム</Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+  <HoodOfMadness.description>呪われていると悪名高い漆黒の頭巾だが、その魔術的特性には疑いの余地がない。このフードをかぶった者は秘術エネルギーの顕現を視認できるようになり、通常では知り得ない深淵の知識を得る。しかしその不気味な外見と秘密を暴かれることへの恐れから、周囲の者は着用者に強い不信感を抱くようになり、フードの目を通して世界を見る着用者自身もまた周囲を疑うようになる。
+
+『狂気のフード』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+クラス経験値獲得量: +30%
+秘術耐性: 30%</HoodOfMadness.description>
+  <HoodOfMadness.label>狂気のフード</HoodOfMadness.label>
+  <Laser_FrostRay.label>フロストレイ</Laser_FrostRay.label>
+  <Laser_LightningBolt.label>ライトニングボルト</Laser_LightningBolt.label>
+  <Laser_SeerRing_Lightning.label>エレメンタルライトニング</Laser_SeerRing_Lightning.label>
+  <Launcher_DefensePylon.description>魔導防衛パイロンの集束核。純粋な魔力エネルギーを集めて連射することができる。</Launcher_DefensePylon.description>
+  <Launcher_DefensePylon.label>エネルギー集束点</Launcher_DefensePylon.label>
+  <Launcher_DefensePylon.verbs.0.label>エネルギー集束点</Launcher_DefensePylon.verbs.0.label>
+  <Launcher_DefensePylon_I.description>魔導防衛パイロンの集束核。純粋な魔力エネルギーを集めて連射することができる。</Launcher_DefensePylon_I.description>
+  <Launcher_DefensePylon_I.label>エネルギー集束点</Launcher_DefensePylon_I.label>
+  <Launcher_DefensePylon_I.verbs.0.label>エネルギー集束点</Launcher_DefensePylon_I.verbs.0.label>
+  <Launcher_DefensePylon_II.description>魔導防衛パイロンの集束核。純粋な魔力エネルギーを集めて連射することができる。</Launcher_DefensePylon_II.description>
+  <Launcher_DefensePylon_II.label>エネルギー集束点</Launcher_DefensePylon_II.label>
+  <Launcher_DefensePylon_II.verbs.0.label>エネルギー集束点</Launcher_DefensePylon_II.verbs.0.label>
+  <Launcher_DefensePylon_III.description>魔導防衛パイロンの集束核。純粋な魔力エネルギーを集めて連射することができる。</Launcher_DefensePylon_III.description>
+  <Launcher_DefensePylon_III.label>エネルギー集束点</Launcher_DefensePylon_III.label>
+  <Launcher_DefensePylon_III.verbs.0.label>エネルギー集束点</Launcher_DefensePylon_III.verbs.0.label>
+  <MagicArtifact_RerollSpiritBond.comps.2.useLabel>{0_label}を使用</MagicArtifact_RerollSpiritBond.comps.2.useLabel>
+  <MagicArtifact_RerollSpiritBond.description>シャーマンの守護霊獣を変更するために使用できる巻物。新たな契約ではランダムに選ばれた別の種類の霊獣と絆を結ぶ。</MagicArtifact_RerollSpiritBond.description>
+  <MagicArtifact_RerollSpiritBond.label>守護霊再契約の巻物</MagicArtifact_RerollSpiritBond.label>
+  <ManaPotion.description>魔術師がマナを急速に回復できる魔法の霊薬。肉体が本来持つマナ吸収への抵抗を一時的に抑え込むことで効果を発揮する。\n\n警告: 自然な抵抗限界を超えたマナ吸収は、精神や感覚器官に障害を引き起こすおそれがある。</ManaPotion.description>
+  <ManaPotion.ingestible.ingestCommandString>{0}を飲む</ManaPotion.ingestible.ingestCommandString>
+  <ManaPotion.ingestible.ingestReportString>{0}を飲んでいる。</ManaPotion.ingestible.ingestReportString>
+  <ManaPotion.label>マナポーション</ManaPotion.label>
+  <Mote_Arcane.label>粒子</Mote_Arcane.label>
+  <Mote_ArcaneDaggers.label>粒子</Mote_ArcaneDaggers.label>
+  <Mote_Barrier.label>粒子</Mote_Barrier.label>
+  <Mote_BloodSquirt.label>粒子</Mote_BloodSquirt.label>
+  <Mote_Bolt.label>粒子</Mote_Bolt.label>
+  <Mote_CrossStrike.label>粒子</Mote_CrossStrike.label>
+  <Mote_Disease.label>粒子</Mote_Disease.label>
+  <Mote_DiseaseExplosion.label>粒子</Mote_DiseaseExplosion.label>
+  <Mote_Enchanting.label>粒子</Mote_Enchanting.label>
+  <Mote_Exclamation.label>粒子</Mote_Exclamation.label>
+  <Mote_Flame.label>粒子</Mote_Flame.label>
+  <Mote_ManaPuff.label>粒子</Mote_ManaPuff.label>
+  <Mote_MultiStrike.label>粒子</Mote_MultiStrike.label>
+  <Mote_Note.label>粒子</Mote_Note.label>
+  <Mote_Poison.label>粒子</Mote_Poison.label>
+  <Mote_PowerBeamBlue.label>粒子</Mote_PowerBeamBlue.label>
+  <Mote_PowerBeamGold.label>粒子</Mote_PowerBeamGold.label>
+  <Mote_Regen.label>粒子</Mote_Regen.label>
+  <Mote_ScreamMote.label>粒子</Mote_ScreamMote.label>
+  <Mote_Siphon.label>粒子</Mote_Siphon.label>
+  <Mote_Twinkle.label>粒子</Mote_Twinkle.label>
+  <MovingObject.label>移動体</MovingObject.label>
+  <ParagonHelm.description>勇者の騎士団の中でも精鋭の戦士であることを示すために鍛えられた、強力なエンチャント付きの兜。
+
+『模範騎士の兜』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+エネルギー消費: -5%
+クラス経験値獲得量: +15%
+最大エネルギー: +5%
+秘術耐性: +10%</ParagonHelm.description>
+  <ParagonHelm.label>模範騎士の兜</ParagonHelm.label>
+  <Portfuel.description>燃料として瓶詰めされた秘術エネルギー。ポータルの充填に使用される。</Portfuel.description>
+  <Portfuel.label>ポータル燃料</Portfuel.label>
+  <Projectile_AccelerateTime.label>時間加速</Projectile_AccelerateTime.label>
+  <Projectile_AntiArmor.label>対装甲弾</Projectile_AntiArmor.label>
+  <Projectile_ArcaneBolt.label>アルカナボルト</Projectile_ArcaneBolt.label>
+  <Projectile_ArrowStorm.label>アローストーム</Projectile_ArrowStorm.label>
+  <Projectile_Attraction.label>引力</Projectile_Attraction.label>
+  <Projectile_BladeArt.label>肉体鍛錬</Projectile_BladeArt.label>
+  <Projectile_BladeFocus.label>剣気集中</Projectile_BladeFocus.label>
+  <Projectile_BladeSpin.label>ブレードスピン</Projectile_BladeSpin.label>
+  <Projectile_BlazingEnergy.label>閃光エネルギー</Projectile_BlazingEnergy.label>
+  <Projectile_BlazingPower.label>閃光の力</Projectile_BlazingPower.label>
+  <Projectile_Blink.label>ブリンク</Projectile_Blink.label>
+  <Projectile_Blizzard.label>ブリザード</Projectile_Blizzard.label>
+  <Projectile_BloodMoon.label>ブラッドムーン弾</Projectile_BloodMoon.label>
+  <Projectile_BloodMoon_I.label>ブラッドムーン弾</Projectile_BloodMoon_I.label>
+  <Projectile_BloodMoon_II.label>ブラッドムーン弾</Projectile_BloodMoon_II.label>
+  <Projectile_BloodMoon_III.label>ブラッドムーン弾</Projectile_BloodMoon_III.label>
+  <Projectile_BreachingCharge.label>破城爆薬</Projectile_BreachingCharge.label>
+  <Projectile_BriarPatch.label>茨の茂み</Projectile_BriarPatch.label>
+  <Projectile_Buckshot.label>バックショット散弾</Projectile_Buckshot.label>
+  <Projectile_CallAnimalsSkill.label>動物招集</Projectile_CallAnimalsSkill.label>
+  <Projectile_ChainLightning.label>チェインライトニング</Projectile_ChainLightning.label>
+  <Projectile_ChargeBattery.label>バッテリー充電</Projectile_ChargeBattery.label>
+  <Projectile_ChronostaticField.label>時間停止球</Projectile_ChronostaticField.label>
+  <Projectile_ChronostaticField_I.label>時間停止球</Projectile_ChronostaticField_I.label>
+  <Projectile_ChronostaticField_II.label>時間停止球</Projectile_ChronostaticField_II.label>
+  <Projectile_ChronostaticField_III.label>時間停止球</Projectile_ChronostaticField_III.label>
+  <Projectile_Cleave.label>クリーヴ</Projectile_Cleave.label>
+  <Projectile_ConsumeCorpse.label>死体吸収</Projectile_ConsumeCorpse.label>
+  <Projectile_ConsumeCorpse_Mass.label>集団死体吸収</Projectile_ConsumeCorpse_Mass.label>
+  <Projectile_Cooler.label>魔導クーラー生成</Projectile_Cooler.label>
+  <Projectile_CorpseExplosion.label>死体爆破</Projectile_CorpseExplosion.label>
+  <Projectile_CreateLight.label>光源生成</Projectile_CreateLight.label>
+  <Projectile_CureDisease.label>疾病治癒</Projectile_CureDisease.label>
+  <Projectile_DarkBolt.label>ダークボルト</Projectile_DarkBolt.label>
+  <Projectile_DeathBolt.label>デスボルト</Projectile_DeathBolt.label>
+  <Projectile_DeathBolt_I.label>デスボルト</Projectile_DeathBolt_I.label>
+  <Projectile_DeathBolt_II.label>デスボルト</Projectile_DeathBolt_II.label>
+  <Projectile_DeathBolt_III.label>デスボルト</Projectile_DeathBolt_III.label>
+  <Projectile_DeathMark.label>デスマーク</Projectile_DeathMark.label>
+  <Projectile_Default.label>標準弾</Projectile_Default.label>
+  <Projectile_DirtDevil.label>ダートデビル</Projectile_DirtDevil.label>
+  <Projectile_DisablingShot.label>無力化射撃</Projectile_DisablingShot.label>
+  <Projectile_DistortSpirit.label>ディストートスピリット</Projectile_DistortSpirit.label>
+  <Projectile_DragonStrike.label>ドラゴンストライク</Projectile_DragonStrike.label>
+  <Projectile_DryGround.label>土壌乾燥</Projectile_DryGround.label>
+  <Projectile_EMP.label>EMP</Projectile_EMP.label>
+  <Projectile_EarthernHammer.label>大地の槌</Projectile_EarthernHammer.label>
+  <Projectile_Elemental_Firebolt.label>エレメンタル・ファイアボルト</Projectile_Elemental_Firebolt.label>
+  <Projectile_Elemental_Icebolt.label>エレメンタル・アイスボルト</Projectile_Elemental_Icebolt.label>
+  <Projectile_ElephantBow.label>象牙弓の矢</Projectile_ElephantBow.label>
+  <Projectile_Encase.label>岩封弾</Projectile_Encase.label>
+  <Projectile_Encase_I.label>岩封弾</Projectile_Encase_I.label>
+  <Projectile_Encase_II.label>岩封弾</Projectile_Encase_II.label>
+  <Projectile_Encase_III.label>岩封弾</Projectile_Encase_III.label>
+  <Projectile_Explosion.label>爆発</Projectile_Explosion.label>
+  <Projectile_Extinguish.label>エクスティングイッシュ</Projectile_Extinguish.label>
+  <Projectile_EyeOfTheStorm.label>アイ・オブ・ザ・ストーム</Projectile_EyeOfTheStorm.label>
+  <Projectile_FertileLands.label>豊穣の大地</Projectile_FertileLands.label>
+  <Projectile_FireBlossomBolt.label>ファイアボルト</Projectile_FireBlossomBolt.label>
+  <Projectile_FireDousingFlask.label>消火フラスコ</Projectile_FireDousingFlask.label>
+  <Projectile_FireDousingFlask_I.label>消火フラスコ</Projectile_FireDousingFlask_I.label>
+  <Projectile_FireDousingFlask_II.label>消火フラスコ</Projectile_FireDousingFlask_II.label>
+  <Projectile_FireDousingFlask_III.label>消火フラスコ</Projectile_FireDousingFlask_III.label>
+  <Projectile_FireWand.label>炎のワンド弾</Projectile_FireWand.label>
+  <Projectile_Fireball.label>ファイアボール</Projectile_Fireball.label>
+  <Projectile_Firebolt.label>ファイアボルト</Projectile_Firebolt.label>
+  <Projectile_Fireclaw.label>ファイアクロー</Projectile_Fireclaw.label>
+  <Projectile_Firestorm.label>ファイアストーム</Projectile_Firestorm.label>
+  <Projectile_Flight.label>飛翔</Projectile_Flight.label>
+  <Projectile_FogOfTorment.label>苦悶の霧</Projectile_FogOfTorment.label>
+  <Projectile_FoldReality.label>フォールドリアリティ</Projectile_FoldReality.label>
+  <Projectile_FreezingWinds.label>凍てつく風</Projectile_FreezingWinds.label>
+  <Projectile_Geomancer.label>標準飛翔体</Projectile_Geomancer.label>
+  <Projectile_Grapple.label>グラップリングフック</Projectile_Grapple.label>
+  <Projectile_GraveBlade.label>グレイヴブレード</Projectile_GraveBlade.label>
+  <Projectile_GraveBlade_I.label>グレイヴブレード</Projectile_GraveBlade_I.label>
+  <Projectile_GraveBlade_II.label>グレイヴブレード</Projectile_GraveBlade_II.label>
+  <Projectile_GraveBlade_III.label>グレイヴブレード</Projectile_GraveBlade_III.label>
+  <Projectile_Headshot.label>ヘッドショット</Projectile_Headshot.label>
+  <Projectile_Heater.label>魔導ヒーター生成</Projectile_Heater.label>
+  <Projectile_HolyWrath.label>聖なる怒り</Projectile_HolyWrath.label>
+  <Projectile_IceBlossomBolt.label>アイスボルト</Projectile_IceBlossomBolt.label>
+  <Projectile_IceWand.label>氷のワンド弾</Projectile_IceWand.label>
+  <Projectile_Icebolt.label>アイスボルト</Projectile_Icebolt.label>
+  <Projectile_IgniteBlood.label>イグナイトブラッド</Projectile_IgniteBlood.label>
+  <Projectile_LightLance.label>ライトランス</Projectile_LightLance.label>
+  <Projectile_LightLaser.label>ライトランセット</Projectile_LightLaser.label>
+  <Projectile_LightSkip.label>ライトスキップ</Projectile_LightSkip.label>
+  <Projectile_LightSkipMass.label>マス・ライトスキップ</Projectile_LightSkipMass.label>
+  <Projectile_Lightning.label>電撃</Projectile_Lightning.label>
+  <Projectile_LightningCloud.label>ライトニングクラウド</Projectile_LightningCloud.label>
+  <Projectile_LightningStorm.label>ライトニングストーム</Projectile_LightningStorm.label>
+  <Projectile_LightningWand.label>雷のワンド弾</Projectile_LightningWand.label>
+  <Projectile_MagicMissile.label>マジックミサイル</Projectile_MagicMissile.label>
+  <Projectile_Mk203GL.label>グレネード</Projectile_Mk203GL.label>
+  <Projectile_OrbitalStrike.label>軌道爆撃</Projectile_OrbitalStrike.label>
+  <Projectile_OrbitalStrike_I.label>軌道爆撃</Projectile_OrbitalStrike_I.label>
+  <Projectile_OrbitalStrike_II.label>軌道爆撃</Projectile_OrbitalStrike_II.label>
+  <Projectile_OrbitalStrike_III.label>軌道爆撃</Projectile_OrbitalStrike_III.label>
+  <Projectile_PhaseStrike.label>フェイズストライク</Projectile_PhaseStrike.label>
+  <Projectile_Poison.label>毒</Projectile_Poison.label>
+  <Projectile_PoisonFlask.label>毒フラスコ</Projectile_PoisonFlask.label>
+  <Projectile_Possess.label>憑依弾</Projectile_Possess.label>
+  <Projectile_PowerNode.label>魔導パワーノード生成</Projectile_PowerNode.label>
+  <Projectile_PsionicDash.label>サイオニックダッシュ</Projectile_PsionicDash.label>
+  <Projectile_PsionicStorm.label>サイオニックストーム</Projectile_PsionicStorm.label>
+  <Projectile_PsychicShock.label>サイキックショック</Projectile_PsychicShock.label>
+  <Projectile_Rainmaker.label>レインメーカー</Projectile_Rainmaker.label>
+  <Projectile_RaiseUndead.label>アンデッド蘇生</Projectile_RaiseUndead.label>
+  <Projectile_Ranger.label>レンジャー標準弾</Projectile_Ranger.label>
+  <Projectile_Refraction.label>屈折</Projectile_Refraction.label>
+  <Projectile_Regenerate.label>リジェネレイト</Projectile_Regenerate.label>
+  <Projectile_RegrowLimb.label>四肢再生</Projectile_RegrowLimb.label>
+  <Projectile_Repulsion.label>斥力波</Projectile_Repulsion.label>
+  <Projectile_Repulsion_I.label>斥力波</Projectile_Repulsion_I.label>
+  <Projectile_Repulsion_II.label>斥力波</Projectile_Repulsion_II.label>
+  <Projectile_Repulsion_III.label>斥力波</Projectile_Repulsion_III.label>
+  <Projectile_Resurrection.label>リザレクション</Projectile_Resurrection.label>
+  <Projectile_ReverseShield.label>リバースシールド</Projectile_ReverseShield.label>
+  <Projectile_Sabotage.label>サボタージュ弾</Projectile_Sabotage.label>
+  <Projectile_Scorn.label>スコーン</Projectile_Scorn.label>
+  <Projectile_SeerRing_Fire.label>エレメンタルファイア</Projectile_SeerRing_Fire.label>
+  <Projectile_SeerRing_Ice.label>エレメンタルアイス</Projectile_SeerRing_Ice.label>
+  <Projectile_SeismicSlash.label>サイズミックスラッシュ</Projectile_SeismicSlash.label>
+  <Projectile_Sentinel.label>センチネル弾</Projectile_Sentinel.label>
+  <Projectile_ShadowBolt.label>シャドウボルト</Projectile_ShadowBolt.label>
+  <Projectile_ShadowStrike.label>シャドウストライク</Projectile_ShadowStrike.label>
+  <Projectile_SiphonMana.label>サイフォンマナ</Projectile_SiphonMana.label>
+  <Projectile_SmokeCloud.label>スモーククラウド</Projectile_SmokeCloud.label>
+  <Projectile_SniperFocus.label>狙撃集中</Projectile_SniperFocus.label>
+  <Projectile_Snowball.label>スノーボール</Projectile_Snowball.label>
+  <Projectile_SootheAnimal.label>動物鎮静</Projectile_SootheAnimal.label>
+  <Projectile_SpiritOfLight.label>光の精霊</Projectile_SpiritOfLight.label>
+  <Projectile_SpiritPossession.label>憑依</Projectile_SpiritPossession.label>
+  <Projectile_SpiritStorm.label>スピリットストーム</Projectile_SpiritStorm.label>
+  <Projectile_SpiritWolves.label>スピリットウルフ</Projectile_SpiritWolves.label>
+  <Projectile_SpiritWolves_I.label>スピリットウルフ</Projectile_SpiritWolves_I.label>
+  <Projectile_SpiritWolves_II.label>スピリットウルフ</Projectile_SpiritWolves_II.label>
+  <Projectile_SpiritWolves_III.label>スピリットウルフ</Projectile_SpiritWolves_III.label>
+  <Projectile_Spite.label>スパイト</Projectile_Spite.label>
+  <Projectile_Summon.label>召喚</Projectile_Summon.label>
+  <Projectile_SummonDemon.label>悪魔召喚</Projectile_SummonDemon.label>
+  <Projectile_SummonElemental.label>エレメンタル召喚</Projectile_SummonElemental.label>
+  <Projectile_SummonExplosive.label>爆発罠召喚</Projectile_SummonExplosive.label>
+  <Projectile_SummonMinion.label>ミニオン召喚</Projectile_SummonMinion.label>
+  <Projectile_SummonPoppi.label>ポッピ召喚</Projectile_SummonPoppi.label>
+  <Projectile_SummonPylon.label>防衛パイロン召喚</Projectile_SummonPylon.label>
+  <Projectile_SummonSpiritAnimals.label>精霊獣召喚</Projectile_SummonSpiritAnimals.label>
+  <Projectile_Sunfire.label>サンファイア</Projectile_Sunfire.label>
+  <Projectile_Sunfire_I.label>サンファイア</Projectile_Sunfire_I.label>
+  <Projectile_Sunfire_II.label>サンファイア</Projectile_Sunfire_II.label>
+  <Projectile_Sunfire_III.label>サンファイア</Projectile_Sunfire_III.label>
+  <Projectile_Sunlight.label>魔導太陽光生成</Projectile_Sunlight.label>
+  <Projectile_Sustained.label>持続アビリティ</Projectile_Sustained.label>
+  <Projectile_TMEMPGrenade.label>小型破片手榴弾</Projectile_TMEMPGrenade.label>
+  <Projectile_TMFragGrenade.label>小型破片手榴弾</Projectile_TMFragGrenade.label>
+  <Projectile_TM_BitTechLaser.label>テック・マイクロレーザー</Projectile_TM_BitTechLaser.label>
+  <Projectile_TM_SpawnThing.label>魔導物体生成</Projectile_TM_SpawnThing.label>
+  <Projectile_TechnoTurret.label>Mark-IV弾</Projectile_TechnoTurret.label>
+  <Projectile_Teleport.label>テレポート</Projectile_Teleport.label>
+  <Projectile_TempestStrike.label>テンペストストライク</Projectile_TempestStrike.label>
+  <Projectile_ThrowingKnife.label>投げナイフ</Projectile_ThrowingKnife.label>
+  <Projectile_ThrumArrow.label>スランボウの矢</Projectile_ThrumArrow.label>
+  <Projectile_ThunderStrike.label>サンダーストライク</Projectile_ThunderStrike.label>
+  <Projectile_TransferMana.label>マナ譲渡</Projectile_TransferMana.label>
+  <Projectile_ValiantCharge.label>ワールウィンド</Projectile_ValiantCharge.label>
+  <Projectile_Warlock.label>標準飛翔体</Projectile_Warlock.label>
+  <Projectile_WaveOfFear.label>恐怖の波動</Projectile_WaveOfFear.label>
+  <Projectile_WetGround.label>土壌保湿</Projectile_WetGround.label>
+  <Projectile_Whirlwind.label>ワールウィンド</Projectile_Whirlwind.label>
+  <RawMagicyte.description>鈍いガラス質の膜に覆われたような石。その中心には神秘的な力が秘められているかのようである。切り出された母岩と同じ石に見える平凡な外観ながら、暗闇の中でもわずかに煌めき、メイジが触れれば魔力の波長を感知できる。
+
+未加工マジサイトは宝石加工台で精製し、さまざまな付呪の宝玉を作り出すことができる。</RawMagicyte.description>
+  <RawMagicyte.label>未加工マジサイト</RawMagicyte.label>
+  <RawMagicyte.stuffProps.stuffAdjective>未加工マジサイト製</RawMagicyte.stuffProps.stuffAdjective>
+  <RoyalArmor.description>動きを妨げることなく急所を守るよう設計された、聖なる紋章が刻まれた胸甲。過ぎ去りし時代に正義と慈悲を等しく掲げて平和を守った聖戦士たちがまとっていたと伝えられる。その騎士団がどのような末路を辿ったかは定かではないが、少なくとも彼らの甲冑鍛冶の技量が原因でなかったことだけは確かだろう。
+
+『勇者の鎧』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+エネルギー消費: -10%
+クラス経験値獲得量: +10%</RoyalArmor.description>
+  <RoyalArmor.label>勇者の鎧</RoyalArmor.label>
+  <RoyalHelm.description>視界や発声を妨げずに最大限の防御力を発揮するよう設計されたバルビュート型の兜。『勇者の鎧』と対をなす防具であり、優れた物理防御を提供すると同時に着用者の秘術能力を一段と高める。
+
+『勇者の兜』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+エネルギー消費: -5%
+クラス経験値獲得量: +10%</RoyalHelm.description>
+  <RoyalHelm.label>勇者の兜</RoyalHelm.label>
+  <SeedofRegrowth.description>ドルイドが四肢再生の儀式を始めるために必要とする種子。この魔法アイテムを正しく用いるには、ドルイドが四肢再生の術を習得していなければならない。</SeedofRegrowth.description>
+  <SeedofRegrowth.label>再生の種</SeedofRegrowth.label>
+  <Seer_FireRing.description>装備者と魂で結ばれ、元素の奔流を宿主の肉体へ通わせる古のアーティファクト。宿主から指輪が外れると現世との契約が破棄され、アーティファクトは消滅する。</Seer_FireRing.description>
+  <Seer_FireRing.label>炎元素の指輪</Seer_FireRing.label>
+  <Seer_FireRing.tools.0.label>元素の拳</Seer_FireRing.tools.0.label>
+  <Seer_FireRing.verbs.0.label>炎元素の指輪</Seer_FireRing.verbs.0.label>
+  <Seer_IceRing.description>装備者と魂で結ばれ、元素の奔流を宿主の肉体へ通わせる古のアーティファクト。宿主から指輪が外れると現世との契約が破棄され、アーティファクトは消滅する。</Seer_IceRing.description>
+  <Seer_IceRing.label>氷元素の指輪</Seer_IceRing.label>
+  <Seer_IceRing.tools.0.label>元素の拳</Seer_IceRing.tools.0.label>
+  <Seer_IceRing.verbs.0.label>氷元素の指輪</Seer_IceRing.verbs.0.label>
+  <Seer_LightningRing.description>装備者と魂で結ばれ、元素の奔流を宿主の肉体へ通わせる古のアーティファクト。宿主から指輪が外れると現世との契約が破棄され、アーティファクトは消滅する。</Seer_LightningRing.description>
+  <Seer_LightningRing.label>雷元素の指輪</Seer_LightningRing.label>
+  <Seer_LightningRing.tools.0.label>元素の拳</Seer_LightningRing.tools.0.label>
+  <Seer_LightningRing.verbs.0.label>雷元素の指輪</Seer_LightningRing.verbs.0.label>
+  <SkillOf_BurningFury.comps.0.useLabel>読む</SkillOf_BurningFury.comps.0.useLabel>
+  <SkillOf_BurningFury.description>武術クラスに『バーニングフューリー』のオーラを発動する技を伝授する。暴力行為ができないポーンはこの技を習得できない。</SkillOf_BurningFury.description>
+  <SkillOf_BurningFury.label>武術技：バーニングフューリー</SkillOf_BurningFury.label>
+  <SkillOf_FightersFocus.comps.0.useLabel>読む</SkillOf_FightersFocus.comps.0.useLabel>
+  <SkillOf_FightersFocus.comps.1.useLabel>読む</SkillOf_FightersFocus.comps.1.useLabel>
+  <SkillOf_FightersFocus.description>武術クラスに、スタミナの一部を維持枠に充てて精神的・肉体的な負荷への耐性を高める技を伝授する。</SkillOf_FightersFocus.description>
+  <SkillOf_FightersFocus.label>武術技：闘士の集中</SkillOf_FightersFocus.label>
+  <SkillOf_GearRepair.comps.0.useLabel>読む</SkillOf_GearRepair.comps.0.useLabel>
+  <SkillOf_GearRepair.comps.1.useLabel>読む</SkillOf_GearRepair.comps.1.useLabel>
+  <SkillOf_GearRepair.description>武術クラスに、スタミナの一部を維持枠に充てて装備中の武具を整備・修復する技を伝授する。</SkillOf_GearRepair.description>
+  <SkillOf_GearRepair.label>武術技：武具手入れ</SkillOf_GearRepair.label>
+  <SkillOf_HeavyBlow.comps.0.useLabel>読む</SkillOf_HeavyBlow.comps.0.useLabel>
+  <SkillOf_HeavyBlow.comps.1.useLabel>読む</SkillOf_HeavyBlow.comps.1.useLabel>
+  <SkillOf_HeavyBlow.description>武術クラスに、スタミナの一部を維持枠に充てて一撃ごとの威力を高める技を伝授する。</SkillOf_HeavyBlow.description>
+  <SkillOf_HeavyBlow.label>武術技：ヘビーブロウ</SkillOf_HeavyBlow.label>
+  <SkillOf_HerbalBliss.comps.0.useLabel>読む</SkillOf_HerbalBliss.comps.0.useLabel>
+  <SkillOf_HerbalBliss.description>アポセカリーに『ブリス』の調合法を伝授する。陶酔状態をもたらし、ほぼすべての感情の揺らぎと痛みを覆い隠す霊薬だが、副作用としてスキル経験値の減衰と学習速度の大幅な低下を引き起こす。</SkillOf_HerbalBliss.description>
+  <SkillOf_HerbalBliss.label>アポセカリー製法：ブリス</SkillOf_HerbalBliss.label>
+  <SkillOf_HerbalClarity.comps.0.useLabel>読む</SkillOf_HerbalClarity.comps.0.useLabel>
+  <SkillOf_HerbalClarity.description>アポセカリーに『クラリティ』の調合法を伝授する。秘術への肉体的抵抗を和らげ、メイジのマナ回復速度を大幅に高めるとともに精神感応性を上昇させる霊薬だが、精神の安定を損なう場合がある。</SkillOf_HerbalClarity.description>
+  <SkillOf_HerbalClarity.label>アポセカリー製法：クラリティ</SkillOf_HerbalClarity.label>
+  <SkillOf_InnerHealing.comps.0.useLabel>読む</SkillOf_InnerHealing.comps.0.useLabel>
+  <SkillOf_InnerHealing.comps.1.useLabel>読む</SkillOf_InnerHealing.comps.1.useLabel>
+  <SkillOf_InnerHealing.description>武術クラスに、スタミナと生命力の一部を維持枠に充てて自然治癒速度と病気への免疫獲得速度を高める技を伝授する。</SkillOf_InnerHealing.description>
+  <SkillOf_InnerHealing.label>武術技：内なる治癒</SkillOf_InnerHealing.label>
+  <SkillOf_Legion.comps.0.useLabel>読む</SkillOf_Legion.comps.0.useLabel>
+  <SkillOf_Legion.description>武術クラスに、他の武術クラスの戦闘技を模倣・再現する技を伝授する。</SkillOf_Legion.description>
+  <SkillOf_Legion.label>武術技：レギオン</SkillOf_Legion.label>
+  <SkillOf_PommelStrike.comps.0.useLabel>読む</SkillOf_PommelStrike.comps.0.useLabel>
+  <SkillOf_PommelStrike.description>武術クラスに、非致死性の一撃で対象をスタンまたは昏倒させる技を伝授する。</SkillOf_PommelStrike.description>
+  <SkillOf_PommelStrike.label>武術技：柄頭打ち</SkillOf_PommelStrike.label>
+  <SkillOf_Sprint.comps.0.useLabel>読む</SkillOf_Sprint.comps.0.useLabel>
+  <SkillOf_Sprint.comps.1.useLabel>読む</SkillOf_Sprint.comps.1.useLabel>
+  <SkillOf_Sprint.description>武術クラスに、スタミナの一部を維持枠に充てて移動速度を持続的に引き上げる技を伝授する。</SkillOf_Sprint.description>
+  <SkillOf_Sprint.label>武術技：スプリント</SkillOf_Sprint.label>
+  <SkillOf_StrongBack.comps.0.useLabel>読む</SkillOf_StrongBack.comps.0.useLabel>
+  <SkillOf_StrongBack.comps.1.useLabel>読む</SkillOf_StrongBack.comps.1.useLabel>
+  <SkillOf_StrongBack.description>武術クラスに、スタミナの一部を維持枠に充てて運搬能力と所持重量上限を引き上げる技を伝授する。</SkillOf_StrongBack.description>
+  <SkillOf_StrongBack.label>武術技：強靭な足腰</SkillOf_StrongBack.label>
+  <SkillOf_Taunt.comps.0.useLabel>読む</SkillOf_Taunt.comps.0.useLabel>
+  <SkillOf_Taunt.description>武術クラスに、周囲の敵を挑発して注意を引きつける技を伝授する。</SkillOf_Taunt.description>
+  <SkillOf_Taunt.label>武術技：挑発</SkillOf_Taunt.label>
+  <SkillOf_TempestStrike.comps.0.useLabel>読む</SkillOf_TempestStrike.comps.0.useLabel>
+  <SkillOf_TempestStrike.description>武術クラスに、装備している武器で怒涛の連撃を繰り出す技を伝授する。</SkillOf_TempestStrike.description>
+  <SkillOf_TempestStrike.label>武術技：テンペストストライク</SkillOf_TempestStrike.label>
+  <SkillOf_ThickSkin.comps.0.useLabel>読む</SkillOf_ThickSkin.comps.0.useLabel>
+  <SkillOf_ThickSkin.comps.1.useLabel>読む</SkillOf_ThickSkin.comps.1.useLabel>
+  <SkillOf_ThickSkin.description>武術クラスに、スタミナの一部を維持枠に充てて装甲値と快適温度範囲を高める技を伝授する。</SkillOf_ThickSkin.description>
+  <SkillOf_ThickSkin.label>武術技：鋼の肌</SkillOf_ThickSkin.label>
+  <SkillOf_ThrowingKnife.comps.0.useLabel>読む</SkillOf_ThrowingKnife.comps.0.useLabel>
+  <SkillOf_ThrowingKnife.description>武術クラスに『投げナイフ』の技を伝授する。暴力行為ができないポーンはこの技を習得できない。</SkillOf_ThrowingKnife.description>
+  <SkillOf_ThrowingKnife.label>武術技：投げナイフ</SkillOf_ThrowingKnife.label>
+  <SpellOf_AlterStorm.comps.0.useLabel>読む</SpellOf_AlterStorm.comps.0.useLabel>
+  <SpellOf_AlterStorm.description>アイスメイジに、嵐の性質を変化させて多彩な効果を生み出す術を伝授する。</SpellOf_AlterStorm.description>
+  <SpellOf_AlterStorm.label>氷魔法：アルターストーム</SpellOf_AlterStorm.label>
+  <SpellOf_ArcaneBolt.comps.0.useLabel>読む</SpellOf_ArcaneBolt.comps.0.useLabel>
+  <SpellOf_ArcaneBolt.description>魔術師に、秘術エネルギーを凝縮して撃ち出す術を伝授する。</SpellOf_ArcaneBolt.description>
+  <SpellOf_ArcaneBolt.label>汎用魔法：アルカナボルト</SpellOf_ArcaneBolt.label>
+  <SpellOf_BattleHymn.comps.0.useLabel>読む</SpellOf_BattleHymn.comps.0.useLabel>
+  <SpellOf_BattleHymn.comps.1.useLabel>読む</SpellOf_BattleHymn.comps.1.useLabel>
+  <SpellOf_BattleHymn.description>バードに『戦いの賛歌』を奏でる術を伝授する。</SpellOf_BattleHymn.description>
+  <SpellOf_BattleHymn.label>バード魔法：戦いの賛歌</SpellOf_BattleHymn.label>
+  <SpellOf_BlankMind.comps.0.useLabel>読む</SpellOf_BlankMind.comps.0.useLabel>
+  <SpellOf_BlankMind.description>エンチャンターに、記憶を白紙化してポーンを精神崩壊から立ち直らせたり、敵に長時間のスタンを与えたりする術を伝授する。</SpellOf_BlankMind.description>
+  <SpellOf_BlankMind.label>エンチャンター魔法：ブランクマインド</SpellOf_BlankMind.label>
+  <SpellOf_Blink.comps.0.useLabel>読む</SpellOf_Blink.comps.0.useLabel>
+  <SpellOf_Blink.comps.1.useLabel>読む</SpellOf_Blink.comps.1.useLabel>
+  <SpellOf_Blink.description>魔術師に、秘術の力の繋がりを利用して短距離を瞬時に転移する術を伝授する。</SpellOf_Blink.description>
+  <SpellOf_Blink.label>汎用魔法：ブリンク</SpellOf_Blink.label>
+  <SpellOf_Blizzard.comps.0.useLabel>読む</SpellOf_Blizzard.comps.0.useLabel>
+  <SpellOf_Blizzard.comps.1.useLabel>読む</SpellOf_Blizzard.comps.1.useLabel>
+  <SpellOf_Blizzard.description>アイスメイジに、猛吹雪を呼び起こして氷と雪の嵐で敵を生き埋めにする術を伝授する。</SpellOf_Blizzard.description>
+  <SpellOf_Blizzard.label>氷魔法：ブリザード</SpellOf_Blizzard.label>
+  <SpellOf_BloodMoon.comps.0.useLabel>読む</SpellOf_BloodMoon.comps.0.useLabel>
+  <SpellOf_BloodMoon.description>ブラッドメイジに、凶暴な血魔の群れを召喚する術を伝授する。</SpellOf_BloodMoon.description>
+  <SpellOf_BloodMoon.label>血魔法：ブラッドムーン</SpellOf_BloodMoon.label>
+  <SpellOf_Blur.comps.0.useLabel>読む</SpellOf_Blur.comps.0.useLabel>
+  <SpellOf_Blur.description>魔術師に、自身の周囲の光を歪めて輪郭をぼかす術を伝授する。</SpellOf_Blur.description>
+  <SpellOf_Blur.label>汎用魔法：ブラー</SpellOf_Blur.label>
+  <SpellOf_BrandAwareness.comps.0.useLabel>読む</SpellOf_BrandAwareness.comps.0.useLabel>
+  <SpellOf_BrandAwareness.description>ゴーレマンサーに、『知覚の刻印』を描くための印章を伝授する。</SpellOf_BrandAwareness.description>
+  <SpellOf_BrandAwareness.label>ゴーレマンサー魔法：知覚の刻印</SpellOf_BrandAwareness.label>
+  <SpellOf_BrandEmotion.comps.0.useLabel>読む</SpellOf_BrandEmotion.comps.0.useLabel>
+  <SpellOf_BrandEmotion.description>ゴーレマンサーに、『感情の刻印』を描くための印章を伝授する。</SpellOf_BrandEmotion.description>
+  <SpellOf_BrandEmotion.label>ゴーレマンサー魔法：感情の刻印</SpellOf_BrandEmotion.label>
+  <SpellOf_BrandFitness.comps.0.useLabel>読む</SpellOf_BrandFitness.comps.0.useLabel>
+  <SpellOf_BrandFitness.description>ゴーレマンサーに、『身体の刻印』を描くための印章を伝授する。</SpellOf_BrandFitness.description>
+  <SpellOf_BrandFitness.label>ゴーレマンサー魔法：身体の刻印</SpellOf_BrandFitness.label>
+  <SpellOf_BrandProtection.comps.0.useLabel>読む</SpellOf_BrandProtection.comps.0.useLabel>
+  <SpellOf_BrandProtection.description>ゴーレマンサーに、『守護の刻印』を描くための印章を伝授する。</SpellOf_BrandProtection.description>
+  <SpellOf_BrandProtection.label>ゴーレマンサー魔法：守護の刻印</SpellOf_BrandProtection.label>
+  <SpellOf_BrandSiphon.comps.0.useLabel>読む</SpellOf_BrandSiphon.comps.0.useLabel>
+  <SpellOf_BrandSiphon.description>ゴーレマンサーに、『吸魔の刻印』を描くための印章を伝授する。</SpellOf_BrandSiphon.description>
+  <SpellOf_BrandSiphon.label>ゴーレマンサー魔法：吸魔の刻印</SpellOf_BrandSiphon.label>
+  <SpellOf_BrandVitality.comps.0.useLabel>読む</SpellOf_BrandVitality.comps.0.useLabel>
+  <SpellOf_BrandVitality.description>ゴーレマンサーに、『活力の刻印』を描くための印章を伝授する。</SpellOf_BrandVitality.description>
+  <SpellOf_BrandVitality.label>ゴーレマンサー魔法：活力の刻印</SpellOf_BrandVitality.label>
+  <SpellOf_BriarPatch.comps.0.useLabel>読む</SpellOf_BriarPatch.comps.0.useLabel>
+  <SpellOf_BriarPatch.description>ドルイドに、鋭い棘の蔓でできた障害帯を急速に繁茂させる術を伝授する。</SpellOf_BriarPatch.description>
+  <SpellOf_BriarPatch.label>ドルイド魔法：茨の茂み</SpellOf_BriarPatch.label>
+  <SpellOf_CauterizeWound.comps.0.useLabel>読む</SpellOf_CauterizeWound.comps.0.useLabel>
+  <SpellOf_CauterizeWound.comps.1.useLabel>読む</SpellOf_CauterizeWound.comps.1.useLabel>
+  <SpellOf_CauterizeWound.description>ファイアメイジに、炎の元素で傷口を即座に消毒・閉鎖する術を伝授する。火傷の傷跡が残る場合がある。</SpellOf_CauterizeWound.description>
+  <SpellOf_CauterizeWound.label>炎魔法：焼灼止血</SpellOf_CauterizeWound.label>
+  <SpellOf_ChargeBattery.comps.0.useLabel>読む</SpellOf_ChargeBattery.comps.0.useLabel>
+  <SpellOf_ChargeBattery.comps.1.useLabel>読む</SpellOf_ChargeBattery.comps.1.useLabel>
+  <SpellOf_ChargeBattery.description>ライトニングメイジに、魔力エネルギーを注ぎ込んでバッテリーを充電する術を伝授する。
+アビリティ威力に応じて補正された400Wdの電力を生成する。</SpellOf_ChargeBattery.description>
+  <SpellOf_ChargeBattery.label>雷魔法：バッテリー充電</SpellOf_ChargeBattery.label>
+  <SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>読む</SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>
+  <SpellOf_ConsumeCorpse_Mass.description>ネクロマンサーに、『死体吸収』を拡張して範囲内の複数の死体を同時に吸収する術を伝授する。</SpellOf_ConsumeCorpse_Mass.description>
+  <SpellOf_ConsumeCorpse_Mass.label>死霊魔法：集団死体吸収</SpellOf_ConsumeCorpse_Mass.label>
+  <SpellOf_Cooler.comps.0.useLabel>読む</SpellOf_Cooler.comps.0.useLabel>
+  <SpellOf_Cooler.comps.1.useLabel>読む</SpellOf_Cooler.comps.1.useLabel>
+  <SpellOf_Cooler.description>魔術師に、氷の次元界へ通じる一時的な小窓を開いて冷気源を生み出す術を伝授する。</SpellOf_Cooler.description>
+  <SpellOf_Cooler.label>汎用魔法：魔導クーラー</SpellOf_Cooler.label>
+  <SpellOf_DirtDevil.comps.0.useLabel>読む</SpellOf_DirtDevil.comps.0.useLabel>
+  <SpellOf_DirtDevil.description>魔術師に、居住エリア内の汚れを探し出して掃除する小さなつむじ風を生み出す術を伝授する。</SpellOf_DirtDevil.description>
+  <SpellOf_DirtDevil.label>汎用魔法：ダートデビル</SpellOf_DirtDevil.label>
+  <SpellOf_Discord.comps.0.useLabel>読む</SpellOf_Discord.comps.0.useLabel>
+  <SpellOf_Discord.description>バードに、対象ポーンの精神の調和をかき乱す術を伝授する。</SpellOf_Discord.description>
+  <SpellOf_Discord.label>バード魔法：不協和音</SpellOf_Discord.label>
+  <SpellOf_DryGround.comps.0.useLabel>読む</SpellOf_DryGround.comps.0.useLabel>
+  <SpellOf_DryGround.comps.1.useLabel>読む</SpellOf_DryGround.comps.1.useLabel>
+  <SpellOf_DryGround.description>ファイアメイジに、地面へ熱を吹き込んで狭い範囲の水分の大半を蒸発させる術を伝授する。</SpellOf_DryGround.description>
+  <SpellOf_DryGround.label>炎魔法：土壌乾燥</SpellOf_DryGround.label>
+  <SpellOf_EMP.comps.0.useLabel>読む</SpellOf_EMP.comps.0.useLabel>
+  <SpellOf_EMP.comps.1.useLabel>読む</SpellOf_EMP.comps.1.useLabel>
+  <SpellOf_EMP.description>魔術師に、目標地点でEMPパルスを発生させる術を伝授する。</SpellOf_EMP.description>
+  <SpellOf_EMP.label>汎用魔法：EMP</SpellOf_EMP.label>
+  <SpellOf_Extinguish.comps.0.useLabel>読む</SpellOf_Extinguish.comps.0.useLabel>
+  <SpellOf_Extinguish.comps.1.useLabel>読む</SpellOf_Extinguish.comps.1.useLabel>
+  <SpellOf_Extinguish.description>魔術師に、目標地点から火の元素を取り除いて消火する術を伝授する。</SpellOf_Extinguish.description>
+  <SpellOf_Extinguish.label>汎用魔法：エクスティングイッシュ</SpellOf_Extinguish.label>
+  <SpellOf_EyeOfTheStorm.comps.0.useLabel>読む</SpellOf_EyeOfTheStorm.comps.0.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.1.useLabel>読む</SpellOf_EyeOfTheStorm.comps.1.useLabel>
+  <SpellOf_EyeOfTheStorm.description>ライトニングメイジに、雷嵐の荒れ狂う力を小さな球体に封じ込め、指定した軌道に沿って撃ち出す術を伝授する。</SpellOf_EyeOfTheStorm.description>
+  <SpellOf_EyeOfTheStorm.label>雷魔法：アイ・オブ・ザ・ストーム</SpellOf_EyeOfTheStorm.label>
+  <SpellOf_FadeEmotions.comps.0.useLabel>読む</SpellOf_FadeEmotions.comps.0.useLabel>
+  <SpellOf_FadeEmotions.description>エンパスが共感能力を用いて負の記憶に結びついた感情を解きほぐし、対象ポーンが過去を手放して前へ進めるようにする術を記した巻物。</SpellOf_FadeEmotions.description>
+  <SpellOf_FadeEmotions.label>エンパス能力：感情の鎮静</SpellOf_FadeEmotions.label>
+  <SpellOf_FertileLands.comps.0.useLabel>読む</SpellOf_FertileLands.comps.0.useLabel>
+  <SpellOf_FertileLands.comps.1.useLabel>読む</SpellOf_FertileLands.comps.1.useLabel>
+  <SpellOf_FertileLands.description>ドルイドに、一定範囲の土地へ豊かな実りの祝福を授ける術を伝授する。</SpellOf_FertileLands.description>
+  <SpellOf_FertileLands.label>ドルイド魔法：豊穣の大地</SpellOf_FertileLands.label>
+  <SpellOf_Firestorm.comps.0.useLabel>読む</SpellOf_Firestorm.comps.0.useLabel>
+  <SpellOf_Firestorm.comps.1.useLabel>読む</SpellOf_Firestorm.comps.1.useLabel>
+  <SpellOf_Firestorm.description>ファイアメイジに、炎の元素の猛威を極限まで解き放ち、業火の嵐で大地を焼き尽くす術を伝授する。</SpellOf_Firestorm.description>
+  <SpellOf_Firestorm.label>炎魔法：ファイアストーム</SpellOf_Firestorm.label>
+  <SpellOf_FoldReality.comps.0.useLabel>読む</SpellOf_FoldReality.comps.0.useLabel>
+  <SpellOf_FoldReality.comps.1.useLabel>読む</SpellOf_FoldReality.comps.1.useLabel>
+  <SpellOf_FoldReality.description>アルカニストに、現実空間を折り畳んで拠点間を繋ぐ一時的な次元門を開く術を伝授する。</SpellOf_FoldReality.description>
+  <SpellOf_FoldReality.label>秘術魔法：フォールドリアリティ</SpellOf_FoldReality.label>
+  <SpellOf_GuardianSpirit.comps.0.useLabel>読む</SpellOf_GuardianSpirit.comps.0.useLabel>
+  <SpellOf_GuardianSpirit.description>シャーマンに、自らの守護霊獣を呼び出す術を伝授する。</SpellOf_GuardianSpirit.description>
+  <SpellOf_GuardianSpirit.label>シャーマン魔法：守護霊獣</SpellOf_GuardianSpirit.label>
+  <SpellOf_Heal.comps.0.useLabel>読む</SpellOf_Heal.comps.0.useLabel>
+  <SpellOf_Heal.comps.1.useLabel>読む</SpellOf_Heal.comps.1.useLabel>
+  <SpellOf_Heal.description>魔術師に、秘術の力を繊細に操って傷を癒やす術を伝授する。</SpellOf_Heal.description>
+  <SpellOf_Heal.label>汎用魔法：ヒール</SpellOf_Heal.label>
+  <SpellOf_HeatShield.comps.0.useLabel>習得する</SpellOf_HeatShield.comps.0.useLabel>
+  <SpellOf_HeatShield.description>ファイアメイジに、高熱と炎を防ぐ防護障壁を張る術を伝授する。</SpellOf_HeatShield.description>
+  <SpellOf_HeatShield.label>炎魔法：ヒートシールド</SpellOf_HeatShield.label>
+  <SpellOf_Heater.comps.0.useLabel>読む</SpellOf_Heater.comps.0.useLabel>
+  <SpellOf_Heater.comps.1.useLabel>読む</SpellOf_Heater.comps.1.useLabel>
+  <SpellOf_Heater.description>魔術師に、炎の次元界へ通じる一時的な小窓を開いて熱源を生み出す術を伝授する。</SpellOf_Heater.description>
+  <SpellOf_Heater.label>汎用魔法：魔導ヒーター</SpellOf_Heater.label>
+  <SpellOf_HolyWrath.comps.0.useLabel>読む</SpellOf_HolyWrath.comps.0.useLabel>
+  <SpellOf_HolyWrath.comps.1.useLabel>読む</SpellOf_HolyWrath.comps.1.useLabel>
+  <SpellOf_HolyWrath.description>パラディンに、神々の怒りを呼び下ろす術を伝授する。</SpellOf_HolyWrath.description>
+  <SpellOf_HolyWrath.label>パラディン魔法：聖なる怒り</SpellOf_HolyWrath.label>
+  <SpellOf_Ignite.comps.0.useLabel>読む</SpellOf_Ignite.comps.0.useLabel>
+  <SpellOf_Ignite.description>魔術師に、目標地点へ熱を集中させて発火させる術を伝授する。</SpellOf_Ignite.description>
+  <SpellOf_Ignite.label>汎用魔法：イグナイト</SpellOf_Ignite.label>
+  <SpellOf_Invisibility.comps.0.useLabel>読む</SpellOf_Invisibility.comps.0.useLabel>
+  <SpellOf_Invisibility.description>魔術師に、光を操って姿を透明化する術を伝授する。</SpellOf_Invisibility.description>
+  <SpellOf_Invisibility.label>汎用魔法：インビジビリティ</SpellOf_Invisibility.label>
+  <SpellOf_LichForm.comps.0.useLabel>読む</SpellOf_LichForm.comps.0.useLabel>
+  <SpellOf_LichForm.comps.1.useLabel>読む</SpellOf_LichForm.comps.1.useLabel>
+  <SpellOf_LichForm.description>ネクロマンサーに、リッチへと変貌する術を伝授する。</SpellOf_LichForm.description>
+  <SpellOf_LichForm.label>死霊魔法：リッチフォーム</SpellOf_LichForm.label>
+  <SpellOf_LightningTrap.comps.0.useLabel>読む</SpellOf_LightningTrap.comps.0.useLabel>
+  <SpellOf_LightningTrap.description>魔術師に、電撃を放電する魔法の罠を設置する術を伝授する。</SpellOf_LightningTrap.description>
+  <SpellOf_LightningTrap.label>汎用魔法：ライトニングトラップ</SpellOf_LightningTrap.label>
+  <SpellOf_LivingWall.comps.0.useLabel>読む</SpellOf_LivingWall.comps.0.useLabel>
+  <SpellOf_LivingWall.description>ゴーレマンサーに、壁へ独自の意志を宿らせる術を伝授する。</SpellOf_LivingWall.description>
+  <SpellOf_LivingWall.label>ゴーレマンサー魔法：リビングウォール</SpellOf_LivingWall.label>
+  <SpellOf_MageLight.comps.0.useLabel>読む</SpellOf_MageLight.comps.0.useLabel>
+  <SpellOf_MageLight.description>魔術師に、小さな光の球を生み出す術を伝授する。</SpellOf_MageLight.description>
+  <SpellOf_MageLight.label>汎用魔法：メイジライト</SpellOf_MageLight.label>
+  <SpellOf_MagicWardrobe.comps.0.useLabel>読む</SpellOf_MagicWardrobe.comps.0.useLabel>
+  <SpellOf_MagicWardrobe.description>魔術師に、予備の装備一式を収納できる亜空間ポケットを作り出す術を伝授する。</SpellOf_MagicWardrobe.description>
+  <SpellOf_MagicWardrobe.label>汎用魔法：マジックワードローブ</SpellOf_MagicWardrobe.label>
+  <SpellOf_ManaShield.comps.0.useLabel>読む</SpellOf_ManaShield.comps.0.useLabel>
+  <SpellOf_ManaShield.comps.1.useLabel>読む</SpellOf_ManaShield.comps.1.useLabel>
+  <SpellOf_ManaShield.description>魔術師に、物理的な危害を防ぐマナの防護障壁を張る術を伝授する。</SpellOf_ManaShield.description>
+  <SpellOf_ManaShield.label>汎用魔法：マナシールド</SpellOf_ManaShield.label>
+  <SpellOf_MechaniteReprogramming.comps.0.useLabel>読む</SpellOf_MechaniteReprogramming.comps.0.useLabel>
+  <SpellOf_MechaniteReprogramming.description>テクノマンサーに、繊維状または感覚系のメカナイトを再プログラムして宿主の身体能力を高める術を伝授する。</SpellOf_MechaniteReprogramming.description>
+  <SpellOf_MechaniteReprogramming.label>テクノマンサー魔法：メカナイト再構築</SpellOf_MechaniteReprogramming.label>
+  <SpellOf_Meteor.comps.0.useLabel>読む</SpellOf_Meteor.comps.0.useLabel>
+  <SpellOf_Meteor.description>ジオマンサーに、巨大な隕石を呼び落として一帯を岩石と瓦礫で埋め尽くす術を伝授する。</SpellOf_Meteor.description>
+  <SpellOf_Meteor.label>ジオマンサー魔法：メテオ</SpellOf_Meteor.label>
+  <SpellOf_OrbitalStrike.comps.0.useLabel>読む</SpellOf_OrbitalStrike.comps.0.useLabel>
+  <SpellOf_OrbitalStrike.description>テクノマンサーに、古代の衛星や軌道システムへ接続して軌道爆撃を実行する術を伝授する。</SpellOf_OrbitalStrike.description>
+  <SpellOf_OrbitalStrike.label>テクノマンサー魔法：軌道爆撃</SpellOf_OrbitalStrike.label>
+  <SpellOf_Overdrive.comps.0.useLabel>読む</SpellOf_Overdrive.comps.0.useLabel>
+  <SpellOf_Overdrive.description>テクノマンサーに、機械・電気・ロボット装置の安全制限をバイパスしてオーバークロックし、短時間だけ性能を飛躍的に引き上げる術を伝授する。</SpellOf_Overdrive.description>
+  <SpellOf_Overdrive.label>テクノマンサー魔法：オーバードライブ</SpellOf_Overdrive.label>
+  <SpellOf_PowerNode.comps.0.useLabel>読む</SpellOf_PowerNode.comps.0.useLabel>
+  <SpellOf_PowerNode.comps.1.useLabel>読む</SpellOf_PowerNode.comps.1.useLabel>
+  <SpellOf_PowerNode.description>魔術師に、秘術エネルギーを電力へ変換する制御ノードを生み出す術を伝授する。既存の電力網に隣接させて設置し、600Wの電力を供給する。</SpellOf_PowerNode.description>
+  <SpellOf_PowerNode.label>汎用魔法：パワーノード</SpellOf_PowerNode.label>
+  <SpellOf_PsychicShock.comps.0.useLabel>読む</SpellOf_PsychicShock.comps.0.useLabel>
+  <SpellOf_PsychicShock.description>ウォーロックに、超常の精神力で強烈な精神衝撃を放ち、周囲のポーンを圧倒して連鎖的に反響させる術を伝授する。</SpellOf_PsychicShock.description>
+  <SpellOf_PsychicShock.label>ウォーロック魔法：サイキックショック</SpellOf_PsychicShock.label>
+  <SpellOf_Rain.comps.0.useLabel>読む</SpellOf_Rain.comps.0.useLabel>
+  <SpellOf_Rain.comps.1.useLabel>読む</SpellOf_Rain.comps.1.useLabel>
+  <SpellOf_Rain.description>魔術師に、大気中のエネルギーを操って一時的な雨を降らせる術を伝授する。</SpellOf_Rain.description>
+  <SpellOf_Rain.label>汎用魔法：レイン</SpellOf_Rain.label>
+  <SpellOf_Recall.comps.0.useLabel>読む</SpellOf_Recall.comps.0.useLabel>
+  <SpellOf_Recall.description>クロノマンサーに、自身の肉体を過去の状態へと巻き戻す術を伝授する。</SpellOf_Recall.description>
+  <SpellOf_Recall.label>クロノマンサー魔法：リコール</SpellOf_Recall.label>
+  <SpellOf_RegrowLimb.comps.0.useLabel>読む</SpellOf_RegrowLimb.comps.0.useLabel>
+  <SpellOf_RegrowLimb.comps.1.useLabel>読む</SpellOf_RegrowLimb.comps.1.useLabel>
+  <SpellOf_RegrowLimb.description>ドルイドに、自然の力と秘術、そして医学を融合させて失われた四肢を再生する術を伝授する。</SpellOf_RegrowLimb.description>
+  <SpellOf_RegrowLimb.label>ドルイド魔法：四肢再生</SpellOf_RegrowLimb.label>
+  <SpellOf_Resurrection.comps.0.useLabel>読む</SpellOf_Resurrection.comps.0.useLabel>
+  <SpellOf_Resurrection.comps.1.useLabel>読む</SpellOf_Resurrection.comps.1.useLabel>
+  <SpellOf_Resurrection.description>プリーストに、死後間もない者へ生命の灯火を取り戻させる術を伝授する。</SpellOf_Resurrection.description>
+  <SpellOf_Resurrection.label>プリースト魔法：リザレクション</SpellOf_Resurrection.label>
+  <SpellOf_Sabotage.comps.0.useLabel>読む</SpellOf_Sabotage.comps.0.useLabel>
+  <SpellOf_Sabotage.description>テクノマンサーに、ほぼあらゆる機械システムにフィードバックループを引き起こして壊滅的な暴走・故障を誘発する術を伝授する。</SpellOf_Sabotage.description>
+  <SpellOf_Sabotage.label>テクノマンサー魔法：サボタージュ</SpellOf_Sabotage.label>
+  <SpellOf_Scorn.comps.0.useLabel>読む</SpellOf_Scorn.comps.0.useLabel>
+  <SpellOf_Scorn.description>サキュバスに、悪魔の心臓に秘められた悪意のすべてを解き放つ術を伝授する。</SpellOf_Scorn.description>
+  <SpellOf_Scorn.label>サキュバス魔法：スコーン</SpellOf_Scorn.label>
+  <SpellOf_Shapeshift.comps.0.useLabel>読む</SpellOf_Shapeshift.comps.0.useLabel>
+  <SpellOf_Shapeshift.description>エンチャンターに、自我を失うことなく自身の姿を変幻させる術を伝授する。</SpellOf_Shapeshift.description>
+  <SpellOf_Shapeshift.label>エンチャンター魔法：シェイプシフト</SpellOf_Shapeshift.label>
+  <SpellOf_ShieldOther.comps.0.useLabel>読む</SpellOf_ShieldOther.comps.0.useLabel>
+  <SpellOf_ShieldOther.description>神聖術師（パラディン、プリーストなど）に、他者をダメージから守護する術を伝授する。</SpellOf_ShieldOther.description>
+  <SpellOf_ShieldOther.label>神聖魔法：シールドアザー</SpellOf_ShieldOther.label>
+  <SpellOf_SiphonMana.comps.0.useLabel>読む</SpellOf_SiphonMana.comps.0.useLabel>
+  <SpellOf_SiphonMana.comps.1.useLabel>読む</SpellOf_SiphonMana.comps.1.useLabel>
+  <SpellOf_SiphonMana.description>魔術師に、他のメイジからマナを吸い取る術を伝授する。マナを持たない対象に使用した場合は代わりに身体能力を奪い取る（マナは獲得できない）。極端な場合には致死的な結果をもたらすおそれがある。</SpellOf_SiphonMana.description>
+  <SpellOf_SiphonMana.label>汎用魔法：サイフォンマナ</SpellOf_SiphonMana.label>
+  <SpellOf_SmokeCloud.comps.0.useLabel>読む</SpellOf_SmokeCloud.comps.0.useLabel>
+  <SpellOf_SmokeCloud.comps.1.useLabel>読む</SpellOf_SmokeCloud.comps.1.useLabel>
+  <SpellOf_SmokeCloud.description>魔術師に、大気中の微粒子を発火させて煙幕を張り、目標範囲を一時的に覆い隠す術を伝授する。</SpellOf_SmokeCloud.description>
+  <SpellOf_SmokeCloud.label>汎用魔法：スモーククラウド</SpellOf_SmokeCloud.label>
+  <SpellOf_SnapFreeze.comps.0.useLabel>読む</SpellOf_SnapFreeze.comps.0.useLabel>
+  <SpellOf_SnapFreeze.description>魔術師に、目標地点からあらゆる熱を瞬時に奪い去る術を伝授する。</SpellOf_SnapFreeze.description>
+  <SpellOf_SnapFreeze.label>汎用魔法：スナップフリーズ</SpellOf_SnapFreeze.label>
+  <SpellOf_SpellMending.comps.0.useLabel>読む</SpellOf_SpellMending.comps.0.useLabel>
+  <SpellOf_SpellMending.comps.1.useLabel>読む</SpellOf_SpellMending.comps.1.useLabel>
+  <SpellOf_SpellMending.description>魔術師に、ポーンが着用している劣化した装備を再構成して修復する術を伝授する。</SpellOf_SpellMending.description>
+  <SpellOf_SpellMending.label>汎用魔法：スペルメンディング</SpellOf_SpellMending.label>
+  <SpellOf_SpiritOfLight.comps.0.useLabel>読む</SpellOf_SpiritOfLight.comps.0.useLabel>
+  <SpellOf_SpiritOfLight.description>ブライトメイジに、『光の精霊』を召喚する術を伝授する。</SpellOf_SpiritOfLight.description>
+  <SpellOf_SpiritOfLight.label>ブライトメイジ魔法：光の精霊</SpellOf_SpiritOfLight.label>
+  <SpellOf_SummonMinion.comps.0.useLabel>読む</SpellOf_SummonMinion.comps.0.useLabel>
+  <SpellOf_SummonMinion.comps.1.useLabel>読む</SpellOf_SummonMinion.comps.1.useLabel>
+  <SpellOf_SummonMinion.description>魔術師に、簡単な雑務を手伝わせる異界のミニオンを召喚する術を伝授する。</SpellOf_SummonMinion.description>
+  <SpellOf_SummonMinion.label>汎用魔法：サモンミニオン</SpellOf_SummonMinion.label>
+  <SpellOf_SummonPoppi.comps.0.useLabel>読む</SpellOf_SummonPoppi.comps.0.useLabel>
+  <SpellOf_SummonPoppi.comps.1.useLabel>読む</SpellOf_SummonPoppi.comps.1.useLabel>
+  <SpellOf_SummonPoppi.description>サモナーに、愛くるしくも危険なポッピの群れを召喚する術を伝授する。</SpellOf_SummonPoppi.description>
+  <SpellOf_SummonPoppi.label>サモナー魔法：サモンポッピ</SpellOf_SummonPoppi.label>
+  <SpellOf_Sunlight.comps.0.useLabel>読む</SpellOf_Sunlight.comps.0.useLabel>
+  <SpellOf_Sunlight.comps.1.useLabel>読む</SpellOf_Sunlight.comps.1.useLabel>
+  <SpellOf_Sunlight.description>魔術師に、植物が育つほど強力な太陽光を絶え間なく放つ次元ポケットを生み出す術を伝授する。サンライトは生成したメイジが維持し続ける必要があり、維持中は最大マナとマナ回復速度が低下する。</SpellOf_Sunlight.description>
+  <SpellOf_Sunlight.label>汎用魔法：サンライト</SpellOf_Sunlight.label>
+  <SpellOf_TechnoShield.comps.0.useLabel>読む</SpellOf_TechnoShield.comps.0.useLabel>
+  <SpellOf_TechnoShield.description>テクノマンサーに、対象の周囲へ単方向性の力場を展開し、飛来する弾丸を弾き返すか内側から放つ弾丸の初速を高める術を伝授する。</SpellOf_TechnoShield.description>
+  <SpellOf_TechnoShield.label>テクノマンサー魔法：キネティックシールド</SpellOf_TechnoShield.label>
+  <SpellOf_Teleport.comps.0.useLabel>読む</SpellOf_Teleport.comps.0.useLabel>
+  <SpellOf_Teleport.comps.1.useLabel>読む</SpellOf_Teleport.comps.1.useLabel>
+  <SpellOf_Teleport.description>魔術師に、秘術の次元を介してエネルギーを操り、高速移動用のポータルを開く術を伝授する。</SpellOf_Teleport.description>
+  <SpellOf_Teleport.label>汎用魔法：テレポート</SpellOf_Teleport.label>
+  <SpellOf_TransferMana.comps.0.useLabel>読む</SpellOf_TransferMana.comps.0.useLabel>
+  <SpellOf_TransferMana.comps.1.useLabel>読む</SpellOf_TransferMana.comps.1.useLabel>
+  <SpellOf_TransferMana.description>魔術師に、他のメイジへマナを分け与える術を伝授する。メイジではない対象に純粋なマナを注ぎ込んだ場合、その身体能力が一時的に強化される。</SpellOf_TransferMana.description>
+  <SpellOf_TransferMana.label>汎用魔法：トランスファーマナ</SpellOf_TransferMana.label>
+  <SpellOf_WetGround.comps.0.useLabel>読む</SpellOf_WetGround.comps.0.useLabel>
+  <SpellOf_WetGround.comps.1.useLabel>読む</SpellOf_WetGround.comps.1.useLabel>
+  <SpellOf_WetGround.description>アイスメイジに、大地へ水分と養分を注ぎ込み、砂地を耕作可能な土壌へと変える術を伝授する。</SpellOf_WetGround.description>
+  <SpellOf_WetGround.label>氷魔法：土壌保湿</SpellOf_WetGround.label>
+  <TM_60mmMortar_Base.description>60mm迫撃砲は個人で携行・展開できる間接照準火器システムである。システム自体の重量があるため、砲弾は通常分担して運搬される。本来は間接射撃用の兵器であり、直接照準で撃とうとするのは素人だけだ――命中精度が低いだけでなく、射手を危険に晒すことになる。
+
+砲身の耐圧容量と発射薬の制限から、据え置き型の迫撃砲に比べると射程と火力は限定的である。</TM_60mmMortar_Base.description>
+  <TM_60mmMortar_Base.label>60mm迫撃砲身</TM_60mmMortar_Base.label>
+  <TM_AcademySeal.description>結界に守られた扉。中へ入るには入植者を割り当てて封印を解読させる必要がある。作業を中断しても進捗は保存される。この扉および周囲の結界壁は破壊できない。扉の向こうの物資や敵が再補充されることはない。</TM_AcademySeal.description>
+  <TM_AcademySeal.label>封印された学院の扉</TM_AcademySeal.label>
+  <TM_AcademyWardWall.description>学院の結界によって保護された構造壁。付与された魔術により解体も破壊も受け付けない。探索を進めるには封印された扉を解読すること。</TM_AcademyWardWall.description>
+  <TM_AcademyWardWall.label>学院の結界壁</TM_AcademyWardWall.label>
+  <TM_ActiveLightPod.label>光のポッド</TM_ActiveLightPod.label>
+  <TM_Arcalleum.description>スチール、ヒスイ、シルバー、そしてマジサイトから成る金属合金。独自の組成によって神秘的な特性を帯びており、高い弾性を備えるとともに、内部を通過するあらゆる魔力エネルギーを共鳴・反響させる。その優れた弾性ゆえに打撃防御には最適だが、刃物類の武器素材としてはやや不向きである。アルカレウムの精錬は難しく、すべての原料を融解させて結合できる特殊な鍛冶炉を必要とする。
+
+アルカレウムはその高い防御性能だけでなく、あらゆるアビリティのクールダウンを無効化する力ゆえに戦士とメイジの双方から重宝されている。着用しているアルカレウム装備1kgにつき、アビリティ使用後にクールダウンが即座に解消される確率が1%上昇する（最大50%）。</TM_Arcalleum.description>
+  <TM_Arcalleum.label>アルカレウム</TM_Arcalleum.label>
+  <TM_Arcalleum.stuffProps.stuffAdjective>アルカレウム製</TM_Arcalleum.stuffProps.stuffAdjective>
+  <TM_ArcaneBarrier.description>凝固させた秘術の力で形成された通行不能の障壁。遮蔽物として身を守るほか、敵の進路を塞ぐ壁として機能する。</TM_ArcaneBarrier.description>
+  <TM_ArcaneBarrier.label>秘術の障壁</TM_ArcaneBarrier.label>
+  <TM_ArcaneCapacitor.description>魔導キャパシタは、メイジが後から引き出せる位置エネルギーの形でマナを蓄える装置である。魔法作業に割り当てられたメイジは、自身のマナが最大値の90%を超えている場合に限り、設定された充填率に達するまでキャパシタへマナを充填する。
+
+範囲内にいる非徴兵状態のポーンに対し、キャパシタ側のマナ比率がそのメイジの250%を超えている場合にマナを放電・供給する。徴兵中のメイジは、キャパシタが空になるか自身のマナが90%以上に達するまで強制的にマナを引き出す。
+
+放電の過程で一部のマナは失われる。
+変換効率: 71%</TM_ArcaneCapacitor.description>
+  <TM_ArcaneCapacitor.label>魔導キャパシタ</TM_ArcaneCapacitor.label>
+  <TM_ArrowStorm.label>アローストーム</TM_ArrowStorm.label>
+  <TM_Artifact_BracersOfDefense.description>硬化素材で鍛えられた篭手。着用者は物理攻撃を受け止めることができる。ブロック率40%。
+
+エンチャント:
+秘術耐性 10%</TM_Artifact_BracersOfDefense.description>
+  <TM_Artifact_BracersOfDefense.label>守護の篭手</TM_Artifact_BracersOfDefense.label>
+  <TM_Artifact_BracersOfDeflection.description>感応素材で鍛えられた篭手。着用者は攻撃を受け止め、飛来する弾丸を弾き返すことができる。ブロック率30%。受け止めたすべての攻撃は8セル以内の敵へと跳ね返される。
+
+エンチャント:
+秘術耐性 10%</TM_Artifact_BracersOfDeflection.description>
+  <TM_Artifact_BracersOfDeflection.label>偏向の篭手</TM_Artifact_BracersOfDeflection.label>
+  <TM_Artifact_BracersOfThePacifist.description>薄い布に革を巻いただけの質素な篭手に見えるが、その飾り気のない外観の裏には驚異的な魔力が秘められている。暴力を拒絶したポーンのみが着用できる。
+
+エンチャント:
+最大エネルギー +40%
+エネルギー回復速度 +40%
+秘術耐性 +50%
+秘術回復 - マナ衰弱からの回復時間を短縮する</TM_Artifact_BracersOfThePacifist.description>
+  <TM_Artifact_BracersOfThePacifist.label>平和主義者の篭手</TM_Artifact_BracersOfThePacifist.label>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>{0_label}を使用</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.description>ポーンの武術または秘術の才を抽出し、純粋なエッセンスへと変換できる神秘的な欠片。使用すると欠片は砕け散る。
+
+*注記: このアイテムはポーンのクラスおよび関連するすべてのアビリティ・スキルを完全に除去する。抽出を終えたポーンは別のクラスを新たに習得できるようになる。</TM_Artifact_ClassExtraction.description>
+  <TM_Artifact_ClassExtraction.label>魂抽出の欠片</TM_Artifact_ClassExtraction.label>
+  <TM_Artifact_ClassExtraction.li.useLabel>魂抽出の欠片を使用</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_Gold.description>黄金の精髄を宿してエンチャントされた指輪。着用者の交渉能力を高める。</TM_Artifact_Gold.description>
+  <TM_Artifact_Gold.label>権威の指輪</TM_Artifact_Gold.label>
+  <TM_Artifact_Granite.description>花崗岩の精髄を宿してエンチャントされた指輪。着用者の運搬能力と指先の器用さ（操作能力）を高める。</TM_Artifact_Granite.description>
+  <TM_Artifact_Granite.label>労役の指輪</TM_Artifact_Granite.label>
+  <TM_Artifact_Iron.description>鉄の精髄を宿してエンチャントされたペンダント。魔力によって着用者の防御力を高める。</TM_Artifact_Iron.description>
+  <TM_Artifact_Iron.label>下級守護のアミュレット</TM_Artifact_Iron.label>
+  <TM_Artifact_Jade.description>ヒスイの精髄を宿してエンチャントされた指輪。着用者がマナ衰弱から回復する速度を高める。</TM_Artifact_Jade.description>
+  <TM_Artifact_Jade.label>秘術回復の指輪</TM_Artifact_Jade.label>
+  <TM_Artifact_Limestone.description>石灰岩の精髄を宿してエンチャントされたペンダント。着用者の視力を高め、暗所でも見通せるようにする。淡く柔らかな光を放つ。</TM_Artifact_Limestone.description>
+  <TM_Artifact_Limestone.label>猫目のペンダント</TM_Artifact_Limestone.label>
+  <TM_Artifact_Magicyte.description>マジサイトの精髄を宿してエンチャントされた指輪。着用者の学習速度を高める。</TM_Artifact_Magicyte.description>
+  <TM_Artifact_Magicyte.label>知識の指輪</TM_Artifact_Magicyte.label>
+  <TM_Artifact_Marble.description>大理石の精髄を宿してエンチャントされたペンダント。着用者の精神状態を安定させて心の錨となり、時折精神崩壊から立ち直らせる。</TM_Artifact_Marble.description>
+  <TM_Artifact_Marble.label>精神守護のペンダント</TM_Artifact_Marble.label>
+  <TM_Artifact_Medicine.description>着用者の健康を増進させる護符。病気への免疫獲得速度を高め、傷の治癒を早める。</TM_Artifact_Medicine.description>
+  <TM_Artifact_Medicine.label>健康の護符</TM_Artifact_Medicine.label>
+  <TM_Artifact_NecroticOrb.description>アンデッドの維持に必要な死霊エネルギーを増幅するアーティファクト。死霊の宝珠は蓄電池のように機能し、アンデッドを維持しているポーンが装備すると、それ自体が1体のアンデッドであるかのようにネクロマンサーからエネルギーを吸収する一方で、アンデッド全体の維持コストを25%軽減する。ネクロマンサーからエネルギーを供給できなくなると、蓄えたエネルギーを放出してアンデッドを維持する。
+
+1人のポーンが装備できる宝珠は1つのみであり、アンデッドを維持しているポーンが装備したときにのみ効果を発揮する。</TM_Artifact_NecroticOrb.description>
+  <TM_Artifact_NecroticOrb.label>死霊の宝珠</TM_Artifact_NecroticOrb.label>
+  <TM_Artifact_OrbOfConviction.description>『裏切り者の装身具』『狂気の宝珠』『精神泥棒』の異名でも知られる、強力かつ危険なアーティファクト。術者の信念と魔力を注ぎ込むことで、その意志を他者へと強制的に植え付けることができる。
+
+成功すると対象は即座に術者の派閥へ加わるが、精神ショック状態に陥る。
+
+このアーティファクトの力を御せるのは最も強大なメイジに限られ、それでも重い代償を伴う。呪文を発動すると宝珠は内破して消滅するため、一度しか使用できない。</TM_Artifact_OrbOfConviction.description>
+  <TM_Artifact_OrbOfConviction.label>確信の宝珠</TM_Artifact_OrbOfConviction.label>
+  <TM_Artifact_OrbOfEternal.comps.1.useLabel>永遠の宝珠を使用</TM_Artifact_OrbOfEternal.comps.1.useLabel>
+  <TM_Artifact_OrbOfEternal.description>傷を癒やし、失われた四肢を再生し、病を根治するために調合された使い切りの魔力結晶。治癒エネルギーはその時点で対象を蝕んでいる最も深刻な健康状態1つを見極めて完治させる。
+
+『永遠の宝珠』は古来よりメイジや支配者、特権階級が延命のために用いてきた。製法が厳重な秘匿に包まれていることもあり、極めて希少で高価な秘宝である。</TM_Artifact_OrbOfEternal.description>
+  <TM_Artifact_OrbOfEternal.label>永遠の宝珠</TM_Artifact_OrbOfEternal.label>
+  <TM_Artifact_OrbOfEternal.li.useLabel>永遠の宝珠を起動</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_Artifact_OrbOfSouls.description>『魂の宝珠』は強力かつ危険なアーティファクトである。外部からの魔力供給を必要とせず、特性を持つポーンから魂そのものを抜き取ることができる。
+
+成功すると対象のすべての特性を吸収し、対象は吸収された特性を失う。この儀式はほぼ確実に死をもたらす。
+
+満たされた『魂の宝珠』を使用すると、吸収した特性を別の人型ポーンへと移し替えることができる。</TM_Artifact_OrbOfSouls.description>
+  <TM_Artifact_OrbOfSouls.label>魂の宝珠（空）</TM_Artifact_OrbOfSouls.label>
+  <TM_Artifact_OrbOfSouls_Full.description>『魂の宝珠』は強力かつ危険なアーティファクトである。この宝珠にはすでに特性が封じられており、別の人型ポーンへその特性を注入することができる。
+
+相反する特性は対象ポーンへ移植されない。対象ポーンがすでに7つを超える特性を持っている場合、75%の確率で既存の特性のうちランダムな1つが注入される特性へと置き換わる。
+
+特性を解き放つと宝珠は内破して消滅する。</TM_Artifact_OrbOfSouls_Full.description>
+  <TM_Artifact_OrbOfSouls_Full.label>魂の宝珠（充填済）</TM_Artifact_OrbOfSouls_Full.label>
+  <TM_Artifact_RingOfBlood.description>漆黒の石が嵌め込まれた指輪。その表面の下では深紅と黒の奔流が渦巻いている。かつて古の吸血鬼が血液の貯蔵量を増やすために生み出した指輪であり、ブラッドメイジが血魔術の力を蓄える器として利用できる。
+
+『鮮血の指輪』の力は着用者の武名に応じて高まり、人間をダウンさせるか討ち取るたびに成長していく。</TM_Artifact_RingOfBlood.description>
+  <TM_Artifact_RingOfBlood.label>鮮血の指輪</TM_Artifact_RingOfBlood.label>
+  <TM_Artifact_RingOfEternalBlue.description>柔らかな蒼い光で脈動しているかのような指輪。精神感応性を高めると同時に、着用者の精神感応性に呼応して共鳴する。
+
+『久遠なる蒼の指輪』はサイオニックの精神感応性に比例して最大サイオニックエネルギーを増加させる。</TM_Artifact_RingOfEternalBlue.description>
+  <TM_Artifact_RingOfEternalBlue.label>久遠なる蒼の指輪</TM_Artifact_RingOfEternalBlue.label>
+  <TM_Artifact_RingOfKeenIntellect.description>思考を拡張し知性の切れ味を研ぎ澄ますが、引き換えに精神的な緊張を高める指輪。
+
+エンチャント:
+獲得経験値 +25%</TM_Artifact_RingOfKeenIntellect.description>
+  <TM_Artifact_RingOfKeenIntellect.label>鋭敏なる知性の指輪</TM_Artifact_RingOfKeenIntellect.label>
+  <TM_Artifact_RingOfMalice.description>暗いオーラを放ち、触れれば常に氷のように冷たい指輪。『悪意の指輪』はデスナイトの待機時および最大の憎悪値を引き上げる。
+
+『悪意の指輪』の力は着用者の武名に応じて高まり、傷を受けるか敵に傷を負わせるたびに成長していく。</TM_Artifact_RingOfMalice.description>
+  <TM_Artifact_RingOfMalice.label>悪意の指輪</TM_Artifact_RingOfMalice.label>
+  <TM_Artifact_Sandstone.description>砂岩の精髄を宿してエンチャントされたペンダント。着用者の休息の質を高め、傍らを通りかかった者に眠りを妨げられなくなる。</TM_Artifact_Sandstone.description>
+  <TM_Artifact_Sandstone.label>安息の護符</TM_Artifact_Sandstone.label>
+  <TM_Artifact_Silver.description>白銀の精髄を宿してエンチャントされたペンダント。クイックシルバー（水銀）のペンダントとして知られるこの高価な秘宝は、着用者に優れた敏捷性を授けると伝えられる。</TM_Artifact_Silver.description>
+  <TM_Artifact_Silver.label>水銀のペンダント</TM_Artifact_Silver.label>
+  <TM_Artifact_Slate.description>粘板岩の精髄を宿してエンチャントされたペンダント。着用しているすべての装備品の耐久値を少しずつ回復させる。</TM_Artifact_Slate.description>
+  <TM_Artifact_Slate.label>修復のペンダント</TM_Artifact_Slate.label>
+  <TM_Artifact_Steel.description>スチールの精髄を宿してエンチャントされたペンダント。魔力によって着用者の防御力を高める。</TM_Artifact_Steel.description>
+  <TM_Artifact_Steel.label>守護のアミュレット</TM_Artifact_Steel.label>
+  <TM_Artifact_Wood.description>木の精髄を宿してエンチャントされた指輪。着用者は地形による移動速度低下を受けなくなり、キャラバン移動中の食料採集能力が向上する。</TM_Artifact_Wood.description>
+  <TM_Artifact_Wood.label>開拓者の指輪</TM_Artifact_Wood.label>
+  <TM_BlazingPowerStaff.description>使い手と精神的に同調し、収束させたエネルギーで閃光弾の奔流を放ったり、飛来する弾丸を弾く硬化障壁を身の回りに展開したりできる杖。メイジが手にすれば魔法に絶大な強化をもたらすが、魔力を持たない凡人の手にあっては単なる打撃武器に過ぎない。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +20
+エネルギー回復速度: +10%
+ダメージ補正: +40%</TM_BlazingPowerStaff.description>
+  <TM_BlazingPowerStaff.label>閃光の力の杖</TM_BlazingPowerStaff.label>
+  <TM_BlazingPowerStaff.tools.0.label>柄</TM_BlazingPowerStaff.tools.0.label>
+  <TM_BlazingPowerStaff.tools.1.label>杖頭</TM_BlazingPowerStaff.tools.1.label>
+  <TM_BlazingPowerStaff.verbs.0.label>閃光の力の杖</TM_BlazingPowerStaff.verbs.0.label>
+  <TM_Blizzard_Large.label>ブリザード（大）</TM_Blizzard_Large.label>
+  <TM_Blizzard_Small.label>ブリザード（小）</TM_Blizzard_Small.label>
+  <TM_Blizzard_Tiny.label>ブリザード（極小）</TM_Blizzard_Tiny.label>
+  <TM_CastScroll_Blink.description>使い切りの呪文発動用巻物。ポーンの所持品から使用すると、射線を必要とせず20セル以内の空いている歩行可能セルへ使用者を瞬時に転移させる。詠唱時間1秒、スタック共有クールダウン2秒。発動成功時に1枚消費される。誰でも使用でき、マナや呪文の習得は不要。ブリンクを習得する効果はなく、魔法スキルによる威力補正も受けない。</TM_CastScroll_Blink.description>
+  <TM_CastScroll_Blink.label>発動の巻物：ブリンク</TM_CastScroll_Blink.label>
+  <TM_CastScroll_CureDisease.description>感染症、インフルエンザ、ペスト、マラリア、眠り病、回虫、筋肉寄生虫、食中毒、または殺人鬼化症（スカリア）のうち1つを除去する。その他の症状には影響しない。射程: 12セル（要射線）。準備時間: 2秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_CureDisease.description>
+  <TM_CastScroll_CureDisease.label>発動の巻物：疾病治癒</TM_CastScroll_CureDisease.label>
+  <TM_CastScroll_Fireball.description>使い切りの呪文発動用巻物。ポーンの所持品から使用すると、最大24セル先へ半径1.9セルに18の火炎ダメージを与える固定威力のファイアボールを放つ。詠唱時間1秒、スタック共有クールダウン2秒。発動成功時に1枚消費される。誰でも使用でき、マナや呪文の習得は不要。ファイアボールを習得する効果はなく、魔法スキルによる威力補正も受けない。</TM_CastScroll_Fireball.description>
+  <TM_CastScroll_Fireball.label>発動の巻物：ファイアボール</TM_CastScroll_Fireball.label>
+  <TM_CastScroll_Heal.description>使い切りの呪文発動用巻物。ポーンの所持品から使用すると、異なる部位にある自然治癒可能な傷を最大3箇所まで癒やし、それぞれHPを8回復する。射程: 12セル。詠唱時間0.3秒、スタック共有クールダウン2秒。敵対的な対象、アンデッド、メカノイドは治療できない。発動成功時に1枚消費される。誰でも使用でき、マナや呪文の習得は不要。ヒールを習得する効果はなく、魔法スキルによる威力補正も受けない。</TM_CastScroll_Heal.description>
+  <TM_CastScroll_Heal.label>発動の巻物：ヒール</TM_CastScroll_Heal.label>
+  <TM_CastScroll_Lightning.description>最初に命中した対象へ18の電撃ダメージを与える雷弾を放つ。発射した時点で外れた場合も1回分消費される。射程: 24セル（要射線）。準備時間: 1秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Lightning.description>
+  <TM_CastScroll_Lightning.label>発動の巻物：ライトニング</TM_CastScroll_Lightning.label>
+  <TM_CastScroll_Portal.description>1日間持続する一対の連結された仮設ポータルを生成する。空いている入口セル、読み込み済みマップ、および空いている出口セルを順に選択すること。いずれかのポータルを右クリックすると移動できる。カメラの自動切り替えは行われず、新規マップの生成もできない。キャンセル時は消費されない。射程: 12セル（要射線）。準備時間: 3秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Portal.description>
+  <TM_CastScroll_Portal.label>発動の巻物：ポータル</TM_CastScroll_Portal.label>
+  <TM_CastScroll_Purify.description>古傷（傷跡）、喘息、腰痛、虚弱、白内障、難聴、動脈硬化、またはルシフェリウム以外の薬物依存症のうち1つを除去する。欠損部位の再生やその他の任意の症状の治療は行えない。射程: 12セル（要射線）。準備時間: 3秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Purify.description>
+  <TM_CastScroll_Purify.label>発動の巻物：ピュリファイ</TM_CastScroll_Purify.label>
+  <TM_CastScroll_Regeneration.description>20秒間にわたり2秒ごとに自然治癒可能な傷1箇所を最大5ずつ回復する（合計最大50）。欠損部位の再生や古傷の治療は行えず、効果は重複しない。射程: 12セル（要射線）。準備時間: 1.5秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Regeneration.description>
+  <TM_CastScroll_Regeneration.label>発動の巻物：リジェネレイト</TM_CastScroll_Regeneration.label>
+  <TM_CastScroll_Resurrection.description>30秒間中断されずに詠唱を完了すると、非敵対的な有機生命体の新鮮な死体1体を蘇生する（通常の蘇生副作用を伴う）。腐敗した死体、アンデッド、メカノイドには効果がない。蘇生が確定した時点でのみ巻物が消費される。射程: 8セル（要射線）。準備時間: 30秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Resurrection.description>
+  <TM_CastScroll_Resurrection.label>発動の巻物：リザレクション</TM_CastScroll_Resurrection.label>
+  <TM_CastScroll_Soothe.description>1日間、心情に+6のボーナスを付与する。効果中は重複せず、再付与による時間更新も行えない。心情ゲージを持つ生存中の友好的ポーンが対象。射程: 12セル（要射線）。準備時間: 1秒、クールダウン: 2秒。所持品から使用する。発動成功ごとに1枚消費。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_CastScroll_Soothe.description>
+  <TM_CastScroll_Soothe.label>発動の巻物：鎮静</TM_CastScroll_Soothe.label>
+  <TM_CombatManual.description>多彩な戦闘技術を解説した教範。</TM_CombatManual.description>
+  <TM_CombatManual.label>戦闘教範</TM_CombatManual.label>
+  <TM_Cooler.description>氷の次元界へ接続された次元口。密閉された空間を冷却するために利用できる。</TM_Cooler.description>
+  <TM_Cooler.label>魔導クーラー</TM_Cooler.label>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>破砕</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_Decimation.description>打ち据えたあらゆる物質の結合そのものを引き裂くほど強力なエンチャントが施された両手メイス。継ぎ目のない単一の金属塊から鍛え出されたような造りで、簡素な革巻きの柄を備える。表面を覆う緻密なルーン彫刻はどこか繊細な印象すら与えるが、一度手に取れば圧倒的な重量感にもかかわらず完璧な重心と確かな操作性を備えた名品であることがわかる。一撃ごとに対象へ脆弱化を付与する確率があり、後続の攻撃による被ダメージを増加させる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +40
+秘術耐性: +40%
+ダメージ補正: +30%
+命中時に脆弱化付与 (50%)</TM_Decimation.description>
+  <TM_Decimation.label>デシメーション</TM_Decimation.label>
+  <TM_Decimation.li.enchantedAction.actionLabel>破砕</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_Decimation.tools.0.label>柄</TM_Decimation.tools.0.label>
+  <TM_Decimation.tools.1.label>打撃部</TM_Decimation.tools.1.label>
+  <TM_DefenderStaff.description>古の設計に基づき作られ、確かな叡智のオーラを宿す杖。霊界と繋がることで使い手が祖霊と交信できるようにし、その力を物理的な障壁として顕現させる。障壁の展開に必要なエネルギーは精霊自身が負担するため使い手のエネルギーを消費しないが、一度呼び出した後は精霊が休息するための時間が必要となる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +30
+エネルギー回復速度: +20%
+秘術耐性: +20%
+
+付与アビリティ: 秘術の障壁</TM_DefenderStaff.description>
+  <TM_DefenderStaff.label>守護者の杖</TM_DefenderStaff.label>
+  <TM_DefenderStaff.tools.0.label>柄</TM_DefenderStaff.tools.0.label>
+  <TM_DefenderStaff.tools.1.label>杖頭</TM_DefenderStaff.tools.1.label>
+  <TM_DefenderStaff.verbs.0.label>守護者の杖</TM_DefenderStaff.verbs.0.label>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>猛毒</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.description>ナイトシェイドの猛毒を流し込む恐るべき短剣。『デーモンファング』は軽量で素早い連撃を繰り出せ、鍛造に用いた素材の特性を色濃く反映する。他の最上位武器に比べると基礎攻撃力は控えめだが、その特殊な製法ゆえに強力なエンチャントを複数宿しており、使い手の技量を大きく引き上げる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+エネルギー消費: -10%
+クールダウン: -15%
+ダメージ補正: +25%
+命中時にナイトシェイド毒付与 (20%)</TM_DemonFang.description>
+  <TM_DemonFang.label>デーモンファング</TM_DemonFang.label>
+  <TM_DemonFang.li.enchantedAction.actionLabel>猛毒</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonFang.tools.0.label>切っ先</TM_DemonFang.tools.0.label>
+  <TM_DemonFang.tools.1.label>刃</TM_DemonFang.tools.1.label>
+  <TM_DemonR.description>地獄の深淵から解き放たれた悪魔。行く手に立ち塞がるあらゆる存在に容赦なき悪意を叩きつける。対話も服従も一切通用しない――滅ぼすか、滅ぼされるかだ。</TM_DemonR.description>
+  <TM_DemonR.label>デーモン</TM_DemonR.label>
+  <TM_DemonR.meatLabel>悪魔の肉</TM_DemonR.meatLabel>
+  <TM_DemonR.race.meatLabel>悪魔の肉</TM_DemonR.race.meatLabel>
+  <TM_DemonR.tools.0.label>左鉤爪</TM_DemonR.tools.0.label>
+  <TM_DemonR.tools.1.label>右鉤爪</TM_DemonR.tools.1.label>
+  <TM_DemonR.tools.2.label>蹄</TM_DemonR.tools.2.label>
+  <TM_Demonhide.description>悪魔の皮。微細な多孔質構造を持つ驚異的に強靭な素材で、大半の非金属素材を凌ぐ熱拡散性と衝撃吸収性を発揮する。悪魔の血が持つ魔法耐性を一部受け継いでおり、デーモンハイドに刻まれたエンチャントは自然に増幅される。欠点は2つだけだ――悪魔の死骸からしか剥ぎ取れないため極めて希少かつ高価であること、そして断熱材としてはまったく役に立たないことである。</TM_Demonhide.description>
+  <TM_Demonhide.label>デーモンハイド</TM_Demonhide.label>
+  <TM_Demonhide.stuffProps.stuffAdjective>デーモンハイド製</TM_Demonhide.stuffProps.stuffAdjective>
+  <TM_Demonscale.description>悪魔の体から剥がし取られた鱗。軽量でありながらあらゆる攻撃に対して万能の防御力を発揮する。魔法に対する天然の障壁として優れるほか、熱と炎を極めて強力に遮断するため、デーモンスケイルの防具で十分に身を固めた戦士は極限の業火を除くほとんどの炎を無効化できるほどである。また製錬して金属として扱うこともでき、鍛え上げた刃物武器は抜群の切れ味を誇る。デーモンスケイル製の装備に刻まれたエンチャントは自然に増幅される。</TM_Demonscale.description>
+  <TM_Demonscale.label>デーモンスケイル</TM_Demonscale.label>
+  <TM_Demonscale.stuffProps.stuffAdjective>デーモンスケイル製</TM_Demonscale.stuffProps.stuffAdjective>
+  <TM_DimensionalManaPocket.description>次元マナポケットは膨大な量のマナを貯蔵でき、広範囲への分配能力を持つが、必要なときにマナを再分配する速度では魔導キャパシタに劣る。
+
+魔法作業に割り当てられたメイジは、自身のマナが最大値の90%を超えている場合に限り、設定された充填率に達するまで次元ポケットへマナを蓄える。
+
+範囲内にいる非徴兵状態のポーンのマナが40%未満のとき、または徴兵中のメイジのマナが80%未満のときにマナを放電・供給する。
+
+充填と放電の双方の過程で一部のマナが失われる。
+変換効率: 80%</TM_DimensionalManaPocket.description>
+  <TM_DimensionalManaPocket.label>次元マナポケット</TM_DimensionalManaPocket.label>
+  <TM_Dire_WolfR.description>大群を成して北方の大地を駆け巡り、人間もメガテリウムも恐れぬ巨狼。剃刀のように鋭い牙と鋼線のごとき剛毛を備えた獰猛な捕食者であり、既知のいかなる猛獣にも劣らぬ凶暴さを誇る。神話や伝承にたびたび登場し、秘術の力と独自の繋がりを持つと言い伝えられている。</TM_Dire_WolfR.description>
+  <TM_Dire_WolfR.label>ダイアウルフ</TM_Dire_WolfR.label>
+  <TM_Dire_WolfR.meatLabel>オオカミの肉</TM_Dire_WolfR.meatLabel>
+  <TM_Dire_WolfR.race.meatLabel>オオカミの肉</TM_Dire_WolfR.race.meatLabel>
+  <TM_Dire_WolfR.tools.0.label>左爪</TM_Dire_WolfR.tools.0.label>
+  <TM_Dire_WolfR.tools.1.label>右爪</TM_Dire_WolfR.tools.1.label>
+  <TM_Dire_WolfR.tools.3.label>頭</TM_Dire_WolfR.tools.3.label>
+  <TM_DiscipleHood.description>修道者が歩む道において深い意味を持つ印章と紋様が縫い取られた、聖なる意匠のフード。一針ごとに乗り越えた試練と得た叡智、そして高次の理解へと続く旅路が刻まれている。物理的な覆いとしてだけでなく形而上の障壁としても機能し、世俗の雑念や惑わしから門弟の心を守る。
+
+『門弟のフード』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +25%
+エネルギー回復速度: +5%
+エネルギー消費: -5%
+クラス経験値獲得量: +10%
+秘術耐性: +15%</TM_DiscipleHood.description>
+  <TM_DiscipleHood.label>門弟のフード</TM_DiscipleHood.label>
+  <TM_DiscipleRobe.description>熱心な門弟の制服。あらゆる事態に備えられるよう大小さまざまなポケットやポーチ、ストラップが組み合わされている。このローブの着用者は防護性と適応力を何より重んじる。
+
+『門弟のローブ』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +20%
+エネルギー回復速度: +5%
+エネルギー消費: -5%
+クラス経験値獲得量: +10%
+秘術耐性: +30%</TM_DiscipleRobe.description>
+  <TM_DiscipleRobe.label>門弟のローブ</TM_DiscipleRobe.label>
+  <TM_DragonSlayer.description>精緻な装甲メッシュの上に幾重もの装甲板を重ね合わせた、鍛冶技術と堅牢性の結晶とも呼ぶべき無双の鎧。煌めくリベットと鋭角的な縁取りは、恐れを知らぬ戦士を包む霊炎のような紋様を描き出す。死線の坩堝で鍛え上げられた『ドラゴンスレイヤーの板金鎧』は、空を覆う鱗の暴君や大地を蹂躙する機械の怪物に立ち向かう不屈の象徴である。魔力を宿した装甲は導きの光のごとき威光を放ち、炎と牙の只中にあっても着用者を勝利へと導く。
+
+『ドラゴンスレイヤーの板金鎧』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +30
+エネルギー回復速度: +20%
+クールダウン: -20%
+エネルギー消費: -20%
+秘術耐性: +30%
+アビリティ威力: +30%</TM_DragonSlayer.description>
+  <TM_DragonSlayer.label>ドラゴンスレイヤーの板金鎧</TM_DragonSlayer.label>
+  <TM_DreamcatcherBuckskin.description>動物の形見で飾られ、神秘的な霊気が染み込んだ革接ぎの鹿革装束。主に部族の霊的指導者が身にまとい、自然と精霊を結ぶ夢幻の絆を象徴する。
+
+神秘術師はこの装束の象徴性からさらなる力を引き出す:
+最大エネルギー: +40
+クラス経験値獲得量: +30%
+秘術耐性: +25%</TM_DreamcatcherBuckskin.description>
+  <TM_DreamcatcherBuckskin.label>ドリームキャッチャーの鹿革衣</TM_DreamcatcherBuckskin.label>
+  <TM_DreamcatcherCoronet.description>獣革を縫い合わせた頭飾りの上に堂々たる枝角の冠を戴いた被り物。部族の霊的指導者たる証であり、素質ある者がこの装束をまとえば守護霊獣の目を通して自然界を見通せるようになると伝えられる。
+
+神秘術師はこの装束の象徴性からさらなる力を引き出す:
+最大エネルギー: +25
+クラス経験値獲得量: +20%
+秘術耐性: +20%</TM_DreamcatcherCoronet.description>
+  <TM_DreamcatcherCoronet.label>ドリームキャッチャーの角冠</TM_DreamcatcherCoronet.label>
+  <TM_EStone_arcaneDmg.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると攻撃の威力を増幅し、与ダメージを8%増加させる。</TM_EStone_arcaneDmg.description>
+  <TM_EStone_arcaneDmg.label>威力の秘術宝玉</TM_EStone_arcaneDmg.label>
+  <TM_EStone_arcaneDmg.stuffProps.stuffAdjective>威力の秘術宝玉</TM_EStone_arcaneDmg.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneDmg_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると攻撃の威力を増幅し、与ダメージを12%増加させる。</TM_EStone_arcaneDmg_major.description>
+  <TM_EStone_arcaneDmg_major.label>威力の秘術大宝玉</TM_EStone_arcaneDmg_major.label>
+  <TM_EStone_arcaneDmg_major.stuffProps.stuffAdjective>威力の秘術大宝玉</TM_EStone_arcaneDmg_major.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneDmg_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると攻撃の威力を増幅し、与ダメージを4%増加させる。</TM_EStone_arcaneDmg_minor.description>
+  <TM_EStone_arcaneDmg_minor.label>威力の秘術小宝玉</TM_EStone_arcaneDmg_minor.label>
+  <TM_EStone_arcaneDmg_minor.stuffProps.stuffAdjective>威力の秘術小宝玉</TM_EStone_arcaneDmg_minor.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると秘術エネルギーを退ける障壁を生み出し、秘術由来の被ダメージを20%軽減する。</TM_EStone_arcaneRes.description>
+  <TM_EStone_arcaneRes.label>耐性の秘術宝玉</TM_EStone_arcaneRes.label>
+  <TM_EStone_arcaneRes.stuffProps.stuffAdjective>耐性の秘術宝玉</TM_EStone_arcaneRes.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると秘術エネルギーを退ける障壁を生み出し、秘術由来の被ダメージを30%軽減する。</TM_EStone_arcaneRes_major.description>
+  <TM_EStone_arcaneRes_major.label>耐性の秘術大宝玉</TM_EStone_arcaneRes_major.label>
+  <TM_EStone_arcaneRes_major.stuffProps.stuffAdjective>耐性の秘術大宝玉</TM_EStone_arcaneRes_major.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると秘術エネルギーを退ける障壁を生み出し、秘術由来の被ダメージを10%軽減する。</TM_EStone_arcaneRes_minor.description>
+  <TM_EStone_arcaneRes_minor.label>耐性の秘術小宝玉</TM_EStone_arcaneRes_minor.label>
+  <TM_EStone_arcaneRes_minor.stuffProps.stuffAdjective>耐性の秘術小宝玉</TM_EStone_arcaneRes_minor.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆるアビリティのクールダウン時間を5%短縮する。</TM_EStone_coolDown.description>
+  <TM_EStone_coolDown.label>加速の秘術宝玉</TM_EStone_coolDown.label>
+  <TM_EStone_coolDown.stuffProps.stuffAdjective>加速の秘術宝玉</TM_EStone_coolDown.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆるアビリティのクールダウン時間を7%短縮する。</TM_EStone_coolDown_major.description>
+  <TM_EStone_coolDown_major.label>加速の秘術大宝玉</TM_EStone_coolDown_major.label>
+  <TM_EStone_coolDown_major.stuffProps.stuffAdjective>加速の秘術大宝玉</TM_EStone_coolDown_major.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆるアビリティのクールダウン時間を3%短縮する。</TM_EStone_coolDown_minor.description>
+  <TM_EStone_coolDown_minor.label>加速の秘術小宝玉</TM_EStone_coolDown_minor.label>
+  <TM_EStone_coolDown_minor.stuffProps.stuffAdjective>加速の秘術小宝玉</TM_EStone_coolDown_minor.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP.description>メイジが装備品に魔力を付与するために用いる魔法石。石の奥を覗き込むと、底なしの井戸を見下ろしているかのような奇妙な眩暈を覚える。装備に魔力の器を宿らせ、着用したメイジや戦士の最大エネルギーを10%増加させる。</TM_EStone_maxMP.description>
+  <TM_EStone_maxMP.label>貯蔵の秘術宝玉</TM_EStone_maxMP.label>
+  <TM_EStone_maxMP.stuffProps.stuffAdjective>貯蔵の秘術宝玉</TM_EStone_maxMP.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP_major.description>メイジが装備品に魔力を付与するために用いる魔法石。石の奥を覗き込むと、底なしの井戸を見下ろしているかのような奇妙な眩暈を覚える。装備に魔力の器を宿らせ、着用したメイジや戦士の最大エネルギーを15%増加させる。</TM_EStone_maxMP_major.description>
+  <TM_EStone_maxMP_major.label>貯蔵の秘術大宝玉</TM_EStone_maxMP_major.label>
+  <TM_EStone_maxMP_major.stuffProps.stuffAdjective>貯蔵の秘術大宝玉</TM_EStone_maxMP_major.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。石の奥を覗き込むと、底なしの井戸を見下ろしているかのような奇妙な眩暈を覚える。装備に魔力の器を宿らせ、着用したメイジや戦士の最大エネルギーを5%増加させる。</TM_EStone_maxMP_minor.description>
+  <TM_EStone_maxMP_minor.label>貯蔵の秘術小宝玉</TM_EStone_maxMP_minor.label>
+  <TM_EStone_maxMP_minor.stuffProps.stuffAdjective>貯蔵の秘術小宝玉</TM_EStone_maxMP_minor.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆる呪文やアビリティのエネルギー消費を5%軽減する。</TM_EStone_mpCost.description>
+  <TM_EStone_mpCost.label>節制の秘術宝玉</TM_EStone_mpCost.label>
+  <TM_EStone_mpCost.stuffProps.stuffAdjective>節制の秘術宝玉</TM_EStone_mpCost.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆる呪文やアビリティのエネルギー消費を7%軽減する。</TM_EStone_mpCost_major.description>
+  <TM_EStone_mpCost_major.label>節制の秘術大宝玉</TM_EStone_mpCost_major.label>
+  <TM_EStone_mpCost_major.stuffProps.stuffAdjective>節制の秘術大宝玉</TM_EStone_mpCost_major.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、あらゆる呪文やアビリティのエネルギー消費を3%軽減する。</TM_EStone_mpCost_minor.description>
+  <TM_EStone_mpCost_minor.label>節制の秘術小宝玉</TM_EStone_mpCost_minor.label>
+  <TM_EStone_mpCost_minor.stuffProps.stuffAdjective>節制の秘術小宝玉</TM_EStone_mpCost_minor.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、着用したメイジや戦士のエネルギー回復速度を10%増加させる。</TM_EStone_mpRegenRate.description>
+  <TM_EStone_mpRegenRate.label>再生の秘術宝玉</TM_EStone_mpRegenRate.label>
+  <TM_EStone_mpRegenRate.stuffProps.stuffAdjective>再生の秘術宝玉</TM_EStone_mpRegenRate.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、着用したメイジや戦士のエネルギー回復速度を15%増加させる。</TM_EStone_mpRegenRate_major.description>
+  <TM_EStone_mpRegenRate_major.label>再生の秘術大宝玉</TM_EStone_mpRegenRate_major.label>
+  <TM_EStone_mpRegenRate_major.stuffProps.stuffAdjective>再生の秘術大宝玉</TM_EStone_mpRegenRate_major.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせると、着用したメイジや戦士のエネルギー回復速度を5%増加させる。</TM_EStone_mpRegenRate_minor.description>
+  <TM_EStone_mpRegenRate_minor.label>再生の秘術小宝玉</TM_EStone_mpRegenRate_minor.label>
+  <TM_EStone_mpRegenRate_minor.stuffProps.stuffAdjective>再生の秘術小宝玉</TM_EStone_mpRegenRate_minor.stuffProps.stuffAdjective>
+  <TM_EStone_wonder.description>メイジが装備品に魔力を付与するために用いる魔法石。強烈な魔力の脈動を放っており、装備に宿らせるとすべてのエンチャント項目に中程度のボーナスを付与する。</TM_EStone_wonder.description>
+  <TM_EStone_wonder.label>驚異の秘術宝玉</TM_EStone_wonder.label>
+  <TM_EStone_wonder.stuffProps.stuffAdjective>驚異の秘術宝玉</TM_EStone_wonder.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_major.description>メイジが装備品に魔力を付与するために用いる魔法石。強烈な魔力の脈動を放っており、装備に宿らせるとすべてのエンチャント項目に大きなボーナスを付与する。</TM_EStone_wonder_major.description>
+  <TM_EStone_wonder_major.label>驚異の秘術大宝玉</TM_EStone_wonder_major.label>
+  <TM_EStone_wonder_major.stuffProps.stuffAdjective>驚異の秘術大宝玉</TM_EStone_wonder_major.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。強烈な魔力の脈動を放っており、装備に宿らせるとすべてのエンチャント項目に小幅なボーナスを付与する。</TM_EStone_wonder_minor.description>
+  <TM_EStone_wonder_minor.label>驚異の秘術小宝玉</TM_EStone_wonder_minor.label>
+  <TM_EStone_wonder_minor.stuffProps.stuffAdjective>驚異の秘術小宝玉</TM_EStone_wonder_minor.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせるとアビリティ発動時の残響を記録して着用者の省察を助け、獲得経験値を10%増加させる。</TM_EStone_xpGain.description>
+  <TM_EStone_xpGain.label>研鑽の秘術宝玉</TM_EStone_xpGain.label>
+  <TM_EStone_xpGain.stuffProps.stuffAdjective>研鑽の秘術宝玉</TM_EStone_xpGain.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain_major.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせるとアビリティ発動時の残響を記録して着用者の省察を助け、獲得経験値を15%増加させる。</TM_EStone_xpGain_major.description>
+  <TM_EStone_xpGain_major.label>研鑽の秘術大宝玉</TM_EStone_xpGain_major.label>
+  <TM_EStone_xpGain_major.stuffProps.stuffAdjective>研鑽の秘術大宝玉</TM_EStone_xpGain_major.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain_minor.description>メイジが装備品に魔力を付与するために用いる魔法石。装備に宿らせるとアビリティ発動時の残響を記録して着用者の省察を助け、獲得経験値を5%増加させる。</TM_EStone_xpGain_minor.description>
+  <TM_EStone_xpGain_minor.label>研鑽の秘術小宝玉</TM_EStone_xpGain_minor.label>
+  <TM_EStone_xpGain_minor.stuffProps.stuffAdjective>研鑽の秘術小宝玉</TM_EStone_xpGain_minor.stuffProps.stuffAdjective>
+  <TM_EarthTotem.description>左右対称の彫刻が施され、揺るぎない安定感を放つシャーマンのトーテム。大地との繋がりによって震動波を起こし、周囲の敵をよろめかせる。</TM_EarthTotem.description>
+  <TM_EarthTotem.label>大地のトーテム</TM_EarthTotem.label>
+  <TM_Earth_ElementalR.description>生ける岩石で形作られた、重厚にして不屈のエレメンタル。外皮は岩と結晶で覆われ、関節にあたる部分には泥と土が覗いている。あらゆるエレメンタルの中で最も堅牢であり、雨あられと降り注ぐ猛攻に耐え抜く。その無敵の外殻は近代戦車すら顔色なからしめるほどだ。</TM_Earth_ElementalR.description>
+  <TM_Earth_ElementalR.label>アースエレメンタル</TM_Earth_ElementalR.label>
+  <TM_Earth_ElementalR.meatLabel>エレメンタルの塵</TM_Earth_ElementalR.meatLabel>
+  <TM_Earth_ElementalR.race.meatLabel>エレメンタルの塵</TM_Earth_ElementalR.race.meatLabel>
+  <TM_Earth_ElementalR.tools.0.label>左腕</TM_Earth_ElementalR.tools.0.label>
+  <TM_Earth_ElementalR.tools.1.label>右腕</TM_Earth_ElementalR.tools.1.label>
+  <TM_Earth_ElementalR.tools.2.label>角</TM_Earth_ElementalR.tools.2.label>
+  <TM_ElementalRift.description>暴走したエレメンタルによって開かれた次元の裂け目。</TM_ElementalRift.description>
+  <TM_ElementalRift.label>エレメンタルリフト</TM_ElementalRift.label>
+  <TM_ElementalRift_Defenders.description>ヴォイドシーカーによって開かれた次元の裂け目。</TM_ElementalRift_Defenders.description>
+  <TM_ElementalRift_Defenders.label>エレメンタルリフト</TM_ElementalRift_Defenders.label>
+  <TM_ElephantBow.description>ゾウの牙を削り出して作られた弓。内部をくり抜いて剛性と重量を抑え、マジサイト化合物に浸すことでしなやかな弾力を持たせている。グレートボウより扱いにはやや熟練を要するが、遠距離目標に対する射程と命中精度が大幅に向上している。
+
+軽微なエンチャントが刻まれており、熟練したレンジャーや狩人に愛用される武器である。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +5
+エネルギー回復速度: +5%
+ダメージ補正: +10%
+クールダウン: -10%</TM_ElephantBow.description>
+  <TM_ElephantBow.label>象牙の弓</TM_ElephantBow.label>
+  <TM_ElephantBow.tools.0.label>弓幹</TM_ElephantBow.tools.0.label>
+  <TM_ElephantBow.verbs.0.label>象牙の弓</TM_ElephantBow.verbs.0.label>
+  <TM_ElephantSpear.description>ゾウの牙を用いて作られた槍で、通常は熟練の狩人や部族長のみに許される地位の象徴である。柄には軽微なエンチャントが刻まれており、使い手の戦闘能力をさらに高める。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +10
+ダメージ補正: +10%
+秘術耐性: +20%</TM_ElephantSpear.description>
+  <TM_ElephantSpear.label>象牙の槍</TM_ElephantSpear.label>
+  <TM_ElephantSpear.tools.0.label>柄</TM_ElephantSpear.tools.0.label>
+  <TM_ElephantSpear.tools.1.label>穂先</TM_ElephantSpear.tools.1.label>
+  <TM_ElephantSpear.tools.2.label>刃</TM_ElephantSpear.tools.2.label>
+  <TM_ElephantTusk.description>近接戦闘での刺突と斬撃の双方に使えるよう長刀状に加工されたゾウの牙。革巻きの柄と小さなカウンターウェイトで取り回しを高めており、軽量な刀身で素早い攻撃を繰り出せるが、軽さと素材の柔らかさゆえに重装甲の相手には不向きである。</TM_ElephantTusk.description>
+  <TM_ElephantTusk.label>ゾウの牙</TM_ElephantTusk.label>
+  <TM_ElephantTusk.tools.0.label>柄</TM_ElephantTusk.tools.0.label>
+  <TM_ElephantTusk.tools.1.label>切っ先</TM_ElephantTusk.tools.1.label>
+  <TM_ElephantTusk.tools.2.label>刃</TM_ElephantTusk.tools.2.label>
+  <TM_Faceless_Projectile.label>誘導飛翔体</TM_Faceless_Projectile.label>
+  <TM_FireWand.description>周囲の秘術エネルギーを徐々に炎の元素へと変換できるワンド。ワンドはそれ自体を武器として振るうよりも、生来の魔力を引き出す集束具として用いられる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +5
+エネルギー回復速度: +5%
+ダメージ補正: +15%</TM_FireWand.description>
+  <TM_FireWand.label>炎のワンド</TM_FireWand.label>
+  <TM_FireWand.tools.0.label>ワンド</TM_FireWand.tools.0.label>
+  <TM_FireWand.verbs.0.label>炎のワンド</TM_FireWand.verbs.0.label>
+  <TM_Fire_ElementalR.description>生ける炎で形作られた凶暴なエレメンタル。素早く残忍な性質を持ち、破壊に特化している。油と溶岩が混ざり合ったような体に炎と灰をまとい、その肌は絶えず溶けては形を取り戻す流体のように見える。邪悪な笑みのような表情を浮かべており……この火を弄ぶ者は手痛い報いを受けるだろう。</TM_Fire_ElementalR.description>
+  <TM_Fire_ElementalR.label>ファイアエレメンタル</TM_Fire_ElementalR.label>
+  <TM_Fire_ElementalR.meatLabel>エレメンタルの塵</TM_Fire_ElementalR.meatLabel>
+  <TM_Fire_ElementalR.race.meatLabel>エレメンタルの塵</TM_Fire_ElementalR.race.meatLabel>
+  <TM_Fire_ElementalR.tools.0.label>左腕</TM_Fire_ElementalR.tools.0.label>
+  <TM_Fire_ElementalR.tools.1.label>右腕</TM_Fire_ElementalR.tools.1.label>
+  <TM_Fire_ElementalR.tools.2.label>角</TM_Fire_ElementalR.tools.2.label>
+  <TM_Firestorm_Large.label>ファイアストーム（大）</TM_Firestorm_Large.label>
+  <TM_Firestorm_Small.label>ファイアストーム（小）</TM_Firestorm_Small.label>
+  <TM_Firestorm_Tiny.label>ファイアストーム（極小）</TM_Firestorm_Tiny.label>
+  <TM_FleshGolem.description>他の生物の肉、骨、臓器を繋ぎ合わせ、生体工学と魔法の融合によって基本的な自律行動能力を与えたゴーレム。</TM_FleshGolem.description>
+  <TM_FleshGolem.label>フレッシュゴーレム</TM_FleshGolem.label>
+  <TM_FleshGolem.tools.0.label>突進角</TM_FleshGolem.tools.0.label>
+  <TM_FleshGolem.tools.1.label>牙</TM_FleshGolem.tools.1.label>
+  <TM_FleshGolem.tools.2.label>左拳</TM_FleshGolem.tools.2.label>
+  <TM_FleshGolem.tools.3.label>左ガード</TM_FleshGolem.tools.3.label>
+  <TM_FleshGolem.tools.4.label>左肉切り包丁</TM_FleshGolem.tools.4.label>
+  <TM_FleshGolem.tools.5.label>右拳</TM_FleshGolem.tools.5.label>
+  <TM_FleshGolem.tools.6.label>右ガード</TM_FleshGolem.tools.6.label>
+  <TM_FleshGolem.tools.7.label>右肉切り包丁</TM_FleshGolem.tools.7.label>
+  <TM_FleshGolem_Workstation.description>休眠状態のフレッシュゴーレム。主に死んだ生物の肉体部位を繋ぎ合わせて作られた二足歩行の有機生命塊であり、多彩な攻撃手段と殺傷力を高めるアビリティを備えた恐るべき戦闘員となる。運搬や掃除といった基本作業に加え、装着した大型鉈で樹木の伐採や作物の収穫も行える。
+
+休眠中は改造やアップグレードを施すことができる。エネルギーは時間経過で少しずつ自然回復するが、生肉を補給することで回復速度を高められる。</TM_FleshGolem_Workstation.description>
+  <TM_FleshGolem_Workstation.label>休眠中のフレッシュゴーレム</TM_FleshGolem_Workstation.label>
+  <TM_GiantSkeletonR.description>巨大な骸骨の怪物。巨大生物の骨から作られたか、無数の小動物の骨を結合して造られたおぞましい存在である。死霊術によって動かされており、悠久の時を現世で彷徨ううちに生者への純粋な憎悪だけを抱くようになった怨霊が宿っている。</TM_GiantSkeletonR.description>
+  <TM_GiantSkeletonR.label>ジャイアントスケルトン</TM_GiantSkeletonR.label>
+  <TM_GiantSkeletonR.tools.0.label>左拳</TM_GiantSkeletonR.tools.0.label>
+  <TM_GiantSkeletonR.tools.1.label>右拳</TM_GiantSkeletonR.tools.1.label>
+  <TM_GiantSkeletonR.tools.2.label>歯</TM_GiantSkeletonR.tools.2.label>
+  <TM_Gladiator_Fortitude.label>不屈</TM_Gladiator_Fortitude.label>
+  <TM_Gladiator_Sprint.label>スプリント</TM_Gladiator_Sprint.label>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>剛力賦与</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.description>多様な敵に対して威力を発揮するよう設計された片手メイス。打撃頭には打撃の重量を複数の突起へ集中させるギザギザの意匠が施され、反対側には重装甲を貫く湾曲した鉤爪スパイクを配してバランスを取っている。使い手に強力な武勇の祝福を授けるエンチャントに因んで『グローリーモール（栄光の槌）』と名付けられた。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +20
+秘術耐性: +20%
+ダメージ補正: +10%
+命中時に剛力賦与 (15%)</TM_GloryMaul.description>
+  <TM_GloryMaul.label>グローリーモール</TM_GloryMaul.label>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>剛力賦与</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GloryMaul.tools.0.label>鉤爪スパイク</TM_GloryMaul.tools.0.label>
+  <TM_GloryMaul.tools.1.label>打撃頭</TM_GloryMaul.tools.1.label>
+  <TM_GraniteGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_GraniteGolem.description>
+  <TM_GraniteGolem.label>花崗岩ゴーレム</TM_GraniteGolem.label>
+  <TM_GraniteGolem.tools.0.label>強打</TM_GraniteGolem.tools.0.label>
+  <TM_GraniteGolem.tools.1.label>左拳</TM_GraniteGolem.tools.1.label>
+  <TM_GraniteGolem.tools.2.label>右拳</TM_GraniteGolem.tools.2.label>
+  <TM_GreaterEarth_ElementalR.description>生ける岩石で形作られた、巨躯にして不屈の怪物。外皮は岩と結晶で覆われ、関節部には泥と土が覗く。口は洞窟のように大きく開き、背中には草木のマントをまとっているかのように灌木や小木が根付いている。あらゆるエレメンタルの中で最も堅固にして大地の極致を体現する存在であり、文字通り敵を粉砕する。生き延びる唯一の道は逃走のみだ。</TM_GreaterEarth_ElementalR.description>
+  <TM_GreaterEarth_ElementalR.label>グレーター・アースエレメンタル</TM_GreaterEarth_ElementalR.label>
+  <TM_GreaterEarth_ElementalR.meatLabel>エレメンタルの塵</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_GreaterEarth_ElementalR.race.meatLabel>エレメンタルの塵</TM_GreaterEarth_ElementalR.race.meatLabel>
+  <TM_GreaterEarth_ElementalR.tools.0.label>左腕</TM_GreaterEarth_ElementalR.tools.0.label>
+  <TM_GreaterEarth_ElementalR.tools.1.label>右腕</TM_GreaterEarth_ElementalR.tools.1.label>
+  <TM_GreaterEarth_ElementalR.tools.2.label>角</TM_GreaterEarth_ElementalR.tools.2.label>
+  <TM_GreaterFire_ElementalR.description>生ける炎で形作られた凶暴なエレメンタル。素早く残忍で、破壊のみを知る存在。油と溶岩が混ざり合ったような体に炎と灰をまとい、肌は絶えず溶けては形を取り戻す流体のようにうねる。眼前に立つのは破壊の貴公子――額に炎の冠を戴き、胸には業火に包まれた黒曜石の胸甲を輝かせ、爛々と光る単眼で悪意を解き放つ瞬間を見据えている。</TM_GreaterFire_ElementalR.description>
+  <TM_GreaterFire_ElementalR.label>グレーター・ファイアエレメンタル</TM_GreaterFire_ElementalR.label>
+  <TM_GreaterFire_ElementalR.meatLabel>エレメンタルの塵</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.race.meatLabel>エレメンタルの塵</TM_GreaterFire_ElementalR.race.meatLabel>
+  <TM_GreaterFire_ElementalR.tools.0.label>左腕</TM_GreaterFire_ElementalR.tools.0.label>
+  <TM_GreaterFire_ElementalR.tools.1.label>右腕</TM_GreaterFire_ElementalR.tools.1.label>
+  <TM_GreaterFire_ElementalR.tools.2.label>角</TM_GreaterFire_ElementalR.tools.2.label>
+  <TM_GreaterMinionR.description>ミニオンは陰惨な異次元からやって来る、いたずら好きで怠惰かつ残忍な臆病者である。巨大な目玉が1つ付いた空飛ぶ肉団子のような姿をしており、ずんぐりした短い腕と下卑た笑みに張り付いた口、そして2〜3本の角が生えている。
+どうやって宙に浮いているのかは謎だが、常に周囲へ漂わせる熱く腐臭じみた悪臭と何か関係があるのだろう。
+役に立つかどうかは議論の余地がある。戦闘力はほとんどなく、戦うくらいなら真っ先に逃げ出す。運搬や掃除といった単純作業は「一応」こなせる（もっとも「清潔」の定義は人間とはだいぶ異なるようだ）が、働くよりもテレビの前で寝そべったりスモークリーフを吸ったり（あるいはその両方）している姿を見かける方が多いだろう。
+お人好し……もとい熟練したメイジが召喚でき、「地獄の鬼上司」から解放して息抜きさせてやる見返りに拠点の「お手伝い」をしてくれる。
+時折何かを殴りたがる衝動を見せるため、（大抵は）近くの岩を掘るよう言いくるめることもできる。
+状況が厳しくなるか退屈すると、元の次元へと逃げ帰ってしまう。</TM_GreaterMinionR.description>
+  <TM_GreaterMinionR.label>グレーターミニオン</TM_GreaterMinionR.label>
+  <TM_GreaterMinionR.meatLabel>謎の肉</TM_GreaterMinionR.meatLabel>
+  <TM_GreaterMinionR.race.meatLabel>謎の肉</TM_GreaterMinionR.race.meatLabel>
+  <TM_GreaterMinionR.tools.0.label>角</TM_GreaterMinionR.tools.0.label>
+  <TM_GreaterMinionR.tools.1.label>噛みつき</TM_GreaterMinionR.tools.1.label>
+  <TM_GreaterWater_ElementalR.description>生ける水で形作られたエレメンタル。果てしない忍耐と孤高の精神を体現している。渦巻く水の塊として現れ、時折漂流物を浮かべながら生き物や物体の輪郭を形作る。絶えず流動し、滑るように揺蕩いながら進むこの巨大なエレメンタルは、両目に渦潮を宿し、砕け散る怒涛のごとく押し寄せる。</TM_GreaterWater_ElementalR.description>
+  <TM_GreaterWater_ElementalR.label>グレーター・ウォーターエレメンタル</TM_GreaterWater_ElementalR.label>
+  <TM_GreaterWater_ElementalR.tools.0.label>左腕</TM_GreaterWater_ElementalR.tools.0.label>
+  <TM_GreaterWater_ElementalR.tools.1.label>右腕</TM_GreaterWater_ElementalR.tools.1.label>
+  <TM_GreaterWater_ElementalR.tools.2.label>角</TM_GreaterWater_ElementalR.tools.2.label>
+  <TM_GreaterWind_ElementalR.description>生ける風で形作られた、超常の速度と敏捷性を誇るエレメンタル。その物理的な姿は霞のような煙から肌を切り裂く旋風へと目まぐるしく変化し、気流がかろうじて人型の輪郭を描き出す。嵐の猛威そのものを解き放つ至高のエレメンタルであることに疑いの余地はない。</TM_GreaterWind_ElementalR.description>
+  <TM_GreaterWind_ElementalR.label>グレーター・ウィンドエレメンタル</TM_GreaterWind_ElementalR.label>
+  <TM_GreaterWind_ElementalR.meatLabel>エレメンタルの塵</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_GreaterWind_ElementalR.race.meatLabel>エレメンタルの塵</TM_GreaterWind_ElementalR.race.meatLabel>
+  <TM_GreaterWind_ElementalR.tools.0.label>左腕</TM_GreaterWind_ElementalR.tools.0.label>
+  <TM_GreaterWind_ElementalR.tools.1.label>右腕</TM_GreaterWind_ElementalR.tools.1.label>
+  <TM_GreaterWind_ElementalR.tools.2.label>角</TM_GreaterWind_ElementalR.tools.2.label>
+  <TM_Greater_SentinelR.description>かつてただの石像だったものは今、縄張りを荒らす者を獰猛に排除する守護獣と化した。一つの岩塊に癒着していたはずの四肢が自在に動き……大地も生身も等しく引き裂いていく。</TM_Greater_SentinelR.description>
+  <TM_Greater_SentinelR.label>グレーターセンチネル</TM_Greater_SentinelR.label>
+  <TM_Greater_SentinelR.meatLabel>石肉</TM_Greater_SentinelR.meatLabel>
+  <TM_Greater_SentinelR.race.meatLabel>石肉</TM_Greater_SentinelR.race.meatLabel>
+  <TM_Greater_SentinelR.tools.0.label>鉤爪</TM_Greater_SentinelR.tools.0.label>
+  <TM_Greater_SentinelR.tools.1.label>歯</TM_Greater_SentinelR.tools.1.label>
+  <TM_Grimoire.description>魔法の神秘を解き明かす魔導書。読み手が秘術の力を制御する助けとなる。</TM_Grimoire.description>
+  <TM_Grimoire.label>グリモワール</TM_Grimoire.label>
+  <TM_Hail.label>雹</TM_Hail.label>
+  <TM_HealingTotem.description>流れるような調和の紋様が彫り込まれたシャーマンのトーテム。友好的な精霊を呼び寄せ、周囲の味方の活力と傷を回復させる。</TM_HealingTotem.description>
+  <TM_HealingTotem.label>ヒーリングトーテム</TM_HealingTotem.label>
+  <TM_Heater.description>炎の次元界へ接続された次元口。密閉された空間を暖めるほか、各種の調理や火葬作業にも利用できる。メイジが維持し続けている間のみ存続する。</TM_Heater.description>
+  <TM_Heater.label>魔導ヒーター</TM_Heater.label>
+  <TM_HollowGolem.description>凝縮された魔力と秘術触媒から造られたゴーレム。外装の鎧が魔力核を物理空間へ繋ぎ止め、その構造を保護している。膨大な魔力エネルギーを多彩な用途へ転用でき、これまでに開発された中でも屈指の汎用性を誇る。パラサイトと同様に大気中の魔力を吸収して稼働し、1体あたりパラサイトの棘低木10株分に相当するマナ回復低下をもたらす。</TM_HollowGolem.description>
+  <TM_HollowGolem.label>ホロウゴーレム</TM_HollowGolem.label>
+  <TM_HollowGolem.tools.0.label>鉤爪</TM_HollowGolem.tools.0.label>
+  <TM_HollowGolem.tools.1.label>腐朽の接触</TM_HollowGolem.tools.1.label>
+  <TM_HollowGolem.tools.2.label>ホロウアックス</TM_HollowGolem.tools.2.label>
+  <TM_HollowGolem.tools.3.label>ホロウスタッフ</TM_HollowGolem.tools.3.label>
+  <TM_HollowGolem.verbs.0.label>閃光エネルギー</TM_HollowGolem.verbs.0.label>
+  <TM_HollowGolem.verbs.1.label>ファイアボルト</TM_HollowGolem.verbs.1.label>
+  <TM_HollowGolem.verbs.2.label>氷の欠片</TM_HollowGolem.verbs.2.label>
+  <TM_HollowGolem.verbs.3.label>ダークボルト</TM_HollowGolem.verbs.3.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>ダークボルト</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>ファイアボルト</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>氷の欠片</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>閃光エネルギー</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+  <TM_HollowGolem_Workstation.description>休眠状態のホロウゴーレム。幾つもの甲冑パーツで繋ぎ止められ保護された凝縮マナの集合体であり、休眠中は中身のない空の鎧のように見える。周囲の環境マナを吸収して動力とするため、メイジのマナ回復速度を低下（場合によってはマイナスに）させることがある。この負荷は既存のメイジ人数やパラサイトの棘低木と合算される。運搬や掃除といった基本作業に加え、照明、研究補助、さらには迫撃砲システムを装備させることも可能。生けるマナの存在であるため人間の肉体的弱点を持たず、複数系統の魔力を自在に扱える。
+
+休眠中は改造やアップグレードを施すことができる。エネルギーは時間経過で少しずつ自然回復するほか、近くのメイジからマナ供給を受けるよう切り替えることもできる。</TM_HollowGolem_Workstation.description>
+  <TM_HollowGolem_Workstation.label>休眠中のホロウゴーレム</TM_HollowGolem_Workstation.label>
+  <TM_HoodOfProtection.description>魔法と物理の両面で防御力を高める簡素なフード。織り上げる前の生地にあらかじめ魔力を浸透させる製法により、高いエンチャント効果を発揮する。
+
+『守護のフード』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+秘術耐性: +10%</TM_HoodOfProtection.description>
+  <TM_HoodOfProtection.label>守護のフード</TM_HoodOfProtection.label>
+  <TM_IceWand.description>周囲の秘術エネルギーを徐々に氷の元素へと変換できるワンド。ワンドはそれ自体を武器として振るうよりも、生来の魔力を引き出す集束具として用いられる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +5
+エネルギー回復速度: +5%
+ダメージ補正: +15%</TM_IceWand.description>
+  <TM_IceWand.label>氷のワンド</TM_IceWand.label>
+  <TM_IceWand.tools.0.label>ワンド</TM_IceWand.tools.0.label>
+  <TM_IceWand.verbs.0.label>氷のワンド</TM_IceWand.verbs.0.label>
+  <TM_ItemFireballProjectile.label>アイテム・ファイアボール</TM_ItemFireballProjectile.label>
+  <TM_ItemLightningProjectile.label>アイテム・ライトニングボルト</TM_ItemLightningProjectile.label>
+  <TM_ItemPortal.description>もう一方のポータルと繋がった一時的な次元通路。右クリックで移動する。持続時間は1日。</TM_ItemPortal.description>
+  <TM_ItemPortal.label>仮設ポータル</TM_ItemPortal.label>
+  <TM_LesserDemonR.description>地獄の深淵から解き放たれた下級悪魔。行く手に立ち塞がるあらゆる存在に容赦なき悪意を叩きつける。対話も服従も一切通用しない――滅ぼすか、滅ぼされるかだ。</TM_LesserDemonR.description>
+  <TM_LesserDemonR.label>レッサーデーモン</TM_LesserDemonR.label>
+  <TM_LesserDemonR.meatLabel>悪魔の肉</TM_LesserDemonR.meatLabel>
+  <TM_LesserDemonR.race.meatLabel>悪魔の肉</TM_LesserDemonR.race.meatLabel>
+  <TM_LesserDemonR.tools.0.label>左鉤爪</TM_LesserDemonR.tools.0.label>
+  <TM_LesserDemonR.tools.1.label>右鉤爪</TM_LesserDemonR.tools.1.label>
+  <TM_LesserDemonR.tools.2.label>蹄</TM_LesserDemonR.tools.2.label>
+  <TM_LesserEarth_ElementalR.description>生ける岩石で形作られた、重厚にして粘り強いエレメンタル。外皮は岩と結晶で覆われ、関節部には泥と土が覗いている。あらゆるエレメンタルの中で最も堅牢で、激しい猛攻にも耐え抜く。下位種とはいえ大半の人型生物を見下ろす巨躯を誇り、主を守り抜く頼もしい盾となる。</TM_LesserEarth_ElementalR.description>
+  <TM_LesserEarth_ElementalR.label>レッサー・アースエレメンタル</TM_LesserEarth_ElementalR.label>
+  <TM_LesserEarth_ElementalR.meatLabel>エレメンタルの塵</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_LesserEarth_ElementalR.race.meatLabel>エレメンタルの塵</TM_LesserEarth_ElementalR.race.meatLabel>
+  <TM_LesserEarth_ElementalR.tools.0.label>左腕</TM_LesserEarth_ElementalR.tools.0.label>
+  <TM_LesserEarth_ElementalR.tools.1.label>右腕</TM_LesserEarth_ElementalR.tools.1.label>
+  <TM_LesserEarth_ElementalR.tools.2.label>角</TM_LesserEarth_ElementalR.tools.2.label>
+  <TM_LesserFire_ElementalR.description>生ける炎で形作られた凶暴なエレメンタル。素早く残忍な性質を持ち、破壊に特化している。油と溶岩が混ざり合ったような体に炎と灰をまとい、その肌は絶えず溶けては形を取り戻す流体のように見える。下位種とはいえ、その瞳に宿る閃光が見えた次の瞬間には怒りの業火に呑み込まれるだろう。</TM_LesserFire_ElementalR.description>
+  <TM_LesserFire_ElementalR.label>レッサー・ファイアエレメンタル</TM_LesserFire_ElementalR.label>
+  <TM_LesserFire_ElementalR.meatLabel>エレメンタルの塵</TM_LesserFire_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.race.meatLabel>エレメンタルの塵</TM_LesserFire_ElementalR.race.meatLabel>
+  <TM_LesserFire_ElementalR.tools.0.label>左腕</TM_LesserFire_ElementalR.tools.0.label>
+  <TM_LesserFire_ElementalR.tools.1.label>右腕</TM_LesserFire_ElementalR.tools.1.label>
+  <TM_LesserFire_ElementalR.tools.2.label>角</TM_LesserFire_ElementalR.tools.2.label>
+  <TM_LesserWater_ElementalR.description>生ける水で形作られたエレメンタル。果てしない忍耐と孤高の精神を体現している。渦巻く水の塊として現れ、時折漂流物を浮かべながら生き物や物体の輪郭を形作る。絶えず流動し、滑るように揺蕩いながら進む。小型の個体ながら、いかなる強敵をも粘り強く圧倒していく。</TM_LesserWater_ElementalR.description>
+  <TM_LesserWater_ElementalR.label>レッサー・ウォーターエレメンタル</TM_LesserWater_ElementalR.label>
+  <TM_LesserWater_ElementalR.tools.0.label>左腕</TM_LesserWater_ElementalR.tools.0.label>
+  <TM_LesserWater_ElementalR.tools.1.label>右腕</TM_LesserWater_ElementalR.tools.1.label>
+  <TM_LesserWater_ElementalR.tools.2.label>角</TM_LesserWater_ElementalR.tools.2.label>
+  <TM_LesserWind_ElementalR.description>生ける風で形作られた、超常の速度と敏捷性を誇るエレメンタル。その物理的な姿は霞のような煙から肌を切り裂く旋風へと目まぐるしく変化し、気流がかろうじて人型の輪郭を描き出す。下位種でありながら、鋭く刺すような連撃を敵へ容赦なく浴びせかける。</TM_LesserWind_ElementalR.description>
+  <TM_LesserWind_ElementalR.label>レッサー・ウィンドエレメンタル</TM_LesserWind_ElementalR.label>
+  <TM_LesserWind_ElementalR.meatLabel>エレメンタルの塵</TM_LesserWind_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.race.meatLabel>エレメンタルの塵</TM_LesserWind_ElementalR.race.meatLabel>
+  <TM_LesserWind_ElementalR.tools.0.label>左腕</TM_LesserWind_ElementalR.tools.0.label>
+  <TM_LesserWind_ElementalR.tools.1.label>右腕</TM_LesserWind_ElementalR.tools.1.label>
+  <TM_LesserWind_ElementalR.tools.2.label>角</TM_LesserWind_ElementalR.tools.2.label>
+  <TM_Lesser_SentinelR.description>かつてただの石像だったものは今、縄張りを荒らす者を獰猛に排除する守護獣と化した。一つの岩塊に癒着していたはずの四肢が自在に動き……大地も生身も等しく引き裂いていく。</TM_Lesser_SentinelR.description>
+  <TM_Lesser_SentinelR.label>レッサーセンチネル</TM_Lesser_SentinelR.label>
+  <TM_Lesser_SentinelR.meatLabel>石肉</TM_Lesser_SentinelR.meatLabel>
+  <TM_Lesser_SentinelR.race.meatLabel>石肉</TM_Lesser_SentinelR.race.meatLabel>
+  <TM_Lesser_SentinelR.tools.0.label>鉤爪</TM_Lesser_SentinelR.tools.0.label>
+  <TM_Lesser_SentinelR.tools.1.label>歯</TM_Lesser_SentinelR.tools.1.label>
+  <TM_LightPod.description>光条に乗った高速移動。</TM_LightPod.description>
+  <TM_LightPod.label>光条</TM_LightPod.label>
+  <TM_LightPodIncoming.label>光条（着弾）</TM_LightPodIncoming.label>
+  <TM_LightPodLeaving.label>光条（発射）</TM_LightPodLeaving.label>
+  <TM_LightningTotem.description>精緻で独特な文様が刻まれ、雷の元素をバチバチと迸らせるシャーマンのトーテム。</TM_LightningTotem.description>
+  <TM_LightningTotem.label>ライトニングトーテム</TM_LightningTotem.label>
+  <TM_LightningWand.description>周囲の秘術エネルギーを徐々に雷の元素へと変換できるワンド。ワンドはそれ自体を武器として振るうよりも、生来の魔力を引き出す集束具として用いられる。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +5
+エネルギー回復速度: +5%
+ダメージ補正: +15%</TM_LightningWand.description>
+  <TM_LightningWand.label>雷のワンド</TM_LightningWand.label>
+  <TM_LightningWand.tools.0.label>ワンド</TM_LightningWand.tools.0.label>
+  <TM_LightningWand.verbs.0.label>雷のワンド</TM_LightningWand.verbs.0.label>
+  <TM_LimestoneGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_LimestoneGolem.description>
+  <TM_LimestoneGolem.label>石灰岩ゴーレム</TM_LimestoneGolem.label>
+  <TM_LimestoneGolem.tools.0.label>強打</TM_LimestoneGolem.tools.0.label>
+  <TM_LimestoneGolem.tools.1.label>左拳</TM_LimestoneGolem.tools.1.label>
+  <TM_LimestoneGolem.tools.2.label>右拳</TM_LimestoneGolem.tools.2.label>
+  <TM_MaestersCloak.description>旅するメイジのために仕立てられた外套。風雨や寒暖から身を守るとともにエネルギーの回復を助ける。製作過程で生地に秘術の宝玉を織り込む独自の技法により、比類なきエンチャント効果を発揮する。
+
+この外套にはエンチャントが施されており、鍛錬を積んだメイジに追加の恩恵をもたらす:
+最大エネルギー: +12%
+クールダウン: -20%
+秘術耐性: +5%</TM_MaestersCloak.description>
+  <TM_MaestersCloak.label>放浪者の外套</TM_MaestersCloak.label>
+  <TM_MageLightTD.description>メイジが生み出した魔法の光源。</TM_MageLightTD.description>
+  <TM_MageLightTD.label>メイジライト</TM_MageLightTD.label>
+  <TM_MageTowerEntrance.description>塔の各階層を結ぶ結界付きの通路。移動や物資の輸送に使用できる。解体はできない。</TM_MageTowerEntrance.description>
+  <TM_MageTowerEntrance.label>魔術師の塔の入口</TM_MageTowerEntrance.label>
+  <TM_MageTowerExit.description>前の階層または中庭へと戻る通路。移動メニューから人員や物資を伴って移動できる。</TM_MageTowerExit.description>
+  <TM_MageTowerExit.label>帰還用の階段</TM_MageTowerExit.label>
+  <TM_MageTowerLibraryStair.description>塔の各階層を結ぶ結界付きの通路。移動や物資の輸送に使用できる。解体はできない。</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerLibraryStair.label>封印された図書室の階段</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerServiceStair.description>書庫の記録から厨房へと続く通路が明らかになった。業務階は今も敵対的な2体の石の従僕が警護している。突入前に部隊を整えること。帰還用の通路は開いたまま維持される。</TM_MageTowerServiceStair.description>
+  <TM_MageTowerServiceStair.label>業務用階段</TM_MageTowerServiceStair.label>
+  <TM_MagicArtifact_MagicEssence.comps.0.useLabel>{0_label}を使用</TM_MagicArtifact_MagicEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MagicEssence.description>純粋な魔法技能の結晶。吸収すると魔法クラスの経験値を獲得する。</TM_MagicArtifact_MagicEssence.description>
+  <TM_MagicArtifact_MagicEssence.label>魔法のエッセンス</TM_MagicArtifact_MagicEssence.label>
+  <TM_MagicArtifact_MightEssence.comps.0.useLabel>{0_label}を使用</TM_MagicArtifact_MightEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MightEssence.description>純粋な武術技能の結晶。吸収すると武術クラスの経験値を獲得する。</TM_MagicArtifact_MightEssence.description>
+  <TM_MagicArtifact_MightEssence.label>武術のエッセンス</TM_MagicArtifact_MightEssence.label>
+  <TM_MaharalGolem.description>成形した粘土や石を革で包んで造られたゴーレム。</TM_MaharalGolem.description>
+  <TM_MaharalGolem.label>マハラルゴーレム</TM_MaharalGolem.label>
+  <TM_MaharalGolem.tools.0.label>左拳</TM_MaharalGolem.tools.0.label>
+  <TM_MaharalGolem.tools.1.label>右拳</TM_MaharalGolem.tools.1.label>
+  <TM_MaharalGolem_Workstation.description>ゴーレム術の基礎原理を応用し、成形した粘土を革で包んで造られた素朴なゴーレム。基本的な雑務と防衛をこなすことができ、休眠状態ではわずかな熱と電力を供給するよう強化することもできる。
+
+休眠中は改造やアップグレードを施すことができる。マハラルゴーレムは時間経過で少しずつエネルギーを自然回復する。起動には最大5秒を要する。</TM_MaharalGolem_Workstation.description>
+  <TM_MaharalGolem_Workstation.label>休眠中のマハラルゴーレム</TM_MaharalGolem_Workstation.label>
+  <TM_ManaMine.description>マナと物質を圧縮して作られた強力な爆薬。地雷から精神エネルギーの触糸が伸びており、獲物がそれに触れると封じ込めフィールドが崩壊して起爆する。爆発半径2.4m。</TM_ManaMine.description>
+  <TM_ManaMine.label>マナ地雷</TM_ManaMine.label>
+  <TM_ManaMine_I.description>マナと物質を圧縮して作られた強力な爆薬。地雷から精神エネルギーの触糸が伸びており、獲物がそれに触れると封じ込めフィールドが崩壊して起爆する。爆発半径2.9m。</TM_ManaMine_I.description>
+  <TM_ManaMine_I.label>マナ地雷</TM_ManaMine_I.label>
+  <TM_ManaMine_II.description>マナと物質を圧縮して作られた強力な爆薬。地雷から精神エネルギーの触糸が伸びており、獲物がそれに触れると封じ込めフィールドが崩壊して起爆する。爆発半径3.8m。</TM_ManaMine_II.description>
+  <TM_ManaMine_II.label>マナ地雷</TM_ManaMine_II.label>
+  <TM_ManaMine_III.description>マナと物質を圧縮して作られた強力な爆薬。地雷から精神エネルギーの触糸が伸びており、獲物がそれに触れると封じ込めフィールドが崩壊して起爆する。爆発半径4.7m。</TM_ManaMine_III.description>
+  <TM_ManaMine_III.label>マナ地雷</TM_ManaMine_III.label>
+  <TM_Manaweave.description>マジサイトを融合させ、緻密に秘術の紋様を織り込んだ魔導布。布本来の柔軟な物性を引き継ぎつつ、物理的な衝撃に対して反発する特性を獲得している。最大の特徴はマナの良導体として機能する点にあり、エンチャントの効果を増幅するとともに光・闇双方の魔法に対する自然な防護をもたらす。
+
+製造は極めて難しく消耗も激しいため、才覚と知識を兼ね備えた熟練のメイジにしか生み出せない。</TM_Manaweave.description>
+  <TM_Manaweave.label>マナウィーブ</TM_Manaweave.label>
+  <TM_Manaweave.stuffProps.stuffAdjective>マナウィーブ製</TM_Manaweave.stuffProps.stuffAdjective>
+  <TM_MantleOfProtection.description>他の衣服の上からゆったりと羽織るケープ状の外套で、悪天候やさまざまな危険から身を守る。防護のルーンが魔術的に織り込まれており、製作過程で生地に秘術の宝玉を融合させる技法によって比類なきエンチャント効果を発揮する。
+
+この外套にはエンチャントが施されており、鍛錬を積んだメイジに追加の恩恵をもたらす:
+クラス経験値獲得量: +20%
+秘術耐性: +30%</TM_MantleOfProtection.description>
+  <TM_MantleOfProtection.label>守護の外套</TM_MantleOfProtection.label>
+  <TM_MarbleGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_MarbleGolem.description>
+  <TM_MarbleGolem.label>大理石ゴーレム</TM_MarbleGolem.label>
+  <TM_MarbleGolem.tools.0.label>強打</TM_MarbleGolem.tools.0.label>
+  <TM_MarbleGolem.tools.1.label>左拳</TM_MarbleGolem.tools.1.label>
+  <TM_MarbleGolem.tools.2.label>右拳</TM_MarbleGolem.tools.2.label>
+  <TM_MechaGolem.description>金属素材から組み上げられ、電子回路と魔法の融合によって基本的な自律行動能力を与えられたゴーレム。</TM_MechaGolem.description>
+  <TM_MechaGolem.label>メカゴーレム</TM_MechaGolem.label>
+  <TM_MechaGolem.tools.0.label>体当たり</TM_MechaGolem.tools.0.label>
+  <TM_MechaGolem.tools.1.label>左拳</TM_MechaGolem.tools.1.label>
+  <TM_MechaGolem.tools.2.label>メカアックス</TM_MechaGolem.tools.2.label>
+  <TM_MechaGolem.tools.3.label>メカソード</TM_MechaGolem.tools.3.label>
+  <TM_MechaGolem.tools.4.label>右拳</TM_MechaGolem.tools.4.label>
+  <TM_MechaGolem.tools.5.label>メカハンマー</TM_MechaGolem.tools.5.label>
+  <TM_MechaGolem_Workstation.description>休眠状態のメカゴーレム。工業工学と魔導特性を融合させて命を吹き込んだ機械仕掛けのゴーレムであり、既存の電力網へ接続して充電速度を高めることができる。運搬や掃除といった基本作業に加え、採掘レーザーを搭載すれば鉱脈を高速で掘削できる。工業時代の火器と近接兵装・装甲を自在に組み合わせられる頼もしい機体である。
+
+休眠中は改造やアップグレードを施すことができる。エネルギーは時間経過でも少しずつ自然回復するが、電源に接続すると充電速度が向上し、逆にコロニーの電力が不足しているときは電力網へ給電することもできる。</TM_MechaGolem_Workstation.description>
+  <TM_MechaGolem_Workstation.label>休眠中のメカゴーレム</TM_MechaGolem_Workstation.label>
+  <TM_Meteorite.label>隕石</TM_Meteorite.label>
+  <TM_Meteorite_I.label>隕石</TM_Meteorite_I.label>
+  <TM_Meteorite_II.label>隕石</TM_Meteorite_II.label>
+  <TM_Meteorite_III.label>隕石</TM_Meteorite_III.label>
+  <TM_MinionR.description>ミニオンは陰惨な異次元からやって来る、いたずら好きで怠惰かつ残忍な臆病者である。巨大な目玉が1つ付いた空飛ぶ肉団子のような姿をしており、ずんぐりした短い腕と下卑た笑みに張り付いた口、そして2〜3本の角が生えている。
+どうやって宙に浮いているのかは謎だが、常に周囲へ漂わせる熱く腐臭じみた悪臭と何か関係があるのだろう。
+役に立つかどうかは議論の余地がある。戦闘力はほとんどなく、戦うくらいなら真っ先に逃げ出す。運搬や掃除といった単純作業は「一応」こなせる（もっとも「清潔」の定義は人間とはだいぶ異なるようだ）が、働くよりもテレビの前で寝そべったりスモークリーフを吸ったり（あるいはその両方）している姿を見かける方が多いだろう。
+お人好し……もとい熟練したメイジが召喚でき、「地獄の鬼上司」から解放して息抜きさせてやる見返りに拠点の「お手伝い」をしてくれる。
+時折何かを殴りたがる衝動を見せるため、（大抵は）近くの岩を掘るよう言いくるめることもできる。
+状況が厳しくなるか退屈すると、元の次元へと逃げ帰ってしまう。</TM_MinionR.description>
+  <TM_MinionR.label>ミニオン</TM_MinionR.label>
+  <TM_MinionR.meatLabel>謎の肉</TM_MinionR.meatLabel>
+  <TM_MinionR.race.meatLabel>謎の肉</TM_MinionR.race.meatLabel>
+  <TM_MinionR.tools.0.label>角</TM_MinionR.tools.0.label>
+  <TM_MinionR.tools.1.label>噛みつき</TM_MinionR.tools.1.label>
+  <TM_Necromancer_Body.description>不気味な気品を漂わせる漆黒の神秘装束。骨の意匠と影のエンチャントが織り成す装いは、防具であると同時にネクロマンサーの邪悪な魔力を導く媒介として機能する。『魂刈りの死装束』は生と死の理を操るネクロマンサーの支配力の証であり、不吉な威光のオーラで着用者を包み込む。誰でも着用自体は可能だが、その真価はネクロマンサーのアンデッド支配力を高める固有効果にある。
+
+ネクロマンサーはこの闇の装束の象徴性からさらなる力を引き出す:
+最大エネルギー: +40
+エネルギー回復速度: +30%
+秘術威力: +30%
+
+不死の帳: このネクロマンサーのアンデッド維持コストを30%軽減し、周囲のアンデッドの移動速度と攻撃力を15%増加させる</TM_Necromancer_Body.description>
+  <TM_Necromancer_Body.label>魂刈りの死装束</TM_Necromancer_Body.label>
+  <TM_Necromancer_Hood.description>影を帯びた生地に闇の魔術を宿らせて織り上げた不吉な頭巾。布と骨の仮面の下にネクロマンサーの素顔を覆い隠す。詮索好きな視線を遮る実用的な装具であるだけでなく、死後の領域と交感する死霊術師の象徴でもある。不気味なオーラと禍々しい意匠は、アンデッドを操り死霊術の道を歩む者にこそふさわしい。
+
+ネクロマンサーはこの装具の象徴性からさらなる力を引き出す:
+最大エネルギー: +20
+エネルギー回復速度: +5%
+
+不死の帳: このネクロマンサーのアンデッド維持コストを20%軽減し、周囲のアンデッドの移動速度と攻撃力を10%増加させる</TM_Necromancer_Hood.description>
+  <TM_Necromancer_Hood.label>魂刈りの頭巾</TM_Necromancer_Hood.label>
+  <TM_Necromancer_Mask.description>妖しい気品を湛えた不気味な仮面。暗い素材と秘術の紋様を組み合わせ、ネクロマンサーの素顔を亡霊じみた相貌の奥へと隠す。漂う冷気と禍々しい造形は、不死の力を操り死霊術の道を歩む者にふさわしい装身具である。
+
+ネクロマンサーはこの装具の象徴性からさらなる力を引き出す:
+最大エネルギー: +10
+エネルギー回復速度: +5%
+
+不死の帳: このネクロマンサーのアンデッド維持コストを10%軽減し、周囲のアンデッドの移動速度と攻撃力を5%増加させる</TM_Necromancer_Mask.description>
+  <TM_Necromancer_Mask.label>魂刈りの仮面</TM_Necromancer_Mask.label>
+  <TM_Paladin_Heal.label>ヒール</TM_Paladin_Heal.label>
+  <TM_Paladin_Overwhelm.label>オーバーウェルム</TM_Paladin_Overwhelm.label>
+  <TM_Paladin_Shield.label>シールド</TM_Paladin_Shield.label>
+  <TM_PistolSpec_Base0.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base0.description>
+  <TM_PistolSpec_Base0.label>ピストル専門化武器</TM_PistolSpec_Base0.label>
+  <TM_PistolSpec_Base0.tools.0.label>銃把殴打</TM_PistolSpec_Base0.tools.0.label>
+  <TM_PistolSpec_Base0.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base0.verbs.0.label>
+  <TM_PistolSpec_Base1.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base1.description>
+  <TM_PistolSpec_Base1.label>ピストル専門化武器</TM_PistolSpec_Base1.label>
+  <TM_PistolSpec_Base1.tools.0.label>銃把殴打</TM_PistolSpec_Base1.tools.0.label>
+  <TM_PistolSpec_Base1.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base1.verbs.0.label>
+  <TM_PistolSpec_Base10.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base10.description>
+  <TM_PistolSpec_Base10.label>ピストル専門化武器</TM_PistolSpec_Base10.label>
+  <TM_PistolSpec_Base10.tools.0.label>銃把殴打</TM_PistolSpec_Base10.tools.0.label>
+  <TM_PistolSpec_Base10.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base10.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base11.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base11.description>
+  <TM_PistolSpec_Base11.label>ピストル専門化武器</TM_PistolSpec_Base11.label>
+  <TM_PistolSpec_Base11.tools.0.label>銃把殴打</TM_PistolSpec_Base11.tools.0.label>
+  <TM_PistolSpec_Base11.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base11.verbs.0.label>
+  <TM_PistolSpec_Base11.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base12.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base12.description>
+  <TM_PistolSpec_Base12.label>ピストル専門化武器</TM_PistolSpec_Base12.label>
+  <TM_PistolSpec_Base12.tools.0.label>銃把殴打</TM_PistolSpec_Base12.tools.0.label>
+  <TM_PistolSpec_Base12.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base12.verbs.0.label>
+  <TM_PistolSpec_Base12.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base13.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base13.description>
+  <TM_PistolSpec_Base13.label>ピストル専門化武器</TM_PistolSpec_Base13.label>
+  <TM_PistolSpec_Base13.tools.0.label>銃把殴打</TM_PistolSpec_Base13.tools.0.label>
+  <TM_PistolSpec_Base13.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base13.verbs.0.label>
+  <TM_PistolSpec_Base13.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base14.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base14.description>
+  <TM_PistolSpec_Base14.label>ピストル専門化武器</TM_PistolSpec_Base14.label>
+  <TM_PistolSpec_Base14.tools.0.label>銃把殴打</TM_PistolSpec_Base14.tools.0.label>
+  <TM_PistolSpec_Base14.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base14.verbs.0.label>
+  <TM_PistolSpec_Base14.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base15.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base15.description>
+  <TM_PistolSpec_Base15.label>ピストル専門化武器</TM_PistolSpec_Base15.label>
+  <TM_PistolSpec_Base15.tools.0.label>銃把殴打</TM_PistolSpec_Base15.tools.0.label>
+  <TM_PistolSpec_Base15.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base15.verbs.0.label>
+  <TM_PistolSpec_Base15.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base16.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base16.description>
+  <TM_PistolSpec_Base16.label>ピストル専門化武器</TM_PistolSpec_Base16.label>
+  <TM_PistolSpec_Base16.tools.0.label>銃把殴打</TM_PistolSpec_Base16.tools.0.label>
+  <TM_PistolSpec_Base16.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base16.verbs.0.label>
+  <TM_PistolSpec_Base16.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base17.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base17.description>
+  <TM_PistolSpec_Base17.label>ピストル専門化武器</TM_PistolSpec_Base17.label>
+  <TM_PistolSpec_Base17.tools.0.label>銃把殴打</TM_PistolSpec_Base17.tools.0.label>
+  <TM_PistolSpec_Base17.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base17.verbs.0.label>
+  <TM_PistolSpec_Base17.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base18.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base18.description>
+  <TM_PistolSpec_Base18.label>ピストル専門化武器</TM_PistolSpec_Base18.label>
+  <TM_PistolSpec_Base18.tools.0.label>銃把殴打</TM_PistolSpec_Base18.tools.0.label>
+  <TM_PistolSpec_Base18.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base18.verbs.0.label>
+  <TM_PistolSpec_Base18.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base19.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base19.description>
+  <TM_PistolSpec_Base19.label>ピストル専門化武器</TM_PistolSpec_Base19.label>
+  <TM_PistolSpec_Base19.tools.0.label>銃把殴打</TM_PistolSpec_Base19.tools.0.label>
+  <TM_PistolSpec_Base19.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base19.verbs.0.label>
+  <TM_PistolSpec_Base19.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base2.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base2.description>
+  <TM_PistolSpec_Base2.label>ピストル専門化武器</TM_PistolSpec_Base2.label>
+  <TM_PistolSpec_Base2.tools.0.label>銃把殴打</TM_PistolSpec_Base2.tools.0.label>
+  <TM_PistolSpec_Base2.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base2.verbs.0.label>
+  <TM_PistolSpec_Base2.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base3.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base3.description>
+  <TM_PistolSpec_Base3.label>ピストル専門化武器</TM_PistolSpec_Base3.label>
+  <TM_PistolSpec_Base3.tools.0.label>銃把殴打</TM_PistolSpec_Base3.tools.0.label>
+  <TM_PistolSpec_Base3.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base3.verbs.0.label>
+  <TM_PistolSpec_Base3.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base4.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base4.description>
+  <TM_PistolSpec_Base4.label>ピストル専門化武器</TM_PistolSpec_Base4.label>
+  <TM_PistolSpec_Base4.tools.0.label>銃把殴打</TM_PistolSpec_Base4.tools.0.label>
+  <TM_PistolSpec_Base4.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base4.verbs.0.label>
+  <TM_PistolSpec_Base4.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base5.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base5.description>
+  <TM_PistolSpec_Base5.label>ピストル専門化武器</TM_PistolSpec_Base5.label>
+  <TM_PistolSpec_Base5.tools.0.label>銃把殴打</TM_PistolSpec_Base5.tools.0.label>
+  <TM_PistolSpec_Base5.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base5.verbs.0.label>
+  <TM_PistolSpec_Base5.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base6.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base6.description>
+  <TM_PistolSpec_Base6.label>ピストル専門化武器</TM_PistolSpec_Base6.label>
+  <TM_PistolSpec_Base6.tools.0.label>銃把殴打</TM_PistolSpec_Base6.tools.0.label>
+  <TM_PistolSpec_Base6.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base6.verbs.0.label>
+  <TM_PistolSpec_Base6.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base7.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base7.description>
+  <TM_PistolSpec_Base7.label>ピストル専門化武器</TM_PistolSpec_Base7.label>
+  <TM_PistolSpec_Base7.tools.0.label>銃把殴打</TM_PistolSpec_Base7.tools.0.label>
+  <TM_PistolSpec_Base7.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base7.verbs.0.label>
+  <TM_PistolSpec_Base7.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base8.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base8.description>
+  <TM_PistolSpec_Base8.label>ピストル専門化武器</TM_PistolSpec_Base8.label>
+  <TM_PistolSpec_Base8.tools.0.label>銃把殴打</TM_PistolSpec_Base8.tools.0.label>
+  <TM_PistolSpec_Base8.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base8.verbs.0.label>
+  <TM_PistolSpec_Base8.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base9.description>スペシャリストが手にしたピストル。</TM_PistolSpec_Base9.description>
+  <TM_PistolSpec_Base9.label>ピストル専門化武器</TM_PistolSpec_Base9.label>
+  <TM_PistolSpec_Base9.tools.0.label>銃把殴打</TM_PistolSpec_Base9.tools.0.label>
+  <TM_PistolSpec_Base9.verbs.0.label>ピストル専門化武器</TM_PistolSpec_Base9.verbs.0.label>
+  <TM_PistolSpec_Base9.verbs.Verb_Shoot.label>ピストル専門化武器</TM_PistolSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Plant_Briar.description>禍々しい棘に覆われた木質の蔓が絡み合う危険地帯。上を通るあらゆる者の足を取り、剃刀のように鋭い棘は厚手の衣服すら貫く。</TM_Plant_Briar.description>
+  <TM_Plant_Briar.label>棘の蔓</TM_Plant_Briar.label>
+  <TM_Plant_Paracyte.description>秘術的な蒸散作用によって大気中のマナを吸収し、結晶の繭へと蓄える遺伝子改変植物。株が成熟すると繭は硬質化してマジサイトとなり、収穫できるようになる。植物の残りの部分はガラス質に近い鋭い棘と硬い茎で構成されている。
+
+パラサイトの栽培は難しく、安全に植え付けと収穫を行えるのは熟練の栽培者だけだが、その手間に見合う繊細な美しさを持ち、結晶の稜線に沿って幻想的な光を反射する。
+
+注記: マップ上のパラサイト株数がソフトキャップ（許容上限）を超えると、マップ内のすべてのメイジのマナ回復速度が低下する。上限値はMOD設定で確認可能。総数がソフトキャップ未満であればマナ回復への悪影響はない。</TM_Plant_Paracyte.description>
+  <TM_Plant_Paracyte.label>パラサイトの棘低木</TM_Plant_Paracyte.label>
+  <TM_Plant_Pomanasyrrium.description>その果実を食した者に叡智と洞察、そして精神の澄明さを授けるという伝承に彩られた植物。しかし栽培が難しく他の農作物ほどの収穫量も見込めないため、一般の農家からは敬遠されがちである。
+
+通称『ポマナ』と呼ばれるその果実は生食が可能で非常に美味だが、栄養価は低い。アンブロシアと同様に穏やかな多幸感をもたらし、精神を心地よく落ち着かせる効果がある。</TM_Plant_Pomanasyrrium.description>
+  <TM_Plant_Pomanasyrrium.label>ポマナシリウムの低木</TM_Plant_Pomanasyrrium.label>
+  <TM_PoisonTrap.description>枝と麻紐で作られた罠。素人目には周囲の地形と完全に見分けがつかないが、動物には明確な警告となる匂いが付けられている。獲物が罠を踏むとドルイドの調合毒が霧状に散布され、対象を傷つけるとともに動きを鈍らせる。</TM_PoisonTrap.description>
+  <TM_PoisonTrap.label>毒の罠</TM_PoisonTrap.label>
+  <TM_Poppi.description>一見すると無害でたまらなく愛くるしい小動物。あなたの腕の中に飛び込んで、人生を「明るく照らし出す」ことだけを望んでいる。</TM_Poppi.description>
+  <TM_Poppi.label>ポッピ</TM_Poppi.label>
+  <TM_Poppi.tools.0.label>すりすり</TM_Poppi.tools.0.label>
+  <TM_Portal.description>2つのポータル間を瞬時に移動できる次元門。</TM_Portal.description>
+  <TM_Portal.label>ポータル</TM_Portal.label>
+  <TM_PowerNode.description>メイジが維持し続けている間、電力を供給し続ける秘術エネルギーノード。</TM_PowerNode.description>
+  <TM_PowerNode.label>魔導パワーノード</TM_PowerNode.label>
+  <TM_Projectile_Bard.label>バード飛翔体</TM_Projectile_Bard.label>
+  <TM_Projectile_HealingCircle.label>治癒の魔法陣</TM_Projectile_HealingCircle.label>
+  <TM_Projectile_HealingCircle_I.label>治癒の魔法陣</TM_Projectile_HealingCircle_I.label>
+  <TM_Projectile_HealingCircle_II.label>治癒の魔法陣</TM_Projectile_HealingCircle_II.label>
+  <TM_Projectile_HealingCircle_III.label>治癒の魔法陣</TM_Projectile_HealingCircle_III.label>
+  <TM_Projectile_Priest.label>プリースト飛翔体</TM_Projectile_Priest.label>
+  <TM_Projectile_PsionicBarrier.label>サイオニックバリア</TM_Projectile_PsionicBarrier.label>
+  <TM_Projectile_PsionicBlast.label>サイオニックブラスト</TM_Projectile_PsionicBlast.label>
+  <TM_Psionic_Projectile.label>サイオニック弾</TM_Psionic_Projectile.label>
+  <TM_RawPomanaMash.description>生のポマナシリウムからシリウムを抽出する際に生じる、苦味の強い不味そうな副産物。多少の栄養価は残っているが、主に家畜の飼料や料理の栄養ベースとして利用される。</TM_RawPomanaMash.description>
+  <TM_RawPomanaMash.label>すり潰したポマナ</TM_RawPomanaMash.label>
+  <TM_RawPomanasyrrium.description>夕焼けの橙色から宵闇の菫色まで美しいグラデーションを描く拳大の果実。主に嗜好品として珍重され、生のままデザートとして楽しまれる。生食すると穏やかな多幸感と精神の安らぎをもたらし、思考の回路を開いて意識を拡張する働きがあることが知られている。</TM_RawPomanasyrrium.description>
+  <TM_RawPomanasyrrium.label>ポマナの果実</TM_RawPomanasyrrium.label>
+  <TM_RifleSpec_Base0.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base0.description>
+  <TM_RifleSpec_Base0.label>ライフル専門化武器</TM_RifleSpec_Base0.label>
+  <TM_RifleSpec_Base0.tools.0.label>銃床</TM_RifleSpec_Base0.tools.0.label>
+  <TM_RifleSpec_Base0.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base0.verbs.0.label>
+  <TM_RifleSpec_Base1.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base1.description>
+  <TM_RifleSpec_Base1.label>ライフル専門化武器</TM_RifleSpec_Base1.label>
+  <TM_RifleSpec_Base1.tools.0.label>銃床</TM_RifleSpec_Base1.tools.0.label>
+  <TM_RifleSpec_Base1.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base1.verbs.0.label>
+  <TM_RifleSpec_Base10.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base10.description>
+  <TM_RifleSpec_Base10.label>ライフル専門化武器</TM_RifleSpec_Base10.label>
+  <TM_RifleSpec_Base10.tools.0.label>銃床</TM_RifleSpec_Base10.tools.0.label>
+  <TM_RifleSpec_Base10.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base10.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base11.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base11.description>
+  <TM_RifleSpec_Base11.label>ライフル専門化武器</TM_RifleSpec_Base11.label>
+  <TM_RifleSpec_Base11.tools.0.label>銃床</TM_RifleSpec_Base11.tools.0.label>
+  <TM_RifleSpec_Base11.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base11.verbs.0.label>
+  <TM_RifleSpec_Base11.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base12.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base12.description>
+  <TM_RifleSpec_Base12.label>ライフル専門化武器</TM_RifleSpec_Base12.label>
+  <TM_RifleSpec_Base12.tools.0.label>銃床</TM_RifleSpec_Base12.tools.0.label>
+  <TM_RifleSpec_Base12.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base12.verbs.0.label>
+  <TM_RifleSpec_Base12.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base13.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base13.description>
+  <TM_RifleSpec_Base13.label>ライフル専門化武器</TM_RifleSpec_Base13.label>
+  <TM_RifleSpec_Base13.tools.0.label>銃床</TM_RifleSpec_Base13.tools.0.label>
+  <TM_RifleSpec_Base13.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base13.verbs.0.label>
+  <TM_RifleSpec_Base13.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base14.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base14.description>
+  <TM_RifleSpec_Base14.label>ライフル専門化武器</TM_RifleSpec_Base14.label>
+  <TM_RifleSpec_Base14.tools.0.label>銃床</TM_RifleSpec_Base14.tools.0.label>
+  <TM_RifleSpec_Base14.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base14.verbs.0.label>
+  <TM_RifleSpec_Base14.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base15.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base15.description>
+  <TM_RifleSpec_Base15.label>ライフル専門化武器</TM_RifleSpec_Base15.label>
+  <TM_RifleSpec_Base15.tools.0.label>銃床</TM_RifleSpec_Base15.tools.0.label>
+  <TM_RifleSpec_Base15.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base15.verbs.0.label>
+  <TM_RifleSpec_Base15.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base16.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base16.description>
+  <TM_RifleSpec_Base16.label>ライフル専門化武器</TM_RifleSpec_Base16.label>
+  <TM_RifleSpec_Base16.tools.0.label>銃床</TM_RifleSpec_Base16.tools.0.label>
+  <TM_RifleSpec_Base16.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base16.verbs.0.label>
+  <TM_RifleSpec_Base16.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base17.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base17.description>
+  <TM_RifleSpec_Base17.label>ライフル専門化武器</TM_RifleSpec_Base17.label>
+  <TM_RifleSpec_Base17.tools.0.label>銃床</TM_RifleSpec_Base17.tools.0.label>
+  <TM_RifleSpec_Base17.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base17.verbs.0.label>
+  <TM_RifleSpec_Base17.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base18.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base18.description>
+  <TM_RifleSpec_Base18.label>ライフル専門化武器</TM_RifleSpec_Base18.label>
+  <TM_RifleSpec_Base18.tools.0.label>銃床</TM_RifleSpec_Base18.tools.0.label>
+  <TM_RifleSpec_Base18.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base18.verbs.0.label>
+  <TM_RifleSpec_Base18.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base19.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base19.description>
+  <TM_RifleSpec_Base19.label>ライフル専門化武器</TM_RifleSpec_Base19.label>
+  <TM_RifleSpec_Base19.tools.0.label>銃床</TM_RifleSpec_Base19.tools.0.label>
+  <TM_RifleSpec_Base19.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base19.verbs.0.label>
+  <TM_RifleSpec_Base19.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base2.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base2.description>
+  <TM_RifleSpec_Base2.label>ライフル専門化武器</TM_RifleSpec_Base2.label>
+  <TM_RifleSpec_Base2.tools.0.label>銃床</TM_RifleSpec_Base2.tools.0.label>
+  <TM_RifleSpec_Base2.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base2.verbs.0.label>
+  <TM_RifleSpec_Base2.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base3.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base3.description>
+  <TM_RifleSpec_Base3.label>ライフル専門化武器</TM_RifleSpec_Base3.label>
+  <TM_RifleSpec_Base3.tools.0.label>銃床</TM_RifleSpec_Base3.tools.0.label>
+  <TM_RifleSpec_Base3.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base3.verbs.0.label>
+  <TM_RifleSpec_Base3.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base4.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base4.description>
+  <TM_RifleSpec_Base4.label>ライフル専門化武器</TM_RifleSpec_Base4.label>
+  <TM_RifleSpec_Base4.tools.0.label>銃床</TM_RifleSpec_Base4.tools.0.label>
+  <TM_RifleSpec_Base4.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base4.verbs.0.label>
+  <TM_RifleSpec_Base4.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base5.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base5.description>
+  <TM_RifleSpec_Base5.label>ライフル専門化武器</TM_RifleSpec_Base5.label>
+  <TM_RifleSpec_Base5.tools.0.label>銃床</TM_RifleSpec_Base5.tools.0.label>
+  <TM_RifleSpec_Base5.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base5.verbs.0.label>
+  <TM_RifleSpec_Base5.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base6.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base6.description>
+  <TM_RifleSpec_Base6.label>ライフル専門化武器</TM_RifleSpec_Base6.label>
+  <TM_RifleSpec_Base6.tools.0.label>銃床</TM_RifleSpec_Base6.tools.0.label>
+  <TM_RifleSpec_Base6.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base6.verbs.0.label>
+  <TM_RifleSpec_Base6.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base7.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base7.description>
+  <TM_RifleSpec_Base7.label>ライフル専門化武器</TM_RifleSpec_Base7.label>
+  <TM_RifleSpec_Base7.tools.0.label>銃床</TM_RifleSpec_Base7.tools.0.label>
+  <TM_RifleSpec_Base7.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base7.verbs.0.label>
+  <TM_RifleSpec_Base7.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base8.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base8.description>
+  <TM_RifleSpec_Base8.label>ライフル専門化武器</TM_RifleSpec_Base8.label>
+  <TM_RifleSpec_Base8.tools.0.label>銃床</TM_RifleSpec_Base8.tools.0.label>
+  <TM_RifleSpec_Base8.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base8.verbs.0.label>
+  <TM_RifleSpec_Base8.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base9.description>スペシャリストが手にしたライフル。</TM_RifleSpec_Base9.description>
+  <TM_RifleSpec_Base9.label>ライフル専門化武器</TM_RifleSpec_Base9.label>
+  <TM_RifleSpec_Base9.tools.0.label>銃床</TM_RifleSpec_Base9.tools.0.label>
+  <TM_RifleSpec_Base9.verbs.0.label>ライフル専門化武器</TM_RifleSpec_Base9.verbs.0.label>
+  <TM_RifleSpec_Base9.verbs.Verb_Shoot.label>ライフル専門化武器</TM_RifleSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>迅速</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.description>柄から切っ先に至るまで精緻なルーンが刻み込まれた巨大な大剣。未知の素材で鍛えられており、剃刀のように鋭い刃を備えながら、その巨体からは想像もつかないほど軽い。大きさにもかかわらず取り回しは極めて軽快で、刀身そのものが力を帯びて唸りを上げているかのようである。失われた超古代技術の産物か、あるいは神秘の力で生み出されたものか、その起源は測り知れない。唯一の手がかりは、柄に優美な書体で刻まれた『Ruunbled』という小さな銘だけだ。製造企業の名か、刀匠の名か、それとも剣そのものの真名かは定かでないが、この武器が同種の剣の頂点に立つ一振りであることだけは間違いない。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+クールダウン: -20%
+エネルギー消費: -20%
+ダメージ補正: +25%
+秘術耐性: +25%
+命中時に迅速付与 (20%)
+偏向 (30%)
+なぎ払い攻撃</TM_Ruunbled.description>
+  <TM_Ruunbled.label>ルーンブレッド</TM_Ruunbled.label>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>迅速</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_Ruunbled.tools.0.label>柄頭</TM_Ruunbled.tools.0.label>
+  <TM_Ruunbled.tools.1.label>切っ先</TM_Ruunbled.tools.1.label>
+  <TM_Ruunbled.tools.2.label>刃</TM_Ruunbled.tools.2.label>
+  <TM_SagesMask.description>着用者の素顔を覆い隠すよう精巧に作られた、神秘と叡智が調和する仮面。表面には繊細な線刻が施され、古の紋様と律動的な曲線が織り重なって叡智と威厳の相貌を描き出している。この種の仮面は着用者の肉体的な五感を適度に遮断し、深い集中力と精神統一をもたらすために用いられる。
+
+『静謐の仮面』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+エネルギー消費: -10%
+エネルギー回復速度: +10%
+クラス経験値獲得量: +10%
+秘術威力: +10%</TM_SagesMask.description>
+  <TM_SagesMask.label>静謐の仮面</TM_SagesMask.label>
+  <TM_SandstoneGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_SandstoneGolem.description>
+  <TM_SandstoneGolem.label>砂岩ゴーレム</TM_SandstoneGolem.label>
+  <TM_SandstoneGolem.tools.0.label>強打</TM_SandstoneGolem.tools.0.label>
+  <TM_SandstoneGolem.tools.1.label>左拳</TM_SandstoneGolem.tools.1.label>
+  <TM_SandstoneGolem.tools.2.label>右拳</TM_SandstoneGolem.tools.2.label>
+  <TM_ScornIncoming.label>スコーン（飛来）</TM_ScornIncoming.label>
+  <TM_ScornLeaving.label>スコーン（飛翔）</TM_ScornLeaving.label>
+  <TM_Sentinel.description>恐ろしげな怪物の姿を模して彫られた石像。平均的な人間よりひと回り小さく、一見すると粗削りな造りに見えるが、目や耳、鉤爪だけは妙に精巧に彫り込まれている。
+
+石像に近づくと、石の守護獣の瞳に宿る不気味な光がこちらを追っているように見え、監視されているかのような感覚に襲われる。</TM_Sentinel.description>
+  <TM_Sentinel.label>センチネル</TM_Sentinel.label>
+  <TM_SentinelR.description>かつてただの石像だったものは今、縄張りを荒らす者を獰猛に排除する守護獣と化した。一つの岩塊に癒着していたはずの四肢が自在に動き……大地も生身も等しく引き裂いていく。</TM_SentinelR.description>
+  <TM_SentinelR.label>センチネル</TM_SentinelR.label>
+  <TM_SentinelR.meatLabel>石肉</TM_SentinelR.meatLabel>
+  <TM_SentinelR.race.meatLabel>石肉</TM_SentinelR.race.meatLabel>
+  <TM_SentinelR.tools.0.label>鉤爪</TM_SentinelR.tools.0.label>
+  <TM_SentinelR.tools.1.label>歯</TM_SentinelR.tools.1.label>
+  <TM_ShotgunSpec_Base0.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base0.description>
+  <TM_ShotgunSpec_Base0.label>ショットガン専門化武器</TM_ShotgunSpec_Base0.label>
+  <TM_ShotgunSpec_Base0.tools.0.label>銃床強打</TM_ShotgunSpec_Base0.tools.0.label>
+  <TM_ShotgunSpec_Base0.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base0.verbs.0.label>
+  <TM_ShotgunSpec_Base1.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base1.description>
+  <TM_ShotgunSpec_Base1.label>ショットガン専門化武器</TM_ShotgunSpec_Base1.label>
+  <TM_ShotgunSpec_Base1.tools.0.label>銃床強打</TM_ShotgunSpec_Base1.tools.0.label>
+  <TM_ShotgunSpec_Base1.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base1.verbs.0.label>
+  <TM_ShotgunSpec_Base10.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base10.description>
+  <TM_ShotgunSpec_Base10.label>ショットガン専門化武器</TM_ShotgunSpec_Base10.label>
+  <TM_ShotgunSpec_Base10.tools.0.label>銃床強打</TM_ShotgunSpec_Base10.tools.0.label>
+  <TM_ShotgunSpec_Base10.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base10.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base11.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base11.description>
+  <TM_ShotgunSpec_Base11.label>ショットガン専門化武器</TM_ShotgunSpec_Base11.label>
+  <TM_ShotgunSpec_Base11.tools.0.label>銃床強打</TM_ShotgunSpec_Base11.tools.0.label>
+  <TM_ShotgunSpec_Base11.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base11.verbs.0.label>
+  <TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base12.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base12.description>
+  <TM_ShotgunSpec_Base12.label>ショットガン専門化武器</TM_ShotgunSpec_Base12.label>
+  <TM_ShotgunSpec_Base12.tools.0.label>銃床強打</TM_ShotgunSpec_Base12.tools.0.label>
+  <TM_ShotgunSpec_Base12.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base12.verbs.0.label>
+  <TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base13.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base13.description>
+  <TM_ShotgunSpec_Base13.label>ショットガン専門化武器</TM_ShotgunSpec_Base13.label>
+  <TM_ShotgunSpec_Base13.tools.0.label>銃床強打</TM_ShotgunSpec_Base13.tools.0.label>
+  <TM_ShotgunSpec_Base13.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base13.verbs.0.label>
+  <TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base14.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base14.description>
+  <TM_ShotgunSpec_Base14.label>ショットガン専門化武器</TM_ShotgunSpec_Base14.label>
+  <TM_ShotgunSpec_Base14.tools.0.label>銃床強打</TM_ShotgunSpec_Base14.tools.0.label>
+  <TM_ShotgunSpec_Base14.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base14.verbs.0.label>
+  <TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base15.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base15.description>
+  <TM_ShotgunSpec_Base15.label>ショットガン専門化武器</TM_ShotgunSpec_Base15.label>
+  <TM_ShotgunSpec_Base15.tools.0.label>銃床強打</TM_ShotgunSpec_Base15.tools.0.label>
+  <TM_ShotgunSpec_Base15.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base15.verbs.0.label>
+  <TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base16.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base16.description>
+  <TM_ShotgunSpec_Base16.label>ショットガン専門化武器</TM_ShotgunSpec_Base16.label>
+  <TM_ShotgunSpec_Base16.tools.0.label>銃床強打</TM_ShotgunSpec_Base16.tools.0.label>
+  <TM_ShotgunSpec_Base16.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base16.verbs.0.label>
+  <TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base17.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base17.description>
+  <TM_ShotgunSpec_Base17.label>ショットガン専門化武器</TM_ShotgunSpec_Base17.label>
+  <TM_ShotgunSpec_Base17.tools.0.label>銃床強打</TM_ShotgunSpec_Base17.tools.0.label>
+  <TM_ShotgunSpec_Base17.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base17.verbs.0.label>
+  <TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base18.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base18.description>
+  <TM_ShotgunSpec_Base18.label>ショットガン専門化武器</TM_ShotgunSpec_Base18.label>
+  <TM_ShotgunSpec_Base18.tools.0.label>銃床強打</TM_ShotgunSpec_Base18.tools.0.label>
+  <TM_ShotgunSpec_Base18.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base18.verbs.0.label>
+  <TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base19.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base19.description>
+  <TM_ShotgunSpec_Base19.label>ショットガン専門化武器</TM_ShotgunSpec_Base19.label>
+  <TM_ShotgunSpec_Base19.tools.0.label>銃床強打</TM_ShotgunSpec_Base19.tools.0.label>
+  <TM_ShotgunSpec_Base19.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base19.verbs.0.label>
+  <TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base2.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base2.description>
+  <TM_ShotgunSpec_Base2.label>ショットガン専門化武器</TM_ShotgunSpec_Base2.label>
+  <TM_ShotgunSpec_Base2.tools.0.label>銃床強打</TM_ShotgunSpec_Base2.tools.0.label>
+  <TM_ShotgunSpec_Base2.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base2.verbs.0.label>
+  <TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base3.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base3.description>
+  <TM_ShotgunSpec_Base3.label>ショットガン専門化武器</TM_ShotgunSpec_Base3.label>
+  <TM_ShotgunSpec_Base3.tools.0.label>銃床強打</TM_ShotgunSpec_Base3.tools.0.label>
+  <TM_ShotgunSpec_Base3.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base3.verbs.0.label>
+  <TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base4.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base4.description>
+  <TM_ShotgunSpec_Base4.label>ショットガン専門化武器</TM_ShotgunSpec_Base4.label>
+  <TM_ShotgunSpec_Base4.tools.0.label>銃床強打</TM_ShotgunSpec_Base4.tools.0.label>
+  <TM_ShotgunSpec_Base4.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base4.verbs.0.label>
+  <TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base5.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base5.description>
+  <TM_ShotgunSpec_Base5.label>ショットガン専門化武器</TM_ShotgunSpec_Base5.label>
+  <TM_ShotgunSpec_Base5.tools.0.label>銃床強打</TM_ShotgunSpec_Base5.tools.0.label>
+  <TM_ShotgunSpec_Base5.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base5.verbs.0.label>
+  <TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base6.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base6.description>
+  <TM_ShotgunSpec_Base6.label>ショットガン専門化武器</TM_ShotgunSpec_Base6.label>
+  <TM_ShotgunSpec_Base6.tools.0.label>銃床強打</TM_ShotgunSpec_Base6.tools.0.label>
+  <TM_ShotgunSpec_Base6.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base6.verbs.0.label>
+  <TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base7.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base7.description>
+  <TM_ShotgunSpec_Base7.label>ショットガン専門化武器</TM_ShotgunSpec_Base7.label>
+  <TM_ShotgunSpec_Base7.tools.0.label>銃床強打</TM_ShotgunSpec_Base7.tools.0.label>
+  <TM_ShotgunSpec_Base7.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base7.verbs.0.label>
+  <TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base8.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base8.description>
+  <TM_ShotgunSpec_Base8.label>ショットガン専門化武器</TM_ShotgunSpec_Base8.label>
+  <TM_ShotgunSpec_Base8.tools.0.label>銃床強打</TM_ShotgunSpec_Base8.tools.0.label>
+  <TM_ShotgunSpec_Base8.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base8.verbs.0.label>
+  <TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base9.description>スペシャリストが手にしたショットガン。</TM_ShotgunSpec_Base9.description>
+  <TM_ShotgunSpec_Base9.label>ショットガン専門化武器</TM_ShotgunSpec_Base9.label>
+  <TM_ShotgunSpec_Base9.tools.0.label>銃床強打</TM_ShotgunSpec_Base9.tools.0.label>
+  <TM_ShotgunSpec_Base9.verbs.0.label>ショットガン専門化武器</TM_ShotgunSpec_Base9.verbs.0.label>
+  <TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>ショットガン専門化武器</TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_SilkGolem.description>布と糸を束ねてナメクジのような形に仕立てた構造体。唯一はっきりした特徴は、人懐っこく表情豊かな顔だけである。</TM_SilkGolem.description>
+  <TM_SilkGolem.label>シルクゴーレム</TM_SilkGolem.label>
+  <TM_SilkGolem.tools.0.label>強打</TM_SilkGolem.tools.0.label>
+  <TM_SilkGolem_Workstation.description>ゴーレム術の基礎原理を応用し、布と絹で仕立てた定形を持たない柔軟なゴーレム。主な役割は看守作業や社交業務だが、装甲を持たない柔らかな構造ゆえに重労働や戦闘には向いていない。
+
+休眠中は改造やアップグレードを施すことができる。シルクゴーレムは時間経過で少しずつエネルギーを自然回復する。起動には最大2秒を要する。</TM_SilkGolem_Workstation.description>
+  <TM_SilkGolem_Workstation.label>休眠中のシルクゴーレム</TM_SilkGolem_Workstation.label>
+  <TM_SkeletonLichR.description>悪意と憎悪の霊魂が宿った、古のリッチの朽ち果てた白骨。生前何者であったかはもはや失われ、すべての生者を滅ぼして不死の世界へと置き換えることだけを目的としている。</TM_SkeletonLichR.description>
+  <TM_SkeletonLichR.label>スケルトンリッチ</TM_SkeletonLichR.label>
+  <TM_SkeletonLichR.tools.0.label>左手</TM_SkeletonLichR.tools.0.label>
+  <TM_SkeletonLichR.tools.1.label>右手</TM_SkeletonLichR.tools.1.label>
+  <TM_SkeletonLichR.tools.2.label>死の凝視</TM_SkeletonLichR.tools.2.label>
+  <TM_SkeletonR.description>死霊術の力によって蘇生された生物の白骨死体。主の命令に従い、あらゆる生者を滅ぼす本能だけに突き動かされている。</TM_SkeletonR.description>
+  <TM_SkeletonR.label>スケルトン</TM_SkeletonR.label>
+  <TM_SkeletonR.tools.0.label>左拳</TM_SkeletonR.tools.0.label>
+  <TM_SkeletonR.tools.1.label>右拳</TM_SkeletonR.tools.1.label>
+  <TM_SkeletonR.tools.2.label>歯</TM_SkeletonR.tools.2.label>
+  <TM_SlateGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_SlateGolem.description>
+  <TM_SlateGolem.label>粘板岩ゴーレム</TM_SlateGolem.label>
+  <TM_SlateGolem.tools.0.label>強打</TM_SlateGolem.tools.0.label>
+  <TM_SlateGolem.tools.1.label>左拳</TM_SlateGolem.tools.1.label>
+  <TM_SlateGolem.tools.2.label>右拳</TM_SlateGolem.tools.2.label>
+  <TM_SpellStaff_Blink.description>固定効果の『ブリンク』が10回分封じられた杖。装備すると、射線を必要とせず20セル以内の空いている歩行可能セルへ使用者を瞬時に転移させられる。詠唱時間1秒、クールダウン2秒。誰でも使用でき、マナや呪文の習得は不要。魔法スキルによる性能補正は受けない。再充填はできず、最後の使用後に消滅する。簡易な打撃近接武器としても使える。</TM_SpellStaff_Blink.description>
+  <TM_SpellStaff_Blink.label>充填杖：ブリンク</TM_SpellStaff_Blink.label>
+  <TM_SpellStaff_Blink.tools.0.label>柄</TM_SpellStaff_Blink.tools.0.label>
+  <TM_SpellStaff_CureDisease.description>感染症、インフルエンザ、ペスト、マラリア、眠り病、回虫、筋肉寄生虫、食中毒、または殺人鬼化症（スカリア）のうち1つを除去する。その他の症状には影響しない。射程: 12セル（要射線）。準備時間: 2秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_CureDisease.description>
+  <TM_SpellStaff_CureDisease.label>充填杖：疾病治癒</TM_SpellStaff_CureDisease.label>
+  <TM_SpellStaff_CureDisease.tools.0.label>柄</TM_SpellStaff_CureDisease.tools.0.label>
+  <TM_SpellStaff_Fireball.description>固定威力の『ファイアボール』が10回分封じられた杖。装備すると、最大24セル先へ半径1.9セルに18の火炎ダメージを与えるファイアボールを放てる。詠唱時間1秒、クールダウン2秒。誰でも使用でき、マナや呪文の習得は不要。魔法スキルによる威力補正は受けない。再充填はできず、最後の使用後に消滅する。簡易な打撃近接武器としても使える。</TM_SpellStaff_Fireball.description>
+  <TM_SpellStaff_Fireball.label>充填杖：ファイアボール</TM_SpellStaff_Fireball.label>
+  <TM_SpellStaff_Fireball.tools.0.label>柄</TM_SpellStaff_Fireball.tools.0.label>
+  <TM_SpellStaff_Heal.description>固定効果の『ヒール』が10回分封じられた杖。装備すると、異なる部位にある自然治癒可能な傷を最大3箇所まで癒やし、それぞれHPを8回復できる。射程: 12セル。詠唱時間0.3秒、クールダウン2秒。敵対的な対象、アンデッド、メカノイドは治療できない。誰でも使用でき、マナや呪文の習得は不要。魔法スキルによる性能補正は受けない。再充填はできず、最後の使用後に消滅する。簡易な打撃近接武器としても使える。</TM_SpellStaff_Heal.description>
+  <TM_SpellStaff_Heal.label>充填杖：ヒール</TM_SpellStaff_Heal.label>
+  <TM_SpellStaff_Heal.tools.0.label>柄</TM_SpellStaff_Heal.tools.0.label>
+  <TM_SpellStaff_Lightning.description>最初に命中した対象へ18の電撃ダメージを与える雷弾を放つ。発射した時点で外れた場合も1回分消費される。射程: 24セル（要射線）。準備時間: 1秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_Lightning.description>
+  <TM_SpellStaff_Lightning.label>充填杖：ライトニング</TM_SpellStaff_Lightning.label>
+  <TM_SpellStaff_Lightning.tools.0.label>柄</TM_SpellStaff_Lightning.tools.0.label>
+  <TM_SpellStaff_Portal.description>1日間持続する一対の連結された仮設ポータルを生成する。空いている入口セル、読み込み済みマップ、および空いている出口セルを順に選択すること。いずれかのポータルを右クリックすると移動できる。カメラの自動切り替えは行われず、新規マップの生成もできない。キャンセル時は消費されない。射程: 12セル（要射線）。準備時間: 3秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_Portal.description>
+  <TM_SpellStaff_Portal.label>充填杖：ポータル</TM_SpellStaff_Portal.label>
+  <TM_SpellStaff_Portal.tools.0.label>柄</TM_SpellStaff_Portal.tools.0.label>
+  <TM_SpellStaff_Purify.description>古傷（傷跡）、喘息、腰痛、虚弱、白内障、難聴、動脈硬化、またはルシフェリウム以外の薬物依存症のうち1つを除去する。欠損部位の再生やその他の任意の症状の治療は行えない。射程: 12セル（要射線）。準備時間: 3秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_Purify.description>
+  <TM_SpellStaff_Purify.label>充填杖：ピュリファイ</TM_SpellStaff_Purify.label>
+  <TM_SpellStaff_Purify.tools.0.label>柄</TM_SpellStaff_Purify.tools.0.label>
+  <TM_SpellStaff_Regeneration.description>20秒間にわたり2秒ごとに自然治癒可能な傷1箇所を最大5ずつ回復する（合計最大50）。欠損部位の再生や古傷の治療は行えず、効果は重複しない。射程: 12セル（要射線）。準備時間: 1.5秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_Regeneration.description>
+  <TM_SpellStaff_Regeneration.label>充填杖：リジェネレイト</TM_SpellStaff_Regeneration.label>
+  <TM_SpellStaff_Regeneration.tools.0.label>柄</TM_SpellStaff_Regeneration.tools.0.label>
+  <TM_SpellStaff_Soothe.description>1日間、心情に+6のボーナスを付与する。効果中は重複せず、再付与による時間更新も行えない。心情ゲージを持つ生存中の友好的ポーンが対象。射程: 12セル（要射線）。準備時間: 1秒、クールダウン: 2秒。主武器スロットに装備して使用する。使用回数10回（再充填不可、使い切ると消滅）。マナや呪文の習得なしに誰でも使用可能。効果量は固定。</TM_SpellStaff_Soothe.description>
+  <TM_SpellStaff_Soothe.label>充填杖：鎮静</TM_SpellStaff_Soothe.label>
+  <TM_SpellStaff_Soothe.tools.0.label>柄</TM_SpellStaff_Soothe.tools.0.label>
+  <TM_SpiritBearR.description>安定と剛力の象徴たる霊熊。逆境に立ち向かう勇気を求める者たちに古来より畏敬されてきた守護霊獣であり、肉体の強靭さと耐久力を支え、仲間を猛然と守護する。</TM_SpiritBearR.description>
+  <TM_SpiritBearR.label>スピリットベア</TM_SpiritBearR.label>
+  <TM_SpiritBearR.tools.0.label>左前足</TM_SpiritBearR.tools.0.label>
+  <TM_SpiritBearR.tools.1.label>右前足</TM_SpiritBearR.tools.1.label>
+  <TM_SpiritBearR.tools.2.label>噛み裂き</TM_SpiritBearR.tools.2.label>
+  <TM_SpiritBearR.tools.3.label>頭</TM_SpiritBearR.tools.3.label>
+  <TM_SpiritCrow.lifeStages.4.label>スピリットクロウ</TM_SpiritCrow.lifeStages.4.label>
+  <TM_SpiritCrowR.description>生命の神秘と魔術に深く結びついた霊鴉。鋭い洞察をもたらし意志の実現を助ける存在であり、吉凶を問わず運命の兆しを告げる使者でもある。この鴉に守護霊獣として選ばれた者は、千里眼や変容、そして魔力との交感を深めるうえで大きな助けを得るだろう。</TM_SpiritCrowR.description>
+  <TM_SpiritCrowR.label>スピリットクロウ</TM_SpiritCrowR.label>
+  <TM_SpiritCrowR.tools.0.label>鉤爪</TM_SpiritCrowR.tools.0.label>
+  <TM_SpiritCrowR.tools.1.label>くちばし</TM_SpiritCrowR.tools.1.label>
+  <TM_SpiritCrowR.tools.2.label>頭</TM_SpiritCrowR.tools.2.label>
+  <TM_SpiritMongooseR.description>聡明で適応力に優れた霊獣マングース。世界に対する飽くなき好奇心を体現しつつ、飛ぶ前に見極める慎重さも兼ね備えている。持ち前の機転と俊敏さを活かして敵へ必殺の一撃を叩き込んだり、素早く物資を運んだりする。守護霊獣の中で最も遊び心に富んだ存在でもある。</TM_SpiritMongooseR.description>
+  <TM_SpiritMongooseR.label>スピリットマングース</TM_SpiritMongooseR.label>
+  <TM_SpiritMongooseR.tools.0.label>左爪</TM_SpiritMongooseR.tools.0.label>
+  <TM_SpiritMongooseR.tools.1.label>右爪</TM_SpiritMongooseR.tools.1.label>
+  <TM_SpiritMongooseR.tools.3.label>頭</TM_SpiritMongooseR.tools.3.label>
+  <TM_SpiritTD.description>未知の力によって物質界へ繋ぎ止められた彷徨える霊魂。</TM_SpiritTD.description>
+  <TM_SpiritTD.label>スピリット</TM_SpiritTD.label>
+  <TM_SpiritTD.tools.0.label>霊撃</TM_SpiritTD.tools.0.label>
+  <TM_SpiritWolfR.description>強大なシャーマンの呼びかけに応じて物質界に顕現する霊狼。単独でも危険な獣だが、群れで狩りを行うときには恐るべき脅威となる。一定時間が経過するか倒されると再びエーテルへと還っていく。</TM_SpiritWolfR.description>
+  <TM_SpiritWolfR.label>スピリットウルフ</TM_SpiritWolfR.label>
+  <TM_SpiritWolfR.tools.0.label>左爪</TM_SpiritWolfR.tools.0.label>
+  <TM_SpiritWolfR.tools.1.label>右爪</TM_SpiritWolfR.tools.1.label>
+  <TM_SpiritWolfR.tools.3.label>頭</TM_SpiritWolfR.tools.3.label>
+  <TM_StoneGolem.description>石から彫り出され、魔法で命を吹き込まれたシンプルなゴーレム。</TM_StoneGolem.description>
+  <TM_StoneGolem.label>ストーンゴーレム</TM_StoneGolem.label>
+  <TM_StoneGolem.tools.0.label>強打</TM_StoneGolem.tools.0.label>
+  <TM_StoneGolem.tools.1.label>左拳</TM_StoneGolem.tools.1.label>
+  <TM_StoneGolem.tools.2.label>右拳</TM_StoneGolem.tools.2.label>
+  <TM_StoneGolem_Workstation.description>ゴーレム術の基礎原理を応用し、岩石を人型に組み上げた素朴なゴーレム。安価で構造も単純だが、洗練されておらず駆動の大部分を魔法のルーンに頼っているため、その重量も相まって鈍重ながら極めて破壊されにくい。休眠状態では岩石圧縮機を増設でき、エネルギーと投入された岩塊を使って自動的に石材ブロックを切り出せる。
+
+休眠中は改造やアップグレードを施すことができる。ストーンゴーレムは時間経過で少しずつエネルギーを自然回復する。起動には最大10秒を要する。</TM_StoneGolem_Workstation.description>
+  <TM_StoneGolem_Workstation.label>休眠中のストーンゴーレム</TM_StoneGolem_Workstation.label>
+  <TM_StrawGolem.description>身近な素材を組み合わせて人型に仕立てたゴーレム。</TM_StrawGolem.description>
+  <TM_StrawGolem.label>ストローゴーレム</TM_StrawGolem.label>
+  <TM_StrawGolem.tools.0.label>左拳</TM_StrawGolem.tools.0.label>
+  <TM_StrawGolem.tools.1.label>右拳</TM_StrawGolem.tools.1.label>
+  <TM_StrawGolem_Workstation.description>ゴーレム術の基礎原理を応用し、木材と干し草を人型に束ねて造られた素朴なゴーレム。安価で扱いやすく畑仕事を得意としており、新たな作物の種まきを行える。軽量で柔軟な素材ゆえにコロニーの清掃作業にも最適だが、極めて燃えやすい。稼働中・休眠中を問わず周囲の植物の成長を促進する。
+
+休眠中は改造やアップグレードを施すことができる。ストローゴーレムは時間経過で少しずつエネルギーを自然回復する。起動には最大3秒を要する。</TM_StrawGolem_Workstation.description>
+  <TM_StrawGolem_Workstation.label>休眠中のストローゴーレム</TM_StrawGolem_Workstation.label>
+  <TM_SummonedPawn.label>飛翔体</TM_SummonedPawn.label>
+  <TM_SummonedPawn.meatLabel>肉</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawn.race.meatLabel>肉</TM_SummonedPawn.race.meatLabel>
+  <TM_Sunlight.description>作物が育つほど強い光を持続的に放つ次元ポケット。</TM_Sunlight.description>
+  <TM_Sunlight.label>サンライト</TM_Sunlight.label>
+  <TM_Syrrium.description>すり潰したポマナの果肉を煮沸し、有効成分を分離・蒸留して得られる液体。生のポマナよりもはるかに強烈な作用をもたらす。化学的には薬物に分類され軽度の身体依存を引き起こすことがあるが、それ以上に厄介なのは、薬が切れると自分の能力が衰えたように感じて自信や精神の均衡を保つためにシリウムを求め続けてしまう精神的な誘惑である。
+
+ポマナシリウムが洞察と澄明さを授けるという伝承は世間では単なるおとぎ話扱いされているが、化学研究によって少なくともメイジに対してはその作用が実在することが証明されており、これこそがポマナシリウムを栽培する最大の理由となっている。適切に精製されたシリウムはメイジのマナ回路を広げ、マナの循環を加速させるとともに秘術を行使する際の消耗を軽減する。なお、生の果実を食した際の効果とは重複しない。</TM_Syrrium.description>
+  <TM_Syrrium.ingestible.ingestCommandString>{0}を飲む</TM_Syrrium.ingestible.ingestCommandString>
+  <TM_Syrrium.ingestible.ingestReportString>{0}を飲んでいる。</TM_Syrrium.ingestible.ingestReportString>
+  <TM_Syrrium.label>シリウム</TM_Syrrium.label>
+  <TM_TechnoTurret_Base.description>Mark-IVは重火器システム並みの火力を提供する展開式タレットである。非使用時には小型化機構によって容易に携行できる。Mark-IVの中核を成すのは小型化状態のまま純粋なエネルギーで機体の修復と弾薬補給を行う物質変換器だが、プラスチールやハイパーウィーブで補強しても変換時の過酷な負荷に素材が耐えきれず、故障や部品破損が頻発していた。
+
+そこでテクノマンサーたちがこのシステムを改良し、展開中の弾薬生成から修復・再小型化プロセスに至るまでを秘術エネルギーの制御によって賄えるようにした。
+
+重量があるため、展開中のMark-IVを移動させることはできない。</TM_TechnoTurret_Base.description>
+  <TM_TechnoTurret_Base.label>Mark-IV</TM_TechnoTurret_Base.label>
+  <TM_TechnoTurret_Base_RL.description>Mark-IVは重火器システム並みの火力を提供する展開式タレットである。非使用時には小型化機構によって容易に携行できる。Mark-IVの中核を成すのは小型化状態のまま純粋なエネルギーで機体の修復と弾薬補給を行う物質変換器だが、プラスチールやハイパーウィーブで補強しても変換時の過酷な負荷に素材が耐えきれず、故障や部品破損が頻発していた。
+
+そこでテクノマンサーたちがこのシステムを改良し、展開中の弾薬生成から修復・再小型化プロセスに至るまでを秘術エネルギーの制御によって賄えるようにした。
+
+重量があるため、展開中のMark-IVを移動させることはできない。</TM_TechnoTurret_Base_RL.description>
+  <TM_TechnoTurret_Base_RL.label>Mark-IV</TM_TechnoTurret_Base_RL.label>
+  <TM_TechnoTurret_Base_RL_MTR.description>Mark-IVは重火器システム並みの火力を提供する展開式タレットである。非使用時には小型化機構によって容易に携行できる。Mark-IVの中核を成すのは小型化状態のまま純粋なエネルギーで機体の修復と弾薬補給を行う物質変換器だが、プラスチールやハイパーウィーブで補強しても変換時の過酷な負荷に素材が耐えきれず、故障や部品破損が頻発していた。
+
+そこでテクノマンサーたちがこのシステムを改良し、展開中の弾薬生成から修復・再小型化プロセスに至るまでを秘術エネルギーの制御によって賄えるようにした。
+
+重量があるため、展開中のMark-IVを移動させることはできない。</TM_TechnoTurret_Base_RL_MTR.description>
+  <TM_TechnoTurret_Base_RL_MTR.label>Mark-IV</TM_TechnoTurret_Base_RL_MTR.label>
+  <TM_TechnoWeapon_Base0.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base0.description>
+  <TM_TechnoWeapon_Base0.label>テクノウェポン</TM_TechnoWeapon_Base0.label>
+  <TM_TechnoWeapon_Base0.tools.0.label>銃身強打</TM_TechnoWeapon_Base0.tools.0.label>
+  <TM_TechnoWeapon_Base0.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base1.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base1.description>
+  <TM_TechnoWeapon_Base1.label>テクノウェポン</TM_TechnoWeapon_Base1.label>
+  <TM_TechnoWeapon_Base1.tools.0.label>銃身強打</TM_TechnoWeapon_Base1.tools.0.label>
+  <TM_TechnoWeapon_Base1.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base2.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base2.description>
+  <TM_TechnoWeapon_Base2.label>テクノウェポン</TM_TechnoWeapon_Base2.label>
+  <TM_TechnoWeapon_Base2.tools.0.label>銃身強打</TM_TechnoWeapon_Base2.tools.0.label>
+  <TM_TechnoWeapon_Base2.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base3.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base3.description>
+  <TM_TechnoWeapon_Base3.label>テクノウェポン</TM_TechnoWeapon_Base3.label>
+  <TM_TechnoWeapon_Base3.tools.0.label>銃身強打</TM_TechnoWeapon_Base3.tools.0.label>
+  <TM_TechnoWeapon_Base3.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base4.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base4.description>
+  <TM_TechnoWeapon_Base4.label>テクノウェポン</TM_TechnoWeapon_Base4.label>
+  <TM_TechnoWeapon_Base4.tools.0.label>銃身強打</TM_TechnoWeapon_Base4.tools.0.label>
+  <TM_TechnoWeapon_Base4.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base5.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base5.description>
+  <TM_TechnoWeapon_Base5.label>テクノウェポン</TM_TechnoWeapon_Base5.label>
+  <TM_TechnoWeapon_Base5.tools.0.label>銃身強打</TM_TechnoWeapon_Base5.tools.0.label>
+  <TM_TechnoWeapon_Base5.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base6.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base6.description>
+  <TM_TechnoWeapon_Base6.label>テクノウェポン</TM_TechnoWeapon_Base6.label>
+  <TM_TechnoWeapon_Base6.tools.0.label>銃身強打</TM_TechnoWeapon_Base6.tools.0.label>
+  <TM_TechnoWeapon_Base6.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base7.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base7.description>
+  <TM_TechnoWeapon_Base7.label>テクノウェポン</TM_TechnoWeapon_Base7.label>
+  <TM_TechnoWeapon_Base7.tools.0.label>銃身強打</TM_TechnoWeapon_Base7.tools.0.label>
+  <TM_TechnoWeapon_Base7.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base8.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base8.description>
+  <TM_TechnoWeapon_Base8.label>テクノウェポン</TM_TechnoWeapon_Base8.label>
+  <TM_TechnoWeapon_Base8.tools.0.label>銃身強打</TM_TechnoWeapon_Base8.tools.0.label>
+  <TM_TechnoWeapon_Base8.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base9.description>テクノマンサーによって改造された武器。</TM_TechnoWeapon_Base9.description>
+  <TM_TechnoWeapon_Base9.label>テクノウェポン</TM_TechnoWeapon_Base9.label>
+  <TM_TechnoWeapon_Base9.tools.0.label>銃身強打</TM_TechnoWeapon_Base9.tools.0.label>
+  <TM_TechnoWeapon_Base9.verbs.0.label>テクノウェポン</TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>テクノウェポン</TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+  <TM_TeleportPod.description>ウォーロックが地点間の高速転移に用いる大型の円盤状ポッド。</TM_TeleportPod.description>
+  <TM_TeleportPod.label>テレポートポッド</TM_TeleportPod.label>
+  <TM_TeleportPod_I.description>ウォーロックが地点間の高速転移に用いる大型の円盤状ポッド。</TM_TeleportPod_I.description>
+  <TM_TeleportPod_I.label>テレポートポッド (I)</TM_TeleportPod_I.label>
+  <TM_TeleportPod_II.description>ウォーロックが地点間の高速転移に用いる大型の円盤状ポッド。</TM_TeleportPod_II.description>
+  <TM_TeleportPod_II.label>テレポートポッド (II)</TM_TeleportPod_II.label>
+  <TM_TeleportPod_III.description>ウォーロックが地点間の高速転移に用いる大型の円盤状ポッド。</TM_TeleportPod_III.description>
+  <TM_TeleportPod_III.label>テレポートポッド (III)</TM_TeleportPod_III.label>
+  <TM_Teleporter.description>テレポートポッドを収容するためのポータル発着台。</TM_Teleporter.description>
+  <TM_Teleporter.label>テレポーター</TM_Teleporter.label>
+  <TM_Teleporter_I.description>テレポートポッドを収容するためのポータル発着台。</TM_Teleporter_I.description>
+  <TM_Teleporter_I.label>テレポーター (I)</TM_Teleporter_I.label>
+  <TM_Teleporter_II.description>テレポートポッドを収容するためのポータル発着台。</TM_Teleporter_II.description>
+  <TM_Teleporter_II.label>テレポーター (II)</TM_Teleporter_II.label>
+  <TM_Teleporter_III.description>テレポートポッドを収容するためのポータル発着台。</TM_Teleporter_III.description>
+  <TM_Teleporter_III.label>テレポーター (III)</TM_Teleporter_III.label>
+  <TM_ThrumBow.description>スランボの角を削り出して作られた弓。内部をくり抜いて軽量化し、マジサイト化合物に浸すことで驚くほどしなやかな弾性を与えている。弓幹の全長にわたって秘術の彫刻とエンチャントが施されており、使い手と精神で繋がって狙うべき標的を自ら見極める半ば意思を持った弓だと伝えられる。放たれた矢はほぼ確実に狙った標的を射抜くが、あまりに当たりすぎるために射手自身の本来の技量を過信させてしまう傾向がある。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +20
+エネルギー回復速度: +10%
+ダメージ補正: +20%
+クールダウン: -10%
+クラス経験値獲得量: -20%</TM_ThrumBow.description>
+  <TM_ThrumBow.label>スランボウ</TM_ThrumBow.label>
+  <TM_ThrumBow.tools.0.label>弓幹</TM_ThrumBow.tools.0.label>
+  <TM_ThrumBow.verbs.0.label>スランボウ</TM_ThrumBow.verbs.0.label>
+  <TM_ThrumboAxe.description>複数のスランボの角をマジサイト製の留め金で結合して鍛え上げた戦斧。この留め金は秘術の潜在エネルギーを蓄え、斧を振るう瞬間に物理的な破壊力へと変換して複数の敵をまとめて薙ぎ払う剛撃を生み出す。柄にも使い手の力を増幅する魔法のルーンが刻まれている。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +10
+ダメージ補正: +20%
+秘術耐性: +30%
+なぎ払い攻撃</TM_ThrumboAxe.description>
+  <TM_ThrumboAxe.label>スランボアックス</TM_ThrumboAxe.label>
+  <TM_ThrumboAxe.tools.0.label>柄</TM_ThrumboAxe.tools.0.label>
+  <TM_ThrumboAxe.tools.1.label>刃</TM_ThrumboAxe.tools.1.label>
+  <TM_ThrumboAxe.tools.2.label>角突起</TM_ThrumboAxe.tools.2.label>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>迅速</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.description>スランボの角から鍛え上げられ、秘術エネルギーを宿した剃刀のごとき名刀。金属製の刀身より軽く、極厚の重装甲を除くあらゆる防具を切り裂く。速度と殺傷力を極限まで追求した設計から多くの剣豪に愛用されており、付与されたエンチャントによって短時間ながら使い手の攻撃速度を倍加させることもある。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+クールダウン: -10%
+ダメージ補正: +10%
+命中時に迅速付与 (25%)</TM_ThrumboSaber.description>
+  <TM_ThrumboSaber.label>スランボサーベル</TM_ThrumboSaber.label>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>効果: 迅速</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.tools.0.label>柄頭</TM_ThrumboSaber.tools.0.label>
+  <TM_ThrumboSaber.tools.1.label>切っ先</TM_ThrumboSaber.tools.1.label>
+  <TM_ThrumboSaber.tools.2.label>刃</TM_ThrumboSaber.tools.2.label>
+  <TM_TowerArchive.description>石造りの書見台の上に前管理人の最後の手紙が置かれている。選択すると残された記録を読める。</TM_TowerArchive.description>
+  <TM_TowerArchive.label>管理人の書庫</TM_TowerArchive.label>
+  <TM_TowerBurntCatalogue.description>崩れた書架の間に残された黒焦げの蔵書目録。調査すると書庫の封印の欠片を回収できる。</TM_TowerBurntCatalogue.description>
+  <TM_TowerBurntCatalogue.label>焦げた目録</TM_TowerBurntCatalogue.label>
+  <TM_TowerDeskClue.description>管理人の書斎に残された色褪せた研究手記。調査すると書庫の封印の最後の欠片を回収できる。</TM_TowerDeskClue.description>
+  <TM_TowerDeskClue.label>管理人の研究記録</TM_TowerDeskClue.label>
+  <TM_TowerKitchenLedger.description>ついに開かれることのなかった晩餐会の記録。敵対的な2体の石の従僕を無力化してから入植者を送って調査させること。</TM_TowerKitchenLedger.description>
+  <TM_TowerKitchenLedger.label>執事の帳簿</TM_TowerKitchenLedger.label>
+  <TM_TowerLamp.description>今も生きている結界が穏やかな光を放っている。塔の石積みに直接結び付けられているため、移動も解体もできない。</TM_TowerLamp.description>
+  <TM_TowerLamp.label>塔の結界灯</TM_TowerLamp.label>
+  <TM_TowerScatteredNotes.description>倒れた本棚の傍らに散らばった紙葉。調査すると書庫の封印の欠片を回収できる。</TM_TowerScatteredNotes.description>
+  <TM_TowerScatteredNotes.label>散乱した弟子の手記</TM_TowerScatteredNotes.label>
+  <TM_TowerServitor.description>風化した石造りの厨房従僕。最後に下された命令は「晩餐会が始まるまで何人も通すな」というものだった。招かれた客人はついぞ現れなかったが、命令だけが今も生き続けている。</TM_TowerServitor.description>
+  <TM_TowerServitor.label>石の従僕</TM_TowerServitor.label>
+  <TM_TowerServitor.tools.0.label>石の拳</TM_TowerServitor.tools.0.label>
+  <TM_Trap_Lightning.description>雷の元素を秘術の障壁内に封じ込めて設置された魔法の罠。敵が周囲の魔力線に触れると、封じられた電撃を一気に放電する。</TM_Trap_Lightning.description>
+  <TM_Trap_Lightning.label>ライトニングトラップ</TM_Trap_Lightning.label>
+  <TM_Undead.description>闇の魔術によって動かされている蘇生死体。</TM_Undead.description>
+  <TM_Undead.label>アンデッド</TM_Undead.label>
+  <TM_Undead.tools.0.label>左手</TM_Undead.tools.0.label>
+  <TM_Undead.tools.1.label>右手</TM_Undead.tools.1.label>
+  <TM_Undead.tools.2.label>頭</TM_Undead.tools.2.label>
+  <TM_UnfinishedFleshGolem.description>製作途中のフレッシュゴーレム。</TM_UnfinishedFleshGolem.description>
+  <TM_UnfinishedFleshGolem.label>未完成のフレッシュゴーレム</TM_UnfinishedFleshGolem.label>
+  <TM_UnfinishedFleshGolemUpgrade.description>製作途中のフレッシュゴーレム用アップグレード。</TM_UnfinishedFleshGolemUpgrade.description>
+  <TM_UnfinishedFleshGolemUpgrade.label>未完成のフレッシュゴーレム改修部品</TM_UnfinishedFleshGolemUpgrade.label>
+  <TM_UnfinishedHollowGolem.description>製作途中のホロウゴーレム。</TM_UnfinishedHollowGolem.description>
+  <TM_UnfinishedHollowGolem.label>未完成のホロウゴーレム</TM_UnfinishedHollowGolem.label>
+  <TM_UnfinishedHollowGolemUpgrade.description>製作途中のホロウゴーレム用アップグレード。</TM_UnfinishedHollowGolemUpgrade.description>
+  <TM_UnfinishedHollowGolemUpgrade.label>未完成のホロウゴーレム改修部品</TM_UnfinishedHollowGolemUpgrade.label>
+  <TM_UnfinishedMaharalGolem.description>製作途中のマハラルゴーレム。</TM_UnfinishedMaharalGolem.description>
+  <TM_UnfinishedMaharalGolem.label>未完成のマハラルゴーレム</TM_UnfinishedMaharalGolem.label>
+  <TM_UnfinishedMaharalGolemUpgrade.description>製作途中のマハラルゴーレム用アップグレード。</TM_UnfinishedMaharalGolemUpgrade.description>
+  <TM_UnfinishedMaharalGolemUpgrade.label>未完成のマハラルゴーレム改修部品</TM_UnfinishedMaharalGolemUpgrade.label>
+  <TM_UnfinishedMechaGolem.description>製作途中のメカゴーレム。</TM_UnfinishedMechaGolem.description>
+  <TM_UnfinishedMechaGolem.label>未完成のメカゴーレム</TM_UnfinishedMechaGolem.label>
+  <TM_UnfinishedMechaGolemUpgrade.description>製作途中のメカゴーレム用アップグレード。</TM_UnfinishedMechaGolemUpgrade.description>
+  <TM_UnfinishedMechaGolemUpgrade.label>未完成のメカゴーレム改修部品</TM_UnfinishedMechaGolemUpgrade.label>
+  <TM_UnfinishedSilkGolem.description>製作途中のシルクゴーレム。</TM_UnfinishedSilkGolem.description>
+  <TM_UnfinishedSilkGolem.label>未完成のシルクゴーレム</TM_UnfinishedSilkGolem.label>
+  <TM_UnfinishedSilkGolemUpgrade.description>製作途中のシルクゴーレム用アップグレード。</TM_UnfinishedSilkGolemUpgrade.description>
+  <TM_UnfinishedSilkGolemUpgrade.label>未完成のシルクゴーレム改修部品</TM_UnfinishedSilkGolemUpgrade.label>
+  <TM_UnfinishedStoneGolem.description>製作途中のストーンゴーレム。</TM_UnfinishedStoneGolem.description>
+  <TM_UnfinishedStoneGolem.label>未完成のストーンゴーレム</TM_UnfinishedStoneGolem.label>
+  <TM_UnfinishedStoneGolemUpgrade.description>製作途中のストーンゴーレム用アップグレード。</TM_UnfinishedStoneGolemUpgrade.description>
+  <TM_UnfinishedStoneGolemUpgrade.label>未完成のストーンゴーレム改修部品</TM_UnfinishedStoneGolemUpgrade.label>
+  <TM_UnfinishedStrawGolem.description>製作途中のストローゴーレム。</TM_UnfinishedStrawGolem.description>
+  <TM_UnfinishedStrawGolem.label>未完成のストローゴーレム</TM_UnfinishedStrawGolem.label>
+  <TM_UnfinishedStrawGolemUpgrade.description>製作途中のストローゴーレム用アップグレード。</TM_UnfinishedStrawGolemUpgrade.description>
+  <TM_UnfinishedStrawGolemUpgrade.label>未完成のストローゴーレム改修部品</TM_UnfinishedStrawGolemUpgrade.label>
+  <TM_UnfinishedWoodGolem.description>製作途中のウッドゴーレム。</TM_UnfinishedWoodGolem.description>
+  <TM_UnfinishedWoodGolem.label>未完成のウッドゴーレム</TM_UnfinishedWoodGolem.label>
+  <TM_UnfinishedWoodGolemUpgrade.description>製作途中のウッドゴーレム用アップグレード。</TM_UnfinishedWoodGolemUpgrade.description>
+  <TM_UnfinishedWoodGolemUpgrade.label>未完成のウッドゴーレム改修部品</TM_UnfinishedWoodGolemUpgrade.label>
+  <TM_Water_ElementalR.description>生ける水で形作られたエレメンタル。果てしない忍耐と孤高の精神を体現している。渦巻く水の塊として現れ、時折漂流物を浮かべながら生き物や物体の輪郭を形作る。絶えず流動し、滑るように揺蕩いながら進む。眼前のエレメンタルは一見穏やかに見えるが、その水面下には確かな脅威が潜んでいる。</TM_Water_ElementalR.description>
+  <TM_Water_ElementalR.label>ウォーターエレメンタル</TM_Water_ElementalR.label>
+  <TM_Water_ElementalR.tools.0.label>左腕</TM_Water_ElementalR.tools.0.label>
+  <TM_Water_ElementalR.tools.1.label>右腕</TM_Water_ElementalR.tools.1.label>
+  <TM_Water_ElementalR.tools.2.label>角</TM_Water_ElementalR.tools.2.label>
+  <TM_Wind_ElementalR.description>生ける風で形作られた、超常の速度と敏捷性を誇るエレメンタル。その物理的な姿は霞のような煙から肌を切り裂く旋風へと目まぐるしく変化し、気流がかろうじて人型の輪郭を描き出す。嵐の力を秘めており、敵に対して躊躇なくその猛威を振るう。</TM_Wind_ElementalR.description>
+  <TM_Wind_ElementalR.label>ウィンドエレメンタル</TM_Wind_ElementalR.label>
+  <TM_Wind_ElementalR.meatLabel>エレメンタルの塵</TM_Wind_ElementalR.meatLabel>
+  <TM_Wind_ElementalR.race.meatLabel>エレメンタルの塵</TM_Wind_ElementalR.race.meatLabel>
+  <TM_Wind_ElementalR.tools.0.label>左腕</TM_Wind_ElementalR.tools.0.label>
+  <TM_Wind_ElementalR.tools.1.label>右腕</TM_Wind_ElementalR.tools.1.label>
+  <TM_Wind_ElementalR.tools.2.label>角</TM_Wind_ElementalR.tools.2.label>
+  <TM_WinterStaff.description>氷晶の破片で象った冠を戴く蒼鋼の杖。触れれば決して温まることのない冷気が伝わり、氷の覇権を握る存在であることを持ち主に思い知らせる。この杖は二重の権能を秘めており、メイジの生来の魔力を飛躍的に増幅するとともに、いかなる環境下でも雹嵐を呼び起こすことができる。ただしその力には代償があり、手にしている間は持ち主から熱とエネルギーを奪い続け、メイジが携えた場合は周囲の大気にまで冷気を広げる。この杖の真の力を解き放てるのはメイジのみである。
+
+この武器にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +80
+クールダウン: -30%
+秘術耐性: +20%
+秘術ダメージ: +50%
+
+付与アビリティ: ヘイルストーム</TM_WinterStaff.description>
+  <TM_WinterStaff.label>冬の覇権</TM_WinterStaff.label>
+  <TM_WinterStaff.tools.0.label>柄</TM_WinterStaff.tools.0.label>
+  <TM_WinterStaff.tools.1.label>杖頭</TM_WinterStaff.tools.1.label>
+  <TM_WinterStaff.verbs.0.label>冬の覇権</TM_WinterStaff.verbs.0.label>
+  <TM_WizardHat.description>あらゆる魔法使いや魔女に似合う古典的なとんがり帽子。秘密の隠しポケットが備わっているほか、社交や薬物製造にもボーナスをもたらす。
+
+『魔法使いの帽子』にはエンチャントが施されており、鍛錬を積んだメイジや戦士に追加の恩恵をもたらす:
+最大エネルギー: +5%
+秘術威力: +5%</TM_WizardHat.description>
+  <TM_WizardHat.label>魔法使いの帽子</TM_WizardHat.label>
+  <TM_WoodGolem.description>木材と石で組まれた構造体に魔力エネルギーを吹き込んだゴーレム。</TM_WoodGolem.description>
+  <TM_WoodGolem.label>ウッドゴーレム</TM_WoodGolem.label>
+  <TM_WoodGolem.tools.0.label>霊力撃</TM_WoodGolem.tools.0.label>
+  <TM_WoodGolem.tools.1.label>フレーム強打</TM_WoodGolem.tools.1.label>
+  <TM_WoodGolem_Workstation.description>ゴーレム術の基礎原理を応用し、木材・石・スチールを中空の球体状に組み上げた素朴なゴーレム。内部フレームの中心に魔導核を収めており、簡単な工芸、動物の世話、調理、薬物合成をこなすことができる。安価かつ簡素な造りでコロニー初期の多様な人手不足を補えるが、作業効率は低く脆いのが難点である。
+
+休眠中は改造やアップグレードを施すことができる。ウッドゴーレムは時間経過で少しずつエネルギーを自然回復する。起動には最大4秒を要する。</TM_WoodGolem_Workstation.description>
+  <TM_WoodGolem_Workstation.label>休眠中のウッドゴーレム</TM_WoodGolem_Workstation.label>
+  <TableArcaneForge.description>メイジが純粋な秘術の力を振るって物質的な品々を鍛え上げる魔導鍛冶炉。
+
+科学的な観点から言えば物質生成装置とも形容できるが、その正確な動作原理はいまだ解明されていない。秘術の力を制御できる者のみがこの炉を扱うことができる。
+
+秘術鍛冶炉を用いると製作速度が飛躍的に向上するが、作業中はマナを消費する。品質を持つ製品の出来栄えはメイジの知力スキルとクラスレベルによって決まる。</TableArcaneForge.description>
+  <TableArcaneForge.label>秘術鍛冶炉</TableArcaneForge.label>
+  <TableGemcutting.description>付呪用の魔法石を精製・研磨するための作業台。</TableGemcutting.description>
+  <TableGemcutting.label>宝石加工台</TableGemcutting.label>
+  <TableMagicCircle.description>物理世界と秘術の理を一つの焦点へ重ね合わせることで魔力を増幅する構造物。一見単純な円陣に見えるが、精緻なルーンによって輪郭が描かれ、寸分の狂いもなく構築されている。
+
+メイジは魔法陣を用いて自身の魔力を高めたり、他のメイジと力を合わせて強力かつ特殊な儀式魔法を発動したりできる。最大6人のメイジが同時に参加可能。
+
+建造に使用した素材の種類が魔法陣の性能に直接影響する:
+石材（全種）: ボーナスなし
+スチール: ボーナスなし
+木材: ボーナスなし
+ヒスイ: 成功率 +30%
+シルバー: 素材コストの25%を還元
+プラスチール: イベントポイント +15%、持続時間 +10%
+ゴールド: イベントポイント +20%、持続時間 +20%、素材コストの15%を還元
+ウラン: 持続時間および成功率 +20%
+アルカレウム: 成功率 +15%、マナ消費の25%を還元
+
+*システム注記: 儀式を実行可能なメイジを検知すると自動的に稼働準備が整う。</TableMagicCircle.description>
+  <TableMagicCircle.label>大魔法陣</TableMagicCircle.label>
+  <TableMagicPrinter.description>書物や巻物を作成するための魔導印刷・書写台。</TableMagicPrinter.description>
+  <TableMagicPrinter.label>書写台</TableMagicPrinter.label>
+  <TableSmallMagicCircle.description>魔力のレイラインと秘術的な相互接続の研究から生まれた小型魔法陣。メイジが大地（ガイア）や他のメイジとの繋がりを視覚化し、自然・秩序・混沌により深く干渉できるようにする。2人のメイジの秘術エネルギーを連結して強力な儀式を執り行うことができる。
+
+建造に使用した素材の種類が魔法陣の性能に直接影響する:
+石材（全種）: ボーナスなし
+スチール: ボーナスなし
+木材: ボーナスなし
+ヒスイ: 成功率 +15%
+シルバー: 素材コストの15%を還元
+プラスチール: イベントポイント +15%
+ゴールド: イベントポイント +10%、持続時間 +15%、素材コストの10%を還元
+ウラン: 持続時間および成功率 +10%
+アルカレウム: 成功率 +10%、マナ消費の10%を還元
+
+*システム注記: 儀式を実行可能なメイジを検知すると自動的に稼働準備が整う。強制的に作業を指示することはできないが、条件が満たされるとメイジが自発的に儀式を行う。</TableSmallMagicCircle.description>
+  <TableSmallMagicCircle.label>魔法の集束陣</TableSmallMagicCircle.label>
+  <Torn_BookOfArcanist.comps.0.useLabel>読む</Torn_BookOfArcanist.comps.0.useLabel>
+  <Torn_BookOfArcanist.comps.1.useLabel>読む</Torn_BookOfArcanist.comps.1.useLabel>
+  <Torn_BookOfArcanist.description>魔法の素質を持つポーンに、純粋な秘術の力を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手はアルカニストの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfArcanist.description>
+  <Torn_BookOfArcanist.label>破れた手稿：アルカニスト</Torn_BookOfArcanist.label>
+  <Torn_BookOfBard.comps.0.useLabel>読む</Torn_BookOfBard.comps.0.useLabel>
+  <Torn_BookOfBard.comps.1.useLabel>読む</Torn_BookOfBard.comps.1.useLabel>
+  <Torn_BookOfBard.description>魔法の素質を持つポーンに、熟練のバードとなる術を伝授する。バードは単純労働を行えなくなり、該当する作業種別は無効化される。
+この秘術の手稿は不完全であり、読み手はバードのアビリティの一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfBard.description>
+  <Torn_BookOfBard.label>破れた手稿：バード</Torn_BookOfBard.label>
+  <Torn_BookOfChaos.comps.0.useLabel>読む</Torn_BookOfChaos.comps.0.useLabel>
+  <Torn_BookOfChaos.description>魔法の素質を持つポーンに、混沌魔術の伝統を伝授する。</Torn_BookOfChaos.description>
+  <Torn_BookOfChaos.label>破れた手稿：カオスメイジ</Torn_BookOfChaos.label>
+  <Torn_BookOfChronomancer.comps.0.useLabel>読む</Torn_BookOfChronomancer.comps.0.useLabel>
+  <Torn_BookOfChronomancer.description>魔法の素質を持つポーンに、時を超えて現実を見通し干渉するクロノマンサーとなる術を伝授する。
+この秘術の手稿は不完全であり、読み手はクロノマンサーのアビリティの一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfChronomancer.description>
+  <Torn_BookOfChronomancer.label>破れた手稿：クロノマンサー</Torn_BookOfChronomancer.label>
+  <Torn_BookOfDemons.comps.0.useLabel>読む</Torn_BookOfDemons.comps.0.useLabel>
+  <Torn_BookOfDemons.description>力を得るために悪魔と契約を結ぶ手順を詳述した手稿。この契約は文字通りの意味で契約者を悪魔の精髄と結びつけ、遺伝子構造にまで変質をもたらす。その影響は男性と女性で異なる形で現れる。悪魔が契約に応じるのは、使用者が魔法の素質を備えている場合のみである。
+
+*最初のページの下部に殴り書きされた注記* この手稿には、契約の見返りに悪魔側が何を得るのかが明確に記されていない……使用には細心の注意を払うこと。
+
+この秘術の手稿は不完全で契約手順の全体が記されていないため、読んでもすぐにはすべてのアビリティが解放されない可能性がある。</Torn_BookOfDemons.description>
+  <Torn_BookOfDemons.label>破れた手稿：悪魔学</Torn_BookOfDemons.label>
+  <Torn_BookOfEarth.comps.0.useLabel>読む</Torn_BookOfEarth.comps.0.useLabel>
+  <Torn_BookOfEarth.description>魔法の素質を持つポーンに、物理法則と元素、そして秘術を融合させる術を伝授する。
+この秘術の手稿は不完全であり、読み手はジオマンサーのアビリティの一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfEarth.description>
+  <Torn_BookOfEarth.label>破れた手稿：ジオマンサー</Torn_BookOfEarth.label>
+  <Torn_BookOfEnchanter.comps.0.useLabel>読む</Torn_BookOfEnchanter.comps.0.useLabel>
+  <Torn_BookOfEnchanter.description>魔法の素質を持つポーンに、物質や素材を自在に操って目的に従わせるエンチャンターとなる術を伝授する。
+この秘術の手稿は不完全であり、読み手はエンチャンターのアビリティの一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfEnchanter.description>
+  <Torn_BookOfEnchanter.label>破れた手稿：エンチャンター</Torn_BookOfEnchanter.label>
+  <Torn_BookOfGolemancy.comps.0.useLabel>読む</Torn_BookOfGolemancy.comps.0.useLabel>
+  <Torn_BookOfGolemancy.description>魔法の素質を持つポーンに、印章とルーンを用いてありふれた物体へ秘術エネルギーを吹き込む隠遁の魔術師――ゴーレマンサーとなる術を伝授する。</Torn_BookOfGolemancy.description>
+  <Torn_BookOfGolemancy.label>破れた手稿：ゴーレマンサー</Torn_BookOfGolemancy.label>
+  <Torn_BookOfHeartOfFrost.comps.0.useLabel>読む</Torn_BookOfHeartOfFrost.comps.0.useLabel>
+  <Torn_BookOfHeartOfFrost.comps.1.useLabel>読む</Torn_BookOfHeartOfFrost.comps.1.useLabel>
+  <Torn_BookOfHeartOfFrost.description>魔法の素質を持つポーンに、氷と水の元素を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手はアイスメイジの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfHeartOfFrost.description>
+  <Torn_BookOfHeartOfFrost.label>破れた手稿：アイスメイジ</Torn_BookOfHeartOfFrost.label>
+  <Torn_BookOfHemomancy.comps.0.useLabel>読む</Torn_BookOfHemomancy.comps.0.useLabel>
+  <Torn_BookOfHemomancy.description>魔法の素質を持つポーンに、血の力を魔力の糧とする血魔術師――ブラッドメイジとなる術を伝授する。
+この秘術の手稿は不完全であり、読み手はブラッドメイジのアビリティの一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfHemomancy.description>
+  <Torn_BookOfHemomancy.label>破れた手稿：ブラッドメイジ</Torn_BookOfHemomancy.label>
+  <Torn_BookOfInnerFire.comps.0.useLabel>読む</Torn_BookOfInnerFire.comps.0.useLabel>
+  <Torn_BookOfInnerFire.comps.1.useLabel>読む</Torn_BookOfInnerFire.comps.1.useLabel>
+  <Torn_BookOfInnerFire.description>魔法の素質を持つポーンに、炎の元素を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手はファイアメイジの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfInnerFire.description>
+  <Torn_BookOfInnerFire.label>破れた手稿：ファイアメイジ</Torn_BookOfInnerFire.label>
+  <Torn_BookOfMagitech.comps.0.useLabel>読む</Torn_BookOfMagitech.comps.0.useLabel>
+  <Torn_BookOfMagitech.description>魔法の素質を持つポーンに、科学と魔法の繋がりを見通すテクノマンサーの道を伝授する。
+この秘術の手稿は不完全であるため補助系のテクノマンサー能力は習得できないが、主要なテクノマンシー系統の選択は行える。</Torn_BookOfMagitech.description>
+  <Torn_BookOfMagitech.label>破れた手稿：テクノマンサー</Torn_BookOfMagitech.label>
+  <Torn_BookOfNature.comps.0.useLabel>読む</Torn_BookOfNature.comps.0.useLabel>
+  <Torn_BookOfNature.comps.1.useLabel>読む</Torn_BookOfNature.comps.1.useLabel>
+  <Torn_BookOfNature.description>魔法の素質を持つポーンに、自然の元素を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手はドルイドの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfNature.description>
+  <Torn_BookOfNature.label>破れた手稿：ドルイド</Torn_BookOfNature.label>
+  <Torn_BookOfPriest.comps.0.useLabel>読む</Torn_BookOfPriest.comps.0.useLabel>
+  <Torn_BookOfPriest.comps.1.useLabel>読む</Torn_BookOfPriest.comps.1.useLabel>
+  <Torn_BookOfPriest.description>魔法の素質を持つポーンに、生命と癒やしの力を授ける術を伝授する。プリーストは暴力行為を行えなくなり、戦闘系スキルは無効化される。
+この秘術の手稿は不完全であり、読み手はプリーストの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfPriest.description>
+  <Torn_BookOfPriest.label>破れた手稿：プリースト</Torn_BookOfPriest.label>
+  <Torn_BookOfShamanism.comps.0.useLabel>読む</Torn_BookOfShamanism.comps.0.useLabel>
+  <Torn_BookOfShamanism.description>魔法の素質を持つポーンに、儀式魔法によって強力な呪いと祝福を編み出し、トーテムを通じて影響力を広げる部族の導き手――シャーマンとなる術を伝授する。</Torn_BookOfShamanism.description>
+  <Torn_BookOfShamanism.label>破れた手稿：シャーマン</Torn_BookOfShamanism.label>
+  <Torn_BookOfStormBorn.comps.0.useLabel>読む</Torn_BookOfStormBorn.comps.0.useLabel>
+  <Torn_BookOfStormBorn.comps.1.useLabel>読む</Torn_BookOfStormBorn.comps.1.useLabel>
+  <Torn_BookOfStormBorn.description>魔法の素質を持つポーンに、雷の元素を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手はライトニングメイジの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfStormBorn.description>
+  <Torn_BookOfStormBorn.label>破れた手稿：ライトニングメイジ</Torn_BookOfStormBorn.label>
+  <Torn_BookOfSummoner.comps.0.useLabel>読む</Torn_BookOfSummoner.comps.0.useLabel>
+  <Torn_BookOfSummoner.comps.1.useLabel>読む</Torn_BookOfSummoner.comps.1.useLabel>
+  <Torn_BookOfSummoner.description>魔法の素質を持つポーンに、次元を超えて異界の存在や元素を呼び出し使役する術を伝授する。
+この秘術の手稿は不完全であり、読み手は召喚呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfSummoner.description>
+  <Torn_BookOfSummoner.label>破れた手稿：サモナー</Torn_BookOfSummoner.label>
+  <Torn_BookOfTheSun.comps.0.useLabel>読む</Torn_BookOfTheSun.comps.0.useLabel>
+  <Torn_BookOfTheSun.description>魔法の素質を持つポーンに、ブライトメイジとなる術を伝授する。ブライトメイジは太陽光の力を操り、強烈で破壊的な光魔法を生み出す。</Torn_BookOfTheSun.description>
+  <Torn_BookOfTheSun.label>破れた手稿：ブライトメイジ</Torn_BookOfTheSun.label>
+  <Torn_BookOfUndead.comps.0.useLabel>読む</Torn_BookOfUndead.comps.0.useLabel>
+  <Torn_BookOfUndead.comps.1.useLabel>読む</Torn_BookOfUndead.comps.1.useLabel>
+  <Torn_BookOfUndead.description>魔法の素質を持つポーンに、生と死の力を操る術を伝授する。*注記: ネクロマンサーは後の段階でリッチへ変貌できるが、リッチは戦闘と研究以外のあらゆる作業を行えなくなる。また、他の多くの魔法クラスはネクロマンサーを嫌悪する。慎重に選択すること。
+この秘術の手稿は不完全であり、読み手はネクロマンサーの呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfUndead.description>
+  <Torn_BookOfUndead.label>破れた手稿：ネクロマンサー</Torn_BookOfUndead.label>
+  <Torn_BookOfValiant.comps.0.useLabel>読む</Torn_BookOfValiant.comps.0.useLabel>
+  <Torn_BookOfValiant.comps.1.useLabel>読む</Torn_BookOfValiant.comps.1.useLabel>
+  <Torn_BookOfValiant.description>魔法の素質を持つポーンに、神聖なる力を操る術を伝授する。
+この秘術の手稿は不完全であり、読み手は神聖呪文の一部、あるいはすべてを習得できない可能性がある。</Torn_BookOfValiant.description>
+  <Torn_BookOfValiant.label>破れた手稿：パラディン</Torn_BookOfValiant.label>
+  <UnfinishedAdvArcane.comps.0.useLabel>執筆する</UnfinishedAdvArcane.comps.0.useLabel>
+  <UnfinishedAdvArcane.comps.1.useLabel>書き記す</UnfinishedAdvArcane.comps.1.useLabel>
+  <UnfinishedAdvArcane.description>魔力を解き放つ秘奥を書き記すための白紙の魔導書……
+
+鍛錬を積んだメイジに自らの秘術の奥義を書き記させることで、別の魔法の素質を持つポーンへ同じクラスを伝授するための典籍を作成できる。『秘術の典籍』は魔法の素質を持つポーンを該当魔法クラスへ覚醒させ、達人呪文を除くすべてのクラスアビリティを習得させる。
+
+また、魔法の素質を持つポーンが自らの理論や実験を記録し、ランダムな魔法クラスへと覚醒するためにも使用できる。</UnfinishedAdvArcane.description>
+  <UnfinishedAdvArcane.label>未完成の魔導書</UnfinishedAdvArcane.label>
+  <UnfinishedArcane.comps.0.useLabel>執筆する</UnfinishedArcane.comps.0.useLabel>
+  <UnfinishedArcane.comps.1.useLabel>書き記す</UnfinishedArcane.comps.1.useLabel>
+  <UnfinishedArcane.description>魔力を解き放つ秘奥を書き記すための白紙の手稿……
+
+鍛錬を積んだメイジに自らの秘術の知識を書き記させることで、別の魔法の素質を持つポーンへ同じクラスを伝授するための手稿を作成できる。『破れた手稿』は魔法の素質を持つポーンを該当魔法クラスへ覚醒させるが、初期習得アビリティはランダムな一部のみとなる。
+
+また、魔法の素質を持つポーンが自らの理論や実験を記録し、ランダムな魔法クラスへと覚醒するためにも使用できる。</UnfinishedArcane.description>
+  <UnfinishedArcane.label>未完成の破れた手稿</UnfinishedArcane.label>
+  <UnfinishedGem.label>未完成の宝玉</UnfinishedGem.label>
+  <UnfinishedMartial.comps.0.useLabel>執筆する</UnfinishedMartial.comps.0.useLabel>
+  <UnfinishedMartial.comps.1.useLabel>書き記す</UnfinishedMartial.comps.1.useLabel>
+  <UnfinishedMartial.description>武術の力を解き放つ極意を書き記すための白紙の教本……
+
+鍛錬を積んだ戦士に自らの戦闘技術を書き記させることで、他のポーンへ同じ武術を伝授するための教本を作成できる。
+
+また、武術の素質を持つポーンが自らの研究と鍛錬を記録し、ランダムな武術クラスの概念を編み出すためにも使用できる。</UnfinishedMartial.description>
+  <UnfinishedMartial.label>未完成の武術教本</UnfinishedMartial.label>
+</LanguageData>

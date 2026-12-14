@@ -96,9 +96,9 @@
   <BookOfPriest.description>教会一个有天赋的生物如何成为牧师</BookOfPriest.description>
   <BookOfPriest.comps.1.useLabel>阅读</BookOfPriest.comps.1.useLabel>
 
-  <BookOfBard.label>Arcane Script: Bard</BookOfBard.label>
-  <BookOfBard.description>Teaches a gifted pawn how to become a Bard. Bards are incapable of dumb labor and this work type will be disabled.</BookOfBard.description>
-  <BookOfBard.comps.1.useLabel>Read</BookOfBard.comps.1.useLabel>
+  <BookOfBard.label>神秘残章: 吟游诗人</BookOfBard.label>
+  <BookOfBard.description>教会一个具有魔法天赋的角色如何成为吟游诗人。吟游诗人无法从事粗重杂务，相关工作类型将被禁用。</BookOfBard.description>
+  <BookOfBard.comps.1.useLabel>阅读</BookOfBard.comps.1.useLabel>
 
 
   <!-- Combat Forms -->
@@ -151,8 +151,8 @@
   <SpellOf_Cooler.comps.1.useLabel>阅读</SpellOf_Cooler.comps.1.useLabel>
 
   <SpellOf_Sunlight.label>法师技能: Sun Light</SpellOf_Sunlight.label>
-  <SpellOf_Sunlight.description>Teaches a magic user how to create a dimensional pocket that emits a steady stream of sunlight strong enough to grow plants. Sun Light must be sustained by the mage that creates it and will reduce maximum mana and mana regeneration rate.</SpellOf_Sunlight.description>
-  <SpellOf_Sunlight.comps.1.useLabel>Read</SpellOf_Sunlight.comps.1.useLabel>
+  <SpellOf_Sunlight.description>教会一名魔法师如何开辟一处持续投射充足阳光的次元裂隙，其光照强度足以供植物生长。日光术必须由施法者持续维持，期间会降低最大法力值与法力恢复速度。</SpellOf_Sunlight.description>
+  <SpellOf_Sunlight.comps.1.useLabel>阅读</SpellOf_Sunlight.comps.1.useLabel>
 
   <SpellOf_DryGround.label>火系技能: 魔力蒸腾</SpellOf_DryGround.label>
   <SpellOf_DryGround.description>教会一名火系魔法师如何引导火元素位面的力量， 使一小块土地的绝大多数水分蒸发。</SpellOf_DryGround.description>

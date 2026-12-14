@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowClassRitual.description>寻虚者将在仪式中引导一名拥有魔法天赋的殖民者正式成为法师。观众将见证受术者在寻虚者的指引下实现灵感领悟。仪式完成后，目标将获得其灵感所指向的魔法职业。</TM_BestowClassRitual.description>
+  <TM_BestowClassRitual.label>奥术之道</TM_BestowClassRitual.label>
+  <TM_BestowMagicRitual.description>寻虚者将尝试为目标搭建通往魔法的桥梁。观众将见证寻虚者宣讲箴言、尝试赐下魔法火花并致结束辞。该仪式可能会失败，且只能在特定日期举行。</TM_BestowMagicRitual.description>
+  <TM_BestowMagicRitual.label>赐予魔法</TM_BestowMagicRitual.label>
+  <TM_IdeoRole_VoidSeeker.description>一位能够操纵魔法本源连接的神秘人物。</TM_IdeoRole_VoidSeeker.description>
+  <TM_IdeoRole_VoidSeeker.label>寻虚者</TM_IdeoRole_VoidSeeker.label>
+  <TM_Mages_Abhorrent.comps.1.description>我击杀了法师</TM_Mages_Abhorrent.comps.1.description>
+  <TM_Mages_Abhorrent.comps.2.description>我们击杀了法师</TM_Mages_Abhorrent.comps.2.description>
+  <TM_Mages_Abhorrent.comps.4.description>施展了魔法</TM_Mages_Abhorrent.comps.4.description>
+  <TM_Mages_Abhorrent.comps.5.description>殖民地有法师</TM_Mages_Abhorrent.comps.5.description>
+  <TM_Mages_Abhorrent.comps.6.description>殖民地有法师</TM_Mages_Abhorrent.comps.6.description>
+  <TM_Mages_Abhorrent.description>魔法是应当被唾弃并从世间彻底涤除的邪恶孽物。法师对能量的操纵违背了自然秩序。无论何种情况，处死敌对法师都是天经地义之举。容许自由法师居住在殖民地是对我们信仰的嘲弄。法师应当被迅速处决，或在被处理掉前贬为奴隶。严禁动用任何魔法，一切法师皆受憎恶。</TM_Mages_Abhorrent.description>
+  <TM_Mages_Abhorrent.label>痛恨魔法</TM_Mages_Abhorrent.label>
+  <TM_Mages_Approve.comps.1.description>施展魔法</TM_Mages_Approve.comps.1.description>
+  <TM_Mages_Approve.comps.2.description>施展魔法</TM_Mages_Approve.comps.2.description>
+  <TM_Mages_Approve.comps.3.description>殖民地有法师</TM_Mages_Approve.comps.3.description>
+  <TM_Mages_Approve.comps.5.description>举行了断魔仪式</TM_Mages_Approve.comps.5.description>
+  <TM_Mages_Approve.description>魔法是一种强大而实用的资源，弃之不用无异于痴人说梦。法师使我们得以利用这份力量来改善生活品质。鉴于法师对殖民地的重要价值，应当给予他们如同贵族般的礼遇；拥有魔力者若对凡人略怀傲慢，也情有可原、可以理解。我们应当集中精力，不断深化对这股神秘力量的认知。</TM_Mages_Approve.description>
+  <TM_Mages_Approve.label>赞许魔法</TM_Mages_Approve.label>
+  <TM_Mages_Disapprove.comps.0.description>管控魔法使用</TM_Mages_Disapprove.comps.0.description>
+  <TM_Mages_Disapprove.comps.1.description>管控法师数量</TM_Mages_Disapprove.comps.1.description>
+  <TM_Mages_Disapprove.description>应当避免依赖未知且难以预测的力量源泉。科学与技术才是未来，人人都能为其添砖加瓦并共享其成果。殖民地应将自由法师的比例控制在总人口的10%以内，且仅限于最值得信赖的居民，每日施法次数也应限制在5次以内。其余法师应当贬为奴隶，让他们认清自己的位置，并始终受到些许轻视。恪守这些准则将使殖民地繁荣昌盛、人人安乐。</TM_Mages_Disapprove.description>
+  <TM_Mages_Disapprove.label>排斥魔法</TM_Mages_Disapprove.label>
+  <TM_Mages_Venerated.comps.11.description>举行了断魔仪式</TM_Mages_Venerated.comps.11.description>
+  <TM_Mages_Venerated.comps.2.description>我杀害了法师</TM_Mages_Venerated.comps.2.description>
+  <TM_Mages_Venerated.comps.3.description>我们杀害了法师</TM_Mages_Venerated.comps.3.description>
+  <TM_Mages_Venerated.comps.5.description>施展了魔法</TM_Mages_Venerated.comps.5.description>
+  <TM_Mages_Venerated.comps.6.description>见证魔法</TM_Mages_Venerated.comps.6.description>
+  <TM_Mages_Venerated.comps.7.description>殖民地有法师</TM_Mages_Venerated.comps.7.description>
+  <TM_Mages_Venerated.comps.8.description>囚禁法师</TM_Mages_Venerated.comps.8.description>
+  <TM_Mages_Venerated.comps.9.description>奴役法师</TM_Mages_Venerated.comps.9.description>
+  <TM_Mages_Venerated.description>魔法奇妙、玄奥、强大而无穷无尽。它既能处理日常事务，也能在转瞬之间抹杀强敌；既是创生之源，亦是毁灭之力，理当受人顶礼膜拜。能够触及这股力量的人皆蒙神恩眷顾，地位当凌驾于众生之上；而无魔力的凡人则低人一等。杀害敌对法师亦是可憎之举，不到万不得已绝不可为。魔法照亮了通往救赎的道路！施展魔法即是践行我们的伟业，我们必须立誓将魔法的恩泽播撒至世间万物。</TM_Mages_Venerated.description>
+  <TM_Mages_Venerated.label>崇拜魔法</TM_Mages_Venerated.label>
+  <TM_SeverenceRitual.description>寻虚者将斩断目标与魔法的联系。观众将见证寻虚者发表凝聚人心的演说、剥夺法师的魔力并致结束辞。若仪式执行拙劣，受术目标可能会在绝望中发动最后一次反击法术。若仪式成功，目标将彻底脱离魔法。</TM_SeverenceRitual.description>
+  <TM_SeverenceRitual.label>断绝魔法</TM_SeverenceRitual.label>
+</LanguageData>

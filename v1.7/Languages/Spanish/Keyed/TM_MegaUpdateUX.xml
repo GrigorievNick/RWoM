@@ -72,4 +72,6 @@
   <TM_Grimoire_PlanReset>Reiniciar</TM_Grimoire_PlanReset>
   <TM_Atlas_ShiftClickPath>Mayús+Clic para desbloquear ruta</TM_Atlas_ShiftClickPath>
   <TM_Atlas_PathCostSummary>Ruta ({0} nodos): {1} Notas ({2})</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>Uso automático: ACTIVADO (clic en [AUTO] o clic derecho en el icono para cambiar)</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>Uso automático: DESACTIVADO (clic en [AUTO] o clic derecho en el icono para cambiar)</TM_Autocast_ToggleOffTip>
 </LanguageData>

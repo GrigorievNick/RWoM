@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritSoulBond.reportString>魂の絆を結んでいる。</TM_SpiritSoulBond.reportString>
+  <TM_SpiritShadowBolt.reportString>シャドウボルトを詠唱している。</TM_SpiritShadowBolt.reportString>
+  <TM_SpiritShadowBolt_I.reportString>シャドウボルトを詠唱している。</TM_SpiritShadowBolt_I.reportString>
+  <TM_SpiritShadowBolt_II.reportString>シャドウボルトを詠唱している。</TM_SpiritShadowBolt_II.reportString>
+  <TM_SpiritShadowBolt_III.reportString>シャドウボルトを詠唱している。</TM_SpiritShadowBolt_III.reportString>
+  <TM_SpiritShadowStep.reportString>魂で結ばれた味方のもとへ跳躍している。</TM_SpiritShadowStep.reportString>
+  <TM_SpiritShadowCall.reportString>魂で結ばれた味方を呼び寄せている。</TM_SpiritShadowCall.reportString>
+  <TM_SpiritDominate.reportString>精神支配を詠唱している。</TM_SpiritDominate.reportString>
+  <TM_SpiritRepulsion.reportString>斥力を詠唱している。</TM_SpiritRepulsion.reportString>
+  <TM_SpiritRepulsion_I.reportString>斥力を詠唱している。</TM_SpiritRepulsion_I.reportString>
+  <TM_SpiritRepulsion_II.reportString>斥力を詠唱している。</TM_SpiritRepulsion_II.reportString>
+  <TM_SpiritRepulsion_III.reportString>斥力を詠唱している。</TM_SpiritRepulsion_III.reportString>
+  <TM_SpiritAttraction.reportString>引力を詠唱している。</TM_SpiritAttraction.reportString>
+  <TM_SpiritAttraction_I.reportString>引力を詠唱している。</TM_SpiritAttraction_I.reportString>
+  <TM_SpiritAttraction_II.reportString>引力を詠唱している。</TM_SpiritAttraction_II.reportString>
+  <TM_SpiritAttraction_III.reportString>引力を詠唱している。</TM_SpiritAttraction_III.reportString>
+  <TM_SpiritPsychicShock.reportString>サイキックショックを詠唱している。</TM_SpiritPsychicShock.reportString>
+  <TM_SpiritScorn.reportString>蔑視の一撃を詠唱している。</TM_SpiritScorn.reportString>
+  <TM_SpiritSummonDemon.reportString>悪魔の契約を呼び起こしている。</TM_SpiritSummonDemon.reportString>
+</LanguageData>

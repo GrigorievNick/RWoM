@@ -727,6 +727,7 @@ namespace TorannMagic
 
         public static void FixTrait(Pawn pawn, List<Trait> traits)
         {
+            bool preserveOpposite = ClassProgression.MulticlassSystem.MaxClassesAllowed >= 2;
             TraitStart:;
             for (int i = 0; i < traits.Count; i++)
             {
@@ -735,7 +736,7 @@ namespace TorannMagic
                     traits.Remove(traits[i]);
                     goto TraitStart;
                 }
-                if(traits[i].def == TorannMagicDefOf.PhysicalProdigy)
+                if (!preserveOpposite && traits[i].def == TorannMagicDefOf.PhysicalProdigy)
                 {
                     traits.Remove(traits[i]);
                     goto TraitStart;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>アビリティアイコンのスタイル</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>ゲームを再起動せずに、リマスター版 128x128 Vanilla + RWoM アイコン（デフォルト）と旧来のクラシックアイコンをリアルタイムで切り替えます。</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>新スタイル (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>旧スタイル (Old-style)</TM_AbilityIconStyle_Classic>
+</LanguageData>

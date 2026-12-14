@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadGladiatorSprint.reportString>グラディエーターの戦技を学んでいる。</TM_ReadGladiatorSprint.reportString>
+  <TM_ReadGladiatorManeuver.reportString>グラディエーターの戦技を学んでいる。</TM_ReadGladiatorManeuver.reportString>
+  <TM_GladiatorReliefDrill.reportString>味方の救援に向かっている。</TM_GladiatorReliefDrill.reportString>
+  <TM_GladiatorCoverAlly.reportString>味方を援護している。</TM_GladiatorCoverAlly.reportString>
+  <TM_GladiatorEvacuationDrill.reportString>退避訓練を行っている。</TM_GladiatorEvacuationDrill.reportString>
+  <TM_GladiatorLastCircle.reportString>最後の円陣に備えている。</TM_GladiatorLastCircle.reportString>
+</LanguageData>

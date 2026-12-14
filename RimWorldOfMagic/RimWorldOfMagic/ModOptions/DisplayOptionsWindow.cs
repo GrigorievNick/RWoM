@@ -95,6 +95,9 @@ namespace TorannMagic.ModOptions
             Rect rowRectAnima = UIHelper.GetRowRect(rect1, rowHeight, num);
             DrawAnimaMeditationSelector(rowRectAnima);
             num++;
+            Rect rowRectIconStyle = UIHelper.GetRowRect(rect1, rowHeight, num);
+            DrawAbilityIconStyleSelector(rowRectIconStyle);
+            num++;
             Rect rowRectVfxI = UIHelper.GetRowRect(rect1, rowHeight, num);
             string vfxLbl = ("TM_VfxIntensity".CanTranslate() ? "TM_VfxIntensity".Translate().ToString() : "Spell VFX intensity:") + " " + Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity).ToString("P0");
             Settings.Instance.vfxIntensity = Settings.ClampVfxIntensity(Widgets.HorizontalSlider(rowRectVfxI, Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity), 0.20f, 1.35f, false, vfxLbl, "20%", "135%", 0.05f));
@@ -223,6 +226,8 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.offsetMultiLayerClothingAmount = -.025387f;
                 Settings.Instance.cloakDepth = 0f;
                 Settings.Instance.cloakDepthNorth = 0f;
+                Settings.Instance.useClassicAbilityIcons = false;
+                TMAbilityIconTheme.ApplyActiveTheme();
             }
             //GUI.EndGroup();
             GUI.EndScrollView();
@@ -264,6 +269,41 @@ namespace TorannMagic.ModOptions
             }
             if ("TM_AnimaMeditationMotesDesc".CanTranslate())
                 TooltipHandler.TipRegion(rowRect, "TM_AnimaMeditationMotesDesc".Translate());
+        }
+
+        public static string IconStyleLabel(bool classic)
+        {
+            string key = classic ? "TM_AbilityIconStyle_Classic" : "TM_AbilityIconStyle_New";
+            string fallback = classic ? "Old-style (Classic)" : "New (Vanilla + RWoM)";
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : fallback;
+        }
+
+        public static void DrawAbilityIconStyleSelector(Rect rowRect)
+        {
+            if (Settings.Instance == null) return;
+            string label = LanguageDatabase.activeLanguage != null && "TM_AbilityIconStyle".CanTranslate()
+                ? "TM_AbilityIconStyle".Translate().ToString()
+                : "Ability icon style";
+            float btnW = Mathf.Min(210f, rowRect.width * 0.46f);
+            Rect labelRect = new Rect(rowRect.x, rowRect.y, rowRect.width - btnW - 8f, rowRect.height);
+            Rect btnRect = new Rect(rowRect.xMax - btnW, rowRect.y + 1f, btnW, rowRect.height - 2f);
+            TextAnchor prev = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, label);
+            Text.Anchor = prev;
+            if (Widgets.ButtonText(btnRect, IconStyleLabel(Settings.Instance.useClassicAbilityIcons), true, false, true))
+            {
+                var opts = new List<FloatMenuOption>
+                {
+                    new FloatMenuOption(IconStyleLabel(false), () => TMAbilityIconTheme.SetUseClassicIcons(false)),
+                    new FloatMenuOption(IconStyleLabel(true), () => TMAbilityIconTheme.SetUseClassicIcons(true)),
+                };
+                Find.WindowStack?.Add(new FloatMenu(opts));
+            }
+            string tip = LanguageDatabase.activeLanguage != null && "TM_AbilityIconStyleDesc".CanTranslate()
+                ? "TM_AbilityIconStyleDesc".Translate().Resolve()
+                : "Switch live between the remastered 128x128 Vanilla + RWoM icons (default) and the original Old-style icons without restarting.";
+            TooltipHandler.TipRegion(rowRect, tip);
         }
 
         public static class UIHelper

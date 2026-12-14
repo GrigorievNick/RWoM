@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Silk_SlotA.label>núcleo de seda (a)</Silk_SlotA.label>
+  <Silk_SlotB.label>núcleo de seda (b)</Silk_SlotB.label>
+  <Straw_Core.label>núcleo do golem de palha</Straw_Core.label>
+  <Straw_Face.label>rosto</Straw_Face.label>
+  <Straw_SlotA.label>núcleo de palha (a)</Straw_SlotA.label>
+  <Straw_SlotB.label>núcleo de palha (b)</Straw_SlotB.label>
+  <TM_Silk_Core.label>núcleo mágico</TM_Silk_Core.label>
+  <TM_Wood_Back.label>placa dorsal</TM_Wood_Back.label>
+  <TM_Wood_Base.label>base locomotora</TM_Wood_Base.label>
+  <TM_Wood_Body.label>corpo</TM_Wood_Body.label>
+  <TM_Wood_Chest.label>placa peitoral</TM_Wood_Chest.label>
+  <TM_Wood_Core.label>núcleo mágico</TM_Wood_Core.label>
+  <TM_Wood_Focus.label>fonte de perceção</TM_Wood_Focus.label>
+  <TM_Wood_Manipulator.label>projetor de força</TM_Wood_Manipulator.label>
+  <TM_Wood_Reserves.label>reservas de energia</TM_Wood_Reserves.label>
+  <Wood_SlotA.label>núcleo de madeira (a)</Wood_SlotA.label>
+  <Wood_SlotB.label>núcleo de madeira (b)</Wood_SlotB.label>
+</LanguageData>

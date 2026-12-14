@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritHeal.reportString>宿主を介して治癒を施している。</TM_SpiritHeal.reportString>
+  <TM_SpiritAdvancedHeal.reportString>宿主を介して上級治癒を詠唱している。</TM_SpiritAdvancedHeal.reportString>
+  <TM_SpiritPurify.reportString>宿主を介して浄化を施している。</TM_SpiritPurify.reportString>
+  <TM_SpiritRegenerate.reportString>宿主を介して再生を詠唱している。</TM_SpiritRegenerate.reportString>
+</LanguageData>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AcademyStartText>あなたは南側の寮から廃墟となった魔法学院へと足を踏み入れました。ここには寝床、厨房、そして物資が残されています。屋根付きの回廊は封印された各棟へと続き、その中央には青空の下に草木の生い茂る4つの庭園が広がっています。\n\n封印された扉を選択し、入植者に解読を割り当ててください。まずは備えを整えましょう。廊下には下級精霊が彷徨い、闇の魔女団が図書館と研究室を占拠し、暗殺者ギルドが野営地と倉庫を押さえ、キメラ学棟には危険な実験体が残されています。\n\nここは通常のコロニーマップと同じ1つの拠点です。奪還した部屋は通常の作業経路や補給路として利用できます。屋外の植物は現地の気候と季節に左右されます。セーブデータを読み直しても敵や戦利品は復活しません。未発見の部屋の住人は、部屋が開放されるまで結界によって静止状態に保たれています。</TM_AcademyStartText>
+  <TM_AcademyUnlock>封印を解読する</TM_AcademyUnlock>
+  <TM_AcademyUnlockDesc>入植者に扉で1200ティックの解読作業を行わせます。特定のクラスは必要ありません。中断しても進捗は保存されます。扉の向こうに敵が待ち構えている場合があります。</TM_AcademyUnlockDesc>
+  <TM_AcademyUnlocked>封印が解除されました。</TM_AcademyUnlocked>
+  <TM_AcademySealProgress>解読率: {0}</TM_AcademySealProgress>
+  <TM_AcademyWing>封印された棟</TM_AcademyWing>
+  <TM_AcademyGallery>環状回廊</TM_AcademyGallery>
+  <TM_AcademyGarden>露天温室</TM_AcademyGarden>
+  <TM_AcademyRoom0>中央倉庫</TM_AcademyRoom0>
+  <TM_AcademyRoom1>講義室</TM_AcademyRoom1>
+  <TM_AcademyRoom2>略奪者の宿舎</TM_AcademyRoom2>
+  <TM_AcademyRoom3>図書館</TM_AcademyRoom3>
+  <TM_AcademyRoom4>書庫</TM_AcademyRoom4>
+  <TM_AcademyRoom5>教員室</TM_AcademyRoom5>
+  <TM_AcademyRoom6>講義室</TM_AcademyRoom6>
+  <TM_AcademyRoom7>教員室</TM_AcademyRoom7>
+  <TM_AcademyRoom8>医務室</TM_AcademyRoom8>
+  <TM_AcademyRoom9>診察室</TM_AcademyRoom9>
+  <TM_AcademyRoom10>キメラ学研究室</TM_AcademyRoom10>
+  <TM_AcademyRoom11>観察室</TM_AcademyRoom11>
+  <TM_AcademyRoom12>実験室</TM_AcademyRoom12>
+  <TM_AcademyRoom13>教授執務室</TM_AcademyRoom13>
+  <TM_AcademyRoom14>魔術工房</TM_AcademyRoom14>
+  <TM_AcademyRoom15>補給庫</TM_AcademyRoom15>
+  <TM_AcademyRoom16>厨房・食堂</TM_AcademyRoom16>
+  <TM_AcademyRoom17>南寮</TM_AcademyRoom17>
+  <TM_AcademyRoom19>南寮</TM_AcademyRoom19>
+  <TM_AcademyRoom20>居住室</TM_AcademyRoom20>
+  <TM_AcademyRoom21>教員室</TM_AcademyRoom21>
+  <TM_AcademyRoom22>学生寮</TM_AcademyRoom22>
+  <TM_AcademyRoom23>講義室</TM_AcademyRoom23>
+</LanguageData>

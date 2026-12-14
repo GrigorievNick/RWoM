@@ -9,60 +9,49 @@ namespace TorannMagic
     {
         public override AcceptanceReport CanBeUsedBy(Pawn p)
         {
-            if (parent?.def?.defName == "GemstoneOfInsight_Magic" && ManaAllergy.HasManaAllergy(p))
+            string dn = parent?.def?.defName;
+            if (dn == "GemstoneOfInsight_Magic" || dn == "GemstoneOfInsight_Might")
             {
-                return "TM_ManaAllergyBlocksMagic".Translate(p.LabelShort);
+                bool magicGem = dn == "GemstoneOfInsight_Magic";
+                if (!ClassProgression.MulticlassSystem.CanUseGemOfInsight(p, magicGem, out string reason))
+                    return !string.IsNullOrEmpty(reason) ? (AcceptanceReport)reason : (AcceptanceReport)false;
             }
             return base.CanBeUsedBy(p);
         }
 
         public override void DoEffect(Pawn user)
         {
-            CompAbilityUserMight compMight = user.GetCompAbilityUserMight();
-            CompAbilityUserMagic compMagic = user.GetCompAbilityUserMagic();
+            string dn = parent?.def?.defName;
+            if (dn == "GemstoneOfInsight_Magic" || dn == "GemstoneOfInsight_Might")
+            {
+                bool magicGem = dn == "GemstoneOfInsight_Magic";
+                if (!ClassProgression.MulticlassSystem.CanUseGemOfInsight(user, magicGem, out string reason))
+                {
+                    ClassProgression.MulticlassSystem.SafeNotify(
+                        !string.IsNullOrEmpty(reason)
+                            ? reason
+                            : (LanguageDatabase.activeLanguage != null && "TM_CannotUseGemOfInsight".CanTranslate()
+                                ? "TM_CannotUseGemOfInsight".Translate(user?.LabelShort ?? "").ToString()
+                                : "Cannot use Gemstone of Insight."),
+                        user, MessageTypeDefOf.RejectInput);
+                    return;
+                }
 
-            if(!(compMagic.IsMagicUser || compMight.IsMightUser || user.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted) || 
-                user.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy) || user.story.traits.HasTrait(TorannMagicDefOf.Undead) || user.IsShambler || user.IsGhoul))
-            {
-                
-                if (parent.def != null && parent.def.defName == "GemstoneOfInsight_Magic")
+                bool wasAlreadyClassed = ClassProgression.MulticlassSystem.CountOwnedClasses(user) > 0;
+                TraitDef grantedTrait = magicGem ? TorannMagicDefOf.TM_Gifted : TorannMagicDefOf.PhysicalProdigy;
+                user.story.traits.GainTrait(new Trait(grantedTrait, 0, false));
+                this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+
+                if (wasAlreadyClassed && LanguageDatabase.activeLanguage != null && "TM_Multiclass_GemAwakenedHint".CanTranslate())
                 {
-                    if (ManaAllergy.HasManaAllergy(user))
-                    {
-                        Messages.Message("TM_ManaAllergyBlocksMagic".Translate(user.LabelShort), user, MessageTypeDefOf.RejectInput, false);
-                        return;
-                    }
-                    if (user.story.traits.allTraits.Count > 7)
-                    {
-                        int rnd = Rand.RangeInclusive(0, 6);
-                        RemoveTrait(rnd, user.story.traits.allTraits);
-                    }
-                    user.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Gifted, 0, false));
-                    this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                    ClassProgression.MulticlassSystem.SafeNotify(
+                        "TM_Multiclass_GemAwakenedHint".Translate(user.LabelShort, grantedTrait.degreeDatas[0].label).ToString(),
+                        user, MessageTypeDefOf.PositiveEvent);
                 }
-                else if(parent.def != null && parent.def.defName == "GemstoneOfInsight_Might")
-                {
-                    if (user.story.traits.allTraits.Count > 7)
-                    {
-                        int rnd = Rand.RangeInclusive(0, 6);
-                        RemoveTrait(rnd, user.story.traits.allTraits);
-                    }
-                    user.story.traits.GainTrait(new Trait(TorannMagicDefOf.PhysicalProdigy, 0, false));
-                    this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
-                }
-                else
-                {
-                    Log.Message("TM_ItemUseFailed".Translate(
-                        "Unrecognized Gemstone of Insight"
-                    ));
-                }                
+                return;
             }
-            else
-            {
-                Messages.Message("TM_CannotUseGemOfInsight".Translate(
-                    user.LabelShort
-                    ), MessageTypeDefOf.RejectInput);
-            }
+
+            Log.Message("TM_ItemUseFailed".Translate("Unrecognized Gemstone of Insight"));
         }
 
         private void RemoveTrait(int index, List<Trait> traits)

@@ -290,8 +290,12 @@ namespace TorannMagic.ClassProgression
                 }
                 if (d.ClassId == WeatherMageProgression.Id)
                 {
-                    var wind = DefDatabase<TraitDef>.GetNamedSilentFail("TM_WindMage") ?? TorannMagicDefOf.StormBorn;
-                    AddUnique(wind, DefaultCustomOrTraitDegree(wind));
+                    var wm = TorannMagicDefOf.TM_WeatherMage
+                        ?? DefDatabase<TraitDef>.GetNamedSilentFail("TM_WeatherMage")
+                        ?? DefDatabase<TraitDef>.GetNamedSilentFail("TM_WindMage")
+                        ?? TorannMagicDefOf.StormBorn;
+                    if (wm != null)
+                        AddUnique(wm, DefaultCustomOrTraitDegree(wm));
                     continue;
                 }
                 if (CustomClassProgression.IsCustomProfileId(d.ClassId))
@@ -356,6 +360,7 @@ namespace TorannMagic.ClassProgression
             "rwom.shaman" => TorannMagicDefOf.TM_Shaman,
             "rwom.golemancer" => TorannMagicDefOf.TM_Golemancer,
             "rwom.empath" => TorannMagicDefOf.TM_Empath,
+            "rwom.weather" => TorannMagicDefOf.TM_WeatherMage,
             _ => null
         };
 

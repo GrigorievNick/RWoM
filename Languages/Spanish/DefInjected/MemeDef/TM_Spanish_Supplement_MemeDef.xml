@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Transcendent.descriptionMaker.rules.rulesStrings>
+    <li>creation(tag=meme_TM_Transcendent)           -&gt;A la deriva en una eternidad de magia, [deity0_name] contempló los mundos físicos y vio angustia y conflicto, donde unos pocos usaban el poder de las máquinas y los archotecnológicos para abusar de la mayoría. Deseando restaurar el equilibrio, [deity0_name] tejió hilos de [deity0_possessive] poder en la esencia de toda la humanidad, concediéndole la capacidad de tocar la magia y la voluntad de usarla.</li>
+    <li>episode(uses=1,tag=meme_TM_Transcendent)     -&gt;La magia, concedida tanto a buenos como a malvados, se usó sin cuidado y amenazó con partir la tierra en dos, causando dolor y caos a todos. [deity0_name], viendo que la humanidad aún no tenía la madurez para controlarse, redujo el flujo de maná a un hilo y borró de la mente de quienes la manejaban el conocimiento de su uso. Así, la magia se volvió una rareza, y su uso exigía la dedicación y la energía de sus custodios.</li>
+    <li>intro(tag=meme_TM_Transcendent)              -&gt;En [place_summary] [place_name], el ritual del verdadero nacimiento comenzó en [altarRoomLabel], el recinto [diety0_type] de [deity0_name], donde [founderName], aterrorizado pero desesperado, tendió la mano con intensidad y fervor para abrir un camino a base de pura fuerza de voluntad. [diety0_name], al presenciar esta insondable fortaleza de espíritu, concedió a [founderName] una conexión con la magia.</li>
+    <li>conflict(tag=meme_TM_Transcendent)           -&gt;Un violento [foeLeader] intentó apoderarse de este poder y mató a muchos para llegar a [place_name].</li>
+    <li>founderJoin(tag=meme_TM_Transcendent)        -&gt;[deity0_name] ordenó a [founderName] aprender los caminos de la magia y defender a [founder_possessive] tribu. [founderName] pasó cada hora de vigilia en comunión con [deity0_name] en [altarRoomLabel].</li>
+    <li>victory(tag=meme_TM_Transcendent)            -&gt;Consumido por un océano de malicia, [foeLeader] marchó con [foeLeader_possessive] ejército sobre [place_name] para matar a [founderName]. Sin embargo, el día del ajuste de cuentas, [founderName] emergió de [founder_possessive] comunión con [diety0_name] e invocó una tormenta de [TM_stormType] y [TM_stormType], destruyendo por completo los ejércitos de [foeLeader]. Así arraigó el linaje de la magia y comenzó a extender sus raíces por [place_summary].</li>
+    <li>setup(tag=meme_TM_Transcendent)              -&gt;[founderName] luchó en muchas batallas para sus amos del mundo urbano y vio mucho dolor, desesperación y muerte. Agotado por tanta sinrazón, [founder_pronoun] arrojó sus armas y juró ante [diety0_name] forjar [founder_possessive] futuro en pos de la paz y la prosperidad en lugar de la violencia.</li>
+    <li>story(uses=1,tag=meme_TM_Transcendent)       -&gt;[founderName] predicó el camino pacífico como la verdadera senda hacia la vida eterna y recibió una poderosa magia [diety0_type] de su deidad patrona [diety0_name].</li>
+    <li>lessonIntro(tag=meme_TM_Transcendent)         -&gt;Para fortalecernos, primero debemos renunciar a las tecnologías y artefactos que frenan nuestro crecimiento. Solo entonces la lucha por sobrevivir podrá cambiarnos.</li>
+    <li>lesson(tag=meme_TM_Transcendent)              -&gt;Crecemos y nos adaptamos superando desafíos.</li>
+    <li>lessonReinforcement(tag=meme_TM_Transcendent) -&gt;Para alcanzar el verdadero poder, debemos renunciar a los objetos que nos dan estabilidad y nos permiten seguir siendo débiles.</li>
+    <li>archistBasis(tag=meme_TM_Transcendent)       -&gt;Cuando aparecieron los archotecnológicos, nunca les preocuparon las apariencias; nos mostraron que la mente está por encima de la forma física.</li>
+    <li>archistFact(tag=meme_TM_Transcendent)        -&gt;Los archotecnológicos no previeron la semilla de magia dentro de la humanidad, y sus instrucciones para alcanzar la iluminación tomaron un giro imprevisto.</li>
+    <li>archistProphecy(tag=meme_TM_Transcendent)    -&gt;[inTheEnd], la humanidad logró una nueva forma de iluminación mediante la revelación y la conexión con la magia.</li>
+    <li>animistFact(tag=meme_TM_Transcendent)        -&gt;El reino espiritual se acerca cada vez más con la expansión de la magia; el velo de los espíritus puede abrirse por un instante para quienes dominan la magia, e incluso cruzarse si se paga el precio.</li>
+  </TM_Transcendent.descriptionMaker.rules.rulesStrings>
+  <TM_Transcendent.generalRules.rulesStrings>
+    <li>memeAdjective-&gt;trascendente</li>
+    <li>memeAdjective-&gt;campeón</li>
+    <li>memeAdjective-&gt;héroe</li>
+    <li>memeAdjective-&gt;mago</li>
+    <li>memeAdjective-&gt;superior</li>
+    <li>memeAdjective-&gt;hechicero</li>
+    <li>memeAdjective-&gt;lanzador de hechizos</li>
+    <li>memeCreed-&gt;hermandad</li>
+    <li>memeCreed-&gt;redil</li>
+    <li>memeCreed-&gt;gremio</li>
+    <li>memeCreed-&gt;elegidos</li>
+    <li>memeCreed-&gt;maestros</li>
+    <li>memeConcept-&gt;magia</li>
+    <li>memeConcept-&gt;don</li>
+    <li>memeConcept-&gt;elegido</li>
+    <li>memeConcept-&gt;maldición</li>
+    <li>memeConcept-&gt;plaga</li>
+    <li>memeLeaderNoun-&gt;archimago</li>
+    <li>memeLeaderNoun-&gt;maestro</li>
+    <li>memeLeaderNoun-&gt;mago</li>
+    <li>memeLeaderNoun-&gt;hechicero</li>
+    <li>memeLeaderNoun-&gt;emperador</li>
+    <li>memeLeaderAdjective-&gt;elegido</li>
+    <li>memeLeaderAdjective-&gt;trascendente</li>
+    <li>memeLeaderAdjective-&gt;sagrado</li>
+    <li>memeLeaderAdjective-&gt;arcano</li>
+    <li>memeMoralist-&gt;adivino</li>
+    <li>memeMoralist-&gt;portavoz</li>
+    <li>memeMoralist-&gt;maestro del saber</li>
+    <li>memeMoralist-&gt;senescal</li>
+    <li>memeMoralist-&gt;mayordomo</li>
+    <li>TM_stormType-&gt;fuego</li>
+    <li>TM_stormType-&gt;hielo</li>
+    <li>TM_stormType-&gt;viento</li>
+    <li>TM_stormType-&gt;grava</li>
+    <li>TM_stormType-&gt;relámpagos</li>
+    <li>TM_stormType-&gt;caos</li>
+    <li>TM_stormType-&gt;roca</li>
+    <li>TM_stormType-&gt;emoción</li>
+    <li>TM_stormType-&gt;energía arcana pura</li>
+    <li>TM_stormType-&gt;furia</li>
+    <li>TM_stormType-&gt;espíritus</li>
+    <li>TM_stormType-&gt;agua</li>
+  </TM_Transcendent.generalRules.rulesStrings>
+</LanguageData>

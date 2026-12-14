@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GuideTitle>魔導ガイド</TM_GuideTitle>
+  <TM_GuideRead>ガイドを読む</TM_GuideRead>
+  <TM_GuideReadDesc>この装置の使い方を確認します。建設用の研究が完了する前でも閲覧可能です。</TM_GuideReadDesc>
+  <TM_GuideStart>あなたの魔導船が惑星地表へ到達しました。コア、2基のスラスター、およびビーコンが局地航行を支えており、シナリオ初期分として限られた燃料備蓄が積まれています。準備が整ったら操縦コンソールを使用してください。工房や生命維持設備、各種改良を研究・建設していきましょう。</TM_GuideStart>
+  <TM_GuideResearch>新たな魔導技術への道が開かれました。以下の解説で関連する研究と設備を確認できます。</TM_GuideResearch>
+  <TM_GuideNetwork>魔導燃料（マゴフューエル）とマナは別々のリソースです。スラスターは魔導燃料を消費し、マナで代用することはできません。ビーコンは周囲の設備を接続します。リソースごとに送受信を個別に設定してください。ビーコンの製作には魔導燃料精製と電力の両方の研究が必要です。</TM_GuideNetwork>
+  <TM_GuideOwnership>研究は生産と段階進行を解放します。すでに入手済みの装備や習得済みの呪文はそのまま使用可能です。</TM_GuideOwnership>
+  <TM_GuideReread>対象の魔導装置を選択して「ガイドを読む」を選ぶと、いつでも説明を読み返せます。</TM_GuideReread>
+</LanguageData>

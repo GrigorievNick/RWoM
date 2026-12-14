@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>形态卷轴：阿祖拉苍蓝烈焰</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“阿祖拉苍蓝烈焰”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_NecroGhostfire.label>形态卷轴：幽冥鬼火</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“幽冥鬼火”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_CrimsonLightning.label>形态卷轴：猩红雷暴</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“猩红雷暴”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_GoldenFrost.label>形态卷轴：鎏金寒霜</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“鎏金寒霜”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_StarlightArcane.label>形态卷轴：星界辉光</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“星界辉光”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_EmeraldStorm.label>形态卷轴：翡翠疾风</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>稀有的色彩共鸣卷轴。阅读后可在法师的魔典中永久解锁“翡翠疾风”视觉形态，随时切换法术特效配色。</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>阅读{0_label}</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+</LanguageData>

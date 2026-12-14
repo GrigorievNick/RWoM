@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>ネクロマンサーによってアンデッドとして蘇生された動物の死体を許可します。これらの死体は「健康」タブに「アンデッド」状態が付与されています。オフにすると、アンデッド動物の死体は運搬や解体の対象から除外されます。</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>アンデッド動物の死体を許可</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>ネクロマンサーによってアンデッドとして蘇生されたポーンの死体を許可します。これらの死体は「健康」タブに「アンデッド」状態が付与されており、通常の入植者／部外者の死体フィルターは適用されません。オフにすると、アンデッドの死体は運搬や解体の対象から除外されます。</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>アンデッドの死体を許可</TM_AllowUndeadCorpse.label>
+</LanguageData>

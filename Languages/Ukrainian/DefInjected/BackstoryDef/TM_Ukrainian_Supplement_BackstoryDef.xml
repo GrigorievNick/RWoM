@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AncientSpiritAdultBS.description>[PAWN_nameDef] існує вже незліченні віки й давно забув своє призначення. Стародавні духи переслідують власні цілі та стають майстрами керування духовною енергією. Максимальний запас духовної енергії збільшено на 50.</TM_AncientSpiritAdultBS.description>
+  <TM_AncientSpiritAdultBS.titleFemale>Стародавній дух</TM_AncientSpiritAdultBS.titleFemale>
+  <TM_AncientSpiritAdultBS.titleShortFemale>Стародавній дух</TM_AncientSpiritAdultBS.titleShortFemale>
+  <TM_GolemAdultBS.description>[PAWN_nameDef] — голем, створений із сировини та оживлений магією.</TM_GolemAdultBS.description>
+  <TM_GolemAdultBS.titleFemale>Голем</TM_GolemAdultBS.titleFemale>
+  <TM_GolemAdultBS.titleShortFemale>Голем</TM_GolemAdultBS.titleShortFemale>
+  <TM_GolemChildBS.description>[PAWN_nameDef] — голем, створений із сировини та оживлений магією.</TM_GolemChildBS.description>
+  <TM_GolemChildBS.titleFemale>Голем</TM_GolemChildBS.titleFemale>
+  <TM_GolemChildBS.titleShortFemale>Голем</TM_GolemChildBS.titleShortFemale>
+  <TM_LostSpiritAdultBS.description>Втрачені духи блукають світом у постійній екзистенційній муці, не розуміючи свого призначення. Вони легко чіпляються за спогади смертних і караються чужими почуттями так само сильно, як і власними.</TM_LostSpiritAdultBS.description>
+  <TM_LostSpiritAdultBS.titleFemale>Втрачений дух</TM_LostSpiritAdultBS.titleFemale>
+  <TM_LostSpiritAdultBS.titleShortFemale>Втрачений дух</TM_LostSpiritAdultBS.titleShortFemale>
+  <TM_RegretSpiritAdultBS.description>Дух жалю все ще пам'ятає своє призначення, але не встиг виправити власні помилки за життя. Тепер його існування живлять гіркота, провина й нав'язливі думки про минуле.</TM_RegretSpiritAdultBS.description>
+  <TM_RegretSpiritAdultBS.titleFemale>Дух жалю</TM_RegretSpiritAdultBS.titleFemale>
+  <TM_RegretSpiritAdultBS.titleShortFemale>Дух жалю</TM_RegretSpiritAdultBS.titleShortFemale>
+  <TM_SpiritChildBS.description>[PAWN_nameDef] — мандрівний дух, якого утримує в цьому світі якась невідома сила. Обставини походження [PAWN_possessive] тут оповиті таємницею.</TM_SpiritChildBS.description>
+  <TM_SpiritChildBS.titleFemale>Дух</TM_SpiritChildBS.titleFemale>
+  <TM_SpiritChildBS.titleShortFemale>Дух</TM_SpiritChildBS.titleShortFemale>
+  <TM_UndeadAdultBS.description>[PAWN_nameDef] — звичайна нежить без жодних відхилень.</TM_UndeadAdultBS.description>
+  <TM_UndeadAdultBS.titleFemale>Нежить</TM_UndeadAdultBS.titleFemale>
+  <TM_UndeadAdultBS.titleShortFemale>Нежить</TM_UndeadAdultBS.titleShortFemale>
+  <TM_UndeadAdultBS_Brute.description>Нежить-здоровань — особливий різновид нежиті з підвищеними навичками ближнього бою та гірництва, проте настільки незграбний, що ремесло й куховарство даються йому вкрай важко.</TM_UndeadAdultBS_Brute.description>
+  <TM_UndeadAdultBS_Brute.titleFemale>Нежить</TM_UndeadAdultBS_Brute.titleFemale>
+  <TM_UndeadAdultBS_Brute.titleShortFemale>Нежить-здоровань</TM_UndeadAdultBS_Brute.titleShortFemale>
+  <TM_UndeadAdultBS_GhostEye.description>Примарне око — особливий різновид нежиті з певними навичками стрільби, але зі штрафом до ближнього бою та гірництва.</TM_UndeadAdultBS_GhostEye.description>
+  <TM_UndeadAdultBS_GhostEye.titleFemale>Примарне око</TM_UndeadAdultBS_GhostEye.titleFemale>
+  <TM_UndeadAdultBS_GhostEye.titleShortFemale>Примарне око</TM_UndeadAdultBS_GhostEye.titleShortFemale>
+  <TM_UndeadAdultBS_GhostMind.description>Примарний розум — особливий різновид нежиті з підвищеними навичками ремесла й куховарства, але зі штрафом до ближнього бою та гірництва.</TM_UndeadAdultBS_GhostMind.description>
+  <TM_UndeadAdultBS_GhostMind.titleFemale>Примарний розум</TM_UndeadAdultBS_GhostMind.titleFemale>
+  <TM_UndeadAdultBS_GhostMind.titleShortFemale>Примарний розум</TM_UndeadAdultBS_GhostMind.titleShortFemale>
+  <TM_UndeadAdultBS_Servant.description>Нежить-слуга — особливий різновид нежиті, добре пристосований до праці, але вкрай слабкий у бою.</TM_UndeadAdultBS_Servant.description>
+  <TM_UndeadAdultBS_Servant.titleFemale>Нежить-слуга</TM_UndeadAdultBS_Servant.titleFemale>
+  <TM_UndeadAdultBS_Servant.titleShortFemale>Нежить-слуга</TM_UndeadAdultBS_Servant.titleShortFemale>
+  <TM_UndeadChildBS.description>[PAWN_nameDef] тепер нежить; минуле особи, яка раніше населяла це тіло, стерте й замінене волею некроманта.</TM_UndeadChildBS.description>
+  <TM_UndeadChildBS.titleFemale>Нежить</TM_UndeadChildBS.titleFemale>
+  <TM_UndeadChildBS.titleShortFemale>Нежить</TM_UndeadChildBS.titleShortFemale>
+  <TM_VengefulSpiritAdultBS.description>[PAWN_nameDef] — мстивий дух, сповнений злості й ненависті, який прагне лише обрушити свої страждання на живих. Такі духи вміють висмоктувати духовну енергію з оточення.</TM_VengefulSpiritAdultBS.description>
+  <TM_VengefulSpiritAdultBS.titleFemale>Дух помсти</TM_VengefulSpiritAdultBS.titleFemale>
+  <TM_VengefulSpiritAdultBS.titleShortFemale>Дух помсти</TM_VengefulSpiritAdultBS.titleShortFemale>
+</LanguageData>

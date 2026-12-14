@@ -6,6 +6,15 @@
   <TM_TravelSafety_Heat>dangerous heat</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>Ether Shell will expire soon</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>The destination is no longer safe. Issue a new move order to confirm the risk.</TM_TravelSafety_Changed>
-  <TM_BladePassageRefused>{0} cannot use Blade Passage on that target: no clear flight path (an adjacent, downed, non-hostile or already blocked target is invalid).</TM_BladePassageRefused>
+  <TM_BladePassageRefused>{0} cannot use Blade Passage on that target: no clear straight dash path.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} cannot use Blade Passage on empty ground: click directly on a standing hostile pawn to dash and strike.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} cannot use Blade Passage on {1}: target is already downed.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} cannot use Blade Passage on {1}: target must be actively hostile.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} cannot use Blade Passage on {1}: already in melee range (requires at least 1 tile of space to dash).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} cannot use Blade Passage on {1}: a closed door blocks the straight dash lane.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} cannot use Blade Passage on {1}: the straight dash lane is blocked by a wall or impassable terrain.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} cannot use Blade Passage on {1}: {2} is standing in the straight dash lane.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} cannot use Blade Passage on {1}: the landing tile in front of the target is blocked by {2} — try an open angle.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} cannot use Blade Passage on {1}: no standable landing tile directly in front of the target.</TM_BladePassage_LandingBlocked>
   <TM_CommanderNoTakers>No colonist took the {0} order: working colonists within 6 cells of the marked spot accept it (Social raises the odds for other orders).</TM_CommanderNoTakers>
 </LanguageData>

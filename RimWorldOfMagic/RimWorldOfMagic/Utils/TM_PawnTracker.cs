@@ -48,7 +48,7 @@ namespace TorannMagic.Utils
 
             magicComp.IsFaceless = magicComp.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless);
             magicComp.TickConditionsMet =
-                magicComp.SetIsMagicUser() && !magicComp.Pawn.IsWildMan() && !magicComp.IsFaceless;
+                magicComp.SetIsMagicUser() && !magicComp.Pawn.IsWildMan() && (!magicComp.IsFaceless || !TM_Calc.IsCrossClass(magicComp.Pawn, true));
         }
 
         public static void ResolveMightComp(CompAbilityUserMight mightComp)

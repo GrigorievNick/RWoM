@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StaminaTonic.label>tônico revigorante de vigor</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>Um tônico marcial alquímico preparado com essência de pomana e pó de magicita. Restaura instantaneamente 45% de vigor e aumenta sua regeneração em +25% por 8 horas sem risco de vício.</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>elixir de chi dos meridianos</TM_ChiElixir.label>
+  <TM_ChiElixir.description>Uma infusão herbal e arcana feita sob medida para monges e artistas marciais. Restaura imediatamente +35 de Chi e +25% de vigor, concedendo +4 de esquiva corpo a corpo e -12% nas recargas marciais por 8 horas.</TM_ChiElixir.description>
+  <TM_PsiDraught.label>elixir de foco psiônico</TM_PsiDraught.label>
+  <TM_PsiDraught.description>Uma poção neuroarcana cintilante que restaura +40 de energia psiônica (e +20% de psifoco do Royalty quando psivinculado), aumentando o poder psiônico e arcano em +15% por 8 horas.</TM_PsiDraught.description>
+  <TM_BloodVessel.label>frasco de sangue carmesim</TM_BloodVessel.label>
+  <TM_BloodVessel.description>Um frasco arcano hermeticamente fechado contendo vitalidade carmesim concentrada. Magos de sangue podem engarrafar o excedente de Magia de Sangue entre invasões ou prepará-los alquimicamente; beber um restaura imediatamente +45 de Magia de Sangue e +15% de mana.</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>banquete de pomana glaceada</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>Polpa amarga de pomana caramelizada sobre calor arcano com ingredientes frescos em uma refeição gourmet energizante. Oferece nutrição completa, o bônus de humor de uma refeição suntuosa e restaura suavemente +12% de mana e +12% de vigor.</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>filactério de lich</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>Um relicário de almas de obsidiana e ouro gravado com runas necromânticas de contenção. Quando vinculado a um Lich da colônia e carregado com 100 de magicita bruta, intercepta a destruição letal em qualquer lugar e reconstitui o corpo do Lich ao lado do filactério (recarga da matriz da alma: 3 dias).</TM_LichPhylactery.description>
+</LanguageData>

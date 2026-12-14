@@ -101,11 +101,13 @@ namespace TorannMagic
                     if (practiced || pwrVal > 0)
                     {
                         HealthUtility.AdjustSeverity(p, TorannMagicDefOf.TM_ShadowCloakHD, .5f);
-                        HediffComp_Disappears hdComp = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShadowCloakHD).TryGetComp<HediffComp_Disappears>();
+                        Hediff cloakHd = p.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShadowCloakHD);
+                        HediffComp_Disappears hdComp = cloakHd?.TryGetComp<HediffComp_Disappears>();
                         if (hdComp != null)
                         {
                             hdComp.ticksToDisappear = 60 + (60 * pwrVal) + (practiced ? 60 : 0);
                         }
+                        TorannMagicMod.RefreshPawnInvisibility(p, cloakHd);
                     }
                     if (verVal > 0)
                     {
@@ -119,15 +121,17 @@ namespace TorannMagic
                             if (verVal > 2)
                             {
                                 HealthUtility.AdjustSeverity(targetPawn, TorannMagicDefOf.TM_ShadowCloakHD, .5f);
-                                HediffComp_Disappears hdComp = targetPawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShadowCloakHD).TryGetComp<HediffComp_Disappears>();
+                                Hediff targetCloakHd = targetPawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShadowCloakHD);
+                                HediffComp_Disappears hdComp = targetCloakHd?.TryGetComp<HediffComp_Disappears>();
                                 if (hdComp != null)
                                 {
                                     hdComp.ticksToDisappear = 180;
                                 }
+                                TorannMagicMod.RefreshPawnInvisibility(targetPawn, targetCloakHd);
                                 ThingDef fog = TorannMagicDefOf.Fog_Shadows;
                                 fog.gas.expireSeconds.min = 4;
                                 fog.gas.expireSeconds.max = 4;
-                                GenExplosion.DoExplosion(p.Position, p.Map, 2, TMDamageDefOf.DamageDefOf.TM_Toxin, caster, 0, 0, TMDamageDefOf.DamageDefOf.TM_Toxin.soundExplosion, null, null, null, fog, 1f, 1, null, null, 0, false, null, 0f, 0, 0.0f, false);
+                                GenExplosion.DoExplosion(p.Position, p.Map, 2, TMDamageDefOf.DamageDefOf.TM_Toxin, caster, 0, 0, TMDamageDefOf.DamageDefOf.TM_Toxin.soundExplosion, null, null, null, fog, 1f, 1, GasType.BlindSmoke, null, 255, false, null, 0f, 0, 0.0f, false);
 
                             }
                         }

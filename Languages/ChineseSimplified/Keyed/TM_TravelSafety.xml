@@ -6,4 +6,15 @@
   <TM_TravelSafety_Heat>危险的高温</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>以太护罩即将消失</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>目的地已不再安全。请重新下达移动命令以确认风险。</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0}无法对该目标施展穿刃步：没有通畅的直线突进路径。</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0}无法对空地施展穿刃步：请直接点击一名站立的敌对目标进行突进斩击。</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0}无法对{1}施展穿刃步：目标已经倒地。</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0}无法对{1}施展穿刃步：目标必须处于敌对状态。</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0}无法对{1}施展穿刃步：已处于近战相邻位置（突进至少需要1格间隔）。</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0}无法对{1}施展穿刃步：关闭的门阻挡了直线突进路径。</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0}无法对{1}施展穿刃步：墙壁或不可通行地形阻挡了直线突进路径。</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0}无法对{1}施展穿刃步：{2}正挡在直线突进路径上。</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0}无法对{1}施展穿刃步：目标正前方的落点被{2}占据，请换个无遮挡的角度。</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0}无法对{1}施展穿刃步：目标正前方没有可站立的落点。</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>没有殖民者响应“{0}”命令：标记点6格范围内正在工作的殖民者才会接受命令（社交技能可提高接受其他命令的概率）。</TM_CommanderNoTakers>
 </LanguageData>

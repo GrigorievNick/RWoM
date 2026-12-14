@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Respec_Btn>Скидання</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Скинути всі витрачені очки навичок гілки «{0}» та повернути {1} ОН. Рівень, досвід, ступені класу, випробування та відкриті здібності зберігаються.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>Скинути всі витрачені покращення гілки «{1}» у {0} та повернути {2} ОН?
+
+Рівень, досвід, ступені посвячення, виконані випробування та всі відкриті або вивчені за сувоями здібності збережуться.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: повернуто {1} ОН ({2}).</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>Немає витрачених очок навичок для повернення.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>Неможливо скинути очки навичок під час призову, непритомності, застосування здібності або психічного зриву.</TM_Respec_UnavailableCombat>
+</LanguageData>

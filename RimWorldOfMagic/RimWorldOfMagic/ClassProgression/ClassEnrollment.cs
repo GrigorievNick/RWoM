@@ -85,6 +85,20 @@ namespace TorannMagic.ClassProgression
                 traits.RemoveTrait(potential);
         }
 
+        internal static void SyncVocationTrait(Pawn pawn, Vocation vocation)
+        {
+            var traits = pawn?.story?.traits;
+            if (traits == null || vocation == Vocation.None) return;
+            string defName = (vocation & Vocation.WarriorMage) == Vocation.WarriorMage
+                ? "TM_VocationWarriorMage"
+                : (vocation & Vocation.Mage) != 0 ? "TM_VocationMage" : "TM_VocationWarrior";
+            var target = DefDatabase<TraitDef>.GetNamedSilentFail(defName);
+            if (target == null) return;
+            foreach (var old in traits.allTraits.Where(t => t.def != target && t.def?.defName?.StartsWith("TM_Vocation") == true).ToList())
+                traits.RemoveTrait(old);
+            if (!traits.HasTrait(target)) traits.GainTrait(new Trait(target));
+        }
+
         internal static void FinishMageFoundation(Pawn pawn)
         {
             var traits = pawn.story?.traits;
@@ -92,9 +106,10 @@ namespace TorannMagic.ClassProgression
             bool pendingGift = traits.HasTrait(TorannMagicDefOf.TM_Gifted)
                 || traits.HasTrait(TorannMagicDefOf.PhysicalProdigy);
             ConsumePotentials(pawn);
-            if (!pendingGift) return;
-            var vocation = DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationMage");
-            if (vocation != null && !traits.HasTrait(vocation)) traits.GainTrait(new Trait(vocation));
+            var targetVocation = ClassIdentity.TryGetState(pawn, out var state) && state.Vocation != Vocation.None
+                ? state.Vocation : Vocation.Mage;
+            if (!pendingGift && targetVocation == Vocation.Mage) return;
+            SyncVocationTrait(pawn, targetVocation);
         }
 
         internal static bool CanChooseWanderer(Pawn pawn)
@@ -111,6 +126,184 @@ namespace TorannMagic.ClassProgression
 
         internal static bool ChooseGeneratedWanderer(Pawn pawn, Vocation route)
             => StartWanderer(pawn, route, true);
+
+        public static bool CanChooseMulticlassWanderer(Pawn pawn, out Vocation availableRoute)
+        {
+            availableRoute = Vocation.None;
+            if (pawn == null || pawn.Dead || pawn.Downed || !pawn.Spawned || !pawn.IsColonistPlayerControlled || pawn.story?.traits == null)
+                return false;
+            if (!ClassIdentity.TryGetState(pawn, out var state) || state.Disciplines.Count == 0 || ClassInitiation.HasLegacyClass(pawn))
+                return false;
+            if (DefDatabase<TraitDef>.GetNamedSilentFail("TM_VocationWarriorMage") == null)
+                return false;
+            bool alreadyHasWanderer = state.Find("rwom.wanderer") != null;
+            if (!alreadyHasWanderer && MulticlassSystem.CountOwnedClasses(pawn) >= MulticlassSystem.MaxClassesAllowed)
+                return false;
+
+            if ((state.Vocation & Vocation.Mage) == 0
+                && !ManaAllergy.HasManaAllergy(pawn)
+                && (ModOptions.Settings.Instance?.Wanderer ?? true)
+                && pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted))
+            {
+                availableRoute |= Vocation.Mage;
+            }
+            if ((state.Vocation & Vocation.Warrior) == 0
+                && (ModOptions.Settings.Instance?.Wayfarer ?? true)
+                && pawn.story.traits.HasTrait(TorannMagicDefOf.PhysicalProdigy))
+            {
+                availableRoute |= Vocation.Warrior;
+            }
+            return availableRoute != Vocation.None;
+        }
+
+        public static bool TryEnrollMulticlassWanderer(Pawn pawn, Vocation route, bool allowAboveCapForTraitRepair = false)
+        {
+            if (pawn == null || pawn.Dead || pawn.story?.traits == null || route == Vocation.None || (route & ~Vocation.WarriorMage) != 0)
+                return false;
+            if ((route & Vocation.Mage) != 0 && ManaAllergy.HasManaAllergy(pawn))
+                return false;
+            var progression = ClassIdentity.Component(pawn);
+            if (progression == null || !ClassIdentity.TryGetState(pawn, out var state))
+                return false;
+            if (progression.SpiritRebirth != null || progression.SpiritRitual != null)
+                return false;
+
+            bool alreadyHasWanderer = state.Find("rwom.wanderer") != null;
+            if (!allowAboveCapForTraitRepair && !alreadyHasWanderer
+                && MulticlassSystem.CountOwnedClasses(pawn) >= MulticlassSystem.MaxClassesAllowed)
+                return false;
+
+            TM_PawnTracker.EnsureClassComps(pawn);
+            var magic = pawn.GetCompAbilityUserMagic();
+            var might = pawn.GetCompAbilityUserMight();
+            if (magic == null || might == null) return false;
+
+            if (!state.TryAddOrExpandWanderer(route))
+                return false;
+
+            var magicDefs = new[] { TorannMagicDefOf.TM_WandererCraft, TorannMagicDefOf.TM_Cantrips };
+            var mightDefs = new[] { TorannMagicDefOf.TM_WayfarerCraft, TorannMagicDefOf.TM_FieldTraining };
+            if ((route & Vocation.Mage) != 0 && magicDefs.All(d => d != null))
+            {
+                foreach (var power in magic.MagicData.MagicPowersW.Where(p => p != null && magicDefs.Contains(p.abilityDef)))
+                    power.learned = true;
+            }
+            if ((route & Vocation.Warrior) != 0 && mightDefs.All(d => d != null))
+            {
+                foreach (var power in might.MightData.MightPowersW.Where(p => p != null && mightDefs.Contains(p.abilityDef)))
+                    power.learned = true;
+            }
+
+            var traits = pawn.story.traits;
+            if ((route & Vocation.Mage) != 0)
+            {
+                foreach (var t in traits.allTraits.Where(x => x.sourceGene == null && (x.def == TorannMagicDefOf.TM_Gifted || x.def == TorannMagicDefOf.TM_Wanderer)).ToList())
+                {
+                    if (t.def?.degreeDatas != null && t.def.degreeDatas.Count > 0) traits.RemoveTrait(t);
+                    else traits.allTraits.Remove(t);
+                }
+            }
+            if ((route & Vocation.Warrior) != 0)
+            {
+                foreach (var t in traits.allTraits.Where(x => x.sourceGene == null && (x.def == TorannMagicDefOf.PhysicalProdigy || x.def == TorannMagicDefOf.TM_Wayfarer)).ToList())
+                {
+                    if (t.def?.degreeDatas != null && t.def.degreeDatas.Count > 0) traits.RemoveTrait(t);
+                    else traits.allTraits.Remove(t);
+                }
+            }
+
+            SyncVocationTrait(pawn, state.Vocation);
+            TM_PawnTracker.ResolveComps(pawn);
+            TM_LegacyRecovery.Repair(pawn);
+            progression.SynchronizeHealthDisplay();
+            TM_ClassGenes.SyncClassGenes(pawn);
+            if (DefDatabase<NeedDef>.DefCount > 0)
+                pawn.needs?.AddOrRemoveNeedsAsAppropriate();
+            VanillaBridgeSync.Sync(pawn);
+            pawn.Notify_DisabledWorkTypesChanged();
+            pawn.skills?.Notify_SkillDisablesChanged();
+            return true;
+        }
+
+        public static void ReconcileStrandedWandererTraits(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive)
+                return;
+
+            if (ClassIdentity.TryGetState(pawn, out var state))
+            {
+                var progression = ClassIdentity.Component(pawn);
+                if (progression?.SpiritRebirth != null || progression?.SpiritRitual != null)
+                    return;
+
+                var existingWanderer = state.Find("rwom.wanderer");
+                Vocation missingRoute = Vocation.None;
+                bool hasWandererTrait = TorannMagicDefOf.TM_Wanderer != null
+                    && pawn.story.traits.allTraits.Any(t => t?.def == TorannMagicDefOf.TM_Wanderer && !t.Suppressed);
+                bool hasWayfarerTrait = TorannMagicDefOf.TM_Wayfarer != null
+                    && pawn.story.traits.allTraits.Any(t => t?.def == TorannMagicDefOf.TM_Wayfarer && !t.Suppressed);
+
+                if (hasWandererTrait && !ManaAllergy.HasManaAllergy(pawn)
+                    && ((state.Vocation & Vocation.Mage) == 0 || existingWanderer == null || (existingWanderer.Domain & DisciplineDomain.Magic) == 0))
+                {
+                    missingRoute |= Vocation.Mage;
+                }
+                if (hasWayfarerTrait
+                    && ((state.Vocation & Vocation.Warrior) == 0 || existingWanderer == null || (existingWanderer.Domain & DisciplineDomain.Might) == 0))
+                {
+                    missingRoute |= Vocation.Warrior;
+                }
+
+                if (missingRoute != Vocation.None)
+                    TryEnrollMulticlassWanderer(pawn, missingRoute, allowAboveCapForTraitRepair: true);
+                return;
+            }
+
+            ReconcileClassicWandererPowers(pawn);
+        }
+
+        public static void ReconcileClassicWandererPowers(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.story?.traits == null || Scribe.mode != LoadSaveMode.Inactive)
+                return;
+            if (ClassIdentity.TryGetState(pawn, out _))
+                return;
+
+            bool hasWanderer = TorannMagicDefOf.TM_Wanderer != null && pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wanderer) && !ManaAllergy.HasManaAllergy(pawn);
+            bool hasWayfarer = TorannMagicDefOf.TM_Wayfarer != null && pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Wayfarer);
+            if (!hasWanderer && !hasWayfarer)
+                return;
+
+            TM_PawnTracker.ResolveComps(pawn);
+            if (hasWanderer)
+            {
+                var magic = pawn.GetCompAbilityUserMagic();
+                if (magic != null && magic.SetIsMagicUser() && magic.MagicData != null && !magic.MagicData.EditorSkillsConfigured)
+                {
+                    foreach (var p in magic.MagicData.MagicPowersW)
+                    {
+                        if (p != null && (p.abilityDef == TorannMagicDefOf.TM_WandererCraft || p.abilityDef == TorannMagicDefOf.TM_Cantrips))
+                            p.learned = true;
+                    }
+                    if (TorannMagicDefOf.TM_MagicUserHD?.hediffClass != null && pawn.health?.hediffSet != null && DefDatabase<NeedDef>.DefCount > 0)
+                        magic.ResolveMana();
+                }
+            }
+            if (hasWayfarer)
+            {
+                var might = pawn.GetCompAbilityUserMight();
+                if (might != null && might.SetIsMightUser() && might.MightData != null && !might.MightData.EditorSkillsConfigured)
+                {
+                    foreach (var p in might.MightData.MightPowersW)
+                    {
+                        if (p != null && (p.abilityDef == TorannMagicDefOf.TM_WayfarerCraft || p.abilityDef == TorannMagicDefOf.TM_FieldTraining))
+                            p.learned = true;
+                    }
+                    if (TorannMagicDefOf.TM_MightUserHD?.hediffClass != null && pawn.health?.hediffSet != null && DefDatabase<NeedDef>.DefCount > 0)
+                        might.ResolveStamina();
+                }
+            }
+        }
 
         private static bool EligibleGeneratedWanderer(Pawn pawn)
             => ClassIdentity.Component(pawn) is CompClassProgression comp && comp.State == null

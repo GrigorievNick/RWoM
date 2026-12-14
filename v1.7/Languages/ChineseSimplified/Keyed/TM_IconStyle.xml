@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>技能图标风格</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>无需重启游戏，实时在重制版 128x128 原版+RWoM 风格图标（默认）与经典旧版图标之间切换。</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>新版（Vanilla + RWoM）</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>经典旧版（Old-style）</TM_AbilityIconStyle_Classic>
+</LanguageData>

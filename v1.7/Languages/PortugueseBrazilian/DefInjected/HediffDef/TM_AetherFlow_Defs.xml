@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>sobrecarga arcana</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>Saturação excessiva de éter denso ou selvagem no sistema nervoso, causando dores e perda de coordenação.</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>formigamento</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>saturado</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>sobrecarregado</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>silêncio etéreo</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>Alívio profundo em uma câmara de vácuo antimagia para colonos com alergia a mana.</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>aliviado</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>calafrio necrótico</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>Frio entorpecente causado por respirar miasma necrótico. Pode ser bloqueado por grades de éter ou Graça de Ânima.</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>arrepiado</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>entorpecido</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>graça de ânima</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>Calor harmônico das correntes de Graça de Ânima que acelera a cura natural e a imunidade.</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>harmonizado</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>pavor da névoa do vazio</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>Sussurros opressivos na névoa carmesim do vazio que abalam mentes não iniciadas.</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>inquieto</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>assombrado</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>calor do cadinho de ânima</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>Aura reconfortante irradiada por um Cadinho de Mana com cristal de Ânima.</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>inspirado</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>silêncio etéreo</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>Ressonância necrótica ou do vazio que corta a conexão com o mana, impedindo feitiços e interrompendo conjurações sem dano físico.</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>silenciado</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>clareza antimagia</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>Foco puro obtido por combatentes sem classe dentro de um vácuo etéreo (&lt;20% de mana). Concede -40% de dano mágico recebido, imunidade a miasmas, melhor mira e velocidade.</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>focado</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>sobrecarga de éter selvagem</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>Descarga de éter selvagem que acelera o disparo, mira e ataques corpo a corpo, detonando bolsas densas de mana ou miasma ao acertar.</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>sobrecarregado</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>alimentação de inquisidor</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>Imbui balas e golpes com carga necrótica ou do vazio que queima mana e silencia magos inimigos ao acertar.</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>caça-magos</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>biorregenerador de ânima</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>Microinfusão contínua de Graça de Ânima que reduz a dor, bloqueia miasmas e regenera feridas em combate.</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>regenerando</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+</LanguageData>

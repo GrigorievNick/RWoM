@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>Включить обновление потоков маны, эфирной инженерии и кристаллов (Aether Flow)</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>Главный переключатель обновления потоков маны. При выключении полностью отключает планетарные лей-линии, локальную симуляцию движения маны и примесей (1:1), излучение маны статуэтками, эфирные стены, насосы, трубы, резервуары, кристаллизаторы, мана-тигель, снаряды, а также скрывает их исследования и меню строительства/крафта.</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>Физическое истощение маны клеток 1:1 (маги осушают эфир помещения при регенерации)</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>Отдельный переключатель физики маны (не связан с хардкорным режимом ИИ/лечения). По умолчанию выключен: плотность эфира плавно масштабирует регенерацию без осушения комнаты. При включении регенерация маны физически выкачивает эфир из помещения вплоть до 0% вакуума, если нет притока через воздух, рунные каналы, решётки, резервуары или магические статуэтки.</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>Вязкость локального эфира («кисельность» потока):</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>Определяет, насколько густо и плавно перетекает мана. Высокая вязкость делает течение медленным и тягучим, дольше удерживая эфир и примеси в залах и воронках заклинаний.</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>Локальная плотность эфира: {0}% (×{1} к регенерации маны)</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>Поток локального эфира: {0}% (×{1} эфирный КПД)</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>Слой движения маны и эфирных примесей.
+
+Показывает плотность маны по клеткам (1:1), плавные линии течения, растворённые миазмы, рунные каналы и экранирование стен.</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>Слой планетарных лей-линий и эфирных фронтов.
+
+Показывает реки лей-линий, узлы слияния и движущиеся фронты прилива, отлива и эфирных бурь (с прогнозом до +72 ч при наличии эфирной астролябии).</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>штиль</TM_AetherDir_Calm>
+  <TM_AetherDir_N>С</TM_AetherDir_N>
+  <TM_AetherDir_NE>СВ</TM_AetherDir_NE>
+  <TM_AetherDir_E>В</TM_AetherDir_E>
+  <TM_AetherDir_SE>ЮВ</TM_AetherDir_SE>
+  <TM_AetherDir_S>Ю</TM_AetherDir_S>
+  <TM_AetherDir_SW>ЮЗ</TM_AetherDir_SW>
+  <TM_AetherDir_W>З</TM_AetherDir_W>
+  <TM_AetherDir_NW>СЗ</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>Потоки маны · {0} (Фон {1}%)</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>Узел лей-линий</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>Эфирная пустошь</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>Поток лей-линии</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>Поток и плотн.</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>Примеси</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>Каналы и стены</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% Вакуум</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% Норма</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ Перегруз</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>Антимагический экран (0% проницаемости)</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>Мана: {0}% (Антимагический вакуум)</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>Мана: {0}% · Течение {1} кл/с ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>Примесь: {0} ({1}%)</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>Рунный манапровод (сверхпроводящий канал)</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>Эфирная решётка-фильтр (блокирует вредные миазмы)</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>Планетарные лей-линии и эфирные фронты</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>Плотность маны: {0}% · Дрейф: {1} · Фронт: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>Топография: {0} (Резонанс лей-линий {1}%)</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>Наведите курсор или выберите клетку планеты для анализа лей-линий и эфирных фронтов.</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>Прогноз: +{0} ч вперёд ({1})</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>Спокойный эфир</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>Гребень прилива маны</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>Впадина эфирного отлива</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>Эфирный циклон (Буря)</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>Шлейф эфирных миазмов</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0} фиксирует приближение фронта «{1}» к вашей колонии примерно через 24 часа!</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>Эфирный резонанс: излучает +{0}%/с маны в окружающее пространство</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>Эфирный резонанс: излучает +{0}%/с маны и +{1}%/с очищающей благодати Анимы</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>Клапан эфира открыт</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>Открыть или герметично перекрыть эфирную решётку. В закрытом состоянии блокирует 100% потоков маны и примесей.</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>Фильтр вредных миазмов</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>Кристаллический фильтр задерживает некротические миазмы, дикий эфир и дымку Пустоты, свободно пропуская чистую ману и благодать Анимы.</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>Клапан: Открыт</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>Клапан: Закрыт (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>Фильтр миазмов: Вкл</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>Фильтр миазмов: Выкл</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>Режим: Нагнетание маны</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>Режим: Откачка в вакуум (0%)</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>Переключить режим насоса между Нагнетанием (закачка плотной маны до 245% в зал магов или манапровод) и Антимагическим вакуумом (откачка эфира из изолированной комнаты позади насоса до 0%).</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · Вход: {1}% -&gt; Выход: {2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>Режим: Авто-буфер</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>Режим: Поглощение и сбор</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>Режим: Выпуск в воздух</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>Переключить режим эфирного резервуара:
+• Авто-буфер: накапливает излишки маны при приливах (&gt;130%) и отдаёт их при отливах (&lt;88%).
+• Поглощение и сбор: активно втягивает эфир и очищает воздух от растворённых миазмов.
+• Выпуск: насыщает помещение накопленной маной и собранной примесью.</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>Запас эфира: {0} / {1} ({2}%) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>Собранная примесь: {0} ({1} ед.)</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>Эфир сейчас: {0}% · +24ч: {1}% ({2}) · +48ч: {3}% ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>Всё подряд (мана и примеси)</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>Только чистая мана</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>Все примеси (очистка воздуха)</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>Некротическая миазма</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>Дикий эфир</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>Благодать Анимы</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>Пелена Пустоты</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>Чистая мана</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>Всасывание: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>Выберите, какую именно ману или примесь насос будет всасывать из воздуха и нагнетать в подключённый трубопровод.</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>Всасывание: {0} · Поток: {1}/с (узлов сети: {2})</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>Выбранная фракция: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>Вентиль перекрыт</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>Вентиль открыт · Сброс: {0} ({1}/с)</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>Вентиль открыт · Подключён к трубе (ожидание потока)</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>Не подключён к трубопроводу насоса</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>Ограничить тип маны или примеси, который резервуар принимает из подключённого трубопровода.</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>Очистить бак</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>Сбросить накопленный ресурс, чтобы резервуар мог принимать другой тип маны или миазмы.</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>Фильтр: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>Выберите, какую поступающую по трубе фракцию кристаллизатор будет сгущать в твёрдые кристаллы.</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>Сбросить камеру</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>Очистить незаконченный цикл кристаллизации для приёма другой фракции.</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>Ожидание подачи из трубы · Фильтр: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>Кристаллизация ({0}): {1}% ({2}/{3}) · Фильтр: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>Чистый манакристалл (+300%)</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>Кристалл Анимы (+180% и уют)</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>Дикий кристалл (+400% форсаж)</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>Некро-кристалл (+350% и нежить)</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>Кристалл Пустоты (+300% и круги)</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>Топливо: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>Выберите тип кристаллов для загрузки в Мана-Тигель. При смене режима целые кристаллы другого типа аккуратно выгружаются.</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>Нет кристалла · Выбрано: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>Режим: {0} · Ускорение станков: +{1}% · Запас: {2} дн.</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>Множитель перезарядки боевых способностей:</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>Масштабирует время перезарядки всех боевых заклинаний и боевых приёмов воинов (и синхронно ускоряет боевой темп магов и воинов ИИ), не затрагивая мирные ритуалы, крафт, глобальные перемещения и переключаемые ауры-стойки. По умолчанию: 50%.</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>Эфирная немота: связь с плетением маны разорвана!</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>Эфир вокруг истощён ({0}%) — смените позицию в свежий поток маны</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>Эфирное голодание ({0}%)!</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>Эфирная немота!</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>Эфирный пояс</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>Активный кристалл: {0} (заряд: {1}).
+
+Нажмите, чтобы выбрать или зарядить другой манакристалл (Чистый = стрелковый энергощит 110 ед., Дикий = оверклок оружия и подрыв карманов маны, Некро/Пустота = режим Инквизитора с выжиганием маны и немотой при попадании, Анима = боевой био-регенератор).
+
+Работает только на обычных пешках без классов магов и воинов.</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>Зарядить режим: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>Конфликт дара (только для не-магов/не-воинов)</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>Модуль: {0} · Заряд кристаллов: {1} · Экран: {2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>Антимагический купол отключён (нет питания)</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>Купол вакуума активен (радиус {0}) · Откачка {1} эфира/шаг</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>Питание луча: {0} · Напорный буфер: {1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

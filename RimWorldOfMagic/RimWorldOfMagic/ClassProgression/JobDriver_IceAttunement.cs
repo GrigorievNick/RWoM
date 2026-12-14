@@ -33,11 +33,11 @@ namespace TorannMagic.ClassProgression
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {
-            var candidateClass = IceAttunement.CandidateClassId(pawn);
+            var candidateClass = classId ?? IceAttunement.GetBoundJobClass(job) ?? IceAttunement.CandidateClassId(pawn);
             int needed = IceAttunement.RequiredCountForOffering(candidateClass, Offering);
             job.count = needed > 0 ? needed : IceAttunement.OfferingCount;
-            if (!IceAttunement.CanBegin(pawn, Circle, Offering)) return false;
-            var candidate = IceAttunement.CandidateTrialId(pawn);
+            if (!IceAttunement.CanBegin(pawn, Circle, Offering, candidateClass)) return false;
+            var candidate = IceAttunement.CandidateTrialId(pawn, candidateClass);
             if (trialId != null && trialId != candidate || classId != null && classId != candidateClass) return false;
             trialId = candidate;
             classId = candidateClass;
@@ -51,7 +51,7 @@ namespace TorannMagic.ClassProgression
         {
             this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
             this.FailOnIncapable(PawnCapacityDefOf.Manipulation);
-            this.FailOn(() => !completed && (completionAttempted || !IceAttunement.CanBegin(pawn, Circle, Offering) || classId != IceAttunement.CandidateClassId(pawn) || trialId != IceAttunement.CandidateTrialId(pawn)));
+            this.FailOn(() => !completed && (completionAttempted || string.IsNullOrEmpty(classId) || !IceAttunement.CanBegin(pawn, Circle, Offering, classId) || trialId != IceAttunement.CandidateTrialId(pawn, classId)));
             var goCircle = Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell);
             yield return Toils_Jump.JumpIf(goCircle, () => pawn.carryTracker?.CarriedThing == Offering);
             yield return Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.Touch);
@@ -69,7 +69,8 @@ namespace TorannMagic.ClassProgression
         private void AdvanceRitual()
         {
             if (completed) { EndJobWith(JobCondition.Succeeded); return; }
-            if (completionAttempted || classId != IceAttunement.CandidateClassId(pawn) || trialId != IceAttunement.CandidateTrialId(pawn) || !IceAttunement.CanBegin(pawn, Circle, Offering)
+            string targetClass = classId ?? IceAttunement.GetBoundJobClass(job) ?? IceAttunement.CandidateClassId(pawn);
+            if (completionAttempted || string.IsNullOrEmpty(targetClass) || (classId != null && classId != targetClass) || trialId != IceAttunement.CandidateTrialId(pawn, targetClass) || !IceAttunement.CanBegin(pawn, Circle, Offering, targetClass)
                 || pawn.Position != Circle.InteractionCell || pawn.carryTracker?.CarriedThing != Offering)
             { EndJobWith(JobCondition.Incompletable); return; }
             pawn.rotationTracker.FaceTarget(Circle);
@@ -80,7 +81,7 @@ namespace TorannMagic.ClassProgression
             workTicks++;
             if (workTicks < IceAttunement.RitualTicks) return;
             completionAttempted = true;
-            completed = IceAttunement.Complete(pawn, Circle, Offering);
+            completed = IceAttunement.Complete(pawn, Circle, Offering, targetClass);
             EndJobWith(completed ? JobCondition.Succeeded : JobCondition.Incompletable);
         }
     }

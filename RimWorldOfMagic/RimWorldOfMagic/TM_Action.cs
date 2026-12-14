@@ -679,7 +679,7 @@ namespace TorannMagic
             }
         }
 
-        public static void DoAction_HealPawn(Pawn caster, Pawn pawn, int injuriesToHeal, float amountToHeal)
+        public static void DoAction_HealPawn(Pawn caster, Pawn pawn, int injuriesToHeal, float amountToHeal, bool applyMagicalFatigue = true)
         {
             // Heal bleeding injuries first, then finish with injuries from parts that were never bleeding
             // Order is not guaranteed (.OrderBy(injury => injury.Part) if needed for both enumerables)
@@ -689,7 +689,7 @@ namespace TorannMagic
 
             IEnumerable<Hediff_Injury> allInjuries = pawn.health.hediffSet.hediffs
                 .OfType<Hediff_Injury>();
-            if (allInjuries.Any())
+            if (applyMagicalFatigue && allInjuries.Any())
             {
                 amountToHeal = HardModeHealing.AdjustHealAmount(pawn, amountToHeal, 0.12f);
             }
@@ -1642,7 +1642,7 @@ namespace TorannMagic
                         if (allFactions[i].def.defName == fDef.defName)
                         {
                             flagList = true;
-                            if (allFactions[i].RelationWith(Faction.OfPlayer, true) != null)
+                            if (allFactions[i] == Faction.OfPlayer || (Faction.OfPlayer != null && allFactions[i].RelationWith(Faction.OfPlayer, true) != null))
                             {
                                 flagRelation = true;
                             }
@@ -1676,16 +1676,37 @@ namespace TorannMagic
         public static void PromoteWanderer(Pawn pawn)
         {
             if (pawn == null || ManaAllergy.HasManaAllergy(pawn)) return;
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out var state))
+            {
+                if (state.Disciplines.Count == 0 && !ClassProgression.ClassInitiation.HasLegacyClass(pawn) && ClassProgression.ClassEnrollment.CanChooseWanderer(pawn))
+                    ClassProgression.ClassEnrollment.ChooseWanderer(pawn, ClassProgression.Vocation.Mage);
+                else
+                    ClassProgression.ClassEnrollment.TryEnrollMulticlassWanderer(pawn, ClassProgression.Vocation.Mage);
+                return;
+            }
             RemoveTrait(pawn, TorannMagicDefOf.TM_Gifted);
             pawn.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Wanderer, 0, false));
-            pawn.needs.AddOrRemoveNeedsAsAppropriate();
+            ClassProgression.ClassEnrollment.ReconcileClassicWandererPowers(pawn);
+            if (DefDatabase<NeedDef>.DefCount > 0)
+                pawn.needs?.AddOrRemoveNeedsAsAppropriate();
         }
 
         public static void PromoteWayfarer(Pawn pawn)
         {
+            if (pawn == null) return;
+            if (ClassProgression.ClassIdentity.TryGetState(pawn, out var state))
+            {
+                if (state.Disciplines.Count == 0 && !ClassProgression.ClassInitiation.HasLegacyClass(pawn) && ClassProgression.ClassEnrollment.CanChooseWanderer(pawn))
+                    ClassProgression.ClassEnrollment.ChooseWanderer(pawn, ClassProgression.Vocation.Warrior);
+                else
+                    ClassProgression.ClassEnrollment.TryEnrollMulticlassWanderer(pawn, ClassProgression.Vocation.Warrior);
+                return;
+            }
             RemoveTrait(pawn, TorannMagicDefOf.PhysicalProdigy);
             pawn.story.traits.GainTrait(new Trait(TorannMagicDefOf.TM_Wayfarer, 0, false));
-            pawn.needs.AddOrRemoveNeedsAsAppropriate();
+            ClassProgression.ClassEnrollment.ReconcileClassicWandererPowers(pawn);
+            if (DefDatabase<NeedDef>.DefCount > 0)
+                pawn.needs?.AddOrRemoveNeedsAsAppropriate();
         }
 
         public static void RemoveTrait(Pawn pawn, TraitDef trait)
@@ -2844,25 +2865,101 @@ namespace TorannMagic
                 power.TMabilityDefs.Contains(def) && AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting));
         }
 
+        internal static MagicPower ResolveGizmoAutocastMagicPower(Pawn pawn, MagicData data, TMAbilityDef def)
+        {
+            if (data == null || def == null || !TM_AutocastDefaults.CanConfigureAutocast(def))
+            {
+                return null;
+            }
+            MagicPower direct = GetAutocastMagicPower(data, def);
+            if (direct != null)
+            {
+                return direct;
+            }
+            if (TM_AutocastDefaults.IsManualOnly(def))
+            {
+                return null;
+            }
+            AbilityKnowledgeComp knowledge = AbilityKnowledgeComp.FromPawn(pawn);
+            string baseDefName = TM_Calc.BaseAbilityDefName(def.defName);
+            foreach (MagicPower power in data.AllMagicPowers)
+            {
+                if (power == null || power.TMabilityDefs == null) continue;
+                bool matchesDef = power.TMabilityDefs.Contains(def)
+                    || (power.abilityDef != null && string.Equals(TM_Calc.BaseAbilityDefName(power.abilityDef.defName), baseDefName, StringComparison.Ordinal));
+                if (!matchesDef) continue;
+                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge)) continue;
+                if (power.autocasting == null)
+                {
+                    power.autocasting = TM_AutocastDefaults.For(def, false);
+                }
+                if (AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting))
+                {
+                    return power;
+                }
+            }
+            return null;
+        }
+
+        internal static MightPower ResolveGizmoAutocastMightPower(Pawn pawn, MightData data, TMAbilityDef def)
+        {
+            if (data == null || def == null || !TM_AutocastDefaults.CanConfigureAutocast(def))
+            {
+                return null;
+            }
+            MightPower direct = GetAutocastMightPower(data, def);
+            if (direct != null)
+            {
+                return direct;
+            }
+            if (TM_AutocastDefaults.IsManualOnly(def))
+            {
+                return null;
+            }
+            AbilityKnowledgeComp knowledge = AbilityKnowledgeComp.FromPawn(pawn);
+            string baseDefName = TM_Calc.BaseAbilityDefName(def.defName);
+            foreach (MightPower power in data.AllMightPowers)
+            {
+                if (power == null || power.TMabilityDefs == null) continue;
+                bool matchesDef = power.TMabilityDefs.Contains(def)
+                    || (power.abilityDef != null && string.Equals(TM_Calc.BaseAbilityDefName(power.abilityDef.defName), baseDefName, StringComparison.Ordinal));
+                if (!matchesDef) continue;
+                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge)) continue;
+                if (power.autocasting == null)
+                {
+                    power.autocasting = TM_AutocastDefaults.For(def, true);
+                }
+                if (AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting))
+                {
+                    return power;
+                }
+            }
+            return null;
+        }
+
         public static GizmoResult DrawAutoCastForGizmo(Command_PawnAbility com, Rect rect, bool shrink, GizmoResult oldResult)
         {
                         
             if (ModOptions.Settings.Instance.autocastEnabled && com.pawnAbility.Def.defName.StartsWith("TM_"))
             {
-                CompAbilityUserMagic comp = com.pawnAbility.Pawn.GetCompAbilityUserMagic();
-                CompAbilityUserMight mightComp = com.pawnAbility.Pawn.GetCompAbilityUserMight();
+                Pawn ownerPawn = com.pawnAbility.Pawn;
+                CompAbilityUserMagic comp = ownerPawn.GetCompAbilityUserMagic();
+                CompAbilityUserMight mightComp = ownerPawn.GetCompAbilityUserMight();
                 MagicPower magicPower = null;
                 MightPower mightPower = null;
                 TMAbilityDef tmAbilityDef = com.pawnAbility.Def as TMAbilityDef;
+                MagicPower earlyAutoMagic = (comp?.MagicData != null && comp.Mana != null && com.pawnAbility.Def != TorannMagicDefOf.TM_IncitePassion)
+                    ? ResolveGizmoAutocastMagicPower(ownerPawn, comp.MagicData, tmAbilityDef)
+                    : null;
+                MightPower earlyAutoMight = (mightComp?.MightData != null && mightComp.Stamina != null)
+                    ? ResolveGizmoAutocastMightPower(ownerPawn, mightComp.MightData, tmAbilityDef)
+                    : null;
+                bool hasClickableAutoBadge = (earlyAutoMagic != null && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(tmAbilityDef, earlyAutoMagic.autocasting))
+                    || (earlyAutoMight != null && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(tmAbilityDef, earlyAutoMight.autocasting));
+                Rect autoBadgeRect = Hud.TMAbilityBarOverlay.GetAutocastBadgeRect(rect, shrink);
+
                 Text.Font = GameFont.Tiny;
                 bool flag = false;
-                //Rect rect = new Rect(topLeft.x, topLeft.y, com.GetWidth(maxWidth), 75f);
-                //if (shrink)
-                //{
-                //    Traverse.Create(root: com).Field(name: "order").SetValue(200);
-                //    topLeft = new Vector2(ModOptions.Constants.GetIconVector().x, ModOptions.Constants.GetIconVector().y);
-                //    rect = new Rect(topLeft.x + (ModOptions.Constants.GetGizmoCount(com.pawnAbility.Pawn, com.pawnAbility) * 38f), topLeft.y, 36f, 36f);
-                //}
                 if (Mouse.IsOver(rect))
                 {
                     flag = true;
@@ -2871,7 +2968,6 @@ namespace TorannMagic
 
                 MouseoverSounds.DoRegion(rect, SoundDefOf.Mouseover_Command);
                 Material material = com.Disabled ? TexUI.GrayscaleGUI : null;
-                //GUI.DrawTexture(rect, Command.BGTex);
                 GenUI.DrawTextureWithMaterial(rect, shrink ? Command.BGTexShrunk : Command.BGTex, material);
 
                 Texture texture2D = com.icon;
@@ -2880,8 +2976,9 @@ namespace TorannMagic
                     texture2D = BaseContent.BadTex;
                 }
                 GUI.color = com.IconDrawColor;
-                rect.position += new Vector2(com.iconOffset.x * rect.size.x, com.iconOffset.y * rect.size.y);
-                Widgets.DrawTextureFitted(rect, texture2D, com.iconDrawScale * 0.85f, com.iconProportions, com.iconTexCoords, com.iconAngle, material);
+                Rect iconDrawRect = rect;
+                iconDrawRect.position += new Vector2(com.iconOffset.x * rect.size.x, com.iconOffset.y * rect.size.y);
+                Widgets.DrawTextureFitted(iconDrawRect, texture2D, com.iconDrawScale * 0.85f, com.iconProportions, com.iconTexCoords, com.iconAngle, material);
                 GUI.color = Color.white;
                 bool flag2 = false;
                 KeyCode keyCode = (com.hotKey != null) ? com.hotKey.MainKey : KeyCode.None;
@@ -2896,7 +2993,32 @@ namespace TorannMagic
                         Event.current.Use();
                     }
                 }
-                if (Widgets.ButtonInvisible(rect))
+                bool toggledViaBadgeClick = false;
+                if (hasClickableAutoBadge && Widgets.ButtonInvisible(autoBadgeRect))
+                {
+                    if (earlyAutoMagic != null && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(tmAbilityDef, earlyAutoMagic.autocasting))
+                    {
+                        bool prev = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMagic);
+                        AutoCast.AutocastPolicy.ToggleAutocast(comp, earlyAutoMagic);
+                        bool next = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMagic);
+                        if (next != prev)
+                        {
+                            (next ? SoundDefOf.Checkbox_TurnedOn : SoundDefOf.Checkbox_TurnedOff).PlayOneShotOnCamera();
+                        }
+                    }
+                    else if (earlyAutoMight != null && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(tmAbilityDef, earlyAutoMight.autocasting))
+                    {
+                        bool prev = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMight);
+                        AutoCast.AutocastPolicy.ToggleAutocast(mightComp, earlyAutoMight);
+                        bool next = Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMight);
+                        if (next != prev)
+                        {
+                            (next ? SoundDefOf.Checkbox_TurnedOn : SoundDefOf.Checkbox_TurnedOff).PlayOneShotOnCamera();
+                        }
+                    }
+                    toggledViaBadgeClick = true;
+                }
+                if (!toggledViaBadgeClick && Widgets.ButtonInvisible(rect))
                 {
                     flag2 = true;
                 }
@@ -2933,6 +3055,13 @@ namespace TorannMagic
                     if (com.Disabled && !com.disabledReason.NullOrEmpty())
                     {
                         tipSignal.text = tipSignal.text + "\n" + "AU_DISABLED".Translate() + ": " + com.disabledReason;
+                    }
+                    if (hasClickableAutoBadge)
+                    {
+                        bool autoNow = earlyAutoMagic != null
+                            ? Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMagic)
+                            : Hud.TMAbilityBarOverlay.IsAutocastEnabledForDisplay(ownerPawn, earlyAutoMight);
+                        tipSignal.text = tipSignal.text + "\n\n" + Hud.TMAbilityBarOverlay.GetAutocastTooltipText(autoNow);
                     }
                     TooltipHandler.TipRegion(rect, tipSignal);
                 }
@@ -3311,7 +3440,7 @@ namespace TorannMagic
                     {
                         magicPower = comp.MagicData.MagicPowersCustom.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == tmAbilityDef);
                     }
-                    MagicPower genericPower = GetAutocastMagicPower(comp.MagicData, tmAbilityDef);
+                    MagicPower genericPower = earlyAutoMagic ?? GetAutocastMagicPower(comp.MagicData, tmAbilityDef);
                     if (genericPower != null)
                     {
                         magicPower = genericPower;
@@ -3325,7 +3454,7 @@ namespace TorannMagic
                 if (mightComp != null && mightComp.MightData != null && TMDefs.TM_AutocastDefaults.CanConfigureAutocast(tmAbilityDef))
                 {
                     //might abilities
-                    MightPower genericPower = GetAutocastMightPower(mightComp.MightData, tmAbilityDef);
+                    MightPower genericPower = earlyAutoMight ?? GetAutocastMightPower(mightComp.MightData, tmAbilityDef);
                     if (genericPower != null)
                     {
                         mightPower = genericPower;
@@ -3571,7 +3700,13 @@ namespace TorannMagic
                         }
                     }
                 }
-                Hud.TMAbilityBarOverlay.DrawGizmoStateBadges(rect, shrink, com.pawnAbility.Pawn, tmAbilityDef, comp, mightComp, magicPower, mightPower);
+                if (magicPower == null && earlyAutoMagic != null) magicPower = earlyAutoMagic;
+                if (mightPower == null && earlyAutoMight != null) mightPower = earlyAutoMight;
+                Hud.TMAbilityBarOverlay.DrawGizmoStateBadges(rect, shrink, ownerPawn, tmAbilityDef, comp, mightComp, magicPower, mightPower);
+                if (toggledViaBadgeClick)
+                {
+                    return new GizmoResult(GizmoState.Mouseover, null);
+                }
                 if (flag2 && !Input.GetMouseButtonDown(1) && !Input.GetMouseButtonUp(1))
                 {
                     if (com.Disabled)

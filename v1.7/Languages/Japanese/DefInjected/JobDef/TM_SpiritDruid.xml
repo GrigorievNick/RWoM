@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritCureDisease.reportString>宿主を介して疾病を治療している。</TM_SpiritCureDisease.reportString>
+  <TM_SpiritSootheAnimal.reportString>宿主を介して動物を鎮めている。</TM_SpiritSootheAnimal.reportString>
+  <TM_SpiritSootheAnimal_I.reportString>宿主を介して動物を鎮めている。</TM_SpiritSootheAnimal_I.reportString>
+  <TM_SpiritSootheAnimal_II.reportString>宿主を介して動物を鎮めている。</TM_SpiritSootheAnimal_II.reportString>
+  <TM_SpiritSootheAnimal_III.reportString>宿主を介して動物を鎮めている。</TM_SpiritSootheAnimal_III.reportString>
+  <TM_SpiritRainmaker.reportString>宿主を介して天候を変えている。</TM_SpiritRainmaker.reportString>
+  <TM_SpiritRegrowLimb.reportString>宿主を介して再生の種を生成している。</TM_SpiritRegrowLimb.reportString>
+  <TM_SpiritPoison.reportString>宿主を介して毒を詠唱している。</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>宿主を介して動物を呼び寄せている。</TM_SpiritCallAnimalsSkill.reportString>
+</LanguageData>

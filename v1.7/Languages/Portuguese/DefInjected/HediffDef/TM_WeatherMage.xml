@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>ressonância celeste</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>A sintonia de um mago do clima com o céu aberto. Os tetos subterrâneos de pedra pesam sobre a sua concentração, enquanto a precipitação ativa e os céus mágicos revigoram a sua passada e feitiçaria.</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>céu fechado</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>céu calmo</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>céu vivo</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>vento favorável fresco</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>Uma brisa fresca e revigorante invocada por Céus Limpos acelera a deslocação ao ar livre.</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>bênção da chuva fértil</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>A chuva mágica nutritiva enriquece as culturas e melhora o rendimento das colheitas.</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>brisa amena</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>Uma corrente suave e quente mantém as mãos ágeis e o passo leve no exterior.</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>vento contrário cortante</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>Uma rajada glacial sopra contra os inimigos expostos, abrandando o seu avanço e prejudicando a pontaria à distância.</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>ressonância da aurora</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>A luz harmónica do céu aguça a sensibilidade psíquica e arcana.</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>encandeamento da aurora</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>Cortinas mutáveis de luz celeste interferem com a pontaria inimiga ao ar livre.</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

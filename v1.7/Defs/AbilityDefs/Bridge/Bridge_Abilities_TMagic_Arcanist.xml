@@ -197,7 +197,7 @@ Range: 24
 Projectiles: 14 over 2.8s
 Damage: 4</description>
     <spellId>rwom.tm_magicmissile</spellId>
-    <iconPath>Spells/MagicMissile</iconPath>
+    <iconPath>UI/tm_magicmissile</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -239,7 +239,7 @@ Range: 28
 Projectiles: 17 over 2.83s
 Damage: 5</description>
     <spellId>rwom.tm_magicmissile_i</spellId>
-    <iconPath>Spells/MagicMissile</iconPath>
+    <iconPath>UI/tm_magicmissile</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -281,7 +281,7 @@ Range: 32
 Projectiles: 20 over 2.67s
 Damage: 6</description>
     <spellId>rwom.tm_magicmissile_ii</spellId>
-    <iconPath>Spells/MagicMissile</iconPath>
+    <iconPath>UI/tm_magicmissile</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>
@@ -323,7 +323,7 @@ Range: 36
 Projectiles: 24 over 2.4s
 Damage: 7</description>
     <spellId>rwom.tm_magicmissile_iii</spellId>
-    <iconPath>Spells/MagicMissile</iconPath>
+    <iconPath>UI/tm_magicmissile</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>AbilityUser.Verb_UseAbility_TrueBurst</verbClass>

@@ -6,4 +6,15 @@
   <TM_TravelSafety_Heat>небезпечна спека</TM_TravelSafety_Heat>
   <TM_TravelSafety_ShellExpiring>ефірна оболонка скоро зникне</TM_TravelSafety_ShellExpiring>
   <TM_TravelSafety_Changed>Точка призначення більше не безпечна. Віддайте новий наказ на переміщення, щоб підтвердити ризик.</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0} не може застосувати «Прохід клинка» до цієї цілі: немає вільної прямої траєкторії ривка.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} не може застосувати «Прохід клинка» в порожню землю: оберіть ворога на ногах для ривка з ударом.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} не може застосувати «Прохід клинка» до {1}: ціль уже повалена.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} не може застосувати «Прохід клинка» до {1}: ціль має бути активно ворожою.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} не може застосувати «Прохід клинка» до {1}: ви вже впритул до цілі (потрібна хоча б 1 вільна клітинка для ривка).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} не може застосувати «Прохід клинка» до {1}: пряму лінію ривка перегороджують зачинені двері.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} не може застосувати «Прохід клинка» до {1}: пряма лінія ривка перекрита стіною або непрохідною місцевістю.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} не може застосувати «Прохід клинка» до {1}: на прямій лінії ривка стоїть {2}.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} не може застосувати «Прохід клинка» до {1}: клітинка перед ціллю зайнята ({2}) — оберіть відкритий кут атаки.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} не може застосувати «Прохід клинка» до {1}: прямо перед ціллю немає вільної клітинки для зупинки.</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>Жоден поселенець не прийняв наказ «{0}»: його виконують працюючі поселенці в радіусі 6 клітин від позначеного місця (навичка спілкування підвищує шанс прийняття інших наказів).</TM_CommanderNoTakers>
 </LanguageData>

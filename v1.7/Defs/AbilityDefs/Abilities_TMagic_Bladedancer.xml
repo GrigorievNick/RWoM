@@ -85,7 +85,7 @@ Legendary Bladedancer: Speed +0.4c/s, MBT -10%, Hit chance +15%, Dodge +20%, Sho
  <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_BladeArt</defName>
     <label>Body Training</label>
-    <uiIconPath>UI/bodytraining</uiIconPath>
+    <uiIconPath>UI/tm_bladeart</uiIconPath>
     <description>Training that enhances physical capabilities.
 
 Level 0: Moving +10%, Manipulation +10%

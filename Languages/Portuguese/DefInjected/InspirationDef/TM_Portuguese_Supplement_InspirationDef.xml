@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EntertainAuraID.label>entretenimento</TM_EntertainAuraID.label>
+  <TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+    <li>r_logentry->Teve uma conversa divertida com [RECIPIENT_nameDef].</li>
+  </TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+  <TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+    <li>r_logentry->Teve uma conversa divertida com [INITIATOR_nameDef].</li>
+  </TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+  <TM_EntertainID.label>entretenimento</TM_EntertainID.label>
+  <TM_EntertainID.logRulesInitiator.rulesStrings>
+    <li>r_logentry->Entreteve [RECIPIENT_nameDef].</li>
+  </TM_EntertainID.logRulesInitiator.rulesStrings>
+  <TM_EntertainID.logRulesRecipient.rulesStrings>
+    <li>r_logentry->Foi entretido por [INITIATOR_nameDef].</li>
+  </TM_EntertainID.logRulesRecipient.rulesStrings>
+  <TM_MagicLore.label>debateram teorias e práticas mágicas</TM_MagicLore.label>
+  <TM_MagicLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry->Orientou [RECIPIENT_nameDef] em magia.</li>
+  </TM_MagicLore.logRulesInitiator.rulesStrings>
+  <TM_MagicLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry->Aprendeu teorias mágicas com [INITIATOR_nameDef].</li>
+  </TM_MagicLore.logRulesRecipient.rulesStrings>
+  <TM_MightLore.label>debateram técnicas de combate</TM_MightLore.label>
+  <TM_MightLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry->Ensinou técnicas de combate a [RECIPIENT_nameDef].</li>
+  </TM_MightLore.logRulesInitiator.rulesStrings>
+  <TM_MightLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry->Treinou combate com [INITIATOR_nameDef].</li>
+  </TM_MightLore.logRulesRecipient.rulesStrings>
+  <TM_Speech_BestowMagic.label>discurso de concessão mágica</TM_Speech_BestowMagic.label>
+  <TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)->[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic->a magia</li>
+    <li>speechtopic->a paz através do poder</li>
+    <li>speechtopic->os magos</li>
+    <li>speechtopic->a ordem</li>
+    <li>speechtopic->o poder de proteger</li>
+    <li>speechtopic->a magia e os magos</li>
+    <li>speechtopic->as bênçãos da magia</li>
+    <li>speechtopic->a próxima etapa da evolução humana</li>
+    <li>crazy->rugiu em vitória</li>
+    <li>crazy->entoou um cântico</li>
+    <li>crazy->cantou para os céus</li>
+    <li>crazy->pousou uma mão reconfortante sobre o mago</li>
+    <li>crazy->sorriu heroicamente</li>
+    <li>crazy->brandiu um bastão</li>
+    <li>crazy->murmurou um mantra</li>
+    <li>crazy->proferiu uma bênção</li>
+    <li>crazy->ergueu os braços aos céus</li>
+    <li>doing->alcançar</li>
+    <li>doing->aprender</li>
+    <li>doing->compreender</li>
+    <li>doing->usar</li>
+    <li>doing->proteger</li>
+    <li>doing->libertar</li>
+    <li>doing->apoiar</li>
+    <li>doing->obter</li>
+  </TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+  <TM_Speech_SeverMagic.label>discurso de rutura mágica</TM_Speech_SeverMagic.label>
+  <TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry->[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)->[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic->a magia</li>
+    <li>speechtopic->a paz através do poder</li>
+    <li>speechtopic->os magos</li>
+    <li>speechtopic->o caos</li>
+    <li>speechtopic->a tentação do poder</li>
+    <li>speechtopic->a magia e os magos</li>
+    <li>speechtopic->a sedução da magia</li>
+    <li>speechtopic->uma praga biogenética errante</li>
+    <li>crazy->gritou maniacamente</li>
+    <li>crazy->entoou um cântico</li>
+    <li>crazy->cantou para os céus</li>
+    <li>crazy->cuspiu no olho do mago</li>
+    <li>crazy->gargalhou</li>
+    <li>crazy->brandiu uma lâmina</li>
+    <li>crazy->murmurou repetidamente</li>
+    <li>crazy->gritou em desafio</li>
+    <li>crazy->estremeceu sem controlo</li>
+    <li>doing->controlar</li>
+    <li>doing->equilibrar</li>
+    <li>doing->sacrificar</li>
+    <li>doing->afastar a tentação de</li>
+    <li>doing->manipular</li>
+    <li>doing->libertar-se de</li>
+    <li>doing->manter-se firme contra</li>
+    <li>doing->rejeitar</li>
+  </TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+</LanguageData>

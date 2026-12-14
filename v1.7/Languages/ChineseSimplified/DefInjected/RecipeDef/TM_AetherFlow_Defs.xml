@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>制作死灵瘴气迫击炮弹 x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>用钢壳与 1 枚死灵瘴气晶锭组装 2 发死灵瘴气迫击炮弹。</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>正在制作死灵瘴气迫击炮弹。</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>制作狂野以太电磁炮弹 x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>用钢壳与 1 枚狂野以太晶锭组装 2 发狂野以太电磁炮弹。</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>正在制作狂野以太电磁炮弹。</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>制作仙灵净化迫击炮弹 x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>用钢壳与 1 枚仙灵恩泽晶锭组装 2 发仙灵净化迫击炮弹。</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>正在制作仙灵净化迫击炮弹。</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>制作虚空惊惧迫击炮弹 x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>用钢壳与 1 枚虚空迷雾晶锭组装 2 发虚空惊惧迫击炮弹。</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>正在制作虚空惊惧迫击炮弹。</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>中和死灵与仙灵晶锭（产出纯净魔晶x2）</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>将 1 枚死灵瘴气晶锭与 1 枚仙灵恩泽晶锭相互湮灭中和，100% 转化为 2 枚纯净魔晶锭。</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>正在中和死灵与仙灵晶锭。</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>中和狂野与虚空晶锭（产出纯净魔晶x2）</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>将 1 枚狂野以太晶锭与 1 枚虚空迷雾晶锭对冲中和，生成 2 枚纯净魔晶锭。</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>正在中和狂野与虚空晶锭。</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>提纯 3 枚杂质晶锭为纯净魔晶</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>将任意 3 枚杂质晶锭（例如从魔力坩埚废气中回收的狂野以太晶锭）蒸馏提纯为 1 枚纯净魔晶锭。</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>正在蒸馏提纯杂质晶锭。</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

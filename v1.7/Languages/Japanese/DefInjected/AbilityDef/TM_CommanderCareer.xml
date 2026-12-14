@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_CommanderWorkCrew.label>作業班編成</TM_Bridge_CommanderWorkCrew.label>
+  <TM_Bridge_CommanderWorkCrew.description>近くにいる味方最大3人に作業命令を下す。命令を受けた味方は現在の作業を続ける間、30秒間作業速度が10/15/20%上昇する。消費スタミナ：20%。クールダウン：45秒。</TM_Bridge_CommanderWorkCrew.description>
+  <TM_Bridge_CommanderRally.label>集結地点</TM_Bridge_CommanderRally.label>
+  <TM_Bridge_CommanderRally.description>12セル以内の地点を指定する。半径3セル以内にいる命令を受けた味方最大2/3/4人は、8秒間15ポイントの防護を得る。消費スタミナ：25%。クールダウン：40秒。</TM_Bridge_CommanderRally.description>
+  <TM_Bridge_CommanderOperationEvac.label>総員帰還：退避</TM_Bridge_CommanderOperationEvac.label>
+  <TM_Bridge_CommanderOperationEvac.description>5秒の準備の後、命令を受けた味方最大4人は20秒間、移動速度が20%上昇し25ポイントの防護を得る。コマンダーは現在位置と視線を維持しなければならない。消費スタミナ：60%。両方の作戦モードで2日間のクールダウンを共有する。</TM_Bridge_CommanderOperationEvac.description>
+  <TM_Bridge_CommanderOperationAid.label>総員帰還：緊急作業</TM_Bridge_CommanderOperationAid.label>
+  <TM_Bridge_CommanderOperationAid.description>5秒の準備の後、命令を受けた味方最大4人の救助・治療・修理作業を20秒間加速させる。資材は通常通り消費される。両方の作戦モードは指揮疲労を伴い、2日間のクールダウンを共有する。</TM_Bridge_CommanderOperationAid.description>
+</LanguageData>

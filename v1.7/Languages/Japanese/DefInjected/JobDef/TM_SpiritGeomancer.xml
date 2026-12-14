@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritStoneskin.reportString>ストーンスキンを詠唱している。</TM_SpiritStoneskin.reportString>
+  <TM_SpiritDispelStoneskin.reportString>ストーンスキンを解除している。</TM_SpiritDispelStoneskin.reportString>
+  <TM_SpiritEarthSprites.reportString>大地の精霊を召喚している。</TM_SpiritEarthSprites.reportString>
+  <TM_SpiritDismissEarthSprites.reportString>大地の精霊を帰還させている。</TM_SpiritDismissEarthSprites.reportString>
+  <TM_SpiritEncase.reportString>石壁封鎖を詠唱している。</TM_SpiritEncase.reportString>
+  <TM_SpiritEncase_I.reportString>石壁封鎖を詠唱している。</TM_SpiritEncase_I.reportString>
+  <TM_SpiritEncase_II.reportString>石壁封鎖を詠唱している。</TM_SpiritEncase_II.reportString>
+  <TM_SpiritEncase_III.reportString>石壁封鎖を詠唱している。</TM_SpiritEncase_III.reportString>
+  <TM_SpiritEarthernHammer.reportString>大地の鎚を詠唱している。</TM_SpiritEarthernHammer.reportString>
+  <TM_SpiritSentinel.reportString>石の守護者を召喚している。</TM_SpiritSentinel.reportString>
+  <TM_SpiritShatterSentinel.reportString>石の守護者を砕いている。</TM_SpiritShatterSentinel.reportString>
+  <TM_SpiritMeteor.reportString>隕石を呼び降ろしている。</TM_SpiritMeteor.reportString>
+  <TM_SpiritMeteor_I.reportString>隕石を呼び降ろしている。</TM_SpiritMeteor_I.reportString>
+  <TM_SpiritMeteor_II.reportString>隕石を呼び降ろしている。</TM_SpiritMeteor_II.reportString>
+  <TM_SpiritMeteor_III.reportString>隕石を呼び降ろしている。</TM_SpiritMeteor_III.reportString>
+</LanguageData>

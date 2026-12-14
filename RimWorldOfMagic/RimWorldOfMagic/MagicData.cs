@@ -326,7 +326,7 @@ namespace TorannMagic
         public List<MagicPower> magicPowerCM;
         public List<MagicPower> magicPowerShadow;
         public List<MagicPower> magicPowerBrightmage;
-        internal List<MagicPower> magicPowerWeather;
+        public List<MagicPower> magicPowerWeather;
         public List<MagicPowerSkill> magicPowerSkill_WeatherClearSkies;
         public List<MagicPowerSkill> magicPowerSkill_WeatherFertileRain;
         public List<MagicPowerSkill> magicPowerSkill_WeatherWarmFront;
@@ -346,7 +346,7 @@ namespace TorannMagic
                 if (magicPowerWeather == null)
                 {
                     magicPowerWeather = available
-                        .Select(def => new MagicPower(new List<AbilityUser.AbilityDef> { def }))
+                        .Select(def => new MagicPower(new List<AbilityUser.AbilityDef> { def }, def.defName == ClassProgression.WeatherMageProgression.SovereignSky))
                         .ToList();
                 }
                 else
@@ -355,11 +355,16 @@ namespace TorannMagic
                     {
                         if (!magicPowerWeather.Any(p => p?.TMabilityDefs?.Contains(def) == true))
                         {
-                            magicPowerWeather.Add(new MagicPower(new List<AbilityUser.AbilityDef> { def }));
+                            magicPowerWeather.Add(new MagicPower(new List<AbilityUser.AbilityDef> { def }, def.defName == ClassProgression.WeatherMageProgression.SovereignSky));
                             allMagicPowersWithSkillsList?.Clear();
                             allMagicPowersList?.Clear();
                             uniquePowers?.Clear();
                         }
+                    }
+                    foreach (var existing in magicPowerWeather)
+                    {
+                        if (existing?.TMabilityDefs?.Any(d => d?.defName == ClassProgression.WeatherMageProgression.SovereignSky) == true)
+                            existing.requiresScroll = true;
                     }
                 }
                 return magicPowerWeather;

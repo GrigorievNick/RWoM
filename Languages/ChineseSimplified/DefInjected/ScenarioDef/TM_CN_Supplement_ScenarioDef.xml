@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbandonedAcademy.description>三名定居者抵达了一座被遗忘的魔法学院。带顶的环形长廊环绕着四座露天荒芜花园；宿舍、教室、图书馆、库房、医务室与嵌合体研究室都位于被封印的大门之后。低阶元素游荡在走廊之中；黑暗女巫集会占据了图书馆与实验室，刺客公会则盘踞在营地与仓库。逐间夺回整座学院吧。若启用《异象》DLC，嵌合体研究室内会游荡着蹒跚怪；否则将关押《边缘魔法世界》的怪物。使用常规殖民地地图与当地气候，无需启用新版职业进阶（测试版）。</TM_AbandonedAcademy.description>
+  <TM_AbandonedAcademy.label>废弃魔法学院</TM_AbandonedAcademy.label>
+  <TM_AbandonedAcademy.scenario.summary>三名定居者身处安全的居住侧翼，无职业的定居者将获得随机魔法职业。在同一张地图上探索环形魔法学院，解开封印大门、击败盘踞其中的敌人并夺回各个房间。</TM_AbandonedAcademy.scenario.summary>
+  <TM_LoneSpirit.description>你苏醒过来，却已失去躯体。生者的世界仍在你身旁运转不息。寻找一具躯壳宿主，决定你的第二人生将走向何方。需要启用新版职业进阶（测试版）。</TM_LoneSpirit.description>
+  <TM_LoneSpirit.label>孤魂游灵</TM_LoneSpirit.label>
+  <TM_LoneSpirit.scenario.summary>一道无形灵体，没有预先准备的宿主：需要自行寻找躯体。需要启用新版职业进阶（测试版）。</TM_LoneSpirit.scenario.summary>
+  <TM_VillageGraveyardSpirits.description>三道灵魂在一座被遗忘村庄的墓园中苏醒。坟墓已经敞开，尸骸触手可及。挑选你们的躯壳宿主，重获新生吧。需要启用新版职业进阶（测试版）。</TM_VillageGraveyardSpirits.description>
+  <TM_VillageGraveyardSpirits.label>荒村墓园之灵</TM_VillageGraveyardSpirits.label>
+  <TM_VillageGraveyardSpirits.scenario.summary>三道无形灵体、三座敞开的坟墓与三具暴露的躯体，可随时选择附身。需要启用新版职业进阶（测试版）。</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

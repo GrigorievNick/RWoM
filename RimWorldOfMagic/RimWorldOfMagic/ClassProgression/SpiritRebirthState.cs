@@ -44,6 +44,18 @@ namespace TorannMagic.ClassProgression
                 additionalWorkRanks[branch - 4] = next;
             }
         }
+        internal int ResetWorkRanks()
+        {
+            int refunded = 0;
+            for (int b = 0; b < SpiritProgression.WorkGroupCount; b++)
+                refunded += WorkRank(b);
+            spiritHands = 0;
+            spiritNature = 0;
+            spiritMining = 0;
+            spiritBuilding = 0;
+            additionalWorkRanks?.Clear();
+            return refunded;
+        }
         private SpiritRebirthForm form = SpiritRebirthForm.Dormant;
         private SpiritAspect aspect = SpiritAspect.LucidEcho;
         public SpiritAspect Aspect { get => aspect; set => aspect = value; }

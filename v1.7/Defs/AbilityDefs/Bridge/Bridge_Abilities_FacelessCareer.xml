@@ -5,7 +5,7 @@
     <label>Borrowed technique</label>
     <description>Echo the last imitated technique at a range of 18. Elemental and martial echoes inflict 12 damage. A medical echo heals 4 points of one wound. Costs 20% stamina; 30-second cooldown.</description>
     <spellId>rwom.tm_facelessecho</spellId>
-    <iconPath>UI/mimic</iconPath>
+    <iconPath>UI/tm_facelessecho</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <verbProperties Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.ClassProgression.Verb_FacelessEcho</verbClass>

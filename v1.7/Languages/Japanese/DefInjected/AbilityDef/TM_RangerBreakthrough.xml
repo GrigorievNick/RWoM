@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_RangerBreakthrough.label>突破の連携狩猟</TM_Bridge_RangerBreakthrough.label>
+  <TM_Bridge_RangerBreakthrough.description>絆を結んだ動物が12セル以内にいる状態で、弓の射程内（最大30セル）にいる敵1体と周囲の敵最大2体をマークする。5秒間狙いを定めた後、20秒かけて弓ダメージ70%の矢を6本放つ。斉射中、相棒の動物は敵の武器攻撃を2回まで肩代わりし（1回あたり最大25ダメージ吸収）、レンジャーの移動速度は20%低下する。基本消費スタミナ：60%、クールダウン：2日。準備が中断されるとスタミナを6%消費する。</TM_Bridge_RangerBreakthrough.description>
+</LanguageData>

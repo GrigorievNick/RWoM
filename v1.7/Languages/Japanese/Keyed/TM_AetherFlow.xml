@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>マナ気流・エーテル工学・魔晶アップデートを有効化（Aether Flow）</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>マナ気流＆エーテル工学アップデートのマスタースイッチです。オフにすると惑星レイライン、局所1:1マナ・瘴気気流、魔力彫刻の放出、エーテル壁、ポンプ、導管、貯蔵庫、結晶化装置、マナ坩堝、迫撃砲弾が完全に無効化され、関連する研究と建築・製作メニューも非表示になります。</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>セル単位の物理 1:1 マナ消費（魔術師のマナ回復が部屋の環境マナを直接消費）</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>独立したマナ物理スイッチ（AIハードモードとは別設定）。オフ（標準）ではエーテル濃度が消費されず回復倍率のみ変化します。オンにするとマナ回復が部屋のエーテルを実際に消費し、外気・導管・格子・貯蔵庫・魔力彫刻の供給がない密閉室は 0% 真空まで枯渇します。</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>局所エーテル粘性（気流の粘り気）：</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>環境マナ気流の粘り気を調整します。高いほどマナはゆっくりと流れ、部屋や詠唱の渦に長く留まります。</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>局所エーテル濃度: {0}%（マナ回復 ×{1}）</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>局所エーテル気流: {0}%（魔導効率 ×{1}）</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>マナ気流・エーテル不純物オーバーレイを切替。
+
+1:1 の粘性マナ濃度、流線アニメーション、瘴気、導管および壁の遮蔽状態を表示します。</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>惑星レイライン・エーテル前線オーバーレイを切替。
+
+レイラインの流れ、交差ノード、移動するマナ高潮・枯渇・嵐前線を表示します（エーテル天球儀稼働時は72時間予報に対応）。</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>停滞</TM_AetherDir_Calm>
+  <TM_AetherDir_N>北</TM_AetherDir_N>
+  <TM_AetherDir_NE>北東</TM_AetherDir_NE>
+  <TM_AetherDir_E>東</TM_AetherDir_E>
+  <TM_AetherDir_SE>南東</TM_AetherDir_SE>
+  <TM_AetherDir_S>南</TM_AetherDir_S>
+  <TM_AetherDir_SW>南西</TM_AetherDir_SW>
+  <TM_AetherDir_W>西</TM_AetherDir_W>
+  <TM_AetherDir_NW>北西</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>エーテル気流 · {0}（環境 {1}%）</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>レイライン交差節</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>エーテル希薄帯</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>レイライン流路</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>気流と濃度</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>不純物・瘴気</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>導管と遮蔽</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% 真空</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% 標準</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ 過飽和</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>反魔法遮蔽壁（透過率 0%）</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>マナ: {0}%（反魔法真空）</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>マナ: {0}% · 流速 {1} セル/秒 ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>不純物: {0}（{1}%）</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>魔導ダクト（超伝導マナ流路）</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>エーテル濾過格子（有害な瘴気を遮断）</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>惑星レイラインとエーテル前線</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>環境マナ: {0}% · 潮流: {1} · 前線: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>地脈地形: {0}（レイライン共鳴 {1}%）</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>惑星タイルを選択またはホバーしてレイライン強度と前線を確認します。</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>未来予測: +{0}時間先（{1}）</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>穏やかな気流</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>マナ高潮前線</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>マナ枯渇低圧帯</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>魔導サイクロン</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>瘴気プルーム</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0}の予報：約24時間以内に「{1}」前線がコロニーへ到達します！</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>エーテル共鳴: 周囲へ +{0}%/秒 のマナを放出中</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>エーテル共鳴: 周囲へ +{0}%/秒 のマナと +{1}%/秒 の浄化アニマの恵みを放出中</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>エーテル弁を開放</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>エーテル濾過格子を開閉します。閉鎖時は反魔法壁と同様にマナと瘴気を 100% 遮断します。</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>有害瘴気フィルター</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>有効時、死霊の瘴気・野生エーテル・虚空の靄を遮断し、純粋なマナとアニマの恵みのみを通します。</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>弁: 開放</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>弁: 密閉 (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>瘴気濾過: 有効</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>瘴気濾過: 無効</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>モード: 前方加圧送出</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>モード: 反魔法真空排気</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>前方加圧（聖堂やダクトへ最大 245% まで濃縮マナを送出）と反魔法真空（背面室のエーテルを 0% まで排気）を切り替えます。</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · 吸気側: {1}% -&gt; 排気側: {2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>モード: 自動バッファ</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>モード: 吸引・瘴気回収</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>モード: 放出・散布</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>貯蔵庫の動作モードを切り替えます：
+• 自動バッファ: 高潮時（&gt;130%）に余剰マナを蓄え、枯渇時（&lt;88%）に自動供給します。
+• 吸引・瘴気回収: 周囲のマナと瘴気を積極的に吸い込みます。
+• 放出・散布: 蓄えたマナと瘴気を周囲へ放出します。</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>貯蔵エーテル: {0} / {1} ({2}%) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>封入エッセンス: {0}（{1} u）</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>現在マナ: {0}% · +24h: {1}% ({2}) · +48h: {3}% ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>すべて（マナと瘴気）</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>純粋マナのみ</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>全不純物（空気浄化）</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>死霊の瘴気</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>野生エーテル</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>アニマの恵み</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>虚空の靄</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>純粋なマナ</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>吸引対象: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>周囲の空気から吸引し、接続されたエーテル導管へ送り込むマナまたは瘴気の種類を選択します。</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>吸引: {0} · 流量: {1}/秒（接続機器: {2}）</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>選択中: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>バルブ閉鎖中</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>バルブ開放 · 放出中: {0}（{1}/秒）</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>バルブ開放 · 導管接続済み（待機中）</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>エーテル導管に未接続</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>接続されたエーテル導管から貯蔵庫に受け入れるマナ・瘴気の種類を制限します。</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>タンクを空にする</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>現在の貯蔵分を破棄し、別の種類のマナや瘴気を受け入れられるようにします。</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>フィルター: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>導管から受け入れて固体結晶へと凝縮するマナ・瘴気の種類を選択します。</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>チャンバー初期化</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>途中の凝縮バッチを破棄し、別の流体を受け入れられるようにします。</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>導管からの供給待機中 · フィルター: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>{0} を結晶化中: {1}%（{2}/{3}）· フィルター: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>純粋マナ結晶（速度+300%）</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>アニマ結晶（+180%・快適）</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>野生エーテル結晶（+400%過負荷）</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>死霊瘴気結晶（+350%・不死者修復）</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>虚空結晶（+300%・魔法陣強化）</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>燃料モード: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>マナ坩堝に装填する結晶の種類を選択します。切り替えると別種の未使用結晶は安全に取り出されます。</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>結晶燃料切れ · 設定: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>稼働中: {0} · 作業速度: +{1}% · 残り: {2} 日</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>戦闘アビリティ再使用時間倍率：</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>すべての戦闘呪文および武術スキルのクールダウンを調整します（敵AIの戦闘詠唱テンポも同期して高速化）。儀式・クラフト・ワールド移動・維持オーラには影響しません。標準: 50%。</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>エーテル沈黙状態のため呪文を紡げません！</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>周囲のエーテルが枯渇（{0}%）— 新鮮なマナ気流へ移動してください</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>エーテル枯渇（{0}%）！</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>エーテル沈黙！</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>エーテルベルト</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>現在の結晶モジュール: {0}（残り充填: {1}）。
+
+クリックでマナ/瘴気結晶を切替・装填します（純粋=射撃可能な110HPバリア、野生=武器加速＆マナポケット起爆、死霊/虚空=異端審問マナ燃焼＆命中沈黙、アニマ=野戦再生）。
+
+魔法・武術クラスを持たない一般戦闘員専用。</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>結晶モード装填: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>オーラ干渉（非クラス一般人専用）</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>モジュール: {0} · 結晶充填: {1} · バリア: {2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>対魔ドーム停止中（電力不足）</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>対魔真空ドーム稼働中（半径 {0}）· 吸引 {1}/step</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>ビーム供給: {0} · 加圧バッファ: {1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

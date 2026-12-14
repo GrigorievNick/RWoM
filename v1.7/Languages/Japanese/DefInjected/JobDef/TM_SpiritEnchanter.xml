@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritTransmutate.reportString>物質を変成させている。</TM_SpiritTransmutate.reportString>
+  <TM_SpiritEnchantedBody.reportString>肉体に魔力を付与している。</TM_SpiritEnchantedBody.reportString>
+  <TM_SpiritEnchantedAura.reportString>オーラに魔力を付与している。</TM_SpiritEnchantedAura.reportString>
+  <TM_SpiritEnchanterStone.reportString>付与魔術石を生成している。</TM_SpiritEnchanterStone.reportString>
+  <TM_SpiritDismissEnchanterStones.reportString>付与魔術石を消去している。</TM_SpiritDismissEnchanterStones.reportString>
+  <TM_SpiritEnchantWeapon.reportString>武器に魔力を付与している。</TM_SpiritEnchantWeapon.reportString>
+  <TM_SpiritDispelEnchantWeapon.reportString>武器の付与魔術を解除している。</TM_SpiritDispelEnchantWeapon.reportString>
+  <TM_SpiritPolymorph.reportString>ポリモーフを詠唱している。</TM_SpiritPolymorph.reportString>
+  <TM_SpiritPolymorph_I.reportString>ポリモーフを詠唱している。</TM_SpiritPolymorph_I.reportString>
+  <TM_SpiritPolymorph_II.reportString>ポリモーフを詠唱している。</TM_SpiritPolymorph_II.reportString>
+  <TM_SpiritPolymorph_III.reportString>ポリモーフを詠唱している。</TM_SpiritPolymorph_III.reportString>
+  <TM_SpiritShapeshift.reportString>変身している。</TM_SpiritShapeshift.reportString>
+  <TM_SpiritShapeshiftDW.reportString>ダイアウルフに変身している。</TM_SpiritShapeshiftDW.reportString>
+</LanguageData>

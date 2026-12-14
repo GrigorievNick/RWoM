@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_StellarObservatory.label>魔法天文台</TM_StellarObservatory.label>
+  <TM_StellarObservatory.description>魔術師が60秒間の星見の占術儀式を行い、ランダムな軌道遠征先を探索できます。儀式が成功するたびに個人のマナを消費せず、接続されたマナネットワークから直接100マナと50マゴ燃料を消費します。探索には稼働状態で8〜10日かかり、電源オフ・故障・撤去中は一時停止します。すべての魔法天文台は通常の軌道スキャナーとは独立した18日間の共通儀式クールダウンを共有します。条件を満たす目的地が見つからない場合、支払い済みの探索は待機して再試行を続けます。移設しても探索の進捗は保持されます。研究は建設時にのみ必要です。</TM_StellarObservatory.description>
+</LanguageData>

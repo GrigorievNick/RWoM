@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CoreReturnMark.label>帰還の刻印</TM_CoreReturnMark.label>
+  <TM_CoreReturnMark.description>魔法コアと結ばれた刻印。帰還にはマゴ燃料10を消費し、維持費として1日あたりマゴ燃料1を消費します。</TM_CoreReturnMark.description>
+</LanguageData>

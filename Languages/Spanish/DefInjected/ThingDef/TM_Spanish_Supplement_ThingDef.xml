@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BookOfApothecary.comps.0.useLabel>Leer {0_label}</BookOfApothecary.comps.0.useLabel>
+  <BookOfArcanist.comps.0.useLabel>Leer {0_label}</BookOfArcanist.comps.0.useLabel>
+  <BookOfArcanist.comps.1.useLabel>Leer {0_label}</BookOfArcanist.comps.1.useLabel>
+  <BookOfBard.comps.0.useLabel>Leer {0_label}</BookOfBard.comps.0.useLabel>
+  <BookOfBard.comps.1.useLabel>Leer {0_label}</BookOfBard.comps.1.useLabel>
+  <BookOfBladedancer.comps.0.useLabel>Leer {0_label}</BookOfBladedancer.comps.0.useLabel>
+  <BookOfBladedancer.comps.1.useLabel>Leer {0_label}</BookOfBladedancer.comps.1.useLabel>
+  <BookOfChaos.comps.0.useLabel>Leer {0_label}</BookOfChaos.comps.0.useLabel>
+  <BookOfChronomancer.comps.0.useLabel>Leer {0_label}</BookOfChronomancer.comps.0.useLabel>
+  <BookOfCommander.comps.0.useLabel>Leer {0_label}</BookOfCommander.comps.0.useLabel>
+  <BookOfDeathKnight.comps.0.useLabel>Leer {0_label}</BookOfDeathKnight.comps.0.useLabel>
+  <BookOfDemons.comps.0.useLabel>Leer {0_label}</BookOfDemons.comps.0.useLabel>
+  <BookOfDruid.comps.0.useLabel>Leer {0_label}</BookOfDruid.comps.0.useLabel>
+  <BookOfDruid.comps.1.useLabel>Leer {0_label}</BookOfDruid.comps.1.useLabel>
+  <BookOfEarth.comps.0.useLabel>Leer {0_label}</BookOfEarth.comps.0.useLabel>
+  <BookOfEnchanter.comps.0.useLabel>Leer {0_label}</BookOfEnchanter.comps.0.useLabel>
+  <BookOfFaceless.comps.0.useLabel>Leer {0_label}</BookOfFaceless.comps.0.useLabel>
+  <BookOfGladiator.comps.0.useLabel>Leer {0_label}</BookOfGladiator.comps.0.useLabel>
+  <BookOfGladiator.comps.1.useLabel>Leer {0_label}</BookOfGladiator.comps.1.useLabel>
+  <BookOfGolemancy.comps.0.useLabel>Leer {0_label}</BookOfGolemancy.comps.0.useLabel>
+  <BookOfHeartOfFrost.comps.0.useLabel>Leer {0_label}</BookOfHeartOfFrost.comps.0.useLabel>
+  <BookOfHeartOfFrost.comps.1.useLabel>Leer {0_label}</BookOfHeartOfFrost.comps.1.useLabel>
+  <BookOfHemomancy.comps.0.useLabel>Leer {0_label}</BookOfHemomancy.comps.0.useLabel>
+  <BookOfInnerFire.comps.0.useLabel>Leer {0_label}</BookOfInnerFire.comps.0.useLabel>
+  <BookOfInnerFire.comps.1.useLabel>Leer {0_label}</BookOfInnerFire.comps.1.useLabel>
+  <BookOfMagitech.comps.0.useLabel>Leer {0_label}</BookOfMagitech.comps.0.useLabel>
+  <BookOfMonk.comps.0.useLabel>Leer {0_label}</BookOfMonk.comps.0.useLabel>
+  <BookOfNecromancer.comps.0.useLabel>Leer {0_label}</BookOfNecromancer.comps.0.useLabel>
+  <BookOfNecromancer.comps.1.useLabel>Leer {0_label}</BookOfNecromancer.comps.1.useLabel>
+  <BookOfPriest.comps.0.useLabel>Leer {0_label}</BookOfPriest.comps.0.useLabel>
+  <BookOfPriest.comps.1.useLabel>Leer {0_label}</BookOfPriest.comps.1.useLabel>
+  <BookOfPsionic.comps.0.useLabel>Leer {0_label}</BookOfPsionic.comps.0.useLabel>
+  <BookOfQuestion.comps.0.useLabel>Leer {0_label}</BookOfQuestion.comps.0.useLabel>
+  <BookOfQuestion.comps.1.useLabel>Leer {0_label}</BookOfQuestion.comps.1.useLabel>
+  <BookOfRanger.comps.0.useLabel>Leer {0_label}</BookOfRanger.comps.0.useLabel>
+  <BookOfRanger.comps.1.useLabel>Leer {0_label}</BookOfRanger.comps.1.useLabel>
+  <BookOfShadow.comps.0.useLabel>Leer {0_label}</BookOfShadow.comps.0.useLabel>
+  <BookOfShamanism.comps.0.useLabel>Leer {0_label}</BookOfShamanism.comps.0.useLabel>
+  <BookOfSniper.comps.0.useLabel>Leer {0_label}</BookOfSniper.comps.0.useLabel>
+  <BookOfSniper.comps.1.useLabel>Leer {0_label}</BookOfSniper.comps.1.useLabel>
+  <BookOfStormBorn.comps.0.useLabel>Leer {0_label}</BookOfStormBorn.comps.0.useLabel>
+  <BookOfStormBorn.comps.1.useLabel>Leer {0_label}</BookOfStormBorn.comps.1.useLabel>
+  <BookOfSummoner.comps.0.useLabel>Leer {0_label}</BookOfSummoner.comps.0.useLabel>
+  <BookOfSummoner.comps.1.useLabel>Leer {0_label}</BookOfSummoner.comps.1.useLabel>
+  <BookOfSuperSoldier.comps.0.useLabel>Inyectar {0_label}</BookOfSuperSoldier.comps.0.useLabel>
+  <BookOfTheSun.comps.0.useLabel>Leer {0_label}</BookOfTheSun.comps.0.useLabel>
+  <BookOfValiant.comps.0.useLabel>Leer {0_label}</BookOfValiant.comps.0.useLabel>
+  <BookOfValiant.comps.1.useLabel>Leer {0_label}</BookOfValiant.comps.1.useLabel>
+  <GemstoneOfInsight_Magic.comps.0.useLabel>Usar {0_label}</GemstoneOfInsight_Magic.comps.0.useLabel>
+  <GemstoneOfInsight_Magic.comps.1.useLabel>Usar {0_label}</GemstoneOfInsight_Magic.comps.1.useLabel>
+  <GemstoneOfInsight_Might.comps.0.useLabel>Usar {0_label}</GemstoneOfInsight_Might.comps.0.useLabel>
+  <GemstoneOfInsight_Might.comps.1.useLabel>Usar {0_label}</GemstoneOfInsight_Might.comps.1.useLabel>
+  <Gun_Mark-IV.verbs.0.label>disparo de sistema de armamento Mark-IV</Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.verbs.0.label>disparo de sistema de armamento Mark-IV</Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label>disparo de sistema de armamento Mark-IV</Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Launcher_DefensePylon.verbs.0.label>disparo de punto de enfoque de energía</Launcher_DefensePylon.verbs.0.label>
+  <Launcher_DefensePylon_I.verbs.0.label>disparo de punto de enfoque de energía</Launcher_DefensePylon_I.verbs.0.label>
+  <Launcher_DefensePylon_II.verbs.0.label>disparo de punto de enfoque de energía</Launcher_DefensePylon_II.verbs.0.label>
+  <Launcher_DefensePylon_III.verbs.0.label>disparo de punto de enfoque de energía</Launcher_DefensePylon_III.verbs.0.label>
+  <MagicArtifact_RerollSpiritBond.comps.2.useLabel>Usar {0_label}</MagicArtifact_RerollSpiritBond.comps.2.useLabel>
+  <RawMagicyte.stuffProps.stuffAdjective>magicita sin refinar</RawMagicyte.stuffProps.stuffAdjective>
+  <Seer_FireRing.verbs.0.label>disparo de anillo de fuego elemental</Seer_FireRing.verbs.0.label>
+  <Seer_IceRing.verbs.0.label>disparo de anillo de hielo elemental</Seer_IceRing.verbs.0.label>
+  <Seer_LightningRing.verbs.0.label>disparo de anillo de relámpagos elemental</Seer_LightningRing.verbs.0.label>
+  <SkillOf_BurningFury.comps.0.useLabel>Aprender {0_label}</SkillOf_BurningFury.comps.0.useLabel>
+  <SkillOf_FightersFocus.comps.0.useLabel>Aprender {0_label}</SkillOf_FightersFocus.comps.0.useLabel>
+  <SkillOf_FightersFocus.comps.1.useLabel>Aprender {0_label}</SkillOf_FightersFocus.comps.1.useLabel>
+  <SkillOf_GearRepair.comps.0.useLabel>Aprender {0_label}</SkillOf_GearRepair.comps.0.useLabel>
+  <SkillOf_GearRepair.comps.1.useLabel>Aprender {0_label}</SkillOf_GearRepair.comps.1.useLabel>
+  <SkillOf_HeavyBlow.comps.0.useLabel>Aprender {0_label}</SkillOf_HeavyBlow.comps.0.useLabel>
+  <SkillOf_HeavyBlow.comps.1.useLabel>Aprender {0_label}</SkillOf_HeavyBlow.comps.1.useLabel>
+  <SkillOf_HerbalBliss.comps.0.useLabel>Aprender {0_label}</SkillOf_HerbalBliss.comps.0.useLabel>
+  <SkillOf_HerbalClarity.comps.0.useLabel>Aprender {0_label}</SkillOf_HerbalClarity.comps.0.useLabel>
+  <SkillOf_InnerHealing.comps.0.useLabel>Aprender {0_label}</SkillOf_InnerHealing.comps.0.useLabel>
+  <SkillOf_InnerHealing.comps.1.useLabel>Aprender {0_label}</SkillOf_InnerHealing.comps.1.useLabel>
+  <SkillOf_Legion.comps.0.useLabel>Aprender {0_label}</SkillOf_Legion.comps.0.useLabel>
+  <SkillOf_PommelStrike.comps.0.useLabel>Aprender {0_label}</SkillOf_PommelStrike.comps.0.useLabel>
+  <SkillOf_Sprint.comps.0.useLabel>Aprender {0_label}</SkillOf_Sprint.comps.0.useLabel>
+  <SkillOf_Sprint.comps.1.useLabel>Aprender {0_label}</SkillOf_Sprint.comps.1.useLabel>
+  <SkillOf_StrongBack.comps.0.useLabel>Aprender {0_label}</SkillOf_StrongBack.comps.0.useLabel>
+  <SkillOf_StrongBack.comps.1.useLabel>Aprender {0_label}</SkillOf_StrongBack.comps.1.useLabel>
+  <SkillOf_Taunt.comps.0.useLabel>Aprender {0_label}</SkillOf_Taunt.comps.0.useLabel>
+  <SkillOf_TempestStrike.comps.0.useLabel>Aprender {0_label}</SkillOf_TempestStrike.comps.0.useLabel>
+  <SkillOf_ThickSkin.comps.0.useLabel>Aprender {0_label}</SkillOf_ThickSkin.comps.0.useLabel>
+  <SkillOf_ThickSkin.comps.1.useLabel>Aprender {0_label}</SkillOf_ThickSkin.comps.1.useLabel>
+  <SkillOf_ThrowingKnife.comps.0.useLabel>Aprender {0_label}</SkillOf_ThrowingKnife.comps.0.useLabel>
+  <SpellOf_AlterStorm.comps.0.useLabel>Aprender {0_label}</SpellOf_AlterStorm.comps.0.useLabel>
+  <SpellOf_ArcaneBolt.comps.0.useLabel>Aprender {0_label}</SpellOf_ArcaneBolt.comps.0.useLabel>
+  <SpellOf_BattleHymn.comps.0.useLabel>Aprender {0_label}</SpellOf_BattleHymn.comps.0.useLabel>
+  <SpellOf_BattleHymn.comps.1.useLabel>Aprender {0_label}</SpellOf_BattleHymn.comps.1.useLabel>
+  <SpellOf_BlankMind.comps.0.useLabel>Aprender {0_label}</SpellOf_BlankMind.comps.0.useLabel>
+  <SpellOf_Blink.comps.0.useLabel>Aprender {0_label}</SpellOf_Blink.comps.0.useLabel>
+  <SpellOf_Blink.comps.1.useLabel>Aprender {0_label}</SpellOf_Blink.comps.1.useLabel>
+  <SpellOf_Blizzard.comps.0.useLabel>Aprender {0_label}</SpellOf_Blizzard.comps.0.useLabel>
+  <SpellOf_Blizzard.comps.1.useLabel>Aprender {0_label}</SpellOf_Blizzard.comps.1.useLabel>
+  <SpellOf_BloodMoon.comps.0.useLabel>Aprender {0_label}</SpellOf_BloodMoon.comps.0.useLabel>
+  <SpellOf_Blur.comps.0.useLabel>Aprender {0_label}</SpellOf_Blur.comps.0.useLabel>
+  <SpellOf_BrandAwareness.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandAwareness.comps.0.useLabel>
+  <SpellOf_BrandEmotion.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandEmotion.comps.0.useLabel>
+  <SpellOf_BrandFitness.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandFitness.comps.0.useLabel>
+  <SpellOf_BrandProtection.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandProtection.comps.0.useLabel>
+  <SpellOf_BrandSiphon.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandSiphon.comps.0.useLabel>
+  <SpellOf_BrandVitality.comps.0.useLabel>Aprender {0_label}</SpellOf_BrandVitality.comps.0.useLabel>
+  <SpellOf_BriarPatch.comps.0.useLabel>Aprender {0_label}</SpellOf_BriarPatch.comps.0.useLabel>
+  <SpellOf_CauterizeWound.comps.0.useLabel>Aprender {0_label}</SpellOf_CauterizeWound.comps.0.useLabel>
+  <SpellOf_CauterizeWound.comps.1.useLabel>Aprender {0_label}</SpellOf_CauterizeWound.comps.1.useLabel>
+  <SpellOf_ChargeBattery.comps.0.useLabel>Aprender {0_label}</SpellOf_ChargeBattery.comps.0.useLabel>
+  <SpellOf_ChargeBattery.comps.1.useLabel>Aprender {0_label}</SpellOf_ChargeBattery.comps.1.useLabel>
+  <SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>Aprender {0_label}</SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>
+  <SpellOf_Cooler.comps.0.useLabel>Aprender {0_label}</SpellOf_Cooler.comps.0.useLabel>
+  <SpellOf_Cooler.comps.1.useLabel>Aprender {0_label}</SpellOf_Cooler.comps.1.useLabel>
+  <SpellOf_DirtDevil.comps.0.useLabel>Aprender {0_label}</SpellOf_DirtDevil.comps.0.useLabel>
+  <SpellOf_Discord.comps.0.useLabel>Aprender {0_label}</SpellOf_Discord.comps.0.useLabel>
+  <SpellOf_DryGround.comps.0.useLabel>Aprender {0_label}</SpellOf_DryGround.comps.0.useLabel>
+  <SpellOf_DryGround.comps.1.useLabel>Aprender {0_label}</SpellOf_DryGround.comps.1.useLabel>
+  <SpellOf_EMP.comps.0.useLabel>Aprender {0_label}</SpellOf_EMP.comps.0.useLabel>
+  <SpellOf_EMP.comps.1.useLabel>Aprender {0_label}</SpellOf_EMP.comps.1.useLabel>
+  <SpellOf_Extinguish.comps.0.useLabel>Aprender {0_label}</SpellOf_Extinguish.comps.0.useLabel>
+  <SpellOf_Extinguish.comps.1.useLabel>Aprender {0_label}</SpellOf_Extinguish.comps.1.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.0.useLabel>Aprender {0_label}</SpellOf_EyeOfTheStorm.comps.0.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.1.useLabel>Aprender {0_label}</SpellOf_EyeOfTheStorm.comps.1.useLabel>
+  <SpellOf_FadeEmotions.comps.0.useLabel>Aprender {0_label}</SpellOf_FadeEmotions.comps.0.useLabel>
+  <SpellOf_FertileLands.comps.0.useLabel>Aprender {0_label}</SpellOf_FertileLands.comps.0.useLabel>
+  <SpellOf_FertileLands.comps.1.useLabel>Aprender {0_label}</SpellOf_FertileLands.comps.1.useLabel>
+  <SpellOf_Firestorm.comps.0.useLabel>Aprender {0_label}</SpellOf_Firestorm.comps.0.useLabel>
+  <SpellOf_Firestorm.comps.1.useLabel>Aprender {0_label}</SpellOf_Firestorm.comps.1.useLabel>
+  <SpellOf_FoldReality.comps.0.useLabel>Aprender {0_label}</SpellOf_FoldReality.comps.0.useLabel>
+  <SpellOf_FoldReality.comps.1.useLabel>Aprender {0_label}</SpellOf_FoldReality.comps.1.useLabel>
+  <SpellOf_GuardianSpirit.comps.0.useLabel>Aprender {0_label}</SpellOf_GuardianSpirit.comps.0.useLabel>
+  <SpellOf_Heal.comps.0.useLabel>Aprender {0_label}</SpellOf_Heal.comps.0.useLabel>
+  <SpellOf_Heal.comps.1.useLabel>Aprender {0_label}</SpellOf_Heal.comps.1.useLabel>
+  <SpellOf_HeatShield.comps.0.useLabel>Aprender {0_label}</SpellOf_HeatShield.comps.0.useLabel>
+  <SpellOf_Heater.comps.0.useLabel>Aprender {0_label}</SpellOf_Heater.comps.0.useLabel>
+  <SpellOf_Heater.comps.1.useLabel>Aprender {0_label}</SpellOf_Heater.comps.1.useLabel>
+  <SpellOf_HolyWrath.comps.0.useLabel>Aprender {0_label}</SpellOf_HolyWrath.comps.0.useLabel>
+  <SpellOf_HolyWrath.comps.1.useLabel>Aprender {0_label}</SpellOf_HolyWrath.comps.1.useLabel>
+  <SpellOf_Ignite.comps.0.useLabel>Aprender {0_label}</SpellOf_Ignite.comps.0.useLabel>
+  <SpellOf_Invisibility.comps.0.useLabel>Aprender {0_label}</SpellOf_Invisibility.comps.0.useLabel>
+  <SpellOf_LichForm.comps.0.useLabel>Aprender {0_label}</SpellOf_LichForm.comps.0.useLabel>
+  <SpellOf_LichForm.comps.1.useLabel>Aprender {0_label}</SpellOf_LichForm.comps.1.useLabel>
+  <SpellOf_LightningTrap.comps.0.useLabel>Aprender {0_label}</SpellOf_LightningTrap.comps.0.useLabel>
+  <SpellOf_LivingWall.comps.0.useLabel>Aprender {0_label}</SpellOf_LivingWall.comps.0.useLabel>
+  <SpellOf_MageLight.comps.0.useLabel>Aprender {0_label}</SpellOf_MageLight.comps.0.useLabel>
+  <SpellOf_MagicWardrobe.comps.0.useLabel>Aprender {0_label}</SpellOf_MagicWardrobe.comps.0.useLabel>
+  <SpellOf_ManaShield.comps.0.useLabel>Aprender {0_label}</SpellOf_ManaShield.comps.0.useLabel>
+  <SpellOf_ManaShield.comps.1.useLabel>Aprender {0_label}</SpellOf_ManaShield.comps.1.useLabel>
+  <SpellOf_MechaniteReprogramming.comps.0.useLabel>Aprender {0_label}</SpellOf_MechaniteReprogramming.comps.0.useLabel>
+  <SpellOf_Meteor.comps.0.useLabel>Aprender {0_label}</SpellOf_Meteor.comps.0.useLabel>
+  <SpellOf_OrbitalStrike.comps.0.useLabel>Aprender {0_label}</SpellOf_OrbitalStrike.comps.0.useLabel>
+  <SpellOf_Overdrive.comps.0.useLabel>Aprender {0_label}</SpellOf_Overdrive.comps.0.useLabel>
+  <SpellOf_PowerNode.comps.0.useLabel>Aprender {0_label}</SpellOf_PowerNode.comps.0.useLabel>
+  <SpellOf_PowerNode.comps.1.useLabel>Aprender {0_label}</SpellOf_PowerNode.comps.1.useLabel>
+  <SpellOf_PsychicShock.comps.0.useLabel>Aprender {0_label}</SpellOf_PsychicShock.comps.0.useLabel>
+  <SpellOf_Rain.comps.0.useLabel>Aprender {0_label}</SpellOf_Rain.comps.0.useLabel>
+  <SpellOf_Rain.comps.1.useLabel>Aprender {0_label}</SpellOf_Rain.comps.1.useLabel>
+  <SpellOf_Recall.comps.0.useLabel>Aprender {0_label}</SpellOf_Recall.comps.0.useLabel>
+  <SpellOf_RegrowLimb.comps.0.useLabel>Aprender {0_label}</SpellOf_RegrowLimb.comps.0.useLabel>
+  <SpellOf_RegrowLimb.comps.1.useLabel>Aprender {0_label}</SpellOf_RegrowLimb.comps.1.useLabel>
+  <SpellOf_Resurrection.comps.0.useLabel>Aprender {0_label}</SpellOf_Resurrection.comps.0.useLabel>
+  <SpellOf_Resurrection.comps.1.useLabel>Aprender {0_label}</SpellOf_Resurrection.comps.1.useLabel>
+  <SpellOf_Sabotage.comps.0.useLabel>Aprender {0_label}</SpellOf_Sabotage.comps.0.useLabel>
+  <SpellOf_Scorn.comps.0.useLabel>Aprender {0_label}</SpellOf_Scorn.comps.0.useLabel>
+  <SpellOf_Shapeshift.comps.0.useLabel>Aprender {0_label}</SpellOf_Shapeshift.comps.0.useLabel>
+  <SpellOf_ShieldOther.comps.0.useLabel>Aprender {0_label}</SpellOf_ShieldOther.comps.0.useLabel>
+  <SpellOf_SiphonMana.comps.0.useLabel>Aprender {0_label}</SpellOf_SiphonMana.comps.0.useLabel>
+  <SpellOf_SiphonMana.comps.1.useLabel>Aprender {0_label}</SpellOf_SiphonMana.comps.1.useLabel>
+  <SpellOf_SmokeCloud.comps.0.useLabel>Aprender {0_label}</SpellOf_SmokeCloud.comps.0.useLabel>
+  <SpellOf_SmokeCloud.comps.1.useLabel>Aprender {0_label}</SpellOf_SmokeCloud.comps.1.useLabel>
+  <SpellOf_SnapFreeze.comps.0.useLabel>Aprender {0_label}</SpellOf_SnapFreeze.comps.0.useLabel>
+  <SpellOf_SpellMending.comps.0.useLabel>Aprender {0_label}</SpellOf_SpellMending.comps.0.useLabel>
+  <SpellOf_SpellMending.comps.1.useLabel>Aprender {0_label}</SpellOf_SpellMending.comps.1.useLabel>
+  <SpellOf_SpiritOfLight.comps.0.useLabel>Aprender {0_label}</SpellOf_SpiritOfLight.comps.0.useLabel>
+  <SpellOf_SummonMinion.comps.0.useLabel>Aprender {0_label}</SpellOf_SummonMinion.comps.0.useLabel>
+  <SpellOf_SummonMinion.comps.1.useLabel>Aprender {0_label}</SpellOf_SummonMinion.comps.1.useLabel>
+  <SpellOf_SummonPoppi.comps.0.useLabel>Aprender {0_label}</SpellOf_SummonPoppi.comps.0.useLabel>
+  <SpellOf_SummonPoppi.comps.1.useLabel>Aprender {0_label}</SpellOf_SummonPoppi.comps.1.useLabel>
+  <SpellOf_Sunlight.comps.0.useLabel>Aprender {0_label}</SpellOf_Sunlight.comps.0.useLabel>
+  <SpellOf_Sunlight.comps.1.useLabel>Aprender {0_label}</SpellOf_Sunlight.comps.1.useLabel>
+  <SpellOf_TechnoShield.comps.0.useLabel>Aprender {0_label}</SpellOf_TechnoShield.comps.0.useLabel>
+  <SpellOf_Teleport.comps.0.useLabel>Aprender {0_label}</SpellOf_Teleport.comps.0.useLabel>
+  <SpellOf_Teleport.comps.1.useLabel>Aprender {0_label}</SpellOf_Teleport.comps.1.useLabel>
+  <SpellOf_TransferMana.comps.0.useLabel>Aprender {0_label}</SpellOf_TransferMana.comps.0.useLabel>
+  <SpellOf_TransferMana.comps.1.useLabel>Aprender {0_label}</SpellOf_TransferMana.comps.1.useLabel>
+  <SpellOf_WetGround.comps.0.useLabel>Aprender {0_label}</SpellOf_WetGround.comps.0.useLabel>
+  <SpellOf_WetGround.comps.1.useLabel>Aprender {0_label}</SpellOf_WetGround.comps.1.useLabel>
+  <TM_AcademySeal.description>Una puerta protegida con un sello. Asigna a un colono para descifrar el sello antes de entrar. El progreso se guarda si se interrumpe. La puerta y los muros protegidos adyacentes no pueden destruirse. Lo que hay tras ella no vuelve a generarse.</TM_AcademySeal.description>
+  <TM_AcademySeal.label>puerta sellada de la academia</TM_AcademySeal.label>
+  <TM_AcademyWardWall.description>Un muro estructural protegido por los sellos de la academia. Su encantamiento impide demolerlo o dañarlo. Explora a través de las puertas selladas.</TM_AcademyWardWall.description>
+  <TM_AcademyWardWall.label>muro protegido de la academia</TM_AcademyWardWall.label>
+  <TM_Arcalleum.stuffProps.stuffAdjective>arcalleum</TM_Arcalleum.stuffProps.stuffAdjective>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>Usar {0_label}</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.li.useLabel>Usar fragmento de extracción espiritual</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_OrbOfEternal.comps.1.useLabel>Usar orbe del eterno</TM_Artifact_OrbOfEternal.comps.1.useLabel>
+  <TM_Artifact_OrbOfEternal.li.useLabel>Activar orbe del eterno</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_BlazingPowerStaff.verbs.0.label>disparo de bastón de poder ardiente</TM_BlazingPowerStaff.verbs.0.label>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>Hendidura</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_Decimation.li.enchantedAction.actionLabel>Hendidura</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_DefenderStaff.verbs.0.label>disparo de bastón del defensor</TM_DefenderStaff.verbs.0.label>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>Veneno</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.li.enchantedAction.actionLabel>Veneno</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonR.meatLabel>carne de demonio</TM_DemonR.meatLabel>
+  <TM_Demonhide.stuffProps.stuffAdjective>piel de demonio</TM_Demonhide.stuffProps.stuffAdjective>
+  <TM_Demonscale.stuffProps.stuffAdjective>escama de demonio</TM_Demonscale.stuffProps.stuffAdjective>
+  <TM_Dire_WolfR.meatLabel>carne de lobo</TM_Dire_WolfR.meatLabel>
+  <TM_EStone_arcaneDmg.stuffProps.stuffAdjective>gema arcana de fuerza</TM_EStone_arcaneDmg.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneDmg_major.stuffProps.stuffAdjective>gema arcana mayor de fuerza</TM_EStone_arcaneDmg_major.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneDmg_minor.stuffProps.stuffAdjective>gema arcana menor de fuerza</TM_EStone_arcaneDmg_minor.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes.stuffProps.stuffAdjective>gema arcana de resistencia</TM_EStone_arcaneRes.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes_major.stuffProps.stuffAdjective>gema arcana mayor de resistencia</TM_EStone_arcaneRes_major.stuffProps.stuffAdjective>
+  <TM_EStone_arcaneRes_minor.stuffProps.stuffAdjective>gema arcana menor de resistencia</TM_EStone_arcaneRes_minor.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown.stuffProps.stuffAdjective>gema arcana de aceleración</TM_EStone_coolDown.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown_major.stuffProps.stuffAdjective>gema arcana mayor de aceleración</TM_EStone_coolDown_major.stuffProps.stuffAdjective>
+  <TM_EStone_coolDown_minor.stuffProps.stuffAdjective>gema arcana menor de aceleración</TM_EStone_coolDown_minor.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP.stuffProps.stuffAdjective>gema arcana de contención</TM_EStone_maxMP.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP_major.stuffProps.stuffAdjective>gema arcana mayor de contención</TM_EStone_maxMP_major.stuffProps.stuffAdjective>
+  <TM_EStone_maxMP_minor.stuffProps.stuffAdjective>gema arcana menor de contención</TM_EStone_maxMP_minor.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost.stuffProps.stuffAdjective>gema arcana de conservación</TM_EStone_mpCost.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost_major.stuffProps.stuffAdjective>gema arcana mayor de conservación</TM_EStone_mpCost_major.stuffProps.stuffAdjective>
+  <TM_EStone_mpCost_minor.stuffProps.stuffAdjective>gema arcana menor de conservación</TM_EStone_mpCost_minor.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate.stuffProps.stuffAdjective>gema arcana de regeneración</TM_EStone_mpRegenRate.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate_major.stuffProps.stuffAdjective>gema arcana mayor de regeneración</TM_EStone_mpRegenRate_major.stuffProps.stuffAdjective>
+  <TM_EStone_mpRegenRate_minor.stuffProps.stuffAdjective>gema arcana menor de regeneración</TM_EStone_mpRegenRate_minor.stuffProps.stuffAdjective>
+  <TM_EStone_wonder.stuffProps.stuffAdjective>gema arcana de maravilla</TM_EStone_wonder.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_major.stuffProps.stuffAdjective>gema arcana mayor de maravilla</TM_EStone_wonder_major.stuffProps.stuffAdjective>
+  <TM_EStone_wonder_minor.stuffProps.stuffAdjective>gema arcana menor de maravilla</TM_EStone_wonder_minor.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain.stuffProps.stuffAdjective>gema arcana de aprendizaje</TM_EStone_xpGain.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain_major.stuffProps.stuffAdjective>gema arcana mayor de aprendizaje</TM_EStone_xpGain_major.stuffProps.stuffAdjective>
+  <TM_EStone_xpGain_minor.stuffProps.stuffAdjective>gema arcana menor de aprendizaje</TM_EStone_xpGain_minor.stuffProps.stuffAdjective>
+  <TM_Earth_ElementalR.meatLabel>polvo elemental</TM_Earth_ElementalR.meatLabel>
+  <TM_ElephantBow.verbs.0.label>disparo de arco de elefante</TM_ElephantBow.verbs.0.label>
+  <TM_FireWand.verbs.0.label>disparo de varita de fuego</TM_FireWand.verbs.0.label>
+  <TM_Fire_ElementalR.meatLabel>polvo elemental</TM_Fire_ElementalR.meatLabel>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>Conceder poderío</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>Conceder poderío</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GreaterEarth_ElementalR.meatLabel>polvo elemental</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.meatLabel>polvo elemental</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_GreaterMinionR.meatLabel>carne misteriosa</TM_GreaterMinionR.meatLabel>
+  <TM_GreaterWind_ElementalR.meatLabel>polvo elemental</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_Greater_SentinelR.meatLabel>piedra</TM_Greater_SentinelR.meatLabel>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>descarga oscura</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>descargas de fuego</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>fragmentos de hielo</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>energía ardiente</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+  <TM_IceWand.verbs.0.label>disparo de varita de hielo</TM_IceWand.verbs.0.label>
+  <TM_LesserDemonR.meatLabel>carne de demonio</TM_LesserDemonR.meatLabel>
+  <TM_LesserEarth_ElementalR.meatLabel>polvo elemental</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.meatLabel>polvo elemental</TM_LesserFire_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.meatLabel>polvo elemental</TM_LesserWind_ElementalR.meatLabel>
+  <TM_Lesser_SentinelR.meatLabel>piedra</TM_Lesser_SentinelR.meatLabel>
+  <TM_LightningWand.verbs.0.label>disparo de varita de relámpagos</TM_LightningWand.verbs.0.label>
+  <TM_MageTowerEntrance.description>Un pasaje protegido entre las plantas de la torre. Úsalo para desplazarte o enviar suministros. No se puede desmantelar.</TM_MageTowerEntrance.description>
+  <TM_MageTowerEntrance.label>entrada a la torre del mago</TM_MageTowerEntrance.label>
+  <TM_MageTowerExit.description>El pasaje de vuelta a la planta anterior o al patio. Usa su menú de viaje para llevar personas y suministros contigo.</TM_MageTowerExit.description>
+  <TM_MageTowerExit.label>escalera de regreso</TM_MageTowerExit.label>
+  <TM_MageTowerLibraryStair.description>Un pasaje protegido entre las plantas de la torre. Úsalo para desplazarte o enviar suministros. No se puede desmantelar.</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerLibraryStair.label>escalera sellada de la biblioteca</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerServiceStair.description>El archivo revela un pasaje hacia las cocinas. Dos sirvientes de piedra hostiles aún vigilan la planta de servicio. Prepara a tu grupo antes de entrar; el pasaje de regreso permanece abierto.</TM_MageTowerServiceStair.description>
+  <TM_MageTowerServiceStair.label>escalera de servicio</TM_MageTowerServiceStair.label>
+  <TM_MagicArtifact_MagicEssence.comps.0.useLabel>Usar {0_label}</TM_MagicArtifact_MagicEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MightEssence.comps.0.useLabel>Usar {0_label}</TM_MagicArtifact_MightEssence.comps.0.useLabel>
+  <TM_Manaweave.stuffProps.stuffAdjective>tejido de maná</TM_Manaweave.stuffProps.stuffAdjective>
+  <TM_MechaGolem.tools.2.label>meca-hacha</TM_MechaGolem.tools.2.label>
+  <TM_MechaGolem.tools.3.label>meca-espada</TM_MechaGolem.tools.3.label>
+  <TM_MechaGolem.tools.5.label>meca-martillo</TM_MechaGolem.tools.5.label>
+  <TM_MinionR.meatLabel>carne misteriosa</TM_MinionR.meatLabel>
+  <TM_PistolSpec_Base0.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base0.verbs.0.label>
+  <TM_PistolSpec_Base1.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base1.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base10.verbs.0.label>
+  <TM_PistolSpec_Base11.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base11.verbs.0.label>
+  <TM_PistolSpec_Base12.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base12.verbs.0.label>
+  <TM_PistolSpec_Base13.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base13.verbs.0.label>
+  <TM_PistolSpec_Base14.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base14.verbs.0.label>
+  <TM_PistolSpec_Base15.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base15.verbs.0.label>
+  <TM_PistolSpec_Base16.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base16.verbs.0.label>
+  <TM_PistolSpec_Base17.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base17.verbs.0.label>
+  <TM_PistolSpec_Base18.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base18.verbs.0.label>
+  <TM_PistolSpec_Base19.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base19.verbs.0.label>
+  <TM_PistolSpec_Base2.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base2.verbs.0.label>
+  <TM_PistolSpec_Base3.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base3.verbs.0.label>
+  <TM_PistolSpec_Base4.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base4.verbs.0.label>
+  <TM_PistolSpec_Base5.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base5.verbs.0.label>
+  <TM_PistolSpec_Base6.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base6.verbs.0.label>
+  <TM_PistolSpec_Base7.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base7.verbs.0.label>
+  <TM_PistolSpec_Base8.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base8.verbs.0.label>
+  <TM_PistolSpec_Base9.verbs.0.label>disparo de especialista en pistolas</TM_PistolSpec_Base9.verbs.0.label>
+  <TM_RifleSpec_Base0.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base0.verbs.0.label>
+  <TM_RifleSpec_Base1.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base1.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base10.verbs.0.label>
+  <TM_RifleSpec_Base11.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base11.verbs.0.label>
+  <TM_RifleSpec_Base12.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base12.verbs.0.label>
+  <TM_RifleSpec_Base13.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base13.verbs.0.label>
+  <TM_RifleSpec_Base14.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base14.verbs.0.label>
+  <TM_RifleSpec_Base15.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base15.verbs.0.label>
+  <TM_RifleSpec_Base16.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base16.verbs.0.label>
+  <TM_RifleSpec_Base17.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base17.verbs.0.label>
+  <TM_RifleSpec_Base18.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base18.verbs.0.label>
+  <TM_RifleSpec_Base19.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base19.verbs.0.label>
+  <TM_RifleSpec_Base2.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base2.verbs.0.label>
+  <TM_RifleSpec_Base3.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base3.verbs.0.label>
+  <TM_RifleSpec_Base4.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base4.verbs.0.label>
+  <TM_RifleSpec_Base5.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base5.verbs.0.label>
+  <TM_RifleSpec_Base6.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base6.verbs.0.label>
+  <TM_RifleSpec_Base7.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base7.verbs.0.label>
+  <TM_RifleSpec_Base8.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base8.verbs.0.label>
+  <TM_RifleSpec_Base9.verbs.0.label>disparo de especialista en fusiles</TM_RifleSpec_Base9.verbs.0.label>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>Presteza</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>Presteza</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_SentinelR.meatLabel>piedra</TM_SentinelR.meatLabel>
+  <TM_ShotgunSpec_Base0.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base0.verbs.0.label>
+  <TM_ShotgunSpec_Base1.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base1.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base10.verbs.0.label>
+  <TM_ShotgunSpec_Base11.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base11.verbs.0.label>
+  <TM_ShotgunSpec_Base12.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base12.verbs.0.label>
+  <TM_ShotgunSpec_Base13.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base13.verbs.0.label>
+  <TM_ShotgunSpec_Base14.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base14.verbs.0.label>
+  <TM_ShotgunSpec_Base15.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base15.verbs.0.label>
+  <TM_ShotgunSpec_Base16.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base16.verbs.0.label>
+  <TM_ShotgunSpec_Base17.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base17.verbs.0.label>
+  <TM_ShotgunSpec_Base18.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base18.verbs.0.label>
+  <TM_ShotgunSpec_Base19.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base19.verbs.0.label>
+  <TM_ShotgunSpec_Base2.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base2.verbs.0.label>
+  <TM_ShotgunSpec_Base3.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base3.verbs.0.label>
+  <TM_ShotgunSpec_Base4.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base4.verbs.0.label>
+  <TM_ShotgunSpec_Base5.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base5.verbs.0.label>
+  <TM_ShotgunSpec_Base6.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base6.verbs.0.label>
+  <TM_ShotgunSpec_Base7.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base7.verbs.0.label>
+  <TM_ShotgunSpec_Base8.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base8.verbs.0.label>
+  <TM_ShotgunSpec_Base9.verbs.0.label>disparo de especialista en escopetas</TM_ShotgunSpec_Base9.verbs.0.label>
+  <TM_SpiritCrow.lifeStages.4.label>cuervo espiritual</TM_SpiritCrow.lifeStages.4.label>
+  <TM_SummonedPawn.meatLabel>carne</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawn.race.meatLabel>carne</TM_SummonedPawn.race.meatLabel>
+  <TM_TechnoWeapon_Base0.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base1.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.0.label>disparo de arma tecno</TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_ThrumBow.verbs.0.label>disparo de arco de thrumbo</TM_ThrumBow.verbs.0.label>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>Presteza</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>Presteza</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_TowerArchive.description>La última carta del antiguo guardián descansa sobre un atril de piedra. Selecciónalo para leer el texto conservado.</TM_TowerArchive.description>
+  <TM_TowerArchive.label>archivo del guardián</TM_TowerArchive.label>
+  <TM_TowerBurntCatalogue.description>Un catálogo quemado entre las estanterías en ruinas. Regístralo en busca de un fragmento del sello del archivo.</TM_TowerBurntCatalogue.description>
+  <TM_TowerBurntCatalogue.label>catálogo chamuscado</TM_TowerBurntCatalogue.label>
+  <TM_TowerDeskClue.description>Notas de trabajo descoloridas en el estudio del guardián. Regístralas en busca del último fragmento del sello del archivo.</TM_TowerDeskClue.description>
+  <TM_TowerDeskClue.label>notas de trabajo del guardián</TM_TowerDeskClue.label>
+  <TM_TowerKitchenLedger.description>El registro de un banquete que nunca llegó a celebrarse. Derrota a los dos sirvientes hostiles y envía a un colono a examinarlo.</TM_TowerKitchenLedger.description>
+  <TM_TowerKitchenLedger.label>libro de cuentas del mayordomo</TM_TowerKitchenLedger.label>
+  <TM_TowerLamp.description>Un encantamiento superviviente proyecta una luz suave. Vinculada a la mampostería de la torre, no se puede mover ni desmantelar.</TM_TowerLamp.description>
+  <TM_TowerLamp.label>lámpara arcana de la torre</TM_TowerLamp.label>
+  <TM_TowerScatteredNotes.description>Páginas sueltas junto a las estanterías caídas. Regístralas en busca de un fragmento del sello del archivo.</TM_TowerScatteredNotes.description>
+  <TM_TowerScatteredNotes.label>notas dispersas de aprendices</TM_TowerScatteredNotes.label>
+  <TM_TowerServitor.description>Un desgastado sirviente de piedra. Su última orden fue no dejar pasar a nadie hasta que comenzara el banquete. Los invitados nunca llegaron, pero la orden sigue vigente.</TM_TowerServitor.description>
+  <TM_TowerServitor.label>sirviente de cocina de piedra</TM_TowerServitor.label>
+  <TM_TowerServitor.tools.0.label>puño de piedra</TM_TowerServitor.tools.0.label>
+  <TM_Undead.description>Un cadáver reanimado movido por magia oscura.</TM_Undead.description>
+  <TM_Undead.label>no muerto</TM_Undead.label>
+  <TM_Undead.tools.0.label>mano izquierda</TM_Undead.tools.0.label>
+  <TM_Undead.tools.1.label>mano derecha</TM_Undead.tools.1.label>
+  <TM_Undead.tools.2.label>cabeza</TM_Undead.tools.2.label>
+  <TM_Wind_ElementalR.meatLabel>polvo elemental</TM_Wind_ElementalR.meatLabel>
+  <TM_WinterStaff.verbs.0.label>vientos gélidos de reinado del invierno</TM_WinterStaff.verbs.0.label>
+  <Torn_BookOfArcanist.comps.0.useLabel>Leer {0_label}</Torn_BookOfArcanist.comps.0.useLabel>
+  <Torn_BookOfArcanist.comps.1.useLabel>Leer {0_label}</Torn_BookOfArcanist.comps.1.useLabel>
+  <Torn_BookOfBard.comps.0.useLabel>Leer {0_label}</Torn_BookOfBard.comps.0.useLabel>
+  <Torn_BookOfBard.comps.1.useLabel>Leer {0_label}</Torn_BookOfBard.comps.1.useLabel>
+  <Torn_BookOfChaos.comps.0.useLabel>Leer {0_label}</Torn_BookOfChaos.comps.0.useLabel>
+  <Torn_BookOfChronomancer.comps.0.useLabel>Leer {0_label}</Torn_BookOfChronomancer.comps.0.useLabel>
+  <Torn_BookOfDemons.comps.0.useLabel>Leer {0_label}</Torn_BookOfDemons.comps.0.useLabel>
+  <Torn_BookOfEarth.comps.0.useLabel>Leer {0_label}</Torn_BookOfEarth.comps.0.useLabel>
+  <Torn_BookOfEnchanter.comps.0.useLabel>Leer {0_label}</Torn_BookOfEnchanter.comps.0.useLabel>
+  <Torn_BookOfGolemancy.comps.0.useLabel>Leer {0_label}</Torn_BookOfGolemancy.comps.0.useLabel>
+  <Torn_BookOfHeartOfFrost.comps.0.useLabel>Leer {0_label}</Torn_BookOfHeartOfFrost.comps.0.useLabel>
+  <Torn_BookOfHeartOfFrost.comps.1.useLabel>Leer {0_label}</Torn_BookOfHeartOfFrost.comps.1.useLabel>
+  <Torn_BookOfHemomancy.comps.0.useLabel>Leer {0_label}</Torn_BookOfHemomancy.comps.0.useLabel>
+  <Torn_BookOfInnerFire.comps.0.useLabel>Leer {0_label}</Torn_BookOfInnerFire.comps.0.useLabel>
+  <Torn_BookOfInnerFire.comps.1.useLabel>Leer {0_label}</Torn_BookOfInnerFire.comps.1.useLabel>
+  <Torn_BookOfMagitech.comps.0.useLabel>Leer {0_label}</Torn_BookOfMagitech.comps.0.useLabel>
+  <Torn_BookOfNature.comps.0.useLabel>Leer {0_label}</Torn_BookOfNature.comps.0.useLabel>
+  <Torn_BookOfNature.comps.1.useLabel>Leer {0_label}</Torn_BookOfNature.comps.1.useLabel>
+  <Torn_BookOfPriest.comps.0.useLabel>Leer {0_label}</Torn_BookOfPriest.comps.0.useLabel>
+  <Torn_BookOfPriest.comps.1.useLabel>Leer {0_label}</Torn_BookOfPriest.comps.1.useLabel>
+  <Torn_BookOfShamanism.comps.0.useLabel>Leer {0_label}</Torn_BookOfShamanism.comps.0.useLabel>
+  <Torn_BookOfStormBorn.comps.0.useLabel>Leer {0_label}</Torn_BookOfStormBorn.comps.0.useLabel>
+  <Torn_BookOfStormBorn.comps.1.useLabel>Leer {0_label}</Torn_BookOfStormBorn.comps.1.useLabel>
+  <Torn_BookOfSummoner.comps.0.useLabel>Leer {0_label}</Torn_BookOfSummoner.comps.0.useLabel>
+  <Torn_BookOfSummoner.comps.1.useLabel>Leer {0_label}</Torn_BookOfSummoner.comps.1.useLabel>
+  <Torn_BookOfTheSun.comps.0.useLabel>Leer {0_label}</Torn_BookOfTheSun.comps.0.useLabel>
+  <Torn_BookOfUndead.comps.0.useLabel>Leer {0_label}</Torn_BookOfUndead.comps.0.useLabel>
+  <Torn_BookOfUndead.comps.1.useLabel>Leer {0_label}</Torn_BookOfUndead.comps.1.useLabel>
+  <Torn_BookOfValiant.comps.0.useLabel>Leer {0_label}</Torn_BookOfValiant.comps.0.useLabel>
+  <Torn_BookOfValiant.comps.1.useLabel>Leer {0_label}</Torn_BookOfValiant.comps.1.useLabel>
+  <UnfinishedAdvArcane.comps.0.useLabel>Escribir</UnfinishedAdvArcane.comps.0.useLabel>
+  <UnfinishedAdvArcane.comps.1.useLabel>Escribir</UnfinishedAdvArcane.comps.1.useLabel>
+  <UnfinishedArcane.comps.0.useLabel>Escribir</UnfinishedArcane.comps.0.useLabel>
+  <UnfinishedArcane.comps.1.useLabel>Escribir</UnfinishedArcane.comps.1.useLabel>
+  <UnfinishedMartial.comps.0.useLabel>Escribir</UnfinishedMartial.comps.0.useLabel>
+  <UnfinishedMartial.comps.1.useLabel>Escribir</UnfinishedMartial.comps.1.useLabel>
+</LanguageData>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbandonedAcademy.description>Tres colonos llegan a una academia mágica olvidada. Una galería circular techada rodea cuatro jardines cubiertos de maleza y abiertos al cielo. Los dormitorios, las aulas, la biblioteca, los almacenes, la enfermería y el ala de quimerología aguardan tras puertas selladas. Elementales menores rondan los pasillos; el aquelarre oscuro controla la biblioteca y los laboratorios, mientras que el gremio de asesinos ocupa un campamento y un almacén. Recupera la academia sala por sala. Con Anomaly, los caminantes habitan quimerología; sin el DLC, contiene criaturas de RWoM. Usa un mapa de colonia normal y clima local. No requiere la progresión beta.</TM_AbandonedAcademy.description>
+  <TM_AbandonedAcademy.label>La academia abandonada</TM_AbandonedAcademy.label>
+  <TM_AbandonedAcademy.scenario.summary>Tres colonos en un ala residencial segura. Los colonos sin clase reciben una clase mágica aleatoria. Explora una academia circular en un único mapa. Abre puertas selladas, derrota a sus ocupantes y recupera sus estancias.</TM_AbandonedAcademy.scenario.summary>
+  <TM_LoneSpirit.description>Despiertas sin cuerpo. El mundo de los vivos sigue su curso a tu alrededor. Encuentra un receptáculo y decide en qué se convertirá tu segunda existencia. Requiere la progresión de clases beta.</TM_LoneSpirit.description>
+  <TM_LoneSpirit.label>Espíritu solitario</TM_LoneSpirit.label>
+  <TM_LoneSpirit.scenario.summary>Un espíritu etéreo. Sin huésped preparado: encuentra un cuerpo por tu cuenta. Requiere la progresión de clases beta.</TM_LoneSpirit.scenario.summary>
+  <TM_VillageGraveyardSpirits.description>Tres almas despiertan entre las tumbas de una aldea olvidada. Las tumbas están abiertas y sus cuerpos al alcance. Elige tus receptáculos y comienza de nuevo. Requiere la progresión de clases beta.</TM_VillageGraveyardSpirits.description>
+  <TM_VillageGraveyardSpirits.label>Espíritus del cementerio de la aldea</TM_VillageGraveyardSpirits.label>
+  <TM_VillageGraveyardSpirits.scenario.summary>Tres espíritus etéreos, tres tumbas abiertas y tres cuerpos expuestos. Poséelos cuando lo decidas. Requiere la progresión de clases beta.</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

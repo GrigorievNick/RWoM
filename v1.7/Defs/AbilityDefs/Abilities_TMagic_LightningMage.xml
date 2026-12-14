@@ -521,7 +521,7 @@ Pain:		-40%</description>
  <TorannMagic.TMAbilityDef ParentName="BaseMagicAbility">
         <defName>TM_EyeOfTheStorm</defName>
         <label>Eye of the Storm</label>
-        <uiIconPath>Spells/eyeofthestorm</uiIconPath>
+        <uiIconPath>UI/tm_eyeofthestorm</uiIconPath>
         <description>Release a ball of pure electrical energy that annihilates everything it its path.</description>
         <manaCost>0.65</manaCost>
 		<efficiencyReductionPercent>.05</efficiencyReductionPercent>

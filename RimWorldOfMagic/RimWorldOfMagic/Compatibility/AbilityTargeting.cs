@@ -502,7 +502,24 @@ namespace TorannMagic.Compatibility
             Map map = caster?.Map;
             if (caster?.Spawned != true || map == null || !target.IsValid || !target.Cell.InBounds(map) || target.Cell.Fogged(map))
             {
-                if (showMessages) RejectKey("InvalidTargetLocation", caster);
+                if (showMessages)
+                {
+                    if (verb is ClassProgression.Verb_BladePassage && caster?.Spawned == true && map != null && !target.IsValid)
+                    {
+                        if (!ClassProgression.Verb_BladePassage.HasMeleeWeapon(caster))
+                        {
+                            RejectKey("MustHaveMeleeWeapon", caster, caster.LabelCap);
+                            return false;
+                        }
+                        IntVec3 mouseCell = Current.Root != null ? UI.MouseCell() : IntVec3.Invalid;
+                        if (mouseCell.IsValid && mouseCell.InBounds(map) && !mouseCell.Fogged(map))
+                        {
+                            RejectKey("TM_BladePassage_NeedTargetPawn", caster, caster.LabelShort);
+                            return false;
+                        }
+                    }
+                    RejectKey("InvalidTargetLocation", caster);
+                }
                 return false;
             }
             if (target.HasThing && (!target.Thing.Spawned || target.Thing.Destroyed || target.Thing.Map != map))
@@ -677,6 +694,20 @@ namespace TorannMagic.Compatibility
                 }
             }
 
+            if (verb is ClassProgression.Verb_BladePassage)
+            {
+                if (!ClassProgression.Verb_BladePassage.HasMeleeWeapon(caster))
+                {
+                    if (showMessages) RejectKey("MustHaveMeleeWeapon", caster, caster.LabelCap);
+                    return false;
+                }
+                if (target.Pawn == null || target.Pawn.Dead)
+                {
+                    if (showMessages) RejectKey("TM_BladePassage_NeedTargetPawn", caster, caster.LabelShort);
+                    return false;
+                }
+            }
+
             if (verb is ClassProgression.Verb_ApothecaryAntitoxin && ! verb.CanHitTargetFrom(target.Cell, target))
             {
                 // Verify target has eligible food poisoning (evaluated from adjacent cell if needed).
@@ -746,24 +777,14 @@ namespace TorannMagic.Compatibility
 
             if (verb is ClassProgression.Verb_BladePassage passage)
             {
+                if (passage.TryDestination(target, out _))
+                    return true;
+
                 Pawn owner = (verb as Verb_UseAbility)?.Ability?.Pawn ?? caster;
-                float passageRange = ClassProgression.BladeCareer.PassageRange(owner);
-                if (!IsWithinRange(caster.Position, target, passageRange, inclusiveMax: true))
-                {
-                    RejectKey("TM_OutOfRange", caster);
-                    return false;
-                }
-                if (RequiresLineOfSight(verb) && !HasLineOfSightFrom(caster.Position, verb, target))
-                {
-                    RejectKey("TM_OutOfLOS", caster, caster.LabelShort);
-                    return false;
-                }
-                if (!passage.TryDestination(target, out _))
-                {
-                    RejectKey("TM_BladePassageRefused", caster, caster.LabelShort);
-                    return false;
-                }
-                return true;
+                ClassProgression.Verb_BladePassage.ExplainRefusal(caster, owner, caster.Position, target,
+                    out string rejectKey, out NamedArgument[] rejectArgs);
+                RejectKey(rejectKey, caster, rejectArgs);
+                return false;
             }
 
             EnsureVerbTracker(verb, caster);

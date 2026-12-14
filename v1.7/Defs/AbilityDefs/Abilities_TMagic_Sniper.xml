@@ -375,7 +375,7 @@ Recharge 40s</description>
     <defName>TM_AntiArmor</defName>
     <label>Anti-Armor</label>
     <description>The sniper carries anti armor rounds for those special occasions. When this ammunition shatters, it releases nanites that will shred any armor they make contact with. Relatively ineffective against soft targets but does extra damage to armored targets, as long as the resistance on impact activates the nanites. Armored targets may be any mechanoid or a target with a Sharp armor rating above 100%.</description>
-	<uiIconPath>Spells/InfernoCannonShot</uiIconPath>
+	<uiIconPath>UI/tm_antiarmor</uiIconPath>
     <staminaCost>0.30</staminaCost>
 	<efficiencyReductionPercent>.1</efficiencyReductionPercent>
 	<canCopy>true</canCopy>

@@ -89,11 +89,28 @@ namespace TorannMagic.ClassProgression
 
         internal static bool IsWeatherSpell(string id) => Array.IndexOf(AbilityIds, id) >= 0;
 
+        internal static bool HasClassicAccess(Pawn caster, PawnAbility ability)
+        {
+            var owner = SpiritRebirthCasting.SkillOwner(caster, ability);
+            if (owner == null || ClassIdentity.TryGetState(owner, out _)) return false;
+            int index = Array.IndexOf(AbilityIds, ability?.Def?.defName);
+            if (index < 0) return false;
+            var wmTrait = TorannMagicDefOf.TM_WeatherMage ?? DefDatabase<TraitDef>.GetNamedSilentFail("TM_WeatherMage");
+            bool hasWeather = wmTrait != null && owner.story?.traits?.HasTrait(wmTrait) == true;
+            bool hasChaos = TorannMagicDefOf.ChaosMage != null && owner.story?.traits?.HasTrait(TorannMagicDefOf.ChaosMage) == true;
+            if (!hasWeather && !hasChaos) return false;
+            var data = owner.GetCompAbilityUserMagic()?.ExistingMagicData;
+            if (data == null) return false;
+            return data.MagicPowersWeather.Any(p => p.learned && p.TMabilityDefs.Contains(ability.Def))
+                || (hasChaos && data.AllMagicPowersForChaosMage.Any(p => p.learned && p.TMabilityDefs.Contains(ability.Def)));
+        }
+
         internal static bool AllowsCast(Pawn caster, PawnAbility ability)
         {
             var id = ability?.Def?.defName;
             if (!IsWeatherSpell(id)) return true;
-            if (caster == null || PathFor(caster, ability) == null || ability.Pawn.GetCompAbilityUserMagic()?.Mana == null)
+            if (caster == null || (PathFor(caster, ability) == null && !HasClassicAccess(caster, ability))
+                || ability.Pawn.GetCompAbilityUserMagic()?.Mana == null)
                 return false;
             var owner = SpiritRebirthCasting.SkillOwner(caster, ability);
             return WeatherMageEffects.CanApply(caster.Map, id, owner);
@@ -105,12 +122,13 @@ namespace TorannMagic.ClassProgression
         protected override bool TryCastShot()
         {
             var path = WeatherMageProgression.PathFor(CasterPawn, Ability);
+            bool classic = path == null && WeatherMageProgression.HasClassicAccess(CasterPawn, Ability);
             var owner = SpiritRebirthCasting.SkillOwner(CasterPawn, Ability);
-            if (path == null || !(Ability is MagicAbility magic) || !magic.CanCastPowerCheck(AbilityContext.Player, out _)
+            if ((path == null && !classic) || !(Ability is MagicAbility magic) || !magic.CanCastPowerCheck(AbilityContext.Player, out _)
                 || !WeatherMageEffects.TryApply(CasterPawn.Map, Ability.Def.defName, owner, CasterPawn, out bool countTrial))
                 return false;
             magic.PayForAttempt(CasterPawn);
-            if (countTrial)
+            if (countTrial && path != null)
                 WeatherMageProgression.RecordSuccess(path, Ability.Def.defName);
             return true;
         }
@@ -132,7 +150,7 @@ namespace TorannMagic.ClassProgression
         internal static WeatherDef Rain => cachedRainDef ??= DefDatabase<WeatherDef>.GetNamedSilentFail("Rain");
         private static GameConditionDef FertilityCondition => cachedFertilityConditionDef ??= DefDatabase<GameConditionDef>.GetNamedSilentFail(RainCondition);
         private static GameConditionDef Condition(string id) => id == RainCondition ? FertilityCondition : DefDatabase<GameConditionDef>.GetNamedSilentFail(id);
-        internal static Texture2D DismissFrontIcon => ContentFinder<Texture2D>.Get("UI/whirlwind", false) ?? BaseContent.BadTex;
+        internal static Texture2D DismissFrontIcon => TMAbilityIconTheme.GetUiTexture("UI/whirlwind", false) ?? BaseContent.BadTex;
         internal static Texture2D FrontIntensityIcon(bool isWarm)
             => DefDatabase<TMAbilityDef>.GetNamedSilentFail(isWarm ? WeatherMageProgression.WarmFront : WeatherMageProgression.CoolFront)?.uiIcon ?? DismissFrontIcon;
 
@@ -791,23 +809,54 @@ namespace TorannMagic.ClassProgression
         public float ManaRegenBonus => 0.25f + 0.05f * Mathf.Clamp(powerRank, 0, 3);
         public float XpGainBonus => 0.15f + 0.05f * Mathf.Clamp(versatilityRank, 0, 3);
 
+        [ThreadStatic]
+        private static bool evaluatingSanctuaryOffset;
+
+        private static float SafeSeasonalTemperature(Map map)
+        {
+            if (map == null) return 21f;
+            if (map.Biome != null && map.Biome.constantOutdoorTemperature.HasValue)
+                return map.Biome.constantOutdoorTemperature.Value;
+            if (map.IsPocketMap && map.generatorDef?.pocketMapProperties != null)
+                return map.generatorDef.pocketMapProperties.temperature;
+            if (map.info != null && Find.WorldGrid != null && map.Tile.Valid)
+            {
+                RimWorld.Planet.Tile tileObj = Find.WorldGrid[map.Tile];
+                if (tileObj == null) return 21f;
+                int absTick = Find.TickManager?.TicksAbs ?? 1;
+                if (absTick == 0) absTick = 1;
+                return tileObj.temperature + GenTemperature.OffsetFromSeasonCycle(absTick, map.Tile);
+            }
+            return 21f;
+        }
+
         public override float TemperatureOffset()
         {
+            if (evaluatingSanctuaryOffset) return 0f;
             if (!(gameConditionManager?.ownerMap is Map map) || map.mapTemperature == null)
                 return 0f;
-            float maxStabilize = 6f + 3f * Mathf.Clamp(powerRank, 0, 3);
-            float baselineTemp = (map.info != null && Find.WorldGrid != null) ? map.mapTemperature.SeasonalTemp : 21f;
-            var active = map.GameConditionManager?.ActiveConditions;
-            if (active != null)
+            evaluatingSanctuaryOffset = true;
+            try
             {
-                for (int i = 0; i < active.Count; i++)
+                float maxStabilize = 6f + 3f * Mathf.Clamp(powerRank, 0, 3);
+                float baselineTemp = SafeSeasonalTemperature(map);
+                var conditions = new List<GameCondition>();
+                if (map.info != null && Find.World?.GameConditionManager != null && map.GameConditionManager != null)
+                    map.GameConditionManager.GetAllGameConditionsAffectingMap(map, conditions);
+                else if (map.GameConditionManager?.ActiveConditions != null)
+                    conditions.AddRange(map.GameConditionManager.ActiveConditions);
+                for (int i = 0; i < conditions.Count; i++)
                 {
-                    var cond = active[i];
-                    if (cond != null && !ReferenceEquals(cond, this))
+                    var cond = conditions[i];
+                    if (cond != null && !ReferenceEquals(cond, this) && !(cond is GameCondition_WeatherSanctuary))
                         baselineTemp += cond.TemperatureOffset();
                 }
+                return Mathf.Clamp(21f - baselineTemp, -maxStabilize, maxStabilize);
             }
-            return Mathf.Clamp(21f - baselineTemp, -maxStabilize, maxStabilize);
+            finally
+            {
+                evaluatingSanctuaryOffset = false;
+            }
         }
 
         public override void GameConditionTick()
@@ -891,8 +940,104 @@ namespace TorannMagic.ClassProgression
 
     public sealed class CompUseEffect_WeatherBook : CompUseEffect
     {
+        private bool ClassicEligible(Pawn pawn)
+        {
+            if (ClassProgressionFeature.Enabled || pawn?.story?.traits == null || ManaAllergy.HasManaAllergy(pawn))
+                return false;
+            if (ClassIdentity.StoredComponent(pawn)?.State != null)
+                return false;
+            var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
+            var wmTrait = TorannMagicDefOf.TM_WeatherMage ?? DefDatabase<TraitDef>.GetNamedSilentFail("TM_WeatherMage");
+            if (profile == null || wmTrait == null) return false;
+
+            if (parent.def == profile.foundationBook || parent.def == profile.adeptBook)
+            {
+                if (pawn.story.traits.HasTrait(wmTrait)) return false;
+                return TorannMagicDefOf.TM_Gifted != null && pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Gifted);
+            }
+            if (parent.def == profile.masterBook)
+            {
+                bool isWm = pawn.story.traits.HasTrait(wmTrait);
+                bool isChaos = TorannMagicDefOf.ChaosMage != null && pawn.story.traits.HasTrait(TorannMagicDefOf.ChaosMage);
+                if (!isWm && !isChaos) return false;
+                var ult = DefDatabase<TMAbilityDef>.GetNamedSilentFail(WeatherMageProgression.SovereignSky);
+                var data = pawn.GetCompAbilityUserMagic()?.MagicData;
+                if (ult == null || data == null) return false;
+                return !data.MagicPowersWeather.Any(p => p.learned && p.TMabilityDefs.Contains(ult));
+            }
+            return false;
+        }
+
+        private bool TryApplyClassicBook(Pawn pawn)
+        {
+            if (!ClassicEligible(pawn)) return false;
+            var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
+            var wmTrait = TorannMagicDefOf.TM_WeatherMage ?? DefDatabase<TraitDef>.GetNamedSilentFail("TM_WeatherMage");
+            if (profile == null || wmTrait == null) return false;
+
+            if (parent.def == profile.foundationBook || parent.def == profile.adeptBook)
+            {
+                bool fullTome = parent.def == profile.adeptBook;
+                Trait gifted = TorannMagicDefOf.TM_Gifted != null ? pawn.story.traits.GetTrait(TorannMagicDefOf.TM_Gifted) : null;
+                if (gifted != null)
+                    pawn.story.traits.RemoveTrait(gifted);
+                if (fullTome && TorannMagicDefOf.TM_Uncertainty != null && pawn.health?.hediffSet != null)
+                    HealthUtility.AdjustSeverity(pawn, TorannMagicDefOf.TM_Uncertainty, 0.2f);
+
+                pawn.story.traits.GainTrait(new Trait(wmTrait, 0, false));
+                Utils.TM_PawnTracker.EnsureClassComps(pawn);
+                Utils.TM_PawnTracker.ResolveComps(pawn);
+                var magic = pawn.GetCompAbilityUserMagic();
+                if (magic != null)
+                {
+                    var powers = magic.MagicData.MagicPowersWeather;
+                    for (int i = 0; i < powers.Count; i++)
+                    {
+                        var mp = powers[i];
+                        if (mp?.abilityDef == null) continue;
+                        if (mp.abilityDef.defName == WeatherMageProgression.SovereignSky)
+                        {
+                            mp.learned = false;
+                            continue;
+                        }
+                        bool shouldLearn = fullTome
+                            || mp.abilityDef.defName == WeatherMageProgression.ClearSkies
+                            || mp.abilityDef.defName == WeatherMageProgression.FertileRain
+                            || Rand.Chance(0.4f);
+                        mp.learned = shouldLearn;
+                        if (shouldLearn)
+                            TM_ClassState.AddRuntimeAbility(magic, mp.abilityDef);
+                    }
+                    magic.magicPowersInitialized = true;
+                    magic.magicPowersInitializedForColonist = true;
+                    if (TorannMagicDefOf.TM_MagicUserHD != null)
+                        Compatibility.TM_LegacyRecovery.RestoreNeed(pawn, TorannMagicDefOf.TM_MagicUserHD, TorannMagicDefOf.TM_Mana);
+                }
+                parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                return true;
+            }
+
+            if (parent.def == profile.masterBook)
+            {
+                Utils.TM_PawnTracker.EnsureClassComps(pawn);
+                Utils.TM_PawnTracker.ResolveComps(pawn);
+                var magic = pawn.GetCompAbilityUserMagic();
+                var ult = DefDatabase<TMAbilityDef>.GetNamedSilentFail(WeatherMageProgression.SovereignSky);
+                if (magic?.MagicData == null || ult == null) return false;
+                var owner = magic.MagicData.MagicPowersWeather.FirstOrDefault(p => p.TMabilityDefs.Contains(ult));
+                if (owner == null || owner.learned) return false;
+                owner.learned = true;
+                TM_ClassState.AddRuntimeAbility(magic, ult);
+                parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                return true;
+            }
+
+            return false;
+        }
+
         private bool Eligible(Pawn pawn)
         {
+            if (ClassicEligible(pawn)) return true;
             if (WandererLessons.Accepts(pawn, parent)) return true;
             var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
             if (profile == null) return false;
@@ -924,6 +1069,8 @@ namespace TorannMagic.ClassProgression
 
         public override void DoEffect(Pawn pawn)
         {
+            if (TryApplyClassicBook(pawn))
+                return;
             if (!Eligible(pawn) && SpiritHostActivities.Soul(pawn) is Pawn soul && SoulEligible(soul))
             {
                 if (!ClassInitiation.CompleteBook(soul, parent))

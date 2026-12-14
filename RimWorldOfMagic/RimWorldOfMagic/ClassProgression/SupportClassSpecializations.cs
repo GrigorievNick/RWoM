@@ -57,7 +57,7 @@ namespace TorannMagic.ClassProgression
     internal static class SupportClassSpecializations
     {
         internal static Texture2D Icon(string name)
-            => ContentFinder<Texture2D>.Get("UI/" + name, false) ?? BaseContent.BadTex;
+            => TMAbilityIconTheme.GetUiTexture("UI/" + name, false) ?? BaseContent.BadTex;
 
         public static void Notify(Pawn actor, Func<string> textFactory, MessageTypeDef type)
         {

@@ -3,7 +3,7 @@
   <TorannMagic.TMAbilityDef ParentName="BaseMightAbility">
     <defName>TM_SniperArmorFracture</defName>
     <label>armor fracture</label>
-    <uiIconPath>Spells/InfernoCannonShot</uiIconPath>
+    <uiIconPath>UI/tm_sniperarmorfracture</uiIconPath>
     <description>Fire one ordinary bullet. A hit opens a breach for your squad for six seconds, reducing effective armor by 10, 15 or 20 percentage points by rank. Each hit stacks and expires separately. Costs 20 stamina. Cooldown: 30 seconds.</description>
     <staminaCost>0.20</staminaCost>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">

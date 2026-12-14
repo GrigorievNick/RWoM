@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagofuelGeneratorStatus>出力: {0} W / 稼働消費量: {1}/日\nコア内燃料: {2}\n発電持続可能日数: {3} 日</TM_MagofuelGeneratorStatus>
+</LanguageData>

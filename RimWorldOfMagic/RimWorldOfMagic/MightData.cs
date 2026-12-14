@@ -2145,31 +2145,36 @@ namespace TorannMagic
                 s = s.TrimEnd(trim) + "_eff";
                 for (int i = 0; i < AllMightPowerSkills.Count; i++)
                 {
-                    MightPowerSkill mps = AllMightPowerSkills[i];                    
-                    if (mps.label.Contains(s))
+                    MightPowerSkill mps = AllMightPowerSkills[i];
+                    if (mps?.label != null && mps.label.Contains(s))
                     {
-                        skillEfficiency.Add(ability, mps);
+                        skillEfficiency[ability] = mps;
                         hasSkill = true;
+                        break;
                     }
                 }
                 if (!hasSkill) //check custom powers for different ability pairing for skill names
                 {
                     List<TM_CustomPowerDef> customPowers = TM_Data.CustomFighterPowerDefs().ToList();
-                    for (int i = 0; i < customPowers.Count; i++)
+                    for (int i = 0; i < customPowers.Count && !hasSkill; i++)
                     {
-                        for (int j = 0; j < customPowers[i].customPower.abilityDefs.Count; j++)
+                        var cp = customPowers[i]?.customPower;
+                        if (cp?.abilityDefs == null || cp.skills == null) continue;
+                        for (int j = 0; j < cp.abilityDefs.Count && !hasSkill; j++)
                         {
-                            if (ability.defName == customPowers[i].customPower.abilityDefs[j].ToString())
+                            if (cp.abilityDefs[j] != null && ability.defName == cp.abilityDefs[j].ToString())
                             {
-                                for (int k = 0; k < AllMightPowerSkills.Count; k++)
+                                for (int k = 0; k < AllMightPowerSkills.Count && !hasSkill; k++)
                                 {
                                     MightPowerSkill mps = AllMightPowerSkills[k];
-                                    foreach (TM_CustomSkill cs in customPowers[i].customPower.skills)
+                                    if (mps?.label == null) continue;
+                                    foreach (TM_CustomSkill cs in cp.skills)
                                     {
-                                        if (cs.label.EndsWith("_eff") && cs.label == mps.label)
+                                        if (cs?.label != null && cs.label.EndsWith("_eff") && cs.label == mps.label)
                                         {
-                                            skillEfficiency.Add(ability, mps);
+                                            skillEfficiency[ability] = mps;
                                             hasSkill = true;
+                                            break;
                                         }
                                     }
                                 }
@@ -2179,7 +2184,7 @@ namespace TorannMagic
                 }
                 if (!hasSkill)
                 {
-                    skillEfficiency.Add(ability, null);
+                    skillEfficiency[ability] = null;
                 }
             }
             return skillEfficiency[ability];
@@ -2198,33 +2203,37 @@ namespace TorannMagic
                 char[] trim = { '_', 'I', 'V', 'X' };
                 s = s.TrimEnd(trim) + "_ver";
                 for (int i = 0; i < AllMightPowerSkills.Count; i++)
-                {                    
+                {
                     MightPowerSkill mps = AllMightPowerSkills[i];
-                    
-                    if (mps.label.Contains(s))
+                    if (mps?.label != null && mps.label.Contains(s))
                     {
-                        skillVersatility.Add(ability, mps);
+                        skillVersatility[ability] = mps;
                         hasSkill = true;
+                        break;
                     }
                 }
                 if (!hasSkill) //check custom powers for different ability to skill names
                 {
                     List<TM_CustomPowerDef> customPowers = TM_Data.CustomFighterPowerDefs().ToList();
-                    for (int i = 0; i < customPowers.Count; i++)
+                    for (int i = 0; i < customPowers.Count && !hasSkill; i++)
                     {
-                        for (int j = 0; j < customPowers[i].customPower.abilityDefs.Count; j++)
+                        var cp = customPowers[i]?.customPower;
+                        if (cp?.abilityDefs == null || cp.skills == null) continue;
+                        for (int j = 0; j < cp.abilityDefs.Count && !hasSkill; j++)
                         {
-                            if (ability.defName == customPowers[i].customPower.abilityDefs[j].ToString())
+                            if (cp.abilityDefs[j] != null && ability.defName == cp.abilityDefs[j].ToString())
                             {
-                                for (int k = 0; k < AllMightPowerSkills.Count; k++)
+                                for (int k = 0; k < AllMightPowerSkills.Count && !hasSkill; k++)
                                 {
                                     MightPowerSkill mps = AllMightPowerSkills[k];
-                                    foreach (TM_CustomSkill cs in customPowers[i].customPower.skills)
+                                    if (mps?.label == null) continue;
+                                    foreach (TM_CustomSkill cs in cp.skills)
                                     {
-                                        if (cs.label.EndsWith("_ver") && cs.label == mps.label)
+                                        if (cs?.label != null && cs.label.EndsWith("_ver") && cs.label == mps.label)
                                         {
-                                            skillVersatility.Add(ability, mps);
+                                            skillVersatility[ability] = mps;
                                             hasSkill = true;
+                                            break;
                                         }
                                     }
                                 }
@@ -2234,7 +2243,7 @@ namespace TorannMagic
                 }
                 if (!hasSkill)
                 {
-                    skillVersatility.Add(ability, null);
+                    skillVersatility[ability] = null;
                 }
             }
             return skillVersatility[ability];
@@ -2253,43 +2262,47 @@ namespace TorannMagic
                 char[] trim = { '_', 'I', 'V', 'X', };
                 s = s.TrimEnd(trim) + "_pwr";
                 for (int i = 0; i < AllMightPowerSkills.Count; i++)
-                {                    
+                {
                     MightPowerSkill mps = AllMightPowerSkills[i];
-                    
-                    if (mps.label.Contains(s))
+                    if (mps?.label != null && mps.label.Contains(s))
                     {
-                        skillPower.Add(ability, mps);
+                        skillPower[ability] = mps;
                         hasSkill = true;
+                        break;
                     }
                 }
-                if(!hasSkill) //check custom powers for different ability to skill names
+                if (!hasSkill) //check custom powers for different ability to skill names
                 {
                     List<TM_CustomPowerDef> customPowers = TM_Data.CustomFighterPowerDefs().ToList();
-                    for (int i = 0; i < customPowers.Count; i++)
+                    for (int i = 0; i < customPowers.Count && !hasSkill; i++)
                     {
-                        for (int j = 0; j < customPowers[i].customPower.abilityDefs.Count; j++)
+                        var cp = customPowers[i]?.customPower;
+                        if (cp?.abilityDefs == null || cp.skills == null) continue;
+                        for (int j = 0; j < cp.abilityDefs.Count && !hasSkill; j++)
                         {
-                            if(ability.defName == customPowers[i].customPower.abilityDefs[j].ToString())
+                            if (cp.abilityDefs[j] != null && ability.defName == cp.abilityDefs[j].ToString())
                             {
-                                for (int k = 0; k < AllMightPowerSkills.Count; k++)
+                                for (int k = 0; k < AllMightPowerSkills.Count && !hasSkill; k++)
                                 {
                                     MightPowerSkill mps = AllMightPowerSkills[k];
-                                    foreach(TM_CustomSkill cs in customPowers[i].customPower.skills)
+                                    if (mps?.label == null) continue;
+                                    foreach (TM_CustomSkill cs in cp.skills)
                                     {
-                                        if(cs.label.EndsWith("_pwr") && cs.label == mps.label)
+                                        if (cs?.label != null && cs.label.EndsWith("_pwr") && cs.label == mps.label)
                                         {
-                                            skillPower.Add(ability, mps);
+                                            skillPower[ability] = mps;
                                             hasSkill = true;
+                                            break;
                                         }
                                     }
                                 }
-                            }                            
+                            }
                         }
                     }
                 }
                 if (!hasSkill)
                 {
-                    skillPower.Add(ability, null);
+                    skillPower[ability] = null;
                 }
             }
             return skillPower[ability];

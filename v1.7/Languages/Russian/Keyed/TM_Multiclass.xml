@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaxClassesPerPawn>Макс. классов на пешку (лимит мультикласса):</TM_MaxClassesPerPawn>
+  <TM_MaxClassesPerPawnDesc>Максимальное число магических и боевых классов, которые может пробудить одна пешка (1 = только один класс; по умолчанию: 2, макс.: 6). Дополнительные классы открываются ритуалом на Магическом круге (со ступени Адепта или 10-го уровня) либо междоменными Камнями прозрения.</TM_MaxClassesPerPawnDesc>
+  <TM_Multiclass_GemSameDomainHint>{0} уже пробудил(а) этот путь. Проведите ритуал пробуждения мультикласса на Магическом круге, чтобы освоить дополнительный класс.</TM_Multiclass_GemSameDomainHint>
+  <TM_Multiclass_GemAwakenedHint>{0} пробудил(а) черту «{1}»! Прочитайте подходящую книгу класса или проведите ритуал на Магическом круге, чтобы открыть дополнительный класс.</TM_Multiclass_GemAwakenedHint>
+  <TM_Multiclass_LimitReachedMsg>{0} уже достиг(ла) лимита мультикласса ({1}/{2} классов — можно изменить в настройках мода).</TM_Multiclass_LimitReachedMsg>
+  <TM_Multiclass_CircleAtLimit>Пробуждение мультикласса (достигнут лимит: {0}/{1} классов)</TM_Multiclass_CircleAtLimit>
+  <TM_Multiclass_CircleNeedAdept>Пробуждение мультикласса (требуется ступень Адепта в текущем классе)</TM_Multiclass_CircleNeedAdept>
+  <TM_Multiclass_CircleNeedLevel10>Пробуждение мультикласса (требуется {0}-й уровень магии или боя, текущий: {1})</TM_Multiclass_CircleNeedLevel10>
+  <TM_Multiclass_CircleNeedBook>Пробуждение мультикласса (положите неизученную книгу/свиток класса + {0} необработанного магицита у круга)</TM_Multiclass_CircleNeedBook>
+  <TM_Multiclass_CircleOption>Пробуждение мультикласса: {0} ({1})</TM_Multiclass_CircleOption>
+  <TM_Multiclass_MissingMagicyte>нужно {0}/{1} необработанного магицита рядом с кругом</TM_Multiclass_MissingMagicyte>
+  <TM_Multiclass_AwakenedMsg>{0} пробудил(а) дополнительный класс через Магический круг: {1}!</TM_Multiclass_AwakenedMsg>
+  <TM_Multiclass_AscensionCapHint>Лимит Вознесения мультикласса: активно 1 высшее Вознесение; вторичные дисциплины развиваются до ступени Мастера.</TM_Multiclass_AscensionCapHint>
+</LanguageData>

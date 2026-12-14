@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowClassEvent.label>魔法クラスへの覚醒</TM_BestowClassEvent.label>
+  <TM_BestowMagicEvent.label>魔法の才を授与した</TM_BestowMagicEvent.label>
+  <TM_KilledFighter.label>戦士を殺害した</TM_KilledFighter.label>
+  <TM_KilledHumanlike.label>人を殺害した</TM_KilledHumanlike.label>
+  <TM_KilledMage.label>メイジを殺害した</TM_KilledMage.label>
+  <TM_OffensiveMagic.label>攻撃的または粗野な魔法の行使</TM_OffensiveMagic.label>
+  <TM_SeverMagicEvent.label>メイジから魔力を断ち切った</TM_SeverMagicEvent.label>
+  <TM_UsedMagic.label>魔法アビリティを使用した</TM_UsedMagic.label>
+  <TM_UsedManeuver.label>武術アビリティを使用した</TM_UsedManeuver.label>
+</LanguageData>

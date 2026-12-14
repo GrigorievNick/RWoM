@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MageHunters.label>мисливці на магів</TM_MageHunters.label>
+  <TM_MageHunters.description>Мисливці навчені битися із заклиначами. Авангард у латах тримає стрій, ловці в легких шкіряних обладунках переслідують здобич, а фахівці з придушення заважають магам чаклувати.</TM_MageHunters.description>
+  <TM_MageHunters.pawnSingular>мисливець на магів</TM_MageHunters.pawnSingular>
+  <TM_MageHunters.pawnsPlural>мисливці на магів</TM_MageHunters.pawnsPlural>
+  <TM_MageHunters.leaderTitle>маршал полювання</TM_MageHunters.leaderTitle>
+</LanguageData>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxIntensity>Intensidad de efectos visuales y brillo de hechizos:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Controla el brillo y la opacidad de las composiciones visuales de hechizos, el resplandor de doble pasada, los círculos de canalización y los suelos de santuario. El valor predeterminado (85%) mantiene una claridad táctica nítida sin fatiga visual.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>Mostrar círculos rúnicos 2.5D de preparación e indicador sutil de objetivo</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Dibuja un círculo rúnico en perspectiva frente a las manos del lanzador durante la preparación, junto con una retícula discreta en el punto de impacto y un icono en miniatura que indica dónde y qué hechizo va a caer.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Mostrar suelos de santuario bajo personajes y resplandor corporal de avatar</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Renderiza círculos sagrados, armónicos y rituales bajo muros y personajes (cola 2900), así como luminiscencia en la silueta de liches, espíritus y magos ascendidos.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Mostrar indicadores de rango, coste de recursos y segundos de enfriamiento en botones</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Añade detalles discretos de escuela/dominio en las esquinas, marcas de rango I-III, insignias de coste de recurso arriba a la derecha (en rojo si es insuficiente) y temporizadores numéricos exactos de enfriamiento en los botones de habilidad.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Activar reacciones elementales cruzadas (Choque térmico, Conducción, Eclipse, Fractura carmesí, Fuego salvaje)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>Los impactos consecutivos de escuelas complementarias en un margen de 7 s activan reacciones tácticas combinadas con un enfriamiento interno de 2 s por objetivo.</TM_EnableElementalReactionsDesc>
+  <TM_VfxPreview_Title>▶ Vista previa:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Vista previa en tiempo real de las capas visuales, el indicador de preparación y el escalado por rango de esta habilidad</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Rango:</TM_VfxPreview_Rank>
+  <TM_VisualAspect_Header>Aspecto visual elemental (paleta VFX)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>Predeterminado de la escuela</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0} debe haber despertado a la magia para sintonizar un pergamino de aspecto visual.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0} ya ha desbloqueado el aspecto visual {1}.</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>¡{0} ha desbloqueado el aspecto visual {1}! Puedes cambiar la paleta de efectos en cualquier momento desde el grimorio.</TM_AspectScroll_Learned>
+  <TM_Reaction_Melt>¡Choque térmico!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>¡Conducción!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>¡Eclipse!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>¡Fractura carmesí!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>¡Fuego salvaje!</TM_Reaction_Wildfire>
+  <TM_Primer_Fire>Fuego</TM_Primer_Fire>
+  <TM_Primer_Ice>Escarcha</TM_Primer_Ice>
+  <TM_Primer_Lightning>Tormenta</TM_Primer_Lightning>
+  <TM_Primer_Holy>Luz</TM_Primer_Holy>
+  <TM_Primer_Shadow>Sombra</TM_Primer_Shadow>
+  <TM_Primer_Blood>Sangre</TM_Primer_Blood>
+  <TM_Primer_Nature>Naturaleza</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>No faltan piezas estructurales que restaurar</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>Mostrar alerta «Progresión del grimorio lista» (puntos sin gastar y pruebas)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Muestra una alerta a la derecha de la interfaz cuando algún colono tiene 4 o más puntos de habilidad del grimorio sin gastar o una prueba de etapa completada. Desmárcala en colonias avanzadas con muchos magos de nivel alto.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Mostrar alertas de estado crítico de gólem, déficit de maná de no muertos y carga de portal</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Activa o desactiva las alertas a la derecha de la interfaz para gólems gravemente dañados o agotados, déficit de maná de no muertos de nigromante y carga baja del portal arcano.</TM_ShowTacticalStatusAlertsDesc>
+</LanguageData>

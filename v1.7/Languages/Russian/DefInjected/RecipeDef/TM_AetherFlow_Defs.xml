@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>изготовить снаряды некро-миазмы x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>Собрать 2 миномётных снаряда некро-миазмы из стали и 1 кристалла некро-миазмы.</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>Изготавливает снаряды некро-миазмы.</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>изготовить ЭМИ-снаряды дикого эфира x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>Собрать 2 штормовых ЭМИ-снаряда дикого эфира из стали и 1 кристалла дикого эфира.</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>Изготавливает снаряды дикого эфира.</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>изготовить очищающие снаряды Анимы x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>Собрать 2 очищающих снаряда Анимы из стали и 1 кристалла благодати Анимы.</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>Изготавливает очищающие снаряды Анимы.</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>изготовить снаряды ужаса Пустоты x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>Собрать 2 снаряда ужаса Пустоты из стали и 1 кристалла пелены Пустоты.</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>Изготавливает снаряды Пустоты.</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>нейтрализовать некро- и Анима-кристалл (x2 чистых)</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>Соединить 1 кристалл некро-миазмы и 1 кристалл благодати Анимы: противоположные примеси взаимно гасят друг друга, оставляя 2 чистых манакристалла.</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>Нейтрализует противоположные кристаллы.</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>нейтрализовать дикий и пустотный кристалл (x2 чистых)</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>Соединить 1 кристалл дикого эфира и 1 кристалл пелены Пустоты, взаимно гася хаотический всплеск и давление Пустоты в 2 чистых манакристалла.</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>Нейтрализует дикий и пустотный кристаллы.</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>перегнать 3 примесных кристалла в чистый манакристалл</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>Очистить любые 3 примесных кристалла (например, шлак дикого эфира из выхлопа Мана-Тигля) в 1 чистый манакристалл.</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>Перегоняет примесные кристаллы в чистую ману.</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

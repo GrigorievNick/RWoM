@@ -4,7 +4,7 @@
     <defName>TM_PsionicKineticCrucible</defName>
     <label>Kinetic crucible</label>
     <description>Channel for 16 seconds. Four kinetic pulses strike up to three enemies and a shared 60-point barrier guards up to three allies. Costs 60% psi energy and 30% stamina.</description>
-    <uiIconPath>UI/psionicstorm</uiIconPath>
+    <uiIconPath>UI/tm_psionickineticcrucible</uiIconPath>
     <abilityClass>TorannMagic.ClassProgression.PsionicCrucibleAbility</abilityClass>
     <staminaCost>0.30</staminaCost>
     <requiredHediff>TM_PsionicHD</requiredHediff>

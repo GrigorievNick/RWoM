@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPersonaHunt>{0}を狩る</TM_SpiritPersonaHunt>
+  <TM_SpiritPersonaSkillTip>肉体を持たない霊体状態。{0}: {1} − {2} → {3}。</TM_SpiritPersonaSkillTip>
+</LanguageData>

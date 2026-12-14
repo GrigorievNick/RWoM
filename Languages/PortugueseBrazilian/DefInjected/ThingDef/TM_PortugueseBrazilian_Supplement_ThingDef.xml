@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BookOfArcanist.comps.1.useLabel>Ler</BookOfArcanist.comps.1.useLabel>
+  <BookOfBard.comps.1.useLabel>Ler</BookOfBard.comps.1.useLabel>
+  <BookOfBladedancer.comps.1.useLabel>Ler</BookOfBladedancer.comps.1.useLabel>
+  <BookOfDruid.comps.1.useLabel>Ler</BookOfDruid.comps.1.useLabel>
+  <BookOfGladiator.comps.1.useLabel>Ler</BookOfGladiator.comps.1.useLabel>
+  <BookOfHeartOfFrost.comps.1.useLabel>Ler</BookOfHeartOfFrost.comps.1.useLabel>
+  <BookOfInnerFire.comps.1.useLabel>Ler</BookOfInnerFire.comps.1.useLabel>
+  <BookOfNecromancer.comps.1.useLabel>Ler</BookOfNecromancer.comps.1.useLabel>
+  <BookOfPriest.comps.1.useLabel>Ler</BookOfPriest.comps.1.useLabel>
+  <BookOfQuestion.comps.1.useLabel>Ler</BookOfQuestion.comps.1.useLabel>
+  <BookOfRanger.comps.1.useLabel>Ler</BookOfRanger.comps.1.useLabel>
+  <BookOfSniper.comps.1.useLabel>Ler</BookOfSniper.comps.1.useLabel>
+  <BookOfStormBorn.comps.1.useLabel>Ler</BookOfStormBorn.comps.1.useLabel>
+  <BookOfSummoner.comps.1.useLabel>Ler</BookOfSummoner.comps.1.useLabel>
+  <BookOfValiant.comps.1.useLabel>Ler</BookOfValiant.comps.1.useLabel>
+  <GemstoneOfInsight_Magic.comps.1.useLabel>Usar</GemstoneOfInsight_Magic.comps.1.useLabel>
+  <GemstoneOfInsight_Might.comps.1.useLabel>Usar</GemstoneOfInsight_Might.comps.1.useLabel>
+  <Gun_Mark-IV.verbs.0.label>Sistema de armas Mark-IV</Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.verbs.0.label>Sistema de armas Mark-IV</Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label>Sistema de armas Mark-IV</Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>Sistema de armas Mark-IV</Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+  <Launcher_DefensePylon.verbs.0.label>ponto de foco de energia</Launcher_DefensePylon.verbs.0.label>
+  <Launcher_DefensePylon_I.verbs.0.label>ponto de foco de energia</Launcher_DefensePylon_I.verbs.0.label>
+  <Launcher_DefensePylon_II.verbs.0.label>ponto de foco de energia</Launcher_DefensePylon_II.verbs.0.label>
+  <Launcher_DefensePylon_III.verbs.0.label>ponto de foco de energia</Launcher_DefensePylon_III.verbs.0.label>
+  <Mote_Arcane.label>partícula</Mote_Arcane.label>
+  <Mote_ArcaneDaggers.label>partícula</Mote_ArcaneDaggers.label>
+  <Mote_Barrier.label>partícula</Mote_Barrier.label>
+  <Mote_BloodSquirt.label>partícula</Mote_BloodSquirt.label>
+  <Mote_Bolt.label>partícula</Mote_Bolt.label>
+  <Mote_CrossStrike.label>partícula</Mote_CrossStrike.label>
+  <Mote_Disease.label>partícula</Mote_Disease.label>
+  <Mote_DiseaseExplosion.label>partícula</Mote_DiseaseExplosion.label>
+  <Mote_Enchanting.label>partícula</Mote_Enchanting.label>
+  <Mote_Exclamation.label>partícula</Mote_Exclamation.label>
+  <Mote_Flame.label>partícula</Mote_Flame.label>
+  <Mote_ManaPuff.label>partícula</Mote_ManaPuff.label>
+  <Mote_MultiStrike.label>partícula</Mote_MultiStrike.label>
+  <Mote_Note.label>partícula</Mote_Note.label>
+  <Mote_Poison.label>partícula</Mote_Poison.label>
+  <Mote_PowerBeamBlue.label>partícula</Mote_PowerBeamBlue.label>
+  <Mote_PowerBeamGold.label>partícula</Mote_PowerBeamGold.label>
+  <Mote_Regen.label>partícula</Mote_Regen.label>
+  <Mote_ScreamMote.label>partícula</Mote_ScreamMote.label>
+  <Mote_Siphon.label>partícula</Mote_Siphon.label>
+  <Mote_Twinkle.label>partícula</Mote_Twinkle.label>
+  <Projectile_BlazingEnergy.label>energia ardente</Projectile_BlazingEnergy.label>
+  <Seer_FireRing.verbs.0.label>Anel de poder de fogo</Seer_FireRing.verbs.0.label>
+  <Seer_IceRing.verbs.0.label>Anel de poder de gelo</Seer_IceRing.verbs.0.label>
+  <Seer_LightningRing.verbs.0.label>Anel de poder de raio</Seer_LightningRing.verbs.0.label>
+  <SkillOf_FightersFocus.comps.1.useLabel>Ler</SkillOf_FightersFocus.comps.1.useLabel>
+  <SkillOf_GearRepair.comps.1.useLabel>Ler</SkillOf_GearRepair.comps.1.useLabel>
+  <SkillOf_HeavyBlow.comps.1.useLabel>Ler</SkillOf_HeavyBlow.comps.1.useLabel>
+  <SkillOf_InnerHealing.comps.1.useLabel>Ler</SkillOf_InnerHealing.comps.1.useLabel>
+  <SkillOf_Sprint.comps.1.useLabel>Ler</SkillOf_Sprint.comps.1.useLabel>
+  <SkillOf_StrongBack.comps.1.useLabel>Ler</SkillOf_StrongBack.comps.1.useLabel>
+  <SkillOf_ThickSkin.comps.1.useLabel>Ler</SkillOf_ThickSkin.comps.1.useLabel>
+  <SpellOf_BattleHymn.comps.1.useLabel>Ler</SpellOf_BattleHymn.comps.1.useLabel>
+  <SpellOf_Blink.comps.1.useLabel>Ler</SpellOf_Blink.comps.1.useLabel>
+  <SpellOf_Blizzard.comps.1.useLabel>Ler</SpellOf_Blizzard.comps.1.useLabel>
+  <SpellOf_CauterizeWound.comps.1.useLabel>Ler</SpellOf_CauterizeWound.comps.1.useLabel>
+  <SpellOf_ChargeBattery.comps.1.useLabel>Ler</SpellOf_ChargeBattery.comps.1.useLabel>
+  <SpellOf_Cooler.comps.1.useLabel>Ler</SpellOf_Cooler.comps.1.useLabel>
+  <SpellOf_DryGround.comps.1.useLabel>Ler</SpellOf_DryGround.comps.1.useLabel>
+  <SpellOf_EMP.comps.1.useLabel>Ler</SpellOf_EMP.comps.1.useLabel>
+  <SpellOf_Extinguish.comps.1.useLabel>Ler</SpellOf_Extinguish.comps.1.useLabel>
+  <SpellOf_EyeOfTheStorm.comps.1.useLabel>Ler</SpellOf_EyeOfTheStorm.comps.1.useLabel>
+  <SpellOf_FertileLands.comps.1.useLabel>Ler</SpellOf_FertileLands.comps.1.useLabel>
+  <SpellOf_Firestorm.comps.1.useLabel>Ler</SpellOf_Firestorm.comps.1.useLabel>
+  <SpellOf_FoldReality.comps.1.useLabel>Ler</SpellOf_FoldReality.comps.1.useLabel>
+  <SpellOf_Heal.comps.1.useLabel>Ler</SpellOf_Heal.comps.1.useLabel>
+  <SpellOf_Heater.comps.1.useLabel>Ler</SpellOf_Heater.comps.1.useLabel>
+  <SpellOf_HolyWrath.comps.1.useLabel>Ler</SpellOf_HolyWrath.comps.1.useLabel>
+  <SpellOf_LichForm.comps.1.useLabel>Ler</SpellOf_LichForm.comps.1.useLabel>
+  <SpellOf_ManaShield.comps.1.useLabel>Ler</SpellOf_ManaShield.comps.1.useLabel>
+  <SpellOf_PowerNode.comps.1.useLabel>Ler</SpellOf_PowerNode.comps.1.useLabel>
+  <SpellOf_Rain.comps.1.useLabel>Ler</SpellOf_Rain.comps.1.useLabel>
+  <SpellOf_RegrowLimb.comps.1.useLabel>Ler</SpellOf_RegrowLimb.comps.1.useLabel>
+  <SpellOf_Resurrection.comps.1.useLabel>Ler</SpellOf_Resurrection.comps.1.useLabel>
+  <SpellOf_SiphonMana.comps.1.useLabel>Ler</SpellOf_SiphonMana.comps.1.useLabel>
+  <SpellOf_SmokeCloud.comps.1.useLabel>Ler</SpellOf_SmokeCloud.comps.1.useLabel>
+  <SpellOf_SpellMending.comps.1.useLabel>Ler</SpellOf_SpellMending.comps.1.useLabel>
+  <SpellOf_SummonMinion.comps.1.useLabel>Ler</SpellOf_SummonMinion.comps.1.useLabel>
+  <SpellOf_SummonPoppi.comps.1.useLabel>Ler</SpellOf_SummonPoppi.comps.1.useLabel>
+  <SpellOf_Sunlight.comps.1.useLabel>Ler</SpellOf_Sunlight.comps.1.useLabel>
+  <SpellOf_Teleport.comps.1.useLabel>Ler</SpellOf_Teleport.comps.1.useLabel>
+  <SpellOf_TransferMana.comps.1.useLabel>Ler</SpellOf_TransferMana.comps.1.useLabel>
+  <SpellOf_WetGround.comps.1.useLabel>Ler</SpellOf_WetGround.comps.1.useLabel>
+  <TM_AcademySeal.description>Uma porta protegida por selos. Designe um colono para decifrar seu selo antes de entrar. O trabalho é salvo se interrompido. A porta e as paredes protegidas ao redor não podem ser destruídas. O conteúdo atrás dela não é reposto.</TM_AcademySeal.description>
+  <TM_AcademySeal.label>porta selada da academia</TM_AcademySeal.label>
+  <TM_AcademyWardWall.description>Uma parede estrutural protegida pelos selos da academia. Seu encantamento impede demolição e danos. Explore através das portas seladas.</TM_AcademyWardWall.description>
+  <TM_AcademyWardWall.label>parede protegida da academia</TM_AcademyWardWall.label>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>Usar {0_label}</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.li.useLabel>Usar fragmento de extração</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_OrbOfEternal.li.useLabel>Ativar Orbe do Eterno</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_BlazingPowerStaff.verbs.0.label>Cajado da força ardente</TM_BlazingPowerStaff.verbs.0.label>
+  <TM_CombatManual.description>Um manual que descreve diversas técnicas de combate.</TM_CombatManual.description>
+  <TM_CombatManual.label>manual de combate</TM_CombatManual.label>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>Fenda</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_Decimation.li.enchantedAction.actionLabel>Ruptura</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_DefenderStaff.verbs.0.label>Cajado do protetor</TM_DefenderStaff.verbs.0.label>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>Veneno</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.li.enchantedAction.actionLabel>Veneno</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonR.meatLabel>carne demoníaca</TM_DemonR.meatLabel>
+  <TM_DemonR.race.meatLabel>carne demoníaca</TM_DemonR.race.meatLabel>
+  <TM_Dire_WolfR.meatLabel>carne de lobo</TM_Dire_WolfR.meatLabel>
+  <TM_Dire_WolfR.race.meatLabel>carne de lobo</TM_Dire_WolfR.race.meatLabel>
+  <TM_DiscipleHood.description>Adornado com símbolos e sigilos de profundo significado no caminho escolhido pelo discípulo, este capuz torna-se uma tela de arte sagrada. Cada costura conta a história de provações enfrentadas, sabedoria conquistada e da jornada contínua rumo a um plano superior de compreensão. O capuz serve não só como cobertura física, mas também como barreira metafísica, protegendo o discípulo de distrações e influências mundanas.
+
+O Capuz do Discípulo é encantado e concede benefícios adicionais a magos e guerreiros treinados:
+Energia máx.: +25%
+Regeneração de energia: +5%
+Custos de energia: -5%
+Ganho de XP de classe: +10%
+Resistência arcana: +15%</TM_DiscipleHood.description>
+  <TM_DiscipleHood.label>Capuz do Discípulo</TM_DiscipleHood.label>
+  <TM_DiscipleRobe.description>O uniforme de um discípulo fervoroso — este traje é composto por diversos bolsos, bolsas e tiras projetados para permitir que o discípulo esteja preparado para qualquer situação. Quem veste o manto do discípulo valoriza proteção e adaptabilidade.
+	
+Os mantos do discípulo são encantados e concedem benefícios adicionais a magos e guerreiros treinados:
+Energia máx.: +20%
+Regeneração de energia: +5%
+Custos de energia: -5%
+Ganho de XP de classe: +10%
+Resistência arcana: +30%</TM_DiscipleRobe.description>
+  <TM_DiscipleRobe.label>Manto do Discípulo</TM_DiscipleRobe.label>
+  <TM_DragonSlayer.description>Esta obra-prima de maestria artesanal e resiliência é uma sinfonia de placas sobrepostas com precisão sobre uma malha blindada que oferece proteção incomparável. Rebites reluzentes e bordas dentadas traçam um padrão que lembra chamas etéreas envolvendo um guerreiro destemido. Forjada no crisol do perigo, a armadura Matador de Dragões é um símbolo de desafio contra tiranos escamosos que escurecem os céus e abominações mecânicas que devastam a terra. Infundida com energias encantadas, a armadura irradia poder mágico como uma luz guia — garantindo que este guerreiro sairá vitorioso em meio ao fogo e às presas.
+
+A Armadura Matador de Dragões é encantada e concede benefícios adicionais a magos e guerreiros treinados:
+Energia máx.: +30
+Regeneração de energia: +20%
+Recarga de habilidades: -20%
+Custos de energia: -20%
+Resistência arcana: +30%
+Dano de habilidades: +30%</TM_DragonSlayer.description>
+  <TM_DragonSlayer.label>Armadura Matador de Dragões</TM_DragonSlayer.label>
+  <TM_Earth_ElementalR.meatLabel>pó elemental</TM_Earth_ElementalR.meatLabel>
+  <TM_Earth_ElementalR.race.meatLabel>pó elemental</TM_Earth_ElementalR.race.meatLabel>
+  <TM_ElephantBow.verbs.0.label>Arco de marfim</TM_ElephantBow.verbs.0.label>
+  <TM_FireWand.verbs.0.label>Varinha de fogo</TM_FireWand.verbs.0.label>
+  <TM_Fire_ElementalR.meatLabel>pó elemental</TM_Fire_ElementalR.meatLabel>
+  <TM_Fire_ElementalR.race.meatLabel>pó elemental</TM_Fire_ElementalR.race.meatLabel>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>Conceder poder</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>Conceder poder</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GreaterEarth_ElementalR.meatLabel>pó elemental</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_GreaterEarth_ElementalR.race.meatLabel>pó elemental</TM_GreaterEarth_ElementalR.race.meatLabel>
+  <TM_GreaterFire_ElementalR.meatLabel>pó elemental</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.race.meatLabel>pó elemental</TM_GreaterFire_ElementalR.race.meatLabel>
+  <TM_GreaterMinionR.meatLabel>carne misteriosa</TM_GreaterMinionR.meatLabel>
+  <TM_GreaterMinionR.race.meatLabel>carne misteriosa</TM_GreaterMinionR.race.meatLabel>
+  <TM_GreaterWind_ElementalR.meatLabel>pó elemental</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_GreaterWind_ElementalR.race.meatLabel>pó elemental</TM_GreaterWind_ElementalR.race.meatLabel>
+  <TM_Greater_SentinelR.meatLabel>carne pétrea</TM_Greater_SentinelR.meatLabel>
+  <TM_Greater_SentinelR.race.meatLabel>carne pétrea</TM_Greater_SentinelR.race.meatLabel>
+  <TM_Grimoire.description>Um livro que desvenda os mistérios da magia. Esses volumes ajudam o leitor a dominar poderes arcanos.</TM_Grimoire.description>
+  <TM_Grimoire.label>grimório</TM_Grimoire.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>projétil sombrio</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>flor de fogo</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>flor de gelo</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>energia ardente</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+  <TM_HoodOfProtection.description>Um capuz simples que aumenta a proteção, tanto mágica quanto mundana. O método de infundir encantamentos no tecido antes de tecer o capuz proporciona resultados superiores de encantamento.
+
+O Capuz da Proteção é encantado e concede benefícios adicionais a magos e guerreiros treinados:
+Resistência arcana: +10%</TM_HoodOfProtection.description>
+  <TM_HoodOfProtection.label>Capuz da Proteção</TM_HoodOfProtection.label>
+  <TM_IceWand.verbs.0.label>Varinha de gelo</TM_IceWand.verbs.0.label>
+  <TM_LesserDemonR.meatLabel>carne demoníaca</TM_LesserDemonR.meatLabel>
+  <TM_LesserDemonR.race.meatLabel>carne demoníaca</TM_LesserDemonR.race.meatLabel>
+  <TM_LesserEarth_ElementalR.meatLabel>pó elemental</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_LesserEarth_ElementalR.race.meatLabel>pó elemental</TM_LesserEarth_ElementalR.race.meatLabel>
+  <TM_LesserFire_ElementalR.meatLabel>pó elemental</TM_LesserFire_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.race.meatLabel>pó elemental</TM_LesserFire_ElementalR.race.meatLabel>
+  <TM_LesserWind_ElementalR.meatLabel>pó elemental</TM_LesserWind_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.race.meatLabel>pó elemental</TM_LesserWind_ElementalR.race.meatLabel>
+  <TM_Lesser_SentinelR.meatLabel>carne pétrea</TM_Lesser_SentinelR.meatLabel>
+  <TM_Lesser_SentinelR.race.meatLabel>carne pétrea</TM_Lesser_SentinelR.race.meatLabel>
+  <TM_LightningWand.verbs.0.label>Varinha de raio</TM_LightningWand.verbs.0.label>
+  <TM_MageTowerEntrance.description>Uma passagem protegida entre os andares da torre. Use-a para viajar ou enviar suprimentos. Não pode ser desmontada.</TM_MageTowerEntrance.description>
+  <TM_MageTowerEntrance.label>entrada da torre do mago</TM_MageTowerEntrance.label>
+  <TM_MageTowerExit.description>A passagem de retorno ao andar anterior ou ao pátio. Use o menu de viagem para levar pessoas e suprimentos com você.</TM_MageTowerExit.description>
+  <TM_MageTowerExit.label>escadaria de retorno</TM_MageTowerExit.label>
+  <TM_MageTowerLibraryStair.description>Uma passagem protegida entre os andares da torre. Use-a para viajar ou enviar suprimentos. Não pode ser desmontada.</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerLibraryStair.label>escadaria selada da biblioteca</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerServiceStair.description>O arquivo revela uma passagem para as cozinhas. Dois servos de pedra hostis ainda guardam o andar de serviço. Prepare seu grupo antes de entrar; a passagem de retorno permanece aberta.</TM_MageTowerServiceStair.description>
+  <TM_MageTowerServiceStair.label>escadaria de serviço</TM_MageTowerServiceStair.label>
+  <TM_MantleOfProtection.description>Um manto amplo em forma de capa usado sobre outras roupas, oferecendo proteção adicional contra intempéries e outros perigos. O Manto da Proteção é magicamente infundido com runas protetoras para reforçar sua defesa. O método de infundir gemas arcanas no tecido durante a confecção garante uma eficácia de encantamento incomparável.
+	
+Este manto é encantado e concede benefícios adicionais a magos treinados:
+Ganho de XP de classe: +20%
+Resistência arcana: +30%</TM_MantleOfProtection.description>
+  <TM_MantleOfProtection.label>Manto da Proteção</TM_MantleOfProtection.label>
+  <TM_MinionR.meatLabel>carne misteriosa</TM_MinionR.meatLabel>
+  <TM_MinionR.race.meatLabel>carne misteriosa</TM_MinionR.race.meatLabel>
+  <TM_Necromancer_Body.description>Este traje sombrio e místico é confeccionado com uma elegância macabra, combinando motivos ósseos e encantamentos sombrios para oferecer proteção e servir de conduto aos poderes profanos do necromante. A Mortalha do Ceifador de Almas é prova da maestria do necromante sobre as forças da morte, envolvendo-o em uma aura de poder sinistro enquanto manipula o próprio tecido da vida e do além. Embora possa ser usada por qualquer pessoa, suas propriedades únicas aprimoram o controle do necromante sobre os mortos-vivos.
+	
+Necromantes obtêm poder adicional do simbolismo desta veste sombria:
+Energia máx.: +40
+Regeneração de energia: +30%
+Poder arcano: +30%
+
+Mortalha dos Mortos-Vivos: reduz os custos de manutenção de mortos-vivos em 30% para este necromante e aumenta o movimento e o poder de ataque em 15% para os mortos-vivos próximos</TM_Necromancer_Body.description>
+  <TM_Necromancer_Body.label>Mortalha do Ceifador de Almas</TM_Necromancer_Body.label>
+  <TM_Necromancer_Hood.description>Esta peça sinistra é tecida com panos sombrios e imbuída de encantamentos obscuros, ocultando o semblante do necromante sob uma máscara de tecido e osso. O Capuz do Ceifador de Almas serve não apenas como acessório prático contra olhares indiscretos, mas também como manifestação simbólica da comunhão do necromante com os reinos além da vida. Sua aura inquietante e visual sinistro fazem dele um adorno digno de quem domina os mortos-vivos e trilha as artes necromânticas.
+
+Necromantes obtêm poder adicional do simbolismo deste item:
+Energia máx.: +20
+Regeneração de energia: +5%
+
+Mortalha dos Mortos-Vivos: reduz os custos de manutenção de mortos-vivos em 20% para este necromante e aumenta o movimento e o poder de ataque em 10% para os mortos-vivos próximos</TM_Necromancer_Hood.description>
+  <TM_Necromancer_Hood.label>Capuz do Ceifador de Almas</TM_Necromancer_Hood.label>
+  <TM_Necromancer_Mask.description>Trabalhada com uma elegância inquietante, esta máscara desconcertante combina materiais escuros e símbolos arcanos, ocultando o rosto do necromante atrás de uma fachada assombrosa. Sua aura espectral e visual sinistro fazem dela um adorno digno de quem domina as forças da morte-viva e trilha os caminhos das artes necromânticas.
+
+Necromantes obtêm poder adicional do simbolismo deste item:
+Energia máx.: +10
+Regeneração de energia: +5%
+
+Mortalha dos Mortos-Vivos: reduz os custos de manutenção de mortos-vivos em 10% para este necromante e aumenta o movimento e o poder de ataque em 5% para os mortos-vivos próximos</TM_Necromancer_Mask.description>
+  <TM_Necromancer_Mask.label>Máscara do Ceifador de Almas</TM_Necromancer_Mask.label>
+  <TM_PistolSpec_Base0.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base0.verbs.0.label>
+  <TM_PistolSpec_Base1.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base1.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base10.verbs.0.label>
+  <TM_PistolSpec_Base10.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base11.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base11.verbs.0.label>
+  <TM_PistolSpec_Base11.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base12.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base12.verbs.0.label>
+  <TM_PistolSpec_Base12.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base13.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base13.verbs.0.label>
+  <TM_PistolSpec_Base13.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base14.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base14.verbs.0.label>
+  <TM_PistolSpec_Base14.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base15.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base15.verbs.0.label>
+  <TM_PistolSpec_Base15.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base16.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base16.verbs.0.label>
+  <TM_PistolSpec_Base16.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base17.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base17.verbs.0.label>
+  <TM_PistolSpec_Base17.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base18.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base18.verbs.0.label>
+  <TM_PistolSpec_Base18.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base19.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base19.verbs.0.label>
+  <TM_PistolSpec_Base19.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base2.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base2.verbs.0.label>
+  <TM_PistolSpec_Base2.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base3.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base3.verbs.0.label>
+  <TM_PistolSpec_Base3.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base4.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base4.verbs.0.label>
+  <TM_PistolSpec_Base4.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base5.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base5.verbs.0.label>
+  <TM_PistolSpec_Base5.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base6.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base6.verbs.0.label>
+  <TM_PistolSpec_Base6.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base7.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base7.verbs.0.label>
+  <TM_PistolSpec_Base7.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base8.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base8.verbs.0.label>
+  <TM_PistolSpec_Base8.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_PistolSpec_Base9.verbs.0.label>arma de especialista em pistola</TM_PistolSpec_Base9.verbs.0.label>
+  <TM_PistolSpec_Base9.verbs.Verb_Shoot.label>arma de especialista em pistola</TM_PistolSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base0.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base0.verbs.0.label>
+  <TM_RifleSpec_Base1.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base1.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base10.verbs.0.label>
+  <TM_RifleSpec_Base10.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base11.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base11.verbs.0.label>
+  <TM_RifleSpec_Base11.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base12.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base12.verbs.0.label>
+  <TM_RifleSpec_Base12.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base13.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base13.verbs.0.label>
+  <TM_RifleSpec_Base13.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base14.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base14.verbs.0.label>
+  <TM_RifleSpec_Base14.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base15.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base15.verbs.0.label>
+  <TM_RifleSpec_Base15.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base16.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base16.verbs.0.label>
+  <TM_RifleSpec_Base16.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base17.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base17.verbs.0.label>
+  <TM_RifleSpec_Base17.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base18.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base18.verbs.0.label>
+  <TM_RifleSpec_Base18.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base19.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base19.verbs.0.label>
+  <TM_RifleSpec_Base19.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base2.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base2.verbs.0.label>
+  <TM_RifleSpec_Base2.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base3.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base3.verbs.0.label>
+  <TM_RifleSpec_Base3.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base4.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base4.verbs.0.label>
+  <TM_RifleSpec_Base4.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base5.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base5.verbs.0.label>
+  <TM_RifleSpec_Base5.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base6.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base6.verbs.0.label>
+  <TM_RifleSpec_Base6.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base7.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base7.verbs.0.label>
+  <TM_RifleSpec_Base7.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base8.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base8.verbs.0.label>
+  <TM_RifleSpec_Base8.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_RifleSpec_Base9.verbs.0.label>arma de especialista em fuzil</TM_RifleSpec_Base9.verbs.0.label>
+  <TM_RifleSpec_Base9.verbs.Verb_Shoot.label>arma de especialista em fuzil</TM_RifleSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>Celeridade</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>Rapidez</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_SagesMask.description>Esta máscara é uma fusão cativante de mistério e sabedoria, meticulosamente trabalhada para velar o semblante do usuário. Linhas delicadas estão gravadas na superfície da máscara, retratando uma dança intrincada de símbolos ancestrais e traços rítmicos que formam uma face de sabedoria e poder. Máscaras dessa natureza destinam-se a atenuar os sentidos físicos do usuário, concedendo-lhe maior concentração e foco.
+
+A Máscara da Serenidade é encantada e concede benefícios adicionais a magos e guerreiros treinados:
+Custos de energia: -10%
+Regeneração de energia: +10%
+Ganho de XP de classe: +10%
+Poder arcano: +10%</TM_SagesMask.description>
+  <TM_SagesMask.label>Máscara da Serenidade</TM_SagesMask.label>
+  <TM_SentinelR.meatLabel>carne pétrea</TM_SentinelR.meatLabel>
+  <TM_SentinelR.race.meatLabel>carne pétrea</TM_SentinelR.race.meatLabel>
+  <TM_ShotgunSpec_Base0.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base0.verbs.0.label>
+  <TM_ShotgunSpec_Base1.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base1.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base10.verbs.0.label>
+  <TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base10.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base11.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base11.verbs.0.label>
+  <TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base11.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base12.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base12.verbs.0.label>
+  <TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base12.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base13.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base13.verbs.0.label>
+  <TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base13.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base14.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base14.verbs.0.label>
+  <TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base14.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base15.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base15.verbs.0.label>
+  <TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base15.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base16.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base16.verbs.0.label>
+  <TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base16.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base17.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base17.verbs.0.label>
+  <TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base17.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base18.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base18.verbs.0.label>
+  <TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base18.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base19.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base19.verbs.0.label>
+  <TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base19.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base2.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base2.verbs.0.label>
+  <TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base2.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base3.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base3.verbs.0.label>
+  <TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base3.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base4.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base4.verbs.0.label>
+  <TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base4.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base5.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base5.verbs.0.label>
+  <TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base5.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base6.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base6.verbs.0.label>
+  <TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base6.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base7.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base7.verbs.0.label>
+  <TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base7.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base8.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base8.verbs.0.label>
+  <TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base8.verbs.Verb_Shoot.label>
+  <TM_ShotgunSpec_Base9.verbs.0.label>arma de especialista em escopeta</TM_ShotgunSpec_Base9.verbs.0.label>
+  <TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>arma de especialista em escopeta</TM_ShotgunSpec_Base9.verbs.Verb_Shoot.label>
+  <TM_SilkGolem.description>Uma massa de pano e fios montada em uma forma semelhante a uma lesma, cujo único traço distinto é seu rosto simpático e expressivo.</TM_SilkGolem.description>
+  <TM_SilkGolem.label>golem de seda</TM_SilkGolem.label>
+  <TM_SilkGolem.tools.0.label>pancada</TM_SilkGolem.tools.0.label>
+  <TM_SilkGolem_Workstation.description>Golens de seda aplicam os princípios básicos da golemancia e são construções simples de pano e seda cuja forma é indefinida, porém maleável. A principal função do golem de seda é a supervisão e tarefas sociais, mas sua forma desprotegida faz dele uma péssima escolha para trabalho pesado ou combate.
+	
+Enquanto adormecido, o golem pode ser modificado ou melhorado. O golem de seda recarrega energia lentamente por conta própria. Este golem leva até 2 segundos para ativar.</TM_SilkGolem_Workstation.description>
+  <TM_SilkGolem_Workstation.label>golem de seda adormecido</TM_SilkGolem_Workstation.label>
+  <TM_SpiritCrow.lifeStages.4.label>corvo espiritual</TM_SpiritCrow.lifeStages.4.label>
+  <TM_StrawGolem.description>Um golem construído a partir de uma mistura de materiais básicos moldados na forma de um humano.</TM_StrawGolem.description>
+  <TM_StrawGolem.label>golem de palha</TM_StrawGolem.label>
+  <TM_StrawGolem.tools.0.label>punho esquerdo</TM_StrawGolem.tools.0.label>
+  <TM_StrawGolem.tools.1.label>punho direito</TM_StrawGolem.tools.1.label>
+  <TM_StrawGolem_Workstation.description>Golens de palha aplicam os princípios básicos da golemancia e são construções simples de madeira e feno moldadas em forma humanoide. Simples e barato, o golem de palha fica à vontade nos campos, sendo capaz de semear novas lavouras. Seu baixo peso e material flexível fazem dele um excelente golem para manter a colônia livre de detritos, mas é extremamente inflamável. O golem de palha aumenta o crescimento das plantas próximas tanto ativo quanto adormecido.
+	
+Enquanto adormecido, o golem pode ser modificado ou melhorado. O golem de palha recarrega energia lentamente por conta própria. Este golem leva até 3 segundos para ativar.</TM_StrawGolem_Workstation.description>
+  <TM_StrawGolem_Workstation.label>golem de palha adormecido</TM_StrawGolem_Workstation.label>
+  <TM_SummonedPawn.meatLabel>carne</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawn.race.meatLabel>carne</TM_SummonedPawn.race.meatLabel>
+  <TM_TechnoWeapon_Base0.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base1.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base3.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base4.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base5.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base6.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base7.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base8.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base9.verbs.0.label>tecnoarma</TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>tecnoarma</TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+  <TM_ThrumBow.verbs.0.label>Arco de trumbo</TM_ThrumBow.verbs.0.label>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>Celeridade</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>Efeito: Agilidade</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_TowerArchive.description>A última carta do antigo guardião repousa sobre um púlpito de pedra. Selecione-o para ler o registro sobrevivente.</TM_TowerArchive.description>
+  <TM_TowerArchive.label>arquivo do guardião</TM_TowerArchive.label>
+  <TM_TowerBurntCatalogue.description>Um catálogo chamuscado entre as estantes arruinadas. Vasculhe-o em busca de um fragmento do selo do arquivo.</TM_TowerBurntCatalogue.description>
+  <TM_TowerBurntCatalogue.label>catálogo chamuscado</TM_TowerBurntCatalogue.label>
+  <TM_TowerDeskClue.description>Anotações desbotadas no escritório do guardião. Vasculhe-as em busca do fragmento final do selo do arquivo.</TM_TowerDeskClue.description>
+  <TM_TowerDeskClue.label>notas de trabalho do guardião</TM_TowerDeskClue.label>
+  <TM_TowerKitchenLedger.description>O registro de um banquete que nunca aconteceu. Derrote os dois servos hostis e depois envie um colono para examiná-lo.</TM_TowerKitchenLedger.description>
+  <TM_TowerKitchenLedger.label>livro de registros do mordomo</TM_TowerKitchenLedger.label>
+  <TM_TowerLamp.description>Um encantamento sobrevivente projeta uma luz suave. Vinculado à alvenaria da torre, não pode ser movido nem desmontado.</TM_TowerLamp.description>
+  <TM_TowerLamp.label>lâmpada arcana da torre</TM_TowerLamp.label>
+  <TM_TowerScatteredNotes.description>Páginas soltas deixadas ao lado das estantes caídas. Vasculhe-as em busca de um fragmento do selo do arquivo.</TM_TowerScatteredNotes.description>
+  <TM_TowerScatteredNotes.label>anotações espalhadas de aprendizes</TM_TowerScatteredNotes.label>
+  <TM_TowerServitor.description>Um servo de pedra desgastado pelo tempo. Sua última ordem foi não deixar ninguém entrar até o banquete começar. Os convidados nunca chegaram, mas a ordem permanece.</TM_TowerServitor.description>
+  <TM_TowerServitor.label>servo de cozinha de pedra</TM_TowerServitor.label>
+  <TM_TowerServitor.tools.0.label>punho de pedra</TM_TowerServitor.tools.0.label>
+  <TM_Undead.description>Um morto reanimado movido por magia sombria.</TM_Undead.description>
+  <TM_Undead.label>morto-vivo</TM_Undead.label>
+  <TM_Undead.tools.0.label>mão esquerda</TM_Undead.tools.0.label>
+  <TM_Undead.tools.1.label>mão direita</TM_Undead.tools.1.label>
+  <TM_Undead.tools.2.label>cabeça</TM_Undead.tools.2.label>
+  <TM_UnfinishedSilkGolem.description>Um golem de seda inacabado.</TM_UnfinishedSilkGolem.description>
+  <TM_UnfinishedSilkGolem.label>golem de seda inacabado</TM_UnfinishedSilkGolem.label>
+  <TM_UnfinishedSilkGolemUpgrade.description>Uma melhoria de golem de seda inacabada.</TM_UnfinishedSilkGolemUpgrade.description>
+  <TM_UnfinishedSilkGolemUpgrade.label>melhoria de golem de seda inacabada</TM_UnfinishedSilkGolemUpgrade.label>
+  <TM_UnfinishedStrawGolem.description>Um golem de palha inacabado.</TM_UnfinishedStrawGolem.description>
+  <TM_UnfinishedStrawGolem.label>golem de palha inacabado</TM_UnfinishedStrawGolem.label>
+  <TM_UnfinishedStrawGolemUpgrade.description>Uma melhoria de golem de palha inacabada.</TM_UnfinishedStrawGolemUpgrade.description>
+  <TM_UnfinishedStrawGolemUpgrade.label>melhoria de golem de palha inacabada</TM_UnfinishedStrawGolemUpgrade.label>
+  <TM_UnfinishedWoodGolem.description>Um golem de madeira inacabado.</TM_UnfinishedWoodGolem.description>
+  <TM_UnfinishedWoodGolem.label>golem de madeira inacabado</TM_UnfinishedWoodGolem.label>
+  <TM_UnfinishedWoodGolemUpgrade.description>Uma melhoria de golem de madeira inacabada.</TM_UnfinishedWoodGolemUpgrade.description>
+  <TM_UnfinishedWoodGolemUpgrade.label>melhoria de golem de madeira inacabada</TM_UnfinishedWoodGolemUpgrade.label>
+  <TM_Wind_ElementalR.meatLabel>pó elemental</TM_Wind_ElementalR.meatLabel>
+  <TM_Wind_ElementalR.race.meatLabel>pó elemental</TM_Wind_ElementalR.race.meatLabel>
+  <TM_WinterStaff.verbs.0.label>Cajado de inverno</TM_WinterStaff.verbs.0.label>
+  <TM_WoodGolem.description>Energia mágica infundida em uma construção de madeira e pedra.</TM_WoodGolem.description>
+  <TM_WoodGolem.label>golem de madeira</TM_WoodGolem.label>
+  <TM_WoodGolem.tools.0.label>força espiritual</TM_WoodGolem.tools.0.label>
+  <TM_WoodGolem.tools.1.label>impacto da estrutura</TM_WoodGolem.tools.1.label>
+  <TM_WoodGolem_Workstation.description>Golens de madeira aplicam os princípios básicos da golemancia e são construções simples de madeira, pedra e aço moldadas em uma esfera oca. A estrutura do golem de madeira envolve um núcleo mágico. O golem de madeira é capaz de realizar artesanato básico, manejo de animais, culinária e síntese de drogas. Sua construção simples e barata permite que cumpra muitas funções nos estágios iniciais de uma colônia, mas é ineficiente e facilmente destruído.
+	
+Enquanto adormecido, o golem pode ser modificado ou melhorado. O golem de madeira recarrega energia lentamente por conta própria. Este golem leva até 4 segundos para ativar.</TM_WoodGolem_Workstation.description>
+  <TM_WoodGolem_Workstation.label>golem de madeira adormecido</TM_WoodGolem_Workstation.label>
+  <Torn_BookOfArcanist.comps.1.useLabel>Ler</Torn_BookOfArcanist.comps.1.useLabel>
+  <Torn_BookOfBard.comps.1.useLabel>Ler</Torn_BookOfBard.comps.1.useLabel>
+  <Torn_BookOfHeartOfFrost.comps.1.useLabel>Ler</Torn_BookOfHeartOfFrost.comps.1.useLabel>
+  <Torn_BookOfInnerFire.comps.1.useLabel>Ler</Torn_BookOfInnerFire.comps.1.useLabel>
+  <Torn_BookOfNature.comps.1.useLabel>Ler</Torn_BookOfNature.comps.1.useLabel>
+  <Torn_BookOfPriest.comps.1.useLabel>Ler</Torn_BookOfPriest.comps.1.useLabel>
+  <Torn_BookOfStormBorn.comps.1.useLabel>Ler</Torn_BookOfStormBorn.comps.1.useLabel>
+  <Torn_BookOfSummoner.comps.1.useLabel>Ler</Torn_BookOfSummoner.comps.1.useLabel>
+  <Torn_BookOfUndead.comps.1.useLabel>Ler</Torn_BookOfUndead.comps.1.useLabel>
+  <Torn_BookOfValiant.comps.1.useLabel>Ler</Torn_BookOfValiant.comps.1.useLabel>
+  <UnfinishedAdvArcane.comps.1.useLabel>Escrever</UnfinishedAdvArcane.comps.1.useLabel>
+  <UnfinishedArcane.comps.1.useLabel>Escrever</UnfinishedArcane.comps.1.useLabel>
+  <UnfinishedMartial.comps.1.useLabel>Escrever</UnfinishedMartial.comps.1.useLabel>
+</LanguageData>

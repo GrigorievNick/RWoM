@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AllowUndeadAnimalCorpse.description>Permite cadáveres de animais reerguidos como mortos-vivos por necromantes. Esses cadáveres carregam o estado «Morto-vivo», visível na aba de saúde do cadáver. Quando desmarcado, cadáveres de animais mortos-vivos são excluídos de transporte e ordens de abate.</TM_AllowUndeadAnimalCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>permitir cadáveres de animais mortos-vivos</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadCorpse.description>Permite cadáveres de peões reerguidos como mortos-vivos por necromantes. Esses cadáveres carregam o estado «Morto-vivo», visível na aba de saúde do cadáver; as opções de cadáveres de colonos/estranhos não se aplicam a eles. Quando desmarcado, cadáveres de mortos-vivos são excluídos de transporte e ordens de abate.</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadCorpse.label>permitir cadáveres de mortos-vivos</TM_AllowUndeadCorpse.label>
+</LanguageData>

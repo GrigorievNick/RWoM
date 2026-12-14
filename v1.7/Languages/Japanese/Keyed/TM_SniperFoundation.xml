@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadSniperFocus>「狙撃集中」を学ぶ ― 射撃ボーナスを得る代わりに一般作業速度が低下（恒久）</TM_ReadSniperFocus>
+  <TM_ReadSniperPatientAim>「静かなる照準」を学ぶ ― 3秒間静止した後に照準が高速化（恒久）</TM_ReadSniperPatientAim>
+  <TM_PatientAimName>静かなる照準</TM_PatientAimName>
+  <TM_PatientAimDescription>3秒間その場に静止すると、照準遅延が2%短縮されます。移動するとボーナスは解除されます。</TM_PatientAimDescription>
+  <TM_PatientAimTraining>1ランクごとに照準遅延がさらに2%ポイント短縮され、最大10%に達します。</TM_PatientAimTraining>
+</LanguageData>

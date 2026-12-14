@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Forge_ArcalleumFromBioferrite.label>transmutar bioferrita en arcalleum</TM_Forge_ArcalleumFromBioferrite.label>
+  <TM_Forge_ArcalleumFromBioferrite.description>Purga la resonancia psíquica oscura de la bioferrita bajo un intenso flujo de magicita en la forja arcana, cristalizando lingotes puros de arcalleum.</TM_Forge_ArcalleumFromBioferrite.description>
+  <TM_Forge_ArcalleumFromBioferrite.jobString>Transmutando bioferrita en arcalleum.</TM_Forge_ArcalleumFromBioferrite.jobString>
+  <TM_Forge_ManaweaveFromBioferrite.label>hilar tejido de maná de bioferrita</TM_Forge_ManaweaveFromBioferrite.label>
+  <TM_Forge_ManaweaveFromBioferrite.description>Hila filamentos maleables de bioferrita con tela y polvo de magicita para crear un resistente tejido de maná arcano.</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.jobString>Hilando tejido de maná de bioferrita.</TM_Forge_ManaweaveFromBioferrite.jobString>
+  <TM_Forge_ImplanterFromShard.label>forjar implantador arcano soberano (esquirla)</TM_Forge_ImplanterFromShard.label>
+  <TM_Forge_ImplanterFromShard.description>Aprovecha una esquirla oscura arqueotecnológica, una carcasa de bioferrita y magicita para forjar un implantador arcano mayor de un solo uso capaz de fusionar al instante cualquier implante biónico, arqueotecnológico u órgano soberano.</TM_Forge_ImplanterFromShard.description>
+  <TM_Forge_ImplanterFromShard.jobString>Forjando implantador arcano soberano con esquirla.</TM_Forge_ImplanterFromShard.jobString>
+</LanguageData>

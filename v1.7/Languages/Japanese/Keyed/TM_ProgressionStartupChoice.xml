@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ProgressionStartupTitle>クラス進行システム</TM_ProgressionStartupTitle>
+  <TM_ProgressionStartupDescription>コロニーはベータ版の新クラス進行システムが有効な状態で開始されます。ポーンは鍛錬、書物、そして試練を通じてクラスアビリティを習得します。この設定は後からMod設定でいつでも変更可能です（変更は再起動後に反映されます）。</TM_ProgressionStartupDescription>
+  <TM_ProgressionStartupKeep>新進行システムを有効のままにする</TM_ProgressionStartupKeep>
+  <TM_ProgressionStartupDisable>無効化して再起動</TM_ProgressionStartupDisable>
+  <TM_ProgressionStartupSaveFailed>選択を保存できませんでした。RimWorldの設定フォルダへの書き込み権限を確認してから再度お試しください。</TM_ProgressionStartupSaveFailed>
+</LanguageData>

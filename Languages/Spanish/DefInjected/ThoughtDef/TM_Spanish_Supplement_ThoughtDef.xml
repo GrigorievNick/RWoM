@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BestowMagicClassHD.stages.0.description>Este personaje ha recibido hace poco la chispa de la magia.</TM_BestowMagicClassHD.stages.0.description>
+  <TM_BestowMagicClassHD.stages.0.label>don de la magia</TM_BestowMagicClassHD.stages.0.label>
+  <TM_HolierThanThou.stages.0.label>Mago santurrón</TM_HolierThanThou.stages.0.label>
+  <TM_IsMage_Approve_Social.stages.2.label>no mago</TM_IsMage_Approve_Social.stages.2.label>
+  <TM_IsMage_Venerated_Social.stages.2.label>no mago</TM_IsMage_Venerated_Social.stages.2.label>
+  <TM_MagicSeverenceHD.description>Este personaje ha perdido hace poco su conexión con la magia y sufrirá una pérdida de rumbo y de propósito hasta que pueda llenar el vacío con otro propósito.</TM_MagicSeverenceHD.description>
+  <TM_MagicSeverenceHD.label>separación de la magia</TM_MagicSeverenceHD.label>
+  <Thought_WearingDemonhide.stages.0.description>Llevar prendas hechas con piel de demonio me hace sentir más seguro.</Thought_WearingDemonhide.stages.0.description>
+  <Thought_WearingDemonhide.stages.0.label>piel de demonio {0}</Thought_WearingDemonhide.stages.0.label>
+  <Thought_WearingDemonhide.stages.1.description>La ropa de piel de demonio es un símbolo de mi estatus de élite.</Thought_WearingDemonhide.stages.1.description>
+  <Thought_WearingDemonhide.stages.1.label>piel de demonio {0} (+1)</Thought_WearingDemonhide.stages.1.label>
+  <Thought_WearingDemonhide.stages.2.description>Estoy vestido con la piel de un demonio; mi estatus y mi seguridad están garantizados.</Thought_WearingDemonhide.stages.2.description>
+  <Thought_WearingDemonhide.stages.2.label>piel de demonio {0} (+2)</Thought_WearingDemonhide.stages.2.label>
+</LanguageData>

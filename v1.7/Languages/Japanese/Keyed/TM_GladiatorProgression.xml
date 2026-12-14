@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ReadGladiatorSprint>疾走 ― 持続的な移動速度上昇、スタミナを30予約（クールダウン30秒）・恒久的な選択</TM_ReadGladiatorSprint>
+  <TM_ReadGladiatorManeuver>機動歩法 ― 8秒間移動速度+8%、スタミナ12%消費（クールダウン25秒）・恒久的な選択</TM_ReadGladiatorManeuver>
+  <TM_GladiatorReliefDrill>訓練: 8セル離れた場所から味方のもとへ駆けつける</TM_GladiatorReliefDrill>
+  <TM_GladiatorDefenseChoice>防御技を選択</TM_GladiatorDefenseChoice>
+  <TM_GladiatorChooseFortitude>不屈の剛健 ― 常時発動する自身の防御強化（恒久的な選択）</TM_GladiatorChooseFortitude>
+  <TM_GladiatorChooseCover>援護防御 ― 6秒間、味方を狙った射撃ダメージを最大20まで肩代わりする（恒久的な選択）</TM_GladiatorChooseCover>
+  <TM_GladiatorUseCover>味方をかばう ― スタミナ20%、クールダウン30秒</TM_GladiatorUseCover>
+  <TM_GladiatorAttackChoice>近接技を選択</TM_GladiatorAttackChoice>
+  <TM_GladiatorHoldDrill>戦線維持: 攻撃を受け止めるか、味方と模擬訓練を行う</TM_GladiatorHoldDrill>
+  <TM_GladiatorChooseCleave>なぎ斬り（クリーヴ） ― 自動追撃（恒久的な選択）</TM_GladiatorChooseCleave>
+  <TM_GladiatorChooseSweep>薙ぎ払い ― 最大2体の敵を狙って攻撃する（恒久的な選択）</TM_GladiatorChooseSweep>
+  <TM_GladiatorLevelGate>昇華には武術レベル30が必要です。</TM_GladiatorLevelGate>
+  <TM_GladiatorEvacTrial>最終試練: 戦闘中に負傷した味方を救出するか、退避訓練を行う。</TM_GladiatorEvacTrial>
+  <TM_GladiatorUltimateChoice>奥義を選択</TM_GladiatorUltimateChoice>
+  <TM_GladiatorPickWhirlwind>ワールウィンド（旋風斬） ― 伝統的な奥義（恒久）</TM_GladiatorPickWhirlwind>
+  <TM_GladiatorPickLastCircle>ラストサークル（最終防衛陣） ― 半径4セルを20秒間死守する（恒久）</TM_GladiatorPickLastCircle>
+  <TM_GladiatorCastCircle>ラストサークル ― スタミナ60%、準備時間5秒、クールダウン2日</TM_GladiatorCastCircle>
+  <TM_LastCircleDetails>近接武器が必要です。最も近い味方4人はそれぞれ20秒間で最大25ダメージを吸収します。3回の薙ぎ払いがそれぞれ最大3体の敵を攻撃します。移動速度−30%。円陣から出ると構えが解除されます。爆発は防護を貫通します。準備が中断されるとスタミナを6%消費し、6000ティックの間この技が使用不能になります。</TM_LastCircleDetails>
+</LanguageData>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>劳作节拍</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>附近吟游诗人奏响的轻快劳作韵律，协调双手与步伐，加快制作与建造速度。</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>休憩歌谣</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>柔和舒缓的旋律，抚平紧绷的神经，加深睡眠并帮助身体从疾病中恢复。</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>射手进行曲</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>编织在战歌中的利落军乐节拍，稳固瞄准并加快步伐。</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>坚毅赞歌</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>融入战歌的浑厚守御合唱，增强对疼痛与敌方打击的承受力。</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>终章壮志</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>受战歌雷鸣般终章的鼓舞，无视疼痛、恐慌与敌人的猛击。</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>巧舌特使</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>外交演出后风度翩翩、魅力非凡，在贸易与谈判中占据优势。</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>神圣护印：生命</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>由牧师维持的圣光护印。加速伤口愈合，并能拦截一次重创或致命一击，在触发时封住大出血。</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>神圣护印：纯净</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>由牧师维持的圣光净印，保护躯体免受感染、疾病与毒素侵害。</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>救赎恩典</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>神圣生命护印挡下重击后残留的辉光，麻痹痛觉并抑制失血。</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>祝圣之地</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>立于牧师的治愈之环内，减轻疼痛、延缓失血并增强免疫力。</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>圣光震慑</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>在祝圣之地内受到神圣光芒的压制。</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>慈悲抚慰</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>沐浴在牧师的慈悲祈祷之下，缓解病痛与戒断折磨，加快康复。</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>燃起的热情</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>受共情师悉心引导启发，唤醒短暂热情并加速技能精进。</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>共生激涌</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>链接中的共情师投射出的专注意志洪流，令意识澄明并压制痛楚。</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>共生反噬</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>为避免致命精神反冲而紧急切断深层共生链接后留下的心灵疲惫。</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>神盾符文</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>附魔师在衣物与护甲上编织的防护奥术符文，偏转利器、钝器与高温冲击。</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>匠艺附魔</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>此工作台受附魔师铭刻的符文引导，加快制作、研究速度并提升匠人精度。</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>集火目标</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>被指挥官的战术指令点名锁定，弱点暴露在集中火力与打击之下。</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>集火协同</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>受指挥官目标指示引导，瞄准更稳、锁定更快。</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>防病草药浸剂</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>饮下药剂师熬制的温热草药汤剂，提高免疫力、毒素抗性以及对恶劣天气的耐受力。</TM_ApothecaryInfusionHD.description>
+</LanguageData>

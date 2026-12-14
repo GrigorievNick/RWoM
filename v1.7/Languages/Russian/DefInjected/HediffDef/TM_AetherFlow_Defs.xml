@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>эфирная перегрузка</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>Перенасыщение нервной системы сверхплотным или диким эфиром. Лёгкое насыщение сопровождается гулом в висках, а критическое давление нарушает координацию.</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>покалывание</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>насыщение</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>перегрузка</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>эфирная тишина</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>Благословенный покой внутри антимагического вакуумного зала, экранированного от фоновых течений маны. Поселенцам с аллергией на ману отсутствие магического давления дарит ясность ума и облегчение.</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>облегчение</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>могильный холод миазмов</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>Леденящее онемение от вдыхания застойных некротических миазмов. Защититься помогают эфирные решётки-фильтры или очищающая благодать Анимы.</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>озноб</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>оцепенение</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>благодать Анимы</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>Мягкое живительное тепло потоков Анимы от священных деревьев или статуэток из мана-дерева. Ускоряет естественное заживление ран и укрепляет иммунитет.</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>гармония</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>трепет дымки Пустоты</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>Гнетущий шёпот, приносимый багровой дымкой Пустоты. Маги тёмных дисциплин не замечают его, но обычные поселенцы испытывают тревогу и потерю концентрации.</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>тревога</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>угнетение</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>тепло тигля Анимы</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>Умиротворяющая аура ремесленного цеха от Мана-Тигля на кристалле Анимы. Снимает усталость, ускоряет заживление ран и поднимает настроение мастерам.</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>вдохновение</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>эфирная немота</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>Деструктивный некротический или пустотный резонанс, отсекающий заклинателя от окружающего плетения маны. Полностью блокирует сотворение магических заклинаний и прерывает подготовку каста без нанесения физического урона.</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>немота</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>антимагическая ясность</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>Кристальная боевая сосредоточенность, которую испытывают обычные бойцы без магических и боевых классов внутри эфирного вакуума (&lt;20% маны). Даёт -40% входящего магического урона, иммунитет к некротическим и пустотным миазмам, повышает точность стрельбы и скорость бега.</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>сосредоточенность</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>оверклок дикого эфира</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>Высокочастотный разряд дикого эфира, резко ускоряющий стрельбу, прицеливание и удары обычного бойца. Попадания вызывают детонацию плотных карманов маны и миазмов под целью.</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>ускорен</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>питание разрядника инквизитора</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>Насыщает обычные пули и удары оружия некротическим или пустотным зарядом, который выжигает ману и накладывает эфирную немоту на вражеских магов при попадании.</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>охотник на магов</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>био-регенератор Анимы</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>Полевая микро-инфузия благодати Анимы: притупляет боль, защищает от враждебных миазмов и стремительно затягивает боевые ранения обычного бойца.</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>регенерация</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+</LanguageData>

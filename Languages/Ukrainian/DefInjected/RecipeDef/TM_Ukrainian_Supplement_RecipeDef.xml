@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ShroudOfUndeath_Recipe.description>Виготовити Саван женця душ — містичне вбрання, що підсилює мистецтво некромантії.</TM_ShroudOfUndeath_Recipe.description>
+  <TM_ShroudOfUndeath_Recipe.jobString>виготовляє Саван</TM_ShroudOfUndeath_Recipe.jobString>
+  <TM_ShroudOfUndeath_Recipe.label>виготовити саван женця душ</TM_ShroudOfUndeath_Recipe.label>
+  <TM_SilkGolem_EnergyConverter.description>Підвищує ефективність поглинання та використання енергії големом на 8%.</TM_SilkGolem_EnergyConverter.description>
+  <TM_SilkGolem_EnergyConverter.jobString>складає енергоперетворювач</TM_SilkGolem_EnergyConverter.jobString>
+  <TM_SilkGolem_EnergyConverter.label>енергоперетворювач</TM_SilkGolem_EnergyConverter.label>
+  <TM_SilkGolem_EnergyMax.description>Створює енергокомірку, що збільшує максимальний запас енергії на 100 одиниць.</TM_SilkGolem_EnergyMax.description>
+  <TM_SilkGolem_EnergyMax.jobString>створює енергокомірку</TM_SilkGolem_EnergyMax.jobString>
+  <TM_SilkGolem_EnergyMax.label>енергокомірка</TM_SilkGolem_EnergyMax.label>
+  <TM_SilkGolem_EnergyRegen.description>Збільшує швидкість відновлення енергії голема на 10%.</TM_SilkGolem_EnergyRegen.description>
+  <TM_SilkGolem_EnergyRegen.jobString>складає генератор енергії</TM_SilkGolem_EnergyRegen.jobString>
+  <TM_SilkGolem_EnergyRegen.label>генератор енергії</TM_SilkGolem_EnergyRegen.label>
+  <TM_SilkGolem_LifeStage.description>Покращує та вдосконалює каркас голема на кожному рівні [1,2,3]:
+Швидкість:	+[20/30/40]%
+Здоров'я:	+[20/40/60]%</TM_SilkGolem_LifeStage.description>
+  <TM_SilkGolem_LifeStage.jobString>покращує каркас голема</TM_SilkGolem_LifeStage.jobString>
+  <TM_SilkGolem_LifeStage.label>рівень каркаса</TM_SilkGolem_LifeStage.label>
+  <TM_SilkGolem_RepairBlock.description>Замінює відсутні частини голема, які не потребують покращення.</TM_SilkGolem_RepairBlock.description>
+  <TM_SilkGolem_RepairBlock.jobString>виготовляє деталь голема</TM_SilkGolem_RepairBlock.jobString>
+  <TM_SilkGolem_RepairBlock.label>Відновлення деталей</TM_SilkGolem_RepairBlock.label>
+  <TM_SilkGolem_Skills.description>Шовковий голем підвищує якість нагляду на 1 очко навички.</TM_SilkGolem_Skills.description>
+  <TM_SilkGolem_Skills.jobString>виготовляє покращення голема</TM_SilkGolem_Skills.jobString>
+  <TM_SilkGolem_Skills.label>Навички</TM_SilkGolem_Skills.label>
+  <TM_StrawGolem_Armor.description>Кожне покращення підвищує броню голема за рівнями [1,2,3]:
+Тупа:		+[6,11,15]%
+Гостра:		+[5,9,13]%
+Теплова:	+[4,7,10]%</TM_StrawGolem_Armor.description>
+  <TM_StrawGolem_Armor.jobString>виготовляє деталь голема</TM_StrawGolem_Armor.jobString>
+  <TM_StrawGolem_Armor.label>Броня</TM_StrawGolem_Armor.label>
+  <TM_StrawGolem_EnergyConverter.description>Підвищує ефективність поглинання та використання енергії големом на 6%.</TM_StrawGolem_EnergyConverter.description>
+  <TM_StrawGolem_EnergyConverter.jobString>складає енергоперетворювач</TM_StrawGolem_EnergyConverter.jobString>
+  <TM_StrawGolem_EnergyConverter.label>енергоперетворювач</TM_StrawGolem_EnergyConverter.label>
+  <TM_StrawGolem_EnergyMax.description>Створює енергокомірку, що збільшує максимальний запас енергії на 100 одиниць.</TM_StrawGolem_EnergyMax.description>
+  <TM_StrawGolem_EnergyMax.jobString>створює енергокомірку</TM_StrawGolem_EnergyMax.jobString>
+  <TM_StrawGolem_EnergyMax.label>енергокомірка</TM_StrawGolem_EnergyMax.label>
+  <TM_StrawGolem_EnergyRegen.description>Збільшує швидкість відновлення енергії голема на 20%.</TM_StrawGolem_EnergyRegen.description>
+  <TM_StrawGolem_EnergyRegen.jobString>складає генератор енергії</TM_StrawGolem_EnergyRegen.jobString>
+  <TM_StrawGolem_EnergyRegen.label>генератор енергії</TM_StrawGolem_EnergyRegen.label>
+  <TM_StrawGolem_LifeStage.description>Покращує та вдосконалює каркас голема на кожному рівні [1,2,3]:
+Швидкість:	+[20/30/40]%
+Здоров'я:	+[20/40/50]%</TM_StrawGolem_LifeStage.description>
+  <TM_StrawGolem_LifeStage.jobString>покращує каркас голема</TM_StrawGolem_LifeStage.jobString>
+  <TM_StrawGolem_LifeStage.label>рівень каркаса</TM_StrawGolem_LifeStage.label>
+  <TM_StrawGolem_RepairBlock.description>Замінює відсутні частини голема, які не потребують покращення.</TM_StrawGolem_RepairBlock.description>
+  <TM_StrawGolem_RepairBlock.jobString>виготовляє деталь голема</TM_StrawGolem_RepairBlock.jobString>
+  <TM_StrawGolem_RepairBlock.label>Відновлення деталей</TM_StrawGolem_RepairBlock.label>
+  <TM_StrawGolem_Scarecrow.description>Солом'яний голем відлякує шкідників, прискорюючи ріст рослин поблизу.</TM_StrawGolem_Scarecrow.description>
+  <TM_StrawGolem_Scarecrow.jobString>виготовляє покращення голема</TM_StrawGolem_Scarecrow.jobString>
+  <TM_StrawGolem_Scarecrow.label>Опудало</TM_StrawGolem_Scarecrow.label>
+  <TM_StrawGolem_Seed.description>Підвищує навичку рослинництва голема на 2 рівні.</TM_StrawGolem_Seed.description>
+  <TM_StrawGolem_Seed.jobString>виготовляє покращення голема</TM_StrawGolem_Seed.jobString>
+  <TM_StrawGolem_Seed.label>Хліборобство</TM_StrawGolem_Seed.label>
+  <TM_WoodGolem_Armor.description>Кожне покращення підвищує броню голема:
+Тупа:		+[9,17,23]%
+Гостра:		+[8,15,21]%
+Теплова:	+[4,7,10]%</TM_WoodGolem_Armor.description>
+  <TM_WoodGolem_Armor.jobString>виготовляє деталь голема</TM_WoodGolem_Armor.jobString>
+  <TM_WoodGolem_Armor.label>Зміцнення</TM_WoodGolem_Armor.label>
+  <TM_WoodGolem_EnergyConverter.description>Підвищує ефективність поглинання та використання енергії големом на 5%.</TM_WoodGolem_EnergyConverter.description>
+  <TM_WoodGolem_EnergyConverter.jobString>складає енергоперетворювач</TM_WoodGolem_EnergyConverter.jobString>
+  <TM_WoodGolem_EnergyConverter.label>енергоперетворювач</TM_WoodGolem_EnergyConverter.label>
+  <TM_WoodGolem_EnergyMax.description>Створює енергокомірку, що збільшує максимальний запас енергії на 100 одиниць.</TM_WoodGolem_EnergyMax.description>
+  <TM_WoodGolem_EnergyMax.jobString>створює енергокомірку</TM_WoodGolem_EnergyMax.jobString>
+  <TM_WoodGolem_EnergyMax.label>енергокомірка</TM_WoodGolem_EnergyMax.label>
+  <TM_WoodGolem_EnergyRegen.description>Збільшує швидкість відновлення енергії голема на 15% за годину.</TM_WoodGolem_EnergyRegen.description>
+  <TM_WoodGolem_EnergyRegen.jobString>складає генератор енергії</TM_WoodGolem_EnergyRegen.jobString>
+  <TM_WoodGolem_EnergyRegen.label>генератор енергії</TM_WoodGolem_EnergyRegen.label>
+  <TM_WoodGolem_LifeStage.description>Покращує та вдосконалює каркас голема на кожному рівні [1,2,3]:
+Швидкість:	+[20/30/40]%
+Здоров'я:	+[20/40/60]%</TM_WoodGolem_LifeStage.description>
+  <TM_WoodGolem_LifeStage.jobString>покращує каркас голема</TM_WoodGolem_LifeStage.jobString>
+  <TM_WoodGolem_LifeStage.label>рівень каркаса</TM_WoodGolem_LifeStage.label>
+  <TM_WoodGolem_RepairBlock.description>Замінює відсутні частини голема, які не потребують покращення.</TM_WoodGolem_RepairBlock.description>
+  <TM_WoodGolem_RepairBlock.jobString>виготовляє деталь голема</TM_WoodGolem_RepairBlock.jobString>
+  <TM_WoodGolem_RepairBlock.label>Відновлення деталей</TM_WoodGolem_RepairBlock.label>
+  <TM_WoodGolem_Skills.description>Дерев'яний голем підвищує навички кулінарії, будівництва й тваринництва на 2 очки.</TM_WoodGolem_Skills.description>
+  <TM_WoodGolem_Skills.jobString>виготовляє покращення голема</TM_WoodGolem_Skills.jobString>
+  <TM_WoodGolem_Skills.label>Навички</TM_WoodGolem_Skills.label>
+</LanguageData>

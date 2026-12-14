@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EditorTitle>Редактор гримуара</TM_EditorTitle>
+  <TM_EditorOpen>Відкрити редактор гримуара</TM_EditorOpen>
+  <TM_EditorOpenTip>Редагувати клас і прогресію RWoM цього пішака. Редактор залишається прив’язаним до пішака, зазначеного в заголовку.</TM_EditorOpenTip>
+  <TM_EditorDev>DEV: редактор гримуара</TM_EditorDev>
+  <TM_EditorNoClass>Без класу</TM_EditorNoClass>
+  <TM_EditorClassTab>Клас і прогресія</TM_EditorClassTab>
+  <TM_EditorProgressTab>Рівні й очки</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>Закляття і прийоми</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>Рівень магії</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>Рівень сили</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>Вивчено навичок: {0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>Кількість вивчених сімейств заклять і прийомів, включно з пасивними навичками. Вищі рівні та повторні записи однієї навички не рахуються окремо.</TM_EditorCountTip>
+  <TM_EditorClassTip>Поточний клас RWoM, базова гілка та ранг прогресії. Маг, Воїн і Воїн-Маг задають базову гілку, але не надають спеціалізації чи безкоштовних рівнів.</TM_EditorClassTip>
+  <TM_EditorBeta>Бета-прогресія класів</TM_EditorBeta>
+  <TM_EditorModeTip>Виберіть систему прогресії для наступного призначення класу. Бета-прогресія має бути увімкнена в налаштуваннях RWoM. Саме перемикання прапорця не змінює пішака.</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>Фільтр класів за назвою або внутрішнім ідентифікатором. Виберіть запис, а потім застосуйте зміну класу.</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>Пошук заклять і прийомів за назвою. Наведіть курсор на картку, щоб прочитати опис здібності.</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>Зміна класу скидає вкладення в навички. Перед застосуванням ознайомтеся з правилами скидання.</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>У класичній системі зміна класу скидає досвід, рівні та покращення. У бета-прогресії досвід і рівні зберігаються лише у спільних гілках магії/сили, покращення скидаються, а вільні очки перераховуються. Нова гілка починається з нуля. Окремо вивчені за сувоями закляття зберігаються. Перетворення Духа та класи від генів потребують власних підтримуваних дій. Зміна класу скасовує незастосовані чернетки в усіх розділах редактора.</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>Застосувати зміну класу</TM_EditorApplyClass>
+  <TM_EditorXP>Загальний досвід</TM_EditorXP>
+  <TM_EditorPoints>Вільні очки</TM_EditorPoints>
+  <TM_EditorLevelTip>Встановіть рівень у підтримуваних межах цього класу. За потреби загальний досвід приводиться до діапазону вибраного рівня. Вільні очки редагуються окремо.</TM_EditorLevelTip>
+  <TM_EditorXPTip>Загальний накопичений досвід. Під час застосування обмежується інтервалом вибраного рівня, щоб гра не змінила рівень на наступному такті. Навчальні предмети й ресурси не витрачаються.</TM_EditorXPTip>
+  <TM_EditorPointsTip>Невитрачені очки покращень. Зміна цього значення не купує і не видаляє жодних покращень навичок.</TM_EditorPointsTip>
+  <TM_EditorApply>Застосувати зміни</TM_EditorApply>
+  <TM_EditorDiscard>Скасувати й перечитати</TM_EditorDiscard>
+  <TM_EditorApplied>Зміни застосовано.</TM_EditorApplied>
+  <TM_EditorDraftHint>Правки залишаються в чернетці до застосування. Закриття вікна скасовує незастосовані зміни.</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>Відкрито редактор гримуара іншого пішака. Скасувати його незастосовані зміни та відкрити вибраного пішака?</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>Зараз цього пішака не можна редагувати. Спочатку завершіть активне перетворення або вселення.</TM_EditorUnavailable>
+  <TM_EditorStale>Прогресія пішака змінилася, поки чернетка була відкрита. Перечитайте поточні значення перед застосуванням.</TM_EditorStale>
+  <TM_EditorRange>Значення виходить за допустимі межі. Рівні й очки не можуть бути від’ємними.</TM_EditorRange>
+  <TM_EditorMissingBranch>Спочатку призначте відповідний магічний або воїнський клас перед редагуванням цієї гілки прогресії.</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>Увімкніть бета-прогресію в налаштуваннях RWoM перед призначенням бета-класу.</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>Цей клас або перетворення не підтримує призначення через редактор.</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>Вивчено</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>Надати або забути цю навичку під час застосування. Забування скидає її рівень і покращення.</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>Розширене редагування</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>Обійти вимоги ступеня класу для навчання. Відповідна магічна або воїнська гілка все одно потрібна. Це не вмикає режим розробника.</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>Рівень навички</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>Виберіть варіант здібності в межах цього сімейства навички. Нуль — перший рівень; поточне перезаряджання зберігається.</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>Сила</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>Ефективність</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>Універсальність</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>Встановіть ранг покращення в підтримуваному діапазоні навички. Максимум нуль означає, що це покращення недоступне. Редактор не витрачає і не повертає очки навичок.</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>Налаштування автозастосування</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>Зберегти налаштування автозастосування для цієї навички. Діє лише для здібностей із підтримкою автозастосування.</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>Застосувати підготовлені зміни цієї навички до пішака, гримуара та кнопок здібностей.</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>До списку навичок</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>Повернутися до списку та скасувати незастосовані зміни цієї навички.</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>Цю навичку заблоковано поточним ступенем прогресії класу.</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>Загальні покращення</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>Застосувати всі підготовлені загальні покращення. Очки навичок не витрачаються і не повертаються. Поточні мана й витривалість не поповнюються.</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>Скасувати незастосовані зміни загальних покращень і завантажити поточні значення пішака.</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>Ресурси</TM_EditorResourceTab>
+  <TM_EditorMana>Мана</TM_EditorMana>
+  <TM_EditorStamina>Витривалість</TM_EditorStamina>
+  <TM_EditorFill>Макс.</TM_EditorFill>
+  <TM_EditorResourceTip>Редагуйте поточний запас ресурсу в одиницях гримуара (100 = один базовий запас). «Макс.» підставляє поточний звичайний максимум у чернетку; натисніть «Застосувати зміни» для підтвердження. Надлишковий заряд мани зберігається, якщо поле не змінювати. Максимум і відновлення не змінюються.</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>Скасувати підготовлені зміни ресурсів і заново зчитати поточні запаси пішака.</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>У цього пішака ще немає потреби в мані або витривалості. Спочатку призначте клас і зачекайте ініціалізації ресурсів RWoM.</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>Скинути перезаряджання здібностей RWoM під час застосування</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>Очистити поточні та збережені перезаряджання магічних і воїнських здібностей RWoM. Вивчені навички та їхні покращення не змінюються. Діє лише після натискання «Застосувати зміни».</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>Для цього ступеня потрібна окрема дія підвищення або перетворення.</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>Спочатку завершіть випробування цього ступеня або явно скористайтеся розширеним редагуванням.</TM_EditorTrialRequired>
+  <TM_EditorStages>Ступені класу</TM_EditorStages>
+  <TM_EditorStagesTip>Перегляд бета-дисциплін, їхнього поточного ступеня та зарахованих випробувань.</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>Бета-дисципліну ще не вибрано. Спочатку призначте клас.</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>Підвищити на один ступінь</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>Підвищити цю магічну дисципліну до Адепта або Майстра та надати навички ступеня без витрати книги, досвіду чи очок. Звичайний режим вимагає пройденого випробування; розширений також позначає його виконаним. Дія застосовується одразу після підтвердження.</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>Основа</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>Адепт</TM_EditorStageAdept>
+  <TM_EditorStageMaster>Майстер</TM_EditorStageMaster>
+  <TM_EditorStageAscended>Вознесіння</TM_EditorStageAscended>
+  <TM_EditorAscend>Надати вознесіння</TM_EditorAscend>
+  <TM_EditorAscendTip>Надати ступінь вознесіння та найвищу здібність цієї дисципліни без витрати ритуального підношення. Розширений режим також зараховує випробування вознесіння. Вознестися може лише одна придатна магічна дисципліна. Здібність видається, але не застосовується автоматично й не перетворює пішака на ліча. Діє після підтвердження.</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>Обрати підвищення</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>Обрати наступний воїнський ступінь та його спеціалізацію через штатну логіку класу. Розширений режим може завершити випробування. Для вознесіння все одно потрібен 30-й рівень воїна; за потреби змініть його окремо. Досвід та очки навичок зберігаються. Діє після підтвердження.</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>Для цього підвищення потрібен 30-й рівень воїна. За потреби змініть його в розділі «Рівні й очки».</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>Клас відхилив цей вибір: відсутня потрібна здібність або вибір суперечить збереженій прогресії. Редактор не завершив випробування.</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>Останнє коло</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>Прикриття союзника</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>Оберіть збройову школу суперсолдата. Це надає відповідну спеціалізацію без зміни рівня, досвіду чи ступеня прогресії. Школа обирається один раз для цієї дисципліни.</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>Не вивчено</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>Забування цього закляття також скасовує поточну часову мітку та видаляє збережені координати повернення, здоров’я й потреби. Поточне здоров’я та потреби пішака не змінюються.</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>Не вдалося оновити здібність. Редактор відновив попередні дані навичок і кнопки здібностей; ваша чернетка залишається відкритою.</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>Не вдалося видати здібності нового ступеня. Попередній ступінь, випробування та дані навичок відновлено. Можна спробувати ще раз.</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>Застосувати рівні, досвід і доступні очки цього розділу. Підготовлені правки на інших вкладках зберігаються.</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>Скасувати незастосовані зміни рівнів, досвіду й очок цього розділу та завантажити поточні значення пішака. Правки на інших вкладках зберігаються.</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>Закрити редактор і скасувати всі незастосовані зміни. Уже застосовані зміни залишаться у пішака.</TM_EditorCloseTip>
+  <TM_EditorLineage>Спадщина</TM_EditorLineage>
+  <TM_EditorLineageMagic>Покоління магії</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>Покоління сили</TM_EditorLineageMight>
+  <TM_EditorLineageBack>До рівнів</TM_EditorLineageBack>
+  <TM_EditorLineageHint>Введіть покоління окремо для кожної гілки. Введіть 0 і натисніть «Застосувати зміни», щоб скинути успадковану лінію.</TM_EditorLineageHint>
+  <TM_EditorLineageClear>Скинути</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>Введіть ціле невід’ємне число.</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>Успадкованого покоління немає.</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>Покоління {0}. Шкода здібностей +{1}. Відновлення ресурсу +{2}.</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>Покоління {0} (спляче). Після активації шкода здібностей +{1}, відновлення ресурсу +{2}.</TM_EditorLineageDormantPreview>
+</LanguageData>

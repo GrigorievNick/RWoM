@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>Ativar atualização de correntes de mana, engenharia etérea e cristais (Aether Flow)</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>Interruptor principal da atualização de correntes de mana e engenharia etérea. Ao desativar, desliga completamente as linhas ley, o fluxo local 1:1 de mana e miasmas, esculturas emissoras, paredes de éter, bombas, condutas, reservatórios, cristalizadores, cadinho de mana e obuses, ocultando também as respetivas pesquisas e menus.</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>Esgotamento físico de mana 1:1 por célula (magos consomem o éter da sala ao regenerar)</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>Interruptor independente de física de mana (separado do Modo Difícil de IA). Desativado por predefinição: a densidade escala a regeneração sem se esgotar. Ativado: regenerar mana consome fisicamente o éter da sala até 0% sem ventilação, condutas, reservatórios ou esculturas mágicas.</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>Viscosidade do éter local (resistência densa):</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>Controla quão densas e lentas são as correntes de mana. Maior viscosidade faz o éter fluir mais devagar e permanecer mais tempo em salas e vórtices.</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>Densidade de éter local: {0}% (×{1} recuperação de mana)</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>Fluxo de éter local: {0}% (×{1} eficiência arcana)</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>Alternar camada de fluxo de mana e impurezas de éter.
+
+Mostra densidade 1:1, correntes animadas, miasmas dissolvidos e condutas ou blindagem.</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>Alternar camada planetária de linhas ley e frentes de éter.
+
+Mostra rios ley, nós de confluência e frentes móveis de surto, drenagem e tempestade (com previsão de 72 h com astrolábio).</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>estagnado</TM_AetherDir_Calm>
+  <TM_AetherDir_N>N</TM_AetherDir_N>
+  <TM_AetherDir_NE>NE</TM_AetherDir_NE>
+  <TM_AetherDir_E>E</TM_AetherDir_E>
+  <TM_AetherDir_SE>SE</TM_AetherDir_SE>
+  <TM_AetherDir_S>S</TM_AetherDir_S>
+  <TM_AetherDir_SW>SO</TM_AetherDir_SW>
+  <TM_AetherDir_W>O</TM_AetherDir_W>
+  <TM_AetherDir_NW>NO</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>Correntes de éter · {0} (Ambiente {1}%)</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>Confluência ley</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>Calma etérea</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>Corrente ley</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>Fluxo e dens.</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>Impurezas</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>Condutas</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>0% Vácuo</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>100% Base</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>220%+ Sobrecarga</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>Barreira blindada ao éter (0% permeabilidade)</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>Éter: {0}% (Vácuo antimagia)</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>Éter: {0}% · Fluxo {1} c/s ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>Impureza: {0} ({1}%)</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>Conduta arcana (canal supercondutor)</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>Grelha filtrante de éter (bloqueia miasmas nocivos)</TM_AetherCursor_FilterGrate>
+  <TM_AetherWorld_Title>Linhas ley planetárias e frentes de éter</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>Éter ambiental: {0}% · Deriva: {1} · Frente: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>Topografia: {0} (Ressonância ley {1}%)</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>Passe o rato ou selecione uma célula do planeta para inspecionar linhas ley e frentes.</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>Previsão: +{0} h ({1})</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>Fluxo estável</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>Crista de surto</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>Depressão de drenagem</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>Ciclone arcano</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>Pluma de miasma</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>Alerta de {0}: uma frente de {1} atingirá a colónia em cerca de 24 horas!</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>Ressonância etérea: emite +{0}%/s de mana ao ambiente</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>Ressonância etérea: emite +{0}%/s de mana e +{1}%/s de Graça de Ânima purificadora</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>Válvula de éter aberta</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>Abre ou sela a grelha de éter. Selada, bloqueia 100% das correntes de mana e miasmas.</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>Filtrar miasmas nocivos</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>Bloqueia miasma necrótico, éter selvagem e névoa do vazio, deixando passar mana puro e Graça de Ânima.</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>Válvula: Aberta</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>Válvula: Selada (0%)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>Filtro: Ativo</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>Filtro: Inativo</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>Modo: Pressurizar à frente</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>Modo: Vácuo antimagia</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>Alterna entre Pressurizar (bombeia mana denso até 245%) e Vácuo antimagia (evacua o mana traseiro até 0%).</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · Entrada: {1}% -&gt; Saída: {2}%</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>Modo: Auto-estabilizador</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>Modo: Sifão e captura</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>Modo: Libertar no ar</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>Alterna o modo do reservatório:
+• Auto-estabilizador: absorve excessos (&gt;130%) e repõe quedas (&lt;88%).
+• Sifão e captura: absorve mana e captura miasmas.
+• Libertar: liberta o mana e miasma armazenados.</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>Éter armazenado: {0} / {1} ({2}%) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>Essência capturada: {0} ({1} u)</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>Éter atual: {0}% · +24h: {1}% ({2}) · +48h: {3}% ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>Tudo (mana e miasmas)</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>Apenas mana puro</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>Todas as impurezas (purificar)</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>Miasma necrótico</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>Éter selvagem</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>Graça de Ânima</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>Névoa do Vazio</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>Mana puro</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>Extração: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>Escolha que fração de mana ou miasma esta bomba extrai do ar para as tubagens ligadas.</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>Extração: {0} · Fluxo: {1}/s ({2} nós)</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>Fração escolhida: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>Válvula fechada</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>Válvula aberta · A descarregar: {0} ({1}/s)</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>Válvula aberta · Ligado à tubagem (em espera)</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>Sem ligação a tubagem de éter</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>Restringe que fração este reservatório aceita das tubagens.</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>Esvaziar reservatório</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>Descarta o fluido armazenado para aceitar outra fração.</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>Filtro: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>Escolha que fração este cristalizador condensa em cristais sólidos.</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>Limpar câmara</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>Limpa o lote parcial para admitir outro fluido.</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>A aguardar fluido da tubagem · Filtro: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>A condensar {0}: {1}% ({2}/{3}) · Filtro: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_CrucibleFuel_Pure>Cristal puro (+300% vel.)</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>Cristal de Ânima (+180% e conforto)</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>Cristal selvagem (+400% sobrecarga)</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>Cristal necrótico (+350% e mortos-vivos)</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>Cristal do Vazio (+300% e círculos)</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>Combustível: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>Selecione que cristal os colonos carregam no Cadinho de Mana.</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>Sem cristal · Escolhido: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>Ativo: {0} · Velocidade: +{1}% · Restante: {2} d</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>Multiplicador de recarga de habilidades de combate:</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>Ajusta a recarga de todos os feitiços e técnicas marciais de combate (e sincroniza a cadência da IA inimiga) sem alterar rituais, fabrico, viagens globais ou posturas mantidas. Predefinição: 50%.</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>Silenciado por ressonância etérea — impossível lançar feitiços!</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>Éter local esgotado ({0}%) — mova-se para uma corrente fresca para lançar feitiços pesados</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>Vazio etéreo ({0}%)!</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>Silêncio etéreo!</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>Cinto etéreo</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>Módulo de cristal ativo: {0} ({1} cargas).
+
+Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permite disparar, Selvagem = sobrecarga e detonação de mana, Necrótico/Vazio = Inquisidor queima-mana e silêncio ao atingir, Ânima = regenerador). Exclusivo para combatentes sem classe.</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>Carregar modo: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>Interferência de aura (apenas peões sem classe)</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>Módulo: {0} · Carga: {1} · Barreira: {2}%</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>Domo antimagia inativo (sem energia)</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>Domo de vácuo ativo (raio {0}) · Drenando {1} éter/passo</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>Feixe: {0} · Reserva pressurizada: {1} / {2}</TM_AetherTurret_Inspect>
+</LanguageData>

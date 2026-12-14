@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxIntensity>Intensidade dos efeitos visuais e brilho dos feitiços:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Controla o brilho e a opacidade das composições visuais de feitiços, o brilho de dupla passagem, os círculos de preparação e os pisos de santuário. O padrão (85%) mantém a nitidez tática sem cansar a vista.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>Mostrar círculos de conjuração 2.5D na preparação e indicador sutil de alvo</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Desenha um círculo rúnico em perspectiva diante das mãos do conjurador durante a preparação, junto com uma retícula discreta no ponto de impacto e um ícone em miniatura mostrando onde e qual feitiço vai atingir.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Mostrar pisos de santuário sob personagens e brilho corporal de Avatar</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Renderiza círculos sagrados, harmônicos e rituais sob paredes e personagens (fila 2900), além de luminescência contornando a silhueta de Liches, Espíritos e magos Ascendidos.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Mostrar marcas de grau, custo de recurso e segundos de recarga nos botões de habilidade</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Adiciona detalhes sutis de escola/domínio nos cantos, marcas de Grau I-III, indicadores de custo de recurso no canto superior direito (ficando vermelhos quando insuficiente) e cronômetros numéricos exatos de recarga nos botões de habilidade.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Ativar reações elementais cruzadas (Choque Térmico, Condução, Eclipse, Estilhaço Carmesim, Fogo Selvagem)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>Acertos sequenciais de escolas complementares em até 7 s acionam reações táticas combinadas com recarga interna de 2 s por alvo.</TM_EnableElementalReactionsDesc>
+  <TM_VfxPreview_Title>▶ Prévia:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Prévia ao vivo das camadas visuais, do indicador de preparação e da escala por grau desta habilidade</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Grau:</TM_VfxPreview_Rank>
+  <TM_VisualAspect_Header>Aspecto Visual Elemental (Paleta VFX)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>Padrão da escola</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0} precisa despertar para a magia para sintonizar um pergaminho de aspecto visual.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0} já desbloqueou o aspecto visual {1}.</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0} desbloqueou o aspecto visual {1}! Você pode trocar a paleta de efeitos a qualquer momento no Grimório.</TM_AspectScroll_Learned>
+  <TM_Reaction_Melt>Choque Térmico!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>Condução!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>Eclipse!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>Estilhaço Carmesim!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>Fogo Selvagem!</TM_Reaction_Wildfire>
+  <TM_Primer_Fire>Fogo</TM_Primer_Fire>
+  <TM_Primer_Ice>Gelo</TM_Primer_Ice>
+  <TM_Primer_Lightning>Tempestade</TM_Primer_Lightning>
+  <TM_Primer_Holy>Luz</TM_Primer_Holy>
+  <TM_Primer_Shadow>Sombra</TM_Primer_Shadow>
+  <TM_Primer_Blood>Sangue</TM_Primer_Blood>
+  <TM_Primer_Nature>Natureza</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>Nenhuma parte estrutural ausente para restaurar</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>Mostrar alerta «Progressão do grimório pronta» (pontos não gastos e provas)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Mostra um alerta à direita da tela quando colonos têm 4+ pontos de habilidade do Grimório não gastos ou uma prova de etapa concluída. Desmarque em colônias avançadas com muitos magos de nível alto.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Mostrar alertas de estado crítico de Golem, déficit de mana de mortos-vivos e carga do Portal</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Alterna alertas à direita da tela para Golens criticamente danificados ou sem energia, déficits de mana de mortos-vivos de Necromante e carga baixa do Portal Arcano.</TM_ShowTacticalStatusAlertsDesc>
+</LanguageData>

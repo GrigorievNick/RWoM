@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ArcaneImplanter_Lesser.label>下級秘術インプランター</TM_ArcaneImplanter_Lesser.label>
+  <TM_ArcaneImplanter_Lesser.description>秘術共鳴によって、生体臓器・標準義肢・ティアI〜IIの魔法インプラントのいずれかを被施術者へ瞬時に融合させる使い切りのルーン接合印。\n\n医療用ベッドや医薬品を必要とせず、成功率100%で麻酔による昏睡も引き起こさないため、負傷した入植者を即座に戦線へ復帰させられる。</TM_ArcaneImplanter_Lesser.description>
+  <TM_ArcaneImplanter.label>上級秘術インプランター</TM_ArcaneImplanter.label>
+  <TM_ArcaneImplanter.description>あらゆる義肢、宇宙時代のバイオニック、アルコテック遺物、他Modのインプラント、人工臓器を数秒で被施術者へ接合できる、アルカレウム製の使い切り至高接合マトリクス。\n\n手術台・医薬品・手術失敗のリスク・麻酔昏睡なしに100%の移植成功を保証し、戦場で負ったばかりの切断創すら瞬時に封じる。</TM_ArcaneImplanter.description>
+  <TM_RunicMageArm.label>ルーン魔導義手</TM_RunicMageArm.label>
+  <TM_RunicMageArm.description>多関節式のルーン義手（部位効率105%、照準／詠唱遅延-6%、アビリティのクールダウン-5%）。</TM_RunicMageArm.description>
+  <TM_AetherMageArm.label>エーテル魔導義手</TM_AetherMageArm.label>
+  <TM_AetherMageArm.description>マナウィーブとヒスイで作られた秘術義手（部位効率120%、照準／詠唱遅延-12%、クールダウン-8%、魔法／武術威力+8%）。</TM_AetherMageArm.description>
+  <TM_SovereignMageArm.label>至高のアルカレウム義手</TM_SovereignMageArm.label>
+  <TM_SovereignMageArm.description>アルカレウム製の名匠義手（部位効率135%、照準／詠唱遅延-18%、クールダウン-12%、魔法／武術威力+15%、クールダウン無効化率+8%）。</TM_SovereignMageArm.description>
+  <TM_RunicStriderLeg.label>ルーンストライダー義足</TM_RunicStriderLeg.label>
+  <TM_RunicStriderLeg.description>マジサイト補助機構付きの義足（部位効率105%、移動速度+0.15、近接回避+2）。</TM_RunicStriderLeg.description>
+  <TM_AetherStriderLeg.label>エーテルストライダー義足</TM_AetherStriderLeg.label>
+  <TM_AetherStriderLeg.description>マナウィーブ製の義足（部位効率120%、移動速度+0.35、近接回避+4、運搬重量+15 kg）。</TM_AetherStriderLeg.description>
+  <TM_SovereignStriderLeg.label>至高のストライダー義足</TM_SovereignStriderLeg.label>
+  <TM_SovereignStriderLeg.description>アルカレウム懸架式義足（部位効率135%、移動速度+0.55、近接回避+7、運搬重量+30 kg、スタミナ消費-6%）。</TM_SovereignStriderLeg.description>
+  <TM_ArcaneOculus.label>秘術の魔眼</TM_ArcaneOculus.label>
+  <TM_ArcaneOculus.description>真視のルーンを宿した水晶義眼（視覚125%、射撃命中+2、魔法耐性+10%、14セル以内の透明な敵を看破）。</TM_ArcaneOculus.description>
+  <TM_SovereignOculus.label>至高の予見の魔眼</TM_SovereignOculus.label>
+  <TM_SovereignOculus.description>星界宝玉の魔眼（視覚140%、射撃命中+4、魔法耐性+18%、クラス経験値獲得+10%、22セル以内の透明な敵を看破）。</TM_SovereignOculus.description>
+  <TM_RunicSpine.label>ルーン脊椎</TM_RunicSpine.label>
+  <TM_RunicSpine.description>魔力を付与された脊柱（脊椎効率115%、運搬重量+35 kg、最大スタミナおよび回復速度+15%、精神感応度+10%）。</TM_RunicSpine.description>
+  <TM_SovereignSpine.label>至高のレイライン脊椎</TM_SovereignSpine.label>
+  <TM_SovereignSpine.description>アルカレウム製の脊椎格子（部位効率130%、運搬重量+60 kg、最大スタミナおよび回復速度+25%、最大マナ+10%、精神感応度+20%）。</TM_SovereignSpine.description>
+  <TM_RunicHeart.label>ルーン・マナ心臓</TM_RunicHeart.label>
+  <TM_RunicHeart.description>心臓発作を起こさない水晶の人工心臓（血液循環110%、最大マナ+12%、マナ回復速度+15%）。</TM_RunicHeart.description>
+  <TM_LeylineHeart.label>レイライン・マナ心臓</TM_LeylineHeart.label>
+  <TM_LeylineHeart.description>至高のアルカレウム心核（血液循環125%、最大マナ+25%、マナ回復速度+30%、マナ消費-8%、魔力衰弱を浄化）。</TM_LeylineHeart.description>
+  <TM_AetherLung.label>エーテル肺</TM_AetherLung.label>
+  <TM_AetherLung.description>マナウィーブ製の人工肺（呼吸120%、毒素耐性+25%、スタミナ消費-8%、スタミナ回復速度+10%）。</TM_AetherLung.description>
+  <TM_AlchemicalLiver.label>錬金肝臓</TM_AlchemicalLiver.label>
+  <TM_AlchemicalLiver.description>魔力を付与された変成肝臓（血液ろ過125%、毒素耐性+20%、マナ酔いとポーション／シリウム耐性を能動的に浄化）。</TM_AlchemicalLiver.description>
+  <TM_PurifierKidney.label>浄化の腎臓</TM_PurifierKidney.label>
+  <TM_PurifierKidney.description>ルーンろ過腎臓（血液ろ過125%、免疫獲得速度+18%、魔法耐性+10%）。</TM_PurifierKidney.description>
+</LanguageData>

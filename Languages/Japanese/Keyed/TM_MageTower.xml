@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TowerStart>塔の権利書には3人の名前――あなたたちの名が記されています。管理人の姿はどこにもありません。居住区画には寝床、食料、そしていくつかの道具が残されています。\n\n図書室へ続く階段は封印されています。階段を選択し、入植者に結界の解読を割り当ててください。途中で中断しても作業は再開できます。特定のクラスは必要ありません。下層の通路は屋外へと通じています。階層間で人員や物資を行き来させるには階段を使用してください。\n\n扉に残された走り書きにはこうあります。「読む者を守るため、図書室を閉ざした。他の扉を開ける前にそのことを忘れるな」\n\n第1章では居住区画と図書室を探索できます。</TM_TowerStart>
+  <TM_TowerEnter>次の階へ進む</TM_TowerEnter>
+  <TM_TowerReturn>前の階へ戻る</TM_TowerReturn>
+  <TM_TowerSealed>図書室の結界がまだ解読されていません。</TM_TowerSealed>
+  <TM_TowerStudyProgress>結界解読: {0}</TM_TowerStudyProgress>
+  <TM_TowerStudy>結界を解読する</TM_TowerStudy>
+  <TM_TowerStudyDesc>階段で解読作業を行う入植者を選択します。2,500ティックの作業が必要ですが、特定のクラスや素材は不要です。中断しても進捗は保持されます。</TM_TowerStudyDesc>
+  <TM_TowerNoWorker>階段に到達できる作業可能な入植者がいません。</TM_TowerNoWorker>
+  <TM_TowerOpened>図書室の結界が解除され、階段を通れるようになりました。</TM_TowerOpened>
+  <TM_TowerRead>管理人の手紙を読む</TM_TowerRead>
+  <TM_TowerReadDesc>塔の書庫に残された記録を読みます。</TM_TowerReadDesc>
+  <TM_TowerArchiveTitle>管理人の最後の手紙</TM_TowerArchiveTitle>
+  <TM_TowerArchiveText>権利書を手にする者へ\n\n私は逃げたのではない。上階の扉は私自身の手で閉ざし、私はその向こう側に留まっている。図書室の結界は、弟子たちが私の後を追わぬよう設けたものだ。それを解いたのなら、お前たちには弟子たち以上の忍耐があるのだろう。\n\n書物は好きに持っていくといい。部屋も修繕して使え。だが、上階の封印に何が封じられているかを理解するまで、決して手を出してはならない。あの扉を守っているものたちは、すべてが私の秘宝を守っているわけではないのだ。\n\nもし誰かが現れ、私が彼らの聖遺物を盗んだと主張したなら、こう問い返すがいい――その聖遺物が何を封じるために使われていたのか、と。\n\n――管理人\n\n裏面には業務用通路の印が記されている。書庫で「業務用通路を開く」を実行できる。厨房は今も石の従僕たちが警護しているため、突入前に部隊を整えること。</TM_TowerArchiveText>
+  <TM_TowerArchiveRead>管理人の手紙はすでに読まれています。</TM_TowerArchiveRead>
+  <TM_TowerArchiveUnread>管理人の手紙がまだ読まれずに残っています。</TM_TowerArchiveUnread>
+  <TM_TowerEvacuate>屋外マップを放棄する前に、塔の内部から全員を退避させてください。</TM_TowerEvacuate>
+  <TM_TowerSearch>調査する</TM_TowerSearch>
+  <TM_TowerSearchDesc>入植者を送って痕跡を調査させます。600ティックの作業が必要です。中断しても進捗は保持されます。</TM_TowerSearchDesc>
+  <TM_TowerReread>回収した手記を読む</TM_TowerReread>
+  <TM_TowerSearchProgress>調査進捗: {0}</TM_TowerSearchProgress>
+  <TM_TowerClueDone>この痕跡はすでに調査済みです。</TM_TowerClueDone>
+  <TM_TowerTraceFound>管理人の痕跡</TM_TowerTraceFound>
+  <TM_TowerLibraryDiscovered>打ち捨てられた図書室</TM_TowerLibraryDiscovered>
+  <TM_TowerLibraryObjective>書庫は依然として封印されています。北西の書架にある焦げた目録、南西に散乱した弟子の手記、そして北東の書斎にある研究記録の3つの痕跡を調査してください。それぞれが書庫の封印の一部を復元します。\n\n3つすべてを回収したら、北側の書庫で管理人の手紙を読んで隠し保管庫を開きましょう。他の棚には本、スクロール、マギサイト、古い衣服が残されています。再入場しても物資は補充されません。</TM_TowerLibraryObjective>
+  <TM_TowerArchiveLocked>書庫は封印されています。調査済みの痕跡: {0}/3。焦げた目録、弟子の手記、管理人の研究記録を調査してください。</TM_TowerArchiveLocked>
+  <TM_TowerClue1>出火元は施錠された本棚の内部だったようだ。何者かが上階の研究室に関する記述をすべて塗り潰し、余白に一言だけ書き残している――「束縛を決して破壊するな」。書庫の封印の第1部を回収した。</TM_TowerClue1>
+  <TM_TowerClue2>弟子の手記には、何年も前に封鎖されたはずの階層から足音が聞こえたと記されている。管理人は全員に退去を命じたが、自らは同行を拒んだという。最後のページから書庫の封印の第2部を回収した。</TM_TowerClue2>
+  <TM_TowerClue3>管理人の計算式は召喚ではなく「封じ込め」に関するものだった。敵対者と目される名前と並んで、結界強化のための支払い記録が残されている。最後の注釈により書庫の封印が完全に復元された。3つの痕跡をすべて調べたら、北の書庫へ戻ろう。</TM_TowerClue3>
+</LanguageData>

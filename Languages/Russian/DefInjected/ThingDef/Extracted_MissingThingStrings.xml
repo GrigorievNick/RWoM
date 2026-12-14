@@ -5,8 +5,8 @@
 	<TM_GloryMaul.comps.5.enchantedAction.actionLabel>Даровать мощь</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
 	<TM_Ruunbled.comps.5.enchantedAction.actionLabel>Стремительность</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
 	<TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>Стремительность</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
-	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>ㅤ</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
-	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>ㅤ</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
-	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>ㅤ</TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
-	<TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>ㅤ</TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+	<TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+	<TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label></TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
 </LanguageData>

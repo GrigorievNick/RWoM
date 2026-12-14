@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritPossessionSkillsHeader>憑依中のスピリット「{0}」のスキル:</TM_SpiritPossessionSkillsHeader>
+  <TM_SpiritPossessionPassionMajor>（情熱: 大）</TM_SpiritPossessionPassionMajor>
+  <TM_SpiritPossessionPassionMinor>（情熱: 小）</TM_SpiritPossessionPassionMinor>
+  <TM_SpiritPossessionSkillDisabled>（作業不可）</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>スピリット</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>憑依中のスピリットの精神特性: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>スピリット憑依中は抑制されています: {0}</TM_SpiritTraitSuppressedTip>
+</LanguageData>

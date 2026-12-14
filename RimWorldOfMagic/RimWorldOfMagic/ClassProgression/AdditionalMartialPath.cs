@@ -53,5 +53,15 @@ namespace TorannMagic.ClassProgression
             discipline = null;
             return null;
         }
+
+        internal static IEnumerable<(AdditionalMartialPath handler, DisciplineProgress discipline)> AllActive(ClassProgressionState state)
+        {
+            if (state == null) yield break;
+            foreach (var path in Paths)
+            {
+                var d = state.Find(path.Id);
+                if (d != null) yield return (path, d);
+            }
+        }
     }
 }

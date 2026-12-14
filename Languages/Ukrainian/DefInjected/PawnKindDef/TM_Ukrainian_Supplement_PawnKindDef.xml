@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CovenAcolyte.label>послушник ковену</TM_CovenAcolyte.label>
+  <TM_CovenArchmage.label>архімаг ковену</TM_CovenArchmage.label>
+  <TM_CovenInvoker.label>заклинач ковену</TM_CovenInvoker.label>
+  <TM_FleshGolemK.lifeStages.0.labelPlural>големи з плоті</TM_FleshGolemK.lifeStages.0.labelPlural>
+  <TM_FleshGolemK.lifeStages.1.labelPlural>големи з плоті</TM_FleshGolemK.lifeStages.1.labelPlural>
+  <TM_FleshGolemK.lifeStages.2.labelPlural>големи з плоті</TM_FleshGolemK.lifeStages.2.labelPlural>
+  <TM_FleshGolemK.lifeStages.3.labelPlural>големи з плоті</TM_FleshGolemK.lifeStages.3.labelPlural>
+  <TM_GraniteGolemK.lifeStages.0.labelPlural>гранітні големи</TM_GraniteGolemK.lifeStages.0.labelPlural>
+  <TM_GraniteGolemK.lifeStages.1.labelPlural>гранітні големи</TM_GraniteGolemK.lifeStages.1.labelPlural>
+  <TM_GraniteGolemK.lifeStages.2.labelPlural>гранітні големи</TM_GraniteGolemK.lifeStages.2.labelPlural>
+  <TM_GraniteGolemK.lifeStages.3.labelPlural>гранітні големи</TM_GraniteGolemK.lifeStages.3.labelPlural>
+  <TM_GuildShadowmage.label>арканіст гільдії</TM_GuildShadowmage.label>
+  <TM_GuildSpellblade.label>чароклинок гільдії</TM_GuildSpellblade.label>
+  <TM_GuildStalker.label>ловець гільдії</TM_GuildStalker.label>
+  <TM_HollowGolemK.lifeStages.0.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.0.labelPlural>
+  <TM_HollowGolemK.lifeStages.1.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.1.labelPlural>
+  <TM_HollowGolemK.lifeStages.10.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.10.labelPlural>
+  <TM_HollowGolemK.lifeStages.11.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.11.labelPlural>
+  <TM_HollowGolemK.lifeStages.12.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.12.labelPlural>
+  <TM_HollowGolemK.lifeStages.2.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.2.labelPlural>
+  <TM_HollowGolemK.lifeStages.3.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.3.labelPlural>
+  <TM_HollowGolemK.lifeStages.4.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.4.labelPlural>
+  <TM_HollowGolemK.lifeStages.5.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.5.labelPlural>
+  <TM_HollowGolemK.lifeStages.6.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.6.labelPlural>
+  <TM_HollowGolemK.lifeStages.7.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.7.labelPlural>
+  <TM_HollowGolemK.lifeStages.8.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.8.labelPlural>
+  <TM_HollowGolemK.lifeStages.9.labelPlural>пустотілі големи</TM_HollowGolemK.lifeStages.9.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.0.labelPlural>вапнякові големи</TM_LimestoneGolemK.lifeStages.0.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.1.labelPlural>вапнякові големи</TM_LimestoneGolemK.lifeStages.1.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.2.labelPlural>вапнякові големи</TM_LimestoneGolemK.lifeStages.2.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.3.labelPlural>вапнякові големи</TM_LimestoneGolemK.lifeStages.3.labelPlural>
+  <TM_MaharalGolemK.lifeStages.0.labelPlural>махарал-големи</TM_MaharalGolemK.lifeStages.0.labelPlural>
+  <TM_MaharalGolemK.lifeStages.1.labelPlural>махарал-големи</TM_MaharalGolemK.lifeStages.1.labelPlural>
+  <TM_MaharalGolemK.lifeStages.2.labelPlural>махарал-големи</TM_MaharalGolemK.lifeStages.2.labelPlural>
+  <TM_MaharalGolemK.lifeStages.3.labelPlural>махарал-големи</TM_MaharalGolemK.lifeStages.3.labelPlural>
+  <TM_MarbleGolemK.lifeStages.0.labelPlural>мармурові големи</TM_MarbleGolemK.lifeStages.0.labelPlural>
+  <TM_MarbleGolemK.lifeStages.1.labelPlural>мармурові големи</TM_MarbleGolemK.lifeStages.1.labelPlural>
+  <TM_MarbleGolemK.lifeStages.2.labelPlural>мармурові големи</TM_MarbleGolemK.lifeStages.2.labelPlural>
+  <TM_MarbleGolemK.lifeStages.3.labelPlural>мармурові големи</TM_MarbleGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.0.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.0.labelPlural>
+  <TM_MechaGolemK.lifeStages.1.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.1.labelPlural>
+  <TM_MechaGolemK.lifeStages.10.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.10.labelPlural>
+  <TM_MechaGolemK.lifeStages.11.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.11.labelPlural>
+  <TM_MechaGolemK.lifeStages.12.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.12.labelPlural>
+  <TM_MechaGolemK.lifeStages.2.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.2.labelPlural>
+  <TM_MechaGolemK.lifeStages.3.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.4.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.4.labelPlural>
+  <TM_MechaGolemK.lifeStages.5.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.5.labelPlural>
+  <TM_MechaGolemK.lifeStages.6.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.6.labelPlural>
+  <TM_MechaGolemK.lifeStages.7.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.7.labelPlural>
+  <TM_MechaGolemK.lifeStages.8.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.8.labelPlural>
+  <TM_MechaGolemK.lifeStages.9.labelPlural>меха-големи</TM_MechaGolemK.lifeStages.9.labelPlural>
+  <TM_OrderChampion.label>чемпіон ордену</TM_OrderChampion.label>
+  <TM_OrderKnight.label>лицар ордену</TM_OrderKnight.label>
+  <TM_OrderRecruit.label>новобранець ордену</TM_OrderRecruit.label>
+  <TM_Poppi.labelFemale>самиця Поппі</TM_Poppi.labelFemale>
+  <TM_Poppi.labelFemalePlural>самиці Поппі</TM_Poppi.labelFemalePlural>
+  <TM_Poppi.labelMale>самець Поппі</TM_Poppi.labelMale>
+  <TM_Poppi.labelMalePlural>самці Поппі</TM_Poppi.labelMalePlural>
+  <TM_Poppi.lifeStages.0.labelFemale>самиця Поппі</TM_Poppi.lifeStages.0.labelFemale>
+  <TM_Poppi.lifeStages.0.labelFemalePlural>самиці Поппі</TM_Poppi.lifeStages.0.labelFemalePlural>
+  <TM_Poppi.lifeStages.0.labelMale>самець Поппі</TM_Poppi.lifeStages.0.labelMale>
+  <TM_Poppi.lifeStages.0.labelMalePlural>самці Поппі</TM_Poppi.lifeStages.0.labelMalePlural>
+  <TM_Poppi.lifeStages.1.labelFemale>самиця Поппі</TM_Poppi.lifeStages.1.labelFemale>
+  <TM_Poppi.lifeStages.1.labelFemalePlural>самиці Поппі</TM_Poppi.lifeStages.1.labelFemalePlural>
+  <TM_Poppi.lifeStages.1.labelMale>самець Поппі</TM_Poppi.lifeStages.1.labelMale>
+  <TM_Poppi.lifeStages.1.labelMalePlural>самці Поппі</TM_Poppi.lifeStages.1.labelMalePlural>
+  <TM_Poppi.lifeStages.2.labelFemale>самиця Поппі</TM_Poppi.lifeStages.2.labelFemale>
+  <TM_Poppi.lifeStages.2.labelFemalePlural>самиці Поппі</TM_Poppi.lifeStages.2.labelFemalePlural>
+  <TM_Poppi.lifeStages.2.labelMale>самець Поппі</TM_Poppi.lifeStages.2.labelMale>
+  <TM_Poppi.lifeStages.2.labelMalePlural>самці Поппі</TM_Poppi.lifeStages.2.labelMalePlural>
+  <TM_SandstoneGolemK.lifeStages.0.labelPlural>пісковикові големи</TM_SandstoneGolemK.lifeStages.0.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.1.labelPlural>пісковикові големи</TM_SandstoneGolemK.lifeStages.1.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.2.labelPlural>пісковикові големи</TM_SandstoneGolemK.lifeStages.2.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.3.labelPlural>пісковикові големи</TM_SandstoneGolemK.lifeStages.3.labelPlural>
+  <TM_SilkGolemK.label>шовковий голем</TM_SilkGolemK.label>
+  <TM_SilkGolemK.lifeStages.0.labelPlural>шовкові големи</TM_SilkGolemK.lifeStages.0.labelPlural>
+  <TM_SilkGolemK.lifeStages.1.labelPlural>шовкові големи</TM_SilkGolemK.lifeStages.1.labelPlural>
+  <TM_SilkGolemK.lifeStages.2.labelPlural>шовкові големи</TM_SilkGolemK.lifeStages.2.labelPlural>
+  <TM_SilkGolemK.lifeStages.3.labelPlural>шовкові големи</TM_SilkGolemK.lifeStages.3.labelPlural>
+  <TM_SlateGolemK.lifeStages.0.labelPlural>сланцеві големи</TM_SlateGolemK.lifeStages.0.labelPlural>
+  <TM_SlateGolemK.lifeStages.1.labelPlural>сланцеві големи</TM_SlateGolemK.lifeStages.1.labelPlural>
+  <TM_SlateGolemK.lifeStages.2.labelPlural>сланцеві големи</TM_SlateGolemK.lifeStages.2.labelPlural>
+  <TM_SlateGolemK.lifeStages.3.labelPlural>сланцеві големи</TM_SlateGolemK.lifeStages.3.labelPlural>
+  <TM_SpiritBear.lifeStages.0.labelPlural>духи ведмедів</TM_SpiritBear.lifeStages.0.labelPlural>
+  <TM_SpiritMongoose.lifeStages.0.labelPlural>духи мангустів</TM_SpiritMongoose.lifeStages.0.labelPlural>
+  <TM_SpiritWolf.lifeStages.0.labelPlural>духи вовків</TM_SpiritWolf.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.0.labelPlural>кам'яні големи</TM_StoneGolemK.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.1.labelPlural>кам'яні големи</TM_StoneGolemK.lifeStages.1.labelPlural>
+  <TM_StoneGolemK.lifeStages.2.labelPlural>кам'яні големи</TM_StoneGolemK.lifeStages.2.labelPlural>
+  <TM_StoneGolemK.lifeStages.3.labelPlural>кам'яні големи</TM_StoneGolemK.lifeStages.3.labelPlural>
+  <TM_StrawGolemK.label>солом'яний голем</TM_StrawGolemK.label>
+  <TM_StrawGolemK.lifeStages.0.labelPlural>солом'яні големи</TM_StrawGolemK.lifeStages.0.labelPlural>
+  <TM_StrawGolemK.lifeStages.1.labelPlural>солом'яні големи</TM_StrawGolemK.lifeStages.1.labelPlural>
+  <TM_StrawGolemK.lifeStages.2.labelPlural>солом'яні големи</TM_StrawGolemK.lifeStages.2.labelPlural>
+  <TM_StrawGolemK.lifeStages.3.labelPlural>солом'яні големи</TM_StrawGolemK.lifeStages.3.labelPlural>
+  <TM_TowerServitorKind.label>кам'яний кухонний слуга</TM_TowerServitorKind.label>
+  <TM_Undead.labelPlural>нежить</TM_Undead.labelPlural>
+  <TM_WoodGolemK.label>дерев'яний голем</TM_WoodGolemK.label>
+  <TM_WoodGolemK.lifeStages.0.labelPlural>дерев'яні големи</TM_WoodGolemK.lifeStages.0.labelPlural>
+  <TM_WoodGolemK.lifeStages.1.labelPlural>дерев'яні големи</TM_WoodGolemK.lifeStages.1.labelPlural>
+  <TM_WoodGolemK.lifeStages.2.labelPlural>дерев'яні големи</TM_WoodGolemK.lifeStages.2.labelPlural>
+  <TM_WoodGolemK.lifeStages.3.labelPlural>дерев'яні големи</TM_WoodGolemK.lifeStages.3.labelPlural>
+</LanguageData>

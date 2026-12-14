@@ -27,96 +27,96 @@
 	<TM_TechnoWeapon_Base0.label>техно оружие</TM_TechnoWeapon_Base0.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base0.description>Оружие изменено техномантом</TM_TechnoWeapon_Base0.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base0.verbs.0.label>ㅤ</TM_TechnoWeapon_Base0.verbs.0.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base0.verbs.0.label></TM_TechnoWeapon_Base0.verbs.0.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base0.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base0.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base1.label>техно оружие</TM_TechnoWeapon_Base1.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base1.description>Оружие изменено техномантом</TM_TechnoWeapon_Base1.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base1.verbs.0.label>ㅤ</TM_TechnoWeapon_Base1.verbs.0.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base1.verbs.0.label></TM_TechnoWeapon_Base1.verbs.0.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base1.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base1.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base2.label>техно оружие</TM_TechnoWeapon_Base2.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base2.description>Оружие изменено техномантом</TM_TechnoWeapon_Base2.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base2.verbs.0.label>ㅤ</TM_TechnoWeapon_Base2.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base2.verbs.0.label></TM_TechnoWeapon_Base2.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base2.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base2.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base3.label>техно оружие</TM_TechnoWeapon_Base3.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base3.description>Оружие изменено техномантом</TM_TechnoWeapon_Base3.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base3.verbs.0.label>ㅤ</TM_TechnoWeapon_Base3.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base3.verbs.0.label></TM_TechnoWeapon_Base3.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base3.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base3.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base4.label>техно оружие</TM_TechnoWeapon_Base4.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base4.description>Оружие изменено техномантом</TM_TechnoWeapon_Base4.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base4.verbs.0.label>ㅤ</TM_TechnoWeapon_Base4.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base4.verbs.0.label></TM_TechnoWeapon_Base4.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base4.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base4.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base5.label>техно оружие</TM_TechnoWeapon_Base5.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base5.description>Оружие изменено техномантом</TM_TechnoWeapon_Base5.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base5.verbs.0.label>ㅤ</TM_TechnoWeapon_Base5.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base5.verbs.0.label></TM_TechnoWeapon_Base5.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base5.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base5.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base6.label>техно оружие</TM_TechnoWeapon_Base6.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base6.description>Оружие изменено техномантом</TM_TechnoWeapon_Base6.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base6.verbs.0.label>ㅤ</TM_TechnoWeapon_Base6.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base6.verbs.0.label></TM_TechnoWeapon_Base6.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base6.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base6.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base7.label>техно оружие</TM_TechnoWeapon_Base7.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base7.description>Оружие изменено техномантом</TM_TechnoWeapon_Base7.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base7.verbs.0.label>ㅤ</TM_TechnoWeapon_Base7.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base7.verbs.0.label></TM_TechnoWeapon_Base7.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base7.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base7.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base8.label>техно оружие</TM_TechnoWeapon_Base8.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base8.description>Оружие изменено техномантом</TM_TechnoWeapon_Base8.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base8.verbs.0.label>ㅤ</TM_TechnoWeapon_Base8.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base8.verbs.0.label></TM_TechnoWeapon_Base8.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base8.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base8.tools.0.label>
 	<!--                     EN: techno weapon-->
 	<TM_TechnoWeapon_Base9.label>техно оружие</TM_TechnoWeapon_Base9.label>
 	<!--                           EN: A weapon modified by a technomancer-->
 	<TM_TechnoWeapon_Base9.description>Оружие изменено техномантом</TM_TechnoWeapon_Base9.description>
-	<!--                             EN: ㅤ-->
-	<TM_TechnoWeapon_Base9.verbs.0.label>ㅤ</TM_TechnoWeapon_Base9.verbs.0.label>
-	<!--                                      EN: ㅤ-->
-	<TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>ㅤ</TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+	<!--                             EN: -->
+	<TM_TechnoWeapon_Base9.verbs.0.label></TM_TechnoWeapon_Base9.verbs.0.label>
+	<!--                                      EN: -->
+	<TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
 	<!--                             EN: weapon smash-->
 	<TM_TechnoWeapon_Base9.tools.0.label>Сокрушающее оружие</TM_TechnoWeapon_Base9.tools.0.label>
 </LanguageData>

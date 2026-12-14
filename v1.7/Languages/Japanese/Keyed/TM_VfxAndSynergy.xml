@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxIntensity>呪文VFX＆発光エフェクト強度:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>呪文演出、二重パス発光、詠唱準備中の魔法陣、および聖域床エフェクトの明るさと不透明度を調整します。標準（85%）では目の負担を抑えつつ鮮明な戦術視認性を維持します。</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>2.5Dの詠唱魔法陣と控えめな着弾予告マーカーを表示</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>詠唱準備中に術者の手元に遠近補正されたルーン魔法陣を描画し、着弾地点には控えめな照準レティクルと小型呪文アイコンを表示して発動予定の呪文と位置を示します。</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>足元の聖域床エフェクトとアバターの輪郭発光を表示</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>壁やポーンの足元（描画順2900）に神聖・調和・儀式の魔法陣を描画し、リッチ、スピリット、昇華魔術師のシルエットに沿ったオーラ発光を表示します。</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>アビリティボタンにランク印・コストバッジ・クールダウン秒数を表示</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>アビリティボタンに系統別の四隅アクセント、ランクI〜IIIの目盛り、右上のリソース消費バッジ（不足時は赤く変化）、および正確なクールダウン秒数を表示します。</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>属性間の呪文コンボ反応を有効化（熱衝撃、感電連鎖、光闇蝕、紅蓮氷砕、野火燎原）</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>相性の良い異なる属性の攻撃が7秒以内に連続命中すると、戦術コンボ反応が発生します（同一対象につき内部クールダウン2秒）。</TM_EnableElementalReactionsDesc>
+  <TM_VfxPreview_Title>▶ プレビュー:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>このアビリティの視覚レイヤー、詠唱予告演出、およびランクに応じた変化のライブプレビュー</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>ランク:</TM_VfxPreview_Rank>
+  <TM_VisualAspect_Header>属性ビジュアル外見（VFXカラーパレット）</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>系統デフォルト</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>ビジュアル外見の巻物に同調するには、{0}が魔法に覚醒している必要があります。</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0}はすでにビジュアル外見「{1}」を解放済みです。</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0}がビジュアル外見「{1}」を解放しました！魔導書（グリモワール）からいつでもVFXパレットを切り替えられます。</TM_AspectScroll_Learned>
+  <TM_Reaction_Melt>熱衝撃！</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>感電連鎖！</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>光闇蝕！</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>紅蓮氷砕！</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>野火燎原！</TM_Reaction_Wildfire>
+  <TM_Primer_Fire>炎</TM_Primer_Fire>
+  <TM_Primer_Ice>氷</TM_Primer_Ice>
+  <TM_Primer_Lightning>雷</TM_Primer_Lightning>
+  <TM_Primer_Holy>光</TM_Primer_Holy>
+  <TM_Primer_Shadow>影</TM_Primer_Shadow>
+  <TM_Primer_Blood>血</TM_Primer_Blood>
+  <TM_Primer_Nature>自然</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>修復が必要な欠損パーツはありません</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>「魔導書の成長準備完了」アラートを表示（未使用ポイント＆試練達成）</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>入植者に4ポイント以上の未使用アビリティポイントがあるか、段階試練を達成した際に画面右側にアラートを表示します。高レベル魔術師が多い終盤の大規模コロニーではオフにできます。</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>ゴーレム危機状態・アンデッド維持マナ不足・ポータル充電低下アラートを表示</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>重度損傷・エネルギー枯渇寸前のゴーレム、ネクロマンサーのアンデッド維持マナ不足、および魔導ポータルの低チャージを知らせる画面右側アラートの表示を切り替えます。</TM_ShowTacticalStatusAlertsDesc>
+</LanguageData>

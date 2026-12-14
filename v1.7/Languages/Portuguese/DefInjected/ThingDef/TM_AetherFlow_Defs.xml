@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RawMagicyte.stuffProps.stuffAdjective>de magicite</RawMagicyte.stuffProps.stuffAdjective>
+  <TM_ArcaneDuct.label>conduta arcana</TM_ArcaneDuct.label>
+  <TM_ArcaneDuct.description>Conduta rúnica de magicite sob o piso que canaliza correntes viscosas de éter através de paredes sólidas sem quebrar o isolamento térmico.</TM_ArcaneDuct.description>
+  <TM_AetherGrate.label>grelha filtrante de éter</TM_AetherGrate.label>
+  <TM_AetherGrate.description>Grelha arcana de parede que conduz mana mantendo o isolamento térmico. Inclui filtro cristalino que bloqueia miasmas nocivos e permite a passagem de mana puro e Graça de Ânima.</TM_AetherGrate.description>
+  <TM_AetherPump.label>bomba seletiva de éter</TM_AetherPump.label>
+  <TM_AetherPump.description>Compressor seletivo de duplo frasco. Permite escolher que mana ou miasma aspirar do ar e bombear pelas tubagens.</TM_AetherPump.description>
+  <TM_AetherReservoir.label>reservatório esférico de éter</TM_AetherReservoir.label>
+  <TM_AetherReservoir.description>Tanque esférico de alta pressão que armazena mana puro ou miasma das tubagens e alimenta cristalizadores ou saídas.</TM_AetherReservoir.description>
+  <TM_AetherAstrolabe.label>astrolábio meteorológico de éter</TM_AetherAstrolabe.label>
+  <TM_AetherAstrolabe.description>Barómetro giroscópico sob cúpula de vidro que desbloqueia a previsão de 72 h de linhas ley no mapa-mundo.</TM_AetherAstrolabe.description>
+  <TM_AetherConductingWall.label>parede condutora de éter</TM_AetherConductingWall.label>
+  <TM_AetherConductingWall.description>Parede reforçada com cassetes de ventilação e calha condutora. Mantém o teto e a temperatura deixando o mana fluir livremente.</TM_AetherConductingWall.description>
+  <TM_AetherBlockingWall.label>parede bloqueadora de éter</TM_AetherBlockingWall.label>
+  <TM_AetherBlockingWall.description>Parede blindada com malha de cobre de Faraday. Bloqueia 100% da passagem de mana e miasmas (0% permeabilidade).</TM_AetherBlockingWall.description>
+  <TM_AetherFilteringWall.label>parede filtrante de éter</TM_AetherFilteringWall.label>
+  <TM_AetherFilteringWall.description>Parede com membrana alveolar de carvão e magicite. Deixa passar o mana puro normal bloqueando 100% das impurezas e miasmas.</TM_AetherFilteringWall.description>
+  <TM_AetherConduit.label>tubagem de bomba de éter</TM_AetherConduit.label>
+  <TM_AetherConduit.description>Tubagem isolada que passa sob paredes e pisos, conduzindo mana ou miasmas das bombas para reservatórios, cristalizadores e saídas.</TM_AetherConduit.description>
+  <TM_AetherOutlet.label>saída de bomba de éter</TM_AetherOutlet.label>
+  <TM_AetherOutlet.description>Poste difusor com válvula manual que liberta no ar o mana ou miasma recebido pela tubagem.</TM_AetherOutlet.description>
+  <TM_AetherCrystallizer.label>cristalizador de mana e miasmas</TM_AetherCrystallizer.label>
+  <TM_AetherCrystallizer.description>Cuba criogénica ligada às tubagens que condensa automaticamente 100 unidades de mana ou miasma em cristais sólidos.</TM_AetherCrystallizer.description>
+  <TM_ManaCrucible.label>cadinho de mana</TM_ManaCrucible.label>
+  <TM_ManaCrucible.description>Pilar acelerador compacto que consome 1 Cristal de Mana Puro por dia para dar +300% de velocidade às bancadas num raio de 6 células, emitindo Éter Selvagem. Também aceita os 4 cristais de impureza.</TM_ManaCrucible.description>
+  <TM_ManaCrystal_Pure.label>cristal de mana puro</TM_ManaCrystal_Pure.label>
+  <TM_ManaCrystal_Pure.description>Lingotes translúcidos de mana puro condensado. Combustível principal do Cadinho de Mana (+300% velocidade por 24 h).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Necrotic.label>cristal de miasma necrótico</TM_ManaCrystal_Necrotic.label>
+  <TM_ManaCrystal_Necrotic.description>Lingotes esmeralda de miasma necrótico para o Cadinho (+350%), morteiros ou neutralização com Ânima.</TM_ManaCrystal_Necrotic.description>
+  <TM_ManaCrystal_Wild.label>cristal de éter selvagem</TM_ManaCrystal_Wild.label>
+  <TM_ManaCrystal_Wild.description>Lingotes violetas de éter selvagem para sobrecarga +400% do Cadinho, obuses PEM ou destilação.</TM_ManaCrystal_Wild.description>
+  <TM_ManaCrystal_Anima.label>cristal de graça de ânima</TM_ManaCrystal_Anima.label>
+  <TM_ManaCrystal_Anima.description>Lingotes turquesa-dourados de Ânima para modo harmónico do Cadinho (+180% e +6 humor), obuses purificadores ou neutralização.</TM_ManaCrystal_Anima.description>
+  <TM_ManaCrystal_Void.label>cristal de névoa do vazio</TM_ManaCrystal_Void.label>
+  <TM_ManaCrystal_Void.description>Lingotes carmesim do Vazio para +300% velocidade e +35% eficiência de círculos mágicos, obuses de pavor ou neutralização.</TM_ManaCrystal_Void.description>
+  <TM_Shell_NecroticMiasma.label>obuz de miasma necrótico</TM_Shell_NecroticMiasma.label>
+  <TM_Shell_NecroticMiasma.description>Obuz de morteiro que liberta uma nuvem de miasma necrótico: arrefece inimigos vivos e cura mortos-vivos aliados.</TM_Shell_NecroticMiasma.description>
+  <TM_Bullet_Shell_NecroticMiasma.label>obuz de miasma necrótico</TM_Bullet_Shell_NecroticMiasma.label>
+  <TM_Shell_WildSurge.label>obuz PEM de éter selvagem</TM_Shell_WildSurge.label>
+  <TM_Shell_WildSurge.description>Obuz de morteiro com descarga PEM que atordoa mecanoides e escudos saturando a área com Éter Selvagem.</TM_Shell_WildSurge.description>
+  <TM_Bullet_Shell_WildSurge.label>obuz PEM de éter selvagem</TM_Bullet_Shell_WildSurge.label>
+  <TM_Shell_AnimaGrace.label>obuz purificador de ânima</TM_Shell_AnimaGrace.label>
+  <TM_Shell_AnimaGrace.description>Obuz de morteiro que purifica miasmas hostis, cura aliados vivos e queima mortos-vivos.</TM_Shell_AnimaGrace.description>
+  <TM_Bullet_Shell_AnimaGrace.label>obuz purificador de ânima</TM_Bullet_Shell_AnimaGrace.label>
+  <TM_Shell_VoidHaze.label>obuz de pavor do vazio</TM_Shell_VoidHaze.label>
+  <TM_Shell_VoidHaze.description>Obuz de morteiro que cobre a área com névoa do Vazio, drenando o mana inimigo e espalhando pavor.</TM_Shell_VoidHaze.description>
+  <TM_Bullet_Shell_VoidHaze.label>obuz de pavor do vazio</TM_Bullet_Shell_VoidHaze.label>
+  <TM_Weapon_GrenadeNecroMute.label>granadas necróticas de silêncio</TM_Weapon_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeNecroMute.description>Granadas antimagos não letais tipo PEM carregadas com cristais necróticos. Não causam dano físico: libertam miasma necrótico, queimam 28% de mana, interrompem conjurações e silenciam magos por 12 s.</TM_Weapon_GrenadeNecroMute.description>
+  <TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>lançar granada necrótica de silêncio</TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>
+  <TM_Proj_GrenadeNecroMute.label>granada necrótica de silêncio</TM_Proj_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeVoidMute.label>granadas do vazio de silêncio</TM_Weapon_GrenadeVoidMute.label>
+  <TM_Weapon_GrenadeVoidMute.description>Granadas antimagos não letais carregadas com cristais do Vazio. Sem dano físico: colapsam o mana da área para 0% de vácuo, queimam 40% de mana, silenciam magos por 14 s e concedem Clareza Antimagia a soldados comuns.</TM_Weapon_GrenadeVoidMute.description>
+  <TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>lançar granada do vazio de silêncio</TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>
+  <TM_Proj_GrenadeVoidMute.label>granada do vazio de silêncio</TM_Proj_GrenadeVoidMute.label>
+  <TM_Apparel_AetherModularBelt.label>cinto modular de éter</TM_Apparel_AetherModularBelt.label>
+  <TM_Apparel_AetherModularBelt.description>Condensador de cintura exclusivo para combatentes sem classe mágica ou marcial. Aceita os 5 cristais:
+- Puro: barreira de 110 PV que permite disparar.
+- Selvagem: -35% recarga/mira e detonação de bolsas de mana.
+- Necrótico/Vazio: balas e golpes queimam mana e silenciam 4 s.
+- Ânima: biorregeneração em combate.</TM_Apparel_AetherModularBelt.description>
+  <TM_AetherFieldSuppressor.label>supressor de éter de campo</TM_AetherFieldSuppressor.label>
+  <TM_AetherFieldSuppressor.description>Pilão tático antimagia que drena o mana num raio de 6.9 células até ao vácuo. Impede feitiços pesados inimigos, concede Clareza Antimagia a soldados comuns e envia o mana recolhido para condutas ligadas.</TM_AetherFieldSuppressor.description>
+  <TM_AetherArcTurret.label>torreta de arco etéreo</TM_AetherArcTurret.label>
+  <TM_AetherArcTurret.description>Torreta automática sem desgaste de aço que dispara éter pressurizado de condutas e reservatórios ligados. Adapta o feixe conforme o fluido: Puro (alta penetração), Selvagem (arco PEM), Necrótico/Vazio (silêncio etéreo e queima de mana) ou Ânima (purga mortos-vivos e miasmas).</TM_AetherArcTurret.description>
+  <TM_Gun_AetherArcTurret.label>emissor de arco etéreo</TM_Gun_AetherArcTurret.label>
+  <TM_Gun_AetherArcTurret.description>Emissor prismático de carril duplo de uma torreta de arco etéreo.</TM_Gun_AetherArcTurret.description>
+  <TM_Bullet_AetherArcTurret.label>lança de arco etéreo</TM_Bullet_AetherArcTurret.label>
+</LanguageData>

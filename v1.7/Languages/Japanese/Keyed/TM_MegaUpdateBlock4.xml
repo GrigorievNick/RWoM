@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemGrimoire_Title>ゴーレム魔導書</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>3列構成の「ゴーレム魔導書」を開きます。ゴーレムのリアルタイム積層プレビューの確認、導入済み・未導入強化の一覧表示、不足部品のコロニー作業台へのワンクリック製作予約が可能です。</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>利用可能なコロニーのゴーレムがありません。</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>稼働中</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>休眠中</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>名前変更</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>戦闘装備表示</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>プレビュー中</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>北</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>東</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>南</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>西</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>起動中...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>エネルギー</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>機体構造耐久</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>損傷部位 {0}箇所</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>強化進行度</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>装甲</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>対応作業</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>導入済み</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>未導入</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>コア</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>武装</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>装甲</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>特殊</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>スロット</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>置換対象</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>修復</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>有効</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>コア＆エネルギー</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>武装＆四肢アタッチメント</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>装甲＆フレーム</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>特殊モジュール</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>強化モジュールを選択すると必要条件の確認と製作予約を行えます。</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>現在のレベル</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>{0}件予約中</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>欠損した機体パーツを修復します</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>研究条件</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>必要な研究: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>必要な作業台: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>{1}とスロット[{0}]を共有しています（導入すると置き換わります）。</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>必要素材とコロニー備蓄</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>物理素材は不要です。</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>{1}で {0}個を製作予約</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>予約済み（{0}/{1}） ― {2}へ移動</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>休眠用の作業台がありません</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>直接強化レシピなし</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>最大レベルまで予約済み</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>最大強化レベルに到達済み</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>利用不可</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>強化を予約してゴーレムを帰還させる</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>ゴーレムに強化を予約する</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>不足部品を製作予約（{0}）＋強化予約</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>製作可能なすべての部品が準備完了または予約済みです</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>なし</TM_None>
+  <TM_Clear>クリア</TM_Clear>
+  <TM_Filter_All>すべて</TM_Filter_All>
+  <TM_LevelShort>Lv.</TM_LevelShort>
+  <TM_ImplantStat_MaxMP>最大マナ</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>マナ回復</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>最大スタミナ</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>スタミナ回復</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>アビリティのクールダウン</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>マナ消費</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>スタミナ消費</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>秘術・武術威力</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>秘術耐性</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>クラス経験値獲得量</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>クールダウン無効化率</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>{0}セル以内の透明な敵を看破する</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>マナ酔い・秘術衰弱を浄化する</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>ポーションおよびシリウム耐性の回復を加速する</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>秘術インプラント融合...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>秘術融合により、あらゆる義肢、バイオニック、アルコテック、または臓器インプラントを入植者へ即座に結合します ― 成功率100%、手術用ベッド不要、医薬品不要、麻酔による昏睡なし。</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>秘術融合により、義肢、生体臓器、またはティアI〜IIの魔法インプラントを入植者へ即座に結合します ― 成功率100%、手術用ベッド不要、医薬品不要、麻酔による昏睡なし。</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>{0}を使用</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>コロニーの備蓄に適合するインプラントが見つかりません。</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>秘術インプラント融合（{0}種利用可能）...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>秘術インプランターに到達できる実行可能な入植者がいません。</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>欠損部位を復元！</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>{0}を移植できる有効な身体部位を持つ到達可能な入植者がいません。</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0}は秘術融合によって{2}の{3}に{1}を結合しました。</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>魔術師</TM_MageTag>
+  <TM_CircleStat_SuccessBonus>儀式成功率ボーナス</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>素材共鳴による魔法陣の儀式成功率ボーナスです。</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>触媒コスト還元率</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>魔法陣の魔導象嵌によって温存される儀式素材の割合です。</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>儀式持続時間ボーナス</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>この魔法陣を通じて発動した天候およびワールド状態の持続時間を延長します。</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>マナ消費軽減</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>儀式に参加する魔術師から消費される総マナ量を軽減します。</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>儀式規模ボーナス</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>この魔法陣で発動する儀式のイベントポイントと効果規模を増幅します。</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>魔法陣定員: 最大{0}人 ・ 待機可能なコロニー魔術師: {1}人（合計 {2} MP）</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>成功率</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>触媒温存</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>持続時間</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>効果規模</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>素材共鳴</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>儀式キュー一時停止中（{0}）</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>出口へカメラ移動</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>対になっているポータルの転移先へカメラを移動します。</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>ポータル充填（{0}%）</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>コロニーの魔術師に指示してこのポータルへマナを注ぎ込ませます（通行1回につき5%、備蓄ゾーン転移には10%消費）。</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>備蓄物資を転送</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>ポータルの備蓄ゾーンに置かれたアイテムを対の転移先へ一括転送します（10%以上のチャージが必要）。</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>10%以上のポータルチャージが必要です</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>ポータルを閉じる</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>コロニーの魔術師に指示してこのポータルの接続リンクを切断させます。</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>このポータル命令を実行できる到達可能な入植者魔術師がいません。</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>魔導チャージ: {0}%（転移可能回数: {1}回）</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>接続先: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>未接続 ― ペアリングするには「空間折り畳み」を習得したアルカニストを選択してください。</TM_PortalInspect_Unlinked>
+</LanguageData>

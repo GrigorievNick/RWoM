@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>Ability icon style</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>Switch live between the remastered 128x128 Vanilla + RWoM icons (default) and the original Old-style icons without restarting the game.</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>New (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>Old-style (Classic)</TM_AbilityIconStyle_Classic>
+</LanguageData>

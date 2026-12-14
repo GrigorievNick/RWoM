@@ -38,7 +38,7 @@
 Увеличение урона: +10%
 Перезарядка: -10%</TM_ElephantBow.description>
 
-	<TM_ElephantBow.verbs.0.label>ㅤ</TM_ElephantBow.verbs.0.label>
+	<TM_ElephantBow.verbs.0.label></TM_ElephantBow.verbs.0.label>
 
 	<TM_ElephantBow.tools.0.label>конечность</TM_ElephantBow.tools.0.label>
 
@@ -139,7 +139,7 @@
 Перезарядка: -10%
 Прирост опыта класса: -20%</TM_ThrumBow.description>
 
-	<TM_ThrumBow.verbs.0.label>ㅤ</TM_ThrumBow.verbs.0.label>
+	<TM_ThrumBow.verbs.0.label></TM_ThrumBow.verbs.0.label>
 
 	<TM_ThrumBow.tools.0.label>конечность</TM_ThrumBow.tools.0.label>
 
@@ -170,7 +170,7 @@
 Восстановление энергии: +5%
 Увеличение урона: +15%</TM_FireWand.description>
 
-	<TM_FireWand.verbs.0.label>ㅤ</TM_FireWand.verbs.0.label>
+	<TM_FireWand.verbs.0.label></TM_FireWand.verbs.0.label>
 
 	<TM_FireWand.tools.0.label>жезл</TM_FireWand.tools.0.label>
 
@@ -185,7 +185,7 @@
 Восстановление энергии: +5%
 Увеличение урона: +15%</TM_IceWand.description>
 
-	<TM_IceWand.verbs.0.label>ㅤ</TM_IceWand.verbs.0.label>
+	<TM_IceWand.verbs.0.label></TM_IceWand.verbs.0.label>
 
 	<TM_IceWand.tools.0.label>жезл</TM_IceWand.tools.0.label>
 
@@ -200,7 +200,7 @@
 Восстановление энергии: +5%
 Увеличение урона: +15%</TM_LightningWand.description>
 
-	<TM_LightningWand.verbs.0.label>ㅤ</TM_LightningWand.verbs.0.label>
+	<TM_LightningWand.verbs.0.label></TM_LightningWand.verbs.0.label>
 
 	<TM_LightningWand.tools.0.label>жезл</TM_LightningWand.tools.0.label>
 
@@ -215,7 +215,7 @@
 
 Аугментация открывает способность: тайный барьер</TM_DefenderStaff.description>
 
-	<TM_DefenderStaff.verbs.0.label>ㅤ</TM_DefenderStaff.verbs.0.label>
+	<TM_DefenderStaff.verbs.0.label></TM_DefenderStaff.verbs.0.label>
 
 	<TM_DefenderStaff.tools.0.label>жезл</TM_DefenderStaff.tools.0.label>
 
@@ -232,7 +232,7 @@
 Восстановление энергии: +10%
 Увеличение урона: +40%</TM_BlazingPowerStaff.description>
 
-	<TM_BlazingPowerStaff.verbs.0.label>ㅤ</TM_BlazingPowerStaff.verbs.0.label>
+	<TM_BlazingPowerStaff.verbs.0.label></TM_BlazingPowerStaff.verbs.0.label>
 
 	<TM_BlazingPowerStaff.tools.0.label>жезл</TM_BlazingPowerStaff.tools.0.label>
 
@@ -254,7 +254,7 @@
 
 Способность: Град</TM_WinterStaff.description>
 
-	<TM_WinterStaff.verbs.0.label>ㅤ</TM_WinterStaff.verbs.0.label>
+	<TM_WinterStaff.verbs.0.label></TM_WinterStaff.verbs.0.label>
 
 	<TM_WinterStaff.tools.0.label>стержень</TM_WinterStaff.tools.0.label>
 
@@ -266,7 +266,7 @@
 
 	<Seer_FireRing.description>Древний артефакт, привязанный к владельцу, позволяющий элементарным токам течь через носителя. Если носитель отделен от кольца, контракт, связывающий его с этим царством, аннулируется, уничтожая артефакт.</Seer_FireRing.description>
 
-	<Seer_FireRing.verbs.0.label>ㅤ</Seer_FireRing.verbs.0.label>
+	<Seer_FireRing.verbs.0.label></Seer_FireRing.verbs.0.label>
 
 	<Seer_FireRing.tools.0.label>элементальный удар</Seer_FireRing.tools.0.label>
 
@@ -276,7 +276,7 @@
 
 	<Seer_IceRing.description>Древний артефакт, привязанный к владельцу, позволяющий элементарным токам течь через носителя. Если носитель отделен от кольца, контракт, связывающий его с этим царством, аннулируется, уничтожая артефакт.</Seer_IceRing.description>
 
-	<Seer_IceRing.verbs.0.label>ㅤ</Seer_IceRing.verbs.0.label>
+	<Seer_IceRing.verbs.0.label></Seer_IceRing.verbs.0.label>
 
 	<Seer_IceRing.tools.0.label>элементальный удар</Seer_IceRing.tools.0.label>
 
@@ -286,7 +286,7 @@
 
 	<Seer_LightningRing.description>Древний артефакт, привязанный к владельцу, позволяющий элементарным токам течь через носителя. Если носитель отделен от кольца, контракт, связывающий его с этим царством, аннулируется, уничтожая артефакт.</Seer_LightningRing.description>
 
-	<Seer_LightningRing.verbs.0.label>ㅤ</Seer_LightningRing.verbs.0.label>
+	<Seer_LightningRing.verbs.0.label></Seer_LightningRing.verbs.0.label>
 
 	<Seer_LightningRing.tools.0.label>элементальный удар</Seer_LightningRing.tools.0.label>
 </LanguageData>

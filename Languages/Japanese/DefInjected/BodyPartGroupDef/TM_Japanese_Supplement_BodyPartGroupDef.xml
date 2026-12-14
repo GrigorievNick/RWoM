@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Demon_Horns.label>角</Demon_Horns.label>
+  <Demon_LeftArm.label>左腕</Demon_LeftArm.label>
+  <Demon_Legs.label>両脚</Demon_Legs.label>
+  <Demon_RightArm.label>右腕</Demon_RightArm.label>
+  <Demon_Wings.label>翼</Demon_Wings.label>
+  <Flesh_Arms.label>強打</Flesh_Arms.label>
+  <Flesh_Eyes.label>両目</Flesh_Eyes.label>
+  <Flesh_Horns.label>角</Flesh_Horns.label>
+  <Flesh_LeftArm_Brace.label>腕甲</Flesh_LeftArm_Brace.label>
+  <Flesh_LeftArm_Cleaver.label>肉斬り刃</Flesh_LeftArm_Cleaver.label>
+  <Flesh_RightArm_Brace.label>腕甲</Flesh_RightArm_Brace.label>
+  <Flesh_RightArm_Cleaver.label>肉斬り刃</Flesh_RightArm_Cleaver.label>
+  <Flesh_Tusks.label>牙</Flesh_Tusks.label>
+  <Golem_Arms.label>強打</Golem_Arms.label>
+  <Golem_Eyes.label>両目</Golem_Eyes.label>
+  <Hollow_Axe.label>虚ろの戦斧</Hollow_Axe.label>
+  <Hollow_Claws.label>虚ろの鉤爪</Hollow_Claws.label>
+  <Hollow_Decay.label>腐朽の接触</Hollow_Decay.label>
+  <Hollow_FocusGems.label>集束宝珠</Hollow_FocusGems.label>
+  <Hollow_Staff.label>虚ろの杖</Hollow_Staff.label>
+  <Maharal_Arms.label>両腕</Maharal_Arms.label>
+  <Mecha_Base.label>体当たり</Mecha_Base.label>
+  <Mecha_LeftArm.label>左腕</Mecha_LeftArm.label>
+  <Mecha_LeftArm_Axe.label>メカアックス</Mecha_LeftArm_Axe.label>
+  <Mecha_LeftArm_Sword.label>メカソード</Mecha_LeftArm_Sword.label>
+  <Mecha_RightArm.label>右腕</Mecha_RightArm.label>
+  <Mecha_RightArm_Hammer.label>メカハンマー</Mecha_RightArm_Hammer.label>
+  <Minion_Horns.label>角</Minion_Horns.label>
+  <Minion_Teeth.label>歯</Minion_Teeth.label>
+  <Sentinel_Claws.label>鉤爪</Sentinel_Claws.label>
+  <Sentinel_Teeth.label>歯</Sentinel_Teeth.label>
+  <Stone_Arms.label>両腕</Stone_Arms.label>
+  <Straw_Arms.label>両腕</Straw_Arms.label>
+  <TM_PoppiSnuggle.label>歯</TM_PoppiSnuggle.label>
+  <TM_Silk_Arms.label>両腕</TM_Silk_Arms.label>
+  <TM_Wood_Base.label>移動基部</TM_Wood_Base.label>
+  <TM_Wood_Manipulator.label>中枢力場</TM_Wood_Manipulator.label>
+</LanguageData>

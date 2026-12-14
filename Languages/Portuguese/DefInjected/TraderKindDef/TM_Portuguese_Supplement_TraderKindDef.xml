@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AssassinGuild_Base.label>fornecedor da guilda</TM_AssassinGuild_Base.label>
+  <TM_AssassinGuild_Caravan.label>fornecedor da guilda</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>fornecedor da guilda</TM_AssassinGuild_Visitor.label>
+  <TM_DarkCoven_Base.label>mercador de reagentes do coven</TM_DarkCoven_Base.label>
+  <TM_DarkCoven_Caravan.label>mercador de reagentes do coven</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>mercador de reagentes do coven</TM_DarkCoven_Visitor.label>
+  <TM_WarriorOrder_Base.label>intendente da ordem</TM_WarriorOrder_Base.label>
+  <TM_WarriorOrder_Caravan.label>intendente da ordem</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>intendente da ordem</TM_WarriorOrder_Visitor.label>
+</LanguageData>

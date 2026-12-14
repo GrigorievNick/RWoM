@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ClawSweep.label>利爪横扫</TM_ClawSweep.label>
+  <TM_DeathGaze.label>死亡凝视</TM_DeathGaze.label>
+  <TM_DecayTouch.label>凋零之触</TM_DecayTouch.label>
+  <TM_DecimationSlam.label>毁灭猛击</TM_DecimationSlam.label>
+  <TM_GolemSmash.label>魔像重砸</TM_GolemSmash.label>
+  <TM_NullCleave.label>破魔劈斩</TM_NullCleave.label>
+  <TM_ShadowBurn.label>暗影灼烧</TM_ShadowBurn.label>
+  <TM_Spectral.label>幽魂打击</TM_Spectral.label>
+  <TM_SpiritTap.label>汲灵打击</TM_SpiritTap.label>
+</LanguageData>

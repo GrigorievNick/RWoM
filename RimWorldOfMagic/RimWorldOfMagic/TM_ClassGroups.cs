@@ -58,6 +58,7 @@ namespace TorannMagic
             ("TM_Brightmage", "magicPowerBrightmage"),
             ("TM_Shaman", "magicPowerShaman"),
             ("TM_Golemancer", "magicPowerGolemancer"),
+            ("TM_WeatherMage", "magicPowerWeather"),
         };
 
         // exposed for the coverage regression tests
@@ -70,15 +71,39 @@ namespace TorannMagic
             {
                 return null;
             }
+            List<MightPower> first = null;
+            List<MightPower> combined = null;
             foreach (var entry in MightMap)
             {
                 TraitDef trait = DefDatabase<TraitDef>.GetNamedSilentFail(entry.trait);
                 if (trait != null && pawn.story.traits.HasTrait(trait))
                 {
-                    return ResolveMightList(data, entry.list);
+                    var list = ResolveMightList(data, entry.list);
+                    if (list == null) continue;
+                    if (first == null) first = list;
+                    else if (!ReferenceEquals(first, list))
+                    {
+                        combined ??= new List<MightPower>(first);
+                        foreach (var p in list)
+                            if (p != null && !combined.Contains(p)) combined.Add(p);
+                    }
                 }
             }
-            return null;
+            foreach (var cc in TM_ClassState.CurrentCustomClasses(pawn, false))
+            {
+                if (cc?.classTrait != null && MightMap.Any(e => e.trait == cc.classTrait.defName))
+                    continue;
+                var list = ClassProgression.CustomClassProgression.ResolveMightPowers(data, cc);
+                if (list == null || list.Count == 0) continue;
+                if (first == null) first = list;
+                else if (!ReferenceEquals(first, list))
+                {
+                    combined ??= new List<MightPower>(first);
+                    foreach (var p in list)
+                        if (p != null && !combined.Contains(p)) combined.Add(p);
+                }
+            }
+            return combined ?? first;
         }
 
         public static List<MagicPower> GetMagicClassGroup(Pawn pawn, MagicData data)
@@ -89,15 +114,39 @@ namespace TorannMagic
             {
                 return null;
             }
+            List<MagicPower> first = null;
+            List<MagicPower> combined = null;
             foreach (var entry in MagicMap)
             {
                 TraitDef trait = DefDatabase<TraitDef>.GetNamedSilentFail(entry.trait);
                 if (trait != null && pawn.story.traits.HasTrait(trait))
                 {
-                    return ResolveMagicList(data, entry.field);
+                    var list = ResolveMagicList(data, entry.field);
+                    if (list == null) continue;
+                    if (first == null) first = list;
+                    else if (!ReferenceEquals(first, list))
+                    {
+                        combined ??= new List<MagicPower>(first);
+                        foreach (var p in list)
+                            if (p != null && !combined.Contains(p)) combined.Add(p);
+                    }
                 }
             }
-            return null;
+            foreach (var cc in TM_ClassState.CurrentCustomClasses(pawn, true))
+            {
+                if (cc?.classTrait != null && MagicMap.Any(e => e.trait == cc.classTrait.defName))
+                    continue;
+                var list = ClassProgression.CustomClassProgression.ResolveMagicPowers(data, cc);
+                if (list == null || list.Count == 0) continue;
+                if (first == null) first = list;
+                else if (!ReferenceEquals(first, list))
+                {
+                    combined ??= new List<MagicPower>(first);
+                    foreach (var p in list)
+                        if (p != null && !combined.Contains(p)) combined.Add(p);
+                }
+            }
+            return combined ?? first;
         }
 
         public static List<MightPower> ResolveMightList(MightData data, string propertyName)

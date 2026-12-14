@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>fabricar obuses de miasma necrótico x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>Monta 2 obuses de miasma necrótico com aço e 1 cristal necrótico.</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>A fabricar obuses de miasma necrótico.</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>fabricar obuses PEM de éter selvagem x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>Monta 2 obuses PEM de éter selvagem com aço e 1 cristal selvagem.</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>A fabricar obuses PEM de éter selvagem.</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>fabricar obuses purificadores de ânima x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>Monta 2 obuses purificadores de Ânima com aço e 1 cristal de Ânima.</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>A fabricar obuses purificadores de Ânima.</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>fabricar obuses de pavor do vazio x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>Monta 2 obuses de pavor do Vazio com aço e 1 cristal do Vazio.</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>A fabricar obuses de pavor do Vazio.</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>neutralizar cristal necrótico e de ânima (x2 puros)</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>Reage 1 cristal necrótico com 1 cristal de Ânima para obter 2 cristais de mana puro.</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>A neutralizar cristais opostos.</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>neutralizar cristal selvagem e do vazio (x2 puros)</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>Reage 1 cristal selvagem com 1 cristal do Vazio para obter 2 cristais de mana puro.</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>A neutralizar cristais selvagens e do vazio.</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>destilar 3 cristais impuros em 1 cristal puro</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>Purifica quaisquer 3 cristais de impureza em 1 cristal de mana puro.</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>A destilar cristais impuros.</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

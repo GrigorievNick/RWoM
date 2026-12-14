@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritIdentity>灵体</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>灵魂工作</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>点</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>灵体通过施展能力获取经验，并消耗魔法点数学习法术与被动能力。“灵体控制”可降低被动能量流失；“灵体操控”可改善附身效果并提高能量上限。附身躯体（包括复苏的尸体）期间，灵体每天基础恢复10点能量（不含加成）。</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>搬运与清洁</TM_SpiritWork0>
+  <TM_SpiritWork1>种植</TM_SpiritWork1>
+  <TM_SpiritWork2>采矿</TM_SpiritWork2>
+  <TM_SpiritWork3>建造</TM_SpiritWork3>
+  <TM_SpiritWork4>医疗</TM_SpiritWork4>
+  <TM_SpiritWork5>驯兽</TM_SpiritWork5>
+  <TM_SpiritWork6>烹饪</TM_SpiritWork6>
+  <TM_SpiritWork7>狩猎</TM_SpiritWork7>
+  <TM_SpiritWork8>手工、锻造与缝纫</TM_SpiritWork8>
+  <TM_SpiritWork9>艺术</TM_SpiritWork9>
+  <TM_SpiritWork10>监管与社交</TM_SpiritWork10>
+  <TM_SpiritWork11>研究</TM_SpiritWork11>
+  <TM_SpiritWork12>魔法作业</TM_SpiritWork12>
+  <TM_SpiritWork13>基础工作与看护</TM_SpiritWork13>
+  <TM_SpiritWork14>其他工作</TM_SpiritWork14>
+  <TM_SpiritWorkRules>以下等级在体外灵体状态下生效。灵体原本即可从事的工作起始无惩罚；其余工作起始具有 −20 有效技能惩罚（最低为 0）。背景故事限制与技能门槛仍然适用。</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>工作效率：{0}%。每工作一天额外消耗能量：{1}。</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>技能惩罚：{0}。每工作一天额外消耗能量：{1}。</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>工作速度：{0}%。</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>技能惩罚：{0}。无技能要求的工作速度：{1}%。</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>技能惩罚：{0}。</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>体外有效技能：{0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>法力上限</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>灵能上限</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>每级提高10点最大灵体能量。</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

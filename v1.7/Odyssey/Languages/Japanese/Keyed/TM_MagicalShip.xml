@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_MagicalVoyagersStartDialog>空が裂け、2つの世界が衝突しました。あなたの船はどうにか次元越えを生き延びたものの、見慣れた故郷の大地はもうどこにもありません。3人の魔術師は未知の惑星の地表に立っています。\n\n小さな船には、この世界を旅するための魔法コア、スラスター、ビーコンが備わっています。準備が整ったら操縦コンソールから発進しましょう。燃料は限られているため、長距離の航海に出る前に補給してください。\n\n住居、物資、そしてさらなる研究は自らの手で切り拓くしかありません。新たな旅がここから始まります。</TM_MagicalVoyagersStartDialog>
+  <TM_MagicalSurfaceOnly>このシナリオは惑星地表から開始する必要があります。</TM_MagicalSurfaceOnly>
+</LanguageData>

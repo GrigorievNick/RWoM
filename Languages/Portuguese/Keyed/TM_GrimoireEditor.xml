@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_EditorTitle>Editor do grimório</TM_EditorTitle>
+  <TM_EditorOpen>Abrir editor do grimório</TM_EditorOpen>
+  <TM_EditorOpenTip>Edita a classe e a progressão RWoM desta personagem. O editor permanece associado à personagem indicada no cabeçalho.</TM_EditorOpenTip>
+  <TM_EditorDev>DEV: Editor do grimório</TM_EditorDev>
+  <TM_EditorNoClass>Sem classe</TM_EditorNoClass>
+  <TM_EditorClassTab>Classe e progressão</TM_EditorClassTab>
+  <TM_EditorProgressTab>Níveis e pontos</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>Feitiços e técnicas</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>Nível mágico</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>Nível marcial</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>Habilidades aprendidas: {0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>Conta as famílias distintas de feitiços e técnicas aprendidas, incluindo passivas. Patamares superiores e entradas repetidas não contam como habilidades extra.</TM_EditorCountTip>
+  <TM_EditorClassTip>A classe RWoM atual, a vocação base e o grau de progressão. Mago, Guerreiro e Guerreiro-mago são ramos base; não concedem especialização nem níveis gratuitos.</TM_EditorClassTip>
+  <TM_EditorBeta>Progressão de classe beta</TM_EditorBeta>
+  <TM_EditorModeTip>Escolhe o sistema de progressão para a próxima atribuição de classe. O modo beta tem de estar ativado nas definições do RWoM. Alterar apenas esta caixa não modifica a personagem.</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>Filtra as classes por nome ou identificador interno. Seleciona uma entrada e depois aplica a mudança de classe.</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>Procura feitiços e técnicas pelo nome. Passa o cursor sobre um cartão para leres a descrição da habilidade.</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>Mudar de classe reinicia os pontos investidos em habilidades. Revê as regras de reinício antes de aplicar.</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>As mudanças de classe clássicas reiniciam a experiência, os níveis e as melhorias. As mudanças em modo beta mantêm a experiência e os níveis apenas em ramos mágicos ou marciais partilhados, reiniciando as melhorias e recalculando os pontos livres. Um novo ramo começa do zero. Os feitiços aprendidos autonomamente por pergaminho são mantidos. Transformações espirituais e classes atribuídas por genes requerem as suas próprias ações suportadas. Mudar de classe descarta rascunhos por aplicar em todas as secções do editor.</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>Aplicar mudança de classe</TM_EditorApplyClass>
+  <TM_EditorXP>Experiência total</TM_EditorXP>
+  <TM_EditorPoints>Pontos por gastar</TM_EditorPoints>
+  <TM_EditorLevelTip>Define o nível dentro do limite suportado por esta classe. A experiência total é ajustada ao intervalo do nível selecionado quando necessário. Os pontos livres são editados em separado.</TM_EditorLevelTip>
+  <TM_EditorXPTip>Experiência total acumulada. Ao aplicar, é limitada ao intervalo do nível selecionado para que o tick seguinte do jogo não anule o nível escolhido. Não são consumidos objetos de aprendizagem nem recursos.</TM_EditorXPTip>
+  <TM_EditorPointsTip>Pontos de melhoria por gastar. Alterar este valor não compra nem remove melhorias de habilidades.</TM_EditorPointsTip>
+  <TM_EditorApply>Aplicar alterações</TM_EditorApply>
+  <TM_EditorDiscard>Descartar e recarregar</TM_EditorDiscard>
+  <TM_EditorApplied>Alterações aplicadas.</TM_EditorApplied>
+  <TM_EditorDraftHint>As edições ficam em rascunho até serem aplicadas. Fechar descarta as alterações por aplicar.</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>O editor do grimório de outra personagem está aberto. Descartar as alterações por aplicar e abrir a personagem selecionada?</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>Esta personagem não pode ser editada agora. Conclui primeiro qualquer transformação ou possessão ativa.</TM_EditorUnavailable>
+  <TM_EditorStale>A progressão da personagem mudou enquanto este rascunho estava aberto. Recarrega os valores atuais antes de aplicar.</TM_EditorStale>
+  <TM_EditorRange>Um valor está fora do intervalo suportado. Os níveis e pontos não podem ser negativos.</TM_EditorRange>
+  <TM_EditorMissingBranch>Atribui uma classe mágica ou marcial compatível antes de editares este ramo de progressão.</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>Ativa a progressão beta nas definições do RWoM antes de atribuíres uma classe beta.</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>Esta classe ou transformação não tem atribuição suportada no editor.</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>Aprendido</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>Concede ou esquece esta habilidade ao aplicar. Esquecê-la reinicia o seu patamar e melhorias.</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>Edição avançada</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>Ignora os requisitos de etapa de aprendizagem da classe. Continua a ser necessário um ramo mágico ou marcial compatível. Isto não ativa o modo de programador.</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>Patamar da habilidade</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>Seleciona a variante da habilidade dentro desta família. Zero corresponde ao primeiro patamar; o tempo de recarga atual é preservado.</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>Poder</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>Eficiência</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>Versatilidade</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>Define o grau de melhoria dentro do intervalo suportado pela habilidade. Um máximo de zero significa que esta melhoria não está disponível. As alterações no editor não gastam nem reembolsam pontos de habilidade.</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>Preferência de lançamento automático</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>Guarda a preferência de lançamento automático para esta habilidade. Apenas habilidades com suporte para lançamento automático a podem utilizar.</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>Aplica as edições pendentes desta habilidade à personagem, ao grimório e aos botões de habilidade.</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>Voltar às habilidades</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>Regressa à lista e descarta as alterações por aplicar nesta habilidade.</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>Esta habilidade está bloqueada pela progressão de classe atual.</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>Melhorias globais</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>Aplica todas as melhorias globais pendentes. Não são gastos nem reembolsados pontos de habilidade. A mana e a resistência atuais não são preenchidas.</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>Descarta as melhorias globais pendentes e recarrega os valores atuais da personagem.</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>Recursos</TM_EditorResourceTab>
+  <TM_EditorMana>Mana</TM_EditorMana>
+  <TM_EditorStamina>Resistência</TM_EditorStamina>
+  <TM_EditorFill>Encher</TM_EditorFill>
+  <TM_EditorResourceTip>Edita a quantidade atual do recurso nas mesmas unidades do grimório (100 = uma reserva base). «Encher» prepara o máximo normal atual; prime «Aplicar» para confirmar. A mana sobrecarregada existente é preservada se não for alterada. Isto não altera o máximo nem a regeneração.</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>Descarta as edições pendentes de recursos e lê os valores atuais da personagem.</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>Esta personagem ainda não tem necessidade de mana ou resistência. Atribui uma classe e deixa o RWoM inicializar primeiro os seus recursos.</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>Reiniciar tempos de recarga das habilidades RWoM ao aplicar</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>Limpa os tempos de recarga mágicos e marciais atuais e guardados do RWoM. As habilidades aprendidas e respetivas melhorias mantêm-se inalteradas. Só produz efeito ao premir «Aplicar».</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>Esta etapa requer uma ação dedicada de avanço ou transformação.</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>Conclui primeiro a prova desta etapa ou usa explicitamente a edição avançada para a ignorar.</TM_EditorTrialRequired>
+  <TM_EditorStages>Etapas de classe</TM_EditorStages>
+  <TM_EditorStagesTip>Inspeciona as disciplinas beta, a sua etapa atual e as provas registadas.</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>Nenhuma disciplina beta foi escolhida. Seleciona primeiro uma classe.</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>Avançar uma etapa</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>Avança esta disciplina mágica para Adepto ou Mestre e concede as habilidades da etapa sem consumir livro, experiência ou pontos. A edição normal requer a prova; a edição avançada também a marca como concluída. Esta ação aplica-se imediatamente após confirmação.</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>Fundamentos</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>Adepto</TM_EditorStageAdept>
+  <TM_EditorStageMaster>Mestre</TM_EditorStageMaster>
+  <TM_EditorStageAscended>Ascendido</TM_EditorStageAscended>
+  <TM_EditorAscend>Conceder ascensão</TM_EditorAscend>
+  <TM_EditorAscendTip>Concede a etapa ascendida e a habilidade suprema desta disciplina sem consumir uma oferenda ritual. O modo avançado também regista a prova de ascensão. Apenas uma disciplina mágica elegível pode ascender. Isto concede a habilidade; não a lança nem transforma a personagem num lich. Aplica-se após confirmação.</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>Escolher avanço</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>Escolhe a etapa seguinte de guerreiro e a respetiva especialização através da lógica normal da classe. O modo avançado pode concluir a prova. O nível 30 continua a ser necessário para a ascensão; edita o nível em separado se necessário. A experiência e os pontos de habilidade são preservados. Aplica-se após confirmação.</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>É necessário nível 30 de guerreiro para este avanço. Altera-o em «Níveis e pontos», se desejares.</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>A classe recusou esta escolha. Pode faltar uma habilidade obrigatória ou a escolha pode entrar em conflito com a progressão mantida. O editor não concluiu a prova.</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>Último círculo</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>Cobrir aliado</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>Escolhe a escola de armas do Super Soldado. Isto concede a respetiva especialização sem alterar o nível, a experiência ou a etapa de progressão. A escola é escolhida apenas uma vez nesta disciplina.</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>Por aprender</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>Esquecer este feitiço também cancela a marca temporal atual e descarta o destino guardado, bem como o registo de saúde e necessidades. A saúde e as necessidades atuais da personagem não sofrem alterações.</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>Não foi possível atualizar a habilidade. O editor restaurou os dados anteriores da habilidade e os respetivos botões; o teu rascunho continua aberto.</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>Não foi possível conceder as habilidades da etapa. A etapa, as provas e os dados de habilidades anteriores foram restaurados. Podes tentar novamente.</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>Aplica os níveis, a experiência e os pontos disponíveis nesta secção. As edições pendentes noutros separadores são mantidas.</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>Descarta os níveis, a experiência e os pontos pendentes nesta secção e recarrega os valores atuais da personagem. As edições pendentes noutros separadores são mantidas.</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>Fecha o editor e descarta todas as alterações por aplicar. As alterações já aplicadas mantêm-se na personagem.</TM_EditorCloseTip>
+  <TM_EditorLineage>Linhagem</TM_EditorLineage>
+  <TM_EditorLineageMagic>Geração mágica</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>Geração marcial</TM_EditorLineageMight>
+  <TM_EditorLineageBack>Voltar aos níveis</TM_EditorLineageBack>
+  <TM_EditorLineageHint>Introduz cada geração em separado. Usa 0 para limpar a linhagem herdada e depois clica em «Aplicar».</TM_EditorLineageHint>
+  <TM_EditorLineageClear>Limpar</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>Introduz um número inteiro não negativo.</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>Sem linhagem herdada.</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>Geração {0}. Dano das habilidades +{1}. Recuperação de recursos +{2}.</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>Geração {0} (adormecida). Quando ativa: dano das habilidades +{1} e recuperação de recursos +{2}.</TM_EditorLineageDormantPreview>
+</LanguageData>

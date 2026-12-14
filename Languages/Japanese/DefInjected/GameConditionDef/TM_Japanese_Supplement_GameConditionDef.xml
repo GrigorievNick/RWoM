@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <DarkClouds.description>不吉な影が大地を覆っている。黒雲の暗い影には生者を呪う禍々しい気配が潜んでいる。</DarkClouds.description>
+  <DarkClouds.endMessage>暗雲が晴れつつある。</DarkClouds.endMessage>
+  <DarkClouds.label>暗雲</DarkClouds.label>
+  <DarkClouds.letterText>不吉な影が大地を覆っている。黒雲の暗い影には生者を呪う禍々しい気配が潜んでいる。</DarkClouds.letterText>
+  <DarkThunderstorm.description>この黒雲の奥には悪意に満ちたエネルギーが渦巻いている。</DarkThunderstorm.description>
+  <DarkThunderstorm.endMessage>猛烈な雷嵐が遠ざかりつつある。</DarkThunderstorm.endMessage>
+  <DarkThunderstorm.label>猛烈な雷嵐</DarkThunderstorm.label>
+  <DemonAssault.description>終焉の刻が迫っている――荒れ狂うデーモンたちがコロニーを襲撃中だ！\n破滅の先触れのように、空から炎と灰が降り注ぎ始めた。\n\nこれら地獄の魔物たちは多彩な攻撃と厄介な戦術を繰り出してくる。\nしかし、デーモンはこの世界に長時間留まることができず、約3時間後には地獄の次元へと強制送還される。この悪夢を打ち倒すか、耐え抜くのだ。\n備える時間はほとんど残されていない。\n\n健闘を祈る！</DemonAssault.description>
+  <DemonAssault.endMessage>デーモンたちは地獄の次元へと帰還した。</DemonAssault.endMessage>
+  <DemonAssault.label>デーモン襲撃</DemonAssault.label>
+  <DemonAssault.letterText>終焉の刻が迫っている――荒れ狂うデーモンたちがコロニーを襲撃中だ！\n破滅の先触れのように、空から炎と灰が降り注ぎ始めた。\n\nこれら地獄の魔物たちは多彩な攻撃と厄介な戦術を繰り出してくる。\nしかし、デーモンはこの世界に長時間留まることができず、約3時間後には地獄の次元へと強制送還される。この悪夢を打ち倒すか、耐え抜くのだ。\n備える時間はほとんど残されていない。\n\n健闘を祈る！</DemonAssault.letterText>
+  <DivineBlessing.description>大いなる存在が慈悲を求めるあなたの祈りに応えた。</DivineBlessing.description>
+  <DivineBlessing.endMessage>慈愛に満ちた気配が薄れていく。</DivineBlessing.endMessage>
+  <DivineBlessing.label>神聖なる祝福</DivineBlessing.label>
+  <DivineBlessing.letterText>慈悲を求めるあなたの祈りに大いなる存在が応えた。既存の病苦に抗う数々の祝福が授けられた。</DivineBlessing.letterText>
+  <ElementalAssault.description>敵対的なエレメンタルが世界への裂け目を穿ち、次元の裂け目から襲撃部隊を送り込もうとしている！\n\n裂け目から漏れ出すエネルギーが大気を狂わせ、裂け目の属性ごとに以下の異常現象を引き起こす：\n\n炎の裂け目：流星群と熱波\n地の裂け目：有毒ガスと動物の狂暴化\n氷の裂け目：雹嵐と急激な気温低下\n風の裂け目：激しい雷嵐</ElementalAssault.description>
+  <ElementalAssault.endMessage>次元の裂け目が閉じた。</ElementalAssault.endMessage>
+  <ElementalAssault.label>エレメンタル襲撃</ElementalAssault.label>
+  <ElementalAssault.letterText>敵対的なエレメンタルが世界への裂け目を穿ち、次元の裂け目から襲撃部隊を送り込もうとしている！\n\n裂け目から漏れ出すエネルギーが大気を狂わせ、裂け目の属性ごとに以下の異常現象を引き起こす：\n\n炎の裂け目：流星群と熱波\n地の裂け目：有毒ガスと動物の狂暴化\n氷の裂け目：雹嵐と急激な気温低下\n風の裂け目：激しい雷嵐\n\nこの悪夢を終わらせるには裂け目を破壊せよ！</ElementalAssault.letterText>
+  <ManaDrain.description>惑星の天体配列によりマナの減退が起きている。魔力に同調したすべての存在は少しずつ力を失っていく。</ManaDrain.description>
+  <ManaDrain.endMessage>マナの流れが通常に戻りつつある。</ManaDrain.endMessage>
+  <ManaDrain.label>マナ枯渇</ManaDrain.label>
+  <ManaDrain.letterText>惑星の天体配列が変化し、マナの減退を引き起こしている。\n\n魔力に同調したすべての存在は少しずつマナを失い、マナが完全に尽きると体調を崩してしまう。</ManaDrain.letterText>
+  <ManaSurge.description>惑星の天体配列によりマナの高潮が起きている。魔力に同調したすべての存在は通常より速くマナを回復する。</ManaSurge.description>
+  <ManaSurge.endMessage>マナの流れが通常に戻りつつある。</ManaSurge.endMessage>
+  <ManaSurge.label>マナ高潮</ManaSurge.label>
+  <ManaSurge.letterText>惑星の天体配列が変化し、マナの高潮を引き起こしている。魔力に同調したすべての存在は通常より速くマナを回復する。</ManaSurge.letterText>
+  <TM_ManaStorm.description>混沌の力が危険なマナストームを引き起こしている。マナストームの間、術者の外部へ魔法の意図を具現化するためにマナを行使しようとすると、呪文のマナ消費量に比例したダメージを術者自身が受ける。このダメージは詠唱開始前に適用される。マナの譲渡やエンチャント解除など、形を持たないマナ操作や自己内部への魔法行使は影響を受けない。この現象の間は魔法陣や触媒を使用できない。またマナストーム中はエネルギー消費が半減し、マナ消費軽減の上限が撤廃される。</TM_ManaStorm.description>
+  <TM_ManaStorm.endMessage>マナの流れが通常に戻りつつある。</TM_ManaStorm.endMessage>
+  <TM_ManaStorm.label>マナストーム</TM_ManaStorm.label>
+  <TM_ManaStorm.letterText>混沌の力が危険なマナの奔流を引き起こしている。\n\nマナストームの間、術者の外部へ魔法の意図を具現化するためにマナを行使しようとすると、呪文のマナ消費量に比例したダメージを術者自身が受ける。このダメージは詠唱開始前に適用される。マナの譲渡やエンチャント解除など、形を持たないマナ操作や自己内部への魔法行使は影響を受けない。この現象の間は魔法陣や触媒を使用できない。またマナストーム中はエネルギー消費が半減し、マナ消費軽減の上限が撤廃される。</TM_ManaStorm.letterText>
+  <TargetedPredatorInsanity.description>精神波動が周囲の捕食動物を狂暴化させ…敵対的な人間たちへとけしかけている。</TargetedPredatorInsanity.description>
+  <TargetedPredatorInsanity.endMessage>捕食動物を狂わせていた波動が収まった。</TargetedPredatorInsanity.endMessage>
+  <TargetedPredatorInsanity.label>捕食動物の狂乱</TargetedPredatorInsanity.label>
+  <TargetedPredatorInsanity.letterText>周囲すべての捕食動物を狂暴化させ、敵へと差し向けた。ただし注意せよ――敵がいなくなった後も、狂暴化した動物たちは狩りを続ける。</TargetedPredatorInsanity.letterText>
+  <WanderingLich.description>古代のリッチがこの地域に迷い込み、コロニーへの襲撃を準備している。\n\nリッチは単体でも強大な存在だが、その真の脅威は死者の亡骸からアンデッドを蘇らせて操る力にある。\n\nこのリッチはあらゆる生者を憎悪する太古の死霊魔術師であり、今までしぶとく生き延びてきたあなたの愉快な「生き物」の一団を消し去ろうとしている。アンデッドの大群を生み出して防衛線を押し潰し、あなたの生存の物語に終止符を打つつもりだ。\n\nリッチは定期的に新たなスケルトン戦士を生み出してコロニーを襲わせる。野ざらしの死体の近くでリッチに儀式を完遂させると、ジャイアントスケルトンが生み出される確率が高まる。アンデッドの波状攻撃で決着がつかなければ、最終的にはリッチ自身がコロニーへ直接攻め込んでくるだろう。</WanderingLich.description>
+  <WanderingLich.endMessage>リッチの襲撃が終わりを迎えつつある。</WanderingLich.endMessage>
+  <WanderingLich.label>彷徨えるリッチ</WanderingLich.label>
+  <WanderingLich.letterText>古代のリッチがこの地域に迷い込み、コロニーへの襲撃を準備している。\n\nリッチは単体でも強大な存在だが、その真の脅威は死者の亡骸からアンデッドを蘇らせて操る力にある。\n\nこのリッチはあらゆる生者を憎悪する太古の死霊魔術師であり、今までしぶとく生き延びてきたあなたの愉快な「生き物」の一団を消し去ろうとしている。アンデッドの大群を生み出して防衛線を押し潰し、あなたの生存の物語に終止符を打つつもりだ。\n\nリッチは定期的に新たなスケルトン戦士を生み出してコロニーを襲わせる。野ざらしの死体の近くでリッチに儀式を完遂させると、ジャイアントスケルトンが生み出される確率が高まる。アンデッドの波状攻撃で決着がつかなければ、最終的にはリッチ自身がコロニーへ直接攻め込んでくるだろう。</WanderingLich.letterText>
+</LanguageData>

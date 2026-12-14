@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RawMagicyte.stuffProps.stuffAdjective>魔晶</RawMagicyte.stuffProps.stuffAdjective>
+  <TM_ArcaneDuct.label>奥术魔力导管</TM_ArcaneDuct.label>
+  <TM_ArcaneDuct.description>铺设于地板或墙体下方的魔晶符文导管，能以极低阻力引导粘稠的以太魔流——甚至可直接穿透塑钢墙或深山厚岩，且不破坏房间的保温与气密性。</TM_ArcaneDuct.description>
+  <TM_AetherGrate.label>以太过滤格栅</TM_AetherGrate.label>
+  <TM_AetherGrate.description>嵌入墙体的奥术晶格阀，在保持室内恒温与气密的同时让环境魔力自由流入。配有可切换的晶格滤网，能拦截死灵瘴气、狂野以太与虚空迷雾，仅放行纯净魔力与仙灵恩泽。</TM_AetherGrate.description>
+  <TM_AetherPump.label>选择性魔力虹吸泵</TM_AetherPump.label>
+  <TM_AetherPump.description>双视液瓶选择性虹吸压缩机。可自由指定从室内空气中抽取的成分（纯净魔力、全部杂质或魔力坩埚排出的狂野以太等特定瘴气），并通过以太管道泵送至结晶器、储魔罐或排放口。</TM_AetherPump.description>
+  <TM_AetherReservoir.label>高压魔力储罐</TM_AetherReservoir.label>
+  <TM_AetherReservoir.description>安装在钢架上的球形高压储罐。可储存管道泵入（或室内过剩）的纯净魔力或单一瘴气，并按需供给结晶器或排放口。</TM_AetherReservoir.description>
+  <TM_AetherAstrolabe.label>魔网气象星盘</TM_AetherAstrolabe.label>
+  <TM_AetherAstrolabe.description>玻璃穹顶下的精密陀螺魔网气压仪。可在世界地图解锁未来 72 小时魔网与以太锋面预报滑块，并显示殖民地 24 小时与 48 小时魔力天气预报。</TM_AetherAstrolabe.description>
+  <TM_AetherConductingWall.label>导魔墙</TM_AetherConductingWall.label>
+  <TM_AetherConductingWall.description>带有双通风百叶盒与顶部导流母线的加固墙体。能支撑屋顶、保持室温并抵御袭击，同时允许环境魔力流自由穿透墙体。</TM_AetherConductingWall.description>
+  <TM_AetherBlockingWall.label>隔魔屏蔽墙</TM_AetherBlockingWall.label>
+  <TM_AetherBlockingWall.description>包覆接地铜质法拉第屏蔽网的重型墙体。可 100% 阻断一切魔力与瘴气渗透（透魔率 0%），非常适合隔离魔力坩埚车间与死灵密室。</TM_AetherBlockingWall.description>
+  <TM_AetherFilteringWall.label>滤魔净化墙</TM_AetherFilteringWall.label>
+  <TM_AetherFilteringWall.description>嵌有连续炭晶蜂窝滤芯的墙体。允许正常的纯净魔力自由流入基地，同时 100% 拦截一切溶解杂质与瘴气。</TM_AetherFilteringWall.description>
+  <TM_AetherConduit.label>魔力泵送管道</TM_AetherConduit.label>
+  <TM_AetherConduit.description>仿照标准殖民地线管设计的密封钢晶管线。可铺设在墙壁、门与地板下方，将选择性虹吸泵抽取的魔力或瘴气输送至储魔罐、结晶器与排放口。</TM_AetherConduit.description>
+  <TM_AetherOutlet.label>魔力管道排放口</TM_AetherOutlet.label>
+  <TM_AetherOutlet.description>带手动截止手轮的立柱式扩散排放口。可将管道输送来的魔力或废气排入周围空气——既可用于给法师圣所增压，也可将魔力坩埚的狂野以太废气排到室外。</TM_AetherOutlet.description>
+  <TM_AetherCrystallizer.label>魔力与瘴气结晶器</TM_AetherCrystallizer.label>
+  <TM_AetherCrystallizer.description>连接魔力泵送管道的低温凝结釜。无需殖民者操作，即可将管网输入的 100 单位纯净魔力或特定瘴气自动凝结为纯净魔晶或杂质水晶锭。</TM_AetherCrystallizer.description>
+  <TM_ManaCrucible.label>魔力坩埚加速器</TM_ManaCrucible.label>
+  <TM_ManaCrucible.description>紧凑型工坊加速柱：每天消耗 1 枚纯净魔晶，为周围 6 格内所有生产工作台提供 +300% 工作速度加成（不可叠加）。燃烧纯净魔晶时会向室内排放狂野以太废气——请用隔魔屏蔽墙封闭车间，并用选择性虹吸泵抽走废气！也可装填 4 种杂质水晶：仙灵（+180%速度与+6心情）、狂野（+400%超频）、死灵（+350%速度与修复亡灵）、虚空（+300%速度并增幅法阵与魔像台）。</TM_ManaCrucible.description>
+  <TM_ManaCrystal_Pure.label>纯净魔晶锭</TM_ManaCrystal_Pure.label>
+  <TM_ManaCrystal_Pure.description>由结晶器凝结而成的半透明纯净魔力晶锭。魔力坩埚的标准燃料（每枚维持 24 小时 +300% 生产速度）。</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Necrotic.label>死灵瘴气晶锭</TM_ManaCrystal_Necrotic.label>
+  <TM_ManaCrystal_Necrotic.description>由死灵瘴气凝结的深绿晶锭。可用于魔力坩埚死灵模式（+350%速度并修复亡灵）、制造死灵瘴气迫击炮弹，或与仙灵水晶中和生成 2 枚纯净魔晶。</TM_ManaCrystal_Necrotic.description>
+  <TM_ManaCrystal_Wild.label>狂野以太晶锭</TM_ManaCrystal_Wild.label>
+  <TM_ManaCrystal_Wild.description>由魔力风暴或魔力坩埚废气凝结而成的紫电晶锭。可驱动 12 小时 +400% 坩埚超频、制造狂野以太电磁迫击炮弹，或提纯为纯净魔晶。</TM_ManaCrystal_Wild.description>
+  <TM_ManaCrystal_Anima.label>仙灵恩泽晶锭</TM_ManaCrystal_Anima.label>
+  <TM_ManaCrystal_Anima.description>由神圣仙灵气流凝结的青金晶锭。可用于魔力坩埚安宁模式（+180%速度、+6工匠心情与加速愈合）、制造仙灵净化迫击炮弹，或中和死灵晶锭生成纯净魔晶。</TM_ManaCrystal_Anima.description>
+  <TM_ManaCrystal_Void.label>虚空迷雾晶锭</TM_ManaCrystal_Void.label>
+  <TM_ManaCrystal_Void.description>由虚空迷雾凝结的深红晶锭。可为魔力坩埚提供 +300% 工作台加速并令周围魔法阵、奥术电容与魔像台效率 +35%，也可制造虚空惊惧迫击炮弹或与狂野水晶中和。</TM_ManaCrystal_Void.description>
+  <TM_Shell_NecroticMiasma.label>死灵瘴气迫击炮弹</TM_Shell_NecroticMiasma.label>
+  <TM_Shell_NecroticMiasma.description>装填粉碎死灵晶锭的迫击炮弹。爆炸后释放随风漂移的翠绿死灵瘴云，冻伤削弱活体敌人并治愈友方亡灵。</TM_Shell_NecroticMiasma.description>
+  <TM_Bullet_Shell_NecroticMiasma.label>死灵瘴气迫击炮弹</TM_Bullet_Shell_NecroticMiasma.label>
+  <TM_Shell_WildSurge.label>狂野以太电磁炮弹</TM_Shell_WildSurge.label>
+  <TM_Shell_WildSurge.description>装填不稳定狂野水晶的迫击炮弹。引爆强力奥术电磁脉冲（瘫痪机械族、炮塔与护盾），并令目标区充满引发奥术过载的狂野以太。</TM_Shell_WildSurge.description>
+  <TM_Bullet_Shell_WildSurge.label>狂野以太电磁炮弹</TM_Bullet_Shell_WildSurge.label>
+  <TM_Shell_AnimaGrace.label>仙灵净化迫击炮弹</TM_Shell_AnimaGrace.label>
+  <TM_Shell_AnimaGrace.description>装填仙灵恩泽水晶的迫击炮弹。可瞬间净化落点区域的有害瘴气，治疗友方伤员并灼烧敌方亡灵。</TM_Shell_AnimaGrace.description>
+  <TM_Bullet_Shell_AnimaGrace.label>仙灵净化迫击炮弹</TM_Bullet_Shell_AnimaGrace.label>
+  <TM_Shell_VoidHaze.label>虚空惊惧迫击炮弹</TM_Shell_VoidHaze.label>
+  <TM_Shell_VoidHaze.description>装填深红虚空晶锭的迫击炮弹。将目标笼罩在令人窒息的虚空迷雾中，抽干敌方法师法力并瓦解士气。</TM_Shell_VoidHaze.description>
+  <TM_Bullet_Shell_VoidHaze.label>虚空惊惧迫击炮弹</TM_Bullet_Shell_VoidHaze.label>
+  <TM_Weapon_GrenadeNecroMute.label>死灵禁魔手雷</TM_Weapon_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeNecroMute.description>类似电磁脉冲手雷的非致命反法师战术手雷，填充了高压死灵瘴气晶锭。爆炸不造成任何物理生命值伤害，而是释放死灵瘴气、燃烧 28% 法力、打断吟唱并使法师陷入 12 秒以太禁魔。</TM_Weapon_GrenadeNecroMute.description>
+  <TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>投掷死灵禁魔手雷</TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>
+  <TM_Proj_GrenadeNecroMute.label>死灵禁魔手雷</TM_Proj_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeVoidMute.label>虚空禁魔手雷</TM_Weapon_GrenadeVoidMute.label>
+  <TM_Weapon_GrenadeVoidMute.description>填充了虚空迷雾晶锭的非致命反法师战术手雷。爆炸不造成任何物理伤害，瞬间将爆心区域环境魔力坍缩至 0% 真空，燃烧 40% 法力、打断施法并施加 14 秒以太禁魔，同时令真空区内的普通士兵获得【反魔清明】增益。</TM_Weapon_GrenadeVoidMute.description>
+  <TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>投掷虚空禁魔手雷</TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>
+  <TM_Proj_GrenadeVoidMute.label>虚空禁魔手雷</TM_Proj_GrenadeVoidMute.label>
+  <TM_Apparel_AetherModularBelt.label>模块化以太腰带</TM_Apparel_AetherModularBelt.label>
+  <TM_Apparel_AetherModularBelt.description>专为无魔法与武技职业的普通战斗员设计的腰部魔晶电容（职业者的内在灵光会产生排斥）。可装填全部 5 种魔晶锭：
+• 纯净魔晶：110 点可向外射击的动能/奥术护盾，在高浓魔流中极速充能。
+• 狂野以太：远程冷却与瞄准延迟 -35%，命中释放电弧并引爆高浓魔力/瘴气口袋。
+• 死灵/虚空（审判官）：普通枪弹与近战命中可烧毁敌方法力并施加 4 秒以太禁魔。
+• 仙灵恩泽：战地生物再生仪，止痛、防瘴并快速愈合伤口。</TM_Apparel_AetherModularBelt.description>
+  <TM_AetherFieldSuppressor.label>战地以太抑制塔</TM_AetherFieldSuppressor.label>
+  <TM_AetherFieldSuppressor.description>通电运行的反魔法战术抑制塔，持续将周围 6.9 格半径内的环境魔力抽干至近零真空。进入穹顶的敌方法师将陷入以太匮乏而无法施放重型法术，己方普通士兵则获得【反魔清明】（提升命中与移速，所受魔法伤害 -40%），抽出的魔力还可直接压入相连的以太泵管。</TM_AetherFieldSuppressor.description>
+  <TM_AetherArcTurret.label>以太电弧炮塔</TM_AetherArcTurret.label>
+  <TM_AetherArcTurret.description>无需消耗钢铁更换枪管的自动奥术炮塔，直接抽取相连以太泵管与储罐中的加压以太开火（未接管时也可缓慢汲取空气魔力）。根据泵入流体自动切换光束特效：纯净魔力发射高穿甲长枪；狂野以太触发连锁电磁震击；死灵/虚空施加以太禁魔并烧蓝；仙灵恩泽灼烧亡灵并净化瘴气。</TM_AetherArcTurret.description>
+  <TM_Gun_AetherArcTurret.label>以太电弧发射器</TM_Gun_AetherArcTurret.label>
+  <TM_Gun_AetherArcTurret.description>安装在以太电弧炮塔上的双轨棱镜发射器。</TM_Gun_AetherArcTurret.description>
+  <TM_Bullet_AetherArcTurret.label>以太电弧枪</TM_Bullet_AetherArcTurret.label>
+</LanguageData>

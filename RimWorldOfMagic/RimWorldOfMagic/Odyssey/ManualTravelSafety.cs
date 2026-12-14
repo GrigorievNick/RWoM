@@ -150,9 +150,20 @@ namespace TorannMagic.Odyssey
                 // not confirm and the player never learned why.
                 if (context == AbilityContext.Player && pawn.Spawned && LanguageDatabase.activeLanguage != null)
                 {
-                    // Same language guard as the commander notice: Translate
-                    // logs and throws when no language pack is active.
-                    Messages.Message("TM_BladePassageRefused".Translate(pawn.LabelShort), pawn, MessageTypeDefOf.RejectInput, false);
+                    Pawn actor = passage.CasterPawn ?? pawn;
+                    ClassProgression.Verb_BladePassage.ExplainRefusal(actor, pawn, actor.Position, target,
+                        out string rejectKey, out NamedArgument[] rejectArgs);
+                    if (!string.IsNullOrEmpty(rejectKey) && rejectKey.CanTranslate())
+                    {
+                        TaggedString msg = rejectArgs != null && rejectArgs.Length > 0
+                            ? rejectKey.Translate(rejectArgs)
+                            : rejectKey.Translate();
+                        Messages.Message(msg, actor, MessageTypeDefOf.RejectInput, false);
+                    }
+                    else
+                    {
+                        Messages.Message("TM_BladePassageRefused".Translate(actor.LabelShort), actor, MessageTypeDefOf.RejectInput, false);
+                    }
                 }
                 return null;
             }

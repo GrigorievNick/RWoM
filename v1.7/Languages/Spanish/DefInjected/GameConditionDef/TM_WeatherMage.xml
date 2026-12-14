@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>Lluvia fértil</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>Las plantas al aire libre crecen más rápido y prosperan bajo esta lluvia mágica.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>Frente cálido</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>Un frente cálido mágico eleva la temperatura exterior en este mapa.</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>Frente frío</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>Un frente frío mágico reduce la temperatura exterior en este mapa.</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>Aurora arcana</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>Corrientes etéreas ondulan en la aurora, acelerando la recuperación de maná y el aprendizaje de los magos aliados.</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>Cielo santuario</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>Una bóveda atmosférica ascendida modera las temperaturas exteriores extremas, nutre los cultivos y fortalece a los magos aliados.</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

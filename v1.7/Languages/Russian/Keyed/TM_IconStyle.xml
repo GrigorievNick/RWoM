@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AbilityIconStyle>Стиль иконок способностей</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>Мгновенное переключение между обновлёнными иконками 128x128 Vanilla + RWoM (по умолчанию) и классическими старыми иконками (Old-style) без перезапуска игры.</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>Новые (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>Старые (Old-style)</TM_AbilityIconStyle_Classic>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_GladiatorManeuver.label>機動</TM_Bridge_GladiatorManeuver.label>
+  <TM_Bridge_GladiatorManeuver.description>8秒間、移動速度を8%上昇させる。</TM_Bridge_GladiatorManeuver.description>
+  <TM_Bridge_GladiatorSweep.label>なぎ払い</TM_Bridge_GladiatorSweep.label>
+  <TM_Bridge_GladiatorSweep.description>隣接する指定した敵1体と、その隣にいる敵最大1体に、それぞれ武器ダメージの65%を与える。</TM_Bridge_GladiatorSweep.description>
+</LanguageData>

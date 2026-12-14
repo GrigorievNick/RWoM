@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritStudyFaceless.reportString>TargetBの技を観察している。</TM_SpiritStudyFaceless.reportString>
+  <TM_SpiritCastFacelessEcho.reportString>TargetBに借用の技を繰り出している。</TM_SpiritCastFacelessEcho.reportString>
+  <TM_SpiritCastReversal.reportString>反転の構えを取っている。</TM_SpiritCastReversal.reportString>
+  <TM_SpiritCastTranspose.reportString>TargetBと位置を入れ替えている。</TM_SpiritCastTranspose.reportString>
+  <TM_SpiritCastFacelessControl.reportString>TargetBを支配下に置いている。</TM_SpiritCastFacelessControl.reportString>
+</LanguageData>

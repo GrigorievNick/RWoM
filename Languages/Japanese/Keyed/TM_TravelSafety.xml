@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TravelSafety_Warning>{0}は移動先で危険に晒される可能性があります（{1}）。このまま移動させますか？</TM_TravelSafety_Warning>
+  <TM_TravelSafety_Vacuum>真空</TM_TravelSafety_Vacuum>
+  <TM_TravelSafety_Cold>危険な低温</TM_TravelSafety_Cold>
+  <TM_TravelSafety_Heat>危険な高温</TM_TravelSafety_Heat>
+  <TM_TravelSafety_ShellExpiring>エーテルシェルの効果が間もなく切れます</TM_TravelSafety_ShellExpiring>
+  <TM_TravelSafety_Changed>移動先の安全性が失われました。危険を承知で移動させるには再度移動命令を出してください。</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0}はその対象にブレードパッセージを使用できません: 直線の突進経路が確保できません。</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0}は何もない地面にブレードパッセージを使用できません: 突進して斬りつけるには立っている敵対対象を直接クリックしてください。</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0}は{1}にブレードパッセージを使用できません: 対象はすでにダウンしています。</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0}は{1}にブレードパッセージを使用できません: 対象が敵対状態である必要があります。</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0}は{1}にブレードパッセージを使用できません: すでに隣接しています（突進には最低1マスの間隔が必要です）。</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0}は{1}にブレードパッセージを使用できません: 閉じたドアが直線の突進経路を塞いでいます。</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0}は{1}にブレードパッセージを使用できません: 壁または通行不能な地形が直線の突進経路を塞いでいます。</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0}は{1}にブレードパッセージを使用できません: 直線の突進経路上に{2}が立っています。</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0}は{1}にブレードパッセージを使用できません: 対象手前の着地マスが{2}で塞がれています（開けた角度から狙ってください）。</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0}は{1}にブレードパッセージを使用できません: 対象のすぐ手前に立てる着地マスがありません。</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>{0}の号令に応じた入植者がいませんでした。指定地点から6マス以内で作業中の入植者が号令を受け取ります（その他の号令は社交スキルが高いほど成功率が上がります）。</TM_CommanderNoTakers>
+</LanguageData>

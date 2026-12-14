@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_InfiniteTitle>無限成長</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>通常のレベル上限に到達し、自身の天職の各領域で系統を極めると能力値強化が解放されます。</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>レベル {0}     XP {1} / {2}     未使用ポイント {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>{0}は「無限成長」を解放しました。</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>呪文威力</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>詠唱集中</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>魔力節約</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>マナ回復</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>精神統一</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>戦闘威力</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>技の錬度</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>持久力</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>再起の息吹</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>剛健</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>秘術の心得</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>武芸の心得</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>心技一体</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>調和</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>緩急自在</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>平常心</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>クラスのボーナスとペナルティ</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>このポーンに有効なクラス補正はありません。</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>ポイントを再振り分け</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>再振り分けをキャンセル</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>再振り分け完了まで残り {0}。</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>スキル強化</TM_FiniteTitle>
+  <TM_FiniteEmpty>このポーンには強化ラインを利用できる習得済みアビリティがありません。</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>魔法ポイント: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>武術ポイント: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>習得済みのファイアボルト、ファイアボール、アイスボルト、マジックミサイルのダメージを増加させます。傷1箇所あたりの治癒量も最大25%上昇します。ダメージボーナス: 4% × log₂(1 + ポイント/5)。</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>近接武器、銃弾、および対応する戦闘技の主物理ダメージを増加させます。ダメージボーナス: 4% × log₂(1 + ポイント/5)。</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>習得済み呪文の詠唱準備時間を短縮します。上限: 20%</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>通常の最低コストの範囲内で、呪文詠唱時のマナ消費を軽減します。上限: 20%</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>維持コスト差し引き後の正のマナ自然回復量を増加させます。上限: 25%</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>モンクの「掌印」および「静寂の経絡」初撃パルスによる妨害時間を短縮します。上限: 15%</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>習得済み戦闘技の準備時間を短縮します。上限: 15%</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>通常の最低コストの範囲内で、技使用時のスタミナ消費を軽減します。上限: 20%</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>維持コスト差し引き後の正のスタミナ自然回復量を増加させます。上限: 25%</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>他のポーンから受ける対象の物理・呪文ダメージを軽減します。上限: 10%</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>通常の最低コストの範囲内で、アビリティのマナ・スタミナ消費を両方軽減します。上限: 10%</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>維持コスト差し引き後のマナとスタミナ両方の正の自然回復量を増加させます。上限: 15%</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>訓練以外で経験値を獲得した後、300ティック以内に使用する反対領域のアビリティの準備時間を短縮します。上限: 15%</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>習得済みのファイアボルト、ファイアボール、アイスボルト、マジックミサイルのダメージを増加させます。傷1箇所あたりの治癒量も最大25%上昇します。ダメージボーナス: 4% × log₂(1 + ポイント/5)。</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>近接武器、銃弾、および対応する戦闘技の主物理ダメージを増加させます。ダメージボーナス: 4% × log₂(1 + ポイント/5)。</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>他のポーンから受ける対象の物理・呪文ダメージを軽減します。上限: 8%</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>ポイントを再振り分けするまで、以前の割り振りはこの役割では無効になっています。</TM_InfiniteArchived>
+</LanguageData>

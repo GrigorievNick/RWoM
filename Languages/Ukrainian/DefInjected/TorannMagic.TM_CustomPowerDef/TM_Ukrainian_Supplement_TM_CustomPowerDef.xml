@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_CombatDrugs.customPower.skills.0.description>Збільшує кількість накладених ефектів:
+Рівень 0: 1 ефект
+Рівень 1: 2 ефекти
+Рівень 2: 3 ефекти
+Рівень 3: усі 4 ефекти</TM_CombatDrugs.customPower.skills.0.description>
+  <TM_CombatDrugs.customPower.skills.1.description>Діє 120 с плюс 20 с за кожен рівень навички.</TM_CombatDrugs.customPower.skills.1.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.0.description>Збільшує ману, відновлену «Поглинанням трупа», на 7% за рівень навички.</TM_ConsumeCorpse_Mass.customPower.skills.0.description>
+  <TM_ConsumeCorpse_Mass.customPower.skills.1.description>«Поглинання трупа» також зцілює фізичні рани заклинача.
+Обсяг лікування залежить від типу (людина чи тварина) та свіжості поглинутого трупа або нежиті.
+Збільшує шкоду ворожій нежиті на 15% за рівень навички.</TM_ConsumeCorpse_Mass.customPower.skills.1.description>
+  <TM_Discord.customPower.skills.0.description>Підсилює сенсорне перевантаження, поступово підточуючи психічну стійкість цілі.</TM_Discord.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.0.description>Збільшує шкоду, якої зазнає спотворена ціль, на 5% за кожен рівень навички.</TM_DistortSpirit.customPower.skills.0.description>
+  <TM_DistortSpirit.customPower.skills.1.description>Зменшує витрати духовної енергії на «Викривлення духу» на 10% і збільшує максимальну кількість уражених цілей на 1 за рівень навички. Базовий максимум — 5 цілей.</TM_DistortSpirit.customPower.skills.1.description>
+  <TM_DistortSpirit.customPower.skills.2.description>На 1-му рівні навички «Викривлення духу» також накладає невелике виснаження духом. На 2-му та 3-му рівнях виснаження посилюється, а заклинач поглинає витягнуту духовну енергію. Вивчення коштує 2 очки навичок.</TM_DistortSpirit.customPower.skills.2.description>
+  <TM_Empathy.customPower.skills.0.description>Зміцнює силу волі емпата, знижуючи вразливість до власних емоцій і підвищуючи шанс передати позитивні емоції.
+Стійкість до нервового зриву: [0,5,9,12,13,15]%
+Шанс позитивного відгуку: [5,10,15,20,25]%</TM_Empathy.customPower.skills.0.description>
+  <TM_Empathy.customPower.skills.1.description>Підвищує проникнення заклинань для всіх здібностей на 10% за рівень навички.</TM_Empathy.customPower.skills.1.description>
+  <TM_Empathy.customPower.skills.2.description>Збільшує радіус емпатії на 3 клітинки та частоту емоційних імпульсів на 2 с за рівень навички. Базова частота — раз на 21 с.</TM_Empathy.customPower.skills.2.description>
+  <TM_Explosion.customPower.skills.0.description>Збільшує шкоду від «Вибуху» на 2% за рівень навички.</TM_Explosion.customPower.skills.0.description>
+  <TM_Explosion.customPower.skills.1.description>Зменшує витрати енергії на «Вибух» на 1% за рівень навички.</TM_Explosion.customPower.skills.1.description>
+  <TM_Explosion.customPower.skills.2.description>Скорочує час підготовки «Вибуху» на 1% і збільшує радіус вибуху на 1 клітинку на рівнях 10/20/30; базовий радіус — 12 клітинок.</TM_Explosion.customPower.skills.2.description>
+  <TM_FireSuppressionFlask.customPower.skills.0.description>Зменшує кількість інгредієнтів, потрібних для створення вогнегасної колби, на 15% за рівень навички.</TM_FireSuppressionFlask.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.0.description>Підвищує шанс викрасти пристрасть на 5%, щойно дозвілля цілі вичерпано. Базовий шанс становить 25% кожні 0,75 с. Також підвищує шанс зібрати додаткові пристрасті (за наявності) на 30% за рівень навички за базового шансу 10%. Спроба завершується, щойно вичерпується дозвілля заклинача.</TM_HarvestPassion.customPower.skills.0.description>
+  <TM_HarvestPassion.customPower.skills.1.description>Підвищує шанс отримати спалах натхнення на 1%. Базовий шанс становить 2% щогодини ігрового часу.</TM_HarvestPassion.customPower.skills.1.description>
+  <TM_HarvestPassion.customPower.skills.2.description>Зменшує втрату дозвілля заклинача за такт на 20% за рівень навички та збільшує виснаження дозвілля цілі за такт на 15% за рівень навички.</TM_HarvestPassion.customPower.skills.2.description>
+  <TM_MedicalSupply.customPower.skills.0.description>Збільшує максимальний запас переносимих медикаментів на 10 за рівень навички.</TM_MedicalSupply.customPower.skills.0.description>
+  <TM_Medigel.customPower.skills.0.description>Зменшує витрати енергії на «Медігель» на 5% за рівень навички.</TM_Medigel.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.0.description>Збільшує максимальну кількість цілей на 2 та загальну силу ефектів на 20% за рівень навички. Починаючи з рангу 1, дружні персонажі не зазнають впливу. Базовий максимум цілей — 8.</TM_MindKiller.customPower.skills.0.description>
+  <TM_MindKiller.customPower.skills.1.description>Збільшує радіус дії та шанс успіху:
+Радіус: [15,17,19,21] кл.
+Шанс: [50,60,70,80]%</TM_MindKiller.customPower.skills.1.description>
+  <TM_MindKiller.customPower.skills.2.description>Зменшує витрати настрою на активацію на 5% за рівень навички.</TM_MindKiller.customPower.skills.2.description>
+  <TM_ShieldOther.customPower.skills.0.description>Зменшує витрати мани на «Щит» на 8% від базової вартості.</TM_ShieldOther.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.0.description>Підвищує психічну чутливість і свідомість у формі духа, а також збільшує кількість енергії від духовного висмоктування на 10% за рівень:
+Чутливість: +[40%, 65%, 85%, 100%]
+Свідомість: +[0%, 15%, 25%, 40%]</TM_SpiritPossession.customPower.skills.0.description>
+  <TM_SpiritPossession.customPower.skills.1.description>Зменшує вартість вселення духа на 15% за ранг і покращує сумісність із зайнятим тілом. Для духів бета-прогресії також зменшує пасивну втрату енергії поза тілом на 15% за ранг (до 45%). Не зменшує витрат на роботу чи шкоду.</TM_SpiritPossession.customPower.skills.1.description>
+  <TM_SpiritPossession.customPower.skills.2.description>Додає 20 відсоткових пунктів до шансу успішного вселення та збільшує максимальний запас духовної енергії на 15 за ранг.</TM_SpiritPossession.customPower.skills.2.description>
+  <TM_SpiritRally.customPower.skills.0.description>Збільшує максимальну кількість закликаних духів-союзників на 2 за рівень навички та зменшує штрафи закликання. Базовий максимум — 7.</TM_SpiritRally.customPower.skills.0.description>
+  <TM_SpiritRally.customPower.skills.1.description>Зменшує витрати духовної енергії на 12% за рівень навички.</TM_SpiritRally.customPower.skills.1.description>
+  <TM_SpiritRally.customPower.skills.2.description>Збільшує радіус і тривалість «Згуртування духу»:
+Рівень 0: 8 кл., 15 с
+Рівень 1: 10 кл., 18 с
+Рівень 2: 12 кл., 21 с
+Рівень 3: 14 кл., 24 с</TM_SpiritRally.customPower.skills.2.description>
+  <TM_SpiritStorm.customPower.skills.0.description>Збільшує шкоду від «Духовної бурі» на 12% за рівень навички.</TM_SpiritStorm.customPower.skills.0.description>
+  <TM_SpiritStorm.customPower.skills.1.description>Зменшує витрати духовної енергії на створення «Духовної бурі» на 10% за рівень навички.</TM_SpiritStorm.customPower.skills.1.description>
+  <TM_SpiritStorm.customPower.skills.2.description>Збільшує радіус «Духовної бурі» на 1 клітинку за рівень навички. Базовий радіус — 4 клітинки.</TM_SpiritStorm.customPower.skills.2.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.0.description>Закликані примарні тварини отримують сильніші підсилення з кожним рівнем навички.</TM_SummonSpiritAnimalMass.customPower.skills.0.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.1.description>Зменшує необхідну духовну енергію на 10% за рівень навички.</TM_SummonSpiritAnimalMass.customPower.skills.1.description>
+  <TM_SummonSpiritAnimalMass.customPower.skills.2.description>Збільшує тривалість існування примарних тварин на 5 с за рівень навички. Базова тривалість — 20 с.</TM_SummonSpiritAnimalMass.customPower.skills.2.description>
+  <TM_SuppressiveAura.customPower.skills.0.description>Подовжує тривалість придушення емоцій на 20% і підвищує шанс пропустити позитивні емоції на 10% за рівень навички.</TM_SuppressiveAura.customPower.skills.0.description>
+  <TM_SuppressiveAura.customPower.skills.1.description>Передає ураженим персонажам відчуття радості й комфорту; кожен рівень навички підсилює переданий ефект.</TM_SuppressiveAura.customPower.skills.1.description>
+  <TM_SuppressiveAura.customPower.skills.2.description>Збільшує радіус пригнічувальної аури на 15% за рівень навички; на 3-му рівні ефекти поширюються на всіх учасників каравану.</TM_SuppressiveAura.customPower.skills.2.description>
+  <TM_Symbiosis.customPower.skills.0.description>Підвищує свідомість носія на кожному рівні навички.
+Рівень 0: +70%
+Рівень 1: +100%
+Рівень 2: +125%
+Рівень 3: +150%</TM_Symbiosis.customPower.skills.0.description>
+  <TM_Symbiosis.customPower.skills.1.description>Зменшує витрати настрою на початок симбіозу на 35% і підвищує потреби в настрої, дозвіллі, відпочинку та їжі на 0,1% за рівень навички кожні 3 секунди.</TM_Symbiosis.customPower.skills.1.description>
+  <TM_Symbiosis.customPower.skills.2.description>Посилює захисну оболонку навколо носія та зменшує частку поглинутої шкоди, що передається тілу симбіота.
+Рівень 0: поглинуто 25%, передано 100%
+Рівень 1: поглинуто 30%, передано 80%
+Рівень 2: поглинуто 35%, передано 60%
+Рівень 3: поглинуто 40%, передано 50%</TM_Symbiosis.customPower.skills.2.description>
+  <TM_Taunt.customPower.skills.0.description>Підвищує шанс успіху провокації та максимальну кількість цілей.
+Рівень 0: 60%, максимум 5 цілей
+Рівень 1: 65%, максимум 6 цілей
+Рівень 2: 70%, максимум 7 цілей
+Рівень 3: 75%, максимум 8 цілей</TM_Taunt.customPower.skills.0.description>
+  <TM_Taunt.customPower.skills.1.description>Зменшує витрати енергії на 10% за рівень навички.</TM_Taunt.customPower.skills.1.description>
+  <TM_Taunt.customPower.skills.2.description>Збільшує радіус провокації на 2 клітинки; базовий радіус — 15 клітинок.</TM_Taunt.customPower.skills.2.description>
+</LanguageData>

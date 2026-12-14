@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ChargeStructure.gerund>魔導構造物に充填する</ChargeStructure.gerund>
+  <ChargeStructure.label>魔導構造物に充填する</ChargeStructure.label>
+  <ChargeStructure.verb>魔力を充填</ChargeStructure.verb>
+  <DoBillsArcaneForge.gerund>魔導鍛造を行う</DoBillsArcaneForge.gerund>
+  <DoBillsArcaneForge.label>秘術の鍛冶炉で作業する</DoBillsArcaneForge.label>
+  <DoBillsArcaneForge.verb>魔導鍛造</DoBillsArcaneForge.verb>
+  <DoBillsGemcutting.gerund>宝石を加工する</DoBillsGemcutting.gerund>
+  <DoBillsGemcutting.label>宝石加工台で作業する</DoBillsGemcutting.label>
+  <DoBillsGemcutting.verb>加工</DoBillsGemcutting.verb>
+  <DoBillsGolemBuilding.gerund>ゴーレムを整備する</DoBillsGolemBuilding.gerund>
+  <DoBillsGolemBuilding.label>ゴーレムを整備する</DoBillsGolemBuilding.label>
+  <DoBillsGolemBuilding.verb>ゴーレム整備</DoBillsGolemBuilding.verb>
+  <DoBillsPrintingPress.gerund>書写・印刷する</DoBillsPrintingPress.gerund>
+  <DoBillsPrintingPress.label>書写台で作業する</DoBillsPrintingPress.label>
+  <DoBillsPrintingPress.verb>作製</DoBillsPrintingPress.verb>
+  <DoCommanderMotivate.gerund>仲間を鼓舞する</DoCommanderMotivate.gerund>
+  <DoCommanderMotivate.label>仲間を鼓舞する</DoCommanderMotivate.label>
+  <DoCommanderMotivate.verb>鼓舞</DoCommanderMotivate.verb>
+  <DoEntertain.gerund>仲間を楽しませる</DoEntertain.gerund>
+  <DoEntertain.label>入植者を楽しませる</DoEntertain.label>
+  <DoEntertain.verb>演芸</DoEntertain.verb>
+</LanguageData>

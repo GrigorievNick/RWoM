@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ModFactionOptions>MOD派閥の技術レベル</TM_ModFactionOptions>
+  <TM_ModFactionOptionsDesc>A RimWorld of Magicの各派閥の技術レベルを選択します（中世プレイやWorld Tech Level併用時に便利です）。</TM_ModFactionOptionsDesc>
+  <TM_ModFactionTechInfo>A RimWorld of Magic派閥の技術レベルを上書きします。変更は新規ワールド生成時や技術レベル制限MODに即座に反映されます。</TM_ModFactionTechInfo>
+  <TM_ModFactionTechDefault>デフォルト ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAllMedieval>表示中の派閥をすべて中世に設定</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechHidden>非表示</TM_ModFactionTechHidden>
+  <TM_FactionOptionsWeightsSubtitle>派閥ごとの魔術師・戦士の全体出現頻度を調整するか、「クラス...」をクリックして派閥内の特定クラスの相対出現重みを設定します。</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>非表示の派閥を表示</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>クラス...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>クラス ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>技術レベルに応じて自動プリセット</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>クラス重みをリセット</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>クラス出現重み: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>この派閥における各クラスの相対的な出現重みを調整します（0.0x＝出現しない、1.0x＝通常、最大5.0x）。クラス設定で全体無効化されているクラスは無効のままです。</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>すべて 1.0x (デフォルト)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>すべて 0.0x (クリア)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>技術プリセット ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>コピー</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>貼り付け</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>オフ (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>全体設定で無効</TM_FactionClassWeightsGlobalOff>
+</LanguageData>

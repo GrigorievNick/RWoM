@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritStartTitle>新たな存在形態</TM_SpiritStartTitle>
+  <TM_SpiritStartRequirement>このシナリオは実体を持たないスピリットとして始まり、RWoMのベータ版クラス成長システムが必須です。開始前にMOD設定で有効にしてください（シナリオ側で自動変更はされません）。選択したポーンの個性や意図的に付与されたクラスは保持され、完成済みクラスが勝手に付与されることはありません。</TM_SpiritStartRequirement>
+  <TM_SpiritStartReady>ベータ版クラス成長が有効になっています。このまま開始できます。</TM_SpiritStartReady>
+  <TM_SpiritStartDisabled>このシナリオをプレイするには、RWoMのMOD設定でベータ版クラス成長を有効にしてください。</TM_SpiritStartDisabled>
+  <TM_LoneSpiritStart>あなたには肉体も用意された器もありません。スピリットのアビリティを駆使して霊力を保ち、生者または死者の中から宿主を見つけ出してください。</TM_LoneSpiritStart>
+  <TM_GraveyardSpiritsStart>3つの魂が目覚めました。近くには掘り返された3つの墓と晒された遺体が横たわっています。「憑依」を使って器を選んでください。遺体は憑依している間だけ動き出し、スピリットが離れると再び死体へと戻ります。</TM_GraveyardSpiritsStart>
+</LanguageData>

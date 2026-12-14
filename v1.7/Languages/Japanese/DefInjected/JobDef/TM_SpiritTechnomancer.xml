@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpiritTechnoShield.reportString>宿主を介してキネティックシールドを展開している。</TM_SpiritTechnoShield.reportString>
+  <TM_SpiritSabotage.reportString>宿主を介して機械を破壊工作している。</TM_SpiritSabotage.reportString>
+  <TM_SpiritOverdrive.reportString>宿主を介して機械をオーバードライブさせている。</TM_SpiritOverdrive.reportString>
+  <TM_SpiritOrbitalStrike.reportString>宿主を介して軌道爆撃を要請している。</TM_SpiritOrbitalStrike.reportString>
+  <TM_SpiritOrbitalStrike_I.reportString>宿主を介して軌道爆撃を要請している。</TM_SpiritOrbitalStrike_I.reportString>
+  <TM_SpiritOrbitalStrike_II.reportString>宿主を介して軌道爆撃を要請している。</TM_SpiritOrbitalStrike_II.reportString>
+  <TM_SpiritOrbitalStrike_III.reportString>宿主を介して軌道爆撃を要請している。</TM_SpiritOrbitalStrike_III.reportString>
+  <TM_SpiritTechnoTurret.reportString>宿主を介してMark-IVタレットを展開している。</TM_SpiritTechnoTurret.reportString>
+  <TM_SpiritTechnoWeapon.reportString>宿主を介して武器を複製している。</TM_SpiritTechnoWeapon.reportString>
+  <TM_SpiritNanoStimulant.reportString>宿主の体内でナノ興奮剤を起動している。</TM_SpiritNanoStimulant.reportString>
+</LanguageData>

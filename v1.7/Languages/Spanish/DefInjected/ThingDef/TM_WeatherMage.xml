@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Torn_BookOfWeather.label>escrito rasgado: mago climático</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>Enseña los dos primeros hechizos climáticos a un mago que aún no ha elegido una disciplina.</Torn_BookOfWeather.description>
+  <BookOfWeather.label>tomo arcano: mago climático</BookOfWeather.label>
+  <BookOfWeather.description>Enseña ambos frentes mágicos después de que el aprendiz haya superado la prueba climática.</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>tomo de maestría: mago climático</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>Enseña la dispersión de precipitación tóxica y la aurora después de que el adepto haya dominado ambos frentes mágicos. Leerlo consume el tomo. Un mago climático Ascendido puede inscribir una copia.</TM_MasterTomeWeather.description>
+</LanguageData>

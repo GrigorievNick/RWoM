@@ -63,7 +63,11 @@ namespace TorannMagic
             TorannMagicDefOf.Ranger,
             TorannMagicDefOf.TM_Commander,
             TorannMagicDefOf.TM_SuperSoldier,
-            TorannMagicDefOf.TM_Wayfarer
+            TorannMagicDefOf.TM_Wayfarer,
+            TorannMagicDefOf.TM_Brightmage,
+            TorannMagicDefOf.TM_Shaman,
+            TorannMagicDefOf.TM_Golemancer,
+            TorannMagicDefOf.TM_WeatherMage
         };
 
         //public static TM_CustomClass[] CustomClasses;
