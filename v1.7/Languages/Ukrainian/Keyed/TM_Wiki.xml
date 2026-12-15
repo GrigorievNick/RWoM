@@ -161,4 +161,5 @@
   <TM_ShowClassAuraDesc>Відображає легку кольорову ауру під магічними й бойовими персонажами. Колоністи гравця показують її лише в режимі призову; ворожі та нейтральні персонажі — завжди.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Довідник класів та магії (Енциклопедія)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Відкриває інтерактивний довідник A RimWorld of Magic з усіх класів, заклинань, бойових прийомів, призовів, големів та механік мода.</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>Заклинання та здібності класу ({0}) — натисніть для перегляду рангів і прев'ю</TM_WikiClassAbilityRoster>
 </LanguageData>

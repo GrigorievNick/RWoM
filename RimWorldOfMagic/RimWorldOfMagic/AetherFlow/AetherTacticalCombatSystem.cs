@@ -663,7 +663,9 @@ namespace TorannMagic.AetherFlow
     public class CompProperties_AetherModularBelt : CompProperties
     {
         public float maxShieldEnergy = 1.10f; // 110 damage capacity at 0.01 energy per damage point
-        public float baseShieldRechargePerTick = 0.0020f;
+        public float baseShieldRechargePerTick = 0.00085f;
+        public int postHitRechargeDelayTicks = 195; // 3.25s pause after taking fire before shield regeneration resumes
+        public int shieldBreakResetDurationTicks = 1500; // 25s reset window when broken
         public int ticksPerCrystalCharge = 180000; // 3 full in-game days per crystal
 
         public CompProperties_AetherModularBelt()
@@ -699,6 +701,25 @@ namespace TorannMagic.AetherFlow
             float scale = Mathf.Lerp(1.22f, 1.55f, comp.ShieldEnergyFraction);
             Vector3 drawPos = wearer.Drawer.DrawPos;
             drawPos.y = AltitudeLayer.MoteOverhead.AltitudeFor();
+
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material sigilMat = Visuals.TM_WaylithShaderEngine.ArcaneSigilMat;
+                if (sigilMat != null)
+                {
+                    float r = scale * 0.55f;
+                    var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                    block.Clear();
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropGeom, new Vector4(drawPos.x, drawPos.z, r, 0f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropStyle, new Vector4(Visuals.TM_WaylithShaderEngine.TierShaderValue, 4.0f, Time.realtimeSinceStartup, 2.0f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropPrimary, new Vector4(0.18f, 0.88f, 0.96f, 0.72f * comp.ShieldEnergyFraction + 0.18f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropGlow, new Vector4(0.56f, 0.96f, 1.00f, 1.0f));
+                    Matrix4x4 gm = Matrix4x4.TRS(drawPos, Quaternion.identity, new Vector3(r * 2.45f, 1f, r * 2.45f));
+                    Graphics.DrawMesh(MeshPool.plane10, gm, sigilMat, 0, null, 0, block);
+                    return;
+                }
+            }
+
             Matrix4x4 matrix = default;
             matrix.SetTRS(drawPos, Quaternion.AngleAxis(0f, Vector3.up), new Vector3(scale, 1f, scale));
             Graphics.DrawMesh(MeshPool.plane10, matrix, BubbleMat, 0);
@@ -725,6 +746,7 @@ namespace TorannMagic.AetherFlow
         private float crystalCharges = 1.0f; // Starts pre-charged with 1 Pure crystal from crafting!
         private float shieldEnergy = 1.10f;
         private int shieldBreakResetTicks = 0;
+        private int rechargeCooldownTicks = 0;
 
         public CompProperties_AetherModularBelt Props => (CompProperties_AetherModularBelt)props;
         public Pawn Wearer => (parent as Apparel)?.Wearer;
@@ -741,19 +763,26 @@ namespace TorannMagic.AetherFlow
         public bool IsActiveNonMageMode(AetherCrucibleFuelMode mode) =>
             HasCharge && WearerEligibleNonMage && loadedMode == mode;
 
-        public bool ShouldDrawShieldBubble =>
-            IsActiveNonMageMode(AetherCrucibleFuelMode.Pure)
-            && shieldEnergy > 0.02f
-            && shieldBreakResetTicks <= 0
-            && (Wearer.Drafted || Wearer.IsFighting() || Wearer.InAggroMentalState || Wearer.Faction != Faction.OfPlayer);
+        public bool ShouldDrawShieldBubble
+        {
+            get
+            {
+                if (!IsActiveNonMageMode(AetherCrucibleFuelMode.Pure) || shieldEnergy <= 0.02f || shieldBreakResetTicks > 0)
+                    return false;
+                Faction playerFac = Current.Game?.World?.factionManager != null ? Faction.OfPlayerSilentFail : null;
+                bool isNonPlayer = Wearer.Faction != null && Wearer.Faction.def?.isPlayer != true && (playerFac == null || Wearer.Faction != playerFac);
+                return Wearer.Drafted || Wearer.IsFighting() || Wearer.InAggroMentalState || isNonPlayer;
+            }
+        }
 
-        public void ConfigureForTestingOrRaider(AetherCrucibleFuelMode mode, float charges = 1.5f)
+        public void ConfigureForTestingOrRaider(AetherCrucibleFuelMode mode, float charges = 1.0f)
         {
             loadedMode = mode;
             desiredMode = mode;
             crystalCharges = Mathf.Clamp(charges, 0f, 3f);
             shieldEnergy = Props.maxShieldEnergy;
             shieldBreakResetTicks = 0;
+            rechargeCooldownTicks = 0;
         }
 
         public bool TryLoadCrystalFromThing(Thing crystalStack, AetherCrucibleFuelMode mode)
@@ -786,13 +815,17 @@ namespace TorannMagic.AetherFlow
             if (dinfo.Def != null && (dinfo.Def == DamageDefOf.EMP || dinfo.Def.defName == "EMP"))
             {
                 shieldEnergy = 0f;
-                shieldBreakResetTicks = 300;
+                shieldBreakResetTicks = Mathf.Max(600, Props.shieldBreakResetDurationTicks);
+                rechargeCooldownTicks = 0;
                 return false;
             }
 
-            float cost = Mathf.Max(0.01f, dinfo.Amount * 0.010f);
+            bool isMeleeStrike = dinfo.Def != null && !dinfo.Def.isRanged && !dinfo.Def.isExplosive;
+            float meleeDisruptMult = isMeleeStrike ? 1.75f : 1.0f;
+            float cost = Mathf.Max(0.01f, dinfo.Amount * 0.010f * meleeDisruptMult);
             shieldEnergy -= cost;
-            crystalCharges = Mathf.Max(0f, crystalCharges - cost * 0.06f);
+            crystalCharges = Mathf.Max(0f, crystalCharges - cost * 0.08f);
+            rechargeCooldownTicks = Mathf.Max(rechargeCooldownTicks, Props.postHitRechargeDelayTicks);
 
             Pawn w = Wearer;
             if (w != null && w.Spawned && AetherTacticalCombatUtility.CanEmitLiveMapVisuals(w.Map))
@@ -804,7 +837,8 @@ namespace TorannMagic.AetherFlow
             if (shieldEnergy <= 0f)
             {
                 shieldEnergy = 0f;
-                shieldBreakResetTicks = 420; // 7s reset on break
+                shieldBreakResetTicks = Mathf.Max(600, Props.shieldBreakResetDurationTicks);
+                rechargeCooldownTicks = 0;
                 if (w != null && w.Spawned && AetherTacticalCombatUtility.CanEmitLiveMapVisuals(w.Map))
                     FleckMaker.Static(AetherTacticalCombatUtility.SafePawnVisualPos(w), w.Map, FleckDefOf.ExplosionFlash, 1.4f);
             }
@@ -842,6 +876,11 @@ namespace TorannMagic.AetherFlow
                     if (shieldBreakResetTicks == 0)
                         shieldEnergy = Props.maxShieldEnergy * 0.25f;
                 }
+                else if (rechargeCooldownTicks > 0)
+                {
+                    // Pause shield regeneration while actively under fire so sustained attacks reliably break the shield!
+                    rechargeCooldownTicks--;
+                }
                 else if (shieldEnergy < Props.maxShieldEnergy)
                 {
                     float aetherMult = 1.0f;
@@ -851,7 +890,7 @@ namespace TorannMagic.AetherFlow
                         if (flow != null)
                         {
                             LocalAetherCellSample s = flow.SampleCell(w.Position);
-                            aetherMult = Mathf.Lerp(0.45f, 2.15f, Mathf.Clamp01(s.Density / 1.55f));
+                            aetherMult = Mathf.Lerp(0.45f, 1.65f, Mathf.Clamp01(s.Density / 1.55f));
                             // Pure belt sips ambient mana from the cell while recharging shield, denying enemy mages!
                             if (tick % 15 == 0 && s.Density > 0.08f)
                                 flow.TryConsumeAetherAt(w.Position, 0.025f);
@@ -1086,6 +1125,7 @@ namespace TorannMagic.AetherFlow
             Scribe_Values.Look(ref crystalCharges, "TM_beltCrystalCharges", 1.0f);
             Scribe_Values.Look(ref shieldEnergy, "TM_beltShieldEnergy", 1.10f);
             Scribe_Values.Look(ref shieldBreakResetTicks, "TM_beltBreakTicks", 0);
+            Scribe_Values.Look(ref rechargeCooldownTicks, "TM_beltRechargeDelayTicks", 0);
         }
     }
 
@@ -1394,7 +1434,8 @@ namespace TorannMagic.AetherFlow
                 return;
             if (pawn.RaceProps == null || !pawn.RaceProps.Humanlike || pawn.IsShambler || pawn.IsGhoul)
                 return;
-            if (pawn.Faction == null || pawn.Faction.IsPlayer)
+            Faction playerFac = Current.Game?.World?.factionManager != null ? Faction.OfPlayerSilentFail : null;
+            if (pawn.Faction == null || pawn.Faction.def?.isPlayer == true || (playerFac != null && pawn.Faction == playerFac))
                 return;
             if (pawn.DevelopmentalStage != DevelopmentalStage.Adult)
                 return;
@@ -1403,31 +1444,40 @@ namespace TorannMagic.AetherFlow
             if (stamp.Evaluated) return;
             stamp.Evaluated = true;
 
-            // Only combatant raiders of Industrial+ factions (or hostile outlanders/pirates)
-            if (pawn.kindDef == null || pawn.kindDef.trader || !pawn.kindDef.isFighter || pawn.kindDef.combatPower < 45f)
+            // Only veteran combatant raiders (combatPower >= 75) of genuine Industrial+ military/pirate factions
+            // — never Anomaly Horax Cultists, entities, or low-tier early-game thralls!
+            if (pawn.kindDef == null || pawn.kindDef.trader || !pawn.kindDef.isFighter || pawn.kindDef.combatPower < 75f)
                 return;
             if (pawn.Faction.def != null && pawn.Faction.def.techLevel < TechLevel.Industrial)
                 return;
-            if (Faction.OfPlayer != null && !pawn.Faction.HostileTo(Faction.OfPlayer))
+            if (playerFac != null && !pawn.Faction.HostileTo(playerFac))
                 return;
 
-            // Preserve bespoke MageHunter specialist kinds whose exact armor/weapons are verified by FactionClassAssignmentTests
+            string facDefName = pawn.Faction.def?.defName ?? string.Empty;
             string kindName = pawn.kindDef.defName ?? string.Empty;
             if (kindName.StartsWith("TM_MageHunter", StringComparison.Ordinal))
                 return;
+            if (facDefName.IndexOf("Horax", StringComparison.OrdinalIgnoreCase) >= 0
+                || facDefName.IndexOf("Cult", StringComparison.OrdinalIgnoreCase) >= 0
+                || facDefName.IndexOf("Entities", StringComparison.OrdinalIgnoreCase) >= 0
+                || kindName.IndexOf("Horax", StringComparison.OrdinalIgnoreCase) >= 0
+                || kindName.IndexOf("Cultist", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return;
+            }
 
             // Exclusively equip non-gifted ordinary soldiers so enemy non-mages bring real anti-mage counters!
             if (!AetherTacticalCombatUtility.IsNonGiftedPawn(pawn))
                 return;
 
-            // 1. 20% chance for Non-Mage Raiders to wear a pre-charged Modular Aether Belt
-            if (pawn.apparel != null && Rand.Chance(0.20f))
+            // 1. 8% chance for veteran Non-Mage Raiders to wear a pre-charged Modular Aether Belt
+            if (pawn.apparel != null && Rand.Chance(0.08f))
             {
                 TryGiveRaiderModularBelt(pawn);
             }
 
-            // 2. 14% chance for Non-Mage Raiders to spawn as Aether Silence Grenadiers
-            if (pawn.equipment != null && Rand.Chance(0.14f))
+            // 2. 8% chance for veteran Non-Mage Raiders to spawn as Aether Silence Grenadiers
+            if (pawn.equipment != null && Rand.Chance(0.08f))
             {
                 string curWep = pawn.equipment.Primary?.def?.defName ?? string.Empty;
                 if (curWep.IndexOf("Rocket", StringComparison.OrdinalIgnoreCase) < 0)

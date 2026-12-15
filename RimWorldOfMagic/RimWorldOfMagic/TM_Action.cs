@@ -2856,13 +2856,15 @@ namespace TorannMagic
         public static MagicPower GetAutocastMagicPower(MagicData data, TMAbilityDef def)
         {
             return data == null ? null : AutoCast.AutocastPolicy.MagicPowers(data).FirstOrDefault(power =>
-                power.TMabilityDefs.Contains(def) && AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting));
+                TM_AutocastDefaults.MatchesPowerFamily(power.TMabilityDefs, power.abilityDef, def)
+                && AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting));
         }
 
         public static MightPower GetAutocastMightPower(MightData data, TMAbilityDef def)
         {
             return data == null ? null : AutoCast.AutocastPolicy.MightPowers(data).FirstOrDefault(power =>
-                power.TMabilityDefs.Contains(def) && AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting));
+                TM_AutocastDefaults.MatchesPowerFamily(power.TMabilityDefs, power.abilityDef, def)
+                && AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting));
         }
 
         internal static MagicPower ResolveGizmoAutocastMagicPower(Pawn pawn, MagicData data, TMAbilityDef def)
@@ -2880,18 +2882,27 @@ namespace TorannMagic
             {
                 return null;
             }
+            CompAbilityUserMagic compMagic = pawn?.GetCompAbilityUserMagic();
+            bool activeOnPawnBar = compMagic?.AbilityData?.Powers != null
+                && compMagic.AbilityData.Powers.Any(a => TM_AutocastDefaults.SameRuntimeRankAbility(def, a?.Def));
             AbilityKnowledgeComp knowledge = AbilityKnowledgeComp.FromPawn(pawn);
-            string baseDefName = TM_Calc.BaseAbilityDefName(def.defName);
             foreach (MagicPower power in data.AllMagicPowers)
             {
                 if (power == null || power.TMabilityDefs == null) continue;
-                bool matchesDef = power.TMabilityDefs.Contains(def)
-                    || (power.abilityDef != null && string.Equals(TM_Calc.BaseAbilityDefName(power.abilityDef.defName), baseDefName, StringComparison.Ordinal));
-                if (!matchesDef) continue;
-                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge)) continue;
+                if (!TM_AutocastDefaults.MatchesPowerFamily(power.TMabilityDefs, power.abilityDef, def)) continue;
+                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge))
+                {
+                    if (!activeOnPawnBar) continue;
+                    // Auto-repair child/standalone powers (e.g. Time Mark unlocked by Recall) already active on the pawn's bar
+                    power.learned = true;
+                }
                 if (power.autocasting == null)
                 {
                     power.autocasting = TM_AutocastDefaults.For(def, false);
+                }
+                else
+                {
+                    power.autocasting = TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(def, power.autocasting, mightUser: false);
                 }
                 if (AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting))
                 {
@@ -2916,18 +2927,26 @@ namespace TorannMagic
             {
                 return null;
             }
+            CompAbilityUserMight compMight = pawn?.GetCompAbilityUserMight();
+            bool activeOnPawnBar = compMight?.AbilityData?.Powers != null
+                && compMight.AbilityData.Powers.Any(a => TM_AutocastDefaults.SameRuntimeRankAbility(def, a?.Def));
             AbilityKnowledgeComp knowledge = AbilityKnowledgeComp.FromPawn(pawn);
-            string baseDefName = TM_Calc.BaseAbilityDefName(def.defName);
             foreach (MightPower power in data.AllMightPowers)
             {
                 if (power == null || power.TMabilityDefs == null) continue;
-                bool matchesDef = power.TMabilityDefs.Contains(def)
-                    || (power.abilityDef != null && string.Equals(TM_Calc.BaseAbilityDefName(power.abilityDef.defName), baseDefName, StringComparison.Ordinal));
-                if (!matchesDef) continue;
-                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge)) continue;
+                if (!TM_AutocastDefaults.MatchesPowerFamily(power.TMabilityDefs, power.abilityDef, def)) continue;
+                if (!power.learned && !AutoCast.AutocastPolicy.EnabledForAICast(power, knowledge))
+                {
+                    if (!activeOnPawnBar) continue;
+                    power.learned = true;
+                }
                 if (power.autocasting == null)
                 {
                     power.autocasting = TM_AutocastDefaults.For(def, true);
+                }
+                else
+                {
+                    power.autocasting = TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(def, power.autocasting, mightUser: true);
                 }
                 if (AutoCast.AutocastPolicy.HasPlayerToggle(def, power.autocasting))
                 {
@@ -2948,10 +2967,10 @@ namespace TorannMagic
                 MagicPower magicPower = null;
                 MightPower mightPower = null;
                 TMAbilityDef tmAbilityDef = com.pawnAbility.Def as TMAbilityDef;
-                MagicPower earlyAutoMagic = (comp?.MagicData != null && comp.Mana != null && com.pawnAbility.Def != TorannMagicDefOf.TM_IncitePassion)
+                MagicPower earlyAutoMagic = (comp?.MagicData != null && com.pawnAbility.Def != TorannMagicDefOf.TM_IncitePassion)
                     ? ResolveGizmoAutocastMagicPower(ownerPawn, comp.MagicData, tmAbilityDef)
                     : null;
-                MightPower earlyAutoMight = (mightComp?.MightData != null && mightComp.Stamina != null)
+                MightPower earlyAutoMight = (mightComp?.MightData != null)
                     ? ResolveGizmoAutocastMightPower(ownerPawn, mightComp.MightData, tmAbilityDef)
                     : null;
                 bool hasClickableAutoBadge = (earlyAutoMagic != null && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(tmAbilityDef, earlyAutoMagic.autocasting))

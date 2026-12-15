@@ -64,6 +64,10 @@ namespace TorannMagic
                     }
 
                     TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_EarthCrack, this.Position.ToVector3Shifted(), this.Map, range+1, .25f, .15f, .75f, 0, 0, 0, Rand.Range(0, 360));
+                    Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                        this.Map, this.Position.ToVector3Shifted(), range * 0.92f, 0.85f, Visuals.TM_VisualSchool.Nature,
+                        new Color(0.78f, 0.56f, 0.30f), new Color(1.00f, 0.86f, 0.50f),
+                        alphaScale: 0.95f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes, symmetry: 8f, twist: 1.0f);
                     
                 }                               
             }

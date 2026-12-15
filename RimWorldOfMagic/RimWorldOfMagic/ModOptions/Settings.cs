@@ -14,6 +14,13 @@ namespace TorannMagic.ModOptions
         Everyone = 2
     }
 
+    public enum VfxQualityTier
+    {
+        Classic = 0,
+        Enhanced = 1,
+        Ultra = 2
+    }
+
     public class Settings : Verse.ModSettings
     {
         public float xpMultiplier = 1f;
@@ -58,6 +65,8 @@ namespace TorannMagic.ModOptions
         public bool showClassIconOnColonistBar = true;
         public bool showClassAura = true;
         public AnimaMeditationMoteMode animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
+        public VfxQualityTier vfxQualityTier = VfxQualityTier.Ultra;
+        public bool vfxQualityStartupChoiceDone = false;
         public float vfxIntensity = 0.85f;
         public bool showWarmupTelegraph = true;
         public bool showAvatarAndGroundVfx = true;
@@ -65,6 +74,7 @@ namespace TorannMagic.ModOptions
         public bool useClassicAbilityIcons = false;
         public bool enableElementalReactions = true;
         public bool enableAetherFlow = true;
+        public bool autoShowAetherOverlayOnBuild = true;
         public bool hardcoreAetherConservation = false;
         public float aetherViscosity = 1.0f;
         public bool showGrimoireMilestoneAlert = true;
@@ -175,6 +185,15 @@ namespace TorannMagic.ModOptions
         public static float ClampVfxIntensity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) ? 0.85f : val, 0.20f, 1.35f);
 
+        public static VfxQualityTier EffectiveVfxQualityTier()
+        {
+            if (Instance == null) return VfxQualityTier.Ultra;
+            int raw = (int)Instance.vfxQualityTier;
+            if (raw < (int)VfxQualityTier.Classic || raw > (int)VfxQualityTier.Ultra)
+                return VfxQualityTier.Ultra;
+            return Instance.vfxQualityTier;
+        }
+
         public static float ClampAetherViscosity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.05f ? 1.0f : val, 0.40f, 2.00f);
 
@@ -225,6 +244,10 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showClassIconOnColonistBar, "showClassIconOnColonistBar", true, false);
             Scribe_Values.Look<bool>(ref this.showClassAura, "showClassAura", true, false);
             Scribe_Values.Look<AnimaMeditationMoteMode>(ref this.animaMeditationMotes, "animaMeditationMotes", AnimaMeditationMoteMode.Everyone, false);
+            Scribe_Values.Look<VfxQualityTier>(ref this.vfxQualityTier, "vfxQualityTier", VfxQualityTier.Ultra, false);
+            if ((int)this.vfxQualityTier < 0 || (int)this.vfxQualityTier > 2)
+                this.vfxQualityTier = VfxQualityTier.Ultra;
+            Scribe_Values.Look<bool>(ref this.vfxQualityStartupChoiceDone, "vfxQualityStartupChoiceDone", false, true);
             Scribe_Values.Look<float>(ref this.vfxIntensity, "vfxIntensity", 0.85f, false);
             Scribe_Values.Look<bool>(ref this.showWarmupTelegraph, "showWarmupTelegraph", true, false);
             Scribe_Values.Look<bool>(ref this.showAvatarAndGroundVfx, "showAvatarAndGroundVfx", true, false);
@@ -232,6 +255,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.useClassicAbilityIcons, "useClassicAbilityIcons", false, false);
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
             Scribe_Values.Look<bool>(ref this.enableAetherFlow, "enableAetherFlow", true, false);
+            Scribe_Values.Look<bool>(ref this.autoShowAetherOverlayOnBuild, "autoShowAetherOverlayOnBuild", true, false);
             Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
             Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
             this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);

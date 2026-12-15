@@ -243,7 +243,22 @@ namespace TorannMagic
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
-            Graphics.DrawMesh(MeshPool.plane10, DrawPos, ExactRotation, (flyingThing?.def ?? def).DrawMatSingle, 0);
+            Vector3 head = this.ExactPosition;
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Vector3 seg = head - this.origin;
+                seg.y = 0f;
+                float segLen = seg.magnitude;
+                Vector3 tail = segLen > 0.25f
+                    ? head - (seg / segLen) * Mathf.Min(segLen, 2.25f + 0.25f * pwrVal)
+                    : this.origin;
+                Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateWake(
+                    tail, head, 0.72f + 0.08f * pwrVal,
+                    new Color(0.62f, 0.16f, 0.96f),
+                    new Color(0.96f, 0.42f, 0.88f),
+                    this.thingIDNumber);
+            }
+            Graphics.DrawMesh(MeshPool.plane10, head, ExactRotation, (flyingThing?.def ?? def).DrawMatSingle, 0);
             base.Comps_PostDraw();
         }
 
@@ -284,6 +299,24 @@ namespace TorannMagic
             if(hitThing != null)
             {
                 damageEntities(hitThing, Mathf.RoundToInt(Rand.Range(BaseDamage * .8f, BaseDamage * 1.4f) * this.arcaneDmg));
+            }
+            if (this.Map != null && Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                var sbPal = new Visuals.TM_VisualPalette(
+                    Visuals.TM_VisualSchool.Shadow,
+                    new Color(0.62f, 0.16f, 0.96f),
+                    new Color(0.96f, 0.42f, 0.88f),
+                    null, null);
+                Visuals.TM_GpuSkillVfxDirector.NotifyProjectileImpact(
+                    this.Map,
+                    this.ExactPosition,
+                    sbPal,
+                    Mathf.Clamp(pwrVal, 0, 3),
+                    0.95f + 0.12f * pwrVal,
+                    TorannMagicDefOf.TM_ShadowBolt,
+                    this.def,
+                    this.directionAngle,
+                    this.thingIDNumber);
             }
             TM_MoteMaker.ThrowShadowCleaveMote(this.ExactPosition, this.Map, 2f + (.4f * pwrVal), .05f, .1f, .3f, 0, (5f+ pwrVal), this.directionAngle);
             TorannMagicDefOf.TM_SoftExplosion.PlayOneShot(new TargetInfo(this.ExactPosition.ToIntVec3(), Map, false));

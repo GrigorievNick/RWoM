@@ -240,7 +240,15 @@ namespace TorannMagic
                     : mightDef.requiredHediff != null ? ActualHediffCost(mightDef, this.MightUser)
                     : mightDef.requiredNeed != null ? ActualNeedCost(mightDef, this.MightUser)
                     : this.ActualStaminaCost;
-                CoreBridge.NotifySpellCast(this.Pawn, this.mightDef, CoreBridge.ResolveAbilityTarget(this, this.Pawn), castResId, castResCost);
+                LocalTargetInfo castTarget = CoreBridge.ResolveAbilityTarget(this, this.Pawn);
+                CoreBridge.NotifySpellCast(this.Pawn, this.mightDef, castTarget, castResId, castResCost);
+                Pawn mightBody = ClassProgression.SpiritRebirthState.TryGet(this.Pawn, out var mightSpirit) && mightSpirit.HasValidHost(this.Pawn)
+                    ? mightSpirit.Host
+                    : this.Pawn;
+                if (mightBody != null && mightBody.Spawned && mightBody.Map != null)
+                {
+                    Visuals.TM_GpuSkillVfxDirector.NotifyAbilityActivated(mightBody, this.mightDef, castTarget);
+                }
                 if (mightDef.chainedAbility != null)
                 {
                     if (mightDef.chainedAbilityTraitRequirements != null && mightDef.chainedAbilityTraitRequirements.Count > 0)

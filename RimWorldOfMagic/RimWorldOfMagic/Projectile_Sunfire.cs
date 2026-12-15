@@ -158,16 +158,7 @@ namespace TorannMagic
                 Initialize();
             }
 
-            if (this.sustainer != null)
-            {
-                this.sustainer.info.volumeFactor = 2f;
-                this.sustainer.Maintain();
-                if (this.TicksLeft <= 0)
-                {
-                    this.sustainer.End();
-                    this.sustainer = null;
-                }
-            }
+            Utils.TM_SustainerUtility.MaintainOrEnd(ref this.sustainer, 2f, this.TicksLeft <= 0);
 
             if(this.sfBeams != null && this.sfBeams.Count > 0)
             {
@@ -271,6 +262,21 @@ namespace TorannMagic
             }
             float lanceLength = ((float)base.Map.Size.z - sfBeams[i].z) * 1.4f;
             Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);  //angle of beam
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                sfBeams[i] + a * Mathf.Min(lanceLength, 22f),
+                sfBeams[i],
+                (this.age - sfBeamsStartTick[i]) / 60f,
+                this.sfBeamsStep[i] < 12 ? ((12 - this.sfBeamsStep[i]) / 48f) : -1f,
+                0.72f,
+                skyPillar: true,
+                Visuals.TM_VisualSchool.Fire,
+                rank: 3,
+                new Color(1.00f, 0.48f, 0.12f),
+                new Color(1.00f, 0.92f, 0.56f),
+                this.thingIDNumber + i * 17))
+            {
+                return;
+            }
             Vector3 lanceVector = sfBeams[i] + a * lanceLength * 0.5f;
             Matrix4x4 matrix = default(Matrix4x4);
             matrix.SetTRS(lanceVector, Quaternion.Euler(0f, this.angle, 0f), new Vector3(lanceWidth, 1f, lanceLength));   //drawer for beam
@@ -291,8 +297,7 @@ namespace TorannMagic
             bool flag = this.age <= this.maxAge;
             if (!flag || this.ignoreAge)
             {
-                sustainer?.End();
-                sustainer = null;
+                Utils.TM_SustainerUtility.EndSafely(ref this.sustainer);
                 base.Destroy(mode);
             }
         }
@@ -303,8 +308,8 @@ namespace TorannMagic
             {
                 LongEventHandler.ExecuteWhenFinished(delegate
                 {
-                    if (!Spawned || Map.Disposed || sustainer != null || TicksLeft <= 0) return;
-                    sustainer = SoundDef.Named("OrbitalBeam").TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(Position,Map), MaintenanceType.PerTick));
+                    if (!Spawned || Destroyed || Map == null || Map.Disposed || sustainer != null || TicksLeft <= 0) return;
+                    sustainer = Utils.TM_SustainerUtility.TrySpawnBeamSustainer("OrbitalBeam", new TargetInfo(Position, Map));
                 });
             }
         }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>法术与以太特效画质</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>无需重启即可实时切换所有 RWoM 技能与以太流动的三档视觉效果：
+• 经典 — 标准 RWoM 贴图特效与网格热力图。
+• 增强 — 平滑抗锯齿 GPU 着色器法阵、光束、斩击与双线性插值以太场。
+• 极致 — 完整 Waylith GLSL 流体等离子着色器、伪3D涡流柱、视线遮挡爆炸、GPU弹道火花与动态以太焦散。</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>经典（标准贴图）</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>增强（平滑着色器）</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>极致（Waylith 流体着色器）</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>RWoM 视觉特效升级（Waylith 1.7 GPU 特效引擎）</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic 现已推出三档 GPU 着色器法术与以太流（Aether Flow）特效系统。请选择您偏好的画质档位（无需重启游戏，随时实时生效）：</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>推荐</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>完整 Waylith GLSL 流体与等离子着色器、3D 涡流爆炸、分叉闪电、各法术专属命中几何特效、墙体视线遮挡与动态以太焦散。</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>平滑抗锯齿 GPU 着色器光环、光束、斩击及插值以太流场，显卡负载极低。</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>原版经典 RWoM 贴图特效与网格以太热力图（与旧版本一致）。</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>日后如何随时修改画质参数：选项 -&gt; 模组设置 -&gt; A RimWorld of Magic -&gt; “显示与特效”标签页。
+您还可以在该页面调节法术特效与辉光强度、2.5D 吟唱法阵、职业光环以及技能图标风格（新版 / 经典旧版）。</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>打开“显示与特效”设置...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>选择</TM_VfxStartup_SelectBtn>
+</LanguageData>

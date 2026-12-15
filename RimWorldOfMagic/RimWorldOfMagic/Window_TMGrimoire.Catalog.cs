@@ -190,7 +190,9 @@ namespace TorannMagic
                     if (needle.Length == 0) return true;
                     return (e.Title != null && e.Title.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0)
                         || (e.Subtitle != null && e.Subtitle.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0)
-                        || (e.Body != null && e.Body.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0);
+                        || (e.Body != null && e.Body.IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                        || (e.ClassAbilities != null && e.ClassAbilities.Any(ca => ca?.Ability != null
+                            && ca.Ability.LabelCap.ToString().IndexOf(needle, StringComparison.CurrentCultureIgnoreCase) >= 0));
                 }).ToList();
 
                 if (selected == null || !matches.Contains(selected))
@@ -483,17 +485,31 @@ namespace TorannMagic
                     if (selectedClassStage < InitiationStage.Foundation || selectedClassStage > lastStage)
                         selectedClassStage = InitiationStage.Foundation;
 
-                    var stageBook = selectedClassStage == InitiationStage.Foundation ? disc.foundationBook
+                    var stageBook = selectedClassStage == InitiationStage.Foundation ? (disc.foundationBook ?? entry.Icon)
                         : selectedClassStage == InitiationStage.Adept ? disc.adeptBook
                         : selectedClassStage == InitiationStage.Master ? disc.masterBook : null;
                     ThingDef offering = selectedClassStage == InitiationStage.Ascended && !string.IsNullOrEmpty(ClassAscension.OfferingDefName(disc.profileId))
                         ? DefDatabase<ThingDef>.GetNamedSilentFail(ClassAscension.OfferingDefName(disc.profileId)) : null;
-                    var stageSpells = disc.spells?.Where(s => s?.stage == selectedClassStage && s.ability != null)
-                        .Select(s => s.ability).Distinct().ToList() ?? new List<TMAbilityDef>();
 
-                    var targetSec = disc.domain == DisciplineDomain.Might ? WikiSection.Martial : WikiSection.Spells;
-                    string prefix = targetSec == WikiSection.Martial ? "martial:" : "spell:";
-                    var stageLinks = stageSpells.Select(s => new WikiLink(s.LabelCap, targetSec, prefix + s.defName)).ToList();
+                    List<WikiLink> stageLinks;
+                    if (entry.ClassAbilities != null && entry.ClassAbilities.Count > 0)
+                    {
+                        stageLinks = entry.ClassAbilities
+                            .Where(ca => ca?.Ability != null && !ca.IsScrollOrOptional && ca.Stage == selectedClassStage)
+                            .Select(ca => new WikiLink(
+                                ca.Ability.LabelCap,
+                                ca.IsMartial ? WikiSection.Martial : WikiSection.Spells,
+                                (ca.IsMartial ? "martial:" : "spell:") + ca.Ability.defName))
+                            .ToList();
+                    }
+                    else
+                    {
+                        var stageSpells = disc.spells?.Where(s => s?.stage == selectedClassStage && s.ability != null)
+                            .Select(s => s.ability).Distinct().ToList() ?? new List<TMAbilityDef>();
+                        var targetSec = disc.domain == DisciplineDomain.Might ? WikiSection.Martial : WikiSection.Spells;
+                        string prefix = targetSec == WikiSection.Martial ? "martial:" : "spell:";
+                        stageLinks = stageSpells.Select(s => new WikiLink(s.LabelCap, targetSec, prefix + s.defName)).ToList();
+                    }
 
                     float chipsH = stageLinks.Count > 0 ? MeasureChipsHeight(stageLinks.Select(l => l.Label), w - 20f) + 24f : 24f;
                     float stepperH = 22f + 30f + (stageBook != null ? 28f : 0f) + (offering != null ? 28f : 0f) + chipsH + 18f;
@@ -637,6 +653,149 @@ namespace TorannMagic
                         GUI.color = Color.white;
                         Widgets.Label(r, entry.Body);
                     });
+                }
+
+                // 7b. Full Class Spells & Abilities Roster Card (Classes tab)
+                if (entry.ClassAbilities != null && entry.ClassAbilities.Count > 0)
+                {
+                    float descW = Mathf.Max(140f, w - 74f);
+                    var preparedRows = new List<(WikiClassAbility item, string badge, string costText, string shortDesc, float rowH)>(entry.ClassAbilities.Count);
+                    float rosterBodyH = 26f;
+
+                    Text.Font = GameFont.Tiny;
+                    foreach (var ca in entry.ClassAbilities)
+                    {
+                        if (ca?.Ability == null) continue;
+                        var ab = ca.Ability;
+
+                        string badge = ca.IsScrollOrOptional
+                            ? "TM_WikiFilter_Scrolls".Translate().ToString()
+                            : ca.Stage.HasValue
+                                ? ("TM_ProgressionStage_" + ca.Stage.Value).Translate().ToString()
+                                : "";
+                        if (!ab.shouldInitialize)
+                            badge = badge.Length > 0 ? badge + " · " + "TM_WikiPassiveShort".Translate() : "TM_WikiPassiveShort".Translate().ToString();
+
+                        var costParts = new List<string>();
+                        if (ab.manaCost > 0f)
+                            costParts.Add("TM_WikiManaShort".Translate(Mathf.RoundToInt(ab.manaCost * 100f)));
+                        if (ab.staminaCost > 0f)
+                            costParts.Add("TM_WikiStaminaShort".Translate(Mathf.RoundToInt(ab.staminaCost * 100f)));
+                        if (ab.requiredNeed != null && ab.needCost > 0f)
+                            costParts.Add(ab.requiredNeed.LabelCap + " " + Mathf.RoundToInt(ab.needCost * 100f) + "%");
+                        if (ab.bloodCost > 0f)
+                            costParts.Add(Mathf.RoundToInt(ab.bloodCost * 100f) + " BP");
+                        float cd = (ab.MainVerb?.SecondsToRecharge ?? 0f) * Compatibility.AbilityTiming.CooldownMultiplier;
+                        if (ab.shouldInitialize && cd > 0f)
+                            costParts.Add("TM_WikiSeconds".Translate(cd.ToString("0.#")));
+                        string costText = string.Join(" · ", costParts);
+
+                        string rawDesc = (ab.description ?? "").Replace("\r\n", " ").Replace("\n", " ").Trim();
+                        if (rawDesc.Length > 210)
+                            rawDesc = rawDesc.Substring(0, 207).TrimEnd() + "...";
+
+                        float dH = rawDesc.Length > 0 ? Text.CalcHeight(rawDesc, descW) : 0f;
+                        float rowH = Mathf.Max(46f, 24f + dH + 8f);
+                        preparedRows.Add((ca, badge, costText, rawDesc, rowH));
+                        rosterBodyH += rowH + 5f;
+                    }
+                    Text.Font = GameFont.Small;
+
+                    if (preparedRows.Count > 0)
+                    {
+                        float cardH = rosterBodyH + 12f;
+                        AddBlock(cardH, r =>
+                        {
+                            Widgets.DrawBoxSolid(r, new Color(0.08f, 0.11f, 0.16f, 0.88f));
+                            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 1f), Utils.TMIsekaiUI.Divider);
+                            var inner = r.ContractedBy(8f);
+                            float ry = inner.y;
+
+                            Text.Font = GameFont.Tiny;
+                            GUI.color = Utils.TMIsekaiUI.LabelGold;
+                            string headerTitle = "TM_WikiClassAbilityRoster".CanTranslate()
+                                ? "TM_WikiClassAbilityRoster".Translate(preparedRows.Count).ToString()
+                                : $"Class Spells & Abilities ({preparedRows.Count})";
+                            Widgets.Label(new Rect(inner.x, ry, inner.width, 18f), headerTitle);
+                            GUI.color = Color.white;
+                            Text.Font = GameFont.Small;
+                            ry += 22f;
+
+                            for (int idx = 0; idx < preparedRows.Count; idx++)
+                            {
+                                var row = preparedRows[idx];
+                                var ab = row.item.Ability;
+                                var rowRect = new Rect(inner.x, ry, inner.width, row.rowH);
+                                Widgets.DrawBoxSolid(rowRect, idx % 2 == 0 ? new Color(0.13f, 0.17f, 0.23f, 0.88f) : new Color(0.11f, 0.14f, 0.20f, 0.88f));
+                                Widgets.DrawHighlightIfMouseover(rowRect);
+
+                                float ix = rowRect.x + 6f;
+                                if (ab.uiIcon != null)
+                                {
+                                    Widgets.DrawTextureFitted(new Rect(ix, rowRect.y + 5f, 36f, 36f), ab.uiIcon, 1f);
+                                }
+                                else if (ab.learnItem != null)
+                                {
+                                    Widgets.ThingIcon(new Rect(ix, rowRect.y + 5f, 36f, 36f), ab.learnItem);
+                                }
+                                float tx = ix + 44f;
+                                float availW = rowRect.xMax - tx - 8f;
+
+                                // Top-right cost & cooldown
+                                float costW = 0f;
+                                if (!string.IsNullOrEmpty(row.costText))
+                                {
+                                    Text.Font = GameFont.Tiny;
+                                    costW = Mathf.Min(availW * 0.42f, Text.CalcSize(row.costText).x + 8f);
+                                    Text.Anchor = TextAnchor.MiddleRight;
+                                    GUI.color = new Color(0.70f, 0.84f, 0.98f);
+                                    Widgets.Label(new Rect(rowRect.xMax - costW - 8f, rowRect.y + 3f, costW, 20f), row.costText.Truncate(costW));
+                                    Text.Anchor = TextAnchor.UpperLeft;
+                                }
+
+                                // Top-left ability title + stage/passive badge
+                                Text.Font = GameFont.Small;
+                                string titleStr = ab.LabelCap;
+                                float titleMaxW = availW - costW - 6f;
+                                float titleW = Mathf.Min(titleMaxW, Text.CalcSize(titleStr).x + 6f);
+                                GUI.color = Utils.TMIsekaiUI.HeaderGold;
+                                Widgets.Label(new Rect(tx, rowRect.y + 2f, titleW, 22f), titleStr.Truncate(titleW));
+
+                                if (!string.IsNullOrEmpty(row.badge) && titleW + 16f < titleMaxW)
+                                {
+                                    Text.Font = GameFont.Tiny;
+                                    float badgeMaxW = titleMaxW - titleW - 4f;
+                                    string badgeText = "[" + row.badge + "]";
+                                    GUI.color = row.item.IsScrollOrOptional ? new Color(0.68f, 0.86f, 0.72f) : TextGray;
+                                    Widgets.Label(new Rect(tx + titleW + 2f, rowRect.y + 4f, badgeMaxW, 18f), badgeText.Truncate(badgeMaxW));
+                                }
+
+                                // Description summary
+                                if (!string.IsNullOrEmpty(row.shortDesc))
+                                {
+                                    Text.Font = GameFont.Tiny;
+                                    GUI.color = new Color(0.86f, 0.89f, 0.94f);
+                                    Widgets.Label(new Rect(tx, rowRect.y + 24f, availW, row.rowH - 28f), row.shortDesc);
+                                }
+
+                                GUI.color = Color.white;
+                                Text.Font = GameFont.Small;
+
+                                string tip = ab.LabelCap + (string.IsNullOrEmpty(row.badge) ? "" : " (" + row.badge + ")")
+                                    + (string.IsNullOrWhiteSpace(ab.description) ? "" : "\n\n" + ab.description);
+                                TooltipHandler.TipRegion(rowRect, tip);
+
+                                if (Widgets.ButtonInvisible(rowRect))
+                                {
+                                    var targetSec = row.item.IsMartial ? WikiSection.Martial : WikiSection.Spells;
+                                    string targetId = (row.item.IsMartial ? "martial:" : "spell:") + ab.defName;
+                                    NavigateTo(targetSec, targetId);
+                                }
+
+                                ry += row.rowH + 5f;
+                            }
+                        });
+                    }
                 }
 
                 // 8. Clickable Related Articles (Cross-links)

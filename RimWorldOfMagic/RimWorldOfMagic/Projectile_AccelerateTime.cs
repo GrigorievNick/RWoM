@@ -75,6 +75,14 @@ namespace TorannMagic
                 var effect = TorannMagicDefOf.TM_TimeAccelerationAreaEffecter.Spawn();
                 try { effect.Trigger(this,this); }
                 finally { effect.Cleanup(); }
+                float hasteR = target != null ? 1.65f : Mathf.Max(2.6f, def?.projectile?.explosionRadius ?? 3.2f);
+                Visuals.TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                    Map, Position.ToVector3Shifted(), hasteR, 5.5f,
+                    Visuals.TM_GpuZoneMode.ChronoGravityDome, subRank: 2.5f,
+                    primary: new Color(0.96f, 0.78f, 0.34f), glow: new Color(0.56f, 0.94f, 1.00f),
+                    alphaScale: 0.94f, underPawns: false,
+                    trackAnchor: target, endWhenAnchorVanishes: target != null,
+                    keyId: (Position.x * 397) ^ (Position.z * 7919) ^ 0xACC3);
             }
             finally { if (!Destroyed) Destroy(DestroyMode.Vanish); }
         }

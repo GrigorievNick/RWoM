@@ -69,6 +69,10 @@ namespace TorannMagic.Golems
             damageResult.totalDamageDealt = Mathf.Min((float)target.Thing.HitPoints, dinfo.Amount);
             //float angle = (Quaternion.AngleAxis(90, Vector3.up)*TM_Calc.GetVector(this.CasterPawn.Position, target.Thing.Position)).ToAngleFlat();
             TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Shadow, target.Thing.DrawPos, target.Thing.Map, Rand.Range(.6f, .8f), .15f, .05f, .1f, 0, .2f, Rand.Range(0,360), Rand.Range(0,360));
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                target.Thing.Map, target.Thing.DrawPos, 1.25f, 0.65f, Visuals.TM_VisualSchool.Shadow,
+                new Color(0.32f, 0.88f, 0.42f), new Color(0.72f, 0.36f, 0.98f),
+                alphaScale: 0.94f, impactMode: Visuals.TM_GpuImpactMode.ContractingHexClaw, symmetry: 6f, twist: 1.2f);
             for(int i = 0; i < 3; i++)
             {
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Disease, target.Thing.DrawPos, target.Thing.Map, Rand.Range(.2f + (.1f*i), .2f + (.2f *i)), .15f, .05f, .1f, 0, .2f, Rand.Range(0, 360), Rand.Range(0, 360));

@@ -182,10 +182,136 @@ namespace TorannMagic.TMDefs
         // Powers are classified by their base def: level variants share the tree.
         internal static string BaseName(string defName)
         {
+            if (string.IsNullOrEmpty(defName)) return string.Empty;
             if (defName.EndsWith("_III")) return defName.Substring(0, defName.Length - 4);
             if (defName.EndsWith("_II")) return defName.Substring(0, defName.Length - 3);
             if (defName.EndsWith("_I")) return defName.Substring(0, defName.Length - 2);
             return defName;
+        }
+
+        public static string CanonicalFamilyStem(AbilityUser.AbilityDef def)
+        {
+            if (def == null || string.IsNullOrEmpty(def.defName))
+                return string.Empty;
+
+            if (def is TMAbilityDef tm && tm.MainVerb is VerbProperties_Ability vp
+                && vp.abilityDef != null && !string.IsNullOrEmpty(vp.abilityDef.defName))
+            {
+                string verbStem = BaseName(vp.abilityDef.defName);
+                string ownStem = BaseName(def.defName);
+                // Kure's RWoM convention: rank-0 def is e.g. TM_MedigelWB or TM_YukikazeB while MainVerb.abilityDef is TM_MedigelW / TM_Yukikaze
+                if (ownStem.Length == verbStem.Length + 1 && ownStem.EndsWith("B", StringComparison.Ordinal) && ownStem.StartsWith(verbStem, StringComparison.Ordinal))
+                    return verbStem;
+            }
+            return BaseName(def.defName);
+        }
+
+        public static bool MatchesPowerFamily(IList<AbilityUser.AbilityDef> powerDefs, AbilityUser.AbilityDef primaryDef, TMAbilityDef candidate)
+        {
+            if (candidate == null) return false;
+            if (powerDefs != null)
+            {
+                for (int i = 0; i < powerDefs.Count; i++)
+                {
+                    if (powerDefs[i] == candidate)
+                        return true;
+                }
+            }
+
+            string candStem = CanonicalFamilyStem(candidate);
+            if (string.IsNullOrEmpty(candStem)) return false;
+
+            if (primaryDef != null)
+            {
+                string primStem = CanonicalFamilyStem(primaryDef);
+                if (string.Equals(primStem, candStem, StringComparison.Ordinal))
+                    return true;
+                if (primStem.Length == candStem.Length + 1 && primStem.EndsWith("B", StringComparison.Ordinal) && primStem.StartsWith(candStem, StringComparison.Ordinal))
+                    return true;
+            }
+
+            if (powerDefs != null && powerDefs.Count > 0 && powerDefs[0] != null)
+            {
+                string rank0Stem = CanonicalFamilyStem(powerDefs[0]);
+                if (string.Equals(rank0Stem, candStem, StringComparison.Ordinal))
+                    return true;
+                if (powerDefs.Count > 1 && powerDefs[1] != null)
+                {
+                    string rank1Stem = BaseName(powerDefs[1].defName);
+                    if (string.Equals(rank1Stem, candStem, StringComparison.Ordinal))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static bool SameRuntimeRankAbility(TMAbilityDef expected, AbilityUser.AbilityDef actual)
+        {
+            if (expected == null || actual == null) return false;
+            if (ReferenceEquals(expected, actual)) return true;
+
+            AbilityUser.AbilityDef expVerbAb = (expected.MainVerb as VerbProperties_Ability)?.abilityDef;
+            if (expVerbAb == actual) return true;
+
+            if (actual is TMAbilityDef actualTm)
+            {
+                AbilityUser.AbilityDef actVerbAb = (actualTm.MainVerb as VerbProperties_Ability)?.abilityDef;
+                if (actVerbAb == expected || (expVerbAb != null && actVerbAb == expVerbAb))
+                    return true;
+            }
+            return false;
+        }
+
+        public static bool DescriptionMentionsAutocast(TMAbilityDef def)
+        {
+            string desc = def?.description;
+            if (string.IsNullOrEmpty(desc)) return false;
+            return desc.IndexOf("autocast", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("auto-cast", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("auto cast", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("автоприменен", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("автокаст", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("自动施放", StringComparison.Ordinal) >= 0
+                || desc.IndexOf("自動使用", StringComparison.Ordinal) >= 0;
+        }
+
+        /// <summary>
+        /// Repairs custom/addon powers whose ability description explicitly promises Autocast behavior,
+        /// yet whose TM_CustomPowerDef XML omitted &lt;autocasting&gt; (inheriting type=Null from ParentName="CustomPower")
+        /// or left both drafted=false and undrafted=false. Leaves deliberate Null policies untouched when description makes no autocast promise.
+        /// </summary>
+        public static TM_Autocast RepairIfDescriptionPromisesAutocast(TMAbilityDef def, TM_Autocast cfg, bool mightUser)
+        {
+            if (def == null || !CanConfigureAutocast(def) || !DescriptionMentionsAutocast(def))
+                return cfg;
+
+            string desc = def.description ?? string.Empty;
+            bool mentionsUndrafted = desc.IndexOf("undrafted", StringComparison.OrdinalIgnoreCase) >= 0
+                || desc.IndexOf("не призван", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool isViolent = (def.MainVerb as VerbProperties_Ability)?.isViolent == true;
+
+            if (cfg == null || cfg.type == AutocastType.Null)
+            {
+                TM_Autocast built = For(def, mightUser).CopyForOwner();
+                if (mentionsUndrafted)
+                    built.undrafted = true;
+                return built;
+            }
+
+            if (!cfg.drafted && !cfg.undrafted)
+            {
+                TM_Autocast repaired = cfg.CopyForOwner();
+                repaired.mightUser |= mightUser;
+                repaired.magicUser |= !mightUser;
+                if (mentionsUndrafted || !isViolent)
+                    repaired.undrafted = true;
+                if (!mentionsUndrafted || isViolent)
+                    repaired.drafted = true;
+                return repaired;
+            }
+
+            return cfg;
         }
 
         private static TM_Autocast Build(TMAbilityDef def, string baseName, bool mightUser)

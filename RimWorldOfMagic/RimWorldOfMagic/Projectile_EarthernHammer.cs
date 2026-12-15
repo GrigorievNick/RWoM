@@ -242,6 +242,17 @@ namespace TorannMagic
             info.pitchFactor = .7f;
             info.volumeFactor = 2f;
             TorannMagicDefOf.TM_AirWoosh.PlayOneShot(info);
+            if (this.caster?.Map != null)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    this.caster.Map, origin.ToVector3Shifted(), 1.55f, 0.58f, Visuals.TM_VisualSchool.Nature,
+                    new Color(0.76f, 0.56f, 0.30f), new Color(1.00f, 0.84f, 0.48f),
+                    alphaScale: 0.92f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes,
+                    symmetry: 7f, twist: 1.1f);
+                Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(
+                    this.caster.Map, origin.ToVector3Shifted(), 0.95f, Visuals.TM_VisualSchool.Nature,
+                    new Color(0.76f, 0.56f, 0.30f), new Color(1.00f, 0.84f, 0.48f), 0.78f);
+            }
 
             CellRect cellRect = CellRect.CenteredOn(base.Position, radius+2);
             cellRect.ClipInsideMap(this.caster.Map);

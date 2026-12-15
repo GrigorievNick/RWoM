@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>Spell &amp; Aether VFX quality</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Switch live without restarting between three visual tiers for all RWoM abilities and Aether Flow:
+• Classic — standard RWoM sprite layers and discrete cell heatmap.
+• Enhanced — smooth anti-aliased GPU shader rings, beams, slashes, and bilinearly interpolated Aether contours.
+• Ultra — full Waylith GLSL fluid &amp; plasma shaders, 3D vortex plumes, LoS-occluded blasts, GPU ballistic sparks, and live Aether caustics.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Classic (Standard Sprites)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Enhanced (Smooth Shaders)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ultra (Waylith Fluid Shaders)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>RWoM Visual Effects Upgrade (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic now includes a 3-tier GPU shader engine for spell effects and Aether Flow. Choose your preferred visual preset below (switches live without restarting):</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Recommended</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Full Waylith GLSL fluid &amp; plasma shaders, 3D vortex plumes, forked lightning, bespoke per-spell hit geometries, wall LoS occlusion, and live Aether caustics.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Smooth anti-aliased GPU shader rings, beams, slashes, and interpolated Aether Flow contours with minimal GPU overhead.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Original classic RWoM sprite textures and discrete cell heatmap (identical to previous versions).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Where to change anytime later: Options -&gt; Mod Settings -&gt; A RimWorld of Magic -&gt; "Display &amp; Visuals" tab.
+There you can also adjust Spell VFX &amp; Glow Intensity, 2.5D Cast Circles, Class Auras, and Ability Icon Style (New / Old-style).</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>Open "Display &amp; Visuals" Settings...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Select</TM_VfxStartup_SelectBtn>
+</LanguageData>

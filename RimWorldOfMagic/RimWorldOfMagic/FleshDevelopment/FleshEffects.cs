@@ -18,6 +18,11 @@ namespace TorannMagic.FleshDevelopment
             if (JobDriver_FleshCast.PreparationTicks(skill) == 0 || !CanDraw(pawn) || (FleshActions.Now + (pawn.thingIDNumber & int.MaxValue) % 30) % 30 != 0) return;
             // A small gathering pulse, separate from the larger success flash.
             Emit(pawn.Map, pawn.DrawPos, skill == FleshSkill.Harden ? "TM_FleshHardenFX" : "TM_FleshSiphonFX", .65f);
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                pawn.Map, pawn.DrawPos, 0.92f, 0.44f, Visuals.TM_VisualSchool.Blood,
+                skill == FleshSkill.Harden ? new Color(0.68f, 0.56f, 0.44f) : new Color(0.86f, 0.14f, 0.24f),
+                skill == FleshSkill.Harden ? new Color(0.94f, 0.84f, 0.68f) : new Color(1.00f, 0.44f, 0.52f),
+                alphaScale: 0.72f, impactMode: Visuals.TM_GpuImpactMode.SoulBindingHalo, symmetry: 4f, twist: -1.1f);
         }
         public static void Activated(Pawn pawn, FleshSkill skill)
         {
@@ -28,6 +33,38 @@ namespace TorannMagic.FleshDevelopment
             Emit(pawn.Map, pawn.DrawPos, def, skill == FleshSkill.Feast ? 2.5f : 1.8f);
             if (skill == FleshSkill.Restore || skill == FleshSkill.Harden)
                 for (int i = 0; i < 4; i++) Emit(pawn.Map, pawn.DrawPos, def, .65f, i * 90f, .7f);
+
+            if (skill == FleshSkill.Restore)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    pawn.Map, pawn.DrawPos, 1.35f, 0.88f, Visuals.TM_VisualSchool.Blood,
+                    new Color(0.92f, 0.18f, 0.34f), new Color(1.00f, 0.62f, 0.72f),
+                    alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.RadiantLotusBloom, symmetry: 6f, twist: 1.0f);
+            }
+            else if (skill == FleshSkill.Empower)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    pawn.Map, pawn.DrawPos, 1.48f, 0.96f, Visuals.TM_VisualSchool.Blood,
+                    new Color(0.94f, 0.14f, 0.24f), new Color(1.00f, 0.52f, 0.42f),
+                    alphaScale: 0.98f, impactMode: Visuals.TM_GpuImpactMode.AlchemicalChiMandala, symmetry: 8f, twist: 1.2f);
+            }
+            else if (skill == FleshSkill.Harden)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    pawn.Map, pawn.DrawPos, 1.42f, 0.90f, Visuals.TM_VisualSchool.Nature,
+                    new Color(0.68f, 0.50f, 0.38f), new Color(0.96f, 0.82f, 0.64f),
+                    alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes, symmetry: 7f, twist: 1.0f);
+            }
+            else if (skill == FleshSkill.Feast)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    pawn.Map, pawn.DrawPos, 3.60f, 1.25f, Visuals.TM_VisualSchool.Blood,
+                    new Color(0.82f, 0.10f, 0.20f), new Color(1.00f, 0.36f, 0.46f),
+                    alphaScale: 1.05f, impactMode: Visuals.TM_GpuImpactMode.AbyssalFearShockwave, symmetry: 5f, twist: 1.0f);
+                Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(
+                    pawn.Map, pawn.DrawPos, 1.35f, Visuals.TM_VisualSchool.Blood,
+                    new Color(0.88f, 0.12f, 0.22f), new Color(1.00f, 0.44f, 0.52f), 0.92f);
+            }
         }
         public static void Tick(Pawn pawn, FleshProgress p, int previousTick, int now)
         {
@@ -46,6 +83,17 @@ namespace TorannMagic.FleshDevelopment
             float distance = toActor.MagnitudeHorizontal();
             Emit(map, position, "TM_FleshSiphonFX", .9f, toActor.AngleFlat(), distance / .65f);
             Emit(map, actor.DrawPos, "TM_FleshRegenFX", .7f);
+            if (distance > 0.35f)
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnBeam(
+                    map, position, actor.DrawPos, 0.46f, 0.54f, Visuals.TM_VisualSchool.Blood, 2,
+                    new Color(0.88f, 0.12f, 0.24f), new Color(1.00f, 0.48f, 0.58f),
+                    trackEnd: actor, soulTether: true);
+            }
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                map, actor.DrawPos, 1.15f, 0.68f, Visuals.TM_VisualSchool.Blood,
+                new Color(0.90f, 0.16f, 0.28f), new Color(1.00f, 0.56f, 0.66f),
+                alphaScale: 0.90f, impactMode: Visuals.TM_GpuImpactMode.RadiantLotusBloom, symmetry: 5f, twist: 1.0f);
         }
         private static void Emit(Map map, Vector3 position, string name, float scale, float angle = 0f, float speed = 0f)
         {

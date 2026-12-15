@@ -67,6 +67,17 @@ namespace TorannMagic.SpellItems
                 try { ResurrectionUtility.TryResurrectWithSideEffects(dead); }
                 catch (Exception e) { Compatibility.TM_Log.Warning("SpellItems", "Item resurrection interrupted: " + e); }
                 // Native notifications may throw after revival. Charge for the actual result.
+                if (!dead.Dead && dead.Map?.flecks != null)
+                {
+                    Cosmetic(() =>
+                    {
+                        UnityEngine.Vector3 rPos = Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(dead);
+                        Visuals.TM_GpuSkillVfxDirector.SpawnBeam(
+                            dead.Map, rPos + new UnityEngine.Vector3(0f, 0f, 10f), rPos, 0.65f, 0.95f, Visuals.TM_VisualSchool.Holy, 2,
+                            new UnityEngine.Color(1.00f, 0.90f, 0.48f), new UnityEngine.Color(1.00f, 0.98f, 0.85f), skyPillar: true);
+                        EmitHeal(dead);
+                    });
+                }
                 return !dead.Dead;
             }
             Pawn patient = (Pawn)target.Thing;

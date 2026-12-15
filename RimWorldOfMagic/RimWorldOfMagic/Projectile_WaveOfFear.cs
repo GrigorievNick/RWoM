@@ -136,9 +136,21 @@ namespace TorannMagic
                 {
                     SoundInfo info = SoundInfo.InMap(new TargetInfo(base.Position, this.Map, false), MaintenanceType.None);
                     TorannMagicDefOf.TM_GaspingAir.PlayOneShot(info);
-                    Effecter FearWave = TorannMagicDefOf.TM_FearWave.Spawn();
-                    FearWave.Trigger(new TargetInfo(caster.Position, caster.Map, false), new TargetInfo(base.Position, this.Map, false));
-                    FearWave.Cleanup();
+                    if (!Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                    {
+                        Effecter FearWave = TorannMagicDefOf.TM_FearWave.Spawn();
+                        FearWave.Trigger(new TargetInfo(caster.Position, caster.Map, false), new TargetInfo(base.Position, this.Map, false));
+                        FearWave.Cleanup();
+                    }
+                    else
+                    {
+                        Visuals.TM_GpuSkillVfxDirector.SpawnWaveOfFearVfx(
+                            this.Map,
+                            caster.DrawPos,
+                            this.radius,
+                            Mathf.Max(1.35f, (this.duration / 60f) + 0.65f),
+                            this.pwrVal);
+                    }
                     SearchAndFear();
                 }
                 this.initialized = true;
@@ -170,6 +182,12 @@ namespace TorannMagic
                                 }
                                 HealthUtility.AdjustSeverity(victim, HediffDef.Named("TM_WaveOfFearHD"), .5f + pwrVal);
                                 this.affectedPawns.Add(victim);
+                                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                                    victim.Map, victim.DrawPos, 1.05f, 0.68f,
+                                    Visuals.TM_VisualSchool.Shadow,
+                                    new Color(0.56f, 0.14f, 0.86f), new Color(0.98f, 0.20f, 0.42f),
+                                    alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.ContractingHexClaw,
+                                    symmetry: 6f, twist: 1.4f);
                             }
                             else
                             {
@@ -188,6 +206,12 @@ namespace TorannMagic
                                 }
                                 HealthUtility.AdjustSeverity(victim, HediffDef.Named("TM_WaveOfFearHD"), .5f + pwrVal);
                                 this.affectedPawns.Add(victim);
+                                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                                    victim.Map, victim.DrawPos, 1.05f, 0.68f,
+                                    Visuals.TM_VisualSchool.Shadow,
+                                    new Color(0.56f, 0.14f, 0.86f), new Color(0.98f, 0.20f, 0.42f),
+                                    alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.ContractingHexClaw,
+                                    symmetry: 6f, twist: 1.4f);
                             }
                             else
                             {

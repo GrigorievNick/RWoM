@@ -20,6 +20,11 @@ namespace TorannMagic.Golems
             damageResult.totalDamageDealt = Mathf.Min((float)target.Thing.HitPoints, dinfo.Amount);
             float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(this.CasterPawn.Position, target.Thing.Position)).ToAngleFlat();
             TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_ShadowCleave, CasterPawn.DrawPos, target.Thing.Map, Rand.Range(1f, 1.25f), .1f, .05f, .1f, 0, 7f, angle, angle);
+            Vector3 cleaveDir = target.Thing.DrawPos - CasterPawn.DrawPos;
+            float aimDeg = cleaveDir.sqrMagnitude > 0.01f ? Mathf.Atan2(cleaveDir.x, cleaveDir.z) * Mathf.Rad2Deg : 0f;
+            Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(
+                target.Thing.Map, Vector3.Lerp(CasterPawn.DrawPos, target.Thing.DrawPos, 0.55f), 2.05f, aimDeg, 2.65f, 0.45f,
+                new Color(0.52f, 0.16f, 0.90f), new Color(0.92f, 0.46f, 1.00f));
             for (int i = 0; i < 8; i++)
             {
                 IntVec3 intVec = target.Cell + GenAdj.AdjacentCells[i];

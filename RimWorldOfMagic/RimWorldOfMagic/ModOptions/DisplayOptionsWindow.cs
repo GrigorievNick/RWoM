@@ -98,6 +98,9 @@ namespace TorannMagic.ModOptions
             Rect rowRectIconStyle = UIHelper.GetRowRect(rect1, rowHeight, num);
             DrawAbilityIconStyleSelector(rowRectIconStyle);
             num++;
+            Rect rowRectVfxTier = UIHelper.GetRowRect(rect1, rowHeight, num);
+            DrawVfxQualityTierSelector(rowRectVfxTier);
+            num++;
             Rect rowRectVfxI = UIHelper.GetRowRect(rect1, rowHeight, num);
             string vfxLbl = ("TM_VfxIntensity".CanTranslate() ? "TM_VfxIntensity".Translate().ToString() : "Spell VFX intensity:") + " " + Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity).ToString("P0");
             Settings.Instance.vfxIntensity = Settings.ClampVfxIntensity(Widgets.HorizontalSlider(rowRectVfxI, Settings.ClampVfxIntensity(Settings.Instance.vfxIntensity), 0.20f, 1.35f, false, vfxLbl, "20%", "135%", 0.05f));
@@ -216,6 +219,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.showClassIconOnColonistBar = true;
                 Settings.Instance.showClassAura = true;
                 Settings.Instance.animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
+                Settings.Instance.vfxQualityTier = VfxQualityTier.Ultra;
                 Settings.Instance.grimoireOnAbilityBar = true;
                 Settings.Instance.classIconSize = 1f;
                 Settings.Instance.atlasWidthFactor = 1f;
@@ -303,6 +307,53 @@ namespace TorannMagic.ModOptions
             string tip = LanguageDatabase.activeLanguage != null && "TM_AbilityIconStyleDesc".CanTranslate()
                 ? "TM_AbilityIconStyleDesc".Translate().Resolve()
                 : "Switch live between the remastered 128x128 Vanilla + RWoM icons (default) and the original Old-style icons without restarting.";
+            TooltipHandler.TipRegion(rowRect, tip);
+        }
+
+        public static string VfxQualityTierLabel(VfxQualityTier tier)
+        {
+            string key = tier switch
+            {
+                VfxQualityTier.Classic => "TM_VfxQualityTier_Classic",
+                VfxQualityTier.Enhanced => "TM_VfxQualityTier_Enhanced",
+                _ => "TM_VfxQualityTier_Ultra"
+            };
+            string fallback = tier switch
+            {
+                VfxQualityTier.Classic => "Classic (Standard Sprites)",
+                VfxQualityTier.Enhanced => "Enhanced (Smooth Shaders)",
+                _ => "Ultra (Waylith Fluid Shaders)"
+            };
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : fallback;
+        }
+
+        public static void DrawVfxQualityTierSelector(Rect rowRect)
+        {
+            if (Settings.Instance == null) return;
+            string label = LanguageDatabase.activeLanguage != null && "TM_VfxQualityTier".CanTranslate()
+                ? "TM_VfxQualityTier".Translate().ToString()
+                : "Spell & Aether VFX quality";
+            float btnW = Mathf.Min(235f, rowRect.width * 0.48f);
+            Rect labelRect = new Rect(rowRect.x, rowRect.y, rowRect.width - btnW - 8f, rowRect.height);
+            Rect btnRect = new Rect(rowRect.xMax - btnW, rowRect.y + 1f, btnW, rowRect.height - 2f);
+            TextAnchor prev = Text.Anchor;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(labelRect, label);
+            Text.Anchor = prev;
+            VfxQualityTier cur = Settings.EffectiveVfxQualityTier();
+            if (Widgets.ButtonText(btnRect, VfxQualityTierLabel(cur), true, false, true))
+            {
+                var opts = new List<FloatMenuOption>
+                {
+                    new FloatMenuOption(VfxQualityTierLabel(VfxQualityTier.Classic), () => { Settings.Instance.vfxQualityTier = VfxQualityTier.Classic; Settings.Instance.vfxQualityStartupChoiceDone = true; }),
+                    new FloatMenuOption(VfxQualityTierLabel(VfxQualityTier.Enhanced), () => { Settings.Instance.vfxQualityTier = VfxQualityTier.Enhanced; Settings.Instance.vfxQualityStartupChoiceDone = true; }),
+                    new FloatMenuOption(VfxQualityTierLabel(VfxQualityTier.Ultra), () => { Settings.Instance.vfxQualityTier = VfxQualityTier.Ultra; Settings.Instance.vfxQualityStartupChoiceDone = true; }),
+                };
+                Find.WindowStack?.Add(new FloatMenu(opts));
+            }
+            string tip = LanguageDatabase.activeLanguage != null && "TM_VfxQualityTierDesc".CanTranslate()
+                ? "TM_VfxQualityTierDesc".Translate().Resolve()
+                : "Switch live between Classic (standard sprites & cell heatmap), Enhanced (smooth GPU shader rings, beams & interpolated Aether field), and Ultra (full Waylith GLSL fluid & plasma shaders, 3D vortex plumes, GPU ejecta & caustics).";
             TooltipHandler.TipRegion(rowRect, tip);
         }
 

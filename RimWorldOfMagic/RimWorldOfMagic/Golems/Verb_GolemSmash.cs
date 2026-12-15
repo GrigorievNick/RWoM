@@ -20,6 +20,13 @@ namespace TorannMagic.Golems
                 List<IntVec3> targetCells = GenRadial.RadialCellsAround(target.Cell, 2, true).ToList();
                 IntVec3 curCell = default(IntVec3);
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_EarthCrack, target.Cell.ToVector3Shifted(), this.CasterPawn.Map, 2.5f, .25f, .25f, 1.75f, 0, 0, 0, Rand.Range(0, 360));
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    this.CasterPawn.Map, target.Cell.ToVector3Shifted(), 2.35f, 0.72f, Visuals.TM_VisualSchool.Nature,
+                    new Color(0.76f, 0.56f, 0.32f), new Color(1.00f, 0.84f, 0.50f),
+                    alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes, symmetry: 7f, twist: 1.0f);
+                Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(
+                    this.CasterPawn.Map, target.Cell.ToVector3Shifted(), 1.15f, Visuals.TM_VisualSchool.Nature,
+                    new Color(0.76f, 0.56f, 0.32f), new Color(1.00f, 0.84f, 0.50f), 0.85f);
                 Find.CameraDriver.shaker.DoShake(.02f);
                 if (targetCells != null && targetCells.Count > 0)
                 {

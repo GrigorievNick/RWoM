@@ -56,6 +56,18 @@ namespace TorannMagic.SpellItems
             if (Find.TickManager.TicksGame >= ExpiresAt || Partner == null || Partner.Destroyed) Destroy();
         }
 
+        protected override void DrawAt(UnityEngine.Vector3 drawLoc, bool flip = false)
+        {
+            base.DrawAt(drawLoc, flip);
+            if (Active && Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    drawLoc, 1.28f, Visuals.TM_GpuZoneMode.DimensionalPortalVortex, 1.0f,
+                    new UnityEngine.Color(0.38f, 0.76f, 1.00f), new UnityEngine.Color(0.86f, 0.58f, 1.00f),
+                    alpha: 0.92f, underPawns: false, timeOffset: (thingIDNumber & 63) * 0.19f);
+            }
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

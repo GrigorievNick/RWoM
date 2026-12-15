@@ -144,16 +144,7 @@ namespace TorannMagic
 
             if (this.validTarget)
             {
-                if (this.sustainer != null)
-                {
-                    this.sustainer.info.volumeFactor = this.age / this.timeToRaise;
-                    this.sustainer.Maintain();
-                    if (this.TicksLeft <= 0)
-                    {
-                        this.sustainer.End();
-                        this.sustainer = null;
-                    }
-                }
+                Utils.TM_SustainerUtility.MaintainOrEnd(ref this.sustainer, (float)this.age / Mathf.Max(1f, this.timeToRaise), this.TicksLeft <= 0);
                 if (this.age+1 == this.timeToRaise)
                 {
                     TM_MoteMaker.MakePowerBeamMoteColor(base.Position, base.Map, this.radius * 3f, 2f, 2f, .1f, 1.5f, colorInt.ToColor);
@@ -232,10 +223,26 @@ namespace TorannMagic
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             base.DrawAt(drawLoc, flip);
-            Vector3 drawPos = base.Position.ToVector3Shifted(); // this.parent.DrawPos;
+            Vector3 targetCenter = base.Position.ToVector3Shifted();
+            Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                targetCenter + a * 22f,
+                targetCenter,
+                this.age / 60f,
+                this.TicksLeft < 24 ? ((24 - this.TicksLeft) / 96f) : -1f,
+                Mathf.Max(0.70f, this.radius * 0.55f),
+                skyPillar: true,
+                Visuals.TM_VisualSchool.Holy,
+                rank: 3,
+                new Color(1.00f, 0.92f, 0.52f),
+                new Color(1.00f, 0.99f, 0.86f),
+                this.thingIDNumber))
+            {
+                return;
+            }
+            Vector3 drawPos = targetCenter; // this.parent.DrawPos;
             drawPos.z = drawPos.z - 1.5f;
             float num = ((float)base.Map.Size.z - drawPos.z) * 1.41421354f;
-            Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);
             Vector3 a2 = drawPos + a * num * 0.5f;
             a2.y = Altitudes.AltitudeFor(AltitudeLayer.MetaOverlays);
             float num2 = Mathf.Min((float)this.age / 10f, 1f);
@@ -270,6 +277,7 @@ namespace TorannMagic
             bool flag = this.age < this.timeToRaise;
             if (!flag)
             {
+                Utils.TM_SustainerUtility.EndSafely(ref this.sustainer);
                 base.Destroy(mode);
             }
         }
@@ -280,7 +288,8 @@ namespace TorannMagic
             {
                 LongEventHandler.ExecuteWhenFinished(delegate
                 {
-                    this.sustainer = SoundDef.Named("OrbitalBeam").TrySpawnSustainer(SoundInfo.InMap(this.selectedTarget, MaintenanceType.PerTick));
+                    if (!Spawned || Destroyed || sustainer != null || TicksLeft <= 0) return;
+                    this.sustainer = Utils.TM_SustainerUtility.TrySpawnBeamSustainer("OrbitalBeam", this.selectedTarget);
                 });
             }
         }

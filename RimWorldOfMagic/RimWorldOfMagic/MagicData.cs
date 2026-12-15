@@ -58,8 +58,11 @@ namespace TorannMagic
                             mp.costToLevel = power.costToLevel;
                             if (power.autocasting != null)
                             {
-                                // Keep constructor defaults unless XML provides an override.
-                                mp.autocasting = power.autocasting;
+                                // Keep constructor defaults unless XML provides an override; repair if description promises autocast.
+                                mp.autocasting = TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(
+                                    power.abilityDefs[0] as TMAbilityDef,
+                                    power.autocasting,
+                                    mightUser: false);
                             }
                             powers.Add(mp);
                             InvalidateCustomPowerCaches();

@@ -91,16 +91,7 @@ namespace TorannMagic
                 Projectile_Explosion.MatPropertyBlock.SetColor(ShaderPropertyIDs.Color, color);
             }
 
-            if (this.sustainer != null)
-            {
-                this.sustainer.info.volumeFactor = (this.age) / (this.duration);
-                this.sustainer.Maintain();
-                if (this.TicksLeft <= 0)
-                {
-                    this.sustainer.End();
-                    this.sustainer = null;
-                }
-            }
+            Utils.TM_SustainerUtility.MaintainOrEnd(ref this.sustainer, (float)this.age / Mathf.Max(1f, this.duration), this.TicksLeft <= 0);
 
             //there are 6 + 3 phases to explosion (this is no simple matter)
             //phase 1 - warmup and power collection; depicted by wind drawing into a focal point
@@ -245,6 +236,24 @@ namespace TorannMagic
 
         public void DrawFlameRing(IntVec3 pos, float size, float angle)
         {
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material sigilMat = Visuals.TM_WaylithShaderEngine.ArcaneSigilMat;
+                if (sigilMat != null)
+                {
+                    Vector3 wPos = pos.ToVector3Shifted();
+                    wPos.y = AltitudeLayer.MoteLow.AltitudeFor() + 0.02f;
+                    float r = size * 0.45f;
+                    var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                    block.Clear();
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropGeom, new Vector4(wPos.x, wPos.z, r, 0f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropStyle, new Vector4(Visuals.TM_WaylithShaderEngine.TierShaderValue, 0f, angle * 0.025f, 3f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropPrimary, new Vector4(1.00f, 0.36f, 0.08f, 0.85f));
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropGlow, new Vector4(1.00f, 0.84f, 0.38f, 1f));
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(wPos, Quaternion.identity, new Vector3(r * 2.4f, 1f, r * 2.4f)), sigilMat, 0, null, 0, block);
+                    return;
+                }
+            }
             Matrix4x4 matrix = default(Matrix4x4);
             matrix.SetTRS(pos.ToVector3Shifted(), Quaternion.Euler(0f, angle, 0f), new Vector3(size, 1f, size));   //drawer for beam
             Graphics.DrawMesh(MeshPool.plane10, matrix, Projectile_Explosion.FireCircle, 0);
@@ -253,9 +262,25 @@ namespace TorannMagic
         public void DrawSmiteBeams(IntVec3 pos, int wrathAge)
         {
             float lanceWidth = .1f + wrathAge;
-            float lanceLength = ((float)base.Map.Size.z * 1.4f);
             Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);  //angle of beam
-            Vector3 lanceVector = this.strikePos.ToVector3Shifted() + a * lanceLength * 0.5f;
+            Vector3 strikeWorld = this.strikePos.ToVector3Shifted();
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                strikeWorld + a * 26f,
+                strikeWorld,
+                wrathAge / 30f,
+                -1f,
+                Mathf.Clamp(lanceWidth * 0.35f, 0.55f, 3.2f),
+                skyPillar: true,
+                Visuals.TM_VisualSchool.Fire,
+                rank: 3,
+                new Color(1.00f, 0.28f, 0.06f),
+                new Color(1.00f, 0.88f, 0.48f),
+                this.thingIDNumber))
+            {
+                return;
+            }
+            float lanceLength = ((float)base.Map.Size.z * 1.4f);
+            Vector3 lanceVector = strikeWorld + a * lanceLength * 0.5f;
             Matrix4x4 matrix = default(Matrix4x4);
             matrix.SetTRS(lanceVector, Quaternion.Euler(0f, this.angle, 0f), new Vector3(lanceWidth, 1f, lanceLength));   //drawer for beam
             Graphics.DrawMesh(MeshPool.plane10, matrix, Projectile_Explosion.BeamMat, 0, null, 0, Projectile_Explosion.MatPropertyBlock);
@@ -275,6 +300,7 @@ namespace TorannMagic
             bool flag = this.age <= this.duration;
             if (!flag)
             {
+                Utils.TM_SustainerUtility.EndSafely(ref this.sustainer);
                 base.Destroy(mode);
             }
         }
@@ -285,7 +311,8 @@ namespace TorannMagic
             {
                 LongEventHandler.ExecuteWhenFinished(delegate
                 {
-                    this.sustainer = SoundDef.Named("OrbitalBeam").TrySpawnSustainer(SoundInfo.InMap(this.selectedTarget, MaintenanceType.PerTick));
+                    if (!Spawned || Destroyed || sustainer != null || TicksLeft <= 0) return;
+                    this.sustainer = Utils.TM_SustainerUtility.TrySpawnBeamSustainer("OrbitalBeam", this.selectedTarget);
                 });
             }
         }

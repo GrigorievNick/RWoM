@@ -180,7 +180,7 @@ namespace TorannMagic.Hud
 
         public static TMGizmoBadgeKind ClassifyBadge(Pawn pawn, TMAbilityDef def, CompAbilityUserMagic compMagic, CompAbilityUserMight compMight, MagicPower magicPower, MightPower mightPower)
         {
-            if (magicPower != null && compMagic?.Mana != null)
+            if (magicPower != null && compMagic != null)
             {
                 bool autoOn = IsAutocastEnabledForDisplay(pawn, magicPower);
                 if (IsSustainedToggleAbility(def, magicPower.autocasting))
@@ -190,7 +190,7 @@ namespace TorannMagic.Hud
                 }
                 return autoOn ? TMGizmoBadgeKind.AutocastOn : TMGizmoBadgeKind.AutocastOff;
             }
-            if (mightPower != null && compMight?.Stamina != null)
+            if (mightPower != null && compMight != null)
             {
                 bool autoOn = IsAutocastEnabledForDisplay(pawn, mightPower);
                 if (IsSustainedToggleAbility(def, mightPower.autocasting))

@@ -454,6 +454,17 @@ namespace TorannMagic
 
             if (this.isPaired)
             {
+                if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                {
+                    float r = Mathf.Clamp(matMagnitude * 0.46f, 1.35f, 2.65f);
+                    if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                        base.DrawPos, r, Visuals.TM_GpuZoneMode.DimensionalPortalVortex, 1.0f,
+                        new Color(0.34f, 0.72f, 1.00f), new Color(0.84f, 0.56f, 1.00f),
+                        alpha: 0.94f, underPawns: false, timeOffset: (thingIDNumber & 63) * 0.21f))
+                    {
+                        return;
+                    }
+                }
                 Vector3 vector = base.DrawPos;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
                 Vector3 s = new Vector3(matMagnitude, matMagnitude, matMagnitude);
@@ -511,6 +522,17 @@ namespace TorannMagic
                 {
                     TM_MoteMaker.ThrowCastingMote(pawn.DrawPos, pawn.Map, Rand.Range(1.2f, 2f));
                     FleckMaker.ThrowHeatGlow(pawn.Position, pawn.Map, 1.6f);
+                    if (Map != null)
+                    {
+                        Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                            Map, InteractionCell.ToVector3Shifted(), 1.35f, 0.52f, Visuals.TM_VisualSchool.Arcane,
+                            new Color(0.36f, 0.74f, 1.00f), new Color(0.86f, 0.58f, 1.00f),
+                            alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.DimensionalRift, symmetry: 4f, twist: -1.2f);
+                    }
+                    Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                        destinationMap, pawn.DrawPos, 1.45f, 0.58f, Visuals.TM_VisualSchool.Arcane,
+                        new Color(0.36f, 0.74f, 1.00f), new Color(0.86f, 0.58f, 1.00f),
+                        alphaScale: 0.98f, impactMode: Visuals.TM_GpuImpactMode.DimensionalRift, symmetry: 4f, twist: 1.2f);
                 }
                 catch (Exception exception) { Compatibility.TM_Log.Warning("Teleport", "Portal travel completed; visual effect failed: " + exception); }
             }

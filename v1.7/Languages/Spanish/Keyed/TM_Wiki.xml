@@ -161,4 +161,5 @@
   <TM_ShowClassAuraDesc>Muestra una sutil aura de color bajo los personajes mágicos y marciales. Los colonos del jugador solo la muestran al ser reclutados; los personajes hostiles y neutrales siempre la muestran.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Guía de Clases y Magia (Enciclopedia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Abre la guía interactiva de A RimWorld of Magic con todas las clases, hechizos, técnicas marciales, invocaciones, gólems y mecánicas.</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>Hechizos y Habilidades de la Clase ({0}) — haz clic para ver rangos y vista previa</TM_WikiClassAbilityRoster>
 </LanguageData>

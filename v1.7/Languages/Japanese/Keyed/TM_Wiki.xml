@@ -136,4 +136,5 @@
   <TM_ShowClassAuraDesc>魔法および武術クラスを持つポーンの足元に淡い色のオーラを描画します。プレイヤーの入植者は徴兵中のみ表示され、敵対および中立ポーンは常時表示されます。</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>クラス＆魔法ガイド（魔導書百科事典）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>すべてのクラス、呪文、武術技、召喚生物、ゴーレム、およびシステム解説を網羅した「A RimWorld of Magic」対話型ガイドを開きます。</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>クラスの呪文・技能一覧（{0}）— クリックでランク詳細とプレビューを表示</TM_WikiClassAbilityRoster>
 </LanguageData>

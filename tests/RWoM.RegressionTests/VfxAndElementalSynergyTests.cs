@@ -31,6 +31,7 @@ internal static class VfxAndElementalSynergyTests
         yield return new("VfxModernization.NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage", NecromancerUndeadCollapseFactionReleaseAndUpstreamGizmoTabSalvage);
         yield return new("VfxModernization.GrimoireAutoSwitchSummonMinionThirdSkillAndAtlasUndeadWealth", GrimoireAutoSwitchSummonMinionThirdSkillAndAtlasUndeadWealth);
         yield return new("VfxModernization.BeaconCombatShield80EmitterPerimeterFastPathAndInterception", BeaconCombatShield80EmitterPerimeterFastPathAndInterception);
+        yield return new("VfxModernization.WaylithGpuShaderThreeTierSettingAssetsAndParity", WaylithGpuShaderThreeTierSettingAssetsAndParity);
     }
 
     private sealed class VfxSandbox : IDisposable
@@ -1125,5 +1126,272 @@ internal static class VfxAndElementalSynergyTests
             Set(typeof(Current), "rootInt", oldRoot);
             odysseyFlag.SetValue(null, oldOdyssey);
         }
+    }
+
+    private static void WaylithGpuShaderThreeTierSettingAssetsAndParity(RuntimeFixture f)
+    {
+        // 1. Validate TM_WaylithShaders.xml & all referenced GLSL 450 shader files
+        string shaderXmlPath = Path.Combine(f.Repository, "v1.7", "Defs", "ShaderDefs", "TM_WaylithShaders.xml");
+        Check.Equal(true, File.Exists(shaderXmlPath), "TM_WaylithShaders.xml exists in v1.7/Defs/ShaderDefs");
+        XDocument doc = XDocument.Load(shaderXmlPath);
+        var seenShaders = new HashSet<string>(StringComparer.Ordinal);
+
+        foreach (XElement sd in doc.Root!.Elements("ShaderDef"))
+        {
+            string defName = sd.Element("defName")!.Value;
+            Check.Equal(true, seenShaders.Add(defName), "Unique ShaderDef: " + defName);
+
+            XElement prog = sd.Element("shaderProgram")!;
+            string vertName = prog.Element("vertexShaderFileName")!.Value;
+            string fragName = prog.Element("fragmentShaderFileName")!.Value;
+
+            string vertPath = Path.Combine(f.Repository, "v1.7", "Shaders", vertName);
+            string fragPath = Path.Combine(f.Repository, "v1.7", "Shaders", fragName);
+            Check.Equal(true, File.Exists(vertPath), $"Vertex shader exists: {vertName}");
+            Check.Equal(true, File.Exists(fragPath), $"Fragment shader exists: {fragName}");
+            Check.Equal(true, File.ReadAllText(vertPath).TrimStart().StartsWith("#version 450", StringComparison.Ordinal), $"{vertName} declares #version 450");
+            Check.Equal(true, File.ReadAllText(fragPath).TrimStart().StartsWith("#version 450", StringComparison.Ordinal), $"{fragName} declares #version 450");
+        }
+        Check.Equal(10, seenShaders.Count, "All 10 Waylith GPU ShaderDefs are registered");
+
+        // 2. Validate pre-baked 1024x1024 Navier-Stokes fluid & vorticity PNG atlases
+        foreach (string atlasName in new[] { "TM_FluidJetsAtlas.png", "TM_VortexPlumeAtlas.png" })
+        {
+            string atlasPath = Path.Combine(f.Repository, "v1.7", "Textures", "Vfx", "Atlases", atlasName);
+            Check.Equal(true, File.Exists(atlasPath), $"Navier-Stokes atlas exists: {atlasName}");
+            byte[] header = new byte[24];
+            using (var fs = File.OpenRead(atlasPath))
+            {
+                Check.Equal(24, fs.Read(header, 0, 24), $"{atlasName} has full PNG IHDR header");
+            }
+            Check.Equal((byte)0x89, header[0], $"{atlasName} PNG magic byte");
+            int pngW = (header[16] << 24) | (header[17] << 16) | (header[18] << 8) | header[19];
+            int pngH = (header[20] << 24) | (header[21] << 16) | (header[22] << 8) | header[23];
+            Check.Equal(1024, pngW, $"{atlasName} width is 1024 (8x128)");
+            Check.Equal(1024, pngH, $"{atlasName} height is 1024 (8x128)");
+        }
+
+        // 3. Validate 3-tier VfxQualityTier setting behavior & Scribe round-trip persistence
+        var prevSettings = Settings.Instance;
+        string tempFile = Path.Combine(Path.GetTempPath(), "rwom_vfxtier_" + Guid.NewGuid().ToString("N") + ".xml");
+        try
+        {
+            var fresh = new Settings();
+            Settings.Instance = fresh;
+            Check.Equal(VfxQualityTier.Ultra, Settings.EffectiveVfxQualityTier(), "Default VFX quality tier is Ultra");
+            Check.Equal(true, TM_WaylithShaderEngine.UseGpuShaders, "Ultra tier enables GPU shaders");
+            Check.Equal(2.0f, TM_WaylithShaderEngine.TierShaderValue, "Ultra tier passes 2.0 to GLSL");
+
+            fresh.vfxQualityTier = VfxQualityTier.Enhanced;
+            Check.Equal(true, TM_WaylithShaderEngine.UseGpuShaders, "Enhanced tier enables GPU shaders");
+            Check.Equal(1.0f, TM_WaylithShaderEngine.TierShaderValue, "Enhanced tier passes 1.0 to GLSL");
+
+            fresh.vfxQualityTier = VfxQualityTier.Classic;
+            Check.Equal(false, TM_WaylithShaderEngine.UseGpuShaders, "Classic tier bypasses GPU shaders for classic sprites");
+
+            fresh.vfxQualityTier = VfxQualityTier.Enhanced;
+            Scribe.saver.InitSaving(tempFile, "vfxTierSave");
+            fresh.ExposeData();
+            Scribe.saver.FinalizeSaving();
+
+            var loaded = new Settings();
+            Scribe.loader.InitLoading(tempFile);
+            loaded.ExposeData();
+            Scribe.loader.FinalizeLoading();
+            Check.Equal(VfxQualityTier.Enhanced, loaded.vfxQualityTier, "vfxQualityTier round-trips through Scribe");
+
+            SettingsHubDrawer.ApplyDefaultPreset(loaded);
+            Check.Equal(VfxQualityTier.Ultra, loaded.vfxQualityTier, "Default preset restores Ultra VFX tier");
+        }
+        finally
+        {
+            Settings.Instance = prevSettings;
+            if (File.Exists(tempFile)) File.Delete(tempFile);
+        }
+
+        // 4. Validate 8-language localization parity for TM_VfxQualityTier.xml (including First-Start VFX Choice Dialog keys!)
+        string[] langs = { "English", "Russian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian", "Ukrainian" };
+        string[] requiredKeys =
+        {
+            "TM_VfxQualityTier", "TM_VfxQualityTierDesc",
+            "TM_VfxQualityTier_Classic", "TM_VfxQualityTier_Enhanced", "TM_VfxQualityTier_Ultra",
+            "TM_VfxStartup_Title", "TM_VfxStartup_Intro", "TM_VfxStartup_Recommended",
+            "TM_VfxStartup_UltraDesc", "TM_VfxStartup_EnhancedDesc", "TM_VfxStartup_ClassicDesc",
+            "TM_VfxStartup_WhereToChange", "TM_VfxStartup_OpenSettings", "TM_VfxStartup_SelectBtn"
+        };
+        foreach (string lang in langs)
+        {
+            string xmlPath = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_VfxQualityTier.xml");
+            Check.Equal(true, File.Exists(xmlPath), $"TM_VfxQualityTier.xml exists for {lang}");
+            var keys = XDocument.Load(xmlPath).Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string rk in requiredKeys)
+            {
+                Check.Equal(true, keys.TryGetValue(rk, out string? val) && !string.IsNullOrWhiteSpace(val), $"{lang} defines non-empty {rk}");
+            }
+        }
+
+        // 4b. Validate First-Start VFX Quality Choice Scribe migration (existing player updating without <vfxQualityStartupChoiceDone> sees prompt once, then persists Done=true)
+        string vfxChoiceXml = Path.Combine(f.WorkingDirectory, "vfx_startup_choice_migration.xml");
+        File.WriteAllText(vfxChoiceXml, "<SettingsTest><vfxQualityTier>Ultra</vfxQualityTier></SettingsTest>");
+        var migratedSettings = new Settings { vfxQualityStartupChoiceDone = true };
+        try
+        {
+            Scribe.loader.InitLoading(vfxChoiceXml);
+            migratedSettings.ExposeData();
+            Scribe.loader.FinalizeLoading();
+        }
+        finally { Scribe.ForceStop(); }
+        Check.Equal(false, migratedSettings.vfxQualityStartupChoiceDone,
+            "Existing player upgrading from older config without <vfxQualityStartupChoiceDone> gets first-start VFX choice prompt");
+
+        VfxQualityStartupChoiceWindow.CommitChoice(migratedSettings, VfxQualityTier.Enhanced);
+        Check.Equal(VfxQualityTier.Enhanced, migratedSettings.vfxQualityTier, "CommitChoice updates vfxQualityTier");
+        Check.Equal(true, migratedSettings.vfxQualityStartupChoiceDone, "CommitChoice marks vfxQualityStartupChoiceDone = true");
+
+        try
+        {
+            Scribe.saver.InitSaving(vfxChoiceXml, "SettingsTest");
+            migratedSettings.ExposeData();
+            Scribe.saver.FinalizeSaving();
+        }
+        finally { Scribe.ForceStop(); }
+
+        var reloadedChoiceSettings = new Settings();
+        try
+        {
+            Scribe.loader.InitLoading(vfxChoiceXml);
+            reloadedChoiceSettings.ExposeData();
+            Scribe.loader.FinalizeLoading();
+        }
+        finally { Scribe.ForceStop(); }
+        Check.Equal(true, reloadedChoiceSettings.vfxQualityStartupChoiceDone, "Saved vfxQualityStartupChoiceDone = true persists across launches");
+        Check.Equal(VfxQualityTier.Enhanced, reloadedChoiceSettings.vfxQualityTier, "Saved chosen VfxQualityTier persists across launches");
+
+        // 5. Validate bespoke per-spell GPU impact signatures: Shadow Bolt vs Shadow Step vs Soul Bond vs Raise Undead vs Heal vs Fireball
+        static TMAbilityDef StubAbility(string name, string? desc = null, AbilityUser.VerbProperties_Ability? verb = null)
+        {
+            var d = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            d.defName = name;
+            d.description = desc;
+            d.MainVerb = verb;
+            return d;
+        }
+
+        var shadowPal = new TM_VisualPalette(TM_VisualSchool.Shadow, new Color(0.55f, 0.22f, 0.90f), new Color(0.85f, 0.45f, 1.0f), null, null);
+        var sbSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_ShadowBolt"), null, shadowPal, isProjectileHit: true);
+        var stepSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_ShadowStep"), null, shadowPal, isProjectileHit: false);
+        var bondSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_SoulBond"), null, shadowPal, isProjectileHit: false);
+        var raiseSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_RaiseUndead"), null, shadowPal, isProjectileHit: false);
+
+        Check.Equal(TM_GpuImpactMode.DirectionalBolt, sbSig.Mode, "Shadow Bolt uses DirectionalBolt cleave impact");
+        Check.Equal(TM_GpuImpactMode.DimensionalRift, stepSig.Mode, "Shadow Step uses DimensionalRift vertical tear");
+        Check.Equal(TM_GpuImpactMode.SoulBindingHalo, bondSig.Mode, "Soul Bond uses SoulBindingHalo concentric soul rings");
+        Check.Equal(TM_GpuImpactMode.NecroCryptAwaken, raiseSig.Mode, "Raise Undead uses NecroCryptAwaken pentagram & rising soul wisps");
+        Check.Equal(true, sbSig.EmitBallisticEjecta && !stepSig.EmitBallisticEjecta && !bondSig.EmitBallisticEjecta && !raiseSig.EmitBallisticEjecta,
+            "Only Shadow Bolt emits ballistic sparks; Step, Soul Bond, and Raise Undead suppress grenade-like debris");
+
+        // 6. Validate Autocast description-promised custom power repair & Kure *B rank-0 family matching
+        var ascStance = StubAbility(
+            "TM_AscendedStanceB",
+            "Focuses chi. (Autocast checks for nearby allied pawns while the caster is undrafted.)",
+            new AbilityUser.VerbProperties_Ability { isViolent = false });
+        var nullInherited = new TorannMagic.TMDefs.TM_Autocast { type = TorannMagic.TMDefs.AutocastType.Null, drafted = false, undrafted = false };
+        var repairedAc = TorannMagic.TMDefs.TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(ascStance, nullInherited, mightUser: true);
+        Check.Equal(true, TorannMagic.AutoCast.AutocastPolicy.HasPlayerToggle(ascStance, repairedAc),
+            "Skill whose description explicitly promises Autocast repairs inherited Null XML config to offer player toggle");
+
+        var silentCustom = StubAbility(
+            "TM_DistortSpirit_II",
+            "Shatters nearby spirit focus.",
+            new AbilityUser.VerbProperties_Ability { isViolent = true });
+        var preservedNull = TorannMagic.TMDefs.TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(silentCustom, nullInherited, mightUser: false);
+        Check.Equal(false, TorannMagic.AutoCast.AutocastPolicy.HasPlayerToggle(silentCustom, preservedNull),
+            "Skill without autocast promise in description preserves explicit XML Null policy");
+
+        var baseNoB = StubAbility("TM_MedigelW", null, new AbilityUser.VerbProperties_Ability());
+        var rank0WithB = StubAbility("TM_MedigelWB", null, new AbilityUser.VerbProperties_Ability { abilityDef = baseNoB });
+        var rank1 = StubAbility("TM_MedigelW_I", null, new AbilityUser.VerbProperties_Ability());
+        var familyList = new List<AbilityUser.AbilityDef> { rank0WithB, rank1 };
+        Check.Equal(true, TorannMagic.TMDefs.TM_AutocastDefaults.MatchesPowerFamily(familyList, rank0WithB, baseNoB),
+            "Kure *B / *WB rank-0 def matches runtime base ability defName for gizmo [AUTO] toggle");
+        Check.Equal(true, TorannMagic.TMDefs.TM_AutocastDefaults.SameRuntimeRankAbility(rank0WithB, baseNoB),
+            "Kure *B / *WB rank-0 def matches runtime PawnAbility in ResolveAutoCast");
+
+        // 7. Validate Lightning Bolt ("Удар молнии"), Thunderbolt ("Молния"), Wave of Fear ("Волна страха"), and Fertile Rain ("Плодородный дождь") bespoke GPU modes
+        var litPal = new TM_VisualPalette(TM_VisualSchool.Lightning, new Color(0.4f, 0.75f, 1f), new Color(0.85f, 0.96f, 1f), null, null);
+        var natPal = new TM_VisualPalette(TM_VisualSchool.Nature, new Color(0.2f, 0.8f, 0.5f), new Color(0.6f, 1f, 0.5f), null, null);
+
+        var litBoltSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_LightningBolt"), null, litPal, isProjectileHit: true);
+        var thunderSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_Thunderbolt"), null, litPal, isProjectileHit: true);
+        var fearSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_WaveOfFear"), null, shadowPal, isProjectileHit: false);
+        var rainSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_WeatherFertileRain"), null, natPal, isProjectileHit: false);
+
+        Check.Equal(TM_GpuImpactMode.HighVoltageLichtenberg, litBoltSig.Mode, "TM_LightningBolt uses HighVoltageLichtenberg radial ground spiderweb");
+        Check.Equal(TM_GpuImpactMode.HighVoltageLichtenberg, thunderSig.Mode, "TM_Thunderbolt uses HighVoltageLichtenberg radial ground spiderweb");
+        Check.Equal(TM_GpuImpactMode.AbyssalFearShockwave, fearSig.Mode, "TM_WaveOfFear uses AbyssalFearShockwave nightmare wraith shockwave");
+        Check.Equal(TM_GpuImpactMode.VerdantRainCanopy, rainSig.Mode, "TM_WeatherFertileRain uses VerdantRainCanopy falling rain & ripples");
+
+        var laserDef = (AbilityUser.ProjectileDef_AbilityLaser)RuntimeHelpers.GetUninitializedObject(typeof(AbilityUser.ProjectileDef_AbilityLaser));
+        laserDef.defName = "Laser_LightningBolt";
+        laserDef.thingClass = typeof(AbilityUser.Projectile_AbilityLaser);
+        laserDef.graphicData = new GraphicData { texPath = "Spells/LightningBolt" };
+        Check.Equal(true, TM_GpuSkillVfxDirector.IsLaserBeamProjectile(laserDef), "Laser_LightningBolt recognized as laser beam projectile");
+        Check.Equal(false, TM_GpuSkillVfxDirector.IsVisibleTravelingProjectile(laserDef), "Laser_LightningBolt is never misclassified as a slow flying bullet");
+
+        // 8. Validate TM_SustainerUtility never calls Maintain() on an Ended sustainer (prevents 'Tried to maintain ended sustainer: OrbitalBeam')
+        var endedSustainer = (Verse.Sound.Sustainer)RuntimeHelpers.GetUninitializedObject(typeof(Verse.Sound.Sustainer));
+        typeof(Verse.Sound.Sustainer).GetField("endRealTime", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(endedSustainer, 1.0f);
+        Check.Equal(true, endedSustainer.Ended, "Stub sustainer marked Ended");
+        Verse.Sound.Sustainer? susRef = endedSustainer;
+        TorannMagic.Utils.TM_SustainerUtility.MaintainOrEnd(ref susRef, 1f, shouldEnd: false);
+        Check.Equal(true, susRef == null, "TM_SustainerUtility clears ended sustainer reference without logging Maintain() error");
+
+        // 9. Validate orphaned MentalState_SocialFighting (otherPawn == null) recovers cleanly even when Current.Game has null questManager
+        Game? prevGameForSf = Current.Game;
+        try
+        {
+            Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game)); // questManager == null ordering stress
+            var orphanPawn = (Pawn)RuntimeHelpers.GetUninitializedObject(typeof(Pawn));
+            orphanPawn.mindState = (Verse.AI.Pawn_MindState)RuntimeHelpers.GetUninitializedObject(typeof(Verse.AI.Pawn_MindState));
+            var handler = (Verse.AI.MentalStateHandler)RuntimeHelpers.GetUninitializedObject(typeof(Verse.AI.MentalStateHandler));
+            typeof(Verse.AI.MentalStateHandler).GetField("pawn", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(handler, orphanPawn);
+            orphanPawn.mindState.mentalStateHandler = handler;
+
+            var brokenSf = new Verse.AI.MentalState_SocialFighting { pawn = orphanPawn, otherPawn = null };
+            typeof(Verse.AI.MentalStateHandler).GetField("curStateInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(handler, brokenSf);
+
+            var tickPrefix = typeof(TorannMagicMod.MentalState_SocialFighting_TickNullPartner_Patch)
+                .GetMethod("Prefix", BindingFlags.Static | BindingFlags.NonPublic)!;
+            bool runOriginalTick = (bool)tickPrefix.Invoke(null, new object[] { brokenSf })!;
+            Check.Equal(false, runOriginalTick, "Orphaned MentalState_SocialFighting skips vanilla ShouldStop NRE");
+            Check.Equal(true, handler.CurState == null, "Orphaned MentalState_SocialFighting clears broken mental state immediately");
+        }
+        finally
+        {
+            Current.Game = prevGameForSf;
+        }
+
+        // 10. Validate all 6 shader audit groups: Aurora/Weather Fronts, Stealth/Mirage Shroud, Chi/Alchemy Mandala, and Explosion.StartExplosion hook
+        var arcPal = new TM_VisualPalette(TM_VisualSchool.Arcane, new Color(0.6f, 0.4f, 1f), new Color(0.85f, 0.75f, 1f), null, null);
+        var auroraSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_WeatherAurora"), null, natPal, isProjectileHit: false);
+        var warmSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_WeatherWarmFront"), null, natPal, isProjectileHit: false);
+        var invisSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_Invisibility"), null, arcPal, isProjectileHit: false);
+        var shroudSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_Shroud"), null, shadowPal, isProjectileHit: false);
+        var chiSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_ChiBurst"), null, arcPal, isProjectileHit: false);
+        var transSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_Transmutate"), null, arcPal, isProjectileHit: false);
+        var smokeSig = TM_GpuSkillVfxDirector.ResolveSpellSignature(StubAbility("TM_SmokeCloud"), null, shadowPal, isProjectileHit: false);
+
+        Check.Equal(TM_GpuImpactMode.AuroraSkyCurtain, auroraSig.Mode, "TM_WeatherAurora uses AuroraSkyCurtain (+twist vertical draperies)");
+        Check.Equal(true, auroraSig.Twist > 0f, "Aurora uses positive twist for vertical sky curtains");
+        Check.Equal(TM_GpuImpactMode.AuroraSkyCurtain, warmSig.Mode, "TM_WeatherWarmFront uses AuroraSkyCurtain (-twist synoptic wind streamlines)");
+        Check.Equal(true, warmSig.Twist < 0f, "Warm Front uses negative twist for wind-front streamlines");
+        Check.Equal(TM_GpuImpactMode.PhantomMirageShroud, invisSig.Mode, "TM_Invisibility uses PhantomMirageShroud cloak dissolve");
+        Check.Equal(TM_GpuImpactMode.PhantomMirageShroud, shroudSig.Mode, "TM_Shroud uses PhantomMirageShroud cloak dissolve");
+        Check.Equal(TM_GpuImpactMode.AlchemicalChiMandala, chiSig.Mode, "TM_ChiBurst uses AlchemicalChiMandala sacred meridian geometry");
+        Check.Equal(TM_GpuImpactMode.AlchemicalChiMandala, transSig.Mode, "TM_Transmutate uses AlchemicalChiMandala sacred alchemy geometry");
+        Check.Equal(true, smokeSig.Mode != TM_GpuImpactMode.ExplosivePlume, "TM_SmokeCloud never falls through to fiery ExplosivePlume");
+
+        var startExpMethod = typeof(Explosion).GetMethod(nameof(Explosion.StartExplosion), BindingFlags.Instance | BindingFlags.Public);
+        Check.NotNull(startExpMethod, "Verse.Explosion.StartExplosion target method exists in RimWorld 1.7 Assembly-CSharp");
     }
 }

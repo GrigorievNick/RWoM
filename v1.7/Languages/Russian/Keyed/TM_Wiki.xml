@@ -161,4 +161,5 @@
   <TM_ShowClassAuraDesc>Рисует мягкую цветную ауру под ногами магических и боевых пешек. У колонистов игрока она видна только в режиме призыва; у врагов и нейтралов — постоянно.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Справочник классов и магии (Энциклопедия)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Открывает интерактивный справочник A RimWorld of Magic по всем классам, заклинаниям, боевым приёмам, призывам, големам и механикам мода.</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>Заклинания и способности класса ({0}) — нажмите для просмотра рангов и превью</TM_WikiClassAbilityRoster>
 </LanguageData>

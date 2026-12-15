@@ -124,4 +124,8 @@
   <TM_AetherSuppressor_InspectOffline>Антимагічний купол вимкнено (немає живлення)</TM_AetherSuppressor_InspectOffline>
   <TM_AetherSuppressor_InspectActive>Купол вакууму активний (радіус {0}) · Відкачування {1} ефіру/крок</TM_AetherSuppressor_InspectActive>
   <TM_AetherTurret_Inspect>Живлення променя: {0} · Напірний буфер: {1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>Автопоказ потоків мани під час будівництва ефірних споруд</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>Автоматично показує напівпрозорий шар потоків мани під час розміщення ефірних стін, труб і споруд. Його можна будь-коли вимкнути або увімкнути просто під час будівництва кнопкою справа внизу, гарячою клавішею або кнопкою [Сховати] на картці легенди.</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>Сховати</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>Показати потік мани</TM_AetherBuild_ShowFlow>
 </LanguageData>

@@ -119,8 +119,9 @@ namespace TorannMagic
                             var book = st == InitiationStage.Foundation ? profile?.foundationBook
                                 : st == InitiationStage.Adept ? profile?.adeptBook
                                 : st == InitiationStage.Master ? profile?.masterBook : null;
-                            var stageSpells = profile?.spells?.Where(s => s?.stage == st && s.ability != null)
-                                .Select(s => s.ability).Distinct().ToList() ?? new List<TMAbilityDef>();
+                            var stageSpells = profile?.spells != null && profile.spells.Count > 0
+                                ? profile.spells.Where(s => s?.stage == st && s.ability != null).Select(s => s.ability).Distinct().ToList()
+                                : GrimoireWikiBuilder.ResolveStageAbilities(profile, st, capturedPath.Domain);
                             if (capturedPath.ClassId == "rwom.wanderer" && st == InitiationStage.Foundation &&
                                 (capturedPath.Domain & DisciplineDomain.Might) != 0)
                             {

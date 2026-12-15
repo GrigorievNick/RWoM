@@ -62,6 +62,13 @@ namespace TorannMagic
                     penetration = TM_Calc.GetSpellPenetration(physical);
                 }
                 // Taking a pawn off the map mutates the cell's thing list.
+                float fieldRadius = Mathf.Max(2.8f, def?.projectile?.explosionRadius ?? 3.6f);
+                Visuals.TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                    Map, Position.ToVector3Shifted(), fieldRadius, 14.0f,
+                    Visuals.TM_GpuZoneMode.ChronoGravityDome, subRank: 0.35f,
+                    primary: new Color(0.42f, 0.84f, 0.96f), glow: new Color(0.98f, 0.86f, 0.54f),
+                    alphaScale: 0.96f, underPawns: false,
+                    keyId: (Position.x * 397) ^ (Position.z * 7919) ^ 0xC420);
                 foreach (var cell in GenRadial.RadialCellsAround(Position,def.projectile.explosionRadius,true))
                 {
                     if (!cell.InBounds(Map)) continue;

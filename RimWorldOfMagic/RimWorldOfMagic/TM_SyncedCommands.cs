@@ -64,12 +64,25 @@ namespace TorannMagic
                 var nano = data.MagicPowersStandalone?.FirstOrDefault(x => x.abilityDef == TorannMagicDefOf.TM_NanoStimulant);
                 if (nano != null) nano.learned = true;
             }
+            if (power.abilityDef.defName == "TM_Recall")
+            {
+                magic.spell_Recall = true;
+            }
             if (ability.childAbilities != null)
             {
                 foreach (AbilityUser.AbilityDef childDef in ability.childAbilities)
                 {
-                    if (childDef is TMAbilityDef child && child.shouldInitialize)
-                        magic.AddPawnAbility(child);
+                    if (childDef is TMAbilityDef child)
+                    {
+                        var childOwner = data.AllMagicPowers?.FirstOrDefault(x => x?.TMabilityDefs != null && x.TMabilityDefs.Contains(child));
+                        if (childOwner != null)
+                        {
+                            childOwner.learned = true;
+                            GrimoireKnowledge.SyncEntry(pawn, childOwner.abilityDef, childOwner.level, true);
+                        }
+                        if (child.shouldInitialize)
+                            magic.AddPawnAbility(child);
+                    }
                 }
             }
             data.MagicAbilityPoints -= power.learnCost;
@@ -134,7 +147,25 @@ namespace TorannMagic
                 return;
             power.learned = true;
             GrimoireKnowledge.SyncEntry(pawn, power.abilityDef, power.level, true);
-            might.AddPawnAbility((TMAbilityDef)power.abilityDef);
+            TMAbilityDef mightAbility = (TMAbilityDef)power.abilityDef;
+            might.AddPawnAbility(mightAbility);
+            if (mightAbility.childAbilities != null)
+            {
+                foreach (AbilityUser.AbilityDef childDef in mightAbility.childAbilities)
+                {
+                    if (childDef is TMAbilityDef child)
+                    {
+                        var childOwner = data.AllMightPowers?.FirstOrDefault(x => x?.TMabilityDefs != null && x.TMabilityDefs.Contains(child));
+                        if (childOwner != null)
+                        {
+                            childOwner.learned = true;
+                            GrimoireKnowledge.SyncEntry(pawn, childOwner.abilityDef, childOwner.level, true);
+                        }
+                        if (child.shouldInitialize)
+                            might.AddPawnAbility(child);
+                    }
+                }
+            }
             data.MightAbilityPoints -= power.learnCost;
         }
 

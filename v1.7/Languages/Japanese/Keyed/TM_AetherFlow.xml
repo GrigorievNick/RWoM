@@ -126,4 +126,8 @@
   <TM_AetherSuppressor_InspectOffline>対魔ドーム停止中（電力不足）</TM_AetherSuppressor_InspectOffline>
   <TM_AetherSuppressor_InspectActive>対魔真空ドーム稼働中（半径 {0}）· 吸引 {1}/step</TM_AetherSuppressor_InspectActive>
   <TM_AetherTurret_Inspect>ビーム供給: {0} · 加圧バッファ: {1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>エーテル壁・施設の建築中にマナ気流レイヤーを自動表示</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>エーテル壁や導管・施設を配置する際、半透明のマナ気流プレビューを自動表示します。建築中でも右下のマナ気流アイコン、ホットキー、または右上の凡例カードの［非表示］ボタンでいつでもオン／オフを切り替えられます。</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>非表示</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>マナ気流を表示</TM_AetherBuild_ShowFlow>
 </LanguageData>

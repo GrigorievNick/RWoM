@@ -56,6 +56,7 @@ namespace TorannMagic.AetherFlow
 
         private readonly List<Vector3> sVerts = new List<Vector3>(GlobeStreamCount * StreamTrailNodes * 2);
         private readonly List<Vector2> sUvs = new List<Vector2>(GlobeStreamCount * StreamTrailNodes * 2);
+        private readonly List<Color32> sCols = new List<Color32>(GlobeStreamCount * StreamTrailNodes * 2);
         private readonly List<int> sTris = new List<int>(GlobeStreamCount * (StreamTrailNodes - 1) * 12);
 
         public override bool Visible =>
@@ -358,6 +359,7 @@ namespace TorannMagic.AetherFlow
 
             sVerts.Clear();
             sUvs.Clear();
+            sCols.Clear();
             sTris.Clear();
 
             Vector3[] dirs = new Vector3[StreamTrailNodes];
@@ -409,10 +411,14 @@ namespace TorannMagic.AetherFlow
 
                     Vector3 centerPos = origin + d * r;
                     float u = n / (float)(StreamTrailNodes - 1);
+                    byte phaseB = (byte)((i * 41) & 255);
+                    byte fadeB = (byte)Mathf.Clamp(Mathf.RoundToInt(fade * 255f), 0, 255);
                     sVerts.Add(centerPos - side);
                     sVerts.Add(centerPos + side);
                     sUvs.Add(new Vector2(u, v0Uv));
                     sUvs.Add(new Vector2(u, v1Uv));
+                    sCols.Add(new Color32(255, 0, phaseB, fadeB));
+                    sCols.Add(new Color32(255, 255, phaseB, fadeB));
                 }
 
                 for (int n = 0; n < StreamTrailNodes - 1; n++)
@@ -439,7 +445,23 @@ namespace TorannMagic.AetherFlow
             globeStreamMesh.Clear();
             globeStreamMesh.SetVertices(sVerts);
             globeStreamMesh.SetUVs(0, sUvs);
+            globeStreamMesh.SetColors(sCols);
             globeStreamMesh.SetTriangles(sTris, 0, calculateBounds: true);
+
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material gpuGlobeMat = Visuals.TM_WaylithShaderEngine.GetAetherStreamMaterial(AetherStreamlineRenderer.GetOrBuildRibbonTexture(), worldLayer: true);
+                if (gpuGlobeMat != null)
+                {
+                    var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                    block.Clear();
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropStreamParams,
+                        new Vector4(now, Visuals.TM_WaylithShaderEngine.TierShaderValue, 0.92f, 0f));
+                    Graphics.DrawMesh(globeStreamMesh, Matrix4x4.identity, gpuGlobeMat, WorldCameraManager.WorldLayer, cam, 0, block);
+                    return;
+                }
+            }
+
             Graphics.DrawMesh(globeStreamMesh, Matrix4x4.identity, globeStreamMat, WorldCameraManager.WorldLayer, cam);
         }
 
@@ -532,13 +554,40 @@ namespace TorannMagic.AetherFlow
 
         public static void DrawLocalMapOverlayHUD(Map map)
         {
-            if (map == null || !MapComponent_AetherFlow.ShowManaFlowOverlay) return;
+            if (map == null) return;
             if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow) return;
             var comp = MapComponent_AetherFlow.For(map);
             if (comp == null) return;
 
+            bool isPlacing = comp.IsPlacementPreviewRequestedNow;
+            bool isVisible = comp.IsOverlayEffectivelyVisible;
+            if (!isVisible && !isPlacing) return;
+
+            if (!isVisible && isPlacing)
+            {
+                // Compact 1-button pill while building with Aether Flow muted so player can turn it back on anytime
+                const float pillW = 196f;
+                const float pillH = 28f;
+                Rect pill = new Rect(UI.screenWidth - pillW - 14f, 112f, pillW, pillH);
+                Widgets.DrawBoxSolidWithOutline(pill, new Color(0.08f, 0.12f, 0.16f, 0.90f), new Color(0.40f, 0.76f, 0.94f, 0.85f));
+                GameFont pf = Text.Font;
+                TextAnchor pa = Text.Anchor;
+                Text.Font = GameFont.Tiny;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = new Color(0.86f, 0.96f, 1.00f);
+                Widgets.Label(pill, "TM_AetherBuild_ShowFlow".TranslateSimple());
+                GUI.color = Color.white;
+                Text.Font = pf;
+                Text.Anchor = pa;
+                if (Widgets.ButtonInvisible(pill))
+                {
+                    MapComponent_AetherFlow.PlacementOverlayMuted = false;
+                }
+                return;
+            }
+
             // 1. Compact Sub-Mode Selector & Color Legend Card (top-right, clear of colonist bar & alerts)
-            DrawLocalLegendAndSubModeCard(map, comp);
+            DrawLocalLegendAndSubModeCard(map, comp, isPlacing);
 
             // 2. Vanilla Beauty/Temperature-style Floating Cell Readout beside mouse cursor!
             if (Find.WindowStack != null && !Find.WindowStack.MouseObscuredNow)
@@ -551,7 +600,7 @@ namespace TorannMagic.AetherFlow
             }
         }
 
-        private static void DrawLocalLegendAndSubModeCard(Map map, MapComponent_AetherFlow comp)
+        private static void DrawLocalLegendAndSubModeCard(Map map, MapComponent_AetherFlow comp, bool isPlacing)
         {
             const float w = 328f;
             const float h = 98f;
@@ -573,10 +622,26 @@ namespace TorannMagic.AetherFlow
                 ? "TM_AetherTile_Confluence".TranslateSimple()
                 : (ws.IsDeadZone ? "TM_AetherTile_DeadZone".TranslateSimple() : "TM_AetherTile_Standard".TranslateSimple());
 
+            float headerW = isPlacing ? (inner.width - 78f) : inner.width;
             GUI.color = new Color(0.82f, 0.92f, 1.00f);
-            Widgets.Label(new Rect(inner.x, inner.y, inner.width, 18f),
+            Widgets.Label(new Rect(inner.x, inner.y, headerW, 18f),
                 "TM_AetherOverlay_Header".Translate(tileTag, Mathf.RoundToInt(ws.EffectiveDensity * 100f)));
             GUI.color = Color.white;
+
+            if (isPlacing)
+            {
+                Rect hideBtn = new Rect(inner.xMax - 74f, inner.y - 1f, 74f, 19f);
+                Widgets.DrawBoxSolidWithOutline(hideBtn, new Color(0.16f, 0.22f, 0.28f, 0.92f), new Color(0.48f, 0.80f, 0.95f, 0.85f));
+                Text.Anchor = TextAnchor.MiddleCenter;
+                GUI.color = new Color(0.90f, 0.98f, 1.00f);
+                Widgets.Label(hideBtn, "TM_AetherBuild_HideFlow".TranslateSimple());
+                GUI.color = Color.white;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                if (Widgets.ButtonInvisible(hideBtn))
+                {
+                    MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(map);
+                }
+            }
 
             // 3 Sub-mode pills: [Flow & Density] [Impurities] [Ducts & Shielding]
             float btnW = (inner.width - 8f) / 3f;
@@ -797,11 +862,18 @@ namespace TorannMagic.AetherFlow
             }
             else
             {
+                var comp = Find.CurrentMap != null ? MapComponent_AetherFlow.For(Find.CurrentMap) : null;
+                bool activeNow = comp != null ? comp.IsOverlayEffectivelyVisible : MapComponent_AetherFlow.ShowManaFlowOverlay;
+                bool next = activeNow;
                 row.ToggleableIcon(
-                    ref MapComponent_AetherFlow.ShowManaFlowOverlay,
+                    ref next,
                     AetherOverlayUI.OverlayIcon,
                     "TM_ToggleLocalManaFlowTooltip".Translate(),
                     SoundDefOf.Mouseover_ButtonToggle);
+                if (next != activeNow)
+                {
+                    MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(Find.CurrentMap);
+                }
             }
         }
     }
@@ -821,11 +893,12 @@ namespace TorannMagic.AetherFlow
             KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
             if (kb != null && kb.KeyDownEvent)
             {
-                MapComponent_AetherFlow.ShowManaFlowOverlay = !MapComponent_AetherFlow.ShowManaFlowOverlay;
+                MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(Find.CurrentMap);
                 Event.current?.Use();
             }
 
-            if (MapComponent_AetherFlow.ShowManaFlowOverlay)
+            var comp = MapComponent_AetherFlow.For(Find.CurrentMap);
+            if (comp != null && (comp.IsOverlayEffectivelyVisible || comp.IsPlacementPreviewRequestedNow))
             {
                 AetherOverlayUI.DrawLocalMapOverlayHUD(Find.CurrentMap);
             }

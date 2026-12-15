@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>Якість ефектів здібностей та ефіру</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Перемикання на льоту (без перезапуску гри) між трьома рівнями графіки всіх здібностей RWoM та потоків ефіру:
+• Стандартні — класичні спрайтові ефекти та клітинкова теплова мапа.
+• Покращені — згладжені GPU-шейдери кілець, променів, ударів та плавна інтерполяція поля мани.
+• Ультра — топові GLSL-шейдери Waylith із гідродинамікою плазми, 3D-вихорами, відсіканням за видимістю (LoS), GPU-іскрами та живою каустикою ефіру.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Стандартні (як раніше)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Покращені (плавні шейдери)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ультра (топ GPU-ефекти)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>Оновлення графіки ефектів RWoM (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>До A RimWorld of Magic додано новий 3-рівневий GPU-рушій візуальних ефектів заклинань та потоків мани (Aether Flow). Оберіть бажаний рівень графіки — перемикання працює миттєво без перезапуску гри:</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Рекомендовано</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Повні GLSL-шейдери плазми та гідродинаміки Waylith, 3D-вихори, гіллясті блискавки, унікальні влучання кожного типу заклинань, врахування стін (LoS) та жива каустика ефіру.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Плавні згладжені GPU-шейдери променів, ударів, кілець та інтерпольоване поле потоків мани з мінімальним навантаженням на відеокарту.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Оригінальні класичні спрайтові ефекти RWoM та клітинкова теплова мапа мани (як у попередніх версіях).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Де змінити параметри графіки будь-коли: Налаштування -&gt; Налаштування модів -&gt; A RimWorld of Magic -&gt; вкладка «Екран та ефекти».
+Там само регулюються інтенсивність VFX і світіння заклинань, 2.5D-кола касту, аури класів і стиль іконок здібностей (Нові / Old-style).</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>Відкрити вкладку «Екран та ефекти»...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Обрати</TM_VfxStartup_SelectBtn>
+</LanguageData>

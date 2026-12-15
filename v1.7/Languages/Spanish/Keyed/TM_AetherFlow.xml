@@ -124,4 +124,8 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_AetherSuppressor_InspectOffline>Domo antimagia inactivo (sin energía)</TM_AetherSuppressor_InspectOffline>
   <TM_AetherSuppressor_InspectActive>Domo de vacío activo (radio {0}) · Drenando {1} éter/paso</TM_AetherSuppressor_InspectActive>
   <TM_AetherTurret_Inspect>Haz: {0} · Reserva presurizada: {1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>Mostrar flujo de maná automáticamente al construir estructuras de éter</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>Muestra automáticamente una vista previa semitransparente del flujo de maná al colocar muros, conductos y estructuras de éter. Puedes ocultar o mostrar la capa en plena construcción con el icono inferior derecho, el atajo de teclado o el botón [Ocultar] en la leyenda superior derecha.</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>Ocultar</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>Mostrar flujo de maná</TM_AetherBuild_ShowFlow>
 </LanguageData>

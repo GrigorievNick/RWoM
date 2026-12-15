@@ -67,6 +67,7 @@ namespace TorannMagic.AetherFlow
 
         private readonly List<Vector3> verts = new List<Vector3>(MaxParticles * (TrailNodes - 1) * 4);
         private readonly List<Vector2> uvs = new List<Vector2>(MaxParticles * (TrailNodes - 1) * 4);
+        private readonly List<Color32> cols32 = new List<Color32>(MaxParticles * (TrailNodes - 1) * 4);
         private readonly List<int> tris = new List<int>(MaxParticles * (TrailNodes - 1) * 12);
 
         private float lastRealtime = -1f;
@@ -438,6 +439,7 @@ namespace TorannMagic.AetherFlow
         {
             verts.Clear();
             uvs.Clear();
+            cols32.Clear();
             tris.Clear();
 
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() + 0.05f;
@@ -519,6 +521,13 @@ namespace TorannMagic.AetherFlow
                     uvs.Add(new Vector2(u1, v0Uv));
                     uvs.Add(new Vector2(u1, v1Uv));
 
+                    byte phaseByte = (byte)((i * 37) & 255);
+                    byte fadeByte = (byte)Mathf.Clamp(Mathf.RoundToInt(fade * 255f), 0, 255);
+                    cols32.Add(new Color32(255, 0, phaseByte, fadeByte));
+                    cols32.Add(new Color32(255, 255, phaseByte, fadeByte));
+                    cols32.Add(new Color32(255, 0, phaseByte, fadeByte));
+                    cols32.Add(new Color32(255, 255, phaseByte, fadeByte));
+
                     tris.Add(vIdx);
                     tris.Add(vIdx + 1);
                     tris.Add(vIdx + 2);
@@ -540,7 +549,22 @@ namespace TorannMagic.AetherFlow
             ribbonMesh.Clear();
             ribbonMesh.SetVertices(verts);
             ribbonMesh.SetUVs(0, uvs);
+            ribbonMesh.SetColors(cols32);
             ribbonMesh.SetTriangles(tris, 0, calculateBounds: true);
+
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material gpuMat = Visuals.TM_WaylithShaderEngine.GetAetherStreamMaterial(GetOrBuildRibbonTexture(), worldLayer: false);
+                if (gpuMat != null)
+                {
+                    var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                    block.Clear();
+                    block.SetVector(Visuals.TM_WaylithShaderEngine.PropStreamParams,
+                        new Vector4(Time.realtimeSinceStartup, Visuals.TM_WaylithShaderEngine.TierShaderValue, 0.94f, 0f));
+                    Graphics.DrawMesh(ribbonMesh, Matrix4x4.identity, gpuMat, 0, null, 0, block);
+                    return;
+                }
+            }
 
             Graphics.DrawMesh(ribbonMesh, Matrix4x4.identity, ribbonMat, 0);
         }

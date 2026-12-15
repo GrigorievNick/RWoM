@@ -295,6 +295,7 @@ namespace TorannMagic.ClassProgression
                     }
                     if (pwr > 0)
                         ApplyTailwindBuff(map, fac, pwr);
+                    EmitWeatherFrontOrAuroraCastVfx(map, casterBody ?? owner, spell, pwr, ver);
                     return true;
 
                 case WeatherMageProgression.FertileRain:
@@ -308,6 +309,14 @@ namespace TorannMagic.ClassProgression
                     manager.RegisterCondition(rainCond);
                     map.weatherDecider?.DisableRainFor(0);
                     map.weatherManager.TransitionTo(Rain);
+                    if (map?.info != null && map.flecks != null)
+                    {
+                        Pawn rainActor = casterBody ?? owner;
+                        Vector3 rainOrigin = (rainActor != null && rainActor.Spawned && rainActor.Map == map)
+                            ? Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(rainActor)
+                            : Visuals.TM_GpuSkillVfxDirector.SafeMapCenter(map);
+                        Visuals.TM_GpuSkillVfxDirector.SpawnFertileRainCanopyVfx(map, rainOrigin, pwr, ver, ambientPatchOnly: false);
+                    }
                     DLC.DeepDlcExpansions.CleanseBiotechPollutionCells(map, map.pollutionGrid?.AllPollutableCells, 12 + 8 * ver);
                     DLC.TM_EcosystemHooks.NotifyWaterOrRainMagic(map, casterBody ?? owner, casterBody?.Position ?? IntVec3.Invalid, 999f);
                     return true;
@@ -331,10 +340,14 @@ namespace TorannMagic.ClassProgression
                     frontCond.versatilityRank = ver;
                     frontCond.casterFaction = fac;
                     manager.RegisterCondition(frontCond);
+                    EmitWeatherFrontOrAuroraCastVfx(map, casterBody ?? owner, spell, pwr, ver);
                     return true;
 
                 case WeatherMageProgression.DisperseFallout:
-                    return WeatherMageRules.TryShortenCondition(map, pwr, ver);
+                    bool shortened = WeatherMageRules.TryShortenCondition(map, pwr, ver);
+                    if (shortened)
+                        EmitWeatherFrontOrAuroraCastVfx(map, casterBody ?? owner, spell, pwr, ver);
+                    return shortened;
 
                 case WeatherMageProgression.Aurora:
                     int auroraDur = ExtendedRainOrAuroraDuration(eff);
@@ -349,6 +362,7 @@ namespace TorannMagic.ClassProgression
                         arcaneCond.casterFaction = fac;
                         manager.RegisterCondition(arcaneCond);
                     }
+                    EmitWeatherFrontOrAuroraCastVfx(map, casterBody ?? owner, spell, pwr, ver);
                     return true;
 
                 case WeatherMageProgression.SovereignSky:
@@ -374,6 +388,7 @@ namespace TorannMagic.ClassProgression
                     sanctCond.versatilityRank = ver;
                     sanctCond.casterFaction = fac;
                     manager.RegisterCondition(sanctCond);
+                    EmitWeatherFrontOrAuroraCastVfx(map, casterBody ?? owner, WeatherMageProgression.ClearSkies, pwr, ver);
                     if (endedCount == 0)
                         NotifyPlayer(casterBody, () => "TM_WeatherSovereignActivated".Translate(casterBody.LabelShort), MessageTypeDefOf.PositiveEvent);
                     return true;
@@ -381,6 +396,44 @@ namespace TorannMagic.ClassProgression
                 default:
                     return false;
             }
+        }
+
+        internal static void EmitWeatherFrontOrAuroraCastVfx(Map map, Pawn actor, string spell, int pwr, int ver)
+        {
+            if (map?.info == null || map.flecks == null || !Visuals.TM_WaylithShaderEngine.UseGpuShaders) return;
+            Vector3 center = (actor != null && actor.Spawned && actor.Map == map)
+                ? Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(actor)
+                : Visuals.TM_GpuSkillVfxDirector.SafeMapCenter(map);
+            float r = Mathf.Clamp(7.4f + 0.55f * ver + 0.35f * pwr, 7.0f, 10.6f);
+            bool isAurora = spell == WeatherMageProgression.Aurora;
+            Color prim;
+            Color glow;
+            if (isAurora)
+            {
+                prim = new Color(0.18f, 0.92f, 0.68f);
+                glow = new Color(0.68f, 0.42f, 1.00f);
+            }
+            else if (spell == WeatherMageProgression.WarmFront)
+            {
+                prim = new Color(1.00f, 0.62f, 0.22f);
+                glow = new Color(1.00f, 0.88f, 0.46f);
+            }
+            else if (spell == WeatherMageProgression.CoolFront)
+            {
+                prim = new Color(0.34f, 0.78f, 1.00f);
+                glow = new Color(0.84f, 0.96f, 1.00f);
+            }
+            else
+            {
+                prim = new Color(0.56f, 0.88f, 1.00f);
+                glow = new Color(1.00f, 0.95f, 0.68f);
+            }
+
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                map, center, r, 3.80f, Visuals.TM_VisualSchool.Nature, prim, glow,
+                alphaScale: 1.05f, useLosOcclusion: false,
+                impactMode: Visuals.TM_GpuImpactMode.AuroraSkyCurtain,
+                dirDeg: isAurora ? 0f : 35f, symmetry: 6f, twist: isAurora ? 1.25f : -1.35f);
         }
 
         internal static RoofDef GetRoofSafe(IntVec3 pos, Map map)
@@ -613,9 +666,40 @@ namespace TorannMagic.ClassProgression
         public override void GameConditionTick()
         {
             base.GameConditionTick();
-            if (versatilityRank <= 0 || Find.TickManager == null || Find.TickManager.TicksGame % 250 != 0)
+            if (Find.TickManager == null || !(gameConditionManager?.ownerMap is Map map))
                 return;
-            if (!(gameConditionManager?.ownerMap is Map map)) return;
+
+            int ticks = Find.TickManager.TicksGame;
+            // Ambient magical raindrop streaks, puddle ripples & rising fertility spores across visible unroofed terrain (zero Verse.Rand usage!)
+            if (ticks % 42 == 0
+                && Current.ProgramState == ProgramState.Playing
+                && Visuals.TM_WaylithShaderEngine.UseGpuShaders
+                && Find.CurrentMap == map
+                && Find.CameraDriver != null)
+            {
+                CellRect view = Find.CameraDriver.CurrentViewRect;
+                view.ClipInsideMap(map);
+                if (view.Width > 2 && view.Height > 2)
+                {
+                    uint h = (uint)(ticks * 747796405) ^ (uint)(map.uniqueID * 2891336453u);
+                    for (int attempt = 0; attempt < 4; attempt++)
+                    {
+                        h = (h ^ (h >> 15)) * 2246822519u;
+                        int cx = view.minX + (int)(h % (uint)view.Width);
+                        int cz = view.minZ + (int)((h >> 16) % (uint)view.Height);
+                        IntVec3 c = new IntVec3(cx, 0, cz);
+                        if (!c.InBounds(map) || c.Fogged(map) || WeatherMageEffects.IsRoofedSafe(c, map))
+                            continue;
+                        if (attempt < 2 && c.GetPlant(map) == null)
+                            continue;
+                        Visuals.TM_GpuSkillVfxDirector.SpawnFertileRainCanopyVfx(map, c.ToVector3Shifted(), powerRank, versatilityRank, ambientPatchOnly: true);
+                        break;
+                    }
+                }
+            }
+
+            if (versatilityRank <= 0 || ticks % 250 != 0)
+                return;
 
             var harvestDef = DefDatabase<HediffDef>.GetNamedSilentFail("TM_WeatherRainHarvestHD");
             if (harvestDef != null && map.mapPawns?.AllPawnsSpawned != null)
@@ -763,6 +847,33 @@ namespace TorannMagic.ClassProgression
         public override void GameConditionTick()
         {
             base.GameConditionTick();
+            if (Find.TickManager != null
+                && Find.TickManager.TicksGame % 95 == 0
+                && gameConditionManager?.ownerMap is Map visMap
+                && Find.CurrentMap == visMap
+                && Find.CameraDriver != null
+                && Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                CellRect view = Find.CameraDriver.CurrentViewRect;
+                view.ClipInsideMap(visMap);
+                if (!view.IsEmpty)
+                {
+                    uint h = (uint)(Find.TickManager.TicksGame * 2654435761u);
+                    IntVec3 c = new IntVec3(
+                        view.minX + (int)(h % (uint)Mathf.Max(1, view.Width)),
+                        0,
+                        view.minZ + (int)((h >> 12) % (uint)Mathf.Max(1, view.Height)));
+                    if (c.InBounds(visMap) && !c.Fogged(visMap) && !WeatherMageEffects.IsRoofedSafe(c, visMap))
+                    {
+                        Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                            visMap, c.ToVector3Shifted(), 4.2f, 2.85f, Visuals.TM_VisualSchool.Nature,
+                            new Color(0.18f, 0.92f, 0.68f), new Color(0.68f, 0.42f, 1.00f),
+                            alphaScale: 0.86f, useLosOcclusion: false,
+                            impactMode: Visuals.TM_GpuImpactMode.AuroraSkyCurtain,
+                            dirDeg: 0f, symmetry: 6f, twist: 1.25f);
+                    }
+                }
+            }
             if (versatilityRank < 2 || Find.TickManager == null || Find.TickManager.TicksGame % 250 != 0)
                 return;
             if (!(gameConditionManager?.ownerMap is Map map) || map.mapPawns?.AllPawnsSpawned == null) return;

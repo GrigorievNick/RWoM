@@ -7,6 +7,7 @@ using TorannMagic;
 using TorannMagic.ClassProgression;
 using TorannMagic.Compatibility;
 using Verse;
+using Verse.AI;
 using static RWoM.RegressionTests.GrimoireProgressionTests;
 
 namespace RWoM.RegressionTests;
@@ -43,6 +44,9 @@ internal static class SkillPointRespecAndNoviceRestoreTests
         yield return new("RespecAndNovice.MagicSkillPointRespecSharedDemonDeduplicationChildRevokeAndEightLanguageKeys", MagicSkillPointRespecSharedDemonDeduplicationChildRevokeAndEightLanguageKeys);
         yield return new("RespecAndNovice.GrimoireInlineFiniteRowsAndPlanModeStaging", GrimoireInlineFiniteRowsAndPlanModeStaging);
         yield return new("RespecAndNovice.GladiatorWandererMulticlassPromoteStrandedTraitRepairAndClassicLevelUp", GladiatorWandererMulticlassPromoteStrandedTraitRepairAndClassicLevelUp);
+        yield return new("RespecAndNovice.MigratedOldRomLevel200PawnRecoversFull200SpWithoutLearnOrCorpseChildExploit", MigratedOldRomLevel200PawnRecoversFull200SpWithoutLearnOrCorpseChildExploit);
+        yield return new("RespecAndNovice.GrimoireGuidePopulatesEmpathAndAllMightClassAbilityRostersAndLinks", GrimoireGuidePopulatesEmpathAndAllMightClassAbilityRostersAndLinks);
+        yield return new("RespecAndNovice.SuperSoldierHerbalSelfTendDraftedTendAndFieldDressingAdvanceProgression", SuperSoldierHerbalSelfTendDraftedTendAndFieldDressingAdvanceProgression);
     }
 
     private static void Prepare(RuntimeFixture f)
@@ -229,6 +233,8 @@ internal static class SkillPointRespecAndNoviceRestoreTests
         Set(bladePath, "BladePassageUpgrades", 2);
 
         int expectedMightRefund = 7 + 6 + 3 + bladeArtEffCost + 3 + 5 + 1 + 2;
+        int initialUnspent = 187 - expectedMightRefund;
+        might.MightData.MightAbilityPoints = initialUnspent;
         Check.Equal(expectedMightRefund, TM_SkillPointRespec.CalculateRefundablePoints(pawn, magic: false), "exact Might refundable SP");
 
         // Block during busy casting stance
@@ -245,7 +251,7 @@ internal static class SkillPointRespecAndNoviceRestoreTests
         Check.Equal(expectedMightRefund, readyPts, "ready refundable SP");
         Check.Equal(true, TM_SkillPointRespec.TryRespec(pawn, magic: false, out int refunded), "Execute Might respec");
         Check.Equal(expectedMightRefund, refunded, "exact SP refunded");
-        Check.Equal(5 + expectedMightRefund, might.MightData.MightAbilityPoints, "5 initial + refunded SP");
+        Check.Equal(initialUnspent + expectedMightRefund, might.MightData.MightAbilityPoints, "initial + refunded SP");
 
         // Level, XP, Stage, and unlocked powers preserved
         Check.Equal(187, might.MightData.MightUserLevel, "level preserved");
@@ -267,7 +273,7 @@ internal static class SkillPointRespecAndNoviceRestoreTests
         Check.Equal(0, secondRefund, "0 refundable after respec");
         Check.Equal("TM_Respec_NothingToRefund", emptyKey, "nothing-to-refund key");
         Check.Equal(false, TM_SkillPointRespec.TryRespec(pawn, magic: false, out _), "second TryRespec no-op");
-        Check.Equal(5 + expectedMightRefund, might.MightData.MightAbilityPoints, "SP unchanged on second attempt");
+        Check.Equal(initialUnspent + expectedMightRefund, might.MightData.MightAbilityPoints, "SP unchanged on second attempt");
     }
 
     private static void MagicSkillPointRespecSharedDemonDeduplicationChildRevokeAndEightLanguageKeys(RuntimeFixture f)
@@ -276,7 +282,7 @@ internal static class SkillPointRespecAndNoviceRestoreTests
         var (pawn, magic, might) = PawnWithComps(true, true);
         EnrollProgression(pawn, Vocation.WarriorMage, "rwom.warlock", DisciplineDomain.Magic, InitiationStage.Master);
 
-        magic.MagicData.MagicUserLevel = 60;
+        magic.MagicData.MagicUserLevel = 15;
         magic.MagicData.MagicAbilityPoints = 3;
 
         // 1) Shared Warlock/Succubus demon power (TM_ShadowBolt) in both MagicPowersWD and MagicPowersSD -> must count ONCE!
@@ -471,6 +477,324 @@ internal static class SkillPointRespecAndNoviceRestoreTests
             foreach (var d in savedProfiles) DefDatabase<ClassDisciplineDef>.Add(d);
             DefDatabase<TraitDef>.Clear();
             foreach (var t in savedTraits) DefDatabase<TraitDef>.Add(t);
+        }
+    }
+
+    private sealed class SoldierSelfWound : Hediff_Injury
+    {
+        internal bool TendedFlag;
+        public override bool TendableNow(bool ignoreTimer = false) => !TendedFlag;
+        public override void Tended(float quality, float maxQuality, int batchPosition = 0) => TendedFlag = true;
+    }
+
+    public static bool NeutralTendStat(ref float __result) { __result = 0.6f; return false; }
+    public static bool SkipRecord() => false;
+
+    private static void MigratedOldRomLevel200PawnRecoversFull200SpWithoutLearnOrCorpseChildExploit(RuntimeFixture f)
+    {
+        Prepare(f);
+
+        // 1) Player Report #2: Level 200 migrated Bladedancer with only 148 accounted SP (52 SP lost in old RoM migration)
+        var (pawn, _, might) = PawnWithComps(false, true);
+        pawn.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.Bladedancer));
+        EnrollProgression(pawn, Vocation.Warrior, "rwom.bladedancer", DisciplineDomain.Might, InitiationStage.Ascended);
+        pawn.stances = new Pawn_StanceTracker(pawn) { curStance = new Stance_Mobile() };
+
+        might.MightData.MightUserLevel = 200;
+        might.MightData.MightAbilityPoints = 140;
+        might.MightData.MightPowerSkill_global_refresh.First().level = 8; // 8 spent + 140 unspent = 148 total (< 200)
+
+        Check.Equal(60, TM_SkillPointRespec.CalculateRefundablePoints(pawn, magic: false), "8 spent + 52 missing level discrepancy = 60 refundable");
+        Check.Equal(true, TM_SkillPointRespec.TryRespec(pawn, magic: false, out int refunded1), "respec recovers full 200 SP");
+        Check.Equal(60, refunded1, "60 SP refunded");
+        Check.Equal(200, might.MightData.MightAbilityPoints, "Level 200 warrior now has full 200 SP");
+        Check.Equal(false, TM_SkillPointRespec.CanRespec(pawn, magic: false, out int after1, out _), "idempotent after reaching 200 SP");
+        Check.Equal(0, after1, "0 refundable after baseline restored");
+
+        // 2) Player who ALREADY clicked Respec earlier (sitting at 148 unspent, 0 spent, Level 200) can click Respec (+52) once!
+        might.MightData.MightAbilityPoints = 148;
+        Check.Equal(true, TM_SkillPointRespec.CanRespec(pawn, magic: false, out int discrepancyOnly, out _), "can recover missing 52 SP even with 0 spent skills");
+        Check.Equal(52, discrepancyOnly, "exact +52 SP discrepancy detected");
+        Check.Equal(true, TM_SkillPointRespec.TryRespec(pawn, magic: false, out int refunded2), "discrepancy recovery succeeds");
+        Check.Equal(52, refunded2, "+52 SP recovered");
+        Check.Equal(200, might.MightData.MightAbilityPoints, "restored to 200 SP");
+        Check.Equal(false, TM_SkillPointRespec.CanRespec(pawn, magic: false, out _, out _), "cannot repeat once at 200 SP");
+
+        // 3) Anti-exploit: Mage spends learnCost on an Adept spell -> Respec must NOT refund retained learnCost!
+        var (mage, magic, _) = PawnWithComps(true, false);
+        EnrollProgression(mage, Vocation.Mage, "rwom.fire", DisciplineDomain.Magic, InitiationStage.Adept);
+        mage.stances = new Pawn_StanceTracker(mage) { curStance = new Stance_Mobile() };
+        var fireclaw = magic.MagicData.MagicPowersIF.Single(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Fireclaw));
+        fireclaw.learned = true;
+        int learnCost = Math.Max(1, fireclaw.learnCost);
+        fireclaw.learnCost = learnCost;
+        fireclaw.requiresScroll = false;
+        magic.MagicData.MagicUserLevel = 10;
+        magic.MagicData.MagicAbilityPoints = 10 - learnCost;
+
+        Check.Equal(0, TM_SkillPointRespec.CalculateRefundablePoints(mage, magic: true), "retained Adept learnCost is not exploitable via Respec");
+        Check.Equal(false, TM_SkillPointRespec.CanRespec(mage, magic: true, out _, out _), "Learn -> Respec exploit blocked");
+
+        // 4) Anti-exploit: CorpseChild permanent foundation rank (2 * 5 = 10 SP) is respected
+        var (ccPawn, _, ccMight) = PawnWithComps(false, true);
+        var ccComp = EnrollProgression(ccPawn, Vocation.Warrior, "rwom.wanderer", DisciplineDomain.Might, InitiationStage.Adept);
+        ccPawn.stances = new Pawn_StanceTracker(ccPawn) { curStance = new Stance_Mobile() };
+        var ccPath = ccComp.State.Find("rwom.wanderer")!;
+        Set(ccPath, "corpseChild", true);
+        Set(ccPath, "CorpseChildRank", 2);
+        ccMight.MightData.MightUserLevel = 20;
+        ccMight.MightData.MightAbilityPoints = 10;
+        Check.Equal(0, TM_SkillPointRespec.CalculateRefundablePoints(ccPawn, magic: false), "CorpseChild permanent 10 SP investment not refunded");
+    }
+
+    private static void GrimoireGuidePopulatesEmpathAndAllMightClassAbilityRostersAndLinks(RuntimeFixture f)
+    {
+        var oldGame = Current.Game;
+        var oldLang = LanguageDatabase.activeLanguage;
+        var oldDefaultLang = LanguageDatabase.defaultLanguage;
+        try
+        {
+            LoadBaseDefinitions(f);
+            // Load real ClassDisciplineDefs + CustomClasses XMLs if not already loaded in minimal fixture
+            string discDir = Path.Combine(f.Repository, "v1.7", "Defs", "CustomDefs");
+            var savedProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading.ToList();
+            try
+            {
+                if (DefDatabase<ClassDisciplineDef>.GetNamedSilentFail("TM_PathEmpath") == null)
+                {
+                    DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef
+                    {
+                        defName = "TM_PathEmpath",
+                        label = "empath",
+                        profileId = "rwom.empath",
+                        domain = DisciplineDomain.Magic,
+                        legacyTrait = TorannMagicDefOf.TM_Empath,
+                        magicPowerList = "magicPowerCustom",
+                        spells =
+                        [
+                            new DisciplineSpell { ability = TorannMagicDefOf.TM_Empathy, stage = InitiationStage.Foundation },
+                            new DisciplineSpell { ability = TorannMagicDefOf.TM_MindKiller, stage = InitiationStage.Foundation },
+                            new DisciplineSpell { ability = TorannMagicDefOf.TM_SuppressiveAura, stage = InitiationStage.Adept },
+                            new DisciplineSpell { ability = TorannMagicDefOf.TM_HarvestPassion, stage = InitiationStage.Master },
+                            new DisciplineSpell { ability = TorannMagicDefOf.TM_Symbiosis, stage = InitiationStage.Ascended }
+                        ]
+                    });
+                }
+                foreach (var (defName, pid) in new[]
+                {
+                    ("TM_DisciplineGladiator", "rwom.gladiator"),
+                    ("TM_DisciplineSniper", "rwom.sniper"),
+                    ("TM_DisciplineBladedancer", "rwom.bladedancer"),
+                    ("TM_DisciplineSuperSoldier", "rwom.supersoldier"),
+                    ("TM_DisciplineApothecary", "rwom.apothecary")
+                })
+                {
+                    if (DefDatabase<ClassDisciplineDef>.GetNamedSilentFail(defName) == null)
+                    {
+                        DefDatabase<ClassDisciplineDef>.Add(new ClassDisciplineDef
+                        {
+                            defName = defName,
+                            label = pid.Substring(5),
+                            profileId = pid,
+                            domain = DisciplineDomain.Might
+                        });
+                    }
+                }
+
+                Current.Game = null;
+                var dummyLang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+                dummyLang.folderName = "English";
+                Set(dummyLang, "dataIsLoaded", true);
+                Set(dummyLang, "workerInt", new LanguageWorker_English());
+                dummyLang.keyedReplacements = new Dictionary<string, LoadedLanguage.KeyedReplacement>();
+                LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = dummyLang;
+
+                var tmAsm = typeof(CompAbilityUserMagic).Assembly;
+                var builder = tmAsm.GetType("TorannMagic.GrimoireWikiBuilder", throwOnError: true)!;
+                var classes = ((System.Collections.IEnumerable)builder.GetMethod("BuildClasses", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [null])!).Cast<object>().ToList();
+                var spells = ((System.Collections.IEnumerable)builder.GetMethod("BuildSpells", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [null])!).Cast<object>().ToList();
+                var martial = ((System.Collections.IEnumerable)builder.GetMethod("BuildMartial", BindingFlags.Static | BindingFlags.NonPublic)!.Invoke(null, [null])!).Cast<object>().ToList();
+
+                var spellIds = new HashSet<string>(spells.Select(e => (string)e.GetType().GetField("Id")!.GetValue(e)!), StringComparer.OrdinalIgnoreCase);
+                var martialIds = new HashSet<string>(martial.Select(e => (string)e.GetType().GetField("Id")!.GetValue(e)!), StringComparer.OrdinalIgnoreCase);
+
+                object FindClass(string id) => Check.NotNull(
+                    classes.FirstOrDefault(c => (string?)c.GetType().GetField("Id")!.GetValue(c) == id),
+                    "Wiki class exists: " + id);
+
+                // 1) Empath has full spell roster and every link resolves to a real spell:* article
+                var empath = FindClass("class:rwom.empath");
+                var empathAbilities = ((System.Collections.IEnumerable)empath.GetType().GetField("ClassAbilities")!.GetValue(empath)!).Cast<object>().ToList();
+                Check.Equal(true, empathAbilities.Count >= 5, "Empath exposes >= 5 class abilities in Grimoire Guide");
+                var empathLinks = ((System.Collections.IEnumerable)empath.GetType().GetField("Links")!.GetValue(empath)!).Cast<object>().ToList();
+                foreach (var lnk in empathLinks)
+                {
+                    string targetId = (string)lnk.GetType().GetField("TargetId")!.GetValue(lnk)!;
+                    Check.Equal(true, spellIds.Contains(targetId), "Empath spell link resolves in Spells catalog: " + targetId);
+                }
+
+                // 2) Built-in Might classes (which have null <spells> in XML) now expose full stage-mapped martial rosters and links
+                foreach (string mightId in new[] { "class:rwom.gladiator", "class:rwom.sniper", "class:rwom.bladedancer", "class:rwom.supersoldier", "class:rwom.apothecary" })
+                {
+                    var mCls = FindClass(mightId);
+                    var mAbs = ((System.Collections.IEnumerable)mCls.GetType().GetField("ClassAbilities")!.GetValue(mCls)!).Cast<object>().ToList();
+                    Check.Equal(true, mAbs.Count >= 4, $"{mightId} exposes >= 4 martial abilities in Grimoire Guide");
+                    var mLinks = ((System.Collections.IEnumerable)mCls.GetType().GetField("Links")!.GetValue(mCls)!).Cast<object>().ToList();
+                    foreach (var lnk in mLinks)
+                    {
+                        string targetId = (string)lnk.GetType().GetField("TargetId")!.GetValue(lnk)!;
+                        Check.Equal(true, martialIds.Contains(targetId), $"{mightId} martial link resolves in Martial catalog: {targetId}");
+                    }
+                }
+            }
+            finally
+            {
+                DefDatabase<ClassDisciplineDef>.Clear();
+                foreach (var p in savedProfiles) DefDatabase<ClassDisciplineDef>.Add(p);
+            }
+        }
+        finally
+        {
+            LanguageDatabase.activeLanguage = oldLang;
+            LanguageDatabase.defaultLanguage = oldDefaultLang;
+            Current.Game = oldGame;
+        }
+    }
+
+    private static void SuperSoldierHerbalSelfTendDraftedTendAndFieldDressingAdvanceProgression(RuntimeFixture f)
+    {
+        Prepare(f);
+        using var defs = SuperSoldierCareerTests.Setup(f);
+
+        var oldGame = Current.Game;
+        var oldIndustrial = ThingDefOf.MedicineIndustrial;
+        try
+        {
+            var playerFac = new Faction { def = new FactionDef { isPlayer = true } };
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.info = new MapInfo();
+            Set(map.info, "sizeInt", new IntVec3(30, 1, 30));
+            map.cellIndices = new CellIndices(map);
+            map.thingGrid = new ThingGrid(map);
+            map.listerThings = new ListerThings(ListerThingsUse.Global);
+            if (DefDatabase<DesignationDef>.GetNamedSilentFail("SoldierHerbalTestDesignation") == null)
+                DefDatabase<DesignationDef>.Add(new DesignationDef { defName = "SoldierHerbalTestDesignation" });
+            map.designationManager = new DesignationManager(map);
+            map.listerMergeables = new ListerMergeables(map);
+            map.reservationManager = new ReservationManager(map);
+            map.physicalInteractionReservationManager = new PhysicalInteractionReservationManager();
+            map.events = new MapEvents(map);
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            Set(game, "maps", new List<Map> { map });
+            Set(game, "tickManager", new TickManager());
+            Set(game, "uniqueIDsManager", new UniqueIDsManager());
+            Set(game, "questManager", new QuestManager());
+            Current.Game = game;
+            RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(RecordDefOf));
+
+            var (soldier, _, _) = PawnWithComps(false, true);
+            soldier.def.category = ThingCategory.Pawn;
+            soldier.def.size = new IntVec2(1, 1);
+            soldier.def.race.body = new BodyDef { corePart = new BodyPartRecord { def = new BodyPartDef { defName = "SoldierTestCore", hitPoints = 40 } } };
+            soldier.kindDef = new PawnKindDef { race = soldier.def };
+            soldier.guest = new Pawn_GuestTracker(soldier);
+            soldier.mindState = new Pawn_MindState(soldier);
+            soldier.inventory = new Pawn_InventoryTracker(soldier);
+            soldier.thingIDNumber = 77101;
+            Set(soldier, "factionInt", playerFac);
+            Set(soldier, "mapIndexOrState", (sbyte)0);
+            Set(soldier, "positionInt", new IntVec3(12, 0, 12));
+
+            var comp = EnrollProgression(soldier, Vocation.Warrior, "rwom.supersoldier", DisciplineDomain.Might, InitiationStage.Foundation);
+            var path = comp.State.Find("rwom.supersoldier")!;
+            Set(path, "MartialAlternate", true);
+
+            var lib = Assembly.Load("0Harmony");
+            var ht = lib.GetType("HarmonyLib.Harmony")!;
+            string hid = "rwom.test.ss.herbal." + Guid.NewGuid();
+            var harmony = Activator.CreateInstance(ht, hid)!;
+            void Prefix(MethodInfo method, string helperName)
+            {
+                var hook = Activator.CreateInstance(lib.GetType("HarmonyLib.HarmonyMethod")!, typeof(SkillPointRespecAndNoviceRestoreTests).GetMethod(helperName)!)!;
+                ht.GetMethod("Patch")!.Invoke(harmony, [method, hook, null, null, null]);
+            }
+            try
+            {
+
+            var medTrialType = typeof(Verb_SuperSoldierFieldDressing).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierMedicalTrial")!;
+            var proc = ht.GetMethod("CreateClassProcessor")!.Invoke(harmony, [medTrialType])!;
+            proc.GetType().GetMethod("Patch")!.Invoke(proc, null);
+
+            Prefix(typeof(StatExtension).GetMethods().Single(m => m.Name == "GetStatValue" && m.GetParameters().Length == 4 && m.GetParameters()[0].ParameterType == typeof(Thing)), nameof(NeutralTendStat));
+            Prefix(typeof(StatExtension).GetMethods().Single(m => m.Name == "GetStatValueAbstract" && m.GetParameters()[0].ParameterType == typeof(BuildableDef) && m.GetParameters().Length == 3), nameof(NeutralTendStat));
+            Prefix(typeof(TendUtility).GetMethods().Single(m => m.Name == "CalculateBaseTendQuality" && m.GetParameters().Length == 3), nameof(NeutralTendStat));
+            Prefix(typeof(Pawn_RecordsTracker).GetMethod("Increment")!, nameof(SkipRecord));
+
+            var herbalDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            herbalDef.defName = "MedicineHerbal";
+            herbalDef.category = ThingCategory.Item;
+            herbalDef.stackLimit = 20;
+            herbalDef.thingClass = typeof(Medicine);
+            herbalDef.comps = [];
+            herbalDef.destroyable = true;
+            herbalDef.drawerType = DrawerType.RealtimeOnly;
+            ThingDefOf.MedicineIndustrial = herbalDef;
+
+            var herbal = new Medicine { def = herbalDef, stackCount = 5, thingIDNumber = 88012 };
+            Set(soldier, "mapIndexOrState", (sbyte)-1);
+            Check.Equal(true, soldier.inventory.innerContainer.TryAdd(herbal), "add herbal medicine to soldier inventory");
+            Set(soldier, "mapIndexOrState", (sbyte)0);
+
+            var world = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+            world.factionManager = new FactionManager();
+            world.factionManager.AllFactionsListForReading.Add(playerFac);
+            Set(world.factionManager, "ofPlayer", playerFac);
+            Set(game, "worldInt", world);
+            soldier.records = (Pawn_RecordsTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_RecordsTracker));
+            soldier.jobs = new Pawn_JobTracker(soldier); // curDriver is NULL (simulating drafted / modded tend driver!)
+
+            // 1) Self-Tend with MedicineHerbal (doctor == patient, curDriver == null, loadID == 0 fallback)
+            var selfWound = new SoldierSelfWound
+            {
+                pawn = soldier,
+                def = new HediffDef { defName = "Gunshot", tendable = true, isBad = true },
+                loadID = 0
+            };
+            Set(selfWound, "severityInt", 4f);
+            soldier.health.hediffSet.hediffs.Add(selfWound);
+
+            TendUtility.DoTend(soldier, soldier, herbal);
+            Check.Equal(true, selfWound.TendedFlag, "herbal self-tend completed");
+
+            const BindingFlags nf = BindingFlags.NonPublic | BindingFlags.Instance;
+            var training = Check.NotNull(path.GetType().GetField("MartialData", nf)!.GetValue(path), "SuperSoldierTraining created on herbal self-tend");
+            var woundsList = (List<int>)training.GetType().GetField("Wounds", nf)!.GetValue(training)!;
+            Check.Equal(1, woundsList.Count, "herbal self-tend without JobDriver_TendPatient credits 1 wound progress point");
+
+            // 2) Field Dressing ability with MedicineHerbal in inventory ALSO credits 1 wound progress point
+            var dressWound = new SoldierSelfWound
+            {
+                pawn = soldier,
+                def = new HediffDef { defName = "Shrapnel", tendable = true, isBad = true },
+                loadID = 54321
+            };
+            Set(dressWound, "severityInt", 3f);
+            soldier.health.hediffSet.hediffs.Add(dressWound);
+
+            bool dressed = (bool)typeof(Verb_SuperSoldierFieldDressing).GetMethod("Dress", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [soldier])!;
+            Check.Equal(true, dressed, "Field Dressing with herbal medicine succeeded");
+            Check.Equal(2, woundsList.Count, "Field Dressing with herbal medicine credits 2nd wound progress point");
+            Check.Equal(true, woundsList.Contains(54321), "exact wound loadID recorded");
+        }
+            finally
+            {
+                ht.GetMethod("UnpatchAll")!.Invoke(harmony, [hid]);
+            }
+        }
+        finally
+        {
+            ThingDefOf.MedicineIndustrial = oldIndustrial;
+            Current.Game = oldGame;
         }
     }
 }

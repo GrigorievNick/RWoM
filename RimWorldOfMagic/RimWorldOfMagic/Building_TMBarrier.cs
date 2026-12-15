@@ -37,6 +37,15 @@ namespace TorannMagic
             base.DrawAt(drawLoc, flip);
 
             Vector3 vector = base.DrawPos;
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateShieldDome(
+                vector,
+                1.65f,
+                new Color(0.56f, 0.38f, 1.00f),
+                new Color(0.86f, 0.74f, 1.00f),
+                alpha: 0.75f))
+            {
+                return;
+            }
             float size = Rand.Range(1.60f, 1.70f);
             vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
             Vector3 s = new Vector3(size,size, size);

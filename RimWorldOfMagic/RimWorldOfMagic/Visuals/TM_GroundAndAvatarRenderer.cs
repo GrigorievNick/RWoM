@@ -116,7 +116,7 @@ namespace TorannMagic.Visuals
                 }
             }
 
-            // 3. Priest Healing Circles (all ranks)
+                // 3. Priest Healing Circles (all ranks)
             string[] healDefs = { "TM_HealingCircle", "TM_HealingCircle_I", "TM_HealingCircle_II", "TM_HealingCircle_III" };
             for (int d = 0; d < healDefs.Length; d++)
             {
@@ -136,6 +136,100 @@ namespace TorannMagic.Visuals
                         time: time,
                         slotOffset: i + 8);
                 }
+            }
+
+            if (!TM_WaylithShaderEngine.UseGpuShaders)
+                return;
+
+            // 4. Active Magic Circle & Small Magic Circle Rituals (spinning ritual vortex + participating mage mana tethers!)
+            DrawActiveMagicCircleRituals(map, "TM_MagicCircle", 3.65f);
+            DrawActiveMagicCircleRituals(map, "TM_SmallMagicCircle", 2.35f);
+
+            // 5. Elemental Rifts (active crimson-violet dimensional vortex)
+            DrawBuildingZoneForDef(map, "TM_ElementalRift", 2.45f, TM_GpuZoneMode.DimensionalPortalVortex, -1.0f,
+                new Color(0.92f, 0.22f, 0.42f), new Color(0.76f, 0.38f, 1.00f), 0.92f, underPawns: false);
+            DrawBuildingZoneForDef(map, "TM_ElementalRift_Defenders", 2.45f, TM_GpuZoneMode.DimensionalPortalVortex, 1.0f,
+                new Color(0.32f, 0.78f, 1.00f), new Color(0.76f, 0.56f, 1.00f), 0.92f, underPawns: false);
+
+            // 6. Shaman Totems & Summoned Magical Utility Nodes / Mines / Pylons
+            DrawBuildingZoneForDef(map, "Building_TMTotem_Lightning", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.30f, 0.74f, 1.00f), new Color(0.88f, 0.97f, 1.00f), 0.72f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_Totem_Lightning", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.30f, 0.74f, 1.00f), new Color(0.88f, 0.97f, 1.00f), 0.72f, underPawns: true);
+            DrawBuildingZoneForDef(map, "Building_TMTotem_Earth", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.78f, 0.56f, 0.30f), new Color(1.00f, 0.86f, 0.50f), 0.72f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_Totem_Earth", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.78f, 0.56f, 0.30f), new Color(1.00f, 0.86f, 0.50f), 0.72f, underPawns: true);
+            DrawBuildingZoneForDef(map, "Building_TMTotem_Healing", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.26f, 0.92f, 0.56f), new Color(0.86f, 1.00f, 0.56f), 0.72f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_Totem_Healing", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.26f, 0.92f, 0.56f), new Color(0.86f, 1.00f, 0.56f), 0.72f, underPawns: true);
+
+            DrawBuildingZoneForDef(map, "TM_Sunlight", 2.35f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(1.00f, 0.86f, 0.38f), new Color(1.00f, 0.97f, 0.82f), 0.68f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_PowerNode", 1.55f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.36f, 0.78f, 1.00f), new Color(0.82f, 0.95f, 1.00f), 0.68f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_Heater", 1.45f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(1.00f, 0.52f, 0.18f), new Color(1.00f, 0.84f, 0.42f), 0.62f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_Cooler", 1.45f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.42f, 0.84f, 1.00f), new Color(0.88f, 0.98f, 1.00f), 0.62f, underPawns: true);
+            DrawBuildingZoneForDef(map, "DefensePylon", 1.35f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.38f, 0.80f, 1.00f), new Color(0.86f, 0.96f, 1.00f), 0.64f, underPawns: true);
+            DrawBuildingZoneForDef(map, "TM_ManaMine", 1.05f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                new Color(0.76f, 0.36f, 1.00f), new Color(0.96f, 0.72f, 1.00f), 0.58f, underPawns: true);
+        }
+
+        private static void DrawActiveMagicCircleRituals(Map map, string defName, float vortexRadius)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (td == null) return;
+            var list = map.listerThings.ThingsOfDef(td);
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (!(list[i] is Building_TMMagicCircleBase circle) || !circle.Spawned || circle.Position.Fogged(map))
+                    continue;
+                if (circle.MageList == null || circle.MageList.Count == 0 || circle.ActiveJob == null)
+                    continue;
+
+                Vector3 center = circle.GetCircleCenter.ToVector3Shifted();
+                TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    center, vortexRadius, TM_GpuZoneMode.DimensionalPortalVortex, 1.0f,
+                    new Color(0.68f, 0.40f, 1.00f), new Color(0.44f, 0.88f, 1.00f),
+                    alpha: 0.92f, underPawns: false, timeOffset: (circle.thingIDNumber & 63) * 0.19f);
+
+                for (int m = 0; m < circle.MageList.Count; m++)
+                {
+                    Pawn mage = circle.MageList[m];
+                    if (mage == null || !mage.Spawned || mage.Map != map) continue;
+                    TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(mage);
+                    TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                        mage.DrawPos, center, Time.realtimeSinceStartup, -1f, 0.44f,
+                        skyPillar: false, school: pal.School, rank: 2, primary: pal.Primary, glow: pal.Glow,
+                        seedId: mage.thingIDNumber, explicitMode: 2f);
+                }
+            }
+        }
+
+        private static void DrawBuildingZoneForDef(
+            Map map,
+            string defName,
+            float radius,
+            TM_GpuZoneMode mode,
+            float subRank,
+            Color primary,
+            Color glow,
+            float alpha,
+            bool underPawns)
+        {
+            ThingDef td = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (td == null) return;
+            var list = map.listerThings.ThingsOfDef(td);
+            for (int i = 0; i < list.Count; i++)
+            {
+                Thing t = list[i];
+                if (t == null || !t.Spawned || t.Position.Fogged(map)) continue;
+                TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    t.DrawPos, radius, mode, subRank, primary, glow, alpha, underPawns, (t.thingIDNumber & 63) * 0.23f);
             }
         }
 
@@ -298,6 +392,25 @@ namespace TorannMagic.Visuals
             float time,
             int slotOffset)
         {
+            if (TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material gpuSanctuaryMat = TM_WaylithShaderEngine.GroundSanctuaryMat;
+                if (gpuSanctuaryMat != null)
+                {
+                    float y = AltitudeLayer.Terrain.AltitudeFor() + 0.012f + (slotOffset & 15) * 0.0003f;
+                    Vector3 pos = new Vector3(center.x, y, center.z);
+                    var sBlock = TM_WaylithShaderEngine.SharedBlock;
+                    sBlock.Clear();
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropGeom, new Vector4(center.x, center.z, radius, 0f));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropStyle, new Vector4(TM_WaylithShaderEngine.TierShaderValue, 1.0f, time + (keyId & 15) * 0.37f, 1.0f));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropPrimary, new Vector4(floorColor.r, floorColor.g, floorColor.b, Mathf.Clamp01(floorColor.a * 2.35f)));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropGlow, new Vector4(glowColor.r, glowColor.g, glowColor.b, 1.0f));
+                    float diam = radius * 2.45f;
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(diam, 1f, diam)), gpuSanctuaryMat, 0, null, 0, sBlock);
+                    return;
+                }
+            }
+
             Material floorMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_GroundSanctuary", TM_VfxBlendMode.Lit);
             Material lightMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_GroundSanctuary_glow", TM_VfxBlendMode.Add);
             if (floorMat == null && lightMat == null) return;

@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace TorannMagic.SpellItems
@@ -72,9 +73,21 @@ namespace TorannMagic.SpellItems
             switch (props.spell)
             {
                 case SpellItemKind.EtherShell:
-                    return Odyssey.EtherShell.TryApply(pawn, target.Thing as Pawn);
+                    bool shellOk = Odyssey.EtherShell.TryApply(pawn, target.Thing as Pawn);
+                    if (shellOk && target.Thing != null && pawn?.Map?.flecks != null)
+                        Cosmetic(() => Visuals.TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                            pawn.Map, Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(target.Thing), 1.32f, 2.4f, Visuals.TM_GpuZoneMode.ShieldDome, 2.0f,
+                            new Color(0.38f, 0.82f, 1.00f), new Color(0.88f, 0.97f, 1.00f),
+                            alphaScale: 0.90f, trackAnchor: target.Thing, endWhenAnchorVanishes: true, keyId: target.Thing.thingIDNumber ^ 0xE74E));
+                    return shellOk;
                 case SpellItemKind.BreachSeal:
-                    return Odyssey.BreachSeal.TryApply(pawn, target.Cell);
+                    bool breachOk = Odyssey.BreachSeal.TryApply(pawn, target.Cell);
+                    if (breachOk && pawn?.Map?.flecks != null)
+                        Cosmetic(() => Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                            pawn.Map, target.Cell.ToVector3Shifted(), 1.65f, 0.72f, Visuals.TM_VisualSchool.Arcane,
+                            new Color(0.96f, 0.62f, 0.24f), new Color(1.00f, 0.90f, 0.56f),
+                            alphaScale: 0.96f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes, symmetry: 6f, twist: 1.1f));
+                    return breachOk;
                 case SpellItemKind.Fireball:
                 case SpellItemKind.Lightning:
                     ThingDef projectileDef = DefDatabase<ThingDef>.GetNamedSilentFail(props.spell == SpellItemKind.Fireball ? "TM_ItemFireballProjectile" : "TM_ItemLightningProjectile");
@@ -146,6 +159,10 @@ namespace TorannMagic.SpellItems
             Rand.PushState();
             try { FleckMaker.ThrowMetaIcon(pawn.Position, pawn.Map, FleckDefOf.HealingCross); }
             finally { Rand.PopState(); }
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                pawn.Map, Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(pawn), 1.25f, 0.82f, Visuals.TM_VisualSchool.Holy,
+                new Color(1.00f, 0.88f, 0.42f), new Color(0.94f, 1.00f, 0.78f),
+                alphaScale: 0.94f, impactMode: Visuals.TM_GpuImpactMode.RadiantLotusBloom, symmetry: 6f, twist: 1.0f);
         }
 
         public static void EmitBlink(Pawn pawn, IntVec3 origin)
@@ -158,6 +175,21 @@ namespace TorannMagic.SpellItems
                 FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.ExplosionFlash, .6f);
             }
             finally { Rand.PopState(); }
+            Vector3 start = origin.ToVector3Shifted();
+            Vector3 end = Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(pawn);
+            Vector3 diff = end - start;
+            float aimDeg = diff.sqrMagnitude > 0.01f ? UnityEngine.Mathf.Atan2(diff.x, diff.z) * UnityEngine.Mathf.Rad2Deg : 0f;
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                pawn.Map, start, 1.10f, 0.48f, Visuals.TM_VisualSchool.Arcane,
+                new Color(0.54f, 0.34f, 1.00f), new Color(0.86f, 0.66f, 1.00f),
+                alphaScale: 0.92f, impactMode: Visuals.TM_GpuImpactMode.DimensionalRift, dirDeg: aimDeg, symmetry: 4f, twist: -1.2f);
+            Visuals.TM_GpuSkillVfxDirector.SpawnBeam(
+                pawn.Map, start, end, 0.14f, 0.30f, Visuals.TM_VisualSchool.Arcane, 1,
+                new Color(0.54f, 0.34f, 1.00f), new Color(0.86f, 0.66f, 1.00f), soulTether: true);
+            Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                pawn.Map, end, 1.25f, 0.56f, Visuals.TM_VisualSchool.Arcane,
+                new Color(0.54f, 0.34f, 1.00f), new Color(0.86f, 0.66f, 1.00f),
+                alphaScale: 0.98f, impactMode: Visuals.TM_GpuImpactMode.DimensionalRift, dirDeg: aimDeg, symmetry: 4f, twist: 1.2f);
         }
     }
 }

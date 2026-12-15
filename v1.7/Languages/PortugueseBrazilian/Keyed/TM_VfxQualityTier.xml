@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>Qualidade visual de magias e Éter</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Alterne ao vivo sem reiniciar entre três níveis visuais para todas as habilidades do RWoM e o fluxo de Éter:
+• Clássico — sprites padrão e mapa de calor por células.
+• Aprimorado — círculos, feixes, cortes e campo de Éter suavizados com shaders de GPU.
+• Ultra — shaders GLSL completos do Waylith com fluidos e plasma, colunas de vórtice 3D, explosões com linha de visão, faíscas na GPU e cáusticas de Éter.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Clássico (Sprites padrão)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Aprimorado (Shaders suaves)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ultra (Shaders de fluidos Waylith)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>Atualização de efeitos visuais do RWoM (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic agora conta com um motor de shaders GPU de 3 níveis para magias e fluxo de Éter. Escolha abaixo sua qualidade gráfica preferida (alterna na hora sem reiniciar):</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Recomendado</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Shaders GLSL completos de fluidos e plasma do Waylith, vórtices 3D, raios ramificados, impactos exclusivos por magia, oclusão por paredes (LoS) e cáusticas de Éter.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Círculos, feixes, cortes e contornos interpolados de fluxo de Éter suavizados na GPU com uso mínimo da placa de vídeo.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Sprites clássicos originais do RWoM e mapa de calor por células (idêntico às versões anteriores).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Onde alterar quando quiser: Opções -&gt; Configurações de Mods -&gt; A RimWorld of Magic -&gt; aba "Tela e efeitos".
+Lá você também pode ajustar a intensidade de brilho dos efeitos, círculos de conjuração 2.5D, auras de classe e o estilo dos ícones (Novos / Clássicos).</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>Abrir configurações de "Tela e efeitos"...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Selecionar</TM_VfxStartup_SelectBtn>
+</LanguageData>

@@ -278,6 +278,7 @@ namespace TorannMagic.ModOptions
             }
             if (s.enableAetherFlow)
             {
+                DrawCheckbox("TM_AutoShowAetherOnBuild", "Auto-show Mana Flow overlay while placing Aether walls & buildings (can be toggled off mid-build)", "TM_AutoShowAetherOnBuildDesc", ref s.autoShowAetherOverlayOnBuild, w, ref y, q);
                 DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, w, ref y, q);
                 s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
                     "TM_AetherViscosity",
@@ -315,6 +316,18 @@ namespace TorannMagic.ModOptions
         private static void DrawDisplaySection(Settings s, float w, ref float y, string q, bool showHeader)
         {
             if (showHeader) DrawSectionHeader(Tr("TM_SettingsTab_Display", "Display & Visuals"), w, ref y);
+
+            string vfxTierLabel = Tr("TM_VfxQualityTier", "Spell & Aether VFX quality");
+            string vfxTierDesc = "TM_VfxQualityTierDesc".CanTranslate() ? "TM_VfxQualityTierDesc".Translate().Resolve() : "vfx shader waylith ultra enhanced classic fluid aether";
+            if (MatchesFilter(q, vfxTierLabel, vfxTierDesc,
+                DisplayOptionsWindow.VfxQualityTierLabel(VfxQualityTier.Classic),
+                DisplayOptionsWindow.VfxQualityTierLabel(VfxQualityTier.Enhanced),
+                DisplayOptionsWindow.VfxQualityTierLabel(VfxQualityTier.Ultra),
+                "vfx", "shader", "waylith", "ultra", "enhanced", "classic", "aether", "шейдер", "эффект", "ультра"))
+            {
+                DisplayOptionsWindow.DrawVfxQualityTierSelector(new Rect(4f, y, w - 8f, 28f));
+                y += 32f;
+            }
 
             string iconStyleLabel = Tr("TM_AbilityIconStyle", "Ability icon style");
             string iconStyleDesc = "TM_AbilityIconStyleDesc".CanTranslate() ? "TM_AbilityIconStyleDesc".Translate().Resolve() : "old-style classic new vanilla rwom ability icons";
@@ -606,6 +619,7 @@ namespace TorannMagic.ModOptions
             s.hardModeHealing = false;
             s.atlasWidthFactor = 1f;
             s.animaMeditationMotes = AnimaMeditationMoteMode.Everyone;
+            s.vfxQualityTier = VfxQualityTier.Ultra;
             s.vfxIntensity = 0.85f;
             s.showWarmupTelegraph = true;
             s.showAvatarAndGroundVfx = true;
@@ -614,6 +628,7 @@ namespace TorannMagic.ModOptions
             TMAbilityIconTheme.ApplyActiveTheme();
             s.enableElementalReactions = true;
             s.enableAetherFlow = true;
+            s.autoShowAetherOverlayOnBuild = true;
             s.hardcoreAetherConservation = false;
             s.aetherViscosity = 1.0f;
             s.showGrimoireMilestoneAlert = true;

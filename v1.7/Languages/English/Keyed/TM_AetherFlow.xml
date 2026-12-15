@@ -126,4 +126,8 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_AetherSuppressor_InspectOffline>Anti-magic dome offline (unpowered)</TM_AetherSuppressor_InspectOffline>
   <TM_AetherSuppressor_InspectActive>Anti-magic vacuum dome active ({0}m) · Draining {1} aether/step</TM_AetherSuppressor_InspectActive>
   <TM_AetherTurret_Inspect>Beam feed: {0} · Pressurized buffer: {1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>Auto-show Mana Flow overlay while building Aether structures</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>Automatically previews Mana Flow when placing Aether walls, pipes, and structures. You can still toggle the overlay off or on mid-construction using the bottom-right Mana Flow icon, the overlay hotkey, or the [Hide Flow] button on the top-right legend card.</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>Hide Flow</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>Show Mana Flow</TM_AetherBuild_ShowFlow>
 </LanguageData>

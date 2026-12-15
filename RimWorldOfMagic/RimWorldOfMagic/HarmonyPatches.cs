@@ -6525,12 +6525,99 @@ namespace TorannMagic
         [HarmonyPatch(typeof(JobGiver_SocialFighting), "TryGiveJob", null)]
         public static class JobGiver_SocialFighting_Patch
         {
+            internal static readonly AccessTools.FieldRef<MentalStateHandler, MentalState> CurStateRef =
+                AccessTools.FieldRefAccess<MentalStateHandler, MentalState>("curStateInt");
+
+            internal static void ClearOrphanedSocialFight(Pawn p)
+            {
+                if (p == null) return;
+                if (p.jobs != null) p.jobs.StopAll();
+                if (p.mindState != null) p.mindState.meleeThreat = null;
+                MentalStateHandler handler = p.mindState?.mentalStateHandler;
+                if (handler == null) return;
+                if (Current.Game?.questManager != null && (!p.Spawned || p.Map?.attackTargetsCache != null))
+                {
+                    handler.Reset();
+                }
+                else
+                {
+                    CurStateRef(handler) = null;
+                }
+            }
+
+            private static bool Prefix(Pawn pawn, ref Job __result)
+            {
+                if (pawn == null)
+                {
+                    __result = null;
+                    return false;
+                }
+                if (pawn.story?.traits != null && pawn.story.traits.HasTrait(TorannMagicDefOf.Undead))
+                {
+                    __result = null;
+                    return false;
+                }
+                if (pawn.MentalState is MentalState_SocialFighting sf && (sf.otherPawn == null || sf.otherPawn.Destroyed))
+                {
+                    ClearOrphanedSocialFight(pawn);
+                    __result = null;
+                    return false;
+                }
+                return true;
+            }
+
             private static void Postfix(Pawn pawn, ref Job __result)
             {
                 if (pawn?.story?.traits != null && pawn.story.traits.HasTrait(TorannMagicDefOf.Undead))
                 {
                     __result = null;
                 }
+            }
+        }
+
+        [HarmonyPatch(typeof(MentalState_SocialFighting), nameof(MentalState_SocialFighting.MentalStateTick))]
+        public static class MentalState_SocialFighting_TickNullPartner_Patch
+        {
+            private static bool Prefix(MentalState_SocialFighting __instance)
+            {
+                if (__instance == null) return false;
+                if (__instance.otherPawn == null || __instance.otherPawn.Destroyed)
+                {
+                    JobGiver_SocialFighting_Patch.ClearOrphanedSocialFight(__instance.pawn);
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        [HarmonyPatch(typeof(MentalState_SocialFighting), nameof(MentalState_SocialFighting.PostEnd))]
+        public static class MentalState_SocialFighting_PostEndNullPartner_Patch
+        {
+            private static bool Prefix(MentalState_SocialFighting __instance)
+            {
+                if (__instance == null) return false;
+                if (__instance.otherPawn == null)
+                {
+                    Pawn p = __instance.pawn;
+                    if (p?.jobs != null) p.jobs.StopAll();
+                    if (p?.mindState != null) p.mindState.meleeThreat = null;
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        [HarmonyPatch(typeof(Pawn_InteractionsTracker), nameof(Pawn_InteractionsTracker.SocialFightPossible))]
+        public static class SocialFightPossible_UndeadAndNull_Patch
+        {
+            private static bool Prefix(Pawn otherPawn, Pawn ___pawn, ref bool __result)
+            {
+                if (___pawn == null || otherPawn == null || otherPawn.Destroyed || TM_Calc.IsUndeadNotVamp(___pawn) || TM_Calc.IsUndeadNotVamp(otherPawn))
+                {
+                    __result = false;
+                    return false;
+                }
+                return true;
             }
         }
 
@@ -8133,7 +8220,17 @@ namespace TorannMagic
 
             public static bool Prefix(MentalStateHandler __instance, MentalStateDef stateDef, Pawn otherPawn, Pawn ___pawn, ref bool __result)
             {
+                if (___pawn == null)
+                {
+                    __result = false;
+                    return false;
+                }
                 if (___pawn.RaceProps.Humanlike && (TM_Calc.IsUndeadNotVamp(___pawn)))
+                {
+                    __result = false;
+                    return false;
+                }
+                if (stateDef == MentalStateDefOf.SocialFighting && (otherPawn == null || otherPawn.Destroyed || otherPawn.Dead || (otherPawn.RaceProps?.Humanlike == true && TM_Calc.IsUndeadNotVamp(otherPawn))))
                 {
                     __result = false;
                     return false;

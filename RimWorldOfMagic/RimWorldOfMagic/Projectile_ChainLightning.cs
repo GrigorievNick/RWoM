@@ -144,6 +144,22 @@ namespace TorannMagic
             {
                 var from=strikeLocs[i];
                 var to=newStrikeLocs[i];
+                if (from != to && Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                    from.ToVector3Shifted(),
+                    to.ToVector3Shifted(),
+                    Time.realtimeSinceStartup,
+                    GetFadedBrightness < 0.35f ? (1f - GetFadedBrightness / 0.35f) * 0.20f : -1f,
+                    0.82f,
+                    skyPillar: false,
+                    Visuals.TM_VisualSchool.Lightning,
+                    rank: Mathf.Clamp(pwrVal, 0, 3),
+                    new Color(0.28f, 0.72f, 1.00f),
+                    new Color(0.88f, 0.97f, 1.00f),
+                    this.thingIDNumber + i * 29,
+                    explicitMode: 3f))
+                {
+                    continue;
+                }
                 if (strikeMeshes.Count <= i) strikeMeshes.Add(from==to ? null : RandomBoltMesh(from.DistanceTo(to)));
                 if (strikeMeshes[i]==null) continue;
                 var dir=TM_Calc.GetVector(from,to);

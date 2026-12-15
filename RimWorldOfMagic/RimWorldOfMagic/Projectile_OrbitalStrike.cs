@@ -83,16 +83,7 @@ namespace TorannMagic
                 this.initialized = true;
             }
 
-            if (this.sustainer != null)
-            {
-                this.sustainer.info.volumeFactor = (float)this.age / (this.beamDuration + this.targettingAge);
-                this.sustainer.Maintain();
-                if (this.TicksLeft <= 0)
-                {
-                    this.sustainer.End();
-                    this.sustainer = null;
-                }
-            }
+            Utils.TM_SustainerUtility.MaintainOrEnd(ref this.sustainer, (float)this.age / Mathf.Max(1f, this.beamDuration + this.targettingAge), this.TicksLeft <= 0);
 
             if (!detonated && this.age == (this.targettingAge + this.beamDuration))
             {
@@ -125,9 +116,24 @@ namespace TorannMagic
         public void DrawSmiteBeams(IntVec3 pos, int wrathAge)
         {
             Vector3 drawPos = pos.ToVector3Shifted(); // this.parent.DrawPos;
+            Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);  //angle of beam
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                drawPos + a * 24f,
+                drawPos,
+                this.beamAge / 60f,
+                this.TicksLeft < 18 ? ((18 - this.TicksLeft) / 72f) : -1f,
+                Mathf.Max(0.75f, this.radius * 0.58f),
+                skyPillar: true,
+                Visuals.TM_VisualSchool.Chrono,
+                rank: 3,
+                new Color(0.24f, 0.88f, 1.00f),
+                new Color(0.74f, 0.98f, 1.00f),
+                this.thingIDNumber))
+            {
+                return;
+            }
             drawPos.z = drawPos.z - 1.5f;
             float num = ((float)base.Map.Size.z - drawPos.z) * 1.4f;
-            Vector3 a = Vector3Utility.FromAngleFlat(this.angle - 90f);  //angle of beam
             Vector3 a2 = drawPos + a * num * 0.5f;                      //
             a2.y = Altitudes.AltitudeFor(AltitudeLayer.MetaOverlays); //mote depth
             float num2 = Mathf.Min((float)this.beamAge / 10f, 1f);          //
@@ -173,6 +179,7 @@ namespace TorannMagic
             bool flag = this.age <= (this.targettingAge + this.beamDuration);
             if (!flag)
             {
+                Utils.TM_SustainerUtility.EndSafely(ref this.sustainer);
                 base.Destroy(mode);
             }
         }
@@ -184,7 +191,7 @@ namespace TorannMagic
                 LongEventHandler.ExecuteWhenFinished(delegate
                 {
                     if (!Spawned || Destroyed || TicksLeft <= 0 || sustainer != null) return;
-                    this.sustainer = SoundDef.Named("OrbitalBeam").TrySpawnSustainer(SoundInfo.InMap(this.selectedTarget, MaintenanceType.PerTick));
+                    this.sustainer = Utils.TM_SustainerUtility.TrySpawnBeamSustainer("OrbitalBeam", this.selectedTarget);
                 });
             }
         }

@@ -160,6 +160,12 @@ namespace TorannMagic
 
         private void DrawBlade(Vector3 center, float magnitude)
         {
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders && CasterPawn?.Map != null)
+            {
+                var pal = Visuals.TM_SchoolVisualProfile.ResolvePalette(CasterPawn);
+                Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(CasterPawn.Map, center, Mathf.Clamp(magnitude * 0.6f, 1.6f, 3.5f), this.ExactRotation.eulerAngles.y, 2.4f, 0.36f, pal.Primary, pal.Glow);
+                return;
+            }
             Graphics.DrawMesh(MeshPool.plane10, center, this.ExactRotation, Verb_SeismicSlash.bladeMat, 0);           
         }
 

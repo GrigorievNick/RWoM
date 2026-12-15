@@ -1951,7 +1951,8 @@
     <comps>
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherModularBelt">
         <maxShieldEnergy>1.10</maxShieldEnergy>
-        <baseShieldRechargePerTick>0.0022</baseShieldRechargePerTick>
+        <baseShieldRechargePerTick>0.00085</baseShieldRechargePerTick>
+        <postHitRechargeDelayTicks>195</postHitRechargeDelayTicks>
         <ticksPerCrystalCharge>180000</ticksPerCrystalCharge>
       </li>
     </comps>

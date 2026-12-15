@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>魔法・エーテル演出品質</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>再起動なしで全スキルとエーテル流の描画品質を3段階で即時切り替えられます：
+• クラシック — 従来のスプライト演出とセル単位のヒートマップ。
+• エンハンスド — 滑らかなGPUシェーダー魔法陣・ビーム・斬撃と補間されたエーテル等高線。
+• ウルトラ — Waylith GLSL流体・プラズマシェーダー、擬似3D渦柱、視線遮蔽爆発、GPU火花、動的エーテルコースティクス。</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>クラシック（標準スプライト）</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>エンハンスド（滑らかシェーダー）</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>ウルトラ（Waylith流体シェーダー）</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>RWoM ビジュアル演出アップデート（Waylith 1.7 GPU VFX）</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic に全スキル演出とエーテル流（Aether Flow）向けの3段階GPUシェーダーエンジンが追加されました。ご希望の描画プリセットを選択してください（再起動なしで即時反映されます）：</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>推奨</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Waylith GLSL流体・プラズマシェーダー、3D渦柱、分岐する稲妻、呪文ごとの専用命中エフェクト、壁の視線遮蔽（LoS）、動的エーテルコースティクス。</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>アンチエイリアス処理された滑らかなGPUシェーダーのリング・ビーム・斬撃と補間されたエーテル流（低GPU負荷）。</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>従来のクラシックなRWoMスプライト演出とセル単位のヒートマップ（旧バージョンと同じ描画）。</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>後から設定を変更する場所：オプション -&gt; Mod設定 -&gt; A RimWorld of Magic -&gt; 「表示と演出」タブ。
+同じ画面でエフェクト発光強度のスライダー、2.5D詠唱魔法陣、クラスオーラ、スキルアイコンスタイル（新デザイン / 旧スタイル）も変更できます。</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>「表示と演出」設定を開く...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>選択</TM_VfxStartup_SelectBtn>
+</LanguageData>

@@ -19,13 +19,18 @@ namespace TorannMagic.Visuals
     {
         private sealed class TrackedProjectile
         {
+            public Projectile Proj;
             public Pawn Caster;
             public TMAbilityDef Ability;
             public TM_VisualPalette Palette;
             public int Rank;
             public float ImpactScale;
+            public Vector3 Origin;
+            public Vector3 RollingTail;
             public TM_VfxInstance FlightInstance;
         }
+
+        private static readonly List<int> StaleProjectileIds = new List<int>(32);
 
         private static readonly Dictionary<int, TrackedProjectile> ActiveProjectiles = new Dictionary<int, TrackedProjectile>(64);
         private static readonly Dictionary<Texture2D, Material> IconBadgeMaterials = new Dictionary<Texture2D, Material>(64);
@@ -93,9 +98,14 @@ namespace TorannMagic.Visuals
 
         public static void DrawWarmupAndAimTelegraphs(Map map)
         {
-            if (map == null || !IsWarmupTelegraphEnabled()) return;
+            if (map == null) return;
             float intensity = TM_SchoolVisualProfile.EffectiveVfxIntensity();
             if (intensity <= 0.05f) return;
+
+            // Always draw active GPU projectile slipstream wakes on the current map in Enhanced / Ultra tiers
+            DrawActiveGpuProjectileWakes(map);
+
+            if (!IsWarmupTelegraphEnabled()) return;
 
             float time = Time.realtimeSinceStartup;
 
@@ -191,41 +201,57 @@ namespace TorannMagic.Visuals
             if (isSelf)
                 handPos.y = AltitudeLayer.MoteLow.AltitudeFor() + 0.015f;
 
-            // Compose spin inside local circle space before squashing into 2.5D aim space!
-            Matrix4x4 standBasis = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale);
-            Matrix4x4 outerM = standBasis * Matrix4x4.Rotate(Quaternion.Euler(0f, time * 48f, 0f));
+            Material gpuSigilMat = TM_WaylithShaderEngine.UseGpuShaders ? TM_WaylithShaderEngine.ArcaneSigilMat : null;
 
-            Material ringMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingOuter", TM_VfxBlendMode.Post);
-            Material ringGlowMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingOuter_glow", TM_VfxBlendMode.Add);
-
-            float ringAlpha = Mathf.Clamp01(0.50f * intensity);
-            if (ringMat != null)
+            if (gpuSigilMat != null)
             {
-                Color c = pal.Primary; c.a = ringAlpha;
-                block.SetColor(colId, c);
-                Graphics.DrawMesh(quad, outerM, ringMat, 0, null, 0, block);
+                var sBlock = TM_WaylithShaderEngine.SharedBlock;
+                sBlock.Clear();
+                sBlock.SetVector(TM_WaylithShaderEngine.PropGeom, new Vector4(handPos.x, handPos.z, 1.0f, 1.0f));
+                sBlock.SetVector(TM_WaylithShaderEngine.PropStyle, new Vector4(TM_WaylithShaderEngine.TierShaderValue, 0.0f, time, rank));
+                sBlock.SetVector(TM_WaylithShaderEngine.PropPrimary, new Vector4(pal.Primary.r, pal.Primary.g, pal.Primary.b, Mathf.Clamp01(0.82f * intensity)));
+                sBlock.SetVector(TM_WaylithShaderEngine.PropGlow, new Vector4(pal.Glow.r, pal.Glow.g, pal.Glow.b, 1.0f));
+
+                Matrix4x4 gpuBasis = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale * 1.45f);
+                Graphics.DrawMesh(TM_WaylithShaderEngine.UnitUvQuad, gpuBasis, gpuSigilMat, 0, null, 0, sBlock);
             }
-            if (ringGlowMat != null)
+            else
             {
-                Color g = pal.Glow; g.a = ringAlpha * 0.52f;
-                block.SetColor(colId, g);
-                Matrix4x4 glowM = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale * 1.75f)
-                                * Matrix4x4.Rotate(Quaternion.Euler(0f, time * 48f, 0f));
-                Graphics.DrawMesh(quad, glowM, ringGlowMat, 0, null, 0, block);
-            }
+                // Classic sprite rings
+                Matrix4x4 standBasis = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale);
+                Matrix4x4 outerM = standBasis * Matrix4x4.Rotate(Quaternion.Euler(0f, time * 48f, 0f));
 
-            // Rank II & III unlock counter-rotating inner rune ring
-            if (rank >= 2)
-            {
-                Material innerMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingInner", TM_VfxBlendMode.Post);
-                if (innerMat != null)
+                Material ringMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingOuter", TM_VfxBlendMode.Post);
+                Material ringGlowMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingOuter_glow", TM_VfxBlendMode.Add);
+
+                float ringAlpha = Mathf.Clamp01(0.50f * intensity);
+                if (ringMat != null)
                 {
-                    Color ic = Color.Lerp(pal.Primary, Color.white, 0.25f);
-                    ic.a = ringAlpha * (rank >= 3 ? 0.92f : 0.72f);
-                    block.SetColor(colId, ic);
-                    Matrix4x4 innerM = Matrix4x4.TRS(handPos + new Vector3(0f, 0.0005f, 0f), Quaternion.Euler(0f, aimDeg, 0f), standScale * 0.84f)
-                                     * Matrix4x4.Rotate(Quaternion.Euler(0f, -time * 72f, 0f));
-                    Graphics.DrawMesh(quad, innerM, innerMat, 0, null, 0, block);
+                    Color c = pal.Primary; c.a = ringAlpha;
+                    block.SetColor(colId, c);
+                    Graphics.DrawMesh(quad, outerM, ringMat, 0, null, 0, block);
+                }
+                if (ringGlowMat != null)
+                {
+                    Color g = pal.Glow; g.a = ringAlpha * 0.52f;
+                    block.SetColor(colId, g);
+                    Matrix4x4 glowM = Matrix4x4.TRS(handPos, Quaternion.Euler(0f, aimDeg, 0f), standScale * 1.75f)
+                                    * Matrix4x4.Rotate(Quaternion.Euler(0f, time * 48f, 0f));
+                    Graphics.DrawMesh(quad, glowM, ringGlowMat, 0, null, 0, block);
+                }
+
+                if (rank >= 2)
+                {
+                    Material innerMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_RuneRingInner", TM_VfxBlendMode.Post);
+                    if (innerMat != null)
+                    {
+                        Color ic = Color.Lerp(pal.Primary, Color.white, 0.25f);
+                        ic.a = ringAlpha * (rank >= 3 ? 0.92f : 0.72f);
+                        block.SetColor(colId, ic);
+                        Matrix4x4 innerM = Matrix4x4.TRS(handPos + new Vector3(0f, 0.0005f, 0f), Quaternion.Euler(0f, aimDeg, 0f), standScale * 0.84f)
+                                         * Matrix4x4.Rotate(Quaternion.Euler(0f, -time * 72f, 0f));
+                        Graphics.DrawMesh(quad, innerM, innerMat, 0, null, 0, block);
+                    }
                 }
             }
 
@@ -254,19 +280,33 @@ namespace TorannMagic.Visuals
                     }
                 }
 
-                // 2) Subtle Ground Target Reticle (shows landing cell or exact AoE diameter)
-                Material retMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_TargetReticle", TM_VfxBlendMode.Post);
-                if (retMat != null)
+                // 2) Ground Target Reticle (shows landing cell or exact AoE diameter)
+                float retDiam = aoeRadius > 0.5f ? Mathf.Clamp(aoeRadius * 2f, 1.35f, 14f) : 1.18f;
+                Vector3 retPos = new Vector3(dest.x, AltitudeLayer.MoteLow.AltitudeFor() + 0.018f, dest.z);
+                if (gpuSigilMat != null)
                 {
-                    float retDiam = aoeRadius > 0.5f ? Mathf.Clamp(aoeRadius * 2f, 1.35f, 11f) : 1.18f;
-                    Vector3 retPos = new Vector3(dest.x, AltitudeLayer.MoteLow.AltitudeFor() + 0.018f, dest.z);
-                    Color rc = pal.Primary;
-                    rc.a = Mathf.Clamp01((aoeRadius > 0.5f ? 0.30f : 0.38f) * intensity);
-                    block.SetColor(colId, rc);
-                    Graphics.DrawMesh(
-                        quad,
-                        Matrix4x4.TRS(retPos, Quaternion.Euler(0f, time * 20f, 0f), new Vector3(retDiam, 1f, retDiam)),
-                        retMat, 0, null, 0, block);
+                    float retR = retDiam * 0.5f;
+                    var rBlock = TM_WaylithShaderEngine.SharedBlock;
+                    rBlock.Clear();
+                    rBlock.SetVector(TM_WaylithShaderEngine.PropGeom, new Vector4(retPos.x, retPos.z, retR, 0.0f));
+                    rBlock.SetVector(TM_WaylithShaderEngine.PropStyle, new Vector4(TM_WaylithShaderEngine.TierShaderValue, 3.0f, time, rank));
+                    rBlock.SetVector(TM_WaylithShaderEngine.PropPrimary, new Vector4(pal.Primary.r, pal.Primary.g, pal.Primary.b, Mathf.Clamp01((aoeRadius > 0.5f ? 0.52f : 0.62f) * intensity)));
+                    rBlock.SetVector(TM_WaylithShaderEngine.PropGlow, new Vector4(pal.Glow.r, pal.Glow.g, pal.Glow.b, 1.0f));
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(retPos, Quaternion.identity, new Vector3(retDiam * 1.25f, 1f, retDiam * 1.25f)), gpuSigilMat, 0, null, 0, rBlock);
+                }
+                else
+                {
+                    Material retMat = TM_VfxTextureCache.GetMaterial("Vfx/Elements/TMVfx_TargetReticle", TM_VfxBlendMode.Post);
+                    if (retMat != null)
+                    {
+                        Color rc = pal.Primary;
+                        rc.a = Mathf.Clamp01((aoeRadius > 0.5f ? 0.30f : 0.38f) * intensity);
+                        block.SetColor(colId, rc);
+                        Graphics.DrawMesh(
+                            quad,
+                            Matrix4x4.TRS(retPos, Quaternion.Euler(0f, time * 20f, 0f), new Vector3(retDiam, 1f, retDiam)),
+                            retMat, 0, null, 0, block);
+                    }
                 }
             }
 
@@ -301,16 +341,236 @@ namespace TorannMagic.Visuals
         // AUTOMATIC CAST BURST, FLIGHT TRAIL & IMPACT HOOKS
         // =====================================================================
 
-        internal static void NotifyAbilityCast(Verb_UseAbility verb)
+        private static bool HasDedicatedCustomFlyingVfx(Projectile p)
+        {
+            return p is FlyingObject_ShadowBolt
+                || p is FlyingObject_PsionicDash
+                || p is FlyingObject_DragonStrike
+                || p is FlyingObject_ValiantCharge
+                || p is FlyingObject_Whirlwind;
+        }
+
+        private static bool DrawLiveSustainedProjectileField(Projectile p)
+        {
+            Vector3 pos = p.DrawPos;
+            float tOff = (p.thingIDNumber & 127) * 0.17f;
+
+            if (p is Projectile_Blizzard)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 7.2f, TM_GpuZoneMode.SwirlingStormVortex, 0.0f,
+                    new Color(0.52f, 0.88f, 1.00f), new Color(0.90f, 0.98f, 1.00f), 0.94f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is Projectile_LightningCloud)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 4.6f, TM_GpuZoneMode.SwirlingStormVortex, 3.0f,
+                    new Color(0.32f, 0.72f, 1.00f), new Color(0.88f, 0.97f, 1.00f), 0.92f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_EyeOfTheStorm)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 2.85f, TM_GpuZoneMode.SwirlingStormVortex, 3.0f,
+                    new Color(0.28f, 0.76f, 1.00f), new Color(0.92f, 0.98f, 1.00f), 0.96f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_DirtDevil)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 2.55f, TM_GpuZoneMode.SwirlingStormVortex, 1.0f,
+                    new Color(0.82f, 0.64f, 0.36f), new Color(1.00f, 0.86f, 0.56f), 0.90f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_SpiritStorm)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 4.35f, TM_GpuZoneMode.SwirlingStormVortex, 2.0f,
+                    new Color(0.20f, 0.90f, 0.72f), new Color(0.66f, 1.00f, 0.88f), 0.92f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_PsionicStorm || p is FlyingObject_PsiStorm)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 3.75f, TM_GpuZoneMode.SwirlingStormVortex, 2.6f,
+                    new Color(0.74f, 0.24f, 0.98f), new Color(1.00f, 0.56f, 0.96f), 0.92f, underPawns: false, timeOffset: tOff);
+            }
+            if (p.GetType().Name == "FlyingObject_FreezingWinds")
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 1.85f, TM_GpuZoneMode.SwirlingStormVortex, 0.0f,
+                    new Color(0.50f, 0.88f, 1.00f), new Color(0.88f, 0.98f, 1.00f), 0.86f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_SpiritOfLight)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 1.12f, TM_GpuZoneMode.RadiantTotemNode, 1.0f,
+                    new Color(1.00f, 0.86f, 0.42f), new Color(1.00f, 0.97f, 0.82f), 0.92f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is FlyingObject_LivingWall)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 1.45f, TM_GpuZoneMode.RadiantTotemNode, 2.0f,
+                    new Color(0.34f, 0.84f, 0.42f), new Color(0.78f, 0.96f, 0.46f), 0.84f, underPawns: true, timeOffset: tOff);
+            }
+            if (p is FlyingObject_TimeDelay)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 1.18f, TM_GpuZoneMode.ChronoGravityDome, 0.35f,
+                    new Color(0.46f, 0.84f, 0.96f), new Color(0.96f, 0.86f, 0.56f), 0.86f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is Projectile_Attraction)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 4.4f, TM_GpuZoneMode.ChronoGravityDome, -1.0f,
+                    new Color(0.78f, 0.18f, 0.52f), new Color(0.98f, 0.48f, 0.82f), 0.86f, underPawns: true, timeOffset: tOff);
+            }
+            if (p is Projectile_Repulsion || p is Projectile_PsychicShock || p is Projectile_Scorn)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 4.4f, TM_GpuZoneMode.ChronoGravityDome, -2.0f,
+                    new Color(0.84f, 0.24f, 0.44f), new Color(1.00f, 0.58f, 0.72f), 0.86f, underPawns: true, timeOffset: tOff);
+            }
+            if (p is Projectile_FogOfTorment)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 4.2f, TM_GpuZoneMode.BillowingShroudCloud, 3.0f,
+                    new Color(0.30f, 0.86f, 0.46f), new Color(0.72f, 0.38f, 1.00f), 0.92f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is Projectile_Poison)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 2.5f, TM_GpuZoneMode.BillowingShroudCloud, 2.0f,
+                    new Color(0.32f, 0.92f, 0.24f), new Color(0.76f, 1.00f, 0.38f), 0.88f, underPawns: false, timeOffset: tOff);
+            }
+            if (p is Projectile_ArrowStorm)
+            {
+                return TM_GpuSkillVfxDirector.TryDrawImmediateZone(
+                    pos, 3.6f, TM_GpuZoneMode.SwirlingStormVortex, 1.5f,
+                    new Color(0.62f, 0.84f, 0.98f), new Color(0.94f, 0.98f, 1.00f), 0.80f, underPawns: true, timeOffset: tOff);
+            }
+            return false;
+        }
+
+        private static void AutoDiscoverFlyingObjectsAndSustainedFields(Map map)
+        {
+            List<Thing> mapProjs = map?.listerThings?.ThingsInGroup(ThingRequestGroup.Projectile);
+            if (mapProjs == null || mapProjs.Count == 0) return;
+
+            for (int i = 0; i < mapProjs.Count; i++)
+            {
+                if (!(mapProjs[i] is Projectile p) || p.Destroyed || !p.Spawned || p.Position.Fogged(map))
+                    continue;
+
+                // 1. Render continuous GPU storm/cloud/stasis/orb fields for active multi-second projectiles & companions
+                DrawLiveSustainedProjectileField(p);
+
+                // 2. Auto-register custom-Launch FlyingObject_* projectiles that bypassed vanilla Projectile.Launch(8-arg)
+                if (ActiveProjectiles.ContainsKey(p.thingIDNumber) || HasDedicatedCustomFlyingVfx(p))
+                    continue;
+
+                // Stationary/companion FlyingObjects should not draw a directional bullet wake
+                if (p is FlyingObject_SpiritOfLight || p is FlyingObject_LivingWall || p is FlyingObject_TimeDelay
+                    || p is FlyingObject_SpiritStorm || p is FlyingObject_PsionicStorm || p is FlyingObject_PsiStorm
+                    || p is FlyingObject_DirtDevil)
+                    continue;
+
+                Type pt = p.GetType();
+                if (pt.Namespace == null || !pt.Namespace.StartsWith("TorannMagic", StringComparison.Ordinal))
+                    continue;
+                if (!pt.Name.StartsWith("FlyingObject_", StringComparison.Ordinal))
+                    continue;
+
+                Pawn caster = LaserProjectileAccess.GetLauncher(p) as Pawn;
+                TMAbilityDef abil = (p as Projectile_AbilityBase)?.localAbilityDef as TMAbilityDef;
+                TM_VisualPalette pal = ResolveFlyingObjectPalette(p, caster, abil);
+                int rank = caster != null && abil != null ? TM_SchoolVisualProfile.ResolveAbilityRank(caster, abil) : 1;
+
+                if (ActiveProjectiles.Count > 512)
+                    ActiveProjectiles.Clear();
+
+                Vector3 pos = p.DrawPos;
+                ActiveProjectiles[p.thingIDNumber] = new TrackedProjectile
+                {
+                    Proj = p,
+                    Caster = caster,
+                    Ability = abil,
+                    Palette = pal,
+                    Rank = rank,
+                    ImpactScale = (p is FlyingObject_Flight || p is FlyingObject_DemonFlight || p is FlyingObject_Leap || p is FlyingObject_PsionicLeap) ? 1.05f : 0.88f,
+                    Origin = pos,
+                    RollingTail = pos,
+                    FlightInstance = null
+                };
+            }
+        }
+
+        private static TM_VisualPalette ResolveFlyingObjectPalette(Projectile p, Pawn caster, TMAbilityDef abil)
+        {
+            string n = p.GetType().Name;
+            if (n.IndexOf("Ice", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Freezing", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Ice, new Color(0.48f, 0.88f, 1.00f), new Color(0.88f, 0.98f, 1.00f), null, null);
+            if (n.IndexOf("Death", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Shadow, new Color(0.24f, 0.90f, 0.52f), new Color(0.68f, 0.36f, 1.00f), null, null);
+            if (n.IndexOf("Demon", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Fire, new Color(0.96f, 0.28f, 0.18f), new Color(1.00f, 0.68f, 0.26f), null, null);
+            if (n.IndexOf("Lightning", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Storm", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Lightning, new Color(0.30f, 0.74f, 1.00f), new Color(0.88f, 0.97f, 1.00f), null, null);
+            if (n.IndexOf("Light", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Holy, new Color(1.00f, 0.88f, 0.42f), new Color(1.00f, 0.98f, 0.84f), null, null);
+            if (n.IndexOf("SpiritWolves", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Nature, new Color(0.22f, 0.92f, 0.74f), new Color(0.72f, 1.00f, 0.90f), null, null);
+            if (n.IndexOf("Psionic", StringComparison.OrdinalIgnoreCase) >= 0 || n.IndexOf("Psi", StringComparison.OrdinalIgnoreCase) >= 0)
+                return new TM_VisualPalette(TM_VisualSchool.Arcane, new Color(0.72f, 0.26f, 0.98f), new Color(1.00f, 0.62f, 0.98f), null, null);
+            return TM_SchoolVisualProfile.ResolvePalette(caster, abil, p.def);
+        }
+
+        private static void DrawActiveGpuProjectileWakes(Map map)
+        {
+            if (!TM_WaylithShaderEngine.UseGpuShaders)
+                return;
+
+            AutoDiscoverFlyingObjectsAndSustainedFields(map);
+            if (ActiveProjectiles.Count == 0)
+                return;
+
+            StaleProjectileIds.Clear();
+            foreach (var kv in ActiveProjectiles)
+            {
+                TrackedProjectile tp = kv.Value;
+                Projectile p = tp?.Proj;
+                if (p == null || p.Destroyed || !p.Spawned)
+                {
+                    StaleProjectileIds.Add(kv.Key);
+                    continue;
+                }
+                if (p.Map != map || p.Position.Fogged(map))
+                    continue;
+
+                Vector3 head = p.DrawPos;
+                Vector3 toHead = head - tp.RollingTail;
+                toHead.y = 0f;
+                float maxTrailLen = 3.2f * TM_SchoolVisualProfile.RankScaleFactor(tp.Rank);
+                if (toHead.magnitude > maxTrailLen)
+                    tp.RollingTail = head - toHead.normalized * maxTrailLen;
+                else if (Find.TickManager != null && !Find.TickManager.Paused)
+                    tp.RollingTail = Vector3.Lerp(tp.RollingTail, head, 0.06f);
+
+                float wScale = 0.72f * TM_SchoolVisualProfile.RankScaleFactor(tp.Rank);
+                TM_GpuSkillVfxDirector.TryDrawImmediateWake(tp.RollingTail, head, wScale, tp.Palette.Primary, tp.Palette.Glow, p.thingIDNumber);
+            }
+
+            for (int i = 0; i < StaleProjectileIds.Count; i++)
+                ActiveProjectiles.Remove(StaleProjectileIds[i]);
+        }
+
+        internal static void NotifyAbilityCast(Verb verb)
         {
             if (Current.ProgramState != ProgramState.Playing) return;
-            Pawn caster = verb?.CasterPawn;
-            if (caster?.Spawned != true || caster.Map == null) return;
-            if (!(verb.Ability?.Def is TMAbilityDef tmDef)) return;
+            if (!TryExtractRWoMAbility(verb, out Pawn caster, out TMAbilityDef tmDef)) return;
+            if (caster?.Spawned != true || caster.Map == null || tmDef == null) return;
 
+            LocalTargetInfo target = verb.CurrentTarget;
             int rank = TM_SchoolVisualProfile.ResolveAbilityRank(caster, tmDef);
             TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(caster, tmDef, verb.verbProps?.defaultProjectile);
             TM_VfxPlayer.PlayAt(caster.Map, "TM_Vfx_CastBurst", caster.DrawPos, pal.Primary, pal.Glow, rank, scale: 0.78f);
+            TM_GpuSkillVfxDirector.NotifyAbilityActivated(caster, tmDef, target);
         }
 
         internal static void NotifyProjectileLaunched(Projectile proj, Thing launcher, Vector3 origin, LocalTargetInfo intendedTarget)
@@ -319,14 +579,14 @@ namespace TorannMagic.Visuals
             if (!(launcher is Pawn caster)) return;
 
             TMAbilityDef tmDef = (proj as Projectile_AbilityBase)?.localAbilityDef as TMAbilityDef;
-            bool isRWoMProj = tmDef != null || (proj.GetType().Namespace != null && proj.GetType().Namespace.StartsWith("TorannMagic", StringComparison.Ordinal));
+            bool isRWoMProj = tmDef != null
+                || (proj.GetType().Namespace != null && proj.GetType().Namespace.StartsWith("TorannMagic", StringComparison.Ordinal))
+                || (proj.def?.defName?.StartsWith("TM_", StringComparison.Ordinal) == true);
             if (!isRWoMProj) return;
 
-            // Skip invisible utility/logic carrier projectiles
-            string pName = proj.def?.defName ?? string.Empty;
-            if (proj.def?.graphicData?.texPath != null &&
-                proj.def.graphicData.texPath.IndexOf("invis", StringComparison.OrdinalIgnoreCase) >= 0 &&
-                (proj.def.projectile?.explosionRadius ?? 0f) <= 0.1f)
+            // Skip invisible utility/logic carrier projectiles (e.g. Projectile_RaiseUndead, Projectile_HealingCircle)
+            // — those instant area controllers get their dedicated spell signature via NotifyAbilityActivated!
+            if (!TM_GpuSkillVfxDirector.IsVisibleTravelingProjectile(proj.def))
             {
                 return;
             }
@@ -359,11 +619,14 @@ namespace TorannMagic.Visuals
 
             ActiveProjectiles[proj.thingIDNumber] = new TrackedProjectile
             {
+                Proj = proj,
                 Caster = caster,
                 Ability = tmDef,
                 Palette = pal,
                 Rank = rank,
                 ImpactScale = impScale,
+                Origin = origin,
+                RollingTail = origin,
                 FlightInstance = flightInst
             };
         }
@@ -380,6 +643,12 @@ namespace TorannMagic.Visuals
 
             if (Current.ProgramState == ProgramState.Playing && proj.Spawned && proj.Map != null)
             {
+                Vector3 flightVec = proj.DrawPos - tracked.Origin;
+                flightVec.y = 0f;
+                float flightAngleDeg = flightVec.sqrMagnitude > 0.01f
+                    ? Mathf.Atan2(flightVec.x, flightVec.z) * Mathf.Rad2Deg
+                    : 0f;
+
                 TM_VfxPlayer.PlayAt(
                     proj.Map,
                     tracked.Palette.ImpactVfxDefName,
@@ -387,18 +656,169 @@ namespace TorannMagic.Visuals
                     tracked.Palette.Primary,
                     tracked.Palette.Glow,
                     tracked.Rank,
-                    scale: tracked.ImpactScale);
+                    scale: tracked.ImpactScale,
+                    directionDeg: flightAngleDeg);
+                TM_GpuSkillVfxDirector.NotifyProjectileImpact(
+                    proj.Map,
+                    proj.DrawPos,
+                    tracked.Palette,
+                    tracked.Rank,
+                    tracked.ImpactScale,
+                    tracked.Ability,
+                    proj.def,
+                    flightAngleDeg,
+                    proj.thingIDNumber);
             }
         }
     }
 
-    [HarmonyPatch(typeof(Verb_UseAbility), "TryCastShot")]
-    internal static class Patch_VerbUseAbility_TryCastShot_Vfx
+    /// <summary>
+    /// Hooks Pawn.Notify_UsedVerb so EVERY ability verb subclass — including Verb_UseAbility_TrueBurst
+    /// (Lightning Bolt, Kure's Thunderbolt / Black Thunder), Verb_WeatherMage (Fertile Rain), Verb_SB (Wave of Fear),
+    /// RimWorld.Verb_CastAbility (vanilla-bridged abilities), and custom Verb_* overrides — triggers GPU cast VFX!
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Notify_UsedVerb))]
+    internal static class Patch_Pawn_NotifyUsedVerb_Vfx
     {
-        private static void Postfix(Verb_UseAbility __instance, bool __result)
+        private static void Postfix(Verb verb)
         {
-            if (__result)
-                TM_WarmupAndProjectileVfx.NotifyAbilityCast(__instance);
+            if (verb is Verb_UseAbility || verb is RimWorld.Verb_CastAbility)
+                TM_WarmupAndProjectileVfx.NotifyAbilityCast(verb);
+        }
+    }
+
+    /// <summary>
+    /// Upgrades JecsLite Projectile_AbilityLaser beams (Laser_LightningBolt "Удар молнии",
+    /// Kure's Laser_Thunderbolt / Laser_BlackThunder "Молния", Laser_FrostRay, Laser_EyeOfTheStorm)
+    /// to render high-voltage jagged forked GPU lightning / plasma beams and target sky-thunderbolt impacts!
+    /// </summary>
+    internal static class LaserProjectileAccess
+    {
+        private static readonly AccessTools.FieldRef<Projectile, Thing> LauncherRef =
+            AccessTools.FieldRefAccess<Projectile, Thing>("launcher");
+        private static readonly AccessTools.FieldRef<Projectile, Vector3> OriginRef =
+            AccessTools.FieldRefAccess<Projectile, Vector3>("origin");
+        private static readonly AccessTools.FieldRef<Projectile, Vector3> DestRef =
+            AccessTools.FieldRefAccess<Projectile, Vector3>("destination");
+        private static readonly AccessTools.FieldRef<Projectile_AbilityLaser, bool> HasFiredRef =
+            AccessTools.FieldRefAccess<Projectile_AbilityLaser, bool>("hasFired");
+
+        public static Thing GetLauncher(Projectile p) => LauncherRef(p);
+        public static Vector3 GetOrigin(Projectile p) => OriginRef(p);
+        public static Vector3 GetDest(Projectile p) => DestRef(p);
+        public static bool GetHasFired(Projectile_AbilityLaser p) => HasFiredRef(p);
+    }
+
+    [HarmonyPatch(typeof(Projectile_AbilityLaser), "DrawAt")]
+    internal static class Patch_ProjectileAbilityLaser_DrawAt_Vfx
+    {
+        private static bool Prefix(Projectile_AbilityLaser __instance)
+        {
+            if (!TM_WaylithShaderEngine.UseGpuShaders || __instance == null || !__instance.Spawned || __instance.Map == null)
+                return true;
+
+            Thing launcher = LaserProjectileAccess.GetLauncher(__instance);
+            Pawn caster = launcher as Pawn;
+            TMAbilityDef abil = __instance.localAbilityDef as TMAbilityDef;
+            TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(caster, abil, __instance.def);
+            TM_SpellVisualSignature sig = TM_GpuSkillVfxDirector.ResolveSpellSignature(abil, __instance.def, pal, isProjectileHit: false);
+            int rank = caster != null ? TM_SchoolVisualProfile.ResolveAbilityRank(caster, abil) : 1;
+
+            Vector3 start = (caster != null && caster.Spawned && caster.Map == __instance.Map)
+                ? caster.DrawPos
+                : LaserProjectileAccess.GetOrigin(__instance);
+            Vector3 end = (__instance.hitThing != null && __instance.hitThing.Spawned && __instance.hitThing.Map == __instance.Map)
+                ? __instance.hitThing.DrawPos
+                : LaserProjectileAccess.GetDest(__instance);
+
+            bool hasFired = LaserProjectileAccess.GetHasFired(__instance);
+            int totalPost = Mathf.Max(1, __instance.postFiringDuration);
+            int postTick = Mathf.Max(0, __instance.tickCounter - __instance.preFiringDuration);
+            float postFrac = hasFired ? Mathf.Clamp01((float)postTick / totalPost) : 0f;
+
+            bool isLightning = pal.School == TM_VisualSchool.Lightning
+                || sig.Mode == TM_GpuImpactMode.HighVoltageLichtenberg
+                || (__instance.def?.defName?.IndexOf("Lightning", StringComparison.OrdinalIgnoreCase) >= 0)
+                || (__instance.def?.defName?.IndexOf("Thunder", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            float width = hasFired
+                ? ((isLightning ? 1.04f : 0.88f) * (1f - 0.35f * postFrac))
+                : (isLightning ? 0.38f : 0.34f);
+            float rel = (hasFired && postFrac > 0.68f) ? ((postFrac - 0.68f) / 0.32f) * 0.23f : -1f;
+
+            if (TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                start,
+                end,
+                Mathf.Max(0.18f, __instance.tickCounter / 60f),
+                rel,
+                width,
+                skyPillar: false,
+                school: isLightning ? TM_VisualSchool.Lightning : pal.School,
+                rank: rank,
+                primary: sig.Primary,
+                glow: sig.Glow,
+                seedId: __instance.thingIDNumber,
+                explicitMode: isLightning ? 3f : 0f))
+            {
+                return false; // Suppress flat legacy stretched texture!
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(Projectile_AbilityLaser), nameof(Projectile_AbilityLaser.Impact_Override))]
+    internal static class Patch_ProjectileAbilityLaser_Impact_Vfx
+    {
+        private static void Postfix(Projectile_AbilityLaser __instance, Thing hitThing)
+        {
+            if (!TM_WaylithShaderEngine.UseGpuShaders || __instance == null || __instance.Map == null)
+                return;
+
+            Thing launcher = LaserProjectileAccess.GetLauncher(__instance);
+            Pawn caster = launcher as Pawn;
+            TMAbilityDef abil = __instance.localAbilityDef as TMAbilityDef;
+            TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(caster, abil, __instance.def);
+            TM_SpellVisualSignature sig = TM_GpuSkillVfxDirector.ResolveSpellSignature(abil, __instance.def, pal, isProjectileHit: true);
+            int rank = caster != null ? TM_SchoolVisualProfile.ResolveAbilityRank(caster, abil) : 1;
+
+            Vector3 start = (caster != null && caster.Spawned && caster.Map == __instance.Map)
+                ? caster.DrawPos
+                : LaserProjectileAccess.GetOrigin(__instance);
+            Vector3 targetPos = (hitThing != null && hitThing.Spawned && hitThing.Map == __instance.Map)
+                ? hitThing.DrawPos
+                : LaserProjectileAccess.GetDest(__instance);
+
+            string defTag = ((abil?.defName ?? "") + " " + (__instance.def?.defName ?? "")).ToLowerInvariant();
+            bool isLightning = pal.School == TM_VisualSchool.Lightning
+                || sig.Mode == TM_GpuImpactMode.HighVoltageLichtenberg
+                || defTag.Contains("lightning")
+                || defTag.Contains("thunder");
+
+            if (isLightning)
+            {
+                // TM_LightningBolt ("Удар молнии") & TM_BlackThunder crash an additional massive overhead sky thunderbolt!
+                // TM_Thunderbolt ("Молния") fires a searing forked caster-to-target lightning bolt + radial Lichtenberg crater!
+                bool skyStrike = defTag.Contains("lightningbolt") || defTag.Contains("blackthunder") || defTag.Contains("thundaga");
+                TM_GpuSkillVfxDirector.SpawnLightningDischarge(
+                    __instance.Map,
+                    start,
+                    targetPos,
+                    rank,
+                    sig.Primary,
+                    sig.Glow,
+                    includeSkyThunderbolt: skyStrike,
+                    includeCasterArc: false, // Live beam is already drawn every frame by Patch_ProjectileAbilityLaser_DrawAt_Vfx!
+                    craterRadius: skyStrike ? 2.35f : 1.85f,
+                    trackCaster: caster,
+                    trackTarget: hitThing);
+            }
+            else
+            {
+                Vector3 dir = targetPos - start;
+                float angleDeg = dir.sqrMagnitude > 0.01f ? Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg : 0f;
+                TM_GpuSkillVfxDirector.NotifyProjectileImpact(
+                    __instance.Map, targetPos, pal, rank, 1.15f, abil, __instance.def, angleDeg, __instance.thingIDNumber);
+            }
         }
     }
 

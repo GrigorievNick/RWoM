@@ -126,4 +126,8 @@
   <TM_AetherSuppressor_InspectOffline>禁魔穹顶已离线（未通电）</TM_AetherSuppressor_InspectOffline>
   <TM_AetherSuppressor_InspectActive>禁魔真空穹顶激活（半径 {0}）· 每步抽取 {1} 以太</TM_AetherSuppressor_InspectActive>
   <TM_AetherTurret_Inspect>光束供能：{0} · 加压缓冲：{1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>建造以太墙体与设施时自动显示魔力流层</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>在放置以太墙壁、管道与设施时自动显示半透明魔力流预览。您仍可在建造过程中随时通过右下角魔力流图标、快捷键或右上角图例面板上的【隐藏魔力流】按钮将其关闭或重新开启。</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>隐藏流层</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>显示魔力流层</TM_AetherBuild_ShowFlow>
 </LanguageData>

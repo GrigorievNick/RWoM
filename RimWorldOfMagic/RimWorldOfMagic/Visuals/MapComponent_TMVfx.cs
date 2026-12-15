@@ -86,10 +86,15 @@ namespace TorannMagic.Visuals
     /// Per-map declarative VFX timeline & dual-pass (Lit -> Post -> Add) renderer.
     /// Runs strictly on the main thread inside MapComponentUpdate; never touches Verse.Rand.
     /// </summary>
-    public class MapComponent_TMVfx : MapComponent
+    public class MapComponent_TMVfx : MapComponent, IDisposable
     {
         private const int MaxActiveInstances = 96;
         private const int MaxParticlesPerInstance = 40;
+
+        public void Dispose()
+        {
+            TM_GpuSkillVfxDirector.ClearMapResources(map);
+        }
 
         private struct DrawCall
         {
@@ -188,7 +193,7 @@ namespace TorannMagic.Visuals
                     continue;
                 }
 
-                if (!inst.Position.ToIntVec3().Fogged(map))
+                if (!inst.Position.ToIntVec3().Fogged(map) && !ShouldDeferToGpuShader(inst.Def))
                     EvaluateAndCollectDraws(inst, dt, intensity);
             }
 
@@ -196,11 +201,32 @@ namespace TorannMagic.Visuals
             FlushBucket(bucketPost);
             FlushBucket(bucketAdd);
 
-            // 2. Draw [VFX-2] Warmup Circles/Telegraphs & [VFX-3] Ground/Avatar layers
+            // 2. Step & render native Waylith GLSL 450 GPU VFX (Enhanced & Ultra tiers)
+            TM_GpuSkillVfxDirector.StepAndDraw(map, dt, intensity);
+
+            // 3. Draw [VFX-2] Warmup Circles/Telegraphs/Wakes & [VFX-3] Ground/Avatar layers
             TM_VfxPlayer.OnDrawMapExtras?.Invoke(map);
 
             // 3. Periodic idle texture cache eviction (180s)
             TM_VfxTextureCache.SweepIdleTextures(180f);
+        }
+
+        private static bool ShouldDeferToGpuShader(TM_VfxDef def)
+        {
+            if (def == null || !TM_WaylithShaderEngine.UseGpuShaders)
+                return false;
+            // Only suppress built-in sprite bursts/flights when Waylith GPU shaders are compiled & active
+            if (TM_WaylithShaderEngine.PlumeEruptionMat == null)
+                return false;
+            string n = def.defName;
+            return n == "TM_Vfx_CastBurst"
+                || n == "TM_Vfx_SpellImpact"
+                || n == "TM_Vfx_LightningImpact"
+                || n == "TM_Vfx_HolyPulse"
+                || n == "TM_Vfx_ReactionPop"
+                || n == "TM_Vfx_BoltFlight"
+                || n == "TM_Vfx_ShardFlight"
+                || n == "TM_Vfx_LightningFlight";
         }
 
         private void EvaluateAndCollectDraws(TM_VfxInstance inst, float dt, float intensity)

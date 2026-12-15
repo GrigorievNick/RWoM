@@ -119,6 +119,14 @@ namespace TorannMagic
                 SoundDef exp = TorannMagicDefOf.TM_FireBombSD;
                 GenExplosion.DoExplosion(this.strikeLoc, this.map, (Rand.Range(.8f, 1.2f) * this.averageRadius), this.damageType, instigator, this.damageAmount, -1f, exp, null, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, false);
                 Vector3 loc = this.strikeLoc.ToVector3Shifted();
+                if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                {
+                    Visuals.TM_GpuSkillVfxDirector.SpawnLightningDischarge(
+                        this.map, loc, loc, 2,
+                        new Color(0.28f, 0.72f, 1.00f), new Color(0.88f, 0.98f, 1.00f),
+                        includeSkyThunderbolt: true, includeCasterArc: false,
+                        craterRadius: Mathf.Max(1.65f, this.averageRadius));
+                }
                 for (int i = 0; i < 4; i++)
                 {
                     FleckMaker.ThrowSmoke(loc, this.map, 1.3f);
@@ -134,6 +142,8 @@ namespace TorannMagic
 
         public override void WeatherEventDraw()
         {
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                return;
             Graphics.DrawMesh(this.boltMesh, this.strikeLoc.ToVector3ShiftedWithAltitude(AltitudeLayer.Weather), Quaternion.identity, FadedMaterialPool.FadedVersionOf(weatherMeshMat, this.LightningBrightness), 0);
         }
 

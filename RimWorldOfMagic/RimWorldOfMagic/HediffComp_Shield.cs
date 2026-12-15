@@ -141,6 +141,15 @@ namespace TorannMagic
             {
                 float num = Mathf.Lerp(1.2f, 1.55f, magnitude);
                 Vector3 vector = shieldedPawn.Drawer.DrawPos;
+                if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateShieldDome(
+                    vector,
+                    Mathf.Lerp(1.55f, 1.95f, magnitude),
+                    new Color(0.32f, 0.78f, 1.00f),
+                    new Color(0.76f, 0.95f, 1.00f),
+                    alpha: 0.72f))
+                {
+                    return;
+                }
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
                 float angle = (float)Rand.Range(0, 360);
                 Vector3 s = new Vector3(3f, 3f, 3f);

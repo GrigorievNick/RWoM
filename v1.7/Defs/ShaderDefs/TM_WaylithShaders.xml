@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ====================================================================
+       RWoM 1.7 Native Waylith GLSL 450 Shader Definitions
+       Loaded only in RimWorld 1.7 via LoadFolders.xml (v1.7/Defs & v1.7/Shaders).
+       ==================================================================== -->
+
+  <ShaderDef>
+    <defName>TM_Shader_GroundSanctuary</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_ArcaneSigil.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>2902</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_ArcaneSigil</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_ArcaneSigil.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3108</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_ProjectileWake</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_ProjectileWake.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3152</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_EnergyBeam</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_EnergyBeam.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3154</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_MartialArc</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_MartialArc.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3156</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_PlumeEruption</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_PlumeEruption.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3158</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_Ejecta</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_Ejecta.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_Ejecta.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3164</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_AetherField</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_AetherField.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3612</renderQueue>
+      <textureWrapOverrides>
+        <li>
+          <key>_FieldTex</key>
+          <value>Clamp</value>
+        </li>
+        <li>
+          <key>_ImpurityTex</key>
+          <value>Clamp</value>
+        </li>
+      </textureWrapOverrides>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_AetherStream</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_AetherStream.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3626</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+  <ShaderDef>
+    <defName>TM_Shader_WorldAetherStream</defName>
+    <shaderProgram>
+      <vertexShaderFileName>TM_WorldSpace.vert.glsl</vertexShaderFileName>
+      <fragmentShaderFileName>TM_AetherStream.frag.glsl</fragmentShaderFileName>
+      <useTexture>false</useTexture>
+      <flipTextureST>false</flipTextureST>
+      <transparent>true</transparent>
+      <depthTest>true</depthTest>
+      <depthWrite>false</depthWrite>
+      <cullMode>None</cullMode>
+      <blendMode>Alpha</blendMode>
+      <renderQueue>3902</renderQueue>
+    </shaderProgram>
+  </ShaderDef>
+
+</Defs>

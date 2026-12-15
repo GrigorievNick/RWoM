@@ -269,6 +269,24 @@ namespace TorannMagic.Visuals
             Vector3 pos = pawn.DrawPos;
             pos.y = AltitudeLayer.MoteLow.AltitudeFor();
 
+            if (TM_WaylithShaderEngine.UseGpuShaders)
+            {
+                Material gpuAuraMat = TM_WaylithShaderEngine.GroundSanctuaryMat;
+                if (gpuAuraMat != null)
+                {
+                    float r = diameter * 0.52f;
+                    Vector3 gPos = new Vector3(pos.x, AltitudeLayer.Terrain.AltitudeFor() + 0.014f, pos.z);
+                    var sBlock = TM_WaylithShaderEngine.SharedBlock;
+                    sBlock.Clear();
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropGeom, new Vector4(pos.x, pos.z, r, 0f));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropStyle, new Vector4(TM_WaylithShaderEngine.TierShaderValue, 2.0f, Time.realtimeSinceStartup + (pawn.thingIDNumber % 97) * 0.37f, 0f));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropPrimary, new Vector4(baseColor.r, baseColor.g, baseColor.b, Mathf.Clamp01(alpha * 1.45f)));
+                    sBlock.SetVector(TM_WaylithShaderEngine.PropGlow, new Vector4(baseColor.r, baseColor.g, baseColor.b, 1f));
+                    Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(gPos, Quaternion.identity, new Vector3(r * 2.45f, 1f, r * 2.45f)), gpuAuraMat, 0, null, 0, sBlock);
+                    return;
+                }
+            }
+
             AuraAssets.PropBlock.SetColor(AuraAssets.ColorId, new Color(baseColor.r, baseColor.g, baseColor.b, alpha));
             var matrix = Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(diameter, 1f, diameter));
             Graphics.DrawMesh(MeshPool.plane10, matrix, AuraAssets.AuraMat, 0, null, 0, AuraAssets.PropBlock);

@@ -149,8 +149,28 @@ namespace TorannMagic.GrimoireEditing
             var rollback=new GrimoireSkillRollback(Pawn,comp,data);
             try
             {
-            if (magic != null) { magic.learned = Learned; magic.level = Learned ? Tier : 0; magic.autocast = Learned && Autocast; }
-            else { might.learned = Learned; might.level = Learned ? Tier : 0; might.autocast = Learned && Autocast; }
+            if (magic != null)
+            {
+                magic.learned = Learned;
+                magic.level = Learned ? Tier : 0;
+                magic.autocast = Learned && Autocast;
+                if (Learned && Autocast && current is TMAbilityDef tmCur && TMDefs.TM_AutocastDefaults.CanConfigureAutocast(tmCur)
+                    && !AutoCast.AutocastPolicy.HasPlayerToggle(tmCur, magic.autocasting))
+                {
+                    magic.autocasting = TMDefs.TM_AutocastDefaults.For(tmCur, false).CopyForOwner();
+                }
+            }
+            else
+            {
+                might.learned = Learned;
+                might.level = Learned ? Tier : 0;
+                might.autocast = Learned && Autocast;
+                if (Learned && Autocast && current is TMAbilityDef tmCur && TMDefs.TM_AutocastDefaults.CanConfigureAutocast(tmCur)
+                    && !AutoCast.AutocastPolicy.HasPlayerToggle(tmCur, might.autocasting))
+                {
+                    might.autocasting = TMDefs.TM_AutocastDefaults.For(tmCur, true).CopyForOwner();
+                }
+            }
             // Explicit editing supersedes the legacy duplicate's saved union.
             // Otherwise restoration would undo forgetting or lowering a tier.
             foreach(var alias in sharedAliases){alias.learned=false;alias.level=0;alias.autocast=false;}

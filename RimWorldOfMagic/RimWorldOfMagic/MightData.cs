@@ -56,7 +56,13 @@ namespace TorannMagic
                         {
                             MightPower owner = new MightPower(power.abilityDefs)
                             { maxLevel = power.maxLevel, learnCost = power.learnCost, costToLevel = power.costToLevel };
-                            if (power.autocasting != null) owner.autocasting = power.autocasting;
+                            if (power.autocasting != null)
+                            {
+                                owner.autocasting = TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(
+                                    power.abilityDefs[0] as TMAbilityDef,
+                                    power.autocasting,
+                                    mightUser: true);
+                            }
                             owners.Add(owner);
                         }
                     }

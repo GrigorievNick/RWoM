@@ -129,7 +129,18 @@ namespace TorannMagic
                         Mesh mesh = RandomBoltMesh(range);
                         strikeMeshes.Add(mesh);
                         lastStrikeTick = Find.TickManager.TicksGame;
-                        DrawBolt(mesh, TM_MatPool.standardLightning, origin, angle, GetFadedBrightness);
+                        Visuals.TM_GpuSkillVfxDirector.SpawnLightningDischarge(
+                            this.Map,
+                            origin.ToVector3Shifted(),
+                            strikePos.ToVector3Shifted(),
+                            Mathf.Clamp(pwrVal, 0, 3),
+                            new Color(0.28f, 0.72f, 1.00f),
+                            new Color(0.86f, 0.97f, 1.00f),
+                            includeSkyThunderbolt: false,
+                            includeCasterArc: true,
+                            craterRadius: 1.85f);
+                        if (!Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                            DrawBolt(mesh, TM_MatPool.standardLightning, origin, angle, GetFadedBrightness);
                         DamageCell(strikePos, this.launcher);
                         GenExplosion.DoExplosion(strikePos, this.Map, 2f, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, Mathf.RoundToInt(Rand.Range(3 + pwrVal, 6 + pwrVal) * arcaneDmg), 1.2f, null);
                         newStrikeLocs.Add(strikePos);

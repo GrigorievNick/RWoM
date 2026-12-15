@@ -76,6 +76,23 @@ namespace TorannMagic
         {
             if (this.meshStart != default(Vector3))
             {
+                if (Visuals.TM_WaylithShaderEngine.UseGpuShaders
+                    && Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                        this.meshStart,
+                        this.meshEnd,
+                        Mathf.Max(0.18f, this.age / 60f),
+                        this.MeshBrightness < 0.35f ? (1f - this.MeshBrightness / 0.35f) * 0.22f : -1f,
+                        0.64f,
+                        skyPillar: false,
+                        Visuals.TM_VisualSchool.Lightning,
+                        rank: 1,
+                        new Color(0.28f, 0.72f, 1.00f),
+                        new Color(0.88f, 0.98f, 1.00f),
+                        (int)(this.meshStart.x * 37f + this.meshEnd.z * 91f),
+                        explicitMode: 3f))
+                {
+                    return;
+                }
                 Graphics.DrawMesh(this.boltMesh, this.meshStart, Quaternion.Euler(0f, this.angle, 0f), FadedMaterialPool.FadedVersionOf(this.meshMat, this.MeshBrightness), 0);
             }
             else

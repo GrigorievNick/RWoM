@@ -1439,7 +1439,20 @@ internal static class AetherFlowTests
         beltComp.ConfigureForTestingOrRaider(AetherCrucibleFuelMode.Pure, 1.5f);
         Check.Equal(true, beltComp.WearerEligibleNonMage, "Non-gifted soldier eligible for Modular Aether Belt");
         Check.Equal(true, belt.CheckPreAbsorbDamage(new DamageInfo(bulletDmgDef, 25f)), "Pure Aether Belt absorbs incoming bullet while allowing wearer to shoot");
-        Check.Equal(true, beltComp.ShieldEnergy < 1.10f, "Absorbing 25 damage drains Pure Belt shield energy");
+        float energyAfterHit = beltComp.ShieldEnergy;
+        Check.Equal(true, energyAfterHit < 1.10f, "Absorbing 25 damage drains Pure Belt shield energy");
+        beltComp.CompTick();
+        Check.Equal(true, Mathf.Abs(beltComp.ShieldEnergy - energyAfterHit) < 0.0001f,
+            "Pure Aether Belt pauses shield regeneration during post-hit recharge delay under active gunfire");
+
+        // Verify Anomaly Horax Cultists never receive random Modular Aether Belts
+        var cultistPawn = PawnWithComps(false, false).pawn;
+        cultistPawn.kindDef = new PawnKindDef { defName = "Horaxian_Cultist", isFighter = true, combatPower = 90f };
+        cultistPawn.apparel = new Pawn_ApparelTracker(cultistPawn);
+        Faction cultFac = new Faction { def = new FactionDef { defName = "HoraxCult", techLevel = TechLevel.Industrial }, loadID = 99 };
+        Set(cultistPawn, "factionInt", cultFac);
+        AetherRaiderCombatAI.TryEquipGeneratedNonMageRaider(cultistPawn);
+        Check.Equal(0, cultistPawn.apparel.WornApparelCount, "Horax Cultist is excluded from random Modular Aether Belt spawns");
 
         // Switch belt to Void Inquisitor mode and shoot an unsilenced mage!
         var (freshEnemyMage, freshEnemyMagic, _) = PawnWithComps(true, false);

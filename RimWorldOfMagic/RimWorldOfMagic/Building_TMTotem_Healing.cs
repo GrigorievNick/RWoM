@@ -43,6 +43,14 @@ namespace TorannMagic
                     Vector3 totemPos = this.DrawPos;
                     totemPos.z += 1.3f;
                     TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Healing_Small, totemPos, this.Map, 1.5f, .6f, .1f, 1f, 0, 0, 0, 0);
+                    Visuals.TM_GpuSkillVfxDirector.SpawnBeam(
+                        this.Map, this.DrawPos, target.DrawPos, 0.42f, 0.44f, Visuals.TM_VisualSchool.Nature, 1,
+                        new Color(0.26f, 0.94f, 0.56f), new Color(0.88f, 1.00f, 0.58f),
+                        trackStart: this, trackEnd: target, soulTether: true);
+                    Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                        this.Map, target.DrawPos, 1.15f, 0.78f, Visuals.TM_VisualSchool.Nature,
+                        new Color(0.26f, 0.94f, 0.56f), new Color(0.88f, 1.00f, 0.58f),
+                        alphaScale: 0.92f, impactMode: Visuals.TM_GpuImpactMode.RadiantLotusBloom, symmetry: 6f, twist: 1.0f);
                     for (int i = 0; i < 2; i++)
                     {
                         Vector3 pos = target.DrawPos;

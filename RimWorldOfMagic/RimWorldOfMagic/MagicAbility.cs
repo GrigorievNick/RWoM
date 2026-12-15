@@ -265,6 +265,7 @@ namespace TorannMagic
                     AetherFlow.MapComponent_AetherFlow.For(body.Map)?.RecordSpellCastRipple(
                         body, castTarget.IsValid ? castTarget.Cell : body.Position, aetherRippleCost, this.magicDef);
                     AetherFlow.AetherTacticalCombatUtility.NotifyMageSpellCastInPocket(body, this.magicDef);
+                    Visuals.TM_GpuSkillVfxDirector.NotifyAbilityActivated(body, this.magicDef, castTarget);
                 }
                 if(magicDef.chainedAbility != null)
                 {

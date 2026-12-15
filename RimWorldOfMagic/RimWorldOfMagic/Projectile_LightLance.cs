@@ -110,8 +110,8 @@ namespace TorannMagic
                 soundRequested = true;
                 LongEventHandler.ExecuteWhenFinished(delegate
                 {
-                    if (Spawned && TicksLeft > 0 && sustainer == null)
-                        this.sustainer = SoundDef.Named("OrbitalBeam").TrySpawnSustainer(SoundInfo.InMap(new TargetInfo(Position, Map), MaintenanceType.PerTick));
+                    if (Spawned && !Destroyed && Map != null && TicksLeft > 0 && sustainer == null)
+                        this.sustainer = Utils.TM_SustainerUtility.TrySpawnBeamSustainer("OrbitalBeam", new TargetInfo(Position, Map));
                 });
             }
         }
@@ -128,17 +128,7 @@ namespace TorannMagic
             }
             RestoreGeometry();
             CheckSpawnSustainer();
-
-            if (this.sustainer != null)
-            {
-                this.sustainer.info.volumeFactor = 1;
-                this.sustainer.Maintain();
-                if (this.TicksLeft <= 0)
-                {
-                    this.sustainer.End();
-                    this.sustainer = null;
-                }
-            }
+            Utils.TM_SustainerUtility.MaintainOrEnd(ref this.sustainer, 1f, this.TicksLeft <= 0);
         }
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
@@ -152,6 +142,22 @@ namespace TorannMagic
 
         public void DrawLance(IntVec3 launcherPos)
         {           
+            if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateBeam(
+                drawPosStart,
+                drawPosEnd,
+                this.age / 60f,
+                this.age > (this.burnTime * 0.835f) ? ((this.age - this.burnTime * 0.835f) / 60f) : -1f,
+                Mathf.Max(0.45f, this.radius * 0.65f),
+                skyPillar: false,
+                Visuals.TM_VisualSchool.Holy,
+                rank: 2,
+                new Color(1.00f, 0.90f, 0.42f),
+                new Color(1.00f, 0.98f, 0.82f),
+                this.thingIDNumber))
+            {
+                return;
+            }
+
             float lanceWidth = this.radius;                                                              //
             if(this.age < (this.burnTime * .165f))
             {
@@ -193,8 +199,7 @@ namespace TorannMagic
             bool flag = this.age <= this.burnTime;
             if (!flag)
             {
-                sustainer?.End();
-                sustainer = null;
+                Utils.TM_SustainerUtility.EndSafely(ref this.sustainer);
                 base.Destroy(mode);
             }
         }        

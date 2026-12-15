@@ -297,7 +297,11 @@ namespace TorannMagic.Visuals
                             ApplyReactionDirectDamage(near, new DamageInfo(DamageDefOf.Burn, arcDmg, 0.30f, -1f, caster));
                             near.stances?.stunner?.StunFor(45, caster, addBattleLog: false, showMote: false);
                             if (Current.ProgramState == ProgramState.Playing)
+                            {
                                 TM_VfxPlayer.PlayAt(map, "TM_Vfx_LightningImpact", near.DrawPos, cPrimary, cGlow, rank: 1, scale: 0.62f);
+                                TM_GpuSkillVfxDirector.SpawnBeam(map, pos, near.DrawPos, 0.28f, 0.55f, TM_VisualSchool.Lightning, 1, cPrimary, cGlow);
+                                TM_GpuSkillVfxDirector.SpawnPlume(map, near.DrawPos, 0.95f, 0.45f, TM_VisualSchool.Lightning, cPrimary, cGlow);
+                            }
                         }
                     }
                     break;
@@ -348,6 +352,16 @@ namespace TorannMagic.Visuals
             if (map != null && Current.ProgramState == ProgramState.Playing)
             {
                 TM_VfxPlayer.PlayAt(map, "TM_Vfx_ReactionPop", pos, cPrimary, cGlow, rank: 1, scale: 0.78f);
+                TM_VisualSchool rxSchool = reaction switch
+                {
+                    TM_ReactionKind.Conduct => TM_VisualSchool.Lightning,
+                    TM_ReactionKind.Eclipse => TM_VisualSchool.Holy,
+                    TM_ReactionKind.CrimsonShatter => TM_VisualSchool.Blood,
+                    TM_ReactionKind.Wildfire => TM_VisualSchool.Fire,
+                    _ => TM_VisualSchool.Ice
+                };
+                TM_GpuSkillVfxDirector.SpawnPlume(map, pos, 1.55f, 0.68f, rxSchool, cPrimary, cGlow, alphaScale: 0.95f);
+                TM_GpuSkillVfxDirector.SpawnEjecta(map, pos, 0.95f, rxSchool, cPrimary, cGlow, 0.95f);
                 string txt = LanguageDatabase.activeLanguage != null && labelKey.CanTranslate()
                     ? labelKey.Translate().ToString()
                     : fallbackLabel;

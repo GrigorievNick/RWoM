@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.83"
+      "version": "1.7.2.86"
     },
     {
       "id": "core",
@@ -944,6 +944,30 @@
         "integrations"
       ],
       "note": "Register Multiplayer sync for RespecSkillPoints alongside Atmosphere Overhaul adapter, EcosystemIntegrations SafeIsHostile self-faction guard, and 8-language parity."
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.84",
+      "components": [
+        "content"
+      ],
+      "note": "Waylith GPU GLSL 450 visual effects and Aether Flow caustics engine for RimWorld 1.7 with 3 live-switchable Mod Settings tiers (Classic, Enhanced, Ultra), offline Navier-Stokes 64-frame fluid atlases, LoS-occluded 3D vortex plumes, GPU ballistic ejecta, helical beams, and 8-language localization parity."
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.85",
+      "components": [
+        "content"
+      ],
+      "note": "Bespoke per-spell GPU hit geometries (Shadow Bolt, Shadow Step, Soul Bond, Raise Undead, Heal, Frost & 10 shader modes), toggleable Aether Flow overlay during construction, Modular Aether Belt & Horax Cultist shield balance, and Autocast toggles restored for custom/Kure/child skills."
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.86",
+      "components": [
+        "content"
+      ],
+      "note": "Complete 6-group Waylith 1.7 GPU shader coverage, OrbitalBeam & SocialFighting fixes, 8-language startup VFX choice modal, Grimoire Guide class ability rosters, old-RoM Respec SP baseline recovery, and SuperSoldier herbal medicine tend progression"
     }
   ]
 }

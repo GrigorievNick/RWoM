@@ -60,6 +60,15 @@ namespace TorannMagic
             bool flag = !caster.Dead && !caster.Downed;
             if (flag)
             {
+                if (Visuals.TM_WaylithShaderEngine.UseGpuShaders && caster.Map != null)
+                {
+                    Vector3 diff = cleavedPawn.DrawPos - caster.DrawPos;
+                    float aim = diff.sqrMagnitude > 0.01f ? Mathf.Atan2(diff.x, diff.z) * Mathf.Rad2Deg : caster.Rotation.AsAngle;
+                    var pal = Visuals.TM_SchoolVisualProfile.ResolvePalette(caster);
+                    Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(caster.Map, cleavedPawn.DrawPos, 1.80f, aim, 2.45f, 0.40f, pal.Primary, pal.Glow);
+                    Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(caster.Map, cleavedPawn.DrawPos, 0.72f, pal.School, pal.Primary, pal.Glow, 0.72f);
+                    return;
+                }
                 Vector3 vector = cleavedPawn.Position.ToVector3();
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
                 float hyp = Mathf.Sqrt((Mathf.Pow(caster.Position.x - cleavedPawn.Position.x, 2)) + (Mathf.Pow(caster.Position.z - cleavedPawn.Position.z, 2)));

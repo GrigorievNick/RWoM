@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>Calidad de efectos visuales y Éter</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Cambia en vivo sin reiniciar entre tres niveles visuales para todas las habilidades de RWoM y el flujo de Éter:
+• Clásico — capas de sprites estándar y mapa térmico por celdas.
+• Mejorado — anillos, haces, tajos y campo de Éter suavizados mediante shaders de GPU.
+• Ultra — shaders GLSL completos de Waylith con fluidos y plasma, columnas de vórtice 3D, explosiones con línea de visión, chispas en GPU y cáusticas de Éter.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Clásico (Sprites estándar)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Mejorado (Shaders suaves)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ultra (Shaders de fluidos Waylith)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>Mejora de efectos visuales de RWoM (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic ahora incluye un motor de shaders GPU de 3 niveles para los hechizos y el flujo de Éter. Elige tu ajuste visual preferido (cambia al instante sin reiniciar):</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Recomendado</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Shaders GLSL completos de fluidos y plasma de Waylith, vórtices 3D, relámpagos ramificados, impactos únicos por hechizo, oclusión por muros (LoS) y cáusticas de Éter.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Anillos, haces, tajos y contornos interpolados de flujo de Éter suavizados por GPU con una carga gráfica mínima.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Texturas de sprites clásicas originales de RWoM y mapa térmico por celdas (igual que en versiones anteriores).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Dónde cambiarlo más adelante: Opciones -&gt; Ajustes de mods -&gt; A RimWorld of Magic -&gt; pestaña "Pantalla y efectos".
+Allí también puedes ajustar la intensidad y brillo de VFX, círculos de lanzamiento 2.5D, auras de clase y el estilo de iconos (Nuevos / Clásicos).</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>Abrir ajustes de "Pantalla y efectos"...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Seleccionar</TM_VfxStartup_SelectBtn>
+</LanguageData>

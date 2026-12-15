@@ -1,15 +1,30 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.83",
-      "updatedDate": "2026-12-14",
+      "version": "1.7.2.86",
+      "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.86",
+          "date": "2026-12-15",
+          "note": "Complete 6-group Waylith 1.7 GPU shader coverage, OrbitalBeam & SocialFighting fixes, 8-language startup VFX choice modal, Grimoire Guide class ability rosters, old-RoM Respec SP baseline recovery, and SuperSoldier herbal medicine tend progression"
+        },
+        {
+          "version": "1.7.2.85",
+          "date": "2026-12-15",
+          "note": "Bespoke per-spell GPU hit geometries (Shadow Bolt, Shadow Step, Soul Bond, Raise Undead, Heal, Frost & 10 shader modes), toggleable Aether Flow overlay during construction, Modular Aether Belt & Horax Cultist shield balance, and Autocast toggles restored for custom/Kure/child skills."
+        },
+        {
+          "version": "1.7.2.84",
+          "date": "2026-12-15",
+          "note": "Waylith GPU GLSL 450 visual effects and Aether Flow caustics engine for RimWorld 1.7 with 3 live-switchable Mod Settings tiers (Classic, Enhanced, Ultra), offline Navier-Stokes 64-frame fluid atlases, LoS-occluded 3D vortex plumes, GPU ballistic ejecta, helical beams, and 8-language localization parity."
+        },
         {
           "version": "1.7.2.83",
           "date": "2026-12-14",

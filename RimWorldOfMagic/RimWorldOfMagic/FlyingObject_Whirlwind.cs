@@ -388,6 +388,22 @@ namespace TorannMagic
             bool flag = !pawn.Dead && !pawn.Downed;
             if (flag)
             {
+                if (Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                {
+                    Material arcMat = Visuals.TM_WaylithShaderEngine.MartialArcMat;
+                    if (arcMat != null)
+                    {
+                        Vector3 pos = new Vector3(flyingPawn.x, AltitudeLayer.MoteOverhead.AltitudeFor() + 0.025f, flyingPawn.z);
+                        var block = Visuals.TM_WaylithShaderEngine.SharedBlock;
+                        block.Clear();
+                        block.SetVector(Visuals.TM_WaylithShaderEngine.PropArc, new Vector4(flyingPawn.x, flyingPawn.z, 1.85f, 0f));
+                        block.SetVector(Visuals.TM_WaylithShaderEngine.PropStyle, new Vector4(Visuals.TM_WaylithShaderEngine.TierShaderValue, 6.28318f, (Time.realtimeSinceStartup * 2.4f) % 1f, (this.thingIDNumber & 127) * 0.1f));
+                        block.SetVector(Visuals.TM_WaylithShaderEngine.PropPrimary, new Vector4(0.96f, 0.78f, 0.44f, 0.95f));
+                        block.SetVector(Visuals.TM_WaylithShaderEngine.PropGlow, new Vector4(1.00f, 0.95f, 0.78f, 1f));
+                        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, new Vector3(5.6f, 1f, 5.6f)), arcMat, 0, null, 0, block);
+                        return;
+                    }
+                }
                 Vector3 vector = flyingPawn;
                 vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
                 float angle = (float)Rand.Range(0, 360);

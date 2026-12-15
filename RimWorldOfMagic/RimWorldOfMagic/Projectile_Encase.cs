@@ -162,6 +162,14 @@ namespace TorannMagic
                                 try
                                 {                                 
                                     SingleSpawnLoop(tempSpawn, wall[k].position, map);
+                                    if ((k & 1) == 0)
+                                    {
+                                        Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                                            map, wall[k].position.ToVector3Shifted(), 1.35f, 0.65f, Visuals.TM_VisualSchool.Nature,
+                                            new Color(0.74f, 0.56f, 0.32f), new Color(0.98f, 0.84f, 0.52f),
+                                            alphaScale: 0.90f, impactMode: Visuals.TM_GpuImpactMode.CrystalEarthSpikes,
+                                            symmetry: 6f, twist: 1.0f);
+                                    }
                                     for (int m = 0; m < 4; m++)
                                     {
                                         TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_ThickDust, wall[k].position.ToVector3Shifted(), map, Rand.Range(.6f, .8f), Rand.Range(.2f, .3f), .05f, Rand.Range(.4f, .6f), Rand.Range(-20, 20), Rand.Range(1f, 2f), Rand.Range(0, 360), Rand.Range(0, 360));

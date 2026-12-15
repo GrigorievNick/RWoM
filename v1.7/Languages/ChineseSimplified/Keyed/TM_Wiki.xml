@@ -161,4 +161,5 @@
   <TM_ShowClassAuraDesc>在魔法与武技角色脚下绘制柔和的彩色光环。玩家殖民者仅在征召时显示，敌对与中立角色则始终显示。</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>职业与魔法指南（百科全书）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>打开《边缘魔法》交互式百科指南，查看所有职业、法术、战技、召唤物、魔像与机制说明。</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>职业法术与技能（{0}）— 点击任意技能查看等级与预览</TM_WikiClassAbilityRoster>
 </LanguageData>

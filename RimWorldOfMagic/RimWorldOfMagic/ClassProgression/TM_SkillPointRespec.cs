@@ -113,6 +113,7 @@ namespace TorannMagic.ClassProgression
                     total += spirit.WorkRank(b);
             }
 
+            total += CalculateMissingMagicBaselinePoints(pawn, data, total);
             return total;
         }
 
@@ -160,7 +161,108 @@ namespace TorannMagic.ClassProgression
                     total += Mathf.Clamp(monkData.SealUpgrades, 0, 2);
             }
 
+            total += CalculateMissingMightBaselinePoints(pawn, data, total);
             return total;
+        }
+
+        /// <summary>
+        /// Recovers skill points orphaned during legacy RoM -> RWoM save migration (e.g. old RoM
+        /// learnCost deductions or pre-migration common/novice skill resets) up to the pawn's
+        /// earned level baseline, while accounting for legitimate retained non-resettable costs
+        /// (CorpseChild foundation ranks and retained learnCost of Grimoire-bought spells) so
+        /// Learn -> Respec can never be exploited for free unlocks.
+        /// </summary>
+        private static int CalculateMissingMagicBaselinePoints(Pawn pawn, MagicData data, int rawSpentRefund)
+        {
+            if (pawn == null || data == null || data.MagicUserLevel <= 0) return 0;
+
+            int permanentRetainedCost = 0;
+            bool enrolled = ClassIdentity.TryGetState(pawn, out var state);
+
+            if (CorpseChild.Path(pawn) is DisciplineProgress cc && cc.CorpseChildRank > 0 && (cc.Domain & DisciplineDomain.Magic) != 0)
+                permanentRetainedCost += cc.CorpseChildRank * 5;
+
+            var freeDefs = new HashSet<string>(StringComparer.Ordinal);
+            if (enrolled && state != null)
+            {
+                if (state.NoviceSpells != null)
+                {
+                    foreach (var n in state.NoviceSpells)
+                        if (!string.IsNullOrEmpty(n)) freeDefs.Add(n);
+                }
+                foreach (var d in state.Disciplines)
+                {
+                    if (d == null || (d.Domain & DisciplineDomain.Magic) == 0) continue;
+                    bool isCustom = CustomClassProgression.IsCustomProfileId(d.ClassId);
+                    var prof = ClassIdentity.Profile(d.ClassId);
+                    if (prof?.spells != null)
+                    {
+                        foreach (var sp in prof.spells)
+                        {
+                            if (sp?.ability == null) continue;
+                            if (isCustom || sp.stage == InitiationStage.Foundation)
+                                freeDefs.Add(sp.ability.defName);
+                        }
+                    }
+                    var ult = isCustom ? null : ClassAscension.Ultimate(d.ClassId);
+                    if (ult != null) freeDefs.Add(ult.defName);
+                }
+            }
+
+            foreach (var group in data.AllMagicPowers
+                .Where(p => p?.TMabilityDefs != null && p.TMabilityDefs.Count > 0 && p.TMabilityDefs[0] != null)
+                .GroupBy(p => p.TMabilityDefs[0]))
+            {
+                if (!group.Any(p => p.learned)) continue;
+                var root = group.Key as TMAbilityDef;
+                if (root != null && (freeDefs.Contains(root.defName) || (enrolled && PortableClassPassives.IsPortableFor(pawn, root))))
+                    continue;
+                int learnCost = group
+                    .Where(p => p.learned && !p.requiresScroll && p.learnCost > 0)
+                    .Select(p => p.learnCost)
+                    .DefaultIfEmpty(0)
+                    .Min();
+                permanentRetainedCost += Math.Max(0, learnCost);
+            }
+
+            int expectedMinPool = Math.Max(0, data.MagicUserLevel - permanentRetainedCost);
+            int currentAccounted = Math.Max(0, data.MagicAbilityPoints) + Math.Max(0, rawSpentRefund);
+            return Math.Max(0, expectedMinPool - currentAccounted);
+        }
+
+        private static int CalculateMissingMightBaselinePoints(Pawn pawn, MightData data, int rawSpentRefund)
+        {
+            if (pawn == null || data == null || data.MightUserLevel <= 0) return 0;
+
+            int permanentRetainedCost = 0;
+            bool enrolled = ClassIdentity.TryGetState(pawn, out _);
+
+            if (CorpseChild.Path(pawn) is DisciplineProgress cc && cc.CorpseChildRank > 0 && (cc.Domain & DisciplineDomain.Might) != 0)
+                permanentRetainedCost += cc.CorpseChildRank * 5;
+
+            if (!enrolled)
+            {
+                foreach (var group in data.AllMightPowers
+                    .Where(p => p?.TMabilityDefs != null && p.TMabilityDefs.Count > 0 && p.TMabilityDefs[0] != null)
+                    .GroupBy(p => p.TMabilityDefs[0]))
+                {
+                    if (!group.Any(p => p.learned)) continue;
+                    bool isScroll = (group.Key as TMAbilityDef)?.learnItem != null
+                        || data.MightPowersStandalone.Any(sp => group.Contains(sp))
+                        || data.MightPowersCustomStandalone.Any(sp => group.Contains(sp));
+                    if (isScroll) continue;
+                    int learnCost = group
+                        .Where(p => p.learned && p.learnCost > 0)
+                        .Select(p => p.learnCost)
+                        .DefaultIfEmpty(0)
+                        .Min();
+                    permanentRetainedCost += Math.Max(0, learnCost);
+                }
+            }
+
+            int expectedMinPool = Math.Max(0, data.MightUserLevel - permanentRetainedCost);
+            int currentAccounted = Math.Max(0, data.MightAbilityPoints) + Math.Max(0, rawSpentRefund);
+            return Math.Max(0, expectedMinPool - currentAccounted);
         }
 
         public static bool TryRespec(Pawn pawn, bool magic, out int refundedPoints)
@@ -282,6 +384,7 @@ namespace TorannMagic.ClassProgression
                 comp.AbilityData.AllPowers = null;
             }
 
+            refunded += CalculateMissingMagicBaselinePoints(pawn, data, refunded);
             data.MagicAbilityPoints += refunded;
 
             TM_ClassState.RestoreCurrentMagicRuntime(comp);
@@ -401,6 +504,7 @@ namespace TorannMagic.ClassProgression
                 comp.AbilityData.AllPowers = null;
             }
 
+            refunded += CalculateMissingMightBaselinePoints(pawn, data, refunded);
             data.MightAbilityPoints += refunded;
 
             TM_ClassState.RestoreCurrentMightRuntime(comp);

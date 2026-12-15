@@ -29,6 +29,14 @@ namespace TorannMagic
         }
     }
 
+    internal sealed class WikiClassAbility
+    {
+        public TMAbilityDef Ability;
+        public InitiationStage? Stage;
+        public bool IsMartial;
+        public bool IsScrollOrOptional;
+    }
+
     internal sealed class WikiEntry
     {
         // Preserved public readonly fields for existing reflection-based tests.
@@ -46,6 +54,7 @@ namespace TorannMagic
         public ClassDisciplineDef Discipline;
         public TraitDef ClassTrait;
         public string ClassId;
+        public List<WikiClassAbility> ClassAbilities;
         public List<ThingDef> RelatedThings;
         public List<WikiLink> Links;
         public List<string> Tags;

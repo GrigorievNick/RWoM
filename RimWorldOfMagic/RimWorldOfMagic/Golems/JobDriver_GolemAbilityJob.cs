@@ -107,6 +107,7 @@ namespace TorannMagic.Golems
                             if(je.CanDoEffect(targetThing))
                             {
                                 je.DoEffect(pawn, targetThing);
+                                EmitGolemEffectGpuVfx(pawn, targetThing, je);
                             }
                         }
                     }
@@ -137,6 +138,51 @@ namespace TorannMagic.Golems
                 //AssignXP();
             });
             yield return doSpell;
+        }
+
+        private static void EmitGolemEffectGpuVfx(Pawn caster, Thing targetThing, GolemAbilityEffect effect)
+        {
+            if (caster?.Map?.flecks == null || targetThing == null || !Visuals.TM_WaylithShaderEngine.UseGpuShaders)
+                return;
+
+            Map map = caster.Map;
+            Vector3 cPos = Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(caster);
+            Vector3 tPos = Visuals.TM_GpuSkillVfxDirector.SafeDrawPos(targetThing);
+            string ename = effect.GetType().Name.ToLowerInvariant();
+            if (ename.Contains("heal"))
+            {
+                if ((tPos - cPos).sqrMagnitude > 0.6f)
+                {
+                    Visuals.TM_GpuSkillVfxDirector.SpawnBeam(
+                        map, cPos, tPos, 0.38f, 0.44f, Visuals.TM_VisualSchool.Holy, 1,
+                        new Color(0.32f, 0.94f, 0.62f), new Color(0.92f, 1.00f, 0.72f), trackStart: caster, trackEnd: targetThing, soulTether: true);
+                }
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, tPos, 1.25f, 0.78f, Visuals.TM_VisualSchool.Holy,
+                    new Color(0.32f, 0.94f, 0.62f), new Color(0.92f, 1.00f, 0.72f),
+                    alphaScale: 0.92f, impactMode: Visuals.TM_GpuImpactMode.RadiantLotusBloom, symmetry: 6f, twist: 1.0f);
+            }
+            else if (ename.Contains("shield"))
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPersistentZone(
+                    map, tPos, 1.35f, 2.2f, Visuals.TM_GpuZoneMode.ShieldDome, 2.0f,
+                    new Color(0.42f, 0.80f, 1.00f), new Color(0.88f, 0.97f, 1.00f),
+                    alphaScale: 0.88f, trackAnchor: targetThing, endWhenAnchorVanishes: true, keyId: targetThing.thingIDNumber ^ 0x601E);
+            }
+            else if (ename.Contains("fade"))
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, tPos, 1.35f, 0.82f, Visuals.TM_VisualSchool.Shadow,
+                    new Color(0.48f, 0.24f, 0.88f), new Color(0.84f, 0.64f, 1.00f),
+                    alphaScale: 0.94f, impactMode: Visuals.TM_GpuImpactMode.PhantomMirageShroud, symmetry: 6f, twist: 1.0f);
+            }
+            else
+            {
+                Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
+                    map, tPos, 1.45f, 0.68f, Visuals.TM_VisualSchool.Arcane,
+                    new Color(0.66f, 0.50f, 0.96f), new Color(0.92f, 0.84f, 1.00f),
+                    alphaScale: 0.90f, impactMode: Visuals.TM_GpuImpactMode.AlchemicalChiMandala, symmetry: 8f, twist: 1.0f);
+            }
         }
     }
 }

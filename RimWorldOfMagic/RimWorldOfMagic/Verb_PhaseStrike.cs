@@ -130,6 +130,13 @@ namespace TorannMagic
 
         private void DrawBlade(Vector3 center, float magnitude)
         {
+            if (Visuals.TM_WaylithShaderEngine.UseGpuShaders && CasterPawn?.Map != null)
+            {
+                var pal = Visuals.TM_SchoolVisualProfile.ResolvePalette(CasterPawn);
+                Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(CasterPawn.Map, center, Mathf.Clamp(magnitude * 0.65f, 1.45f, 3.2f), CasterPawn.Rotation.AsAngle, 3.2f, 0.46f, pal.Primary, pal.Glow);
+                Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(CasterPawn.Map, center, 0.85f, pal.School, pal.Primary, pal.Glow, 0.80f);
+                return;
+            }
 
             Vector3 vector = center;
             vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);

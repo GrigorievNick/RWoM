@@ -92,6 +92,15 @@ namespace TorannMagic
                 float currentAlpha = GetCurrentAlpha;
                 if (currentAlpha > 0f)
                 {
+                    if (Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateShieldDome(
+                        pos,
+                        radius * 2.05f,
+                        shieldColor,
+                        Color.Lerp(shieldColor, Color.white, 0.55f),
+                        alpha: Mathf.Clamp01(currentAlpha * 0.95f)))
+                    {
+                        return;
+                    }
                     Color value = shieldColor;
                     value.a *= currentAlpha;
                     MatPropertyBlock.SetColor(ShaderPropertyIDs.Color, value);

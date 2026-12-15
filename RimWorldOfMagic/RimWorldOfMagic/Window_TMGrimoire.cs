@@ -1492,6 +1492,8 @@ namespace TorannMagic
                 return false;
             if (power.autocasting == null)
                 power.autocasting = TMDefs.TM_AutocastDefaults.For(ability, false);
+            else
+                power.autocasting = TMDefs.TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(ability, power.autocasting, mightUser: false);
             return AutoCast.AutocastPolicy.HasPlayerToggle(ability, power.autocasting)
                 && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(ability, power.autocasting);
         }
@@ -1505,6 +1507,8 @@ namespace TorannMagic
                 return false;
             if (power.autocasting == null)
                 power.autocasting = TMDefs.TM_AutocastDefaults.For(ability, true);
+            else
+                power.autocasting = TMDefs.TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(ability, power.autocasting, mightUser: true);
             return AutoCast.AutocastPolicy.HasPlayerToggle(ability, power.autocasting)
                 && !Hud.TMAbilityBarOverlay.IsSustainedToggleAbility(ability, power.autocasting);
         }

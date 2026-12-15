@@ -4187,7 +4187,7 @@ namespace TorannMagic
                             }
                             if (canUseWithEquippedWeapon && canUseIfViolentAbility)
                             {
-                                PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == tmad);
+                                PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => TMDefs.TM_AutocastDefaults.SameRuntimeRankAbility(tmad, x?.Def));
                                 if (ability == null)
                                 {
                                     continue;
@@ -4728,7 +4728,7 @@ namespace TorannMagic
                             }
                             if (canUseWithEquippedWeapon && canUseIfViolentAbility)
                             {
-                                PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == tmad);
+                                PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => TMDefs.TM_AutocastDefaults.SameRuntimeRankAbility(tmad, x?.Def));
                                 if (ability == null)
                                 {
                                     continue;
@@ -8642,7 +8642,10 @@ namespace TorannMagic
                         {
                             if (mpDef.customPower.autocasting != null)
                             {
-                                mp.autocasting = mpDef.customPower.autocasting;
+                                mp.autocasting = TMDefs.TM_AutocastDefaults.RepairIfDescriptionPromisesAutocast(
+                                    def0 as TMAbilityDef,
+                                    mpDef.customPower.autocasting,
+                                    mightUser: false);
                             }
                         }
                     }

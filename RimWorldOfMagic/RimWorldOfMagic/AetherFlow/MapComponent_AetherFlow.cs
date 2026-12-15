@@ -97,10 +97,41 @@ namespace TorannMagic.AetherFlow
         private int lastOverlayVersion = -1;
         private AetherOverlaySubMode lastRenderedSubMode = AetherOverlaySubMode.FlowAndDensity;
         private int lastPlacementPreviewFrame = -999;
+        public static bool PlacementOverlayMuted;
+
+        public bool IsPlacementPreviewRequestedNow => Time.frameCount - lastPlacementPreviewFrame <= 2;
+
+        public bool IsOverlayEffectivelyVisible =>
+            ShowManaFlowOverlay || (IsPlacementPreviewRequestedNow && !PlacementOverlayMuted);
 
         public void RequestPlacementOverlayPreview()
         {
-            lastPlacementPreviewFrame = Time.frameCount;
+            int frame = Time.frameCount;
+            if (frame - lastPlacementPreviewFrame > 8)
+            {
+                // Fresh build-designator selection: initialize mute flag from Mod Settings preference
+                PlacementOverlayMuted = !(ModOptions.Settings.Instance?.autoShowAetherOverlayOnBuild ?? true);
+            }
+            lastPlacementPreviewFrame = frame;
+        }
+
+        public static void ToggleLocalOverlayOrPlacementPreview(Map map)
+        {
+            var comp = For(map);
+            if (comp != null && comp.IsPlacementPreviewRequestedNow)
+            {
+                if (comp.IsOverlayEffectivelyVisible)
+                {
+                    ShowManaFlowOverlay = false;
+                    PlacementOverlayMuted = true;
+                }
+                else
+                {
+                    PlacementOverlayMuted = false;
+                }
+                return;
+            }
+            ShowManaFlowOverlay = !ShowManaFlowOverlay;
         }
 
         public ViscousAetherSolver Solver
@@ -889,7 +920,7 @@ namespace TorannMagic.AetherFlow
 
         public override void MapComponentUpdate()
         {
-            bool showNow = ShowManaFlowOverlay || (Time.frameCount - lastPlacementPreviewFrame <= 2);
+            bool showNow = IsOverlayEffectivelyVisible;
             if (!showNow || Find.CurrentMap != map || WorldRendererUtility_IsWorldRendered())
                 return;
             if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow)

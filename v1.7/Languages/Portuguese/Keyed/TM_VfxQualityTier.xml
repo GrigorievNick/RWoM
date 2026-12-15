@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_VfxQualityTier>Qualidade visual de feitiços e Éter</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Altere em tempo real sem reiniciar entre três níveis visuais para todas as habilidades do RWoM e o fluxo de Éter:
+• Clássico — camadas de sprites padrão e mapa térmico por células.
+• Melhorado — círculos, feixes, cortes e campo de Éter suavizados por shaders na GPU.
+• Ultra — shaders GLSL completos do Waylith com fluidos e plasma, colunas de vórtice 3D, explosões com linha de visão, faíscas na GPU e cáusticas de Éter.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Clássico (Sprites padrão)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Melhorado (Shaders suaves)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ultra (Shaders de fluidos Waylith)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>Atualização de efeitos visuais do RWoM (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic inclui agora um motor de shaders GPU de 3 níveis para feitiços e fluxo de Éter. Escolha abaixo a qualidade visual pretendida (muda em tempo real sem reiniciar):</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Recomendado</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Shaders GLSL completos de fluidos e plasma do Waylith, vórtices 3D, relâmpagos ramificados, impactos exclusivos por feitiço, oclusão por paredes (LoS) e cáusticas de Éter.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Círculos, feixes, cortes e contornos interpolados de fluxo de Éter suavizados por GPU com carga gráfica mínima.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Sprites clássicos originais do RWoM e mapa térmico por células (idêntico às versões anteriores).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Onde alterar a qualquer momento: Opções -&gt; Definições de Mods -&gt; A RimWorld of Magic -&gt; separador "Ecrã e efeitos".
+Nesse menu também pode ajustar a intensidade de brilho VFX, círculos de conjuração 2.5D, auras de classe e o estilo de ícones (Novos / Clássicos).</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>Abrir definições de "Ecrã e efeitos"...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Selecionar</TM_VfxStartup_SelectBtn>
+</LanguageData>

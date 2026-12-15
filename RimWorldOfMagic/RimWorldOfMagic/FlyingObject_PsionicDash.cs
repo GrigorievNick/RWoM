@@ -569,6 +569,7 @@ namespace TorannMagic
                             return;
                         }
                         Pawn pawn = this.flyingThing as Pawn;
+                        Visuals.TM_GpuSkillVfxDirector.TryDrawImmediateWake(Vector3.Lerp(this.origin, this.DrawPos, 0.30f), this.DrawPos, 0.92f, new Color(0.28f, 0.72f, 1.00f), new Color(0.84f, 0.96f, 1.00f), this.thingIDNumber);
                         pawn.Drawer.renderer.RenderPawnAt(this.DrawPos);
                     }
                     else
