@@ -78,6 +78,7 @@ namespace TorannMagic.ModOptions
         public bool aetherColorblindPalette = false;
         public bool hardcoreAetherConservation = false;
         public float aetherViscosity = 1.0f;
+        public bool migratedAetherOverlayDefaultHotkeys = false;
         public bool showGrimoireMilestoneAlert = true;
         public bool showTacticalStatusAlerts = true;
         public bool showWorkshopUpdateNotifications = true;
@@ -261,6 +262,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
             Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
             this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);
+            Scribe_Values.Look<bool>(ref this.migratedAetherOverlayDefaultHotkeys, "migratedAetherOverlayDefaultHotkeys", false, false);
             Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
             Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);
             Scribe_Values.Look<bool>(ref this.showWorkshopUpdateNotifications, "showWorkshopUpdateNotifications", true, false);

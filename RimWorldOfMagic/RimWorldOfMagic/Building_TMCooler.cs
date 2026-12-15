@@ -138,7 +138,7 @@ namespace TorannMagic
         {
             base.DrawAt(drawLoc, flip);
 
-            Vector3 vector = base.DrawPos;
+            Vector3 vector = drawLoc;
             vector.y = Altitudes.AltitudeFor(AltitudeLayer.MoteOverhead);
             Vector3 s = new Vector3(matMagnitude, matMagnitude, matMagnitude);
             Matrix4x4 matrix = default(Matrix4x4);

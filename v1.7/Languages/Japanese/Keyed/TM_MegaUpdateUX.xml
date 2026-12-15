@@ -61,4 +61,11 @@
   <TM_Atlas_PathCostSummary>経路（{0}ノード）: 手記 {1}（{2}）</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>自動使用: ON（[AUTO]をクリックするか、アビリティアイコンを右クリックで切替）</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>自動使用: OFF（[AUTO]をクリックするか、アビリティアイコンを右クリックで切替）</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>ホットキー</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>スロットをクリックして割り当て変更、右クリックまたは × で解除、↺ で初期値に戻します。</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>RWoMキーを初期化</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>なし</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>割り当て解除</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>初期キーに戻す</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>マナ気流オーバーレイの表示モード（気流・濃度／不純物／透過率・ダクト）を順番に切り替えます。</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

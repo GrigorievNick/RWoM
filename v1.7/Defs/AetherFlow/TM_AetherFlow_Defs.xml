@@ -331,9 +331,16 @@
 
   <KeyBindingDef>
     <defName>TM_Key_ToggleAetherOverlay</defName>
-    <category>GameMapCamera</category>
+    <category>TM_KeyBindingCategory</category>
     <label>toggle mana flow overlay</label>
-    <defaultKeyCodeA>None</defaultKeyCodeA>
+    <defaultKeyCodeA>F7</defaultKeyCodeA>
+  </KeyBindingDef>
+
+  <KeyBindingDef>
+    <defName>TM_Key_CycleAetherSubMode</defName>
+    <category>TM_KeyBindingCategory</category>
+    <label>cycle mana flow overlay mode</label>
+    <defaultKeyCodeA>F8</defaultKeyCodeA>
   </KeyBindingDef>
 
   <ResearchProjectDef>

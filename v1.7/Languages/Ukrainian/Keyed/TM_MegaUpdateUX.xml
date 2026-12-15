@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>Шлях ({0} вузл.): {1} Нотаток ({2})</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>Автозастосування: УВІМК (натисніть [AUTO] або ПКМ по іконці здібності)</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>Автозастосування: ВИМК (натисніть [AUTO] або ПКМ по іконці здібності)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Клавіші</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Натисніть на слот для призначення клавіші, ПКМ або × — очистити, ↺ — повернути стандартну.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>Скинути клавіші RWoM</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>Немає</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Очистити прив'язку</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Повернути стандартну клавішу</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Перемикає підрежим шару потоків мани (Потік і щільність / Домішки / Проникність і канали) або відкриває шар, якщо він прихований.</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

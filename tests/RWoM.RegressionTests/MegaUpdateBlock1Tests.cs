@@ -23,6 +23,9 @@ internal static class MegaUpdateBlock1Tests
         yield return new("MegaUpdateBlock1.RoyaltyArchiveMarketOrbitalTraderArrivalNoNullTitleLabel", RoyaltyArchiveMarketOrbitalTraderArrivalNoNullTitleLabel);
         yield return new("MegaUpdateBlock1.MedievalOverhaulBiomesToxwoodPlankWoodGolemUpgrades", MedievalOverhaulBiomesToxwoodPlankWoodGolemUpgrades);
         yield return new("MegaUpdateBlock1.RimLayersCrossFloorShootingTurretSmokeAndCoverCompatibility", RimLayersCrossFloorShootingTurretSmokeAndCoverCompatibility);
+        yield return new("MegaUpdateBlock1.TrueLevelsMagicCoolerHeaterAndIndoorAbilitiesStayOnCasterLevel", TrueLevelsMagicCoolerHeaterAndIndoorAbilitiesStayOnCasterLevel);
+        yield return new("MegaUpdateBlock1.ComprehensiveZLevelMultiFloorSuiteCompatibility", ComprehensiveZLevelMultiFloorSuiteCompatibility);
+        yield return new("MegaUpdateBlock1.AetherPassiveSculptureCeilingOverlayIconContrastAndRebindableHotkeys", AetherPassiveSculptureCeilingOverlayIconContrastAndRebindableHotkeys);
     }
 
     private static T Blank<T>() where T : class => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));
@@ -671,5 +674,711 @@ internal static class MegaUpdateBlock1Tests
                 mapsField.SetValue(prevGame, prevMaps);
             Current.Game = prevGame;
         }
+    }
+
+    private static void TrueLevelsMagicCoolerHeaterAndIndoorAbilitiesStayOnCasterLevel(RuntimeFixture f)
+    {
+        // 1. Classification contract: Magic Cooler, Magic Heater, local ability carriers, and FlyingObject leaps
+        //    bypass TrueLevels's sky-shell redirection & roof breaking, while mortar shells and sky-only orbital strikes do not.
+        var coolerProj = Blank<Projectile_Cooler>();
+        coolerProj.def = MakeHeadlessThingDef("TM_Test_Projectile_Cooler", "spawn magic cooler");
+        coolerProj.def.projectile = Blank<ProjectileProperties>();
+        coolerProj.def.projectile.flyOverhead = true;
+        Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(coolerProj),
+            "Projectile_Cooler bypasses TrueLevels sky-shell top-floor redirection");
+
+        var heaterProj = Blank<Projectile_Heater>();
+        heaterProj.def = MakeHeadlessThingDef("TM_Test_Projectile_Heater", "spawn magic heater");
+        heaterProj.def.projectile = Blank<ProjectileProperties>();
+        heaterProj.def.projectile.flyOverhead = true;
+        Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(heaterProj),
+            "Projectile_Heater bypasses TrueLevels sky-shell top-floor redirection");
+
+        var powerNodeProj = Blank<Projectile_PowerNode>();
+        powerNodeProj.def = MakeHeadlessThingDef("TM_Test_Projectile_PowerNode", "spawn power node");
+        Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(powerNodeProj),
+            "Projectile_PowerNode bypasses TrueLevels sky-shell redirection");
+
+        var leapProj = Blank<FlyingObject_Leap>();
+        leapProj.def = MakeHeadlessThingDef("TM_Test_FlyingObject_Leap", "leap");
+        Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(leapProj),
+            "FlyingObject_Leap bypasses TrueLevels sky-shell redirection");
+
+        var abilityDefExplosive = Blank<Projectile_Explosive>();
+        var abilityProjDef = Blank<ProjectileDef_Ability>();
+        abilityProjDef.defName = "TM_Test_AddonAbilityCarrier";
+        abilityDefExplosive.def = abilityProjDef;
+        Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(abilityDefExplosive),
+            "ProjectileDef_Ability carrier using Projectile_Explosive bypasses TrueLevels sky-shell redirection");
+
+        var mortarShell = Blank<Projectile_Explosive>();
+        mortarShell.def = MakeHeadlessThingDef("Bullet_Shell_HighExplosive_TLTest", "HE mortar shell");
+        Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(mortarShell),
+            "Vanilla mortar shell retains TrueLevels rooftop landing");
+
+        var aetherShell = Blank<TorannMagic.AetherFlow.Projectile_AetherShell>();
+        aetherShell.def = MakeHeadlessThingDef("TM_Bullet_Shell_WildSurge_TLTest", "aether mortar shell");
+        Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(aetherShell),
+            "Aether mortar shell retains TrueLevels rooftop landing");
+
+        var orbitalStrike = Blank<Projectile_OrbitalStrike>();
+        orbitalStrike.def = MakeHeadlessThingDef("Projectile_OrbitalStrike_TLTest", "orbital strike");
+        Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.ShouldBypassSkyShellRedirect(orbitalStrike),
+            "Sky-only Projectile_OrbitalStrike retains TrueLevels rooftop landing");
+
+        // 2. MapComponent_AetherFlow dynamic solver resize when TrueLevels grows map.info.Size from SurfaceZ to TotalZ
+        var resizeMap = Blank<Map>();
+        resizeMap.uniqueID = 774201;
+        resizeMap.info = new MapInfo();
+        FieldInfo sizeIntField = typeof(MapInfo).GetField("sizeInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        sizeIntField.SetValue(resizeMap.info, new IntVec3(20, 1, 20));
+        var aetherComp = new TorannMagic.AetherFlow.MapComponent_AetherFlow(resizeMap);
+        Check.Equal(20, aetherComp.Solver.Height, "Initial AetherFlow solver height matches surface Z (20)");
+        sizeIntField.SetValue(resizeMap.info, new IntVec3(20, 1, 224));
+        Check.Equal(224, aetherComp.Solver.Height, "AetherFlow solver automatically resizes to TrueLevels TotalZ (224)");
+
+        // 3. End-to-end 4-level TrueLevels runtime verification against real TrueLevels.dll + TrueLevels.Helpers.dll if present
+        const string tlDir = @"C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\3827919030\1.7\Assemblies";
+        string tlHelpersPath = Path.Combine(tlDir, "TrueLevels.Helpers.dll");
+        string tlMainPath = Path.Combine(tlDir, "TrueLevels.dll");
+        if (!File.Exists(tlHelpersPath) || !File.Exists(tlMainPath))
+            return;
+
+        Assembly tlHelpersAsm = Assembly.LoadFrom(tlHelpersPath);
+        Assembly tlMainAsm = Assembly.LoadFrom(tlMainPath);
+
+        Type layoutType = tlHelpersAsm.GetType("TrueLevels.Helpers.LevelLayout", throwOnError: true)!;
+        Type mapLevelsType = tlMainAsm.GetType("TrueLevels.MapLevels", throwOnError: true)!;
+        Type tlDefOfType = tlMainAsm.GetType("TrueLevels.TLDefOf", throwOnError: true)!;
+        Type shellsFromAboveType = tlMainAsm.GetType("TrueLevels.ShellsFromAbove", throwOnError: true)!;
+        Type topFloorNested = tlMainAsm.GetType("TrueLevels.ShellsFromAbove+AShellIsSentToTheTopFloor", throwOnError: true)!;
+
+        TerrainDef floorTerrain = DefDatabase<TerrainDef>.GetNamedSilentFail("TM_Test_TL_WoodPlankFloor") ?? Blank<TerrainDef>();
+        floorTerrain.defName = "TM_Test_TL_WoodPlankFloor";
+        TerrainDef openAirTerrain = DefDatabase<TerrainDef>.GetNamedSilentFail("TL_OpenAir") ?? Blank<TerrainDef>();
+        openAirTerrain.defName = "TL_OpenAir";
+        TerrainDef solidRockTerrain = DefDatabase<TerrainDef>.GetNamedSilentFail("TL_SolidRock") ?? Blank<TerrainDef>();
+        solidRockTerrain.defName = "TL_SolidRock";
+        TerrainDef voidTerrain = DefDatabase<TerrainDef>.GetNamedSilentFail("TL_Void") ?? Blank<TerrainDef>();
+        voidTerrain.defName = "TL_Void";
+        TerrainDef ladderTopTerrain = DefDatabase<TerrainDef>.GetNamedSilentFail("TL_LadderTop") ?? Blank<TerrainDef>();
+        ladderTopTerrain.defName = "TL_LadderTop";
+
+        RuntimeLog.EnsureHeadlessDefOfInitialized(tlDefOfType);
+        tlDefOfType.GetField("TL_OpenAir", BindingFlags.Public | BindingFlags.Static)!.SetValue(null, openAirTerrain);
+        tlDefOfType.GetField("TL_SolidRock", BindingFlags.Public | BindingFlags.Static)!.SetValue(null, solidRockTerrain);
+        tlDefOfType.GetField("TL_Void", BindingFlags.Public | BindingFlags.Static)!.SetValue(null, voidTerrain);
+        tlDefOfType.GetField("TL_LadderTop", BindingFlags.Public | BindingFlags.Static)!.SetValue(null, ladderTopTerrain);
+
+        // 4-level layout: levelsBelow=1 (Level -1), Surface (Level 0), levelsAbove=2 (Level +1, Level +2 = MaxLevel)
+        object layout = Activator.CreateInstance(layoutType, [20, 20, 1, 2, 80])!;
+        int totalZ = (int)layoutType.GetProperty("TotalZ")!.GetValue(layout)!;
+        MethodInfo physicalZ = layoutType.GetMethod("PhysicalZ")!;
+
+        var map = Blank<Map>();
+        map.uniqueID = 774202;
+        map.info = new MapInfo();
+        sizeIntField.SetValue(map.info, new IntVec3(20, 1, totalZ));
+        map.cellIndices = new CellIndices(map);
+        map.thingGrid = new ThingGrid(map);
+        map.edificeGrid = new EdificeGrid(map);
+        map.coverGrid = new CoverGrid(map);
+        map.fogGrid = new FogGrid(map);
+        map.terrainGrid = new TerrainGrid(map);
+        var topGrid = map.terrainGrid.topGrid;
+        var underGrid = (TerrainDef[]?)typeof(TerrainGrid).GetField("underGrid", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(map.terrainGrid);
+        for (int i = 0; i < topGrid.Length; i++)
+        {
+            topGrid[i] = floorTerrain;
+            if (underGrid != null && i < underGrid.Length)
+                underGrid[i] = floorTerrain;
+        }
+
+        // Attach layout to map.info
+        mapLevelsType.GetMethod("Attach", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Static)!
+            .Invoke(null, [map.info, layout]);
+
+        // Set up an open courtyard column at (x=12, localZ=8): Level +1 and Level +2 are TL_OpenAir, Level 0 is solid floor!
+        // Meanwhile at (x=6, localZ=6): ALL levels (-1, 0, +1, +2) have constructed solid floors (multi-story building!).
+        int zBasementIndoor = (int)physicalZ.Invoke(layout, [-1, 6])!;
+        int zGroundIndoor = (int)physicalZ.Invoke(layout, [0, 6])!;
+        int zFloor1Indoor = (int)physicalZ.Invoke(layout, [1, 6])!;
+        int zRoof2Indoor = (int)physicalZ.Invoke(layout, [2, 6])!;
+
+        int zGroundCourtyard = (int)physicalZ.Invoke(layout, [0, 8])!;
+        int zFloor1CourtyardAir = (int)physicalZ.Invoke(layout, [1, 8])!;
+        int zRoof2CourtyardAir = (int)physicalZ.Invoke(layout, [2, 8])!;
+        foreach (int cx in new[] { 11, 12 })
+        {
+            topGrid[map.cellIndices.CellToIndex(new IntVec3(cx, 0, zFloor1CourtyardAir))] = openAirTerrain;
+            if (underGrid != null) underGrid[map.cellIndices.CellToIndex(new IntVec3(cx, 0, zFloor1CourtyardAir))] = openAirTerrain;
+            topGrid[map.cellIndices.CellToIndex(new IntVec3(cx, 0, zRoof2CourtyardAir))] = openAirTerrain;
+            if (underGrid != null) underGrid[map.cellIndices.CellToIndex(new IntVec3(cx, 0, zRoof2CourtyardAir))] = openAirTerrain;
+        }
+
+        IntVec3 groundIndoorCell = new(6, 0, zGroundIndoor);
+        IntVec3 basementIndoorCell = new(6, 0, zBasementIndoor);
+        IntVec3 roof2IndoorCell = new(6, 0, zRoof2Indoor);
+        IntVec3 groundCourtyardCell = new(12, 0, zGroundCourtyard);
+        IntVec3 floor1CourtyardAirCell = new(12, 0, zFloor1CourtyardAir);
+        IntVec3 floor1BalconyCell = new(10, 0, (int)physicalZ.Invoke(layout, [1, 8])!);
+
+        // Confirm raw TrueLevels LandingCell sends (6, localZ=6) on Level 0 all the way up to Level +2 (MaxLevel)!
+        MethodInfo landingCellMethod = shellsFromAboveType.GetMethod("LandingCell", BindingFlags.Public | BindingFlags.Static)!;
+        IntVec3 rawLanding = (IntVec3)landingCellMethod.Invoke(null, [map, groundIndoorCell])!;
+        Check.Equal(roof2IndoorCell, rawLanding, "Raw TrueLevels ShellsFromAbove.LandingCell jumps from Level 0 to MaxLevel (+2)");
+
+        // Bind TrueLevelsCompat against the loaded TrueLevels assembly & apply Harmony guards
+        var mapsField = typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        Game? prevGame = Current.Game;
+        List<Map>? prevMaps = prevGame != null ? ((List<Map>?)mapsField.GetValue(prevGame))?.ToList() : null;
+        if (Current.Game == null)
+            Current.Game = Blank<Game>();
+        mapsField.SetValue(Current.Game, new List<Map> { map });
+
+        MethodInfo tlTopFloorPrefix = topFloorNested.GetMethod("Prefix", BindingFlags.NonPublic | BindingFlags.Static)!;
+
+        try
+        {
+            TorannMagic.Compatibility.TrueLevelsCompat.RefreshBindingsAndPatch();
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsAvailable, "TrueLevelsCompat binds cleanly to TrueLevels 1.7");
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.PatchesApplied, "TrueLevelsCompat applies Harmony guards");
+
+            // Test A: Magic Cooler cast by mage on Ground (Level 0) stays on Level 0 instead of jumping to Level +2!
+            GrimoireProgressionTests.Set(coolerProj, "mapIndexOrState", (sbyte)0);
+            var coolerOrigin = new UnityEngine.Vector3(5.5f, 0f, zGroundIndoor + 0.5f);
+            var coolerUsedTarget = new LocalTargetInfo(groundIndoorCell);
+            object[] coolerArgs = [coolerProj, coolerOrigin, coolerUsedTarget];
+            tlTopFloorPrefix.Invoke(null, coolerArgs);
+            Check.Equal(groundIndoorCell, ((LocalTargetInfo)coolerArgs[2]).Cell,
+                "Magic Cooler cast on Ground (Level 0) stays on Level 0 instead of jumping to MaxLevel (+2)");
+
+            // Test B: Magic Heater cast by mage in Basement (Level -1) stays in Basement (Level -1)!
+            GrimoireProgressionTests.Set(heaterProj, "mapIndexOrState", (sbyte)0);
+            var heaterOrigin = new UnityEngine.Vector3(5.5f, 0f, zBasementIndoor + 0.5f);
+            var heaterUsedTarget = new LocalTargetInfo(basementIndoorCell);
+            object[] heaterArgs = [heaterProj, heaterOrigin, heaterUsedTarget];
+            tlTopFloorPrefix.Invoke(null, heaterArgs);
+            Check.Equal(basementIndoorCell, ((LocalTargetInfo)heaterArgs[2]).Cell,
+                "Magic Heater cast in Basement (Level -1) stays on Level -1 instead of jumping to MaxLevel (+2)");
+
+            // Test C: Genuine mortar shell STILL redirects to MaxLevel (+2) via TrueLevels ShellsFromAbove!
+            mortarShell.def.projectile = Blank<ProjectileProperties>();
+            mortarShell.def.projectile.flyOverhead = true;
+            GrimoireProgressionTests.Set(mortarShell, "mapIndexOrState", (sbyte)0);
+            var shellOrigin = new UnityEngine.Vector3(2.5f, 0f, zGroundIndoor + 0.5f);
+            var shellUsedTarget = new LocalTargetInfo(groundIndoorCell);
+            object[] shellArgs = [mortarShell, shellOrigin, shellUsedTarget];
+            tlTopFloorPrefix.Invoke(null, shellArgs);
+            Check.Equal(roof2IndoorCell, ((LocalTargetInfo)shellArgs[2]).Cell,
+                "Genuine mortar shell still lands on MaxLevel (+2) roof in TrueLevels");
+
+            // Test D: Clicking TL_OpenAir while camera views Level +1 over an outdoor courtyard resolves down to Level 0 ground!
+            LocalTargetInfo resolvedCourtyard = TorannMagic.Compatibility.TrueLevelsCompat.ResolveLocationThroughOpenAir(
+                map, new LocalTargetInfo(floor1CourtyardAirCell));
+            Check.Equal(groundCourtyardCell, resolvedCourtyard.Cell,
+                "Clicking through TL_OpenAir resolves location target onto the visible ground floor below");
+
+            // Test E: Cross-level balcony cast (Level +1 balcony -> Level 0 courtyard through TL_OpenAir) vs enclosed ceiling block
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.CanReachRange(
+                map, floor1BalconyCell, groundCourtyardCell, maxRange: 20f, verbChecksLoSSeparately: false),
+                "Mage on Level +1 balcony can target visible Level 0 courtyard through TL_OpenAir within plan range");
+            Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.CanReachRange(
+                map, new IntVec3(6, 0, zFloor1Indoor), groundIndoorCell, maxRange: 20f, verbChecksLoSSeparately: false),
+                "No-LoS spells do not penetrate solid enclosed floor slabs between levels without stairs approach");
+
+            // Test F: Disallowed deploy cells (TL_OpenAir, gutter rows) are rejected for structure placement
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(map, floor1CourtyardAirCell),
+                "Magic Cooler / Heater cannot deploy onto TL_OpenAir");
+            Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(map, groundIndoorCell),
+                "Magic Cooler / Heater deploys normally onto solid floor on mage's level");
+            int gutterZ = (int)layoutType.GetProperty("SurfaceZ")!.GetValue(layout)! + 5;
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(map, new IntVec3(6, 0, gutterZ)),
+                "Between-level gutter cells are rejected for structure deployment");
+
+            // Test G: ShellsBreakRoofs.AShellBreaksTheRoofItLandsOn.Prefix is skipped for Magic Cooler & Heater so indoor ceilings never collapse
+            map.roofGrid = new RoofGrid(map);
+            var thinRoof = new RoofDef { defName = "TM_Test_TL_SlabRoof", isThickRoof = false };
+            var rawRoofs = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(map.roofGrid)!;
+            rawRoofs[map.cellIndices.CellToIndex(groundIndoorCell)] = thinRoof;
+            GrimoireProgressionTests.Set(coolerProj, "positionInt", groundIndoorCell);
+            Type breakRoofNested = tlMainAsm.GetType("TrueLevels.ShellsBreakRoofs+AShellBreaksTheRoofItLandsOn", throwOnError: true)!;
+            MethodInfo tlBreakRoofPrefix = breakRoofNested.GetMethod("Prefix", BindingFlags.NonPublic | BindingFlags.Static)!;
+            tlBreakRoofPrefix.Invoke(null, [coolerProj]);
+            Check.Equal(thinRoof, map.roofGrid.RoofAt(groundIndoorCell),
+                "Indoor Magic Cooler impact does not collapse upper-floor slab/roof in TrueLevels");
+        }
+        finally
+        {
+            if (prevGame != null && prevMaps != null)
+                mapsField.SetValue(prevGame, prevMaps);
+            Current.Game = prevGame;
+        }
+    }
+
+    private static void ComprehensiveZLevelMultiFloorSuiteCompatibility(RuntimeFixture f)
+    {
+        // 1. Multi-Map & Single-Map Open-Air / Void Terrain Deployment Guards across all 7 Z-level mods
+        FieldInfo sizeIntField = typeof(MapInfo).GetField("sizeInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var voidCheckMap = Blank<Map>();
+        voidCheckMap.uniqueID = 774210;
+        voidCheckMap.info = new MapInfo();
+        sizeIntField.SetValue(voidCheckMap.info, new IntVec3(12, 1, 12));
+        voidCheckMap.cellIndices = new CellIndices(voidCheckMap);
+        voidCheckMap.terrainGrid = new TerrainGrid(voidCheckMap);
+
+        var floorDef = Blank<TerrainDef>();
+        floorDef.defName = "TM_Test_SolidStoneTile";
+        for (int i = 0; i < voidCheckMap.terrainGrid.topGrid.Length; i++)
+            voidCheckMap.terrainGrid.topGrid[i] = floorDef;
+
+        Check.Equal(false, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(voidCheckMap, new IntVec3(5, 0, 5)),
+            "Solid floor cell permits Magic Cooler / Heater / Turret deployment");
+
+        foreach (string voidName in new[]
+        {
+            "TL_OpenAir", "TL_Void", "TL_SolidRock",
+            "RL_OpenAir", "RL_SpaceAir", "RL_Isolation",
+            "ZL_OpenAir",
+            "AB_OpenAir", "AB_WallTop", "AB_MountainTop",
+            "MF_TransparentFoundation",
+            "ZL_OutsideTerrain", "ZL_OutsideTerrainTwo"
+        })
+        {
+            var vd = Blank<TerrainDef>();
+            vd.defName = voidName;
+            voidCheckMap.terrainGrid.topGrid[voidCheckMap.cellIndices.CellToIndex(new IntVec3(5, 0, 5))] = vd;
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(voidCheckMap, new IntVec3(5, 0, 5)),
+                $"Void / open-air terrain {voidName} is rejected for structure & blink deployment");
+        }
+
+        // Common test spell carriers & verbs (use Blank<T>() in headless mode to avoid BuildableDef..ctor -> BaseContent..cctor)
+        var coolerDef = Blank<ProjectileDef_Ability>();
+        coolerDef.defName = "Projectile_Cooler";
+        coolerDef.thingClass = typeof(Projectile_Cooler);
+        coolerDef.projectile = Blank<ProjectileProperties>();
+        coolerDef.projectile.flyOverhead = true;
+
+        var fireballDef = Blank<ProjectileDef_Ability>();
+        fireballDef.defName = "Projectile_Fireball";
+        fireballDef.thingClass = typeof(Projectile_Fireball);
+        fireballDef.projectile = Blank<ProjectileProperties>();
+        fireballDef.projectile.flyOverhead = true;
+
+        var mortarDef = Blank<ThingDef>();
+        mortarDef.defName = "Bullet_Shell_HighExplosive";
+        mortarDef.thingClass = typeof(Projectile_Explosive);
+        mortarDef.projectile = Blank<ProjectileProperties>();
+        mortarDef.projectile.flyOverhead = true;
+
+        var spellVerb = Blank<Verb_SB>();
+        spellVerb.verbProps = new VerbProperties
+        {
+            defaultProjectile = fireballDef,
+            requireLineOfSight = true,
+            range = 28f
+        };
+
+        var noLosSpellVerb = Blank<Verb_UseAbility>();
+        noLosSpellVerb.verbProps = new VerbProperties
+        {
+            defaultProjectile = coolerDef,
+            requireLineOfSight = false,
+            range = 20f
+        };
+
+        string workshopRoot = @"C:\Program Files (x86)\Steam\steamapps\workshop\content\294100";
+
+        // 2. RimLayers (3823557965) live assembly integration check
+        string rlDll = Path.Combine(workshopRoot, "3823557965", "Assemblies", "RimLayers.dll");
+        if (File.Exists(rlDll))
+        {
+            Assembly rlAsm = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "RimLayers")
+                ?? Assembly.LoadFrom(rlDll);
+            TorannMagic.Compatibility.TrueLevelsCompat.RefreshBindingsAndPatch();
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsRimLayersAvailable, "RimLayers 1.7 binds cleanly");
+
+            Type shotProfilesType = rlAsm.GetType("RimLayers.Combat.ShotProfiles", throwOnError: true)!;
+            MethodInfo curvedDef = shotProfilesType.GetMethod("Curved", BindingFlags.Public | BindingFlags.Static, null, [typeof(ThingDef)], null)!;
+            MethodInfo overheadVerb = shotProfilesType.GetMethod("Overhead", BindingFlags.Public | BindingFlags.Static, null, [typeof(Verb)], null)!;
+
+            Check.Equal(false, (bool)curvedDef.Invoke(null, [coolerDef])!,
+                "RimLayers ShotProfiles.Curved(Projectile_Cooler) guarded to false so indoor spells never fly 3m ceiling mortar arcs");
+            Check.Equal(false, (bool)curvedDef.Invoke(null, [fireballDef])!,
+                "RimLayers ShotProfiles.Curved(Projectile_Fireball) guarded to false");
+            Check.Equal(true, (bool)curvedDef.Invoke(null, [mortarDef])!,
+                "RimLayers ShotProfiles.Curved(Bullet_Shell_HighExplosive) remains true for real mortar shells");
+            Check.Equal(false, (bool)overheadVerb.Invoke(null, [spellVerb])!,
+                "RimLayers ShotProfiles.Overhead(Verb_SB) guarded to false so indoor mages are not LaunchBlocked");
+        }
+
+        // 3. dd.Logical Floors (3813239016) live assembly integration check
+        string ddlfDll = Path.Combine(workshopRoot, "3813239016", "1.7", "Assemblies", "dd.LogicalFloors.dll");
+        if (File.Exists(ddlfDll))
+        {
+            Assembly ddlfAsm = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "dd.LogicalFloors")
+                ?? Assembly.LoadFrom(ddlfDll);
+            TorannMagic.Compatibility.TrueLevelsCompat.RefreshBindingsAndPatch();
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDdLogicalFloorsAvailable, "dd.Logical Floors 1.7 binds cleanly");
+
+            Type floorsType = ddlfAsm.GetType("LogicalFloors.Floors", throwOnError: true)!;
+            Type floorCompType = ddlfAsm.GetType("LogicalFloors.FloorComponent", throwOnError: true)!;
+            Type floorLayerType = ddlfAsm.GetType("LogicalFloors.FloorLayer", throwOnError: true)!;
+            Type crossCombatType = ddlfAsm.GetType("LogicalFloors.CrossFloorCombat", throwOnError: true)!;
+            Type crossImpactType = ddlfAsm.GetType("LogicalFloors.CrossFlightImpact", throwOnError: true)!;
+
+            var modDirectFire = (Func<Verb, bool>?)crossCombatType.GetField("ModDirectFire", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null);
+            Check.NotNull(modDirectFire, "dd.Logical Floors CrossFloorCombat.ModDirectFire registered");
+            Check.Equal(true, modDirectFire!(spellVerb), "dd.Logical Floors allows cross-floor LoS Verb_SB spells");
+            Check.Equal(false, modDirectFire(noLosSpellVerb), "dd.Logical Floors ModDirectFire excludes no-LoS spells");
+
+            // Set up a map with Ground Floor (0) and an Upper Floor (1) cell at (6, 0, 6)
+            var ddlfMap = Blank<Map>();
+            ddlfMap.uniqueID = 774211;
+            ddlfMap.info = new MapInfo();
+            sizeIntField.SetValue(ddlfMap.info, new IntVec3(16, 1, 16));
+            ddlfMap.cellIndices = new CellIndices(ddlfMap);
+            ddlfMap.thingGrid = new ThingGrid(ddlfMap);
+            ddlfMap.dynamicDrawManager = new DynamicDrawManager(ddlfMap);
+            ddlfMap.components = new List<MapComponent>();
+
+            object fc = Activator.CreateInstance(floorCompType, [ddlfMap])!;
+            floorCompType.GetProperty("initialized", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.SetValue(fc, true);
+            ddlfMap.components.Add((MapComponent)fc);
+            floorsType.GetMethod("RegisterState", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, [ddlfMap, fc]);
+            bool prevAnyUpper = (bool)floorsType.GetField("AnyUpper", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+            floorsType.GetField("AnyUpper", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, true);
+
+            try
+            {
+                // Populate Layer 1 containing cell (6, 0, 6) so Floors.TopAt(ddlfMap, (6,0,6)) == 1!
+                MethodInfo ensureLayer = floorCompType.GetMethod("EnsureLayer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!;
+                ensureLayer.Invoke(fc, [1]);
+                MethodInfo getLayer = floorCompType.GetMethod("Layer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!;
+                object layer1 = getLayer.Invoke(fc, [1])!;
+                floorLayerType.GetField("initialized", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.SetValue(layer1, true);
+                var cellsSet = (HashSet<IntVec3>)floorLayerType.GetField("cells", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(layer1)!;
+                cellsSet.Add(new IntVec3(6, 0, 6));
+
+                MethodInfo topAt = floorsType.GetMethod("TopAt", BindingFlags.Public | BindingFlags.Static)!;
+                MethodInfo floorOf = floorsType.GetMethod("Of", BindingFlags.Public | BindingFlags.Static)!;
+                MethodInfo floorSet = floorsType.GetMethod("Set", BindingFlags.Public | BindingFlags.Static)!;
+                Check.Equal(1, (int)topAt.Invoke(null, [ddlfMap, new IntVec3(6, 0, 6)])!, "dd.Logical Floors TopAt((6,0,6)) is Upper Floor (1)");
+
+                var mapsField = typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!;
+                Game? prevGame = Current.Game;
+                List<Map>? prevMaps = prevGame != null ? ((List<Map>?)mapsField.GetValue(prevGame))?.ToList() : null;
+                if (Current.Game == null) Current.Game = Blank<Game>();
+                mapsField.SetValue(Current.Game, new List<Map> { ddlfMap });
+
+                try
+                {
+                    var casterGround = Blank<Pawn>();
+                    var targetUpper = Blank<Pawn>();
+                    GrimoireProgressionTests.Set(casterGround, "mapIndexOrState", (sbyte)0);
+                    GrimoireProgressionTests.Set(targetUpper, "mapIndexOrState", (sbyte)0);
+                    GrimoireProgressionTests.Set(casterGround, "positionInt", new IntVec3(6, 0, 6));
+                    GrimoireProgressionTests.Set(targetUpper, "positionInt", new IntVec3(6, 0, 6));
+                    floorSet.Invoke(null, [casterGround, 0]);
+                    floorSet.Invoke(null, [targetUpper, 1]);
+
+                    Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.AreThingsOnDifferentLevels(casterGround, targetUpper),
+                        "AreThingsOnDifferentLevels detects Ground (0) vs Upper (1) pawns sharing (x,z) in dd.Logical Floors");
+
+                    // Magic Cooler launched by Ground Floor (0) mage under Upper Floor (1) MUST stay on Floor 0 during CrossFlightImpact.Prefix!
+                    var coolerProj = Blank<Projectile_Cooler>();
+                    coolerProj.def = coolerDef;
+                    GrimoireProgressionTests.Set(coolerProj, "mapIndexOrState", (sbyte)0);
+                    GrimoireProgressionTests.Set(coolerProj, "positionInt", new IntVec3(6, 0, 6));
+                    floorSet.Invoke(null, [coolerProj, 0]);
+
+                    MethodInfo crossImpactPrefix = crossImpactType.GetMethod("Prefix", BindingFlags.NonPublic | BindingFlags.Static)!;
+                    crossImpactPrefix.Invoke(null, [coolerProj]);
+                    Check.Equal(0, (int)floorOf.Invoke(null, [coolerProj])!,
+                        "dd.Logical Floors CrossFlightImpact keeps Magic Cooler on Ground Floor (0) instead of teleporting to Upper Floor (1)");
+                }
+                finally
+                {
+                    if (prevGame != null && prevMaps != null)
+                        mapsField.SetValue(prevGame, prevMaps);
+                    Current.Game = prevGame;
+                }
+            }
+            finally
+            {
+                floorsType.GetField("AnyUpper", BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, prevAnyUpper);
+            }
+        }
+
+        // 4. DeepRim Z-Levels (3836028077) live assembly integration check
+        string drCoreDll = Path.Combine(workshopRoot, "3836028077", "Assemblies", "ZLevels.Core.dll");
+        string drMainDll = Path.Combine(workshopRoot, "3836028077", "Assemblies", "ZLevels.dll");
+        if (File.Exists(drCoreDll) && File.Exists(drMainDll))
+        {
+            Assembly drCoreAsm = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "ZLevels.Core")
+                ?? Assembly.LoadFrom(drCoreDll);
+            Assembly drMainAsm = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "ZLevels" && a.GetType("ZLevels.ZIsolation") != null)
+                ?? Assembly.LoadFrom(drMainDll);
+            TorannMagic.Compatibility.TrueLevelsCompat.RefreshBindingsAndPatch();
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDeepRimZLevelsAvailable, "DeepRim Z-Levels 1.7 binds cleanly");
+
+            Type v1LayoutType = drCoreAsm.GetType("ZLevels.Core.V1LevelLayout", throwOnError: true)!;
+            Type isoCompType = drMainAsm.GetType("ZLevels.ZIsolationMapComponent", throwOnError: true)!;
+            Type combatCompType = drMainAsm.GetType("ZLevels.ZCombatMapComponent", throwOnError: true)!;
+            Type drDefOfType = drMainAsm.GetType("ZLevels.ZLevelsDefOf", throwOnError: true)!;
+            Type drLaunchPatchType = drMainAsm.GetType("ZLevels.Patch_Projectile_Launch", throwOnError: true)!;
+            Type drPolicyType = drMainAsm.GetType("ZLevels.ZDownShotPolicy", throwOnError: true)!;
+
+            RuntimeLog.EnsureHeadlessDefOfInitialized(drDefOfType);
+            var zlOpenAir = Blank<TerrainDef>();
+            zlOpenAir.defName = "ZL_OpenAir";
+            drDefOfType.GetField("ZL_OpenAir", BindingFlags.Public | BindingFlags.Static)!.SetValue(null, zlOpenAir);
+
+            // Layout with width=20, groundZ=20, levels=[0, 1] -> Stride=136, FullHeight=272 (VoidGap=100 between Z=20..135)
+            object drLayout = Activator.CreateInstance(v1LayoutType, [20, 20, new List<int> { 0, 1 }])!;
+            int fullHeight = (int)v1LayoutType.GetProperty("FullHeight")!.GetValue(drLayout)!;
+            int stride = (int)v1LayoutType.GetProperty("Stride")!.GetValue(drLayout)!;
+
+            var drMap = Blank<Map>();
+            drMap.uniqueID = 774212;
+            drMap.info = new MapInfo();
+            sizeIntField.SetValue(drMap.info, new IntVec3(20, 1, fullHeight));
+            drMap.cellIndices = new CellIndices(drMap);
+            drMap.terrainGrid = new TerrainGrid(drMap);
+            for (int i = 0; i < drMap.terrainGrid.topGrid.Length; i++)
+                drMap.terrainGrid.topGrid[i] = floorDef;
+            drMap.components = new List<MapComponent>();
+
+            object isoComp = RuntimeHelpers.GetUninitializedObject(isoCompType);
+            typeof(MapComponent).GetField("map", BindingFlags.Instance | BindingFlags.Public)!.SetValue(isoComp, drMap);
+            foreach (FieldInfo fi in isoCompType.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
+            {
+                if (fi.FieldType == typeof(bool) && fi.Name.IndexOf("ready", StringComparison.OrdinalIgnoreCase) >= 0)
+                    fi.SetValue(isoComp, true);
+                else if (fi.FieldType == v1LayoutType)
+                    fi.SetValue(isoComp, drLayout);
+            }
+            isoCompType.GetProperty("Ready", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetSetMethod(true)?.Invoke(isoComp, [true]);
+            isoCompType.GetProperty("Layout", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetSetMethod(true)?.Invoke(isoComp, [drLayout]);
+            drMap.components.Add((MapComponent)isoComp);
+
+            // Ordering-resilience check: even if an earlier test leaves Current.Game as Blank<Game>() with components == null,
+            // TryGetDeepRimLayout must still resolve ZIsolationMapComponent cleanly via ZIsolation.For(map)!
+            var mapsField = typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            Game? prevGame = Current.Game;
+            List<Map>? prevMaps = prevGame != null ? ((List<Map>?)mapsField.GetValue(prevGame))?.ToList() : null;
+            Current.Game = Blank<Game>(); // components intentionally null to reproduce full-suite ordering state
+            mapsField.SetValue(Current.Game, new List<Map> { drMap });
+            try
+            {
+                Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.HasMapLevels(drMap), "DeepRim layout recognized by HasMapLevels even when Current.Game.components is null");
+                Check.Equal(0, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(drMap, new IntVec3(6, 0, 6)), "DeepRim ground cell level = 0");
+                Check.Equal(1, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(drMap, new IntVec3(6, 0, stride + 6)), "DeepRim upper band cell level = 1");
+                Check.Equal(int.MinValue, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(drMap, new IntVec3(6, 0, 35)), "DeepRim VoidGap gutter cell = int.MinValue");
+                Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsDisallowedDeployCell(drMap, new IntVec3(6, 0, 35)), "DeepRim VoidGap gutter rejected for deploy");
+                Check.Equal(2f, TorannMagic.Compatibility.TrueLevelsCompat.HorizontalPlanDistance(drMap, new IntVec3(6, 0, 6), new IntVec3(8, 0, stride + 6)),
+                    "DeepRim HorizontalPlanDistance strips 136-row Z-band stride cleanly");
+
+                var drCooler = Blank<Projectile_Cooler>();
+                drCooler.def = coolerDef;
+                GrimoireProgressionTests.Set(drCooler, "mapIndexOrState", (sbyte)0);
+
+                var origVec = new UnityEngine.Vector3(5.5f, 0f, 6.5f);
+                var destVec = new UnityEngine.Vector3(6.5f, 0f, 6.5f);
+                object[] launchArgs =
+                [
+                    drCooler,
+                    new LocalTargetInfo(new IntVec3(6, 0, 6)),
+                    new LocalTargetInfo(new IntVec3(6, 0, 6)),
+                    ProjectileHitFlags.IntendedTarget,
+                    origVec,
+                    destVec,
+                    10,
+                    10
+                ];
+                drLaunchPatchType.GetMethod("Postfix", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, launchArgs);
+                Check.Equal(6, new IntVec3((UnityEngine.Vector3)launchArgs[5]).z,
+                    "DeepRim Patch_Projectile_Launch keeps Magic Cooler destination on Ground Level 0 instead of TryTop Level 1");
+
+                // Verify ZDownShotPolicy.WeaponProblem accepts spawned Verb_UseAbility casters
+                var drCaster = Blank<Pawn>();
+                GrimoireProgressionTests.Set(drCaster, "mapIndexOrState", (sbyte)0);
+                spellVerb.caster = drCaster;
+                object? problem = drPolicyType.GetMethod("WeaponProblem", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, [spellVerb]);
+                Check.Equal(true, problem == null, "DeepRim ZDownShotPolicy.WeaponProblem permits RWoM Verb_SB cross-level 3D LoS checks");
+            }
+            finally
+            {
+                spellVerb.caster = null;
+                if (prevGame != null && prevMaps != null)
+                    mapsField.SetValue(prevGame, prevMaps);
+                Current.Game = prevGame;
+            }
+        }
+
+        // 5. As above, So below II (3776015553) live assembly integration check
+        string abDll = Path.Combine(workshopRoot, "3776015553", "1.7", "Assemblies", "AsAboveSoBelow.dll");
+        if (File.Exists(abDll))
+        {
+            Assembly abAsm = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "AsAboveSoBelow")
+                ?? Assembly.LoadFrom(abDll);
+            TorannMagic.Compatibility.TrueLevelsCompat.RefreshBindingsAndPatch();
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.IsAsAboveSoBelowAvailable, "As above, So below II 1.7 binds cleanly");
+
+            Type abBandMapType = abAsm.GetType("AsAboveSoBelow.ABBandMap", throwOnError: true)!;
+            Type abBandsType = abAsm.GetType("AsAboveSoBelow.ABBands", throwOnError: true)!;
+            Type abShaftType = abAsm.GetType("AsAboveSoBelow.ABShaft", throwOnError: true)!;
+
+            // BandCount=3, bandHeight=20, surfaceBand=1 -> Slot=64, totalZ=192
+            var abMap = Blank<Map>();
+            abMap.uniqueID = 774213;
+            abMap.info = new MapInfo();
+            sizeIntField.SetValue(abMap.info, new IntVec3(20, 1, 192));
+            abMap.cellIndices = new CellIndices(abMap);
+            abMap.components = new List<MapComponent>();
+
+            object abComp = Activator.CreateInstance(abBandMapType, [abMap])!;
+            abBandMapType.GetMethod("Setup", BindingFlags.Instance | BindingFlags.Public)!.Invoke(abComp, [3, 20, 1]);
+            abMap.components.Add((MapComponent)abComp);
+            abBandsType.GetMethod("RebindAfterLoad", BindingFlags.Public | BindingFlags.Static)!.Invoke(null, [abMap, abComp]);
+
+            Check.Equal(true, TorannMagic.Compatibility.TrueLevelsCompat.HasMapLevels(abMap), "AsAboveSoBelow2 banded map recognized by HasMapLevels");
+            Check.Equal(-1, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(abMap, new IntVec3(5, 0, 5)), "AsAboveSoBelow2 Band 0 = Level -1 (Basement)");
+            Check.Equal(0, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(abMap, new IntVec3(5, 0, 64 + 5)), "AsAboveSoBelow2 Band 1 = Level 0 (Surface)");
+            Check.Equal(1, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(abMap, new IntVec3(5, 0, 128 + 5)), "AsAboveSoBelow2 Band 2 = Level +1 (Upper)");
+            Check.Equal(int.MinValue, TorannMagic.Compatibility.TrueLevelsCompat.LevelOf(abMap, new IntVec3(5, 0, 64 + 25)), "AsAboveSoBelow2 gutter cell (z%64 >= 20) = int.MinValue");
+            Check.Equal(3f, TorannMagic.Compatibility.TrueLevelsCompat.HorizontalPlanDistance(abMap, new IntVec3(5, 0, 64 + 5), new IntVec3(8, 0, 128 + 5)),
+                "AsAboveSoBelow2 HorizontalPlanDistance projects across 64-row band slots");
+
+            MethodInfo isOverheadMethod = abShaftType.GetMethod("IsOverheadFire", BindingFlags.Public | BindingFlags.Static)!;
+            Check.Equal(false, (bool)isOverheadMethod.Invoke(null, [spellVerb])!,
+                "AsAboveSoBelow2 ABShaft.IsOverheadFire guarded to false for direct-LoS Verb_SB spells so balcony leaning works");
+        }
+    }
+
+    private static void AetherPassiveSculptureCeilingOverlayIconContrastAndRebindableHotkeys(RuntimeFixture f)
+    {
+        // 1. Sealed roofed bedroom with a Legendary Grand Arcalleum sculpture enriches mana smoothly up to <= 1.88f
+        //    and NEVER self-pressurizes past the 2.15f Arcane Overload threshold!
+        var prevGame = Current.Game;
+        var sbGame = Blank<Game>();
+        Current.Game = sbGame;
+        try
+        {
+            FieldInfo sizeIntField = typeof(MapInfo).GetField("sizeInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            var map = Blank<Map>();
+            map.uniqueID = 774220;
+            map.info = new MapInfo();
+            sizeIntField.SetValue(map.info, new IntVec3(12, 1, 12));
+            map.cellIndices = new CellIndices(map);
+            map.thingGrid = new ThingGrid(map);
+            map.roofGrid = new RoofGrid(map);
+            var rawRoofs = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(map.roofGrid)!;
+            var constructedRoof = new RoofDef { defName = "RoofConstructed", isThickRoof = false };
+            for (int i = 0; i < rawRoofs.Length; i++)
+                rawRoofs[i] = constructedRoof;
+
+            typeof(Game).GetField("maps", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(sbGame, new List<Map> { map });
+
+            var flow = new TorannMagic.AetherFlow.MapComponent_AetherFlow(map);
+            map.components = new List<MapComponent> { flow };
+
+            // Seal 5x5 indoor room (x=3..7, z=3..7) with Blocking Walls so zero mana leaks out
+            var blockWallDef = Blank<ThingDef>();
+            blockWallDef.defName = "TM_AetherBlockingWall";
+            blockWallDef.thingClass = typeof(Building);
+            blockWallDef.category = ThingCategory.Building;
+            blockWallDef.size = new IntVec2(1, 1);
+            blockWallDef.fillPercent = 1f;
+            blockWallDef.passability = Traversability.Impassable;
+            for (int x = 3; x <= 7; x++)
+            {
+                for (int z = 3; z <= 7; z++)
+                {
+                    if (x == 3 || x == 7 || z == 3 || z == 7)
+                    {
+                        var wall = (Building)Activator.CreateInstance(typeof(Building))!;
+                        wall.def = blockWallDef;
+                        GrimoireProgressionTests.Set(wall, "positionInt", new IntVec3(x, 0, z));
+                        GrimoireProgressionTests.Set(wall, "mapIndexOrState", (sbyte)0);
+                        map.thingGrid.Register(wall);
+                    }
+                }
+            }
+
+            var grandSculptDef = Blank<ThingDef>();
+            grandSculptDef.defName = "SculptureGrand";
+            grandSculptDef.thingClass = typeof(Building_Art);
+            grandSculptDef.category = ThingCategory.Building;
+            grandSculptDef.size = new IntVec2(3, 3);
+            grandSculptDef.comps = [new CompProperties { compClass = typeof(CompQuality) }];
+            var arcalleumDef = Blank<ThingDef>();
+            arcalleumDef.defName = "TM_Arcalleum";
+            var grandArcalleum = (Building_Art)Activator.CreateInstance(typeof(Building_Art))!;
+            grandArcalleum.def = grandSculptDef;
+            grandArcalleum.SetStuffDirect(arcalleumDef);
+            grandArcalleum.InitializeComps();
+            GrimoireProgressionTests.Set(grandArcalleum.GetComp<CompQuality>(), "qualityInt", QualityCategory.Legendary);
+            grandArcalleum.SetPositionDirect(new IntVec3(5, 0, 5));
+            GrimoireProgressionTests.Set(grandArcalleum, "mapIndexOrState", (sbyte)0);
+
+            flow.FinalizeInit();
+            flow.RegisterThing(grandArcalleum);
+            flow.StepNowSynchronously(180);
+
+            float centerDensity = flow.SampleCell(new IntVec3(5, 0, 5)).Density;
+            Check.Equal(true, centerDensity >= 1.40f && centerDensity <= 1.92f,
+                $"Sealed roofed room with Legendary Grand Arcalleum sculpture equilibrates safely ({centerDensity:F2}) well below 2.15 Arcane Overload");
+
+            // Verify CycleLocalOverlaySubMode opens hidden overlay, then cycles FlowAndDensity -> Impurities -> PermeabilityAndDucts -> FlowAndDensity
+            TorannMagic.AetherFlow.MapComponent_AetherFlow.ShowManaFlowOverlay = false;
+            TorannMagic.AetherFlow.MapComponent_AetherFlow.OverlaySubMode = TorannMagic.AetherFlow.AetherOverlaySubMode.FlowAndDensity;
+            TorannMagic.AetherFlow.AetherOverlayUI.CycleLocalOverlaySubMode(map);
+            Check.Equal(true, TorannMagic.AetherFlow.MapComponent_AetherFlow.ShowManaFlowOverlay, "First submode hotkey press reveals hidden Mana Flow overlay");
+            TorannMagic.AetherFlow.AetherOverlayUI.CycleLocalOverlaySubMode(map);
+            Check.Equal(TorannMagic.AetherFlow.AetherOverlaySubMode.Impurities, TorannMagic.AetherFlow.MapComponent_AetherFlow.OverlaySubMode, "Cycles to Impurities");
+            TorannMagic.AetherFlow.AetherOverlayUI.CycleLocalOverlaySubMode(map);
+            Check.Equal(TorannMagic.AetherFlow.AetherOverlaySubMode.PermeabilityAndDucts, TorannMagic.AetherFlow.MapComponent_AetherFlow.OverlaySubMode, "Cycles to PermeabilityAndDucts");
+            TorannMagic.AetherFlow.AetherOverlayUI.CycleLocalOverlaySubMode(map);
+            Check.Equal(TorannMagic.AetherFlow.AetherOverlaySubMode.FlowAndDensity, TorannMagic.AetherFlow.MapComponent_AetherFlow.OverlaySubMode, "Wraps back to FlowAndDensity");
+            TorannMagic.AetherFlow.MapComponent_AetherFlow.ShowManaFlowOverlay = false;
+        }
+        finally
+        {
+            Current.Game = prevGame;
+        }
+
+        // 2. Verify KeyBindingDefs (F7 / F8 in TM_KeyBindingCategory) + 8-language parity + high-contrast icon PNG
+        string defsPath = Path.Combine(f.Repository, "v1.7", "Defs", "AetherFlow", "TM_AetherFlow_Defs.xml");
+        XDocument defsDoc = XDocument.Load(defsPath);
+        var keyDefs = defsDoc.Root!.Elements("KeyBindingDef")
+            .ToDictionary(e => e.Element("defName")!.Value, e => (cat: e.Element("category")?.Value, key: e.Element("defaultKeyCodeA")?.Value));
+        Check.Equal(true, keyDefs.ContainsKey("TM_Key_ToggleAetherOverlay") && keyDefs["TM_Key_ToggleAetherOverlay"].key == "F7",
+            "TM_Key_ToggleAetherOverlay defaults to F7");
+        Check.Equal("TM_KeyBindingCategory", keyDefs["TM_Key_ToggleAetherOverlay"].cat,
+            "TM_Key_ToggleAetherOverlay grouped in TM_KeyBindingCategory");
+        Check.Equal(true, keyDefs.ContainsKey("TM_Key_CycleAetherSubMode") && keyDefs["TM_Key_CycleAetherSubMode"].key == "F8",
+            "TM_Key_CycleAetherSubMode defaults to F8");
+
+        string[] all8Langs = ["English", "Russian", "Ukrainian", "Spanish", "Portuguese", "PortugueseBrazilian", "ChineseSimplified", "Japanese"];
+        foreach (string lang in all8Langs)
+        {
+            string uxPath = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_MegaUpdateUX.xml");
+            XDocument uxDoc = XDocument.Load(uxPath);
+            Check.NotNull(uxDoc.Root!.Element("TM_SettingsTab_Hotkeys"), $"{lang} TM_SettingsTab_Hotkeys present");
+            Check.NotNull(uxDoc.Root!.Element("TM_CycleAetherSubModeHotkeyDesc"), $"{lang} TM_CycleAetherSubModeHotkeyDesc present");
+
+            if (lang != "English")
+            {
+                string kbPath = Path.Combine(f.Repository, "v1.7", "Languages", lang, "DefInjected", "KeyBindingDef", "TM_AetherFlow_Defs.xml");
+                XDocument kbDoc = XDocument.Load(kbPath);
+                Check.NotNull(kbDoc.Root!.Element("TM_Key_ToggleAetherOverlay.label"), $"{lang} TM_Key_ToggleAetherOverlay.label present");
+                Check.NotNull(kbDoc.Root!.Element("TM_Key_CycleAetherSubMode.label"), $"{lang} TM_Key_CycleAetherSubMode.label present");
+            }
+        }
+
+        string iconPngPath = Path.Combine(f.Repository, "v1.7", "Textures", "UI", "tm_overlay_manaflow.png");
+        byte[] iconBytes = File.ReadAllBytes(iconPngPath);
+        Check.Equal(true, iconBytes.Length > 2500, "High-contrast tm_overlay_manaflow.png exists with full medallion detail");
     }
 }

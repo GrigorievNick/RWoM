@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>Path ({0} nodes): {1} Notes ({2})</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>Auto-use: ON (click [AUTO] or right-click ability icon to toggle)</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>Auto-use: OFF (click [AUTO] or right-click ability icon to toggle)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Hotkeys</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Click a key slot to rebind, right-click or press × to clear, or ↺ to restore its default.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>Reset RWoM Hotkeys</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>None</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Clear binding</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Restore default key</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Cycles the local Mana Flow overlay between Flow &amp; Density, Impurities, and Permeability &amp; Ducts (opens the overlay if currently hidden).</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

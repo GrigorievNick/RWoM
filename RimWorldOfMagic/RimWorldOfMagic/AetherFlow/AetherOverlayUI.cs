@@ -655,28 +655,113 @@ namespace TorannMagic.AetherFlow
                 filterMode = FilterMode.Bilinear
             };
             Color32[] px = new Color32[sz * sz];
+            Color badgeDark = new Color(0.08f, 0.13f, 0.22f, 0.98f);
+            Color outerHalo = new Color(0.03f, 0.05f, 0.09f, 0.98f);
+            Color goldRim = new Color(0.96f, 0.86f, 0.56f, 1.00f);
+
             for (int y = 0; y < sz; y++)
             {
                 float ny = (y + 0.5f) / sz;
                 for (int x = 0; x < sz; x++)
                 {
                     float nx = (x + 0.5f) / sz;
-                    // Draw 3 wavy arcane stream ribbons!
+                    float dx = Mathf.Max(0f, Mathf.Abs(nx - 0.5f) - 0.24f);
+                    float dy = Mathf.Max(0f, Mathf.Abs(ny - 0.5f) - 0.24f);
+                    float rDist = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (rDist > 0.24f)
+                    {
+                        px[y * sz + x] = new Color32(0, 0, 0, 0);
+                        continue;
+                    }
+
+                    Color bg = rDist > 0.20f ? outerHalo : (rDist > 0.155f ? goldRim : badgeDark);
                     float a = 0f;
                     for (int wave = -1; wave <= 1; wave++)
                     {
-                        float cy = 0.5f + wave * 0.24f + Mathf.Sin(nx * Mathf.PI * 2f + wave * 0.8f) * 0.08f;
+                        float cy = 0.5f + wave * 0.21f + Mathf.Sin(nx * Mathf.PI * 2f + wave * 0.8f) * 0.065f;
                         float d = Mathf.Abs(ny - cy);
-                        if (d < 0.075f && nx > 0.10f && nx < 0.90f)
-                            a = Mathf.Max(a, 1f - d / 0.075f);
+                        if (d < 0.065f && nx > 0.17f && nx < 0.83f)
+                            a = Mathf.Max(a, 1f - d / 0.065f);
                     }
-                    Color col = Color.Lerp(new Color(0.25f, 0.84f, 0.96f), new Color(0.76f, 0.48f, 1.00f), nx);
-                    px[y * sz + x] = new Color(col.r, col.g, col.b, Mathf.Clamp01(a));
+                    Color streamCol = Color.Lerp(new Color(0.32f, 0.94f, 1.00f), new Color(0.92f, 0.68f, 1.00f), 1f - ny);
+                    streamCol = Color.Lerp(streamCol, Color.white, a * 0.55f);
+                    px[y * sz + x] = Color.Lerp(bg, streamCol, Mathf.Clamp01(a * 1.15f));
                 }
             }
             tex.SetPixels32(px);
             tex.Apply(false, false);
             return tex;
+        }
+
+        private static bool defaultHotkeysChecked;
+
+        public static void EnsureDefaultAetherHotkeysInitialized()
+        {
+            if (defaultHotkeysChecked) return;
+            var settings = ModOptions.Settings.Instance;
+            var prefs = KeyPrefs.KeyPrefsData;
+            if (settings == null || prefs?.keyPrefs == null) return;
+
+            defaultHotkeysChecked = true;
+            if (settings.migratedAetherOverlayDefaultHotkeys) return;
+
+            bool changed = false;
+            changed |= TryAssignDefaultHotkeyIfUnbound(prefs, "TM_Key_ToggleAetherOverlay", KeyCode.F7);
+            changed |= TryAssignDefaultHotkeyIfUnbound(prefs, "TM_Key_CycleAetherSubMode", KeyCode.F8);
+
+            settings.migratedAetherOverlayDefaultHotkeys = true;
+            if (changed)
+            {
+                try { KeyPrefs.Save(); } catch { }
+            }
+            try { settings.Write(); } catch { }
+        }
+
+        private static bool TryAssignDefaultHotkeyIfUnbound(KeyPrefsData prefs, string defName, KeyCode desiredKey)
+        {
+            KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail(defName);
+            if (kb == null) return false;
+            if (!prefs.keyPrefs.ContainsKey(kb))
+                prefs.keyPrefs[kb] = new KeyBindingData(kb.defaultKeyCodeA, kb.defaultKeyCodeB);
+
+            KeyCode curA = prefs.GetBoundKeyCode(kb, KeyPrefs.BindingSlot.A);
+            KeyCode curB = prefs.GetBoundKeyCode(kb, KeyPrefs.BindingSlot.B);
+            if (curA != KeyCode.None || curB != KeyCode.None) return false;
+
+            foreach (var kv in prefs.keyPrefs)
+            {
+                if (kv.Key == null || kv.Key == kb || kv.Value == null) continue;
+                if (kv.Value.keyBindingA == desiredKey || kv.Value.keyBindingB == desiredKey)
+                    return false;
+            }
+
+            prefs.SetBinding(kb, KeyPrefs.BindingSlot.A, desiredKey);
+            return true;
+        }
+
+        public static string AppendHotkeyHint(string baseTooltip, string keyDefName)
+        {
+            KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail(keyDefName);
+            if (kb == null || kb.MainKey == KeyCode.None) return baseTooltip;
+            return $"{baseTooltip} [{kb.MainKey.ToStringReadable()}]";
+        }
+
+        public static void CycleLocalOverlaySubMode(Map map)
+        {
+            if (map == null) return;
+            var comp = MapComponent_AetherFlow.For(map);
+            if (comp != null && !comp.IsOverlayEffectivelyVisible)
+            {
+                MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(map);
+                return;
+            }
+
+            MapComponent_AetherFlow.OverlaySubMode = MapComponent_AetherFlow.OverlaySubMode switch
+            {
+                AetherOverlaySubMode.FlowAndDensity => AetherOverlaySubMode.Impurities,
+                AetherOverlaySubMode.Impurities => AetherOverlaySubMode.PermeabilityAndDucts,
+                _ => AetherOverlaySubMode.FlowAndDensity
+            };
         }
 
         public static string FormatCompassDirection(float vx, float vz)
@@ -761,8 +846,9 @@ namespace TorannMagic.AetherFlow
 
             Text.Font = GameFont.Tiny;
             Text.Anchor = TextAnchor.MiddleLeft;
-            WorldAetherSample ws = WorldComponent_AetherCurrents.Current != null && map.Tile.Valid
-                ? WorldComponent_AetherCurrents.Current.SampleTile(map.Tile, 0)
+            PlanetTile hudTile = Compatibility.TrueLevelsCompat.ResolveColonyGroundTile(map, out _);
+            WorldAetherSample ws = WorldComponent_AetherCurrents.Current != null && hudTile.Valid
+                ? WorldComponent_AetherCurrents.Current.SampleTile(hudTile, 0)
                 : new WorldAetherSample { EffectiveDensity = 1f, BaseLeylineStrength = 0.65f };
 
             string tileTag = ws.IsConfluence
@@ -1178,13 +1264,15 @@ namespace TorannMagic.AetherFlow
             if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow)
                 return;
 
+            AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
+
             if (worldView)
             {
                 bool prev = MapComponent_AetherFlow.ShowWorldManaOverlay;
                 row.ToggleableIcon(
                     ref MapComponent_AetherFlow.ShowWorldManaOverlay,
                     AetherOverlayUI.OverlayIcon,
-                    "TM_ToggleWorldManaFlowTooltip".Translate(),
+                    AetherOverlayUI.AppendHotkeyHint("TM_ToggleWorldManaFlowTooltip".Translate(), "TM_Key_ToggleAetherOverlay"),
                     SoundDefOf.Mouseover_ButtonToggle);
                 if (prev != MapComponent_AetherFlow.ShowWorldManaOverlay && PlanetLayer.Selected != null)
                 {
@@ -1199,7 +1287,7 @@ namespace TorannMagic.AetherFlow
                 row.ToggleableIcon(
                     ref next,
                     AetherOverlayUI.OverlayIcon,
-                    "TM_ToggleLocalManaFlowTooltip".Translate(),
+                    AetherOverlayUI.AppendHotkeyHint("TM_ToggleLocalManaFlowTooltip".Translate(), "TM_Key_ToggleAetherOverlay"),
                     SoundDefOf.Mouseover_ButtonToggle);
                 if (next != activeNow)
                 {
@@ -1221,10 +1309,19 @@ namespace TorannMagic.AetherFlow
             }
             if (Find.CurrentMap == null || WorldRendererUtility.WorldRendered) return;
 
-            KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
-            if (kb != null && kb.KeyDownEvent)
+            AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
+
+            KeyBindingDef kbToggle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
+            if (kbToggle != null && kbToggle.MainKey != KeyCode.None && kbToggle.KeyDownEvent)
             {
                 MapComponent_AetherFlow.ToggleLocalOverlayOrPlacementPreview(Find.CurrentMap);
+                Event.current?.Use();
+            }
+
+            KeyBindingDef kbCycle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_CycleAetherSubMode");
+            if (kbCycle != null && kbCycle.MainKey != KeyCode.None && kbCycle.KeyDownEvent)
+            {
+                AetherOverlayUI.CycleLocalOverlaySubMode(Find.CurrentMap);
                 Event.current?.Use();
             }
 
@@ -1247,6 +1344,20 @@ namespace TorannMagic.AetherFlow
                 return;
             }
             if (!WorldRendererUtility.WorldRendered) return;
+
+            AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
+
+            KeyBindingDef kbToggle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");
+            if (kbToggle != null && kbToggle.MainKey != KeyCode.None && kbToggle.KeyDownEvent)
+            {
+                MapComponent_AetherFlow.ShowWorldManaOverlay = !MapComponent_AetherFlow.ShowWorldManaOverlay;
+                if (PlanetLayer.Selected != null)
+                {
+                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>(PlanetLayer.Selected);
+                }
+                Event.current?.Use();
+            }
+
             if (MapComponent_AetherFlow.ShowWorldManaOverlay)
             {
                 AetherOverlayUI.DrawWorldGlobeOverlayHUD();

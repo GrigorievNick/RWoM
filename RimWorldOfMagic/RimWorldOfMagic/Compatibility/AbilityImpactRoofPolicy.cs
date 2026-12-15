@@ -74,12 +74,16 @@ namespace TorannMagic.Compatibility
             typeof(Projectile_ThunderStrike)
         };
 
-        private static bool IsSkyOnlyCarrier(Projectile_AbilityBase projectile)
+        internal static bool IsSkyOnlyTypeOrDef(Type projectileType, string defName)
+        {
+            if (projectileType != null && SkyOnlyProjectileTypes.Contains(projectileType)) return true;
+            return !string.IsNullOrEmpty(defName) && SkyOnlyCarrierDefs.Contains(defName);
+        }
+
+        internal static bool IsSkyOnlyCarrier(Projectile_AbilityBase projectile)
         {
             if (projectile == null) return false;
-            if (SkyOnlyProjectileTypes.Contains(projectile.GetType())) return true;
-            string defName = projectile.def?.defName;
-            return !string.IsNullOrEmpty(defName) && SkyOnlyCarrierDefs.Contains(defName);
+            return IsSkyOnlyTypeOrDef(projectile.GetType(), projectile.def?.defName);
         }
 
         private static bool HasLocalSpawnPayload(Projectile_AbilityBase projectile, TMAbilityDef ability)

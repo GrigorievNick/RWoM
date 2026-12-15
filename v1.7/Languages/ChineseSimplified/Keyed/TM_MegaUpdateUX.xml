@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>最短路径（{0} 节点）：共 {1} 发展笔记（{2}）</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>自动施放：已开启（点击 [AUTO] 按钮或右键点击技能图标切换）</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>自动施放：已关闭（点击 [AUTO] 按钮或右键点击技能图标切换）</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>快捷键</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>点击键位进行改键，右键或按 × 清除绑定，按 ↺ 恢复默认键位。</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>重置 RWoM 快捷键</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>无</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>清除绑定</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>恢复默认键位</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>在流量与浓度、杂质瘴气、渗透与管道三种魔力流图层模式间循环切换（若图层未开启则直接开启）。</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

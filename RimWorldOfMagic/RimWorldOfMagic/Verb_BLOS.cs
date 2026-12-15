@@ -10,6 +10,7 @@ namespace TorannMagic
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
             if (CasterPawn?.Spawned != true || CasterPawn.Map.Disposed || !targ.IsValid) return false;
+            targ = Compatibility.TrueLevelsCompat.ResolveLocationThroughOpenAir(CasterPawn.Map, targ);
             Compatibility.AbilityTargeting.EnsureVerbTracker(this, CasterPawn);
             if (Compatibility.AbilityTargeting.TryGetSpawnedStructureDef(verbProps, Ability?.Def, out ThingDef structureDef) &&
                 !Compatibility.AbilityTargeting.CanDeployStructure(CasterPawn.Map, targ.Cell, structureDef))
@@ -19,9 +20,11 @@ namespace TorannMagic
 
             if (targ.CenterVector3.InBoundsWithNullCheck(base.CasterPawn.Map) && !targ.Cell.Fogged(base.CasterPawn.Map))
             {
-                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
+                bool requiresLos = Compatibility.AbilityTargeting.RequiresLineOfSight(this);
+                if (Compatibility.TrueLevelsCompat.CanReachRange(
+                    CasterPawn.Map, root, targ.Cell, Compatibility.AbilityTargeting.EffectiveRange(this), requiresLos))
                 {
-                    validTarg = !Compatibility.AbilityTargeting.RequiresLineOfSight(this)
+                    validTarg = !requiresLos
                         || this.TryFindShootLineFromTo(root, targ, out _);
                 }
                 else

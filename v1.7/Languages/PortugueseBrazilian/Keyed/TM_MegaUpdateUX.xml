@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>Caminho ({0} nós): {1} Notas ({2})</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>Uso automático: ATIVADO (clique em [AUTO] ou com o botão direito no ícone para alternar)</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>Uso automático: DESATIVADO (clique em [AUTO] ou com o botão direito no ícone para alternar)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Atalhos</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Clique em um slot para redefinir, botão direito ou × para limpar, ou ↺ para restaurar o padrão.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>Redefinir atalhos RWoM</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>Nenhum</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Limpar atalho</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Restaurar tecla padrão</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Alterna o submodo da camada de fluxo de mana (Fluxo / Impurezas / Dutos) ou abre a camada se estiver oculta.</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

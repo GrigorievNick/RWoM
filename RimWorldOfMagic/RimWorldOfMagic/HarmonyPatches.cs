@@ -7714,6 +7714,8 @@ namespace TorannMagic
         {
             if (map == null || !source.IsValid || !target.IsValid)
                 return false;
+            if (Compatibility.TrueLevelsCompat.AreOnDifferentLevels(map, source, target, out _, out _))
+                return true;
             if (!rimLayersCrossResolved)
             {
                 rimLayersCrossResolved = true;
@@ -7805,7 +7807,8 @@ namespace TorannMagic
                 {
                     return true;
                 }
-                if (IsRimLayersCrossFloorPair(map, seer.Position, targetThing.Position))
+                if (IsRimLayersCrossFloorPair(map, seer.Position, targetThing.Position)
+                    || Compatibility.TrueLevelsCompat.AreThingsOnDifferentLevels(seer, targetThing))
                 {
                     if (evaluatingCrossFloorSmokeSight)
                     {
@@ -7893,7 +7896,8 @@ namespace TorannMagic
             }
             if (currentTarget.Thing is Pawn targetPawn)
             {
-                if (!targetPawn.Spawned || targetPawn.Dead || targetPawn.Map != turret.Map
+                if (!targetPawn.Spawned || targetPawn.Dead
+                    || (targetPawn.Map != turret.Map && !Compatibility.TrueLevelsCompat.AreSameColonyMultiFloorMaps(turret.Map, targetPawn.Map))
                     || IsHiddenFromTargeting(targetPawn) || targetPawn.IsPsychologicallyInvisible())
                 {
                     return true;

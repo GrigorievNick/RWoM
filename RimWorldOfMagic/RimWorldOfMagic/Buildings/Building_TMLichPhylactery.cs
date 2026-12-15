@@ -75,8 +75,23 @@ namespace TorannMagic.Buildings
             if (magDef == null) return 0;
 
             int needed = MaxMagicyteFuel - storedMagicyte;
+            int added = ConsumeMagicyteFromMap(Map, magDef, ref needed);
+            if (needed > 0)
+            {
+                foreach (Map linkedMap in Compatibility.TrueLevelsCompat.GetLinkedColonyMaps(Map))
+                {
+                    if (needed <= 0) break;
+                    if (linkedMap?.listerThings == null) continue;
+                    added += ConsumeMagicyteFromMap(linkedMap, magDef, ref needed);
+                }
+            }
+            return added;
+        }
+
+        private int ConsumeMagicyteFromMap(Map sourceMap, ThingDef magDef, ref int needed)
+        {
             int added = 0;
-            List<Thing> stacks = Map.listerThings.ThingsOfDef(magDef).Where(t =>
+            List<Thing> stacks = sourceMap.listerThings.ThingsOfDef(magDef).Where(t =>
                 t != null && t.Spawned && !t.Destroyed
                 && (t as ThingWithComps)?.GetComp<CompForbiddable>()?.Forbidden != true).ToList();
             for (int i = 0; i < stacks.Count && needed > 0; i++)

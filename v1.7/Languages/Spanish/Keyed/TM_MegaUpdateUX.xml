@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>Ruta ({0} nodos): {1} Notas ({2})</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>Uso automático: ACTIVADO (clic en [AUTO] o clic derecho en el icono para cambiar)</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>Uso automático: DESACTIVADO (clic en [AUTO] o clic derecho en el icono para cambiar)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Atajos</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Haz clic en una ranura para reasignar, clic derecho o × para borrar, o ↺ para restaurar.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>Restablecer atajos RWoM</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>Ninguno</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Borrar atajo</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Restaurar tecla predeterminada</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Cambia el submodo de la capa de flujo de maná (Flujo y densidad / Impurezas / Conductos) o abre la capa si está oculta.</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

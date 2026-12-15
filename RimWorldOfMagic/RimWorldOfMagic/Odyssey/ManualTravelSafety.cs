@@ -171,7 +171,7 @@ namespace TorannMagic.Odyssey
             {
                 Compatibility.AbilityTargeting.EnsureVerbTracker(ability.Verb, pawn);
                 float maxRange = Compatibility.AbilityTargeting.EffectiveRange(ability.Verb);
-                if (!Compatibility.AbilityTargeting.IsWithinRange(pawn.Position, target, maxRange, ability.Verb?.verbProps?.minRange ?? 0f, passage != null))
+                if (!Compatibility.AbilityTargeting.IsWithinRange(pawn.Position, target, maxRange, ability.Verb?.verbProps?.minRange ?? 0f, passage != null, map))
                 {
                     Compatibility.AbilityTargeting.RejectKey("TM_OutOfRange", pawn);
                     return null;

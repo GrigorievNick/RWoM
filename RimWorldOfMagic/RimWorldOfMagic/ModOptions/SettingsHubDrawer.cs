@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -12,7 +13,8 @@ namespace TorannMagic.ModOptions
         DisplayAndVisuals = 2,
         Classes = 3,
         EventsAndRetaliation = 4,
-        GolemsAndFactions = 5
+        GolemsAndFactions = 5,
+        Hotkeys = 6
     }
 
     /// <summary>
@@ -114,7 +116,7 @@ namespace TorannMagic.ModOptions
                 bool searching = !string.IsNullOrWhiteSpace(SearchQuery);
                 if (!searching)
                 {
-                    // 6-Tab Navigation Strip
+                    // 7-Tab Navigation Strip
                     (SettingsHubTab tab, string key, string fb)[] tabs =
                     {
                         (SettingsHubTab.General, "TM_SettingsTab_General", "General"),
@@ -122,7 +124,8 @@ namespace TorannMagic.ModOptions
                         (SettingsHubTab.DisplayAndVisuals, "TM_SettingsTab_Display", "Display & Visuals"),
                         (SettingsHubTab.Classes, "TM_SettingsTab_Classes", "Classes"),
                         (SettingsHubTab.EventsAndRetaliation, "TM_SettingsTab_Events", "Events & Retaliation"),
-                        (SettingsHubTab.GolemsAndFactions, "TM_SettingsTab_GolemsFactions", "Golems & Factions")
+                        (SettingsHubTab.GolemsAndFactions, "TM_SettingsTab_GolemsFactions", "Golems & Factions"),
+                        (SettingsHubTab.Hotkeys, "TM_SettingsTab_Hotkeys", "Hotkeys")
                     };
 
                     float tabW = (canvas.width + 4f) / tabs.Length;
@@ -173,6 +176,8 @@ namespace TorannMagic.ModOptions
                     DrawEventsSection(s, w, ref cy, q, searching);
                 if (searching || ActiveTab == SettingsHubTab.GolemsAndFactions)
                     DrawGolemsAndFactionsSection(s, w, ref cy, q, searching);
+                if (searching || ActiveTab == SettingsHubTab.Hotkeys)
+                    DrawHotkeysSection(w, ref cy, q, searching);
 
                 if (Event.current == null || Event.current.type == EventType.Layout || Event.current.type == EventType.Repaint)
                     lastMeasuredHeight = cy + 16f;
@@ -288,8 +293,191 @@ namespace TorannMagic.ModOptions
                     "TM_AetherViscosityDesc",
                     Settings.ClampAetherViscosity(s.aetherViscosity),
                     0.40f, 2.00f, "40%", "200%", 0.05f, w, ref y, q));
+                if (string.IsNullOrEmpty(q))
+                {
+                    AetherFlow.AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
+                    DrawKeyBindingRow("TM_Key_ToggleAetherOverlay", "Toggle Mana Flow overlay (Map & World)", "TM_ToggleLocalManaFlowTooltip", w, ref y, null);
+                    DrawKeyBindingRow("TM_Key_CycleAetherSubMode", "Cycle Mana Flow overlay mode (Flow / Impurities / Ducts)", "TM_CycleAetherSubModeHotkeyDesc", w, ref y, null);
+                }
             }
             y += 8f;
+        }
+
+        private sealed class TM_Dialog_DefineBinding : Dialog_DefineBinding
+        {
+            public TM_Dialog_DefineBinding(KeyPrefsData keyPrefsData, KeyBindingDef keyDef, KeyPrefs.BindingSlot slot)
+                : base(keyPrefsData, keyDef, slot)
+            {
+            }
+
+            public override void PostClose()
+            {
+                base.PostClose();
+                try { KeyPrefs.Save(); } catch { }
+            }
+        }
+
+        private static readonly (string defName, string fallbackLabel, string tipKey)[] AllRwomHotkeys =
+        {
+            ("TM_Key_ToggleAetherOverlay", "Toggle Mana Flow overlay (Map & World)", "TM_ToggleLocalManaFlowTooltip"),
+            ("TM_Key_CycleAetherSubMode", "Cycle Mana Flow overlay mode (Flow / Impurities / Ducts)", "TM_CycleAetherSubModeHotkeyDesc"),
+            ("TM_Key_OpenGrimoire", "Open Grimoire", null),
+            ("TM_Key_OpenColonyAtlas", "Toggle Colony Atlas", null),
+            ("TM_Key_CycleLoadout", "Cycle Ability Bar loadout", null),
+            ("TM_Key_AbilitySlot1", "Ability slot 1", null),
+            ("TM_Key_AbilitySlot2", "Ability slot 2", null),
+            ("TM_Key_AbilitySlot3", "Ability slot 3", null),
+            ("TM_Key_AbilitySlot4", "Ability slot 4", null),
+            ("TM_Key_AbilitySlot5", "Ability slot 5", null),
+            ("TM_Key_AbilitySlot6", "Ability slot 6", null),
+            ("TM_Key_AbilitySlot7", "Ability slot 7", null),
+            ("TM_Key_AbilitySlot8", "Ability slot 8", null),
+            ("TM_Key_AbilitySlot9", "Ability slot 9", null),
+            ("TM_Key_AbilitySlot10", "Ability slot 10", null)
+        };
+
+        private static void DrawHotkeysSection(float w, ref float y, string q, bool showHeader)
+        {
+            AetherFlow.AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
+            if (showHeader)
+                DrawSectionHeader(Tr("TM_SettingsTab_Hotkeys", "Hotkeys"), w, ref y);
+
+            if (string.IsNullOrEmpty(q))
+            {
+                GUI.color = new Color(0.80f, 0.84f, 0.90f);
+                Widgets.Label(new Rect(4f, y, w - 220f, 26f),
+                    Tr("TM_Settings_HotkeysHint", "Click a key slot to rebind, right-click or press × to clear, or ↺ to restore its default."));
+                GUI.color = Color.white;
+
+                Rect resetAllRect = new Rect(w - 210f, y, 206f, 26f);
+                if (Widgets.ButtonText(resetAllRect, Tr("TM_Settings_ResetAllHotkeys", "Reset RWoM Hotkeys")))
+                {
+                    ResetAllRwomHotkeysToDefault();
+                }
+                y += 32f;
+            }
+
+            for (int i = 0; i < AllRwomHotkeys.Length; i++)
+            {
+                var hk = AllRwomHotkeys[i];
+                DrawKeyBindingRow(hk.defName, hk.fallbackLabel, hk.tipKey, w, ref y, q);
+            }
+            y += 8f;
+        }
+
+        private static void ResetAllRwomHotkeysToDefault()
+        {
+            var prefs = KeyPrefs.KeyPrefsData;
+            if (prefs?.keyPrefs == null) return;
+            for (int i = 0; i < AllRwomHotkeys.Length; i++)
+            {
+                KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail(AllRwomHotkeys[i].defName);
+                if (kb == null) continue;
+                EnsureKeyPrefEntry(prefs, kb);
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.A, kb.defaultKeyCodeA);
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.B, kb.defaultKeyCodeB);
+            }
+            try { KeyPrefs.Save(); } catch { }
+        }
+
+        private static void EnsureKeyPrefEntry(KeyPrefsData prefs, KeyBindingDef kb)
+        {
+            if (prefs?.keyPrefs != null && kb != null && !prefs.keyPrefs.ContainsKey(kb))
+            {
+                prefs.keyPrefs[kb] = new KeyBindingData(kb.defaultKeyCodeA, kb.defaultKeyCodeB);
+            }
+        }
+
+        private static void DrawKeyBindingRow(string defName, string fallbackLabel, string tipKey, float w, ref float y, string q)
+        {
+            KeyBindingDef kb = DefDatabase<KeyBindingDef>.GetNamedSilentFail(defName);
+            if (kb == null) return;
+
+            string label = !string.IsNullOrEmpty(kb.label) ? kb.LabelCap.ToString() : fallbackLabel;
+            string tip = !string.IsNullOrEmpty(tipKey) && LanguageDatabase.activeLanguage != null && tipKey.CanTranslate()
+                ? tipKey.Translate().ToString()
+                : fallbackLabel;
+
+            var prefs = KeyPrefs.KeyPrefsData;
+            EnsureKeyPrefEntry(prefs, kb);
+            KeyCode keyA = prefs != null ? prefs.GetBoundKeyCode(kb, KeyPrefs.BindingSlot.A) : kb.defaultKeyCodeA;
+            KeyCode keyB = prefs != null ? prefs.GetBoundKeyCode(kb, KeyPrefs.BindingSlot.B) : kb.defaultKeyCodeB;
+
+            string keyAText = keyA == KeyCode.None ? Tr("TM_Hotkey_None", "None") : keyA.ToStringReadable();
+            string keyBText = keyB == KeyCode.None ? Tr("TM_Hotkey_None", "None") : keyB.ToStringReadable();
+
+            if (!MatchesFilter(q, label, fallbackLabel, tip, defName, keyAText, keyBText, "hotkey", "keybind", "клавиш", "бинды", "кнопк"))
+                return;
+
+            Rect row = new Rect(4f, y, w - 8f, 28f);
+            if (Mouse.IsOver(row))
+                Widgets.DrawHighlight(row);
+            if (!string.IsNullOrEmpty(tip))
+                TooltipHandler.TipRegion(row, tip);
+
+            const float slotW = 114f;
+            const float smallBtnW = 28f;
+            float controlsW = slotW * 2f + smallBtnW * 2f + 14f;
+
+            Text.Anchor = TextAnchor.MiddleLeft;
+            Widgets.Label(new Rect(row.x + 4f, row.y, Mathf.Max(120f, row.width - controlsW - 8f), row.height), label);
+            Text.Anchor = TextAnchor.UpperLeft;
+
+            float bx = row.xMax - controlsW;
+            Rect slotARect = new Rect(bx, row.y + 1f, slotW, 26f);
+            DrawKeySlotButton(slotARect, prefs, kb, KeyPrefs.BindingSlot.A, keyA, keyAText);
+
+            bx += slotW + 4f;
+            Rect slotBRect = new Rect(bx, row.y + 1f, slotW, 26f);
+            DrawKeySlotButton(slotBRect, prefs, kb, KeyPrefs.BindingSlot.B, keyB, keyBText);
+
+            bx += slotW + 4f;
+            Rect clearRect = new Rect(bx, row.y + 1f, smallBtnW, 26f);
+            TooltipHandler.TipRegion(clearRect, Tr("TM_Hotkey_ClearTip", "Clear binding"));
+            if (Widgets.ButtonText(clearRect, "×") && prefs != null)
+            {
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.A, KeyCode.None);
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.B, KeyCode.None);
+                try { KeyPrefs.Save(); } catch { }
+            }
+
+            bx += smallBtnW + 3f;
+            Rect resetRect = new Rect(bx, row.y + 1f, smallBtnW, 26f);
+            TooltipHandler.TipRegion(resetRect, Tr("TM_Hotkey_ResetTip", "Restore default key"));
+            if (Widgets.ButtonText(resetRect, "↺") && prefs != null)
+            {
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.A, kb.defaultKeyCodeA);
+                prefs.SetBinding(kb, KeyPrefs.BindingSlot.B, kb.defaultKeyCodeB);
+                try { KeyPrefs.Save(); } catch { }
+            }
+
+            y += 30f;
+        }
+
+        private static void DrawKeySlotButton(Rect rect, KeyPrefsData prefs, KeyBindingDef kb, KeyPrefs.BindingSlot slot, KeyCode curKey, string label)
+        {
+            if (prefs == null)
+            {
+                Widgets.ButtonText(rect, label, active: false);
+                return;
+            }
+
+            if (Event.current != null && Event.current.type == EventType.MouseDown && Event.current.button == 1 && Mouse.IsOver(rect))
+            {
+                prefs.SetBinding(kb, slot, KeyCode.None);
+                try { KeyPrefs.Save(); } catch { }
+                Event.current.Use();
+                return;
+            }
+
+            Color prev = GUI.color;
+            if (curKey == KeyCode.None)
+                GUI.color = new Color(0.68f, 0.70f, 0.76f);
+            if (Widgets.ButtonText(rect, label))
+            {
+                Find.WindowStack?.Add(new TM_Dialog_DefineBinding(prefs, kb, slot));
+            }
+            GUI.color = prev;
         }
 
         private static void DrawAutocastAndAISection(Settings s, float w, ref float y, string q, bool showHeader)

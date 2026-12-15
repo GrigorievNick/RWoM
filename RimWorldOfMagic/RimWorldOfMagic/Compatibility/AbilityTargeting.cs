@@ -247,11 +247,14 @@ namespace TorannMagic.Compatibility
             return range;
         }
 
-        public static bool IsWithinRange(IntVec3 origin, LocalTargetInfo target, float maxRange, float minRange = 0f, bool inclusiveMax = false)
+        public static bool IsWithinRange(IntVec3 origin, LocalTargetInfo target, float maxRange, float minRange = 0f, bool inclusiveMax = false, Map map = null)
         {
             if (!origin.IsValid || !target.IsValid) return false;
             if (maxRange <= 0f) return true;
-            float dist = (origin - target.Cell).LengthHorizontal;
+            Map effectiveMap = map ?? (target.HasThing ? target.Thing.Map : null);
+            float dist = effectiveMap != null
+                ? TrueLevelsCompat.HorizontalPlanDistance(effectiveMap, origin, target.Cell)
+                : (origin - target.Cell).LengthHorizontal;
             if (minRange > 0f && dist < minRange) return false;
             return inclusiveMax ? dist <= maxRange : dist < maxRange;
         }
@@ -295,7 +298,7 @@ namespace TorannMagic.Compatibility
         public static bool CanDeployStructure(Map map, IntVec3 cell, ThingDef structureDef, Thing ignoreThing = null)
         {
             if (map == null || map.Disposed || Scribe.mode != LoadSaveMode.Inactive || !cell.IsValid ||
-                map.thingGrid == null || !cell.InBounds(map))
+                map.thingGrid == null || !cell.InBounds(map) || TrueLevelsCompat.IsDisallowedDeployCell(map, cell))
                 return false;
             var normal = map.pathing?.Normal?.pathGrid;
             var fences = map.pathing?.FenceBlocked?.pathGrid;
@@ -324,6 +327,8 @@ namespace TorannMagic.Compatibility
             if (map == null || maxRadius <= 0f) return false;
             foreach (IntVec3 candidate in GenRadial.RadialCellsAround(center, maxRadius, false))
             {
+                if (!TrueLevelsCompat.AreOnSameValidLevel(map, center, candidate))
+                    continue;
                 if (CanDeployStructure(map, candidate, structureDef))
                 {
                     deployCell = candidate;
@@ -414,6 +419,8 @@ namespace TorannMagic.Compatibility
             Map map = caster?.Map;
             if (verb == null || map == null || !target.IsValid || !target.Cell.InBounds(map))
                 return target;
+
+            target = TrueLevelsCompat.ResolveLocationThroughOpenAir(map, target);
 
             if (verb is Verb_ReverseTime)
             {
@@ -789,7 +796,7 @@ namespace TorannMagic.Compatibility
 
             EnsureVerbTracker(verb, caster);
             float maxRange = EffectiveRange(verb);
-            if (!IsWithinRange(caster.Position, target, maxRange, verb.verbProps?.minRange ?? 0f))
+            if (!IsWithinRange(caster.Position, target, maxRange, verb.verbProps?.minRange ?? 0f, map: caster.Map))
             {
                 RejectKey("TM_OutOfRange", caster);
                 return false;
@@ -812,7 +819,7 @@ namespace TorannMagic.Compatibility
             if (verb?.CasterPawn?.Spawned != true || !target.IsValid) return false;
             EnsureVerbTracker(verb, verb.CasterPawn);
             bool inclusive = verb is Verb_BreachSeal || verb is ClassProgression.Verb_CommanderCoordination;
-            if (!IsWithinRange(origin, target, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive))
+            if (!IsWithinRange(origin, target, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive, verb.CasterPawn.Map))
                 return false;
             if (verb is Verb_UseAbility ua && ua.UseAbilityProps != null && !ua.UseAbilityProps.canCastInMelee &&
                 origin.AdjacentTo8WayOrInside(target.Cell) && target.Thing != verb.CasterPawn)
@@ -912,7 +919,7 @@ namespace TorannMagic.Compatibility
             float bestScore = float.MaxValue;
             foreach (IntVec3 c in rect)
             {
-                if (!IsWithinRange(c, target, maxRange, minRange, inclusive))
+                if (!IsWithinRange(c, target, maxRange, minRange, inclusive, map))
                     continue;
                 if (c != casterPos)
                 {
@@ -923,7 +930,7 @@ namespace TorannMagic.Compatibility
                 if (!CanCastImmediatelyFrom(c, verb, target))
                     continue;
 
-                float distToCasterSq = (c - casterPos).LengthHorizontalSquared;
+                float distToCasterSq = TrueLevelsCompat.HorizontalPlanDistanceSquared(map, c, casterPos);
                 if (distToCasterSq >= bestScore)
                     continue;
 
@@ -1133,7 +1140,7 @@ namespace TorannMagic.Compatibility
             }
 
             bool inclusive = verb is Verb_BreachSeal || verb is ClassProgression.Verb_CommanderCoordination;
-            bool inRange = IsWithinRange(caster.Position, normalizedTarget, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive);
+            bool inRange = IsWithinRange(caster.Position, normalizedTarget, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive, caster.Map);
             bool requiresLos = RequiresLineOfSight(verb);
             bool hasLos = !requiresLos || HasLineOfSightFrom(caster.Position, verb, normalizedTarget);
             if (inRange && hasLos && CanCastImmediatelyFrom(caster.Position, verb, normalizedTarget))
@@ -1177,7 +1184,7 @@ namespace TorannMagic.Compatibility
             }
 
             bool inclusive = verb is Verb_BreachSeal || verb is ClassProgression.Verb_CommanderCoordination;
-            bool inRange = IsWithinRange(body.Position, norm, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive);
+            bool inRange = IsWithinRange(body.Position, norm, EffectiveRange(verb), verb.verbProps?.minRange ?? 0f, inclusive, body.Map);
             bool requiresLos = RequiresLineOfSight(verb);
             bool hasLos = !requiresLos || HasLineOfSightFrom(body.Position, verb, norm);
             if (inRange && hasLos && CanCastImmediatelyFrom(body.Position, verb, norm))

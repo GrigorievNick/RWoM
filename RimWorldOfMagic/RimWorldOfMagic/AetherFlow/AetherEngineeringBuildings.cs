@@ -744,13 +744,15 @@ namespace TorannMagic.AetherFlow
     {
         public override string CompInspectStringExtra()
         {
-            if (parent?.Map == null || !parent.Map.Tile.Valid) return null;
+            if (parent?.Map == null) return null;
+            RimWorld.Planet.PlanetTile tile = Compatibility.TrueLevelsCompat.ResolveColonyGroundTile(parent.Map, out _);
+            if (!tile.Valid) return null;
             var wc = WorldComponent_AetherCurrents.Current;
             if (wc == null) return null;
 
-            WorldAetherSample nowS = wc.SampleTile(parent.Map.Tile, 0);
-            WorldAetherSample h24 = wc.SampleTile(parent.Map.Tile, 60000);  // +24h
-            WorldAetherSample h48 = wc.SampleTile(parent.Map.Tile, 120000); // +48h
+            WorldAetherSample nowS = wc.SampleTile(tile, 0);
+            WorldAetherSample h24 = wc.SampleTile(tile, 60000);  // +24h
+            WorldAetherSample h48 = wc.SampleTile(tile, 120000); // +48h
 
             string f24 = FormatFrontShort(h24.DominantFront);
             string f48 = FormatFrontShort(h48.DominantFront);

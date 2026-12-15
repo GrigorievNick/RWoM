@@ -10,8 +10,12 @@ namespace TorannMagic
     {
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
+            if (CasterPawn?.Map == null || !targ.IsValid) return false;
+            targ = TrueLevelsCompat.ResolveLocationThroughOpenAir(CasterPawn.Map, targ);
             return targ.IsValid && targ.Cell != root && TM_Teleport.CanMove(CasterPawn, targ.Cell)
-                && !targ.Cell.Fogged(CasterPawn.Map) && (root - targ.Cell).LengthHorizontal < verbProps.range;
+                && !true.Equals(TrueLevelsCompat.IsDisallowedDeployCell(CasterPawn.Map, targ.Cell))
+                && !targ.Cell.Fogged(CasterPawn.Map)
+                && TrueLevelsCompat.CanBlinkFromTo(CasterPawn.Map, root, targ.Cell, verbProps.range);
         }
 
         protected override bool TryCastShot()

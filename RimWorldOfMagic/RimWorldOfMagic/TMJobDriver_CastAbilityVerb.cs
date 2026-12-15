@@ -92,7 +92,7 @@ namespace TorannMagic
             if (!Compatibility.AbilityTargeting.CanEmitRejectMessage) return;
             float effRange = Compatibility.AbilityTargeting.EffectiveRange(activeVerb);
             bool inclusive = activeVerb is Verb_BreachSeal || activeVerb is ClassProgression.Verb_CommanderCoordination;
-            if (!Compatibility.AbilityTargeting.IsWithinRange(pawn.Position, target, effRange, activeVerb.verbProps?.minRange ?? 0f, inclusive))
+            if (!Compatibility.AbilityTargeting.IsWithinRange(pawn.Position, target, effRange, activeVerb.verbProps?.minRange ?? 0f, inclusive, pawn.Map))
             {
                 Compatibility.AbilityTargeting.RejectKey("TM_OutOfRange", pawn);
                 return;

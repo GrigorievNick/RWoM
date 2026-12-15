@@ -199,7 +199,12 @@ namespace TorannMagic.AetherFlow
 
         private void EnsureSolverInitialized()
         {
-            if (solver != null || map == null) return;
+            if (map == null) return;
+            if (solver != null && (solver.Width != map.Size.x || solver.Height != map.Size.z))
+            {
+                solver = null;
+            }
+            if (solver != null) return;
             WorldAetherSample ws = EvaluateAmbientWorldSample();
             float initRho = ws.EffectiveDensity;
             cachedMapSalt = (map.uniqueID * 7919) ^ (Find.World?.info != null ? GenText.StableStringHash(Find.World.info.seedString ?? "rwom") : 4242);
@@ -993,6 +998,8 @@ namespace TorannMagic.AetherFlow
             pendingImpulses.Clear();
 
             // 2. Magical Statuettes & Sculptures (Wood of Knowledge, Unrefined Magicyte, Arcalleum)!
+            // Passive art pieces enrich depleted sanctums rapidly up to a safe aura equilibrium (142%..188% by size/quality)
+            // without over-pressurizing enclosed roofed bedrooms above the 215% Arcane Overload hazard threshold.
             foreach (Thing art in magicalArtEmitters)
             {
                 if (art == null || !art.Spawned || art.Destroyed || art.Map != map) continue;
@@ -1002,7 +1009,8 @@ namespace TorannMagic.AetherFlow
                 IntVec3 pos = art.Position;
                 if (!solver.InBounds(pos.x, pos.z)) continue;
                 int idx = solver.CellToIndex(pos.x, pos.z);
-                solver.AddDensityImmediate(idx, aetherEmit);
+                float passiveCeiling = Mathf.Clamp(1.38f + aetherEmit * 0.72f, 1.42f, 1.88f);
+                AddPassiveDensityUpToCeiling(solver, idx, aetherEmit, passiveCeiling);
                 if (impSlot >= 0 && impEmit > 0f)
                     solver.AddImpurityImmediate(idx, impSlot, impEmit);
 
@@ -1012,7 +1020,7 @@ namespace TorannMagic.AetherFlow
                     IntVec3 nc = pos + adj;
                     if (!solver.InBounds(nc.x, nc.z)) continue;
                     int nIdx = solver.CellToIndex(nc.x, nc.z);
-                    solver.AddDensityImmediate(nIdx, aetherEmit * 0.42f);
+                    AddPassiveDensityUpToCeiling(solver, nIdx, aetherEmit * 0.42f, passiveCeiling);
                     if (impSlot >= 0 && impEmit > 0f)
                         solver.AddImpurityImmediate(nIdx, impSlot, impEmit * 0.35f);
                 }
@@ -1023,13 +1031,13 @@ namespace TorannMagic.AetherFlow
             {
                 IntVec3 c = cachedAnimaCells[i];
                 int idx = solver.CellToIndex(c.x, c.z);
-                solver.AddDensityImmediate(idx, 0.085f);
+                AddPassiveDensityUpToCeiling(solver, idx, 0.085f, 1.75f);
                 solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.065f);
             }
             for (int i = 0; i < cachedMagicyteCells.Count; i++)
             {
                 IntVec3 c = cachedMagicyteCells[i];
-                solver.AddDensityImmediate(solver.CellToIndex(c.x, c.z), 0.040f);
+                AddPassiveDensityUpToCeiling(solver, solver.CellToIndex(c.x, c.z), 0.040f, 1.50f);
             }
             for (int i = 0; i < cachedRottingCorpseCells.Count; i++)
             {
@@ -1086,11 +1094,31 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        private static void AddPassiveDensityUpToCeiling(ViscousAetherSolver s, int idx, float amount, float ceiling)
+        {
+            if (s == null || amount <= 0f || (uint)idx >= (uint)s.CellCount) return;
+            float cur = s.ReadDensity[idx];
+            if (cur >= ceiling) return;
+            s.AddDensityImmediate(idx, Mathf.Min(amount, ceiling - cur));
+        }
+
         private WorldAetherSample EvaluateAmbientWorldSample()
         {
             var wc = WorldComponent_AetherCurrents.Current;
-            if (wc != null && map != null && Find.World?.grid != null && map.Tile.Valid)
-                return wc.SampleTile(map.Tile, 0);
+            if (wc != null && map != null && Find.World?.grid != null)
+            {
+                RimWorld.Planet.PlanetTile tile = Compatibility.TrueLevelsCompat.ResolveColonyGroundTile(map, out int relativeFloor);
+                if (tile.Valid)
+                {
+                    WorldAetherSample sample = wc.SampleTile(tile, 0);
+                    if (relativeFloor < 0)
+                    {
+                        // MultiFloors / Z-Levels: Living World subterranean floor maps are naturally sheltered from surface gales
+                        sample.LocalWind2D *= 0.35f;
+                    }
+                    return sample;
+                }
+            }
             return new WorldAetherSample
             {
                 BaseLeylineStrength = 0.65f,
@@ -1449,15 +1477,7 @@ namespace TorannMagic.AetherFlow
                 bool isUndead = TM_Calc.IsUndead(p);
                 bool isNonGiftedOrdinaryPawn = !isUndead && AetherTacticalCombatUtility.IsNonGiftedPawn(p);
 
-                // 1. Extreme Aether Overload (> 215% density) or Wild Surge (> 25%)
-                if (!isUndead && overloadHd != null && (s.Density > 2.15f || s.Impurity1 > 0.25f))
-                {
-                    float sev = (Mathf.Max(0f, s.Density - 2.15f) * 0.05f) + (Mathf.Max(0f, s.Impurity1 - 0.20f) * 0.08f);
-                    if (sev > 0.001f)
-                        HealthUtility.AdjustSeverity(p, overloadHd, sev);
-                }
-
-                // 2. Anti-Magic Vacuum (< 20% density):
+                // 1. Anti-Magic Vacuum (< 20% density):
                 //    - Grants Aether Silence relief to Mana Allergy pawns!
                 //    - Grants "Antimagic Clarity" (+accuracy, +speed, -40% incoming magic damage, miasma immunity) to non-gifted ordinary pawns!
                 if (!isUndead && s.Density < 0.20f)
@@ -1483,6 +1503,21 @@ namespace TorannMagic.AetherFlow
                 }
 
                 bool hasClarityImmunity = isNonGiftedOrdinaryPawn && antimagicClarityHd != null && p.health.hediffSet.HasHediff(antimagicClarityHd);
+                bool hasAnimaBelt = AetherTacticalCombatUtility.HasAnimaBeltProtection(p);
+
+                // 2. Extreme Aether Overload (> 215% density) or Wild Surge (> 25%)
+                float wildOverloadTerm = (!hasAnimaBelt && !hasClarityImmunity && s.Impurity1 > 0.25f)
+                    ? Mathf.Max(0f, s.Impurity1 - 0.20f) * 0.08f
+                    : 0f;
+                float pressureOverloadTerm = s.Density > 2.15f
+                    ? Mathf.Max(0f, s.Density - 2.15f) * 0.05f
+                    : 0f;
+                if (!isUndead && overloadHd != null && (pressureOverloadTerm > 0f || wildOverloadTerm > 0f))
+                {
+                    float sev = pressureOverloadTerm + wildOverloadTerm;
+                    if (sev > 0.001f)
+                        HealthUtility.AdjustSeverity(p, overloadHd, sev);
+                }
 
                 // 3. Necrotic Miasma (Channel 0): heals Undead wounds, chills living non-Necromancers!
                 if (s.Impurity0 >= 0.20f)

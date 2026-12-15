@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_Key_ToggleAetherOverlay.label>alternar capa de flujo de maná</TM_Key_ToggleAetherOverlay.label>
+  <TM_Key_CycleAetherSubMode.label>cambiar modo de capa de flujo de maná</TM_Key_CycleAetherSubMode.label>
 </LanguageData>

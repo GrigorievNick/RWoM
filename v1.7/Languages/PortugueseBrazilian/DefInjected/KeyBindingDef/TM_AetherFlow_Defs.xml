@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_Key_ToggleAetherOverlay.label>alternar camada de fluxo de mana</TM_Key_ToggleAetherOverlay.label>
+  <TM_Key_CycleAetherSubMode.label>alternar submodo da camada de fluxo de mana</TM_Key_CycleAetherSubMode.label>
 </LanguageData>

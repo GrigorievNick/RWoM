@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <TM_Key_ToggleAetherOverlay.label>切换魔力流图层</TM_Key_ToggleAetherOverlay.label>
+  <TM_Key_CycleAetherSubMode.label>切换魔力流图层子模式</TM_Key_CycleAetherSubMode.label>
 </LanguageData>

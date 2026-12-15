@@ -74,4 +74,11 @@
   <TM_Atlas_PathCostSummary>Путь ({0} узл.): {1} Заметок ({2})</TM_Atlas_PathCostSummary>
   <TM_Autocast_ToggleOnTip>Автоприменение: ВКЛ (нажмите [AUTO] или ПКМ по иконке способности)</TM_Autocast_ToggleOnTip>
   <TM_Autocast_ToggleOffTip>Автоприменение: ВЫКЛ (нажмите [AUTO] или ПКМ по иконке способности)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Клавиши</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Нажмите на слот для назначения клавиши, ПКМ или × — очистить, ↺ — вернуть по умолчанию.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>Сбросить клавиши RWoM</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>Нет</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Очистить привязку</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Вернуть клавишу по умолчанию</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Переключает подрежим слоя потоков маны (Поток и плотность / Примеси / Проницаемость и каналы) или открывает слой, если он скрыт.</TM_CycleAetherSubModeHotkeyDesc>
 </LanguageData>

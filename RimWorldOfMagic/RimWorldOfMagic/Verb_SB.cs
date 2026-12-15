@@ -10,6 +10,7 @@ namespace TorannMagic
 
         public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
         {
+            target = Compatibility.TrueLevelsCompat.ResolveLocationThroughOpenAir(CasterPawn?.Map, target);
             if (Compatibility.AbilityTargeting.TryGetSpawnedStructureDef(verbProps, Ability?.Def, out ThingDef structureDef))
             {
                 if (!target.IsValid || !Compatibility.AbilityTargeting.CanDeployStructure(CasterPawn?.Map, target.Cell, structureDef))
@@ -41,6 +42,7 @@ namespace TorannMagic
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
             if (CasterPawn?.Spawned != true || CasterPawn.Map.Disposed || !targ.IsValid) return false;
+            targ = Compatibility.TrueLevelsCompat.ResolveLocationThroughOpenAir(CasterPawn.Map, targ);
             Compatibility.AbilityTargeting.EnsureVerbTracker(this, CasterPawn);
             if (Ability?.Def == TorannMagicDefOf.TM_AccelerateTime && targ.Thing?.def.category == ThingCategory.Item && !Projectile_AccelerateTime.CanAgeItem(targ.Thing)) return false;
 
@@ -61,9 +63,11 @@ namespace TorannMagic
                 // Reject before the ordinary or projected cast can spend blood.
                 if (verbProps.defaultProjectile?.thingClass == typeof(Projectile_BloodMoon) &&
                     CasterPawn.Map.roofGrid.RoofAt(targ.Cell)?.isThickRoof == true) return false;
-                if ((root - targ.Cell).LengthHorizontal < Compatibility.AbilityTargeting.EffectiveRange(this))
+                bool requiresLos = Compatibility.AbilityTargeting.RequiresLineOfSight(this);
+                if (Compatibility.TrueLevelsCompat.CanReachRange(
+                    CasterPawn.Map, root, targ.Cell, Compatibility.AbilityTargeting.EffectiveRange(this), requiresLos))
                 {
-                    if (!Compatibility.AbilityTargeting.RequiresLineOfSight(this))
+                    if (!requiresLos)
                     {
                         validTarg = true;
                     }
