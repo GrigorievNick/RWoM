@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.86"
+      "version": "1.7.2.87"
     },
     {
       "id": "core",
@@ -968,6 +968,14 @@
         "content"
       ],
       "note": "Complete 6-group Waylith 1.7 GPU shader coverage, OrbitalBeam & SocialFighting fixes, 8-language startup VFX choice modal, Grimoire Guide class ability rosters, old-RoM Respec SP baseline recovery, and SuperSoldier herbal medicine tend progression"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.87",
+      "components": [
+        "content"
+      ],
+      "note": "Add Colorblind-Safe Aether Flow palette (Cividis/Okabe-Ito) with dashed miasma streams & shader hazard hatching, 3D World Globe front/cyclone markers, explicit essence readouts, World density legend bar, and quick [CB] HUD toggle across 8 languages"
     }
   ]
 }

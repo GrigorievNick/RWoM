@@ -44,6 +44,7 @@ namespace TorannMagic.AetherFlow
         private bool staticBuilt;
         private int lastUploadedVersion = -1;
         private int lastUploadedForecastHours = -1;
+        private bool lastUploadedColorblind;
 
         private GlobeParticle[] globeParticles;
         private Mesh globeStreamMesh;
@@ -90,11 +91,15 @@ namespace TorannMagic.AetherFlow
             int leadHours = WorldComponent_AetherCurrents.HasAstrolabeForecast(out _)
                 ? WorldComponent_AetherCurrents.ForecastLeadHours
                 : 0;
+            bool cbNow = TMAetherImpurityRegistry.UseColorblindPalette;
 
-            if (lastUploadedVersion != comp.PresentationVersion || lastUploadedForecastHours != leadHours)
+            if (lastUploadedVersion != comp.PresentationVersion
+                || lastUploadedForecastHours != leadHours
+                || lastUploadedColorblind != cbNow)
             {
                 lastUploadedVersion = comp.PresentationVersion;
                 lastUploadedForecastHours = leadHours;
+                lastUploadedColorblind = cbNow;
                 UploadGlobeColors(comp, leadHours * 2500);
             }
 
@@ -180,14 +185,15 @@ namespace TorannMagic.AetherFlow
                 float alpha;
                 if (s.DominantFront == AetherFrontKind.Storm)
                 {
-                    c = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity), new Color(0.94f, 0.34f, 1.00f), 0.58f);
-                    alpha = 0.60f;
+                    Color stormTint = TMAetherImpurityRegistry.GetEffectiveOverlayColor(TMAetherImpurityRegistry.SlotWildSurge);
+                    c = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity), stormTint, 0.58f);
+                    alpha = 0.62f;
                 }
                 else if (s.DominantFront == AetherFrontKind.ImpurityPlume && s.DominantImpuritySlot >= 0)
                 {
-                    Color ic = TMAetherImpurityRegistry.GetSlot(s.DominantImpuritySlot)?.overlayColor ?? Color.cyan;
+                    Color ic = TMAetherImpurityRegistry.GetEffectiveOverlayColor(s.DominantImpuritySlot);
                     c = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(s.EffectiveDensity), ic, Mathf.Clamp01(s.DominantImpurityStrength * 0.88f));
-                    alpha = 0.54f;
+                    alpha = 0.56f;
                 }
                 else
                 {
@@ -260,6 +266,7 @@ namespace TorannMagic.AetherFlow
                 globeStreamMesh = new Mesh { name = "TM_WorldAetherStreamMesh" };
                 globeStreamMesh.MarkDynamic();
             }
+            Texture2D activeRibbon = AetherStreamlineRenderer.GetOrBuildRibbonTexture();
             if (globeStreamMat == null)
             {
                 Shader sh = ShaderDatabase.Transparent != null
@@ -267,10 +274,14 @@ namespace TorannMagic.AetherFlow
                     : ShaderDatabase.MoteGlow;
                 globeStreamMat = new Material(sh)
                 {
-                    mainTexture = AetherStreamlineRenderer.GetOrBuildRibbonTexture(),
+                    mainTexture = activeRibbon,
                     color = new Color(1f, 1f, 1f, 0.86f),
                     renderQueue = 3900
                 };
+            }
+            else if (globeStreamMat.mainTexture != activeRibbon)
+            {
+                globeStreamMat.mainTexture = activeRibbon;
             }
 
             float now = Time.realtimeSinceStartup;
@@ -486,6 +497,142 @@ namespace TorannMagic.AetherFlow
     public static class AetherOverlayUI
     {
         private static Texture2D overlayIconTex;
+        private static Texture2D iconFrontStorm;
+        private static Texture2D iconFrontSurge;
+        private static Texture2D iconFrontDrain;
+        private static Texture2D iconFrontPlume;
+
+        public static Texture2D GetFrontMarkerIcon(AetherFrontKind kind)
+        {
+            return kind switch
+            {
+                AetherFrontKind.Storm => iconFrontStorm ??= BuildProceduralFrontIcon(AetherFrontKind.Storm),
+                AetherFrontKind.Surge => iconFrontSurge ??= BuildProceduralFrontIcon(AetherFrontKind.Surge),
+                AetherFrontKind.Drain => iconFrontDrain ??= BuildProceduralFrontIcon(AetherFrontKind.Drain),
+                _ => iconFrontPlume ??= BuildProceduralFrontIcon(AetherFrontKind.ImpurityPlume)
+            };
+        }
+
+        private static Texture2D BuildProceduralFrontIcon(AetherFrontKind kind)
+        {
+            const int sz = 28;
+            Texture2D tex = new Texture2D(sz, sz, TextureFormat.RGBA32, mipChain: false)
+            {
+                name = "TM_AetherFrontIcon_" + kind,
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            Color32[] px = new Color32[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                float py = ((y + 0.5f) / sz) * 2f - 1f;
+                for (int x = 0; x < sz; x++)
+                {
+                    float pxN = ((x + 0.5f) / sz) * 2f - 1f;
+                    float r = Mathf.Sqrt(pxN * pxN + py * py);
+                    float ang = Mathf.Atan2(py, pxN);
+                    float a = 0f;
+
+                    if (kind == AetherFrontKind.Storm)
+                    {
+                        // 3-arm cyclone vortex spiral + eye ring
+                        if (r > 0.16f && r < 0.92f)
+                        {
+                            float spiral = Mathf.Sin(ang * 3f - r * 7.2f);
+                            float arm = Mathf.Clamp01((spiral - 0.20f) / 0.55f) * Mathf.Clamp01((0.94f - r) / 0.22f);
+                            float eye = Mathf.Clamp01(1f - Mathf.Abs(r - 0.24f) / 0.09f);
+                            a = Mathf.Max(arm, eye);
+                        }
+                    }
+                    else if (kind == AetherFrontKind.Surge)
+                    {
+                        // 4-point sharp radiant diamond star crest (+)
+                        float star = Mathf.Pow(Mathf.Abs(pxN), 0.62f) + Mathf.Pow(Mathf.Abs(py), 0.62f);
+                        a = Mathf.Clamp01((0.92f - star) / 0.16f);
+                    }
+                    else if (kind == AetherFrontKind.Drain)
+                    {
+                        // Downward hollow chevron (V) inside dashed outer ring
+                        float ring = Mathf.Abs(r - 0.80f) < 0.085f && Mathf.Sin(ang * 6f) > -0.15f ? 0.85f : 0f;
+                        // py < 0 is bottom in Texture2D (y=0 at bottom in GUI.DrawTexture)
+                        float vLine = Mathf.Abs(py - (-0.42f + Mathf.Abs(pxN) * 1.15f));
+                        float chev = (Mathf.Abs(pxN) <= 0.56f && vLine < 0.14f) ? Mathf.Clamp01(1f - vLine / 0.14f) : 0f;
+                        a = Mathf.Max(ring, chev);
+                    }
+                    else
+                    {
+                        // Hazard rotated diamond border + warning exclamation core (!)
+                        float manhattan = Mathf.Abs(pxN) + Mathf.Abs(py);
+                        float border = (manhattan <= 0.94f && manhattan >= 0.68f) ? 1f : 0f;
+                        float bar = (Mathf.Abs(pxN) < 0.11f && py > -0.05f && py < 0.44f) ? 1f : 0f;
+                        float dot = (Mathf.Abs(pxN) < 0.12f && Mathf.Abs(py + 0.30f) < 0.12f) ? 1f : 0f;
+                        a = Mathf.Max(border, Mathf.Max(bar, dot));
+                    }
+
+                    px[y * sz + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(a));
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            return tex;
+        }
+
+        public static string FormatImpurityNatureTag(int slot)
+        {
+            string key = slot switch
+            {
+                TMAetherImpurityRegistry.SlotAnimaGrace => "TM_AetherNature_Beneficial",
+                TMAetherImpurityRegistry.SlotWildSurge => "TM_AetherNature_Volatile",
+                _ => "TM_AetherNature_Harmful"
+            };
+            string fallback = slot switch
+            {
+                TMAetherImpurityRegistry.SlotAnimaGrace => "Beneficial",
+                TMAetherImpurityRegistry.SlotWildSurge => "Volatile",
+                _ => "Harmful · Filterable"
+            };
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate()
+                ? key.TranslateSimple()
+                : fallback;
+        }
+
+        private static void DrawColorblindQuickPill(Rect pillRect, Map localMap = null)
+        {
+            if (ModOptions.Settings.Instance == null) return;
+            bool active = ModOptions.Settings.Instance.aetherColorblindPalette;
+            Color bg = active ? new Color(0.24f, 0.44f, 0.68f, 0.95f) : new Color(0.13f, 0.17f, 0.22f, 0.88f);
+            Color brd = active ? new Color(1.00f, 0.92f, 0.46f, 0.95f) : new Color(0.38f, 0.48f, 0.58f, 0.80f);
+            Widgets.DrawBoxSolidWithOutline(pillRect, bg, brd);
+
+            GameFont pf = Text.Font;
+            TextAnchor pa = Text.Anchor;
+            Color pc = GUI.color;
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            GUI.color = active ? new Color(1.00f, 0.97f, 0.72f) : new Color(0.78f, 0.84f, 0.92f);
+            string lbl = LanguageDatabase.activeLanguage != null && "TM_AetherBtn_CB".CanTranslate()
+                ? "TM_AetherBtn_CB".TranslateSimple()
+                : "CB";
+            Widgets.Label(pillRect, lbl);
+            GUI.color = pc;
+            Text.Font = pf;
+            Text.Anchor = pa;
+
+            string tip = LanguageDatabase.activeLanguage != null && "TM_AetherColorblindPaletteDesc".CanTranslate()
+                ? "TM_AetherColorblindPaletteDesc".Translate().Resolve()
+                : "Toggle Colorblind-Safe Aether Palette (Cividis / Okabe-Ito high-contrast colors & dashed miasma patterns).";
+            TooltipHandler.TipRegion(pillRect, tip);
+
+            if (Widgets.ButtonInvisible(pillRect))
+            {
+                ModOptions.Settings.Instance.aetherColorblindPalette = !active;
+                ModOptions.Controller.Instance?.WriteSettings();
+                if (localMap != null)
+                    MapComponent_AetherFlow.For(localMap)?.MarkFullTopologyDirty();
+                if (PlanetLayer.Selected != null)
+                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>(PlanetLayer.Selected);
+            }
+        }
 
         public static Texture2D OverlayIcon
         {
@@ -622,15 +769,19 @@ namespace TorannMagic.AetherFlow
                 ? "TM_AetherTile_Confluence".TranslateSimple()
                 : (ws.IsDeadZone ? "TM_AetherTile_DeadZone".TranslateSimple() : "TM_AetherTile_Standard".TranslateSimple());
 
-            float headerW = isPlacing ? (inner.width - 78f) : inner.width;
+            float rightBtnsW = isPlacing ? 114f : 38f;
+            float headerW = inner.width - rightBtnsW - 4f;
             GUI.color = new Color(0.82f, 0.92f, 1.00f);
             Widgets.Label(new Rect(inner.x, inner.y, headerW, 18f),
                 "TM_AetherOverlay_Header".Translate(tileTag, Mathf.RoundToInt(ws.EffectiveDensity * 100f)));
             GUI.color = Color.white;
 
+            Rect cbRect = new Rect(inner.xMax - 36f, inner.y - 1f, 36f, 19f);
+            DrawColorblindQuickPill(cbRect, map);
+
             if (isPlacing)
             {
-                Rect hideBtn = new Rect(inner.xMax - 74f, inner.y - 1f, 74f, 19f);
+                Rect hideBtn = new Rect(cbRect.x - 76f, inner.y - 1f, 72f, 19f);
                 Widgets.DrawBoxSolidWithOutline(hideBtn, new Color(0.16f, 0.22f, 0.28f, 0.92f), new Color(0.48f, 0.80f, 0.95f, 0.85f));
                 Text.Anchor = TextAnchor.MiddleCenter;
                 GUI.color = new Color(0.90f, 0.98f, 1.00f);
@@ -716,7 +867,8 @@ namespace TorannMagic.AetherFlow
             if (domSlot >= 0 && impStr >= 0.03f)
             {
                 string impName = TMAetherImpurityRegistry.GetSlot(domSlot)?.LabelCap ?? "Miasma";
-                line2 = "TM_AetherCursor_Impurity".Translate(impName, Mathf.RoundToInt(impStr * 100f));
+                line2 = "TM_AetherCursor_Impurity".Translate(impName, Mathf.RoundToInt(impStr * 100f))
+                    + " [" + FormatImpurityNatureTag(domSlot) + "]";
             }
             else if (s.HasDuct)
             {
@@ -748,12 +900,133 @@ namespace TorannMagic.AetherFlow
             if (line2 != null)
             {
                 GUI.color = domSlot >= 0
-                    ? (TMAetherImpurityRegistry.GetSlot(domSlot)?.streamlineColor ?? Color.cyan)
+                    ? TMAetherImpurityRegistry.GetEffectiveStreamlineColor(domSlot)
                     : new Color(0.96f, 0.82f, 0.38f);
                 Widgets.Label(new Rect(box.x + 8f, box.y + 20f, box.width - 14f, 18f), line2);
             }
 
             GUI.color = Color.white;
+            Text.Font = prevFont;
+            Text.Anchor = prevAnchor;
+        }
+
+        private static void DrawWorldFrontMarkersOnGUI(WorldComponent_AetherCurrents wc, Rect hudCardRect, int leadTicks)
+        {
+            Camera cam = Find.WorldCamera;
+            PlanetLayer layer = PlanetLayer.Selected;
+            if (cam == null || layer == null || wc?.ActiveFronts == null) return;
+
+            Vector3 origin = layer.Origin;
+            float surfR = layer.Radius;
+            Vector3 camOffset = cam.transform.position - origin;
+            Vector3 camDir = camOffset.sqrMagnitude > 1e-4f ? camOffset.normalized : Vector3.back;
+            int now = (Find.TickManager?.TicksGame ?? 0) + leadTicks;
+
+            GameFont prevFont = Text.Font;
+            TextAnchor prevAnchor = Text.Anchor;
+            Color prevColor = GUI.color;
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleLeft;
+
+            IReadOnlyList<AetherFrontSystem> fronts = wc.ActiveFronts;
+            for (int i = 0; i < fronts.Count; i++)
+            {
+                AetherFrontSystem f = fronts[i];
+                if (f == null || f.Kind == AetherFrontKind.None) continue;
+                if (f.ExpiryTick > 0 && now >= f.ExpiryTick) continue;
+
+                Vector3 fDir = f.DirectionAtOffsetTicks(leadTicks);
+                // Front-hemisphere visibility gate (avoid horizon clutter & back-of-globe bleed)
+                if (Vector3.Dot(fDir, camDir) < 0.20f) continue;
+
+                Vector3 vp = cam.WorldToViewportPoint(origin + fDir * (surfR * 1.008f));
+                if (vp.z <= 0f || vp.x < 0.03f || vp.x > 0.97f || vp.y < 0.06f || vp.y > 0.95f)
+                    continue;
+
+                Vector2 guiPt = new Vector2(vp.x * UI.screenWidth, (1f - vp.y) * UI.screenHeight);
+
+                string badgeText;
+                Color accent;
+                switch (f.Kind)
+                {
+                    case AetherFrontKind.Storm:
+                        badgeText = LanguageDatabase.activeLanguage != null && "TM_AetherBadge_Storm".CanTranslate()
+                            ? "TM_AetherBadge_Storm".TranslateSimple()
+                            : "Cyclone";
+                        accent = TMAetherImpurityRegistry.GetEffectiveStreamlineColor(TMAetherImpurityRegistry.SlotWildSurge);
+                        break;
+                    case AetherFrontKind.Surge:
+                        badgeText = LanguageDatabase.activeLanguage != null && "TM_AetherBadge_Surge".CanTranslate()
+                            ? "TM_AetherBadge_Surge".TranslateSimple()
+                            : "Surge";
+                        accent = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(1.90f), Color.white, 0.25f);
+                        break;
+                    case AetherFrontKind.Drain:
+                        badgeText = LanguageDatabase.activeLanguage != null && "TM_AetherBadge_Drain".CanTranslate()
+                            ? "TM_AetherBadge_Drain".TranslateSimple()
+                            : "Drain";
+                        accent = Color.Lerp(AetherOverlayDrawer.EvaluateDensityColor(0.25f), new Color(0.62f, 0.80f, 1.00f), 0.45f);
+                        break;
+                    default:
+                        string impLbl = f.ImpuritySlot >= 0
+                            ? (TMAetherImpurityRegistry.GetSlot(f.ImpuritySlot)?.LabelCap ?? "Miasma")
+                            : "Miasma";
+                        badgeText = impLbl;
+                        accent = TMAetherImpurityRegistry.GetEffectiveStreamlineColor(Mathf.Max(0, f.ImpuritySlot));
+                        break;
+                }
+
+                float textW = Text.CalcSize(badgeText).x;
+                float pillW = 22f + textW + 8f;
+                const float pillH = 20f;
+                Rect pill = new Rect(guiPt.x - pillW * 0.5f, guiPt.y - pillH * 0.5f, pillW, pillH);
+
+                // Do not overlap the top-right HUD card or bottom menu bar
+                if (pill.Overlaps(hudCardRect.ExpandedBy(6f)) || pill.yMax > UI.screenHeight - 42f)
+                    continue;
+
+                Widgets.DrawBoxSolidWithOutline(
+                    pill,
+                    new Color(0.05f, 0.08f, 0.12f, 0.86f),
+                    new Color(accent.r, accent.g, accent.b, 0.92f));
+
+                Texture2D icon = GetFrontMarkerIcon(f.Kind);
+                if (icon != null)
+                {
+                    GUI.color = accent;
+                    GUI.DrawTexture(new Rect(pill.x + 3f, pill.y + 2f, 16f, 16f), icon);
+                }
+
+                GUI.color = Color.Lerp(accent, Color.white, 0.35f);
+                Widgets.Label(new Rect(pill.x + 21f, pill.y + 1f, textW + 4f, pillH - 2f), badgeText);
+
+                if (Mouse.IsOver(pill))
+                {
+                    float daysLeft = f.ExpiryTick > now ? (f.ExpiryTick - now) / 60000f : 0.2f;
+                    string durStr = daysLeft >= 1.0f
+                        ? (daysLeft.ToString("F1") + "d")
+                        : (Mathf.Max(1, Mathf.RoundToInt(daysLeft * 24f)) + "h");
+                    string fullFront = f.Kind switch
+                    {
+                        AetherFrontKind.Surge => "TM_AetherFront_Surge".TranslateSimple(),
+                        AetherFrontKind.Drain => "TM_AetherFront_Drain".TranslateSimple(),
+                        AetherFrontKind.Storm => "TM_AetherFront_Storm".TranslateSimple(),
+                        _ => "TM_AetherFront_Plume".TranslateSimple()
+                    };
+                    string tip = LanguageDatabase.activeLanguage != null && "TM_AetherWorld_MarkerTooltip".CanTranslate()
+                        ? "TM_AetherWorld_MarkerTooltip".Translate(fullFront, durStr).Resolve()
+                        : $"{fullFront} — Temporary moving weather front (drifts along leylines, dissipates in ~{durStr}).";
+                    if (f.ImpuritySlot >= 0 && f.ImpurityStrength > 0.05f)
+                    {
+                        string impName = TMAetherImpurityRegistry.GetSlot(f.ImpuritySlot)?.LabelCap ?? "Miasma";
+                        tip += "\n" + "TM_AetherCursor_Impurity".Translate(impName, Mathf.RoundToInt(f.ImpurityStrength * 100f))
+                            + " [" + FormatImpurityNatureTag(f.ImpuritySlot) + "]";
+                    }
+                    TooltipHandler.TipRegion(pill, tip);
+                }
+            }
+
+            GUI.color = prevColor;
             Text.Font = prevFont;
             Text.Anchor = prevAnchor;
         }
@@ -769,9 +1042,14 @@ namespace TorannMagic.AetherFlow
             if (!hasForecast)
                 WorldComponent_AetherCurrents.ForecastLeadHours = 0;
 
-            float cardW = 360f;
-            float cardH = hasForecast ? 132f : 96f;
+            int leadTicks = WorldComponent_AetherCurrents.ForecastLeadHours * 2500;
+            float cardW = 392f;
+            float cardH = hasForecast ? 190f : 150f;
             Rect card = new Rect(UI.screenWidth - cardW - 14f, 24f, cardW, cardH);
+
+            // Draw crisp geometric front markers on the 3D globe behind the HUD card!
+            DrawWorldFrontMarkersOnGUI(wc, card, leadTicks);
+
             Widgets.DrawWindowBackground(card);
             Rect inner = card.ContractedBy(10f);
 
@@ -779,7 +1057,10 @@ namespace TorannMagic.AetherFlow
             TextAnchor prevAnchor = Text.Anchor;
             Text.Font = GameFont.Small;
             GUI.color = new Color(0.75f, 0.92f, 1.00f);
-            Widgets.Label(new Rect(inner.x, inner.y, inner.width, 22f), "TM_AetherWorld_Title".TranslateSimple());
+            Widgets.Label(new Rect(inner.x, inner.y, inner.width - 42f, 22f), "TM_AetherWorld_Title".TranslateSimple());
+            GUI.color = Color.white;
+
+            DrawColorblindQuickPill(new Rect(inner.xMax - 38f, inner.y + 1f, 38f, 20f));
 
             Text.Font = GameFont.Tiny;
             GUI.color = Color.white;
@@ -790,7 +1071,7 @@ namespace TorannMagic.AetherFlow
 
             if (selTile.Valid)
             {
-                WorldAetherSample s = wc.SampleTile(selTile, WorldComponent_AetherCurrents.ForecastLeadHours * 2500);
+                WorldAetherSample s = wc.SampleTile(selTile, leadTicks);
                 string frontStr = s.DominantFront switch
                 {
                     AetherFrontKind.Surge => "TM_AetherFront_Surge".TranslateSimple(),
@@ -799,36 +1080,86 @@ namespace TorannMagic.AetherFlow
                     AetherFrontKind.ImpurityPlume => "TM_AetherFront_Plume".TranslateSimple(),
                     _ => "TM_AetherFront_Calm".TranslateSimple()
                 };
+                if (s.DominantFront != AetherFrontKind.None)
+                {
+                    string movTag = LanguageDatabase.activeLanguage != null && "TM_AetherFront_MovingTag".CanTranslate()
+                        ? "TM_AetherFront_MovingTag".TranslateSimple()
+                        : "temporary";
+                    frontStr = $"{frontStr} ({movTag})";
+                }
+
                 string dir = FormatCompassDirection(s.LocalWind2D.x, s.LocalWind2D.y);
-                Widgets.Label(new Rect(inner.x, inner.y + 24f, inner.width, 20f),
+                Widgets.Label(new Rect(inner.x, inner.y + 24f, inner.width, 19f),
                     "TM_AetherWorld_TileReadout".Translate(Mathf.RoundToInt(s.EffectiveDensity * 100f), dir, frontStr));
+
+                // Line 2: Explicit Dissolved Essence & Safety Nature (no color guessing!)
+                if (s.DominantImpuritySlot >= 0 && s.DominantImpurityStrength >= 0.05f)
+                {
+                    string impName = TMAetherImpurityRegistry.GetSlot(s.DominantImpuritySlot)?.LabelCap ?? "Miasma";
+                    string nature = FormatImpurityNatureTag(s.DominantImpuritySlot);
+                    int impPct = Mathf.RoundToInt(s.DominantImpurityStrength * 100f);
+                    GUI.color = TMAetherImpurityRegistry.GetEffectiveStreamlineColor(s.DominantImpuritySlot);
+                    string essLine = LanguageDatabase.activeLanguage != null && "TM_AetherWorld_EssenceReadout".CanTranslate()
+                        ? "TM_AetherWorld_EssenceReadout".Translate(impName, impPct, nature).ToString()
+                        : $"Essence: {impName} ({impPct}%) — {nature}";
+                    Widgets.Label(new Rect(inner.x, inner.y + 42f, inner.width, 18f), essLine);
+                }
+                else
+                {
+                    GUI.color = new Color(0.72f, 0.90f, 0.98f);
+                    string pureLine = LanguageDatabase.activeLanguage != null && "TM_AetherWorld_PureEssence".CanTranslate()
+                        ? "TM_AetherWorld_PureEssence".TranslateSimple()
+                        : "Essence: Pure Mana (Clean)";
+                    Widgets.Label(new Rect(inner.x, inner.y + 42f, inner.width, 18f), pureLine);
+                }
+
+                // Line 3: Permanent Magical Geography (Leyline Confluence / Stream / Calm)
                 string leyStr = s.IsConfluence
                     ? "TM_AetherTile_Confluence".TranslateSimple()
                     : (s.IsDeadZone ? "TM_AetherTile_DeadZone".TranslateSimple() : "TM_AetherTile_Standard".TranslateSimple());
-                GUI.color = new Color(0.78f, 0.84f, 0.92f);
-                Widgets.Label(new Rect(inner.x, inner.y + 42f, inner.width, 18f),
+                GUI.color = s.IsConfluence ? new Color(1.00f, 0.92f, 0.56f) : new Color(0.78f, 0.84f, 0.92f);
+                Widgets.Label(new Rect(inner.x, inner.y + 60f, inner.width, 18f),
                     "TM_AetherWorld_LeylineStatus".Translate(leyStr, Mathf.RoundToInt(s.BaseLeylineStrength * 100f)));
             }
             else
             {
                 GUI.color = new Color(0.78f, 0.84f, 0.92f);
-                Widgets.Label(new Rect(inner.x, inner.y + 26f, inner.width, 32f), "TM_AetherWorld_HoverHint".TranslateSimple());
+                Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, 42f), "TM_AetherWorld_HoverHint".TranslateSimple());
             }
 
+            float legendY = inner.y + 84f;
             if (hasForecast)
             {
                 GUI.color = new Color(0.95f, 0.84f, 0.48f);
                 int hrs = WorldComponent_AetherCurrents.ForecastLeadHours;
-                Widgets.Label(new Rect(inner.x, inner.y + 64f, inner.width, 18f),
+                Widgets.Label(new Rect(inner.x, inner.y + 82f, inner.width, 18f),
                     "TM_AetherWorld_ForecastSlider".Translate(hrs, provider?.LabelCap ?? "Astrolabe"));
-                float nextHrs = Widgets.HorizontalSlider(new Rect(inner.x, inner.y + 84f, inner.width, 20f), hrs, 0f, 72f, roundTo: 3f);
+                float nextHrs = Widgets.HorizontalSlider(new Rect(inner.x, inner.y + 100f, inner.width, 20f), hrs, 0f, 72f, roundTo: 3f);
                 int rounded = Mathf.RoundToInt(nextHrs);
                 if (rounded != hrs)
                 {
                     WorldComponent_AetherCurrents.ForecastLeadHours = rounded;
-                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>( PlanetLayer.Selected );
+                    Find.World?.renderer?.SetDirty<WorldLayer_AetherCurrents>(PlanetLayer.Selected);
                 }
+                legendY = inner.y + 124f;
             }
+
+            // 5-stop live density color legend bar on the World HUD card (updates instantaneously with Colorblind Mode!)
+            const int stops = 24;
+            float segW = inner.width / stops;
+            for (int i = 0; i < stops; i++)
+            {
+                float rho = (i / (float)(stops - 1)) * 2.35f;
+                Color c = AetherOverlayDrawer.EvaluateDensityColor(rho);
+                Widgets.DrawBoxSolid(new Rect(inner.x + i * segW, legendY, segW + 1f, 8f), c);
+            }
+            GUI.color = new Color(0.80f, 0.84f, 0.90f);
+            Text.Anchor = TextAnchor.UpperLeft;
+            Widgets.Label(new Rect(inner.x, legendY + 10f, 115f, 18f), "TM_AetherLegend_Vacuum".TranslateSimple());
+            Text.Anchor = TextAnchor.UpperCenter;
+            Widgets.Label(new Rect(inner.x + inner.width * 0.5f - 60f, legendY + 10f, 120f, 18f), "TM_AetherLegend_Normal".TranslateSimple());
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(inner.xMax - 115f, legendY + 10f, 115f, 18f), "TM_AetherLegend_Surge".TranslateSimple());
 
             GUI.color = Color.white;
             Text.Font = prevFont;

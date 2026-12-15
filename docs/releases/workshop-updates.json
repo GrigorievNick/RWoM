@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.86",
+      "version": "1.7.2.87",
       "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.87",
+          "date": "2026-12-15",
+          "note": "Add Colorblind-Safe Aether Flow palette (Cividis/Okabe-Ito) with dashed miasma streams & shader hazard hatching, 3D World Globe front/cyclone markers, explicit essence readouts, World density legend bar, and quick [CB] HUD toggle across 8 languages"
+        },
         {
           "version": "1.7.2.86",
           "date": "2026-12-15",

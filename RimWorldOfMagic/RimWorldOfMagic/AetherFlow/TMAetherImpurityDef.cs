@@ -159,5 +159,47 @@ namespace TorannMagic.AetherFlow
             EnsureInitialized();
             return (uint)slot < ChannelCount ? slots[slot] : null;
         }
+
+        public static bool UseColorblindPalette =>
+            ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.aetherColorblindPalette;
+
+        /// <summary>
+        /// Returns the overlay tint for an impurity slot, switching to Okabe-Ito colorblind-safe hues
+        /// (Vermilion-Orange Necrotic, Indigo-Violet Wild Surge, Ice-White Sky Anima, Amber-Ochre Void)
+        /// when Colorblind Mode is enabled.
+        /// </summary>
+        public static Color GetEffectiveOverlayColor(int slot, bool? colorblindOverride = null)
+        {
+            bool cb = colorblindOverride ?? UseColorblindPalette;
+            if (cb)
+            {
+                return slot switch
+                {
+                    SlotNecrotic => new Color(0.92f, 0.42f, 0.02f, 0.74f),   // Okabe-Ito Vermilion-Orange (L=0.50, B=0.02)
+                    SlotWildSurge => new Color(0.72f, 0.44f, 0.98f, 0.74f),  // High-Blue Periwinkle-Violet (L=0.54, B=0.98)
+                    SlotAnimaGrace => new Color(0.52f, 0.92f, 1.00f, 0.70f), // Brilliant Ice-White Sky (L=0.84, B=1.00)
+                    SlotVoidHaze => new Color(0.20f, 0.15f, 0.34f, 0.80f),   // Deep Obsidian-Slate Void (L=0.17, B=0.34)
+                    _ => new Color(0.55f, 0.78f, 0.95f, 0.65f)
+                };
+            }
+            return GetSlot(slot)?.overlayColor ?? new Color(0.55f, 0.85f, 0.95f, 0.65f);
+        }
+
+        public static Color GetEffectiveStreamlineColor(int slot, bool? colorblindOverride = null)
+        {
+            bool cb = colorblindOverride ?? UseColorblindPalette;
+            if (cb)
+            {
+                return slot switch
+                {
+                    SlotNecrotic => new Color(1.00f, 0.54f, 0.06f, 0.95f),   // Bright Vermilion-Orange
+                    SlotWildSurge => new Color(0.80f, 0.58f, 1.00f, 0.95f),  // Bright Periwinkle-Violet
+                    SlotAnimaGrace => new Color(0.82f, 0.98f, 1.00f, 0.95f), // Brilliant Ice-White Sky
+                    SlotVoidHaze => new Color(0.76f, 0.78f, 0.90f, 0.95f),   // Crisp Silver-Slate Void
+                    _ => new Color(0.75f, 0.92f, 1.00f, 0.88f)
+                };
+            }
+            return GetSlot(slot)?.streamlineColor ?? new Color(0.75f, 0.92f, 1.00f, 0.88f);
+        }
     }
 }

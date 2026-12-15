@@ -130,4 +130,17 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_AutoShowAetherOnBuildDesc>Automatically previews Mana Flow when placing Aether walls, pipes, and structures. You can still toggle the overlay off or on mid-construction using the bottom-right Mana Flow icon, the overlay hotkey, or the [Hide Flow] button on the top-right legend card.</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>Hide Flow</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>Show Mana Flow</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>Colorblind-safe Aether Flow palette &amp; hazard patterns</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>Switches both Planetary and Local Mana Flow overlays to a high-contrast Cividis / Okabe-Ito colorblind-safe ramp (Deep Navy -&gt; Sky Blue -&gt; Ivory Yellow) with dashed streamline pulses and diagonal/cross-hatched shader patterns for harmful miasmas.</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>Beneficial</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>Volatile</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>Harmful · Filterable</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>Cyclone</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>Surge</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>Drain</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — Temporary moving Aether front (drifts along leylines, dissipates in ~{1}).</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>temporary</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>Essence: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>Essence: Pure Mana (Clean)</TM_AetherWorld_PureEssence>
 </LanguageData>

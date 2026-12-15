@@ -63,7 +63,8 @@ namespace TorannMagic.AetherFlow
         private Mesh ribbonMesh;
         private Material ribbonMat;
         private bool prewarmed;
-        private static Texture2D sharedRibbonTex;
+        private static Texture2D sharedRibbonTexStandard;
+        private static Texture2D sharedRibbonTexColorblind;
 
         private readonly List<Vector3> verts = new List<Vector3>(MaxParticles * (TrailNodes - 1) * 4);
         private readonly List<Vector2> uvs = new List<Vector2>(MaxParticles * (TrailNodes - 1) * 4);
@@ -137,44 +138,76 @@ namespace TorannMagic.AetherFlow
         }
 
         public static Texture2D GetOrBuildRibbonTexture()
+            => GetOrBuildRibbonTexture(TMAetherImpurityRegistry.UseColorblindPalette);
+
+        public static Texture2D GetOrBuildRibbonTexture(bool colorblind)
         {
-            if (sharedRibbonTex != null) return sharedRibbonTex;
+            ref Texture2D slotTex = ref (colorblind ? ref sharedRibbonTexColorblind : ref sharedRibbonTexStandard);
+            if (slotTex != null) return slotTex;
+
             const int tw = 128;
             const int rowsPerBand = 16;
             const int th = BandCount * rowsPerBand; // 128x160 RGBA32
 
-            // Saturated body color + distinct hot core color (avoiding whitewash so every stream hue stays vivid!)
-            Color[] bandBody =
-            {
-                new Color(0.14f, 0.28f, 0.92f), // 0: Vacuum Indigo (<45%)
-                new Color(0.10f, 0.52f, 1.00f), // 1: Low Sapphire (45-80%)
-                new Color(0.04f, 0.86f, 1.00f), // 2: Pure Sky-Cyan (80-118%)
-                new Color(0.58f, 0.24f, 1.00f), // 3: Leyline Amethyst-Violet (118-158%)
-                new Color(1.00f, 0.72f, 0.06f), // 4: Surge Solar-Gold (>158%)
-                new Color(0.14f, 0.92f, 0.24f), // 5: Necrotic Toxic Emerald-Lime
-                new Color(0.98f, 0.12f, 0.84f), // 6: Wild Surge Electric Magenta
-                new Color(0.16f, 0.96f, 0.72f), // 7: Anima Grace Mint-Turquoise
-                new Color(0.94f, 0.10f, 0.22f), // 8: Void Haze Deep Crimson
-                new Color(1.00f, 0.50f, 0.08f), // 9: Duct / Pipe Amber-Copper
-            };
+            Color[] bandBody = colorblind
+                ? new[]
+                {
+                    new Color(0.10f, 0.24f, 0.62f), // 0: Vacuum Cobalt (<45%)
+                    new Color(0.22f, 0.48f, 0.82f), // 1: Low Cerulean (45-80%)
+                    new Color(0.46f, 0.74f, 0.94f), // 2: Pure Sky-Ice (80-118%)
+                    new Color(0.88f, 0.82f, 0.44f), // 3: Leyline Sand-Gold (118-158%)
+                    new Color(1.00f, 0.96f, 0.66f), // 4: Surge Ivory-Yellow (>158%)
+                    new Color(0.94f, 0.44f, 0.02f), // 5: Necrotic Okabe-Ito Vermilion-Orange (dashed!)
+                    new Color(0.70f, 0.42f, 0.98f), // 6: Wild Surge Periwinkle-Violet (pulsed!)
+                    new Color(0.48f, 0.92f, 1.00f), // 7: Anima Grace Brilliant Ice-White Sky (smooth!)
+                    new Color(0.18f, 0.15f, 0.30f), // 8: Void Haze Deep Obsidian-Slate with bright silver core (notched!)
+                    new Color(0.98f, 0.86f, 0.28f), // 9: Duct / Pipe Bright Lemon-Gold
+                }
+                : new[]
+                {
+                    new Color(0.14f, 0.28f, 0.92f), // 0: Vacuum Indigo (<45%)
+                    new Color(0.10f, 0.52f, 1.00f), // 1: Low Sapphire (45-80%)
+                    new Color(0.04f, 0.86f, 1.00f), // 2: Pure Sky-Cyan (80-118%)
+                    new Color(0.58f, 0.24f, 1.00f), // 3: Leyline Amethyst-Violet (118-158%)
+                    new Color(1.00f, 0.72f, 0.06f), // 4: Surge Solar-Gold (>158%)
+                    new Color(0.14f, 0.92f, 0.24f), // 5: Necrotic Toxic Emerald-Lime
+                    new Color(0.98f, 0.12f, 0.84f), // 6: Wild Surge Electric Magenta
+                    new Color(0.16f, 0.96f, 0.72f), // 7: Anima Grace Mint-Turquoise
+                    new Color(0.94f, 0.10f, 0.22f), // 8: Void Haze Deep Crimson
+                    new Color(1.00f, 0.50f, 0.08f), // 9: Duct / Pipe Amber-Copper
+                };
 
-            Color[] bandCore =
-            {
-                new Color(0.42f, 0.58f, 1.00f), // 0: Indigo core
-                new Color(0.44f, 0.78f, 1.00f), // 1: Sapphire core
-                new Color(0.58f, 0.98f, 1.00f), // 2: Cyan core
-                new Color(0.84f, 0.56f, 1.00f), // 3: Amethyst core
-                new Color(1.00f, 0.94f, 0.52f), // 4: Solar Gold core
-                new Color(0.66f, 1.00f, 0.42f), // 5: Necrotic acid-lime core
-                new Color(1.00f, 0.56f, 0.96f), // 6: Wild magenta core
-                new Color(1.00f, 0.92f, 0.46f), // 7: Anima warm golden core inside turquoise rim!
-                new Color(1.00f, 0.42f, 0.48f), // 8: Void scarlet core
-                new Color(1.00f, 0.84f, 0.36f), // 9: Amber core
-            };
+            Color[] bandCore = colorblind
+                ? new[]
+                {
+                    new Color(0.34f, 0.52f, 0.88f), // 0: Cobalt core
+                    new Color(0.52f, 0.74f, 0.96f), // 1: Cerulean core
+                    new Color(0.84f, 0.94f, 1.00f), // 2: Sky-Ice core
+                    new Color(0.98f, 0.94f, 0.72f), // 3: Sand-Gold core
+                    new Color(1.00f, 1.00f, 0.90f), // 4: Brilliant White-Yellow core
+                    new Color(1.00f, 0.76f, 0.30f), // 5: Vermilion core
+                    new Color(0.90f, 0.78f, 1.00f), // 6: Periwinkle core
+                    new Color(0.96f, 1.00f, 1.00f), // 7: Pure Ice-White Anima core
+                    new Color(0.90f, 0.92f, 1.00f), // 8: Crisp Silver-White Void core inside dark obsidian rim
+                    new Color(1.00f, 0.96f, 0.68f), // 9: Lemon-Gold core
+                }
+                : new[]
+                {
+                    new Color(0.42f, 0.58f, 1.00f), // 0: Indigo core
+                    new Color(0.44f, 0.78f, 1.00f), // 1: Sapphire core
+                    new Color(0.58f, 0.98f, 1.00f), // 2: Cyan core
+                    new Color(0.84f, 0.56f, 1.00f), // 3: Amethyst core
+                    new Color(1.00f, 0.94f, 0.52f), // 4: Solar Gold core
+                    new Color(0.66f, 1.00f, 0.42f), // 5: Necrotic acid-lime core
+                    new Color(1.00f, 0.56f, 0.96f), // 6: Wild magenta core
+                    new Color(1.00f, 0.92f, 0.46f), // 7: Anima warm golden core inside turquoise rim!
+                    new Color(1.00f, 0.42f, 0.48f), // 8: Void scarlet core
+                    new Color(1.00f, 0.84f, 0.36f), // 9: Amber core
+                };
 
-            sharedRibbonTex = new Texture2D(tw, th, TextureFormat.RGBA32, mipChain: false)
+            slotTex = new Texture2D(tw, th, TextureFormat.RGBA32, mipChain: false)
             {
-                name = "TM_VividMultiColorAetherStreamlineTex",
+                name = colorblind ? "TM_ColorblindAetherStreamlineTex" : "TM_VividMultiColorAetherStreamlineTex",
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Bilinear
             };
@@ -184,7 +217,9 @@ namespace TorannMagic.AetherFlow
             {
                 Color bodyCol = bandBody[b];
                 Color coreCol = bandCore[b];
-                Color rimCol = new Color(bodyCol.r * 0.26f, bodyCol.g * 0.26f, bodyCol.b * 0.30f);
+                Color rimCol = (colorblind && b == BandVoidCrimson)
+                    ? new Color(0.06f, 0.05f, 0.10f)
+                    : new Color(bodyCol.r * 0.24f, bodyCol.g * 0.24f, bodyCol.b * 0.28f);
 
                 for (int ry = 0; ry < rowsPerBand; ry++)
                 {
@@ -205,16 +240,39 @@ namespace TorannMagic.AetherFlow
                             ? Mathf.Pow(u / 0.86f, 0.82f)
                             : Mathf.Clamp01((1f - u) / 0.14f);
                         float headAccent = u > 0.72f ? Mathf.Sin(Mathf.Clamp01((u - 0.72f) / 0.28f) * Mathf.PI) * 0.22f : 0f;
-                        float alpha = Mathf.Clamp01(crossFade * along * 1.08f);
+
+                        // In Colorblind Mode, bake distinct dash/dot patterns along U for hazardous/volatile miasma bands!
+                        float dashMask = 1f;
+                        if (colorblind && u < 0.82f)
+                        {
+                            if (b == BandNecroticEmerald)
+                            {
+                                // Bold 3-dash hazard segments
+                                dashMask = Mathf.Repeat(u * 3.5f, 1f) < 0.26f ? 0.20f : 1.0f;
+                            }
+                            else if (b == BandWildMagenta)
+                            {
+                                // Rapid 5-bead electric pulse train
+                                dashMask = 0.35f + 0.65f * Mathf.Abs(Mathf.Sin(u * Mathf.PI * 5f));
+                            }
+                            else if (b == BandVoidCrimson)
+                            {
+                                // Alternating dark/bright double-notch hazard bars
+                                float ph = Mathf.Repeat(u * 4.5f, 1f);
+                                dashMask = (ph > 0.32f && ph < 0.58f) ? 0.16f : 1.0f;
+                            }
+                        }
+
+                        float alpha = Mathf.Clamp01(crossFade * along * dashMask * 1.08f);
                         Color c = Color.Lerp(crossRgb, coreCol, headAccent);
                         px[y * tw + x] = new Color(c.r, c.g, c.b, alpha);
                     }
                 }
             }
 
-            sharedRibbonTex.SetPixels32(px);
-            sharedRibbonTex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
-            return sharedRibbonTex;
+            slotTex.SetPixels32(px);
+            slotTex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
+            return slotTex;
         }
 
         private void EnsureResources()
@@ -224,6 +282,7 @@ namespace TorannMagic.AetherFlow
                 ribbonMesh = new Mesh { name = "TM_AetherStreamlinesMesh" };
                 ribbonMesh.MarkDynamic();
             }
+            Texture2D activeTex = GetOrBuildRibbonTexture();
             if (ribbonMat == null)
             {
                 Shader sh = ShaderDatabase.Transparent != null
@@ -232,10 +291,14 @@ namespace TorannMagic.AetherFlow
                 ribbonMat = new Material(sh)
                 {
                     name = "TM_AetherStreamlineMat",
-                    mainTexture = GetOrBuildRibbonTexture(),
+                    mainTexture = activeTex,
                     color = new Color(1f, 1f, 1f, 0.88f),
                     renderQueue = 3625
                 };
+            }
+            else if (ribbonMat.mainTexture != activeTex)
+            {
+                ribbonMat.mainTexture = activeTex;
             }
         }
 

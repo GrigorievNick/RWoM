@@ -128,4 +128,17 @@
   <TM_AutoShowAetherOnBuildDesc>Автоматично показує напівпрозорий шар потоків мани під час розміщення ефірних стін, труб і споруд. Його можна будь-коли вимкнути або увімкнути просто під час будівництва кнопкою справа внизу, гарячою клавішею або кнопкою [Сховати] на картці легенди.</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>Сховати</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>Показати потік мани</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>Режим для дальтоніків: контрастна палітра Ефіру та штрихування міазмів</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>Перемикає планетарний і локальний шари потоків мани на висококонтрастну палітру Cividis / Okabe-Ito (темно-синій -&gt; небесно-блакитний -&gt; світло-жовтий), а також додає пунктирні лінії потоків і геометричне штрихування для небезпечних домішок.</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>Благотворна</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>Нестабільна</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>Небезпечна · Фільтрується</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>Циклон</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>Сплеск</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>Відтік</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — тимчасовий рухомий ефірний фронт (рухається вздовж лей-ліній, розсіється через ~{1}).</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>тимчасовий</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>Домішка: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>Домішка: Чиста мана (без міазмів)</TM_AetherWorld_PureEssence>
 </LanguageData>

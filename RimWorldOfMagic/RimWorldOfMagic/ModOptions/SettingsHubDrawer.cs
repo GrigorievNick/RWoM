@@ -279,6 +279,7 @@ namespace TorannMagic.ModOptions
             if (s.enableAetherFlow)
             {
                 DrawCheckbox("TM_AutoShowAetherOnBuild", "Auto-show Mana Flow overlay while placing Aether walls & buildings (can be toggled off mid-build)", "TM_AutoShowAetherOnBuildDesc", ref s.autoShowAetherOverlayOnBuild, w, ref y, q);
+                DrawCheckbox("TM_AetherColorblindPalette", "Colorblind-safe Aether Flow palette & dashed miasma patterns", "TM_AetherColorblindPaletteDesc", ref s.aetherColorblindPalette, w, ref y, q);
                 DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, w, ref y, q);
                 s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
                     "TM_AetherViscosity",
@@ -355,6 +356,7 @@ namespace TorannMagic.ModOptions
             DrawCheckbox("TM_ShowWarmupTelegraph", "Show 2.5D warmup cast circles & subtle target telegraph", "TM_ShowWarmupTelegraphDesc", ref s.showWarmupTelegraph, w, ref y, q);
             DrawCheckbox("TM_ShowAvatarAndGroundVfx", "Show under-pawn sanctuary floors & Avatar body glow (Lich, Spirit, Ascended)", "TM_ShowAvatarAndGroundVfxDesc", ref s.showAvatarAndGroundVfx, w, ref y, q);
             DrawCheckbox("TM_ShowEnhancedGizmoFrames", "Show ability gizmo rank pips, resource cost badge & cooldown seconds", "TM_ShowEnhancedGizmoFramesDesc", ref s.showEnhancedGizmoFrames, w, ref y, q);
+            DrawCheckbox("TM_AetherColorblindPalette", "Colorblind-safe Aether Flow palette & dashed miasma patterns", "TM_AetherColorblindPaletteDesc", ref s.aetherColorblindPalette, w, ref y, q);
             DrawCheckbox("showClassIconOnColonistBar", "Show class icon on Colonist Bar", null, ref s.showClassIconOnColonistBar, w, ref y, q);
             if (s.showClassIconOnColonistBar)
             {

@@ -28,6 +28,7 @@ namespace TorannMagic.AetherFlow
         private Material gpuFieldMat;
         private bool gpuDirty = true;
         private bool markedThisFrame;
+        private bool lastColorblindState;
 
         public Color Color => Color.white;
 
@@ -42,6 +43,12 @@ namespace TorannMagic.AetherFlow
 
         public void MarkForDraw()
         {
+            bool cbNow = TMAetherImpurityRegistry.UseColorblindPalette;
+            if (cbNow != lastColorblindState)
+            {
+                lastColorblindState = cbNow;
+                SetDirty();
+            }
             markedThisFrame = true;
             if (!CanUseGpuField())
                 Drawer.MarkForDraw();
@@ -206,8 +213,9 @@ namespace TorannMagic.AetherFlow
             float effectiveOpacity = (component.IsPlacementPreviewRequestedNow && !MapComponent_AetherFlow.ShowManaFlowOverlay)
                 ? 0.30f // Lighter transparency during construction so terrain & blueprints remain crystal clear
                 : OverlayOpacity;
+            float cbFlag = TMAetherImpurityRegistry.UseColorblindPalette ? 1.0f : 0.0f;
             block.SetVector(TM_WaylithShaderEngine.PropMapParams, new Vector4(w, h, Time.realtimeSinceStartup, tierVal));
-            block.SetVector(TM_WaylithShaderEngine.PropSubParams, new Vector4(subVal, effectiveOpacity, 0f, 0f));
+            block.SetVector(TM_WaylithShaderEngine.PropSubParams, new Vector4(subVal, effectiveOpacity, cbFlag, 0f));
 
             float y = AltitudeLayer.MetaOverlays.AltitudeFor() + 0.01f;
             Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(w * 0.5f, y, h * 0.5f), Quaternion.identity, new Vector3(w, 1f, h));
@@ -260,12 +268,36 @@ namespace TorannMagic.AetherFlow
             Color densityCol = EvaluateDensityColor(s.Density);
             int slot = s.DominantImpurity(out float str);
             if (slot < 0 || str < 0.08f) return densityCol;
-            Color impCol = TMAetherImpurityRegistry.GetSlot(slot)?.overlayColor ?? densityCol;
-            return Color.Lerp(densityCol, impCol, Mathf.Clamp(str * 0.55f, 0f, 0.48f));
+            Color impCol = TMAetherImpurityRegistry.GetEffectiveOverlayColor(slot);
+            return Color.Lerp(densityCol, impCol, Mathf.Clamp(str * 0.58f, 0f, 0.52f));
         }
 
         public static Color EvaluateDensityColor(float density)
+            => EvaluateDensityColor(density, TMAetherImpurityRegistry.UseColorblindPalette);
+
+        public static Color EvaluateDensityColor(float density, bool colorblind)
         {
+            if (colorblind)
+            {
+                // Monotonic-luminance Cividis-inspired ramp (zero red-green ambiguity: Deep Navy -> Cobalt -> Cerulean -> Ice-Silver -> Sand-Gold -> Ivory-Yellow)
+                Color b0 = new Color(0.04f, 0.06f, 0.20f);
+                Color b1 = new Color(0.10f, 0.26f, 0.58f);
+                Color b2 = new Color(0.24f, 0.50f, 0.78f);
+                Color b3 = new Color(0.56f, 0.74f, 0.88f);
+                Color b4 = new Color(0.90f, 0.84f, 0.50f);
+                Color b5 = new Color(1.00f, 0.97f, 0.72f);
+
+                if (density <= 0.48f)
+                    return Color.Lerp(b0, b1, Mathf.InverseLerp(0f, 0.48f, density));
+                if (density <= 0.82f)
+                    return Color.Lerp(b1, b2, Mathf.InverseLerp(0.48f, 0.82f, density));
+                if (density <= 1.02f)
+                    return Color.Lerp(b2, b3, Mathf.InverseLerp(0.82f, 1.02f, density));
+                if (density <= 1.32f)
+                    return Color.Lerp(b3, b4, Mathf.InverseLerp(1.02f, 1.32f, density));
+                return Color.Lerp(b4, b5, Mathf.InverseLerp(1.32f, 2.10f, density));
+            }
+
             Color c0 = new Color(0.05f, 0.07f, 0.22f);
             Color c1 = new Color(0.10f, 0.27f, 0.70f);
             Color c2 = new Color(0.11f, 0.56f, 0.86f);
@@ -288,25 +320,26 @@ namespace TorannMagic.AetherFlow
         {
             int slot = s.DominantImpurity(out float str);
             if (slot < 0 || str < 0.02f) return new Color(0.14f, 0.18f, 0.24f);
-            Color baseCol = TMAetherImpurityRegistry.GetSlot(slot)?.overlayColor ?? new Color(0.6f, 0.8f, 1.0f);
+            Color baseCol = TMAetherImpurityRegistry.GetEffectiveOverlayColor(slot);
             return Color.Lerp(new Color(0.15f, 0.20f, 0.28f), baseCol, Mathf.Clamp01(str * 1.45f));
         }
 
         public static Color EvaluatePermeabilityColor(LocalAetherCellSample s)
         {
+            bool cb = TMAetherImpurityRegistry.UseColorblindPalette;
             if (s.HasPipeConduit)
-                return new Color(0.24f, 0.90f, 1.00f);
+                return cb ? new Color(0.88f, 0.96f, 1.00f) : new Color(0.24f, 0.90f, 1.00f);
             if (s.HasDuct)
-                return new Color(0.98f, 0.78f, 0.26f);
+                return cb ? new Color(1.00f, 0.90f, 0.34f) : new Color(0.98f, 0.78f, 0.26f);
             if (s.HasFilterGrate)
-                return new Color(0.32f, 0.96f, 0.74f);
+                return cb ? new Color(0.36f, 0.78f, 1.00f) : new Color(0.32f, 0.96f, 0.74f);
             if (s.Permeability <= 0.001f)
-                return new Color(0.42f, 0.18f, 0.56f);
+                return cb ? new Color(0.10f, 0.12f, 0.20f) : new Color(0.42f, 0.18f, 0.56f);
             if (s.Permeability < 0.15f)
                 return new Color(0.28f, 0.34f, 0.50f);
             if (s.Permeability < 0.60f)
-                return new Color(0.76f, 0.54f, 0.28f);
-            return new Color(0.18f, 0.62f, 0.74f);
+                return cb ? new Color(0.86f, 0.52f, 0.12f) : new Color(0.76f, 0.54f, 0.28f);
+            return cb ? new Color(0.22f, 0.52f, 0.82f) : new Color(0.18f, 0.62f, 0.74f);
         }
     }
 }

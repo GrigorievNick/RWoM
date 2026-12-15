@@ -130,4 +130,17 @@
   <TM_AutoShowAetherOnBuildDesc>Автоматически включает полупрозрачный слой потоков маны при размещении эфирных стен, труб и устройств. Вы в любой момент можете скрыть или вернуть слой прямо во время строительства кнопкой потока маны справа внизу, горячей клавишей или кнопкой [Скрыть] на плашке легенды.</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>Скрыть</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>Показать поток маны</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>Режим для дальтоников: контрастная палитра Эфира и штриховка миазмов</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>Переключает планетарный и локальный слои потоков маны на высококонтрастную палитру Cividis / Okabe-Ito (тёмно-синий -&gt; небесно-голубой -&gt; светло-жёлтый), а также добавляет пунктирные линии потоков и геометрическую штриховку для опасных примесей.</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>Благотворная</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>Нестабильная</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>Опасная · Фильтруется</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>Циклон</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>Всплеск</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>Отток</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — временный движущийся эфирный фронт (смещается вдоль лей-линий, рассеется через ~{1}).</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>временный</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>Примесь: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>Примесь: Чистая мана (без миазмов)</TM_AetherWorld_PureEssence>
 </LanguageData>

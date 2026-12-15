@@ -130,4 +130,17 @@
   <TM_AutoShowAetherOnBuildDesc>エーテル壁や導管・施設を配置する際、半透明のマナ気流プレビューを自動表示します。建築中でも右下のマナ気流アイコン、ホットキー、または右上の凡例カードの［非表示］ボタンでいつでもオン／オフを切り替えられます。</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>非表示</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>マナ気流を表示</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>色覚サポート用エーテル高コントラスト配色＆瘴気ハッチング</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>惑星およびローカルのマナ気流オーバーレイを Cividis / Okabe-Ito 準拠の色覚サポート配色（濃紺 -&gt; 空色 -&gt; 明るいアイボリー黄）に切り替え、有害な瘴気に破線ストリームと斜線／格子模様を追加します。</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>有益</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>不安定</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>有害・濾過可</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>渦嵐</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>高潮</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>減衰</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — 一時的な移動性エーテル前線（地脈に沿って移動し、約 {1} で消散）。</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>一時的</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>含有エッセンス: {0}（{1}%）— {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>含有エッセンス: 純粋マナ（清浄）</TM_AetherWorld_PureEssence>
 </LanguageData>

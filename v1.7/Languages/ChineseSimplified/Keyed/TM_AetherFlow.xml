@@ -130,4 +130,17 @@
   <TM_AutoShowAetherOnBuildDesc>在放置以太墙壁、管道与设施时自动显示半透明魔力流预览。您仍可在建造过程中随时通过右下角魔力流图标、快捷键或右上角图例面板上的【隐藏魔力流】按钮将其关闭或重新开启。</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>隐藏流层</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>显示魔力流层</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>色盲友好以太配色与瘴气几何条纹</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>将全球与局部魔力流视图切换为高对比度 Cividis / Okabe-Ito 色盲友好配色（深蓝 -&gt; 天蓝 -&gt; 亮象牙黄），并为有害瘴气添加虚线脉冲流与斜纹/网格标记。</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>色盲</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>有益</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>不稳定</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>有害 · 可过滤</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>气旋</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>潮涌</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>枯潮</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} —— 临时移动的以太锋面（沿地脉漂移，约 {1} 后消散）。</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>临时移动</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>溶解灵质：{0}（{1}%）— {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>溶解灵质：纯净魔力（无杂质）</TM_AetherWorld_PureEssence>
 </LanguageData>

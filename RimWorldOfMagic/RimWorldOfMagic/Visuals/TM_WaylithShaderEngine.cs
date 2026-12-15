@@ -152,6 +152,10 @@ namespace TorannMagic.Visuals
                 slot.SetTexture("_RibbonTex", ribbonTex);
                 slot.SetTexture("_FlowAtlas", FluidJetsAtlas);
             }
+            else if (slot.GetTexture("_RibbonTex") != ribbonTex)
+            {
+                slot.SetTexture("_RibbonTex", ribbonTex);
+            }
             return slot;
         }
 

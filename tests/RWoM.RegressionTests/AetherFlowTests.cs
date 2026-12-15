@@ -31,6 +31,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.CombatCooldownScalingAndNonCombatPreservation", CombatCooldownScalingAndNonCombatPreservation);
         yield return new("AetherFlow.NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting", NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting);
         yield return new("AetherFlow.AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel", AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel);
+        yield return new("AetherFlow.ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity", ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -1586,6 +1587,114 @@ internal static class AetherFlowTests
         finally
         {
             unpatchAll.Invoke(harmony, [testHarmonyId]);
+        }
+    }
+
+    private static void ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity(RuntimeFixture f)
+    {
+        static float Lum(Color c) => 0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b;
+
+        // 1. Monotonic perceptual luminance across Cividis-inspired colorblind density stops (0% -> 210%)
+        float[] stops = [0.00f, 0.48f, 0.82f, 1.02f, 1.32f, 2.10f];
+        float prevL = -1f;
+        foreach (float rho in stops)
+        {
+            Color c = AetherOverlayDrawer.EvaluateDensityColor(rho, colorblind: true);
+            float lum = Lum(c);
+            Check.Equal(true, lum > prevL + 0.04f, $"Colorblind density stop {rho:F2} strictly increases luminance ({prevL:F3} -> {lum:F3})");
+            prevL = lum;
+        }
+
+        // 2. Okabe-Ito colorblind impurity separation (Necrotic Vermilion vs Anima Sky-Ice vs Wild Indigo vs Void Ochre)
+        Color necroCb = TMAetherImpurityRegistry.GetEffectiveOverlayColor(TMAetherImpurityRegistry.SlotNecrotic, colorblindOverride: true);
+        Color animaCb = TMAetherImpurityRegistry.GetEffectiveOverlayColor(TMAetherImpurityRegistry.SlotAnimaGrace, colorblindOverride: true);
+        Color wildCb = TMAetherImpurityRegistry.GetEffectiveOverlayColor(TMAetherImpurityRegistry.SlotWildSurge, colorblindOverride: true);
+        Color voidCb = TMAetherImpurityRegistry.GetEffectiveOverlayColor(TMAetherImpurityRegistry.SlotVoidHaze, colorblindOverride: true);
+
+        Check.Equal(true, necroCb.r > 0.80f && necroCb.b < 0.15f, "Necrotic Miasma uses Okabe-Ito Vermilion-Orange in Colorblind Mode");
+        Check.Equal(true, animaCb.b > 0.90f && animaCb.b - necroCb.b > 0.75f, "Anima Grace Ice-White Sky strongly separates from Necrotic on blue axis");
+        Check.Equal(true, wildCb.b > 0.85f && Lum(animaCb) - Lum(wildCb) > 0.25f, "Wild Surge Periwinkle separates cleanly in luminance from Anima Grace and in blue from Necrotic");
+        Check.Equal(true, Lum(necroCb) - Lum(voidCb) > 0.28f && Lum(animaCb) - Lum(voidCb) > 0.55f, "Void Haze Deep Obsidian separates strongly in luminance from Necrotic, Wild, and Anima");
+
+        // 3. Semantic nature classification tags (no color guessing!)
+        Check.Equal("Beneficial", AetherOverlayUI.FormatImpurityNatureTag(TMAetherImpurityRegistry.SlotAnimaGrace), "Anima Grace nature tag");
+        Check.Equal("Volatile", AetherOverlayUI.FormatImpurityNatureTag(TMAetherImpurityRegistry.SlotWildSurge), "Wild Surge nature tag");
+        Check.Equal("Harmful · Filterable", AetherOverlayUI.FormatImpurityNatureTag(TMAetherImpurityRegistry.SlotNecrotic), "Necrotic nature tag");
+        Check.Equal("Harmful · Filterable", AetherOverlayUI.FormatImpurityNatureTag(TMAetherImpurityRegistry.SlotVoidHaze), "Void Haze nature tag");
+
+        // 4. Settings Scribe round-trip for aetherColorblindPalette
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            string xmlPath = Path.Combine(f.WorkingDirectory, "aether_cb_settings.xml");
+            var sSave = new Settings { aetherColorblindPalette = true };
+            try
+            {
+                Scribe.saver.InitSaving(xmlPath, "Settings");
+                sSave.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var sLoad = new Settings();
+            Check.Equal(false, sLoad.aetherColorblindPalette, "aetherColorblindPalette defaults to false");
+            try
+            {
+                Scribe.loader.InitLoading(xmlPath);
+                sLoad.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(true, sLoad.aetherColorblindPalette, "aetherColorblindPalette round-trips true via Scribe");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+        }
+
+        // 5. Shader & 8-Language XML key parity
+        string repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "RWoM"));
+        if (!Directory.Exists(Path.Combine(repoRoot, "v1.7")))
+            repoRoot = @"D:\golang\RWoM\RWoM";
+
+        string shaderText = File.ReadAllText(Path.Combine(repoRoot, "v1.7", "Shaders", "TM_AetherField.frag.glsl"));
+        Check.Equal(true, shaderText.Contains("evalDensityColor(density, cb)") && shaderText.Contains("evalImpurityPattern("),
+            "TM_AetherField.frag.glsl implements colorblind density ramp and hazard hatching");
+
+        string[] languages =
+        [
+            "English", "Russian", "ChineseSimplified", "Japanese",
+            "Spanish", "Portuguese", "PortugueseBrazilian", "Ukrainian"
+        ];
+        string[] requiredKeys =
+        [
+            "TM_AetherColorblindPalette",
+            "TM_AetherColorblindPaletteDesc",
+            "TM_AetherBtn_CB",
+            "TM_AetherNature_Beneficial",
+            "TM_AetherNature_Volatile",
+            "TM_AetherNature_Harmful",
+            "TM_AetherBadge_Storm",
+            "TM_AetherBadge_Surge",
+            "TM_AetherBadge_Drain",
+            "TM_AetherWorld_MarkerTooltip",
+            "TM_AetherFront_MovingTag",
+            "TM_AetherWorld_EssenceReadout",
+            "TM_AetherWorld_PureEssence"
+        ];
+
+        foreach (string lang in languages)
+        {
+            string xmlFile = Path.Combine(repoRoot, "v1.7", "Languages", lang, "Keyed", "TM_AetherFlow.xml");
+            Check.Equal(true, File.Exists(xmlFile), $"{lang} TM_AetherFlow.xml exists");
+            XDocument doc = XDocument.Load(xmlFile);
+            var keys = doc.Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string key in requiredKeys)
+            {
+                Check.Equal(true, keys.TryGetValue(key, out string? val) && !string.IsNullOrWhiteSpace(val),
+                    $"{lang} TM_AetherFlow.xml defines non-empty <{key}>");
+            }
         }
     }
 }

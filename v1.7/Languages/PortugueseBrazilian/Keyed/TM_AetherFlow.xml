@@ -128,4 +128,17 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_AutoShowAetherOnBuildDesc>Mostra automaticamente a camada semitransparente do fluxo de mana ao posicionar paredes, dutos e estruturas de éter. Você pode ocultar ou reexibir a camada durante a construção pelo ícone no canto inferior direito, pela tecla de atalho ou pelo botão [Ocultar] na legenda.</TM_AutoShowAetherOnBuildDesc>
   <TM_AetherBuild_HideFlow>Ocultar</TM_AetherBuild_HideFlow>
   <TM_AetherBuild_ShowFlow>Mostrar fluxo de mana</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>Paleta de fluxo de éter para daltonismo e padrões de miasma</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>Altera as camadas planetária e local do fluxo de mana para uma escala acessível Cividis / Okabe-Ito de alto contraste (azul-marinho -&gt; azul-celeste -&gt; amarelo-marfim) com correntes tracejadas e padrões geométricos para miasmas nocivos.</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>Benéfico</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>Volátil</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>Nocivo · Filtrável</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>Ciclone</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>Surto</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>Dreno</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — Frente etérea móvel temporária (deriva pelas linhas ley, dissipa-se em ~{1}).</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>temporária</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>Essência: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>Essência: Mana pura (limpa)</TM_AetherWorld_PureEssence>
 </LanguageData>

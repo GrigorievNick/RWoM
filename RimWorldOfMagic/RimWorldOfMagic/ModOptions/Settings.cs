@@ -75,6 +75,7 @@ namespace TorannMagic.ModOptions
         public bool enableElementalReactions = true;
         public bool enableAetherFlow = true;
         public bool autoShowAetherOverlayOnBuild = true;
+        public bool aetherColorblindPalette = false;
         public bool hardcoreAetherConservation = false;
         public float aetherViscosity = 1.0f;
         public bool showGrimoireMilestoneAlert = true;
@@ -256,6 +257,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
             Scribe_Values.Look<bool>(ref this.enableAetherFlow, "enableAetherFlow", true, false);
             Scribe_Values.Look<bool>(ref this.autoShowAetherOverlayOnBuild, "autoShowAetherOverlayOnBuild", true, false);
+            Scribe_Values.Look<bool>(ref this.aetherColorblindPalette, "aetherColorblindPalette", false, false);
             Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
             Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
             this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);

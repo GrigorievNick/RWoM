@@ -114,6 +114,11 @@ namespace TorannMagic.ModOptions
             Rect rowRectGizmoF = UIHelper.GetRowRect(rect1, rowHeight, num);
             Widgets.CheckboxLabeled(rowRectGizmoF, "TM_ShowEnhancedGizmoFrames".CanTranslate() ? "TM_ShowEnhancedGizmoFrames".Translate().ToString() : "Ability gizmo rank pips, cost & CD", ref Settings.Instance.showEnhancedGizmoFrames, false);
             num++;
+            Rect rowRectAetherCb = UIHelper.GetRowRect(rect1, rowHeight, num);
+            Widgets.CheckboxLabeled(rowRectAetherCb, "TM_AetherColorblindPalette".CanTranslate() ? "TM_AetherColorblindPalette".Translate().ToString() : "Colorblind-safe Aether Flow palette & hazard patterns", ref Settings.Instance.aetherColorblindPalette, false);
+            if ("TM_AetherColorblindPaletteDesc".CanTranslate())
+                TooltipHandler.TipRegion(rowRectAetherCb, "TM_AetherColorblindPaletteDesc".Translate());
+            num++;
             Rect rowRect4ShiftRight = UIHelper.GetRowRect(rowRect4, rowHeight, num);
             if (Settings.Instance.showClassIconOnColonistBar)
             {
@@ -231,6 +236,7 @@ namespace TorannMagic.ModOptions
                 Settings.Instance.cloakDepth = 0f;
                 Settings.Instance.cloakDepthNorth = 0f;
                 Settings.Instance.useClassicAbilityIcons = false;
+                Settings.Instance.aetherColorblindPalette = false;
                 TMAbilityIconTheme.ApplyActiveTheme();
             }
             //GUI.EndGroup();
