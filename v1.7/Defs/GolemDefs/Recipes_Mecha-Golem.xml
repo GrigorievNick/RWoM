@@ -159,6 +159,12 @@
         <count>40</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
     <RecipeDef ParentName="MechaGolem_Recipe_Base">
@@ -211,6 +217,12 @@
         <count>20</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="MechaGolem_Recipe_Base">
@@ -659,6 +671,14 @@ Health:	+[40%/80%/120%]</description>
         <count>250</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>ComponentIndustrial</li>
+        <li>RawMagicyte</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="MechaGolem_Recipe_Base">

@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.87"
+      "version": "1.7.2.88"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.29"
+      "version": "1.7.2.30"
     }
   ],
   "history": [
@@ -976,6 +976,22 @@
         "content"
       ],
       "note": "Add Colorblind-Safe Aether Flow palette (Cividis/Okabe-Ito) with dashed miasma streams & shader hazard hatching, 3D World Globe front/cyclone markers, explicit essence readouts, World density legend bar, and quick [CB] HUD toggle across 8 languages"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.30",
+      "components": [
+        "integrations"
+      ],
+      "note": "Fix TM_Royalty_ArchiveMarket orbital trader arrival null TitleRequiredToTrade {0_label} grammar error, enforce ArchiveTradeShip permit gate via CanCommunicateWith, and add RimLayersAdapter for cross-floor embrasure sill height & adjacent cover lean-over"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.88",
+      "components": [
+        "content"
+      ],
+      "note": "Fix Medieval Overhaul + Biomes! Polluted Lands Wood Golem Toxwood Plank upgrades & RimLayers cross-floor turret/cover shooting compatibility"
     }
   ]
 }

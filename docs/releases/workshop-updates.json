@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.87",
+      "version": "1.7.2.88",
       "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.88",
+          "date": "2026-12-15",
+          "note": "Fix Medieval Overhaul + Biomes! Polluted Lands Wood Golem Toxwood Plank upgrades & RimLayers cross-floor turret/cover shooting compatibility"
+        },
         {
           "version": "1.7.2.87",
           "date": "2026-12-15",
@@ -64,11 +69,6 @@
           "version": "1.7.2.76",
           "date": "2026-12-14",
           "note": "Master Mod Settings toggle to completely enable or disable the Aether Flow ambient mana system, overlays, buildings, recipes, and research."
-        },
-        {
-          "version": "1.7.2.73",
-          "date": "2026-12-14",
-          "note": "Aether Flow architecture: Conducting, Blocking, and Filtering walls, Selective Pump & Conduit pipe networks, Reservoir, Crystallizer, 5 Crystal ingots, Mana Crucible, and 4 Aether mortar shells across 8 languages."
         }
       ]
     },
@@ -92,9 +92,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.29",
-      "updatedDate": "2026-12-14",
+      "version": "1.7.2.30",
+      "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.30",
+          "date": "2026-12-15",
+          "note": "Fix TM_Royalty_ArchiveMarket orbital trader arrival null TitleRequiredToTrade {0_label} grammar error, enforce ArchiveTradeShip permit gate via CanCommunicateWith, and add RimLayersAdapter for cross-floor embrasure sill height & adjacent cover lean-over"
+        },
         {
           "version": "1.7.2.29",
           "date": "2026-12-14",

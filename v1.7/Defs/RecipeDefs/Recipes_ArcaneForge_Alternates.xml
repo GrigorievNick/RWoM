@@ -58,6 +58,14 @@ Arcane Resistance: +20%</description>
         <count>2</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+        <li>ElephantTusk</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <TM_ElephantSpear>1</TM_ElephantSpear>
     </products>
@@ -138,6 +146,16 @@ Arcane Resistance: +30%</description>
         <count>2</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+        <li>Jade</li>
+        <li>Silver</li>
+        <li>ThrumboHorn</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <TM_ThrumboAxe>1</TM_ThrumboAxe>
     </products>
@@ -277,6 +295,14 @@ Ability Cooldown: -10%</description>
         <count>2</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+        <li>ElephantTusk</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <TM_ElephantBow>1</TM_ElephantBow>
     </products>
@@ -367,6 +393,17 @@ Class XP Gain: -20%</description>
         <count>1</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+        <li>Jade</li>
+        <li>Gold</li>
+        <li>Silver</li>
+        <li>ThrumboHorn</li>
+      </thingDefs>
+    </fixedIngredientFilter>
     <products>
       <TM_ThrumBow>1</TM_ThrumBow>
     </products>

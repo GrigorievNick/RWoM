@@ -103,6 +103,10 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<float>(ref this.tempGoal, "tempGoal", 21f);
             Scribe_Values.Look<int>(ref this.abilityCharges, "abilityCharges", 0);
             Scribe_Collections.Look<TM_GolemItemRecipeDef>(ref this.creationRecipes, "creationRecipes", LookMode.Def);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                GolemRecipeIngredientHarmonizer.RepairExistingWorkstationBills(this.BillStack);
+            }
         }
 
         Thing IAttackTarget.Thing

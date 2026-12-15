@@ -30,6 +30,12 @@
         <count>10</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
@@ -56,6 +62,12 @@
         <count>10</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>Silver</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
@@ -82,6 +94,12 @@
         <count>30</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
@@ -116,6 +134,13 @@
         <count>40</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>RawMagicyte</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
@@ -186,6 +211,11 @@ Health:		+[20/40/60]%</description>
         <count>100</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef> 
   
   <RecipeDef ParentName="WoodGolem_Recipe_Base">
@@ -216,6 +246,12 @@ Health:		+[20/40/60]%</description>
         <count>50</count>
       </li>	
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef> 
   
 </Defs>

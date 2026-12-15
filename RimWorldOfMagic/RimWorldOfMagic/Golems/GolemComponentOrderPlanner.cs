@@ -143,15 +143,22 @@ namespace TorannMagic.Golems
             int total = 0;
             foreach (Bill bill in table.BillStack)
             {
-                if (!(bill is Bill_Production bp) || bp.DeletedOrDereferenced || bp.suspended || bp.recipe?.products == null)
+                if (!(bill is Bill_Production bp) || bp.DeletedOrDereferenced || bp.suspended || bp.recipe == null)
                     continue;
                 int perCraft = 0;
-                for (int p = 0; p < bp.recipe.products.Count; p++)
+                if (bp.recipe.products != null && bp.recipe.products.Count > 0)
                 {
-                    ThingDefCountClass prod = bp.recipe.products[p];
-                    if (prod?.thingDef != null && prod.count > 0
-                        && (filter.Allows(prod.thingDef) || filter.AllowedThingDefs.Contains(prod.thingDef)))
-                        perCraft += prod.count;
+                    for (int p = 0; p < bp.recipe.products.Count; p++)
+                    {
+                        ThingDefCountClass prod = bp.recipe.products[p];
+                        if (prod?.thingDef != null && prod.count > 0
+                            && (filter.Allows(prod.thingDef) || filter.AllowedThingDefs.Contains(prod.thingDef)))
+                            perCraft += prod.count;
+                    }
+                }
+                else if (TryGetSpecialButcheryTimberYield(bp.recipe, filter, bp.ingredientFilter, out _, out int specialYield))
+                {
+                    perCraft = specialYield;
                 }
                 if (perCraft <= 0) continue;
                 matched = true;
@@ -345,6 +352,46 @@ namespace TorannMagic.Golems
             }
         }
 
+        private static bool TryGetSpecialButcheryTimberYield(
+            RecipeDef r,
+            ThingFilter targetFilter,
+            ThingFilter billInputFilter,
+            out ThingDef producedDef,
+            out int productCount)
+        {
+            producedDef = null;
+            productCount = 0;
+            if (r?.specialProducts == null || !r.specialProducts.Contains(SpecialProductType.Butchery))
+                return false;
+            if (r.ingredients == null || r.ingredients.Count == 0)
+                return false;
+
+            IngredientCount firstIng = r.ingredients[0];
+            ThingFilter sourceFilter = billInputFilter ?? firstIng?.filter ?? r.fixedIngredientFilter;
+            if (sourceFilter == null)
+                return false;
+
+            int inputMult = Mathf.Max(1, Mathf.RoundToInt(firstIng?.GetBaseCount() ?? 1f));
+            foreach (ThingDef inputDef in sourceFilter.AllowedThingDefs)
+            {
+                if (inputDef == null || inputDef.IsCorpse || inputDef.butcherProducts == null)
+                    continue;
+                for (int i = 0; i < inputDef.butcherProducts.Count; i++)
+                {
+                    ThingDefCountClass bp = inputDef.butcherProducts[i];
+                    if (bp?.thingDef == null || bp.count <= 0)
+                        continue;
+                    if (targetFilter == null || targetFilter.Allows(bp.thingDef) || targetFilter.AllowedThingDefs.Contains(bp.thingDef))
+                    {
+                        producedDef = bp.thingDef;
+                        productCount = bp.count * inputMult;
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
         private static bool IsValidComponentProducerRecipe(
             RecipeDef r,
             ThingFilter targetFilter,
@@ -354,7 +401,7 @@ namespace TorannMagic.Golems
         {
             producedDef = null;
             productCount = 0;
-            if (r == null || r == excludeRecipe || r.products == null || r.products.Count == 0)
+            if (r == null || r == excludeRecipe || targetFilter == null)
                 return false;
             if (r.defName == "ArcaneForge_Replication"
                 || (r.workerClass != null && typeof(Recipe_Surgery).IsAssignableFrom(r.workerClass))
@@ -366,18 +413,23 @@ namespace TorannMagic.Golems
                 || r.defName.IndexOf("Destroy", StringComparison.OrdinalIgnoreCase) >= 0)
                 return false;
 
-            for (int i = 0; i < r.products.Count; i++)
+            if (r.products != null && r.products.Count > 0)
             {
-                ThingDefCountClass prod = r.products[i];
-                if (prod?.thingDef != null && prod.count > 0
-                    && (targetFilter.Allows(prod.thingDef) || targetFilter.AllowedThingDefs.Contains(prod.thingDef)))
+                for (int i = 0; i < r.products.Count; i++)
                 {
-                    producedDef = prod.thingDef;
-                    productCount = prod.count;
-                    return true;
+                    ThingDefCountClass prod = r.products[i];
+                    if (prod?.thingDef != null && prod.count > 0
+                        && (targetFilter.Allows(prod.thingDef) || targetFilter.AllowedThingDefs.Contains(prod.thingDef)))
+                    {
+                        producedDef = prod.thingDef;
+                        productCount = prod.count;
+                        return true;
+                    }
                 }
+                return false;
             }
-            return false;
+
+            return TryGetSpecialButcheryTimberYield(r, targetFilter, null, out producedDef, out productCount);
         }
 
         private static ResearchProjectDef GetFirstUnmetResearch(RecipeDef r)
@@ -473,6 +525,8 @@ namespace TorannMagic.Golems
                 case "BiofuelRefinery": return 32;
                 case "TableMagicPrinter": return 31;
                 case "DrugLab": return 30;
+                case "DankPyon_SawTable": return 29;
+                case "DankPyon_Trestle": return 28;
                 case "CraftingSpot": return 10;
                 default: return 25;
             }
@@ -480,7 +534,7 @@ namespace TorannMagic.Golems
 
         public static int QueueComponentOrder(Building_WorkTable worktable, RecipeDef producerRecipe, int itemsNeeded)
         {
-            if (worktable?.BillStack == null || producerRecipe?.products == null || itemsNeeded <= 0)
+            if (worktable?.BillStack == null || producerRecipe == null || itemsNeeded <= 0)
                 return 0;
             if (GetFirstUnmetResearch(producerRecipe) != null)
                 return 0;
@@ -489,15 +543,23 @@ namespace TorannMagic.Golems
 
             int perCraft = 0;
             ThingDef primaryProduct = null;
-            for (int i = 0; i < producerRecipe.products.Count; i++)
+            if (producerRecipe.products != null && producerRecipe.products.Count > 0)
             {
-                ThingDefCountClass prod = producerRecipe.products[i];
-                if (prod?.thingDef != null && prod.count > 0)
+                for (int i = 0; i < producerRecipe.products.Count; i++)
                 {
-                    primaryProduct = prod.thingDef;
-                    perCraft = prod.count;
-                    break;
+                    ThingDefCountClass prod = producerRecipe.products[i];
+                    if (prod?.thingDef != null && prod.count > 0)
+                    {
+                        primaryProduct = prod.thingDef;
+                        perCraft = prod.count;
+                        break;
+                    }
                 }
+            }
+            else if (TryGetSpecialButcheryTimberYield(producerRecipe, null, null, out ThingDef specialProd, out int specialYield))
+            {
+                primaryProduct = specialProd;
+                perCraft = specialYield;
             }
             if (perCraft <= 0 || primaryProduct == null) return 0;
 
@@ -553,14 +615,24 @@ namespace TorannMagic.Golems
             int total = 0;
             foreach (Bill bill in table.BillStack)
             {
-                if (!(bill is Bill_Production bp) || bp.DeletedOrDereferenced || bp.suspended || bp.recipe?.products == null)
+                if (!(bill is Bill_Production bp) || bp.DeletedOrDereferenced || bp.suspended || bp.recipe == null)
                     continue;
                 int perCraft = 0;
-                for (int p = 0; p < bp.recipe.products.Count; p++)
+                if (bp.recipe.products != null && bp.recipe.products.Count > 0)
                 {
-                    ThingDefCountClass prod = bp.recipe.products[p];
-                    if (prod?.thingDef == productDef && prod.count > 0)
-                        perCraft += prod.count;
+                    for (int p = 0; p < bp.recipe.products.Count; p++)
+                    {
+                        ThingDefCountClass prod = bp.recipe.products[p];
+                        if (prod?.thingDef == productDef && prod.count > 0)
+                            perCraft += prod.count;
+                    }
+                }
+                else
+                {
+                    ThingFilter singleFilter = new ThingFilter();
+                    singleFilter.SetAllow(productDef, true);
+                    if (TryGetSpecialButcheryTimberYield(bp.recipe, singleFilter, bp.ingredientFilter, out _, out int specialYield))
+                        perCraft = specialYield;
                 }
                 if (perCraft <= 0) continue;
                 if (bp.repeatMode == BillRepeatModeDefOf.RepeatCount)
@@ -745,6 +817,298 @@ namespace TorannMagic.Golems
             }
             upgradeQueued = QueueGolemUpgradeBill(workstation, upgradeDef);
             return orderedItems;
+        }
+    }
+
+    [StaticConstructorOnStartup]
+    public static class GolemRecipeIngredientHarmonizer
+    {
+        static GolemRecipeIngredientHarmonizer()
+        {
+            SynchronizeAll();
+        }
+
+        public static void SynchronizeAll()
+        {
+            try
+            {
+                DeduplicateSharedWoodComps();
+                SynchronizeAllRWoMRecipes();
+            }
+            catch (Exception ex)
+            {
+                Log.Warning("[RWoM] GolemRecipeIngredientHarmonizer failed: " + ex);
+            }
+        }
+
+        public static List<ThingDef> CollectProcessedWoodAndPlankDefs()
+        {
+            var result = new List<ThingDef>();
+            ThingDef woodLog = ThingDefOf.WoodLog ?? DefDatabase<ThingDef>.GetNamedSilentFail("WoodLog");
+            if (woodLog != null)
+                result.Add(woodLog);
+
+            ThingCategoryDef moPlankCat = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("DankPyon_Wood");
+            ThingCategoryDef moRawWoodCat = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("DankPyon_RawWood");
+            StuffCategoryDef woodyCat = StuffCategoryDefOf.Woody ?? DefDatabase<StuffCategoryDef>.GetNamedSilentFail("Woody");
+
+            List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+            if (allDefs == null) return result;
+
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                ThingDef td = allDefs[i];
+                if (td == null || td.category != ThingCategory.Item || result.Contains(td))
+                    continue;
+
+                bool inMoPlanks = moPlankCat != null && td.thingCategories != null && td.thingCategories.Contains(moPlankCat);
+                bool hasWoodyStuff = woodyCat != null && td.stuffProps?.categories != null && td.stuffProps.categories.Contains(woodyCat);
+                bool isMoRawLogOnly = moRawWoodCat != null
+                    && td.thingCategories != null
+                    && td.thingCategories.Contains(moRawWoodCat)
+                    && !hasWoodyStuff
+                    && !inMoPlanks;
+
+                if (!isMoRawLogOnly && (inMoPlanks || hasWoodyStuff))
+                {
+                    result.Add(td);
+                }
+            }
+            return result;
+        }
+
+        public static bool IsRWoMManagedRecipe(RecipeDef r)
+        {
+            if (r == null) return false;
+            string pkg = r.modContentPack?.PackageIdPlayerFacing;
+            if (!string.IsNullOrEmpty(pkg)
+                && (pkg.StartsWith("torann.", StringComparison.OrdinalIgnoreCase)
+                    || pkg.StartsWith("rwom.", StringComparison.OrdinalIgnoreCase)))
+            {
+                return true;
+            }
+            if (!string.IsNullOrEmpty(r.defName)
+                && (r.defName.StartsWith("TM_", StringComparison.Ordinal)
+                    || r.defName.StartsWith("ArcaneForge_", StringComparison.Ordinal)
+                    || r.defName.StartsWith("Make_TM_", StringComparison.Ordinal)))
+            {
+                return true;
+            }
+            if (r.recipeUsers != null)
+            {
+                for (int i = 0; i < r.recipeUsers.Count; i++)
+                {
+                    ThingDef u = r.recipeUsers[i];
+                    if (u == null) continue;
+                    if ((!string.IsNullOrEmpty(u.defName) && (u.defName.StartsWith("TM_", StringComparison.Ordinal) || u.defName == "TableArcaneForge"))
+                        || (u.thingClass != null && typeof(Building_TMGolemBase).IsAssignableFrom(u.thingClass)))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public static int SynchronizeAllRWoMRecipes()
+        {
+            List<RecipeDef> allRecipes = DefDatabase<RecipeDef>.AllDefsListForReading;
+            if (allRecipes == null || allRecipes.Count == 0) return 0;
+
+            ThingDef woodLog = ThingDefOf.WoodLog ?? DefDatabase<ThingDef>.GetNamedSilentFail("WoodLog");
+            List<ThingDef> woodPlankDefs = CollectProcessedWoodAndPlankDefs();
+            int updatedCount = 0;
+
+            for (int i = 0; i < allRecipes.Count; i++)
+            {
+                RecipeDef r = allRecipes[i];
+                if (!IsRWoMManagedRecipe(r)) continue;
+                if (SynchronizeRecipe(r, woodPlankDefs, woodLog))
+                    updatedCount++;
+            }
+            return updatedCount;
+        }
+
+        private static void SafeSetAllow(ThingFilter filter, ThingDef def)
+        {
+            if (filter == null || def == null) return;
+            if (def.virtualDefs == null)
+                def.virtualDefs = new List<ThingDef>();
+            filter.SetAllow(def, true);
+        }
+
+        public static bool SynchronizeRecipe(RecipeDef r, IList<ThingDef> woodPlankDefs, ThingDef woodLog = null)
+        {
+            if (r?.ingredients == null || r.ingredients.Count == 0)
+                return false;
+
+            if (woodLog == null)
+                woodLog = ThingDefOf.WoodLog ?? DefDatabase<ThingDef>.GetNamedSilentFail("WoodLog");
+
+            bool changed = false;
+            if (r.fixedIngredientFilter == null)
+            {
+                r.fixedIngredientFilter = new ThingFilter();
+                changed = true;
+            }
+
+            bool defaultWasEmpty = r.defaultIngredientFilter == null || r.defaultIngredientFilter.AllowedDefCount == 0;
+            if (r.defaultIngredientFilter == null)
+            {
+                r.defaultIngredientFilter = new ThingFilter();
+                r.defaultIngredientFilter.CopyAllowancesFrom(r.fixedIngredientFilter);
+                changed = true;
+            }
+
+            for (int i = 0; i < r.ingredients.Count; i++)
+            {
+                IngredientCount ing = r.ingredients[i];
+                if (ing?.filter == null) continue;
+
+                if (woodLog != null
+                    && woodPlankDefs != null
+                    && (ing.filter.Allows(woodLog) || ing.filter.AllowedThingDefs.Contains(woodLog)))
+                {
+                    for (int w = 0; w < woodPlankDefs.Count; w++)
+                    {
+                        ThingDef plank = woodPlankDefs[w];
+                        if (plank != null && !ing.filter.Allows(plank))
+                        {
+                            SafeSetAllow(ing.filter, plank);
+                            changed = true;
+                        }
+                    }
+                }
+
+                List<ThingDef> allowedInSlot = ing.filter.AllowedThingDefs.ToList();
+                if (allowedInSlot.Count > 1 || !ing.IsFixedIngredient || r.fixedIngredientFilter.AllowedDefCount > 0)
+                {
+                    for (int a = 0; a < allowedInSlot.Count; a++)
+                    {
+                        ThingDef allowed = allowedInSlot[a];
+                        if (allowed == null) continue;
+                        if (!r.fixedIngredientFilter.Allows(allowed))
+                        {
+                            SafeSetAllow(r.fixedIngredientFilter, allowed);
+                            changed = true;
+                        }
+                        if (defaultWasEmpty || !r.defaultIngredientFilter.Allows(allowed))
+                        {
+                            SafeSetAllow(r.defaultIngredientFilter, allowed);
+                            changed = true;
+                        }
+                    }
+                }
+            }
+            return changed;
+        }
+
+        public static int DeduplicateSharedWoodComps()
+        {
+            List<ThingDef> allDefs = DefDatabase<ThingDef>.AllDefsListForReading;
+            if (allDefs == null || allDefs.Count == 0) return 0;
+
+            var seenLists = new HashSet<List<CompProperties>>();
+            int repaired = 0;
+            for (int i = 0; i < allDefs.Count; i++)
+            {
+                ThingDef td = allDefs[i];
+                if (td == null || td.category != ThingCategory.Item || td.comps == null || td.comps.Count == 0)
+                    continue;
+
+                bool sharedRef = !seenLists.Add(td.comps);
+                bool hasDupClass = HasDuplicateCompClass(td.comps);
+                if (!sharedRef && !hasDupClass)
+                    continue;
+
+                var clean = new List<CompProperties>(td.comps.Count);
+                var seenTypes = new HashSet<Type>();
+                for (int c = 0; c < td.comps.Count; c++)
+                {
+                    CompProperties cp = td.comps[c];
+                    if (cp == null) continue;
+                    if (cp.compClass != null && !seenTypes.Add(cp.compClass))
+                        continue;
+                    clean.Add(cp);
+                }
+                td.comps = clean;
+                seenLists.Add(clean);
+                if (hasDupClass || sharedRef)
+                    repaired++;
+            }
+            return repaired;
+        }
+
+        private static bool HasDuplicateCompClass(List<CompProperties> comps)
+        {
+            if (comps == null || comps.Count <= 1) return false;
+            for (int i = 0; i < comps.Count; i++)
+            {
+                Type t = comps[i]?.compClass;
+                if (t == null) continue;
+                for (int j = i + 1; j < comps.Count; j++)
+                {
+                    if (comps[j]?.compClass == t)
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        public static int RepairExistingWorkstationBills(BillStack billStack)
+        {
+            if (billStack == null) return 0;
+            int repaired = 0;
+            foreach (Bill bill in billStack)
+            {
+                if (!(bill is Bill_Production bp))
+                    continue;
+                bool isDeleted = bp.billStack?.billGiver != null && bp.DeletedOrDereferenced;
+                if (isDeleted || bp.recipe?.ingredients == null || bp.ingredientFilter == null)
+                    continue;
+
+                RecipeDef rec = bp.recipe;
+                if (rec.fixedIngredientFilter == null || rec.fixedIngredientFilter.AllowedDefCount == 0)
+                    continue;
+
+                bool modified = false;
+                if (bp.ingredientFilter.AllowedDefCount == 0)
+                {
+                    bp.ingredientFilter.CopyAllowancesFrom(rec.fixedIngredientFilter);
+                    modified = true;
+                }
+                else
+                {
+                    for (int i = 0; i < rec.ingredients.Count; i++)
+                    {
+                        IngredientCount ing = rec.ingredients[i];
+                        if (ing?.filter == null || ing.IsFixedIngredient) continue;
+                        bool anyAllowed = false;
+                        foreach (ThingDef d in ing.filter.AllowedThingDefs)
+                        {
+                            if (d != null && bp.ingredientFilter.Allows(d))
+                            {
+                                anyAllowed = true;
+                                break;
+                            }
+                        }
+                        if (!anyAllowed)
+                        {
+                            foreach (ThingDef d in ing.filter.AllowedThingDefs)
+                            {
+                                if (d != null && rec.fixedIngredientFilter.Allows(d))
+                                {
+                                    SafeSetAllow(bp.ingredientFilter, d);
+                                    modified = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (modified)
+                    repaired++;
+            }
+            return repaired;
         }
     }
 }

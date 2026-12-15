@@ -22,6 +22,11 @@
         <count>20</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Hay</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="StrawGolem_Recipe_Base">
@@ -56,6 +61,13 @@
         <count>10</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Leather_Plain</li>
+        <li>RawMagicyte</li>
+        <li>WoodLog</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="StrawGolem_Recipe_Base">
@@ -82,6 +94,12 @@
         <count>10</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="StrawGolem_Recipe_Base">
@@ -189,6 +207,13 @@ Health:		+[20/40/50]%</description>
         <count>20</count>
       </li>
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Leather_Plain</li>
+        <li>Hay</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>
   
   <RecipeDef ParentName="StrawGolem_Recipe_Base">
@@ -219,6 +244,12 @@ Health:		+[20/40/50]%</description>
         <count>20</count>
       </li>	
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>  
   
   <RecipeDef ParentName="StrawGolem_Recipe_Base">
@@ -249,6 +280,12 @@ Health:		+[20/40/50]%</description>
         <count>10</count>
       </li>	
     </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WoodLog</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
   </RecipeDef>  
   
 </Defs>

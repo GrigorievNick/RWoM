@@ -6203,9 +6203,14 @@ namespace TorannMagic
         [HarmonyPatch(typeof(Verb), "TryFindShootLineFromTo", null)]
         public static class TryFindShootLineFromTo_Base_Patch
         {
-            public static bool Prefix(Verb __instance, IntVec3 root, LocalTargetInfo targ, out ShootLine resultingLine, ref bool __result)
+            public static bool Prefix(Verb __instance, IntVec3 root, LocalTargetInfo targ, ref ShootLine resultingLine, ref bool __result, bool __runOriginal = true)
             {
-                resultingLine = default(ShootLine);
+                // Preserve any shoot line and hit verdict already solved by an upstream
+                // Harmony prefix (e.g. RimLayers cross-floor 3D ballistics).
+                if (!__runOriginal)
+                {
+                    return false;
+                }
                 var caster = __instance?.caster;
                 var props = __instance?.verbProps;
                 var map = caster?.Map;
@@ -6215,6 +6220,7 @@ namespace TorannMagic
                 if (props == null || caster == null || !caster.Spawned || map == null ||
                     !root.InBounds(map) || !targ.IsValid || !targ.Cell.InBounds(map))
                 {
+                    resultingLine = default(ShootLine);
                     __result = false;
                     return false;
                 }
@@ -6244,8 +6250,6 @@ namespace TorannMagic
                             MightPowerSkill ver = comp.MightData?.MightPowerSkill_Transpose?.FirstOrDefault((MightPowerSkill x) => x.label == "TM_Transpose_ver");
                             if ((ver?.level ?? 0) < 3)
                             {
-                                __result = true;
-                                resultingLine = default(ShootLine);
                                 return true;
                             }
                         }
@@ -6255,8 +6259,6 @@ namespace TorannMagic
                     __result = true;
                     return false;
                 }
-                resultingLine = default(ShootLine);
-                __result = true;
                 return true;
             }
         }
@@ -7703,6 +7705,65 @@ namespace TorannMagic
             return false;
         }
 
+        [ThreadStatic]
+        private static bool evaluatingCrossFloorSmokeSight;
+        private static bool rimLayersCrossResolved;
+        private static Func<Map, IntVec3, IntVec3, object> rimLayersCrossGetter;
+
+        internal static bool IsRimLayersCrossFloorPair(Map map, IntVec3 source, IntVec3 target)
+        {
+            if (map == null || !source.IsValid || !target.IsValid)
+                return false;
+            if (!rimLayersCrossResolved)
+            {
+                rimLayersCrossResolved = true;
+                try
+                {
+                    Type coordsType = AccessTools.TypeByName("RimLayers.Combat.CombatCoordinates");
+                    MethodInfo crossMethod = coordsType != null
+                        ? AccessTools.Method(coordsType, "Cross", new[] { typeof(Map), typeof(IntVec3), typeof(IntVec3) })
+                        : null;
+                    if (crossMethod != null)
+                    {
+                        rimLayersCrossGetter = (m, a, b) => crossMethod.Invoke(null, new object[] { m, a, b });
+                    }
+                }
+                catch
+                {
+                    rimLayersCrossGetter = null;
+                }
+            }
+            if (rimLayersCrossGetter == null)
+                return false;
+            try
+            {
+                return rimLayersCrossGetter(map, source, target) != null;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        internal static bool MapHasAnyTurretConcealingSmokeOrShadow(Map map)
+        {
+            if (map == null)
+                return false;
+            if (map.gasGrid != null && map.gasGrid.CalculateGasEffects)
+                return true;
+            // Headless unit test fixtures may populate map.thingGrid without a ListerThings instance.
+            if (map.listerThings == null)
+                return map.thingGrid != null;
+            ThingDef shadowFog = TorannMagicDefOf.Fog_Shadows;
+            if (shadowFog != null)
+            {
+                List<Thing> fogs = map.listerThings.ThingsOfDef(shadowFog);
+                if (fogs != null && fogs.Count > 0)
+                    return true;
+            }
+            return false;
+        }
+
         internal static bool IsConcealedFromTurretBySmokeOrShadow(Thing seer, LocalTargetInfo target)
         {
             Map map = seer?.Map;
@@ -7714,7 +7775,25 @@ namespace TorannMagic
             {
                 return true;
             }
-            Func<IntVec3, bool> validator = c => !CellBlocksTurretSightBySmokeOrShadow(c, map);
+            IntVec3 directTargetCell = (target.HasThing && target.Thing != null) ? target.Thing.Position : target.Cell;
+            if (directTargetCell.IsValid && directTargetCell.InBounds(map) && CellBlocksTurretSightBySmokeOrShadow(directTargetCell, map))
+            {
+                return true;
+            }
+            if (!MapHasAnyTurretConcealingSmokeOrShadow(map))
+            {
+                return false;
+            }
+            bool hitSmokeOrShadow = false;
+            Func<IntVec3, bool> validator = c =>
+            {
+                if (CellBlocksTurretSightBySmokeOrShadow(c, map))
+                {
+                    hitSmokeOrShadow = true;
+                    return false;
+                }
+                return true;
+            };
             if (target.HasThing && target.Thing != null)
             {
                 Thing targetThing = target.Thing;
@@ -7726,14 +7805,35 @@ namespace TorannMagic
                 {
                     return true;
                 }
+                if (IsRimLayersCrossFloorPair(map, seer.Position, targetThing.Position))
+                {
+                    if (evaluatingCrossFloorSmokeSight)
+                    {
+                        return false;
+                    }
+                    evaluatingCrossFloorSmokeSight = true;
+                    try
+                    {
+                        bool canSee3D = AttackTargetFinder.CanSee(seer, targetThing, validator);
+                        return !canSee3D && hitSmokeOrShadow;
+                    }
+                    finally
+                    {
+                        evaluatingCrossFloorSmokeSight = false;
+                    }
+                }
                 List<IntVec3> destCells = turretSightDestCells ?? (turretSightDestCells = new List<IntVec3>(8));
                 destCells.Clear();
                 ShootLeanUtility.CalcShootableCellsOf(destCells, targetThing, seer.Position);
                 for (int i = 0; i < destCells.Count; i++)
                 {
                     IntVec3 dest = destCells[i];
-                    if (!CellBlocksTurretSightBySmokeOrShadow(dest, map)
-                        && GenSight.LineOfSight(seer.Position, dest, map, skipFirstCell: true, validator))
+                    if (CellBlocksTurretSightBySmokeOrShadow(dest, map))
+                    {
+                        hitSmokeOrShadow = true;
+                        continue;
+                    }
+                    if (GenSight.LineOfSight(seer.Position, dest, map, skipFirstCell: true, validator))
                     {
                         return false;
                     }
@@ -7744,21 +7844,30 @@ namespace TorannMagic
                 for (int j = 0; j < sourceCells.Count; j++)
                 {
                     IntVec3 src = sourceCells[j];
-                    if (!src.CanBeSeenOver(map) || CellBlocksTurretSightBySmokeOrShadow(src, map))
+                    if (!src.CanBeSeenOver(map))
                     {
+                        continue;
+                    }
+                    if (CellBlocksTurretSightBySmokeOrShadow(src, map))
+                    {
+                        hitSmokeOrShadow = true;
                         continue;
                     }
                     for (int k = 0; k < destCells.Count; k++)
                     {
                         IntVec3 dest = destCells[k];
-                        if (!CellBlocksTurretSightBySmokeOrShadow(dest, map)
-                            && GenSight.LineOfSight(src, dest, map, skipFirstCell: true, validator))
+                        if (CellBlocksTurretSightBySmokeOrShadow(dest, map))
+                        {
+                            hitSmokeOrShadow = true;
+                            continue;
+                        }
+                        if (GenSight.LineOfSight(src, dest, map, skipFirstCell: true, validator))
                         {
                             return false;
                         }
                     }
                 }
-                return true;
+                return hitSmokeOrShadow;
             }
             if (target.Cell.IsValid && target.Cell.InBounds(map))
             {
@@ -7766,7 +7875,12 @@ namespace TorannMagic
                 {
                     return true;
                 }
-                return !GenSight.LineOfSight(seer.Position, target.Cell, map, skipFirstCell: true, validator);
+                if (IsRimLayersCrossFloorPair(map, seer.Position, target.Cell))
+                {
+                    return false;
+                }
+                bool clear = GenSight.LineOfSight(seer.Position, target.Cell, map, skipFirstCell: true, validator);
+                return !clear && hitSmokeOrShadow;
             }
             return false;
         }
@@ -7832,8 +7946,12 @@ namespace TorannMagic
         [HarmonyPatch(typeof(AttackTargetFinder), "CanSee", null)]
         public class AttackTargetFinder_CanSee_Patch
         {
-            public static bool Prefix(Thing seer, Thing target, ref bool __result)
+            public static bool Prefix(Thing seer, Thing target, ref bool __result, bool __runOriginal = true)
             {
+                if (!__runOriginal && !__result)
+                {
+                    return false;
+                }
                 if (target is Pawn targetPawn)
                 {
                     if (IsHiddenFromTargeting(targetPawn)
@@ -7843,7 +7961,7 @@ namespace TorannMagic
                         return false;
                     }
                 }
-                if (seer is Building_Turret turretSeer && target != null && seer.Map != null && target.Map == seer.Map)
+                if (!evaluatingCrossFloorSmokeSight && seer is Building_Turret turretSeer && target != null && seer.Map != null && target.Map == seer.Map)
                 {
                     Verb attackVerb = (turretSeer is Building_TurretGun tg && tg.gun == null) ? null : turretSeer.AttackVerb;
                     if ((attackVerb == null || !attackVerb.ProjectileFliesOverhead())
@@ -7853,7 +7971,7 @@ namespace TorannMagic
                         return false;
                     }
                 }
-                return true;
+                return __runOriginal;
             }
         }
 
