@@ -126,6 +126,8 @@ namespace TorannMagic
             int level = mage ? magic.MagicData.MagicUserLevel : might.MightData.MightUserLevel;
             int points = mage ? magic.MagicData.MagicAbilityPoints : might.MightData.MightAbilityPoints;
             int stagedCost = planModeActive ? (mage ? stagedMagicCostTotal : stagedMightCostTotal) : 0;
+            int savedCost = mage ? SavedMagicPlanCost : SavedMightPlanCost;
+            int totalQueuedCost = savedCost + stagedCost;
             int xp = mage ? magic.MagicData.MagicUserXP : might.MightData.MightUserXP;
             int required = mage ? magic.GetXPForLevel(Mathf.Max(0, level)) : might.GetXPForLevel(Mathf.Max(0, level));
             Rect panel = new Rect(0f, y, view.width, ClassProgressHeight - 10f);
@@ -136,9 +138,18 @@ namespace TorannMagic
             DrawBranchRespecButton(new Rect(view.width - 116f, y + 4f, 108f, 22f), mage);
             Label(new Rect(10f, y + 28f, view.width - 20f, 20f),
                 "TM_Level".Translate() + ": " + level, TextAnchor.UpperLeft, Color.white);
-            string ptsDisplay = stagedCost > 0
-                ? $"{Mathf.Max(0, points - stagedCost)} / {points} (-{stagedCost})"
-                : points.ToString();
+            string ptsDisplay;
+            if (totalQueuedCost > 0)
+            {
+                int futureQueued = Mathf.Max(0, totalQueuedCost - points);
+                ptsDisplay = futureQueued > 0
+                    ? $"{Mathf.Max(0, points - stagedCost)} (→ {UxTr("TM_Grimoire_QueuedSpShort", "queued")}: {futureQueued} SP)"
+                    : $"{Mathf.Max(0, points - stagedCost)} / {points} (-{stagedCost})";
+            }
+            else
+            {
+                ptsDisplay = points.ToString();
+            }
             Label(new Rect(10f, y + 50f, view.width - 20f, 20f),
                 "TM_PointsAvail".Translate() + ": " + ptsDisplay, TextAnchor.UpperLeft, Utils.TMIsekaiUI.LabelGold);
             Rect bar = new Rect(10f, y + 75f, view.width - 20f, 7f);

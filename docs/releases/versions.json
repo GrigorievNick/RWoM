@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.89"
+      "version": "1.7.2.90"
     },
     {
       "id": "core",
@@ -1000,6 +1000,14 @@
         "content"
       ],
       "note": "Unified 7-mod Z-Level & Multi-Floor compatibility (True Levels, RimLayers, dd.Logical Floors, DeepRim Z-Levels, As above So below II, MultiFloors, Z-Levels: Living World), safe indoor passive sculpture/vein mana ceiling & Anima Belt Wild Aether shielding, high-contrast Aether Flow overlay icon, and rebindable F7/F8 & RWoM Hotkeys tab in Mod Settings"
+    },
+    {
+      "date": "2026-12-15",
+      "version": "1.7.2.90",
+      "components": [
+        "content"
+      ],
+      "note": "Add Aether Pump, Outlet & Mana Crucible threshold automation (hysteresis, 10% pump standby power, 200% density / 20% miasma safety presets, Crucible fuel freeze & active-crafter Eco mode, Copy/Paste) and upgrade Grimoire Plan SP into a persistent advance auto-level planner across 8 languages"
     }
   ]
 }

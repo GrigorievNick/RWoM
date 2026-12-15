@@ -1200,7 +1200,8 @@ namespace TorannMagic
                 if (this.MagicUserLevel < (this.customClass?.maxMageLevel ?? 200))
                 {
                     this.MagicUserLevel++;
-                    bool flag = !hideNotification;
+                    bool autoHandled = ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(this.Pawn, magic: true);
+                    bool flag = !hideNotification && !autoHandled;
                     if (flag)
                     {                        
                         if (Pawn.IsColonist && ModOptions.Settings.Instance.showLevelUpMessage)

@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>Borrar atajo</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>Restaurar tecla predeterminada</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>Cambia el submodo de la capa de flujo de maná (Flujo y densidad / Impurezas / Conductos) o abre la capa si está oculta.</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Planifica mejoras por adelantado (incluso con 0 PH). Al pulsar Aplicar se gastan los puntos actuales y el resto queda guardado en cola: al subir de nivel se compran automáticamente en orden sin avisos repetitivos.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Borrar plan</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>en cola</TM_Grimoire_QueuedSpShort>
 </LanguageData>

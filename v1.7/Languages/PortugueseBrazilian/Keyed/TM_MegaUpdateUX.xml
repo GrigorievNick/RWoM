@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>Limpar atalho</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>Restaurar tecla padrão</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>Alterna o submodo da camada de fluxo de mana (Fluxo / Impurezas / Dutos) ou abre a camada se estiver oculta.</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Planeje melhorias antecipadamente (mesmo com 0 PH). Clicar em Aplicar gasta os pontos atuais e salva o restante na fila: ao subir de nível, as melhorias são compradas automaticamente em ordem sem pop-ups repetitivos.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Limpar plano</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>na fila</TM_Grimoire_QueuedSpShort>
 </LanguageData>

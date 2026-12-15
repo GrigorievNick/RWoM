@@ -141,4 +141,49 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_AetherFront_MovingTag>temporal</TM_AetherFront_MovingTag>
   <TM_AetherWorld_EssenceReadout>Esencia: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
   <TM_AetherWorld_PureEssence>Esencia: Maná puro (limpio)</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>Automatización</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — Umbrales de automatización</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>Copiar los ajustes de umbrales y automatización de este dispositivo etéreo.</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>Pegar los ajustes de umbrales y automatización copiados en este dispositivo.</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>Valores seguros (200% / 20%)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>Desactivar límites</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>EN ESPERA / PAUSA</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>ACTIVO</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>Sensor local — Densidad: {0}% · Impurezas: {1}%</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>Configura umbrales de arranque/parada para extracción de impurezas (10% de energía en espera), reserva mínima de maná y límite de presión de salida.</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>En espera (10% energía): impurezas {0}% &lt; umbral {1}%</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>En espera (10% energía): manteniendo reserva de maná {0}%</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>En espera (10% energía): salida alcanzó límite de {0}%</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>En espera (10% energía): red de destino llena o limitada</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>Sensor automático de depuración (10% de consumo en espera)</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>Activa la bomba cuando los miasmas superan el umbral y reduce el consumo al 10% una vez limpio el aire.</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>Iniciar extracción con impurezas: &gt;= {0}%</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>Pasar a espera (10% energía) al bajar a: &lt;= {0}%</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>Reserva mínima de maná puro en entrada: Desactivada (0%)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>No drenar maná puro por debajo de: {0}% (reanuda al {1}%)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>Limitar densidad máxima de maná en la salida</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>Evita presurizar la sala por encima de la Sobrecarga Arcana (215%).</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>Detener bombeo de salida sobre: {0}% (reanuda &lt;= {1}%)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>Configura los límites máximos de presión de maná y concentración de impurezas para esta válvula de salida.</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>Corte por presión: sala &gt;= {0}% (reanuda &lt;= {1}%)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>Corte por impurezas: sala &gt;= {0}% (reanuda &lt;= {1}%)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>Limitar densidad de maná puro (previene Sobrecarga Arcana)</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>Cierra automáticamente la descarga de maná puro cuando la sala alcanza la densidad máxima.</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>Densidad máx. de maná en sala: {0}% (reanuda &lt;= {1}%)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>Limitar concentración de impurezas descargadas</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>Déjalo desactivado en chimeneas exteriores; actívalo para dosificar cámaras interiores.</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>Concentración máx. de impurezas: {0}% (reanuda &lt;= {1}%)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>Eco: al fabricar</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>Modo eco: quemar cristal solo cuando trabajen en bancos cercanos</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>Congela el consumo de cristal y el escape de miasmas mientras ningún artesano esté trabajando en los bancos vinculados.</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>Configura paradas automáticas de seguridad por acumulación de miasmas o densidad en el taller, y el modo eco bajo demanda.</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>Auto-pausa (miasmas &gt;= {0}%, reanuda &lt;= {1}%) · Cristal: {2} d</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>Auto-pausa (densidad &gt;= {0}%, reanuda &lt;= {1}%) · Cristal: {2} d</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>Espera eco ({0}, +{1}% listo) · Cristal conservado: {2} d</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>Auto-pausa ante acumulación peligrosa de miasmas</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>Detiene el consumo de cristal cuando el Éter Salvaje, Miasma Necrótico o Bruma del Vacío alcanza el límite y reanuda tras ventilar un 5%.</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>Pausar combustión con miasmas: &gt;= {0}% (reanuda &lt;= {1}%)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>Auto-pausa ante exceso de densidad etérea en la sala</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>Detiene el crisol antes de provocar Sobrecarga Arcana (215%).</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>Pausar combustión con densidad: &gt;= {0}% (reanuda &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
 </LanguageData>

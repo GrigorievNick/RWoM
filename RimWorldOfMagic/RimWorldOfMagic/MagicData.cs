@@ -22,6 +22,8 @@ namespace TorannMagic
         private int ticksAffiliation = 0;
         private bool isNecromancer = false;
         private int dominationCount = 0;
+        private List<string> autoSkillPlanQueue = new List<string>();
+        public List<string> AutoSkillPlanQueue => this.autoSkillPlanQueue ??= new List<string>();
 
         public bool customPowersInitialized = false;
         private int initializedCustomPowerDefCount = -1;
@@ -4663,9 +4665,11 @@ namespace TorannMagic
             SaveDietSerializer.LookBuiltinSkills(ref this.magicPowerSkill_SigilSurge, "magicPowerSkill_SigilSurge");
             SaveDietSerializer.LookBuiltinSkills(ref this.magicPowerSkill_SigilDrain, "magicPowerSkill_SigilDrain");
             SaveDietSerializer.LookBuiltinSkills(ref this.magicPowerSkill_LivingWall, "magicPowerSkill_LivingWall");
+            Scribe_Collections.Look<string>(ref this.autoSkillPlanQueue, "autoSkillPlanQueue", LookMode.Value);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                this.autoSkillPlanQueue ??= new List<string>();
                 RestoreMissingRecords();
                 this.normalizedCustomSkills = null;
                 this.normalizedCustomSkillEntries = null;

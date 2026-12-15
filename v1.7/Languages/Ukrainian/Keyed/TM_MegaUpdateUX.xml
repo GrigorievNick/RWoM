@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>Очистити прив'язку</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>Повернути стандартну клавішу</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>Перемикає підрежим шару потоків мани (Потік і щільність / Домішки / Проникність і канали) або відкриває шар, якщо він прихований.</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Планування прокачування наперед (навіть при 0 ОН). Кнопка «Застосувати» одразу витрачає наявні очки, а решту зберігає в чергу — при підвищенні рівня навички купуються автоматично без зайвих сповіщень.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Очистити план</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>у плані</TM_Grimoire_QueuedSpShort>
 </LanguageData>

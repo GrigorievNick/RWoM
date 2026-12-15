@@ -68,4 +68,7 @@
   <TM_Hotkey_ClearTip>割り当て解除</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>初期キーに戻す</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>マナ気流オーバーレイの表示モード（気流・濃度／不純物／透過率・ダクト）を順番に切り替えます。</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>スキルポイントの振り分けを事前に予約します（現在0 SPでも予約可能）。「適用」を押すと手持ちSPを即時消費し、残りを自動育成キューに保存します。レベルアップ時に順番通り自動習得され、未割り当て通知ポップアップも抑制されます。</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>予約を消去</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>予約</TM_Grimoire_QueuedSpShort>
 </LanguageData>

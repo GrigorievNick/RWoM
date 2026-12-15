@@ -143,4 +143,49 @@
   <TM_AetherFront_MovingTag>临时移动</TM_AetherFront_MovingTag>
   <TM_AetherWorld_EssenceReadout>溶解灵质：{0}（{1}%）— {2}</TM_AetherWorld_EssenceReadout>
   <TM_AetherWorld_PureEssence>溶解灵质：纯净魔力（无杂质）</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>自动化阈值</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — 自动化阈值设置</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>复制此以太设备的阈值与自动化配置。</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>将复制的阈值与自动化配置粘贴到此设备。</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>安全预设 (200% / 20%)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>关闭所有限制</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>待机 / 自动暂停</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>运行中</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>实时传感器 — 浓度: {0}% · 杂质: {1}%</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>配置杂质抽排启停阈值（待机仅耗电10%）、最低进气魔力保留值以及出口最大浓度限制。</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>传感器待机 (10%功耗): 杂质 {0}% &lt; 触发值 {1}%</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>传感器待机 (10%功耗): 维持室内最低魔力保留 {0}%</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>传感器待机 (10%功耗): 出口已达 {0}% 浓度上限</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>传感器待机 (10%功耗): 下游管网已满或已达上限</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>智能杂质净化传感器（待机仅消耗10%电力）</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>当室内瘴气达到触发阈值时自动抽气，净化至停止阈值以下后进入10%低功耗待机。</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>杂质达到以下浓度时启动抽排: &gt;= {0}%</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>杂质净化至以下浓度时进入待机: &lt;= {0}%</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>进气端纯净魔力最低保留: 关闭 (0%)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>不将室内纯净魔力抽低于: {0}% ({1}%时恢复)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>限制出口端最大纯净魔力浓度</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>防止将房间充压超过奥术过载阈值 (215%)。</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>出口浓度达到以下值时停泵: {0}% (&lt;= {1}%时恢复)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>配置此排出口的室内魔力浓度上限与杂质释放上限。</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>压力限制生效: 室内 &gt;= {0}% (&lt;= {1}%时恢复)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>杂质限制生效: 室内 &gt;= {0}% (&lt;= {1}%时恢复)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>限制室内纯净魔力浓度（防止奥术过载）</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>当房间达到设定浓度时自动截断纯净魔力注入。</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>室内最大魔力浓度: {0}% (&lt;= {1}%时恢复)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>限制排出杂质浓度上限</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>室外排烟口请保持关闭；在密闭舱室中开启可维持恒定浓度。</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>室内最大杂质浓度: {0}% (&lt;= {1}%时恢复)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>节能: 仅制作时</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>节能模式：仅在附近工作台有人制作时消耗水晶</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>当范围内关联工作台无人制作时，自动冻结水晶消耗与废气排放。</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>配置工坊瘴气过载自动停机阈值、总以太浓度上限以及工匠联动节能模式。</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>自动暂停 (杂质 &gt;= {0}%, &lt;= {1}%恢复) · 剩余: {2} 天</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>自动暂停 (浓度 &gt;= {0}%, &lt;= {1}%恢复) · 剩余: {2} 天</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>节能待机 ({0}, +{1}%就绪) · 水晶已保留: {2} 天</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>工坊有害瘴气过高时自动暂停燃烧</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>当狂野以太、死灵瘴气或虚空迷雾达到上限时完全冻结水晶消耗，排风降低5%后自动恢复。</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>瘴气达到以下值时暂停燃烧: &gt;= {0}% (&lt;= {1}%时恢复)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>室内以太总浓度过高时自动暂停燃烧</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>在室内浓度达到215%奥术过载前自动停机保护。</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>浓度达到以下值时暂停燃烧: &gt;= {0}% (&lt;= {1}%时恢复)</TM_ManaCrucible_RhoCutoffSlider>
 </LanguageData>

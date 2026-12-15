@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.89",
+      "version": "1.7.2.90",
       "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.90",
+          "date": "2026-12-15",
+          "note": "Add Aether Pump, Outlet & Mana Crucible threshold automation (hysteresis, 10% pump standby power, 200% density / 20% miasma safety presets, Crucible fuel freeze & active-crafter Eco mode, Copy/Paste) and upgrade Grimoire Plan SP into a persistent advance auto-level planner across 8 languages"
+        },
         {
           "version": "1.7.2.89",
           "date": "2026-12-15",
@@ -64,11 +69,6 @@
           "version": "1.7.2.79",
           "date": "2026-12-14",
           "note": "Pure Vanilla RimWorld sprites for Field Aether Suppressor, Modular Aether Belt, and simplified Mini-Turret-style Aether Arc Turret."
-        },
-        {
-          "version": "1.7.2.78",
-          "date": "2026-12-14",
-          "note": "Tactical 3x3 spell pocket depletion and Aether Starvation, -50% combat ability cooldowns, non-lethal Necrotic/Void Aether Silence grenades, Non-Mage Modular Aether Belt, Field Aether Suppressor, and piped Aether Arc Turret."
         }
       ]
     },

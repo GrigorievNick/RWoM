@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>Clear binding</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>Restore default key</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>Cycles the local Mana Flow overlay between Flow &amp; Density, Impurities, and Permeability &amp; Ducts (opens the overlay if currently hidden).</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Queue skill point upgrades in advance (even at 0 SP). Clicking Apply spends any points available now and saves the remaining build queue — as the pawn levels up, upgrades are purchased automatically in order without nagging level-up pop-ups.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Clear Plan</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>queued</TM_Grimoire_QueuedSpShort>
 </LanguageData>

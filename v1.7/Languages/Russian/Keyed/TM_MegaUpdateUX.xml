@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>Очистить привязку</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>Вернуть клавишу по умолчанию</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>Переключает подрежим слоя потоков маны (Поток и плотность / Примеси / Проницаемость и каналы) или открывает слой, если он скрыт.</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Планирование прокачки впрок (даже при 0 ОН). Кнопка «Применить» сразу тратит доступные очки, а остальные шаги сохраняет в очередь — при повышении уровня навыки покупаются автоматически по порядку без назойливых уведомлений.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Очистить план</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>в плане</TM_Grimoire_QueuedSpShort>
 </LanguageData>

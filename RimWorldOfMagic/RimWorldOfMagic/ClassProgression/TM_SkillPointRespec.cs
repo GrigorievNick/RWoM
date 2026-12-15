@@ -386,6 +386,7 @@ namespace TorannMagic.ClassProgression
 
             refunded += CalculateMissingMagicBaselinePoints(pawn, data, refunded);
             data.MagicAbilityPoints += refunded;
+            data.AutoSkillPlanQueue?.Clear();
 
             TM_ClassState.RestoreCurrentMagicRuntime(comp);
             RestoreFamilyCooldowns(comp, familyCooldowns);
@@ -506,6 +507,7 @@ namespace TorannMagic.ClassProgression
 
             refunded += CalculateMissingMightBaselinePoints(pawn, data, refunded);
             data.MightAbilityPoints += refunded;
+            data.AutoSkillPlanQueue?.Clear();
 
             TM_ClassState.RestoreCurrentMightRuntime(comp);
             RestoreFamilyCooldowns(comp, familyCooldowns);

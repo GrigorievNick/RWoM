@@ -429,7 +429,7 @@ namespace TorannMagic.AetherFlow
             foreach (CompManaCrucible c in manaCrucibles)
             {
                 if (c?.parent == null || !c.parent.Spawned || c.parent.Destroyed || c.parent.Map != map) continue;
-                if (!c.IsBurningCrystal) continue;
+                if (!c.ProvidesWorkbenchSpeedBonus) continue;
                 float r = c.Props.effectRadius;
                 if (workTablePos.DistanceToSquared(c.parent.Position) > r * r) continue;
                 float off = c.CurrentWorkSpeedOffset;
@@ -440,6 +440,21 @@ namespace TorannMagic.AetherFlow
                 }
             }
             return bestCrucible != null && speedOffset > 0f;
+        }
+
+        public void NotifyWorkTableUsed(Building_WorkTable workTable)
+        {
+            if (workTable == null || manaCrucibles.Count == 0 || !AetherFlowToggleUtility.IsEnabled) return;
+            IntVec3 wtPos = workTable.Position;
+            foreach (CompManaCrucible c in manaCrucibles)
+            {
+                if (c?.parent == null || !c.parent.Spawned || c.parent.Destroyed || c.parent.Map != map) continue;
+                float r = c.Props.effectRadius;
+                if (wtPos.DistanceToSquared(c.parent.Position) <= r * r)
+                {
+                    c.NotifyNearbyWorkbenchUsed();
+                }
+            }
         }
 
         private float GetVoidCrucibleStructureBonusAt(IntVec3 pos)

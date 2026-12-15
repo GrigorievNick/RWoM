@@ -143,4 +143,49 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_AetherFront_MovingTag>temporary</TM_AetherFront_MovingTag>
   <TM_AetherWorld_EssenceReadout>Essence: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
   <TM_AetherWorld_PureEssence>Essence: Pure Mana (Clean)</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>Automation</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — Automation Thresholds</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>Copy threshold and automation settings from this Aether device.</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>Paste copied threshold and automation settings onto this Aether device.</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>Safe Presets (200% / 20%)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>Disable All Limits</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>STANDBY / PAUSED</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>ACTIVE</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>Local sensor — Density: {0}% · Impurities: {1}%</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>Configure start/stop thresholds for impurity scrubbing (10% standby power), minimum intake mana reserve, and maximum output density.</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>Standby (10% power): impurities {0}% &lt; trigger {1}%</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>Standby (10% power): holding {0}% intake mana reserve</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>Standby (10% power): output reached {0}% pressure cap</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>Standby (10% power): downstream network full or capped</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>Smart impurity scrubber sensor (10% standby wattage)</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>Automatically turns the pump on when room impurities reach the trigger threshold and drops to 10% sensor power once scrubbed clean.</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>Start scrubbing when impurities reach: &gt;= {0}%</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>Enter 10% power standby when scrubbed below: &lt;= {0}%</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>Minimum pure mana reserve on intake: Off (0%)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>Do not drain room pure mana below: {0}% (resumes at {1}%)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>Limit maximum pure mana density on output</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>Stops pressurizing the target room before causing Arcane Overload (215%).</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>Stop pumping output above: {0}% (resumes at &lt;= {1}%)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>Configure maximum room mana pressure and impurity concentration limits for this Pump Outlet.</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>Pressure cutoff holding: room &gt;= {0}% (resumes at &lt;= {1}%)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>Impurity cutoff holding: room &gt;= {0}% (resumes at &lt;= {1}%)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>Limit room pure mana density (prevents Arcane Overload)</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>Automatically throttles pure mana discharge when the room reaches the target density.</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>Max room mana density: {0}% (resumes at &lt;= {1}%)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>Limit discharged impurity concentration</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>Leave off for outdoor exhaust chimneys; enable to maintain a fixed concentration inside enclosed chambers.</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>Max room impurity concentration: {0}% (resumes at &lt;= {1}%)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>Eco: active craft</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>Eco mode: burn crystal only while colonists craft nearby</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>Automatically pauses crystal fuel consumption and miasma exhaust whenever no crafter is actively working at any linked workbench within radius.</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>Configure safety auto-pause cutoffs for workshop miasma buildup, total mana density, and active-crafter eco mode.</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>Auto-paused (miasma &gt;= {0}%, resumes &lt;= {1}%) · Fuel: {2} d</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>Auto-paused (density &gt;= {0}%, resumes &lt;= {1}%) · Fuel: {2} d</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>Eco standby ({0}, +{1}% ready) · Fuel preserved: {2} d</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>Auto-pause before harmful workshop miasma overload</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>Freezes crystal consumption and exhaust when Wild Aether, Necrotic Miasma, or Void Haze reaches the limit, resuming once pumps ventilate by 5%.</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>Pause combustion at miasma: &gt;= {0}% (resumes &lt;= {1}%)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>Auto-pause before room mana density overload</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>Freezes crystal consumption before ambient room density exceeds 215% (Arcane Overload).</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>Pause combustion at density: &gt;= {0}% (resumes &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
 </LanguageData>

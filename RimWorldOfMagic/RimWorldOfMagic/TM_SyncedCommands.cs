@@ -107,7 +107,8 @@ namespace TorannMagic
         {
             var data = pawn?.GetCompAbilityUserMagic()?.MagicData;
             if (data == null || string.IsNullOrEmpty(statLabel) || data.MagicAbilityPoints < 1) return;
-            MagicPowerSkill stat = data.MagicPowerSkill_global_regen?.FirstOrDefault(s => s?.label == statLabel)
+            MagicPowerSkill stat = (data.SpiritEnergyCapacity?.label == statLabel ? data.SpiritEnergyCapacity : null)
+                ?? data.MagicPowerSkill_global_regen?.FirstOrDefault(s => s?.label == statLabel)
                 ?? data.MagicPowerSkill_global_eff?.FirstOrDefault(s => s?.label == statLabel)
                 ?? data.MagicPowerSkill_global_spirit?.FirstOrDefault(s => s?.label == statLabel)
                 ?? data.MagicPowerSkill_Cantrips?.FirstOrDefault(s => s?.label == statLabel)

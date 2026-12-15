@@ -24,6 +24,8 @@ namespace TorannMagic
         private readonly Dictionary<string, int> stagedMightSkills = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> stagedFiniteMagicSkills = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> stagedFiniteMightSkills = new Dictionary<string, int>(StringComparer.Ordinal);
+        private readonly List<string> stagedMagicOrder = new List<string>();
+        private readonly List<string> stagedMightOrder = new List<string>();
         private int stagedMagicCostTotal;
         private int stagedMightCostTotal;
 
@@ -81,6 +83,37 @@ namespace TorannMagic
         public int EffectiveAvailableMightPoints
             => Mathf.Max(0, (might?.MightData?.MightAbilityPoints ?? 0) - stagedMightCostTotal);
 
+        public int SavedMagicPlanStepsCount => magic?.MagicData?.AutoSkillPlanQueue?.Count ?? 0;
+        public int SavedMightPlanStepsCount => might?.MightData?.AutoSkillPlanQueue?.Count ?? 0;
+        public int TotalSavedPlanStepsCount => SavedMagicPlanStepsCount + SavedMightPlanStepsCount;
+
+        public int SavedMagicPlanCost => ClassProgression.TM_GrimoireAutoPlan.CalculateQueuedTotalCost(pawn, magic: true);
+        public int SavedMightPlanCost => ClassProgression.TM_GrimoireAutoPlan.CalculateQueuedTotalCost(pawn, magic: false);
+
+        public int RemainingMagicPlanBudget
+        {
+            get
+            {
+                int curPts = magic?.MagicData?.MagicAbilityPoints ?? 0;
+                int curLvl = magic?.MagicData?.MagicUserLevel ?? 0;
+                int maxLvl = magic?.customClass?.maxMageLevel ?? 200;
+                int futurePts = Mathf.Max(0, maxLvl - curLvl);
+                return Mathf.Max(0, curPts + futurePts - SavedMagicPlanCost - stagedMagicCostTotal);
+            }
+        }
+
+        public int RemainingMightPlanBudget
+        {
+            get
+            {
+                int curPts = might?.MightData?.MightAbilityPoints ?? 0;
+                int curLvl = might?.MightData?.MightUserLevel ?? 0;
+                int maxLvl = might?.customClass?.maxFighterLevel ?? 200;
+                int futurePts = Mathf.Max(0, maxLvl - curLvl);
+                return Mathf.Max(0, curPts + futurePts - SavedMightPlanCost - stagedMightCostTotal);
+            }
+        }
+
         private static string UxTr(string key, string fallback)
             => LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : fallback;
 
@@ -99,17 +132,28 @@ namespace TorannMagic
             stagedMightSkills.Clear();
             stagedFiniteMagicSkills.Clear();
             stagedFiniteMightSkills.Clear();
+            stagedMagicOrder.Clear();
+            stagedMightOrder.Clear();
             stagedMagicCostTotal = 0;
             stagedMightCostTotal = 0;
             viewHeightKey = long.MinValue;
+        }
+
+        public void ClearSavedAutoPlan()
+        {
+            ClassProgression.TM_GrimoireAutoPlan.ClearQueue(pawn, magic: true);
+            ClassProgression.TM_GrimoireAutoPlan.ClearQueue(pawn, magic: false);
+            ResetStagedPlan();
         }
 
         public void StageMagicStat(MagicPowerSkill stat)
         {
             if (stat == null || string.IsNullOrEmpty(stat.label)) return;
             stagedMagicStats.TryGetValue(stat.label, out int extra);
-            if (stat.level + extra >= stat.levelMax || EffectiveAvailableMagicPoints < 1) return;
+            int saved = SavedMagicStatCount(stat);
+            if (stat.level + saved + extra >= stat.levelMax || RemainingMagicPlanBudget < 1) return;
             stagedMagicStats[stat.label] = extra + 1;
+            stagedMagicOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixStat + stat.label);
             stagedMagicCostTotal += 1;
         }
 
@@ -117,48 +161,62 @@ namespace TorannMagic
         {
             if (stat == null || string.IsNullOrEmpty(stat.label)) return;
             stagedMightStats.TryGetValue(stat.label, out int extra);
-            if (stat.level + extra >= stat.levelMax || EffectiveAvailableMightPoints < 1) return;
+            int saved = SavedMightStatCount(stat);
+            if (stat.level + saved + extra >= stat.levelMax || RemainingMightPlanBudget < 1) return;
             stagedMightStats[stat.label] = extra + 1;
+            stagedMightOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixStat + stat.label);
             stagedMightCostTotal += 1;
         }
 
         public void StageMagicLearn(MagicPower power)
         {
             string defName = power?.abilityDef?.defName;
-            if (power == null || power.learned || string.IsNullOrEmpty(defName) || stagedMagicLearns.Contains(defName)) return;
-            if (EffectiveAvailableMagicPoints < power.learnCost) return;
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power);
+            if (power == null || power.learned || string.IsNullOrEmpty(defName) || stagedMagicLearns.Contains(defName) || IsSavedMagicLearnQueued(power))
+                return;
+            if (RemainingMagicPlanBudget < power.learnCost) return;
             stagedMagicLearns.Add(defName);
+            stagedMagicOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + (rootId ?? defName));
             stagedMagicCostTotal += power.learnCost;
         }
 
         public void StageMightLearn(MightPower power)
         {
             string defName = power?.abilityDef?.defName;
-            if (power == null || power.learned || string.IsNullOrEmpty(defName) || stagedMightLearns.Contains(defName)) return;
-            if (EffectiveAvailableMightPoints < power.learnCost) return;
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power);
+            if (power == null || power.learned || string.IsNullOrEmpty(defName) || stagedMightLearns.Contains(defName) || IsSavedMightLearnQueued(power))
+                return;
+            if (RemainingMightPlanBudget < power.learnCost) return;
             stagedMightLearns.Add(defName);
+            stagedMightOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + (rootId ?? defName));
             stagedMightCostTotal += power.learnCost;
         }
 
         public void StageMagicPowerLevel(MagicPower power)
         {
             string defName = power?.abilityDef?.defName;
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power);
             if (power == null || string.IsNullOrEmpty(defName)) return;
-            bool learnedNow = power.learned || stagedMagicLearns.Contains(defName);
+            bool learnedNow = power.learned || stagedMagicLearns.Contains(defName) || IsSavedMagicLearnQueued(power);
             stagedMagicPowerLevels.TryGetValue(defName, out int extra);
-            if (!learnedNow || power.level + extra >= power.maxLevel || EffectiveAvailableMagicPoints < power.costToLevel) return;
+            int saved = SavedMagicPowerCount(power);
+            if (!learnedNow || power.level + saved + extra >= power.maxLevel || RemainingMagicPlanBudget < power.costToLevel) return;
             stagedMagicPowerLevels[defName] = extra + 1;
+            stagedMagicOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixPowerLevel + (rootId ?? defName));
             stagedMagicCostTotal += power.costToLevel;
         }
 
         public void StageMightPowerLevel(MightPower power)
         {
             string defName = power?.abilityDef?.defName;
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power);
             if (power == null || string.IsNullOrEmpty(defName)) return;
-            bool learnedNow = power.learned || stagedMightLearns.Contains(defName);
+            bool learnedNow = power.learned || stagedMightLearns.Contains(defName) || IsSavedMightLearnQueued(power);
             stagedMightPowerLevels.TryGetValue(defName, out int extra);
-            if (!learnedNow || power.level + extra >= power.maxLevel || EffectiveAvailableMightPoints < power.costToLevel) return;
+            int saved = SavedMightPowerCount(power);
+            if (!learnedNow || power.level + saved + extra >= power.maxLevel || RemainingMightPlanBudget < power.costToLevel) return;
             stagedMightPowerLevels[defName] = extra + 1;
+            stagedMightOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixPowerLevel + (rootId ?? defName));
             stagedMightCostTotal += power.costToLevel;
         }
 
@@ -166,10 +224,13 @@ namespace TorannMagic
         {
             if (ability == null || power == null || skill == null) return;
             string key = SkillStageKey(ability.defName, skill.label);
-            bool learnedNow = power.learned || stagedMagicLearns.Contains(ability.defName);
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power) ?? ability.defName;
+            bool learnedNow = power.learned || stagedMagicLearns.Contains(ability.defName) || IsSavedMagicLearnQueued(power);
             stagedMagicSkills.TryGetValue(key, out int extra);
-            if (!learnedNow || skill.level + extra >= skill.levelMax || EffectiveAvailableMagicPoints < skill.costToLevel) return;
+            int saved = SavedMagicSkillCount(power, ability, skill);
+            if (!learnedNow || skill.level + saved + extra >= skill.levelMax || RemainingMagicPlanBudget < skill.costToLevel) return;
             stagedMagicSkills[key] = extra + 1;
+            stagedMagicOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixSkill + rootId + "|" + skill.label);
             stagedMagicCostTotal += skill.costToLevel;
         }
 
@@ -177,10 +238,13 @@ namespace TorannMagic
         {
             if (ability == null || power == null || skill == null) return;
             string key = SkillStageKey(ability.defName, skill.label);
-            bool learnedNow = power.learned || stagedMightLearns.Contains(ability.defName);
+            string rootId = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power) ?? ability.defName;
+            bool learnedNow = power.learned || stagedMightLearns.Contains(ability.defName) || IsSavedMightLearnQueued(power);
             stagedMightSkills.TryGetValue(key, out int extra);
-            if (!learnedNow || skill.level + extra >= skill.levelMax || EffectiveAvailableMightPoints < skill.costToLevel) return;
+            int saved = SavedMightSkillCount(power, ability, skill);
+            if (!learnedNow || skill.level + saved + extra >= skill.levelMax || RemainingMightPlanBudget < skill.costToLevel) return;
             stagedMightSkills[key] = extra + 1;
+            stagedMightOrder.Add(ClassProgression.TM_GrimoireAutoPlan.PrefixSkill + rootId + "|" + skill.label);
             stagedMightCostTotal += skill.costToLevel;
         }
 
@@ -188,101 +252,48 @@ namespace TorannMagic
         {
             if (string.IsNullOrEmpty(abilityDefName) || !ClassProgression.FiniteSkillTrees.HasLine(abilityDefName, line)) return;
             bool stagedLearn = ClassProgression.ClassIdentity.TryGetState(pawn, out _)
-                && (mightBranch ? stagedMightLearns.Contains(abilityDefName) : stagedMagicLearns.Contains(abilityDefName));
+                && (mightBranch
+                    ? (stagedMightLearns.Contains(abilityDefName) || IsSavedLearnIdQueued(true, abilityDefName))
+                    : (stagedMagicLearns.Contains(abilityDefName) || IsSavedLearnIdQueued(false, abilityDefName)));
             if (!ClassProgression.FiniteSkillTrees.Owns(pawn, abilityDefName) && !stagedLearn) return;
             string key = SkillStageKey(abilityDefName, line.ToString());
             var dict = mightBranch ? stagedFiniteMightSkills : stagedFiniteMagicSkills;
             dict.TryGetValue(key, out int extra);
             int curRank = ClassProgression.FiniteSkillTrees.Rank(pawn, abilityDefName, line);
-            int avail = mightBranch ? EffectiveAvailableMightPoints : EffectiveAvailableMagicPoints;
-            if (curRank + extra >= 3 || avail < 1) return;
+            int saved = SavedFiniteSkillCount(abilityDefName, mightBranch, line);
+            int avail = mightBranch ? RemainingMightPlanBudget : RemainingMagicPlanBudget;
+            if (curRank + saved + extra >= 3 || avail < 1) return;
             dict[key] = extra + 1;
-            if (mightBranch) stagedMightCostTotal += 1;
-            else stagedMagicCostTotal += 1;
+            string token = ClassProgression.TM_GrimoireAutoPlan.PrefixFinite + abilityDefName + "|" + line;
+            if (mightBranch)
+            {
+                stagedMightOrder.Add(token);
+                stagedMightCostTotal += 1;
+            }
+            else
+            {
+                stagedMagicOrder.Add(token);
+                stagedMagicCostTotal += 1;
+            }
         }
 
         public void CommitStagedPlan()
         {
             if (pawn == null) return;
 
-            foreach (var kv in stagedMagicStats)
+            var magicQueue = magic?.MagicData?.AutoSkillPlanQueue;
+            if (magicQueue != null && stagedMagicOrder.Count > 0)
             {
-                var stat = magicStats?.FirstOrDefault(s => s.label == kv.Key);
-                for (int i = 0; i < kv.Value && stat != null; i++)
-                    TM_SyncedCommands.BuyMagicStat(pawn, stat.label, stat.level);
+                magicQueue.AddRange(stagedMagicOrder);
             }
-            foreach (var kv in stagedMightStats)
+            var mightQueue = might?.MightData?.AutoSkillPlanQueue;
+            if (mightQueue != null && stagedMightOrder.Count > 0)
             {
-                var stat = mightStats?.FirstOrDefault(s => s.label == kv.Key);
-                for (int i = 0; i < kv.Value && stat != null; i++)
-                    TM_SyncedCommands.BuyMightStat(pawn, stat.label, stat.level);
+                mightQueue.AddRange(stagedMightOrder);
             }
-            foreach (string defName in stagedMagicLearns)
-            {
-                TM_SyncedCommands.LearnMagicPower(pawn, defName);
-            }
-            foreach (string defName in stagedMightLearns)
-            {
-                TM_SyncedCommands.LearnMightPower(pawn, defName);
-            }
-            foreach (var kv in stagedMagicPowerLevels)
-            {
-                for (int i = 0; i < kv.Value; i++)
-                {
-                    var power = magic?.MagicData?.AllMagicPowers?.FirstOrDefault(p => p?.abilityDef?.defName == kv.Key);
-                    if (power == null) break;
-                    TM_SyncedCommands.LevelUpMagicPower(pawn, power.abilityDef?.defName, power.level);
-                }
-            }
-            foreach (var kv in stagedMightPowerLevels)
-            {
-                for (int i = 0; i < kv.Value; i++)
-                {
-                    var power = might?.MightData?.AllMightPowers?.FirstOrDefault(p => p?.abilityDef?.defName == kv.Key);
-                    if (power == null) break;
-                    TM_SyncedCommands.LevelUpMightPower(pawn, power.abilityDef?.defName, power.level);
-                }
-            }
-            foreach (var kv in stagedMagicSkills)
-            {
-                int sep = kv.Key.IndexOf('|');
-                if (sep <= 0) continue;
-                string baseAbilityName = kv.Key.Substring(0, sep);
-                string skillLabel = kv.Key.Substring(sep + 1);
-                for (int i = 0; i < kv.Value; i++)
-                {
-                    var ab = DefDatabase<TMAbilityDef>.GetNamedSilentFail(baseAbilityName);
-                    var skill = ab == null ? null : GetMagicSkills(ab).FirstOrDefault(s => s.label == skillLabel);
-                    if (skill == null) break;
-                    TM_SyncedCommands.UpgradeMagicSkill(pawn, baseAbilityName, skillLabel, skill.level);
-                }
-            }
-            foreach (var kv in stagedMightSkills)
-            {
-                int sep = kv.Key.IndexOf('|');
-                if (sep <= 0) continue;
-                string baseAbilityName = kv.Key.Substring(0, sep);
-                string skillLabel = kv.Key.Substring(sep + 1);
-                for (int i = 0; i < kv.Value; i++)
-                {
-                    var ab = DefDatabase<TMAbilityDef>.GetNamedSilentFail(baseAbilityName);
-                    var skill = ab == null ? null : GetMightSkills(ab).FirstOrDefault(s => s.label == skillLabel);
-                    if (skill == null) break;
-                    TM_SyncedCommands.UpgradeMightSkill(pawn, baseAbilityName, skillLabel, skill.level);
-                }
-            }
-            foreach (var kv in stagedFiniteMagicSkills.Concat(stagedFiniteMightSkills))
-            {
-                int sep = kv.Key.IndexOf('|');
-                if (sep <= 0) continue;
-                string baseAbilityName = kv.Key.Substring(0, sep);
-                if (!int.TryParse(kv.Key.Substring(sep + 1), out int line)) continue;
-                for (int i = 0; i < kv.Value; i++)
-                {
-                    int rank = ClassProgression.FiniteSkillTrees.Rank(pawn, baseAbilityName, line);
-                    ClassProgression.ProgressionCommands.BuySkill(pawn, baseAbilityName, line, rank);
-                }
-            }
+
+            ClassProgression.TM_GrimoireAutoPlan.DrainAffordableQueue(pawn, magic: true);
+            ClassProgression.TM_GrimoireAutoPlan.DrainAffordableQueue(pawn, magic: false);
 
             ResetStagedPlan();
             filtersBuilt = false;
@@ -380,10 +391,13 @@ namespace TorannMagic
             // Search box + Clear button
             float clearW = 24f;
             float learnedBtnW = 86f;
-            float planBtnW = 92f;
+            int savedSteps = TotalSavedPlanStepsCount;
+            float planBtnW = savedSteps > 0 ? 108f : 92f;
             int stagedCount = TotalStagedActionsCount;
-            float confirmBlockW = planModeActive ? (stagedCount > 0 ? 158f : 72f) : 0f;
-            float searchW = Mathf.Max(90f, bar.width - (clearW + learnedBtnW + planBtnW + confirmBlockW + 34f));
+            float confirmBlockW = planModeActive
+                ? (stagedCount > 0 ? 158f : (savedSteps > 0 ? 112f : 72f))
+                : 0f;
+            float searchW = Mathf.Max(80f, bar.width - (clearW + learnedBtnW + planBtnW + confirmBlockW + 34f));
 
             Rect sRect = new Rect(x, y, searchW, h);
             string nextQuery = Widgets.TextField(sRect, spellSearchQuery ?? string.Empty);
@@ -410,11 +424,20 @@ namespace TorannMagic
             GUI.color = prevCol;
             x += learnedBtnW + 5f;
 
-            // Plan / Stage mode toggle
+            // Plan / Advance Auto-Level Queue toggle
             if (planModeActive) GUI.color = new Color(0.98f, 0.84f, 0.38f);
-            if (Widgets.ButtonText(new Rect(x, y, planBtnW, h), UxTr("TM_Grimoire_PlanMode", "Plan SP")))
+            else if (savedSteps > 0) GUI.color = new Color(0.56f, 0.90f, 1.00f);
+
+            string planBtnLabel = savedSteps > 0
+                ? $"{UxTr("TM_Grimoire_PlanMode", "Plan SP")} [{savedSteps}]"
+                : UxTr("TM_Grimoire_PlanMode", "Plan SP");
+            Rect planBtnRect = new Rect(x, y, planBtnW, h);
+            if (Widgets.ButtonText(planBtnRect, planBtnLabel))
                 PlanModeActive = !planModeActive;
             GUI.color = prevCol;
+            TooltipHandler.TipRegion(planBtnRect, UxTr(
+                "TM_Grimoire_PlanModeTip",
+                "Plan skill points in advance (even at 0 SP). Saved upgrades are automatically purchased in order as the pawn levels up, suppressing level-up pop-ups."));
             x += planBtnW + 5f;
 
             if (planModeActive)
@@ -430,10 +453,28 @@ namespace TorannMagic
                     }
                     GUI.color = prevCol;
                     x += applyW + 4f;
+
+                    float rstW = Mathf.Max(58f, bar.xMax - x - 6f);
+                    if (Widgets.ButtonText(new Rect(x, y, rstW, h), UxTr("TM_Grimoire_PlanReset", "Reset")))
+                        ResetStagedPlan();
                 }
-                float rstW = Mathf.Max(58f, bar.xMax - x - 6f);
-                if (Widgets.ButtonText(new Rect(x, y, rstW, h), UxTr("TM_Grimoire_PlanReset", "Reset")))
-                    ResetStagedPlan();
+                else if (savedSteps > 0)
+                {
+                    float clrW = Mathf.Max(86f, bar.xMax - x - 6f);
+                    GUI.color = new Color(0.98f, 0.62f, 0.52f);
+                    if (Widgets.ButtonText(new Rect(x, y, clrW, h), $"{UxTr("TM_Grimoire_PlanClearSaved", "Clear Plan")} ({savedSteps})"))
+                    {
+                        SoundDefOf.Tick_Low.PlayOneShotOnCamera();
+                        ClearSavedAutoPlan();
+                    }
+                    GUI.color = prevCol;
+                }
+                else
+                {
+                    float rstW = Mathf.Max(58f, bar.xMax - x - 6f);
+                    if (Widgets.ButtonText(new Rect(x, y, rstW, h), UxTr("TM_Grimoire_PlanReset", "Reset")))
+                        ResetStagedPlan();
+                }
             }
         }
 
@@ -497,35 +538,115 @@ namespace TorannMagic
             return false;
         }
 
+        private static int CountExactTokens(List<string> queue, string token)
+        {
+            if (queue == null || queue.Count == 0 || string.IsNullOrEmpty(token)) return 0;
+            int c = 0;
+            for (int i = 0; i < queue.Count; i++)
+            {
+                if (string.Equals(queue[i], token, StringComparison.Ordinal))
+                    c++;
+            }
+            return c;
+        }
+
+        private bool IsSavedLearnIdQueued(bool mightBranch, string id)
+        {
+            var q = ClassProgression.TM_GrimoireAutoPlan.GetQueue(pawn, !mightBranch);
+            return CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + id) > 0;
+        }
+
+        private int SavedMagicStatCount(MagicPowerSkill stat)
+            => stat?.label == null ? 0 : CountExactTokens(magic?.MagicData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixStat + stat.label);
+
+        private int SavedMightStatCount(MightPowerSkill stat)
+            => stat?.label == null ? 0 : CountExactTokens(might?.MightData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixStat + stat.label);
+
+        private bool IsSavedMagicLearnQueued(MagicPower power)
+        {
+            if (power == null) return false;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power);
+            string cur = power.abilityDef?.defName;
+            var q = magic?.MagicData?.AutoSkillPlanQueue;
+            return (!string.IsNullOrEmpty(root) && CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + root) > 0)
+                || (!string.IsNullOrEmpty(cur) && cur != root && CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + cur) > 0);
+        }
+
+        private bool IsSavedMightLearnQueued(MightPower power)
+        {
+            if (power == null) return false;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power);
+            string cur = power.abilityDef?.defName;
+            var q = might?.MightData?.AutoSkillPlanQueue;
+            return (!string.IsNullOrEmpty(root) && CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + root) > 0)
+                || (!string.IsNullOrEmpty(cur) && cur != root && CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixLearn + cur) > 0);
+        }
+
+        private int SavedMagicPowerCount(MagicPower power)
+        {
+            if (power == null) return 0;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power);
+            return string.IsNullOrEmpty(root) ? 0 : CountExactTokens(magic?.MagicData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixPowerLevel + root);
+        }
+
+        private int SavedMightPowerCount(MightPower power)
+        {
+            if (power == null) return 0;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power);
+            return string.IsNullOrEmpty(root) ? 0 : CountExactTokens(might?.MightData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixPowerLevel + root);
+        }
+
+        private int SavedMagicSkillCount(MagicPower power, TMAbilityDef ability, MagicPowerSkill skill)
+        {
+            if (skill?.label == null) return 0;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMagicRootId(power) ?? ability?.defName;
+            return string.IsNullOrEmpty(root) ? 0 : CountExactTokens(magic?.MagicData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixSkill + root + "|" + skill.label);
+        }
+
+        private int SavedMightSkillCount(MightPower power, TMAbilityDef ability, MightPowerSkill skill)
+        {
+            if (skill?.label == null) return 0;
+            string root = ClassProgression.TM_GrimoireAutoPlan.CanonicalMightRootId(power) ?? ability?.defName;
+            return string.IsNullOrEmpty(root) ? 0 : CountExactTokens(might?.MightData?.AutoSkillPlanQueue, ClassProgression.TM_GrimoireAutoPlan.PrefixSkill + root + "|" + skill.label);
+        }
+
+        private int SavedFiniteSkillCount(string abilityDefName, bool mightBranch, int line)
+        {
+            if (string.IsNullOrEmpty(abilityDefName)) return 0;
+            var q = ClassProgression.TM_GrimoireAutoPlan.GetQueue(pawn, !mightBranch);
+            return CountExactTokens(q, ClassProgression.TM_GrimoireAutoPlan.PrefixFinite + abilityDefName + "|" + line);
+        }
+
         private int StagedMagicStatExtra(MagicPowerSkill stat)
-            => planModeActive && stat?.label != null && stagedMagicStats.TryGetValue(stat.label, out int v) ? v : 0;
+            => planModeActive ? SavedMagicStatCount(stat) + (stat?.label != null && stagedMagicStats.TryGetValue(stat.label, out int v) ? v : 0) : 0;
 
         private int StagedMightStatExtra(MightPowerSkill stat)
-            => planModeActive && stat?.label != null && stagedMightStats.TryGetValue(stat.label, out int v) ? v : 0;
+            => planModeActive ? SavedMightStatCount(stat) + (stat?.label != null && stagedMightStats.TryGetValue(stat.label, out int v) ? v : 0) : 0;
 
         private bool IsStagedMagicLearned(MagicPower power)
-            => planModeActive && power?.abilityDef?.defName != null && stagedMagicLearns.Contains(power.abilityDef.defName);
+            => planModeActive && (IsSavedMagicLearnQueued(power) || (power?.abilityDef?.defName != null && stagedMagicLearns.Contains(power.abilityDef.defName)));
 
         private bool IsStagedMightLearned(MightPower power)
-            => planModeActive && power?.abilityDef?.defName != null && stagedMightLearns.Contains(power.abilityDef.defName);
+            => planModeActive && (IsSavedMightLearnQueued(power) || (power?.abilityDef?.defName != null && stagedMightLearns.Contains(power.abilityDef.defName)));
 
         private int StagedMagicPowerExtra(MagicPower power)
-            => planModeActive && power?.abilityDef?.defName != null && stagedMagicPowerLevels.TryGetValue(power.abilityDef.defName, out int v) ? v : 0;
+            => planModeActive ? SavedMagicPowerCount(power) + (power?.abilityDef?.defName != null && stagedMagicPowerLevels.TryGetValue(power.abilityDef.defName, out int v) ? v : 0) : 0;
 
         private int StagedMightPowerExtra(MightPower power)
-            => planModeActive && power?.abilityDef?.defName != null && stagedMightPowerLevels.TryGetValue(power.abilityDef.defName, out int v) ? v : 0;
+            => planModeActive ? SavedMightPowerCount(power) + (power?.abilityDef?.defName != null && stagedMightPowerLevels.TryGetValue(power.abilityDef.defName, out int v) ? v : 0) : 0;
 
-        private int StagedMagicSkillExtra(TMAbilityDef ability, MagicPowerSkill skill)
-            => planModeActive && ability?.defName != null && skill?.label != null && stagedMagicSkills.TryGetValue(SkillStageKey(ability.defName, skill.label), out int v) ? v : 0;
+        private int StagedMagicSkillExtra(TMAbilityDef ability, MagicPowerSkill skill, MagicPower power = null)
+            => planModeActive ? SavedMagicSkillCount(power, ability, skill) + (ability?.defName != null && skill?.label != null && stagedMagicSkills.TryGetValue(SkillStageKey(ability.defName, skill.label), out int v) ? v : 0) : 0;
 
-        private int StagedMightSkillExtra(TMAbilityDef ability, MightPowerSkill skill)
-            => planModeActive && ability?.defName != null && skill?.label != null && stagedMightSkills.TryGetValue(SkillStageKey(ability.defName, skill.label), out int v) ? v : 0;
+        private int StagedMightSkillExtra(TMAbilityDef ability, MightPowerSkill skill, MightPower power = null)
+            => planModeActive ? SavedMightSkillCount(power, ability, skill) + (ability?.defName != null && skill?.label != null && stagedMightSkills.TryGetValue(SkillStageKey(ability.defName, skill.label), out int v) ? v : 0) : 0;
 
         private int StagedFiniteSkillExtra(string abilityDefName, bool mightBranch, int line)
         {
             if (!planModeActive || string.IsNullOrEmpty(abilityDefName)) return 0;
             var dict = mightBranch ? stagedFiniteMightSkills : stagedFiniteMagicSkills;
-            return dict.TryGetValue(SkillStageKey(abilityDefName, line.ToString()), out int v) ? v : 0;
+            return SavedFiniteSkillCount(abilityDefName, mightBranch, line)
+                + (dict.TryGetValue(SkillStageKey(abilityDefName, line.ToString()), out int v) ? v : 0);
         }
 
         private void DrawBranchRespecButton(Rect rect, bool mage)

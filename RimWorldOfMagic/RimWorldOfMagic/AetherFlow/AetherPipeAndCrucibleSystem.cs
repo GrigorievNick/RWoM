@@ -274,17 +274,73 @@ namespace TorannMagic.AetherFlow
 
     public sealed class CompAetherOutlet : ThingComp
     {
+        public const float DefaultMaxTargetDensity = 2.00f;
+        public const float DefaultMaxTargetImpurity = 0.20f;
+
         private int lastDischargedSlot = -2; // -2 = none, -1 = pure, 0..3 = impurity
         private float recentDischargeAmount;
         private int lastDischargeTick = -9999;
 
+        // Pressure & concentration regulator thresholds
+        private bool enableDensityLimit = true;
+        private float maxTargetDensity = DefaultMaxTargetDensity;
+        private bool enableImpurityLimit;
+        private float maxTargetImpurity = DefaultMaxTargetImpurity;
+        private bool densityPaused;
+        private bool impurityPaused;
+
         public CompProperties_AetherOutlet Props => (CompProperties_AetherOutlet)props;
+
+        public bool EnableDensityLimit
+        {
+            get => enableDensityLimit;
+            set => enableDensityLimit = value;
+        }
+
+        public float MaxTargetDensity
+        {
+            get => maxTargetDensity;
+            set => maxTargetDensity = Mathf.Clamp(value, 0.50f, ViscousAetherSolver.MaxDensity);
+        }
+
+        public bool EnableImpurityLimit
+        {
+            get => enableImpurityLimit;
+            set => enableImpurityLimit = value;
+        }
+
+        public float MaxTargetImpurity
+        {
+            get => maxTargetImpurity;
+            set => maxTargetImpurity = Mathf.Clamp(value, 0.05f, 1.00f);
+        }
+
+        public bool IsPausedByDensityLimit => densityPaused;
+        public bool IsPausedByImpurityLimit => impurityPaused;
 
         public bool IsValveOpen =>
             parent != null
             && parent.Spawned
             && !parent.IsBrokenDown()
             && FlickUtility.WantsToBeOn(parent);
+
+        public void ResetToSafePresets()
+        {
+            enableDensityLimit = true;
+            maxTargetDensity = DefaultMaxTargetDensity;
+            enableImpurityLimit = false;
+            maxTargetImpurity = DefaultMaxTargetImpurity;
+            densityPaused = false;
+            impurityPaused = false;
+        }
+
+        public void DisableAllThresholds()
+        {
+            enableDensityLimit = false;
+            enableImpurityLimit = false;
+            densityPaused = false;
+            impurityPaused = false;
+        }
 
         public float DischargeFluidToAir(ViscousAetherSolver solver, int impuritySlot, float pipeUnits)
         {
@@ -298,7 +354,27 @@ namespace TorannMagic.AetherFlow
             if (impuritySlot < 0)
             {
                 LocalAetherCellSample s = solver.SampleIndex(centerIdx);
-                float roomHeadroom = Mathf.Max(0f, ViscousAetherSolver.MaxDensity - s.Density);
+                float effectiveCap = enableDensityLimit
+                    ? Mathf.Min(maxTargetDensity, ViscousAetherSolver.MaxDensity)
+                    : ViscousAetherSolver.MaxDensity;
+
+                if (enableDensityLimit)
+                {
+                    float resumeBelow = Mathf.Max(0.05f, effectiveCap - 0.05f);
+                    if (!densityPaused && s.Density >= effectiveCap - 0.001f)
+                        densityPaused = true;
+                    else if (densityPaused && s.Density <= resumeBelow + 0.001f)
+                        densityPaused = false;
+
+                    if (densityPaused)
+                        return 0f;
+                }
+                else
+                {
+                    densityPaused = false;
+                }
+
+                float roomHeadroom = Mathf.Max(0f, effectiveCap - s.Density);
                 float centerPut = Mathf.Min(allowed, roomHeadroom);
                 if (centerPut > 0f)
                     solver.AddDensityImmediate(centerIdx, centerPut);
@@ -313,7 +389,7 @@ namespace TorannMagic.AetherFlow
                         if (!solver.InBounds(nc.x, nc.z)) continue;
                         int nIdx = solver.CellToIndex(nc.x, nc.z);
                         if (solver.Permeability[nIdx] <= 0.05f && solver.DuctMask[nIdx] == 0) continue;
-                        float nHead = Mathf.Max(0f, ViscousAetherSolver.MaxDensity - solver.SampleIndex(nIdx).Density);
+                        float nHead = Mathf.Max(0f, effectiveCap - solver.SampleIndex(nIdx).Density);
                         float put = Mathf.Min(spill, Mathf.Min(allowed * 0.35f, nHead));
                         if (put > 0f)
                         {
@@ -333,7 +409,25 @@ namespace TorannMagic.AetherFlow
                 float rawConc = allowed / AetherFluidUtility.ImpurityToPipeUnits;
                 LocalAetherCellSample s = solver.SampleIndex(centerIdx);
                 float cur = s.GetImpurity(impuritySlot);
-                float putCenter = Mathf.Min(rawConc, Mathf.Max(0f, 1.0f - cur));
+                float impCap = enableImpurityLimit ? Mathf.Clamp01(maxTargetImpurity) : 1.0f;
+
+                if (enableImpurityLimit)
+                {
+                    float resumeBelow = Mathf.Max(0.01f, impCap - 0.05f);
+                    if (!impurityPaused && cur >= impCap - 0.0005f)
+                        impurityPaused = true;
+                    else if (impurityPaused && cur <= resumeBelow + 0.0005f)
+                        impurityPaused = false;
+
+                    if (impurityPaused)
+                        return 0f;
+                }
+                else
+                {
+                    impurityPaused = false;
+                }
+
+                float putCenter = Mathf.Min(rawConc, Mathf.Max(0f, impCap - cur));
                 if (putCenter > 0f)
                     solver.AddImpurityImmediate(centerIdx, impuritySlot, putCenter);
 
@@ -347,7 +441,7 @@ namespace TorannMagic.AetherFlow
                         if (!solver.InBounds(nc.x, nc.z)) continue;
                         int nIdx = solver.CellToIndex(nc.x, nc.z);
                         if (solver.Permeability[nIdx] <= 0.05f || solver.FilterGrateMask[nIdx] != 0) continue;
-                        float nHead = Mathf.Max(0f, 1.0f - solver.SampleIndex(nIdx).GetImpurity(impuritySlot));
+                        float nHead = Mathf.Max(0f, impCap - solver.SampleIndex(nIdx).GetImpurity(impuritySlot));
                         float put = Mathf.Min(spillConc, nHead);
                         if (put > 0f)
                         {
@@ -371,10 +465,56 @@ namespace TorannMagic.AetherFlow
             lastDischargeTick = Find.TickManager?.TicksGame ?? 0;
         }
 
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra())
+                yield return g;
+
+            yield return new Command_Action
+            {
+                defaultLabel = "TM_AetherAuto_Btn".Translate(),
+                defaultDesc = "TM_AetherOutlet_AutoDesc".Translate(),
+                icon = AetherAutomationClipboard.ThresholdsIcon,
+                action = () => Find.WindowStack?.Add(new Dialog_AetherAutomationThresholds(this))
+            };
+
+            yield return new Command_Action
+            {
+                defaultLabel = "CommandCopyZoneSettingsLabel".Translate(),
+                defaultDesc = "TM_AetherAuto_CopyDesc".Translate(),
+                icon = AetherAutomationClipboard.CopyIcon,
+                action = () => AetherAutomationClipboard.CopyFrom(this)
+            };
+
+            if (AetherAutomationClipboard.HasOutletSettings)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "CommandPasteZoneSettingsLabel".Translate(),
+                    defaultDesc = "TM_AetherAuto_PasteDesc".Translate(),
+                    icon = AetherAutomationClipboard.PasteIcon,
+                    action = () => AetherAutomationClipboard.PasteInto(this)
+                };
+            }
+        }
+
         public override string CompInspectStringExtra()
         {
             if (!IsValveOpen)
                 return "TM_AetherOutlet_Closed".TranslateSimple();
+
+            if (densityPaused && enableDensityLimit)
+            {
+                int capPct = Mathf.RoundToInt(maxTargetDensity * 100f);
+                int resPct = Mathf.RoundToInt(Mathf.Max(0.05f, maxTargetDensity - 0.05f) * 100f);
+                return "TM_AetherOutlet_PausedDensity".Translate(capPct, resPct);
+            }
+            if (impurityPaused && enableImpurityLimit)
+            {
+                int capPct = Mathf.RoundToInt(maxTargetImpurity * 100f);
+                int resPct = Mathf.RoundToInt(Mathf.Max(0.01f, maxTargetImpurity - 0.05f) * 100f);
+                return "TM_AetherOutlet_PausedImpurity".Translate(capPct, resPct);
+            }
 
             int now = Find.TickManager?.TicksGame ?? 0;
             bool connected = parent?.Map != null && MapComponent_AetherFlow.For(parent.Map)?.GetPipeNetworkFor(parent) != null;
@@ -387,6 +527,17 @@ namespace TorannMagic.AetherFlow
             return connected
                 ? "TM_AetherOutlet_IdleConnected".TranslateSimple()
                 : "TM_AetherOutlet_NoPipe".TranslateSimple();
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref enableDensityLimit, "TM_outletEnableRhoCap", true);
+            Scribe_Values.Look(ref maxTargetDensity, "TM_outletMaxRho", DefaultMaxTargetDensity);
+            Scribe_Values.Look(ref enableImpurityLimit, "TM_outletEnableImpCap", false);
+            Scribe_Values.Look(ref maxTargetImpurity, "TM_outletMaxImp", DefaultMaxTargetImpurity);
+            Scribe_Values.Look(ref densityPaused, "TM_outletRhoPaused", false);
+            Scribe_Values.Look(ref impurityPaused, "TM_outletImpPaused", false);
         }
     }
 
@@ -585,17 +736,77 @@ namespace TorannMagic.AetherFlow
 
     public sealed class CompManaCrucible : ThingComp
     {
+        public const float DefaultMaxImpurityCutoff = 0.20f;
+        public const float DefaultMaxDensityCutoff = 2.00f;
+        public const int CrafterGraceTicks = 90;
+
         private AetherCrucibleFuelMode desiredFuelMode = AetherCrucibleFuelMode.Pure;
         private AetherCrucibleFuelMode loadedFuelMode = AetherCrucibleFuelMode.Pure;
         private float standaloneFuelBuffer; // Fallback fuel storage when tested headlessly without CompRefuelable
         private string lastEjectedCrystalDefName;
         private int lastEjectedCrystalCount;
 
+        // Safety cutoffs (safe presets enabled by default) & smart demand mode
+        private bool enableImpurityCutoff = true;
+        private float maxImpurityCutoff = DefaultMaxImpurityCutoff;
+        private bool enableDensityCutoff = true;
+        private float maxDensityCutoff = DefaultMaxDensityCutoff;
+        private bool burnOnlyWhenCrafting;
+
+        // Hysteresis latches & live crafter activity tracking
+        private bool pausedByImpurity;
+        private bool pausedByDensity;
+        private int crafterGraceRemaining;
+        private bool cachedPawnCraftingNearby;
+        private int pawnScanCounter;
+
         public CompProperties_ManaCrucible Props => (CompProperties_ManaCrucible)props;
         public AetherCrucibleFuelMode DesiredFuelMode => desiredFuelMode;
         public AetherCrucibleFuelMode LoadedFuelMode => loadedFuelMode;
         public string LastEjectedCrystalDefName => lastEjectedCrystalDefName;
         public int LastEjectedCrystalCount => lastEjectedCrystalCount;
+
+        public bool EnableImpurityCutoff
+        {
+            get => enableImpurityCutoff;
+            set
+            {
+                enableImpurityCutoff = value;
+                if (!value) pausedByImpurity = false;
+            }
+        }
+
+        public float MaxImpurityCutoff
+        {
+            get => maxImpurityCutoff;
+            set => maxImpurityCutoff = Mathf.Clamp(value, 0.05f, 0.95f);
+        }
+
+        public bool EnableDensityCutoff
+        {
+            get => enableDensityCutoff;
+            set
+            {
+                enableDensityCutoff = value;
+                if (!value) pausedByDensity = false;
+            }
+        }
+
+        public float MaxDensityCutoff
+        {
+            get => maxDensityCutoff;
+            set => maxDensityCutoff = Mathf.Clamp(value, 1.00f, ViscousAetherSolver.MaxDensity);
+        }
+
+        public bool BurnOnlyWhenCrafting
+        {
+            get => burnOnlyWhenCrafting;
+            set => burnOnlyWhenCrafting = value;
+        }
+
+        public bool IsPausedByImpurity => pausedByImpurity;
+        public bool IsPausedByDensity => pausedByDensity;
+        public bool IsPausedByThreshold => pausedByImpurity || pausedByDensity;
 
         public ThingDef DesiredCrystalDef =>
             DefDatabase<ThingDef>.GetNamedSilentFail(AetherFluidUtility.GetCrystalDefNameForFuelMode(desiredFuelMode));
@@ -612,7 +823,7 @@ namespace TorannMagic.AetherFlow
             }
         }
 
-        public bool IsBurningCrystal
+        public bool HasFuelAndSwitchedOn
         {
             get
             {
@@ -623,11 +834,33 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public bool IsWaitingForCrafter =>
+            HasFuelAndSwitchedOn
+            && !IsPausedByThreshold
+            && burnOnlyWhenCrafting
+            && !IsCrafterActiveNearby();
+
+        /// <summary>
+        /// True whenever the crucible is fueled, switched on, and not tripped by a safety pollution/density cutoff.
+        /// Keeps WorkTableWorkSpeedFactor ready immediately when a colonist starts crafting in Eco Mode without stat-cache lag.
+        /// </summary>
+        public bool ProvidesWorkbenchSpeedBonus =>
+            HasFuelAndSwitchedOn && !IsPausedByThreshold;
+
+        /// <summary>
+        /// True only while the crucible is actively consuming crystal fuel and emitting workshop exhaust.
+        /// Freezes crystal consumption completely during safety threshold pauses and Eco Mode idle periods.
+        /// </summary>
+        public bool IsBurningCrystal =>
+            HasFuelAndSwitchedOn
+            && !IsPausedByThreshold
+            && (!burnOnlyWhenCrafting || IsCrafterActiveNearby());
+
         public float CurrentWorkSpeedOffset
         {
             get
             {
-                if (!IsBurningCrystal) return 0f;
+                if (!ProvidesWorkbenchSpeedBonus) return 0f;
                 return loadedFuelMode switch
                 {
                     AetherCrucibleFuelMode.Anima => Props.animaSpeedOffset,
@@ -641,6 +874,116 @@ namespace TorannMagic.AetherFlow
 
         public float DailyCrystalConsumption =>
             loadedFuelMode == AetherCrucibleFuelMode.Wild ? 2.0f : 1.0f;
+
+        public void ResetToSafePresets()
+        {
+            enableImpurityCutoff = true;
+            maxImpurityCutoff = DefaultMaxImpurityCutoff;
+            enableDensityCutoff = true;
+            maxDensityCutoff = DefaultMaxDensityCutoff;
+            burnOnlyWhenCrafting = false;
+            pausedByImpurity = false;
+            pausedByDensity = false;
+        }
+
+        public void DisableAllThresholds()
+        {
+            enableImpurityCutoff = false;
+            enableDensityCutoff = false;
+            burnOnlyWhenCrafting = false;
+            pausedByImpurity = false;
+            pausedByDensity = false;
+        }
+
+        public void NotifyNearbyWorkbenchUsed()
+        {
+            crafterGraceRemaining = CrafterGraceTicks;
+        }
+
+        public bool IsCrafterActiveNearby()
+        {
+            if (crafterGraceRemaining > 0)
+                return true;
+            return cachedPawnCraftingNearby;
+        }
+
+        public void RefreshCrafterActivityNow()
+        {
+            cachedPawnCraftingNearby = ScanForActivePawnAtNearbyWorkTable();
+        }
+
+        private bool ScanForActivePawnAtNearbyWorkTable()
+        {
+            var pawns = parent?.Map?.mapPawns?.AllPawnsSpawned;
+            if (pawns == null || pawns.Count == 0) return false;
+            float radSq = Props.effectRadius * Props.effectRadius;
+            float pawnSearchRadSq = (Props.effectRadius + 3.5f) * (Props.effectRadius + 3.5f);
+            IntVec3 center = parent.Position;
+
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Downed || !p.Spawned) continue;
+                if (p.Position.DistanceToSquared(center) > pawnSearchRadSq) continue;
+                if (p.pather != null && p.pather.Moving) continue;
+
+                Thing target = p.CurJob?.targetA.Thing;
+                if (target is not Building b || !b.Spawned) continue;
+                if (!(b is Building_WorkTable || b.def?.IsWorkTable == true)) continue;
+                if (b.Position.DistanceToSquared(center) > radSq) continue;
+
+                if (p.Position == b.InteractionCell || p.Position.AdjacentTo8WayOrInside(b))
+                    return true;
+            }
+            return false;
+        }
+
+        public static float SampleHarmfulImpurity(LocalAetherCellSample s)
+        {
+            // Exclude beneficial Anima Grace (Impurity2) so Anima crystals & Mana-Wood sculptures never trip safety shutdown
+            return Mathf.Max(s.Impurity0, Mathf.Max(s.Impurity1, s.Impurity3));
+        }
+
+        public void EvaluateThresholds(ViscousAetherSolver solver)
+        {
+            if (!HasFuelAndSwitchedOn || solver == null || parent == null)
+            {
+                pausedByImpurity = false;
+                pausedByDensity = false;
+                return;
+            }
+
+            IntVec3 pos = parent.Position;
+            if (!solver.InBounds(pos.x, pos.z)) return;
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(pos.x, pos.z));
+
+            if (enableImpurityCutoff)
+            {
+                float harmfulImp = SampleHarmfulImpurity(s);
+                float resumeImp = Mathf.Max(0.01f, maxImpurityCutoff - 0.05f);
+                if (!pausedByImpurity && harmfulImp >= maxImpurityCutoff - 0.0005f)
+                    pausedByImpurity = true;
+                else if (pausedByImpurity && harmfulImp <= resumeImp + 0.0005f)
+                    pausedByImpurity = false;
+            }
+            else
+            {
+                pausedByImpurity = false;
+            }
+
+            if (enableDensityCutoff)
+            {
+                float resumeRho = Mathf.Max(0.10f, maxDensityCutoff - 0.10f);
+                if (!pausedByDensity && s.Density >= maxDensityCutoff - 0.001f)
+                    pausedByDensity = true;
+                else if (pausedByDensity && s.Density <= resumeRho + 0.001f)
+                    pausedByDensity = false;
+            }
+            else
+            {
+                pausedByDensity = false;
+            }
+        }
 
         public void SetFuelMode(AetherCrucibleFuelMode newMode, bool ejectMismatchedWholeCrystals = true)
         {
@@ -723,6 +1066,19 @@ namespace TorannMagic.AetherFlow
         public override void CompTick()
         {
             base.CompTick();
+            if (crafterGraceRemaining > 0)
+                crafterGraceRemaining--;
+
+            if (burnOnlyWhenCrafting && crafterGraceRemaining <= 0)
+            {
+                pawnScanCounter++;
+                if (pawnScanCounter >= 15)
+                {
+                    pawnScanCounter = 0;
+                    cachedPawnCraftingNearby = ScanForActivePawnAtNearbyWorkTable();
+                }
+            }
+
             if (!IsBurningCrystal) return;
 
             var refuel = parent.GetComp<CompRefuelable>();
@@ -742,13 +1098,21 @@ namespace TorannMagic.AetherFlow
         }
 
         /// <summary>
-        /// Called every FluidStepIntervalTicks (15 ticks) by MapComponent_AetherFlow to emit crucible exhaust
-        /// into the workshop atmosphere (Option 11-A: burning Pure Mana Crystal emits polluted Wild Surge!)
+        /// Called every FluidStepIntervalTicks (15 ticks) by MapComponent_AetherFlow to evaluate safety thresholds,
+        /// emit crucible exhaust into the workshop atmosphere (Option 11-A: burning Pure Mana Crystal emits polluted Wild Surge!),
         /// and apply special 12-1 impurity crystal aura effects.
         /// </summary>
         public void TickFluidStep(MapComponent_AetherFlow comp, ViscousAetherSolver solver, int currentTick)
         {
-            if (!IsBurningCrystal || solver == null || parent == null) return;
+            if (solver == null || parent == null) return;
+            EvaluateThresholds(solver);
+            if (burnOnlyWhenCrafting && crafterGraceRemaining <= 0)
+            {
+                cachedPawnCraftingNearby = ScanForActivePawnAtNearbyWorkTable();
+            }
+
+            if (!IsBurningCrystal) return;
+
             IntVec3 pos = parent.Position;
             if (!solver.InBounds(pos.x, pos.z)) return;
             int idx = solver.CellToIndex(pos.x, pos.z);
@@ -878,16 +1242,78 @@ namespace TorannMagic.AetherFlow
                     Find.WindowStack?.Add(new FloatMenu(opts));
                 }
             };
+
+            yield return new Command_Toggle
+            {
+                defaultLabel = "TM_ManaCrucible_EcoBtn".Translate(),
+                defaultDesc = "TM_ManaCrucible_EcoDesc".Translate(),
+                icon = AetherOverlayUI.OverlayIcon,
+                isActive = () => burnOnlyWhenCrafting,
+                toggleAction = () =>
+                {
+                    burnOnlyWhenCrafting = !burnOnlyWhenCrafting;
+                    if (burnOnlyWhenCrafting)
+                        RefreshCrafterActivityNow();
+                }
+            };
+
+            yield return new Command_Action
+            {
+                defaultLabel = "TM_AetherAuto_Btn".Translate(),
+                defaultDesc = "TM_ManaCrucible_AutoDesc".Translate(),
+                icon = AetherAutomationClipboard.ThresholdsIcon,
+                action = () => Find.WindowStack?.Add(new Dialog_AetherAutomationThresholds(this))
+            };
+
+            yield return new Command_Action
+            {
+                defaultLabel = "CommandCopyZoneSettingsLabel".Translate(),
+                defaultDesc = "TM_AetherAuto_CopyDesc".Translate(),
+                icon = AetherAutomationClipboard.CopyIcon,
+                action = () => AetherAutomationClipboard.CopyFrom(this)
+            };
+
+            if (AetherAutomationClipboard.HasCrucibleSettings)
+            {
+                yield return new Command_Action
+                {
+                    defaultLabel = "CommandPasteZoneSettingsLabel".Translate(),
+                    defaultDesc = "TM_AetherAuto_PasteDesc".Translate(),
+                    icon = AetherAutomationClipboard.PasteIcon,
+                    action = () => AetherAutomationClipboard.PasteInto(this)
+                };
+            }
         }
 
         public override string CompInspectStringExtra()
         {
             string targetStr = GetFuelModeLabel(desiredFuelMode);
-            if (!IsBurningCrystal)
+            if (!HasFuelAndSwitchedOn)
                 return "TM_ManaCrucible_InspectIdle".Translate(targetStr);
 
-            int bonusPct = Mathf.RoundToInt(CurrentWorkSpeedOffset * 100f);
             float daysLeft = DailyCrystalConsumption > 0f ? (RemainingCrystals / DailyCrystalConsumption) : 0f;
+            if (pausedByImpurity)
+            {
+                int limPct = Mathf.RoundToInt(maxImpurityCutoff * 100f);
+                int resPct = Mathf.RoundToInt(Mathf.Max(0.01f, maxImpurityCutoff - 0.05f) * 100f);
+                return "TM_ManaCrucible_PausedImpurity".Translate(limPct, resPct, daysLeft.ToString("F1"));
+            }
+            if (pausedByDensity)
+            {
+                int limPct = Mathf.RoundToInt(maxDensityCutoff * 100f);
+                int resPct = Mathf.RoundToInt(Mathf.Max(0.10f, maxDensityCutoff - 0.10f) * 100f);
+                return "TM_ManaCrucible_PausedDensity".Translate(limPct, resPct, daysLeft.ToString("F1"));
+            }
+
+            int bonusPct = Mathf.RoundToInt(CurrentWorkSpeedOffset * 100f);
+            if (IsWaitingForCrafter)
+            {
+                return "TM_ManaCrucible_WaitingCrafter".Translate(
+                    GetFuelModeLabel(loadedFuelMode),
+                    bonusPct,
+                    daysLeft.ToString("F1"));
+            }
+
             return "TM_ManaCrucible_InspectActive".Translate(
                 GetFuelModeLabel(loadedFuelMode),
                 bonusPct,
@@ -900,6 +1326,13 @@ namespace TorannMagic.AetherFlow
             Scribe_Values.Look(ref desiredFuelMode, "TM_crucibleDesiredFuel", AetherCrucibleFuelMode.Pure);
             Scribe_Values.Look(ref loadedFuelMode, "TM_crucibleLoadedFuel", AetherCrucibleFuelMode.Pure);
             Scribe_Values.Look(ref standaloneFuelBuffer, "TM_crucibleStandaloneFuel", 0f);
+            Scribe_Values.Look(ref enableImpurityCutoff, "TM_crucibleEnableImpCutoff", true);
+            Scribe_Values.Look(ref maxImpurityCutoff, "TM_crucibleMaxImpCutoff", DefaultMaxImpurityCutoff);
+            Scribe_Values.Look(ref enableDensityCutoff, "TM_crucibleEnableRhoCutoff", true);
+            Scribe_Values.Look(ref maxDensityCutoff, "TM_crucibleMaxRhoCutoff", DefaultMaxDensityCutoff);
+            Scribe_Values.Look(ref burnOnlyWhenCrafting, "TM_crucibleBurnOnlyWhenCrafting", false);
+            Scribe_Values.Look(ref pausedByImpurity, "TM_cruciblePausedImp", false);
+            Scribe_Values.Look(ref pausedByDensity, "TM_cruciblePausedRho", false);
         }
     }
 
@@ -1507,8 +1940,25 @@ namespace TorannMagic.AetherFlow
     {
         public static bool Prefix(CompRefuelable __instance)
         {
-            if (AetherFlowToggleUtility.IsEnabled) return true;
-            return __instance?.parent?.def?.defName != "TM_ManaCrucible";
+            if (__instance?.parent?.def?.defName != "TM_ManaCrucible")
+                return true;
+            if (!AetherFlowToggleUtility.IsEnabled)
+                return false;
+            var crucible = __instance.parent.GetComp<CompManaCrucible>();
+            if (crucible != null && !crucible.IsBurningCrystal)
+                return false;
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(Building_WorkTable), nameof(Building_WorkTable.UsedThisTick))]
+    public static class ManaCrucible_WorkTableUsedThisTick_Patch
+    {
+        public static void Postfix(Building_WorkTable __instance)
+        {
+            if (!AetherFlowToggleUtility.IsEnabled || __instance == null || !__instance.Spawned || __instance.Map == null)
+                return;
+            MapComponent_AetherFlow.For(__instance.Map)?.NotifyWorkTableUsed(__instance);
         }
     }
 }

@@ -143,4 +143,49 @@
   <TM_AetherFront_MovingTag>временный</TM_AetherFront_MovingTag>
   <TM_AetherWorld_EssenceReadout>Примесь: {0} ({1}%) — {2}</TM_AetherWorld_EssenceReadout>
   <TM_AetherWorld_PureEssence>Примесь: Чистая мана (без миазмов)</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>Автоматика</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — Пороги автоматики</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>Скопировать настройки порогов и автоматики этого эфирного устройства.</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>Вставить скопированные настройки порогов и автоматики на это устройство.</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>Безопасные (200% / 20%)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>Отключить все лимиты</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>ОЖИДАНИЕ / ПАУЗА</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>РАБОТАЕТ</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>Датчик у здания — Плотность: {0}% · Примеси: {1}%</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>Настроить пороги включения/ожидания для откачки примесей (10% энергии в простое), минимальный резерв маны в комнате и предел давления на выходе.</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>Ожидание (10% энергии): примеси {0}% &lt; порог {1}%</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>Ожидание (10% энергии): сохранён резерв маны {0}%</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>Ожидание (10% энергии): на выходе достигнут лимит {0}%</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>Ожидание (10% энергии): приёмники сети заполнены</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>Датчик вытяжки примесей (спящий режим — 10% энергии)</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>Автоматически включает насос при накоплении миазмов до порога старта и переводит на 10% мощности после очистки воздуха.</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>Включать откачку при примесях: &gt;= {0}%</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>Уходить в ожидание (10% энергии) при очистке до: &lt;= {0}%</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>Мин. остаток чистой маны на входе: Выкл (0%)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>Не осушать чистую ману ниже: {0}% (возобновление при {1}%)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>Ограничить максимум плотности маны на выходе</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>Предотвращает перекачку помещения выше порога магической перегрузки (215%).</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>Стоп накачки на выходе при: {0}% (старт при &lt;= {1}%)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>Настроить предел давления чистой маны и концентрации примесей при сбросе через выходной клапан.</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>Отсечка давления: в комнате &gt;= {0}% (старт при &lt;= {1}%)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>Отсечка примесей: в комнате &gt;= {0}% (старт при &lt;= {1}%)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>Лимит плотности чистой маны (защита от перегрузки)</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>Автоматически перекрывает подачу чистой маны, когда плотность в комнате достигает заданного предела.</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>Макс. плотность маны в комнате: {0}% (старт при &lt;= {1}%)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>Лимит концентрации сбрасываемых примесей</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>Оставьте выключенным для уличных выхлопных труб; включите для дозированной подачи в закрытые камеры.</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>Макс. концентрация примесей: {0}% (старт при &lt;= {1}%)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>Эко: при крафте</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>Эко-режим: сжигать кристалл только когда рядом работают за станками</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>Автоматически замораживает расход кристалла и выброс миазмов, пока за привязанными верстаками в радиусе тигеля никто не крафтит.</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>Настроить защитную авто-паузу тигеля по уровню миазмов и плотности эфира в мастерской, а также эко-режим по активным мастерам.</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>Авто-пауза (примеси &gt;= {0}%, старт &lt;= {1}%) · Запас: {2} дн.</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>Авто-пауза (плотность &gt;= {0}%, старт &lt;= {1}%) · Запас: {2} дн.</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>Ожидание мастера ({0}, +{1}% готов) · Запас сохранён: {2} дн.</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>Авто-пауза при опасном накоплении миазмов в мастерской</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>Полностью замораживает расход кристалла и выхлоп, если Дикий эфир, Некро-миазма или Пелена Пустоты достигли предела, и возобновляет работу после проветривания на 5%.</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>Пауза горения при примесях: &gt;= {0}% (возобновление &lt;= {1}%)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>Авто-пауза при избыточной плотности эфира в комнате</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>Останавливает тигель до достижения порога магической перегрузки (215%).</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>Пауза горения при плотности: &gt;= {0}% (возобновление &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
 </LanguageData>

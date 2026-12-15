@@ -32,6 +32,8 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting", NonLethalSilenceGrenadesModularBeltClarityTurretAndAiTargeting);
         yield return new("AetherFlow.AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel", AllTorannMagicAttributeHarmonyPatchesApplyCleanlyIncludingManaCrucibleEjectFuel);
         yield return new("AetherFlow.ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity", ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity);
+        yield return new("AetherFlow.PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode", PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode);
+        yield return new("AetherFlow.GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec", GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -1695,6 +1697,416 @@ internal static class AetherFlowTests
                 Check.Equal(true, keys.TryGetValue(key, out string? val) && !string.IsNullOrWhiteSpace(val),
                     $"{lang} TM_AetherFlow.xml defines non-empty <{key}>");
             }
+        }
+    }
+
+    private static void PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode(RuntimeFixture f)
+    {
+        StatDef? prevStat = StatDefOf.WorkTableWorkSpeedFactor;
+        StatDefOf.WorkTableWorkSpeedFactor ??= new StatDef { defName = "WorkTableWorkSpeedFactor", parts = new List<StatPart>() };
+        try
+        {
+            StatPart_ManaCrucible.EnsureRegistered();
+            var statPart = StatDefOf.WorkTableWorkSpeedFactor?.parts?.OfType<StatPart_ManaCrucible>().FirstOrDefault();
+            Check.NotNull(statPart, "StatPart_ManaCrucible available");
+
+            using var sb = new AetherSandbox(26, 22);
+            sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+            ThingDef pumpDef = MakeHeadlessThingDef("TM_AetherPump", typeof(Building), 1, 1);
+            var pumpProps = new CompProperties_AetherPump { transferRatePerStep = 0.45f, maxTargetDensity = 2.45f };
+            var pwrProps = new CompProperties_Power { compClass = typeof(CompPowerTrader) };
+            Set(pwrProps, "basePowerConsumption", 150f);
+
+            var pwrComp = new CompPowerTrader { props = pwrProps };
+            var pumpComp = new CompAetherPump { props = pumpProps };
+            Building pumpBldg = SpawnSandboxBuilding(sb, pumpDef, new IntVec3(4, 0, 10), [pwrComp, pumpComp]);
+            pwrComp.parent = pumpBldg;
+            Set(pwrComp, "powerOnInt", true);
+
+            ThingDef conduitDef = MakeHeadlessThingDef("TM_AetherConduit", typeof(Building), 1, 1);
+            for (int x = 5; x <= 9; x++)
+                SpawnSandboxBuilding(sb, conduitDef, new IntVec3(x, 0, 10));
+
+            ThingDef outletDef = MakeHeadlessThingDef("TM_AetherOutlet", typeof(Building), 1, 1);
+            var outletComp = new CompAetherOutlet { props = new CompProperties_AetherOutlet { maxDischargePerStep = 1.60f } };
+            SpawnSandboxBuilding(sb, outletDef, new IntVec3(10, 0, 10), [outletComp]);
+
+            // 1. Safe Presets verified out-of-the-box
+            Check.Equal(true, pumpComp.EnableImpurityThreshold && Mathf.Abs(pumpComp.ImpurityStartThreshold - 0.15f) < 0.001f && Mathf.Abs(pumpComp.ImpurityStopThreshold - 0.03f) < 0.001f,
+                "Pump safe preset defaults to 15% -> 3% impurity scrubber sensor");
+            Check.Equal(true, pumpComp.EnableOutputDensityLimit && Mathf.Abs(pumpComp.MaxOutputManaDensity - 2.00f) < 0.001f,
+                "Pump safe preset defaults to 200% output density cap");
+            Check.Equal(true, outletComp.EnableDensityLimit && Mathf.Abs(outletComp.MaxTargetDensity - 2.00f) < 0.001f,
+                "Outlet safe preset defaults to 200% room density cap");
+
+            // 2. Impurity Scrubber Hysteresis + 10% Standby Power (15W vs 150W)
+            pumpComp.SelectedFluid = AetherFluidSelection.WildSurge;
+            int inIdx = sb.Flow.Solver.CellToIndex(4, 10);
+            sb.Flow.Solver.AddImpurityImmediate(inIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.10f); // 10% < 15% trigger!
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+            Check.Equal(true, pumpComp.IsStandbyIdle && !pumpComp.IsImpurityScrubbingLatched,
+                "Pump stays in standby when room impurity (10%) is below 15% start threshold");
+            Check.Equal(true, Mathf.Abs(pwrComp.PowerOutput - (-15f)) < 0.1f,
+                $"Standby pump draws 10% sensor power (-15W, got {pwrComp.PowerOutput:F1}W)");
+            Check.Equal(true, Mathf.Abs(sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Impurity1 - 0.10f) < 0.001f,
+                "Standby pump does not extract impurity below trigger");
+
+            // Push Wild Surge to 22% (>= 15%): pump wakes up to full 150W, scrubs down through 8% (hysteresis keeps running!), stops at <= 3%!
+            sb.Flow.Solver.AddImpurityImmediate(inIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.12f); // 22%
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+            Check.Equal(true, !pumpComp.IsStandbyIdle && pumpComp.IsImpurityScrubbingLatched,
+                "Pump latches active when impurity reaches >= 15%");
+            Check.Equal(true, Mathf.Abs(pwrComp.PowerOutput - (-150f)) < 0.1f,
+                $"Active pump draws full 150W power (got {pwrComp.PowerOutput:F1}W)");
+            float midImp = sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Impurity1;
+            Check.Equal(true, midImp < 0.15f && midImp > 0.03f, $"After 1 step, impurity ({midImp:F3}) is inside hysteresis band (3%..15%)");
+
+            // Next step inside hysteresis band MUST continue scrubbing instead of chattering off at 14%!
+            pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+            Check.Equal(true, sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Impurity1 < midImp - 0.02f,
+                "Hysteresis latch keeps pump scrubbing below 15% until <= 3% stop threshold");
+
+            for (int s = 0; s < 12; s++)
+                pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+            Check.Equal(true, sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Impurity1 <= 0.031f && pumpComp.IsStandbyIdle && Mathf.Abs(pwrComp.PowerOutput - (-15f)) < 0.1f,
+                "Once scrubbed <= 3%, pump unlatches back into 15W standby");
+
+            // 3. Pure Mana Minimum Intake Reserve (80%) & Outlet 200% Pressure Cutoff (preventing 215% Arcane Overload!)
+            pumpComp.SelectedFluid = AetherFluidSelection.PureManaOnly;
+            pumpComp.MinIntakeManaDensity = 0.80f;
+            sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(10, 10), 0.10f);
+            for (int k = 0; k < 5; k++)
+            {
+                IntVec3 c = new IntVec3(4, 0, 10) + (k == 0 ? IntVec3.Zero : GenAdj.CardinalDirections[k - 1]);
+                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(c.x, c.z), 1.10f);
+            }
+            for (int s = 0; s < 28; s++)
+                pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+
+            float intakeAfterReserve = sb.Flow.SampleCell(new IntVec3(4, 0, 10)).Density;
+            Check.Equal(true, intakeAfterReserve >= 0.795f && pumpComp.IsIntakeReservePaused && pumpComp.IsStandbyIdle,
+                $"Pump respects 80% minimum intake reserve without starving mages (rho={intakeAfterReserve:F3})");
+
+            // Test Outlet 200% room density cap + 5% hysteresis
+            pumpComp.MinIntakeManaDensity = 0.00f;
+            int outIdx = sb.Flow.Solver.CellToIndex(10, 10);
+            sb.Flow.Solver.SetDensityImmediate(outIdx, 1.92f);
+            for (int k = 0; k < 4; k++)
+            {
+                IntVec3 nc = new IntVec3(10, 0, 10) + GenAdj.CardinalDirections[k];
+                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(nc.x, nc.z), 1.98f);
+            }
+            for (int s = 0; s < 10; s++)
+            {
+                sb.Flow.Solver.SetDensityImmediate(inIdx, 1.80f);
+                pumpComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+            }
+            float cappedOutletRho = sb.Flow.SampleCell(new IntVec3(10, 0, 10)).Density;
+            Check.Equal(true, cappedOutletRho <= 2.005f && outletComp.IsPausedByDensityLimit && pumpComp.IsStandbyIdle,
+                $"Pump Outlet throttles at 200% density cap (below 215% Arcane Overload, rho={cappedOutletRho:F3}) and drops upstream pump to 15W standby");
+
+            // At 197% (inside 195%..200% hysteresis band), Outlet stays paused; at 193% (<= 195%), Outlet re-opens!
+            sb.Flow.Solver.SetDensityImmediate(outIdx, 1.97f);
+            Check.Equal(0f, outletComp.DischargeFluidToAir(sb.Flow.Solver, -1, 0.25f), "Outlet stays closed at 197% inside 5% hysteresis band");
+            sb.Flow.Solver.SetDensityImmediate(outIdx, 1.93f);
+            Check.Equal(true, outletComp.DischargeFluidToAir(sb.Flow.Solver, -1, 0.25f) > 0.04f && !outletComp.IsPausedByDensityLimit,
+                "Outlet re-opens cleanly once room density drops <= 195%");
+
+            // 4. Mana Crucible Safety Cutoffs (20% harmful miasma / 200% density, fuel freeze, Anima exemption) & Eco Active-Crafter Mode!
+            ThingDef benchDef = MakeHeadlessThingDef("ElectricSmithy_AutoTest", typeof(Building_WorkTable), 2, 1);
+            benchDef.building = new BuildingProperties();
+            var smithy = (Building_WorkTable)RuntimeHelpers.GetUninitializedObject(typeof(Building_WorkTable));
+            smithy.def = benchDef;
+            smithy.SetPositionDirect(new IntVec3(18, 0, 12));
+            Set(smithy, "mapIndexOrState", (sbyte)0);
+            sb.Map.thingGrid.Register(smithy);
+
+            ThingDef crucDef = MakeHeadlessThingDef("TM_ManaCrucible", typeof(Building), 1, 1);
+            var crucComp = new CompManaCrucible { props = new CompProperties_ManaCrucible { effectRadius = 5.9f } };
+            var refuelComp = new CompRefuelable
+            {
+                props = new CompProperties_Refuelable
+                {
+                    fuelCapacity = 5.0f,
+                    fuelConsumptionRate = 1.0f,
+                    consumeFuelOnlyWhenUsed = false
+                }
+            };
+            Building crucBldg = SpawnSandboxBuilding(sb, crucDef, new IntVec3(18, 0, 10), [refuelComp, crucComp]);
+            crucComp.LoadCrystalsDirect(AetherCrucibleFuelMode.Pure, 2.0f);
+
+            int crucIdx = sb.Flow.Solver.CellToIndex(18, 10);
+            sb.Flow.Solver.SetDensityImmediate(crucIdx, 1.00f);
+
+            // 4a. Beneficial Anima Grace at 70% MUST NOT trip safety miasma shutdown!
+            sb.Flow.Solver.AddImpurityImmediate(crucIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.70f);
+            crucComp.TickFluidStep(sb.Flow, sb.Flow.Solver, 15);
+            Check.Equal(true, !crucComp.IsPausedByThreshold && crucComp.IsBurningCrystal,
+                "Beneficial Anima Grace (70%) never false-trips Mana Crucible harmful miasma cutoff");
+
+            // 4b. Harmful Wild Surge reaching 22% (>= 20% default preset) trips auto-pause, removes speed bonus, and FREEZES crystal burn!
+            sb.Flow.Solver.AddImpurityImmediate(crucIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.22f);
+            crucComp.TickFluidStep(sb.Flow, sb.Flow.Solver, 30);
+            Check.Equal(true, crucComp.IsPausedByImpurity && !crucComp.IsBurningCrystal && !crucComp.ProvidesWorkbenchSpeedBonus,
+                "Mana Crucible auto-pauses when workshop Wild Surge reaches >= 20%");
+
+            float benchSpeedPaused = 1.0f;
+            statPart!.TransformValue(StatRequest.For(smithy), ref benchSpeedPaused);
+            Check.Equal(1.0f, benchSpeedPaused, "Auto-paused Mana Crucible suspends workbench speed bonus");
+
+            float fuelBeforeFreeze = crucComp.RemainingCrystals;
+            for (int t = 0; t < 15000; t++)
+            {
+                if (ManaCrucible_PauseRefuelTickWhenDisabled_Patch.Prefix(refuelComp))
+                    refuelComp.CompTick();
+                crucComp.CompTick();
+            }
+            Check.Equal(true, Mathf.Abs(crucComp.RemainingCrystals - fuelBeforeFreeze) < 0.0001f,
+                "Auto-paused Mana Crucible freezes CompRefuelable crystal consumption completely (0.000 burned over 15,000 ticks)");
+
+            // Venting down to 17% keeps pause (hysteresis); venting down to 14% (<= 15%) auto-resumes!
+            sb.Flow.Solver.ConsumeImpurityImmediate(crucIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.05f); // 17%
+            crucComp.TickFluidStep(sb.Flow, sb.Flow.Solver, 45);
+            Check.Equal(true, crucComp.IsPausedByImpurity, "Mana Crucible stays paused at 17% inside 5% hysteresis band");
+
+            sb.Flow.Solver.ConsumeImpurityImmediate(crucIdx, TMAetherImpurityRegistry.SlotWildSurge, 0.04f); // 13% <= 15%
+            crucComp.TickFluidStep(sb.Flow, sb.Flow.Solver, 60);
+            Check.Equal(true, !crucComp.IsPausedByThreshold && crucComp.IsBurningCrystal && crucComp.ProvidesWorkbenchSpeedBonus,
+                "Mana Crucible automatically resumes combustion once workshop ventilates <= 15%");
+
+            // 4c. Smart Demand / Eco Mode (BurnOnlyWhenCrafting = true): 0 crystal burned overnight, instant wakeup on UsedThisTick!
+            crucComp.BurnOnlyWhenCrafting = true;
+            Check.Equal(true, crucComp.IsWaitingForCrafter && !crucComp.IsBurningCrystal && crucComp.ProvidesWorkbenchSpeedBonus,
+                "Eco mode waits for crafter (0 fuel burn) while keeping workbench +300% stat ready without cache lag");
+
+            float fuelEcoIdle = crucComp.RemainingCrystals;
+            for (int t = 0; t < 10000; t++)
+            {
+                if (ManaCrucible_PauseRefuelTickWhenDisabled_Patch.Prefix(refuelComp))
+                    refuelComp.CompTick();
+                crucComp.CompTick();
+            }
+            Check.Equal(true, Mathf.Abs(crucComp.RemainingCrystals - fuelEcoIdle) < 0.0001f,
+                "Eco mode burns 0.000 crystals overnight when no crafter is working at linked workbenches");
+
+            // Simulate colonist crafting tick via ManaCrucible_WorkTableUsedThisTick_Patch!
+            ManaCrucible_WorkTableUsedThisTick_Patch.Postfix(smithy);
+            Check.Equal(true, !crucComp.IsWaitingForCrafter && crucComp.IsBurningCrystal,
+                "Building_WorkTable.UsedThisTick immediately wakes Mana Crucible in Eco mode on tick 1");
+            for (int t = 0; t < 120; t++)
+                crucComp.CompTick();
+            Check.Equal(true, crucComp.IsWaitingForCrafter && !crucComp.IsBurningCrystal,
+                "After 90-tick grace window with no crafting, Mana Crucible returns to Eco standby");
+
+            // 5. Copy/Paste Clipboard & Scribe Round-Trip
+            pumpComp.ImpurityStartThreshold = 0.28f;
+            pumpComp.ImpurityStopThreshold = 0.06f;
+            pumpComp.MinIntakeManaDensity = 0.65f;
+            pumpComp.MaxOutputManaDensity = 1.85f;
+            AetherAutomationClipboard.CopyFrom(pumpComp);
+            var pumpClone = new CompAetherPump { props = pumpProps };
+            AetherAutomationClipboard.PasteInto(pumpClone);
+            Check.Equal(true, Mathf.Abs(pumpClone.ImpurityStartThreshold - 0.28f) < 0.001f
+                && Mathf.Abs(pumpClone.ImpurityStopThreshold - 0.06f) < 0.001f
+                && Mathf.Abs(pumpClone.MinIntakeManaDensity - 0.65f) < 0.001f
+                && Mathf.Abs(pumpClone.MaxOutputManaDensity - 1.85f) < 0.001f,
+                "AetherAutomationClipboard copies & pastes Pump thresholds");
+
+            var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+            System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            try
+            {
+                string xmlFile = Path.Combine(f.WorkingDirectory, "aether_auto_thresholds_scribe.xml");
+                outletComp.MaxTargetDensity = 1.75f;
+                outletComp.EnableImpurityLimit = true;
+                outletComp.MaxTargetImpurity = 0.30f;
+                crucComp.MaxImpurityCutoff = 0.18f;
+                crucComp.MaxDensityCutoff = 1.95f;
+                try
+                {
+                    Scribe.saver.InitSaving(xmlFile, "AutoThresh");
+                    pumpComp.PostExposeData();
+                    outletComp.PostExposeData();
+                    crucComp.PostExposeData();
+                    Scribe.saver.FinalizeSaving();
+                }
+                finally { Scribe.ForceStop(); }
+
+                var lPump = new CompAetherPump { props = pumpProps };
+                var lOutlet = new CompAetherOutlet { props = outletComp.Props };
+                var lCruc = new CompManaCrucible { props = crucComp.Props };
+                try
+                {
+                    Scribe.loader.InitLoading(xmlFile);
+                    lPump.PostExposeData();
+                    lOutlet.PostExposeData();
+                    lCruc.PostExposeData();
+                    Scribe.loader.FinalizeLoading();
+                }
+                finally { Scribe.ForceStop(); }
+
+                Check.Equal(true, Mathf.Abs(lPump.MinIntakeManaDensity - 0.65f) < 0.001f && Mathf.Abs(lPump.MaxOutputManaDensity - 1.85f) < 0.001f,
+                    "Pump automation thresholds round-trip via Scribe");
+                Check.Equal(true, lOutlet.EnableImpurityLimit && Mathf.Abs(lOutlet.MaxTargetImpurity - 0.30f) < 0.001f && Mathf.Abs(lOutlet.MaxTargetDensity - 1.75f) < 0.001f,
+                    "Outlet automation thresholds round-trip via Scribe");
+                Check.Equal(true, lCruc.BurnOnlyWhenCrafting && Mathf.Abs(lCruc.MaxImpurityCutoff - 0.18f) < 0.001f && Mathf.Abs(lCruc.MaxDensityCutoff - 1.95f) < 0.001f,
+                    "Crucible automation thresholds & Eco mode round-trip via Scribe");
+            }
+            finally
+            {
+                System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+            }
+        }
+        finally
+        {
+            StatDefOf.WorkTableWorkSpeedFactor = prevStat!;
+        }
+    }
+
+    private static void GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec(RuntimeFixture f)
+    {
+        LoadBaseDefinitions(f);
+        var (pawn, magic, might) = PawnWithComps(true, true);
+        magic.MagicData.MagicUserLevel = 1;
+        magic.MagicData.MagicAbilityPoints = 0; // ZERO SP currently available!
+        might.MightData.MightUserLevel = 1;
+        might.MightData.MightAbilityPoints = 0; // ZERO Might SP currently available!
+
+        var firebolt = TorannMagicDefOf.TM_Firebolt ?? f.AddAbility("TM_Firebolt");
+        firebolt.label ??= "firebolt";
+        MagicPower fbPower = magic.MagicData.MagicPowersIF.First(p => p.abilityDef?.defName == "TM_Firebolt" || p.TMabilityDefs.Any(d => d.defName == "TM_Firebolt"));
+        fbPower.learned = false;
+        fbPower.learnCost = 1;
+        MagicPowerSkill fbPwrSkill = magic.MagicData.GetSkill_Power((TMAbilityDef)fbPower.abilityDef);
+        fbPwrSkill.level = 0;
+        fbPwrSkill.costToLevel = 2; // 2-SP upgrade to verify strict FIFO multi-level saving!
+
+        MagicPowerSkill regenStat = magic.MagicData.MagicPowerSkill_global_regen[0];
+        int baseRegen = regenStat.level;
+        MightPowerSkill strStat = might.MightData.MightPowerSkill_global_strength[0];
+        int baseStr = strStat.level;
+
+        // 1. Open Grimoire at 0 SP, enable Plan SP mode, and queue a 4-SP Magic build + 2-SP Might build in advance!
+        var grimoire = Build(pawn);
+        grimoire.PlanModeActive = true;
+        Check.Equal(true, grimoire.RemainingMagicPlanBudget >= 150, "Plan SP unlocks future level budget even when current SP == 0");
+
+        // Queue Magic FIFO: Step 1 = Learn Firebolt (1 SP), Step 2 = Firebolt Power +1 (2 SP!), Step 3 = Global Regen +1 (1 SP)
+        grimoire.StageMagicLearn(fbPower);
+        grimoire.StageMagicSkill((TMAbilityDef)fbPower.abilityDef, fbPower, fbPwrSkill);
+        grimoire.StageMagicStat(regenStat);
+
+        // Queue Might FIFO: Step 1 & 2 = Strength +2 (2 SP)
+        grimoire.StageMightStat(strStat);
+        grimoire.StageMightStat(strStat);
+
+        Check.Equal(5, grimoire.TotalStagedActionsCount, "5 future actions staged at 0 current SP");
+        grimoire.CommitStagedPlan();
+
+        // At 0 SP, nothing was purchased yet, and all 3 Magic + 2 Might steps are persisted in AutoSkillPlanQueue!
+        Check.Equal(false, fbPower.learned, "At 0 SP, queued spell not yet learned");
+        Check.Equal(3, magic.MagicData.AutoSkillPlanQueue.Count, "3 future Magic steps saved in MagicData.AutoSkillPlanQueue");
+        Check.Equal(2, might.MightData.AutoSkillPlanQueue.Count, "2 future Might steps saved in MightData.AutoSkillPlanQueue");
+        Check.Equal(4, TorannMagic.ClassProgression.TM_GrimoireAutoPlan.CalculateQueuedTotalCost(pawn, magic: true), "Queued Magic plan costs 4 SP total");
+
+        // 2. Verify Scribe save/load persistence of AutoSkillPlanQueue
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            string planXml = Path.Combine(f.WorkingDirectory, "grimoire_auto_plan_scribe.xml");
+            List<string> savedQ = magic.MagicData.AutoSkillPlanQueue.ToList();
+            try
+            {
+                Scribe.saver.InitSaving(planXml, "PlanScribe");
+                Scribe_Collections.Look(ref savedQ, "autoSkillPlanQueue", LookMode.Value);
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            List<string>? loadedQ = null;
+            try
+            {
+                Scribe.loader.InitLoading(planXml);
+                Scribe_Collections.Look(ref loadedQ, "autoSkillPlanQueue", LookMode.Value);
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(3, loadedQ?.Count ?? 0, "AutoSkillPlanQueue persists ordered steps across Scribe");
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+        }
+
+        // 3. Level-Up #1 (+1 SP): automatically learns Firebolt (Step 1, 1 SP) and suppresses pop-up!
+        magic.MagicData.MagicAbilityPoints++;
+        bool handled1 = TorannMagic.ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(pawn, magic: true);
+        Check.Equal(true, handled1, "Level-up #1 absorbed by active auto-plan (pop-up suppressed)");
+        Check.Equal(true, fbPower.learned && magic.MagicData.MagicAbilityPoints == 0, "Step 1 (Learn Firebolt, 1 SP) auto-purchased on Level-up #1");
+        Check.Equal(2, magic.MagicData.AutoSkillPlanQueue.Count, "2 steps remain in queue");
+
+        // 4. Level-Up #2 (+1 SP): next step costs 2 SP (Firebolt Power) — strict FIFO holds 1 SP without skipping ahead to Regen!
+        magic.MagicData.MagicAbilityPoints++;
+        bool handled2 = TorannMagic.ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(pawn, magic: true);
+        Check.Equal(true, handled2, "Level-up #2 suppressed pop-up while saving 1/2 SP toward 2-SP queued upgrade");
+        Check.Equal(0, fbPwrSkill.level, "2-SP skill waits for 2nd point");
+        Check.Equal(baseRegen, regenStat.level, "Strict FIFO did not skip ahead to spend 1 SP on later Regen step");
+        Check.Equal(1, magic.MagicData.MagicAbilityPoints, "1 SP banked toward 2-SP step");
+
+        // 5. Level-Up #3 (+1 SP -> 2 SP total): automatically buys Firebolt Power (+1, 2 SP)!
+        magic.MagicData.MagicAbilityPoints++;
+        bool handled3 = TorannMagic.ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(pawn, magic: true);
+        Check.Equal(true, handled3 && fbPwrSkill.level == 1 && magic.MagicData.MagicAbilityPoints == 0,
+            "Level-up #3 completes 2-SP Firebolt Power upgrade automatically");
+
+        // 6. Level-Up #4 (+1 SP): automatically buys Global Regen (+1, 1 SP) — completing the Magic plan!
+        magic.MagicData.MagicAbilityPoints++;
+        bool handled4 = TorannMagic.ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(pawn, magic: true);
+        Check.Equal(true, handled4 && regenStat.level == baseRegen + 1 && magic.MagicData.AutoSkillPlanQueue.Count == 0,
+            "Level-up #4 completes final planned Magic upgrade and empties queue");
+
+        // 7. Level-Up #5 (+1 SP with empty queue): returns false so normal level-up notification resumes!
+        magic.MagicData.MagicAbilityPoints++;
+        bool handled5 = TorannMagic.ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(pawn, magic: true);
+        Check.Equal(false, handled5, "Once auto-plan finishes, subsequent level-up resumes normal notification");
+
+        // 8. Live CompAbilityUserMight.LevelUp() integration test + Respec clears remaining plan queue!
+        might.LevelUp(hideNotification: true);
+        Check.Equal(baseStr + 1, strStat.level, "CompAbilityUserMight.LevelUp() auto-applies Might plan step #1");
+        Check.Equal(1, might.MightData.AutoSkillPlanQueue.Count, "1 Might step still queued before Respec");
+        Check.Equal(true, TorannMagic.ClassProgression.TM_SkillPointRespec.TryRespec(pawn, magic: false, out int mightRefund) && mightRefund >= 1,
+            "Might Respec refunds auto-spent point");
+        Check.Equal(0, might.MightData.AutoSkillPlanQueue.Count, "Respec clears remaining AutoSkillPlanQueue so refunded SP stay unspent");
+
+        // 9. Verify 8-Language Localization Parity for all new Automation & Planner keys!
+        string repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "RWoM"));
+        if (!Directory.Exists(Path.Combine(repoRoot, "v1.7")))
+            repoRoot = @"D:\golang\RWoM\RWoM";
+
+        string[] langs = ["English", "Russian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian", "Ukrainian"];
+        string[] aetherAutoKeys =
+        [
+            "TM_AetherAuto_Btn", "TM_AetherAuto_Title", "TM_AetherAuto_SafePresetsBtn", "TM_AetherAuto_DisableAllBtn",
+            "TM_AetherPump_StandbyImpurity", "TM_AetherPump_StandbyReserve", "TM_AetherPump_OutCapSlider",
+            "TM_AetherOutlet_PausedDensity", "TM_AetherOutlet_RhoCapSlider",
+            "TM_ManaCrucible_EcoBtn", "TM_ManaCrucible_EcoToggle", "TM_ManaCrucible_PausedImpurity",
+            "TM_ManaCrucible_PausedDensity", "TM_ManaCrucible_WaitingCrafter"
+        ];
+        string[] plannerKeys = ["TM_Grimoire_PlanModeTip", "TM_Grimoire_PlanClearSaved", "TM_Grimoire_QueuedSpShort"];
+
+        foreach (string lang in langs)
+        {
+            XDocument aDoc = XDocument.Load(Path.Combine(repoRoot, "v1.7", "Languages", lang, "Keyed", "TM_AetherFlow.xml"));
+            var aMap = aDoc.Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string k in aetherAutoKeys)
+                Check.Equal(true, aMap.TryGetValue(k, out string? v) && !string.IsNullOrWhiteSpace(v), $"{lang} TM_AetherFlow.xml has <{k}>");
+
+            XDocument uDoc = XDocument.Load(Path.Combine(repoRoot, "v1.7", "Languages", lang, "Keyed", "TM_MegaUpdateUX.xml"));
+            var uMap = uDoc.Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string k in plannerKeys)
+                Check.Equal(true, uMap.TryGetValue(k, out string? v) && !string.IsNullOrWhiteSpace(v), $"{lang} TM_MegaUpdateUX.xml has <{k}>");
         }
     }
 }

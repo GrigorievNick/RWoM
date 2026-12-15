@@ -143,4 +143,49 @@
   <TM_AetherFront_MovingTag>一時的</TM_AetherFront_MovingTag>
   <TM_AetherWorld_EssenceReadout>含有エッセンス: {0}（{1}%）— {2}</TM_AetherWorld_EssenceReadout>
   <TM_AetherWorld_PureEssence>含有エッセンス: 純粋マナ（清浄）</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>自動制御</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — 自動制御しきい値</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>このエーテル装置のしきい値・自動制御設定をコピーします。</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>コピーしたしきい値・自動制御設定をこの装置に貼り付けます。</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>安全プリセット (200% / 20%)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>全制限を解除</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>待機 / 自動一時停止</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>稼働中</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>周辺センサー — 密度: {0}% · 不純物: {1}%</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>不純物排気の開始/停止しきい値（待機時電力10%）、吸気側の最低マナ残量、排気側の最大密度制限を設定します。</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>待機中 (電力10%): 不純物 {0}% &lt; 作動値 {1}%</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>待機中 (電力10%): 室内マナ最低残量 {0}% を維持</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>待機中 (電力10%): 出力先が上限 {0}% に到達</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>待機中 (電力10%): 接続先タンク・排出口が満杯</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>不純物スクラバー自動センサー（待機時消費電力10%）</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>不純物が開始しきい値に達すると稼働し、浄化完了後は10%の省電力待機に移行します。</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>排気を開始する不純物濃度: &gt;= {0}%</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>省電力待機に戻る不純物濃度: &lt;= {0}%</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>吸気側の純粋マナ最低残量: オフ (0%)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>純粋マナをこれ以下に吸い出さない: {0}% ({1}%で再開)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>出力側の最大純粋マナ密度を制限する</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>魔力過負荷 (215%) を引き起こす前に加圧を自動停止します。</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>出力停止密度: {0}% (&lt;= {1}%で再開)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>この排出口が放出する室内マナ密度および不純物濃度の上限を設定します。</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>圧力制限中: 室内 &gt;= {0}% (&lt;= {1}%で再開)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>濃度制限中: 室内 &gt;= {0}% (&lt;= {1}%で再開)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>室内の純粋マナ密度上限（魔力過負荷防止）</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>部屋が目標密度に達すると純粋マナの放出を自動停止します。</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>室内マナ密度上限: {0}% (&lt;= {1}%で再開)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>放出する不純物濃度の上限を有効化</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>屋外の排気口ではオフのままにします。室内を一定濃度に保つ場合のみオンにしてください。</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>室内不純物濃度上限: {0}% (&lt;= {1}%で再開)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>エコ: 作業中のみ</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>エコモード：範囲内の作業台で作業中のみ結晶を消費</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>範囲内の作業台で誰も制作していない間は、結晶燃料の消費と排気放出を完全に凍結します。</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>工房内の瘴気蓄積・マナ密度に対する安全自動停止しきい値と、作業連動エコモードを設定します。</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>自動停止中 (瘴気 &gt;= {0}%, &lt;= {1}%で再開) · 燃料残: {2}日</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>自動停止中 (密度 &gt;= {0}%, &lt;= {1}%で再開) · 燃料残: {2}日</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>職人待機中 ({0}, +{1}%準備完了) · 燃料保持: {2}日</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>有害な瘴気が蓄積した際に自動一時停止</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>野生エーテル・死霊瘴気・虚空霧が上限に達すると結晶消費を停止し、5%換気されると自動再開します。</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>燃焼を停止する瘴気濃度: &gt;= {0}% (&lt;= {1}%で再開)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>室内のエーテル密度過多で自動一時停止</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>魔力過負荷 (215%) に達する前に燃焼を自動停止します。</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>燃焼を停止する密度: &gt;= {0}% (&lt;= {1}%で再開)</TM_ManaCrucible_RhoCutoffSlider>
 </LanguageData>

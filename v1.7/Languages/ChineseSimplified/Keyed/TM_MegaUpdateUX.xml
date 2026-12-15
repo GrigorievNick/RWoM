@@ -81,4 +81,7 @@
   <TM_Hotkey_ClearTip>清除绑定</TM_Hotkey_ClearTip>
   <TM_Hotkey_ResetTip>恢复默认键位</TM_Hotkey_ResetTip>
   <TM_CycleAetherSubModeHotkeyDesc>在流量与浓度、杂质瘴气、渗透与管道三种魔力流图层模式间循环切换（若图层未开启则直接开启）。</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>预先规划技能点升级队列（即使当前为0点也可规划）。点击应用会立即消耗现有技能点并保存后续队列——殖民者升级时将按顺序自动加点，不再弹出烦人的未分配点数提示。</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>清空计划</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>已规划</TM_Grimoire_QueuedSpShort>
 </LanguageData>

@@ -840,7 +840,8 @@ namespace TorannMagic
                 if (this.MightUserLevel < (this.customClass?.maxFighterLevel ?? 200))
                 {
                     this.MightUserLevel++;
-                    bool flag = !hideNotification;
+                    bool autoHandled = ClassProgression.TM_GrimoireAutoPlan.OnPawnLeveledUp(this.Pawn, magic: false);
+                    bool flag = !hideNotification && !autoHandled;
                     if (flag)
                     {
                         

@@ -19,6 +19,8 @@ namespace TorannMagic
         public bool initialized = false;
         private Faction affiliation = null;
         private int ticksAffiliation = 0;
+        private List<string> autoSkillPlanQueue = new List<string>();
+        public List<string> AutoSkillPlanQueue => this.autoSkillPlanQueue ??= new List<string>();
         //public ThingOwner<ThingWithComps> equipmentContainer = new ThingOwner<ThingWithComps>();
 
 
@@ -2529,6 +2531,7 @@ namespace TorannMagic
             SaveDietSerializer.LookBuiltinSkills(ref this.mightPowerSkill_PoisonFlask, "mightPowerSkill_PoisonFlask");
             SaveDietSerializer.LookBuiltinSkills(ref this.mightPowerSkill_Elixir, "mightPowerSkill_Elixir");
             SaveDietSerializer.LookBuiltinSkills(ref this.mightPowerSkill_SoothingBalm, "mightPowerSkill_SoothingBalm");
+            Scribe_Collections.Look<string>(ref this.autoSkillPlanQueue, "autoSkillPlanQueue", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && this.mightPowerSkill_Custom != null)
             {
                 Dictionary<string, int> indices = new Dictionary<string, int>();
@@ -2552,6 +2555,7 @@ namespace TorannMagic
             }
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                this.autoSkillPlanQueue ??= new List<string>();
                 RestoreMissingRecords();
                 this.allMightPowerSkills = null;
                 this.allMightPowersList = null;
