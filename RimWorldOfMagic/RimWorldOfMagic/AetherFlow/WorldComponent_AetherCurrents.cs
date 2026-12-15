@@ -114,11 +114,101 @@ namespace TorannMagic.AetherFlow
         {
             base.FinalizeInit(fromLoad);
             EnsureBelts();
+            int now = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
             if (!fromLoad && activeFronts.Count == 0)
             {
-                SeedInitialFronts(Find.TickManager?.TicksGame ?? 0);
+                SeedInitialFronts(now);
+            }
+            else
+            {
+                PurgeAndRefillPlayableFronts(now);
             }
             presentationVersion++;
+        }
+
+        public bool TryGetPlayableCap(out Vector3 capCenter, out float capAngleDeg)
+        {
+            PlanetLayer surface = world?.grid?.Surface;
+            if (surface != null && surface.ViewAngle > 0.5f && surface.ViewCenter.sqrMagnitude > 0.25f)
+            {
+                capCenter = surface.ViewCenter.normalized;
+                capAngleDeg = Mathf.Clamp(surface.ViewAngle, 4f, 180f);
+                return capAngleDeg < 179.5f;
+            }
+
+            if (world?.grid != null && world.grid.SurfaceViewAngle > 0.5f && world.grid.SurfaceViewCenter.sqrMagnitude > 0.25f)
+            {
+                capCenter = world.grid.SurfaceViewCenter.normalized;
+                capAngleDeg = Mathf.Clamp(world.grid.SurfaceViewAngle, 4f, 180f);
+                return capAngleDeg < 179.5f;
+            }
+
+            if (world?.info != null && world.info.planetCoverage > 0.01f && world.info.planetCoverage < 0.999f)
+            {
+                capAngleDeg = Mathf.Clamp(world.info.planetCoverage * 180f, 4f, 180f);
+                float tilt = capAngleDeg > 45f ? Mathf.Max(90f - capAngleDeg, 0f) : 45f;
+                capCenter = (Quaternion.AngleAxis(tilt, Vector3.right) * Vector3.back).normalized;
+                return capAngleDeg < 179.5f;
+            }
+
+            capCenter = Vector3.back;
+            capAngleDeg = 180f;
+            return false;
+        }
+
+        public bool IsDirectionInPlayableWorld(Vector3 unitDir, float marginDeg = 0.75f)
+        {
+            if (unitDir.sqrMagnitude < 1e-5f) return false;
+            if (!TryGetPlayableCap(out Vector3 capCenter, out float capAngleDeg))
+                return true;
+            return Vector3.Angle(capCenter, unitDir.normalized) <= (capAngleDeg + marginDeg);
+        }
+
+        public int GetTargetActiveFrontCount()
+        {
+            if (!TryGetPlayableCap(out _, out float capAngleDeg))
+                return TargetActiveFronts;
+            if (capAngleDeg < 22f) return 4;   // 5% tiny dev world
+            if (capAngleDeg <= 65f) return 6;  // 30% standard world (all 6 strictly on playable continent!)
+            if (capAngleDeg <= 115f) return 8; // 50% world
+            return TargetActiveFronts;
+        }
+
+        public int PurgeAndRefillPlayableFronts(int now)
+        {
+            EnsureBelts();
+            activeFronts ??= new List<AetherFrontSystem>();
+            bool hasCap = TryGetPlayableCap(out _, out float capAngleDeg);
+            float maxAllowedRadiusRad = hasCap
+                ? Mathf.Clamp(capAngleDeg * Mathf.Deg2Rad * 0.36f, 0.055f, 0.32f)
+                : 0.36f;
+
+            int purged = 0;
+            for (int i = activeFronts.Count - 1; i >= 0; i--)
+            {
+                var f = activeFronts[i];
+                if (f == null
+                    || (f.ExpiryTick > 0 && now >= f.ExpiryTick)
+                    || !IsDirectionInPlayableWorld(f.CenterDir, marginDeg: 0.75f))
+                {
+                    activeFronts.RemoveAt(i);
+                    purged++;
+                    continue;
+                }
+                if (hasCap && f.RadiusRad > maxAllowedRadiusRad)
+                    f.RadiusRad = maxAllowedRadiusRad;
+            }
+
+            int targetCount = GetTargetActiveFrontCount();
+            int salt = 0;
+            while (activeFronts.Count < targetCount && salt < 16)
+            {
+                SpawnRandomFront(now, activeFronts.Count + (salt++) * 13);
+            }
+
+            if (purged > 0)
+                presentationVersion++;
+            return purged;
         }
 
         public override void WorldComponentTick()
@@ -126,7 +216,7 @@ namespace TorannMagic.AetherFlow
             if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow)
                 return;
 
-            int now = Find.TickManager?.TicksGame ?? 0;
+            int now = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
             if (lastSteppedTick >= 0 && now - lastSteppedTick < StepIntervalTicks)
                 return;
 
@@ -149,6 +239,14 @@ namespace TorannMagic.AetherFlow
                     continue;
                 }
                 f.CenterDir = f.DirectionAtOffsetTicks(elapsedTicks);
+
+                // Retire fronts as soon as they exit the generated playable world map so they never wander in the dark void!
+                if (!IsDirectionInPlayableWorld(f.CenterDir, marginDeg: 1.25f))
+                {
+                    activeFronts.RemoveAt(i);
+                    continue;
+                }
+
                 // Gently steer drift axis toward local leyline stream so fronts ride the planetary currents!
                 Vector3 leyVel = EvaluateBaseLeylineVelocity(f.CenterDir, out _);
                 if (leyVel.sqrMagnitude > 1e-5f)
@@ -159,9 +257,11 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            if (activeFronts.Count < TargetActiveFronts)
+            int targetCount = GetTargetActiveFrontCount();
+            int spawnGuard = 0;
+            while (activeFronts.Count < targetCount && spawnGuard++ < 16)
             {
-                SpawnRandomFront(now, activeFronts.Count);
+                SpawnRandomFront(now, activeFronts.Count + spawnGuard * 17);
             }
 
             presentationVersion++;
@@ -178,7 +278,7 @@ namespace TorannMagic.AetherFlow
             Vector3 axis = Vector3.Cross(dir, leyVel.sqrMagnitude > 1e-5f ? leyVel.normalized : Vector3.right);
             if (axis.sqrMagnitude < 1e-5f) axis = Vector3.up;
 
-            int now = Find.TickManager?.TicksGame ?? 0;
+            int now = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
             activeFronts.Add(new AetherFrontSystem
             {
                 Id = nextFrontId++,
@@ -241,7 +341,7 @@ namespace TorannMagic.AetherFlow
             int domImpSlot = -1;
             float domImpStr = 0f;
 
-            int now = (Find.TickManager?.TicksGame ?? 0) + ticksAhead;
+            int now = (Verse.Current.Game?.tickManager?.TicksGame ?? 0) + ticksAhead;
             if (activeFronts != null)
             {
                 for (int i = 0; i < activeFronts.Count; i++)
@@ -467,10 +567,11 @@ namespace TorannMagic.AetherFlow
         private void SeedInitialFronts(int now)
         {
             int seed = (cachedBeltSeed ^ 0x2F91C3) + now;
+            int targetCount = GetTargetActiveFrontCount();
             Rand.PushState(seed);
             try
             {
-                for (int i = 0; i < TargetActiveFronts; i++)
+                for (int i = 0; i < targetCount; i++)
                 {
                     SpawnRandomFront(now, i);
                 }
@@ -481,34 +582,160 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        private static Vector3 SampleUniformSphericalCap(Vector3 capCenter, float maxAngleDeg)
+        {
+            if (maxAngleDeg >= 179.5f)
+            {
+                Vector3 full = Rand.UnitVector3;
+                return full.sqrMagnitude > 0.25f ? full.normalized : Vector3.forward;
+            }
+
+            float cosMax = Mathf.Cos(Mathf.Clamp(maxAngleDeg, 1f, 179.5f) * Mathf.Deg2Rad);
+            float cosTheta = Mathf.Lerp(cosMax, 1f, Rand.Value);
+            float sinTheta = Mathf.Sqrt(Mathf.Max(0f, 1f - cosTheta * cosTheta));
+            float phi = Rand.Value * Mathf.PI * 2f;
+
+            Vector3 refAxis = Mathf.Abs(Vector3.Dot(capCenter, Vector3.up)) < 0.9f ? Vector3.up : Vector3.right;
+            Vector3 u = Vector3.Cross(capCenter, refAxis).normalized;
+            Vector3 v = Vector3.Cross(capCenter, u).normalized;
+            return (capCenter * cosTheta + (u * Mathf.Cos(phi) + v * Mathf.Sin(phi)) * sinTheta).normalized;
+        }
+
+        private Vector3 PickPlayableFrontSpawnDirection(bool hasCap, Vector3 capCenter, float capAngleDeg, float speedRadPerHour)
+        {
+            PlanetLayer surface = world?.grid?.Surface;
+            int tileCount = surface != null ? surface.TilesCount : 0;
+            float maxSpawnAngleDeg = hasCap ? Mathf.Max(2.5f, capAngleDeg * 0.85f) : 180f;
+
+            Vector3 bestDir = hasCap ? capCenter : Vector3.forward;
+            float bestScore = float.NegativeInfinity;
+
+            for (int c = 0; c < 12; c++)
+            {
+                Vector3 cand;
+                bool isLand = false;
+                if (tileCount > 0)
+                {
+                    int tid = Rand.Range(0, tileCount);
+                    PlanetTile pt = surface.PlanetTileForID(tid);
+                    try
+                    {
+                        Tile wsTile = world.grid[pt];
+                        string bn = wsTile?.PrimaryBiome?.defName;
+                        isLand = !string.IsNullOrEmpty(bn) && bn != "Ocean" && bn != "Lake";
+                    }
+                    catch
+                    {
+                    }
+                    cand = world.grid.GetTileCenter(pt);
+                    cand = cand.sqrMagnitude > 1e-4f ? cand.normalized : capCenter;
+                    if (hasCap)
+                    {
+                        float ang = Vector3.Angle(capCenter, cand);
+                        if (ang > maxSpawnAngleDeg && ang > 1e-3f)
+                            cand = Vector3.Slerp(capCenter, cand, maxSpawnAngleDeg / ang).normalized;
+                    }
+                }
+                else
+                {
+                    cand = SampleUniformSphericalCap(capCenter, maxSpawnAngleDeg);
+                }
+
+                // Prefer inhabited land & upwind/interior positions whose +24h trajectory stays deep inside the playable map
+                // AND maintains clean angular separation from already-active fronts!
+                Vector3 leyVel = EvaluateBaseLeylineVelocity(cand, out _);
+                Vector3 axis = Vector3.Cross(cand, leyVel.sqrMagnitude > 1e-5f ? leyVel.normalized : Vector3.up);
+                Vector3 dir24h = axis.sqrMagnitude > 1e-5f
+                    ? (Quaternion.AngleAxis((speedRadPerHour * 24f) * Mathf.Rad2Deg, axis.normalized) * cand).normalized
+                    : cand;
+
+                float score = isLand ? 0.95f : 0f;
+                if (hasCap)
+                {
+                    float futureAngle = Vector3.Angle(capCenter, dir24h);
+                    // Strong bonus if +24h position is still well within playable map
+                    score += (capAngleDeg - futureAngle) * 0.045f;
+                }
+
+                if (activeFronts != null && activeFronts.Count > 0)
+                {
+                    float minSepRad = Mathf.PI;
+                    for (int i = 0; i < activeFronts.Count; i++)
+                    {
+                        var existing = activeFronts[i];
+                        if (existing == null) continue;
+                        float sep = Mathf.Acos(Mathf.Clamp(Vector3.Dot(cand, existing.CenterDir), -1f, 1f));
+                        if (sep < minSepRad) minSepRad = sep;
+                    }
+                    score += Mathf.Min(minSepRad, 0.75f) * 2.2f;
+                }
+
+                score += Rand.Range(-0.08f, 0.08f);
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestDir = cand;
+                }
+            }
+
+            return bestDir.sqrMagnitude > 0.25f ? bestDir.normalized : capCenter;
+        }
+
         private void SpawnRandomFront(int now, int salt)
         {
             EnsureBelts();
             Rand.PushState((cachedBeltSeed ^ (now * 31)) + salt * 7919 + nextFrontId);
             try
             {
-                Vector3 dir = Rand.UnitVector3;
-                if (dir.sqrMagnitude < 0.5f) dir = Vector3.forward;
-                dir.Normalize();
+                bool hasCap = TryGetPlayableCap(out Vector3 capCenter, out float capAngleDeg);
+                float angularSpeed = Rand.Range(0.010f, 0.021f);
+                if (hasCap && capAngleDeg < 60f)
+                {
+                    // Slightly steadier regional drift so storms & surges spend multiple days crossing a 30% continent
+                    angularSpeed *= Mathf.Clamp(capAngleDeg / 65f, 0.35f, 0.88f);
+                }
+
+                Vector3 dir = PickPlayableFrontSpawnDirection(hasCap, capCenter, capAngleDeg, angularSpeed);
 
                 Vector3 leyVel = EvaluateBaseLeylineVelocity(dir, out _);
                 Vector3 axis = Vector3.Cross(dir, leyVel.sqrMagnitude > 1e-5f ? leyVel.normalized : Vector3.up);
                 if (axis.sqrMagnitude < 1e-5f) axis = Vector3.right;
 
+                int stormCount = 0, surgeCount = 0, drainCount = 0;
+                if (activeFronts != null)
+                {
+                    for (int i = 0; i < activeFronts.Count; i++)
+                    {
+                        var af = activeFronts[i];
+                        if (af == null) continue;
+                        if (af.Kind == AetherFrontKind.Storm) stormCount++;
+                        else if (af.Kind == AetherFrontKind.Surge) surgeCount++;
+                        else if (af.Kind == AetherFrontKind.Drain) drainCount++;
+                    }
+                }
+
                 float roll = Rand.Value;
                 AetherFrontKind kind;
                 int impSlot = -1;
                 float impStr = 0f;
-                if (roll < 0.36f)
+
+                // Guarantee at least one active Arcane Cyclone (Storm) on the playable map once >= 2 fronts exist
+                if (stormCount == 0 && activeFronts != null && activeFronts.Count >= 2)
+                {
+                    kind = AetherFrontKind.Storm;
+                    impSlot = TMAetherImpurityRegistry.SlotWildSurge;
+                    impStr = 0.70f;
+                }
+                else if (roll < 0.34f && surgeCount < 3)
                 {
                     kind = AetherFrontKind.Surge;
                     if (Rand.Chance(0.45f)) { impSlot = TMAetherImpurityRegistry.SlotAnimaGrace; impStr = 0.45f; }
                 }
-                else if (roll < 0.66f)
+                else if (roll < 0.62f && drainCount < 2)
                 {
                     kind = AetherFrontKind.Drain;
                 }
-                else if (roll < 0.85f)
+                else if (roll < 0.84f)
                 {
                     kind = AetherFrontKind.Storm;
                     impSlot = TMAetherImpurityRegistry.SlotWildSurge;
@@ -521,14 +748,23 @@ namespace TorannMagic.AetherFlow
                     impStr = 0.60f;
                 }
 
+                float minRadius = 0.20f;
+                float maxRadius = 0.34f;
+                if (hasCap)
+                {
+                    float capRad = capAngleDeg * Mathf.Deg2Rad;
+                    minRadius = Mathf.Clamp(capRad * 0.19f, 0.045f, 0.19f);
+                    maxRadius = Mathf.Clamp(capRad * 0.31f, 0.070f, 0.30f);
+                }
+
                 activeFronts.Add(new AetherFrontSystem
                 {
                     Id = nextFrontId++,
                     Kind = kind,
                     CenterDir = dir,
                     DriftAxis = axis.normalized,
-                    AngularSpeedRadPerHour = Rand.Range(0.011f, 0.024f),
-                    RadiusRad = Rand.Range(0.20f, 0.34f),
+                    AngularSpeedRadPerHour = angularSpeed,
+                    RadiusRad = Rand.Range(minRadius, maxRadius),
                     Intensity = Rand.Range(0.48f, 0.92f),
                     ImpuritySlot = impSlot,
                     ImpurityStrength = impStr,

@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.91",
+      "version": "1.7.2.92",
       "updatedDate": "2026-12-15",
       "changelog": [
+        {
+          "version": "1.7.2.92",
+          "date": "2026-12-15",
+          "note": "Constrain planetary Aether Cyclones, Fronts, markers & 3D globe streamlines strictly to the generated playable WorldGrid surface (5%/30%/50% planetCoverage), prioritize inhabited landmass trajectories, and auto-migrate out-of-bounds fronts in existing saves"
+        },
         {
           "version": "1.7.2.91",
           "date": "2026-12-15",
@@ -64,11 +69,6 @@
           "version": "1.7.2.81",
           "date": "2026-12-14",
           "note": "Add in-game version banner and Steam Workshop update notifications (Mod Options, Main Menu, quiet Alert) across 8 languages, enable Weather Mage in Classic mode and Give trait, fix Sovereign Tier III magical implant stockpile techLevel and legacy filters, and exclude Monk Ch'i meditation from Hard Mode Magical Healing Fatigue."
-        },
-        {
-          "version": "1.7.2.80",
-          "date": "2026-12-14",
-          "note": "Fix Extinguish autocast fire targeting, Weather Mage Sovereign Sky cold-cache temperature recursion, Troubadour WarriorMage stamina gate and Mage's Ballad mana restore, Spirit aspect ability and GotoWander job admission, and Kure indoor structure/supply spawning."
         }
       ]
     },

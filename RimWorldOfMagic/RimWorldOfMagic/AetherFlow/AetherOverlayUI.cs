@@ -227,11 +227,26 @@ namespace TorannMagic.AetherFlow
             return Vector3.Slerp(leader, follower, maxAngleRad / ang).normalized;
         }
 
-        private Vector3 SampleVisibleGlobeDirection(Camera cam, Vector3 sphereOrigin, float sphereRadius, Vector3 camDir)
+        private bool IsOnGeneratedLayer(Vector3 unitDir, float extraDeg = 0f)
+        {
+            if (planetLayer == null || planetLayer.ViewAngle >= 179.5f || planetLayer.ViewCenter.sqrMagnitude < 0.25f)
+                return true;
+            return Vector3.Angle(planetLayer.ViewCenter.normalized, unitDir) <= (planetLayer.ViewAngle + extraDeg);
+        }
+
+        private float ComputeLayerBorderFade(Vector3 unitDir)
+        {
+            if (planetLayer == null || planetLayer.ViewAngle >= 179.5f || planetLayer.ViewCenter.sqrMagnitude < 0.25f)
+                return 1f;
+            float ang = Vector3.Angle(planetLayer.ViewCenter.normalized, unitDir);
+            return Mathf.Clamp01((planetLayer.ViewAngle + 0.35f - ang) / 2.2f);
+        }
+
+        private bool TrySampleVisibleGlobeDirection(Camera cam, Vector3 sphereOrigin, float sphereRadius, Vector3 camDir, out Vector3 dir)
         {
             const int cols = 10;
             const int rows = 8;
-            for (int attempt = 0; attempt < 3; attempt++)
+            for (int attempt = 0; attempt < 5; attempt++)
             {
                 int bucket = (viewportCursor++) % (cols * rows);
                 float u = ((bucket % cols) + NextFloat()) / cols;
@@ -247,12 +262,43 @@ namespace TorannMagic.AetherFlow
                     if (t > 0f)
                     {
                         Vector3 hit = ray.origin + ray.direction * t;
-                        return (hit - sphereOrigin).normalized;
+                        Vector3 hitDir = (hit - sphereOrigin).normalized;
+                        if (IsOnGeneratedLayer(hitDir, extraDeg: -0.45f))
+                        {
+                            dir = hitDir;
+                            return true;
+                        }
                     }
                 }
             }
-            Vector3 rnd = RandomUnitVector();
-            return Vector3.Dot(rnd, camDir) < 0f ? -rnd : rnd;
+
+            // Fallback: pick directly from generated tiles on this PlanetLayer that face the camera!
+            int totalTiles = planetLayer != null ? planetLayer.TilesCount : 0;
+            WorldGrid grid = Find.WorldGrid;
+            if (totalTiles > 0 && grid != null)
+            {
+                for (int attempt = 0; attempt < 6; attempt++)
+                {
+                    int tid = Mathf.Clamp((int)(NextFloat() * totalTiles), 0, totalTiles - 1);
+                    Vector3 tileDir = grid.GetTileCenter(planetLayer.PlanetTileForID(tid));
+                    if (tileDir.sqrMagnitude < 1e-4f) continue;
+                    tileDir.Normalize();
+                    if (Vector3.Dot(tileDir, camDir) > 0.06f)
+                    {
+                        dir = tileDir;
+                        return true;
+                    }
+                }
+            }
+            else if (planetLayer == null || planetLayer.ViewAngle >= 179.5f)
+            {
+                Vector3 rnd = RandomUnitVector();
+                dir = Vector3.Dot(rnd, camDir) < 0f ? -rnd : rnd;
+                return true;
+            }
+
+            dir = Vector3.back;
+            return false;
         }
 
         private void DrawGlobeStreamlines(WorldComponent_AetherCurrents comp, int ticksAhead)
@@ -316,7 +362,7 @@ namespace TorannMagic.AetherFlow
                     bool outOfView = false;
                     if (p.Active)
                     {
-                        if (Vector3.Dot(p.Dir0, camDir) < 0.05f)
+                        if (Vector3.Dot(p.Dir0, camDir) < 0.05f || !IsOnGeneratedLayer(p.Dir0, extraDeg: 0.35f))
                         {
                             outOfView = true;
                         }
@@ -330,7 +376,12 @@ namespace TorannMagic.AetherFlow
 
                     if (!p.Active || p.Age >= p.MaxAge || outOfView)
                     {
-                        Vector3 startDir = SampleVisibleGlobeDirection(cam, origin, surfR, camDir);
+                        bool wasActive = p.Active;
+                        if (!TrySampleVisibleGlobeDirection(cam, origin, surfR, camDir, out Vector3 startDir))
+                        {
+                            p.Active = false;
+                            continue;
+                        }
                         WorldAetherSample initS = comp.SampleDirection(startDir, ticksAhead);
                         Vector3 tang = Vector3.ProjectOnPlane(initS.SphereTangent3D, startDir);
                         Vector3 backStep = tang.sqrMagnitude > 1e-6f
@@ -344,7 +395,7 @@ namespace TorannMagic.AetherFlow
                         p.Dir4 = (startDir - backStep * 4f).normalized;
                         p.Dir5 = (startDir - backStep * 5f).normalized;
                         p.MaxAge = 2.4f + NextFloat() * 2.0f;
-                        p.Age = !p.Active ? NextFloat() * (p.MaxAge * 0.85f) : 0.02f;
+                        p.Age = !wasActive ? NextFloat() * (p.MaxAge * 0.85f) : 0.02f;
                         p.Active = true;
                     }
 
@@ -377,10 +428,11 @@ namespace TorannMagic.AetherFlow
             for (int i = 0; i < GlobeStreamCount; i++)
             {
                 ref readonly GlobeParticle p = ref globeParticles[i];
-                if (!p.Active || Vector3.Dot(p.Dir0, camDir) < 0.05f) continue;
+                if (!p.Active || Vector3.Dot(p.Dir0, camDir) < 0.05f || !IsOnGeneratedLayer(p.Dir0, extraDeg: 0.35f)) continue;
                 if ((p.Dir0 - p.Dir5).sqrMagnitude < 1e-6f) continue;
 
-                float fade = Mathf.Sin(Mathf.Clamp01(p.Age / p.MaxAge) * Mathf.PI);
+                float lifeFade = Mathf.Sin(Mathf.Clamp01(p.Age / p.MaxAge) * Mathf.PI);
+                float fade = lifeFade * ComputeLayerBorderFade(p.Dir0);
                 if (fade < 0.08f) continue;
 
                 WorldAetherSample sample = comp.SampleDirection(p.Dir0, ticksAhead);
@@ -423,7 +475,7 @@ namespace TorannMagic.AetherFlow
                     Vector3 centerPos = origin + d * r;
                     float u = n / (float)(StreamTrailNodes - 1);
                     byte phaseB = (byte)((i * 41) & 255);
-                    byte fadeB = (byte)Mathf.Clamp(Mathf.RoundToInt(fade * 255f), 0, 255);
+                    byte fadeB = (byte)Mathf.Clamp(Mathf.RoundToInt(lifeFade * ComputeLayerBorderFade(d) * 255f), 0, 255);
                     sVerts.Add(centerPos - side);
                     sVerts.Add(centerPos + side);
                     sUvs.Add(new Vector2(u, v0Uv));
@@ -1006,7 +1058,7 @@ namespace TorannMagic.AetherFlow
             float surfR = layer.Radius;
             Vector3 camOffset = cam.transform.position - origin;
             Vector3 camDir = camOffset.sqrMagnitude > 1e-4f ? camOffset.normalized : Vector3.back;
-            int now = (Find.TickManager?.TicksGame ?? 0) + leadTicks;
+            int now = (Verse.Current.Game?.tickManager?.TicksGame ?? 0) + leadTicks;
 
             GameFont prevFont = Text.Font;
             TextAnchor prevAnchor = Text.Anchor;
@@ -1022,8 +1074,12 @@ namespace TorannMagic.AetherFlow
                 if (f.ExpiryTick > 0 && now >= f.ExpiryTick) continue;
 
                 Vector3 fDir = f.DirectionAtOffsetTicks(leadTicks);
-                // Front-hemisphere visibility gate (avoid horizon clutter & back-of-globe bleed)
+                // Front-hemisphere & playable-continent visibility gate (never draw floating badges in the ungenerated dark void!)
                 if (Vector3.Dot(fDir, camDir) < 0.20f) continue;
+                if (!wc.IsDirectionInPlayableWorld(fDir, marginDeg: 0.5f)) continue;
+                if (layer.ViewAngle < 179.5f && layer.ViewCenter.sqrMagnitude > 0.25f
+                    && Vector3.Angle(layer.ViewCenter.normalized, fDir) > (layer.ViewAngle + 0.5f))
+                    continue;
 
                 Vector3 vp = cam.WorldToViewportPoint(origin + fDir * (surfR * 1.008f));
                 if (vp.z <= 0f || vp.x < 0.03f || vp.x > 0.97f || vp.y < 0.06f || vp.y > 0.95f)

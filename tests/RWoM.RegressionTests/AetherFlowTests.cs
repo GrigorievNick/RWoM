@@ -34,6 +34,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity", ColorblindPaletteMonotonicLuminanceOkabeItoScribeAnd8LanguageParity);
         yield return new("AetherFlow.PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode", PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode);
         yield return new("AetherFlow.GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec", GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec);
+        yield return new("AetherFlow.PartialPlanetCoverageFrontsStayOnPlayableMapAndMigrateLegacySaves", PartialPlanetCoverageFrontsStayOnPlayableMapAndMigrateLegacySaves);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -2108,5 +2109,77 @@ internal static class AetherFlowTests
             foreach (string k in plannerKeys)
                 Check.Equal(true, uMap.TryGetValue(k, out string? v) && !string.IsNullOrWhiteSpace(v), $"{lang} TM_MegaUpdateUX.xml has <{k}>");
         }
+    }
+
+    private static void PartialPlanetCoverageFrontsStayOnPlayableMapAndMigrateLegacySaves(RuntimeFixture f)
+    {
+        // 1. Standard 30% planetCoverage world (54 deg spherical cap)
+        var world30 = (World)RuntimeHelpers.GetUninitializedObject(typeof(World));
+        world30.info = new WorldInfo { seedString = "partial-30-seed", planetCoverage = 0.30f };
+        var wc30 = new WorldComponent_AetherCurrents(world30);
+        Check.Equal(true, wc30.TryGetPlayableCap(out Vector3 capCenter30, out float capAngle30),
+            "30% planetCoverage resolves partial playable spherical cap");
+        Check.Equal(true, Mathf.Abs(capAngle30 - 54f) < 0.01f, $"30% planetCoverage cap half-angle is 54 deg: actual {capAngle30}");
+
+        wc30.FinalizeInit(fromLoad: false);
+        Check.Equal(6, wc30.ActiveFronts.Count, "30% world seeds 6 active weather fronts");
+        Check.Equal(true, wc30.ActiveFronts.Any(fr => fr.Kind == AetherFrontKind.Storm),
+            "30% world guarantees at least one active Arcane Cyclone (Storm) on the playable map");
+        foreach (var fr in wc30.ActiveFronts)
+        {
+            Check.Equal(true, wc30.IsDirectionInPlayableWorld(fr.CenterDir, marginDeg: 0.5f),
+                $"Initial front {fr.Id} ({fr.Kind}) spawns strictly inside 30% playable map (angle={Vector3.Angle(capCenter30, fr.CenterDir):F1})");
+        }
+
+        // 2. Simulate 8 full in-game days of 10-minute steps (8 * 60000 / 600 = 800 steps):
+        // Every active front must remain inside the playable continent and >= 1 Cyclone must always be present!
+        for (int step = 1; step <= 800; step++)
+        {
+            wc30.AdvanceGlobalFronts(step * 600, 600);
+            if (step % 50 == 0)
+            {
+                Check.Equal(6, wc30.ActiveFronts.Count, $"Step {step}: playable front count remains refilled at 6");
+                Check.Equal(true, wc30.ActiveFronts.Any(fr => fr.Kind == AetherFrontKind.Storm),
+                    $"Step {step}: at least one Cyclone (Storm) remains active on the playable map");
+                foreach (var fr in wc30.ActiveFronts)
+                {
+                    Check.Equal(true, wc30.IsDirectionInPlayableWorld(fr.CenterDir, marginDeg: 1.5f),
+                        $"Step {step}: front {fr.Id} never wanders into the ungenerated 70% dark void");
+                }
+            }
+        }
+
+        // 3. Legacy Save Migration: fronts saved on the ungenerated back hemisphere (-capCenter30) are purged & replaced on load!
+        var frontListField = typeof(WorldComponent_AetherCurrents).GetField("activeFronts", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var legacyList = (List<AetherFrontSystem>)frontListField.GetValue(wc30)!;
+        legacyList.Clear();
+        for (int i = 0; i < 9; i++)
+        {
+            legacyList.Add(new AetherFrontSystem
+            {
+                Id = 900 + i,
+                Kind = AetherFrontKind.Storm,
+                CenterDir = (-capCenter30).normalized, // Opposite dark ungenerated side of the planet!
+                DriftAxis = Vector3.up,
+                AngularSpeedRadPerHour = 0.018f,
+                RadiusRad = 0.28f,
+                Intensity = 0.75f,
+                SpawnTick = 0,
+                ExpiryTick = 999999
+            });
+        }
+        wc30.FinalizeInit(fromLoad: true);
+        Check.Equal(6, wc30.ActiveFronts.Count, "Loading legacy save purges all 9 void-stranded fronts and refills 6 playable fronts");
+        Check.Equal(true, wc30.ActiveFronts.All(fr => fr.Id < 900 && wc30.IsDirectionInPlayableWorld(fr.CenterDir, marginDeg: 0.5f)),
+            "Every migrated front now sits inside the playable 30% map");
+
+        // 4. Tiny 5% dev world (9 deg cap) scales front count and radius proportionally
+        var world5 = (World)RuntimeHelpers.GetUninitializedObject(typeof(World));
+        world5.info = new WorldInfo { seedString = "dev-5-seed", planetCoverage = 0.05f };
+        var wc5 = new WorldComponent_AetherCurrents(world5);
+        wc5.FinalizeInit(fromLoad: false);
+        Check.Equal(4, wc5.ActiveFronts.Count, "5% dev world scales target front count to 4");
+        Check.Equal(true, wc5.ActiveFronts.All(fr => wc5.IsDirectionInPlayableWorld(fr.CenterDir, marginDeg: 0.5f) && fr.RadiusRad <= 0.08f),
+            "5% dev world scales front radii down proportionally and keeps all 4 inside the 9-deg cap");
     }
 }
