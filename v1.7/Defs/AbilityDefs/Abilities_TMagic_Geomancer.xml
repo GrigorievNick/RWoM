@@ -837,7 +837,7 @@ Cast time: 4.2s</description>
 		
 The core of the meteorite is always composed of valuable material.
 
-Radius: 5
+Radius: 6
 Cast time: 3.8s</description>
         <manaCost>0.90</manaCost>
 		<efficiencyReductionPercent>.05</efficiencyReductionPercent>
@@ -856,8 +856,7 @@ Cast time: 3.8s</description>
             <warmupTime>3.8</warmupTime>
             <SecondsToRecharge>450</SecondsToRecharge>
             <range>80</range>
-            <burstShotCount>2</burstShotCount>
-            <ticksBetweenBurstShots>20</ticksBetweenBurstShots>
+            <burstShotCount>1</burstShotCount>
             <soundCast>TM_Vibration</soundCast>
 			<soundCastTail>TM_VibrationLow</soundCastTail>
             <muzzleFlashScale>4</muzzleFlashScale>
@@ -870,7 +869,7 @@ Cast time: 3.8s</description>
                 <showRangeOnSelect>true</showRangeOnSelect>
                 <friendlyFire>true</friendlyFire>
                 <startsFromCaster>false</startsFromCaster>
-                <range>5</range>
+                <range>6</range>
             </TargetAoEProperties>
 			<targetParams>
 				<canTargetItems>true</canTargetItems>

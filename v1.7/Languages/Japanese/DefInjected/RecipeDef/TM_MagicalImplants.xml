@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_InstallRunicMageArm.label>ルーン魔導義手を取り付ける</TM_InstallRunicMageArm.label>
   <TM_InstallRunicMageArm.description>ルーン魔導義手を外科手術で取り付ける。</TM_InstallRunicMageArm.description>
@@ -45,4 +45,7 @@
   <TM_InstallPurifierKidney.label>浄化の腎臓を取り付ける</TM_InstallPurifierKidney.label>
   <TM_InstallPurifierKidney.description>浄化の腎臓を外科手術で取り付ける。</TM_InstallPurifierKidney.description>
   <TM_InstallPurifierKidney.jobString>浄化の腎臓を取り付けている。</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>ルーン彫刻を強化</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>既存の身体ルーンまたは秘術タトゥーを掘り直し、より熟練したゴーレマンサーの現在のルーン彫刻ランクまで引き上げます。必要マギサイトは40%のみで、失敗しても既存のルーンは失われません。</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>ルーン彫刻を強化している。</TM_UpgradeRuneCarvedPart.jobString>
 </LanguageData>

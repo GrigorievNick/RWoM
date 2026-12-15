@@ -24,6 +24,7 @@ internal static class PreReleaseUserBugfixBatchTests
         yield return new("PreReleaseBugfix.TroubadourWarriorMageStaminaLockPitchPerfectUnlockAndMagesBalladManaRestore", TroubadourWarriorMageStaminaLockPitchPerfectUnlockAndMagesBalladManaRestore);
         yield return new("PreReleaseBugfix.SpiritThreeSpiritsAspectAbilitiesAndGotoWanderAdmission", SpiritThreeSpiritsAspectAbilitiesAndGotoWanderAdmission);
         yield return new("PreReleaseBugfix.KureArchitectAndMinerSpawnAbilitiesUnderThickRockWithoutIntegrations", KureArchitectAndMinerSpawnAbilitiesUnderThickRockWithoutIntegrations);
+        yield return new("PreReleaseBugfix.FireclawNeverHitsOrSplashesCasterCell", FireclawNeverHitsOrSplashesCasterCell);
     }
 
     private static T Blank<T>() => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));
@@ -1048,6 +1049,76 @@ internal static class PreReleaseUserBugfixBatchTests
             foreach (var d in savedDesignations) DefDatabase<DesignationDef>.Add(d);
             FactionDefOf.PlayerColony = oldPlayerColony;
             modField.SetValue(null, prevMods);
+            Current.Game = oldGame;
+        }
+    }
+
+    private static void FireclawNeverHitsOrSplashesCasterCell(RuntimeFixture f)
+    {
+        EnsureHeadlessProjectileInitialized();
+        var oldGame = Current.Game;
+        try
+        {
+            var game = Blank<Game>();
+            var map = Blank<Map>();
+            map.info = new MapInfo { Size = new IntVec3(20, 1, 20) };
+            Set(game, "maps", new List<Map> { map });
+            Current.Game = game;
+
+            var (caster, _, _) = PawnWithComps(true, false);
+            var (spiritOwner, _, _) = PawnWithComps(true, false);
+
+            // Caster stands at (5, 0, 5) behind cover while leaning out to fire from origin (6, 0, 5)
+            IntVec3 casterCell = new(5, 0, 5);
+            IntVec3 leanOrigin = new(6, 0, 5);
+            Set(caster, "mapIndexOrState", (sbyte)0);
+            Set(caster, "positionInt", casterCell);
+
+            var projDef = BlankProjectileDef("Projectile_Fireclaw", typeof(Projectile_Fireclaw), flyOverhead: true, speed: 200f);
+            var claw = new Projectile_Fireclaw { def = projDef };
+            Set(claw, "launcher", caster);
+            Set(claw, "origin", leanOrigin.ToVector3Shifted());
+            Set(claw, "mapIndexOrState", (sbyte)0);
+
+            // 1. Direct strike on projectile origin cell or on caster's cover cell is completely suppressed
+            float rOrigin = 1.2f;
+            Check.Equal(false, claw.TryResolveSafeTendrilRadius(leanOrigin, map, ref rOrigin),
+                "Fireclaw never detonates on its launch origin cell (including tendrils 3..5)");
+
+            float rCover = 1.2f;
+            Check.Equal(false, claw.TryResolveSafeTendrilRadius(casterCell, map, ref rCover),
+                "Fireclaw never detonates on the caster's actual cell when leaning out of cover or stepping forward");
+
+            // 2. Step-1 strike 1 cell ahead of origin (7, 0, 5) at Versatility III (radius 1.2f) clamps to 0.4f
+            // so melee enemies on (7, 0, 5) are still hit, while blast radius never splashes backward onto (6, 0, 5)!
+            float rStep1 = 1.2f;
+            Check.Equal(true, claw.TryResolveSafeTendrilRadius(new IntVec3(7, 0, 5), map, ref rStep1),
+                "Step-1 cell ahead of caster still detonates to hit melee attackers");
+            Check.Equal(true, Mathf.Abs(rStep1 - 0.4f) < 0.001f,
+                $"Versatility III step-1 radius clamps from 1.2f to 0.4f so it cannot splash back onto origin: actual {rStep1}");
+
+            float rAdjToCasterDiag = 1.0f;
+            Check.Equal(true, claw.TryResolveSafeTendrilRadius(new IntVec3(6, 0, 6), map, ref rAdjToCasterDiag),
+                "Diagonal neighbor of caster still detonates on its own tile");
+            Check.Equal(true, Mathf.Abs(rAdjToCasterDiag - 0.4f) < 0.001f,
+                $"Diagonal neighbor radius clamps to 0.4f so it cannot splash onto caster: actual {rAdjToCasterDiag}");
+
+            // 3. Once >= 2 tiles clear of both origin and caster (e.g. (8, 0, 5)), Versatility III keeps full 1.2f width!
+            float rFar = 1.2f;
+            Check.Equal(true, claw.TryResolveSafeTendrilRadius(new IntVec3(8, 0, 5), map, ref rFar),
+                "Far tendril cell detonates normally");
+            Check.Equal(true, Mathf.Abs(rFar - 1.2f) < 0.001f,
+                $"Far tendril cell preserves full Versatility III 1.2f blast radius: actual {rFar}");
+
+            // 4. BuildCasterIgnoreList includes both physical launcher body and Spirit projected owner
+            Set(claw, "projectedOwner", spiritOwner);
+            Set(claw, "projected", true);
+            var ignored = claw.BuildCasterIgnoreList(spiritOwner);
+            Check.Equal(true, ignored != null && ignored.Contains(caster) && ignored.Contains(spiritOwner),
+                "Fireclaw Explosion ignore list protects both physical host launcher and possessing Spirit instigator");
+        }
+        finally
+        {
             Current.Game = oldGame;
         }
     }

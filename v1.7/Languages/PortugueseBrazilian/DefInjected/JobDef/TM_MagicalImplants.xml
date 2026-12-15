@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_UseArcaneImplanter.reportString>vinculando TargetB por fusão arcana.</TM_UseArcaneImplanter.reportString>
+  <TM_OverchargeArcaneImplant.reportString>infundindo o implante mágico de TargetB com um cristal de mana puro.</TM_OverchargeArcaneImplant.reportString>
 </LanguageData>

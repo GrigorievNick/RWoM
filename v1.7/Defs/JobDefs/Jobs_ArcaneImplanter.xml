@@ -8,4 +8,11 @@
     <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
   </JobDef>
 
+  <JobDef>
+    <defName>TM_OverchargeArcaneImplant</defName>
+    <driverClass>TorannMagic.Implants.JobDriver_OverchargeArcaneImplant</driverClass>
+    <reportString>infusing TargetB's magical implant with a pure mana crystal.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
 </Defs>

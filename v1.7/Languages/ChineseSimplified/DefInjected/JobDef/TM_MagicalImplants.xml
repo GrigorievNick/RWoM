@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_UseArcaneImplanter.reportString>正在通过奥术融合植入 TargetB。</TM_UseArcaneImplanter.reportString>
+  <TM_OverchargeArcaneImplant.reportString>正在用纯净魔力晶锭灌注 TargetB 的魔法植入体。</TM_OverchargeArcaneImplant.reportString>
 </LanguageData>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>de magicita</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>conducto arcano</TM_ArcaneDuct.label>
@@ -26,7 +26,7 @@
   <TM_ManaCrucible.label>crisol de maná</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Pilar acelerador compacto que consume 1 Cristal de Maná Puro al día para otorgar +300% de velocidad de trabajo a los bancos de producción en 6 celdas, emitiendo escape de Éter Salvaje. También admite los 4 cristales de impureza.</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>cristal de maná puro</TM_ManaCrystal_Pure.label>
-  <TM_ManaCrystal_Pure.description>Lingotes translúcidos de maná puro condensado. Combustible principal del Crisol de Maná (+300% velocidad por 24 h).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Pure.description>Lingotes translúcidos de maná puro condensado. Combustible principal del Crisol de Maná (+300% velocidad por 24 h) o puede infundirse directamente en un implante mágico instalado para elevar su calidad durante 7 días (+15% eficiencia y +25% bonificaciones).</TM_ManaCrystal_Pure.description>
   <TM_ManaCrystal_Necrotic.label>cristal de miasma necrótico</TM_ManaCrystal_Necrotic.label>
   <TM_ManaCrystal_Necrotic.description>Lingotes esmeralda de miasma necrótico para modo necrótico del Crisol (+350%), obuses de mortero o neutralización con Ánima.</TM_ManaCrystal_Necrotic.description>
   <TM_ManaCrystal_Wild.label>cristal de éter salvaje</TM_ManaCrystal_Wild.label>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_InstallRunicMageArm.label>встановити рунну маго-руку</TM_InstallRunicMageArm.label>
   <TM_InstallRunicMageArm.description>Хірургічно встановити рунну маго-руку.</TM_InstallRunicMageArm.description>
@@ -45,4 +45,7 @@
   <TM_InstallPurifierKidney.label>встановити очисну нирку</TM_InstallPurifierKidney.label>
   <TM_InstallPurifierKidney.description>Хірургічно встановити очисну нирку.</TM_InstallPurifierKidney.description>
   <TM_InstallPurifierKidney.jobString>Встановлює очисну нирку.</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>посилити рунне гравіювання</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>Поглибити й переналаштувати вже нанесену руну або рунне татуювання до поточного рангу сили Вирізання рун досвідченішого Големанта. Потребує лише 40% магіциту й зберігає наявну руну в разі невдачі.</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>Посилює рунне гравіювання.</TM_UpgradeRuneCarvedPart.jobString>
 </LanguageData>

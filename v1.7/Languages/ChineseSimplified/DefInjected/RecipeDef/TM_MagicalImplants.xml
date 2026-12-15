@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_InstallRunicMageArm.label>安装符文法师义肢臂</TM_InstallRunicMageArm.label>
   <TM_InstallRunicMageArm.description>通过手术安装符文法师义肢臂。</TM_InstallRunicMageArm.description>
@@ -45,4 +45,7 @@
   <TM_InstallPurifierKidney.label>安装净魔义肾</TM_InstallPurifierKidney.label>
   <TM_InstallPurifierKidney.description>通过手术安装净魔义肾。</TM_InstallPurifierKidney.description>
   <TM_InstallPurifierKidney.jobString>正在安装净魔义肾。</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>强化符文雕镌</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>加深并重新调谐已有的身体符文或奥术纹身，使其提升至更高阶魔像师当前的符文雕镌强化等级。仅需 40% 魔法原石，且手术失败时不会损毁原有符文。</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>正在强化符文雕镌。</TM_UpgradeRuneCarvedPart.jobString>
 </LanguageData>

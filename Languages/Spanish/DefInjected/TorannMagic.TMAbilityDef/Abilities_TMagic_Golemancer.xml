@@ -13,7 +13,7 @@ Los gólems pueden fabricarse en sus respectivas estaciones de trabajo una vez c
   <TM_RuneCarving.label>Grabado de runas</TM_RuneCarving.label>
   <TM_RuneCarving.description>El grabado de runas es un arte mágico que permite imbuir permanentemente un objeto con poder mágico. Desde hace mucho tiempo, este proceso se utiliza para inscribir runas en equipos y armas con el fin de otorgarles propiedades mágicas. El golemante utiliza un proceso similar, aunque más delicado, para mejorar las capacidades de las partes del cuerpo mediante runas. Aunque solo pueden mejorarse determinadas partes, se puede mejorar cualquier variante de esas partes.
 
-El grabado de runas requiere recursos adicionales en una zona de almacenamiento señalizada: 225 unidades de magicyte, 2 pociones de maná y 1 medicamento. El éxito depende de la habilidad del golemante en artesanía, arte y el uso de habilidades. También debe tener habilitado el trabajo médico, ya que el grabado de runas es una operación médica. El procedimiento nunca tendrá éxito si se desactiva la habilidad de artesanía o la de arte.
+El grabado de runas requiere recursos adicionales en una zona de almacenamiento señalizada: 100 unidades de magicyte, 1 poción de maná y 1 medicamento. El éxito depende de la habilidad del golemante en artesanía, arte y el uso de habilidades. También debe tener habilitado el trabajo médico, ya que el grabado de runas es una operación médica. El procedimiento nunca tendrá éxito si se desactiva la habilidad de artesanía o la de arte.
 
 Para aplicar las runas, selecciona al peón que quieras inscribir y crea la operación de grabado de runas desde sus opciones de salud. Todos los componentes deben estar disponibles para que aparezca la opción de operación.</TM_RuneCarving.description>
 

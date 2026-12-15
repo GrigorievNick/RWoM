@@ -16,7 +16,7 @@ Os golemas podem ser criados em suas respectivas versões após a conclusão de 
   <TM_RuneCarving.label>Esculpir pelas runas</TM_RuneCarving.label>
   <TM_RuneCarving.description>Esculpir as runas é uma arte mágica usada para dar poder mágico ao objeto. Este processo foi usado desde sempre para aplicar runas no equipamento e nas armas para dar-lhes propriedades mágicas. Golemant usa um processo semelhante, mas mais delicado, usando runas para melhorar a eficiência das partes do corpo. Enquanto apenas certas partes podem ser melhoradas com o corte de runas, qualquer variação dessas partes pode ser melhorada.
 
-O corte de runas requer recursos materiais adicionais na reserva marcada, como 225 objetos mágicos, poções 2 de maná e remédio 1. O corte bem-sucedido das runas é determinado pela habilidade do holemante em kraft, arte e habilidade. O trabalho médico também deve ser permitido para o feitiço, porque cortar runas é uma forma de cirurgia médica. Cortar runas nunca será um sucesso se as habilidades artesanais ou artísticas forem desligadas.
+O corte de runas requer recursos materiais adicionais na reserva marcada, como 100 magicyte, 1 poção de maná e 1 medicamento. O corte bem-sucedido das runas é determinado pela habilidade do holemante em kraft, arte e habilidade. O trabalho médico também deve ser permitido para o feitiço, porque cortar runas é uma forma de cirurgia médica. Cortar runas nunca será um sucesso se as habilidades artesanais ou artísticas forem desligadas.
 
 Para aplicar as runas, selecione o peão que deseja encaixar e crie uma operação de corte de runas na seção parâmetros de saúde. Todos os componentes devem estar disponíveis antes que a opção de operação seja exibida.</TM_RuneCarving.description>
 

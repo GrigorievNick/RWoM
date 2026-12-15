@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Anima Meditation 3-Way Visuals Setting -->
   <TM_AnimaMeditationMotes>仙树冥想粒子特效</TM_AnimaMeditationMotes>
   <TM_AnimaMeditationMotesDesc>控制殖民者在仙树附近冥想时显示奥术/灵能粒子流特效的对象。不会影响法力、耐力或精神力恢复加成。</TM_AnimaMeditationMotesDesc>
   <TM_AnimaMeditationMotes_Off>关闭</TM_AnimaMeditationMotes_Off>
   <TM_AnimaMeditationMotes_ClassUsersOnly>仅职业拥有者</TM_AnimaMeditationMotes_ClassUsersOnly>
   <TM_AnimaMeditationMotes_Everyone>所有人</TM_AnimaMeditationMotes_Everyone>
-
-  <!-- Resource & Upkeep Breakdown -->
   <TM_Resource_Mana>法力</TM_Resource_Mana>
   <TM_Resource_Stamina>耐力</TM_Resource_Stamina>
   <TM_Upkeep_Undead>亡灵维持</TM_Upkeep_Undead>
@@ -23,13 +20,9 @@
   <TM_Upkeep_DayShort>天</TM_Upkeep_DayShort>
   <TM_Upkeep_Header>当前保留上限与修正明细：</TM_Upkeep_Header>
   <TM_Upkeep_MaxShort>上限</TM_Upkeep_MaxShort>
-
-  <!-- Ability Bar 2.0 -->
   <TM_AbilityBar_AutoOff>手动</TM_AbilityBar_AutoOff>
   <TM_AbilityBar_AutoDrafted>征召时</TM_AbilityBar_AutoDrafted>
   <TM_AbilityBar_AutoUndrafted>日常时</TM_AbilityBar_AutoUndrafted>
-
-  <!-- Native Alerts -->
   <TM_Alert_UndeadUpkeep_Label>亡灵维持法力不足</TM_Alert_UndeadUpkeep_Label>
   <TM_Alert_UndeadUpkeep_Desc>一名或多名死灵法师/巫妖在维持亡灵仆从时法力极低。若不恢复法力或解散仆从，亡灵将崩解或引发魔力枯竭症。</TM_Alert_UndeadUpkeep_Desc>
   <TM_Alert_GolemCritical_Label>魔像状态危急</TM_Alert_GolemCritical_Label>
@@ -40,12 +33,8 @@
   <TM_Alert_ElementalRift_Desc>地图上存在不稳定的元素裂隙，在被摧毁前将不断涌出元素袭击。</TM_Alert_ElementalRift_Desc>
   <TM_Alert_LowPortal_Label>奥术传送门能量不足</TM_Alert_LowPortal_Label>
   <TM_Alert_LowPortal_Desc>已配对的奥术传送门能量低于 10%，需要法师充能后方可传送。</TM_Alert_LowPortal_Desc>
-
-  <!-- Tactical Enemy Spell Telegraphing -->
   <TM_Telegraph_Interrupted>已打断：{0}！</TM_Telegraph_Interrupted>
   <TM_Telegraph_DeathBlast>奥术自爆</TM_Telegraph_DeathBlast>
-
-  <!-- Unified Settings Hub -->
   <TM_Settings_Search>搜索：</TM_Settings_Search>
   <TM_Settings_PresetChallenge>挑战</TM_Settings_PresetChallenge>
   <TM_Settings_PresetEasy>轻松</TM_Settings_PresetEasy>
@@ -60,8 +49,6 @@
   <TM_Settings_EnableAllClasses>启用全部职业</TM_Settings_EnableAllClasses>
   <TM_Settings_DisableAllClasses>禁用全部职业</TM_Settings_DisableAllClasses>
   <TM_DeathRetaliationRadius>濒死奥术反击爆炸半径：</TM_DeathRetaliationRadius>
-
-  <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>在拥有职业的殖民者之间切换</TM_Grimoire_SwitchColonistTip>
   <TM_Grimoire_AutoFollowTip>切换选中的殖民者时自动切换魔典（点击可锁定当前殖民者）</TM_Grimoire_AutoFollowTip>
   <TM_Grimoire_AutoFollowPinnedTip>魔典已锁定当前殖民者（点击恢复跟随选中的殖民者）</TM_Grimoire_AutoFollowPinnedTip>
@@ -84,4 +71,27 @@
   <TM_Grimoire_PlanModeTip>预先规划技能点升级队列（即使当前为0点也可规划）。点击应用会立即消耗现有技能点并保存后续队列——殖民者升级时将按顺序自动加点，不再弹出烦人的未分配点数提示。</TM_Grimoire_PlanModeTip>
   <TM_Grimoire_PlanClearSaved>清空计划</TM_Grimoire_PlanClearSaved>
   <TM_Grimoire_QueuedSpShort>已规划</TM_Grimoire_QueuedSpShort>
+  <TM_UpgradeRuneCarving>强化符文雕镌</TM_UpgradeRuneCarving>
+  <TM_UpgradeArcaneTattoo>强化奥术纹身</TM_UpgradeArcaneTattoo>
+  <TM_RuneGuard_NotGolemancer>需要习得符文雕镌的魔像师</TM_RuneGuard_NotGolemancer>
+  <TM_RuneGuard_SkillDisabled>必须启用手工与艺术工作</TM_RuneGuard_SkillDisabled>
+  <TM_RuneGuard_RankTooLow>当前符文等级已达到或高于该魔像师的水准</TM_RuneGuard_RankTooLow>
+  <TM_RuneGuard_InsufficientMana>法力不足（需要 {0}）</TM_RuneGuard_InsufficientMana>
+  <TM_ImplantOvercharge_Bracket>晶能 · {0}天</TM_ImplantOvercharge_Bracket>
+  <TM_ImplantOvercharge_TipHeader>纯净魔力晶锭超载（+1 品质阶级，剩余 {0} 天）：部位效率 +{1}%，植入体属性 +25%</TM_ImplantOvercharge_TipHeader>
+  <TM_ImplantOvercharge_StatReport>魔力晶锭超载的魔法植入体</TM_ImplantOvercharge_StatReport>
+  <TM_CrystalImplant_GizmoLabel>晶能灌注植入体 ({0}天)...</TM_CrystalImplant_GizmoLabel>
+  <TM_CrystalImplant_GizmoDesc>消耗 1 枚纯净魔力晶锭灌注殖民者已安装的魔法义体/器官，在 {0} 天内提升一级品质（部位效率 +15%，植入体加成 +25%）。</TM_CrystalImplant_GizmoDesc>
+  <TM_CrystalImplant_MenuTitle>灌注魔法植入体</TM_CrystalImplant_MenuTitle>
+  <TM_CrystalImplant_NoneInstalled>没有安装了魔法植入体的殖民者</TM_CrystalImplant_NoneInstalled>
+  <TM_CrystalImplant_RefreshTag>刷新至 {0}天</TM_CrystalImplant_RefreshTag>
+  <TM_CrystalImplant_MenuSelf>超载自身 {0} ({1}) [{2}]</TM_CrystalImplant_MenuSelf>
+  <TM_CrystalImplant_MenuPick>灌注殖民者的魔法植入体（{0} 项可用）...</TM_CrystalImplant_MenuPick>
+  <TM_CrystalImplant_NoActor>没有可用的殖民者能够到达纯净魔力晶锭。</TM_CrystalImplant_NoActor>
+  <TM_CrystalImplant_AlreadyActiveTag>生效 {0}天 → 刷新 {1}天</TM_CrystalImplant_AlreadyActiveTag>
+  <TM_CrystalImplant_SuccessMsg>{0} 的 {1} ({2}) 已注入纯净魔力晶锭，持续 {3} 天（部位效率 +15%，植入体属性 +25%）。</TM_CrystalImplant_SuccessMsg>
+  <TM_RunicSynergy_BracketResonant>符文共鸣</TM_RunicSynergy_BracketResonant>
+  <TM_RunicSynergy_ImplantTip>魔像师符文共鸣 ({0})：部位效率 +{1}%，威能 +{2}%，冷却 -{3}%</TM_RunicSynergy_ImplantTip>
+  <TM_RunicSynergy_RuneResonanceTip>奥术义体共鸣：额外部位效率 +{0}%，法术/战技威能 +{1}%，技能冷却 -{2}%</TM_RunicSynergy_RuneResonanceTip>
+  <TM_RunicSynergy_AetherModulationTip>以太调谐：安全魔力过载阈值 +{0}%，奥术过载与狂野以太负荷 -{1}%</TM_RunicSynergy_AetherModulationTip>
 </LanguageData>

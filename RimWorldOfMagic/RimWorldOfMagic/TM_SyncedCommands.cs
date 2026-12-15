@@ -475,6 +475,18 @@ namespace TorannMagic
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
+        public static void OrderCrystalImplantOverchargeJob(Pawn actor, Thing crystal, Pawn recipient, int bodyPartIndex)
+        {
+            if (actor == null || crystal == null || recipient == null || bodyPartIndex < 0)
+                return;
+            JobDef jDef = DefDatabase<JobDef>.GetNamedSilentFail("TM_OverchargeArcaneImplant");
+            if (jDef == null || actor.jobs == null) return;
+            var job = JobMaker.MakeJob(jDef, crystal, recipient);
+            job.count = bodyPartIndex;
+            actor.jobs.TryTakeOrderedJob(job, Verse.AI.JobTag.Misc);
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
         public static void PortalDispatchJob(Pawn actor, Thing portalThing, string jobDefName)
         {
             if (actor?.jobs == null || !(portalThing is Building_TMPortal portal) || !portal.Spawned || string.IsNullOrEmpty(jobDefName))

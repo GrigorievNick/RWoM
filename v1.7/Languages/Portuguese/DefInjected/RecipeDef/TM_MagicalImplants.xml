@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_InstallRunicMageArm.label>instalar braço mágico rúnico</TM_InstallRunicMageArm.label>
   <TM_InstallRunicMageArm.description>Instala cirurgicamente um braço mágico rúnico.</TM_InstallRunicMageArm.description>
@@ -45,4 +45,7 @@
   <TM_InstallPurifierKidney.label>instalar rim purificador</TM_InstallPurifierKidney.label>
   <TM_InstallPurifierKidney.description>Instala cirurgicamente um rim purificador.</TM_InstallPurifierKidney.description>
   <TM_InstallPurifierKidney.jobString>A instalar rim purificador.</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>melhorar gravação rúnica</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>Aprofunda e ressintoniza uma runa corporal ou tatuagem arcana existente para o nível atual de Gravação de Runas de um Golemante mais experiente. Custa 40% de magicyte e preserva a runa atual se a operação falhar.</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>A melhorar gravação rúnica.</TM_UpgradeRuneCarvedPart.jobString>
 </LanguageData>

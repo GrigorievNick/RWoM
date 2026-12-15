@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace TorannMagic
 {
-	class Projectile_Fireclaw : ClassProgression.Projectile_SpiritBolt
+	public class Projectile_Fireclaw : ClassProgression.Projectile_SpiritBolt
 	{
 		private IntVec3 strikeLoc = IntVec3.Invalid;
 
@@ -193,9 +193,9 @@ namespace TorannMagic
             {
                 hyp = Mathf.Sqrt((Mathf.Pow(origin.x - target.x, 2)) + (Mathf.Pow(origin.z - target.z, 2)));
                 duration = (Mathf.RoundToInt(hyp) + 7)*2;
-                angleRad = Mathf.Asin(Mathf.Abs(origin.x - target.x) / hyp);
+                angleRad = hyp > 0.001f ? Mathf.Asin(Mathf.Clamp01(Mathf.Abs(origin.x - target.x) / hyp)) : 0f;
                 angleDeg = Mathf.Rad2Deg * angleRad;
-                xProb = angleDeg / 90;
+                xProb = hyp > 0.001f ? (angleDeg / 90f) : 0.5f;
                 cflag = false;  //dont redo calculations
             }
 
@@ -628,8 +628,54 @@ namespace TorannMagic
 		}
 
 
+		public bool TryResolveSafeTendrilRadius(IntVec3 pos, Map map, ref float radius)
+		{
+			if (!pos.IsValid) return false;
+			IntVec3 originCell = this.origin.ToIntVec3();
+			if (pos == originCell) return false;
+
+			Pawn launcherPawn = this.launcher as Pawn;
+			bool hasLauncherCell = launcherPawn != null && launcherPawn.Spawned && (map == null || launcherPawn.Map == map) && launcherPawn.Position.IsValid;
+			if (hasLauncherCell && pos == launcherPawn.Position) return false;
+
+			Pawn instigatorPawn = this.SpellInstigator as Pawn;
+			bool hasInstigatorCell = instigatorPawn != null && instigatorPawn != launcherPawn && instigatorPawn.Spawned && (map == null || instigatorPawn.Map == map) && instigatorPawn.Position.IsValid;
+			if (hasInstigatorCell && pos == instigatorPawn.Position) return false;
+
+			if (radius > 0.4f)
+			{
+				if ((pos - originCell).LengthHorizontalSquared <= 2
+					|| (hasLauncherCell && (pos - launcherPawn.Position).LengthHorizontalSquared <= 2)
+					|| (hasInstigatorCell && (pos - instigatorPawn.Position).LengthHorizontalSquared <= 2))
+				{
+					radius = 0.4f;
+				}
+			}
+
+			return true;
+		}
+
+		public System.Collections.Generic.List<Thing> BuildCasterIgnoreList(Thing instigator)
+		{
+			System.Collections.Generic.List<Thing> ignored = null;
+			void AddIgnored(Thing t)
+			{
+				if (t == null) return;
+				if (ignored == null) ignored = new System.Collections.Generic.List<Thing>(2);
+				if (!ignored.Contains(t)) ignored.Add(t);
+			}
+			AddIgnored(this.launcher);
+			AddIgnored(this.SpellInstigator);
+			AddIgnored(instigator);
+			return ignored;
+		}
+
 		protected void FireExplosion(int pwr, IntVec3 pos, Map map, float radius)
 		{
+			if (!TryResolveSafeTendrilRadius(pos, map, ref radius))
+			{
+				return;
+			}
 			ThingDef def = this.def;
             try
             {
@@ -744,8 +790,9 @@ namespace TorannMagic
 			explosion.postExplosionSpawnChance = postExplosionSpawnChance;
 			explosion.postExplosionSpawnThingCount = postExplosionSpawnThingCount;
 			explosion.applyDamageToExplosionCellsNeighbors = applyDamageToExplosionCellsNeighbors;
+            System.Collections.Generic.List<Thing> ignoredThings = BuildCasterIgnoreList(instigator);
             ClassProgression.FireclawTrial.Stamp(explosion, this.thingIDNumber);
-            explosion.StartExplosion(explosionSound, null);
+            explosion.StartExplosion(explosionSound, ignoredThings);
 		}
 
 		protected override void Tick()

@@ -151,12 +151,12 @@ Cast time: 4.2s-->
 
 The core of the meteorite is always composed of valuable material.
 
-Radius: 5
+Radius: 6
 Cast time: 3.8s-->
 	<TM_Meteor_III.description>Собирает камни, пыль и обломки из атмосферы и космоса и формирует из них метеорит. Геомант направляет его, чтобы похоронить целевое местоположение.
 
 Ядро метеорита всегда состоит из ценного материала.
 
-Радиус: 5
+Радиус: 6
 Время применения: 3.8s</TM_Meteor_III.description>
 </LanguageData>

@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Anima Meditation 3-Way Visuals Setting -->
   <TM_AnimaMeditationMotes>Efeitos visuais de meditação na Árvore Anima</TM_AnimaMeditationMotes>
   <TM_AnimaMeditationMotesDesc>Controla quem emite partículas arcanas/psiônicas ao meditar perto de uma Árvore Anima. Não afeta os bônus de recuperação de mana, vigor ou psifoco.</TM_AnimaMeditationMotesDesc>
   <TM_AnimaMeditationMotes_Off>Desligado</TM_AnimaMeditationMotes_Off>
   <TM_AnimaMeditationMotes_ClassUsersOnly>Apenas com classe</TM_AnimaMeditationMotes_ClassUsersOnly>
   <TM_AnimaMeditationMotes_Everyone>Todos</TM_AnimaMeditationMotes_Everyone>
-
-  <!-- Resource & Upkeep Breakdown -->
   <TM_Resource_Mana>Mana</TM_Resource_Mana>
   <TM_Resource_Stamina>Vigor</TM_Resource_Stamina>
   <TM_Upkeep_Undead>Manutenção de mortos-vivos</TM_Upkeep_Undead>
@@ -23,13 +20,9 @@
   <TM_Upkeep_DayShort>d</TM_Upkeep_DayShort>
   <TM_Upkeep_Header>Reservas e modificadores ativos:</TM_Upkeep_Header>
   <TM_Upkeep_MaxShort>máx.</TM_Upkeep_MaxShort>
-
-  <!-- Ability Bar 2.0 -->
   <TM_AbilityBar_AutoOff>Manual</TM_AbilityBar_AutoOff>
   <TM_AbilityBar_AutoDrafted>Convocado</TM_AbilityBar_AutoDrafted>
   <TM_AbilityBar_AutoUndrafted>Pacífico</TM_AbilityBar_AutoUndrafted>
-
-  <!-- Native Alerts -->
   <TM_Alert_UndeadUpkeep_Label>Déficit de mana para mortos-vivos</TM_Alert_UndeadUpkeep_Label>
   <TM_Alert_UndeadUpkeep_Desc>Um ou mais necromantes ou liches estão com pouquíssima mana sustentando mortos-vivos. Sem recuperação suficiente, os servos colapsarão ou causarão enjoo de mana.</TM_Alert_UndeadUpkeep_Desc>
   <TM_Alert_GolemCritical_Label>Golem em estado crítico</TM_Alert_GolemCritical_Label>
@@ -40,12 +33,8 @@
   <TM_Alert_ElementalRift_Desc>Uma fenda elemental instável está ativa no mapa e continuará lançando ataques elementais até ser destruída.</TM_Alert_ElementalRift_Desc>
   <TM_Alert_LowPortal_Label>Portal arcano com baixa carga</TM_Alert_LowPortal_Label>
   <TM_Alert_LowPortal_Desc>Um portal arcano pareado está abaixo de 10% de carga e precisa ser recarregado por um mago.</TM_Alert_LowPortal_Desc>
-
-  <!-- Tactical Enemy Spell Telegraphing -->
   <TM_Telegraph_Interrupted>Interrompido: {0}!</TM_Telegraph_Interrupted>
   <TM_Telegraph_DeathBlast>Explosão arcana</TM_Telegraph_DeathBlast>
-
-  <!-- Unified Settings Hub -->
   <TM_Settings_Search>Buscar:</TM_Settings_Search>
   <TM_Settings_PresetChallenge>Desafio</TM_Settings_PresetChallenge>
   <TM_Settings_PresetEasy>Leve</TM_Settings_PresetEasy>
@@ -60,8 +49,6 @@
   <TM_Settings_EnableAllClasses>Ativar todas as classes</TM_Settings_EnableAllClasses>
   <TM_Settings_DisableAllClasses>Desativar todas as classes</TM_Settings_DisableAllClasses>
   <TM_DeathRetaliationRadius>Raio da explosão arcana póstuma:</TM_DeathRetaliationRadius>
-
-  <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>Alternar entre colonos com classe</TM_Grimoire_SwitchColonistTip>
   <TM_Grimoire_AutoFollowTip>Alternar automaticamente o Grimório ao selecionar outro colono (clique para fixar o atual)</TM_Grimoire_AutoFollowTip>
   <TM_Grimoire_AutoFollowPinnedTip>Grimório fixado no colono atual (clique para seguir o colono selecionado)</TM_Grimoire_AutoFollowPinnedTip>
@@ -84,4 +71,27 @@
   <TM_Grimoire_PlanModeTip>Planeje melhorias antecipadamente (mesmo com 0 PH). Clicar em Aplicar gasta os pontos atuais e salva o restante na fila: ao subir de nível, as melhorias são compradas automaticamente em ordem sem pop-ups repetitivos.</TM_Grimoire_PlanModeTip>
   <TM_Grimoire_PlanClearSaved>Limpar plano</TM_Grimoire_PlanClearSaved>
   <TM_Grimoire_QueuedSpShort>na fila</TM_Grimoire_QueuedSpShort>
+  <TM_UpgradeRuneCarving>aprimorar gravação rúnica</TM_UpgradeRuneCarving>
+  <TM_UpgradeArcaneTattoo>aprimorar tatuagem arcana</TM_UpgradeArcaneTattoo>
+  <TM_RuneGuard_NotGolemancer>requer um Golemante com Gravação de Runas</TM_RuneGuard_NotGolemancer>
+  <TM_RuneGuard_SkillDisabled>Artesanato e Arte devem estar habilitados</TM_RuneGuard_SkillDisabled>
+  <TM_RuneGuard_RankTooLow>a runa já está no nível deste Golemante ou acima</TM_RuneGuard_RankTooLow>
+  <TM_RuneGuard_InsufficientMana>mana insuficiente ({0} necessário)</TM_RuneGuard_InsufficientMana>
+  <TM_ImplantOvercharge_Bracket>Cristal · {0}d</TM_ImplantOvercharge_Bracket>
+  <TM_ImplantOvercharge_TipHeader>Sobrecarga de Cristal de Mana (+1 nível de qualidade, {0}d restantes): +{1}% eficiência da parte, +25% bônus do implante</TM_ImplantOvercharge_TipHeader>
+  <TM_ImplantOvercharge_StatReport>Implantes mágicos sobrecarregados com cristal</TM_ImplantOvercharge_StatReport>
+  <TM_CrystalImplant_GizmoLabel>Infundir Implante ({0}d)...</TM_CrystalImplant_GizmoLabel>
+  <TM_CrystalImplant_GizmoDesc>Infunde 1 Cristal de Mana Puro em um implante mágico instalado, elevando sua qualidade por {0} dias (+15% eficiência da parte e +25% bônus).</TM_CrystalImplant_GizmoDesc>
+  <TM_CrystalImplant_MenuTitle>Infundir Implante Mágico</TM_CrystalImplant_MenuTitle>
+  <TM_CrystalImplant_NoneInstalled>nenhum colono possui implantes mágicos</TM_CrystalImplant_NoneInstalled>
+  <TM_CrystalImplant_RefreshTag>renovar {0}d</TM_CrystalImplant_RefreshTag>
+  <TM_CrystalImplant_MenuSelf>Sobrecarregar próprio {0} ({1}) [{2}]</TM_CrystalImplant_MenuSelf>
+  <TM_CrystalImplant_MenuPick>Infundir implante mágico de colono ({0} disponíveis)...</TM_CrystalImplant_MenuPick>
+  <TM_CrystalImplant_NoActor>Nenhum colono capaz consegue alcançar o Cristal de Mana Puro.</TM_CrystalImplant_NoActor>
+  <TM_CrystalImplant_AlreadyActiveTag>ativo {0}d → renovar {1}d</TM_CrystalImplant_AlreadyActiveTag>
+  <TM_CrystalImplant_SuccessMsg>O {1} ({2}) de {0} foi sobrecarregado com um Cristal de Mana Puro por {3} dias (+15% eficiência e +25% bônus).</TM_CrystalImplant_SuccessMsg>
+  <TM_RunicSynergy_BracketResonant>Ressonante</TM_RunicSynergy_BracketResonant>
+  <TM_RunicSynergy_ImplantTip>Ressonância Rúnica de Golemante ({0}): +{1}% eficiência, +{2}% poder, -{3}% recarga</TM_RunicSynergy_ImplantTip>
+  <TM_RunicSynergy_RuneResonanceTip>Ressonância com Prótese Arcana: +{0}% eficiência extra, +{1}% poder arcano/marcial, -{2}% recarga</TM_RunicSynergy_RuneResonanceTip>
+  <TM_RunicSynergy_AetherModulationTip>Modulação de Éter: +{0}% limite seguro de sobrecarga, -{1}% tensão de Sobrecarga Arcana e Éter Selvagem</TM_RunicSynergy_AetherModulationTip>
 </LanguageData>

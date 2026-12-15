@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_UseArcaneImplanter.reportString>вживляет TargetB арканным сращиванием.</TM_UseArcaneImplanter.reportString>
+  <TM_OverchargeArcaneImplant.reportString>насыщает магический имплант TargetB кристаллом чистой маны.</TM_OverchargeArcaneImplant.reportString>
 </LanguageData>

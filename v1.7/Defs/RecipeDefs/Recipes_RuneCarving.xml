@@ -35,7 +35,7 @@
 				<li>ManaPotion</li>
 			</thingDefs>
 		</filter>
-		<count>2</count>
+		<count>1</count>
 	  </li>
 	  <li>
 		<filter>
@@ -43,7 +43,7 @@
 				<li>RawMagicyte</li>
 			</thingDefs>
 		</filter>
-		<count>225</count>
+		<count>100</count>
 	  </li>
     </ingredients>
     <fixedIngredientFilter>
@@ -54,6 +54,51 @@
 		<li>ManaPotion</li>
 		<li>RawMagicyte</li>
 	  </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_SurgeryRuneCarving">
+    <defName>TM_UpgradeRuneCarvedPart</defName>
+    <label>upgrade rune engraving</label>
+    <description>Deepen and re-attune an existing body rune or arcane tattoo to match a higher-level Golemancer's Rune Carving power rank. Costs 40% magicyte and preserves the existing rune if the operation fails.</description>
+    <workerClass>TorannMagic.Recipe_UpgradeRuneCarving</workerClass>
+    <jobString>Upgrading rune engraving.</jobString>
+    <workAmount>3500</workAmount>
+    <surgerySuccessChanceFactor>.75</surgerySuccessChanceFactor>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ManaPotion</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+      <thingDefs>
+        <li>ManaPotion</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
     </fixedIngredientFilter>
   </RecipeDef>
   

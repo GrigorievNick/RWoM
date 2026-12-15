@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_UseArcaneImplanter.reportString>秘術融合でTargetBを接合している。</TM_UseArcaneImplanter.reportString>
+  <TM_OverchargeArcaneImplant.reportString>TargetBの魔法インプラントに純粋マナ結晶を注入している。</TM_OverchargeArcaneImplant.reportString>
 </LanguageData>

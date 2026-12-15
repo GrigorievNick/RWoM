@@ -1089,7 +1089,7 @@
   <ThingDef ParentName="TM_AetherCrystalBase">
     <defName>TM_ManaCrystal_Pure</defName>
     <label>pure mana crystal</label>
-    <description>Cut translucent bars of condensed pure aether precipitated inside an Aether Crystallizer. Primary fuel for the Mana Crucible (+300% production speed for 24 hours per crystal).</description>
+    <description>Cut translucent bars of condensed pure aether precipitated inside an Aether Crystallizer. Primary fuel for the Mana Crucible (+300% production speed for 24 hours per crystal), or can be infused directly into an installed Magical Implant to elevate its quality tier for 7 days (+15% part efficiency &amp; +25% implant bonuses).</description>
     <graphicData>
       <texPath>Items/AetherFlow/ManaCrystal_Pure</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -1097,6 +1097,11 @@
     <statBases>
       <MarketValue>65</MarketValue>
     </statBases>
+    <comps>
+      <li Class="TorannMagic.Implants.CompProperties_ManaCrystalImplantCharger">
+        <durationTicks>420000</durationTicks>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="TM_AetherCrystalBase">

@@ -12,6 +12,9 @@ namespace TorannMagic
 {
     public class Recipe_RuneCarving : Recipe_Surgery
     {
+        protected virtual bool IsUpgradeOperation => false;
+        protected virtual float ManaCostFactor => 1f;
+
 		public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
 		{
             if (!TM_Calc.HasRuneCarverOnMap(pawn.HostFaction ?? pawn.Faction, pawn.Map, true)) yield break;
@@ -77,7 +80,7 @@ namespace TorannMagic
                 }
 				if (canRuneCarve)
 				{
-                    float manaNeeded = ClassProgression.GolemancerLifecycle.RuneCost(comp);
+                    float manaNeeded = ClassProgression.GolemancerLifecycle.RuneCost(comp) * ManaCostFactor;
                     if (comp.Mana.CurLevel < manaNeeded)
 					{
 						comp.Mana.CurLevel = comp.Mana.CurLevel / 2;
@@ -107,7 +110,7 @@ namespace TorannMagic
 						float trialManaBefore = comp.Mana.CurLevel;
                         comp.Mana.CurLevel -= manaNeeded;
                         ClassProgression.GolemancerTrials.RecordRunePayment(trial, trialManaBefore, comp.Mana.CurLevel, manaNeeded);
-						int xpGain = Mathf.RoundToInt(TorannMagicDefOf.TM_RuneCarving.manaCost * 180 * comp.xpGain);
+						int xpGain = Mathf.RoundToInt(TorannMagicDefOf.TM_RuneCarving.manaCost * ManaCostFactor * 180 * comp.xpGain);
 						comp.MagicUserXP += xpGain;
 						MoteMaker.ThrowText(surgeon.DrawPos, surgeon.MapHeld, "XP +" + xpGain, -1f);
 						if (Rand.Chance(successChance))
@@ -164,72 +167,58 @@ namespace TorannMagic
 		public virtual void RunePart(Pawn pawn, Pawn carver, BodyPartRecord part)
 		{
 			var magic = ClassProgression.GolemancerLifecycle.RuneOwner(carver) ?? carver?.GetCompAbilityUserMagic();
-            if (magic == null) return;
-            int pwrVal = magic.MagicData.MagicPowerSkill_RuneCarving.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RuneCarving_pwr").level;
-            Hediff hd = null;
-            if (part.IsCorePart)
+            if (magic == null || pawn?.health?.hediffSet == null || part == null) return;
+            int pwrVal = magic.MagicData.MagicPowerSkill_RuneCarving.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RuneCarving_pwr")?.level ?? 0;
+            float targetSeverity = .5f + pwrVal;
+            HediffDef targetDef = part.IsCorePart ? TorannMagicDefOf.TM_ArcaneTatooPartHD : TorannMagicDefOf.TM_RuneCarvedPartHD;
+            Hediff existing = pawn.health.hediffSet.hediffs.FirstOrDefault(h => h.Part == part && h.def == targetDef);
+
+            if (part.IsCorePart && ModsConfig.IdeologyActive && pawn.style != null && (existing == null || pawn.style.BodyTattoo == null))
             {
-                hd = HediffMaker.MakeHediff(TorannMagicDefOf.TM_ArcaneTatooPartHD, pawn, part);
-                hd.Severity = .5f + pwrVal;
-                if(ModsConfig.IdeologyActive)
+                TattooDef tat = null;
+                if (pawn.gender == Gender.Male)
                 {
-                    TattooDef tat = null;                    
-                    
-                    if (pawn.gender == Gender.Male)
-                    {
-                        IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
-                                                        where (cp.styleGender == StyleGender.MaleUsually || cp.styleGender == StyleGender.Male) && cp.tattooType == TattooType.Body
-                                                        select cp;
-                        if(tatoos != null && tatoos.Count() > 0)
-                        {
-                            tat = tatoos.RandomElement();
-                        }
-                    }
-                    else if(pawn.gender == Gender.Female)
-                    {
-                        IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
-                                                        where (cp.styleGender == StyleGender.Female || cp.styleGender == StyleGender.FemaleUsually) && cp.tattooType == TattooType.Body
-                                                        select cp;
-                        if (tatoos != null && tatoos.Count() > 0)
-                        {
-                            tat = tatoos.RandomElement();
-                        }
-                    }
-                    if((pawn.gender != Gender.Female && pawn.gender != Gender.Male) || tat == null)
-                    {
-                        IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
-                                                        where cp.tattooType == TattooType.Body
-                                                        select cp;
-                        if (tatoos != null && tatoos.Count() > 0)
-                        {
-                            tat = tatoos.RandomElement();
-                        }
-                    }
-                                       
+                    IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
+                                                    where (cp.styleGender == StyleGender.MaleUsually || cp.styleGender == StyleGender.Male) && cp.tattooType == TattooType.Body
+                                                    select cp;
+                    if (tatoos != null && tatoos.Any()) tat = tatoos.RandomElement();
+                }
+                else if (pawn.gender == Gender.Female)
+                {
+                    IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
+                                                    where (cp.styleGender == StyleGender.Female || cp.styleGender == StyleGender.FemaleUsually) && cp.tattooType == TattooType.Body
+                                                    select cp;
+                    if (tatoos != null && tatoos.Any()) tat = tatoos.RandomElement();
+                }
+                if ((pawn.gender != Gender.Female && pawn.gender != Gender.Male) || tat == null)
+                {
+                    IEnumerable<TattooDef> tatoos = from cp in DefDatabase<TattooDef>.AllDefs
+                                                    where cp.tattooType == TattooType.Body
+                                                    select cp;
+                    if (tatoos != null && tatoos.Any()) tat = tatoos.RandomElement();
+                }
+                if (tat != null)
+                {
                     pawn.style.BodyTattoo = tat;
-                    pawn.Drawer.renderer.SetAllGraphicsDirty();
-                    //pawn.Drawer.renderer.graphics.SetAllGraphicsDirty();
+                    pawn.Drawer?.renderer?.SetAllGraphicsDirty();
                     PortraitsCache.SetDirty(pawn);
                 }
             }
-            else
+
+            if (existing != null)
             {
-                hd = HediffMaker.MakeHediff(TorannMagicDefOf.TM_RuneCarvedPartHD, pawn, part);
-                hd.Severity = .5f + pwrVal;
+                existing.Severity = Mathf.Max(existing.Severity, targetSeverity);
+                pawn.health.hediffSet.DirtyCache();
+                return;
             }
+
+            Hediff hd = HediffMaker.MakeHediff(targetDef, pawn, part);
+            hd.Severity = targetSeverity;
 			pawn.health.AddHediff(hd, part, null, null);
 		}
 
 		public virtual void ApplyThoughts(Pawn pawn, Pawn billDoer)
 		{
-			//if (pawn.Dead)
-			//{
-			//	ThoughtUtility.GiveThoughtsForPawnExecuted(pawn, billDoer, PawnExecutionKind.OrganHarvesting);
-			//}
-			//else
-			//{
-			//	ThoughtUtility.GiveThoughtsForPawnOrganHarvested(pawn, billDoer);
-			//}
 		}
 
 		public override string GetLabelWhenUsedOn(Pawn pawn, BodyPartRecord part)
@@ -241,4 +230,166 @@ namespace TorannMagic
 			return "TM_RuneCarving".Translate();
 		}
 	}
+
+    public class Recipe_UpgradeRuneCarving : Recipe_RuneCarving
+    {
+        protected override bool IsUpgradeOperation => true;
+        protected override float ManaCostFactor => 0.5f;
+
+        public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
+        {
+            if (pawn?.health?.hediffSet == null) yield break;
+            int maxPwr = RuneCarvingSurgeryGuard.GetMaxRuneCarverPowerOnMap(pawn.HostFaction ?? pawn.Faction, pawn.Map, true);
+            if (maxPwr <= 0) yield break;
+
+            foreach (var part in pawn.health.hediffSet.GetNotMissingParts())
+            {
+                int existingRank = RuneCarvingSurgeryGuard.GetExistingRuneRank(pawn, part);
+                if (existingRank >= 0 && existingRank < maxPwr)
+                    yield return part;
+            }
+        }
+
+        public override string GetLabelWhenUsedOn(Pawn pawn, BodyPartRecord part)
+        {
+            string baseLabel = part != null && part.IsCorePart
+                ? Golems.GolemComponentOrderPlanner.Tr("TM_UpgradeArcaneTattoo", "upgrade arcane tattoo")
+                : Golems.GolemComponentOrderPlanner.Tr("TM_UpgradeRuneCarving", "upgrade rune engraving");
+            if (pawn != null && part != null)
+            {
+                int curRank = RuneCarvingSurgeryGuard.GetExistingRuneRank(pawn, part);
+                int maxPwr = RuneCarvingSurgeryGuard.GetMaxRuneCarverPowerOnMap(pawn.HostFaction ?? pawn.Faction, pawn.Map, true);
+                if (curRank >= 0 && maxPwr > curRank)
+                    return $"{baseLabel} ({RuneCarvingSurgeryGuard.RankRoman(curRank)} → {RuneCarvingSurgeryGuard.RankRoman(maxPwr)})";
+            }
+            return baseLabel;
+        }
+    }
+
+    public static class RuneCarvingSurgeryGuard
+    {
+        public static bool IsRuneCarvingRecipe(RecipeDef recipe)
+        {
+            if (recipe == null) return false;
+            return recipe == TorannMagicDefOf.TM_RuneCarveBodyPart
+                || recipe.defName == "TM_RuneCarveBodyPart"
+                || recipe.defName == "TM_UpgradeRuneCarvedPart";
+        }
+
+        public static bool IsUpgradeRecipe(RecipeDef recipe)
+            => recipe != null && recipe.defName == "TM_UpgradeRuneCarvedPart";
+
+        public static int GetCarverPowerRank(CompAbilityUserMagic magic)
+        {
+            if (magic?.ExistingMagicData?.MagicPowerSkill_RuneCarving == null) return 0;
+            return magic.ExistingMagicData.MagicPowerSkill_RuneCarving
+                .FirstOrDefault(x => x.label == "TM_RuneCarving_pwr")?.level ?? 0;
+        }
+
+        public static int GetExistingRuneRank(Pawn patient, BodyPartRecord part)
+        {
+            if (patient?.health?.hediffSet?.hediffs == null || part == null) return -1;
+            for (int i = 0; i < patient.health.hediffSet.hediffs.Count; i++)
+            {
+                Hediff h = patient.health.hediffSet.hediffs[i];
+                if (h.Part == part && (h.def == TorannMagicDefOf.TM_RuneCarvedPartHD || h.def == TorannMagicDefOf.TM_ArcaneTatooPartHD))
+                    return Mathf.Clamp(Mathf.FloorToInt(h.Severity), 0, 3);
+            }
+            return -1;
+        }
+
+        public static int GetMaxRuneCarverPowerOnMap(Faction faction, Map map, bool countSlaves = false)
+        {
+            if (faction == null || map?.mapPawns?.AllPawnsSpawned == null) return -1;
+            int best = -1;
+            var pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                Pawn p = pawns[i];
+                if (p == null || p.Dead || p.Faction != faction || p.IsPrisoner || (!countSlaves && p.IsSlave)) continue;
+                var owner = ClassProgression.GolemancerLifecycle.RuneOwner(p);
+                if (owner != null)
+                {
+                    int rank = GetCarverPowerRank(owner);
+                    if (rank > best) best = rank;
+                }
+            }
+            return best;
+        }
+
+        public static string RankRoman(int rank) => rank switch
+        {
+            0 => "I",
+            1 => "II",
+            2 => "III",
+            _ => "IV"
+        };
+
+        private static bool IsSkillDisabled(Pawn surgeon, SkillDef skillDef)
+        {
+            if (skillDef == null || surgeon?.skills?.skills == null) return false;
+            for (int i = 0; i < surgeon.skills.skills.Count; i++)
+            {
+                SkillRecord sr = surgeon.skills.skills[i];
+                if (sr?.def == skillDef) return sr.TotallyDisabled;
+            }
+            return false;
+        }
+
+        public static bool CanPawnPerformRuneSurgery(Pawn surgeon, RecipeDef recipe, Bill bill, bool forced, out string failReason)
+        {
+            failReason = null;
+            if (!IsRuneCarvingRecipe(recipe)) return true;
+
+            if (surgeon?.RaceProps?.Humanlike != true || surgeon.skills == null)
+            {
+                failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_NotGolemancer", "requires Golemancer with Rune Carving");
+                return false;
+            }
+
+            var magic = ClassProgression.GolemancerLifecycle.RuneOwner(surgeon);
+            if (magic == null)
+            {
+                failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_NotGolemancer", "requires Golemancer with Rune Carving");
+                return false;
+            }
+
+            if (IsSkillDisabled(surgeon, SkillDefOf.Artistic)
+                || IsSkillDisabled(surgeon, SkillDefOf.Crafting))
+            {
+                failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_SkillDisabled", "Crafting and Artistic must be enabled");
+                return false;
+            }
+
+            if (!forced)
+            {
+                if (surgeon.workSettings?.WorkIsActive(WorkTypeDefOf.Doctor) != true
+                    || !recipe.PawnSatisfiesSkillRequirements(surgeon)
+                    || !surgeon.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
+                    || !surgeon.health.capacities.CapableOf(PawnCapacityDefOf.Moving))
+                    return false;
+            }
+
+            bool isUpgrade = IsUpgradeRecipe(recipe);
+            if (isUpgrade && bill is Bill_Medical medBill && medBill.GiverPawn != null && medBill.Part != null)
+            {
+                int carverPwr = GetCarverPowerRank(magic);
+                int existingRank = GetExistingRuneRank(medBill.GiverPawn, medBill.Part);
+                if (existingRank < 0 || carverPwr <= existingRank)
+                {
+                    failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_RankTooLow", "rune is already at or above this Golemancer's rank");
+                    return false;
+                }
+            }
+
+            float manaNeeded = ClassProgression.GolemancerLifecycle.RuneCost(magic) * (isUpgrade ? 0.5f : 1f);
+            if (magic.Mana == null || magic.Mana.CurLevel < manaNeeded)
+            {
+                failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_InsufficientMana", "insufficient mana ({0} needed)", (manaNeeded * 100f).ToString("F0"));
+                return false;
+            }
+
+            return true;
+        }
+    }
 }

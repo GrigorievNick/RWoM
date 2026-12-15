@@ -376,11 +376,11 @@
       <texPath>Things/Skyfaller/Meteorite</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
-      <drawSize>(16, 16)</drawSize>
+      <drawSize>(18, 18)</drawSize>
     </graphicData>
     <skyfaller>
-      <shadowSize>(6, 6)</shadowSize>
-      <explosionRadius>6</explosionRadius>
+      <shadowSize>(7, 7)</shadowSize>
+      <explosionRadius>7</explosionRadius>
       <explosionDamage>Bomb</explosionDamage>
       <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
       <speed>.9</speed>

@@ -2757,7 +2757,18 @@ internal static class UserReportedBugFixesTests
         var geomancerXml = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Abilities_TMagic_Geomancer.xml")).Root!;
         var meteor3 = geomancerXml.Elements("TorannMagic.TMAbilityDef").Single(e => (string?)e.Element("defName") == "TM_Meteor_III").Element("MainVerb")!;
         Check.Equal("450", meteor3.Element("SecondsToRecharge")!.Value, "TM_Meteor_III cooldown 450s");
-        Check.Equal("2", meteor3.Element("burstShotCount")!.Value, "TM_Meteor_III burstShotCount 2");
+        Check.Equal("1", meteor3.Element("burstShotCount")!.Value, "TM_Meteor_III single wide meteorite (burstShotCount 1)");
+        Check.Equal("6", meteor3.Element("TargetAoEProperties")!.Element("range")!.Value, "TM_Meteor_III wider radius 6");
+        var geomancerBridgeXml = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Bridge/Bridge_Abilities_TMagic_Geomancer.xml")).Root!;
+        var bridgeMeteor3 = geomancerBridgeXml.Elements("AbilityDef").Single(e => (string?)e.Element("defName") == "TM_Bridge_MeteorIII").Element("verbProperties")!;
+        Check.Equal("1", bridgeMeteor3.Element("burstShotCount")!.Value, "TM_Bridge_MeteorIII single wide meteorite (burstShotCount 1)");
+        Check.Equal("6", bridgeMeteor3.Element("TargetAoEProperties")!.Element("range")!.Value, "TM_Bridge_MeteorIII wider radius 6");
+        var skyfallersXml = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/AbilityDefs/Skyfallers.xml")).Root!;
+        var meteorite3Sky = skyfallersXml.Elements("ThingDef").Single(e => (string?)e.Element("defName") == "TM_Meteorite_III").Element("skyfaller")!;
+        Check.Equal("7", meteorite3Sky.Element("explosionRadius")!.Value, "TM_Meteorite_III wider explosionRadius 7");
+        int r5Count = GenRadial.NumCellsInRadius(5) - 1;
+        int r6Count = GenRadial.NumCellsInRadius(6) - 1;
+        Check.Equal(true, r6Count > r5Count, $"Meteor III radius 6 ({r6Count} blocks) is wider than old radius 5 ({r5Count} blocks)");
 
         var summonBuildingsXml = XDocument.Load(Path.Combine(f.Repository, "v1.7/Defs/ThingDefs/Buildings_Summonable.xml")).Root!;
         Check.Equal(true, summonBuildingsXml.Elements("ThingDef").Any(e => (string?)e.Element("defName") == "TM_TeleportPod_V"), "TM_TeleportPod_V defined");

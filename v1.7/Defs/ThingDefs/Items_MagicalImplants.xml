@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
-
   <ThingDef Name="TM_MagicalImplantItemBase" Abstract="True">
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
@@ -35,12 +34,10 @@
       <li>TM_ArcaneBionic</li>
     </techHediffsTags>
     <comps>
-      <li Class="CompProperties_Forbiddable"/>
+      <li Class="CompProperties_Forbiddable" />
     </comps>
   </ThingDef>
-
   <!-- ==================== SINGLE-USE UNIVERSAL ARCANE IMPLANTERS ==================== -->
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_ArcaneImplanter_Lesser</defName>
     <label>lesser arcane implanter</label>
@@ -85,7 +82,6 @@
       </li>
     </comps>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_ArcaneImplanter</defName>
     <label>greater arcane implanter</label>
@@ -131,9 +127,7 @@
       </li>
     </comps>
   </ThingDef>
-
   <!-- ==================== MAGE-ARMS (3 TIERS) ==================== -->
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_RunicMageArm</defName>
     <label>runic mage-arm</label>
@@ -144,14 +138,14 @@
       <color>(165, 195, 225)</color>
     </graphicData>
     <statBases>
-      <MarketValue>420</MarketValue>
+      <MarketValue>460</MarketValue>
       <Mass>1.8</Mass>
       <WorkToMake>5400</WorkToMake>
     </statBases>
     <costList>
       <Steel>40</Steel>
       <Jade>10</Jade>
-      <RawMagicyte>35</RawMagicyte>
+      <RawMagicyte>45</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -168,7 +162,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_AetherMageArm</defName>
     <label>aether mage-arm</label>
@@ -179,7 +172,7 @@
       <color>(125, 215, 255)</color>
     </graphicData>
     <statBases>
-      <MarketValue>880</MarketValue>
+      <MarketValue>960</MarketValue>
       <Mass>1.5</Mass>
       <WorkToMake>8400</WorkToMake>
     </statBases>
@@ -187,7 +180,7 @@
       <TM_Manaweave>18</TM_Manaweave>
       <Jade>20</Jade>
       <Silver>25</Silver>
-      <RawMagicyte>65</RawMagicyte>
+      <RawMagicyte>85</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -203,7 +196,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_SovereignMageArm</defName>
     <label>sovereign arcalleum arm</label>
@@ -214,7 +206,7 @@
       <color>(245, 200, 85)</color>
     </graphicData>
     <statBases>
-      <MarketValue>1750</MarketValue>
+      <MarketValue>1930</MarketValue>
       <Mass>1.4</Mass>
       <WorkToMake>12000</WorkToMake>
     </statBases>
@@ -222,7 +214,7 @@
       <TM_Arcalleum>20</TM_Arcalleum>
       <TM_Manaweave>20</TM_Manaweave>
       <Gold>6</Gold>
-      <RawMagicyte>100</RawMagicyte>
+      <RawMagicyte>145</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -239,9 +231,7 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <!-- ==================== AETHER STRIDER LEGS (3 TIERS) ==================== -->
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_RunicStriderLeg</defName>
     <label>runic strider leg</label>
@@ -252,14 +242,14 @@
       <color>(165, 195, 225)</color>
     </graphicData>
     <statBases>
-      <MarketValue>420</MarketValue>
+      <MarketValue>460</MarketValue>
       <Mass>2.0</Mass>
       <WorkToMake>5400</WorkToMake>
     </statBases>
     <costList>
       <Steel>40</Steel>
       <Jade>10</Jade>
-      <RawMagicyte>35</RawMagicyte>
+      <RawMagicyte>45</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -276,7 +266,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_AetherStriderLeg</defName>
     <label>aether strider leg</label>
@@ -287,7 +276,7 @@
       <color>(125, 215, 255)</color>
     </graphicData>
     <statBases>
-      <MarketValue>880</MarketValue>
+      <MarketValue>960</MarketValue>
       <Mass>1.6</Mass>
       <WorkToMake>8400</WorkToMake>
     </statBases>
@@ -295,7 +284,7 @@
       <TM_Manaweave>18</TM_Manaweave>
       <Jade>20</Jade>
       <Silver>25</Silver>
-      <RawMagicyte>65</RawMagicyte>
+      <RawMagicyte>85</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -311,7 +300,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_SovereignStriderLeg</defName>
     <label>sovereign strider leg</label>
@@ -322,7 +310,7 @@
       <color>(245, 200, 85)</color>
     </graphicData>
     <statBases>
-      <MarketValue>1750</MarketValue>
+      <MarketValue>1930</MarketValue>
       <Mass>1.5</Mass>
       <WorkToMake>12000</WorkToMake>
     </statBases>
@@ -330,7 +318,7 @@
       <TM_Arcalleum>20</TM_Arcalleum>
       <TM_Manaweave>20</TM_Manaweave>
       <Gold>6</Gold>
-      <RawMagicyte>100</RawMagicyte>
+      <RawMagicyte>145</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -347,9 +335,7 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <!-- ==================== ARCANE OCULI & SPINES ==================== -->
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_ArcaneOculus</defName>
     <label>arcane oculus</label>
@@ -360,7 +346,7 @@
       <color>(125, 220, 255)</color>
     </graphicData>
     <statBases>
-      <MarketValue>920</MarketValue>
+      <MarketValue>980</MarketValue>
       <Mass>0.3</Mass>
       <WorkToMake>8000</WorkToMake>
     </statBases>
@@ -368,7 +354,7 @@
       <Jade>25</Jade>
       <Gold>3</Gold>
       <TM_Manaweave>10</TM_Manaweave>
-      <RawMagicyte>60</RawMagicyte>
+      <RawMagicyte>80</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -385,7 +371,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_SovereignOculus</defName>
     <label>sovereign seer oculus</label>
@@ -396,7 +381,7 @@
       <color>(245, 200, 85)</color>
     </graphicData>
     <statBases>
-      <MarketValue>1820</MarketValue>
+      <MarketValue>2000</MarketValue>
       <Mass>0.3</Mass>
       <WorkToMake>12000</WorkToMake>
     </statBases>
@@ -404,7 +389,7 @@
       <TM_Arcalleum>14</TM_Arcalleum>
       <Jade>30</Jade>
       <Gold>8</Gold>
-      <RawMagicyte>100</RawMagicyte>
+      <RawMagicyte>145</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -421,7 +406,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_RunicSpine</defName>
     <label>runic spine</label>
@@ -432,7 +416,7 @@
       <color>(135, 210, 250)</color>
     </graphicData>
     <statBases>
-      <MarketValue>940</MarketValue>
+      <MarketValue>1020</MarketValue>
       <Mass>1.6</Mass>
       <WorkToMake>8800</WorkToMake>
     </statBases>
@@ -440,7 +424,7 @@
       <Steel>40</Steel>
       <TM_Manaweave>16</TM_Manaweave>
       <Jade>20</Jade>
-      <RawMagicyte>70</RawMagicyte>
+      <RawMagicyte>95</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -456,7 +440,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_SovereignSpine</defName>
     <label>sovereign ley-spine</label>
@@ -467,7 +450,7 @@
       <color>(245, 200, 85)</color>
     </graphicData>
     <statBases>
-      <MarketValue>1850</MarketValue>
+      <MarketValue>2030</MarketValue>
       <Mass>1.5</Mass>
       <WorkToMake>12500</WorkToMake>
     </statBases>
@@ -475,7 +458,7 @@
       <TM_Arcalleum>22</TM_Arcalleum>
       <TM_Manaweave>18</TM_Manaweave>
       <Gold>6</Gold>
-      <RawMagicyte>110</RawMagicyte>
+      <RawMagicyte>155</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -492,9 +475,7 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <!-- ==================== ARCANE ORGAN REPLACEMENTS ==================== -->
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_RunicHeart</defName>
     <label>runic mana-heart</label>
@@ -505,7 +486,7 @@
       <color>(235, 95, 130)</color>
     </graphicData>
     <statBases>
-      <MarketValue>860</MarketValue>
+      <MarketValue>940</MarketValue>
       <Mass>0.8</Mass>
       <WorkToMake>8200</WorkToMake>
     </statBases>
@@ -513,7 +494,7 @@
       <Jade>20</Jade>
       <Gold>3</Gold>
       <TM_Manaweave>12</TM_Manaweave>
-      <RawMagicyte>65</RawMagicyte>
+      <RawMagicyte>85</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -530,7 +511,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_LeylineHeart</defName>
     <label>leyline mana-heart</label>
@@ -541,7 +521,7 @@
       <color>(255, 120, 165)</color>
     </graphicData>
     <statBases>
-      <MarketValue>1920</MarketValue>
+      <MarketValue>2080</MarketValue>
       <Mass>0.8</Mass>
       <WorkToMake>13000</WorkToMake>
     </statBases>
@@ -549,7 +529,7 @@
       <TM_Arcalleum>20</TM_Arcalleum>
       <TM_Manaweave>18</TM_Manaweave>
       <Gold>8</Gold>
-      <RawMagicyte>120</RawMagicyte>
+      <RawMagicyte>160</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -566,7 +546,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_AetherLung</defName>
     <label>aether lung</label>
@@ -577,7 +556,7 @@
       <color>(150, 235, 255)</color>
     </graphicData>
     <statBases>
-      <MarketValue>820</MarketValue>
+      <MarketValue>900</MarketValue>
       <Mass>0.8</Mass>
       <WorkToMake>7800</WorkToMake>
     </statBases>
@@ -585,7 +564,7 @@
       <TM_Manaweave>16</TM_Manaweave>
       <Jade>15</Jade>
       <Silver>20</Silver>
-      <RawMagicyte>55</RawMagicyte>
+      <RawMagicyte>80</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -601,7 +580,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_AlchemicalLiver</defName>
     <label>alchemical liver</label>
@@ -612,7 +590,7 @@
       <color>(150, 240, 165)</color>
     </graphicData>
     <statBases>
-      <MarketValue>860</MarketValue>
+      <MarketValue>940</MarketValue>
       <Mass>0.9</Mass>
       <WorkToMake>8000</WorkToMake>
     </statBases>
@@ -620,7 +598,7 @@
       <TM_Manaweave>16</TM_Manaweave>
       <Jade>20</Jade>
       <Gold>2</Gold>
-      <RawMagicyte>65</RawMagicyte>
+      <RawMagicyte>85</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -636,7 +614,6 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
   <ThingDef ParentName="TM_MagicalImplantItemBase">
     <defName>TM_PurifierKidney</defName>
     <label>purifier kidney</label>
@@ -647,7 +624,7 @@
       <color>(180, 230, 195)</color>
     </graphicData>
     <statBases>
-      <MarketValue>820</MarketValue>
+      <MarketValue>900</MarketValue>
       <Mass>0.7</Mass>
       <WorkToMake>7600</WorkToMake>
     </statBases>
@@ -655,7 +632,7 @@
       <TM_Manaweave>14</TM_Manaweave>
       <Jade>18</Jade>
       <Silver>20</Silver>
-      <RawMagicyte>55</RawMagicyte>
+      <RawMagicyte>80</RawMagicyte>
     </costList>
     <recipeMaker>
       <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -671,5 +648,4 @@
       </skillRequirements>
     </recipeMaker>
   </ThingDef>
-
 </Defs>

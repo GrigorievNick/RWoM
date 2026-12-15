@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_AnimaMeditationMotes>アニマの木での瞑想エフェクト</TM_AnimaMeditationMotes>
   <TM_AnimaMeditationMotesDesc>アニマの木の近くで瞑想している際に、秘術・サイオニック粒子の流れを表示する対象を設定します。マナ、スタミナ、サイフォーカスの回復ボーナスには影響しません。</TM_AnimaMeditationMotesDesc>
@@ -71,4 +71,27 @@
   <TM_Grimoire_PlanModeTip>スキルポイントの振り分けを事前に予約します（現在0 SPでも予約可能）。「適用」を押すと手持ちSPを即時消費し、残りを自動育成キューに保存します。レベルアップ時に順番通り自動習得され、未割り当て通知ポップアップも抑制されます。</TM_Grimoire_PlanModeTip>
   <TM_Grimoire_PlanClearSaved>予約を消去</TM_Grimoire_PlanClearSaved>
   <TM_Grimoire_QueuedSpShort>予約</TM_Grimoire_QueuedSpShort>
+  <TM_UpgradeRuneCarving>ルーン彫刻を強化</TM_UpgradeRuneCarving>
+  <TM_UpgradeArcaneTattoo>秘術タトゥーを強化</TM_UpgradeArcaneTattoo>
+  <TM_RuneGuard_NotGolemancer>ルーン彫刻を習得したゴーレマンサーが必要</TM_RuneGuard_NotGolemancer>
+  <TM_RuneGuard_SkillDisabled>工芸と芸術の両方が作業可能である必要があります</TM_RuneGuard_SkillDisabled>
+  <TM_RuneGuard_RankTooLow>既存のルーンはこのゴーレマンサーのランク以上です</TM_RuneGuard_RankTooLow>
+  <TM_RuneGuard_InsufficientMana>マナ不足（{0} 必要）</TM_RuneGuard_InsufficientMana>
+  <TM_ImplantOvercharge_Bracket>結晶賦活 · {0}日</TM_ImplantOvercharge_Bracket>
+  <TM_ImplantOvercharge_TipHeader>マナ結晶オーバーチャージ（品質+1段階、残り{0}日）：部位効率 +{1}%、インプラント補正 +25%</TM_ImplantOvercharge_TipHeader>
+  <TM_ImplantOvercharge_StatReport>マナ結晶で賦活された魔法インプラント</TM_ImplantOvercharge_StatReport>
+  <TM_CrystalImplant_GizmoLabel>インプラント賦活 ({0}日)...</TM_CrystalImplant_GizmoLabel>
+  <TM_CrystalImplant_GizmoDesc>純粋マナ結晶を1個消費して装着済みの魔法インプラントを賦活し、{0}日間品質段階を引き上げます（部位効率+15%、インプラント補正+25%）。</TM_CrystalImplant_GizmoDesc>
+  <TM_CrystalImplant_MenuTitle>魔法インプラントを賦活</TM_CrystalImplant_MenuTitle>
+  <TM_CrystalImplant_NoneInstalled>魔法インプラント装着者がいません</TM_CrystalImplant_NoneInstalled>
+  <TM_CrystalImplant_RefreshTag>{0}日に更新</TM_CrystalImplant_RefreshTag>
+  <TM_CrystalImplant_MenuSelf>自身の{0}（{1}）を賦活 [{2}]</TM_CrystalImplant_MenuSelf>
+  <TM_CrystalImplant_MenuPick>入植者の魔法インプラントを賦活（{0}件）...</TM_CrystalImplant_MenuPick>
+  <TM_CrystalImplant_NoActor>純粋マナ結晶に到達できる入植者がいません。</TM_CrystalImplant_NoActor>
+  <TM_CrystalImplant_AlreadyActiveTag>残り{0}日 → {1}日に更新</TM_CrystalImplant_AlreadyActiveTag>
+  <TM_CrystalImplant_SuccessMsg>{0}の{1}（{2}）に純粋マナ結晶が注入され、{3}日間強化されました（部位効率+15%、インプラント補正+25%）。</TM_CrystalImplant_SuccessMsg>
+  <TM_RunicSynergy_BracketResonant>共鳴</TM_RunicSynergy_BracketResonant>
+  <TM_RunicSynergy_ImplantTip>ゴーレマンサー・ルーン共鳴 ({0})：部位効率 +{1}%、威力 +{2}%、クールダウン -{3}%</TM_RunicSynergy_ImplantTip>
+  <TM_RunicSynergy_RuneResonanceTip>秘術義体共鳴：追加部位効率 +{0}%、魔法/武技威力 +{1}%、クールダウン -{2}%</TM_RunicSynergy_RuneResonanceTip>
+  <TM_RunicSynergy_AetherModulationTip>エーテル調律：マナ過負荷安全上限 +{0}%、秘術過負荷・野生エーテル負荷 -{1}%</TM_RunicSynergy_AetherModulationTip>
 </LanguageData>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>de magicita</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>duto arcano</TM_ArcaneDuct.label>
@@ -26,7 +26,7 @@
   <TM_ManaCrucible.label>cadinho de mana</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Pilar acelerador compacto que consome 1 Cristal de Mana Puro por dia para conceder +300% de velocidade às bancadas em 6 células, emitindo Éter Selvagem. Também aceita os 4 cristais de impureza.</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>cristal de mana puro</TM_ManaCrystal_Pure.label>
-  <TM_ManaCrystal_Pure.description>Lingotes translúcidos de mana puro condensado. Combustível principal do Cadinho de Mana (+300% velocidade por 24 h).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Pure.description>Lingotes translúcidos de mana puro condensado. Combustível principal do Cadinho de Mana (+300% velocidade por 24 h) ou pode ser infundido diretamente em um implante mágico instalado para elevar sua qualidade por 7 dias (+15% eficiência e +25% bônus).</TM_ManaCrystal_Pure.description>
   <TM_ManaCrystal_Necrotic.label>cristal de miasma necrótico</TM_ManaCrystal_Necrotic.label>
   <TM_ManaCrystal_Necrotic.description>Lingotes esmeralda de miasma necrótico para o Cadinho (+350%), morteiros ou neutralização com Ânima.</TM_ManaCrystal_Necrotic.description>
   <TM_ManaCrystal_Wild.label>cristal de éter selvagem</TM_ManaCrystal_Wild.label>

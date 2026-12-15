@@ -35,32 +35,73 @@ namespace TorannMagic.Implants
 
     public class HediffComp_ArcaneImplant : HediffComp
     {
+        public const int DefaultOverchargeTicks = 420000; // 7.0 RimWorld days
+        public const float OverchargePartEfficiencyBonus = 0.15f; // +15% (+1 quality tier jump)
+        public const float OverchargeStatMultiplier = 1.25f; // +25% to implant passive & stat bonuses
+
+        private int overchargeTicksRemaining;
+
         public HediffCompProperties_ArcaneImplant Props => (HediffCompProperties_ArcaneImplant)props;
+        public bool IsOvercharged => overchargeTicksRemaining > 0;
+        public int OverchargeTicksRemaining => overchargeTicksRemaining;
+        public float OverchargeDaysRemaining => overchargeTicksRemaining / 60000f;
+        public float ActiveStatMultiplier => IsOvercharged ? OverchargeStatMultiplier : 1f;
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look(ref overchargeTicksRemaining, "tmCrystalOverchargeTicks", 0);
+        }
+
+        public void ActivateCrystalOvercharge(int durationTicks = DefaultOverchargeTicks)
+        {
+            if (durationTicks <= 0) durationTicks = DefaultOverchargeTicks;
+            overchargeTicksRemaining = Mathf.Max(overchargeTicksRemaining, durationTicks);
+            Pawn?.health?.hediffSet?.DirtyCache();
+        }
+
+        public override string CompLabelInBracketsExtra
+        {
+            get
+            {
+                if (!IsOvercharged) return null;
+                return Tr("TM_ImplantOvercharge_Bracket", "Crystal · {0}d", OverchargeDaysRemaining.ToString("0.0"));
+            }
+        }
 
         public override void CompPostTick(ref float severityAdjustment)
         {
             base.CompPostTick(ref severityAdjustment);
+
+            if (overchargeTicksRemaining > 0)
+            {
+                overchargeTicksRemaining--;
+                if (overchargeTicksRemaining == 0)
+                    Pawn?.health?.hediffSet?.DirtyCache();
+            }
+
             Pawn p = Pawn;
             if (p == null || p.Dead || !p.IsHashIntervalTick(250)) return;
 
             HediffCompProperties_ArcaneImplant pr = Props;
+            float mult = ActiveStatMultiplier;
             if (pr.manaSicknessClearPerDay > 0f && p.health?.hediffSet != null)
             {
-                float step = pr.manaSicknessClearPerDay * (250f / 60000f);
+                float step = pr.manaSicknessClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "TM_ManaSickness", step);
                 ReduceHediffByName(p, "TM_ArcaneWeakness", step);
             }
 
             if (pr.chemicalToleranceClearPerDay > 0f && p.health?.hediffSet != null)
             {
-                float step = pr.chemicalToleranceClearPerDay * (250f / 60000f);
+                float step = pr.chemicalToleranceClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "ManaPotionTolerance", step);
                 ReduceHediffByName(p, "TM_SyrriumTolerance", step);
             }
 
             if (pr.revealHiddenRadius > 0f && p.Spawned && p.Map?.mapPawns?.AllPawnsSpawned != null && p.Faction != null)
             {
-                RevealNearbyInvisibleHostiles(p, pr.revealHiddenRadius);
+                RevealNearbyInvisibleHostiles(p, pr.revealHiddenRadius * mult);
             }
         }
 
@@ -106,21 +147,43 @@ namespace TorannMagic.Implants
             get
             {
                 HediffCompProperties_ArcaneImplant pr = Props;
+                float mult = ActiveStatMultiplier;
                 var sb = new StringBuilder();
-                AppendSignedPct(sb, "TM_ImplantStat_MaxMP", "Max Mana", pr.maxMP);
-                AppendSignedPct(sb, "TM_ImplantStat_MPRegen", "Mana Regen", pr.mpRegenRate);
-                AppendSignedPct(sb, "TM_ImplantStat_MaxSP", "Max Stamina", pr.maxSP);
-                AppendSignedPct(sb, "TM_ImplantStat_SPRegen", "Stamina Regen", pr.spRegenRate);
-                AppendSignedPct(sb, "TM_ImplantStat_Cooldown", "Ability Cooldown", pr.coolDown);
-                AppendSignedPct(sb, "TM_ImplantStat_MPCost", "Mana Cost", pr.mpCost);
-                AppendSignedPct(sb, "TM_ImplantStat_SPCost", "Stamina Cost", pr.spCost);
-                AppendSignedPct(sb, "TM_ImplantStat_ArcaneDmg", "Arcane / Martial Power", pr.arcaneDmg);
-                AppendSignedPct(sb, "TM_ImplantStat_ArcaneRes", "Arcane Resistance", pr.arcaneRes);
-                AppendSignedPct(sb, "TM_ImplantStat_XPGain", "Class XP Gain", pr.xpGain);
+
+                if (IsOvercharged)
+                {
+                    sb.AppendLine(Tr(
+                        "TM_ImplantOvercharge_TipHeader",
+                        "Mana Crystal Overcharge (+1 Quality Tier, {0}d left): +{1}% part efficiency, +25% implant stats",
+                        OverchargeDaysRemaining.ToString("0.0"),
+                        Mathf.RoundToInt(OverchargePartEfficiencyBonus * 100f)));
+                }
+
+                if (RunicAetherModulation.TryGetPartRunicResonance(Pawn, parent?.Part, out int runeRank, out float extraPartEff, out float resPower, out float resCooldown))
+                {
+                    sb.AppendLine(Tr(
+                        "TM_RunicSynergy_ImplantTip",
+                        "Golemancer Runic Resonance ({0}): +{1}% part efficiency, +{2}% power, -{3}% cooldown",
+                        RuneCarvingSurgeryGuard.RankRoman(runeRank),
+                        Mathf.RoundToInt(extraPartEff * 100f),
+                        Mathf.RoundToInt(resPower * 100f),
+                        Mathf.RoundToInt(Mathf.Abs(resCooldown) * 100f)));
+                }
+
+                AppendSignedPct(sb, "TM_ImplantStat_MaxMP", "Max Mana", pr.maxMP * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_MPRegen", "Mana Regen", pr.mpRegenRate * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_MaxSP", "Max Stamina", pr.maxSP * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_SPRegen", "Stamina Regen", pr.spRegenRate * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_Cooldown", "Ability Cooldown", pr.coolDown * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_MPCost", "Mana Cost", pr.mpCost * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_SPCost", "Stamina Cost", pr.spCost * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_ArcaneDmg", "Arcane / Martial Power", pr.arcaneDmg * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_ArcaneRes", "Arcane Resistance", pr.arcaneRes * mult);
+                AppendSignedPct(sb, "TM_ImplantStat_XPGain", "Class XP Gain", pr.xpGain * mult);
                 if (Mathf.Abs(pr.arcalleumCooldown) > 0.001f)
-                    sb.AppendLine($"{Tr("TM_ImplantStat_ArcalleumReset", "Cooldown Nullification Chance")}: +{pr.arcalleumCooldown * 100f:F0}%");
+                    sb.AppendLine($"{Tr("TM_ImplantStat_ArcalleumReset", "Cooldown Nullification Chance")}: +{pr.arcalleumCooldown * mult * 100f:F0}%");
                 if (pr.revealHiddenRadius > 0f)
-                    sb.AppendLine(Tr("TM_ImplantStat_RevealHidden", "Reveals invisible enemies within {0} cells", pr.revealHiddenRadius.ToString("F0")));
+                    sb.AppendLine(Tr("TM_ImplantStat_RevealHidden", "Reveals invisible enemies within {0} cells", (pr.revealHiddenRadius * mult).ToString("F0")));
                 if (pr.manaSicknessClearPerDay > 0f)
                     sb.AppendLine(Tr("TM_ImplantStat_PurgeManaSickness", "Purges Mana Sickness & Arcane Weakness"));
                 if (pr.chemicalToleranceClearPerDay > 0f)
@@ -158,17 +221,25 @@ namespace TorannMagic.Implants
 
             for (int i = 0; i < hediffs.Count; i++)
             {
-                HediffComp_ArcaneImplant comp = hediffs[i].TryGetComp<HediffComp_ArcaneImplant>();
+                Hediff hd = hediffs[i];
+                HediffComp_ArcaneImplant comp = hd.TryGetComp<HediffComp_ArcaneImplant>();
                 if (comp == null) continue;
                 HediffCompProperties_ArcaneImplant pr = comp.Props;
-                maxMP += pr.maxMP;
-                mpRegenRate += pr.mpRegenRate;
-                coolDown += pr.coolDown;
-                mpCost += pr.mpCost;
-                arcaneRes += pr.arcaneRes;
-                arcaneDmg += pr.arcaneDmg;
-                xpGain += pr.xpGain;
-                arcalleumCooldown += pr.arcalleumCooldown;
+                float mult = comp.ActiveStatMultiplier;
+                maxMP += pr.maxMP * mult;
+                mpRegenRate += pr.mpRegenRate * mult;
+                coolDown += pr.coolDown * mult;
+                mpCost += pr.mpCost * mult;
+                arcaneRes += pr.arcaneRes * mult;
+                arcaneDmg += pr.arcaneDmg * mult;
+                xpGain += pr.xpGain * mult;
+                arcalleumCooldown += pr.arcalleumCooldown * mult;
+
+                if (RunicAetherModulation.TryGetPartRunicResonance(pawn, hd.Part, out _, out _, out float resPower, out float resCd))
+                {
+                    arcaneDmg += resPower;
+                    coolDown += resCd;
+                }
             }
         }
 
@@ -188,17 +259,25 @@ namespace TorannMagic.Implants
 
             for (int i = 0; i < hediffs.Count; i++)
             {
-                HediffComp_ArcaneImplant comp = hediffs[i].TryGetComp<HediffComp_ArcaneImplant>();
+                Hediff hd = hediffs[i];
+                HediffComp_ArcaneImplant comp = hd.TryGetComp<HediffComp_ArcaneImplant>();
                 if (comp == null) continue;
                 HediffCompProperties_ArcaneImplant pr = comp.Props;
-                maxSP += pr.maxSP;
-                spRegenRate += pr.spRegenRate;
-                coolDown += pr.coolDown;
-                spCost += pr.spCost;
-                arcaneRes += pr.arcaneRes;
-                arcaneDmg += pr.arcaneDmg;
-                xpGain += pr.xpGain;
-                arcalleumCooldown += pr.arcalleumCooldown;
+                float mult = comp.ActiveStatMultiplier;
+                maxSP += pr.maxSP * mult;
+                spRegenRate += pr.spRegenRate * mult;
+                coolDown += pr.coolDown * mult;
+                spCost += pr.spCost * mult;
+                arcaneRes += pr.arcaneRes * mult;
+                arcaneDmg += pr.arcaneDmg * mult;
+                xpGain += pr.xpGain * mult;
+                arcalleumCooldown += pr.arcalleumCooldown * mult;
+
+                if (RunicAetherModulation.TryGetPartRunicResonance(pawn, hd.Part, out _, out _, out float resPower, out float resCd))
+                {
+                    arcaneDmg += resPower;
+                    coolDown += resCd;
+                }
             }
         }
     }

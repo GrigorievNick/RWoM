@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>魔晶</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>奥术魔力导管</TM_ArcaneDuct.label>
@@ -26,7 +26,7 @@
   <TM_ManaCrucible.label>魔力坩埚加速器</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>紧凑型工坊加速柱：每天消耗 1 枚纯净魔晶，为周围 6 格内所有生产工作台提供 +300% 工作速度加成（不可叠加）。燃烧纯净魔晶时会向室内排放狂野以太废气——请用隔魔屏蔽墙封闭车间，并用选择性虹吸泵抽走废气！也可装填 4 种杂质水晶：仙灵（+180%速度与+6心情）、狂野（+400%超频）、死灵（+350%速度与修复亡灵）、虚空（+300%速度并增幅法阵与魔像台）。</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>纯净魔晶锭</TM_ManaCrystal_Pure.label>
-  <TM_ManaCrystal_Pure.description>由结晶器凝结而成的半透明纯净魔力晶锭。魔力坩埚的标准燃料（每枚维持 24 小时 +300% 生产速度）。</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Pure.description>由结晶器凝结而成的半透明纯净魔力晶锭。魔力坩埚的标准燃料（每枚维持 24 小时 +300% 生产速度），也可直接灌注于已安装的魔法义体/器官，在 7 天内提升一级品质（部位效率 +15%，植入体加成 +25%）。</TM_ManaCrystal_Pure.description>
   <TM_ManaCrystal_Necrotic.label>死灵瘴气晶锭</TM_ManaCrystal_Necrotic.label>
   <TM_ManaCrystal_Necrotic.description>由死灵瘴气凝结的深绿晶锭。可用于魔力坩埚死灵模式（+350%速度并修复亡灵）、制造死灵瘴气迫击炮弹，或与仙灵水晶中和生成 2 枚纯净魔晶。</TM_ManaCrystal_Necrotic.description>
   <TM_ManaCrystal_Wild.label>狂野以太晶锭</TM_ManaCrystal_Wild.label>

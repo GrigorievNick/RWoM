@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace TorannMagic
 {
-    class Verb_Meteor : ClassProgression.Verb_SpiritTargetable
+    public class Verb_Meteor : ClassProgression.Verb_SpiritTargetable
     {
 
         private static readonly string[] rocks = { "Sandstone","Granite","Limestone","Slate","Marble" };
@@ -48,18 +48,21 @@ namespace TorannMagic
 
         protected override bool TryCastShot()
         {
-            return ApplyMeteorShot(burstShotsLeft > 0 && burstShotsLeft < verbProps.burstShotCount);
+            bool ok = ApplyMeteorShot();
+            burstShotsLeft = 0;
+            return ok;
         }
 
-        protected override bool ApplyHostedEffect() => ApplyMeteorShot(false);
+        protected override bool ApplyHostedEffect() => ApplyMeteorShot();
 
         internal bool CastHostedBurstShot(LocalTargetInfo target, bool secondaryShot)
         {
             currentTarget = target;
-            return ApplyMeteorShot(secondaryShot);
+            if (secondaryShot) return false;
+            return ApplyMeteorShot();
         }
 
-        private bool ApplyMeteorShot(bool offsetLanding)
+        private bool ApplyMeteorShot()
         {
             var body = CasterPawn;
             var map = body?.Map;
@@ -70,13 +73,7 @@ namespace TorannMagic
             if (data == null) return false;
             verVal = ClassProgression.SpiritRebirthRuntime.SavedRank(data,"TM_Meteor_ver");
             int radius = UseAbilityProps.TargetAoEProperties.range;
-            if (offsetLanding)
-            {
-                var candidates = GenRadial.RadialCellsAround(cell, radius + 3f, false)
-                    .Where(c => c.InBounds(map) && c.DistanceToSquared(cell) >= 16);
-                if (candidates.TryRandomElement(out var alt)) cell = alt;
-            }
-            string suffix = radius switch { 5 => "_III", 4 => "_II", 3 => "_I", _ => "" };
+            string suffix = radius switch { >= 5 => "_III", 4 => "_II", 3 => "_I", _ => "" };
             var falling = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Meteorite" + suffix);
             if (falling == null) return false;
             string mastery = ClassProgression.SpellMastery.Active(owner, Ability);

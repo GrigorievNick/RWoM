@@ -1520,18 +1520,29 @@ namespace TorannMagic.AetherFlow
                 bool hasClarityImmunity = isNonGiftedOrdinaryPawn && antimagicClarityHd != null && p.health.hediffSet.HasHediff(antimagicClarityHd);
                 bool hasAnimaBelt = AetherTacticalCombatUtility.HasAnimaBeltProtection(p);
 
-                // 2. Extreme Aether Overload (> 215% density) or Wild Surge (> 25%)
+                // 2. Extreme Aether Overload (> 215% density, raised by Golemancer Runic Modulation) or Wild Surge (> 25%)
+                Implants.RunicAetherModulation.Evaluate(p, out float runicDensityBonus, out float runicOverloadMitigation);
+                float safeOverloadThreshold = 2.15f + runicDensityBonus;
                 float wildOverloadTerm = (!hasAnimaBelt && !hasClarityImmunity && s.Impurity1 > 0.25f)
                     ? Mathf.Max(0f, s.Impurity1 - 0.20f) * 0.08f
                     : 0f;
-                float pressureOverloadTerm = s.Density > 2.15f
-                    ? Mathf.Max(0f, s.Density - 2.15f) * 0.05f
+                float pressureOverloadTerm = s.Density > safeOverloadThreshold
+                    ? Mathf.Max(0f, s.Density - safeOverloadThreshold) * 0.05f
                     : 0f;
-                if (!isUndead && overloadHd != null && (pressureOverloadTerm > 0f || wildOverloadTerm > 0f))
+                if (!isUndead && overloadHd != null)
                 {
-                    float sev = pressureOverloadTerm + wildOverloadTerm;
-                    if (sev > 0.001f)
-                        HealthUtility.AdjustSeverity(p, overloadHd, sev);
+                    if (pressureOverloadTerm > 0f || wildOverloadTerm > 0f)
+                    {
+                        float sev = (pressureOverloadTerm + wildOverloadTerm) * (1f - runicOverloadMitigation);
+                        if (sev > 0.001f)
+                            HealthUtility.AdjustSeverity(p, overloadHd, sev);
+                    }
+                    else if (runicOverloadMitigation > 0f)
+                    {
+                        Hediff existingOverload = p.health.hediffSet.GetFirstHediffOfDef(overloadHd);
+                        if (existingOverload != null)
+                            existingOverload.Severity = Mathf.Max(0f, existingOverload.Severity - 0.03f * runicOverloadMitigation);
+                    }
                 }
 
                 // 3. Necrotic Miasma (Channel 0): heals Undead wounds, chills living non-Necromancers!

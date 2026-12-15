@@ -26,6 +26,7 @@ internal static class MegaUpdateBlock4Tests
         yield return new("MegaUpdateBlock4.MagicalImplantsDefsAndAttributePipeline", MagicalImplantsDefsAndAttributePipeline);
         yield return new("MegaUpdateBlock4.UniversalArcaneImplanterZeroSurgeryFusion", UniversalArcaneImplanterZeroSurgeryFusion);
         yield return new("MegaUpdateBlock4.MagicCirclePortalUXAnd7LanguageParity", MagicCirclePortalUXAnd7LanguageParity);
+        yield return new("MegaUpdateBlock4.GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge", GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge);
     }
 
     private static bool SkipCheckForStateChange() => false;
@@ -748,6 +749,239 @@ internal static class MegaUpdateBlock4Tests
             var keys = doc.Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
             var missing = enKeys.Except(keys).ToList();
             Check.Equal(0, missing.Count, $"{lang} has 100% key parity for TM_MegaUpdateBlock4.xml (missing: {string.Join(", ", missing)})");
+        }
+    }
+
+    private static void GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge(RuntimeFixture f)
+    {
+        using var scope = new HeadlessHealthGameScope();
+        string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");
+
+        // 1. Verify XML economy & definitions
+        var runeRecipesDoc = XDocument.Load(Path.Combine(defsRoot, "RecipeDefs", "Recipes_RuneCarving.xml")).Root!;
+        var carveRec = runeRecipesDoc.Elements("RecipeDef").Single(e => e.Element("defName")?.Value == "TM_RuneCarveBodyPart");
+        var upgradeRec = runeRecipesDoc.Elements("RecipeDef").Single(e => e.Element("defName")?.Value == "TM_UpgradeRuneCarvedPart");
+
+        string CarveIngCount(XElement rec, string thingDef) =>
+            rec.Element("ingredients")!.Elements("li")
+                .Single(li => li.Element("filter")?.Element("thingDefs")?.Elements("li").Any(x => x.Value == thingDef) == true)
+                .Element("count")!.Value;
+
+        Check.Equal("100", CarveIngCount(carveRec, "RawMagicyte"), "Rune carving reduced from 225 to 100 RawMagicyte");
+        Check.Equal("1", CarveIngCount(carveRec, "ManaPotion"), "Rune carving reduced from 2 to 1 ManaPotion");
+        Check.Equal("40", CarveIngCount(upgradeRec, "RawMagicyte"), "Rune upgrade costs 40 RawMagicyte (40%)");
+        Check.Equal("1", CarveIngCount(upgradeRec, "ManaPotion"), "Rune upgrade costs 1 ManaPotion");
+        Check.Equal("TorannMagic.Recipe_UpgradeRuneCarving", upgradeRec.Element("workerClass")?.Value, "Upgrade recipe uses Recipe_UpgradeRuneCarving");
+
+        var implantHediffsDoc = XDocument.Load(Path.Combine(defsRoot, "HediffDefs", "Hediffs_MagicalImplants.xml")).Root!;
+        var addedPartHediffs = implantHediffsDoc.Elements("HediffDef")
+            .Where(e => e.Attribute("ParentName")?.Value == "TM_ArcaneAddedPartBase")
+            .ToList();
+        Check.Equal(15, addedPartHediffs.Count, "15 magical implant HediffDefs inherit TM_ArcaneAddedPartBase");
+        foreach (var hdEl in addedPartHediffs)
+        {
+            string hdName = hdEl.Element("defName")!.Value;
+            bool hasComp = hdEl.Element("comps")?.Elements("li")
+                .Any(li => li.Attribute("Class")?.Value == "TorannMagic.Implants.HediffCompProperties_ArcaneImplant") == true;
+            Check.Equal(true, hasComp, $"{hdName} carries HediffCompProperties_ArcaneImplant for 7-day crystal overcharge & runic synergy");
+        }
+
+        var golemHediffsDoc = XDocument.Load(Path.Combine(defsRoot, "HediffDefs", "Hediffs_Golemancer.xml")).Root!;
+        var runeHdXml = golemHediffsDoc.Elements("HediffDef").Single(e => e.Element("defName")?.Value == "TM_RuneCarvedPartHD");
+        var runeStageOffsets = runeHdXml.Element("stages")!.Elements("li")
+            .Select(li => float.Parse(li.Element("partEfficiencyOffset")!.Value, System.Globalization.CultureInfo.InvariantCulture))
+            .ToArray();
+        Check.Equal(0.20f, runeStageOffsets[0], "Rune I partEfficiencyOffset 20%");
+        Check.Equal(0.24f, runeStageOffsets[1], "Rune II partEfficiencyOffset 24%");
+        Check.Equal(0.28f, runeStageOffsets[2], "Rune III partEfficiencyOffset 28%");
+        Check.Equal(0.32f, runeStageOffsets[3], "Rune IV partEfficiencyOffset 32%");
+
+        var aetherDoc = XDocument.Load(Path.Combine(defsRoot, "AetherFlow", "TM_AetherFlow_Defs.xml")).Root!;
+        var pureCrystalXml = aetherDoc.Elements("ThingDef").Single(e => e.Element("defName")?.Value == "TM_ManaCrystal_Pure");
+        var chargerLi = pureCrystalXml.Element("comps")?.Elements("li")
+            .FirstOrDefault(li => li.Attribute("Class")?.Value == "TorannMagic.Implants.CompProperties_ManaCrystalImplantCharger");
+        Check.Equal(true, chargerLi != null, "TM_ManaCrystal_Pure carries CompProperties_ManaCrystalImplantCharger");
+        Check.Equal("420000", chargerLi!.Element("durationTicks")?.Value, "Pure Mana Crystal overcharge lasts 420,000 ticks (7 days)");
+
+        // 2. Runtime Crystal Overcharge + Runic Resonance + Aether Modulation + Scribe Persistence
+        var (pawn, magicComp, _) = GrimoireProgressionTests.PawnWithComps(true, true);
+        var armPartDef = new BodyPartDef { defName = "Shoulder_CrystalRuneTest", label = "shoulder" };
+        var corePartDef = new BodyPartDef { defName = "Torso_CrystalRuneTest", label = "torso" };
+        var bodyDef = new BodyDef { defName = "Human_CrystalRuneTest" };
+        var corePart = new BodyPartRecord { def = corePartDef, body = bodyDef, depth = BodyPartDepth.Outside, height = BodyPartHeight.Middle, coverage = 1f };
+        var armPart = new BodyPartRecord { def = armPartDef, body = bodyDef, parent = corePart, depth = BodyPartDepth.Outside, height = BodyPartHeight.Top, coverage = 0.12f };
+        corePart.parts = new List<BodyPartRecord> { armPart };
+        armPart.parts = new List<BodyPartRecord>();
+        bodyDef.corePart = corePart;
+        FieldInfo? partsField = typeof(BodyDef).GetFields(Flags).FirstOrDefault(fi => fi.FieldType == typeof(List<BodyPartRecord>));
+        partsField?.SetValue(bodyDef, new List<BodyPartRecord> { corePart, armPart });
+        pawn.def.race.body = bodyDef;
+        pawn.health = new Pawn_HealthTracker(pawn);
+
+        var moveStat = new StatDef { defName = "MoveSpeed_CrystalTest", label = "move speed" };
+        var implantDef = new HediffDef
+        {
+            defName = "TM_AetherMageArmHD_SynergyTest",
+            label = "aether mage-arm",
+            hediffClass = typeof(Hediff_AddedPart),
+            addedPartProps = new AddedBodyPartProps { solid = true, partEfficiency = 1.20f, betterThanNatural = true },
+            stages = new List<HediffStage>
+            {
+                new HediffStage
+                {
+                    statOffsets = new List<StatModifier> { new StatModifier { stat = moveStat, value = 0.40f } }
+                }
+            },
+            comps = new List<HediffCompProperties>
+            {
+                new HediffCompProperties_ArcaneImplant
+                {
+                    coolDown = -0.08f,
+                    arcaneDmg = 0.08f
+                }
+            }
+        };
+
+        var runeDef = new HediffDef
+        {
+            defName = "TM_RuneCarvedPartHD_SynergyTest",
+            label = "Rune carved",
+            hediffClass = typeof(HediffWithComps),
+            minSeverity = 0.001f,
+            maxSeverity = 4.0f,
+            initialSeverity = 0.5f,
+            stages = new List<HediffStage>
+            {
+                new HediffStage { label = "Runic (I)", minSeverity = 0.001f, partEfficiencyOffset = 0.20f },
+                new HediffStage { label = "Runic (II)", minSeverity = 1.0f, partEfficiencyOffset = 0.24f },
+                new HediffStage { label = "Runic (III)", minSeverity = 2.0f, partEfficiencyOffset = 0.28f },
+                new HediffStage { label = "Runic (IV)", minSeverity = 3.0f, partEfficiencyOffset = 0.32f }
+            },
+            comps = new List<HediffCompProperties> { new HediffCompProperties_RunicSynergy() }
+        };
+        var tattooDef = new HediffDef
+        {
+            defName = "TM_ArcaneTatooPartHD_SynergyTest",
+            label = "runic body",
+            hediffClass = typeof(HediffWithComps),
+            minSeverity = 0.001f,
+            maxSeverity = 4.0f,
+            initialSeverity = 0.5f,
+            comps = new List<HediffCompProperties> { new HediffCompProperties_RunicSynergy() }
+        };
+
+        var prevRuneDef = TorannMagicDefOf.TM_RuneCarvedPartHD;
+        var prevTattooDef = TorannMagicDefOf.TM_ArcaneTatooPartHD;
+        var prevRuneSpellDef = TorannMagicDefOf.TM_RuneCarving;
+        try
+        {
+            TorannMagicDefOf.TM_RuneCarvedPartHD = runeDef;
+            TorannMagicDefOf.TM_ArcaneTatooPartHD = tattooDef;
+            TorannMagicDefOf.TM_RuneCarving ??= new TMAbilityDef { defName = "TM_RuneCarving", manaCost = 0.8f, efficiencyReductionPercent = 0.1f };
+
+            var impHd = (Hediff_AddedPart)HediffMaker.MakeHediff(implantDef, pawn, armPart);
+            pawn.health.hediffSet.hediffs.Add(impHd);
+            var impComp = impHd.TryGetComp<HediffComp_ArcaneImplant>()!;
+            Check.Equal(false, impComp.IsOvercharged, "Implant starts un-overcharged");
+
+            // Activate 7-day crystal overcharge
+            impComp.ActivateCrystalOvercharge(420000);
+            Check.Equal(true, impComp.IsOvercharged, "Implant enters crystal overcharge");
+            Check.Equal(7.0f, impComp.OverchargeDaysRemaining, "7.0 days remaining");
+
+            float eff = 1.20f;
+            PawnCapacityUtility_ArcanePartEfficiency_Patch.Postfix(pawn.health.hediffSet, armPart, false, ref eff);
+            Check.Equal(true, Mathf.Abs(eff - 1.35f) < 0.001f, $"Crystal overcharge elevates 120% implant to 135% (+1 tier): actual {eff}");
+
+            float statBonus = StatPart_OverchargedArcaneImplants.CalculateBonusOffset(pawn, moveStat);
+            Check.Equal(true, Mathf.Abs(statBonus - 0.10f) < 0.001f, $"Overcharged stage stat offset gains +25% (+0.10 on 0.40): actual {statBonus}");
+
+            // Scribe round-trip preserves remaining ticks
+            string savePath = Path.Combine(f.WorkingDirectory, "crystal-overcharge-scribe.xml");
+            try
+            {
+                Scribe.saver.InitSaving(savePath, "overcharge");
+                impComp.CompExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var reloadedHd = (Hediff_AddedPart)HediffMaker.MakeHediff(implantDef, pawn, armPart);
+            var reloadedComp = reloadedHd.TryGetComp<HediffComp_ArcaneImplant>()!;
+            try
+            {
+                Scribe.loader.InitLoading(savePath);
+                reloadedComp.CompExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(420000, reloadedComp.OverchargeTicksRemaining, "Crystal overcharge ticks survive Scribe save/load");
+
+            // Add Rank I Rune on arm + Rank III Tattoo on torso, then test resonance & in-place upgrade to Rank IV
+            var runeHd = HediffMaker.MakeHediff(runeDef, pawn, armPart);
+            runeHd.Severity = 0.5f; // Rank I
+            pawn.health.hediffSet.hediffs.Add(runeHd);
+
+            var tattooHd = HediffMaker.MakeHediff(tattooDef, pawn, corePart);
+            tattooHd.Severity = 2.5f; // Rank III
+            pawn.health.hediffSet.hediffs.Add(tattooHd);
+
+            Check.Equal(true, RunicAetherModulation.TryGetPartRunicResonance(pawn, armPart, out int rRank1, out float extraEff1, out float pwr1, out float cd1),
+                "Rank I rune resonates with Arcane Prosthetic on same part");
+            Check.Equal(0, rRank1, "Rank I index 0");
+            Check.Equal(true, Mathf.Abs(extraEff1 - 0.10f) < 0.001f, "Rank I resonance adds +10% extra part efficiency (+50% of 20%)");
+
+            // Simulate Golemancer leveling TM_RuneCarving_pwr to 3 (Rank IV) and upgrading in-place
+            var (carver, carverMagic, _) = GrimoireProgressionTests.PawnWithComps(true, false);
+            carver.skills = new Pawn_SkillTracker(carver);
+            carverMagic.MagicData.MagicPowersGolemancer.Clear();
+            var runePower = new MagicPower(new List<AbilityUser.AbilityDef> { TorannMagicDefOf.TM_RuneCarving }) { learned = true };
+            carverMagic.MagicData.MagicPowersGolemancer.Add(runePower);
+            carverMagic.MagicData.MagicPowerSkill_RuneCarving.Clear();
+            carverMagic.MagicData.MagicPowerSkill_RuneCarving.Add(new MagicPowerSkill("TM_RuneCarving_pwr", "desc") { level = 3 });
+            carverMagic.MagicData.MagicPowerSkill_RuneCarving.Add(new MagicPowerSkill("TM_RuneCarving_eff", "desc") { level = 0 });
+            carverMagic.MagicData.MagicPowerSkill_RuneCarving.Add(new MagicPowerSkill("TM_RuneCarving_ver", "desc") { level = 2 });
+            if (carverMagic.Mana != null) carverMagic.Mana.CurLevel = 1.0f;
+
+            var upgradeWorker = new Recipe_UpgradeRuneCarving();
+            upgradeWorker.RunePart(pawn, carver, armPart);
+            Check.Equal(1, pawn.health.hediffSet.hediffs.Count(h => h.Part == armPart && h.def == runeDef), "In-place rune upgrade creates no duplicate hediff");
+            Check.Equal(3.5f, runeHd.Severity, "Rune upgraded in-place from Rank I (0.5) to Rank IV (3.5)");
+
+            float combinedEff = 1.20f + 0.32f; // base addedPart + vanilla stage offset
+            PawnCapacityUtility_ArcanePartEfficiency_Patch.Postfix(pawn.health.hediffSet, armPart, false, ref combinedEff);
+            // +0.15 overcharge + 0.16 resonance = 1.83
+            Check.Equal(true, Mathf.Abs(combinedEff - 1.83f) < 0.001f, $"Overcharged + Rank IV Resonant arm reaches 183% efficiency: actual {combinedEff}");
+
+            float maxMP = 0f, mpRegen = 0f, cd = 0f, mpCost = 0f, res = 0f, dmg = 0f, xp = 0f, arcReset = 0f;
+            ArcaneImplantUtility.ApplyMagicBonuses(pawn, ref maxMP, ref mpRegen, ref cd, ref mpCost, ref res, ref dmg, ref xp, ref arcReset);
+            // Overcharged Aether Arm: dmg = 0.08 * 1.25 = 0.10 + Rank IV Resonance 0.06 = 0.16; cd = -0.08 * 1.25 = -0.10 + Rank IV Resonance -0.04 = -0.14
+            Check.Equal(true, Mathf.Abs(dmg - 0.16f) < 0.001f, $"Overcharged + Resonant arcaneDmg = +16%: actual {dmg}");
+            Check.Equal(true, Mathf.Abs(cd - (-0.14f)) < 0.001f, $"Overcharged + Resonant coolDown = -14%: actual {cd}");
+
+            RunicAetherModulation.Evaluate(pawn, out float threshBonus, out float mitigation);
+            Check.Equal(true, threshBonus >= 0.45f && mitigation >= 0.35f, $"Runes + tattoo modulate Aether Overload (thresh=+{threshBonus:F2}, mit={mitigation:F2})");
+
+            // 3. Strict Surgery Guard blocks non-Golemancers even when forced=true!
+            var (otherMage, _, _) = GrimoireProgressionTests.PawnWithComps(true, false);
+            otherMage.skills = new Pawn_SkillTracker(otherMage);
+            var carveRecipeDef = new RecipeDef { defName = "TM_RuneCarveBodyPart", workerClass = typeof(Recipe_RuneCarving), surgerySuccessChanceFactor = 0.7f, defaultIngredientFilter = new ThingFilter(), fixedIngredientFilter = new ThingFilter() };
+            var upgradeRecipeDef = new RecipeDef { defName = "TM_UpgradeRuneCarvedPart", workerClass = typeof(Recipe_UpgradeRuneCarving), surgerySuccessChanceFactor = 0.75f, defaultIngredientFilter = new ThingFilter(), fixedIngredientFilter = new ThingFilter() };
+            var medBill = new Bill_Medical(upgradeRecipeDef, null) { Part = armPart, billStack = pawn.BillStack };
+
+            Check.Equal(false, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(otherMage, carveRecipeDef, medBill, forced: true, out string nonGolReason),
+                "Non-Golemancer mage is blocked from Rune Carving even when forced via right-click");
+            Check.Equal(true, !string.IsNullOrEmpty(nonGolReason), "Forced non-Golemancer block provides player-facing reason");
+
+            Check.Equal(false, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(carver, upgradeRecipeDef, medBill, forced: true, out string maxRankReason),
+                "Golemancer cannot re-upgrade a rune already at Rank IV (equal to carver's rank)");
+            Check.Equal(true, !string.IsNullOrEmpty(maxRankReason), "Rank-already-matched block provides player-facing reason");
+        }
+        finally
+        {
+            TorannMagicDefOf.TM_RuneCarvedPartHD = prevRuneDef;
+            TorannMagicDefOf.TM_ArcaneTatooPartHD = prevTattooDef;
+            TorannMagicDefOf.TM_RuneCarving = prevRuneSpellDef;
         }
     }
 }

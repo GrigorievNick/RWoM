@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>из магицита</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>рунный манапровод</TM_ArcaneDuct.label>
@@ -26,7 +26,7 @@
   <TM_ManaCrucible.label>мана-тигель</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Компактная колонна-ускоритель цеха: сжигает 1 чистый манакристалл в сутки и даёт +300% к скорости работы всех производственных зданий в радиусе 6 клеток (не стакается). При сжигании чистого кристалла выделяет в воздух загрязнённый Дикий эфир — изолируйте цех Блокирующими стенами и откачивайте выхлоп Селективным насосом! Также поддерживает 4 примесных кристалла: Анима (+180% и +6 настроения), Дикий эфир (+400% форсаж), Некро-миазма (+350% и ремонт нежити), Пустота (+300% и усиление кругов/големов).</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>чистый манакристалл</TM_ManaCrystal_Pure.label>
-  <TM_ManaCrystal_Pure.description>Гранёные полупрозрачные слитки сгущённой чистой маны из кристаллизатора. Основное топливо Мана-Тигля (+300% скорости производства на 24 часа за 1 кристалл).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Pure.description>Гранёные полупрозрачные слитки сгущённой чистой маны из кристаллизатора. Основное топливо Мана-Тигля (+300% скорости производства на 24 часа за 1 кристалл), а также может применяться напрямую на установленные магические импланты, повышая их качество на 7 дней (+15% эффективности части тела и +25% к бонусам импланта).</TM_ManaCrystal_Pure.description>
   <TM_ManaCrystal_Necrotic.label>кристалл некро-миазмы</TM_ManaCrystal_Necrotic.label>
   <TM_ManaCrystal_Necrotic.description>Изумрудно-тёмные слитки сгущённой некротической миазмы. Питают Мана-Тигель в некро-режиме (+350% скорости и ремонт нежити), идут на миномётные снаряды некро-миазмы или нейтрализуются кристаллом Анимы в 2 чистых манакристалла.</TM_ManaCrystal_Necrotic.description>
   <TM_ManaCrystal_Wild.label>кристалл дикого эфира</TM_ManaCrystal_Wild.label>

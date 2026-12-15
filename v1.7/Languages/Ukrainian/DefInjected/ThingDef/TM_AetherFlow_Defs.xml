@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>із магіциту</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>рунний манапровід</TM_ArcaneDuct.label>
@@ -26,7 +26,7 @@
   <TM_ManaCrucible.label>мана-тигель</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Компактна колона-прискорювач цеху: спалює 1 чистий манакристал на добу, даючи +300% швидкості виробничим верстатам у радіусі 6 клітинок і виділяючи вихлоп Дикого ефіру. Підтримує також 4 домішкові кристали.</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>чистий манакристал</TM_ManaCrystal_Pure.label>
-  <TM_ManaCrystal_Pure.description>Грановані злитки згущеної чистої мани. Основне паливо Мана-Тигля (+300% швидкості виробництва на добу).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Pure.description>Грановані злитки згущеної чистої мани. Основне паливо Мана-Тигля (+300% швидкості виробництва на добу), а також може застосовуватися напряму на встановлені магічні імпланти, підвищуючи їхню якість на 7 днів (+15% ефективності частини тіла та +25% до бонусів імпланта).</TM_ManaCrystal_Pure.description>
   <TM_ManaCrystal_Necrotic.label>кристал некро-міазми</TM_ManaCrystal_Necrotic.label>
   <TM_ManaCrystal_Necrotic.description>Смарагдово-темні злитки некро-міазми для некро-режиму Тигля (+350%), мінометних снарядів або нейтралізації з кристалом Аніми.</TM_ManaCrystal_Necrotic.description>
   <TM_ManaCrystal_Wild.label>кристал дикого ефіру</TM_ManaCrystal_Wild.label>

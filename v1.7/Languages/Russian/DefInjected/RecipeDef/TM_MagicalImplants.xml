@@ -1,62 +1,51 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_InstallRunicMageArm.label>установить рунную маго-руку</TM_InstallRunicMageArm.label>
   <TM_InstallRunicMageArm.description>Хирургически установить рунную маго-руку.</TM_InstallRunicMageArm.description>
   <TM_InstallRunicMageArm.jobString>Устанавливает рунную маго-руку.</TM_InstallRunicMageArm.jobString>
-
   <TM_InstallAetherMageArm.label>установить эфирную маго-руку</TM_InstallAetherMageArm.label>
   <TM_InstallAetherMageArm.description>Хирургически установить эфирную маго-руку.</TM_InstallAetherMageArm.description>
   <TM_InstallAetherMageArm.jobString>Устанавливает эфирную маго-руку.</TM_InstallAetherMageArm.jobString>
-
   <TM_InstallSovereignMageArm.label>установить суверенную аркаллеум-руку</TM_InstallSovereignMageArm.label>
   <TM_InstallSovereignMageArm.description>Хирургически установить суверенную аркаллеум-руку.</TM_InstallSovereignMageArm.description>
   <TM_InstallSovereignMageArm.jobString>Устанавливает суверенную аркаллеум-руку.</TM_InstallSovereignMageArm.jobString>
-
   <TM_InstallRunicStriderLeg.label>установить рунную ногу странника</TM_InstallRunicStriderLeg.label>
   <TM_InstallRunicStriderLeg.description>Хирургически установить рунную ногу странника.</TM_InstallRunicStriderLeg.description>
   <TM_InstallRunicStriderLeg.jobString>Устанавливает рунную ногу странника.</TM_InstallRunicStriderLeg.jobString>
-
   <TM_InstallAetherStriderLeg.label>установить эфирную ногу странника</TM_InstallAetherStriderLeg.label>
   <TM_InstallAetherStriderLeg.description>Хирургически установить эфирную ногу странника.</TM_InstallAetherStriderLeg.description>
   <TM_InstallAetherStriderLeg.jobString>Устанавливает эфирную ногу странника.</TM_InstallAetherStriderLeg.jobString>
-
   <TM_InstallSovereignStriderLeg.label>установить суверенную ногу странника</TM_InstallSovereignStriderLeg.label>
   <TM_InstallSovereignStriderLeg.description>Хирургически установить суверенную ногу странника.</TM_InstallSovereignStriderLeg.description>
   <TM_InstallSovereignStriderLeg.jobString>Устанавливает суверенную ногу странника.</TM_InstallSovereignStriderLeg.jobString>
-
   <TM_InstallArcaneOculus.label>установить око провидца</TM_InstallArcaneOculus.label>
   <TM_InstallArcaneOculus.description>Хирургически установить око провидца.</TM_InstallArcaneOculus.description>
   <TM_InstallArcaneOculus.jobString>Устанавливает око провидца.</TM_InstallArcaneOculus.jobString>
-
   <TM_InstallSovereignOculus.label>установить суверенное око провидца</TM_InstallSovereignOculus.label>
   <TM_InstallSovereignOculus.description>Хирургически установить суверенное око провидца.</TM_InstallSovereignOculus.description>
   <TM_InstallSovereignOculus.jobString>Устанавливает суверенное око провидца.</TM_InstallSovereignOculus.jobString>
-
   <TM_InstallRunicSpine.label>установить рунный позвоночник</TM_InstallRunicSpine.label>
   <TM_InstallRunicSpine.description>Хирургически установить рунный позвоночник.</TM_InstallRunicSpine.description>
   <TM_InstallRunicSpine.jobString>Устанавливает рунный позвоночник.</TM_InstallRunicSpine.jobString>
-
   <TM_InstallSovereignSpine.label>установить суверенный лей-позвоночник</TM_InstallSovereignSpine.label>
   <TM_InstallSovereignSpine.description>Хирургически установить суверенный лей-позвоночник.</TM_InstallSovereignSpine.description>
   <TM_InstallSovereignSpine.jobString>Устанавливает суверенный лей-позвоночник.</TM_InstallSovereignSpine.jobString>
-
   <TM_InstallRunicHeart.label>установить рунное мана-сердце</TM_InstallRunicHeart.label>
   <TM_InstallRunicHeart.description>Хирургически установить рунное мана-сердце.</TM_InstallRunicHeart.description>
   <TM_InstallRunicHeart.jobString>Устанавливает рунное мана-сердце.</TM_InstallRunicHeart.jobString>
-
   <TM_InstallLeylineHeart.label>установить мана-сердце лей-линии</TM_InstallLeylineHeart.label>
   <TM_InstallLeylineHeart.description>Хирургически установить мана-сердце лей-линии.</TM_InstallLeylineHeart.description>
   <TM_InstallLeylineHeart.jobString>Устанавливает мана-сердце лей-линии.</TM_InstallLeylineHeart.jobString>
-
   <TM_InstallAetherLung.label>установить эфирное лёгкое</TM_InstallAetherLung.label>
   <TM_InstallAetherLung.description>Хирургически установить эфирное лёгкое.</TM_InstallAetherLung.description>
   <TM_InstallAetherLung.jobString>Устанавливает эфирное лёгкое.</TM_InstallAetherLung.jobString>
-
   <TM_InstallAlchemicalLiver.label>установить алхимическую печень</TM_InstallAlchemicalLiver.label>
   <TM_InstallAlchemicalLiver.description>Хирургически установить алхимическую печень.</TM_InstallAlchemicalLiver.description>
   <TM_InstallAlchemicalLiver.jobString>Устанавливает алхимическую печень.</TM_InstallAlchemicalLiver.jobString>
-
   <TM_InstallPurifierKidney.label>установить очищающую почку</TM_InstallPurifierKidney.label>
   <TM_InstallPurifierKidney.description>Хирургически установить очищающую почку.</TM_InstallPurifierKidney.description>
   <TM_InstallPurifierKidney.jobString>Устанавливает очищающую почку.</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>усилить рунную гравировку</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>Углубить и перенастроить уже нанесённую руну или рунную татуировку до текущего ранга силы Рунной резьбы более опытного Големанта. Требует лишь 40% магицита и сохраняет существующую руну в случае неудачи.</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>Усиливает рунную гравировку.</TM_UpgradeRuneCarvedPart.jobString>
 </LanguageData>

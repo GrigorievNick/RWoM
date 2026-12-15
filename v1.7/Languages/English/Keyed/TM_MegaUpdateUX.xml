@@ -1,13 +1,10 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Anima Meditation 3-Way Visuals Setting -->
   <TM_AnimaMeditationMotes>Anima tree meditation visuals</TM_AnimaMeditationMotes>
   <TM_AnimaMeditationMotesDesc>Controls who emits arcane/psionic stream particles while meditating near an Anima Tree. Does not affect Mana, Stamina, or Psyfocus recovery bonuses.</TM_AnimaMeditationMotesDesc>
   <TM_AnimaMeditationMotes_Off>Off</TM_AnimaMeditationMotes_Off>
   <TM_AnimaMeditationMotes_ClassUsersOnly>Class users only</TM_AnimaMeditationMotes_ClassUsersOnly>
   <TM_AnimaMeditationMotes_Everyone>Everyone</TM_AnimaMeditationMotes_Everyone>
-
-  <!-- Resource & Upkeep Breakdown -->
   <TM_Resource_Mana>Mana</TM_Resource_Mana>
   <TM_Resource_Stamina>Stamina</TM_Resource_Stamina>
   <TM_Upkeep_Undead>Undead upkeep</TM_Upkeep_Undead>
@@ -23,13 +20,9 @@
   <TM_Upkeep_DayShort>d</TM_Upkeep_DayShort>
   <TM_Upkeep_Header>Active reservations &amp; modifiers:</TM_Upkeep_Header>
   <TM_Upkeep_MaxShort>max</TM_Upkeep_MaxShort>
-
-  <!-- Ability Bar 2.0 -->
   <TM_AbilityBar_AutoOff>Manual</TM_AbilityBar_AutoOff>
   <TM_AbilityBar_AutoDrafted>Drafted</TM_AbilityBar_AutoDrafted>
   <TM_AbilityBar_AutoUndrafted>Undrafted</TM_AbilityBar_AutoUndrafted>
-
-  <!-- Native Alerts -->
   <TM_Alert_UndeadUpkeep_Label>Undead mana deficit</TM_Alert_UndeadUpkeep_Label>
   <TM_Alert_UndeadUpkeep_Desc>One or more Necromancers or Liches have critically low mana while sustaining undead thralls. Unless mana recovery improves or thralls are dismissed, undead will collapse or trigger mana sickness.</TM_Alert_UndeadUpkeep_Desc>
   <TM_Alert_GolemCritical_Label>Golem critical condition</TM_Alert_GolemCritical_Label>
@@ -40,12 +33,8 @@
   <TM_Alert_ElementalRift_Desc>An unstable Elemental Rift is active on the map and will continue unleashing elemental assaults until destroyed.</TM_Alert_ElementalRift_Desc>
   <TM_Alert_LowPortal_Label>Arcane Portal low charge</TM_Alert_LowPortal_Label>
   <TM_Alert_LowPortal_Desc>A paired Arcane Portal is below 10% arcane charge and may be unable to transport colonists until recharged by a mage.</TM_Alert_LowPortal_Desc>
-
-  <!-- Tactical Enemy Spell Telegraphing -->
   <TM_Telegraph_Interrupted>Interrupted: {0}!</TM_Telegraph_Interrupted>
   <TM_Telegraph_DeathBlast>Arcane Blast</TM_Telegraph_DeathBlast>
-
-  <!-- Unified Settings Hub -->
   <TM_Settings_Search>Search:</TM_Settings_Search>
   <TM_Settings_PresetChallenge>Challenge</TM_Settings_PresetChallenge>
   <TM_Settings_PresetEasy>Relaxed</TM_Settings_PresetEasy>
@@ -60,8 +49,6 @@
   <TM_Settings_EnableAllClasses>Enable All Classes</TM_Settings_EnableAllClasses>
   <TM_Settings_DisableAllClasses>Disable All Classes</TM_Settings_DisableAllClasses>
   <TM_DeathRetaliationRadius>Death Retaliation blast radius:</TM_DeathRetaliationRadius>
-
-  <!-- Grimoire & Colony Atlas UX -->
   <TM_Grimoire_SwitchColonistTip>Switch between class-capable colonists</TM_Grimoire_SwitchColonistTip>
   <TM_Grimoire_AutoFollowTip>Auto-switch Grimoire when selecting another colonist (click to pin current pawn)</TM_Grimoire_AutoFollowTip>
   <TM_Grimoire_AutoFollowPinnedTip>Grimoire pinned to current pawn (click to auto-follow selected colonist)</TM_Grimoire_AutoFollowPinnedTip>
@@ -84,4 +71,27 @@
   <TM_Grimoire_PlanModeTip>Queue skill point upgrades in advance (even at 0 SP). Clicking Apply spends any points available now and saves the remaining build queue — as the pawn levels up, upgrades are purchased automatically in order without nagging level-up pop-ups.</TM_Grimoire_PlanModeTip>
   <TM_Grimoire_PlanClearSaved>Clear Plan</TM_Grimoire_PlanClearSaved>
   <TM_Grimoire_QueuedSpShort>queued</TM_Grimoire_QueuedSpShort>
+  <TM_UpgradeRuneCarving>upgrade rune engraving</TM_UpgradeRuneCarving>
+  <TM_UpgradeArcaneTattoo>upgrade arcane tattoo</TM_UpgradeArcaneTattoo>
+  <TM_RuneGuard_NotGolemancer>requires Golemancer with Rune Carving</TM_RuneGuard_NotGolemancer>
+  <TM_RuneGuard_SkillDisabled>Crafting and Artistic must be enabled</TM_RuneGuard_SkillDisabled>
+  <TM_RuneGuard_RankTooLow>rune is already at or above this Golemancer's rank</TM_RuneGuard_RankTooLow>
+  <TM_RuneGuard_InsufficientMana>insufficient mana ({0} needed)</TM_RuneGuard_InsufficientMana>
+  <TM_ImplantOvercharge_Bracket>Crystal · {0}d</TM_ImplantOvercharge_Bracket>
+  <TM_ImplantOvercharge_TipHeader>Mana Crystal Overcharge (+1 Quality Tier, {0}d left): +{1}% part efficiency, +25% implant stats</TM_ImplantOvercharge_TipHeader>
+  <TM_ImplantOvercharge_StatReport>Crystal-overcharged magical implants</TM_ImplantOvercharge_StatReport>
+  <TM_CrystalImplant_GizmoLabel>Infuse Implant ({0}d)...</TM_CrystalImplant_GizmoLabel>
+  <TM_CrystalImplant_GizmoDesc>Infuse 1 Pure Mana Crystal into an installed Magical Implant on a colonist, elevating its quality tier for {0} days (+15% part efficiency and +25% implant bonuses).</TM_CrystalImplant_GizmoDesc>
+  <TM_CrystalImplant_MenuTitle>Infuse Magical Implant</TM_CrystalImplant_MenuTitle>
+  <TM_CrystalImplant_NoneInstalled>no colonists have magical implants</TM_CrystalImplant_NoneInstalled>
+  <TM_CrystalImplant_RefreshTag>refresh {0}d</TM_CrystalImplant_RefreshTag>
+  <TM_CrystalImplant_MenuSelf>Overcharge own {0} ({1}) [{2}]</TM_CrystalImplant_MenuSelf>
+  <TM_CrystalImplant_MenuPick>Infuse colonist's magical implant ({0} available)...</TM_CrystalImplant_MenuPick>
+  <TM_CrystalImplant_NoActor>No capable colonist can reach the Pure Mana Crystal.</TM_CrystalImplant_NoActor>
+  <TM_CrystalImplant_AlreadyActiveTag>active {0}d → refresh {1}d</TM_CrystalImplant_AlreadyActiveTag>
+  <TM_CrystalImplant_SuccessMsg>{0}'s {1} ({2}) has been overcharged with a Pure Mana Crystal for {3} days (+15% part efficiency &amp; +25% implant stats).</TM_CrystalImplant_SuccessMsg>
+  <TM_RunicSynergy_BracketResonant>Resonant</TM_RunicSynergy_BracketResonant>
+  <TM_RunicSynergy_ImplantTip>Golemancer Runic Resonance ({0}): +{1}% part efficiency, +{2}% power, -{3}% cooldown</TM_RunicSynergy_ImplantTip>
+  <TM_RunicSynergy_RuneResonanceTip>Arcane Prosthetic Resonance: +{0}% bonus part efficiency, +{1}% arcane/martial power, -{2}% ability cooldown</TM_RunicSynergy_RuneResonanceTip>
+  <TM_RunicSynergy_AetherModulationTip>Aether Modulation: +{0}% safe mana overload ceiling, -{1}% Arcane Overload &amp; Wild Aether strain</TM_RunicSynergy_AetherModulationTip>
 </LanguageData>

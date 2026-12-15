@@ -8687,45 +8687,33 @@ namespace TorannMagic
         {
             public static void Postfix(ref Job __result, Pawn pawn, Thing thing, bool forced = false)
             {
-                if (!((__result == null || pawn == null || thing == null) | forced))
+                if (__result == null || pawn == null || thing is not IBillGiver) return;
+                Bill bill = __result.bill;
+                RecipeDef recipe = bill?.recipe;
+                if (!RuneCarvingSurgeryGuard.IsRuneCarvingRecipe(recipe)) return;
+                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(pawn, recipe, bill, forced, out string failReason))
                 {
-                    IBillGiver billGiver = thing as IBillGiver;
-                    if (billGiver != null)
-                    {
-                        Bill bill = __result.bill;
-                        if (bill != null)
-                        {
-                            RecipeDef recipe = bill.recipe;
-                            if (recipe != null && ConfirmRuneCarving(pawn, billGiver, recipe))
-                            {
-                                __result = null;
-                            }
-                        }
-                    }
+                    if (forced && !string.IsNullOrEmpty(failReason))
+                        Verse.AI.JobFailReason.Is(failReason);
+                    __result = null;
                 }
             }
+        }
 
-            private static bool ConfirmRuneCarving(Pawn pawn, IBillGiver billGiver, RecipeDef recipe)
+        [HarmonyPatch(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew))]
+        public static class RuneCarving_PawnAllowedToStartAnew_Patch
+        {
+            public static void Postfix(Bill __instance, Pawn p, ref bool __result)
             {
-                if (recipe == null || !recipe.IsSurgery)
+                if (!__result || __instance == null || p == null) return;
+                RecipeDef recipe = __instance.recipe;
+                if (!RuneCarvingSurgeryGuard.IsRuneCarvingRecipe(recipe)) return;
+                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(p, recipe, __instance, forced: false, out string failReason))
                 {
-                    return false;
+                    if (!string.IsNullOrEmpty(failReason))
+                        Verse.AI.JobFailReason.Is(failReason);
+                    __result = false;
                 }
-                if (!(recipe == TorannMagicDefOf.TM_RuneCarveBodyPart))
-                {
-                    return false;
-                }
-                return !IsCapableRuneCarver(pawn, recipe);
-            }
-
-            private static bool IsCapableRuneCarver(Pawn p, RecipeDef recipe)
-            {
-                if (p?.RaceProps.Humanlike != true || p.skills == null || p.workSettings?.WorkIsActive(WorkTypeDefOf.Doctor) != true ||
-                    !recipe.PawnSatisfiesSkillRequirements(p) || !p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
-                    !p.health.capacities.CapableOf(PawnCapacityDefOf.Moving) || p.skills.GetSkill(SkillDefOf.Artistic).TotallyDisabled ||
-                    p.skills.GetSkill(SkillDefOf.Crafting).TotallyDisabled) return false;
-                var magic = ClassProgression.GolemancerLifecycle.RuneOwner(p);
-                return magic?.Mana != null && magic.Mana.CurLevel >= ClassProgression.GolemancerLifecycle.RuneCost(magic);
             }
         }
 

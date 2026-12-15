@@ -166,6 +166,9 @@
         </statOffsets>
       </li>
     </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant"/>
+    </comps>
   </HediffDef>
 
   <HediffDef ParentName="TM_ArcaneAddedPartBase">
@@ -186,6 +189,9 @@
         </statOffsets>
       </li>
     </stages>
+    <comps>
+      <li Class="TorannMagic.Implants.HediffCompProperties_ArcaneImplant"/>
+    </comps>
   </HediffDef>
 
   <HediffDef ParentName="TM_ArcaneAddedPartBase">
