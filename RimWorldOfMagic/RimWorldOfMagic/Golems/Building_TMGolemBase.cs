@@ -733,6 +733,9 @@ namespace TorannMagic.Golems
             {
                 Find.Selector.ClearSelection();
             }
+#if RW17
+            Extended.GolemUpgradeFlag.CopyToWokenGolem(this, spawnedThing);
+#endif
             return spawnedThing;
         }
 
@@ -966,7 +969,15 @@ namespace TorannMagic.Golems
                     command_Temperature5.icon = ContentFinder<Texture2D>.Get("UI/Commands/TempRaise");
                     yield return (Gizmo)command_Temperature5;
                 }
-            }            
+            }
+            IEnumerable<Gizmo> extraGizmos = Enumerable.Empty<Gizmo>();
+#if RW17
+            Extended.GolemStandbyGizmos.AddWorkstationGizmos(this, ref extraGizmos);
+#endif
+            foreach (Gizmo g in extraGizmos)
+            {
+                yield return g;
+            }
         }
 
         private float RoundedToCurrentTempModeOffset(float celsiusTemp)
@@ -1022,7 +1033,11 @@ namespace TorannMagic.Golems
             }
             //sb.AppendLine("TM_GolemCharge".Translate(this.Energy.StoredEnergyPct));
             sb.AppendLine(InspectStringPartsFromComps());
-            return GenText.TrimEndNewlines(sb.ToString());
+            string inspect = GenText.TrimEndNewlines(sb.ToString());
+#if RW17
+            Extended.GolemInspect.AppendRunes(this, ref inspect);
+#endif
+            return inspect;
             //return baseStr;
         }
   

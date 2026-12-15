@@ -249,6 +249,9 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<float>(ref this.minEnergyPctForAbilities, "minEnergyForAbilities", .2f);
             Scribe_Values.Look<float>(ref this.energyPctShouldAwaken, "energyPctShouldAwaken", 1f);
             Scribe_Deep.Look<Name>(ref this.golemName, "golemName");
+#if RW17
+            Extended.GolemUpgradeFlag.Expose(this);
+#endif
         }
 
         public bool AbilityActive => abilityTick <= abilityMaxTicks;
@@ -412,6 +415,9 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+#if RW17
+            Extended.VesselUtil.OnApplyNeeds(this);
+#endif
         }
 
         protected virtual void ApplyUpgrades()
@@ -780,6 +786,9 @@ namespace TorannMagic.Golems
                 nextCollapseAttempt = now + 60;
                 return;
             }
+#if RW17
+            Extended.VesselUtil.OnDeSpawnGolem(this);
+#endif
             for(int i =0; i < 4; i++)
             {
                 Vector3 rndPos = dormantPosition.ToVector3Shifted();

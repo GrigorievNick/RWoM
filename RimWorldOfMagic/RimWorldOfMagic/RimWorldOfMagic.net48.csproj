@@ -56,6 +56,8 @@
 
   <!-- 1.7-only: Multiplayer compat layer (rwmt fork API) and 1.7 combat-log entry -->
   <ItemGroup>
+    <!-- Golem extensions ship for RimWorld 1.7 only -->
+    <Compile Remove="Golems\Extended\**" />
     <Compile Remove="TMPCompat.cs" />
     <Compile Remove="TMPCompatStartup.cs" />
     <Compile Remove="BattleLogEntry_TMAbilityUsed.cs" />
