@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.95"
+      "version": "1.7.2.96"
     },
     {
       "id": "core",
@@ -1056,6 +1056,14 @@
         "content"
       ],
       "note": "Canonical Vanilla+RWoM Arcane Implant & Implanter icons (17 textures), living Ambient Aether Mana Ecology (50% mana drain/regen pivot, air draw, essence multipliers, perpetual Golem ambient siphon, death Necrotic/mana release), 1x1 Wild Mana Crystal Blooms (300u high-capacity stabilizer, 20 stage/crust sprites, layered <50% reverse sublimation, lossy Mana Crystal harvesting), passive >200% Wind-Catcher Funnel hydrodynamics, 3 Aether Architecture Doors, Odyssey ship hull & vacuum barrier impermeability, Disembodied Spirit no-sleep fix, and Beta Ranger Bow Training / Bladedancer Grimoire fixes across 8 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.96",
+      "components": [
+        "content"
+      ],
+      "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
     }
   ]
 }

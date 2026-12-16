@@ -167,6 +167,7 @@ namespace TorannMagic.ModOptions
         public Dictionary<string, float> FactionMageSettings = new Dictionary<string, float>();
         public Dictionary<string, float> FactionClassWeights = new Dictionary<string, float>();
         public Dictionary<string, string> FactionTechLevelOverrides = new Dictionary<string, string>();
+        public bool AutoAdaptFactionsToWorldTechLevel = true;
         public bool hardModeHealing = false;
         //Custom Class options
         public Dictionary<string, bool> CustomClass = new Dictionary<string, bool>();
@@ -388,6 +389,7 @@ namespace TorannMagic.ModOptions
             {
                 this.FactionTechLevelOverrides = new Dictionary<string, string>();
             }
+            Scribe_Values.Look<bool>(ref this.AutoAdaptFactionsToWorldTechLevel, "AutoAdaptFactionsToWorldTechLevel", true, false);
             Scribe_Values.Look<bool>(ref this.hardModeHealing, "hardModeHealing", false, false);
         }
     }

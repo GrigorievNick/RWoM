@@ -2,9 +2,13 @@
 <LanguageData>
   <TM_ModFactionOptions>Mod Factions Tech Level</TM_ModFactionOptions>
   <TM_ModFactionOptionsDesc>Choose the technology level for A RimWorld of Magic factions (useful for medieval runs or World Tech Level).</TM_ModFactionOptionsDesc>
-  <TM_ModFactionTechInfo>Override the technology level of A RimWorld of Magic factions. Changes apply immediately for new world generation and tech-level mods.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechInfo>Override the technology level of A RimWorld of Magic factions. Lowering a faction below Industrial automatically adapts its firearms, flak armor, helmets, sniper classes (Sniper -> Ranger), trader stocks, and raid loot to Medieval or Neolithic gear.</TM_ModFactionTechInfo>
   <TM_ModFactionTechDefault>Default ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAutoBadge>Auto ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>Auto-adapt factions &amp; gear when World Tech Level is below Industrial</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>When enabled, if a world tech-limiter mod (such as World Tech Level) lowers the planet below Industrial, RWoM's Industrial factions automatically step down to that era with medieval/neolithic bows, armor, Ranger stalkers, and low-tech trade goods so they still spawn naturally.</TM_ModFactionTechAutoWorldDesc>
   <TM_ModFactionTechAllMedieval>Set All Visible to Medieval</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>Set All Visible to Neolithic</TM_ModFactionTechAllNeolithic>
   <TM_ModFactionTechHidden>Hidden</TM_ModFactionTechHidden>
 
   <TM_FactionOptionsWeightsSubtitle>Adjust overall Mage/Fighter frequency per faction, or click "Classes..." to set relative spawn weights for specific classes within each faction.</TM_FactionOptionsWeightsSubtitle>

@@ -100,7 +100,7 @@ namespace TorannMagic.Factions
         {
             "rwom.fire" => "InnerFire", "rwom.necromancer" => "Necromancer", "rwom.warlock" => "Warlock",
             "rwom.gladiator" => "Gladiator", "rwom.bladedancer" => "Bladedancer", "rwom.commander" => "TM_Commander",
-            "rwom.sniper" => "TM_Sniper", "rwom.arcanist" => "Arcanist", "rwom.shadow" => "TM_TheShadow", _ => null
+            "rwom.sniper" => "TM_Sniper", "rwom.ranger" => "Ranger", "rwom.arcanist" => "Arcanist", "rwom.shadow" => "TM_TheShadow", _ => null
         };
 
         private static bool IsMagic(string id) => id == "rwom.fire" || id == "rwom.necromancer" ||

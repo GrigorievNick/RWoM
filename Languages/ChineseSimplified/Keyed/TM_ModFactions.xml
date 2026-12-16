@@ -2,9 +2,13 @@
 <LanguageData>
   <TM_ModFactionOptions>模组阵营科技等级</TM_ModFactionOptions>
   <TM_ModFactionOptionsDesc>选择 A RimWorld of Magic 阵营的科技等级（适用于中世纪开局或 World Tech Level 等模组）。</TM_ModFactionOptionsDesc>
-  <TM_ModFactionTechInfo>覆盖 A RimWorld of Magic 阵营的科技等级。更改会立即生效，适用于新世界生成和科技等级模组。</TM_ModFactionTechInfo>
+  <TM_ModFactionTechInfo>覆盖 A RimWorld of Magic 阵营的科技等级。降至工业时代以下时，会自动将其枪械、防弹衣、头盔、狙击手职业（转为游侠）、商队货物与袭击战利品替换为中世纪或新石器时代装备。</TM_ModFactionTechInfo>
   <TM_ModFactionTechDefault>默认 ({0})</TM_ModFactionTechDefault>
-  <TM_ModFactionTechAllMedieval>全部可见阵营设为中世纪</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAutoBadge>自动 ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>当世界科技上限低于工业时代时自动适配阵营与装备</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>启用后，若使用 World Tech Level 等模组将世界科技限制在工业时代以下，RWoM 工业阵营会自动降级并换装弓弩、板甲/披风与游侠职业，正常在世界中生成。</TM_ModFactionTechAutoWorldDesc>
+  <TM_ModFactionTechAllMedieval>全部可见设为中世纪</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>全部可见设为新石器</TM_ModFactionTechAllNeolithic>
   <TM_ModFactionTechHidden>隐藏</TM_ModFactionTechHidden>
 
   <TM_FactionOptionsWeightsSubtitle>调整各阵营法师/战士的总体出现倍率，或点击“职业权重...”单独设置该阵营内各具体职业的生成权重。</TM_FactionOptionsWeightsSubtitle>

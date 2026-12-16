@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using TorannMagic.Factions;
 using UnityEngine;
 using Verse;
 
@@ -166,21 +167,56 @@ namespace TorannMagic.ModOptions
 
         internal static void ResetOriginalCacheForTests()
         {
+            FactionLowTechLoadoutAdapter.ResetSnapshotsForTests();
             originalTechLevels.Clear();
+        }
+
+        public static TechLevel GetEffectiveTechLevel(FactionDef def, out bool isAutoWorldAdapted, out bool hasLowTechConstraint)
+        {
+            isAutoWorldAdapted = false;
+            hasLowTechConstraint = false;
+            if (def == null) return TechLevel.Undefined;
+
+            CaptureOriginal(def);
+            TechLevel original = originalTechLevels[def.defName];
+            TechLevel? chosen = GetOverride(def.defName);
+            bool hasWorldCap = FactionLowTechLoadoutAdapter.TryGetActiveWorldTechLevelCap(out TechLevel worldCap)
+                && IsSelectable(worldCap);
+
+            if (chosen.HasValue)
+            {
+                hasLowTechConstraint = chosen.Value < TechLevel.Industrial || (hasWorldCap && worldCap < TechLevel.Industrial);
+                return chosen.Value;
+            }
+
+            if (hasWorldCap
+                && !def.hidden
+                && Settings.Instance?.AutoAdaptFactionsToWorldTechLevel != false
+                && worldCap < TechLevel.Industrial)
+            {
+                hasLowTechConstraint = true;
+                if (worldCap < original)
+                {
+                    isAutoWorldAdapted = true;
+                    return worldCap;
+                }
+            }
+
+            return original;
         }
 
         private static void ApplyToDef(FactionDef def)
         {
             if (def == null) return;
             CaptureOriginal(def);
-            TechLevel? chosen = GetOverride(def.defName);
-            def.techLevel = chosen ?? originalTechLevels[def.defName];
+            def.techLevel = GetEffectiveTechLevel(def, out _, out bool hasLowTechConstraint);
+            FactionLowTechLoadoutAdapter.ApplyForFaction(def, hasLowTechConstraint);
         }
     }
 
     public class ModFactionTechOptionsWindow : Window
     {
-        public override Vector2 InitialSize => new Vector2(560f, 520f);
+        public override Vector2 InitialSize => new Vector2(600f, 560f);
         private Vector2 scrollPosition = Vector2.zero;
 
         public ModFactionTechOptionsWindow()
@@ -213,7 +249,23 @@ namespace TorannMagic.ModOptions
             float infoHeight = Text.CalcHeight(info, inRect.width);
             Widgets.Label(new Rect(inRect.x, curY, inRect.width, infoHeight), info);
             GUI.color = Color.white;
-            curY += infoHeight + 10f;
+            curY += infoHeight + 8f;
+
+            if (Settings.Instance != null)
+            {
+                bool autoWorld = Settings.Instance.AutoAdaptFactionsToWorldTechLevel;
+                bool prevAuto = autoWorld;
+                Rect autoRect = new Rect(inRect.x, curY, inRect.width, 28f);
+                Widgets.CheckboxLabeled(autoRect, "TM_ModFactionTechAutoWorld".Translate(), ref autoWorld);
+                if ("TM_ModFactionTechAutoWorldDesc".CanTranslate())
+                    TooltipHandler.TipRegion(autoRect, "TM_ModFactionTechAutoWorldDesc".Translate());
+                if (autoWorld != prevAuto)
+                {
+                    Settings.Instance.AutoAdaptFactionsToWorldTechLevel = autoWorld;
+                    ModFactionTechSettings.ApplyAll();
+                }
+                curY += 32f;
+            }
 
             float bottomButtonsHeight = 36f;
             float closeButtonReserve = 48f;
@@ -235,16 +287,19 @@ namespace TorannMagic.ModOptions
                     label += " (" + "TM_ModFactionTechHidden".Translate() + ")";
                 }
 
-                Rect labelRect = new Rect(rowRect.x + 6f, rowRect.y + 4f, rowRect.width * 0.54f, rowHeight - 6f);
+                Rect labelRect = new Rect(rowRect.x + 6f, rowRect.y + 4f, rowRect.width * 0.52f, rowHeight - 6f);
                 Widgets.Label(labelRect, label);
 
                 TechLevel original = ModFactionTechSettings.GetOriginal(def);
                 TechLevel? chosen = ModFactionTechSettings.GetOverride(def.defName);
+                TechLevel effective = ModFactionTechSettings.GetEffectiveTechLevel(def, out bool isAutoAdapted, out _);
                 string btnLabel = chosen.HasValue
                     ? chosen.Value.ToStringHuman().CapitalizeFirst()
-                    : "TM_ModFactionTechDefault".Translate(original.ToStringHuman().CapitalizeFirst()).ToString();
+                    : isAutoAdapted
+                        ? "TM_ModFactionTechAutoBadge".Translate(effective.ToStringHuman().CapitalizeFirst()).ToString()
+                        : "TM_ModFactionTechDefault".Translate(original.ToStringHuman().CapitalizeFirst()).ToString();
 
-                Rect btnRect = new Rect(rowRect.xMax - rowRect.width * 0.42f, rowRect.y + 2f, rowRect.width * 0.41f, rowHeight - 4f);
+                Rect btnRect = new Rect(rowRect.xMax - rowRect.width * 0.45f, rowRect.y + 2f, rowRect.width * 0.44f, rowHeight - 4f);
                 if (Widgets.ButtonText(btnRect, btnLabel))
                 {
                     OpenTechMenu(def, original);
@@ -255,13 +310,19 @@ namespace TorannMagic.ModOptions
             Widgets.EndScrollView();
 
             float btnY = listOuterRect.yMax + 8f;
-            Rect medievalBtn = new Rect(inRect.x, btnY, 200f, 30f);
+            Rect medievalBtn = new Rect(inRect.x, btnY, 195f, 30f);
             if (Widgets.ButtonText(medievalBtn, "TM_ModFactionTechAllMedieval".Translate()))
             {
                 ModFactionTechSettings.SetAllVisible(TechLevel.Medieval);
             }
 
-            Rect resetBtn = new Rect(medievalBtn.xMax + 12f, btnY, 140f, 30f);
+            Rect neolithicBtn = new Rect(medievalBtn.xMax + 8f, btnY, 195f, 30f);
+            if (Widgets.ButtonText(neolithicBtn, "TM_ModFactionTechAllNeolithic".Translate()))
+            {
+                ModFactionTechSettings.SetAllVisible(TechLevel.Neolithic);
+            }
+
+            Rect resetBtn = new Rect(neolithicBtn.xMax + 8f, btnY, 136f, 30f);
             if (Widgets.ButtonText(resetBtn, "Default"))
             {
                 ModFactionTechSettings.ResetAll();

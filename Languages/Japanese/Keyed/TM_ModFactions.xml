@@ -2,9 +2,13 @@
 <LanguageData>
   <TM_ModFactionOptions>MOD派閥の技術レベル</TM_ModFactionOptions>
   <TM_ModFactionOptionsDesc>A RimWorld of Magicの各派閥の技術レベルを選択します（中世プレイやWorld Tech Level併用時に便利です）。</TM_ModFactionOptionsDesc>
-  <TM_ModFactionTechInfo>A RimWorld of Magic派閥の技術レベルを上書きします。変更は新規ワールド生成時や技術レベル制限MODに即座に反映されます。</TM_ModFactionTechInfo>
+  <TM_ModFactionTechInfo>A RimWorld of Magic派閥の技術レベルを上書きします。工業時代未満に下げると、銃器・防弾チョッキ・ヘルメット・スナイパー職（レンジャーへ変更）・交易品・襲撃戦利品が中世／新石器仕様に自動適応されます。</TM_ModFactionTechInfo>
   <TM_ModFactionTechDefault>デフォルト ({0})</TM_ModFactionTechDefault>
-  <TM_ModFactionTechAllMedieval>表示中の派閥をすべて中世に設定</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAutoBadge>自動 ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>ワールド技術上限が工業時代未満のとき派閥と装備を自動適応</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>有効時、World Tech Level等で世界技術が工業時代未満に制限されると、RWoMの工業派閥も自動的にその時代へ適応し、弓・クロスボウ・鎧・レンジャー装備でワールドに生成されます。</TM_ModFactionTechAutoWorldDesc>
+  <TM_ModFactionTechAllMedieval>表示中をすべて中世へ</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>表示中をすべて新石器へ</TM_ModFactionTechAllNeolithic>
   <TM_ModFactionTechHidden>非表示</TM_ModFactionTechHidden>
   <TM_FactionOptionsWeightsSubtitle>派閥ごとの魔術師・戦士の全体出現頻度を調整するか、「クラス...」をクリックして派閥内の特定クラスの相対出現重みを設定します。</TM_FactionOptionsWeightsSubtitle>
   <TM_FactionOptionsShowHidden>非表示の派閥を表示</TM_FactionOptionsShowHidden>

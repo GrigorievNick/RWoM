@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.95",
+      "version": "1.7.2.96",
       "updatedDate": "2026-12-16",
       "changelog": [
+        {
+          "version": "1.7.2.96",
+          "date": "2026-12-16",
+          "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
+        },
         {
           "version": "1.7.2.95",
           "date": "2026-12-16",
@@ -64,11 +69,6 @@
           "version": "1.7.2.85",
           "date": "2026-12-15",
           "note": "Bespoke per-spell GPU hit geometries (Shadow Bolt, Shadow Step, Soul Bond, Raise Undead, Heal, Frost & 10 shader modes), toggleable Aether Flow overlay during construction, Modular Aether Belt & Horax Cultist shield balance, and Autocast toggles restored for custom/Kure/child skills."
-        },
-        {
-          "version": "1.7.2.84",
-          "date": "2026-12-15",
-          "note": "Waylith GPU GLSL 450 visual effects and Aether Flow caustics engine for RimWorld 1.7 with 3 live-switchable Mod Settings tiers (Classic, Enhanced, Ultra), offline Navier-Stokes 64-frame fluid atlases, LoS-occluded 3D vortex plumes, GPU ballistic ejecta, helical beams, and 8-language localization parity."
         }
       ]
     },
