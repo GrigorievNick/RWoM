@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). See docs/golems/CHANGES.md. -->
+  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). -->
 
   <!-- Part 9: rest when idle + energy bar -->
   <TM_GolemEnergyBar>Golem energy</TM_GolemEnergyBar>
   <TM_GolemEnergyBarDesc>Current golem energy. The white line is its rest threshold ({0}): below it the golem goes back to its workstation to recharge.</TM_GolemEnergyBarDesc>
   <TM_GolemRestIdle>Rest when idle</TM_GolemRestIdle>
-  <TM_GolemRestIdleDesc>The golem sleeps in its workstation and recharges whenever nothing needs it, and never stays up to work.\n\nIt wakes when:\n- its golemancer is drafted (needs "follows master" and "only when drafted"),\n- an enemy comes inside its threat range.\n\nIt goes back to sleep after 10 seconds with none of these. Turning this on also turns off "wake when charged".</TM_GolemRestIdleDesc>
-  <TM_GolemRestAway>{0} is resting here, away from its workstation. Draft its golemancer to wake it.</TM_GolemRestAway>
+  <TM_GolemRestIdleDesc>The golem sleeps in its workstation and recharges whenever nothing needs it, and never stays up to work.\n\nIt wakes when:\n- its golemancer is drafted (needs "follows master" and "only when drafted"),\n- its golemancer forms a caravan on this map (it then joins that caravan),\n- an enemy comes inside its threat range.\n\nIt goes back to sleep after 10 seconds with none of these. Turning this on also turns off "wake when charged".</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} is resting here. A sleeping golem is left behind when a caravan leaves: draft its golemancer to wake it before reforming the caravan.</TM_GolemRestAway>
+
+  <!-- Part 10: wake golems for caravans -->
+  <TM_GolemCaravanWoke>{0} sleeping golem(s) woke up to join the caravan. Those you don't take go back to sleep.</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>The forming caravan is waiting for {0}, which is dormant in its workstation (low energy). Wake it or remove it from the caravan.</TM_GolemCaravanWaitingDormant>
 
 </LanguageData>
