@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,13 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            TryPatch(harmony, "wake sleeping golems for Form/Reform caravan",
+                AccessTools.Method(typeof(Dialog_FormCaravan), "PostOpen"),
+                prefix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostOpen_Prefix)));
+            TryPatch(harmony, "woken golems go back to sleep after the caravan window",
+                AccessTools.Method(typeof(Dialog_FormCaravan), "PostClose"),
+                postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostClose_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using RimWorld.Planet;
 using TorannMagic.Golems;
 using UnityEngine;
 using Verse;
@@ -19,7 +20,8 @@ namespace TorannMagic.Golems.Extended
     }
 
     // "Rest when idle": the golem sleeps in its workstation whenever nothing needs it, wakes when its golemancer
-    // drafts (needs "follows master" + "only when drafted") or an enemy is in its threat range, and goes back
+    // drafts or forms a caravan on its map (needs "follows master" + "only when drafted"; it then joins that
+    // caravan) or an enemy is in its threat range, and goes back
     // to sleep after 10 s idle. Turning it on lowers the wake threshold to 10% (old value is put back when off).
     public class GolemStandbyState : GameComponent
     {
@@ -95,7 +97,13 @@ namespace TorannMagic.Golems.Extended
             if (comp == null || !comp.followsMaster || !comp.followsMasterDrafted) return false;
             Pawn m = comp.pawnMaster;
             if (m == null || m.Dead || !m.Spawned || m.Map != map) return false;
-            return m.Drafted;
+            return m.Drafted || MasterCaravanLord(m) != null;
+        }
+
+        private static Lord MasterCaravanLord(Pawn m)
+        {
+            Lord l = m?.GetLord();
+            return l?.LordJob is LordJob_FormAndSendCaravan ? l : null;
         }
 
         public override void GameComponentTick()
@@ -113,6 +121,9 @@ namespace TorannMagic.Golems.Extended
         private void CheckMap(Map map)
         {
             int now = Find.TickManager.TicksGame;
+
+            try { GolemCaravanWake.WarnDormantInCaravans(map); }
+            catch (Exception e) { GolemLog.ErrorOnce("golem-caravan-dormant", "Checking forming caravans for dormant golems failed; no warning shown.", e); }
 
             // dormant golems: wake when called
             foreach (Building b in map.listerBuildings.allBuildingsColonist.ToList())
@@ -136,7 +147,7 @@ namespace TorannMagic.Golems.Extended
                 catch (Exception e) { GolemLog.ErrorOnce("golem-standby-wake-" + b.ThingID, "Golem rest-when-idle wake check failed for " + b.LabelShort + "; skipped.", e); }
             }
 
-            // awake golems: go to sleep when idle
+            // awake golems: join the golemancer's caravan, or go to sleep when idle
             foreach (Pawn p in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
             {
                 if (!(p is TMPawnGolem)) continue;
@@ -146,6 +157,8 @@ namespace TorannMagic.Golems.Extended
                     if (comp == null) continue;
                     ApplyDefaults(p, comp);
                     if (!IsOn(p)) { idleSince.Remove(p.thingIDNumber); continue; }
+
+                    TryJoinCaravan(p, comp);
 
                     if (StayUp(p, comp))
                     {
@@ -169,6 +182,14 @@ namespace TorannMagic.Golems.Extended
             }
         }
 
+        private static void TryJoinCaravan(Pawn p, CompGolem comp)
+        {
+            if (!comp.followsMaster || !comp.followsMasterDrafted || p.Downed || p.GetLord() != null) return;
+            Lord l = MasterCaravanLord(comp.pawnMaster);
+            if (l == null || comp.pawnMaster.Map != p.Map) return;
+            CaravanFormingUtility.LateJoinFormingCaravan(p, l);
+        }
+
         private static bool StayUp(Pawn p, CompGolem comp)
         {
             if (p.Drafted || p.Downed || p.IsBurning() || p.GetLord() != null) return true;
@@ -184,10 +205,11 @@ namespace TorannMagic.Golems.Extended
             return false;
         }
 
-        private void GoRest(Pawn p, CompGolem comp)
+        // walk back to the workstation and sleep there, or sleep where it stands; also used by GolemCaravanWake
+        public static void GoRest(Pawn p, CompGolem comp)
         {
             Map map = p.Map;
-            sentToRest.Add(p.thingIDNumber);
+            Get()?.sentToRest.Add(p.thingIDNumber);
             comp.shouldDespawn = true;
             if (comp.dormantMap == map && comp.dormantPosition.IsValid && comp.dormantPosition.InBounds(map)
                 && comp.dormantPosition.Walkable(map) && comp.dormantPosition.Standable(map)
@@ -199,7 +221,7 @@ namespace TorannMagic.Golems.Extended
             }
             else
             {
-                comp.despawnNow = true; // rest where it stands
+                comp.despawnNow = true; // rest where it stands (e.g. on a caravan map)
                 if (!map.IsPlayerHome)
                     Messages.Message("TM_GolemRestAway".Translate(p.LabelShort), new LookTargets(p.Position, map), MessageTypeDefOf.CautionInput, false);
             }
