@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Stone, Maharal and Flesh golems get Mining, Hauling and BasicWorker (priority 3), shown as toggles in the Abilities window.
+       Starting Mining skill: stone 8, Maharal 6, Flesh 4. Their think trees get RoM's golem work node after JobGiver_GolemJobs. -->
+
+  <!-- 1. Work types -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[@Name="TM_StoneGolem"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>8</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Maharal"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>6</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TMDefs.TM_GolemDef[defName="TM_Golem_Flesh"]</xpath>
+      <value>
+        <golemWorkTypes>
+          <li><workTypeDef>Mining</workTypeDef><priority>3</priority><upgradedSkill>Mining</upgradedSkill><initialSkillLevel>4</initialSkillLevel></li>
+          <li><workTypeDef>Hauling</workTypeDef><priority>3</priority></li>
+          <li><workTypeDef>BasicWorker</workTypeDef><priority>3</priority></li>
+        </golemWorkTypes>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 2. Work node in their behavior trees (stone types share TM_Golem_StoneBehavior) -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_StoneBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_StoneBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_MaharalBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_MaharalBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_FleshBehavior"]/thinkRoot/subNodes[not(li[@Class="TorannMagic.Golems.JobGiver_Work"])]/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+    <match Class="PatchOperationInsert">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_FleshBehavior"]/thinkRoot/subNodes/li[@Class="TorannMagic.Golems.JobGiver_GolemJobs"]</xpath>
+      <order>Append</order>
+      <value><li Class="TorannMagic.Golems.JobGiver_Work"/></value>
+    </match>
+  </Operation>
+
+</Patch>
