@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            // Golem runes
+            TryPatch(harmony, "golem rune bills need a rune carver",
+                AccessTools.Method(typeof(Bill), "PawnAllowedToStartAnew", new[] { typeof(Pawn) }),
+                postfix: M(typeof(GolemRunePatches), nameof(GolemRunePatches.PawnAllowed_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

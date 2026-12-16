@@ -3,4 +3,17 @@
 
   <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). -->
 
+  <!-- Part 11: golem runes -->
+  <TM_GolemRuneCarved>A {0} was carved on {1}'s {2}.</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0} failed to carve a rune on {1}'s {2}: {3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>Needs a golemancer who knows Rune Carving</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>no golem is resting in the workstation</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>{0} has no free part of that kind (or no rune there to scour)</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>Golem rune bill skipped: {0}. Ingredients returned.</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>The rune on {0}'s {1} was scoured away.</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>{0} stored</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>Gives back {0}% of the energy the golem spends while awake.</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>Runes: {0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>Tattoos: {0}</TM_GolemInspectTattoos>
+
 </LanguageData>
