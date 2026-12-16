@@ -35,6 +35,8 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode", PumpOutletCrucibleThresholdAutomationHysteresisStandbyPowerAndEcoMode);
         yield return new("AetherFlow.GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec", GrimoireAdvanceAutoLevelPlannerZeroSpQueueFifoSavingScribeAndRespec);
         yield return new("AetherFlow.PartialPlanetCoverageFrontsStayOnPlayableMapAndMigrateLegacySaves", PartialPlanetCoverageFrontsStayOnPlayableMapAndMigrateLegacySaves);
+        yield return new("AetherFlow.AmbientAetherHediffLiveReadoutStatEffectsAnd8LanguageParity", AmbientAetherHediffLiveReadoutStatEffectsAnd8LanguageParity);
+        yield return new("AetherFlow.DynamicGlobalAndLocalWindEvolutionAndVoidMonolithSeepage", DynamicGlobalAndLocalWindEvolutionAndVoidMonolithSeepage);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -2181,5 +2183,274 @@ internal static class AetherFlowTests
         Check.Equal(4, wc5.ActiveFronts.Count, "5% dev world scales target front count to 4");
         Check.Equal(true, wc5.ActiveFronts.All(fr => wc5.IsDirectionInPlayableWorld(fr.CenterDir, marginDeg: 0.5f) && fr.RadiusRad <= 0.08f),
             "5% dev world scales front radii down proportionally and keeps all 4 inside the 9-deg cap");
+    }
+
+    private static void AmbientAetherHediffLiveReadoutStatEffectsAnd8LanguageParity(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(20, 20);
+        var ambientDef = DefDatabase<HediffDef>.GetNamedSilentFail(AmbientAetherInfluenceUtility.HediffDefName);
+        if (ambientDef == null)
+        {
+            ambientDef = new HediffDef
+            {
+                defName = AmbientAetherInfluenceUtility.HediffDefName,
+                hediffClass = typeof(Hediff_AmbientAether),
+                label = "aether flow",
+                isBad = false,
+                tendable = false,
+                makesSickThought = false,
+                everCurableByItem = false,
+                initialSeverity = 0.5f,
+                maxSeverity = 1.0f,
+                stages = [new HediffStage { becomeVisible = true }]
+            };
+            DefDatabase<HediffDef>.Add(ambientDef);
+        }
+        Check.Equal(typeof(Hediff_AmbientAether), ambientDef.hediffClass, "TM_AmbientAetherInfluenceHD uses Hediff_AmbientAether");
+        Check.Equal(false, ambientDef.isBad || ambientDef.tendable || ambientDef.makesSickThought,
+            "TM_AmbientAetherInfluenceHD never triggers medical tending or sickness alerts");
+
+        AmbientAetherStatPartRegistrar.Register();
+
+        // 1. Reproduce user screenshot scenario: Colonist & Mage standing on 123% Mana + 9% Wild Aether!
+        var (colonist, _, _) = PawnWithComps(false, false);
+        var (mage, compMagic, _) = PawnWithComps(true, false);
+        IntVec3 wildCell = new(8, 0, 8);
+        Set(colonist, "mapIndexOrState", (sbyte)0);
+        Set(colonist, "positionInt", wildCell);
+        Set(mage, "mapIndexOrState", (sbyte)0);
+        Set(mage, "positionInt", wildCell);
+
+        int wildIdx = sb.Flow.Solver!.CellToIndex(wildCell.x, wildCell.z);
+        sb.Flow.Solver.ReadDensity[wildIdx] = 1.23f;
+        sb.Flow.Solver.ReadImpurity(TMAetherImpurityRegistry.SlotWildSurge)[wildIdx] = 0.09f;
+
+        AmbientAetherInfluenceUtility.EnsureOnPawn(colonist);
+        AmbientAetherInfluenceUtility.EnsureOnPawn(mage);
+        var colHd = colonist.health.hediffSet.GetFirstHediffOfDef(ambientDef) as Hediff_AmbientAether;
+        var mageHd = mage.health.hediffSet.GetFirstHediffOfDef(ambientDef) as Hediff_AmbientAether;
+        Check.NotNull(colHd, "Ambient Aether Hediff attached to non-mage colonist");
+        Check.NotNull(mageHd, "Ambient Aether Hediff attached to mage colonist");
+        Check.Equal(true, colHd!.Visible && mageHd!.Visible, "Ambient Aether Hediff is visible on both pawns");
+
+        // Non-mage at 123% Mana + 9% Wild Aether gets live WorkSpeedGlobal stimulation (+1.44%) & crisp readout
+        Check.Equal(true, colHd.LabelInBrackets.Contains("123%") && colHd.LabelInBrackets.Contains("9%"),
+            $"Colonist LabelInBrackets reflects 123% mana and 9% Wild Aether: '{colHd.LabelInBrackets}'");
+        var workPart = new StatPart_AmbientAether { parentStat = StatDefOf.WorkSpeedGlobal ?? new StatDef { defName = "WorkSpeedGlobal" } };
+        float workVal = 1.00f;
+        workPart.TransformValue(StatRequest.For(colonist), ref workVal);
+        Check.Equal(true, workVal > 1.01f && workVal < 1.03f, $"9% Wild Aether grants live WorkSpeedGlobal micro-boost: {workVal:F4}");
+        Check.Equal(true, !string.IsNullOrEmpty(workPart.ExplanationPart(StatRequest.For(colonist))),
+            "StatPart_AmbientAether provides vanilla Stat Info Card breakdown");
+
+        // Mage at 123% Mana + 9% Wild Aether gets +17% Mana Regen AND +3.15% Spell Power!
+        Check.Equal(true, AmbientAetherInfluenceUtility.Evaluate(mage, out var mageRep), "Evaluate succeeds for mage");
+        Check.Equal(true, mageRep.ManaRegenMultiplier > 1.15f && mageRep.ManaRegenMultiplier < 1.19f,
+            $"123% Mana + 9% Wild Aether gives ~1.17x Mana Regen: actual {mageRep.ManaRegenMultiplier:F3}");
+        Check.Equal(true, Mathf.Abs(mageRep.SpellPowerOffset - 0.0315f) < 0.001f,
+            $"9% Wild Aether gives +3.15% live Spell Power: actual {mageRep.SpellPowerOffset:F4}");
+        Check.Equal(true, mageHd.LabelInBrackets.Contains("123%") && mageHd.LabelInBrackets.Contains("9%"),
+            $"Mage LabelInBrackets shows density, Wild Aether %, regen & power: '{mageHd.LabelInBrackets}'");
+        string tip = mageHd.TipStringExtra;
+        Check.Equal(true, tip.Contains("123%") && tip.Contains("9%") && tip.Contains("215%") && tip.Contains("25%"),
+            $"Mage TipStringExtra breaks down cell mana, dissolved essence, effects, and overload thresholds:\n{tip}");
+
+        // 2. Anima Grace (12%) boosts Natural Healing & Immunity Gain on living pawn
+        sb.Flow.Solver.ReadImpurity(TMAetherImpurityRegistry.SlotWildSurge)[wildIdx] = 0f;
+        sb.Flow.Solver.ReadImpurity(TMAetherImpurityRegistry.SlotAnimaGrace)[wildIdx] = 0.12f;
+        Check.Equal(true, AmbientAetherInfluenceUtility.Evaluate(colonist, out var animaRep)
+            && animaRep.InjuryHealingOffset > 0.02f && animaRep.ImmunityGainOffset > 0.01f,
+            $"12% Anima Grace grants live natural healing (+{animaRep.InjuryHealingOffset:P1}) and immunity (+{animaRep.ImmunityGainOffset:P1})");
+
+        // 3. Disabling Aether Flow in Mod Settings immediately flags Hediff_AmbientAether for removal
+        Settings.Instance!.enableAetherFlow = false;
+        Check.Equal(false, colHd.Visible, "Hediff hides immediately when Aether Flow is disabled");
+        Check.Equal(true, colHd.ShouldRemove, "Hediff auto-removes when Aether Flow is disabled");
+        Settings.Instance.enableAetherFlow = true;
+
+        // 4. Verify 8-language parity for all 33 TM_AmbientHd_* keys + DefInjected HediffDef
+        string repoRoot = f.Repository;
+        string[] langs = ["English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian"];
+        XDocument enDoc = XDocument.Load(Path.Combine(repoRoot, "v1.7", "Languages", "English", "Keyed", "TM_AetherFlow.xml"));
+        var expectedAmbientKeys = enDoc.Root!.Elements()
+            .Select(e => e.Name.LocalName)
+            .Where(n => n.StartsWith("TM_AmbientHd_", StringComparison.Ordinal))
+            .ToList();
+        Check.Equal(33, expectedAmbientKeys.Count, "33 TM_AmbientHd_* keys defined in English");
+
+        foreach (string lang in langs)
+        {
+            XDocument lDoc = XDocument.Load(Path.Combine(repoRoot, "v1.7", "Languages", lang, "Keyed", "TM_AetherFlow.xml"));
+            var lMap = lDoc.Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string k in expectedAmbientKeys)
+                Check.Equal(true, lMap.TryGetValue(k, out string? val) && !string.IsNullOrWhiteSpace(val), $"{lang} TM_AetherFlow.xml has <{k}>");
+
+            if (lang != "English")
+            {
+                XDocument hdDoc = XDocument.Load(Path.Combine(repoRoot, "v1.7", "Languages", lang, "DefInjected", "HediffDef", "TM_AetherFlow_Defs.xml"));
+                var hdMap = hdDoc.Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+                Check.Equal(true, hdMap.ContainsKey("TM_AmbientAetherInfluenceHD.label") && hdMap.ContainsKey("TM_AmbientAetherInfluenceHD.description"),
+                    $"{lang} DefInjected HediffDef has TM_AmbientAetherInfluenceHD");
+            }
+        }
+    }
+
+    private static void DynamicGlobalAndLocalWindEvolutionAndVoidMonolithSeepage(RuntimeFixture f)
+    {
+        _ = f;
+        // 1. Global Planetary Leyline Rossby-Wave Meanders & Barometric Surge/Drain Wind Circulation
+        using var sb = new AetherSandbox(26, 26);
+        var world = (World)RuntimeHelpers.GetUninitializedObject(typeof(World));
+        world.info = new WorldInfo { seedString = "rwom-dynamic-wind-seed" };
+        var wc = new WorldComponent_AetherCurrents(world);
+        wc.FinalizeInit(fromLoad: false);
+        var frontList = (List<AetherFrontSystem>)typeof(WorldComponent_AetherCurrents)
+            .GetField("activeFronts", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(wc)!;
+        frontList.Clear();
+
+        Vector3 probeDir = new Vector3(0.45f, 0.35f, 0.82f).normalized;
+        Set(sb.Game.tickManager, "ticksGameInt", 2000);
+        WorldAetherSample g0 = wc.SampleDirection(probeDir, 0);
+
+        Set(sb.Game.tickManager, "ticksGameInt", 26000);
+        WorldAetherSample g1 = wc.SampleDirection(probeDir, 0);
+
+        Set(sb.Game.tickManager, "ticksGameInt", 52000);
+        WorldAetherSample g2 = wc.SampleDirection(probeDir, 0);
+
+        float worldShift01 = Vector2.Angle(g0.LocalWind2D, g1.LocalWind2D) + Mathf.Abs(g0.BaseLeylineStrength - g1.BaseLeylineStrength) * 40f;
+        float worldShift02 = Vector2.Angle(g0.LocalWind2D, g2.LocalWind2D) + Mathf.Abs(g0.BaseLeylineStrength - g2.BaseLeylineStrength) * 40f;
+        Check.Equal(true, Mathf.Max(worldShift01, worldShift02) > 4.0f,
+            $"Planetary leyline Rossby waves evolve wind bearing & meander strength over time (shift01={worldShift01:F2}, shift02={worldShift02:F2})");
+
+        // Verify Surge (anticyclonic outward breeze) vs Drain (inward low-pressure draft) deflect regional wind!
+        Vector3 frontNeighbor = Vector3.Slerp(probeDir, Vector3.up, 0.12f).normalized;
+        frontList.Add(new AetherFrontSystem
+        {
+            Id = 901,
+            Kind = AetherFrontKind.Surge,
+            CenterDir = frontNeighbor,
+            DriftAxis = Vector3.right,
+            AngularSpeedRadPerHour = 0.025f,
+            RadiusRad = 0.28f,
+            Intensity = 1.0f,
+            SpawnTick = 52000,
+            ExpiryTick = 140000
+        });
+        WorldAetherSample withSurge = wc.SampleDirection(probeDir, 0);
+        frontList[0].Kind = AetherFrontKind.Drain;
+        WorldAetherSample withDrain = wc.SampleDirection(probeDir, 0);
+        Check.Equal(true, (withSurge.LocalWind2D - withDrain.LocalWind2D).magnitude > 0.08f,
+            $"Passing global Surge vs Drain fronts generate distinct barometric regional wind shifts (delta={(withSurge.LocalWind2D - withDrain.LocalWind2D).magnitude:F3})");
+
+        // 2. Local Map Diurnal/Synoptic Wind-Veer Rotation, Weather Coupling & Drifting Micro-Leyline Ribbons
+        Vector2 baseWind = new Vector2(0.14f, 0.04f);
+        float minAng = 999f, maxAng = -999f;
+        for (int t = 0; t <= 60000; t += 3750)
+        {
+            Vector2 w = sb.Flow.EvaluateLocalWeatherModulatedWind(baseWind, t);
+            float ang = Mathf.Atan2(w.y, w.x) * Mathf.Rad2Deg;
+            if (ang < minAng) minAng = ang;
+            if (ang > maxAng) maxAng = ang;
+        }
+        Check.Equal(true, (maxAng - minAng) > 45f,
+            $"Local mana wind rotates smoothly across >45 deg over a 24h cycle (span={maxAng - minAng:F1} deg)");
+
+        // Weather coupling: Thunderstorm accelerates & veers vs Fog calms
+        var weatherMgr = (WeatherManager)RuntimeHelpers.GetUninitializedObject(typeof(WeatherManager));
+        weatherMgr.curWeather = new WeatherDef { defName = "Fog" };
+        Set(sb.Map, "weatherManager", weatherMgr);
+        Vector2 fogWind = sb.Flow.EvaluateLocalWeatherModulatedWind(baseWind, 12000);
+        weatherMgr.curWeather = new WeatherDef { defName = "RainyThunderstorm" };
+        Vector2 stormWind = sb.Flow.EvaluateLocalWeatherModulatedWind(baseWind, 12000);
+        Check.Equal(true, stormWind.magnitude > fogWind.magnitude * 1.45f,
+            $"Stormy weather drives significantly stronger local mana flow than fog (storm={stormWind.magnitude:F3}, fog={fogWind.magnitude:F3})");
+        weatherMgr.curWeather = new WeatherDef { defName = "Clear" };
+
+        // Drifting micro-leyline ribbons: NaturalResonance shifts across hours instead of staying frozen!
+        float[] snapRes0 = (float[])sb.Flow.Solver!.NaturalResonance.Clone();
+        sb.Flow.RefreshDynamicNaturalResonance(2000, new Vector2(0.15f, 0.02f));
+        Array.Copy(sb.Flow.Solver.NaturalResonance, snapRes0, snapRes0.Length);
+        sb.Flow.RefreshDynamicNaturalResonance(22000, new Vector2(0.03f, 0.15f));
+        float meanResDelta = 0f;
+        for (int i = 0; i < snapRes0.Length; i++)
+            meanResDelta += Mathf.Abs(sb.Flow.Solver.NaturalResonance[i] - snapRes0[i]);
+        meanResDelta /= snapRes0.Length;
+        Check.Equal(true, meanResDelta > 0.04f,
+            $"Micro-leyline NaturalResonance ribbons drift and pivot across the colony over time (meanDelta={meanResDelta:F4})");
+
+        // 3. Indestructible 3x3 Anomaly VoidMonolith Void Haze Seepage & Containment Wall Sealing!
+        ThingDef monolithDef = MakeHeadlessThingDef("VoidMonolith", typeof(Building), 3, 3);
+        monolithDef.category = ThingCategory.Building;
+        monolithDef.passability = Traversability.Impassable;
+        monolithDef.fillPercent = 1.0f;
+        var priorDef = DefDatabase<ThingDef>.GetNamedSilentFail("VoidMonolith");
+        if (priorDef == null) DefDatabase<ThingDef>.Add(monolithDef);
+        else monolithDef = priorDef;
+
+        try
+        {
+            Building monolith = SpawnSandboxBuilding(sb, monolithDef, new IntVec3(12, 0, 12));
+            sb.Map.listerThings.Add(monolith);
+            sb.Flow.RegisterThing(monolith);
+            Check.Equal(true, monolith.OccupiedRect().Width == 3 && monolith.OccupiedRect().Height == 3,
+                "VoidMonolith occupies 3x3 footprint centered at (12,0,12)");
+
+            sb.Flow.StepNowSynchronously(24);
+
+            // Check open cells outside the 3x3 monolith (which spans x=11..13, z=11..13):
+            float openPerimeterMax = 0f;
+            float openMidRangeMax = 0f;
+            foreach (IntVec3 adj in monolith.OccupiedRect().ExpandedBy(1).EdgeCells)
+            {
+                if (sb.Flow.Solver.InBounds(adj.x, adj.z))
+                    openPerimeterMax = Mathf.Max(openPerimeterMax, sb.Flow.SampleCell(adj).Impurity3);
+            }
+            foreach (IntVec3 mid in monolith.OccupiedRect().ExpandedBy(3).EdgeCells)
+            {
+                if (sb.Flow.Solver.InBounds(mid.x, mid.z))
+                    openMidRangeMax = Mathf.Max(openMidRangeMax, sb.Flow.SampleCell(mid).Impurity3);
+            }
+            Check.Equal(true, openPerimeterMax > 0.25f && openMidRangeMax > 0.04f,
+                $"3x3 VoidMonolith actively seeps Void Haze out into surrounding air and downwind (perim={openPerimeterMax:F3}, range3={openMidRangeMax:F3})");
+
+            // Now build a flush 5x5 Faraday Blocking Wall containment chamber around the indestructible 3x3 VoidMonolith!
+            ThingDef blockWallDef = MakeHeadlessThingDef("TM_AetherBlockingWall", typeof(Building), 1, 1);
+            blockWallDef.passability = Traversability.Impassable;
+            blockWallDef.fillPercent = 1.0f;
+            foreach (IntVec3 wallCell in monolith.OccupiedRect().ExpandedBy(1).EdgeCells)
+            {
+                SpawnSandboxBuilding(sb, blockWallDef, wallCell);
+            }
+            // Purge pre-existing outdoor Void Haze outside the 5x5 containment chamber, then run 24 steps
+            CellRect chamber = monolith.OccupiedRect().ExpandedBy(1);
+            for (int z = 0; z < sb.Flow.Solver.Height; z++)
+            {
+                for (int x = 0; x < sb.Flow.Solver.Width; x++)
+                {
+                    if (!chamber.Contains(new IntVec3(x, 0, z)))
+                        sb.Flow.Solver.ConsumeImpurityImmediate(sb.Flow.Solver.CellToIndex(x, z), TMAetherImpurityRegistry.SlotVoidHaze, 1f);
+                }
+            }
+            sb.Flow.StepNowSynchronously(24);
+
+            float outsideLeakMax = 0f;
+            foreach (IntVec3 outside in chamber.ExpandedBy(1).EdgeCells)
+            {
+                if (sb.Flow.Solver.InBounds(outside.x, outside.z))
+                    outsideLeakMax = Mathf.Max(outsideLeakMax, sb.Flow.SampleCell(outside).Impurity3);
+            }
+            Check.Equal(true, outsideLeakMax < 0.002f,
+                $"Faraday Blocking Wall chamber around VoidMonolith seals 100% of Void Haze inside (leak={outsideLeakMax:F5})");
+        }
+        finally
+        {
+            if (priorDef == null)
+            {
+                var keep = DefDatabase<ThingDef>.AllDefsListForReading.Where(d => d != monolithDef).ToList();
+                DefDatabase<ThingDef>.Clear();
+                foreach (var d in keep) DefDatabase<ThingDef>.Add(d);
+            }
+        }
     }
 }

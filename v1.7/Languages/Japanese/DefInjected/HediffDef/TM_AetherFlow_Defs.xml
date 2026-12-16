@@ -37,4 +37,6 @@
   <TM_AetherBeltAnimaRegenHD.label>アニマ生体再生</TM_AetherBeltAnimaRegenHD.label>
   <TM_AetherBeltAnimaRegenHD.description>アニマの恵みの微細注入により痛みを和らげ、瘴気を防ぎ、一般戦闘員の戦闘負傷を急速に治癒します。</TM_AetherBeltAnimaRegenHD.description>
   <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>再生中</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>周囲のエーテル流</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>現在地でポーンに作用しているマナ密度と溶存エッセンスのリアルタイム影響。</TM_AmbientAetherInfluenceHD.description>
 </LanguageData>

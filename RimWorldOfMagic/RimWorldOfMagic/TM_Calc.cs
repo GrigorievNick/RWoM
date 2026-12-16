@@ -4473,6 +4473,7 @@ namespace TorannMagic
 #endif
             string baseName = BaseAbilityDefName(ability.defName);
             if (baseName == "TM_Blink") return false; // destination evaluator only, never a generic cast job
+            if (baseName == "TM_AlterFate") return Verb_AlterFate.ShouldAutocast(caster);
             if (baseName == "TM_ConsumeCorpse" || baseName == "TM_CorpseExplosion" || baseName == "TM_RaiseUndead")
             {
                 return target.Thing is Corpse corpse && !corpse.Destroyed;

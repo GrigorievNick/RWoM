@@ -53,7 +53,7 @@
   <RecipeDef>
     <defName>TM_Forge_ManaweaveFromBioferrite</defName>
     <label>spin bioferrite manaweave</label>
-    <description>Spin pliable bioferrite filaments with cloth and magicyte dust into resilient arcane Manaweave.</description>
+    <description>Spin pliable bioferrite filaments with cloth and reduced magicyte dust into a high-yield batch of 40 Manaweave (+60% output and 40% faster weaving than standard Manaweave).</description>
     <jobString>Spinning bioferrite manaweave.</jobString>
     <workAmount>3600</workAmount>
     <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
@@ -100,7 +100,7 @@
       </thingDefs>
     </fixedIngredientFilter>
     <products>
-      <TM_Manaweave>25</TM_Manaweave>
+      <TM_Manaweave>40</TM_Manaweave>
     </products>
   </RecipeDef>
 

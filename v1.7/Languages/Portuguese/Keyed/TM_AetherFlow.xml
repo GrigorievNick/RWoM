@@ -186,4 +186,37 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_ManaCrucible_RhoCutoffToggle>Auto-pausa antes de excesso de densidade etérea na sala</TM_ManaCrucible_RhoCutoffToggle>
   <TM_ManaCrucible_RhoCutoffToggleTip>Pára o cadinho antes de causar Sobrecarga Arcana (215%).</TM_ManaCrucible_RhoCutoffToggleTip>
   <TM_ManaCrucible_RhoCutoffSlider>Pausar combustão com densidade: &gt;= {0}% (retoma &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>Fluxo de éter: {0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>Vácuo de éter</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>Mana rarefeito</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>Mana denso</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>Mana puro</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>Sobrecarga!</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>PM {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>Poder +{0}%</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>Regenerando</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>Cura +{0}%</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>Trabalho {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>Tensão {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>Protegido</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>Mana na célula: {0}% · Fluxo: {1} c/s ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>Essências de mana dissolvidas:</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>Essências dissolvidas: Mana puro (sem impurezas)</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>Influência atual neste colono:</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>Recuperação de mana: x{0} ({1}{2}%)</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>Poder mágico: +{0}%</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>Custo de mana: {0} · Tempo de lançamento: {1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>Regeneração necrótica: +{0} PV / 3s</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>Velocidade global de trabalho: {0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>Cura natural: +{0}% · Imunidade: +{1}%</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>Limiar de colapso mental: {0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>Vácuo antimagia (&lt;20%): concede Clareza antimagia</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>Santuário antimagia (&lt;18%): alivia Alergia a mana</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>Pressão de éter equilibrada (sem penalização)</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>Cinto Ânima</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>Clareza antimagia</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>Runas (-{0}% sobrecarga)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>Proteção ativa: {0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>Limites de sobrecarga — Densidade: &gt;{0}% · Éter selvagem: &gt;25%</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>Fluxo de éter ambiental</TM_AmbientHd_StatPartLabel>
 </LanguageData>

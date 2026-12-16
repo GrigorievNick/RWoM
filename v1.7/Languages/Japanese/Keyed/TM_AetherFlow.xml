@@ -188,4 +188,37 @@
   <TM_ManaCrucible_RhoCutoffToggle>室内のエーテル密度過多で自動一時停止</TM_ManaCrucible_RhoCutoffToggle>
   <TM_ManaCrucible_RhoCutoffToggleTip>魔力過負荷 (215%) に達する前に燃焼を自動停止します。</TM_ManaCrucible_RhoCutoffToggleTip>
   <TM_ManaCrucible_RhoCutoffSlider>燃焼を停止する密度: &gt;= {0}% (&lt;= {1}%で再開)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>エーテル流: {0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>エーテル真空</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>希薄マナ</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>高密度マナ</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>純粋マナ</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>過負荷!</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>MP {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>威力 +{0}%</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>再生中</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>治癒 +{0}%</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>作業 {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>精神 {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>防護中</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>現在地のマナ: {0}% · 流速: {1} セル/秒 ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>溶存マナ不純物:</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>溶存エッセンス: 純粋マナ (不純物なし)</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>このポーンへの現在の影響:</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>マナ回復速度: x{0} ({1}{2}%)</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>呪文威力: +{0}%</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>マナ消費: {0} · 詠唱時間: {1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>死霊瘴気による傷再生: +{0} HP / 3秒</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>全身作業速度: {0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>自然治癒: +{0}% · 免疫獲得速度: +{1}%</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>精神崩壊しきい値: {0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>対魔真空 (&lt;20%): 対魔の明晰を付与</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>対魔聖域 (&lt;18%): マナアレルギーを緩和</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>安定したエーテル気圧 (ペナルティなし)</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>アニマベルト</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>対魔の明晰</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>ルーン調律 (-{0}% 過負荷)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>有効な防護: {0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>過負荷しきい値 — 密度: &gt;{0}% · 野生エーテル: &gt;25%</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>周囲のエーテル流</TM_AmbientHd_StatPartLabel>
 </LanguageData>

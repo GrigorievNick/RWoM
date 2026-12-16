@@ -106,9 +106,16 @@ namespace TorannMagic.Compatibility
             (Func<Targeter, bool, LocalTargetInfo>)AccessTools.Method(typeof(Targeter), "CurrentTargetUnderMouse")
                 ?.CreateDelegate(typeof(Func<Targeter, bool, LocalTargetInfo>));
 
-        private static readonly Action<Targeter> TargeterConfirmStillValid =
-            (Action<Targeter>)AccessTools.Method(typeof(Targeter), "ConfirmStillValid")
-                ?.CreateDelegate(typeof(Action<Targeter>));
+        private static readonly System.Reflection.MethodInfo TargeterConfirmStillValidMethod =
+            AccessTools.Method(typeof(Targeter), "ConfirmStillValid");
+
+        internal static void ConfirmTargeterStillValid(Targeter targeter)
+        {
+            if (targeter == null)
+                return;
+            PerspectiveShiftCompat.PrepareTargeterForAvatar(targeter);
+            TargeterConfirmStillValidMethod?.Invoke(targeter, null);
+        }
 
         internal static readonly AccessTools.FieldRef<Targeter, Pawn> TargeterCasterField =
             AccessTools.FieldRefAccess<Targeter, Pawn>("caster");
@@ -1337,7 +1344,7 @@ namespace TorannMagic.Compatibility
                 if (verb.UseAbilityProps?.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)
                     return true;
 
-                TargeterConfirmStillValid?.Invoke(targeter);
+                ConfirmTargeterStillValid(targeter);
                 if (!targeter.IsTargeting)
                     return false;
 

@@ -37,4 +37,6 @@
   <TM_AetherBeltAnimaRegenHD.label>біо-регенератор Аніми</TM_AetherBeltAnimaRegenHD.label>
   <TM_AetherBeltAnimaRegenHD.description>Польова мікро-інфузія благодаті Аніми: тамує біль, захищає від міазмів і швидко загоює рани в бою.</TM_AetherBeltAnimaRegenHD.description>
   <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>регенерація</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>ефірний потік</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>Поточна щільність мани та розчинені домішки ефіру, що діють на пішака в його поточній клітинці.</TM_AmbientAetherInfluenceHD.description>
 </LanguageData>

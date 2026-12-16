@@ -171,6 +171,8 @@ namespace TorannMagic.Visuals
 
         private static int lastExplosionTick = -1;
         private static IntVec3 lastExplosionCell = IntVec3.Invalid;
+        private static int explosionsInCurrentTick = 0;
+        private static int lastSightOcclusionMeshTick = -999;
 
         private static int lastProjImpactTick = -1;
         private static int lastProjImpactId = -1;
@@ -625,13 +627,17 @@ namespace TorannMagic.Visuals
             }
 
             float clampedR = Mathf.Clamp(radius, 0.50f, 14f);
+            int curTick = Find.TickManager?.TicksGame ?? 0;
             Mesh sightMesh = null;
             if (useLosOcclusion
                 && impactMode == TM_GpuImpactMode.ExplosivePlume
                 && clampedR >= 2.1f
+                && Plumes.Count < 10
+                && Mathf.Abs(curTick - lastSightOcclusionMeshTick) >= 3
                 && TM_WaylithShaderEngine.ActiveTier == ModOptions.VfxQualityTier.Ultra
                 && UnityData.IsInMainThread)
             {
+                lastSightOcclusionMeshTick = curTick;
                 sightMesh = TM_WaylithShaderEngine.BuildSightOccludedSurface(map, center, clampedR * 1.45f);
             }
 
@@ -1470,9 +1476,15 @@ namespace TorannMagic.Visuals
                 return;
 
             int nowTick = Find.TickManager?.TicksGame ?? 0;
+            if (nowTick != lastExplosionTick)
+            {
+                explosionsInCurrentTick = 0;
+            }
             // Merge multi-damage-pass explosions on the exact same cell in the exact same tick (e.g. LightningBlast EMP+Stun+Bomb)
-            // while allowing ring/cluster explosions on neighboring cells (Overwhelm, Fireball sub-clusters, Fireclaw)!
+            // while allowing ring/cluster explosions on neighboring cells (Overwhelm, Fireball sub-clusters, Fireclaw), capped per tick!
             if (nowTick == lastExplosionTick && (center - lastExplosionCell).LengthHorizontalSquared <= 1)
+                return;
+            if (explosionsInCurrentTick >= 4)
                 return;
 
             string dName = damType?.defName ?? string.Empty;
@@ -1482,6 +1494,9 @@ namespace TorannMagic.Visuals
             Thing lineageOrigin = ClassLineageCombat.Current.Origin;
             Pawn caster = instigator as Pawn;
 
+            // Only emit RWoM magical shader detonations for actual RWoM spell/weapon/golem definitions or active RWoM lineage casts!
+            // Never hijack vanilla or modded non-RWoM explosions (firefoam, extinguishers, vanilla EMP grenades, CE ammo)
+            // merely because the instigator pawn happens to have magic or might unlocked.
             bool isRWoM = dName.StartsWith("TM_", StringComparison.Ordinal)
                        || dName.StartsWith("Iceshard", StringComparison.Ordinal)
                        || wName.StartsWith("TM_", StringComparison.Ordinal)
@@ -1492,14 +1507,50 @@ namespace TorannMagic.Visuals
                        || pName.StartsWith("TM_", StringComparison.Ordinal)
                        || postName == "Fog_Shadows"
                        || lineageOrigin != null
-                       || (caster != null && (caster.GetCompAbilityUserMagic()?.IsMagicUser == true || caster.GetCompAbilityUserMight()?.IsMightUser == true));
+                       || instigator is Golems.TMPawnGolem;
             if (!isRWoM) return;
 
             lastExplosionTick = nowTick;
             lastExplosionCell = center;
+            explosionsInCurrentTick++;
 
             Vector3 worldPos = center.ToVector3Shifted();
             float r = Mathf.Clamp(radius, 1.1f, 12f);
+
+            // 0. Extinguish & EMP utility pulses: render a crisp, lightweight non-occluded wave ring without
+            // full-screen Navier-Stokes fireballs, GenSight raycast meshes, or blinding faceted shard ejecta!
+            bool isExtinguishBlast = damType == DamageDefOf.Extinguish
+                || pName.IndexOf("Extinguish", StringComparison.OrdinalIgnoreCase) >= 0;
+            if (isExtinguishBlast && pName.IndexOf("Snowball", StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                SpawnPlume(
+                    map, worldPos, Mathf.Clamp(r * 0.72f, 1.4f, 4.2f), 0.52f,
+                    TM_VisualSchool.Ice,
+                    new Color(0.56f, 0.88f, 0.98f),
+                    new Color(0.84f, 0.97f, 1.00f),
+                    alphaScale: 0.58f,
+                    useLosOcclusion: false,
+                    impactMode: TM_GpuImpactMode.TemporalSonicRipple,
+                    dirDeg: 0f, symmetry: 6f, twist: 0.85f);
+                return;
+            }
+
+            bool isPureEmpPulse = (damType == DamageDefOf.EMP || pName.Equals("Projectile_EMP", StringComparison.OrdinalIgnoreCase))
+                && pName.IndexOf("LightningStorm", StringComparison.OrdinalIgnoreCase) < 0
+                && pName.IndexOf("LightningCloud", StringComparison.OrdinalIgnoreCase) < 0;
+            if (isPureEmpPulse)
+            {
+                SpawnPlume(
+                    map, worldPos, Mathf.Clamp(r * 0.78f, 1.6f, 5.2f), 0.58f,
+                    TM_VisualSchool.Lightning,
+                    new Color(0.38f, 0.76f, 1.00f),
+                    new Color(0.76f, 0.94f, 1.00f),
+                    alphaScale: 0.68f,
+                    useLosOcclusion: false,
+                    impactMode: TM_GpuImpactMode.TemporalSonicRipple,
+                    dirDeg: 0f, symmetry: 8f, twist: 1.15f);
+                return;
+            }
 
             // 1. Veil of Shadows & Smoke Cloud: spawn a persistent billowing dark-umbral GPU shroud instead of a fiery bomb flash!
             if (postName == "Fog_Shadows" || pName.IndexOf("VeilOfShadow", StringComparison.OrdinalIgnoreCase) >= 0)

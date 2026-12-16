@@ -4138,6 +4138,7 @@ namespace TorannMagic
         public void ResolveAutoCast()
         {
             if (AutoCast.TM_ExternalCastOwnership.IsCasting(this.Pawn)) return;
+            if (!this.Pawn.Drafted && !this.Pawn.IsBurning() && AutoCast.TM_AutocastCombat.IsParticipatingInRitualOrCeremony(this.Pawn)) return;
             if (ModOptions.Settings.Instance.autocastEnabled && this.Pawn.jobs != null && this.Pawn.CurJob != null && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilityVerb && this.Pawn.CurJob.def != TorannMagicDefOf.TMCastAbilitySelf &&
                 this.Pawn.CurJob.def != JobDefOf.Ingest && this.Pawn.CurJob.def != JobDefOf.ManTurret && this.Pawn.GetPosture() == PawnPosture.Standing && !this.Pawn.CurJob.playerForced && !this.Pawn.Map.GameConditionManager.ConditionIsActive(TorannMagicDefOf.ManaDrain) && !this.Pawn.Map.GameConditionManager.ConditionIsActive(TorannMagicDefOf.TM_ManaStorm))
             {
@@ -4342,7 +4343,21 @@ namespace TorannMagic
                             if (castSuccess) goto AutoCastExit;
                         }
                     }
-                    if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Chronomancer) || isCustom || hasLearnedPowers) && !this.recallSet)
+                    if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Chronomancer) || ClassProgression.ClassIdentity.IsChronomancer(this.Pawn) || isCustom || hasLearnedPowers)
+                        && TorannMagicDefOf.TM_Prediction != null && TorannMagicDefOf.TM_PredictionHD != null
+                        && this.Pawn.health?.hediffSet != null && !this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_PredictionHD))
+                    {
+                        PawnAbility predAbility = this.AbilityData.Powers.FirstOrDefault(p => p?.Def == TorannMagicDefOf.TM_Prediction);
+                        MagicPower predPower = legacyPowers.FirstOrDefault(x => x.abilityDef == TorannMagicDefOf.TM_Prediction);
+                        if (predAbility != null && predPower != null && predPower.learned
+                            && AutoCast.AutocastPolicy.EnabledForAutocast(predPower, knowledge)
+                            && !this.Pawn.CurJob.playerForced)
+                        {
+                            AutoCast.MagicAbility_OnSelfPosition.Evaluate(this, TorannMagicDefOf.TM_Prediction, predAbility, predPower, out castSuccess);
+                            if (castSuccess) goto AutoCastExit;
+                        }
+                    }
+                    if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Chronomancer) || ClassProgression.ClassIdentity.IsChronomancer(this.Pawn) || isCustom || hasLearnedPowers) && !this.recallSet)
                     {
                         if (this.AbilityData.Powers.Any(p => p.Def == TorannMagicDefOf.TM_TimeMark))
                         {
@@ -6934,6 +6949,8 @@ namespace TorannMagic
             this.lastMPRegenUpkeep = Mathf.Max(0f, _mpRegenRateUpkeep);
             _maxMP -= (_maxMPUpkeep);
             _mpRegenRate -= (_mpRegenRateUpkeep);
+
+            _arcaneDmg += AetherFlow.AmbientAetherInfluenceUtility.GetMageSpellPowerOffset(this.Pawn);
 
             //finalize
             this.maxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);

@@ -46,7 +46,7 @@ namespace TorannMagic.ClassProgression
         internal static IEnumerable<Gizmo> Commands(IEnumerable<Gizmo> existing, Pawn body)
         {
             foreach (var gizmo in existing) yield return gizmo;
-            if (Find.Selector?.SingleSelectedThing != body) yield break;
+            if (!Compatibility.PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(body)) yield break;
             var soul = Owner(body);
             if (soul == null || !soul.HasPsylink || !SpiritRebirthState.TryGet(soul, out var state)) yield break;
 

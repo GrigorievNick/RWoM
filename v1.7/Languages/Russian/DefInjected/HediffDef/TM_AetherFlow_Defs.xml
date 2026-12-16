@@ -37,4 +37,6 @@
   <TM_AetherBeltAnimaRegenHD.label>био-регенератор Анимы</TM_AetherBeltAnimaRegenHD.label>
   <TM_AetherBeltAnimaRegenHD.description>Полевая микро-инфузия благодати Анимы: притупляет боль, защищает от враждебных миазмов и стремительно затягивает боевые ранения обычного бойца.</TM_AetherBeltAnimaRegenHD.description>
   <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>регенерация</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>эфирный поток</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>Текущая плотность маны и растворённые примеси эфира, воздействующие на пешку в её текущей клетке.</TM_AmbientAetherInfluenceHD.description>
 </LanguageData>

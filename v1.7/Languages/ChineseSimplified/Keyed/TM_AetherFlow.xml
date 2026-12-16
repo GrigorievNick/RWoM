@@ -188,4 +188,37 @@
   <TM_ManaCrucible_RhoCutoffToggle>室内以太总浓度过高时自动暂停燃烧</TM_ManaCrucible_RhoCutoffToggle>
   <TM_ManaCrucible_RhoCutoffToggleTip>在室内浓度达到215%奥术过载前自动停机保护。</TM_ManaCrucible_RhoCutoffToggleTip>
   <TM_ManaCrucible_RhoCutoffSlider>浓度达到以下值时暂停燃烧: &gt;= {0}% (&lt;= {1}%时恢复)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>以太流：{0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>以太真空</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>稀薄魔力</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>高密魔力</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>纯净魔力</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>过载！</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>回蓝 {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>法强 +{0}%</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>亡灵愈合</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>愈合 +{0}%</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>工作 {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>压力 {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>已防护</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>当前格魔力：{0}% · 流速：{1} 格/秒 ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>溶解魔力杂质：</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>溶解杂质：纯净魔力（无瘴气）</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>当前对该殖民者的影响：</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>法力恢复：x{0} ({1}{2}%)</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>法术威力：+{0}%</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>法力消耗：{0} · 施法吟唱：{1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>死灵瘴气愈伤：+{0} 生命 / 3秒</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>全局工作速度：{0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>自然愈合：+{0}% · 免疫速度：+{1}%</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>精神崩溃阈值：{0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>反魔真空 (&lt;20%)：赋予反魔澄明</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>反魔庇护 (&lt;18%)：缓解魔力过敏</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>均衡以太环境（无额外负担或惩罚）</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>仙树腰带</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>反魔澄明</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>符文调制 (-{0}% 过载)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>生效防护：{0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>过载安全上限 — 浓度：&gt;{0}% · 狂野以太：&gt;25%</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>环境以太流</TM_AmbientHd_StatPartLabel>
 </LanguageData>

@@ -88,6 +88,7 @@ internal static class UserReportedBugFixesTests
         yield return new("UserBugFixes.Undead.PolicyRetentionApparelModdedWeaponWorkAndDroppedGear", UndeadPolicyRetentionApparelModdedWeaponWorkAndDroppedGear);
         yield return new("UserBugFixes.Icons.ClassicIconThemeToggleOverridesAndScribeDefaultNew", ClassicIconThemeToggleOverridesAndScribeDefaultNew);
         yield return new("UserBugFixes.Localization.EightLanguageCompleteXmlAndKeyedParity", EightLanguageCompleteXmlAndKeyedParity);
+        yield return new("UserBugFixes.Batch93.ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift", ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift);
     }
 
     private static void CeEquipmentCacheAndSmokeRewardFallback(RuntimeFixture f)
@@ -3155,6 +3156,53 @@ internal static class UserReportedBugFixesTests
                 Check.Equal(false, TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge.EligibleForAutoDevour(undead1, state1, valuable), desc + " protected from auto-devour by default");
             }
 
+            // HAR non-baseline humanlike race corpse (e.g. Revia with MarketValue >= 1750, custom tail/soulstone butcher products, and high leather value)
+            // must NOT be misclassified as an animal trophy pelt, while player-faction HAR colonists remain protected by UnprotectedBody.
+            var reviaLeatherDef = MakeBookDef("Leather_ReviaProbe");
+            reviaLeatherDef.statBases = [new StatModifier { stat = StatDefOf.MarketValue, value = 12.0f }];
+            var reviaRaceDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            reviaRaceDef.defName = "Alien_ReviaRaceProbe";
+            reviaRaceDef.category = ThingCategory.Pawn;
+            reviaRaceDef.stackLimit = 1;
+            reviaRaceDef.statBases = [new StatModifier { stat = StatDefOf.MarketValue, value = 1850f }];
+            reviaRaceDef.butcherProducts = [new ThingDefCountClass(MakeBookDef("ReviaSoulstoneProbe"), 1)];
+            reviaRaceDef.race = new RaceProperties { intelligence = Intelligence.Humanlike, meatDef = MakeBookDef("Meat_ReviaProbe"), leatherDef = reviaLeatherDef };
+            GrimoireProgressionTests.Set(reviaRaceDef.race, "fleshType", new FleshTypeDef { isOrganic = true });
+            var reviaLifeStage = new PawnKindLifeStage
+            {
+                butcherBodyPart = new BodyPartToDrop { bodyPartGroup = new BodyPartGroupDef { defName = "ReviaTailGroup" }, thing = MakeBookDef("ReviaTailTrophy") }
+            };
+            var reviaKind = new PawnKindDef { defName = "ReviaMarauderProbe", race = reviaRaceDef, lifeStages = [reviaLifeStage] };
+            var hostileReviaFaction = new Faction { def = new FactionDef { isPlayer = false } };
+            GrimoireProgressionTests.Set(playerFaction, "relations", new List<FactionRelation>
+            {
+                new() { other = hostileReviaFaction, kind = FactionRelationKind.Hostile }
+            });
+            GrimoireProgressionTests.Set(hostileReviaFaction, "relations", new List<FactionRelation>
+            {
+                new() { other = playerFaction, kind = FactionRelationKind.Hostile }
+            });
+            var reviaRaiderBody = new Pawn { def = reviaRaceDef, kindDef = reviaKind, health = null! };
+            reviaRaiderBody.health = new Pawn_HealthTracker(reviaRaiderBody);
+            GrimoireProgressionTests.Set(reviaRaiderBody, "factionInt", hostileReviaFaction);
+            var reviaRaiderCorpse = new Corpse { def = MakeBookDef("Corpse_ReviaRaiderProbe"), InnerPawn = reviaRaiderBody };
+            GrimoireProgressionTests.Set(reviaRaiderCorpse, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(reviaRaiderCorpse, "positionInt", new IntVec3(5, 0, 4));
+
+            Check.Equal(false, TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge.IsValuableCorpse(reviaRaiderCorpse),
+                "HAR humanlike Revia corpse is never classified as an animal trophy corpse despite MarketValue >= 1000 and butcher products");
+            Check.Equal(true, TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge.EligibleForAutoDevour(undead1, state1, reviaRaiderCorpse),
+                "hostile/unclaimed HAR Revia corpse is eligible for undead auto-devour while ProtectValuableCorpses is enabled");
+
+            var reviaColonistBody = new Pawn { def = reviaRaceDef, kindDef = reviaKind, health = null! };
+            reviaColonistBody.health = new Pawn_HealthTracker(reviaColonistBody);
+            GrimoireProgressionTests.Set(reviaColonistBody, "factionInt", playerFaction);
+            var reviaColonistCorpse = new Corpse { def = MakeBookDef("Corpse_ReviaColonistProbe"), InnerPawn = reviaColonistBody };
+            GrimoireProgressionTests.Set(reviaColonistCorpse, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(reviaColonistCorpse, "positionInt", new IntVec3(5, 0, 5));
+            Check.Equal(false, TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge.EligibleForAutoDevour(undead1, state1, reviaColonistCorpse),
+                "player-faction HAR Revia colonist corpse remains strictly protected from auto-devour");
+
             state1.ProtectValuableCorpses = false;
             Check.Equal(true, TorannMagic.FleshDevelopment.JobGiver_UndeadScavenge.EligibleForAutoDevour(undead1, state1, thrumboHornCorpse),
                 "disabling ProtectValuableCorpses permits auto-devouring valuable corpses");
@@ -5630,6 +5678,263 @@ internal static class UserReportedBugFixesTests
                 Check.Equal(0, missing.Count,
                     $"{compat} {lang} has 100% Keyed parity (missing: {string.Join(", ", missing.Take(10))})");
             }
+        }
+    }
+
+    private static void ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(NeedDefOf));
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(DamageDefOf));
+
+        // 1. XML checks: Bioferrite Manaweave batch yield (#6) & Arcanist +10% Psychic Sensitivity (#9)
+        var anomalyRecipes = XDocument.Load(Path.Combine(f.Repository, "v1.7/Anomaly/Defs/Recipes_AnomalyArcane.xml"));
+        var bioferriteWeave = anomalyRecipes.Root!.Elements("RecipeDef")
+            .Single(e => (string?)e.Element("defName") == "TM_Forge_ManaweaveFromBioferrite");
+        Check.Equal("40", bioferriteWeave.Element("products")?.Element("TM_Manaweave")?.Value,
+            "TM_Forge_ManaweaveFromBioferrite yields 40 TM_Manaweave (+60% batch output vs standard weave)");
+        Check.Equal("3600", bioferriteWeave.Element("workAmount")?.Value,
+            "TM_Forge_ManaweaveFromBioferrite completes in 3600 work");
+
+        foreach (string relTraitPath in new[] { "v1.7/Defs/TraitDefs/Traits.xml", "v1.6/Defs/TraitDefs/Traits.xml" })
+        {
+            var traitsDoc = XDocument.Load(Path.Combine(f.Repository, relTraitPath));
+            var arcanistNode = traitsDoc.Root!.Elements("TraitDef")
+                .Single(e => (string?)e.Element("defName") == "Arcanist");
+            string? psychVal = arcanistNode.Descendants("PsychicSensitivity").Single().Value;
+            Check.Equal(0.10f, float.Parse(psychVal!, System.Globalization.CultureInfo.InvariantCulture),
+                $"{relTraitPath} Arcanist PsychicSensitivity is +0.10 (+10%)");
+        }
+
+        // 2. ManaSurge / Natural Planetary Surge open-sky ceiling stays safely below Arcane Overload (2.15f) (#7)
+        var solver = new TorannMagic.AetherFlow.ViscousAetherSolver(16, 16, initialDensity: 1.92f)
+        {
+            EnableNaturalStreamFilaments = true
+        };
+        for (int i = 0; i < solver.CellCount; i++)
+            solver.NaturalResonance[i] = 1.25f;
+        for (int step = 0; step < 300; step++)
+        {
+            solver.StepSimulation(1.92f, new UnityEngine.Vector2(0.45f, 0.15f), -1, 0f, 1.0f);
+        }
+        float peakSurgeDensity = 0f;
+        for (int i = 0; i < solver.CellCount; i++)
+        {
+            float d = solver.ReadDensity[i];
+            if (d > peakSurgeDensity) peakSurgeDensity = d;
+        }
+        Check.Equal(true, peakSurgeDensity < 2.15f,
+            $"ManaSurge open-sky equilibrium peak density ({peakSurgeDensity:F3}) stays safely below 2.15 Arcane Overload threshold");
+
+        // 3. Runtime checks: Chronomancer Prediction/AlterFate (#2), Extinguish/EMP VFX guard (#3),
+        //    Ritual Autocast protection (#4), and Perspective Shift compatibility (#8)
+        var oldGame = Current.Game;
+        var oldState = Current.ProgramState;
+        object? oldRoot = typeof(Current).GetField("rootInt", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(null);
+        var oldPredHd = TorannMagicDefOf.TM_PredictionHD;
+        var oldAlterFate = TorannMagicDefOf.TM_AlterFate;
+        var oldGotoCastJob = TorannMagicDefOf.JobDriver_GotoAndCast;
+        var oldCastVerbJob = TorannMagicDefOf.TMCastAbilityVerb;
+        Settings.Instance ??= new Settings();
+        var oldVfxTier = Settings.Instance.vfxQualityTier;
+        using var healthPatch = new HealthCheckPatchScope();
+        using var uiPause = new SpiritRebirthRuntimeTests.UiPauseScope();
+        try
+        {
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            GrimoireProgressionTests.Set(game, "tickManager", new TickManager());
+            GrimoireProgressionTests.Set(game.tickManager, "ticksGameInt", 5000);
+            GrimoireProgressionTests.Set(game, "uniqueIDsManager", new UniqueIDsManager());
+            var storyteller = (Storyteller)RuntimeHelpers.GetUninitializedObject(typeof(Storyteller));
+            storyteller.incidentQueue = new IncidentQueue();
+            GrimoireProgressionTests.Set(game, "storyteller", storyteller);
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.uniqueID = 9301;
+            map.info = new MapInfo { Size = new IntVec3(24, 1, 24) };
+            map.cellIndices = new CellIndices(map);
+            map.fogGrid = new FogGrid(map);
+            map.gameConditionManager = new GameConditionManager(map);
+            GrimoireProgressionTests.Set(game, "maps", new List<Map> { map });
+            GrimoireProgressionTests.Set(game, "currentMapIndex", (sbyte)0);
+            var rootPlay = (Root_Play)RuntimeHelpers.GetUninitializedObject(typeof(Root_Play));
+            var uiPlay = (UIRoot_Play)RuntimeHelpers.GetUninitializedObject(typeof(UIRoot_Play));
+            uiPlay.mapUI = (MapInterface)RuntimeHelpers.GetUninitializedObject(typeof(MapInterface));
+            var headlessSelector = (Selector)RuntimeHelpers.GetUninitializedObject(typeof(Selector));
+            GrimoireProgressionTests.Set(headlessSelector, "selected", new List<object>());
+            uiPlay.mapUI.selector = headlessSelector;
+            uiPlay.mapUI.targeter = new Targeter();
+            rootPlay.uiRoot = uiPlay;
+            GrimoireProgressionTests.Set(typeof(Current), "rootInt", rootPlay);
+            GrimoireProgressionTests.Set(typeof(Current), "rootPlayInt", rootPlay);
+            Current.Game = game;
+            Current.ProgramState = ProgramState.Playing;
+
+            var playerFaction = new Faction { def = new FactionDef { defName = "PlayerColony", isPlayer = true } };
+            var pawnTuple = GrimoireProgressionTests.PawnWithComps(true, false);
+            var pawn = pawnTuple.pawn;
+            GrimoireProgressionTests.Set(pawn, "factionInt", playerFaction);
+            GrimoireProgressionTests.Set(pawn, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(pawn, "positionInt", new IntVec3(10, 0, 10));
+            pawn.jobs = new Verse.AI.Pawn_JobTracker(pawn);
+            pawn.stances = new Pawn_StanceTracker(pawn);
+
+            // #2: Chronomancer Prediction aura active state vs stale autocast flag + AlterFate ShouldAutocast
+            var predHdDef = new HediffDef
+            {
+                defName = "TM_PredictionHD",
+                hediffClass = typeof(HediffWithComps),
+                initialSeverity = 0.5f,
+                comps = [new HediffCompProperties { compClass = typeof(HediffComp_Prediction) }]
+            };
+            TorannMagicDefOf.TM_PredictionHD = predHdDef;
+            var predAbilDef = DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_Prediction")
+                ?? new TMAbilityDef { defName = "TM_Prediction", label = "prediction", abilityHediff = predHdDef };
+            predAbilDef.abilityHediff = predHdDef;
+
+            TorannMagicDefOf.TM_AlterFate ??= DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_AlterFate")
+                ?? new TMAbilityDef { defName = "TM_AlterFate", label = "alter fate" };
+            var alterFateAbility = (MagicAbility)RuntimeHelpers.GetUninitializedObject(typeof(MagicAbility));
+            GrimoireProgressionTests.Set(alterFateAbility, "powerDef", TorannMagicDefOf.TM_AlterFate);
+            GrimoireProgressionTests.Set(alterFateAbility, "abilityUser", pawnTuple.magic);
+            pawnTuple.magic.AbilityData.Powers.Add(alterFateAbility);
+
+            Check.Equal(false,
+                TorannMagic.Hud.TMAbilityBarOverlay.IsSustainedAbilityCurrentlyActive(pawn, predAbilDef, pawnTuple.magic, null, powerFlag: true),
+                "spawned Chronomancer without TM_PredictionHD reports Prediction aura OFF even when autocast flag is true");
+
+            Check.Equal(false, Verb_AlterFate.ShouldAutocast(pawn),
+                "Alter Fate does not autocast when no threat prediction or harmful condition is active");
+
+            var predHd = (HediffWithComps)HediffMaker.MakeHediff(predHdDef, pawn);
+            var predComp = new HediffComp_Prediction { props = new HediffCompProperties { compClass = typeof(HediffComp_Prediction) } };
+            predComp.parent = predHd;
+            predHd.comps = [predComp];
+            pawn.health.hediffSet.hediffs.Add(predHd);
+
+            Check.Equal(true,
+                TorannMagic.Hud.TMAbilityBarOverlay.IsSustainedAbilityCurrentlyActive(pawn, predAbilDef, pawnTuple.magic, null, powerFlag: false),
+                "spawned Chronomancer with TM_PredictionHD reports Prediction aura ACTIVE");
+            Check.Equal(false, Verb_AlterFate.ShouldAutocast(pawn),
+                "Alter Fate does not autocast when TM_PredictionHD has no active predicted threat");
+
+            var threatCategory = IncidentCategoryDefOf.ThreatBig ?? new IncidentCategoryDef { defName = "ThreatBig" };
+            IncidentCategoryDefOf.ThreatBig ??= threatCategory;
+            var raidIncidentDef = new IncidentDef { defName = "RaidEnemyProbe", category = threatCategory };
+            var queuedRaid = new QueuedIncident(new FiringIncident(raidIncidentDef, null, new IncidentParms { target = map }), 7500);
+            Check.Equal(true, ChronomancerPrediction.TryEnqueue(pawnTuple.magic, storyteller.incidentQueue, queuedRaid),
+                "ChronomancerPrediction.TryEnqueue registers owned threat prediction");
+            Check.Equal(true, Verb_AlterFate.ShouldAutocast(pawn),
+                "Alter Fate autocasts when an owned threat prediction is active on the Chronomancer's map");
+
+            // #4: Ritual / Ceremony attendance blocks undrafted utility autocasts (e.g. Enchanter Transmute)
+            var magicCircleJobDef = new JobDef { defName = "TM_MagicCircleRitualProbe" };
+            Check.Equal(false, TorannMagic.AutoCast.TM_AutocastCombat.IsParticipatingInRitualOrCeremony(pawn),
+                "idle colonist is not marked as attending a ritual");
+            pawn.jobs.curJob = new Verse.AI.Job(magicCircleJobDef);
+            Check.Equal(true, TorannMagic.AutoCast.TM_AutocastCombat.IsParticipatingInRitualOrCeremony(pawn),
+                "colonist performing MagicCircle ritual job is protected from undrafted utility autocast interruption");
+            pawn.jobs.curJob = new Verse.AI.Job(new JobDef { defName = "SpectateCeremony" });
+            Check.Equal(true, TorannMagic.AutoCast.TM_AutocastCombat.IsParticipatingInRitualOrCeremony(pawn),
+                "colonist attending SpectateCeremony is protected from undrafted utility autocast interruption");
+            pawn.jobs.curJob = null;
+
+            // #3: Extinguish & EMP VFX guard — non-RWoM explosions by mages emit 0 GPU plumes/ejecta; RWoM Extinguish/EMP emit 0 ejecta
+            Settings.Instance.vfxQualityTier = VfxQualityTier.Ultra;
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ClearMapResources(null);
+            var plumesField = typeof(TorannMagic.Visuals.TM_GpuSkillVfxDirector).GetField("Plumes", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var ejectaField = typeof(TorannMagic.Visuals.TM_GpuSkillVfxDirector).GetField("Ejecta", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var plumesList = (System.Collections.ICollection)plumesField.GetValue(null)!;
+            var ejectaList = (System.Collections.ICollection)ejectaField.GetValue(null)!;
+
+            var vanillaExtinguishDam = DamageDefOf.Extinguish ?? new DamageDef { defName = "Extinguish" };
+            DamageDefOf.Extinguish ??= vanillaExtinguishDam;
+            var vanillaEmpDam = DamageDefOf.EMP ?? new DamageDef { defName = "EMP" };
+            DamageDefOf.EMP ??= vanillaEmpDam;
+
+            var nonRwomPopper = MakeBookDef("Bullet_FirefoamPopper");
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.NotifyRWoMExplosion(
+                map, new IntVec3(8, 0, 8), 5f, vanillaExtinguishDam, pawn, weapon: null, projectile: nonRwomPopper);
+            Check.Equal(0, plumesList.Count, "non-RWoM firefoam/extinguish explosion instigated by a mage adds 0 GPU plumes");
+            Check.Equal(0, ejectaList.Count, "non-RWoM firefoam/extinguish explosion instigated by a mage adds 0 GPU shard ejecta");
+
+            var rwomExtinguishProj = MakeBookDef("Projectile_Extinguish");
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.NotifyRWoMExplosion(
+                map, new IntVec3(12, 0, 12), 4f, vanillaExtinguishDam, pawn, weapon: null, projectile: rwomExtinguishProj);
+            Check.Equal(1, plumesList.Count, "RWoM Extinguish emits 1 lightweight GPU ripple ring");
+            Check.Equal(0, ejectaList.Count, "RWoM Extinguish emits 0 blinding faceted crystal shard ejecta");
+
+            GrimoireProgressionTests.Set(game.tickManager, "ticksGameInt", 5005);
+            var rwomEmpProj = MakeBookDef("Projectile_EMP");
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.NotifyRWoMExplosion(
+                map, new IntVec3(14, 0, 14), 4f, vanillaEmpDam, pawn, weapon: null, projectile: rwomEmpProj);
+            Check.Equal(2, plumesList.Count, "RWoM EMP emits 1 lightweight GPU ripple ring");
+            Check.Equal(0, ejectaList.Count, "RWoM EMP emits 0 blinding faceted crystal shard ejecta");
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ClearMapResources(null);
+
+            // #8: Perspective Shift unselected avatar compatibility
+            if (Find.Targeter != null && Find.Selector != null)
+            {
+                Check.Equal(false, Find.Selector.IsSelected(pawn), "precondition: avatar pawn is not selected in Find.Selector");
+
+                TorannMagic.Compatibility.PerspectiveShiftCompat.TestOverrideAvatarPawn = pawn;
+                try
+                {
+                    Check.Equal(true, TorannMagic.Compatibility.PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(pawn),
+                        "active Perspective Shift avatar counts as single-selected for RWoM ability hotkeys and loadouts");
+
+                    var dummyVerb = (AbilityUser.Verb_UseAbility)RuntimeHelpers.GetUninitializedObject(typeof(AbilityUser.Verb_UseAbility));
+                    dummyVerb.caster = pawn;
+                    dummyVerb.verbProps = new AbilityUser.VerbProperties_Ability { verbClass = typeof(AbilityUser.Verb_UseAbility), range = 20f };
+                    Find.Targeter.targetingSource = dummyVerb;
+                    Find.Targeter.targetingSourceAdditionalPawns = null;
+                    TorannMagic.Compatibility.PerspectiveShiftCompat.SetTargeterCaster(Find.Targeter, pawn);
+
+                    TorannMagic.Compatibility.PerspectiveShiftCompat.PrepareTargeterForAvatar(Find.Targeter, pawn, resetNeedsStop: true);
+                    Check.NotNull(Find.Targeter.targetingSourceAdditionalPawns,
+                        "PrepareTargeterForAvatar initializes targetingSourceAdditionalPawns to prevent RimWorld 1.7 ConfirmStillValid NRE");
+                    Check.Equal(false, TorannMagic.Compatibility.PerspectiveShiftCompat.GetTargeterRequiresCastedSelected(Find.Targeter),
+                        "PrepareTargeterForAvatar clears requiresCastedSelected for unselected avatar");
+                    Check.Equal(true, TorannMagic.Compatibility.PerspectiveShiftCompat.GetTargeterAllowNonSelected(Find.Targeter),
+                        "PrepareTargeterForAvatar enables allowNonSelectedTargetingSource for unselected avatar");
+
+                    Check.Equal(false, TorannMagic.Compatibility.PerspectiveShiftCompat.RunConfirmStillValidPrefix(Find.Targeter, pawn),
+                        "ConfirmStillValid prefix intercepts Verb_UseAbility for active avatar before AbilityUserMod.ConfirmStillValid");
+                    Check.Equal(true, Find.Targeter.IsTargeting,
+                        "ConfirmStillValid keeps RWoM Verb_UseAbility targeting active for unselected Perspective Shift avatar");
+                }
+                finally
+                {
+                    TorannMagic.Compatibility.PerspectiveShiftCompat.TestOverrideAvatarPawn = null;
+                    Find.Targeter.StopTargeting();
+                }
+
+                TorannMagicDefOf.TMCastAbilityVerb = new JobDef { defName = "TMCastAbilityVerb" };
+                TorannMagicDefOf.JobDriver_GotoAndCast = new JobDef { defName = "JobDriver_GotoAndCast" };
+                pawn.jobs.curJob = new Verse.AI.Job(TorannMagicDefOf.TMCastAbilityVerb);
+                Check.Equal(true, TorannMagic.Compatibility.PerspectiveShiftCompat.IsPawnPerformingRWoMAbilityCast(pawn),
+                    "TMCastAbilityVerb is recognized as an active RWoM ability cast so Perspective Shift hold-to-fire will not cancel it");
+                pawn.jobs.curJob = new Verse.AI.Job(TorannMagicDefOf.JobDriver_GotoAndCast);
+                Check.Equal(true, TorannMagic.Compatibility.PerspectiveShiftCompat.IsPawnPerformingRWoMAbilityCast(pawn),
+                    "JobDriver_GotoAndCast is recognized as an active RWoM ability cast");
+                pawn.jobs.curJob = new Verse.AI.Job(new JobDef { defName = "Wait_Combat" });
+                Check.Equal(false, TorannMagic.Compatibility.PerspectiveShiftCompat.IsPawnPerformingRWoMAbilityCast(pawn),
+                    "Wait_Combat is not misclassified as an RWoM ability cast");
+                pawn.jobs.curJob = null;
+            }
+        }
+        finally
+        {
+            TorannMagic.Compatibility.PerspectiveShiftCompat.TestOverrideAvatarPawn = null;
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ClearMapResources(null);
+            Settings.Instance.vfxQualityTier = oldVfxTier;
+            TorannMagicDefOf.TM_PredictionHD = oldPredHd;
+            TorannMagicDefOf.TM_AlterFate = oldAlterFate;
+            TorannMagicDefOf.JobDriver_GotoAndCast = oldGotoCastJob;
+            TorannMagicDefOf.TMCastAbilityVerb = oldCastVerbJob;
+            typeof(Current).GetField("rootInt", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!.SetValue(null, oldRoot);
+            typeof(Current).GetField("rootPlayInt", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)?.SetValue(null, oldRoot as Root_Play);
+            Current.ProgramState = oldState;
+            Current.Game = oldGame;
         }
     }
 }

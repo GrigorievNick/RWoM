@@ -78,6 +78,27 @@
   <!-- ==================== 2. Aether Exposure & Crucible Hediffs / Thoughts ==================== -->
 
   <HediffDef>
+    <defName>TM_AmbientAetherInfluenceHD</defName>
+    <hediffClass>TorannMagic.AetherFlow.Hediff_AmbientAether</hediffClass>
+    <label>aether flow</label>
+    <description>Live ambient mana density and dissolved essence currents acting on this pawn at their current position.</description>
+    <defaultLabelColor>(0.36, 0.88, 1.00)</defaultLabelColor>
+    <isBad>false</isBad>
+    <tendable>false</tendable>
+    <makesSickThought>false</makesSickThought>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <allowMothballIfLowPriorityWorldPawn>true</allowMothballIfLowPriorityWorldPawn>
+    <initialSeverity>0.5</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
     <defName>TM_AetherOverloadHD</defName>
     <hediffClass>HediffWithComps</hediffClass>
     <label>arcane overload</label>

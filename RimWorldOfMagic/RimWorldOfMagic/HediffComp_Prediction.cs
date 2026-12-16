@@ -48,10 +48,13 @@ namespace TorannMagic
 
         private void Initialize()
         {
-            bool spawned = base.Pawn.Spawned;
-            if (spawned && base.Pawn.Map != null && this.Pawn.story != null)
+            if (base.Pawn == null || base.Pawn.Dead || base.Pawn.Destroyed || this.Pawn.story == null)
             {
-                //FleckMaker.ThrowLightningGlow(base.Pawn.TrueCenter(), base.Pawn.Map, 3f);
+                this.removeNow = true;
+                return;
+            }
+            if (base.Pawn.Spawned && base.Pawn.Map != null)
+            {
                 Pawn caster = Owner;
                 CompAbilityUserMagic comp = caster?.GetCompAbilityUserMagic();
                 if (comp != null)
@@ -60,9 +63,17 @@ namespace TorannMagic
                     this.parent.Severity = .5f + pwrVal;
                 }
             }
-            else
+        }
+
+        public override void CompPostPostRemoved()
+        {
+            base.CompPostPostRemoved();
+            Pawn caster = Owner ?? Pawn;
+            CompAbilityUserMagic comp = caster?.GetCompAbilityUserMagic();
+            MagicPower power = comp?.ExistingMagicData?.MagicPowersC?.FirstOrDefault(p => p.abilityDef == TorannMagicDefOf.TM_Prediction);
+            if (comp != null && power != null && caster?.health?.hediffSet?.HasHediff(TorannMagicDefOf.TM_PredictionHD) != true)
             {
-                this.removeNow = true;
+                AutoCast.AutocastPolicy.SetAutocast(comp, power, false);
             }
         }
 
@@ -74,8 +85,11 @@ namespace TorannMagic
             {
                 if (!initialized)
                 {
-                    initialized = true;
-                    this.Initialize();
+                    if (base.Pawn.Dead || base.Pawn.Destroyed || base.Pawn.story == null || (base.Pawn.Spawned && base.Pawn.Map != null))
+                    {
+                        initialized = true;
+                        this.Initialize();
+                    }
                 }
                 else if(initialized && !base.Pawn.Dead && !base.Pawn.Downed && base.Pawn.Spawned)
                 {

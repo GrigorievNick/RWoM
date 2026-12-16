@@ -251,7 +251,7 @@ namespace TorannMagic.AetherFlow
 
             int width = Width;
             int height = Height;
-            float waveTime = completedSteps * 0.035f + (MapSeedSalt & 0x3FF) * 0.17f;
+            float waveTime = completedSteps * 0.055f + (MapSeedSalt & 0x3FF) * 0.17f;
 
             float dec0 = TMAetherImpurityRegistry.GetSlot(0)?.decayPerStep ?? 0.0028f;
             float dec1 = TMAetherImpurityRegistry.GetSlot(1)?.decayPerStep ?? 0.0040f;
@@ -281,7 +281,8 @@ namespace TorannMagic.AetherFlow
                     {
                         float resBoost = EnableNaturalStreamFilaments ? Mathf.Lerp(0.75f, 1.35f, Mathf.InverseLerp(0.65f, 1.40f, NaturalResonance[idx])) : 1.0f;
                         float edgeWave = EnableNaturalStreamFilaments
-                            ? (1.0f + 0.22f * Mathf.Sin((x * 0.075f) - (z * 0.068f) + waveTime))
+                            ? (1.0f + 0.24f * Mathf.Sin((x * 0.075f) - (z * 0.068f) + waveTime)
+                                    + 0.12f * Mathf.Cos((x * 0.115f) + (z * 0.095f) - waveTime * 0.72f))
                             : 1.0f;
                         float targetVx = Mathf.Clamp(gWindX * resBoost * edgeWave, -maxSpd, maxSpd);
                         float targetVz = Mathf.Clamp(gWindZ * resBoost * edgeWave, -maxSpd, maxSpd);
@@ -320,12 +321,17 @@ namespace TorannMagic.AetherFlow
                     if (RoofMask[idx] == 0 && perm > 0.45f)
                     {
                         float res = NaturalResonance[idx];
-                        float channelSpeedMult = EnableNaturalStreamFilaments
-                            ? Mathf.Clamp(0.76f + (res - 0.80f) * 0.82f, 0.68f, 1.48f)
+                        float gustPulse = EnableNaturalStreamFilaments
+                            ? (1.0f + 0.14f * Mathf.Sin(x * 0.055f - z * 0.048f + waveTime * 1.15f))
                             : 1.0f;
-                        // Gentle spatial meander curl so outdoor currents weave organically across terrain
+                        float channelSpeedMult = EnableNaturalStreamFilaments
+                            ? Mathf.Clamp((0.76f + (res - 0.80f) * 0.82f) * gustPulse, 0.62f, 1.56f)
+                            : 1.0f;
+                        // Expressive mesoscale travelling S-curve curl & eddies so outdoor currents visibly weave over time
                         float meander = EnableNaturalStreamFilaments
-                            ? 0.035f * flowScale * Mathf.Sin(x * 0.085f + z * 0.072f + waveTime * 0.8f)
+                            ? 0.22f * flowScale * (
+                                0.65f * Mathf.Sin(x * 0.078f + z * 0.066f + waveTime * 0.95f) +
+                                0.35f * Mathf.Cos(x * 0.125f - z * 0.105f - waveTime * 0.68f))
                             : 0f;
                         float targetWindX = gWindX * channelSpeedMult - gWindZ * meander;
                         float targetWindZ = gWindZ * channelSpeedMult + gWindX * meander;
@@ -438,7 +444,8 @@ namespace TorannMagic.AetherFlow
                                 float wave = 1.0f
                                     + 0.22f * Mathf.Sin(x * 0.068f - z * 0.062f + waveTime)
                                     + 0.13f * Mathf.Cos(x * 0.135f + z * 0.118f - waveTime * 0.65f);
-                                targetBnd = Mathf.Clamp(bndRho * NaturalResonance[idx] * wave, 0.12f, MaxDensity);
+                                float naturalCeiling = Mathf.Max(bndRho, 1.96f);
+                                targetBnd = Mathf.Clamp(bndRho * NaturalResonance[idx] * wave, 0.12f, Mathf.Min(MaxDensity, naturalCeiling));
                             }
                             rhoW[idx] = Mathf.Lerp(rhoR[idx], targetBnd, 0.36f);
                             i0W[idx] = Mathf.Lerp(i0R[idx], globalImpuritySlot == 0 ? globalImpurityStrength : 0f, 0.25f);
@@ -496,13 +503,32 @@ namespace TorannMagic.AetherFlow
                         (vU > 0f ? vU : 0f);
 
                     float fluxOut = Mathf.Min(rho * 0.85f, outRate * rho * conservativeAdvScale);
-                    float nextRho = rho + diffRho + (fluxIn * conservativeAdvScale - fluxOut);
+                    float advDelta = fluxIn * conservativeAdvScale - fluxOut;
+                    float openSkyCeiling = Mathf.Max(bndRho, 1.96f);
+
+                    // Natural wind convergence cannot compress ambient open/thin-roofed air into hazardous
+                    // Arcane Overload (>= 2.15f) during normal weather or beneficial Mana Surges (bndRho <= 2.0f);
+                    // excess open-air surge pressure vents skyward, while artificial injectors (Outlets, Crucibles,
+                    // shattered Crystals) still inject pressurized mana directly via AddDensityImmediate.
+                    if (bndRho <= 2.00f && advDelta > 0f)
+                    {
+                        float baseRho = rho + diffRho;
+                        if (baseRho >= openSkyCeiling - 0.14f)
+                        {
+                            float headroom = Mathf.Clamp01((openSkyCeiling - baseRho) / 0.14f);
+                            advDelta *= headroom;
+                        }
+                    }
+
+                    float nextRho = rho + diffRho + advDelta;
 
                     // Unroofed open-sky cells gently relax toward terrain/micro-leyline equilibrium (preserving wakes & ridges!)
+                    // Natural ambient sky equilibrium caps below 196% so beneficial Mana Surge events never inflict 215% Arcane Overload!
                     if (RoofMask[idx] == 0 && perm > 0.45f)
                     {
-                        float localTarget = bndRho * NaturalResonance[idx];
-                        nextRho = Mathf.Lerp(nextRho, localTarget, 0.0075f);
+                        float localTarget = Mathf.Min(bndRho * NaturalResonance[idx], openSkyCeiling);
+                        float relaxRate = (bndRho <= 2.00f && nextRho > openSkyCeiling) ? 0.18f : 0.0075f;
+                        nextRho = Mathf.Lerp(nextRho, localTarget, relaxRate);
                     }
 
                     rhoW[idx] = Mathf.Clamp(nextRho, 0f, MaxDensity);

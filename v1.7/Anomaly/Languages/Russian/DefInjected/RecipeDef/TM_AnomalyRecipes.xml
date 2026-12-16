@@ -5,7 +5,7 @@
   <TM_Forge_ArcalleumFromBioferrite.jobString>Трансмутирует биоферрит в аркаллеум.</TM_Forge_ArcalleumFromBioferrite.jobString>
 
   <TM_Forge_ManaweaveFromBioferrite.label>сплести маноткань из биоферрита</TM_Forge_ManaweaveFromBioferrite.label>
-  <TM_Forge_ManaweaveFromBioferrite.description>Сплести гибкие биоферритовые нити с тканью и магицитовой пылью в прочную чародейскую маноткань.</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.description>Сплести гибкие биоферритовые нити с тканью и меньшим расходом магицита в увеличенную партию из 40 ед. маноткани (+60% выхода и на 40% быстрее обычного плетения).</TM_Forge_ManaweaveFromBioferrite.description>
   <TM_Forge_ManaweaveFromBioferrite.jobString>Плетёт маноткань из биоферрита.</TM_Forge_ManaweaveFromBioferrite.jobString>
 
   <TM_Forge_ImplanterFromShard.label>выковать высший магический имплантатор (осколок)</TM_Forge_ImplanterFromShard.label>

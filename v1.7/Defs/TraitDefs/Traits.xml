@@ -640,7 +640,7 @@ Wanderers prefer the open road and gain a mood boost for being in a caravan. Car
 				<SocialImpact>.10</SocialImpact>
 				<NegotiationAbility>.10</NegotiationAbility>
 				<TradePriceImprovement>.10</TradePriceImprovement>
-				<PsychicSensitivity>1.0</PsychicSensitivity>
+				<PsychicSensitivity>0.10</PsychicSensitivity>
 				<TameAnimalChance>-0.20</TameAnimalChance>
 				<TrainAnimalChance>-0.20</TrainAnimalChance>
 			</statOffsets>

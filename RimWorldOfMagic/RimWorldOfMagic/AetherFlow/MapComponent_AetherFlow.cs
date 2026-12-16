@@ -81,7 +81,8 @@ namespace TorannMagic.AetherFlow
         private readonly List<IntVec3> cachedAnimaCells = new List<IntVec3>();
         private readonly List<IntVec3> cachedMagicyteCells = new List<IntVec3>();
         private readonly List<IntVec3> cachedRottingCorpseCells = new List<IntVec3>();
-        private readonly List<IntVec3> cachedVoidAnomalyCells = new List<IntVec3>();
+        private readonly List<IntVec3> cachedVoidCoreCells = new List<IntVec3>();
+        private readonly List<IntVec3> cachedVoidPerimeterCells = new List<IntVec3>();
         private int lastNaturalScanTick = -9999;
 
         // Scribe buffer
@@ -90,6 +91,8 @@ namespace TorannMagic.AetherFlow
         private bool migratedSovereignImplantStockpiles;
         private Vector2 cachedVeinDir = new Vector2(0.86f, 0.50f);
         private int cachedMapSalt = 1337;
+        private float[] cachedTerrainResonanceOffset;
+        private int lastResonanceDriftTick = -99999;
 
         // Lazy per-map overlay renderers
         private AetherOverlayDrawer overlayDrawer;
@@ -172,6 +175,9 @@ namespace TorannMagic.AetherFlow
             {
                 WorldAetherSample ws = EvaluateAmbientWorldSample();
                 Vector2 wind = ApplyMapConditionsAndExternalBridge(ws, out float bndRho, out int impSlot, out float impStr);
+                int initTick = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
+                lastResonanceDriftTick = initTick;
+                RefreshDynamicNaturalResonance(initTick, wind);
                 for (int i = 0; i < solver.CellCount; i++)
                 {
                     if (solver.Permeability[i] <= 0.001f && solver.DuctMask[i] == 0)
@@ -218,6 +224,7 @@ namespace TorannMagic.AetherFlow
                 EnableNaturalStreamFilaments = true,
                 MapSeedSalt = cachedMapSalt
             };
+            cachedTerrainResonanceOffset = new float[solver.CellCount];
             if (savedQuantizedDensity != null && savedQuantizedDensity.Length > 0)
             {
                 solver.ImportQuantizedDensityBytes(savedQuantizedDensity, stride: 2);
@@ -248,6 +255,12 @@ namespace TorannMagic.AetherFlow
             if (IsMagicalManaEmittingArt(t))
             {
                 magicalArtEmitters.Add(t);
+            }
+            if (IsAnomalyVoidEmitterDef(dn) || dn == "TM_MineableMagicyte"
+                || dn == "Plant_TreeAnima" || dn == "TM_TreeOfKnowledge" || dn == "TM_Plant_Pomanasyrrium")
+            {
+                lastNaturalScanTick = -99999;
+                MarkRectDirty(t.OccupiedRect());
             }
             if (t is Building b)
             {
@@ -908,6 +921,11 @@ namespace TorannMagic.AetherFlow
                     PrepareMainThreadPreStep();
                     WorldAetherSample worldSample = EvaluateAmbientWorldSample();
                     Vector2 wind = ApplyMapConditionsAndExternalBridge(worldSample, out float boundaryDensity, out int impSlot, out float impStr);
+                    if (Mathf.Abs(now - lastResonanceDriftTick) >= 180)
+                    {
+                        lastResonanceDriftTick = now;
+                        RefreshDynamicNaturalResonance(now, wind);
+                    }
                     float visc = settings != null ? settings.aetherViscosity : 1.0f;
 
                     activeStepTask = Task.Run(() =>
@@ -927,6 +945,11 @@ namespace TorannMagic.AetherFlow
                 FlushPendingTopologyUpdates();
             if (activeStepTask != null && !activeStepTask.IsCompleted)
                 activeStepTask.Wait(200);
+            if (lastNaturalScanTick < 0)
+            {
+                lastNaturalScanTick = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
+                ScanNaturalEmitters();
+            }
 
             float visc = ModOptions.Settings.Instance != null ? ModOptions.Settings.Instance.aetherViscosity : 1.0f;
             for (int s = 0; s < steps; s++)
@@ -934,6 +957,12 @@ namespace TorannMagic.AetherFlow
                 PrepareMainThreadPreStep();
                 WorldAetherSample ws = EvaluateAmbientWorldSample();
                 Vector2 wind = ApplyMapConditionsAndExternalBridge(ws, out float bndRho, out int impSlot, out float impStr);
+                int nowTick = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
+                if (Mathf.Abs(nowTick - lastResonanceDriftTick) >= 180)
+                {
+                    lastResonanceDriftTick = nowTick;
+                    RefreshDynamicNaturalResonance(nowTick, wind);
+                }
                 solver.StepSimulation(bndRho, wind, impSlot, impStr, visc);
             }
         }
@@ -1059,10 +1088,24 @@ namespace TorannMagic.AetherFlow
                 IntVec3 c = cachedRottingCorpseCells[i];
                 solver.AddImpurityImmediate(solver.CellToIndex(c.x, c.z), TMAetherImpurityRegistry.SlotNecrotic, 0.048f);
             }
-            for (int i = 0; i < cachedVoidAnomalyCells.Count; i++)
+            for (int i = 0; i < cachedVoidCoreCells.Count; i++)
             {
-                IntVec3 c = cachedVoidAnomalyCells[i];
-                solver.AddImpurityImmediate(solver.CellToIndex(c.x, c.z), TMAetherImpurityRegistry.SlotVoidHaze, 0.055f);
+                IntVec3 c = cachedVoidCoreCells[i];
+                int idx = solver.CellToIndex(c.x, c.z);
+                float curImp = solver.SampleIndex(idx).Impurity3;
+                if (curImp < 0.85f)
+                    solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotVoidHaze, Mathf.Min(0.055f, 0.85f - curImp));
+            }
+            for (int i = 0; i < cachedVoidPerimeterCells.Count; i++)
+            {
+                IntVec3 c = cachedVoidPerimeterCells[i];
+                int idx = solver.CellToIndex(c.x, c.z);
+                // Respect player-built Faraday/Bioferrite Blocking Walls (Permeability <= 0.12) & Filtering Walls (FilterGrateMask != 0)
+                if (solver.Permeability[idx] <= 0.12f || solver.FilterGrateMask[idx] != 0)
+                    continue;
+                float curImp = solver.SampleIndex(idx).Impurity3;
+                if (curImp < 0.65f)
+                    solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotVoidHaze, Mathf.Min(0.036f, 0.65f - curImp));
             }
 
             // 4. Mana Crucibles (exhaust emission + special 12-1 aura), Pipe Network sync, Pumps & Reservoirs
@@ -1143,6 +1186,67 @@ namespace TorannMagic.AetherFlow
             };
         }
 
+        public Vector2 EvaluateLocalWeatherModulatedWind(Vector2 baseWorldWind, int ticksGame)
+        {
+            if (baseWorldWind.sqrMagnitude < 1e-6f)
+                baseWorldWind = new Vector2(0.11f, 0.06f);
+
+            float saltPhase1 = ((cachedMapSalt & 0xFF) / 255f) * Mathf.PI * 2f;
+            float saltPhase2 = (((cachedMapSalt >> 8) & 0xFF) / 255f) * Mathf.PI * 2f;
+            float saltPhase3 = (((cachedMapSalt >> 16) & 0xFF) / 255f) * Mathf.PI * 2f;
+
+            // 1. Diurnal thermal valley/ridge breeze (24h = 60,000 ticks)
+            // 2. Multi-day synoptic barometric veer (42h = 105,000 ticks)
+            // 3. Mesoscale squall/gust oscillation (4.5h = 11,250 ticks + 1.9h = 4,800 ticks)
+            // Leylines preserve the prevailing regional trade-wind bearing while local wind smoothly rotates ±40°..±85°!
+            float twoPi = Mathf.PI * 2f;
+            float diurnalDeg = 28f * Mathf.Sin((ticksGame / 60000f) * twoPi + saltPhase1);
+            float synopticDeg = 34f * Mathf.Sin((ticksGame / 105000f) * twoPi + saltPhase2);
+            float mesoDeg = 20f * Mathf.Sin((ticksGame / 11250f) * twoPi + saltPhase3)
+                          + 9f * Mathf.Cos((ticksGame / 4800f) * twoPi + saltPhase1 * 1.7f);
+
+            float speedFactor = 1.0f
+                + 0.22f * Mathf.Sin((ticksGame / 14000f) * twoPi + saltPhase2)
+                + 0.12f * Mathf.Cos((ticksGame / 5600f) * twoPi + saltPhase3);
+
+            // Couple directly to RimWorld's live WindManager & WeatherManager when available!
+            if (map?.windManager != null)
+            {
+                float rwWind = Mathf.Clamp(map.windManager.WindSpeed, 0.15f, 2.15f);
+                speedFactor *= Mathf.Lerp(0.68f, 1.48f, Mathf.InverseLerp(0.15f, 1.85f, rwWind));
+            }
+
+            string weatherDefName = map?.weatherManager?.curWeather?.defName;
+            if (!string.IsNullOrEmpty(weatherDefName))
+            {
+                if (weatherDefName.IndexOf("Thunderstorm", StringComparison.OrdinalIgnoreCase) >= 0
+                    || weatherDefName.IndexOf("SnowHard", StringComparison.OrdinalIgnoreCase) >= 0
+                    || weatherDefName.IndexOf("Blizzard", StringComparison.OrdinalIgnoreCase) >= 0
+                    || weatherDefName.IndexOf("Windy", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    speedFactor *= 1.28f;
+                    mesoDeg += 24f * Mathf.Sin((ticksGame / 3200f) * twoPi + saltPhase1);
+                }
+                else if (weatherDefName.IndexOf("Rain", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    speedFactor *= 1.12f;
+                    mesoDeg += 11f * Mathf.Cos((ticksGame / 4200f) * twoPi + saltPhase2);
+                }
+                else if (weatherDefName.IndexOf("Fog", StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    speedFactor *= 0.78f;
+                }
+            }
+
+            float angleRad = (diurnalDeg + synopticDeg + mesoDeg) * Mathf.Deg2Rad;
+            float ca = Mathf.Cos(angleRad);
+            float sa = Mathf.Sin(angleRad);
+            Vector2 rotated = new Vector2(
+                baseWorldWind.x * ca - baseWorldWind.y * sa,
+                baseWorldWind.x * sa + baseWorldWind.y * ca);
+            return rotated * Mathf.Clamp(speedFactor, 0.50f, 2.25f);
+        }
+
         private Vector2 ApplyMapConditionsAndExternalBridge(
             WorldAetherSample ws,
             out float boundaryDensity,
@@ -1152,23 +1256,25 @@ namespace TorannMagic.AetherFlow
             boundaryDensity = ws.EffectiveDensity;
             impSlot = ws.DominantImpuritySlot;
             impStr = ws.DominantImpurityStrength;
-            Vector2 wind = ws.LocalWind2D;
+            bool isVacuum = SafeIsVacuumMap(map);
+            int nowTicks = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
+            Vector2 wind = isVacuum ? ws.LocalWind2D : EvaluateLocalWeatherModulatedWind(ws.LocalWind2D, nowTicks);
 
-            if (SafeIsVacuumMap(map))
+            if (isVacuum)
                 boundaryDensity = Mathf.Min(boundaryDensity, 0.12f);
 
             var gcm = map?.gameConditionManager;
             if (gcm != null)
             {
                 if (TorannMagicDefOf.ManaSurge != null && gcm.ConditionIsActive(TorannMagicDefOf.ManaSurge))
-                    boundaryDensity = Mathf.Max(boundaryDensity + 0.65f, 1.75f);
+                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.55f, 1.65f), 0.12f, 1.92f);
                 if (TorannMagicDefOf.ManaDrain != null && gcm.ConditionIsActive(TorannMagicDefOf.ManaDrain))
                     boundaryDensity = Mathf.Min(boundaryDensity * 0.35f, 0.30f);
 
                 GameConditionDef manaStormDef = DefDatabase<GameConditionDef>.GetNamedSilentFail("TM_ManaStorm");
                 if (manaStormDef != null && gcm.ConditionIsActive(manaStormDef))
                 {
-                    boundaryDensity = Mathf.Max(boundaryDensity + 0.45f, 1.50f);
+                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.40f, 1.50f), 0.12f, 1.90f);
                     impSlot = TMAetherImpurityRegistry.SlotWildSurge;
                     impStr = Mathf.Max(impStr, 0.72f);
                     wind *= 1.65f;
@@ -1323,10 +1429,18 @@ namespace TorannMagic.AetherFlow
                             continue;
                         }
 
+                        if (IsAnomalyVoidEmitterDef(dn))
+                        {
+                            // Indestructible multi-cell Anomaly void structures (e.g. 3x3 VoidMonolith) are porous to void aether
+                            // so Void Haze seeps outward into the surrounding air unless sealed by a containment wall!
+                            perm = Mathf.Min(perm, 0.68f);
+                            continue;
+                        }
+
                         if (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f)
                         {
                             float matPerm = EvaluateMaterialPermeability(b.Stuff ?? b.def, isDoor: false);
-                            if (roof != null && roof.isThickRoof && b.def.building?.isNaturalRock == true)
+                            if (roof != null && roof.isThickRoof && b.def.building?.isNaturalRock == true && dn != "TM_MineableMagicyte")
                                 matPerm = 0f; // Deep mountain rock blocks ambient aether 100%
                             perm = Mathf.Min(perm, matPerm);
                         }
@@ -1344,44 +1458,98 @@ namespace TorannMagic.AetherFlow
             solver.PipeConduitMask[idx] = hasPipeConduit;
             solver.FilterGrateMask[idx] = hasFilterGrate;
             solver.Permeability[idx] = perm;
-            solver.NaturalResonance[idx] = EvaluateCellNaturalResonance(c);
+
+            float terrOffset = ComputeTerrainResonanceOffset(map.terrainGrid?.TerrainAt(c));
+            if (cachedTerrainResonanceOffset == null || cachedTerrainResonanceOffset.Length != solver.CellCount)
+                cachedTerrainResonanceOffset = new float[solver.CellCount];
+            cachedTerrainResonanceOffset[idx] = terrOffset;
+
+            int nowTicks = Verse.Current.Game?.tickManager?.TicksGame ?? 0;
+            solver.NaturalResonance[idx] = EvaluateCellNaturalResonance(c.x, c.z, terrOffset, nowTicks);
         }
 
-        private float EvaluateCellNaturalResonance(IntVec3 c)
+        private static float ComputeTerrainResonanceOffset(TerrainDef terr)
         {
-            // Sinuous local micro-leyline streams crossing the colony map along the planetary drift axis!
-            float cx = c.x - solver.Width * 0.5f;
-            float cz = c.z - solver.Height * 0.5f;
+            if (terr == null) return 0f;
+            if (terr.IsRiver) return 0.22f;
+            if (terr.IsWater) return 0.14f;
+            if (terr.fertility >= 1.25f) return 0.12f;
+            if (terr.fertility > 0f && terr.fertility < 0.30f) return -0.07f;
+            return 0f;
+        }
+
+        public void RefreshDynamicNaturalResonance(int ticksGame, Vector2 currentWind)
+        {
+            if (solver == null) return;
+            if (currentWind.sqrMagnitude > 1e-5f)
+            {
+                Vector2 targetDir = currentWind.normalized;
+                Vector2 blended = Vector2.Lerp(cachedVeinDir, targetDir, 0.24f);
+                if (blended.sqrMagnitude > 1e-5f)
+                    cachedVeinDir = blended.normalized;
+            }
+
+            int w = solver.Width;
+            int h = solver.Height;
+            float[] terrBuf = cachedTerrainResonanceOffset;
+            bool hasTerr = terrBuf != null && terrBuf.Length == solver.CellCount;
+            float[] resBuf = solver.NaturalResonance;
+
+            for (int z = 0; z < h; z++)
+            {
+                int row = z * w;
+                for (int x = 0; x < w; x++)
+                {
+                    int idx = row + x;
+                    float terrOff = hasTerr ? terrBuf[idx] : 0f;
+                    resBuf[idx] = EvaluateCellNaturalResonance(x, z, terrOff, ticksGame);
+                }
+            }
+        }
+
+        private float EvaluateCellNaturalResonance(int cellX, int cellZ, float terrainOffset, int ticksGame)
+        {
+            // Sinuous local micro-leyline streams crossing the colony map along the current drift axis,
+            // slowly snaking and migrating laterally over in-game hours!
+            float cx = cellX - solver.Width * 0.5f;
+            float cz = cellZ - solver.Height * 0.5f;
             float along = cx * cachedVeinDir.x + cz * cachedVeinDir.y;
             float perp = cx * (-cachedVeinDir.y) + cz * cachedVeinDir.x;
 
+            float hours = ticksGame / 2500f;
             float p1 = ((cachedMapSalt & 0xFF) / 255f) * Mathf.PI * 2f;
             float p2 = (((cachedMapSalt >> 8) & 0xFF) / 255f) * Mathf.PI * 2f;
-            float meander = 9.5f * Mathf.Sin(along * 0.055f + p1) + 4.8f * Mathf.Cos(along * 0.115f + p2);
+            float dynAlongPhase1 = p1 + hours * 0.42f;
+            float dynAlongPhase2 = p2 - hours * 0.27f;
+            float dynLateralDrift = p2 + hours * 0.22f + Mathf.Sin(hours * 0.31f + p1) * 0.65f;
+
+            float meander = 9.5f * Mathf.Sin(along * 0.055f + dynAlongPhase1)
+                          + 4.8f * Mathf.Cos(along * 0.115f + dynAlongPhase2);
 
             // Primary & secondary micro-leyline channels + subtle hollows between veins
-            float streamBand = Mathf.Sin((perp + meander) * 0.125f + p2);
+            float streamBand = Mathf.Sin((perp + meander) * 0.125f + dynLateralDrift);
             float ridge = streamBand > 0f
                 ? streamBand * streamBand * 0.36f          // +0..+36% glowing micro-leyline river
                 : -(-streamBand) * 0.20f;                  // -0..-20% calmer trough between rivers
-            float crossEddy = 0.08f * Mathf.Sin(c.x * 0.09f - c.z * 0.08f + p1);
-            float res = 1.00f + ridge + crossEddy;
-
-            // Terrain conductivity: flowing rivers/water & rich fertile soil concentrate natural mana streams!
-            TerrainDef terr = map.terrainGrid?.TerrainAt(c);
-            if (terr != null)
-            {
-                if (terr.IsRiver)
-                    res += 0.22f;
-                else if (terr.IsWater)
-                    res += 0.14f;
-                else if (terr.fertility >= 1.25f)
-                    res += 0.12f;
-                else if (terr.fertility > 0f && terr.fertility < 0.30f)
-                    res -= 0.07f;
-            }
+            float crossEddy = 0.08f * Mathf.Sin(cellX * 0.09f - cellZ * 0.08f + p1 + hours * 0.35f);
+            float res = 1.00f + ridge + crossEddy + terrainOffset;
 
             return Mathf.Clamp(res, 0.62f, 1.52f);
+        }
+
+        public static bool IsAnomalyVoidEmitterDef(string defName)
+        {
+            if (string.IsNullOrEmpty(defName)) return false;
+            return defName == "VoidMonolith"
+                || defName == "PitGate"
+                || defName == "FleshmassHeart"
+                || defName == "VoidStructure"
+                || defName == "VoidNode"
+                || defName == "WarpedObelisk_Mutator"
+                || defName == "WarpedObelisk_Duplicator"
+                || defName == "WarpedObelisk_Abductor"
+                || defName == "WarpedObelisk_Labyrinth"
+                || defName == "TM_DemonPortal";
         }
 
         public static float EvaluateMaterialPermeability(ThingDef stuffOrDef, bool isDoor)
@@ -1390,11 +1558,13 @@ namespace TorannMagic.AetherFlow
             string n = stuffOrDef.defName ?? string.Empty;
 
             // 100% Anti-magic shielding materials
-            if (n == "Plasteel" || n == "Uranium" || n == "TM_ArcaneInsulationWall" || n == "Bioferrite")
+            if (n == "Plasteel" || n == "Uranium" || n == "TM_ArcaneInsulationWall" || n == "Bioferrite" || n == "VoidmetalWall")
                 return 0.00f;
 
-            // Superconducting magical materials!
-            if (n == "RawMagicyte" || n == "TM_Arcalleum" || n == "TM_KnowledgeWood" || n == "TM_Manaweave" || n == "Jade")
+            // Superconducting magical materials (including Magicyte veins & Jewelry gem materials with jadeSpellSuccess)!
+            if (n == "RawMagicyte" || n == "TM_MineableMagicyte" || n == "TM_Arcalleum"
+                || n == "TM_KnowledgeWood" || n == "TM_Manaweave" || n == "Jade"
+                || stuffOrDef.GetModExtension<TM_CircleMaterialExtension>()?.jadeSpellSuccess == true)
                 return isDoor ? 0.85f : 0.72f;
 
             var cats = stuffOrDef.stuffProps?.categories;
@@ -1411,13 +1581,28 @@ namespace TorannMagic.AetherFlow
             return isDoor ? 0.06f : 0.03f;
         }
 
+        private static readonly string[] AnomalyVoidEmitterDefNames =
+        {
+            "VoidMonolith",
+            "PitGate",
+            "FleshmassHeart",
+            "VoidStructure",
+            "VoidNode",
+            "WarpedObelisk_Mutator",
+            "WarpedObelisk_Duplicator",
+            "WarpedObelisk_Abductor",
+            "WarpedObelisk_Labyrinth",
+            "TM_DemonPortal"
+        };
+
         private void ScanNaturalEmitters()
         {
             cachedAnimaCells.Clear();
             cachedMagicyteCells.Clear();
             cachedRottingCorpseCells.Clear();
-            cachedVoidAnomalyCells.Clear();
-            if (map?.listerThings == null) return;
+            cachedVoidCoreCells.Clear();
+            cachedVoidPerimeterCells.Clear();
+            if (map?.listerThings == null || solver == null) return;
 
             // Anima Trees, Trees of Knowledge, and Pomana bushes
             foreach (string plantName in new[] { "Plant_TreeAnima", "TM_TreeOfKnowledge", "TM_Plant_Pomanasyrrium" })
@@ -1455,16 +1640,46 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            // Anomaly Void structures & Demon portals -> Void Haze
-            foreach (string voidName in new[] { "VoidMonolith", "PitGate", "FleshmassHeart", "TM_DemonPortal" })
+            // Anomaly Void structures (e.g. 3x3 VoidMonolith) & Demon portals -> Void Haze across occupied footprint + surrounding air!
+            HashSet<int> seenCore = null;
+            HashSet<int> seenPerim = null;
+            for (int d = 0; d < AnomalyVoidEmitterDefNames.Length; d++)
             {
-                ThingDef vd = DefDatabase<ThingDef>.GetNamedSilentFail(voidName);
+                ThingDef vd = DefDatabase<ThingDef>.GetNamedSilentFail(AnomalyVoidEmitterDefNames[d]);
                 if (vd == null) continue;
                 var vlist = map.listerThings.ThingsOfDef(vd);
+                if (vlist == null || vlist.Count == 0) continue;
+
+                seenCore ??= new HashSet<int>();
+                seenPerim ??= new HashSet<int>();
                 for (int i = 0; i < vlist.Count; i++)
                 {
-                    if (vlist[i].Spawned && solver.InBounds(vlist[i].Position.x, vlist[i].Position.z))
-                        cachedVoidAnomalyCells.Add(vlist[i].Position);
+                    Thing v = vlist[i];
+                    if (v == null || !v.Spawned) continue;
+
+                    CellRect rect = v.OccupiedRect();
+                    for (int z = rect.minZ; z <= rect.maxZ; z++)
+                    {
+                        for (int x = rect.minX; x <= rect.maxX; x++)
+                        {
+                            if (!solver.InBounds(x, z)) continue;
+                            int idx = solver.CellToIndex(x, z);
+                            if (seenCore.Add(idx))
+                                cachedVoidCoreCells.Add(new IntVec3(x, 0, z));
+                        }
+                    }
+
+                    CellRect expanded = rect.ExpandedBy(1);
+                    for (int z = expanded.minZ; z <= expanded.maxZ; z++)
+                    {
+                        for (int x = expanded.minX; x <= expanded.maxX; x++)
+                        {
+                            if (rect.Contains(new IntVec3(x, 0, z)) || !solver.InBounds(x, z)) continue;
+                            int idx = solver.CellToIndex(x, z);
+                            if (seenPerim.Add(idx))
+                                cachedVoidPerimeterCells.Add(new IntVec3(x, 0, z));
+                        }
+                    }
                 }
             }
         }
@@ -1491,6 +1706,12 @@ namespace TorannMagic.AetherFlow
                 LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(p.Position.x, p.Position.z));
                 bool isUndead = TM_Calc.IsUndead(p);
                 bool isNonGiftedOrdinaryPawn = !isUndead && AetherTacticalCombatUtility.IsNonGiftedPawn(p);
+
+                Faction playerFac = Verse.Current.Game?.World != null ? Find.FactionManager?.OfPlayer : null;
+                if ((playerFac != null && (p.Faction == playerFac || p.HostFaction == playerFac)) || isUndead)
+                {
+                    AmbientAetherInfluenceUtility.EnsureOnPawn(p);
+                }
 
                 // 1. Anti-Magic Vacuum (< 20% density):
                 //    - Grants Aether Silence relief to Mana Allergy pawns!
@@ -1545,20 +1766,21 @@ namespace TorannMagic.AetherFlow
                     }
                 }
 
-                // 3. Necrotic Miasma (Channel 0): heals Undead wounds, chills living non-Necromancers!
-                if (s.Impurity0 >= 0.20f)
+                // 3. Necrotic Miasma (Channel 0): heals Undead wounds right from 5%, chills living non-Necromancers above 20%!
+                if (isUndead && s.Impurity0 >= 0.05f)
                 {
-                    if (isUndead)
+                    Hediff_Injury inj = null;
+                    var hediffs = p.health.hediffSet.hediffs;
+                    for (int h = 0; h < hediffs.Count; h++)
                     {
-                        Hediff_Injury inj = null;
-                        var hediffs = p.health.hediffSet.hediffs;
-                        for (int h = 0; h < hediffs.Count; h++)
-                        {
-                            if (hediffs[h] is Hediff_Injury hi && !hi.IsPermanent()) { inj = hi; break; }
-                        }
-                        inj?.Heal(0.65f + s.Impurity0 * 1.2f);
+                        if (hediffs[h] is Hediff_Injury hi && !hi.IsPermanent()) { inj = hi; break; }
                     }
-                    else if (!hasClarityImmunity && necroChillHd != null && !TM_Calc.IsNecromancer(p) && !AetherTacticalCombatUtility.HasAnimaBeltProtection(p))
+                    float healAmt = s.Impurity0 < 0.20f ? (s.Impurity0 * 3.5f) : (0.65f + s.Impurity0 * 1.2f);
+                    inj?.Heal(healAmt);
+                }
+                else if (!isUndead && s.Impurity0 >= 0.20f)
+                {
+                    if (!hasClarityImmunity && necroChillHd != null && !TM_Calc.IsNecromancer(p) && !AetherTacticalCombatUtility.HasAnimaBeltProtection(p))
                     {
                         HealthUtility.AdjustSeverity(p, necroChillHd, s.Impurity0 * 0.045f);
                     }

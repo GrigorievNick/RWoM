@@ -90,8 +90,12 @@ namespace TorannMagic.Hud
         public static bool IsSustainedAbilityCurrentlyActive(Pawn pawn, TMAbilityDef def, CompAbilityUserMagic compMagic, CompAbilityUserMight compMight, bool powerFlag)
         {
             if (pawn == null || def == null) return powerFlag;
-            if (powerFlag) return true;
             string baseName = TM_Calc.BaseAbilityDefName(def.defName);
+
+            if (baseName == "TM_Prediction" && TorannMagicDefOf.TM_PredictionHD != null && pawn.health?.hediffSet != null)
+            {
+                return pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_PredictionHD);
+            }
 
             if (compMagic != null)
             {
@@ -113,6 +117,9 @@ namespace TorannMagic.Hud
             var hediffs = pawn.health?.hediffSet?.hediffs;
             if (hediffs != null)
             {
+                if (def.abilityHediff != null && pawn.health.hediffSet.HasHediff(def.abilityHediff))
+                    return true;
+
                 for (int i = 0; i < hediffs.Count; i++)
                 {
                     Hediff hd = hediffs[i];
@@ -122,6 +129,10 @@ namespace TorannMagic.Hud
                         return true;
                 }
             }
+
+            if (powerFlag && (!pawn.Spawned || def.abilityHediff == null))
+                return true;
+
             return false;
         }
 
@@ -346,7 +357,10 @@ namespace TorannMagic.Hud
 
             if (keyCycleLoadout != null && keyCycleLoadout.MainKey != KeyCode.None && keyCycleLoadout.KeyDownEvent)
             {
-                if (Find.Selector?.SingleSelectedThing is Pawn selPawn)
+                Pawn selPawn = Compatibility.PerspectiveShiftCompat.SafeSelector?.SingleSelectedThing as Pawn;
+                if (selPawn == null)
+                    Compatibility.PerspectiveShiftCompat.TryGetActiveAvatarPawn(out selPawn);
+                if (selPawn != null)
                 {
                     var profile = AbilityBarLoadouts.GetOrCreate(selPawn);
                     if (profile != null && profile.Loadouts.Count > 0)
@@ -400,8 +414,10 @@ namespace TorannMagic.Hud
 
         private static Pawn ResolveGrimoireHotkeyPawn()
         {
-            if (Find.Selector?.SingleSelectedThing is Pawn sel && HasGrimoireEligibility(sel))
+            if (Compatibility.PerspectiveShiftCompat.SafeSelector?.SingleSelectedThing is Pawn sel && HasGrimoireEligibility(sel))
                 return SpiritHostActivities.GrimoireOwner(sel) ?? sel;
+            if (Compatibility.PerspectiveShiftCompat.TryGetActiveAvatarPawn(out Pawn avatarPawn) && HasGrimoireEligibility(avatarPawn))
+                return SpiritHostActivities.GrimoireOwner(avatarPawn) ?? avatarPawn;
             var all = EligibleColonistGrimoirePawns();
             return all.Count > 0 ? (SpiritHostActivities.GrimoireOwner(all[0]) ?? all[0]) : null;
         }

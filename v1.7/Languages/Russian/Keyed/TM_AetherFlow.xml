@@ -188,4 +188,37 @@
   <TM_ManaCrucible_RhoCutoffToggle>Авто-пауза при избыточной плотности эфира в комнате</TM_ManaCrucible_RhoCutoffToggle>
   <TM_ManaCrucible_RhoCutoffToggleTip>Останавливает тигель до достижения порога магической перегрузки (215%).</TM_ManaCrucible_RhoCutoffToggleTip>
   <TM_ManaCrucible_RhoCutoffSlider>Пауза горения при плотности: &gt;= {0}% (возобновление &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>Эфирный поток: {0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>Эфирный вакуум</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>Разреженная мана</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>Плотная мана</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>Чистая мана</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>Перегрузка!</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>Мана {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>Мощь +{0}%</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>Регенерация</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>Заживл. +{0}%</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>Работа {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>Стресс {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>Защищён</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>Мана в клетке: {0}% · Течение: {1} кл/с ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>Растворённые примеси маны:</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>Растворённые примеси: Чистая мана (без примесей)</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>Текущее влияние на пешку:</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>Восстановление маны: x{0} ({1}{2}%)</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>Мощь заклинаний: +{0}%</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>Затраты маны: {0} · Время каста: {1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>Некротическое сращивание ран: +{0} ОЗ / 3 с</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>Общая скорость работы: {0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>Естественное заживление: +{0}% · Выработка иммунитета: +{1}%</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>Порог нервного срыва: {0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>Антимагический вакуум (&lt;20%): даёт Антимагическую ясность</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>Антимагическое убежище (&lt;18%): снимает Аллергию на ману</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>Уравновешенный эфирный фон (без штрафов и нагрузки)</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>Пояс Анимы</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>Антимагическая ясность</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>Руны (-{0}% перегрузки)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>Активная защита: {0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>Пороги перегрузки — Плотность: &gt;{0}% · Дикий эфир: &gt;25%</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>Окружающий поток эфира</TM_AmbientHd_StatPartLabel>
 </LanguageData>

@@ -4,7 +4,7 @@
   <TM_Forge_ArcalleumFromBioferrite.description>魔導鍛冶炉で高濃度のマギサイト媒質を用いてバイオフェライトから暗いサイキック共鳴を浄化し、純粋なアルカレウムのインゴットへと結晶化させます。</TM_Forge_ArcalleumFromBioferrite.description>
   <TM_Forge_ArcalleumFromBioferrite.jobString>バイオフェライトをアルカレウムに変成中。</TM_Forge_ArcalleumFromBioferrite.jobString>
   <TM_Forge_ManaweaveFromBioferrite.label>バイオフェライトからマナウィーブを紡ぐ</TM_Forge_ManaweaveFromBioferrite.label>
-  <TM_Forge_ManaweaveFromBioferrite.description>しなやかなバイオフェライト繊維に布とマギサイト粉末を編み込み、強靭な魔導布マナウィーブを紡ぎ出します。</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.description>しなやかなバイオフェライト繊維に布と少量のマギサイト粉末を編み込み、一度に40枚の高収量マナウィーブを紡ぎ出します（通常レシピより生産量+60%・作業時間40%短縮）。</TM_Forge_ManaweaveFromBioferrite.description>
   <TM_Forge_ManaweaveFromBioferrite.jobString>バイオフェライトからマナウィーブを紡いでいる。</TM_Forge_ManaweaveFromBioferrite.jobString>
   <TM_Forge_ImplanterFromShard.label>至高の魔導インプランターを鍛造（シャード）</TM_Forge_ImplanterFromShard.label>
   <TM_Forge_ImplanterFromShard.description>闇のアルコテックシャード、バイオフェライト外装、マギサイトを組み合わせて、あらゆるバイオニック・アルコテック・至高臓器を瞬時に融合できる使い切りの「至高の魔導インプランター」を鍛造します。</TM_Forge_ImplanterFromShard.description>

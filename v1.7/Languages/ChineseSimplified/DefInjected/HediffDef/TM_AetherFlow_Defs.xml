@@ -37,4 +37,6 @@
   <TM_AetherBeltAnimaRegenHD.label>仙灵生物再生</TM_AetherBeltAnimaRegenHD.label>
   <TM_AetherBeltAnimaRegenHD.description>持续释放仙灵恩泽微流，减轻疼痛、抵御敌对瘴气并快速愈合普通战士的战斗创伤。</TM_AetherBeltAnimaRegenHD.description>
   <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>再生中</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>环境以太流</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>角色当前所在格子的实时魔力浓度与溶解以太杂质影响。</TM_AmbientAetherInfluenceHD.description>
 </LanguageData>

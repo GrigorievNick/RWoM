@@ -86,6 +86,13 @@ namespace TorannMagic.FleshDevelopment
             var body = corpse?.InnerPawn;
             if (body == null) return false;
 
+            // Trophy-hunt heuristics (market value >= 1000, racial butcher products, exotic pelts)
+            // apply only to non-humanlike fauna. Vanilla humans (MarketValue 1750) and HAR alien
+            // races (e.g. Revia with racial butcherProducts/pelts) are already filtered for colonist,
+            // prisoner, slave, quest, storage, and designation safety via UnprotectedBody & IsClaimedByColony.
+            if (body.RaceProps?.Humanlike == true)
+                return false;
+
             var stages = body.kindDef?.lifeStages;
             if (stages != null)
             {

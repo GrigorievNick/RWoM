@@ -42,6 +42,41 @@ namespace TorannMagic
             return rank >= 3 && RecentCondition(body.Map,rank) != null;
         }
 
+        public static bool ShouldAutocast(Pawn body)
+        {
+            if (body?.Map == null) return false;
+            Pawn owner = SpiritRebirthState.TryGetPossessingSpirit(body, out Pawn soul) ? soul : body;
+            CompAbilityUserMagic comp = owner?.GetCompAbilityUserMagic();
+            if (comp?.AbilityData?.Powers == null || TorannMagicDefOf.TM_AlterFate == null) return false;
+            var power = comp.AbilityData.Powers.OfType<MagicAbility>().FirstOrDefault(a => a.Def == TorannMagicDefOf.TM_AlterFate);
+            if (power == null || !Available(body, power)) return false;
+
+            if (comp.predictionIncidentDef != null)
+            {
+                IncidentDef inc = comp.predictionIncidentDef;
+                IncidentCategoryDef cat = inc.category;
+                if (cat == IncidentCategoryDefOf.ThreatBig
+                    || cat == IncidentCategoryDefOf.ThreatSmall
+                    || cat == IncidentCategoryDefOf.DeepDrillInfestation
+                    || cat == IncidentCategoryDefOf.DiseaseHuman
+                    || cat?.defName == "DiseaseAnimal"
+                    || cat?.defName == "EntitySwarm")
+                {
+                    return true;
+                }
+                return inc.letterDef == LetterDefOf.ThreatBig
+                    || inc.letterDef == LetterDefOf.ThreatSmall
+                    || inc.letterDef == LetterDefOf.NegativeEvent;
+            }
+
+            int rank = PowerRank(body, comp, power.magicDef);
+            GameCondition cond = rank >= 3 ? RecentCondition(body.Map, rank) : null;
+            if (cond?.def == null) return false;
+            return cond.def != TorannMagicDefOf.ManaSurge
+                && cond.def != GameConditionDefOf.Aurora
+                && cond.def.defName != "Aurora";
+        }
+
         private static int PowerRank(Pawn body, CompAbilityUserMagic comp, TMAbilityDef def) =>
             body == comp.Pawn ? TM_Calc.GetSkillPowerLevel(body,def) :
             SpiritRebirthRuntime.SavedRank(comp.ExistingMagicData,"TM_AlterFate_pwr");
@@ -214,7 +249,11 @@ namespace TorannMagic
                         condition.End();
                     }
                 }
-                else if (condition.def.canBePermanent && Rand.Chance(.02f))
+                else if (condition.def.canBePermanent
+                    && condition.def != TorannMagicDefOf.ManaSurge
+                    && condition.def != TorannMagicDefOf.ManaDrain
+                    && condition.def != TorannMagicDefOf.TM_ManaStorm
+                    && Rand.Chance(.02f))
                 {
                     condition.Permanent = true;
                     Messages.Message("TM_GameConditionMadePermanent".Translate(condition.Label), MessageTypeDefOf.NeutralEvent);

@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.92"
+      "version": "1.7.2.93"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.30"
+      "version": "1.7.2.31"
     }
   ],
   "history": [
@@ -1024,6 +1024,22 @@
         "content"
       ],
       "note": "Constrain planetary Aether Cyclones, Fronts, markers & 3D globe streamlines strictly to the generated playable WorldGrid surface (5%/30%/50% planetCoverage), prioritize inhabited landmass trajectories, and auto-migrate out-of-bounds fronts in existing saves"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.93",
+      "components": [
+        "content"
+      ],
+      "note": "Live Ambient Aether Flow Hediff readout across 8 languages, dynamic planetary Rossby-wave leylines & weather-coupled local mana winds, Void Monolith seepage, HAR humanlike undead auto-devour fix, Chronomancer Prediction/Alter Fate autocast & trial fixes, Extinguish/EMP VFX freeze fix, ritual autocast protection, Mana Surge safe open-sky cap, Bioferrite Manaweave 40x yield, Arcanist +10% Psychic Sensitivity, and Perspective Shift compatibility"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.31",
+      "components": [
+        "integrations"
+      ],
+      "note": "Expand Jewelry (kikohi.jewelry) 1:1 Diamond/Ruby/Sapphire gem substitution to all 12 Jade-consuming Arcane Prosthetic & Implanter recipes (56 RWoM recipes total) with legacy bill filter preservation and AbilityAI ritual autocast guard"
     }
   ]
 }

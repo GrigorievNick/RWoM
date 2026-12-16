@@ -186,4 +186,37 @@
   <TM_ManaCrucible_RhoCutoffToggle>Авто-пауза при надмірній щільності ефіру в кімнаті</TM_ManaCrucible_RhoCutoffToggle>
   <TM_ManaCrucible_RhoCutoffToggleTip>Зупиняє тигель до порогу магічного перевантаження (215%).</TM_ManaCrucible_RhoCutoffToggleTip>
   <TM_ManaCrucible_RhoCutoffSlider>Пауза горіння при щільності: &gt;= {0}% (відновлення &lt;= {1}%)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>Ефірний потік: {0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>Ефірний вакуум</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>Розріджена мана</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>Щільна мана</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>Чиста мана</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>Перевантаження!</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>Мана {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>Міць +{0}%</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>Регенерація</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>Загоєння +{0}%</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>Робота {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>Стрес {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>Захищено</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>Мана в клітинці: {0}% · Течія: {1} кл/с ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>Розчинені домішки мани:</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>Розчинені домішки: Чиста мана (без домішок)</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>Поточний вплив на пішака:</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>Відновлення мани: x{0} ({1}{2}%)</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>Міць заклинань: +{0}%</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>Витрати мани: {0} · Час касту: {1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>Некротичне загоєння ран: +{0} ОЗ / 3 с</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>Загальна швидкість роботи: {0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>Природне загоєння: +{0}% · Вироблення імунітету: +{1}%</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>Поріг нервового зриву: {0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>Антимагічний вакуум (&lt;20%): дає Антимагічну ясність</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>Антимагічний прихисток (&lt;18%): заспокоює Алергію на ману</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>Збалансований ефірний фон (без штрафів та перевантаження)</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>Пояс Аніми</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>Антимагічна ясність</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>Руни (-{0}% перевантаження)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>Активний захист: {0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>Пороги перевантаження — Щільність: &gt;{0}% · Дикий ефір: &gt;25%</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>Навколишній потік ефіру</TM_AmbientHd_StatPartLabel>
 </LanguageData>

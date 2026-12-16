@@ -3036,7 +3036,7 @@ namespace TorannMagic
                         {
                             for (int i = 0; i < allMaps.Count; i++)
                             {
-                                if (parms != null && parms.target != null && allMaps[i].Tile == parms.target.Tile)
+                                if (parms != null && parms.target != null && (ReferenceEquals(allMaps[i], parms.target) || (parms.target.Tile.Valid && allMaps[i].Tile == parms.target.Tile)))
                                 {
                                     List<Pawn> mapPawns = allMaps[i].mapPawns.AllPawnsSpawned.InRandomOrder().ToList();
                                     if (mapPawns != null && mapPawns.Count > 0)
@@ -3080,16 +3080,39 @@ namespace TorannMagic
                                         if (returningPrediction) return true;
                                         for (int j = 0; j < predictingPawnsAvailable.Count; j++)
                                         {
-                                            CompAbilityUserMagic comp = ClassProgression.ChronomancerPrediction.Predictor(predictingPawnsAvailable[j])?.GetCompAbilityUserMagic();
+                                            Pawn predictor = ClassProgression.ChronomancerPrediction.Predictor(predictingPawnsAvailable[j]);
+                                            CompAbilityUserMagic comp = predictor?.GetCompAbilityUserMagic();
                                             if (comp == null) continue;
                                             MagicPowerSkill ver = comp.MagicData.MagicPowerSkill_Prediction.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_Prediction_ver");
-                                            if (__instance.CanFireNow(parms) && !ModOptions.Constants.GetBypassPrediction() && Rand.Chance(.25f + (.05f * ver.level))) //up to 40% chance to predict, per chronomancer
+                                            int verLvl = ver != null ? ver.level : 0;
+                                            float predictChance = .25f + (.05f * verLvl);
+                                            var predHd = predictingPawnsAvailable[j].health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_PredictionHD)?.TryGetComp<HediffComp_Prediction>();
+                                            if (predHd != null && predHd.ownPredictionTrialSource && !predHd.removeNow
+                                                && predictor != null && ClassProgression.ClassIdentity.TryGetState(predictor, out var chronoState))
                                             {
-                                                if (__instance.def.category != null && (__instance.def.category == IncidentCategoryDefOf.ThreatBig || __instance.def.category == IncidentCategoryDefOf.ThreatSmall || __instance.def.category == IncidentCategoryDefOf.DeepDrillInfestation ||
-                                                    __instance.def.category == IncidentCategoryDefOf.DiseaseHuman || __instance.def.category == IncidentCategoryDefOf.Misc))
+                                                var chronoPath = chronoState.Find("rwom.chronomancer");
+                                                if (chronoPath?.Stage == ClassProgression.InitiationStage.Foundation
+                                                    && !chronoPath.CompletedTrials.Contains(ClassProgression.ChronomancerTrials.FoundationTrialId))
+                                                {
+                                                    predictChance = Mathf.Max(0.75f, predictChance);
+                                                }
+                                            }
+                                            if (__instance.CanFireNow(parms) && !ModOptions.Constants.GetBypassPrediction() && Rand.Chance(predictChance)) //up to 40% chance to predict (75% during uncompleted Foundation trial)
+                                            {
+                                                IncidentCategoryDef cat = __instance.def.category;
+                                                bool eligibleCategory = cat != null && (cat == IncidentCategoryDefOf.ThreatBig
+                                                    || cat == IncidentCategoryDefOf.ThreatSmall
+                                                    || cat == IncidentCategoryDefOf.DeepDrillInfestation
+                                                    || cat == IncidentCategoryDefOf.DiseaseHuman
+                                                    || cat == IncidentCategoryDefOf.Misc
+                                                    || cat.defName == "DiseaseAnimal"
+                                                    || cat.defName == "EntitySwarm"
+                                                    || __instance.def.letterDef == LetterDefOf.ThreatBig
+                                                    || __instance.def.letterDef == LetterDefOf.ThreatSmall);
+                                                if (eligibleCategory)
                                                 {
                                                     //Log.Message("prediction is " + __instance.def.defName + " and can fire now: " + __instance.CanFireNow(parms, false));
-                                                    int ticksTillIncident = Mathf.RoundToInt((Rand.Range(1800, 3600) * (1 + (.15f * ver.level))));  // from .72 to 1.44 hours, plus bonus (1.05 - 2.1)
+                                                    int ticksTillIncident = Mathf.RoundToInt((Rand.Range(1800, 3600) * (1 + (.15f * verLvl))));  // from .72 to 1.44 hours, plus bonus (1.05 - 2.1)
                                                     //Log.Message("prediction of " + parms.GetHashCode());                                                                             //Log.Message("pushing " + __instance.def.defName + " to iq for " + ticksTillIncident  + " ticks");
                                                     QueuedIncident iq = new QueuedIncident(new FiringIncident(__instance.def, null, parms), Find.TickManager.TicksGame + ticksTillIncident);
                                                     if (!ClassProgression.ChronomancerPrediction.TryEnqueue(comp, Find.Storyteller.incidentQueue, iq)) return true;
@@ -4324,7 +4347,8 @@ namespace TorannMagic
             __result = TorannMagic.Compatibility.TM_SpiritCommands.AppendLeaveBody(__result, __instance);
             if (ModsConfig.RoyaltyActive)
                 __result = ClassProgression.SpiritPsyfocusRecovery.Commands(__result, __instance);
-            if (ModOptions.Settings.Instance.grimoireOnAbilityBar && Find.Selector.SingleSelectedThing == __instance &&
+            if (ModOptions.Settings.Instance.grimoireOnAbilityBar &&
+                Compatibility.PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(__instance) &&
                 SpiritHostActivities.GrimoireOwner(__instance) is Pawn spiritOwner)
             {
                 Pawn host = __instance;

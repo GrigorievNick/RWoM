@@ -37,4 +37,6 @@
   <TM_AetherBeltAnimaRegenHD.label>biorregenerador de ânima</TM_AetherBeltAnimaRegenHD.label>
   <TM_AetherBeltAnimaRegenHD.description>Microinfusão contínua de Graça de Ânima que atenua a dor, bloqueia miasmas e regenera feridas em combate.</TM_AetherBeltAnimaRegenHD.description>
   <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>a regenerar</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>fluxo de éter</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>Densidade de mana ambiental e essências dissolvidas que atuam sobre este colono na sua posição atual.</TM_AmbientAetherInfluenceHD.description>
 </LanguageData>

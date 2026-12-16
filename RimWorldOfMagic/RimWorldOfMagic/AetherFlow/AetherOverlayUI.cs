@@ -1365,6 +1365,11 @@ namespace TorannMagic.AetherFlow
             }
             if (Find.CurrentMap == null || WorldRendererUtility.WorldRendered) return;
 
+            if (Find.Selector?.SingleSelectedThing is Pawn selectedPawn)
+            {
+                AmbientAetherInfluenceUtility.EnsureOnPawn(selectedPawn);
+            }
+
             AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
 
             KeyBindingDef kbToggle = DefDatabase<KeyBindingDef>.GetNamedSilentFail("TM_Key_ToggleAetherOverlay");

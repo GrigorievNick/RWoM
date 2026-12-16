@@ -25,8 +25,8 @@ namespace TorannMagic.Compatibility
 
         public static bool CanLeaveBody(Pawn pawn)
         {
-            if (pawn == null || !pawn.Spawned || pawn.Destroyed || Find.Selector?.NumSelected != 1 ||
-                Find.Selector.SingleSelectedThing != pawn || Possession(pawn) is not HediffComp_SpiritPossession link) return false;
+            if (pawn == null || !pawn.Spawned || pawn.Destroyed || !PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(pawn) ||
+                Possession(pawn) is not HediffComp_SpiritPossession link) return false;
             var original = link.SpiritPawn;
             if (ClassProgression.SpiritRebirthState.IsPaused(original)) return false;
             if (ClassProgression.SpiritRebirthState.TryGet(original, out var state))
@@ -90,7 +90,7 @@ namespace TorannMagic.Compatibility
             int remaining = 0;
             if (!CanLeaveBody(pawn))
             {
-                if (pawn?.Spawned != true || Find.Selector?.SingleSelectedThing != pawn ||
+                if (pawn?.Spawned != true || !PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(pawn) ||
                     !ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(pawn,out var original) ||
                     original.Faction?.IsPlayer != true || !ClassProgression.SpiritRebirthState.TryGet(original,out var state) ||
                     !state.RecoveryRequired) return gizmos;

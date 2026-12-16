@@ -214,7 +214,7 @@ namespace TorannMagic
         {
             if (gizmos == null) yield break;
             var profile = TryGet(pawn);
-            bool singleSelected = pawn != null && Find.Selector?.SingleSelectedThing == pawn;
+            bool singleSelected = Compatibility.PerspectiveShiftCompat.IsSingleSelectedOrActiveAvatar(pawn);
             int abilitySlot = 0;
 
             foreach (var g in gizmos)

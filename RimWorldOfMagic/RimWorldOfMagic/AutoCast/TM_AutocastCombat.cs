@@ -1,8 +1,10 @@
+using System;
 using System.Runtime.CompilerServices;
 using AbilityUser;
 using RimWorld;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace TorannMagic.AutoCast
 {
@@ -13,6 +15,67 @@ namespace TorannMagic.AutoCast
     /// </summary>
     public static class TM_AutocastCombat
     {
+        public static bool IsParticipatingInRitualOrCeremony(Pawn pawn)
+        {
+            if (pawn == null) return false;
+
+            if (pawn.Map != null)
+            {
+                Lord lord = pawn.GetLord();
+                LordJob lordJob = lord?.LordJob;
+                if (lordJob != null)
+                {
+                    if (lordJob is LordJob_Ritual
+                        || lordJob is LordJob_PsychicRitual
+                        || lordJob is LordJob_Joinable_Gathering
+                        || lordJob is LordJob_BestowingCeremony)
+                    {
+                        return true;
+                    }
+
+                    string lordJobName = lordJob.GetType().Name;
+                    if (lordJobName.IndexOf("Ritual", StringComparison.OrdinalIgnoreCase) >= 0
+                        || lordJobName.IndexOf("Ceremony", StringComparison.OrdinalIgnoreCase) >= 0
+                        || lordJobName.IndexOf("Gathering", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            string dutyName = pawn.mindState?.duty?.def?.defName;
+            if (!string.IsNullOrEmpty(dutyName))
+            {
+                if (dutyName.IndexOf("Ritual", StringComparison.OrdinalIgnoreCase) >= 0
+                    || dutyName.IndexOf("Ceremony", StringComparison.OrdinalIgnoreCase) >= 0
+                    || dutyName.IndexOf("Spectate", StringComparison.OrdinalIgnoreCase) >= 0
+                    || dutyName == "GiveSpeech"
+                    || dutyName == "MarryAdjacentPawn"
+                    || dutyName == "Party"
+                    || dutyName == "LinkPsylinkable")
+                {
+                    return true;
+                }
+            }
+
+            string jobName = pawn.CurJob?.def?.defName;
+            if (!string.IsNullOrEmpty(jobName))
+            {
+                if (jobName.IndexOf("Ritual", StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("Ceremony", StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("MagicCircle", StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName.IndexOf("ClassAscension", StringComparison.OrdinalIgnoreCase) >= 0
+                    || jobName == "LinkPsylinkable"
+                    || jobName == "GiveSpeech"
+                    || jobName == "SpectateCeremony"
+                    || jobName == "DeliverToAltar")
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
         private sealed class Engagement
         {
             public Thing opponent;

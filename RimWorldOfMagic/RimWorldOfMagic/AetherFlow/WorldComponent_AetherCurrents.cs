@@ -85,7 +85,7 @@ namespace TorannMagic.AetherFlow
     /// </summary>
     public sealed class WorldComponent_AetherCurrents : WorldComponent
     {
-        private const int StepIntervalTicks = 600; // Every 10 in-game minutes
+        private const int StepIntervalTicks = 250; // Smooth ~4-minute planetary advection steps
         private const int TargetActiveFronts = 9;
 
         private List<AetherFrontSystem> activeFronts = new List<AetherFrontSystem>();
@@ -197,6 +197,8 @@ namespace TorannMagic.AetherFlow
                 }
                 if (hasCap && f.RadiusRad > maxAllowedRadiusRad)
                     f.RadiusRad = maxAllowedRadiusRad;
+                if (Mathf.Abs(f.AngularSpeedRadPerHour) < 0.016f)
+                    f.AngularSpeedRadPerHour = 0.022f * Mathf.Sign(f.AngularSpeedRadPerHour == 0f ? 1f : f.AngularSpeedRadPerHour);
             }
 
             int targetCount = GetTargetActiveFrontCount();
@@ -333,7 +335,8 @@ namespace TorannMagic.AetherFlow
             EnsureBelts();
             unitDir = unitDir.sqrMagnitude > 1e-5f ? unitDir.normalized : Vector3.up;
 
-            Vector3 tangentVel = EvaluateBaseLeylineVelocity(unitDir, out float leyStrength);
+            int now = (Verse.Current.Game?.tickManager?.TicksGame ?? 0) + ticksAhead;
+            Vector3 tangentVel = EvaluateBaseLeylineVelocity(unitDir, out float leyStrength, now);
             float density = Mathf.Clamp(0.62f + leyStrength * 0.58f + biomeOffset, 0.25f, 1.95f);
 
             AetherFrontKind domFront = AetherFrontKind.None;
@@ -341,7 +344,6 @@ namespace TorannMagic.AetherFlow
             int domImpSlot = -1;
             float domImpStr = 0f;
 
-            int now = (Verse.Current.Game?.tickManager?.TicksGame ?? 0) + ticksAhead;
             if (activeFronts != null)
             {
                 for (int i = 0; i < activeFronts.Count; i++)
@@ -353,6 +355,40 @@ namespace TorannMagic.AetherFlow
                     Vector3 fDir = f.DirectionAtOffsetTicks(ticksAhead);
                     float dot = Mathf.Clamp(Vector3.Dot(unitDir, fDir), -1f, 1f);
                     float angDist = Mathf.Acos(dot);
+                    float windReach = Mathf.Max(0.05f, f.RadiusRad * 1.35f);
+                    if (angDist >= windReach) continue;
+
+                    // Outer barometric wind circulation reaches 1.35x front radius so passing fronts rotate regional winds!
+                    float tw = 1f - (angDist / windReach);
+                    float windBell = tw * tw * (3f - 2f * tw) * Mathf.Clamp(f.Intensity, 0.35f, 1.15f);
+                    Vector3 radial = Vector3.ProjectOnPlane(unitDir - fDir, unitDir);
+                    bool hasRadial = radial.sqrMagnitude > 1e-6f;
+                    Vector3 radialDir = hasRadial ? radial.normalized : Vector3.zero;
+                    Vector3 swirl = hasRadial ? Vector3.Cross(unitDir, radialDir) : Vector3.zero;
+
+                    switch (f.Kind)
+                    {
+                        case AetherFrontKind.Storm:
+                            if (hasRadial)
+                                tangentVel += swirl * (windBell * 0.65f) - radialDir * (windBell * 0.18f);
+                            break;
+                        case AetherFrontKind.Surge:
+                            // High-pressure anticyclonic outward breeze + gentle ridge rotation
+                            if (hasRadial)
+                                tangentVel += radialDir * (windBell * 0.28f) - swirl * (windBell * 0.20f);
+                            break;
+                        case AetherFrontKind.Drain:
+                            // Low-pressure sink drawing ambient currents inward toward the hollow
+                            if (hasRadial)
+                                tangentVel += -radialDir * (windBell * 0.32f) + swirl * (windBell * 0.15f);
+                            break;
+                        case AetherFrontKind.ImpurityPlume:
+                            Vector3 plumeDrift = Vector3.Cross(f.DriftAxis, fDir);
+                            if (plumeDrift.sqrMagnitude > 1e-6f)
+                                tangentVel += Vector3.ProjectOnPlane(plumeDrift.normalized * Mathf.Sign(f.AngularSpeedRadPerHour), unitDir) * (windBell * 0.24f);
+                            break;
+                    }
+
                     if (angDist >= f.RadiusRad) continue;
 
                     float t = 1f - (angDist / Mathf.Max(0.04f, f.RadiusRad));
@@ -369,13 +405,6 @@ namespace TorannMagic.AetherFlow
                             break;
                         case AetherFrontKind.Storm:
                             density += w * 0.55f;
-                            // Add cyclonic tangential swirl around storm eye!
-                            Vector3 radial = Vector3.ProjectOnPlane(unitDir - fDir, unitDir);
-                            if (radial.sqrMagnitude > 1e-6f)
-                            {
-                                Vector3 swirl = Vector3.Cross(unitDir, radial.normalized);
-                                tangentVel += swirl * (bell * 0.55f);
-                            }
                             if (bell * 0.65f > domImpStr)
                             {
                                 domImpSlot = TMAetherImpurityRegistry.SlotWildSurge;
@@ -399,7 +428,8 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            density = Mathf.Clamp(density, 0.12f, 2.75f);
+            // Keep natural planetary leyline + Surge front density below the 215% Arcane Overload pain threshold!
+            density = Mathf.Clamp(density, 0.12f, 1.92f);
 
             // Project 3D spherical tangent velocity onto local map (East -> X, North -> Z) frame
             Vector3 north = Vector3.ProjectOnPlane(Vector3.up, unitDir);
@@ -465,9 +495,12 @@ namespace TorannMagic.AetherFlow
             }
         }
 
-        private Vector3 EvaluateBaseLeylineVelocity(Vector3 unitDir, out float totalStrength)
+        private Vector3 EvaluateBaseLeylineVelocity(Vector3 unitDir, out float totalStrength, int effectiveTicks = -1)
         {
             EnsureBelts();
+            int tickVal = effectiveTicks >= 0 ? effectiveTicks : (Verse.Current.Game?.tickManager?.TicksGame ?? 0);
+            float days = tickVal / 60000f;
+
             Vector3 vel = Vector3.zero;
             float sum = 0f;
             int activeBeltsOnTile = 0;
@@ -475,16 +508,35 @@ namespace TorannMagic.AetherFlow
             for (int i = 0; i < cachedBelts.Length; i++)
             {
                 ref readonly LeylineBelt b = ref cachedBelts[i];
-                // Build orthonormal basis in belt's plane for wavy harmonic meander
+                // Build orthonormal basis in belt's plane for travelling Rossby-wave harmonic meander!
                 Vector3 refUp = Mathf.Abs(Vector3.Dot(b.Normal, Vector3.up)) < 0.9f ? Vector3.up : Vector3.right;
                 Vector3 u = Vector3.Cross(b.Normal, refUp).normalized;
                 Vector3 v = Vector3.Cross(b.Normal, u).normalized;
 
                 float lon = Mathf.Atan2(Vector3.Dot(unitDir, v), Vector3.Dot(unitDir, u));
                 float latFromBelt = Mathf.Asin(Mathf.Clamp(Vector3.Dot(unitDir, b.Normal), -1f, 1f));
-                float meander = Mathf.Sin(lon * b.WaveFreq + b.Phase) * b.WaveAmp;
-                float dist = Mathf.Abs(latFromBelt - meander);
 
+                float dynPhase = b.Phase + days * b.FlowSpeed * 3.4f;
+                float rossbyFreq = b.WaveFreq + 1f;
+                float rossbyPhase = -days * 1.55f + b.Phase * 0.7f;
+                float meander = Mathf.Sin(lon * b.WaveFreq + dynPhase) * b.WaveAmp
+                    + 0.075f * Mathf.Sin(lon * rossbyFreq + rossbyPhase);
+                float meanderSlope = Mathf.Cos(lon * b.WaveFreq + dynPhase) * (b.WaveAmp * b.WaveFreq)
+                    + 0.075f * rossbyFreq * Mathf.Cos(lon * rossbyFreq + rossbyPhase);
+
+                float dist = Mathf.Abs(latFromBelt - meander);
+                Vector3 baseTangent = Vector3.Cross(b.Normal, unitDir);
+                Vector3 latTangent = Vector3.ProjectOnPlane(b.Normal, unitDir);
+                Vector3 curvedTangent = Vector3.zero;
+                if (baseTangent.sqrMagnitude > 1e-6f)
+                {
+                    float flowSign = Mathf.Sign(b.FlowSpeed);
+                    Vector3 alongDir = baseTangent.normalized * flowSign;
+                    Vector3 acrossDir = latTangent.sqrMagnitude > 1e-6f ? latTangent.normalized : Vector3.zero;
+                    curvedTangent = (alongDir + acrossDir * (Mathf.Clamp(meanderSlope, -0.65f, 0.65f) * flowSign)).normalized;
+                }
+
+                float speedAbs = Mathf.Abs(b.FlowSpeed);
                 if (dist < b.WidthRad)
                 {
                     float t = 1f - (dist / b.WidthRad);
@@ -492,18 +544,16 @@ namespace TorannMagic.AetherFlow
                     sum += ridge * 0.82f;
                     if (ridge > 0.35f) activeBeltsOnTile++;
 
-                    Vector3 tangent = Vector3.Cross(b.Normal, unitDir);
-                    if (tangent.sqrMagnitude > 1e-6f)
-                        vel += tangent.normalized * (b.FlowSpeed * (0.45f + 0.75f * ridge));
+                    if (curvedTangent.sqrMagnitude > 1e-6f)
+                        vel += curvedTangent * (speedAbs * (0.45f + 0.75f * ridge));
                 }
                 else
                 {
                     // Wide Gaussian outer skirt so neighbouring regions feel clear directional leyline trade winds
                     float skirt = Mathf.Exp(-(dist - b.WidthRad) * 2.4f);
                     sum += skirt * 0.14f;
-                    Vector3 tangent = Vector3.Cross(b.Normal, unitDir);
-                    if (tangent.sqrMagnitude > 1e-6f)
-                        vel += tangent.normalized * (b.FlowSpeed * (0.14f + 0.32f * skirt));
+                    if (curvedTangent.sqrMagnitude > 1e-6f)
+                        vel += curvedTangent * (speedAbs * (0.14f + 0.32f * skirt));
                 }
             }
 
@@ -688,11 +738,11 @@ namespace TorannMagic.AetherFlow
             try
             {
                 bool hasCap = TryGetPlayableCap(out Vector3 capCenter, out float capAngleDeg);
-                float angularSpeed = Rand.Range(0.010f, 0.021f);
+                float angularSpeed = Rand.Range(0.019f, 0.036f);
                 if (hasCap && capAngleDeg < 60f)
                 {
-                    // Slightly steadier regional drift so storms & surges spend multiple days crossing a 30% continent
-                    angularSpeed *= Mathf.Clamp(capAngleDeg / 65f, 0.35f, 0.88f);
+                    // Regional drift (~25-42 deg/day on 30% world) so fronts & cyclones visibly cross the continent over 2-3 days!
+                    angularSpeed *= Mathf.Clamp(0.45f + capAngleDeg / 140f, 0.45f, 0.90f);
                 }
 
                 Vector3 dir = PickPlayableFrontSpawnDirection(hasCap, capCenter, capAngleDeg, angularSpeed);

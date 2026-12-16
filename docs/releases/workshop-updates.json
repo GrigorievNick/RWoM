@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.92",
-      "updatedDate": "2026-12-15",
+      "version": "1.7.2.93",
+      "updatedDate": "2026-12-16",
       "changelog": [
+        {
+          "version": "1.7.2.93",
+          "date": "2026-12-16",
+          "note": "Live Ambient Aether Flow Hediff readout across 8 languages, dynamic planetary Rossby-wave leylines & weather-coupled local mana winds, Void Monolith seepage, HAR humanlike undead auto-devour fix, Chronomancer Prediction/Alter Fate autocast & trial fixes, Extinguish/EMP VFX freeze fix, ritual autocast protection, Mana Surge safe open-sky cap, Bioferrite Manaweave 40x yield, Arcanist +10% Psychic Sensitivity, and Perspective Shift compatibility"
+        },
         {
           "version": "1.7.2.92",
           "date": "2026-12-15",
@@ -64,11 +69,6 @@
           "version": "1.7.2.82",
           "date": "2026-12-14",
           "note": "Fix ManaCrucible_EjectFuel_Patch Prefix signature for void CompRefuelable.EjectFuel, add drawRotated=false and outline defringing for single-sprite Aether buildings, and embed Aether Flow banner in About.xml."
-        },
-        {
-          "version": "1.7.2.81",
-          "date": "2026-12-14",
-          "note": "Add in-game version banner and Steam Workshop update notifications (Mod Options, Main Menu, quiet Alert) across 8 languages, enable Weather Mage in Classic mode and Give trait, fix Sovereign Tier III magical implant stockpile techLevel and legacy filters, and exclude Monk Ch'i meditation from Hard Mode Magical Healing Fatigue."
         }
       ]
     },
@@ -92,9 +92,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.30",
-      "updatedDate": "2026-12-15",
+      "version": "1.7.2.31",
+      "updatedDate": "2026-12-16",
       "changelog": [
+        {
+          "version": "1.7.2.31",
+          "date": "2026-12-16",
+          "note": "Expand Jewelry (kikohi.jewelry) 1:1 Diamond/Ruby/Sapphire gem substitution to all 12 Jade-consuming Arcane Prosthetic & Implanter recipes (56 RWoM recipes total) with legacy bill filter preservation and AbilityAI ritual autocast guard"
+        },
         {
           "version": "1.7.2.30",
           "date": "2026-12-15",

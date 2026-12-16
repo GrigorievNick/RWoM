@@ -101,6 +101,8 @@ namespace TorannMagic.Visuals
         public const int ReactionInternalCooldownTicks = 120; // 2.0s anti-spam ICD per target
 
         [ThreadStatic] private static bool insideReactionDamage;
+        private static int lastReactionVfxTick = -1;
+        private static int reactionVfxCountThisTick = 0;
 
         public static bool IsEnabled()
             => ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableElementalReactions;
@@ -348,9 +350,19 @@ namespace TorannMagic.Visuals
                 }
             }
 
-            // Neat, non-eye-burning visual pop & concise floating combo label
+            // Neat, non-eye-burning visual pop & concise floating combo label (rate-capped per tick for wide AoE hits)
             if (map != null && Current.ProgramState == ProgramState.Playing)
             {
+                int nowTick = Find.TickManager?.TicksGame ?? 0;
+                if (nowTick != lastReactionVfxTick)
+                {
+                    lastReactionVfxTick = nowTick;
+                    reactionVfxCountThisTick = 0;
+                }
+                if (reactionVfxCountThisTick >= 3)
+                    return;
+                reactionVfxCountThisTick++;
+
                 TM_VfxPlayer.PlayAt(map, "TM_Vfx_ReactionPop", pos, cPrimary, cGlow, rank: 1, scale: 0.78f);
                 TM_VisualSchool rxSchool = reaction switch
                 {

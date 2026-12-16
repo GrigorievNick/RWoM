@@ -190,7 +190,13 @@ namespace TorannMagic
                 text += "\n\n" + "TM_GrimoireRebirthCircle".Translate(ClassProgression.SpiritRebirthRitualEligibility.MagicyteCost,
                     ClassProgression.SpiritRebirthRitualEligibility.SilverCost, ClassProgression.SpiritRebirthRitualEligibility.RitualTicks.ToStringTicksToPeriod());
             bool occupied = ClassProgression.SpiritRebirthState.TryGetPossessingSpirit(pawn, out var soul);
-            if (ClassProgression.SpiritRebirthState.TryGet(occupied ? soul : pawn, out var spirit))
+            Pawn spiritSubject = occupied ? soul : pawn;
+            bool hasRebirthState = ClassProgression.SpiritRebirthState.TryGet(spiritSubject, out var spirit);
+            if (hasRebirthState || TM_Calc.IsPossessedByOrIsSpirit(pawn) || ClassProgression.SpiritProgression.HasGrimoire(spiritSubject))
+            {
+                text += "\n\n" + "TM_GrimoireSpiritBodyNote".Translate();
+            }
+            if (hasRebirthState)
             {
                 text += "\n\n" + "TM_GrimoireSpiritStone".Translate(ClassProgression.SpiritRebirthState.RecoveryDurationTicks.ToStringTicksToPeriod());
                 if (spirit.RecoveryRequired && spirit.Form == ClassProgression.SpiritRebirthForm.Possessed &&
