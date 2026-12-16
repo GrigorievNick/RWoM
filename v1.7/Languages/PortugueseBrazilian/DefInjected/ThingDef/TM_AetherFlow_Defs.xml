@@ -68,4 +68,12 @@
   <TM_Gun_AetherArcTurret.label>emissor de arco etéreo</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>Emissor prismático de trilho duplo de uma torreta de arco etéreo.</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>lança de arco etéreo</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>porta condutora de éter</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Porta deslizante reforçada com venezianas de magicita e barra condutora superior. Mantém o teto e a temperatura deixando o mana fluir mesmo fechada.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>porta bloqueadora de éter</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Porta blindada com malha de cobre de Faraday. Bloqueia 100% da passagem de mana e miasmas quando fechada (0% permeabilidade).</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>porta filtrante de éter</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Porta de eclusa com cassetes colmeia de carvão e magicita. Deixa passar o mana puro bloqueando 100% das impurezas e miasmas.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>flor cristalina de mana selvagem</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Um lótus cristalino natural que cresce em qualquer superfície quando a concentração local de éter excede 200%. Acumula até 300 unidades de mana, retendo impurezas na crosta externa ao redor de um núcleo de éter selvagem. Quando a mana cai abaixo de 50%, dissolve-se inversamente para estabilizar o campo: libera primeiro as impurezas nocivas externas e por último o núcleo selvagem. Pode ser colhida manualmente com ~45% de perda.</TM_WildManaBloom.description>
 </LanguageData>

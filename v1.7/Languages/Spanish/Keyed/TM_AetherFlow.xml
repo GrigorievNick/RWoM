@@ -219,4 +219,20 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_AmbientHd_ProtLine>Protección activa: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Umbrales de sobrecarga — Densidad: &gt;{0}% · Éter salvaje: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Flujo de éter ambiental</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Disipación de maná (maná pobre &lt;50%): -{0}% de la recuperación base</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Contaminación del Vacío: ¡absorber maná inflige Silencio Etéreo!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Sifón de éter ambiental ({0}% maná): cubre el {1}% del mantenimiento activo (125%+ permite actividad perpetua)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Recolectar cristales (con pérdida)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Ordena a un colono extraer a mano esta flor cristalina. A partir de la etapa 2 (15%+), obtiene cristales condensados de maná salvaje e impurezas (hasta 6 en la etapa 5), liberando ~{0}% de la energía almacenada y el resto sin condensar al aire.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Éter acumulado: {0} / {1} u ({2} · Etapa {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Corteza exterior: {0} · Núcleo: Éter salvaje ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Núcleo: Éter salvaje ({0} u · sin corteza de impurezas)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Bruma del vacío ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Miasma necrótico ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Gracia ánima ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Cristalizando (&gt; 200%): absorbiendo exceso de maná e impurezas</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Equilibrio estable (50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Disolución inversa (&lt; 50%): liberando primero la corteza nociva</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Disolución inversa (&lt; 50%): liberando corteza de ánima</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Disolución inversa (&lt; 50%): devolviendo el núcleo salvaje al final</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>

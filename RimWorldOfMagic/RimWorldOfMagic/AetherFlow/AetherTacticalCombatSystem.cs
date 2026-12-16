@@ -1725,4 +1725,272 @@ namespace TorannMagic.AetherFlow
             }
         }
     }
+
+    // ==================== 6. Death Necrotic Miasma & Corrupted Mage Mana Burst ====================
+
+    public static class AetherDeathReleaseUtility
+    {
+        public struct PreDeathAetherSnapshot
+        {
+            public bool Valid;
+            public Map Map;
+            public IntVec3 Pos;
+            public bool IsMage;
+            public float StoredMana;
+            public Need_Mana ManaNeed;
+            public bool IsAnimal;
+            public float BodySize;
+            public bool IsUndead;
+            public int PawnThingId;
+        }
+
+        private static int lastProcessedPawnId = -1;
+        private static int lastProcessedTick = -999999;
+
+        public static bool ShouldEmitDeathNecrotic(Pawn pawn)
+        {
+            if (pawn == null || pawn.RaceProps == null) return false;
+            if (pawn.RaceProps.IsMechanoid) return false;
+            if (pawn is Golems.TMPawnGolem && pawn.def?.defName != "TM_Flesh_Golem"
+                && pawn.RaceProps.FleshType?.defName == "TM_StoneFlesh")
+                return false;
+            return true;
+        }
+
+        private static float SafeBodySize(Pawn pawn)
+        {
+            if (pawn == null) return 1f;
+            if (pawn.RaceProps?.lifeStageAges != null && pawn.RaceProps.lifeStageAges.Count > 0 && pawn.ageTracker != null)
+            {
+                try
+                {
+                    return Mathf.Max(0.1f, pawn.BodySize);
+                }
+                catch
+                {
+                }
+            }
+            float baseSize = pawn.RaceProps != null && pawn.RaceProps.baseBodySize > 0f ? pawn.RaceProps.baseBodySize : 1f;
+            return Mathf.Max(0.1f, baseSize);
+        }
+
+        public static PreDeathAetherSnapshot CapturePreDeathSnapshot(Pawn pawn)
+        {
+            if (!AetherFlowToggleUtility.IsEnabled || pawn == null || pawn.Dead || !ShouldEmitDeathNecrotic(pawn))
+                return default;
+
+            Map map = pawn.Map ?? pawn.MapHeld;
+            IntVec3 pos = pawn.Spawned ? pawn.Position : pawn.PositionHeld;
+            if (map == null || !pos.IsValid || !pos.InBounds(map))
+                return default;
+
+            var compMagic = pawn.GetCompAbilityUserMagic();
+            var manaNeed = compMagic?.Mana ?? pawn.needs?.TryGetNeed<Need_Mana>();
+            bool isMage = (compMagic != null && compMagic.IsMagicUser) || TM_Calc.IsMagicUser(pawn);
+            float storedMana = (manaNeed != null) ? Mathf.Max(0f, manaNeed.CurLevel) : 0f;
+
+            return new PreDeathAetherSnapshot
+            {
+                Valid = true,
+                Map = map,
+                Pos = pos,
+                IsMage = isMage,
+                StoredMana = storedMana,
+                ManaNeed = manaNeed,
+                IsAnimal = pawn.RaceProps.Animal,
+                BodySize = SafeBodySize(pawn),
+                IsUndead = TM_Calc.IsUndead(pawn),
+                PawnThingId = pawn.thingIDNumber
+            };
+        }
+
+        public static int ProcessPostDeathRelease(Pawn pawn, PreDeathAetherSnapshot snap)
+        {
+            if (!snap.Valid || !AetherFlowToggleUtility.IsEnabled || pawn == null || !pawn.Dead)
+                return 0;
+
+            int nowTick = Find.TickManager?.TicksGame ?? 0;
+            if (snap.PawnThingId != 0 && snap.PawnThingId == lastProcessedPawnId && nowTick == lastProcessedTick)
+                return 0;
+
+            lastProcessedPawnId = snap.PawnThingId;
+            lastProcessedTick = nowTick;
+
+            if (snap.IsMage)
+            {
+                if (snap.ManaNeed != null)
+                {
+                    snap.ManaNeed.CurLevel = 0f;
+                }
+                var manaNeed = pawn.needs?.TryGetNeed<Need_Mana>() ?? pawn.GetCompAbilityUserMagic()?.Mana;
+                if (manaNeed != null)
+                {
+                    manaNeed.CurLevel = 0f;
+                }
+            }
+
+            return EmitDeathNecroticBurst(
+                snap.Map,
+                snap.Pos,
+                snap.IsMage,
+                snap.StoredMana,
+                snap.IsAnimal,
+                snap.BodySize,
+                snap.IsUndead);
+        }
+
+        /// <summary>
+        /// Releases Necrotic Miasma upon living / undead death:
+        ///   - Animals: small necrotic puff scaled by BodySize.
+        ///   - Non-mage humanlikes: standard mortal necrotic release.
+        ///   - Mages: mortal necrotic release + ALL stored mana corrupted on death into a large Necrotic Miasma cloud!
+        ///   - Respects 0% Blocking Walls via permeable ray check.
+        /// </summary>
+        public static int EmitDeathNecroticBurst(
+            Map map,
+            IntVec3 center,
+            bool isMage,
+            float storedMana,
+            bool isAnimal,
+            float bodySize = 1.0f,
+            bool isUndead = false)
+        {
+            if (!AetherFlowToggleUtility.IsEnabled || map == null || !center.IsValid)
+                return 0;
+
+            var flow = MapComponent_AetherFlow.For(map);
+            var solver = flow?.Solver;
+            if (solver == null || !solver.InBounds(center.x, center.z))
+                return 0;
+
+            float peakDensity;
+            float peakNecro;
+            float radius;
+            float outwardVel;
+
+            if (isMage)
+            {
+                float clampedMana = Mathf.Clamp(storedMana, 0f, 2.5f);
+                float basePeakDensity = isUndead ? 0.09f : 0.18f;
+                float basePeakNecro = isUndead ? 0.30f : 0.50f;
+                peakDensity = basePeakDensity + clampedMana * 0.48f;
+                peakNecro = Mathf.Clamp(basePeakNecro + clampedMana * 0.42f, 0.30f, 0.96f);
+                radius = Mathf.Lerp(2.4f, 4.4f, Mathf.Clamp01(clampedMana / 1.5f));
+                outwardVel = Mathf.Lerp(0.15f, 0.34f, Mathf.Clamp01(clampedMana / 1.5f));
+            }
+            else if (isAnimal)
+            {
+                float bodyScale = Mathf.Clamp(Mathf.Sqrt(Mathf.Max(0.1f, bodySize)), 0.35f, 1.35f);
+                peakDensity = 0.08f * bodyScale;
+                peakNecro = 0.24f * bodyScale;
+                radius = 1.6f;
+                outwardVel = 0.08f;
+            }
+            else if (isUndead)
+            {
+                peakDensity = 0.09f;
+                peakNecro = 0.28f;
+                radius = 1.6f;
+                outwardVel = 0.08f;
+            }
+            else
+            {
+                peakDensity = 0.16f;
+                peakNecro = 0.48f;
+                radius = 2.3f;
+                outwardVel = 0.14f;
+            }
+
+            int rInt = Mathf.CeilToInt(radius);
+            int affectedCells = 0;
+
+            for (int dz = -rInt; dz <= rInt; dz++)
+            {
+                for (int dx = -rInt; dx <= rInt; dx++)
+                {
+                    IntVec3 c = new IntVec3(center.x + dx, 0, center.z + dz);
+                    if (!solver.InBounds(c.x, c.z)) continue;
+                    float dist = Mathf.Sqrt(dx * dx + dz * dz);
+                    if (dist > radius) continue;
+
+                    if (!HasPermeableDeathRay(solver, center, c))
+                        continue;
+
+                    int idx = solver.CellToIndex(c.x, c.z);
+                    float falloff = 1f - (dist / (radius + 0.50f));
+                    solver.AddDensityImmediate(idx, peakDensity * falloff);
+                    solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotNecrotic, peakNecro * falloff);
+                    if (dist > 0.35f)
+                    {
+                        solver.AddVelocityImmediate(
+                            idx,
+                            (dx / dist) * outwardVel * falloff,
+                            (dz / dist) * outwardVel * falloff);
+                    }
+                    affectedCells++;
+                }
+            }
+
+            if (isMage && storedMana >= 0.25f && AetherTacticalCombatUtility.CanEmitLiveMapVisuals(map))
+            {
+                FleckMaker.ThrowSmoke(center.ToVector3Shifted(), map, Mathf.Lerp(1.2f, 2.4f, Mathf.Clamp01(storedMana)));
+            }
+
+            return affectedCells;
+        }
+
+        private static bool HasPermeableDeathRay(ViscousAetherSolver solver, IntVec3 from, IntVec3 to)
+        {
+            if (from == to)
+            {
+                int selfIdx = solver.CellToIndex(from.x, from.z);
+                return solver.Permeability[selfIdx] > 0.02f || solver.DuctMask[selfIdx] != 0;
+            }
+
+            int x0 = from.x, z0 = from.z;
+            int x1 = to.x, z1 = to.z;
+            int dx = Mathf.Abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+            int dz = -Mathf.Abs(z1 - z0), sz = z0 < z1 ? 1 : -1;
+            int err = dx + dz;
+
+            while (true)
+            {
+                if (!solver.InBounds(x0, z0)) return false;
+                if (x0 != from.x || z0 != from.z)
+                {
+                    int idx = solver.CellToIndex(x0, z0);
+                    if (solver.Permeability[idx] <= 0.02f && solver.DuctMask[idx] == 0)
+                        return false;
+                }
+                if (x0 == x1 && z0 == z1) break;
+                int e2 = 2 * err;
+                if (e2 >= dz) { err += dz; x0 += sx; }
+                if (e2 <= dx) { err += dx; z0 += sz; }
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class AetherDeath_PawnKill_Patch
+    {
+        [HarmonyPriority(Priority.Low)]
+        public static void Prefix(Pawn __instance, out AetherDeathReleaseUtility.PreDeathAetherSnapshot __state)
+        {
+            __state = AetherDeathReleaseUtility.CapturePreDeathSnapshot(__instance);
+        }
+
+        public static void Postfix(Pawn __instance, AetherDeathReleaseUtility.PreDeathAetherSnapshot __state)
+        {
+            if (!__state.Valid) return;
+            try
+            {
+                AetherDeathReleaseUtility.ProcessPostDeathRelease(__instance, __state);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[RWoM] AetherDeath_PawnKill_Patch skipped for {__instance}: {ex.Message}");
+            }
+        }
+    }
 }

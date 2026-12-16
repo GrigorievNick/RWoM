@@ -118,9 +118,40 @@ namespace TorannMagic.Golems
                 }
                 else
                 {
-                    CurLevel -= ActualNeedCost(NeedLoss);
+                    float upkeep = ActualNeedCost(NeedLoss);
+                    float siphoned = 0f;
+                    var settings = ModOptions.Settings.Instance;
+                    if ((settings == null || settings.enableAetherFlow) && pawn != null && pawn.Spawned && pawn.Map != null)
+                    {
+                        var flow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
+                        if (flow != null)
+                        {
+                            siphoned = flow.SiphonActiveGolemAmbientEnergy(pawn.Position, upkeep, MaxLevel - CurLevel);
+                        }
+                    }
+                    CurLevel = Mathf.Clamp(CurLevel - upkeep + siphoned, 0f, MaxLevel);
                 }
             }
+        }
+
+        public override string GetTipString()
+        {
+            string tip = base.GetTipString();
+            var settings = ModOptions.Settings.Instance;
+            if ((settings == null || settings.enableAetherFlow) && pawn != null && pawn.Spawned && pawn.Map != null)
+            {
+                var flow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
+                if (flow != null && flow.PreviewActiveGolemSiphonRatio(pawn.Position, out int densityPct, out float coveragePct))
+                {
+                    string line = AetherFlow.AmbientAetherInfluenceUtility.Tr(
+                        "TM_AetherEco_GolemSiphonTip",
+                        "Ambient Aether siphon ({0}% mana): covers {1}% of movement upkeep (125%+ sustains perpetual activity)",
+                        densityPct,
+                        Mathf.RoundToInt(coveragePct));
+                    tip += "\n\n" + line;
+                }
+            }
+            return tip;
         }
 
         public bool InCaravan(Pawn p)

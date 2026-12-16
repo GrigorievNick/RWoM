@@ -911,7 +911,7 @@ namespace TorannMagic
 
             // 0. Aether Flow, Leylines, Essences & Engineering
             var aetherFlowThings = ResolveThings(
-                "TM_AetherAstrolabe", "TM_ManaCrystal_Pure", "TM_ManaCrystal_Anima",
+                "TM_AetherAstrolabe", "TM_WildManaBloom", "TM_ManaCrystal_Pure", "TM_ManaCrystal_Anima",
                 "TM_ManaCrystal_Wild", "TM_ManaCrystal_Necrotic", "TM_ManaCrystal_Void");
             result.Add(new WikiEntry(
                 "TM_WikiMech_AetherFlow_Title".Translate(),
@@ -934,7 +934,10 @@ namespace TorannMagic
             string[] aetherEngResearch = { "TM_ArcaneConstruction", "TM_ManaStorage", "TM_AetherEngineering" };
             bool aetherEngDone = AllResearched(aetherEngResearch);
             var aetherEngThings = ResolveThings(
-                "TM_AetherConductingWall", "TM_AetherBlockingWall", "TM_AetherFilteringWall", "TM_AetherGrate", "TM_ArcaneDuct",
+                "TM_AetherConductingWall", "TM_AetherBlockingWall", "TM_AetherFilteringWall",
+                "GravshipHull", "TM_BreachSealWall", "VacBarrier", "AncientBlastDoor",
+                "TM_AetherConductingDoor", "TM_AetherBlockingDoor", "TM_AetherFilteringDoor",
+                "TM_AetherGrate", "TM_ArcaneDuct",
                 "TM_AetherReservoir", "TM_AetherPump", "TM_AetherConduit", "TM_AetherOutlet", "TM_AetherAstrolabe",
                 "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_Weapon_GrenadeNecroMute", "TM_Weapon_GrenadeVoidMute",
                 "TM_Apparel_AetherModularBelt", "TM_AetherFieldSuppressor", "TM_AetherArcTurret",

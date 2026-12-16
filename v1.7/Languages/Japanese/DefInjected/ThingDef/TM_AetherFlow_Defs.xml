@@ -68,4 +68,12 @@
   <TM_Gun_AetherArcTurret.label>エーテルアーク照射器</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>エーテルアークタレットに搭載された双軌プリズム照射器。</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>エーテルアークランス</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>導魔ドア</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>マジサイト製ルーバーと上部導流バスバーを備えた強化スライドドア。室温と屋根を保ちつつ、閉鎖時でもマナ気流を自由に通します。</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>遮魔ドア</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>接地銅製ファラデーメッシュを備えた重装甲シールドドア。閉鎖時はマナと瘴気を100%遮断（透過率0%）し、マナ坩堝室の隔離に最適です。</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>濾過魔導ドア</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>活性炭・マジサイト製ハニカムカセットを備えたエアロックドア。純粋なマナのみを通し、不純物や瘴気を100%遮断します。</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>野生マナの結晶花</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>局所のエーテル濃度が200%を超えると、土壌・石床・船体甲板などあらゆる地表に自然析出する結晶蓮華。最大300単位もの膨大なマナを蓄え、周囲の不純物を外側の花弁殻に閉じ込めつつ中心に野生エーテル核を凝縮します。濃度が50%未満に低下すると逆方向に昇華して場を安定させ、先に外側の有害な不純物殻を放出し、最後に野生核を還元します。手作業で採取可能（約45%のエネルギー損失）。</TM_WildManaBloom.description>
 </LanguageData>

@@ -221,4 +221,20 @@
   <TM_AmbientHd_ProtLine>有効な防護: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>過負荷しきい値 — 密度: &gt;{0}% · 野生エーテル: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>周囲のエーテル流</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>マナ散逸（希薄マナ域 &lt;50%）：基本回復量の -{0}%</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>虚空汚染：マナ吸収時にエーテル沈黙が付与されます！</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>大気エーテル吸収（{0}% マナ）：稼働消費の {1}% を補填（125%以上で待機不要の永久稼働）</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>結晶花を採取（損失あり）</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>入植者に命じて結晶花を手作業で砕いて採取します。成長段階2（15%以上）から凝縮された野生・不純物マナ結晶を回収でき（段階5で最大6個）、蓄積エネルギーの約{0}%と未凝縮分は周囲の大気へ放出されます。</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>蓄積エーテル: {0} / {1} u ({2} · 段階 {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>外殻: {0} · 核: 野生エーテル ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>核: 野生エーテル ({0} u · 不純物外殻なし)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>虚空の靄 ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>死霊の瘴気 ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>アニマの恩寵 ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>結晶化中 (濃度 &gt; 200%): 余剰マナと不純物を吸収</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>安定均衡 (濃度 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>逆昇華中 (&lt; 50%): 外側の有害な不純物殻を先に放出</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>逆昇華中 (&lt; 50%): 外側のアニマ殻を放出</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>逆昇華中 (&lt; 50%): 最後に野生エーテル核を大気へ還元</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>

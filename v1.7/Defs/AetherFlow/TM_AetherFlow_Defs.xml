@@ -628,6 +628,110 @@
     </costList>
   </ThingDef>
 
+  <!-- ==================== 5B. Aether-Conducting, Blocking & Filtering Doors ==================== -->
+
+  <ThingDef ParentName="DoorBase" Name="TM_AetherDoorBase" Abstract="True">
+    <designationCategory>TM_RWoM</designationCategory>
+    <stuffCategories Inherit="False">
+      <li>Metallic</li>
+      <li>Stony</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <building>
+      <isStuffableAirtight>true</isStuffableAirtight>
+    </building>
+    <researchPrerequisites>
+      <li>TM_ArcaneConstruction</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>PlaceWorker_DoorLearnOpeningSpeed</li>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- #1B Conducting Door -->
+  <ThingDef ParentName="TM_AetherDoorBase">
+    <defName>TM_AetherConductingDoor</defName>
+    <label>aether conducting door</label>
+    <description>Reinforced sliding door fitted with magicyte-lined vent louvers and an upper conductive busbar. Keeps rooms enclosed, roofed, and insulated against weather and enemies while letting ambient mana currents pass freely even when closed.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConductingDoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConductingDoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <DoorOpenSpeed>1.25</DoorOpenSpeed>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <RawMagicyte>4</RawMagicyte>
+    </costList>
+  </ThingDef>
+
+  <!-- #2B Blocking Faraday Door -->
+  <ThingDef ParentName="TM_AetherDoorBase">
+    <defName>TM_AetherBlockingDoor</defName>
+    <label>aether blocking door</label>
+    <description>Heavy shielded door clad in grounded copper Faraday mesh with bronze seam gaskets. Seals out 100% of mana and miasma flow when closed (0% permeability), matching Aether Blocking Walls so colonists can enter and exit Mana Crucible exhaust rooms and anti-magic vaults.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherBlockingDoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherBlockingDoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>340</MaxHitPoints>
+      <WorkToBuild>1050</WorkToBuild>
+      <DoorOpenSpeed>1.10</DoorOpenSpeed>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <Steel>12</Steel>
+    </costList>
+  </ThingDef>
+
+  <!-- #3B Filtering Honeycomb Door -->
+  <ThingDef ParentName="TM_AetherDoorBase">
+    <defName>TM_AetherFilteringDoor</defName>
+    <label>aether filtering door</label>
+    <description>Clean-room airlock door equipped with quick-release charcoal-magicyte honeycomb cassettes. Allows pure mana currents to flow freely into sanctuaries and workshops while blocking 100% of dissolved impurities and miasmas.</description>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFilteringDoor_Mover</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherFilteringDoor_MenuIcon</uiIconPath>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>1150</WorkToBuild>
+      <DoorOpenSpeed>1.20</DoorOpenSpeed>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costStuffCount>25</costStuffCount>
+    <costList>
+      <Steel>10</Steel>
+      <RawMagicyte>6</RawMagicyte>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+  </ThingDef>
+
   <!-- ==================== 6. Pressurized Pump, Conduit, Outlet, Reservoir, Astrolabe, Crystallizer & Crucible ==================== -->
 
   <!-- #4 Selective Pump (4:B) -->
@@ -2184,6 +2288,52 @@
       <armorPenetrationBase>0.42</armorPenetrationBase>
       <speed>78</speed>
     </projectile>
+  </ThingDef>
+
+  <!-- ==================== 14. Natural Wild Mana Crystal Bloom (1x1 High-Capacity Stabilizer) ==================== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_WildManaBloom</defName>
+    <label>wild mana crystal bloom</label>
+    <description>A natural crystalline lotus geode that precipitates out of supersaturated ambient aether whenever local concentration exceeds 200%, growing on any open floor, soil, rock, or ship deck. Acts as a high-capacity natural mana accumulator (up to 300 aether units), trapping ambient impurities in its outer crystal petals around a condensed Wild Aether core. When local mana drops below 50%, the bloom sublimates backward into the air to stabilize the field—releasing unpleasant outer impurities first and its Wild Aether core last. Once grown past Stage 1 (15%+), it can be harvested by hand with ~45% energy loss directly into condensed Wild and Impurity Mana Crystals.</description>
+    <thingClass>TorannMagic.AetherFlow.Building_WildManaBloom</thingClass>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/WildManaBloom/WildManaBloom_Stage5</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.0,1.0)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/WildManaBloom/WildManaBloom_Stage5</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.22</fillPercent>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <tickerType>Rare</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <clearBuildingArea>false</clearBuildingArea>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>12</Beauty>
+    </statBases>
+    <building>
+      <isInert>true</isInert>
+      <deconstructible>true</deconstructible>
+      <claimable>false</claimable>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <expandHomeArea>false</expandHomeArea>
+      <leaveTerrain />
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.6</glowRadius>
+        <glowColor>(196,96,255,0)</glowColor>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

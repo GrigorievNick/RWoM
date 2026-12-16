@@ -221,4 +221,20 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_AmbientHd_ProtLine>Active protection: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Overload thresholds — Density: &gt;{0}% · Wild Aether: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Ambient Aether Flow</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Mana dissipation (poor mana &lt;50%): -{0}% of base recovery</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Void contamination: absorbing mana inflicts Aether Silence!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Ambient Aether siphon ({0}% mana): covers {1}% of movement upkeep (125%+ sustains perpetual activity)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Harvest crystals (lossy)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Order a colonist to crack and harvest this crystal bloom by hand. Once grown to Stage 2+ (15%+), recovers condensed Wild and Impurity Mana Crystals (up to 6 at Stage 5), while ~{0}% of stored energy and any uncondensed remainder vent back into the surrounding air.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Stored aether: {0} / {1} u ({2} · Stage {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Outer crust: {0} · Core: Wild Aether ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Core: Pure Wild Aether ({0} u · no impurity crust)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Void Haze ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Necrotic Miasma ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Anima Grace ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Crystallizing (ambient &gt; 200%): absorbing excess mana &amp; impurities</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Stable equilibrium (ambient 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Sublimating (&lt; 50%): releasing outer unpleasant impurity crust first</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Sublimating (&lt; 50%): releasing outer Anima crust</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Sublimating (&lt; 50%): returning inner Wild Aether core to field</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>

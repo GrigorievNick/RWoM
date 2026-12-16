@@ -98,6 +98,10 @@ namespace TorannMagic.ClassProgression
         {
             var path = Path(might.Pawn);
             if (path == null) return;
+            if (TorannMagicDefOf.TM_BladeFocus != null && might.ExistingMightData?.MightPowersB.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_BladeFocus)) is MightPower focusOwner)
+                focusOwner.learned = true;
+            if (TorannMagicDefOf.TM_BladeArt != null && might.ExistingMightData?.MightPowersB.FirstOrDefault(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_BladeArt)) is MightPower artOwner)
+                artOwner.learned = true;
             TM_ClassState.AddRuntimeAbility(might, DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_BladePassage"));
             BladeMastery.Restore(might, path);
             BladeAscension.Restore(might, path);

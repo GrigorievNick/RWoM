@@ -259,9 +259,7 @@ namespace TorannMagic
                 CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, castTarget, castResId, castResCost);
                 if (body != null && body.Spawned && body.Map != null)
                 {
-                    float aetherRippleCost = magicDef != null && magicDef.manaCost > 0f
-                        ? (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost)
-                        : Mathf.Clamp(castResCost * 0.01f, 0.08f, 0.65f);
+                    float aetherRippleCost = ComputeSpellAetherRippleStrength(this.Pawn, this.MagicUser, this.magicDef, castResCost);
                     AetherFlow.MapComponent_AetherFlow.For(body.Map)?.RecordSpellCastRipple(
                         body, castTarget.IsValid ? castTarget.Cell : body.Position, aetherRippleCost, this.magicDef);
                     AetherFlow.AetherTacticalCombatUtility.NotifyMageSpellCastInPocket(body, this.magicDef);
@@ -298,6 +296,27 @@ namespace TorannMagic
                 }
             }                       
             ClassProgression.ChaosDiscipline.RecordUse(this);
+        }
+
+        public static float ComputeSpellAetherRippleStrength(
+            Pawn caster,
+            CompAbilityUserMagic magicUser,
+            TMAbilityDef magicDef,
+            float fallbackResourceCost = 0f)
+        {
+            float baseStrength = magicDef != null && magicDef.manaCost > 0f
+                ? Mathf.Max(magicDef.manaCost, magicUser != null ? magicUser.ActualManaCost(magicDef) : magicDef.manaCost)
+                : Mathf.Clamp(fallbackResourceCost * 0.01f, 0.08f, 0.65f);
+
+            if (caster != null
+                && ClassProgression.ClassIdentity.TryGetState(caster, out var progState)
+                && progState != null
+                && progState.HasAscendedDiscipline)
+            {
+                baseStrength *= 1.20f;
+            }
+
+            return Mathf.Clamp(baseStrength, 0.05f, 0.90f);
         }
 
         private void AddChainedAbility(TMAbilityDef magicDef)

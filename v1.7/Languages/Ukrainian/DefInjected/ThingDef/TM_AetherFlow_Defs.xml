@@ -64,4 +64,12 @@
   <TM_Gun_AetherArcTurret.label>ефірний дуговий випромінювач</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>Дворельсовий призматичний випромінювач ефірної турелі.</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>ефірний імпульс</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>провідні для мани двері</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Укріплені розсувні двері з продувними жалюзі з магіциту та верхньою провідною шиною. Тримають дах і температуру приміщення, але вільно пропускають потоки мани навіть у зачиненому стані.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>блокуючі ману двері</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Важкі екрановані двері із заземленою мідною сіткою Фарадея. У зачиненому стані на 100% блокують рух мани та міазмів (0% проникності).</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>фільтруючі ману двері</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Шлюзові двері з вугільно-магіцитовими стільниковими касетами. Вільно пропускають чисту ману всередину бази, але на 100% затримують домішки та міазми.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>кристалічна квітка дикої мани</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Природний кристальний лотос-друза, що виростає на будь-якій поверхні, коли локальна концентрація ефіру перевищує 200%. Акумулює величезний запас мани (до 300 од.), зв'язуючи домішки у зовнішніх пелюстках навколо ядра дикого ефіру. При падінні фону нижче 50% квітка розчиняється у зворотному порядку для стабілізації поля: спершу випаровується неприємна зовнішня кірка, а наприкінці — дике ядро. Можна зібрати вручну з втратою ~45% заряду.</TM_WildManaBloom.description>
 </LanguageData>

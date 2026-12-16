@@ -1490,6 +1490,26 @@ namespace TorannMagic.AetherFlow
         }
     }
 
+    [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.BroadcastCompSignal), new[] { typeof(string) })]
+    public static class AetherTopology_DoorSignal_Patch
+    {
+        public static void Postfix(ThingWithComps __instance, string signal)
+        {
+            if (__instance is Building_Door && __instance.Map != null && !string.IsNullOrEmpty(signal))
+            {
+                if (signal == "PowerTurnedOn"
+                    || signal == "PowerTurnedOff"
+                    || signal == "FlickedOn"
+                    || signal == "FlickedOff"
+                    || signal == "Breakdown"
+                    || signal == "Repaired")
+                {
+                    MapComponent_AetherFlow.For(__instance.Map)?.MarkRectDirty(__instance.OccupiedRect());
+                }
+            }
+        }
+    }
+
     [HarmonyPatch(typeof(RoofGrid), nameof(RoofGrid.SetRoof))]
     public static class AetherTopology_RoofGrid_Patch
     {

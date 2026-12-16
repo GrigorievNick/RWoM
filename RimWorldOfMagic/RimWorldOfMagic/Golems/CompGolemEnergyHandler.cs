@@ -155,6 +155,7 @@ namespace TorannMagic.Golems
 
         public void RegenPowerSelf()
         {
+            if (StoredEnergy >= StoredEnergyMax - 0.001f) return;
             float baseStep = ChargePerHour / 2500f;
             if (baseStep <= 0f) return;
             float aetherMult = 1f;
@@ -163,7 +164,7 @@ namespace TorannMagic.Golems
                 var flow = AetherFlow.MapComponent_AetherFlow.For(parent.Map);
                 if (flow != null)
                 {
-                    aetherMult = flow.EvaluateOrConsumeStructureAetherFactor(parent.Position, baseStep * 0.035f);
+                    aetherMult = flow.ConsumeGolemStandbyAetherFactor(parent.Position, baseStep);
                 }
             }
             AddEnergy(baseStep * aetherMult);

@@ -314,8 +314,29 @@ namespace TorannMagic.AetherFlow
                         avgVz = (pL * vzR[idxL] + pR * vzR[idxR] + pD * vzR[idxD] + pU * vzR[idxU]) / wSum;
                     }
 
-                    float vx = Mathf.Lerp(vxR[idx], avgVx, viscosityLaplacian) * inertia + dRhoX * pressureStiffness;
-                    float vz = Mathf.Lerp(vzR[idx], avgVz, viscosityLaplacian) * inertia + dRhoZ * pressureStiffness;
+                    // Dynamic windward ram compression into concave pockets & converging V/U-funnels:
+                    // Plain straight walls (3 open neighbors) keep normal lateral slip (~130-150%), whereas
+                    // multi-walled windward alcoves / funnel throats (<= 2 open faces) retain upwind ram head.
+                    float stiffX = pressureStiffness;
+                    if (dRhoX * gWindX < -0.0001f)
+                    {
+                        int downX = gWindX > 0f ? idxR : idxL;
+                        float linkX = gWindX > 0f ? pR : pL;
+                        if (wSum <= 2.25f || (linkX > 0.5f && OpenNeighborConductivitySum(downX) <= 2.25f))
+                            stiffX *= 0.22f;
+                    }
+
+                    float stiffZ = pressureStiffness;
+                    if (dRhoZ * gWindZ < -0.0001f)
+                    {
+                        int downZ = gWindZ > 0f ? idxU : idxD;
+                        float linkZ = gWindZ > 0f ? pU : pD;
+                        if (wSum <= 2.25f || (linkZ > 0.5f && OpenNeighborConductivitySum(downZ) <= 2.25f))
+                            stiffZ *= 0.22f;
+                    }
+
+                    float vx = Mathf.Lerp(vxR[idx], avgVx, viscosityLaplacian) * inertia + dRhoX * stiffX;
+                    float vz = Mathf.Lerp(vzR[idx], avgVz, viscosityLaplacian) * inertia + dRhoZ * stiffZ;
 
                     // Outdoor unroofed cells couple to planetary leyline drift, flowing faster along resonant micro-leyline veins
                     if (RoofMask[idx] == 0 && perm > 0.45f)
@@ -339,14 +360,15 @@ namespace TorannMagic.AetherFlow
                         vz += (targetWindZ - vz) * windCoupling;
                     }
 
-                    // Tangential corner deflection: redirect blocked normal momentum laterally around walls & cliffs!
+                    // Tangential corner & funnel-wing deflection: redirect blocked normal momentum laterally around walls & along V-funnels!
                     if (vx > 0f && pR < 0.08f)
                     {
                         float blocked = vx * (1f - pR);
                         vx *= pR;
                         float prefZ = (pU - pD) + (pU * (rhoR[idx] - rhoR[idxU]) - pD * (rhoR[idx] - rhoR[idxD])) * 0.8f;
+                        float wingDeflect = Mathf.Abs(pU - pD) > 0.35f ? 0.72f : 0.48f;
                         if (Mathf.Abs(prefZ) > 0.01f)
-                            vz += Mathf.Sign(prefZ) * blocked * 0.48f;
+                            vz += Mathf.Sign(prefZ) * blocked * wingDeflect;
                         else if (pU > 0.4f && pD > 0.4f)
                             vz += (((x + z) & 1) == 0 ? 1f : -1f) * blocked * 0.25f;
                     }
@@ -355,8 +377,9 @@ namespace TorannMagic.AetherFlow
                         float blocked = (-vx) * (1f - pL);
                         vx *= pL;
                         float prefZ = (pU - pD) + (pU * (rhoR[idx] - rhoR[idxU]) - pD * (rhoR[idx] - rhoR[idxD])) * 0.8f;
+                        float wingDeflect = Mathf.Abs(pU - pD) > 0.35f ? 0.72f : 0.48f;
                         if (Mathf.Abs(prefZ) > 0.01f)
-                            vz += Mathf.Sign(prefZ) * blocked * 0.48f;
+                            vz += Mathf.Sign(prefZ) * blocked * wingDeflect;
                         else if (pU > 0.4f && pD > 0.4f)
                             vz += (((x + z) & 1) == 0 ? 1f : -1f) * blocked * 0.25f;
                     }
@@ -366,8 +389,9 @@ namespace TorannMagic.AetherFlow
                         float blocked = vz * (1f - pU);
                         vz *= pU;
                         float prefX = (pR - pL) + (pR * (rhoR[idx] - rhoR[idxR]) - pL * (rhoR[idx] - rhoR[idxL])) * 0.8f;
+                        float wingDeflect = Mathf.Abs(pR - pL) > 0.35f ? 0.72f : 0.48f;
                         if (Mathf.Abs(prefX) > 0.01f)
-                            vx += Mathf.Sign(prefX) * blocked * 0.48f;
+                            vx += Mathf.Sign(prefX) * blocked * wingDeflect;
                         else if (pR > 0.4f && pL > 0.4f)
                             vx += (((x + z) & 1) == 0 ? 1f : -1f) * blocked * 0.25f;
                     }
@@ -376,8 +400,9 @@ namespace TorannMagic.AetherFlow
                         float blocked = (-vz) * (1f - pD);
                         vz *= pD;
                         float prefX = (pR - pL) + (pR * (rhoR[idx] - rhoR[idxR]) - pL * (rhoR[idx] - rhoR[idxL])) * 0.8f;
+                        float wingDeflect = Mathf.Abs(pR - pL) > 0.35f ? 0.72f : 0.48f;
                         if (Mathf.Abs(prefX) > 0.01f)
-                            vx += Mathf.Sign(prefX) * blocked * 0.48f;
+                            vx += Mathf.Sign(prefX) * blocked * wingDeflect;
                         else if (pR > 0.4f && pL > 0.4f)
                             vx += (((x + z) & 1) == 0 ? 1f : -1f) * blocked * 0.25f;
                     }
@@ -444,7 +469,7 @@ namespace TorannMagic.AetherFlow
                                 float wave = 1.0f
                                     + 0.22f * Mathf.Sin(x * 0.068f - z * 0.062f + waveTime)
                                     + 0.13f * Mathf.Cos(x * 0.135f + z * 0.118f - waveTime * 0.65f);
-                                float naturalCeiling = Mathf.Max(bndRho, 1.96f);
+                                float naturalCeiling = Mathf.Clamp(Mathf.Max(bndRho * 1.03f, 1.72f), 0.25f, 2.11f);
                                 targetBnd = Mathf.Clamp(bndRho * NaturalResonance[idx] * wave, 0.12f, Mathf.Min(MaxDensity, naturalCeiling));
                             }
                             rhoW[idx] = Mathf.Lerp(rhoR[idx], targetBnd, 0.36f);
@@ -490,11 +515,11 @@ namespace TorannMagic.AetherFlow
                     float vD = 0.5f * (vzW[idxD] + vzW[idx]) * cD; // >0 enters from Down, <0 exits Down
                     float vU = 0.5f * (vzW[idx] + vzW[idxU]) * cU; // >0 exits Up, <0 enters from Up
 
-                    float fluxIn =
-                        (uL > 0f ? uL * rhoR[idxL] : 0f) +
-                        (uR < 0f ? (-uR) * rhoR[idxR] : 0f) +
-                        (vD > 0f ? vD * rhoR[idxD] : 0f) +
-                        (vU < 0f ? (-vU) * rhoR[idxU] : 0f);
+                    float inL = uL > 0f ? uL * rhoR[idxL] : 0f;
+                    float inR = uR < 0f ? (-uR) * rhoR[idxR] : 0f;
+                    float inD = vD > 0f ? vD * rhoR[idxD] : 0f;
+                    float inU = vU < 0f ? (-vU) * rhoR[idxU] : 0f;
+                    float fluxIn = inL + inR + inD + inU;
 
                     float outRate =
                         (uL < 0f ? (-uL) : 0f) +
@@ -504,31 +529,56 @@ namespace TorannMagic.AetherFlow
 
                     float fluxOut = Mathf.Min(rho * 0.85f, outRate * rho * conservativeAdvScale);
                     float advDelta = fluxIn * conservativeAdvScale - fluxOut;
-                    float openSkyCeiling = Mathf.Max(bndRho, 1.96f);
 
-                    // Natural wind convergence cannot compress ambient open/thin-roofed air into hazardous
-                    // Arcane Overload (>= 2.15f) during normal weather or beneficial Mana Surges (bndRho <= 2.0f);
-                    // excess open-air surge pressure vents skyward, while artificial injectors (Outlets, Crucibles,
-                    // shattered Crystals) still inject pressurized mana directly via AddDensityImmediate.
-                    if (bndRho <= 2.00f && advDelta > 0f)
+                    // Distinguish unobstructed open plains (kept safely < 215% Arcane Overload, peaking ~202-209% on Surge veins)
+                    // from concave wind-catcher funnels / mountain canyon pockets (which naturally compress moving mana to 210-248%!).
+                    float cSum = cL + cR + cD + cU;
+                    float maxSingleIn = Mathf.Max(Mathf.Max(inL, inR), Mathf.Max(inD, inU));
+                    float multiAxisInflow = fluxIn - maxSingleIn;
+                    float windIntoPocket = Mathf.Max(0f, gWindX * (cL - cR) + gWindZ * (cD - cU));
+                    float pocketConfine = (cSum <= 2.25f && windIntoPocket > 0.015f)
+                        ? Mathf.Clamp01((2.35f - cSum) / 1.25f) * Mathf.Clamp01(windIntoPocket / 0.14f)
+                        : 0f;
+                    float funnelConverge = (cSum <= 2.95f && multiAxisInflow > 0.012f)
+                        ? Mathf.Clamp01(multiAxisInflow / 0.045f)
+                        : 0f;
+                    float pocketTrap01 = Mathf.Clamp01(Mathf.Max(pocketConfine, funnelConverge));
+
+                    if (diffRho < 0f && pocketTrap01 > 0.01f)
+                        diffRho *= (1.0f - pocketTrap01 * 0.74f);
+
+                    float openPlainCeiling = Mathf.Clamp(Mathf.Max(bndRho * 1.03f, 1.72f), 0.25f, 2.11f);
+                    float localHydroCeiling = Mathf.Lerp(openPlainCeiling, 2.48f, pocketTrap01);
+
+                    if (bndRho <= 2.10f && advDelta > 0f)
                     {
                         float baseRho = rho + diffRho;
-                        if (baseRho >= openSkyCeiling - 0.14f)
+                        if (baseRho >= localHydroCeiling - 0.14f)
                         {
-                            float headroom = Mathf.Clamp01((openSkyCeiling - baseRho) / 0.14f);
+                            float headroom = Mathf.Clamp01((localHydroCeiling - baseRho) / 0.14f);
                             advDelta *= headroom;
                         }
                     }
 
                     float nextRho = rho + diffRho + advDelta;
 
-                    // Unroofed open-sky cells gently relax toward terrain/micro-leyline equilibrium (preserving wakes & ridges!)
-                    // Natural ambient sky equilibrium caps below 196% so beneficial Mana Surge events never inflict 215% Arcane Overload!
+                    // Unroofed open-sky cells gently relax toward terrain/micro-leyline equilibrium,
+                    // while allowing windward funnel traps & canyon pockets to sustain >200% natural crystallization pressure!
                     if (RoofMask[idx] == 0 && perm > 0.45f)
                     {
-                        float localTarget = Mathf.Min(bndRho * NaturalResonance[idx], openSkyCeiling);
-                        float relaxRate = (bndRho <= 2.00f && nextRho > openSkyCeiling) ? 0.18f : 0.0075f;
-                        nextRho = Mathf.Lerp(nextRho, localTarget, relaxRate);
+                        float plainTarget = Mathf.Min(bndRho * NaturalResonance[idx], openPlainCeiling);
+                        if (pocketTrap01 > 0.05f && nextRho > plainTarget)
+                        {
+                            float ventRate = nextRho > localHydroCeiling ? 0.16f : Mathf.Lerp(0.0075f, 0.0018f, pocketTrap01);
+                            nextRho = Mathf.Lerp(nextRho, Mathf.Min(nextRho, localHydroCeiling), nextRho > localHydroCeiling ? ventRate : 0f);
+                            if (nextRho <= localHydroCeiling)
+                                nextRho = Mathf.Lerp(nextRho, plainTarget, ventRate);
+                        }
+                        else
+                        {
+                            float relaxRate = (bndRho <= 2.10f && nextRho > localHydroCeiling) ? 0.18f : 0.0075f;
+                            nextRho = Mathf.Lerp(nextRho, plainTarget, relaxRate);
+                        }
                     }
 
                     rhoW[idx] = Mathf.Clamp(nextRho, 0f, MaxDensity);
@@ -597,6 +647,18 @@ namespace TorannMagic.AetherFlow
             float pA = DuctMask[idxA] != 0 ? 0.96f : Permeability[idxA];
             float pB = DuctMask[idxB] != 0 ? 0.96f : Permeability[idxB];
             return pA < pB ? pA : pB;
+        }
+
+        private float OpenNeighborConductivitySum(int idx)
+        {
+            int x = idx % Width;
+            int z = idx / Width;
+            float s = 0f;
+            s += EffectiveConductivity(idx, x > 0 ? idx - 1 : idx);
+            s += EffectiveConductivity(idx, x + 1 < Width ? idx + 1 : idx);
+            s += EffectiveConductivity(idx, z > 0 ? idx - Width : idx);
+            s += EffectiveConductivity(idx, z + 1 < Height ? idx + Width : idx);
+            return s;
         }
 
         private static float StepImpurityScalar(

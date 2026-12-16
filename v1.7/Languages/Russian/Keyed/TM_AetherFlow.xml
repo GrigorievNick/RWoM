@@ -221,4 +221,20 @@
   <TM_AmbientHd_ProtLine>Активная защита: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Пороги перегрузки — Плотность: &gt;{0}% · Дикий эфир: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Окружающий поток эфира</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Рассеивание маны (бедный манафонд &lt;50%): -{0}% от базовой регенерации</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Примесь Пустоты: поглощение маны накладывает Эфирное безмолвие!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Поглощение эфира из воздуха ({0}% маны): покрывает {1}% расхода при движении (от 125% — вечная работа без стендбая)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Собрать кристаллы (с потерями)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Приказать колонисту вручную расколоть и собрать эфироцвет. Начиная со 2-й стадии роста (15%+), добывает кристаллы дикой и примесной маны (до 6 шт. на 5-й стадии), а около {0}% накопленного заряда и несконденсированный остаток вырываются обратно в окружающий воздух.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Запас эфира: {0} / {1} ед. ({2} · Стадия {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Внешняя корка: {0} · Ядро: Дикий эфир ({1} ед.)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Ядро: Дикий эфир ({0} ед. · без примесной корки)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Пустотная дымка ({0} ед.)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Некро-миазма ({0} ед.)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Благодать Анимы ({0} ед.)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Кристаллизация (фон &gt; 200%): впитывает избыток маны и примесей</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Стабильный покой (фон 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Обратное растворение (&lt; 50%): сначала испаряет неприятную внешнюю корку</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Обратное растворение (&lt; 50%): испаряет внешнюю корку Анимы</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Обратное растворение (&lt; 50%): возвращает дикое ядро в эфир</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>

@@ -22,7 +22,7 @@ internal static class SpiritRebirthBodyTests
             using var patches = new FleshStatTests.ProductionPatches(); patches.Add(typeof(TorannMagicMod.Pawn_NeedsTracker_Patch));
             var old = DefDatabase<NeedDef>.AllDefsListForReading.ToArray();
             var oldMana = TorannMagicDefOf.TM_Mana; var oldSpirit = TorannMagicDefOf.TM_SpiritND;
-            var oldStamina = TorannMagicDefOf.TM_Stamina;
+            var oldStamina = TorannMagicDefOf.TM_Stamina; var oldRest = NeedDefOf.Rest;
             var settings = TorannMagic.ModOptions.Settings.Instance;
             try
             {
@@ -31,7 +31,8 @@ internal static class SpiritRebirthBodyTests
                 TorannMagicDefOf.TM_Mana = Need("BodyMana", typeof(Need_Mana), true);
                 TorannMagicDefOf.TM_Stamina = Need("BodyStamina", typeof(Need_Stamina), true);
                 TorannMagicDefOf.TM_SpiritND = Need("BodySpirit", typeof(Need_Spirit), true);
-                var rest = Need("BodyRest", typeof(Need_Rest), false);
+                var rest = Need("Rest", typeof(Need_Rest), false);
+                NeedDefOf.Rest = rest;
                 foreach (var p in new[] { f.Original, f.Host })
                 {
                     p.ageTracker = new Pawn_AgeTracker(p);
@@ -86,6 +87,7 @@ internal static class SpiritRebirthBodyTests
             finally
             {
                 TorannMagicDefOf.TM_Mana = oldMana; TorannMagicDefOf.TM_SpiritND = oldSpirit; TorannMagicDefOf.TM_Stamina = oldStamina;
+                NeedDefOf.Rest = oldRest;
                 TorannMagic.ModOptions.Settings.Instance=settings;
                 DefDatabase<NeedDef>.Clear(); foreach (var d in old) DefDatabase<NeedDef>.Add(d);
             }

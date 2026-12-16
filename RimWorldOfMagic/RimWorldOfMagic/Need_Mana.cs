@@ -233,8 +233,28 @@ namespace TorannMagic
                     {
                         amount *= (0.025f);
                         amount = RoyaltyResourceRecovery.Gain(pawn, amount, mana: true);
-                        amount = Mathf.Min(amount, this.MaxLevel - this.CurLevel);
-                        this.curLevelInt += amount;
+                        bool aetherOnNpc = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+                        if (aetherOnNpc && pawn.Spawned)
+                        {
+                            var npcFlow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
+                            if (npcFlow != null)
+                            {
+                                float npcMissing = Mathf.Max(0f, this.MaxLevel - this.CurLevel);
+                                float npcReq = Mathf.Min(Mathf.Max(0f, amount), Mathf.Min(npcMissing, 0.005f));
+                                float npcFactor = npcFlow.EvaluateOrConsumeMageRegenFactor(pawn, npcReq, out _);
+                                if (npcFactor < 0f)
+                                {
+                                    amount = 0.0025f * npcFactor;
+                                }
+                                else
+                                {
+                                    amount *= npcFactor;
+                                }
+                            }
+                        }
+                        if (amount >= 0f)
+                            amount = Mathf.Min(amount, Mathf.Max(0f, this.MaxLevel - this.CurLevel));
+                        this.curLevelInt = Mathf.Max(0f, this.curLevelInt + amount);
                     }
                     else
                     {
@@ -581,19 +601,30 @@ namespace TorannMagic
                         }
 
                         amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn,true,amount);
-                        if (amount > 0f && comp.Mana.CurLevel < MaxLevel && pawn.Spawned && pawn.Map != null)
+                        bool aetherOn = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+                        if (aetherOn && pawn.Spawned && pawn.Map != null)
                         {
                             var aetherFlow = AetherFlow.MapComponent_AetherFlow.For(pawn.Map);
                             if (aetherFlow != null)
                             {
-                                float needed = Mathf.Min(amount, MaxLevel - comp.Mana.CurLevel);
+                                float missing = Mathf.Max(0f, MaxLevel - comp.Mana.CurLevel);
+                                float needed = amount > 0f ? Mathf.Min(amount, missing) : 0f;
                                 float aetherFactor = aetherFlow.EvaluateOrConsumeMageRegenFactor(pawn, needed, out float impOffset);
-                                amount *= Mathf.Max(0f, aetherFactor + impOffset);
+                                float signedMult = aetherFactor + impOffset;
+                                if (signedMult < 0f)
+                                {
+                                    float drainBase = amount > 0.0002f ? amount : 0.0018f;
+                                    amount = (amount < 0f ? amount : 0f) + drainBase * signedMult;
+                                }
+                                else if (amount > 0f)
+                                {
+                                    amount *= signedMult;
+                                }
                             }
                         }
                         this.lastGainPct = amount;
 
-                        if (comp.Mana.CurLevel < MaxLevel || (spiritOwner && amount < 0f))
+                        if (comp.Mana.CurLevel < MaxLevel || amount < 0f)
                         {
                             comp.Mana.CurLevel = Mathf.Max(comp.Mana.CurLevel + amount, 0f);
                         }

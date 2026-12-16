@@ -68,4 +68,12 @@
   <TM_Gun_AetherArcTurret.label>эфирный дуговой излучатель</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>Двухрельсовый призматический излучатель эфирной лучевой турели.</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>эфирный импульс</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>проводящая ману дверь</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Укреплённая раздвижная дверь с продувочными жалюзи из магицита и верхней проводящей шиной. Держит крышу и температуру помещения, защищая от непогоды и врагов, но свободно пропускает потоки маны даже в закрытом состоянии.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>блокирующая ману дверь</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Тяжёлая экранированная дверь с заземлённой медной сеткой Фарадея и бронзовым уплотнителем. В закрытом состоянии на 100% блокирует движение маны и любых миазмов (0% пропускаемости), дополняя Блокирующие стены для входа в цеха с Мана-Тиглем и бункеры.</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>фильтрующая ману дверь</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Шлюзовая дверь со съёмными угольно-магицитовыми сотовыми кассетами на защёлках. Свободно пропускает чистую ману внутрь базы, но на 100% задерживает любые растворённые примеси и миазмы.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>кристаллический цветок дикой маны</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Природный кристальный лотос-друза, вырастающий на любой поверхности (камне, почве, полу или палубе корабля), когда локальная концентрация эфира превышает 200%. Аккумулирует огромный запас маны (до 300 ед.), связывая примеси во внешних лепестках вокруг ядра дикого эфира. При падении фона ниже 50% цветок растворяется в обратном порядке для стабилизации поля: сначала испаряется неприятная внешняя примесная корка, а в самом конце — дикое ядро. Можно собрать вручную с потерей ~45% заряда.</TM_WildManaBloom.description>
 </LanguageData>

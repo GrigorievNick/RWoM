@@ -68,4 +68,12 @@
   <TM_Gun_AetherArcTurret.label>以太电弧发射器</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>安装在以太电弧炮塔上的双轨棱镜发射器。</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>以太电弧枪</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>导魔门</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>配有魔晶百叶风口与顶部导流母线的加固滑动门。保持房间保温与屋顶封闭，即使在关闭状态下也能让魔力气流自由穿行。</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>隔魔门</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>覆有接地铜制法拉第网与青铜密封条的重型屏蔽门。关闭时可100%阻绝魔力与瘴气流动（0%透过率），完美配合隔魔墙隔离魔力坩埚车间。</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>滤魔门</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>嵌有快拆炭-魔晶蜂窝滤芯盒的洁净气闸门。允许纯净魔力自由流入基地，同时100%拦截所有溶解杂质与瘴气。</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>狂野魔力晶花</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>当局部以太浓度超过 200% 时，可在任何地面、岩石、地板或飞船甲板上自然凝结生长的晶簇莲花。单株可蓄积高达 300 单位的庞大魔力，将环境杂质锁在外层晶瓣中并凝结狂野以太核心。当周围魔力跌破 50% 时会逆向消融以稳定魔力场：优先释放外层有害杂质，最后释放狂野核心。可手工采集（约有 45% 能量逸散损耗）。</TM_WildManaBloom.description>
 </LanguageData>

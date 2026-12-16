@@ -68,4 +68,12 @@
   <TM_Gun_AetherArcTurret.label>emisor de arco etéreo</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>Emisor prismático de doble riel de una torreta de arco etéreo.</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>lanza de arco etéreo</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>puerta conductora de éter</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Puerta corredera reforzada con rejillas de magicita y barra conductora superior. Mantiene el techo y la temperatura dejando fluir el maná incluso cerrada.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>puerta bloqueadora de éter</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Puerta blindada con malla de cobre de Faraday. Bloquea el 100% del flujo de maná y miasmas cuando está cerrada (0% permeabilidad).</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>puerta filtrante de éter</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Puerta esclusa con casetes alveolares de carbón y magicita. Permite el paso de maná puro bloqueando el 100% de las impurezas y miasmas.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>flor cristalina de maná salvaje</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Un loto cristalino natural que precipita sobre cualquier superficie cuando la concentración local de éter supera el 200%. Acumula hasta 300 unidades de maná, atrapando impurezas ambientales en su corteza exterior alrededor de un núcleo de éter salvaje. Cuando el maná cae por debajo del 50%, se disuelve a la inversa para estabilizar el campo: libera primero las impurezas nocivas exteriores y al final su núcleo salvaje. Puede recolectarse a mano con ~45% de pérdida.</TM_WildManaBloom.description>
 </LanguageData>

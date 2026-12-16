@@ -4112,28 +4112,37 @@ namespace TorannMagic
                 }
 
                 
+                Pawn bladePassiveOwner = this.Pawn;
+                bool hasBetaBlade = ClassProgression.BladeCareer.ActivePath(this.Pawn, out var activeBladeOwner) != null;
+                if (hasBetaBlade && activeBladeOwner != null) bladePassiveOwner = activeBladeOwner;
                 if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer)
-                        || ClassProgression.BladeCareer.ActivePath(this.Pawn, out _) != null
+                        || hasBetaBlade
                         || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_BladeArt)
                         || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BladeArt)))
                     && !this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BladeArtHD))
                 {
-                    MightPowerSkill bladeart_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
+                    MightPowerSkill bladeart_pwr = (bladePassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
 
                     //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, -5f);
-                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeart_pwr.level);
+                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + (bladeart_pwr?.level ?? 0));
                     if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIHardMode)
                     {
                         HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, 4);
                     }
                 }
-                if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger) || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BowTraining))))
+                Pawn rangerPassiveOwner = this.Pawn;
+                bool hasBetaRanger = ClassProgression.RangerCareer.ActivePath(this.Pawn, out var activeRangerOwner) != null;
+                if (hasBetaRanger && activeRangerOwner != null) rangerPassiveOwner = activeRangerOwner;
+                if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger)
+                    || hasBetaRanger
+                    || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_BowTraining)
+                    || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BowTraining)))
                 {                    
-                    MightPowerSkill bowtraining_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
+                    MightPowerSkill bowtraining_pwr = (rangerPassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
                     if (!this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BowTrainingHD))
                     {
                         //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, -5f);
-                        HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowtraining_pwr.level);
+                        HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + (bowtraining_pwr?.level ?? 0));
                         if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIHardMode)
                         {
                             HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, 4);
@@ -4149,11 +4158,12 @@ namespace TorannMagic
 
                         if (rec.def == TorannMagicDefOf.TM_BladeArtHD && this.Pawn.IsColonist)
                         {
-                            MightPowerSkill bladeart_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
-                            if (rec.Severity < (float)(.5f + bladeart_pwr.level) || rec.Severity > (float)(.6f + bladeart_pwr.level))
+                            MightPowerSkill bladeart_pwr = (bladePassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
+                            int bladeLvl = bladeart_pwr?.level ?? 0;
+                            if (rec.Severity < (float)(.5f + bladeLvl) || rec.Severity > (float)(.6f + bladeLvl))
                             {
                                 HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, -5f);
-                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeart_pwr.level);
+                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeLvl);
                                 FleckMaker.ThrowDustPuff(this.Pawn.Position.ToVector3Shifted(), this.Pawn.Map, .6f);
                                 FleckMaker.ThrowHeatGlow(this.Pawn.Position, this.Pawn.Map, 1.6f);
                             }
@@ -4161,11 +4171,12 @@ namespace TorannMagic
 
                         if (rec.def == TorannMagicDefOf.TM_BowTrainingHD && this.Pawn.IsColonist)
                         {
-                            MightPowerSkill bowtraining_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
-                            if (rec.Severity < (float)(.5f + bowtraining_pwr.level) || rec.Severity > (float)(.6f + bowtraining_pwr.level))
+                            MightPowerSkill bowtraining_pwr = (rangerPassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
+                            int bowLvl = bowtraining_pwr?.level ?? 0;
+                            if (rec.Severity < (float)(.5f + bowLvl) || rec.Severity > (float)(.6f + bowLvl))
                             {
                                 HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, -5f);
-                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowtraining_pwr.level);
+                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowLvl);
                                 FleckMaker.ThrowDustPuff(this.Pawn.Position.ToVector3Shifted(), this.Pawn.Map, .6f);
                                 FleckMaker.ThrowHeatGlow(this.Pawn.Position, this.Pawn.Map, 1.6f);
                             }

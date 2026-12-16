@@ -450,7 +450,8 @@ internal static class MegaUpdateBlock4Tests
         using var scope = new HeadlessHealthGameScope();
 
         string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");
-        string texRoot = Path.Combine(f.Repository, "Textures");
+        string texRootLegacy = Path.Combine(f.Repository, "Textures");
+        string texRootV17 = Path.Combine(f.Repository, "v1.7", "Textures");
 
         var itemsDoc = XDocument.Load(Path.Combine(defsRoot, "ThingDefs", "Items_MagicalImplants.xml"));
         var recipesDoc = XDocument.Load(Path.Combine(defsRoot, "RecipeDefs", "Recipes_MagicalImplants.xml"));
@@ -476,8 +477,15 @@ internal static class MegaUpdateBlock4Tests
             Check.Equal(true, itemDefs.TryGetValue(id, out XElement? el), $"Items_MagicalImplants.xml defines {id}");
             string? texPath = el!.Element("graphicData")?.Element("texPath")?.Value;
             Check.Equal(true, !string.IsNullOrEmpty(texPath), $"{id} specifies graphicData.texPath");
-            string fullPng = Path.Combine(texRoot, texPath!.Replace('/', Path.DirectorySeparatorChar) + ".png");
-            Check.Equal(true, File.Exists(fullPng), $"Texture exists on disk for {id}: {fullPng}");
+            string relPng = texPath!.Replace('/', Path.DirectorySeparatorChar) + ".png";
+            string fullPngV17 = Path.Combine(texRootV17, relPng);
+            string fullPngLegacy = Path.Combine(texRootLegacy, relPng);
+            Check.Equal(true, File.Exists(fullPngV17) || File.Exists(fullPngLegacy),
+                $"Texture exists on disk for {id}: {fullPngV17} (or {fullPngLegacy})");
+            Check.Equal(true, texPath.StartsWith("Items/Implants/"),
+                $"{id} uses canonical Vanilla+RWoM implant sprite under Items/Implants/ ({texPath})");
+            Check.Equal(null, el.Element("graphicData")?.Element("color"),
+                $"{id} does not wash out canonical implant art with legacy RGB <color> tint");
         }
 
         var researchNames = researchDoc.Root!.Elements("ResearchProjectDef")
@@ -754,6 +762,8 @@ internal static class MegaUpdateBlock4Tests
 
     private static void GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge(RuntimeFixture f)
     {
+        RuntimeHelpers.RunClassConstructor(typeof(SkillDefOf).TypeHandle);
+        RuntimeLog.Clear();
         using var scope = new HeadlessHealthGameScope();
         string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");
 

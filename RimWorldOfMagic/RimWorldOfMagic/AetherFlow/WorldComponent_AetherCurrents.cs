@@ -428,8 +428,9 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            // Keep natural planetary leyline + Surge front density below the 215% Arcane Overload pain threshold!
-            density = Mathf.Clamp(density, 0.12f, 1.92f);
+            // Keep open-plain planetary leyline + Surge front density safely below the 215% Arcane Overload pain threshold
+            // while allowing peak Surge veins (~200-206%) to naturally nucleate Wild Mana Crystal Blooms!
+            density = Mathf.Clamp(density, 0.12f, 2.06f);
 
             // Project 3D spherical tangent velocity onto local map (East -> X, North -> Z) frame
             Vector3 north = Vector3.ProjectOnPlane(Vector3.up, unitDir);

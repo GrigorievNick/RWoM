@@ -221,4 +221,20 @@
   <TM_AmbientHd_ProtLine>生效防护：{0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>过载安全上限 — 浓度：&gt;{0}% · 狂野以太：&gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>环境以太流</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>魔力逸散（贫瘠魔力区 &lt;50%）：基础回魔的 -{0}%</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>虚空污染：汲取魔力将施加以太静默！</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>环境以太汲取（{0}% 魔力）：抵消 {1}% 移动维持消耗（125%+ 可永续运作免于待机）</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>采集晶花（有损耗）</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>命令殖民者手工敲碎并采集这株狂野魔力晶花。自第 2 阶段（15%+）起可回收凝结的狂野与杂质魔力水晶（第 5 阶段最高 6 枚），约 {0}% 的储存能量与未凝结余量会逸散回周围空气中。</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>以太储量：{0} / {1} 单位（{2} · 阶段 {3}/5）</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>外层晶壳：{0} · 核心：狂野以太（{1} 单位）</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>核心：纯净狂野以太（{0} 单位 · 无杂质外壳）</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>虚空迷雾（{0} 单位）</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>死灵瘴气（{0} 单位）</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>灵树恩泽（{0} 单位）</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>结晶生长（浓度 &gt; 200%）：吸收过量魔力与杂质</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>稳定休眠（浓度 50%–200%）</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>逆向消融（&lt; 50%）：优先释放外层有害杂质晶壳</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>逆向消融（&lt; 50%）：释放外层灵树晶壳</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>逆向消融（&lt; 50%）：最终将狂野以太核心归还环境</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>

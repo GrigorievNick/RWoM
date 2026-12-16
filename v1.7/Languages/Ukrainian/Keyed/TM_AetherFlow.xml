@@ -219,4 +219,20 @@
   <TM_AmbientHd_ProtLine>Активний захист: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Пороги перевантаження — Щільність: &gt;{0}% · Дикий ефір: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Навколишній потік ефіру</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Розсіювання мани (бідний манафонд &lt;50%): -{0}% від базової регенерації</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Домішка Порожнечі: поглинання мани накладає Ефірне безмов'я!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Поглинання ефіру з повітря ({0}% мани): покриває {1}% витрат під час руху (від 125% — безперервна робота)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Зібрати кристали (з втратами)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Наказати колоністу вручну розколоти й зібрати ефіроцвіт. Починаючи з 2-ї стадії росту (15%+), добуває кристали дикої та домішкової мани (до 6 шт. на 5-й стадії), а близько {0}% накопиченого заряду та несконденсований залишок повертаються у повітря.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Запас ефіру: {0} / {1} од. ({2} · Стадія {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Зовнішня кірка: {0} · Ядро: Дикий ефір ({1} од.)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Ядро: Дикий ефір ({0} од. · без домішкової кірки)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Пустотний серпанок ({0} од.)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Некро-міазма ({0} од.)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Благодать Аніми ({0} од.)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Кристалізація (фон &gt; 200%): вбирає надлишок мани та домішок</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Стабільний спокій (фон 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Зворотне розчинення (&lt; 50%): спершу випаровує неприємну зовнішню кірку</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Зворотне розчинення (&lt; 50%): випаровує зовнішню кірку Аніми</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Зворотне розчинення (&lt; 50%): повертає дике ядро в ефір наприкінці</TM_WildManaBloom_StateDissolvingWild>
 </LanguageData>
