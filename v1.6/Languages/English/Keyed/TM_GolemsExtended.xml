@@ -3,4 +3,8 @@
 
   <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). See docs/golems/CHANGES.md. -->
 
+  <!-- Part 12: golem energy core -->
+  <TM_EnergyCoreInstalled>Energy core installed: regeneration x{0}, capacity x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>Energy core installed in {0}.</TM_EnergyCoreInstalledMsg>
+
 </LanguageData>
