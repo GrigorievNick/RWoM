@@ -24,6 +24,10 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            TryPatch(harmony, "stone golem parry",
+                AccessTools.Method(typeof(Pawn), "PreApplyDamage"),
+                prefix: M(typeof(GolemParry), nameof(GolemParry.PreApplyDamage_Prefix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
