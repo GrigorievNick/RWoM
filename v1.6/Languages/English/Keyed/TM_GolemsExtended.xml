@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). See docs/golems/CHANGES.md. -->
+  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). -->
 
   <!-- Stone golem parry -->
   <TM_GolemParryText>Parry!</TM_GolemParryText>
