@@ -3,4 +3,8 @@
 
   <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). See docs/golems/CHANGES.md. -->
 
+  <!-- Stone golem parry -->
+  <TM_GolemParryText>Parry!</TM_GolemParryText>
+  <TM_GolemCounterText>Counter!</TM_GolemCounterText>
+
 </LanguageData>
