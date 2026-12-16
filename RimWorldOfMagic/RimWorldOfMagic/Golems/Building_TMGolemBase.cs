@@ -748,6 +748,7 @@ namespace TorannMagic.Golems
             {
                 Find.Selector.ClearSelection();
             }
+            Extended.GolemUpgradeFlag.CopyToWokenGolem(this, spawnedThing);
             return spawnedThing;
         }
 

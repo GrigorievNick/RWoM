@@ -1,0 +1,56 @@
+using System;
+using System.Reflection;
+using HarmonyLib;
+using Verse;
+using Verse.AI;
+
+namespace TorannMagic.Golems.Extended
+{
+    // Harmony patches on vanilla methods only; each patch is applied on its own, so a failure turns off only that feature
+    [StaticConstructorOnStartup]
+    public static class GolemExtendedStartup
+    {
+        static GolemExtendedStartup()
+        {
+            Harmony harmony;
+            try { harmony = new Harmony("rimworld.torann.tmagic.golems"); }
+            catch (Exception e) { GolemLog.ErrorOnce("harmony", "Harmony unavailable; extended golem patches are off.", e); return; }
+
+            // One block per feature. New features add their own block below.
+
+            TryPatch(harmony, "sleeping golems don't run AI (tick)",
+                AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTick"),
+                prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+            TryPatch(harmony, "sleeping golems don't run AI (interval)",
+                AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
+                prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+        }
+
+        // Startup step that is not a patch; a failure turns off only that feature
+        internal static void Run(string feature, Action a)
+        {
+            try { a(); }
+            catch (Exception e) { GolemLog.ErrorOnce("startup-" + feature, "Could not set up '" + feature + "'. That feature is off.", e); }
+        }
+
+        private static HarmonyMethod M(Type t, string name) => new HarmonyMethod(AccessTools.Method(t, name));
+
+        private static void TryPatch(Harmony harmony, string feature, MethodInfo target,
+            HarmonyMethod prefix = null, HarmonyMethod postfix = null, HarmonyMethod finalizer = null)
+        {
+            try
+            {
+                if (target == null)
+                {
+                    GolemLog.WarnOnce("missing-" + feature, "Method for '" + feature + "' not found. That feature is off.");
+                    return;
+                }
+                harmony.Patch(target, prefix: prefix, postfix: postfix, finalizer: finalizer);
+            }
+            catch (Exception e)
+            {
+                GolemLog.ErrorOnce("patch-" + feature, "Could not apply '" + feature + "'. That feature is off; the rest of the game is unaffected.", e);
+            }
+        }
+    }
+}

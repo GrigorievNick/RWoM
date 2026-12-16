@@ -38,6 +38,7 @@ namespace TorannMagic.Golems
             Scribe_Collections.Look<NeedDef>(ref needs, "needs", LookMode.Def);
             Scribe_Collections.Look<HediffDef>(ref hediffs, "hediffs", LookMode.Def);
             Scribe_Defs.Look<TM_GolemDef>(ref golemDef, "golemDef");
+            Extended.GolemUpgradeSync.AddMissingUpgrades(this);
         }
 
         public TM_Golem()
