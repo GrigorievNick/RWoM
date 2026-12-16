@@ -563,7 +563,7 @@ namespace TorannMagic.Golems
                 gizmoList.Add((Gizmo)command_Toggle);
             }
 
-            return gizmoList;
+            return Extended.GolemStandbyGizmos.AddPawnGizmos(this, gizmoList);
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
