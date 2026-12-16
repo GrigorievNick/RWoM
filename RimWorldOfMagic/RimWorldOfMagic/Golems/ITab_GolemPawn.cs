@@ -56,7 +56,7 @@ namespace TorannMagic.Golems
                 int num = 0;
                 foreach(TM_GolemUpgrade gu in Upgrades)
                 {
-                    if(gu.currentLevel > 0)
+                    if(Extended.GolemUpgradeList.Shows(gu))
                     {
                         num++;
                     }
@@ -235,7 +235,7 @@ namespace TorannMagic.Golems
                 Rect rectUpgrades = GetRowRect(rect2, num);                
                 foreach(TM_GolemUpgrade gu in Upgrades)
                 {                    
-                    if (gu.currentLevel > 0 && gu.golemUpgradeDef.maxLevel > 0)
+                    if (Extended.GolemUpgradeList.Shows(gu) && gu.golemUpgradeDef.maxLevel > 0)
                     {
                         Rect rectZ = GetRowRect(rect2, num);
                         GUI.color = Color.white;
