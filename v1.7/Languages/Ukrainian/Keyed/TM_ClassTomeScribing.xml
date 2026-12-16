@@ -5,4 +5,7 @@
   <TM_BeginnerTomeDescription>Посібник для початківців із дисципліни «{0}». Обдарований персонаж може прочитати його й опанувати основи цієї школи.</TM_BeginnerTomeDescription>
   <TM_AdeptTomeDescription>Посібник із дисципліни «{0}». Маг, який опанував основи та пройшов перше випробування, може прочитати його й стати адептом.</TM_AdeptTomeDescription>
   <TM_MasterScribingRequiresAscended>Написати цей том може лише Вознесений маг, у школи якого є том майстра.</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>Написати том адепта своєї школи може лише маг ступеня «Адепт» або вище.</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>Знайти том адепта</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>Запитати необов’язкове завдання з нападом за том адепта вашої школи. Нападники не з’являться, доки ви не приймете завдання. Перемога принесе книгу; для її вивчення все одно потрібно пройти перше випробування основ. Том також можна придбати в торговців або написати магом рангу Адепт і вище.</TM_AdeptTomeQuestRequestDesc>
 </LanguageData>

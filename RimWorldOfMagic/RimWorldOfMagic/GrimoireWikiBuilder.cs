@@ -365,6 +365,9 @@ namespace TorannMagic
                 else if (resolvedTrait?.degreeDatas?.FirstOrDefault()?.description is string traitDesc && !string.IsNullOrWhiteSpace(traitDesc))
                     bodyParts.Add(FormatTraitDesc(traitDesc, pawn));
 
+                if (profile.profileId == "rwom.chaos")
+                    bodyParts.Add("TM_ChaosRoadmap".Translate().ToString());
+
                 if (path != null)
                 {
                     bodyParts.Add("TM_WikiClassCurrentStage".Translate(("TM_ProgressionStage_" + path.Stage).Translate()));

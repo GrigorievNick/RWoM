@@ -134,11 +134,18 @@ namespace TorannMagic
 
                         float innerH = 34f;
                         var stageHeights = new List<float>();
+                        var stageBonuses = new List<(string text, float height)>();
                         foreach (var st in stages)
                         {
                             float sh = 26f;
                             if (st.book != null) sh += 26f;
                             if (st.spells.Count > 0) sh += MeasureChipsHeight(st.spells.Select(s => s.LabelCap.ToString()), w - 32f) + 6f;
+                            string bonusText = capturedPath.ClassId == "rwom.chaos"
+                                ? ("TM_ChaosStageBonus_" + st.stage).Translate().ToString()
+                                : null;
+                            float bonusH = string.IsNullOrEmpty(bonusText) ? 0f : Text.CalcHeight(bonusText, w - 40f) + 4f;
+                            sh += bonusH;
+                            stageBonuses.Add((bonusText, bonusH));
                             stageHeights.Add(sh + 8f);
                             innerH += sh + 12f;
                         }
@@ -158,6 +165,7 @@ namespace TorannMagic
                             {
                                 var st = stages[idx];
                                 float sh = stageHeights[idx];
+                                var bonus = stageBonuses[idx];
                                 var sRect = new Rect(inner.x, sy, inner.width, sh);
                                 bool isCurrent = st.stage == capturedPath.Stage;
                                 bool isDone = st.stage < capturedPath.Stage;
@@ -181,6 +189,14 @@ namespace TorannMagic
                                     cy += 26f;
                                 }
 
+                                if (!string.IsNullOrEmpty(bonus.text))
+                                {
+                                    GUI.color = new Color(0.84f, 0.88f, 0.96f);
+                                    Widgets.Label(new Rect(sRect.x + 12f, cy, sRect.width - 24f, bonus.height), bonus.text);
+                                    GUI.color = Color.white;
+                                    cy += bonus.height;
+                                }
+
                                 if (st.spells.Count > 0)
                                 {
                                     var targetSec = (capturedPath.Domain == DisciplineDomain.Might) ? WikiSection.Martial : WikiSection.Spells;
@@ -195,17 +211,28 @@ namespace TorannMagic
 
                     string nextTitle = "TM_PathGuideNext".Translate();
                     string nextBody = grimoire?.InitiationRequirements();
-                    if (!string.IsNullOrWhiteSpace(nextBody))
+                    bool hasTomeQuestBtn = grimoire?.HasTomeQuestButton() == true;
+                    if (!string.IsNullOrWhiteSpace(nextBody) || hasTomeQuestBtn)
                     {
-                        float nh = Text.CalcHeight(nextBody, w - 20f);
-                        AddCard(28f + nh, inner =>
+                        float nh = string.IsNullOrWhiteSpace(nextBody) ? 0f : Text.CalcHeight(nextBody, w - 20f);
+                        float btnH = hasTomeQuestBtn ? 38f : 0f;
+                        AddCard(28f + nh + btnH, inner =>
                         {
                             Text.Font = GameFont.Medium;
                             GUI.color = Utils.TMIsekaiUI.HeaderGold;
                             Widgets.Label(new Rect(inner.x, inner.y, inner.width, 26f), nextTitle);
                             Text.Font = GameFont.Small;
                             GUI.color = Color.white;
-                            Widgets.Label(new Rect(inner.x, inner.y + 28f, inner.width, nh + 4f), nextBody);
+                            float ny = inner.y + 28f;
+                            if (nh > 0f)
+                            {
+                                Widgets.Label(new Rect(inner.x, ny, inner.width, nh + 4f), nextBody);
+                                ny += nh + 6f;
+                            }
+                            if (hasTomeQuestBtn)
+                            {
+                                grimoire.DrawTomeQuestButton(new Rect(inner.x, ny, inner.width, 32f), () => Close());
+                            }
                         });
                     }
                 }

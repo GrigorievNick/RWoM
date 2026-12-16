@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>献上洞察宝石以飞升。可将一个法术保留至下一次抽取，已投入的点数照常返还。</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>飞升：混沌之锚</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>需要洞察宝石</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>混沌法师进阶收益：基础——每次抽取2个基础随机法术（千变III最高5个）· 进阶——3个基础法术（+1槽位，最高6个）· 大师——4个基础法术（+2槽位，最高7个）· 飞升解锁“混沌之锚”（重抽混沌传统时锁定保留1个法术并返还已投入技能点）。</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>“混沌传统”每次抽取2个基础临时法术（配合千变III最高可达5个）。</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1临时法术槽位：“混沌传统”每次抽取3个基础法术（最高可达6个）。</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2临时法术槽位：“混沌传统”每次抽取4个基础法术（最高可达7个）。</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>在魔典中解锁“混沌之锚”：可在下一次重抽时锁定保留1个法术，并返还其已投入的点数。</TM_ChaosStageBonus_Ascended>
 </LanguageData>

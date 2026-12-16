@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>Для Вознесения нужен самоцвет прозрения. Одно заклинание можно оставить на следующую смену набора. Вложенные очки возвращаются.</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>Вознесение: якорь Хаоса</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>Нужен самоцвет прозрения</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Прогрессия Мага Хаоса: Основы — 2 базовых случайных заклинания (до 5 с «Многоликостью III») · Адепт — 3 (+1 слот, до 6) · Мастер — 4 (+2 слота, до 7) · Вознесение открывает «Якорь Хаоса» (сохраняет 1 выбранное заклинание при смене набора с возвратом вложенных очков).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>«Традиция Хаоса» выдаёт 2 базовых временных заклинания (до 5 с «Многоликостью III»).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 слот заклинания: «Традиция Хаоса» выдаёт 3 базовых заклинания (до 6 с «Многоликостью III»).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 слота заклинаний: «Традиция Хаоса» выдаёт 4 базовых заклинания (до 7 с «Многоликостью III»).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Открывает «Якорь Хаоса» в гримуаре: сохраняет 1 выбранное заклинание при следующей смене набора и возвращает вложенные в него очки.</TM_ChaosStageBonus_Ascended>
 </LanguageData>

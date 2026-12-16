@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>Ofrece una gema de perspicacia para ascender. Conserva un hechizo hasta la siguiente tirada y recupera sus puntos.</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>Ascensión: ancla del caos</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>Requiere una gema de perspicacia</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Progresión del Mago del Caos: Fundamentos — 2 hechizos prestados base (hasta 5 con Proteico III) · Adepto — 3 (+1 ranura, hasta 6) · Maestro — 4 (+2 ranuras, hasta 7) · Ascendido desbloquea el Ancla del Caos (conserva 1 hechizo en la siguiente tirada y devuelve sus puntos).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>Tradición del Caos otorga 2 hechizos prestados base (hasta 5 con Proteico III).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 ranura de hechizo prestado: Tradición del Caos otorga 3 hechizos base (hasta 6).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 ranuras de hechizos prestados: Tradición del Caos otorga 4 hechizos base (hasta 7).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Desbloquea el Ancla del Caos en el grimorio: conserva 1 hechizo elegido para la siguiente tirada y recupera sus puntos.</TM_ChaosStageBonus_Ascended>
 </LanguageData>

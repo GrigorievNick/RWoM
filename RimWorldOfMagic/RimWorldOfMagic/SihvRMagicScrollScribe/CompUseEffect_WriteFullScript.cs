@@ -5,12 +5,113 @@ namespace TorannMagic.SihvRMagicScrollScribe
 {
     public class CompUseEffect_WriteFullScript : CompUseEffect
     {
+        public static bool UsesBetaAdeptScribingGate(Pawn pawn)
+            => ClassProgression.ClassProgressionFeature.Enabled
+                && ClassProgression.ClassIdentity.StoredComponent(pawn)?.DebugKeepClassic != true;
+
+        private static ThingDef DirectBetaAdeptTomeFor(Pawn subject)
+        {
+            if (subject == null || subject.Dead || !ClassProgression.ClassIdentity.TryGetState(subject, out var state)
+                || (state.Vocation & ClassProgression.Vocation.Mage) == 0)
+                return null;
+
+            foreach (var path in state.Disciplines)
+            {
+                if (path == null || path.Stage < ClassProgression.InitiationStage.Adept)
+                    continue;
+
+                if (ClassProgression.CustomClassProgression.IsCustomProfileId(path.ClassId))
+                {
+                    var cls = ClassProgression.CustomClassProgression.FindClassByProfileId(path.ClassId);
+                    if (cls == null || !cls.isMage) continue;
+                    var customScript = cls.fullScript ?? cls.tornScript;
+                    if (customScript != null) return customScript;
+                    continue;
+                }
+
+                if (path.Domain != ClassProgression.DisciplineDomain.Magic)
+                    continue;
+
+                if (path.ClassId == "rwom.shadow")
+                {
+                    var shadowBook = TorannMagicDefOf.BookOfShadow ?? DefDatabase<ThingDef>.GetNamedSilentFail("BookOfShadow");
+                    if (shadowBook != null) return shadowBook;
+                    continue;
+                }
+
+                var profile = ClassProgression.ClassIdentity.Profile(path.ClassId);
+                if (profile?.adeptBook != null)
+                    return profile.adeptBook;
+            }
+
+            return null;
+        }
+
+        public static ThingDef BetaAdeptTomeFor(Pawn pawn)
+        {
+            if (pawn == null || pawn.Dead || pawn.Downed
+                || (pawn.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true))
+                return null;
+
+            return DirectBetaAdeptTomeFor(pawn)
+                ?? (TorannMagic.SpiritHostActivities.Soul(pawn) is Pawn soul && !TorannMagic.ManaAllergy.HasManaAllergy(soul)
+                    ? DirectBetaAdeptTomeFor(soul)
+                    : null);
+        }
+
+        private static string SafeTr(string key, params NamedArgument[] args)
+            => LanguageDatabase.activeLanguage != null
+                ? (args != null && args.Length > 0 ? key.Translate(args).ToString() : key.Translate().ToString())
+                : key;
+
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            if (!UsesBetaAdeptScribingGate(p))
+                return base.CanBeUsedBy(p);
+
+            if (p == null || p.Dead || p.Downed)
+                return false;
+
+            if (p.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true)
+                return (AcceptanceReport)SafeTr("TM_SlaveScribeFail", parent?.def?.label ?? string.Empty);
+
+            return BetaAdeptTomeFor(p) != null
+                ? base.CanBeUsedBy(p)
+                : (AcceptanceReport)SafeTr("TM_AdeptScribingRequiresAdept");
+        }
 
         public override void DoEffect(Pawn user)
         {
             ThingDef tempPod = null;
             IntVec3 currentPos = parent.PositionHeld;
             Map map = parent.Map;
+
+            if (UsesBetaAdeptScribingGate(user))
+            {
+                if (parent?.def == null)
+                    return;
+
+                if (user != null && user.IsSlave && ModOptions.Settings.Instance?.SlavesCanScribe != true)
+                {
+                    Messages.Message("TM_SlaveScribeFail".Translate(parent.def.label), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+
+                tempPod = BetaAdeptTomeFor(user);
+                if (tempPod == null)
+                {
+                    Messages.Message("TM_AdeptScribingRequiresAdept".Translate(), MessageTypeDefOf.RejectInput);
+                    return;
+                }
+
+                if (parent.Destroyed || map == null)
+                    return;
+
+                this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                SihvSpawnThings.SpawnThingDefOfCountAt(tempPod, 1, new TargetInfo(currentPos, map));
+                return;
+            }
+
             CompAbilityUserMagic comp = user.GetCompAbilityUserMagic();
 
             if (parent.def != null && comp != null)

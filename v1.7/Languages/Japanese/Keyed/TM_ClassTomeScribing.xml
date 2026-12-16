@@ -5,4 +5,7 @@
   <TM_BeginnerTomeDescription>{0}への入門書です。才能を持つポーンが読むことで、この系統を「基礎」段階から始められます。</TM_BeginnerTomeDescription>
   <TM_AdeptTomeDescription>{0}の修練教本です。「基礎」段階の魔術師が最初の試練を達成した後に読むことで、「熟練」へと進めます。</TM_AdeptTomeDescription>
   <TM_MasterScribingRequiresAscended>この書物を書写できるのは、自身の系統の「達人の書」を所持する「昇華」段階の魔術師のみです。</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>自身の系統の「熟練の書」を書写できるのは、「熟練」段階以上の魔術師のみです。</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>熟練の書を探す</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>自身の系統の「熟練の書」を入手できる任意の襲撃クエストを要請します。受諾するまで襲撃者は現れません。勝利すると書物を獲得できますが、読むには基礎の試練の達成が必要です。商人からの購入や熟練以上の魔術師による書写も可能です。</TM_AdeptTomeQuestRequestDesc>
 </LanguageData>

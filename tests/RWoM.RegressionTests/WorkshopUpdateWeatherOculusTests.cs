@@ -46,7 +46,7 @@ internal static class WorkshopUpdateWeatherOculusTests
 
     private static bool StubSkipGraphics() => false;
 
-    private static void EnsureHeadlessGraphicsStubbed()
+    internal static void EnsureHeadlessGraphicsStubbed()
     {
         using var mainThread = new MainThreadScope();
         var harmonyAsm = Assembly.Load("0Harmony");
@@ -73,6 +73,7 @@ internal static class WorkshopUpdateWeatherOculusTests
             LoadedModManager.RunningModsListForReading.Clear();
             RuntimeHelpers.RunClassConstructor(typeof(ShaderDatabase).TypeHandle);
             RuntimeHelpers.RunClassConstructor(typeof(BaseContent).TypeHandle);
+            RuntimeHelpers.RunClassConstructor(typeof(Projectile).TypeHandle);
         }
         finally
         {

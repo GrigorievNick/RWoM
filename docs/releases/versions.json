@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.96"
+      "version": "1.7.2.97"
     },
     {
       "id": "core",
@@ -1064,6 +1064,14 @@
         "content"
       ],
       "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.97",
+      "components": [
+        "content"
+      ],
+      "note": "Mage wand/staff/ring 1.7 self-hit & intercept fixes, Foundation/Adept Tome Quest UI & early-colony raid scaling, Adept Tome scribing rank gate, Chaos Mage roadmap, and Super Soldier field manual raw-material pricing"
     }
   ]
 }

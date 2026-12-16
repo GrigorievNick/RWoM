@@ -91,12 +91,11 @@ namespace TorannMagic
             float descriptionHeight = Text.CalcHeight(description, width) + 16f;
             float modeHeight = Text.CalcHeight(mode, width) + 16f;
             int owners = (HasMagicPage ? 1 : 0) + (might != null && might.IsMightUser ? 1 : 0);
-            // Community idea #46: the pawn's full-height portrait sits at the very
-            // top of the class column, between the window title and the name card.
-            float portraitHeight = Mathf.Clamp(width * 1.35f, 130f, 280f);
+            float portraitHeight = Mathf.Clamp(width * 1.05f, 120f, 196f);
+            float controlsHeight = InitiationControlsHeight();
             Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height,
                 34f + portraitHeight + 12f + titleHeight + descriptionHeight + modeHeight
-                + owners * ClassProgressHeight + InitiationControlsHeight()));
+                + owners * ClassProgressHeight + controlsHeight));
             Widgets.BeginScrollView(rect, ref classScroll, view);
             try
             {
@@ -112,11 +111,12 @@ namespace TorannMagic
                 y += titleHeight;
                 if (HasMagicPage) y = DrawClassProgress(view, y, true);
                 if (might != null && might.IsMightUser) y = DrawClassProgress(view, y, false);
+                DrawInitiationControls(width, y);
+                y += controlsHeight;
                 Text.Font = GameFont.Tiny;
                 Label(new Rect(0f, y, width, descriptionHeight), description, TextAnchor.UpperLeft, TextGray);
                 y += descriptionHeight;
                 Label(new Rect(0f, y, width, modeHeight), mode, TextAnchor.UpperLeft, TextGray);
-                DrawInitiationControls(width, y + modeHeight);
             }
             finally { Widgets.EndScrollView(); }
         }

@@ -5,4 +5,7 @@
   <TM_BeginnerTomeDescription>Una introducción a {0}. Una persona con don mágico puede leerla para aprender los fundamentos de esta disciplina.</TM_BeginnerTomeDescription>
   <TM_AdeptTomeDescription>Un manual de {0}. Tras superar la primera prueba de la disciplina, un mago que conozca sus fundamentos puede leerlo para convertirse en adepto.</TM_AdeptTomeDescription>
   <TM_MasterScribingRequiresAscended>Solo un mago ascendido cuya disciplina tenga un tomo de maestro puede escribirlo.</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>Solo un mago de rango Adepto o superior puede escribir un tomo de adepto de su disciplina.</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>Buscar un tomo de adepto</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>Solicita una misión opcional de asalto para obtener el tomo de adepto de tu disciplina. No llegarán atacantes hasta que aceptes. La victoria otorga el libro; aún debes completar la primera prueba para estudiarlo. Los comerciantes siguen siendo una alternativa.</TM_AdeptTomeQuestRequestDesc>
 </LanguageData>

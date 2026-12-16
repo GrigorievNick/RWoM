@@ -6,27 +6,35 @@ using UnityEngine;
 
 namespace TorannMagic.Weapon
 {
-    class Projectile_IceWand : Projectile_AbilityBase
+    public class Projectile_IceWand : Projectile_AbilityBase
     {
         private float arcaneDmg = 1;
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
             Map map = base.Map;
-            base.Impact(hitThing);
-            ThingDef def = this.def;
-            Pawn pawn = this.launcher as Pawn;
+            IntVec3 impactPos = MageWeaponExplosionUtility.ResolveImpactCell(this, hitThing, map);
+            Thing launcherThing = this.launcher;
+            Pawn pawn = launcherThing as Pawn;
             if (pawn != null)
             {
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
-                if (comp.IsMagicUser)
+                if (comp != null && comp.IsMagicUser)
                 {
                     this.arcaneDmg = comp.arcaneDmg;
                 }
             }
+            base.Impact(hitThing, blockedByShield);
+            if (blockedByShield || map == null || !impactPos.IsValid || !impactPos.InBounds(map)
+                || MageWeaponExplosionUtility.IsShooterSelfCell(this, launcherThing, impactPos))
+            {
+                return;
+            }
+            ThingDef def = this.def;
             try
             {
-                GenExplosion.DoExplosion(base.Position, map, 0.4f, TMDamageDefOf.DamageDefOf.Iceshard, this.launcher, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1,null) * this.arcaneDmg), 1, this.def.projectile.soundExplode, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, false);
+                var ignored = MageWeaponExplosionUtility.BuildSafeWeaponIgnoreList(this, launcherThing, map, impactPos, 0.4f);
+                GenExplosion.DoExplosion(impactPos, map, 0.4f, TMDamageDefOf.DamageDefOf.Iceshard, launcherThing, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * this.arcaneDmg), 1, this.def.projectile.soundExplode, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, false, ignoredThings: ignored);
             }
             catch
             {

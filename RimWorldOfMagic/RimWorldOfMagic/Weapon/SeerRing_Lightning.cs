@@ -44,11 +44,18 @@ namespace TorannMagic.Weapon
                 }
             }
             EmitImpactVisuals(impactCell, map, hitThing == null || hitThing is Pawn);
+            if (!impactCell.IsValid || !impactCell.InBounds(map))
+                return;
             CellRect cellRect = CellRect.CenteredOn(impactCell, 2);
             cellRect.ClipInsideMap(map);
             for (int i = 0; i < Rand.Range(1, 8); i++)
             {
                 IntVec3 randomCell = cellRect.RandomCell;
+                if (!randomCell.IsValid || !randomCell.InBounds(map)
+                    || MageWeaponExplosionUtility.IsShooterSelfCell(this, this.launcher, randomCell))
+                {
+                    continue;
+                }
                 this.StaticExplosion(randomCell, map, 0.4f);
             }
         }
@@ -68,11 +75,12 @@ namespace TorannMagic.Weapon
         protected void StaticExplosion(IntVec3 pos, Map map, float radius)
         {
             ThingDef def = this.def;
-            Explosion(pos, map, radius, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, null, def, this.equipmentDef, ThingDefOf.Spark, 0.4f, 1, false, null, 0f, 1);
+            var ignored = MageWeaponExplosionUtility.BuildSafeWeaponIgnoreList(this, this.launcher, map, pos, radius);
+            Explosion(pos, map, radius, TMDamageDefOf.DamageDefOf.TM_Lightning, this.launcher, null, def, this.equipmentDef, ThingDefOf.Spark, 0.4f, 1, false, null, 0f, 1, ignored);
 
         }
 
-        public static void Explosion(IntVec3 center, Map map, float radius, DamageDef damType, Thing instigator, SoundDef explosionSound = null, ThingDef projectile = null, ThingDef source = null, ThingDef postExplosionSpawnThingDef = null, float postExplosionSpawnChance = 0f, int postExplosionSpawnThingCount = 1, bool applyDamageToExplosionCellsNeighbors = true, ThingDef preExplosionSpawnThingDef = null, float preExplosionSpawnChance = 0f, int preExplosionSpawnThingCount = 1)
+        public static void Explosion(IntVec3 center, Map map, float radius, DamageDef damType, Thing instigator, SoundDef explosionSound = null, ThingDef projectile = null, ThingDef source = null, ThingDef postExplosionSpawnThingDef = null, float postExplosionSpawnChance = 0f, int postExplosionSpawnThingCount = 1, bool applyDamageToExplosionCellsNeighbors = true, ThingDef preExplosionSpawnThingDef = null, float preExplosionSpawnChance = 0f, int preExplosionSpawnThingCount = 1, List<Thing> ignoredThings = null)
         {
             System.Random rnd = new System.Random();
             int modDamAmountRand = GenMath.RoundRandom(Rand.Range(2, projectile.projectile.GetDamageAmount(1,null) / 2));
@@ -98,7 +106,7 @@ namespace TorannMagic.Weapon
             explosion.postExplosionSpawnChance = postExplosionSpawnChance;
             explosion.postExplosionSpawnThingCount = postExplosionSpawnThingCount;
             explosion.applyDamageToExplosionCellsNeighbors = applyDamageToExplosionCellsNeighbors;
-            explosion.StartExplosion(explosionSound, null);
+            explosion.StartExplosion(explosionSound, ignoredThings);
         }
     }
 }

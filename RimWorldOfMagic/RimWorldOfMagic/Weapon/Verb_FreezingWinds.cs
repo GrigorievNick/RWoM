@@ -53,8 +53,13 @@ namespace TorannMagic.Weapon
                         def = TorannMagicDefOf.FlyingObject_FreezingWinds
                     };
                     float distanceToTarget = (CasterPawn.Position - t.Cell).LengthHorizontal;
-                    List<IntVec3> cellList = GenRadial.RadialCellsAround(t.Cell, distanceToTarget * .2f, true).ToList();
-                    t = cellList.RandomElement();
+                    List<IntVec3> cellList = GenRadial.RadialCellsAround(t.Cell, distanceToTarget * .2f, true)
+                        .Where(c => c != CasterPawn.Position && c.InBounds(CasterPawn.Map))
+                        .ToList();
+                    if (cellList.Count > 0)
+                    {
+                        t = cellList.RandomElement();
+                    }
                     //LongEventHandler.QueueLongEvent(delegate
                     //{
                     Vector3 launchDirection = TM_Calc.GetVector(CasterPawn.Position, t.Cell);

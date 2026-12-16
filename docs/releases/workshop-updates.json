@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.96",
+      "version": "1.7.2.97",
       "updatedDate": "2026-12-16",
       "changelog": [
+        {
+          "version": "1.7.2.97",
+          "date": "2026-12-16",
+          "note": "Mage wand/staff/ring 1.7 self-hit & intercept fixes, Foundation/Adept Tome Quest UI & early-colony raid scaling, Adept Tome scribing rank gate, Chaos Mage roadmap, and Super Soldier field manual raw-material pricing"
+        },
         {
           "version": "1.7.2.96",
           "date": "2026-12-16",
@@ -64,11 +69,6 @@
           "version": "1.7.2.86",
           "date": "2026-12-15",
           "note": "Complete 6-group Waylith 1.7 GPU shader coverage, OrbitalBeam & SocialFighting fixes, 8-language startup VFX choice modal, Grimoire Guide class ability rosters, old-RoM Respec SP baseline recovery, and SuperSoldier herbal medicine tend progression"
-        },
-        {
-          "version": "1.7.2.85",
-          "date": "2026-12-15",
-          "note": "Bespoke per-spell GPU hit geometries (Shadow Bolt, Shadow Step, Soul Bond, Raise Undead, Heal, Frost & 10 shader modes), toggleable Aether Flow overlay during construction, Modular Aether Belt & Horax Cultist shield balance, and Autocast toggles restored for custom/Kure/child skills."
         }
       ]
     },
