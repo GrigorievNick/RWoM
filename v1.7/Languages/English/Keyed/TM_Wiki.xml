@@ -138,7 +138,7 @@
 
   <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Ability Bar &amp; Loadouts</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>Keep your command bar clean on high-level mages and hybrids.\n\nClick the Ability Bar gizmo to hide all RWoM abilities or create up to 6 custom loadouts (e.g., Combat, Healing, Utility). Hold Shift and click the gizmo to rapidly cycle through loadouts without opening the menu. Loadouts match spells across all upgrade tiers automatically and persist in your save.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>Keep your command bar clean on high-level mages and hybrids.\n\nLoadouts: Click the Ability Bar gizmo to hide all RWoM abilities or create up to 6 custom loadouts (e.g., Combat, Healing, Utility). Hold Shift and click the gizmo to rapidly cycle through loadouts without opening the menu. Corner badges clearly distinguish [AUTO] (autocast abilities) from [AURA] (sustained toggle auras).\n\nHotkeys &amp; Visual Options: Open Mod Settings -&gt; Hotkeys to rebind ability slots 1-10, Aether Flow overlays (F7 local / F8 planetary), Grimoire, Colony Atlas, and Loadout cycling. Open Mod Settings -&gt; Display to switch between New (Vanilla + RWoM) and Classic ability icons. Fully compatible with Perspective Shift player avatars.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Interactive Loadout Status</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Current mode on {0}: {1} ({2} saved loadouts)</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>All RWoM abilities hidden</TM_WikiSim_Bar_Hidden>
@@ -154,7 +154,7 @@
   <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Class Progression &amp; Disciplines</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Flesh Development (Undead Servants)</TM_WikiMech_FleshDev_Title>
-  <TM_WikiMech_FleshDev_Body>Raised undead can evolve through Flesh Development, unlocking Devour and specialized combat/labor traits.\n\nWeapon auto-equipping is OFF by default per undead servant so they will not steal colony gear unless you enable the Auto-Equip toggle on their gizmo bar.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_FleshDev_Body>Raised undead evolve through Flesh Development, unlocking Devour and specialized combat or labor traits.\n\nAuto-Devour &amp; Corpse Protection: Enable Auto-Devour on an undead servant (or use the Necromancer/Lich master gizmos to toggle or halt all servants at once) so they scavenge fallen hostile raiders — including modded HAR alien races. Keep Protect Valuable Corpses enabled so servants never consume colonists, trophy fauna, or designated corpses.\n\nAuto-Equip: Weapon auto-equipping is OFF by default per undead servant so they never take colony weapons unless permitted.</TM_WikiMech_FleshDev_Body>
   <TM_WikiMech_ColonyAtlas_Title>Colony Atlas, Tree of Knowledge &amp; Notes of Development</TM_WikiMech_ColonyAtlas_Title>
   <TM_WikiMech_ColonyAtlas_Body>The Colony Atlas (bottom Atlas tab) is a shared passive progression web that permanently empowers all colonists across your settlement.\n\nTree of Knowledge: Unlocked via the Tree of Knowledge research project. Grows over ~30 days (like an oak) and yields Wood of Knowledge when harvested — a resonant hardwood usable both for scribing and for refined arcane furniture, sculptures, walls, and doors.\n\nNotes of Development: Crafted at the Scribing Table from Wood of Knowledge and Raw Magicyte (single or x4 bulk recipe), or earned as quest rewards. Spend Notes of Development directly inside the Atlas tab to unlock connected nodes and branch out across economy, combat, arcane, and survival bonuses.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Show class aura around mages &amp; fighters</TM_ShowClassAura>
@@ -162,4 +162,46 @@
   <TM_OpenModGuide>Class &amp; Magic Guide (Encyclopedia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Open the interactive A RimWorld of Magic guide covering all classes, spells, martial techniques, summons, golems, and mechanics.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Class Spells &amp; Abilities ({0}) — click any ability to inspect ranks &amp; preview</TM_WikiClassAbilityRoster>
+
+  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
+  <TM_WikiFilter_Aether>Aether</TM_WikiFilter_Aether>
+  <TM_WikiMechCat_Aether>Aether &amp; Leylines</TM_WikiMechCat_Aether>
+  <TM_WikiSim_DisabledShort>Disabled</TM_WikiSim_DisabledShort>
+  <TM_WikiMech_AetherFlow_Title>Aether Flow, Leylines &amp; Essences</TM_WikiMech_AetherFlow_Title>
+  <TM_WikiMech_AetherFlow_Body>Aether Flow simulates ambient mana density, wind-driven leylines, and elemental impurities across both the world globe and every local map (can be toggled anytime in Mod Settings).\n\nDensity Zones: Normal ambient density sits around 100%. Casting spells draws mana from the caster's cell and neighboring tiles — heavy barrages create Mana Starvation (&lt;35%, slower mana regen &amp; weaker casts), encouraging mages to reposition along fresh currents. Natural open-sky convergence causes Mana Surge (140-200%, faster regen &amp; empowered casts). Artificial compression &gt;=215% triggers Arcane Overload (pain &amp; destabilization unless mitigated by Golemancer Runes or vented).\n\nEssence Impurities: Local currents carry Anima Grace (purifies Necrotic Miasma &amp; Void Haze and accelerates harmony), Wild Aether (chaotic spell surges), Necrotic Miasma (empowers undead/necromancy, drains the living), and Void Haze (psionic/void distortion, including seepage around Anomaly Void Monoliths). Press F7 (map) or F8 (world) to inspect live flow and toggle [CB] Colorblind-Safe Cividis/Okabe-Ito palettes.</TM_WikiMech_AetherFlow_Body>
+  <TM_WikiSim_Aether_Title>Interactive Aether Cell &amp; Impurity Simulator</TM_WikiSim_Aether_Title>
+  <TM_WikiSim_Aether_LivePawn>Live cell under {0}: {1}% density</TM_WikiSim_Aether_LivePawn>
+  <TM_WikiSim_Aether_Density>Simulated Cell Density: {0}%</TM_WikiSim_Aether_Density>
+  <TM_WikiSim_Aether_ZoneStarved>Mana Starvation (&lt;35%)</TM_WikiSim_Aether_ZoneStarved>
+  <TM_WikiSim_Aether_ZoneNormal>Balanced Flow (35-139%)</TM_WikiSim_Aether_ZoneNormal>
+  <TM_WikiSim_Aether_ZoneSurge>Mana Surge (140-214%)</TM_WikiSim_Aether_ZoneSurge>
+  <TM_WikiSim_Aether_ZoneOverload>Arcane Overload (215%+)</TM_WikiSim_Aether_ZoneOverload>
+  <TM_WikiSim_Aether_ZoneBar>{0} · Mana Regen ~{1}%</TM_WikiSim_Aether_ZoneBar>
+  <TM_WikiSim_Aether_ImpBtn>Essence Impurity: {0}</TM_WikiSim_Aether_ImpBtn>
+  <TM_WikiSim_Aether_Imp_Pure>Pure Aether</TM_WikiSim_Aether_Imp_Pure>
+  <TM_WikiSim_Aether_Imp_Anima>Anima Grace</TM_WikiSim_Aether_Imp_Anima>
+  <TM_WikiSim_Aether_Imp_Wild>Wild Aether</TM_WikiSim_Aether_Imp_Wild>
+  <TM_WikiSim_Aether_Imp_Necrotic>Necrotic Miasma</TM_WikiSim_Aether_Imp_Necrotic>
+  <TM_WikiSim_Aether_Imp_Void>Void Haze</TM_WikiSim_Aether_Imp_Void>
+  <TM_WikiSim_Aether_ImpDesc_Pure>Clean baseline leyline current with no elemental corruption or side effects.</TM_WikiSim_Aether_ImpDesc_Pure>
+  <TM_WikiSim_Aether_ImpDesc_Anima>Natural life resonance that actively neutralizes Necrotic Miasma and Void Haze while soothing nearby casters.</TM_WikiSim_Aether_ImpDesc_Anima>
+  <TM_WikiSim_Aether_ImpDesc_Wild>Volatile arcane eddies that amplify raw spell volatility and unpredictable discharges.</TM_WikiSim_Aether_ImpDesc_Wild>
+  <TM_WikiSim_Aether_ImpDesc_Necrotic>Death-attuned miasma from corpses and blight; bolsters necromancy and undead while fatiguing living colonists.</TM_WikiSim_Aether_ImpDesc_Necrotic>
+  <TM_WikiSim_Aether_ImpDesc_Void>Eldritch void seepage (such as around Anomaly Monoliths); warps sanity and powers anti-magic void tech.</TM_WikiSim_Aether_ImpDesc_Void>
+  <TM_WikiMech_AetherEng_Title>Aether Architecture, Pumps, Crucible &amp; Anti-Magic Gear</TM_WikiMech_AetherEng_Title>
+  <TM_WikiMech_AetherEng_Body>Control, store, and weaponize ambient mana for both mages and non-magical colonists.\n\nPassive Architecture (Arcane Construction &amp; Mana Storage): Shape room currents without electricity using Conducting Walls, Blocking Walls, Filtering Walls (strip impurities), Aether Grates, Arcane Ducts, resonant Mana Wood / Magicyte / Arcalleum Sculptures, and Aether Reservoirs.\n\nPowered Network (Aether Engineering): Selective Aether Pumps move or filter chosen essences through Aether Conduits to Aether Outlets (featuring a 10% low-power standby and configurable start/stop density hysteresis thresholds). Aether Astrolabes forecast planetary surges 72h ahead; Aether Crystallizers condense Pure, Anima, Wild, Necrotic, and Void Mana Crystals (and mortar shells); Mana Crucibles burn magicyte into ambient mana with configurable target density caps, fuel-freeze standby, and active-crafter Eco mode.\n\nEqualizers for Non-Mages: Equip fighters with Modular Aether Belts, throw non-lethal Necrotic/Void Aether Silence Grenades to mute enemy spellcasters (enemy raiders use them tactically too!), deploy Field Aether Suppressors, and defend perimeters with Aether Arc Turrets.</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_ArcaneProsthetics_Title>Arcane Prosthetics, Golemancer Runes &amp; Crystal Overcharge</TM_WikiMech_ArcaneProsthetics_Title>
+  <TM_WikiMech_ArcaneProsthetics_Body>Upgrade colonists with runic bionics and Golemancer resonance.\n\nArcane &amp; Sovereign Implants: Unlocked via Arcane Prosthetics and Sovereign Implants (supports 1:1 Diamond/Ruby/Sapphire gemstone substitution when Jewelry is active). Install limbs, eyes, spines, hearts, lungs, livers, and kidneys painlessly without surgical trauma using Lesser or Greater Arcane Implanters.\n\nGolemancer Runes &amp; Resonance: Only a Golemancer with Rune Carving can perform runic surgery (100 Raw Magicyte + 1 Mana Potion for +20/+24/+28/+32% part efficiency, or 40 Raw Magicyte + 1 Mana Potion to upgrade an existing rune in place). Engraving an Arcane or Sovereign prosthetic awakens Arcane Implant Resonance — granting bonus part efficiency, extra spell power, faster cooldowns, and protection against Arcane Overload pain.\n\n7-Day Crystal Overcharge: Apply a Pure Mana Crystal directly to any installed arcane implant to overcharge its quality and stat offsets by +25% for 7 days.</TM_WikiMech_ArcaneProsthetics_Body>
+  <TM_WikiSim_Implant_Title>Interactive Implant + Rune + Crystal Synergy Calculator</TM_WikiSim_Implant_Title>
+  <TM_WikiSim_Implant_Tier_Runic>Tier I: Runic</TM_WikiSim_Implant_Tier_Runic>
+  <TM_WikiSim_Implant_Tier_Aether>Tier II: Aether</TM_WikiSim_Implant_Tier_Aether>
+  <TM_WikiSim_Implant_Tier_Sovereign>Tier III: Sovereign</TM_WikiSim_Implant_Tier_Sovereign>
+  <TM_WikiSim_Implant_RuneNone>Rune: None</TM_WikiSim_Implant_RuneNone>
+  <TM_WikiSim_Implant_RuneRank>Golemancer Rune {0}</TM_WikiSim_Implant_RuneRank>
+  <TM_WikiSim_Implant_CrystalBtn>7d Crystal: {0}</TM_WikiSim_Implant_CrystalBtn>
+  <TM_WikiSim_Implant_Summary>Estimated Part Efficiency: {0}% · Spell Power Resonance: +{1}% · Overload Pain Shield</TM_WikiSim_Implant_Summary>
+  <TM_WikiSim_Implant_CostLine>Rune Carve: {0} Magicyte · In-Place Rune Upgrade: {1} Magicyte · Crystal Boost: {2} days</TM_WikiSim_Implant_CostLine>
+  <TM_WikiMech_VfxReactions_Title>Elemental Reactions &amp; GPU Shader Visual Tiers</TM_WikiMech_VfxReactions_Title>
+  <TM_WikiMech_VfxReactions_Body>Combine elemental schools for tactical battlefield combos and customize RimWorld 1.7 Waylith GPU spell shaders.\n\n5 Elemental Reactions: Overlapping elemental statuses detonate combo effects — Melt (Fire + Ice: thermal shock &amp; armor vulnerability), Conduct (Lightning + Ice/Rain: chain shock across soaked or frosted targets), Eclipse (Holy/Light + Shadow: radiant-void implosion), Crimson Shatter (Blood + Ice: frozen blood burst &amp; bleed amplification), and Wildfire (Nature/Druid + Fire: spreading briar conflagration).\n\n3 GPU Visual Tiers: Choose Classic (lightweight legacy motes), Enhanced (balanced Waylith shaders), or Ultra (full distortion, lightning arcs, shockwaves, and weather shaders) in Mod Settings -&gt; Display, or from the first-launch visual tier prompt.</TM_WikiMech_VfxReactions_Body>
+  <TM_WikiMech_Progression_RespecAndPlan>Respec &amp; Advance Auto-Level Planner (Plan SP): Open any pawn's Grimoire to refund and redistribute spent skill points via the Respec button, or toggle Plan SP to queue future ability upgrades in advance — as your pawn levels up, points are spent automatically according to your plan without interrupting gameplay with pop-ups.</TM_WikiMech_Progression_RespecAndPlan>
 </LanguageData>

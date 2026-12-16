@@ -89,6 +89,7 @@ internal static class UserReportedBugFixesTests
         yield return new("UserBugFixes.Icons.ClassicIconThemeToggleOverridesAndScribeDefaultNew", ClassicIconThemeToggleOverridesAndScribeDefaultNew);
         yield return new("UserBugFixes.Localization.EightLanguageCompleteXmlAndKeyedParity", EightLanguageCompleteXmlAndKeyedParity);
         yield return new("UserBugFixes.Batch93.ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift", ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift);
+        yield return new("UserBugFixes.Wiki.AetherEngineeringProstheticsReactionsDeviceGuidesCodexAnd8LanguageParity", WikiAetherEngineeringProstheticsReactionsDeviceGuidesCodexAnd8LanguageParity);
     }
 
     private static void CeEquipmentCacheAndSmokeRewardFallback(RuntimeFixture f)
@@ -5934,6 +5935,163 @@ internal static class UserReportedBugFixesTests
             typeof(Current).GetField("rootInt", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!.SetValue(null, oldRoot);
             typeof(Current).GetField("rootPlayInt", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)?.SetValue(null, oldRoot as Root_Play);
             Current.ProgramState = oldState;
+            Current.Game = oldGame;
+        }
+    }
+
+    private static void WikiAetherEngineeringProstheticsReactionsDeviceGuidesCodexAnd8LanguageParity(RuntimeFixture f)
+    {
+        var oldGame = Current.Game;
+        var oldLang = LanguageDatabase.activeLanguage;
+        var oldDefaultLang = LanguageDatabase.defaultLanguage;
+        Settings.Instance ??= new Settings();
+        bool oldEnableAether = Settings.Instance.enableAetherFlow;
+
+        var addedThingDefs = new List<ThingDef>();
+        var defList = DefDatabase<ThingDef>.AllDefsListForReading;
+        var defsByName = (Dictionary<string, ThingDef>)typeof(DefDatabase<ThingDef>)
+            .GetField("defsByName", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+
+        string[] aetherStations =
+        [
+            "TM_AetherReservoir", "TM_AetherPump", "TM_AetherOutlet", "TM_AetherAstrolabe",
+            "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_AetherFieldSuppressor", "TM_AetherArcTurret"
+        ];
+
+        try
+        {
+            Current.Game = null;
+            foreach (string stationName in aetherStations)
+            {
+                if (!defsByName.ContainsKey(stationName))
+                {
+                    var td = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+                    td.defName = stationName;
+                    td.label = stationName;
+                    td.description = stationName + " station description.";
+                    td.category = ThingCategory.Building;
+                    td.comps = new List<CompProperties>();
+                    DefDatabase<ThingDef>.Add(td);
+                    addedThingDefs.Add(td);
+                }
+            }
+
+            string[] langs =
+            [
+                "English", "Russian", "Ukrainian", "ChineseSimplified",
+                "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian"
+            ];
+
+            var tmAsm = typeof(CompAbilityUserMagic).Assembly;
+            var builder = tmAsm.GetType("TorannMagic.GrimoireWikiBuilder", throwOnError: true)!;
+            var buildMechanics = builder.GetMethod("BuildMechanics", BindingFlags.Static | BindingFlags.NonPublic)!;
+
+            foreach (string lang in langs)
+            {
+                var loadedLang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+                loadedLang.folderName = lang;
+                GrimoireProgressionTests.Set(loadedLang, "dataIsLoaded", true);
+                GrimoireProgressionTests.Set(loadedLang, "workerInt", new LanguageWorker_English());
+                var map = new Dictionary<string, LoadedLanguage.KeyedReplacement>();
+                foreach (string keyedFile in Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed"), "*.xml"))
+                {
+                    foreach (var el in XDocument.Load(keyedFile).Root!.Elements())
+                        map[el.Name.LocalName] = new LoadedLanguage.KeyedReplacement { key = el.Name.LocalName, value = el.Value };
+                }
+                loadedLang.keyedReplacements = map;
+                LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = loadedLang;
+
+                var entries = ((System.Collections.IEnumerable)buildMechanics.Invoke(null, [null])!).Cast<object>().ToList();
+                object FindMech(string id) => Check.NotNull(
+                    entries.FirstOrDefault(e => (string?)e.GetType().GetField("Id")!.GetValue(e) == id),
+                    $"[{lang}] Mechanics entry {id} exists");
+
+                var aetherFlow = FindMech("mech:aether_flow");
+                var aetherEng = FindMech("mech:aether_engineering");
+                var prosthetics = FindMech("mech:arcane_prosthetics");
+                var reactions = FindMech("mech:vfx_and_reactions");
+                var progression = FindMech("mech:class_progression");
+
+                Check.Equal("aether_flow", (string?)aetherFlow.GetType().GetField("InteractiveWidgetId")!.GetValue(aetherFlow),
+                    $"[{lang}] mech:aether_flow binds interactive widget");
+                Check.Equal("arcane_prosthetics", (string?)prosthetics.GetType().GetField("InteractiveWidgetId")!.GetValue(prosthetics),
+                    $"[{lang}] mech:arcane_prosthetics binds interactive widget");
+
+                foreach (var entry in new[] { aetherFlow, aetherEng, prosthetics, reactions, progression })
+                {
+                    string title = (string)entry.GetType().GetField("Title")!.GetValue(entry)!;
+                    string body = (string)entry.GetType().GetField("Body")!.GetValue(entry)!;
+                    Check.Equal(true, !string.IsNullOrWhiteSpace(title) && !title.Contains("TM_Wiki"),
+                        $"[{lang}] Title translated cleanly: {title}");
+                    Check.Equal(true, body.Length > 80 && !body.Contains("TM_Wiki"),
+                        $"[{lang}] Body translated cleanly for {title}");
+                }
+            }
+
+            // Verify CompMagicGuide attachment & Aether toggle gating
+            TorannMagic.Guidance.MagicGuides.AttachDeviceGuides();
+            TorannMagic.Guidance.MagicGuides.AttachDeviceGuides();
+            foreach (string stationName in aetherStations)
+            {
+                var def = DefDatabase<ThingDef>.GetNamed(stationName);
+                Check.Equal(1, def.comps.Count(c => c.compClass == typeof(TorannMagic.Guidance.CompMagicGuide)),
+                    $"CompMagicGuide attached once to {stationName}");
+                var dummyThing = new ThingWithComps { def = def };
+                string deviceHelp = TorannMagic.Guidance.MagicGuides.DeviceBody(dummyThing);
+                Check.Equal(true, deviceHelp.Length > 100 && !deviceHelp.Contains("TM_Wiki"),
+                    $"DeviceBody({stationName}) includes localized Aether Engineering help");
+            }
+
+            var allResearched = new HashSet<string> { "TM_ManaStorage", "TM_AetherEngineering", "TM_ArcaneProstheticsRD", "TM_SovereignImplantsRD" };
+            Settings.Instance.enableAetherFlow = true;
+            var unlockedOn = TorannMagic.Guidance.MagicGuides.Unlocked(allResearched.Contains, odyssey: false, vge: false).ToHashSet();
+            Check.Equal(true, unlockedOn.Contains("aetherStorage") && unlockedOn.Contains("aetherEngineering")
+                && unlockedOn.Contains("arcaneProsthetics") && unlockedOn.Contains("sovereignImplants"),
+                "Aether & Prosthetic guidance milestones unlock when enableAetherFlow is true");
+
+            Settings.Instance.enableAetherFlow = false;
+            var unlockedOff = TorannMagic.Guidance.MagicGuides.Unlocked(allResearched.Contains, odyssey: false, vge: false).ToHashSet();
+            Check.Equal(false, unlockedOff.Contains("aetherStorage") || unlockedOff.Contains("aetherEngineering"),
+                "Aether guidance milestones stay suppressed when enableAetherFlow is false");
+            Check.Equal(true, unlockedOff.Contains("arcaneProsthetics") && unlockedOff.Contains("sovereignImplants"),
+                "Arcane Prosthetics milestones remain unlocked independent of Aether Flow toggle");
+
+            // Verify Codex cards & Russian DefInjected XML
+            var codexDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Codex/Defs/RWoM_Codex.xml"));
+            var cardDefs = codexDoc.Root!.Elements("ICE.CodexCardDef").ToList();
+            var cardNames = cardDefs.Select(c => c.Element("defName")!.Value).ToList();
+            Check.Equal(cardNames.Count, cardNames.Distinct().Count(), "All RWoM_Codex ICE.CodexCardDef defNames are unique");
+            Check.Equal(true, cardNames.Contains("RWoM_Codex_AetherFlow") && cardNames.Contains("RWoM_Codex_ArcaneImplants"),
+                "RWoM_Codex defines AetherFlow and ArcaneImplants cards");
+
+            var allRepoThingDefNames = Directory.GetFiles(Path.Combine(f.Repository, "v1.7/Defs"), "*.xml", SearchOption.AllDirectories)
+                .SelectMany(p => XDocument.Load(p).Descendants("ThingDef").Select(x => x.Element("defName")?.Value))
+                .Where(n => !string.IsNullOrEmpty(n))
+                .ToHashSet()!;
+            foreach (string cardId in new[] { "RWoM_Codex_AetherFlow", "RWoM_Codex_ArcaneImplants" })
+            {
+                var card = cardDefs.Single(c => c.Element("defName")!.Value == cardId);
+                string iconDef = card.Element("icon")!.Value;
+                Check.Equal(true, allRepoThingDefNames.Contains(iconDef), $"{cardId} icon {iconDef} exists in v1.7/Defs");
+                foreach (var li in card.Element("about")!.Elements("li"))
+                    Check.Equal(true, allRepoThingDefNames.Contains(li.Value), $"{cardId} about item {li.Value} exists in v1.7/Defs");
+            }
+
+            var ruCodexDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Codex/Languages/Russian (Русский)/DefInjected/ICE.CodexCardDef/RWoM_Codex.xml"));
+            var ruTags = ruCodexDoc.Root!.Elements().Select(e => e.Name.LocalName).ToHashSet();
+            Check.Equal(true, ruTags.Contains("RWoM_Codex_AetherFlow.label") && ruTags.Contains("RWoM_Codex_ArcaneImplants.label"),
+                "Russian DefInjected RWoM_Codex translates both new cards");
+        }
+        finally
+        {
+            foreach (var td in addedThingDefs)
+            {
+                defsByName.Remove(td.defName);
+                defList.Remove(td);
+            }
+            Settings.Instance.enableAetherFlow = oldEnableAether;
+            LanguageDatabase.activeLanguage = oldLang;
+            LanguageDatabase.defaultLanguage = oldDefaultLang;
             Current.Game = oldGame;
         }
     }

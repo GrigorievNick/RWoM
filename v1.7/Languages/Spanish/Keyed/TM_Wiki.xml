@@ -138,7 +138,7 @@
 
   <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Barra de habilidades y configuraciones</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>Mantén limpia tu barra de órdenes en magos e híbridos de alto nivel.\n\nHaz clic en el botón de la barra de habilidades para ocultar todas las habilidades de RWoM o crear hasta 6 configuraciones personalizadas (p. ej., Combate, Curación, Utilidad). Mantén pulsada la tecla Mayús y haz clic en el botón para alternar rápidamente entre configuraciones sin abrir el menú. Las configuraciones reconocen automáticamente los hechizos en todos sus niveles de mejora y se conservan en tu partida guardada.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>Mantén limpia tu barra de órdenes en magos e híbridos de alto nivel.\n\nConfiguraciones (Loadouts): haz clic en el botón de la barra de habilidades para ocultar todas las habilidades de RWoM o crear hasta 6 configuraciones (Combate, Curación, Utilidad). Mantén Mayús + clic para alternarlas al instante. Las insignias distinguen [AUTO] (lanzamiento automático) de [AURA] (auras sostenidas).\n\nAtajos e iconos clásicos: en Ajustes del Mod -&gt; Atajos puedes reasignar las ranuras 1–10, las capas de flujo de éter (F7 mapa / F8 planeta), el Grimorio, el Atlas y los conjuntos. En Ajustes -&gt; Pantalla puedes alternar entre los iconos nuevos y los clásicos. Compatible con avatares de Perspective Shift.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Estado interactivo de configuraciones</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Modo actual en {0}: {1} ({2} configuraciones guardadas)</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>Todas las habilidades de RWoM ocultas</TM_WikiSim_Bar_Hidden>
@@ -154,7 +154,7 @@
   <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Progresión de clases y disciplinas</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Desarrollo de carne (sirvientes no-muertos)</TM_WikiMech_FleshDev_Title>
-  <TM_WikiMech_FleshDev_Body>Los no-muertos alzados pueden evolucionar mediante el Desarrollo de carne, desbloqueando Devorar y rasgos especializados de combate o trabajo.\n\nEl autoequipado de armas está DESACTIVADO por defecto en cada sirviente no-muerto para que no robe equipo de la colonia a menos que actives la opción de Autoequipar en su barra de órdenes.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_FleshDev_Body>Los no-muertos alzados evolucionan mediante Desarrollo de carne, desbloqueando Devorar y rasgos de combate o trabajo.\n\nAutodevorar y protección de cadáveres valiosos: activa Autodevorar en un sirviente (o usa los controles maestros del Nigromante/Liche) para que consuma asaltantes hostiles caídos, incluidas razas alienígenas HAR. Mantén activada la Protección de cadáveres valiosos para evitar que consuman colonos, fauna trofeo o cuerpos designados.\n\nEl autoequipado de armas está DESACTIVADO por defecto para que no tomen armas de la colonia sin permiso.</TM_WikiMech_FleshDev_Body>
   <TM_WikiMech_ColonyAtlas_Title>Atlas de la Colonia, Árbol del Conocimiento y Notas de Desarrollo</TM_WikiMech_ColonyAtlas_Title>
   <TM_WikiMech_ColonyAtlas_Body>El Atlas de la Colonia (pestaña Atlas inferior) es una red de progresión pasiva compartida que fortalece permanentemente a todos los colonos del asentamiento.\n\nÁrbol del Conocimiento: se desbloquea mediante la investigación Árbol del Conocimiento. Crece en unos 30 días (como un roble) y al talarlo proporciona Madera del Conocimiento, una madera resonante útil tanto para escribir como para fabricar muebles arcanos, esculturas, muros y puertas.\n\nNotas de Desarrollo: se crean en la Mesa de Escriba con Madera del Conocimiento y magicita cruda (receta individual o x4), o se obtienen como recompensas de misiones. Gástalas directamente en la pestaña Atlas para desbloquear nodos conectados de economía, combate, magia y supervivencia.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Mostrar aura de clase alrededor de magos y luchadores</TM_ShowClassAura>
@@ -162,4 +162,46 @@
   <TM_OpenModGuide>Guía de Clases y Magia (Enciclopedia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Abre la guía interactiva de A RimWorld of Magic con todas las clases, hechizos, técnicas marciales, invocaciones, gólems y mecánicas.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Hechizos y Habilidades de la Clase ({0}) — haz clic para ver rangos y vista previa</TM_WikiClassAbilityRoster>
+
+  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
+  <TM_WikiFilter_Aether>Éter</TM_WikiFilter_Aether>
+  <TM_WikiMechCat_Aether>Éter y líneas ley</TM_WikiMechCat_Aether>
+  <TM_WikiSim_DisabledShort>Desactivado</TM_WikiSim_DisabledShort>
+  <TM_WikiMech_AetherFlow_Title>Flujo de éter, líneas ley e impurezas</TM_WikiMech_AetherFlow_Title>
+  <TM_WikiMech_AetherFlow_Body>El Flujo de éter simula la densidad ambiental de maná, las corrientes de líneas ley impulsadas por el viento y las impurezas elementales en el globo planetario y en cada mapa local (puede activarse o desactivarse en Ajustes del Mod).\n\nZonas de densidad: la densidad normal ronda el 100%. Lanzar conjuros absorbe maná de la celda del mago y de las casillas vecinas: el fuego intenso provoca Inanición de maná (&lt;35%, menor regeneración y hechizos más débiles), premiando el reposicionamiento. La convergencia natural a cielo abierto genera Oleada de maná (140–200%, mayor regeneración y potencia), mientras que la compresión artificial &gt;=215% causa Sobrecarga arcana (dolor e inestabilidad mitigables con runas de Golemante o venteo).\n\nImpurezas de esencia: las corrientes transportan Gracia de ánima (purifica el Miasma necrótico y la Bruma del vacío), Éter salvaje, Miasma necrótico y Bruma del vacío (incluida la filtración alrededor del Monolito de Anomaly). Pulsa F7 (mapa) o F8 (mundo) para ver el flujo y activar el modo para daltónicos [CB].</TM_WikiMech_AetherFlow_Body>
+  <TM_WikiSim_Aether_Title>Simulador interactivo de densidad e impurezas de éter</TM_WikiSim_Aether_Title>
+  <TM_WikiSim_Aether_LivePawn>Celda actual bajo {0}: {1}% de densidad</TM_WikiSim_Aether_LivePawn>
+  <TM_WikiSim_Aether_Density>Densidad simulada: {0}%</TM_WikiSim_Aether_Density>
+  <TM_WikiSim_Aether_ZoneStarved>Inanición de maná (&lt;35%)</TM_WikiSim_Aether_ZoneStarved>
+  <TM_WikiSim_Aether_ZoneNormal>Flujo equilibrado (35–139%)</TM_WikiSim_Aether_ZoneNormal>
+  <TM_WikiSim_Aether_ZoneSurge>Oleada de maná (140–214%)</TM_WikiSim_Aether_ZoneSurge>
+  <TM_WikiSim_Aether_ZoneOverload>Sobrecarga arcana (215%+)</TM_WikiSim_Aether_ZoneOverload>
+  <TM_WikiSim_Aether_ZoneBar>{0} · Regen. de maná ~{1}%</TM_WikiSim_Aether_ZoneBar>
+  <TM_WikiSim_Aether_ImpBtn>Impureza de esencia: {0}</TM_WikiSim_Aether_ImpBtn>
+  <TM_WikiSim_Aether_Imp_Pure>Éter puro</TM_WikiSim_Aether_Imp_Pure>
+  <TM_WikiSim_Aether_Imp_Anima>Gracia de ánima</TM_WikiSim_Aether_Imp_Anima>
+  <TM_WikiSim_Aether_Imp_Wild>Éter salvaje</TM_WikiSim_Aether_Imp_Wild>
+  <TM_WikiSim_Aether_Imp_Necrotic>Miasma necrótico</TM_WikiSim_Aether_Imp_Necrotic>
+  <TM_WikiSim_Aether_Imp_Void>Bruma del vacío</TM_WikiSim_Aether_Imp_Void>
+  <TM_WikiSim_Aether_ImpDesc_Pure>Corriente base limpia de línea ley sin corrupción elemental ni efectos secundarios.</TM_WikiSim_Aether_ImpDesc_Pure>
+  <TM_WikiSim_Aether_ImpDesc_Anima>Resonancia vital que neutraliza activamente el Miasma necrótico y la Bruma del vacío.</TM_WikiSim_Aether_ImpDesc_Anima>
+  <TM_WikiSim_Aether_ImpDesc_Wild>Remolinos arcanos volátiles que amplifican la potencia e inestabilidad de los conjuros.</TM_WikiSim_Aether_ImpDesc_Wild>
+  <TM_WikiSim_Aether_ImpDesc_Necrotic>Miasma de muerte procedente de cadáveres; potencia la nigromancia y fatiga a los vivos.</TM_WikiSim_Aether_ImpDesc_Necrotic>
+  <TM_WikiSim_Aether_ImpDesc_Void>Filtración del vacío (como en los Monolitos de Anomaly); distorsiona la mente y alimenta armas antimagia.</TM_WikiSim_Aether_ImpDesc_Void>
+  <TM_WikiMech_AetherEng_Title>Arquitectura de éter, bombas, crisol y equipo antimagia</TM_WikiMech_AetherEng_Title>
+  <TM_WikiMech_AetherEng_Body>Controla, almacena y convierte en arma el maná ambiental tanto para magos como para colonos sin magia.\n\nArquitectura pasiva (Construcción arcana y Almacenamiento de maná): Muros conductores, bloqueadores y filtrantes, rejillas de éter, conductos arcanos, esculturas resonantes de Madera del Conocimiento / Magicita / Arcalleum y Depósitos de éter sin consumo eléctrico.\n\nRed eléctrica (Ingeniería de éter): las Bombas selectivas de éter mueven esencias por Conductos hacia Salidas de éter (10% de consumo en espera y umbrales de histéresis configurables). El Astrolabio predice tormentas con 72 h de antelación; el Cristalizador condensa 5 cristales de maná y proyectiles de mortero; el Crisol de maná quema magicita con límite de densidad, congelación de combustible y modo Eco activo solo con artesanos trabajando.\n\nEquipo para no magos: Cinturón modular de éter, Granadas no letales de silencio necrótico/vacío contra magos (¡la IA enemiga también las usa!), Supresor de campo de éter y Torreta de arco de éter.</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_ArcaneProsthetics_Title>Prótesis arcanas, runas de Golemante y sobrecarga con cristal</TM_WikiMech_ArcaneProsthetics_Title>
+  <TM_WikiMech_ArcaneProsthetics_Body>Mejora a tus colonos con biónica rúnica y resonancia de Golemante.\n\nImplantes arcanos y soberanos: desbloqueados mediante Prótesis arcanas e Implantes soberanos (compatible con sustitución 1:1 de diamantes, rubíes y zafiros del mod Jewelry). Se instalan sin trauma quirúrgico mediante Implantadores arcanos menores o mayores.\n\nRunas de Golemante y resonancia: solo un Golemante con Tallado de runas puede realizar la cirugía rúnica (100 de magicita cruda + 1 poción de maná para +20/+24/+28/+32% de eficiencia, o 40 de magicita + 1 poción para mejorar una runa existente). Grabar una prótesis arcana despierta Resonancia de implante arcano: más eficiencia, daño mágico, reducción de enfriamiento y protección frente al dolor de Sobrecarga arcana.\n\nSobrecarga de 7 días con cristal: aplica un Cristal de maná puro a cualquier implante arcano instalado para potenciar su calidad y estadísticas un +25% durante 7 días.</TM_WikiMech_ArcaneProsthetics_Body>
+  <TM_WikiSim_Implant_Title>Calculadora interactiva: Prótesis + Runa + Cristal</TM_WikiSim_Implant_Title>
+  <TM_WikiSim_Implant_Tier_Runic>Nivel I: Rúnico</TM_WikiSim_Implant_Tier_Runic>
+  <TM_WikiSim_Implant_Tier_Aether>Nivel II: Éter</TM_WikiSim_Implant_Tier_Aether>
+  <TM_WikiSim_Implant_Tier_Sovereign>Nivel III: Soberano</TM_WikiSim_Implant_Tier_Sovereign>
+  <TM_WikiSim_Implant_RuneNone>Runa: Ninguna</TM_WikiSim_Implant_RuneNone>
+  <TM_WikiSim_Implant_RuneRank>Runa de Golemante {0}</TM_WikiSim_Implant_RuneRank>
+  <TM_WikiSim_Implant_CrystalBtn>Cristal 7d: {0}</TM_WikiSim_Implant_CrystalBtn>
+  <TM_WikiSim_Implant_Summary>Eficiencia estimada: {0}% · Resonancia de poder mágico: +{1}% · Escudo contra sobrecarga</TM_WikiSim_Implant_Summary>
+  <TM_WikiSim_Implant_CostLine>Tallado: {0} magicita · Mejora in situ: {1} magicita · Impulso de cristal: {2} días</TM_WikiSim_Implant_CostLine>
+  <TM_WikiMech_VfxReactions_Title>Reacciones elementales y niveles visuales GPU</TM_WikiMech_VfxReactions_Title>
+  <TM_WikiMech_VfxReactions_Body>Combina escuelas elementales para detonar reacciones tácticas y ajusta los shaders GPU Waylith de RimWorld 1.7.\n\n5 reacciones elementales: Fusión (Fuego + Hielo: choque térmico y vulnerabilidad), Conducción (Rayo + Hielo/Lluvia: arco eléctrico en cadena), Eclipse (Luz/Sagrado + Sombra: implosión lumínico-umbral), Fractura carmesí (Sangre + Hielo: estallido de sangre helada y sangrado) e Incendio forestal (Naturaleza/Druida + Fuego: zarzas en llamas).\n\n3 niveles visuales GPU: elige Clásico, Mejorado o Ultra en el aviso inicial o en Ajustes del Mod -&gt; Pantalla.</TM_WikiMech_VfxReactions_Body>
+  <TM_WikiMech_Progression_RespecAndPlan>Reinicio (Respec) y Planificador anticipado (Plan SP): en el Grimorio puedes reembolsar puntos con el botón Reiniciar o activar Plan SP para programar futuras mejoras por adelantado; al subir de nivel, los puntos se asignarán automáticamente sin ventanas emergentes.</TM_WikiMech_Progression_RespecAndPlan>
 </LanguageData>

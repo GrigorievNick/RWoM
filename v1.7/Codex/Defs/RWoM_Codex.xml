@@ -42,11 +42,13 @@
       <li><glyph>Swords</glyph><text>Magic classes draw on Mana; Martial classes draw on Stamina (plus unique resources like Chi, Hate, or Herbs).</text></li>
       <li><glyph>Eye</glyph><text>Drafted colonists display a subtle class aura; hostile and neutral mages/fighters always show theirs.</text></li>
     </points>
-    <tip>You can toggle Beta Class Progression, class auras, and ability bar layouts anytime in Mod Settings.</tip>
+    <tip>You can toggle Beta Class Progression, Aether Flow (F7/F8), 3 GPU shader tiers, Classic ability icons, Respec / Plan SP, and ability bar layouts anytime in Mod Settings or the Grimoire.</tip>
     <seeAlso>
       <li>RWoM_Codex_Awakening</li>
       <li>RWoM_Codex_BetaStages</li>
       <li>RWoM_Codex_Magicyte</li>
+      <li>RWoM_Codex_AetherFlow</li>
+      <li>RWoM_Codex_ArcaneImplants</li>
     </seeAlso>
   </ICE.CodexCardDef>
 
@@ -398,6 +400,82 @@
     <seeAlso>
       <li>RWoM_Codex_BetaStages</li>
       <li>RWoM_Codex_Stations</li>
+      <li>RWoM_Codex_AetherFlow</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_AetherFlow</defName>
+    <label>Aether Flow, Pumps &amp; Anti-Magic Gear</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>40</order>
+    <icon>TM_AetherPump</icon>
+    <about>
+      <li>TM_AetherConductingWall</li>
+      <li>TM_AetherBlockingWall</li>
+      <li>TM_AetherFilteringWall</li>
+      <li>TM_AetherReservoir</li>
+      <li>TM_AetherPump</li>
+      <li>TM_AetherOutlet</li>
+      <li>TM_AetherAstrolabe</li>
+      <li>TM_AetherCrystallizer</li>
+      <li>TM_ManaCrucible</li>
+      <li>TM_ManaCrystal_Pure</li>
+      <li>TM_Weapon_GrenadeNecroMute</li>
+      <li>TM_Weapon_GrenadeVoidMute</li>
+      <li>TM_Apparel_AetherModularBelt</li>
+      <li>TM_AetherFieldSuppressor</li>
+      <li>TM_AetherArcTurret</li>
+    </about>
+    <text>Ambient Aether flows across the planet (F8) and local maps (F7) with shifting wind currents and five states: Pure, Anima Grace, Wild Aether, Necrotic Miasma, and Void Haze.</text>
+    <points>
+      <li><thing>TM_AetherReservoir</thing><text>Passive architecture (Conducting, Blocking, Filtering Walls, Grates, Ducts, and Reservoirs) shapes and buffers room mana without electricity.</text></li>
+      <li><thing>TM_AetherPump</thing><text>Powered Aether Engineering moves filtered essences via Selective Pumps, Conduits, Outlets, 72h Astrolabes, Crystallizers, and threshold-controlled Mana Crucibles.</text></li>
+      <li><thing>TM_Apparel_AetherModularBelt</thing><text>Non-mages gain equalizers: Modular Aether Belts, non-lethal Necrotic/Void Aether Silence Grenades, Field Aether Suppressors, and Aether Arc Turrets.</text></li>
+    </points>
+    <tip>Press F7 on a map or F8 on the world globe to inspect live leyline flow and toggle Colorblind-Safe [CB] mode.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_ArcaneImplants</li>
+      <li>RWoM_Codex_Stations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_ArcaneImplants</defName>
+    <label>Arcane Prosthetics, Runes &amp; Crystal Overcharge</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>50</order>
+    <icon>TM_SovereignOculus</icon>
+    <about>
+      <li>TM_ArcaneImplanter_Lesser</li>
+      <li>TM_ArcaneImplanter</li>
+      <li>TM_RunicMageArm</li>
+      <li>TM_AetherMageArm</li>
+      <li>TM_SovereignMageArm</li>
+      <li>TM_RunicStriderLeg</li>
+      <li>TM_AetherStriderLeg</li>
+      <li>TM_SovereignStriderLeg</li>
+      <li>TM_ArcaneOculus</li>
+      <li>TM_SovereignOculus</li>
+      <li>TM_RunicSpine</li>
+      <li>TM_SovereignSpine</li>
+      <li>TM_RunicHeart</li>
+      <li>TM_LeylineHeart</li>
+      <li>TM_AetherLung</li>
+      <li>TM_AlchemicalLiver</li>
+      <li>TM_PurifierKidney</li>
+      <li>TM_ManaCrystal_Pure</li>
+    </about>
+    <text>Craft Runic, Aether, and Sovereign bionics, engrave them with Golemancer Runes, and overcharge implants for 7 days with Pure Mana Crystals.</text>
+    <points>
+      <li><thing>TM_ArcaneImplanter</thing><text>Lesser and Greater Arcane Implanters install arcane limbs, eyes, spines, and organs without surgical trauma.</text></li>
+      <li><thing>TM_SovereignMageArm</thing><text>Golemancer Rune Carving (100 Magicyte; 40 Magicyte to upgrade in place) awakens Arcane Implant Resonance (+efficiency, +spell power, -cooldown, and Overload pain protection).</text></li>
+      <li><thing>TM_ManaCrystal_Pure</thing><text>Apply a Pure Mana Crystal to any installed arcane implant for a 7-day +25% quality and efficiency overcharge.</text></li>
+    </points>
+    <tip>When the Jewelry mod is active, Diamonds, Rubies, and Sapphires can substitute 1:1 in arcane prosthetic recipes.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_AetherFlow</li>
+      <li>RWoM_Codex_Magicyte</li>
     </seeAlso>
   </ICE.CodexCardDef>
 

@@ -900,6 +900,120 @@ namespace TorannMagic
         {
             var result = new List<WikiEntry>();
 
+            List<ThingDef> ResolveThings(params string[] defNames)
+                => defNames.Select(d => DefDatabase<ThingDef>.GetNamedSilentFail(d)).Where(d => d != null).Distinct().ToList();
+
+            bool AllResearched(params string[] researchNames)
+                => Current.Game?.researchManager != null
+                   && researchNames != null
+                   && researchNames.Length > 0
+                   && researchNames.All(r => DefDatabase<ResearchProjectDef>.GetNamedSilentFail(r)?.IsFinished == true);
+
+            // 0. Aether Flow, Leylines, Essences & Engineering
+            var aetherFlowThings = ResolveThings(
+                "TM_AetherAstrolabe", "TM_ManaCrystal_Pure", "TM_ManaCrystal_Anima",
+                "TM_ManaCrystal_Wild", "TM_ManaCrystal_Necrotic", "TM_ManaCrystal_Void");
+            result.Add(new WikiEntry(
+                "TM_WikiMech_AetherFlow_Title".Translate(),
+                "TM_WikiMech_AetherFlow_Body".Translate(),
+                aetherFlowThings.FirstOrDefault())
+            {
+                Id = "mech:aether_flow",
+                Subtitle = "TM_WikiMechCat_Aether".Translate() + " · " + "TM_WikiInteractiveTag".Translate(),
+                Category = "Aether",
+                Tags = new List<string> { "Aether", "Core", "Interactive" },
+                InteractiveWidgetId = "aether_flow",
+                RelatedThings = aetherFlowThings,
+                Links = new List<WikiLink>
+                {
+                    new WikiLink("TM_WikiMech_AetherEng_Title".Translate(), WikiSection.Mechanics, "mech:aether_engineering"),
+                    new WikiLink("TM_WikiMech_ArcaneProsthetics_Title".Translate(), WikiSection.Mechanics, "mech:arcane_prosthetics")
+                }
+            });
+
+            string[] aetherEngResearch = { "TM_ArcaneConstruction", "TM_ManaStorage", "TM_AetherEngineering" };
+            bool aetherEngDone = AllResearched(aetherEngResearch);
+            var aetherEngThings = ResolveThings(
+                "TM_AetherConductingWall", "TM_AetherBlockingWall", "TM_AetherFilteringWall", "TM_AetherGrate", "TM_ArcaneDuct",
+                "TM_AetherReservoir", "TM_AetherPump", "TM_AetherConduit", "TM_AetherOutlet", "TM_AetherAstrolabe",
+                "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_Weapon_GrenadeNecroMute", "TM_Weapon_GrenadeVoidMute",
+                "TM_Apparel_AetherModularBelt", "TM_AetherFieldSuppressor", "TM_AetherArcTurret",
+                "TM_Shell_AnimaGrace", "TM_Shell_WildSurge", "TM_Shell_NecroticMiasma", "TM_Shell_VoidHaze");
+            result.Add(new WikiEntry(
+                "TM_WikiMech_AetherEng_Title".Translate(),
+                "TM_WikiMech_AetherEng_Body".Translate(),
+                DefDatabase<ThingDef>.GetNamedSilentFail("TM_AetherPump") ?? aetherEngThings.FirstOrDefault())
+            {
+                Id = "mech:aether_engineering",
+                Subtitle = "TM_WikiMechCat_Aether".Translate().ToString()
+                    + (aetherEngDone ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                Category = "Aether",
+                LearnedByPawn = aetherEngDone,
+                RequiredResearch = aetherEngResearch,
+                RelatedThings = aetherEngThings,
+                Tags = new List<string> { "Aether", "Crafting" },
+                Links = new List<WikiLink>
+                {
+                    new WikiLink("TM_WikiMech_AetherFlow_Title".Translate(), WikiSection.Mechanics, "mech:aether_flow"),
+                    new WikiLink("TM_WikiMech_ManaAllergy_Title".Translate(), WikiSection.Mechanics, "mech:mana_allergy")
+                }
+            });
+
+            string[] prostheticsResearch = { "TM_ArcaneProstheticsRD", "TM_SovereignImplantsRD" };
+            bool prostheticsDone = AllResearched("TM_ArcaneProstheticsRD");
+            var prostheticsThings = ResolveThings(
+                "TM_ArcaneImplanter_Lesser", "TM_ArcaneImplanter",
+                "TM_RunicMageArm", "TM_AetherMageArm", "TM_SovereignMageArm",
+                "TM_RunicStriderLeg", "TM_AetherStriderLeg", "TM_SovereignStriderLeg",
+                "TM_ArcaneOculus", "TM_SovereignOculus",
+                "TM_RunicSpine", "TM_SovereignSpine",
+                "TM_RunicHeart", "TM_LeylineHeart",
+                "TM_AetherLung", "TM_AlchemicalLiver", "TM_PurifierKidney",
+                "TM_ManaCrystal_Pure");
+            var prostheticsLinks = new List<WikiLink>
+            {
+                new WikiLink("TM_WikiMech_AetherFlow_Title".Translate(), WikiSection.Mechanics, "mech:aether_flow")
+            };
+            if (ClassIdentity.Profile("rwom.golemancer") != null)
+                prostheticsLinks.Add(new WikiLink(ClassIdentity.DisciplineLabel("rwom.golemancer"), WikiSection.Classes, "class:rwom.golemancer"));
+            if (TorannMagicDefOf.TM_RuneCarving != null)
+                prostheticsLinks.Add(new WikiLink(TorannMagicDefOf.TM_RuneCarving.LabelCap, WikiSection.Spells, "spell:TM_RuneCarving"));
+
+            result.Add(new WikiEntry(
+                "TM_WikiMech_ArcaneProsthetics_Title".Translate(),
+                "TM_WikiMech_ArcaneProsthetics_Body".Translate(),
+                DefDatabase<ThingDef>.GetNamedSilentFail("TM_SovereignOculus") ?? prostheticsThings.FirstOrDefault())
+            {
+                Id = "mech:arcane_prosthetics",
+                Subtitle = "TM_WikiMechCat_Crafting".Translate().ToString() + " · " + "TM_WikiInteractiveTag".Translate()
+                    + (prostheticsDone ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                Category = "Crafting",
+                LearnedByPawn = prostheticsDone,
+                RequiredResearch = prostheticsResearch,
+                RelatedThings = prostheticsThings,
+                InteractiveWidgetId = "arcane_prosthetics",
+                Tags = new List<string> { "Crafting", "Core", "Aether", "Interactive" },
+                Links = prostheticsLinks
+            });
+
+            var reactionLinks = new List<WikiLink>();
+            foreach (string pid in new[] { "rwom.fire", "rwom.ice", "rwom.lightning", "rwom.priest", "rwom.shadow", "rwom.bloodmage", "rwom.druid" })
+            {
+                if (ClassIdentity.Profile(pid) != null)
+                    reactionLinks.Add(new WikiLink(ClassIdentity.DisciplineLabel(pid), WikiSection.Classes, "class:" + pid));
+            }
+            result.Add(new WikiEntry(
+                "TM_WikiMech_VfxReactions_Title".Translate(),
+                "TM_WikiMech_VfxReactions_Body".Translate(),
+                DefDatabase<ThingDef>.GetNamedSilentFail("BookOfInnerFire"))
+            {
+                Id = "mech:vfx_and_reactions",
+                Subtitle = "TM_WikiMechCat_Core".Translate(),
+                Category = "Core",
+                Tags = new List<string> { "Core" },
+                Links = reactionLinks
+            });
+
             // 1. Core interactive system guides
             result.Add(new WikiEntry("TM_WikiMech_HardModeHealing_Title".Translate(), "TM_WikiMech_HardModeHealing_Body".Translate())
             {
@@ -956,6 +1070,7 @@ namespace TorannMagic
                 string.Join("\n\n", new string[] {
                     "TM_PathGuideStart".Translate(),
                     "TM_PathGuideTomes".Translate(),
+                    "TM_WikiMech_Progression_RespecAndPlan".Translate(),
                     "TM_PathGuideOld".Translate(),
                     "TM_WikiConversionHelp".Translate()
                 }))

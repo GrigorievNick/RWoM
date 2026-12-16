@@ -80,7 +80,7 @@ namespace TorannMagic
                     if (Widgets.ButtonText(new Rect(inner.x + (bw + 4f) * 2f, inner.y, bw, 30f), "TM_WikiTab_Martial".Translate()))
                         NavigateTo(WikiSection.Martial, null);
                     if (Widgets.ButtonText(new Rect(inner.x + (bw + 4f) * 3f, inner.y, bw, 30f), "TM_WikiTab_Mechanics".Translate()))
-                        NavigateTo(WikiSection.Mechanics, "mech:hardmode_healing");
+                        NavigateTo(WikiSection.Mechanics, "mech:aether_flow");
                 });
 
                 if (!enrolled || state.Disciplines.Count == 0)
@@ -214,6 +214,7 @@ namespace TorannMagic
                 string extraText = string.Join("\n\n", new string[]
                 {
                     "TM_PathGuideTomes".Translate(),
+                    "TM_WikiMech_Progression_RespecAndPlan".Translate(),
                     "TM_PathGuideOld".Translate(),
                     "TM_WikiConversionHelp".Translate()
                 });

@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.93",
+      "version": "1.7.2.94",
       "updatedDate": "2026-12-16",
       "changelog": [
+        {
+          "version": "1.7.2.94",
+          "date": "2026-12-16",
+          "note": "Refresh in-game Grimoire Encyclopedia (Aether Flow & Engineering, Arcane Prosthetics/Runes/7-day Crystal Overcharge, Elemental Reactions & 3 GPU VFX tiers, Respec & Plan SP, Hotkeys/Classic Icons, Undead Auto-Devour, interactive simulators), Aether station Read Guide gizmos, and RWoM Codex cards across 8 languages"
+        },
         {
           "version": "1.7.2.93",
           "date": "2026-12-16",
@@ -64,11 +69,6 @@
           "version": "1.7.2.83",
           "date": "2026-12-14",
           "note": "Add Grimoire Respec (skill point reset) across 8 languages, render inline FiniteSkillTrees upgrade rows on common skill and novice spell cards, preserve scroll/novice ability ranks across save loads, and fix Wanderer/Wayfarer multiclassing in the Grimoire (including automatic repair for existing saves)."
-        },
-        {
-          "version": "1.7.2.82",
-          "date": "2026-12-14",
-          "note": "Fix ManaCrucible_EjectFuel_Patch Prefix signature for void CompRefuelable.EjectFuel, add drawRotated=false and outline defringing for single-sprite Aether buildings, and embed Aether Flow banner in About.xml."
         }
       ]
     },

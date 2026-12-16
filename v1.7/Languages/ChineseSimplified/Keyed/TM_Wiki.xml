@@ -138,7 +138,7 @@
 
   <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>技能栏与配置方案</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>让高等级法师与混合职业的指令栏保持整洁。\n\n点击技能栏按钮即可隐藏所有 RWoM 能力，或创建最多 6 套自定义配置方案（例如战斗、治疗、辅助）。按住 Shift 并点击该按钮可在不打开菜单的情况下快速循环切换方案。配置方案会自动匹配法术的所有升级阶位，并随存档永久保存。</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>让高等级法师与混合职业的指令栏保持整洁。\n\n配置方案（Loadouts）：点击技能栏按钮可隐藏所有 RWoM 能力，或创建最多 6 套自定义方案（如战斗、治疗、内政）。按住 Shift 点击按钮即可快速循环切换。图标角标清晰区分 [AUTO]（自动施法）与 [AURA]（持续光环开关）。\n\n快捷键与图标风格：在「模组设置 -&gt; 快捷键」中可自由绑定技能槽 1–10、以太流向图层（F7 局部地图 / F8 星球总览）、魔导书、殖民地图谱与方案切换；在「模组设置 -&gt; 显示」中可随时切换新版（原版+RWoM）或经典旧版技能图标。完全兼容 Perspective Shift 玩家化身模式。</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>交互式配置方案状态</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>{0} 的当前模式：{1}（已保存 {2} 套方案）</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>已隐藏所有 RWoM 能力</TM_WikiSim_Bar_Hidden>
@@ -154,7 +154,7 @@
   <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>职业成长与学派体系</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>血肉演化（亡灵仆从）</TM_WikiMech_FleshDev_Title>
-  <TM_WikiMech_FleshDev_Body>被唤起的亡灵可通过血肉演化不断进化，解锁吞噬能力以及专属的战斗/劳作特性。\n\n每名亡灵仆从默认关闭自动装备武器，以免擅自拿取殖民地装备；如需启用，可在其指令栏中开启自动装备开关。</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_FleshDev_Body>被唤起的亡灵可通过血肉演化不断进化，解锁吞噬能力以及专属的战斗/劳作特性。\n\n自动吞噬与贵重遗体保护：开启亡灵仆从的「自动吞噬」（或使用死灵法师/巫妖的主控开关一键启停全体仆从），即可自动清理阵亡敌军遗体——完全支持 HAR 外星种族遗体。保持开启「保护贵重遗体」可防止仆从吞噬殖民者、珍稀战利品野兽或已标记遗体。\n\n自动装备武器默认关闭，避免亡灵擅自拿取殖民地武器。</TM_WikiMech_FleshDev_Body>
   <TM_WikiMech_ColonyAtlas_Title>殖民地图谱、知识之树与发展笔记</TM_WikiMech_ColonyAtlas_Title>
   <TM_WikiMech_ColonyAtlas_Body>殖民地图谱（底部「图谱」标签页）是一张共享的被动成长网络，可永久强化殖民地中的所有殖民者。\n\n知识之树：通过「知识之树」研究解锁。生长周期约 30 天（与橡树相同），砍伐后产出知识之木——一种蕴含共鸣魔力的硬木，既可用于抄写，也可制作精致的奥术家具、雕塑、墙体与门。\n\n发展笔记：可在抄写台使用知识之木与原魔晶制作（单份或 4 份批量配方），也可作为任务奖励获得。直接在图谱标签页中消耗发展笔记，即可解锁相连节点，拓展经济、战斗、奥术与生存加成。</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>在法师与战士周围显示职业光环</TM_ShowClassAura>
@@ -162,4 +162,46 @@
   <TM_OpenModGuide>职业与魔法指南（百科全书）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>打开《边缘魔法》交互式百科指南，查看所有职业、法术、战技、召唤物、魔像与机制说明。</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>职业法术与技能（{0}）— 点击任意技能查看等级与预览</TM_WikiClassAbilityRoster>
+
+  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
+  <TM_WikiFilter_Aether>以太</TM_WikiFilter_Aether>
+  <TM_WikiMechCat_Aether>以太与地脉</TM_WikiMechCat_Aether>
+  <TM_WikiSim_DisabledShort>已禁用</TM_WikiSim_DisabledShort>
+  <TM_WikiMech_AetherFlow_Title>以太流向、地脉与元素杂质</TM_WikiMech_AetherFlow_Title>
+  <TM_WikiMech_AetherFlow_Body>「以太流向」在世界星球与每张局部地图上实时模拟环境魔力密度、风向驱动的地脉洋流以及元素杂质（可在模组设置中随时完整开关）。\n\n密度区间：常态环境密度约为 100%。施放法术会抽吸施法者所在格与相邻格的以太——密集轰炸会造成魔力枯竭（&lt;35%，回蓝减缓且法术削弱），促使法师顺着新鲜地脉走位。露天自然气流交汇会形成魔力涌流（140–200%，回蓝加快且法术增幅）；而人工压缩达到 &gt;=215% 时会引发奥术过载（产生剧痛与紊乱，可通过魔像师符文或泄压阀缓解）。\n\n五种以太状态：洋流可携带仙灵恩泽（净化死灵瘴气与虚空迷雾）、狂野以太（混乱增幅）、死灵瘴气（强化死灵与亡灵、侵蚀生者）以及虚空迷雾（包括异象巨石周边的虚空渗漏）。按 F7（地图）或 F8（星球）可查看实时流向并切换 [CB] 色盲友好配色。</TM_WikiMech_AetherFlow_Body>
+  <TM_WikiSim_Aether_Title>交互式以太密度与杂质模拟器</TM_WikiSim_Aether_Title>
+  <TM_WikiSim_Aether_LivePawn>{0} 脚下实时格：{1}% 密度</TM_WikiSim_Aether_LivePawn>
+  <TM_WikiSim_Aether_Density>模拟单格以太密度：{0}%</TM_WikiSim_Aether_Density>
+  <TM_WikiSim_Aether_ZoneStarved>魔力枯竭 (&lt;35%)</TM_WikiSim_Aether_ZoneStarved>
+  <TM_WikiSim_Aether_ZoneNormal>均衡流向 (35–139%)</TM_WikiSim_Aether_ZoneNormal>
+  <TM_WikiSim_Aether_ZoneSurge>魔力涌流 (140–214%)</TM_WikiSim_Aether_ZoneSurge>
+  <TM_WikiSim_Aether_ZoneOverload>奥术过载 (215%+)</TM_WikiSim_Aether_ZoneOverload>
+  <TM_WikiSim_Aether_ZoneBar>{0} · 魔力回复 ~{1}%</TM_WikiSim_Aether_ZoneBar>
+  <TM_WikiSim_Aether_ImpBtn>元素杂质：{0}</TM_WikiSim_Aether_ImpBtn>
+  <TM_WikiSim_Aether_Imp_Pure>纯净以太</TM_WikiSim_Aether_Imp_Pure>
+  <TM_WikiSim_Aether_Imp_Anima>仙灵恩泽</TM_WikiSim_Aether_Imp_Anima>
+  <TM_WikiSim_Aether_Imp_Wild>狂野以太</TM_WikiSim_Aether_Imp_Wild>
+  <TM_WikiSim_Aether_Imp_Necrotic>死灵瘴气</TM_WikiSim_Aether_Imp_Necrotic>
+  <TM_WikiSim_Aether_Imp_Void>虚空迷雾</TM_WikiSim_Aether_Imp_Void>
+  <TM_WikiSim_Aether_ImpDesc_Pure>纯净稳定的基准地脉魔流，无任何污染或负面副作用。</TM_WikiSim_Aether_ImpDesc_Pure>
+  <TM_WikiSim_Aether_ImpDesc_Anima>自然生命共鸣：主动中和死灵瘴气与虚空迷雾，安抚周围施法者。</TM_WikiSim_Aether_ImpDesc_Anima>
+  <TM_WikiSim_Aether_ImpDesc_Wild>躁动的奥术涡流：显著提升法术波动与不稳定爆发。</TM_WikiSim_Aether_ImpDesc_Wild>
+  <TM_WikiSim_Aether_ImpDesc_Necrotic>源自尸骸与枯萎的死亡瘴气：强化死灵法术与亡灵，但令生者疲惫。</TM_WikiSim_Aether_ImpDesc_Necrotic>
+  <TM_WikiSim_Aether_ImpDesc_Void>深渊虚空渗漏（如异象巨石周边）：侵蚀心智并驱动反魔法虚空装备。</TM_WikiSim_Aether_ImpDesc_Void>
+  <TM_WikiMech_AetherEng_Title>以太建筑学、泵网、坩埚与反魔法装备</TM_WikiMech_AetherEng_Title>
+  <TM_WikiMech_AetherEng_Body>引导、储存并武装环境以太，让法师与无魔力殖民者都能掌控战场。\n\n被动建筑学（奥术建造与魔力储存）：无需电力即可塑形室内气流——导魔墙、隔魔墙、滤魔墙（剥离杂质）、以太格栅、奥术风道、知识之木/魔晶/奥金共鸣雕塑与以太蓄魔池。\n\n电力以太网（以太工程学）：选择性以太泵通过以太导管向以太排放口输送指定精华（待机仅耗 10% 电力，支持自定义启停密度阈值）。以太星盘可提前 72 小时预测全球魔潮；以太结晶器凝练 5 种魔力水晶与迫击炮弹；魔力坩埚可将原魔晶转化为环境魔力，支持目标密度上限、燃料冻结待机与仅在工匠制作时供能的生态模式。\n\n非施法者反制武装：模块化以太腰带、非致命死灵/虚空以太沉默手雷（敌军 AI 也会战术投掷！）、野战以太抑制器与以太电弧炮塔。</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_ArcaneProsthetics_Title>奥术义体、魔像师符文与水晶超频</TM_WikiMech_ArcaneProsthetics_Title>
+  <TM_WikiMech_ArcaneProsthetics_Body>以符文仿生义体与魔像师共鸣全面强化殖民者。\n\n奥术与君权植入体：通过「奥术义体」与「君权植入体」研究解锁（安装 Jewelry 珠宝模组时支持钻石/红宝石/蓝宝石 1:1 替代制作）。使用次级或高级奥术植入器可零手术创伤地安装机械臂、疾行腿、魔眼、脊柱与强化内脏。\n\n魔像师符文与共鸣：仅习得「符文刻印」的魔像师可执行刻印手术（消耗 100 原魔晶 + 1 魔力药水获得 +20/+24/+28/+32% 部位效率；仅需 40 原魔晶 + 1 魔力药水即可原地升级旧符文阶位）。在奥术义体上刻印符文会唤醒「奥术义体共鸣」——额外提升部位效率、法术威力、冷却缩减并大幅减轻奥术过载疼痛。\n\n7 天水晶超频：将纯净魔力水晶直接用于已安装的奥术义体，可在 7 天内将其品质加成与属性偏移提升 +25%。</TM_WikiMech_ArcaneProsthetics_Body>
+  <TM_WikiSim_Implant_Title>交互式协同计算器：奥术义体 + 符文 + 水晶超频</TM_WikiSim_Implant_Title>
+  <TM_WikiSim_Implant_Tier_Runic>I 阶：符文义体</TM_WikiSim_Implant_Tier_Runic>
+  <TM_WikiSim_Implant_Tier_Aether>II 阶：以太义体</TM_WikiSim_Implant_Tier_Aether>
+  <TM_WikiSim_Implant_Tier_Sovereign>III 阶：君权义体</TM_WikiSim_Implant_Tier_Sovereign>
+  <TM_WikiSim_Implant_RuneNone>符文：无</TM_WikiSim_Implant_RuneNone>
+  <TM_WikiSim_Implant_RuneRank>魔像师符文 {0}</TM_WikiSim_Implant_RuneRank>
+  <TM_WikiSim_Implant_CrystalBtn>7天水晶：{0}</TM_WikiSim_Implant_CrystalBtn>
+  <TM_WikiSim_Implant_Summary>预计部位效率：{0}% · 法术共鸣增幅：+{1}% · 过载疼痛护盾</TM_WikiSim_Implant_Summary>
+  <TM_WikiSim_Implant_CostLine>刻印消耗：{0} 魔晶 · 原地升级符文：{1} 魔晶 · 水晶超频：{2} 天</TM_WikiSim_Implant_CostLine>
+  <TM_WikiMech_VfxReactions_Title>元素反应与 GPU 着色器特效档位</TM_WikiMech_VfxReactions_Title>
+  <TM_WikiMech_VfxReactions_Body>组合不同元素学派触发战术连携，并自由切换 RimWorld 1.7 Waylith GPU 法术着色器档位。\n\n5 大元素反应：融解（火焰 + 冰霜：热冲击与破甲易伤）、传导（雷电 + 冰霜/降雨：潮湿冻结目标间的连锁电击）、蚀日（神圣/光明 + 暗影：光暗坍缩爆破）、绯红碎裂（鲜血 + 冰霜：冰血爆裂与流血增幅）以及野火（自然/德鲁伊 + 火焰：蔓延的荆棘烈焰）。\n\n3 档 GPU 视觉特效：可在首次启动提示或「模组设置 -&gt; 显示」中选择经典（轻量传统粒子）、增强（均衡着色器）或极致（完整空间扭曲、闪电电弧、冲击波与天气着色器）。</TM_WikiMech_VfxReactions_Body>
+  <TM_WikiMech_Progression_RespecAndPlan>技能洗点（Respec）与预先加点规划器（Plan SP）：在任意角色的魔导书中点击「重置」即可退还并重新分配技能点；开启「规划 SP」可提前排好未来升级路线，角色升级时将按计划自动加点，不再弹出烦人的加点提示。</TM_WikiMech_Progression_RespecAndPlan>
 </LanguageData>

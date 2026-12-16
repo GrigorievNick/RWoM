@@ -42,6 +42,11 @@ namespace TorannMagic
             private float simLastMult = 1f;
             private bool simManaAllergy = true;
             private int simVatDays = 10;
+            private float simAetherDensity = 135f;
+            private int simAetherImpurity = 0;
+            private int simImplantTier = 1;
+            private int simRuneRank = 4;
+            private bool simCrystalOvercharge = true;
 
             internal void NavigateTo(WikiSection nextSection, string targetId, bool pushHistory = true)
             {
@@ -155,7 +160,7 @@ namespace TorannMagic
                     case WikiSection.Spells: return new[] { "All", "Learned", "Scrolls", "Novice", "Odyssey" };
                     case WikiSection.Martial: return new[] { "All", "Learned", "Stamina", "Passive" };
                     case WikiSection.Bestiary: return new[] { "All", "Golems", "Summons", "Hostile" };
-                    case WikiSection.Mechanics: return new[] { "All", "Core", "Crafting", "Odyssey", "DLC", "Interactive" };
+                    case WikiSection.Mechanics: return new[] { "All", "Core", "Aether", "Crafting", "Odyssey", "DLC", "Interactive" };
                     default: return new[] { "All" };
                 }
             }
@@ -1021,6 +1026,142 @@ namespace TorannMagic
                         Text.Font = GameFont.Small;
                         if (Pawn != null && Widgets.ButtonText(new Rect(inner.x, inner.y + 42f, 230f, 24f), "TM_WikiOpenLoadouts".Translate()))
                             Find.WindowStack.Add(new Window_AbilityBarLoadouts(Pawn));
+                    });
+                }
+                else if (widgetId == "aether_flow")
+                {
+                    addBlock(154f, r =>
+                    {
+                        Widgets.DrawBoxSolid(r, new Color(0.09f, 0.13f, 0.19f, 0.92f));
+                        Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 2f), Utils.TMIsekaiUI.Corner);
+                        var inner = r.ContractedBy(10f);
+                        float y = inner.y;
+
+                        bool aetherOn = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = Utils.TMIsekaiUI.LabelGold;
+                        Widgets.Label(new Rect(inner.x, y, inner.width * 0.55f, 18f), "TM_WikiSim_Aether_Title".Translate());
+                        Text.Anchor = TextAnchor.UpperRight;
+                        if (aetherOn && Pawn != null && Pawn.Spawned && Pawn.Map != null)
+                        {
+                            var flow = Pawn.Map.GetComponent<AetherFlow.MapComponent_AetherFlow>();
+                            if (flow != null)
+                            {
+                                var sample = flow.SampleCell(Pawn.Position);
+                                GUI.color = new Color(0.58f, 0.90f, 1.0f);
+                                Widgets.Label(new Rect(inner.x + inner.width * 0.45f, y, inner.width * 0.55f, 18f),
+                                    "TM_WikiSim_Aether_LivePawn".Translate(Pawn.LabelShortCap, Mathf.RoundToInt(sample.Density * 100f)));
+                            }
+                        }
+                        else
+                        {
+                            GUI.color = aetherOn ? new Color(0.55f, 0.92f, 0.60f) : TextGray;
+                            Widgets.Label(new Rect(inner.x + inner.width * 0.45f, y, inner.width * 0.55f, 18f),
+                                "TM_WikiSim_HardHeal_Setting".Translate((aetherOn ? "TM_WikiSim_Enabled" : "TM_WikiSim_DisabledShort").Translate()));
+                        }
+                        Text.Anchor = TextAnchor.UpperLeft;
+                        GUI.color = Color.white;
+                        y += 22f;
+
+                        int densityPct = Mathf.RoundToInt(simAetherDensity);
+                        Widgets.Label(new Rect(inner.x, y, 210f, 20f), "TM_WikiSim_Aether_Density".Translate(densityPct));
+                        simAetherDensity = Widgets.HorizontalSlider(new Rect(inner.x + 214f, y + 2f, inner.width - 214f, 18f), simAetherDensity, 0f, 260f, true, null, null, null, 5f);
+                        y += 24f;
+
+                        string zoneKey = densityPct < 35 ? "TM_WikiSim_Aether_ZoneStarved"
+                            : densityPct < 140 ? "TM_WikiSim_Aether_ZoneNormal"
+                            : densityPct < 215 ? "TM_WikiSim_Aether_ZoneSurge"
+                            : "TM_WikiSim_Aether_ZoneOverload";
+                        Color barColor = densityPct < 35 ? new Color(0.35f, 0.42f, 0.58f)
+                            : densityPct < 140 ? new Color(0.20f, 0.58f, 0.78f)
+                            : densityPct < 215 ? new Color(0.24f, 0.72f, 0.48f)
+                            : new Color(0.86f, 0.30f, 0.24f);
+                        float regenMult = densityPct < 100
+                            ? Mathf.Lerp(0.30f, 1.00f, densityPct / 100f)
+                            : Mathf.Lerp(1.00f, 1.85f, Mathf.Clamp01((densityPct - 100f) / 115f));
+
+                        var barRect = new Rect(inner.x, y, inner.width, 22f);
+                        Widgets.DrawBoxSolid(barRect, new Color(0.14f, 0.14f, 0.18f));
+                        Widgets.DrawBoxSolid(new Rect(barRect.x, barRect.y, barRect.width * Mathf.Clamp01(simAetherDensity / 260f), barRect.height), barColor);
+                        Text.Anchor = TextAnchor.MiddleCenter;
+                        Widgets.Label(barRect, "TM_WikiSim_Aether_ZoneBar".Translate(zoneKey.Translate(), Mathf.RoundToInt(regenMult * 100f)));
+                        Text.Anchor = TextAnchor.UpperLeft;
+                        y += 28f;
+
+                        string[] impKeys = { "Pure", "Anima", "Wild", "Necrotic", "Void" };
+                        simAetherImpurity = Mathf.Clamp(simAetherImpurity, 0, impKeys.Length - 1);
+                        string impName = ("TM_WikiSim_Aether_Imp_" + impKeys[simAetherImpurity]).Translate();
+                        Text.Font = GameFont.Small;
+                        if (Widgets.ButtonText(new Rect(inner.x, y, 250f, 24f), "TM_WikiSim_Aether_ImpBtn".Translate(impName)))
+                        {
+                            simAetherImpurity = (simAetherImpurity + 1) % impKeys.Length;
+                        }
+                        y += 28f;
+
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = new Color(0.84f, 0.90f, 0.96f);
+                        Widgets.Label(new Rect(inner.x, y, inner.width, 28f),
+                            ("TM_WikiSim_Aether_ImpDesc_" + impKeys[simAetherImpurity]).Translate());
+                        GUI.color = Color.white;
+                        Text.Font = GameFont.Small;
+                    });
+                }
+                else if (widgetId == "arcane_prosthetics")
+                {
+                    addBlock(136f, r =>
+                    {
+                        Widgets.DrawBoxSolid(r, new Color(0.09f, 0.13f, 0.19f, 0.92f));
+                        Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 2f), Utils.TMIsekaiUI.Corner);
+                        var inner = r.ContractedBy(10f);
+                        float y = inner.y;
+
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = Utils.TMIsekaiUI.LabelGold;
+                        Widgets.Label(new Rect(inner.x, y, inner.width, 18f), "TM_WikiSim_Implant_Title".Translate());
+                        GUI.color = Color.white;
+                        y += 22f;
+
+                        string[] tierNames = { "Runic", "Aether", "Sovereign" };
+                        int[] tierBaseEff = { 115, 125, 140 };
+                        int[] tierBaseDmg = { 4, 8, 12 };
+                        simImplantTier = Mathf.Clamp(simImplantTier, 0, 2);
+                        simRuneRank = Mathf.Clamp(simRuneRank, 0, 4);
+
+                        Text.Font = GameFont.Small;
+                        float bw = (inner.width - 12f) / 3f;
+                        string tierLabel = ("TM_WikiSim_Implant_Tier_" + tierNames[simImplantTier]).Translate();
+                        if (Widgets.ButtonText(new Rect(inner.x, y, bw, 26f), tierLabel))
+                            simImplantTier = (simImplantTier + 1) % 3;
+
+                        string runeText = simRuneRank == 0
+                            ? "TM_WikiSim_Implant_RuneNone".Translate().ToString()
+                            : "TM_WikiSim_Implant_RuneRank".Translate(simRuneRank == 1 ? "I" : simRuneRank == 2 ? "II" : simRuneRank == 3 ? "III" : "IV").ToString();
+                        if (Widgets.ButtonText(new Rect(inner.x + bw + 6f, y, bw, 26f), runeText))
+                            simRuneRank = (simRuneRank + 1) % 5;
+
+                        string crystalText = "TM_WikiSim_Implant_CrystalBtn".Translate((simCrystalOvercharge ? "TM_WikiYes" : "TM_WikiNo").Translate());
+                        if (Widgets.ButtonText(new Rect(inner.x + (bw + 6f) * 2f, y, bw, 26f), crystalText))
+                            simCrystalOvercharge = !simCrystalOvercharge;
+                        y += 32f;
+
+                        int runeEff = simRuneRank == 0 ? 0 : (16 + simRuneRank * 4); // 20, 24, 28, 32
+                        int resonanceEff = simRuneRank == 0 ? 0 : (4 + simRuneRank * 3); // +7..+16% arcane implant resonance
+                        int crystalEff = simCrystalOvercharge ? 10 : 0;
+                        int totalEff = tierBaseEff[simImplantTier] + runeEff + resonanceEff + crystalEff;
+
+                        float spellBonus = tierBaseDmg[simImplantTier] * (simCrystalOvercharge ? 1.25f : 1.0f) + (simRuneRank > 0 ? (2f + simRuneRank) : 0f);
+                        int magicyteCost = simRuneRank == 0 ? 0 : 100;
+
+                        Text.Font = GameFont.Tiny;
+                        GUI.color = new Color(0.65f, 0.94f, 0.74f);
+                        Widgets.Label(new Rect(inner.x, y, inner.width, 22f),
+                            "TM_WikiSim_Implant_Summary".Translate(totalEff, Mathf.RoundToInt(spellBonus)));
+                        y += 22f;
+                        GUI.color = new Color(0.84f, 0.90f, 0.96f);
+                        Widgets.Label(new Rect(inner.x, y, inner.width, 22f),
+                            "TM_WikiSim_Implant_CostLine".Translate(magicyteCost, simRuneRank > 0 ? 40 : 0, simCrystalOvercharge ? 7 : 0));
+                        GUI.color = Color.white;
+                        Text.Font = GameFont.Small;
                     });
                 }
             }

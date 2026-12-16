@@ -28,6 +28,13 @@ namespace TorannMagic.Guidance
             new Guide("circle", new[] {"TM_MagicCircle"}, new[] {"TableMagicCircle"}),
             new Guide("portals", new[] {"TM_Portals"}, new[] {"TM_Portal"}),
             new Guide("golems", new[] {"TM_GolemCraftRD"}, new string[0]),
+            new Guide("aetherStorage", new[] {"TM_ManaStorage"}, new[] {"TM_AetherReservoir"}),
+            new Guide("aetherEngineering", new[] {"TM_AetherEngineering"}, new[] {
+                "TM_AetherPump", "TM_AetherOutlet", "TM_AetherAstrolabe", "TM_AetherCrystallizer",
+                "TM_ManaCrucible", "TM_AetherFieldSuppressor", "TM_AetherArcTurret"
+            }),
+            new Guide("arcaneProsthetics", new[] {"TM_ArcaneProstheticsRD"}, new[] {"TM_ArcaneImplanter_Lesser", "TM_RunicMageArm", "TM_RunicStriderLeg", "TM_ArcaneOculus"}),
+            new Guide("sovereignImplants", new[] {"TM_SovereignImplantsRD"}, new[] {"TM_ArcaneImplanter", "TM_SovereignMageArm", "TM_SovereignStriderLeg", "TM_SovereignOculus", "TM_LeylineHeart"}),
             new Guide("refining", new[] {"TM_MagofuelRefining"}, new[] {"TM_MagofuelReservoir", "TM_ManaSiphon"}, true),
             new Guide("network", new[] {"TM_MagofuelRefining", "Electricity"}, new[] {"TM_ManaBeacon", "TM_MagofuelReservoir", "TM_MagofuelGenerator"}, true),
             new Guide("smallThruster", new[] {"TM_MagofuelRefining", "BasicGravtech"}, new[] {"TM_SmallMagicalThruster"}, true),
@@ -38,8 +45,15 @@ namespace TorannMagic.Guidance
             new Guide("dome", new[] {"TM_GrandAtmosphereDomes"}, new[] {"TM_GrandAtmosphereDome"}, true)
         };
 
+        private static bool IsAetherGuideEnabled(string key)
+        {
+            if (key != "aetherStorage" && key != "aetherEngineering")
+                return true;
+            return ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+        }
+
         public static IEnumerable<string> Unlocked(Func<string, bool> researched, bool odyssey, bool vge)
-            => guides.Where(g => (!g.odyssey || odyssey) && g.research.All(researched)
+            => guides.Where(g => (!g.odyssey || odyssey) && IsAetherGuideEnabled(g.key) && g.research.All(researched)
                 && (g.key != "gravtech" || !vge || researched("StandardGravtech"))).Select(g => g.key);
 
         private static string Description(Def def) => def == null ? null : def.LabelCap + "\n" + def.description;
@@ -70,6 +84,10 @@ namespace TorannMagic.Guidance
                 if (concept != null) paragraphs.Add(concept.HelpTextAdjusted);
             }
             if (key == "spaceSupport") paragraphs.Add("TM_OxygenModeDesc".Translate());
+            if ((key == "aetherStorage" || key == "aetherEngineering") && "TM_WikiMech_AetherEng_Body".CanTranslate())
+                paragraphs.Add("TM_WikiMech_AetherEng_Body".Translate());
+            if ((key == "arcaneProsthetics" || key == "sovereignImplants") && "TM_WikiMech_ArcaneProsthetics_Body".CanTranslate())
+                paragraphs.Add("TM_WikiMech_ArcaneProsthetics_Body".Translate());
             paragraphs.Add("TM_GuideReread".Translate());
             return string.Join("\n\n", paragraphs.Where(text => !string.IsNullOrEmpty(text)));
         }
@@ -77,6 +95,11 @@ namespace TorannMagic.Guidance
         public static string DeviceBody(ThingWithComps device)
         {
             var paragraphs = new List<string> { Description(device.def) };
+            if (guides.Any(g => (g.key == "aetherStorage" || g.key == "aetherEngineering") && g.devices.Contains(device.def.defName))
+                && "TM_WikiMech_AetherEng_Body".CanTranslate())
+            {
+                paragraphs.Add("TM_WikiMech_AetherEng_Body".Translate());
+            }
             if (guides.Any(g => g.odyssey && g.devices.Contains(device.def.defName)))
             {
                 paragraphs.Add("TM_GuideNetwork".Translate());

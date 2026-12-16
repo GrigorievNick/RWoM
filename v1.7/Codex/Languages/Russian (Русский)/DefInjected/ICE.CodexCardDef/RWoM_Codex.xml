@@ -5,7 +5,7 @@
   <RWoM_Codex_Overview.points.0.text>Откройте Гримуар любого мага или бойца, чтобы прокачивать умения, читать интерактивную Вики и повышать стадии.</RWoM_Codex_Overview.points.0.text>
   <RWoM_Codex_Overview.points.1.text>Магические классы расходуют Ману, боевые — Выносливость (а также особые ресурсы: Ци, Ненависть, Травы и др.).</RWoM_Codex_Overview.points.1.text>
   <RWoM_Codex_Overview.points.2.text>У призванных колонистов горит мягкая классовая аура; у врагов и нейтралов она видна постоянно.</RWoM_Codex_Overview.points.2.text>
-  <RWoM_Codex_Overview.tip>В настройках мода можно в любой момент переключать Beta-прогрессию, классовые ауры и отображение панели умений.</RWoM_Codex_Overview.tip>
+  <RWoM_Codex_Overview.tip>В настройках мода и Гримуаре доступны Beta-прогрессия, потоки эфира (F7/F8), 3 уровня GPU-шейдеров, классические иконки, сброс и планировщик очков (Respec / Plan SP).</RWoM_Codex_Overview.tip>
 
   <RWoM_Codex_Awakening.label>Пробуждение мага или бойца</RWoM_Codex_Awakening.label>
   <RWoM_Codex_Awakening.text>Пешки с магическим или боевым даром могут пробудить полноценный класс с помощью тома или обучения.</RWoM_Codex_Awakening.text>
@@ -61,4 +61,18 @@
   <RWoM_Codex_ColonyAtlas.label>Атлас колонии и Дерево знаний</RWoM_Codex_ColonyAtlas.label>
   <RWoM_Codex_ColonyAtlas.text>Атлас колонии (вкладка «Атлас» внизу экрана) — общая пассивная сеть развития, навсегда усиливающая всех поселенцев колонии.</RWoM_Codex_ColonyAtlas.text>
   <RWoM_Codex_ColonyAtlas.tip>Откройте вкладку «Атлас» на нижней панели, чтобы выбрать маршрут по ветвям экономики, боя, магии и выживания.</RWoM_Codex_ColonyAtlas.tip>
+
+  <RWoM_Codex_AetherFlow.label>Потоки эфира, помпы и антимагия</RWoM_Codex_AetherFlow.label>
+  <RWoM_Codex_AetherFlow.text>Фоновый эфир течёт по планете (F8) и локальным картам (F7), меняясь с ветром и перенося 5 состояний: Чистый эфир, Благодать Анимы, Дикий эфир, Некро-миазмы и Пустотную дымку.</RWoM_Codex_AetherFlow.text>
+  <RWoM_Codex_AetherFlow.points.0.text>Пассивная архитектура (проводящие, блокирующие и фильтрующие стены, решётки, воздуховоды и резервуары) направляет и накапливает ману без электричества.</RWoM_Codex_AetherFlow.points.0.text>
+  <RWoM_Codex_AetherFlow.points.1.text>Эфирная инженерия перекачивает выбранные эссенции селективными помпами, трубами и клапанами, прогнозирует бури астролябией за 72 ч, создаёт кристаллы и питает комнаты Тигелем маны с порогами плотности и Эко-режимом.</RWoM_Codex_AetherFlow.points.1.text>
+  <RWoM_Codex_AetherFlow.points.2.text>Арсенал для немагов: Модульный эфирный пояс, нелетальные некро/пустотные гранаты эфирной немоты, Полевой подавитель эфира и Эфирная дуговая турель.</RWoM_Codex_AetherFlow.points.2.text>
+  <RWoM_Codex_AetherFlow.tip>Нажмите F7 на карте или F8 на глобусе мира для просмотра течений эфира и переключения режима для дальтоников [CB].</RWoM_Codex_AetherFlow.tip>
+
+  <RWoM_Codex_ArcaneImplants.label>Магические протезы, руны и разгон кристаллом</RWoM_Codex_ArcaneImplants.label>
+  <RWoM_Codex_ArcaneImplants.text>Создавайте рунную, эфирную и суверенную бионику, гравируйте её рунами Големансера и разгоняйте импланты на 7 дней Чистыми кристаллами маны.</RWoM_Codex_ArcaneImplants.text>
+  <RWoM_Codex_ArcaneImplants.points.0.text>Малый и Великий магические имплантаторы устанавливают протезы конечностей, окулусы, позвоночники и органы без хирургической травмы.</RWoM_Codex_ArcaneImplants.points.0.text>
+  <RWoM_Codex_ArcaneImplants.points.1.text>Вырезание рун Големансером (100 магицита; улучшение существующей руны — 40 магицита) пробуждает Резонанс импланта (+эффективность, +сила чар, -КД и защита от боли при перегрузке эфиром).</RWoM_Codex_ArcaneImplants.points.1.text>
+  <RWoM_Codex_ArcaneImplants.points.2.text>Примените Чистый кристалл маны на любой установленный магический имплант, чтобы на 7 дней повысить его качество и бонусы на +25%.</RWoM_Codex_ArcaneImplants.points.2.text>
+  <RWoM_Codex_ArcaneImplants.tip>При активном моде Jewelry алмазы, рубины и сапфиры подходят 1:1 для крафта магических протезов.</RWoM_Codex_ArcaneImplants.tip>
 </LanguageData>

@@ -117,7 +117,7 @@
   <TM_WikiSim_Allowed>利用可能</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>利用不可</TM_WikiSim_Blocked>
   <TM_WikiMech_AbilityBar_Title>アビリティバー＆ロードアウト</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>高レベルの魔術師や複合クラスのコマンドバーをすっきり整理できます。\n\n「アビリティバー」ボタンをクリックすると、すべてのRWoMアビリティを一括非表示にしたり、最大6種類のカスタムロードアウト（例: 戦闘用、治療用、内政用）を作成したりできます。Shiftキーを押しながらボタンをクリックすると、メニューを開かずにロードアウトを素早く切り替えられます。ロードアウトは呪文の強化段階を自動認識し、セーブデータに保存されます。</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>高レベルの魔術師や複合クラスのコマンドバーをすっきり整理できます。\n\nロードアウト: 「アビリティバー」ボタンで全RWoMスキルの一括非表示や、最大6種のカスタム構成（戦闘・治療・内政など）を作成可能。Shift＋クリックで即座に切り替えられます。アイコン角のバッジで [AUTO]（自動発動）と [AURA]（維持オーラ）を瞬時に判別できます。\n\nホットキー＆旧アイコン切替: 「Mod設定 -&gt; ホットキー」からスキルスロット1〜10、エーテル流オーバーレイ（F7マップ / F8惑星）、魔導書、コロニー・アトラス、ロードアウト切替を再設定可能。「表示」設定では新版アイコンとクラシック（旧版）アイコンを切り替えられます。Perspective Shiftのアバター操作にも対応。</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>現在のロードアウト状態</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>{0}の現在モード: {1}（保存済みロードアウト: {2}件）</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>全RWoMアビリティを非表示中</TM_WikiSim_Bar_Hidden>
@@ -129,7 +129,7 @@
   <TM_WikiSim_Vat_Result>必要な未加工マジサイト推定量: {0}個（1日4個消費、最大容量60＝満タン1回で15日稼働）。必要電力: 0 W。</TM_WikiSim_Vat_Result>
   <TM_WikiMech_Progression_Title>クラス進行と専門系統</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>肉体進化（アンデッドの従僕）</TM_WikiMech_FleshDev_Title>
-  <TM_WikiMech_FleshDev_Body>蘇生されたアンデッドは「肉体進化」を通じて成長し、「捕食」や特化した戦闘・労働特性を解放できます。\n\nアンデッド従僕の武器自動装備は初期状態でオフになっているため、コマンドバーで「自動装備」を有効にしない限りコロニーの武器を勝手に持ち出すことはありません。</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_FleshDev_Body>蘇生されたアンデッドは「肉体進化」を通じて成長し、「捕食」や特化した戦闘・労働特性を解放できます。\n\n自動捕食と貴重遺体の保護: アンデッドの「自動捕食」を有効にする（またはネクロマンサー／リッチの一括制御・停止ボタンを使う）と、倒れた敵襲者の遺体を自動回収して捕食します（HAR異種族の遺体にも完全対応）。「貴重な遺体を保護」をオンにしておけば、入植者や希少な獲物、指定済み遺体を食べることはありません。\n\n武器の自動装備は初期状態でオフになっており、許可しない限りコロニーの装備を持ち出しません。</TM_WikiMech_FleshDev_Body>
   <TM_WikiMech_ColonyAtlas_Title>コロニー・アトラス、知識の樹、発展の手記</TM_WikiMech_ColonyAtlas_Title>
   <TM_WikiMech_ColonyAtlas_Body>「コロニー・アトラス」（画面下部のアトラスタブ）は、拠点全体のすべての入植者を恒久的に強化する共有パッシブ成長ツリーです。\n\n知識の樹: 「知識の樹」研究プロジェクトで解放されます。オークの木と同様に約30日で成長し、伐採すると「知識の木材」を収穫できます。知識の木材は魔力を帯びた堅木で、書写素材としても、洗練された魔導家具・彫刻・壁・扉の建材としても利用可能です。\n\n発展の手記: 書写台にて「知識の木材」と「未加工マジサイト」から作成（単体または4個まとめ製作レシピ）できるほか、クエスト報酬としても獲得できます。アトラスタブ内で発展の手記を消費し、内政・戦闘・秘術・生存ボーナスを備えた接続ノードを次々と解放していきましょう。</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>魔術師と戦士の足元にクラスオーラを表示</TM_ShowClassAura>
@@ -137,4 +137,46 @@
   <TM_OpenModGuide>クラス＆魔法ガイド（魔導書百科事典）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>すべてのクラス、呪文、武術技、召喚生物、ゴーレム、およびシステム解説を網羅した「A RimWorld of Magic」対話型ガイドを開きます。</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>クラスの呪文・技能一覧（{0}）— クリックでランク詳細とプレビューを表示</TM_WikiClassAbilityRoster>
+
+  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
+  <TM_WikiFilter_Aether>エーテル</TM_WikiFilter_Aether>
+  <TM_WikiMechCat_Aether>エーテルと地脈</TM_WikiMechCat_Aether>
+  <TM_WikiSim_DisabledShort>無効</TM_WikiSim_DisabledShort>
+  <TM_WikiMech_AetherFlow_Title>エーテル流、地脈と属性不純物</TM_WikiMech_AetherFlow_Title>
+  <TM_WikiMech_AetherFlow_Body>「エーテル流」は惑星全体と各ローカルマップにおける環境マナ密度、風に乗る地脈の流れ、および属性不純物をシミュレートします（Mod設定でいつでも一括オン／オフ可能）。\n\n密度ゾーン: 通常の環境密度は約100%です。呪文を詠唱すると術者のマスと隣接タイルからマナを吸い上げるため、連射すると「マナ枯渇」（35%未満：回復低下・威力減衰）が発生し、新鮮な流れへの移動が重要になります。屋外の自然な気流収束は「マナ奔流」（140〜200%：回復加速・呪文強化）を生み、人工的な高圧縮（215%以上）は「秘術過負荷（Arcane Overload）」（痛みと不安定化。ゴーレマンサーのルーンや排気で軽減可能）を引き起こします。\n\n不純物エッセンス: 流れにはアニマの恩寵（死霊瘴気と虚空霞を浄化）、野生エーテル（混沌の増幅）、死霊瘴気（死霊術とアンデッドを強化し生者を消耗）、虚空霞（Anomalyモノリス周辺からの漏出を含む）が混ざります。F7（マップ）／F8（惑星）で可視化でき、[CB] 色覚サポート配色にも対応しています。</TM_WikiMech_AetherFlow_Body>
+  <TM_WikiSim_Aether_Title>エーテル密度＆不純物シミュレーター</TM_WikiSim_Aether_Title>
+  <TM_WikiSim_Aether_LivePawn>{0} の現在マス: 密度 {1}%</TM_WikiSim_Aether_LivePawn>
+  <TM_WikiSim_Aether_Density>シミュレート密度: {0}%</TM_WikiSim_Aether_Density>
+  <TM_WikiSim_Aether_ZoneStarved>マナ枯渇 (&lt;35%)</TM_WikiSim_Aether_ZoneStarved>
+  <TM_WikiSim_Aether_ZoneNormal>安定流 (35–139%)</TM_WikiSim_Aether_ZoneNormal>
+  <TM_WikiSim_Aether_ZoneSurge>マナ奔流 (140–214%)</TM_WikiSim_Aether_ZoneSurge>
+  <TM_WikiSim_Aether_ZoneOverload>秘術過負荷 (215%+)</TM_WikiSim_Aether_ZoneOverload>
+  <TM_WikiSim_Aether_ZoneBar>{0} ・ マナ回復 ~{1}%</TM_WikiSim_Aether_ZoneBar>
+  <TM_WikiSim_Aether_ImpBtn>エッセンス不純物: {0}</TM_WikiSim_Aether_ImpBtn>
+  <TM_WikiSim_Aether_Imp_Pure>純粋エーテル</TM_WikiSim_Aether_Imp_Pure>
+  <TM_WikiSim_Aether_Imp_Anima>アニマの恩寵</TM_WikiSim_Aether_Imp_Anima>
+  <TM_WikiSim_Aether_Imp_Wild>野生エーテル</TM_WikiSim_Aether_Imp_Wild>
+  <TM_WikiSim_Aether_Imp_Necrotic>死霊瘴気</TM_WikiSim_Aether_Imp_Necrotic>
+  <TM_WikiSim_Aether_Imp_Void>虚空霞</TM_WikiSim_Aether_Imp_Void>
+  <TM_WikiSim_Aether_ImpDesc_Pure>汚染や副作用のない清浄な基本地脈流です。</TM_WikiSim_Aether_ImpDesc_Pure>
+  <TM_WikiSim_Aether_ImpDesc_Anima>自然の生命共鳴。死霊瘴気と虚空霞を能動的に浄化し、周囲の術者を癒やします。</TM_WikiSim_Aether_ImpDesc_Anima>
+  <TM_WikiSim_Aether_ImpDesc_Wild>荒ぶる魔力の渦。呪文の変動性と突発的な放電を増幅します。</TM_WikiSim_Aether_ImpDesc_Wild>
+  <TM_WikiSim_Aether_ImpDesc_Necrotic>遺体や腐敗から漂う死の瘴気。死霊術とアンデッドを強化し、生者を疲弊させます。</TM_WikiSim_Aether_ImpDesc_Necrotic>
+  <TM_WikiSim_Aether_ImpDesc_Void>Anomalyモノリス等から滲み出る虚空の霧。精神を蝕み、対魔法虚空兵器の源となります。</TM_WikiSim_Aether_ImpDesc_Void>
+  <TM_WikiMech_AetherEng_Title>エーテル建築、ポンプ網、坩堝と対魔法装備</TM_WikiMech_AetherEng_Title>
+  <TM_WikiMech_AetherEng_Body>環境マナを制御・貯蔵・兵器化し、魔術師にも非魔術師にも戦術的な切り札を与えます。\n\nパッシブ建築（魔導建築＆マナ貯蔵）: 電力不要で気流を操る導魔壁、遮魔壁、濾過壁（不純物除去）、エーテル格子、魔導ダクト、知識の木材／マジサイト／アルカレウム彫刻、エーテル貯蔵槽。\n\n電力ネットワーク（エーテル工学）: 選択式エーテルポンプで指定エッセンスを導管から放出口へ送出（待機電力10%＋開始／停止しきい値設定対応）。エーテルアストロラーベは72時間先の奔流を予測し、結晶化装置は5種のマナ結晶と迫撃砲弾を生成。マナ坩堝はマジサイトを環境マナへ変換し、上限密度設定・燃料凍結待機・作業中のみ稼働するエコモードを備えています。\n\n非魔術師向け対魔法装備: モジュラー・エーテルベルト、敵魔術師を沈黙させる非致死性の死霊／虚空エーテル沈黙手榴弾（敵AIも戦術使用します）、野戦エーテル抑制機、エーテルアークタレット。</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_ArcaneProsthetics_Title>魔導義肢、ゴーレマンサーのルーンと結晶オーバーチャージ</TM_WikiMech_ArcaneProsthetics_Title>
+  <TM_WikiMech_ArcaneProsthetics_Body>ルーン義肢とゴーレマンサーの共鳴で入植者を強化します。\n\n魔導＆至高インプラント: 「魔導義肢」「至高インプラント」研究で解放（Jewelry導入時はダイヤモンド／ルビー／サファイアでの1:1宝石代用に対応）。下位／上位魔導インプランターを使えば手術外傷なしで義手・義足・魔眼・脊椎・内臓を装着できます。\n\nゴーレマンサーのルーン＆共鳴: ルーン刻印手術は「ルーン彫刻」を習得したゴーレマンサーのみ実行可能（未加工マジサイト100＋マナポーション1で部位効率+20/+24/+28/+32%。既存ルーンの上書き強化はマジサイト40＋マナポーション1）。魔導義肢に刻印すると「魔導義肢共鳴」が覚醒し、追加効率・呪文威力・クールダウン短縮・秘術過負荷の苦痛耐性を得ます。\n\n7日間結晶オーバーチャージ: 装着済みの魔導インプラントに「純粋マナ結晶」を使用すると、7日間ステータス補正と効率が+25%強化されます。</TM_WikiMech_ArcaneProsthetics_Body>
+  <TM_WikiSim_Implant_Title>シナジー計算機: 魔導義肢 + ルーン + 結晶強化</TM_WikiSim_Implant_Title>
+  <TM_WikiSim_Implant_Tier_Runic>第I階梯: ルーン</TM_WikiSim_Implant_Tier_Runic>
+  <TM_WikiSim_Implant_Tier_Aether>第II階梯: エーテル</TM_WikiSim_Implant_Tier_Aether>
+  <TM_WikiSim_Implant_Tier_Sovereign>第III階梯: 至高</TM_WikiSim_Implant_Tier_Sovereign>
+  <TM_WikiSim_Implant_RuneNone>ルーン: なし</TM_WikiSim_Implant_RuneNone>
+  <TM_WikiSim_Implant_RuneRank>ゴーレマンサールーン {0}</TM_WikiSim_Implant_RuneRank>
+  <TM_WikiSim_Implant_CrystalBtn>7日結晶: {0}</TM_WikiSim_Implant_CrystalBtn>
+  <TM_WikiSim_Implant_Summary>推定部位効率: {0}% ・ 呪文威力共鳴: +{1}% ・ 過負荷苦痛シールド</TM_WikiSim_Implant_Summary>
+  <TM_WikiSim_Implant_CostLine>新規刻印: マジサイト{0} ・ 上書き強化: マジサイト{1} ・ 結晶ブースト: {2}日間</TM_WikiSim_Implant_CostLine>
+  <TM_WikiMech_VfxReactions_Title>属性反応（エレメンタルコンボ）＆GPUシェーダー段階</TM_WikiMech_VfxReactions_Title>
+  <TM_WikiMech_VfxReactions_Body>属性魔法を掛け合わせて戦術コンボを発動し、RimWorld 1.7 Waylith GPUシェーダーの描画段階を調整できます。\n\n5つの属性反応: 融解（炎＋氷：熱衝撃と装甲脆弱化）、感電伝導（雷＋氷／雨：濡れた敵や凍結対象への連鎖電撃）、蝕（聖光＋影：光闇の爆縮）、紅蓮砕氷（血＋氷：凍血爆発と出血増幅）、野火（自然／ドルイド＋炎：燃え広がる茨の劫火）。\n\n3段階のGPUエフェクト品質: 初回起動ダイアログまたは「Mod設定 -&gt; 表示」にて、クラシック（軽量）、エンハンスド（標準シェーダー）、ウルトラ（空間歪曲・雷弧・衝撃波・天候シェーダー）を切り替えられます。</TM_WikiMech_VfxReactions_Body>
+  <TM_WikiMech_Progression_RespecAndPlan>スキルリセット（Respec）＆事前育成プランナー（Plan SP）: 魔導書の「リセット」ボタンで消費済みSPを払い戻して再振り分けでき、「SP計画」モードを使えば将来の強化順を事前予約できます。レベルアップ時に計画通り自動習得され、ポップアップで進行が止まりません。</TM_WikiMech_Progression_RespecAndPlan>
 </LanguageData>
