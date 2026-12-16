@@ -62,6 +62,7 @@
 	<inspectorTabs>
       <li>ITab_Bills</li>
       <li>TorannMagic.Golems.ITab_GolemWorkstation</li>
+      <li>TorannMagic.Golems.Extended.ITab_DormantGolemHealth</li>
     </inspectorTabs>
     <holdsRoof>false</holdsRoof>
     <staticSunShadowHeight>0</staticSunShadowHeight>
