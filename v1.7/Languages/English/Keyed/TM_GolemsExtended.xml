@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). See docs/golems/CHANGES.md. -->
+  <!-- Extended golem features (RimWorldOfMagic/Golems/Extended). -->
 
   <!-- Part 11: golem runes -->
   <TM_GolemRuneCarved>A {0} was carved on {1}'s {2}.</TM_GolemRuneCarved>
