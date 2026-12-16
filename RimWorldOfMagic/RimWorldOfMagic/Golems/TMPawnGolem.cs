@@ -469,11 +469,12 @@ namespace TorannMagic.Golems
         public override void DrawExtraSelectionOverlays()
         {
             base.DrawExtraSelectionOverlays();
-            if (pather.curPath != null)
+            // a half-woken golem can have no path tracker / job tracker yet
+            if (pather?.curPath != null)
             {
                 pather.curPath.DrawPath(this);
             }
-            jobs.DrawLinesBetweenTargets();            
+            jobs?.DrawLinesBetweenTargets();
         }
 
         public override IEnumerable<Gizmo> GetGizmos()
@@ -607,6 +608,7 @@ namespace TorannMagic.Golems
 
         public void SetGolemWorkPrioritiesAndSkills()
         {
+            Extended.GolemWorkFix.EnsureTableSize(this.workSettings);
             IEnumerable<WorkTypeDef> wtds = from def in DefDatabase<WorkTypeDef>.AllDefs
                                             where (true)
                                             select def;

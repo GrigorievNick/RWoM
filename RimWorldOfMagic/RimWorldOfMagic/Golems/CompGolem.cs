@@ -249,6 +249,7 @@ namespace TorannMagic.Golems
             Scribe_Values.Look<float>(ref this.minEnergyPctForAbilities, "minEnergyForAbilities", .2f);
             Scribe_Values.Look<float>(ref this.energyPctShouldAwaken, "energyPctShouldAwaken", 1f);
             Scribe_Deep.Look<Name>(ref this.golemName, "golemName");
+            Extended.GolemUpgradeFlag.Expose(this);
         }
 
         public bool AbilityActive => abilityTick <= abilityMaxTicks;
