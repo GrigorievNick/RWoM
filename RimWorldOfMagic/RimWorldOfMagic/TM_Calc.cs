@@ -1403,6 +1403,77 @@ namespace TorannMagic
             return pawnList.Count > 0 ? pawnList.RandomElement() : null;
         }
 
+        public static Pawn FindNearbyElixirPatient(Pawn caster, int radius, int elixirVerLevel)
+        {
+            if (caster?.Map?.mapPawns == null || caster.Faction == null)
+                return null;
+
+            IReadOnlyList<Pawn> mapPawns = caster.Map.mapPawns.AllPawnsSpawned;
+            List<Pawn> freshWounded = new List<Pawn>();
+            List<Pawn> secondaryPatients = new List<Pawn>();
+            bool allowAnimals = ModOptions.Settings.Instance != null && ModOptions.Settings.Instance.autocastAnimals;
+
+            for (int i = 0; i < mapPawns.Count; i++)
+            {
+                Pawn targetPawn = mapPawns[i];
+                if (targetPawn == null || targetPawn.Dead || targetPawn.Destroyed || targetPawn.Faction != caster.Faction)
+                    continue;
+                if (!targetPawn.RaceProps.Humanlike && !allowAnimals)
+                    continue;
+                if ((caster.Position - targetPawn.Position).LengthHorizontal > radius)
+                    continue;
+                if (TM_Calc.IsUndead(targetPawn) || targetPawn.health?.hediffSet == null)
+                    continue;
+                if (TorannMagicDefOf.TM_HerbalElixirHD != null && targetPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HerbalElixirHD))
+                    continue;
+
+                if (SumNaturalHealableInjurySeverity(targetPawn) >= 2f)
+                {
+                    freshWounded.Add(targetPawn);
+                    continue;
+                }
+
+                if (elixirVerLevel <= 0)
+                    continue;
+
+                bool needsSecondary = false;
+                if (elixirVerLevel >= 3 && SumPermanentInjurySeverity(targetPawn) > 0f)
+                {
+                    needsSecondary = true;
+                }
+                else
+                {
+                    List<Hediff> hds = targetPawn.health.hediffSet.hediffs;
+                    for (int j = 0; j < hds.Count; j++)
+                    {
+                        Hediff h = hds[j];
+                        if (h == null) continue;
+                        if (elixirVerLevel >= 1 && h.def == HediffDefOf.WoundInfection)
+                        {
+                            needsSecondary = true;
+                            break;
+                        }
+                        if (elixirVerLevel >= 2)
+                        {
+                            HediffComp_Immunizable imm = h.TryGetComp<HediffComp_Immunizable>();
+                            if (imm?.Props != null && imm.Props.severityPerDayNotImmune > 0f && !imm.FullyImmune)
+                            {
+                                needsSecondary = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                if (needsSecondary)
+                    secondaryPatients.Add(targetPawn);
+            }
+
+            if (freshWounded.Count > 0)
+                return freshWounded.RandomElement();
+            return secondaryPatients.Count > 0 ? secondaryPatients.RandomElement() : null;
+        }
+
         public static Pawn FindNearbyAfflictedPawn(Pawn pawn, int radius, List<string> validAfflictionDefnames)
         {
             IReadOnlyList<Pawn> mapPawns = pawn.Map.mapPawns.AllPawnsSpawned;

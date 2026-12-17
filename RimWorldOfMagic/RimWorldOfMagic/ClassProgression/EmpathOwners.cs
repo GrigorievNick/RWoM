@@ -13,11 +13,20 @@ namespace TorannMagic.ClassProgression
         {
             var ability = DefDatabase<TMAbilityDef>.GetNamedSilentFail(name);
             var spec = DefDatabase<TM_CustomPowerDef>.GetNamedSilentFail(name)?.customPower;
-            return ability != null && spec?.forMage == true && spec.abilityDefs?.Count == 1 && spec.abilityDefs[0] == ability
-                && DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Count(d => d.customPower?.abilityDefs?.Contains(ability) == true) == 1
-                && (skilled ? spec.skills?.Count == 3 && new[] { "_pwr", "_eff", "_ver" }.All(suffix => spec.skills.Count(s => s != null
-                    && s.label == name + suffix && s.levelMax == (name == "TM_Symbiosis" ? 3 : 5) && s.costToLevel == 1) == 1)
-                    : spec.skills == null || spec.skills.Count == 0);
+            if (ability == null || spec?.forMage != true || spec.abilityDefs?.Count != 1 || spec.abilityDefs[0] != ability)
+                return false;
+            if (DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Count(d => d.customPower?.abilityDefs?.Contains(ability) == true) != 1)
+                return false;
+            if (!skilled)
+                return spec.skills == null || spec.skills.Count == 0;
+            if (spec.skills?.Count != 3 || spec.skills.Any(s => s == null || string.IsNullOrEmpty(s.label) || s.levelMax <= 0 || s.costToLevel <= 0))
+                return false;
+            var canonicalLabels = spec.skills.Select(s => TMDefs.TM_CustomSkillLabels.Canonical(s.label)).ToList();
+            if (canonicalLabels.Distinct().Count() != 3)
+                return false;
+            bool anyStartsWithName = canonicalLabels.Any(l => l.StartsWith(name + "_", System.StringComparison.Ordinal));
+            return !anyStartsWithName
+                || new[] { "_pwr", "_eff", "_ver" }.All(suffix => canonicalLabels.Count(l => l == name + suffix) == 1);
         }
         public static List<MagicPower> Resolve(MagicData data)
         {

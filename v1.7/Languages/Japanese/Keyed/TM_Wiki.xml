@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_WikiTitle>魔導書百科事典</TM_WikiTitle>
   <TM_WikiSearch>検索:</TM_WikiSearch>
@@ -130,15 +130,17 @@
   <TM_WikiMech_Progression_Title>クラス進行と専門系統</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>肉体進化（アンデッドの従僕）</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>蘇生されたアンデッドは「肉体進化」を通じて成長し、「捕食」や特化した戦闘・労働特性を解放できます。\n\n自動捕食と貴重遺体の保護: アンデッドの「自動捕食」を有効にする（またはネクロマンサー／リッチの一括制御・停止ボタンを使う）と、倒れた敵襲者の遺体を自動回収して捕食します（HAR異種族の遺体にも完全対応）。「貴重な遺体を保護」をオンにしておけば、入植者や希少な獲物、指定済み遺体を食べることはありません。\n\n武器の自動装備は初期状態でオフになっており、許可しない限りコロニーの装備を持ち出しません。</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>コロニー・アトラス、知識の樹、発展の手記</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>「コロニー・アトラス」（画面下部のアトラスタブ）は、拠点全体のすべての入植者を恒久的に強化する共有パッシブ成長ツリーです。\n\n知識の樹: 「知識の樹」研究プロジェクトで解放されます。オークの木と同様に約30日で成長し、伐採すると「知識の木材」を収穫できます。知識の木材は魔力を帯びた堅木で、書写素材としても、洗練された魔導家具・彫刻・壁・扉の建材としても利用可能です。\n\n発展の手記: 書写台にて「知識の木材」と「未加工マジサイト」から作成（単体または4個まとめ製作レシピ）できるほか、クエスト報酬としても獲得できます。アトラスタブ内で発展の手記を消費し、内政・戦闘・秘術・生存ボーナスを備えた接続ノードを次々と解放していきましょう。</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>コロニーアトラス・コロニーの心臓・サブコア</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>コロニーアトラスは「コロニーの心臓」（マップに1基、解放ノード負荷に応じてエーテルまたはマギサイトを消費）と、8.9マス以内に建設する「アトラス・サブコア」（1基につき第3環以降のサブブランチ1系統を維持）によって稼働します。
+
+知識の樹: エーテル流ON時は本数が増えるほど周囲のマナ吸収が非線形に増加し、50%未満で減速・20%未満で成長停止します（OFF時はマップ上限5本）。
+
+聖典・印章・コアの欠片: 第1環は発展の記録、第2〜4環とLv.2以上の強化はエーテル聖典（記録2＋マギサイト150＋純粋マナ結晶または翡翠と金）を使用します。クエスト報酬の古代公理の断片10個で知識の印章1個を合成し、第2環の解放や強化上限（最大Lv.6）を引き上げられます。商人限定のコアの欠片を解析すると心臓安定化 I/II/III（消費 -20% / -40% / -60%）が解放されます。</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>魔術師と戦士の足元にクラスオーラを表示</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>魔法および武術クラスを持つポーンの足元に淡い色のオーラを描画します。プレイヤーの入植者は徴兵中のみ表示され、敵対および中立ポーンは常時表示されます。</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>クラス＆魔法ガイド（魔導書百科事典）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>すべてのクラス、呪文、武術技、召喚生物、ゴーレム、およびシステム解説を網羅した「A RimWorld of Magic」対話型ガイドを開きます。</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>クラスの呪文・技能一覧（{0}）— クリックでランク詳細とプレビューを表示</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>エーテル</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>エーテルと地脈</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>無効</TM_WikiSim_DisabledShort>

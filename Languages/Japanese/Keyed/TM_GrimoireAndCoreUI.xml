@@ -54,7 +54,7 @@
   <TM_ProgressionEnrollMageDesc>魔術師の道を歩み始め、グリモワールで基本呪文を2つ選択します。各クラスの専門系統は書物を通じて学びます。「魔法の素質」は「魔術師」の天職に置き換わります。</TM_ProgressionEnrollMageDesc>
   <TM_SleepingSpells>未解決の呪文</TM_SleepingSpells>
   <TM_SleepingSpellsDesc>現在のバージョンに定義が存在しない習得済み呪文です。自動詠唱ではスキップされ、呪文定義が復活すると再び使用可能になります。</TM_SleepingSpellsDesc>
-  <TM_ProgressionBookUnavailable>この書物は新クラス成長システム用であり、入門していないポーンは使用できません。</TM_ProgressionBookUnavailable>
+  <TM_ProgressionBookUnavailable>魔法の素質、または新クラス成長システムへの入門が必要です。</TM_ProgressionBookUnavailable>
   <TM_ProgressionStageLocked>この呪文はまだ到達していない成長段階によってロックされています。</TM_ProgressionStageLocked>
   <TM_ProgressionTrialDone>試練達成済み。</TM_ProgressionTrialDone>
   <TM_ProgressionTrialPending>試練未達成。</TM_ProgressionTrialPending>

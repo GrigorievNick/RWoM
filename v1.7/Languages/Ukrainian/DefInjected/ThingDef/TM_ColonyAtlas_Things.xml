@@ -1,13 +1,22 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>дерево знань</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Рідкісне давнє магічне дерево зі світлою сріблястою корою та сяйливою синьо-фіолетовою кроною. Росте з тією самою швидкістю, що й звичайний дуб (30 днів), а під час рубання дає Деревину Знань — основу для створення «Нотаток про розвиток».</TM_TreeOfKnowledge.description>
-
   <TM_KnowledgeWood.label>деревина знань</TM_KnowledgeWood.label>
-    <TM_KnowledgeWood.stuffProps.stuffAdjective>з деревини знань</TM_KnowledgeWood.stuffProps.stuffAdjective>
-<TM_KnowledgeWood.description>Світлі сріблясто-попелясті колоди Дерева Знань із м’якими фіолетово-синіми прожилками. Використовується на магічному друкарському верстаті разом із магіцитом для створення «Нотаток про розвиток».</TM_KnowledgeWood.description>
-
+  <TM_KnowledgeWood.stuffProps.stuffAdjective>з деревини знань</TM_KnowledgeWood.stuffProps.stuffAdjective>
+  <TM_KnowledgeWood.description>Світлі сріблясто-попелясті колоди Дерева Знань із м’якими фіолетово-синіми прожилками. Використовується на магічному друкарському верстаті разом із магіцитом для створення «Нотаток про розвиток».</TM_KnowledgeWood.description>
   <TM_DevelopmentNotes.label>нотатки про розвиток</TM_DevelopmentNotes.label>
   <TM_DevelopmentNotes.description>Переплетена стопка трактатів, схем і спостережень колонії, надрукована на папері з Деревини Знань чорнилом із магіциту. Витрачається безпосередньо у вкладці «Атлас» для відкриття загальноколоніальних пасивних бонусів.\n\nСтворюється за столом писаря або видається як нагорода за завдання.</TM_DevelopmentNotes.description>
+  <TM_AetherCodex.label>ефірна скрижаль</TM_AetherCodex.label>
+  <TM_AetherCodex.description>Кам'яно-золота скрижаль з кристалами мани та рунами магіциту. Потрібна в Атласі Колонії для відкриття вузлів 2–4 кіл і всіх багаторівневих покращень (Рів. 2+).</TM_AetherCodex.description>
+  <TM_AtlasAxiomFragment.label>фрагмент давньої аксіоми</TM_AtlasAxiomFragment.label>
+  <TM_AtlasAxiomFragment.description>Трикутний уламок давньої печатки, який можна отримати лише за виконання завдань. Зберіть 10 фрагментів, щоб скласти «Печатку Пізнання».</TM_AtlasAxiomFragment.description>
+  <TM_AtlasKnowledgeSeal.label>печатка пізнання</TM_AtlasKnowledgeSeal.label>
+  <TM_AtlasKnowledgeSeal.description>Відновлений медальйон із 10 Фрагментів Давньої Аксіоми. Розпечатує 2-ге коло гілок Атласу та підвищує глобальну стелю рівнів вузлів (до Рів. 6).</TM_AtlasKnowledgeSeal.description>
+  <TM_AtlasCoreShard.label>уламок ядра</TM_AtlasCoreShard.label>
+  <TM_AtlasCoreShard.description>Надзвичайно рідкісна призма магічної сингулярності, що продається виключно у торговців. Розшифруйте її на дослідницькому столі, щоб відкрити технології «Стабілізація Серця» (-20% / -40% / -60% споживання мани).</TM_AtlasCoreShard.description>
+  <TM_ColonyHeart.label>серце колонії</TM_ColonyHeart.label>
+  <TM_ColonyHeart.description>Монументальний обеліск, що живить увесь Атлас Колонії. Пасивно вбирає ефір пропорційно до відкритих вузлів. Будуйте Суб'ядра Атласу поруч для відкриття підгілок 3+ кола.</TM_ColonyHeart.description>
+  <TM_ColonySubCore.label>суб'ядро атласу</TM_ColonySubCore.label>
+  <TM_ColonySubCore.description>Резонансний пілон, що зводиться в радіусі 8.9 клітинок від Серця Колонії. Кожне активне Суб'ядро підтримує одну підгілку 3+ кола в Атласі Колонії.</TM_ColonySubCore.description>
 </LanguageData>
-

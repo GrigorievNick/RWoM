@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_Atlas_Title>Атлас Развития</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас Развития</TM_Atlas_StatPartLabel>
@@ -29,7 +29,6 @@
   <TM_Atlas_Branch_Vitality>Выносливость</TM_Atlas_Branch_Vitality>
   <TM_Atlas_Branch_Nature>Природа</TM_Atlas_Branch_Nature>
   <TM_Atlas_Branch_Medicine>Медицина</TM_Atlas_Branch_Medicine>
-  <!-- Stat labels -->
   <TM_Atlas_Stat_MeleeDamage>урон в ближнем бою</TM_Atlas_Stat_MeleeDamage>
   <TM_Atlas_Stat_RangedDamage>урон в дальнем бою</TM_Atlas_Stat_RangedDamage>
   <TM_Atlas_Stat_MeleeHitChance>точность ближнего боя</TM_Atlas_Stat_MeleeHitChance>
@@ -76,7 +75,6 @@
   <TM_Atlas_Stat_SurgerySuccessChance>шанс успеха операций</TM_Atlas_Stat_SurgerySuccessChance>
   <TM_Atlas_Stat_MentalBreakThreshold>психическая устойчивость</TM_Atlas_Stat_MentalBreakThreshold>
   <TM_Atlas_Stat_ToxicResistance>стойкость к токсинам</TM_Atlas_Stat_ToxicResistance>
-  <!-- Keystones RU -->
   <TM_Atlas_Keystone_war_0>Владыка Клинков</TM_Atlas_Keystone_war_0>
   <TM_Atlas_Keystone_war_1>Тайная Баллистика</TM_Atlas_Keystone_war_1>
   <TM_Atlas_Keystone_war_2>Цитадель Войны</TM_Atlas_Keystone_war_2>
@@ -95,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Милость Архицелителя</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Бессмертная Живучесть</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Бастион Покоя</TM_Atlas_Keystone_med_2>
-  <!-- Саб-кластеры интеграций -->
   <TM_Atlas_Cluster_CE>Баллистика и выучка</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Пси-резонанс</TM_Atlas_Cluster_VPE>
   <TM_Atlas_Cluster_VGE>Звёздная инженерия</TM_Atlas_Cluster_VGE>
@@ -130,4 +127,73 @@
   <TM_Atlas_MaxScalingHint>Макс. Ур. {0}: ×{1} к бонусу (+50% базы за доп. ур.)</TM_Atlas_MaxScalingHint>
   <TM_Atlas_TotalRanks>Суммарный ранг узлов</TM_Atlas_TotalRanks>
   <TM_Atlas_NotesSpent>Вложено Заметок</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>Левая подветка</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>Центральная подветка</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>Правая подветка</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>Подветка</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>Лимит рощи: {0}/{1} активных Деревьев Знаний</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>Рост остановлен: достигнут лимит в {0} Деревьев Знаний (на карте: {1})</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Эфирное голодание ({0}% &lt; 20%): рост остановлен · Потребление рощи ×{2} (деревьев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>Нехватка эфира ({0}%): скорость роста {1}% · Потребление рощи ×{3} (деревьев: {2})</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>Питание эфиром ({0}%): скорость роста {1}% · Потребление рощи ×{3} (деревьев: {2})</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>достигнут лимит в {0} Деревьев Знаний на карту</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>Открыть Атлас Колонии</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>Открыть созвездие Атласа Развития, запитанное от этого Сердца Колонии.</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>Резонанс Атласа: {0}% · Нагрузка: {1} ед. · Снижение оттока: -{2}%</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>Потребление эфира: {0}/с · Буфер труб: {1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>Расход магицита: {0} / день</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>Связанные Субядра: {0} (занято подветок 3+ круга: {1})</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>На карте может существовать только одно Сердце Колонии.</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>Нет связи: требуется Сердце Колонии в радиусе {0} кл.</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>Питает подветку: {0} (резонанс {1}%)</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>Связано с Сердцем (резонанс {0}%) · Готово открыть подветку 3+ круга</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>Необходимо размещать рядом с Сердцем Колонии.</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>Необходимо размещать не далее {0} кл. от Сердца Колонии.</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>Расшифровать Осколок Ядра ({0}/{1})</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>Все Осколки Ядра ({0}) уже расшифрованы</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>Требуется доступный исследовательский стол или стол переписчика</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>Расшифровано Осколков Ядра: {0}/{1} (открывает технологии стабилизации Сердца)</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} расшифровал(а) Осколок Ядра ({1}/{2}) — открыто исследование: {3}!</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>Требуется расшифрованных Осколков Ядра: {0} / {1} (приобретаются только у торговцев и изучаются на исследовательском столе).</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>Спящий узел: нужна 1 Печать Познания для распечатывания кластера</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>Спящий узел: распечатайте 2-й круг ветки «{0}» (1 Печать Познания)</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>Спящий узел: постройте активное Субядро для «{0}»</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>Спящий узел: постройте активное Сердце Колонии</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>Спящий узел: Сердцу Колонии не хватает маны (резонанс 0%)</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>Требуется Сердце Колонии</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>Резонанс Сердца Колонии равен 0%</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>Нужна 1 Печать Познания для открытия кластера</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>Нужна 1 Печать Познания для открытия 2-го круга «{0}»</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>Требуется свободное Субядро Атласа у Сердца ({0})</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>Вложено Эфирных Скрижалей</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>Используются для открытия стартовых узлов 1-го круга.</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>Эфирные Скрижали</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>Скрижалей</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>Создаются на столе переписчика. Открывают узлы 2–4 кругов и любые улучшения узлов до Ур. 2+.</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>Недостаточно Эфирных Скрижалей</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>Печати Познания</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>Фрагменты Древней Аксиомы (за задания)</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>10 фрагментов собираются в 1 Печать (на столе переписчика или кликом здесь). Печати открывают 2-й круг веток и повышают потолок уровней узлов.</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>Сердце Колонии</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>Нагрузка</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>Сердце Колонии: не построено (Атлас спит)</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>Пассивный подсос эфира</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>Расход магицита</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>Исследуйте и постройте Сердце Колонии, чтобы питать все бонусы Атласа. С ростом прокачки потребление маны растёт; снижайте его технологиями за Осколки Ядра.</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>Субядра</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>Каждая подветка 3+ круга (всего 18 в 6 ветках) требует 1 активного Субядра Атласа в радиусе 8.9 клеток от Сердца Колонии.</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>Потолок узлов</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>Максимальный уровень улучшения любого узла Атласа. Потратьте 1 Печать Познания (из 10 квестовых фрагментов), чтобы поднять потолок на +1 вплоть до Ур. 6.</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>Осколки Ядра</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>Осколки Ядра продаются только у редких торговцев. Изучите их на исследовательском столе, чтобы открыть Стабилизацию Сердца I/II/III (-20% / -40% / -60% подсоса маны).</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>ЛКМ — распечатать за 1 Печать Познания</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>Спящий узел</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>ЛКМ — потратить 1 Печать и поднять потолок уровней</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>Поднимите потолок уровней за 1 Печать Познания</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>Путь</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>Круг {0}</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>Круг I · Заметки</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>Круг II · Печать ветки</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>Круг III · Суб-ядро</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>Круг IV · Ключевые узлы</TM_Atlas_RingBadge_4>
 </LanguageData>

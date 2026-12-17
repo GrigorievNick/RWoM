@@ -72,7 +72,7 @@ namespace TorannMagic
                         || ClassProgression.ClassInitiation.FoundationProfiles.Any(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def))
                     {
                         if (ClassProgression.ClassInitiation.FoundationProfiles.Count(p => p.foundationBook == parent?.def || p.adeptBook == parent?.def) > 1)
-                            return (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+                            return (AcceptanceReport)ClassProgression.ClassInitiation.GetMagicBookUnavailableReason(user, parent);
                         return (AcceptanceReport)true;
                     }
                 }
@@ -85,7 +85,7 @@ namespace TorannMagic
                 || ClassProgression.ClassInitiation.CanUseMaster(user, parent, out _)
                 || ClassProgression.CustomClassProgression.CanLearnBaseClass(user, parent, true, out _)
                 || ClassProgression.CustomClassProgression.CanLearnAdvancedClass(user, parent, true, out _)
-                ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+                ? (AcceptanceReport)true : (AcceptanceReport)ClassProgression.ClassInitiation.GetMagicBookUnavailableReason(user, parent);
         }
 
 		public override void DoEffect(Pawn user)
@@ -94,7 +94,7 @@ namespace TorannMagic
             {
                 if (!ClassProgression.ClassInitiation.CompleteBook(soul, parent)
                     && !ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(soul, parent, true))
-                    Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
+                    Messages.Message(ClassProgression.ClassInitiation.GetMagicBookUnavailableReason(soul, parent), user, MessageTypeDefOf.RejectInput, false);
                 return;
             }
             if (ManaAllergy.HasManaAllergy(user))
@@ -117,7 +117,7 @@ namespace TorannMagic
                     && !ClassProgression.ClassInitiation.CompleteRandomFoundationBook(user, parent)
                     && !ClassProgression.CustomClassProgression.TryEnrollBaseClass(user, parent, true)
                     && !ClassProgression.CustomClassProgression.TryEnrollAdvancedClass(user, parent, true))
-                    Messages.Message("TM_ProgressionBookUnavailable".Translate(), user, MessageTypeDefOf.RejectInput, false);
+                    Messages.Message(ClassProgression.ClassInitiation.GetMagicBookUnavailableReason(user, parent), user, MessageTypeDefOf.RejectInput, false);
                 return;
             }
             if (parent.def != null || user.IsShambler || user.IsGhoul)

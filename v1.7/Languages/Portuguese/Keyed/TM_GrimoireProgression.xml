@@ -224,4 +224,11 @@
   <TM_ProgressionEmpathAttunementAction>Sintonização do empata: 100 de prata, 1 hora (prova pacífica)</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>Requer uma pilha acessível com pelo menos 100 de prata, ou que o personagem já transporte 100 de prata.</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>Esta habilidade não está disponível na forma atual do espírito.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Conclui primeiro a prova básica de {0} (consulta Grimório -> Progressão ou sintoniza num círculo mágico grande).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Conclui primeiro a prova de mestria de {0} (consulta Grimório -> Progressão ou sintoniza num círculo mágico grande).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Requer alcançar a etapa de Adepto em {0} antes de estudar o seu tomo de Mestre.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0} já concluiu a iniciação de {1} para {2}.</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Escolhe uma disciplina específica no menu contextual para iniciar.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>Requer um {0} iniciado na etapa de {1} (ou Despertar Multiclasse num círculo mágico).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} usa a progressão clássica; converte primeiro para a nova progressão de classes para estudar tomos de etapa.</TM_ProgressionBookConvertClassicFirst>
 </LanguageData>

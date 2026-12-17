@@ -1,5 +1,13 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>дерево знань</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Дозволяє висаджувати Дерево Знань у зонах вирощування та виготовляти з його деревини й магіциту «Нотатки про розвиток» на магічному друкарському верстаті.</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>серце колонії</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>Дозволяє будувати Серце Колонії, Суб'ядра Атласу та створювати Ефірні Скрижалі для глибокого розвитку Атласу Колонії.</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>стабілізація серця I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>Гармонізує контури Серця Колонії, назавжди зменшуючи пасивне споживання мани на 20%.</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>стабілізація серця II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>Вдосконалює утримання ефіру в Серці Колонії, назавжди зменшуючи пасивне споживання мани на 40%.</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>стабілізація серця III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>Досягає надпровідного резонансу в Серці Колонії, назавжди зменшуючи пасивне споживання мани на 60%.</TM_HeartStabilization_III.description>
 </LanguageData>

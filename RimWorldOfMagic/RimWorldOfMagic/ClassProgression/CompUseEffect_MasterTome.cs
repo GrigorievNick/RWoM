@@ -7,7 +7,8 @@ namespace TorannMagic.ClassProgression
     public sealed class CompUseEffect_MasterTome : CompUseEffect
     {
         private bool DirectEligible(Pawn pawn)
-            => WandererLessons.Accepts(pawn, parent) || ClassInitiation.CanUseMaster(pawn, parent, out _);
+            => !ManaAllergy.HasManaAllergy(pawn)
+                && (WandererLessons.Accepts(pawn, parent) || ClassInitiation.CanUseMaster(pawn, parent, out _));
 
         private bool SoulEligible(Pawn soul)
             => soul != null && !ManaAllergy.HasManaAllergy(soul)
@@ -22,14 +23,19 @@ namespace TorannMagic.ClassProgression
         }
 
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
-            => DirectEligible(ResolveLearner(pawn))
-                ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+        {
+            var learner = ResolveLearner(pawn);
+            if (DirectEligible(learner))
+                return (AcceptanceReport)true;
+            var reasonSubject = SpiritHostActivities.Soul(pawn) is Pawn hostedSoul && ClassIdentity.TryGetState(hostedSoul, out _) ? hostedSoul : pawn;
+            return (AcceptanceReport)ClassInitiation.GetMagicBookUnavailableReason(reasonSubject, parent);
+        }
 
         public override void DoEffect(Pawn pawn)
         {
             var learner = ResolveLearner(pawn);
             if (!DirectEligible(learner) || !ClassInitiation.CompleteBook(learner, parent))
-                Messages.Message("TM_ProgressionBookUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+                Messages.Message(ClassInitiation.GetMagicBookUnavailableReason(learner, parent), pawn, MessageTypeDefOf.RejectInput, false);
         }
     }
 }

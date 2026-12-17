@@ -1,10 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>抄写发展手记</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>将知识之木压制成精致册页，并以魔晶墨水抄录，制作殖民地图谱所需的发展手记。</TM_CraftDevelopmentNotes.description>
   <TM_CraftDevelopmentNotes.jobString>正在抄写发展手记。</TM_CraftDevelopmentNotes.jobString>
-
   <TM_CraftDevelopmentNotesBulk.label>抄写发展手记 ×4</TM_CraftDevelopmentNotesBulk.label>
   <TM_CraftDevelopmentNotesBulk.description>批量使用知识之木与魔晶墨水装订四册发展手记。</TM_CraftDevelopmentNotesBulk.description>
   <TM_CraftDevelopmentNotesBulk.jobString>正在抄写发展手记（×4）。</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>铭刻以太法典</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>将 2 份发展手记、150 魔晶石与纯净魔力水晶（关闭以太流时改为玉石与黄金）铭刻为以太法典。</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>正在铭刻以太法典。</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>合成认知印记</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>将 10 枚任务获得的远古公理残片合成为完整的认知印记。</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>正在合成认知印记。</TM_AssembleKnowledgeSeal.jobString>
 </LanguageData>

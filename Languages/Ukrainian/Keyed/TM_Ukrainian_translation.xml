@@ -2230,4 +2230,6 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
   <TM_CallAnimalsSkill_pwr_desc>+10% до основного ефекту за рівень.</TM_CallAnimalsSkill_pwr_desc>
   <TM_CallAnimalsSkill_eff>Ефективність</TM_CallAnimalsSkill_eff>
   <TM_CallAnimalsSkill_eff_desc>−8% до вартості застосування за рівень.</TM_CallAnimalsSkill_eff_desc>
+  <TM_PhaseStrike_StrikeRadius>Радіус області удару: {0}</TM_PhaseStrike_StrikeRadius>
+  <TM_Elixir_ScarHealingTip>Загоєння шрамів: {0} (залишилось тяжкості: {1})</TM_Elixir_ScarHealingTip>
 </LanguageData>

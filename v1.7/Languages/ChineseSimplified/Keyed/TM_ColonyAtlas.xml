@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_Atlas_Title>殖民地图谱</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>殖民地图谱</TM_Atlas_StatPartLabel>
@@ -93,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>大治愈师之恩</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>不朽生机</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>宁静堡垒</TM_Atlas_Keystone_med_2>
-  <!-- 联动模组卫星星团 -->
   <TM_Atlas_Cluster_CE>弹道与操练</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>灵能共鸣</TM_Atlas_Cluster_VPE>
   <TM_Atlas_Cluster_VGE>星际工程</TM_Atlas_Cluster_VGE>
@@ -128,4 +127,73 @@
   <TM_Atlas_MaxScalingHint>最高 {0} 级：×{1} 加成（每级额外提升 +50% 基础值）</TM_Atlas_MaxScalingHint>
   <TM_Atlas_TotalRanks>节点总等级</TM_Atlas_TotalRanks>
   <TM_Atlas_NotesSpent>已投入手记</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>左翼子分支</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>中枢子分支</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>右翼子分支</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>子分支</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>林地上限：{0}/{1} 棵活跃智慧之树</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>生长暂停：已达每张地图 {0} 棵智慧之树上限（当前 {1} 棵）</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>以太枯竭（{0}% &lt; 20%）：停止生长 · 林地汲取倍率 ×{2}（共 {1} 棵）</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>以太稀薄（{0}%）：生长速度 {1}% · 林地汲取倍率 ×{3}（共 {2} 棵）</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>以太充沛（{0}%）：生长速度 {1}% · 林地汲取倍率 ×{3}（共 {2} 棵）</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>已达到每张地图最多 {0} 棵智慧之树的上限</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>打开殖民地星图</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>打开由该殖民地之心供能的殖民地发展星图。</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>星图共鸣：{0}% · 激活负载：{1} 点 · 消耗减免：-{2}%</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>以太汲取：{0}/秒 · 管道缓冲：{1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>魔晶石维持消耗：{0} / 天</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>已连接副核心：{0}（已绑定第三环+子分支：{1}）</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>每张地图只能建造一座殖民地之心。</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>未连接：需要在 {0} 格范围内有殖民地之心</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>正在供能子分支：{0}（共鸣 {1}%）</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>已连接殖民地之心（共鸣 {0}%）· 可解锁一条第三环+星图子分支</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>必须建造在殖民地之心附近。</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>必须建造在殖民地之心 {0} 格范围之内。</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>解析核心碎片（{0}/{1}）</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>全部 {0} 枚核心碎片均已解析完毕</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>需要可用的研究台或魔法抄写台</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>已解析核心碎片：{0}/{1}（用于解锁核心稳定化科技）</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} 解析了一枚核心碎片（{1}/{2}），已解锁研究：{3}！</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>需要已解析的核心碎片：{0} / {1}（仅能从商人处购买，并在研究台解析）。</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>休眠中：需要 1 枚认知印记解封此卫星星团</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>休眠中：请先解封「{0}」第二环（需 1 枚认知印记）</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>休眠中：请为「{0}」建造并激活一座星图副核心</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>休眠中：请先建造并激活殖民地之心</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>休眠中：殖民地之心魔力枯竭（共鸣 0%）</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>需要建造殖民地之心</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>殖民地之心共鸣为 0%</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>需要 1 枚认知印记解封该星团</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>需要 1 枚认知印记解封「{0}」第二环</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>需要在核心旁建造空闲的星图副核心（{0}）</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>已投入以太法典</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>用于解锁中心周围的第一环基础节点。</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>以太法典</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>以太法典</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>在抄写台制作。用于解锁第 2–4 环节点以及所有 Lv.2+ 节点升级。</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>以太法典不足</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>认知印记</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>远古公理残片（任务奖励）</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>集齐 10 枚残片可合成 1 枚认知印记（在抄写台或直接点击此处）。印记可解封各分支第二环并提升全局节点等级上限。</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>殖民地之心</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>负载</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>殖民地之心：未建造（星图休眠）</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>被动以太汲取</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>魔晶石维持</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>研究并建造殖民地之心以激活全部星图加成。解锁节点越多耗魔越高；可通过商人出售的核心碎片研究稳定化科技来降低消耗。</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>副核心</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>第三环起的每条子分支（6 大分支共 18 条）都需要 1 座位于殖民地之心 8.9 格内的活跃副核心。</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>等级上限</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>当前星图节点可升级到的最高等级。消耗 1 枚认知印记（由 10 枚任务残片合成）可将上限 +1，最高 Lv.6。</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>核心碎片</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>核心碎片仅由稀有商人出售。在研究台解析后可解锁核心稳定化 I/II/III（降低 20% / 40% / 60% 魔力消耗）。</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>左键点击：消耗 1 枚认知印记解封</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>休眠中</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>左键点击：消耗 1 枚印记提升节点等级上限</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>需消耗 1 枚认知印记提升等级上限</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>路径</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>第 {0} 环</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>第 I 环 · 笔记</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>第 II 环 · 分支印记</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>第 III 环 · 子核心</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>第 IV 环 · 基石节点</TM_Atlas_RingBadge_4>
 </LanguageData>

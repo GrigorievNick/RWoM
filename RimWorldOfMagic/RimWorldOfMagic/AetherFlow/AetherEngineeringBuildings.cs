@@ -860,11 +860,11 @@ namespace TorannMagic.AetherFlow
             AetherPipeNetwork net = comp?.GetPipeNetworkFor(parent);
             if (net != null)
             {
-                if (mode == AetherReservoirMode.AutoBuffer && (net.Crystallizers.Count > 0 || net.Turrets.Count > 0))
+                if (mode == AetherReservoirMode.AutoBuffer && (net.Crystallizers.Count > 0 || net.Turrets.Count > 0 || net.ColonyHearts.Count > 0))
                 {
                     PushStoredToNetwork(net, solver, allowOutlets: false);
                 }
-                else if (mode == AetherReservoirMode.VentOut && (net.Crystallizers.Count > 0 || net.Turrets.Count > 0 || net.Outlets.Count > 0))
+                else if (mode == AetherReservoirMode.VentOut && (net.Crystallizers.Count > 0 || net.Turrets.Count > 0 || net.ColonyHearts.Count > 0 || net.Outlets.Count > 0))
                 {
                     if (PushStoredToNetwork(net, solver, allowOutlets: true) > 0.0001f)
                         return;

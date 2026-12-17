@@ -1,24 +1,54 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
 using RimWorld;
+using TorannMagic.AetherFlow;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 
 namespace TorannMagic.ColonyAtlas
 {
-    // Multi-stage visual progression for Tree of Knowledge:
+    // Multi-stage visual progression & Aether/Cap ecology for Tree of Knowledge:
     //   0.00..0.08 : vanilla sowing graphic
     //   0.08..0.28 : Sprout (freshly planted seedling)
     //   0.28..0.55 : Bush (low leafy arcane shrub)
     //   0.55..0.85 : Immature (slender young tree)
     //   0.85..1.00 : Mature A/B (full ancient Tree of Knowledge)
     //   Leafless   : Leafless winter tree
+    //
+    // Balance & Ecology:
+    //   - Aether Flow OFF: hard cap of 5 trees per map (blocks sowing #6+; pauses #6+ on existing saves).
+    //   - Aether Flow ON : no hard sowing cap, but living trees siphon ambient Aether in radius 2.2 with
+    //     non-linear grove appetite DrainScale(N) = 1 + 0.35*(N-1) + 0.08*(N-1)^2.
+    //     Local Aether < 20% halts growth (0%); 20%..50% throttles growth (12%..100%); >= 50% gives 100%..115%.
     [StaticConstructorOnStartup]
     public sealed class Plant_TreeOfKnowledge : Plant
     {
+        public const string TreeDefName = "TM_TreeOfKnowledge";
+        public const int MaxTreesWithoutAether = 5;
+        public const float BaseGrowingDrainPerStep = 0.018f;
+        public const float MatureMaintenanceDrainFactor = 0.45f;
+        public const float HaltAetherDensityThreshold = 0.20f;
+        public const float FullGrowthAetherDensityThreshold = 0.50f;
+        public const float PeakLeylineDensityThreshold = 1.50f;
+
         private static readonly Graphic sproutGraphic;
         private static readonly Graphic bushGraphic;
 
+        private bool insideNaturalTickLong;
+        private float lastSampledAetherDensity = -1f;
+        private float lastGroveDrainScale = 1f;
+        private int lastGroveTreeCount = 1;
+
+        public bool IsInsideNaturalTickLong => insideNaturalTickLong;
+        public float LastSampledAetherDensity => lastSampledAetherDensity;
+        public float LastGroveDrainScale => lastGroveDrainScale;
+
         static Plant_TreeOfKnowledge()
         {
+            if (!UnityData.IsInMainThread)
+                return;
             sproutGraphic = GraphicDatabase.Get<Graphic_Single>(
                 "Things/Plant/TreeOfKnowledge_Sprout",
                 ShaderDatabase.CutoutPlant,
@@ -29,6 +59,186 @@ namespace TorannMagic.ColonyAtlas
                 ShaderDatabase.CutoutPlant,
                 Vector2.one,
                 Color.white);
+        }
+
+        public static float ComputeGroveDrainScale(int treeCount)
+        {
+            int n = Math.Max(1, treeCount);
+            float d = n - 1;
+            return 1.0f + 0.35f * d + 0.08f * d * d;
+        }
+
+        public static float EvaluateAetherGrowthMultiplier(float localDensity)
+        {
+            if (localDensity < HaltAetherDensityThreshold)
+                return 0f;
+            if (localDensity < FullGrowthAetherDensityThreshold)
+            {
+                float t = (localDensity - HaltAetherDensityThreshold) / (FullGrowthAetherDensityThreshold - HaltAetherDensityThreshold);
+                return Mathf.Lerp(0.12f, 1.00f, Mathf.Clamp01(t));
+            }
+            float bonusT = Mathf.Clamp01((localDensity - FullGrowthAetherDensityThreshold) / (PeakLeylineDensityThreshold - FullGrowthAetherDensityThreshold));
+            return Mathf.Lerp(1.00f, 1.15f, bonusT);
+        }
+
+        public static int CountTreesOnMap(Map map, IntVec3? excludeCell = null, Pawn excludeSower = null, bool includeActiveSowJobs = false)
+        {
+            if (map?.listerThings == null) return 0;
+            ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(TreeDefName);
+            if (treeDef == null) return 0;
+
+            int count = 0;
+            List<Thing> existing = map.listerThings.ThingsOfDef(treeDef);
+            if (existing != null)
+            {
+                for (int i = 0; i < existing.Count; i++)
+                {
+                    Thing t = existing[i];
+                    if (t == null || t.Destroyed || !t.Spawned) continue;
+                    if (excludeCell.HasValue && t.Position == excludeCell.Value) continue;
+                    count++;
+                }
+            }
+
+            if (includeActiveSowJobs && map.mapPawns?.FreeColonistsSpawned != null)
+            {
+                var colonists = map.mapPawns.FreeColonistsSpawned;
+                var seenTargetCells = new HashSet<IntVec3>();
+                for (int i = 0; i < colonists.Count; i++)
+                {
+                    Pawn p = colonists[i];
+                    if (p == null || p == excludeSower) continue;
+                    Job curJob = p.CurJob;
+                    if (curJob == null || curJob.def != JobDefOf.Sow || curJob.plantDefToSow != treeDef) continue;
+                    IntVec3 cell = curJob.targetA.Cell;
+                    if (!cell.IsValid || (excludeCell.HasValue && cell == excludeCell.Value)) continue;
+                    // Avoid double-counting if a seedling Thing is already spawned on that cell
+                    bool alreadySpawned = false;
+                    if (existing != null)
+                    {
+                        for (int j = 0; j < existing.Count; j++)
+                        {
+                            if (existing[j] != null && existing[j].Spawned && !existing[j].Destroyed && existing[j].Position == cell)
+                            {
+                                alreadySpawned = true;
+                                break;
+                            }
+                        }
+                    }
+                    if (!alreadySpawned && seenTargetCells.Add(cell))
+                        count++;
+                }
+            }
+
+            return count;
+        }
+
+        public bool IsWithinNonAetherTreeCap(out int rankOneBased, out int totalTrees)
+        {
+            rankOneBased = 1;
+            totalTrees = 1;
+            if (!Spawned || Map?.listerThings == null || def == null)
+                return true;
+
+            List<Thing> list = Map.listerThings.ThingsOfDef(def);
+            if (list == null || list.Count == 0)
+                return true;
+
+            int liveCount = 0;
+            int strictlyEarlier = 0;
+            for (int i = 0; i < list.Count; i++)
+            {
+                Thing t = list[i];
+                if (t == null || t.Destroyed || !t.Spawned) continue;
+                liveCount++;
+                if (t != this)
+                {
+                    if (t.thingIDNumber < thingIDNumber
+                        || (t.thingIDNumber == thingIDNumber && (t.Position.z < Position.z || (t.Position.z == Position.z && t.Position.x < Position.x))))
+                    {
+                        strictlyEarlier++;
+                    }
+                }
+            }
+            totalTrees = Math.Max(1, liveCount);
+            rankOneBased = strictlyEarlier + 1;
+            return rankOneBased <= MaxTreesWithoutAether;
+        }
+
+        public float EvaluateEffectiveGrowthMultiplier()
+        {
+            if (!Spawned || Map == null)
+                return 1f;
+
+            if (!AetherFlowToggleUtility.IsEnabled)
+            {
+                return IsWithinNonAetherTreeCap(out _, out _) ? 1f : 0f;
+            }
+
+            float density = SampleCurrentLocalAetherDensity();
+            return EvaluateAetherGrowthMultiplier(density);
+        }
+
+        public float SampleCurrentLocalAetherDensity()
+        {
+            if (!Spawned || Map == null)
+                return lastSampledAetherDensity >= 0f ? lastSampledAetherDensity : 1f;
+
+            MapComponent_AetherFlow comp = MapComponent_AetherFlow.For(Map);
+            ViscousAetherSolver solver = comp?.Solver;
+            if (solver == null || !solver.InBounds(Position.x, Position.z))
+                return lastSampledAetherDensity >= 0f ? lastSampledAetherDensity : 1f;
+
+            float d = SampleRootCanopyDensity(solver, Position);
+            lastSampledAetherDensity = d;
+            return d;
+        }
+
+        internal void RecordFluidStepSample(float postDrainLocalDensity, float drainScale, int groveCount)
+        {
+            lastSampledAetherDensity = postDrainLocalDensity;
+            lastGroveDrainScale = drainScale;
+            lastGroveTreeCount = groveCount;
+        }
+
+        internal static float SampleRootCanopyDensity(ViscousAetherSolver solver, IntVec3 center)
+        {
+            if (solver == null || !solver.InBounds(center.x, center.z))
+                return 1f;
+
+            float weightedSum = 0f;
+            float weightTotal = 0f;
+            for (int dz = -2; dz <= 2; dz++)
+            {
+                for (int dx = -2; dx <= 2; dx++)
+                {
+                    int distSq = dx * dx + dz * dz;
+                    if (distSq > 5) continue; // radius ~2.24 (13-cell root canopy)
+                    int cx = center.x + dx;
+                    int cz = center.z + dz;
+                    if (!solver.InBounds(cx, cz)) continue;
+                    int idx = solver.CellToIndex(cx, cz);
+                    if (distSq > 0 && solver.Permeability[idx] <= 0.05f) continue;
+
+                    float w = distSq == 0 ? 2.0f : (distSq == 1 ? 1.0f : 0.6f);
+                    weightedSum += solver.ReadDensity[idx] * w;
+                    weightTotal += w;
+                }
+            }
+            return weightTotal > 0.001f ? (weightedSum / weightTotal) : solver.ReadDensity[solver.CellToIndex(center.x, center.z)];
+        }
+
+        public override void TickLong()
+        {
+            try
+            {
+                insideNaturalTickLong = true;
+                base.TickLong();
+            }
+            finally
+            {
+                insideNaturalTickLong = false;
+            }
         }
 
         public override Graphic Graphic
@@ -60,6 +270,222 @@ namespace TorannMagic.ColonyAtlas
                     return def.plant.immatureGraphic;
 
                 return def?.graphic ?? base.Graphic;
+            }
+        }
+
+        public override string GetInspectString()
+        {
+            string baseStr = base.GetInspectString() ?? string.Empty;
+            if (!Spawned || Map == null)
+                return baseStr;
+
+            string extra;
+            if (!AetherFlowToggleUtility.IsEnabled)
+            {
+                bool active = IsWithinNonAetherTreeCap(out _, out int totalTrees);
+                int activeShown = Math.Min(totalTrees, MaxTreesWithoutAether);
+                if (active)
+                {
+                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectCapActive")
+                        ? "TM_TreeOfKnowledge_InspectCapActive".Translate(activeShown, MaxTreesWithoutAether).Resolve()
+                        : $"Grove limit: {activeShown}/{MaxTreesWithoutAether} active Trees of Knowledge";
+                }
+                else
+                {
+                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectCapPaused")
+                        ? "TM_TreeOfKnowledge_InspectCapPaused".Translate(MaxTreesWithoutAether, totalTrees).Resolve()
+                        : $"Growth halted: limit of {MaxTreesWithoutAether} Trees of Knowledge reached ({totalTrees} on map)";
+                }
+            }
+            else
+            {
+                float density = SampleCurrentLocalAetherDensity();
+                int totalTrees = Math.Max(1, CountTreesOnMap(Map));
+                float scale = ComputeGroveDrainScale(totalTrees);
+                float mult = EvaluateAetherGrowthMultiplier(density);
+                int densityPct = Mathf.RoundToInt(density * 100f);
+                int speedPct = Mathf.RoundToInt(mult * 100f);
+
+                if (mult <= 0.001f)
+                {
+                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherHalted")
+                        ? "TM_TreeOfKnowledge_InspectAetherHalted".Translate(densityPct, totalTrees, scale.ToString("0.00")).Resolve()
+                        : $"Aether starved ({densityPct}% < 20%): growth halted · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                }
+                else if (mult < 0.995f)
+                {
+                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherSlowed")
+                        ? "TM_TreeOfKnowledge_InspectAetherSlowed".Translate(densityPct, speedPct, totalTrees, scale.ToString("0.00")).Resolve()
+                        : $"Low Aether ({densityPct}%): growth speed {speedPct}% · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                }
+                else
+                {
+                    extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherHealthy")
+                        ? "TM_TreeOfKnowledge_InspectAetherHealthy".Translate(densityPct, speedPct, totalTrees, scale.ToString("0.00")).Resolve()
+                        : $"Aether nourishment ({densityPct}%): growth speed {speedPct}% · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                }
+            }
+
+            if (string.IsNullOrEmpty(extra))
+                return baseStr;
+            return string.IsNullOrEmpty(baseStr) ? extra : (baseStr + "\n" + extra);
+        }
+    }
+
+    public static class TreeOfKnowledgeEcology
+    {
+        private static readonly IntVec3[] RootOffsets = BuildRootOffsets();
+
+        private static IntVec3[] BuildRootOffsets()
+        {
+            var list = new List<IntVec3>(13);
+            for (int dz = -2; dz <= 2; dz++)
+            {
+                for (int dx = -2; dx <= 2; dx++)
+                {
+                    if (dx * dx + dz * dz <= 5)
+                        list.Add(new IntVec3(dx, 0, dz));
+                }
+            }
+            list.Sort((a, b) => (a.x * a.x + a.z * a.z).CompareTo(b.x * b.x + b.z * b.z));
+            return list.ToArray();
+        }
+
+        public static void TickFluidStep(MapComponent_AetherFlow comp, Map map, ViscousAetherSolver solver)
+        {
+            if (comp == null || map?.listerThings == null || solver == null || !AetherFlowToggleUtility.IsEnabled)
+                return;
+
+            ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+            if (treeDef == null) return;
+
+            List<Thing> raw = map.listerThings.ThingsOfDef(treeDef);
+            if (raw == null || raw.Count == 0) return;
+
+            int liveCount = 0;
+            for (int i = 0; i < raw.Count; i++)
+            {
+                if (raw[i] is Plant_TreeOfKnowledge pt && pt.Spawned && !pt.Destroyed)
+                    liveCount++;
+            }
+            if (liveCount == 0) return;
+
+            float drainScale = Plant_TreeOfKnowledge.ComputeGroveDrainScale(liveCount);
+
+            for (int i = 0; i < raw.Count; i++)
+            {
+                if (!(raw[i] is Plant_TreeOfKnowledge tree) || !tree.Spawned || tree.Destroyed)
+                    continue;
+                IntVec3 pos = tree.Position;
+                if (!solver.InBounds(pos.x, pos.z)) continue;
+
+                float stageFactor = tree.Growth >= 0.999f
+                    ? Plant_TreeOfKnowledge.MatureMaintenanceDrainFactor
+                    : (tree.LifeStage == PlantLifeStage.Sowing ? 0.55f : 1.0f);
+                float totalRequested = Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * stageFactor * drainScale;
+
+                SiphonRootCanopy(solver, pos, totalRequested, minFloorDensity: 0.03f);
+                float postDensity = Plant_TreeOfKnowledge.SampleRootCanopyDensity(solver, pos);
+                tree.RecordFluidStepSample(postDensity, drainScale, liveCount);
+            }
+        }
+
+        public static float SiphonRootCanopy(ViscousAetherSolver solver, IntVec3 center, float requestedTotal, float minFloorDensity = 0.03f)
+        {
+            if (solver == null || requestedTotal <= 1e-6f || !solver.InBounds(center.x, center.z))
+                return 0f;
+
+            int openCells = 0;
+            for (int i = 0; i < RootOffsets.Length; i++)
+            {
+                IntVec3 c = center + RootOffsets[i];
+                if (!solver.InBounds(c.x, c.z)) continue;
+                int idx = solver.CellToIndex(c.x, c.z);
+                if (i == 0 || solver.Permeability[idx] > 0.05f)
+                    openCells++;
+            }
+            if (openCells == 0) return 0f;
+
+            float drawn = 0f;
+            float share = requestedTotal / openCells;
+            for (int i = 0; i < RootOffsets.Length; i++)
+            {
+                IntVec3 c = center + RootOffsets[i];
+                if (!solver.InBounds(c.x, c.z)) continue;
+                int idx = solver.CellToIndex(c.x, c.z);
+                if (i > 0 && solver.Permeability[idx] <= 0.05f) continue;
+
+                float avail = Mathf.Max(0f, solver.ReadDensity[idx] - minFloorDensity);
+                if (avail > 1e-6f)
+                    drawn += solver.ConsumeDensityImmediate(idx, Mathf.Min(share, avail));
+            }
+
+            float rem = requestedTotal - drawn;
+            if (rem > 1e-5f)
+            {
+                for (int i = 0; i < RootOffsets.Length && rem > 1e-5f; i++)
+                {
+                    IntVec3 c = center + RootOffsets[i];
+                    if (!solver.InBounds(c.x, c.z)) continue;
+                    int idx = solver.CellToIndex(c.x, c.z);
+                    if (i > 0 && solver.Permeability[idx] <= 0.05f) continue;
+
+                    float avail = Mathf.Max(0f, solver.ReadDensity[idx] - minFloorDensity);
+                    if (avail <= 1e-6f) continue;
+                    float extra = solver.ConsumeDensityImmediate(idx, Mathf.Min(rem, avail));
+                    drawn += extra;
+                    rem -= extra;
+                }
+            }
+
+            return drawn;
+        }
+    }
+
+    public static class TreeOfKnowledgePatches
+    {
+        public static bool GrowerSow_JobOnCell_Prefix(Pawn pawn, IntVec3 c, ref Job __result)
+        {
+            if (AetherFlowToggleUtility.IsEnabled || pawn?.Map == null)
+                return true;
+
+            ThingDef wantedDef = WorkGiver_Grower.CalculateWantedPlantDef(c, pawn.Map);
+            if (wantedDef?.defName != Plant_TreeOfKnowledge.TreeDefName)
+                return true;
+
+            int activeAndQueued = Plant_TreeOfKnowledge.CountTreesOnMap(
+                pawn.Map,
+                excludeCell: c,
+                excludeSower: pawn,
+                includeActiveSowJobs: true);
+
+            if (activeAndQueued >= Plant_TreeOfKnowledge.MaxTreesWithoutAether)
+            {
+                string reason = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_MaxCapReached")
+                    ? "TM_TreeOfKnowledge_MaxCapReached".Translate(Plant_TreeOfKnowledge.MaxTreesWithoutAether).Resolve()
+                    : $"limit of {Plant_TreeOfKnowledge.MaxTreesWithoutAether} Trees of Knowledge per map reached";
+                JobFailReason.Is(reason);
+                __result = null;
+                return false;
+            }
+            return true;
+        }
+
+        public static void PlantGrowthSetter_Prefix(Plant __instance, ref float value)
+        {
+            if (!(__instance is Plant_TreeOfKnowledge tree))
+                return;
+            if (tree.IsInsideNaturalTickLong || !tree.Spawned || Scribe.mode != LoadSaveMode.Inactive || DebugSettings.godMode)
+                return;
+
+            float cur = tree.Growth;
+            if (value <= cur + 0.0001f)
+                return;
+
+            float mult = Mathf.Min(1f, tree.EvaluateEffectiveGrowthMultiplier());
+            if (mult < 0.999f)
+            {
+                value = cur + (value - cur) * Mathf.Max(0f, mult);
             }
         }
     }

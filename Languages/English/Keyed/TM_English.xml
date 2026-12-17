@@ -1661,7 +1661,8 @@ Increases the hit chance of Blade Spin by 4% per level.  Base is 50%.</TM_BladeS
 Increases the hit chance of Blade Spin by 4% per level.  Base is 50%.</TM_BladeSpin_ver_desc>
 <TM_PhaseStrike_pwr_desc>Increases chance to critical strike by 15% per skill level.  Base chance is 10%.  Critical strikes deal 3x damage.</TM_PhaseStrike_pwr_desc>
 <TM_PhaseStrike_eff_desc>Decreases the stamina cost of Phase Strike by 8% per skill point.</TM_PhaseStrike_eff_desc>
-<TM_PhaseStrike_ver_desc>Increases the radius of phased strike by .5 squares per skill level.</TM_PhaseStrike_ver_desc>
+<TM_PhaseStrike_ver_desc>Increases the AoE strike radius around the landing point by 0.5 cells per skill level (base: 2 cells).</TM_PhaseStrike_ver_desc>
+<TM_PhaseStrike_StrikeRadius>Strike AoE radius: {0}</TM_PhaseStrike_StrikeRadius>
 
 <TM_BladeFocus_pwr>Blade Mastery</TM_BladeFocus_pwr>
 <TM_BladeArt_pwr>Body Mastery</TM_BladeArt_pwr>
@@ -2079,7 +2080,8 @@ Level 5: splash radius +1m</TM_ShadowStrike_ver_desc>
 Level 0: reduces rest decay and increases health regeneration while active
 Level 1: actively fights infections
 Level 2: actively fights diseases
-Level 3: slowly heals permanent injuries</TM_Elixir_ver_desc>
+Level 3: gradually heals permanent scars and old wounds (does not regrow missing body parts)</TM_Elixir_ver_desc>
+<TM_Elixir_ScarHealingTip>Healing permanent scars: {0} ({1} severity remaining)</TM_Elixir_ScarHealingTip>
 <TM_SoothingBalm_pwr_desc>Increases the tend quality of treated wounds by 10% per skill level. Base 50-70%.</TM_SoothingBalm_pwr_desc>
 <TM_SoothingBalm_eff_desc>Reduces the amount of ingredients used to create soothing balm by 8% per skill level.</TM_SoothingBalm_eff_desc>
 <TM_SoothingBalm_ver_desc>Increases the number of wounds tended by soothing balm.</TM_SoothingBalm_ver_desc>
@@ -2386,7 +2388,7 @@ Level 3: all 4 effects</TM_CombatDrugs_pwr_desc>
   <TM_ProgressionEnrollMageDesc>Begin the path of a mage and choose two basic spells in the grimoire. Class disciplines are learned through books. This replaces magical potential with the Mage vocation.</TM_ProgressionEnrollMageDesc>
   <TM_SleepingSpells>Unresolved spells</TM_SleepingSpells>
   <TM_SleepingSpellsDesc>Known spell whose definition is missing from the current version. It is skipped by autocast and becomes usable again if the spell returns.</TM_SleepingSpellsDesc>
-  <TM_ProgressionBookUnavailable>This book belongs to the new class progression and cannot be used without enrollment.</TM_ProgressionBookUnavailable>
+  <TM_ProgressionBookUnavailable>Requires magical potential or enrollment in the new class progression.</TM_ProgressionBookUnavailable>
   <TM_ProgressionStageLocked>This spell is locked behind a progression stage that has not been reached yet.</TM_ProgressionStageLocked>
   <TM_ProgressionTrialDone>Trial completed.</TM_ProgressionTrialDone>
   <TM_ProgressionTrialPending>Trial not completed yet.</TM_ProgressionTrialPending>

@@ -2484,4 +2484,6 @@
 <TM_CallAnimalsSkill_pwr_desc>+10% al efecto principal por nivel.</TM_CallAnimalsSkill_pwr_desc>
 <TM_CallAnimalsSkill_eff>Eficiencia</TM_CallAnimalsSkill_eff>
 <TM_CallAnimalsSkill_eff_desc>-8% al coste de maná por nivel.</TM_CallAnimalsSkill_eff_desc>
+<TM_PhaseStrike_StrikeRadius>Radio de área del golpe: {0}</TM_PhaseStrike_StrikeRadius>
+<TM_Elixir_ScarHealingTip>Curando cicatrices permanentes: {0} ({1} de gravedad restante)</TM_Elixir_ScarHealingTip>
 </LanguageData>

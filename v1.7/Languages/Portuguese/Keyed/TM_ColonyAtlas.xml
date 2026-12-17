@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_Atlas_Title>Atlas da Colónia</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Atlas da Colónia</TM_Atlas_StatPartLabel>
@@ -93,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Graça do Arquicurandeiro</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Vitalidade Imortal</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Bastião da Serenidade</TM_Atlas_Keystone_med_2>
-  <!-- Constelações de Integrações -->
   <TM_Atlas_Cluster_CE>Balística e Disciplina</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Convergência Psiónica</TM_Atlas_Cluster_VPE>
   <TM_Atlas_Cluster_VGE>Engenharia Estelar</TM_Atlas_Cluster_VGE>
@@ -128,4 +127,73 @@
   <TM_Atlas_MaxScalingHint>Nív. máx. {0}: ×{1} bónus (+50% base por nível extra)</TM_Atlas_MaxScalingHint>
   <TM_Atlas_TotalRanks>Níveis totais de nós</TM_Atlas_TotalRanks>
   <TM_Atlas_NotesSpent>Notas investidas</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>Sub-ramo esquerdo</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>Sub-ramo central</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>Sub-ramo direito</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>Sub-ramo</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>Limite do bosque: {0}/{1} Árvores do Conhecimento ativas</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>Crescimento parado: limite de {0} Árvores do Conhecimento atingido ({1} no mapa)</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Sem éter ({0}% &lt; 20%): crescimento parado · Dreno ×{2} ({1} árvores)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>Éter baixo ({0}%): crescimento {1}% · Dreno ×{3} ({2} árvores)</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>Nutrição etérea ({0}%): crescimento {1}% · Dreno ×{3} ({2} árvores)</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>limite de {0} Árvores do Conhecimento por mapa atingido</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>Abrir Atlas da Colónia</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>Abre a constelação do Atlas ligada a este Coração da Colónia.</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>Ressonância do Atlas: {0}% · Carga ativa: {1} pts · Redução de dreno: -{2}%</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>Sifão de éter: {0}/s · Reserva da conduta: {1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>Consumo de magicita: {0} / dia</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>Subnúcleos ligados: {0} (sub-ramos Anel 3+ ativos: {1})</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>Apenas um Coração da Colónia pode existir por mapa.</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>Sem ligação: requer Coração da Colónia a {0} células</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>A alimentar sub-ramo: {0} ({1}% ressonância)</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>Ligado ao Coração ({0}% ressonância) · Pronto para abrir um sub-ramo de Anel 3+</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>Deve ser colocado perto de um Coração da Colónia.</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>Deve ser colocado a menos de {0} células do Coração da Colónia.</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>Descodificar Estilhaço de Núcleo ({0}/{1})</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>Todos os {0} Estilhaços de Núcleo já foram descodificados</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>Requer uma bancada de investigação ou mesa de escriba disponível</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>Estilhaços de Núcleo descodificados: {0}/{1} (desbloqueia Estabilização do Coração)</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} descodificou um Estilhaço de Núcleo ({1}/{2}), desbloqueando: {3}!</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>Requer Estilhaços de Núcleo descodificados: {0} / {1} (comprados apenas em mercadores e estudados numa bancada de investigação).</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>Adormecido: requer 1 Selo do Conhecimento para abrir este grupo</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>Adormecido: desbloqueia o Anel 2 de {0} (1 Selo do Conhecimento)</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>Adormecido: constrói um Subnúcleo ativo para {0}</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>Adormecido: constrói um Coração da Colónia ativo</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>Adormecido: o Coração da Colónia está sem mana (0% ressonância)</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>Requer Coração da Colónia</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>Coração da Colónia com 0% de ressonância</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>Requer 1 Selo do Conhecimento para abrir o grupo</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>Requer 1 Selo do Conhecimento para abrir o Anel 2 de {0}</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>Requer um Subnúcleo do Atlas livre junto ao Coração ({0})</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>Códices Etéreos investidos</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>Usadas para desbloquear nós iniciais do Anel 1.</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>Códices Etéreos</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>Códices Etéreos</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>Criados na mesa de escriba. Desbloqueiam nós dos Anéis 2–4 e melhorias para Nv. 2+.</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>Códices Etéreos insuficientes</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>Selos do Conhecimento</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>Fragmentos de Axioma Antigo (missões)</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>10 fragmentos formam 1 Selo. Os Selos abrem o Anel 2 dos ramos e aumentam o limite global de mestria.</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>Coração da Colónia</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>Carga</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>Coração da Colónia: não construído (Atlas adormecido)</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>Dreno passivo de éter</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>Consumo de magicita</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>Investiga e constrói o Coração da Colónia para alimentar os bónus do Atlas. Reduz o dreno com tecnologias de Estilhaços de Núcleo.</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>Subnúcleos</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>Cada sub-ramo de Anel 3+ requer 1 Subnúcleo do Atlas ativo a 8.9 células do Coração.</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>Limite de mestria</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>Nível máximo atual de qualquer nó do Atlas. Gasta 1 Selo do Conhecimento para o aumentar em +1 até Nv. 6.</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>Estilhaços de Núcleo</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>Vendidos apenas por mercadores raros. Descodifica-os para desbloquear Estabilização do Coração I/II/III (-20% / -40% / -60% dreno).</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>Clique para abrir com 1 Selo do Conhecimento</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>Adormecido</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>Clique para gastar 1 Selo e subir o limite de mestria</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>Aumente o limite de mestria com 1 Selo do Conhecimento</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>Caminho</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>Anel {0}</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>Anel I · Notas</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>Anel II · Selo de ramo</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>Anel III · Subnúcleo</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>Anel IV · Pedras angulares</TM_Atlas_RingBadge_4>
 </LanguageData>

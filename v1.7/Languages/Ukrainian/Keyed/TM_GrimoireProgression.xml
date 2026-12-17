@@ -224,4 +224,11 @@
   <TM_ProgressionEmpathAttunementAction>Налаштування емпата: 100 срібла, 1 година (мирне випробування)</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>Потрібна доступна купка щонайменше зі 100 срібла або 100 срібла при персонажі.</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>Ця здібність недоступна в поточній формі Духа.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Спочатку завершіть початкове випробування школи «{0}» (див. Гримуар -> Прогресія або пройдіть налаштування на великому магічному колі).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Спочатку завершіть випробування майстерності школи «{0}» (див. Гримуар -> Прогресія або пройдіть налаштування на великому магічному колі).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Спочатку досягніть ступеня Адепта у школі «{0}», перш ніж вивчати фоліант Майстра.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0} вже завершив(ла) посвяту ступеня «{1}» для школи «{2}».</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Оберіть конкретну гілку посвяти в контекстному меню.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>Потрібен послідовник школи «{0}» на ступені «{1}» (або ритуал мультикласу на магічному колі).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} використовує класичну систему класів; спочатку перейдіть на нову прогресію класів для вивчення етапів за фоліантами.</TM_ProgressionBookConvertClassicFirst>
 </LanguageData>

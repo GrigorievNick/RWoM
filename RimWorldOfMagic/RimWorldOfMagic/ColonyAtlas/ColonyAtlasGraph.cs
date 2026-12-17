@@ -18,6 +18,7 @@ namespace TorannMagic.ColonyAtlas
         private static readonly Dictionary<AtlasBranch, Vector2> branchFocusPoints = new Dictionary<AtlasBranch, Vector2>();
         private static readonly List<AtlasClusterPlacement> clusterPlacements = new List<AtlasClusterPlacement>();
         private static readonly Dictionary<string, AtlasClusterPlacement> clusterById = new Dictionary<string, AtlasClusterPlacement>(StringComparer.Ordinal);
+        private static readonly List<string> allSubBranchIds = new List<string>(18);
         private static bool initialized;
         private static int lastRegistryVersion = -1;
 
@@ -25,6 +26,7 @@ namespace TorannMagic.ColonyAtlas
         public static IReadOnlyList<AtlasNode> AllNodes { get { EnsureInitialized(); return allNodes; } }
         public static IReadOnlyList<(AtlasNode A, AtlasNode B)> Edges { get { EnsureInitialized(); return edges; } }
         public static IReadOnlyList<AtlasClusterPlacement> Clusters { get { EnsureInitialized(); return clusterPlacements; } }
+        public static IReadOnlyList<string> AllSubBranchIds { get { EnsureInitialized(); return allSubBranchIds; } }
 
         public static AtlasClusterPlacement GetCluster(string clusterId)
         {
@@ -57,6 +59,60 @@ namespace TorannMagic.ColonyAtlas
         {
             float rad = angleDeg * Mathf.Deg2Rad;
             return new Vector2(Mathf.Cos(rad) * radius, Mathf.Sin(rad) * radius);
+        }
+
+        private static void ClassifyBranchSuffix(string prefix, string suffix, out int ringTier, out string subBranchId)
+        {
+            ringTier = 0;
+            subBranchId = null;
+            if (string.IsNullOrEmpty(suffix)) return;
+
+            if (suffix.StartsWith("t1_", StringComparison.Ordinal))
+            {
+                ringTier = 1;
+                return;
+            }
+            // Circle 2 (325 < r <= 690): includes left/right Tier 2 clusters AND the center Circle-2 spine (t3_s0, t3_s1, t3_n3)
+            if (suffix.StartsWith("t2_", StringComparison.Ordinal)
+                || suffix == "t3_s0" || suffix == "t3_s1" || suffix == "t3_n3")
+            {
+                ringTier = 2;
+                return;
+            }
+            // Circle 3 (745 <= r <= 935): 3 independent Sub-Core sub-branches (left, center, right)
+            if (suffix.StartsWith("t3_", StringComparison.Ordinal)
+                || suffix == "t4_c0" || suffix == "t4_c1" || suffix == "t4_n6")
+            {
+                ringTier = 3;
+                if (suffix.StartsWith("t3_wl", StringComparison.Ordinal) || suffix == "t3_n4")
+                    subBranchId = $"{prefix}_left";
+                else if (suffix.StartsWith("t3_wr", StringComparison.Ordinal) || suffix == "t3_n5")
+                    subBranchId = $"{prefix}_right";
+                else
+                    subBranchId = $"{prefix}_center";
+                return;
+            }
+            // Circle 4 (990 <= r <= 1295): outer wings & Keystones continuing the 3 independent sub-branches
+            if (suffix.StartsWith("t4_", StringComparison.Ordinal))
+            {
+                ringTier = 4;
+                if (suffix.StartsWith("t4_l", StringComparison.Ordinal) || suffix == "t4_n7" || suffix == "t4_k0")
+                    subBranchId = $"{prefix}_left";
+                else if (suffix.StartsWith("t4_r", StringComparison.Ordinal) || suffix == "t4_n8" || suffix == "t4_k1")
+                    subBranchId = $"{prefix}_right";
+                else
+                    subBranchId = $"{prefix}_center";
+            }
+        }
+
+        private static AtlasNode AddBranchNode(string prefix, string suffix, AtlasBranch branch, AtlasNodeTier tier,
+            string labelKey, string fallbackLabel, Vector2 pos, int cost, params AtlasModifier[] mods)
+        {
+            var node = AddNode($"{prefix}_{suffix}", branch, tier, labelKey, fallbackLabel, pos, cost, mods);
+            ClassifyBranchSuffix(prefix, suffix, out int ringTier, out string subBranchId);
+            node.RingTier = ringTier;
+            node.SubBranchId = subBranchId;
+            return node;
         }
 
         private static AtlasNode AddNode(string id, AtlasBranch branch, AtlasNodeTier tier,
@@ -111,6 +167,7 @@ namespace TorannMagic.ColonyAtlas
             branchFocusPoints.Clear();
             clusterPlacements.Clear();
             clusterById.Clear();
+            allSubBranchIds.Clear();
 
             AddNode(OriginId, AtlasBranch.Origin, AtlasNodeTier.Origin,
                 "TM_Atlas_Origin", "Colony Heart", Vector2.zero, 0);
@@ -118,19 +175,14 @@ namespace TorannMagic.ColonyAtlas
 
             var templates = CreateBranchTemplates();
 
-            // Build all 6 branches (54 nodes each = 324 unlockable nodes)
-            for (int i = 0; i < templates.Length; i++)
-                BuildBranch(templates[i]);
-
-            // Connect inter-branch rings (Inner Ring + Mid Ring + Outer Ring)
+            // Build all 6 independent major branches (54 nodes each = 324 unlockable nodes; no inter-branch bridges)
             for (int i = 0; i < templates.Length; i++)
             {
-                string cur = templates[i].Prefix;
-                string next = templates[(i + 1) % templates.Length].Prefix;
-                // Inner ring bridge: cur's t2_bridge connects to next's t2_l
-                Link($"{cur}_t2_bridge", $"{next}_t2_l");
-                // Mid ring bridge: cur's t3_b2 connects to next's t3_wl0
-                Link($"{cur}_t3_b2", $"{next}_t3_wl0");
+                string p = templates[i].Prefix;
+                allSubBranchIds.Add($"{p}_left");
+                allSubBranchIds.Add($"{p}_center");
+                allSubBranchIds.Add($"{p}_right");
+                BuildBranch(templates[i]);
             }
 
             // Build satellite clusters registered via TorannMagic.Core.Atlas.AtlasClusterRegistry
@@ -216,11 +268,20 @@ namespace TorannMagic.ColonyAtlas
                             : ns.Tier == AtlasClusterNodeTier.Notable ? AtlasNodeTier.Notable
                             : AtlasNodeTier.Minor;
 
+                        string inheritedSubBranch = null;
+                        if (spec.AccessMode == AtlasClusterAccessMode.AnchoredToBranch
+                            && byId.TryGetValue(anchorNodeId, out var anchorNode))
+                        {
+                            inheritedSubBranch = anchorNode.SubBranchId;
+                        }
+
                         var node = new AtlasNode
                         {
                             Id = fullId,
                             Branch = tmpl.Branch,
                             Tier = tier,
+                            RingTier = 4,
+                            SubBranchId = inheritedSubBranch,
                             LabelKey = ns.LabelKey,
                             FallbackLabel = ns.FallbackLabel,
                             Pos = worldPos,
@@ -284,17 +345,17 @@ namespace TorannMagic.ColonyAtlas
 
             // Helper for concise Minor node creation
             AtlasNode Minor(string suffix, float r, float da, AtlasStatType stat, float val)
-                => AddNode($"{p}_{suffix}", b, AtlasNodeTier.Minor,
+                => AddBranchNode(p, suffix, b, AtlasNodeTier.Minor,
                     "TM_Atlas_Minor_" + stat, AtlasLocalization.StatLabel(stat),
                     Polar(r, a + da), 1, new AtlasModifier(stat, val));
 
             AtlasNode Notable(string suffix, float r, float da, int idx, params AtlasModifier[] mods)
-                => AddNode($"{p}_{suffix}", b, AtlasNodeTier.Notable,
+                => AddBranchNode(p, suffix, b, AtlasNodeTier.Notable,
                     $"TM_Atlas_Notable_{p}_{idx}", t.NotableNames[idx],
                     Polar(r, a + da), 3, mods);
 
             AtlasNode Keystone(string suffix, float r, float da, int idx, int cost, params AtlasModifier[] mods)
-                => AddNode($"{p}_{suffix}", b, AtlasNodeTier.Keystone,
+                => AddBranchNode(p, suffix, b, AtlasNodeTier.Keystone,
                     $"TM_Atlas_Keystone_{p}_{idx}", t.KeystoneNames[idx],
                     Polar(r, a + da), cost, mods);
 
@@ -312,14 +373,14 @@ namespace TorannMagic.ColonyAtlas
             Link($"{p}_t1_1", $"{p}_t1_n0");
             Link($"{p}_t1_2", $"{p}_t1_n0");
 
-            // === TIER 2: Inner Ring Highway + Left/Right Sub-Clusters (15 nodes) ===
+            // === TIER 2 (Circle 2, 325 < r <= 690): Left/Center/Right Sub-Clusters (18 nodes) ===
             Minor("t2_l", 425f, -15f, t.LeftA, t.MinorLeftA);
             Minor("t2_r", 425f, +15f, t.RightA, t.MinorRightA);
-            Minor("t2_bridge", 425f, +30f, t.PrimaryB, t.MinorValB);
+            Minor("t2_bridge", 405f, 0f, t.PrimaryB, t.MinorValB);
 
             Link($"{p}_t1_n0", $"{p}_t2_l");
             Link($"{p}_t1_n0", $"{p}_t2_r");
-            Link($"{p}_t2_r", $"{p}_t2_bridge");
+            Link($"{p}_t1_n0", $"{p}_t2_bridge");
 
             // Left Cluster A (6 nodes: 5 minor + 1 notable)
             Minor("t2_la0", 500f, -22f, t.LeftA, t.MinorLeftA);
@@ -361,32 +422,33 @@ namespace TorannMagic.ColonyAtlas
             Link($"{p}_t2_rb3", $"{p}_t2_n2");
             Link($"{p}_t2_rb4", $"{p}_t2_n2");
 
-            // === TIER 3: Mid Spine + Left/Right Wheels + Mid Bridge (17 nodes) ===
-            Minor("t3_s0", 480f, 0f, t.PrimaryA, t.MinorValA);
-            Minor("t3_s1", 580f, 0f, t.PrimaryB, t.MinorValB);
+            // Center Circle-2 Spine (3 additional nodes: 2 minor + 1 notable at r=690)
+            Minor("t3_s0", 495f, 0f, t.PrimaryA, t.MinorValA);
+            Minor("t3_s1", 590f, 0f, t.PrimaryB, t.MinorValB);
             Notable("t3_n3", 690f, 0f, 3,
                 new AtlasModifier(t.PrimaryA, t.MinorValA * 2.5f),
                 new AtlasModifier(t.OuterA, t.MinorOuterA * 2.0f));
 
-            Link($"{p}_t1_n0", $"{p}_t3_s0");
+            Link($"{p}_t2_bridge", $"{p}_t3_s0");
             Link($"{p}_t3_s0", $"{p}_t3_s1");
             Link($"{p}_t3_s1", $"{p}_t3_n3");
             Link($"{p}_t2_la3", $"{p}_t3_s1");
             Link($"{p}_t2_rb3", $"{p}_t3_s1");
 
-            // Left Wheel C (6 nodes: 5 minor + 1 notable)
+            // === TIER 3 & 4 (Circles 3 & 4, r >= 745): 3 Independent Sub-Core Sub-Branches (Left / Center / Right) ===
+
+            // 1. Left Sub-Branch ({p}_left — 6 Circle-3 nodes + 5 Circle-4 nodes = 11 nodes, no lateral bridges)
             Minor("t3_wl0", 745f, -24f, t.LeftA, t.MinorLeftA);
-            Minor("t3_wl1", 755f, -11f, t.OuterA, t.MinorOuterA);
+            Minor("t3_wl1", 755f, -13f, t.OuterA, t.MinorOuterA);
             Minor("t3_wl2", 830f, -25f, t.LeftB, t.MinorLeftB);
-            Minor("t3_wl3", 835f, -13f, t.OuterB, t.MinorOuterB);
-            Minor("t3_wl4", 795f, -18f, t.PrimaryA, t.MinorValA);
+            Minor("t3_wl3", 835f, -14f, t.OuterB, t.MinorOuterB);
+            Minor("t3_wl4", 795f, -19f, t.PrimaryA, t.MinorValA);
             Notable("t3_n4", 900f, -19f, 4,
                 new AtlasModifier(t.LeftA, t.MinorLeftA * 2.5f),
                 new AtlasModifier(t.OuterA, t.MinorOuterA * 2.5f));
 
             Link($"{p}_t2_n1", $"{p}_t3_wl0");
             Link($"{p}_t2_n1", $"{p}_t3_wl1");
-            Link($"{p}_t3_n3", $"{p}_t3_wl1");
             Link($"{p}_t3_wl0", $"{p}_t3_wl2");
             Link($"{p}_t3_wl0", $"{p}_t3_wl4");
             Link($"{p}_t3_wl1", $"{p}_t3_wl3");
@@ -395,19 +457,18 @@ namespace TorannMagic.ColonyAtlas
             Link($"{p}_t3_wl3", $"{p}_t3_n4");
             Link($"{p}_t3_wl4", $"{p}_t3_n4");
 
-            // Right Wheel D (6 nodes: 5 minor + 1 notable)
+            // 2. Right Sub-Branch ({p}_right — 6 Circle-3 nodes + 5 Circle-4 nodes = 11 nodes, no lateral bridges)
             Minor("t3_wr0", 745f, +24f, t.RightA, t.MinorRightA);
-            Minor("t3_wr1", 755f, +11f, t.OuterB, t.MinorOuterB);
+            Minor("t3_wr1", 755f, +13f, t.OuterB, t.MinorOuterB);
             Minor("t3_wr2", 830f, +25f, t.RightB, t.MinorRightB);
-            Minor("t3_wr3", 835f, +13f, t.OuterC, t.MinorOuterC);
-            Minor("t3_wr4", 795f, +18f, t.PrimaryB, t.MinorValB);
+            Minor("t3_wr3", 835f, +14f, t.OuterC, t.MinorOuterC);
+            Minor("t3_wr4", 795f, +19f, t.PrimaryB, t.MinorValB);
             Notable("t3_n5", 900f, +19f, 5,
                 new AtlasModifier(t.RightA, t.MinorRightA * 2.5f),
                 new AtlasModifier(t.OuterB, t.MinorOuterB * 2.5f));
 
             Link($"{p}_t2_n2", $"{p}_t3_wr0");
             Link($"{p}_t2_n2", $"{p}_t3_wr1");
-            Link($"{p}_t3_n3", $"{p}_t3_wr1");
             Link($"{p}_t3_wr0", $"{p}_t3_wr2");
             Link($"{p}_t3_wr0", $"{p}_t3_wr4");
             Link($"{p}_t3_wr1", $"{p}_t3_wr3");
@@ -416,66 +477,61 @@ namespace TorannMagic.ColonyAtlas
             Link($"{p}_t3_wr3", $"{p}_t3_n5");
             Link($"{p}_t3_wr4", $"{p}_t3_n5");
 
-            // Mid-Ring Bridge (2 nodes)
-            Minor("t3_b1", 755f, +28f, t.OuterC, t.MinorOuterC);
-            Minor("t3_b2", 755f, +32f, t.PrimaryA, t.MinorValA);
-            Link($"{p}_t3_wr0", $"{p}_t3_b1");
-            Link($"{p}_t3_b1", $"{p}_t3_b2");
-
-            // === TIER 4: Outer Constellation, 3 Notables & 3 Keystones (18 nodes) ===
-            // Center advance (3 nodes)
-            Minor("t4_c0", 815f, -5f, t.OuterA, t.MinorOuterA);
-            Minor("t4_c1", 815f, +5f, t.OuterB, t.MinorOuterB);
+            // 3. Center Sub-Branch ({p}_center — 5 Circle-3 nodes + 5 Circle-4 nodes = 10 nodes, no lateral bridges)
+            Minor("t3_b1", 760f, -5.5f, t.OuterC, t.MinorOuterC);
+            Minor("t3_b2", 760f, +5.5f, t.PrimaryA, t.MinorValA);
+            Minor("t4_c0", 845f, -6f, t.OuterA, t.MinorOuterA);
+            Minor("t4_c1", 845f, +6f, t.OuterB, t.MinorOuterB);
             Notable("t4_n6", 935f, 0f, 6,
                 new AtlasModifier(t.PrimaryA, t.MinorValA * 3.0f),
                 new AtlasModifier(t.PrimaryB, t.MinorValB * 3.0f));
 
-            Link($"{p}_t3_n3", $"{p}_t4_c0");
-            Link($"{p}_t3_n3", $"{p}_t4_c1");
+            Link($"{p}_t3_n3", $"{p}_t3_b1");
+            Link($"{p}_t3_n3", $"{p}_t3_b2");
+            Link($"{p}_t3_b1", $"{p}_t4_c0");
+            Link($"{p}_t3_b2", $"{p}_t4_c1");
             Link($"{p}_t4_c0", $"{p}_t4_n6");
             Link($"{p}_t4_c1", $"{p}_t4_n6");
 
-            // Left Outer Wing -> Left Keystone (5 nodes: 3 minor + 1 notable + 1 keystone)
+            // Left Outer Wing -> Left Keystone (5 Circle-4 nodes)
             Minor("t4_l0", 990f, -23f, t.LeftA, t.MinorLeftA);
-            Minor("t4_l1", 1005f, -12f, t.OuterA, t.MinorOuterA);
-            Minor("t4_l2", 1085f, -21f, t.LeftB, t.MinorLeftB);
-            Notable("t4_n7", 1095f, -13f, 7,
+            Minor("t4_l1", 1005f, -14f, t.OuterA, t.MinorOuterA);
+            Minor("t4_l2", 1085f, -22f, t.LeftB, t.MinorLeftB);
+            Notable("t4_n7", 1095f, -14f, 7,
                 new AtlasModifier(t.LeftB, t.MinorLeftB * 3.0f),
                 new AtlasModifier(t.OuterA, t.MinorOuterA * 2.5f));
-            Keystone("t4_k0", 1210f, -17f, 0, 7,
+            Keystone("t4_k0", 1210f, -18f, 0, 7,
                 new AtlasModifier(t.LeftA, t.MinorLeftA * 5.0f),
                 new AtlasModifier(t.LeftB, t.MinorLeftB * 5.0f),
                 new AtlasModifier(t.OuterA, t.MinorOuterA * 3.0f));
 
             Link($"{p}_t3_n4", $"{p}_t4_l0");
             Link($"{p}_t3_n4", $"{p}_t4_l1");
-            Link($"{p}_t4_n6", $"{p}_t4_l1");
             Link($"{p}_t4_l0", $"{p}_t4_l2");
             Link($"{p}_t4_l1", $"{p}_t4_n7");
             Link($"{p}_t4_l2", $"{p}_t4_k0");
             Link($"{p}_t4_n7", $"{p}_t4_k0");
 
-            // Right Outer Wing -> Right Keystone (5 nodes: 3 minor + 1 notable + 1 keystone)
+            // Right Outer Wing -> Right Keystone (5 Circle-4 nodes)
             Minor("t4_r0", 990f, +23f, t.RightA, t.MinorRightA);
-            Minor("t4_r1", 1005f, +12f, t.OuterB, t.MinorOuterB);
-            Minor("t4_r2", 1085f, +21f, t.RightB, t.MinorRightB);
-            Notable("t4_n8", 1095f, +13f, 8,
+            Minor("t4_r1", 1005f, +14f, t.OuterB, t.MinorOuterB);
+            Minor("t4_r2", 1085f, +22f, t.RightB, t.MinorRightB);
+            Notable("t4_n8", 1095f, +14f, 8,
                 new AtlasModifier(t.RightB, t.MinorRightB * 3.0f),
                 new AtlasModifier(t.OuterC, t.MinorOuterC * 2.5f));
-            Keystone("t4_k1", 1210f, +17f, 1, 7,
+            Keystone("t4_k1", 1210f, +18f, 1, 7,
                 new AtlasModifier(t.RightA, t.MinorRightA * 5.0f),
                 new AtlasModifier(t.RightB, t.MinorRightB * 5.0f),
                 new AtlasModifier(t.OuterC, t.MinorOuterC * 3.0f));
 
             Link($"{p}_t3_n5", $"{p}_t4_r0");
             Link($"{p}_t3_n5", $"{p}_t4_r1");
-            Link($"{p}_t4_n6", $"{p}_t4_r1");
             Link($"{p}_t4_r0", $"{p}_t4_r2");
             Link($"{p}_t4_r1", $"{p}_t4_n8");
             Link($"{p}_t4_r2", $"{p}_t4_k1");
             Link($"{p}_t4_n8", $"{p}_t4_k1");
 
-            // Apex Crown -> Grand Keystone (5 nodes: 4 minor + 1 grand keystone)
+            // Apex Crown -> Grand Keystone (5 Circle-4 nodes)
             Minor("t4_a0", 1045f, -5f, t.PrimaryA, t.MinorValA);
             Minor("t4_a1", 1045f, +5f, t.PrimaryB, t.MinorValB);
             Minor("t4_a2", 1150f, -4f, t.OuterA, t.MinorOuterA);
@@ -489,8 +545,6 @@ namespace TorannMagic.ColonyAtlas
             Link($"{p}_t4_n6", $"{p}_t4_a1");
             Link($"{p}_t4_a0", $"{p}_t4_a2");
             Link($"{p}_t4_a1", $"{p}_t4_a3");
-            Link($"{p}_t4_n7", $"{p}_t4_a2");
-            Link($"{p}_t4_n8", $"{p}_t4_a3");
             Link($"{p}_t4_a2", $"{p}_t4_k2");
             Link($"{p}_t4_a3", $"{p}_t4_k2");
         }

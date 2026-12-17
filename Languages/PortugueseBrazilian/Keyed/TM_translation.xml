@@ -2234,4 +2234,6 @@ Nível 3: 14s, 24s</TM_SpiritRally_ver_desc>
   <TM_CallAnimalsSkill_pwr_desc>+10% ao efeito principal por nível.</TM_CallAnimalsSkill_pwr_desc>
   <TM_CallAnimalsSkill_eff>Eficiência</TM_CallAnimalsSkill_eff>
   <TM_CallAnimalsSkill_eff_desc>-8% ao custo de maná por nível.</TM_CallAnimalsSkill_eff_desc>
+  <TM_PhaseStrike_StrikeRadius>Raio da área do golpe: {0}</TM_PhaseStrike_StrikeRadius>
+  <TM_Elixir_ScarHealingTip>Curando cicatrizes permanentes: {0} ({1} de gravidade restante)</TM_Elixir_ScarHealingTip>
 </LanguageData>

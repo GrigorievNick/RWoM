@@ -80,13 +80,116 @@ namespace TorannMagic.ClassProgression
             return true;
         }
 
+        internal static bool IsActiveBuiltInBetaDisciplineTrait(Pawn pawn, TraitDef trait)
+        {
+            if (trait == null || !ClassIdentity.TryGetState(pawn, out var state)) return false;
+            for (int i = 0; i < state.Disciplines.Count; i++)
+            {
+                var d = state.Disciplines[i];
+                if (d == null) continue;
+                var prof = ClassIdentity.Profile(d.ClassId);
+                if (prof?.legacyTrait == trait) return true;
+                if (d.ClassId == "rwom.necromancer" && d.LichFormActive && trait == TorannMagicDefOf.Lich) return true;
+                if (d.ClassId == "rwom.wanderer" && (d.Domain & DisciplineDomain.Might) != 0 && trait.defName == "TM_Wayfarer") return true;
+                if (d.Domain == DisciplineDomain.Might && LegacyMartialConversion.LegacyTraitName(d.ClassId) == trait.defName) return true;
+            }
+            return false;
+        }
+
         internal static bool HasLegacyClass(Pawn pawn)
-            => TM_ClassState.CurrentCustomClasses(pawn, true).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait))
-                || TM_ClassState.CurrentCustomClasses(pawn, false).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait))
+            => TM_ClassState.CurrentCustomClasses(pawn, true).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait) && !IsActiveBuiltInBetaDisciplineTrait(pawn, c.classTrait))
+                || TM_ClassState.CurrentCustomClasses(pawn, false).Any(c => !LegacyClassConversion.IsRetainedSource(pawn, c.classTrait) && !CustomClassProgression.IsActiveBetaCustomClass(pawn, c.classTrait) && !IsActiveBuiltInBetaDisciplineTrait(pawn, c.classTrait))
                 || pawn.story?.traits?.allTraits.Any(t =>
                     (TM_ClassGroups.MagicEntriesField.Any(e => e.trait == t.def.defName)
                     || TM_ClassGroups.MightEntriesField.Any(e => e.trait == t.def.defName))
-                    && !LegacyClassConversion.IsRetainedSource(pawn, t.def)) == true;
+                    && !LegacyClassConversion.IsRetainedSource(pawn, t.def)
+                    && !IsActiveBuiltInBetaDisciplineTrait(pawn, t.def)) == true;
+
+        private static string TranslateBookReason(string key, params NamedArgument[] args)
+        {
+            if (LanguageDatabase.activeLanguage != null && key.CanTranslate())
+                return args != null && args.Length > 0 ? key.Translate(args).ToString() : key.Translate().ToString();
+            if (LanguageDatabase.activeLanguage != null && "TM_ProgressionBookUnavailable".CanTranslate())
+                return "TM_ProgressionBookUnavailable".Translate().ToString();
+            return key;
+        }
+
+        private static string StageDisplayLabel(InitiationStage stage)
+        {
+            string key = "TM_ProgressionStage_" + stage;
+            return LanguageDatabase.activeLanguage != null && key.CanTranslate() ? key.Translate().ToString() : stage.ToString();
+        }
+
+        public static string GetMagicBookUnavailableReason(Pawn pawn, Thing book)
+        {
+            if (ManaAllergy.HasManaAllergy(pawn))
+                return LanguageDatabase.activeLanguage != null && "TM_ManaAllergyBlocksMagic".CanTranslate()
+                    ? "TM_ManaAllergyBlocksMagic".Translate(pawn.LabelShort).ToString()
+                    : "TM_ManaAllergyBlocksMagic";
+
+            var bookDef = book?.def;
+            if (!ClassProgressionFeature.Enabled || pawn == null || bookDef == null)
+                return TranslateBookReason("TM_ProgressionBookUnavailable");
+
+            if (!ClassIdentity.TryGetState(pawn, out var state))
+            {
+                if (ClassEnrollment.HasChosenClass(pawn))
+                    return TranslateBookReason("TM_ProgressionBookConvertClassicFirst", pawn.LabelShort);
+                if (FoundationProfiles.Count(p => p.foundationBook == bookDef || p.adeptBook == bookDef) > 1
+                    && ClassEnrollment.CanEnrollMage(pawn))
+                    return TranslateBookReason("TM_ProgressionBookChooseBranchMenu");
+                return TranslateBookReason("TM_ProgressionBookUnavailable");
+            }
+
+            if (FoundationCandidates(pawn, book).Count() > 1)
+                return TranslateBookReason("TM_ProgressionBookChooseBranchMenu");
+
+            var matchingProfiles = DefDatabase<ClassDisciplineDef>.AllDefsListForReading
+                .Where(p => p != null && p.domain == DisciplineDomain.Magic
+                    && (p.foundationBook == bookDef || p.adeptBook == bookDef || p.masterBook == bookDef))
+                .ToList();
+
+            var ownedProfile = matchingProfiles.FirstOrDefault(p => state.Find(p.profileId) != null);
+            if (ownedProfile != null)
+            {
+                var path = state.Find(ownedProfile.profileId);
+                string school = ClassIdentity.DisciplineLabel(ownedProfile.profileId);
+                if (bookDef == ownedProfile.adeptBook)
+                {
+                    if (path.Stage >= InitiationStage.Adept)
+                        return TranslateBookReason("TM_ProgressionBookStageAlreadyCompleted", pawn.LabelShort, StageDisplayLabel(InitiationStage.Adept), school);
+                    if (path.Stage == InitiationStage.Foundation
+                        && !string.IsNullOrEmpty(ownedProfile.adeptTrialId)
+                        && !path.CompletedTrials.Contains(ownedProfile.adeptTrialId))
+                        return TranslateBookReason("TM_ProgressionBookTrialIncomplete", school);
+                }
+                else if (bookDef == ownedProfile.masterBook)
+                {
+                    if (path.Stage >= InitiationStage.Master)
+                        return TranslateBookReason("TM_ProgressionBookStageAlreadyCompleted", pawn.LabelShort, StageDisplayLabel(InitiationStage.Master), school);
+                    if (path.Stage == InitiationStage.Foundation)
+                        return TranslateBookReason("TM_ProgressionBookNeedsAdeptFirst", school);
+                    if (path.Stage == InitiationStage.Adept
+                        && !string.IsNullOrEmpty(ownedProfile.masterTrialId)
+                        && !path.CompletedTrials.Contains(ownedProfile.masterTrialId))
+                        return TranslateBookReason("TM_ProgressionBookMasterTrialIncomplete", school);
+                }
+                else if (bookDef == ownedProfile.foundationBook)
+                {
+                    return TranslateBookReason("TM_ProgressionBookStageAlreadyCompleted", pawn.LabelShort, StageDisplayLabel(InitiationStage.Foundation), school);
+                }
+            }
+            else if (matchingProfiles.Count > 0)
+            {
+                string schools = string.Join(" / ", matchingProfiles.Select(p => ClassIdentity.DisciplineLabel(p.profileId)).Distinct());
+                InitiationStage requiredStage = matchingProfiles.All(p => p.masterBook == bookDef)
+                    ? InitiationStage.Adept
+                    : InitiationStage.Foundation;
+                return TranslateBookReason("TM_ProgressionBookRequiresDiscipline", schools, StageDisplayLabel(requiredStage));
+            }
+
+            return TranslateBookReason("TM_ProgressionBookUnavailable");
+        }
         // Only audited foundation profiles are enabled. Metadata for other paths
         // is not permission to grant their spells or mix unported passive effects.
         public static System.Collections.Generic.IEnumerable<ClassDisciplineDef> FoundationCandidates(Pawn pawn, Thing book)

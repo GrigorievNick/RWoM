@@ -1,10 +1,15 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>escribir notas de desarrollo</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>Prensa madera del conocimiento en finos folios e inscríbelos con tinta de magicita para producir notas de desarrollo para el Atlas de la colonia.</TM_CraftDevelopmentNotes.description>
   <TM_CraftDevelopmentNotes.jobString>Escribiendo notas de desarrollo.</TM_CraftDevelopmentNotes.jobString>
-
   <TM_CraftDevelopmentNotesBulk.label>escribir notas de desarrollo x4</TM_CraftDevelopmentNotesBulk.label>
   <TM_CraftDevelopmentNotesBulk.description>Prensa un lote de madera del conocimiento y tinta de magicita en cuatro cuadernos encuadernados de notas de desarrollo.</TM_CraftDevelopmentNotesBulk.description>
   <TM_CraftDevelopmentNotesBulk.jobString>Escribiendo notas de desarrollo (x4).</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>inscribir códice etéreo</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>Combina 2 Notas de Desarrollo, 150 de magicita y cristales de maná puro (o jade y oro) en un Códice Etéreo.</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>Inscribiendo códice etéreo.</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>ensamblar sello del conocimiento</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>Une 10 Fragmentos de Axioma Antiguo en un Sello del Conocimiento.</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>Ensamblando sello del conocimiento.</TM_AssembleKnowledgeSeal.jobString>
 </LanguageData>

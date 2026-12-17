@@ -69,6 +69,7 @@ namespace TorannMagic.AetherFlow
         private readonly HashSet<CompManaCrucible> manaCrucibles = new HashSet<CompManaCrucible>();
         private readonly HashSet<CompAetherFieldSuppressor> aetherSuppressors = new HashSet<CompAetherFieldSuppressor>();
         private readonly HashSet<CompAetherTurretFeed> aetherTurrets = new HashSet<CompAetherTurretFeed>();
+        private readonly HashSet<ColonyAtlas.CompColonyHeart> colonyHearts = new HashSet<ColonyAtlas.CompColonyHeart>();
         private readonly HashSet<Thing> astrolabesAndObservatories = new HashSet<Thing>();
 
         // Pressurized Pump Conduit network cache
@@ -280,6 +281,8 @@ namespace TorannMagic.AetherFlow
                 if (supp != null) { aetherSuppressors.Add(supp); pipeNetworksDirty = true; }
                 var turr = b.GetComp<CompAetherTurretFeed>();
                 if (turr != null) { aetherTurrets.Add(turr); pipeNetworksDirty = true; }
+                var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                if (heart != null) { colonyHearts.Add(heart); pipeNetworksDirty = true; }
 
                 if (t.def.fillPercent >= 0.2f || t is Building_Door || grate != null
                     || dn == "TM_ArcaneDuct" || dn == "TM_AetherConduit"
@@ -317,6 +320,8 @@ namespace TorannMagic.AetherFlow
                 if (supp != null && aetherSuppressors.Remove(supp)) pipeNetworksDirty = true;
                 var turr = b.GetComp<CompAetherTurretFeed>();
                 if (turr != null && aetherTurrets.Remove(turr)) pipeNetworksDirty = true;
+                var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                if (heart != null && colonyHearts.Remove(heart)) pipeNetworksDirty = true;
             }
             MarkRectDirty(occupiedBeforeDespawn);
         }
@@ -378,6 +383,7 @@ namespace TorannMagic.AetherFlow
             foreach (CompAetherCrystallizer cr in aetherCrystallizers) AddNode(cr?.parent);
             foreach (CompAetherFieldSuppressor sp in aetherSuppressors) AddNode(sp?.parent);
             foreach (CompAetherTurretFeed tf in aetherTurrets) AddNode(tf?.parent);
+            foreach (ColonyAtlas.CompColonyHeart ch in colonyHearts) AddNode(ch?.parent);
 
             if (cellThings.Count == 0) return;
 
@@ -418,6 +424,8 @@ namespace TorannMagic.AetherFlow
                             if (cryst != null) net.Crystallizers.Add(cryst);
                             var turr = b.GetComp<CompAetherTurretFeed>();
                             if (turr != null) net.Turrets.Add(turr);
+                            var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                            if (heart != null) net.ColonyHearts.Add(heart);
                         }
                     }
 
@@ -1351,8 +1359,16 @@ namespace TorannMagic.AetherFlow
                 if (turr?.parent != null && turr.parent.Spawned && turr.parent.Map == map)
                     turr.TickFluidStep(this);
             }
+            foreach (ColonyAtlas.CompColonyHeart heart in colonyHearts)
+            {
+                if (heart?.parent != null && heart.parent.Spawned && heart.parent.Map == map)
+                    heart.TickFluidStep(this, solver);
+            }
 
-            // 5. Natural Wild Mana Crystal Blooms (1x1 high-capacity ambient stabilizers: grow > 200%, dissolve < 50%)
+            // 5. Trees of Knowledge non-linear grove Aether drain & growth nourishment
+            ColonyAtlas.TreeOfKnowledgeEcology.TickFluidStep(this, map, solver);
+
+            // 6. Natural Wild Mana Crystal Blooms (1x1 high-capacity ambient stabilizers: grow > 200%, dissolve < 50%)
             WildManaBloomEcology.TickFluidStep(this, map, solver);
         }
 
@@ -1540,6 +1556,7 @@ namespace TorannMagic.AetherFlow
             manaCrucibles.Clear();
             aetherSuppressors.Clear();
             aetherTurrets.Clear();
+            colonyHearts.Clear();
             astrolabesAndObservatories.Clear();
             pipeNetworksDirty = true;
 
@@ -1949,8 +1966,8 @@ namespace TorannMagic.AetherFlow
             cachedVoidPerimeterCells.Clear();
             if (map?.listerThings == null || solver == null) return;
 
-            // Anima Trees, Trees of Knowledge, and Pomana bushes
-            foreach (string plantName in new[] { "Plant_TreeAnima", "TM_TreeOfKnowledge", "TM_Plant_Pomanasyrrium" })
+            // Anima Trees and Pomana bushes (Trees of Knowledge siphon ambient Aether via TreeOfKnowledgeEcology)
+            foreach (string plantName in new[] { "Plant_TreeAnima", "TM_Plant_Pomanasyrrium" })
             {
                 ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(plantName);
                 if (pd == null) continue;

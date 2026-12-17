@@ -162,12 +162,18 @@ namespace TorannMagic.AetherFlow
         public readonly List<CompAetherReservoir> Reservoirs = new List<CompAetherReservoir>();
         public readonly List<CompAetherCrystallizer> Crystallizers = new List<CompAetherCrystallizer>();
         public readonly List<CompAetherTurretFeed> Turrets = new List<CompAetherTurretFeed>();
+        public readonly List<ColonyAtlas.CompColonyHeart> ColonyHearts = new List<ColonyAtlas.CompColonyHeart>();
 
         public bool HasDownstreamConsumers(Thing sender)
         {
             for (int i = 0; i < Turrets.Count; i++)
             {
                 if (Turrets[i]?.parent != sender && Turrets[i].CanAcceptFromPipe)
+                    return true;
+            }
+            for (int i = 0; i < ColonyHearts.Count; i++)
+            {
+                if (ColonyHearts[i]?.parent != sender && ColonyHearts[i].CanAcceptPureManaFromPipe)
                     return true;
             }
             for (int i = 0; i < Crystallizers.Count; i++)
@@ -210,6 +216,18 @@ namespace TorannMagic.AetherFlow
                 if (turr == null || turr.parent == sender || !turr.CanAcceptFromPipe) continue;
                 float taken = turr.AcceptFluidFromPipe(impuritySlot, remaining);
                 remaining -= taken;
+            }
+
+            // 0b. Feed connected Heart of the Colony with Pure Mana so Colony Atlas resonance stays pressurized
+            if (impuritySlot < 0)
+            {
+                for (int i = 0; i < ColonyHearts.Count && remaining > 0.0001f; i++)
+                {
+                    ColonyAtlas.CompColonyHeart heart = ColonyHearts[i];
+                    if (heart == null || heart.parent == sender || !heart.CanAcceptPureManaFromPipe) continue;
+                    float taken = heart.AcceptFluidFromPipe(impuritySlot, remaining);
+                    remaining -= taken;
+                }
             }
 
             // 1. Feed active Crystallizers next
@@ -1817,6 +1835,7 @@ namespace TorannMagic.AetherFlow
             }
 
             // Invalidate ResearchProjectDef unlock caches so Aether buildings appear/disappear cleanly
+            ColonyAtlas.ColonyAtlasEconomyAndDefSync.SyncAetherModeCosts(enabled);
             foreach (string parentRes in new[] { "TM_ArcaneConstruction", "TM_ManaStorage", "TM_AetherEngineering" })
             {
                 ResearchProjectDef rp = DefDatabase<ResearchProjectDef>.GetNamedSilentFail(parentRes);

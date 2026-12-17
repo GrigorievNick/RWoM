@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>発展の手記を筆写する</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>『知識の木材』を上質な紙葉へと圧延し、マジサイトインクで書き記してコロニーアトラス用の『発展の手記』を作成する。</TM_CraftDevelopmentNotes.description>
@@ -6,4 +6,10 @@
   <TM_CraftDevelopmentNotesBulk.label>発展の手記を筆写する x4</TM_CraftDevelopmentNotesBulk.label>
   <TM_CraftDevelopmentNotesBulk.description>『知識の木材』とマジサイトインクをまとめて使い、製本された『発展の手記』を4冊作成する。</TM_CraftDevelopmentNotesBulk.description>
   <TM_CraftDevelopmentNotesBulk.jobString>発展の手記を筆写している（x4）。</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>エーテル聖典を刻む</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>発展の記録2冊、マギサイト150個、純粋マナ結晶（または翡翠と金）からエーテル聖典を作成します。</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>エーテル聖典を刻んでいる。</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>知識の印章を組み立てる</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>古代公理の断片10個を組み合わせて知識の印章を作成します。</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>知識の印章を組み立てている。</TM_AssembleKnowledgeSeal.jobString>
 </LanguageData>

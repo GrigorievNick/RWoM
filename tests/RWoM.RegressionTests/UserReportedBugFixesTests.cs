@@ -90,6 +90,7 @@ internal static class UserReportedBugFixesTests
         yield return new("UserBugFixes.Localization.EightLanguageCompleteXmlAndKeyedParity", EightLanguageCompleteXmlAndKeyedParity);
         yield return new("UserBugFixes.Batch93.ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift", ChronomancerVfxRitualSurgeBioferriteArcanistAndPerspectiveShift);
         yield return new("UserBugFixes.Wiki.AetherEngineeringProstheticsReactionsDeviceGuidesCodexAnd8LanguageParity", WikiAetherEngineeringProstheticsReactionsDeviceGuidesCodexAnd8LanguageParity);
+        yield return new("UserBugFixes.Classic.PhaseStrikeReachHighlightAndElixirPermanentScarHealing", PhaseStrikeReachHighlightAndElixirPermanentScarHealing);
     }
 
     private static void CeEquipmentCacheAndSmokeRewardFallback(RuntimeFixture f)
@@ -6093,6 +6094,178 @@ internal static class UserReportedBugFixesTests
             LanguageDatabase.activeLanguage = oldLang;
             LanguageDatabase.defaultLanguage = oldDefaultLang;
             Current.Game = oldGame;
+        }
+    }
+
+    private static void PhaseStrikeReachHighlightAndElixirPermanentScarHealing(RuntimeFixture f)
+    {
+        using var healthScope = new HealthCheckPatchScope();
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(PawnCapacityDefOf));
+        var oldCapacities = DefDatabase<PawnCapacityDef>.AllDefsListForReading.ToArray();
+        var oldPhase = TorannMagicDefOf.TM_PhaseStrike;
+        var oldElixir = TorannMagicDefOf.TM_Elixir;
+        var oldElixirHd = TorannMagicDefOf.TM_HerbalElixirHD;
+        var oldSettings = Settings.Instance;
+
+        try
+        {
+            if (DefDatabase<PawnCapacityDef>.DefCount == 0)
+                DefDatabase<PawnCapacityDef>.Add(new PawnCapacityDef { defName = "TestElixirCapacity" });
+            Settings.Instance ??= new Settings();
+            TorannMagicDefOf.TM_PhaseStrike ??= f.AddAbility("TM_PhaseStrike");
+            TorannMagicDefOf.TM_Elixir ??= f.AddAbility("TM_Elixir");
+
+            // 1. Bladedancer Phase Strike: Phased Reach (TM_PhaseStrike_ver) expands live targeting AoE highlight & exact cardinal cells
+            var (bladePawn, _, bladeMight) = GrimoireProgressionTests.PawnWithComps(false, true);
+            GrimoireProgressionTests.Set(bladeMight, "initializedIsMightUser", true);
+            GrimoireProgressionTests.Set(bladeMight, "isMightUser", true);
+            var phaseSkillVer = bladeMight.MightData.MightPowerSkill_PhaseStrike.Single(s => s.label == "TM_PhaseStrike_ver");
+
+            var phaseAbility = new MightAbility(bladeMight) { Def = TorannMagicDefOf.TM_PhaseStrike };
+            Type phaseVerbType = typeof(MightAbility).Assembly.GetType("TorannMagic.Verb_PhaseStrike", throwOnError: true)!;
+            var phaseVerb = (AbilityUser.Verb_UseAbility)Activator.CreateInstance(phaseVerbType)!;
+            phaseVerb.caster = bladePawn;
+            phaseVerb.Ability = phaseAbility;
+            phaseVerb.verbProps = TorannMagicDefOf.TM_PhaseStrike.MainVerb;
+
+            int[] expectedCellCounts = [13, 21, 29, 37];
+            for (int lvl = 0; lvl <= 3; lvl++)
+            {
+                phaseSkillVer.level = lvl;
+                float r = phaseVerb.HighlightFieldRadiusAroundTarget(out bool needLoS);
+                Check.Equal(false, needLoS, $"Phase Strike AoE highlight ignores LoS at level {lvl}");
+                Check.Equal(true, UnityEngine.Mathf.Approximately(r, 2.05f + 0.5f * lvl),
+                    $"Phase Strike HighlightFieldRadiusAroundTarget scales with Phased Reach level {lvl}: {r}");
+
+                var cells = GenRadial.RadialCellsAround(IntVec3.Zero, r, true).ToHashSet();
+                Check.Equal(expectedCellCounts[lvl], cells.Count, $"Phase Strike AoE cell count at level {lvl}");
+            }
+            phaseSkillVer.level = 0;
+            Check.Equal(true, GenRadial.RadialCellsAround(IntVec3.Zero, phaseVerb.HighlightFieldRadiusAroundTarget(out _), true).Contains(new IntVec3(2, 0, 0)),
+                "Base Phase Strike (ver=0) includes exact cardinal distance-2 cell");
+            phaseSkillVer.level = 2;
+            Check.Equal(true, GenRadial.RadialCellsAround(IntVec3.Zero, phaseVerb.HighlightFieldRadiusAroundTarget(out _), true).Contains(new IntVec3(3, 0, 0)),
+                "Level 2 Phase Strike (ver=2) includes exact cardinal distance-3 cell");
+
+            // 2. Apothecary Herbal Elixir: Chemistry Lv 3 heals permanent scars without CollectionModified crash + Autocast patient discovery
+            Type elixirCompType = typeof(MightAbility).Assembly.GetType("TorannMagic.HediffComp_HerbalElixir", throwOnError: true)!;
+            var elixirHdDef = new HediffDef
+            {
+                defName = "TestHerbalElixirHD",
+                label = "herbal elixir",
+                hediffClass = typeof(HediffWithComps),
+                maxSeverity = 1.0f,
+                initialSeverity = 0.7f,
+                comps = [new HediffCompProperties { compClass = elixirCompType }]
+            };
+            TorannMagicDefOf.TM_HerbalElixirHD = elixirHdDef;
+
+            var (patient, _, _) = GrimoireProgressionTests.PawnWithComps(false, false);
+            var part = new BodyPartRecord { def = new BodyPartDef { defName = "Torso", hitPoints = 40 }, coverage = 1f };
+            patient.def.race.body = new BodyDef { defName = "TestElixirBody", corePart = part };
+            patient.def.race.body.ResolveReferences();
+            patient.def.race.baseHealthScale = 1f;
+
+            var freshScratch = new Hediff_Injury
+            {
+                def = new HediffDef { defName = "TestFreshCut", label = "cut", injuryProps = new InjuryProps(), maxSeverity = 100f },
+                pawn = patient,
+                Part = part,
+                loadID = 91001
+            };
+            GrimoireProgressionTests.Set(freshScratch, "severityInt", 0.1f);
+
+            var permCompProps = new HediffCompProperties_GetsPermanent { permanentLabel = "old gunshot" };
+            var permScar = new Hediff_Injury
+            {
+                def = new HediffDef
+                {
+                    defName = "TestGunshotScar",
+                    label = "gunshot",
+                    injuryProps = new InjuryProps(),
+                    maxSeverity = 100f,
+                    comps = [permCompProps]
+                },
+                pawn = patient,
+                Part = part,
+                loadID = 91002
+            };
+            var getsPerm = new HediffComp_GetsPermanent { parent = permScar, props = permCompProps, IsPermanent = true };
+            permScar.comps = [getsPerm];
+            GrimoireProgressionTests.Set(permScar, "severityInt", 5.5f);
+
+            Check.Equal(true, freshScratch.CanHealNaturally(), "fresh scratch can heal naturally");
+            Check.Equal(true, permScar.IsPermanent() && !permScar.CanHealNaturally(), "gunshot scar is permanent and cannot heal naturally");
+
+            patient.health.hediffSet.hediffs.Add(freshScratch);
+            patient.health.hediffSet.hediffs.Add(permScar);
+
+            // Autocast discovery check before elixir is applied (remove fresh scratch temporarily to test scar-only patient)
+            var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
+            map.info = new MapInfo { Size = new IntVec3(30, 1, 30) };
+            map.mapPawns = new MapPawns(map);
+            var faction = new Faction { def = new FactionDef { isPlayer = true } };
+            var (apoth, _, _) = GrimoireProgressionTests.PawnWithComps(false, true);
+            GrimoireProgressionTests.Set(apoth, "factionInt", faction);
+            GrimoireProgressionTests.Set(apoth, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(apoth, "positionInt", new IntVec3(10, 0, 10));
+            GrimoireProgressionTests.Set(patient, "factionInt", faction);
+            GrimoireProgressionTests.Set(patient, "mapIndexOrState", (sbyte)0);
+            GrimoireProgressionTests.Set(patient, "positionInt", new IntVec3(14, 0, 10));
+            var oldGame = Current.Game;
+            try
+            {
+                var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+                game.uniqueIDsManager = new UniqueIDsManager();
+                GrimoireProgressionTests.Set(game, "maps", new List<Map> { map });
+                Current.Game = game;
+                GrimoireProgressionTests.Set(map.mapPawns, "pawnsSpawned", new List<Pawn> { apoth, patient });
+
+                patient.health.hediffSet.hediffs.Remove(freshScratch);
+                Check.Equal<Pawn?>(null, TM_Calc.FindNearbyElixirPatient(apoth, 12, elixirVerLevel: 2),
+                    "Elixir autocast ignores scar-only patient below Chemistry Lv 3");
+                Check.Same(patient, TM_Calc.FindNearbyElixirPatient(apoth, 12, elixirVerLevel: 3),
+                    "Elixir autocast discovers scar-only patient at Chemistry Lv 3");
+                patient.health.hediffSet.hediffs.Insert(0, freshScratch);
+
+                var elixirHd = (HediffWithComps)HediffMaker.MakeHediff(elixirHdDef, patient);
+                elixirHd.Severity = 1.0f;
+                var elixirComp = elixirHd.comps.Single(c => c.GetType() == elixirCompType);
+                elixirCompType.GetField("pwrVal")!.SetValue(elixirComp, 3f);
+                elixirCompType.GetField("verVal")!.SetValue(elixirComp, 3f);
+                patient.health.hediffSet.hediffs.Add(elixirHd);
+
+                Check.Equal<Pawn?>(null, TM_Calc.FindNearbyElixirPatient(apoth, 12, elixirVerLevel: 3),
+                    "Elixir autocast skips patient who already has active Herbal Elixir");
+
+                string tipBefore = elixirComp.CompTipStringExtra;
+                Check.Equal(true, !string.IsNullOrEmpty(tipBefore) && (tipBefore.Contains("5.5") || tipBefore.Contains("5,5")),
+                    $"Herbal Elixir tooltip reports active permanent scar severity: {tipBefore}");
+
+                // Simulate full 24h maxed Elixir decay (200 intervals of 300 ticks)
+                var tickAction = elixirCompType.GetMethod("TickAction", BindingFlags.Instance | BindingFlags.Public)!;
+                for (int step = 0; step < 200; step++)
+                {
+                    elixirHd.Severity = UnityEngine.Mathf.Max(0.005f, 1.0f - (step / 200f));
+                    tickAction.Invoke(elixirComp, null);
+                }
+
+                Check.Equal(true, freshScratch.Severity <= 0f, "fresh wound healed without mutating active foreach");
+                Check.Equal(true, permScar.Severity <= 0f, $"5.5 HP permanent scar fully healed over one maxed 24h Elixir (remaining: {permScar.Severity})");
+            }
+            finally
+            {
+                Current.Game = oldGame;
+            }
+        }
+        finally
+        {
+            DefDatabase<PawnCapacityDef>.Clear();
+            foreach (var c in oldCapacities) DefDatabase<PawnCapacityDef>.Add(c);
+            TorannMagicDefOf.TM_PhaseStrike = oldPhase;
+            TorannMagicDefOf.TM_Elixir = oldElixir;
+            TorannMagicDefOf.TM_HerbalElixirHD = oldElixirHd;
+            Settings.Instance = oldSettings;
         }
     }
 }

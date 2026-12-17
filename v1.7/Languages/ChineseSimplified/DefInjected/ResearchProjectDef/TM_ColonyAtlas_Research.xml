@@ -1,5 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>知识之树</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>学习培育古老的知识之树，并在抄写台用其蕴含共鸣的木材与魔晶墨水装订制作殖民地图谱所需的发展手记。</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>殖民地之心</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>解锁建造宏伟的「殖民地之心」与「星图副核心」，并可在抄写台铭刻「以太法典」以开启深层殖民地星图。</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>核心稳定化 I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>调谐殖民地之心内部的初级灵脉晶格，永久降低其 20% 的被动魔力消耗。</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>核心稳定化 II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>完善殖民地之心的双相以太约束环，永久降低其 40% 的被动魔力消耗。</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>核心稳定化 III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>令殖民地之心达到近乎无损的超导共鸣，永久降低其 60% 的被动魔力消耗。</TM_HeartStabilization_III.description>
 </LanguageData>

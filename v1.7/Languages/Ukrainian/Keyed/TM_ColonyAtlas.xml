@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_Atlas_Title>Атлас колонії</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>Атлас колонії</TM_Atlas_StatPartLabel>
@@ -93,7 +93,6 @@
   <TM_Atlas_Keystone_med_0>Благодать архіцілителя</TM_Atlas_Keystone_med_0>
   <TM_Atlas_Keystone_med_1>Безсмертна життєсила</TM_Atlas_Keystone_med_1>
   <TM_Atlas_Keystone_med_2>Бастіон спокою</TM_Atlas_Keystone_med_2>
-  <!-- Сузір'я інтеграцій -->
   <TM_Atlas_Cluster_CE>Балістика та вишкіл</TM_Atlas_Cluster_CE>
   <TM_Atlas_Cluster_VPE>Псі-резонанс</TM_Atlas_Cluster_VPE>
   <TM_Atlas_Cluster_VGE>Зоряна інженерія</TM_Atlas_Cluster_VGE>
@@ -128,4 +127,73 @@
   <TM_Atlas_MaxScalingHint>Макс. Рів. {0}: ×{1} до бонусу (+50% бази за доп. рів.)</TM_Atlas_MaxScalingHint>
   <TM_Atlas_TotalRanks>Сумарний ранг вузлів</TM_Atlas_TotalRanks>
   <TM_Atlas_NotesSpent>Вкладено Нотаток</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>Ліва підгілка</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>Центральна підгілка</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>Права підгілка</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>Підгілка</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>Ліміт гаю: {0}/{1} активних Дерев Знань</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>Ріст зупинено: досягнуто ліміту в {0} Дерев Знань (на мапі: {1})</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Ефірне голодування ({0}% &lt; 20%): ріст зупинено · Споживання гаю ×{2} (дерев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>Брак ефіру ({0}%): швидкість росту {1}% · Споживання гаю ×{3} (дерев: {2})</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>Живлення ефіром ({0}%): швидкість росту {1}% · Споживання гаю ×{3} (дерев: {2})</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>досягнуто ліміту в {0} Дерев Знань на мапу</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>Відкрити Атлас Колонії</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>Відкрити сузір'я Атласу Розвитку, заживлене від цього Серця Колонії.</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>Резонанс Атласу: {0}% · Навантаження: {1} од. · Зменшення відтоку: -{2}%</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>Споживання ефіру: {0}/с · Буфер труб: {1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>Витрата магіциту: {0} / день</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>Зв'язані Суб'ядра: {0} (зайнято підгілок 3+ кола: {1})</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>На мапі може існувати лише одне Серце Колонії.</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>Немає зв'язку: потрібне Серце Колонії в радіусі {0} кл.</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>Живить підгілку: {0} (резонанс {1}%)</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>Зв'язано з Серцем (резонанс {0}%) · Готове відкрити підгілку 3+ кола</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>Потрібно розміщувати поруч із Серцем Колонії.</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>Потрібно розміщувати не далі {0} кл. від Серця Колонії.</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>Розшифрувати Уламок Ядра ({0}/{1})</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>Усі Уламки Ядра ({0}) вже розшифровано</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>Потрібен доступний дослідницький стіл або стіл переписувача</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>Розшифровано Уламків Ядра: {0}/{1} (відкриває технології стабілізації Серця)</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} розшифрував(ла) Уламок Ядра ({1}/{2}) — відкрито дослідження: {3}!</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>Потрібно розшифрованих Уламків Ядра: {0} / {1} (купуються лише у торговців і вивчаються на дослідницькому столі).</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>Сплячий вузол: потрібна 1 Печатка Пізнання для відкриття кластера</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>Сплячий вузол: розпечатайте 2-ге коло гілки «{0}» (1 Печатка Пізнання)</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>Сплячий вузол: збудуйте активне Суб'ядро для «{0}»</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>Сплячий вузол: збудуйте активне Серце Колонії</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>Сплячий вузол: Серцю Колонії бракує мани (резонанс 0%)</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>Потрібне Серце Колонії</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>Резонанс Серця Колонії дорівнює 0%</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>Потрібна 1 Печатка Пізнання для відкриття кластера</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>Потрібна 1 Печатка Пізнання для відкриття 2-го кола «{0}»</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>Потрібне вільне Суб'ядро Атласу біля Серця ({0})</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>Вкладено Ефірних Скрижалей</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>Використовуються для відкриття стартових вузлів 1-го кола.</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>Ефірні Скрижалі</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>Скрижалей</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>Створюються на столі переписувача. Відкривають вузли 2–4 кіл та будь-які покращення до Рів. 2+.</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>Недостатньо Ефірних Скрижалей</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>Печатки Пізнання</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>Фрагменти Давньої Аксіоми (за завдання)</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>10 фрагментів збираються в 1 Печатку (на столі переписувача або кліком тут). Печатки відкривають 2-ге коло гілок та підвищують стелю рівнів вузлів.</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>Серце Колонії</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>Навантаження</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>Серце Колонії: не збудовано (Атлас спить)</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>Пасивний відбір ефіру</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>Витрата магіциту</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>Дослідіть і збудуйте Серце Колонії, щоб живити всі бонуси Атласу. З ростом прокачування споживання мани зростає; зменшуйте його технологіями за Уламки Ядра.</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>Суб'ядра</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>Кожна підгілка 3+ кола (всього 18 у 6 гілках) потребує 1 активного Суб'ядра Атласу в радіусі 8.9 клітинок від Серця Колонії.</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>Стеля вузлів</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>Максимальний рівень покращення будь-якого вузла Атласу. Витратьте 1 Печатку Пізнання (з 10 квестових фрагментів), щоб підняти стелю на +1 аж до Рів. 6.</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>Уламки Ядра</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>Уламки Ядра продаються лише у рідкісних торговців. Вивчіть їх на дослідницькому столі, щоб відкрити Стабілізацію Серця I/II/III (-20% / -40% / -60% відбору мани).</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>ЛКМ — розпечатати за 1 Печатку Пізнання</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>Сплячий вузол</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>ЛКМ — витратити 1 Печатку і підняти стелю рівнів</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>Підніміть стелю рівнів за 1 Печатку Пізнання</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>Шлях</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>Коло {0}</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>Коло I · Нотатки</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>Коло II · Печатка гілки</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>Коло III · Суб-ядро</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>Коло IV · Ключові вузли</TM_Atlas_RingBadge_4>
 </LanguageData>

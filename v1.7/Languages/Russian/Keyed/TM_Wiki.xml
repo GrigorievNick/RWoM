@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Title & Common -->
   <TM_WikiTitle>Энциклопедия Гримуара</TM_WikiTitle>
   <TM_WikiSearch>Поиск:</TM_WikiSearch>
   <TM_WikiEmpty>Подходящих статей не найдено.</TM_WikiEmpty>
-
-  <!-- Tabs & Navigation -->
   <TM_WikiTab_Path>Мой путь</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Классы</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Заклинания</TM_WikiTab_Spells>
@@ -20,8 +17,6 @@
   <TM_WikiRelatedLinks>Связанные статьи</TM_WikiRelatedLinks>
   <TM_WikiRelatedItems>Предметы и постройки</TM_WikiRelatedItems>
   <TM_WikiOpenLoadouts>Открыть наборы панели</TM_WikiOpenLoadouts>
-
-  <!-- Filters -->
   <TM_WikiFilter_All>Все</TM_WikiFilter_All>
   <TM_WikiFilter_Magic>Магия</TM_WikiFilter_Magic>
   <TM_WikiFilter_Might>Сила</TM_WikiFilter_Might>
@@ -40,8 +35,6 @@
   <TM_WikiFilter_Crafting>Крафт</TM_WikiFilter_Crafting>
   <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
   <TM_WikiFilter_Interactive>С примерами</TM_WikiFilter_Interactive>
-
-  <!-- Badges & Short Labels -->
   <TM_WikiDomain_Magic>Магия</TM_WikiDomain_Magic>
   <TM_WikiDomain_Might>Сила</TM_WikiDomain_Might>
   <TM_WikiDomain_Hybrid>Гибрид</TM_WikiDomain_Hybrid>
@@ -60,8 +53,6 @@
   <TM_WikiMartialClasses>Доступно классам: {0}.</TM_WikiMartialClasses>
   <TM_WikiWeaponReq>Требуемое снаряжение: {0}.</TM_WikiWeaponReq>
   <TM_WikiPassiveNote>Пассивная способность: работает автоматически после изучения и не занимает активный слот применения.</TM_WikiPassiveNote>
-
-  <!-- Ability Inspector -->
   <TM_WikiRankInspector>Интерактивный инспектор рангов</TM_WikiRankInspector>
   <TM_WikiRankBase>База</TM_WikiRankBase>
   <TM_WikiStat_Mana>Мана</TM_WikiStat_Mana>
@@ -77,15 +68,11 @@
   <TM_WikiCells>{0} кл.</TM_WikiCells>
   <TM_WikiSelf>На себя</TM_WikiSelf>
   <TM_WikiBlockedByManaAllergy>Заблокировано для этой пешки из-за аллергии на ману</TM_WikiBlockedByManaAllergy>
-
-  <!-- Class Stage Stepper -->
   <TM_WikiStageStepper>Интерактивные ступени прогрессии</TM_WikiStageStepper>
   <TM_WikiStageBook>Требуемая книга: {0}</TM_WikiStageBook>
   <TM_WikiStageOffering>Подношение для вознесения: {0}</TM_WikiStageOffering>
   <TM_WikiStageSpells>Способности на этой ступени:</TM_WikiStageSpells>
   <TM_WikiStageNoSpells>Новых активных заклинаний на этой ступени нет (см. пассивы и испытания класса).</TM_WikiStageNoSpells>
-
-  <!-- Bestiary -->
   <TM_WikiBestiaryCat_Golems>Голем</TM_WikiBestiaryCat_Golems>
   <TM_WikiBestiaryCat_Summons>Призыв</TM_WikiBestiaryCat_Summons>
   <TM_WikiBestiaryCat_Hostile>Враг</TM_WikiBestiaryCat_Hostile>
@@ -97,8 +84,6 @@
   <TM_WikiStat_ArmorSharp>Броня (реж.)</TM_WikiStat_ArmorSharp>
   <TM_WikiStat_ArmorBlunt>Броня (дроб.)</TM_WikiStat_ArmorBlunt>
   <TM_WikiStat_MarketValue>Цена</TM_WikiStat_MarketValue>
-
-  <!-- Mechanics Categories & Guides -->
   <TM_WikiMechCat_Core>Базовые механики</TM_WikiMechCat_Core>
   <TM_WikiMechCat_Crafting>Магический крафт</TM_WikiMechCat_Crafting>
   <TM_WikiMechCat_Odyssey>Космическая магия Odyssey</TM_WikiMechCat_Odyssey>
@@ -107,8 +92,6 @@
   <TM_WikiGuide_SpaceSupport>Орбитальное жизнеобеспечение</TM_WikiGuide_SpaceSupport>
   <TM_WikiGuide_SpaceSpells>Космические заклинания</TM_WikiGuide_SpaceSpells>
   <TM_WikiResearchStatus>Требуемые исследования</TM_WikiResearchStatus>
-
-  <!-- Hard Mode Healing Guide & Interactive Simulator -->
   <TM_WikiMech_HardModeHealing_Title>Хардкорное магическое лечение</TM_WikiMech_HardModeHealing_Title>
   <TM_WikiMech_HardModeHealing_Body>Опциональный режим сложности в настройках мода, не позволяющий мгновенно полностью отлечивать пешку в бою.\n\nПри включении магическое лечение начинается с 45% эффективности и накладывает на цель «Усталость от магического лечения». Повторные исцеления ослабляются вплоть до минимума в 10%, пока усталость не спадёт. Работает для Исцеления, Продвинутого исцеления, Круга исцеления, Регенерации, Тотема исцеления, Успокаивающего бальзама, Святого гнева, Внутреннего исцеления и свитков/предметов лечения.</TM_WikiMech_HardModeHealing_Body>
   <TM_WikiSim_HardHeal_Title>Интерактивный симулятор усталости от лечения</TM_WikiSim_HardHeal_Title>
@@ -121,8 +104,6 @@
   <TM_WikiSim_Reset>Сброс</TM_WikiSim_Reset>
   <TM_WikiSim_FatigueBar>Усталость от лечения: {0}% · Следующий множитель: {1}% ({2} HP)</TM_WikiSim_FatigueBar>
   <TM_WikiSim_LastCast>Последний каст вылечил {0} из {1} HP ({2}%). Всего за {3} кастов: {4} HP.</TM_WikiSim_LastCast>
-
-  <!-- Mana Allergy Guide & Interactive Checker -->
   <TM_WikiMech_ManaAllergy_Title>Аллергия на ману (черта и ген Biotech)</TM_WikiMech_ManaAllergy_Title>
   <TM_WikiMech_ManaAllergy_Body>Персонаж с чертой или геном Biotech «Аллергия на ману» физически отторгает магическую энергию.\n\nОграничения: не может пробудиться как маг, читать книги магических классов, Самоцвет прозрения (магия) и свитки заклинаний, не может получить магический дар через ритуал Ideology и не поддаётся магическому воскрешению (Воскрешение, Обращение времени, свитки воскрешения).\n\nПреимущества: +0.15 к скорости, +4 к уклонению в ближнем бою, +15% сопротивления токсинам, -25% психочувствительности и полный доступ ко всем боевым классам (Сила).</TM_WikiMech_ManaAllergy_Body>
   <TM_WikiSim_Allergy_Title>Интерактивная проверка совместимости</TM_WikiSim_Allergy_Title>
@@ -135,35 +116,33 @@
   <TM_WikiSim_Allergy_RowMight>Боевые классы (Сила) и боевые руководства</TM_WikiSim_Allergy_RowMight>
   <TM_WikiSim_Allowed>ДОСТУПНО</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>ЗАБЛОКИРОВАНО</TM_WikiSim_Blocked>
-
-  <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Панель способностей и наборы</TM_WikiMech_AbilityBar_Title>
   <TM_WikiMech_AbilityBar_Body>Позволяет поддерживать порядок на панели команд у высокоуровневых магов и гибридов.\n\nНаборы (Loadouts): нажмите кнопку «Панель способностей», чтобы скрыть все умения RWoM или создать до 6 собственных наборов (Бой, Лечение, Быт). Зажмите Shift и кликните по кнопке для мгновенного переключения наборов. Метки в углу иконок чётко разделяют [AUTO] (автокаст по КД) и [AURA] (поддерживаемые ауры).\n\nГорячие клавиши и иконки: в «Настройки мода -&gt; Горячие клавиши» можно переназначить слоты умений 1–10, оверлеи потоков эфира (F7 карта / F8 планета), Гримуар, Атлас колонии и смену наборов. В «Настройки мода -&gt; Отображение» можно вернуть классические иконки способностей. Полностью совместимо с аватарами Perspective Shift.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Интерактивный статус панели</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Текущий режим у {0}: {1} (сохранено наборов: {2})</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>Все способности RWoM скрыты</TM_WikiSim_Bar_Hidden>
   <TM_WikiSim_Bar_All>Показаны все способности</TM_WikiSim_Bar_All>
-
-  <!-- Arcane Growth Vat -->
   <TM_WikiMech_ArcaneVat_Title>Магический чан выращивания (Biotech)</TM_WikiMech_ArcaneVat_Title>
   <TM_WikiMech_ArcaneVat_Body>Средневековый автономный чан выращивания из Biotech, работающий на сыром магиците вместо электричества и промышленных компонентов.\n\nНе подключается к электросети, игнорирует солнечные вспышки и расходует 4 ед. сырого магицита в день только во время активного роста пешки или эмбриона. Открывается исследованием «Магическая ковка».</TM_WikiMech_ArcaneVat_Body>
   <TM_WikiSim_Vat_Title>Интерактивный калькулятор расхода магицита</TM_WikiSim_Vat_Title>
   <TM_WikiSim_Vat_Days>Длительность выращивания: {0} дн.</TM_WikiSim_Vat_Days>
   <TM_WikiSim_Vat_Result>Потребуется сырого магицита: {0} ед. (4 ед./день, бак 60 = 15 дней на одной заправке). Электричество: 0 Вт.</TM_WikiSim_Vat_Result>
-
-  <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Прогрессия классов и дисциплины</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Развитие плоти (Нежить-слуги)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Поднятая нежить развивается через ветку «Развитие плоти», открывая «Пожирание» и боевые/трудовые специализации.\n\nАвтопожирание и защита ценных тел: включите «Автопожирание» у нежити (или управляйте всей нежитью сразу кнопками контроля/остановки у Некроманта и Лича), чтобы слуги сами поглощали павших рейдеров — включая расы на базе HAR. Переключатель «Защита ценных трупов» не даёт нежити трогать колонистов, трофейную фауну и отмеченные тела.\n\nАвтоэкипировка оружия по умолчанию ОТКЛЮЧЕНА для каждой нежити, чтобы слуги не забирали снаряжение колонии без вашего разрешения.</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>Атлас колонии, Дерево знаний и Заметки о развитии</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>Атлас колонии (вкладка «Атлас» на нижней панели) — это общая пассивная сеть развития, навсегда усиливающая всех поселенцев вашей колонии.\n\nДерево знаний: открывается исследованием «Дерево знаний». Растёт около 30 дней (как дуб) и при рубке даёт Древесину знаний — резонирующее дерево, пригодное как для переписывания, так и для создания магической мебели, скульптур, стен и дверей.\n\nЗаметки о развитии: создаются на Столе переписчика из Древесины знаний и сырого магицита (по 1 или по 4 шт.), а также встречаются в наградах за квесты. Тратятся прямо во вкладке «Атлас» для открытия связанных узлов и ветвей с бонусами к экономике, бою, магии и выживанию.</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Атлас Колонии, Сердце Колонии и Субядра</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>Атлас Развития (нижняя вкладка «Атлас») — общеколониальное созвездие пассивных бонусов, питаемое монументальной магической инфраструктурой.
+
+Сердце Колонии и Субядра: Изучите «Сердце Колонии», чтобы возвести центральный обелиск (1 на карту). Он постоянно поглощает окружающий эфир (или чистую ману из подключённых труб и резервуаров; при выключенном Эфире — магицит) пропорционально активной нагрузке Атласа. Каждая подветка 3+ круга (всего 18 в 6 ветках) требует постройки 1 активного Субядра Атласа в радиусе 8.9 клеток от Сердца.
+
+Дерево Знаний: Даёт Древесину Знаний. При включённом Эфире чем больше деревьев растёт на карте, тем сильнее (нелинейно) они высасывают ману вокруг себя: ниже 50% фона рост замедляется, а ниже 20% — полностью останавливается. При выключенном Эфире действует лимит в 5 активных деревьев на карту.
+
+Валюты, Печати и Осколки Ядра: Стартовые узлы 1-го круга открываются за «Заметки о развитии». Узлы 2–4 кругов и все улучшения до Ур. 2+ требуют «Эфирных Скрижалей» (2 Заметки, 150 магицита и кристаллы чистой маны либо нефрит + золото). Из 10 квестовых «Фрагментов Древней Аксиомы» собирается «Печать Познания» для распечатывания 2-го круга веток и повышения потолка уровней узлов до Ур. 6. Покупайте у торговцев редчайшие «Осколки Ядра» и изучайте их на исследовательском столе, чтобы открыть Стабилизацию Сердца I/II/III (-20% / -40% / -60% подсоса маны).</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Показывать ауру класса у магов и бойцов</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Рисует мягкую цветную ауру под ногами магических и боевых пешек. У колонистов игрока она видна только в режиме призыва; у врагов и нейтралов — постоянно.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Справочник классов и магии (Энциклопедия)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Открывает интерактивный справочник A RimWorld of Magic по всем классам, заклинаниям, боевым приёмам, призывам, големам и механикам мода.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Заклинания и способности класса ({0}) — нажмите для просмотра рангов и превью</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>Эфир</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>Эфир и лей-линии</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>Отключено</TM_WikiSim_DisabledShort>

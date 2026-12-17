@@ -56,17 +56,24 @@ namespace TorannMagic
 
             int verVal = TM_Calc.GetSkillVersatilityLevel(source, TorannMagicDefOf.TM_Elixir, false);
             int pwrVal = TM_Calc.GetSkillPowerLevel(source, TorannMagicDefOf.TM_Elixir, false);
+            var sourceMight = source?.GetCompAbilityUserMight()?.ExistingMightData;
+            if (sourceMight != null && TorannMagicDefOf.TM_Elixir != null)
+            {
+                verVal = Math.Max(verVal, sourceMight.GetSkill_Versatility(TorannMagicDefOf.TM_Elixir)?.level ?? 0);
+                pwrVal = Math.Max(pwrVal, sourceMight.GetSkill_Power(TorannMagicDefOf.TM_Elixir)?.level ?? 0);
+            }
 
             try
             {
                 if (!hitPawn.DestroyedOrNull() && !hitPawn.Dead && hitPawn.Spawned && map != null && hitPawn.health != null && hitPawn.health.hediffSet != null)
                 {
+                    bool hadElixir = hitPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HerbalElixirHD, false);
                     HealthUtility.AdjustSeverity(hitPawn, TorannMagicDefOf.TM_HerbalElixirHD, .7f + (.1f * pwrVal));
-                    HediffComp_HerbalElixir hdhe = hitPawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_HerbalElixirHD, false).TryGetComp<HediffComp_HerbalElixir>();
+                    HediffComp_HerbalElixir hdhe = hitPawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_HerbalElixirHD, false)?.TryGetComp<HediffComp_HerbalElixir>();
                     if(hdhe != null)
                     {
-                        hdhe.pwrVal = pwrVal;
-                        hdhe.verVal = verVal;
+                        hdhe.pwrVal = hadElixir ? Math.Max(hdhe.pwrVal, pwrVal) : pwrVal;
+                        hdhe.verVal = hadElixir ? Math.Max(hdhe.verVal, verVal) : verVal;
                     }
                     SoundInfo info = SoundInfo.InMap(new TargetInfo(caster.Position, caster.Map, false), MaintenanceType.None);
                     TorannMagicDefOf.TM_Powerup?.PlayOneShot(info);

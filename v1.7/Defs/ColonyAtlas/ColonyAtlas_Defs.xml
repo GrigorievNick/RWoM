@@ -6,7 +6,7 @@
     <defName>TM_TreeOfKnowledge</defName>
     <thingClass>TorannMagic.ColonyAtlas.Plant_TreeOfKnowledge</thingClass>
     <label>tree of knowledge</label>
-    <description>A rare, ancient arcane hardwood with pale silver bark and luminous sapphire-violet foliage. It grows at the same stately pace as an oak tree (30 days), and when felled yields Wood of Knowledge — timber steeped in resonant memory that scribes can bind into Notes of Development for the Colony Atlas.</description>
+    <description>A rare, ancient arcane hardwood with pale silver bark and luminous sapphire-violet foliage. It grows at the same stately pace as an oak tree (30 days), and when felled yields Wood of Knowledge — timber steeped in resonant memory that scribes can bind into Notes of Development for the Colony Atlas.\n\nTrees of Knowledge draw ambient Aether as they grow; large dense plantations drain surrounding mana rapidly unless nourished by leylines or Aether conduits (when Aether Flow is disabled, a map can sustain up to 5 active Trees of Knowledge).</description>
     <graphicData>
       <texPath>Things/Plant/TreeOfKnowledge</texPath>
       <graphicClass>Graphic_Random</graphicClass>
@@ -101,11 +101,11 @@
     </tradeTags>
   </ThingDef>
 
-  <!-- ==================== Notes of Development ==================== -->
+  <!-- ==================== Notes of Development (Tier 1 Entry Currency) ==================== -->
   <ThingDef ParentName="ResourceBase">
     <defName>TM_DevelopmentNotes</defName>
     <label>notes of development</label>
-    <description>A carefully bound folio of colony doctrines, arcane diagrams, and field studies scribed on pages pressed from Wood of Knowledge and magicyte ink. Spent directly in the Colony Atlas tab to permanently unlock colony-wide passive bonuses.\n\nCan be crafted at a Scribing Table or earned as quest rewards.</description>
+    <description>A carefully bound folio of colony doctrines, arcane diagrams, and field studies scribed on pages pressed from Wood of Knowledge and magicyte ink. Spent directly in the Colony Atlas tab to unlock Tier 1 entry nodes around the Heart of the Colony, or bound with magicyte and mana crystals into Aether Codices for deeper Atlas rings.</description>
     <graphicData>
       <texPath>Things/Item/Resource/DevelopmentNotes</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -130,7 +130,267 @@
     </thingSetMakerTags>
   </ThingDef>
 
-  <!-- ==================== Research Project ==================== -->
+  <!-- ==================== Aether Codex (Tier 2-4 & Multi-Level Upgrade Currency) ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_AetherCodex</defName>
+    <label>aether codex</label>
+    <description>An inscribed stone-and-gold codex tablet inlaid with condensed mana crystals and dense magicyte runes. Required in the Colony Atlas to unlock Tier 2–4 constellation nodes, satellite clusters, and all multi-level node upgrades (Lv. 2+).\n\nCrafted at a Scribing Table once Heart of the Colony is researched.</description>
+    <graphicData>
+      <texPath>Things/Item/ColonyAtlas/AetherCodex</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+      <Mass>0.35</Mass>
+      <Flammability>0.15</Flammability>
+      <DeteriorationRate>0.25</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>Sellable</tradeability>
+  </ThingDef>
+
+  <!-- ==================== Ancient Axiom Fragment (Quest-Only, 10 -> 1 Seal) ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_AtlasAxiomFragment</defName>
+    <label>ancient axiom fragment</label>
+    <description>A fractured triangular shard of an ancient sapphire-inlaidstone seal recovered exclusively from quests across the rim. Cannot be crafted or bought from traders.\n\nGather 10 Ancient Axiom Fragments to assemble a Seal of Knowledge at a Scribing Table or directly inside the Colony Atlas tab.</description>
+    <graphicData>
+      <texPath>Things/Item/ColonyAtlas/AxiomFragment</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <Mass>0.06</Mass>
+      <Flammability>0.0</Flammability>
+      <DeteriorationRate>0.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <thingSetMakerTags>
+      <li>RewardStandardHighFreq</li>
+      <li>RewardStandardMidFreq</li>
+    </thingSetMakerTags>
+  </ThingDef>
+
+  <!-- ==================== Seal of Knowledge (Assembled from 10 Fragments) ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_AtlasKnowledgeSeal</defName>
+    <label>seal of knowledge</label>
+    <description>A restored stone-and-gold medallion formed by uniting ten Ancient Axiom Fragments around a glowing sapphire core. Spent inside the Colony Atlas to unseal Tier 2 of any major branch, awaken standalone satellite clusters, or raise the global Node Mastery Level Cap (up to Lv. 6).</description>
+    <graphicData>
+      <texPath>Things/Item/ColonyAtlas/KnowledgeSeal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>25</stackLimit>
+    <statBases>
+      <MarketValue>1600</MarketValue>
+      <Mass>0.25</Mass>
+      <Flammability>0.0</Flammability>
+      <DeteriorationRate>0.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+  </ThingDef>
+
+  <!-- ==================== Core Shard (Trader-Only, ~10k Silver Buy Price) ==================== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>TM_AtlasCoreShard</defName>
+    <label>core shard</label>
+    <description>An extraordinarily rare prism of dark resonance glass and gilded casing holding a suspended violet-cyan mana singularity. Sold exclusively by rare arcane, exotic, and orbital merchants — never found in quest rewards or craftable at workbenches.\n\nSelect a researcher and right-click a Core Shard to decode it at a Research Bench or Scribing Table, permanently unlocking the next tier of Heart Stabilization research (-20% / -40% / -60% passive mana drain on the Heart of the Colony).</description>
+    <graphicData>
+      <texPath>Things/Item/ColonyAtlas/CoreShard</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <stackLimit>10</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>7000</MarketValue>
+      <Mass>0.50</Mass>
+      <Flammability>0.0</Flammability>
+      <DeteriorationRate>0.0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <comps>
+      <li Class="TorannMagic.ColonyAtlas.CompProperties_AtlasCoreShard" />
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Job: Decode Core Shard ==================== -->
+  <JobDef>
+    <defName>TM_DecodeAtlasCoreShard</defName>
+    <driverClass>TorannMagic.ColonyAtlas.JobDriver_DecodeAtlasCoreShard</driverClass>
+    <reportString>decoding TargetA at TargetB.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <!-- ==================== Building: Heart of the Colony (3x3 footprint, 5x5 tall obelisk) ==================== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ColonyHeart</defName>
+    <label>heart of the colony</label>
+    <description>The monumental arcane obelisk that anchors and powers your entire Colony Atlas. Only one Heart of the Colony may stand on a map.\n\nPassively draws ambient Aether (or pressurized Pure Mana from connected Aether conduits and reservoirs) in proportion to your unlocked Atlas nodes. At the start its mana appetite is gentle, growing steadily as your constellation expands. Build Atlas Sub-Cores within 8.9 tiles to unlock deep Tier 3+ sub-branches, and research Heart Stabilization using trader-exclusive Core Shards to reduce its mana drain by up to 60%.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/ColonyAtlas/ColonyHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+      <drawOffset>(0,0,0.85)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+      <linkFlags>
+        <li>Custom8</li>
+      </linkFlags>
+      <shadowData>
+        <volume>(2.2, 1.8, 2.2)</volume>
+        <offset>(0, 0, -0.15)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/ColonyAtlas/ColonyHeart_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.65</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <tickerType>Normal</tickerType>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef />
+    <statBases>
+      <MaxHitPoints>1600</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <Beauty>35</Beauty>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <Plasteel>100</Plasteel>
+      <Gold>100</Gold>
+      <TM_KnowledgeWood>150</TM_KnowledgeWood>
+      <RawMagicyte>80</RawMagicyte>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <TM_ManaCrystal_Pure>10</TM_ManaCrystal_Pure>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>TM_ColonyHeartResearch</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>TorannMagic.ColonyAtlas.PlaceWorker_ColonyHeart</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>7.5</glowRadius>
+        <glowColor>(92, 198, 255, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelCapacity>300.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <autoRefuelPercent>0.35</autoRefuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <initialConfigurableTargetFuelLevel>120</initialConfigurableTargetFuelLevel>
+      </li>
+      <li Class="TorannMagic.ColonyAtlas.CompProperties_ColonyHeart">
+        <maxPureBuffer>150</maxPureBuffer>
+        <maxPipeAcceptPerStep>3.2</maxPipeAcceptPerStep>
+        <subCoreRadius>8.9</subCoreRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Building: Atlas Sub-Core (2x2 footprint, 3.75x3.75 tall pylon) ==================== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ColonySubCore</defName>
+    <label>atlas sub-core</label>
+    <description>An ultra-dense arcane resonance pylon built of plasteel, gold, spacer circuitry, Wood of Knowledge, and condensed mana crystals. Must be constructed within 8.9 tiles of the Heart of the Colony, projecting a serene harmonic tether into its apex.\n\nEach active Atlas Sub-Core permanently powers one Tier 3+ sub-branch in the Colony Atlas (18 sub-branches total across the six major disciplines). If a Sub-Core is destroyed, its bound sub-branch falls dormant until the Sub-Core is rebuilt.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/ColonyAtlas/AtlasSubCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.75,3.75)</drawSize>
+      <drawOffset>(0,0,0.75)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+      <shadowData>
+        <volume>(1.45, 1.4, 1.45)</volume>
+        <offset>(0, 0, -0.12)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/ColonyAtlas/AtlasSubCore_MenuIcon</uiIconPath>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <canOverlapZones>false</canOverlapZones>
+    <minifiedDef />
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <WorkToBuild>24000</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <Beauty>22</Beauty>
+    </statBases>
+    <costList>
+      <Plasteel>350</Plasteel>
+      <Gold>400</Gold>
+      <ComponentSpacer>15</ComponentSpacer>
+      <TM_ManaCrystal_Pure>40</TM_ManaCrystal_Pure>
+      <TM_KnowledgeWood>200</TM_KnowledgeWood>
+      <RawMagicyte>150</RawMagicyte>
+    </costList>
+    <constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>TM_ColonyHeartResearch</li>
+    </researchPrerequisites>
+    <placeWorkers>
+      <li>TorannMagic.ColonyAtlas.PlaceWorker_ColonySubCore</li>
+    </placeWorkers>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>5.2</glowRadius>
+        <glowColor>(88, 188, 248, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.ColonyAtlas.CompProperties_ColonySubCore">
+        <maxLinkDistance>8.9</maxLinkDistance>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Research Projects ==================== -->
   <ResearchProjectDef>
     <defName>TM_TreeOfKnowledge</defName>
     <label>tree of knowledge</label>
@@ -143,6 +403,63 @@
     <prerequisites>
       <li>TM_PlantCultivation</li>
       <li>TM_MagicScribing</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TM_ColonyHeartResearch</defName>
+    <label>heart of the colony</label>
+    <tab>TMagic</tab>
+    <description>Architect the monumental Heart of the Colony and its surrounding Atlas Sub-Cores, and inscribe Aether Codices at a Scribing Table to awaken and expand the Colony Atlas.</description>
+    <baseCost>2500</baseCost>
+    <techLevel>Medieval</techLevel>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+    <prerequisites>
+      <li>TM_TreeOfKnowledge</li>
+      <li>TM_MagicCircle</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TM_HeartStabilization_I</defName>
+    <label>heart stabilization I</label>
+    <tab>TMagic</tab>
+    <description>Harmonize the primary ley-lattices inside the Heart of the Colony, permanently reducing its passive mana consumption by 20%.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>4.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+    <prerequisites>
+      <li>TM_ColonyHeartResearch</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TM_HeartStabilization_II</defName>
+    <label>heart stabilization II</label>
+    <tab>TMagic</tab>
+    <description>Refine dual-phase aether containment rings within the Heart of the Colony, permanently reducing its passive mana consumption by 40%.</description>
+    <baseCost>6000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>5.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+    <prerequisites>
+      <li>TM_HeartStabilization_I</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>TM_HeartStabilization_III</defName>
+    <label>heart stabilization III</label>
+    <tab>TMagic</tab>
+    <description>Achieve near-lossless superconducting resonance in the Heart of the Colony, permanently reducing its passive mana consumption by 60%.</description>
+    <baseCost>9000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <researchViewX>6.0</researchViewX>
+    <researchViewY>0.0</researchViewY>
+    <prerequisites>
+      <li>TM_HeartStabilization_II</li>
     </prerequisites>
   </ResearchProjectDef>
 
@@ -239,11 +556,100 @@
     <researchPrerequisite>TM_TreeOfKnowledge</researchPrerequisite>
   </RecipeDef>
 
+  <RecipeDef>
+    <defName>TM_CraftAetherCodex</defName>
+    <label>inscribe aether codex</label>
+    <description>Bind two Notes of Development with 150 raw magicyte and condensed Pure Mana Crystals (or jade and gold when Aether Flow is disabled) into an Aether Codex for Tier 2–4 Colony Atlas nodes and multi-level upgrades.</description>
+    <jobString>Inscribing aether codex.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>2800</workAmount>
+    <workSkill>Intellectual</workSkill>
+    <skillRequirements>
+      <Intellectual>8</Intellectual>
+    </skillRequirements>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_DevelopmentNotes</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </filter>
+        <count>150</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_DevelopmentNotes</li>
+        <li>RawMagicyte</li>
+        <li>TM_ManaCrystal_Pure</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_AetherCodex>1</TM_AetherCodex>
+    </products>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_ColonyHeartResearch</researchPrerequisite>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>TM_AssembleKnowledgeSeal</defName>
+    <label>assemble seal of knowledge</label>
+    <description>Unite ten quest-earned Ancient Axiom Fragments into a complete Seal of Knowledge for unsealing Tier 2 Colony Atlas branches and raising the global Node Mastery Cap.</description>
+    <jobString>Assembling seal of knowledge.</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_MakeStoneBlocks</soundWorking>
+    <workAmount>1500</workAmount>
+    <workSkill>Intellectual</workSkill>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>TM_AtlasAxiomFragment</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>TM_AtlasAxiomFragment</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <TM_AtlasKnowledgeSeal>1</TM_AtlasKnowledgeSeal>
+    </products>
+    <recipeUsers>
+      <li>TableMagicPrinter</li>
+    </recipeUsers>
+    <researchPrerequisite>TM_ColonyHeartResearch</researchPrerequisite>
+  </RecipeDef>
+
   <!-- ==================== Main Tab Button ==================== -->
   <MainButtonDef>
     <defName>TM_ColonyAtlasTab</defName>
     <label>atlas</label>
-    <description>Open the Colony Atlas — a vast passive development tree that permanently empowers your entire colony using Notes of Development.</description>
+    <description>Open the Colony Atlas — a vast passive development constellation powered by the Heart of the Colony and its surrounding Atlas Sub-Cores.</description>
     <tabWindowClass>TorannMagic.ColonyAtlas.MainTabWindow_ColonyAtlas</tabWindowClass>
     <order>66</order>
   </MainButtonDef>

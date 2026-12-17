@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.98",
+      "version": "1.7.2.99",
       "updatedDate": "2026-12-17",
       "changelog": [
+        {
+          "version": "1.7.2.99",
+          "date": "2026-12-17",
+          "note": "Colony Atlas & Heart of the Colony overhaul (Tree of Knowledge Aether scaling & 5-tree non-Aether cap, Heart of the Colony passive mana drain & trader Core Shard stabilization research, Atlas Sub-Core pylons with 3-tier arcane link VFX & isolated Ring III-IV sub-branches, crafted Aetherial Development Codices & quest-only Axiom Fragments/Knowledge Seals, crisp visual Ring I-IV tier boundaries), Bladedancer Phase Strike reach AoE preview & radius fix, Apothecary Elixir permanent scar healing & autocast fix, and Empath / class progression tome right-click diagnostics & residual-trait resilience across 8 languages"
+        },
         {
           "version": "1.7.2.98",
           "date": "2026-12-17",
@@ -64,11 +69,6 @@
           "version": "1.7.2.88",
           "date": "2026-12-15",
           "note": "Fix Medieval Overhaul + Biomes! Polluted Lands Wood Golem Toxwood Plank upgrades & RimLayers cross-floor turret/cover shooting compatibility"
-        },
-        {
-          "version": "1.7.2.87",
-          "date": "2026-12-15",
-          "note": "Add Colorblind-Safe Aether Flow palette (Cividis/Okabe-Ito) with dashed miasma streams & shader hazard hatching, 3D World Globe front/cyclone markers, explicit essence readouts, World density legend bar, and quick [CB] HUD toggle across 8 languages"
         }
       ]
     },

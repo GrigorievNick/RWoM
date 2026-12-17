@@ -1,10 +1,15 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>написати нотатки про розвиток</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>Виготовити «Нотатки про розвиток» для Атласу колонії з Деревини Знань і магіциту.</TM_CraftDevelopmentNotes.description>
   <TM_CraftDevelopmentNotes.jobString>Пише нотатки про розвиток.</TM_CraftDevelopmentNotes.jobString>
-
   <TM_CraftDevelopmentNotesBulk.label>написати нотатки про розвиток ×4</TM_CraftDevelopmentNotesBulk.label>
   <TM_CraftDevelopmentNotesBulk.description>Виготовити партію з 4 «Нотаток про розвиток» із Деревини Знань і магіциту.</TM_CraftDevelopmentNotesBulk.description>
   <TM_CraftDevelopmentNotesBulk.jobString>Пише нотатки про розвиток (×4).</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>начертати ефірну скрижаль</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>Поєднати дві «Нотатки про розвиток», 150 магіциту та кристали чистої мани (або нефрит і золото) в Ефірну Скрижаль.</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>Начертує ефірну скрижаль.</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>скласти печатку пізнання</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>Об'єднати 10 Фрагментів Давньої Аксіоми в Печатку Пізнання.</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>Складає печатку пізнання.</TM_AssembleKnowledgeSeal.jobString>
 </LanguageData>

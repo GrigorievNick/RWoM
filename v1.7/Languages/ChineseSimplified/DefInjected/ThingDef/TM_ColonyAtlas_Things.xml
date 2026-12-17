@@ -1,13 +1,32 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>知识之树</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>一种稀有的古老奥术硬木，长着淡银色的树皮与散发微光的蓝紫色树冠。其生长速度与橡树相仿（30天），砍伐后可获得知识之木——浸透共鸣记忆的珍贵木材，供抄写员装订成殖民地图谱所需的发展手记。</TM_TreeOfKnowledge.description>
-
   <TM_KnowledgeWood.label>知识之木</TM_KnowledgeWood.label>
-    <TM_KnowledgeWood.stuffProps.stuffAdjective>知识之木</TM_KnowledgeWood.stuffProps.stuffAdjective>
-<TM_KnowledgeWood.description>从知识之树上砍伐所得的淡银灰色木材。木纹间隐约流淌着紫蓝色的心材年轮，蕴含着微妙的奥术共鸣，非常适合在抄写台制作发展手记。</TM_KnowledgeWood.description>
-
+  <TM_KnowledgeWood.stuffProps.stuffAdjective>知识之木</TM_KnowledgeWood.stuffProps.stuffAdjective>
+  <TM_KnowledgeWood.description>从知识之树上砍伐所得的淡银灰色木材。木纹间隐约流淌着紫蓝色的心材年轮，蕴含着微妙的奥术共鸣，非常适合在抄写台制作发展手记。</TM_KnowledgeWood.description>
   <TM_DevelopmentNotes.label>发展手记</TM_DevelopmentNotes.label>
   <TM_DevelopmentNotes.description>以知识之木压制的纸页与魔晶墨水精心抄录装订而成的册卷，记录着殖民地纲领、奥术图谱与实地研究。可在殖民地图谱标签页中直接消耗，以永久解锁面向整个殖民地的被动加成。\n\n可在抄写台制作，或作为任务奖励获得。</TM_DevelopmentNotes.description>
-</LanguageData>
+  <TM_AetherCodex.label>以太法典</TM_AetherCodex.label>
+  <TM_AetherCodex.description>镶嵌纯净魔力水晶与浓密魔晶石符文的石金法典石板。用于在殖民地星图中解锁第 2–4 环星座节点、卫星星团以及所有多级节点强化（Lv.2+）。
 
+研究「殖民地之心」后可在魔法抄写台制作。</TM_AetherCodex.description>
+  <TM_AtlasAxiomFragment.label>远古公理残片</TM_AtlasAxiomFragment.label>
+  <TM_AtlasAxiomFragment.description>仅能从任务奖励中获得的古老蓝宝石石印残片，无法制作或从商人处购买。
+
+集齐 10 枚残片即可在魔法抄写台或殖民地星图界面中合成为 1 枚「认知印记」。</TM_AtlasAxiomFragment.description>
+  <TM_AtlasKnowledgeSeal.label>认知印记</TM_AtlasKnowledgeSeal.label>
+  <TM_AtlasKnowledgeSeal.description>由十枚远古公理残片环绕蓝宝石核心拼合而成的石金印章。可在殖民地星图中解封任意分支的第二环、唤醒独立卫星星团，或提升全局节点等级上限（最高 Lv.6）。</TM_AtlasKnowledgeSeal.description>
+  <TM_AtlasCoreShard.label>核心碎片</TM_AtlasCoreShard.label>
+  <TM_AtlasCoreShard.description>封存着紫青色魔力奇点的稀有黑曜共鸣棱镜，仅由稀有商队与轨道商人出售，绝不会出现在任务奖励中，也无法制作。
+
+选中研究员右键点击核心碎片即可在研究台解析，永久解锁下一阶段「核心稳定化」科技（降低殖民地之心 20% / 40% / 60% 的被动魔力消耗）。</TM_AtlasCoreShard.description>
+  <TM_ColonyHeart.label>殖民地之心</TM_ColonyHeart.label>
+  <TM_ColonyHeart.description>支撑并供能整个殖民地星图的宏伟奥术方尖碑，每张地图只能建造一座。
+
+根据已激活的星图节点持续汲取周围以太（或连接管道中的纯净魔力）。在周围 8.9 格内建造星图副核心可解锁第三环起的高阶子分支；通过核心碎片研究稳定化科技最多可降低 60% 魔力消耗。</TM_ColonyHeart.description>
+  <TM_ColonySubCore.label>星图副核心</TM_ColonySubCore.label>
+  <TM_ColonySubCore.description>由塑钢、黄金、先进零部件、智慧之木与纯净魔力水晶构筑的高密度共鸣塔，必须建在殖民地之心 8.9 格以内，并向核心顶端投射柔和的共鸣光束。
+
+每座活跃的星图副核心可支撑殖民地星图中一条第三环+子分支（共 18 条）。若副核心损毁，对应子分支将进入休眠直至重建。</TM_ColonySubCore.description>
+</LanguageData>

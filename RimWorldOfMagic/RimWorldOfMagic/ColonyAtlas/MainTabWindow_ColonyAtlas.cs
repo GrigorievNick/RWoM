@@ -28,6 +28,13 @@ namespace TorannMagic.ColonyAtlas
         private static Texture2D ringTex;
         private static Texture2D glowTex;
         private static Texture2D notesIconTex;
+        private static Texture2D codexIconTex;
+        private static Texture2D sealIconTex;
+        private static Texture2D fragmentIconTex;
+        private static Texture2D shardIconTex;
+        private static Texture2D heartIconTex;
+        private static Texture2D subCoreIconTex;
+        private static readonly Color DormantAmber = new Color(0.86f, 0.56f, 0.22f, 0.96f);
 
         private struct StarDot { public Vector2 Pos; public float Size; public float Phase; public float Alpha; }
         private static StarDot[] starfield;
@@ -144,6 +151,12 @@ namespace TorannMagic.ColonyAtlas
             ringTex = BuildCircleTexture(96, true, false);
             glowTex = BuildCircleTexture(96, false, true);
             notesIconTex = ContentFinder<Texture2D>.Get("Things/Item/Resource/DevelopmentNotes", false);
+            codexIconTex = ContentFinder<Texture2D>.Get("Things/Item/ColonyAtlas/AetherCodex", false);
+            sealIconTex = ContentFinder<Texture2D>.Get("Things/Item/ColonyAtlas/KnowledgeSeal", false);
+            fragmentIconTex = ContentFinder<Texture2D>.Get("Things/Item/ColonyAtlas/AxiomFragment", false);
+            shardIconTex = ContentFinder<Texture2D>.Get("Things/Item/ColonyAtlas/CoreShard", false);
+            heartIconTex = ContentFinder<Texture2D>.Get("Buildings/ColonyAtlas/ColonyHeart_MenuIcon", false);
+            subCoreIconTex = ContentFinder<Texture2D>.Get("Buildings/ColonyAtlas/AtlasSubCore_MenuIcon", false);
 
             var rng = new System.Random(42077);
             starfield = new StarDot[160];
@@ -308,17 +321,23 @@ namespace TorannMagic.ColonyAtlas
             // Outer Grimoire obsidian frame
             Widgets.DrawBoxSolid(inRect, BgObsidian);
 
-            float topBarH = 46f;
+            float topBarH = 44f;
+            float infraBarH = atlas.IsHeartSystemEnforced ? 28f : 0f;
+            float infraGap = atlas.IsHeartSystemEnforced ? 4f : 0f;
             float bottomBarH = 30f;
             float summaryW = showSummary ? 280f : 0f;
-            float bodyH = inRect.height - topBarH - bottomBarH - 12f;
+            float bodyH = inRect.height - topBarH - infraBarH - infraGap - bottomBarH - 12f;
 
             Rect topBar = new Rect(inRect.x, inRect.y, inRect.width, topBarH);
-            Rect canvasRect = new Rect(inRect.x, topBar.yMax + 6f, inRect.width - summaryW - (showSummary ? 8f : 0f), bodyH);
+            Rect infraBar = new Rect(inRect.x, topBar.yMax + 4f, inRect.width, infraBarH);
+            float bodyTop = atlas.IsHeartSystemEnforced ? (infraBar.yMax + 6f) : (topBar.yMax + 6f);
+            Rect canvasRect = new Rect(inRect.x, bodyTop, inRect.width - summaryW - (showSummary ? 8f : 0f), bodyH);
             Rect summaryRect = new Rect(canvasRect.xMax + 8f, canvasRect.y, summaryW, bodyH);
             Rect bottomBar = new Rect(inRect.x, canvasRect.yMax + 6f, inRect.width, bottomBarH);
 
             DrawTopBar(topBar, atlas);
+            if (atlas.IsHeartSystemEnforced)
+                DrawInfrastructureBar(infraBar, atlas);
             DrawBottomBar(bottomBar);
             DrawCanvas(canvasRect, atlas);
             if (showSummary)
@@ -457,52 +476,86 @@ namespace TorannMagic.ColonyAtlas
             TooltipHandler.TipRegion(cntRect,
                 $"{Tr("TM_Atlas_Status_Unlocked", "Unlocked")}: {atlas.UnlockedCount}/{atlas.TotalUnlockableNodes}\n" +
                 $"{Tr("TM_Atlas_TotalRanks", "Total Node Ranks")}: {atlas.TotalLevelsInvested}/{atlas.TotalMaxLevels}\n" +
-                $"{Tr("TM_Atlas_NotesSpent", "Notes Invested")}: {atlas.TotalNotesSpent}");
+                $"{Tr("TM_Atlas_NotesSpent", "Notes Invested")}: {atlas.TotalNotesSpent}\n" +
+                $"{Tr("TM_Atlas_CodicesSpent", "Aether Codices Invested")}: {atlas.TotalCodicesSpent}");
             GUI.color = Color.white;
             x += cntW + 6f;
 
-            // Notes of Development badge with item icon
+            // 1. Notes of Development badge (Tier 1 entry unlocks)
             string notesLabel = $"{notes}";
             Text.Font = GameFont.Small;
-            float badgeW = Math.Max(78f, Text.CalcSize(notesLabel).x + 42f);
+            float badgeW = Math.Max(62f, Text.CalcSize(notesLabel).x + 34f);
             Rect notesRect = new Rect(x, y, badgeW, h);
             Widgets.DrawBoxSolid(notesRect, new Color(0.16f, 0.11f, 0.24f, 0.96f));
             GUI.color = new Color(0.74f, 0.56f, 0.98f, 0.85f);
             Widgets.DrawBox(notesRect, 1);
             GUI.color = Color.white;
             if (notesIconTex != null)
-                GUI.DrawTexture(new Rect(notesRect.x + 5f, notesRect.y + 2f, h - 4f, h - 4f), notesIconTex);
+                GUI.DrawTexture(new Rect(notesRect.x + 4f, notesRect.y + 2f, h - 4f, h - 4f), notesIconTex);
             GUI.color = GoldBright;
             Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(new Rect(notesRect.x + h, notesRect.y, notesRect.width - h - 4f, h), notesLabel);
+            Widgets.Label(new Rect(notesRect.x + h - 2f, notesRect.y, notesRect.width - h, h), notesLabel);
             GUI.color = Color.white;
-            TooltipHandler.TipRegion(notesRect, $"{Tr("TM_Atlas_NotesAvail", "Notes")}: {notes}");
-            x += badgeW + 10f;
+            TooltipHandler.TipRegion(notesRect,
+                $"{Tr("TM_Atlas_NotesAvail", "Notes of Development")}: {notes}\n{Tr("TM_Atlas_NotesUsageTip", "Used to unlock Tier 1 entry nodes around the center.")}");
+            x += badgeW + 6f;
 
-            // 6 Branch Medallion Buttons
-            AtlasBranch[] branches =
+            if (atlas.IsHeartSystemEnforced)
             {
-                AtlasBranch.Warfare, AtlasBranch.Craft, AtlasBranch.Arcane,
-                AtlasBranch.Vitality, AtlasBranch.Nature, AtlasBranch.Medicine
-            };
-            Text.Font = GameFont.Tiny;
-            for (int i = 0; i < branches.Length; i++)
-            {
-                var br = branches[i];
-                string bName = AtlasLocalization.BranchLabel(br);
-                float bw = Mathf.Clamp(Text.CalcSize(bName).x + 18f, 64f, 120f);
-                Rect bRect = new Rect(x, y + 2f, bw, h - 4f);
-                if (DrawGrimoireButton(bRect, bName, AtlasLocalization.BranchColor(br)))
+                // 2. Aether Codices badge (Tier 2+ unlocks & all Lv 2+ multi-level upgrades)
+                int codices = atlas.CountAvailableCodices();
+                string codexLabel = $"{codices}";
+                float codexW = Math.Max(62f, Text.CalcSize(codexLabel).x + 34f);
+                Rect codexRect = new Rect(x, y, codexW, h);
+                Widgets.DrawBoxSolid(codexRect, new Color(0.09f, 0.17f, 0.25f, 0.96f));
+                GUI.color = new Color(0.36f, 0.82f, 0.98f, 0.88f);
+                Widgets.DrawBox(codexRect, 1);
+                GUI.color = Color.white;
+                if (codexIconTex != null)
+                    GUI.DrawTexture(new Rect(codexRect.x + 4f, codexRect.y + 2f, h - 4f, h - 4f), codexIconTex);
+                GUI.color = new Color(0.74f, 0.94f, 1.0f);
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(codexRect.x + h - 2f, codexRect.y, codexRect.width - h, h), codexLabel);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(codexRect,
+                    $"{Tr("TM_Atlas_CodicesAvail", "Aether Codices")}: {codices}\n{Tr("TM_Atlas_CodicesUsageTip", "Crafted at a Scribing Table. Used to unlock Tier 2–4 nodes and upgrade any node to Lv. 2+.")}");
+                x += codexW + 6f;
+
+                // 3. Seals of Knowledge + Quest Axiom Fragments badge (clickable when >= 10 fragments to assemble 1 Seal)
+                int seals = atlas.CountAvailableSeals();
+                int frags = atlas.CountAvailableFragments();
+                bool canAssemble = frags >= ColonyAtlasDefs.FragmentsPerKnowledgeSeal;
+                string sealLabel = $"{seals} ({frags}/{ColonyAtlasDefs.FragmentsPerKnowledgeSeal})";
+                Text.Font = GameFont.Tiny;
+                float sealW = Math.Max(88f, Text.CalcSize(sealLabel).x + h + 10f);
+                Rect sealRect = new Rect(x, y, sealW, h);
+                bool hoverSeal = Mouse.IsOver(sealRect);
+                Widgets.DrawBoxSolid(sealRect, canAssemble
+                    ? new Color(0.24f, 0.19f, 0.08f, hoverSeal ? 0.98f : 0.94f)
+                    : new Color(0.15f, 0.13f, 0.11f, 0.96f));
+                GUI.color = canAssemble ? GoldBright : new Color(0.82f, 0.68f, 0.36f, 0.85f);
+                Widgets.DrawBox(sealRect, 1);
+                GUI.color = Color.white;
+                Texture2D sTex = (seals > 0 || sealIconTex != null) ? (sealIconTex ?? fragmentIconTex) : fragmentIconTex;
+                if (sTex != null)
+                    GUI.DrawTexture(new Rect(sealRect.x + 4f, sealRect.y + 2f, h - 4f, h - 4f), sTex);
+                GUI.color = canAssemble ? GoldBright : new Color(0.94f, 0.88f, 0.72f);
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Widgets.Label(new Rect(sealRect.x + h - 2f, sealRect.y, sealRect.width - h, h), sealLabel);
+                GUI.color = Color.white;
+                if (canAssemble && Widgets.ButtonInvisible(sealRect))
                 {
-                    targetPanWorld = ColonyAtlasGraph.BranchFocus(br);
-                    zoom = Mathf.Max(zoom, 0.56f);
-                    smoothPanning = true;
-                    SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                    if (atlas.TryAssembleKnowledgeSeal(freeGodMode: false))
+                        SoundDefOf.TechprintApplied?.PlayOneShotOnCamera();
                 }
-                x += bw + 5f;
+                string sealTip = $"{Tr("TM_Atlas_SealsAvail", "Seals of Knowledge")}: {seals}\n" +
+                                 $"{Tr("TM_Atlas_FragmentsAvail", "Ancient Axiom Fragments (Quest Reward)")}: {frags}/{ColonyAtlasDefs.FragmentsPerKnowledgeSeal}\n" +
+                                 Tr("TM_Atlas_SealsUsageTip", "10 Fragments assemble into 1 Seal (at a Scribing Table or by clicking here). Seals unseal Tier 2 branches and raise the global Node Mastery Cap.");
+                TooltipHandler.TipRegion(sealRect, sealTip);
+                x += sealW + 8f;
             }
 
-            // Right-aligned Grimoire bronze controls
+            // Right-aligned Grimoire bronze controls (computed first so branch buttons never collide on narrow windows)
             float rx = bar.xMax - 10f;
             float toggleW = 84f;
             rx -= toggleW;
@@ -526,8 +579,33 @@ namespace TorannMagic.ColonyAtlas
                 smoothPanning = true;
             }
 
-            float searchW = Mathf.Clamp(rx - x - 14f, 88f, 175f);
-            if (searchW >= 88f)
+            // 6 Branch Medallion Buttons
+            AtlasBranch[] branches =
+            {
+                AtlasBranch.Warfare, AtlasBranch.Craft, AtlasBranch.Arcane,
+                AtlasBranch.Vitality, AtlasBranch.Nature, AtlasBranch.Medicine
+            };
+            Text.Font = GameFont.Tiny;
+            for (int i = 0; i < branches.Length; i++)
+            {
+                var br = branches[i];
+                string bName = AtlasLocalization.BranchLabel(br);
+                float bw = Mathf.Clamp(Text.CalcSize(bName).x + 16f, 60f, 114f);
+                if (x + bw > rx - 10f)
+                    break;
+                Rect bRect = new Rect(x, y + 2f, bw, h - 4f);
+                if (DrawGrimoireButton(bRect, bName, AtlasLocalization.BranchColor(br)))
+                {
+                    targetPanWorld = ColonyAtlasGraph.BranchFocus(br);
+                    zoom = Mathf.Max(zoom, 0.56f);
+                    smoothPanning = true;
+                    SoundDefOf.Tick_Tiny.PlayOneShotOnCamera();
+                }
+                x += bw + 4f;
+            }
+
+            float searchW = Mathf.Clamp(rx - x - 12f, 84f, 175f);
+            if (searchW >= 84f)
             {
                 rx -= searchW + 8f;
                 Rect sRect = new Rect(rx, y + 2f, searchW, h - 4f);
@@ -539,6 +617,143 @@ namespace TorannMagic.ColonyAtlas
                     Widgets.Label(new Rect(sRect.x + 6f, sRect.y, sRect.width - 8f, sRect.height), Tr("TM_Atlas_SearchHint", "Search bonus..."));
                     GUI.color = Color.white;
                 }
+            }
+
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.UpperLeft;
+        }
+
+        private void DrawInfrastructureBar(Rect bar, GameComponent_ColonyAtlas atlas)
+        {
+            Widgets.DrawBoxSolid(bar, PanelObsidian);
+            GUI.color = new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.48f);
+            Widgets.DrawBox(bar, 1);
+            GUI.color = Color.white;
+
+            float x = bar.x + 10f;
+            float y = bar.y + 3f;
+            float h = bar.height - 6f;
+            Text.Font = GameFont.Tiny;
+
+            float heartEff = atlas.GetGlobalHeartEfficiency(out bool hasHeart, out int opSubCores);
+            int effPct = Mathf.RoundToInt(heartEff * 100f);
+            int loadPts = atlas.ComputeRequestedHeartLoadPoints();
+            float drainFactor = atlas.GetHeartDrainFactor();
+            int redPct = Mathf.RoundToInt((1f - drainFactor) * 100f);
+
+            // 1. Heart of the Colony Resonance Pill
+            string heartText = hasHeart
+                ? $"{Tr("TM_Atlas_HeartLabel", "Heart of the Colony")}: {effPct}% · {Tr("TM_Atlas_LoadShort", "Load")} {loadPts}"
+                : Tr("TM_Atlas_NoHeartBuilt", "Heart of the Colony: Not Built (Atlas Dormant)");
+            Color heartCol = !hasHeart ? DormantAmber
+                : (effPct >= 80 ? new Color(0.46f, 0.94f, 0.72f) : (effPct >= 25 ? GoldBright : new Color(0.95f, 0.45f, 0.42f)));
+            float heartW = Mathf.Min(bar.width * 0.40f, Text.CalcSize(heartText).x + (heartIconTex != null ? h + 16f : 18f));
+            Rect heartRect = new Rect(x, y, heartW, h);
+            Widgets.DrawBoxSolid(heartRect, new Color(0.11f, 0.12f, 0.16f, 0.96f));
+            GUI.color = new Color(heartCol.r, heartCol.g, heartCol.b, 0.78f);
+            Widgets.DrawBox(heartRect, 1);
+            GUI.color = Color.white;
+            if (heartIconTex != null)
+                GUI.DrawTexture(new Rect(heartRect.x + 4f, heartRect.y + 1f, h - 2f, h - 2f), heartIconTex);
+            GUI.color = heartCol;
+            Text.Anchor = TextAnchor.MiddleLeft;
+            float hTextX = heartIconTex != null ? (heartRect.x + h + 4f) : (heartRect.x + 8f);
+            Widgets.Label(new Rect(hTextX, heartRect.y, heartRect.xMax - hTextX - 4f, h), heartText);
+            GUI.color = Color.white;
+
+            string drainDetail;
+            if (AetherFlow.AetherFlowToggleUtility.IsEnabled)
+            {
+                float perSec = CompColonyHeart.ComputeRequiredAetherPerStep(loadPts, drainFactor)
+                    * (60f / AetherFlow.MapComponent_AetherFlow.FluidStepIntervalTicks);
+                drainDetail = $"{Tr("TM_Atlas_AetherSiphonLabel", "Passive Aether Siphon")}: {perSec:0.00}/s (-{redPct}%)";
+            }
+            else
+            {
+                float perDay = CompColonyHeart.ComputeRequiredMagicytePerDay(loadPts, drainFactor);
+                drainDetail = $"{Tr("TM_Atlas_MagicyteDrainLabel", "Magicyte Upkeep")}: {perDay:0.0}/day (-{redPct}%)";
+            }
+            TooltipHandler.TipRegion(heartRect,
+                $"{heartText}\n{drainDetail}\n{Tr("TM_Atlas_HeartTooltip", "Research & build the Heart of the Colony to power all Colony Atlas bonuses. Larger Atlas trees draw more mana; stabilize drain with Core Shard technologies.")}");
+            x += heartW + 8f;
+
+            // 2. Sub-Cores Pill (Bound / Operational)
+            int boundSubs = atlas.BoundSubBranchCount;
+            string subText = $"{Tr("TM_Atlas_SubCoresShort", "Sub-Cores")}: {boundSubs}/{opSubCores}";
+            float subW = Text.CalcSize(subText).x + (subCoreIconTex != null ? h + 16f : 18f);
+            if (x + subW < bar.xMax - 12f)
+            {
+                Rect subRect = new Rect(x, y, subW, h);
+                bool deficit = boundSubs > opSubCores;
+                Widgets.DrawBoxSolid(subRect, new Color(0.11f, 0.13f, 0.19f, 0.96f));
+                GUI.color = deficit ? DormantAmber : new Color(0.44f, 0.80f, 0.98f, 0.80f);
+                Widgets.DrawBox(subRect, 1);
+                GUI.color = Color.white;
+                if (subCoreIconTex != null)
+                    GUI.DrawTexture(new Rect(subRect.x + 4f, subRect.y + 1f, h - 2f, h - 2f), subCoreIconTex);
+                GUI.color = deficit ? DormantAmber : new Color(0.80f, 0.93f, 1.0f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                float sTextX = subCoreIconTex != null ? (subRect.x + h + 4f) : (subRect.x + 8f);
+                Widgets.Label(new Rect(sTextX, subRect.y, subRect.xMax - sTextX - 4f, h), subText);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(subRect,
+                    $"{subText}\n{Tr("TM_Atlas_SubCoresTooltip", "Each Tier 3+ sub-branch (18 total across 6 branches) requires 1 active Atlas Sub-Core built within 8.9 tiles of the Heart of the Colony.")}");
+                x += subW + 8f;
+            }
+
+            // 3. Global Node Mastery Cap Pill (+1 Unseal button when Seal available)
+            int maxLvl = atlas.MaxUnlockedNodeLevel;
+            bool canUnsealCap = maxLvl < GameComponent_ColonyAtlas.AbsoluteMaxNodeLevel && atlas.CanAffordOneSeal(DebugSettings.godMode);
+            string capText = canUnsealCap
+                ? $"{Tr("TM_Atlas_MasteryCapLabel", "Mastery Cap")}: {Tr("TM_Atlas_LevelShort", "Lv.")} {maxLvl}/{GameComponent_ColonyAtlas.AbsoluteMaxNodeLevel} [+1]"
+                : $"{Tr("TM_Atlas_MasteryCapLabel", "Mastery Cap")}: {Tr("TM_Atlas_LevelShort", "Lv.")} {maxLvl}/{GameComponent_ColonyAtlas.AbsoluteMaxNodeLevel}";
+            float capW = Text.CalcSize(capText).x + 18f;
+            if (x + capW < bar.xMax - 12f)
+            {
+                Rect capRect = new Rect(x, y, capW, h);
+                if (canUnsealCap)
+                {
+                    if (DrawGrimoireButton(capRect, capText, GoldBright))
+                    {
+                        if (atlas.TryRaiseMasteryLevelCap(DebugSettings.godMode))
+                            SoundDefOf.TechprintApplied?.PlayOneShotOnCamera();
+                    }
+                }
+                else
+                {
+                    Widgets.DrawBoxSolid(capRect, new Color(0.14f, 0.12f, 0.10f, 0.96f));
+                    GUI.color = new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.72f);
+                    Widgets.DrawBox(capRect, 1);
+                    GUI.color = GoldText;
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    Widgets.Label(capRect, capText);
+                    GUI.color = Color.white;
+                }
+                TooltipHandler.TipRegion(capRect,
+                    Tr("TM_Atlas_MasteryCapTooltip", "Maximum rank any Colony Atlas node can currently reach. Spend 1 Seal of Knowledge (assembled from 10 Quest Axiom Fragments) to raise the global Mastery Cap by +1 up to Lv. 6."));
+                x += capW + 8f;
+            }
+
+            // 4. Core Shards Decoded Pill
+            int shards = atlas.CoreShardsDecoded;
+            string shardText = $"{Tr("TM_Atlas_CoreShardsLabel", "Core Shards")}: {shards}/{ColonyAtlasDefs.MaxCoreShards}";
+            float shardW = Text.CalcSize(shardText).x + (shardIconTex != null ? h + 16f : 18f);
+            if (x + shardW < bar.xMax - 12f)
+            {
+                Rect shardRect = new Rect(x, y, shardW, h);
+                Widgets.DrawBoxSolid(shardRect, new Color(0.14f, 0.10f, 0.18f, 0.96f));
+                GUI.color = new Color(0.70f, 0.50f, 0.95f, 0.78f);
+                Widgets.DrawBox(shardRect, 1);
+                GUI.color = Color.white;
+                if (shardIconTex != null)
+                    GUI.DrawTexture(new Rect(shardRect.x + 4f, shardRect.y + 1f, h - 2f, h - 2f), shardIconTex);
+                GUI.color = new Color(0.88f, 0.78f, 1.0f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                float shTextX = shardIconTex != null ? (shardRect.x + h + 4f) : (shardRect.x + 8f);
+                Widgets.Label(new Rect(shTextX, shardRect.y, shardRect.xMax - shTextX - 4f, h), shardText);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(shardRect,
+                    Tr("TM_Atlas_CoreShardsTooltip", "Core Shards are sold exclusively by rare traders. Decode them at a Research Bench to unlock Heart Stabilization I/II/III (-20% / -40% / -60% mana drain)."));
             }
 
             Text.Font = GameFont.Small;
@@ -612,15 +827,8 @@ namespace TorannMagic.ColonyAtlas
                 }
             }
 
-            // 3. Delicate gilded constellation rings (radii 325, 690, 935, 1295)
-            float[] ringRadii = { 325f, 690f, 935f, 1295f };
-            for (int i = 0; i < ringRadii.Length; i++)
-            {
-                float rr = ringRadii[i] * zoom;
-                GUI.color = new Color(GoldText.r, GoldText.g, GoldText.b, i == 3 ? 0.16f : 0.10f);
-                GUI.DrawTexture(new Rect(originLocal.x - rr, originLocal.y - rr, rr * 2f, rr * 2f), ringTex);
-            }
-            GUI.color = Color.white;
+            // 3. Crisp vector Tier-Boundary circles, Sub-Core / Seal gate pips, and Ring I–IV corridor badges
+            DrawTierBoundariesAndBadges(canvasRect, originLocal, atlas);
 
             // 4. Branch gilded titles around outer constellation
             if (zoom >= 0.20f)
@@ -631,7 +839,7 @@ namespace TorannMagic.ColonyAtlas
                 {
                     var br = (AtlasBranch)i;
                     float ang = i * 60f * Mathf.Deg2Rad;
-                    Vector2 lp = WorldToLocal(new Vector2(Mathf.Cos(ang) * 1415f, Mathf.Sin(ang) * 1415f));
+                    Vector2 lp = WorldToLocal(new Vector2(Mathf.Cos(ang) * 1425f, Mathf.Sin(ang) * 1425f));
                     Color bc = Color.Lerp(AtlasLocalization.BranchColor(br), GoldBright, 0.30f);
                     GUI.color = new Color(bc.r, bc.g, bc.b, 0.85f);
                     Widgets.Label(new Rect(lp.x - 130f, lp.y - 18f, 260f, 36f), AtlasLocalization.BranchLabel(br));
@@ -679,15 +887,16 @@ namespace TorannMagic.ColonyAtlas
 
             HashSet<string> previewPathSet = null;
             List<string> previewPathList = null;
-            int previewPathCost = 0;
+            int previewNotesCost = 0;
+            int previewCodexCost = 0;
             if (hoveredNode != null && !atlas.IsUnlocked(hoveredNode.Id))
             {
-                (previewPathList, previewPathCost) = atlas.FindShortestLockedPath(hoveredNode.Id);
+                (previewPathList, previewNotesCost, previewCodexCost) = atlas.FindShortestLockedPathDetailed(hoveredNode.Id);
                 if (previewPathList.Count > 0)
                     previewPathSet = new HashSet<string>(previewPathList, StringComparer.Ordinal);
             }
 
-            // 5. Two-pass glowing ley-lines
+            // 5. Two-pass glowing ley-lines (dormant unlocked segments render in warm sleeping amber)
             var edges = ColonyAtlasGraph.Edges;
             for (int i = 0; i < edges.Count; i++)
             {
@@ -709,9 +918,17 @@ namespace TorannMagic.ColonyAtlas
 
                 if (aUn && bUn)
                 {
-                    // Soft wide arcane glow + crisp golden ley-line core
-                    Widgets.DrawLine(pa, pb, new Color(bc.r, bc.g, bc.b, 0.35f), Mathf.Max(5.5f, 8.5f * zoom));
-                    Widgets.DrawLine(pa, pb, Color.Lerp(bc, GoldBright, 0.55f), Mathf.Max(2.2f, 3.4f * zoom));
+                    bool edgeDormant = atlas.IsNodeDormant(a.Id, out _) || atlas.IsNodeDormant(b.Id, out _);
+                    if (edgeDormant)
+                    {
+                        Widgets.DrawLine(pa, pb, new Color(DormantAmber.r, DormantAmber.g, DormantAmber.b, 0.24f), Mathf.Max(4.0f, 6.2f * zoom));
+                        Widgets.DrawLine(pa, pb, new Color(DormantAmber.r, DormantAmber.g, DormantAmber.b, 0.62f), Mathf.Max(1.6f, 2.5f * zoom));
+                    }
+                    else
+                    {
+                        Widgets.DrawLine(pa, pb, new Color(bc.r, bc.g, bc.b, 0.35f), Mathf.Max(5.5f, 8.5f * zoom));
+                        Widgets.DrawLine(pa, pb, Color.Lerp(bc, GoldBright, 0.55f), Mathf.Max(2.2f, 3.4f * zoom));
+                    }
                 }
                 else if (onPreviewEdge)
                 {
@@ -720,7 +937,11 @@ namespace TorannMagic.ColonyAtlas
                 }
                 else if (aUn || bUn)
                 {
-                    Widgets.DrawLine(pa, pb, new Color(bc.r, bc.g, bc.b, 0.52f), Mathf.Max(1.8f, 2.5f * zoom));
+                    bool unlockedEndDormant = (aUn && atlas.IsNodeDormant(a.Id, out _)) || (bUn && atlas.IsNodeDormant(b.Id, out _));
+                    Color halfCol = unlockedEndDormant
+                        ? new Color(DormantAmber.r, DormantAmber.g, DormantAmber.b, 0.24f)
+                        : new Color(bc.r, bc.g, bc.b, 0.52f);
+                    Widgets.DrawLine(pa, pb, halfCol, Mathf.Max(1.6f, (unlockedEndDormant ? 1.8f : 2.5f) * zoom));
                 }
                 else
                 {
@@ -743,7 +964,8 @@ namespace TorannMagic.ColonyAtlas
                 int level = atlas.GetNodeLevel(node.Id);
                 int maxLevel = node.MaxLevel;
                 bool unlocked = level >= 1;
-                bool maxed = unlocked && level >= maxLevel;
+                bool dormant = unlocked && atlas.IsNodeDormant(node.Id, out _);
+                bool maxed = unlocked && !dormant && level >= maxLevel;
                 float rankProgress = unlocked && maxLevel > 1 ? (level - 1f) / (maxLevel - 1f) : 0f;
                 bool available = !unlocked && atlas.IsAvailable(node.Id);
                 bool searchMatch = q != null && MatchesSearch(node, q);
@@ -756,6 +978,12 @@ namespace TorannMagic.ColonyAtlas
                     float sr = r * (2.5f + 0.3f * pulse);
                     GUI.color = new Color(1f, 0.90f, 0.35f, 0.90f);
                     GUI.DrawTexture(new Rect(p.x - sr, p.y - sr, sr * 2f, sr * 2f), glowTex);
+                }
+                else if (dormant)
+                {
+                    float gr = r * (1.70f + 0.15f * pulse);
+                    GUI.color = new Color(DormantAmber.r, DormantAmber.g, DormantAmber.b, 0.22f + 0.10f * pulse);
+                    GUI.DrawTexture(new Rect(p.x - gr, p.y - gr, gr * 2f, gr * 2f), glowTex);
                 }
                 else if (node.Tier == AtlasNodeTier.Origin || (unlocked && (node.Tier >= AtlasNodeTier.Notable || maxed)))
                 {
@@ -783,6 +1011,7 @@ namespace TorannMagic.ColonyAtlas
                 float rimR = r * (node.Tier >= AtlasNodeTier.Notable ? 1.24f : 1.16f);
                 GUI.color = hoveredNode == node ? Color.white
                     : onPreviewNode ? new Color(0.45f, 0.94f, 1f, 0.96f)
+                    : dormant ? DormantAmber
                     : maxed ? GoldBright
                     : unlocked ? Color.Lerp(bc, GoldBright, 0.45f + 0.45f * rankProgress)
                     : available ? Color.Lerp(bc, GoldText, 0.35f)
@@ -793,6 +1022,8 @@ namespace TorannMagic.ColonyAtlas
                 Color fill;
                 if (node.Tier == AtlasNodeTier.Origin)
                     fill = GoldBright;
+                else if (dormant)
+                    fill = new Color(bc.r * 0.32f + 0.14f, bc.g * 0.28f + 0.08f, bc.b * 0.24f + 0.04f, 0.96f);
                 else if (unlocked)
                     fill = Color.Lerp(bc, new Color(1f, 0.95f, 0.80f),
                         (node.Tier == AtlasNodeTier.Keystone ? 0.26f : 0.14f) + 0.24f * rankProgress);
@@ -845,27 +1076,36 @@ namespace TorannMagic.ColonyAtlas
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
 
-            // Node click interaction (permanent unlock, Shift+Click shortest path unlock, & multi-level upgrade; no refund)
+            // Node click interaction (permanent unlock, Seal unsealing, Shift+Click shortest path unlock, & multi-level upgrade; no refund)
             if (hoveredNode != null && Event.current.type == EventType.MouseDown && Event.current.button == 0)
             {
                 dragging = false;
                 bool godMode = DebugSettings.godMode;
                 bool shiftHeld = Event.current.shift;
+
                 if (shiftHeld && !atlas.IsUnlocked(hoveredNode.Id) && previewPathList != null && previewPathList.Count > 0
-                    && (godMode || atlas.CountAvailableNotes() >= previewPathCost))
+                    && atlas.CanAffordPath(previewNotesCost, previewCodexCost, godMode))
                 {
                     GameComponent_ColonyAtlas.UnlockPathSynced(hoveredNode.Id, godMode);
                     SoundDefOf.Designate_PlanAdd.PlayOneShotOnCamera();
+                    Event.current.Use();
+                }
+                else if (TryHandleDirectSealUnsealClick(hoveredNode, atlas, godMode))
+                {
+                    SoundDefOf.TechprintApplied?.PlayOneShotOnCamera();
                     Event.current.Use();
                 }
                 else
                 {
                     int curLvl = atlas.GetNodeLevel(hoveredNode.Id);
                     int nextCost = hoveredNode.GetCostForNextLevel(curLvl);
+                    int availCurr = atlas.CountAvailableCurrencyForStep(hoveredNode, curLvl);
                     bool canAdvance = hoveredNode.Tier != AtlasNodeTier.Origin
                         && !atlas.IsMaxLevel(hoveredNode.Id)
-                        && (atlas.IsUnlocked(hoveredNode.Id) ? atlas.CanUpgrade(hoveredNode.Id) : atlas.IsAvailable(hoveredNode.Id))
-                        && (godMode || (nextCost > 0 && atlas.CountAvailableNotes() >= nextCost));
+                        && (atlas.IsUnlocked(hoveredNode.Id)
+                            ? (godMode || atlas.CanUpgrade(hoveredNode.Id))
+                            : (godMode ? atlas.IsGraphAdjacentAvailable(hoveredNode.Id, allowDormantNeighbors: true) : atlas.IsAvailable(hoveredNode.Id)))
+                        && (godMode || (nextCost > 0 && availCurr >= nextCost));
                     if (canAdvance)
                     {
                         GameComponent_ColonyAtlas.AdvanceNodeSynced(hoveredNode.Id, godMode);
@@ -981,14 +1221,55 @@ namespace TorannMagic.ColonyAtlas
             return false;
         }
 
+        private static bool TryHandleDirectSealUnsealClick(AtlasNode node, GameComponent_ColonyAtlas atlas, bool godMode)
+        {
+            if (node == null || atlas == null || !atlas.IsHeartSystemEnforced || node.Tier == AtlasNodeTier.Origin)
+                return false;
+
+            // 1. Unseal Standalone cluster if locked or dormant due to missing cluster seal
+            if (!string.IsNullOrEmpty(node.ClusterId))
+            {
+                var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
+                bool isStandalone = cl?.Spec != null && cl.Spec.AccessMode == TorannMagic.Core.Atlas.AtlasClusterAccessMode.Standalone;
+                if (isStandalone && !atlas.IsStandaloneClusterUnsealed(node.ClusterId)
+                    && (atlas.IsUnlocked(node.Id) || atlas.IsGraphAdjacentAvailable(node.Id))
+                    && atlas.CanAffordOneSeal(godMode))
+                {
+                    return atlas.TryUnsealStandaloneCluster(node.ClusterId, godMode);
+                }
+            }
+
+            // 2. Unseal Branch Tier 2 ring if adjacent (or dormant from old save) and player has a Seal
+            if (node.RingTier >= 2 && !atlas.IsBranchTier2Unsealed(node.Branch)
+                && (atlas.IsUnlocked(node.Id) || atlas.IsGraphAdjacentAvailable(node.Id))
+                && atlas.CanAffordOneSeal(godMode))
+            {
+                return atlas.TryUnsealBranchTier2(node.Branch, godMode);
+            }
+
+            // 3. Raise global Mastery Level Cap when clicking an unlocked node currently capped by Mastery Seal
+            if (!godMode && atlas.IsUnlocked(node.Id) && !atlas.IsNodeDormant(node.Id, out _)
+                && atlas.IsCappedByMasterySeal(node.Id) && atlas.CanAffordOneSeal(false))
+            {
+                return atlas.TryRaiseMasteryLevelCap(false);
+            }
+
+            return false;
+        }
+
         private void DrawHoverCard(Rect canvasRect, Vector2 localMouse, AtlasNode node, GameComponent_ColonyAtlas atlas)
         {
             int level = atlas.GetNodeLevel(node.Id);
+            int effLevel = atlas.GetEffectiveNodeLevel(node.Id);
             int maxLevel = node.MaxLevel;
             bool unlocked = level >= 1;
-            bool maxed = unlocked && level >= maxLevel;
-            bool canUpgrade = unlocked && !maxed && node.Tier != AtlasNodeTier.Origin;
+            string dormantReason = null;
+            bool dormant = unlocked && atlas.IsNodeDormant(node.Id, out dormantReason);
+            bool maxed = unlocked && !dormant && level >= maxLevel;
+            bool canUpgrade = unlocked && !maxed && !dormant && atlas.CanUpgrade(node.Id);
+            bool cappedBySeal = unlocked && !maxed && !dormant && atlas.IsCappedByMasterySeal(node.Id);
             bool available = !unlocked && atlas.IsAvailable(node.Id);
+            bool graphAdj = !unlocked && atlas.IsGraphAdjacentAvailable(node.Id);
 
             List<string> modLines;
             if (node.Tier == AtlasNodeTier.Origin)
@@ -1001,18 +1282,23 @@ namespace TorannMagic.ColonyAtlas
             }
             else if (unlocked)
             {
-                modLines = new List<string>(node.FormatAllModifierLines(AtlasNode.BonusMultiplierForLevel(level)));
+                int displayLvl = dormant ? level : Math.Max(1, effLevel);
+                modLines = new List<string>(node.FormatAllModifierLines(AtlasNode.BonusMultiplierForLevel(displayLvl)));
             }
             else
             {
                 modLines = new List<string>(node.FormatAllModifierLines(1f));
             }
 
+            string subBranchLine = !string.IsNullOrEmpty(node.SubBranchId)
+                ? $"{Tr("TM_Atlas_SubBranchTag", "Sub-Branch")}: {AtlasLocalization.SubBranchLabel(node.SubBranchId)}"
+                : null;
+
             bool showMaxScalingHint = node.Tier != AtlasNodeTier.Origin && !maxed;
-            float cardW = 316f;
+            float cardW = 342f;
             float lineH = 20f;
-            float extraHintH = showMaxScalingHint ? 19f : 0f;
-            float cardH = 82f + Math.Max(1, modLines.Count) * lineH + extraHintH + 28f;
+            float extraHintH = (showMaxScalingHint ? 19f : 0f) + (!string.IsNullOrEmpty(subBranchLine) ? 18f : 0f);
+            float cardH = 82f + Math.Max(1, modLines.Count) * lineH + extraHintH + 30f;
             float cx = localMouse.x + 18f;
             float cy = localMouse.y + 18f;
             if (cx + cardW > canvasRect.width - 8f) cx = localMouse.x - cardW - 14f;
@@ -1024,21 +1310,22 @@ namespace TorannMagic.ColonyAtlas
             Color bc = node.DisplayColor;
 
             Widgets.DrawBoxSolid(r, PanelObsidian);
-            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 3f), maxed ? GoldBright : Color.Lerp(bc, GoldBright, 0.35f));
-            GUI.color = maxed ? GoldBright : new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.78f);
+            Color topAccent = dormant ? DormantAmber : (maxed ? GoldBright : Color.Lerp(bc, GoldBright, 0.35f));
+            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 3f), topAccent);
+            GUI.color = dormant ? DormantAmber : (maxed ? GoldBright : new Color(BronzeBorder.r, BronzeBorder.g, BronzeBorder.b, 0.78f));
             Widgets.DrawBox(r, 1);
             GUI.color = Color.white;
-            DrawCornerBrackets(r, maxed ? GoldBright : Color.Lerp(bc, ArcaneBracket, 0.45f), 9f, 1.5f);
+            DrawCornerBrackets(r, dormant ? DormantAmber : (maxed ? GoldBright : Color.Lerp(bc, ArcaneBracket, 0.45f)), 9f, 1.5f);
 
             float y = r.y + 10f;
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
-            GUI.color = GoldBright;
+            GUI.color = dormant ? DormantAmber : GoldBright;
             Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 24f), node.Label);
             y += 22f;
 
             Text.Font = GameFont.Tiny;
-            GUI.color = maxed ? GoldBright : bc;
+            GUI.color = dormant ? DormantAmber : (maxed ? GoldBright : bc);
             string tierName = Tr("TM_Atlas_Tier_" + node.Tier, node.Tier.ToString());
             string subtitle = AtlasLocalization.BranchLabel(node.Branch);
             if (!string.IsNullOrEmpty(node.ClusterId))
@@ -1046,12 +1333,25 @@ namespace TorannMagic.ColonyAtlas
                 var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
                 if (cl != null) subtitle = cl.Label;
             }
+            string ringPrefix = node.RingTier >= 1 && string.IsNullOrEmpty(node.ClusterId)
+                ? $" · {string.Format(Tr("TM_Atlas_RingShort", "Ring {0}"), ToRomanRing(node.RingTier))}"
+                : "";
             string rankSuffix = node.Tier == AtlasNodeTier.Origin
                 ? ""
-                : $" · {Tr("TM_Atlas_LevelShort", "Lv.")} {level}/{maxLevel}";
-            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{subtitle} · {tierName}{rankSuffix}");
+                : (unlocked && !dormant && effLevel < level
+                    ? $" · {Tr("TM_Atlas_LevelShort", "Lv.")} {effLevel}/{level} ({maxLevel})"
+                    : $" · {Tr("TM_Atlas_LevelShort", "Lv.")} {level}/{maxLevel}");
+            Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), $"{subtitle}{ringPrefix} · {tierName}{rankSuffix}");
             GUI.color = Color.white;
-            y += 22f;
+            y += 20f;
+
+            if (!string.IsNullOrEmpty(subBranchLine))
+            {
+                GUI.color = new Color(0.58f, 0.84f, 0.98f, 0.92f);
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 18f), subBranchLine);
+                GUI.color = Color.white;
+                y += 18f;
+            }
 
             if (node.Tier == AtlasNodeTier.Origin)
             {
@@ -1063,7 +1363,8 @@ namespace TorannMagic.ColonyAtlas
             {
                 for (int i = 0; i < modLines.Count; i++)
                 {
-                    GUI.color = maxed ? GoldBright : (canUpgrade ? new Color(0.86f, 0.98f, 0.78f) : new Color(0.80f, 0.96f, 0.82f));
+                    GUI.color = dormant ? new Color(0.75f, 0.65f, 0.52f)
+                        : (maxed ? GoldBright : (canUpgrade ? new Color(0.86f, 0.98f, 0.78f) : new Color(0.80f, 0.96f, 0.82f)));
                     Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, lineH), modLines[i]);
                     y += lineH;
                 }
@@ -1081,13 +1382,31 @@ namespace TorannMagic.ColonyAtlas
             }
 
             y += 6f;
-            int notes = atlas.CountAvailableNotes();
             int nextCost = node.GetCostForNextLevel(level);
+            bool usesCodex = atlas.UsesAetherCodexForStep(node, level);
+            int availCurrency = atlas.CountAvailableCurrencyForStep(node, level);
+            string currName = usesCodex
+                ? Tr("TM_Atlas_CodicesShort", "Aether Codices")
+                : Tr("TM_Atlas_NotesAvail", "Notes");
+            string needCurrMsg = usesCodex
+                ? Tr("TM_Atlas_NeedCodices", "Not enough Aether Codices")
+                : Tr("TM_Atlas_NeedNotes", "Not enough Notes");
 
             if (node.Tier == AtlasNodeTier.Origin)
             {
                 GUI.color = GoldBright;
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), Tr("TM_Atlas_Status_Unlocked", "Unlocked"));
+            }
+            else if (dormant)
+            {
+                bool canClickUnseal = ((node.RingTier >= 2 && !atlas.IsBranchTier2Unsealed(node.Branch))
+                    || (!string.IsNullOrEmpty(node.ClusterId) && !atlas.IsStandaloneClusterUnsealed(node.ClusterId)))
+                    && atlas.CanAffordOneSeal(DebugSettings.godMode);
+                GUI.color = canClickUnseal ? GoldBright : DormantAmber;
+                string dormTxt = canClickUnseal
+                    ? Tr("TM_Atlas_ClickUnsealRing", "Click to unseal with 1 Seal of Knowledge")
+                    : (dormantReason ?? Tr("TM_Atlas_Status_Dormant", "Dormant"));
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 22f), dormTxt);
             }
             else if (maxed)
             {
@@ -1097,43 +1416,68 @@ namespace TorannMagic.ColonyAtlas
                     : $"Max Level ({level}/{maxLevel})";
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), maxTxt);
             }
+            else if (cappedBySeal)
+            {
+                bool hasSeal = atlas.CanAffordOneSeal(DebugSettings.godMode);
+                GUI.color = hasSeal ? GoldBright : DormantAmber;
+                string capMsg = hasSeal
+                    ? Tr("TM_Atlas_ClickUnsealMastery", "Click to spend 1 Seal & raise Mastery Cap")
+                    : Tr("TM_Atlas_NeedMasterySeal", "Raise Mastery Cap with 1 Seal of Knowledge");
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), capMsg);
+            }
             else if (canUpgrade)
             {
-                bool canAfford = DebugSettings.godMode || notes >= nextCost;
+                bool canAfford = DebugSettings.godMode || availCurrency >= nextCost;
                 GUI.color = canAfford ? GoldBright : new Color(0.95f, 0.45f, 0.45f);
                 string actionTxt = canAfford
                     ? Tr("TM_Atlas_ClickUpgrade", "Click to upgrade")
-                    : Tr("TM_Atlas_NeedNotes", "Not enough Notes");
-                string upgTxt = $"{Tr("TM_Atlas_LevelShort", "Lv.")} {level + 1}/{maxLevel} · {Tr("TM_Atlas_Cost", "Cost")}: {nextCost}  ({actionTxt})";
+                    : needCurrMsg;
+                string upgTxt = $"{Tr("TM_Atlas_LevelShort", "Lv.")} {level + 1}/{maxLevel} · {nextCost} {currName} ({actionTxt})";
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), upgTxt);
             }
             else if (available)
             {
-                bool canAfford = DebugSettings.godMode || notes >= nextCost;
+                bool canAfford = DebugSettings.godMode || availCurrency >= nextCost;
                 GUI.color = canAfford ? GoldBright : new Color(0.95f, 0.45f, 0.45f);
-                string costTxt = $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost}  ({(canAfford ? Tr("TM_Atlas_ClickUnlock", "Click to unlock") : Tr("TM_Atlas_NeedNotes", "Not enough Notes"))})";
+                string costTxt = $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost} {currName} ({(canAfford ? Tr("TM_Atlas_ClickUnlock", "Click to unlock") : needCurrMsg)})";
                 Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), costTxt);
+            }
+            else if (graphAdj && !atlas.CheckInfrastructureGateForUnlock(node, out string gateReason))
+            {
+                bool canClickUnseal = ((node.RingTier >= 2 && !atlas.IsBranchTier2Unsealed(node.Branch))
+                    || (!string.IsNullOrEmpty(node.ClusterId) && !atlas.IsStandaloneClusterUnsealed(node.ClusterId)))
+                    && atlas.CanAffordOneSeal(DebugSettings.godMode);
+                GUI.color = canClickUnseal ? GoldBright : DormantAmber;
+                string gateTxt = canClickUnseal
+                    ? Tr("TM_Atlas_ClickUnsealRing", "Click to unseal with 1 Seal of Knowledge")
+                    : gateReason;
+                Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 22f), gateTxt);
             }
             else
             {
-                var (path, totalCost) = atlas.FindShortestLockedPath(node.Id);
+                var (path, pNotes, pCodex) = atlas.FindShortestLockedPathDetailed(node.Id);
                 if (path.Count >= 2)
                 {
-                    bool canAffordPath = DebugSettings.godMode || notes >= totalCost;
+                    bool canAffordPath = atlas.CanAffordPath(pNotes, pCodex, DebugSettings.godMode);
                     GUI.color = canAffordPath ? new Color(0.50f, 0.94f, 1f) : new Color(0.95f, 0.55f, 0.48f);
                     string pathAction = canAffordPath
                         ? Tr("TM_Atlas_ShiftClickPath", "Shift+Click to unlock path")
-                        : Tr("TM_Atlas_NeedNotes", "Not enough Notes");
-                    string pathLbl = "TM_Atlas_PathCostSummary".CanTranslate()
-                        ? "TM_Atlas_PathCostSummary".Translate(path.Count, totalCost, pathAction).Resolve()
-                        : $"Path ({path.Count} nodes): {totalCost} Notes ({pathAction})";
-                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f), pathLbl);
+                        : (pCodex > 0 && atlas.CountAvailableCodices() < pCodex ? Tr("TM_Atlas_NeedCodices", "Not enough Aether Codices") : Tr("TM_Atlas_NeedNotes", "Not enough Notes"));
+                    string costSummary = pNotes > 0 && pCodex > 0
+                        ? $"{pNotes} {Tr("TM_Atlas_NotesAvail", "Notes")} + {pCodex} {Tr("TM_Atlas_CodicesShort", "Codices")}"
+                        : (pCodex > 0 ? $"{pCodex} {Tr("TM_Atlas_CodicesShort", "Aether Codices")}" : $"{pNotes} {Tr("TM_Atlas_NotesAvail", "Notes")}");
+                    Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
+                        $"{Tr("TM_Atlas_PathPrefix", "Path")} ({path.Count}): {costSummary} ({pathAction})");
                 }
                 else
                 {
                     GUI.color = new Color(0.66f, 0.64f, 0.60f);
                     string lockMsg = Tr("TM_Atlas_NeedAdjacent", "Requires adjacent node");
-                    if (node.IsStandaloneEntry)
+                    if (atlas.IsHeartSystemEnforced && !atlas.CheckInfrastructureGateForUnlock(node, out string gReason) && !string.IsNullOrEmpty(gReason))
+                    {
+                        lockMsg = gReason;
+                    }
+                    else if (node.IsStandaloneEntry)
                     {
                         var cl = ColonyAtlasGraph.GetCluster(node.ClusterId);
                         if (cl?.Spec != null && !cl.Spec.IsAccessAllowed())
@@ -1144,7 +1488,7 @@ namespace TorannMagic.ColonyAtlas
                         }
                     }
                     Widgets.Label(new Rect(r.x + 12f, y, r.width - 24f, 20f),
-                        $"{Tr("TM_Atlas_Cost", "Cost")}: {nextCost} · {lockMsg}");
+                        $"{nextCost} {currName} · {lockMsg}");
                 }
             }
             GUI.color = Color.white;
@@ -1217,6 +1561,204 @@ namespace TorannMagic.ColonyAtlas
                 Widgets.EndScrollView();
             }
             Text.Font = GameFont.Small;
+        }
+
+        private static string ToRomanRing(int ringTier)
+        {
+            switch (ringTier)
+            {
+                case 1: return "I";
+                case 2: return "II";
+                case 3: return "III";
+                case 4: return "IV";
+                default: return ringTier.ToString();
+            }
+        }
+
+        private static readonly string[] OrderedBranchPrefixes = { "war", "crf", "arc", "vit", "nat", "med" };
+
+        private void DrawTierBoundariesAndBadges(Rect canvasRect, Vector2 originLocal, GameComponent_ColonyAtlas atlas)
+        {
+            // Exact inter-tier radial midpoints (zero nodes crossed!):
+            //   Ring I  : 145..325   | Boundary I->II  : 365
+            //   Ring II : 405..690   | Boundary II->III: 718 (Sub-Core double barrier!)
+            //   Ring III: 745..935   | Boundary III->IV: 962
+            //   Ring IV : 990..1295  | Outer frame     : 1335
+            Color ring12Col = new Color(0.95f, 0.78f, 0.36f, 0.42f);
+            Color ring12Echo = new Color(0.95f, 0.78f, 0.36f, 0.16f);
+            Color subCoreCyan = new Color(0.34f, 0.84f, 1.00f, 0.50f);
+            Color subCoreGold = new Color(0.96f, 0.82f, 0.42f, 0.38f);
+            Color ring34Violet = new Color(0.78f, 0.56f, 0.98f, 0.40f);
+            Color outerFrameCol = new Color(GoldText.r, GoldText.g, GoldText.b, 0.22f);
+
+            // 1. Boundary I -> II (Branch Seal threshold at r = 365)
+            DrawCrispCircle(canvasRect, originLocal, 365f * zoom, ring12Col, Mathf.Clamp(1.8f * Mathf.Sqrt(zoom), 1.2f, 2.2f), 112);
+            DrawDashedCircle(canvasRect, originLocal, 372f * zoom, ring12Echo, 1.1f, 56);
+
+            // 2. Boundary II -> III (Sub-Core double arcane barrier at r = 718)
+            DrawCrispCircle(canvasRect, originLocal, 713f * zoom, subCoreCyan, Mathf.Clamp(2.3f * Mathf.Sqrt(zoom), 1.5f, 2.8f), 144);
+            DrawDashedCircle(canvasRect, originLocal, 723f * zoom, subCoreGold, Mathf.Clamp(1.5f * Mathf.Sqrt(zoom), 1.1f, 2.0f), 72);
+
+            // 3. Boundary III -> IV (Outer Crown / Keystones threshold at r = 962) & Outer Rim (1335)
+            DrawDashedCircle(canvasRect, originLocal, 962f * zoom, ring34Violet, Mathf.Clamp(1.7f * Mathf.Sqrt(zoom), 1.2f, 2.1f), 96);
+            DrawCrispCircle(canvasRect, originLocal, 1335f * zoom, outerFrameCol, 1.2f, 144);
+
+            // 4. Gate medallions along Boundary I->II (6 Branch Seal gates) & Boundary II->III (18 Sub-Core gates)
+            atlas.FindBestOperationalHeart(out int opSubCores);
+            float pipScale = Mathf.Clamp(zoom, 0.32f, 1.05f);
+
+            for (int i = 0; i < 6; i++)
+            {
+                var br = (AtlasBranch)i;
+                float baseAng = i * 60f;
+                string prefix = OrderedBranchPrefixes[i];
+
+                // 4a. Branch Tier 2 Seal gate pip at (r = 365, baseAng)
+                float rad0 = baseAng * Mathf.Deg2Rad;
+                Vector2 sealGatePos = originLocal + new Vector2(Mathf.Cos(rad0), Mathf.Sin(rad0)) * (365f * zoom);
+                if (sealGatePos.x >= -16f && sealGatePos.x <= canvasRect.width + 16f
+                    && sealGatePos.y >= -16f && sealGatePos.y <= canvasRect.height + 16f)
+                {
+                    bool unsealed = atlas.IsBranchTier2Unsealed(br);
+                    float gr = 6.2f * pipScale;
+                    if (unsealed)
+                    {
+                        GUI.color = new Color(0.45f, 0.96f, 0.72f, 0.28f);
+                        GUI.DrawTexture(new Rect(sealGatePos.x - gr * 1.9f, sealGatePos.y - gr * 1.9f, gr * 3.8f, gr * 3.8f), glowTex);
+                    }
+                    GUI.color = unsealed ? new Color(0.14f, 0.30f, 0.24f, 0.96f) : new Color(0.18f, 0.14f, 0.10f, 0.96f);
+                    GUI.DrawTexture(new Rect(sealGatePos.x - gr, sealGatePos.y - gr, gr * 2f, gr * 2f), octagonTex);
+                    GUI.color = unsealed ? new Color(0.52f, 0.98f, 0.76f, 0.92f) : new Color(0.88f, 0.66f, 0.28f, 0.75f);
+                    GUI.DrawTexture(new Rect(sealGatePos.x - gr * 1.15f, sealGatePos.y - gr * 1.15f, gr * 2.3f, gr * 2.3f), ringTex);
+                }
+
+                // 4b. 3 Sub-Core sub-branch gate diamonds at r = 718 (left = -18.5°, center = 0°, right = +18.5°)
+                (float da, string subSuffix)[] subGates =
+                {
+                    (-18.5f, "_left"),
+                    (0f, "_center"),
+                    (+18.5f, "_right")
+                };
+                for (int s = 0; s < 3; s++)
+                {
+                    float sRad = (baseAng + subGates[s].da) * Mathf.Deg2Rad;
+                    Vector2 subPos = originLocal + new Vector2(Mathf.Cos(sRad), Mathf.Sin(sRad)) * (718f * zoom);
+                    if (subPos.x < -16f || subPos.x > canvasRect.width + 16f
+                        || subPos.y < -16f || subPos.y > canvasRect.height + 16f)
+                        continue;
+
+                    string subId = prefix + subGates[s].subSuffix;
+                    bool bound = atlas.IsSubBranchBound(subId);
+                    bool powered = bound && atlas.IsSubBranchPowered(subId, opSubCores);
+                    float dr = 6.0f * pipScale;
+
+                    if (powered)
+                    {
+                        GUI.color = new Color(0.36f, 0.88f, 1.0f, 0.34f);
+                        GUI.DrawTexture(new Rect(subPos.x - dr * 2.0f, subPos.y - dr * 2.0f, dr * 4.0f, dr * 4.0f), glowTex);
+                    }
+                    GUI.color = powered ? new Color(0.16f, 0.36f, 0.48f, 0.98f)
+                        : bound ? new Color(0.32f, 0.20f, 0.08f, 0.96f)
+                        : new Color(0.12f, 0.15f, 0.22f, 0.94f);
+                    GUI.DrawTexture(new Rect(subPos.x - dr, subPos.y - dr, dr * 2f, dr * 2f), diamondStarTex);
+                    GUI.color = powered ? new Color(0.62f, 0.95f, 1.0f, 0.96f)
+                        : bound ? DormantAmber
+                        : new Color(0.38f, 0.72f, 0.90f, 0.62f);
+                    GUI.DrawTexture(new Rect(subPos.x - dr * 1.18f, subPos.y - dr * 1.18f, dr * 2.36f, dr * 2.36f), ringTex);
+                }
+            }
+
+            // 5. Corridor Tier Pill Badges in the empty vertical gaps (270° top & 90° bottom — 30° clear of every branch)
+            if (zoom >= 0.24f)
+            {
+                string b1 = Tr("TM_Atlas_RingBadge_1", "Ring I · Notes");
+                string b2 = Tr("TM_Atlas_RingBadge_2", "Ring II · Branch Seal");
+                string b3 = Tr("TM_Atlas_RingBadge_3", "Ring III · Sub-Core");
+                string b4 = Tr("TM_Atlas_RingBadge_4", "Ring IV · Keystones");
+
+                Color c1 = new Color(0.86f, 0.84f, 0.92f, 0.92f);
+                Color c2 = new Color(0.98f, 0.82f, 0.42f, 0.95f);
+                Color c3 = new Color(0.46f, 0.90f, 1.00f, 0.98f);
+                Color c4 = new Color(0.86f, 0.68f, 1.00f, 0.95f);
+
+                float[] corridorDirs = { -1f, +1f }; // -1 = 270° (up), +1 = 90° (down)
+                for (int d = 0; d < corridorDirs.Length; d++)
+                {
+                    float sign = corridorDirs[d];
+                    if (zoom >= 0.34f)
+                        DrawCorridorTierBadge(canvasRect, originLocal + new Vector2(0f, sign * 220f * zoom), b1, c1);
+                    DrawCorridorTierBadge(canvasRect, originLocal + new Vector2(0f, sign * 365f * zoom), b2, c2);
+                    DrawCorridorTierBadge(canvasRect, originLocal + new Vector2(0f, sign * 718f * zoom), b3, c3);
+                    DrawCorridorTierBadge(canvasRect, originLocal + new Vector2(0f, sign * 962f * zoom), b4, c4);
+                }
+            }
+
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.UpperLeft;
+        }
+
+        private static void DrawCorridorTierBadge(Rect canvasRect, Vector2 center, string text, Color accent)
+        {
+            if (center.x < -90f || center.x > canvasRect.width + 90f || center.y < -18f || center.y > canvasRect.height + 18f)
+                return;
+
+            Text.Font = GameFont.Tiny;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            float w = Mathf.Ceil(Text.CalcSize(text).x) + 16f;
+            float h = 18f;
+            Rect pill = new Rect(Mathf.Round(center.x - w * 0.5f), Mathf.Round(center.y - h * 0.5f), w, h);
+
+            Widgets.DrawBoxSolid(pill, new Color(0.06f, 0.07f, 0.10f, 0.92f));
+            GUI.color = new Color(accent.r, accent.g, accent.b, 0.62f);
+            Widgets.DrawBox(pill, 1);
+            GUI.color = accent;
+            Widgets.Label(pill, text);
+        }
+
+        private static void DrawCrispCircle(Rect canvasRect, Vector2 center, float radiusPx, Color color, float width, int segments)
+        {
+            if (radiusPx < 4f) return;
+            // Quick bounding-box reject if the entire circle is outside or canvas is tiny
+            if (center.x + radiusPx < -8f || center.x - radiusPx > canvasRect.width + 8f
+                || center.y + radiusPx < -8f || center.y - radiusPx > canvasRect.height + 8f)
+                return;
+
+            float step = (Mathf.PI * 2f) / segments;
+            Vector2 prev = new Vector2(center.x + radiusPx, center.y);
+            for (int i = 1; i <= segments; i++)
+            {
+                float ang = i * step;
+                Vector2 next = new Vector2(center.x + Mathf.Cos(ang) * radiusPx, center.y + Mathf.Sin(ang) * radiusPx);
+                if (!((prev.x < -12f && next.x < -12f) || (prev.x > canvasRect.width + 12f && next.x > canvasRect.width + 12f)
+                    || (prev.y < -12f && next.y < -12f) || (prev.y > canvasRect.height + 12f && next.y > canvasRect.height + 12f)))
+                {
+                    Widgets.DrawLine(prev, next, color, width);
+                }
+                prev = next;
+            }
+        }
+
+        private static void DrawDashedCircle(Rect canvasRect, Vector2 center, float radiusPx, Color color, float width, int dashPairs)
+        {
+            if (radiusPx < 4f) return;
+            if (center.x + radiusPx < -8f || center.x - radiusPx > canvasRect.width + 8f
+                || center.y + radiusPx < -8f || center.y - radiusPx > canvasRect.height + 8f)
+                return;
+
+            float pairStep = (Mathf.PI * 2f) / dashPairs;
+            float dashArc = pairStep * 0.58f;
+            for (int i = 0; i < dashPairs; i++)
+            {
+                float a0 = i * pairStep;
+                float a1 = a0 + dashArc;
+                Vector2 p0 = new Vector2(center.x + Mathf.Cos(a0) * radiusPx, center.y + Mathf.Sin(a0) * radiusPx);
+                Vector2 p1 = new Vector2(center.x + Mathf.Cos(a1) * radiusPx, center.y + Mathf.Sin(a1) * radiusPx);
+                if ((p0.x < -12f && p1.x < -12f) || (p0.x > canvasRect.width + 12f && p1.x > canvasRect.width + 12f)
+                    || (p0.y < -12f && p1.y < -12f) || (p0.y > canvasRect.height + 12f && p1.y > canvasRect.height + 12f))
+                    continue;
+                Widgets.DrawLine(p0, p1, color, width);
+            }
         }
     }
 }

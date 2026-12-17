@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Title & Common -->
   <TM_WikiTitle>Enciclopedia del grimorio</TM_WikiTitle>
   <TM_WikiSearch>Buscar:</TM_WikiSearch>
   <TM_WikiEmpty>No se encontraron artículos coincidentes.</TM_WikiEmpty>
-
-  <!-- Tabs & Navigation -->
   <TM_WikiTab_Path>Mi vía</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Clases</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Hechizos</TM_WikiTab_Spells>
@@ -20,8 +17,6 @@
   <TM_WikiRelatedLinks>Artículos relacionados</TM_WikiRelatedLinks>
   <TM_WikiRelatedItems>Objetos y edificios</TM_WikiRelatedItems>
   <TM_WikiOpenLoadouts>Abrir gestor de configuraciones</TM_WikiOpenLoadouts>
-
-  <!-- Filters -->
   <TM_WikiFilter_All>Todo</TM_WikiFilter_All>
   <TM_WikiFilter_Magic>Magia</TM_WikiFilter_Magic>
   <TM_WikiFilter_Might>Marcial</TM_WikiFilter_Might>
@@ -40,8 +35,6 @@
   <TM_WikiFilter_Crafting>Fabricación</TM_WikiFilter_Crafting>
   <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
   <TM_WikiFilter_Interactive>Interactivo</TM_WikiFilter_Interactive>
-
-  <!-- Badges & Short Labels -->
   <TM_WikiDomain_Magic>Magia</TM_WikiDomain_Magic>
   <TM_WikiDomain_Might>Marcial</TM_WikiDomain_Might>
   <TM_WikiDomain_Hybrid>Híbrido</TM_WikiDomain_Hybrid>
@@ -60,8 +53,6 @@
   <TM_WikiMartialClasses>Disponible para las clases: {0}.</TM_WikiMartialClasses>
   <TM_WikiWeaponReq>Equipo requerido: {0}.</TM_WikiWeaponReq>
   <TM_WikiPassiveNote>Habilidad pasiva: se activa automáticamente una vez aprendida y no ocupa un espacio de lanzamiento activo.</TM_WikiPassiveNote>
-
-  <!-- Ability Inspector -->
   <TM_WikiRankInspector>Inspector interactivo de rangos</TM_WikiRankInspector>
   <TM_WikiRankBase>Base</TM_WikiRankBase>
   <TM_WikiStat_Mana>Maná</TM_WikiStat_Mana>
@@ -77,15 +68,11 @@
   <TM_WikiCells>{0} casillas</TM_WikiCells>
   <TM_WikiSelf>Uno mismo</TM_WikiSelf>
   <TM_WikiBlockedByManaAllergy>Bloqueado para este personaje por Alergia al maná</TM_WikiBlockedByManaAllergy>
-
-  <!-- Class Stage Stepper -->
   <TM_WikiStageStepper>Etapas de progresión interactivas</TM_WikiStageStepper>
   <TM_WikiStageBook>Libro requerido: {0}</TM_WikiStageBook>
   <TM_WikiStageOffering>Ofrenda de ascensión: {0}</TM_WikiStageOffering>
   <TM_WikiStageSpells>Hechizos desbloqueados en esta etapa:</TM_WikiStageSpells>
   <TM_WikiStageNoSpells>No hay nuevos hechizos activos listados en esta etapa (consulta las pasivas / pruebas de clase).</TM_WikiStageNoSpells>
-
-  <!-- Bestiary -->
   <TM_WikiBestiaryCat_Golems>Gólem</TM_WikiBestiaryCat_Golems>
   <TM_WikiBestiaryCat_Summons>Invocación</TM_WikiBestiaryCat_Summons>
   <TM_WikiBestiaryCat_Hostile>Hostil</TM_WikiBestiaryCat_Hostile>
@@ -97,8 +84,6 @@
   <TM_WikiStat_ArmorSharp>Armadura (Cortante)</TM_WikiStat_ArmorSharp>
   <TM_WikiStat_ArmorBlunt>Armadura (Contundente)</TM_WikiStat_ArmorBlunt>
   <TM_WikiStat_MarketValue>Valor de mercado</TM_WikiStat_MarketValue>
-
-  <!-- Mechanics Categories & Guides -->
   <TM_WikiMechCat_Core>Mecánicas básicas</TM_WikiMechCat_Core>
   <TM_WikiMechCat_Crafting>Fabricación arcana</TM_WikiMechCat_Crafting>
   <TM_WikiMechCat_Odyssey>Magia espacial de Odyssey</TM_WikiMechCat_Odyssey>
@@ -107,8 +92,6 @@
   <TM_WikiGuide_SpaceSupport>Soporte orbital y espacial</TM_WikiGuide_SpaceSupport>
   <TM_WikiGuide_SpaceSpells>Hechizos espaciales orbitales</TM_WikiGuide_SpaceSpells>
   <TM_WikiResearchStatus>Investigación requerida</TM_WikiResearchStatus>
-
-  <!-- Hard Mode Healing Guide & Interactive Simulator -->
   <TM_WikiMech_HardModeHealing_Title>Curación mágica en modo difícil</TM_WikiMech_HardModeHealing_Title>
   <TM_WikiMech_HardModeHealing_Body>Modo de dificultad opcional en los ajustes del mod que evita la recuperación total instantánea en combate mediante magia.\n\nCuando está activado, la curación mágica comienza con una eficacia del 45% y aplica Fatiga de curación arcana al paciente. Las curaciones mágicas repetidas disminuyen hasta un mínimo del 10% hasta que la fatiga se disipa con el tiempo. Se aplica a Curar, Curación avanzada, Círculo de curación, Regeneración, Tótem curativo, Bálsamo calmante, Ira sagrada, Curación interior y objetos de hechizos de curación.</TM_WikiMech_HardModeHealing_Body>
   <TM_WikiSim_HardHeal_Title>Simulador interactivo de fatiga de curación</TM_WikiSim_HardHeal_Title>
@@ -121,8 +104,6 @@
   <TM_WikiSim_Reset>Reiniciar</TM_WikiSim_Reset>
   <TM_WikiSim_FatigueBar>Fatiga de curación arcana: {0}% · Siguiente multiplicador de curación: {1}% ({2} PS)</TM_WikiSim_FatigueBar>
   <TM_WikiSim_LastCast>El último lanzamiento curó {0} PS de {1} PS ({2}%). Total curado en {3} lanzamientos: {4} PS.</TM_WikiSim_LastCast>
-
-  <!-- Mana Allergy Guide & Interactive Checker -->
   <TM_WikiMech_ManaAllergy_Title>Alergia al maná (rasgo y gen de Biotech)</TM_WikiMech_ManaAllergy_Title>
   <TM_WikiMech_ManaAllergy_Body>Un personaje con el rasgo o gen de Biotech Alergia al maná rechaza físicamente la energía arcana.\n\nRestricciones: no puede despertar como mago, no puede leer libros de clase mágica, Gemas de perspicacia (Magia) ni pergaminos de hechizos, no puede recibir concesión mágica de Ideology y no puede ser resucitado mediante Resurrección, Invertir el tiempo ni objetos de hechizos de resurrección.\n\nBeneficios: +0,15 de velocidad de movimiento, +4 de probabilidad de esquiva cuerpo a cuerpo, +15% de resistencia a toxinas, -25% de sensibilidad psíquica y acceso completo a todas las clases marciales.</TM_WikiMech_ManaAllergy_Body>
   <TM_WikiSim_Allergy_Title>Comprobador interactivo de compatibilidad</TM_WikiSim_Allergy_Title>
@@ -135,35 +116,31 @@
   <TM_WikiSim_Allergy_RowMight>Clases marciales y manuales de combate</TM_WikiSim_Allergy_RowMight>
   <TM_WikiSim_Allowed>PERMITIDO</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>BLOQUEADO</TM_WikiSim_Blocked>
-
-  <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Barra de habilidades y configuraciones</TM_WikiMech_AbilityBar_Title>
   <TM_WikiMech_AbilityBar_Body>Mantén limpia tu barra de órdenes en magos e híbridos de alto nivel.\n\nConfiguraciones (Loadouts): haz clic en el botón de la barra de habilidades para ocultar todas las habilidades de RWoM o crear hasta 6 configuraciones (Combate, Curación, Utilidad). Mantén Mayús + clic para alternarlas al instante. Las insignias distinguen [AUTO] (lanzamiento automático) de [AURA] (auras sostenidas).\n\nAtajos e iconos clásicos: en Ajustes del Mod -&gt; Atajos puedes reasignar las ranuras 1–10, las capas de flujo de éter (F7 mapa / F8 planeta), el Grimorio, el Atlas y los conjuntos. En Ajustes -&gt; Pantalla puedes alternar entre los iconos nuevos y los clásicos. Compatible con avatares de Perspective Shift.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Estado interactivo de configuraciones</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Modo actual en {0}: {1} ({2} configuraciones guardadas)</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>Todas las habilidades de RWoM ocultas</TM_WikiSim_Bar_Hidden>
   <TM_WikiSim_Bar_All>Mostrando todas las habilidades</TM_WikiSim_Bar_All>
-
-  <!-- Arcane Growth Vat -->
   <TM_WikiMech_ArcaneVat_Title>Cuba de crecimiento arcana (Biotech medieval)</TM_WikiMech_ArcaneVat_Title>
   <TM_WikiMech_ArcaneVat_Body>Una cuba de crecimiento medieval de Biotech sin conexión eléctrica, alimentada directamente con magicita sin refinar en lugar de electricidad y componentes industriales.\n\nNo requiere cables eléctricos, ignora las erupciones solares y consume 4 unidades de magicita sin refinar al día solo mientras hace crecer activamente a un personaje o embrión. Se desbloquea mediante Forja arcana.</TM_WikiMech_ArcaneVat_Body>
   <TM_WikiSim_Vat_Title>Calculadora interactiva de magicita sin refinar</TM_WikiSim_Vat_Title>
   <TM_WikiSim_Vat_Days>Duración del crecimiento: {0} días</TM_WikiSim_Vat_Days>
   <TM_WikiSim_Vat_Result>Magicita sin refinar estimada necesaria: {0} unidades (a 4/día, capacidad 60 = 15 días por recarga completa). Electricidad requerida: 0 W.</TM_WikiSim_Vat_Result>
-
-  <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Progresión de clases y disciplinas</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Desarrollo de carne (sirvientes no-muertos)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Los no-muertos alzados evolucionan mediante Desarrollo de carne, desbloqueando Devorar y rasgos de combate o trabajo.\n\nAutodevorar y protección de cadáveres valiosos: activa Autodevorar en un sirviente (o usa los controles maestros del Nigromante/Liche) para que consuma asaltantes hostiles caídos, incluidas razas alienígenas HAR. Mantén activada la Protección de cadáveres valiosos para evitar que consuman colonos, fauna trofeo o cuerpos designados.\n\nEl autoequipado de armas está DESACTIVADO por defecto para que no tomen armas de la colonia sin permiso.</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>Atlas de la Colonia, Árbol del Conocimiento y Notas de Desarrollo</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>El Atlas de la Colonia (pestaña Atlas inferior) es una red de progresión pasiva compartida que fortalece permanentemente a todos los colonos del asentamiento.\n\nÁrbol del Conocimiento: se desbloquea mediante la investigación Árbol del Conocimiento. Crece en unos 30 días (como un roble) y al talarlo proporciona Madera del Conocimiento, una madera resonante útil tanto para escribir como para fabricar muebles arcanos, esculturas, muros y puertas.\n\nNotas de Desarrollo: se crean en la Mesa de Escriba con Madera del Conocimiento y magicita cruda (receta individual o x4), o se obtienen como recompensas de misiones. Gástalas directamente en la pestaña Atlas para desbloquear nodos conectados de economía, combate, magia y supervivencia.</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Atlas de la Colonia, Corazón de la Colonia y Subnúcleos</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>El Atlas de la Colonia está alimentado por el Corazón de la Colonia (1 por mapa, drena éter o magicita según la carga activa) y los Subnúcleos del Atlas (1 Subnúcleo a 8.9 casillas por cada subrama de Anillo 3+).
+
+Árbol del Conocimiento: Con Flujo de Éter activo, más árboles drenan exponencialmente más maná local (se ralentizan bajo 50% y se detienen bajo 20%); sin Éter, límite de 5 árboles por mapa.
+
+Códices, Sellos y Fragmentos de Núcleo: El Anillo 1 usa Notas de Desarrollo; los Anillos 2–4 y mejoras Nv. 2+ usan Códices Etéreos (150 de magicita + 2 Notas + cristales de maná o jade y oro). 10 Fragmentos de Axioma Antiguo (misiones) forman 1 Sello del Conocimiento para abrir el Anillo 2 y subir el límite de maestría a Nv. 6. Los Fragmentos de Núcleo (solo comerciantes) desbloquean Estabilización del Corazón I/II/III (-20% / -40% / -60% drenaje).</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Mostrar aura de clase alrededor de magos y luchadores</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Muestra una sutil aura de color bajo los personajes mágicos y marciales. Los colonos del jugador solo la muestran al ser reclutados; los personajes hostiles y neutrales siempre la muestran.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Guía de Clases y Magia (Enciclopedia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Abre la guía interactiva de A RimWorld of Magic con todas las clases, hechizos, técnicas marciales, invocaciones, gólems y mecánicas.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Hechizos y Habilidades de la Clase ({0}) — haz clic para ver rangos y vista previa</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>Éter</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>Éter y líneas ley</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>Desactivado</TM_WikiSim_DisabledShort>

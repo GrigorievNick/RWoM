@@ -1597,7 +1597,8 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
 Также повышает шанс попадания клинка на 4% за уровень. Базовый шанс — 50%.</TM_BladeSpin_ver_desc>
   <TM_PhaseStrike_pwr_desc>Увеличивает шанс критического удара на 15% за уровень навыка.  Базовый шанс - 10%.  Критические удары наносят 3-кратный урон.</TM_PhaseStrike_pwr_desc>
   <TM_PhaseStrike_eff_desc>Уменьшает стоимость выносливости фазового удара на 8% за очко навыка.</TM_PhaseStrike_eff_desc>
-  <TM_PhaseStrike_ver_desc>Увеличивает радиус фазового удара на 0.5 клетки за уровень навыка.</TM_PhaseStrike_ver_desc>
+  <TM_PhaseStrike_ver_desc>Увеличивает радиус кругового удара в точке приземления на 0,5 клетки за уровень навыка (базовый радиус: 2 клетки).</TM_PhaseStrike_ver_desc>
+  <TM_PhaseStrike_StrikeRadius>Радиус области удара: {0}</TM_PhaseStrike_StrikeRadius>
   <TM_BladeFocus_pwr>Мастерство Владения Клинком</TM_BladeFocus_pwr>
   <TM_BladeArt_pwr>Мастерство Владения Телом</TM_BladeArt_pwr>
   <TM_SeismicSlash_pwr>Силовая Волна</TM_SeismicSlash_pwr>
@@ -1986,7 +1987,8 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
 Уровень 0: уменьшает разрушение в состоянии покоя и увеличивает регенерацию здоровья во время активного состояния.
 Уровень 1: активно борется с инфекциями
 Уровень 2: активно борется с болезнями
-Уровень 3: медленно заживляет необратимые травмы</TM_Elixir_ver_desc>
+Уровень 3: постепенно заживляет шрамы и застарелые раны (не восстанавливает утраченные части тела)</TM_Elixir_ver_desc>
+  <TM_Elixir_ScarHealingTip>Заживление шрамов: {0} (осталось тяжести: {1})</TM_Elixir_ScarHealingTip>
   <TM_SoothingBalm_pwr_desc>Увеличивает общее качество обработанных ран на 10% за уровень навыка. База 50-70%.</TM_SoothingBalm_pwr_desc>
   <TM_SoothingBalm_eff_desc>Уменьшает количество ингредиентов, используемых для создания успокаивающего бальзама, на 8% за уровень навыка.</TM_SoothingBalm_eff_desc>
   <TM_SoothingBalm_ver_desc>Увеличивает количество ран, обработанных успокаивающим бальзамом.</TM_SoothingBalm_ver_desc>
@@ -2263,7 +2265,7 @@ DR: [5, 9, 13, 17, 20]%</TM_Golemancy_pwr_desc>
   <TM_ProgressionEnrollMageDesc>Начните путь мага и выберите два начальных заклинания в гримуаре. Классовые направления изучаются по книгам. Магический потенциал заменяется призванием мага.</TM_ProgressionEnrollMageDesc>
   <TM_SleepingSpells>Неопределившиеся заклинания</TM_SleepingSpells>
   <TM_SleepingSpellsDesc>Изученное заклинание, определение которого отсутствует в текущей версии. Пропускается автокастом и снова станет доступным, если заклинание вернётся.</TM_SleepingSpellsDesc>
-  <TM_ProgressionBookUnavailable>Эта книга относится к новой системе прогрессии и не может быть использована без зачисления.</TM_ProgressionBookUnavailable>
+  <TM_ProgressionBookUnavailable>Требуется магический потенциал или зачисление в новую прогрессию классов.</TM_ProgressionBookUnavailable>
   <TM_ProgressionStageLocked>Это заклинание закрыто ещё не достигнутой ступенью прогрессии.</TM_ProgressionStageLocked>
   <TM_ProgressionTrialDone>Испытание пройдено.</TM_ProgressionTrialDone>
   <TM_ProgressionTrialPending>Испытание ещё не пройдено.</TM_ProgressionTrialPending>

@@ -1,10 +1,15 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_CraftDevelopmentNotes.label>написать заметки о развитии</TM_CraftDevelopmentNotes.label>
   <TM_CraftDevelopmentNotes.description>Изготовить «Заметки о развитии» для Атласа колонии из Древесины Знаний и магицита.</TM_CraftDevelopmentNotes.description>
   <TM_CraftDevelopmentNotes.jobString>Пишет заметки о развитии.</TM_CraftDevelopmentNotes.jobString>
-
   <TM_CraftDevelopmentNotesBulk.label>написать заметки о развитии ×4</TM_CraftDevelopmentNotesBulk.label>
   <TM_CraftDevelopmentNotesBulk.description>Изготовить партию из 4 «Заметок о развитии» из Древесины Знаний и магицита.</TM_CraftDevelopmentNotesBulk.description>
   <TM_CraftDevelopmentNotesBulk.jobString>Пишет заметки о развитии (×4).</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>начертать эфирную скрижаль</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>Переплести две «Заметки о развитии» со 150 ед. магицита и кристаллами чистой маны (либо нефритом и золотом при выключенном Эфире) в Эфирную Скрижаль для глубоких колец Атласа.</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>Начертывает эфирную скрижаль.</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>собрать печать познания</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>Объединить 10 квестовых Фрагментов Древней Аксиомы в целую Печать Познания.</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>Собирает печать познания.</TM_AssembleKnowledgeSeal.jobString>
 </LanguageData>

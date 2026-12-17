@@ -440,6 +440,12 @@ namespace TorannMagic
                         mightAbilityDef.label,
                         num2.ToString()
                         );
+                        int phaseVer = mightUser.MightData?.GetSkill_Versatility(mightAbilityDef)?.level ?? 0;
+                        float strikeRadius = Verb_PhaseStrike.GetDisplayStrikeAoERadius(phaseVer);
+                        string radLine = LanguageDatabase.activeLanguage != null && "TM_PhaseStrike_StrikeRadius".CanTranslate()
+                            ? "TM_PhaseStrike_StrikeRadius".Translate(strikeRadius.ToString("0.#")).Resolve()
+                            : $"Strike AoE radius: {strikeRadius:0.#}";
+                        text2 += "\n" + radLine;
                     }
                     if (mightAbilityDef == TorannMagicDefOf.TM_BladeSpin)
                     {

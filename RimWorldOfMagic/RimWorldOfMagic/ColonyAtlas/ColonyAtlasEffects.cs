@@ -178,20 +178,22 @@ namespace TorannMagic.ColonyAtlas
         {
             if (!req.HasThing || !(req.Thing is Pawn p)) return;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0 || !IsEligibleForAtlasWealth(p, val)) return;
-            val += ComputeWealthOffset(atlas.TotalNotesSpent);
+            int totalInvestedUnits = atlas != null ? (atlas.TotalNotesSpent + atlas.TotalCodicesSpent * 2) : 0;
+            if (atlas == null || totalInvestedUnits <= 0 || !IsEligibleForAtlasWealth(p, val)) return;
+            val += ComputeWealthOffset(totalInvestedUnits);
         }
 
         public override string ExplanationPart(StatRequest req)
         {
             if (!req.HasThing || !(req.Thing is Pawn p)) return null;
             var atlas = GameComponent_ColonyAtlas.Current;
-            if (atlas == null || atlas.TotalNotesSpent <= 0) return null;
+            int totalInvestedUnits = atlas != null ? (atlas.TotalNotesSpent + atlas.TotalCodicesSpent * 2) : 0;
+            if (atlas == null || totalInvestedUnits <= 0) return null;
             float baseVal = p.def?.statBases != null && StatDefOf.MarketValue != null
                 ? p.def.statBases.GetStatValueFromList(StatDefOf.MarketValue, 100f)
                 : 100f;
             if (!IsEligibleForAtlasWealth(p, baseVal)) return null;
-            float offset = ComputeWealthOffset(atlas.TotalNotesSpent);
+            float offset = ComputeWealthOffset(totalInvestedUnits);
             if (offset <= 0.5f) return null;
             string title = "TM_Atlas_StatPartLabel".CanTranslate()
                 ? "TM_Atlas_StatPartLabel".Translate().Resolve()
@@ -447,6 +449,12 @@ namespace TorannMagic.ColonyAtlas
             TryPatch(harmony, AccessTools.PropertyGetter(typeof(Plant), nameof(Plant.GrowthRate)),
                 postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.PlantGrowthRate_Postfix)));
 
+            TryPatch(harmony, AccessTools.PropertySetter(typeof(Plant), nameof(Plant.Growth)),
+                prefix: new HarmonyMethod(typeof(TreeOfKnowledgePatches), nameof(TreeOfKnowledgePatches.PlantGrowthSetter_Prefix)));
+
+            TryPatch(harmony, AccessTools.Method(typeof(WorkGiver_GrowerSow), nameof(WorkGiver_GrowerSow.JobOnCell)),
+                prefix: new HarmonyMethod(typeof(TreeOfKnowledgePatches), nameof(TreeOfKnowledgePatches.GrowerSow_JobOnCell_Prefix)));
+
             TryPatch(harmony, AccessTools.Method(typeof(VerbProperties), nameof(VerbProperties.GetDamageFactorFor),
                     new[] { typeof(Tool), typeof(Pawn), typeof(HediffComp_VerbGiver) }),
                 postfix: new HarmonyMethod(typeof(ColonyAtlasPatches), nameof(ColonyAtlasPatches.MeleeDamageFactor_Postfix)));
@@ -515,6 +523,12 @@ namespace TorannMagic.ColonyAtlas
         public static void PlantGrowthRate_Postfix(Plant __instance, ref float __result)
         {
             if (__result <= 0f || __instance == null || !__instance.Spawned) return;
+            if (__instance is Plant_TreeOfKnowledge tok)
+            {
+                float tokMult = tok.EvaluateEffectiveGrowthMultiplier();
+                __result *= tokMult;
+                if (__result <= 0f) return;
+            }
             var atlas = GameComponent_ColonyAtlas.Current;
             if (atlas == null || atlas.UnlockedCount == 0) return;
             float bonus = atlas.GetBonus(AtlasStatType.PlantGrowthSpeed);

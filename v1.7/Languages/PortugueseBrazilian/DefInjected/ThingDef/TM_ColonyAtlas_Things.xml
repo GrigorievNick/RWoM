@@ -1,13 +1,22 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>árvore do conhecimento</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Uma árvore arcana antiga e rara, de casca prata-pálida e folhagem luminosa em azul-safira e violeta. Cresce no mesmo ritmo majestoso de um carvalho (30 dias) e, ao ser derrubada, fornece Madeira do Conhecimento — madeira impregnada de memória ressonante que escribas podem encadernar em Notas de Desenvolvimento para o Atlas da Colônia.</TM_TreeOfKnowledge.description>
-
   <TM_KnowledgeWood.label>madeira do conhecimento</TM_KnowledgeWood.label>
-    <TM_KnowledgeWood.stuffProps.stuffAdjective>de madeira do conhecimento</TM_KnowledgeWood.stuffProps.stuffAdjective>
-<TM_KnowledgeWood.description>Madeira de cinza-prateado pálido colhida de uma Árvore do Conhecimento. Tênues anéis azul-violeta percorrem seus veios, guardando uma sutil ressonância arcana ideal para produzir Notas de Desenvolvimento em uma mesa de escrita.</TM_KnowledgeWood.description>
-
+  <TM_KnowledgeWood.stuffProps.stuffAdjective>de madeira do conhecimento</TM_KnowledgeWood.stuffProps.stuffAdjective>
+  <TM_KnowledgeWood.description>Madeira de cinza-prateado pálido colhida de uma Árvore do Conhecimento. Tênues anéis azul-violeta percorrem seus veios, guardando uma sutil ressonância arcana ideal para produzir Notas de Desenvolvimento em uma mesa de escrita.</TM_KnowledgeWood.description>
   <TM_DevelopmentNotes.label>notas de desenvolvimento</TM_DevelopmentNotes.label>
   <TM_DevelopmentNotes.description>Um fólio cuidadosamente encadernado de doutrinas da colônia, diagramas arcanos e estudos de campo escritos em páginas prensadas de Madeira do Conhecimento com tinta de magicita. Gasto diretamente na aba Atlas da Colônia para desbloquear permanentemente bônus passivos para toda a colônia.\n\nPode ser produzido em uma mesa de escrita ou obtido como recompensa de missões.</TM_DevelopmentNotes.description>
+  <TM_AetherCodex.label>códice etéreo</TM_AetherCodex.label>
+  <TM_AetherCodex.description>Tábua de pedra e ouro com cristais de mana e runas de magicita. Necessária no Atlas da Colónia para desbloquear nós dos Anéis 2–4 e melhorias de Nv. 2+.</TM_AetherCodex.description>
+  <TM_AtlasAxiomFragment.label>fragmento de axioma antigo</TM_AtlasAxiomFragment.label>
+  <TM_AtlasAxiomFragment.description>Fragmento triangular obtido apenas em missões. Reúne 10 fragmentos para montar um Selo do Conhecimento.</TM_AtlasAxiomFragment.description>
+  <TM_AtlasKnowledgeSeal.label>selo do conhecimento</TM_AtlasKnowledgeSeal.label>
+  <TM_AtlasKnowledgeSeal.description>Medalhão restaurado com 10 Fragmentos de Axioma Antigo. Desbloqueia o Anel 2 dos ramos do Atlas e eleva o limite global de mestria (até Nv. 6).</TM_AtlasKnowledgeSeal.description>
+  <TM_AtlasCoreShard.label>estilhaço de núcleo</TM_AtlasCoreShard.label>
+  <TM_AtlasCoreShard.description>Prisma arcano vendido apenas por mercadores raros. Descodifica-o numa bancada de investigação para desbloquear Estabilização do Coração (-20% / -40% / -60% dreno de mana).</TM_AtlasCoreShard.description>
+  <TM_ColonyHeart.label>coração da colônia</TM_ColonyHeart.label>
+  <TM_ColonyHeart.description>Obelisco monumental que alimenta todo o Atlas da Colónia. Drena éter passivamente conforme os nós ativos. Constrói Subnúcleos a 8.9 células para abrir sub-ramos de Anel 3+.</TM_ColonyHeart.description>
+  <TM_ColonySubCore.label>subnúcleo do atlas</TM_ColonySubCore.label>
+  <TM_ColonySubCore.description>Pilão de ressonância construído a menos de 8.9 células do Coração da Colónia. Cada Subnúcleo ativo sustenta um sub-ramo de Anel 3+ do Atlas.</TM_ColonySubCore.description>
 </LanguageData>
-

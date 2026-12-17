@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Title & Common -->
   <TM_WikiTitle>Grimoire Encyclopedia</TM_WikiTitle>
   <TM_WikiSearch>Search:</TM_WikiSearch>
   <TM_WikiEmpty>No matching articles found.</TM_WikiEmpty>
-
-  <!-- Tabs & Navigation -->
   <TM_WikiTab_Path>My Path</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Spells</TM_WikiTab_Spells>
@@ -20,8 +17,6 @@
   <TM_WikiRelatedLinks>Related Articles</TM_WikiRelatedLinks>
   <TM_WikiRelatedItems>Items &amp; Buildings</TM_WikiRelatedItems>
   <TM_WikiOpenLoadouts>Open Loadout Manager</TM_WikiOpenLoadouts>
-
-  <!-- Filters -->
   <TM_WikiFilter_All>All</TM_WikiFilter_All>
   <TM_WikiFilter_Magic>Magic</TM_WikiFilter_Magic>
   <TM_WikiFilter_Might>Might</TM_WikiFilter_Might>
@@ -40,8 +35,6 @@
   <TM_WikiFilter_Crafting>Crafting</TM_WikiFilter_Crafting>
   <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
   <TM_WikiFilter_Interactive>Interactive</TM_WikiFilter_Interactive>
-
-  <!-- Badges & Short Labels -->
   <TM_WikiDomain_Magic>Magic</TM_WikiDomain_Magic>
   <TM_WikiDomain_Might>Might</TM_WikiDomain_Might>
   <TM_WikiDomain_Hybrid>Hybrid</TM_WikiDomain_Hybrid>
@@ -60,8 +53,6 @@
   <TM_WikiMartialClasses>Available to classes: {0}.</TM_WikiMartialClasses>
   <TM_WikiWeaponReq>Required equipment: {0}.</TM_WikiWeaponReq>
   <TM_WikiPassiveNote>Passive ability: activates automatically once learned and does not occupy an active cast slot.</TM_WikiPassiveNote>
-
-  <!-- Ability Inspector -->
   <TM_WikiRankInspector>Interactive Rank Inspector</TM_WikiRankInspector>
   <TM_WikiRankBase>Base</TM_WikiRankBase>
   <TM_WikiStat_Mana>Mana</TM_WikiStat_Mana>
@@ -77,15 +68,11 @@
   <TM_WikiCells>{0} tiles</TM_WikiCells>
   <TM_WikiSelf>Self</TM_WikiSelf>
   <TM_WikiBlockedByManaAllergy>Blocked for this pawn by Mana Allergy</TM_WikiBlockedByManaAllergy>
-
-  <!-- Class Stage Stepper -->
   <TM_WikiStageStepper>Interactive Progression Stages</TM_WikiStageStepper>
   <TM_WikiStageBook>Required Book: {0}</TM_WikiStageBook>
   <TM_WikiStageOffering>Ascension Offering: {0}</TM_WikiStageOffering>
   <TM_WikiStageSpells>Spells unlocked at this stage:</TM_WikiStageSpells>
   <TM_WikiStageNoSpells>No new active spells listed at this stage (see class passives / trials).</TM_WikiStageNoSpells>
-
-  <!-- Bestiary -->
   <TM_WikiBestiaryCat_Golems>Golem</TM_WikiBestiaryCat_Golems>
   <TM_WikiBestiaryCat_Summons>Summon</TM_WikiBestiaryCat_Summons>
   <TM_WikiBestiaryCat_Hostile>Hostile</TM_WikiBestiaryCat_Hostile>
@@ -97,8 +84,6 @@
   <TM_WikiStat_ArmorSharp>Armor (Sharp)</TM_WikiStat_ArmorSharp>
   <TM_WikiStat_ArmorBlunt>Armor (Blunt)</TM_WikiStat_ArmorBlunt>
   <TM_WikiStat_MarketValue>Market Value</TM_WikiStat_MarketValue>
-
-  <!-- Mechanics Categories & Guides -->
   <TM_WikiMechCat_Core>Core Mechanics</TM_WikiMechCat_Core>
   <TM_WikiMechCat_Crafting>Arcane Crafting</TM_WikiMechCat_Crafting>
   <TM_WikiMechCat_Odyssey>Odyssey Space Magic</TM_WikiMechCat_Odyssey>
@@ -107,8 +92,6 @@
   <TM_WikiGuide_SpaceSupport>Orbital &amp; Space Support</TM_WikiGuide_SpaceSupport>
   <TM_WikiGuide_SpaceSpells>Orbital Space Spells</TM_WikiGuide_SpaceSpells>
   <TM_WikiResearchStatus>Required Research</TM_WikiResearchStatus>
-
-  <!-- Hard Mode Healing Guide & Interactive Simulator -->
   <TM_WikiMech_HardModeHealing_Title>Hard Mode Magical Healing</TM_WikiMech_HardModeHealing_Title>
   <TM_WikiMech_HardModeHealing_Body>Optional difficulty mode in Mod Settings that prevents instant full combat recovery via magic.\n\nWhen enabled, magical healing starts at 45% effectiveness and applies Arcane Healing Fatigue to the patient. Repeated magical heals diminish down to a 10% floor until the fatigue decays over time. Applies to Heal, Advanced Heal, Healing Circle, Regeneration, Healing Totem, Soothing Balm, Holy Wrath, Inner Healing, and Healing Spell Items.</TM_WikiMech_HardModeHealing_Body>
   <TM_WikiSim_HardHeal_Title>Interactive Healing Fatigue Simulator</TM_WikiSim_HardHeal_Title>
@@ -121,8 +104,6 @@
   <TM_WikiSim_Reset>Reset</TM_WikiSim_Reset>
   <TM_WikiSim_FatigueBar>Arcane Healing Fatigue: {0}% · Next Heal Multiplier: {1}% ({2} HP)</TM_WikiSim_FatigueBar>
   <TM_WikiSim_LastCast>Last cast healed {0} HP out of {1} HP ({2}%). Total healed across {3} casts: {4} HP.</TM_WikiSim_LastCast>
-
-  <!-- Mana Allergy Guide & Interactive Checker -->
   <TM_WikiMech_ManaAllergy_Title>Mana Allergy (Trait &amp; Biotech Gene)</TM_WikiMech_ManaAllergy_Title>
   <TM_WikiMech_ManaAllergy_Body>A pawn with the Mana Allergy trait or Biotech gene physically rejects arcane energy.\n\nRestrictions: Cannot awaken as a mage, cannot read magic class books, Gemstones of Insight (Magic), or spell scrolls, cannot receive Ideology magic bestowal, and cannot be resurrected via Resurrection, Reverse Time, or Resurrection Spell Items.\n\nBenefits: +0.15 Move Speed, +4 Melee Dodge Chance, +15% Toxic Resistance, -25% Psychic Sensitivity, and full access to all Might (Martial) classes.</TM_WikiMech_ManaAllergy_Body>
   <TM_WikiSim_Allergy_Title>Interactive Compatibility Checker</TM_WikiSim_Allergy_Title>
@@ -135,35 +116,33 @@
   <TM_WikiSim_Allergy_RowMight>Might / Martial Classes &amp; Combat Manuals</TM_WikiSim_Allergy_RowMight>
   <TM_WikiSim_Allowed>ALLOWED</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>BLOCKED</TM_WikiSim_Blocked>
-
-  <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Ability Bar &amp; Loadouts</TM_WikiMech_AbilityBar_Title>
   <TM_WikiMech_AbilityBar_Body>Keep your command bar clean on high-level mages and hybrids.\n\nLoadouts: Click the Ability Bar gizmo to hide all RWoM abilities or create up to 6 custom loadouts (e.g., Combat, Healing, Utility). Hold Shift and click the gizmo to rapidly cycle through loadouts without opening the menu. Corner badges clearly distinguish [AUTO] (autocast abilities) from [AURA] (sustained toggle auras).\n\nHotkeys &amp; Visual Options: Open Mod Settings -&gt; Hotkeys to rebind ability slots 1-10, Aether Flow overlays (F7 local / F8 planetary), Grimoire, Colony Atlas, and Loadout cycling. Open Mod Settings -&gt; Display to switch between New (Vanilla + RWoM) and Classic ability icons. Fully compatible with Perspective Shift player avatars.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Interactive Loadout Status</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Current mode on {0}: {1} ({2} saved loadouts)</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>All RWoM abilities hidden</TM_WikiSim_Bar_Hidden>
   <TM_WikiSim_Bar_All>Showing all abilities</TM_WikiSim_Bar_All>
-
-  <!-- Arcane Growth Vat -->
   <TM_WikiMech_ArcaneVat_Title>Arcane Growth Vat (Biotech Medieval)</TM_WikiMech_ArcaneVat_Title>
   <TM_WikiMech_ArcaneVat_Body>A medieval, off-grid Biotech growth vat powered directly by Raw Magicyte instead of electricity and industrial components.\n\nRequires no power conduits, ignores Solar Flares, and consumes 4 Raw Magicyte per day only while actively growing a pawn or embryo. Unlocked via Arcane Forging.</TM_WikiMech_ArcaneVat_Body>
   <TM_WikiSim_Vat_Title>Interactive Raw Magicyte Fuel Calculator</TM_WikiSim_Vat_Title>
   <TM_WikiSim_Vat_Days>Growth Duration: {0} days</TM_WikiSim_Vat_Days>
   <TM_WikiSim_Vat_Result>Estimated Raw Magicyte needed: {0} units (at 4/day, capacity 60 = 15 days per full refill). Electricity required: 0 W.</TM_WikiSim_Vat_Result>
-
-  <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Class Progression &amp; Disciplines</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Flesh Development (Undead Servants)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Raised undead evolve through Flesh Development, unlocking Devour and specialized combat or labor traits.\n\nAuto-Devour &amp; Corpse Protection: Enable Auto-Devour on an undead servant (or use the Necromancer/Lich master gizmos to toggle or halt all servants at once) so they scavenge fallen hostile raiders — including modded HAR alien races. Keep Protect Valuable Corpses enabled so servants never consume colonists, trophy fauna, or designated corpses.\n\nAuto-Equip: Weapon auto-equipping is OFF by default per undead servant so they never take colony weapons unless permitted.</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>Colony Atlas, Tree of Knowledge &amp; Notes of Development</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>The Colony Atlas (bottom Atlas tab) is a shared passive progression web that permanently empowers all colonists across your settlement.\n\nTree of Knowledge: Unlocked via the Tree of Knowledge research project. Grows over ~30 days (like an oak) and yields Wood of Knowledge when harvested — a resonant hardwood usable both for scribing and for refined arcane furniture, sculptures, walls, and doors.\n\nNotes of Development: Crafted at the Scribing Table from Wood of Knowledge and Raw Magicyte (single or x4 bulk recipe), or earned as quest rewards. Spend Notes of Development directly inside the Atlas tab to unlock connected nodes and branch out across economy, combat, arcane, and survival bonuses.</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Colony Atlas, Heart of the Colony &amp; Sub-Cores</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>The Colony Atlas (bottom Atlas tab) is a colony-wide passive constellation powered by monumental arcane infrastructure.
+
+Heart of the Colony &amp; Sub-Cores: Research Heart of the Colony to build your settlement's central obelisk (max 1 per map). It passively draws ambient Aether (or Pure Mana from connected conduits/reservoirs; Raw Magicyte when Aether Flow is off) in proportion to your active Atlas load. Each Tier 3+ sub-branch (18 total across 6 disciplines) requires 1 active Atlas Sub-Core built within 8.9 tiles of the Heart.
+
+Tree of Knowledge: Yields Wood of Knowledge. With Aether Flow enabled, growing more trees on a map scales their ambient mana appetite non-linearly — growth slows below 50% local Aether and halts below 20% unless irrigated. With Aether Flow disabled, each map supports up to 5 active Trees of Knowledge.
+
+Currencies, Seals &amp; Core Shards: Tier 1 entry nodes use Notes of Development. Tier 2–4 nodes and all Lv. 2+ upgrades require Aether Codices (crafted at a Scribing Table from 2 Notes, 150 Raw Magicyte, and Pure Mana Crystals or Jade + Gold). Collect 10 quest-only Ancient Axiom Fragments to assemble a Seal of Knowledge, used to unseal Tier 2 branches and raise the global Node Mastery Cap up to Lv. 6. Buy rare trader-exclusive Core Shards and decode them at a Research Bench to unlock Heart Stabilization I/II/III (-20% / -40% / -60% passive mana drain).</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Show class aura around mages &amp; fighters</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Draws a subtle colored aura beneath magical and martial pawns. Player colonists show it only while drafted; hostile and neutral pawns always show it.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Class &amp; Magic Guide (Encyclopedia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Open the interactive A RimWorld of Magic guide covering all classes, spells, martial techniques, summons, golems, and mechanics.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Class Spells &amp; Abilities ({0}) — click any ability to inspect ranks &amp; preview</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>Aether</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>Aether &amp; Leylines</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>Disabled</TM_WikiSim_DisabledShort>
