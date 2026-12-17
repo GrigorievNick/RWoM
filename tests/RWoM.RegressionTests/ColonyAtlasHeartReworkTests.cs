@@ -24,6 +24,7 @@ internal static class ColonyAtlasHeartReworkTests
         yield return new("ColonyAtlasHeart_TreeOfKnowledgeCapAndAetherDrain", TreeOfKnowledgeCapAndAetherDrain);
         yield return new("ColonyAtlasHeart_TieredCurrenciesSealsSubCoresAndDormancy", TieredCurrenciesSealsSubCoresAndDormancy);
         yield return new("ColonyAtlasHeart_AetherCostSyncPipeDrainAndCoreShards", AetherCostSyncPipeDrainAndCoreShards);
+        yield return new("ColonyAtlasHeart_NaturalRockCliffSealAndRoofSupport", NaturalRockCliffSealAndRoofSupport);
     }
 
     private sealed class TestStackThing : ThingWithComps
@@ -777,6 +778,118 @@ internal static class ColonyAtlasHeartReworkTests
         DefDatabase<ResearchProjectDef>.Add(rp);
         added.Add(rp);
         return rp;
+    }
+
+    private static void NaturalRockCliffSealAndRoofSupport(RuntimeFixture f)
+    {
+        // 1. Verify TM_ColonyHeart and TM_ColonySubCore declare <holdsRoof>true</holdsRoof>
+        string defsPath = Path.Combine(f.Repository, "v1.7", "Defs", "ColonyAtlas", "ColonyAtlas_Defs.xml");
+        var doc = XDocument.Load(defsPath);
+        foreach (string defName in new[] { "TM_ColonyHeart", "TM_ColonySubCore" })
+        {
+            var td = doc.Root!.Elements("ThingDef").First(e => e.Element("defName")?.Value == defName);
+            Check.Equal("true", td.Element("holdsRoof")?.Value, $"{defName} supports roofs (<holdsRoof>true</holdsRoof>)");
+        }
+
+        // 2. Verify natural rock material permeability is 0% (even without thick mountain roof), while TM_MineableMagicyte remains 0.72
+        var granite = new ThingDef
+        {
+            defName = "Granite_CliffTest",
+            passability = Traversability.Impassable,
+            fillPercent = 1f,
+            building = new BuildingProperties { isNaturalRock = true }
+        };
+        var mineableSteel = new ThingDef
+        {
+            defName = "MineableSteel_CliffTest",
+            passability = Traversability.Impassable,
+            fillPercent = 1f,
+            building = new BuildingProperties { isNaturalRock = true, isResourceRock = true }
+        };
+        var magicyteVein = new ThingDef
+        {
+            defName = "TM_MineableMagicyte",
+            passability = Traversability.Impassable,
+            fillPercent = 1f,
+            building = new BuildingProperties { isNaturalRock = true, isResourceRock = true }
+        };
+
+        Check.Equal(0f, MapComponent_AetherFlow.EvaluateMaterialPermeability(granite, isDoor: false), "Natural granite cliff permeability is 0%");
+        Check.Equal(0f, MapComponent_AetherFlow.EvaluateMaterialPermeability(mineableSteel, isDoor: false), "Natural resource rock cliff permeability is 0%");
+        Check.Equal(true, Mathf.Approximately(MapComponent_AetherFlow.EvaluateMaterialPermeability(magicyteVein, isDoor: false), 0.72f), "Magicyte ore vein retains 0.72 permeability");
+
+        // 3. Verify UpdateSingleCellTopology seals thin-roofed & unroofed natural rock cliffs to 0% and prevents windward seepage
+        var (_, map, _, _) = CreateTestGameAndMap();
+        int mapW = 16, mapH = 16;
+        map.info = new MapInfo { Size = new IntVec3(mapW, 1, mapH) };
+        map.cellIndices = new CellIndices(map);
+
+        var roofGrid = (RoofGrid)RuntimeHelpers.GetUninitializedObject(typeof(RoofGrid));
+        var roofs = new RoofDef[mapW * mapH];
+        var thinRockRoof = new RoofDef { defName = "RoofRockThin", isThickRoof = false, isNatural = true };
+        var constructedRoof = new RoofDef { defName = "RoofConstructed", isThickRoof = false, isNatural = false };
+        GrimoireProgressionTests.Set(roofGrid, "map", map);
+        GrimoireProgressionTests.Set(roofGrid, "roofGrid", roofs);
+        map.roofGrid = roofGrid;
+
+        var thingGrid = (ThingGrid)RuntimeHelpers.GetUninitializedObject(typeof(ThingGrid));
+        var gridLists = new List<Thing>[mapW * mapH];
+        for (int i = 0; i < gridLists.Length; i++) gridLists[i] = new List<Thing>();
+        GrimoireProgressionTests.Set(thingGrid, "map", map);
+        GrimoireProgressionTests.Set(thingGrid, "thingGrid", gridLists);
+        map.thingGrid = thingGrid;
+
+        var flow = new MapComponent_AetherFlow(map);
+        var solver = new ViscousAetherSolver(mapW, mapH, 1.80f);
+        GrimoireProgressionTests.Set(flow, "solver", solver);
+
+        // Seal a 5x5 interior room (x=6..10, z=6..10) using thin-roofed & unroofed natural rock on all perimeter faces (x=5..11, z=5..11)
+        for (int z = 5; z <= 11; z++)
+        {
+            for (int x = 5; x <= 11; x++)
+            {
+                int idx = z * mapW + x;
+                bool isWall = x == 5 || x == 11 || z == 5 || z == 11;
+                if (isWall)
+                {
+                    var rockBldg = (Building)RuntimeHelpers.GetUninitializedObject(typeof(Building));
+                    rockBldg.def = (x + z) % 2 == 0 ? granite : mineableSteel;
+                    gridLists[idx].Add(rockBldg);
+                    // Half thin rock roof, half completely unroofed cliff edge
+                    roofs[idx] = (x % 2 == 0) ? thinRockRoof : null!;
+                }
+                else
+                {
+                    roofs[idx] = constructedRoof;
+                }
+            }
+        }
+
+        var updateCell = typeof(MapComponent_AetherFlow).GetMethod("UpdateSingleCellTopology", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        for (int z = 0; z < mapH; z++)
+            for (int x = 0; x < mapW; x++)
+                updateCell.Invoke(flow, [new IntVec3(x, 0, z), z * mapW + x]);
+
+        // Every thin-roofed & unroofed rock wall tile must have 0.0f permeability, and drained interior stays at 0.0f under strong wind
+        for (int z = 5; z <= 11; z++)
+        {
+            for (int x = 5; x <= 11; x++)
+            {
+                int idx = z * mapW + x;
+                bool isWall = x == 5 || x == 11 || z == 5 || z == 11;
+                if (isWall)
+                    Check.Equal(0f, solver.Permeability[idx], $"Natural rock cliff at ({x},{z}) has 0% permeability under thin/null roof");
+                else
+                    solver.SetDensityImmediate(idx, 0f);
+            }
+        }
+
+        for (int step = 0; step < 40; step++)
+            solver.StepSimulation(1.85f, new Vector2(0.32f, -0.28f), 1, 0.45f, 1.0f);
+
+        for (int z = 6; z <= 10; z++)
+            for (int x = 6; x <= 10; x++)
+                Check.Equal(0f, solver.ReadDensity[z * mapW + x], $"Cliff-sealed room cell ({x},{z}) admits 0.000 mana through thin-roofed natural rock");
     }
 
     private static void RemoveThingDef(ThingDef def) => RemoveDef(def);

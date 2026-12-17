@@ -272,6 +272,7 @@
     <castEdgeShadows>false</castEdgeShadows>
     <tickerType>Normal</tickerType>
     <size>(3,3)</size>
+    <holdsRoof>true</holdsRoof>
     <rotatable>false</rotatable>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
@@ -352,6 +353,7 @@
     <fillPercent>0.55</fillPercent>
     <castEdgeShadows>false</castEdgeShadows>
     <size>(2,2)</size>
+    <holdsRoof>true</holdsRoof>
     <rotatable>false</rotatable>
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>

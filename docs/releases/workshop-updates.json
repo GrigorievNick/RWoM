@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.99",
+      "version": "1.7.2.100",
       "updatedDate": "2026-12-17",
       "changelog": [
+        {
+          "version": "1.7.2.100",
+          "date": "2026-12-17",
+          "note": "Hotfix: make all solid natural rock cliffs 100% mana-impermeable under thin rock roofs and open sky (except Magicyte ore veins), and allow Heart of the Colony and Atlas Sub-Cores to support roofs in wide chambers"
+        },
         {
           "version": "1.7.2.99",
           "date": "2026-12-17",
@@ -64,11 +69,6 @@
           "version": "1.7.2.89",
           "date": "2026-12-15",
           "note": "Unified 7-mod Z-Level & Multi-Floor compatibility (True Levels, RimLayers, dd.Logical Floors, DeepRim Z-Levels, As above So below II, MultiFloors, Z-Levels: Living World), safe indoor passive sculpture/vein mana ceiling & Anima Belt Wild Aether shielding, high-contrast Aether Flow overlay icon, and rebindable F7/F8 & RWoM Hotkeys tab in Mod Settings"
-        },
-        {
-          "version": "1.7.2.88",
-          "date": "2026-12-15",
-          "note": "Fix Medieval Overhaul + Biomes! Polluted Lands Wood Golem Toxwood Plank upgrades & RimLayers cross-floor turret/cover shooting compatibility"
         }
       ]
     },

@@ -1720,11 +1720,18 @@ namespace TorannMagic.AetherFlow
                             continue;
                         }
 
+                        if (b.def.building?.isNaturalRock == true && dn != "TM_MineableMagicyte")
+                        {
+                            // Solid natural rock cliffs and mountain walls block ambient aether & impurities 100%,
+                            // including outer cliff faces under thin rock roof or open sky.
+                            perm = 0f;
+                            forceSealAll = true;
+                            continue;
+                        }
+
                         if (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f)
                         {
                             float matPerm = EvaluateMaterialPermeability(b.Stuff ?? b.def, isDoor: false);
-                            if (roof != null && roof.isThickRoof && b.def.building?.isNaturalRock == true && dn != "TM_MineableMagicyte")
-                                matPerm = 0f; // Deep mountain rock blocks ambient aether 100%
                             perm = Mathf.Min(perm, matPerm);
                         }
                     }
@@ -1918,6 +1925,8 @@ namespace TorannMagic.AetherFlow
             if (stuffOrDef == null) return isDoor ? 0.08f : 0.04f;
             if (!isDoor && IsOdysseyShipHullWall(stuffOrDef)) return 0.00f;
             string n = stuffOrDef.defName ?? string.Empty;
+            if (!isDoor && stuffOrDef.building?.isNaturalRock == true && n != "TM_MineableMagicyte")
+                return 0.00f;
 
             // 100% Anti-magic shielding materials
             if (n == "Plasteel" || n == "Uranium" || n == "TM_ArcaneInsulationWall" || n == "Bioferrite" || n == "VoidmetalWall")
