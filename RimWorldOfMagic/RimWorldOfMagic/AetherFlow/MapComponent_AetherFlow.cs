@@ -905,6 +905,76 @@ namespace TorannMagic.AetherFlow
         }
 
         /// <summary>
+        /// Sustains Necromancer-raised undead from surrounding ambient Aether before falling back to
+        /// the Necromancer's personal mana pool:
+        ///   - Disabled Aether Flow: returns 0f (100% classic Necromancer mana upkeep).
+        ///   - >= 40% ambient density: up to 100% of upkeep can be drawn directly from surrounding Aether.
+        ///   - 5%..40% depleted pocket: ambient coverage tapers smoothly from 0%..100%, and any physical
+        ///     shortfall in ConsumeAmbientAetherCluster falls back onto the Necromancer's personal mana.
+        ///   - Necrotic Miasma nourishes undead with up to +35% ambient extraction efficiency.
+        /// </summary>
+        public float ConsumeUndeadAmbientUpkeepMana(Pawn undead, float requestedMana)
+        {
+            if (undead == null || !undead.Spawned || undead.Map != map || requestedMana <= 1e-7f)
+                return 0f;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow)
+                return 0f;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(undead.Position.x, undead.Position.z))
+                return 0f;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(undead.Position.x, undead.Position.z));
+            if (s.Density <= 0.05f)
+                return 0f;
+
+            float maxAmbientShare = s.Density >= 0.40f
+                ? 1.00f
+                : Mathf.Clamp01((s.Density - 0.05f) / 0.35f);
+
+            float targetMana = requestedMana * maxAmbientShare;
+            if (targetMana <= 1e-7f)
+                return 0f;
+
+            bool hardcore = settings != null && settings.hardcoreAetherConservation;
+            float aetherPerMana = hardcore ? 24.0f : 15.0f;
+            float necroticAffinity = 1.00f + 0.35f * Mathf.Clamp01(s.Impurity0);
+            float aetherNeeded = (targetMana * aetherPerMana) / necroticAffinity;
+            if (aetherNeeded <= 1e-7f)
+                return targetMana;
+
+            float drawn = ConsumeAmbientAetherCluster(undead.Position, aetherNeeded, minFloorDensity: 0.03f);
+            float fulfill = Mathf.Clamp01(drawn / aetherNeeded);
+            return Mathf.Clamp(targetMana * fulfill, 0f, requestedMana);
+        }
+
+        public bool PreviewUndeadAmbientUpkeepCoverage(Pawn undead, out int densityPct, out float coveragePct)
+        {
+            densityPct = 100;
+            coveragePct = 0f;
+            if (undead == null || !undead.Spawned || undead.Map != map) return false;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow) return false;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(undead.Position.x, undead.Position.z)) return false;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(undead.Position.x, undead.Position.z));
+            densityPct = Mathf.RoundToInt(s.Density * 100f);
+            if (s.Density <= 0.05f)
+            {
+                coveragePct = 0f;
+                return true;
+            }
+            float share = s.Density >= 0.40f
+                ? 1.00f
+                : Mathf.Clamp01((s.Density - 0.05f) / 0.35f);
+            coveragePct = share * 100f;
+            return true;
+        }
+
+        /// <summary>
         /// Evaluates (or physically consumes in standalone 1:1 Hardcore Depletion mode) ambient aether
         /// for magical buildings: Dormant Golem Workstations, Magic Circles, and Arcane Capacitors.
         /// </summary>

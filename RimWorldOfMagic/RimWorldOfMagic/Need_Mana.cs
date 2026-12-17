@@ -29,6 +29,7 @@ namespace TorannMagic
 
         public float drainMinion;
         public float drainUndead;
+        public float drainUndeadAetherCovered;
         public float drainManaWeakness; //arcane weakness
         public float drainManaSickness;
         public float drainManaDrain;
@@ -348,10 +349,10 @@ namespace TorannMagic
                             }
                             else
                             {
-                                //Arcane weakness modifier
+                                //Arcane weakness modifier (75% penalty on positive natural gain; never pushes net regen negative on its own)
                                 if (pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_ArcaneWeakness))
                                 {
-                                    this.drainManaWeakness = .75f * this.baseManaGain;                                
+                                    this.drainManaWeakness = amount > 0f ? Mathf.Min(amount, .75f * this.baseManaGain) : 0f;
                                 }
                                 else
                                 {
@@ -444,9 +445,8 @@ namespace TorannMagic
                         }
 
                         //Undead modifier
-                        float necroReduction = 0;
-                        int necroCount = 0;
-                        float undeadCount = 0;
+                        float necroReduction = 0f;
+                        float undeadCount = 0f;
 
                         if (ModOptions.Settings.Instance.undeadUpkeepMultiplier > 0f && comp.supportedUndead != null && comp.supportedUndead.Count > 0)
                         {
@@ -460,67 +460,97 @@ namespace TorannMagic
                         if (ModOptions.Settings.Instance.undeadUpkeepMultiplier > 0f && comp.supportedUndead != null && comp.supportedUndead.Count > 0)
                         {
                             Apparel orb = TM_Calc.GetNecroticOrb(this.pawn);
-                            float orbEnergy = 0;
-                            float orbCount = 0;
+                            float orbEnergy = 0f;
+                            float orbCount = 0f;
                             if (orb != null)
                             {
                                 Enchantment.CompEnchantedItem orbComp = orb.GetComp<Enchantment.CompEnchantedItem>();
-                                if(orbComp != null && orbComp.NecroticEnergy > 0)
+                                if (orbComp != null && orbComp.NecroticEnergy > 0f)
                                 {
                                     orbEnergy = orbComp.NecroticEnergy;
                                     orbCount++;
-                                }                                
+                                }
                             }
+
+                            int eff = spiritOwner
+                                ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_RaiseUndead_eff")
+                                : (comp.MagicData.MagicPowerSkill_RaiseUndead.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RaiseUndead_eff")?.level ?? 0);
+                            float orbReduction = (orb != null && orbEnergy > 0f) ? .75f : 1f;
+                            float shroudMultiplier = 1f;
+                            if (pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_ShroudOfUndeathHD))
+                            {
+                                Hediff hd = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShroudOfUndeathHD);
+                                shroudMultiplier = Mathf.Max(0f, 1f - hd.Severity);
+                            }
+
+                            float perUnitManaCost = (((0.0012f * (.15f - (.15f * (.1f * eff)))) * orbReduction) * ModOptions.Settings.Instance.undeadUpkeepMultiplier * shroudMultiplier);
+                            bool aetherUndeadUpkeep = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+
+                            float aetherCoveredMana = 0f;
+                            float fallbackMana = 0f;
+                            List<Pawn> underfedUndead = null;
+
                             for (int u = 0; u < comp.supportedUndead.Count; u++)
                             {
                                 if (!(comp.supportedUndead[u] is Pawn current) || current.Destroyed || current.Dead || current.health?.hediffSet == null)
                                     continue;
-                                if (current.RaceProps.Humanlike)
+                                float unitWeight = GetSingleUndeadUpkeepWeight(current);
+                                if (unitWeight <= 0f)
+                                    continue;
+
+                                undeadCount += unitWeight;
+                                float pawnManaNeeded = unitWeight * perUnitManaCost;
+                                if (aetherUndeadUpkeep && pawnManaNeeded > 1e-7f && current.Spawned && current.Map != null)
                                 {
-                                    if (current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
+                                    var undeadFlow = AetherFlow.MapComponent_AetherFlow.For(current.Map);
+                                    float aetherPaid = undeadFlow != null
+                                        ? undeadFlow.ConsumeUndeadAmbientUpkeepMana(current, pawnManaNeeded)
+                                        : 0f;
+                                    aetherCoveredMana += aetherPaid;
+                                    float unmet = Mathf.Max(0f, pawnManaNeeded - aetherPaid);
+                                    fallbackMana += unmet;
+                                    if (unmet > 1e-6f)
                                     {
-                                        undeadCount += 2;
-                                        if(current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BrittleBonesHD) || current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_SlaggedHD))
-                                        {
-                                            undeadCount++;
-                                        }
+                                        underfedUndead ??= new List<Pawn>();
+                                        underfedUndead.Add(current);
                                     }
-                                }
-                                if (current.RaceProps.Animal)
-                                {
-                                    if (current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD))
-                                    {
-                                        if (current.kindDef != null && current.kindDef.combatPower != 0)
-                                        {
-                                            undeadCount += (current.kindDef.combatPower / 100);
-                                        }
-                                        else
-                                        {
-                                            undeadCount++;
-                                        }
-                                    }
-                                }
-                            }                            
-                            int eff = spiritOwner ? ClassProgression.SpiritRebirthRuntime.SavedRank(comp.MagicData, "TM_RaiseUndead_eff") : (comp.MagicData.MagicPowerSkill_RaiseUndead.FirstOrDefault((MagicPowerSkill x) => x.label == "TM_RaiseUndead_eff")?.level ?? 0);
-                            if (comp.Mana != null && comp.Mana.CurLevel < 0.01f)
-                            {
-                                if (orbEnergy > 0)
-                                {
-                                    Enchantment.CompEnchantedItem itemComp = orb.GetComp<Enchantment.CompEnchantedItem>();
-                                    if (itemComp != null)
-                                    {
-                                        itemComp.NecroticEnergy -= (0.12f * .15f * undeadCount);
-                                        undeadCount = 0;
-                                    }                                    
                                 }
                                 else
                                 {
-                                    if (this.CurLevel < 0.01f && undeadCount > 0)
+                                    fallbackMana += pawnManaNeeded;
+                                    if (pawnManaNeeded > 1e-6f)
                                     {
-                                        //consume corpse
-                                        Pawn current = comp.supportedUndead.OfType<Pawn>().Where(p => p != null && !p.Destroyed && !p.Dead).RandomElementWithFallback();
+                                        underfedUndead ??= new List<Pawn>();
+                                        underfedUndead.Add(current);
+                                    }
+                                }
+                            }
+
+                            float fallbackUnits = perUnitManaCost > 1e-7f ? (fallbackMana / perUnitManaCost) : 0f;
+
+                            if (comp.Mana != null && comp.Mana.CurLevel < 0.01f)
+                            {
+                                if (fallbackUnits > 0.01f)
+                                {
+                                    if (orbEnergy > 0f)
+                                    {
+                                        Enchantment.CompEnchantedItem itemComp = orb.GetComp<Enchantment.CompEnchantedItem>();
+                                        if (itemComp != null)
+                                        {
+                                            itemComp.NecroticEnergy -= (0.12f * .15f * fallbackUnits);
+                                            fallbackUnits = 0f;
+                                            fallbackMana = 0f;
+                                        }
+                                    }
+                                    else if (this.CurLevel < 0.01f)
+                                    {
+                                        // Only collapse an undead that could not be sustained by ambient Aether or the Necromancer.
+                                        Pawn current = (underfedUndead != null && underfedUndead.Count > 0)
+                                            ? underfedUndead.RandomElementWithFallback()
+                                            : comp.supportedUndead.OfType<Pawn>().Where(p => p != null && !p.Destroyed && !p.Dead).RandomElementWithFallback();
                                         if (current != null)
                                         {
+                                            float collapsedWeight = Mathf.Max(1f, GetSingleUndeadUpkeepWeight(current));
                                             Messages.Message("TM_UndeadCollapsed".Translate(
                                                 pawn.LabelShort,
                                                 current.LabelShort
@@ -546,45 +576,35 @@ namespace TorannMagic
                                                 van.RemovePawn(current);
                                             }
                                             TorannMagicMod.ReleaseAndDestroyUndead(current, comp);
-                                            undeadCount = Mathf.Max(0f, undeadCount - 1f);
+                                            fallbackUnits = Mathf.Max(0f, fallbackUnits - collapsedWeight);
+                                            fallbackMana = Mathf.Max(0f, fallbackMana - collapsedWeight * perUnitManaCost);
                                             this.curLevelInt = .12f + (.025f * manaRegen);
                                         }
-                                    }                                    
+                                    }
                                 }
                             }
                             else
                             {
-                                if (orb != null && orbEnergy <= 100)
+                                if (orb != null && orbEnergy <= 100f)
                                 {
-                                    undeadCount += orbCount * 2;
+                                    fallbackMana += (orbCount * 2f) * perUnitManaCost;
                                     Enchantment.CompEnchantedItem itemComp = orb.GetComp<Enchantment.CompEnchantedItem>();
                                     if (itemComp != null)
                                     {
-                                        itemComp.NecroticEnergy += (0.036f);
+                                        itemComp.NecroticEnergy += 0.036f;
                                     }
                                 }
                             }
-                            float orbReduction = 1f;
-                            if(orb != null && orbEnergy > 0)
-                            {
-                                orbReduction = .75f;
-                            }
-                            float shroudMultiplier = 1f;
-                            if(pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_ShroudOfUndeathHD))
-                            {
-                                Hediff hd = pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ShroudOfUndeathHD);
-                                shroudMultiplier = 1f - hd.Severity;
-                            }
-                            
-                            necroReduction = (((0.0012f * (.15f - (.15f * (.1f * eff))) * undeadCount) * orbReduction) * ModOptions.Settings.Instance.undeadUpkeepMultiplier * shroudMultiplier);
+
+                            necroReduction = fallbackMana;
+                            this.drainUndeadAetherCovered = aetherCoveredMana;
                             this.drainUndead = necroReduction;
                             amount -= necroReduction;
-                            //Log.Message("" + pawn.LabelShort + " is 1 of " + necroCount + " contributing necros and had necro reduction of " + necroReduction);
-
                         }
                         else
                         {
-                            this.drainUndead = 0;
+                            this.drainUndead = 0f;
+                            this.drainUndeadAetherCovered = 0f;
                         }
 
                         if (!spiritOwner && this.CurLevel < .01f && amount < 0 && pawn.Map != null && pawn.Spawned)
@@ -875,10 +895,44 @@ namespace TorannMagic
             HealthUtility.AdjustSeverity(pawn, TorannMagicDefOf.TM_ArcaneWeakness, sev);
         }
 
+        public static float GetSingleUndeadUpkeepWeight(Pawn current)
+        {
+            if (current == null || current.Destroyed || current.Dead || current.health?.hediffSet == null)
+                return 0f;
+            float weight = 0f;
+            if (current.RaceProps.Humanlike && current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
+            {
+                weight += 2f;
+                if (current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BrittleBonesHD)
+                    || current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_SlaggedHD))
+                {
+                    weight += 1f;
+                }
+            }
+            if (current.RaceProps.Animal && current.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD))
+            {
+                if (current.kindDef != null && current.kindDef.combatPower != 0f)
+                {
+                    weight += current.kindDef.combatPower / 100f;
+                }
+                else
+                {
+                    weight += 1f;
+                }
+            }
+            return weight;
+        }
+
         public void UseMagicPower(float amount)
         {
             this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, EffectiveUpperClamp(this.pawn?.GetCompAbilityUserMagic()));
             RecordManaStrain(amount);
+        }
+
+        public void UseMagicPower(float amount, float strainAmount)
+        {
+            this.curLevelInt = Mathf.Clamp(this.curLevelInt - amount, 0f, EffectiveUpperClamp(this.pawn?.GetCompAbilityUserMagic()));
+            RecordManaStrain(Mathf.Min(amount, Mathf.Max(0f, strainAmount)));
         }
 
         public override void NeedInterval()

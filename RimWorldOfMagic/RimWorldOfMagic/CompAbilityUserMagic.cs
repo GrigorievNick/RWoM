@@ -3714,9 +3714,12 @@ namespace TorannMagic
         // Read-only rank is used only for retained EnchantWeapon upkeep. All
         // modifiers and the native final cost floor remain shared below.
         private float ActualManaCost(TMAbilityDef magicDef, bool savedUpkeepRank)
-            => CalculateManaCost(magicDef, savedUpkeepRank, true);
+            => CalculateManaCost(magicDef, savedUpkeepRank, true, includeAetherCellFactor: true);
 
-        private float CalculateManaCost(TMAbilityDef magicDef, bool savedUpkeepRank, bool upkeep)
+        public float ActualManaCostWithoutAetherPocketSurcharge(TMAbilityDef magicDef)
+            => CalculateManaCost(magicDef, savedUpkeepRank: false, upkeep: false, includeAetherCellFactor: false);
+
+        private float CalculateManaCost(TMAbilityDef magicDef, bool savedUpkeepRank, bool upkeep, bool includeAetherCellFactor = true)
         {
             float adjustedManaCost = magicDef.manaCost;
             if (magicDef.efficiencyReductionPercent != 0)
@@ -3799,11 +3802,25 @@ namespace TorannMagic
             }
             float floor = .5f * magicDef.manaCost;
             float normalCost = Mathf.Max(adjustedManaCost,floor);
-            if (!upkeep)
+            float preAetherFinalCost = upkeep
+                ? normalCost
+                : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn, true, normalCost, magicDef.manaCost, Mathf.Min(floor, normalCost));
+            if (!upkeep && includeAetherCellFactor)
             {
-                normalCost *= AetherFlow.AetherTacticalCombatUtility.GetMageCellManaCostFactor(Pawn, magicDef);
+                float cellFactor = AetherFlow.AetherTacticalCombatUtility.GetMageCellManaCostFactor(Pawn, magicDef);
+                normalCost *= cellFactor;
+                float postAetherFinalCost = ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn, true, normalCost, magicDef.manaCost, Mathf.Min(floor, normalCost));
+                if (cellFactor > 1f)
+                {
+                    Need_Mana manaNeed = this.Mana;
+                    if (manaNeed != null && manaNeed.MaxLevel > 0f && preAetherFinalCost <= manaNeed.MaxLevel && postAetherFinalCost > manaNeed.MaxLevel)
+                    {
+                        return manaNeed.MaxLevel;
+                    }
+                }
+                return postAetherFinalCost;
             }
-            return upkeep ? normalCost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,normalCost,magicDef.manaCost,Mathf.Min(floor, normalCost));
+            return preAetherFinalCost;
         }
 
         public override List<HediffDef> IgnoredHediffs()

@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.100",
+      "version": "1.7.2.101",
       "updatedDate": "2026-12-17",
       "changelog": [
+        {
+          "version": "1.7.2.101",
+          "date": "2026-12-17",
+          "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
+        },
         {
           "version": "1.7.2.100",
           "date": "2026-12-17",
@@ -64,11 +69,6 @@
           "version": "1.7.2.90",
           "date": "2026-12-15",
           "note": "Add Aether Pump, Outlet & Mana Crucible threshold automation (hysteresis, 10% pump standby power, 200% density / 20% miasma safety presets, Crucible fuel freeze & active-crafter Eco mode, Copy/Paste) and upgrade Grimoire Plan SP into a persistent advance auto-level planner across 8 languages"
-        },
-        {
-          "version": "1.7.2.89",
-          "date": "2026-12-15",
-          "note": "Unified 7-mod Z-Level & Multi-Floor compatibility (True Levels, RimLayers, dd.Logical Floors, DeepRim Z-Levels, As above So below II, MultiFloors, Z-Levels: Living World), safe indoor passive sculpture/vein mana ceiling & Anima Belt Wild Aether shielding, high-contrast Aether Flow overlay icon, and rebindable F7/F8 & RWoM Hotkeys tab in Mod Settings"
         }
       ]
     },

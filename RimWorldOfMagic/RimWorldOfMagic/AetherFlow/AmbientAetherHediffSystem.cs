@@ -516,6 +516,23 @@ namespace TorannMagic.AetherFlow
                     }
                 }
 
+                if (r.IsUndead && pawn != null && TM_Calc.IsUndeadNotVamp(pawn)
+                    && (TorannMagicDefOf.TM_LichHD == null || !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)))
+                {
+                    var flow = pawn.Map != null ? MapComponent_AetherFlow.For(pawn.Map) : null;
+                    if (flow != null && flow.PreviewUndeadAmbientUpkeepCoverage(pawn, out _, out float covPct))
+                    {
+                        int aetherPct = Mathf.Clamp(Mathf.RoundToInt(covPct), 0, 100);
+                        int necroPct = 100 - aetherPct;
+                        sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
+                            "TM_AmbientHd_EffUndeadUpkeep",
+                            "Undead upkeep from ambient Aether: {0}% (Necromancer fallback: {1}%)",
+                            aetherPct,
+                            necroPct));
+                        anyEffect = true;
+                    }
+                }
+
                 if (r.IsUndead && r.UndeadHealPerInterval > 0.01f)
                 {
                     sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(

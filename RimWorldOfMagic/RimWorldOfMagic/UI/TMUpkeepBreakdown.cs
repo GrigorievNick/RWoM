@@ -211,10 +211,20 @@ namespace TorannMagic.Hud
                     result.Lines.Add(new TMUpkeepLine(label, 0f, perDay));
             }
 
-            if (mana.drainUndead > 0f)
+            if (mana.drainUndead > 0f || mana.drainUndeadAetherCovered > 1e-6f)
             {
                 int cnt = comp.supportedUndead?.Count ?? 0;
-                AddDrain($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt})", -mana.drainUndead);
+                if (mana.drainUndeadAetherCovered > 1e-6f)
+                {
+                    int aetherPct = Mathf.RoundToInt(100f * mana.drainUndeadAetherCovered / Mathf.Max(1e-6f, mana.drainUndead + mana.drainUndeadAetherCovered));
+                    string lbl = $"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt}, {Tr("TM_Upkeep_AetherFed", "Aether")}: {aetherPct}%)";
+                    float perDay = -mana.drainUndead * IntervalsPerDay * DisplayScale;
+                    result.Lines.Add(new TMUpkeepLine(lbl, 0f, perDay));
+                }
+                else
+                {
+                    AddDrain($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt})", -mana.drainUndead);
+                }
             }
             if (mana.drainMinion > 0f)
             {
@@ -353,6 +363,10 @@ namespace TorannMagic.Hud
                     {
                         string rs = line.RegenDeltaPointsPerDay >= 0f ? "+" : "";
                         parts.Add($"{rs}{line.RegenDeltaPointsPerDay:F1}/{Tr("TM_Upkeep_DayShort", "d")}");
+                    }
+                    else if (parts.Count == 0)
+                    {
+                        parts.Add($"0.0/{Tr("TM_Upkeep_DayShort", "d")}");
                     }
                     sb.Append("  • ").Append(line.Label).Append(": ").Append(string.Join(", ", parts));
                     if (i < bd.Lines.Count - 1) sb.AppendLine();

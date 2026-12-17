@@ -142,8 +142,13 @@ namespace TorannMagic.AetherFlow
             LocalAetherCellSample s = flow.SampleCell(caster.Position);
             if (s.Density < 0.30f)
             {
-                // Aether Starvation pocket (<30%): +35% to +85% personal MP drain!
-                return Mathf.Lerp(1.85f, 1.35f, Mathf.Clamp01((s.Density - 0.10f) / 0.20f));
+                // Aether Starvation pocket (<30%): +35% to +85% personal MP drain on standard spells,
+                // with the absolute pocket surcharge capped at +0.25 (+25 display mana) so 100+ cost
+                // ultimate spells (e.g. Explosion!) do not balloon into 135..185+ cost traps.
+                float rawFactor = Mathf.Lerp(1.85f, 1.35f, Mathf.Clamp01((s.Density - 0.10f) / 0.20f));
+                float rawExtra = (rawFactor - 1f) * def.manaCost;
+                float cappedExtra = Mathf.Min(rawExtra, 0.25f);
+                return 1f + (cappedExtra / Mathf.Max(0.01f, def.manaCost));
             }
             if (s.Density >= 1.35f)
             {

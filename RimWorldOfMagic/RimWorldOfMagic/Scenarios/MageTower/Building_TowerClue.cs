@@ -33,7 +33,7 @@ namespace TorannMagic
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach(var g in base.GetGizmos())yield return g;
-            yield return new Command_Action{defaultLabel=(Completed?"TM_TowerReread":"TM_TowerSearch").Translate(),defaultDesc="TM_TowerSearchDesc".Translate(),action=()=>{
+            yield return new Command_Action{defaultLabel=(Completed?"TM_TowerReread":"TM_TowerSearch").Translate(),defaultDesc="TM_TowerSearchDesc".Translate(),icon=def?.uiIcon??(UnityData.IsInMainThread?Verse.TexButton.IconBook:null),action=()=>{
                 if(!CanStudy){Messages.Message("TM_TowerServiceUnsafe".Translate(),this,MessageTypeDefOf.RejectInput);return;}
                 if(Completed)Find.WindowStack.Add(new Dialog_MessageBox(TextKey.Translate()));
                 else TowerWork.Assign(this,"TM_SearchTowerClue");

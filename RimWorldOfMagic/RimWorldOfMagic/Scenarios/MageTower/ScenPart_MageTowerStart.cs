@@ -52,8 +52,8 @@ namespace TorannMagic
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach(var g in base.GetGizmos())yield return g;
-            if(read)yield return new Command_Action{defaultLabel="TM_TowerServiceOpen".Translate(),defaultDesc="TM_TowerServiceOpenDesc".Translate(),action=()=>{var stair=OpenServicePassage();if(stair!=null)CameraJumper.TryJumpAndSelect(stair);}};
-            yield return new Command_Action{defaultLabel="TM_TowerRead".Translate(),defaultDesc="TM_TowerReadDesc".Translate(),action=()=>{
+            if(read)yield return new Command_Action{defaultLabel="TM_TowerServiceOpen".Translate(),defaultDesc="TM_TowerServiceOpenDesc".Translate(),icon=def?.uiIcon??(UnityData.IsInMainThread?Verse.TexButton.IconBook:null),action=()=>{var stair=OpenServicePassage();if(stair!=null)CameraJumper.TryJumpAndSelect(stair);}};
+            yield return new Command_Action{defaultLabel="TM_TowerRead".Translate(),defaultDesc="TM_TowerReadDesc".Translate(),icon=UnityData.IsInMainThread?Verse.TexButton.IconBook:def?.uiIcon,action=()=>{
                 if(!Ready){Messages.Message("TM_TowerArchiveLocked".Translate(CluesFound),this,MessageTypeDefOf.RejectInput);return;}
                 read=true;
                 foreach(var item in contents.ToList())contents.TryDrop(item,Position,Map,ThingPlaceMode.Near,out _);

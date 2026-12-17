@@ -4832,7 +4832,8 @@ namespace TorannMagic
                                         result = false;
                                         return result;
                                     }
-                                    bool flagUndead = dinfo.HasValue && TM_Calc.IsUndeadNotVamp(pawn) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD);
+                                    bool flagUndead = dinfo.HasValue && TM_Calc.IsUndeadNotVamp(pawn) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)
+                                        && ShouldUndeadCollapsePermanently(pawn);
                                     if (flagUndead)
                                     {
                                         if (pawn.Map != null)
@@ -4892,6 +4893,18 @@ namespace TorannMagic
                                     result = false;
                                     return result;
                                 }
+                                if (___pawn != null && TM_Calc.IsUndeadNotVamp(___pawn)
+                                    && !___pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)
+                                    && ShouldUndeadCollapsePermanently(___pawn))
+                                {
+                                    if (___pawn.Map != null)
+                                    {
+                                        TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Ghost, ___pawn.DrawPos, ___pawn.Map, .65f, .05f, .05f, .4f, 0, Rand.Range(3, 4), Rand.Range(-15, 15), 0);
+                                    }
+                                    ___pawn.Kill(dinfo, null);
+                                    result = false;
+                                    return result;
+                                }
                             }
                         }
                         result = false;
@@ -4906,6 +4919,113 @@ namespace TorannMagic
                     result = true;
                 }
                 return result;
+            }
+
+            public static bool ShouldUndeadCollapsePermanently(Pawn pawn)
+            {
+                if (pawn?.health?.hediffSet == null || pawn.health.capacities == null) return false;
+                bool canMove = pawn.RaceProps.doesntMove || pawn.health.capacities.CapableOf(PawnCapacityDefOf.Moving);
+                if (pawn.health.capacities.CanBeAwake && canMove)
+                {
+                    return false;
+                }
+                if (HasTemporaryIncapacitatingHediff(pawn))
+                {
+                    return HasStructuralIncapacitation(pawn);
+                }
+                return true;
+            }
+
+            public static bool HasTemporaryIncapacitatingHediff(Pawn pawn)
+            {
+                List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+                if (hediffs == null) return false;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    Hediff hd = hediffs[i];
+                    if (hd == null || (hd is Hediff_Injury inj && inj.IsPermanent())) continue;
+                    bool isTemporary = hd.TryGetComp<HediffComp_Disappears>() != null;
+                    if (!isTemporary && !(hd is Hediff_Injury))
+                    {
+                        var spd = hd.TryGetComp<HediffComp_SeverityPerDay>();
+                        if (spd?.props is HediffCompProperties_SeverityPerDay spdProps && spdProps.severityPerDay < 0f)
+                        {
+                            isTemporary = true;
+                        }
+                    }
+                    if (!isTemporary) continue;
+                    List<PawnCapacityModifier> capMods = hd.CurStage?.capMods;
+                    if (capMods == null) continue;
+                    for (int m = 0; m < capMods.Count; m++)
+                    {
+                        PawnCapacityModifier mod = capMods[m];
+                        if (mod == null) continue;
+                        if (mod.capacity == PawnCapacityDefOf.Moving || mod.capacity == PawnCapacityDefOf.Consciousness)
+                        {
+                            if (mod.postFactor < 0.99f || mod.setMax < 0.99f || mod.offset < -0.05f)
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            public static bool HasStructuralIncapacitation(Pawn pawn)
+            {
+                BodyDef body = pawn?.RaceProps?.body;
+                HediffSet set = pawn?.health?.hediffSet;
+                if (body == null || set == null) return false;
+
+                var consciousnessParts = body.GetPartsWithTag(BodyPartTagDefOf.ConsciousnessSource);
+                if (consciousnessParts != null && consciousnessParts.Count > 0)
+                {
+                    float maxConsciousnessPartEff = 0f;
+                    for (int i = 0; i < consciousnessParts.Count; i++)
+                    {
+                        float eff = PawnCapacityUtility.CalculatePartEfficiency(set, consciousnessParts[i]);
+                        if (eff > maxConsciousnessPartEff) maxConsciousnessPartEff = eff;
+                    }
+                    if (maxConsciousnessPartEff <= 0.15f) return true;
+                }
+
+                if (!pawn.RaceProps.doesntMove)
+                {
+                    var spineParts = body.GetPartsWithTag(BodyPartTagDefOf.Spine);
+                    if (spineParts != null && spineParts.Count > 0)
+                    {
+                        for (int i = 0; i < spineParts.Count; i++)
+                        {
+                            if (PawnCapacityUtility.CalculatePartEfficiency(set, spineParts[i]) < 0.15f)
+                                return true;
+                        }
+                    }
+
+                    var pelvisParts = body.GetPartsWithTag(BodyPartTagDefOf.Pelvis);
+                    if (pelvisParts != null && pelvisParts.Count > 0)
+                    {
+                        for (int i = 0; i < pelvisParts.Count; i++)
+                        {
+                            if (PawnCapacityUtility.CalculatePartEfficiency(set, pelvisParts[i]) < 0.15f)
+                                return true;
+                        }
+                    }
+
+                    var legParts = body.GetPartsWithTag(BodyPartTagDefOf.MovingLimbCore);
+                    if (legParts != null && legParts.Count > 0)
+                    {
+                        float totalLegEff = 0f;
+                        for (int i = 0; i < legParts.Count; i++)
+                        {
+                            totalLegEff += PawnCapacityUtility.CalculatePartEfficiency(set, legParts[i]);
+                        }
+                        if ((totalLegEff / legParts.Count) < 0.15f)
+                            return true;
+                    }
+                }
+
+                return false;
             }
 
             private static void Postfix(Pawn_HealthTracker __instance, Pawn ___pawn, DamageInfo? dinfo, Hediff hediff)

@@ -51,6 +51,7 @@ namespace TorannMagic
             foreach(var g in base.GetGizmos())yield return g;
             if(!Unlocked)yield return new Command_Action{
                 defaultLabel="TM_TowerStudy".Translate(),defaultDesc="TM_TowerStudyDesc".Translate(),
+                icon=def?.uiIcon??(UnityData.IsInMainThread?Verse.TexButton.IconBook:null),
                 action=()=>{
                     var options=Map.mapPawns.FreeColonistsSpawned.Where(p=>!p.Downed && p.CanReach(this,PathEndMode.Touch,Danger.Some))
                         .Select(p=>new FloatMenuOption(p.LabelShortCap,()=>p.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamed("TM_StudyTowerSeal"),this)))).ToList();

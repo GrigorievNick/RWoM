@@ -164,8 +164,13 @@ namespace TorannMagic
                     if (magicDef != TorannMagicDefOf.TM_TransferMana)
                     {
                         float price = MagicUser.ActualManaCost(magicDef);
-                        if (!Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting) price *= .5f;
-                        MagicUser.Mana.UseMagicPower(price);
+                        float unstarvedPrice = MagicUser.ActualManaCostWithoutAetherPocketSurcharge(magicDef);
+                        if (!Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)
+                        {
+                            price *= .5f;
+                            unstarvedPrice *= .5f;
+                        }
+                        MagicUser.Mana.UseMagicPower(price, Mathf.Min(price, unstarvedPrice));
                     }
                                        
                     if (magicDef != TorannMagicDefOf.TM_TransferMana && magicDef.abilityHediff == null &&
@@ -756,7 +761,9 @@ namespace TorannMagic
                         this.magicDef.defName == "TM_BloodForBlood" || this.magicDef.defName == "TM_IgniteBlood" ||
                         this.magicDef.defName == "TM_Poison" ||
                         this.magicDef == TorannMagicDefOf.TM_ChainLightning ||
-                        this.magicDef == TorannMagicDefOf.TM_ArcaneBolt) )
+                        this.magicDef == TorannMagicDefOf.TM_ArcaneBolt ||
+                        this.magicDef == TorannMagicDefOf.TM_LightLance ||
+                        this.magicDef.defName == "TM_LightLance") )
                     {
                         reason = "TM_ShieldBlockingPowers".Translate(
                             base.Pawn.Label,

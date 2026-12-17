@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.100"
+      "version": "1.7.2.101"
     },
     {
       "id": "core",
@@ -1096,6 +1096,14 @@
         "content"
       ],
       "note": "Hotfix: make all solid natural rock cliffs 100% mana-impermeable under thin rock roofs and open sky (except Magicyte ore veins), and allow Heart of the Colony and Atlas Sub-Cores to support roofs in wide chambers"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.101",
+      "components": [
+        "content"
+      ],
+      "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
     }
   ]
 }

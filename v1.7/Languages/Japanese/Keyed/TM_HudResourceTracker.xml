@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>リソース追跡</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>HUDに表示</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>HUD表示中 ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>{0} のマナとクラス資源をドラッグ可能な画面HUDバーに固定します。</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>{0} を画面のリソース追跡バーから解除します。</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>ドラッグで画面上の好きな位置に移動。右クリックでオプション。</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>クリックで {0} を選択。ダブルクリックでカメラ移動。</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>{0} のリソースをHUDで追跡</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>{0} をHUDから解除</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>HUD追跡バーの位置をリセット</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>追跡中の入植者をすべて解除</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>エーテル</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>環境エーテルによるアンデッド維持: {0}%（死霊術師マナ補填: {1}%）</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

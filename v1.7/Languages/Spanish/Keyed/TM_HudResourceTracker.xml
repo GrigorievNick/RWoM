@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>Recursos en pantalla</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>Fijar en HUD</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>En HUD ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>Fija el maná y los recursos de clase de {0} en una barra arrastrable en pantalla.</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>Quitar a {0} del rastreador de recursos en pantalla.</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>Arrastra para mover a cualquier lugar. Clic derecho para opciones.</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>Clic para seleccionar a {0}. Doble clic para centrar la cámara.</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>Seguir recursos de {0} en HUD</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>Quitar a {0} del HUD</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>Restablecer posición del rastreador HUD</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>Quitar todos los colonos fijados</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>Éter</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>Sustento de no-muerto por Éter ambiental: {0}% (reserva del nigromante: {1}%)</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

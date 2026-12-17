@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>屏幕资源追踪</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>固定到HUD</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>已固定 ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>将 {0} 的法力与职业资源固定到可拖动的屏幕 HUD 条上。</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>将 {0} 从屏幕资源追踪栏中移除。</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>拖动可移至屏幕任意位置。右键打开选项。</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>单击选中 {0}。双击跳转镜头。</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>在 HUD 上追踪 {0} 的资源</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>从 HUD 移除 {0}</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>重置 HUD 追踪栏位置</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>取消固定所有追踪殖民者</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>以太</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>亡灵环境以太供能：{0}%（死灵法师法力补足：{1}%）</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

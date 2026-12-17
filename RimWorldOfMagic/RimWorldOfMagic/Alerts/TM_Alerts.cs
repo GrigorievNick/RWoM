@@ -65,6 +65,8 @@ namespace TorannMagic.Alerts
             var comp = pawn.GetCompAbilityUserMagic();
             if (comp == null || !comp.IsMagicUser || comp.Mana == null) return false;
             if (comp.supportedUndead == null || comp.supportedUndead.Count == 0) return false;
+            // When 100% of undead upkeep is currently covered by ambient Aether, personal mana dips do not risk undead collapse.
+            if (comp.Mana.drainUndead <= 1e-6f && comp.Mana.drainUndeadAetherCovered > 1e-6f) return false;
             // Alert when mana is low (<18%) AND net recovery is negative (or critically drained <6%)
             return comp.Mana.CurLevel < 0.06f || (comp.Mana.CurLevel < 0.18f && comp.Mana.lastGainPct < -0.00001f);
         }

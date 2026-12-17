@@ -30,7 +30,7 @@ namespace TorannMagic
         public override IEnumerable<Gizmo> GetGizmos()
         {
             foreach(var g in base.GetGizmos())yield return g;
-            yield return new Command_Action{defaultLabel=(Restored?"TM_TowerSunRead":"TM_TowerSunRepair").Translate(),defaultDesc="TM_TowerSunRepairDesc".Translate(),action=()=>{
+            yield return new Command_Action{defaultLabel=(Restored?"TM_TowerSunRead":"TM_TowerSunRepair").Translate(),defaultDesc="TM_TowerSunRepairDesc".Translate(),icon=def?.uiIcon??(UnityData.IsInMainThread?Verse.TexButton.IconBook:null),action=()=>{
                 if(Restored){Find.WindowStack.Add(new Dialog_MessageBox("TM_TowerSunStory".Translate()));return;}
                 if(!CanRestore){Messages.Message("TM_TowerRootsRemain".Translate(RemainingRoots),this,MessageTypeDefOf.RejectInput);return;}
                 TowerWork.Assign(this,"TM_RestoreTowerSun");

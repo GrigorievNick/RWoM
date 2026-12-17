@@ -473,6 +473,11 @@ namespace TorannMagic
                         GUI.color = prevColor;
                         GUI.EndGroup();
                     }
+
+                    if (Hud.TMPinnedResourceHud.HandleEnergyGizmoPinAndMenu(overRect, pawn))
+                    {
+                        return new GizmoResult(GizmoState.Clear);
+                    }
                 }
             }
             return new GizmoResult(GizmoState.Clear);

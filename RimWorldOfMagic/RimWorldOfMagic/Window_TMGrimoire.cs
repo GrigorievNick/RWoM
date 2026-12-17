@@ -1027,16 +1027,30 @@ namespace TorannMagic
                     RegenString(magic.Mana.lastGainPct), BarMp));
             }
             AddHediffResource(bars, TorannMagicDefOf.TM_PsionicHD, ResPsionic, TorannMagicDefOf.TM_Artifact_PsionicBoostHD);
-            AddHediffResource(bars, TorannMagicDefOf.TM_HateHD, ResHate, TorannMagicDefOf.TM_Artifact_HateBoostHD);
+            Hediff hateHd = pawn?.health?.hediffSet?.hediffs?.FirstOrDefault(h => Hud.TMPinnedResourceHud.IsHateHediff(h?.def));
+            if (hateHd != null)
+            {
+                AddHediffResource(bars, hateHd.def, ResHate, TorannMagicDefOf.TM_Artifact_HateBoostHD);
+            }
             AddHediffResource(bars, TorannMagicDefOf.TM_BloodHD, ResBlood, TorannMagicDefOf.TM_Artifact_BloodBoostHD);
             AddHediffResource(bars, TorannMagicDefOf.TM_ChiHD, ResChi);
             AddHediffResource(bars, TorannMagicDefOf.TM_ApothecaryHerbsHD, Hud.TMResourcePalette.Herbs);
+            if (TorannMagicDefOf.TM_LightCapacitanceHD != null)
+            {
+                Hediff lightHd = pawn?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_LightCapacitanceHD, false);
+                HediffComp_LightCapacitance hdlc = lightHd?.TryGetComp<HediffComp_LightCapacitance>();
+                if (hdlc != null)
+                {
+                    bars.Add((lightHd.def.LabelCap.ToString(), hdlc.LightEnergy, hdlc.LightEnergyMax, "", Hud.TMResourcePalette.Light));
+                }
+            }
             Need_Spirit spirit = pawn.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
             if (spirit != null)
             {
                 bars.Add((spirit.def.LabelCap, spirit.CurLevel, spirit.MaxLevel, "", ResSpirit));
             }
-            var customDefs = new HashSet<HediffDef> {TorannMagicDefOf.TM_PsionicHD,TorannMagicDefOf.TM_HateHD,TorannMagicDefOf.TM_BloodHD,TorannMagicDefOf.TM_ChiHD,TorannMagicDefOf.TM_ApothecaryHerbsHD};
+            var customDefs = new HashSet<HediffDef> {TorannMagicDefOf.TM_PsionicHD,TorannMagicDefOf.TM_HateHD,TorannMagicDefOf.TM_BloodHD,TorannMagicDefOf.TM_ChiHD,TorannMagicDefOf.TM_ApothecaryHerbsHD,TorannMagicDefOf.TM_LightCapacitanceHD};
+            if (hateHd?.def != null) customDefs.Add(hateHd.def);
             foreach (var custom in new[] {magic?.customClass,might?.customClass})
             {
                 if (custom?.showHediffOnGizmo == true && custom.classHediff != null && customDefs.Add(custom.classHediff))
@@ -1054,8 +1068,9 @@ namespace TorannMagic
             }
 
             Text.Font = GameFont.Medium;
-            Label(new Rect(0f, y, view.width, 26f), "TM_GrimoireResources".Translate().CapitalizeFirst(),
+            Label(new Rect(0f, y, view.width - 138f, 26f), "TM_GrimoireResources".Translate().CapitalizeFirst(),
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.HeaderGold);
+            Hud.TMPinnedResourceHud.DrawGrimoirePinButton(new Rect(view.width - 132f, y + 1f, 132f, 24f), pawn, possessionHost);
             y += 30f;
             Rect panel = new Rect(0f, y, view.width, bars.Count * 54f + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);

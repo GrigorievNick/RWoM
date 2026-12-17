@@ -29,6 +29,7 @@
       <li>
         <label>I</label>
         <minSeverity>0.001</minSeverity>
+		<painFactor>0</painFactor>
 		<restFallFactor>.1</restFallFactor>
 		<hungerRateFactor>.1</hungerRateFactor>
 		<capMods>
@@ -53,6 +54,7 @@
       <li>
         <label>II</label>
         <minSeverity>1</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>.1</hungerRateFactor>
         <capMods>
@@ -88,6 +90,7 @@
 	  <li>
         <label>III</label>
         <minSeverity>2</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>.1</hungerRateFactor>
         <capMods>
@@ -123,6 +126,7 @@
 	  <li>
         <label>IV</label>
         <minSeverity>3</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>.1</hungerRateFactor>		
         <capMods>
@@ -228,6 +232,7 @@
       <li>
         <label>I</label>
         <minSeverity>0.001</minSeverity>
+		<painFactor>0</painFactor>
 		<restFallFactor>.1</restFallFactor>
 		<hungerRateFactor>.1</hungerRateFactor>
 		<capMods>
@@ -251,6 +256,7 @@
       <li>
         <label>II</label>
         <minSeverity>1</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>0</hungerRateFactor>
         <capMods>
@@ -274,6 +280,7 @@
 	  <li>
         <label>III</label>
         <minSeverity>2</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>0</hungerRateFactor>
         <capMods>
@@ -297,6 +304,7 @@
 	  <li>
         <label>IV</label>
         <minSeverity>3</minSeverity>	
+		<painFactor>0</painFactor>
 		<restFallFactor>0</restFallFactor>
 		<hungerRateFactor>0</hungerRateFactor>
         <capMods>
