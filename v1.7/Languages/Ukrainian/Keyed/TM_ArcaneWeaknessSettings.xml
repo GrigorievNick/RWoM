@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Увімкнути Таємну слабкість при добовій перевитраті мани</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>Коли увімкнено, маги можуть безпечно витрачати ману в межах добового порогу (за ковзні 24 ігрові години) без накопичення Таємної слабкості. Вимкнення прибирає накопичення та очищає вже наявну Таємну слабкість у звичайних магів.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Безпечна добова витрата мани до Таємної слабкості:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Кількість мани, яку маг може витратити за один ігровий день (ковзні 24 години) без появи Таємної слабкості. За замовчуванням: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Добова витрата мани: {0} / {1} (поріг таємної слабкості)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Враховувати добовий ліміт Таємної слабкості для автокасту</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Не дозволяє автокасту (наприклад, телепортації, наставництву, лагодженню спорядження чи тренувальним чарам із доповнень) перевищувати безпечний добовий ліміт і викликати Таємну слабкість. У бойовому призові автокаст може використовувати резерв до безпечної межі, а ручне застосування не обмежується.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Добовий резерв безпечної мани для бою та ручних чарів:</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Частина безпечного добового бюджету мани, яку мирний автокаст залишає недоторканою для бою та ручних заклинань. Встановіть 0, щоб мирний автокаст використовував увесь безпечний ліміт. За замовчуванням: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Добова межа мирного автокасту: {0} / {1} (резерв: {2})</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Включить Тайную слабость при суточном перерасходе маны</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>Когда включено, маги могут безопасно тратить ману в пределах суточного порога (за скользящие 24 игровых часа) без накопления Тайной слабости. Отключение убирает накопление Тайной слабости и очищает уже наложенный недуг у обычных магов.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Безопасный суточный расход маны до Тайной слабости:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Количество маны, которое маг может израсходовать за один игровой день (скользящие 24 часа) без появления Тайной слабости. По умолчанию: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Суточный расход маны: {0} / {1} (порог тайной слабости)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Учитывать суточный лимит Тайной слабости для автокаста</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Не позволяет автокасту (например, «Скачку», наставничеству, «Починке снаряжения» или тренировочным чарам из аддонов) доводить мага до Тайной слабости. В режиме призыва боевой автокаст может расходовать зарезервированный буфер вплоть до безопасного порога, а ручное применение не ограничивается.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Суточный резерв безопасной маны для боя и ручных чар:</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Объём безопасного суточного бюджета маны, который мирный автокаст (вне призыва) оставляет нетронутым на случай боя или ручных заклинаний. Установите 0, чтобы мирный автокаст мог использовать весь безопасный лимит целиком. По умолчанию: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Суточный предел мирного автокаста: {0} / {1} (в резерве: {2})</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

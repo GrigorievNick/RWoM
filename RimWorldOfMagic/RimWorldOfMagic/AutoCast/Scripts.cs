@@ -1019,6 +1019,11 @@ namespace TorannMagic.AutoCast
             {
                 return;
             }
+            if ((job.verbToUse as Verb_UseAbility)?.Ability?.Def is TMAbilityDef jobTmDef
+                && !Need_Mana.AllowsAutocastManaSpend(caster, jobTmDef))
+            {
+                return;
+            }
             if (caster.IsColonist && ModOptions.Settings.Instance.autocastQueueing && !caster.Drafted && caster.CurJobDef != JobDefOf.Hunt)
             {
                 if (caster.jobs.jobQueue.Count < 1)

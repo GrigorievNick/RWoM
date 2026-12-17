@@ -26,6 +26,8 @@ internal static class MegaUpdateBlock1Tests
         yield return new("MegaUpdateBlock1.TrueLevelsMagicCoolerHeaterAndIndoorAbilitiesStayOnCasterLevel", TrueLevelsMagicCoolerHeaterAndIndoorAbilitiesStayOnCasterLevel);
         yield return new("MegaUpdateBlock1.ComprehensiveZLevelMultiFloorSuiteCompatibility", ComprehensiveZLevelMultiFloorSuiteCompatibility);
         yield return new("MegaUpdateBlock1.AetherPassiveSculptureCeilingOverlayIconContrastAndRebindableHotkeys", AetherPassiveSculptureCeilingOverlayIconContrastAndRebindableHotkeys);
+        yield return new("MegaUpdateBlock1.ArcaneWeaknessDaily300BudgetRollingDecayTraitsToggleAnd8Languages", ArcaneWeaknessDaily300BudgetRollingDecayTraitsToggleAnd8Languages);
+        yield return new("MegaUpdateBlock1.SupportTetherBeamWallOcclusionAndGrimoireCastHistory8Languages", SupportTetherBeamWallOcclusionAndGrimoireCastHistory8Languages);
     }
 
     private static T Blank<T>() where T : class => (T)RuntimeHelpers.GetUninitializedObject(typeof(T));
@@ -178,11 +180,115 @@ internal static class MegaUpdateBlock1Tests
         double pitchMax = double.Parse(sub.Element("pitchRange")!.Element("max")!.Value, System.Globalization.CultureInfo.InvariantCulture);
         Check.Equal(true, pitchMin < pitchMax, "TM_Lightning pitchRange min < max");
 
-        // 5. Anomaly UnnaturalCorpse blocked in ConsumeCorpse
+        // 5. Anomaly UnnaturalCorpse & true entities blocked in ConsumeCorpse, while Shambler corpses (Humanlike, Animal, Gorehulk) are consumable
         var unnatural = Blank<UnnaturalCorpse>();
         MethodInfo consumable = typeof(TorannMagicDefOf).Assembly.GetType("TorannMagic.Verb_ConsumeCorpse")!
             .GetMethod("Consumable", BindingFlags.Static | BindingFlags.NonPublic)!;
         Check.Equal(false, (bool)consumable.Invoke(null, [unnatural, null])!, "UnnaturalCorpse rejected by Verb_ConsumeCorpse.Consumable");
+
+        FieldInfo anomalyActiveField = typeof(ModsConfig).GetField("anomalyActive", BindingFlags.Static | BindingFlags.NonPublic)!;
+        bool savedAnomalyActive = (bool)anomalyActiveField.GetValue(null)!;
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(MutantDefOf));
+        HediffDef? savedShamblerCorpseDef = HediffDefOf.ShamblerCorpse;
+        MutantDef? savedShamblerMutantDef = MutantDefOf.Shambler;
+        MutantDef? savedAwokenMutantDef = MutantDefOf.AwokenCorpse;
+        Game? savedGame = Current.Game;
+        try
+        {
+            anomalyActiveField.SetValue(null, true);
+            var shamblerCorpseHediffDef = new HediffDef { defName = "ShamblerCorpse", hediffClass = typeof(Hediff) };
+            var shamblerMutantDef = new MutantDef { defName = "Shambler", consideredSubhuman = true };
+            var awokenMutantDef = new MutantDef { defName = "AwokenCorpse", consideredSubhuman = true };
+            HediffDefOf.ShamblerCorpse = shamblerCorpseHediffDef;
+            MutantDefOf.Shambler = shamblerMutantDef;
+            MutantDefOf.AwokenCorpse = awokenMutantDef;
+
+            var game = Blank<Game>();
+            var world = Blank<RimWorld.Planet.World>();
+            var fm = new FactionManager();
+            var entitiesFaction = new Faction { def = new FactionDef { defName = "Entities" } };
+            fm.AllFactionsListForReading.Add(entitiesFaction);
+            typeof(FactionManager).GetField("ofEntities", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(fm, entitiesFaction);
+            world.factionManager = fm;
+            typeof(Game).GetField("worldInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(game, world);
+            Current.Game = game;
+
+            var organicFlesh = new FleshTypeDef { defName = "Normal", isOrganic = true };
+            var entityFlesh = new FleshTypeDef { defName = "EntityFlesh", isOrganic = true };
+            var mechEntityFlesh = new FleshTypeDef { defName = "EntityMechanical", isOrganic = false };
+            var corpseThingDef = Blank<ThingDef>();
+            corpseThingDef.defName = "TestAnomalyCorpse";
+            corpseThingDef.stackLimit = 1;
+            corpseThingDef.category = ThingCategory.Item;
+
+            Corpse WrapDeadPawn(Intelligence intel, FleshTypeDef flesh, MutantDef? mutant = null, HediffDef? extraHediff = null)
+            {
+                var p = Blank<Pawn>();
+                var pDef = Blank<ThingDef>();
+                pDef.defName = "TestRace_" + intel + "_" + flesh.defName;
+                pDef.stackLimit = 1;
+                pDef.comps = [];
+                pDef.race = new RaceProperties { intelligence = intel };
+                typeof(RaceProperties).GetField("fleshType", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(pDef.race, flesh);
+                p.def = pDef;
+                p.kindDef = new PawnKindDef { defName = "TestKind_" + intel, race = pDef };
+                p.stackCount = 1;
+                p.InitializeComps();
+                typeof(Thing).GetField("factionInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(p, entitiesFaction);
+                var health = Blank<Pawn_HealthTracker>();
+                typeof(Pawn_HealthTracker).GetField("pawn", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(health, p);
+                typeof(Pawn_HealthTracker).GetField("healthState", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(health, PawnHealthState.Dead);
+                var hs = Blank<HediffSet>();
+                hs.pawn = p;
+                hs.hediffs = [];
+                if (extraHediff != null)
+                    hs.hediffs.Add(new Hediff { def = extraHediff, pawn = p });
+                health.hediffSet = hs;
+                p.health = health;
+                if (mutant != null)
+                {
+                    var mt = Blank<Pawn_MutantTracker>();
+                    typeof(Pawn_MutantTracker).GetField("pawn", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.SetValue(mt, p);
+                    typeof(Pawn_MutantTracker).GetField("def", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.SetValue(mt, mutant);
+                    p.mutant = mt;
+                }
+                return new Corpse { def = corpseThingDef, InnerPawn = p };
+            }
+
+            var humanShambler = WrapDeadPawn(Intelligence.Humanlike, organicFlesh, shamblerMutantDef, shamblerCorpseHediffDef);
+            Check.Equal(true, humanShambler.InnerPawn.IsShambler && humanShambler.InnerPawn.IsEntity, "Human Shambler in Entities faction has IsShambler && IsEntity");
+            Check.Equal(true, (bool)consumable.Invoke(null, [humanShambler, null])!, "Human Shambler corpse accepted by Verb_ConsumeCorpse.Consumable");
+
+            var revertedHumanShambler = WrapDeadPawn(Intelligence.Humanlike, organicFlesh, null, shamblerCorpseHediffDef);
+            Check.Equal(true, revertedHumanShambler.InnerPawn.IsShambler && revertedHumanShambler.InnerPawn.IsEntity, "Post-death ShamblerCorpse hediff Shambler has IsShambler && IsEntity");
+            Check.Equal(true, (bool)consumable.Invoke(null, [revertedHumanShambler, null])!, "Post-death ShamblerCorpse human corpse accepted by Verb_ConsumeCorpse.Consumable");
+
+            var animalShambler = WrapDeadPawn(Intelligence.Animal, organicFlesh, null, shamblerCorpseHediffDef);
+            Check.Equal(true, animalShambler.InnerPawn.IsShambler && animalShambler.InnerPawn.IsEntity, "Animal Shambler in Entities faction has IsShambler && IsEntity");
+            Check.Equal(true, (bool)consumable.Invoke(null, [animalShambler, null])!, "Animal Shambler corpse accepted by Verb_ConsumeCorpse.Consumable");
+
+            var gorehulkShambler = WrapDeadPawn(Intelligence.ToolUser, entityFlesh, shamblerMutantDef, shamblerCorpseHediffDef);
+            Check.Equal(true, gorehulkShambler.InnerPawn.IsShambler && gorehulkShambler.InnerPawn.IsEntity, "Gorehulk Shambler has IsShambler && IsEntity");
+            Check.Equal(true, (bool)consumable.Invoke(null, [gorehulkShambler, null])!, "ShamblerGorehulk corpse accepted by Verb_ConsumeCorpse.Consumable");
+
+            var sightstealer = WrapDeadPawn(Intelligence.ToolUser, entityFlesh);
+            Check.Equal(true, sightstealer.InnerPawn.IsEntity && !sightstealer.InnerPawn.IsShambler, "Non-shambler Sightstealer has IsEntity && !IsShambler");
+            Check.Equal(false, (bool)consumable.Invoke(null, [sightstealer, null])!, "Non-shambler Sightstealer corpse rejected by Verb_ConsumeCorpse.Consumable");
+
+            var metalhorror = WrapDeadPawn(Intelligence.ToolUser, mechEntityFlesh);
+            Check.Equal(false, (bool)consumable.Invoke(null, [metalhorror, null])!, "Mechanical entity corpse rejected by Verb_ConsumeCorpse.Consumable");
+
+            var awokenCorpsePawn = WrapDeadPawn(Intelligence.Humanlike, organicFlesh, awokenMutantDef);
+            Check.Equal(false, (bool)consumable.Invoke(null, [awokenCorpsePawn, null])!, "AwokenCorpse mutant rejected by Verb_ConsumeCorpse.Consumable");
+        }
+        finally
+        {
+            Current.Game = savedGame;
+            HediffDefOf.ShamblerCorpse = savedShamblerCorpseDef;
+            MutantDefOf.Shambler = savedShamblerMutantDef;
+            MutantDefOf.AwokenCorpse = savedAwokenMutantDef;
+            anomalyActiveField.SetValue(null, savedAnomalyActive);
+        }
     }
 
     private static void IdeologyOdysseyAiAndRoyaltyEvacuationQuest(RuntimeFixture f)
@@ -1380,5 +1486,450 @@ internal static class MegaUpdateBlock1Tests
         string iconPngPath = Path.Combine(f.Repository, "v1.7", "Textures", "UI", "tm_overlay_manaflow.png");
         byte[] iconBytes = File.ReadAllBytes(iconPngPath);
         Check.Equal(true, iconBytes.Length > 2500, "High-contrast tm_overlay_manaflow.png exists with full medallion detail");
+    }
+
+    private static void ArcaneWeaknessDaily300BudgetRollingDecayTraitsToggleAnd8Languages(RuntimeFixture f)
+    {
+        Settings? savedSettings = Settings.Instance;
+        HediffDef? savedWeaknessDef = TorannMagicDefOf.TM_ArcaneWeakness;
+        TraitDef? savedEnlightenedDef = TorannMagicDefOf.TM_EnlightenedTD;
+        TraitDef? savedCursedDef = TorannMagicDefOf.TM_CursedTD;
+        Game? savedGame = Current.Game;
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(PawnCapacityDefOf));
+        foreach (FieldInfo capField in typeof(PawnCapacityDefOf).GetFields(BindingFlags.Public | BindingFlags.Static))
+        {
+            if (capField.FieldType == typeof(PawnCapacityDef) && capField.GetValue(null) == null)
+            {
+                var capDef = DefDatabase<PawnCapacityDef>.GetNamedSilentFail(capField.Name)
+                    ?? new PawnCapacityDef { defName = capField.Name };
+                if (DefDatabase<PawnCapacityDef>.GetNamedSilentFail(capField.Name) == null)
+                    DefDatabase<PawnCapacityDef>.Add(capDef);
+                capField.SetValue(null, capDef);
+            }
+        }
+        StatDefOf.PainShockThreshold ??= new StatDef { defName = "PainShockThreshold", defaultBaseValue = 0.8f, workerClass = typeof(StatWorker) };
+        NeedDef manaNeedDef = TorannMagicDefOf.TM_Mana ?? new NeedDef { defName = "TM_Mana", label = "mana", description = "mana", needClass = typeof(Need_Mana) };
+        TorannMagicDefOf.TM_Mana = manaNeedDef;
+        try
+        {
+            var settings = new Settings();
+            Settings.Instance = settings;
+            Check.Equal(true, settings.enableArcaneWeakness, "Arcane Weakness enabled by default");
+            Check.Equal(300f, settings.arcaneWeaknessDailyManaLimit, "Default daily safe mana limit is 300");
+
+            var weaknessDef = new HediffDef { defName = "TM_ArcaneWeakness", hediffClass = typeof(Hediff), maxSeverity = 45f };
+            var enlightenedDef = new TraitDef { defName = "TM_EnlightenedTD", degreeDatas = [new TraitDegreeData { degree = 0, label = "enlightened" }] };
+            var cursedDef = new TraitDef { defName = "TM_CursedTD", degreeDatas = [new TraitDegreeData { degree = 0, label = "cursed" }] };
+            TorannMagicDefOf.TM_ArcaneWeakness = weaknessDef;
+            TorannMagicDefOf.TM_EnlightenedTD = enlightenedDef;
+            TorannMagicDefOf.TM_CursedTD = cursedDef;
+
+            var game = Blank<Game>();
+            game.Scenario = new Scenario();
+            var tm = new TickManager();
+            FieldInfo ticksField = typeof(TickManager).GetField("ticksGameInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            ticksField.SetValue(tm, 1000);
+            game.tickManager = tm;
+            GrimoireProgressionTests.Set(game, "uniqueIDsManager", new UniqueIDsManager());
+            Current.Game = game;
+
+            (Pawn pawn, Need_Mana mana) MakeMage(TraitDef? trait = null, bool attachMagicComp = false)
+            {
+                var pDef = Blank<ThingDef>();
+                pDef.defName = "TestMageHuman";
+                pDef.stackLimit = 1;
+                pDef.comps = [];
+                pDef.race = new RaceProperties
+                {
+                    intelligence = Intelligence.Humanlike,
+                    baseHealthScale = 1f,
+                    lifeStageAges = [new LifeStageAge { minAge = 0f, def = new LifeStageDef { healthScaleFactor = 1f } }],
+                    body = new BodyDef { corePart = new BodyPartRecord { def = new BodyPartDef { defName = "TestMageBody", hitPoints = 40 }, parts = [] } }
+                };
+                typeof(RaceProperties).GetField("fleshType", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(
+                    pDef.race, FleshTypeDefOf.Normal ?? new FleshTypeDef { defName = "Normal", isOrganic = true });
+                var p = new Pawn
+                {
+                    def = pDef,
+                    kindDef = new PawnKindDef { defName = "TestMageKind", race = pDef }
+                };
+                p.InitializeComps();
+                p.ageTracker = new Pawn_AgeTracker(p);
+                GrimoireProgressionTests.Set(p.ageTracker, "ageBiologicalTicksInt", 25L * 3600000L);
+                p.health = new Pawn_HealthTracker(p);
+                p.story = new Pawn_StoryTracker(p) { traits = new TraitSet(p) };
+                if (trait != null)
+                    p.story.traits.allTraits.Add(new Trait(trait, 0, true));
+                p.needs = new Pawn_NeedsTracker(p);
+                var manaNeed = new Need_Mana(p) { def = manaNeedDef };
+                p.needs.AllNeeds.Add(manaNeed);
+                if (attachMagicComp)
+                {
+                    var magicComp = new CompAbilityUserMagic { parent = p, customIndex = -1 };
+                    GrimoireProgressionTests.Set(magicComp, "initializedIsMagicUser", true);
+                    GrimoireProgressionTests.Set(magicComp, "isMagicUser", true);
+                    p.AllComps.Add(magicComp);
+                    TM_Calc.InvalidateCompCache(p);
+                }
+                return (p, manaNeed);
+            }
+
+            // 1. Spending up to 300 mana (6 x 50-mana spells) in a single day produces ZERO Arcane Weakness
+            var (mageA, manaA) = MakeMage();
+            for (int i = 0; i < 6; i++)
+            {
+                manaA.CurLevel = 1f;
+                manaA.UseMagicPower(0.50f);
+            }
+            Check.Equal(true, Math.Abs(300f - manaA.DailyManaSpentDisplay) < 0.05f, "6 x 50-mana casts record 300 daily mana spent");
+            Check.Equal(null, mageA.health.hediffSet.GetFirstHediffOfDef(weaknessDef), "300 mana spent within 1 day incurs 0 Arcane Weakness");
+
+            // 2. Pushing past 300 -> 450 reaches Stage 2 (Drained >= 5.0), and 600 reaches Stage 3 (Severely Ill >= 10.0)
+            manaA.CurLevel = 2f;
+            manaA.UseMagicPower(1.50f); // 450 total
+            Hediff? hwA = mageA.health.hediffSet.GetFirstHediffOfDef(weaknessDef);
+            Check.NotNull(hwA, "450 mana in one day triggers Arcane Weakness");
+            float sevAt450 = hwA!.Severity;
+            Check.Equal(true, sevAt450 >= 5.0f && sevAt450 < 10.0f, $"450 mana reaches Drained stage (5..10): {sevAt450:0.00}");
+
+            // Split casts (5 x 30 mana) over 300 must equal single 150-mana cast over 300
+            var (mageSplit, manaSplit) = MakeMage();
+            manaSplit.CurLevel = 2f;
+            manaSplit.UseMagicPower(3.00f);
+            for (int i = 0; i < 5; i++)
+            {
+                manaSplit.CurLevel = 1f;
+                manaSplit.UseMagicPower(0.30f);
+            }
+            float sevSplit450 = mageSplit.health.hediffSet.GetFirstHediffOfDef(weaknessDef)!.Severity;
+            Check.Equal(true, Math.Abs(sevAt450 - sevSplit450) < 0.001f, "Splitting over-budget casts produces identical Arcane Weakness severity");
+
+            manaA.CurLevel = 2f;
+            manaA.UseMagicPower(1.50f); // 600 total
+            Check.Equal(true, hwA.Severity >= 10.0f, $"600 mana reaches Severely Ill stage (>=10): {hwA.Severity:0.00}");
+
+            // 3. Rolling 24-hour decay: +30,000 ticks (0.5 day) cools down 150 mana; +30,000 more cools down another 150 mana
+            ticksField.SetValue(tm, 31000);
+            Check.Equal(true, Math.Abs(450f - manaA.DailyManaSpentDisplay) < 0.5f, "Half an in-game day decays 150 mana of rolling strain");
+            ticksField.SetValue(tm, 61000);
+            Check.Equal(true, Math.Abs(300f - manaA.DailyManaSpentDisplay) < 0.5f, "One full in-game day decays 300 mana of rolling strain");
+
+            // 4. Enlightened halves Arcane Weakness above 300; Cursed relieves Arcane Weakness immediately on first >25-mana cast
+            var (mageEnl, manaEnl) = MakeMage(enlightenedDef);
+            manaEnl.CurLevel = 2f;
+            manaEnl.UseMagicPower(3.00f);
+            manaEnl.CurLevel = 2f;
+            manaEnl.UseMagicPower(1.50f); // 450 total
+            float sevEnl = mageEnl.health.hediffSet.GetFirstHediffOfDef(weaknessDef)!.Severity;
+            Check.Equal(true, Math.Abs(sevAt450 * 0.5f - sevEnl) < 0.001f, "Enlightened halves Arcane Weakness severity above daily threshold");
+
+            var (mageCur, manaCur) = MakeMage(cursedDef);
+            HealthUtility.AdjustSeverity(mageCur, weaknessDef, 8.0f);
+            manaCur.CurLevel = 1f;
+            manaCur.UseMagicPower(0.40f); // 40-mana cast (<300!) immediately relieves Cursed mage by 1.5 severity
+            Check.Equal(true, Math.Abs(6.5f - mageCur.health.hediffSet.GetFirstHediffOfDef(weaknessDef)!.Severity) < 0.001f, "Cursed mage gets immediate relief on first cast without waiting for 300 mana");
+
+            // 5. Tooltip + Autocast Daily Mana Reserve (Blink / Mentor / Kure Magic Training protection) + Settings toggle & presets
+            string tip = manaA.GetTipString();
+            Check.Equal(true, tip.Contains("300"), "Mana tooltip displays daily Arcane Weakness threshold");
+            Check.Equal(true, tip.Contains("240") && tip.Contains("60"), "Mana tooltip displays undrafted autocast daily cap (240 / 300, 60 reserved)");
+
+            var (mageAuto, manaAuto) = MakeMage(attachMagicComp: true);
+            var blinkDef = Blank<TMAbilityDef>();
+            blinkDef.defName = "TM_Blink";
+            blinkDef.manaCost = 0.20f; // 20 mana
+            blinkDef.consumeEnergy = true;
+
+            var cantripDef = Blank<TMAbilityDef>();
+            cantripDef.defName = "TM_FreeCantrip";
+            cantripDef.manaCost = 0f;
+            cantripDef.consumeEnergy = true;
+
+            // Default: limit = 300, reserve = 60 -> undrafted autocast cap = 240, drafted combat cap = 300
+            manaAuto.CurLevel = 3f;
+            manaAuto.UseMagicPower(2.20f); // 220 spent so far
+            Check.Equal(true, Need_Mana.AllowsAutocastManaSpend(mageAuto, blinkDef, draftedOverride: false),
+                "At 220/300 spent with 60 reserve, 20-mana undrafted Blink/Mentor autocast is allowed (220+20 <= 240)");
+
+            manaAuto.CurLevel = 1f;
+            manaAuto.UseMagicPower(0.10f); // 230 spent so far
+            Check.Equal(false, Need_Mana.AllowsAutocastManaSpend(mageAuto, blinkDef, draftedOverride: false),
+                "At 230/300 spent with 60 reserve, 20-mana undrafted Blink/Mentor/Training autocast pauses to preserve 60 reserve");
+            Check.Equal(true, Need_Mana.AllowsAutocastManaSpend(mageAuto, cantripDef, draftedOverride: false),
+                "Zero-mana abilities remain unrestricted by daily mana reserve");
+            Check.Equal(true, Need_Mana.AllowsAutocastManaSpend(mageAuto, blinkDef, draftedOverride: true),
+                "Drafted combat autocast can dip into the 60 reserved mana buffer (230+20 <= 300)");
+
+            manaAuto.CurLevel = 1f;
+            manaAuto.UseMagicPower(0.60f); // 290 spent so far
+            Check.Equal(false, Need_Mana.AllowsAutocastManaSpend(mageAuto, blinkDef, draftedOverride: true),
+                "At 290/300 spent, even drafted combat autocast stops before exceeding 300 and causing Arcane Weakness");
+
+            // Cursed mage is never blocked by overexertion reserve
+            manaCur.CurLevel = 3f;
+            manaCur.UseMagicPower(2.90f);
+            Check.Equal(true, Need_Mana.AllowsAutocastManaSpend(mageCur, blinkDef, draftedOverride: false),
+                "Cursed mage autocast is not throttled by overexertion reserve");
+
+            // Unchecking autocastRespectDailyManaLimit allows autocasting past the daily limit
+            settings.autocastRespectDailyManaLimit = false;
+            Check.Equal(true, Need_Mana.AllowsAutocastManaSpend(mageAuto, blinkDef, draftedOverride: false),
+                "Disabling autocastRespectDailyManaLimit allows undrafted autocast past reserve and daily limit");
+            settings.autocastRespectDailyManaLimit = true;
+
+            settings.enableArcaneWeakness = false;
+            var (mageOff, manaOff) = MakeMage();
+            manaOff.CurLevel = 2f;
+            manaOff.UseMagicPower(8.00f);
+            Check.Equal(null, mageOff.health.hediffSet.GetFirstHediffOfDef(weaknessDef), "Disabling enableArcaneWeakness prevents buildup even at 800 mana");
+
+            // Existing Arcane Weakness on normal mage is purged on GainNeed when disabled, while Cursed mage keeps theirs
+            manaA.GainNeed(1f);
+            Check.Equal(null, mageA.health.hediffSet.GetFirstHediffOfDef(weaknessDef), "Disabling enableArcaneWeakness purges existing Arcane Weakness on standard mage");
+            manaCur.GainNeed(1f);
+            Check.NotNull(mageCur.health.hediffSet.GetFirstHediffOfDef(weaknessDef), "Disabling enableArcaneWeakness preserves Cursed mage mechanic");
+
+            SettingsHubDrawer.ApplyRelaxedPreset(settings);
+            Check.Equal(false, settings.enableArcaneWeakness, "Relaxed preset disables Arcane Weakness");
+            SettingsHubDrawer.ApplyDefaultPreset(settings);
+            Check.Equal(true, settings.enableArcaneWeakness && Math.Abs(300f - settings.arcaneWeaknessDailyManaLimit) < 0.01f
+                && settings.autocastRespectDailyManaLimit && Math.Abs(60f - settings.autocastDailyManaReserve) < 0.01f,
+                "Default preset enables Arcane Weakness at 300/day with 60 autocast reserve");
+
+            // 6. 8-language parity check
+            string[] langs = ["English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian"];
+            string[] reqKeys =
+            [
+                "TM_EnableArcaneWeakness",
+                "TM_EnableArcaneWeaknessDesc",
+                "TM_ArcaneWeaknessDailyLimit",
+                "TM_ArcaneWeaknessDailyLimitDesc",
+                "TM_DailyManaStrainTooltipLine",
+                "TM_AutocastRespectDailyManaLimit",
+                "TM_AutocastRespectDailyManaLimitDesc",
+                "TM_AutocastDailyManaReserve",
+                "TM_AutocastDailyManaReserveDesc",
+                "TM_DailyManaAutocastCapTooltipLine"
+            ];
+            foreach (string lang in langs)
+            {
+                string keyedPath = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_ArcaneWeaknessSettings.xml");
+                Check.Equal(true, File.Exists(keyedPath), $"{lang} TM_ArcaneWeaknessSettings.xml exists");
+                XDocument doc = XDocument.Load(keyedPath);
+                foreach (string k in reqKeys)
+                {
+                    string? val = doc.Root?.Element(k)?.Value;
+                    Check.Equal(true, !string.IsNullOrWhiteSpace(val), $"{lang} defines non-empty {k}");
+                }
+            }
+        }
+        finally
+        {
+            Current.Game = savedGame;
+            TorannMagicDefOf.TM_ArcaneWeakness = savedWeaknessDef;
+            TorannMagicDefOf.TM_EnlightenedTD = savedEnlightenedDef;
+            TorannMagicDefOf.TM_CursedTD = savedCursedDef;
+            Settings.Instance = savedSettings;
+        }
+    }
+
+    private static void SupportTetherBeamWallOcclusionAndGrimoireCastHistory8Languages(RuntimeFixture f)
+    {
+        // 1. Support tether beam line-of-sight & Spell Mending rule
+        FieldInfo sizeIntField = typeof(MapInfo).GetField("sizeInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var map = Blank<Map>();
+        map.uniqueID = 909101;
+        map.info = new MapInfo();
+        sizeIntField.SetValue(map.info, new IntVec3(40, 1, 40));
+        map.cellIndices = new CellIndices(map);
+        map.thingGrid = new ThingGrid(map);
+        map.edificeGrid = new EdificeGrid(map);
+
+        IntVec3 casterCell = new(5, 0, 10);
+        IntVec3 allyClearCell = new(14, 0, 10);
+        float clearDist = (allyClearCell - casterCell).LengthHorizontal;
+
+        // Open LoS within 28 tiles: Heal and Transfer Mana emit tether beams, but Spell Mending NEVER emits a cross-map tether beam
+        Check.Equal(true,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, allyClearCell, clearDist, "tm_heal"),
+            "TM_Heal emits gentle support tether when caster has clear line of sight");
+        Check.Equal(true,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, allyClearCell, clearDist, "tm_transfermana"),
+            "TM_TransferMana emits soul tether when caster has clear line of sight");
+        Check.Equal(false,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, allyClearCell, clearDist, "tm_spellmending"),
+            "TM_SpellMending never emits a long tether beam onto remote colonists");
+
+        // Spell Mending signature uses warm gold-amber weave palette instead of generic purple fallback
+        var mendDef = Blank<TMAbilityDef>();
+        mendDef.defName = "TM_SpellMending";
+        var basePal = new TorannMagic.Visuals.TM_VisualPalette(
+            TorannMagic.Visuals.TM_VisualSchool.Arcane,
+            new UnityEngine.Color(0.76f, 0.52f, 1.00f),
+            new UnityEngine.Color(0.92f, 0.78f, 1.00f),
+            null,
+            null);
+        var mendSig = TorannMagic.Visuals.TM_GpuSkillVfxDirector.ResolveSpellSignature(mendDef, null, basePal, isProjectileHit: false);
+        Check.Equal(true, mendSig.Primary.r > 0.90f && mendSig.Primary.g > 0.75f && mendSig.Primary.b < 0.55f,
+            "TM_SpellMending uses warm gold-amber arcane weave signature instead of purple curse tint");
+
+        // Place a solid wall at (9, 0, 10) between caster (5, 0, 10) and ally (14, 0, 10)
+        var wallDef = Blank<ThingDef>();
+        wallDef.defName = "TM_TestSolidWall";
+        wallDef.fillPercent = 1f;
+        wallDef.blockWind = true;
+        wallDef.size = IntVec2.One;
+        var wall = Blank<Building>();
+        wall.def = wallDef;
+        GrimoireProgressionTests.Set(wall, "positionInt", new IntVec3(9, 0, 10));
+        GrimoireProgressionTests.Set(wall, "mapIndexOrState", (sbyte)0);
+        map.edificeGrid.Register(wall);
+
+        Check.Equal(false,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, allyClearCell, clearDist, "tm_heal"),
+            "Wall blocks support tether beam for TM_Heal (only origin pulse + target bloom render)");
+        Check.Equal(false,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, allyClearCell, clearDist, "tm_transfermana"),
+            "Wall blocks support tether beam for TM_TransferMana");
+        Check.Equal(false,
+            TorannMagic.Visuals.TM_GpuSkillVfxDirector.ShouldEmitSupportTetherBeam(map, casterCell, new IntVec3(36, 0, 10), 31f, "tm_soulbond"),
+            "Extreme range (>28 tiles) suppresses long tether beam");
+
+        // 2. Grimoire Cast History recording, filtering (This Pawn cast-by & cast-on, All Colony, Mode, Search), ring cap & Scribe round-trip
+        Game? prevGame = Current.Game;
+        string tempSavePath = Path.Combine(Path.GetTempPath(), $"rwom_cast_history_{Guid.NewGuid():N}.xml");
+        try
+        {
+            var game = Blank<Game>();
+            game.components = new List<GameComponent>();
+            var tm = Blank<TickManager>();
+            FieldInfo ticksField = typeof(TickManager).GetField("ticksGameInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+            ticksField.SetValue(tm, 5000);
+            game.tickManager = tm;
+            Current.Game = game;
+            TorannMagic.TMCastHistory.Clear();
+
+            static Pawn MakeNamedPawn(int id, string firstName)
+            {
+                var p = Blank<Pawn>();
+                var pDef = Blank<ThingDef>();
+                pDef.defName = "TestCastHistHuman_" + id;
+                pDef.stackLimit = 1;
+                pDef.comps = [];
+                pDef.race = new RaceProperties { intelligence = Intelligence.Humanlike };
+                p.def = pDef;
+                p.kindDef = new PawnKindDef { defName = "TestCastHistKind_" + id, race = pDef };
+                p.thingIDNumber = id;
+                p.stackCount = 1;
+                p.Name = new NameSingle(firstName);
+                GrimoireProgressionTests.Set(p, "positionInt", new IntVec3(10 + (id % 15), 0, 12));
+                p.InitializeComps();
+                return p;
+            }
+
+            Pawn pineappl = MakeNamedPawn(4101, "Pineappl");
+            Pawn huangmure = MakeNamedPawn(4102, "Huangmure");
+            Pawn beech = MakeNamedPawn(4103, "Beech");
+
+            var spellMending = Blank<TMAbilityDef>();
+            spellMending.defName = "TM_SpellMending";
+            spellMending.label = "spell mending";
+
+            var heal = Blank<TMAbilityDef>();
+            heal.defName = "TM_Heal";
+            heal.label = "heal";
+
+            var cleave = Blank<TMAbilityDef>();
+            cleave.defName = "TM_Cleave";
+            cleave.label = "cleave";
+
+            // Cast 1: Pineappl autocasts Spell Mending on Huangmure (0.20 internal mana -> 20 MP display)
+            ticksField.SetValue(tm, 5100);
+            TorannMagic.TMCastHistory.Record(pineappl, spellMending, new LocalTargetInfo(huangmure), "TM_Mana", 0.20f, isAutocast: true);
+            // Duplicate burst in exact same tick is deduplicated
+            TorannMagic.TMCastHistory.Record(pineappl, spellMending, new LocalTargetInfo(huangmure), "TM_Mana", 0.20f, isAutocast: true);
+            Check.Equal(1, TorannMagic.TMCastHistory.Entries.Count, "Same-tick duplicate cast is deduplicated");
+            Check.Equal(true, Math.Abs(20f - TorannMagic.TMCastHistory.Entries[0].resourceDisplayCost) < 0.01f, "0.20 Need_Mana normalizes to 20 MP");
+            Check.Equal("Huangmure", TorannMagic.TMCastHistory.Entries[0].targetLabel, "Target pawn label recorded accurately");
+
+            // Cast 2: Beech manually casts Heal on Pineappl (0.15 internal mana -> 15 MP)
+            ticksField.SetValue(tm, 5250);
+            TorannMagic.TMCastHistory.Record(beech, heal, new LocalTargetInfo(pineappl), "TM_Mana", 0.15f, isAutocast: false);
+
+            // Cast 3: Beech manually uses Cleave on cell (22, 0, 18) (0.25 internal stamina -> 25 SP)
+            ticksField.SetValue(tm, 5400);
+            TorannMagic.TMCastHistory.Record(beech, cleave, new LocalTargetInfo(new IntVec3(22, 0, 18)), "TM_Stamina", 0.25f, isAutocast: false);
+
+            // Grimoire bound to Pineappl: [This Pawn] shows BOTH Pineappl's outgoing Spell Mending AND Beech's incoming Heal on Pineappl (2 entries, newest first!)
+            var grimPine = new Window_TMGrimoire(pineappl) { ShowCastHistoryTab = true, CastHistoryAllColony = false };
+            var pineEntries = grimPine.GetFilteredCastHistoryEntries();
+            Check.Equal(2, pineEntries.Count, "This Pawn filter includes both abilities cast BY pawn and abilities cast ON pawn");
+            Check.Equal("TM_Heal", pineEntries[0].abilityDefName, "Newest entry appears first in Cast History");
+            Check.Equal("TM_SpellMending", pineEntries[1].abilityDefName, "Outgoing autocast appears second");
+
+            // Mode filter: Auto only (1) vs Manual only (2)
+            grimPine.CastHistoryModeFilter = 1;
+            Check.Equal(1, grimPine.GetFilteredCastHistoryEntries().Count, "Auto mode filter returns only autocast entries");
+            grimPine.CastHistoryModeFilter = 2;
+            Check.Equal(1, grimPine.GetFilteredCastHistoryEntries().Count, "Manual mode filter returns only manual entries");
+            grimPine.CastHistoryModeFilter = 0;
+
+            // [All Colony] + search query "Huangmure" finds the Spell Mending cast on non-mage colonist Huangmure!
+            grimPine.CastHistoryAllColony = true;
+            Check.Equal(3, grimPine.GetFilteredCastHistoryEntries().Count, "All Colony shows all 3 colony casts");
+            grimPine.SpellSearchQuery = "Huangmure";
+            var huangMatches = grimPine.GetFilteredCastHistoryEntries();
+            Check.Equal(1, huangMatches.Count, "Searching 'Huangmure' in All Colony isolates casts on Huangmure");
+            Check.Equal("Pineappl", huangMatches[0].casterLabel, "Identifies Pineappl as the off-screen caster of Spell Mending on Huangmure");
+
+            // Scribe save/load round-trip preserves entries
+            var activeComp = TorannMagic.TMCastHistory.ActiveComponent!;
+            Scribe.saver.InitSaving(tempSavePath, "CastHistoryTest");
+            activeComp.ExposeData();
+            Scribe.saver.FinalizeSaving();
+
+            var loadedComp = new TorannMagic.GameComponent_TMCastHistory(game);
+            Scribe.loader.InitLoading(tempSavePath);
+            loadedComp.ExposeData();
+            Scribe.loader.FinalizeLoading();
+            Check.Equal(3, loadedComp.Entries.Count, "GameComponent_TMCastHistory persists all entries across Scribe save/load");
+            Check.Equal("Huangmure", loadedComp.Entries[0].targetLabel, "Scribe round-trip preserves target snapshot label");
+            Check.Equal(true, loadedComp.Entries[0].isAutocast, "Scribe round-trip preserves autocast flag");
+
+            // Ring buffer cap at MaxEntries (250)
+            for (int i = 0; i < 270; i++)
+            {
+                ticksField.SetValue(tm, 6000 + i);
+                TorannMagic.TMCastHistory.Record(pineappl, heal, new LocalTargetInfo(pineappl), "TM_Mana", 0.10f, isAutocast: true);
+            }
+            Check.Equal(TorannMagic.GameComponent_TMCastHistory.MaxEntries, TorannMagic.TMCastHistory.Entries.Count,
+                "Cast history ring buffer caps cleanly at MaxEntries (250)");
+        }
+        finally
+        {
+            TorannMagic.TMCastHistory.Clear();
+            Current.Game = prevGame;
+            if (File.Exists(tempSavePath))
+                File.Delete(tempSavePath);
+        }
+
+        // 3. 8-language parity check for TM_GrimoireCastHistory.xml
+        string[] langs = ["English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian"];
+        string enPath = Path.Combine(f.Repository, "v1.7", "Languages", "English", "Keyed", "TM_GrimoireCastHistory.xml");
+        Check.Equal(true, File.Exists(enPath), "English TM_GrimoireCastHistory.xml exists");
+        string[] expectedKeys = XDocument.Load(enPath).Root!.Elements().Select(e => e.Name.LocalName).ToArray();
+        Check.Equal(true, expectedKeys.Length >= 30, $"Expected >=30 cast history keys, found {expectedKeys.Length}");
+
+        foreach (string lang in langs)
+        {
+            string p = Path.Combine(f.Repository, "v1.7", "Languages", lang, "Keyed", "TM_GrimoireCastHistory.xml");
+            Check.Equal(true, File.Exists(p), $"{lang} TM_GrimoireCastHistory.xml exists");
+            XDocument doc = XDocument.Load(p);
+            foreach (string key in expectedKeys)
+            {
+                string? val = doc.Root?.Element(key)?.Value;
+                Check.Equal(true, !string.IsNullOrWhiteSpace(val), $"{lang} defines non-empty {key}");
+            }
+        }
     }
 }

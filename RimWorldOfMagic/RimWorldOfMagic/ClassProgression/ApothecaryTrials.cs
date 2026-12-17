@@ -145,6 +145,8 @@ namespace TorannMagic.ClassProgression
             stock.Severity-=stock.MaxSeverity*.20f;
             if(Ability!=null) Ability.CooldownTicksLeft=Compatibility.AbilityTiming.Cooldown(2400);
             ApothecaryMartialPath.Treatment(owner,illness.loadID,true);
+            if (Ability?.Def != null)
+                TMCastHistory.Record(owner, Ability.Def, currentTarget, stock.def?.defName ?? "TM_ApothecaryHerbs", stock.MaxSeverity * .20f, Compatibility.AbilityCastSafety.IsAutomaticCast(this), p);
             return true;
         }
     }

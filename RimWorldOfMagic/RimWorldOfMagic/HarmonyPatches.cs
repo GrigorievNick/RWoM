@@ -626,11 +626,14 @@ namespace TorannMagic
                         reason = "BookCantRead".Translate(reader.Named("PAWN"));
                         return false;
                     }
-                    Hediff hd = reader.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness);
-                    if(hd != null && hd.Severity >= 10f)
+                    if (Need_Mana.IsArcaneWeaknessEnabled)
                     {
-                        reason = "TM_TooWeak".Translate(reader.Named("PAWN"));
-                        return false;
+                        Hediff hd = reader.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness);
+                        if (hd != null && hd.Severity >= 10f)
+                        {
+                            reason = "TM_TooWeak".Translate(reader.Named("PAWN"));
+                            return false;
+                        }
                     }
                 }
                 reason = null;

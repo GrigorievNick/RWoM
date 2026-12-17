@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>履歴</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>スキル一覧</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>最近使用された呪文や武技の履歴（使用者・対象・自動発動の有無）を表示します。</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>発動履歴</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>呪文・術者・対象を検索...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>この人物</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>コロニー全体</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>すべて</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>自動</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>手動</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>消去</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>まだ能力の発動履歴はありません。呪文や武技を使用すると術者と対象がここに記録されます。</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>現在の条件に一致する履歴はありません。</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>自動</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>手動</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>自身</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>地点</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>術者</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>対象</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>MP</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>SP</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>血</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>気</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>超能力</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>憎悪</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>霊力</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>薬草</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>たった今</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0}前</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>術者</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>対象</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>発動モード</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>消費</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>経過時間</TM_CastHistory_TipWhen>
+</LanguageData>

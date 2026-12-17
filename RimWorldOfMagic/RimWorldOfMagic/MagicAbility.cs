@@ -247,16 +247,30 @@ namespace TorannMagic
                         body.mindState.inspirationHandler.EndInspiration(body.Inspiration);
                     }
                 }
+                bool isFacelessStamina = this.MagicUser?.Mana == null
+                    && this.Pawn?.story?.traits != null
+                    && TorannMagicDefOf.Faceless != null
+                    && this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless);
                 string castResId = magicDef.bloodCost != 0 ? "TM_BloodHD"
                     : magicDef.requiredHediff != null ? magicDef.requiredHediff.defName
                     : magicDef.requiredNeed != null ? magicDef.requiredNeed.defName
+                    : isFacelessStamina ? "TM_Stamina"
                     : "TM_Mana";
                 float castResCost = magicDef.bloodCost != 0 ? (100f * this.ActualBloodCost)
                     : magicDef.requiredHediff != null ? ActualHediffCost(magicDef, this.MagicUser)
                     : magicDef.requiredNeed != null ? ActualNeedCost(magicDef, this.MagicUser)
+                    : isFacelessStamina ? magicDef.manaCost
                     : (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost);
                 LocalTargetInfo castTarget = CoreBridge.ResolveAbilityTarget(this, this.Pawn);
                 CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, castTarget, castResId, castResCost);
+                TMCastHistory.Record(
+                    this.Pawn,
+                    this.magicDef,
+                    castTarget,
+                    castResId,
+                    castResCost,
+                    TMCastHistory.IsAbilityAutocastExecution(this),
+                    body);
                 if (body != null && body.Spawned && body.Map != null)
                 {
                     float aetherRippleCost = ComputeSpellAetherRippleStrength(this.Pawn, this.MagicUser, this.magicDef, castResCost);

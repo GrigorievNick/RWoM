@@ -4,7 +4,7 @@
   
   <TM_ArcaneWeakness.label>debilidad arcana</TM_ArcaneWeakness.label>
   
-  <TM_ArcaneWeakness.description>La debilidad arcana es un subproducto de lanzar habilidades mágicas. Las habilidades menores con un coste de maná inferior a 25 no provocan debilidad arcana. La cantidad de debilidad arcana que sufre un mago es proporcional al coste de maná de la habilidad.</TM_ArcaneWeakness.description>
+  <TM_ArcaneWeakness.description>La debilidad arcana es un subproducto del sobreesfuerzo mágico prolongado. Los magos pueden gastar de forma segura hasta 300 de maná por día de juego (configurable en los ajustes del mod); el gasto que supere este límite diario rotativo acumula progresivamente debilidad arcana.</TM_ArcaneWeakness.description>
   
   <TM_ArcaneWeakness.stages.weakened.label>debilitado</TM_ArcaneWeakness.stages.weakened.label>
   

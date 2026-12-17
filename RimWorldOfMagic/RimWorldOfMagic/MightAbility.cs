@@ -245,6 +245,14 @@ namespace TorannMagic
                 Pawn mightBody = ClassProgression.SpiritRebirthState.TryGet(this.Pawn, out var mightSpirit) && mightSpirit.HasValidHost(this.Pawn)
                     ? mightSpirit.Host
                     : this.Pawn;
+                TMCastHistory.Record(
+                    this.Pawn,
+                    this.mightDef,
+                    castTarget,
+                    castResId,
+                    castResCost,
+                    TMCastHistory.IsAbilityAutocastExecution(this),
+                    mightBody);
                 if (mightBody != null && mightBody.Spawned && mightBody.Map != null)
                 {
                     Visuals.TM_GpuSkillVfxDirector.NotifyAbilityActivated(mightBody, this.mightDef, castTarget);

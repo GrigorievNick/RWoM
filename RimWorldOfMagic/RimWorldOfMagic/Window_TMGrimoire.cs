@@ -261,17 +261,24 @@ namespace TorannMagic
                 DrawSpellToolbar(new Rect(0f, y, viewWidth, 34f));
                 y += 40f;
 
-                if (HasMagicPage && magic.MagicData != null)
+                if (showCastHistoryTab)
                 {
-                    y = DrawMagicSection(view, y);
+                    y = DrawCastHistorySection(view, y);
                 }
-
-                if (might != null && might.IsMightUser && might.MightData != null)
+                else
                 {
-                    y = DrawMightSection(view, y);
-                }
+                    if (HasMagicPage && magic.MagicData != null)
+                    {
+                        y = DrawMagicSection(view, y);
+                    }
 
-                y = DrawSleepingSection(view, y);
+                    if (might != null && might.IsMightUser && might.MightData != null)
+                    {
+                        y = DrawMightSection(view, y);
+                    }
+
+                    y = DrawSleepingSection(view, y);
+                }
             }
             finally
             {
@@ -1182,6 +1189,11 @@ namespace TorannMagic
                 key = key * 31 + (spiritWorkExpanded ? 1 : 0);
                 key = key * 31 + (filterLearnedOnly ? 1 : 0);
                 key = key * 31 + (planModeActive ? 1 : 0);
+                key = key * 31 + (showCastHistoryTab ? 1 : 0);
+                key = key * 31 + (castHistoryAllColony ? 1 : 0);
+                key = key * 31 + castHistoryModeFilter;
+                key = key * 31 + (showCastHistoryTab ? TMCastHistory.Revision : 0);
+                key = key * 31 + (pawn?.thingIDNumber ?? 0);
                 key = key * 31 + StringComparer.Ordinal.GetHashCode(spellSearchQuery ?? string.Empty);
                 if (spiritWorkExpanded && pawn.skills != null)
                     foreach (SkillRecord skill in pawn.skills.skills)
@@ -1223,6 +1235,9 @@ namespace TorannMagic
 
         private float MeasureViewHeight(float width)
         {
+            if (showCastHistoryTab)
+                return MeasureCastHistoryHeight(width);
+
             float h = 12f;
             if (HasMagicPage && magic.MagicData != null)
             {

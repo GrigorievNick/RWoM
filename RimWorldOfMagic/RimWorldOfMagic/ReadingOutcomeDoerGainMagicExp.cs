@@ -16,6 +16,7 @@ namespace TorannMagic
         {
             if(TM_Calc.IsMagicUser(reader) && reader.health.hediffSet != null)
             {
+                if (!Need_Mana.IsArcaneWeaknessEnabled) return true;
                 Hediff hd = reader.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness);
                 if (hd == null) return true;
                 else if (hd.Severity < 5) return true;
@@ -57,7 +58,14 @@ namespace TorannMagic
                 if (comp?.MagicData != null && CanProgress(reader, comp, base.Quality))
                 {
                     comp.MagicData.MagicUserXP += Mathf.RoundToInt(10f * (float)comp.xpGain * factor * QualityLearnRate.Evaluate((float)(int)base.Quality));
-                    HealthUtility.AdjustSeverity(reader, TorannMagicDefOf.TM_ArcaneWeakness, Rand.Range(.05f, .1f) / factor);
+                    if (Need_Mana.IsArcaneWeaknessEnabled)
+                    {
+                        float strainAmount = 0.015f / Mathf.Max(0.25f, factor);
+                        if (comp.Mana != null)
+                        {
+                            comp.Mana.RecordManaStrain(strainAmount);
+                        }
+                    }
                 }
             }
         }

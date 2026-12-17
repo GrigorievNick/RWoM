@@ -169,6 +169,10 @@ namespace TorannMagic.ModOptions
         public Dictionary<string, string> FactionTechLevelOverrides = new Dictionary<string, string>();
         public bool AutoAdaptFactionsToWorldTechLevel = true;
         public bool hardModeHealing = false;
+        public bool enableArcaneWeakness = true;
+        public float arcaneWeaknessDailyManaLimit = 300f;
+        public bool autocastRespectDailyManaLimit = true;
+        public float autocastDailyManaReserve = 60f;
         //Custom Class options
         public Dictionary<string, bool> CustomClass = new Dictionary<string, bool>();
 
@@ -199,6 +203,12 @@ namespace TorannMagic.ModOptions
 
         public static float ClampAetherViscosity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.05f ? 1.0f : val, 0.40f, 2.00f);
+
+        public static float ClampArcaneWeaknessDailyManaLimit(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 300f : val, 50f, 1000f);
+
+        public static float ClampAutocastDailyManaReserve(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val < 0f ? 60f : val, 0f, 500f);
 
         public static float EffectiveAtlasWidth(float screenWidth, float factor)
         {
@@ -391,6 +401,12 @@ namespace TorannMagic.ModOptions
             }
             Scribe_Values.Look<bool>(ref this.AutoAdaptFactionsToWorldTechLevel, "AutoAdaptFactionsToWorldTechLevel", true, false);
             Scribe_Values.Look<bool>(ref this.hardModeHealing, "hardModeHealing", false, false);
+            Scribe_Values.Look<bool>(ref this.enableArcaneWeakness, "enableArcaneWeakness", true, false);
+            Scribe_Values.Look<float>(ref this.arcaneWeaknessDailyManaLimit, "arcaneWeaknessDailyManaLimit", 300f, false);
+            this.arcaneWeaknessDailyManaLimit = ClampArcaneWeaknessDailyManaLimit(this.arcaneWeaknessDailyManaLimit);
+            Scribe_Values.Look<bool>(ref this.autocastRespectDailyManaLimit, "autocastRespectDailyManaLimit", true, false);
+            Scribe_Values.Look<float>(ref this.autocastDailyManaReserve, "autocastDailyManaReserve", 60f, false);
+            this.autocastDailyManaReserve = ClampAutocastDailyManaReserve(this.autocastDailyManaReserve);
         }
     }
 }

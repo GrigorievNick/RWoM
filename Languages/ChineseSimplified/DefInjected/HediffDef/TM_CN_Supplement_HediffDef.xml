@@ -90,7 +90,7 @@
   <TM_ArcaneTatooPartHD.stages.1.label>II</TM_ArcaneTatooPartHD.stages.1.label>
   <TM_ArcaneTatooPartHD.stages.2.label>III</TM_ArcaneTatooPartHD.stages.2.label>
   <TM_ArcaneTatooPartHD.stages.3.label>IV</TM_ArcaneTatooPartHD.stages.3.label>
-  <TM_ArcaneWeakness.description>法力空虚是施展魔法技能的副产物。法力消耗低于25点的小型技能不会引发法力空虚。法师所承受的法力空虚程度与技能的法力消耗量成正比。</TM_ArcaneWeakness.description>
+  <TM_ArcaneWeakness.description>法力空虚是持续过度施法的副产物。法师在每个游戏日内可安全消耗最多300点法力（可在模组设置中调整或关闭）而不会受到影响；超出该滚动日限额后，继续消耗法力将逐步累积法力空虚。</TM_ArcaneWeakness.description>
   <TM_ArcaneWeakness.stages.4.label>濒死</TM_ArcaneWeakness.stages.4.label>
   <TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>再生臂</TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>
   <TM_ArmRegrowth.description>自然之力与血肉在魔法中交融，将在数日内使该身体部位重新生长出来。</TM_ArmRegrowth.description>

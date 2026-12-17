@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.97"
+      "version": "1.7.2.98"
     },
     {
       "id": "core",
@@ -1072,6 +1072,14 @@
         "content"
       ],
       "note": "Mage wand/staff/ring 1.7 self-hit & intercept fixes, Foundation/Adept Tome Quest UI & early-colony raid scaling, Adept Tome scribing rank gate, Chaos Mage roadmap, and Super Soldier field manual raw-material pricing"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.98",
+      "components": [
+        "content"
+      ],
+      "note": "Arcane Weakness rolling 300 mana/day safe budget & Mod Settings controls, Autocast daily safe mana reserve (Blink/Mentor/addon training protection), Grimoire Cast History mini-tab, Spell Mending & wall-occluded support beam VFX cleanup, and Necromancer Consume Corpse support for Anomaly Shambler & Ghoul corpses across 8 languages"
     }
   ]
 }

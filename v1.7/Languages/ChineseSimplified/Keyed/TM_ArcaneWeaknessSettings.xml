@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>启用每日法力透支引发的奥术虚弱（法力空虚）</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>启用后，法师在滚动24小时内可在每日安全法力限额内自由施法而不会累积法力空虚。取消勾选将关闭法力空虚累积，并自动清除普通法师身上现有的法力空虚状态。</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>触发奥术虚弱前的每日安全法力消耗上限：</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>法师在一个游戏日（滚动24小时）内不会触发法力空虚的安全法力消耗量。默认：300。</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>今日滚动法力消耗：{0} / {1}（奥术虚弱阈值）</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>自动施法遵循每日安全法力上限</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>防止日常自动施法（如闪现、导师教学、装备修补或扩展模组法术训练）超出每日安全法力限额而引发奥术虚弱。征召战斗时的自动施法仍可使用预留额度直至安全上限，手动施法则不受限制。</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>自动施法每日安全法力预留量（留给战斗/手动施法）：</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>未征召状态下为突发战斗和手动施法保留的每日安全法力额度。设为 0 时，日常自动施法可使用全部安全限额。默认：60。</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>日常自动施法每日上限：{0} / {1}（预留 {2}）</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

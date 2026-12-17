@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>记录</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>法术与技能</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>查看近期施放的法术与战技历史，包括施法者、目标以及是否由自动施法触发。</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>施法历史</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>搜索法术、施法者或目标...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>当前角色</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>全殖民地</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>全部</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>自动</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>手动</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>清空</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>尚无施法记录。施放的法术与战技将在此记录施法者与目标。</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>没有符合当前筛选条件的施法记录。</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>自动</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>手动</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>自身</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>区域</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>施法者</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>目标</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>魔力</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>耐力</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>鲜血</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>气</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>灵能</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>憎恨</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>灵力</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>草药</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>刚刚</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0}前</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>施法者</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>目标</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>施放方式</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>消耗</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>时间</TM_CastHistory_TipWhen>
+</LanguageData>

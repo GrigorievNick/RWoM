@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Enable Arcane Weakness from daily mana overexertion</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>When enabled, mages can safely spend up to the daily mana threshold over a rolling 24-hour period before accumulating Arcane Weakness. Unchecking disables Arcane Weakness buildup and clears any existing Arcane Weakness on standard mages.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Daily safe mana expenditure before Arcane Weakness:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Amount of mana a mage can spend over one in-game day (rolling 24 hours) without incurring any Arcane Weakness. Default: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Daily mana expenditure: {0} / {1} (Arcane Weakness threshold)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Respect daily Arcane Weakness mana limit for autocast</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Prevents automatic casting (such as Blink, Mentor Magic, Spell Mending, or addon training spells) from pushing a mage past their daily safe mana limit into Arcane Weakness. Drafted combat autocast can still spend the reserved buffer up to the safe limit, while manual casting remains unrestricted.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Autocast daily safe mana reserve (saved for combat / manual casts):</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Amount of safe daily mana kept in reserve when undrafted. Routine undrafted autocasts pause once rolling daily mana expenditure would enter this reserve, preserving safe mana for emergencies and drafted combat. Set to 0 to let undrafted autocast use up to 100% of the safe daily limit. Default: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Undrafted autocast daily cap: {0} / {1} ({2} reserved)</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

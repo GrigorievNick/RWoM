@@ -133,7 +133,7 @@ namespace TorannMagic
                             }
                             corpse.Destroy();
                         }
-                        else if (undeadPawn.RaceProps.Animal || TM_Calc.IsUndead(undeadPawn))
+                        else if (undeadPawn.RaceProps.Animal || Verb_ConsumeCorpse.IsShamblerCorpsePawn(undeadPawn) || TM_Calc.IsUndead(undeadPawn))
                         {
                             if (!corpse.IsNotFresh())
                             {

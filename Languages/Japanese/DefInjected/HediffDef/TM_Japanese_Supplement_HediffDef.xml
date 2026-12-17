@@ -190,7 +190,7 @@
   <TM_ArcaneTatooPartHD.stages.1.label>II</TM_ArcaneTatooPartHD.stages.1.label>
   <TM_ArcaneTatooPartHD.stages.2.label>III</TM_ArcaneTatooPartHD.stages.2.label>
   <TM_ArcaneTatooPartHD.stages.3.label>IV</TM_ArcaneTatooPartHD.stages.3.label>
-  <TM_ArcaneWeakness.description>魔力衰弱は魔法アビリティの行使に伴う副作用である。マナ消費が25未満の小規模なアビリティでは発生しない。蓄積する魔力衰弱の量は、使用したアビリティのマナ消費量に比例する。</TM_ArcaneWeakness.description>
+  <TM_ArcaneWeakness.description>魔力衰弱は継続的な魔力酷使による副作用である。魔術師はゲーム内1日あたり300マナ（Mod設定で変更・無効化可能）までは安全に消費でき、その日次上限を超えてマナを消費すると魔力衰弱が段階的に蓄積する。</TM_ArcaneWeakness.description>
   <TM_ArcaneWeakness.label>魔力衰弱</TM_ArcaneWeakness.label>
   <TM_ArcaneWeakness.stages.0.label>衰弱</TM_ArcaneWeakness.stages.0.label>
   <TM_ArcaneWeakness.stages.1.label>消耗</TM_ArcaneWeakness.stages.1.label>

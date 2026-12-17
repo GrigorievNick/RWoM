@@ -64,9 +64,16 @@ namespace TorannMagic
                 try
                 {
                     float y = 0f;
-                    if (HasMagicPage) y = DrawMagicSection(center, y);
-                    if (might != null && might.IsMightUser) y = DrawMightSection(center, y);
-                    DrawSleepingSection(center, y);
+                    if (showCastHistoryTab)
+                    {
+                        DrawCastHistorySection(center, y);
+                    }
+                    else
+                    {
+                        if (HasMagicPage) y = DrawMagicSection(center, y);
+                        if (might != null && might.IsMightUser) y = DrawMightSection(center, y);
+                        DrawSleepingSection(center, y);
+                    }
                 }
                 finally { Widgets.EndScrollView(); }
                 DrawDetailsColumn(columns[2]);

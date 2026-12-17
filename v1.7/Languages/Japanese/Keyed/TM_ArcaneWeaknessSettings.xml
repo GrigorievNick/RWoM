@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>日次マナ過剰消費による魔力衰弱を有効化</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>有効時、魔術師は直近24時間の安全上限まで魔力衰弱を蓄積せずにマナを消費できます。オフにすると魔力衰弱の蓄積が無効化され、通常の魔術師に付与されている既存の魔力衰弱も解除されます。</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>魔力衰弱が発生するまでの1日あたり安全マナ消費量：</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>ゲーム内1日（直近24時間）に魔力衰弱を起こさず安全に消費できるマナ量。デフォルト：300。</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>日次マナ消費負荷：{0} / {1}（魔力衰弱しきい値）</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>オートキャスト時に日次マナ安全上限を守る</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>日常のオートキャスト（ブリンク、魔術指導、装備修復、アドオンの訓練魔法など）で安全上限を超えて魔力衰弱になるのを防ぎます。徴兵中の戦闘オートキャストは予約分を含め安全上限まで使用でき、手動発動は制限されません。</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>オートキャストの日次安全マナ予約量（戦闘・手動用に温存）：</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>非徴兵時に緊急戦闘や手動詠唱のために温存しておく日次安全マナ量。0にすると非徴兵オートキャストでも安全上限の100%まで使用します。デフォルト：60。</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>非徴兵オートキャスト日次上限：{0} / {1}（予約 {2}）</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

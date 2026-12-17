@@ -4183,7 +4183,8 @@ namespace TorannMagic
                             if (mp.abilityDef is not TMAbilityDef tmad) continue;
                             bool canUseWithEquippedWeapon = true;
                             bool canUseIfViolentAbility = this.Pawn.story.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent) ? !tmad.MainVerb.isViolent : true;
-                            if(!TM_Calc.HasResourcesForAbility(this.Pawn, tmad))
+                            if(!TM_Calc.HasResourcesForAbility(this.Pawn, tmad)
+                                || !Need_Mana.AllowsAutocastManaSpend(this.Pawn, tmad, draftedOverride: false))
                             {
                                 continue;
                             }
@@ -4738,7 +4739,8 @@ namespace TorannMagic
                             if (mp.abilityDef is not TMAbilityDef tmad) continue;
                             bool canUseWithEquippedWeapon = true;
                             bool canUseIfViolentAbility = this.Pawn.story.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent) ? !tmad.MainVerb.isViolent : true;
-                            if (!TM_Calc.HasResourcesForAbility(this.Pawn, tmad))
+                            if (!TM_Calc.HasResourcesForAbility(this.Pawn, tmad)
+                                || !Need_Mana.AllowsAutocastManaSpend(this.Pawn, tmad, draftedOverride: true))
                             {
                                 continue;
                             }

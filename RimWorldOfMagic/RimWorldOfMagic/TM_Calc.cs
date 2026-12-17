@@ -91,13 +91,17 @@ namespace TorannMagic
 
         public static bool IsRobotPawn(Pawn pawn)
         {
+            if (pawn?.def == null || pawn.RaceProps == null) return false;
             bool flag_Core = pawn.RaceProps.IsMechanoid;
             if (flag_Core) return true;
-            bool flag_AndroidTiers = (pawn.def.defName.Contains("Android") || pawn.def.defName == "M7Mech" || pawn.def.defName == "MicroScyther") || pawn.def.race.FleshType.defName == "AndroidTier";
+            string defName = pawn.def.defName ?? string.Empty;
+            string fleshName = pawn.RaceProps.FleshType?.defName ?? string.Empty;
+            string kindName = pawn.kindDef?.defName ?? string.Empty;
+            bool flag_AndroidTiers = (defName.Contains("Android") || defName == "M7Mech" || defName == "MicroScyther") || fleshName == "AndroidTier";
             if (flag_AndroidTiers) return true;
-            bool flag_AndroidTiersKinds = pawn.kindDef.defName == "AbominationAtlas" || pawn.kindDef.defName.StartsWith("Android");
+            bool flag_AndroidTiersKinds = kindName == "AbominationAtlas" || kindName.StartsWith("Android");
             if (flag_AndroidTiersKinds) return true;
-            bool flag_Androids = pawn.RaceProps.FleshType.defName == "ChJDroid" || pawn.def.defName == "ChjAndroid";
+            bool flag_Androids = fleshName == "ChJDroid" || defName == "ChjAndroid";
             if (flag_Androids) return true;
             bool flag_AndroidClass = false;
             CompAbilityUserMight compMight = pawn.GetCompAbilityUserMight();
@@ -4806,6 +4810,7 @@ namespace TorannMagic
                 }
                 else if (autocasting.GetTargetType == typeof(Corpse))
                 {
+                    string corpseAbilityBase = ability != null ? BaseAbilityDefName(ability.defName) : null;
                     List<Thing> corpses = caster.Map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
                     List<Corpse> potentialCorpses = new List<Corpse>();
                     for (int i = 0; i < corpses.Count; i++)
@@ -4815,6 +4820,12 @@ namespace TorannMagic
                             float dist = (c.Position - caster.Position).LengthHorizontal;
                             if (dist >= autocasting.minRange && (autocasting.maxRange <= 0 || dist <= autocasting.maxRange))
                             {
+                                if (corpseAbilityBase == "TM_ConsumeCorpse" && c.InnerPawn != null && !Verb_ConsumeCorpse.Consumable(c, caster))
+                                    continue;
+#if RW17
+                                if (castingVerb != null && !Compatibility.AbilityCastSafety.CanAutocast(castingVerb, c))
+                                    continue;
+#endif
                                 potentialCorpses.Add(c);
                             }
                         }

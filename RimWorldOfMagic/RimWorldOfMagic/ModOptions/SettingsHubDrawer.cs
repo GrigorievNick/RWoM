@@ -270,6 +270,17 @@ namespace TorannMagic.ModOptions
                 s.paracyteSoftCap, 0f, 500f, "0", "500", 1f, w, ref y, q);
 
             DrawCheckbox("TM_ParacyteMagesCount", "Count living mages toward Paracyte soft cap", "TM_ParacyteMagesCountDesc", ref s.paracyteMagesCount, w, ref y, q);
+            DrawCheckbox("TM_EnableArcaneWeakness", "Enable Arcane Weakness from daily mana overexertion", "TM_EnableArcaneWeaknessDesc", ref s.enableArcaneWeakness, w, ref y, q);
+            if (s.enableArcaneWeakness)
+            {
+                s.arcaneWeaknessDailyManaLimit = Settings.ClampArcaneWeaknessDailyManaLimit(DrawSlider(
+                    "TM_ArcaneWeaknessDailyLimit",
+                    "Daily safe mana expenditure before Arcane Weakness:",
+                    $"{Settings.ClampArcaneWeaknessDailyManaLimit(s.arcaneWeaknessDailyManaLimit):F0}",
+                    "TM_ArcaneWeaknessDailyLimitDesc",
+                    Settings.ClampArcaneWeaknessDailyManaLimit(s.arcaneWeaknessDailyManaLimit),
+                    50f, 1000f, "50", "1000", 10f, w, ref y, q));
+            }
             DrawCheckbox("unrestrictedBloodTypesForBloodMagic", "Unrestricted blood types for Blood Magic", "unrestrictedBloodTypesForBloodMagicDesc", ref s.unrestrictedBloodTypes, w, ref y, q);
             DrawCheckbox("TM_UnrestrictedWeaponCopy", "Unrestricted Technomancer weapon replication", "TM_UnrestrictedWeaponCopyDesc", ref s.unrestrictedWeaponCopy, w, ref y, q);
             DrawCheckbox("TM_CreateAreas", "Auto-create Earth Sprite & Elemental Rift areas", "TM_CreateAreasDesc", ref s.autoCreateAreas, w, ref y, q);
@@ -490,6 +501,21 @@ namespace TorannMagic.ModOptions
                 s.autocastMinThreshold, 0f, 1f, "0%", "100%", 0.01f, w, ref y, q);
             s.autocastCombatMinThreshold = DrawSlider("TM_autocastDraftedThreshold", "Drafted combat autocast threshold:", $"{s.autocastCombatMinThreshold * 100f:F0}%", "TM_autocastDraftedThresholdDesc",
                 s.autocastCombatMinThreshold, 0f, 1f, "0%", "100%", 0.01f, w, ref y, q);
+            DrawCheckbox("TM_AutocastRespectDailyManaLimit", "Respect daily Arcane Weakness mana limit for autocast", "TM_AutocastRespectDailyManaLimitDesc",
+                ref s.autocastRespectDailyManaLimit, w, ref y, q, !s.enableArcaneWeakness);
+            if (s.enableArcaneWeakness && s.autocastRespectDailyManaLimit)
+            {
+                float safeLim = Settings.ClampArcaneWeaknessDailyManaLimit(s.arcaneWeaknessDailyManaLimit);
+                float curRes = Settings.ClampAutocastDailyManaReserve(s.autocastDailyManaReserve);
+                float undraftedCap = Mathf.Max(0f, safeLim - curRes);
+                s.autocastDailyManaReserve = Settings.ClampAutocastDailyManaReserve(DrawSlider(
+                    "TM_AutocastDailyManaReserve",
+                    "Autocast daily safe mana reserve (saved for combat / manual casts):",
+                    $"{curRes:F0} (≤ {undraftedCap:F0} / {safeLim:F0})",
+                    "TM_AutocastDailyManaReserveDesc",
+                    curRes,
+                    0f, 500f, "0", "500", 10f, w, ref y, q));
+            }
             s.autocastEvaluationFrequency = Mathf.RoundToInt(DrawSlider("TM_autocastEvaluationFrequency", "Autocast evaluation interval:", $"{s.autocastEvaluationFrequency / 60f:0.0}s", "TM_autocastEvaluationFrequencyDesc",
                 s.autocastEvaluationFrequency, 60f, 600f, "1s", "10s", 6f, w, ref y, q));
             DrawCheckbox("TM_autocastAnimals", "Allow bonded / colony animals to trigger autocast targets", "TM_autocastAnimalsDesc", ref s.autocastAnimals, w, ref y, q);
@@ -825,6 +851,10 @@ namespace TorannMagic.ModOptions
             s.showTacticalStatusAlerts = true;
             s.showWorkshopUpdateNotifications = true;
             s.maxClassesPerPawn = 2;
+            s.enableArcaneWeakness = true;
+            s.arcaneWeaknessDailyManaLimit = 300f;
+            s.autocastRespectDailyManaLimit = true;
+            s.autocastDailyManaReserve = 60f;
         }
 
         public static void ApplyRelaxedPreset(Settings s)
@@ -839,6 +869,8 @@ namespace TorannMagic.ModOptions
             s.deathRetaliationIsLethal = false;
             s.deathRetaliationChance = 0.35f;
             s.deathRetaliationDelayFactor = 1.6f;
+            s.enableArcaneWeakness = false;
+            s.arcaneWeaknessDailyManaLimit = 450f;
         }
 
         public static void ApplyChallengePreset(Settings s)
@@ -871,6 +903,10 @@ namespace TorannMagic.ModOptions
             s.autocastMinThreshold = 0.8f;
             s.autocastCombatMinThreshold = 0.2f;
             s.autocastEvaluationFrequency = 300;
+            s.enableArcaneWeakness = true;
+            s.arcaneWeaknessDailyManaLimit = 200f;
+            s.autocastRespectDailyManaLimit = true;
+            s.autocastDailyManaReserve = 50f;
         }
     }
 }
