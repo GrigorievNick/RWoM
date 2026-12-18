@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            // Magic sphere
+            TryPatch(harmony, "magic sphere attunement",
+                AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
+                prefix: M(typeof(SphereAttunePatch), nameof(SphereAttunePatch.Prefix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
