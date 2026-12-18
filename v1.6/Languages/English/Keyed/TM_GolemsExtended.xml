@@ -7,4 +7,8 @@
   <TM_EnergyCoreInstalled>Energy core installed: regeneration x{0}, capacity x{1}</TM_EnergyCoreInstalled>
   <TM_EnergyCoreInstalledMsg>Energy core installed in {0}.</TM_EnergyCoreInstalledMsg>
 
+  <!-- Part 14: mana concentrator -->
+  <TM_ConcentratorActive>Golem recharge on this map: +{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>Inactive: only {0} concentrators work on one map.</TM_ConcentratorInactive>
+
 </LanguageData>
