@@ -112,6 +112,7 @@ namespace TorannMagic.Golems.Extended
                 CompGolemEnergyCore core = handler?.parent?.GetComp<CompGolemEnergyCore>();
                 if (core != null) charge *= core.Factor;
                 // Other workstation charge factors: one line each below
+                if (handler?.parent?.Map != null) charge *= GolemRechargeBoost.FactorFor(handler.parent.Map);
             }
             catch (Exception e)
             {
