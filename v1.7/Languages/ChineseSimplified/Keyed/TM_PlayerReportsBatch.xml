@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>净化法力不适（每日 {0} 严重度）</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>净化奥术虚弱（在自然恢复之外每日 -{0} 严重度）</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>武器专精已生效：{0} 等级 {1}（{2}）</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>武器专精未生效：{0} 未被识别为「{1}」武器</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>武器专精未生效：「{0}」需要远程武器</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} 必须担任以下职位：{1}。</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>目标必须是友方。</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>已斩断！</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>抹消烙印只能施加于施法者。</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>已被猎巫人烙印——与法力之网断绝！</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>储存光能：{0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>光系法术威力：x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>威力 = 2 × 光能 / 100（最低 x0.50）：25 光能 = x0.50，50 = x1.00，100 = x2.00。</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>每次施放消耗光能：</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>在阳光和强光下充能；在屋顶下和夜间较弱。</TM_LightBar_TipCharge>
+</LanguageData>

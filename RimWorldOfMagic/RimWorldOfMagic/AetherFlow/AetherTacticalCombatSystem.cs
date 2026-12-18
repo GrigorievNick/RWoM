@@ -90,7 +90,24 @@ namespace TorannMagic.AetherFlow
         public static bool BlocksSpellCast(Pawn caster, PawnAbility ability, out string reason)
         {
             reason = string.Empty;
-            if (!AetherFlowToggleUtility.IsEnabled || caster == null || !caster.Spawned || caster.Map == null)
+            if (caster == null)
+                return false;
+
+            // Witchfinder brand severs spellcasting regardless of the Aether Flow toggle.
+            if (TorannMagic.Ideology.TM_WitchBrand.IsBranded(caster))
+            {
+                TMAbilityDef brandDef = ability?.Def as TMAbilityDef;
+                bool brandMagical = ability is MagicAbility
+                    || ability?.AbilityUser is CompAbilityUserMagic
+                    || (brandDef != null && (brandDef.manaCost > 0f || brandDef.bloodCost > 0f));
+                if (brandMagical && !IsTogglingOffActiveMaintainedAura(caster, brandDef))
+                {
+                    reason = SafeTranslate("TM_WitchfinderBrand_CannotCast", "Branded by a Witchfinder — severed from the mana weave!");
+                    return true;
+                }
+            }
+
+            if (!AetherFlowToggleUtility.IsEnabled || !caster.Spawned || caster.Map == null)
                 return false;
 
             TMAbilityDef def = ability?.Def as TMAbilityDef;

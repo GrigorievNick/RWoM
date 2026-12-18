@@ -9092,21 +9092,9 @@ namespace TorannMagic
             {
                 try
                 {
-                    MemeDef meme = DefDatabase<MemeDef>.GetNamedSilentFail("TM_Transcendent");
-                    PreceptDef preceptDef = DefDatabase<PreceptDef>.GetNamedSilentFail("TM_BestowMightRitual");
-                    RitualPatternDef pattern = DefDatabase<RitualPatternDef>.GetNamedSilentFail("TM_GiftingRitualMight");
-                    if (meme == null || preceptDef == null || pattern == null || Find.IdeoManager == null)
-                    {
-                        return;
-                    }
-                    foreach (Ideo ideo in Find.IdeoManager.IdeosListForReading)
-                    {
-                        if (!ideo.memes.Contains(meme) || ideo.PreceptsListForReading.Any((Precept p) => p.def == preceptDef))
-                        {
-                            continue;
-                        }
-                        ideo.AddPrecept(PreceptMaker.MakePrecept(preceptDef), init: true, fillWith: pattern);
-                    }
+                    // Roles, rituals and opinion precepts required by RWoM memes
+                    // (Transcendent, Witch Hunters, Martial Creed).
+                    TorannMagic.Ideology.TM_IdeoMemeSync.SyncAll();
                 }
                 catch (Exception ex)
                 {

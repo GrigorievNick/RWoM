@@ -11,8 +11,12 @@
     <!-- <useVisualEffectsFromRoleIdIdeo>voidseekerId</useVisualEffectsFromRoleIdIdeo> -->
     <roles>
       <li Class="TorannMagic.Ideology.TM_RitualRoleVoidseeker">
-        <label>voidseeker</label>
-        <missingDesc>a voidseeker</missingDesc>
+        <label>officiant</label>
+        <missingDesc>a void seeker or witchfinder</missingDesc>
+        <allowedRoles>
+          <li>TM_IdeoRole_VoidSeeker</li>
+          <li>TM_IdeoRole_Witchfinder</li>
+        </allowedRoles>
         <id>voidseekerId</id>
         <maxCount>1</maxCount>
         <required>True</required>
@@ -795,8 +799,12 @@
     </spectatorFilter>
     <roles>
       <li Class="TorannMagic.Ideology.TM_RitualRoleVoidseeker">
-        <label>voidseeker</label>
-        <missingDesc>a voidseeker</missingDesc>
+        <label>officiant</label>
+        <missingDesc>a void seeker or drillmaster</missingDesc>
+        <allowedRoles>
+          <li>TM_IdeoRole_VoidSeeker</li>
+          <li>TM_IdeoRole_Drillmaster</li>
+        </allowedRoles>
         <id>voidseekerId</id>
         <maxCount>1</maxCount>
         <required>True</required>

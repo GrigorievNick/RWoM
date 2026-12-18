@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.label>军营</TM_WarriorsInColony_Disdained_Mood.stages.0.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.description>殖民地里满是受训的杀手，感觉像住在兵营里。</TM_WarriorsInColony_Disdained_Mood.stages.0.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.label>武者过多</TM_WarriorsInColony_Disdained_Mood.stages.1.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.description>这里有好几个武者，总是在找架打。</TM_WarriorsInColony_Disdained_Mood.stages.1.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.label>武者在场</TM_WarriorsInColony_Disdained_Mood.stages.2.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.description>我们之中有武者。真希望我们用不着他们。</TM_WarriorsInColony_Disdained_Mood.stages.2.description>
+  <TM_IsWarrior_Disdained_Social.stages.0.label>武者</TM_IsWarrior_Disdained_Social.stages.0.label>
+  <TM_IsWarrior_Disdained_Social.stages.1.label>同类莽夫</TM_IsWarrior_Disdained_Social.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.label>强大先锋</TM_WarriorsInColony_Respected_Mood.stages.0.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.description>我们的武者众多且训练有素。我们很安全。</TM_WarriorsInColony_Respected_Mood.stages.0.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.label>训练有素的守卫</TM_WarriorsInColony_Respected_Mood.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.description>有好几名训练有素的武者守护着殖民地。</TM_WarriorsInColony_Respected_Mood.stages.1.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.label>武者在场</TM_WarriorsInColony_Respected_Mood.stages.2.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.description>我们有一两名训练有素的武者可以依靠。</TM_WarriorsInColony_Respected_Mood.stages.2.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.label>没有武者</TM_WarriorsInColony_Respected_Mood.stages.3.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.description>殖民地里连一个受训的武者都没有。谁来保护我们？</TM_WarriorsInColony_Respected_Mood.stages.3.description>
+  <TM_IsWarrior_Respected_Social.stages.0.label>武者</TM_IsWarrior_Respected_Social.stages.0.label>
+  <TM_IsWarrior_Respected_Social.stages.1.label>战友</TM_IsWarrior_Respected_Social.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.label>武道荣耀</TM_WarriorsInColony_Venerated_Mood.stages.0.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.description>我们的殖民地是冠军的堡垒。钢铁信条活在我们每个人心中。</TM_WarriorsInColony_Venerated_Mood.stages.0.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.label>受敬重的武者</TM_WarriorsInColony_Venerated_Mood.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.description>有好几位冠军与我们同行。我们无愧于此。</TM_WarriorsInColony_Venerated_Mood.stages.1.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.label>孤胆冠军</TM_WarriorsInColony_Venerated_Mood.stages.2.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.description>我们只有寥寥几名武者。必须训练更多。</TM_WarriorsInColony_Venerated_Mood.stages.2.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.label>没有武者</TM_WarriorsInColony_Venerated_Mood.stages.3.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.description>没有一个武者来守护信条。这是耻辱。</TM_WarriorsInColony_Venerated_Mood.stages.3.description>
+  <TM_IsWarrior_Venerated_Social.stages.0.label>冠军</TM_IsWarrior_Venerated_Social.stages.0.label>
+  <TM_IsWarrior_Venerated_Social.stages.1.label>结义兄弟</TM_IsWarrior_Venerated_Social.stages.1.label>
+  <TM_IsWarrior_Venerated_Social.stages.2.label>未经训练</TM_IsWarrior_Venerated_Social.stages.2.label>
+</LanguageData>

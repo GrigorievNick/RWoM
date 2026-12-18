@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.102"
+      "version": "1.7.2.103"
     },
     {
       "id": "core",
@@ -1128,6 +1128,14 @@
         "integrations"
       ],
       "note": "Discord invite banner in About description"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.103",
+      "components": [
+        "content"
+      ],
+      "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
     }
   ]
 }

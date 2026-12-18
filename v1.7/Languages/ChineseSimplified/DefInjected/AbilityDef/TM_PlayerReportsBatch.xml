@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>抹消烙印</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>猎巫人在施法者身上烙下斩断之印。约 6 小时内目标无法施放魔法，且当前法力的一半被焚毁。无论是否启用以太流动均有效。</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>驱邪护佑</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>猎巫人念诵简短的守护祷文。猎巫人及 7 格内的友方获得 +35% 和谐护甲（抵御神圣、暗影与死亡魔法）和 -40% 心灵敏感度，持续约 12 小时。</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>操练号令</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>操练官高喊战斗号令。操练官及 9 格内的友方在约 6 小时内移动更快、瞄准与挥击更迅速，并更能抵抗疼痛休克。武者立即恢复 25% 耐力。</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>钢铁纪律</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>操练官磨砺一名友方的意志。约一天内目标疼痛减少 40%，更不易精神崩溃，工作速度提高 10%。</TM_Drillmaster_Discipline.description>
+</LanguageData>

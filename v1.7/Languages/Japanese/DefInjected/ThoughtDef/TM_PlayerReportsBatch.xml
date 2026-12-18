@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.label>兵営</TM_WarriorsInColony_Disdained_Mood.stages.0.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.description>入植地は訓練された殺し屋だらけだ。兵舎で暮らしているようだ。</TM_WarriorsInColony_Disdained_Mood.stages.0.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.label>戦士が多すぎる</TM_WarriorsInColony_Disdained_Mood.stages.1.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.description>いつも喧嘩の種を探している戦士が何人もいる。</TM_WarriorsInColony_Disdained_Mood.stages.1.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.label>戦士がいる</TM_WarriorsInColony_Disdained_Mood.stages.2.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.description>我々の中に戦士がいる。必要なければいいのに。</TM_WarriorsInColony_Disdained_Mood.stages.2.description>
+  <TM_IsWarrior_Disdained_Social.stages.0.label>戦士</TM_IsWarrior_Disdained_Social.stages.0.label>
+  <TM_IsWarrior_Disdained_Social.stages.1.label>同類の乱暴者</TM_IsWarrior_Disdained_Social.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.label>強力な先鋒</TM_WarriorsInColony_Respected_Mood.stages.0.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.description>我らの戦士は多く、よく鍛えられている。安心だ。</TM_WarriorsInColony_Respected_Mood.stages.0.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.label>訓練された守り手</TM_WarriorsInColony_Respected_Mood.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.description>訓練された戦士が何人も入植地を守っている。</TM_WarriorsInColony_Respected_Mood.stages.1.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.label>戦士がいる</TM_WarriorsInColony_Respected_Mood.stages.2.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.description>頼れる訓練された戦士が一人か二人いる。</TM_WarriorsInColony_Respected_Mood.stages.2.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.label>戦士がいない</TM_WarriorsInColony_Respected_Mood.stages.3.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.description>訓練された戦士が一人もいない。誰が我々を守るのか？</TM_WarriorsInColony_Respected_Mood.stages.3.description>
+  <TM_IsWarrior_Respected_Social.stages.0.label>戦士</TM_IsWarrior_Respected_Social.stages.0.label>
+  <TM_IsWarrior_Respected_Social.stages.1.label>戦友</TM_IsWarrior_Respected_Social.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.label>武の栄光</TM_WarriorsInColony_Venerated_Mood.stages.0.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.description>我らの入植地は勇者の砦だ。鋼の信条は皆の中に生きている。</TM_WarriorsInColony_Venerated_Mood.stages.0.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.label>敬われる戦士</TM_WarriorsInColony_Venerated_Mood.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.description>何人もの勇者が共にいる。我らは相応しい。</TM_WarriorsInColony_Venerated_Mood.stages.1.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.label>孤高の勇者</TM_WarriorsInColony_Venerated_Mood.stages.2.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.description>戦士はわずかしかいない。もっと鍛えねば。</TM_WarriorsInColony_Venerated_Mood.stages.2.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.label>戦士がいない</TM_WarriorsInColony_Venerated_Mood.stages.3.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.description>信条を守る戦士が一人もいない。恥だ。</TM_WarriorsInColony_Venerated_Mood.stages.3.description>
+  <TM_IsWarrior_Venerated_Social.stages.0.label>勇者</TM_IsWarrior_Venerated_Social.stages.0.label>
+  <TM_IsWarrior_Venerated_Social.stages.1.label>義兄弟</TM_IsWarrior_Venerated_Social.stages.1.label>
+  <TM_IsWarrior_Venerated_Social.stages.2.label>未熟者</TM_IsWarrior_Venerated_Social.stages.2.label>
+</LanguageData>

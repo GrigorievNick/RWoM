@@ -22,6 +22,65 @@ namespace TorannMagic
         public static string FormatBarLabel(float current, float max)
             => current.ToString("F0") + " / " + max.ToString("F0");
 
+        private static readonly Color LabelOutline = new Color(0f, 0f, 0f, 0.85f);
+
+        // Bright bar fills (light, stamina, herbs) made the plain white numbers unreadable.
+        // Draw a 1px dark outline under the text so it stays legible on any fill colour.
+        public static void OutlinedLabel(Rect rect, string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            Color prev = GUI.color;
+            GUI.color = LabelOutline;
+            Widgets.Label(new Rect(rect.x - 1f, rect.y, rect.width, rect.height), text);
+            Widgets.Label(new Rect(rect.x + 1f, rect.y, rect.width, rect.height), text);
+            Widgets.Label(new Rect(rect.x, rect.y - 1f, rect.width, rect.height), text);
+            Widgets.Label(new Rect(rect.x, rect.y + 1f, rect.width, rect.height), text);
+            GUI.color = prev;
+            Widgets.Label(rect, text);
+        }
+
+        public struct LightSpellCost
+        {
+            public string DefName;
+            public string Fallback;
+            public string Cost;
+        }
+
+        public static readonly LightSpellCost[] LightSpellCosts =
+        {
+            new LightSpellCost { DefName = "TM_LightLance", Fallback = "Light Lance", Cost = "3 / pulse" },
+            new LightSpellCost { DefName = "TM_LightBurst", Fallback = "Light Burst", Cost = "5-10" },
+            new LightSpellCost { DefName = "TM_Refraction", Fallback = "Refraction", Cost = "20" },
+            new LightSpellCost { DefName = "TM_Sunfire", Fallback = "Sunfire", Cost = "25" },
+        };
+
+        public static string LightTooltip(HediffComp_LightCapacitance light)
+        {
+            if (light == null) return string.Empty;
+            var sb = new StringBuilder();
+            sb.AppendLine(Tr("TM_LightBar_TipHeader", "Stored light: {0} / {1}", light.LightEnergy.ToString("F0"), light.LightEnergyMax.ToString("F0")));
+            sb.AppendLine(Tr("TM_LightBar_TipPotency", "Light spell power: x{0}", light.LightPotency.ToString("0.00")));
+            sb.AppendLine(Tr("TM_LightBar_TipPotencyRule", "Power = 2 x light / 100 (minimum x0.50): 25 light = x0.50, 50 = x1.00, 100 = x2.00."));
+            sb.AppendLine();
+            sb.AppendLine(Tr("TM_LightBar_TipCostsHeader", "Light spent per cast:"));
+            foreach (var c in LightSpellCosts)
+            {
+                string label = DefDatabase<TMAbilityDef>.GetNamedSilentFail(c.DefName)?.LabelCap.ToString() ?? c.Fallback;
+                sb.AppendLine("  " + label + ": " + c.Cost);
+            }
+            sb.Append(Tr("TM_LightBar_TipCharge", "Recharges in sunlight and bright light; weaker under roofs and at night."));
+            return sb.ToString();
+        }
+
+        private static string Tr(string key, string fallback, params NamedArgument[] args)
+        {
+            if (LanguageDatabase.activeLanguage != null && key.CanTranslate())
+                return key.Translate(args).Resolve();
+            object[] raw = new object[args.Length];
+            for (int i = 0; i < args.Length; i++) raw[i] = args[i].arg;
+            return string.Format(fallback, raw);
+        }
+
         public static (float fillPercent, string label) ManaBar(CompAbilityUserMagic compMagic)
         {
             float cur = compMagic.Mana.CurInstantLevel;
@@ -295,7 +354,7 @@ namespace TorannMagic
                                 float maxCustom = Mathf.Max(0.01f, customHediff.MaxSeverity);
                                 fillPercent = Mathf.Clamp01(customHediff.Severity / maxCustom);
                                 Widgets.FillableBar(rect2, fillPercent, customTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, customHediff.Severity.ToString("F0") + " / " + customHediff.MaxSeverity.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, customHediff.Severity.ToString("F0") + " / " + customHediff.MaxSeverity.ToString("F0"));
                             }
                             catch
                             {
@@ -311,7 +370,7 @@ namespace TorannMagic
                             {
                                 fillPercent = Mathf.Clamp01(psionicHediff.Severity / Mathf.Max(0.01f, boostPsiSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullPsionicTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, psionicHediff.Severity.ToString("F0") + " / " + boostPsiSev.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, psionicHediff.Severity.ToString("F0") + " / " + boostPsiSev.ToString("F0"));
                             }
                             catch
                             {
@@ -327,7 +386,7 @@ namespace TorannMagic
                             {
                                 fillPercent = Mathf.Clamp01(hediff.Severity / Mathf.Max(0.01f, boostHateSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullDeathKnightTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, hediff.Severity.ToString("F0") + " / " + boostHateSev.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, hediff.Severity.ToString("F0") + " / " + boostHateSev.ToString("F0"));
                             }
                             catch
                             {
@@ -343,7 +402,7 @@ namespace TorannMagic
                             {
                                 fillPercent = Mathf.Clamp01(chiHediff.Severity / Mathf.Max(0.01f, boostChiSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullChiTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, chiHediff.Severity.ToString("F0") + " / " + boostChiSev.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, chiHediff.Severity.ToString("F0") + " / " + boostChiSev.ToString("F0"));
                             }
                             catch
                             {
@@ -362,7 +421,7 @@ namespace TorannMagic
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullStaminaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 var staminaBd = Hud.TMUpkeepBreakdown.BuildStamina(pawn);
                                 Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect2, staminaBd.ReservedCapFraction);
-                                Widgets.Label(rect2, staminaLabel);
+                                EnergyStatusMetrics.OutlinedLabel(rect2, staminaLabel);
                                 if (Mouse.IsOver(rect2))
                                     TooltipHandler.TipRegion(rect2, Hud.TMUpkeepBreakdown.FormatTooltipSection(staminaBd));
                             }
@@ -380,7 +439,7 @@ namespace TorannMagic
                             {
                                 fillPercent = Mathf.Clamp01(bloodHediff.Severity / Mathf.Max(0.01f, boostBloodSev));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBloodMageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, bloodHediff.Severity.ToString("F0") + " / " + boostBloodSev.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, bloodHediff.Severity.ToString("F0") + " / " + boostBloodSev.ToString("F0"));
                             }
                             catch
                             {
@@ -402,7 +461,9 @@ namespace TorannMagic
                                 HediffComp_LightCapacitance hdlc = lightHediff.TryGetComp<HediffComp_LightCapacitance>();
                                 fillPercent = Mathf.Clamp01(hdlc.LightEnergy / Mathf.Max(0.01f, hdlc.LightEnergyMax));
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullBrightmageTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, hdlc.LightEnergy.ToString("F0") + " / " + hdlc.LightEnergyMax.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, hdlc.LightEnergy.ToString("F0") + " / " + hdlc.LightEnergyMax.ToString("F0"));
+                                if (Mouse.IsOver(rect2))
+                                    TooltipHandler.TipRegion(rect2, EnergyStatusMetrics.LightTooltip(hdlc));
                             }
                             catch
                             {
@@ -421,7 +482,7 @@ namespace TorannMagic
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullManaTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
                                 var manaBd = Hud.TMUpkeepBreakdown.BuildMana(pawn);
                                 Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect2, manaBd.ReservedCapFraction);
-                                Widgets.Label(rect2, manaLabel);
+                                EnergyStatusMetrics.OutlinedLabel(rect2, manaLabel);
                                 if (Mouse.IsOver(rect2))
                                     TooltipHandler.TipRegion(rect2, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
                             }
@@ -440,7 +501,7 @@ namespace TorannMagic
                                 float maxSpirit = Mathf.Max(0.01f, spiritNeed.MaxLevel);
                                 fillPercent = Mathf.Clamp01(spiritNeed.CurLevel / maxSpirit);
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullSpiritTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, spiritNeed.CurLevel.ToString("F0") + " / " + spiritNeed.MaxLevel.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, spiritNeed.CurLevel.ToString("F0") + " / " + spiritNeed.MaxLevel.ToString("F0"));
                             }
                             catch
                             {
@@ -456,7 +517,7 @@ namespace TorannMagic
                             {
                                 fillPercent = Mathf.Clamp01(iComp.NecroticEnergy / 100f);
                                 Widgets.FillableBar(rect2, fillPercent, Gizmo_EnergyStatus.FullNecroticTex, Gizmo_EnergyStatus.EmptyShieldBarTex, false);
-                                Widgets.Label(rect2, iComp.NecroticEnergy.ToString("F0") + " / " + 100.ToString("F0"));
+                                EnergyStatusMetrics.OutlinedLabel(rect2, iComp.NecroticEnergy.ToString("F0") + " / " + 100.ToString("F0"));
                             }
                             catch
                             {

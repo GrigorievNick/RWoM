@@ -23,6 +23,7 @@ namespace TorannMagic.Implants
         public float spCost = 0f;
 
         public float manaSicknessClearPerDay = 0f;
+        public float arcaneWeaknessClearPerDay = 0f;
         public float chemicalToleranceClearPerDay = 0f;
         public float revealHiddenRadius = 0f;
         public bool incompatibleWithManaAllergy = false;
@@ -107,6 +108,11 @@ namespace TorannMagic.Implants
             {
                 float step = pr.manaSicknessClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "TM_ManaSickness", step);
+            }
+
+            if (pr.arcaneWeaknessClearPerDay > 0f && p.health?.hediffSet != null)
+            {
+                float step = pr.arcaneWeaknessClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "TM_ArcaneWeakness", step);
             }
 
@@ -203,7 +209,9 @@ namespace TorannMagic.Implants
                 if (pr.revealHiddenRadius > 0f)
                     sb.AppendLine(Tr("TM_ImplantStat_RevealHidden", "Reveals invisible enemies within {0} cells", (pr.revealHiddenRadius * mult).ToString("F0")));
                 if (pr.manaSicknessClearPerDay > 0f)
-                    sb.AppendLine(Tr("TM_ImplantStat_PurgeManaSickness", "Purges Mana Sickness & Arcane Weakness"));
+                    sb.AppendLine(Tr("TM_ImplantStat_PurgeManaSicknessOnly", "Purges Mana Sickness ({0} severity/day)", (pr.manaSicknessClearPerDay * mult).ToString("0.##")));
+                if (pr.arcaneWeaknessClearPerDay > 0f)
+                    sb.AppendLine(Tr("TM_ImplantStat_PurgeArcaneWeakness", "Purges Arcane Weakness (-{0} severity/day, on top of natural recovery)", (pr.arcaneWeaknessClearPerDay * mult).ToString("0.#")));
                 if (pr.chemicalToleranceClearPerDay > 0f)
                     sb.AppendLine(Tr("TM_ImplantStat_PurgeTolerance", "Accelerates potion & Syrrium tolerance recovery"));
                 return sb.Length > 0 ? sb.ToString().TrimEnd() : null;

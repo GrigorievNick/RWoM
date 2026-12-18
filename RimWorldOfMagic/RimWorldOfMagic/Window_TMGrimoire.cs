@@ -1041,7 +1041,7 @@ namespace TorannMagic
                 HediffComp_LightCapacitance hdlc = lightHd?.TryGetComp<HediffComp_LightCapacitance>();
                 if (hdlc != null)
                 {
-                    bars.Add((lightHd.def.LabelCap.ToString(), hdlc.LightEnergy, hdlc.LightEnergyMax, "", Hud.TMResourcePalette.Light));
+                    bars.Add((lightHd.def.LabelCap.ToString(), hdlc.LightEnergy, hdlc.LightEnergyMax, "x" + hdlc.LightPotency.ToString("0.00"), Hud.TMResourcePalette.Light));
                 }
             }
             Need_Spirit spirit = pawn.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
@@ -1099,6 +1099,12 @@ namespace TorannMagic
                     Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, staminaBd.ReservedCapFraction);
                     if (Mouse.IsOver(rowHit))
                         TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(staminaBd));
+                }
+                else if (TorannMagicDefOf.TM_LightCapacitanceHD != null && label == TorannMagicDefOf.TM_LightCapacitanceHD.LabelCap.ToString() && Mouse.IsOver(rowHit))
+                {
+                    var lightComp = pawn?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_LightCapacitanceHD, false)?.TryGetComp<HediffComp_LightCapacitance>();
+                    if (lightComp != null)
+                        TooltipHandler.TipRegion(rowHit, EnergyStatusMetrics.LightTooltip(lightComp));
                 }
                 string value = Mathf.RoundToInt(cur) + " / " + Mathf.RoundToInt(max);
                 if (!regen.NullOrEmpty()) value += "  (" + regen + ")";

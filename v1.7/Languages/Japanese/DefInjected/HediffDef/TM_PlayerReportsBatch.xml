@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>無効化の烙印</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>魔女狩人の断絶の印。烙印が消えるまで、このポーンは魔法を唱えられない。</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>断絶</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>魔除けの加護</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>魔女狩人の祈祷がこのポーンを敵対的な魔法から守っている。</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>教練号令</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>教練官の戦闘号令に従っている：移動と攻撃が速く、痛みのショックに強い。</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>鉄の規律</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>教練官がこのポーンの意志を鍛えた：痛みが減り、神経が据わり、よく働く。</TM_IronDisciplineHD.description>
+</LanguageData>

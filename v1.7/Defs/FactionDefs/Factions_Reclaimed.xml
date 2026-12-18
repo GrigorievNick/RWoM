@@ -42,6 +42,13 @@
   </FactionDef>
   <FactionDef ParentName="TM_ReclaimedFactionBase">
     <defName>TM_DarkCoven</defName>
+    <requiredMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TM_Transcendent</li>
+    </requiredMemes>
+    <disallowedPrecepts>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TM_Mages_Abhorrent</li>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TM_Mages_Disapprove</li>
+    </disallowedPrecepts>
     <label>dark coven</label>
     <description>A secretive circle of fire mages, necromancers and warlocks. The coven claims forbidden libraries and laboratories. Its hostility can be overcome through diplomacy; reconciled colonies can trade for reagents, magical equipment and spellcraft supplies.</description>
     <pawnSingular>coven mage</pawnSingular>
@@ -106,6 +113,9 @@
   </FactionDef>
   <FactionDef ParentName="TM_ReclaimedFactionBase">
     <defName>TM_WarriorOrder</defName>
+    <requiredMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TM_MartialCreed</li>
+    </requiredMemes>
     <label>warrior order</label>
     <description>A neutral order of disciplined gladiators, blade dancers and commanders. Its settlements train warriors and provision expeditions. The order trades in weapons, armor, combat manuals and field supplies.</description>
     <pawnSingular>order warrior</pawnSingular>

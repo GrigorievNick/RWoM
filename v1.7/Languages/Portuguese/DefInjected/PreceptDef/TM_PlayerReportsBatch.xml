@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>caçador de bruxas</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>Um caçador juramentado da feitiçaria descontrolada. O caçador de bruxas conduz o ritual de cortar a magia, pode marcar conjuradores para os separar da teia de mana e protege os aliados da magia hostil.</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>instrutor</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>O guardião do credo marcial. O instrutor conduz o ritual de conceder força, treina os aliados numa força de combate mais rápida e firme e endurece guerreiros individuais com disciplina de ferro.</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>guerreiros desprezados</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>Quem vive pela espada é bruto e um perigo para a vida civilizada. Cada assassino treinado na colónia lembra-nos a violência que devíamos deixar para trás.</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>guerreiros respeitados</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>Guerreiros disciplinados mantêm-nos vivos. Quem treina o corpo e domina as armas merece o nosso respeito.</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>guerreiros venerados</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>A mestria marcial é a mais alta vocação. Os guerreiros são honrados como nobres, e quem nunca segue o caminho do aço é visto com desdém.</TM_Warriors_Venerated.description>
+</LanguageData>

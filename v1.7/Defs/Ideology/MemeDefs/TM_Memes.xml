@@ -135,6 +135,12 @@
     <groupDef>TM_MemeGroup</groupDef>
     <impact>2</impact>
     <renderOrder>92</renderOrder>
+    <requireOne>
+      <li>
+        <li>TM_Warriors_Respected</li>
+        <li>TM_Warriors_Venerated</li>
+      </li>
+    </requireOne>
     <requiredRituals>
       <li>
         <precept>TM_BestowMightRitual</precept>

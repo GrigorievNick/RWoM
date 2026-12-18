@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>тавро відсічення</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>Знак відсічення мисливця на відьом. Пішак не може застосовувати магічні закляття, доки тавро не згасне.</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>відсічено</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>оберіг від чаклунства</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>Літанія мисливця на відьом захищає цього пішака від ворожої магії.</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>стройова команда</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>Виконує бойову команду майстра муштри: швидше рухається й атакує, краще переносить больовий шок.</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>залізна дисципліна</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>Майстер муштри загартував волю цього пішака: менше болю, міцніші нерви, швидша робота.</TM_IronDisciplineHD.description>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>клеймо отсечения</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>Охотник на ведьм выжигает на заклинателе знак отсечения. Около 6 часов цель не может применять магические заклинания, а половина её текущей маны сгорает. Работает независимо от того, включён ли Эфир.</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>оберег от колдовства</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>Охотник на ведьм читает короткую охранную литанию. Он и союзники в радиусе 7 клеток получают +35% брони гармонии (защита от светлой, теневой магии и магии смерти) и -40% пси-чувствительности примерно на 12 часов.</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>строевая команда</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>Мастер муштры выкрикивает боевую команду. Он и союзники в радиусе 9 клеток примерно 6 часов быстрее двигаются, быстрее целятся и бьют и лучше переносят болевой шок. Воины сразу восстанавливают 25% выносливости.</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>железная дисциплина</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>Мастер муштры закаляет волю одного союзника. Примерно сутки цель чувствует на 40% меньше боли, труднее срывается и работает на 10% быстрее.</TM_Drillmaster_Discipline.description>
+</LanguageData>

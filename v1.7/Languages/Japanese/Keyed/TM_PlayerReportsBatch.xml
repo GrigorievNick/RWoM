@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>マナ酔いを浄化（1日あたり重症度 {0}）</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>秘術衰弱を浄化（自然回復に加えて1日あたり重症度 -{0}）</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>武器特化が有効：{0} ランク {1}（{2}）</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>武器特化は無効：{0} は「{1}」の武器として認識されていません</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>武器特化は無効：「{0}」には遠距離武器が必要です</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0}は次の役職でなければなりません：{1}。</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>対象は味方でなければなりません。</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>断絶！</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>無効化の烙印は術者にしか刻めません。</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>魔女狩人の烙印――マナの織り目から断たれている！</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>蓄えた光：{0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>光の呪文の威力：x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>威力 = 2 × 光 / 100（最低 x0.50）：光25 = x0.50、50 = x1.00、100 = x2.00。</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>1回の詠唱で消費する光：</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>日光や明るい光で充填される。屋根の下や夜間は弱まる。</TM_LightBar_TipCharge>
+</LanguageData>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Purges Mana Sickness ({0} severity/day)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Purges Arcane Weakness (-{0} severity/day, on top of natural recovery)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Weapon specialization active: {0} rank {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Weapon specialization inactive: {0} is not recognized as a {1} weapon</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Weapon specialization inactive: {0} requires a ranged weapon</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} must hold the {1} role.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>Target must be an ally.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>Severed!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>The nullifying brand can only be placed on a spellcaster.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Branded by a Witchfinder — severed from the mana weave!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Stored light: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Light spell power: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Power = 2 x light / 100 (minimum x0.50): 25 light = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Light spent per cast:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Recharges in sunlight and bright light; weaker under roofs and at night.</TM_LightBar_TipCharge>
+</LanguageData>

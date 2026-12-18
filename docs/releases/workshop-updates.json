@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.102",
+      "version": "1.7.2.103",
       "updatedDate": "2026-12-18",
       "changelog": [
+        {
+          "version": "1.7.2.103",
+          "date": "2026-12-18",
+          "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
+        },
         {
           "version": "1.7.2.102",
           "date": "2026-12-18",
@@ -64,11 +69,6 @@
           "version": "1.7.2.92",
           "date": "2026-12-15",
           "note": "Constrain planetary Aether Cyclones, Fronts, markers & 3D globe streamlines strictly to the generated playable WorldGrid surface (5%/30%/50% planetCoverage), prioritize inhabited landmass trajectories, and auto-migrate out-of-bounds fronts in existing saves"
-        },
-        {
-          "version": "1.7.2.91",
-          "date": "2026-12-15",
-          "note": "Geomancer Meteor III single wider impact, Golemancer Rune Carving rework (100 magicyte, in-place rune upgrades, strict Golemancer-only surgery guard, Arcane Implant resonance & Aether Overload modulation), 7-day Pure Mana Crystal implant overcharge, and Fireclaw caster self-hit fix across 8 languages"
         }
       ]
     },
