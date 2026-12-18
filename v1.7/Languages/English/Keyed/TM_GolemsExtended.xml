@@ -10,4 +10,7 @@
   <TM_GolemRestIdleDesc>The golem sleeps in its workstation and recharges whenever nothing needs it, and never stays up to work.\n\nIt wakes when:\n- its golemancer is drafted (needs "follows master" and "only when drafted"),\n- an enemy comes inside its threat range.\n\nIt goes back to sleep after 10 seconds with none of these. Turning this on also turns off "wake when charged".</TM_GolemRestIdleDesc>
   <TM_GolemRestAway>{0} is resting here, away from its workstation. Draft its golemancer to wake it.</TM_GolemRestAway>
 
+  <!-- Part 19: crab hauler -->
+  <TM_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</TM_CrabPylonInspect>
+
 </LanguageData>

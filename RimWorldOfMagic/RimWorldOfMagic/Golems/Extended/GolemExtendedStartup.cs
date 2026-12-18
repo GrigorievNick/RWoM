@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            // Crab hauler
+            TryPatch(harmony, "crab hauler caravan capacity",
+                AccessTools.Method(typeof(MassUtility), "Capacity"),
+                postfix: M(typeof(CarrierCapacity), nameof(CarrierCapacity.Capacity_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
