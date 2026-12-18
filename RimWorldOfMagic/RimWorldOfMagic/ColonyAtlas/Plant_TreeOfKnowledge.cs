@@ -19,19 +19,22 @@ namespace TorannMagic.ColonyAtlas
     //
     // Balance & Ecology:
     //   - Aether Flow OFF: hard cap of 5 trees per map (blocks sowing #6+; pauses #6+ on existing saves).
-    //   - Aether Flow ON : no hard sowing cap, but living trees siphon ambient Aether in radius 2.2 with
-    //     non-linear grove appetite DrainScale(N) = 1 + 0.35*(N-1) + 0.08*(N-1)^2.
-    //     Local Aether < 20% halts growth (0%); 20%..50% throttles growth (12%..100%); >= 50% gives 100%..115%.
+    //   - Aether Flow ON : no hard sowing cap, but living trees siphon substantial ambient Aether in radius 2.2 with
+    //     steep non-linear grove appetite DrainScale(N) = 1 + 0.55*(N-1) + 0.18*(N-1)^2.
+    //     Local Aether < 25% halts growth (0%), desiccates arcane sap (0 wood yield if chopped), and withers/kills the tree;
+    //     25%..60% throttles growth (12%..100%); >= 60% gives 100%..115%.
     [StaticConstructorOnStartup]
     public sealed class Plant_TreeOfKnowledge : Plant
     {
         public const string TreeDefName = "TM_TreeOfKnowledge";
         public const int MaxTreesWithoutAether = 5;
-        public const float BaseGrowingDrainPerStep = 0.018f;
-        public const float MatureMaintenanceDrainFactor = 0.45f;
-        public const float HaltAetherDensityThreshold = 0.20f;
-        public const float FullGrowthAetherDensityThreshold = 0.50f;
+        public const float BaseGrowingDrainPerStep = 0.075f;
+        public const float MatureMaintenanceDrainFactor = 0.65f;
+        public const float HaltAetherDensityThreshold = 0.25f;
+        public const float FullGrowthAetherDensityThreshold = 0.60f;
         public const float PeakLeylineDensityThreshold = 1.50f;
+        public const int StarvationGraceFluidSteps = 20;
+        public const float BaseWitherDamagePerStepFraction = 0.0011f;
 
         private static readonly Graphic sproutGraphic;
         private static readonly Graphic bushGraphic;
@@ -40,10 +43,15 @@ namespace TorannMagic.ColonyAtlas
         private float lastSampledAetherDensity = -1f;
         private float lastGroveDrainScale = 1f;
         private int lastGroveTreeCount = 1;
+        private int aetherStarvationSteps;
+        private float aetherWitherDamageAccum;
 
         public bool IsInsideNaturalTickLong => insideNaturalTickLong;
         public float LastSampledAetherDensity => lastSampledAetherDensity;
         public float LastGroveDrainScale => lastGroveDrainScale;
+        public int AetherStarvationSteps => aetherStarvationSteps;
+        public bool IsWitheringFromAetherStarvation
+            => AetherFlowToggleUtility.IsEnabled && aetherStarvationSteps >= StarvationGraceFluidSteps;
 
         static Plant_TreeOfKnowledge()
         {
@@ -65,7 +73,110 @@ namespace TorannMagic.ColonyAtlas
         {
             int n = Math.Max(1, treeCount);
             float d = n - 1;
-            return 1.0f + 0.35f * d + 0.08f * d * d;
+            return 1.0f + 0.55f * d + 0.18f * d * d;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref aetherStarvationSteps, "tmAetherStarvationSteps", 0);
+            Scribe_Values.Look(ref aetherWitherDamageAccum, "tmAetherWitherDmgAccum", 0f);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (aetherStarvationSteps < 0) aetherStarvationSteps = 0;
+                if (float.IsNaN(aetherWitherDamageAccum) || aetherWitherDamageAccum < 0f) aetherWitherDamageAccum = 0f;
+            }
+        }
+
+        public bool IsDesiccatedNoWoodYield()
+        {
+            if (!AetherFlowToggleUtility.IsEnabled)
+                return false;
+            if (aetherStarvationSteps >= StarvationGraceFluidSteps)
+                return true;
+            if (Spawned && Map != null && SampleCurrentLocalAetherDensity() < HaltAetherDensityThreshold)
+                return true;
+            return lastSampledAetherDensity >= 0f && lastSampledAetherDensity < HaltAetherDensityThreshold;
+        }
+
+        public override int YieldNow()
+        {
+            if (IsDesiccatedNoWoodYield())
+                return 0;
+            return base.YieldNow();
+        }
+
+        private int ResolveSafeMaxHitPoints()
+        {
+            if (def != null && def.useHitPoints)
+            {
+                if (StatDefOf.MaxHitPoints != null && StatDefOf.MaxHitPoints.workerClass != null)
+                {
+                    int statMax = MaxHitPoints;
+                    if (statMax > 0)
+                        return statMax;
+                }
+                if (def.statBases != null)
+                {
+                    for (int i = 0; i < def.statBases.Count; i++)
+                    {
+                        var sm = def.statBases[i];
+                        if (sm?.stat != null && sm.stat.defName == "MaxHitPoints" && sm.value > 0f)
+                            return Mathf.RoundToInt(sm.value);
+                    }
+                }
+            }
+            return HitPoints > 0 ? Mathf.Max(HitPoints, 300) : 300;
+        }
+
+        public bool ApplyAetherStarvationStep(float postDrainLocalDensity)
+        {
+            if (Destroyed)
+                return true;
+
+            if (!AetherFlowToggleUtility.IsEnabled || postDrainLocalDensity >= HaltAetherDensityThreshold)
+            {
+                if (aetherStarvationSteps > 0)
+                    aetherStarvationSteps = Math.Max(0, aetherStarvationSteps - 2);
+                if (aetherStarvationSteps == 0)
+                    aetherWitherDamageAccum = 0f;
+                return false;
+            }
+
+            aetherStarvationSteps = Math.Min(100000, aetherStarvationSteps + 1);
+            if (aetherStarvationSteps < StarvationGraceFluidSteps)
+                return false;
+
+            int maxHp = ResolveSafeMaxHitPoints();
+            if (HitPoints <= 0)
+                HitPoints = maxHp;
+
+            float severity = Mathf.Clamp01((HaltAetherDensityThreshold - postDrainLocalDensity) / Mathf.Max(0.01f, HaltAetherDensityThreshold));
+            float dmgThisStep = maxHp * BaseWitherDamagePerStepFraction * Mathf.Lerp(0.55f, 1.45f, severity);
+            aetherWitherDamageAccum += dmgThisStep;
+
+            if (aetherWitherDamageAccum < 1.0f)
+                return false;
+
+            int wholeDmg = Mathf.FloorToInt(aetherWitherDamageAccum);
+            aetherWitherDamageAccum -= wholeDmg;
+
+            if (HitPoints > wholeDmg)
+            {
+                HitPoints -= wholeDmg;
+                return false;
+            }
+
+            HitPoints = 0;
+            if (Spawned && Map?.spawnedThings != null && Map?.thingGrid != null && (def == null || def.destroyable))
+            {
+                Kill(null, null);
+            }
+            else if (!Spawned && !Destroyed && def != null && def.destroyable)
+            {
+                Destroy(DestroyMode.Vanish);
+            }
+            return true;
         }
 
         public static float EvaluateAetherGrowthMultiplier(float localDensity)
@@ -194,7 +305,7 @@ namespace TorannMagic.ColonyAtlas
             return d;
         }
 
-        internal void RecordFluidStepSample(float postDrainLocalDensity, float drainScale, int groveCount)
+        public void RecordFluidStepSample(float postDrainLocalDensity, float drainScale, int groveCount)
         {
             lastSampledAetherDensity = postDrainLocalDensity;
             lastGroveDrainScale = drainScale;
@@ -310,7 +421,7 @@ namespace TorannMagic.ColonyAtlas
                 {
                     extra = AtlasLocalization.SafeCanTranslate("TM_TreeOfKnowledge_InspectAetherHalted")
                         ? "TM_TreeOfKnowledge_InspectAetherHalted".Translate(densityPct, totalTrees, scale.ToString("0.00")).Resolve()
-                        : $"Aether starved ({densityPct}% < 20%): growth halted · Grove drain ×{scale:0.00} ({totalTrees} trees)";
+                        : $"Aether starved ({densityPct}% < 25%): withering without mana (no wood yield) · Grove drain ×{scale:0.00} ({totalTrees} trees)";
                 }
                 else if (mult < 0.995f)
                 {
@@ -335,6 +446,18 @@ namespace TorannMagic.ColonyAtlas
     public static class TreeOfKnowledgeEcology
     {
         private static readonly IntVec3[] RootOffsets = BuildRootOffsets();
+        private static ThingDef cachedTreeDef;
+
+        private static ThingDef ResolveTreeDefFast()
+        {
+            if (cachedTreeDef != null && cachedTreeDef.defName == Plant_TreeOfKnowledge.TreeDefName
+                && DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName) == cachedTreeDef)
+            {
+                return cachedTreeDef;
+            }
+            cachedTreeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+            return cachedTreeDef;
+        }
 
         private static IntVec3[] BuildRootOffsets()
         {
@@ -356,11 +479,24 @@ namespace TorannMagic.ColonyAtlas
             if (comp == null || map?.listerThings == null || solver == null || !AetherFlowToggleUtility.IsEnabled)
                 return;
 
-            ThingDef treeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+            if (cachedTreeDef == null || cachedTreeDef.defName != Plant_TreeOfKnowledge.TreeDefName)
+                cachedTreeDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+            ThingDef treeDef = cachedTreeDef;
             if (treeDef == null) return;
 
             List<Thing> raw = map.listerThings.ThingsOfDef(treeDef);
-            if (raw == null || raw.Count == 0) return;
+            if (raw == null || raw.Count == 0)
+            {
+                // Headless tests may swap synthetic ThingDef instances between cases; verify only when cached list is empty
+                ThingDef currentDef = DefDatabase<ThingDef>.GetNamedSilentFail(Plant_TreeOfKnowledge.TreeDefName);
+                if (currentDef != null && currentDef != treeDef)
+                {
+                    cachedTreeDef = currentDef;
+                    raw = map.listerThings.ThingsOfDef(currentDef);
+                }
+                if (raw == null || raw.Count == 0)
+                    return;
+            }
 
             int liveCount = 0;
             for (int i = 0; i < raw.Count; i++)
@@ -372,7 +508,8 @@ namespace TorannMagic.ColonyAtlas
 
             float drainScale = Plant_TreeOfKnowledge.ComputeGroveDrainScale(liveCount);
 
-            for (int i = 0; i < raw.Count; i++)
+            // Snapshot or iterate backward because starved trees can wither and die (Kill/Destroy) during the step
+            for (int i = raw.Count - 1; i >= 0; i--)
             {
                 if (!(raw[i] is Plant_TreeOfKnowledge tree) || !tree.Spawned || tree.Destroyed)
                     continue;
@@ -387,6 +524,7 @@ namespace TorannMagic.ColonyAtlas
                 SiphonRootCanopy(solver, pos, totalRequested, minFloorDensity: 0.03f);
                 float postDensity = Plant_TreeOfKnowledge.SampleRootCanopyDensity(solver, pos);
                 tree.RecordFluidStepSample(postDensity, drainScale, liveCount);
+                tree.ApplyAetherStarvationStep(postDensity);
             }
         }
 

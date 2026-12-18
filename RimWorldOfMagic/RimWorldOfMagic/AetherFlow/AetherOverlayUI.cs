@@ -1426,26 +1426,6 @@ namespace TorannMagic.AetherFlow
         }
     }
 
-    [HarmonyPatch(typeof(Building_Art), nameof(Building_Art.GetInspectString))]
-    public static class AetherSculpture_GetInspectString_Patch
-    {
-        public static void Postfix(Building_Art __instance, ref string __result)
-        {
-            if (__instance == null || !__instance.Spawned) return;
-            if (ModOptions.Settings.Instance != null && !ModOptions.Settings.Instance.enableAetherFlow) return;
-            if (!MapComponent_AetherFlow.TryGetSculptureManaEmission(__instance, out float aetherStep, out int impSlot, out float impStep))
-                return;
-
-            // 2 steps/sec * 60 = 120 steps per minute; display intuitive %/sec aura output
-            int pctPerSec = Mathf.Max(1, Mathf.RoundToInt(aetherStep * 2f * 100f));
-            string line = impSlot == TMAetherImpurityRegistry.SlotAnimaGrace && impStep > 0f
-                ? "TM_AetherSculptureInspectWithGrace".Translate(pctPerSec, Mathf.Max(1, Mathf.RoundToInt(impStep * 2f * 100f)))
-                : "TM_AetherSculptureInspectPure".Translate(pctPerSec);
-
-            __result = string.IsNullOrEmpty(__result) ? line : (__result + "\n" + line);
-        }
-    }
-
     [HarmonyPatch(typeof(Building), nameof(Building.SpawnSetup))]
     public static class AetherTopology_BuildingSpawn_Patch
     {

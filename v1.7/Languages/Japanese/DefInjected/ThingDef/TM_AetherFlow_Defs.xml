@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>マジサイト製</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>魔導エーテルダクト</TM_ArcaneDuct.label>
@@ -76,4 +76,17 @@
   <TM_AetherFilteringDoor.description>活性炭・マジサイト製ハニカムカセットを備えたエアロックドア。純粋なマナのみを通し、不純物や瘴気を100%遮断します。</TM_AetherFilteringDoor.description>
   <TM_WildManaBloom.label>野生マナの結晶花</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>局所のエーテル濃度が200%を超えると、土壌・石床・船体甲板などあらゆる地表に自然析出する結晶蓮華。最大300単位もの膨大なマナを蓄え、周囲の不純物を外側の花弁殻に閉じ込めつつ中心に野生エーテル核を凝縮します。濃度が50%未満に低下すると逆方向に昇華して場を安定させ、先に外側の有害な不純物殻を放出し、最後に野生核を還元します。手作業で採取可能（約45%のエネルギー損失）。</TM_WildManaBloom.description>
+  <TM_AetherWeathervane.label>エーテル風見鶏</TM_AetherWeathervane.label>
+  <TM_AetherWeathervane.description>局所マナ流に同調して自在に回転する羅針結晶を戴くルーン石台座。電力不要。結晶針がエーテルの流向へ滑らかに向きを変え、溶解した不純物に応じて色と輝きを変化させ（純粋＝シアン、アニマ＝翠緑、野生＝紫、死霊＝黄緑、虚空＝深紅）、拠点タイルの12時間気圧傾向を示します。</TM_AetherWeathervane.description>
+  <TM_AetherDraftBrazier.label>指向性エーテル通風火鉢</TM_AetherDraftBrazier.label>
+  <TM_AetherDraftBrazier.description>湾曲した風向反射フードを備えた錬鉄製三脚火鉢。電力不要で魔晶鉱石または知識の木材を燃料とします。地下通路を照らし暖めながら +4.0%/s の純粋エーテル（上限115%）を放ち、山岳坑道や導魔扉に沿って5セルの指向性エーテル気流を送り出します。</TM_AetherDraftBrazier.description>
+  <TM_GeomanticLeyTap.label>山の心臓・地脈井戸</TM_GeomanticLeyTap.label>
+  <TM_GeomanticLeyTap.description>厚い岩盤屋根（Overhead Mountain）や地下階層の地脈亀裂に穿たれた階段状の石造井戸。電力・燃料不要。深層岩盤から +18%/s の清浄な大地エーテルを上限135%まで汲み上げ、洞窟基地が澱まないよう放射状の循環脈動を送り出します。他の地脈井戸から16セル以上離す必要があります。</TM_GeomanticLeyTap.description>
+  <TM_AetherWindmill.label>エーテル回転風車</TM_AetherWindmill.label>
+  <TM_AetherWindmill.description>魔晶軸の周りを4枚のマナ布風受けが回る中世の垂直軸エーテル風車。電力不要で谷風・通風火鉢・エーテルの微風・山の心臓の気流を捉え、半径4.9セル内の作業台を最大 +35% 加速しつつ気流を前方へ中継します。</TM_AetherWindmill.description>
+  <TM_AetherBreezeNode.label>エーテル微風ノード</TM_AetherBreezeNode.label>
+  <TM_AetherBreezeNode.description>渦巻くエーテル風の宝珠を宿した召喚ルーン環。魔術師が維持している間、指定方向へ6セルにわたってマナ流を送り出し、枯渇した空間を安定化させます。</TM_AetherBreezeNode.description>
+  <Projectile_AetherBreeze.label>エーテル微風ノード召喚</Projectile_AetherBreeze.label>
+  <SpellOf_AetherBreeze.label>魔術書：エーテルの微風</SpellOf_AetherBreeze.label>
+  <SpellOf_AetherBreeze.description>電力なしで坑道や中世工房にマナ気流を循環させる持続ノード「エーテルの微風」を習得します。</SpellOf_AetherBreeze.description>
 </LanguageData>

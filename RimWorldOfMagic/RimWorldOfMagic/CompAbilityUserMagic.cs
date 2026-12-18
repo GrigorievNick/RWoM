@@ -98,6 +98,7 @@ namespace TorannMagic
         public bool spell_CreateLight = false;
         public bool spell_EqualizeLight = false;
         public bool spell_HeatShield = false;
+        public bool spell_AetherBreeze = false;
 
         private bool item_StaffOfDefender = false;
 
@@ -125,6 +126,7 @@ namespace TorannMagic
         public List<Thing> summonedLights = new List<Thing>();
         public List<Thing> summonedHeaters = new List<Thing>();
         public List<Thing> summonedCoolers = new List<Thing>();
+        public List<Thing> summonedAetherBreezes = new List<Thing>();
         public List<Thing> summonedPowerNodes = new List<Thing>();
         public ThingDef guardianSpiritType = null;
         public Pawn soulBondPawn = null;
@@ -134,6 +136,7 @@ namespace TorannMagic
         private bool dispelStoneskin = false;
         private bool dismissCoolerSpell = false;
         private bool dismissHeaterSpell = false;
+        private bool dismissAetherBreezeSpell = false;
         private bool dismissPowerNodeSpell = false;
         private bool dispelEnchantWeapon = false;
         private bool dismissEnchanterStones = false;
@@ -1474,6 +1477,11 @@ namespace TorannMagic
                                 mp.learned = true;
                                 spell_Cooler = true;
                             }
+                            else if (TorannMagicDefOf.TM_AetherBreeze != null && mp.abilityDef == TorannMagicDefOf.TM_AetherBreeze)
+                            {
+                                mp.learned = true;
+                                spell_AetherBreeze = true;
+                            }
                             else if (mp.abilityDef == TorannMagicDefOf.TM_PowerNode)
                             {
                                 mp.learned = true;
@@ -2748,6 +2756,11 @@ namespace TorannMagic
                         this.RemovePawnAbility(TorannMagicDefOf.TM_Cooler);
                         this.AddPawnAbility(TorannMagicDefOf.TM_Cooler);
                         //}
+                    }
+                    if (this.spell_AetherBreeze == true && TorannMagicDefOf.TM_AetherBreeze != null)
+                    {
+                        this.RemovePawnAbility(TorannMagicDefOf.TM_AetherBreeze);
+                        this.AddPawnAbility(TorannMagicDefOf.TM_AetherBreeze);
                     }
                     if (this.spell_PowerNode == true)
                     {
@@ -6159,6 +6172,17 @@ namespace TorannMagic
                 dismissHeaterSpell = false;
             }
 
+            if (this.summonedAetherBreezes != null && this.summonedAetherBreezes.Count > 0 && !dismissAetherBreezeSpell && TorannMagicDefOf.TM_DismissAetherBreeze != null)
+            {
+                this.AddPawnAbility(TorannMagicDefOf.TM_DismissAetherBreeze);
+                dismissAetherBreezeSpell = true;
+            }
+            if ((this.summonedAetherBreezes == null || this.summonedAetherBreezes.Count <= 0) && dismissAetherBreezeSpell && TorannMagicDefOf.TM_DismissAetherBreeze != null)
+            {
+                this.RemovePawnAbility(TorannMagicDefOf.TM_DismissAetherBreeze);
+                dismissAetherBreezeSpell = false;
+            }
+
             SyncEnchanterStoneControl();
 
             if (this.lightningTraps.Count > 0 && this.dismissLightningTrap == false)
@@ -6715,6 +6739,10 @@ namespace TorannMagic
             {
                 _maxMPUpkeep += (this.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost);
             }
+            if (this.summonedAetherBreezes != null && this.summonedAetherBreezes.Count > 0 && TorannMagicDefOf.TM_AetherBreeze != null)
+            {
+                _maxMPUpkeep += (this.summonedAetherBreezes.Count * TorannMagicDefOf.TM_AetherBreeze.upkeepEnergyCost);
+            }
             if (this.summonedCoolers.Count > 0)
             {
                 var upkeep = SustainedUpkeep(TorannMagicDefOf.TM_Cooler, applyOriginalBody);
@@ -7050,6 +7078,14 @@ namespace TorannMagic
                     i--;
                 }
             }
+            if (this.summonedAetherBreezes != null)
+            {
+                for (int i = this.summonedAetherBreezes.Count - 1; i >= 0; i--)
+                {
+                    if (this.summonedAetherBreezes[i].DestroyedOrNull() || !this.summonedAetherBreezes[i].Spawned)
+                        this.summonedAetherBreezes.RemoveAt(i);
+                }
+            }
             for (int i = 0; i < this.summonedPowerNodes.Count; i++)
             {
                 if (this.summonedPowerNodes[i].DestroyedOrNull())
@@ -7144,6 +7180,7 @@ namespace TorannMagic
             Scribe_Values.Look<bool>(ref this.spell_Heal, "spell_Heal", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Heater, "spell_Heater", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Cooler, "spell_Cooler", false, false);
+            Scribe_Values.Look<bool>(ref this.spell_AetherBreeze, "spell_AetherBreeze", false, false);
             Scribe_Values.Look<bool>(ref this.spell_PowerNode, "spell_PowerNode", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Sunlight, "spell_Sunlight", false, false);
             Scribe_Values.Look<bool>(ref this.spell_DryGround, "spell_DryGround", false, false);
@@ -7219,6 +7256,10 @@ namespace TorannMagic
             Scribe_Collections.Look<Thing>(ref this.summonedPowerNodes, "summonedPowerNodes", LookMode.Reference);
             Scribe_Collections.Look<Thing>(ref this.summonedCoolers, "summonedCoolers", LookMode.Reference);
             Scribe_Collections.Look<Thing>(ref this.summonedHeaters, "summonedHeaters", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.Saving && this.summonedAetherBreezes != null)
+                this.summonedAetherBreezes.RemoveAll(t => t == null || t.Destroyed || !t.Spawned);
+            Scribe_Collections.Look<Thing>(ref this.summonedAetherBreezes, "summonedAetherBreezes", LookMode.Reference);
+            this.summonedAetherBreezes ??= new List<Thing>();
             Scribe_Collections.Look<Thing>(ref this.summonedSentinels, "summonedSentinels", LookMode.Reference);
             Scribe_Collections.Look<Pawn>(ref this.stoneskinPawns, "stoneskinPawns", LookMode.Reference);
             Scribe_Collections.Look<Pawn>(ref this.weaponEnchants, "weaponEnchants", LookMode.Reference);

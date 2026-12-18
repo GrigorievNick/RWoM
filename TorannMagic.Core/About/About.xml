@@ -3,7 +3,7 @@
   <name>RWoM Core (Ability Framework)</name>
   <author>HUGINN</author>
   <packageId>huginn.rwom.core</packageId>
-  <modVersion>1.7.2.3</modVersion>
+  <modVersion>1.7.2.4</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -42,6 +42,10 @@ Core does not grant classes, abilities or mana by itself. A RimWorld of Magic (C
 Load Harmony, then RWoM Core, then A RimWorld of Magic (Continued) and its class add-ons. Core is optional for the main mod, but an add-on that directly uses Core requires it. Install only one copy and restart the game after changing assemblies or load order.
 
 [b]For developers[/b]
-Start with Docs/README.md, then Docs/API.md and Docs/Examples. AI agents should also read Docs/AGENTS.md. Use stable namespaced spell IDs, preserve unresolved saved IDs, and let the main mod own progression and normal casting payments.</description>
+Start with Docs/README.md, then Docs/API.md and Docs/Examples. AI agents should also read Docs/AGENTS.md. Use stable namespaced spell IDs, preserve unresolved saved IDs, and let the main mod own progression and normal casting payments.
+
+[hr][/hr]
+[url=https://discord.gg/H2KPpBn4w6][img]https://raw.githubusercontent.com/intergrav/devins-badges/v3/assets/cozy/social/discord-plural_64h.png[/img][/url]
+[b]Discord:[/b] [url=https://discord.gg/H2KPpBn4w6]https://discord.gg/H2KPpBn4w6[/url]</description>
   <url>https://steamcommunity.com/sharedfiles/filedetails/?id=3833946439</url>
 </ModMetaData>

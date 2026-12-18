@@ -175,17 +175,20 @@ namespace TorannMagic
                                             }
 
                                             CompAbilityUserMagic compMagic = undeadPawn.GetCompAbilityUserMagic();
-                                            if (compMagic != null && TM_Calc.IsMagicUser(undeadPawn)) //(compMagic.IsMagicUser && !undeadPawn.story.traits.HasTrait(TorannMagicDefOf.Faceless)) || 
+                                            if (compMagic != null && (TM_Calc.IsMagicUser(undeadPawn) || compMagic.IsMagicUser))
                                             {
                                                 compMagic.Initialize();
                                                 compMagic.RemovePowers(true);
+                                                compMagic.RemoveAbilityUser();
                                             }
                                             CompAbilityUserMight compMight = undeadPawn.GetCompAbilityUserMight();
-                                            if (compMight != null && TM_Calc.IsMightUser(undeadPawn)) //compMight.IsMightUser || 
+                                            if (compMight != null && (TM_Calc.IsMightUser(undeadPawn) || compMight.IsMightUser))
                                             {
                                                 compMight.Initialize();
                                                 compMight.RemovePowers(true);
+                                                compMight.RemoveAbilityUser();
                                             }
+                                            ClassProgression.ClassIdentity.StoredComponent(undeadPawn)?.ResetAllProgression();
                                             RemoveHediffsAddictionsAndPermanentInjuries(undeadPawn);
                                             RemovePsylinkAbilities(undeadPawn);
                                             RemoveGenes(undeadPawn);
@@ -207,8 +210,9 @@ namespace TorannMagic
                                             RemoveTraits(undeadPawn, undeadPawn.story.traits.allTraits);
                                             undeadPawn.story.traits.GainTrait(new Trait(TraitDef.Named("Undead"), 0, false));
                                             undeadPawn.story.traits.GainTrait(new Trait(TraitDef.Named("Psychopath"), 0, false));
-                                            undeadPawn.needs.AddOrRemoveNeedsAsAppropriate();
                                             RemoveClassHediff(undeadPawn);
+                                            TM_ClassGenes.SyncClassGenes(undeadPawn);
+                                            undeadPawn.needs.AddOrRemoveNeedsAsAppropriate();
                                             if (undeadPawn.health.hediffSet.HasHediff(HediffDef.Named("DeathAcidifier")))
                                             {
                                                 Hediff hd = undeadPawn.health.hediffSet.GetFirstHediffOfDef(HediffDef.Named("DeathAcidifier"));

@@ -223,6 +223,10 @@ namespace TorannMagic.AetherFlow
 
             if (map != null)
             {
+                // Record a post-harvest crystallization cooldown scar so vented uncondensed Aether
+                // disperses into the atmosphere instead of immediately re-nucleating a new bloom on the same patch.
+                WildManaBloomEcology.RecordHarvestCooldown(map, origin);
+
                 var flow = map.GetComponent<MapComponent_AetherFlow>();
                 var solver = flow?.Solver;
                 if (solver != null)
@@ -693,16 +697,27 @@ namespace TorannMagic.AetherFlow
     /// </summary>
     public static class WildManaBloomEcology
     {
-        public const float MinBloomSpacing = 9.0f;
-        public const float MinFullBloomSpacing = 7.0f;
-        public const int MaxBloomsPerMap = 16;
+        public const float MinBloomSpacing = 14.0f;
+        public const float MinFullBloomSpacing = 11.0f;
+        public const int MaxBloomsPerMap = 8;
+        public const float HarvestCooldownRadius = 9.0f;
+        public const int HarvestCooldownTicks = 60000; // 1 full in-game day before harvested site can re-crystallize
+        public const int AutoNucleationCadenceTicks = 2500; // at most 1 auto-nucleated bloom per ~1 in-game hour
         private const int ScanCellsPerFluidStep = 72;
         private const int PrimeStride = 997;
+
+        private struct HarvestScar
+        {
+            public IntVec3 Cell;
+            public int ExpireTick;
+        }
 
         private sealed class MapBloomTracker
         {
             public readonly List<Building_WildManaBloom> Blooms = new List<Building_WildManaBloom>();
+            public readonly List<HarvestScar> HarvestScars = new List<HarvestScar>();
             public int ScanCursor;
+            public int LastAutoNucleateTick = -999999;
         }
 
         private static readonly ConditionalWeakTable<Map, MapBloomTracker> Trackers =
@@ -727,6 +742,30 @@ namespace TorannMagic.AetherFlow
             if (map == null || bloom == null) return;
             if (Trackers.TryGetValue(map, out var tracker))
                 tracker.Blooms.Remove(bloom);
+        }
+
+        public static void RecordHarvestCooldown(Map map, IntVec3 origin, int? durationTicksOverride = null)
+        {
+            if (map == null || !origin.IsValid) return;
+            var tracker = GetTracker(map);
+            int now = Current.Game?.tickManager?.TicksGame ?? 0;
+            int dur = durationTicksOverride ?? HarvestCooldownTicks;
+            tracker.HarvestScars.RemoveAll(s => s.ExpireTick <= now || s.Cell == origin);
+            tracker.HarvestScars.Add(new HarvestScar
+            {
+                Cell = origin,
+                ExpireTick = now + Math.Max(1, dur)
+            });
+        }
+
+        public static void ClearHarvestCooldowns(Map map)
+        {
+            if (map == null) return;
+            if (Trackers.TryGetValue(map, out var tracker))
+            {
+                tracker.HarvestScars.Clear();
+                tracker.LastAutoNucleateTick = -999999;
+            }
         }
 
         public static void TickFluidStep(MapComponent_AetherFlow comp, Map map, ViscousAetherSolver solver)
@@ -758,7 +797,13 @@ namespace TorannMagic.AetherFlow
             }
 
             // 2. Strided low-cost scan for new > 200% crystal flower nucleation (live spawned maps only)
+            int nowTick = Current.Game?.tickManager?.TicksGame ?? 0;
+            if (tracker.HarvestScars.Count > 0)
+                tracker.HarvestScars.RemoveAll(s => s.ExpireTick <= nowTick);
+
             if (blooms.Count >= MaxBloomsPerMap || !CanAutoSpawnInMap(map))
+                return;
+            if (nowTick - tracker.LastAutoNucleateTick < AutoNucleationCadenceTicks && nowTick >= tracker.LastAutoNucleateTick)
                 return;
 
             int cellCount = solver.CellCount;
@@ -776,7 +821,11 @@ namespace TorannMagic.AetherFlow
                     continue;
 
                 IntVec3 cell = new IntVec3(cursor % solver.Width, 0, cursor / solver.Width);
-                TryNucleateAt(map, solver, cell);
+                if (TryNucleateAt(map, solver, cell) != null)
+                {
+                    tracker.LastAutoNucleateTick = nowTick;
+                    break;
+                }
             }
 
             tracker.ScanCursor = cursor;
@@ -807,6 +856,15 @@ namespace TorannMagic.AetherFlow
                 if (other == null || other.Destroyed || !other.Spawned) continue;
                 float minSpacing = other.RemainingCapacity > 1.0f ? MinBloomSpacing : MinFullBloomSpacing;
                 if (other.Position.InHorDistOf(cell, minSpacing))
+                    return false;
+            }
+
+            // Enforce post-harvest site exhaustion cooldown so vented mana disperses rather than re-condensing immediately
+            int nowTick = Current.Game?.tickManager?.TicksGame ?? 0;
+            for (int i = 0; i < tracker.HarvestScars.Count; i++)
+            {
+                var scar = tracker.HarvestScars[i];
+                if (scar.ExpireTick > nowTick && scar.Cell.InHorDistOf(cell, HarvestCooldownRadius))
                     return false;
             }
 

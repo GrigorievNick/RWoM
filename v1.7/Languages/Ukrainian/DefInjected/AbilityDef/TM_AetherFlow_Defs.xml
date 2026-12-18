@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_Aetherbreeze.label>Ефірний бриз</TM_Bridge_Aetherbreeze.label>
+  <TM_Bridge_Aetherbreeze.description>Прикликає на підлогу рунний вузол циркуляції ефіру, який безперервно жене потоки мани у вибраному напрямку на 6 клітинок і стабілізує виснажені кишені. Ідеальний для провітрювання гірських тунелів і розкручування ефірних вітряків без електрики. Резервує 15 макс. мани під час підтримання.</TM_Bridge_Aetherbreeze.description>
+  <TM_Bridge_Dismissaetherbreeze.label>Розвіяти ефірний бриз</TM_Bridge_Dismissaetherbreeze.label>
+  <TM_Bridge_Dismissaetherbreeze.description>Розвіює підтримуваний вузол ефірного бризу та звільняє зарезервовану ману.</TM_Bridge_Dismissaetherbreeze.description>
+</LanguageData>

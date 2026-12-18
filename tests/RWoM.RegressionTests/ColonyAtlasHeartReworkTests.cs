@@ -291,16 +291,17 @@ internal static class ColonyAtlasHeartReworkTests
         {
             Settings.Instance.enableAetherFlow = false;
 
-            // 1. Verify growth curve & non-linear grove drain formula
+            // 1. Verify growth curve & steeper non-linear grove drain formula
             Check.Equal(true, Mathf.Approximately(Plant_TreeOfKnowledge.ComputeGroveDrainScale(1), 1.00f), "1 tree drain scale = 1.00x");
-            Check.Equal(true, Mathf.Approximately(Plant_TreeOfKnowledge.ComputeGroveDrainScale(5), 1.0f + 0.35f * 4f + 0.08f * 16f), "5 trees drain scale = 3.68x per tree");
-            Check.Equal(true, Plant_TreeOfKnowledge.ComputeGroveDrainScale(10) > 10.5f, "10 trees drain scale > 10.5x per tree");
+            Check.Equal(true, Mathf.Approximately(Plant_TreeOfKnowledge.ComputeGroveDrainScale(5), 1.0f + 0.55f * 4f + 0.18f * 16f), "5 trees drain scale = 6.08x per tree");
+            Check.Equal(true, Plant_TreeOfKnowledge.ComputeGroveDrainScale(10) > 20.0f, "10 trees drain scale > 20.0x per tree");
+            Check.Equal(true, Plant_TreeOfKnowledge.BaseGrowingDrainPerStep >= 0.070f, "Base growing drain per step is >= 0.075 (30%/s)");
 
-            Check.Equal(0f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.15f), "< 20% Aether completely halts Tree of Knowledge growth");
-            Check.Equal(0f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.199f), "19.9% Aether halts growth");
-            float midMult = Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.35f);
-            Check.Equal(true, midMult > 0.50f && midMult < 0.65f, "35% Aether throttles growth to ~56%");
-            Check.Equal(1.00f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.50f), "50% Aether restores 100% growth speed");
+            Check.Equal(0f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.15f), "< 25% Aether completely halts Tree of Knowledge growth");
+            Check.Equal(0f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.249f), "24.9% Aether halts growth");
+            float midMult = Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.425f);
+            Check.Equal(true, midMult > 0.50f && midMult < 0.65f, "42.5% Aether throttles growth to ~56%");
+            Check.Equal(1.00f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(0.60f), "60% Aether restores 100% growth speed");
             Check.Equal(1.15f, Plant_TreeOfKnowledge.EvaluateAetherGrowthMultiplier(1.60f), "150%+ rich Aether grants 115% growth speed");
 
             // 2. Verify 5-tree hard cap when Aether is OFF (6th tree pauses & blocks spell-acceleration)
@@ -311,9 +312,13 @@ internal static class ColonyAtlasHeartReworkTests
                 treeDef.defName = Plant_TreeOfKnowledge.TreeDefName;
                 treeDef.thingClass = typeof(Plant_TreeOfKnowledge);
                 treeDef.category = ThingCategory.Plant;
+                treeDef.destroyable = true;
+                treeDef.useHitPoints = true;
                 DefDatabase<ThingDef>.Add(treeDef);
                 addedTreeDef = treeDef;
             }
+            bool prevDestroyable = treeDef.destroyable;
+            treeDef.destroyable = true;
 
             var map = (Map)RuntimeHelpers.GetUninitializedObject(typeof(Map));
             map.info = new MapInfo { Size = new IntVec3(20, 1, 20) };
@@ -362,9 +367,25 @@ internal static class ColonyAtlasHeartReworkTests
                 float drawn = TreeOfKnowledgeEcology.SiphonRootCanopy(solver, new IntVec3(5, 0, 5), 0.26f);
                 Check.Equal(true, Mathf.Approximately(drawn, 0.26f), "Root canopy siphons requested Aether cleanly");
                 Check.Equal(true, solver.ReadDensity[solver.CellToIndex(5, 5)] < beforeOne, "Tree root cell density reduced after siphon");
+
+                // 4. Verify mana-starved Tree of Knowledge (< 25% Aether) yields 0 wood if chopped and withers to death!
+                var starvedTree = trees[0];
+                starvedTree.HitPoints = 120;
+                GrimoireProgressionTests.Set(starvedTree, "growthInt", 0.75f);
+                starvedTree.RecordFluidStepSample(0.08f, 6.08f, 5);
+                Check.Equal(0, starvedTree.YieldNow(), "Aether-starved Tree of Knowledge yields 0 wood when chopped");
+
+                bool diedFromStarvation = false;
+                for (int step = 0; step < 2500 && !diedFromStarvation; step++)
+                {
+                    diedFromStarvation = starvedTree.ApplyAetherStarvationStep(0.05f);
+                }
+                Check.Equal(true, diedFromStarvation && (starvedTree.Destroyed || starvedTree.HitPoints == 0),
+                    "Sustained mana starvation (< 25% Aether) withers and kills Tree of Knowledge");
             }
             finally
             {
+                treeDef.destroyable = prevDestroyable;
                 Current.Game = oldGame;
             }
         }

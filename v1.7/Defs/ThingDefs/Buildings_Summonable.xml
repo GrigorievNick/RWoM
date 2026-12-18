@@ -711,6 +711,52 @@
   
   
   <ThingDef ParentName="TM_BuildingBase">
+    <defName>TM_AetherBreezeNode</defName>
+    <thingClass>TorannMagic.AetherFlow.Building_TMAetherBreeze</thingClass>
+    <label>aether breeze node</label>
+    <description>A summoned stone-and-bronze rune ring cradling a swirling orb of Aether wind. Propels ambient mana currents in a chosen direction across 6 tiles and stabilizes depleted air pockets as long as it is sustained by a mage.</description>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherBreezeNode</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <drawRotated>false</drawRotated>
+      <allowFlip>false</allowFlip>
+      <damageData>
+        <rect>(0.2,0,0.6,0.1)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherBreezeNode</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <tradeability>None</tradeability>
+    <pathCost>25</pathCost>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <building>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(78, 224, 255, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.CompProperties_Summoned" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_BuildingBase">
     <defName>TM_PowerNode</defName>
     <label>Arcane power node</label>
 	<thingClass>TorannMagic.Building_TMPowerNode</thingClass>

@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>Подветка</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>Лимит рощи: {0}/{1} активных Деревьев Знаний</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>Рост остановлен: достигнут лимит в {0} Деревьев Знаний (на карте: {1})</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>Эфирное голодание ({0}% &lt; 20%): рост остановлен · Потребление рощи ×{2} (деревьев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Эфирное голодание ({0}% &lt; 25%): увядает без маны (нет древесины) · Потребление рощи ×{2} (деревьев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>Нехватка эфира ({0}%): скорость роста {1}% · Потребление рощи ×{3} (деревьев: {2})</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>Питание эфиром ({0}%): скорость роста {1}% · Потребление рощи ×{3} (деревьев: {2})</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>достигнут лимит в {0} Деревьев Знаний на карту</TM_TreeOfKnowledge_MaxCapReached>

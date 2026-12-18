@@ -1736,6 +1736,10 @@ namespace TorannMagic.AetherFlow
             "TM_Bullet_AetherArcTurret",
             "TM_ArcaneDuct",
             "TM_AetherGrate",
+            "TM_AetherWeathervane",
+            "TM_AetherDraftBrazier",
+            "TM_GeomanticLeyTap",
+            "TM_AetherWindmill",
             // Crystals, Mortar Shells, Grenades & Non-Mage Belt
             "TM_ManaCrystal_Pure",
             "TM_ManaCrystal_Necrotic",

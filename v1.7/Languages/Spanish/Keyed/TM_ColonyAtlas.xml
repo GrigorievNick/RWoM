@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>Subrama</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>Límite de arboleda: {0}/{1} Árboles del Conocimiento activos</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>Crecimiento detenido: límite de {0} Árboles del Conocimiento alcanzado ({1} en el mapa)</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>Sin éter ({0}% &lt; 20%): crecimiento detenido · Drenaje ×{2} ({1} árboles)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Sin éter ({0}% &lt; 25%): marchitándose sin maná (sin madera) · Drenaje ×{2} ({1} árboles)</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>Éter bajo ({0}%): crecimiento {1}% · Drenaje ×{3} ({2} árboles)</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>Nutrición etérea ({0}%): crecimiento {1}% · Drenaje ×{3} ({2} árboles)</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>límite de {0} Árboles del Conocimiento por mapa alcanzado</TM_TreeOfKnowledge_MaxCapReached>

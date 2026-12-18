@@ -118,6 +118,11 @@ namespace TorannMagic.Hud
                 AddReserve($"{SafeDefLabel(TorannMagicDefOf.TM_Heater, "Heater")} ×{comp.summonedHeaters.Count}",
                     comp.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost);
             }
+            if (comp.summonedAetherBreezes != null && comp.summonedAetherBreezes.Count > 0 && TorannMagicDefOf.TM_AetherBreeze != null)
+            {
+                AddReserve($"{SafeDefLabel(TorannMagicDefOf.TM_AetherBreeze, "Aether Breeze")} ×{comp.summonedAetherBreezes.Count}",
+                    comp.summonedAetherBreezes.Count * TorannMagicDefOf.TM_AetherBreeze.upkeepEnergyCost);
+            }
             if (comp.summonedCoolers != null && comp.summonedCoolers.Count > 0 && TorannMagicDefOf.TM_Cooler != null)
             {
                 int eff = comp.MagicData?.GetSkill_Efficiency(TorannMagicDefOf.TM_Cooler)?.level ?? 0;
@@ -211,19 +216,61 @@ namespace TorannMagic.Hud
                     result.Lines.Add(new TMUpkeepLine(label, 0f, perDay));
             }
 
-            if (mana.drainUndead > 0f || mana.drainUndeadAetherCovered > 1e-6f)
+            int liveUndeadCount = 0;
+            if (comp.supportedUndead != null)
             {
-                int cnt = comp.supportedUndead?.Count ?? 0;
-                if (mana.drainUndeadAetherCovered > 1e-6f)
+                for (int u = 0; u < comp.supportedUndead.Count; u++)
                 {
-                    int aetherPct = Mathf.RoundToInt(100f * mana.drainUndeadAetherCovered / Mathf.Max(1e-6f, mana.drainUndead + mana.drainUndeadAetherCovered));
+                    if (comp.supportedUndead[u] is Pawn up && !up.Destroyed && !up.Dead)
+                        liveUndeadCount++;
+                }
+            }
+            bool undeadUpkeepEnabled = (ModOptions.Settings.Instance?.undeadUpkeepMultiplier ?? 1f) > 0f;
+            if ((liveUndeadCount > 0 && undeadUpkeepEnabled) || mana.drainUndead > 0f || mana.drainUndeadAetherCovered > 1e-6f)
+            {
+                int cnt = Mathf.Max(liveUndeadCount, comp.supportedUndead?.Count ?? 0);
+                float necroDrain = mana.drainUndead;
+                float aetherCovered = mana.drainUndeadAetherCovered;
+
+                // Right after raising the first undead (before the next 150-tick NeedInterval),
+                // estimate steady upkeep & Aether coverage immediately so the Mana breakdown never flickers in late.
+                if (necroDrain <= 1e-7f && aetherCovered <= 1e-7f && liveUndeadCount > 0 && comp.supportedUndead != null)
+                {
+                    bool aetherOn = ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow;
+                    int eff = comp.MagicData?.MagicPowerSkill_RaiseUndead?.FirstOrDefault(x => x.label == "TM_RaiseUndead_eff")?.level ?? 0;
+                    float mult = ModOptions.Settings.Instance?.undeadUpkeepMultiplier ?? 1f;
+                    float perUnit = 0.0012f * (0.15f - 0.015f * eff) * mult;
+                    for (int u = 0; u < comp.supportedUndead.Count; u++)
+                    {
+                        if (!(comp.supportedUndead[u] is Pawn up) || up.Destroyed || up.Dead) continue;
+                        float w = Mathf.Max(1f, Need_Mana.GetSingleUndeadUpkeepWeight(up));
+                        float cost = w * perUnit;
+                        var flow = (aetherOn && up.Spawned && up.Map != null) ? AetherFlow.MapComponent_AetherFlow.For(up.Map) : null;
+                        if (flow != null && flow.PreviewUndeadAmbientUpkeepCoverage(up, out _, out float covPct) && covPct > 0f)
+                        {
+                            float share = Mathf.Clamp01(covPct * 0.01f);
+                            aetherCovered += cost * share;
+                            necroDrain += cost * (1f - share);
+                        }
+                        else
+                        {
+                            necroDrain += cost;
+                        }
+                    }
+                }
+
+                if (aetherCovered > 1e-6f || (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow))
+                {
+                    float denom = necroDrain + aetherCovered;
+                    int aetherPct = denom > 1e-6f ? Mathf.RoundToInt(100f * aetherCovered / denom) : 0;
                     string lbl = $"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt}, {Tr("TM_Upkeep_AetherFed", "Aether")}: {aetherPct}%)";
-                    float perDay = -mana.drainUndead * IntervalsPerDay * DisplayScale;
+                    float perDay = -necroDrain * IntervalsPerDay * DisplayScale;
                     result.Lines.Add(new TMUpkeepLine(lbl, 0f, perDay));
                 }
                 else
                 {
-                    AddDrain($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt})", -mana.drainUndead);
+                    float perDay = -necroDrain * IntervalsPerDay * DisplayScale;
+                    result.Lines.Add(new TMUpkeepLine($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt})", 0f, perDay));
                 }
             }
             if (mana.drainMinion > 0f)

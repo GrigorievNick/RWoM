@@ -40,6 +40,8 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.AmbientManaDrain50ThresholdAirDrawCrystalImplantGolemSiphonDeathNecroAndEssenceMultipliers", AmbientManaDrain50ThresholdAirDrawCrystalImplantGolemSiphonDeathNecroAndEssenceMultipliers);
         yield return new("AetherFlow.WildManaBloomHighCapacityGrowthImpurityCrustLayeredReverseDissolutionLossyHarvestAnd20Sprites", WildManaBloomHighCapacityGrowthImpurityCrustLayeredReverseDissolutionLossyHarvestAnd20Sprites);
         yield return new("AetherFlow.PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe", PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe);
+        yield return new("AetherFlow.UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters", UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters);
+        yield return new("AetherFlow.MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill", MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -2916,6 +2918,15 @@ internal static class AetherFlowTests
         Check.Equal("(1,1)", bloomEl!.Element("size")?.Value, "TM_WildManaBloom is 1x1 cell");
         Check.Equal("TorannMagic.AetherFlow.Building_WildManaBloom", bloomEl.Element("thingClass")?.Value, "TM_WildManaBloom thingClass");
 
+        // Verify rebalanced self-growing Mana Crystal bar economy (lower MarketValue + 0.35 SellPriceFactor)
+        var crystalBaseEl = doc.Root.Elements("ThingDef").FirstOrDefault(e => e.Attribute("Name")?.Value == "TM_AetherCrystalBase");
+        Check.NotNull(crystalBaseEl, "TM_AetherCrystalBase exists");
+        Check.Equal("0.35", crystalBaseEl!.Element("statBases")?.Element("SellPriceFactor")?.Value,
+            "TM_AetherCrystalBase sets SellPriceFactor=0.35 so raw purple crystal bars are arcane fuel rather than a cash-crop exploit");
+        var wildCrystalXml = doc.Root.Elements("ThingDef").FirstOrDefault(e => e.Element("defName")?.Value == "TM_ManaCrystal_Wild");
+        Check.Equal("18", wildCrystalXml?.Element("statBases")?.Element("MarketValue")?.Value,
+            "TM_ManaCrystal_Wild MarketValue rebalanced from 52 to 18");
+
         string texDir = Path.Combine(f.Repository, "v1.7", "Textures", "Buildings", "AetherFlow", "WildManaBloom");
         for (int st = 1; st <= 5; st++)
         {
@@ -3164,6 +3175,16 @@ internal static class AetherFlowTests
             Check.Equal(true, Mathf.Abs(ventRho + totalDroppedCrystals * Building_WildManaBloom.CondensedUnitsPerCrystal - 280f) < 0.1f
                 && ventVoid > 35f && ventWild > 90f,
                 $"Lossy harvest vents ~47% ({ventRho:F1} u) of uncondensed Wild & Void energy back into air");
+
+            // 5. Post-harvest 1-day site cooldown scar prevents vented mana from instantly re-nucleating a new bloom on the same spot
+            WildManaBloomEcology.Unregister(sb.Map, bloom);
+            solver.SetDensityImmediate(idx1, 2.75f);
+            WildManaBloomEcology.RecordHarvestCooldown(sb.Map, c1);
+            Check.Equal(false, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, c1),
+                "Harvested bloom site enters 1-day exhaustion cooldown so vented mana cannot immediately re-nucleate");
+            WildManaBloomEcology.ClearHarvestCooldowns(sb.Map);
+            Check.Equal(true, WildManaBloomEcology.CanNucleateOnCell(sb.Map, solver, c1),
+                "Once post-harvest cooldown clears, site can nucleate again above 200%");
         }
         finally
         {
@@ -3284,5 +3305,527 @@ internal static class AetherFlowTests
 
         Check.Equal(true, maxOpenPlainSurge > 2.01f && maxOpenPlainSurge < 2.14f,
             $"Open plain Surge leyline crosses 200% for wild crystal growth while staying <215% Arcane Overload (got {maxOpenPlainSurge * 100f:F1}%)");
+    }
+
+    private static void UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters(RuntimeFixture f)
+    {
+        using var sb = new AetherSandbox(18, 18);
+        bool addedBasicsCat = false;
+        if (DefDatabase<StatCategoryDef>.GetNamedSilentFail("Basics") == null)
+        {
+            DefDatabase<StatCategoryDef>.Add(new StatCategoryDef { defName = "Basics", label = "basics" });
+            addedBasicsCat = true;
+        }
+        try
+        {
+            ThingDef smallSculptDef = MakeHeadlessThingDef("SculptureSmall", typeof(Building_Art), 1, 1);
+            smallSculptDef.stackLimit = 1;
+            smallSculptDef.comps.Add(new CompProperties { compClass = typeof(CompQuality) });
+            ThingDef grandSculptDef = MakeHeadlessThingDef("SculptureGrand", typeof(Building_Art), 3, 3);
+            grandSculptDef.stackLimit = 1;
+            grandSculptDef.comps.Add(new CompProperties { compClass = typeof(CompQuality) });
+
+            ThingDef manaWood = MakeHeadlessThingDef("TM_KnowledgeWood");
+            manaWood.category = ThingCategory.Item;
+            ThingDef rawMagicyte = MakeHeadlessThingDef("RawMagicyte");
+            rawMagicyte.category = ThingCategory.Item;
+            ThingDef arcalleum = MakeHeadlessThingDef("TM_Arcalleum");
+            arcalleum.category = ThingCategory.Item;
+            ThingDef plainSteel = MakeHeadlessThingDef("Steel");
+            plainSteel.category = ThingCategory.Item;
+
+            static Building_Art MakeSpawnedArt(AetherSandbox sandbox, ThingDef def, ThingDef stuff, QualityCategory qc, IntVec3 pos)
+            {
+                var art = (Building_Art)Activator.CreateInstance(typeof(Building_Art))!;
+                art.def = def;
+                art.SetStuffDirect(stuff);
+                art.InitializeComps();
+                var qComp = art.GetComp<CompQuality>();
+                Set(qComp, "qualityInt", qc);
+                art.SetPositionDirect(pos);
+                Set(art, "mapIndexOrState", (sbyte)0);
+                sandbox.Map.thingGrid.Register(art);
+                return art;
+            }
+
+            // 1. Plain steel sculpture is NOT an Aether source
+            Building_Art steelArt = MakeSpawnedArt(sb, smallSculptDef, plainSteel, QualityCategory.Normal, new IntVec3(2, 0, 2));
+            Check.Equal(false, AetherSourceUIUtility.TryDescribeSource(smallSculptDef, steelArt, plainSteel, out _),
+                "Plain Steel sculpture does not report Aether emission");
+
+            // 2. Mana-Wood Normal vs Grand Masterwork sculpture scaling + Anima Grace + Inspect deduplication + SpecialDisplayStats
+            Building_Art woodSmall = MakeSpawnedArt(sb, smallSculptDef, manaWood, QualityCategory.Normal, new IntVec3(4, 0, 2));
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(smallSculptDef, woodSmall, manaWood, out var woodSmallDesc),
+                "Wood of Knowledge sculpture reports Aether & Anima Grace source");
+            Check.Equal(true, woodSmallDesc.ShortSummary.Contains("+17%/s", StringComparison.Ordinal)
+                && woodSmallDesc.ShortSummary.Contains("+10%/s", StringComparison.Ordinal),
+                $"Small Normal Mana-Wood sculpture reports +17%/s Aether & +10%/s Anima Grace (got: {woodSmallDesc.ShortSummary})");
+
+            string inspectText = "Beauty: 50";
+            AetherSourceUIUtility.AppendInspectReadout(woodSmall, ref inspectText);
+            string afterFirstAppend = inspectText;
+            AetherSourceUIUtility.AppendInspectReadout(woodSmall, ref inspectText);
+            Check.Equal(afterFirstAppend, inspectText,
+                "AppendInspectReadout deduplicates cleanly when both ThingWithComps and Building_Art/Building_Bed postfixes run");
+
+            IEnumerable<StatDrawEntry> statEntries = Array.Empty<StatDrawEntry>();
+            AetherSource_SpecialDisplayStats_Patch.Postfix(smallSculptDef, StatRequest.For(woodSmall), ref statEntries);
+            var statList = statEntries.ToList();
+            Check.Equal(1, statList.Count, "SpecialDisplayStats adds Aether output entry for Mana-Wood sculpture");
+            Check.Equal(woodSmallDesc.ShortSummary, statList[0].ValueString, "SpecialDisplayStats matches exact ShortSummary");
+
+            // Architect build preview (no live Thing, only ThingDef + req.StuffDef!)
+            IEnumerable<StatDrawEntry> buildPreviewStats = Array.Empty<StatDrawEntry>();
+            AetherSource_SpecialDisplayStats_Patch.Postfix(grandSculptDef, StatRequest.For(grandSculptDef, arcalleum), ref buildPreviewStats);
+            var previewList = buildPreviewStats.ToList();
+            Check.Equal(1, previewList.Count, "Architect build preview for Grand Arcalleum Sculpture shows Aether output");
+            Check.Equal(true, previewList[0].ValueString.Contains("+125%/s", StringComparison.Ordinal),
+                $"Grand Normal Arcalleum build preview shows +125%/s Pure Aether (got: {previewList[0].ValueString})");
+
+            // Packaged MinifiedThing unwraps InnerThing so uninstalled sculptures show their exact Aether output!
+            ThingDef minifiedDef = MakeHeadlessThingDef("MinifiedThing", typeof(MinifiedThing), 1, 1);
+            minifiedDef.stackLimit = 1;
+            var minified = (MinifiedThing)RuntimeHelpers.GetUninitializedObject(typeof(MinifiedThing));
+            minified.def = minifiedDef;
+            var innerOwner = new ThingOwner<Thing>(minified, oneStackOnly: true);
+            Set(innerOwner, "innerList", new List<Thing> { woodSmall });
+            Set(minified, "innerContainer", innerOwner);
+            minified.SetPositionDirect(new IntVec3(5, 0, 2));
+            Set(minified, "mapIndexOrState", (sbyte)0);
+            Check.NotNull(minified.InnerThing, "MinifiedThing holds packaged Mana-Wood sculpture");
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(minifiedDef, minified, null, out var minifiedDesc)
+                && minifiedDesc.ShortSummary == woodSmallDesc.ShortSummary,
+                "MinifiedThing unwraps packaged Mana-Wood sculpture and displays its exact Aether & Anima Grace rate");
+
+            // 3. Natural Flora, Veins, Trees of Knowledge, Blooms, Corpses, Anomaly Void Structures, Materials & Crystals
+            foreach (string animaPlantName in new[] { "Plant_TreeAnima", "TM_Plant_Pomanasyrrium" })
+            {
+                ThingDef pDef = MakeHeadlessThingDef(animaPlantName, typeof(Plant), 1, 1);
+                Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(pDef, null, null, out var pDesc)
+                    && pDesc.ShortSummary.Contains("+34%/s", StringComparison.Ordinal)
+                    && pDesc.ShortSummary.Contains("+26%/s", StringComparison.Ordinal),
+                    $"{animaPlantName} reports +34%/s Aether (up to 175%) and +26%/s Anima Grace");
+            }
+
+            ThingDef veinDef = MakeHeadlessThingDef("TM_MineableMagicyte", typeof(Building), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(veinDef, null, null, out var veinDesc)
+                && veinDesc.ShortSummary.Contains("+16%/s", StringComparison.Ordinal)
+                && veinDesc.ShortSummary.Contains("72%", StringComparison.Ordinal),
+                $"TM_MineableMagicyte reports +16%/s Pure Aether & 72% permeability (got: {veinDesc.ShortSummary})");
+
+            ThingDef treeDef = MakeHeadlessThingDef("TM_TreeOfKnowledge", typeof(TorannMagic.ColonyAtlas.Plant_TreeOfKnowledge), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(treeDef, null, null, out var treeDesc)
+                && treeDesc.ShortSummary.Contains("-30%/s", StringComparison.Ordinal),
+                $"TM_TreeOfKnowledge reports -30%/s ambient Aether siphon (got: {treeDesc.ShortSummary})");
+
+            ThingDef bloomDef = MakeHeadlessThingDef("TM_WildManaBloom", typeof(Building_WildManaBloom), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(bloomDef, null, null, out var bloomDesc)
+                && bloomDesc.ShortSummary.Contains(">200%", StringComparison.Ordinal)
+                && bloomDesc.ShortSummary.Contains("<50%", StringComparison.Ordinal),
+                $"TM_WildManaBloom reports >200% / <50% stabilizer thresholds (got: {bloomDesc.ShortSummary})");
+
+            // Corpse: Fresh emits nothing; Rotting emits +19%/s Necrotic Miasma
+            ThingDef corpseDef = MakeHeadlessThingDef("Corpse_Human", typeof(Corpse), 1, 1);
+            corpseDef.category = ThingCategory.Item;
+            corpseDef.comps.Add(new CompProperties_Rottable { daysToRotStart = 1f, daysToDessicated = 5f });
+
+            var freshCorpse = (Corpse)RuntimeHelpers.GetUninitializedObject(typeof(Corpse));
+            freshCorpse.def = corpseDef;
+            freshCorpse.InitializeComps();
+            Check.Equal(false, AetherSourceUIUtility.TryDescribeSource(corpseDef, freshCorpse, null, out _),
+                "Fresh corpse emits no Necrotic Miasma");
+
+            var rotCorpse = (Corpse)RuntimeHelpers.GetUninitializedObject(typeof(Corpse));
+            rotCorpse.def = corpseDef;
+            rotCorpse.InitializeComps();
+            var rotComp = rotCorpse.GetComp<CompRottable>();
+            Set(rotComp, "rotProgressInt", 80000f); // RotStage.Rotting (> 60,000 ticks)
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(corpseDef, rotCorpse, null, out var rotDesc)
+                && rotDesc.ShortSummary.Contains("+19%/s", StringComparison.Ordinal),
+                $"Rotting corpse reports +19%/s Necrotic Miasma emission (got: {rotDesc.ShortSummary})");
+
+            // Anomaly Void Monolith & Demon Portal
+            foreach (string voidDefName in new[] { "VoidMonolith", "TM_DemonPortal" })
+            {
+                ThingDef vDef = MakeHeadlessThingDef(voidDefName, typeof(Building), 2, 2);
+                Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(vDef, null, null, out var vDesc)
+                    && vDesc.ShortSummary.Contains("+22%/s", StringComparison.Ordinal),
+                    $"{voidDefName} reports +22%/s Void Haze core emission (got: {vDesc.ShortSummary})");
+            }
+
+            // Raw Magical Materials & Condensed Mana Crystals
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(manaWood, null, null, out var matDesc)
+                && matDesc.IsMaterialPotentialOnly
+                && matDesc.ShortSummary.Contains("72%", StringComparison.Ordinal),
+                $"Raw TM_KnowledgeWood reports potential art emission & 72% wall permeability (got: {matDesc.ShortSummary})");
+
+            ThingDef wildCrystalDef = MakeHeadlessThingDef("TM_ManaCrystal_Wild", typeof(ThingWithComps), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(wildCrystalDef, null, null, out var crDesc)
+                && crDesc.IsMaterialPotentialOnly
+                && crDesc.ShortSummary.Contains("+400%", StringComparison.Ordinal),
+                $"TM_ManaCrystal_Wild reports 100 u payload & +400% Crucible bonus + exhaust (got: {crDesc.ShortSummary})");
+
+            // Turning enableAetherFlow OFF cleanly suppresses all UI source readouts
+            Settings.Instance!.enableAetherFlow = false;
+            Check.Equal(false, AetherSourceUIUtility.TryDescribeSource(smallSculptDef, woodSmall, manaWood, out _),
+                "Disabling enableAetherFlow suppresses AetherSourceUIUtility readouts completely");
+            Settings.Instance.enableAetherFlow = true;
+        }
+        finally
+        {
+            if (addedBasicsCat)
+                DefDatabase<StatCategoryDef>.Clear();
+        }
+    }
+
+    private static void MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill(RuntimeFixture f)
+    {
+        // 1. Verify XML definitions, MapMeshAndRealTime drawerType, 22 new PNG textures, Toggle Registry & 8-Language Parity
+        string aetherDefsPath = Path.Combine(f.Repository, "v1.7", "Defs", "AetherFlow", "TM_AetherFlow_Defs.xml");
+        XDocument aetherDoc = XDocument.Load(aetherDefsPath);
+        string[] newMedievalBuildings = ["TM_AetherWeathervane", "TM_AetherDraftBrazier", "TM_GeomanticLeyTap", "TM_AetherWindmill"];
+        foreach (string bName in newMedievalBuildings)
+        {
+            XElement el = Check.NotNull(
+                aetherDoc.Root!.Elements("ThingDef").FirstOrDefault(e => e.Element("defName")?.Value == bName),
+                $"TM_AetherFlow_Defs.xml defines {bName}");
+            Check.Equal("MapMeshAndRealTime", el.Element("drawerType")?.Value,
+                $"{bName} uses MapMeshAndRealTime so PostDraw renders live 60-FPS animations");
+            Check.Equal(true, AetherFlowToggleUtility.IsAetherFlowDef(MakeHeadlessThingDef(bName)),
+                $"AetherFlowToggleUtility recognizes {bName} for clean master-toggle hiding");
+        }
+
+        XDocument sumDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7", "Defs", "ThingDefs", "Buildings_Summonable.xml"));
+        XElement breezeNodeXml = Check.NotNull(
+            sumDoc.Root!.Elements("ThingDef").FirstOrDefault(e => e.Element("defName")?.Value == "TM_AetherBreezeNode"),
+            "Buildings_Summonable.xml defines TM_AetherBreezeNode");
+        Check.Equal("MapMeshAndRealTime", breezeNodeXml.Element("drawerType")?.Value,
+            "TM_AetherBreezeNode uses MapMeshAndRealTime for swirling vortex shader");
+
+        XDocument standaloneDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7", "Defs", "AbilityDefs", "Abilities_TMagic_Standalone.xml"));
+        Check.NotNull(standaloneDoc.Root!.Elements("TorannMagic.TMAbilityDef").FirstOrDefault(e => e.Element("defName")?.Value == "TM_AetherBreeze"),
+            "Abilities_TMagic_Standalone.xml defines TM_AetherBreeze");
+        Check.NotNull(standaloneDoc.Root.Elements("TorannMagic.TMAbilityDef").FirstOrDefault(e => e.Element("defName")?.Value == "TM_DismissAetherBreeze"),
+            "Abilities_TMagic_Standalone.xml defines TM_DismissAetherBreeze");
+
+        XDocument learnDoc = XDocument.Load(Path.Combine(f.Repository, "v1.7", "Defs", "ThingDefs", "LearnAbility_Item.xml"));
+        Check.NotNull(learnDoc.Root!.Elements("ThingDef").FirstOrDefault(e => e.Element("defName")?.Value == "SpellOf_AetherBreeze"),
+            "LearnAbility_Item.xml defines SpellOf_AetherBreeze");
+
+        string texRoot = Path.Combine(f.Repository, "v1.7", "Textures");
+        string[] medievalPngs =
+        [
+            Path.Combine("Buildings", "AetherFlow", "AetherWeathervane_Base.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWeathervane_Base_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWeathervane_Crystal.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWeathervane_CrystalGlow.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWeathervane_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_south.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_south_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_north.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_north_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_east.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_east_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_west.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_west_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherDraftBrazier_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBrazier_FlameGlow.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBreezeNode.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherBreeze_SwirlGlow.png"),
+            Path.Combine("Buildings", "AetherFlow", "GeomanticLeyTap.png"),
+            Path.Combine("Buildings", "AetherFlow", "GeomanticLeyTap_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "GeomanticLeyTap_MenuIcon.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWindmill_Base.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWindmill_Base_m.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWindmill_Rotor.png"),
+            Path.Combine("Buildings", "AetherFlow", "AetherWindmill_MenuIcon.png"),
+            Path.Combine("UI", "tm_aetherbreeze.png"),
+            Path.Combine("UI", "dismissaetherbreeze.png"),
+        ];
+        foreach (string rel in medievalPngs)
+        {
+            string full = Path.Combine(texRoot, rel);
+            Check.Equal(true, File.Exists(full), "Medieval Aether PNG exists: " + rel);
+            byte[] b = File.ReadAllBytes(full);
+            Check.Equal(true, b.Length > 150 && b[0] == 0x89 && b[1] == 0x50, "Valid PNG header: " + rel);
+        }
+
+        // Verify 7 non-English DefInjected translations cover all new ThingDefs and TMAbilityDefs
+        string langRoot = Path.Combine(f.Repository, "v1.7", "Languages");
+        foreach (string lang in new[] { "Russian", "Ukrainian", "Spanish", "Portuguese", "PortugueseBrazilian", "ChineseSimplified", "Japanese" })
+        {
+            XDocument tdInj = XDocument.Load(Path.Combine(langRoot, lang, "DefInjected", "ThingDef", "TM_AetherFlow_Defs.xml"));
+            foreach (string dn in new[] { "TM_AetherWeathervane", "TM_AetherDraftBrazier", "TM_GeomanticLeyTap", "TM_AetherWindmill", "TM_AetherBreezeNode", "SpellOf_AetherBreeze" })
+            {
+                Check.NotNull(tdInj.Root!.Element(dn + ".label"), $"{lang} translates {dn}.label");
+                Check.NotNull(tdInj.Root.Element(dn + ".description"), $"{lang} translates {dn}.description");
+            }
+            XDocument abInj = XDocument.Load(Path.Combine(langRoot, lang, "DefInjected", "TorannMagic.TMAbilityDef", "TM_AetherFlow_Defs.xml"));
+            Check.NotNull(abInj.Root!.Element("TM_AetherBreeze.label"), $"{lang} translates TM_AetherBreeze.label");
+            Check.NotNull(abInj.Root.Element("TM_DismissAetherBreeze.label"), $"{lang} translates TM_DismissAetherBreeze.label");
+        }
+
+        // ==================== Runtime Physics Verification in 28x24 Cave Sandbox ====================
+        using var sb = new AetherSandbox(28, 24);
+        sb.Flow.Solver.EnableNaturalStreamFilaments = false;
+
+        // 2. Test 1.4 Aether Weathervane: Compass Bearing Angle + Essence Color Tinting + Inspect Readout
+        ThingDef wvDef = MakeHeadlessThingDef("TM_AetherWeathervane", typeof(Building), 1, 1);
+        var wvComp = new CompAetherWeathervane { props = new CompProperties_AetherWeathervane() };
+        Building wvBldg = SpawnSandboxBuilding(sb, wvDef, new IntVec3(3, 0, 3), [wvComp]);
+
+        Check.Equal(true, Mathf.Abs(wvComp.ComputeTargetAngleDeg(new LocalAetherCellSample { Density = 1f, VelocityX = 0f, VelocityZ = 0.25f }, 0f) - 0f) < 0.5f,
+            "Weathervane points 0° for North (+Z) Aether current");
+        Check.Equal(true, Mathf.Abs(wvComp.ComputeTargetAngleDeg(new LocalAetherCellSample { Density = 1f, VelocityX = 0.25f, VelocityZ = 0f }, 0f) - 90f) < 0.5f,
+            "Weathervane points 90° for East (+X) Aether current");
+        Check.Equal(true, Mathf.Abs(wvComp.ComputeTargetAngleDeg(new LocalAetherCellSample { Density = 1f, VelocityX = 0f, VelocityZ = -0.25f }, 0f) - 180f) < 0.5f,
+            "Weathervane points 180° for South (-Z) Aether current");
+        Check.Equal(true, Mathf.Abs(wvComp.ComputeTargetAngleDeg(new LocalAetherCellSample { Density = 1f, VelocityX = -0.25f, VelocityZ = 0f }, 0f) - 270f) < 0.5f,
+            "Weathervane points 270° for West (-X) Aether current");
+
+        _ = CompAetherWeathervane.EvaluateWeathervaneEssenceColor(new LocalAetherCellSample { Density = 0.10f }, out float vacGlow, out int vacDom);
+        Check.Equal(-1, vacDom, "Vacuum sample has no dominant impurity");
+        Check.Equal(true, vacGlow < 0.30f, "Vacuum sample dims crystal glow");
+
+        Color voidCol = CompAetherWeathervane.EvaluateWeathervaneEssenceColor(
+            new LocalAetherCellSample { Density = 1.0f, Impurity3 = 0.65f }, out _, out int voidDom);
+        Check.Equal(TMAetherImpurityRegistry.SlotVoidHaze, voidDom, "Void Haze switches Weathervane crystal to slot 3");
+        Check.Equal(true, voidCol.r > 0.90f && voidCol.g < 0.35f, "Void Haze tints Weathervane crystal deep crimson");
+
+        int wvIdx = sb.Flow.Solver.CellToIndex(3, 3);
+        sb.Flow.Solver.SetDensityImmediate(wvIdx, 1.25f);
+        sb.Flow.Solver.AddVelocityImmediate(wvIdx, 0.20f, 0f);
+        sb.Flow.Solver.AddImpurityImmediate(wvIdx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.55f);
+        wvComp.SyncImmediateForTest();
+        string? wvInspect = wvComp.CompInspectStringExtra();
+        Check.Equal(true, !string.IsNullOrEmpty(wvInspect) && wvInspect!.Contains("125%", StringComparison.Ordinal) && wvInspect.Contains("(E)", StringComparison.Ordinal),
+            $"Weathervane Inspect reports local density & East compass bearing (got: {wvInspect})");
+
+        // 3. Test 2.3 Directional Aether Draft Brazier: 5-Tile Tunnel Draft + Blocking Wall Occlusion + Mana-Wood Anima Grace
+        var roofArr = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(sb.Map.roofGrid)!;
+        var thickMountainRoof = new RoofDef { defName = "RoofRockThick", isThickRoof = true };
+        var thinRoof = new RoofDef { defName = "RoofConstructed", isThickRoof = false };
+
+        // Carve a sealed subterranean 1-tile-wide East-West tunnel at z=8 from x=4..12 with a 0% Blocking Wall at x=9
+        ThingDef blockWallDef = MakeHeadlessThingDef("TM_AetherBlockingWall", typeof(Building), 1, 1);
+        blockWallDef.passability = Traversability.Impassable;
+        blockWallDef.fillPercent = 1f;
+        for (int x = 3; x <= 13; x++)
+        {
+            for (int z = 7; z <= 9; z++)
+            {
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = thickMountainRoof;
+                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(x, z), 0.60f);
+                if (z == 7 || z == 9 || x == 3 || x == 13 || (x == 9 && z == 8))
+                    SpawnSandboxBuilding(sb, blockWallDef, new IntVec3(x, 0, z));
+            }
+        }
+        sb.Flow.MarkFullTopologyDirty();
+
+        ThingDef brzDef = MakeHeadlessThingDef("TM_AetherDraftBrazier", typeof(Building), 1, 1);
+        var brzComp = new CompAetherDraftBrazier
+        {
+            props = new CompProperties_AetherDraftBrazier { draftCorridorLength = 5, draftVelocityPerStep = 0.22f }
+        };
+        Building brzBldg = SpawnSandboxBuilding(sb, brzDef, new IntVec3(4, 0, 8), [brzComp]);
+        brzBldg.Rotation = Rot4.East;
+
+        Check.Equal(false, brzComp.IsLit, "Unfueled Draft Brazier starts unlit");
+        brzComp.LoadFuelForTesting(20f, isManaWood: true);
+        Check.Equal(true, brzComp.IsLit && brzComp.BurningManaWood, "Draft Brazier lights with Wood of Knowledge fuel");
+
+        for (int s = 0; s < 25; s++)
+            sb.Flow.StepNowSynchronously(1);
+
+        LocalAetherCellSample tunnelMid = sb.Flow.SampleCell(new IntVec3(6, 0, 8));
+        LocalAetherCellSample behindWall = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
+        Check.Equal(true, tunnelMid.Density > 0.72f && tunnelMid.VelocityX > 0.08f,
+            $"Lit Draft Brazier enriches & propels Eastward Aether draft down mountain tunnel (rho={tunnelMid.Density:F3}, vx={tunnelMid.VelocityX:F3})");
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(4, 0, 8)).Impurity2 > 0.02f,
+            "Draft Brazier fueled with Wood of Knowledge infuses Anima Grace");
+        Check.Equal(true, Mathf.Abs(behindWall.VelocityX) < 0.005f,
+            $"Draft Brazier stream stops cleanly at 0% Blocking Wall (behind wall vx={behindWall.VelocityX:F4})");
+
+        // 4. Test 3.4 Aether Breeze Cantrip Node + Upkeep Reservation + Rotation + Scribe Cleanup
+        ThingDef breezeDef = MakeHeadlessThingDef("TM_AetherBreezeNode", typeof(Building_TMAetherBreeze), 1, 1);
+        var breezeNode = (Building_TMAetherBreeze)SpawnSandboxBuilding(sb, breezeDef, new IntVec3(5, 0, 14));
+        breezeNode.FlowRotation = Rot4.East;
+        for (int x = 4; x <= 12; x++)
+            sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(x, 14), 0.45f);
+
+        for (int s = 0; s < 16; s++)
+            sb.Flow.StepNowSynchronously(1);
+
+        LocalAetherCellSample breezeDownstream = sb.Flow.SampleCell(new IntVec3(8, 0, 14));
+        Check.Equal(true, breezeDownstream.VelocityX > 0.10f,
+            $"Aether Breeze cantrip node drives directional Eastward flow across 6 tiles (vx={breezeDownstream.VelocityX:F3})");
+        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(5, 0, 14)).Density > 0.50f,
+            "Aether Breeze cantrip stabilizes depleted <100% air pocket");
+
+        // Verify mage upkeep reservation & TMUpkeepBreakdown integration
+        var oldBreezeAbil = TorannMagicDefOf.TM_AetherBreeze;
+        var oldManaDef = TorannMagicDefOf.TM_Mana;
+        try
+        {
+            var headlessBreezeAbil = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            headlessBreezeAbil.defName = "TM_AetherBreeze";
+            headlessBreezeAbil.label = "Aether breeze";
+            headlessBreezeAbil.upkeepEnergyCost = 0.15f;
+            TorannMagicDefOf.TM_AetherBreeze = headlessBreezeAbil;
+            TorannMagicDefOf.TM_Mana ??= new NeedDef { defName = "TM_Mana", needClass = typeof(Need_Mana) };
+            var mageTuple = PawnWithComps(true, false);
+            var manaNeed = new Need_Mana(mageTuple.pawn) { def = TorannMagicDefOf.TM_Mana };
+            Set(manaNeed, "curLevelInt", 1.0f);
+            mageTuple.pawn.needs ??= (Pawn_NeedsTracker)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_NeedsTracker));
+            Set(mageTuple.pawn.needs, "pawn", mageTuple.pawn);
+            Set(mageTuple.pawn.needs, "needs", new List<Need> { manaNeed });
+            mageTuple.magic.summonedAetherBreezes = [breezeNode];
+
+            var breakdown = TorannMagic.Hud.TMUpkeepBreakdown.BuildMana(mageTuple.pawn);
+            Check.Equal(true, breakdown.Lines.Any(e => Mathf.Abs(e.ReservedMaxPoints - 15f) < 0.1f),
+                "Sustained Aether Breeze reserves 15 MP (0.15) max mana in TMUpkeepBreakdown");
+        }
+        finally
+        {
+            TorannMagicDefOf.TM_AetherBreeze = oldBreezeAbil;
+            TorannMagicDefOf.TM_Mana = oldManaDef;
+        }
+
+        // 5. Test 4.1 Mountain's Heart (TM_GeomanticLeyTap): Overhead Mountain Requirement, 16-Tile Spacing & Subterranean Generation
+        ThingDef tapDef = MakeHeadlessThingDef("TM_GeomanticLeyTap", typeof(Building), 2, 2);
+        tapDef.comps.Add(new CompProperties_GeomanticLeyTap { minTapSpacing = 16.0f });
+        var tapPlaceWorker = new PlaceWorker_GeomanticLeyTap();
+
+        // Surface / thin roof cell (18, 4) -> REJECTED!
+        for (int z = 3; z <= 6; z++)
+            for (int x = 17; x <= 20; x++)
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = thinRoof;
+        Check.Equal(false, tapPlaceWorker.AllowsPlacing(tapDef, new IntVec3(18, 0, 4), Rot4.North, sb.Map).Accepted,
+            "PlaceWorker_GeomanticLeyTap rejects thin constructed roof / surface placement");
+
+        // Carve subterranean cave hall (15..25, 13..21) under Overhead Mountain (isThickRoof = true)
+        for (int z = 13; z <= 21; z++)
+        {
+            for (int x = 15; x <= 25; x++)
+            {
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = thickMountainRoof;
+                sb.Flow.Solver.SetDensityImmediate(sb.Flow.Solver.CellToIndex(x, z), 0.52f);
+            }
+        }
+        Check.Equal(true, tapPlaceWorker.AllowsPlacing(tapDef, new IntVec3(19, 0, 17), Rot4.North, sb.Map).Accepted,
+            "PlaceWorker_GeomanticLeyTap accepts 2x2 footprint completely under Overhead Mountain");
+
+        var tapComp = new CompGeomanticLeyTap { props = new CompProperties_GeomanticLeyTap { minTapSpacing = 16.0f } };
+        Building tapBldg = SpawnSandboxBuilding(sb, tapDef, new IntVec3(19, 0, 17), [tapComp]);
+        sb.Map.listerThings.Add(tapBldg);
+
+        // Second tap 6 tiles away under thick roof -> REJECTED (< 16 tiles)!
+        Check.Equal(false, tapPlaceWorker.AllowsPlacing(tapDef, new IntVec3(22, 0, 17), Rot4.North, sb.Map).Accepted,
+            "PlaceWorker_GeomanticLeyTap enforces 16-tile minimum spacing between Mountain's Heart wells");
+        // Second tap 17 tiles away under thick roof at (4, 8) -> expand thick roof to 2x2 (4..5, 8..9) and verify ACCEPTED!
+        for (int z = 8; z <= 9; z++)
+            for (int x = 4; x <= 5; x++)
+                roofArr[sb.Map.cellIndices.CellToIndex(x, z)] = thickMountainRoof;
+        Check.Equal(true, tapPlaceWorker.AllowsPlacing(tapDef, new IntVec3(4, 0, 8), Rot4.North, sb.Map).Accepted,
+            "PlaceWorker_GeomanticLeyTap allows second Mountain's Heart well >= 16 tiles away");
+
+        Check.Equal(true, tapComp.IsActive, "Subterranean Mountain's Heart ley-tap is active");
+        for (int s = 0; s < 56; s++)
+            sb.Flow.StepNowSynchronously(1);
+
+        LocalAetherCellSample tapCore = sb.Flow.SampleCell(new IntVec3(19, 0, 17));
+        LocalAetherCellSample tapEastRing = sb.Flow.SampleCell(new IntVec3(21, 0, 17));
+        Check.Equal(true, tapCore.Density > 1.00f && tapCore.Density <= 1.36f,
+            $"Mountain's Heart replenishes subterranean cave from 52% up above 100% toward 135% Pure Aether (got {tapCore.Density * 100f:F1}%)");
+        Check.Equal(true, tapEastRing.VelocityX > 0.04f,
+            $"Mountain's Heart pulses outward radial circulation into surrounding cave hall (east vx={tapEastRing.VelocityX:F3})");
+
+        // 6. Test 5.1 Aether Carousel Windmill: Becalmed vs Spinning Rotor + Up to +35% Workbench Speed + Non-Stacking + Crucible Yield
+        StatDef workStat = StatDefOf.WorkTableWorkSpeedFactor ?? new StatDef { defName = "WorkTableWorkSpeedFactor", defaultBaseValue = 1f };
+        var oldWorkStat = StatDefOf.WorkTableWorkSpeedFactor;
+        StatDefOf.WorkTableWorkSpeedFactor = workStat;
+        try
+        {
+            StatPart_AetherWindmill.EnsureRegistered();
+            var wmStatPart = workStat.parts.OfType<StatPart_AetherWindmill>().Single();
+
+            ThingDef wmDef = MakeHeadlessThingDef("TM_AetherWindmill", typeof(Building), 2, 2);
+            var wmProps = new CompProperties_AetherWindmill { effectRadius = 4.9f, maxWorkbenchSpeedOffset = 0.35f, rotorDrawSize = 2.04f };
+            var wmComp = new CompAetherWindmill { props = wmProps };
+            IntVec3 wmPos = new(10, 0, 19);
+
+            // Make area around (10, 19) completely stagnant (0 c/s, 100% density)
+            for (int z = 17; z <= 22; z++)
+            {
+                for (int x = 8; x <= 14; x++)
+                {
+                    int idx = sb.Flow.Solver.CellToIndex(x, z);
+                    sb.Flow.Solver.SetDensityImmediate(idx, 1.00f);
+                    sb.Flow.Solver.ReadVelX[idx] = 0f;
+                    sb.Flow.Solver.ReadVelZ[idx] = 0f;
+                }
+            }
+
+            SpawnSandboxBuilding(sb, wmDef, wmPos, [wmComp]);
+            ThingDef benchDef = MakeHeadlessThingDef("TableSculpting_Test", typeof(Building_WorkTable), 2, 1);
+            benchDef.thingClass = typeof(Building_WorkTable);
+            Building bench = SpawnSandboxBuilding(sb, benchDef, new IntVec3(12, 0, 19));
+
+            wmComp.AdvanceRotorForTest(1.0f);
+            Check.Equal(0f, wmComp.RotorAngleDeg, "Becalmed Aether Windmill rotor stays stationary in 0 c/s stagnant air");
+            Check.Equal(0f, wmComp.CurrentWorkSpeedOffset, "Becalmed Aether Windmill grants 0% workbench bonus");
+
+            float valBecalmed = 1.0f;
+            wmStatPart.TransformValue(StatRequest.For(bench), ref valBecalmed);
+            Check.Equal(1.0f, valBecalmed, "StatPart_AetherWindmill adds +0% when windmill is becalmed");
+
+            // Now drive a brisk Eastward Aether stream across the Windmill!
+            for (int z = 18; z <= 21; z++)
+            {
+                for (int x = 9; x <= 12; x++)
+                {
+                    int idx = sb.Flow.Solver.CellToIndex(x, z);
+                    sb.Flow.Solver.SetDensityImmediate(idx, 1.15f);
+                    sb.Flow.Solver.AddVelocityImmediate(idx, 0.28f, 0f);
+                }
+            }
+            wmComp.AdvanceRotorForTest(0.5f);
+            Check.Equal(true, wmComp.RotorAngleDeg > 20f,
+                $"Spinning Aether Windmill advances 90° top-down rotor angle in moving Aether current (angle={wmComp.RotorAngleDeg:F1}°)");
+            Check.Equal(true, Mathf.Abs(wmComp.CurrentWorkSpeedOffset - 0.35f) < 0.02f,
+                $"Full Aether stream drives Windmill to +35% workbench speed bonus (got +{wmComp.CurrentWorkSpeedOffset * 100f:F1}%)");
+
+            // Second Windmill right next to the same bench MUST NOT stack past +35%!
+            var wmComp2 = new CompAetherWindmill { props = wmProps };
+            SpawnSandboxBuilding(sb, wmDef, new IntVec3(10, 0, 17), [wmComp2]);
+            for (int z = 16; z <= 18; z++)
+                for (int x = 9; x <= 12; x++)
+                    sb.Flow.Solver.AddVelocityImmediate(sb.Flow.Solver.CellToIndex(x, z), 0.28f, 0f);
+            wmComp2.RefreshSampleNow();
+
+            float valSpinning = 1.0f;
+            wmStatPart.TransformValue(StatRequest.For(bench), ref valSpinning);
+            Check.Equal(true, valSpinning > 1.33f && valSpinning <= 1.351f,
+                $"Multiple Aether Windmills do not stack beyond +35% workbench speed (got {valSpinning:F3}x)");
+
+            // Place an active crystal-burning Mana Crucible next to the bench -> Windmill yields cleanly so bonuses don't double-dip!
+            ThingDef crucDef = MakeHeadlessThingDef("TM_ManaCrucible", typeof(Building), 1, 1);
+            var crucRefuel = new CompRefuelable { props = new CompProperties_Refuelable { fuelCapacity = 5.0f } };
+            var crucComp = new CompManaCrucible
+            {
+                props = new CompProperties_ManaCrucible { effectRadius = 6.0f }
+            };
+            SpawnSandboxBuilding(sb, crucDef, new IntVec3(13, 0, 19), [crucRefuel, crucComp]);
+            crucComp.LoadCrystalsDirect(AetherCrucibleFuelMode.Pure, 1.0f);
+
+            float valWithCrucible = 1.0f;
+            wmStatPart.TransformValue(StatRequest.For(bench), ref valWithCrucible);
+            Check.Equal(1.0f, valWithCrucible,
+                "StatPart_AetherWindmill yields cleanly when an active Mana Crucible already accelerates the workbench");
+        }
+        finally
+        {
+            StatDefOf.WorkTableWorkSpeedFactor = oldWorkStat;
+        }
     }
 }

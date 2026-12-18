@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>Підгілка</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>Ліміт гаю: {0}/{1} активних Дерев Знань</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>Ріст зупинено: досягнуто ліміту в {0} Дерев Знань (на мапі: {1})</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>Ефірне голодування ({0}% &lt; 20%): ріст зупинено · Споживання гаю ×{2} (дерев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Ефірне голодування ({0}% &lt; 25%): в’яне без мани (немає деревини) · Споживання гаю ×{2} (дерев: {1})</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>Брак ефіру ({0}%): швидкість росту {1}% · Споживання гаю ×{3} (дерев: {2})</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>Живлення ефіром ({0}%): швидкість росту {1}% · Споживання гаю ×{3} (дерев: {2})</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>досягнуто ліміту в {0} Дерев Знань на мапу</TM_TreeOfKnowledge_MaxCapReached>

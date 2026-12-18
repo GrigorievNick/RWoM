@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AetherBreeze.label>Brisa etérea</TM_AetherBreeze.label>
+  <TM_AetherBreeze.description>Conjura no piso um nó rúnico de circulação de Éter que sopra correntes de mana na direção escolhida por 6 células e estabiliza bolsões esgotados. Ideal para ventilar túneis subterrâneos ou girar Moinhos de Éter sem eletricidade. Reduz a mana máxima em 15 enquanto sustentado.</TM_AetherBreeze.description>
+  <TM_DismissAetherBreeze.label>Dissipar Brisa Etérea</TM_DismissAetherBreeze.label>
+  <TM_DismissAetherBreeze.description>Dissipa um nó sustentado de Brisa Etérea e libera a mana reservada.</TM_DismissAetherBreeze.description>
+</LanguageData>

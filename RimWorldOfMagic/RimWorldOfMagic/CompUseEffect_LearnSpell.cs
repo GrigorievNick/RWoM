@@ -467,6 +467,14 @@ namespace TorannMagic
                             comp.InitializeSpell();
                             this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
                         }
+                        else if (parent.def.defName == "SpellOf_AetherBreeze" && comp.spell_AetherBreeze == false)
+                        {
+                            comp.spell_AetherBreeze = true;
+                            var mpBreeze = comp.MagicData.ReturnMatchingMagicPower(TorannMagicDefOf.TM_AetherBreeze);
+                            if (mpBreeze != null) mpBreeze.learned = true;
+                            comp.InitializeSpell();
+                            this.parent.SplitOff(1).Destroy(DestroyMode.Vanish);
+                        }
                         else if (parent.def.defName == "SpellOf_PowerNode" && comp.spell_PowerNode == false)
                         {
                             comp.spell_PowerNode = true;

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>із магіциту</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>рунний манапровід</TM_ArcaneDuct.label>
@@ -72,4 +72,17 @@
   <TM_AetherFilteringDoor.description>Шлюзові двері з вугільно-магіцитовими стільниковими касетами. Вільно пропускають чисту ману всередину бази, але на 100% затримують домішки та міазми.</TM_AetherFilteringDoor.description>
   <TM_WildManaBloom.label>кристалічна квітка дикої мани</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>Природний кристальний лотос-друза, що виростає на будь-якій поверхні, коли локальна концентрація ефіру перевищує 200%. Акумулює величезний запас мани (до 300 од.), зв'язуючи домішки у зовнішніх пелюстках навколо ядра дикого ефіру. При падінні фону нижче 50% квітка розчиняється у зворотному порядку для стабілізації поля: спершу випаровується неприємна зовнішня кірка, а наприкінці — дике ядро. Можна зібрати вручну з втратою ~45% заряду.</TM_WildManaBloom.description>
+  <TM_AetherWeathervane.label>ефірний флюгер-компас</TM_AetherWeathervane.label>
+  <TM_AetherWeathervane.description>Різьблений рунний постамент із вільно обертовим кристалом-компасом, налаштованим на потоки мани. Не потребує електрики. Кристал плавно повертається за вектором течії ефіру, змінює колір і сяйво залежно від домішок та показує 12-годинний барометричний тренд тиску у вашому поселенні.</TM_AetherWeathervane.description>
+  <TM_AetherDraftBrazier.label>спрямована ефірна жаровня</TM_AetherDraftBrazier.label>
+  <TM_AetherDraftBrazier.description>Кована жаровня на тринозі з вигнутим вітровідбивним кожухом. Працює на сирому магіциті або деревині Пізнання без електрики. Освітлює й зігріває підземні коридори, випромінюючи +4.0%/с чистого ефіру (до 115%) та женучи потік тяги на 5 клітинок уздовж тунелів.</TM_AetherDraftBrazier.description>
+  <TM_GeomanticLeyTap.label>колодязь «Серце гори»</TM_GeomanticLeyTap.label>
+  <TM_GeomanticLeyTap.description>Ступінчастий кам'яний колодязь над підземною геомантичною тріщиною під товстою гірською покрівлею (або на підземних поверхах). Не потребує електрики чи палива. Безперервно підіймає +18%/с чистого земного ефіру до 135% і створює радіальну циркуляцію. Мінімум 16 клітинок між колодязями.</TM_GeomanticLeyTap.description>
+  <TM_AetherWindmill.label>ефірний карусельний вітряк</TM_AetherWindmill.label>
+  <TM_AetherWindmill.description>Середньовічний вертикальний ефірний ротор із чотирма вітрилами-ковшами навколо магіцитового веретена. Не потребує електрики: ловить течії ефіру від вітру, ефірних жаровень, «Ефірного бризу» чи «Серця гори», прискорюючи сусідні верстаки в радіусі 4.9 клітинок до +35%.</TM_AetherWindmill.description>
+  <TM_AetherBreezeNode.label>вузол ефірного бризу</TM_AetherBreezeNode.label>
+  <TM_AetherBreezeNode.description>Призване кам'яно-бронзове рунне кільце з вихором ефірного вітру. Проштовхує потоки мани у вибраному напрямку на 6 клітинок і стабілізує виснажені кишені, доки підтримується магом.</TM_AetherBreezeNode.description>
+  <Projectile_AetherBreeze.label>призов вузла ефірного бризу</Projectile_AetherBreeze.label>
+  <SpellOf_AetherBreeze.label>Закляття мага: Ефірний бриз</SpellOf_AetherBreeze.label>
+  <SpellOf_AetherBreeze.description>Навчає будь-якого мага створювати підтримуваний вузол «Ефірного бризу», що ганяє потоки мани коридорами, тунелями та середньовічними майстернями без електрики.</SpellOf_AetherBreeze.description>
 </LanguageData>

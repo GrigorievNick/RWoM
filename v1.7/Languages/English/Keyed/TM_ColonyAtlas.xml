@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>Sub-Branch</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>Grove limit: {0}/{1} active Trees of Knowledge</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>Growth halted: limit of {0} Trees of Knowledge reached ({1} on map)</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>Aether starved ({0}% &lt; 20%): growth halted · Grove drain ×{2} ({1} trees)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Aether starved ({0}% &lt; 25%): withering without mana (no wood yield) · Grove drain ×{2} ({1} trees)</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>Low Aether ({0}%): growth speed {1}% · Grove drain ×{3} ({2} trees)</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>Aether nourishment ({0}%): growth speed {1}% · Grove drain ×{3} ({2} trees)</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>limit of {0} Trees of Knowledge per map reached</TM_TreeOfKnowledge_MaxCapReached>

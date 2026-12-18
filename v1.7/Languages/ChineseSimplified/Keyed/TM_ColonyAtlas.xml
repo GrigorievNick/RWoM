@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>子分支</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>林地上限：{0}/{1} 棵活跃智慧之树</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>生长暂停：已达每张地图 {0} 棵智慧之树上限（当前 {1} 棵）</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>以太枯竭（{0}% &lt; 20%）：停止生长 · 林地汲取倍率 ×{2}（共 {1} 棵）</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>以太枯竭（{0}% &lt; 25%）：缺魔枯萎中（砍伐无木材）· 林地汲取倍率 ×{2}（共 {1} 棵）</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>以太稀薄（{0}%）：生长速度 {1}% · 林地汲取倍率 ×{3}（共 {2} 棵）</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>以太充沛（{0}%）：生长速度 {1}% · 林地汲取倍率 ×{3}（共 {2} 棵）</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>已达到每张地图最多 {0} 棵智慧之树的上限</TM_TreeOfKnowledge_MaxCapReached>

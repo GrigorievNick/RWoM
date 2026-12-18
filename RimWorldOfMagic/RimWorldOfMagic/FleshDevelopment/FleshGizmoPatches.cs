@@ -21,14 +21,18 @@ namespace TorannMagic.FleshDevelopment
             bool isUndeadOwner = compMagic != null && compMagic.IsMagicUser && FleshRepository.HasAnyAliveOwnedConstruct(pawn);
             string ownerSummary = isUndeadOwner ? FleshPresentation.OwnerUndeadSummary(pawn) : null;
             string dismissLabel = isUndeadOwner && TorannMagicDefOf.TM_DismissUndead != null ? TorannMagicDefOf.TM_DismissUndead.label : null;
+            string dismissBaseDesc = isUndeadOwner && TorannMagicDefOf.TM_DismissUndead != null ? (TorannMagicDefOf.TM_DismissUndead.description ?? string.Empty) : null;
 
             foreach (var gizmo in original)
             {
                 if (isUndeadOwner && !string.IsNullOrEmpty(ownerSummary) && gizmo is Command cmd
-                    && !string.IsNullOrEmpty(dismissLabel) && cmd.defaultLabel == dismissLabel
-                    && (cmd.defaultDesc == null || !cmd.defaultDesc.Contains(ownerSummary)))
+                    && !string.IsNullOrEmpty(dismissLabel) && cmd.defaultLabel == dismissLabel)
                 {
-                    cmd.defaultDesc = string.IsNullOrEmpty(cmd.defaultDesc) ? ownerSummary : (cmd.defaultDesc + "\n\n" + ownerSummary);
+                    // Command_PawnAbility is cached on PawnAbility across frames; replace from canonical base
+                    // description instead of appending so changing mana regen never duplicates or flickers sections.
+                    cmd.defaultDesc = string.IsNullOrEmpty(dismissBaseDesc)
+                        ? ownerSummary
+                        : (dismissBaseDesc + "\n\n" + ownerSummary);
                 }
                 yield return gizmo;
             }

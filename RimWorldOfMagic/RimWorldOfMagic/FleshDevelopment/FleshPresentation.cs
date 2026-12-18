@@ -128,20 +128,56 @@ namespace TorannMagic.FleshDevelopment
             }
         }
 
+        private static string SafeSummaryTr(string key, string fallbackTemplate, params object[] args)
+        {
+            var lang = LanguageDatabase.activeLanguage;
+            if (lang != null)
+            {
+                try
+                {
+                    if (lang.HaveTextForKey(key) && lang.Worker != null)
+                    {
+                        NamedArgument[] named = new NamedArgument[args.Length];
+                        for (int i = 0; i < args.Length; i++)
+                            named[i] = args[i].Named(i.ToString());
+                        return key.Translate(named).ToString();
+                    }
+                    if (lang.keyedReplacements != null && lang.keyedReplacements.TryGetValue(key, out var entry) && !string.IsNullOrEmpty(entry.value))
+                    {
+                        return args.Length > 0 ? string.Format(entry.value, args) : entry.value;
+                    }
+                }
+                catch
+                {
+                    // Headless language without initialized LanguageWorker: fall through to string.Format
+                }
+            }
+            return args.Length > 0 ? string.Format(fallbackTemplate, args) : fallbackTemplate;
+        }
+
         public static string OwnerUndeadSummary(Pawn owner)
         {
             if (owner == null) return string.Empty;
             var info = CalculateUndeadCapacity(owner);
-            string countsLine = "TM_Flesh_SummaryCounts".Translate(info.total, info.humanoids, info.animals, info.activeFeedingOrFeast);
+            string countsLine = SafeSummaryTr(
+                "TM_Flesh_SummaryCounts",
+                "Controlled undead: {0} ({1} humanoid, {2} animal; {3} feeding or in Feast)",
+                info.total, info.humanoids, info.animals, info.activeFeedingOrFeast);
             var mana = owner.GetCompAbilityUserMagic()?.Mana;
             if (info.upkeepFree || mana == null)
-                return countsLine + "\n" + "TM_Flesh_SummaryFree".Translate();
+                return countsLine + "\n" + SafeSummaryTr("TM_Flesh_SummaryFree", "Undead mana upkeep: disabled or free.");
 
             string upkeepStr = (200f * mana.drainUndead).ToString("0.00");
             string netStr = (200f * mana.lastGainPct).ToString("0.00");
             if (info.overByHumanoids > 0)
-                return countsLine + "\n" + "TM_Flesh_SummaryOverload".Translate(upkeepStr, netStr, info.overByHumanoids);
-            return countsLine + "\n" + "TM_Flesh_SummaryCapacity".Translate(upkeepStr, netStr, info.moreHumanoids, info.maxHumanoids, info.moreAnimalCombatPower);
+                return countsLine + "\n" + SafeSummaryTr(
+                    "TM_Flesh_SummaryOverload",
+                    "Mana upkeep: {0} (net regen: {1}) — over sustainable regen by ~{2} humanoid undead (mana is draining).",
+                    upkeepStr, netStr, info.overByHumanoids);
+            return countsLine + "\n" + SafeSummaryTr(
+                "TM_Flesh_SummaryCapacity",
+                "Mana upkeep: {0} (net regen: +{1}) — can sustain ~{2} more humanoid undead (~{3} total, or ~{4} animal combat power).",
+                upkeepStr, netStr, info.moreHumanoids, info.maxHumanoids, info.moreAnimalCombatPower);
         }
     }
 }

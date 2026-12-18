@@ -1572,4 +1572,71 @@ Effects include dizziness, nausea, vision and hearing loss, vomiting, inability 
       <isPrimary>true</isPrimary>
     </verbProperties>
   </AbilityDef>
+  <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
+    <defName>TM_Bridge_Aetherbreeze</defName>
+    <label>Aether breeze</label>
+    <description>Conjures a rune-ringed Aether circulation node on the floor that continuously propels ambient mana currents in a chosen direction across 6 tiles and stabilizes depleted air pockets. Ideal for ventilating stagnant mountain tunnels or driving Aether Windmills without electricity. Reduces max mana by 15 while sustained.</description>
+    <spellId>rwom.tm_aetherbreeze</spellId>
+    <iconPath>UI/tm_aetherbreeze</iconPath>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <verbProperties Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.Verb_SB</verbClass>
+      <tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
+      <tooltipShowExtraDamages>false</tooltipShowExtraDamages>
+      <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
+      <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Projectile_AetherBreeze</defaultProjectile>
+      <abilityDef>TM_AetherBreeze</abilityDef>
+      <warmupTime>3</warmupTime>
+      <SecondsToRecharge>30</SecondsToRecharge>
+      <burstShotCount>1</burstShotCount>
+      <range>20</range>
+      <isViolent>false</isViolent>
+      <soundCast>ThrowGrenade</soundCast>
+      <muzzleFlashScale>12</muzzleFlashScale>
+      <AlwaysHits>true</AlwaysHits>
+      <isPrimary>true</isPrimary>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+  <AbilityDef Class="TorannMagic.TMBridgeAbilityDef" ParentName="TMBridgeAbilityBase">
+    <defName>TM_Bridge_Dismissaetherbreeze</defName>
+    <label>Dismiss Aether Breeze</label>
+    <description>Dismisses a sustained Aether Breeze node and frees its reserved mana.</description>
+    <spellId>rwom.tm_dismissaetherbreeze</spellId>
+    <iconPath>UI/dismissaetherbreeze</iconPath>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <verbProperties Class="AbilityUser.VerbProperties_Ability">
+      <verbClass>TorannMagic.AetherFlow.Verb_DismissAetherBreeze</verbClass>
+      <tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
+      <tooltipShowExtraDamages>false</tooltipShowExtraDamages>
+      <tooltipShowHediffsToApply>false</tooltipShowHediffsToApply>
+      <tooltipShowMentalStatesToApply>false</tooltipShowMentalStatesToApply>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>TM_Paladin_Heal</defaultProjectile>
+      <abilityDef>TM_DismissAetherBreeze</abilityDef>
+      <warmupTime>0.5</warmupTime>
+      <SecondsToRecharge>3</SecondsToRecharge>
+      <burstShotCount>1</burstShotCount>
+      <range>0</range>
+      <isViolent>false</isViolent>
+      <soundCast>Message_PositiveEvent</soundCast>
+      <muzzleFlashScale>10</muzzleFlashScale>
+      <AlwaysHits>true</AlwaysHits>
+      <isPrimary>true</isPrimary>
+      <AbilityTargetCategory>TargetSelf</AbilityTargetCategory>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetLocations>false</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
 </Defs>

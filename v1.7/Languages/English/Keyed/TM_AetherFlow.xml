@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>Enable Mana Currents, Aether Engineering &amp; Crystals update (Aether Flow)</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>Master switch for the Mana Currents &amp; Aether Engineering update. Turning this off completely disables planetary leylines, local 1:1 mana &amp; miasma currents, sculpture mana emission, aether walls, pumps, conduits, reservoirs, crystallizers, the Mana Crucible, mortar shells, and hides their research and build/crafting menus.</TM_EnableAetherFlowDesc>
@@ -237,4 +237,69 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_WildManaBloom_StateDissolvingCrust>Sublimating (&lt; 50%): releasing outer unpleasant impurity crust first</TM_WildManaBloom_StateDissolvingCrust>
   <TM_WildManaBloom_StateDissolvingAnima>Sublimating (&lt; 50%): releasing outer Anima crust</TM_WildManaBloom_StateDissolvingAnima>
   <TM_WildManaBloom_StateDissolvingWild>Sublimating (&lt; 50%): returning inner Wild Aether core to field</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>Aether output</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>Aether resonance</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>Aether source</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>Aether property</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} Aether (up to {1}%) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>Crafted from resonant arcane material. Passively radiates {0} Pure Aether (plus 42% aura to cardinal neighbor tiles) up to a safe {1}% sanctum equilibrium, while infusing the air with {2} {3}.</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} Pure Aether (up to {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>Crafted from resonant arcane material. Passively radiates {0} clean Pure Aether (plus 42% aura to cardinal neighbor tiles) up to a safe {1}% sanctum equilibrium without over-pressurizing enclosed rooms.</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>Living Anima conduit (active at all growth stages). Continuously radiates {0} ambient Aether up to 175% local density and {1} purifying {2}, which boosts mage recovery by +50% and neutralizes Necrotic Miasma.</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} Pure Aether (up to 150%) · 72% vein permeability</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>Natural crystalline ley-ore embedded in rock. Passively seeps {0} Pure Aether up to 150% density and conducts ambient mana currents through mountain rock walls at 72% permeability while unmined.</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} ambient Aether siphon (grove-scaled)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>Draws {0} ambient Aether from surrounding cells (radius 2.2) to nourish arcane wood and Knowledge progression. Mature trees consume 65% maintenance; multiple trees on the same map increase per-tree appetite non-linearly, and trees starved below 25% Aether wither and die without yielding wood.</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>Stabilizer: absorbs &gt;200% ({0}) · releases &lt;50% (up to {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>Natural crystal geode stabilizer (capacity 300 Aether units). Absorbs surplus ambient mana and local impurities whenever density exceeds 200%, and sublimates stored essence back into the air whenever density falls below 50% (releasing harmful outer crusts first and Wild Aether last).</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>Parasitic mana sink (counts toward map Paracyte soft cap)</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>Arcane-parasitic shrub. Large concentrations of Paracyte bushes and active mages exceeding the map's Paracyte soft cap dampen global mage mana regeneration.</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (when rotting)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>Decaying remains exhale {0} {1} into the local Aether field, chilling living mortals (-50% mage mana recovery) while mending Undead injuries.</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (up to 85% core / {2} perimeter)</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>Otherworldly rift seeping {0} {1} across its footprint (up to 85%) and {2} into adjacent tiles (up to 65% unless contained by Aether Blocking or Filtering Walls).</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} Aether · {1} {2} exhaust</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>Idle (when burning: {0} Aether · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>While burning Mana Crystals to accelerate nearby workbenches, the Mana Crucible vents dissolved essence exhaust into the room (plus 35% to cardinal neighbors):
+• Pure Crystal: +2.4%/s Aether · +3.0%/s Wild Aether slag
+• Anima Crystal: +3.2%/s Aether · +2.0%/s Anima Grace
+• Wild Crystal: +5.6%/s Aether · +5.4%/s Wild Aether
+• Necrotic Crystal: +2.4%/s Aether · +3.2%/s Necrotic Miasma
+• Void Crystal: +3.2%/s Aether · +3.0%/s Void Haze</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} Pure Aether (up to 115%) · 5-tile directional draft</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} Pure Aether (up to 115%) · +0.8%/s {1} · 5-tile draft</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>Low-tech directional Aether cresset fueled by Raw Magicyte or Wood of Knowledge. Warms and illuminates corridors while radiating +4.0%/s Pure Aether (up to 115%) and pushing a steady 5-tile directional draft stream down mountain tunnels and conducting doors.</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} pocket stabilization (up to 100%) · 6-tile directional breeze</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>Mage-sustained arcane circulation node. Drives a clean 6-tile directional Aether breeze down tunnels or workshops without fuel or electricity, and gently stabilizes depleted pockets (&lt;100%) at +2.4%/s.</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} subterranean Pure Aether (up to 135%) · radial pulse</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>Subterranean geomantic well ('Mountain's Heart') anchored beneath Overhead Mountain or underground floors. Continuously draws +18%/s clean Earth Aether from deep bedrock up to 135% density and pulses radial circulation outward through cave halls.</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>Flow rotor: +{0}% nearby workbench speed (up to +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>Harnesses moving Aether currents: up to +35% workbench speed &amp; flow relay</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>Unpowered medieval vertical-axis Aether rotor. Spins in proportion to local Aether drift speed (from natural winds, Draft Braziers, Aether Breeze cantrips, or Mountain's Heart pulses), accelerating nearby workbenches within 4.9 tiles by up to +35% and relaying flow momentum forward.</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>In art/furniture: {0}..{1} Aether + {2} {3} · 72% wall perm.</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>In art/furniture: {0}..{1} Pure Aether · 72% wall perm.</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>Loose raw stacks do not emit Aether on their own. When sculpted into art pieces or quality furniture with artistic engravings (CompArt), this material continuously radiates ambient Aether (scaled by footprint size and quality). Walls and doors built from it conduct 72% / 85% of ambient Aether.</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 Aether u · Crucible: +{0}% work speed ({1} {2} exhaust)</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>Condensed from 100 pipe units in an Aether Crystallizer (or harvested from Wild Mana Blooms). Burning in a Mana Crucible grants +{0}% workbench speed while venting {1} Aether and {2} {3}.</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>Current: {0}% Aether · Drift {1} c/s ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>Rising ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>Falling ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>Steady →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>12h home barometer: {0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>Unlit · Draft direction: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/s Anima Grace</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>Pushing Aether draft ({0}, {1} tiles) · +4.0%/s Pure Aether (up to 115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>Direction: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>Rotate the direction in which this Aether Breeze node propels ambient mana currents.</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>Dismiss Aether Breeze</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>Dispel this summoned Aether Breeze node and release its reserved mana upkeep.</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>Circulating Aether ({0}, {1} tiles) · Sustained by {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>Circulating Aether ({0}, {1} tiles) · +2.4%/s pocket stabilization</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>Dormant: requires Overhead Mountain roof or underground basement level</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>Earth ley-vein active ({0}% / 135%) · +18%/s subterranean Pure Aether &amp; radial flow</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>Must be placed entirely beneath Overhead Mountain (thick rock roof) or on an underground floor.</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>Too close to another Mountain's Heart ley-tap (minimum {0} tiles apart).</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>Rotor becalmed (drift {0} c/s, {1}% Aether) — place in moving Aether stream or draft</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>Rotor spinning ({0} c/s, {1}% RPM) · Nearby workbenches: +{2}% speed</TM_AetherWindmill_InspectSpinning>
 </LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AetherBreeze.label>Эфирный бриз</TM_AetherBreeze.label>
+  <TM_AetherBreeze.description>Призывает на пол рунный узел циркуляции эфира, который непрерывно проталкивает потоки маны в выбранном направлении на 6 клеток и стабилизирует истощённые воздушные карманы. Идеален для проветривания глухих горных туннелей и раскрутки эфирных мельниц без электричества. Резервирует 15 макс. маны во время поддержания.</TM_AetherBreeze.description>
+  <TM_DismissAetherBreeze.label>Развеять эфирный бриз</TM_DismissAetherBreeze.label>
+  <TM_DismissAetherBreeze.description>Развеивает поддерживаемый узел эфирного бриза и освобождает зарезервированную ману.</TM_DismissAetherBreeze.description>
+</LanguageData>

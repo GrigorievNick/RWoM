@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>魔晶</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>奥术魔力导管</TM_ArcaneDuct.label>
@@ -76,4 +76,17 @@
   <TM_AetherFilteringDoor.description>嵌有快拆炭-魔晶蜂窝滤芯盒的洁净气闸门。允许纯净魔力自由流入基地，同时100%拦截所有溶解杂质与瘴气。</TM_AetherFilteringDoor.description>
   <TM_WildManaBloom.label>狂野魔力晶花</TM_WildManaBloom.label>
   <TM_WildManaBloom.description>当局部以太浓度超过 200% 时，可在任何地面、岩石、地板或飞船甲板上自然凝结生长的晶簇莲花。单株可蓄积高达 300 单位的庞大魔力，将环境杂质锁在外层晶瓣中并凝结狂野以太核心。当周围魔力跌破 50% 时会逆向消融以稳定魔力场：优先释放外层有害杂质，最后释放狂野核心。可手工采集（约有 45% 能量逸散损耗）。</TM_WildManaBloom.description>
+  <TM_AetherWeathervane.label>以太风向标</TM_AetherWeathervane.label>
+  <TM_AetherWeathervane.description>雕有符文的石座，顶部悬浮着随局部魔力流自由旋转的罗盘晶针。无需电力。晶针会沿实时以太流向平滑转动，随溶解杂质改变色泽与辉光（纯净青、仙树翠、狂野紫、死灵黄绿、虚空深红），并显示本殖民地未来 12 小时的以太气压趋势。</TM_AetherWeathervane.description>
+  <TM_AetherDraftBrazier.label>定向引风以太火盆</TM_AetherDraftBrazier.label>
+  <TM_AetherDraftBrazier.description>带有弧形聚风罩的锻铁三脚火盆，以原魔晶或知识神木为燃料，无需电力。照亮并温暖地下走廊，持续散发 +4.0%/s 纯净以太（最高115%），并沿山体坑道与导魔门推动 5 格定向以太引风气流。</TM_AetherDraftBrazier.description>
+  <TM_GeomanticLeyTap.label>山脉之心地脉井</TM_GeomanticLeyTap.label>
+  <TM_GeomanticLeyTap.description>在厚岩山顶或地下楼层凿穿地脉裂隙的矮人式阶梯石井。无需电力与燃料，持续从深层岩床抽取 +18%/s 纯净大地以太（最高135%）并向外辐射循环脉动，使深山基地永不死寂。地脉井之间至少需间隔 16 格。</TM_GeomanticLeyTap.description>
+  <TM_AetherWindmill.label>以太走马风车</TM_AetherWindmill.label>
+  <TM_AetherWindmill.description>围绕魔晶主轴旋转的四叶中世纪垂直轴以太风轮。无需电力：捕捉山谷风、引风火盆、以太微风戏法或山脉之心的流动以太，通过奥术传动使 4.9 格内的工作台提速最高 +35%，并向前接力输送气流。</TM_AetherWindmill.description>
+  <TM_AetherBreezeNode.label>以太微风节点</TM_AetherBreezeNode.label>
+  <TM_AetherBreezeNode.description>由法师召唤的石铜符文环，托举着旋转的以太风球。维持期间沿选定方向推动 6 格魔力流并稳压贫魔空气袋。</TM_AetherBreezeNode.description>
+  <Projectile_AetherBreeze.label>召唤以太微风节点</Projectile_AetherBreeze.label>
+  <SpellOf_AetherBreeze.label>法师法术：以太微风</SpellOf_AetherBreeze.label>
+  <SpellOf_AetherBreeze.description>教导任何施法者召唤持续性的「以太微风」循环节点，无需电力即可在走廊、坑道与中世纪工坊内驱动魔力流。</SpellOf_AetherBreeze.description>
 </LanguageData>

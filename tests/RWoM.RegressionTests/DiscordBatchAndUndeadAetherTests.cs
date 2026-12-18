@@ -460,8 +460,70 @@ internal static class DiscordBatchAndUndeadAetherTests
         var undead2 = MakeSyntheticUndeadPawn(9003, map, new IntVec3(9, 0, 8));
         necroComp.supportedUndead = [undead1, undead2];
 
-        // Case A: Aether Flow ENABLED, normal 100% ambient density -> 100% of undead upkeep paid by ambient Aether, 0 from Necromancer!
+        // Anti-flicker 1: Even BEFORE the first 150-tick NeedInterval runs, TMUpkeepBreakdown already includes Undead upkeep steadily
         Settings.Instance.enableAetherFlow = true;
+        SetUniformMapDensity(flow, 1.00f);
+        var preIntervalBd = TMUpkeepBreakdown.BuildMana(necro);
+        Check.Equal(true, preIntervalBd.Lines.Any(l => l.Label.Contains("Undead", StringComparison.OrdinalIgnoreCase)),
+            "Undead upkeep line is immediately visible before first NeedInterval so Mana breakdown never flickers in late");
+
+        // Anti-flicker 2: Dismiss Undead cached Command_PawnAbility description replaces cleanly instead of duplicating Mana upkeep sections
+        TorannMagicDefOf.TM_DismissUndead ??= new TMAbilityDef { defName = "TM_DismissUndead", label = "dismiss undead" };
+        string? prevDismissLabel = TorannMagicDefOf.TM_DismissUndead.label;
+        string? prevDismissDesc = TorannMagicDefOf.TM_DismissUndead.description;
+        TorannMagicDefOf.TM_DismissUndead.label = "dismiss undead";
+        TorannMagicDefOf.TM_DismissUndead.description = "Dismiss all raised undead.";
+        try
+        {
+            var undeadHd1 = (HediffWithComps)undead1.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_UndeadHD);
+            undeadHd1.comps = [new HediffComp_Undead { parent = undeadHd1, linkedPawn = necro }];
+            TorannMagic.FleshDevelopment.FleshRepository.Ensure(undead1);
+
+            var cachedDismissCmd = new Command_Action
+            {
+                defaultLabel = TorannMagicDefOf.TM_DismissUndead.label,
+                defaultDesc = TorannMagicDefOf.TM_DismissUndead.description
+            };
+            IEnumerable<Gizmo> gizmosPass1 = [cachedDismissCmd];
+            TorannMagic.FleshDevelopment.FleshGizmoPatches.Postfix(necro, ref gizmosPass1);
+            _ = gizmosPass1.First(); // advance iterator through original gizmos without loading UI textures off-thread
+            string descAfterPass1 = cachedDismissCmd.defaultDesc ?? string.Empty;
+            Check.Equal(true, descAfterPass1.Length > "Dismiss all raised undead.".Length,
+                "Dismiss Undead gizmo receives live undead & mana upkeep summary");
+
+            necroComp.Mana.lastGainPct = 0.0019f; // simulate fluctuating mana gain between frames
+            IEnumerable<Gizmo> gizmosPass2 = [cachedDismissCmd];
+            TorannMagic.FleshDevelopment.FleshGizmoPatches.Postfix(necro, ref gizmosPass2);
+            _ = gizmosPass2.First();
+            string descAfterPass2 = cachedDismissCmd.defaultDesc ?? string.Empty;
+            int summaryOccurrences = descAfterPass2.Split('\n').Count(line => line.Contains("TM_Flesh_SummaryCounts") || line.Contains("Controlled undead") || line.Contains("Подконтрольная нежить"));
+            Check.Equal(1, summaryOccurrences,
+                $"Cached Dismiss Undead gizmo never duplicates Mana upkeep sections across frames ({descAfterPass1.Length} -> {descAfterPass2.Length} chars)");
+        }
+        finally
+        {
+            TorannMagicDefOf.TM_DismissUndead.label = prevDismissLabel;
+            TorannMagicDefOf.TM_DismissUndead.description = prevDismissDesc;
+        }
+
+        // Anti-flicker 3: Mindless raised undead servant suppresses former CompClassProgression state & steady GUIChangeArrow
+        SetField(undead1, "comps", new List<ThingComp>());
+        var undeadProg = new CompClassProgression { parent = undead1 };
+        undead1.AllComps.Add(undeadProg);
+        var mockProgState = new ClassProgressionState();
+        SetField(mockProgState, "vocation", Vocation.Mage);
+        SetField(undeadProg, "state", mockProgState);
+        Check.Equal(false, ClassIdentity.TryGetState(undead1, out _),
+            "Mindless raised TM_UndeadHD servant suppresses former mortal CompClassProgression state");
+        necroComp.Mana.CurLevel = 1.00f;
+        necroComp.Mana.lastGainPct = 0.0012f;
+        Check.Equal(0, necroComp.Mana.GUIChangeArrow, "Full 100/100 mana reports steady 0 GUIChangeArrow instead of pulsing -1/+1");
+
+        // Case A: Aether Flow ENABLED, normal 100% ambient density -> fresh undead starts at 50% internal buffer (recharging=true),
+        // actively pumps noticeable ambient Aether until buffer hits 100%, then coasts 100% -> 50% without polling air or Necromancer!
+        UndeadInternalManaBuffer.SetState(undead1, 0.50f, recharging: true);
+        UndeadInternalManaBuffer.SetState(undead2, 0.50f, recharging: true);
+        necroComp.Mana.CurLevel = 0.80f;
         SetUniformMapDensity(flow, 1.00f);
         float beforeAir = flow.SampleCell(undead1.Position).Density;
         necroComp.Mana.GainNeed(1f);
@@ -471,30 +533,87 @@ internal static class DiscordBatchAndUndeadAetherTests
             $"Ambient Aether covers undead upkeep (covered={necroComp.Mana.drainUndeadAetherCovered})");
         Check.Equal(true, necroComp.Mana.drainUndead <= 1e-6f,
             $"Necromancer personal mana drain is 0 when ambient Aether suffices (drainUndead={necroComp.Mana.drainUndead})");
-        Check.Equal(true, afterAir < beforeAir,
-            $"Undead physically drew mana from surrounding Aether cells ({beforeAir} -> {afterAir})");
+        Check.Equal(true, beforeAir - afterAir > 0.05f,
+            $"Undead meaningfully draws ambient Aether during buffer recharge ({beforeAir:F3} -> {afterAir:F3})");
 
-        // Verify undead do NOT collapse even if Necromancer's own mana is < 0.01f while ambient Aether feeds them!
+        // Pump remaining recharge steps in healthy 100% Aether until internal buffer latches at 100% (recharging=false)
+        int safetySteps = 0;
+        UndeadInternalManaBuffer.GetState(undead1, out float fullBufPct, out bool stillRecharging);
+        while (stillRecharging && safetySteps < 12)
+        {
+            SetUniformMapDensity(flow, 1.00f);
+            necroComp.Mana.GainNeed(1f);
+            UndeadInternalManaBuffer.GetState(undead1, out fullBufPct, out stillRecharging);
+            safetySteps++;
+        }
+        Check.Equal(true, fullBufPct >= 0.999f && !stillRecharging,
+            $"Undead internal mana buffer recharges to 100% and latches off (buf={fullBufPct:F3}, recharging={stillRecharging}, steps={safetySteps})");
+
+        // Hysteresis coast phase (100% -> 50%): undead sips its internal buffer with ZERO air draw and ZERO Necromancer drain!
+        SetUniformMapDensity(flow, 1.00f);
+        float coastBeforeAir = flow.SampleCell(undead1.Position).Density;
+        necroComp.Mana.GainNeed(1f);
+        float coastAfterAir = flow.SampleCell(undead1.Position).Density;
+        UndeadInternalManaBuffer.GetState(undead1, out float coastBufPct, out bool coastRecharging);
+        Check.Equal(true, Mathf.Approximately(coastBeforeAir, coastAfterAir),
+            $"Coasting undead (buffer {coastBufPct:P1} > 50%) draws 0 ambient air ({coastBeforeAir} -> {coastAfterAir})");
+        Check.Equal(false, coastRecharging, "Coasting undead stays in non-recharging state above 50% buffer");
+        Check.Equal(true, necroComp.Mana.drainUndead <= 1e-6f && necroComp.Mana.drainUndeadAetherCovered > 0.0005f,
+            "Coasting undead draws 0 Necromancer mana and keeps steady Aether-covered upkeep readout");
+
+        // Verify undead do NOT collapse even if Necromancer's own mana is < 0.01f while ambient Aether/buffer feeds them!
         necroComp.Mana.CurLevel = 0.002f;
         SetUniformMapDensity(flow, 1.00f);
         necroComp.Mana.GainNeed(1f);
         Check.Equal(2, necroComp.supportedUndead.Count,
-            "Undead sustained 100% by ambient Aether do not collapse when Necromancer's personal mana dips to 0");
+            "Undead sustained 100% by ambient Aether/buffer do not collapse when Necromancer's personal mana dips to 0");
 
-        // Verify TMUpkeepBreakdown reports Aether-fed percentage
+        // Verify TMUpkeepBreakdown reports 100% Aether-fed percentage steadily during coasting
         var bdFullAether = TMUpkeepBreakdown.BuildMana(necro);
         string tipFull = TMUpkeepBreakdown.FormatTooltipSection(bdFullAether);
         Check.Equal(true, tipFull.Contains("100%"), $"Upkeep breakdown tooltip shows 100% Aether coverage: {tipFull}");
 
-        // Case B: Thin / Depleted Ambient Aether (22.5% density -> 50% ambient share, 50% Necromancer fallback!)
+        // Case B: Surrounding Ambient Aether drops BELOW 50% (e.g. 42%) once internal buffer reaches <= 50% -> switches 100% to Necromancer!
+        UndeadInternalManaBuffer.SetState(undead1, 0.50f, recharging: true);
+        UndeadInternalManaBuffer.SetState(undead2, 0.50f, recharging: true);
         necroComp.Mana.CurLevel = 0.80f;
-        SetUniformMapDensity(flow, 0.225f);
+        SetUniformMapDensity(flow, 0.42f);
+        float lowBeforeAir = flow.SampleCell(undead1.Position).Density;
         necroComp.Mana.GainNeed(1f);
-        Check.Equal(true, necroComp.Mana.drainUndeadAetherCovered > 0.0001f,
-            $"Thin ambient Aether covers partial upkeep (covered={necroComp.Mana.drainUndeadAetherCovered})");
-        Check.Equal(true, necroComp.Mana.drainUndead > 0.0001f,
-            $"Remaining shortfall falls back onto Necromancer personal mana (fallback={necroComp.Mana.drainUndead})");
-        float partialSum = necroComp.Mana.drainUndeadAetherCovered + necroComp.Mana.drainUndead;
+        float lowAfterAir = flow.SampleCell(undead1.Position).Density;
+        Check.Equal(true, Mathf.Approximately(lowBeforeAir, lowAfterAir),
+            "Below 50% ambient Aether, undead stop draining depleted air");
+        Check.Equal(0f, necroComp.Mana.drainUndeadAetherCovered,
+            "Below 50% ambient Aether at 50% buffer, 0 upkeep comes from air");
+        Check.Equal(true, necroComp.Mana.drainUndead > 0.0005f,
+            $"Below 50% ambient Aether at 50% buffer, 100% of upkeep falls back onto Necromancer (fallback={necroComp.Mana.drainUndead})");
+        float expectedTotalUpkeep = necroComp.Mana.drainUndead;
+
+        // Boundary anti-chatter deadband (50%..58%): diffusion trickling local Aether back to 51%, 54%, 57%
+        // MUST NOT toggle ambient pumping back on/off every interval — zero solver writes until >= 58%!
+        foreach (float trickleDensity in new[] { 0.51f, 0.54f, 0.57f })
+        {
+            SetUniformMapDensity(flow, trickleDensity);
+            float trickleBefore = flow.SampleCell(undead1.Position).Density;
+            necroComp.Mana.GainNeed(1f);
+            float trickleAfter = flow.SampleCell(undead1.Position).Density;
+            UndeadInternalManaBuffer.GetFullState(undead1, out _, out _, out bool latchedStarved);
+            Check.Equal(true, latchedStarved, $"Ambient-starved latch holds steady at {trickleDensity:P0} (< 58% resume deadband)");
+            Check.Equal(true, Mathf.Approximately(trickleBefore, trickleAfter),
+                $"Zero ambient solver writes during 50%..58% deadband at {trickleDensity:P0} (no chattering)");
+            Check.Equal(0f, necroComp.Mana.drainUndeadAetherCovered,
+                $"Zero partial Aether flicker during 50%..58% deadband at {trickleDensity:P0}");
+        }
+
+        // Recovery >= 58% (e.g. 64%): cleanly unlatches ambientStarvedFallback and resumes buffer recharge!
+        SetUniformMapDensity(flow, 0.64f);
+        float recBefore = flow.SampleCell(undead1.Position).Density;
+        necroComp.Mana.GainNeed(1f);
+        float recAfter = flow.SampleCell(undead1.Position).Density;
+        UndeadInternalManaBuffer.GetFullState(undead1, out float recBuf, out _, out bool recStarved);
+        Check.Equal(false, recStarved, "Ambient-starved latch clears cleanly once local Aether recovers >= 58%");
+        Check.Equal(true, recBefore > recAfter && recBuf > 0.50f,
+            $"Undead resumes smooth buffer recharge above 58% ({recBefore:F3} -> {recAfter:F3}, buf={recBuf:F3})");
 
         // Case C: Aether Flow DISABLED -> 100% paid by Necromancer personal mana (classic behavior)
         Settings.Instance.enableAetherFlow = false;
@@ -502,8 +621,8 @@ internal static class DiscordBatchAndUndeadAetherTests
         necroComp.Mana.GainNeed(1f);
         Check.Equal(0f, necroComp.Mana.drainUndeadAetherCovered,
             "Disabled Aether Flow draws 0 ambient Aether for undead");
-        Check.Equal(true, Mathf.Abs(necroComp.Mana.drainUndead - partialSum) < 1e-5f,
-            $"Classic Necromancer drain ({necroComp.Mana.drainUndead}) equals total upkeep ({partialSum})");
+        Check.Equal(true, Mathf.Abs(necroComp.Mana.drainUndead - expectedTotalUpkeep) < 1e-5f,
+            $"Classic Necromancer drain ({necroComp.Mana.drainUndead}) equals total upkeep ({expectedTotalUpkeep})");
     }
 
     private static void HighCostExplosionInAetherStarvedPocketSafeAndCastable(RuntimeFixture f)

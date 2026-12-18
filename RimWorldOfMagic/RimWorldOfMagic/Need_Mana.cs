@@ -160,7 +160,13 @@ namespace TorannMagic
         {
             get
             {
-                return this.GainingNeed ? 1 : -1;
+                if (this.CurLevel >= this.MaxLevel - 0.002f && this.lastGainPct >= -1e-5f)
+                    return 0;
+                if (this.lastGainPct > 1e-5f)
+                    return 1;
+                if (this.lastGainPct < -1e-5f)
+                    return -1;
+                return 0;
             }
         }
 
@@ -169,14 +175,6 @@ namespace TorannMagic
             get
             {
                 return this.CurLevel;
-            }
-        }
-
-        private bool GainingNeed
-        {
-            get
-            {
-                return Find.TickManager.TicksGame < this.lastGainTick + 10;
             }
         }
 
@@ -500,29 +498,20 @@ namespace TorannMagic
 
                                 undeadCount += unitWeight;
                                 float pawnManaNeeded = unitWeight * perUnitManaCost;
-                                if (aetherUndeadUpkeep && pawnManaNeeded > 1e-7f && current.Spawned && current.Map != null)
+                                UndeadInternalManaBuffer.StepUpkeep(
+                                    current,
+                                    unitWeight,
+                                    pawnManaNeeded,
+                                    aetherUndeadUpkeep,
+                                    out float aetherPaid,
+                                    out float unmet,
+                                    out _);
+                                aetherCoveredMana += aetherPaid;
+                                fallbackMana += unmet;
+                                if (unmet > 1e-6f)
                                 {
-                                    var undeadFlow = AetherFlow.MapComponent_AetherFlow.For(current.Map);
-                                    float aetherPaid = undeadFlow != null
-                                        ? undeadFlow.ConsumeUndeadAmbientUpkeepMana(current, pawnManaNeeded)
-                                        : 0f;
-                                    aetherCoveredMana += aetherPaid;
-                                    float unmet = Mathf.Max(0f, pawnManaNeeded - aetherPaid);
-                                    fallbackMana += unmet;
-                                    if (unmet > 1e-6f)
-                                    {
-                                        underfedUndead ??= new List<Pawn>();
-                                        underfedUndead.Add(current);
-                                    }
-                                }
-                                else
-                                {
-                                    fallbackMana += pawnManaNeeded;
-                                    if (pawnManaNeeded > 1e-6f)
-                                    {
-                                        underfedUndead ??= new List<Pawn>();
-                                        underfedUndead.Add(current);
-                                    }
+                                    underfedUndead ??= new List<Pawn>();
+                                    underfedUndead.Add(current);
                                 }
                             }
 

@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.101"
+      "version": "1.7.2.102"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.3"
+      "version": "1.7.2.4"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.31"
+      "version": "1.7.2.32"
     }
   ],
   "history": [
@@ -1104,6 +1104,30 @@
         "content"
       ],
       "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.102",
+      "components": [
+        "content"
+      ],
+      "note": "Medieval Aether buildings & source UI, undead mana reserve & upkeep rebalance, Tree of Knowledge starvation, mana crystal economy, Wild Mana Bloom limits"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.4",
+      "components": [
+        "core"
+      ],
+      "note": "Discord invite banner in About description"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.32",
+      "components": [
+        "integrations"
+      ],
+      "note": "Discord invite banner in About description"
     }
   ]
 }

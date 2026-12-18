@@ -1199,6 +1199,7 @@
     <useHitPoints>true</useHitPoints>
     <statBases>
       <MaxHitPoints>80</MaxHitPoints>
+      <SellPriceFactor>0.35</SellPriceFactor>
       <Mass>0.15</Mass>
       <Flammability>0.0</Flammability>
       <DeteriorationRate>0.2</DeteriorationRate>
@@ -1220,7 +1221,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MarketValue>65</MarketValue>
+      <MarketValue>28</MarketValue>
     </statBases>
     <comps>
       <li Class="TorannMagic.Implants.CompProperties_ManaCrystalImplantCharger">
@@ -1238,7 +1239,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MarketValue>52</MarketValue>
+      <MarketValue>18</MarketValue>
     </statBases>
   </ThingDef>
 
@@ -1251,7 +1252,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MarketValue>52</MarketValue>
+      <MarketValue>18</MarketValue>
     </statBases>
   </ThingDef>
 
@@ -1264,7 +1265,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MarketValue>60</MarketValue>
+      <MarketValue>22</MarketValue>
     </statBases>
   </ThingDef>
 
@@ -1277,7 +1278,7 @@
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>
-      <MarketValue>55</MarketValue>
+      <MarketValue>20</MarketValue>
     </statBases>
   </ThingDef>
 
@@ -2334,6 +2335,283 @@
         <glowColor>(196,96,255,0)</glowColor>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- ==================== 15. Medieval & Mountain-Base Aether Circulation Pack ==================== -->
+
+  <!-- 15A. Aether Weathervane / Runestone Compass (1.4 — 1x1 Neolithic Sensor & 12h Home Barometer) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherWeathervane</defName>
+    <label>aether weathervane</label>
+    <description>A carved runestone plinth topped with a freely pivoting compass crystal attuned to local mana currents. Requires no electricity. The floating crystal rotates smoothly along the live Aether drift vector, changes color and glow intensity with dissolved impurities (Pure Cyan, Anima Emerald, Wild Violet, Necrotic Chartreuse, Void Crimson), and provides a 12-hour barometric pressure trend for your home tile.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(1,1)</size>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherWeathervane_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <drawSize>(1.0,1.0)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(0.55, 0.45, 0.55)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherWeathervane_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <stuffCategories>
+      <li>Stony</li>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <RawMagicyte>5</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>650</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>8</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ArcaneConstruction</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherWeathervane">
+        <crystalDrawSize>1.00</crystalDrawSize>
+        <socketOffsetZ>0.0703</socketOffsetZ>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 15B. Directional Aether Draft Brazier (2.3 — 1x1 Rotatable Neolithic Tunnel Circulator & Torch) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherDraftBrazier</defName>
+    <label>aether draft brazier</label>
+    <description>A wrought-iron tripod cresset fitted with a curved directional wind-reflector hood. Fueled by Raw Magicyte or Wood of Knowledge without requiring electricity. Illuminates and gently warms underground corridors while radiating +4.0%/s clean Pure Aether (up to 115%) and propelling a steady 5-tile directional Aether draft stream down mountain tunnels and through Aether Conducting Doors.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(1,1)</size>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherDraftBrazier</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <drawSize>(1.0,1.0)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(0.55, 0.45, 0.55)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherDraftBrazier_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>36</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <RawMagicyte>4</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ArcaneConstruction</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.5</fuelConsumptionRate>
+        <fuelCapacity>30.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+            <li>TM_KnowledgeWood</li>
+          </thingDefs>
+        </fuelFilter>
+        <initialFuelPercent>0</initialFuelPercent>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>8.0</glowRadius>
+        <glowColor>(82, 224, 255, 0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <compClass>CompHeatPusherPowered</compClass>
+        <heatPerSecond>3.5</heatPerSecond>
+        <heatPushMaxTemperature>21</heatPushMaxTemperature>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherDraftBrazier">
+        <draftCorridorLength>5</draftCorridorLength>
+        <draftVelocityPerStep>0.22</draftVelocityPerStep>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowDraftBrazierFlow</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 15C. Mountain's Heart / Geomantic Ley-Tap (4.1 — 2x2 Subterranean Medieval Source) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_GeomanticLeyTap</defName>
+    <label>mountain's heart ley-tap</label>
+    <description>A stepped dwarven stone well driven into a subterranean geomantic fissure beneath Overhead Mountain (or underground basement floors). Requires no electricity or fuel. Continuously draws +18%/s clean Earth Aether from deep bedrock up to 135% subterranean equilibrium and emits a steady radial flow pulse so deep mountain bases never stagnate. Must be spaced at least 16 tiles apart from other ley-taps.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/GeomanticLeyTap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <drawSize>(2.04,2.04)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.7, 0.6, 1.7)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/GeomanticLeyTap_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.70</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Rare</tickerType>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <canOverlapZones>false</canOverlapZones>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>120</costStuffCount>
+    <costList>
+      <RawMagicyte>35</RawMagicyte>
+      <Jade>10</Jade>
+    </costList>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <WorkToBuild>4200</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <Beauty>18</Beauty>
+    </statBases>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ManaStorage</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>5.8</glowRadius>
+        <glowColor>(76, 226, 245, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_GeomanticLeyTap">
+        <minTapSpacing>16.0</minTapSpacing>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_GeomanticLeyTap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- 15D. Aether Carousel Windmill (5.1 — 2x2 Unpowered Medieval Flow Rotor & Workbench Driver) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherWindmill</defName>
+    <label>aether carousel windmill</label>
+    <description>A medieval vertical-axis Aether rotor with four curved mana-cloth wind-scoops turning around a magicyte spindle. Requires no electricity: catches ambient Aether currents from valley winds, Draft Braziers, Aether Breeze cantrips, or Mountain's Heart pulses. As its rotor spins, mechanical arcane linkage accelerates nearby workbenches within 4.9 tiles by up to +35% and relays flow momentum onward through corridors and conduits.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherWindmill_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <drawSize>(2.04,2.04)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(1.65, 0.75, 1.65)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherWindmill_MenuIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.60</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <canOverlapZones>false</canOverlapZones>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList>
+      <WoodLog>75</WoodLog>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>460</MaxHitPoints>
+      <WorkToBuild>3400</WorkToBuild>
+      <Flammability>0.25</Flammability>
+      <Beauty>10</Beauty>
+    </statBases>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites>
+      <li>TM_ManaStorage</li>
+    </researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherWindmill">
+        <effectRadius>4.9</effectRadius>
+        <maxWorkbenchSpeedOffset>0.35</maxWorkbenchSpeedOffset>
+        <rotorDrawSize>2.04</rotorDrawSize>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherWindmillRadius</li>
+    </placeWorkers>
   </ThingDef>
 
 </Defs>

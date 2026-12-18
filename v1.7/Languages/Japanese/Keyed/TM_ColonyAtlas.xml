@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>サブブランチ</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>木立の上限: {0}/{1} 本の知識の樹が稼働中</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>成長停止: 知識の樹の上限 {0} 本に到達（マップ上 {1} 本）</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>エーテル枯渇 ({0}% &lt; 20%): 成長停止 · 木立吸収 ×{2} ({1} 本)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>エーテル枯渇 ({0}% &lt; 25%): マナ不足で枯死進行中（木材収穫なし） · 木立吸収 ×{2} ({1} 本)</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>エーテル不足 ({0}%): 成長速度 {1}% · 木立吸収 ×{3} ({2} 本)</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>エーテル供給 ({0}%): 成長速度 {1}% · 木立吸収 ×{3} ({2} 本)</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>マップあたりの知識の樹の上限（{0}本）に達しています</TM_TreeOfKnowledge_MaxCapReached>

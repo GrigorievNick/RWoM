@@ -1094,6 +1094,9 @@ internal static class MegaUpdateBlock1Tests
         };
 
         string workshopRoot = @"C:\Program Files (x86)\Steam\steamapps\workshop\content\294100";
+        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(RimWorld.Skyfaller).TypeHandle);
+        System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(RimWorld.SkyfallerDrawPosUtility).TypeHandle);
+        RuntimeLog.Clear();
 
         // 2. RimLayers (3823557965) live assembly integration check
         string rlDll = Path.Combine(workshopRoot, "3823557965", "Assemblies", "RimLayers.dll");
@@ -1235,6 +1238,7 @@ internal static class MegaUpdateBlock1Tests
             Type drLaunchPatchType = drMainAsm.GetType("ZLevels.Patch_Projectile_Launch", throwOnError: true)!;
             Type drPolicyType = drMainAsm.GetType("ZLevels.ZDownShotPolicy", throwOnError: true)!;
 
+            RuntimeLog.Clear();
             RuntimeLog.EnsureHeadlessDefOfInitialized(drDefOfType);
             var zlOpenAir = Blank<TerrainDef>();
             zlOpenAir.defName = "ZL_OpenAir";

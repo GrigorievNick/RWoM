@@ -133,7 +133,7 @@
   <TM_Atlas_SubBranchTag>Sub-ramo</TM_Atlas_SubBranchTag>
   <TM_TreeOfKnowledge_InspectCapActive>Limite do bosque: {0}/{1} Árvores do Conhecimento ativas</TM_TreeOfKnowledge_InspectCapActive>
   <TM_TreeOfKnowledge_InspectCapPaused>Crescimento parado: limite de {0} Árvores do Conhecimento atingido ({1} no mapa)</TM_TreeOfKnowledge_InspectCapPaused>
-  <TM_TreeOfKnowledge_InspectAetherHalted>Sem éter ({0}% &lt; 20%): crescimento parado · Dreno ×{2} ({1} árvores)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Sem éter ({0}% &lt; 25%): definhando sem mana (sem madeira) · Dreno ×{2} ({1} árvores)</TM_TreeOfKnowledge_InspectAetherHalted>
   <TM_TreeOfKnowledge_InspectAetherSlowed>Éter baixo ({0}%): crescimento {1}% · Dreno ×{3} ({2} árvores)</TM_TreeOfKnowledge_InspectAetherSlowed>
   <TM_TreeOfKnowledge_InspectAetherHealthy>Nutrição etérea ({0}%): crescimento {1}% · Dreno ×{3} ({2} árvores)</TM_TreeOfKnowledge_InspectAetherHealthy>
   <TM_TreeOfKnowledge_MaxCapReached>limite de {0} Árvores do Conhecimento por mapa atingido</TM_TreeOfKnowledge_MaxCapReached>
