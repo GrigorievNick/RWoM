@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,25 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            // Golem energy core
+            Run("golem energy core comps", GolemEnergyCore.AddComps);
+            TryPatch(harmony, "energy core bill only once",
+                AccessTools.Method(typeof(Bill_Production), "ShouldDoNow"),
+                postfix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.ShouldDoNow_Postfix)));
+            bool coreDroppers = false;
+            try
+            {
+                coreDroppers = GolemEnergyCore.AnyDropper();
+            }
+            catch
+            {
+            }
+            if (coreDroppers)
+                TryPatch(harmony, "wild golems drop energy cores",
+                    AccessTools.Method(typeof(Pawn), "Kill"),
+                    prefix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.Kill_Prefix)),
+                    postfix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.Kill_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
