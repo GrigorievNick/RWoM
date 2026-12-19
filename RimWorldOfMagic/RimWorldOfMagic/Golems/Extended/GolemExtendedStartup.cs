@@ -32,7 +32,13 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(Bill_Production), "ShouldDoNow"),
                 postfix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.ShouldDoNow_Postfix)));
             bool coreDroppers = false;
-            try { coreDroppers = GolemEnergyCore.AnyDropper(); } catch { }
+            try
+            {
+                coreDroppers = GolemEnergyCore.AnyDropper();
+            }
+            catch
+            {
+            }
             if (coreDroppers)
                 TryPatch(harmony, "wild golems drop energy cores",
                     AccessTools.Method(typeof(Pawn), "Kill"),
