@@ -223,7 +223,13 @@ namespace TorannMagic.Golems.Extended
                 if (!t.melee && los && d <= t.reach + 1f)
                 {
                     float cover = 0f;
-                    try { cover = CoverUtility.CalculateOverallBlockChance(c, t.pos, map); } catch { }
+                    try
+                    {
+                        cover = CoverUtility.CalculateOverallBlockChance(c, t.pos, map);
+                    }
+                    catch
+                    {
+                    }
                     score -= 4f * (1f - cover);
                 }
                 if (los && d <= props.range && (!canShoot || d < shootDist))
