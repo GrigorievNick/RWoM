@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Let crafters work upgrade bills on the dormant ward and mana spheres (RoM lists golem workstations explicitly). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+      <value>
+        <li>TM_WardSphere_Workstation</li>
+        <li>TM_ManaSphere_Workstation</li>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

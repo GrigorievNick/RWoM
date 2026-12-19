@@ -30,6 +30,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "magic sphere attunement",
                 AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
                 prefix: M(typeof(SphereAttunePatch), nameof(SphereAttunePatch.Prefix)));
+
+            // Ward sphere
+            TryPatch(harmony, "ward sphere intercepts projectiles",
+                AccessTools.Method(typeof(Projectile), "CheckForFreeInterceptBetween"),
+                prefix: M(typeof(WardSpherePatch), nameof(WardSpherePatch.Prefix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
