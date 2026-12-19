@@ -97,6 +97,9 @@ namespace TorannMagic
 
         protected virtual void CheckSpring(Pawn p)
         {
+            // Tick checks all 9 cells in one pass; once one pawn springs the trap,
+            // the others must not spring it again (e.g. one lightning eye per lightning trap).
+            if (!Armed) return;
             if (!(Rand.Value < SpringChance(p))) return;
 
             this.Spring(p);
