@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 using Verse.AI;
 
@@ -24,6 +25,19 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "sleeping golems don't run AI (interval)",
                 AccessTools.Method(typeof(Pawn_JobTracker), "JobTrackerTickInterval"),
                 prefix: M(typeof(DormantGolemAI), nameof(DormantGolemAI.JobTick_Prefix)));
+
+            // Bone golem, gem enchanting, upgrade groups, Arcane Brand
+            TryPatch(harmony, "bone golem: ugly where it stands",
+                AccessTools.Method(typeof(BeautyUtility), nameof(BeautyUtility.CellBeauty)),
+                postfix: M(typeof(BoneGolem), nameof(BoneGolem.CellBeauty_Postfix)));
+            TryPatch(harmony, "bone golem: never tames",
+                AccessTools.Method(typeof(WorkGiver_Tame), nameof(WorkGiver_Tame.ShouldSkip)),
+                postfix: M(typeof(BoneGolem), nameof(BoneGolem.TameSkip_Postfix)));
+            TryPatch(harmony, "golem upgrade groups (bill list)",
+                AccessTools.PropertyGetter(typeof(RecipeDef), nameof(RecipeDef.AvailableNow)),
+                postfix: M(typeof(GolemUpgradeGroup), nameof(GolemUpgradeGroup.AvailableNow_Postfix)));
+            Run("golem gem slots", GolemEnchant.AddComps);
+            Run("arcane brand golem spell power", () => GolemSpellPower.Multiplier = ArcaneBrand.Multiplier);
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
