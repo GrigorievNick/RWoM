@@ -19,9 +19,11 @@ namespace TorannMagic.Golems.Extended
         // any sphere golem (magic, ward, mana, ...): they share the TM_SphereOrb body
         public static bool Is(Pawn p) => p?.RaceProps?.body?.defName == "TM_SphereOrb";
 
-        // golemancer, if alive and on the sphere's map
+        // the carrier crab of a wing sphere, else the golemancer, if alive and on the sphere's map
         public static Pawn MasterHere(Pawn sphere)
         {
+            Pawn crab = CompCrabCarrier.AnchorFor(sphere);
+            if (crab != null) return crab;
             Pawn m = GolemStanceUtil.Master(sphere);
             return GolemStanceUtil.OnSameMap(sphere, m) ? m : null;
         }

@@ -31,6 +31,11 @@ namespace TorannMagic.Golems.Extended
                 AccessTools.Method(typeof(MassUtility), "Capacity"),
                 postfix: M(typeof(CarrierCapacity), nameof(CarrierCapacity.Capacity_Postfix)));
 
+            // Crab carrier
+            TryPatch(harmony, "crab carrier holds its docked spheres",
+                AccessTools.Method(typeof(Pawn), nameof(Pawn.GetChildHolders)),
+                postfix: M(typeof(CarrierHolderPatch), nameof(CarrierHolderPatch.ChildHolders_Postfix)));
+
             // Magic sphere
             TryPatch(harmony, "magic sphere attunement",
                 AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
