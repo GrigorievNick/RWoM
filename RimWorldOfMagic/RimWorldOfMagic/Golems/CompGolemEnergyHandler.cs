@@ -45,7 +45,15 @@ namespace TorannMagic.Golems
             SetEnergy(storedEnergy);
         }
 
-        public float StoredEnergyMax => Props.storedEnergyMax + (Props.storedEnergyMaxUpgradeIncrease * storedEnergyUpgradeCount);
+        public float StoredEnergyMax
+        {
+            get
+            {
+                float max = Props.storedEnergyMax + (Props.storedEnergyMaxUpgradeIncrease * storedEnergyUpgradeCount);
+                Extended.GolemEnchant.ModifyStoredEnergyMax(this, ref max);
+                return max;
+            }
+        }
         public new float StoredEnergyPct => StoredEnergy / StoredEnergyMax;
         public bool CanUpgrade_EnergyMax => storedEnergyUpgradeCount < Props.storedEnergyMaxUpgrades;
         public void Upgrade_StoredEnergy(int level)
@@ -53,7 +61,15 @@ namespace TorannMagic.Golems
             storedEnergyUpgradeCount = level;
         }
 
-        public float ChargePerHour => Props.selfChargePerHour * energyRegenerationFactor;
+        public float ChargePerHour
+        {
+            get
+            {
+                float charge = Props.selfChargePerHour * energyRegenerationFactor;
+                Extended.GolemEnchant.ModifyChargePerHour(this, ref charge);
+                return charge;
+            }
+        }
         public void Upgrade_RegenerationFactor(int level)
         {
             energyRegenerationFactor = 1f + ((float)level * Props.selfChargeUpgradeFactor);
@@ -83,7 +99,15 @@ namespace TorannMagic.Golems
             StoredEnergyFieldRef(this) = Mathf.Clamp(amount, 0f, StoredEnergyMax);            
         }
 
-        public float ConversionEfficiency => Props.conversionEfficiency + (Props.conversionEfficiencyUpgradeIncrease * conversionEfficiencyUpgradeCount);
+        public float ConversionEfficiency
+        {
+            get
+            {
+                float eff = Props.conversionEfficiency + (Props.conversionEfficiencyUpgradeIncrease * conversionEfficiencyUpgradeCount);
+                Extended.GolemEnchant.ModifyConversionEfficiency(this, ref eff);
+                return eff;
+            }
+        }
         public void Upgrade_ConversionEfficiency(int level)
         {
             conversionEfficiencyUpgradeCount = level;

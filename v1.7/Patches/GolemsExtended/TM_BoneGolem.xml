@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Let crafters work upgrade bills on the dormant bone golem (RoM lists golem workstations explicitly). -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/WorkGiverDef[defName="DoBillsGolemBuilding"]/fixedBillGiverDefs</xpath>
+      <value>
+        <li>TM_BoneGolem_Workstation</li>
+      </value>
+    </match>
+  </Operation>
+
+  <!-- RoM picks each golem's work behavior by pawn kind: the bone golem works like the wood golem. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThinkTreeDef[defName="TM_Golem_BehaviorCore"]/thinkRoot/subNodes</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/ThinkTreeDef[defName="TM_Golem_BehaviorCore"]/thinkRoot/subNodes</xpath>
+      <value>
+        <li Class="ThinkNode_ConditionalPawnKind">
+          <pawnKind>TM_BoneGolemK</pawnKind>
+          <subNodes>
+            <li Class="ThinkNode_Subtree">
+              <treeDef>TM_Golem_WoodBehavior</treeDef>
+              <leaveJoinableLordIfIssuesJob>true</leaveJoinableLordIfIssuesJob>
+            </li>
+          </subNodes>
+        </li>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>
