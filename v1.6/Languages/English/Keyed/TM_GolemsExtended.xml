@@ -13,4 +13,22 @@
   <!-- Part 19: crab hauler -->
   <TM_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</TM_CrabPylonInspect>
 
+  <!-- Part 16: magic sphere -->
+  <TM_SphereAttuned>The magic sphere is now attuned to {0}.</TM_SphereAttuned>
+  <TM_SphereElementInspect>Element: {0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>arcane</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>death</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>earth</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>fire</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>ice</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>lightning</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>Hold fire</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>Stop the magic sphere from casting bolts on its own. An ice sphere still puts out fires.</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>holding fire</TM_SphereHoldingFire>
+
+  <!-- Part 18: ward + mana spheres -->
+  <TM_WardInspect>Ward: {0} per shot, strikes every {1} s, {2} cells</TM_WardInspect>
+  <TM_WardCount>Shots stopped: {0}</TM_WardCount>
+  <TM_ManaSphereInspect>Mana: {0}% per {1} s to each mage within {2} cells, {3} energy per 1%. Given so far: {4}%</TM_ManaSphereInspect>
+
 </LanguageData>
