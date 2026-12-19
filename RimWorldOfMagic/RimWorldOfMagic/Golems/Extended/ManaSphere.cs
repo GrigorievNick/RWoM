@@ -72,7 +72,7 @@ namespace TorannMagic.Golems.Extended
         public CompProperties_ManaSphere Props => (CompProperties_ManaSphere)props;
         private Pawn Sphere => parent as Pawn;
 
-        public float Flow => Props.baseFlow + Props.flowPerLevel * SphereUtil.UpgradeLevel(Sphere, Props.flowUpgrade);
+        public float Flow => (Props.baseFlow + Props.flowPerLevel * SphereUtil.UpgradeLevel(Sphere, Props.flowUpgrade)) * CompCrabCarrier.WingSpeedFactor(Sphere);
         public float EnergyPerMana => Props.energyPerMana * Mathf.Max(0.2f, 1f - Props.conduitPerLevel * SphereUtil.UpgradeLevel(Sphere, Props.conduitUpgrade));
 
         public override void PostExposeData()
@@ -96,7 +96,7 @@ namespace TorannMagic.Golems.Extended
             if (energy == null) return;
 
             List<Pawn> targets = ManaUtil.MagesNear(s.Map, s.Position, Props.radius);
-            Pawn master = SphereUtil.MasterHere(s);
+            Pawn master = GolemStanceUtil.Master(s);   // golemancer first, even when the sphere guards a crab
             if (master != null && targets.Remove(master)) targets.Insert(0, master);
 
             float flow = Flow;

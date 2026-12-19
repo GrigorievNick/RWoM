@@ -37,13 +37,19 @@ namespace TorannMagic.Golems.Extended
         }
     }
 
-    // Think-tree gate: true when the crab carries a pylon (use invert to gate hauling)
+    // Think-tree gate: true when the crab carries a pylon or a mana well (use invert to gate hauling)
     public class ThinkNode_ConditionalCrabPylon : ThinkNode_Conditional
     {
         protected override bool Satisfied(Pawn pawn)
         {
-            try { return CompCrabPylon.HasPylon(pawn); }
-            catch { return false; }
+            try
+            {
+                return CompCrabPylon.HasPylon(pawn) || CompCrabManaWell.HasWell(pawn);
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 
