@@ -1,0 +1,275 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using TorannMagic.Golems;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace TorannMagic.Golems.Extended
+{
+    // Golem def extension: golems of this kind start with "rest when idle" on and these settings
+    public class GolemRestIdleDefaults : DefModExtension
+    {
+        public float threatRange = 0f;
+        public bool followsMaster = true;
+        public bool followsMasterDrafted = true;
+    }
+
+    // "Rest when idle": the golem sleeps in its workstation whenever nothing needs it, wakes when its golemancer
+    // drafts (needs "follows master" + "only when drafted") or an enemy is in its threat range, and goes back
+    // to sleep after 10 s idle. Turning it on lowers the wake threshold to 10% (old value is put back when off).
+    public class GolemStandbyState : GameComponent
+    {
+        public const int CheckTicks = 60;
+        public const int IdleTicks = 600;
+        public const float IdleAwaken = 0.1f;
+        // RoM's default, used when the old wake threshold was never recorded
+        public const float RomDefaultAwaken = 1f;
+
+        private HashSet<string> on = new HashSet<string>();
+        private HashSet<string> defaulted = new HashSet<string>();
+        private Dictionary<string, float> savedAwaken = new Dictionary<string, float>();
+        private readonly Dictionary<int, int> idleSince = new Dictionary<int, int>();
+        private readonly HashSet<int> sentToRest = new HashSet<int>();
+
+        public GolemStandbyState(Game game) { }
+
+        public static GolemStandbyState Get() => Current.Game?.GetComponent<GolemStandbyState>();
+
+        public bool IsOn(Pawn golem) => golem != null && on.Contains(golem.ThingID);
+
+        public void Set(Pawn golem, bool value, CompGolem comp)
+        {
+            if (golem == null) return;
+            if (value)
+            {
+                on.Add(golem.ThingID);
+                ForceIdleAwaken(golem, comp);
+            }
+            else
+            {
+                on.Remove(golem.ThingID);
+                RestoreAwaken(golem, comp);
+            }
+        }
+
+        private void ForceIdleAwaken(Pawn golem, CompGolem comp)
+        {
+            if (golem == null || comp == null || comp.energyPctShouldAwaken <= IdleAwaken) return;
+            if (!savedAwaken.ContainsKey(golem.ThingID)) savedAwaken[golem.ThingID] = comp.energyPctShouldAwaken;
+            comp.energyPctShouldAwaken = IdleAwaken;
+        }
+
+        private void RestoreAwaken(Pawn golem, CompGolem comp)
+        {
+            try
+            {
+                if (golem == null) return;
+                bool had = savedAwaken.TryGetValue(golem.ThingID, out float old);
+                savedAwaken.Remove(golem.ThingID);
+                if (comp == null || comp.energyPctShouldAwaken > IdleAwaken + 0.001f) return; // player already changed it
+                comp.energyPctShouldAwaken = had ? old : RomDefaultAwaken;
+            }
+            catch (Exception e) { GolemLog.ErrorOnce("golem-standby-restore", "Restoring the golem's wake threshold failed; it stays at 10%.", e); }
+        }
+
+        // once per golem: apply GolemRestIdleDefaults from its def, if any
+        private void ApplyDefaults(Pawn golem, CompGolem comp)
+        {
+            if (golem == null || comp == null || defaulted.Contains(golem.ThingID)) return;
+            defaulted.Add(golem.ThingID);
+            GolemRestIdleDefaults ext = golem.def.GetModExtension<GolemRestIdleDefaults>();
+            if (ext == null) return;
+            comp.threatRange = ext.threatRange;
+            comp.followsMaster = ext.followsMaster;
+            comp.followsMasterDrafted = ext.followsMasterDrafted;
+            Set(golem, true, comp);
+        }
+
+        // the golemancer wants this golem awake
+        public static bool MasterCalls(CompGolem comp, Map map)
+        {
+            if (comp == null || !comp.followsMaster || !comp.followsMasterDrafted) return false;
+            Pawn m = comp.pawnMaster;
+            if (m == null || m.Dead || !m.Spawned || m.Map != map) return false;
+            return m.Drafted;
+        }
+
+        public override void GameComponentTick()
+        {
+            if (on.Count == 0 && Find.TickManager.TicksGame % 600 != 0) return; // still pick up new defaulted golems now and then
+            if (Find.TickManager.TicksGame % CheckTicks != 0) return;
+            List<Map> maps = Find.Maps;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                try { CheckMap(maps[i]); }
+                catch (Exception e) { GolemLog.ErrorOnce("golem-standby-map", "Golem rest-when-idle check failed; skipped.", e); }
+            }
+        }
+
+        private void CheckMap(Map map)
+        {
+            int now = Find.TickManager.TicksGame;
+
+            // dormant golems: wake when called
+            foreach (Building b in map.listerBuildings.allBuildingsColonist.ToList())
+            {
+                if (!(b is Building_TMGolemBase ws)) continue;
+                try
+                {
+                    Pawn g = ws.GolemPawn;
+                    CompGolem comp = ws.GolemComp;
+                    if (g == null || comp == null) continue;
+                    ApplyDefaults(g, comp);
+                    if (!IsOn(g)) continue;
+                    ForceIdleAwaken(g, comp);
+                    if (ws.activating || !MasterCalls(comp, map)) continue;
+                    CompFlickable flick = ws.GetComp<CompFlickable>();
+                    if (flick != null && !flick.SwitchIsOn) continue;
+                    if (ws.GolemDef != null && ws.Energy != null && ws.Energy.StoredEnergyPct < ws.GolemDef.minimumEnergyPctToActivate) continue;
+                    if (!ws.CanActivate(out _)) continue;
+                    ws.activating = true;
+                }
+                catch (Exception e) { GolemLog.ErrorOnce("golem-standby-wake-" + b.ThingID, "Golem rest-when-idle wake check failed for " + b.LabelShort + "; skipped.", e); }
+            }
+
+            // awake golems: go to sleep when idle
+            foreach (Pawn p in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).ToList())
+            {
+                if (!(p is TMPawnGolem)) continue;
+                try
+                {
+                    CompGolem comp = p.TryGetComp<CompGolem>();
+                    if (comp == null) continue;
+                    ApplyDefaults(p, comp);
+                    if (!IsOn(p)) { idleSince.Remove(p.thingIDNumber); continue; }
+
+                    if (StayUp(p, comp))
+                    {
+                        idleSince.Remove(p.thingIDNumber);
+                        if (sentToRest.Remove(p.thingIDNumber) && comp.shouldDespawn)
+                        {
+                            // called back while walking home: cancel the rest
+                            comp.shouldDespawn = false;
+                            comp.despawnNow = false;
+                            if (p.CurJobDef == JobDefOf.Goto) p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+                        }
+                        continue;
+                    }
+                    if (comp.shouldDespawn) continue; // already heading to rest
+                    if (!idleSince.TryGetValue(p.thingIDNumber, out int since)) { idleSince[p.thingIDNumber] = now; continue; }
+                    if (now - since < IdleTicks) continue;
+                    idleSince.Remove(p.thingIDNumber);
+                    GoRest(p, comp);
+                }
+                catch (Exception e) { GolemLog.ErrorOnce("golem-standby-" + p.ThingID, "Golem rest-when-idle failed for " + p.LabelShort + "; skipped.", e); }
+            }
+        }
+
+        private static bool StayUp(Pawn p, CompGolem comp)
+        {
+            if (p.Drafted || p.Downed || p.IsBurning() || p.GetLord() != null) return true;
+            if (p.CurJob != null && p.CurJob.playerForced) return true;
+            if (MasterCalls(comp, p.Map)) return true;
+            if (p.mindState != null && Find.TickManager.TicksGame - p.mindState.lastHarmTick < 300) return true;
+            if (comp.threatRange > 0f)
+            {
+                if (comp.ActiveThreat != null) return true;
+                Pawn enemy = TM_Calc.FindNearbyEnemy(p, Mathf.RoundToInt(comp.threatRange));
+                if (enemy != null && comp.TargetIsValid(p, enemy)) return true;
+            }
+            return false;
+        }
+
+        private void GoRest(Pawn p, CompGolem comp)
+        {
+            Map map = p.Map;
+            sentToRest.Add(p.thingIDNumber);
+            comp.shouldDespawn = true;
+            if (comp.dormantMap == map && comp.dormantPosition.IsValid && comp.dormantPosition.InBounds(map)
+                && comp.dormantPosition.Walkable(map) && comp.dormantPosition.Standable(map)
+                && p.CanReach(comp.dormantPosition, PathEndMode.OnCell, Danger.Deadly))
+            {
+                Job go = JobMaker.MakeJob(JobDefOf.Goto, comp.dormantPosition);
+                go.locomotionUrgency = LocomotionUrgency.Walk;
+                p.jobs.StartJob(go, JobCondition.InterruptForced);
+            }
+            else
+            {
+                comp.despawnNow = true; // rest where it stands
+                if (!map.IsPlayerHome)
+                    Messages.Message("TM_GolemRestAway".Translate(p.LabelShort), new LookTargets(p.Position, map), MessageTypeDefOf.CautionInput, false);
+            }
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Collections.Look(ref on, "golemRestIdle", LookMode.Value);
+            Scribe_Collections.Look(ref defaulted, "golemRestIdleDefaulted", LookMode.Value);
+            Scribe_Collections.Look(ref savedAwaken, "golemRestIdleSavedAwaken", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (on == null) on = new HashSet<string>();
+                if (defaulted == null) defaulted = new HashSet<string>();
+                if (savedAwaken == null) savedAwaken = new Dictionary<string, float>();
+            }
+        }
+    }
+
+    public static class GolemStandbyGizmos
+    {
+        private static Command_Toggle Make(Pawn golem, CompGolem comp)
+        {
+            return new Command_Toggle
+            {
+                defaultLabel = "TM_GolemRestIdle".Translate(),
+                defaultDesc = "TM_GolemRestIdleDesc".Translate(),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/DraftOff", false) ?? BaseContent.BadTex,
+                isActive = () => GolemStandbyState.Get()?.IsOn(golem) ?? false,
+                toggleAction = () =>
+                {
+                    var s = GolemStandbyState.Get();
+                    s?.Set(golem, !s.IsOn(golem), comp);
+                },
+            };
+        }
+
+        // TMPawnGolem.GetGizmos: energy bar first, rest-when-idle toggle last
+        public static IEnumerable<Gizmo> AddPawnGizmos(TMPawnGolem golem, IEnumerable<Gizmo> gizmos)
+        {
+            try
+            {
+                if (golem == null || golem.Faction != Faction.OfPlayer) return gizmos;
+                CompGolem comp = golem.TryGetComp<CompGolem>();
+                if (comp == null || GolemStandbyState.Get() == null) return gizmos;
+                return new Gizmo[] { new Gizmo_GolemEnergy(comp) }.Concat(gizmos).Concat(new Gizmo[] { Make(golem, comp) });
+            }
+            catch (Exception e)
+            {
+                GolemLog.ErrorOnce("golem-standby-gizmo", "Rest-when-idle button failed; it is hidden.", e);
+                return gizmos;
+            }
+        }
+
+        // Building_TMGolemBase.GetGizmos: extra buttons for the dormant golem
+        public static IEnumerable<Gizmo> AddWorkstationGizmos(Building_TMGolemBase ws)
+        {
+            try
+            {
+                if (ws == null || ws.Faction != Faction.OfPlayer) return Enumerable.Empty<Gizmo>();
+                Pawn g = ws.GolemPawn;
+                CompGolem comp = ws.GolemComp;
+                if (g == null || comp == null || GolemStandbyState.Get() == null) return Enumerable.Empty<Gizmo>();
+                return new Gizmo[] { Make(g, comp) };
+            }
+            catch (Exception e)
+            {
+                GolemLog.ErrorOnce("golem-standby-gizmo-ws", "Rest-when-idle button on the workstation failed; it is hidden.", e);
+                return Enumerable.Empty<Gizmo>();
+            }
+        }
+    }
+}
