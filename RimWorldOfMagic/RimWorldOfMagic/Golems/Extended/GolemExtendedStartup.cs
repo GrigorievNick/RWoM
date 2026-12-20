@@ -48,6 +48,13 @@ namespace TorannMagic.Golems.Extended
                     AccessTools.Method(typeof(Pawn), "Kill"),
                     prefix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.Kill_Prefix)),
                     postfix: M(typeof(GolemEnergyCore), nameof(GolemEnergyCore.Kill_Postfix)));
+
+            TryPatch(harmony, "wake sleeping golems for Form/Reform caravan",
+                AccessTools.Method(typeof(Dialog_FormCaravan), "PostOpen"),
+                prefix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostOpen_Prefix)));
+            TryPatch(harmony, "woken golems go back to sleep after the caravan window",
+                AccessTools.Method(typeof(Dialog_FormCaravan), "PostClose"),
+                postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostClose_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
