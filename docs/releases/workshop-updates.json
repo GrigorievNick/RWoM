@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.106",
+      "version": "1.7.2.107",
       "updatedDate": "2026-12-20",
       "changelog": [
+        {
+          "version": "1.7.2.107",
+          "date": "2026-12-20",
+          "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
+        },
         {
           "version": "1.7.2.106",
           "date": "2026-12-20",
@@ -64,11 +69,6 @@
           "version": "1.7.2.96",
           "date": "2026-12-16",
           "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
-        },
-        {
-          "version": "1.7.2.95",
-          "date": "2026-12-16",
-          "note": "Canonical Vanilla+RWoM Arcane Implant & Implanter icons (17 textures), living Ambient Aether Mana Ecology (50% mana drain/regen pivot, air draw, essence multipliers, perpetual Golem ambient siphon, death Necrotic/mana release), 1x1 Wild Mana Crystal Blooms (300u high-capacity stabilizer, 20 stage/crust sprites, layered <50% reverse sublimation, lossy Mana Crystal harvesting), passive >200% Wind-Catcher Funnel hydrodynamics, 3 Aether Architecture Doors, Odyssey ship hull & vacuum barrier impermeability, Disembodied Spirit no-sleep fix, and Beta Ranger Bow Training / Bladedancer Grimoire fixes across 8 languages"
         }
       ]
     },

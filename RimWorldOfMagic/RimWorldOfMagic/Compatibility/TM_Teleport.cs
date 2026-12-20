@@ -31,6 +31,20 @@ namespace TorannMagic.Compatibility
             if (!CanMove(pawn, destination)) return false;
             pawn.Position = destination;
             pawn.Notify_Teleported(endCurrentJob: false);
+            try
+            {
+                if (ModOptions.Settings.Instance?.cameraSnap == true
+                    && pawn.Spawned
+                    && pawn.Faction == RimWorld.Faction.OfPlayerSilentFail
+                    && Find.CurrentMap == pawn.Map
+                    && Find.Selector?.IsSelected(pawn) == true)
+                {
+                    Find.CameraDriver?.JumpToCurrentMapLoc(destination);
+                }
+            }
+            catch
+            {
+            }
             return true;
         }
     }

@@ -28,6 +28,8 @@ internal static class MultiBugBatchTests
         yield return new("MultiBugBatch.AetherConduitRendersUnderFloors", AetherConduitUnderFloors);
         yield return new("MultiBugBatch.AlphaBooksRuinedLibraryPoolAndChances", AlphaBooksRuinedLibraryIntegration);
         yield return new("MultiBugBatch.FR1NeolithicAndMedievalAetherBuildingsAndParity", FR1TierBuildingsAndParity);
+        yield return new("MultiBugBatch.StaminaRegenMultiplierArrowAndClamp", StaminaRegenMultiplierArrowAndClamp);
+        yield return new("MultiBugBatch.MightPostExposeDataRespectsLearnedAndBetaState", MightPostExposeDataRespectsLearnedAndBetaState);
     }
 
     private static TMAbilityDef MakeAbility(string defName, float upkeepEnergyCost, VerbProperties_Ability mainVerb)
@@ -350,6 +352,317 @@ internal static class MultiBugBatchTests
                 Check.Equal(true, !string.IsNullOrWhiteSpace(ldoc.Root!.Element(dn + ".label")?.Value), $"{lang} defines {dn}.label");
                 Check.Equal(true, !string.IsNullOrWhiteSpace(ldoc.Root!.Element(dn + ".description")?.Value), $"{lang} defines {dn}.description");
             }
+        }
+    }
+
+    private static void StaminaRegenMultiplierArrowAndClamp(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+        var (_, _, might) = GrimoireProgressionTests.PawnWithComps(false, true);
+        Pawn pawn = might.Pawn;
+        pawn.kindDef = new PawnKindDef { defName = "Colonist" };
+        var staminaDef = TorannMagicDefOf.TM_Stamina ?? new NeedDef { defName = "TM_Stamina", needClass = typeof(Need_Stamina) };
+        var stamina = new Need_Stamina(pawn) { def = staminaDef };
+        pawn.needs.AllNeeds.Add(stamina);
+        var settings = TorannMagic.ModOptions.Settings.Instance ?? new TorannMagic.ModOptions.Settings();
+        TorannMagic.ModOptions.Settings.Instance = settings;
+        float prevMult = settings.needMultiplier;
+        var prevGame = Current.Game;
+        var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+        var tm = (TickManager)RuntimeHelpers.GetUninitializedObject(typeof(TickManager));
+        game.tickManager = tm;
+        Current.Game = game;
+        var ticksField = typeof(TickManager).GetField("ticksGameInt", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        ticksField.SetValue(tm, 1000);
+
+        try
+        {
+            // 1. needMultiplier actually scales real stamina gain (previously display-only)
+            settings.needMultiplier = 2.0f;
+            might.maxSP = 1f;
+            might.spRegenRate = 1.0f;
+            stamina.CurLevel = 0.50f;
+            ticksField.SetValue(tm, 1000);
+            stamina.GainNeed(1f);
+            Check.Equal(true, Math.Abs(stamina.baseStaminaGain - 0.03f) < 0.0001f, "baseStaminaGain applies 2.0x needMultiplier");
+            Check.Equal(true, Math.Abs(stamina.lastGainPct - 0.03f) < 0.0001f, "lastGainPct reflects 2.0x needMultiplier");
+            Check.Equal(true, Math.Abs(stamina.CurLevel - 0.56f) < 0.0001f, "CurLevel gains real 2 * 0.03 = +0.06 SP");
+            Check.Equal(1, stamina.GUIChangeArrow, "GUIChangeArrow shows UP immediately after regen tick");
+
+            // 2. GUIChangeArrow stays UP 140 ticks after NeedInterval (not just 10 ticks)
+            ticksField.SetValue(tm, 1140);
+            Check.Equal(1, stamina.GUIChangeArrow, "GUIChangeArrow stays UP at +140 ticks when regenerating");
+
+            // 3. Full bar shows real regen rate in lastGainPct while arrow is neutral (0)
+            stamina.CurLevel = 1.0f;
+            stamina.GainNeed(1f);
+            Check.Equal(true, Math.Abs(stamina.lastGainPct - 0.03f) < 0.0001f, "Full stamina bar still reports real regen rate in lastGainPct");
+            Check.Equal(1.0f, stamina.CurLevel, "Full stamina bar does not overflow MaxLevel");
+            Check.Equal(0, stamina.GUIChangeArrow, "Full stamina bar shows neutral arrow (0)");
+
+            // 4. Negative spRegenRate (e.g. stacked Giant's Blood + upkeep) clamps positive GainNeed to 0 (no backward drain)
+            might.spRegenRate = -0.25f;
+            stamina.CurLevel = 0.50f;
+            stamina.GainNeed(1f);
+            Check.Equal(true, Math.Abs(stamina.CurLevel - 0.50f) < 0.0001f, "Negative spRegenRate cannot drain stamina during GainNeed(1f)");
+            Check.Equal(0f, stamina.lastGainPct, "Clamped zero regen reports 0f lastGainPct");
+            Check.Equal(0, stamina.GUIChangeArrow, "Zero regen shows neutral arrow (0)");
+
+            // 5. CompAbilityUserMight clamps spRegenRate >= 0 in source
+            string mightSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/CompAbilityUserMight.cs"));
+            Check.Equal(true, mightSrc.Contains("this.spRegenRate = Mathf.Max(0f, 1f + _spRegenRate);"),
+                "CompAbilityUserMight clamps spRegenRate to >= 0");
+
+            // 6. Orphaned cachedStaminaNeed is invalidated even when AllNeeds.Count stays equal
+            Check.Same(stamina, might.Stamina, "Comp.Stamina caches active Need_Stamina");
+            var replacement = new Need_Stamina(pawn) { def = staminaDef };
+            pawn.needs.AllNeeds[0] = replacement; // same Count, original stamina orphaned!
+            Check.Same(replacement, might.Stamina, "Comp.Stamina switches off orphaned Need_Stamina when replaced at same AllNeeds.Count");
+            var nonStaminaNeed = (Need)RuntimeHelpers.GetUninitializedObject(typeof(Need_Rest));
+            nonStaminaNeed.def = new NeedDef { defName = "OtherNeed" };
+            pawn.needs.AllNeeds[0] = nonStaminaNeed; // same Count, no Need_Stamina left!
+            Check.Equal<Need_Stamina?>(null, might.Stamina, "Comp.Stamina drops orphaned Need_Stamina to null even when AllNeeds.Count is unchanged");
+        }
+        finally
+        {
+            settings.needMultiplier = prevMult;
+            Current.Game = prevGame;
+        }
+    }
+
+    private static void MightPostExposeDataRespectsLearnedAndBetaState(RuntimeFixture f)
+    {
+        // 1. Source invariant across all 10 built-in stamina classes in CompAbilityUserMight.PostExposeData
+        string mightSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/CompAbilityUserMight.cs"));
+        int guardIdx = mightSrc.IndexOf("else if (abilityUser.GetComp<ClassProgression.CompClassProgression>()?.State == null)", StringComparison.Ordinal);
+        Check.Equal(true, guardIdx >= 0, "PostExposeData guards all built-in stamina class blocks on Beta State == null");
+        string block = mightSrc.Substring(guardIdx, mightSrc.IndexOf("ClassProgression.SuperSoldierWeaponReload.Rebuild", guardIdx, StringComparison.Ordinal) - guardIdx);
+        Check.Equal(true, block.Contains("RestoreIfLearned"), "PostExposeData uses RestoreIfLearned helper");
+        Check.Equal(true, block.Contains("chiPower.learned && TorannMagicDefOf.TM_ChiBurst != null"), "Monk TM_ChiBurst gated on TM_Chi learned");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_WaveOfFear)"), "DeathKnight WaveOfFear is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_Whirlwind)"), "Gladiator Whirlwind is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_FirstAid)"), "SuperSoldier FirstAid is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_Possess)"), "Faceless Possess is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_PsionicStorm)"), "Psionic Storm is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_CommanderAura)"), "Commander Aura is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_TigerStrike)"), "Monk TigerStrike is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_PoisonTrap)"), "Ranger PoisonTrap is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_SeismicSlash)"), "Bladedancer SeismicSlash is not unconditionally granted");
+        Check.Equal(false, block.Contains("this.AddPawnAbility(TorannMagicDefOf.TM_Headshot)"), "Sniper Headshot is not unconditionally granted");
+
+        // 2. TM_ClassState.Grant skips TM_ChiBurst child for Beta Monk
+        string stateSrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Compatibility/TM_ClassState.cs"));
+        Check.Equal(true, stateSrc.Contains("child == TorannMagicDefOf.TM_ChiBurst && ClassProgression.MonkMartialPath.Path(comp.Pawn) != null"),
+            "TM_ClassState.Grant prevents TM_Chi child from leaking TM_ChiBurst on Beta Monk");
+
+        // 3. Need_Stamina.ExposeData round-trips lastGainPct
+        var (_, _, sampleMight) = GrimoireProgressionTests.PawnWithComps(false, true);
+        var stamDef = DefDatabase<NeedDef>.GetNamedSilentFail("TM_Stamina");
+        bool addedStamDef = false;
+        if (stamDef == null)
+        {
+            stamDef = TorannMagicDefOf.TM_Stamina ?? new NeedDef { defName = "TM_Stamina", needClass = typeof(Need_Stamina) };
+            DefDatabase<NeedDef>.Add(stamDef);
+            addedStamDef = true;
+        }
+        var origNeed = new Need_Stamina(sampleMight.Pawn) { def = stamDef, lastGainPct = 0.01545f };
+        var loadedNeed = new Need_Stamina(sampleMight.Pawn) { def = stamDef, lastGainPct = 0f };
+        string saveFile = Path.Combine(f.WorkingDirectory, "need-stamina-lastgain.xml");
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            try
+            {
+                Scribe.saver.InitSaving(saveFile, "test");
+                origNeed.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+            try
+            {
+                Scribe.loader.InitLoading(saveFile);
+                loadedNeed.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+            if (addedStamDef)
+            {
+                typeof(DefDatabase<NeedDef>).GetMethod("Remove", BindingFlags.Static | BindingFlags.NonPublic)?.Invoke(null, new object[] { stamDef });
+            }
+        }
+        Check.Equal(true, Math.Abs(loadedNeed.lastGainPct - 0.01545f) < 0.0001f,
+            $"Need_Stamina.ExposeData preserves lastGainPct across save/load (got {loadedNeed.lastGainPct})");
+
+        // 4. Runtime PostExposeData (PostLoadInit) check across Classic DeathKnight, Gladiator, Monk, SuperSoldier, and Beta DeathKnight
+        TMAbilityDef StubAb(string name)
+        {
+            var def = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            def.defName = name;
+            def.abilityClass = typeof(PawnAbility);
+            def.MainVerb = new VerbProperties_Ability { verbClass = typeof(Verb_UseAbility) };
+            return def;
+        }
+        TraitDef StubTrait(string name) => new() { defName = name };
+
+        var prevMode = Scribe.mode;
+        var prevDK = TorannMagicDefOf.DeathKnight;
+        var prevGlad = TorannMagicDefOf.Gladiator;
+        var prevMonk = TorannMagicDefOf.TM_Monk;
+        var prevSS = TorannMagicDefOf.TM_SuperSoldier;
+        var prevWave = TorannMagicDefOf.TM_WaveOfFear;
+        var prevSpite = TorannMagicDefOf.TM_Spite;
+        var prevSpite1 = TorannMagicDefOf.TM_Spite_I;
+        var prevSpite2 = TorannMagicDefOf.TM_Spite_II;
+        var prevSpite3 = TorannMagicDefOf.TM_Spite_III;
+        var prevGrave = TorannMagicDefOf.TM_GraveBlade;
+        var prevSprint = TorannMagicDefOf.TM_Sprint;
+        var prevSprint1 = TorannMagicDefOf.TM_Sprint_I;
+        var prevGrapple = TorannMagicDefOf.TM_Grapple;
+        var prevGrapple2 = TorannMagicDefOf.TM_Grapple_II;
+        var prevWhirl = TorannMagicDefOf.TM_Whirlwind;
+        var prevChi = TorannMagicDefOf.TM_Chi;
+        var prevChiBurst = TorannMagicDefOf.TM_ChiBurst;
+        var prevMed = TorannMagicDefOf.TM_Meditate;
+        var prevTiger = TorannMagicDefOf.TM_TigerStrike;
+        var prevFirstAid = TorannMagicDefOf.TM_FirstAid;
+        var prevMortar = TorannMagicDefOf.TM_60mmMortar;
+        var prevCustom = TM_ClassUtility.CustomClasses;
+        var modeProp = typeof(Scribe).GetField("mode", BindingFlags.Static | BindingFlags.Public)!;
+        try
+        {
+            TorannMagicDefOf.DeathKnight = StubTrait("DeathKnight");
+            TorannMagicDefOf.Gladiator = StubTrait("Gladiator");
+            TorannMagicDefOf.TM_Monk = StubTrait("TM_Monk");
+            TorannMagicDefOf.TM_SuperSoldier = StubTrait("TM_SuperSoldier");
+            TorannMagicDefOf.TM_WaveOfFear = StubAb("TM_WaveOfFear");
+            TorannMagicDefOf.TM_Spite = StubAb("TM_Spite");
+            TorannMagicDefOf.TM_Spite_I = StubAb("TM_Spite_I");
+            TorannMagicDefOf.TM_Spite_II = StubAb("TM_Spite_II");
+            TorannMagicDefOf.TM_Spite_III = StubAb("TM_Spite_III");
+            TorannMagicDefOf.TM_GraveBlade = StubAb("TM_GraveBlade");
+            TorannMagicDefOf.TM_Sprint = StubAb("TM_Sprint");
+            TorannMagicDefOf.TM_Sprint_I = StubAb("TM_Sprint_I");
+            TorannMagicDefOf.TM_Grapple = StubAb("TM_Grapple");
+            TorannMagicDefOf.TM_Grapple_II = StubAb("TM_Grapple_II");
+            TorannMagicDefOf.TM_Whirlwind = StubAb("TM_Whirlwind");
+            TorannMagicDefOf.TM_Chi = StubAb("TM_Chi");
+            TorannMagicDefOf.TM_ChiBurst = StubAb("TM_ChiBurst");
+            TorannMagicDefOf.TM_Meditate = StubAb("TM_Meditate");
+            TorannMagicDefOf.TM_TigerStrike = StubAb("TM_TigerStrike");
+            TorannMagicDefOf.TM_FirstAid = StubAb("TM_FirstAid");
+            TorannMagicDefOf.TM_60mmMortar = StubAb("TM_60mmMortar");
+            TM_ClassUtility.CustomClasses = new List<TorannMagic.TMDefs.TM_CustomClass>();
+
+            List<string> RunPostLoad(TraitDef traitDef, Action<CompAbilityUserMight> setup, bool withBetaState = false)
+            {
+                var (_, _, m) = GrimoireProgressionTests.PawnWithComps(false, true);
+                m.Pawn.kindDef = new PawnKindDef { defName = "Colonist" };
+                m.Pawn.story.traits.allTraits.Add(new Trait(traitDef, 0));
+                if (withBetaState)
+                {
+                    var prog = new TorannMagic.ClassProgression.CompClassProgression { parent = m.Pawn };
+                    typeof(TorannMagic.ClassProgression.CompClassProgression)
+                        .GetField("state", BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .SetValue(prog, new TorannMagic.ClassProgression.ClassProgressionState(TorannMagic.ClassProgression.Vocation.Warrior));
+                    m.Pawn.AllComps.Add(prog);
+                }
+                setup(m);
+                modeProp.SetValue(null, LoadSaveMode.PostLoadInit);
+                m.PostExposeData();
+                modeProp.SetValue(null, LoadSaveMode.Inactive);
+                return m.AbilityData.Powers.Where(p => p?.Def != null).Select(p => p.Def.defName).Distinct().OrderBy(x => x).ToList();
+            }
+
+            // Classic DeathKnight: only WaveOfFear learned
+            var dk = RunPostLoad(TorannMagicDefOf.DeathKnight, m =>
+            {
+                var pool = m.MightData.MightPowersDK;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_WaveOfFear)).learned = true;
+                var spite = pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Spite));
+                spite.learned = false; spite.level = 2;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_GraveBlade)).learned = false;
+            });
+            Check.Equal("TM_WaveOfFear", string.Join(",", dk), "Classic DeathKnight restores only learned abilities");
+
+            // Beta DeathKnight with retained trait: PostExposeData does NOT leak via legacy trait block
+            var dkBeta = RunPostLoad(TorannMagicDefOf.DeathKnight, m =>
+            {
+                var pool = m.MightData.MightPowersDK;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_WaveOfFear)).learned = true;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Spite)).learned = true;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_GraveBlade)).learned = false;
+            }, withBetaState: true);
+            Check.Equal("", string.Join(",", dkBeta), "Beta DeathKnight skips legacy PostExposeData grant block");
+
+            // Classic Gladiator: only Grapple (level 2) learned; Whirlwind/Sprint unlearned
+            var glad = RunPostLoad(TorannMagicDefOf.Gladiator, m =>
+            {
+                var pool = m.MightData.MightPowersG;
+                var grapple = pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Grapple));
+                grapple.learned = true; grapple.level = 2;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint)).learned = false;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Whirlwind)).learned = false;
+            });
+            Check.Equal("TM_Grapple_II", string.Join(",", glad), "Classic Gladiator restores only learned Grapple_II");
+
+            // Classic Gladiator legacy skill_Sprint flag restores Sprint even if learned==false
+            var gladSprint = RunPostLoad(TorannMagicDefOf.Gladiator, m =>
+            {
+                m.skill_Sprint = true;
+                var sprint = m.MightData.MightPowersG.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Sprint));
+                sprint.learned = false; sprint.level = 1;
+            });
+            Check.Equal("TM_Sprint_I", string.Join(",", gladSprint), "Classic Gladiator honors legacy skill_Sprint flag at saved tier");
+
+            // Classic Monk: Chi + Meditate learned, TigerStrike unlearned -> ChiBurst + Meditate
+            var monk = RunPostLoad(TorannMagicDefOf.TM_Monk, m =>
+            {
+                var pool = m.MightData.MightPowersM;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Chi)).learned = true;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Meditate)).learned = true;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_TigerStrike)).learned = false;
+            });
+            Check.Equal("TM_ChiBurst,TM_Meditate", string.Join(",", monk), "Classic Monk restores ChiBurst only when Chi is learned, and omits unlearned TigerStrike");
+
+            // Classic SuperSoldier: only FirstAid learned
+            var ss = RunPostLoad(TorannMagicDefOf.TM_SuperSoldier, m =>
+            {
+                var pool = m.MightData.MightPowersSS;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_FirstAid)).learned = true;
+                pool.First(p => p.TMabilityDefs.Contains(TorannMagicDefOf.TM_60mmMortar)).learned = false;
+            });
+            Check.Equal("TM_FirstAid", string.Join(",", ss), "Classic SuperSoldier restores only learned FirstAid");
+        }
+        finally
+        {
+            modeProp.SetValue(null, prevMode);
+            TorannMagicDefOf.DeathKnight = prevDK;
+            TorannMagicDefOf.Gladiator = prevGlad;
+            TorannMagicDefOf.TM_Monk = prevMonk;
+            TorannMagicDefOf.TM_SuperSoldier = prevSS;
+            TorannMagicDefOf.TM_WaveOfFear = prevWave;
+            TorannMagicDefOf.TM_Spite = prevSpite;
+            TorannMagicDefOf.TM_Spite_I = prevSpite1;
+            TorannMagicDefOf.TM_Spite_II = prevSpite2;
+            TorannMagicDefOf.TM_Spite_III = prevSpite3;
+            TorannMagicDefOf.TM_GraveBlade = prevGrave;
+            TorannMagicDefOf.TM_Sprint = prevSprint;
+            TorannMagicDefOf.TM_Sprint_I = prevSprint1;
+            TorannMagicDefOf.TM_Grapple = prevGrapple;
+            TorannMagicDefOf.TM_Grapple_II = prevGrapple2;
+            TorannMagicDefOf.TM_Whirlwind = prevWhirl;
+            TorannMagicDefOf.TM_Chi = prevChi;
+            TorannMagicDefOf.TM_ChiBurst = prevChiBurst;
+            TorannMagicDefOf.TM_Meditate = prevMed;
+            TorannMagicDefOf.TM_TigerStrike = prevTiger;
+            TorannMagicDefOf.TM_FirstAid = prevFirstAid;
+            TorannMagicDefOf.TM_60mmMortar = prevMortar;
+            TM_ClassUtility.CustomClasses = prevCustom;
         }
     }
 }

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SettingsTab_AetherFlow>以太</TM_SettingsTab_AetherFlow>
+  <TM_SettingsTab_WorldEvents>世界与事件</TM_SettingsTab_WorldEvents>
+  <TM_SettingsSub_Progression>进阶与兼职</TM_SettingsSub_Progression>
+  <TM_SettingsSub_ProgressionHint>Controls XP gain rate, Class Progression 2.0 mode, and how many classes a pawn can learn.</TM_SettingsSub_ProgressionHint>
+  <TM_SettingsSub_Resources>资源、冷却与经济</TM_SettingsSub_Resources>
+  <TM_SettingsSub_ResourcesHint>Balances mana/stamina recovery, global and combat cooldowns, cast warmup, magicyte yield, and undead upkeep.</TM_SettingsSub_ResourcesHint>
+  <TM_SettingsSub_ArcaneLimits>奥术密度与魔力虚弱</TM_SettingsSub_ArcaneLimits>
+  <TM_SettingsSub_ArcaneLimitsHint>Manages Paracyte soft caps and daily safe mana expenditure before Arcane Weakness begins.</TM_SettingsSub_ArcaneLimitsHint>
+  <TM_SettingsSub_Rules>玩法规则与机制</TM_SettingsSub_Rules>
+  <TM_SettingsSub_RulesHint>Toggles cross-elemental spell reactions, special class rules, automatic zones, and slave scribing.</TM_SettingsSub_RulesHint>
+  <TM_SettingsSub_AetherCore>以太流动总开关</TM_SettingsSub_AetherCore>
+  <TM_SettingsSub_AetherCoreHint>Enables or disables the entire ambient mana currents, Aether engineering, and crystals subsystem.</TM_SettingsSub_AetherCoreHint>
+  <TM_SettingsSub_AetherSim>模拟与消耗平衡</TM_SettingsSub_AetherSim>
+  <TM_SettingsSub_AetherSimHint>Controls physical room depletion, fluid viscosity, undead Aether/mana split, and Tree of Knowledge drain.</TM_SettingsSub_AetherSimHint>
+  <TM_SettingsSub_AetherOverlay>叠加层、无障碍与快捷键</TM_SettingsSub_AetherOverlay>
+  <TM_SettingsSub_AetherOverlayHint>Configures automatic overlay display, colorblind-safe patterns, and Aether map hotkeys.</TM_SettingsSub_AetherOverlayHint>
+  <TM_SettingsSub_Autocast>玩家自动施法</TM_SettingsSub_Autocast>
+  <TM_SettingsSub_AutocastHint>Controls when and how frequently colonists automatically cast abilities in and out of combat.</TM_SettingsSub_AutocastHint>
+  <TM_SettingsSub_AutocastSafety>每日安全魔力保留</TM_SettingsSub_AutocastSafety>
+  <TM_SettingsSub_AutocastSafetyHint>Prevents undrafted autocasting from draining your safe daily mana budget before Arcane Weakness.</TM_SettingsSub_AutocastSafetyHint>
+  <TM_SettingsSub_EnemyAI>敌我 AI 施法</TM_SettingsSub_EnemyAI>
+  <TM_SettingsSub_EnemyAIHint>Adjusts whether AI pawns cast abilities, difficulty scaling, frequency, and healing diminishing returns.</TM_SettingsSub_EnemyAIHint>
+  <TM_SettingsSub_VfxShaders>法术着色器与特效</TM_SettingsSub_VfxShaders>
+  <TM_SettingsSub_VfxShadersHint>Also controls the live shader preview inside the Grimoire Spell Rehearsal Theater.</TM_SettingsSub_VfxShadersHint>
+  <TM_SettingsSub_HudInterface>界面、图标与窗口</TM_SettingsSub_HudInterface>
+  <TM_SettingsSub_HudInterfaceHint>Configures ability bar style, Grimoire placement, Atlas width, class icons, and teleport camera snapping.</TM_SettingsSub_HudInterfaceHint>
+  <TM_SettingsSub_MarkersAppearance>角色标记与亡灵外观</TM_SettingsSub_MarkersAppearance>
+  <TM_SettingsSub_MarkersAppearanceHint>Controls class badges over colonists, allies, enemy casters/fighters, and undead visuals.</TM_SettingsSub_MarkersAppearanceHint>
+  <TM_SettingsSub_Notifications>提示与更新通知</TM_SettingsSub_Notifications>
+  <TM_SettingsSub_NotificationsHint>Toggle level-up popups, Grimoire milestone alerts, tactical alerts, and Workshop update checks.</TM_SettingsSub_NotificationsHint>
+  <TM_SettingsSub_ClassesMagic>魔法职业</TM_SettingsSub_ClassesMagic>
+  <TM_SettingsSub_ClassesMagicHint>Disabling a class prevents it from spawning naturally on new pawns or events.</TM_SettingsSub_ClassesMagicHint>
+  <TM_SettingsSub_ClassesMight>武技职业</TM_SettingsSub_ClassesMight>
+  <TM_SettingsSub_ClassesMightHint>Disabling a class prevents it from spawning naturally on new pawns or events.</TM_SettingsSub_ClassesMightHint>
+  <TM_SettingsSub_ClassesTraits>辅助血脉特性</TM_SettingsSub_ClassesTraits>
+  <TM_SettingsSub_ClassesTraitsHint>Passive arcane and physical traits that boost or modify class pawns.</TM_SettingsSub_ClassesTraitsHint>
+  <TM_SettingsSub_ClassesCustom>自定义与扩展职业</TM_SettingsSub_ClassesCustom>
+  <TM_SettingsSub_ClassesCustomHint>Additional classes registered by expansion mods or custom definitions.</TM_SettingsSub_ClassesCustomHint>
+  <TM_SettingsSub_SpawnRates>职业生成倍率</TM_SettingsSub_SpawnRates>
+  <TM_SettingsSub_SpawnRatesHint>Multiplies how often gifted/trained mages, fighters, and supporting bloodlines appear on generated pawns.</TM_SettingsSub_SpawnRatesHint>
+  <TM_SettingsSub_Incidents>重大世界事件</TM_SettingsSub_Incidents>
+  <TM_SettingsSub_IncidentsHint>Sets challenge level (0 = disabled, 3 = hardest) for Elemental Rift, Wandering Lich, and Demon Assault events.</TM_SettingsSub_IncidentsHint>
+  <TM_SettingsSub_DeathRetaliation>亡语反噬</TM_SettingsSub_DeathRetaliation>
+  <TM_SettingsSub_DeathRetaliationHint>Controls downed hostile mages/fighters preparing a final blast or curse before death.</TM_SettingsSub_DeathRetaliationHint>
+  <TM_SettingsSub_Golems>魔像与殖民者栏</TM_SettingsSub_Golems>
+  <TM_SettingsSub_GolemsHint>Controls Golem screen shake and Colonist Bar visibility for dormant frames and active Golems.</TM_SettingsSub_GolemsHint>
+  <TM_SettingsSub_AdvancedWindows>高级矩阵编辑器</TM_SettingsSub_AdvancedWindows>
+  <TM_SettingsSub_AdvancedWindowsHint>Open specialized windows for faction weights, modded faction tech overrides, and Golem tuning.</TM_SettingsSub_AdvancedWindowsHint>
+  <TM_SettingsSub_HotkeysUi>界面与叠加层</TM_SettingsSub_HotkeysUi>
+  <TM_SettingsSub_HotkeysUiHint>Shortcuts for opening the Grimoire, Colony Atlas, Aether Flow overlay, and ability bar loadouts.</TM_SettingsSub_HotkeysUiHint>
+  <TM_SettingsSub_HotkeysSlots>技能栏槽位</TM_SettingsSub_HotkeysSlots>
+  <TM_SettingsSub_HotkeysSlotsHint>Quick-cast bindings for the first ten slots of the selected pawn's ability bar.</TM_SettingsSub_HotkeysSlotsHint>
+  <TM_Tip_ShowClassIconOnColonistBar>Draws each pawn's flat colored class icon next to their name on the Colonist Bar and map labels (supports Color Coded Mood Bar, Colony Groups, LFS UI Rethemed, and Vanilla UI+).</TM_Tip_ShowClassIconOnColonistBar>
+  <TM_Tip_ClassIconSize>Scales the rendered size of class icons on the Colonist Bar (50% to 200%).</TM_Tip_ClassIconSize>
+  <TM_Tip_ShowMagicGizmo>Shows the compact Mana / Stamina / Spirit resource bar gizmo when a class pawn is selected.</TM_Tip_ShowMagicGizmo>
+  <TM_Tip_ShowLevelUpMessage>Displays a notification message when a colonist levels up a magic or martial class.</TM_Tip_ShowLevelUpMessage>
+  <TM_Tip_AIFighterMarkingLive>Shows class icons over non-colonist martial fighters independently of hostile spellcasters.</TM_Tip_AIFighterMarkingLive>
+  <TM_Tip_DeathRetaliationRadius>Base blast radius in tiles for Death Retaliation explosions (used by both the explosion and warning ring; AI Hard Mode multiplies by 1.5x).</TM_Tip_DeathRetaliationRadius>
+  <TM_Tip_BaseMageChance>Multiplier for newly generated pawns having the Gifted trait (can become a mage via scroll or training).</TM_Tip_BaseMageChance>
+  <TM_Tip_BaseFighterChance>Multiplier for newly generated pawns having the Physical Prodigy trait (can become a martial class).</TM_Tip_BaseFighterChance>
+  <TM_Tip_AdvMageChance>Multiplier for newly generated pawns spawning directly as a full trained mage class.</TM_Tip_AdvMageChance>
+  <TM_Tip_AdvFighterChance>Multiplier for newly generated pawns spawning directly as a full trained martial class.</TM_Tip_AdvFighterChance>
+  <TM_Tip_SupportTraitChance>Probability multiplier for supporting magical/physical bloodline traits (Arcane Conduit, Mana Well, etc.).</TM_Tip_SupportTraitChance>
+  <TM_Tip_RiftChallenge>Difficulty of the Elemental Rift incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_RiftChallenge>
+  <TM_Tip_LichChallenge>Difficulty of the Wandering Lich raid incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_LichChallenge>
+  <TM_Tip_DemonChallenge>Difficulty of the Demon Assault incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_DemonChallenge>
+  <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
+  <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
+  <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+</LanguageData>

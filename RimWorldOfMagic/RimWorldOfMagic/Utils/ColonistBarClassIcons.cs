@@ -159,6 +159,10 @@ namespace TorannMagic.Utils
                 return s.showClassIconOnColonistBar;
             if (pawn.Faction != null && !pawn.Faction.HostileTo(Faction.OfPlayer))
                 return s.AIFriendlyMarking;
+            bool isMagic = pawn.GetCompAbilityUserMagic()?.IsMagicUser == true;
+            bool isMight = pawn.GetCompAbilityUserMight()?.IsMightUser == true;
+            if (isMight && !isMagic)
+                return s.AIFighterMarking;
             return s.AIMarking;
         }
 

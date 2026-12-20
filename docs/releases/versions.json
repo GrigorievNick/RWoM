@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.106"
+      "version": "1.7.2.107"
     },
     {
       "id": "core",
@@ -1184,6 +1184,14 @@
         "content"
       ],
       "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.107",
+      "components": [
+        "content"
+      ],
+      "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
     }
   ]
 }

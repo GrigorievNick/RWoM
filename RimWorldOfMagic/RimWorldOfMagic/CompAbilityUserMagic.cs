@@ -1246,7 +1246,7 @@ namespace TorannMagic
                 if (p != null && !p.Destroyed && !p.Dead && p.needs != null)
                 {
                     var all = p.needs.AllNeeds;
-                    if (cachedManaNeedsCount == all.Count && (cachedManaNeed == null || cachedManaNeed.def != null))
+                    if (cachedManaNeedsCount == all.Count && (cachedManaNeed == null || (cachedManaNeed.def != null && all.Contains(cachedManaNeed))))
                         return cachedManaNeed;
                     cachedManaNeedsCount = all.Count;
                     cachedManaNeed = p.needs.TryGetNeed<Need_Mana>();

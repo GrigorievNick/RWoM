@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SettingsTab_AetherFlow>Эфир</TM_SettingsTab_AetherFlow>
+  <TM_SettingsTab_WorldEvents>Мир и события</TM_SettingsTab_WorldEvents>
+  <TM_SettingsSub_Progression>Прогрессия и мультиклассы</TM_SettingsSub_Progression>
+  <TM_SettingsSub_ProgressionHint>Скорость получения опыта, режим Class Progression 2.0 и лимит классов на одну пешку.</TM_SettingsSub_ProgressionHint>
+  <TM_SettingsSub_Resources>Ресурсы, откаты и экономика</TM_SettingsSub_Resources>
+  <TM_SettingsSub_ResourcesHint>Баланс восстановления маны/выносливости, глобальных и боевых откатов, подготовки, добычи магицита и содержания нежити.</TM_SettingsSub_ResourcesHint>
+  <TM_SettingsSub_ArcaneLimits>Арканная плотность и усталость</TM_SettingsSub_ArcaneLimits>
+  <TM_SettingsSub_ArcaneLimitsHint>Мягкий лимит парацита и безопасный суточный расход маны до наступления Арканной слабости.</TM_SettingsSub_ArcaneLimitsHint>
+  <TM_SettingsSub_Rules>Правила и игровые механики</TM_SettingsSub_Rules>
+  <TM_SettingsSub_RulesHint>Переключает реакции стихий, особые ограничения классов, автосоздание зон и переписывание томов рабами.</TM_SettingsSub_RulesHint>
+  <TM_SettingsSub_AetherCore>Главный переключатель эфира</TM_SettingsSub_AetherCore>
+  <TM_SettingsSub_AetherCoreHint>Включает или отключает всю систему потоков эфира, инженерии и мана-кристаллов.</TM_SettingsSub_AetherCoreHint>
+  <TM_SettingsSub_AetherSim>Симуляция и баланс потребления</TM_SettingsSub_AetherSim>
+  <TM_SettingsSub_AetherSimHint>Физическое истощение клеток, вязкость потоков, доля эфира для нежити и расход Деревьев познания.</TM_SettingsSub_AetherSimHint>
+  <TM_SettingsSub_AetherOverlay>Оверлей, доступность и клавиши</TM_SettingsSub_AetherOverlay>
+  <TM_SettingsSub_AetherOverlayHint>Автовключение оверлея при строительстве, палитра для дальтоников и горячие клавиши эфира.</TM_SettingsSub_AetherOverlayHint>
+  <TM_SettingsSub_Autocast>Автокаст колонистов</TM_SettingsSub_Autocast>
+  <TM_SettingsSub_AutocastHint>Пороги и частота автоматического применения способностей в бою и вне боя.</TM_SettingsSub_AutocastHint>
+  <TM_SettingsSub_AutocastSafety>Суточный резерв безопасности маны</TM_SettingsSub_AutocastSafety>
+  <TM_SettingsSub_AutocastSafetyHint>Не даёт автокасту вне боя сжечь весь безопасный дневной бюджет до Арканной слабости.</TM_SettingsSub_AutocastSafetyHint>
+  <TM_SettingsSub_EnemyAI>ИИ врагов и союзников</TM_SettingsSub_EnemyAI>
+  <TM_SettingsSub_EnemyAIHint>Применение способностей ИИ-пешками, сложность, частота и убывание эффективности лечения.</TM_SettingsSub_EnemyAIHint>
+  <TM_SettingsSub_VfxShaders>Шейдеры и визуальные эффекты</TM_SettingsSub_VfxShaders>
+  <TM_SettingsSub_VfxShadersHint>Также напрямую влияет на предпросмотр реальных шейдеров в окне Гримуара.</TM_SettingsSub_VfxShadersHint>
+  <TM_SettingsSub_HudInterface>Интерфейс, иконки и окна</TM_SettingsSub_HudInterface>
+  <TM_SettingsSub_HudInterfaceHint>Стиль иконок способностей, положение Гримуара, ширина Атласа, иконки классов и привязка камеры при телепорте.</TM_SettingsSub_HudInterfaceHint>
+  <TM_SettingsSub_MarkersAppearance>Метки пешек и облик нежити</TM_SettingsSub_MarkersAppearance>
+  <TM_SettingsSub_MarkersAppearanceHint>Отображение значков классов над колонистами, союзниками, врагами и визуальный облик нежити.</TM_SettingsSub_MarkersAppearanceHint>
+  <TM_SettingsSub_Notifications>Оповещения и обновления</TM_SettingsSub_Notifications>
+  <TM_SettingsSub_NotificationsHint>Сообщения об уровне, алерты вех Гримуара, тактические уведомления и проверки обновлений Workshop.</TM_SettingsSub_NotificationsHint>
+  <TM_SettingsSub_ClassesMagic>Магические классы</TM_SettingsSub_ClassesMagic>
+  <TM_SettingsSub_ClassesMagicHint>Отключённые классы перестают естественно появляться у новых пешек и в событиях.</TM_SettingsSub_ClassesMagicHint>
+  <TM_SettingsSub_ClassesMight>Воинские классы</TM_SettingsSub_ClassesMight>
+  <TM_SettingsSub_ClassesMightHint>Отключённые классы перестают естественно появляться у новых пешек и в событиях.</TM_SettingsSub_ClassesMightHint>
+  <TM_SettingsSub_ClassesTraits>Вспомогательные черты и родословные</TM_SettingsSub_ClassesTraits>
+  <TM_SettingsSub_ClassesTraitsHint>Пассивные магические и физические черты, усиливающие персонажей.</TM_SettingsSub_ClassesTraitsHint>
+  <TM_SettingsSub_ClassesCustom>Пользовательские классы и аддоны</TM_SettingsSub_ClassesCustom>
+  <TM_SettingsSub_ClassesCustomHint>Дополнительные классы, добавленные сторонними модами.</TM_SettingsSub_ClassesCustomHint>
+  <TM_SettingsSub_SpawnRates>Множители появления классов</TM_SettingsSub_SpawnRates>
+  <TM_SettingsSub_SpawnRatesHint>Как часто одарённые/обученные маги, воины и носители родословных встречаются у генерируемых пешек.</TM_SettingsSub_SpawnRatesHint>
+  <TM_SettingsSub_Incidents>Крупные мировые события</TM_SettingsSub_Incidents>
+  <TM_SettingsSub_IncidentsHint>Сложность событий Элементального разлома, Бродячего лича и Штурма демонов (0 = выключено, 3 = максимум).</TM_SettingsSub_IncidentsHint>
+  <TM_SettingsSub_DeathRetaliation>Посмертное возмездие</TM_SettingsSub_DeathRetaliation>
+  <TM_SettingsSub_DeathRetaliationHint>Настройки финального взрыва или проклятия у поверженных вражеских магов и воинов.</TM_SettingsSub_DeathRetaliationHint>
+  <TM_SettingsSub_Golems>Големы и панель колонистов</TM_SettingsSub_Golems>
+  <TM_SettingsSub_GolemsHint>Тряска камеры от големов и показ спящих/активных големов на верхней панели.</TM_SettingsSub_GolemsHint>
+  <TM_SettingsSub_AdvancedWindows>Расширенные редакторы матриц</TM_SettingsSub_AdvancedWindows>
+  <TM_SettingsSub_AdvancedWindowsHint>Открывают отдельные окна весов фракций, техуровней модовых фракций и настроек големов.</TM_SettingsSub_AdvancedWindowsHint>
+  <TM_SettingsSub_HotkeysUi>Интерфейс и оверлеи</TM_SettingsSub_HotkeysUi>
+  <TM_SettingsSub_HotkeysUiHint>Клавиши открытия Гримуара, Атласа колонии, оверлея эфира и смены наборов способностей.</TM_SettingsSub_HotkeysUiHint>
+  <TM_SettingsSub_HotkeysSlots>Слоты панели способностей</TM_SettingsSub_HotkeysSlots>
+  <TM_SettingsSub_HotkeysSlotsHint>Быстрое применение первых десяти способностей на панели выбранной пешки.</TM_SettingsSub_HotkeysSlotsHint>
+  <TM_Tip_ShowClassIconOnColonistBar>Рисует цветную иконку класса слева от имени пешки в панели колонистов и подписях на карте (совместимо с Color Coded Mood Bar, Colony Groups, LFS UI Rethemed и Vanilla UI+).</TM_Tip_ShowClassIconOnColonistBar>
+  <TM_Tip_ClassIconSize>Масштаб иконок классов на панели колонистов (от 50% до 200%).</TM_Tip_ClassIconSize>
+  <TM_Tip_ShowMagicGizmo>Показывает компактную панель маны / выносливости / духа при выборе пешки с классом.</TM_Tip_ShowMagicGizmo>
+  <TM_Tip_ShowLevelUpMessage>Выводит сообщение при повышении уровня магического или воинского класса.</TM_Tip_ShowLevelUpMessage>
+  <TM_Tip_AIFighterMarkingLive>Показывает иконки классов над воинами-неколонистами отдельно от вражеских магов.</TM_Tip_AIFighterMarkingLive>
+  <TM_Tip_DeathRetaliationRadius>Базовый радиус взрыва посмертного возмездия в клетках (используется и взрывом, и кольцом предупреждения; AI Hard Mode умножает на 1.5×).</TM_Tip_DeathRetaliationRadius>
+  <TM_Tip_BaseMageChance>Множитель шанса появления черты «Одарённый» (потенциальный маг).</TM_Tip_BaseMageChance>
+  <TM_Tip_BaseFighterChance>Множитель шанса появления черты «Физический феномен» (потенциальный воин).</TM_Tip_BaseFighterChance>
+  <TM_Tip_AdvMageChance>Множитель шанса генерации пешки сразу с обученным магическим классом.</TM_Tip_AdvMageChance>
+  <TM_Tip_AdvFighterChance>Множитель шанса генерации пешки сразу с обученным воинским классом.</TM_Tip_AdvFighterChance>
+  <TM_Tip_SupportTraitChance>Шанс появления вспомогательных родословных черт (Проводник арканы, Источник маны и т. д.).</TM_Tip_SupportTraitChance>
+  <TM_Tip_RiftChallenge>Сложность события «Элементальный разлом» (0 = выкл., 1 = легко, 2 = обычно, 3 = тяжело).</TM_Tip_RiftChallenge>
+  <TM_Tip_LichChallenge>Сложность события «Бродячий лич» (0 = выкл., 1 = легко, 2 = обычно, 3 = тяжело).</TM_Tip_LichChallenge>
+  <TM_Tip_DemonChallenge>Сложность события «Штурм демонов» (0 = выкл., 1 = легко, 2 = обычно, 3 = тяжело).</TM_Tip_DemonChallenge>
+  <TM_Tip_GolemScreenShake>Включает тряску камеры при шагах и ударах тяжёлых големов.</TM_Tip_GolemScreenShake>
+  <TM_Tip_ShowDormantFrames>Показывает спящие каркасы големов на верхней панели колонистов.</TM_Tip_ShowDormantFrames>
+  <TM_Tip_ShowGolemsOnColonistBar>Показывает активных големов на верхней панели колонистов.</TM_Tip_ShowGolemsOnColonistBar>
+</LanguageData>

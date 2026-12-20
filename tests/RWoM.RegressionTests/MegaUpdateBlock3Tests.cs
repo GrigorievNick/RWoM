@@ -30,6 +30,7 @@ internal static class MegaUpdateBlock3Tests
         yield return new("MegaUpdateBlock3.NativeAlertsEligibilityAndSafety", NativeAlertsEligibilityAndSafety);
         yield return new("MegaUpdateBlock3.EnemyCatastrophicTelegraphAndDamageInterrupt", EnemyCatastrophicTelegraphAndDamageInterrupt);
         yield return new("MegaUpdateBlock3.SettingsHubPresetsFilterAnd7LanguageParity", SettingsHubPresetsFilterAnd7LanguageParity);
+        yield return new("MegaUpdateBlock3.SettingsAuditAndRehearsalShaderContracts", SettingsAuditAndRehearsalShaderContracts);
         yield return new("MegaUpdateBlock3.GrimoireSearchPlanModeAndAtlasShortestPath", GrimoireSearchPlanModeAndAtlasShortestPath);
     }
 
@@ -468,5 +469,74 @@ internal static class MegaUpdateBlock3Tests
         {
             Current.Game = oldGame;
         }
+    }
+
+    private static void SettingsAuditAndRehearsalShaderContracts(RuntimeFixture f)
+    {
+        // 1. 9-language parity for TM_SettingsHubTips.xml
+        string langRoot = Path.Combine(f.Repository, "v1.7", "Languages");
+        string[] allLangs = ["ChineseSimplified", "English", "Japanese", "Portuguese", "PortugueseBrazilian", "Russian", "Spanish", "Turkish", "Ukrainian"];
+        string enFile = Path.Combine(langRoot, "English", "Keyed", "TM_SettingsHubTips.xml");
+        Check.Equal(true, File.Exists(enFile), "English TM_SettingsHubTips.xml exists");
+        var enKeys = XDocument.Load(enFile).Root!.Elements().Select(e => e.Name.LocalName).ToList();
+        Check.Equal(true, enKeys.Count >= 65, $"English TM_SettingsHubTips has full tooltip/card key set ({enKeys.Count})");
+        foreach (string lang in allLangs)
+        {
+            string file = Path.Combine(langRoot, lang, "Keyed", "TM_SettingsHubTips.xml");
+            Check.Equal(true, File.Exists(file), lang + " TM_SettingsHubTips.xml exists");
+            var map = XDocument.Load(file).Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string key in enKeys)
+            {
+                Check.Equal(true, map.TryGetValue(key, out string? v) && !string.IsNullOrWhiteSpace(v),
+                    $"{lang} TM_SettingsHubTips translates {key}");
+            }
+        }
+
+        // 2. Runtime wiring for the 3 fixed settings + classIconSize slider alignment
+        string srcRoot = Path.Combine(f.Repository, "RimWorldOfMagic", "RimWorldOfMagic");
+        string teleportSrc = File.ReadAllText(Path.Combine(srcRoot, "Compatibility", "TM_Teleport.cs"));
+        Check.Equal(true, teleportSrc.Contains("cameraSnap") && teleportSrc.Contains("JumpToCurrentMapLoc"),
+            "TM_Teleport.Move honors Settings.cameraSnap");
+
+        string actionSrc = File.ReadAllText(Path.Combine(srcRoot, "TM_Action.cs"));
+        Check.Equal(true, actionSrc.Contains("deathExplosionRadius"),
+            "TM_Action.CreateMagicDeathEffect honors Settings.deathExplosionRadius");
+
+        string mightSrc = File.ReadAllText(Path.Combine(srcRoot, "CompAbilityUserMight.cs"));
+        Check.Equal(true, mightSrc.Contains("AIFighterMarking"),
+            "CompAbilityUserMight honors Settings.AIFighterMarking");
+
+        string barIconsSrc = File.ReadAllText(Path.Combine(srcRoot, "Utils", "ColonistBarClassIcons.cs"));
+        Check.Equal(true, barIconsSrc.Contains("AIFighterMarking"),
+            "ColonistBarClassIcons honors Settings.AIFighterMarking independently of AIMarking");
+
+        string hubSrc = File.ReadAllText(Path.Combine(srcRoot, "ModOptions", "SettingsHubDrawer.cs"));
+        Check.Equal(true, hubSrc.Contains("0.5f, 2.0f"),
+            "SettingsHubDrawer aligns classIconSize slider max to 2.0f");
+        Check.Equal(true, !hubSrc.Contains("ActiveTab = SettingsHubTab.EventsAndRetaliation") &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.AetherFlow) &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.EventsAndRetaliation) &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.GolemsAndFactions),
+            "SettingsHubTab preserves legacy enum values while consolidating World & Events UI");
+
+        // 3. Spell Rehearsal Shader Stage zone mode resolution
+        static TMAbilityDef Def(string name)
+        {
+            var d = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            d.defName = name;
+            return d;
+        }
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.DimensionalPortalVortex,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_SummonMinion_Portal")), "portal maps to DimensionalPortalVortex");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.SwirlingStormVortex,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Blizzard")), "storm maps to SwirlingStormVortex");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.BillowingShroudCloud,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Fog")), "fog maps to BillowingShroudCloud");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.ChronoGravityDome,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_GravityWell")), "gravity maps to ChronoGravityDome");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.ShieldDome,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_ShieldOther")), "shield maps to ShieldDome");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.RadiantTotemNode,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Heal")), "heal maps to RadiantTotemNode");
     }
 }
