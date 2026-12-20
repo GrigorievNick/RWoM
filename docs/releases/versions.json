@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.105"
+      "version": "1.7.2.106"
     },
     {
       "id": "core",
@@ -1176,6 +1176,14 @@
         "integrations"
       ],
       "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.106",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
     }
   ]
 }

@@ -1265,6 +1265,7 @@ namespace TorannMagic
             if (showCastHistoryTab)
                 return MeasureCastHistoryHeight(width);
 
+            EnsureFilters();
             float h = 12f;
             if (HasMagicPage && magic.MagicData != null)
             {
@@ -1342,7 +1343,7 @@ namespace TorannMagic
                     magic.MagicData.MagicPowerSkill_global_spirit[0],
                 }
                 : new List<MagicPowerSkill>();
-            if (SpiritProgression.HasGrimoire(pawn))
+            if (HasMagicPage && magic.MagicData != null && SpiritProgression.HasGrimoire(pawn))
                 magicStats.Add(magic.MagicData.SpiritEnergyCapacity);
             mightStats = might != null && might.IsMightUser && might.MightData != null
                 ? new List<MightPowerSkill>
@@ -1530,7 +1531,7 @@ namespace TorannMagic
 
         private float StatBlockHeight(List<MagicPowerSkill> stats, float width)
         {
-            if (stats.Count == 0)
+            if (stats == null || stats.Count == 0)
             {
                 return 0f;
             }
@@ -1551,7 +1552,7 @@ namespace TorannMagic
 
         private float StatBlockHeight(List<MightPowerSkill> stats, float width)
         {
-            if (stats.Count == 0)
+            if (stats == null || stats.Count == 0)
             {
                 return 0f;
             }

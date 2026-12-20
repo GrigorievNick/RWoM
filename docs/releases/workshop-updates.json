@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.105",
+      "version": "1.7.2.106",
       "updatedDate": "2026-12-20",
       "changelog": [
+        {
+          "version": "1.7.2.106",
+          "date": "2026-12-20",
+          "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
+        },
         {
           "version": "1.7.2.105",
           "date": "2026-12-20",
@@ -64,11 +69,6 @@
           "version": "1.7.2.95",
           "date": "2026-12-16",
           "note": "Canonical Vanilla+RWoM Arcane Implant & Implanter icons (17 textures), living Ambient Aether Mana Ecology (50% mana drain/regen pivot, air draw, essence multipliers, perpetual Golem ambient siphon, death Necrotic/mana release), 1x1 Wild Mana Crystal Blooms (300u high-capacity stabilizer, 20 stage/crust sprites, layered <50% reverse sublimation, lossy Mana Crystal harvesting), passive >200% Wind-Catcher Funnel hydrodynamics, 3 Aether Architecture Doors, Odyssey ship hull & vacuum barrier impermeability, Disembodied Spirit no-sleep fix, and Beta Ranger Bow Training / Bladedancer Grimoire fixes across 8 languages"
-        },
-        {
-          "version": "1.7.2.94",
-          "date": "2026-12-16",
-          "note": "Refresh in-game Grimoire Encyclopedia (Aether Flow & Engineering, Arcane Prosthetics/Runes/7-day Crystal Overcharge, Elemental Reactions & 3 GPU VFX tiers, Respec & Plan SP, Hotkeys/Classic Icons, Undead Auto-Devour, interactive simulators), Aether station Read Guide gizmos, and RWoM Codex cards across 8 languages"
         }
       ]
     },

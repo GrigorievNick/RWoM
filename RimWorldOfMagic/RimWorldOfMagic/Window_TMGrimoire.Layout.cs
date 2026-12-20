@@ -57,6 +57,9 @@ namespace TorannMagic
                 DrawClassColumn(columns[0]);
                 const float toolbarH = 34f;
                 DrawSpellToolbar(new Rect(columns[1].x, columns[1].y, columns[1].width, toolbarH));
+                // Switching pawns inside DrawClassColumn / DrawSpellToolbar calls BindPawn(),
+                // which clears cached stats/filters until rebuilt.
+                if (!filtersBuilt) EnsureFilters();
                 Rect centerViewport = new Rect(columns[1].x, columns[1].y + toolbarH + 6f, columns[1].width, Mathf.Max(80f, columns[1].height - toolbarH - 6f));
                 Rect center = new Rect(0f, 0f, centerViewport.width - 20f,
                     Mathf.Max(centerViewport.height, MeasureViewHeightCached(centerViewport.width - 20f)));
