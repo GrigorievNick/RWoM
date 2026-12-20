@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Кольори смужок ресурсів</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Налаштування кольорів смужок мани, витривалості та всіх ресурсів класів у гизмо, вкладці потреб, Гримуарі та закріпленому HUD.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Мана</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Витривалість</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Дух</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Псіоніка</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Ненависть</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Кров</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Ці</TM_ResColor_Chi>
+  <TM_ResColor_Light>Світло</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Дух Світла</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Трави</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Некроенергія</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Змін.</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Скид</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Скинути всі кольори смужок</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Колір смужки: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Палітра</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Натисніть на смужку кольору або «Змін.», щоб обрати власний RGB / hex колір. Застосовується одразу.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Вважати магічні протези штучними частинами</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Коли увімкнено (за замовчуванням), створені магічні кінцівки, очі, хребти та органи враховуються рисами «Любитель модифікацій тіла», «Трансгуманіст», «Пурист тіла» та ідеологією. Вимкніть, щоб вважати їх природними. Регенерація друїда завжди природна.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

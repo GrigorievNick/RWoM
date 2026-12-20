@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Kaynak Çubuğu Renkleri</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Gizmo, İhtiyaçlar, Grimoire ve sabitlenmiş HUD üzerindeki mana, dayanıklılık ve tüm sınıf kaynak çubuklarının renklerini özelleştirin.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Mana</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Dayanıklılık</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Ruh</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Psiyonik</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Nefret</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Kan</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Chi</TM_ResColor_Chi>
+  <TM_ResColor_Light>Işık</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Işık Ruhu</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Otlar</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Nekrotik</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Düzenle</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Sıfırla</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Tüm Renkleri Sıfırla</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Çubuk Rengi: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Hazır Renkler</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Özel RGB / hex renk seçmek için renk çubuğuna veya Düzenle'ye tıklayın. Değişiklikler anında uygulanır.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Büyülü protezleri yapay uzuv olarak say</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Etkinleştirildiğinde (varsayılan), üretilen büyüsel uzuvlar, gözler, omurgalar ve organlar Vücut Modifiye Edici, Transhümanist, Vücut Safçısı ve İdeoloji ilkelerinde sayılır. Doğal saymak için kapatın. Druid Yeniden Büyümesi her zaman doğaldır.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

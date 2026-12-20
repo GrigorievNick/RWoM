@@ -26,6 +26,7 @@
   <HediffDef Name="TM_ArcaneAddedPartBase" Abstract="True">
     <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
     <defaultLabelColor>(0.55, 0.78, 1.0)</defaultLabelColor>
     <addedPartProps>
       <solid>true</solid>

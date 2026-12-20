@@ -21,16 +21,16 @@ namespace TorannMagic
         private const float IconSize = 46f;
 
         private static readonly Color BarBg = Hud.TMResourcePalette.BarBackground;
-        private static readonly Color BarMp = Hud.TMResourcePalette.Mana;
+        private static Color BarMp => Hud.TMResourcePalette.Mana;
         private static readonly Color BarXp = new Color(0.90f, 0.75f, 0.25f);
         private static readonly Color TextGray = new Color(0.60f, 0.60f, 0.66f);
         private static readonly Color Purple = new Color(0.65f, 0.40f, 0.85f);
-        private static readonly Color ResStamina = Hud.TMResourcePalette.Stamina;
-        private static readonly Color ResPsionic = Hud.TMResourcePalette.Psionic;
-        private static readonly Color ResHate = Hud.TMResourcePalette.Hate;
-        private static readonly Color ResBlood = Hud.TMResourcePalette.Blood;
-        private static readonly Color ResChi = Hud.TMResourcePalette.Chi;
-        private static readonly Color ResSpirit = Hud.TMResourcePalette.Spirit;
+        private static Color ResStamina => Hud.TMResourcePalette.Stamina;
+        private static Color ResPsionic => Hud.TMResourcePalette.Psionic;
+        private static Color ResHate => Hud.TMResourcePalette.Hate;
+        private static Color ResBlood => Hud.TMResourcePalette.Blood;
+        private static Color ResChi => Hud.TMResourcePalette.Chi;
+        private static Color ResSpirit => Hud.TMResourcePalette.Spirit;
 
         private Pawn pawn;
         private Pawn possessionHost;

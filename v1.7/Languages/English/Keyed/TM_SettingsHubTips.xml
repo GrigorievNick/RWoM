@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Resource Bar Colors</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Customize bar colors for Mana, Stamina, and all class resources across Gizmos, Needs, Grimoire, and pinned HUD.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Mana</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Stamina</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Spirit</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Psionic</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Hate</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Blood</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Ch'i</TM_ResColor_Chi>
+  <TM_ResColor_Light>Light</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Spirit of Light</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Herbs</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Necrotic</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Edit</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Reset</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Reset All Bar Colors</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Bar Color: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Presets</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Click the color bar or Edit to choose a custom RGB / hex color. Changes apply immediately.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Count magical prosthetics as artificial parts</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>When enabled (default), crafted arcane limbs, eyes, spines, and organs count toward Body Modder, Transhumanist, Body Purist, and Ideology precepts. Disable to treat them as natural parts. Druid Regrowth is always natural.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

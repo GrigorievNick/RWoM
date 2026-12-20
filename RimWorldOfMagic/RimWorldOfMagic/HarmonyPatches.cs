@@ -2755,6 +2755,14 @@ namespace TorannMagic
                 if (p != null && p.story != null && !p.WorkTagIsDisabled(WorkTags.Violent) && apparel == TorannMagicDefOf.TM_Artifact_BracersOfThePacifist)
                 {
                     __result = false;
+                    return;
+                }
+
+                // Allow wearing rings, orbs, and hand artifacts on articulated RWoM Mage-Arms
+                // (prevents rings from vanishing via Notify_LostBodyPart when replacing an arm).
+                if (!__result && p != null && apparel != null && Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(p, apparel))
+                {
+                    __result = true;
                 }
             }
         }

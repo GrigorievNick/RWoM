@@ -467,6 +467,12 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_UnrestrictedWeaponCopy", "Unrestricted Technomancer weapon replication", "TM_UnrestrictedWeaponCopyDesc", ref s.unrestrictedWeaponCopy, x, iw, ref cy, q);
                 DrawCheckbox("TM_CreateAreas", "Auto-create Earth Sprite & Elemental Rift areas", "TM_CreateAreasDesc", ref s.autoCreateAreas, x, iw, ref cy, q);
                 DrawCheckbox("TM_SlavesCanScribe", "Allow slaves to scribe class tomes", "TM_SlavesCanScribeDesc", ref s.SlavesCanScribe, x, iw, ref cy, q);
+                bool prevArtificial = s.magicalProstheticsCountAsArtificial;
+                DrawCheckbox("TM_MagicalProstheticsArtificial", "Count magical prosthetics as artificial parts", "TM_MagicalProstheticsArtificialDesc", ref s.magicalProstheticsCountAsArtificial, x, iw, ref cy, q);
+                if (prevArtificial != s.magicalProstheticsCountAsArtificial)
+                {
+                    Implants.ArcaneProstheticRules.ApplyArtificialPartSetting(s.magicalProstheticsCountAsArtificial);
+                }
             });
         }
 
@@ -645,6 +651,13 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_CameraSnap", "Camera snap on teleport / jump abilities", "TM_CameraSnapDesc", ref s.cameraSnap, x, iw, ref cy, q);
             });
 
+            DrawCard("vis_rescolors", "TM_SettingsSub_ResourceColors", "Resource Bar Colors",
+                "TM_SettingsSub_ResourceColorsHint", "Customize bar colors for Mana, Stamina, and all class resources across Gizmos, Needs, Grimoire, and pinned HUD.",
+                w, ref y, q, (float x, float iw, ref float cy) =>
+            {
+                DrawResourceBarColorsGrid(s, x, iw, ref cy, q);
+            });
+
             DrawCard("vis_mark", "TM_SettingsSub_MarkersAppearance", "Pawn Markers & Undead Appearance",
                 "TM_SettingsSub_MarkersAppearanceHint", "Controls class badges over colonists, allies, enemy casters/fighters, and undead visuals.",
                 w, ref y, q, (float x, float iw, ref float cy) =>
@@ -674,6 +687,100 @@ namespace TorannMagic.ModOptions
                 DrawCheckbox("TM_ShowTacticalStatusAlerts", "Show Golem critical, Undead mana deficit & Portal charge alerts", "TM_ShowTacticalStatusAlertsDesc", ref s.showTacticalStatusAlerts, x, iw, ref cy, q);
                 DrawCheckbox("TM_ShowWorkshopUpdateNotifications", "Show Steam Workshop mod update notifications (Main Menu & quiet in-game alert)", "TM_ShowWorkshopUpdateNotificationsDesc", ref s.showWorkshopUpdateNotifications, x, iw, ref cy, q);
             });
+        }
+
+        private static void DrawResourceBarColorsGrid(Settings s, float x, float iw, ref float cy, string q)
+        {
+            var items = new (string key, string fallback, string keywords, Color cur, Color def, Action<Color> set)[]
+            {
+                ("TM_ResColor_Mana", "Mana", "mana mp мана", s.resourceColorMana, Hud.TMResourcePalette.DefaultMana, c => s.resourceColorMana = c),
+                ("TM_ResColor_Stamina", "Stamina", "stamina sp выносливость стамина", s.resourceColorStamina, Hud.TMResourcePalette.DefaultStamina, c => s.resourceColorStamina = c),
+                ("TM_ResColor_Spirit", "Spirit", "spirit дух", s.resourceColorSpirit, Hud.TMResourcePalette.DefaultSpirit, c => s.resourceColorSpirit = c),
+                ("TM_ResColor_Psionic", "Psionic", "psionic psi псионика", s.resourceColorPsionic, Hud.TMResourcePalette.DefaultPsionic, c => s.resourceColorPsionic = c),
+                ("TM_ResColor_Hate", "Hate", "hate ненависть death knight", s.resourceColorHate, Hud.TMResourcePalette.DefaultHate, c => s.resourceColorHate = c),
+                ("TM_ResColor_Blood", "Blood", "blood кровь", s.resourceColorBlood, Hud.TMResourcePalette.DefaultBlood, c => s.resourceColorBlood = c),
+                ("TM_ResColor_Chi", "Ch'i", "chi ци monk", s.resourceColorChi, Hud.TMResourcePalette.DefaultChi, c => s.resourceColorChi = c),
+                ("TM_ResColor_Light", "Light", "light свет brightmage", s.resourceColorLight, Hud.TMResourcePalette.DefaultLight, c => s.resourceColorLight = c),
+                ("TM_ResColor_SpiritOfLight", "Spirit of Light", "spirit of light дух света", s.resourceColorSpiritOfLight, Hud.TMResourcePalette.DefaultSpiritOfLight, c => s.resourceColorSpiritOfLight = c),
+                ("TM_ResColor_Herbs", "Herbs", "herbs травы apothecary", s.resourceColorHerbs, Hud.TMResourcePalette.DefaultHerbs, c => s.resourceColorHerbs = c),
+                ("TM_ResColor_Necrotic", "Necrotic", "necrotic некротик necro", s.resourceColorNecrotic, Hud.TMResourcePalette.DefaultNecrotic, c => s.resourceColorNecrotic = c)
+            };
+
+            string tipCommon = TrTip("TM_ResColor_Tip", "Click the color bar or button to choose a custom RGB / hex color. Changes apply immediately.");
+            string editText = Tr("TM_ResColor_Edit", "Edit");
+            string resetText = Tr("TM_ResColor_Reset", "Reset");
+            const float colGap = 12f;
+            float colW = (iw - colGap) * 0.5f;
+            float rowH = 30f;
+
+            var visible = new List<(string key, string fallback, string keywords, Color cur, Color def, Action<Color> set)>(items.Length);
+            for (int i = 0; i < items.Length; i++)
+            {
+                string label = Tr(items[i].key, items[i].fallback);
+                if (MatchesFilter(q, label, items[i].keywords, "color", "bar", "цвет", "полоск", "resource", "ресурс"))
+                    visible.Add(items[i]);
+            }
+
+            for (int i = 0; i < visible.Count; i++)
+            {
+                int col = i % 2;
+                int row = i / 2;
+                var item = visible[i];
+                string label = Tr(item.key, item.fallback);
+                float rx = x + col * (colW + colGap);
+                float ry = cy + row * (rowH + 4f);
+                Rect cellRect = new Rect(rx, ry, colW, rowH);
+                Widgets.DrawBoxSolid(cellRect, new Color(1f, 1f, 1f, 0.03f));
+
+                Rect swatchRect = new Rect(rx + 4f, ry + 5f, 44f, 20f);
+                Widgets.DrawBoxSolid(swatchRect, Hud.TMResourcePalette.BarBackground);
+                Widgets.DrawBoxSolid(new Rect(swatchRect.x + 2f, swatchRect.y + 2f, swatchRect.width - 4f, swatchRect.height - 4f),
+                    Settings.ClampResourceColor(item.cur, item.def));
+                Widgets.DrawBox(swatchRect, 1);
+
+                bool isCustom = Settings.ColorToHex(item.cur) != Settings.ColorToHex(item.def);
+                float resetW = 54f;
+                float editW = 52f;
+                float labelW = Mathf.Max(60f, colW - 56f - editW - resetW - 14f);
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(rx + 54f, ry + 2f, labelW, 26f), label);
+                Text.Anchor = TextAnchor.UpperLeft;
+
+                Rect editRect = new Rect(cellRect.xMax - resetW - editW - 8f, ry + 3f, editW, 24f);
+                Rect resetRect = new Rect(cellRect.xMax - resetW - 4f, ry + 3f, resetW, 24f);
+                if (Widgets.ButtonInvisible(swatchRect) || Widgets.ButtonText(editRect, editText))
+                {
+                    Find.WindowStack?.Add(new Dialog_ResourceColorPicker(label, item.cur, item.def, item.set));
+                }
+                if (isCustom)
+                {
+                    if (Widgets.ButtonText(resetRect, resetText))
+                        item.set(item.def);
+                }
+                else
+                {
+                    GUI.color = new Color(0.55f, 0.58f, 0.64f, 0.5f);
+                    Text.Anchor = TextAnchor.MiddleCenter;
+                    Widgets.Label(resetRect, "—");
+                    Text.Anchor = TextAnchor.UpperLeft;
+                    GUI.color = Color.white;
+                }
+                TooltipHandler.TipRegion(swatchRect, tipCommon + " (" + Settings.ColorToHex(item.cur) + ")");
+            }
+
+            if (visible.Count > 0)
+            {
+                int rows = (visible.Count + 1) / 2;
+                cy += rows * (rowH + 4f) + 4f;
+            }
+
+            if (MatchesFilter(q, Tr("TM_ResColor_ResetAll", "Reset All Bar Colors"), "color", "reset", "цвет", "сброс"))
+            {
+                Rect resetAllBtn = new Rect(x + 2f, cy, Mathf.Min(230f, iw - 4f), 26f);
+                if (Widgets.ButtonText(resetAllBtn, Tr("TM_ResColor_ResetAll", "Reset All Bar Colors")))
+                    s.ResetResourceBarColors();
+                cy += 30f;
+            }
         }
 
         // ==================== TAB 5: CLASSES ====================

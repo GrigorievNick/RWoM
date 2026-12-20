@@ -43,6 +43,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters", UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters);
         yield return new("AetherFlow.MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill", MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill);
         yield return new("AetherFlow.AetherTrapAndCrystallizer5xCost", AetherTrapAndCrystallizer5xCost);
+        yield return new("AetherFlow.ExternalPipeConsumerAndToggleRegistration", ExternalPipeConsumerAndToggleRegistration);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -4117,5 +4118,46 @@ internal static class AetherFlowTests
                 Check.Equal(true, !string.IsNullOrWhiteSpace(ddoc.Root!.Element("TM_NecroControlObelisk.description")?.Value), $"{lang} defines TM_NecroControlObelisk.description");
             }
         }
+    }
+
+    private sealed class FakeExternalPipeConsumer : ThingComp, IAetherPipeConsumer
+    {
+        public bool Accepting = true;
+        public float Capacity = 20f;
+        public float Accepted;
+        public int LastSlot = -99;
+
+        public bool CanAcceptFromPipe => Accepting && Accepted < Capacity - 0.001f;
+
+        public float AcceptFluidFromPipe(int impuritySlot, float offeredPipeUnits)
+        {
+            if (!CanAcceptFromPipe || offeredPipeUnits <= 0f) return 0f;
+            float take = Mathf.Min(offeredPipeUnits, Capacity - Accepted);
+            Accepted += take;
+            LastSlot = impuritySlot;
+            return take;
+        }
+    }
+
+    private static void ExternalPipeConsumerAndToggleRegistration(RuntimeFixture f)
+    {
+        var consumer = new FakeExternalPipeConsumer();
+        var net = new AetherPipeNetwork { NetworkId = 42 };
+        net.ExternalConsumers.Add(consumer);
+
+        Check.Equal(true, net.HasDownstreamConsumers(null), "External consumer marks network as having downstream consumers");
+
+        float taken1 = net.PushFluid(null, TMAetherImpurityRegistry.SlotAnimaGrace, 12.5f, null);
+        Check.Equal(true, Mathf.Abs(taken1 - 12.5f) < 0.001f, $"PushFluid routes 12.5 Anima Grace units to external consumer (got {taken1})");
+        Check.Equal(TMAetherImpurityRegistry.SlotAnimaGrace, consumer.LastSlot, "External consumer receives exact impurity slot");
+
+        float taken2 = net.PushFluid(null, TMAetherImpurityRegistry.SlotAnimaGrace, 15.0f, null);
+        Check.Equal(true, Mathf.Abs(taken2 - 7.5f) < 0.001f, $"External consumer accepts only remaining capacity 7.5 (got {taken2})");
+        Check.Equal(false, net.HasDownstreamConsumers(null), "Full external consumer no longer reports downstream capacity");
+
+        var testDef = MakeHeadlessThingDef("TM_AA_TestUnitProbe", typeof(Building), 1, 1);
+        Check.Equal(false, AetherFlowToggleUtility.IsAetherFlowDef(testDef), "Unregistered external def is not in AetherFlow set");
+        AetherFlowToggleUtility.RegisterExternalAetherDef(testDef.defName);
+        Check.Equal(true, AetherFlowToggleUtility.IsAetherFlowDef(testDef), "Registered external def participates in enableAetherFlow toggling");
     }
 }

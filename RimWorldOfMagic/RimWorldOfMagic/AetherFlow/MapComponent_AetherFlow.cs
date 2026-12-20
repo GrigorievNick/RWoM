@@ -71,6 +71,7 @@ namespace TorannMagic.AetherFlow
         private readonly HashSet<CompAetherTrap> aetherTraps = new HashSet<CompAetherTrap>();
         private readonly HashSet<CompAetherTurretFeed> aetherTurrets = new HashSet<CompAetherTurretFeed>();
         private readonly HashSet<ColonyAtlas.CompColonyHeart> colonyHearts = new HashSet<ColonyAtlas.CompColonyHeart>();
+        private readonly HashSet<IAetherPipeConsumer> externalPipeConsumers = new HashSet<IAetherPipeConsumer>();
         private readonly HashSet<Thing> astrolabesAndObservatories = new HashSet<Thing>();
         private readonly HashSet<CompAetherDraftBrazier> draftBraziers = new HashSet<CompAetherDraftBrazier>();
         private readonly HashSet<Building_TMAetherBreeze> aetherBreezeNodes = new HashSet<Building_TMAetherBreeze>();
@@ -301,6 +302,18 @@ namespace TorannMagic.AetherFlow
                 if (turr != null) { aetherTurrets.Add(turr); pipeNetworksDirty = true; }
                 var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
                 if (heart != null) { colonyHearts.Add(heart); pipeNetworksDirty = true; }
+                var allComps = b.AllComps;
+                if (allComps != null)
+                {
+                    for (int i = 0; i < allComps.Count; i++)
+                    {
+                        if (allComps[i] is IAetherPipeConsumer extConsumer)
+                        {
+                            externalPipeConsumers.Add(extConsumer);
+                            pipeNetworksDirty = true;
+                        }
+                    }
+                }
                 var brz = b.GetComp<CompAetherDraftBrazier>();
                 if (brz != null) draftBraziers.Add(brz);
                 var leyTap = b.GetComp<CompGeomanticLeyTap>();
@@ -350,6 +363,15 @@ namespace TorannMagic.AetherFlow
                 if (turr != null && aetherTurrets.Remove(turr)) pipeNetworksDirty = true;
                 var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
                 if (heart != null && colonyHearts.Remove(heart)) pipeNetworksDirty = true;
+                var allComps = b.AllComps;
+                if (allComps != null)
+                {
+                    for (int i = 0; i < allComps.Count; i++)
+                    {
+                        if (allComps[i] is IAetherPipeConsumer extConsumer && externalPipeConsumers.Remove(extConsumer))
+                            pipeNetworksDirty = true;
+                    }
+                }
                 var brz = b.GetComp<CompAetherDraftBrazier>();
                 if (brz != null) draftBraziers.Remove(brz);
                 var leyTap = b.GetComp<CompGeomanticLeyTap>();
@@ -420,6 +442,7 @@ namespace TorannMagic.AetherFlow
             foreach (CompAetherFieldSuppressor sp in aetherSuppressors) AddNode(sp?.parent);
             foreach (CompAetherTurretFeed tf in aetherTurrets) AddNode(tf?.parent);
             foreach (ColonyAtlas.CompColonyHeart ch in colonyHearts) AddNode(ch?.parent);
+            foreach (IAetherPipeConsumer ext in externalPipeConsumers) AddNode((ext as ThingComp)?.parent);
             foreach (CompAetherWindmill wm in aetherWindmills) AddNode(wm?.parent);
 
             if (cellThings.Count == 0) return;
@@ -463,6 +486,15 @@ namespace TorannMagic.AetherFlow
                             if (turr != null) net.Turrets.Add(turr);
                             var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
                             if (heart != null) net.ColonyHearts.Add(heart);
+                            var allComps = b.AllComps;
+                            if (allComps != null)
+                            {
+                                for (int ci = 0; ci < allComps.Count; ci++)
+                                {
+                                    if (allComps[ci] is IAetherPipeConsumer extConsumer)
+                                        net.ExternalConsumers.Add(extConsumer);
+                                }
+                            }
                         }
                     }
 

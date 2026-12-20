@@ -150,6 +150,16 @@ namespace TorannMagic.AetherFlow
     // ==================== 1. Pressurized Pump Conduit Network ====================
 
     /// <summary>
+    /// Public extension point for add-on buildings that connect to an <see cref="AetherPipeNetwork"/>
+    /// and consume pressurized Pure Mana (-1) or dissolved impurities (0..3) directly from pipes.
+    /// </summary>
+    public interface IAetherPipeConsumer
+    {
+        bool CanAcceptFromPipe { get; }
+        float AcceptFluidFromPipe(int impuritySlot, float offeredPipeUnits);
+    }
+
+    /// <summary>
     /// Connected graph of TM_AetherConduit pipes, Selective Pumps, Pump Outlets, Reservoirs, and Crystallizers.
     /// Routes pumped mana or specific miasmas conservatively from sources to downstream consumers.
     /// </summary>
@@ -163,6 +173,7 @@ namespace TorannMagic.AetherFlow
         public readonly List<CompAetherCrystallizer> Crystallizers = new List<CompAetherCrystallizer>();
         public readonly List<CompAetherTurretFeed> Turrets = new List<CompAetherTurretFeed>();
         public readonly List<ColonyAtlas.CompColonyHeart> ColonyHearts = new List<ColonyAtlas.CompColonyHeart>();
+        public readonly List<IAetherPipeConsumer> ExternalConsumers = new List<IAetherPipeConsumer>();
 
         public bool HasDownstreamConsumers(Thing sender)
         {
@@ -181,6 +192,12 @@ namespace TorannMagic.AetherFlow
                 if (Crystallizers[i]?.parent != sender && Crystallizers[i].IsActive)
                     return true;
             }
+            for (int i = 0; i < ExternalConsumers.Count; i++)
+            {
+                IAetherPipeConsumer ext = ExternalConsumers[i];
+                if (ext != null && (sender == null || (ext as ThingComp)?.parent != sender) && ext.CanAcceptFromPipe)
+                    return true;
+            }
             for (int i = 0; i < Reservoirs.Count; i++)
             {
                 if (Reservoirs[i]?.parent != sender && Reservoirs[i].CanAcceptFromPipe)
@@ -196,7 +213,8 @@ namespace TorannMagic.AetherFlow
 
         /// <summary>
         /// Routes pipeUnits of fluid (impuritySlot == -1 for Pure Mana, 0..3 for Impurities) into connected
-        /// Crystallizers -> Reservoirs -> open Pump Outlets. Returns the exact amount accepted/discharged.
+        /// Turrets -> Colony Hearts -> Crystallizers -> External Consumers -> Reservoirs -> open Pump Outlets.
+        /// Returns the exact amount accepted/discharged.
         /// </summary>
         public float PushFluid(
             ViscousAetherSolver solver,
@@ -236,6 +254,15 @@ namespace TorannMagic.AetherFlow
                 CompAetherCrystallizer cryst = Crystallizers[i];
                 if (cryst == null || cryst.parent == sender || !cryst.IsActive) continue;
                 float taken = cryst.AcceptFluidFromPipe(impuritySlot, remaining);
+                remaining -= taken;
+            }
+
+            // 1b. Feed external add-on pipe consumers (e.g., Aether Appliances & Generators)
+            for (int i = 0; i < ExternalConsumers.Count && remaining > 0.0001f; i++)
+            {
+                IAetherPipeConsumer ext = ExternalConsumers[i];
+                if (ext == null || (sender != null && (ext as ThingComp)?.parent == sender) || !ext.CanAcceptFromPipe) continue;
+                float taken = ext.AcceptFluidFromPipe(impuritySlot, remaining);
                 remaining -= taken;
             }
 
@@ -1879,6 +1906,12 @@ namespace TorannMagic.AetherFlow
 
         public static bool IsAetherFlowDef(Def def) =>
             def?.defName != null && AetherAllDefNames.Contains(def.defName);
+
+        public static void RegisterExternalAetherDef(string defName)
+        {
+            if (!string.IsNullOrEmpty(defName))
+                AetherAllDefNames.Add(defName);
+        }
 
         public static void NotifySettingSyncIfNeeded(bool force = false)
         {

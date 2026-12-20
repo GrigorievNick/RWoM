@@ -12,4 +12,5 @@ ENDTAGS
 ~rwom_medieval_aether~
 ~rwom_necro_control~
 ~rwom_colony_atlas~
+~rwom_prosthetics~
 ~rwom_integrations~

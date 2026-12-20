@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Colores de barras de recursos</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Personaliza el color de las barras de maná, aguante y todos los recursos de clase en Gizmos, Necesidades, Grimorio y HUD fijado.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Maná</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Aguante</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Espíritu</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Psiónica</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Odio</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Sangre</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Chi</TM_ResColor_Chi>
+  <TM_ResColor_Light>Luz</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Espíritu de Luz</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Hierbas</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Necrótico</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Editar</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Rest.</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Restablecer todos los colores</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Color de barra: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Preajustes</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Haz clic en la barra de color o Editar para elegir un color RGB / hex personalizado. Se aplica al instante.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Contar prótesis mágicas como partes artificiales</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Cuando está activado (predeterminado), las extremidades, ojos, columnas y órganos arcanos fabricados cuentan para Modificador Corporal, Transhumanista, Purista Corporal y preceptos de Ideología. Desactívalo para tratarlos como naturales. El Rebrote del Druida siempre es natural.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

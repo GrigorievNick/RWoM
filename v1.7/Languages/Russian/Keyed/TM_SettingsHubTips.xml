@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Включает тряску камеры при шагах и ударах тяжёлых големов.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Показывает спящие каркасы големов на верхней панели колонистов.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Показывает активных големов на верхней панели колонистов.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Цвета полосок ресурсов</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Настройка цветов полосок маны, выносливости и всех ресурсов классов в панели гизмо, вкладке нужд, Гримуаре и закреплённом HUD.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Мана</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Выносливость</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Дух</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Псионика</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Ненависть</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Кровь</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Ци</TM_ResColor_Chi>
+  <TM_ResColor_Light>Свет</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Дух Света</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Травы</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Некроэнергия</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Изм.</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Сброс</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Сбросить все цвета полосок</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Цвет полоски: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Палитра</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Нажмите на полоску цвета или кнопку «Изм.», чтобы выбрать свой RGB / hex цвет. Применяется сразу.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Считать магические протезы искусственными частями</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Когда включено (по умолчанию), созданные магические конечности, глаза, позвоночники и органы учитываются чертами «Любитель модификаций тела», «Трансгуманист», «Пурист тела» и идеологией. Выключите, чтобы считать их естественными. Регенерация друида всегда естественна.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

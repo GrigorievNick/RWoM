@@ -31,6 +31,8 @@ internal static class MegaUpdateBlock3Tests
         yield return new("MegaUpdateBlock3.EnemyCatastrophicTelegraphAndDamageInterrupt", EnemyCatastrophicTelegraphAndDamageInterrupt);
         yield return new("MegaUpdateBlock3.SettingsHubPresetsFilterAnd7LanguageParity", SettingsHubPresetsFilterAnd7LanguageParity);
         yield return new("MegaUpdateBlock3.SettingsAuditAndRehearsalShaderContracts", SettingsAuditAndRehearsalShaderContracts);
+        yield return new("MegaUpdateBlock3.CustomizableResourceBarColorsAndParity", CustomizableResourceBarColorsAndParity);
+        yield return new("MegaUpdateBlock3.ArcaneProstheticsBodyModderAndRingsOnMagicArms", ArcaneProstheticsBodyModderAndRingsOnMagicArms);
         yield return new("MegaUpdateBlock3.GrimoireSearchPlanModeAndAtlasShortestPath", GrimoireSearchPlanModeAndAtlasShortestPath);
     }
 
@@ -182,9 +184,9 @@ internal static class MegaUpdateBlock3Tests
         string tip = TMUpkeepBreakdown.FormatTooltipSection(bd);
         Check.Equal(true, tip.Contains("55") && tip.Contains("80"), "tooltip shows current and effective max");
 
-        // Verify Grimoire resource palette matches TMResourcePalette
-        Color grimoireMp = (Color)typeof(Window_TMGrimoire).GetField("BarMp", Flags)!.GetValue(null)!;
-        Color grimoireSp = (Color)typeof(Window_TMGrimoire).GetField("ResStamina", Flags)!.GetValue(null)!;
+        // Verify Grimoire resource palette matches TMResourcePalette (live dynamic properties)
+        Color grimoireMp = (Color)typeof(Window_TMGrimoire).GetProperty("BarMp", Flags)!.GetValue(null)!;
+        Color grimoireSp = (Color)typeof(Window_TMGrimoire).GetProperty("ResStamina", Flags)!.GetValue(null)!;
         Check.Equal(TMResourcePalette.Mana, grimoireMp, "Grimoire Mana color unified with TMResourcePalette");
         Check.Equal(TMResourcePalette.Stamina, grimoireSp, "Grimoire Stamina color unified with TMResourcePalette");
     }
@@ -538,5 +540,242 @@ internal static class MegaUpdateBlock3Tests
             TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_ShieldOther")), "shield maps to ShieldDome");
         Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.RadiantTotemNode,
             TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Heal")), "heal maps to RadiantTotemNode");
+    }
+
+    private static void CustomizableResourceBarColorsAndParity(RuntimeFixture f)
+    {
+        var prevInstance = Settings.Instance;
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            var s = new Settings();
+            Settings.Instance = s;
+
+            // 1. ClampResourceColor & Hex parsing contracts
+            Color clamped = Settings.ClampResourceColor(new Color(float.NaN, 1.5f, -0.2f, 0.3f), TMResourcePalette.DefaultMana);
+            Check.Equal(TMResourcePalette.DefaultMana.r, clamped.r, "ClampResourceColor falls back on NaN channel");
+            Check.Equal(1f, clamped.g, "ClampResourceColor clamps > 1 to 1");
+            Check.Equal(0f, clamped.b, "ClampResourceColor clamps < 0 to 0");
+            Check.Equal(1f, clamped.a, "ClampResourceColor forces alpha to 1");
+
+            Check.Equal(true, Settings.TryParseHexColor("#ff8800", out Color parsedFull), "Parses #RRGGBB lowercase");
+            Check.Equal("#FF8800", Settings.ColorToHex(parsedFull), "Round-trips #FF8800");
+            Check.Equal(true, Settings.TryParseHexColor("#0af", out Color parsedShort), "Parses #RGB shorthand");
+            Check.Equal("#00AAFF", Settings.ColorToHex(parsedShort), "Expands #0af to #00AAFF");
+            Check.Equal(false, Settings.TryParseHexColor("not-a-color", out _), "Rejects invalid hex");
+
+            // 2. Live propagation to TMResourcePalette & Window_TMGrimoire properties
+            s.resourceColorMana = new Color(0.80f, 0.20f, 0.90f, 1f);
+            s.resourceColorStamina = new Color(0.95f, 0.55f, 0.10f, 1f);
+            s.resourceColorPsionic = new Color(0.10f, 0.90f, 0.85f, 1f);
+            s.resourceColorHate = new Color(0.45f, 0.05f, 0.55f, 1f);
+            s.resourceColorBlood = new Color(0.90f, 0.10f, 0.30f, 1f);
+            s.resourceColorChi = new Color(0.20f, 0.85f, 0.40f, 1f);
+            s.resourceColorLight = new Color(1.00f, 0.80f, 0.40f, 1f);
+            s.resourceColorSpiritOfLight = new Color(0.85f, 0.95f, 0.30f, 1f);
+            s.resourceColorSpirit = new Color(0.30f, 0.60f, 0.95f, 1f);
+            s.resourceColorHerbs = new Color(0.15f, 0.55f, 0.25f, 1f);
+            s.resourceColorNecrotic = new Color(0.50f, 0.35f, 0.85f, 1f);
+
+            Check.Equal(s.resourceColorMana, TMResourcePalette.Mana, "TMResourcePalette.Mana reflects live setting");
+            Check.Equal(s.resourceColorStamina, TMResourcePalette.Stamina, "TMResourcePalette.Stamina reflects live setting");
+            Check.Equal(s.resourceColorNecrotic, TMResourcePalette.Necrotic, "TMResourcePalette.Necrotic reflects live setting");
+            Check.Equal(s.resourceColorMana, (Color)typeof(Window_TMGrimoire).GetProperty("BarMp", Flags)!.GetValue(null)!, "Grimoire BarMp reflects live Mana color");
+            Check.Equal(s.resourceColorStamina, (Color)typeof(Window_TMGrimoire).GetProperty("ResStamina", Flags)!.GetValue(null)!, "Grimoire ResStamina reflects live Stamina color");
+            Check.Equal(s.resourceColorHate, (Color)typeof(Window_TMGrimoire).GetProperty("ResHate", Flags)!.GetValue(null)!, "Grimoire ResHate reflects live Hate color");
+            Check.Equal(s.resourceColorSpirit, (Color)typeof(Window_TMGrimoire).GetProperty("ResSpirit", Flags)!.GetValue(null)!, "Grimoire ResSpirit reflects live Spirit color");
+
+            // 3. Scribe XML round-trip for all 11 colors
+            string savePath = Path.Combine(f.WorkingDirectory, "resource-bar-colors.xml");
+            try
+            {
+                Scribe.saver.InitSaving(savePath, "Settings");
+                s.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var loaded = new Settings();
+            try
+            {
+                Scribe.loader.InitLoading(savePath);
+                loaded.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+
+            Check.Equal(Settings.ColorToHex(s.resourceColorMana), Settings.ColorToHex(loaded.resourceColorMana), "Mana color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorStamina), Settings.ColorToHex(loaded.resourceColorStamina), "Stamina color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorPsionic), Settings.ColorToHex(loaded.resourceColorPsionic), "Psionic color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorHate), Settings.ColorToHex(loaded.resourceColorHate), "Hate color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorBlood), Settings.ColorToHex(loaded.resourceColorBlood), "Blood color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorChi), Settings.ColorToHex(loaded.resourceColorChi), "Chi color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorLight), Settings.ColorToHex(loaded.resourceColorLight), "Light color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorSpiritOfLight), Settings.ColorToHex(loaded.resourceColorSpiritOfLight), "SpiritOfLight color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorSpirit), Settings.ColorToHex(loaded.resourceColorSpirit), "Spirit color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorHerbs), Settings.ColorToHex(loaded.resourceColorHerbs), "Herbs color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorNecrotic), Settings.ColorToHex(loaded.resourceColorNecrotic), "Necrotic color saved");
+
+            // 4. ResetResourceBarColors restores exact defaults
+            loaded.ResetResourceBarColors();
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultMana), Settings.ColorToHex(loaded.resourceColorMana), "Reset restores Mana");
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultStamina), Settings.ColorToHex(loaded.resourceColorStamina), "Reset restores Stamina");
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultNecrotic), Settings.ColorToHex(loaded.resourceColorNecrotic), "Reset restores Necrotic");
+
+            // 5. All 9 TM_SettingsHubTips.xml files share exact key parity including resource color keys
+            string[] langs = { "English", "Russian", "Ukrainian", "Spanish", "Portuguese", "PortugueseBrazilian", "Turkish", "Japanese", "ChineseSimplified" };
+            HashSet<string>? baseline = null;
+            foreach (string lang in langs)
+            {
+                string xmlPath = Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed/TM_SettingsHubTips.xml");
+                var doc = XDocument.Load(xmlPath);
+                var keys = doc.Root!.Elements().Select(e => e.Name.LocalName).ToHashSet(StringComparer.Ordinal);
+                Check.Equal(true, keys.Contains("TM_SettingsSub_ResourceColors") && keys.Contains("TM_ResColor_Mana") && keys.Contains("TM_ResColor_Necrotic"),
+                    $"{lang} contains resource color translation keys");
+                if (baseline == null) baseline = keys;
+                else
+                {
+                    var missing = baseline.Except(keys).ToList();
+                    var extra = keys.Except(baseline).ToList();
+                    Check.Equal(0, missing.Count + extra.Count, $"{lang} TM_SettingsHubTips.xml key parity (missing: {string.Join(",", missing)}, extra: {string.Join(",", extra)})");
+                }
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+            Settings.Instance = prevInstance;
+        }
+    }
+
+    private static void ArcaneProstheticsBodyModderAndRingsOnMagicArms(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+
+        // 1. Default XML flag: TM_ArcaneAddedPartBase sets countsAsAddedPartOrImplant=true
+        string implantsXml = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Defs/HediffDefs/Hediffs_MagicalImplants.xml"));
+        var doc = XDocument.Parse(implantsXml);
+        var baseDef = doc.Root!.Elements("HediffDef").First(e => (string?)e.Attribute("Name") == "TM_ArcaneAddedPartBase");
+        Check.Equal("true", baseDef.Element("countsAsAddedPartOrImplant")?.Value?.Trim().ToLowerInvariant(),
+            "TM_ArcaneAddedPartBase defaults countsAsAddedPartOrImplant=true");
+
+        // Druid Regrowth must remain natural (no countsAsAddedPartOrImplant=true)
+        string regrowthXml = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Defs/HediffDefs/HediffDefs_DruidRegrowth.xml"));
+        Check.Equal(false, regrowthXml.Contains("<countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>"),
+            "Druid regrowth remains natural (not artificial)");
+
+        // 2. Settings default + Scribe round-trip + live ApplyArtificialPartSetting contract
+        var prev = Settings.Instance;
+        var s = new Settings();
+        Settings.Instance = s;
+        try
+        {
+            Check.Equal(true, s.magicalProstheticsCountAsArtificial, "magicalProstheticsCountAsArtificial defaults to true");
+            s.magicalProstheticsCountAsArtificial = false;
+            string savePath = Path.Combine(f.WorkingDirectory, "arcane-prosthetic-settings.xml");
+            try
+            {
+                Scribe.saver.InitSaving(savePath, "Settings");
+                s.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var loaded = new Settings();
+            try
+            {
+                Scribe.loader.InitLoading(savePath);
+                loaded.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(false, loaded.magicalProstheticsCountAsArtificial, "magicalProstheticsCountAsArtificial round-trips false");
+
+            // Check live HediffDef mutation via ArcaneProstheticRules
+            var magicArmDef = new HediffDef
+            {
+                defName = "TM_RunicMageArmHD",
+                countsAsAddedPartOrImplant = true,
+                comps = [new TorannMagic.Implants.HediffCompProperties_ArcaneImplant()]
+            };
+            var regrowthDef = new HediffDef
+            {
+                defName = "TM_StandardRegrowth",
+                countsAsAddedPartOrImplant = false,
+                comps = []
+            };
+            var allHediffs = DefDatabase<HediffDef>.AllDefsListForReading;
+            bool addedArm = !allHediffs.Contains(magicArmDef);
+            bool addedRegrowth = !allHediffs.Contains(regrowthDef);
+            if (addedArm) allHediffs.Add(magicArmDef);
+            if (addedRegrowth) allHediffs.Add(regrowthDef);
+            try
+            {
+                TorannMagic.Implants.ArcaneProstheticRules.ApplyArtificialPartSetting(false);
+                Check.Equal(false, magicArmDef.countsAsAddedPartOrImplant, "Toggle false marks crafted arcane prosthetic as natural");
+                Check.Equal(false, regrowthDef.countsAsAddedPartOrImplant, "Druid regrowth unaffected when toggle false");
+
+                TorannMagic.Implants.ArcaneProstheticRules.ApplyArtificialPartSetting(true);
+                Check.Equal(true, magicArmDef.countsAsAddedPartOrImplant, "Toggle true marks crafted arcane prosthetic as artificial");
+                Check.Equal(false, regrowthDef.countsAsAddedPartOrImplant, "Druid regrowth remains natural when toggle true");
+            }
+            finally
+            {
+                if (addedArm) allHediffs.Remove(magicArmDef);
+                if (addedRegrowth) allHediffs.Remove(regrowthDef);
+            }
+
+            // 3. Hand artifacts / rings remain wearable on articulated Magic Arms (matching side)
+            var leftHandGroup = new BodyPartGroupDef { defName = "LeftHand" };
+            var rightHandGroup = new BodyPartGroupDef { defName = "RightHand" };
+            var leftHand = new BodyPartRecord { groups = [leftHandGroup], parts = [] };
+            var rightHand = new BodyPartRecord { groups = [rightHandGroup], parts = [] };
+            var leftShoulder = new BodyPartRecord { parts = [leftHand], groups = [] };
+            var rightShoulder = new BodyPartRecord { parts = [rightHand], groups = [] };
+            leftHand.parent = leftShoulder;
+            rightHand.parent = rightShoulder;
+
+            var (pawn, _, _) = GrimoireProgressionTests.PawnWithComps(true, false);
+            var hset = new HediffSet(pawn);
+            GrimoireProgressionTests.Set(pawn.health, "hediffSet", hset);
+
+            var ringDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            ringDef.defName = "TM_Artifact_RingOfKeenIntellect";
+            ringDef.apparel = new ApparelProperties { bodyPartGroups = [rightHandGroup] };
+
+            var leftFocusDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            leftFocusDef.defName = "TM_Artifact_Jade";
+            leftFocusDef.apparel = new ApparelProperties { bodyPartGroups = [leftHandGroup] };
+
+            // No magic arms -> false
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "No magic arm does not override HasPartsToWear");
+
+            // Left magic arm only -> LeftHand true, RightHand false
+            var leftArmHediff = new Hediff_AddedPart { pawn = pawn, def = magicArmDef, Part = leftShoulder };
+            hset.hediffs.Add(leftArmHediff);
+            Check.Equal(true, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, leftFocusDef),
+                "Left magic arm allows LeftHand artifact");
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Left magic arm alone does not allow RightHand ring");
+
+            // Both magic arms -> RightHand ring allowed!
+            var aetherArmDef = new HediffDef { defName = "TM_AetherMageArmHD" };
+            var rightArmHediff = new Hediff_AddedPart { pawn = pawn, def = aetherArmDef, Part = rightShoulder };
+            hset.hediffs.Add(rightArmHediff);
+            Check.Equal(true, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Two magic arms allow RightHand ring without removing it");
+
+            // Missing right shoulder -> rejected!
+            var missingShoulder = new Hediff_MissingPart { pawn = pawn, Part = rightShoulder };
+            hset.hediffs.Add(missingShoulder);
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Missing shoulder disallows ring");
+        }
+        finally
+        {
+            Settings.Instance = prev;
+        }
     }
 }

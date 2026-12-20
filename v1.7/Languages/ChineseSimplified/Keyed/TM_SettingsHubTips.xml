@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>资源条颜色</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>自定义技能栏、需求页、魔典与固定HUD中的法力、耐力及所有职业资源条颜色。</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>法力</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>耐力</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>灵力</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>灵能</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>仇恨</TM_ResColor_Hate>
+  <TM_ResColor_Blood>鲜血</TM_ResColor_Blood>
+  <TM_ResColor_Chi>气</TM_ResColor_Chi>
+  <TM_ResColor_Light>圣光</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>光灵</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>草药</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>死灵能</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>编辑</TM_ResColor_Edit>
+  <TM_ResColor_Reset>重置</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>重置所有资源条颜色</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>资源条颜色：{0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>预设</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>点击色条或“编辑”选择自定义 RGB / hex 颜色，立即生效。</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>将魔法义体视为人造部件</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>启用时（默认），制作的奥术四肢、眼睛、脊椎和器官会计入身体改造者、超人类主义者、身体纯粹主义者及意识形态戒律。禁用后视为自然部件。德鲁伊再生始终视为自然部件。</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

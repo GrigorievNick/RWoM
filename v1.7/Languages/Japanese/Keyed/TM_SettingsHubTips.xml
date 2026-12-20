@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>リソースバーの色</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>ギズモ、欲求タブ、魔導書、ピン留めHUDのマナ・スタミナ・各クラスリソースバーの色をカスタマイズします。</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>マナ</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>スタミナ</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>精霊力</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>サイオニック</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>ヘイト</TM_ResColor_Hate>
+  <TM_ResColor_Blood>ブラッド</TM_ResColor_Blood>
+  <TM_ResColor_Chi>気</TM_ResColor_Chi>
+  <TM_ResColor_Light>光</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>光の精霊</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>薬草</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>ネクロ</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>編集</TM_ResColor_Edit>
+  <TM_ResColor_Reset>戻す</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>全てのバー色をリセット</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>バーの色: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>プリセット</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>色バーまたは「編集」をクリックしてRGB / hexカラーを設定します。変更は即座に反映されます。</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>魔法義体を人工パーツとして扱う</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>有効時（既定）、製作した秘術の四肢・目・脊椎・臓器は改造マニア、トランスヒューマニスト、純粋主義者、イデオロギーの戒律にカウントされます。無効にすると自然な部位として扱います。ドルイドの再生は常に自然です。</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>

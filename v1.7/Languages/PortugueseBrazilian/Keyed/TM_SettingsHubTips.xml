@@ -69,4 +69,26 @@
   <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
   <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
   <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Cores das barras de recursos</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Personaliza as cores das barras de mana, vigor e todos os recursos de classe nos Gizmos, Necessidades, Grimório e HUD fixado.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Mana</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Vigor</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Espírito</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Psiônica</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Ódio</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Sangue</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Chi</TM_ResColor_Chi>
+  <TM_ResColor_Light>Luz</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Espírito de Luz</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Ervas</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Necrótico</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Editar</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Resetar</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Resetar todas as cores</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Cor da barra: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Paleta</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Clique na barra de cor ou em Editar para escolher uma cor RGB / hex personalizada. Aplicado imediatamente.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Contar próteses mágicas como partes artificiais</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Quando ativado (padrão), membros, olhos, colunas e órgãos arcanos fabricados contam para Modificador Corporal, Transumanista, Purista Corporal e preceitos de Ideologia. Desative para tratá-los como naturais. A Regeneração do Druida é sempre natural.</TM_MagicalProstheticsArtificialDesc>
 </LanguageData>
