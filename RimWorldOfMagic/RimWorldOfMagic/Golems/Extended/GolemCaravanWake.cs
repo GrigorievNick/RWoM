@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using TorannMagic.Golems;
@@ -18,7 +19,9 @@ namespace TorannMagic.Golems.Extended
         private static readonly MethodInfo InitMethod = AccessTools.Method(typeof(CompGolem), "Initialize");
         private static readonly FieldInfo InitializedField = AccessTools.Field(typeof(CompGolem), "initialized");
         private static readonly AccessTools.FieldRef<Dialog_FormCaravan, Map> MapRef = AccessTools.FieldRefAccess<Dialog_FormCaravan, Map>("map");
-        private static readonly AccessTools.FieldRef<Window, bool> OpenedRef = AccessTools.FieldRefAccess<Window, bool>("thisWindowInstanceEverOpened");
+        // Track opened windows explicitly instead of relying on Window.thisWindowInstanceEverOpened (removed in RW 1.7.5041).
+        private static readonly ConditionalWeakTable<Window, object> OpenedWindows = new ConditionalWeakTable<Window, object>();
+        private static readonly object OpenedMarker = new object();
 
         private static readonly List<Pawn> woken = new List<Pawn>();
         private static readonly HashSet<string> warnedDormant = new HashSet<string>();
@@ -28,7 +31,8 @@ namespace TorannMagic.Golems.Extended
         {
             try
             {
-                if (OpenedRef(__instance)) return; // first open only, before the pawn list is built
+                if (__instance == null || OpenedWindows.TryGetValue(__instance, out _)) return; // first open only, before the pawn list is built
+                OpenedWindows.Add(__instance, OpenedMarker);
                 Map map = MapRef(__instance);
                 if (map == null || InitMethod == null || InitializedField == null) return;
                 woken.Clear();

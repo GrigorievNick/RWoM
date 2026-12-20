@@ -60,7 +60,7 @@ namespace TorannMagic.Golems.Extended
             {
                 if (attacker.Dead || attacker.Downed || golem.stances == null) return;
                 int now = Find.TickManager.TicksGame;
-                if (lastCounter.TryGetValue(golem.thingIDNumber, out int last) && now - last < CounterCooldownTicks) return;
+                if (lastCounter.TryGetValue(golem.thingIDNumber, out int last) && now >= last && now - last < CounterCooldownTicks) return;
                 if (!Rand.Chance(CounterChance + GolemHooks.CounterChanceOffset(golem))) return;
 
                 Verb verb = golem.meleeVerbs?.TryGetMeleeVerb(attacker);

@@ -87,7 +87,8 @@ namespace TorannMagic.Golems.Extended
             try
             {
                 var comp = p?.GetCompAbilityUserMagic();
-                if (comp == null || !comp.IsMagicUser || comp.customClass == null) return false;
+                if (comp == null || !comp.IsMagicUser) return false;
+                if (comp.customClass == null && !ClassProgression.ClassIdentity.IsGolemancer(p)) return false;
                 var power = comp.MagicData?.MagicPowersGolemancer?.FirstOrDefault(x => x != null && x.abilityDef == TorannMagicDefOf.TM_RuneCarving);
                 if (power == null || !power.learned) return false;
                 if (p.skills == null) return false;

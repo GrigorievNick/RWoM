@@ -43,6 +43,20 @@ namespace TorannMagic.Golems.Extended
                               ?? billDoer?.CurJob?.GetTarget(TargetIndex.A).Thing;
                 CompGolemEnergyCore comp = giver?.TryGetComp<CompGolemEnergyCore>();
                 if (comp == null) return;
+                if (comp.installed)
+                {
+                    if (giver.Map != null && ingredients != null)
+                    {
+                        foreach (Thing ing in ingredients)
+                        {
+                            if (ing?.def == null || ing.stackCount <= 0) continue;
+                            Thing copy = ThingMaker.MakeThing(ing.def, ing.Stuff);
+                            copy.stackCount = ing.stackCount;
+                            GenPlace.TryPlaceThing(copy, giver.InteractionCell, giver.Map, ThingPlaceMode.Near);
+                        }
+                    }
+                    return;
+                }
                 comp.installed = true;
                 Messages.Message("TM_EnergyCoreInstalledMsg".Translate(giver.LabelShort), giver, MessageTypeDefOf.PositiveEvent, false);
             }
