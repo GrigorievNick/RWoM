@@ -241,6 +241,7 @@ namespace TorannMagic.Golems
 
         public bool CanUpgrade(RecipeDef rec)
         {
+            if (Extended.GolemUpgradeGroup.Blocked(Upgrades, rec)) return false;
             foreach (TM_GolemUpgrade gu in Upgrades)
             {
                 if (gu.golemUpgradeDef.recipe == rec)

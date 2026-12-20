@@ -60,4 +60,23 @@
   <TM_WardCount>Shots stopped: {0}</TM_WardCount>
   <TM_ManaSphereInspect>Mana: {0}% per {1} s to each mage within {2} cells, {3} energy per 1%. Given so far: {4}%</TM_ManaSphereInspect>
 
+  <!-- Part 21: bone golem, gem enchanting, golemancer brands -->
+  <TM_GolemEnchantGolem>Enchant {0} with {1}</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>golem is awake or not built yet</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>needs at least 50% mana</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>replaces {0}</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} is enchanted: {1} ({2}).</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>Enchanted: {0} ({1})</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>minor</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>normal</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>major</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>holding (+energy capacity)</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>regeneration (+recharge)</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>conservation (-energy use)</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>acceleration (+speed)</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>arcane damage (+damage)</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>arcane resistance (-damage taken)</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>wisdom (+ability duration)</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} magic</TM_ArcaneBrandBonus>
+
 </LanguageData>

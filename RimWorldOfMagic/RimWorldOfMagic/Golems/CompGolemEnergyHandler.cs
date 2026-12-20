@@ -51,6 +51,7 @@ namespace TorannMagic.Golems
             {
                 float max = Props.storedEnergyMax + (Props.storedEnergyMaxUpgradeIncrease * storedEnergyUpgradeCount);
                 Extended.GolemEnergyCore.ModifyStoredEnergyMax(this, ref max);
+                Extended.GolemEnchant.ModifyStoredEnergyMax(this, ref max);
                 return max;
             }
         }
@@ -67,6 +68,7 @@ namespace TorannMagic.Golems
             {
                 float charge = Props.selfChargePerHour * energyRegenerationFactor;
                 Extended.GolemEnergyCore.ModifyChargePerHour(this, ref charge);
+                Extended.GolemEnchant.ModifyChargePerHour(this, ref charge);
                 return charge;
             }
         }
@@ -99,7 +101,15 @@ namespace TorannMagic.Golems
             StoredEnergyFieldRef(this) = Mathf.Clamp(amount, 0f, StoredEnergyMax);            
         }
 
-        public float ConversionEfficiency => Props.conversionEfficiency + (Props.conversionEfficiencyUpgradeIncrease * conversionEfficiencyUpgradeCount);
+        public float ConversionEfficiency
+        {
+            get
+            {
+                float eff = Props.conversionEfficiency + (Props.conversionEfficiencyUpgradeIncrease * conversionEfficiencyUpgradeCount);
+                Extended.GolemEnchant.ModifyConversionEfficiency(this, ref eff);
+                return eff;
+            }
+        }
         public void Upgrade_ConversionEfficiency(int level)
         {
             conversionEfficiencyUpgradeCount = level;

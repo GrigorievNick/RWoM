@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Golemancers can learn the Melee Brand and Arcane Brand scrolls. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/TorannMagic.TM_CustomClassDef[defName="TM_CustomClasses"]/customClasses/li[classTrait="TM_Golemancer"]/learnableSpells</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/TorannMagic.TM_CustomClassDef[defName="TM_CustomClasses"]/customClasses/li[classTrait="TM_Golemancer"]/learnableSpells</xpath>
+      <value>
+        <li>SpellOf_BrandMelee</li>
+        <li>SpellOf_BrandArcane</li>
+      </value>
+    </match>
+  </Operation>
+
+</Patch>

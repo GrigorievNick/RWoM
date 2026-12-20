@@ -7000,6 +7000,7 @@ namespace TorannMagic
             _mpRegenRate -= (_mpRegenRateUpkeep);
 
             _arcaneDmg += AetherFlow.AmbientAetherInfluenceUtility.GetMageSpellPowerOffset(this.Pawn);
+            _arcaneDmg += Golems.Extended.ArcaneBrand.Bonus(this.Pawn);
 
             //finalize
             this.maxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);

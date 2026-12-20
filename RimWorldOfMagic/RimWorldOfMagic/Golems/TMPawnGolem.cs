@@ -643,6 +643,7 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+            Extended.BoneGolem.ApplySkills(this);
         }
 
         private List<WorkGiver> workGiversCache = null;
