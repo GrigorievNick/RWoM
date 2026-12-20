@@ -16,6 +16,9 @@ namespace TorannMagic.Golems.Extended
 
         private static readonly Dictionary<int, int> lastThreatTick = new Dictionary<int, int>();
 
+        // any sphere golem (magic, ward, mana, ...): they share the TM_SphereOrb body
+        public static bool Is(Pawn p) => p?.RaceProps?.body?.defName == "TM_SphereOrb";
+
         // golemancer, if alive and on the sphere's map
         public static Pawn MasterHere(Pawn sphere)
         {

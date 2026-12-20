@@ -70,6 +70,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "crab hauler caravan capacity",
                 AccessTools.Method(typeof(MassUtility), "Capacity"),
                 postfix: M(typeof(CarrierCapacity), nameof(CarrierCapacity.Capacity_Postfix)));
+
+            // Ward sphere
+            TryPatch(harmony, "ward sphere intercepts projectiles",
+                AccessTools.Method(typeof(Projectile), "CheckForFreeInterceptBetween"),
+                prefix: M(typeof(WardSpherePatch), nameof(WardSpherePatch.Prefix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

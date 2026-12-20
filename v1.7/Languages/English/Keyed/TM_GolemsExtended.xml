@@ -55,4 +55,9 @@
   <!-- Part 19: crab hauler -->
   <TM_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</TM_CrabPylonInspect>
 
+  <!-- Part 18: ward + mana spheres -->
+  <TM_WardInspect>Ward: {0} per shot, strikes every {1} s, {2} cells</TM_WardInspect>
+  <TM_WardCount>Shots stopped: {0}</TM_WardCount>
+  <TM_ManaSphereInspect>Mana: {0}% per {1} s to each mage within {2} cells, {3} energy per 1%. Given so far: {4}%</TM_ManaSphereInspect>
+
 </LanguageData>
