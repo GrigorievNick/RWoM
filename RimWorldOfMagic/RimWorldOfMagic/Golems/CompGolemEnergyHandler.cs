@@ -141,6 +141,7 @@ namespace TorannMagic.Golems
                 base.CompTick();              
             }
             RegenPowerSelf();
+            Extended.VesselUtil.OnStationTick(this);
         }
 
         public void DrawPowerNew(float amount)

@@ -413,6 +413,7 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+            Extended.VesselUtil.OnApplyNeeds(this);
         }
 
         protected virtual void ApplyUpgrades()
@@ -781,6 +782,7 @@ namespace TorannMagic.Golems
                 nextCollapseAttempt = now + 60;
                 return;
             }
+            Extended.VesselUtil.OnDeSpawnGolem(this);
             for(int i =0; i < 4; i++)
             {
                 Vector3 rndPos = dormantPosition.ToVector3Shifted();

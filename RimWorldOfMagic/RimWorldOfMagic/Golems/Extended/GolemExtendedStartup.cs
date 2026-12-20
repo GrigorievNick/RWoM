@@ -55,6 +55,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "woken golems go back to sleep after the caravan window",
                 AccessTools.Method(typeof(Dialog_FormCaravan), "PostClose"),
                 postfix: M(typeof(GolemCaravanWake), nameof(GolemCaravanWake.PostClose_Postfix)));
+
+            // Golem runes
+            TryPatch(harmony, "golem rune bills need a rune carver",
+                AccessTools.Method(typeof(Bill), "PawnAllowedToStartAnew", new[] { typeof(Pawn) }),
+                postfix: M(typeof(GolemRunePatches), nameof(GolemRunePatches.PawnAllowed_Postfix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature
