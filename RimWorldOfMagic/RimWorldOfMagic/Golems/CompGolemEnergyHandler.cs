@@ -45,7 +45,15 @@ namespace TorannMagic.Golems
             SetEnergy(storedEnergy);
         }
 
-        public float StoredEnergyMax => Props.storedEnergyMax + (Props.storedEnergyMaxUpgradeIncrease * storedEnergyUpgradeCount);
+        public float StoredEnergyMax
+        {
+            get
+            {
+                float max = Props.storedEnergyMax + (Props.storedEnergyMaxUpgradeIncrease * storedEnergyUpgradeCount);
+                Extended.GolemEnergyCore.ModifyStoredEnergyMax(this, ref max);
+                return max;
+            }
+        }
         public new float StoredEnergyPct => StoredEnergy / StoredEnergyMax;
         public bool CanUpgrade_EnergyMax => storedEnergyUpgradeCount < Props.storedEnergyMaxUpgrades;
         public void Upgrade_StoredEnergy(int level)
@@ -53,7 +61,15 @@ namespace TorannMagic.Golems
             storedEnergyUpgradeCount = level;
         }
 
-        public float ChargePerHour => Props.selfChargePerHour * energyRegenerationFactor;
+        public float ChargePerHour
+        {
+            get
+            {
+                float charge = Props.selfChargePerHour * energyRegenerationFactor;
+                Extended.GolemEnergyCore.ModifyChargePerHour(this, ref charge);
+                return charge;
+            }
+        }
         public void Upgrade_RegenerationFactor(int level)
         {
             energyRegenerationFactor = 1f + ((float)level * Props.selfChargeUpgradeFactor);

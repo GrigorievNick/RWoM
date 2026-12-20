@@ -14,4 +14,8 @@
   <TM_GolemRestIdleDesc>The golem sleeps in its workstation and recharges whenever nothing needs it, and never stays up to work.\n\nIt wakes when:\n- its golemancer is drafted (needs "follows master" and "only when drafted"),\n- an enemy comes inside its threat range.\n\nIt goes back to sleep after 10 seconds with none of these. Turning this on also turns off "wake when charged".</TM_GolemRestIdleDesc>
   <TM_GolemRestAway>{0} is resting here, away from its workstation. Draft its golemancer to wake it.</TM_GolemRestAway>
 
+  <!-- Part 12: golem energy core -->
+  <TM_EnergyCoreInstalled>Energy core installed: regeneration x{0}, capacity x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>Energy core installed in {0}.</TM_EnergyCoreInstalledMsg>
+
 </LanguageData>
