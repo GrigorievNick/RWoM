@@ -52,4 +52,7 @@
   <TM_SphereHoldFireDesc>Stop the magic sphere from casting bolts on its own. An ice sphere still puts out fires.</TM_SphereHoldFireDesc>
   <TM_SphereHoldingFire>holding fire</TM_SphereHoldingFire>
 
+  <!-- Part 19: crab hauler -->
+  <TM_CrabPylonInspect>Pylon: charging golems within {0} cells (gave {1} energy last pulse)</TM_CrabPylonInspect>
+
 </LanguageData>
