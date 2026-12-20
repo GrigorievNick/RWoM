@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Manaweave.label>Manadokuma</TM_Manaweave.label>
+  <TM_Manaweave.description>Manadokuma, majisitle kaynaştırılmış ve arkana sembolleriyle işlenmiş bir kumaştır. Sıradan kumaşın birçok özelliğini korur ancak fiziksel etkiye daha iyi tepki verir ve manayı mükemmel iletir. Bu sayede manadokuma büyüleri güçlendirir ve hem aydınlık hem de karanlık büyüye karşı koruma sağlar.
+
+Böyle bir malzemeyi üretmek son derece zordur: bunu yalnızca gerçekten yetenekli ve deneyimli bir büyücü başarabilir.</TM_Manaweave.description>
+  <TM_Manaweave.stuffProps.stuffAdjective>manadokuma</TM_Manaweave.stuffProps.stuffAdjective>
+  <TM_Arcalleum.label>Arkaleum</TM_Arcalleum.label>
+  <TM_Arcalleum.description>Arkaleum; çelik, yeşim, gümüş ve majisitten oluşan bir alaşımdır. Esnek kalır, darbeleri iyi emer ve büyülü enerjiyi kolayca iletir. Bu nedenle arkaleum özellikle koruyucu ekipman için çok uygundur, ancak silahlar için daha az elverişlidir. Alaşımın kendisi üretmesi zordur ve tüm bileşenleri doğru şekilde eritip birleştirebilen bir ocak gerektirir.
+
+Yetenek yenilenmesine olan etkisi nedeniyle de değerlidir: giyilen her kilogram arkaleum, bir yeteneğin bekleme süresinin anında sıfırlanma şansını %1 artırır; sınır %50'dir.</TM_Arcalleum.description>
+  <TM_Arcalleum.stuffProps.stuffAdjective>Arkaleum</TM_Arcalleum.stuffProps.stuffAdjective>
+  <TM_Demonhide.label>iblis postu</TM_Demonhide.label>
+  <TM_Demonhide.description>İblis postu inanılmaz derecede dayanıklı bir malzemedir. Mikro gözenekli yapısı ısıyı hızla dağıtır ve darbeleri çoğu metal olmayan malzemeden daha iyi yumuşatır. İblis kanı büyüye karşı dirençlidir ve bu posttan yapılan eşyalar bu direnci kısmen devralır. İblis postuna işlenen her türlü büyü doğal olarak güçlenir. Malzemenin iki dezavantajı vardır: yalnızca iblis leşinden elde edilebilir, bu yüzden nadir ve pahalıdır; ayrıca kötü bir ısı yalıtkanıdır.</TM_Demonhide.description>
+  <TM_Demonhide.stuffProps.stuffAdjective>iblis postu</TM_Demonhide.stuffProps.stuffAdjective>
+  <TM_Demonscale.label>iblis pulu</TM_Demonscale.label>
+  <TM_Demonscale.description>Bir iblisten alınan pul, neredeyse her türlü saldırıya karşı hafif ama çok yönlü bir koruma sağlar. Özellikle büyüye, sıcağa ve ateşe karşı doğal bir bariyer olarak etkilidir; yeterli miktarda böyle bir zırh, sahibini en şiddetli alevler dışındaki her şeye karşı neredeyse yenilmez kılabilir. İblis pulları eritilebilir ve bunlardan dövülen silahlar yakın dövüş için mükemmeldir. İblis pulu ekipmana işlenen büyüler doğal olarak güçlenir.</TM_Demonscale.description>
+  <TM_Demonscale.stuffProps.stuffAdjective>iblis pulu</TM_Demonscale.stuffProps.stuffAdjective>
+</LanguageData>

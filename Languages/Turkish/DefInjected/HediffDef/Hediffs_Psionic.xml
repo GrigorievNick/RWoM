@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PsionicHD.label>Psişik Enerji</TM_PsionicHD.label>
+  <TM_PsionicHD.description>Psiyonikin eşsiz enerjisini temsil eder.</TM_PsionicHD.description>
+  <TM_PsionicInjuryHD.label>Psiyonik</TM_PsionicInjuryHD.label>
+  <TM_PsionicInjuryHD.description>Psişik gücün yol açtığı yaralanma.</TM_PsionicInjuryHD.description>
+  <TM_PsionicInjuryHD.comps.0.labelTendedWell>sarılmış</TM_PsionicInjuryHD.comps.0.labelTendedWell>
+  <TM_PsionicInjuryHD.comps.0.labelTendedWellInner>dikilmiş</TM_PsionicInjuryHD.comps.0.labelTendedWellInner>
+  <TM_PsionicInjuryHD.comps.0.labelSolidTendedWell>ayarlanmış</TM_PsionicInjuryHD.comps.0.labelSolidTendedWell>
+  <TM_PsionicInjuryHD.injuryProps.destroyedLabel>parçalanmış</TM_PsionicInjuryHD.injuryProps.destroyedLabel>
+  <TM_PsionicInjuryHD.injuryProps.destroyedOutLabel>patlatılmış</TM_PsionicInjuryHD.injuryProps.destroyedOutLabel>
+  <TM_PsionicSpeedHD.label>psiyonik hız</TM_PsionicSpeedHD.label>
+  <TM_PsionicSpeedHD.description>Psiyonik güçlendirmeyle artırılmış hız.</TM_PsionicSpeedHD.description>
+  <TM_PsionicSpeedHD.stages.0.label>I</TM_PsionicSpeedHD.stages.0.label>
+  <TM_PsionicSpeedHD_I.label>psiyonik hız</TM_PsionicSpeedHD_I.label>
+  <TM_PsionicSpeedHD_I.description>Psiyonik güçlendirmeyle artırılmış hız.</TM_PsionicSpeedHD_I.description>
+  <TM_PsionicSpeedHD_I.stages.0.label>II</TM_PsionicSpeedHD_I.stages.0.label>
+  <TM_PsionicSpeedHD_II.label>psiyonik hız</TM_PsionicSpeedHD_II.label>
+  <TM_PsionicSpeedHD_II.description>Psiyonik güçlendirmeyle artırılmış hız.</TM_PsionicSpeedHD_II.description>
+  <TM_PsionicSpeedHD_II.stages.0.label>III</TM_PsionicSpeedHD_II.stages.0.label>
+  <TM_PsionicSpeedHD_III.label>psiyonik hız</TM_PsionicSpeedHD_III.label>
+  <TM_PsionicSpeedHD_III.description>Psiyonik güçlendirmeyle artırılmış hız.</TM_PsionicSpeedHD_III.description>
+  <TM_PsionicSpeedHD_III.stages.0.label>IV</TM_PsionicSpeedHD_III.stages.0.label>
+  <TM_PsionicManipulationHD.label>psiyonik manipülasyon</TM_PsionicManipulationHD.label>
+  <TM_PsionicManipulationHD.description>Psiyonik güçlendirme sayesinde artırılmış el becerisi.</TM_PsionicManipulationHD.description>
+  <TM_PsionicManipulationHD.stages.0.label>I</TM_PsionicManipulationHD.stages.0.label>
+  <TM_PsionicManipulationHD_I.label>psiyonik manipülasyon</TM_PsionicManipulationHD_I.label>
+  <TM_PsionicManipulationHD_I.description>Psiyonik güçlendirme sayesinde artırılmış el becerisi.</TM_PsionicManipulationHD_I.description>
+  <TM_PsionicManipulationHD_I.stages.0.label>II</TM_PsionicManipulationHD_I.stages.0.label>
+  <TM_PsionicManipulationHD_II.label>psiyonik manipülasyon</TM_PsionicManipulationHD_II.label>
+  <TM_PsionicManipulationHD_II.description>Psiyonik güçlendirme sayesinde artırılmış el becerisi.</TM_PsionicManipulationHD_II.description>
+  <TM_PsionicManipulationHD_II.stages.0.label>III</TM_PsionicManipulationHD_II.stages.0.label>
+  <TM_PsionicManipulationHD_III.label>psiyonik manipülasyon</TM_PsionicManipulationHD_III.label>
+  <TM_PsionicManipulationHD_III.description>Psiyonik güçlendirme sayesinde artırılmış el becerisi.</TM_PsionicManipulationHD_III.description>
+  <TM_PsionicManipulationHD_III.stages.0.label>IV</TM_PsionicManipulationHD_III.stages.0.label>
+  <TM_PsionicInjuryHD.comps.1.permanentLabel>psiyonik güçle yok edilmiş</TM_PsionicInjuryHD.comps.1.permanentLabel>
+  <TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelTendedWell>sarılmış</TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelTendedWell>
+  <TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelTendedWellInner>dikili</TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelTendedWellInner>
+  <TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelSolidTendedWell>sabitlenmiş</TM_PsionicInjuryHD.comps.HediffComp_TendDuration.labelSolidTendedWell>
+  <TM_PsionicInjuryHD.comps.HediffComp_GetsPermanent.permanentLabel>psiyonik güçle yok edilmiş</TM_PsionicInjuryHD.comps.HediffComp_GetsPermanent.permanentLabel>
+  <TM_PsionicInjuryHD.labelNounPretty>{1} içinde {0}</TM_PsionicInjuryHD.labelNounPretty>
+  <TM_AdrenalineHD.stages.0.label>I</TM_AdrenalineHD.stages.0.label>
+  <TM_AdrenalineHD.stages.1.label>II</TM_AdrenalineHD.stages.1.label>
+  <TM_AdrenalineHD.stages.2.label>III</TM_AdrenalineHD.stages.2.label>
+  <TM_AdrenalineHD.stages.3.label>IV</TM_AdrenalineHD.stages.3.label>
+</LanguageData>

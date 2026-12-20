@@ -942,7 +942,15 @@ namespace TorannMagic
                 "TM_AetherConductingDoor", "TM_AetherBlockingDoor", "TM_AetherFilteringDoor",
                 "TM_AetherGrate", "TM_ArcaneDuct",
                 "TM_AetherReservoir", "TM_AetherPump", "TM_AetherConduit", "TM_AetherOutlet", "TM_AetherAstrolabe",
-                "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_Weapon_GrenadeNecroMute", "TM_Weapon_GrenadeVoidMute",
+                "TM_AetherCrystallizer", "TM_ManaCrucible", "TM_AetherTrap", "SpellOf_AetherBreeze",
+                "TM_AetherPump_Medieval", "TM_AetherPump_Neolithic",
+                "TM_AetherConduit_Medieval", "TM_AetherConduit_Neolithic",
+                "TM_AetherOutlet_Medieval", "TM_AetherOutlet_Neolithic",
+                "TM_AetherAstrolabe_Medieval", "TM_AetherAstrolabe_Neolithic",
+                "TM_AetherCrystallizer_Medieval", "TM_AetherCrystallizer_Neolithic",
+                "TM_ManaCrucible_Medieval", "TM_ManaCrucible_Neolithic",
+                "TM_AetherFieldSuppressor_Medieval", "TM_AetherFieldSuppressor_Neolithic",
+                "TM_Weapon_GrenadeNecroMute", "TM_Weapon_GrenadeVoidMute",
                 "TM_Apparel_AetherModularBelt", "TM_AetherFieldSuppressor", "TM_AetherArcTurret",
                 "TM_Shell_AnimaGrace", "TM_Shell_WildSurge", "TM_Shell_NecroticMiasma", "TM_Shell_VoidHaze");
             result.Add(new WikiEntry(
@@ -961,6 +969,7 @@ namespace TorannMagic
                 Links = new List<WikiLink>
                 {
                     new WikiLink("TM_WikiMech_AetherFlow_Title".Translate(), WikiSection.Mechanics, "mech:aether_flow"),
+                    new WikiLink("TM_WikiMech_NecroControl_Title".Translate(), WikiSection.Mechanics, "mech:necro_control"),
                     new WikiLink("TM_WikiMech_ManaAllergy_Title".Translate(), WikiSection.Mechanics, "mech:mana_allergy")
                 }
             });
@@ -1095,7 +1104,31 @@ namespace TorannMagic
                 Tags = new List<string> { "Core" },
                 Links = new List<WikiLink>
                 {
-                    new WikiLink(TorannMagicDefOf.TM_RaiseUndead?.LabelCap ?? "Raise Undead", WikiSection.Spells, "spell:TM_RaiseUndead")
+                    new WikiLink(TorannMagicDefOf.TM_RaiseUndead?.LabelCap ?? "Raise Undead", WikiSection.Spells, "spell:TM_RaiseUndead"),
+                    new WikiLink("TM_WikiMech_NecroControl_Title".Translate(), WikiSection.Mechanics, "mech:necro_control")
+                }
+            });
+
+            var necroControlThings = ResolveThings("TM_NecroControlObelisk", "TM_ColonyHeart", "TM_ManaCrystal_Necrotic", "BookOfNecromancer");
+            bool necroControlDone = AllResearched("TM_ColonyHeartResearch");
+            result.Add(new WikiEntry(
+                "TM_WikiMech_NecroControl_Title".Translate(),
+                "TM_WikiMech_NecroControl_Body".Translate(),
+                DefDatabase<ThingDef>.GetNamedSilentFail("TM_NecroControlObelisk") ?? necroControlThings.FirstOrDefault())
+            {
+                Id = "mech:necro_control",
+                Subtitle = "TM_WikiMechCat_Aether".Translate().ToString()
+                    + (necroControlDone ? " · ✓ " + "TM_WikiResearched".Translate().ToString() : ""),
+                Category = "Aether",
+                LearnedByPawn = necroControlDone,
+                RequiredResearch = new[] { "TM_ColonyHeartResearch" },
+                RelatedThings = necroControlThings,
+                Tags = new List<string> { "Aether", "Core", "Crafting" },
+                Links = new List<WikiLink>
+                {
+                    new WikiLink("TM_WikiMech_FleshDev_Title".Translate(), WikiSection.Mechanics, "mech:flesh_development"),
+                    new WikiLink("TM_WikiMech_AetherEng_Title".Translate(), WikiSection.Mechanics, "mech:aether_engineering"),
+                    new WikiLink("TM_WikiMech_ColonyAtlas_Title".Translate(), WikiSection.Mechanics, "mech:colony_atlas")
                 }
             });
 

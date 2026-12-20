@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SniperObserve>Gözlemle: tehditler {0}/10, sektörler {1}/10</TM_SniperObserve>
+  <TM_SniperChooseShot>Bir savaş atışı seç</TM_SniperChooseShot>
+  <TM_SniperPickHeadshot>Kafadan vuruş — klasik hayati bölge atışı (kalıcı)</TM_SniperPickHeadshot>
+  <TM_SniperPickAimed>Nişanlı atış — tek bir sıradan mermi, %110/125/140 silah hasarı (kalıcı)</TM_SniperPickAimed>
+  <TM_SniperReconHint>Tek bir konumdan 3 saniye boyunca gözlemle. 10 farklı düşman piyonu tespit et veya 10 görünür sektörü tara. 12–35 kare uzaklıkta bir hedef seç.</TM_SniperReconHint>
+  <TM_SniperTrainRank>Sonraki kademeyi eğitmek için 1 Kudret puanı harca.</TM_SniperTrainRank>
+</LanguageData>

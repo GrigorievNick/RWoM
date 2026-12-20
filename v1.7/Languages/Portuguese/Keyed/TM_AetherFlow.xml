@@ -39,6 +39,7 @@ Mostra rios ley, nós de confluência e frentes móveis de surto, drenagem e tem
   <TM_AetherCursor_Impurity>Impureza: {0} ({1}%)</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>Conduta arcana (canal supercondutor)</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>Grelha filtrante de éter (bloqueia miasmas nocivos)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Membrana filtrante de éter (90% mana pura, bloqueia todas as impurezas)</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>Linhas ley planetárias e frentes de éter</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>Éter ambiental: {0}% · Deriva: {1} · Frente: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>Topografia: {0} (Ressonância ley {1}%)</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@ Mostra rios ley, nós de confluência e frentes móveis de surto, drenagem e tem
   <TM_AetherCrystallizer_PurgeDesc>Limpa o lote parcial para admitir outro fluido.</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>A aguardar fluido da tubagem · Filtro: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>A condensar {0}: {1}% ({2}/{3}) · Filtro: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>A formar cristal de {0}: {1}% (faltam {2}h) · Filtro: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>Cristal puro (+300% vel.)</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>Cristal de Ânima (+180% e conforto)</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>Cristal selvagem (+400% sobrecarga)</TM_CrucibleFuel_Wild>
@@ -300,4 +302,26 @@ Clique para trocar ou carregar outro cristal (Puro = escudo de 110 PV que permit
   <TM_GeomanticLeyTap_TooClose>Demasiado perto de outro poço Coração da Montanha (mínimo {0} células).</TM_GeomanticLeyTap_TooClose>
   <TM_AetherWindmill_InspectBecalmed>Rotor parado (deriva {0} c/s, {1}% Éter) — coloque numa corrente de Éter</TM_AetherWindmill_InspectBecalmed>
   <TM_AetherWindmill_InspectSpinning>Rotor a girar ({0} c/s, {1}% RPM) · Bancadas próximas: +{2}% velocidade</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Armadilha de éter desligada (sem energia ou desligada)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Armadilha de éter parada (precisa de magicita bruta)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>A reter éter: raio {0} · densidade média {1}% · retenção {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Cristal: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Escolhe o tipo de cristal de mana a carregar no sino (até 4; trocar ejeta os carregados). Cada tipo ajusta a eficácia: Vazio 1.35x (+1.0r), Necrótico 1.15x (+0.5r), Puro 1.00x, Selvagem 0.85x (+0.5r), Anima 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>A aguardar cristais (0/4 · alvo: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>A suprimir ({0} {1}/{2} · potência {3}% · raio {4}): colheita {5}/passo</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Arbusto arcano cultivado (escala com o crescimento; valores exibidos a 100% de maturação). Irradia suavemente até {0} de éter ambiente (limite de {1}% de densidade) e {2} de {3} purificante.</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Sem vínculo</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Vincular: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Vincular este Obelisco de Controlo Necromântico a um Necromante neste mapa (máx. 4 por Necromante). Ligado a um Coração da Colónia a até 8,9 células e abastecido com Cristais de Mana Necrótico (1 a cada 2 dias), aumenta o limite seguro em +5 espaços.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>Nenhum colono com magia neste mapa</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Limpar vínculo</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} já possui {1}/{2} obeliscos vinculados neste mapa.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Vinculado a: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Coração da Colónia: Ligado</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Coração da Colónia: Fora de alcance (8,9 cél.)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Ativo: +{0} espaços de controlo</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Inativo: precisa de Cristal Necrótico</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Inativo: desligado</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Inativo: vincule um Necromante</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Inativo: Necromante fora deste mapa</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

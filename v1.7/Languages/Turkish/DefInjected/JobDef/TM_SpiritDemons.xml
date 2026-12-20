@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritSoulBond.reportString>ruh bağı kuruyor.</TM_SpiritSoulBond.reportString>
+  <TM_SpiritShadowBolt.reportString>gölge oku atıyor.</TM_SpiritShadowBolt.reportString>
+  <TM_SpiritShadowBolt_I.reportString>gölge oku atıyor.</TM_SpiritShadowBolt_I.reportString>
+  <TM_SpiritShadowBolt_II.reportString>gölge oku atıyor.</TM_SpiritShadowBolt_II.reportString>
+  <TM_SpiritShadowBolt_III.reportString>gölge oku atıyor.</TM_SpiritShadowBolt_III.reportString>
+  <TM_SpiritShadowStep.reportString>bağlı bir müttefikin yanına geçiyor.</TM_SpiritShadowStep.reportString>
+  <TM_SpiritShadowCall.reportString>bağlı bir müttefiki çağırıyor.</TM_SpiritShadowCall.reportString>
+  <TM_SpiritDominate.reportString>hükmetme büyüsü yapıyor.</TM_SpiritDominate.reportString>
+  <TM_SpiritRepulsion.reportString>itme büyüsü yapıyor.</TM_SpiritRepulsion.reportString>
+  <TM_SpiritRepulsion_I.reportString>itme büyüsü yapıyor.</TM_SpiritRepulsion_I.reportString>
+  <TM_SpiritRepulsion_II.reportString>itme büyüsü yapıyor.</TM_SpiritRepulsion_II.reportString>
+  <TM_SpiritRepulsion_III.reportString>itme büyüsü yapıyor.</TM_SpiritRepulsion_III.reportString>
+  <TM_SpiritAttraction.reportString>çekme büyüsü yapıyor.</TM_SpiritAttraction.reportString>
+  <TM_SpiritAttraction_I.reportString>çekme büyüsü yapıyor.</TM_SpiritAttraction_I.reportString>
+  <TM_SpiritAttraction_II.reportString>çekme büyüsü yapıyor.</TM_SpiritAttraction_II.reportString>
+  <TM_SpiritAttraction_III.reportString>çekme büyüsü yapıyor.</TM_SpiritAttraction_III.reportString>
+  <TM_SpiritPsychicShock.reportString>psişik şok büyüsü yapıyor.</TM_SpiritPsychicShock.reportString>
+  <TM_SpiritScorn.reportString>hor görme büyüsü yapıyor.</TM_SpiritScorn.reportString>
+  <TM_SpiritSummonDemon.reportString>iblis anlaşmasını çağırıyor.</TM_SpiritSummonDemon.reportString>
+</LanguageData>

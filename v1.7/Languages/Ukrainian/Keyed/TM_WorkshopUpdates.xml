@@ -28,4 +28,5 @@
   <TM_WorkshopUpdate_AlertLabel>Оновлення RWoM</TM_WorkshopUpdate_AlertLabel>
   <TM_WorkshopUpdate_AlertDescHeader>У Майстерні Steam доступне оновлення для одного або кількох активних модів екосистеми A RimWorld of Magic:</TM_WorkshopUpdate_AlertDescHeader>
   <TM_WorkshopUpdate_AlertDescFooter>Натисніть на це сповіщення, щоб відкрити повний список змін, сторінку Steam Workshop або приховати сповіщення.</TM_WorkshopUpdate_AlertDescFooter>
+  <TM_WorkshopUpdate_DisableFutureCheckbox>Більше не показувати сповіщення про оновлення (можна увімкнути назад у налаштуваннях мода)</TM_WorkshopUpdate_DisableFutureCheckbox>
 </LanguageData>

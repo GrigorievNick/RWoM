@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_UndeadHD.label>Ölümsüz</TM_UndeadHD.label>
+  <TM_UndeadHD.description>Nekrotik enerjiyle canlandırılmış bir piyon. Kendi iradesinden yoksundur ve nekromanserden sürekli kontrol ile besleme gerektirir.</TM_UndeadHD.description>
+  <TM_UndeadHD.stages.0.label>I</TM_UndeadHD.stages.0.label>
+  <TM_UndeadHD.stages.1.label>II</TM_UndeadHD.stages.1.label>
+  <TM_UndeadHD.stages.2.label>III</TM_UndeadHD.stages.2.label>
+  <TM_UndeadHD.stages.3.label>IV</TM_UndeadHD.stages.3.label>
+  <TM_LichHD.label>Lich</TM_LichHD.label>
+  <TM_LichHD.description>Yaşam ve ölüm döngüsüyle bağını kopararak ölümsüzlüğe ulaşmış bir piyon.</TM_LichHD.description>
+  <TM_LichHD.stages.0.label>Ölümsüz</TM_LichHD.stages.0.label>
+  <TM_UndeadAnimalHD.label>Ölümsüz</TM_UndeadAnimalHD.label>
+  <TM_UndeadAnimalHD.description>Nekrotik enerjiyle canlandırılmış bir yaratık. Kendi iradesinden yoksundur ve nekromanserden sürekli kontrol ile besleme gerektirir.</TM_UndeadAnimalHD.description>
+  <TM_UndeadAnimalHD.stages.0.label>I</TM_UndeadAnimalHD.stages.0.label>
+  <TM_UndeadAnimalHD.stages.1.label>II</TM_UndeadAnimalHD.stages.1.label>
+  <TM_UndeadAnimalHD.stages.2.label>III</TM_UndeadAnimalHD.stages.2.label>
+  <TM_UndeadAnimalHD.stages.3.label>IV</TM_UndeadAnimalHD.stages.3.label>
+  <TM_DeathMarkHD.label>Ölüm işareti</TM_DeathMarkHD.label>
+  <TM_DeathMarkHD.description>Ölümle işaretlenmiş bu piyon yakında ölecek ve ölümsüz olarak yeniden canlandırılacaktır. (kullanılmıyor)</TM_DeathMarkHD.description>
+  <TM_DeathMarkCurse.label>Ölüm işareti</TM_DeathMarkCurse.label>
+  <TM_DeathMarkCurse.description>Ölümle işaretlenmiş bu piyon, zihni kaçınılmaz son düşünceleriyle meşgul olduğu için şimdiki ana odaklanamıyor.</TM_DeathMarkCurse.description>
+  <TM_DeathMarkCurse.stages.0.label>Beceriksiz</TM_DeathMarkCurse.stages.0.label>
+  <TM_DeathMarkCurse.stages.1.label>Mırıldanma</TM_DeathMarkCurse.stages.1.label>
+  <TM_DeathMarkCurse.stages.2.label>lanetli</TM_DeathMarkCurse.stages.2.label>
+  <TM_TormentHD.labelNounPretty>{1} içinde {0}</TM_TormentHD.labelNounPretty>
+  <TM_TormentHD.label>Izdırap</TM_TormentHD.label>
+  <TM_TormentHD.description>Karanlık enerjinin yol açtığı acı.</TM_TormentHD.description>
+  <TM_TormentHD.comps.0.labelTendedWell>bandajlanmış</TM_TormentHD.comps.0.labelTendedWell>
+  <TM_TormentHD.comps.0.labelTendedWellInner>dikilmiş</TM_TormentHD.comps.0.labelTendedWellInner>
+  <TM_TormentHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_TormentHD.comps.0.labelSolidTendedWell>
+  <TM_TormentHD.comps.1.permanentLabel>çürümüş</TM_TormentHD.comps.1.permanentLabel>
+  <TM_TormentHD.injuryProps.destroyedLabel>erimiş</TM_TormentHD.injuryProps.destroyedLabel>
+  <TM_TormentHD.injuryProps.destroyedOutLabel>eriyip yok olmuş</TM_TormentHD.injuryProps.destroyedOutLabel>
+  <TM_DeathBoltHD.labelNounPretty>{1} içinde {0}</TM_DeathBoltHD.labelNounPretty>
+  <TM_DeathBoltHD.label>ölüm oku</TM_DeathBoltHD.label>
+  <TM_DeathBoltHD.description>Canlı her şeyi öldüren yıkıcı enerji.</TM_DeathBoltHD.description>
+  <TM_DeathBoltHD.comps.0.labelTendedWell>bandajlanmış</TM_DeathBoltHD.comps.0.labelTendedWell>
+  <TM_DeathBoltHD.comps.0.labelTendedWellInner>dikilmiş</TM_DeathBoltHD.comps.0.labelTendedWellInner>
+  <TM_DeathBoltHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_DeathBoltHD.comps.0.labelSolidTendedWell>
+  <TM_DeathBoltHD.comps.1.permanentLabel>erimiş</TM_DeathBoltHD.comps.1.permanentLabel>
+  <TM_DeathBoltHD.injuryProps.destroyedLabel>erimiş</TM_DeathBoltHD.injuryProps.destroyedLabel>
+  <TM_DeathBoltHD.injuryProps.destroyedOutLabel>eriyip yok olmuş</TM_DeathBoltHD.injuryProps.destroyedOutLabel>
+  <TM_Torment_HD.label>Izdırap çekmiş</TM_Torment_HD.label>
+  <TM_Torment_HD.description>Karanlık büyüyle acımasızca işkence gören.</TM_Torment_HD.description>
+  <TM_Torment_HD.stages.0.label>acı</TM_Torment_HD.stages.0.label>
+  <TM_Torment_HD.stages.1.label>ızdırap</TM_Torment_HD.stages.1.label>
+  <TM_Torment_HD.stages.2.label>işkence</TM_Torment_HD.stages.2.label>
+  <TM_UndeadStageHD.label>Beden aşaması</TM_UndeadStageHD.label>
+  <TM_UndeadStageHD.description>Ölümsüzün şu anki aşaması.</TM_UndeadStageHD.description>
+  <TM_UndeadStageHD.stages.0.label>Çürüyen</TM_UndeadStageHD.stages.0.label>
+  <TM_UndeadStageHD.stages.1.label>Kurumuş</TM_UndeadStageHD.stages.1.label>
+  <TM_BrittleBonesHD.label>Kırılgan kemikler</TM_BrittleBonesHD.label>
+  <TM_BrittleBonesHD.description>Aşırı düşük sıcaklıklara maruz kalındığında ortaya çıkar ve kemiklerle bağların kırılganlaşmasına yol açarak hareketi ve manipülasyonu azaltır. Bu durumdaki ölümsüzleri sürdürmek için %50 ek mana gerekir.</TM_BrittleBonesHD.description>
+  <TM_BrittleBonesHD.stages.0.label>I</TM_BrittleBonesHD.stages.0.label>
+  <TM_BrittleBonesHD.stages.1.label>II</TM_BrittleBonesHD.stages.1.label>
+  <TM_BrittleBonesHD.stages.2.label>III</TM_BrittleBonesHD.stages.2.label>
+  <TM_SlaggedHD.label>Cüruflaşmış</TM_SlaggedHD.label>
+  <TM_SlaggedHD.description>Aşırı yüksek sıcaklıklara maruz kalındığında ortaya çıkar ve organik maddenin bozulmasına, hatta erimesine yol açar. Bu durumdan etkilenen ölümsüzleri sürdürmek için %50 daha fazla mana gerekir.</TM_SlaggedHD.description>
+  <TM_SlaggedHD.stages.0.label>I</TM_SlaggedHD.stages.0.label>
+  <TM_SlaggedHD.stages.1.label>II</TM_SlaggedHD.stages.1.label>
+  <TM_SlaggedHD.stages.2.label>III</TM_SlaggedHD.stages.2.label>
+</LanguageData>

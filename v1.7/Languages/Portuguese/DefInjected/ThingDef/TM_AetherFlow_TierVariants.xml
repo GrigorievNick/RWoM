@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherPump_Medieval.label>bomba de éter a vapor</TM_AetherPump_Medieval.label>
+  <TM_AetherPump_Medieval.description>Bomba de pistão de ferro fundido com volante e válvula de magicita. Move mana ou miasmas por condutas sem eletricidade, com menor caudal que a bomba industrial.</TM_AetherPump_Medieval.description>
+  <TM_AetherPump_Neolithic.label>sifão de éter de pedra</TM_AetherPump_Neolithic.label>
+  <TM_AetherPump_Neolithic.description>Ídolo de pedra esculpida com sulcos pouco profundos. Puxa suavemente mana ou impurezas para calhas de pedra sem eletricidade.</TM_AetherPump_Neolithic.description>
+  <TM_AetherConduit_Medieval.label>conduta de éter de cobre</TM_AetherConduit_Medieval.label>
+  <TM_AetherConduit_Medieval.description>Tubagem rebitada de cobre e madeira sob pavimentos e paredes. Liga bombas, cristalizadores, reservatórios e saídas sem eletricidade.</TM_AetherConduit_Medieval.description>
+  <TM_AetherConduit_Neolithic.label>calha de éter de pedra</TM_AetherConduit_Neolithic.label>
+  <TM_AetherConduit_Neolithic.description>Canal de pedra esculpida oculto sob pavimentos e paredes. Liga sifões, bacias frias e saídas rúnicas.</TM_AetherConduit_Neolithic.description>
+  <TM_AetherOutlet_Medieval.label>saída de válvula de cobre</TM_AetherOutlet_Medieval.label>
+  <TM_AetherOutlet_Medieval.description>Difusor octogonal de pedra e cobre alimentado por condutas. Liberta mana ou miasmas de forma mais suave que a saída industrial.</TM_AetherOutlet_Medieval.description>
+  <TM_AetherOutlet_Neolithic.label>saída de pedra rúnica</TM_AetherOutlet_Neolithic.label>
+  <TM_AetherOutlet_Neolithic.description>Tampa de pedra amarrada com corda e quatro fendas. Liberta lentamente mana ou miasmas das calhas de pedra.</TM_AetherOutlet_Neolithic.description>
+  <TM_AetherAstrolabe_Medieval.label>mesa de cartas armilar</TM_AetherAstrolabe_Medieval.label>
+  <TM_AetherAstrolabe_Medieval.description>Mesa octogonal de madeira com mapas estelares, globo de latão e lupa. Desbloqueia a previsão de linhas ley e frentes de éter sem eletricidade.</TM_AetherAstrolabe_Medieval.description>
+  <TM_AetherAstrolabe_Neolithic.label>observatório solar de osso</TM_AetherAstrolabe_Neolithic.label>
+  <TM_AetherAstrolabe_Neolithic.description>Círculo tribal de barro e osso com um fragmento brilhante de magicita. Lê as marés ley no mapa do mundo sem eletricidade.</TM_AetherAstrolabe_Neolithic.description>
+  <TM_AetherCrystallizer_Medieval.label>cristalizador de alambique</TM_AetherCrystallizer_Medieval.label>
+  <TM_AetherCrystallizer_Medieval.description>Cuba de ferro com sino ressonante de latão. Condensa lentamente mana ou miasmas em cristais (600 unidades por cristal) sem eletricidade.</TM_AetherCrystallizer_Medieval.description>
+  <TM_AetherCrystallizer_Neolithic.label>bacia de cristal fria</TM_AetherCrystallizer_Neolithic.label>
+  <TM_AetherCrystallizer_Neolithic.description>Anel de rochas musgosas em redor de uma pedra-semente fria. Precipita muito lentamente mana em cristais (700 unidades por cristal).</TM_AetherCrystallizer_Neolithic.description>
+  <TM_ManaCrucible_Medieval.label>cadinho de forno alquímico</TM_ManaCrucible_Medieval.label>
+  <TM_ManaCrucible_Medieval.description>Forno de tijolo e ferro que aquece um caldeirão de mana. Queima cristais para acelerar bancadas em 4.9 células (+160% com cristal puro).</TM_ManaCrucible_Medieval.description>
+  <TM_ManaCrucible_Neolithic.label>cadinho de lareira rúnica</TM_ManaCrucible_Neolithic.label>
+  <TM_ManaCrucible_Neolithic.description>Laje de granito com um sulco rúnico em espiral. Queima cristais para um impulso moderado em 3.9 células (+85% com cristal puro).</TM_ManaCrucible_Neolithic.description>
+  <TM_AetherFieldSuppressor_Medieval.label>amortecedor de sino de éter</TM_AetherFieldSuppressor_Medieval.label>
+  <TM_AetherFieldSuppressor_Medieval.description>Sino de latão rúnico suspenso sob uma travessa de ferro forjado sobre um plinto de pedra esculpido. Após construir, carrega até 4 cristais de mana de qualquer tipo para ativar e ajustar a supressão sem eletricidade (Vazio 1.35x/+1.0r, Necrótico 1.15x/+0.5r, Puro 1.00x, Selvagem 0.85x/+0.5r, Anima 0.70x).</TM_AetherFieldSuppressor_Medieval.description>
+  <TM_AetherFieldSuppressor_Neolithic.label>disco supressor de proteção</TM_AetherFieldSuppressor_Neolithic.label>
+  <TM_AetherFieldSuppressor_Neolithic.description>Disco de ardósia musgosa com barras cruzadas de osso e pedra. Amortiza ligeiramente a mana em 3.9 células sem eletricidade.</TM_AetherFieldSuppressor_Neolithic.description>
+  <TM_AetherTrap.label>armadilha de éter</TM_AetherTrap.label>
+  <TM_AetherTrap.description>Pesado anel de ferro e latão que atua como escudo inverso: retém mana num raio de 7.9 células e atrai suavemente o fluxo em planícies ventosas. Caro de construir e manter (500 W e 20 magicita bruta por dia).</TM_AetherTrap.description>
+  <TM_NecroControlObelisk.label>obelisco de controlo necromântico</TM_NecroControlObelisk.label>
+  <TM_NecroControlObelisk.description>Obelisco de pedra com cintas de ferro e um cristal necrótico num nicho de caveira. Vincula-se a um Necromante neste mapa (máx. 4 por Necromante) a até 8,9 células de um Coração da Colónia. Consome 1 Cristal de Mana Necrótico a cada 2 dias (armazena até 5) e concede +5 espaços seguros.
+
+Limite base: 5 espaços (monstros 1,5+ ocupam 2). Cada 5 espaços acima do limite multiplica o consumo pessoal de mana: ×2, ×2,5, ×3, ×3,5…</TM_NecroControlObelisk.description>
+</LanguageData>

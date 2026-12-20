@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReservoirCharge>Depolanan mana: {0} / {1}</TM_ReservoirCharge>
+  <TM_ReservoirReserve>Kişisel mana rezervi: {0}</TM_ReservoirReserve>
+  <TM_ReservoirConvert>Majoyakıt dönüştür</TM_ReservoirConvert>
+  <TM_ReservoirConvertDesc>Majoyakıttan en fazla {0} depolanmış mana dönüştürün. Yakıt yalnızca kabul edilen şarj için tüketilir.</TM_ReservoirConvertDesc>
+  <TM_ReservoirReserveLabel>Mana rezervi: {0}</TM_ReservoirReserveLabel>
+  <TM_ReservoirReserveDesc>Bu depoyu şarj ederken bir büyücünün koruyacağı minimum kişisel mana yüzdesini seçin.</TM_ReservoirReserveDesc>
+  <TM_ReservoirChargeJob>Depoyu mana ile şarj et</TM_ReservoirChargeJob>
+  <TM_ReservoirUnavailable>Kişisel rezervinin üzerinde manaya sahip, uygun ve dost bir büyücü gerektirir.</TM_ReservoirUnavailable>
+  <TM_ReservoirFuelReserveLabel>Korunan majoyakıt: {0}</TM_ReservoirFuelReserveLabel>
+  <TM_ReservoirFuelReserveDesc>Sabit miktarda yakıtı sıradan tüketicilerden, dönüşümden ve ritüellerden koruyun. Uçuş ve yaşam desteği bunu harcayabilir. Yaşam desteği bu rezervi boşaltabileceğinden dönüş yolculuğunu garanti etmez. İzin verilen yaşam desteği dönüşümünden üretilen mana normal şekilde paylaşılır.</TM_ReservoirFuelReserveDesc>
+  <TM_ReservoirFuelReserveInspect>Korunan majoyakıt: {0}; sıradan harcama: {1}\nUçuş ve yaşam desteği rezervi kullanabilir; dönüş yakıtı garanti edilmez.</TM_ReservoirFuelReserveInspect>
+</LanguageData>

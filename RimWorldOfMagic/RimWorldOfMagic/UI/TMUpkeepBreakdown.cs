@@ -115,8 +115,11 @@ namespace TorannMagic.Hud
             }
             if (comp.summonedHeaters != null && comp.summonedHeaters.Count > 0 && TorannMagicDefOf.TM_Heater != null)
             {
+                int eff = comp.MagicData?.GetSkill_Efficiency(TorannMagicDefOf.TM_Heater)?.level ?? 0;
+                float mult = Mathf.Max(0f, 1f - TorannMagicDefOf.TM_Heater.upkeepEfficiencyPercent * eff);
                 AddReserve($"{SafeDefLabel(TorannMagicDefOf.TM_Heater, "Heater")} ×{comp.summonedHeaters.Count}",
-                    comp.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost);
+                    comp.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost * mult,
+                    comp.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepRegenCost * mult);
             }
             if (comp.summonedAetherBreezes != null && comp.summonedAetherBreezes.Count > 0 && TorannMagicDefOf.TM_AetherBreeze != null)
             {
@@ -257,20 +260,30 @@ namespace TorannMagic.Hud
                             necroDrain += cost;
                         }
                     }
+                    int pUsed = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                    int pCap = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                    necroDrain *= AetherFlow.NecroControlUtility.GetControlTaxMultiplier(pUsed, pCap);
                 }
+
+                int usedCtrl = mana.undeadControlUsedSlots > 0 ? mana.undeadControlUsedSlots : AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                int capCtrl = mana.undeadControlCapSlots > 0 ? mana.undeadControlCapSlots : AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                float taxCtrl = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedCtrl, capCtrl);
+                string ctrlTag = taxCtrl > 1.01f
+                    ? $" · {usedCtrl}/{capCtrl} (×{taxCtrl:0.#})"
+                    : $" · {usedCtrl}/{capCtrl}";
 
                 if (aetherCovered > 1e-6f || (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow))
                 {
                     float denom = necroDrain + aetherCovered;
                     int aetherPct = denom > 1e-6f ? Mathf.RoundToInt(100f * aetherCovered / denom) : 0;
-                    string lbl = $"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt}, {Tr("TM_Upkeep_AetherFed", "Aether")}: {aetherPct}%)";
+                    string lbl = $"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt}{ctrlTag}, {Tr("TM_Upkeep_AetherFed", "Aether")}: {aetherPct}%)";
                     float perDay = -necroDrain * IntervalsPerDay * DisplayScale;
                     result.Lines.Add(new TMUpkeepLine(lbl, 0f, perDay));
                 }
                 else
                 {
                     float perDay = -necroDrain * IntervalsPerDay * DisplayScale;
-                    result.Lines.Add(new TMUpkeepLine($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt})", 0f, perDay));
+                    result.Lines.Add(new TMUpkeepLine($"{Tr("TM_Upkeep_Undead", "Undead upkeep")} ({cnt}{ctrlTag})", 0f, perDay));
                 }
             }
             if (mana.drainMinion > 0f)

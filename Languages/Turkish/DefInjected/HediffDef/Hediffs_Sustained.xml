@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HediffGearRepair.label>Ekipman Onarımı</TM_HediffGearRepair.label>
+  <TM_HediffGearRepair.description>Ekipmanın bakımı ve onarımı.</TM_HediffGearRepair.description>
+  <TM_HediffGearRepair.stages.0.label>I</TM_HediffGearRepair.stages.0.label>
+  <TM_HediffInnerHealing.label>iç iyileşme</TM_HediffInnerHealing.label>
+  <TM_HediffInnerHealing.description>Yaraların doğal iyileşmesini artırır.</TM_HediffInnerHealing.description>
+  <TM_HediffInnerHealing.stages.0.label>I</TM_HediffInnerHealing.stages.0.label>
+  <TM_HediffHeavyBlow.label>Ağır Darbe</TM_HediffHeavyBlow.label>
+  <TM_HediffHeavyBlow.description>Her fiziksel darbeyle verilen hasarı artırır.</TM_HediffHeavyBlow.description>
+  <TM_HediffHeavyBlow.stages.0.label>I</TM_HediffHeavyBlow.stages.0.label>
+  <TM_HediffHeavyBlow.stages.1.label>II</TM_HediffHeavyBlow.stages.1.label>
+  <TM_HediffHeavyBlow.stages.2.label>III</TM_HediffHeavyBlow.stages.2.label>
+  <TM_HediffHeavyBlow.stages.3.label>IV</TM_HediffHeavyBlow.stages.3.label>
+  <TM_HediffStrongBack.label>sağlam sırt</TM_HediffStrongBack.label>
+  <TM_HediffStrongBack.description>Taşıma kapasitesini artırır.</TM_HediffStrongBack.description>
+  <TM_HediffStrongBack.stages.0.label>I</TM_HediffStrongBack.stages.0.label>
+  <TM_HediffStrongBack.stages.1.label>II</TM_HediffStrongBack.stages.1.label>
+  <TM_HediffStrongBack.stages.2.label>III</TM_HediffStrongBack.stages.2.label>
+  <TM_HediffThickSkin.label>kalın deri</TM_HediffThickSkin.label>
+  <TM_HediffThickSkin.description>Deriyi sertleştirerek daha dayanıklı hale getirir.</TM_HediffThickSkin.description>
+  <TM_HediffThickSkin.stages.0.label>I</TM_HediffThickSkin.stages.0.label>
+  <TM_HediffThickSkin.stages.1.label>II</TM_HediffThickSkin.stages.1.label>
+  <TM_HediffThickSkin.stages.2.label>III</TM_HediffThickSkin.stages.2.label>
+  <TM_HediffThickSkin.stages.3.label>IV</TM_HediffThickSkin.stages.3.label>
+  <TM_HediffFightersFocus.label>Savaş odağı</TM_HediffFightersFocus.label>
+  <TM_HediffFightersFocus.description>Savaşçılar için zihinsel odaklanma.</TM_HediffFightersFocus.description>
+  <TM_HediffFightersFocus.stages.0.label>I</TM_HediffFightersFocus.stages.0.label>
+  <TM_HediffFightersFocus.stages.1.label>II</TM_HediffFightersFocus.stages.1.label>
+  <TM_HediffSprint.label>Depar</TM_HediffSprint.label>
+  <TM_HediffSprint.description>Daha hızlı hareket etme.</TM_HediffSprint.description>
+  <TM_HediffSprint.stages.0.label>I</TM_HediffSprint.stages.0.label>
+  <TM_HediffSprint.stages.1.label>II</TM_HediffSprint.stages.1.label>
+  <TM_HediffSprint.stages.2.label>III</TM_HediffSprint.stages.2.label>
+  <TM_HediffSprint.stages.3.label>IV</TM_HediffSprint.stages.3.label>
+  <TM_BurningFuryHD.label>Yanan Öfke</TM_BurningFuryHD.label>
+  <TM_BurningFuryHD.description>Saldırıları saptıran ve yakındaki düşmanlara zarar veren ham enerjiden bir kalkan yayar.</TM_BurningFuryHD.description>
+  <TM_BurningFuryHD.stages.0.label>I</TM_BurningFuryHD.stages.0.label>
+</LanguageData>

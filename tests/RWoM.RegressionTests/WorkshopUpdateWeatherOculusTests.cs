@@ -166,6 +166,14 @@ internal static class WorkshopUpdateWeatherOculusTests
             Settings.Instance.showWorkshopUpdateNotifications = true;
             Check.Equal(true, alert.GetReport().active, "Alert re-activates when toggle turned back on");
 
+            TM_WorkshopUpdateMonitor.SetNotificationsEnabled(false);
+            Check.Equal(false, Settings.Instance.showWorkshopUpdateNotifications, "SetNotificationsEnabled(false) clears setting");
+            Check.Equal(false, TM_WorkshopUpdateMonitor.HasActionableUpdate, "HasActionableUpdate false when notifications disabled");
+            Check.Equal(false, alert.GetReport().active, "Alert inactive after SetNotificationsEnabled(false)");
+            TM_WorkshopUpdateMonitor.SetNotificationsEnabled(true);
+            Check.Equal(true, Settings.Instance.showWorkshopUpdateNotifications, "SetNotificationsEnabled(true) restores setting");
+            Check.Equal(true, TM_WorkshopUpdateMonitor.HasActionableUpdate, "HasActionableUpdate true after re-enabling notifications");
+
             TM_WorkshopUpdateMonitor.RemindLater();
             Check.Equal(false, alert.GetReport().active, "RemindLater snoozes alert for current session");
 

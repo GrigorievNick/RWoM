@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StrawGolem_RepairBlock.label>Bileşen onarımı</TM_StrawGolem_RepairBlock.label>
+  <TM_StrawGolem_RepairBlock.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_StrawGolem_RepairBlock.description>
+  <TM_StrawGolem_RepairBlock.jobString>golem parçası üretiliyor</TM_StrawGolem_RepairBlock.jobString>
+  <TM_StrawGolem_EnergyMax.label>Enerji hücresi</TM_StrawGolem_EnergyMax.label>
+  <TM_StrawGolem_EnergyMax.description>Azami enerji rezervini 100 birim artıran bir enerji hücresi oluşturur.</TM_StrawGolem_EnergyMax.description>
+  <TM_StrawGolem_EnergyMax.jobString>enerji hücresi üretiliyor</TM_StrawGolem_EnergyMax.jobString>
+  <TM_StrawGolem_EnergyConverter.label>Enerji dönüştürücü</TM_StrawGolem_EnergyConverter.label>
+  <TM_StrawGolem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %6 artırır.</TM_StrawGolem_EnergyConverter.description>
+  <TM_StrawGolem_EnergyConverter.jobString>enerji dönüştürücü monte ediliyor</TM_StrawGolem_EnergyConverter.jobString>
+  <TM_StrawGolem_EnergyRegen.label>Enerji jeneratörü</TM_StrawGolem_EnergyRegen.label>
+  <TM_StrawGolem_EnergyRegen.description>Golemin enerji yenilenme hızını %20 artırır.</TM_StrawGolem_EnergyRegen.description>
+  <TM_StrawGolem_EnergyRegen.jobString>enerji jeneratörü monte ediliyor</TM_StrawGolem_EnergyRegen.jobString>
+  <TM_StrawGolem_Armor.label>Zırh</TM_StrawGolem_Armor.label>
+  <TM_StrawGolem_Armor.description>Her yükseltme seviyelere [1,2,3] göre golem korumasını artırır:
+Ezici:	+[6,11,15]%
+Kesici:	+[5,9,13]%
+Termal:	+[4,7,10]%</TM_StrawGolem_Armor.description>
+  <TM_StrawGolem_Armor.jobString>golem parçası üretiliyor</TM_StrawGolem_Armor.jobString>
+  <TM_StrawGolem_LifeStage.label>İskelet seviyesi</TM_StrawGolem_LifeStage.label>
+  <TM_StrawGolem_LifeStage.description>Her seviyede [1,2,3] golem iskeletini iyileştirir ve geliştirir:
+Hız:	+[20/30/40]%
+Sağlık:	+[20/40/50]%</TM_StrawGolem_LifeStage.description>
+  <TM_StrawGolem_LifeStage.jobString>golem iskeleti iyileştiriliyor</TM_StrawGolem_LifeStage.jobString>
+  <TM_StrawGolem_Scarecrow.label>Korkuluk</TM_StrawGolem_Scarecrow.label>
+  <TM_StrawGolem_Scarecrow.description>Saman golem zararlıları korkutup kaçırarak yakındaki bitkilerin büyüme hızını artırır.</TM_StrawGolem_Scarecrow.description>
+  <TM_StrawGolem_Scarecrow.jobString>golem yükseltmesi üretiliyor</TM_StrawGolem_Scarecrow.jobString>
+  <TM_StrawGolem_Seed.label>Çiftçilik</TM_StrawGolem_Seed.label>
+  <TM_StrawGolem_Seed.description>Golemin bitki yetiştirme yeteneğini 2 seviye artırır.</TM_StrawGolem_Seed.description>
+  <TM_StrawGolem_Seed.jobString>golem yükseltmesi üretiliyor</TM_StrawGolem_Seed.jobString>
+</LanguageData>

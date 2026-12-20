@@ -563,8 +563,9 @@ namespace TorannMagic.AetherFlow
 
     public class CompProperties_AetherCrystallizer : CompProperties
     {
-        public float unitsPerCrystal = 100f;
+        public float unitsPerCrystal = 500f;
         public float maxAcceptPerStep = 2.40f;
+        public int formationTicks = 60000; // 1 in-game day (60,000 ticks)
 
         public CompProperties_AetherCrystallizer()
         {
@@ -576,6 +577,9 @@ namespace TorannMagic.AetherFlow
     {
         private float accumulatedUnits;
         private int activeBatchSlot = -2; // -2 = empty chamber, -1 = pure mana, 0..3 = impurity
+        private bool isFormingCrystal;
+        private int formationTicksRemaining;
+        private int formationFluidSlot = -2;
         private AetherFluidSelection targetFilter = AetherFluidSelection.Any;
         private int totalCrystalsProduced;
         private string lastProducedCrystalDefName;
@@ -583,9 +587,20 @@ namespace TorannMagic.AetherFlow
         public CompProperties_AetherCrystallizer Props => (CompProperties_AetherCrystallizer)props;
         public float AccumulatedUnits => accumulatedUnits;
         public int ActiveBatchSlot => activeBatchSlot;
+        public bool IsFormingCrystal => isFormingCrystal;
+        public int FormationTicksRemaining => formationTicksRemaining;
+        public int FormationFluidSlot => formationFluidSlot;
         public int TotalCrystalsProduced => totalCrystalsProduced;
         public string LastProducedCrystalDefName => lastProducedCrystalDefName;
         public float Progress01 => Props.unitsPerCrystal > 0f ? Mathf.Clamp01(accumulatedUnits / Props.unitsPerCrystal) : 0f;
+        public float FormationProgress01
+        {
+            get
+            {
+                if (!isFormingCrystal || Props.formationTicks <= 0) return 0f;
+                return Mathf.Clamp01(1f - (float)formationTicksRemaining / Props.formationTicks);
+            }
+        }
 
         public AetherFluidSelection TargetFilter
         {
@@ -604,32 +619,58 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public override void CompTick()
+        {
+            base.CompTick();
+            if (isFormingCrystal)
+                StepFormation(1);
+        }
+
+        public void StepFormation(int ticks)
+        {
+            if (!isFormingCrystal || !IsActive || ticks <= 0) return;
+            formationTicksRemaining -= ticks;
+            if (formationTicksRemaining <= 0)
+            {
+                int slot = formationFluidSlot;
+                isFormingCrystal = false;
+                formationTicksRemaining = 0;
+                formationFluidSlot = -2;
+                SpawnCondensedCrystal(slot);
+            }
+        }
+
         public float AcceptFluidFromPipe(int impuritySlot, float offeredPipeUnits)
         {
             if (!IsActive || offeredPipeUnits <= 0.0001f) return 0f;
+            if (isFormingCrystal) return 0f;
             if (!AetherFluidUtility.MatchesSlot(targetFilter, impuritySlot))
                 return 0f;
 
             if (activeBatchSlot != -2 && activeBatchSlot != impuritySlot && accumulatedUnits > 0.01f)
                 return 0f;
 
-            float maxBuffer = Props.unitsPerCrystal * 1.5f;
-            float space = Mathf.Max(0f, maxBuffer - accumulatedUnits);
+            float space = Mathf.Max(0f, Props.unitsPerCrystal - accumulatedUnits);
             float accepted = Mathf.Min(offeredPipeUnits, Mathf.Min(Props.maxAcceptPerStep, space));
             if (accepted <= 0.0001f) return 0f;
 
             activeBatchSlot = impuritySlot;
             accumulatedUnits += accepted;
 
-            while (accumulatedUnits >= Props.unitsPerCrystal - 0.0001f)
+            if (accumulatedUnits >= Props.unitsPerCrystal - 0.0001f)
             {
-                accumulatedUnits = Mathf.Max(0f, accumulatedUnits - Props.unitsPerCrystal);
-                SpawnCondensedCrystal(activeBatchSlot);
-                if (accumulatedUnits < 0.01f)
+                int slot = activeBatchSlot;
+                accumulatedUnits = 0f;
+                activeBatchSlot = -2;
+                if (Props.formationTicks <= 0)
                 {
-                    accumulatedUnits = 0f;
-                    activeBatchSlot = -2;
-                    break;
+                    SpawnCondensedCrystal(slot);
+                }
+                else
+                {
+                    isFormingCrystal = true;
+                    formationFluidSlot = slot;
+                    formationTicksRemaining = Props.formationTicks;
                 }
             }
 
@@ -657,18 +698,22 @@ namespace TorannMagic.AetherFlow
         {
             accumulatedUnits = 0f;
             activeBatchSlot = -2;
+            isFormingCrystal = false;
+            formationTicksRemaining = 0;
+            formationFluidSlot = -2;
         }
 
         public override void PostDraw()
         {
             base.PostDraw();
-            if (parent == null || !parent.Spawned || accumulatedUnits <= 0.5f) return;
+            if (parent == null || !parent.Spawned || (!isFormingCrystal && accumulatedUnits <= 0.5f)) return;
 
-            Color barCol = AetherFluidUtility.GetFluidColor(activeBatchSlot == -2 ? -1 : activeBatchSlot);
+            int colorSlot = isFormingCrystal ? formationFluidSlot : activeBatchSlot;
+            Color barCol = AetherFluidUtility.GetFluidColor(colorSlot == -2 ? -1 : colorSlot);
             GenDraw.FillableBarRequest r = default;
             r.center = parent.DrawPos + Vector3.up * 0.1f + new Vector3(0f, 0f, -0.55f);
             r.size = new Vector2(1.10f, 0.14f);
-            r.fillPercent = Progress01;
+            r.fillPercent = isFormingCrystal ? FormationProgress01 : Progress01;
             r.filledMat = SolidColorMaterials.SimpleSolidColorMaterial(barCol);
             r.unfilledMat = SolidColorMaterials.SimpleSolidColorMaterial(new Color(0.12f, 0.14f, 0.18f));
             r.margin = 0.03f;
@@ -697,7 +742,7 @@ namespace TorannMagic.AetherFlow
                 }
             };
 
-            if (accumulatedUnits > 0.1f)
+            if (accumulatedUnits > 0.1f || isFormingCrystal)
             {
                 yield return new Command_Action
                 {
@@ -712,6 +757,17 @@ namespace TorannMagic.AetherFlow
         public override string CompInspectStringExtra()
         {
             string filt = AetherFluidUtility.GetSelectionLabel(targetFilter);
+            if (isFormingCrystal)
+            {
+                string formName = AetherFluidUtility.GetSlotLabel(formationFluidSlot);
+                int formPct = Mathf.RoundToInt(FormationProgress01 * 100f);
+                float hoursLeft = Mathf.Max(0f, formationTicksRemaining / 2500f);
+                return "TM_AetherCrystallizer_InspectForming".Translate(
+                    formName,
+                    formPct,
+                    hoursLeft.ToString("F1"),
+                    filt);
+            }
             if (activeBatchSlot == -2 || accumulatedUnits < 0.05f)
                 return "TM_AetherCrystallizer_InspectEmpty".Translate(filt);
 
@@ -730,6 +786,9 @@ namespace TorannMagic.AetherFlow
             base.PostExposeData();
             Scribe_Values.Look(ref accumulatedUnits, "TM_crystAccumUnits", 0f);
             Scribe_Values.Look(ref activeBatchSlot, "TM_crystBatchSlot", -2);
+            Scribe_Values.Look(ref isFormingCrystal, "TM_crystIsForming", false);
+            Scribe_Values.Look(ref formationTicksRemaining, "TM_crystFormTicksRem", 0);
+            Scribe_Values.Look(ref formationFluidSlot, "TM_crystFormSlot", -2);
             Scribe_Values.Look(ref targetFilter, "TM_crystTargetFilter", AetherFluidSelection.Any);
             Scribe_Values.Look(ref totalCrystalsProduced, "TM_crystProducedTotal", 0);
         }
@@ -1496,6 +1555,8 @@ namespace TorannMagic.AetherFlow
         {
             var crucible = __instance?.parent?.GetComp<CompManaCrucible>();
             crucible?.NotifyRefueledWithThings(fuelThings);
+            var supp = __instance?.parent?.GetComp<CompAetherFieldSuppressor>();
+            supp?.NotifyRefueledWithThings(fuelThings);
         }
     }
 
@@ -1505,9 +1566,18 @@ namespace TorannMagic.AetherFlow
         public static bool Prefix(CompRefuelable __instance)
         {
             var crucible = __instance?.parent?.GetComp<CompManaCrucible>();
-            if (crucible == null) return true;
-            crucible.EjectLoadedCrystals();
-            return false;
+            if (crucible != null)
+            {
+                crucible.EjectLoadedCrystals();
+                return false;
+            }
+            var supp = __instance?.parent?.GetComp<CompAetherFieldSuppressor>();
+            if (supp != null && supp.UsesCrystalLoader)
+            {
+                supp.EjectLoadedCrystals();
+                return false;
+            }
+            return true;
         }
     }
 
@@ -1724,13 +1794,28 @@ namespace TorannMagic.AetherFlow
             "TM_AetherBlockingDoor",
             "TM_AetherFilteringDoor",
             "TM_AetherPump",
+            "TM_AetherPump_Medieval",
+            "TM_AetherPump_Neolithic",
             "TM_AetherConduit",
+            "TM_AetherConduit_Medieval",
+            "TM_AetherConduit_Neolithic",
             "TM_AetherOutlet",
+            "TM_AetherOutlet_Medieval",
+            "TM_AetherOutlet_Neolithic",
             "TM_AetherReservoir",
             "TM_AetherAstrolabe",
+            "TM_AetherAstrolabe_Medieval",
+            "TM_AetherAstrolabe_Neolithic",
             "TM_AetherCrystallizer",
+            "TM_AetherCrystallizer_Medieval",
+            "TM_AetherCrystallizer_Neolithic",
             "TM_ManaCrucible",
+            "TM_ManaCrucible_Medieval",
+            "TM_ManaCrucible_Neolithic",
             "TM_AetherFieldSuppressor",
+            "TM_AetherFieldSuppressor_Medieval",
+            "TM_AetherFieldSuppressor_Neolithic",
+            "TM_AetherTrap",
             "TM_AetherArcTurret",
             "TM_Gun_AetherArcTurret",
             "TM_Bullet_AetherArcTurret",
@@ -1966,7 +2051,17 @@ namespace TorannMagic.AetherFlow
     {
         public static bool Prefix(CompRefuelable __instance)
         {
-            if (__instance?.parent?.def?.defName != "TM_ManaCrucible")
+            string dn = __instance?.parent?.def?.defName;
+            if (dn == "TM_AetherTrap")
+            {
+                if (!AetherFlowToggleUtility.IsEnabled)
+                    return false;
+                var trap = __instance.parent.GetComp<CompAetherTrap>();
+                if (trap != null && !trap.IsPoweredAndEnabled)
+                    return false;
+                return true;
+            }
+            if (dn != "TM_ManaCrucible" && dn != "TM_ManaCrucible_Medieval" && dn != "TM_ManaCrucible_Neolithic")
                 return true;
             if (!AetherFlowToggleUtility.IsEnabled)
                 return false;

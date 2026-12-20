@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Arcanist.xml-->
+	<!-- EN: Shadow-->
+	<TM_Shadow.label>Gölge</TM_Shadow.label>
+	<TM_Shadow.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Shadow.description>
+	<!-- EN: Shadow-->
+	<TM_Shadow_I.label>Gölge</TM_Shadow_I.label>
+	<TM_Shadow_I.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Shadow_I.description>
+	<!-- EN: Shadow-->
+	<TM_Shadow_II.label>Gölge</TM_Shadow_II.label>
+	<TM_Shadow_II.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Shadow_II.description>
+	<!-- EN: Shadow-->
+	<TM_Shadow_III.label>Gölge</TM_Shadow_III.label>
+	<TM_Shadow_III.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Shadow_III.description>
+	<!-- EN: Magic Missile-->
+	<TM_MagicMissile.label>Büyülü Ok</TM_MagicMissile.label>
+	<TM_MagicMissile.description>Düşmanlara büyülü ok yaylımı fırlatır.
+
+Şaşırtma şansı: %3
+Kullanım süresi: 2,5sn
+Menzil: 24
+Mermiler: 2,8sn içinde 14
+Hasar: 4</TM_MagicMissile.description>
+	<!-- EN: Magic Missile-->
+	<TM_MagicMissile_I.label>Büyülü Mermi</TM_MagicMissile_I.label>
+	<TM_MagicMissile_I.description>Düşmanlara büyülü mermi dalgası ateşleyin.
+
+Şaşırtma şansı: %5
+Hazırlık: 2 sn
+Menzil: 28
+Mermi sayısı: 2,83sn içinde 17
+Hasar: 5</TM_MagicMissile_I.description>
+	<!-- EN: Magic Missile-->
+	<TM_MagicMissile_II.label>Büyülü Mermi</TM_MagicMissile_II.label>
+	<TM_MagicMissile_II.description>Düşmanlara büyülü mermi dalgası ateşleyin.
+
+Şaşırtma şansı: %7
+Hazırlık: 1,5 sn
+Menzil: 32
+Mermi sayısı: 2,67sn içinde 20
+Hasar: 6</TM_MagicMissile_II.description>
+	<!-- EN: Magic Missile-->
+	<TM_MagicMissile_III.label>Büyülü Mermi</TM_MagicMissile_III.label>
+	<TM_MagicMissile_III.description>Düşmanlara büyülü mermi dalgası ateşleyin.
+
+Şaşırtma şansı: %9
+Hazırlık: 1 sn
+Menzil: 36
+Mermi sayısı: 2,4sn içinde 24
+Hasar: 7</TM_MagicMissile_III.description>
+	<!-- EN: Teleport-->
+	<TM_Teleport.label>Işınlanma</TM_Teleport.label>
+	<TM_Teleport.description>Toplu ışınlanma büyüsü. Uzun mesafeli ulaşım için geçici bir yöntem oluşturur; uyarı: geçit kısa bir süre sonra çöker ve oluşturulduğu noktada bir geri tepme patlamasına neden olur.</TM_Teleport.description>
+	<!-- EN: Blink-->
+	<TM_Blink.label>Göz Kırpma</TM_Blink.label>
+	<TM_Blink.description>Büyücüyü anında hedef konuma taşır.
+
+Hazırlık: 0,5sn
+Bekleme: 10sn
+Menzil: 30</TM_Blink.description>
+	<!-- EN: Blink-->
+	<TM_Blink_I.label>Göz Kırpma</TM_Blink_I.label>
+	<TM_Blink_I.description>Büyücüyü anında hedef konuma taşır.
+
+Hazırlık: 0,3sn
+Bekleme: 8sn
+Menzil: 50</TM_Blink_I.description>
+	<!-- EN: Blink-->
+	<TM_Blink_II.label>Göz Kırpma</TM_Blink_II.label>
+	<TM_Blink_II.description>Büyücüyü anında hedef konuma taşır.
+
+Hazırlık: 0,1sn
+Bekleme: 6sn
+Menzil: 70</TM_Blink_II.description>
+	<!-- EN: Blink-->
+	<TM_Blink_III.label>Göz Kırpma</TM_Blink_III.label>
+	<TM_Blink_III.description>Büyücüyü anında hedef konuma taşır.
+
+Hazırlık: 0sn
+Bekleme: 5sn
+Menzil: 90</TM_Blink_III.description>
+	<!-- EN: Summon-->
+	<TM_Summon.label>Çağırma</TM_Summon.label>
+	<TM_Summon.description>Eşyaları büyücünün konumuna çağırın.
+
+Hazırlık: 3sn
+Bekleme: 20sn
+Menzil: 70</TM_Summon.description>
+	<!-- EN: Summon-->
+	<TM_Summon_I.label>Çağırma</TM_Summon_I.label>
+	<TM_Summon_I.description>Eşyaları büyücünün konumuna çağırın.
+
+Hazırlık: 2,7sn
+Bekleme: 18sn
+Menzil: 80</TM_Summon_I.description>
+	<!-- EN: Summon-->
+	<TM_Summon_II.label>Çağırma</TM_Summon_II.label>
+	<TM_Summon_II.description>Eşyaları büyücünün konumuna çağırın.
+
+Hazırlık: 2,5sn
+Bekleme: 16sn
+Menzil: 90</TM_Summon_II.description>
+	<!-- EN: Summon-->
+	<TM_Summon_III.label>Çağırma</TM_Summon_III.label>
+	<TM_Summon_III.description>Eşyaları büyücünün konumuna çağırın.
+
+Hazırlık: 2,4sn
+Bekleme: 15sn
+Menzil: 100</TM_Summon_III.description>
+	<!-- EN: Gateway-->
+	<TM_FoldReality.label>Geçit</TM_FoldReality.label>
+	<TM_FoldReality.description>Oyuncunun kontrol ettiği başka bir konuma geçit açmak için gerçekliği büker ve hedef hücrenin 7 kare yarıçapındaki tüm piyonları ve eşyaları anında büyücünün yanına taşır.</TM_FoldReality.description>
+</LanguageData>

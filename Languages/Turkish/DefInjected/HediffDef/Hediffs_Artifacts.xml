@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArtifactMendingHD.label>Onarım</TM_ArtifactMendingHD.label>
+  <TM_ArtifactMendingHD.description>Kuşanılmış giysileri ve silahları onarır ve tamir eder.</TM_ArtifactMendingHD.description>
+  <TM_ArtifactHealthHD.label>Sağlık Artışı</TM_ArtifactHealthHD.label>
+  <TM_ArtifactHealthHD.description>Doğal iyileşmeyi artırır.</TM_ArtifactHealthHD.description>
+  <TM_ArtifactCatEyesHD.label>Karanlık Görüş</TM_ArtifactCatEyesHD.label>
+  <TM_ArtifactCatEyesHD.description>Görüşü iyileştirir ve hafif bir gece görüşü sağlar.</TM_ArtifactCatEyesHD.description>
+  <TM_ArtifactStrengthHD.label>Taş Kudreti</TM_ArtifactStrengthHD.label>
+  <TM_ArtifactStrengthHD.description>Manipülasyonu güçlendiren bir büyü.</TM_ArtifactStrengthHD.description>
+  <TM_ArtifactMindHD.label>Zihin Sığınağı</TM_ArtifactMindHD.label>
+  <TM_ArtifactMindHD.description>Piyonun duygularını ayırmasına ve zihinsel çöküşten hızla toparlanmasına yardımcı olan eşsiz bir tılsım.</TM_ArtifactMindHD.description>
+  <TM_ArtifactRenewalHD.label>Yenilenme</TM_ArtifactRenewalHD.label>
+  <TM_ArtifactRenewalHD.description>Uyku kalitesini artırır.</TM_ArtifactRenewalHD.description>
+  <TM_ArtifactArcaneRecoveryHD.label>Arkana Toparlanma</TM_ArtifactArcaneRecoveryHD.label>
+  <TM_ArtifactArcaneRecoveryHD.description>Arkana zayıflıktan kurtulma hızını artırır; kazanılan arkana zayıflık miktarını azaltmaz.</TM_ArtifactArcaneRecoveryHD.description>
+  <TM_ArtifactPathfindingHD.label>İz Sürücü</TM_ArtifactPathfindingHD.label>
+  <TM_ArtifactPathfindingHD.description>Her türlü engelin içinden doğaüstü şekilde kolay bir yol bulan bir tılsım; engeller ve arazi hareket cezalarını yok sayar.</TM_ArtifactPathfindingHD.description>
+  <TM_ArtifactBlockHD.label>Engelleme</TM_ArtifactBlockHD.label>
+  <TM_ArtifactBlockHD.description>Fiziksel saldırıları engeller; başarıyla engellenen saldırılardan hasar alınmasını önler.</TM_ArtifactBlockHD.description>
+  <TM_ArtifactDeflectHD.label>Saptırma</TM_ArtifactDeflectHD.label>
+  <TM_ArtifactDeflectHD.description>Saldırıları engeller ve mermileri yakındaki düşmanlara saptırabilir; başarıyla saptırılan saldırılardan hasar alınmasını önler.</TM_ArtifactDeflectHD.description>
+  <TM_Artifact_BloodBoostHD.label>Kan Seviyesi Artışı</TM_Artifact_BloodBoostHD.label>
+  <TM_Artifact_BloodBoostHD.description>Kan büyücüsünün kullanabileceği azami kan büyüsünü artırır.</TM_Artifact_BloodBoostHD.description>
+  <TM_Artifact_PsionicBoostHD.label>Psişik Takviye</TM_Artifact_PsionicBoostHD.label>
+  <TM_Artifact_PsionicBoostHD.description>Psiyonikin azami psi-enerjisini artırır.</TM_Artifact_PsionicBoostHD.description>
+  <TM_Artifact_HateBoostHD.label>Nefret Artışı</TM_Artifact_HateBoostHD.label>
+  <TM_Artifact_HateBoostHD.description>Ölüm şövalyesinin kullanabileceği azami nefreti artırır.</TM_Artifact_HateBoostHD.description>
+  <TM_TraitInfusionHD.label>Karakter Özelliği Aşılaması</TM_TraitInfusionHD.label>
+  <TM_TraitInfusionHD.description>Piyon büyülü bir aşılama sayesinde yeni bir karakter özelliği kazandı; bu durum kendini algılayışını etkileyecektir.</TM_TraitInfusionHD.description>
+  <TM_WinterStaffHD.label>Kış Soğuğu</TM_WinterStaffHD.label>
+  <TM_WinterStaffHD.description>Vücuttan ısıyı ve enerjiyi uzaklaştırır; sıcak çarpmasını önler. Yalnızca büyücüler için: oda sıcaklığını düşürür.</TM_WinterStaffHD.description>
+  <TM_ShroudOfUndeathHD.label>Ölümsüzlük Kefeni</TM_ShroudOfUndeathHD.label>
+  <TM_ShroudOfUndeathHD.description>Bu nekromanserin bakımındaki ölümsüz sayısını azaltır ve yakındaki ölümsüzlerin hareketliliğini ile saldırı gücünü artırır.</TM_ShroudOfUndeathHD.description>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_RaiseUndead.label>Ölümsüzleri dirilt</Projectile_RaiseUndead.label>
+  <Projectile_DeathMark.label>Ölüm işareti</Projectile_DeathMark.label>
+  <Projectile_FogOfTorment.label>azap sisi</Projectile_FogOfTorment.label>
+  <Projectile_ConsumeCorpse.label>ceset tüketme</Projectile_ConsumeCorpse.label>
+  <Projectile_ConsumeCorpse_Mass.label>toplu ceset tüketme</Projectile_ConsumeCorpse_Mass.label>
+  <Projectile_CorpseExplosion.label>ceset patlaması</Projectile_CorpseExplosion.label>
+  <Projectile_DeathBolt.label>ölüm oku</Projectile_DeathBolt.label>
+  <Projectile_DeathBolt_I.label>ölüm oku</Projectile_DeathBolt_I.label>
+  <Projectile_DeathBolt_II.label>ölüm oku</Projectile_DeathBolt_II.label>
+  <Projectile_DeathBolt_III.label>ölüm oku</Projectile_DeathBolt_III.label>
+  <FlyingObject_DeathBolt.label>patlama</FlyingObject_DeathBolt.label>
+</LanguageData>

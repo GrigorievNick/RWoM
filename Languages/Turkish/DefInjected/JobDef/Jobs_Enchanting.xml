@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <JobDriver_RemoveEnchantingGem.reportString>TargetA üzerindeki büyüleme taşını çıkarıyor</JobDriver_RemoveEnchantingGem.reportString>
+  <JobDriver_AddEnchantingGem.reportString>TargetA nesnesini büyülemeye hazırlıyor</JobDriver_AddEnchantingGem.reportString>
+  <JobDriver_EnchantItem.reportString>TargetA üzerine büyü yapıyor</JobDriver_EnchantItem.reportString>
+</LanguageData>

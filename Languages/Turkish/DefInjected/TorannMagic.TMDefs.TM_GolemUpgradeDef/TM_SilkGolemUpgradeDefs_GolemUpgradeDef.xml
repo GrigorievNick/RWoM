@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_SilkRepair.label>parçayı onar</TM_Golem_SilkRepair.label>
+  <TM_Golem_SilkMaxEnergy.label>enerji deposu</TM_Golem_SilkMaxEnergy.label>
+  <TM_Golem_SilkMaxEnergy.description>Maksimum enerjiyi seviye başına 100 artırır. Başlangıç maksimum enerjisi 300'dür.</TM_Golem_SilkMaxEnergy.description>
+  <TM_Golem_SilkEnergyEfficiency.label>enerji verimliliği</TM_Golem_SilkEnergyEfficiency.label>
+  <TM_Golem_SilkEnergyEfficiency.description>Enerji kullanım verimliliğini seviye başına %8 artırır. Başlangıç oranı %40'tır.</TM_Golem_SilkEnergyEfficiency.description>
+  <TM_Golem_SilkEnergyRate.label>enerji yenilenmesi</TM_Golem_SilkEnergyRate.label>
+  <TM_Golem_SilkEnergyRate.description>Enerji yenilenme hızını seviye başına %10 artırır. Başlangıç hızı saatte 20 enerjidir.</TM_Golem_SilkEnergyRate.description>
+  <TM_Golem_SilkSkills.label>Beceri Geliştirme</TM_Golem_SilkSkills.label>
+  <TM_Golem_SilkSkills.description>Gardiyanlık beceri seviyesini seviye başına 1 artırır. Başlangıç seviyesi 7'dir.</TM_Golem_SilkSkills.description>
+  <TM_Golem_SilkLifeStage.label>iskelet seviyesi</TM_Golem_SilkLifeStage.label>
+  <TM_Golem_SilkLifeStage.description>İstatistikleri artırır:
+Hareket:	+[20%/30%/40%]
+Sağlık:	+[20%/40%/60%]</TM_Golem_SilkLifeStage.description>
+</LanguageData>

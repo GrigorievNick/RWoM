@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadGladiatorSprint.reportString>gladyatör dövüş formunu inceliyor.</TM_ReadGladiatorSprint.reportString>
+  <TM_ReadGladiatorManeuver.reportString>gladyatör dövüş formunu inceliyor.</TM_ReadGladiatorManeuver.reportString>
+  <TM_GladiatorReliefDrill.reportString>bir müttefikin yerini alıyor.</TM_GladiatorReliefDrill.reportString>
+  <TM_GladiatorCoverAlly.reportString>bir müttefiki koruyor.</TM_GladiatorCoverAlly.reportString>
+  <TM_GladiatorEvacuationDrill.reportString>tahliye alıştırması yapıyor.</TM_GladiatorEvacuationDrill.reportString>
+  <TM_GladiatorLastCircle.reportString>son çemberi hazırlıyor.</TM_GladiatorLastCircle.reportString>
+</LanguageData>

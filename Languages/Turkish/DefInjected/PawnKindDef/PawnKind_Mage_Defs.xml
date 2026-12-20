@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <SeerDefender.label>Büyü Muhafızı</SeerDefender.label>
+  <SeerDefender.labelPlural>büyü muhafızları</SeerDefender.labelPlural>
+
+  <SeerSpearman.label>Muhafız</SeerSpearman.label>
+  <SeerSpearman.labelPlural>Muhafızlar</SeerSpearman.labelPlural>
+
+  <SeerBowman.label>Kâhin Okçu</SeerBowman.label>
+  <SeerBowman.labelPlural>Kâhin Okçular</SeerBowman.labelPlural>
+
+  <SeerElite.label>Seçkin Kâhin</SeerElite.label>
+  <SeerElite.labelPlural>Seçkin Kâhinler</SeerElite.labelPlural>
+</LanguageData>

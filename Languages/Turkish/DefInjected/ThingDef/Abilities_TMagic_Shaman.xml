@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_Lightning.label>şimşek</Projectile_Lightning.label>
+  <Projectile_ChainLightning.label>zincirleme şimşek</Projectile_ChainLightning.label>
+  <Projectile_SpiritWolves.label>ruh kurtları</Projectile_SpiritWolves.label>
+  <Projectile_SpiritWolves_I.label>ruh kurtları</Projectile_SpiritWolves_I.label>
+  <Projectile_SpiritWolves_II.label>ruh kurtları</Projectile_SpiritWolves_II.label>
+  <Projectile_SpiritWolves_III.label>ruh kurtları</Projectile_SpiritWolves_III.label>
+  <FlyingObject_SpiritWolves.label>ruh kurtları</FlyingObject_SpiritWolves.label>
+</LanguageData>

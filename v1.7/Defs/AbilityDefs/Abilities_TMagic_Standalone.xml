@@ -45,6 +45,7 @@
     <manaCost>0.25</manaCost>
 	<learnItem>SpellOf_Heater</learnItem>
 	<upkeepEnergyCost>.25</upkeepEnergyCost>
+	<upkeepEfficiencyPercent>.10</upkeepEfficiencyPercent>
 	<MainVerb Class="AbilityUser.VerbProperties_Ability">
         <verbClass>TorannMagic.Verb_SB</verbClass>
 			<tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>

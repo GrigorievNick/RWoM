@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mecha-Golem_RepairComponent.label>onarım bileşeni</TM_Mecha-Golem_RepairComponent.label>
+  <TM_Mecha-Golem_RepairComponent.description>Özel yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_Mecha-Golem_RepairComponent.description>
+  <TM_Mecha-Golem_RepairComponent.jobString>golem parçası üretiliyor</TM_Mecha-Golem_RepairComponent.jobString>
+  <TM_Mecha-Golem_EnergyCell.label>güç hücresi</TM_Mecha-Golem_EnergyCell.label>
+  <TM_Mecha-Golem_EnergyCell.description>Bir güç hücresi oluşturur ve meka-goleme takar.</TM_Mecha-Golem_EnergyCell.description>
+  <TM_Mecha-Golem_EnergyCell.jobString>güç hücresi üretiliyor</TM_Mecha-Golem_EnergyCell.jobString>
+  <TM_Mecha-Golem_EnergyConverter.label>enerji dönüştürücü</TM_Mecha-Golem_EnergyConverter.label>
+  <TM_Mecha-Golem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %10 artırır.</TM_Mecha-Golem_EnergyConverter.description>
+  <TM_Mecha-Golem_EnergyConverter.jobString>güç dönüştürücü üretiliyor</TM_Mecha-Golem_EnergyConverter.jobString>
+  <TM_Mecha-Golem_EnergyCharge.label>elektrikli sinir çekirdeği</TM_Mecha-Golem_EnergyCharge.label>
+  <TM_Mecha-Golem_EnergyCharge.description>Golemin enerji şarj hızını saatte 10 artırır.</TM_Mecha-Golem_EnergyCharge.description>
+  <TM_Mecha-Golem_EnergyCharge.jobString>elektrikli sinir ağı geliştiriliyor</TM_Mecha-Golem_EnergyCharge.jobString>
+  <TM_Mecha-Golem_Axe.label>meka-balta</TM_Mecha-Golem_Axe.label>
+  <TM_Mecha-Golem_Axe.description>Bir balta döver ve sol kol bağlantısına takar.</TM_Mecha-Golem_Axe.description>
+  <TM_Mecha-Golem_Axe.jobString>golem parçası üretiliyor</TM_Mecha-Golem_Axe.jobString>
+  <TM_Mecha-Golem_Sword.label>meka-kılıç</TM_Mecha-Golem_Sword.label>
+  <TM_Mecha-Golem_Sword.description>Bir kılıç döver ve sol kol bağlantısına takar.</TM_Mecha-Golem_Sword.description>
+  <TM_Mecha-Golem_Sword.jobString>golem parçası üretiliyor</TM_Mecha-Golem_Sword.jobString>
+  <TM_Mecha-Golem_Hammer.label>meka-çekiç</TM_Mecha-Golem_Hammer.label>
+  <TM_Mecha-Golem_Hammer.description>Bir çekiç döver ve sağ kol bağlantısına takar.</TM_Mecha-Golem_Hammer.description>
+  <TM_Mecha-Golem_Hammer.jobString>golem parçası üretiliyor</TM_Mecha-Golem_Hammer.jobString>
+  <TM_Mecha-Golem_GatlingCannon.label>gatling topu</TM_Mecha-Golem_GatlingCannon.label>
+  <TM_Mecha-Golem_GatlingCannon.description>Meka-golemin sağ omuz bağlantısına bir minigun takar.</TM_Mecha-Golem_GatlingCannon.description>
+  <TM_Mecha-Golem_GatlingCannon.jobString>golem parçası üretiliyor</TM_Mecha-Golem_GatlingCannon.jobString>
+  <TM_Mecha-Golem_MiningLaser.label>madencilik lazeri</TM_Mecha-Golem_MiningLaser.label>
+  <TM_Mecha-Golem_MiningLaser.description>Sol omuz bağlantısına takılmak üzere bir madencilik lazeri üretir.</TM_Mecha-Golem_MiningLaser.description>
+  <TM_Mecha-Golem_MiningLaser.jobString>golem parçası üretiliyor</TM_Mecha-Golem_MiningLaser.jobString>
+  <TM_Mecha-Golem_Extinguisher.label>yangın söndürücü</TM_Mecha-Golem_Extinguisher.label>
+  <TM_Mecha-Golem_Extinguisher.description>Golemin üzerindeki ve etrafındaki yangını hızla söndürmek için kullanılabilen yerleşik buhar tahliye delikleri ekler.</TM_Mecha-Golem_Extinguisher.description>
+  <TM_Mecha-Golem_Extinguisher.jobString>golem parçası üretiliyor</TM_Mecha-Golem_Extinguisher.jobString>
+  <TM_Mecha-Golem_BallisticPlate.label>balistik plaka</TM_Mecha-Golem_BallisticPlate.label>
+  <TM_Mecha-Golem_BallisticPlate.description>Golemin zırh yeleğini balistik bir plakayla güçlendirir; hareket cezası uygular.</TM_Mecha-Golem_BallisticPlate.description>
+  <TM_Mecha-Golem_BallisticPlate.jobString>golem parçası üretiliyor</TM_Mecha-Golem_BallisticPlate.jobString>
+  <TM_Mecha-Golem_FlameCore.label>alev çekirdeği işlemcisi</TM_Mecha-Golem_FlameCore.label>
+  <TM_Mecha-Golem_FlameCore.description>Alev çekirdeği işlemcisi her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[0.5h/0.9h/1.2h]
+İşleme: +[%10/%20/%30]
+Yetenek Hasarı: +[%10/%20/%30]
+Enerji maliyeti: +[%10/%20/%30]
+
+Ayrıca alev çekirdeği, golemin yakındaki kiri çekip yakarak enerji kazanmasını sağlar.</TM_Mecha-Golem_FlameCore.description>
+  <TM_Mecha-Golem_FlameCore.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_FlameCore.jobString>
+  <TM_Mecha-Golem_WaterCore.label>su çekirdeği işlemcisi</TM_Mecha-Golem_WaterCore.label>
+  <TM_Mecha-Golem_WaterCore.description>Su çekirdekli işlemci her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Zırh: +[%5/%10/%15]
+Yetenek bekleme süresi: -[%10/%20/%30]
+İyileşme Bonusu: +[%100/%200/%300]
+Enerji maliyeti: -[%15/%30/%45]
+
+Ayrıca su çekirdeği, golemin etkinken hızla sağlık yenilemesini ve uyku halindeyken iyileşmesini sağlar.</TM_Mecha-Golem_WaterCore.description>
+  <TM_Mecha-Golem_WaterCore.jobString>golem yükseltmesi işleniyor</TM_Mecha-Golem_WaterCore.jobString>
+  <TM_Mecha-Golem_EarthCore.label>toprak çekirdeği işlemcisi</TM_Mecha-Golem_EarthCore.label>
+  <TM_Mecha-Golem_EarthCore.description>Toprak çekirdeği işlemcisi her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Zırh: +[%10/%18/%25]
+Yetenek bekleme süresi: +[%5/%10/%15]
+İyileşme Bonusu: +[%60/%120/%180]
+Enerji maliyeti: +[%5/%10/%15]
+İşleme: +[%15/%30/%45]
+
+Ayrıca toprak çekirdeği, golemin kendini hasardan korumasını sağlar.</TM_Mecha-Golem_EarthCore.description>
+  <TM_Mecha-Golem_EarthCore.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_EarthCore.jobString>
+  <TM_Mecha-Golem_LightningCore.label>yıldırım çekirdeği işlemcisi</TM_Mecha-Golem_LightningCore.label>
+  <TM_Mecha-Golem_LightningCore.description>Yıldırım çekirdeği işlemcisi her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[1.2h/1.8h/2.2h]
+Yetenek bekleme süresi: -[%15/%30/%45]
+Enerji maliyeti: +[%10/%20/%30]
+İşleme: -[%5/%10/%15]
+
+Ayrıca yıldırım çekirdeği, goleme yakın dövüş saldırganlarına kısa süreliğine sersemleten bir enerji darbesiyle karşılık verme olanağı sağlar.</TM_Mecha-Golem_LightningCore.description>
+  <TM_Mecha-Golem_LightningCore.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_LightningCore.jobString>
+  <TM_Mecha-Golem_FlameShard.label>Alev parçası tabanı</TM_Mecha-Golem_FlameShard.label>
+  <TM_Mecha-Golem_FlameShard.description>Alev parçası otomat tabanı her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[%15/%30/%40]
+Sağlık: +[%15/%30/%40]</TM_Mecha-Golem_FlameShard.description>
+  <TM_Mecha-Golem_FlameShard.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_FlameShard.jobString>
+  <TM_Mecha-Golem_WaterShard.label>Su parçası tabanı</TM_Mecha-Golem_WaterShard.label>
+  <TM_Mecha-Golem_WaterShard.description>Su parçası otomat tabanı her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[%10/%15/%20]
+Sağlık: +[%30/%50/%70]</TM_Mecha-Golem_WaterShard.description>
+  <TM_Mecha-Golem_WaterShard.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_WaterShard.jobString>
+  <TM_Mecha-Golem_EarthShard.label>Toprak parçası tabanı</TM_Mecha-Golem_EarthShard.label>
+  <TM_Mecha-Golem_EarthShard.description>Toprak parçası otomat tabanı her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Sağlık: +[%40/%80/%120]</TM_Mecha-Golem_EarthShard.description>
+  <TM_Mecha-Golem_EarthShard.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_EarthShard.jobString>
+  <TM_Mecha-Golem_LightningShard.label>Yıldırım parçası tabanı</TM_Mecha-Golem_LightningShard.label>
+  <TM_Mecha-Golem_LightningShard.description>Yıldırım parçası otomat tabanı her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[%25/%50/%75]</TM_Mecha-Golem_LightningShard.description>
+  <TM_Mecha-Golem_LightningShard.jobString>golem yükseltmesi üretiliyor</TM_Mecha-Golem_LightningShard.jobString>
+</LanguageData>

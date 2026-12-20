@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>Bilgi Ağacı</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>Açık gümüşi kabuklu ve parlayan mavi-mor taçlı nadir kadim büyü ağacı. Normal bir meşe hızında büyür (30 gün) ve kesildiğinde «Gelişim Notları» üretiminin temeli olan Bilgi Odunu verir.</TM_TreeOfKnowledge.description>
+  <TM_KnowledgeWood.label>Bilgi Odunu</TM_KnowledgeWood.label>
+  <TM_KnowledgeWood.stuffProps.stuffAdjective>Bilgi Odunundan</TM_KnowledgeWood.stuffProps.stuffAdjective>
+  <TM_KnowledgeWood.description>Hafif mor-mavi damarlı açık gümüşi-kül rengi Bilgi Ağacı kütükleri. Büyülü baskı tezgâhında Majisit ile birlikte «Gelişim Notları» üretmek için kullanılır.</TM_KnowledgeWood.description>
+  <TM_DevelopmentNotes.label>Gelişim Notları</TM_DevelopmentNotes.label>
+  <TM_DevelopmentNotes.description>Bilgi Odunundan yapılmış kâğıt ve Majisit mürekkebiyle basılmış, ciltlenmiş koloni incelemeleri, şemaları ve gözlemleri yığını. Koloni genelinde pasif bonuslar açmak için doğrudan «Atlas» sekmesinde harcanır.\n\nKâtip masasında oluşturulur veya görev ödülü olarak verilir.</TM_DevelopmentNotes.description>
+  <TM_AetherCodex.label>Eter Kodeksi</TM_AetherCodex.label>
+  <TM_AetherCodex.description>Yoğunlaştırılmış mana kristalleri ve sıkı Majisit işlemeleriyle bezeli taş-altın yazıt levhası. Koloni Atlasında 2–4. halkaların düğümlerini, uydu kümelerini ve çok seviyeli düğüm geliştirmelerini (Sv. 2+) açmak için harcanır.
+
+«Koloninin Kalbi» araştırıldıktan sonra büyülü kâtip masasında üretilir.</TM_AetherCodex.description>
+  <TM_AtlasAxiomFragment.label>Kadim Aksiyom Parçası</TM_AtlasAxiomFragment.label>
+  <TM_AtlasAxiomFragment.description>Yalnızca görev ödülü olarak elde edilen, safir rünlü kadim bir taş mührün üçgen parçası. Üretilemez veya tüccarlardan satın alınamaz.
+
+Kâtip masasında veya doğrudan Koloni Atlası penceresinde bir «Bilgi Mührü»ne birleştirmek için 10 parça toplayın.</TM_AtlasAxiomFragment.description>
+  <TM_AtlasKnowledgeSeal.label>Bilgi Mührü</TM_AtlasKnowledgeSeal.label>
+  <TM_AtlasKnowledgeSeal.description>Parlayan bir safir çekirdek etrafında on Kadim Aksiyom Parçasından yeniden birleştirilmiş taş-altın madalyon. Koloni Atlası dallarının 2. halkasını açmanıza, özerk uydu kümelerini uyandırmanıza ve küresel düğüm seviyesi tavanını (Sv. 6’ya kadar) yükseltmenize olanak tanır.</TM_AtlasKnowledgeSeal.description>
+  <TM_AtlasCoreShard.label>Çekirdek Parçası</TM_AtlasCoreShard.label>
+  <TM_AtlasCoreShard.description>Saf mana tekilliği tutan, altın çerçeveli koyu rezonans camından son derece nadir bir prizma. Yalnızca nadir tüccarlarda satılır — görev ödüllerinde asla çıkmaz ve tezgâhlarda üretilemez.
+
+«Kalp Stabilizasyonu» teknolojilerinin bir sonraki kademesini (Koloninin Kalbi pasif mana tüketiminde -%20 / -%40 / -%60) açmak için bir araştırmacı seçin ve Çekirdek Parçasına sağ tıklayarak araştırma masasında çözümleyin.</TM_AtlasCoreShard.description>
+  <TM_ColonyHeart.label>Koloninin Kalbi</TM_ColonyHeart.label>
+  <TM_ColonyHeart.description>Koloninizin tüm Gelişim Atlasını uyandıran ve besleyen anıtsal büyülü dikilitaş. Tek bir haritada yalnızca bir Koloninin Kalbi bulunabilir.
+
+Açılan Atlas düğümleriyle orantılı olarak çevredeki eteri (veya bağlı eter boru hatları ve tanklardan saf manayı) sürekli soğurur. Başlangıçta iştahı neredeyse fark edilmez, ancak takımyıldız geliştikçe artar. 3+ halkanın zengin alt dallarını açmak için 8.9 hücre yarıçapında Atlas Alt Çekirdekleri inşa edin ve mana çekişini %60’a kadar düşürmek için Çekirdek Parçalarıyla Kalp Stabilizasyonunu araştırın.</TM_ColonyHeart.description>
+  <TM_ColonySubCore.label>Atlas Alt Çekirdeği</TM_ColonySubCore.label>
+  <TM_ColonySubCore.description>Plaçelik, altın, gelişmiş bileşenler, Bilgi Odunu ve mana kristallerinden yapılmış süper yoğun rezonans pilonu. Koloninin Kalbinden en fazla 8.9 hücre uzağa inşa edilir ve zirvesine sakin bir eter ışınıyla bağlanır.
+
+Her aktif Alt Çekirdek, Koloni Atlasında 3+ halkadaki bir alt dalı destekler (altı disiplinde toplam 18 alt dal). Bir Alt Çekirdek yok edilirse, bağlı alt dalı pilon yeniden inşa edilene kadar uyku moduna geçer.</TM_ColonySubCore.description>
+</LanguageData>

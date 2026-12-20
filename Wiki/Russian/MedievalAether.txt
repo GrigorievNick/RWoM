@@ -1,0 +1,26 @@
+ID: rwom_medieval_aether
+Title: Неолит и Средневековье (MO)
+Description: 14 безэлектрических построек эфира неолита и средневековья при активном Medieval Overhaul.
+
+ENDTAGS
+
+#При активном Medieval Overhaul автоматически открываются 14 безэлектрических построек эфира с балансом стоимости и связями исследований (Engineering / Alchemy).#
+
+#В колокол-глушитель после постройки загружаются до 4 кристаллов маны (Пустота 1.35x/+1.0r, Некротический 1.15x/+0.5r, Чистый 1.00x, Дикий 0.85x/+0.5r, Анима 0.70x) с динамической подсветкой кристалла.#
+
+@TM_AetherPump_Neolithic@
+@TM_AetherPump_Medieval@
+@TM_AetherConduit_Neolithic@
+@TM_AetherConduit_Medieval@
+@TM_AetherOutlet_Neolithic@
+@TM_AetherOutlet_Medieval@
+@TM_AetherAstrolabe_Neolithic@
+@TM_AetherAstrolabe_Medieval@
+@TM_AetherCrystallizer_Neolithic@
+@TM_AetherCrystallizer_Medieval@
+@TM_ManaCrucible_Neolithic@
+@TM_ManaCrucible_Medieval@
+@TM_AetherFieldSuppressor_Neolithic@
+@TM_AetherFieldSuppressor_Medieval@
+
+~rwom_aether_flow~

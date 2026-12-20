@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherPump_Medieval.label>паровой эфирный насос</TM_AetherPump_Medieval.label>
+  <TM_AetherPump_Medieval.description>Чугунный поршневой насос с маховиком и магицитовым клапаном. Перекачивает ману и миазмы по каналам без электричества, но с меньшей скоростью и давлением, чем индустриальный селективный насос.</TM_AetherPump_Medieval.description>
+  <TM_AetherPump_Neolithic.label>каменный эфирный сифон</TM_AetherPump_Neolithic.label>
+  <TM_AetherPump_Neolithic.description>Резной каменный идол с желобами. Медленно втягивает ману или примеси из воздуха в подключённые каменные жёлобы без электричества.</TM_AetherPump_Neolithic.description>
+  <TM_AetherConduit_Medieval.label>медный эфирный канал</TM_AetherConduit_Medieval.label>
+  <TM_AetherConduit_Medieval.description>Клёпаная медно-деревянная труба, проложенная под полами и стенами. Соединяет паровые насосы, кристаллизаторы, резервуары и клапаны без электричества.</TM_AetherConduit_Medieval.description>
+  <TM_AetherConduit_Neolithic.label>каменный эфирный жёлоб</TM_AetherConduit_Neolithic.label>
+  <TM_AetherConduit_Neolithic.description>Неглубокий резной каменный канал, скрытый под полами и стенами. Связывает каменные сифоны, охлаждающие чаши и рунные выходы.</TM_AetherConduit_Neolithic.description>
+  <TM_AetherOutlet_Medieval.label>медный клапанный выход</TM_AetherOutlet_Medieval.label>
+  <TM_AetherOutlet_Medieval.description>Восьмигранная каменная чаша с медным подводом. Выпускает перекачиваемую ману или миазмы в помещение медленнее индустриального выхода.</TM_AetherOutlet_Medieval.description>
+  <TM_AetherOutlet_Neolithic.label>рунный каменный выход</TM_AetherOutlet_Neolithic.label>
+  <TM_AetherOutlet_Neolithic.description>Обвязанный верёвкой резной камень с четырьмя прорезями. Медленно выпускает ману или миазмы из каменных жёлобов.</TM_AetherOutlet_Neolithic.description>
+  <TM_AetherAstrolabe_Medieval.label>армиллярный стол карт</TM_AetherAstrolabe_Medieval.label>
+  <TM_AetherAstrolabe_Medieval.description>Восьмигранный деревянный стол со звёздными картами, латунным глобусом и лупой. Открывает прогноз лей-линий и эфирных фронтов на карте мира без электричества.</TM_AetherAstrolabe_Medieval.description>
+  <TM_AetherAstrolabe_Neolithic.label>костяная солнечная обсерватория</TM_AetherAstrolabe_Neolithic.label>
+  <TM_AetherAstrolabe_Neolithic.description>Племенной круг из глины и костей с кристаллом магицита в центре. Позволяет отслеживать эфирные течения на карте мира без электричества.</TM_AetherAstrolabe_Neolithic.description>
+  <TM_AetherCrystallizer_Medieval.label>аламбик-кристаллизатор</TM_AetherCrystallizer_Medieval.label>
+  <TM_AetherCrystallizer_Medieval.description>Железный охлаждающий чан с латунным резонансным колоколом. Медленно осаждает ману и миазмы в кристаллы (600 ед. на кристалл) без электричества.</TM_AetherCrystallizer_Medieval.description>
+  <TM_AetherCrystallizer_Neolithic.label>охлаждающая кристальная чаша</TM_AetherCrystallizer_Neolithic.label>
+  <TM_AetherCrystallizer_Neolithic.description>Кольцо из замшелых валунов вокруг холодного камня-затравки. Очень медленно осаждает ману и примеси в кристаллы (700 ед. на кристалл).</TM_AetherCrystallizer_Neolithic.description>
+  <TM_ManaCrucible_Medieval.label>алхимическая печь-тигель</TM_ManaCrucible_Medieval.label>
+  <TM_ManaCrucible_Medieval.description>Кирпично-чугунная печь, нагревающая котёл маны. Сжигает кристаллы маны и ускоряет станки в радиусе 4.9 клетки (+160% от чистых кристаллов), выбрасывая дикий эфир.</TM_ManaCrucible_Medieval.description>
+  <TM_ManaCrucible_Neolithic.label>рунный очаг-тигель</TM_ManaCrucible_Neolithic.label>
+  <TM_ManaCrucible_Neolithic.description>Резная гранитная плита со спиральным жёлобом и чашей углей. Сжигает кристаллы маны для умеренного ускорения станков в радиусе 3.9 клетки (+85% от чистых кристаллов).</TM_ManaCrucible_Neolithic.description>
+  <TM_AetherFieldSuppressor_Medieval.label>колокольный глушитель эфира</TM_AetherFieldSuppressor_Medieval.label>
+  <TM_AetherFieldSuppressor_Medieval.description>Рунический латунный колокол, подвешенный на кованой перекладине над резным каменным постаментом. После постройки загрузите до 4 любых кристаллов маны, чтобы активировать и настроить подавление без электричества (Пустота 1.35x/+1.0r, Некротический 1.15x/+0.5r, Чистый 1.00x, Дикий 0.85x/+0.5r, Анима 0.70x).</TM_AetherFieldSuppressor_Medieval.description>
+  <TM_AetherFieldSuppressor_Neolithic.label>охранный каменный диск</TM_AetherFieldSuppressor_Neolithic.label>
+  <TM_AetherFieldSuppressor_Neolithic.description>Замшелый сланцевый диск с перекрещёнными костяными и каменными стержнями. Тихо ослабляет ману в радиусе 3.9 клетки без электричества.</TM_AetherFieldSuppressor_Neolithic.description>
+  <TM_AetherTrap.label>ловушка эфира</TM_AetherTrap.label>
+  <TM_AetherTrap.description>Тяжёлое чугунно-латунное кольцо удержания, работающее как обратный щит: удерживает ману в радиусе 7.9 клетки и мягко притягивает проходящий поток на открытой равнине. Дорога в постройке и содержании (500 Вт и 20 сырого магицита в сутки).</TM_AetherTrap.description>
+  <TM_NecroControlObelisk.label>обелиск контроля нежити</TM_NecroControlObelisk.label>
+  <TM_NecroControlObelisk.description>Каменный обелиск с железными стяжками и некрокристаллом в нише с черепом. Привязывается к некроманту на этой карте (макс. 4 обелиска на некроманта) в радиусе 8,9 клетки от Сердца колонии. Потребляет 1 некрокристалл за 2 игровых дня (вмещает до 5) и добавляет +5 безопасных слотов контроля нежити.
+
+Базовый лимит — 5 слотов (крупные монстры с размером тела 1,5+ занимают 2 слота). Каждые 5 слотов сверх лимита повышают личный расход маны: ×2, ×2,5, ×3, ×3,5 и т. д.</TM_NecroControlObelisk.description>
+</LanguageData>

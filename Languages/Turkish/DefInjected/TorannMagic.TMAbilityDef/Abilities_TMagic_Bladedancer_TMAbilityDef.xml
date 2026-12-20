@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Bladedancer.xml-->
+	<!-- EN: Blade training-->
+	<TM_BladeFocus.label>Kılıç Eğitimi</TM_BladeFocus.label>
+	<TM_BladeFocus.description>Yakın dövüş silahlarıyla teknik ve beceriyi geliştiren ve kılıç dansçısının statüsünü yükselten eğitim. Her seviye, ustalık düzeyini yansıtmak için Kılıç Dansçısı özelliğini günceller.
+
+Rütbeler:
+Kılıçlı: Hız +0,15 k/sn, MBT -%3, İsabet +%3, Kaçınma +%5, Atış İsabeti -%20, Genel Çalışma Hızı -%10
+Kılıç Ustası: Hız +0,2 k/sn, MBT -%5, İsabet +%6, Kaçınma +%10, Atış İsabeti -%25, Genel Çalışma Hızı -%8
+Kılıç Dansçısı: Hız +0,3 k/sn, MBT -%8, İsabet +%10, Kaçınma +%15, Atış İsabeti -%28, Genel Çalışma Hızı -%6, Acı Eşiği +%5
+Efsanevi Kılıç Dansçısı: Hız +0,4 k/sn, MBT -%10, İsabet +%15, Kaçınma +%20, Atış İsabeti -%30, Genel Çalışma Hızı -%5, Acı Eşiği +%10</TM_BladeFocus.description>
+	<!-- EN: Body Training-->
+	<TM_BladeArt.label>Beden Eğitimi</TM_BladeArt.label>
+	<TM_BladeArt.description>Fiziksel yetenekleri geliştiren eğitim.
+
+Seviye 0: Hareket +%10, El Hâkimiyeti +%10
+Seviye 1: Hareket +%15, El Hâkimiyeti +%15
+Seviye 2: Hareket +%20, El Hâkimiyeti +%20, Solunum +%10
+Seviye 3: Hareket +%25, El Hâkimiyeti +%25, Solunum +%15, Kan Pompalama +%10, Kan Filtrasyonu +%10</TM_BladeArt.description>
+	<!-- EN: Blade Spin-->
+	<TM_BladeSpin.label>Kılıç Dönüşü</TM_BladeSpin.label>
+	<TM_BladeSpin.description>Kılıç ustası saniyenin kesri kadar bulanıklaşarak yakındaki tüm hedefleri bir çelik fırtınasıyla vurur.</TM_BladeSpin.description>
+	<!-- EN: Seismic Slash-->
+	<TM_SeismicSlash.label>Sismik Kesiş</TM_SeismicSlash.label>
+	<TM_SeismicSlash.description>Kılıcın duygusuz ruhunu dizginleyen kılıç dansçısı, bir çizgi boyunca uzayın dokusunu yırtan bir darbe indirir.</TM_SeismicSlash.description>
+	<!-- Phase Strike-->
+	<TM_PhaseStrike.label>Faz Darbesi</TM_PhaseStrike.label>
+	<TM_PhaseStrike.description>Kılıç dansçısı odağını keskinleştirerek gerçeklik arasından kayar ve seçilen konumda belirerek habersiz düşmanlara acımasız bir darbe indirir.
+
+Hazırlık: 0,3sn
+Bekleme: 25sn
+Menzil: 30</TM_PhaseStrike.description>
+	<!-- EN: Phase Strike (I)-->
+	<TM_PhaseStrike_I.label>Faz Darbesi (I)</TM_PhaseStrike_I.label>
+	<TM_PhaseStrike_I.description>Kılıç dansçısı odağını keskinleştirerek gerçeklik arasından kayar ve seçilen konumda belirerek habersiz düşmanlara acımasız bir darbe indirir.
+
+Hazırlık: 0,2sn
+Bekleme: 23sn
+Menzil: 35</TM_PhaseStrike_I.description>
+	<!-- EN: Phase Strike (II)-->
+	<TM_PhaseStrike_II.label>Faz Darbesi (II)</TM_PhaseStrike_II.label>
+	<TM_PhaseStrike_II.description>Kılıç dansçısı odağını keskinleştirerek gerçeklik arasından kayar ve seçilen konumda belirerek habersiz düşmanlara acımasız bir darbe indirir.
+
+Hazırlık: 0,1sn
+Bekleme: 21sn
+Menzil: 40</TM_PhaseStrike_II.description>
+	<!-- EN: Phase Strike (III)-->
+	<TM_PhaseStrike_III.label>Faz Darbesi (III)</TM_PhaseStrike_III.label>
+	<TM_PhaseStrike_III.description>Kılıç dansçısı odağını keskinleştirerek gerçeklik arasından kayar ve seçilen konumda belirerek habersiz düşmanlara acımasız bir darbe indirir.
+
+Hazırlık: 0sn
+Bekleme: 20sn
+Menzil: 45</TM_PhaseStrike_III.description>
+</LanguageData>

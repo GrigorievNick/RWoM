@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadPsionicProjector>Kinetik projeksiyon çalış</TM_ReadPsionicProjector>
+  <TM_ReadPsionicAccelerator>Kinetik hızlandırma çalış</TM_ReadPsionicAccelerator>
+  <TM_PsionicFoundationTrial>{0}/200 düşman kinetik hasarı soğur veya ver, ya da farklı binalarda {1}/20 afet onarımı tamamla.</TM_PsionicFoundationTrial>
+  <TM_PsionicAdeptTrial>{0}/10 farklı yaralı müttefiki kurtar veya bir müttefik baygınken {1}/30 acil erzak teslim et (saatte bir).</TM_PsionicAdeptTrial>
+  <TM_PsionicMasterTrial>{0}/12 gün kinetik hizmet tamamla. Kudret seviyesi {1}/30.</TM_PsionicMasterTrial>
+  <TM_PsionicAdvance>Sonraki aşamayı al</TM_PsionicAdvance>
+  <TM_PsionicCrucibleUnavailable>%60 psi enerjisi ve %30 Dayanıklılık gerekir.</TM_PsionicCrucibleUnavailable>
+  <TM_PsionicProjectorInfo>Projeksiyon, önlenen atışlarda %10 psi tasarrufu sağlar. Patlama %10 daha az hasar verir.</TM_PsionicProjectorInfo>
+  <TM_PsionicAcceleratorInfo>Patlama %8 daha fazla hasar verir. Bir bariyer kanalize edilirken psi yenilenmesi durur.</TM_PsionicAcceleratorInfo>
+</LanguageData>

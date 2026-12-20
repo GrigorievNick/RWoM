@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TreeOfKnowledgeAetherDrainMultiplier>Bilgi Ağacı Eter tüketim hızı:</TM_TreeOfKnowledgeAetherDrainMultiplier>
+  <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Bilgi Ağaçlarının çevre karelerden ortam Eterini ne kadar hızlı çektiğine uygulanan çarpan. Varsayılan: %100.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
+  <TM_UndeadAetherCoverageShare>Eter tarafından karşılanan Ölümsüz bakım oranı (Ölü Diriltici Manasına karşı):</TM_UndeadAetherCoverageShare>
+  <TM_UndeadAetherCoverageShareDesc>Diriltilen ölümsüzlerin bakımının ortam Eteri tarafından karşılanabilecek temel oranı. Kalan kısım her zaman Ölü Diriltici tarafından ödenir. Nekrotik sis, bu oranı +%30'a kadar artırır (varsayılan: normalde %50, siste %80'e kadar). Klasik yalnızca Ölü Diriltici bakımı için %0'a, tam Eter bakımı için %100'e ayarlayın.</TM_UndeadAetherCoverageShareDesc>
+  <TM_UndeadAetherDrainMultiplier>Ölümsüz Eter tüketim hızı:</TM_UndeadAetherDrainMultiplier>
+  <TM_UndeadAetherDrainMultiplierDesc>Diriltilen ölümsüzlerin bakım tamponlarını doldururken çevre karelerden ortam Eterini ne kadar hızlı tükettiğine uygulanan çarpan. Varsayılan: %100.</TM_UndeadAetherDrainMultiplierDesc>
+</LanguageData>

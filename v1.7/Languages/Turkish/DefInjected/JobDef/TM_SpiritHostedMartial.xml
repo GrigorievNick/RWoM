@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritCastManeuver.reportString>gladyatör manevrası yapıyor.</TM_SpiritCastManeuver.reportString>
+  <TM_SpiritCastFirstAid.reportString>yaralara bakıyor.</TM_SpiritCastFirstAid.reportString>
+  <TM_SpiritCastPommelStrike.reportString>TargetB hedefine kabza darbesi indiriyor.</TM_SpiritCastPommelStrike.reportString>
+  <TM_SpiritCastSprint.reportString>koşu duruşunu değiştiriyor.</TM_SpiritCastSprint.reportString>
+  <TM_SpiritCastStrongBack.reportString>yük taşımaya hazırlanıyor.</TM_SpiritCastStrongBack.reportString>
+  <TM_SpiritCastHeavyBlow.reportString>ağır darbe duruşunu ayarlıyor.</TM_SpiritCastHeavyBlow.reportString>
+  <TM_SpiritCastThickSkin.reportString>darbeye karşı hazırlanıyor.</TM_SpiritCastThickSkin.reportString>
+  <TM_SpiritCastFightersFocus.reportString>yakın dövüşe odaklanıyor.</TM_SpiritCastFightersFocus.reportString>
+  <TM_SpiritCastGearRepair.reportString>yıpranmış ekipmanın bakımını yapıyor.</TM_SpiritCastGearRepair.reportString>
+  <TM_SpiritCastInnerHealing.reportString>iyileşmeye odaklanıyor.</TM_SpiritCastInnerHealing.reportString>
+  <TM_SpiritCastHeadshot.reportString>TargetB hedefine kafadan vuruş nişan alıyor.</TM_SpiritCastHeadshot.reportString>
+  <TM_SpiritCastDisablingShot.reportString>TargetB hedefine etkisizleştirici atış yapıyor.</TM_SpiritCastDisablingShot.reportString>
+  <TM_SpiritCastAntiArmor.reportString>TargetB hedefine zırh delici atış yapıyor.</TM_SpiritCastAntiArmor.reportString>
+  <TM_SpiritCastShadowSlayer.reportString>gölge avcısı pelerinini etkinleştiriyor.</TM_SpiritCastShadowSlayer.reportString>
+</LanguageData>

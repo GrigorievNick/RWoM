@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TreeOfKnowledgeAetherDrainMultiplier>Tree of Knowledge Aether consumption rate:</TM_TreeOfKnowledgeAetherDrainMultiplier>
+  <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Multiplier applied to how fast Trees of Knowledge siphon ambient Aether from surrounding cells. Default: 100%.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
+  <TM_UndeadAetherCoverageShare>Undead upkeep covered by Aether (vs Necromancer mana):</TM_UndeadAetherCoverageShare>
+  <TM_UndeadAetherCoverageShareDesc>Base fraction of raised undead upkeep that ambient Aether may cover. The remainder is always paid by the Necromancer. Necrotic miasma boosts coverage by up to +30% (default: 50% normal, up to 80% in miasma). Set to 0% for classic Necromancer-only upkeep or 100% for full Aether upkeep.</TM_UndeadAetherCoverageShareDesc>
+  <TM_UndeadAetherDrainMultiplier>Undead Aether consumption rate:</TM_UndeadAetherDrainMultiplier>
+  <TM_UndeadAetherDrainMultiplierDesc>Multiplier applied to how fast raised undead drain ambient Aether from surrounding cells when refilling their upkeep buffer. Default: 100%.</TM_UndeadAetherDrainMultiplierDesc>
+</LanguageData>

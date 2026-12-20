@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHD.label>Kan Büyüsü</TM_BloodHD.label>
+  <TM_BloodHD.description>Kan büyücüsünün kan gücünü temsil eder.</TM_BloodHD.description>
+  <TM_BloodHD.stages.0.label />
+  <TM_RendHD.label>Kanama</TM_RendHD.label>
+  <TM_RendHD.description>Şiddetli kanamaya yol açan korkunç bir yara.</TM_RendHD.description>
+  <TM_RendHD.stages.0.label />
+  <TM_BloodForBloodHD.label>Kan Akışı</TM_BloodForBloodHD.label>
+  <TM_BloodForBloodHD.description>Bu hedeften kan büyücüsüne kan aktarır. Bu süreçte yaralar iyileşir.</TM_BloodForBloodHD.description>
+  <TM_BloodForBloodHD.stages.0.label />
+  <TM_BloodShieldHD.label>Kan Kalkanı</TM_BloodShieldHD.label>
+  <TM_BloodShieldHD.description>Yaşam enerjisinden koruyucu bir baloncukla sarılı; kan kalkanına gelen her darbenin enerjisi korunan piyonun sağlığını yeniler.</TM_BloodShieldHD.description>
+  <TM_BloodShieldHD.stages.0.label />
+</LanguageData>

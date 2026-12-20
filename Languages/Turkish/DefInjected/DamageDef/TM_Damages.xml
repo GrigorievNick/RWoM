@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Arcane.label>arkana hasarı</TM_Arcane.label>
+	<TM_Arcane.deathMessage>{0}, gizemli bir güç tarafından yok edildi.</TM_Arcane.deathMessage>
+	<TM_BlazingPower.label>Alev tozu</TM_BlazingPower.label>
+	<TM_BlazingPower.deathMessage>{0}, alev tozuyla yok edildi.</TM_BlazingPower.deathMessage>
+	<TM_Holy.deathMessage>{0}, azizlerin arındırıcı gazabı altında düştü.</TM_Holy.deathMessage>
+	<TM_Shadow.deathMessage>{0}, sonsuz gölgede eriyip gitti.</TM_Shadow.deathMessage>
+	<TM_ChiBurn.label>Ki yanığı</TM_ChiBurn.label>
+	<TM_ChiBurn.deathMessage>{0}, ruhsal enerjiyle aşırı doldu.</TM_ChiBurn.deathMessage>
+	<TM_ChiFist.label>ki darbesi</TM_ChiFist.label>
+	<TM_ChiFist.deathMessage>{0}, dövüş sanatlarıyla yok edildi.</TM_ChiFist.deathMessage>
+	<TM_PsionicInjury.label>Psiyonik</TM_PsionicInjury.label>
+	<TM_PsionicInjury.deathMessage>{0}, psiyonik güç tarafından yok edildi.</TM_PsionicInjury.deathMessage>
+	<TM_Spirit.label>ruhsal hasar</TM_Spirit.label>
+	<TM_Spirit.deathMessage>{0}, ruh tarafından tüketildi.</TM_Spirit.deathMessage>
+	<TM_Death.label>Ölüm</TM_Death.label>
+	<TM_Death.deathMessage>{0}, bizzat ölüm tarafından biçildi.</TM_Death.deathMessage>
+	<TM_Torment.label>Eziyet</TM_Torment.label>
+	<TM_Torment.deathMessage>{0}, acı tarafından yutuldu.</TM_Torment.deathMessage>
+	<TM_DeathBolt.label>Ölüm Oku</TM_DeathBolt.label>
+	<TM_DeathBolt.deathMessage>{0}, ölümcül ıstırap tarafından yutuldu.</TM_DeathBolt.deathMessage>
+	<TM_CorpseExplosion.label>Ceset Patlaması</TM_CorpseExplosion.label>
+	<TM_CorpseExplosion.deathMessage>{0}, et patlamasıyla paramparça oldu.</TM_CorpseExplosion.deathMessage>
+	<TM_Overwhelm.label>Ezici Güç</TM_Overwhelm.label>
+	<TM_Overwhelm.deathMessage>{0}, dünya dışı bir kudret tarafından ezildi.</TM_Overwhelm.deathMessage>
+	<TM_Heal_I.label>İyileştirme (I)</TM_Heal_I.label>
+	<TM_Heal_I.deathMessage>{0} öldürüldü.</TM_Heal_I.deathMessage>
+	<TM_MagicMissile.label>Büyü Oku</TM_MagicMissile.label>
+	<TM_MagicMissile.deathMessage>{0}, büyü mermileriyle delik deşik edildi.</TM_MagicMissile.deathMessage>
+	<TM_MagicMissile_Weak.label>Büyü Dalgası</TM_MagicMissile_Weak.label>
+	<TM_MagicMissile_Weak.deathMessage>{0}, büyülü enerji patlamasıyla vuruldu.</TM_MagicMissile_Weak.deathMessage>
+	<TM_ManaMine.label>Mana Mayını</TM_ManaMine.label>
+	<TM_ManaMine.deathMessage>{0}, kararsız bir mana salınımıyla havaya uçtu.</TM_ManaMine.deathMessage>
+	<TM_Fireball_I.label>Ateş Büyüsü</TM_Fireball_I.label>
+	<TM_Fireball_I.deathMessage>{0}, element ateşi tarafından yok edildi.</TM_Fireball_I.deathMessage>
+	<TM_Fireball_II.label>Ateş Büyüsü</TM_Fireball_II.label>
+	<TM_Fireball_II.deathMessage>{0}, element ateşi tarafından yok edildi.</TM_Fireball_II.deathMessage>
+	<TM_Fireball_III.label>Ateş Büyüsü</TM_Fireball_III.label>
+	<TM_Fireball_III.deathMessage>{0}, element ateşi tarafından yok edildi.</TM_Fireball_III.deathMessage>
+	<TM_Firestorm_Tiny.label>Ateş Fırtınası (küçük)</TM_Firestorm_Tiny.label>
+	<TM_Firestorm_Tiny.deathMessage>{0}, cehennem alevlerinde kül oldu.</TM_Firestorm_Tiny.deathMessage>
+	<TM_Firestorm_Small.label>Ateş Fırtınası (orta)</TM_Firestorm_Small.label>
+	<TM_Firestorm_Small.deathMessage>{0}, ateş girdabında küle döndü.</TM_Firestorm_Small.deathMessage>
+	<TM_Firestorm_Large.label>Ateş Fırtınası (büyük)</TM_Firestorm_Large.label>
+	<TM_Firestorm_Large.deathMessage>{0}, ateş fırtınasıyla yeryüzünden silindi.</TM_Firestorm_Large.deathMessage>
+	<TM_HailDD.label>Buz Dolusu</TM_HailDD.label>
+	<TM_HailDD.deathMessage>{0}, buz parçalarıyla parçalandı.</TM_HailDD.deathMessage>
+	<TM_Blizzard_Small.label>Tipi (küçük)</TM_Blizzard_Small.label>
+	<TM_Blizzard_Small.deathMessage>{0}, bir buz heykeline dönüştü.</TM_Blizzard_Small.deathMessage>
+	<TM_Blizzard_Large.label>Kar Fırtınası (büyük)</TM_Blizzard_Large.label>
+	<TM_Blizzard_Large.deathMessage>{0}, sonsuz karların altına gömüldü.</TM_Blizzard_Large.deathMessage>
+	<TM_Lightning.label>Yıldırım Çarpması</TM_Lightning.label>
+	<TM_Lightning.deathMessage>{0}, göksel cezayla küle döndü.</TM_Lightning.deathMessage>
+	<TM_LightningCloud.label>Fırtına Bulutu</TM_LightningCloud.label>
+	<TM_LightningCloud.deathMessage>{0}, şimşek çakması içinde kayboldu.</TM_LightningCloud.deathMessage>
+	<FrostRay.label>Buz Işını</FrostRay.label>
+	<FrostRay.deathMessage>{0}, sonsuz buzda donup kaldı.</FrostRay.deathMessage>
+	<Snowball.label>Kar Mermisi</Snowball.label>
+	<Snowball.deathMessage>{0}, buz kütlesi altında ezildi.</Snowball.deathMessage>
+	<Iceshard.label>Buz Dikeni</Iceshard.label>
+	<Iceshard.deathMessage>{0}, buz kristallerine ayrıldı.</Iceshard.deathMessage>
+	<Firebolt.label>Ateş Oku</Firebolt.label>
+	<Firebolt.deathMessage>{0}, küle çevrildi.</Firebolt.deathMessage>
+	<RayofHope.label>Umut Işını</RayofHope.label>
+	<RayofHope.deathMessage>{0}, parıltılar içinde yükseldi.</RayofHope.deathMessage>
+	<SoothingBreeze.label>Yatıştırıcı Esinti</SoothingBreeze.label>
+	<SoothingBreeze.deathMessage>{0}, gizemli bir şekilde ortadan kayboldu.</SoothingBreeze.deathMessage>
+	<AMP.label>Büyülü Güçlendirme</AMP.label>
+	<AMP.deathMessage>{0}, gizemli bir şekilde ortadan kayboldu.</AMP.deathMessage>
+	<Shadow.label>Gölge Kopyası</Shadow.label>
+	<Shadow.deathMessage>{0}, gölgelerde eriyip gitti.</Shadow.deathMessage>
+	<TM_GrapplingHook.label>Kanca Pençe</TM_GrapplingHook.label>
+	<TM_GrapplingHook.deathMessage>{0}, çelik kancalarla parçalandı.</TM_GrapplingHook.deathMessage>
+	<TM_Whirlwind.label>Girdap Bıçağı</TM_Whirlwind.label>
+	<TM_Whirlwind.deathMessage>{0}, çelik girdapta doğrandı.</TM_Whirlwind.deathMessage>
+	<TM_Cleave.label>Yarıcı Darbe</TM_Cleave.label>
+	<TM_Cleave.deathMessage>{0}, ezici bir darbeyle ikiye bölündü.</TM_Cleave.deathMessage>
+	<TM_Headshot.label>Keskin Nişancı Atışı</TM_Headshot.label>
+	<TM_Headshot.deathMessage>{0}, kafasından isabetli bir atışla öldürüldü.</TM_Headshot.deathMessage>
+	<TM_DisablingShot.label>Etkisizleştirici Atış</TM_DisablingShot.label>
+	<TM_DisablingShot.deathMessage>{0}, omurgasına isabet eden atışla öldü.</TM_DisablingShot.deathMessage>
+	<TM_Tranquilizer.label>Uyutucu Dart</TM_Tranquilizer.label>
+	<TM_Tranquilizer.deathMessage>{0}, aşırı doz sakinleştiriciden öldü.</TM_Tranquilizer.deathMessage>
+	<TM_Poison.label>Zehirli Darbe</TM_Poison.label>
+	<TM_Poison.deathMessage>{0}, zehirli kasılmalar içinde can verdi.</TM_Poison.deathMessage>
+	<TM_PhaseStrike.label>Faz Darbesi</TM_PhaseStrike.label>
+	<TM_PhaseStrike.deathMessage>{0}, faz bıçaklarıyla parçalandı.</TM_PhaseStrike.deathMessage>
+	<TM_Arrow.label>ok yağmuru</TM_Arrow.label>
+	<TM_Arrow.deathMessage>{0} vurularak öldürüldü.</TM_Arrow.deathMessage>
+	<TM_Shrapnel.label>şarapnel</TM_Shrapnel.label>
+	<TM_Shrapnel.deathMessage>{0} vurularak öldürüldü.</TM_Shrapnel.deathMessage>
+	<TM_ArcaneSpectre.label>tayfsal kesik</TM_ArcaneSpectre.label>
+	<TM_ArcaneSpectre.deathMessage>{0}, kötücül bir ruh tarafından yok edildi</TM_ArcaneSpectre.deathMessage>
+	<TM_ElectricalBurn.label>elektrik yanığı</TM_ElectricalBurn.label>
+	<TM_ElectricalBurn.deathMessage>{0}, elektrik akımından öldü.</TM_ElectricalBurn.deathMessage>
+	<TM_BloodyCut.label>kanlı kesik</TM_BloodyCut.label>
+	<TM_BloodyCut.deathMessage>{0}, kan kaybından öldü.</TM_BloodyCut.deathMessage>
+	<TM_BloodBurn.label>kan yanığı</TM_BloodBurn.label>
+	<TM_BloodBurn.deathMessage>{0}, yanarak öldü.</TM_BloodBurn.deathMessage>
+	<TM_Enchanted_Fire.label>ateş büyüsü</TM_Enchanted_Fire.label>
+	<TM_Enchanted_Fire.deathMessage>{0}, yanarak öldü.</TM_Enchanted_Fire.deathMessage>
+	<TM_Enchanted_Ice.label>buz büyüsü</TM_Enchanted_Ice.label>
+	<TM_Enchanted_Ice.deathMessage>{0}, donarak öldü.</TM_Enchanted_Ice.deathMessage>
+	<TM_DisablingBlow.label>etkisizleştirici darbe</TM_DisablingBlow.label>
+	<TM_DisablingBlow.deathMessage>{0}, küt bir cisim darbesinden öldü...</TM_DisablingBlow.deathMessage>
+	<TM_DragonStrike.label>Ejderha Darbesi</TM_DragonStrike.label>
+	<TM_DragonStrike.deathMessage>{0}, kadim "Ejderha Pençesi" tekniğiyle ezildi.</TM_DragonStrike.deathMessage>
+	<TM_TigerStrike.label>Kaplan Darbesi</TM_TigerStrike.label>
+	<TM_TigerStrike.deathMessage>{0}, vahşi "Kaplan Dişleri" tekniğiyle parçalandı.</TM_TigerStrike.deathMessage>
+	<TM_CQC.label>Yakın Dövüş</TM_CQC.label>
+	<TM_CQC.deathMessage>{0}, ölümcül bir çatışmada öldürüldü.</TM_CQC.deathMessage>
+	<TM_BreachingCharge.label>Yarma Patlayıcısı</TM_BreachingCharge.label>
+	<TM_BreachingCharge.deathMessage>{0}, patlamayla paramparça oldu.</TM_BreachingCharge.deathMessage>
+	<TM_Toxin.label>toksin</TM_Toxin.label>
+	<TM_Toxin.deathMessage>{0}, zehirlenme sonucu öldü.</TM_Toxin.deathMessage>
+	<TM_BurningLight.label>Yanan Işık</TM_BurningLight.label>
+	<TM_BurningLight.deathMessage>{0}, kavurucu ışıkta yandı.</TM_BurningLight.deathMessage>
+	<TM_PainDD.label>Acı</TM_PainDD.label>
+	<TM_PainDD.deathMessage>{0}, dayanılmaz acıdan öldü.</TM_PainDD.deathMessage>
+	<TM_DistortionDD.label>Bozulma</TM_DistortionDD.label>
+	<TM_DistortionDD.deathMessage>{0} yok edildi.</TM_DistortionDD.deathMessage>
+	<TM_PersonnelBombDD.deathMessage>{0} öldürüldü.</TM_PersonnelBombDD.deathMessage>
+	<TM_Dismember.label>Parçalama</TM_Dismember.label>
+	<TM_Dismember.deathMessage>{0}, paramparça edildi.</TM_Dismember.deathMessage>
+	<TM_PartRemoval.label>kayıp</TM_PartRemoval.label>
+	<TM_PartRemoval.deathMessage>{0}, hayati bir vücut parçasını kaybetti.</TM_PartRemoval.deathMessage>
+	<TM_DecayDD.label>Çürüme</TM_DecayDD.label>
+	<TM_DecayDD.deathMessage>{0} adlı kişinin bedeni çürüdü.</TM_DecayDD.deathMessage>
+	<TM_SymbiosisDD.label>Ortakyaşam</TM_SymbiosisDD.label>
+	<TM_SymbiosisDD.deathMessage>{0}, ortakyaşam konağıyla birlikte öldü.</TM_SymbiosisDD.deathMessage>
+	<TM_FreezingWindsDD.deathMessage>{0} öldürüldü.</TM_FreezingWindsDD.deathMessage>
+	<TM_PersonnelBombDD.label>Bomba</TM_PersonnelBombDD.label>
+</LanguageData>

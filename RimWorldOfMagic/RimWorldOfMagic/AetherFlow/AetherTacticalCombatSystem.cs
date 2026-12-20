@@ -1167,9 +1167,52 @@ namespace TorannMagic.AetherFlow
     public sealed class CompAetherFieldSuppressor : ThingComp
     {
         private CompPowerTrader powerComp;
+        private CompRefuelable refuelComp;
         private float lastHarvestedPerStep;
+        private AetherCrucibleFuelMode loadedCrystalMode = AetherCrucibleFuelMode.Void;
+        private AetherCrucibleFuelMode desiredCrystalMode = AetherCrucibleFuelMode.Void;
 
         public CompProperties_AetherFieldSuppressor Props => (CompProperties_AetherFieldSuppressor)props;
+        public bool UsesCrystalLoader => refuelComp != null;
+        public AetherCrucibleFuelMode LoadedCrystalMode => loadedCrystalMode;
+        public AetherCrucibleFuelMode DesiredCrystalMode => desiredCrystalMode;
+        public float LoadedCrystalCount => refuelComp != null ? refuelComp.Fuel : 0f;
+        public float CrystalCapacity => refuelComp != null ? Mathf.Max(1f, refuelComp.Props.fuelCapacity) : 0f;
+
+        public static void GetCrystalModifiers(AetherCrucibleFuelMode mode, out float drainMultiplier, out float radiusBonus)
+        {
+            switch (mode)
+            {
+                case AetherCrucibleFuelMode.Void:     drainMultiplier = 1.35f; radiusBonus = 1.0f; break;
+                case AetherCrucibleFuelMode.Necrotic: drainMultiplier = 1.15f; radiusBonus = 0.5f; break;
+                case AetherCrucibleFuelMode.Wild:     drainMultiplier = 0.85f; radiusBonus = 0.5f; break;
+                case AetherCrucibleFuelMode.Anima:    drainMultiplier = 0.70f; radiusBonus = 0.0f; break;
+                default:                              drainMultiplier = 1.00f; radiusBonus = 0.0f; break;
+            }
+        }
+
+        public float EffectiveRadius
+        {
+            get
+            {
+                if (!UsesCrystalLoader) return Props.suppressRadius;
+                if (LoadedCrystalCount <= 0.01f) return Props.suppressRadius;
+                GetCrystalModifiers(loadedCrystalMode, out _, out float bonus);
+                return Props.suppressRadius + bonus;
+            }
+        }
+
+        public float EffectiveDrainPerCellStep
+        {
+            get
+            {
+                if (!UsesCrystalLoader) return Props.drainPerCellStep;
+                if (LoadedCrystalCount <= 0.01f) return 0f;
+                float countFactor = Mathf.Lerp(0.25f, 1.0f, Mathf.Clamp01(LoadedCrystalCount / CrystalCapacity));
+                GetCrystalModifiers(loadedCrystalMode, out float mult, out _);
+                return Props.drainPerCellStep * countFactor * mult;
+            }
+        }
 
         public bool IsActive =>
             AetherFlowToggleUtility.IsEnabled
@@ -1177,12 +1220,54 @@ namespace TorannMagic.AetherFlow
             && parent.Spawned
             && !parent.IsBrokenDown()
             && FlickUtility.WantsToBeOn(parent)
-            && (powerComp == null || powerComp.PowerOn);
+            && (powerComp == null || powerComp.PowerOn)
+            && (!UsesCrystalLoader || LoadedCrystalCount > 0.01f);
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             powerComp = parent.GetComp<CompPowerTrader>();
+            refuelComp = parent.GetComp<CompRefuelable>();
+        }
+
+        public void SetDesiredCrystalMode(AetherCrucibleFuelMode mode, bool ejectMismatched = true)
+        {
+            if (ejectMismatched && UsesCrystalLoader && LoadedCrystalCount > 0.01f && loadedCrystalMode != mode)
+                EjectLoadedCrystals();
+            desiredCrystalMode = mode;
+            if (UsesCrystalLoader && LoadedCrystalCount <= 0.01f)
+                loadedCrystalMode = mode;
+        }
+
+        public void NotifyRefueledWithThings(List<Thing> fuelThings)
+        {
+            if (fuelThings == null || fuelThings.Count == 0) return;
+            for (int i = 0; i < fuelThings.Count; i++)
+            {
+                string dn = fuelThings[i]?.def?.defName;
+                if (string.IsNullOrEmpty(dn)) continue;
+                switch (dn)
+                {
+                    case "TM_ManaCrystal_Void":     loadedCrystalMode = AetherCrucibleFuelMode.Void; return;
+                    case "TM_ManaCrystal_Necrotic": loadedCrystalMode = AetherCrucibleFuelMode.Necrotic; return;
+                    case "TM_ManaCrystal_Pure":     loadedCrystalMode = AetherCrucibleFuelMode.Pure; return;
+                    case "TM_ManaCrystal_Wild":     loadedCrystalMode = AetherCrucibleFuelMode.Wild; return;
+                    case "TM_ManaCrystal_Anima":    loadedCrystalMode = AetherCrucibleFuelMode.Anima; return;
+                }
+            }
+        }
+
+        public void EjectLoadedCrystals()
+        {
+            if (refuelComp == null) return;
+            int count = Mathf.FloorToInt(refuelComp.Fuel + 0.001f);
+            refuelComp.ConsumeFuel(refuelComp.Fuel);
+            if (count <= 0 || parent?.Map == null) return;
+            ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(AetherFluidUtility.GetCrystalDefNameForFuelMode(loadedCrystalMode));
+            if (crystalDef == null) return;
+            Thing dropped = ThingMaker.MakeThing(crystalDef);
+            dropped.stackCount = count;
+            GenPlace.TryPlaceThing(dropped, parent.Position, parent.Map, ThingPlaceMode.Near);
         }
 
         public void TickFluidStep(MapComponent_AetherFlow comp, ViscousAetherSolver solver)
@@ -1190,9 +1275,13 @@ namespace TorannMagic.AetherFlow
             lastHarvestedPerStep = 0f;
             if (!IsActive || solver == null) return;
 
+            float effRadius = EffectiveRadius;
+            float effDrain = EffectiveDrainPerCellStep;
+            if (effDrain <= 0.0001f) return;
+
             IntVec3 center = parent.Position;
-            int rInt = Mathf.CeilToInt(Props.suppressRadius);
-            float rSq = Props.suppressRadius * Props.suppressRadius;
+            int rInt = Mathf.CeilToInt(effRadius);
+            float rSq = effRadius * effRadius;
             float totalDrained = 0f;
 
             for (int dz = -rInt; dz <= rInt; dz++)
@@ -1206,8 +1295,8 @@ namespace TorannMagic.AetherFlow
                     int idx = solver.CellToIndex(c.x, c.z);
                     if (solver.Permeability[idx] <= 0.02f) continue;
 
-                    float radialFactor = Mathf.Lerp(1.0f, 0.55f, Mathf.Sqrt(distSq) / Mathf.Max(1f, Props.suppressRadius));
-                    totalDrained += solver.ConsumeDensityImmediate(idx, Props.drainPerCellStep * radialFactor);
+                    float radialFactor = Mathf.Lerp(1.0f, 0.55f, Mathf.Sqrt(distSq) / Mathf.Max(1f, effRadius));
+                    totalDrained += solver.ConsumeDensityImmediate(idx, effDrain * radialFactor);
                 }
             }
 
@@ -1222,19 +1311,257 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra())
+                yield return g;
+
+            if (!UsesCrystalLoader)
+                yield break;
+
+            yield return new Command_Action
+            {
+                defaultLabel = "TM_AetherSuppressor_CrystalBtn".Translate(CompManaCrucible.GetFuelModeLabel(desiredCrystalMode)),
+                defaultDesc = "TM_AetherSuppressor_CrystalDesc".Translate(),
+                icon = AetherOverlayUI.OverlayIcon,
+                action = () =>
+                {
+                    var opts = new List<FloatMenuOption>();
+                    foreach (AetherCrucibleFuelMode m in Enum.GetValues(typeof(AetherCrucibleFuelMode)))
+                    {
+                        AetherCrucibleFuelMode local = m;
+                        GetCrystalModifiers(local, out float mult, out float rb);
+                        string extra = rb > 0f ? $" ({mult:F2}x, +{rb:F1}r)" : $" ({mult:F2}x)";
+                        opts.Add(new FloatMenuOption(CompManaCrucible.GetFuelModeLabel(local) + extra, () => SetDesiredCrystalMode(local)));
+                    }
+                    Find.WindowStack?.Add(new FloatMenu(opts));
+                }
+            };
+        }
+
+        private static readonly Dictionary<AetherCrucibleFuelMode, Material> CrystalOverlayMats = new Dictionary<AetherCrucibleFuelMode, Material>();
+        private static Material CrystalOverlayEmptyMat;
+        private static Material GetCrystalOverlayMat(bool loaded, AetherCrucibleFuelMode mode)
+        {
+            if (!loaded)
+            {
+                if (CrystalOverlayEmptyMat == null)
+                    CrystalOverlayEmptyMat = MaterialPool.MatFrom("Buildings/AetherFlow/AetherFieldSuppressor_Medieval_Crystal", ShaderDatabase.Transparent, new Color(0.28f, 0.30f, 0.34f, 0.90f));
+                return CrystalOverlayEmptyMat;
+            }
+            if (CrystalOverlayMats.TryGetValue(mode, out Material cached) && cached != null) return cached;
+            Color tint;
+            switch (mode)
+            {
+                case AetherCrucibleFuelMode.Void:     tint = new Color(0.76f, 0.36f, 1.00f, 0.96f); break;
+                case AetherCrucibleFuelMode.Necrotic: tint = new Color(0.26f, 0.95f, 0.56f, 0.96f); break;
+                case AetherCrucibleFuelMode.Wild:     tint = new Color(1.00f, 0.72f, 0.24f, 0.96f); break;
+                case AetherCrucibleFuelMode.Anima:    tint = new Color(0.84f, 1.00f, 0.90f, 0.96f); break;
+                default:                              tint = new Color(0.42f, 0.92f, 1.00f, 0.96f); break;
+            }
+            Material mat = MaterialPool.MatFrom("Buildings/AetherFlow/AetherFieldSuppressor_Medieval_Crystal", ShaderDatabase.Transparent, tint);
+            CrystalOverlayMats[mode] = mat;
+            return mat;
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            if (!UsesCrystalLoader || parent == null || !parent.Spawned) return;
+            if (parent.def?.defName != "TM_AetherFieldSuppressor_Medieval") return;
+            bool loaded = LoadedCrystalCount > 0.01f;
+            Material mat = GetCrystalOverlayMat(loaded, loaded ? loadedCrystalMode : desiredCrystalMode);
+            if (mat == null) return;
+            Vector3 drawSize = parent.def.graphicData != null
+                ? new Vector3(parent.def.graphicData.drawSize.x, 1f, parent.def.graphicData.drawSize.y)
+                : new Vector3(1.18f, 1f, 1.18f);
+            Vector3 offset = parent.def.graphicData != null ? parent.def.graphicData.drawOffset : new Vector3(0f, 0f, 0.05f);
+            Vector3 pos = parent.DrawPos + offset;
+            pos.y = AltitudeLayer.Building.AltitudeFor() + 0.025f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, drawSize), mat, 0);
+        }
+
         public override void PostDrawExtraSelectionOverlays()
         {
             base.PostDrawExtraSelectionOverlays();
             if (parent?.Map == null) return;
-            GenDraw.DrawRadiusRing(parent.Position, Props.suppressRadius, new Color(0.45f, 0.88f, 1.00f));
+            GenDraw.DrawRadiusRing(parent.Position, EffectiveRadius, new Color(0.45f, 0.88f, 1.00f));
             MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
         }
 
         public override string CompInspectStringExtra()
         {
+            if (UsesCrystalLoader && LoadedCrystalCount <= 0.01f)
+                return "TM_AetherSuppressor_InspectNoCrystal".Translate(CompManaCrucible.GetFuelModeLabel(desiredCrystalMode));
             if (!IsActive)
                 return "TM_AetherSuppressor_InspectOffline".TranslateSimple();
+            if (UsesCrystalLoader)
+            {
+                GetCrystalModifiers(loadedCrystalMode, out float mult, out _);
+                int pct = Mathf.RoundToInt(Mathf.Lerp(0.25f, 1.0f, Mathf.Clamp01(LoadedCrystalCount / CrystalCapacity)) * mult * 100f);
+                return "TM_AetherSuppressor_InspectCrystalActive".Translate(
+                    CompManaCrucible.GetFuelModeLabel(loadedCrystalMode),
+                    Mathf.RoundToInt(LoadedCrystalCount),
+                    Mathf.RoundToInt(CrystalCapacity),
+                    pct,
+                    EffectiveRadius.ToString("F1"),
+                    lastHarvestedPerStep.ToString("F2"));
+            }
             return "TM_AetherSuppressor_InspectActive".Translate(Props.suppressRadius.ToString("F1"), lastHarvestedPerStep.ToString("F2"));
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref loadedCrystalMode, "TM_suppLoadedCrystal", AetherCrucibleFuelMode.Void);
+            Scribe_Values.Look(ref desiredCrystalMode, "TM_suppDesiredCrystal", AetherCrucibleFuelMode.Void);
+        }
+    }
+
+    public class CompProperties_AetherTrap : CompProperties
+    {
+        public float trapRadius = 7.9f;
+        public float windRetentionFactor = 0.85f;
+        public float pullStrengthPerStep = 0.08f;
+        public float targetDensityCap = 1.65f;
+
+        public CompProperties_AetherTrap()
+        {
+            compClass = typeof(CompAetherTrap);
+        }
+    }
+
+    public sealed class CompAetherTrap : ThingComp
+    {
+        private CompPowerTrader powerComp;
+        private CompRefuelable refuelComp;
+        private float lastPulledPerStep;
+        private float lastHeldDensityAvg;
+
+        public CompProperties_AetherTrap Props => (CompProperties_AetherTrap)props;
+        public float LastPulledPerStep => lastPulledPerStep;
+        public float LastHeldDensityAvg => lastHeldDensityAvg;
+
+        public bool IsPoweredAndEnabled =>
+            AetherFlowToggleUtility.IsEnabled
+            && parent != null
+            && parent.Spawned
+            && !parent.IsBrokenDown()
+            && FlickUtility.WantsToBeOn(parent)
+            && (powerComp == null || powerComp.PowerOn);
+
+        public bool IsActive =>
+            IsPoweredAndEnabled
+            && (refuelComp == null || refuelComp.HasFuel);
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            powerComp = parent.GetComp<CompPowerTrader>();
+            refuelComp = parent.GetComp<CompRefuelable>();
+        }
+
+        public void TickFluidStep(MapComponent_AetherFlow comp, ViscousAetherSolver solver)
+        {
+            lastPulledPerStep = 0f;
+            lastHeldDensityAvg = 0f;
+            if (!IsActive || solver == null || parent == null) return;
+
+            IntVec3 center = parent.Position;
+            float radius = Mathf.Max(1f, Props.trapRadius);
+            float outerRadius = radius + 2.0f;
+            int rOuter = Mathf.CeilToInt(outerRadius);
+            float rSq = radius * radius;
+            float outerSq = outerRadius * outerRadius;
+            float retention = Mathf.Clamp01(Props.windRetentionFactor);
+
+            float densitySum = 0f;
+            int interiorCount = 0;
+            float totalPulled = 0f;
+
+            // Pass 1: Dampen outward velocity inside the trap radius (reverse shield holding ambient mana in place)
+            //         and subtly pull rim cells inward toward the anchor core.
+            for (int dz = -rOuter; dz <= rOuter; dz++)
+            {
+                for (int dx = -rOuter; dx <= rOuter; dx++)
+                {
+                    float distSq = dx * dx + dz * dz;
+                    if (distSq > outerSq) continue;
+
+                    int cx = center.x + dx;
+                    int cz = center.z + dz;
+                    if (!solver.InBounds(cx, cz)) continue;
+                    int idx = solver.CellToIndex(cx, cz);
+                    if (solver.Permeability[idx] <= 0.02f) continue;
+
+                    float dist = Mathf.Sqrt(distSq);
+                    if (distSq <= rSq)
+                    {
+                        float vx = solver.ReadVelX[idx];
+                        float vz = solver.ReadVelZ[idx];
+                        // Stronger wind damping along the containment boundary so mana settles inside.
+                        float edgeWeight = Mathf.Lerp(0.55f, 1.0f, dist / radius);
+                        float damp = retention * edgeWeight;
+                        solver.AddVelocityImmediate(idx, -vx * damp, -vz * damp);
+
+                        densitySum += solver.ReadDensity[idx];
+                        interiorCount++;
+                    }
+                    else if (Props.pullStrengthPerStep > 0f && dist > 0.1f)
+                    {
+                        // Outer capture band: draw passing Aether slightly inward into the matching rim cell inside.
+                        float dirX = -dx / dist;
+                        float dirZ = -dz / dist;
+                        solver.AddVelocityImmediate(idx, dirX * 0.18f, dirZ * 0.18f);
+
+                        float outRho = solver.ReadDensity[idx];
+                        if (outRho <= 0.05f) continue;
+
+                        int inX = Mathf.RoundToInt(center.x + dx * ((radius - 1.0f) / dist));
+                        int inZ = Mathf.RoundToInt(center.z + dz * ((radius - 1.0f) / dist));
+                        if (!solver.InBounds(inX, inZ)) continue;
+                        int inIdx = solver.CellToIndex(inX, inZ);
+                        if (solver.Permeability[inIdx] <= 0.02f) continue;
+
+                        float inRho = solver.ReadDensity[inIdx];
+                        float room = Props.targetDensityCap - inRho;
+                        if (room <= 0.005f) continue;
+
+                        float pull = Mathf.Min(Props.pullStrengthPerStep, Mathf.Min(room, outRho * 0.35f));
+                        if (pull > 0.0001f)
+                        {
+                            float taken = solver.ConsumeDensityImmediate(idx, pull);
+                            if (taken > 0f)
+                            {
+                                solver.AddDensityImmediate(inIdx, taken);
+                                totalPulled += taken;
+                            }
+                        }
+                    }
+                }
+            }
+
+            lastPulledPerStep = totalPulled;
+            lastHeldDensityAvg = interiorCount > 0 ? densitySum / interiorCount : 0f;
+        }
+
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map == null) return;
+            GenDraw.DrawRadiusRing(parent.Position, Props.trapRadius, new Color(0.32f, 0.90f, 0.96f));
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (!IsPoweredAndEnabled)
+                return "TM_AetherTrap_InspectOffline".TranslateSimple();
+            if (refuelComp != null && !refuelComp.HasFuel)
+                return "TM_AetherTrap_InspectNoFuel".TranslateSimple();
+            return "TM_AetherTrap_InspectActive".Translate(
+                Props.trapRadius.ToString("F1"),
+                Mathf.RoundToInt(lastHeldDensityAvg * 100f),
+                Mathf.RoundToInt(Props.windRetentionFactor * 100f));
         }
     }
 

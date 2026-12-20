@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritBlink.reportString>ruh konağı aracılığıyla ışınlanıyor.</TM_SpiritBlink.reportString>
+  <TM_SpiritBlink_I.reportString>ruh konağı aracılığıyla ışınlanıyor.</TM_SpiritBlink_I.reportString>
+  <TM_SpiritBlink_II.reportString>ruh konağı aracılığıyla ışınlanıyor.</TM_SpiritBlink_II.reportString>
+  <TM_SpiritBlink_III.reportString>ruh konağı aracılığıyla ışınlanıyor.</TM_SpiritBlink_III.reportString>
+  <TM_SpiritSummon.reportString>ruh konağı aracılığıyla bir hedef çağırıyor.</TM_SpiritSummon.reportString>
+  <TM_SpiritSummon_I.reportString>ruh konağı aracılığıyla bir hedef çağırıyor.</TM_SpiritSummon_I.reportString>
+  <TM_SpiritSummon_II.reportString>ruh konağı aracılığıyla bir hedef çağırıyor.</TM_SpiritSummon_II.reportString>
+  <TM_SpiritSummon_III.reportString>ruh konağı aracılığıyla bir hedef çağırıyor.</TM_SpiritSummon_III.reportString>
+  <TM_SpiritMagicMissile.reportString>ruh konağı aracılığıyla büyü okları atıyor.</TM_SpiritMagicMissile.reportString>
+  <TM_SpiritMagicMissile_I.reportString>ruh konağı aracılığıyla büyü okları atıyor.</TM_SpiritMagicMissile_I.reportString>
+  <TM_SpiritMagicMissile_II.reportString>ruh konağı aracılığıyla büyü okları atıyor.</TM_SpiritMagicMissile_II.reportString>
+  <TM_SpiritMagicMissile_III.reportString>ruh konağı aracılığıyla büyü okları atıyor.</TM_SpiritMagicMissile_III.reportString>
+  <TM_SpiritTeleport.reportString>ruh konağı aracılığıyla taşıma geçidi açıyor.</TM_SpiritTeleport.reportString>
+  <TM_SpiritFoldReality.reportString>ruh konağı aracılığıyla gerçekliği büküyor.</TM_SpiritFoldReality.reportString>
+</LanguageData>

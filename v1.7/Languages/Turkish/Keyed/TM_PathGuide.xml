@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PathGuide>Sınıf rehberi</TM_PathGuide>
+  <TM_PathGuideStartTitle>Bir yola başlamak</TM_PathGuideStartTitle>
+  <TM_PathGuideStart>Yetenekli bir kolonist seç, Büyücü ol seçeneğine tıkla ve onayla. Büyü Kitabında iki temel büyü seç. Büyücüyü seç ve bir temel kitaba sağ tıklayarak disiplinini çalış. Fiziksel bir dahi ise bir savaş el kitabından dövüş eğitimini seçebilir.</TM_PathGuideStart>
+  <TM_PathGuideTomeTitle>Usta kitabı kullanmak</TM_PathGuideTomeTitle>
+  <TM_PathGuideTomes>Bir büyücü, kitabın disiplininde Kıdemli aşamasına ulaşmalı ve ustalık sınavını tamamlamalıdır. O büyücüyü seç ve kitaba sağ tıklayarak çalış. Okumayı tamamlamak bir kopyayı tüketir ve Usta aşamasını kazandırır. İkinci bir kopya aynı disiplini tekrar ilerletemez. Gezginler, keşif gezilerinden sonra herhangi bir disiplinin usta kitabını çalışabilir.</TM_PathGuideTomes>
+  <TM_PathGuideOldTitle>Mevcut kayıtlar ve sınıflar</TM_PathGuideOldTitle>
+  <TM_PathGuideOld>Mevcut sınıfını koru. Yeni sınıf ilerleyişi etkinken bir kaydı yüklemek, desteklenen sınıfları içe aktarır ve başlangıç aşamasını belirlemek için kayıtlı yeteneklerini kullanır. Öğrenilen yetenekler ve kademeleri piyonda kalır. Diğer sınıflar klasik kurallarıyla devam eder. Ateş ve buz büyücüsü her iki nihai yeteneği de kazandıysa, yükselmiş disiplini Büyü Kitabından seç.</TM_PathGuideOld>
+  <TM_PathGuideBook>Kitap: {0}</TM_PathGuideBook>
+  <TM_PathGuideDone>✓ {0} · tamamlandı</TM_PathGuideDone>
+  <TM_PathGuideCurrent>▶ {0} · mevcut aşama</TM_PathGuideCurrent>
+  <TM_PathGuideLater>○ {0} · ileride</TM_PathGuideLater>
+  <TM_PathGuideNext>Sonraki adımların</TM_PathGuideNext>
+  <TM_PathGuideStudy>{0} çalış</TM_PathGuideStudy>
+  <TM_PathGuideRelief>Yardım talimini başlat</TM_PathGuideRelief>
+  <TM_PathGuideCover>Bir müttefike siper ol</TM_PathGuideCover>
+  <TM_PathGuideHold>Düzeni koruma talimi yap</TM_PathGuideHold>
+  <TM_PathGuideEvac>Tahliye talimini başlat</TM_PathGuideEvac>
+  <TM_PathGuideCircle>Son Çember'i kullan</TM_PathGuideCircle>
+</LanguageData>

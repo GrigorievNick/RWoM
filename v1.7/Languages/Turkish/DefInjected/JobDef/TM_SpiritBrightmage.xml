@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritSunfire.reportString>ruh konağı aracılığıyla güneş ateşi indiriyor.</TM_SpiritSunfire.reportString>
+  <TM_SpiritSunfire_I.reportString>ruh konağı aracılığıyla güneş ateşi indiriyor.</TM_SpiritSunfire_I.reportString>
+  <TM_SpiritSunfire_II.reportString>ruh konağı aracılığıyla güneş ateşi indiriyor.</TM_SpiritSunfire_II.reportString>
+  <TM_SpiritSunfire_III.reportString>ruh konağı aracılığıyla güneş ateşi indiriyor.</TM_SpiritSunfire_III.reportString>
+  <TM_SpiritLightBurst.reportString>ruh konağı aracılığıyla ışık patlaması yapıyor.</TM_SpiritLightBurst.reportString>
+  <TM_SpiritLightLance.reportString>ruh konağı aracılığıyla ışık mızrağı atıyor.</TM_SpiritLightLance.reportString>
+  <TM_SpiritRefraction.reportString>ruh konağı aracılığıyla kırılma büyüsü yapıyor.</TM_SpiritRefraction.reportString>
+  <TM_SpiritLightSkip.reportString>ruh konağı aracılığıyla ışıkla seyahat ediyor.</TM_SpiritLightSkip.reportString>
+  <TM_SpiritLightSkipMass.reportString>ruh konağı aracılığıyla bir grubu ışıkla taşıyor.</TM_SpiritLightSkipMass.reportString>
+  <TM_SpiritLightSkipGlobal.reportString>ışık yolculuğu için dünya hedefi seçiyor.</TM_SpiritLightSkipGlobal.reportString>
+  <TM_SpiritSoL_CreateLight.reportString>bir ışık ruhunu yönlendiriyor.</TM_SpiritSoL_CreateLight.reportString>
+  <TM_SpiritSoL_Equalize.reportString>bir ışık ruhuyla ışık paylaşıyor.</TM_SpiritSoL_Equalize.reportString>
+  <TM_SpiritSpiritOfLight.reportString>konak aracılığıyla bir ışık ruhu çağırıyor.</TM_SpiritSpiritOfLight.reportString>
+</LanguageData>

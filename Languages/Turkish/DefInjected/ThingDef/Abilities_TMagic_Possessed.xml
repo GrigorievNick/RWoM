@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_SpiritPossession.label>ele geçirme</Projectile_SpiritPossession.label>
+  <Projectile_DistortSpirit.label>ruhu bozma</Projectile_DistortSpirit.label>
+  <Projectile_SummonSpiritAnimals.label>ruh hayvanlarını çağırma</Projectile_SummonSpiritAnimals.label>
+  <Projectile_SpiritStorm.label>ruh fırtınası</Projectile_SpiritStorm.label>
+  <FlyingObject_SpiritStorm.label>ruh fırtınası</FlyingObject_SpiritStorm.label>
+</LanguageData>

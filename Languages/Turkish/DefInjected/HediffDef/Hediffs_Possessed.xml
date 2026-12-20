@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritPossessorHD.label>ruh</TM_SpiritPossessorHD.label>
+  <TM_SpiritPossessorHD.description>Bu piyon, fiziksel dünyayla sıradan yollarla etkileşime giremeyen bir ruhtur. Ruhlar fiziksel olarak yaralanamaz ancak formları hasar görürse ruh güçlerini kaybederler.</TM_SpiritPossessorHD.description>
+  <TM_SpiritPossessorHD.stages.0.label>I</TM_SpiritPossessorHD.stages.0.label>
+  <TM_SpiritPossessorHD.stages.1.label>II</TM_SpiritPossessorHD.stages.1.label>
+  <TM_SpiritPossessorHD.stages.2.label>III</TM_SpiritPossessorHD.stages.2.label>
+  <TM_SpiritPossessorHD.stages.3.label>IV</TM_SpiritPossessorHD.stages.3.label>
+  <TM_SpiritPossessionHD.label>ruh ele geçirmesi</TM_SpiritPossessionHD.label>
+  <TM_SpiritPossessionHD.description>Bir ruh tarafından ele geçirilmiş.</TM_SpiritPossessionHD.description>
+  <TM_SpiritPossessionHD.stages.0.label>çarpık</TM_SpiritPossessionHD.stages.0.label>
+  <TM_SpiritPossessionHD.stages.1.label>çelişkili</TM_SpiritPossessionHD.stages.1.label>
+  <TM_SpiritPossessionHD.stages.2.label>dengesiz</TM_SpiritPossessionHD.stages.2.label>
+  <TM_SpiritPossessionHD.stages.3.label>kararlı</TM_SpiritPossessionHD.stages.3.label>
+  <TM_SpiritPossessionHD.stages.4.label>uyumlu</TM_SpiritPossessionHD.stages.4.label>
+  <TM_SpiritPossessionHD.stages.5.label>ahenkli</TM_SpiritPossessionHD.stages.5.label>
+  <TM_SpiritDrainHD.label>ruh tükenmesi</TM_SpiritDrainHD.label>
+  <TM_SpiritDrainHD.description>Bu piyonun ruhu tükenmiş durumda ve geleceği karanlık görünüyor.</TM_SpiritDrainHD.description>
+  <TM_SpiritDrainHD.stages.0.label>toparlanma</TM_SpiritDrainHD.stages.0.label>
+  <TM_SpiritDrainHD.stages.1.label>hafif</TM_SpiritDrainHD.stages.1.label>
+  <TM_SpiritDrainHD.stages.2.label>düşük</TM_SpiritDrainHD.stages.2.label>
+  <TM_SpiritDrainHD.stages.3.label>orta</TM_SpiritDrainHD.stages.3.label>
+  <TM_SpiritDrainHD.stages.4.label>ciddi</TM_SpiritDrainHD.stages.4.label>
+  <TM_SpiritDrainHD.stages.5.label>ölümcül</TM_SpiritDrainHD.stages.5.label>
+  <TM_SpiritDistortionHD.label>ruh bozulması</TM_SpiritDistortionHD.label>
+  <TM_SpiritDistortionHD.description>Bu piyonun ruhu bozulmuş ve bedende kalmakta zorlanıyor. Daha savunmasız hale gelir ancak daha fazla hasar verir.</TM_SpiritDistortionHD.description>
+  <TM_SpiritDistortionHD.stages.0.label />
+</LanguageData>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MinionR.label>hizmetkâr</TM_MinionR.label>
+  <TM_MinionR.description>Hizmetkârlar, sefil bir cep boyutundan gelen kötücül, tembel ve korkak yaratıklardır. Devasa bir gözü, kısa kolları ve iğrenç bir sırıtışı olan süzülen et topaklarıdırlar. Savaşta güvenilmezdirler ve savaşmaktansa kaçmayı tercih ederler. Taşıma ve temizlik gibi basit işlere yeterler, ancak düzen anlayışları oldukça görecelidir. Eğitimli bir büyücü bir hizmetkârı çağırıp arada bir «şeytani patronlarından» nefes almasını sağlayarak ev işlerinde biraz yardım etmeye zorlayabilir. Görev sıkıcı veya fazla zor görünürse anında kendi boyutuna sıvışır.</TM_MinionR.description>
+  <TM_MinionR.tools.0.label>boynuzlar</TM_MinionR.tools.0.label>
+  <TM_MinionR.tools.1.label>ısırık</TM_MinionR.tools.1.label>
+  <TM_MinionR_Leather.label>hizmetkâr derisi</TM_MinionR_Leather.label>
+  <TM_MinionR_Leather.description>hizmetkâr derisi</TM_MinionR_Leather.description>
+  <TM_MinionR_Leather.stuffProps.stuffAdjective>hizmetkâr derisi</TM_MinionR_Leather.stuffProps.stuffAdjective>
+  <TM_MinionR_Meat.label>gizemli et</TM_MinionR_Meat.label>
+  <TM_MinionR_Meat.description>gizemli et</TM_MinionR_Meat.description>
+  <TM_MinionR_Corpse.label>hizmetkâr cesedi</TM_MinionR_Corpse.label>
+  <TM_MinionR_Corpse.description>hizmetkâr cesedi</TM_MinionR_Corpse.description>
+  <TM_GreaterMinionR.label>büyük hizmetkâr</TM_GreaterMinionR.label>
+  <TM_GreaterMinionR.description>Büyük hizmetkârlar cep boyutundan gelen aynı kötücül, tembel ve korkak yaratıklardır, sadece daha büyük ve daha küstahtırlar. Devasa bir gözü, kısa kolları, sırıtışı ve birkaç boynuzu olan süzülen et topakları gibi görünürler. Savaşta güvenilmezdirler ve işte aylaklık etmeye eğilimlidirler. Basit taşıma ve temizlik işlerine yeterler, ancak ilk fırsatta kaytarır veya kendi boyutlarına geri kaybolurlar. Bu tür bir hizmetkâr, kötü huyuna katlanmaya hazır eğitimli bir büyücü tarafından çağrılabilir.</TM_GreaterMinionR.description>
+  <TM_GreaterMinionR.tools.0.label>boynuzlar</TM_GreaterMinionR.tools.0.label>
+  <TM_GreaterMinionR.tools.1.label>ısırık</TM_GreaterMinionR.tools.1.label>
+  <TM_GreaterMinionR_Leather.label>büyük hizmetkâr postu</TM_GreaterMinionR_Leather.label>
+  <TM_GreaterMinionR_Leather.description>büyük hizmetkâr postu</TM_GreaterMinionR_Leather.description>
+  <TM_GreaterMinionR_Leather.stuffProps.stuffAdjective>büyük hizmetkâr postundan</TM_GreaterMinionR_Leather.stuffProps.stuffAdjective>
+  <TM_GreaterMinionR_Meat.label>gizemli et</TM_GreaterMinionR_Meat.label>
+  <TM_GreaterMinionR_Meat.description>gizemli et</TM_GreaterMinionR_Meat.description>
+  <TM_GreaterMinionR_Corpse.label>büyük hizmetkâr cesedi</TM_GreaterMinionR_Corpse.label>
+  <TM_GreaterMinionR_Corpse.description>büyük hizmetkâr cesedi</TM_GreaterMinionR_Corpse.description>
+  <TM_MinionR.race.meatLabel>gizemli et</TM_MinionR.race.meatLabel>
+  <TM_MinionR.meatLabel>gizemli et</TM_MinionR.meatLabel>
+  <TM_GreaterMinionR.race.meatLabel>gizemli et</TM_GreaterMinionR.race.meatLabel>
+  <TM_GreaterMinionR.meatLabel>gizemli et</TM_GreaterMinionR.meatLabel>
+  <TM_Base_Minion.race.meatLabel>gizemli et</TM_Base_Minion.race.meatLabel>
+  <TM_Base_Minion.meatLabel>gizemli et</TM_Base_Minion.meatLabel>
+  <TM_InvisMinionR.label>kudretli hizmetkâr</TM_InvisMinionR.label>
+  <TM_InvisMinionR.description>Hizmetkâr, sefil bir boyuttan gelen yaramaz, tembel ve zalim, korkak bir yaratıktır. Bir çift gözü, kısa kolları, sırıtışı ve boynuzları olan süzülen etli bir topa benzer. Böyle bir yaratığın faydası şüphelidir: biraz dövüşebilir ve basit işler yapabilir, ancak tembellik etmeyi tercih eder ve işler fazla tehlikeli veya sıkıcı olur olmaz kaçar. Eğitimli bir büyücü, arada bir «iblisimsi patronlarından» soluk almasını sağlarsa bir hizmetkârı görece kolayca çağırıp ev işlerinde yardım etmeye zorlayabilir.</TM_InvisMinionR.description>
+  <TM_InvisMinionR.tools.0.label>boynuzlar</TM_InvisMinionR.tools.0.label>
+  <TM_InvisMinionR.tools.1.label>ısırık</TM_InvisMinionR.tools.1.label>
+  <TM_InvisMinionR_Leather.label>kudretli hizmetkâr postu</TM_InvisMinionR_Leather.label>
+  <TM_InvisMinionR_Leather.description>kudretli hizmetkâr postu</TM_InvisMinionR_Leather.description>
+  <TM_InvisMinionR_Leather.stuffProps.stuffAdjective>kudretli hizmetkâr postundan</TM_InvisMinionR_Leather.stuffProps.stuffAdjective>
+  <TM_InvisMinionR_Meat.label>gizemli et</TM_InvisMinionR_Meat.label>
+  <TM_InvisMinionR_Meat.description>gizemli et</TM_InvisMinionR_Meat.description>
+  <TM_InvisMinionR_Corpse.label>kudretli hizmetkâr cesedi</TM_InvisMinionR_Corpse.label>
+  <TM_InvisMinionR_Corpse.description>kudretli hizmetkâr cesedi</TM_InvisMinionR_Corpse.description>
+</LanguageData>

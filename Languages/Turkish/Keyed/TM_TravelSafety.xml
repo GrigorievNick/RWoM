@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TravelSafety_Warning>{0} hedef noktada zarar görebilir: {1}. Bu harekete devam edilsin mi?</TM_TravelSafety_Warning>
+  <TM_TravelSafety_Vacuum>vakum</TM_TravelSafety_Vacuum>
+  <TM_TravelSafety_Cold>tehlikeli soğuk</TM_TravelSafety_Cold>
+  <TM_TravelSafety_Heat>tehlikeli sıcaklık</TM_TravelSafety_Heat>
+  <TM_TravelSafety_ShellExpiring>Eter Kalkanı yakında sona erecek</TM_TravelSafety_ShellExpiring>
+  <TM_TravelSafety_Changed>Hedef nokta artık güvenli değil. Riski onaylamak için yeni bir hareket emri verin.</TM_TravelSafety_Changed>
+  <TM_BladePassageRefused>{0} bu hedefte Kılıç Geçidi kullanamaz: açık bir düz atılım yolu yok.</TM_BladePassageRefused>
+  <TM_BladePassage_NeedTargetPawn>{0} boş zeminde Kılıç Geçidi kullanamaz: atılıp vurmak için doğrudan ayakta duran düşman bir piyona tıklayın.</TM_BladePassage_NeedTargetPawn>
+  <TM_BladePassage_TargetDowned>{0} {1} üzerinde Kılıç Geçidi kullanamaz: hedef zaten yere düştü.</TM_BladePassage_TargetDowned>
+  <TM_BladePassage_TargetNotHostile>{0} {1} üzerinde Kılıç Geçidi kullanamaz: hedef aktif olarak düşman olmalıdır.</TM_BladePassage_TargetNotHostile>
+  <TM_BladePassage_TooClose>{0} {1} üzerinde Kılıç Geçidi kullanamaz: zaten yakın dövüş menzilinde (atılım için en az 1 kare boşluk gerekir).</TM_BladePassage_TooClose>
+  <TM_BladePassage_ClosedDoor>{0} {1} üzerinde Kılıç Geçidi kullanamaz: kapalı bir kapı düz atılım hattını engelliyor.</TM_BladePassage_ClosedDoor>
+  <TM_BladePassage_PathBlockedObstacle>{0} {1} üzerinde Kılıç Geçidi kullanamaz: düz atılım hattı bir duvar veya geçilmez arazi tarafından engelleniyor.</TM_BladePassage_PathBlockedObstacle>
+  <TM_BladePassage_PathBlockedPawn>{0} {1} üzerinde Kılıç Geçidi kullanamaz: düz atılım hattında {2} duruyor.</TM_BladePassage_PathBlockedPawn>
+  <TM_BladePassage_LandingBlockedThing>{0} {1} üzerinde Kılıç Geçidi kullanamaz: hedefin önündeki iniş karesi {2} tarafından engelleniyor — açık bir açı deneyin.</TM_BladePassage_LandingBlockedThing>
+  <TM_BladePassage_LandingBlocked>{0} {1} üzerinde Kılıç Geçidi kullanamaz: hedefin doğrudan önünde üzerinde durulabilir iniş karesi yok.</TM_BladePassage_LandingBlocked>
+  <TM_CommanderNoTakers>Hiçbir kolonist {0} emrini almadı: işaretlenen noktanın 6 kare yakınındaki çalışan kolonistler emri kabul eder (Sosyal beceri diğer emirler için olasılığı artırır).</TM_CommanderNoTakers>
+</LanguageData>

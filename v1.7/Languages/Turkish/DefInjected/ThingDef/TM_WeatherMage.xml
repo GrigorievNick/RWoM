@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Torn_BookOfWeather.label>Yırtık Parşömen: Hava Büyücüsü</Torn_BookOfWeather.label>
+  <Torn_BookOfWeather.description>Henüz uzmanlık seçmemiş bir büyücüye ilk iki hava büyüsünü öğretir.</Torn_BookOfWeather.description>
+  <BookOfWeather.label>Büyü Kitabı: Hava Büyücüsü</BookOfWeather.label>
+  <BookOfWeather.description>Çırak sınaması tamamlandıktan sonra iki büyülü hava cephesini öğretir.</BookOfWeather.description>
+  <TM_MasterTomeWeather.label>Ustalık Kitabı: Hava Büyücüsü</TM_MasterTomeWeather.label>
+  <TM_MasterTomeWeather.description>Her iki büyülü cephede ustalaştıktan sonra yağış dağıtmayı ve kutup ışığını öğretir. Okumak kitabı tüketir. Yükselmiş bir Hava Büyücüsü böyle bir kitap yazabilir.</TM_MasterTomeWeather.description>
+</LanguageData>

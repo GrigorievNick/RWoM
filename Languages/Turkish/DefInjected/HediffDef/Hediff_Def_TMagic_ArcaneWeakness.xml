@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneWeakness.label>arkana zayıflık</TM_ArcaneWeakness.label>
+  <TM_ArcaneWeakness.description>Arkana zayıflık, uzun süreli büyülü aşırı zorlanmanın bir yan etkisidir. Bir büyücü bir oyun günü içinde güvenle 300 manaya kadar harcayabilir (eşik ve etkinleştirme mod ayarlarından yapılandırılabilir); günlük sınır aşıldığında arkana zayıflık giderek birikmeye başlar.</TM_ArcaneWeakness.description>
+  <TM_ArcaneWeakness.stages.0.label>zayıflamış</TM_ArcaneWeakness.stages.0.label>
+  <TM_ArcaneWeakness.stages.1.label>tükenmiş</TM_ArcaneWeakness.stages.1.label>
+  <TM_ArcaneWeakness.stages.2.label>ağır hasta</TM_ArcaneWeakness.stages.2.label>
+  <TM_ArcaneWeakness.stages.3.label>katatonik</TM_ArcaneWeakness.stages.3.label>
+  <TM_ArcaneWeakness.stages.4.label>klinik ölüm</TM_ArcaneWeakness.stages.4.label>
+  <TM_CursedHD.label>arkana lanet</TM_CursedHD.label>
+  <TM_CursedHD.description>Arkana lanet, lanetli bir özelliğin sonucudur. Etkilenen piyon sürekli olarak arkana zayıflıktan muzdariptir; bu zamanla şiddetlenerek kronik bir hastalığa dönüşebilir. Büyü, lanetin etkilerini kısmen hafifletebilir ancak acı devam eder ve hatta alışılmadık bir zihin berraklığı sağlar. Lanet yalnızca piyonun büyülü özelliği kaldırılarak bozulabilir.</TM_CursedHD.description>
+  <TM_CursedHD.stages.0.label>solgun</TM_CursedHD.stages.0.label>
+  <TM_CursedHD.stages.1.label>orta</TM_CursedHD.stages.1.label>
+  <TM_CursedHD.stages.2.label>yükselmiş</TM_CursedHD.stages.2.label>
+</LanguageData>

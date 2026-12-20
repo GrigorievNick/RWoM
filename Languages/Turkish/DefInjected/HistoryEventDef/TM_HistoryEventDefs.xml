@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_OffensiveMagic.label>saldırgan veya kaba büyü kullanımı</TM_OffensiveMagic.label>
+  <TM_KilledMage.label>bir büyücüyü öldürdü</TM_KilledMage.label>
+  <TM_KilledFighter.label>bir savaşçıyı öldürdü</TM_KilledFighter.label>
+  <TM_UsedMagic.label>büyü yeteneği kullandı</TM_UsedMagic.label>
+  <TM_UsedManeuver.label>savaş yeteneği kullandı</TM_UsedManeuver.label>
+  <TM_KilledHumanlike.label>birini öldürdü</TM_KilledHumanlike.label>
+  <TM_SeverMagicEvent.label>bir büyücünün büyüyle bağını kopardı</TM_SeverMagicEvent.label>
+  <TM_BestowMagicEvent.label>büyü lütfu bahşedildi</TM_BestowMagicEvent.label>
+  <TM_BestowClassEvent.label>ilhamla büyü sınıfı kazandı</TM_BestowClassEvent.label>
+</LanguageData>

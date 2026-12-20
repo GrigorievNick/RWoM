@@ -1243,7 +1243,11 @@ namespace TorannMagic.ColonyAtlas
                     postfix: new HarmonyMethod(typeof(ColonyAtlasEconomyPatches), nameof(ColonyAtlasEconomyPatches.ResearchDescription_Postfix)));
             }
 
-            MethodInfo doGenerate = AccessTools.Method(typeof(RewardsGenerator), "DoGenerate", new[] { typeof(RewardsGeneratorParams) });
+            // RimWorld 1.7 signature is DoGenerate(RewardsGeneratorParams, out float); keep fallback
+            // to the 1-arg signature so both 1.6/1.7 and unit fixtures stay patched cleanly.
+            MethodInfo doGenerate = AccessTools.Method(typeof(RewardsGenerator), "DoGenerate", new[] { typeof(RewardsGeneratorParams), typeof(float).MakeByRefType() })
+                ?? AccessTools.Method(typeof(RewardsGenerator), "DoGenerate", new[] { typeof(RewardsGeneratorParams) })
+                ?? AccessTools.Method(typeof(RewardsGenerator), "Generate", new[] { typeof(RewardsGeneratorParams) });
             if (doGenerate != null)
             {
                 harmony.Patch(doGenerate,
@@ -1373,17 +1377,28 @@ namespace TorannMagic.ColonyAtlas
                 }
             }
 
-            if (!anyHasFragment && firstItemReward != null && fragDef != null)
+            if (!anyHasFragment && fragDef != null)
             {
                 int count = ComputeQuestAxiomFragmentCount(parms.rewardValue);
-                if (count > 0)
+                if (count > 0 && (firstItemReward != null || parms.rewardValue > 0f))
                 {
                     Thing stack = Verse.Current.Game?.uniqueIDsManager != null
                         ? ThingMaker.MakeThing(fragDef)
                         : (Thing)Activator.CreateInstance(fragDef.thingClass ?? typeof(ThingWithComps));
                     stack.def = fragDef;
                     stack.stackCount = Mathf.Min(count, fragDef.stackLimit > 0 ? fragDef.stackLimit : count);
-                    firstItemReward.items.Add(stack);
+                    if (firstItemReward != null)
+                    {
+                        firstItemReward.items.Add(stack);
+                    }
+                    else
+                    {
+                        // Vanilla quests that only offer Goodwill, Honor, or pawns have no Reward_Items;
+                        // create one so Atlas Axiom Fragments reliably appear in vanilla quest offers too.
+                        var extraReward = new Reward_Items();
+                        extraReward.items = new List<Thing> { stack };
+                        __result.Add(extraReward);
+                    }
                 }
             }
         }

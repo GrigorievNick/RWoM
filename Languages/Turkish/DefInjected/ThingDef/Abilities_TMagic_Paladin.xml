@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Paladin_Heal.label>İyileştir</TM_Paladin_Heal.label>
+  <TM_Paladin_Shield.label>Kalkan</TM_Paladin_Shield.label>
+  <FlyingObject_ValiantCharge.label>uçan nesne</FlyingObject_ValiantCharge.label>
+  <Projectile_ValiantCharge.label>Kasırga</Projectile_ValiantCharge.label>
+  <TM_Paladin_Overwhelm.label>Ezici darbe</TM_Paladin_Overwhelm.label>
+  <Projectile_HolyWrath.label>kutsal gazap</Projectile_HolyWrath.label>
+</LanguageData>

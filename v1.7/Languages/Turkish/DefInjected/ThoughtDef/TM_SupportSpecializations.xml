@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BardRestBalladTD.stages.0.label>yatıştırıcı balad</TM_BardRestBalladTD.stages.0.label>
+  <TM_BardRestBalladTD.stages.0.description>Bu yumuşak melodi sanki omuzlarımdaki yorgunluğu yıkayıp götürdü.</TM_BardRestBalladTD.stages.0.description>
+  <TM_BardCaptiveSongTD.stages.0.label>teselli müziği</TM_BardCaptiveSongTD.stages.0.label>
+  <TM_BardCaptiveSongTD.stages.0.description>Esarette bile bana evi ve insanlığı hatırlatan bir melodi çalındı.</TM_BardCaptiveSongTD.stages.0.description>
+  <TM_PriestReliefTD.stages.0.label>merhamet duası</TM_PriestReliefTD.stages.0.label>
+  <TM_PriestReliefTD.stages.0.description>Sıcak ışık mide bulantısını dindirdi ve rahat nefes almama yardımcı oldu.</TM_PriestReliefTD.stages.0.description>
+  <TM_EmpathSoothingTD.stages.0.label>empatik yatışma</TM_EmpathSoothingTD.stages.0.label>
+  <TM_EmpathSoothingTD.stages.0.description>Biri zihnimdeki fırtınanın içinden yürüyüp kendime dönmeme yardım etti.</TM_EmpathSoothingTD.stages.0.description>
+  <TM_EmpathBurdenLiftedTD.stages.0.label>paylaşılan acı</TM_EmpathBurdenLiftedTD.stages.0.label>
+  <TM_EmpathBurdenLiftedTD.stages.0.description>Empat, katlanılmaz göründüğünde acımı taşımama yardım etti.</TM_EmpathBurdenLiftedTD.stages.0.description>
+  <TM_EmpathSharedBurdenTD.stages.0.label>kalbimde başkasının derdi</TM_EmpathSharedBurdenTD.stages.0.label>
+  <TM_EmpathSharedBurdenTD.stages.0.description>Diğerinin daha rahat nefes alması için başkasının acısından bir parça üstlendim.</TM_EmpathSharedBurdenTD.stages.0.description>
+  <TM_ApothecaryTeaTD.stages.0.label>sıcak bitkisel dem</TM_ApothecaryTeaTD.stages.0.label>
+  <TM_ApothecaryTeaTD.stages.0.description>Eczacının hoş kokulu bitki çayı beni içimden ısıttı.</TM_ApothecaryTeaTD.stages.0.description>
+</LanguageData>

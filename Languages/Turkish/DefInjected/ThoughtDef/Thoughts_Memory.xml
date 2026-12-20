@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- ah, the memories -->
+  <TM_TakingOrdersTD.stages.0.label>emir alıyor</TM_TakingOrdersTD.stages.0.label>
+  <TM_TakingOrdersTD.stages.0.description>Biri yine bana emir yağdırdı. Zamanla bu durum sinir bozucu olmaya başlıyor.</TM_TakingOrdersTD.stages.0.description>
+  <RangerSoldBondedPet.stages.0.label>Bağlı hayvanı sattı</RangerSoldBondedPet.stages.0.label>
+  <RangerSoldBondedPet.stages.0.description>Bağlı olduğum hayvanın köle olarak satılmasına izin verdim. Hayvanlar âlemi bunu bana uzun süre affetmeyecek. (Bu ruh hâli etkisi sürerken hayvanlarla bağ kurma devre dışıdır.)</RangerSoldBondedPet.stages.0.description>
+  <RangerPetDied.stages.0.label>Bağlı hayvan öldü</RangerPetDied.stages.0.label>
+  <RangerPetDied.stages.0.description>Sadık hayvan yoldaşım öldü. Kendimden bir parça kaybetmiş gibi hissediyorum.</RangerPetDied.stages.0.description>
+  <Polymorphed.stages.0.label>isteği dışında dönüştürüldü</Polymorphed.stages.0.label>
+  <Polymorphed.stages.0.description>Biçim değiştirme büyüsüne maruz kaldım ve bir hayvan bedeninde yaşamaya zorlandım. Bu insanlık dışı.</Polymorphed.stages.0.description>
+  <Polymorphed_Transhumanist.stages.0.label>biçim değiştirdi!</Polymorphed_Transhumanist.stages.0.label>
+  <Polymorphed_Transhumanist.stages.0.description>Vahşi bir hayvana dönüştürüldüm — ve bu harikaydı!</Polymorphed_Transhumanist.stages.0.description>
+  <WarlockEmpathy.stages.0.label>Duygudaşlık</WarlockEmpathy.stages.0.label>
+  <WarlockEmpathy.stages.0.description>Çevremdekilerin duygularını hissedebiliyorum.</WarlockEmpathy.stages.0.description>
+  <PsychicEmpathy.stages.0.label>Duygudaşlık</PsychicEmpathy.stages.0.label>
+  <PsychicEmpathy.stages.0.description>Neden bu kadar güçlü duygular hissettiğimi açıklayamıyorum.</PsychicEmpathy.stages.0.description>
+  <TM_MemoryWipe.stages.0.label>temiz bir sayfa</TM_MemoryWipe.stages.0.label>
+  <TM_MemoryWipe.stages.0.description>Son birkaç günü hatırlamıyorum. Belki de böylesi daha iyidir.</TM_MemoryWipe.stages.0.description>
+  <AteMysteryMeatDirect.stages.0.label>minyon eti yedi</AteMysteryMeatDirect.stages.0.label>
+  <AteMysteryMeatDirect.stages.0.description>Ölü bir minyondan alınmış iğrenç, gizemli bir et yedim. Çamur ve adını bile koyamadığım çürümüş pisliklerle karışıktı. O şey bir tırnak mıydı?!</AteMysteryMeatDirect.stages.0.description>
+  <AteMysteryMeatAsIngredient.stages.0.label>pişmiş minyon eti yedi</AteMysteryMeatAsIngredient.stages.0.label>
+  <AteMysteryMeatAsIngredient.stages.0.description>Minyon etiyle yapılmış bir yemek yedim. Hiçbir baharat gerçekten tiksindirici bir şey yediğim hissini bastıramadı.</AteMysteryMeatAsIngredient.stages.0.description>
+  <TM_PhantomLimb.stages.0.label>hayalet uzuv</TM_PhantomLimb.stages.0.label>
+  <TM_PhantomLimb.stages.0.description>Bu vücut parçaları gerçekten bana mı ait? Kendi bedenimde bir misafir gibi hissediyorum.</TM_PhantomLimb.stages.0.description>
+  <TM_PleasantDreamsTD.stages.0.label>güzel rüyalar</TM_PleasantDreamsTD.stages.0.label>
+  <TM_PleasantDreamsTD.stages.0.description>Rüyalarım beni mutlu eden anılar ve olaylarla dolu.</TM_PleasantDreamsTD.stages.0.description>
+  <TM_BrightDayTD.stages.0.label>aydınlık bir gün</TM_BrightDayTD.stages.0.label>
+  <TM_BrightDayTD.stages.0.description>Işık Ruhu günümü aydınlattı.</TM_BrightDayTD.stages.0.description>
+</LanguageData>

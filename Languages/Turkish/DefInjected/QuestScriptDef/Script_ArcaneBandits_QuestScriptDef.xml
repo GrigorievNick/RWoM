@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+    <li>questName-&gt;[asker_nameDef] adlı kişinin büyücü haydutları</li>
+    <li>questName-&gt;[enemyFaction_pawnsPlural] büyücü haydut kampı</li>
+    <li>questName-&gt;Büyücü haydut kampı</li>
+    <li>questName-&gt;Büyücü akıncı kampı</li>
+    <li>questName-&gt;Büyücü haydutları yok et</li>
+    <li>questName-&gt;Büyü eserlerini korumada [asker_nameDef] adlı kişiye yardım</li>
+  </TM_OpportunitySite_ArcaneBandits.questNameRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+    <li>questDescription-&gt;[asker_faction_name] lideri ([asker_faction_leaderTitle]) [asker_nameFull] bize bir mesaj gönderdi. Görünüşe göre [siteFaction_pawnsPlural] yakınlarda kamp kurmuş ve [asker_faction_name] halkı eserlerini teslim etmezse köye saldırmakla tehdit ediyor. Kamp [siteFaction_name] kontrolünde.
+\n[asker_nameDef] bizden bu aşağılık eşkıyaları ortadan kaldırmamızı — onları yok etmemizi veya kamplarından kovmamızı istiyor. [asker_label] şunu bildiriyor: [sitePart0_description].
+\nBaşarılı olursak [asker_label] bize eserlerin bir kısmını gönderecek; [allRewardsDescriptions]</li>
+  </TM_OpportunitySite_ArcaneBandits.questDescriptionRules.rulesStrings>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>Görev süresi doldu: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>Büyücü haydutlar [asker_faction_name] fraksiyonunun eserlerini başarıyla çaldı. [asker_label] hareketsizliğinizden memnun değil.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>Görev başarısız: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>Başarısız baskınınızın ardından büyücü haydutlar derhâl saldırdı ve birkaç eseri çaldı. [asker_label] sizden hayal kırıklığına uğradı.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>Ödül ulaştı</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>Büyücü haydutları yendiniz!
+
+[asker_faction_name] tarafından gönderilen ödül şimdiden teslim edildi.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.slateRef>
+</LanguageData>

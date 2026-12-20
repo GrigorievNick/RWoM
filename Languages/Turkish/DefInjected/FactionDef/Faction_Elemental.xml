@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SkeletalFaction.label>iskeletler</TM_SkeletalFaction.label>
+  <TM_SkeletalFaction.description>Büyü enerjisiyle diriltilmiş iskeletler ve ölümsüzler.</TM_SkeletalFaction.description>
+  <TM_SkeletalFaction.pawnsPlural>iskeletler</TM_SkeletalFaction.pawnsPlural>
+  <TM_SkeletalFaction.fixedName>iskeletler</TM_SkeletalFaction.fixedName>
+  <TM_ElementalFaction.label>elementaller</TM_ElementalFaction.label>
+  <TM_ElementalFaction.description>Kendi güç düzlemlerinden çağrılmış elemental ruhlar.</TM_ElementalFaction.description>
+  <TM_ElementalFaction.pawnsPlural>elementaller</TM_ElementalFaction.pawnsPlural>
+  <TM_ElementalFaction.fixedName>elementaller</TM_ElementalFaction.fixedName>
+  <TM_SummonedFaction.label>çağrılmış varlıklar</TM_SummonedFaction.label>
+  <TM_SummonedFaction.description>Arkana gücüyle diğer boyutlardan veya varoluş düzlemlerinden çağrılmış yaratıklar.</TM_SummonedFaction.description>
+  <TM_SummonedFaction.pawnsPlural>çağrılmışlar</TM_SummonedFaction.pawnsPlural>
+  <TM_SummonedFaction.fixedName>çağrılmış varlıklar</TM_SummonedFaction.fixedName>
+  <TM_SkeletalFaction.pawnSingular>iskelet</TM_SkeletalFaction.pawnSingular>
+  <TM_ElementalFaction.pawnSingular>elemental</TM_ElementalFaction.pawnSingular>
+  <TM_SummonedFaction.pawnSingular>çağrılmış</TM_SummonedFaction.pawnSingular>
+</LanguageData>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StoneGolem_RepairBlock.label>Parça onarımı</TM_StoneGolem_RepairBlock.label>
+  <TM_StoneGolem_RepairBlock.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_StoneGolem_RepairBlock.description>
+  <TM_StoneGolem_RepairBlock.jobString>golem parçası üretiliyor</TM_StoneGolem_RepairBlock.jobString>
+  <TM_StoneGolem_EnergyMax.label>enerji hücresi</TM_StoneGolem_EnergyMax.label>
+  <TM_StoneGolem_EnergyMax.description>Hücre başına azami enerjiyi 120 artıran bir enerji hücresi oluşturur.</TM_StoneGolem_EnergyMax.description>
+  <TM_StoneGolem_EnergyMax.jobString>enerji hücresi üretiliyor</TM_StoneGolem_EnergyMax.jobString>
+  <TM_StoneGolem_EnergyConverter.label>enerji dönüştürücü</TM_StoneGolem_EnergyConverter.label>
+  <TM_StoneGolem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %10 artırır.</TM_StoneGolem_EnergyConverter.description>
+  <TM_StoneGolem_EnergyConverter.jobString>enerji dönüştürücü kuruluyor</TM_StoneGolem_EnergyConverter.jobString>
+  <TM_StoneGolem_EnergyRegen.label>enerji jeneratörü</TM_StoneGolem_EnergyRegen.label>
+  <TM_StoneGolem_EnergyRegen.description>Golemin enerji yenilenme hızını saatte 4 artırır.</TM_StoneGolem_EnergyRegen.description>
+  <TM_StoneGolem_EnergyRegen.jobString>enerji jeneratörü üretiliyor</TM_StoneGolem_EnergyRegen.jobString>
+  <TM_StoneGolem_Armor.label>Sertleşme</TM_StoneGolem_Armor.label>
+  <TM_StoneGolem_Armor.description>Her yükseltme golem zırhını artırır:
+Künt hasar: +%4
+Kesici: +%11
+Sıcaklık: +%6</TM_StoneGolem_Armor.description>
+  <TM_StoneGolem_Armor.jobString>golem parçası üretiliyor</TM_StoneGolem_Armor.jobString>
+  <TM_StoneGolem_LifeStage.label>iskelet katmanı</TM_StoneGolem_LifeStage.label>
+  <TM_StoneGolem_LifeStage.description>Her seviyede [1,2,3] golem iskeletini iyileştirir ve güçlendirir:
+Hareket: +[10/20/30]%
+Sağlık: +[40/70/100]%</TM_StoneGolem_LifeStage.description>
+  <TM_StoneGolem_LifeStage.jobString>golem iskeleti iyileştiriliyor</TM_StoneGolem_LifeStage.jobString>
+  <TM_StoneGolem_Compactor.label>Sıkıştırıcı</TM_StoneGolem_Compactor.label>
+  <TM_StoneGolem_Compactor.description>Golemin boşluğunu taş parçalarını kullanılabilir tuğlalara ezebilen bir taş sıkıştırıcıyla donatın.</TM_StoneGolem_Compactor.description>
+  <TM_StoneGolem_Compactor.jobString>golem yükseltmesi üretiliyor</TM_StoneGolem_Compactor.jobString>
+  <TM_StoneGolem_SandstoneBricks.label>kumtaşı kır</TM_StoneGolem_SandstoneBricks.label>
+  <TM_StoneGolem_SandstoneBricks.description>Kullanılabilir bloklara ezilmeleri için golemin içine kumtaşı parçaları yerleştirir.</TM_StoneGolem_SandstoneBricks.description>
+  <TM_StoneGolem_SandstoneBricks.jobString>kumtaşı yükleniyor</TM_StoneGolem_SandstoneBricks.jobString>
+  <TM_StoneGolem_GraniteBricks.label>granit kır</TM_StoneGolem_GraniteBricks.label>
+  <TM_StoneGolem_GraniteBricks.description>Kullanılabilir bloklara ezilmeleri için golemin içine granit parçaları yerleştirir.</TM_StoneGolem_GraniteBricks.description>
+  <TM_StoneGolem_GraniteBricks.jobString>kumtaşı yükleniyor</TM_StoneGolem_GraniteBricks.jobString>
+  <TM_StoneGolem_LimestoneBricks.label>kireçtaşı kır</TM_StoneGolem_LimestoneBricks.label>
+  <TM_StoneGolem_LimestoneBricks.description>Kullanılabilir bloklara ezilmeleri için golemin içine kireçtaşı parçaları yerleştirir.</TM_StoneGolem_LimestoneBricks.description>
+  <TM_StoneGolem_LimestoneBricks.jobString>kireçtaşı yükleniyor</TM_StoneGolem_LimestoneBricks.jobString>
+  <TM_StoneGolem_SlateBricks.label>arduvaz kır</TM_StoneGolem_SlateBricks.label>
+  <TM_StoneGolem_SlateBricks.description>Kullanılabilir bloklara ezilmeleri için golemin içine arduvaz parçaları yerleştirir.</TM_StoneGolem_SlateBricks.description>
+  <TM_StoneGolem_SlateBricks.jobString>arduvaz yükleniyor</TM_StoneGolem_SlateBricks.jobString>
+  <TM_StoneGolem_MarbleBricks.label>mermer kır</TM_StoneGolem_MarbleBricks.label>
+  <TM_StoneGolem_MarbleBricks.description>Kullanılabilir bloklara ezilmeleri için golemin içine mermer parçaları yerleştirir.</TM_StoneGolem_MarbleBricks.description>
+  <TM_StoneGolem_MarbleBricks.jobString>mermer yükleniyor</TM_StoneGolem_MarbleBricks.jobString>
+</LanguageData>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Summon Minion Start-->
+	<TM_SummonMinion.label>Hizmetkâr Çağır</TM_SummonMinion.label>
+	<TM_SummonMinion.description>Günlük görevlerde yardımcı olmaları için hizmetkârlar çağırın.</TM_SummonMinion.description>
+	<TM_DismissMinion.label>Hizmetkârı Gönder</TM_DismissMinion.label>
+	<TM_DismissMinion.description>Çağrılmış bir hizmetkârı geri gönderir.</TM_DismissMinion.description>
+	<!-- Summon pylon Start-->
+	<TM_SummonPylon.label>Savunma Pilonu Çağır</TM_SummonPylon.label>
+	<TM_SummonPylon.description>Fiziksel bir konuma bağlı otomatik bir savunma kulesi oluşturmak için büyülü enerjiyi çağırıp tezahür ettirir. Kule, arkana akımını ham enerji patlamaları yayan bir odak noktasına yönlendirir. Kuleyi fiziksel dünyada tutan bağ dağıldığında, kule zararsızca büyülü enerjiye geri dönüşür. Kule yok edilirse bu olay çok daha yıkıcı olabilir.</TM_SummonPylon.description>
+	<!-- Summon explosive Start-->
+	<TM_SummonExplosive.label>Mayın Çağır</TM_SummonExplosive.label>
+	<TM_SummonExplosive.description>Sıkıştırılmış, ham manadan bir mayın yaratır ve onu fiziksel bir konuma bağlar. Mayını tutan bağın enerjisi tükendiğinde mayın zararsızca dağılır.</TM_SummonExplosive.description>
+	<!-- Summon Elemental Start-->
+	<TM_SummonElemental.label>Elemental Çağır</TM_SummonElemental.label>
+	<TM_SummonElemental.description>Düşmanlarınızı ezmek için güç düzleminden devasa bir elemental çağırır. Bu yaratıklar bir bölgeyi savunur ve yakında düşman varsa derhal çatışmaya girerler. Ancak düşman yoksa oldukça çabuk sıkılırlar ve çağrıldıkları konumdan uzaklaşıp gezinirler. "Taşıma" veya "temizleme" gibi işlerle uğraşmazlar, çünkü bunlar aşağı varlıkların işidir. Çağırma büyüsünün doğası gereği elemental bu diyarda yalnızca kısa bir süre var olabilir. Element türü rastgeledir.</TM_SummonElemental.description>
+	<!-- Summon Poppi Start-->
+	<TM_SummonPoppi.label>Poppi Çağır</TM_SummonPoppi.label>
+	<TM_SummonPoppi.description>Deliliğin kapılarından doğrudan vahşi bir Poppi sürüsü çağırın. Bu Poppi sürüsü kudurmuştur ve açgözlülükle düşman saflarına atılır.</TM_SummonPoppi.description>
+</LanguageData>

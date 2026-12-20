@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ShadowHD.label>Gölge</TM_ShadowHD.label>
+  <TM_ShadowHD.description>Gölge hasarı.</TM_ShadowHD.description>
+  <TM_ShadowHD.comps.0.labelTendedWell>bandajlanmış</TM_ShadowHD.comps.0.labelTendedWell>
+  <TM_ShadowHD.comps.0.labelTendedWellInner>dikilmiş</TM_ShadowHD.comps.0.labelTendedWellInner>
+  <TM_ShadowHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_ShadowHD.comps.0.labelSolidTendedWell>
+  <TM_ShadowHD.injuryProps.destroyedLabel>kurumuş</TM_ShadowHD.injuryProps.destroyedLabel>
+  <TM_ShadowHD.injuryProps.destroyedOutLabel>parçalanmış</TM_ShadowHD.injuryProps.destroyedOutLabel>
+  <TM_GravitySlowHD.label>yerçekimi kuyusu</TM_GravitySlowHD.label>
+  <TM_GravitySlowHD.description>Doğal olmayan yerçekimi çekimiyle yavaşlatılıyor.</TM_GravitySlowHD.description>
+  <TM_GravitySlowHD.stages.0.label>yavaşlamış</TM_GravitySlowHD.stages.0.label>
+  <TM_SoulBondPhysicalHD.label>Ruh Bağı</TM_SoulBondPhysicalHD.label>
+  <TM_SoulBondPhysicalHD.description>Ruh bir succubusa bağlı.</TM_SoulBondPhysicalHD.description>
+  <TM_SoulBondPhysicalHD.stages.0.label>I</TM_SoulBondPhysicalHD.stages.0.label>
+  <TM_SoulBondPhysicalHD.stages.1.label>II</TM_SoulBondPhysicalHD.stages.1.label>
+  <TM_SoulBondPhysicalHD.stages.2.label>III</TM_SoulBondPhysicalHD.stages.2.label>
+  <TM_SoulBondPhysicalHD.stages.3.label>IV</TM_SoulBondPhysicalHD.stages.3.label>
+  <TM_SDSoulBondPhysicalHD.label>Ruh Bağı</TM_SDSoulBondPhysicalHD.label>
+  <TM_SDSoulBondPhysicalHD.description>Başka bir piyonla ruh bağı sözleşmesi sürdürülüyor.</TM_SDSoulBondPhysicalHD.description>
+  <TM_SDSoulBondPhysicalHD.stages.0.label>I</TM_SDSoulBondPhysicalHD.stages.0.label>
+  <TM_SDSoulBondPhysicalHD.stages.1.label>II</TM_SDSoulBondPhysicalHD.stages.1.label>
+  <TM_SDSoulBondPhysicalHD.stages.2.label>III</TM_SDSoulBondPhysicalHD.stages.2.label>
+  <TM_SDSoulBondPhysicalHD.stages.3.label>IV</TM_SDSoulBondPhysicalHD.stages.3.label>
+  <TM_SoulBondMentalHD.label>Ruh Bağı</TM_SoulBondMentalHD.label>
+  <TM_SoulBondMentalHD.description>Ruh bir büyücüye bağlı.</TM_SoulBondMentalHD.description>
+  <TM_SoulBondMentalHD.stages.0.label>I</TM_SoulBondMentalHD.stages.0.label>
+  <TM_SoulBondMentalHD.stages.1.label>II</TM_SoulBondMentalHD.stages.1.label>
+  <TM_SoulBondMentalHD.stages.2.label>III</TM_SoulBondMentalHD.stages.2.label>
+  <TM_SoulBondMentalHD.stages.3.label>IV</TM_SoulBondMentalHD.stages.3.label>
+  <TM_WDSoulBondMentalHD.label>Ruh Bağı</TM_WDSoulBondMentalHD.label>
+  <TM_WDSoulBondMentalHD.description>Ruhunu benimkiyle bağlayan başka bir piyonla sözleşme sürdürülüyor.</TM_WDSoulBondMentalHD.description>
+  <TM_WDSoulBondMentalHD.stages.0.label>I</TM_WDSoulBondMentalHD.stages.0.label>
+  <TM_WDSoulBondMentalHD.stages.1.label>II</TM_WDSoulBondMentalHD.stages.1.label>
+  <TM_WDSoulBondMentalHD.stages.2.label>III</TM_WDSoulBondMentalHD.stages.2.label>
+  <TM_WDSoulBondMentalHD.stages.3.label>IV</TM_WDSoulBondMentalHD.stages.3.label>
+  <TM_WDDominateHD.label>Tahakküm I</TM_WDDominateHD.label>
+  <TM_WDDominateHD.description>Bir kara büyücü tarafından zihinsel olarak tahakküm altında tutuluyor; ruh halini düşürür ve çeşitli zihinsel çöküşlere yol açabilir.</TM_WDDominateHD.description>
+  <TM_WDDominateHD.stages.0.label>solan</TM_WDDominateHD.stages.0.label>
+  <TM_WDDominateHD.stages.1.label>geri çekilen</TM_WDDominateHD.stages.1.label>
+  <TM_WDDominateHD.stages.2.label>saran</TM_WDDominateHD.stages.2.label>
+  <TM_WDDominateHD.stages.3.label>ezici</TM_WDDominateHD.stages.3.label>
+  <TM_WDDominateHD_I.label>Tahakküm II</TM_WDDominateHD_I.label>
+  <TM_WDDominateHD_I.description>Bir kara büyücü tarafından zihinsel olarak tahakküm altında tutuluyor; ruh halini düşürür ve çeşitli zihinsel çöküşlere yol açabilir.</TM_WDDominateHD_I.description>
+  <TM_WDDominateHD_I.stages.0.label>solan</TM_WDDominateHD_I.stages.0.label>
+  <TM_WDDominateHD_I.stages.1.label>geri çekilen</TM_WDDominateHD_I.stages.1.label>
+  <TM_WDDominateHD_I.stages.2.label>saran</TM_WDDominateHD_I.stages.2.label>
+  <TM_WDDominateHD_I.stages.3.label>ezici</TM_WDDominateHD_I.stages.3.label>
+  <TM_WDDominateHD_II.label>Tahakküm III</TM_WDDominateHD_II.label>
+  <TM_WDDominateHD_II.description>Bir kara büyücü tarafından zihinsel olarak tahakküm altında tutuluyor; ruh halini düşürür ve çeşitli zihinsel çöküşlere yol açabilir.</TM_WDDominateHD_II.description>
+  <TM_WDDominateHD_II.stages.0.label>solan</TM_WDDominateHD_II.stages.0.label>
+  <TM_WDDominateHD_II.stages.1.label>geri çekilen</TM_WDDominateHD_II.stages.1.label>
+  <TM_WDDominateHD_II.stages.2.label>saran</TM_WDDominateHD_II.stages.2.label>
+  <TM_WDDominateHD_II.stages.3.label>ezici</TM_WDDominateHD_II.stages.3.label>
+  <TM_WDDominateHD_III.label>Tahakküm IV</TM_WDDominateHD_III.label>
+  <TM_WDDominateHD_III.description>Bir kara büyücü tarafından zihinsel olarak tahakküm altında tutuluyor; ruh halini düşürür ve çeşitli zihinsel çöküşlere yol açabilir.</TM_WDDominateHD_III.description>
+  <TM_WDDominateHD_III.stages.0.label>solan</TM_WDDominateHD_III.stages.0.label>
+  <TM_WDDominateHD_III.stages.1.label>geri çekilen</TM_WDDominateHD_III.stages.1.label>
+  <TM_WDDominateHD_III.stages.2.label>saran</TM_WDDominateHD_III.stages.2.label>
+  <TM_WDDominateHD_III.stages.3.label>ezici</TM_WDDominateHD_III.stages.3.label>
+  <TM_SDDominateHD.label>Tahakküm I</TM_SDDominateHD.label>
+  <TM_SDDominateHD.description>Bir succubus etkisi altında; tüm fiziksel eylemleri yerine getiren efendisi.</TM_SDDominateHD.description>
+  <TM_SDDominateHD.stages.0.label>solan</TM_SDDominateHD.stages.0.label>
+  <TM_SDDominateHD.stages.1.label>geri çekilen</TM_SDDominateHD.stages.1.label>
+  <TM_SDDominateHD.stages.2.label>saran</TM_SDDominateHD.stages.2.label>
+  <TM_SDDominateHD.stages.3.label>ezici</TM_SDDominateHD.stages.3.label>
+  <TM_SDDominateHD_I.label>Tahakküm II</TM_SDDominateHD_I.label>
+  <TM_SDDominateHD_I.description>Bir succubus etkisi altında; tüm fiziksel eylemleri yerine getiren efendisi.</TM_SDDominateHD_I.description>
+  <TM_SDDominateHD_I.stages.0.label>solan</TM_SDDominateHD_I.stages.0.label>
+  <TM_SDDominateHD_I.stages.1.label>geri çekilen</TM_SDDominateHD_I.stages.1.label>
+  <TM_SDDominateHD_I.stages.2.label>saran</TM_SDDominateHD_I.stages.2.label>
+  <TM_SDDominateHD_I.stages.3.label>ezici</TM_SDDominateHD_I.stages.3.label>
+  <TM_SDDominateHD_II.label>Tahakküm III</TM_SDDominateHD_II.label>
+  <TM_SDDominateHD_II.description>Bir succubus etkisi altında; tüm fiziksel eylemleri yerine getiren efendisi.</TM_SDDominateHD_II.description>
+  <TM_SDDominateHD_II.stages.0.label>solan</TM_SDDominateHD_II.stages.0.label>
+  <TM_SDDominateHD_II.stages.1.label>geri çekilen</TM_SDDominateHD_II.stages.1.label>
+  <TM_SDDominateHD_II.stages.2.label>saran</TM_SDDominateHD_II.stages.2.label>
+  <TM_SDDominateHD_II.stages.3.label>ezici</TM_SDDominateHD_II.stages.3.label>
+  <TM_SDDominateHD_III.label>Tahakküm IV</TM_SDDominateHD_III.label>
+  <TM_SDDominateHD_III.description>Bir succubus etkisi altında; tüm fiziksel eylemleri yerine getiren efendisi.</TM_SDDominateHD_III.description>
+  <TM_SDDominateHD_III.stages.0.label>solan</TM_SDDominateHD_III.stages.0.label>
+  <TM_SDDominateHD_III.stages.1.label>geri çekilen</TM_SDDominateHD_III.stages.1.label>
+  <TM_SDDominateHD_III.stages.2.label>saran</TM_SDDominateHD_III.stages.2.label>
+  <TM_SDDominateHD_III.stages.3.label>ezici</TM_SDDominateHD_III.stages.3.label>
+  <TM_VitalityDrainHD.label>Yaşam Gücü Sızıntısı</TM_VitalityDrainHD.label>
+  <TM_VitalityDrainHD.description>Succubusla yakınlık yüzünden fiziksel olarak bitkin ama zihinsel olarak rahatlamış.</TM_VitalityDrainHD.description>
+  <TM_VitalityDrainHD.stages.0.label>Succubus</TM_VitalityDrainHD.stages.0.label>
+  <TM_VitalityBoostHD.label>Yaşam Gücü Artışı</TM_VitalityBoostHD.label>
+  <TM_VitalityBoostHD.description>Yakınlık sırasında bir piyondan enerji emerek fiziksel bir artış kazanılır.</TM_VitalityBoostHD.description>
+  <TM_VitalityBoostHD.stages.0.label />
+  <TM_DemonHD.label>Şeytani Alev</TM_DemonHD.label>
+  <TM_DemonHD.description>Şeytan suretinin etrafında dönüp kıvrılan şeytani bir alev.</TM_DemonHD.description>
+  <TM_DemonHD.stages.0.label />
+  <TM_DemonHD.stages.1.label />
+  <TM_DemonHD.stages.2.label />
+  <TM_DemonicPriceHD.label>Ruh Tüketimi</TM_DemonicPriceHD.label>
+  <TM_DemonicPriceHD.description>Bu piyonun ruhunu tüketene kadar asla dinmeyecek bir yıkım alevi.</TM_DemonicPriceHD.description>
+  <TM_DemonicPriceHD.stages.0.label />
+  <TM_DemonScornHD.label>Şeytanın Küçümsemesi</TM_DemonScornHD.label>
+  <TM_DemonScornHD.description>Succubusun kısmen şeytana dönüşmesi; artırılmış fiziksel güç verir ve hasarı emer.</TM_DemonScornHD.description>
+  <TM_DemonScornHD.stages.0.label>I</TM_DemonScornHD.stages.0.label>
+  <TM_DemonScornHD_I.label>Şeytanın Küçümsemesi</TM_DemonScornHD_I.label>
+  <TM_DemonScornHD_I.description>Succubusun kısmen şeytana dönüşmesi; artırılmış fiziksel güç verir ve hasarı emer.</TM_DemonScornHD_I.description>
+  <TM_DemonScornHD_I.stages.0.label>II</TM_DemonScornHD_I.stages.0.label>
+  <TM_DemonScornHD_II.label>Şeytanın Küçümsemesi</TM_DemonScornHD_II.label>
+  <TM_DemonScornHD_II.description>Succubusun kısmen şeytana dönüşmesi; artırılmış fiziksel güç verir ve hasarı emer.</TM_DemonScornHD_II.description>
+  <TM_DemonScornHD_II.stages.0.label>III</TM_DemonScornHD_II.stages.0.label>
+  <TM_DemonScornHD_III.label>Şeytanın Küçümsemesi</TM_DemonScornHD_III.label>
+  <TM_DemonScornHD_III.description>Succubusun kısmen şeytana dönüşmesi; artırılmış fiziksel güç verir ve hasarı emer.</TM_DemonScornHD_III.description>
+  <TM_DemonScornHD_III.stages.0.label>IV</TM_DemonScornHD_III.stages.0.label>
+  <TM_ShadowHD.comps.1.permanentLabel>gölge dokunuşlu</TM_ShadowHD.comps.1.permanentLabel>
+  <TM_ShadowHD.comps.HediffComp_TendDuration.labelTendedWell>sarılmış</TM_ShadowHD.comps.HediffComp_TendDuration.labelTendedWell>
+  <TM_ShadowHD.comps.HediffComp_TendDuration.labelTendedWellInner>dikili</TM_ShadowHD.comps.HediffComp_TendDuration.labelTendedWellInner>
+  <TM_ShadowHD.comps.HediffComp_TendDuration.labelSolidTendedWell>yerleştirilmiş</TM_ShadowHD.comps.HediffComp_TendDuration.labelSolidTendedWell>
+  <TM_ShadowHD.comps.HediffComp_GetsPermanent.permanentLabel>gölge değmiş</TM_ShadowHD.comps.HediffComp_GetsPermanent.permanentLabel>
+  <TM_ShadowHD.labelNounPretty>{1} içinde {0}</TM_ShadowHD.labelNounPretty>
+</LanguageData>

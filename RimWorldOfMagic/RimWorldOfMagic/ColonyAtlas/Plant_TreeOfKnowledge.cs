@@ -507,6 +507,9 @@ namespace TorannMagic.ColonyAtlas
             if (liveCount == 0) return;
 
             float drainScale = Plant_TreeOfKnowledge.ComputeGroveDrainScale(liveCount);
+            float treeDrainSetting = ModOptions.Settings.Instance != null
+                ? ModOptions.Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(ModOptions.Settings.Instance.treeOfKnowledgeAetherDrainMultiplier)
+                : 1.0f;
 
             // Snapshot or iterate backward because starved trees can wither and die (Kill/Destroy) during the step
             for (int i = raw.Count - 1; i >= 0; i--)
@@ -519,7 +522,7 @@ namespace TorannMagic.ColonyAtlas
                 float stageFactor = tree.Growth >= 0.999f
                     ? Plant_TreeOfKnowledge.MatureMaintenanceDrainFactor
                     : (tree.LifeStage == PlantLifeStage.Sowing ? 0.55f : 1.0f);
-                float totalRequested = Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * stageFactor * drainScale;
+                float totalRequested = Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * stageFactor * drainScale * treeDrainSetting;
 
                 SiphonRootCanopy(solver, pos, totalRequested, minFloorDensity: 0.03f);
                 float postDensity = Plant_TreeOfKnowledge.SampleRootCanopyDensity(solver, pos);

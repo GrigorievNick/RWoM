@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Shadow Walk-->
+	<TM_ShadowWalk.label>Gölge Yürüyüşü</TM_ShadowWalk.label>
+	<TM_ShadowWalk.description>Başka bir piyonun gölgesinde anında belirivermek için fark edilmeden hareket edin.</TM_ShadowWalk.description>
+	<!-- Shadow Strike-->
+	<TM_ShadowStrike.label>Gölge Darbesi</TM_ShadowStrike.label>
+	<TM_ShadowStrike.description>Saldırganı anında hedefin arkasına taşır ve tek bir hedefe yıkıcı bir saldırı indirir. Saldırgan 5 saniye boyunca hız kazanır. Saldırgan 5 saniye sonra saldırıyı başlattığı konuma geri döner. Bu saldırı 3 kat hasar veren kritik vuruşlar yapabilir - silah ağırlaştıkça şans azalır. Menzilli silahlar asla kritik vuruş yapmaz.</TM_ShadowStrike.description>
+	<!-- Nightshade-->
+	<TM_Nightshade.label>Gece Gölgesi</TM_Nightshade.label>
+	<TM_Nightshade.description>Silahlarınıza veya mermilerinize gece gölgesi toksini sürün. Her saldırı bir miktar gece gölgesi toksini bulaştırır. Menzilli saldırılar toksini yakın dövüş saldırılarına göre %40 daha etkili uygular. Etkilenen kurbanlar halüsinasyon ve nefes darlığı çeker, toksisite seviyesi ciddileşirse organ hasarı alabilirler.
+
+Bu yetenek sürdürmek için 30 dayanıklılık gerektirir ve dayanıklılık yenilenmesini %50 azaltır.</TM_Nightshade.description>
+	<!-- Veil of Shadows-->
+	<TM_VeilOfShadows.label>Gölgeler Perdesi</TM_VeilOfShadows.label>
+	<TM_VeilOfShadows.description>Kullananı ve çevredeki alanı duman ve gölgelerle saran bir karışım fırlatın. Kullanan Gölge Pelerini (görünmezlik) kazanır. Gölge bulutu otomatik hedefleme sistemlerini engeller ve menzilli saldırıların isabetini %60 azaltır.</TM_VeilOfShadows.description>
+</LanguageData>

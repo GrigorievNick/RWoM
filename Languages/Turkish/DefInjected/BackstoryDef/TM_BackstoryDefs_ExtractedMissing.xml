@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_AncientSpiritAdultBS.description>[PAWN_nameDef] sayısız çağdır varlığını sürdürür ve amacını çoktan unutmuştur. Kadim ruhlar kendi hedeflerinin peşinden gider ve ruh enerjisini yönetmede ustalaşır. Maksimum ruh enerjisi 50 artar.</TM_AncientSpiritAdultBS.description>
+	<TM_GolemAdultBS.description>[PAWN_nameDef] ham maddeden yaratılmış ve büyüyle canlandırılmış bir golemdir.</TM_GolemAdultBS.description>
+	<TM_GolemChildBS.description>[PAWN_nameDef] ham maddeden yaratılmış ve büyüyle canlandırılmış bir golemdir.</TM_GolemChildBS.description>
+	<TM_LostSpiritAdultBS.description>Kayıp ruhlar amaçlarını anlayamayarak sürekli bir varoluşsal azap içinde dünyada dolaşır. Ölümlülerin anılarına kolayca tutunur ve başkalarının duygularından kendilerininki kadar derinden etkilenirler.</TM_LostSpiritAdultBS.description>
+	<TM_RegretSpiritAdultBS.description>Pişmanlık ruhu amacını hâlâ hatırlar, ancak hayattayken hatalarını düzeltmeye yetişememiştir. Artık varlığını acı, suçluluk ve geçmişe dair saplantılı düşünceler besler.</TM_RegretSpiritAdultBS.description>
+	<TM_SpiritChildBS.description>[PAWN_nameDef] bilinmeyen bir güç tarafından bu dünyada tutulan gezgin bir ruhtur. [PAWN_possessive] buradaki kökeninin koşulları gizemle örtülüdür.</TM_SpiritChildBS.description>
+	<TM_UndeadAdultBS.description>[PAWN_nameDef] herhangi bir farklılığı olmayan sıradan bir ölümsüzdür.</TM_UndeadAdultBS.description>
+	<TM_UndeadAdultBS_Brute.description>Ölümsüz İri, yakın dövüş ve madencilik becerileri gelişmiş, ancak o kadar sakar olan özel bir ölümsüz türüdür ki zanaat ve aşçılıkta çok zorlanır.</TM_UndeadAdultBS_Brute.description>
+	<TM_UndeadAdultBS_GhostEye.description>Hayalet Göz, belirli atıcılık becerilerine sahip ancak yakın dövüş ve madencilikte cezalı özel bir ölümsüz türüdür.</TM_UndeadAdultBS_GhostEye.description>
+	<TM_UndeadAdultBS_GhostMind.description>Hayalet Zihin, zanaat ve aşçılık becerileri artmış ancak yakın dövüş ve madencilikte cezalı özel bir ölümsüz türüdür.</TM_UndeadAdultBS_GhostMind.description>
+	<TM_UndeadAdultBS_Servant.description>Ölümsüz Hizmetkâr, çalışmaya iyi uyum sağlamış ancak savaşta son derece zayıf özel bir ölümsüz türüdür.</TM_UndeadAdultBS_Servant.description>
+	<TM_UndeadChildBS.description>[PAWN_nameDef] artık bir ölümsüzdür; daha önce bu bedende yaşayan piyonun hikâyesi silinmiş ve yerini bir nekromanserin iradesi almıştır.</TM_UndeadChildBS.description>
+	<TM_VengefulSpiritAdultBS.description>[PAWN_nameDef] kin ve nefretle dolu, yalnızca kendi acısını yaşayanlara dökmek isteyen intikamcı bir ruhtur. Bu ruhlar çevresindekilerden ruh enerjisi emebilir.</TM_VengefulSpiritAdultBS.description>
+</LanguageData>

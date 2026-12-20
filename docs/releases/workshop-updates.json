@@ -1,15 +1,25 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.103",
-      "updatedDate": "2026-12-18",
+      "version": "1.7.2.105",
+      "updatedDate": "2026-12-20",
       "changelog": [
+        {
+          "version": "1.7.2.105",
+          "date": "2026-12-20",
+          "note": "42 vanilla-style class icons (Colonist Bar & map labels), 14 Neolithic/Medieval Aether buildings for Medieval Overhaul, top-down Bell Dampener with dynamic crystal tint, Aether Trap, hidden conduits, Aether Filtering Wall & conservative impurity cloud drift fixes, Necromancer Control Obelisk & progressive upkeep, 5x/1-day Crystallizer, Pomana rebalance, Mod Settings Aether sliders & disable-notifications checkbox, Atlas quest hook, full Turkish localization (9 languages), expanded Grimoire Wiki & ICE: Codex, Aether Breeze texture & console fixes"
+        },
+        {
+          "version": "1.7.2.104",
+          "date": "2026-12-19",
+          "note": "Renamed to Aetheric and updated workshop preview artwork"
+        },
         {
           "version": "1.7.2.103",
           "date": "2026-12-18",
@@ -59,16 +69,6 @@
           "version": "1.7.2.94",
           "date": "2026-12-16",
           "note": "Refresh in-game Grimoire Encyclopedia (Aether Flow & Engineering, Arcane Prosthetics/Runes/7-day Crystal Overcharge, Elemental Reactions & 3 GPU VFX tiers, Respec & Plan SP, Hotkeys/Classic Icons, Undead Auto-Devour, interactive simulators), Aether station Read Guide gizmos, and RWoM Codex cards across 8 languages"
-        },
-        {
-          "version": "1.7.2.93",
-          "date": "2026-12-16",
-          "note": "Live Ambient Aether Flow Hediff readout across 8 languages, dynamic planetary Rossby-wave leylines & weather-coupled local mana winds, Void Monolith seepage, HAR humanlike undead auto-devour fix, Chronomancer Prediction/Alter Fate autocast & trial fixes, Extinguish/EMP VFX freeze fix, ritual autocast protection, Mana Surge safe open-sky cap, Bioferrite Manaweave 40x yield, Arcanist +10% Psychic Sensitivity, and Perspective Shift compatibility"
-        },
-        {
-          "version": "1.7.2.92",
-          "date": "2026-12-15",
-          "note": "Constrain planetary Aether Cyclones, Fronts, markers & 3D globe streamlines strictly to the generated playable WorldGrid surface (5%/30%/50% planetCoverage), prioritize inhabited landmass trajectories, and auto-migrate out-of-bounds fronts in existing saves"
         }
       ]
     },
@@ -77,9 +77,14 @@
       "packageId": "huginn.rwom.core",
       "workshopId": 3833946439,
       "name": "RWoM Core",
-      "version": "1.7.2.4",
-      "updatedDate": "2026-12-18",
+      "version": "1.7.2.5",
+      "updatedDate": "2026-12-19",
       "changelog": [
+        {
+          "version": "1.7.2.5",
+          "date": "2026-12-19",
+          "note": "Renamed to Aetheric and updated workshop preview artwork"
+        },
         {
           "version": "1.7.2.4",
           "date": "2026-12-18",
@@ -97,9 +102,19 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.32",
-      "updatedDate": "2026-12-18",
+      "version": "1.7.2.34",
+      "updatedDate": "2026-12-20",
       "changelog": [
+        {
+          "version": "1.7.2.34",
+          "date": "2026-12-20",
+          "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
+        },
+        {
+          "version": "1.7.2.33",
+          "date": "2026-12-19",
+          "note": "Renamed to Aetheric and updated workshop preview artwork"
+        },
         {
           "version": "1.7.2.32",
           "date": "2026-12-18",

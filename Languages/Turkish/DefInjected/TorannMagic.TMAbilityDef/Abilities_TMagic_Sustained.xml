@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Gear Repair-->
+	<TM_GearRepair.label>Teçhizat Onarımı</TM_GearRepair.label>
+	<TM_GearRepair.description>Sürdürülebilir savaş yeteneği olan teçhizat onarımını etkinleştirir veya devre dışı bırakır - kuşanılan kıyafet ve silahları yavaşça onarır. Sürdürmek için 20 dayanıklılık gerektirir.</TM_GearRepair.description>
+	<!-- Inner Healing-->
+	<TM_InnerHealing.label>İçsel İyileşme</TM_InnerHealing.label>
+	<TM_InnerHealing.description>Sürdürülebilir savaş yeteneği olan içsel iyileşmeyi etkinleştirir veya devre dışı bırakır - iyileşme hızını ve hastalıklara karşı bağışıklığı artırmak için fiziksel enerjiyi feda eder. Sürdürmek için 10 dayanıklılık gerektirir.</TM_InnerHealing.description>
+	<!-- Heavy Blow-->
+	<TM_HeavyBlow.label>Ağır Darbe</TM_HeavyBlow.label>
+	<TM_HeavyBlow.description>Sürdürülebilir savaş yeteneği olan ağır darbeyi etkinleştirir veya devre dışı bırakır - tüm saldırılardan gelen hasarı %20 artırır. Sürdürmek için 30 dayanıklılık gerektirir.</TM_HeavyBlow.description>
+	<!-- Strong Back-->
+	<TM_StrongBack.label>Güçlü Sırt</TM_StrongBack.label>
+	<TM_StrongBack.description>Sürdürülebilir savaş yeteneği olan güçlü sırtı etkinleştirir veya devre dışı bırakır - taşıma kapasitesini %40 ve kervan kapasitesini %30 artırır, ancak açlık/yorgunluk hızında %10 artışa neden olur. Sürdürmek için 10 dayanıklılık gerektirir.</TM_StrongBack.description>
+	<!-- Thick Skin-->
+	<TM_ThickSkin.label>Kalın Deri</TM_ThickSkin.label>
+	<TM_ThickSkin.description>Sürdürülebilir savaş yeteneği olan kalın deriyi etkinleştirir veya devre dışı bırakır - tüm zırh değerlerini %10 artırır ve sıcaklık eşiklerini biraz yükseltir. Sürdürmek için 30 dayanıklılık gerektirir.</TM_ThickSkin.description>
+	<!-- Fighters Focus-->
+	<TM_FightersFocus.label>Savaşçı Odağı</TM_FightersFocus.label>
+	<TM_FightersFocus.description>Sürdürülebilir savaş yeteneği olan savaşçı odağını etkinleştirir veya devre dışı bırakır - zihinsel çöküş eşiğini %5 ve acı eşiğini %20 artırır. Sürdürmek için 15 dayanıklılık gerektirir.</TM_FightersFocus.description>
+	<!-- Burning Fury-->
+	<TM_BurningFury.label>Yakıcı Öfke</TM_BurningFury.label>
+	<TM_BurningFury.description>Sürdürülebilir savaş yeteneği olan yakıcı öfkeyi etkinleştirir veya devre dışı bırakır.
+
+Yakıcı öfke, yakındaki düşmanlara ve ayrıca yeteneği kullanana düzenli ateş hasarı verir. Ayrıca kanayan yaraları dağlar ve kullanan kişiye bir savaş güçlendirmesi uygular.
+
+Yakıcı Öfke:
+Hareket +%10
+Solunum +%40
+Kan dolaşımı +%40
+Acı eşiği +%40
+Zırh (ısı) +%100
+
+Etkin olduğu sürece kullanan sendeletilemez ve gelen tüm hasarı %35 azaltır.
+
+Bu yetenek aktif olarak dayanıklılık tüketir ve kullananın dayanıklılığı 0'a ulaştığında otomatik olarak iptal edilir.</TM_BurningFury.description>
+</LanguageData>

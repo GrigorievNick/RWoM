@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Ranger.xml-->
+	<!-- EN: Ranger Training-->
+	<TM_RangerTraining.label>Kolcu Eğitimi</TM_RangerTraining.label>
+	<TM_RangerTraining.description>Kolcunun mesleki beceri eğitimi. Her seviye, kolcunun ustalığını yansıtmak için kolcu özelliğini geliştirir.
+
+Rütbeler:
+Ormancı: Hız +0,15 k/sn, Nişan alma gecikmesi -%15, Bağışıklık kazanımı +%20, Konforlu sıcaklık +/-10°C, Toksin duyarlılığı -%10
+Hayvan evcilleştirme ve eğitme +%5, kasaplık hızı +%5, eritme ve inşaat hızı -%10
+
+Avcı: Hız +0,2 k/sn, Nişan alma gecikmesi -%20, Bağışıklık kazanımı +%25, Konforlu sıcaklık +/-15°C, Toksin duyarlılığı -%15
+Hayvan evcilleştirme ve eğitme +%8, kasaplık hızı +%10, eritme ve inşaat hızı -%15
+
+Gözcü: Hız +0,25 k/sn, Nişan alma gecikmesi -%30, Bağışıklık kazanımı +%30, Konforlu sıcaklık +/-18°C, Toksin duyarlılığı -%20
+Hayvan evcilleştirme ve eğitme +%10, kasaplık hızı +%15, eritme ve inşaat hızı -%18
+
+Kolcu: Hız +0,3 k/sn, Nişan alma gecikmesi -%40, Bağışıklık kazanımı +%35, Konforlu sıcaklık +/-25°C, Toksin duyarlılığı -%25
+Hayvan evcilleştirme ve eğitme +%12, kasaplık hızı +%20, eritme ve inşaat hızı -%20</TM_RangerTraining.description>
+	<!-- EN: Bow Training-->
+	<TM_BowTraining.label>Yay Eğitimi</TM_BowTraining.label>
+	<TM_BowTraining.description>Yay kullanırken hasarı ve isabeti artıran eğitim.
+
+Seviye 0: İşitme ve görme +%20, yay hasarı +%20
+Seviye 1: İşitme ve görme +%40, yay hasarı +%40
+Seviye 2: İşitme ve görme +%60, Solunum +%15, yay hasarı +%60
+Seviye 3: İşitme ve görme +%80, Solunum +%25, Kan filtrasyonu +%10, yay hasarı +%80</TM_BowTraining.description>
+	<!-- EN: Poison Trap-->
+	<TM_PoisonTrap.label>Zehirli Tuzak</TM_PoisonTrap.label>
+	<TM_PoisonTrap.description>Kolcu, ahşap bir tuzak kurmak için bir doz druid zehri kullanır. Tuzaklar süresiz olarak etkin kalır, ancak kolcu aynı anda yalnızca sınırlı sayıda tuzak yerleştirebilir.
+
+Zehre yakalanan düşmanlar her 0,66 saniyede 1-8 hasar alır. Zehir kurbanları da yavaşlatır. Hayvanlar bu tuzakları asla tetiklemez.</TM_PoisonTrap.description>
+	<!-- EN: Animal Bond-->
+	<TM_AnimalFriend.label>Hayvan Bağı</TM_AnimalFriend.label>
+	<TM_AnimalFriend.description>Vahşi doğada evinde gibi olan kolcu, vahşi yaratıklarla bağ kurabilir.
+
+Kolcular yalnızca tek bir bağ kurabilir ve bu bağı sürdürmek kolcunun maksimum dayanıklılığını 30 azaltır; yeni bir bağ kurmak mevcut bağı koparır ve bağı kopan hayvanın büyük olasılıkla sonsuza dek gitmesine neden olur.
+
+Fiziksel kapasite artışı yalnızca bağlı hayvanlar için geçerlidir; karşılığında bağlı hayvan, yapabileceği her konuda kolcuya yardımcı olur.
+Bağ, bu yetenek bağlı yaratık üzerinde kullanılarak kaldırılabilir.</TM_AnimalFriend.description>
+	<!-- Arrow Storm-->
+	<TM_ArrowStorm.label>Ok Yağmuru</TM_ArrowStorm.label>
+	<TM_ArrowStorm.description>Hedefe 5 okluk bir yaylım atışı yapın.
+Menzil: 32</TM_ArrowStorm.description>
+	<!-- EN: Arrow Storm (I)-->
+	<TM_ArrowStorm_I.label>Ok Yağmuru (I)</TM_ArrowStorm_I.label>
+	<TM_ArrowStorm_I.description>Hedefe 6 okluk bir yaylım atışı yapın.
+Menzil: 34</TM_ArrowStorm_I.description>
+	<!-- EN: Arrow Storm (II)-->
+	<TM_ArrowStorm_II.label>Ok Yağmuru (II)</TM_ArrowStorm_II.label>
+	<TM_ArrowStorm_II.description>Hedefe 7 okluk hızlı bir yaylım atışı yapın.
+Menzil: 36</TM_ArrowStorm_II.description>
+	<!-- EN: Arrow Storm (III)-->
+	<TM_ArrowStorm_III.label>Ok Yağmuru (III)</TM_ArrowStorm_III.label>
+	<TM_ArrowStorm_III.description>Hedefe 8 okluk hızlı bir yaylım atışı yapın.
+Menzil: 38</TM_ArrowStorm_III.description>
+</LanguageData>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherPump_Medieval.label>蒸気エーテルポンプ</TM_AetherPump_Medieval.label>
+  <TM_AetherPump_Medieval.description>魔晶石バルブとフライホイールを備えた鋳鉄ピストンポンプ。電力不要で導管にマナや瘴気を送りますが、工業型より低出力です。</TM_AetherPump_Medieval.description>
+  <TM_AetherPump_Neolithic.label>石製エーテルサイフォン</TM_AetherPump_Neolithic.label>
+  <TM_AetherPump_Neolithic.description>浅い溝を刻んだ石像。電力不要で周囲のマナや不純物を石溝へ緩やかに引き込みます。</TM_AetherPump_Neolithic.description>
+  <TM_AetherConduit_Medieval.label>銅製エーテル導管</TM_AetherConduit_Medieval.label>
+  <TM_AetherConduit_Medieval.description>床と壁の下を通すリベット留めの銅と木の管。電力不要でポンプ、結晶器、貯蔵槽、出口を接続します。</TM_AetherConduit_Medieval.description>
+  <TM_AetherConduit_Neolithic.label>石製エーテル水路</TM_AetherConduit_Neolithic.label>
+  <TM_AetherConduit_Neolithic.description>床と壁の下に隠された浅い石彫りの水路。石製サイフォンや冷却石盤、ルーン石出口を結びます。</TM_AetherConduit_Neolithic.description>
+  <TM_AetherOutlet_Medieval.label>銅弁排出口</TM_AetherOutlet_Medieval.label>
+  <TM_AetherOutlet_Medieval.description>導管から供給される八角形の石と銅の拡散盤。工業型より穏やかにマナや瘴気を室内へ放出します。</TM_AetherOutlet_Medieval.description>
+  <TM_AetherOutlet_Neolithic.label>ルーン石排出口</TM_AetherOutlet_Neolithic.label>
+  <TM_AetherOutlet_Neolithic.description>4つの切れ込みを持つ縄縛りの石蓋。石水路のマナや瘴気を外気へ緩やかに放出します。</TM_AetherOutlet_Neolithic.description>
+  <TM_AetherAstrolabe_Medieval.label>渾天儀の海図卓</TM_AetherAstrolabe_Medieval.label>
+  <TM_AetherAstrolabe_Medieval.description>星図、真鍮の地球儀、虫眼鏡を備えた八角形の木卓。電力不要でワールドマップのレイライン予報を解放します。</TM_AetherAstrolabe_Medieval.description>
+  <TM_AetherAstrolabe_Neolithic.label>骨の日時計観測所</TM_AetherAstrolabe_Neolithic.label>
+  <TM_AetherAstrolabe_Neolithic.description>中央に魔晶石の欠片を置いた粘土と骨の観測環。電力不要でレイラインの流れを感知します。</TM_AetherAstrolabe_Neolithic.description>
+  <TM_AetherCrystallizer_Medieval.label>蒸留結晶器</TM_AetherCrystallizer_Medieval.label>
+  <TM_AetherCrystallizer_Medieval.description>真鍮の共鳴鐘を吊るした鉄の冷却槽。電力不要で導管のマナや瘴気を緩やかに結晶化します（1個あたり600単位）。</TM_AetherCrystallizer_Medieval.description>
+  <TM_AetherCrystallizer_Neolithic.label>冷却結晶盤</TM_AetherCrystallizer_Neolithic.label>
+  <TM_AetherCrystallizer_Neolithic.description>冷たい種石を囲む苔むした石環。金属や電力なしで極めて緩やかにマナを結晶化します（1個あたり700単位）。</TM_AetherCrystallizer_Neolithic.description>
+  <TM_ManaCrucible_Medieval.label>錬金炉るつぼ</TM_ManaCrucible_Medieval.label>
+  <TM_ManaCrucible_Medieval.description>マナ釜を熱するレンガと鉄の炉。マナ結晶を燃やし、半径4.9マスの作業台を加速します（純粋結晶で+160%）。</TM_ManaCrucible_Medieval.description>
+  <TM_ManaCrucible_Neolithic.label>ルーン炉床るつぼ</TM_ManaCrucible_Neolithic.label>
+  <TM_ManaCrucible_Neolithic.description>螺旋のルーン溝を刻んだ花崗岩の石板。マナ結晶を燃やし、半径3.9マスの作業台を緩やかに加速します（純粋結晶で+85%）。</TM_ManaCrucible_Neolithic.description>
+  <TM_AetherFieldSuppressor_Medieval.label>鐘のエーテル抑制機</TM_AetherFieldSuppressor_Medieval.label>
+  <TM_AetherFieldSuppressor_Medieval.description>彫刻された石台座の上の鍛鉄製ヨークに吊るされた、ルーン文字入りの真鍮製共鳴鐘。建設後に任意のマナ結晶を最大4個装填すると電力不要で抑制効果が発動し、種類に応じて性能が変化します（虚空1.35x/+1.0r、死霊1.15x/+0.5r、純粋1.00x、暴走0.85x/+0.5r、アニマ0.70x）。</TM_AetherFieldSuppressor_Medieval.description>
+  <TM_AetherFieldSuppressor_Neolithic.label>護符の石盤抑制機</TM_AetherFieldSuppressor_Neolithic.label>
+  <TM_AetherFieldSuppressor_Neolithic.description>交差する骨と石の棒をはめ込んだ苔むしたスレート円盤。電力や虚空結晶なしで半径3.9マスのマナを弱めます。</TM_AetherFieldSuppressor_Neolithic.description>
+  <TM_AetherTrap.label>エーテルトラップ</TM_AetherTrap.label>
+  <TM_AetherTrap.description>逆シールドのように機能する鉄と真鍮の保持リング。風の強い平原でも半径7.9マスにマナを留め、周囲の流れを引き込みます。建設と維持は高価です（500Wと1日あたり未精製魔晶石20）。</TM_AetherTrap.description>
+  <TM_NecroControlObelisk.label>死霊支配のオベリスク</TM_NecroControlObelisk.label>
+  <TM_NecroControlObelisk.description>髑髏の窪みに壊死マナクリスタルを収めた鉄帯の石柱。同一マップ上のネクロマンサーに紐付け（1人最大4基）、コロニーの心から8.9マス以内に設置します。2日に1個の壊死マナクリスタルを消費し（最大5個収納）、安全なアンデッド支配枠を+5します。
+
+基本枠は5（体格1.5+の大型モンスターは2枠）。上限を5超えるごとに個人マナ消費が×2、×2.5、×3、×3.5…と急増します。</TM_NecroControlObelisk.description>
+</LanguageData>

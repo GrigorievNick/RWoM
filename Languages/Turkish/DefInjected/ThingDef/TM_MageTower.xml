@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MageTowerEntrance.label>büyücü kulesi girişi</TM_MageTowerEntrance.label>
+  <TM_MageTowerEntrance.description>Kulenin yaşam katına açılan büyülü geçit. Menüsü üzerinden insanlar ve malzemeler taşınabilir. Sökülemez.</TM_MageTowerEntrance.description>
+  <TM_MageTowerLibraryStair.label>kütüphaneye mühürlü geçit</TM_MageTowerLibraryStair.label>
+  <TM_MageTowerLibraryStair.description>Mühür kütüphaneye giden yolu kapatıyor. Çözmesi için bir yerleşimci görevlendirin. Çalışma yarıda kesilirse ilerleme korunur.</TM_MageTowerLibraryStair.description>
+  <TM_MageTowerExit.label>dönüş geçidi</TM_MageTowerExit.label>
+  <TM_MageTowerExit.description>Önceki kata veya avluya giden yol. Geçidin menüsünden insanlar ve malzemeler alınabilir.</TM_MageTowerExit.description>
+  <TM_TowerLamp.label>kule kandili</TM_TowerLamp.label>
+  <TM_TowerLamp.description>Kalıntı bir büyü odayı yumuşakça aydınlatıyor. Kandil kulenin duvarlarına bağlıdır; taşınamaz veya sökülemez.</TM_TowerLamp.description>
+  <TM_TowerArchive.label>bekçinin arşivi</TM_TowerArchive.label>
+  <TM_TowerArchive.description>Bekçinin son mektubu taş kürsünün üzerinde duruyor. Korunan kaydı okumak için onu seçin.</TM_TowerArchive.description>
+  <TM_TowerBurntCatalogue.label>yanmış katalog</TM_TowerBurntCatalogue.label>
+  <TM_TowerBurntCatalogue.description>Yıkılmış dolapların arasında yanmış bir katalog. Arşiv mührünün bir parçasını geri kazanmak için onu inceleyin.</TM_TowerBurntCatalogue.description>
+  <TM_TowerScatteredNotes.label>dağınık öğrenci notları</TM_TowerScatteredNotes.label>
+  <TM_TowerScatteredNotes.description>Hasarlı rafların yanındaki sayfalar. Arşiv mührünün bir parçasını koruyor olabilirler.</TM_TowerScatteredNotes.description>
+  <TM_TowerDeskClue.label>bekçinin çalışma notları</TM_TowerDeskClue.label>
+  <TM_TowerDeskClue.description>Bekçinin odasındaki solmuş notlar. Arşiv mührünün bir parçasını geri kazanmak için onları inceleyin.</TM_TowerDeskClue.description>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GuideTitle>Büyü rehberi</TM_GuideTitle>
+  <TM_GuideRead>Rehberi oku</TM_GuideRead>
+  <TM_GuideReadDesc>Bu cihazın nasıl kullanılacağını oku. Yapım araştırmasından önce bile kullanılabilir.</TM_GuideReadDesc>
+  <TM_GuideStart>Büyülü gemin gezegen yüzeyine ulaştı. Çekirdeği, iki iticisi ve işaret fenerleri yerel yolculuğu destekler; senaryo sınırlı bir yakıt rezervi sağlar. Hazır olduğunda pilot konsolunu kullan. Kendi atölyelerini, yaşam destek sistemlerini ve geliştirmelerini araştır ve inşa et.</TM_GuideStart>
+  <TM_GuideResearch>Yeni büyülü olanaklar hazır. Aşağıdaki notlar ilgili araştırmaları ve ekipmanları açıklar.</TM_GuideResearch>
+  <TM_GuideNetwork>Majoyakıt ve mana ayrı kaynaklardır. İticiler majoyakıt harcar; mana onun yerini alamaz. İşaret fenerleri yakındaki ekipmanları bağlar. Her kaynak için gönderme ve almayı ayrı ayrı yapılandır. İşaret feneri üretmek hem majoyakıt rafinasyonunu hem de elektriği gerektirir.</TM_GuideNetwork>
+  <TM_GuideOwnership>Araştırma, üretimi ve ilerlemeyi açar. Zaten elde edilmiş ekipmanlar ve öğrenilmiş büyüler kullanılabilir kalır.</TM_GuideOwnership>
+  <TM_GuideReread>İlgili bir büyülü cihazı seç ve talimatlarına tekrar bakmak için Rehberi oku seçeneğini kullan.</TM_GuideReread>
+</LanguageData>

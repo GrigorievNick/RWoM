@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RangerCareHint>Aynı bağlı hayvana 12 gün boyunca bak ({0}/12). Aynı haritada günde bir kez ziyaret et. Yoldaş değiştirmek tamamlanmamış sınavı sıfırlar. Hayvan Dostu ile bir hayvanı serbest bırakmak veya değiştirmek onu kalıcı olarak kaldırabilir.</TM_RangerCareHint>
+  <TM_RangerCareOrder>{0} ile ilgilen</TM_RangerCareOrder>
+  <TM_RangerClaimTrap>Zehir Tuzağı öğren</TM_RangerClaimTrap>
+</LanguageData>

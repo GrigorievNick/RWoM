@@ -1,0 +1,26 @@
+ID: rwom_medieval_aether
+Title: Neolithic & Medieval Aether (MO)
+Description: 14 zero-electricity Neolithic and Medieval Aether buildings unlocked when Medieval Overhaul is active.
+
+ENDTAGS
+
+#When DankPyon's Medieval Overhaul is active, 14 zero-electricity Neolithic and Medieval Aether buildings unlock automatically with MO-balanced costs and Engineering / Alchemy research links.#
+
+#The Bell Aether Dampener accepts up to 4 mana crystals after construction to scale suppression (Void 1.35x/+1.0r, Necrotic 1.15x/+0.5r, Pure 1.00x, Wild 0.85x/+0.5r, Anima 0.70x) with a live tinted crystal crown.#
+
+@TM_AetherPump_Neolithic@
+@TM_AetherPump_Medieval@
+@TM_AetherConduit_Neolithic@
+@TM_AetherConduit_Medieval@
+@TM_AetherOutlet_Neolithic@
+@TM_AetherOutlet_Medieval@
+@TM_AetherAstrolabe_Neolithic@
+@TM_AetherAstrolabe_Medieval@
+@TM_AetherCrystallizer_Neolithic@
+@TM_AetherCrystallizer_Medieval@
+@TM_ManaCrucible_Neolithic@
+@TM_ManaCrucible_Medieval@
+@TM_AetherFieldSuppressor_Neolithic@
+@TM_AetherFieldSuppressor_Medieval@
+
+~rwom_aether_flow~

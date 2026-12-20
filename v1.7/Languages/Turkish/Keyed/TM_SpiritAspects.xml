@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritAspectLowEnergy>Yetersiz Ruh enerjisi ({0} gerekir).</TM_SpiritAspectLowEnergy>
+  <TM_SpiritAspectNeedMentalBreak>Hedef zihinsel çöküntü yaşıyor olmalıdır.</TM_SpiritAspectNeedMentalBreak>
+  <TM_SpiritAspectSereneTouchApplied>{0}, {1} ile huzurlu bir rüya paylaşarak zihinsel çöküntüsünü sonlandırdı.</TM_SpiritAspectSereneTouchApplied>
+  <TM_SpiritAspectEtherealMendApplied>{0}, {1} içine onarıcı Ruh özü kanalize etti.</TM_SpiritAspectEtherealMendApplied>
+  <TM_SpiritAspectHauntReason>{0} adlı kişinin hayaletimsi varlığından dehşete düştü.</TM_SpiritAspectHauntReason>
+</LanguageData>

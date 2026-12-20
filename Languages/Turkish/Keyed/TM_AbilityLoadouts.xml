@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AbilityBar_Button>Yetenek Çubuğu</TM_AbilityBar_Button>
+  <TM_AbilityBar_Desc>Öğrenilmiş RWoM yeteneklerini gizleyin veya yetenek dizilimleri arasında geçiş yapın. Dizilimler arasında dönmek için Shift-tık yapın.</TM_AbilityBar_Desc>
+  <TM_AbilityBar_Title>Yetenek Çubuğu — {0}</TM_AbilityBar_Title>
+  <TM_AbilityBar_All>Tümü</TM_AbilityBar_All>
+  <TM_AbilityBar_New>Yeni</TM_AbilityBar_New>
+  <TM_AbilityBar_DefaultName>Dizilim {0}</TM_AbilityBar_DefaultName>
+  <TM_AbilityBar_Configure>Yapılandır...</TM_AbilityBar_Configure>
+  <TM_AbilityBar_UseAll>Tümünü Göster Modu</TM_AbilityBar_UseAll>
+  <TM_AbilityBar_ShowAll>Tümünü Görünür Yap</TM_AbilityBar_ShowAll>
+  <TM_AbilityBar_Active>Aktif</TM_AbilityBar_Active>
+  <TM_AbilityBar_Activate>Etkinleştir</TM_AbilityBar_Activate>
+  <TM_AbilityBar_Delete>Sil</TM_AbilityBar_Delete>
+</LanguageData>

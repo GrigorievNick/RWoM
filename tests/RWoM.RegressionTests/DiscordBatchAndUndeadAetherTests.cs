@@ -519,8 +519,13 @@ internal static class DiscordBatchAndUndeadAetherTests
         necroComp.Mana.lastGainPct = 0.0012f;
         Check.Equal(0, necroComp.Mana.GUIChangeArrow, "Full 100/100 mana reports steady 0 GUIChangeArrow instead of pulsing -1/+1");
 
-        // Case A: Aether Flow ENABLED, normal 100% ambient density -> fresh undead starts at 50% internal buffer (recharging=true),
-        // actively pumps noticeable ambient Aether until buffer hits 100%, then coasts 100% -> 50% without polling air or Necromancer!
+        // Case A (explicit 100% coverage share to verify full buffer hysteresis/anti-flicker contract):
+        // Fresh undead starts at 50% internal buffer (recharging=true), actively pumps noticeable ambient Aether until buffer hits 100%,
+        // then coasts 100% -> 50% without polling air or Necromancer!
+        float prevCoverageShare = Settings.Instance.undeadAetherCoverageShare;
+        Settings.Instance.undeadAetherCoverageShare = 1.0f;
+        try
+        {
         UndeadInternalManaBuffer.SetState(undead1, 0.50f, recharging: true);
         UndeadInternalManaBuffer.SetState(undead2, 0.50f, recharging: true);
         necroComp.Mana.CurLevel = 0.80f;
@@ -621,8 +626,15 @@ internal static class DiscordBatchAndUndeadAetherTests
         necroComp.Mana.GainNeed(1f);
         Check.Equal(0f, necroComp.Mana.drainUndeadAetherCovered,
             "Disabled Aether Flow draws 0 ambient Aether for undead");
-        Check.Equal(true, Mathf.Abs(necroComp.Mana.drainUndead - expectedTotalUpkeep) < 1e-5f,
-            $"Classic Necromancer drain ({necroComp.Mana.drainUndead}) equals total upkeep ({expectedTotalUpkeep})");
+        // At 42% density (< 50%), Option A applies a small low-Aether strain (+4% -> 1.04x classic base upkeep).
+        float expectedClassicUpkeep = expectedTotalUpkeep / 1.04f;
+        Check.Equal(true, Mathf.Abs(necroComp.Mana.drainUndead - expectedClassicUpkeep) < 1e-5f,
+            $"Classic Necromancer drain ({necroComp.Mana.drainUndead}) equals base upkeep without low-Aether penalty ({expectedClassicUpkeep})");
+        }
+        finally
+        {
+            Settings.Instance.undeadAetherCoverageShare = prevCoverageShare;
+        }
     }
 
     private static void HighCostExplosionInAetherStarvedPocketSafeAndCastable(RuntimeFixture f)

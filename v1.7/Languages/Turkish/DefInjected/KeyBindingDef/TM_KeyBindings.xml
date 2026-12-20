@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Key_OpenGrimoire.label>Büyü Kitabını aç</TM_Key_OpenGrimoire.label>
+  <TM_Key_OpenColonyAtlas.label>Koloni Atlasını aç/kapat</TM_Key_OpenColonyAtlas.label>
+  <TM_Key_CycleLoadout.label>yetenek çubuğu düzenini değiştir</TM_Key_CycleLoadout.label>
+  <TM_Key_AbilitySlot1.label>yetenek yuvası 1</TM_Key_AbilitySlot1.label>
+  <TM_Key_AbilitySlot2.label>yetenek yuvası 2</TM_Key_AbilitySlot2.label>
+  <TM_Key_AbilitySlot3.label>yetenek yuvası 3</TM_Key_AbilitySlot3.label>
+  <TM_Key_AbilitySlot4.label>yetenek yuvası 4</TM_Key_AbilitySlot4.label>
+  <TM_Key_AbilitySlot5.label>yetenek yuvası 5</TM_Key_AbilitySlot5.label>
+  <TM_Key_AbilitySlot6.label>yetenek yuvası 6</TM_Key_AbilitySlot6.label>
+  <TM_Key_AbilitySlot7.label>yetenek yuvası 7</TM_Key_AbilitySlot7.label>
+  <TM_Key_AbilitySlot8.label>yetenek yuvası 8</TM_Key_AbilitySlot8.label>
+  <TM_Key_AbilitySlot9.label>yetenek yuvası 9</TM_Key_AbilitySlot9.label>
+  <TM_Key_AbilitySlot10.label>yetenek yuvası 10</TM_Key_AbilitySlot10.label>
+</LanguageData>

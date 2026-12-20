@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaBeacon.label>mana feneri</TM_ManaBeacon.label>
+  <TM_ManaBeacon.description>Duvarların arasından bile 5 hücre yarıçapındaki bağlı yapılarınız arasında mana ve majoyakıt aktarır. Komşu fenerler ağı genişletir. Her ağ, elektrik tüketmeden saniyede en fazla 10 mana ve 5 majoyakıt aktarır. Bağlı bir yapının her kaynağı için bağımsız olarak gönderme, alma veya devre dışı bırakma seçilebilir. Alıcılar belirlenen stok seviyesine uyar.</TM_ManaBeacon.description>
+</LanguageData>

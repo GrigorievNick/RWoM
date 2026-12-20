@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ManaPotionHigh.stages.0.label>mana dalgalanması</ManaPotionHigh.stages.0.label>
+  <ManaPotionHigh.stages.0.description>Bu güç... bunaltıcı. Evrenin kudretini parmak uçlarımda hissediyorum ama kemiklerimi küle çeviriyor.</ManaPotionHigh.stages.0.description>
+  <!-- Mana potion addiction -->
+  <ManaPotionWithdrawal.stages.1.label>mana iksiri yoksunluğu</ManaPotionWithdrawal.stages.1.label>
+  <ManaPotionWithdrawal.stages.1.description>Püf... Etrafımdaki her şey sis içinde gibi. Odaklanmakta zorlanıyorum ve kendi bedenim üzerindeki kontrolümü kaybediyor gibiyim. Mananın ruhumu yeniden doldurduğunu hissetmem gerek.</ManaPotionWithdrawal.stages.1.description>
+</LanguageData>

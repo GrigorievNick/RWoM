@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>Домішка: {0} ({1}%)</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>Рунний манапровід (надпровідний канал)</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>Ефірна решітка-фільтр (блокує шкідливі міазми)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Ефірний фільтр (90% чистої мани, блокує всі домішки)</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>Планетарні лей-лінії та ефірні фронти</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>Щільність мани: {0}% · Дрейф: {1} · Фронт: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>Топографія: {0} (Резонанс лей-ліній {1}%)</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>Очистити незавершений цикл кристалізації для іншої фракції.</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>Очікування подачі з труби · Фільтр: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>Кристалізація ({0}): {1}% ({2}/{3}) · Фільтр: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>Формування кристала ({0}): {1}% (залишилось {2} год) · Фільтр: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>Чистий манакристал (+300%)</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>Кристал Аніми (+180% і затишок)</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>Дикий кристал (+400% форсаж)</TM_CrucibleFuel_Wild>
@@ -300,4 +302,26 @@
   <TM_GeomanticLeyTap_TooClose>Занадто близько до іншого колодязя «Серце гори» (мінімум {0} клітинок).</TM_GeomanticLeyTap_TooClose>
   <TM_AetherWindmill_InspectBecalmed>Ротор у штилі (течія {0} кл/с, {1}% ефіру) — поставте в потік або тягу ефіру</TM_AetherWindmill_InspectBecalmed>
   <TM_AetherWindmill_InspectSpinning>Ротор обертається ({0} кл/с, {1}% об/хв) · Верстаки поруч: +{2}% швидкості</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Пастка ефіру вимкнена (немає енергії або вимкнена)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Пастка ефіру неактивна (потрібен сирий магіцит)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>Утримання ефіру: радіус {0} · сер. щільність {1}% · гасіння вітру {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Кристал: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Оберіть тип кристала мани для завантаження в дзвін (до 4 шт.; при зміні завантажені кристали витягуються). Тип змінює ефективність: Порожнеча 1.35x (+1.0r), Некротичний 1.15x (+0.5r), Чистий 1.00x, Дикий 0.85x (+0.5r), Аніма 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>Очікування кристалів (0/4 · обрано: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>Пригнічення ({0} {1}/{2} · потужн. {3}% · радіус {4}): збір {5}/крок</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Культивирований магічний кущ (масштабується від росту; значення показано при 100% зрілості). М'яко випромінює до {0} фонового ефіру (межа {1}% щільності) та {2} очисної домішки «{3}».</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Не прив'язаний</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Прив'язати: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Прив'язати обеліск контролю нежиті до некроманта на цій мапі (макс. 4 обеліски на некроманта). У радіусі 8,9 клітини від Серця колонії та за наявності некрокристалів (1 на 2 ігрові дні) збільшує безпечний ліміт контролю нежиті на +5 слотів.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>На мапі немає колоністів із магією</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Зняти прив'язку</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>У {0} уже прив'язано {1}/{2} обелісків контролю на цій мапі.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Прив'язаний до: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Серце колонії: підключено</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Серце колонії: поза радіусом (8,9 кл.)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Активний: +{0} слотів контролю нежиті</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Неактивний: потрібен некрокристал</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Неактивний: вимкнений</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Неактивний: прив'яжіть некроманта</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Неактивний: прив'язаний некромант на іншій мапі</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

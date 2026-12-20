@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnchantedBodyHD.label>Büyülü Beden</TM_EnchantedBodyHD.label>
+  <TM_EnchantedBodyHD.description>Fiziksel yetenekleri artırmak için büyülü vücut parçaları oluşturma.</TM_EnchantedBodyHD.description>
+  <TM_EnchantedBodyHD.stages.0.label>El</TM_EnchantedBodyHD.stages.0.label>
+  <TM_EnchantedBodyHD.stages.1.label>İki El</TM_EnchantedBodyHD.stages.1.label>
+  <TM_EnchantedBodyHD.stages.2.label>Eller ve gözler</TM_EnchantedBodyHD.stages.2.label>
+  <TM_EnchantedBodyHD.stages.3.label>Eller ve gözler ++</TM_EnchantedBodyHD.stages.3.label>
+  <TM_EnchantedAuraHD.label>Aura Büyüsü</TM_EnchantedAuraHD.label>
+  <TM_EnchantedAuraHD.description>Büyülü bir görünüm piyonu çevreleyerek güzellik, zarafet ve çekicilik olarak görülen nitelikleri güçlendirir.</TM_EnchantedAuraHD.description>
+  <TM_EnchantedAuraHD.stages.0.label>I</TM_EnchantedAuraHD.stages.0.label>
+  <TM_EnchantedAuraHD.stages.1.label>II</TM_EnchantedAuraHD.stages.1.label>
+  <TM_EnchantedAuraHD.stages.2.label>III</TM_EnchantedAuraHD.stages.2.label>
+  <TM_EnchantedAuraHD.stages.3.label>IV</TM_EnchantedAuraHD.stages.3.label>
+  <TM_ShapeshiftHD.label>Şekil Değiştirici</TM_ShapeshiftHD.label>
+  <TM_ShapeshiftHD.description>Şekil değiştiricinin büründüğü herhangi bir hayvan formunun gücünü artırır.</TM_ShapeshiftHD.description>
+  <TM_ShapeshiftHD.stages.0.label>I</TM_ShapeshiftHD.stages.0.label>
+  <TM_ShapeshiftHD.stages.1.label>II</TM_ShapeshiftHD.stages.1.label>
+  <TM_ShapeshiftHD.stages.2.label>III</TM_ShapeshiftHD.stages.2.label>
+  <TM_ShapeshiftHD.stages.3.label>IV</TM_ShapeshiftHD.stages.3.label>
+  <TM_WeaponEnchantment_FireHD.label>Büyülü Silah</TM_WeaponEnchantment_FireHD.label>
+  <TM_WeaponEnchantment_FireHD.description>Şu anda kuşanılmış silahı hedefi yakabilen veya tutuşturabilen element ateşiyle büyüler. Silah çıkarılır veya değiştirilirse bu büyü sona erer.</TM_WeaponEnchantment_FireHD.description>
+  <TM_WeaponEnchantment_FireHD.stages.0.label>Ateş (I)</TM_WeaponEnchantment_FireHD.stages.0.label>
+  <TM_WeaponEnchantment_FireHD.stages.1.label>Ateş (II)</TM_WeaponEnchantment_FireHD.stages.1.label>
+  <TM_WeaponEnchantment_FireHD.stages.2.label>Ateş (III)</TM_WeaponEnchantment_FireHD.stages.2.label>
+  <TM_WeaponEnchantment_FireHD.stages.3.label>Ateş (IV)</TM_WeaponEnchantment_FireHD.stages.3.label>
+  <TM_WeaponEnchantment_IceHD.label>Büyülü Silah</TM_WeaponEnchantment_IceHD.label>
+  <TM_WeaponEnchantment_IceHD.description>Şu anda kuşanılmış silahı hedefi yavaşlatabilen element buzuyla büyüler. Silah çıkarılır veya değiştirilirse bu büyü sona erer.</TM_WeaponEnchantment_IceHD.description>
+  <TM_WeaponEnchantment_IceHD.stages.0.label>Buz (I)</TM_WeaponEnchantment_IceHD.stages.0.label>
+  <TM_WeaponEnchantment_IceHD.stages.1.label>Buz (II)</TM_WeaponEnchantment_IceHD.stages.1.label>
+  <TM_WeaponEnchantment_IceHD.stages.2.label>Buz (III)</TM_WeaponEnchantment_IceHD.stages.2.label>
+  <TM_WeaponEnchantment_IceHD.stages.3.label>Buz (IV)</TM_WeaponEnchantment_IceHD.stages.3.label>
+  <TM_WeaponEnchantment_LitHD.label>Büyülü Silah</TM_WeaponEnchantment_LitHD.label>
+  <TM_WeaponEnchantment_LitHD.description>Şu anda kuşanılmış silahı hedefin içinden sersemletici şok dalgaları gönderen element yıldırımıyla büyüler. Silah çıkarılır veya değiştirilirse bu büyü sona erer.</TM_WeaponEnchantment_LitHD.description>
+  <TM_WeaponEnchantment_LitHD.stages.0.label>Sersemletme (I)</TM_WeaponEnchantment_LitHD.stages.0.label>
+  <TM_WeaponEnchantment_LitHD.stages.1.label>Sersemletme (II)</TM_WeaponEnchantment_LitHD.stages.1.label>
+  <TM_WeaponEnchantment_LitHD.stages.2.label>Sersemletme (III)</TM_WeaponEnchantment_LitHD.stages.2.label>
+  <TM_WeaponEnchantment_LitHD.stages.3.label>Sersemletme (IV)</TM_WeaponEnchantment_LitHD.stages.3.label>
+  <TM_WeaponEnchantment_DarkHD.label>Büyülü Silah</TM_WeaponEnchantment_DarkHD.label>
+  <TM_WeaponEnchantment_DarkHD.description>Şu anda kuşanılmış silahı körlüğe neden olan karanlık dokunuşuyla büyüler. Silah çıkarılır veya değiştirilirse bu büyü sona erer.</TM_WeaponEnchantment_DarkHD.description>
+  <TM_WeaponEnchantment_DarkHD.stages.0.label>Körlük (I)</TM_WeaponEnchantment_DarkHD.stages.0.label>
+  <TM_WeaponEnchantment_DarkHD.stages.1.label>Körlük (II)</TM_WeaponEnchantment_DarkHD.stages.1.label>
+  <TM_WeaponEnchantment_DarkHD.stages.2.label>Körlük (III)</TM_WeaponEnchantment_DarkHD.stages.2.label>
+  <TM_WeaponEnchantment_DarkHD.stages.3.label>Körlük (IV)</TM_WeaponEnchantment_DarkHD.stages.3.label>
+</LanguageData>

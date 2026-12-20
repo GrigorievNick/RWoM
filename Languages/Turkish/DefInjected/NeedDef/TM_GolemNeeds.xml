@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GolemEnergy.label>enerji</TM_GolemEnergy.label>
+  <TM_GolemEnergy.description>Golemin enerji seviyesi.</TM_GolemEnergy.description>
+  <TM_GolemRage.label>öfke</TM_GolemRage.label>
+  <TM_GolemRage.description>Golemin öfke seviyesi.</TM_GolemRage.description>
+</LanguageData>

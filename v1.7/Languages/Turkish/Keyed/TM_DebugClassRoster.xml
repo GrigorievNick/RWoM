@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RosterPreferred>Tüm sınıflar (yeni temelleri tercih et)</TM_RosterPreferred>
+  <TM_RosterFoundations>Yalnızca yeni temeller</TM_RosterFoundations>
+  <TM_RosterClassicNative>Yerel klasikler (Klasiği koru)</TM_RosterClassicNative>
+  <TM_RosterMigration>Yerel klasikler (yüklemede dönüşüme izin ver)</TM_RosterMigration>
+  <TM_RosterAddons>Kure dâhil klasik eklenti sınıfları</TM_RosterAddons>
+  <TM_RosterReport>Sınıf kadrosu: {1} kolonistten {0} tanesi oluşturuldu. Her sınıf için günlüğe bak.</TM_RosterReport>
+</LanguageData>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritFirebolt.reportString>ruh konağı aracılığıyla ateş oku atıyor.</TM_SpiritFirebolt.reportString>
+  <TM_SpiritIcebolt.reportString>ruh konağı aracılığıyla buz oku atıyor.</TM_SpiritIcebolt.reportString>
+  <TM_SpiritFireball.reportString>ruh konağı aracılığıyla ateş topu atıyor.</TM_SpiritFireball.reportString>
+  <TM_SpiritSnowball.reportString>ruh konağı aracılığıyla kartopu atıyor.</TM_SpiritSnowball.reportString>
+  <TM_SpiritFireclaw.reportString>ruh konağı aracılığıyla ateş pençesi atıyor.</TM_SpiritFireclaw.reportString>
+  <TM_SpiritBlizzard.reportString>ruh konağı aracılığıyla tipi büyüsü yapıyor.</TM_SpiritBlizzard.reportString>
+  <TM_SpiritFrostRay.reportString>ruh konağı aracılığıyla don ışını atıyor.</TM_SpiritFrostRay.reportString>
+  <TM_SpiritFrostRay_I.reportString>ruh konağı aracılığıyla don ışını atıyor.</TM_SpiritFrostRay_I.reportString>
+  <TM_SpiritFrostRay_II.reportString>ruh konağı aracılığıyla don ışını atıyor.</TM_SpiritFrostRay_II.reportString>
+  <TM_SpiritFrostRay_III.reportString>ruh konağı aracılığıyla don ışını atıyor.</TM_SpiritFrostRay_III.reportString>
+  <TM_SpiritFirestorm.reportString>ruh konağı aracılığıyla ateş fırtınası yapıyor.</TM_SpiritFirestorm.reportString>
+</LanguageData>

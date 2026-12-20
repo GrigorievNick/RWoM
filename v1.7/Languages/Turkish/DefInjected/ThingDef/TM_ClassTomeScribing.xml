@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_UnfinishedMasterTome.label>tamamlanmamış ustalık kitabı</TM_UnfinishedMasterTome.label>
+  <TM_UnfinishedMasterTome.description>Yükselmiş bir büyücü, bu boş kitabı kendi disiplini için bir Ustalık Kitabı olarak işleyebilir.</TM_UnfinishedMasterTome.description>
+  <TM_UnfinishedMasterTome.comps.0.useLabel>İşle: {0_label}</TM_UnfinishedMasterTome.comps.0.useLabel>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicalGravEngine.label>büyülü grav motoru</TM_MagicalGravEngine.label>
+  <TM_MagicalGravEngine.description>Standart bir grav motorunun kaldırma kapasitesine sahip, inşa edilebilir bir arkana grav motoru. Yalnızca büyülü grav alanı genişleticilerini kullanır ve sıradan grav gemisi ekipmanları ile büyülü iticileri destekler. 100 majoyakıt ve 500 mana depolar, boş başlar ve her ikisini de mana fenerleri aracılığıyla sağlar. Büyücüler mana rezervini şarj edebilir; majoyakıt da manaya dönüştürülebilir. Ek fırlatma ücreti tüketmez. Kolonistler dönüş mührü almak için çekirdeğe yaklaşabilir. Her mührün bakımı günde 1 majoyakıta mal olur. Dönüş karakter başına 10 majoyakıt harcar; tüm kervan hayvanları, mahkûmları ve yüküyle birlikte dönebilir.</TM_MagicalGravEngine.description>
+  <TM_MagicalGravExtender.label>büyülü grav alanı genişleticisi</TM_MagicalGravExtender.label>
+  <TM_MagicalGravExtender.description>Büyülü bir grav motorunun alanını ve altyapı desteğini genişletir. Yüklü grav gemisi kurallarının destek, menzil ve genişletici sınırını kullanır. Sıradan grav motorlarına bağlanamaz.</TM_MagicalGravExtender.description>
+</LanguageData>

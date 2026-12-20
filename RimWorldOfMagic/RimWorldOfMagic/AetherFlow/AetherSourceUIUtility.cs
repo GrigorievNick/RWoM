@@ -208,8 +208,8 @@ namespace TorannMagic.AetherFlow
                 return true;
             }
 
-            // 2. Anima Tree & Pomana Bush
-            if (dn == "Plant_TreeAnima" || dn == "TM_Plant_Pomanasyrrium")
+            // 2. Anima Tree
+            if (dn == "Plant_TreeAnima")
             {
                 string aRate = FormatPctRate(0.085f);
                 string gRate = FormatPctRate(0.065f);
@@ -222,6 +222,25 @@ namespace TorannMagic.AetherFlow
                     "TM_AetherSource_AnimaPlantDesc",
                     "Living Anima conduit (active at all growth stages). Continuously radiates {0} ambient Aether up to 175% local density and {1} purifying {2}, which boosts mage recovery by +50% and neutralizes Necrotic Miasma.",
                     aRate, gRate, gName);
+                desc = new AetherSourceDescriptor(true, false, shortStr, detailStr);
+                return true;
+            }
+
+            // 2b. Pomana Bush (weak growth-scaled Option A emitter)
+            if (dn == "TM_Plant_Pomanasyrrium")
+            {
+                string aRate = FormatPctRate(MapComponent_AetherFlow.PomanaMaxAetherPerStep);
+                string gRate = FormatPctRate(MapComponent_AetherFlow.PomanaMaxAnimaGracePerStep);
+                int ceilPct = Mathf.RoundToInt(MapComponent_AetherFlow.PomanaAetherCeiling * 100f);
+                string gName = ImpurityName(TMAetherImpurityRegistry.SlotAnimaGrace);
+                string shortStr = TrFmt(
+                    "TM_AetherSource_ArtWithImpurity",
+                    "{0} Aether (up to {1}%) · {2} {3}",
+                    aRate, ceilPct, gRate, gName);
+                string detailStr = TrFmt(
+                    "TM_AetherSource_PomanaPlantDesc",
+                    "Cultivated arcane bush (scales with growth; values shown at 100% maturity). Gently radiates up to {0} ambient Aether (capped at {1}% density) and {2} purifying {3}.",
+                    aRate, ceilPct, gRate, gName);
                 desc = new AetherSourceDescriptor(true, false, shortStr, detailStr);
                 return true;
             }
@@ -245,12 +264,15 @@ namespace TorannMagic.AetherFlow
             // 4. Tree of Knowledge (ambient Aether siphon)
             if (dn == Plant_TreeOfKnowledge.TreeDefName)
             {
-                float drainStep = -Plant_TreeOfKnowledge.BaseGrowingDrainPerStep;
+                float treeDrainSetting = ModOptions.Settings.Instance != null
+                    ? ModOptions.Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(ModOptions.Settings.Instance.treeOfKnowledgeAetherDrainMultiplier)
+                    : 1.0f;
+                float drainStep = -Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * treeDrainSetting;
                 if (thing is Plant_TreeOfKnowledge liveTree && liveTree.Spawned)
                 {
                     float matureFactor = liveTree.Growth >= 0.99f ? Plant_TreeOfKnowledge.MatureMaintenanceDrainFactor : 1.0f;
                     float groveScale = Mathf.Max(1f, liveTree.LastGroveDrainScale);
-                    drainStep = -Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * matureFactor * groveScale;
+                    drainStep = -Plant_TreeOfKnowledge.BaseGrowingDrainPerStep * matureFactor * groveScale * treeDrainSetting;
                 }
                 string dRate = FormatPctRate(drainStep);
                 string shortStr = TrFmt(
@@ -341,7 +363,7 @@ namespace TorannMagic.AetherFlow
             }
 
             // 9. Mana Crucible (live / selected crystal exhaust readout)
-            if (dn == "TM_ManaCrucible")
+            if (dn == "TM_ManaCrucible" || dn == "TM_ManaCrucible_Medieval" || dn == "TM_ManaCrucible_Neolithic")
             {
                 var cruc = (thing as ThingWithComps)?.GetComp<CompManaCrucible>();
                 AetherCrucibleFuelMode mode = cruc != null

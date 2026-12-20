@@ -1,0 +1,17 @@
+ID: rwom_integrations
+Title: Mod Integrations & UI Support
+Description: RimHUD, [LFS] UI Rethemed, Alpha Books, Medieval Overhaul, ICE: Codex, and In-game wiki.
+
+ENDTAGS
+
+#RWoM Integrations bridges RimWorld of Magic with popular UI, book, overhaul, and wiki mods using zero hard dependencies.#
+
+#RimHUD: custom Mana, Stamina, Class, Undead Control, and Aether widgets plus the built-in "A RimWorld of Magic" preset.#
+
+#[LFS] UI Rethemed: 54 class TraitLookDefs, dedicated Magic Research Wheel, and 5 Colonist Card StatusLineDefs.#
+
+#Alpha Books: RWoM class and spell books spawn in Ruined Library quests. Medieval Overhaul: 14 zero-electricity Neolithic/Medieval Aether buildings.#
+
+#Wiki support: Built-in Grimoire Encyclopedia, ICE: Codex cards, and Epicguru's In-game wiki external pages.#
+
+~rwom_overview~

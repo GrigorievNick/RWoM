@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_LightLance.label>ışık mızrağı</Projectile_LightLance.label>
+  <FlyingObject_LightLance.label>ışık mızrağı</FlyingObject_LightLance.label>
+  <Projectile_Sunfire.label>güneş ışığı</Projectile_Sunfire.label>
+  <Projectile_Sunfire_I.label>güneş ışığı</Projectile_Sunfire_I.label>
+  <Projectile_Sunfire_II.label>güneş ışığı</Projectile_Sunfire_II.label>
+  <Projectile_Sunfire_III.label>güneş ışığı</Projectile_Sunfire_III.label>
+  <Projectile_LightSkip.label>ışık sıçrayışı</Projectile_LightSkip.label>
+  <Projectile_LightSkipMass.label>toplu ışık sıçrayışı</Projectile_LightSkipMass.label>
+  <Projectile_Refraction.label>kırılma</Projectile_Refraction.label>
+  <Projectile_SpiritOfLight.label>ışık ruhu</Projectile_SpiritOfLight.label>
+  <FlyingObject_SpiritOfLight.label>ışık ruhu</FlyingObject_SpiritOfLight.label>
+  <Projectile_LightLaser.label>ışık ışını</Projectile_LightLaser.label>
+  <Projectile_CreateLight.label>ışık yarat</Projectile_CreateLight.label>
+</LanguageData>

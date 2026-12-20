@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Wanderer-->
+	<TM_WandererCraft.label>Gezgin</TM_WandererCraft.label>
+	<TM_WandererCraft.description>Sıkı çalışma ve yaratıcılık sayesinde özelliklerinizi geliştirin. Daha fazla ayrıntı için yetenekler bölümüne bakın.</TM_WandererCraft.description>
+	<!-- Cantrips-->
+	<TM_Cantrips.label>Basit Büyüler</TM_Cantrips.label>
+	<TM_Cantrips.description>Gezgin büyücüler sınıfa özgü yeteneklere sahip değildir; bunun yerine genel büyülerde ustalaşırlar.
+
+Çoğu büyücü basit büyüleri ek eğitim gerektirmeyen küçük kolaylıklar olarak öğrenir, ancak Gezgin farklı bir yaklaşım benimser. Basit büyüleri anlamaya zaman ve çaba harcayarak Gezgin, neredeyse tüm genel yetenekleri kullanışlılık, güç ve verimlilik açısından geliştirebilir.
+
+Daha fazla ayrıntı için yetenekler bölümüne bakın.</TM_Cantrips.description>
+</LanguageData>

@@ -78,6 +78,9 @@ namespace TorannMagic.ModOptions
         public bool aetherColorblindPalette = false;
         public bool hardcoreAetherConservation = false;
         public float aetherViscosity = 1.0f;
+        public float undeadAetherCoverageShare = 0.50f;
+        public float undeadAetherDrainMultiplier = 1.0f;
+        public float treeOfKnowledgeAetherDrainMultiplier = 1.0f;
         public bool migratedAetherOverlayDefaultHotkeys = false;
         public bool showGrimoireMilestoneAlert = true;
         public bool showTacticalStatusAlerts = true;
@@ -204,6 +207,15 @@ namespace TorannMagic.ModOptions
         public static float ClampAetherViscosity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.05f ? 1.0f : val, 0.40f, 2.00f);
 
+        public static float ClampUndeadAetherCoverageShare(float val)
+            => Mathf.Clamp01(float.IsNaN(val) || float.IsInfinity(val) ? 0.50f : val);
+
+        public static float ClampUndeadAetherDrainMultiplier(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 1.0f : val, 0.10f, 5.00f);
+
+        public static float ClampTreeOfKnowledgeAetherDrainMultiplier(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 1.0f : val, 0.10f, 5.00f);
+
         public static float ClampArcaneWeaknessDailyManaLimit(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 300f : val, 50f, 1000f);
 
@@ -273,6 +285,12 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
             Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
             this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);
+            Scribe_Values.Look<float>(ref this.undeadAetherCoverageShare, "undeadAetherCoverageShare", 0.50f, false);
+            this.undeadAetherCoverageShare = ClampUndeadAetherCoverageShare(this.undeadAetherCoverageShare);
+            Scribe_Values.Look<float>(ref this.undeadAetherDrainMultiplier, "undeadAetherDrainMultiplier", 1.0f, false);
+            this.undeadAetherDrainMultiplier = ClampUndeadAetherDrainMultiplier(this.undeadAetherDrainMultiplier);
+            Scribe_Values.Look<float>(ref this.treeOfKnowledgeAetherDrainMultiplier, "treeOfKnowledgeAetherDrainMultiplier", 1.0f, false);
+            this.treeOfKnowledgeAetherDrainMultiplier = ClampTreeOfKnowledgeAetherDrainMultiplier(this.treeOfKnowledgeAetherDrainMultiplier);
             Scribe_Values.Look<bool>(ref this.migratedAetherOverlayDefaultHotkeys, "migratedAetherOverlayDefaultHotkeys", false, false);
             Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
             Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);

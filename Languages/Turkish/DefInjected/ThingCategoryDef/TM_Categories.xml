@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicItems.label>Büyülü eşyalar</TM_MagicItems.label>
+  <TM_SkillBooks.label>Yetenek kitapları</TM_SkillBooks.label>
+  <TM_Scrolls.label>Parşömenler</TM_Scrolls.label>
+  <TM_Magicyte.label>Arıtılmış majisit</TM_Magicyte.label>
+  <TM_MagicEquipment.label>Büyülü ekipman</TM_MagicEquipment.label>
+  <TM_MagicArtifacts.label>Büyülü eserler</TM_MagicArtifacts.label>
+  <TM_MagicApparel.label>Büyülü giysi</TM_MagicApparel.label>
+  <TM_MagicWeapons.label>Büyülü silahlar</TM_MagicWeapons.label>
+  <TM_MagicWeaponsMelee.label>Büyülü yakın dövüş silahları</TM_MagicWeaponsMelee.label>
+  <TM_MagicWeaponsRanged.label>Büyülü menzilli silahlar</TM_MagicWeaponsRanged.label>
+  <TM_MagicWeaponsFoci.label>Büyü odakları</TM_MagicWeaponsFoci.label>
+</LanguageData>

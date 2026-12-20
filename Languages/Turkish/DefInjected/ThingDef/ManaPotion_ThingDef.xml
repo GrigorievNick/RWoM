@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ManaPotion.label>Mana iksiri</ManaPotion.label>
+  <ManaPotion.description>Büyücülerin manayı hızla yenilemesini sağlayan büyülü bir iksir. Vücudun mana emilimine karşı doğal direncini geçici olarak bastırır. Üretici, bu tür sınırları aşmanın zihinsel ve duyusal bozukluklara yol açabileceği konusunda uyarır.</ManaPotion.description>
+  <ManaPotion.ingestible.ingestCommandString>{0} tüketildi</ManaPotion.ingestible.ingestCommandString>
+  <ManaPotion.ingestible.ingestReportString>{0} tüketildi.</ManaPotion.ingestible.ingestReportString>
+</LanguageData>

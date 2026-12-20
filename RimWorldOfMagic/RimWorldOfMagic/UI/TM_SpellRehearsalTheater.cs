@@ -72,7 +72,10 @@ namespace TorannMagic.Hud
 
             TM_VisualPalette pal = TM_SchoolVisualProfile.ResolvePalette(caster, Ability, Ability.MainVerb?.defaultProjectile);
             float rankScale = TM_SchoolVisualProfile.RankScaleFactor(PreviewRank);
-            bool isSelfSpell = IsSelfOrAuraAbility(Ability);
+            PreviewMode mode = ResolvePreviewMode(Ability);
+            bool isSelfSpell = mode == PreviewMode.SelfAura;
+            bool isSupportAlly = mode == PreviewMode.SupportAlly;
+            bool isGroundAoE = mode == PreviewMode.GroundAoE;
 
             GameFont prevFont = Text.Font;
             TextAnchor prevAnchor = Text.Anchor;
@@ -125,16 +128,20 @@ namespace TorannMagic.Hud
                         }
                     }
 
-                    // Draw Caster (live pawn portrait or stylized mage silhouette)
-                    DrawCasterFigure(caster, casterPos, pal, t < 0.9f);
-                    if (!isSelfSpell)
-                        DrawTrainingDummy(dummyPos, t >= 1.55f && t < 1.85f);
-
                     Texture2D haloTex = TM_VfxTextureCache.GetTexture("Vfx/Elements/TMVfx_SoftHalo");
                     Texture2D ringOuter = TM_VfxTextureCache.GetTexture("Vfx/Elements/TMVfx_RuneRingOuter");
                     Texture2D ringOuterGlow = TM_VfxTextureCache.GetTexture("Vfx/Elements/TMVfx_RuneRingOuter_glow");
                     Texture2D ringInner = TM_VfxTextureCache.GetTexture("Vfx/Elements/TMVfx_RuneRingInner");
                     Texture2D reticleTex = TM_VfxTextureCache.GetTexture("Vfx/Elements/TMVfx_TargetReticle");
+
+                    // Draw Caster (live pawn portrait or stylized mage silhouette)
+                    DrawCasterFigure(caster, casterPos, pal, t < 0.9f);
+                    if (isSupportAlly)
+                        DrawAllyFigure(dummyPos, pal, t >= 1.10f && t < 2.10f);
+                    else if (mode == PreviewMode.Projectile)
+                        DrawTrainingDummy(dummyPos, t >= 1.55f && t < 1.85f);
+                    else if (isGroundAoE && reticleTex != null)
+                        DrawRotatedSprite(reticleTex, new Rect(0f, 0f, 1f, 1f), dummyPos + new Vector2(0f, 10f), new Vector2(54f * rankScale, 28f * rankScale), now * 16f, new Color(pal.Primary.r, pal.Primary.g, pal.Primary.b, 0.55f));
 
                     // PHASE 1: Warmup 2.5D Standing Cast Circle + Tactical Telegraph (0 .. 0.80s)
                     if (t < 0.82f)
@@ -179,8 +186,8 @@ namespace TorannMagic.Hud
                         }
                     }
 
-                    // PHASE 2: Flight / Self-Cast Channel (0.68 .. 1.55s)
-                    if (!isSelfSpell && t >= 0.68f && t < 1.55f)
+                    // PHASE 2: Flight / Support Link / Ground Sigil (0.68 .. 1.55s)
+                    if (mode == PreviewMode.Projectile && t >= 0.68f && t < 1.55f)
                     {
                         float u = (t - 0.68f) / (1.55f - 0.68f);
                         Vector2 p0 = casterPos + new Vector2(22f, -6f);
@@ -190,7 +197,7 @@ namespace TorannMagic.Hud
                         Vector2 tang = 2f * (1f - u) * (p1 - p0) + 2f * u * (p2 - p1);
                         float angDeg = Mathf.Atan2(tang.y, tang.x) * Mathf.Rad2Deg + 90f;
 
-                        ResolveFlightElement(pal.FlightVfxDefName, out string basePath, out string glowPath, out int cols, out int rows, out int frames);
+                        ResolveFlightElement(pal.FlightVfxDefName, pal.School, out string basePath, out string glowPath, out int cols, out int rows, out int frames);
                         Texture2D fBase = TM_VfxTextureCache.GetTexture(basePath);
                         Texture2D fGlow = TM_VfxTextureCache.GetTexture(glowPath);
                         int fIdx = Mathf.FloorToInt(now * 24f) % Mathf.Max(1, frames);
@@ -217,11 +224,49 @@ namespace TorannMagic.Hud
                             });
                         }
                     }
+                    else if (isSupportAlly && t >= 0.68f && t < 1.85f)
+                    {
+                        float u = Mathf.Clamp01((t - 0.68f) / 0.55f);
+                        float fade = t < 1.50f ? 1f : Mathf.Clamp01(1f - (t - 1.50f) / 0.35f);
+                        Vector2 p0 = casterPos + new Vector2(20f, -4f);
+                        Vector2 p2 = dummyPos + new Vector2(0f, -4f);
+                        Vector2 beamPos = Vector2.Lerp(p0, p2, 0.5f * u + 0.5f);
+                        float len = Vector2.Distance(p0, p2) * u;
+                        float ang = Mathf.Atan2(p2.y - p0.y, p2.x - p0.x) * Mathf.Rad2Deg;
+                        if (haloTex != null)
+                            DrawRotatedSprite(haloTex, new Rect(0f, 0f, 1f, 1f), Vector2.Lerp(p0, p2, u * 0.5f), new Vector2(len + 14f, 12f * rankScale), ang, new Color(pal.Glow.r, pal.Glow.g, pal.Glow.b, 0.45f * fade));
+                        if (ringOuter != null)
+                            DrawRotatedSprite(ringOuter, new Rect(0f, 0f, 1f, 1f), dummyPos + new Vector2(0f, 10f), new Vector2(56f * rankScale, 28f * rankScale), now * 35f, new Color(pal.Primary.r, pal.Primary.g, pal.Primary.b, 0.68f * fade * u));
+                        if (dt > 0f && particles.Count < 24 && u > 0.35f)
+                        {
+                            particles.Add(new GuiParticle
+                            {
+                                Pos = dummyPos + new Vector2((Next01() - 0.5f) * 26f, 12f),
+                                Vel = new Vector2((Next01() - 0.5f) * 10f, -26f - Next01() * 20f),
+                                Age = 0f,
+                                MaxLife = 0.45f + Next01() * 0.25f,
+                                Size = 5f + Next01() * 4f
+                            });
+                        }
+                    }
+                    else if (isGroundAoE && t >= 0.68f && t < 1.80f)
+                    {
+                        float u = Mathf.Clamp01((t - 0.68f) / 0.85f);
+                        float fade = t < 1.45f ? Mathf.Clamp01((t - 0.68f) / 0.20f) : Mathf.Clamp01(1f - (t - 1.45f) / 0.35f);
+                        Vector2 gPos = dummyPos + new Vector2(0f, 8f);
+                        float rad = 64f * rankScale * (0.45f + 0.55f * u);
+                        if (ringOuterGlow != null)
+                            DrawRotatedSprite(ringOuterGlow, new Rect(0f, 0f, 1f, 1f), gPos, new Vector2(rad * 1.4f, rad * 0.72f), -now * 18f, new Color(pal.Glow.r, pal.Glow.g, pal.Glow.b, 0.45f * fade));
+                        if (ringOuter != null)
+                            DrawRotatedSprite(ringOuter, new Rect(0f, 0f, 1f, 1f), gPos, new Vector2(rad, rad * 0.52f), now * 28f, new Color(pal.Primary.r, pal.Primary.g, pal.Primary.b, 0.78f * fade));
+                        if (haloTex != null)
+                            DrawRotatedSprite(haloTex, new Rect(0f, 0f, 1f, 1f), dummyPos + new Vector2(0f, -12f * u), new Vector2(28f * rankScale, 58f * rankScale * (0.4f + 0.6f * u)), 0f, new Color(pal.Glow.r, pal.Glow.g, pal.Glow.b, 0.40f * fade));
+                    }
 
-                    // PHASE 3: Impact / Aura Burst (1.55 .. 2.35s, or 0.72 .. 1.65s for self spells)
+                    // PHASE 3: Impact / Aura Burst (1.55 .. 2.35s, or 0.72 .. 1.65s for self spells; gentle for support allies)
                     float impStart = isSelfSpell ? 0.72f : 1.55f;
                     float impDur = 0.72f;
-                    if (t >= impStart && t < impStart + impDur)
+                    if (!isSupportAlly && t >= impStart && t < impStart + impDur)
                     {
                         float it = (t - impStart) / impDur;
                         Vector2 impPos = isSelfSpell ? casterPos : (dummyPos + new Vector2(0f, -4f));
@@ -313,23 +358,40 @@ namespace TorannMagic.Hud
             }
         }
 
-        private static bool IsSelfOrAuraAbility(TMAbilityDef def)
+        public enum PreviewMode { SelfAura, SupportAlly, GroundAoE, Projectile }
+
+        public static PreviewMode ResolvePreviewMode(TMAbilityDef def)
         {
-            if (def?.MainVerb == null) return false;
-            if (def.MainVerb.defaultProjectile != null) return false;
-            if (def.upkeepEnergyCost > 0.001f) return true;
-            return def.MainVerb.AbilityTargetCategory == AbilityUser.AbilityTargetCategory.TargetSelf;
+            if (def?.MainVerb == null) return PreviewMode.SelfAura;
+            var mv = def.MainVerb;
+            string projName = mv.defaultProjectile?.defName ?? string.Empty;
+            bool dummyProj = string.IsNullOrEmpty(projName) || projName == "Projectile_Default" || projName == "TM_Paladin_Heal" || projName.StartsWith("Projectile_Spawn", StringComparison.OrdinalIgnoreCase);
+            var tp = mv.targetParams;
+            bool canPawns = tp == null || tp.canTargetPawns;
+            bool canSelf = tp != null && tp.canTargetSelf;
+            bool canLoc = tp != null && tp.canTargetLocations;
+            string dn = def.defName ?? string.Empty;
+
+            if (mv.range <= 0.1f || mv.AbilityTargetCategory == AbilityUser.AbilityTargetCategory.TargetSelf || def.upkeepEnergyCost > 0.001f || def.abilityHediff != null)
+                return PreviewMode.SelfAura;
+            if (!mv.isViolent && canPawns && (dummyProj || dn.Contains("Heal") || dn.Contains("Purify") || dn.Contains("Cure") || dn.Contains("Regenerat") || dn.Contains("TransferMana") || dn.Contains("Shield") || dn.Contains("Soothe") || dn.Contains("Bless") || dn.Contains("Mend")))
+                return PreviewMode.SupportAlly;
+            if ((canLoc && !canPawns) || (canLoc && dummyProj && !mv.isViolent) || dn.Contains("Summon") || dn.Contains("Storm") || dn.Contains("Circle") || dn.Contains("Rain") || dn.Contains("Blizzard") || dn.Contains("Trap") || dn.Contains("Heater") || dn.Contains("Cooler") || dn.Contains("Sunlight") || dn.Contains("PowerNode"))
+                return PreviewMode.GroundAoE;
+            if (canSelf && !canPawns && !canLoc)
+                return PreviewMode.SelfAura;
+            return PreviewMode.Projectile;
         }
 
-        private static void ResolveFlightElement(string flightVfxDefName, out string basePath, out string glowPath, out int cols, out int rows, out int frames)
+        private static void ResolveFlightElement(string flightVfxDefName, TM_VisualSchool school, out string basePath, out string glowPath, out int cols, out int rows, out int frames)
         {
-            if (flightVfxDefName == "TM_Vfx_ShardFlight")
+            if (flightVfxDefName == "TM_Vfx_ShardFlight" || school == TM_VisualSchool.Ice)
             {
                 basePath = "Vfx/Elements/TMVfx_FrostShard";
                 glowPath = "Vfx/Elements/TMVfx_FrostShard_glow";
                 cols = 4; rows = 2; frames = 8;
             }
-            else if (flightVfxDefName == "TM_Vfx_LightningFlight")
+            else if (flightVfxDefName == "TM_Vfx_LightningFlight" || school == TM_VisualSchool.Lightning)
             {
                 basePath = "Vfx/Elements/TMVfx_LightningArc";
                 glowPath = "Vfx/Elements/TMVfx_LightningArc_glow";
@@ -341,6 +403,15 @@ namespace TorannMagic.Hud
                 glowPath = "Vfx/Elements/TMVfx_BoltComet_glow";
                 cols = 8; rows = 2; frames = 16;
             }
+        }
+
+        private static void DrawAllyFigure(Vector2 center, TM_VisualPalette pal, bool blessed)
+        {
+            Widgets.DrawBoxSolid(new Rect(center.x - 11f, center.y + 16f, 22f, 5f), new Color(0f, 0f, 0f, 0.36f));
+            Color robe = blessed ? Color.Lerp(new Color(0.28f, 0.56f, 0.44f, 0.95f), pal.Primary, 0.45f) : new Color(0.28f, 0.48f, 0.42f, 0.95f);
+            Color skin = blessed ? new Color(0.98f, 0.92f, 0.80f, 1f) : new Color(0.90f, 0.78f, 0.66f, 1f);
+            Widgets.DrawBoxSolid(new Rect(center.x - 8f, center.y - 8f, 16f, 24f), robe);
+            Widgets.DrawBoxSolid(new Rect(center.x - 6f, center.y - 21f, 12f, 12f), skin);
         }
 
         private static void DrawGridLines(float w, float h, bool night)

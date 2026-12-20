@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MageHunterQuarry>Avcılar {PAWN_labelShort} peşinde.</TM_MageHunterQuarry>
+  <TM_MageHunterSuppressorPlaced>Avcılar bir alan bastırıcısı yerleştirdi.</TM_MageHunterSuppressorPlaced>
+  <TM_MageHunterPulseActive>Bastırma alanı nabız atıyor.</TM_MageHunterPulseActive>
+  <TM_MageHunterPulseWaiting>Bastırma alanı iki nabız arasında bekliyor.</TM_MageHunterPulseWaiting>
+  <TM_MageHunterPulseBlocksMagic>Alan bastırıcısı burada büyüyü engelliyor.</TM_MageHunterPulseBlocksMagic>
+  <TM_MageHunterRescueTitle>Esir büyücü tespit edildi</TM_MageHunterRescueTitle>
+  <TM_MageHunterRescueLetter>İzciler {PAWN_labelShort} adlı kolonistini bir avcı tutma kampında gördü. Oraya gidip kolonistini kurtarabilirsin.</TM_MageHunterRescueLetter>
+  <TM_MageHunterRelease>{PAWN_labelShort} adlı kişiyi serbest bırak</TM_MageHunterRelease>
+  <TM_MageHunterRescueNoPath>Mahkûma ulaşılamıyor.</TM_MageHunterRescueNoPath>
+  <TM_MageHunterRescueSucceeded>{PAWN_labelShort} özgür.</TM_MageHunterRescueSucceeded>
+  <TM_MageHunterTurnedTitle>Esir sana karşı döndü</TM_MageHunterTurnedTitle>
+  <TM_MageHunterTurnedLetter>{PAWN_labelShort} avcılara katıldı. Onu geri kazanmak için aynı piyonu esir al ve kolonine kat.</TM_MageHunterTurnedLetter>
+  <TM_MageHunterCampTitle>Gizli avcı kampı</TM_MageHunterCampTitle>
+  <TM_MageHunterCampLetter>İzciler haritanın {0} kenarı yakınında büyücü avcıları bildirdi. Dalgalar hâlinde takviye gönderecekler. Kamp daha fazla avcı çağırmadan önce bölgeyi keşfetmesi için birini gönder.</TM_MageHunterCampLetter>
+  <TM_MageHunterCampNorth>kuzey</TM_MageHunterCampNorth>
+  <TM_MageHunterCampEast>doğu</TM_MageHunterCampEast>
+  <TM_MageHunterCampSouth>güney</TM_MageHunterCampSouth>
+  <TM_MageHunterCampWest>batı</TM_MageHunterCampWest>
+  <TM_MageHunterCampFound>Gizli kamp keşfedildi. Artık takviye çağıramaz.</TM_MageHunterCampFound>
+  <TM_MageHunterCampWave>Avcı takviyeleri geldi ({0}/{1}).</TM_MageHunterCampWave>
+</LanguageData>

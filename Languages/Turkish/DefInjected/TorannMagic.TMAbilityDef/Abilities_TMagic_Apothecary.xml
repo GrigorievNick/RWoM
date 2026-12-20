@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Herbalist - ability is never used, influences how much hediff is gained while harvesting plants-->
+	<TM_Herbalist.label>Şifacı</TM_Herbalist.label>
+	<TM_Herbalist.description>Bitkisel tıp eğitimi, eczacının karışımları için gerekli malzemeleri tanımasını ve verimli şekilde toplamasını sağlar.</TM_Herbalist.description>
+	<!-- Poison Flask-->
+	<TM_PoisonFlask.label>Zehir Şişesi</TM_PoisonFlask.label>
+	<TM_PoisonFlask.description>Yoğun bir zehirli gaz bulutu hâlinde patlayan zehirli bir karışım fırlatın. Zehirli gaz dağılmadan önce kısa bir süre çevrede kalır. Buharı soluyan herkesin boğazında ve akciğerlerinde yakıcı hasar oluşur.</TM_PoisonFlask.description>
+	<TM_Elixir.label>İksir</TM_Elixir.label>
+	<TM_Elixir.description>Bitkisel iksirler güçlü şifalı otlar, bitki özleri ve diğer organik maddelerin karışımından oluşturulur. Bitkisel iksirin etkinliği, bileşenler birleştirildiğinde ortaya çıkan ani tepkimeden kaynaklanır. Kimyasal tepkimenin yarı ömrü kısadır, bu da onu seri üretim ve dağıtım için kullanışsız ve ekonomik olmayan bir hâle getirir. Derhal tüketildiğinde iksirin güçlü sağlık etkisi, bir piyonu ölümün eşiğinden döndürecek kadar büyüktür. İksirin etkisi neredeyse bir gün sürer.</TM_Elixir.description>
+	<TM_SoothingBalm.label>Yatıştırıcı Merhem</TM_SoothingBalm.label>
+	<TM_SoothingBalm.description>Eczacının yatıştırıcı merhemi enfeksiyonla savaşmak, kan pıhtılaşmasını desteklemek ve acıyı azaltmak için açık yaralara uygulanabilir. Yan etkileri arasında halüsinasyonlar, öfori hissi ve bilinç kaybı yer alabilir.</TM_SoothingBalm.description>
+	<!-- Fire suppression Flask-->
+	<TM_FireSuppressionFlask.label>Yangın Söndürme Şişesi</TM_FireSuppressionFlask.label>
+	<TM_FireSuppressionFlask.description>Alevleri hızla söndüren yangın söndürücü sıvı dolu bir tüp fırlatın.
+
+Menzil: 20
+Bekleme: 30
+Yarıçap: 6</TM_FireSuppressionFlask.description>
+	<TM_FireSuppressionFlask_I.label>Yangın Söndürme Şişesi</TM_FireSuppressionFlask_I.label>
+	<TM_FireSuppressionFlask_I.description>Alevleri hızla söndüren yangın söndürücü sıvı dolu bir tüp fırlatın.
+
+Menzil: 25
+Bekleme: 20
+Yarıçap: 8</TM_FireSuppressionFlask_I.description>
+	<TM_FireSuppressionFlask_II.label>Yangın Söndürme Şişesi</TM_FireSuppressionFlask_II.label>
+	<TM_FireSuppressionFlask_II.description>Alevleri hızla söndüren yangın söndürücü sıvı dolu bir tüp fırlatın.
+
+Menzil: 30
+Bekleme: 15
+Yarıçap: 10</TM_FireSuppressionFlask_II.description>
+	<TM_FireSuppressionFlask_III.label>Yangın Söndürme Şişesi</TM_FireSuppressionFlask_III.label>
+	<TM_FireSuppressionFlask_III.description>Alevleri hızla söndüren yangın söndürücü sıvı dolu bir tüp fırlatın.
+
+Menzil: 34
+Bekleme: 10
+Yarıçap: 11</TM_FireSuppressionFlask_III.description>
+	<!-- Herbal Clarity-->
+	<TM_HerbalClarity.label>Berraklık</TM_HerbalClarity.label>
+	<TM_HerbalClarity.description>Kullanan kişinin gizemli olana açılmasına yardımcı olan bir karışım uygular. Mana yenilenmesi %300'e kadar artar ve psişik duyarlılık %50 yükselir. Etkileri zihinsel dayanıklılığı azaltır. Berraklık birkaç gün sürer ancak zamanla etkisini yitirir. Bu ilacın bir mana sızıntısı olayıyla birlikte kullanımı bir büyücü için riskli, hatta ölümcül olabilir — dikkatli kullanın.
+
+*Yetenek, yakındaki bir büyücünün manası 20'nin altına düştüğünde otomatik olarak kullanılabilir.</TM_HerbalClarity.description>
+	<!-- Bliss-->
+	<TM_HerbalBliss.label>Saadet</TM_HerbalBliss.label>
+	<TM_HerbalBliss.description>Bölgede bilinen en tehlikeli maddelerden birini uygular; muhtemelen yalnızca lüsiferumdan sonra gelir. Madde, kullanıcıyı neredeyse tüm duyguları ve acıyı maskeleyebilen bir saadet hâline sokar. Bu ilacı üretmek için yerel bitki özleri ve malzemelerin yaratıcı bir karışımı kullanılabilir. "Cehalet mutluluktur" sözüne sadık kalarak bu ilaç kullanıcının edinilmiş becerilerini yavaşça kaybetmesine yol açar ve etki altındayken edinilmiş beceriler ağır şekilde bastırılır.
+
+* Yetenek, yakındaki bir piyonun ruh hâli %5'in altına düştüğünde otomatik olarak kullanılabilir.</TM_HerbalBliss.description>
+</LanguageData>

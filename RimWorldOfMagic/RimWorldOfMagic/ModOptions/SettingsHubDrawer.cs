@@ -304,6 +304,27 @@ namespace TorannMagic.ModOptions
                     "TM_AetherViscosityDesc",
                     Settings.ClampAetherViscosity(s.aetherViscosity),
                     0.40f, 2.00f, "40%", "200%", 0.05f, w, ref y, q));
+                s.undeadAetherCoverageShare = Settings.ClampUndeadAetherCoverageShare(DrawSlider(
+                    "TM_UndeadAetherCoverageShare",
+                    "Undead upkeep covered by Aether (vs Necromancer mana):",
+                    Settings.ClampUndeadAetherCoverageShare(s.undeadAetherCoverageShare).ToString("P0"),
+                    "TM_UndeadAetherCoverageShareDesc",
+                    Settings.ClampUndeadAetherCoverageShare(s.undeadAetherCoverageShare),
+                    0f, 1f, "0%", "100%", 0.05f, w, ref y, q));
+                s.undeadAetherDrainMultiplier = Settings.ClampUndeadAetherDrainMultiplier(DrawSlider(
+                    "TM_UndeadAetherDrainMultiplier",
+                    "Undead Aether consumption rate:",
+                    Settings.ClampUndeadAetherDrainMultiplier(s.undeadAetherDrainMultiplier).ToString("P0"),
+                    "TM_UndeadAetherDrainMultiplierDesc",
+                    Settings.ClampUndeadAetherDrainMultiplier(s.undeadAetherDrainMultiplier),
+                    0.10f, 5.00f, "10%", "500%", 0.05f, w, ref y, q));
+                s.treeOfKnowledgeAetherDrainMultiplier = Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(DrawSlider(
+                    "TM_TreeOfKnowledgeAetherDrainMultiplier",
+                    "Tree of Knowledge Aether consumption rate:",
+                    Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier).ToString("P0"),
+                    "TM_TreeOfKnowledgeAetherDrainMultiplierDesc",
+                    Settings.ClampTreeOfKnowledgeAetherDrainMultiplier(s.treeOfKnowledgeAetherDrainMultiplier),
+                    0.10f, 5.00f, "10%", "500%", 0.05f, w, ref y, q));
                 if (string.IsNullOrEmpty(q))
                 {
                     AetherFlow.AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
@@ -847,6 +868,9 @@ namespace TorannMagic.ModOptions
             s.autoShowAetherOverlayOnBuild = true;
             s.hardcoreAetherConservation = false;
             s.aetherViscosity = 1.0f;
+            s.undeadAetherCoverageShare = 0.50f;
+            s.undeadAetherDrainMultiplier = 1.0f;
+            s.treeOfKnowledgeAetherDrainMultiplier = 1.0f;
             s.showGrimoireMilestoneAlert = true;
             s.showTacticalStatusAlerts = true;
             s.showWorkshopUpdateNotifications = true;

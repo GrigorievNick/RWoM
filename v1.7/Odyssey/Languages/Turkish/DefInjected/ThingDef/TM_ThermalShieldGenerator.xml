@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ThermalShieldGenerator.label>termal kalkan jeneratörü</TM_ThermalShieldGenerator.label>
+  <TM_ThermalShieldGenerator.description>Karada veya uzayda kendisi ve bağlı mana fenerlerinin 5 hücre yakınında soğuğa karşı koruma sağlar. Yalnızca 100 manalık tamponunda depolanan manayı kullanır. Bağlı her ağda yalnızca bir jeneratör çalışır; ek jeneratörler beklemede kalır. Soğuk hücre başına saniyede 0,001 mana tüketir (100 soğuk hücre için saniyede 0,1 mana). Tam güçte etkin soğuk maruziyetini en az 21°C'ye yükseltir. Yetersiz mana 21°C'ye doğru kısmi koruma sağlar. Sıcak alanları soğutmaz, oksijen sağlamaz veya odaları fiziksel olarak ısıtmaz.</TM_ThermalShieldGenerator.description>
+</LanguageData>

@@ -167,13 +167,27 @@ namespace TorannMagic.Enchantment
 
         private void RemoveTrait(Pawn pawn, List<Trait> allTraits, TraitDef removeTrait)
         {
-            for (int i = 0; i < allTraits.Count; i++)
+            for (int i = allTraits.Count - 1; i >= 0; i--)
             {
                 if (allTraits[i].def == removeTrait)
                 {
-                    allTraits.Remove(allTraits[i]);
-                    i--;
+                    Trait trait = allTraits[i];
+                    if (pawn?.story?.traits != null)
+                    {
+                        pawn.story.traits.RemoveTrait(trait);
+                    }
+                    else
+                    {
+                        allTraits.RemoveAt(i);
+                    }
                 }
+            }
+            if (pawn != null)
+            {
+                // Ensure cached magic/might class state updates immediately (e.g., when
+                // stripping a Mage trait from a VPE puppet or colonist who survives the orb).
+                pawn.GetCompAbilityUserMagic()?.SetIsMagicUser();
+                pawn.GetCompAbilityUserMight()?.SetIsMightUser();
             }
         }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ArcaneEnemyRaid.label>düşman arkana baskını</ArcaneEnemyRaid.label>
+  <QuestArcaneCamp.label>fırsat: arkana korsan kampı</QuestArcaneCamp.label>
+  <QuestArcaneCamp.letterText>{2} fraksiyonundan {1} {0} bize bir mesaj gönderiyor.
+
+Yakındaki bir korsan kampı kervanlarımıza saldırmaya başladı ve kendilerine büyülü bir eser vermezsek yerleşimimize saldırmakla tehdit ediyor. {1} sizden korsanları yok edip kamplarını yıkmanızı istiyor; bunun için tüm düşmanları öldürmeniz ve taretleri yıkmanız gerekecek.
+
+Başarılı olursanız size minnettar kalırız ve o eseri size veririz... zaten bize faydasından çok zararı var:
+
+{3}
+{4}
+{5}</QuestArcaneCamp.letterText>
+  <QuestArcaneCamp.letterLabel>arkana korsanları</QuestArcaneCamp.letterLabel>
+</LanguageData>

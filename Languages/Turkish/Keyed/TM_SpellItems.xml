@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpellItem_InvalidTarget>Geçerli bir hedef seçin.</TM_SpellItem_InvalidTarget>
+  <TM_SpellItem_OutOfRange>Hedef menzil dışında.</TM_SpellItem_OutOfRange>
+  <TM_SpellItem_NoLineOfSight>Görüş hattı yok.</TM_SpellItem_NoLineOfSight>
+  <TM_SpellItem_NoInjuries>İyileştirilecek doğal olarak iyileşen yara yok.</TM_SpellItem_NoInjuries>
+  <TM_SpellItem_Occupied>Hedef nokta dolu.</TM_SpellItem_Occupied>
+  <TM_SpellItem_SameCell>Farklı bir hedef nokta seçin.</TM_SpellItem_SameCell>
+  <TM_SpellItem_HostileTarget>Düşman bir hedef iyileştirilemez.</TM_SpellItem_HostileTarget>
+  <TM_SpellItem_UndeadTarget>Ölümsüzler veya mekanoidler iyileştirilemez.</TM_SpellItem_UndeadTarget>
+  <TM_SpellItem_NotHeld>Eşya kullanıcının envanterinde veya kuşanılmış olmalıdır.</TM_SpellItem_NotHeld>
+  <TM_SpellItem_CannotUse>Bu piyon eşyayı kullanamaz.</TM_SpellItem_CannotUse>
+  <TM_SpellItem_Empty>Kullanım hakkı kalmadı.</TM_SpellItem_Empty>
+  <TM_SpellItem_Cooldown>Eşya bekleme süresinde.</TM_SpellItem_Cooldown>
+  <TM_SpellItem_Busy>Zaten bir eşya büyüsü yapılıyor.</TM_SpellItem_Busy>
+  <TM_SpellItem_Uses>Kullanım: {0}/{1}</TM_SpellItem_Uses>
+  <TM_SpellItem_CastLabel>{0} {1}</TM_SpellItem_CastLabel>
+  <TM_SpellItem_Description>Eşyanın sabit büyüsünü yapın. Mana bedeli veya büyü eğitimi gerekmez.</TM_SpellItem_Description>
+  <TM_SpellItem_Casting>{0} ile büyü yapılıyor.</TM_SpellItem_Casting>
+  <TM_SpellItem_NoTreatment>Tedavi edilecek uygun bir durum yok veya bu etki zaten aktif.</TM_SpellItem_NoTreatment>
+  <TM_SpellItem_EnterPortal>Geçide gir</TM_SpellItem_EnterPortal>
+  <TM_SpellItem_RequiredKnowledge>Bu eşyayı üretmek için {0} öğrenilmiş olmalıdır.</TM_SpellItem_RequiredKnowledge>
+</LanguageData>

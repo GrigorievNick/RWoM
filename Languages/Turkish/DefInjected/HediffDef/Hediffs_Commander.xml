@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ProvisionerAuraHD.label>İkmalci Aurası</TM_ProvisionerAuraHD.label>
+  <TM_ProvisionerAuraHD.description>Yakındaki piyonlar için ikmal erişilebilirliğini artırır.</TM_ProvisionerAuraHD.description>
+  <TM_ProvisionerAuraHD.stages.0.label />
+  <TM_TaskMasterAuraHD.label>Görev Şefi Aurası</TM_TaskMasterAuraHD.label>
+  <TM_TaskMasterAuraHD.description>Yakındaki piyonların görevlerini ve önceliklerini yöneterek gayreti artırır ancak morali düşürür.</TM_TaskMasterAuraHD.description>
+  <TM_TaskMasterAuraHD.stages.0.label />
+  <TM_CommanderAuraHD.label>Komutan Aurası</TM_CommanderAuraHD.label>
+  <TM_CommanderAuraHD.description>Komutan aurası, karizma ve liderlikle yakındaki piyonlara ilham verir.</TM_CommanderAuraHD.description>
+  <TM_CommanderAuraHD.stages.0.label />
+  <TM_StayAlertHD.label>Teyakkuz</TM_StayAlertHD.label>
+  <TM_StayAlertHD.description>Uyarı seviyelerinin yükseltilmesi emri alındı.</TM_StayAlertHD.description>
+  <TM_StayAlertHD.stages.0.label />
+  <TM_MoveOutHD.label>hızlı yürüyüş</TM_MoveOutHD.label>
+  <TM_MoveOutHD.description>Hızlı hareket etme emri alındı.</TM_MoveOutHD.description>
+  <TM_MoveOutHD.stages.0.label>Toparlanma</TM_MoveOutHD.stages.0.label>
+  <TM_MoveOutHD.stages.1.label />
+  <TM_MoveOutHD.stages.2.label />
+  <TM_MoveOutHD.stages.3.label />
+  <TM_MoveOutHD.stages.4.label />
+  <TM_HoldTheLineHD.label>Savunma Duruşu</TM_HoldTheLineHD.label>
+  <TM_HoldTheLineHD.description>Mevziyi koruma ve cesurca savaşma emri alındı.</TM_HoldTheLineHD.description>
+  <TM_HoldTheLineHD.stages.0.label />
+  <TM_HoldTheLineHD.stages.1.label />
+  <TM_HoldTheLineHD.stages.2.label />
+  <TM_HoldTheLineHD.stages.3.label />
+  <TM_HTLShieldHD.label>Sağlam Kalkan</TM_HTLShieldHD.label>
+  <TM_HTLShieldHD.description>Savunma emrinden kaynaklanan yüksek dayanıklılık.</TM_HTLShieldHD.description>
+  <TM_HTLShieldHD.stages.0.label />
+  <TM_CommanderHD.label>Komutandan İlham Almış (I)</TM_CommanderHD.label>
+  <TM_CommanderHD.description>Komutandan ilham almış.</TM_CommanderHD.description>
+  <TM_CommanderHD.stages.0.label>İlham</TM_CommanderHD.stages.0.label>
+  <TM_CommanderHD_I.label>Komutandan İlham Almış (II)</TM_CommanderHD_I.label>
+  <TM_CommanderHD_I.description>Komutandan ilham almış.</TM_CommanderHD_I.description>
+  <TM_CommanderHD_I.stages.0.label />
+  <TM_CommanderHD_II.label>Komutandan İlham Almış (III)</TM_CommanderHD_II.label>
+  <TM_CommanderHD_II.description>Komutandan ilham almış.</TM_CommanderHD_II.description>
+  <TM_CommanderHD_II.stages.0.label />
+  <TM_CommanderHD_III.label>Komutandan İlham Almış (IV)</TM_CommanderHD_III.label>
+  <TM_CommanderHD_III.description>Komutandan ilham almış.</TM_CommanderHD_III.description>
+  <TM_CommanderHD_III.stages.0.label />
+  <TM_ProvisionerHD.label>İkmal</TM_ProvisionerHD.label>
+  <TM_ProvisionerHD.description>Komutandan erzak ve bilgi aldı.</TM_ProvisionerHD.description>
+  <TM_ProvisionerHD.stages.0.label>I</TM_ProvisionerHD.stages.0.label>
+  <TM_ProvisionerHD.stages.1.label>II</TM_ProvisionerHD.stages.1.label>
+  <TM_ProvisionerHD.stages.2.label>III</TM_ProvisionerHD.stages.2.label>
+  <TM_ProvisionerHD.stages.3.label>IV</TM_ProvisionerHD.stages.3.label>
+  <TM_TaskMasterHD.label>Görev Şefi</TM_TaskMasterHD.label>
+  <TM_TaskMasterHD.description>Görevler ve öncelikler komutan tarafından kontrol ediliyor.</TM_TaskMasterHD.description>
+  <TM_TaskMasterHD.stages.0.label>I</TM_TaskMasterHD.stages.0.label>
+  <TM_TaskMasterHD.stages.1.label>II</TM_TaskMasterHD.stages.1.label>
+  <TM_TaskMasterHD.stages.2.label>III</TM_TaskMasterHD.stages.2.label>
+  <TM_TaskMasterHD.stages.3.label>IV</TM_TaskMasterHD.stages.3.label>
+</LanguageData>

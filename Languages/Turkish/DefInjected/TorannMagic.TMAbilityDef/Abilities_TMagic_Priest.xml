@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Advanced Heal-->
+	<TM_AdvancedHeal.label>İleri İyileştirme</TM_AdvancedHeal.label>
+	<TM_AdvancedHeal.description>Hedefin yaralarını güçlü şekilde iyileştirmek için kutsal güç çağırır. Temel iyileştirme en fazla 3 yaraya 14 can kazandırır. Eksik vücut parçalarından kaynaklanan kanayan yaraları anında kapatır.</TM_AdvancedHeal.description>
+	<!-- Purify-->
+	<TM_Purify.label>Arındırma</TM_Purify.label>
+	<TM_Purify.description>Beden, zihin ve ruhtaki yara izlerini temizlemek için kutsal güç çağırır.</TM_Purify.description>
+	<!-- Healing Circle-->
+	<TM_HealingCircle.label>İyileştirme Çemberi</TM_HealingCircle.label>
+	<TM_HealingCircle.description>İçindeki dost piyonları iyileştiren bir ışık alanı oluşturur. Temel yetenek iyileştirilen her piyon için 1 yarayı 10 can kadar iyileştirir. Eksik vücut parçalarındaki yaralanmaları iyileştiremez.
+
+Çember yarıçapı: 3
+Menzil: 30</TM_HealingCircle.description>
+	<TM_HealingCircle_I.label>İyileştirme Çemberi (I)</TM_HealingCircle_I.label>
+	<TM_HealingCircle_I.description>İçindeki dost piyonları iyileştiren bir ışık alanı oluşturur. Temel yetenek iyileştirilen her piyon için 1 yarayı 10 can kadar iyileştirir. Eksik vücut parçalarındaki yaralanmaları iyileştiremez.
+
+Çember yarıçapı: 4
+Menzil: 35</TM_HealingCircle_I.description>
+	<TM_HealingCircle_II.label>İyileştirme Çemberi (II)</TM_HealingCircle_II.label>
+	<TM_HealingCircle_II.description>İçindeki dost piyonları iyileştiren bir ışık alanı oluşturur. Temel yetenek iyileştirilen her piyon için 1 yarayı 10 can kadar iyileştirir. Eksik vücut parçalarındaki yaralanmaları iyileştiremez.
+
+Çember yarıçapı: 5,5
+Menzil: 40</TM_HealingCircle_II.description>
+	<TM_HealingCircle_III.label>İyileştirme Çemberi (III)</TM_HealingCircle_III.label>
+	<TM_HealingCircle_III.description>İçindeki dost piyonları iyileştiren bir ışık alanı oluşturur. Temel yetenek iyileştirilen her piyon için 1 yarayı 10 can kadar iyileştirir. Eksik vücut parçalarındaki yaralanmaları iyileştiremez.
+
+Çember yarıçapı: 7
+Menzil: 45</TM_HealingCircle_III.description>
+	<!-- Bestow Might-->
+	<TM_BestowMight.label>Kudret Bahşet</TM_BestowMight.label>
+	<TM_BestowMight.description>Tek bir hedefi kutsar ve fiziksel gücünü büyük ölçüde artırır.
+
+Süre: 		30-40sn
+Fiziksel kapasite: 	+%40
+Fiziksel ihtiyaç: 	+%50
+Acı:		-%40</TM_BestowMight.description>
+	<TM_BestowMight_I.label>Kudret Bahşet (I)</TM_BestowMight_I.label>
+	<TM_BestowMight_I.description>Tek bir hedefi kutsar ve fiziksel gücünü büyük ölçüde artırır.
+
+Süre: 		50-60sn
+Fiziksel kapasite: 	+%60
+Fiziksel ihtiyaç: 	+%60
+Acı:		-%50</TM_BestowMight_I.description>
+	<TM_BestowMight_II.label>Kudret Bahşet (II)</TM_BestowMight_II.label>
+	<TM_BestowMight_II.description>Tek bir hedefi kutsar ve fiziksel gücünü büyük ölçüde artırır.
+
+Süre: 		50-60sn
+Fiziksel kapasite: 	+%80
+Fiziksel ihtiyaç: 	+%70
+Acı:		-%60</TM_BestowMight_II.description>
+	<TM_BestowMight_III.label>Kudret Bahşet (III)</TM_BestowMight_III.label>
+	<TM_BestowMight_III.description>Tek bir hedefi kutsar ve fiziksel gücünü büyük ölçüde artırır.
+
+Süre: 		100-115sn
+Fiziksel kapasite: 	~+%100
+Fiziksel ihtiyaç: 	+%100
+Acı:		-%70</TM_BestowMight_III.description>
+	<!-- Resurrection-->
+	<TM_Resurrection.label>Diriltme</TM_Resurrection.label>
+	<TM_Resurrection.description>Diriltme, yakın zamanda ölmüş bir piyonun hayatını geri getirir. Bu, rahip ve diriltilen piyon üzerinde muazzam bir stres yaratır ve her ikisi de güçleri geri gelene kadar birkaç gün boyunca zayıf düşer. Diriltmenin bir bedeli vardır; diriltilen piyon becerilerinin %20'sine kadarını kaybeder ve olumsuz sağlık durumları geliştirebilir.</TM_Resurrection.description>
+</LanguageData>

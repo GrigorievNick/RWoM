@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>溶解杂质：{0}（{1}%）</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>奥术导管（超导魔力通道）</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>以太过滤格栅（拦截有害瘴气）</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>以太过滤膜（90% 纯净魔力，拦截全部杂质）</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>行星魔网与以太锋面</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>环境魔力：{0}% · 漂移：{1} · 锋面：{2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>地脉地形：{0}（魔网共鸣 {1}%）</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>清除当前未完成的凝结批次，以便换用其他流体。</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>等待管道输入 · 筛选：{0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>正在凝结 {0}：{1}%（{2}/{3}）· 筛选：{4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>正在结晶（{0}）：{1}%（剩余 {2} 小时）· 筛选：{3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>纯净魔晶（+300%速度）</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>仙灵水晶（+180%与安宁）</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>狂野水晶（+400%超频）</TM_CrucibleFuel_Wild>
@@ -302,4 +304,26 @@
   <TM_GeomanticLeyTap_TooClose>距离另一座「山脉之心」地脉井过近（至少间隔 {0} 格）。</TM_GeomanticLeyTap_TooClose>
   <TM_AetherWindmill_InspectBecalmed>风轮静止 (流速 {0} 格/秒，{1}% 以太) — 请置于流动的以太气流或火盆引风处</TM_AetherWindmill_InspectBecalmed>
   <TM_AetherWindmill_InspectSpinning>风轮旋转中 ({0} 格/秒，{1}% 转速) · 附近工作台：+{2}% 速度</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>以太捕获器离线（断电或已关闭）</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>以太捕获器未激活（需要粗制魔晶石）</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>正在锚定以太：半径 {0} · 平均密度 {1}% · 抑风率 {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>结晶：{0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>选择装入铜钟抑制器的魔力结晶类型（最多4颗；切换会弹出已装入的结晶）。不同结晶调整效果：虚空 1.35x (+1.0r)、死灵 1.15x (+0.5r)、纯净 1.00x、狂野 0.85x (+0.5r)、心树 0.70x。</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>等待装入结晶（0/4 · 目标：{0}）</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>抑制中（{0} {1}/{2} · 效能 {3}% · 半径 {4}）：收集 {5}/步</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>人工培育的奥术灌木（随生长进度缩放；数值按 100% 成熟显示）。温和释放最多 {0} 环境以太（密度上限 {1}%）与 {2} 净化性“{3}”。</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>未绑定</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>绑定：{0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>将此死灵控制方尖碑绑定到当前地图上的死灵法师（每名死灵法师最多 4 座）。连接 8.9 格内的殖民地之心并装载死灵魔力水晶（每 2 天消耗 1 颗）时，为其增加 +5 个安全亡灵控制槽位。</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>当前地图上没有拥有魔法的殖民者</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>解除绑定</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} 在当前地图上已绑定 {1}/{2} 座控制方尖碑。</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>绑定对象：{0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>殖民地之心：已连接</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>殖民地之心：超出范围（8.9 格）</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>运行中：+{0} 亡灵控制槽位</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>未激活：需要死灵魔力水晶</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>未激活：已关闭</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>未激活：请绑定死灵法师</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>未激活：绑定的死灵法师不在此地图</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

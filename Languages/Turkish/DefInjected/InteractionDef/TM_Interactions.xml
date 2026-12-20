@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicLore.label>büyü kuramı ve pratiği tartıştı</TM_MagicLore.label>
+  <TM_MagicLore.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiye büyü kuramlarını öğretti.</TM_MagicLore.logRulesInitiator.rulesStrings.0>
+  <TM_MagicLore.logRulesRecipient.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] adlı kişiden büyü kuramlarını öğrendi.</TM_MagicLore.logRulesRecipient.rulesStrings.0>
+  <TM_MightLore.label>savaş teknikleri tartıştı</TM_MightLore.label>
+  <TM_MightLore.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiye savaş tekniklerini öğretti.</TM_MightLore.logRulesInitiator.rulesStrings.0>
+  <TM_MightLore.logRulesRecipient.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] adlı kişiden savaş tekniklerini öğrendi.</TM_MightLore.logRulesRecipient.rulesStrings.0>
+  <TM_EntertainID.label>eğlendirdi</TM_EntertainID.label>
+  <TM_EntertainID.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiyi eğlendirdi.</TM_EntertainID.logRulesInitiator.rulesStrings.0>
+  <TM_EntertainID.logRulesRecipient.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] tarafından eğlendirildi.</TM_EntertainID.logRulesRecipient.rulesStrings.0>
+  <TM_EntertainAuraID.label>sohbetiyle oyaladı</TM_EntertainAuraID.label>
+  <TM_EntertainAuraID.logRulesInitiator.rulesStrings.0>r_logentry-&gt;[RECIPIENT_nameDef] ile keyifli bir sohbet etti.</TM_EntertainAuraID.logRulesInitiator.rulesStrings.0>
+  <TM_EntertainAuraID.logRulesRecipient.rulesStrings.0>r_logentry-&gt;[INITIATOR_nameDef] ile keyifli bir sohbet etti.</TM_EntertainAuraID.logRulesRecipient.rulesStrings.0>
+</LanguageData>

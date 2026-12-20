@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Techno Bit-->
+	<TM_TechnoBit.label>Tekno-Bit</TM_TechnoBit.label>
+	<TM_TechnoBit.description>Tekno-Bit, teknomanta pek çok görevde yardımcı olan ve ek destek sağlayan küçük, otonom bir küredir. Tekno-Bit asistanı açılıp kapatılabilir ve kapalıyken hiçbir görev gerçekleştirmez.
+
+Çağrılmamış: Tekno-Bit zanaat, madencilik ve inşaatta yardımcı olur. Ayrıca yakındaki binaları, androidleri ve mekanoidleri onarır.
+
+Çağrılmış: Teknomantın hedefi üzerinde küçük gecikmeli patlayıcılar kullanmak için yerçekimi karşıtı sistemini kullanır. Yakındaki robotik piyonları veya binaları hızlandırılmış şekilde onarır.</TM_TechnoBit.description>
+	<!-- Techno Turret-->
+	<TM_TechnoTurret.label>Mark-IV Tareti</TM_TechnoTurret.label>
+	<TM_TechnoTurret.description>Bir Mark-IV tareti konuşlandırır ve onunla sinirsel bir bağ kurar. Mark-IV büyücü tarafından uzaktan kontrol edilir. Taret konuşlandırıldıktan sonra büyücünün herhangi bir eylemi veya hareketi sinirsel bağı koparır ve Mark-IV savaş sistemini devre dışı bırakır. Füzeler ve havanlar atış başına mana tüketir.
+
+Mark-IV kritik hasar aldığında otomatik olarak küçülür ve sistemi yöneten teknomanta sinirsel geri tepme verebilir.</TM_TechnoTurret.description>
+	<!-- Techno Weapon-->
+	<TM_TechnoWeapon.label>Mühendislik Silahı</TM_TechnoWeapon.label>
+	<TM_TechnoWeapon.description>Teknomant, teknoloji ve büyü bilgisini kullanarak mevcut bir silahın değiştirilmiş bir sürümünü yaratır. Bu silah ham manadan şekillendirilir ve teknomantın bedeninin bir uzantısı olarak ona fiziksel olarak bağlanır.
+Bu nedenle silah teknomanttan ayrılırsa parçalanır. Bu silah oluşturulduğunda teknomant tarafından otomatik olarak kuşanılır.
+
+Silah uzmanları ayrıca savaş yeteneklerini artırmak için değiştirilmiş mühimmat ve nanostimülanlara erişebilir.
+
+Tekno-silah oluşturmak için: yerdeki bir silahı hedefleyin. Hedef silah endüstriyel veya daha yüksek teknoloji seviyesinde menzilli bir silah olmalı ve standart ateşleme eylemini kullanmalıdır.</TM_TechnoWeapon.description>
+	<!-- Nano Stimulant-->
+	<TM_NanoStimulant.label>Nano Stimülan</TM_NanoStimulant.label>
+	<TM_NanoStimulant.description>Kullanıcının savaş yeteneklerini geçici olarak artıran bir nanit enjeksiyonu. Bu uyarıcı teknomant tarafından kendi benzersiz biyolojik ve genetik yapısına göre özel olarak sentezlenir. Kimyasal bağımlılık yapmaz ancak diğer tüm piyonlar için zararlıdır.
+
+Nanitler vücuttaki mana ve enerjiyle beslenir ve hızla yorgunluğa neden olur.
+
+Nanitler yandıklarında kanamayı dağlayıp durdurmak ve küçük yaraları iyileştirmek için trombosit oluştururlar. Nanostimülan kullanımı aktif hastalıkları veya enfeksiyonları hızlandırır.</TM_NanoStimulant.description>
+	<!-- Techno Shield-->
+	<TM_TechnoShield.label>Kinetik Kalkan</TM_TechnoShield.label>
+	<TM_TechnoShield.description>Hedefi yaklaşan mermileri geri iten kinetik bir alanla çevreler. Kinetik kalkan mermileri kinetik enerjilerine bağlı olarak saptırabilir; daha ağır mermileri saptırmak daha zordur ve düşük güçlü kalkanları deler.
+
+Saptırmada kullanılan kinetik enerji miktarı, merminin vereceği hasar miktarıyla belirlenir.</TM_TechnoShield.description>
+	<!-- Sabotage-->
+	<TM_Sabotage.label>Sabotaj</TM_Sabotage.label>
+	<TM_Sabotage.description>Sabotaj, küçük bir alandaki mekanik emniyetleri, mantık işlevlerini ve diğer tüm istismar edilebilir sistemleri hedef alır. Sabotajın etkileri mekanik performans düşüşü, geçici devre dışı kalma, kendini imha, felaket niteliğinde arıza ve hatta dost ile düşmanı ayırt etme yeteneğinin kaybına kadar değişebilir.
+
+Akülere, güç jeneratörlerine, taretlere, robotlara, androidlere ve mekanoidlere uygulanabilir.</TM_Sabotage.description>
+	<!-- Overdrive-->
+	<TM_Overdrive.label>Aşırı Yükleme</TM_Overdrive.label>
+	<TM_Overdrive.description>Hedef mekanik, elektrikli veya yapay sistemi sınırlarının ötesine iten üretilmiş nanonitlerle aşırı yükler. Aşırı yükleme sisteme düzenli olarak hasar verir.
+
+Güç jeneratörlerine, taretlere, robotlara, androidlere ve mekanoidlere uygulanabilir.</TM_Overdrive.description>
+	<!-- OrbitalStrike-->
+	<TM_OrbitalStrike.label>Yörünge Saldırısı</TM_OrbitalStrike.label>
+	<TM_OrbitalStrike.description>Yörünge bombardıman uyduları ağına sızın ve hedef koordinatlarını girin. Teknomantlar etkinliklerini gizlemek için rastgele ve gizli imzalar kullanarak, kesin olarak tespit edilip engellenmeden gelişmiş sistemleri sürekli olarak manipüle edebilirler.
+
+Menzil: 70
+Hazırlık: 3sn
+Yarıçap: 2,5</TM_OrbitalStrike.description>
+	<TM_OrbitalStrike_I.label>Yörünge Saldırısı (I)</TM_OrbitalStrike_I.label>
+	<TM_OrbitalStrike_I.description>Yörünge bombardıman uyduları ağına sızın ve hedef koordinatlarını girin. Teknomantlar etkinliklerini gizlemek için rastgele ve gizli imzalar kullanarak, kesin olarak tespit edilip engellenmeden gelişmiş sistemleri sürekli olarak manipüle edebilirler.
+
+Menzil: 80
+Hazırlık: 2,1sn
+Yarıçap: 4,2</TM_OrbitalStrike_I.description>
+	<TM_OrbitalStrike_II.label>Yörünge Saldırısı (II)</TM_OrbitalStrike_II.label>
+	<TM_OrbitalStrike_II.description>Yörünge bombardıman uyduları ağına sızın ve hedef koordinatlarını girin. Teknomantlar etkinliklerini gizlemek için rastgele ve gizli imzalar kullanarak, kesin olarak tespit edilip engellenmeden gelişmiş sistemleri sürekli olarak manipüle edebilirler.
+
+Menzil: 90
+Hazırlık: 1,8sn
+Yarıçap: 5,0</TM_OrbitalStrike_II.description>
+	<TM_OrbitalStrike_III.label>Yörünge Saldırısı (III)</TM_OrbitalStrike_III.label>
+	<TM_OrbitalStrike_III.description>Yörünge bombardıman uyduları ağına sızın ve hedef koordinatlarını girin. Teknomantlar etkinliklerini gizlemek için rastgele ve gizli imzalar kullanarak, kesin olarak tespit edilip engellenmeden gelişmiş sistemleri sürekli olarak manipüle edebilirler.
+
+Menzil: 100
+Hazırlık: 1,6sn
+Yarıçap: 5,6</TM_OrbitalStrike_III.description>
+</LanguageData>

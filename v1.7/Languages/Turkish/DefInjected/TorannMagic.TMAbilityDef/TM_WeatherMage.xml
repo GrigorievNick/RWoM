@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WeatherClearSkies.label>Açık gökyüzü</TM_WeatherClearSkies.label>
+  <TM_WeatherClearSkies.description>Yerel yağmur, sis, kar ve fırtınayı dağıtır ve aktif büyülü yağmuru veya cepheyi kaldırır. Gelişimle müttefiklere arkadan esen bir hızlandırma verir, zehirli yağmuru dağıtır, gazı temizler ve açık havayı daha uzun korur. Senaryo zorunlu hava durumu korunur.</TM_WeatherClearSkies.description>
+  <TM_WeatherFertileRain.label>Bereketli yağmur</TM_WeatherFertileRain.label>
+  <TM_WeatherFertileRain.description>8 saatliğine büyülü yağmur çağırır ve açık gökyüzü altındaki bitki büyümesini %20 (gelişimle %50’ye kadar) hızlandırır. Geliştirmeler yağmuru uzatır, hasat verimini artırır, bitki küfünü (Blight) yakıp temizler ve açık hava yangınlarını söndürür.</TM_WeatherFertileRain.description>
+  <TM_WeatherWarmFront.label>Sıcak cephe</TM_WeatherWarmFront.label>
+  <TM_WeatherWarmFront.description>Haritadaki sıcaklığı 8 saat boyunca 8 °C (gelişimle 20 °C’ye kadar, ayrıca soğuk dalgasına karşı ek kalkanla) artırır. Serin cephenin yerini alır; aktif sıcak cepheyi tekrar kullanmak veya «Büyülü cepheyi kaldır» düğmesi sıcaklığı nötre döndürür. Gelişimle açık havadaki müttefiklerin çalışmasını ve koşmasını hızlandırır.</TM_WeatherWarmFront.description>
+  <TM_WeatherCoolFront.label>Serin cephe</TM_WeatherCoolFront.label>
+  <TM_WeatherCoolFront.description>Haritadaki sıcaklığı 8 saat boyunca 8 °C (gelişimle 20 °C’ye kadar, ayrıca sıcak dalgasına karşı ek kalkanla) düşürür. Sıcak cephenin yerini alır; aktif serin cepheyi tekrar kullanmak veya «Büyülü cepheyi kaldır» düğmesi sıcaklığı nötre döndürür. Gelişimle açık havadaki düşmanlara dondurucu karşı rüzgârla vurarak onları yavaşlatır ve atış isabetini düşürür.</TM_WeatherCoolFront.description>
+  <TM_WeatherDisperseFallout.label>Felaket dağıtma</TM_WeatherDisperseFallout.label>
+  <TM_WeatherDisperseFallout.description>Yerel zehirli serpintinin kalan süresini yarıya indirir (temel seviyede en az 6 saat kalana dek). Güç geliştirmeleri sürenin %80’ine kadarını keser ve 12 saat veya daha az kalmış felaketleri tamamen sonlandırır; çok yönlülük ise etkiyi yerel soğuk ve sıcak dalgalarına, volkanik kışa, fırtınalara ve sise genişletir. Görev ve nesne kaynaklı koşullar korunur.</TM_WeatherDisperseFallout.description>
+  <TM_WeatherAurora.label>Büyülü şafak</TM_WeatherAurora.label>
+  <TM_WeatherAurora.description>Moral bonusuyla harita üzerinde 8 saat boyunca gökyüzü ışığı çağırır. Gelişimle gökyüzünü eterle doyurur (müttefik büyücülere +mana yenilenmesi ve +sınıf deneyimi), alacakaranlıkta ve gündüz de şafak çağırmaya olanak tanır ve açık havadaki düşman nişancıların gözünü kamaştırır.</TM_WeatherAurora.description>
+  <TM_WeatherSovereignSky.label>Gökyüzü üzerinde hâkimiyet</TM_WeatherSovereignSky.label>
+  <TM_WeatherSovereignSky.description>Hava Büyücüsünün yüce yükselmiş sanatı: aktif yerel doğal afeti (görev bağlantısı olmayan uzun süreli zehirli serpinti, volkanik kış, soğuk veya sıcak dalgası dahil) anında kaldırır ve 16 saat boyunca sıcaklığı 21 °C’ye dengeleyen, ekin büyümesini hızlandıran, bitki küfünü temizleyen ve koloni büyücülerini güçlendiren «Göksel örtü»yü açar.</TM_WeatherSovereignSky.description>
+</LanguageData>

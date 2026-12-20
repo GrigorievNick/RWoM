@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AbilityIconStyle>Yetenek simgesi stili</TM_AbilityIconStyle>
+  <TM_AbilityIconStyleDesc>Oyunu yeniden başlatmadan yenilenmiş 128x128 Vanilla + RWoM simgeleri (varsayılan) ile orijinal Eski stil simgeler arasında anında geçiş yap.</TM_AbilityIconStyleDesc>
+  <TM_AbilityIconStyle_New>Yeni (Vanilla + RWoM)</TM_AbilityIconStyle_New>
+  <TM_AbilityIconStyle_Classic>Eski stil (Klasik)</TM_AbilityIconStyle_Classic>
+</LanguageData>

@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>不純物: {0}（{1}%）</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>魔導ダクト（超伝導マナ流路）</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>エーテル濾過格子（有害な瘴気を遮断）</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>エーテル濾過膜（純粋マナ90%、不純物を全遮断）</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>惑星レイラインとエーテル前線</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>環境マナ: {0}% · 潮流: {1} · 前線: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>地脈地形: {0}（レイライン共鳴 {1}%）</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>途中の凝縮バッチを破棄し、別の流体を受け入れられるようにします。</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>導管からの供給待機中 · フィルター: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>{0} を結晶化中: {1}%（{2}/{3}）· フィルター: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>{0}結晶を形成中: {1}%（残り {2}時間）· フィルター: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>純粋マナ結晶（速度+300%）</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>アニマ結晶（+180%・快適）</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>野生エーテル結晶（+400%過負荷）</TM_CrucibleFuel_Wild>
@@ -302,4 +304,26 @@
   <TM_GeomanticLeyTap_TooClose>別の「山の心臓」地脈井戸に近すぎます（最低 {0} セル離してください）。</TM_GeomanticLeyTap_TooClose>
   <TM_AetherWindmill_InspectBecalmed>ローター停止中 (流速 {0} c/s, {1}% エーテル) — エーテル気流や火鉢の通風路に設置してください</TM_AetherWindmill_InspectBecalmed>
   <TM_AetherWindmill_InspectSpinning>ローター回転中 ({0} c/s, {1}% RPM) · 周囲の作業台: +{2}% 速度</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>エーテルトラップ停止中（電力不足またはオフ）</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>エーテルトラップ非稼働（未精製魔晶石が必要）</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>エーテル保持中: 半径 {0} · 平均密度 {1}% · 風抑制 {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>結晶: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>鐘の抑制機に装填するマナ結晶の種類を選択します（最大4個・切替時に装填済みを排出）。種類で性能が変化: 虚空 1.35x (+1.0r)、死霊 1.15x (+0.5r)、純粋 1.00x、暴走 0.85x (+0.5r)、アニマ 0.70x。</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>結晶装填待ち（0/4 · 対象: {0}）</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>抑制中（{0} {1}/{2} · 出力 {3}% · 半径 {4}）: 回収 {5}/ステップ</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>栽培可能な魔導低木（成長度に応じて増減、数値は成熟度100%時）。最大 {0} の周囲エーテル（密度上限 {1}%）と {2} の浄化性「{3}」を穏やかに放出する。</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>未紐付</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>紐付：{0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>この死霊支配のオベリスクを同一マップ上のネクロマンサーに紐付けます（1人あたり最大4基）。8.9マス以内のコロニーの心と接続し、壊死マナクリスタル（2日に1個消費）を装填している間、安全なアンデッド支配枠を+5します。</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>このマップに魔法使いの入植者がいません</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>紐付を解除</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} はこのマップで既に {1}/{2} 基のオベリスクに紐付けられています。</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>紐付先：{0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>コロニーの心：接続中</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>コロニーの心：範囲外（8.9マス）</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>稼働中：アンデッド支配枠 +{0}</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>停止中：壊死マナクリスタルが必要</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>停止中：オフ</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>停止中：ネクロマンサーを紐付けてください</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>停止中：紐付先のネクロマンサーが別マップ</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

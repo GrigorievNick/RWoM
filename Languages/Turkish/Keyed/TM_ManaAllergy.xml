@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaAllergyBlocksMagic>{0} mana alerjisine sahip ve büyü öğrenemez.</TM_ManaAllergyBlocksMagic>
+  <TM_ManaAllergyBlocksResurrection>{0} adlı piyonun mana alerjisi büyülü dirilişi reddediyor.</TM_ManaAllergyBlocksResurrection>
+</LanguageData>

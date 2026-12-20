@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_UndeadHD.label>Ölümsüz</TM_UndeadHD.label>
+  <TM_UndeadHD.description>Nekrotik enerjiyle canlandırılmış bir yaratık. Kendi iradesi yoktur ve nekromanserden sürekli kontrol ile besleme gerektirir.</TM_UndeadHD.description>
+  <TM_UndeadHD.stages.0.label>I</TM_UndeadHD.stages.0.label>
+  <TM_UndeadHD.stages.1.label>II</TM_UndeadHD.stages.1.label>
+  <TM_UndeadHD.stages.2.label>III</TM_UndeadHD.stages.2.label>
+  <TM_UndeadHD.stages.3.label>IV</TM_UndeadHD.stages.3.label>
+  <TM_LichHD.label>Lich</TM_LichHD.label>
+  <TM_LichHD.description>Yaşam ve ölüm döngüsüyle bağını kopararak ölümsüzlüğe ulaşmış bir varlık.</TM_LichHD.description>
+  <TM_LichHD.stages.0.label>Ölümsüz</TM_LichHD.stages.0.label>
+  <TM_UndeadAnimalHD.label>Ölümsüz hayvan</TM_UndeadAnimalHD.label>
+  <TM_UndeadAnimalHD.description>Nekrotik enerjiyle canlandırılmış bir hayvan. Kendi iradesi yoktur ve nekromanserden sürekli kontrol gerektirir.</TM_UndeadAnimalHD.description>
+  <TM_UndeadAnimalHD.stages.0.label>I</TM_UndeadAnimalHD.stages.0.label>
+  <TM_UndeadAnimalHD.stages.1.label>II</TM_UndeadAnimalHD.stages.1.label>
+  <TM_UndeadAnimalHD.stages.2.label>III</TM_UndeadAnimalHD.stages.2.label>
+  <TM_UndeadAnimalHD.stages.3.label>IV</TM_UndeadAnimalHD.stages.3.label>
+  <TM_DeathMarkHD.label>Ölüm işareti</TM_DeathMarkHD.label>
+  <TM_DeathMarkHD.description>Ölümle işaretlenmiş bu birim yakında ölecek ve ölümsüze dönüştürülecektir. (kullanılmıyor)</TM_DeathMarkHD.description>
+  <TM_DeathMarkCurse.label>Ölüm İşareti Laneti</TM_DeathMarkCurse.label>
+  <TM_DeathMarkCurse.description>Ölümle işaretlenmiş bu birim, kaçınılmaz sonu hakkındaki düşünceler yüzünden şimdiki ana odaklanamıyor.</TM_DeathMarkCurse.description>
+  <TM_DeathMarkCurse.stages.0.label>sakar</TM_DeathMarkCurse.stages.0.label>
+  <TM_DeathMarkCurse.stages.1.label>tökezleyen</TM_DeathMarkCurse.stages.1.label>
+  <TM_DeathMarkCurse.stages.2.label>lanetli</TM_DeathMarkCurse.stages.2.label>
+  <TM_TormentHD.label>Izdırap</TM_TormentHD.label>
+  <TM_TormentHD.description>Karanlık enerjinin yol açtığı acı.</TM_TormentHD.description>
+  <TM_TormentHD.comps.0.labelTendedWell>sarılmış</TM_TormentHD.comps.0.labelTendedWell>
+  <TM_TormentHD.comps.0.labelTendedWellInner>dikili</TM_TormentHD.comps.0.labelTendedWellInner>
+  <TM_TormentHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_TormentHD.comps.0.labelSolidTendedWell>
+  <TM_TormentHD.injuryProps.destroyedLabel>erimiş</TM_TormentHD.injuryProps.destroyedLabel>
+  <TM_TormentHD.injuryProps.destroyedOutLabel>erimeden yok olmuş</TM_TormentHD.injuryProps.destroyedOutLabel>
+  <TM_DeathBoltHD.label>Ölüm Oku</TM_DeathBoltHD.label>
+  <TM_DeathBoltHD.description>Canlı her şeyi öldüren yıkıcı enerji.</TM_DeathBoltHD.description>
+  <TM_DeathBoltHD.comps.0.labelTendedWell>sarılmış</TM_DeathBoltHD.comps.0.labelTendedWell>
+  <TM_DeathBoltHD.comps.0.labelTendedWellInner>dikili</TM_DeathBoltHD.comps.0.labelTendedWellInner>
+  <TM_DeathBoltHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_DeathBoltHD.comps.0.labelSolidTendedWell>
+  <TM_DeathBoltHD.injuryProps.destroyedLabel>erimiş</TM_DeathBoltHD.injuryProps.destroyedLabel>
+  <TM_DeathBoltHD.injuryProps.destroyedOutLabel>erimeden yok olmuş</TM_DeathBoltHD.injuryProps.destroyedOutLabel>
+  <TM_Torment_HD.label>Şehit</TM_Torment_HD.label>
+  <TM_Torment_HD.description>Karanlık büyüyle işkence gören.</TM_Torment_HD.description>
+  <TM_Torment_HD.stages.0.label>acı</TM_Torment_HD.stages.0.label>
+  <TM_Torment_HD.stages.1.label>ızdırap</TM_Torment_HD.stages.1.label>
+  <TM_Torment_HD.stages.2.label>işkence</TM_Torment_HD.stages.2.label>
+  <TM_UndeadStageHD.label>Çürüme aşaması</TM_UndeadStageHD.label>
+  <TM_UndeadStageHD.description>Ölümsüzün mevcut çürüme aşaması.</TM_UndeadStageHD.description>
+  <TM_UndeadStageHD.stages.0.label>Çürüme</TM_UndeadStageHD.stages.0.label>
+  <TM_UndeadStageHD.stages.1.label>Kuruma</TM_UndeadStageHD.stages.1.label>
+  <TM_BrittleBonesHD.label>Kırılgan kemikler</TM_BrittleBonesHD.label>
+  <TM_BrittleBonesHD.description>Aşırı düşük sıcaklıklarda ortaya çıkar; kemikleri ve bağları kırılganlaştırarak hareketliliği azaltır. Bu etkiye sahip ölümsüzlerin sürdürülmesi için %50 daha fazla mana gerekir.</TM_BrittleBonesHD.description>
+  <TM_BrittleBonesHD.stages.0.label>I</TM_BrittleBonesHD.stages.0.label>
+  <TM_BrittleBonesHD.stages.1.label>II</TM_BrittleBonesHD.stages.1.label>
+  <TM_BrittleBonesHD.stages.2.label>III</TM_BrittleBonesHD.stages.2.label>
+  <TM_SlaggedHD.label>Kömürleşme</TM_SlaggedHD.label>
+  <TM_SlaggedHD.description>Aşırı yüksek sıcaklıklarda ortaya çıkar; organik dokuların bozulmasına ve erimesine yol açar. Bu etkiye sahip ölümsüzlerin sürdürülmesi için %50 daha fazla mana gerekir.</TM_SlaggedHD.description>
+  <TM_SlaggedHD.stages.0.label>I</TM_SlaggedHD.stages.0.label>
+  <TM_SlaggedHD.stages.1.label>II</TM_SlaggedHD.stages.1.label>
+  <TM_SlaggedHD.stages.2.label>III</TM_SlaggedHD.stages.2.label>
+  <TM_TormentHD.comps.1.permanentLabel>çürüme</TM_TormentHD.comps.1.permanentLabel>
+  <TM_TormentHD.comps.HediffComp_TendDuration.labelTendedWell>sarılmış</TM_TormentHD.comps.HediffComp_TendDuration.labelTendedWell>
+  <TM_TormentHD.comps.HediffComp_TendDuration.labelTendedWellInner>dikili</TM_TormentHD.comps.HediffComp_TendDuration.labelTendedWellInner>
+  <TM_TormentHD.comps.HediffComp_TendDuration.labelSolidTendedWell>sabitlenmiş</TM_TormentHD.comps.HediffComp_TendDuration.labelSolidTendedWell>
+  <TM_TormentHD.comps.HediffComp_GetsPermanent.permanentLabel>çürüyor</TM_TormentHD.comps.HediffComp_GetsPermanent.permanentLabel>
+  <TM_TormentHD.labelNounPretty>{1} içinde {0}</TM_TormentHD.labelNounPretty>
+  <TM_DeathBoltHD.comps.HediffComp_TendDuration.labelTendedWell>sarılmış</TM_DeathBoltHD.comps.HediffComp_TendDuration.labelTendedWell>
+  <TM_DeathBoltHD.comps.HediffComp_TendDuration.labelTendedWellInner>dikili</TM_DeathBoltHD.comps.HediffComp_TendDuration.labelTendedWellInner>
+  <TM_DeathBoltHD.comps.HediffComp_TendDuration.labelSolidTendedWell>sabitlenmiş</TM_DeathBoltHD.comps.HediffComp_TendDuration.labelSolidTendedWell>
+  <TM_DeathBoltHD.comps.HediffComp_GetsPermanent.permanentLabel>erimiş</TM_DeathBoltHD.comps.HediffComp_GetsPermanent.permanentLabel>
+  <TM_DeathBoltHD.labelNounPretty>{1} içinde {0}</TM_DeathBoltHD.labelNounPretty>
+</LanguageData>

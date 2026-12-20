@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicUserHD.label>büyü yeteneği</TM_MagicUserHD.label>
+  <TM_MagicUserHD.description>Büyü kullanıcıları için gerekli olan yardımcı etki.</TM_MagicUserHD.description>
+  <TM_MagicUserHD.stages.0.label>gizli</TM_MagicUserHD.stages.0.label>
+</LanguageData>

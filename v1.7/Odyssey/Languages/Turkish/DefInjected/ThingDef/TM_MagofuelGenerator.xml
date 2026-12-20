@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagofuelGenerator.label>majoyakıt jeneratörü</TM_MagofuelGenerator.label>
+  <TM_MagofuelGenerator.description>Günde 3 birim yakıt tüketip üretim sırasında saniyede 6 birim ısı yayarak majoyakıt yakar ve elektrik şebekesine 3000 W sağlar. Vakumda çalışır. Kapatıldığında, bozulduğunda, şebekeden ayrıldığında veya yakıtı bittiğinde durur. Çekirdekteki kullanılmamış yakıt durdurma ve taşıma sırasında korunur.</TM_MagofuelGenerator.description>
+</LanguageData>

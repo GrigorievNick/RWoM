@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GrandAtmosphereDome.label>büyük atmosfer kubbesi</TM_GrandAtmosphereDome.label>
+  <TM_GrandAtmosphereDome.description>Açık vakum da dâhil olmak üzere tüm yerel harita boyunca solunabilir atmosferi korur. Bir büyücü 60 saniyelik bir etkinleştirme ritüeli gerçekleştirmelidir; tamamlandığında kişisel maksimum mananın %10'unu harcar ve en az %20'sini korur. Harita alanından bağımsız olarak günde 100 majoyakıt kullanır ve yerel kapasitesi 200'dür. Taşıyarak veya bağlı mana fenerleri aracılığıyla yakıt doldurulur. Her haritada yalnızca bir kubbe çalışır; diğer etkinleştirilmiş kubbeler yakıt tüketmeden beklemede kalır. Kapatma, arıza, sahiplik kaybı veya yakıt tükenmesi yeni bir ritüel gerektirir. Vakumda solunumu, bitkileri ve ateşi destekler. Isı, savaş koruması veya arazi sağlamaz.</TM_GrandAtmosphereDome.description>
+</LanguageData>

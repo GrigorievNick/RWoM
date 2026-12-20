@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- affecting opinion -->
+  <TM_Undead.stages.0.label>ölümsüz</TM_Undead.stages.0.label>
+  <TM_Necromancer.stages.0.label>ölü diriltici</TM_Necromancer.stages.0.label>
+  <TM_OpinionOfBoundless.stages.0.label>sınırsız küstahlık</TM_OpinionOfBoundless.stages.0.label>
+  <TM_Lich.stages.0.label>lich</TM_Lich.stages.0.label>
+  <TM_HolierThanThou.stages.0.label>kendini beğenmiş büyücü</TM_HolierThanThou.stages.0.label>
+  <TM_FemaleOpinionOfSuccubus.stages.0.label>Sukkubusu kıskanıyor</TM_FemaleOpinionOfSuccubus.stages.0.label>
+  <TM_FemaleOpinionOfSuccubus.stages.0.description>Herkes görünüşü yüzünden ona dikkat kesiliyor. Diğer her şeyin hiçbir önemi yok mu?</TM_FemaleOpinionOfSuccubus.stages.0.description>
+  <TM_FemaleOpinionOfSuccubus.stages.1.label>Doğaüstü güzellik</TM_FemaleOpinionOfSuccubus.stages.1.label>
+  <TM_FemaleOpinionOfSuccubus.stages.1.description>Onda bende asla olmayacak çekici bir şey var... ve bunun için ondan nefret ediyorum.</TM_FemaleOpinionOfSuccubus.stages.1.description>
+  <TM_MaleOpinionOfSuccubus.stages.0.label>Güzellik yanılsaması</TM_MaleOpinionOfSuccubus.stages.0.label>
+  <TM_MaleOpinionOfSuccubus.stages.0.description>Savaş deneyimim görünüşünde ve hareketlerinde bir aldatmaca olduğunu söylüyor ama bazen bu aldatmacaya kapılmak daha kolay geliyor.</TM_MaleOpinionOfSuccubus.stages.0.description>
+  <TM_MaleOpinionOfSuccubus.stages.1.label>Şeytani derecede çekici</TM_MaleOpinionOfSuccubus.stages.1.label>
+  <TM_MaleOpinionOfSuccubus.stages.1.description>Daha çekici görünmek için şeytani güçler kullandığının farkındayım ama bunu bilmek etkiyi neredeyse hiç azaltmıyor.</TM_MaleOpinionOfSuccubus.stages.1.description>
+  <TM_MaleOpinionOfSuccubus.stages.2.label>karşı konulmaz çekicilik</TM_MaleOpinionOfSuccubus.stages.2.label>
+  <TM_MaleOpinionOfSuccubus.stages.2.description>Onda inkâr edilemez ve ürkütücü derecede çekici bir şey var.</TM_MaleOpinionOfSuccubus.stages.2.description>
+  <Thought_EnchantedAura.stages.0.label>büyüleyici</Thought_EnchantedAura.stages.0.label>
+  <Thought_EnchantedAura.stages.0.description>Büyüleyici bir varlığa sahip.</Thought_EnchantedAura.stages.0.description>
+  <Thought_EnchantedAura.stages.1.label>efsunlu</Thought_EnchantedAura.stages.1.label>
+  <Thought_EnchantedAura.stages.1.description>Büyüleyici bir aurası var.</Thought_EnchantedAura.stages.1.description>
+  <Thought_EnchantedAura.stages.2.label>güçlü cazibe</Thought_EnchantedAura.stages.2.label>
+  <Thought_EnchantedAura.stages.2.description>Güçlü bir cazibeye sahip.</Thought_EnchantedAura.stages.2.description>
+  <Thought_EnchantedAura.stages.3.label>gerçekten göz kamaştırıcı</Thought_EnchantedAura.stages.3.label>
+  <Thought_EnchantedAura.stages.3.description>Gözlerinizi ondan ayırmak kelimenin tam anlamıyla imkânsız.</Thought_EnchantedAura.stages.3.description>
+  <Thought_EnchantedBody.stages.0.label>üç kol</Thought_EnchantedBody.stages.0.label>
+  <Thought_EnchantedBody.stages.0.description>Üçüncü bir kolu var... ona bakmak rahatsız edici ve doğa dışı.</Thought_EnchantedBody.stages.0.description>
+  <Thought_EnchantedBody.stages.1.label>dört kol</Thought_EnchantedBody.stages.1.label>
+  <Thought_EnchantedBody.stages.1.description>O fazladan kolların büyülü olması umurumda değil, bu düpedüz ucubelik.</Thought_EnchantedBody.stages.1.description>
+  <Thought_EnchantedBody.stages.2.label>tuhaf uzuvlar</Thought_EnchantedBody.stages.2.label>
+  <Thought_EnchantedBody.stages.2.description>Fazladan vücut parçaları çıkması artık sınırı aşıyor. Sanki o üçüncü göz beni sürekli izliyor.</Thought_EnchantedBody.stages.2.description>
+  <Thought_EnchantedBody.stages.3.label>mutant</Thought_EnchantedBody.stages.3.label>
+  <Thought_EnchantedBody.stages.3.description>Sırada ne var, bir kafa daha mı? Bu artık çok ileri gitti.</Thought_EnchantedBody.stages.3.description>
+  <Thought_EnchantedBody.stages.4.label>transhümanisti büyülüyor</Thought_EnchantedBody.stages.4.label>
+  <Thought_EnchantedBody.stages.4.description>Kendi bedenini iradesiyle değiştirebilmek muhteşem bir lütuf!</Thought_EnchantedBody.stages.4.description>
+  <Thought_EnchantedBody.stages.5.label>beden safçısı için iğrenç</Thought_EnchantedBody.stages.5.label>
+  <Thought_EnchantedBody.stages.5.description>Ne biçim bir ucubelik... buna tiksinmeden bakmak imkânsız.</Thought_EnchantedBody.stages.5.description>
+  <!-- affecting mood -->
+  <Thought_ObservedUndead.stages.0.label>ölümsüz görüldü</Thought_ObservedUndead.stages.0.label>
+  <Thought_ObservedUndead.stages.0.description>Ölümsüzlerin yanında olmaktan nefret ediyorum. Düşünmeden edemiyorum... öldüğümde bana da mı böyle olacak?</Thought_ObservedUndead.stages.0.description>
+  <Thought_WearingDemonhide.stages.0.label>iblis derisi {0}</Thought_WearingDemonhide.stages.0.label>
+  <Thought_WearingDemonhide.stages.0.description>İblis derisinden kıyafet giymek bana daha fazla özgüven veriyor.</Thought_WearingDemonhide.stages.0.description>
+  <Thought_WearingDemonhide.stages.1.label>iblis derisi {0} (+1)</Thought_WearingDemonhide.stages.1.label>
+  <Thought_WearingDemonhide.stages.1.description>İblis derisi kıyafet, seçkin statümün simgesidir.</Thought_WearingDemonhide.stages.1.description>
+  <Thought_WearingDemonhide.stages.2.label>iblis derisi {0} (+2)</Thought_WearingDemonhide.stages.2.label>
+  <Thought_WearingDemonhide.stages.2.description>İblis derisi giyiyorum; statüm ve güvenliğim güvence altında.</Thought_WearingDemonhide.stages.2.description>
+</LanguageData>

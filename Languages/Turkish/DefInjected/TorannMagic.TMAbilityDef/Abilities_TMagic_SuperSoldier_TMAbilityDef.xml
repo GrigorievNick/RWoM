@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_SuperSoldier.xml-->
+	<!-- EN: Pistol Specialization-->
+	<TM_PistolSpec.label>Tabanca Uzmanlığı</TM_PistolSpec.label>
+	<TM_PistolSpec.description>Tabanca Uzmanlığı.
+
+Bu uzmanlık tabancaların tüm özelliklerini geliştirir: isabet, hasar, atış gecikmesi, mermi sayısı, menzil ve daha fazlası. Bir süper asker kendi uzmanlık kategorisindeki bir silahı kuşandığında otomatik olarak uygulanır. Bu tür silahlar eşya adından sonra "++" işaretiyle belirtilir.
+
+Uygun bir tabanca kuşanan süper asker benzersiz bir "çift atış" tekniği kazanır: bazen bekleme süresini yok sayıp hemen yeni bir seri başlatır. Bu etki tetiklendiğinde dayanıklılık harcar.</TM_PistolSpec.description>
+	<!-- EN: Pistol Whip-->
+	<TM_PistolWhip.label>Kabza Darbesi</TM_PistolWhip.label>
+	<TM_PistolWhip.description>Tabanca kabzasını künt bir silah olarak kullanan ani bir saldırı; başarılı saldırılar hedefi sersemleterek kısa süreliğine şaşırtır ve silahsızlandırabilir.</TM_PistolWhip.description>
+	<!-- EN: Rifle Specialization-->
+	<TM_RifleSpec.label>Tüfek Uzmanlığı</TM_RifleSpec.label>
+	<TM_RifleSpec.description>Tüfek Uzmanlığı.
+
+Bu uzmanlık tüfeklerin tüm özelliklerini geliştirir: isabet, hasar, atış gecikmesi, mermi sayısı, menzil ve daha fazlası. Bir süper asker kendi uzmanlık kategorisindeki bir silahı kuşandığında otomatik olarak uygulanır. Bu tür silahlar eşya adından sonra "++" işaretiyle belirtilir.</TM_RifleSpec.description>
+	<!-- EN: Suppressing Fire-->
+	<TM_SuppressingFire.label>Bastırma Ateşi</TM_SuppressingFire.label>
+	<TM_SuppressingFire.description>Düşman mevzilerini mermi yağmuruyla bastırın.</TM_SuppressingFire.description>
+	<!-- EN: Mk203 under-barrel grenade launcher-->
+	<TM_Mk203GL.label>Mk203 Namlu Altı Bombaatar</TM_Mk203GL.label>
+	<TM_Mk203GL.description>Mk203 namlu altı bombaatarı kullanarak bir el bombası fırlatır.</TM_Mk203GL.description>
+	<!-- EN: Shotgun Specialization-->
+	<TM_ShotgunSpec.label>Pompalı Uzmanlığı</TM_ShotgunSpec.label>
+	<TM_ShotgunSpec.description>Silah Uzmanlığı: Pompalı Tüfek
+
+Bu uzmanlık pompalı tüfeklerin tüm özelliklerini geliştirir: isabet, hasar, atış gecikmesi, atış sayısı, menzil ve daha fazlası.
+Silah uzmanlığı, bir süper asker kendi uzmanlık kategorisindeki bir silahı kuşandığında otomatik olarak uygulanır. Uzmanlaşmış silahlar eşya adından sonra "++" ile işaretlenir.</TM_ShotgunSpec.description>
+	<!-- EN: Buckshot-->
+	<TM_Buckshot.label>Saçma</TM_Buckshot.label>
+	<TM_Buckshot.description>Birden fazla saçma ateşleyen bir pompalı fişeği. Atılan saçma miktarı kısa mesafede yıkıcı olabilir, ancak hızla dağılır.</TM_Buckshot.description>
+	<!-- EN: Breaching charge-->
+	<TM_BreachingCharge.label>Giriş Patlayıcısı</TM_BreachingCharge.label>
+	<TM_BreachingCharge.description>Özellikle yapılara ve sıkışık düşman gruplarına karşı etkili olan özel bir patlayıcı fırlatır. Yapılara 30 kat hasar verir.</TM_BreachingCharge.description>
+	<!-- EN: CQC-->
+	<TM_CQC.label>Yakın Çatışma</TM_CQC.label>
+	<TM_CQC.description>Yakın çatışma eğitimi, askerin kısa mesafedeki bir düşmana hızlı ve akıcı bir şekilde acımasız bir darbe serisi indirmesini sağlar.</TM_CQC.description>
+	<!-- EN: Self Aid-->
+	<TM_FirstAid.label>İlk Yardım</TM_FirstAid.label>
+	<TM_FirstAid.description>Süper asker, serumdan edindiği genetik geliştirmeler sayesinde kendine ilk yardım uygulayabilir. Bu yetenek, yaraları hızla tedavi etmek için enerjiyi bilinçli olarak yönlendirmesine olanak tanır. Uzuv kaybı gibi ağır yaralanmalarda etkisizdir.</TM_FirstAid.description>
+	<!-- EN: 60mm Mortar-->
+	<TM_60mmMortar.label>60mm Havan</TM_60mmMortar.label>
+	<TM_60mmMortar.description>Kişisel bir havan sistemiyle çatışma başlamadan önce düşman hedeflerini yumuşatın. 60mm havan bir süper asker tarafından kolayca taşınabilir ve 3 atışlık dolaylı ateş açmak üzere hızla kurulabilir.</TM_60mmMortar.description>
+</LanguageData>

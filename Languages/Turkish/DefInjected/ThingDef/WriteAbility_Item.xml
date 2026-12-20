@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <UnfinishedArcane.label>Tamamlanmamış Yırtık El Yazması</UnfinishedArcane.label>
+  <UnfinishedArcane.description>Büyülü güçlerin uyanışına dair notları kabul etmeye hazır taslak bir arkana parşömeni. Eğitimli bir büyücü teorilerini, gözlemlerini ve sınıf temellerini ona aktarabilir. Ardından kitap başka bir yetenekli piyonun aynı yolu öğrenmesini sağlar. Hasarlı ve eksik kayıtlar yine de bir büyücü sınıfını öğretebilir, ancak başlangıç yetenek seti rastgele olur.</UnfinishedArcane.description>
+  <UnfinishedArcane.comps.0.useLabel>Yaz</UnfinishedArcane.comps.0.useLabel>
+  <UnfinishedAdvArcane.label>Tamamlanmamış Arkana Kitabı</UnfinishedAdvArcane.label>
+  <UnfinishedAdvArcane.description>Bir büyü yolunun ayrıntılı kaydı için tasarlanmış taslak bir arkana cildi. Eğitimli bir büyücü bilgisini ona kaydedebilir; ardından kitap başka bir yetenekli piyonun aynı sınıfı öğrenmesini sağlar. Tam cilt, ustalık yeteneği dışındaki neredeyse tüm sınıf yeteneklerini aktarır. Yetenekli piyonlar ayrıca bu taslağı kendi teorilerini kaydetmek için kullanabilir ve sonunda rastgele bir büyücü sınıfı keşfedebilir.</UnfinishedAdvArcane.description>
+  <UnfinishedAdvArcane.comps.0.useLabel>Yaz</UnfinishedAdvArcane.comps.0.useLabel>
+  <UnfinishedMartial.label>Tamamlanmamış Dövüş Kitabı</UnfinishedMartial.label>
+  <UnfinishedMartial.description>Dövüş güçlerini açığa çıkarmanın sırlarıyla doldurulmaya hazır bir kitap...
+
+Dövüş tekniklerinizi Kitaba kaydetmek için eğitimli bir savaşçı kullanın. Ardından kitap başka bir piyona bu dövüş tekniğini öğretmek için kullanılabilir.
+
+Fiziksel olarak yetenekli piyonlar rastgele bir savaşçı sınıfının kavramlarını geliştirmek için araştırmalarını ve eğitimlerini bu kitaba kaydedebilir.</UnfinishedMartial.description>
+  <UnfinishedMartial.comps.0.useLabel>Yaz</UnfinishedMartial.comps.0.useLabel>
+</LanguageData>

@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.103"
+      "version": "1.7.2.105"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.4"
+      "version": "1.7.2.5"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.32"
+      "version": "1.7.2.34"
     }
   ],
   "history": [
@@ -1136,6 +1136,46 @@
         "content"
       ],
       "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.104",
+      "components": [
+        "content"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.5",
+      "components": [
+        "core"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.33",
+      "components": [
+        "integrations"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.105",
+      "components": [
+        "content"
+      ],
+      "note": "42 vanilla-style class icons (Colonist Bar & map labels), 14 Neolithic/Medieval Aether buildings for Medieval Overhaul, top-down Bell Dampener with dynamic crystal tint, Aether Trap, hidden conduits, Aether Filtering Wall & conservative impurity cloud drift fixes, Necromancer Control Obelisk & progressive upkeep, 5x/1-day Crystallizer, Pomana rebalance, Mod Settings Aether sliders & disable-notifications checkbox, Atlas quest hook, full Turkish localization (9 languages), expanded Grimoire Wiki & ICE: Codex, Aether Breeze texture & console fixes"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.34",
+      "components": [
+        "integrations"
+      ],
+      "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
     }
   ]
 }

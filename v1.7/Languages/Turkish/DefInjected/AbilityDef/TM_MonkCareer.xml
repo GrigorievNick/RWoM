@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_MonkPalmSeal.label>Avuç mührü</TM_Bridge_MonkPalmSeal.label>
+  <TM_Bridge_MonkPalmSeal.description>Bitişik bir düşmana silahsız olarak 16/22/28 ruhsal hasar verir ve bir saniyeliğine kesintiye uğratır. Temel bedel 20 chi; bekleme süresi 30 saniye.</TM_Bridge_MonkPalmSeal.description>
+  <TM_Bridge_MonkSilentMeridian.label>Sessiz meridyen</TM_Bridge_MonkSilentMeridian.label>
+  <TM_Bridge_MonkSilentMeridian.description>Silahsız ve sabit kalır. Beş saniye sonra on iki saniye boyunca üç dalga, beş hücre içindeki görüş alanında bulunan en fazla dört düşmana her biri 12 ruhsal hasar verir. İlk dalga iki saniye sersemletir ve bir kaynağın en fazla %15’ini emer. %60 chi harcar; bekleme süresi iki gün.</TM_Bridge_MonkSilentMeridian.description>
+</LanguageData>

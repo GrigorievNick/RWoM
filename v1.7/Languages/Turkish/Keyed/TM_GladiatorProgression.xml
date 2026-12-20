@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadGladiatorSprint>Depar — sürekli hız, 30 Dayanıklılık ayırır (30 sn bekleme) · Kalıcı seçim</TM_ReadGladiatorSprint>
+  <TM_ReadGladiatorManeuver>Manevra — 8 sn boyunca +%8 hız, %12 Dayanıklılık (25 sn bekleme) · Kalıcı seçim</TM_ReadGladiatorManeuver>
+  <TM_GladiatorReliefDrill>Talim: 8 kare uzaktan bir müttefike ulaş</TM_GladiatorReliefDrill>
+  <TM_GladiatorDefenseChoice>Bir savunma tekniği seç</TM_GladiatorDefenseChoice>
+  <TM_GladiatorChooseFortitude>Metanet — pasif kişisel savunma (kalıcı seçim)</TM_GladiatorChooseFortitude>
+  <TM_GladiatorChooseCover>Siper — 6 sn boyunca bir müttefike yönelen atışlardan en fazla 20 hasarı üstlen (kalıcı seçim)</TM_GladiatorChooseCover>
+  <TM_GladiatorUseCover>Bir müttefike siper ol — %20 Dayanıklılık, 30 sn bekleme</TM_GladiatorUseCover>
+  <TM_GladiatorAttackChoice>Bir yakın dövüş tekniği seç</TM_GladiatorAttackChoice>
+  <TM_GladiatorHoldDrill>Hattı tut: bir vuruşu kes veya bir müttefikle talim yap</TM_GladiatorHoldDrill>
+  <TM_GladiatorChooseCleave>Yarma — otomatik takip vuruşu (kalıcı seçim)</TM_GladiatorChooseCleave>
+  <TM_GladiatorChooseSweep>Süpürücü darbe — en fazla iki düşmanı hedef al (kalıcı seçim)</TM_GladiatorChooseSweep>
+  <TM_GladiatorLevelGate>Yükseliş için savaşçı seviyesi 30 gerekir.</TM_GladiatorLevelGate>
+  <TM_GladiatorEvacTrial>Son sınav: savaş sırasında yaralı bir müttefiki kurtar veya tahliye talimi yap.</TM_GladiatorEvacTrial>
+  <TM_GladiatorUltimateChoice>Bir nihai yetenek seç</TM_GladiatorUltimateChoice>
+  <TM_GladiatorPickWhirlwind>Kasırga — klasik teknik (kalıcı)</TM_GladiatorPickWhirlwind>
+  <TM_GladiatorPickLastCircle>Son Çember — 20 sn boyunca 4 karelik yarıçapı koru (kalıcı)</TM_GladiatorPickLastCircle>
+  <TM_GladiatorCastCircle>Son Çember — %60 Dayanıklılık, 5 sn hazırlık, 2 gün bekleme</TM_GladiatorCastCircle>
+  <TM_LastCircleDetails>Bir yakın dövüş silahı gerekir. En yakın dört müttefikin her biri 20 sn boyunca en fazla 25 hasar soğurur. Üç süpürme her biri en fazla üç düşmana isabet eder. Hareket hızı −%30. Çemberden çıkmak duruşu sonlandırır. Patlamalar korumayı aşar. Kesintiye uğrayan hazırlık %6 Dayanıklılığa mal olur ve tekniği 6000 tick kilitler.</TM_LastCircleDetails>
+</LanguageData>

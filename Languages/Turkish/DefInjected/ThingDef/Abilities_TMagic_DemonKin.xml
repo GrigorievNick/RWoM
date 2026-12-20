@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_Warlock.label>varsayılan mermi</Projectile_Warlock.label>
+  <Projectile_ShadowBolt.label>Gölge oku</Projectile_ShadowBolt.label>
+  <FlyingObject_ShadowBolt.label>Gölge oku</FlyingObject_ShadowBolt.label>
+  <Projectile_Attraction.label>çekim</Projectile_Attraction.label>
+  <Projectile_Repulsion.label>yansıtma</Projectile_Repulsion.label>
+  <Projectile_Repulsion_I.label>yansıtma</Projectile_Repulsion_I.label>
+  <Projectile_Repulsion_II.label>yansıtma</Projectile_Repulsion_II.label>
+  <Projectile_Repulsion_III.label>yansıtma</Projectile_Repulsion_III.label>
+  <Projectile_Scorn.label>hor görme</Projectile_Scorn.label>
+  <Projectile_PsychicShock.label>psişik şok</Projectile_PsychicShock.label>
+  <Projectile_SummonDemon.label>iblis çağırma</Projectile_SummonDemon.label>
+  <FlyingObject_DemonFlight.label>uçan nesne</FlyingObject_DemonFlight.label>
+  <FlyingObject_DemonBolt.label>iblis alevi</FlyingObject_DemonBolt.label>
+</LanguageData>

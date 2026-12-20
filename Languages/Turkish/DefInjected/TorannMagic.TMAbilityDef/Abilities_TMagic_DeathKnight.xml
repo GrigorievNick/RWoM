@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- shroud-->
+	<TM_Shroud.label>Karanlık Kefeni</TM_Shroud.label>
+	<TM_Shroud.description>Karanlık Kefeni, yakındaki tüm enerjiyi emen, elle tutulur bir kin ve korku pelerinidir.
+
+Kefenin birçok farklı işlevi vardır ve Ölüm Şövalyesi eğitiminin en önemli bileşenidir. Her şeyden önce pelerin, tüm hasar türlerine karşı savunma bonusu sağlar ve silah hasarını bir miktar artırır.
+
+Ayrıca sertleşerek ruh hasarı ile saldırılara misilleme yapabilir.
+
+Son olarak, kefen Ölüm Şövalyesi'nin yakınındaki mermileri boşlukta emerek yok edebilir. 6 kareden daha kısa mesafeden fırlatılan mermiler asla etkisiz hâle getirilmez.
+
+Tüm bu işlevler nefret seviyesi yükseldikçe güçlenir ve çalışabilmeleri için yeterli nefret seviyesine sahip olunması gerekir.</TM_Shroud.description>
+	<!-- wave of fear-->
+	<TM_WaveOfFear.label>Korku Dalgası</TM_WaveOfFear.label>
+	<TM_WaveOfFear.description>Düşmanları korkudan sinmeye zorlayan bir dehşet dalgası yayar. Ayrıca karanlığa ve ışığa karşı savunmayı ciddi ölçüde azaltır, hareketi yavaşlatır ve saldırı hızını düşürür.</TM_WaveOfFear.description>
+	<!-- Spite-->
+	<TM_Spite.label>Kin</TM_Spite.label>
+	<TM_Spite.description>Dizginlenmiş nefreti serbest bırakın ve hedefe bir kin dalgası yansıtın. Kin kullanmak için nefret gerekir.
+
+Kullanım süresi: 1sn
+Bekleme: 5sn
+Menzil: 21</TM_Spite.description>
+	<TM_Spite_I.label>Kin I</TM_Spite_I.label>
+	<TM_Spite_I.description>Dizginlenmiş nefreti serbest bırakın ve hedefe bir kin dalgası yansıtın. Kin kullanmak için nefret gerekir.
+
+Kullanım süresi: 0,8sn
+Bekleme: 4sn
+Menzil: 24</TM_Spite_I.description>
+	<TM_Spite_II.label>Kin II</TM_Spite_II.label>
+	<TM_Spite_II.description>Dizginlenmiş nefreti serbest bırakın ve hedefe bir kin dalgası yansıtın. Kin kullanmak için nefret gerekir.
+
+Kullanım süresi: 0,6sn
+Bekleme: 3sn
+Menzil: 27</TM_Spite_II.description>
+	<TM_Spite_III.label>Kin III</TM_Spite_III.label>
+	<TM_Spite_III.description>Dizginlenmiş nefreti serbest bırakın ve hedefe bir kin dalgası yansıtın. Kin kullanmak için nefret gerekir.
+
+Kullanım süresi: 0,4sn
+Bekleme: 2sn
+Menzil: 30</TM_Spite_III.description>
+	<!-- life steal-->
+	<TM_LifeSteal.label>Can Çalma</TM_LifeSteal.label>
+	<TM_LifeSteal.description>Ölüm Şövalyesi'ne can ve enerji geri kazandırmak için yakın dövüşte vurulan düşmanların ruhunu emer.</TM_LifeSteal.description>
+	<!-- grave blade-->
+	<TM_GraveBlade.label>Mezar Kılıcı</TM_GraveBlade.label>
+	<TM_GraveBlade.description>Ruh kılıçları mezardan fırlayarak vurur.
+
+Menzil: 30
+Kullanım süresi: 1,6sn
+Yarıçap: 3,0</TM_GraveBlade.description>
+	<TM_GraveBlade_I.label>Mezar Kılıcı I</TM_GraveBlade_I.label>
+	<TM_GraveBlade_I.description>Ruh kılıçları mezardan fırlayarak vurur.
+
+Menzil: 33
+Kullanım süresi: 1,4sn
+Yarıçap: 3,4</TM_GraveBlade_I.description>
+	<TM_GraveBlade_II.label>Mezar Kılıcı II</TM_GraveBlade_II.label>
+	<TM_GraveBlade_II.description>Ruh kılıçları mezardan fırlayarak vurur.
+
+Menzil: 36
+Kullanım süresi: 1,2sn
+Yarıçap: 3,8</TM_GraveBlade_II.description>
+	<TM_GraveBlade_III.label>Mezar Kılıcı III</TM_GraveBlade_III.label>
+	<TM_GraveBlade_III.description>Ruh kılıçları mezardan fırlayarak vurur.
+
+Menzil: 39
+Kullanım süresi: 1sn
+Yarıçap: 4,2</TM_GraveBlade_III.description>
+</LanguageData>

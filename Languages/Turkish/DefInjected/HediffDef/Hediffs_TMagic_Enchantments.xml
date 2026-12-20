@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HediffEnchantment_maxEnergy.label>Azami Enerji:</TM_HediffEnchantment_maxEnergy.label>
+  <TM_HediffEnchantment_maxEnergy.description>Enerji kapasitesini artırır.</TM_HediffEnchantment_maxEnergy.description>
+  <TM_HediffEnchantment_maxEnergy.stages.0.label />
+  <TM_HediffEnchantment_coolDown.label>Bekleme süresi:</TM_HediffEnchantment_coolDown.label>
+  <TM_HediffEnchantment_coolDown.description>Yetenek bekleme süresini kısaltır.</TM_HediffEnchantment_coolDown.description>
+  <TM_HediffEnchantment_coolDown.stages.0.label />
+  <TM_HediffEnchantment_energyCost.label>Enerji tüketimi:</TM_HediffEnchantment_energyCost.label>
+  <TM_HediffEnchantment_energyCost.description>Yetenek kullanımı için enerji maliyetini düşürür.</TM_HediffEnchantment_energyCost.description>
+  <TM_HediffEnchantment_energyCost.stages.0.label />
+  <TM_HediffEnchantment_energyRegen.label>Enerji yenileme:</TM_HediffEnchantment_energyRegen.label>
+  <TM_HediffEnchantment_energyRegen.description>Enerji yenilenmesini hızlandırır.</TM_HediffEnchantment_energyRegen.description>
+  <TM_HediffEnchantment_energyRegen.stages.0.label />
+  <TM_HediffEnchantment_xpGain.label>Deneyim artışı:</TM_HediffEnchantment_xpGain.label>
+  <TM_HediffEnchantment_xpGain.description>Deneyim kazanımını hızlandırır.</TM_HediffEnchantment_xpGain.description>
+  <TM_HediffEnchantment_xpGain.stages.0.label />
+  <TM_HediffEnchantment_dmgResistance.label>Direnç:</TM_HediffEnchantment_dmgResistance.label>
+  <TM_HediffEnchantment_dmgResistance.description>Büyülü etkilere karşı korumayı artırır ve alınan büyü hasarını düşürür.</TM_HediffEnchantment_dmgResistance.description>
+  <TM_HediffEnchantment_dmgResistance.stages.0.label />
+  <TM_HediffEnchantment_dmgBonus.label>Güç:</TM_HediffEnchantment_dmgBonus.label>
+  <TM_HediffEnchantment_dmgBonus.description>Yetenekleri güçlendirir.</TM_HediffEnchantment_dmgBonus.description>
+  <TM_HediffEnchantment_dmgBonus.stages.0.label />
+  <TM_HediffEnchantment_arcalleumCooldown.label>Arkaleum bekleme süresi:</TM_HediffEnchantment_arcalleumCooldown.label>
+  <TM_HediffEnchantment_arcalleumCooldown.description>Bir yeteneğin bekleme süresini anında sıfırlama şansı verir.</TM_HediffEnchantment_arcalleumCooldown.description>
+  <TM_HediffEnchantment_arcalleumCooldown.stages.0.label />
+  <TM_HediffEnchantment_maxMP.label>Azami Mana:</TM_HediffEnchantment_maxMP.label>
+  <TM_HediffEnchantment_maxMP.description>Mana kapasitesini artırır.</TM_HediffEnchantment_maxMP.description>
+  <TM_HediffEnchantment_maxMP.stages.0.label />
+  <TM_HediffEnchantment_maxSP.label>Azami Dayanıklılık:</TM_HediffEnchantment_maxSP.label>
+  <TM_HediffEnchantment_maxSP.description>Dayanıklılık kapasitesini artırır.</TM_HediffEnchantment_maxSP.description>
+  <TM_HediffEnchantment_maxSP.stages.0.label />
+  <TM_HediffEnchantment_spCoolDown.label>Bekleme süresi:</TM_HediffEnchantment_spCoolDown.label>
+  <TM_HediffEnchantment_spCoolDown.description>Savaş yeteneklerinin bekleme süresini kısaltır.</TM_HediffEnchantment_spCoolDown.description>
+  <TM_HediffEnchantment_spCoolDown.stages.0.label />
+  <TM_HediffEnchantment_mpCost.label>Mana maliyeti:</TM_HediffEnchantment_mpCost.label>
+  <TM_HediffEnchantment_mpCost.description>Yeteneklerin mana tüketimini düşürür.</TM_HediffEnchantment_mpCost.description>
+  <TM_HediffEnchantment_mpCost.stages.0.label />
+  <TM_HediffEnchantment_spCost.label>Dayanıklılık maliyeti:</TM_HediffEnchantment_spCost.label>
+  <TM_HediffEnchantment_spCost.description>Yeteneklerin dayanıklılık tüketimini düşürür.</TM_HediffEnchantment_spCost.description>
+  <TM_HediffEnchantment_spCost.stages.0.label />
+  <TM_HediffEnchantment_mpRegenRate.label>Mana yenilenmesi:</TM_HediffEnchantment_mpRegenRate.label>
+  <TM_HediffEnchantment_mpRegenRate.description>Mana yenilenmesini hızlandırır.</TM_HediffEnchantment_mpRegenRate.description>
+  <TM_HediffEnchantment_mpRegenRate.stages.0.label />
+  <TM_HediffEnchantment_spRegenRate.label>Dayanıklılık yenilenmesi:</TM_HediffEnchantment_spRegenRate.label>
+  <TM_HediffEnchantment_spRegenRate.description>Dayanıklılık yenilenmesini hızlandırır.</TM_HediffEnchantment_spRegenRate.description>
+  <TM_HediffEnchantment_spRegenRate.stages.0.label />
+  <TM_HediffEnchantment_arcaneRes.label>Arkana savunması:</TM_HediffEnchantment_arcaneRes.label>
+  <TM_HediffEnchantment_arcaneRes.description>Büyülü etkilere karşı korumayı artırır ve alınan büyü hasarını azaltır.</TM_HediffEnchantment_arcaneRes.description>
+  <TM_HediffEnchantment_arcaneRes.stages.0.label />
+  <TM_HediffEnchantment_arcaneDmg.label>Büyü gücü:</TM_HediffEnchantment_arcaneDmg.label>
+  <TM_HediffEnchantment_arcaneDmg.description>Büyü yeteneklerini güçlendirir.</TM_HediffEnchantment_arcaneDmg.description>
+  <TM_HediffEnchantment_arcaneDmg.stages.0.label />
+  <TM_HediffEnchantment_combatDmg.label>Savaş gücü:</TM_HediffEnchantment_combatDmg.label>
+  <TM_HediffEnchantment_combatDmg.description>Savaş yeteneklerini güçlendirir.</TM_HediffEnchantment_combatDmg.description>
+  <TM_HediffEnchantment_combatDmg.stages.0.label />
+  <TM_HediffEnchantment_arcaneSpectre.label>Arkana ruhu</TM_HediffEnchantment_arcaneSpectre.label>
+  <TM_HediffEnchantment_arcaneSpectre.description>Herhangi bir saldırıya ek ruh hasarı ekleme şansı verir.</TM_HediffEnchantment_arcaneSpectre.description>
+  <TM_HediffEnchantment_arcaneSpectre.stages.0.label />
+  <TM_HediffEnchantment_phantomShift.label>Fantom kayması</TM_HediffEnchantment_phantomShift.label>
+  <TM_HediffEnchantment_phantomShift.description>Bir saldırının hasarını tamamen boşluğa aktarır.</TM_HediffEnchantment_phantomShift.description>
+  <TM_HediffEnchantment_phantomShift.stages.0.label />
+  <TM_HediffEnchantment_fireImmunity.label>Ateşe dayanıklılık</TM_HediffEnchantment_fireImmunity.label>
+  <TM_HediffEnchantment_fireImmunity.description>Taşıyıcı ateşten hala hasar alır ancak artık tutuşmaz.</TM_HediffEnchantment_fireImmunity.description>
+  <TM_HediffEnchantment_fireImmunity.stages.0.label />
+</LanguageData>

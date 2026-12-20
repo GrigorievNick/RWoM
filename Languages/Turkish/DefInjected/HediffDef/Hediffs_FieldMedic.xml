@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MedicalSupplyHD.label>Tıbbi malzemeler</TM_MedicalSupplyHD.label>
+  <TM_MedicalSupplyHD.description>Saha sıhhiyecisinin sahip olduğu tıbbi malzemeleri içerir.</TM_MedicalSupplyHD.description>
+  <TM_MedicalSupplyHD.stages.0.label />
+  <TM_EmergencyHD.label>Acil durum</TM_EmergencyHD.label>
+  <TM_EmergencyHD.description>Elimden gelen her şeyi yapacağım.</TM_EmergencyHD.description>
+  <TM_EmergencyHD.stages.0.label>I</TM_EmergencyHD.stages.0.label>
+  <TM_MedigelHD.label>Medijel</TM_MedigelHD.label>
+  <TM_MedigelHD.description>Medijel iyileşme hızını artırır ve enfeksiyonlarla savaşır.</TM_MedigelHD.description>
+  <TM_MedigelHD.stages.0.label>I</TM_MedigelHD.stages.0.label>
+  <TM_CombatDrugsPain_HD.label>Savaş ilaçları (ağrı kesici)</TM_CombatDrugsPain_HD.label>
+  <TM_CombatDrugsPain_HD.description>Ağrıyı azaltan savaş ilaçları</TM_CombatDrugsPain_HD.description>
+  <TM_CombatDrugsPain_HD.stages.0.label />
+  <TM_CombatDrugsMoving_HD.label>Savaş ilaçları (hareket)</TM_CombatDrugsMoving_HD.label>
+  <TM_CombatDrugsMoving_HD.description>Hareketi güçlendiren savaş ilaçları</TM_CombatDrugsMoving_HD.description>
+  <TM_CombatDrugsMoving_HD.stages.0.label />
+  <TM_CombatDrugsAwareness_HD.label>Savaş ilaçları (bilinç)</TM_CombatDrugsAwareness_HD.label>
+  <TM_CombatDrugsAwareness_HD.description>Bilinci güçlendiren savaş ilaçları</TM_CombatDrugsAwareness_HD.description>
+  <TM_CombatDrugsAwareness_HD.stages.0.label />
+  <TM_CombatDrugsAccuracy_HD.label>Savaş ilaçları (isabet)</TM_CombatDrugsAccuracy_HD.label>
+  <TM_CombatDrugsAccuracy_HD.description>İsabeti güçlendiren savaş ilaçları</TM_CombatDrugsAccuracy_HD.description>
+  <TM_CombatDrugsAccuracy_HD.stages.0.label />
+  <TM_MedicalSupplyHD.comps.0.regenPerTickUpgradeName>tıbbi malzemeler yenilenmez</TM_MedicalSupplyHD.comps.0.regenPerTickUpgradeName>
+  <TM_MedicalSupplyHD.comps.HediffComp_AbilityResource.regenPerTickUpgradeName>tıbbi malzemeler rejenerasyon için değildir</TM_MedicalSupplyHD.comps.HediffComp_AbilityResource.regenPerTickUpgradeName>
+</LanguageData>

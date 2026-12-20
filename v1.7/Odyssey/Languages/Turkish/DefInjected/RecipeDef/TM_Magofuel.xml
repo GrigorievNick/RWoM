@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RefineMagofuel.label>majoyakıt üret x100</TM_RefineMagofuel.label>
+  <TM_RefineMagofuel.description>Rafineride 100 kimyakıt ve 50 majisiti birleştirerek 100 majoyakıt üretin. 4 Zekâ becerisi gerektirir. Mana tüketilmez.</TM_RefineMagofuel.description>
+  <TM_RefineMagofuel.jobString>majoyakıt üretiyor.</TM_RefineMagofuel.jobString>
+</LanguageData>

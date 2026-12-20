@@ -63,7 +63,7 @@ namespace TorannMagic.ClassProgression
         }
     }
 
-    [HarmonyPatch(typeof(Thing), nameof(Thing.LabelNoCount), MethodType.Getter)]
+    [HarmonyPatch(typeof(ThingWithComps), nameof(ThingWithComps.LabelNoCount), MethodType.Getter)]
     internal static class SuperSoldierWeaponLabelPatch
     {
         private static void Postfix(Thing __instance, ref string __result)

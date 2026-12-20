@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Buff_AMP.label>GÜÇ</Buff_AMP.label>
+  <Projectile_LightningCloud.label>Fırtına bulutu</Projectile_LightningCloud.label>
+  <Laser_LightningBolt.label>Yıldırım çarpması</Laser_LightningBolt.label>
+  <Projectile_LightningStorm.label>Yıldırım fırtınası</Projectile_LightningStorm.label>
+  <FlyingObject_EyeOfTheStorm.label>uçan nesne</FlyingObject_EyeOfTheStorm.label>
+  <Projectile_EyeOfTheStorm.label>Fırtınanın gözü</Projectile_EyeOfTheStorm.label>
+</LanguageData>

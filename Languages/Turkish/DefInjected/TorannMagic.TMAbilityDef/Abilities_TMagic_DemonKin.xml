@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- SoulBond-->
+	<TM_SoulBond.label>Ruh Bağı</TM_SoulBond.label>
+	<TM_SoulBond.description>İblisler veya iblis gücüne sahip olanlar, bağı sürdürecek (veya kabul edecek) başka bir piyonla bir ruh bağı (ruh sözleşmesi) kurabilirler. Bu bağ iblise konağın ruhundan enerji verir; karşılığında konağın duyguları mutluluk içinde silinir. Ruh bağı ayrıca iblis varlıklarının konağa gitmesine veya onu çağırmasına olanak tanıyan bir bağlantı oluşturur.
+
+Ruh bağı sözleşmesi, iblis soyu tarafından mevcut konak üzerinde yeteneği tekrar kullanarak herhangi bir zamanda iptal edilebilir. Başka bir konakla ruh bağı kurmak önceki tüm sözleşmeleri iptal eder. Taraflardan biri öldüğünde de sözleşme sona erer.
+
+Sukkubuslar ve büyücüler farklı türde ruh bağları kurarlar — kara büyücü bağları zihinsel olarak karşılıklıdır, sukkubus bağları ise fiziksel doğadadır. Bir iblis soyu yalnızca bir bağ sürdürebilir; konaklar her türden (zihinsel / fiziksel) bir bağ sürdürebilir.</TM_SoulBond.description>
+	<!-- ShadowCall-->
+	<TM_ShadowCall.label>Gölge Çağrısı</TM_ShadowCall.label>
+	<TM_ShadowCall.description>Ruh bağı olan piyonun ruhuna sizin konumunuza gelmesini emreder.</TM_ShadowCall.description>
+	<!-- ShadowStep-->
+	<TM_ShadowStep.label>Gölge Adımı</TM_ShadowStep.label>
+	<TM_ShadowStep.description>Gölgenin içinden adım atarak ruh bağı kurduğunuz konağın konumuna geçin.</TM_ShadowStep.description>
+	<!-- ShadowBolt-->
+	<TM_ShadowBolt.label>Gölge Oku</TM_ShadowBolt.label>
+	<TM_ShadowBolt.description>Bir gölge oku fırlatır. Yoluna çıkan herhangi bir yaratık gölgenin dokunuşuna maruz kalır. Çarpma anında gölge enerjisi şiddetli bir karanlık dalgası hâlinde açığa çıkar.
+
+Kullanım süresi: 2sn
+Bekleme: 20sn
+Menzil: 40</TM_ShadowBolt.description>
+	<!-- ShadowBolt_I-->
+	<TM_ShadowBolt_I.label>Gölge Oku</TM_ShadowBolt_I.label>
+	<TM_ShadowBolt_I.description>Bir gölge oku fırlatır. Yoluna çıkan herhangi bir yaratık gölgenin dokunuşuna maruz kalır. Çarpma anında gölge enerjisi şiddetli bir karanlık dalgası hâlinde açığa çıkar.
+
+Kullanım süresi: 1,8sn
+Bekleme: 18sn
+Menzil: 45</TM_ShadowBolt_I.description>
+	<!-- ShadowBolt_II-->
+	<TM_ShadowBolt_II.label>Gölge Oku</TM_ShadowBolt_II.label>
+	<TM_ShadowBolt_II.description>Bir gölge oku fırlatır. Yoluna çıkan herhangi bir yaratık gölgenin dokunuşuna maruz kalır. Çarpma anında gölge enerjisi şiddetli bir karanlık dalgası hâlinde açığa çıkar.
+
+Kullanım süresi: 1,6sn
+Bekleme: 16sn
+Menzil: 50</TM_ShadowBolt_II.description>
+	<!-- ShadowBolt_III-->
+	<TM_ShadowBolt_III.label>Gölge Oku</TM_ShadowBolt_III.label>
+	<TM_ShadowBolt_III.description>Bir gölge oku fırlatır. Yoluna çıkan herhangi bir yaratık gölgenin dokunuşuna maruz kalır. Çarpma anında gölge enerjisi şiddetli bir karanlık dalgası hâlinde açığa çıkar.
+
+Kullanım süresi: 1,5sn
+Bekleme: 15sn
+Menzil: 55</TM_ShadowBolt_III.description>
+	<!-- Dominate-->
+	<TM_Dominate.label>Hükmetme</TM_Dominate.label>
+	<TM_Dominate.description>Gölgeye, düşmanlarınızı en büyük korkularıyla kuşatan canlı bir kâbusla sarmalarını emredin. Hükmedilen piyondaki korkuyu görebilecek kadar yakın düşmanlar da korkuya kapılıp gölgenin kendi zihinlerine hükmetmesine izin verebilirler.
+
+Kara büyücüler ve sukkubuslar düşmanlarına farklı şekillerde hükmeder. Kara büyücüler düşmanlarının zihnini kırmaya çalışırken sukkubuslar kurbanlarının fiziksel becerilerini düşürür.</TM_Dominate.description>
+	<!-- Attraction-->
+	<TM_Attraction.label>Çekim</TM_Attraction.label>
+	<TM_Attraction.description>Yakındaki tüm piyonları merkezine çeken büyük bir gölge çeşmesi oluşturur. Gölgeler çekime kapılan her yaratığa yapışarak kısa süreliğine hareket hızlarını ciddi ölçüde düşürür.
+
+Kullanım süresi: 3sn
+Menzil: 40
+Bekleme: 60</TM_Attraction.description>
+	<!-- Attraction_I-->
+	<TM_Attraction_I.label>Çekim</TM_Attraction_I.label>
+	<TM_Attraction_I.description>Yakındaki tüm piyonları merkezine çeken büyük bir gölge çeşmesi oluşturur. Gölgeler çekime kapılan her yaratığa yapışarak kısa süreliğine hareket hızlarını ciddi ölçüde düşürür.
+
+Kullanım süresi: 2,6sn
+Menzil: 45
+Bekleme: 55</TM_Attraction_I.description>
+	<!-- Attraction_II-->
+	<TM_Attraction_II.label>Çekim</TM_Attraction_II.label>
+	<TM_Attraction_II.description>Yakındaki tüm piyonları merkezine çeken büyük bir gölge çeşmesi oluşturur. Gölgeler çekime kapılan her yaratığa yapışarak kısa süreliğine hareket hızlarını ciddi ölçüde düşürür.
+
+Kullanım süresi: 2,3sn
+Menzil: 50
+Bekleme: 50</TM_Attraction_II.description>
+	<!-- Attraction_III-->
+	<TM_Attraction_III.label>Çekim</TM_Attraction_III.label>
+	<TM_Attraction_III.description>Yakındaki tüm piyonları merkezine çeken büyük bir gölge çeşmesi oluşturur. Gölgeler çekime kapılan her yaratığa yapışarak kısa süreliğine hareket hızlarını ciddi ölçüde düşürür.
+
+Kullanım süresi: 2sn
+Menzil: 55
+Bekleme: 45</TM_Attraction_III.description>
+	<!-- Repulsion-->
+	<TM_Repulsion.label>İtme</TM_Repulsion.label>
+	<TM_Repulsion.description>Kara büyücü, belirtilen karede yakındaki yaratıkları merkezden uzaklaştıracak kadar güçlü bir enerji patlaması yaratır.
+
+Kullanım süresi: 1sn
+Menzil: 40
+Bekleme: 30sn
+Yarıçap: 5</TM_Repulsion.description>
+	<!-- Repulsion_I-->
+	<TM_Repulsion_I.label>İtme</TM_Repulsion_I.label>
+	<TM_Repulsion_I.description>Kara büyücü, belirtilen karede yakındaki yaratıkları merkezden uzaklaştıracak kadar güçlü bir enerji patlaması yaratır.
+
+Kullanım süresi: 0,8sn
+Menzil: 47
+Bekleme: 25sn
+Yarıçap: 6</TM_Repulsion_I.description>
+	<!-- Repulsion_II-->
+	<TM_Repulsion_II.label>İtme</TM_Repulsion_II.label>
+	<TM_Repulsion_II.description>Kara büyücü, belirtilen karede yakındaki yaratıkları merkezden uzaklaştıracak kadar güçlü bir enerji patlaması yaratır.
+
+Kullanım süresi: 0,6sn
+Menzil: 54
+Bekleme: 20sn
+Yarıçap: 7</TM_Repulsion_II.description>
+	<!-- Repulsion_III-->
+	<TM_Repulsion_III.label>İtme</TM_Repulsion_III.label>
+	<TM_Repulsion_III.description>Kara büyücü, belirtilen karede yakındaki yaratıkları merkezden uzaklaştıracak kadar güçlü bir enerji patlaması yaratır.
+
+Kullanım süresi: 0,5sn
+Menzil: 60
+Bekleme: 15sn
+Yarıçap: 8</TM_Repulsion_III.description>
+	<!-- Scorn-->
+	<TM_Scorn.label>Hor Görme</TM_Scorn.label>
+	<TM_Scorn.description>Sukkubus iblis güçlerini kullanarak kısmen kanatlı bir iblise dönüşür ve düşmanlarını karanlık bir öfke seli içinde ezmek için uzak bir konuma atılır.
+
+Sukkubus bu yeteneği kullandıktan sonra kısa bir süre kısmi iblis formunu koruyarak gelişmiş fiziksel yetenekler ve hasara karşı koruyucu bir kalkan kazanır.</TM_Scorn.description>
+	<!-- PsychicShock-->
+	<TM_PsychicShock.label>Psişik Şok</TM_PsychicShock.label>
+	<TM_PsychicShock.description>Kara büyücü tüm zihinsel bariyerlerini kaldırır ve güçlü bir psişik enerji dalgası yansıtır. Dalgaya yakalanan tüm piyonlar psişik güç bombardımanına tutulur ve kısa bir süreliğine kara büyücünün iradesine boyun eğer.
+
+Kara büyücü psişik dalgayı yaymak için başkalarının zihinlerini kullanır. Ayrıca psişik enerjinin dokunduğu her düşmanın zihnini yok etmeye çalışır. Bu zihinsel saldırıya uğrayan piyonlar kısa süreliğine sersemler; yansıyan psişik enerjiden etkilenirse kara büyücünün kendisi bile sersemleyebilir. Psişik şok, kara büyücünün psişik duyarlılığına dayalı bir bonus alır ve düşük psişik duyarlılığa sahip piyonları etkilemeyebilir.</TM_PsychicShock.description>
+	<!-- SummonDemon-->
+	<TM_SummonDemon.label>İblis Çağır</TM_SummonDemon.label>
+	<TM_SummonDemon.description>Hem fiziksel hem de zihinsel ruh bağlarının manipülasyonu yoluyla gerçek iblis gücünü tezahür ettirin. Bu karanlık güç ağır kayıplara yol açar ve yalnızca vahim koşullarda düşünülmelidir.
+
+Çağırma, sukkubus fiziksel bir sunu yerleştirdiğinde başlar ve kara büyücü iblis sözleşmesinin şartlarını yerine getirdiğinde tamamlanır.</TM_SummonDemon.description>
+</LanguageData>

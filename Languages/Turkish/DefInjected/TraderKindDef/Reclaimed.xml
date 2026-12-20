@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DarkCoven_Caravan.label>meclis reaktif tüccarı</TM_DarkCoven_Caravan.label>
+  <TM_DarkCoven_Visitor.label>meclis reaktif tüccarı</TM_DarkCoven_Visitor.label>
+  <TM_DarkCoven_Base.label>meclis reaktif tüccarı</TM_DarkCoven_Base.label>
+  <TM_WarriorOrder_Caravan.label>tarikat levazım subayı</TM_WarriorOrder_Caravan.label>
+  <TM_WarriorOrder_Visitor.label>tarikat levazım subayı</TM_WarriorOrder_Visitor.label>
+  <TM_WarriorOrder_Base.label>tarikat levazım subayı</TM_WarriorOrder_Base.label>
+  <TM_AssassinGuild_Caravan.label>lonca tedarikçisi</TM_AssassinGuild_Caravan.label>
+  <TM_AssassinGuild_Visitor.label>lonca tedarikçisi</TM_AssassinGuild_Visitor.label>
+  <TM_AssassinGuild_Base.label>lonca tedarikçisi</TM_AssassinGuild_Base.label>
+</LanguageData>

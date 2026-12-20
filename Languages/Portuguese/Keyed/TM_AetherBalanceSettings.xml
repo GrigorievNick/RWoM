@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_TreeOfKnowledgeAetherDrainMultiplier>Taxa de consumo de Éter da Árvore do Conhecimento:</TM_TreeOfKnowledgeAetherDrainMultiplier>
+  <TM_TreeOfKnowledgeAetherDrainMultiplierDesc>Multiplicador da velocidade com que as Árvores do Conhecimento drenam Éter ambiente das células vizinhas. Padrão: 100%.</TM_TreeOfKnowledgeAetherDrainMultiplierDesc>
+  <TM_UndeadAetherCoverageShare>Proporção da manutenção de mortos-vivos coberta por Éter (resto: necromante):</TM_UndeadAetherCoverageShare>
+  <TM_UndeadAetherCoverageShareDesc>Fração base da manutenção dos mortos-vivos que o Éter ambiente pode cobrir. O restante é sempre pago pelo necromante. O miasma necrótico aumenta a cobertura em até +30% (padrão: 50% normal, até 80% em miasma). 0% = clássico só necromante, 100% = cobertura total de Éter.</TM_UndeadAetherCoverageShareDesc>
+  <TM_UndeadAetherDrainMultiplier>Taxa de consumo de Éter dos mortos-vivos:</TM_UndeadAetherDrainMultiplier>
+  <TM_UndeadAetherDrainMultiplierDesc>Multiplicador da velocidade com que mortos-vivos absorvem Éter ambiente ao recarregar sua reserva de manutenção. Padrão: 100%.</TM_UndeadAetherDrainMultiplierDesc>
+</LanguageData>

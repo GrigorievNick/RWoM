@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BeginnerTomeLabel>Başlangıç Kitabı: {0}</TM_BeginnerTomeLabel>
+  <TM_AdeptTomeLabel>Kıdemli Kitabı: {0}</TM_AdeptTomeLabel>
+  <TM_BeginnerTomeDescription>{0} disiplinine bir çırak girişi. Yetenekli bir piyon, bu disipline Temel aşamada başlamak için onu okuyabilir.</TM_BeginnerTomeDescription>
+  <TM_AdeptTomeDescription>{0} için bir eğitim el kitabı. Temel aşamadaki bir büyücü, disiplinin ilk sınavını tamamladıktan sonra Kıdemli olmak için onu okuyabilir.</TM_AdeptTomeDescription>
+  <TM_MasterScribingRequiresAscended>Bu kitabı yalnızca kendi disiplini için Usta Kitabına sahip Yükselmiş bir büyücü yazabilir.</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>Kıdemli Kitabını yalnızca Kıdemli veya daha yüksek rütbedeki bir büyücü kendi disiplini için yazabilir.</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>Bir Kıdemli Kitabı ara</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>Disiplininin Kıdemli Kitabı için isteğe bağlı bir baskın görevi talep et. Sen kabul edene kadar hiçbir saldırgan gelmez. Zafer kitabı ödül olarak verir; onu çalışabilmek için Temel sınavını tamamlaman yine gerekir. Tüccarlar ve daha yüksek rütbeli büyücüler alternatif olmaya devam eder.</TM_AdeptTomeQuestRequestDesc>
+</LanguageData>

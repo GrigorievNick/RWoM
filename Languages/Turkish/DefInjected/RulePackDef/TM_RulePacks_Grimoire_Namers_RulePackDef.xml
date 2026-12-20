@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Namer_Grimoire.rulePack.rulesStrings>
+		<li>title-&gt;[titleBasic]</li>
+		<li>title(p=2)-&gt;[titleAuthored]</li>
+		<li>title(p=2)-&gt;[titleAuthoredNoSubject]</li>
+		<li>title(length_subject_primary[less_than]20,p=4)-&gt;[titleAuthoredOneSubject]</li>
+		<li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleBasicTwoSubjects]</li>
+		<li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleAuthoredTwoSubjects]</li>
+		<li>titleBasic(p=6)-&gt;[TM_randAdjective_Magic] [TM_randTopic_Magic]</li>
+		<li>titleBasic(p=6)-&gt;[TM_randTopic_Magic] Üzerine [TM_randNoun_Magic]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Dersleri</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Dizginleme</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Büyücü [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Ustalığı</li>
+		<li>titleBasic-&gt;Gizemli [TM_randTopic_Magic] Sanatı</li>
+		<li>titleBasic-&gt;İleri Düzey [TM_randTopic_Magic] Teknikleri</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Gücünü Serbest Bırakmak</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] İçin Pratik [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Araştırması</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Kavrayışı</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Yolculuğu</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Yolu</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Sezgiler</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Bilmecesinin Çözümü</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Sırları</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerinde Hâkimiyet</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Hakkında Kadim Öğreti</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Karanlık [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Astral [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Efsuncu [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Büyücü Cildi</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Kadim [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine [TM_bookType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Hakkında Kadim Kuramlar</li>
+		<li>titleBasic-&gt;Ürkütücü [TM_randTopic_Magic] Araştırmaları</li>
+		<li>titleBasic-&gt;[TM_randTopic_Magic] Üzerine Cadı [TM_bookType]</li>
+		<li>titleBasic-&gt;Gizli [TM_randTopic_Magic] Sırları</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef]: Yasak Sırlar</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef] — Kitap</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef] — [TM_bookType]</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef]: Sırlar</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Araştırmaları</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: [TM_randAdjective_Magic] İncelemeler</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Düşünceleri</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Mirası</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: [TM_randAdjective_Magic] [TM_bookType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] — [TM_bookType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] İmzalı [TM_bookType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: Ürkütücü [TM_bookType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Kalıtı</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Notları</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Kronikleri</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Sırları</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Üzerine Sezgiler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Görüşleri</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Araştırması</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Çalışmaları</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Üzerine [TM_bookType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Magic] Üzerine [TM_randAdjective_Magic] [TM_bookType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] İçin [TM_bookType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine Sezgiler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Görüşleri</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Çözümleme</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Yaklaşımı</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Alanında Keşifler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Hakkında Düşünceler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Araştırma</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu İnceleme</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Çalışmalar</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine [TM_bookType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine [TM_randAdjective_Magic] [TM_bookType]</li>
+		<li>titleBasicTwoSubjects-&gt;[subjectsTuple]</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Dersleri</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Dizginleme</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] İçin Büyücü Rehberi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Ustalığı</li>
+		<li>titleBasicTwoSubjects-&gt;Gizemli [subject_tuple] Sanatı</li>
+		<li>titleBasicTwoSubjects-&gt;İleri Düzey [subject_tuple] Teknikleri</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Gücünü Serbest Bırakmak</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] İçin Pratik Rehber</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Araştırması</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Kavrayışı</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Yolculuğu</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Yolu</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Sezgiler</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Bilmecesinin Çözümü</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Sırları</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerinde Hâkimiyet</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Hakkında Kadim Öğreti</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Karanlık Derleme</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Efsuncu İncelemesi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Büyücü Cildi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Kadim Cilt</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Büyü Kitabı</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Hakkında Kadim Kuramlar</li>
+		<li>titleBasicTwoSubjects-&gt;Ürkütücü [subject_tuple] Araştırmaları</li>
+		<li>titleBasicTwoSubjects-&gt;Cadılar İçin [subject_tuple]</li>
+		<li>titleBasicTwoSubjects-&gt;Gizli [subject_tuple] Sırları</li>
+		<li>subjectsTuple(has_subject_secondary==true,p=6)-&gt;[TM_randTopic_Magic] ve [TM_randTopic_Magic]</li>
+		<li>subjectsTuple-&gt;[TM_randTopic_Magic], [TM_randTopic_Magic] ve [TM_randTheme_Magic]</li>
+		<li>subjectsTuple-&gt;[TM_randTopic_Magic] ve [TM_randTheme_Magic]</li>
+	</TM_Namer_Grimoire.rulePack.rulesStrings>
+	<TM_Namer_CombatTechniques.rulePack.rulesStrings>
+		<li>title-&gt;[titleBasic]</li>
+		<li>title(p=2)-&gt;[titleAuthored]</li>
+		<li>title(p=2)-&gt;[titleAuthoredNoSubject]</li>
+		<li>title(length_subject_primary[less_than]20,p=4)-&gt;[titleAuthoredOneSubject]</li>
+		<li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleBasicTwoSubjects]</li>
+		<li>title(length_subject_primary[less_than]20,has_subject_secondary==true,length_subject_secondary[less_than]20,p=4)-&gt;[titleAuthoredTwoSubjects]</li>
+		<li>titleBasic(p=6)-&gt;[TM_randAdjective_Might] [TM_randTopic_Might]</li>
+		<li>titleBasic(p=6)-&gt;[TM_randTopic_Might] Üzerine [TM_randNoun_Might]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Dersleri</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Savaşçı [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Ustalığı</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Dövüş Sanatı</li>
+		<li>titleBasic-&gt;İleri Düzey [TM_randTopic_Might] Teknikleri</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Gücünü Açığa Çıkarmak</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] İçin Pratik [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Yolu</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Sezgiler</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Bilmecesinin Çözümü</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Sırları</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerinde Hâkimiyet</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Kahraman [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Lider [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Konulu Savaşçı [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Dövüşçü [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Kadim [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine [TM_teachingType]</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Hakkında Kadim Kuramlar</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Savaşçı Araştırmaları</li>
+		<li>titleBasic-&gt;[TM_randTopic_Might] Üzerine Dövüşçüler [TM_teachingType]</li>
+		<li>titleBasic-&gt;Gizli [TM_randTopic_Might] Teknikleri</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef]: Yasak Teknikler</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef]: Hayatta Kalma</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef] — [TM_teachingType]</li>
+		<li>titleBasic-&gt;[ANYPAWN_nameIndef]: Yükseliş</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Muharebeleri</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: [TM_randAdjective_Might] Muharebeler</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Stratejileri</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Mirası</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: [TM_randAdjective_Might] [TM_teachingType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] — [TM_teachingType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] İmzalı [TM_teachingType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef]: Savaş [TM_teachingType]</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Kalıtı</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Kronikleri</li>
+		<li>titleAuthoredNoSubject-&gt;[ANYPAWN_nameIndef] Sırları</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Might] Görüşleri</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Might] Üzerine [TM_teachingType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [TM_randTopic_Might] Üzerine [TM_randAdjective_Might] [TM_teachingType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] İçin [TM_teachingType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine Sezgiler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Görüşleri</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Çözümleme</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Yaklaşımı</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Alanında Keşifler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Hakkında Düşünceler</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Araştırma</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu İnceleme</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Konulu Çalışmalar</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine [TM_teachingType]</li>
+		<li>titleAuthoredOneSubject-&gt;[ANYPAWN_nameIndef]: [subject_tuple] Üzerine [TM_randAdjective_Might] [TM_teachingType]</li>
+		<li>titleBasicTwoSubjects-&gt;[subjectsTuple]</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Dersleri</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Dizginleme</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] İçin Savaşçı Rehberi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Ustalığı</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Dövüş Sanatı</li>
+		<li>titleBasicTwoSubjects-&gt;İleri Düzey [subject_tuple] Teknikleri</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Gücünü Açığa Çıkarmak</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] İçin Pratik Rehber</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Araştırması</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Kavrayışı</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Yolculuğu</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Yolu</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Sezgiler</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Bilmecesinin Çözümü</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Sırları</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerinde Hâkimiyet</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Savaşçı İncelemesi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Dövüşçü Cildi</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Hakkında Kadim Kuramlar</li>
+		<li>titleBasicTwoSubjects-&gt;[subject_tuple] Üzerine Savaşçı Araştırmaları</li>
+		<li>titleBasicTwoSubjects-&gt;Dövüşçüler İçin [subject_tuple]</li>
+		<li>titleBasicTwoSubjects-&gt;Gizli [subject_tuple] Sırları</li>
+		<li>subjectsTuple(has_subject_secondary==true,p=6)-&gt;[TM_randTopic_Might] ve [TM_randTopic_Might]</li>
+		<li>subjectsTuple-&gt;[TM_randTopic_Might], [TM_randTopic_Might] ve [TM_randTheme_Might]</li>
+		<li>subjectsTuple-&gt;[TM_randTopic_Might] ve [TM_randTheme_Might]</li>
+	</TM_Namer_CombatTechniques.rulePack.rulesStrings>
+</LanguageData>

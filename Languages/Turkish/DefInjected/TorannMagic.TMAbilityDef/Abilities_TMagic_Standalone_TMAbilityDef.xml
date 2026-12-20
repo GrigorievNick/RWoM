@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Standalone.xml-->
+	<!-- Magic Heater-->
+	<TM_Heater.label>Büyülü Isıtıcı</TM_Heater.label>
+	<TM_Heater.description>Ateş Diyarına bir geçit açarak sınırlı bir alanda sürekli sıcaklık sağlar. Büyücünün konsantrasyonunu gerektirir - maksimum mana rezervini 25 birim azaltır.</TM_Heater.description>
+	<!-- EN: Dismiss Heater-->
+	<TM_DismissHeater.label>Isıtıcıyı Dağıt</TM_DismissHeater.label>
+	<TM_DismissHeater.description>Büyülü ısıtıcıyı dağıtır.</TM_DismissHeater.description>
+	<!-- EN: Magical cooler-->
+	<TM_Cooler.label>Buz Çekirdeği</TM_Cooler.label>
+	<TM_Cooler.description>Buz Uçurumuna bir geçit açarak sonsuz soğuk bir bölge yaratır. Büyücünün sürekli kontrolünü gerektirir - mana rezervini 25 birim azaltır.</TM_Cooler.description>
+	<!-- EN: Dismiss Cooler-->
+	<TM_DismissCooler.label>Soğutucuyu Dağıt</TM_DismissCooler.label>
+	<TM_DismissCooler.description>Büyülü soğutucuyu dağıtır.</TM_DismissCooler.description>
+	<!-- Arcane Power Node-->
+	<TM_PowerNode.label>Arkana Enerji Düğümü</TM_PowerNode.label>
+	<TM_PowerNode.description>Elektrik boşalmaları biçiminde büyülü enerji yayan bir odak noktası oluşturur. Makinelere güç sağlayabilir. Büyücüden sürekli besleme gerektirir - maksimum manayı 25 ve yenilenme hızını %25 azaltır.</TM_PowerNode.description>
+	<!-- EN: Dismiss Power Node-->
+	<TM_DismissPowerNode.label>Enerji Düğümünü Dağıt</TM_DismissPowerNode.label>
+	<TM_DismissPowerNode.description>Arkana enerji düğümünü dağıtır.</TM_DismissPowerNode.description>
+	<!-- EN: Sun Light-->
+	<TM_Sunlight.label>Güneş Feneri</TM_Sunlight.label>
+	<TM_Sunlight.description>Bitkilerin büyümesi için yeterli bir güneş ışığı kaynağı oluşturur. Büyücünün sürekli konsantrasyonunu gerektirir - maksimum mana rezervini 40 ve yenilenme hızını %40 azaltır.</TM_Sunlight.description>
+	<!-- EN: Dismiss Sun Light-->
+	<TM_DismissSunlight.label>Güneş Işığını Dağıt</TM_DismissSunlight.label>
+	<TM_DismissSunlight.description>Güneş ışığını dağıtır.</TM_DismissSunlight.description>
+	<!-- EN: Dry Ground-->
+	<TM_DryGround.label>Toprağı Kurut</TM_DryGround.label>
+	<TM_DryGround.description>Toprağı ısıyla doldurarak bir toprak parçasındaki nemin çoğunu buharlaştırır. Yalnızca çamurlu toprakta çalışır.</TM_DryGround.description>
+	<!-- EN: Moisturize Ground-->
+	<TM_WetGround.label>Toprağı Nemlendir</TM_WetGround.label>
+	<TM_WetGround.description>Kumu suyla doldurarak kullanılabilir toprak oluşturur.</TM_WetGround.description>
+	<!-- EN: Charge Battery-->
+	<TM_ChargeBattery.label>Pili Şarj Et</TM_ChargeBattery.label>
+	<TM_ChargeBattery.description>Büyülü enerjiyi elektrik enerjisine dönüştürür. Bu büyü yalnızca piller üzerinde kullanılabilir. 400 birim enerji üretir.</TM_ChargeBattery.description>
+	<!-- EN: Smoke Cloud-->
+	<TM_SmokeCloud.label>Duman Bulutu</TM_SmokeCloud.label>
+	<TM_SmokeCloud.description>Alanı geçici olarak gizleyen bir duman perdesi oluşturmak için havadaki su ve kir parçacıklarını çeker ve tutuşturur.</TM_SmokeCloud.description>
+	<!-- EN: Extinguish-->
+	<TM_Extinguish.label>Söndürme</TM_Extinguish.label>
+	<TM_Extinguish.description>Hedef konumdan ateş elementini uzaklaştırarak istenmeyen yangınları anında söndürür.</TM_Extinguish.description>
+	<!-- EN: EMP-->
+	<TM_EMP.label>EMP</TM_EMP.label>
+	<TM_EMP.description>Hedef alanda bir elektromanyetik darbe patlaması oluşturarak mekanoidleri kısa süreliğine devre dışı bırakır.</TM_EMP.description>
+	<!-- EN: Transfer Mana-->
+	<TM_TransferMana.label>Mana Aktarımı</TM_TransferMana.label>
+	<TM_TransferMana.description>Bir büyücüden diğerine büyülü enerji aktarır. Büyücü olmayan alıcılar kısa süreliğine önemli, ancak rastgele fiziksel güçlendirme alırlar. Aşırı seviyelerde zararlı, hatta ölümcül olabilir.</TM_TransferMana.description>
+	<!-- EN: Siphon Mana-->
+	<TM_SiphonMana.label>Mana Sifonu</TM_SiphonMana.label>
+	<TM_SiphonMana.description>Başka bir büyücüden büyülü enerji çeker. Büyücü olmayan alıcıların bunun yerine fiziksel kapasiteleri tükenir. Çok fazla yaşam gücü çekilirse ölümcül olabilir.</TM_SiphonMana.description>
+	<!-- EN: Mana Shield-->
+	<TM_ManaShield.label>Mana Kalkanı</TM_ManaShield.label>
+	<TM_ManaShield.description>Gücünü büyücünün manasından alan koruyucu bir bariyer çağırır. Hasar emilim oranı 1 hasar başına 1 manadır. Büyücünün saldırıyı emecek yeterli manası olmadığında bariyer kırılır.
+
+Bir bariyer aktifken büyüyü kullanmak bariyeri kaldırır. Kalkan kemerleriyle birlikte kullanılabilir. Hiçbir tür büyü yapımına engel olmaz.</TM_ManaShield.description>
+	<!-- EN: Arcane Barrier-->
+	<TM_ArcaneBarrier.label>Arkana Bariyeri</TM_ArcaneBarrier.label>
+	<TM_ArcaneBarrier.description>Seçilen konumda büyücüye göre yatay olarak hizalanmış büyülü bir engel oluşturur. Bariyer 60 saniye dayanır.</TM_ArcaneBarrier.description>
+	<!-- EN: Flight-->
+	<TM_Flight.label>Uçuş</TM_Flight.label>
+	<TM_Flight.description>Hedef konuma hızla uçun.</TM_Flight.description>
+	<!-- EN: Fertile Lands-->
+	<TM_FertileLands.label>Verimli Topraklar</TM_FertileLands.label>
+	<TM_FertileLands.description>Bir toprak parçasını druid gücüyle doldurarak verimliliğini artırır. Bu yetenek sürdürülmelidir ve mana yenilenmesini %40 azaltır. Druid tek bir alanla sınırlıdır.</TM_FertileLands.description>
+	<!-- EN: End Fertile Lands-->
+	<TM_DismissFertileLands.label>Verimli Toprakları Sonlandır</TM_DismissFertileLands.label>
+	<TM_DismissFertileLands.description>Toprağı verimli kılan gücü serbest bırakır.</TM_DismissFertileLands.description>
+	<!-- EN: Spell Mending-->
+	<TM_SpellMending.label>Büyülü Onarım</TM_SpellMending.label>
+	<TM_SpellMending.description>Bir kişiye ekipmanını moleküler düzeyde yavaşça yeniden yapılandıran bir büyü yapar. Büyülü onarım, yeniden yapılandırmayı gerçekleştirmek amacıyla kullanan kişiden "anıları" çıkarmak için ekipmanın giyilmesini gerektirir. Bu, etkilenen piyon üzerinde fiziksel bir yük oluşturur ve fiziksel faaliyetlerini yavaşlatır. Büyülü onarım birkaç saat sonra dağılır.</TM_SpellMending.description>
+	<!-- EN: Cauterize Wounds-->
+	<TM_CauterizeWound.label>Yara Dağlama</TM_CauterizeWound.label>
+	<TM_CauterizeWound.description>Ateş büyücüsü, bir hastadaki yaraları anında dağlamak için elemental ateş çağırır. Ancak bu işlem büyük olasılıkla yanık izleri bırakır.</TM_CauterizeWound.description>
+	<!-- EN: Mentor Magic-->
+	<TM_TeachMagic.label>Büyü Eğitmenliği</TM_TeachMagic.label>
+	<TM_TeachMagic.description>Büyü becerisini artırmak için daha düşük seviyeli bir büyücüye rehberlik eder.
+
+Rehberlik edilen büyücüler sınıf deneyimi kazanır. Kazanılan deneyim miktarı, sosyal statüye ve iki büyücü arasındaki seviye farkına bağlıdır.</TM_TeachMagic.description>
+	<!-- EN: Combat Training-->
+	<TM_TeachMight.label>Savaş Eğitimi</TM_TeachMight.label>
+	<TM_TeachMight.description>Savaş ustalığını artırmak için daha düşük seviyeli bir savaşçıyı eğitin.
+
+Eğitilen savaşçılar sınıf deneyimi kazanır. Kazanılan deneyim miktarı, sosyal statüye ve iki savaşçı arasındaki seviye farkına bağlıdır.</TM_TeachMight.description>
+	<!-- EN: Blur-->
+	<TM_Blur.label>Bulanıklık</TM_Blur.label>
+	<TM_Blur.description>Büyücünün etrafındaki ışığı bozarak tüm saldırılardan kaçınmak için ek %20 şans sağlar. Sürdürmek için 20 mana gerektirir. Tekrar kullanmak bulanıklığı devre dışı bırakır.</TM_Blur.description>
+	<!-- EN: Blank Mind-->
+	<TM_BlankMind.label>Boş Zihin</TM_BlankMind.label>
+	<TM_BlankMind.description>Bir piyonun anılarını siler ve onu herhangi bir zihinsel durumdan çıkarır, ancak düşüncelerini toparlarken kısa süreli bir kafa karışıklığına neden olur. Düşmanlar üzerinde kullanıldığında zihinsel donma uygulayarak düşmanı kısa süreliğine sersemletir.
+
+Alan etkisi yalnızca birincil hedef dost olmayan bir piyon olduğunda uygulanır. Dost piyonlar hem iyi hem de kötü anılarını kaybeder.</TM_BlankMind.description>
+	<!-- EN: Dirt Devil-->
+	<TM_DirtDevil.label>Toz Şeytanı</TM_DirtDevil.label>
+	<TM_DirtDevil.description>Kiri ve enkazı arayıp buharlaştıran küçük bir vakum elementali oluşturun.</TM_DirtDevil.description>
+	<!-- EN: Reprogram Mechanites-->
+	<TM_MechaniteReprogramming.label>Mekanit Yeniden Programlama</TM_MechaniteReprogramming.label>
+	<TM_MechaniteReprogramming.description>Konağın biyolojik sistemleriyle uyum sağlamaları için lifli veya duyusal mekanitleri yeniden programlar. Sonuç, mekanitler aktifken konak üzerindeki yükü önemli ölçüde azaltır.</TM_MechaniteReprogramming.description>
+	<!-- EN: Arcane Bolt-->
+	<TM_ArcaneBolt.label>Arkana Oku</TM_ArcaneBolt.label>
+	<TM_ArcaneBolt.description>Ham arkana enerjisinden bir ok fırlatır. Bu yetenek, büyücünün büyü seviyesine bağlı olarak zamanla güçlenir.
+
+Arkana Oku büyünün işlenmemiş doğası nedeniyle verimsizdir, ancak şiddet uygulayabilen herhangi bir büyücü tarafından öğrenilip kullanılabilir.</TM_ArcaneBolt.description>
+	<!-- EN: Throwing Knife-->
+	<TM_ThrowingKnife.label>Fırlatma Bıçağı</TM_ThrowingKnife.label>
+	<TM_ThrowingKnife.description>Kuşanılan herhangi bir silah sistemini tamamlamak üzere tasarlanmış, gizli bir fırlatma bıçağı kullanan menzilli saldırı.</TM_ThrowingKnife.description>
+	<!-- EN: Pommel Strike-->
+	<TM_PommelStrike.label>Kabza Vuruşu</TM_PommelStrike.label>
+	<TM_PommelStrike.description>Küçük hasar veren ve hedefi kısa süreliğine sersemleten ölümcül olmayan bir yakın dövüş saldırısı.
+
+Bu yetenek hedef piyonu anında yere serebilir; hedef ne kadar çok acı çekiyorsa darbenin sersemletmek yerine yere serme olasılığı o kadar artar.
+
+Otomatik kullanım yalnızca hedefin bu saldırıyla yere serilme şansı %80 veya daha yüksek olduğunda tetiklenir.</TM_PommelStrike.description>
+	<!-- EN: Lightning Trap-->
+	<TM_LightningTrap.label>Yıldırım Tuzağı</TM_LightningTrap.label>
+	<TM_LightningTrap.description>Elemental yıldırım sertleştirilmiş bir arkana kabuğu içinde şarj edilir ve tuzak olarak yerleştirilir. Büyüyü etkinleştiren gizemli iplikler tuzağın etrafına uzanır ve düşmanlar tarafından rahatsız edildiğinde tetiklenir. Tuzaklar süresiz dayanır, ancak bir büyücü yalnızca tek bir tuzak sürdürebilir.</TM_LightningTrap.description>
+	<!-- EN: Dismiss Lightning Trap-->
+	<TM_DismissLightningTrap.label>Tuzağı Dağıt</TM_DismissLightningTrap.label>
+	<TM_DismissLightningTrap.description>Yıldırım tuzağını dağıtır.</TM_DismissLightningTrap.description>
+	<!-- EN: Invisibility-->
+	<TM_Invisibility.label>Görünmezlik</TM_Invisibility.label>
+	<TM_Invisibility.description>20 saniyeliğine görünmez olun. Herhangi bir açık etkileşim büyüyü anında bozar. Büyücüyü tüm düşman hedeflerinden temizler.</TM_Invisibility.description>
+	<!-- EN: Briar Patch-->
+	<TM_BriarPatch.label>Dikenli Çalı</TM_BriarPatch.label>
+	<TM_BriarPatch.description>Dikenli sarmaşıklardan oluşan bir tehlike yaratır. Etkilenen alan üzerindeki her türlü hareket yavaşlar ve dikenli çalılıkların içinden geçen yaratıklar küçük hasar alabilir.</TM_BriarPatch.description>
+	<!-- EN: Magelight-->
+	<TM_MageLight.label>Büyü Işığı</TM_MageLight.label>
+	<TM_MageLight.description>Karanlığı kovan küçük bir ışık küresi oluşturur. Büyü ışığı büyüyü yapan büyücünün yakınında kalır. Bu büyünün 10 mana ve %5 mana yenilenmesi bakım maliyeti vardır.
+
+Işık %20 görüş bonusu verir; bu bonustan yalnızca büyücü yararlanır.
+
+Büyü ışığı, bu yetenek büyücü üzerinde kullanılarak dağıtılabilir.</TM_MageLight.description>
+	<!-- EN: Legion-->
+	<TM_Legion.label>Ödünç Al</TM_Legion.label>
+	<TM_Legion.description>Başka bir savaşçının yeteneğini kopyalar. Kopyalanan yeteneğin tüm bonusları ve kısıtlamaları geçerlidir. Aynı anda yalnızca tek bir yetenek saklanabilir.</TM_Legion.description>
+	<!-- EN: Tempest Strike-->
+	<TM_TempestStrike.label>Fırtına Darbesi</TM_TempestStrike.label>
+	<TM_TempestStrike.description>Art arda hızla birden fazla saldırı başlatın. Her saldırı 20 dayanıklılık tüketir. Fırtına Darbesi, savaşçının yeterli dayanıklılığı kalmadığında veya 5 saldırıdan sonra sona erer.
+
+Yakın dövüş silahları enerji bıçakları üretir.
+
+Bu saldırı yalnızca kuşanılan silah normalde kullanım sonrası tüketilmediğinde çalışır.</TM_TempestStrike.description>
+	<!-- EN: Ignite-->
+	<TM_Ignite.label>Tutuşturma</TM_Ignite.label>
+	<TM_Ignite.description>Bir odak noktasında muazzam miktarda ısı toplar ve ardından serbest bırakır. Açığa çıkan ısı yakındaki yaratıkları tutuşturabilir ve cesetleri her zaman ateşe verir. Ayrıca kapalı alanlarda oda sıcaklığını da önemli ölçüde artırır.</TM_Ignite.description>
+	<!-- EN: Snap Freeze-->
+	<TM_SnapFreeze.label>Ani Dondurma</TM_SnapFreeze.label>
+	<TM_SnapFreeze.description>Bir odak noktasındaki neredeyse tüm ısıyı uzaklaştırarak canlı nesnelerin aniden donmasına neden olur. Yaratıklar donma ısırığından etkilenebilir ve bitkilerin çoğu ölür. Isının uzaklaştırılması ayrıca kapalı alanlarda oda sıcaklığını da ciddi şekilde düşürür.</TM_SnapFreeze.description>
+	<!-- EN: Discord-->
+	<TM_Discord.label>Uyumsuzluk</TM_Discord.label>
+	<TM_Discord.description>Kurbanın duyularını keskin ve kaotik sinyallerle sürekli bombardımana tutan yönlendirmeli bir yetenek. Bu duyusal aşırı yüklenme hedefin zihinsel istikrarını giderek zayıflatır ve sonunda zihinsel dengesini tamamen çökertir. Etki her yeni darbeyle daha da güçlenir.
+
+Sonuçları arasında baş dönmesi, mide bulantısı, görme ve işitme kaybı, kusma, dostu düşmandan ayırt edememe, matematik yapamama, diğer piyonlardan hoşlanmama, motor beceri kaybı, akıl kaybı, siyaset tartışma dürtüsü, kriz, beyin kanaması ve kafatası patlaması bulunur. Dost piyonları hedef alırken sonuçlar farklılık gösterebilir. Kullanmadan önce terapist kanalınıza danışın.</TM_Discord.description>
+	<!-- EN: Magic Wardrobe-->
+	<TM_MagicWardrobe.label>Büyülü Gardırop</TM_MagicWardrobe.label>
+	<TM_MagicWardrobe.description>Giyilen tüm kıyafetleri boyutsal bir cebe yerleştirmeye olanak tanıyan basit bir yetenek. Tekrar kullanıldığında kayıtlı takım geri giyilir ve mevcut kıyafetler onun yerini alır. Yalnızca giysilerle çalışır: silahlar ve elde tutulan eşyalar bu şekilde saklanamaz. Ekipman setleri arasında hızla geçiş yapmak için kullanışlıdır.</TM_MagicWardrobe.description>
+	<!-- EN: Heat Shield-->
+	<TM_HeatShield.label>Isı Kalkanı</TM_HeatShield.label>
+	<TM_HeatShield.description>Müttefiklerin üzerine ısı hasarına karşı %75 ek koruma sağlayan ve tutuşmayı önleyen bir ısı bariyeri yerleştirir. En fazla 6 hedefi etkiler ve yaklaşık 30 saniye sürer.</TM_HeatShield.description>
+	<!-- EN: Alter Storm-->
+	<TM_AlterStorm.label>Değişken Fırtına</TM_AlterStorm.label>
+	<TM_AlterStorm.description>Yeni koşullar oluşturmak için havayı değiştirir. Yağmurlu fırtınalar iyileştirici yağmura dönüşür. Kar dolu fırtınasına dönüşür. Dolu fırtınası, doluyu haritadaki düşmanlara yönlendirerek kısmen kontrol edilebilir; ancak bu hava olayı bir kez başladığında kendi seyrini tamamlamalıdır ve yağmur getiren tarafından etkilenemez.</TM_AlterStorm.description>
+</LanguageData>

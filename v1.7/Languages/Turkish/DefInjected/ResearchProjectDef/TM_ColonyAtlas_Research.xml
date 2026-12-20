@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TreeOfKnowledge.label>bilgi ağacı</TM_TreeOfKnowledge.label>
+  <TM_TreeOfKnowledge.description>Büyütme alanlarında Bilgi Ağacı dikilmesini ve odunu ile Majisitten büyülü baskı tezgâhında «Gelişim Notları» üretilmesini sağlar.</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>Koloninin Kalbi</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>Anıtsal «Koloninin Kalbi»nin ve çevresindeki «Atlas Alt Çekirdekleri»nin inşa edilmesini, ayrıca Koloni Atlasının derin gelişimi için kâtip masasında «Eter Kodeksi» hazırlanmasını sağlar.</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>kalp stabilizasyonu I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>Koloninin Kalbi içindeki birincil ley hattı devrelerini uyumlu hale getirerek pasif mana tüketimini kalıcı olarak %20 azaltır.</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>kalp stabilizasyonu II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>Koloninin Kalbinde çift fazlı eter tutma halkaları kurarak pasif mana tüketimini kalıcı olarak %40 azaltır.</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>kalp stabilizasyonu III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>Koloninin Kalbini süper iletken rezonans moduna geçirerek pasif mana tüketimini kalıcı olarak %60 azaltır.</TM_HeartStabilization_III.description>
+</LanguageData>

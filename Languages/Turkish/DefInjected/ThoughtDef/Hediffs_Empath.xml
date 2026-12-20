@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PositiveEmpathyTD.stages.0.label>olumlu duygular</TM_PositiveEmpathyTD.stages.0.label>
+  <TM_PositiveEmpathyTD.stages.0.description>Empatik bağ aracılığıyla hissedilen duygular.</TM_PositiveEmpathyTD.stages.0.description>
+
+  <TM_NegativeEmpathyTD.stages.0.label>olumsuz duygular</TM_NegativeEmpathyTD.stages.0.label>
+  <TM_NegativeEmpathyTD.stages.0.description>Empatik bağ aracılığıyla hissedilen duygular.</TM_NegativeEmpathyTD.stages.0.description>
+
+  <TM_SuppressiveAuraTD.stages.0.label>duygu bastırma</TM_SuppressiveAuraTD.stages.0.label>
+  <TM_SuppressiveAuraTD.stages.0.description>Başkalarını hissetme yetisinden yoksun bıraktığımda derin bir hüzün ve kayıp duygusu yaşıyorum.</TM_SuppressiveAuraTD.stages.0.description>
+
+  <TM_EmotionalWeightTD.stages.0.label>Duygusal yük</TM_EmotionalWeightTD.stages.0.label>
+  <TM_EmotionalWeightTD.stages.0.description>Başkalarının duygularının ağırlığını sırtımda taşıyorum.</TM_EmotionalWeightTD.stages.0.description>
+
+  <TM_SymbiosisThought.stages.0.label>simbiyoz</TM_SymbiosisThought.stages.0.label>
+  <TM_SymbiosisThought.stages.0.description>Duygusal direnç, empatla kurulan simbiyotik bağ sayesinde sağlanıyor.</TM_SymbiosisThought.stages.0.description>
+
+  <TM_OutOfBodyThought.stages.0.label>beden dışı</TM_OutOfBodyThought.stages.0.label>
+  <TM_OutOfBodyThought.stages.0.description>Duygusal enerjim başka bir piyonu güçlendirmek için harcanıyor.</TM_OutOfBodyThought.stages.0.description>
+</LanguageData>

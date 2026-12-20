@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Wayfarer-->
+	<TM_WayfarerCraft.label>Yolcu</TM_WayfarerCraft.label>
+	<TM_WayfarerCraft.description>Eğitim ve sıkı çalışma yoluyla niteliklerinizi artırın. Daha fazla ayrıntı için yetenekler bölümüne bakın.</TM_WayfarerCraft.description>
+	<!-- Field Training-->
+	<TM_FieldTraining.label>Saha Eğitimi</TM_FieldTraining.label>
+	<TM_FieldTraining.description>Yolcular sınıfa özgü yeteneklere sahip değildir; bunun yerine genel çatışmada diğerlerinden üstündürler.
+
+Genel dövüş teknikleri çoğu savaşçı tarafından ek hazırlık gerektirmeyen yan beceriler olarak öğrenilir. Yolcu farklı bir yaklaşım benimser; bu dövüş becerilerini anlamaya zaman ve çaba harcayarak Yolcu, neredeyse tüm genel yetenekleri kullanışlılık, güç ve verimlilik açısından geliştirebilir.
+
+Daha fazla ayrıntı için yetenekler bölümüne bakın.</TM_FieldTraining.description>
+</LanguageData>

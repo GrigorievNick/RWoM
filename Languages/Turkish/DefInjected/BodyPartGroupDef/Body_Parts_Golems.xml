@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Golem_Eyes.label>gözler</Golem_Eyes.label>
+  <Golem_Arms.label>ezici kollar</Golem_Arms.label>
+  <Mecha_LeftArm.label>sol kol</Mecha_LeftArm.label>
+  <Mecha_LeftArm_Axe.label>meka-balta</Mecha_LeftArm_Axe.label>
+  <Mecha_LeftArm_Sword.label>meka-kılıç</Mecha_LeftArm_Sword.label>
+  <Mecha_RightArm.label>sağ kol</Mecha_RightArm.label>
+  <Mecha_RightArm_Hammer.label>mekanik çekiç</Mecha_RightArm_Hammer.label>
+  <Mecha_Base.label>parçalanmış gövde</Mecha_Base.label>
+  <Flesh_Eyes.label>gözler</Flesh_Eyes.label>
+  <Flesh_Tusks.label>azı dişleri</Flesh_Tusks.label>
+  <Flesh_Horns.label>boynuzlar</Flesh_Horns.label>
+  <Flesh_Arms.label>ezici kollar</Flesh_Arms.label>
+  <Flesh_LeftArm_Brace.label>kolçak</Flesh_LeftArm_Brace.label>
+  <Flesh_LeftArm_Cleaver.label>satır</Flesh_LeftArm_Cleaver.label>
+  <Flesh_RightArm_Brace.label>kolçak</Flesh_RightArm_Brace.label>
+  <Flesh_RightArm_Cleaver.label>satır</Flesh_RightArm_Cleaver.label>
+  <Hollow_Axe.label>hiçlik baltası</Hollow_Axe.label>
+  <Hollow_Staff.label>hiçlik asası</Hollow_Staff.label>
+  <Hollow_Claws.label>hiçlik pençeleri</Hollow_Claws.label>
+  <Hollow_Decay.label>çürüme dokunuşu</Hollow_Decay.label>
+  <Hollow_FocusGems.label>odak kristali</Hollow_FocusGems.label>
+  <Stone_Arms.label>taş kollar</Stone_Arms.label>
+  <Maharal_Arms.label>kil kollar</Maharal_Arms.label>
+  <Straw_Arms.label>saman kollar</Straw_Arms.label>
+  <TM_Wood_Manipulator.label>merkezi manipülatör</TM_Wood_Manipulator.label>
+  <TM_Wood_Base.label>hareketli taban</TM_Wood_Base.label>
+  <TM_Silk_Arms.label>ipek kollar</TM_Silk_Arms.label>
+</LanguageData>

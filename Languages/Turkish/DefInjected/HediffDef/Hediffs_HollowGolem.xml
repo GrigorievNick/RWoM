@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DecayHD.label>Çürüme</TM_DecayHD.label>
+  <TM_DecayHD.description>Malzemeyi ve dokuları hızla çürütür, aşındırır ve çözer.</TM_DecayHD.description>
+  <TM_DecayHD.stages.0.label />
+  <TM_DeathFieldHD.label>Ölüm alanı</TM_DeathFieldHD.label>
+  <TM_DeathFieldHD.description>Yakındaki hedefleri belirli aralıklarla ölüm büyüsüyle vurur.</TM_DeathFieldHD.description>
+  <TM_DeathFieldHD.stages.0.label />
+  <TM_DoomFieldHD.label>Ölüm uçurumu</TM_DoomFieldHD.label>
+  <TM_DoomFieldHD.description>Yakındaki hedefleri kaçınılmaz sonlarıyla belirli aralıklarla yavaşlatır.</TM_DoomFieldHD.description>
+  <TM_DoomFieldHD.stages.0.label />
+  <TM_HollowGolem_BreastPlateHD.label>göğüs zırhı</TM_HollowGolem_BreastPlateHD.label>
+  <TM_HollowGolem_BreastPlateHD.description>Gövdeyi ve göğsü saldırılara karşı korur.</TM_HollowGolem_BreastPlateHD.description>
+  <TM_HollowGolem_BreastPlateHD.stages.0.label />
+  <TM_HollowGolem_HelmHD.label>miğfer</TM_HollowGolem_HelmHD.label>
+  <TM_HollowGolem_HelmHD.description>Başı ve kafatasını korur.</TM_HollowGolem_HelmHD.description>
+  <TM_HollowGolem_HelmHD.stages.0.label />
+  <TM_HollowGolem_ShoulderHD.label>omuzluklar</TM_HollowGolem_ShoulderHD.label>
+  <TM_HollowGolem_ShoulderHD.description>Omuzları, yakayı ve boynu korur.</TM_HollowGolem_ShoulderHD.description>
+  <TM_HollowGolem_ShoulderHD.stages.0.label />
+  <TM_HollowGolem_CrownHD.label>uyanış tacı</TM_HollowGolem_CrownHD.label>
+  <TM_HollowGolem_CrownHD.description>İrade gücünü güçlendirir ve fiziksel saldırılara karşı hafif bir koruma sağlar.</TM_HollowGolem_CrownHD.description>
+  <TM_HollowGolem_CrownHD.stages.0.label />
+  <TM_HollowGolem_CloakHD.label>kaybolan pelerin</TM_HollowGolem_CloakHD.label>
+  <TM_HollowGolem_CloakHD.description>Hareket hızını artırır ve az miktarda koruma sağlar.</TM_HollowGolem_CloakHD.description>
+  <TM_HollowGolem_CloakHD.stages.0.label />
+  <TM_HollowGolem_CoAFireHD.label>Arma: Ateş</TM_HollowGolem_CoAFireHD.label>
+  <TM_HollowGolem_CoAFireHD.description>Hareket hızını ve ısı direncini artırır.</TM_HollowGolem_CoAFireHD.description>
+  <TM_HollowGolem_CoAFireHD.stages.0.label>I</TM_HollowGolem_CoAFireHD.stages.0.label>
+  <TM_HollowGolem_CoAFireHD.stages.1.label>II</TM_HollowGolem_CoAFireHD.stages.1.label>
+  <TM_HollowGolem_CoAFireHD.stages.2.label>III</TM_HollowGolem_CoAFireHD.stages.2.label>
+  <TM_HollowGolem_CoAIceHD.label>Armalı kalkan</TM_HollowGolem_CoAIceHD.label>
+  <TM_HollowGolem_CoAIceHD.description>Zırhı artırır.</TM_HollowGolem_CoAIceHD.description>
+  <TM_HollowGolem_CoAIceHD.stages.0.label>I</TM_HollowGolem_CoAIceHD.stages.0.label>
+  <TM_HollowGolem_CoAIceHD.stages.1.label>II</TM_HollowGolem_CoAIceHD.stages.1.label>
+  <TM_HollowGolem_CoAIceHD.stages.2.label>III</TM_HollowGolem_CoAIceHD.stages.2.label>
+</LanguageData>

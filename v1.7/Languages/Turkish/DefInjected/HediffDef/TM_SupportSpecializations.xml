@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BardCadence_WorkHD.label>emek ritmi</TM_BardCadence_WorkHD.label>
+  <TM_BardCadence_WorkHD.description>Yakındaki ozanın neşeli çalışma melodisi, zanaat ve inşaatı hızlandırır.</TM_BardCadence_WorkHD.description>
+  <TM_BardCadence_RestHD.label>kamp baladı</TM_BardCadence_RestHD.label>
+  <TM_BardCadence_RestHD.description>Sinir gerginliğini alan, uykuyu derinleştiren ve iyileşmeye yardımcı olan yumuşak melodi.</TM_BardCadence_RestHD.description>
+  <TM_BardCadence_MarksmanHD.label>nişancı marşı</TM_BardCadence_MarksmanHD.label>
+  <TM_BardCadence_MarksmanHD.description>İsabeti, nişan hızını ve çevikliği artıran keskin savaş marşı ritmi.</TM_BardCadence_MarksmanHD.description>
+  <TM_BardCadence_BastionHD.label>metanet marşı</TM_BardCadence_BastionHD.label>
+  <TM_BardCadence_BastionHD.description>Gelen hasarı azaltan ve acıya dayanıklılığı güçlendiren güçlü savunma korosu.</TM_BardCadence_BastionHD.description>
+  <TM_BardFinaleResolveHD.label>kararlılık kalkanı</TM_BardFinaleResolveHD.label>
+  <TM_BardFinaleResolveHD.description>Savaş marşının gürleyen finalinden gelen coşku, acıyı köreltir ve darbeleri savuşturur.</TM_BardFinaleResolveHD.description>
+  <TM_BardEnvoyHD.label>gümüş dil</TM_BardEnvoyHD.label>
+  <TM_BardEnvoyHD.description>Diplomatik konser sonrası oluşan çekicilik, avantajlı anlaşmalar ve müzakereler yapmaya yardımcı olur.</TM_BardEnvoyHD.description>
+  <TM_PriestWardLifeHD.label>kutsal kalkan: yaşam</TM_PriestWardLifeHD.label>
+  <TM_PriestWardLifeHD.description>Rahip tarafından sürdürülen koruyucu ışık mührü. Yara iyileşmesini hızlandırır ve ağır veya ölümcül bir darbeyi engelleyip kanamaları mühürler.</TM_PriestWardLifeHD.description>
+  <TM_PriestWardPurityHD.label>kutsal kalkan: saflık</TM_PriestWardPurityHD.label>
+  <TM_PriestWardPurityHD.description>Vücudu enfeksiyonlardan, hastalıklardan ve toksinlerden koruyan arındırıcı ışık mührü.</TM_PriestWardPurityHD.description>
+  <TM_PriestGraceHD.label>kurtarıcı lütuf</TM_PriestGraceHD.label>
+  <TM_PriestGraceHD.description>Tetiklenen Yaşam Kalkanının kalıntı parıltısı, acıyı köreltir ve kan kaybını dizginler.</TM_PriestGraceHD.description>
+  <TM_PriestSanctuaryHD.label>kutsanmış toprak</TM_PriestSanctuaryHD.label>
+  <TM_PriestSanctuaryHD.description>Rahibin şifa çemberi içinde bulunmak: acıyı azaltır, kanamayı yavaşlatır ve bağışıklığı güçlendirir.</TM_PriestSanctuaryHD.description>
+  <TM_PriestHallowedAweHD.label>kutsal huşu</TM_PriestHallowedAweHD.label>
+  <TM_PriestHallowedAweHD.description>Kutsanmış çember içinde kutsal ışıkla zayıflatılmış.</TM_PriestHallowedAweHD.description>
+  <TM_PriestReliefHD.label>lütuf rahatlığı</TM_PriestReliefHD.label>
+  <TM_PriestReliefHD.description>Merhamet duasından sonra gelen teselli: hastalık ve yoksunluk belirtilerini hafifletir, iyileşmeyi hızlandırır.</TM_PriestReliefHD.description>
+  <TM_EmpathKindledPassionHD.label>uyanmış tutku</TM_EmpathKindledPassionHD.label>
+  <TM_EmpathKindledPassionHD.description>Empatın rehberliğinden gelen ilham, beceri kazanımını hızlandırır.</TM_EmpathKindledPassionHD.description>
+  <TM_SymbiosisSurgeHD.label>simbiyoz darbesi</TM_SymbiosisSurgeHD.label>
+  <TM_SymbiosisSurgeHD.description>Bağlı empatın odaklanmış irade darbesi, bilinci berraklaştırır ve acıyı bastırır.</TM_SymbiosisSurgeHD.description>
+  <TM_SymbiosisBacklashHD.label>simbiyoz tepmesi</TM_SymbiosisBacklashHD.label>
+  <TM_SymbiosisBacklashHD.description>Ölümcül şok yerine derin simbiyotik bağın acilen kopmasından kaynaklanan zihinsel tükenme.</TM_SymbiosisBacklashHD.description>
+  <TM_ArmorEnchantment_AegisHD.label>Egis rünü</TM_ArmorEnchantment_AegisHD.label>
+  <TM_ArmorEnchantment_AegisHD.description>Büyüleyicinin giysi ve zırh üzerindeki kesici, ezici ve ısı darbelerini saptıran koruyucu arkana rünleri.</TM_ArmorEnchantment_AegisHD.description>
+  <TM_EnchanterArtificeBuffHD.label>atölye tılsımı</TM_EnchanterArtificeBuffHD.label>
+  <TM_EnchanterArtificeBuffHD.description>Çalışma tezgâhının rünlü beslemesi, zanaat, araştırma ve ustanın hassasiyetini hızlandırır.</TM_EnchanterArtificeBuffHD.description>
+  <TM_CommanderFocusMarkHD.label>öncelikli hedef</TM_CommanderFocusMarkHD.label>
+  <TM_CommanderFocusMarkHD.description>Hedef komutanın taktik komutuyla işaretlenmiş ve yoğunlaşmış ateşe açık hale getirilmiştir.</TM_CommanderFocusMarkHD.description>
+  <TM_CommanderSpotterBuffHD.label>ateş eşgüdümü</TM_CommanderSpotterBuffHD.label>
+  <TM_CommanderSpotterBuffHD.description>Komutanın hedef göstermesiyle ateş: daha hızlı odaklanma ve daha yüksek isabet.</TM_CommanderSpotterBuffHD.description>
+  <TM_ApothecaryInfusionHD.label>önleyici bitkisel dem</TM_ApothecaryInfusionHD.label>
+  <TM_ApothecaryInfusionHD.description>Eczacının sıcak bitkisel demi, bağışıklığı, toksin korumasını ve hava koşullarına direnci güçlendirir.</TM_ApothecaryInfusionHD.description>
+</LanguageData>

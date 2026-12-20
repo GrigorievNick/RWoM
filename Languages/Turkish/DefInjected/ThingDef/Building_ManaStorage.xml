@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneCapacitor.label>Arkana Kapasitör</TM_ArcaneCapacitor.label>
+  <TM_ArcaneCapacitor.description>Arkana kapasitör, manayı potansiyel enerji deposu olarak saklar. Büyü işlerine atanan büyücüler onu belirlenen seviyeye kadar doldurur, ancak yalnızca kendi depoları azaminin %90'ını aştığında. Kapasitör, menzilindeki hazırlıksız herhangi bir piyona içindeki mana seviyesi büyücünün deposunun 2,5 katından fazlaysa mana aktarır. Çağrılmış büyücüler, kapasitör boşalana veya kendi depoları en az %90'a çıkana kadar ondan mana çeker.
+
+Boşalma sırasında mananın bir kısmı kaybolur. Verimlilik: %71</TM_ArcaneCapacitor.description>
+  <TM_ArcaneCapacitor_Blueprint.label>Arkana Kapasitör (taslak)</TM_ArcaneCapacitor_Blueprint.label>
+  <TM_ArcaneCapacitor_Frame.label>Arkana Kapasitör (inşa)</TM_ArcaneCapacitor_Frame.label>
+  <TM_ArcaneCapacitor_Frame.description>Arkana kapasitör, manayı potansiyel enerji deposu olarak saklar. Büyü işlerine atanan büyücüler onu belirlenen seviyeye kadar doldurur, ancak yalnızca kendi depoları azaminin %90'ını aştığında. Kapasitör, menzilindeki hazırlıksız herhangi bir piyona içindeki mana seviyesi büyücünün deposunun 2,5 katından fazlaysa mana aktarır. Çağrılmış büyücüler, kapasitör boşalana veya kendi depoları en az %90'a çıkana kadar ondan mana çeker.
+
+Boşalma sırasında mananın bir kısmı kaybolur. Verimlilik: %71</TM_ArcaneCapacitor_Frame.description>
+  <TM_DimensionalManaPocket.label>Boyutsal Mana Cebi</TM_DimensionalManaPocket.label>
+  <TM_DimensionalManaPocket.description>Boyutsal mana cebi devasa bir enerji deposu saklar ve geniş bir dağıtım alanını kapsar, ancak arkana kapasitörden daha yavaş çalışır. Büyü işlerine atanan büyücüler cebi belirlenen doluluk seviyesine kadar mana ile doldurur, ancak yalnızca kendi depoları azaminin %90'ını aştığında. Cep, etki alanındaki hazırlıksız herhangi bir piyonun deposu %40'ın altına düştüğünde ve herhangi bir çağrılmış büyücünün manası %80'in altındaysa mana verir.
+
+Hem şarj hem de deşarj sırasında mananın bir kısmı kaybolur. Verimlilik: %80</TM_DimensionalManaPocket.description>
+  <TM_DimensionalManaPocket_Blueprint.label>Boyutsal Mana Cebi (taslak)</TM_DimensionalManaPocket_Blueprint.label>
+  <TM_DimensionalManaPocket_Frame.label>Boyutsal Mana Cebi (inşa)</TM_DimensionalManaPocket_Frame.label>
+  <TM_DimensionalManaPocket_Frame.description>Boyutsal mana cebi devasa bir enerji deposu saklar ve geniş bir dağıtım alanını kapsar, ancak arkana kapasitörden daha yavaş çalışır. Büyü işlerine atanan büyücüler cebi belirlenen doluluk seviyesine kadar mana ile doldurur, ancak yalnızca kendi depoları azaminin %90'ını aştığında. Cep, etki alanındaki hazırlıksız herhangi bir piyonun deposu %40'ın altına düştüğünde ve herhangi bir çağrılmış büyücünün manası %80'in altındaysa mana verir.
+
+Hem şarj hem de deşarj sırasında mananın bir kısmı kaybolur. Verimlilik: %80</TM_DimensionalManaPocket_Frame.description>
+</LanguageData>

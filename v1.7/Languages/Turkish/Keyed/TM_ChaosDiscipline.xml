@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ChaosAnchor>Kaos çapası: {0}</TM_ChaosAnchor>
+  <TM_ChaosNoAnchor>Çapayı temizle</TM_ChaosNoAnchor>
+  <TM_ChaosProgress>İki farklı ödünç büyü kullan ({0}/2). Kıdemli olarak iki farklı çekilişten büyü yap ({1}/2).</TM_ChaosProgress>
+  <TM_ChaosAscensionInfo>Yükselmek için bir İçgörü Değerli Taşı sun. Bir büyü sonraki çekiliş için çapalanabilir; harcanan puanları iade edilir.</TM_ChaosAscensionInfo>
+  <TM_ChaosAscensionAction>Yüksel: kaos çapası</TM_ChaosAscensionAction>
+  <TM_ChaosAscensionNeedsOffering>Bir İçgörü Değerli Taşı gerekir</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Kaos Büyücüsü ilerleyişi: Temel aşama 2 temel ödünç büyü çeker (Protean III ile en fazla 5) · Kıdemli aşama 3 çeker (+1 yuva, en fazla 6) · Usta aşama 4 çeker (+2 yuva, en fazla 7) · Yükselmiş aşama Kaos Çapasını açar (Kaos Geleneği yeniden çekimlerinde 1 büyüyü kilitle ve harcanan puanları iade al).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>Kaos Geleneği 2 temel ödünç büyü çeker (Protean III ile en fazla 5).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 ödünç büyü yuvası: Kaos Geleneği 3 temel büyü çeker (Protean III ile en fazla 6).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 ödünç büyü yuvası: Kaos Geleneği 4 temel büyü çeker (Protean III ile en fazla 7).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Büyü Kitabında Kaos Çapasını açar: sonraki Kaos Geleneği çekilişinde seçtiğin 1 büyüyü koru ve harcanan puanlarını iade al.</TM_ChaosStageBonus_Ascended>
+</LanguageData>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MasterTomePriest.label>ustalık kitabı: rahip</TM_MasterTomePriest.label>
+  <TM_MasterTomePriest.description>Ustalık şartlarını karşılayan bir rahip için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomePriest.description>
+  <TM_MasterTomePriest.comps.1.useLabel>Oku: {0_label}</TM_MasterTomePriest.comps.1.useLabel>
+  <TM_MasterTomeNecromancer.label>ustalık kitabı: nekromanser</TM_MasterTomeNecromancer.label>
+  <TM_MasterTomeNecromancer.description>Ustalık şartlarını karşılayan bir nekromanser için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeNecromancer.description>
+  <TM_MasterTomeNecromancer.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeNecromancer.comps.1.useLabel>
+  <TM_MasterTomeFire.label>ustalık kitabı: ateş büyücüsü</TM_MasterTomeFire.label>
+  <TM_MasterTomeFire.description>Ustalık şartlarını karşılayan bir ateş büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeFire.description>
+  <TM_MasterTomeFire.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeFire.comps.1.useLabel>
+  <TM_MasterTomeIce.label>ustalık kitabı: buz büyücüsü</TM_MasterTomeIce.label>
+  <TM_MasterTomeIce.description>Ustalık şartlarını karşılayan bir buz büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeIce.description>
+  <TM_MasterTomeIce.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeIce.comps.1.useLabel>
+  <TM_MasterTomeLightning.label>ustalık kitabı: yıldırım büyücüsü</TM_MasterTomeLightning.label>
+  <TM_MasterTomeLightning.description>Ustalık şartlarını karşılayan bir yıldırım büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeLightning.description>
+  <TM_MasterTomeLightning.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeLightning.comps.1.useLabel>
+  <TM_MasterTomeArcanist.label>ustalık kitabı: arkanist</TM_MasterTomeArcanist.label>
+  <TM_MasterTomeArcanist.description>Ustalık şartlarını karşılayan bir arkanist için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeArcanist.description>
+  <TM_MasterTomeArcanist.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeArcanist.comps.1.useLabel>
+  <TM_MasterTomePaladin.label>ustalık kitabı: paladin</TM_MasterTomePaladin.label>
+  <TM_MasterTomePaladin.description>Ustalık şartlarını karşılayan bir paladin için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomePaladin.description>
+  <TM_MasterTomePaladin.comps.1.useLabel>Oku: {0_label}</TM_MasterTomePaladin.comps.1.useLabel>
+  <TM_MasterTomeSummoner.label>ustalık kitabı: çağrıcı</TM_MasterTomeSummoner.label>
+  <TM_MasterTomeSummoner.description>Ustalık şartlarını karşılayan bir çağrıcı için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeSummoner.description>
+  <TM_MasterTomeSummoner.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeSummoner.comps.1.useLabel>
+  <TM_MasterTomeDruid.label>ustalık kitabı: druid</TM_MasterTomeDruid.label>
+  <TM_MasterTomeDruid.description>Ustalık şartlarını karşılayan bir druid için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeDruid.description>
+  <TM_MasterTomeDruid.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeDruid.comps.1.useLabel>
+  <TM_MasterTomeBard.label>ustalık kitabı: ozan</TM_MasterTomeBard.label>
+  <TM_MasterTomeBard.description>Ustalık şartlarını karşılayan bir ozan için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeBard.description>
+  <TM_MasterTomeBard.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeBard.comps.1.useLabel>
+  <TM_MasterTomeWarlock.label>ustalık kitabı: kara büyücü</TM_MasterTomeWarlock.label>
+  <TM_MasterTomeWarlock.description>Seçilen iblis dalı için nadir bir ustalık kitabı. Ustalık sınavını tamamladıktan sonra okumak bu dalı ilerletir ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeWarlock.description>
+  <TM_MasterTomeSuccubus.label>ustalık kitabı: sükkubus</TM_MasterTomeSuccubus.label>
+  <TM_MasterTomeSuccubus.description>Seçilen iblis dalı için nadir bir ustalık kitabı. Ustalık sınavını tamamladıktan sonra okumak bu dalı ilerletir ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeSuccubus.description>
+  <TM_MasterTomeWarlock.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeWarlock.comps.1.useLabel>
+  <TM_MasterTomeSuccubus.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeSuccubus.comps.1.useLabel>
+  <TM_MasterTomeGeomancer.label>ustalık kitabı: toprak büyücüsü</TM_MasterTomeGeomancer.label>
+  <TM_MasterTomeGeomancer.description>Ustalık şartlarını karşılayan bir toprak büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeGeomancer.description>
+  <TM_MasterTomeGeomancer.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeGeomancer.comps.1.useLabel>
+  <TM_MasterTomeTechnomancer.label>ustalık kitabı: teknomanser</TM_MasterTomeTechnomancer.label>
+  <TM_MasterTomeTechnomancer.description>Ustalık şartlarını karşılayan bir teknomanser için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeTechnomancer.description>
+  <TM_MasterTomeTechnomancer.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeTechnomancer.comps.1.useLabel>
+  <TM_MasterTomeBloodMage.label>ustalık kitabı: kan büyücüsü</TM_MasterTomeBloodMage.label>
+  <TM_MasterTomeBloodMage.description>Ustalık şartlarını karşılayan bir kan büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeBloodMage.description>
+  <TM_MasterTomeBloodMage.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeBloodMage.comps.1.useLabel>
+  <TM_MasterTomeEnchanter.label>ustalık kitabı: efsuncu</TM_MasterTomeEnchanter.label>
+  <TM_MasterTomeEnchanter.description>Ustalık şartlarını karşılayan bir efsuncu için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeEnchanter.description>
+  <TM_MasterTomeEnchanter.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeEnchanter.comps.1.useLabel>
+  <TM_MasterTomeChronomancer.label>ustalık kitabı: zaman büyücüsü</TM_MasterTomeChronomancer.label>
+  <TM_MasterTomeChronomancer.description>Ustalık şartlarını karşılayan bir zaman büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeChronomancer.description>
+  <TM_MasterTomeChronomancer.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeChronomancer.comps.1.useLabel>
+  <TM_MasterTomeBrightmage.label>ustalık kitabı: ışık büyücüsü</TM_MasterTomeBrightmage.label>
+  <TM_MasterTomeBrightmage.description>Ustalık şartlarını karşılayan bir ışık büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeBrightmage.description>
+  <TM_MasterTomeBrightmage.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeBrightmage.comps.1.useLabel>
+  <TM_MasterTomeShaman.label>ustalık kitabı: şaman</TM_MasterTomeShaman.label>
+  <TM_MasterTomeShaman.description>Ustalık şartlarını karşılayan bir şaman için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeShaman.description>
+  <TM_MasterTomeShaman.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeShaman.comps.1.useLabel>
+  <TM_MasterTomeGolemancer.label>ustalık kitabı: golem büyücüsü</TM_MasterTomeGolemancer.label>
+  <TM_MasterTomeGolemancer.description>Ustalık şartlarını karşılayan bir golem büyücüsü için nadir bir kitap. Okunması ilgili kabulü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeGolemancer.description>
+  <TM_MasterTomeGolemancer.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeGolemancer.comps.1.useLabel>
+  <TM_MasterTomeChaos.label>ustalık kitabı: kaos büyücüsü</TM_MasterTomeChaos.label>
+  <TM_MasterTomeChaos.description>Çırak bir kaos büyücüsü için nadir bir kitap. Okumadan önce farklı çekilişlerden büyüler kullanma sınavını tamamlayın. Tüccarlardan veya görev ödülü olarak edinilir.</TM_MasterTomeChaos.description>
+  <TM_MasterTomeChaos.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeChaos.comps.1.useLabel>
+</LanguageData>

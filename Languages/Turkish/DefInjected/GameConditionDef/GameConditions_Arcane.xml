@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ManaDrain.label>mana sızıntısı</ManaDrain.label>
+  <ManaDrain.description>Gezegenin göksel hizalanması bozuldu ve mana azalmaya başladı. Büyülü güçlere uyumlanmış tüm varlıklar kademeli olarak mana kaybedecek.</ManaDrain.description>
+  <ManaDrain.endMessage>Büyü normale dönüyor.</ManaDrain.endMessage>
+  <ManaDrain.letterText>Gezegenin göksel hizalanması bozuldu ve mana azalmaya başladı. Büyülü güçlere uyumlanmış tüm varlıklar kademeli olarak mana kaybedecek ve tamamen tüketirlerse hastalanabilirler.</ManaDrain.letterText>
+
+  <ManaSurge.label>mana dalgası</ManaSurge.label>
+  <ManaSurge.description>Gezegenin göksel hizalanması bir mana dalgasına yol açtı. Büyüyle bağlantılı tüm varlıklar manalarını normalden daha hızlı yenileyecek.</ManaSurge.description>
+  <ManaSurge.endMessage>Büyü normale dönüyor.</ManaSurge.endMessage>
+  <ManaSurge.letterText>Gezegenin göksel hizalanması bir mana dalgasına yol açtı. Büyüyle bağlantılı tüm varlıklar manalarını normalden daha hızlı yenileyecek.</ManaSurge.letterText>
+
+  <ElementalAssault.label>element saldırısı</ElementalAssault.label>
+  <ElementalAssault.description>Düşman elementaller dünyalar arasındaki sınırı yardı ve yarıktan saldırı güçleri göndermeye hazırlanıyor.
+
+Yarık atmosferi bozarak yabancı enerjiyle dolduruyor. Etkiler yarığın elementine bağlıdır:
+
+Ateş yarığı: meteor yağmurları ve sıcak hava dalgaları.
+Toprak yarığı: zehirli dumanlar ve hayvan cinneti.
+Buz yarığı: dolu ve ani soğuma.
+Hava yarığı: gök gürültülü fırtınalar.</ElementalAssault.description>
+  <ElementalAssault.endMessage>Yarık kapatıldı.</ElementalAssault.endMessage>
+  <ElementalAssault.letterText>Düşman elementaller dünyalar arasındaki sınırı yardı ve yarıktan saldırı güçleri göndermeye hazırlanıyor.
+
+Yarık atmosferi bozarak yabancı enerjiyle dolduruyor. Etkiler yarığın elementine bağlıdır:
+
+Ateş yarığı: meteor yağmurları ve sıcak hava dalgaları.
+Toprak yarığı: zehirli dumanlar ve hayvan cinneti.
+Buz yarığı: dolu ve ani soğuma.
+Hava yarığı: gök gürültülü fırtınalar.
+
+Bu kabusu durdurmak için yarığı yok edin!</ElementalAssault.letterText>
+
+  <WanderingLich.label>Gezgin Liç</WanderingLich.label>
+  <WanderingLich.description>Kadim bir liç bu topraklara geldi ve yerleşiminize saldırmaya hazırlanıyor.
+
+Liç tek başına da tehlikelidir, ancak asıl dehşeti ölülerin bedenlerinden ölümsüzleri kaldırma yeteneğindedir. Bu kadim varlık canlı olan her şeyi hor görür ve üzerinize ölü orduları salarak savunmanızı ezmeye çalışacaktır.
+
+Liç düzenli olarak yeni iskeletler yaratacaktır. Gömülmemiş bir cesedin yanında ritüelini tamamlamayı başarırsa dev iskeletlerin ortaya çıkma şansı artar. Ölümsüz dalgaları başarısız olursa liç sonunda bizzat saldıracaktır.</WanderingLich.description>
+  <WanderingLich.endMessage>Liç saldırısı sona erdi.</WanderingLich.endMessage>
+  <WanderingLich.letterText>Kadim bir liç bu topraklara geldi ve yerleşiminize saldırmaya hazırlanıyor.
+
+Liç tek başına da tehlikelidir, ancak asıl dehşeti ölülerin bedenlerinden ölümsüzleri kaldırma yeteneğindedir. Bu kadim varlık canlı olan her şeyi hor görür ve üzerinize ölü orduları salarak savunmanızı ezmeye çalışacaktır.
+
+Liç düzenli olarak yeni iskeletler yaratacaktır. Gömülmemiş bir cesedin yanında ritüelini tamamlamayı başarırsa dev iskeletlerin ortaya çıkma şansı artar. Ölümsüz dalgaları başarısız olursa liç sonunda bizzat saldıracaktır.</WanderingLich.letterText>
+
+  <DarkClouds.label>kara bulutlar</DarkClouds.label>
+  <DarkClouds.description>Yeryüzüne uğursuz bir gölge çöktü; bu bulutların karanlık gölgesinde yaşayanları lanetleyen kötücül bir varlık gizleniyor.</DarkClouds.description>
+  <DarkClouds.endMessage>Kara bulutlar dağılıyor.</DarkClouds.endMessage>
+  <DarkClouds.letterText>Yeryüzüne uğursuz bir gölge çöktü; bu bulutların karanlık gölgesinde yaşayanları lanetleyen kötücül bir varlık gizleniyor.</DarkClouds.letterText>
+
+  <DarkThunderstorm.label>Şiddetli fırtına</DarkThunderstorm.label>
+  <DarkThunderstorm.description>Bu kara bulutlarda kötücül bir enerji gizli.</DarkThunderstorm.description>
+  <DarkThunderstorm.endMessage>Şiddetli fırtına geri çekiliyor.</DarkThunderstorm.endMessage>
+
+  <TargetedPredatorInsanity.label>yırtıcı cinneti</TargetedPredatorInsanity.label>
+  <TargetedPredatorInsanity.description>Psikonik bir darbe yakındaki yırtıcıları öfkelendiriyor... ve onları saldırgan insanlara yönlendiriyor.</TargetedPredatorInsanity.description>
+  <TargetedPredatorInsanity.endMessage>Yırtıcı cinneti sona erdi.</TargetedPredatorInsanity.endMessage>
+  <TargetedPredatorInsanity.letterText>Yakındaki tüm yırtıcıları öfkelendirip düşmanlarınıza odakladınız. Dikkatli olun, öfkelenmiş hayvanlar düşmanlarınız gittikten sonra bile avlanmaya devam edecektir.</TargetedPredatorInsanity.letterText>
+
+  <DivineBlessing.label>ilahi lütuf</DivineBlessing.label>
+  <DivineBlessing.description>Yüce bir güç merhamet yalvarışınıza yanıt veriyor.</DivineBlessing.description>
+  <DivineBlessing.endMessage>İyiliksever varlık kayboluyor.</DivineBlessing.endMessage>
+  <DivineBlessing.letterText>Merhamet yalvarışınıza yüce bir güç yanıt verdi. Mevcut rahatsızlıklarla mücadele etmek için çeşitli lütuflar bahşedildi.</DivineBlessing.letterText>
+
+  <DemonAssault.label>iblis saldırısı</DemonAssault.label>
+  <DemonAssault.description>Son yaklaştı: öfkeli bir iblis yerleşiminize saldırıyor. Gökten ateş ve kül yağıyor ve hazırlanmak için neredeyse hiç zaman kalmadı.
+
+Bu canavarın birçok saldırısı ve tehlikeli taktikleri var. Zorlu bir savaşa hazırlanın.</DemonAssault.description>
+  <DemonAssault.endMessage>İblis başka bir yere gidiyor.</DemonAssault.endMessage>
+  <DemonAssault.letterText>Son yaklaştı: öfkeli bir iblis yerleşiminize saldırıyor. Gökten ateş ve kül yağıyor ve hazırlanmak için neredeyse hiç zaman kalmadı.
+
+Bu canavarın birçok saldırısı ve tehlikeli taktikleri var. Zorlu bir savaşa hazırlanın.
+
+İyi şanslar!</DemonAssault.letterText>
+
+  <TM_ManaStorm.label>mana fırtınası</TM_ManaStorm.label>
+  <TM_ManaStorm.description>Kaotik güçler tehlikeli bir mana fırtınasına yol açıyor. Mana fırtınası sırasında büyücünün dışındaki bir büyülü niyeti gerçekleştirmek için mana kullanmaya çalışmak, büyünün mana bedeliyle orantılı olarak büyücüye zarar verir. Bu hasar büyü başlamadan önce verilir. Şekillendirilmemiş mana kullanımı ve mana aktarımı veya büyü bozma gibi içsel büyü kullanımları etkilenmez. Bu olay sırasında büyü çemberleri veya odaklar kullanılamaz. Mana fırtınası aktifken enerji maliyetleri yarıya iner ve mana azaltma sınırı kaldırılır.</TM_ManaStorm.description>
+  <TM_ManaStorm.letterText>Kaotik güçler tehlikeli bir mana taşkınına yol açıyor.\n\n Mana fırtınası sırasında büyücünün dışındaki bir büyülü niyeti gerçekleştirmek için mana kullanmaya çalışmak, büyünün mana bedeliyle orantılı olarak büyücüye zarar verir. Bu hasar büyü başlamadan önce verilir. Şekillendirilmemiş mana kullanımı ve mana aktarımı veya büyü bozma gibi içsel büyü kullanımları etkilenmez. Bu olay sırasında büyü çemberleri veya odaklar kullanılamaz. Mana fırtınası aktifken enerji maliyetleri yarıya iner ve mana azaltma sınırı kaldırılır.</TM_ManaStorm.letterText>
+  <TM_ManaStorm.endMessage>Büyü normal akışına dönüyor.</TM_ManaStorm.endMessage>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_Aetherbreeze.label>Eter Esintisi</TM_Bridge_Aetherbreeze.label>
+  <TM_Bridge_Aetherbreeze.description>Zemine, mana akışlarını seçilen yönde 6 hücre boyunca sürekli iten ve tükenmiş hava ceplerini dengeleyen rünlü bir eter dolaşım düğümü çağırır. Kapalı dağ tünellerini havalandırmak ve elektriksiz eter değirmenlerini döndürmek için idealdir. Sürdürüldüğü sürece 15 azami mana ayırır.</TM_Bridge_Aetherbreeze.description>
+  <TM_Bridge_Dismissaetherbreeze.label>Eter Esintisini Dağıt</TM_Bridge_Dismissaetherbreeze.label>
+  <TM_Bridge_Dismissaetherbreeze.description>Sürdürülen eter esintisi düğümünü dağıtır ve ayrılmış manayı serbest bırakır.</TM_Bridge_Dismissaetherbreeze.description>
+</LanguageData>

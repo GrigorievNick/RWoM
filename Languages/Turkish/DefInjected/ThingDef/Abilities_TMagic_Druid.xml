@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_Poison.label>zehir</Projectile_Poison.label>
+  <Projectile_SootheAnimal.label>hayvanı yatıştırma</Projectile_SootheAnimal.label>
+  <Projectile_Regenerate.label>yenilenme</Projectile_Regenerate.label>
+  <Projectile_CureDisease.label>hastalığı iyileştir</Projectile_CureDisease.label>
+  <Projectile_RegrowLimb.label>uzuv yenileme</Projectile_RegrowLimb.label>
+  <Projectile_CallAnimalsSkill.label>hayvan çağrısı</Projectile_CallAnimalsSkill.label>
+</LanguageData>

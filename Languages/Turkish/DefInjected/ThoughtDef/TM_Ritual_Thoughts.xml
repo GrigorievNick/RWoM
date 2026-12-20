@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- SEVER MAGIC -->
+  <TM_Botched_SeverMagicTD.stages.0.label>başarısız koparma ritüeli</TM_Botched_SeverMagicTD.stages.0.label>
+  <TM_Botched_SeverMagicTD.stages.0.description>Koparma ritüeli başarısız oldu ve büyücüye karşılık verme şansı tanıdı.</TM_Botched_SeverMagicTD.stages.0.description>
+  <TM_Lethal_SeverMagicTD.stages.0.label>ölümcül koparma ritüeli</TM_Lethal_SeverMagicTD.stages.0.label>
+  <TM_Lethal_SeverMagicTD.stages.0.description>Bu ritüelde ne düzen ne de ustalık vardı ve sonunda büyücü hayatını kaybetti.</TM_Lethal_SeverMagicTD.stages.0.description>
+  <TM_Success_SeverMagicTD.stages.0.label>başarılı koparma ritüeli</TM_Success_SeverMagicTD.stages.0.label>
+  <TM_Success_SeverMagicTD.stages.0.description>Koparma ritüeli başarıyla tamamlandı ve bizi başka bir büyücünün tahakkümünden kurtardı.</TM_Success_SeverMagicTD.stages.0.description>
+  <TM_Flawless_SeverMagicTD.stages.0.label>kusursuz koparma ritüeli</TM_Flawless_SeverMagicTD.stages.0.label>
+  <TM_Flawless_SeverMagicTD.stages.0.description>Sesler korosu, ritüelin gerilimi ve büyücünün yüzündeki kaçınılmazlık ifadesi — hiçbir şey kutsal seferimizi durduramadı!</TM_Flawless_SeverMagicTD.stages.0.description>
+  <TM_MagicSeverenceTD.stages.0.label>büyüden koparıldı</TM_MagicSeverenceTD.stages.0.label>
+  <TM_MagicSeverenceTD.stages.0.description>Eskiden beni tanımlayan bir şeyi kaybettim. İçimde yalnızca boşluk ve umutsuzluk kaldı.</TM_MagicSeverenceTD.stages.0.description>
+  <TM_SeverMagic_ForApproveTD.stages.0.label>büyü bağı koparıldı</TM_SeverMagic_ForApproveTD.stages.0.label>
+  <TM_SeverMagic_ForApproveTD.stages.0.description>Kolonimizde bir büyücüyü büyüsünden mahrum bırakmak için ritüel yapıldı; ne alçakça ve barbarca bir eylem.</TM_SeverMagic_ForApproveTD.stages.0.description>
+  <TM_SeverMagic_ForVeneratedTD.stages.0.label>büyü bağı koparıldı</TM_SeverMagic_ForVeneratedTD.stages.0.label>
+  <TM_SeverMagic_ForVeneratedTD.stages.0.description>Kolonimizde bir büyücüyü büyüsünden mahrum bırakmak için ritüel yapıldı; bu iğrenç barbarlık inandığımız her şeye aykırı.</TM_SeverMagic_ForVeneratedTD.stages.0.description>
+  <!-- BESTOW MAGIC -->
+  <TM_Botched_BestowMagicTD.stages.0.label>başarısız bahşetme ritüeli</TM_Botched_BestowMagicTD.stages.0.label>
+  <TM_Botched_BestowMagicTD.stages.0.description>Bahşetme ritüeli bozuldu ve büyü kıvılcımı aktarılamadı.</TM_Botched_BestowMagicTD.stages.0.description>
+  <TM_Success_BestowMagicTD.stages.0.label>başarılı bahşetme ritüeli</TM_Success_BestowMagicTD.stages.0.label>
+  <TM_Success_BestowMagicTD.stages.0.description>Bahşetme ritüeli büyü kıvılcımını başarıyla aktardı.</TM_Success_BestowMagicTD.stages.0.description>
+  <TM_Flawless_BestowMagicTD.stages.0.label>aydınlanmış bahşetme ritüeli</TM_Flawless_BestowMagicTD.stages.0.label>
+  <TM_Flawless_BestowMagicTD.stages.0.description>Sanki gökler ritüeli kutsamak için yarıldı ve bir sesler korosu davamızın görkemini söyledi!</TM_Flawless_BestowMagicTD.stages.0.description>
+  <!-- BESTOW MAGIC CLASS -->
+  <TM_Poor_BestowMagicClassTD.stages.0.label>zayıf arkana yolu ritüeli</TM_Poor_BestowMagicClassTD.stages.0.label>
+  <TM_Poor_BestowMagicClassTD.stages.0.description>Büyücüyü gizemli yoluna yönlendiren ritüel sönük ve etkisiz geçti.</TM_Poor_BestowMagicClassTD.stages.0.description>
+  <TM_Moderate_BestowMagicClassTD.stages.0.label>başarılı arkana yolu ritüeli</TM_Moderate_BestowMagicClassTD.stages.0.label>
+  <TM_Moderate_BestowMagicClassTD.stages.0.description>Arkana yolu ritüeli umut verici ve heyecan vericiydi.</TM_Moderate_BestowMagicClassTD.stages.0.description>
+  <TM_Good_BestowMagicClassTD.stages.0.label>ilham verici arkana yolu ritüeli</TM_Good_BestowMagicClassTD.stages.0.label>
+  <TM_Good_BestowMagicClassTD.stages.0.description>Arkana yolu ritüeli muhteşemdi — duygusal, ilham verici ve büyüyle dolu. Birinin kaderini bulduğunu görmek her zaman sevinç vericidir.</TM_Good_BestowMagicClassTD.stages.0.description>
+  <TM_MagicSeverenceHD.label>Büyü koparılması</TM_MagicSeverenceHD.label>
+  <TM_MagicSeverenceHD.description>Bu piyon yakın zamanda büyüyle bağını kaybetti ve yeni bir amaç bulana kadar kayıp ve iç boşluk duygusundan ıstırap çekiyor.</TM_MagicSeverenceHD.description>
+  <TM_BestowMagicClassHD.stages.0.label>Büyü lütfu</TM_BestowMagicClassHD.stages.0.label>
+  <TM_BestowMagicClassHD.stages.0.description>Bu piyona yakın zamanda büyü kıvılcımı bahşedildi.</TM_BestowMagicClassHD.stages.0.description>
+</LanguageData>

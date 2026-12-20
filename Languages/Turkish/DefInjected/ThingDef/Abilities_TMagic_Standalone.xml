@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_TM_SpawnThing.label>büyülü eşya yaratma</Projectile_TM_SpawnThing.label>
+  <Projectile_Heater.label>büyülü ısıtıcı yaratma</Projectile_Heater.label>
+  <Projectile_Cooler.label>büyülü soğutucu yaratma</Projectile_Cooler.label>
+  <Projectile_PowerNode.label>büyülü güç düğümü yaratma</Projectile_PowerNode.label>
+  <Projectile_Sunlight.label>büyülü ışık kaynağı yaratma</Projectile_Sunlight.label>
+  <Projectile_DryGround.label>toprağı kurutma</Projectile_DryGround.label>
+  <Projectile_WetGround.label>toprağı sulama</Projectile_WetGround.label>
+  <Projectile_ChargeBattery.label>pil şarj etme</Projectile_ChargeBattery.label>
+  <Projectile_SmokeCloud.label>duman bulutu</Projectile_SmokeCloud.label>
+  <Projectile_Extinguish.label>söndür</Projectile_Extinguish.label>
+  <Projectile_EMP.label>EMP</Projectile_EMP.label>
+  <Projectile_TransferMana.label>mana aktarımı</Projectile_TransferMana.label>
+  <Projectile_SiphonMana.label>mana çekme</Projectile_SiphonMana.label>
+  <FlyingObject_Flight.label>uçan nesne</FlyingObject_Flight.label>
+  <Projectile_Flight.label>uçuş</Projectile_Flight.label>
+  <Projectile_FertileLands.label>bereketli topraklar</Projectile_FertileLands.label>
+  <Projectile_DirtDevil.label>toz şeytanı</Projectile_DirtDevil.label>
+  <FlyingObject_DirtDevil.label>uçan nesne</FlyingObject_DirtDevil.label>
+  <Projectile_ArcaneBolt.label>arkana oku</Projectile_ArcaneBolt.label>
+  <Projectile_ThrowingKnife.label>fırlatma bıçağı</Projectile_ThrowingKnife.label>
+  <FlyingObject_LightningTrap.label>şimşek</FlyingObject_LightningTrap.label>
+  <Projectile_BriarPatch.label>dikenli çalı</Projectile_BriarPatch.label>
+  <Projectile_TempestStrike.label>Fırtına darbesi</Projectile_TempestStrike.label>
+  <FlyingObject_Advanced.label>uçan nesne</FlyingObject_Advanced.label>
+  <FlyingObject_Spinning.label>dönen nesne</FlyingObject_Spinning.label>
+  <FlyingObject_SpinningBone.label>dönen kemik</FlyingObject_SpinningBone.label>
+  <Projectile_Default.label>mermi</Projectile_Default.label>
+</LanguageData>

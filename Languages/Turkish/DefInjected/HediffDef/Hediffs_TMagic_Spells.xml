@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneHD.label>arkana büyüsü</TM_ArcaneHD.label>
+  <TM_ArcaneHD.description>Arkana büyüsünün yıkıcı gücü.</TM_ArcaneHD.description>
+  <TM_ArcaneHD.comps.0.labelTendedWell>sarılmış</TM_ArcaneHD.comps.0.labelTendedWell>
+  <TM_ArcaneHD.comps.0.labelTendedWellInner>dikili</TM_ArcaneHD.comps.0.labelTendedWellInner>
+  <TM_ArcaneHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_ArcaneHD.comps.0.labelSolidTendedWell>
+  <TM_ArcaneHD.injuryProps.destroyedLabel>parçalanmış</TM_ArcaneHD.injuryProps.destroyedLabel>
+  <TM_ArcaneHD.injuryProps.destroyedOutLabel>koparılmış</TM_ArcaneHD.injuryProps.destroyedOutLabel>
+  <TM_ThrumboCleave.label>yarma</TM_ThrumboCleave.label>
+  <TM_ThrumboCleave.description>Birden fazla hedefi yarabilen güçlü bir saldırı.</TM_ThrumboCleave.description>
+  <TM_ThrumboCleave.labelNoun>ağır yara</TM_ThrumboCleave.labelNoun>
+  <TM_ThrumboCleave.comps.0.labelTendedWell>sarılmış</TM_ThrumboCleave.comps.0.labelTendedWell>
+  <TM_ThrumboCleave.comps.0.labelTendedWellInner>dikili</TM_ThrumboCleave.comps.0.labelTendedWellInner>
+  <TM_ThrumboCleave.comps.0.labelSolidTendedWell>sabitlenmiş</TM_ThrumboCleave.comps.0.labelSolidTendedWell>
+  <TM_ThrumboCleave.injuryProps.destroyedLabel>kesilmiş</TM_ThrumboCleave.injuryProps.destroyedLabel>
+  <TM_ThrumboCleave.injuryProps.destroyedOutLabel>oyulmuş</TM_ThrumboCleave.injuryProps.destroyedOutLabel>
+  <TM_BlazingPowerHD.label>Alevli güç</TM_BlazingPowerHD.label>
+  <TM_BlazingPowerHD.description>Ölümcül bir ışına odaklanmış büyülü güç.</TM_BlazingPowerHD.description>
+  <TM_BlazingPowerHD.comps.0.labelTendedWell>sarılmış</TM_BlazingPowerHD.comps.0.labelTendedWell>
+  <TM_BlazingPowerHD.comps.0.labelTendedWellInner>dikili</TM_BlazingPowerHD.comps.0.labelTendedWellInner>
+  <TM_BlazingPowerHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_BlazingPowerHD.comps.0.labelSolidTendedWell>
+  <TM_BlazingPowerHD.injuryProps.destroyedLabel>yok edilmiş</TM_BlazingPowerHD.injuryProps.destroyedLabel>
+  <TM_BlazingPowerHD.injuryProps.destroyedOutLabel>yok edilmiş</TM_BlazingPowerHD.injuryProps.destroyedOutLabel>
+  <TM_Holy.label>Kutsal Gazap</TM_Holy.label>
+  <TM_Holy.description>Yıkıcı enerjiye dönüşmüş inanç.</TM_Holy.description>
+  <TM_Holy.comps.0.labelTendedWell>sarılmış</TM_Holy.comps.0.labelTendedWell>
+  <TM_Holy.comps.0.labelTendedWellInner>dikili</TM_Holy.comps.0.labelTendedWellInner>
+  <TM_Holy.comps.0.labelSolidTendedWell>sabitlenmiş</TM_Holy.comps.0.labelSolidTendedWell>
+  <TM_Holy.injuryProps.destroyedLabel>yakılmış</TM_Holy.injuryProps.destroyedLabel>
+  <TM_Holy.injuryProps.destroyedOutLabel>küle dönmüş</TM_Holy.injuryProps.destroyedOutLabel>
+  <TM_SpiritHD.label>Ruh enerjisi</TM_SpiritHD.label>
+  <TM_SpiritHD.description>Öte dünyanın zararlı enerjisi.</TM_SpiritHD.description>
+  <TM_SpiritHD.comps.0.labelTendedWell>sarılmış</TM_SpiritHD.comps.0.labelTendedWell>
+  <TM_SpiritHD.comps.0.labelTendedWellInner>dikili</TM_SpiritHD.comps.0.labelTendedWellInner>
+  <TM_SpiritHD.comps.0.labelSolidTendedWell>sabitlenmiş</TM_SpiritHD.comps.0.labelSolidTendedWell>
+  <TM_SpiritHD.injuryProps.destroyedLabel>tüketilmiş</TM_SpiritHD.injuryProps.destroyedLabel>
+  <TM_SpiritHD.injuryProps.destroyedOutLabel>boşaltılmış</TM_SpiritHD.injuryProps.destroyedOutLabel>
+  <TM_MagicMissile.label>Büyülü ok</TM_MagicMissile.label>
+  <TM_MagicMissile.description>Düşmanlara büyülü mermi salvosu fırlatır.
+
+Sersemletme şansı: %3
+Büyü süresi: 2.5sn
+Menzil: 24
+Mermiler: 2.8sn'de 14
+Hasar: 4</TM_MagicMissile.description>
+  <TM_MagicMissile.comps.0.labelTendedWell>sarılmış</TM_MagicMissile.comps.0.labelTendedWell>
+  <TM_MagicMissile.comps.0.labelTendedWellInner>dikili</TM_MagicMissile.comps.0.labelTendedWellInner>
+  <TM_MagicMissile.comps.0.labelSolidTendedWell>sabitlenmiş</TM_MagicMissile.comps.0.labelSolidTendedWell>
+  <TM_MagicMissile.injuryProps.destroyedLabel>biçilmiş</TM_MagicMissile.injuryProps.destroyedLabel>
+  <TM_MagicMissile.injuryProps.destroyedOutLabel>oyulmuş</TM_MagicMissile.injuryProps.destroyedOutLabel>
+  <TM_ArcaneHD.comps.1.permanentLabel>arkana büyüsüyle yok edilmiş</TM_ArcaneHD.comps.1.permanentLabel>
+  <TM_ThrumboCleave.comps.2.permanentLabel>yara izi</TM_ThrumboCleave.comps.2.permanentLabel>
+  <TM_BlazingPowerHD.comps.1.permanentLabel>alevli güçle yok edilmiş</TM_BlazingPowerHD.comps.1.permanentLabel>
+  <TM_Holy.comps.1.permanentLabel>kutsal gazapla küle dönmüş</TM_Holy.comps.1.permanentLabel>
+  <TM_SpiritHD.comps.1.permanentLabel>ruh enerjisiyle tüketilmiş</TM_SpiritHD.comps.1.permanentLabel>
+  <TM_MagicMissile.comps.1.permanentLabel>büyüyle işaretlenmiş</TM_MagicMissile.comps.1.permanentLabel>
+  <TM_ManaMine.comps.1.permanentLabel>mana patlamasıyla yok edilmiş</TM_ManaMine.comps.1.permanentLabel>
+  <TM_Firebolt.comps.1.permanentLabel>yanık izi</TM_Firebolt.comps.1.permanentLabel>
+  <TM_LightningCloud.comps.1.permanentLabel>yıldırım çarpmış</TM_LightningCloud.comps.1.permanentLabel>
+  <TM_Lightning.comps.1.permanentLabel>yıldırım darbesi izi</TM_Lightning.comps.1.permanentLabel>
+  <FrostRay.comps.1.permanentLabel>donma</FrostRay.comps.1.permanentLabel>
+  <Snowball.comps.1.permanentLabel>donma</Snowball.comps.1.permanentLabel>
+  <Blizzard.comps.1.permanentLabel>tipide parçalanmış</Blizzard.comps.1.permanentLabel>
+  <Iceshard.comps.1.permanentLabel>buz kıymığı izi</Iceshard.comps.1.permanentLabel>
+</LanguageData>

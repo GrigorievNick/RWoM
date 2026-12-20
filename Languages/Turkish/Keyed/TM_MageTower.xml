@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TowerStart>Kulenin tapusunda üç isim yazıyor: sizinkiler. Bekçiden hiçbir iz yok. Yaşam alanlarında yataklar, erzak ve birkaç alet kalmış.\n\nKütüphaneye çıkan merdiven mühürlü. Merdiveni seçin ve mührü çözmesi için bir yerleşimci görevlendirin; yarıda kalan çalışma sürdürülebilir. Belirli bir sınıf gerekmez. Alt geçit dışarı çıkar. İnsanları ve malzemeleri katlar arasında göndermek için merdivenleri kullanın.\n\nKapıdaki bir notta şöyle yazıyor: "Kütüphane okuyucuyu korumak için kapatıldı. Diğer kapıları açmadan önce bunu unutmayın."\n\nBirinci bölüm yaşam alanlarını ve kütüphaneyi içerir.</TM_TowerStart>
+  <TM_TowerEnter>Bir sonraki kata gir</TM_TowerEnter>
+  <TM_TowerReturn>Önceki kata dön</TM_TowerReturn>
+  <TM_TowerSealed>Kütüphane mührü henüz çözülmedi.</TM_TowerSealed>
+  <TM_TowerStudyProgress>Çözülen mühür: {0}</TM_TowerStudyProgress>
+  <TM_TowerStudy>Mührü çöz</TM_TowerStudy>
+  <TM_TowerStudyDesc>Merdivende çalışması için bir yerleşimci seçin. 2.500 tiklik çalışma gerektirir; belirli bir sınıf veya malzeme gerekmez. Yarıda kesilirse ilerleme korunur.</TM_TowerStudyDesc>
+  <TM_TowerNoWorker>Müsait hiçbir yerleşimci merdivene ulaşamıyor.</TM_TowerNoWorker>
+  <TM_TowerOpened>Kütüphane mührü açıldı. Merdiven artık kullanılabilir.</TM_TowerOpened>
+  <TM_TowerRead>Bekçinin mektubunu oku</TM_TowerRead>
+  <TM_TowerReadDesc>Kule arşivinden sağ kalan kaydı okuyun.</TM_TowerReadDesc>
+  <TM_TowerArchiveTitle>Bekçinin son mektubu</TM_TowerArchiveTitle>
+  <TM_TowerArchiveText>Tapu kimin elindeyse,\n\nBen kaçmadım. Yukarıdaki kapılar kendi elimle kapatıldı ve ben onların diğer tarafında kalıyorum. Kütüphanenin mührü, çıraklarımın beni takip etmesini önlemek içindi. Eğer onu kırdıysanız, onlardan daha sabırlısınız demektir.\n\nKitapları alın. Odaları onarın. Ne barındırdıklarını anlayana kadar üst mühürlere dokunmayın. O kapıları koruyan şeylerin hepsi hazinelerimi korumuyor.\n\nBirileri gelip emanetlerini çaldığımı iddia ederse, onlara o emanetin neyi hapsetmek için kullanıldığını sorun.\n\n— Bekçi\n\nArka yüzde bir hizmet geçidi işaretlenmiş. Arşivde Hizmet geçidini aç seçeneğini kullanın. Taş hizmetkârlar hâlâ mutfakları koruyor; girmeden önce grubunuzu hazırlayın.</TM_TowerArchiveText>
+  <TM_TowerArchiveRead>Bekçinin mektubu okundu.</TM_TowerArchiveRead>
+  <TM_TowerArchiveUnread>Bekçiden kalan bir mektup hâlâ okunmadı.</TM_TowerArchiveUnread>
+  <TM_TowerEvacuate>Dış haritasını terk etmeden önce herkesi kuleden çıkarın.</TM_TowerEvacuate>
+  <TM_TowerSearch>İncele</TM_TowerSearch>
+  <TM_TowerSearchDesc>Bu izleri incelemesi için bir yerleşimci gönderin. 600 tiklik çalışma gerektirir. Yarıda kalan ilerleme korunur.</TM_TowerSearchDesc>
+  <TM_TowerReread>Kurtarılan notları oku</TM_TowerReread>
+  <TM_TowerSearchProgress>İnceleme: {0}</TM_TowerSearchProgress>
+  <TM_TowerClueDone>Bu iz incelendi.</TM_TowerClueDone>
+  <TM_TowerTraceFound>Bekçiden bir iz</TM_TowerTraceFound>
+  <TM_TowerLibraryDiscovered>Terk edilmiş kütüphane</TM_TowerLibraryDiscovered>
+  <TM_TowerLibraryObjective>Arşiv mühürlü kalmaya devam ediyor. Üç izi inceleyin: kuzeybatı raflarındaki yanmış katalog, güneybatıdaki dağılmış çırak notları ve kuzeydoğu çalışma odasındaki çalışma notları. Her biri arşivin mührünün bir parçasını onarır.\n\nÜçü de kurtarıldığında, zulayı açmak için kuzey arşivindeki bekçi mektubunu okuyun. Diğer raflarda kitaplar, parşömenler, majisit ve eski giysiler bulunur. Yeniden girişte hiçbir şey yenilenmez.</TM_TowerLibraryObjective>
+  <TM_TowerArchiveLocked>Arşiv mühürlü. İncelenen izler: {0}/3. Yanmış kataloğu, çırak notlarını ve bekçinin çalışma notlarını arayın.</TM_TowerArchiveLocked>
+  <TM_TowerClue1>Yangın kilitli bir kitaplığın içinde başlamış. Birileri üst laboratuvara yapılan tüm atıfların üzerini çizmiş, ardından sayfa kenarına tek bir talimat yazmış: "Cildi yok etmeyin." Arşiv mührünün ilk parçasını kurtardınız.</TM_TowerClue1>
+  <TM_TowerClue2>Bir çırak, yıllardır mühürlü olan bir kattan ayak sesleri duyduğunu anlatıyor. Bekçi herkese gitmelerini emretmiş ama onlarla birlikte gitmeyi reddetmiş. Son sayfa arşiv mührünün ikinci parçasını içeriyor.</TM_TowerClue2>
+  <TM_TowerClue3>Bekçinin hesaplamaları çağırmayla değil, zapt etmeyle ilgili. Sözde düşmanların isimleri, mühürleri güçlendirmek için yapılan ödemelerin yanında yer alıyor. Son bir not arşiv mührünü onarıyor. Üç izi de inceleyin, ardından kuzey arşivine dönün.</TM_TowerClue3>
+</LanguageData>

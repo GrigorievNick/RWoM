@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagofuelReservoir.label>majoyakıt deposu</TM_MagofuelReservoir.label>
+  <TM_MagofuelReservoir.description>Majoyakıt ve ayrı bir mana yükü depolar. Majoyakıt manaya dönüştürülebilir; bir büyücü de belirlenen kişisel rezervi koruyarak depoyu şarj edebilir. Elektrik üretmez ve manayı yakıta geri dönüştürmez.</TM_MagofuelReservoir.description>
+</LanguageData>

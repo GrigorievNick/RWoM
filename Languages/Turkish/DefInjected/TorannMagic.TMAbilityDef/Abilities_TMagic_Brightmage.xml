@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Light Lance-->
+	<TM_LightLance.label>Işık Mızrağı</TM_LightLance.label>
+	<TM_LightLance.description>Işığı yolundaki her şeyi yakan yoğun bir ışına odaklayın. Bu yetenek depolanmış ışıkla güçlenir.</TM_LightLance.description>
+	<!-- Sunfire-->
+	<TM_Sunfire.label>Güneş Ateşi</TM_Sunfire.label>
+	<TM_Sunfire.description>Hedef alan yanan ışık şeritleriyle delinip geçilir. Bu yetenek depolanmış ışıkla güçlenir.
+
+Hazırlık: 3sn
+Menzil: 50
+Bekleme: 60sn
+Yarıçap: 5
+Miktar: 13</TM_Sunfire.description>
+	<TM_Sunfire_I.label>Güneş Ateşi (I)</TM_Sunfire_I.label>
+	<TM_Sunfire_I.description>Hedef alan yanan ışık şeritleriyle delinip geçilir. Bu yetenek depolanmış ışıkla güçlenir.
+
+Hazırlık: 2,7sn
+Menzil: 55
+Bekleme: 60sn
+Yarıçap: 6
+Miktar: 14</TM_Sunfire_I.description>
+	<TM_Sunfire_II.label>Güneş Ateşi (II)</TM_Sunfire_II.label>
+	<TM_Sunfire_II.description>Hedef alan yanan ışık şeritleriyle delinip geçilir. Bu yetenek depolanmış ışıkla güçlenir.
+
+Hazırlık: 2,4sn
+Menzil: 60
+Bekleme: 50sn
+Yarıçap: 7
+Miktar: 15</TM_Sunfire_II.description>
+	<TM_Sunfire_III.label>Güneş Ateşi (III)</TM_Sunfire_III.label>
+	<TM_Sunfire_III.description>Hedef alan yanan ışık şeritleriyle delinip geçilir. Bu yetenek depolanmış ışıkla güçlenir.
+
+Hazırlık: 2,2sn
+Menzil: 65
+Bekleme: 45sn
+Yarıçap: 8
+Miktar: 16</TM_Sunfire_III.description>
+	<!-- Light Burst-->
+	<TM_LightBurst.label>Işık Patlaması</TM_LightBurst.label>
+	<TM_LightBurst.description>Patlamaya yakalanan piyonları kör eden ve şaşırtan ışık parlamaları yaratır. Şaşırmış piyonlar dostu düşmandan ayırt edemez ve yakındaki dost piyonlara ateş edebilirler. Bu yetenek depolanmış ışıkla güçlenir.</TM_LightBurst.description>
+	<!-- Light Skip-->
+	<TM_LightSkip.label>Işık Sıçrayışı</TM_LightSkip.label>
+	<TM_LightSkip.description>Büyücü neredeyse anlık hareket etmek için bir ışık dalgasını yönetir. Ne büyücünün ne de hedefin konumu engelli olamaz.</TM_LightSkip.description>
+	<!-- Mass Light Skip-->
+	<TM_LightSkipMass.label>Toplu Işık Sıçrayışı</TM_LightSkipMass.label>
+	<TM_LightSkipMass.description>Büyücü ve 5 kare yarıçapındaki tüm müttefikler neredeyse anında ışık dalgaları üzerinde taşınır. Çatı altındaki piyonlar taşınmaz.</TM_LightSkipMass.description>
+	<!-- Global Light Skip-->
+	<TM_LightSkipGlobal.label>Küresel Işık Sıçrayışı</TM_LightSkipGlobal.label>
+	<TM_LightSkipGlobal.description>Büyücü ve 5 kare yarıçapındaki tüm müttefikler neredeyse anında ışık dalgaları üzerinde taşınır. Çatı altındaki piyonlar taşınmaz.</TM_LightSkipGlobal.description>
+	<!-- Refraction-->
+	<TM_Refraction.label>Kırılma</TM_Refraction.label>
+	<TM_Refraction.description>Mermiler içinden geçerken onları etkileyen bir ışık duvarı oluşturur. Düşman mermileri hedeflerinden sapabilir. Dost mermiler ışık enerjisinin bir kısmını kullanarak merminin ayna yansımasını oluşturabilir. Duvar yaklaşık 25 saniye veya enerjisi bitene kadar dayanır. Bu yetenek depolanmış ışıkla güçlenir.</TM_Refraction.description>
+	<!-- Spirit of Light (SoL)-->
+	<TM_SpiritOfLight.label>Işık Ruhu</TM_SpiritOfLight.label>
+	<TM_SpiritOfLight.description>Büyücüye yardım eden ve onu koruyan bir Işık Ruhu çağırır. Bu yetenek sürdürmek için 60 mana gerektirir ve mana yenilenmesini %75 azaltır. Ruhu göndermek için bu yeteneği tekrar kullanın. Işık Ruhu ışık enerjisi depolayabilir ve eylemlerini gerçekleştirmek için ışık enerjisini kullanır.
+
+Işık Ruhu büyücüye yardımcı olmak için otonom çalışır ve şu eylemleri gerçekleştirir:
+o Saldırıları saptırır
+o Yere düşmüş piyonların yaralarını dağlar
+o Düşmanlara saldırır (yalnızca çağrıldığında)
+o Yakındaki müttefiklerin ruh hâlini iyileştirir
+o Bir neşe patlaması yaratır
+o Büyücünün rüyalarını korur</TM_SpiritOfLight.description>
+	<!-- Create Light-->
+	<TM_SoL_CreateLight.label>Işık Oluştur</TM_SoL_CreateLight.label>
+	<TM_SoL_CreateLight.description>Işık Ruhu'nu belirli bir alanda ışık oluşturması için yönlendirir. Bu, Ruh'un ışık yenilenmesini %70 azaltır. Işığı kapatmak için bu yeteneği herhangi bir yerde tekrar kullanın.</TM_SoL_CreateLight.description>
+	<!-- Equalize-->
+	<TM_SoL_Equalize.label>Dengele</TM_SoL_Equalize.label>
+	<TM_SoL_Equalize.description>Işık Ruhu ile büyücü arasındaki ışık enerjisini eşitler.</TM_SoL_Equalize.description>
+</LanguageData>

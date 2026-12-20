@@ -1,0 +1,19 @@
+ID: rwom_necro_control
+Title: Undead Control & Obelisk
+Description: Ambient Aether upkeep, 50%/100% buffer hysteresis, Biotech-style slots, progressive tax, and Control Obelisks.
+
+ENDTAGS
+
+#When Aether Flow is enabled, raised undead siphon ambient mana into a hidden buffer. Dropping to 50% triggers refill up to 100%; only shortages below 50% drain the Necromancer's personal mana.#
+
+#Base safe control limit is 5 slots (monsters with body size 1.5+ occupy 2 slots). Every 5 slots above the limit sharply multiplies personal mana upkeep: x2, x2.5, x3, x3.5, and so on.#
+
+#Necromantic Control Obelisks (max 4 per Necromancer per map, within 8.9 tiles of a Heart of the Colony) run on 1 Necrotic Mana Crystal every 2 days (stores up to 5) and grant +5 safe slots each (up to 25 total).#
+
+@TM_NecroControlObelisk@
+@TM_ColonyHeart@
+@TM_ManaCrystal_Necrotic@
+@BookOfNecromancer@
+
+~rwom_colony_atlas~
+~rwom_aether_flow~

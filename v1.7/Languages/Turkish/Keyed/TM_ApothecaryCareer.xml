@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadApothecaryHerbalist>Sahada hasat çalış</TM_ReadApothecaryHerbalist>
+  <TM_ReadApothecaryFreshStock>Taze stok çalış</TM_ReadApothecaryFreshStock>
+  <TM_ApothecaryGatherInfo>Hasat verimi +%5.</TM_ApothecaryGatherInfo>
+  <TM_ApothecaryFreshInfo>Ot bozulması −%10.</TM_ApothecaryFreshInfo>
+  <TM_ApothecaryStock>Otlar: {0}/{1}</TM_ApothecaryStock>
+  <TM_ApothecaryTrialGather>30 farklı sağlıklı, olgun bitki hasat et ve ot kazan ({0}/30).</TM_ApothecaryTrialGather>
+  <TM_ApothecaryTrialTreat>20 farklı yeni yarayı tedavi et ({0}/20) veya antitoksinle 12 gıda zehirlenmesini gider ({1}/12).</TM_ApothecaryTrialTreat>
+  <TM_ApothecaryTrialShift>12 gün tıbbi hizmet tamamla ({0}/12). Yükseliş için Kudret seviyesi 30 gerekir ({1}/30).</TM_ApothecaryTrialShift>
+  <TM_ApothecaryClaim>Sonraki aşamayı al</TM_ApothecaryClaim>
+  <TM_ApothecaryKitUnavailable>Erişim mesafesinde dört bitkisel ilaç ve %60 ot gerekir.</TM_ApothecaryKitUnavailable>
+  <TM_ApothecaryAntitoxinLow>%20 ot gerekir.</TM_ApothecaryAntitoxinLow>
+</LanguageData>

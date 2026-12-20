@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_LightningMage.xml-->
+	<!-- EN: AMP-->
+	<TM_AMP.label>AMP</TM_AMP.label>
+	<TM_AMP.description>Kutsama: Büyü Gücüyle Artırım — kısaca "AMP". Vücut üzerindeki stresi artırmak pahasına fiziksel kapasiteyi ciddi ölçüde yükselten kısa süreli güçlendirme.
+
+Süre: 30-40sn
+Fiziksel kapasite: ~+%30
+Fiziksel ihtiyaç: +%40
+Acı: -%20</TM_AMP.description>
+	<!-- EN: AMP-->
+	<TM_AMP_I.label>AMP</TM_AMP_I.label>
+	<TM_AMP_I.description>Kutsama: Büyü Gücüyle Artırım — kısaca "AMP". Vücut üzerindeki stresi artırmak pahasına fiziksel kapasiteyi ciddi ölçüde yükselten kısa süreli güçlendirme.
+
+Süre: 30-40sn
+Fiziksel kapasite: ~+%50
+Fiziksel ihtiyaç: +%60
+Acı: -%20</TM_AMP_I.description>
+	<!-- EN: AMP-->
+	<TM_AMP_II.label>AMP</TM_AMP_II.label>
+	<TM_AMP_II.description>Kutsama: Büyü Gücüyle Artırım — kısaca "AMP". Vücut üzerindeki stresi artırmak pahasına fiziksel kapasiteyi ciddi ölçüde yükselten kısa süreli güçlendirme.
+
+Süre: 50-60sn
+Fiziksel kapasite: ~+%65
+Fiziksel ihtiyaç: +%60
+Acı: -%30</TM_AMP_II.description>
+	<!-- EN: AMP-->
+	<TM_AMP_III.label>AMP</TM_AMP_III.label>
+	<TM_AMP_III.description>Kutsama: Büyü Gücüyle Artırım — kısaca "AMP". Vücut üzerindeki stresi artırmak pahasına fiziksel kapasiteyi ciddi ölçüde yükselten kısa süreli güçlendirme.
+
+Süre: 50-60sn
+Fiziksel kapasite: ~+%80
+Fiziksel ihtiyaç: +%100
+Acı: -%40</TM_AMP_III.description>
+	<!-- Lightning Cloud-->
+	<TM_LightningCloud.label>Şimşek Bulutu</TM_LightningCloud.label>
+	<TM_LightningCloud.description>Yıldırım boşalmalarıyla dolu bir alan oluşturur. Ölümcül bulutlarının içindeki her şeye hasar verir ve sersemletir.</TM_LightningCloud.description>
+	<!-- EN: Lightning Bolt-->
+	<TM_LightningBolt.label>Yıldırım Oku</TM_LightningBolt.label>
+	<TM_LightningBolt.description>Hedefinizi vurmak için bir yıldırım fırlatın.</TM_LightningBolt.description>
+	<!-- EN: Lightning Storm-->
+	<TM_LightningStorm.label>Yıldırım Fırtınası</TM_LightningStorm.label>
+	<TM_LightningStorm.description>Hedef bölgenin üzerinde şiddetli ama kontrolsüz bir yıldırım fırtınası oluşturur.</TM_LightningStorm.description>
+	<!-- EN: Eye of the Storm-->
+	<TM_EyeOfTheStorm.label>Fırtınanın Gözü</TM_EyeOfTheStorm.label>
+	<TM_EyeOfTheStorm.description>Yolundaki her şeyi yok eden saf elektrik enerjisinden bir küre fırlatın.</TM_EyeOfTheStorm.description>
+</LanguageData>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Tranquilizer_HD.label>Sakinleştirilmiş</TM_Tranquilizer_HD.label>
+  <TM_Tranquilizer_HD.description>Sakinleştiricinin etkileri.</TM_Tranquilizer_HD.description>
+  <TM_Tranquilizer_HD.stages.0.label>Yavaşlatılmış</TM_Tranquilizer_HD.stages.0.label>
+  <TM_Tranquilizer_HD.stages.1.label>Sakinleştirilmiş</TM_Tranquilizer_HD.stages.1.label>
+  <TM_Tranquilizer_HD.stages.2.label>Felç olmuş</TM_Tranquilizer_HD.stages.2.label>
+  <TM_Slow_HD.label>Yavaşlatılmış</TM_Slow_HD.label>
+  <TM_Slow_HD.description>Fiziksel ve zihinsel hareketliliği azaltan bir yeteneğin etkileri.</TM_Slow_HD.description>
+  <TM_Slow_HD.stages.0.label>hafif</TM_Slow_HD.stages.0.label>
+  <TM_Slow_HD.stages.1.label>ağır</TM_Slow_HD.stages.1.label>
+  <TM_Slow_HD.stages.2.label>aşırı</TM_Slow_HD.stages.2.label>
+</LanguageData>

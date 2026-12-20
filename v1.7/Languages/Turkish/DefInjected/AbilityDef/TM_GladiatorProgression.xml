@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_GladiatorManeuver.label>manevra</TM_Bridge_GladiatorManeuver.label>
+  <TM_Bridge_GladiatorManeuver.description>Hareket hızını 8 saniye boyunca %8 artırır.</TM_Bridge_GladiatorManeuver.description>
+  <TM_Bridge_GladiatorSweep.label>süpürme darbesi</TM_Bridge_GladiatorSweep.label>
+  <TM_Bridge_GladiatorSweep.description>Seçilen bitişik düşmana ve onun yanındaki en fazla bir düşmana, her birine silah hasarının %65’i kadar vurur.</TM_Bridge_GladiatorSweep.description>
+</LanguageData>

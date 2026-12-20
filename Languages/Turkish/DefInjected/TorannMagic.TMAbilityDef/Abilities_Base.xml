@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- leap as a flying object-->
+	<TM_CompVerb.label>ikincil hedef belirleyici</TM_CompVerb.label>
+	<TM_CompVerb.description>ikincil hedef belirlemede kullanılan öğe</TM_CompVerb.description>
+</LanguageData>

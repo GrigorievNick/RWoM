@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<NamerRitualGifting.rulePack.rulesStrings>
+		<li>r_ritualName-&gt;[ritNoun] [keyDeity]</li>
+		<li>r_ritualName-&gt;[ritNoun] [chosenTheme]</li>
+		<li>r_ritualName-&gt;[ritNoun] [memeConcept]</li>
+		<li>r_ritualName-&gt;[memeAdjective] [ritNoun]</li>
+		<li>ritNoun-&gt;armağan</li>
+		<li>ritNoun-&gt;yükseliş</li>
+		<li>ritNoun-&gt;dönüşüm</li>
+		<li>ritNoun-&gt;aydınlanma</li>
+		<li>ritNoun-&gt;birleşme</li>
+		<li>ritNoun-&gt;bağlanma</li>
+		<li>ritNoun-&gt;kaynaşma</li>
+		<li>ritNoun-&gt;çağrı</li>
+		<li>ritNoun-&gt;berraklık</li>
+		<li>ritNoun-&gt;yüceliş</li>
+		<li>ritNoun-&gt;uyanış</li>
+		<li>ritNoun-&gt;sesleniş</li>
+	</NamerRitualGifting.rulePack.rulesStrings>
+	<NamerRitualMindMutilation.rulePack.rulesStrings>
+		<li>r_ritualName-&gt;[ritNoun] [keyDeity]</li>
+		<li>r_ritualName-&gt;[ritNoun] [chosenTheme]</li>
+		<li>r_ritualName-&gt;[ritNoun] [memeConcept]</li>
+		<li>r_ritualName-&gt;[memeAdjective] [ritNoun]</li>
+		<li>ritNoun-&gt;ruh sakatlama</li>
+		<li>ritNoun-&gt;can yarılması</li>
+		<li>ritNoun-&gt;can parçalanması</li>
+		<li>ritNoun-&gt;kopuş</li>
+		<li>ritNoun-&gt;zihin yırtılması</li>
+		<li>ritNoun-&gt;bilinç parçalanması</li>
+		<li>ritNoun-&gt;can sakatlama</li>
+		<li>ritNoun-&gt;zihin kesimi</li>
+		<li>ritNoun-&gt;ruh yarılması</li>
+		<li>ritNoun-&gt;can yırtılması</li>
+		<li>ritNoun-&gt;susturma</li>
+		<li>ritNoun-&gt;sakinleştirme</li>
+		<li>ritNoun-&gt;bastırma</li>
+	</NamerRitualMindMutilation.rulePack.rulesStrings>
+</LanguageData>

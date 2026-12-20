@@ -5177,7 +5177,7 @@ namespace TorannMagic
                     if (this.spell_Heal && !this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Paladin) && !healAttempted)
                     {
                         MagicPower magicPower = legacyPowers.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Heal);
-                        if (magicPower.autocast)
+                        if (magicPower != null && magicPower.autocast)
                         {
                             PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == TorannMagicDefOf.TM_Heal);
                             healAttempted = true;
@@ -6737,7 +6737,9 @@ namespace TorannMagic
             }
             if (this.summonedHeaters.Count > 0)
             {
-                _maxMPUpkeep += (this.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost);
+                var upkeep = SustainedUpkeep(TorannMagicDefOf.TM_Heater, applyOriginalBody);
+                _maxMPUpkeep += this.summonedHeaters.Count * upkeep.Energy;
+                _mpRegenRateUpkeep += this.summonedHeaters.Count * upkeep.Regen;
             }
             if (this.summonedAetherBreezes != null && this.summonedAetherBreezes.Count > 0 && TorannMagicDefOf.TM_AetherBreeze != null)
             {

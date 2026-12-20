@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableAetherFlow>Mana Akımları, Eter Mühendisliği ve Kristaller güncellemesini etkinleştir (Eter Akışı)</TM_EnableAetherFlow>
+  <TM_EnableAetherFlowDesc>Mana Akımları ve Eter Mühendisliği güncellemesinin ana anahtarı. Bunu kapatmak gezegensel ley hatlarını, yerel 1:1 mana ve miazma akımlarını, heykel mana yayımını, eter duvarlarını, pompalarını, borularını, haznelerini, kristalleştiricilerini, Mana Potasını ve havan mermilerini tamamen devre dışı bırakır ve araştırma ile inşa/üretim menülerini gizler.</TM_EnableAetherFlowDesc>
+  <TM_HardcoreAetherConservation>Fiziksel 1:1 Hücre Mana Tüketimi (büyücüler yenilenirken ortam oda manasını tüketir)</TM_HardcoreAetherConservation>
+  <TM_HardcoreAetherConservationDesc>Bağımsız mana fiziği anahtarı (YZ Zor Modundan bağımsız). Kapalıyken (varsayılan), oda eter yoğunluğu mana yenilenmesini tüketilmeden pürüzsüzce ölçekler. Açıkken, mana yenilemek; açık hava, Arkana Kanalları, Eter Izgaraları, Hazneler veya büyülü heykellerle yenilenmedikçe odadaki eteri fiziksel olarak %0 vakuma kadar tüketir.</TM_HardcoreAetherConservationDesc>
+  <TM_AetherViscosity>Yerel Eter viskozitesi (ağdalı direnç):</TM_AetherViscosity>
+  <TM_AetherViscosityDesc>Ortam mana akımlarının ne kadar yoğun ve ağdalı hissedildiğini kontrol eder. Yüksek viskozite mananın daha yavaş hareket etmesini ve odalar ile girdaplarda daha uzun kalmasını sağlar.</TM_AetherViscosityDesc>
+  <TM_AetherManaTooltipLine>Yerel Eter yoğunluğu: %{0} (×{1} mana yenilenmesi)</TM_AetherManaTooltipLine>
+  <TM_AetherStructureInspect>Yerel Eter akışı: %{0} (×{1} arkana verimliliği)</TM_AetherStructureInspect>
+  <TM_ToggleLocalManaFlowTooltip>Mana Akışı ve Eter Safsızlığı katmanını aç/kapat.
+
+Canlı 1:1 viskoz mana yoğunluğunu, hareketli akımları, çözünmüş miazmaları ve arkana kanal/duvar yalıtımını gösterir.</TM_ToggleLocalManaFlowTooltip>
+  <TM_ToggleWorldManaFlowTooltip>Gezegensel Ley Hatları ve Eter Cepheleri katmanını aç/kapat.
+
+Gezegensel Ley Hattı nehirlerini, Yakınsama düğümlerini ve hareketli Mana Dalgası, Drenaj ve Fırtına cephelerini gösterir (bir Eter Usturlabı etkinse 72 saatlik tahminle).</TM_ToggleWorldManaFlowTooltip>
+  <TM_AetherDir_Calm>durgun</TM_AetherDir_Calm>
+  <TM_AetherDir_N>K</TM_AetherDir_N>
+  <TM_AetherDir_NE>KD</TM_AetherDir_NE>
+  <TM_AetherDir_E>D</TM_AetherDir_E>
+  <TM_AetherDir_SE>GD</TM_AetherDir_SE>
+  <TM_AetherDir_S>G</TM_AetherDir_S>
+  <TM_AetherDir_SW>GB</TM_AetherDir_SW>
+  <TM_AetherDir_W>B</TM_AetherDir_W>
+  <TM_AetherDir_NW>KB</TM_AetherDir_NW>
+  <TM_AetherOverlay_Header>Eter Akımları · {0} (Ortam %{1})</TM_AetherOverlay_Header>
+  <TM_AetherTile_Confluence>Ley Hattı Yakınsaması</TM_AetherTile_Confluence>
+  <TM_AetherTile_DeadZone>Eter Dinginliği</TM_AetherTile_DeadZone>
+  <TM_AetherTile_Standard>Ley Hattı Akışı</TM_AetherTile_Standard>
+  <TM_AetherSubMode_Flow>Akış ve Yoğunluk</TM_AetherSubMode_Flow>
+  <TM_AetherSubMode_Impurities>Safsızlıklar</TM_AetherSubMode_Impurities>
+  <TM_AetherSubMode_Ducts>Kanallar ve Duvarlar</TM_AetherSubMode_Ducts>
+  <TM_AetherLegend_Vacuum>%0 Vakum</TM_AetherLegend_Vacuum>
+  <TM_AetherLegend_Normal>%100 Taban</TM_AetherLegend_Normal>
+  <TM_AetherLegend_Surge>%220+ Dalga</TM_AetherLegend_Surge>
+  <TM_AetherCursor_SealedBarrier>Eter Kalkanlı Bariyer (%0 geçirgenlik)</TM_AetherCursor_SealedBarrier>
+  <TM_AetherCursor_Vacuum>Eter: %{0} (Büyü Karşıtı Vakum)</TM_AetherCursor_Vacuum>
+  <TM_AetherCursor_DensityFlow>Eter: %{0} · Sürüklenme {1} k/sn ({2})</TM_AetherCursor_DensityFlow>
+  <TM_AetherCursor_Impurity>Safsızlık: {0} (%{1})</TM_AetherCursor_Impurity>
+  <TM_AetherCursor_DuctActive>Arkana Kanalı (süper iletken kanal)</TM_AetherCursor_DuctActive>
+  <TM_AetherCursor_FilterGrate>Eter Filtre Izgarası (zararlı miazmaları engeller)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Eter Filtre Zarı (%90 saf mana, tüm safsızlıkları engeller)</TM_AetherCursor_FilterWall>
+  <TM_AetherWorld_Title>Gezegensel Ley Hatları ve Eter Cepheleri</TM_AetherWorld_Title>
+  <TM_AetherWorld_TileReadout>Ortam Eteri: %{0} · Sürüklenme: {1} · Cephe: {2}</TM_AetherWorld_TileReadout>
+  <TM_AetherWorld_LeylineStatus>Topografya: {0} (Ley hattı rezonansı %{1})</TM_AetherWorld_LeylineStatus>
+  <TM_AetherWorld_HoverHint>Ley hattı gücünü ve Eter Cephelerini incelemek için herhangi bir gezegen karesinin üzerine gel veya seç.</TM_AetherWorld_HoverHint>
+  <TM_AetherWorld_ForecastSlider>Tahmin: +{0} sa ileri ({1} aracılığıyla)</TM_AetherWorld_ForecastSlider>
+  <TM_AetherFront_Calm>Sakin Akış</TM_AetherFront_Calm>
+  <TM_AetherFront_Surge>Mana Dalgası Sırtı</TM_AetherFront_Surge>
+  <TM_AetherFront_Drain>Mana Drenaj Çukuru</TM_AetherFront_Drain>
+  <TM_AetherFront_Storm>Arkana Kasırgası</TM_AetherFront_Storm>
+  <TM_AetherFront_Plume>Miazma Sütunu</TM_AetherFront_Plume>
+  <TM_AetherAstrolabeEarlyWarning>{0} tahmini: yaklaşan bir {1} cephesi ~24 saat içinde kolonine ulaşacak!</TM_AetherAstrolabeEarlyWarning>
+  <TM_AetherSculptureInspectPure>Eter rezonansı: +%{0}/sn ortam mana yayımı</TM_AetherSculptureInspectPure>
+  <TM_AetherSculptureInspectWithGrace>Eter rezonansı: +%{0}/sn ortam mana ve +%{1}/sn arındırıcı Anima Lütfu</TM_AetherSculptureInspectWithGrace>
+  <TM_AetherGrate_ToggleOpen>Eter Vanası Açık</TM_AetherGrate_ToggleOpen>
+  <TM_AetherGrate_ToggleOpenDesc>Eter Filtre Izgarasını aç veya mühürle. Mühürlendiğinde, tıpkı yalıtılmış bir büyü karşıtı duvar gibi mana ve miazma akımlarının %100'ünü engeller.</TM_AetherGrate_ToggleOpenDesc>
+  <TM_AetherGrate_ToggleFilter>Zararlı Miazmaları Arındır</TM_AetherGrate_ToggleFilter>
+  <TM_AetherGrate_ToggleFilterDesc>Etkinleştirildiğinde kristalin korumalar Nekrotik Miazma, Vahşi Eter ve Hiçlik Sisini engellerken Saf mana ve Anima Lütfunun mabedine akmasına izin verir.</TM_AetherGrate_ToggleFilterDesc>
+  <TM_AetherGrate_StatusOpen>Vana: Açık</TM_AetherGrate_StatusOpen>
+  <TM_AetherGrate_StatusClosed>Vana: Mühürlü (%0)</TM_AetherGrate_StatusClosed>
+  <TM_AetherGrate_FilterOn>Miazma Filtresi: Etkin</TM_AetherGrate_FilterOn>
+  <TM_AetherGrate_FilterOff>Miazma Filtresi: Baypas</TM_AetherGrate_FilterOff>
+  <TM_AetherPump_ModePressurize>Mod: İleri Basınçlandır</TM_AetherPump_ModePressurize>
+  <TM_AetherPump_ModeVacuum>Mod: Büyü Karşıtı Vakum</TM_AetherPump_ModeVacuum>
+  <TM_AetherPump_ModeDesc>İleri Basınçlandır (bir mabede veya Arkana Kanalına %245'e kadar yoğun mana pompalama) ile Büyü Karşıtı Vakum (pompanın arkasındaki tüm manayı %0 sessizliğe kadar tahliye etme) arasında geçiş yap.</TM_AetherPump_ModeDesc>
+  <TM_AetherPump_Inspect>{0} · Giriş: %{1} -&gt; Çıkış: %{2}</TM_AetherPump_Inspect>
+  <TM_AetherReservoir_ModeBuffer>Mod: Otomatik Tampon</TM_AetherReservoir_ModeBuffer>
+  <TM_AetherReservoir_ModeSiphon>Mod: Çek ve Yakala</TM_AetherReservoir_ModeSiphon>
+  <TM_AetherReservoir_ModeVent>Mod: Tahliye ve Sal</TM_AetherReservoir_ModeVent>
+  <TM_AetherReservoir_ModeDesc>Hazne modunu değiştir:
+• Otomatik Tampon: Dalgalar (&gt;%130) sırasında fazla manayı depolar ve Drenajlar (&lt;%88) sırasında serbest bırakır.
+• Çek ve Yakala: ortam manasını aktif olarak çeker ve çözünmüş miazmaları yakalar.
+• Tahliye ve Sal: çevredeki kareleri depolanmış mana ve yakalanmış miazmayla doldurur.</TM_AetherReservoir_ModeDesc>
+  <TM_AetherReservoir_Inspect>Depolanan Eter: {0} / {1} (%{2}) · {3}</TM_AetherReservoir_Inspect>
+  <TM_AetherReservoir_ImpurityInspect>Yakalanan öz: {0} ({1} br)</TM_AetherReservoir_ImpurityInspect>
+  <TM_AetherAstrolabe_Inspect>Ortam Eteri: %{0} · +24 sa: %{1} ({2}) · +48 sa: %{3} ({4})</TM_AetherAstrolabe_Inspect>
+  <TM_AetherFilter_Any>Herhangi (mana ve miazmalar)</TM_AetherFilter_Any>
+  <TM_AetherFilter_PureMana>Yalnızca saf mana</TM_AetherFilter_PureMana>
+  <TM_AetherFilter_AllImpurities>Tüm safsızlıklar (hava temizleme)</TM_AetherFilter_AllImpurities>
+  <TM_AetherFilter_Necrotic>Nekrotik Miazma</TM_AetherFilter_Necrotic>
+  <TM_AetherFilter_Wild>Vahşi Eter</TM_AetherFilter_Wild>
+  <TM_AetherFilter_Anima>Anima Lütfu</TM_AetherFilter_Anima>
+  <TM_AetherFilter_Void>Hiçlik Sisi</TM_AetherFilter_Void>
+  <TM_AetherFluid_PureMana>Saf Mana</TM_AetherFluid_PureMana>
+  <TM_AetherPump_FilterBtn>Giriş: {0}</TM_AetherPump_FilterBtn>
+  <TM_AetherPump_FilterDesc>Bu pompanın çevre havadan hangi mana veya miazma bileşenini çekip bağlı Eter Borularına basacağını seç.</TM_AetherPump_FilterDesc>
+  <TM_AetherPump_PipedInspect>Giriş: {0} · Akış: {1}/sn ({2} boru düğümü)</TM_AetherPump_PipedInspect>
+  <TM_AetherPump_FilterLine>Seçili bileşen: {0}</TM_AetherPump_FilterLine>
+  <TM_AetherOutlet_Closed>Vana kapalı</TM_AetherOutlet_Closed>
+  <TM_AetherOutlet_Active>Vana açık · Boşaltılıyor: {0} ({1}/sn)</TM_AetherOutlet_Active>
+  <TM_AetherOutlet_IdleConnected>Vana açık · Boruya bağlı (boşta)</TM_AetherOutlet_IdleConnected>
+  <TM_AetherOutlet_NoPipe>Bir Eter Borusuna bağlı değil</TM_AetherOutlet_NoPipe>
+  <TM_AetherReservoir_FilterDesc>Bu haznenin bağlı Eter Borularından hangi mana veya miazma bileşenini kabul edeceğini kısıtla.</TM_AetherReservoir_FilterDesc>
+  <TM_AetherReservoir_PurgeBtn>Tankı boşalt</TM_AetherReservoir_PurgeBtn>
+  <TM_AetherReservoir_PurgeDesc>Haznenin farklı bir mana veya miazma bileşenini kabul edebilmesi için depolanmış sıvıyı boşalt.</TM_AetherReservoir_PurgeDesc>
+  <TM_AetherCrystallizer_FilterBtn>Filtre: {0}</TM_AetherCrystallizer_FilterBtn>
+  <TM_AetherCrystallizer_FilterDesc>Bu kristalleştiricinin hangi gelen mana veya miazma bileşenini katı kristallere yoğunlaştıracağını seç.</TM_AetherCrystallizer_FilterDesc>
+  <TM_AetherCrystallizer_PurgeBtn>Hazneyi sıfırla</TM_AetherCrystallizer_PurgeBtn>
+  <TM_AetherCrystallizer_PurgeDesc>Başka bir sıvı türünün girebilmesi için kısmi yoğunlaştırma partisini temizle.</TM_AetherCrystallizer_PurgeDesc>
+  <TM_AetherCrystallizer_InspectEmpty>Borudan sıvı bekleniyor · Filtre: {0}</TM_AetherCrystallizer_InspectEmpty>
+  <TM_AetherCrystallizer_InspectProgress>{0} yoğunlaştırılıyor: %{1} ({2}/{3}) · Filtre: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>{0} kristali oluşuyor: %{1} ({2} sa kaldı) · Filtre: {3}</TM_AetherCrystallizer_InspectForming>
+  <TM_CrucibleFuel_Pure>Saf Kristal (+%300 hız)</TM_CrucibleFuel_Pure>
+  <TM_CrucibleFuel_Anima>Anima Kristali (+%180 ve konfor)</TM_CrucibleFuel_Anima>
+  <TM_CrucibleFuel_Wild>Vahşi Kristal (+%400 hız aşırtma)</TM_CrucibleFuel_Wild>
+  <TM_CrucibleFuel_Necrotic>Nekrotik Kristal (+%350 ve Ölümsüz)</TM_CrucibleFuel_Necrotic>
+  <TM_CrucibleFuel_Void>Hiçlik Kristali (+%300 ve çemberler)</TM_CrucibleFuel_Void>
+  <TM_ManaCrucible_FuelBtn>Yakıt: {0}</TM_ManaCrucible_FuelBtn>
+  <TM_ManaCrucible_FuelDesc>Kolonistlerin bu Mana Potasına hangi kristal türünü yükleyeceğini seç. Yakıtı değiştirmek eşleşmeyen tüm bütün kristalleri güvenle dışarı çıkarır.</TM_ManaCrucible_FuelDesc>
+  <TM_ManaCrucible_InspectIdle>Kristal yakıtı bitti · Seçili: {0}</TM_ManaCrucible_InspectIdle>
+  <TM_ManaCrucible_InspectActive>Etkin: {0} · Çalışma hızı: +%{1} · Kalan: {2} g</TM_ManaCrucible_InspectActive>
+  <TM_CombatCooldown>Savaş yeteneği bekleme süresi çarpanı:</TM_CombatCooldown>
+  <TM_CombatCooldownDesc>Stratejik ritüelleri, zanaatı, küresel yolculuğu veya açılır kapanır duruşları değiştirmeden tüm etkin savaş büyülerinin ve dövüş manevralarının bekleme sürelerini ölçekler (ve düşman YZ savaş kullanım temposunu eşitler). Varsayılan: %50.</TM_CombatCooldownDesc>
+  <TM_AetherMutedCannotCast>Bozucu Eter Rezonansı tarafından susturuldu — büyü örülemiyor!</TM_AetherMutedCannotCast>
+  <TM_AetherVacuumBlocksHeavySpell>Yerel Eter tükendi (%{0}) — ağır büyüler yapmak için taze mana akımına geç</TM_AetherVacuumBlocksHeavySpell>
+  <TM_Mote_AetherStarved>Eter cebi tükendi (%{0})!</TM_Mote_AetherStarved>
+  <TM_Mote_AetherSilenced>Eterle Susturuldu!</TM_Mote_AetherSilenced>
+  <TM_AetherBelt_GizmoTitle>Eter Kemeri</TM_AetherBelt_GizmoTitle>
+  <TM_AetherBelt_GizmoDesc>Etkin kristal modülü: {0} ({1} yük kaldı).
+
+Başka bir Mana/Miazma Kristalini değiştirmek veya yüklemek için tıkla (Saf = 110 Can atış bariyeri, Vahşi = silah hız aşırtması ve cep patlaması, Nekrotik/Hiçlik = vuruşta Engizisyoncu mana yakma ve büyü susturma, Anima = saha biyo-yenileyicisi).
+
+Yalnızca yeteneksiz savaşçılar tarafından kullanılabilir (büyü/kudret sınıfı yok).</TM_AetherBelt_GizmoDesc>
+  <TM_AetherBelt_LoadModeOption>Kristal modunu yükle: {0}</TM_AetherBelt_LoadModeOption>
+  <TM_AetherBelt_BlockedGifted>Aura girişimi (yalnızca yeteneksiz piyonlar)</TM_AetherBelt_BlockedGifted>
+  <TM_AetherBelt_Inspect>Modül: {0} · Kristal yükü: {1} · Bariyer: %{2}</TM_AetherBelt_Inspect>
+  <TM_AetherSuppressor_InspectOffline>Büyü karşıtı kubbe çevrimdışı (güçsüz)</TM_AetherSuppressor_InspectOffline>
+  <TM_AetherSuppressor_InspectActive>Büyü karşıtı vakum kubbesi etkin ({0}m) · Adım başına {1} eter çekiliyor</TM_AetherSuppressor_InspectActive>
+  <TM_AetherTurret_Inspect>Işın beslemesi: {0} · Basınçlı tampon: {1} / {2}</TM_AetherTurret_Inspect>
+  <TM_AutoShowAetherOnBuild>Eter yapıları inşa ederken Mana Akışı katmanını otomatik göster</TM_AutoShowAetherOnBuild>
+  <TM_AutoShowAetherOnBuildDesc>Eter duvarları, boruları ve yapıları yerleştirirken Mana Akışını otomatik olarak önizler. İnşaat sırasında sağ alt Mana Akışı simgesini, katman kısayolunu veya sağ üst gösterge kartındaki [Akışı Gizle] düğmesini kullanarak katmanı yine açıp kapatabilirsin.</TM_AutoShowAetherOnBuildDesc>
+  <TM_AetherBuild_HideFlow>Akışı Gizle</TM_AetherBuild_HideFlow>
+  <TM_AetherBuild_ShowFlow>Mana Akışını Göster</TM_AetherBuild_ShowFlow>
+  <TM_AetherColorblindPalette>Renk körü dostu Eter Akışı paleti ve tehlike desenleri</TM_AetherColorblindPalette>
+  <TM_AetherColorblindPaletteDesc>Hem Gezegensel hem de Yerel Mana Akışı katmanlarını yüksek kontrastlı Cividis / Okabe-Ito renk körü dostu skalasına (Koyu Lacivert -&gt; Gök Mavisi -&gt; Fildişi Sarısı) geçirir ve zararlı miazmalar için kesikli akım nabızları ile çapraz/diyagonal gölgelendirici desenleri ekler.</TM_AetherColorblindPaletteDesc>
+  <TM_AetherBtn_CB>CB</TM_AetherBtn_CB>
+  <TM_AetherNature_Beneficial>Faydalı</TM_AetherNature_Beneficial>
+  <TM_AetherNature_Volatile>Değişken</TM_AetherNature_Volatile>
+  <TM_AetherNature_Harmful>Zararlı · Filtrelenebilir</TM_AetherNature_Harmful>
+  <TM_AetherBadge_Storm>Kasırga</TM_AetherBadge_Storm>
+  <TM_AetherBadge_Surge>Dalga</TM_AetherBadge_Surge>
+  <TM_AetherBadge_Drain>Drenaj</TM_AetherBadge_Drain>
+  <TM_AetherWorld_MarkerTooltip>{0} — Geçici hareketli Eter cephesi (ley hatları boyunca sürüklenir, ~{1} içinde dağılır).</TM_AetherWorld_MarkerTooltip>
+  <TM_AetherFront_MovingTag>geçici</TM_AetherFront_MovingTag>
+  <TM_AetherWorld_EssenceReadout>Öz: {0} (%{1}) — {2}</TM_AetherWorld_EssenceReadout>
+  <TM_AetherWorld_PureEssence>Öz: Saf Mana (Temiz)</TM_AetherWorld_PureEssence>
+  <TM_AetherAuto_Btn>Otomasyon</TM_AetherAuto_Btn>
+  <TM_AetherAuto_Title>{0} — Otomasyon Eşikleri</TM_AetherAuto_Title>
+  <TM_AetherAuto_CopyDesc>Bu Eter cihazının eşik ve otomasyon ayarlarını kopyala.</TM_AetherAuto_CopyDesc>
+  <TM_AetherAuto_PasteDesc>Kopyalanan eşik ve otomasyon ayarlarını bu Eter cihazına yapıştır.</TM_AetherAuto_PasteDesc>
+  <TM_AetherAuto_SafePresetsBtn>Güvenli Ön Ayarlar (%200 / %20)</TM_AetherAuto_SafePresetsBtn>
+  <TM_AetherAuto_DisableAllBtn>Tüm Sınırları Kapat</TM_AetherAuto_DisableAllBtn>
+  <TM_AetherAuto_BadgeStandby>BEKLEME / DURAKLATILDI</TM_AetherAuto_BadgeStandby>
+  <TM_AetherAuto_BadgeActive>ETKİN</TM_AetherAuto_BadgeActive>
+  <TM_AetherAuto_SensorLine>Yerel sensör — Yoğunluk: %{0} · Safsızlıklar: %{1}</TM_AetherAuto_SensorLine>
+  <TM_AetherPump_AutoDesc>Safsızlık temizleme (%10 bekleme gücü), en düşük giriş mana rezervi ve en yüksek çıkış yoğunluğu için başlat/durdur eşiklerini yapılandır.</TM_AetherPump_AutoDesc>
+  <TM_AetherPump_StandbyImpurity>Bekleme (%10 güç): safsızlıklar %{0} &lt; tetikleyici %{1}</TM_AetherPump_StandbyImpurity>
+  <TM_AetherPump_StandbyReserve>Bekleme (%10 güç): %{0} giriş mana rezervi korunuyor</TM_AetherPump_StandbyReserve>
+  <TM_AetherPump_StandbyMaxOutput>Bekleme (%10 güç): çıkış %{0} basınç sınırına ulaştı</TM_AetherPump_StandbyMaxOutput>
+  <TM_AetherPump_StandbyDownstream>Bekleme (%10 güç): alt akış ağı dolu veya sınırda</TM_AetherPump_StandbyDownstream>
+  <TM_AetherPump_AutoImpToggle>Akıllı safsızlık temizleyici sensörü (%10 bekleme vatı)</TM_AetherPump_AutoImpToggle>
+  <TM_AetherPump_AutoImpToggleTip>Oda safsızlıkları tetikleme eşiğine ulaştığında pompayı otomatik olarak açar ve temizlendiğinde %10 sensör gücüne düşürür.</TM_AetherPump_AutoImpToggleTip>
+  <TM_AetherPump_ImpStartSlider>Safsızlıklar şu seviyeye ulaşınca temizlemeye başla: &gt;= %{0}</TM_AetherPump_ImpStartSlider>
+  <TM_AetherPump_ImpStopSlider>Şu seviyenin altına inince %10 güç beklemeye geç: &lt;= %{0}</TM_AetherPump_ImpStopSlider>
+  <TM_AetherPump_IntakeReserveOff>Girişte en düşük saf mana rezervi: Kapalı (%0)</TM_AetherPump_IntakeReserveOff>
+  <TM_AetherPump_IntakeReserveSlider>Oda saf manasını şunun altına düşürme: %{0} (%{1} seviyesinde sürer)</TM_AetherPump_IntakeReserveSlider>
+  <TM_AetherPump_OutCapToggle>Çıkışta en yüksek saf mana yoğunluğunu sınırla</TM_AetherPump_OutCapToggle>
+  <TM_AetherPump_OutCapToggleTip>Arkana Aşırı Yüküne (%215) yol açmadan önce hedef odayı basınçlandırmayı durdurur.</TM_AetherPump_OutCapToggleTip>
+  <TM_AetherPump_OutCapSlider>Şunun üstünde çıkışı pompalamayı durdur: %{0} (&lt;= %{1} seviyesinde sürer)</TM_AetherPump_OutCapSlider>
+  <TM_AetherOutlet_AutoDesc>Bu Pompa Çıkışı için en yüksek oda mana basıncı ve safsızlık derişimi sınırlarını yapılandır.</TM_AetherOutlet_AutoDesc>
+  <TM_AetherOutlet_PausedDensity>Basınç kesicisi devrede: oda &gt;= %{0} (&lt;= %{1} seviyesinde sürer)</TM_AetherOutlet_PausedDensity>
+  <TM_AetherOutlet_PausedImpurity>Safsızlık kesicisi devrede: oda &gt;= %{0} (&lt;= %{1} seviyesinde sürer)</TM_AetherOutlet_PausedImpurity>
+  <TM_AetherOutlet_RhoCapToggle>Oda saf mana yoğunluğunu sınırla (Arkana Aşırı Yükünü önler)</TM_AetherOutlet_RhoCapToggle>
+  <TM_AetherOutlet_RhoCapToggleTip>Oda hedef yoğunluğa ulaştığında saf mana boşaltımını otomatik olarak kısar.</TM_AetherOutlet_RhoCapToggleTip>
+  <TM_AetherOutlet_RhoCapSlider>Maks. oda mana yoğunluğu: %{0} (&lt;= %{1} seviyesinde sürer)</TM_AetherOutlet_RhoCapSlider>
+  <TM_AetherOutlet_ImpCapToggle>Boşaltılan safsızlık derişimini sınırla</TM_AetherOutlet_ImpCapToggle>
+  <TM_AetherOutlet_ImpCapToggleTip>Açık hava egzoz bacaları için kapalı bırak; kapalı odalarda sabit bir derişim korumak için etkinleştir.</TM_AetherOutlet_ImpCapToggleTip>
+  <TM_AetherOutlet_ImpCapSlider>Maks. oda safsızlık derişimi: %{0} (&lt;= %{1} seviyesinde sürer)</TM_AetherOutlet_ImpCapSlider>
+  <TM_ManaCrucible_EcoBtn>Eko: etkin zanaat</TM_ManaCrucible_EcoBtn>
+  <TM_ManaCrucible_EcoToggle>Eko modu: kristali yalnızca kolonistler yakında çalışırken yak</TM_ManaCrucible_EcoToggle>
+  <TM_ManaCrucible_EcoDesc>Yarıçap içindeki herhangi bir bağlı tezgâhta etkin çalışan bir zanaatkâr olmadığında kristal yakıt tüketimini ve miazma egzozunu otomatik olarak duraklatır.</TM_ManaCrucible_EcoDesc>
+  <TM_ManaCrucible_AutoDesc>Atölye miazma birikimi, toplam mana yoğunluğu ve etkin zanaatkâr eko modu için otomatik duraklatma sınırlarını yapılandır.</TM_ManaCrucible_AutoDesc>
+  <TM_ManaCrucible_PausedImpurity>Oto-duraklatıldı (miazma &gt;= %{0}, &lt;= %{1} seviyesinde sürer) · Yakıt: {2} g</TM_ManaCrucible_PausedImpurity>
+  <TM_ManaCrucible_PausedDensity>Oto-duraklatıldı (yoğunluk &gt;= %{0}, &lt;= %{1} seviyesinde sürer) · Yakıt: {2} g</TM_ManaCrucible_PausedDensity>
+  <TM_ManaCrucible_WaitingCrafter>Eko bekleme ({0}, +%{1} hazır) · Korunan yakıt: {2} g</TM_ManaCrucible_WaitingCrafter>
+  <TM_ManaCrucible_ImpCutoffToggle>Zararlı atölye miazma aşırı yükünden önce oto-duraklat</TM_ManaCrucible_ImpCutoffToggle>
+  <TM_ManaCrucible_ImpCutoffToggleTip>Vahşi Eter, Nekrotik Miazma veya Hiçlik Sisi sınıra ulaştığında kristal tüketimini ve egzozu dondurur; pompalar %5 havalandırınca devam eder.</TM_ManaCrucible_ImpCutoffToggleTip>
+  <TM_ManaCrucible_ImpCutoffSlider>Miazmada yanmayı duraklat: &gt;= %{0} (&lt;= %{1} seviyesinde sürer)</TM_ManaCrucible_ImpCutoffSlider>
+  <TM_ManaCrucible_RhoCutoffToggle>Oda mana yoğunluğu aşırı yükünden önce oto-duraklat</TM_ManaCrucible_RhoCutoffToggle>
+  <TM_ManaCrucible_RhoCutoffToggleTip>Ortam oda yoğunluğu %215'i (Arkana Aşırı Yükü) aşmadan önce kristal tüketimini dondurur.</TM_ManaCrucible_RhoCutoffToggleTip>
+  <TM_ManaCrucible_RhoCutoffSlider>Yoğunlukta yanmayı duraklat: &gt;= %{0} (&lt;= %{1} seviyesinde sürer)</TM_ManaCrucible_RhoCutoffSlider>
+  <TM_AmbientHd_LabelFormat>Eter Akışı: {0}</TM_AmbientHd_LabelFormat>
+  <TM_AmbientHd_StateVacuum>Eter Vakumu</TM_AmbientHd_StateVacuum>
+  <TM_AmbientHd_StateThin>İnce Mana</TM_AmbientHd_StateThin>
+  <TM_AmbientHd_StateDense>Yoğun Mana</TM_AmbientHd_StateDense>
+  <TM_AmbientHd_StatePure>Saf Mana</TM_AmbientHd_StatePure>
+  <TM_AmbientHd_ShortOverload>Aşırı Yük!</TM_AmbientHd_ShortOverload>
+  <TM_AmbientHd_ShortRegen>MN {0}</TM_AmbientHd_ShortRegen>
+  <TM_AmbientHd_ShortPower>Güç +%{0}</TM_AmbientHd_ShortPower>
+  <TM_AmbientHd_ShortUndeadMend>Onarım</TM_AmbientHd_ShortUndeadMend>
+  <TM_AmbientHd_ShortHeal>Şifa +%{0}</TM_AmbientHd_ShortHeal>
+  <TM_AmbientHd_ShortWork>İş {0}</TM_AmbientHd_ShortWork>
+  <TM_AmbientHd_ShortStress>Stres {0}</TM_AmbientHd_ShortStress>
+  <TM_AmbientHd_ShortProtected>Kalkanlı</TM_AmbientHd_ShortProtected>
+  <TM_AmbientHd_TipCellHeader>Yerel hücre manası: %{0} · Akış: {1} k/sn ({2})</TM_AmbientHd_TipCellHeader>
+  <TM_AmbientHd_TipEssencesHeader>Çözünmüş mana özleri:</TM_AmbientHd_TipEssencesHeader>
+  <TM_AmbientHd_TipPureOnly>Çözünmüş özler: Saf Mana (safsızlık yok)</TM_AmbientHd_TipPureOnly>
+  <TM_AmbientHd_TipEffectsHeader>Bu piyon üzerindeki mevcut etki:</TM_AmbientHd_TipEffectsHeader>
+  <TM_AmbientHd_EffManaRegen>Mana yenilenmesi: x{0} ({1}%{2})</TM_AmbientHd_EffManaRegen>
+  <TM_AmbientHd_EffSpellPower>Büyü gücü: +%{0}</TM_AmbientHd_EffSpellPower>
+  <TM_AmbientHd_EffCastCostWarmup>Büyü mana bedeli: {0} · Kullanım süresi: {1}</TM_AmbientHd_EffCastCostWarmup>
+  <TM_AmbientHd_EffUndeadHeal>Nekrotik yara onarımı: +{0} Can / 3 sn</TM_AmbientHd_EffUndeadHeal>
+  <TM_AmbientHd_EffWorkSpeed>Genel çalışma hızı: {0}</TM_AmbientHd_EffWorkSpeed>
+  <TM_AmbientHd_EffAnimaHealing>Doğal iyileşme: +%{0} · Bağışıklık kazanımı: +%{1}</TM_AmbientHd_EffAnimaHealing>
+  <TM_AmbientHd_EffMentalBreak>Zihinsel çöküntü eşiği: {0}</TM_AmbientHd_EffMentalBreak>
+  <TM_AmbientHd_EffVacuumClarity>Büyü karşıtı vakum (&lt;%20): Büyü Karşıtı Berraklık verir</TM_AmbientHd_EffVacuumClarity>
+  <TM_AmbientHd_EffAllergyRelief>Büyü karşıtı sığınak (&lt;%18): Mana Alerjisini yatıştırır</TM_AmbientHd_EffAllergyRelief>
+  <TM_AmbientHd_EffNeutral>Dengeli ortam basıncı (etkin yük veya ceza yok)</TM_AmbientHd_EffNeutral>
+  <TM_AmbientHd_ProtBelt>Anima Kemeri</TM_AmbientHd_ProtBelt>
+  <TM_AmbientHd_ProtClarity>Büyü Karşıtı Berraklık</TM_AmbientHd_ProtClarity>
+  <TM_AmbientHd_ProtRunes>Rünler (-%{0} aşırı yük)</TM_AmbientHd_ProtRunes>
+  <TM_AmbientHd_ProtLine>Etkin koruma: {0}</TM_AmbientHd_ProtLine>
+  <TM_AmbientHd_TipSafetyLimits>Aşırı yük eşikleri — Yoğunluk: &gt;%{0} · Vahşi Eter: &gt;%25</TM_AmbientHd_TipSafetyLimits>
+  <TM_AmbientHd_StatPartLabel>Ortam Eter Akışı</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Mana dağılımı (düşük mana &lt;%50): taban yenilenmenin -%{0}'i</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Hiçlik bulaşması: mana soğurmak Eter Sessizliği verir!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Ortam Eter sifonu (%{0} mana): hareket bakımının %{1}'ini karşılar (%125+ sürekli faaliyeti sürdürür)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Kristalleri hasat et (kayıplı)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Bir koloniste bu kristal çiçeğini elle kırıp hasat etmesini emret. Aşama 2+ (%15+) seviyesine ulaştığında yoğunlaşmış Vahşi ve Safsızlık Mana Kristallerini (Aşama 5'te en fazla 6) kurtarır; depolanan enerjinin ~%{0}'i ve yoğunlaşmamış kalanı çevre havaya geri dağılır.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Depolanan eter: {0} / {1} br ({2} · Aşama {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Dış kabuk: {0} · Çekirdek: Vahşi Eter ({1} br)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Çekirdek: Saf Vahşi Eter ({0} br · safsızlık kabuğu yok)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Hiçlik Sisi ({0} br)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Nekrotik Miazma ({0} br)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Anima Lütfu ({0} br)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Kristalleşiyor (ortam &gt; %200): fazla mana ve safsızlıkları soğuruyor</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Kararlı denge (ortam %50–%200)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Süblimleşiyor (&lt; %50): önce dıştaki istenmeyen safsızlık kabuğunu salıyor</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Süblimleşiyor (&lt; %50): dış Anima kabuğunu salıyor</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Süblimleşiyor (&lt; %50): iç Vahşi Eter çekirdeğini alana geri veriyor</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>Eter çıkışı</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>Eter rezonansı</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>Eter kaynağı</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>Eter özelliği</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} Eter (en fazla %{1}) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>Rezonant arkana malzemeden üretildi. Havayı {2} {3} ile aşılarken güvenli %{1} mabet dengesine kadar pasif olarak {0} Saf Eter (artı ana yön komşu karelere %42 aura) yayar.</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} Saf Eter (en fazla %{1})</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>Rezonant arkana malzemeden üretildi. Kapalı odaları aşırı basınçlandırmadan güvenli %{1} mabet dengesine kadar pasif olarak {0} temiz Saf Eter (artı ana yön komşu karelere %42 aura) yayar.</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>Canlı Anima iletkeni (tüm büyüme aşamalarında etkindir). %175 yerel yoğunluğa kadar sürekli olarak {0} ortam Eteri ve büyücü yenilenmesini +%50 artırıp Nekrotik Miazmayı etkisizleştiren {1} arındırıcı {2} yayar.</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} Saf Eter (en fazla %150) · %72 damar geçirgenliği</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>Kaya içine gömülü doğal kristalin ley cevheri. Kazılmadığı sürece %150 yoğunluğa kadar pasif olarak {0} Saf Eter sızdırır ve ortam mana akımlarını dağ kaya duvarlarından %72 geçirgenlikle iletir.</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} ortam Eter sifonu (koru ölçekli)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>Arkana odununu ve Bilgi ilerleyişini beslemek için çevredeki karelerden (2,2 yarıçap) {0} ortam Eteri çeker. Olgun ağaçlar %65 bakım tüketir; aynı haritadaki birden fazla ağaç, ağaç başına iştahı doğrusal olmayan biçimde artırır ve %25 Eterin altında aç kalan ağaçlar odun vermeden kuruyup ölür.</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>Dengeleyici: &gt;%200 soğurur ({0}) · &lt;%50 salar (en fazla {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>Doğal kristal jeot dengeleyici (300 Eter birimi kapasite). Yoğunluk %200'ü aştığında fazla ortam manasını ve yerel safsızlıkları soğurur; %50'nin altına düştüğünde depolanmış özü havaya geri süblimleştirir (önce zararlı dış kabukları, en son Vahşi Eteri salar).</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>Parazitik mana yutucu (harita Paracyte esnek sınırına sayılır)</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>Arkana paraziti çalı. Haritanın Paracyte esnek sınırını aşan yoğun Paracyte çalıları ve etkin büyücüler, küresel büyücü mana yenilenmesini azaltır.</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (çürürken)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>Çürüyen kalıntılar yerel Eter alanına {0} {1} salarak canlı ölümlüleri üşütür (-%50 büyücü mana yenilenmesi) ve Ölümsüz yaralarını onarır.</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (en fazla %85 çekirdek / {2} çevre)</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>Kendi tabanında %85'e kadar {0} {1} ve bitişik karelere (Eter Engelleyici veya Filtreleme Duvarlarıyla tutulmadıkça %65'e kadar) {2} sızdıran öteki dünyadan bir yarık.</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} Eter · {1} {2} egzoz</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>Boşta (yanarken: {0} Eter · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>Yakındaki tezgâhları hızlandırmak için Mana Kristalleri yakarken Mana Potası odaya çözünmüş öz egzozu salar (artı ana yön komşularına %35):
+• Saf Kristal: +%2,4/sn Eter · +%3,0/sn Vahşi Eter cürufu
+• Anima Kristali: +%3,2/sn Eter · +%2,0/sn Anima Lütfu
+• Vahşi Kristal: +%5,6/sn Eter · +%5,4/sn Vahşi Eter
+• Nekrotik Kristal: +%2,4/sn Eter · +%3,2/sn Nekrotik Miazma
+• Hiçlik Kristali: +%3,2/sn Eter · +%3,0/sn Hiçlik Sisi</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} Saf Eter (en fazla %115) · 5 kare yönlü akım</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} Saf Eter (en fazla %115) · +%0,8/sn {1} · 5 kare akım</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>Ham Majisit veya Bilgi Odunu ile çalışan düşük teknolojili yönlü Eter meşalesi. +%4,0/sn Saf Eter (%115'e kadar) yayarken ve dağ tünelleri ile iletken kapılardan 5 karelik sabit yönlü akım iterken koridorları ısıtır ve aydınlatır.</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} cep dengelemesi (en fazla %100) · 6 kare yönlü esinti</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>Büyücü tarafından sürdürülen arkana dolaşım düğümü. Yakıt veya elektrik olmadan tüneller ya da atölyeler boyunca temiz 6 karelik yönlü bir Eter esintisi sürer ve tükenmiş cepleri (&lt;%100) +%2,4/sn hızında nazikçe dengeler.</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} yeraltı Saf Eteri (en fazla %135) · radyal nabız</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>Dağ Altı çatısının veya yeraltı zeminlerinin altına sabitlenmiş yeraltı jeomantik kuyusu ('Dağın Kalbi'). Derin anakayadan %135 yoğunluğa kadar sürekli +%18/sn temiz Toprak Eteri çeker ve mağara salonları boyunca dışarı doğru radyal dolaşım yayar.</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>Akış rotoru: yakındaki tezgâh hızı +%{0} (en fazla +%35)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>Hareketli Eter akımlarını kullanır: +%35'e kadar tezgâh hızı ve akış aktarımı</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>Güçsüz orta çağ dikey eksenli Eter rotoru. Yerel Eter sürüklenme hızıyla (doğal rüzgârlardan, Akım Meşalelerinden, Eter Esintisi büyülerinden veya Dağın Kalbi nabızlarından) orantılı olarak döner, 4,9 kare içindeki yakın tezgâhları +%35'e kadar hızlandırır ve akış momentumunu ileri aktarır.</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>Sanat/mobilyada: {0}..{1} Eter + {2} {3} · %72 duvar geçirgenliği</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>Sanat/mobilyada: {0}..{1} Saf Eter · %72 duvar geçirgenliği</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>Serbest ham yığınlar kendi başlarına Eter yaymaz. Sanatsal oymalara (CompArt) sahip sanat eserlerine veya kaliteli mobilyalara işlendiğinde bu malzeme sürekli olarak ortam Eteri yayar (taban boyutuna ve kaliteye göre ölçeklenir). Ondan inşa edilen duvarlar ve kapılar ortam Eterinin %72 / %85'ini iletir.</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 Eter br · Pota: +%{0} çalışma hızı ({1} {2} egzoz)</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>Bir Eter Kristalleştiricide 100 boru biriminden yoğunlaştırılır (veya Vahşi Mana Çiçeklerinden hasat edilir). Bir Mana Potasında yakmak, {1} Eter ve {2} {3} salarken +%{0} tezgâh hızı sağlar.</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>Mevcut: %{0} Eter · Sürüklenme {1} k/sn ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>Yükseliyor ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>Düşüyor ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>Sabit →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>12 sa iç barometre: {0} (%{1} -&gt; %{2})</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>Sönük · Akım yönü: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +%0,8/sn Anima Lütfu</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>Eter akımı itiliyor ({0}, {1} kare) · +%4,0/sn Saf Eter (en fazla %115){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>Yön: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>Bu Eter Esintisi düğümünün ortam mana akımlarını ittiği yönü döndür.</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>Eter Esintisini Kaldır</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>Bu çağrılmış Eter Esintisi düğümünü dağıt ve ayrılmış mana bakımını serbest bırak.</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>Eter dolaştırılıyor ({0}, {1} kare) · Sürdüren: {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>Eter dolaştırılıyor ({0}, {1} kare) · +%2,4/sn cep dengelemesi</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>Uykuda: Dağ Altı çatısı veya yeraltı bodrum katı gerekir</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>Toprak ley damarı etkin (%{0} / %135) · +%18/sn yeraltı Saf Eteri ve radyal akış</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>Tamamen Dağ Altı (kalın kaya çatı) altında veya bir yeraltı katında yerleştirilmelidir.</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>Başka bir Dağın Kalbi ley kuyusuna çok yakın (en az {0} kare mesafe gerekir).</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>Rotor durgun (sürüklenme {0} k/sn, %{1} Eter) — hareketli Eter akımı veya akım yönüne yerleştir</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>Rotor dönüyor ({0} k/sn, %{1} devir) · Yakındaki tezgâhlar: +%{2} hız</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Eter tuzağı çevrimdışı (güç yok veya kapalı)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Eter tuzağı devre dışı (ham majisit gerekli)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>Eter tutuluyor: yarıçap {0} · ort. yoğunluk %{1} · rüzgâr sönümleme %{2}</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Kristal: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Çan sönümleyiciye yüklenecek Mana Kristali türünü seçin (en fazla 4 kristal; değiştirince yüklü kristaller çıkarılır). Tür etkinliği değiştirir: Hiçlik 1.35x (+1.0r), Nekrotik 1.15x (+0.5r), Saf 1.00x, Vahşi 0.85x (+0.5r), Anima 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>Kristal bekleniyor (0/4 · hedef: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>Bastırılıyor ({0} {1}/{2} · güç %{3} · yarıçap {4}): toplama {5}/adım</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Yetiştirilebilen arkana çalısı (büyümeye göre ölçeklenir; değerler %100 olgunlukta gösterilir). Nazikçe en fazla {0} ortam eteri (yoğunluk sınırı %{1}) ve {2} arındırıcı {3} yayar.</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Bağlı değil</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Bağla: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Bu Nekromantik Kontrol Dikilitaşını bu haritadaki bir Nekromansere bağla (Nekromanser başına maks. 4). 8,9 kare içinde bir Koloni Kalbine bağlıyken ve Nekrotik Mana Kristalleriyle beslenirken (2 günde 1), güvenli ölümsüz kontrol sınırını +5 yuva artırır.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>Bu haritada büyüsü olan kolonist yok</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Bağlantıyı kaldır</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} bu haritada zaten {1}/{2} kontrol dikilitaşına bağlı.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Bağlı olduğu kişi: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Koloni Kalbi: Bağlı</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Koloni Kalbi: Menzil dışı (8,9 kare)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Aktif: +{0} ölümsüz kontrol yuvası</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Pasif: Nekrotik Mana Kristali gerekli</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Pasif: kapalı</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Pasif: bir Nekromanser bağlayın</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Pasif: bağlı Nekromanser bu haritada değil</TM_NecroObelisk_InspectOffMap>
+</LanguageData>

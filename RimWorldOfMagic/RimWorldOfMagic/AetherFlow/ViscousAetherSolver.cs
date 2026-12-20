@@ -13,6 +13,7 @@ namespace TorannMagic.AetherFlow
         public float Permeability;     // 0..1.0f (0 = sealed anti-magic wall/mountain)
         public bool HasDuct;
         public bool HasFilterGrate;
+        public byte FilterGrateLevel;
         public bool HasPipeConduit;
         public float Impurity0;        // Necrotic Miasma
         public float Impurity1;        // Wild Surge
@@ -139,6 +140,7 @@ namespace TorannMagic.AetherFlow
                 Permeability = Permeability[idx],
                 HasDuct = DuctMask[idx] != 0,
                 HasFilterGrate = FilterGrateMask[idx] != 0,
+                FilterGrateLevel = FilterGrateMask[idx],
                 HasPipeConduit = PipeConduitMask[idx] != 0,
                 Impurity0 = impBuf[r][0][idx],
                 Impurity1 = impBuf[r][1][idx],
@@ -253,10 +255,12 @@ namespace TorannMagic.AetherFlow
             int height = Height;
             float waveTime = completedSteps * 0.055f + (MapSeedSalt & 0x3FF) * 0.17f;
 
-            float dec0 = TMAetherImpurityRegistry.GetSlot(0)?.decayPerStep ?? 0.0028f;
-            float dec1 = TMAetherImpurityRegistry.GetSlot(1)?.decayPerStep ?? 0.0040f;
-            float dec2 = TMAetherImpurityRegistry.GetSlot(2)?.decayPerStep ?? 0.0032f;
-            float dec3 = TMAetherImpurityRegistry.GetSlot(3)?.decayPerStep ?? 0.0030f;
+            float dec0 = TMAetherImpurityRegistry.GetSlot(0)?.decayPerStep ?? 0.00045f;
+            float dec1 = TMAetherImpurityRegistry.GetSlot(1)?.decayPerStep ?? 0.00060f;
+            float dec2 = TMAetherImpurityRegistry.GetSlot(2)?.decayPerStep ?? 0.00050f;
+            float dec3 = TMAetherImpurityRegistry.GetSlot(3)?.decayPerStep ?? 0.00048f;
+            float anRate0 = TMAetherImpurityRegistry.GetSlot(0)?.annihilationRate ?? 0.42f;
+            float anRate3 = 0.22f;
 
             // 1. Momentum & Velocity Field Update with Tangential Obstacle Deflection & Leyline Channeling
             for (int z = 0; z < height; z++)
@@ -599,23 +603,31 @@ namespace TorannMagic.AetherFlow
                     float anD = (blockAllImpSelf || FilterGrateMask[idxD] >= 2) ? 0f : cD;
                     float anU = (blockAllImpSelf || FilterGrateMask[idxU] >= 2) ? 0f : cU;
 
-                    float vx = vxW[idx];
-                    float vz = vzW[idx];
-                    float n0 = StepImpurityScalar(i0R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, vx, vz, diffusionRate * 1.2f, dec0);
-                    float n1 = StepImpurityScalar(i1R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, vx, vz, diffusionRate * 1.2f, dec1);
-                    float n2 = StepImpurityScalar(i2R, idx, idxL, idxR, idxD, idxU, anL, anR, anD, anU, vx, vz, diffusionRate * 1.2f, dec2);
-                    float n3 = StepImpurityScalar(i3R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, vx, vz, diffusionRate * 1.2f, dec3);
+                    // Conservative Finite-Volume Impurity Transport:
+                    // Preserves total cloud mass as plumes drift across open plains, curve around walls, and pass ducts,
+                    // with tighter diffusion (0.45x) so impurities move as coherent clouds instead of evaporating flat.
+                    float rawUL = 0.5f * (vxW[idxL] + vxW[idx]);
+                    float rawUR = 0.5f * (vxW[idx] + vxW[idxR]);
+                    float rawVD = 0.5f * (vzW[idxD] + vzW[idx]);
+                    float rawVU = 0.5f * (vzW[idx] + vzW[idxU]);
+                    float impDiff = diffusionRate * 0.45f;
+                    float roofDecayScale = RoofMask[idx] != 0 ? 0.35f : 1.0f;
+
+                    float n0 = StepImpurityConservative(i0R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, rawUL, rawUR, rawVD, rawVU, conservativeAdvScale, impDiff, dec0 * roofDecayScale);
+                    float n1 = StepImpurityConservative(i1R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, rawUL, rawUR, rawVD, rawVU, conservativeAdvScale, impDiff, dec1 * roofDecayScale);
+                    float n2 = StepImpurityConservative(i2R, idx, idxL, idxR, idxD, idxU, anL, anR, anD, anU, rawUL, rawUR, rawVD, rawVU, conservativeAdvScale, impDiff, dec2 * roofDecayScale);
+                    float n3 = StepImpurityConservative(i3R, idx, idxL, idxR, idxD, idxU, hiL, hiR, hiD, hiU, rawUL, rawUR, rawVD, rawVU, conservativeAdvScale, impDiff, dec3 * roofDecayScale);
 
                     // Mutual Front Annihilation: Anima Grace (2) purifies Necrotic Miasma (0) & gently cleanses Void Haze (3)!
                     if (n2 > 0.001f && n0 > 0.001f)
                     {
-                        float cancel = Mathf.Min(n2, n0) * 0.45f;
+                        float cancel = Mathf.Min(n2, n0) * anRate0;
                         n2 -= cancel;
                         n0 -= cancel;
                     }
                     if (n2 > 0.001f && n3 > 0.001f)
                     {
-                        float cancelVoid = Mathf.Min(n2, n3) * 0.22f;
+                        float cancelVoid = Mathf.Min(n2, n3) * anRate3;
                         n2 -= cancelVoid * 0.5f;
                         n3 -= cancelVoid;
                     }
@@ -661,11 +673,12 @@ namespace TorannMagic.AetherFlow
             return s;
         }
 
-        private static float StepImpurityScalar(
+        private static float StepImpurityConservative(
             float[] src,
             int idx, int idxL, int idxR, int idxD, int idxU,
             float cL, float cR, float cD, float cU,
-            float vx, float vz,
+            float rawUL, float rawUR, float rawVD, float rawVU,
+            float advScale,
             float diffRate,
             float decay)
         {
@@ -676,15 +689,28 @@ namespace TorannMagic.AetherFlow
                 cD * diffRate * (src[idxD] - val) +
                 cU * diffRate * (src[idxU] - val);
 
-            float adv = 0f;
-            if (vx > 0f) adv += cL * vx * (src[idxL] - val) * 0.58f;
-            else if (vx < 0f) adv += cR * (-vx) * (src[idxR] - val) * 0.58f;
+            float uL = rawUL * cL;
+            float uR = rawUR * cR;
+            float vD = rawVD * cD;
+            float vU = rawVU * cU;
 
-            if (vz > 0f) adv += cD * vz * (src[idxD] - val) * 0.58f;
-            else if (vz < 0f) adv += cU * (-vz) * (src[idxU] - val) * 0.58f;
+            float inL = uL > 0f ? uL * src[idxL] : 0f;
+            float inR = uR < 0f ? (-uR) * src[idxR] : 0f;
+            float inD = vD > 0f ? vD * src[idxD] : 0f;
+            float inU = vU < 0f ? (-vU) * src[idxU] : 0f;
+            float fluxIn = inL + inR + inD + inU;
+
+            float outRate =
+                (uL < 0f ? (-uL) : 0f) +
+                (uR > 0f ? uR : 0f) +
+                (vD < 0f ? (-vD) : 0f) +
+                (vU > 0f ? vU : 0f);
+
+            float fluxOut = Mathf.Min(val * 0.85f, outRate * val * advScale);
+            float adv = fluxIn * advScale - fluxOut;
 
             float next = (val + diff + adv) * (1f - decay);
-            return next < 0.0005f ? 0f : next;
+            return next < 0.0001f ? 0f : next;
         }
 
         private static void ClampSpeed(ref float vx, ref float vz, float maxSpeed)

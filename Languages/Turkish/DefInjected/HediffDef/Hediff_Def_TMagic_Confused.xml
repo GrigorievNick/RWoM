@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Confused.label>Sersemlemiş</TM_Confused.label>
+  <TM_Confused.description>Bu durum genellikle hedefin şaşkınlığa düşmesine yol açar.</TM_Confused.description>
+  <TM_Confused.stages.0.label>Şaşkınlık içinde dolaşıyor</TM_Confused.stages.0.label>
+</LanguageData>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ManaDrain.label>mana çekilmesi</ManaDrain.label>
+  <ManaDrain.letterLabel>Mana çekilmesi</ManaDrain.letterLabel>
+  <ManaDrain.letterText>Gök cisimlerinin konumu değişti ve mana çekilmesine yol açtı.\n\nBüyüyle bağlantılı tüm varlıklar yavaş yavaş mana kaybedecek.\n\nManası tamamen tükenen varlıklar hastalanabilir.</ManaDrain.letterText>
+  <ManaSurge.label>mana yükselişi</ManaSurge.label>
+  <ManaSurge.letterLabel>Mana yükselişi</ManaSurge.letterLabel>
+  <ManaSurge.letterText>Gök cisimlerinin konumundaki değişim bir mana yükselişine neden oldu.\n\nTüm büyülü varlıklar manalarını daha hızlı yenileyecek.</ManaSurge.letterText>
+  <Disease_ManaSickness.label>mana hastalığı</Disease_ManaSickness.label>
+  <Disease_ManaSickness.letterLabel>Mana hastalığı</Disease_ManaSickness.letterLabel>
+  <Disease_ManaSickness.letterText>{0}, {1} nedeniyle hastalandı.
+
+Bir tıbbi yatak ve doktor hazırlayın. {2} tedavi görmeli ve olabildiğince çok yatakta dinlenmelidir. Bu süre boyunca {0} mana yenileyemeyecektir.</Disease_ManaSickness.letterText>
+  <ElementalAssault.label>elemental saldırısı</ElementalAssault.label>
+  <ElementalAssault.letterLabel>Elemental saldırısı</ElementalAssault.letterLabel>
+  <ElementalAssault.letterText>Düşman elementaller bir yarıktan dünyanıza sızdı!\n\nYarıklar yabancı enerjiyi sızdırarak atmosferde kaosa yol açar. Etkiler yarığın türüne bağlıdır:\n\nAteş: meteor yağmurları ve sıcak hava dalgası\nToprak: zehirli buharlar ve hayvanların çıldırması\nBuz: dolu ve ani soğuma\nHava: fırtınalar\n\nBu kâbusu bitirmek için yarığı yok edin!</ElementalAssault.letterText>
+  <WanderingLich.label>gezgin liç</WanderingLich.label>
+  <WanderingLich.letterLabel>Gezgin liç</WanderingLich.letterLabel>
+  <WanderingLich.letterText>Kadim bir liç bu topraklara geldi ve koloninize saldırmaya hazırlanıyor.\n\nLiçler tek başlarına da güçlüdür ancak gerçek güçleri ölüleri diriltme yeteneklerindedir.\n\nBu liç yaşayan her şeyden nefret eder ve ölümsüz orduları yaratarak hayatta kalan grubunuzu yok etmeye çalışacaktır.\n\nLiç düzenli aralıklarla iskeletler çağıracaktır. Bir cesedin yakınında ritüel tamamlarsa dev iskeletler ortaya çıkabilir.\nÖlümsüz saldırıları sizi kıramazsa liç bizzat saldıracaktır.</WanderingLich.letterText>
+  <DemonAssault.label>iblis saldırısı</DemonAssault.label>
+  <DemonAssault.letterLabel>İblis saldırısı</DemonAssault.letterLabel>
+  <DemonAssault.letterText>Son yaklaştı — iblisler koloninize saldırıyor!\nYıkımın habercisi olarak gökten ateş ve kül yağıyor.\n\nBu cehennem yaratıkları çeşitli saldırılar ve taktikler kullanır.\nBu dünyada yalnızca yaklaşık 3 saat kalabilirler, ardından cehennem düzlemlerine dönerler.\nHazırlık için neredeyse hiç zaman yok.\n\nİyi şanslar!</DemonAssault.letterText>
+  <TM_ManaStorm.label>mana fırtınası</TM_ManaStorm.label>
+  <TM_ManaStorm.letterLabel>Mana fırtınası</TM_ManaStorm.letterLabel>
+  <TM_ManaStorm.letterText>Kaotik güçler tehlikeli mana dalgalanmalarına yol açıyor.\n\nBir büyü yapmaya kalkışan büyücü, büyünün bedeliyle orantılı hasar alır.\nİçsel büyü (mana aktarımı, büyü çözme) bundan etkilenmez.\nBüyü çemberleri ve odakları çalışmaz.\nFırtına sırasında büyü maliyetleri yarıya iner ve mana azaltma sınırı kalkar.</TM_ManaStorm.letterText>
+</LanguageData>

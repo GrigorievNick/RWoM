@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CovenAcolyte.label>meclis müridi</TM_CovenAcolyte.label>
+  <TM_CovenInvoker.label>meclis çağırıcısı</TM_CovenInvoker.label>
+  <TM_CovenArchmage.label>meclis başbüyücüsü</TM_CovenArchmage.label>
+  <TM_OrderRecruit.label>tarikat acemisi</TM_OrderRecruit.label>
+  <TM_OrderKnight.label>tarikat şövalyesi</TM_OrderKnight.label>
+  <TM_OrderChampion.label>tarikat şampiyonu</TM_OrderChampion.label>
+  <TM_GuildStalker.label>lonca izcisi</TM_GuildStalker.label>
+  <TM_GuildShadowmage.label>lonca gizemcisi</TM_GuildShadowmage.label>
+  <TM_GuildSpellblade.label>lonca büyükılıcı</TM_GuildSpellblade.label>
+</LanguageData>

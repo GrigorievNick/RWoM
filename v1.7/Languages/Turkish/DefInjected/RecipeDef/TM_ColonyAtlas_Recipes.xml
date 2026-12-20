@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CraftDevelopmentNotes.label>gelişim notları yaz</TM_CraftDevelopmentNotes.label>
+  <TM_CraftDevelopmentNotes.description>Bilgi Odunu ve Majisitten Koloni Atlası için «Gelişim Notları» üret.</TM_CraftDevelopmentNotes.description>
+  <TM_CraftDevelopmentNotes.jobString>Gelişim notları yazıyor.</TM_CraftDevelopmentNotes.jobString>
+  <TM_CraftDevelopmentNotesBulk.label>gelişim notları yaz ×4</TM_CraftDevelopmentNotesBulk.label>
+  <TM_CraftDevelopmentNotesBulk.description>Bilgi Odunu ve Majisitten 4 adet «Gelişim Notları» grubu üret.</TM_CraftDevelopmentNotesBulk.description>
+  <TM_CraftDevelopmentNotesBulk.jobString>Gelişim notları yazıyor (×4).</TM_CraftDevelopmentNotesBulk.jobString>
+  <TM_CraftAetherCodex.label>Eter Kodeksi işle</TM_CraftAetherCodex.label>
+  <TM_CraftAetherCodex.description>İki «Gelişim Notları»nı 150 Majisit ve saf mana kristalleriyle (veya Eter kapalıyken yeşim ve altınla) Atlasın derin halkaları için bir Eter Kodeksinde birleştir.</TM_CraftAetherCodex.description>
+  <TM_CraftAetherCodex.jobString>Eter Kodeksi işliyor.</TM_CraftAetherCodex.jobString>
+  <TM_AssembleKnowledgeSeal.label>Bilgi Mührü birleştir</TM_AssembleKnowledgeSeal.label>
+  <TM_AssembleKnowledgeSeal.description>10 görev Kadim Aksiyom Parçasını bütün bir Bilgi Mühründe birleştir.</TM_AssembleKnowledgeSeal.description>
+  <TM_AssembleKnowledgeSeal.jobString>Bilgi Mührü birleştiriyor.</TM_AssembleKnowledgeSeal.jobString>
+</LanguageData>

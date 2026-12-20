@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+		<li>r_roleName(p=7)-&gt;[firstPart][secondPart]</li>
+		<li>firstPart-&gt;boşluk-</li>
+		<li>firstPart-&gt;yokluk-</li>
+		<li>firstPart-&gt;gizli-</li>
+		<li>firstPart-&gt;yıldız-</li>
+		<li>firstPart-&gt;bağ-</li>
+		<li>firstPart-&gt;can-</li>
+		<li>firstPart-&gt;ruh-</li>
+		<li>firstPart-&gt;zihin-</li>
+		<li>secondPart-&gt;efendi</li>
+		<li>secondPart-&gt;arayıcı</li>
+		<li>secondPart-&gt;dokunulmuş</li>
+		<li>secondPart-&gt;çağıran</li>
+		<li>secondPart-&gt;izci</li>
+		<li>secondPart-&gt;yönlendiren</li>
+		<li>secondPart-&gt;ayıklayıcı</li>
+		<li>secondPart-&gt;silici</li>
+		<li>secondPart-&gt;zihin</li>
+		<li>secondPart-&gt;fısıldayan</li>
+		<li>secondPart-&gt;haberci</li>
+		<li>secondPart-&gt;sözcü</li>
+		<li>secondPart-&gt;muhafız</li>
+		<li>secondPart-&gt;köle</li>
+		<li>secondPart-&gt;varlık</li>
+		<li>secondPart-&gt;yegâne</li>
+		<li>secondPart-&gt;rehber</li>
+	</TM_NamerRoleVoidseeker.rulePack.rulesStrings>
+</LanguageData>

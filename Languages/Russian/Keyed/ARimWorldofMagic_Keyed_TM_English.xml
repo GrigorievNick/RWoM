@@ -471,8 +471,8 @@
   <TM_Cantrips_pwr>Сила заклинаний</TM_Cantrips_pwr>
   <TM_Cantrips_eff>Эффективность заклинаний</TM_Cantrips_eff>
   <TM_Cantrips_ver>Универсальность заклинаний</TM_Cantrips_ver>
-  <TM_RayofHope_eff>Луч надежды эффективность</TM_RayofHope_eff>
-  <TM_RayofHope_eff_desc>Снижает стоимость содержания маны для Луча надежды на 8% за уровень.</TM_RayofHope_eff_desc>
+  <TM_RayofHope_eff>Эффективность «Внутреннего огня»</TM_RayofHope_eff>
+  <TM_RayofHope_eff_desc>Снижает стоимость содержания маны и восстановления для «Внутреннего огня» на 10% за уровень.</TM_RayofHope_eff_desc>
   <TM_Firebolt_pwr_desc>Увеличивает урон от огненного шара на 5 единиц за уровень.</TM_Firebolt_pwr_desc>
   <TM_Firebolt_eff_desc>Снижает затраты маны на огенный шар на 10% за уровень.</TM_Firebolt_eff_desc>
   <TM_Fireclaw_pwr_desc>Увеличивает урон, наносимый каждой нитью огненной стрелы, на 4 за уровень навыка.

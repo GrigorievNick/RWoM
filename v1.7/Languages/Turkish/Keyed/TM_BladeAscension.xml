@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BladeAscensionProgress>Savaşçı seviyesi {0}/30 · Savaş rotaları {1}/6 · Tıbbi teslimatlar {2}/10</TM_BladeAscensionProgress>
+  <TM_BladeRouteHint>Bir düşmana Geçiş ile vur, ardından on saniye içinde farklı bir düşmana sıradan yakın dövüş hasarı ver.</TM_BladeRouteHint>
+  <TM_BladeSupplyHint>Doktorluk işi etkinken en az altı kare uzaktan ilaç getir ve bunu bir koloni revir yatağındaki müttefiki tedavi etmek için kullan. Yalnızca gerçekten tüketilen ilaç sayılır, günde bir kez.</TM_BladeSupplyHint>
+  <TM_BladeAscend>Yükseliş tekniğini seç</TM_BladeAscend>
+  <TM_BladeUltimateOption>{0} (kalıcı seçim)</TM_BladeUltimateOption>
+  <TM_BladeUltimateLearned>Yükseliş tekniği: {0}</TM_BladeUltimateLearned>
+  <TM_BladeFormUnavailable>Yedi Adım Biçimi, bir yakın dövüş silahı, %60 Dayanıklılık ve tamamlanmış bekleme süresi gerekir.</TM_BladeFormUnavailable>
+</LanguageData>

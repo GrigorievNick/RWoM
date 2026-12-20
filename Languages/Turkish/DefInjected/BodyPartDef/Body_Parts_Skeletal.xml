@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Skeletal_Shoulder.label>omuz</Skeletal_Shoulder.label>
+  <Skeletal_Leg.label>bacak</Skeletal_Leg.label>
+  <Skeletal_Foot.label>ayak</Skeletal_Foot.label>
+  <Skeletal_Neck.label>boyun</Skeletal_Neck.label>
+  <Skeletal_Head.label>baş</Skeletal_Head.label>
+  <Skeletal_Jaw.label>çene</Skeletal_Jaw.label>
+  <Skeletal_Arm.label>kol</Skeletal_Arm.label>
+  <Skeletal_Hand.label>el</Skeletal_Hand.label>
+  <Skeletal_Finger.label>parmak</Skeletal_Finger.label>
+  <Skeletal_Toe.label>ayak parmağı</Skeletal_Toe.label>
+  <Skeletal_Ribcage.label>göğüs kafesi</Skeletal_Ribcage.label>
+</LanguageData>

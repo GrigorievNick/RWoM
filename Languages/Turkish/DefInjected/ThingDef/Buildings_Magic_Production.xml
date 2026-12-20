@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TableGemcutting.label>mücevher kesme masası</TableGemcutting.label>
+  <TableGemcutting.description>Değerli taşları işlemek için tezgâh</TableGemcutting.description>
+  <TableGemcutting_Blueprint.label>mücevher kesme masası (taslak)</TableGemcutting_Blueprint.label>
+  <TableGemcutting_Blueprint_Install.label>mücevher kesme masası (taslak)</TableGemcutting_Blueprint_Install.label>
+  <TableGemcutting_Frame.label>mücevher kesme masası (inşa)</TableGemcutting_Frame.label>
+  <TableGemcutting_Frame.description>Değerli taşları işlemek için tezgâh</TableGemcutting_Frame.description>
+  <TableMagicPrinter.label>yazıcı masası</TableMagicPrinter.label>
+  <TableMagicPrinter.description>Kitap ve parşömen üretmek için kullanılan matbaa.</TableMagicPrinter.description>
+  <TableMagicPrinter_Blueprint.label>yazıcı masası (taslak)</TableMagicPrinter_Blueprint.label>
+  <TableMagicPrinter_Blueprint_Install.label>yazıcı masası (taslak)</TableMagicPrinter_Blueprint_Install.label>
+  <TableMagicPrinter_Frame.label>yazıcı masası (inşa)</TableMagicPrinter_Frame.label>
+  <TableMagicPrinter_Frame.description>Kitap ve parşömen üretmek için kullanılan matbaa.</TableMagicPrinter_Frame.description>
+  <TableArcaneForge.label>gizemli ocak</TableArcaneForge.label>
+  <TableArcaneForge.description>Gizemli ocak, bir büyücünün dizginsiz arkana gücünü maddi eşyalar yaratmaya yönlendirmesini sağlar.
+
+Bilimsel açıdan bir madde üreticisi olarak tanımlanabilir, ancak tam çalışma mekanizması hâlâ çözülememiştir. Ocağı yalnızca arkana enerjisini kontrol edebilenler kullanabilir.
+
+Ocakta çalışmak eşya üretimini büyük ölçüde hızlandırır ancak mana tüketir. Sonucun kalitesi büyücünün zekâsına ve sınıf seviyesine bağlıdır.</TableArcaneForge.description>
+  <TableArcaneForge_Blueprint.label>gizemli ocak (taslak)</TableArcaneForge_Blueprint.label>
+  <TableArcaneForge_Blueprint_Install.label>gizemli ocak (taslak)</TableArcaneForge_Blueprint_Install.label>
+  <TableArcaneForge_Frame.label>gizemli ocak (inşa)</TableArcaneForge_Frame.label>
+  <TableArcaneForge_Frame.description>Gizemli ocak, bir büyücünün dizginsiz arkana gücünü maddi eşyalar yaratmaya yönlendirmesini sağlar.
+
+Bilimsel açıdan bir madde üreticisi olarak tanımlanabilir, ancak tam çalışma mekanizması hâlâ çözülememiştir. Ocağı yalnızca arkana enerjisini kontrol edebilenler kullanabilir.
+
+Ocakta çalışmak eşya üretimini büyük ölçüde hızlandırır ancak mana tüketir. Sonucun kalitesi büyücünün zekâsına ve sınıf seviyesine bağlıdır.</TableArcaneForge_Frame.description>
+  <TableMagicCircle.label>büyü çemberi</TableMagicCircle.label>
+  <TableMagicCircle.description>Büyü çemberi, karmaşık rünik geometri sayesinde büyüyü güçlendirir. Kendi gücünü artırmak veya nadir ve özellikle güçlü etkiler için birden fazla büyücünün gücünü birleştirmek amacıyla kullanılır. Çember en fazla altı katılımcıyı destekler.
+
+Malzeme çemberin kalitesini etkiler.
+Taş / çelik / ahşap: bonus yok
+Yeşim: başarı şansı +%30
+Gümüş: malzeme maliyetinin %25'i iade edilir
+Plaçelik: olay puanı +%15, süre +%10
+Altın: olay puanı +%20, süre +%20, malzeme maliyetinin %15'i iade edilir
+Uranyum: süre ve başarı şansı +%20
+Arkaleum: başarı şansı +%15, mana maliyetinin %25'i iade edilir</TableMagicCircle.description>
+  <TableMagicCircle_Blueprint.label>büyü çemberi (taslak)</TableMagicCircle_Blueprint.label>
+  <TableMagicCircle_Frame.label>büyü çemberi (inşa)</TableMagicCircle_Frame.label>
+  <TableMagicCircle_Frame.description>Büyü çemberi, karmaşık rünik geometri sayesinde büyüyü güçlendirir. Kendi gücünü artırmak veya nadir ve özellikle güçlü etkiler için birden fazla büyücünün gücünü birleştirmek amacıyla kullanılır. Çember en fazla altı katılımcıyı destekler.
+
+Malzeme çemberin kalitesini etkiler.
+Taş / çelik / ahşap: bonus yok
+Yeşim: başarı şansı +%30
+Gümüş: malzeme maliyetinin %25'i iade edilir
+Plaçelik: olay puanı +%15, süre +%10
+Altın: olay puanı +%20, süre +%20, malzeme maliyetinin %15'i iade edilir
+Uranyum: süre ve başarı şansı +%20
+Arkaleum: başarı şansı +%15, mana maliyetinin %25'i iade edilir</TableMagicCircle_Frame.description>
+  <TableSmallMagicCircle.label>büyü odağı</TableSmallMagicCircle.label>
+  <TableSmallMagicCircle.description>Büyü odağı, Gaia ve diğer büyücülerle olan bağı daha net hissetmeye ve güçlü ritüeller için güçleri birleştirmeye yardımcı olur. İki büyücünün arkana enerjisini birbirine bağlayabilir.
+
+Malzeme odağın kalitesini etkiler.
+Taş / çelik / ahşap: bonus yok
+Yeşim: başarı şansı +%15
+Gümüş: malzeme maliyetinin %15'i iade edilir
+Plaçelik: olay puanı +%15
+Altın: olay puanı +%10, süre +%15, malzeme maliyetinin %10'u iade edilir
+Uranyum: süre ve başarı şansı +%10
+Arkaleum: başarı şansı +%10, mana maliyetinin %10'u iade edilir</TableSmallMagicCircle.description>
+  <TableSmallMagicCircle_Blueprint.label>büyü odağı (taslak)</TableSmallMagicCircle_Blueprint.label>
+  <TableSmallMagicCircle_Frame.label>büyü odağı (inşa)</TableSmallMagicCircle_Frame.label>
+  <TableSmallMagicCircle_Frame.description>Büyü odağı, Gaia ve diğer büyücülerle olan bağı daha net hissetmeye ve güçlü ritüeller için güçleri birleştirmeye yardımcı olur. İki büyücünün arkana enerjisini birbirine bağlayabilir.
+
+Malzeme odağın kalitesini etkiler.
+Taş / çelik / ahşap: bonus yok
+Yeşim: başarı şansı +%15
+Gümüş: malzeme maliyetinin %15'i iade edilir
+Plaçelik: olay puanı +%15
+Altın: olay puanı +%10, süre +%15, malzeme maliyetinin %10'u iade edilir
+Uranyum: süre ve başarı şansı +%10
+Arkaleum: başarı şansı +%10, mana maliyetinin %10'u iade edilir</TableSmallMagicCircle_Frame.description>
+</LanguageData>

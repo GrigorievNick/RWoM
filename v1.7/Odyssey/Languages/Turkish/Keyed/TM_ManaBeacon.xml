@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaNetworkModeOff>Kapalı</TM_ManaNetworkModeOff>
+  <TM_ManaNetworkModeSend>Gönder</TM_ManaNetworkModeSend>
+  <TM_ManaNetworkModeReceive>Al</TM_ManaNetworkModeReceive>
+  <TM_ManaNetworkManaMode>Mana: {0}</TM_ManaNetworkManaMode>
+  <TM_ManaNetworkFuelMode>Majoyakıt: {0}</TM_ManaNetworkFuelMode>
+  <TM_ManaNetworkModeDesc>Bu yapının yakın mana fenerleri aracılığıyla bu kaynağı gönderip göndermeyeceğini, alıp almayacağını veya yok sayacağını seçin.</TM_ManaNetworkModeDesc>
+  <TM_ManaNetworkTarget>Mana hedefi: {0}</TM_ManaNetworkTarget>
+  <TM_ManaNetworkTargetDesc>İstenen mana rezervini kapasitenin %10'u ile %100'ü arasında ayarlayın.</TM_ManaNetworkTargetDesc>
+  <TM_ManaNetworkConnected>Fener ağı: bağlı</TM_ManaNetworkConnected>
+  <TM_ManaNetworkDisconnected>Fener ağı: bağlantısız</TM_ManaNetworkDisconnected>
+  <TM_ManaBeaconInspect>Bağlı fenerler: {0}\nMenzil: 5 hücre\nAğ aktarımı: saniyede 10 mana ve 5 majoyakıt</TM_ManaBeaconInspect>
+  <TM_ManaNetworkUnsupportedFuel>Majoyakıt aktarımı kullanılamıyor: uyumsuz yakıt ayarları.</TM_ManaNetworkUnsupportedFuel>
+  <TM_ManaNetworkManaPriority>Mana önceliği: {0}</TM_ManaNetworkManaPriority>
+  <TM_ManaNetworkFuelPriority>Majoyakıt önceliği: {0}</TM_ManaNetworkFuelPriority>
+  <TM_ManaNetworkPriorityDesc>Daha yüksek öncelikler otomatik fener aktarımlarını önce alır. Eşit öncelikler sırayla alır. Mana ve majoyakıt bağımsızdır. Değişiklikler bir sonraki atımdan itibaren geçerli olur.</TM_ManaNetworkPriorityDesc>
+  <TM_ManaNetworkPriority1>1: Normal</TM_ManaNetworkPriority1>
+  <TM_ManaNetworkPriority2>2: Orta</TM_ManaNetworkPriority2>
+  <TM_ManaNetworkPriority3>3: Yüksek</TM_ManaNetworkPriority3>
+</LanguageData>

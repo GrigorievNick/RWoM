@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Necromancer.xml-->
+	<!-- EN: Raise Undead-->
+	<TM_RaiseUndead.label>Ölümsüz Kaldır</TM_RaiseUndead.label>
+	<TM_RaiseUndead.description>Cesetlerden ölümsüz kaldırın. Yalnızca bir zamanlar canlı olan biyolojik yaratıklarda çalışır.
+
+Ölümsüzler süresiz olarak Ölü Diriltici'nin kontrolünde kalır. Her ölümsüz, temel mana yenilenmesinin %30'u kadar bakım maliyeti gerektirir. Ölümsüz hayvanlar her 100 savaş gücü için %15 bakım maliyeti gerektirir.
+
+Ölü Diriltici'nin kontrol edebileceği ölümsüz sayısında bir sınır yoktur; ancak ölümsüzleri sürdürecek manası kalmadığında, aktif ölümsüz sayısı yönetilebilir bir seviyeye inene kadar otomatik olarak tüketilirler.</TM_RaiseUndead.description>
+	<!-- EN: Dismiss Undead-->
+	<TM_DismissUndead.label>Ölümsüzleri Gönder</TM_DismissUndead.label>
+	<TM_DismissUndead.description>Tüm ölümsüzleri serbest bırakır.</TM_DismissUndead.description>
+	<!-- EN: Death Mark-->
+	<TM_DeathMark.label>Ölüm İşareti</TM_DeathMark.label>
+	<TM_DeathMark.description>Kurbanı, hayatının gözlerinin önünden geçmesine neden olan bir lanetle işaretleyin. Lanetli kurbanlar odaklarını ve savaşma iradelerini kaybederek saldırı hızlarını düşürür. İşaretlenen hedefler Ölüm Oku'ndan daha fazla hasar alır. Mekanoidler üzerinde çalışmaz.
+
+Maksimum hedef: 4
+Kullanım süresi: 3sn
+Bekleme: 120sn
+Menzil: 34</TM_DeathMark.description>
+	<!-- EN: Death Mark (I)-->
+	<TM_DeathMark_I.label>Ölüm İşareti (I)</TM_DeathMark_I.label>
+	<TM_DeathMark_I.description>Kurbanı, hayatının gözlerinin önünden geçmesine neden olan bir lanetle işaretleyin. Lanetli kurbanlar odaklarını ve savaşma iradelerini kaybederek saldırı hızlarını düşürür. İşaretlenen hedefler Ölüm Oku'ndan daha fazla hasar alır. Mekanoidler üzerinde çalışmaz.
+
+Maksimum hedef: 5
+Kullanım süresi: 2,5sn
+Bekleme: 90sn
+Menzil: 38</TM_DeathMark_I.description>
+	<!-- EN: Death Mark (II)-->
+	<TM_DeathMark_II.label>Ölüm İşareti (II)</TM_DeathMark_II.label>
+	<TM_DeathMark_II.description>Kurbanı, hayatının gözlerinin önünden geçmesine neden olan bir lanetle işaretleyin. Lanetli kurbanlar odaklarını ve savaşma iradelerini kaybederek saldırı hızlarını düşürür. İşaretlenen hedefler Ölüm Oku'ndan daha fazla hasar alır. Mekanoidler üzerinde çalışmaz.
+
+Maksimum hedef: 6
+Kullanım süresi: 2 sn
+Bekleme: 60sn
+Menzil: 42</TM_DeathMark_II.description>
+	<!-- EN: Death Mark (III)-->
+	<TM_DeathMark_III.label>Ölüm İşareti (III)</TM_DeathMark_III.label>
+	<TM_DeathMark_III.description>Kurbanı, hayatının gözlerinin önünden geçmesine neden olan bir lanetle işaretleyin. Lanetli kurbanlar odaklarını ve savaşma iradelerini kaybederek saldırı hızlarını düşürür. İşaretlenen hedefler Ölüm Oku'ndan daha fazla hasar alır. Mekanoidler üzerinde çalışmaz.
+
+Maksimum hedef: 7
+Kullanım süresi: 1,8sn
+Bekleme: 45sn
+Menzil: 46</TM_DeathMark_III.description>
+	<!-- EN: Fog of Torment-->
+	<TM_FogOfTorment.label>Azap Sisi</TM_FogOfTorment.label>
+	<TM_FogOfTorment.description>İçindeki her canlı yaratığa acı ve ızdırap veren bir sis oluşturur. Sisin içindeki ölümsüzler yavaşça iyileşir ve sisten hiçbir ceza almazlar.</TM_FogOfTorment.description>
+	<!-- EN: Consume Corpse-->
+	<TM_ConsumeCorpse.label>Ceset Tüket</TM_ConsumeCorpse.label>
+	<TM_ConsumeCorpse.description>Mana rezervini yenilemek için bir cesedi veya ölümsüzü tüketir. Giysiler, eşyalar ve ekipman geride kalır, ancak cesede ait tüm malzemeler (et / deri) tüketilir.
+
+Mana yenileme: %3
+Menzil: 50
+Bekleme: 20sn
+Kullanım süresi: 2 sn</TM_ConsumeCorpse.description>
+	<!-- EN: Consume Corpse (I)-->
+	<TM_ConsumeCorpse_I.label>Ceset Tüket (I)</TM_ConsumeCorpse_I.label>
+	<TM_ConsumeCorpse_I.description>Mana rezervini yenilemek için bir cesedi veya ölümsüzü tüketir. Giysiler, eşyalar ve ekipman geride kalır, ancak cesede ait tüm malzemeler (et / deri) tüketilir.
+
+Mana yenileme: %2,5
+Menzil: 60
+Bekleme: 18sn
+Kullanım süresi: 1,8sn</TM_ConsumeCorpse_I.description>
+	<!-- EN: Consume Corpse (II)-->
+	<TM_ConsumeCorpse_II.label>Ceset Tüket (II)</TM_ConsumeCorpse_II.label>
+	<TM_ConsumeCorpse_II.description>Mana rezervini yenilemek için bir cesedi veya ölümsüzü tüketir. Giysiler, eşyalar ve ekipman geride kalır, ancak cesede ait tüm malzemeler (et / deri) tüketilir.
+
+Mana yenileme: %2
+Menzil: 70
+Bekleme: 16sn
+Kullanım süresi: 1,5 sn</TM_ConsumeCorpse_II.description>
+	<!-- EN: Consume Corpse (III)-->
+	<TM_ConsumeCorpse_III.label>Ceset Tüket (III)</TM_ConsumeCorpse_III.label>
+	<TM_ConsumeCorpse_III.description>Mana rezervini yenilemek için bir cesedi veya ölümsüzü tüketir. Giysiler, eşyalar ve ekipman geride kalır, ancak cesede ait tüm malzemeler (et / deri) tüketilir.
+
+Mana yenileme: %1,5
+Menzil: 80
+Bekleme: 15sn
+Kullanım süresi: 1,2sn</TM_ConsumeCorpse_III.description>
+	<!-- EN: Consume Corpse: Mass-->
+	<TM_ConsumeCorpse_Mass.label>Toplu Ceset Tüketimi</TM_ConsumeCorpse_Mass.label>
+	<TM_ConsumeCorpse_Mass.description>Manayı yenilemek için bir grup cesedi veya ölümsüzü tüketir. Giysiler, eşyalar ve ekipman geride kalır, ancak cesede ait tüm malzemeler (et/deri) tüketilir.</TM_ConsumeCorpse_Mass.description>
+	<!-- EN: Corpse Explosion-->
+	<TM_CorpseExplosion.label>Ceset Patlatma</TM_CorpseExplosion.label>
+	<TM_CorpseExplosion.description>Kısa bir gecikmenin ardından bedenin patlaması için bir cesedin veya ölümsüzün içindeki kimyasal maddelerle gizemli enerjiyi karıştırır. Ekipman patlama tarafından otomatik olarak yok edilmez, ancak patlama sonucunda parçalanabilir.
+
+Mana maliyeti: %20
+Menzil: 40
+Bekleme: 10 sn
+Kullanım süresi: 2 sn</TM_CorpseExplosion.description>
+	<!-- EN: Corpse Explosion (I)-->
+	<TM_CorpseExplosion_I.label>Ceset Patlatma (I)</TM_CorpseExplosion_I.label>
+	<TM_CorpseExplosion_I.description>Kısa bir gecikmenin ardından bedenin patlaması için bir cesedin veya ölümsüzün içindeki kimyasal maddelerle gizemli enerjiyi karıştırır. Ekipman patlama tarafından otomatik olarak yok edilmez, ancak patlama sonucunda parçalanabilir.
+
+Mana maliyeti: %22
+Menzil: 50
+Bekleme: 7 sn
+Kullanım süresi: 1,5 sn</TM_CorpseExplosion_I.description>
+	<!-- EN: Corpse Explosion (II)-->
+	<TM_CorpseExplosion_II.label>Ceset Patlatma (II)</TM_CorpseExplosion_II.label>
+	<TM_CorpseExplosion_II.description>Kısa bir gecikmenin ardından bedenin patlaması için bir cesedin veya ölümsüzün içindeki kimyasal maddelerle gizemli enerjiyi karıştırır. Ekipman patlama tarafından otomatik olarak yok edilmez, ancak patlama sonucunda parçalanabilir.
+
+Mana maliyeti: %24
+Menzil: 60
+Bekleme: 5 sn
+Kullanım süresi: 1 sn</TM_CorpseExplosion_II.description>
+	<!-- EN: Corpse Explosion (III)-->
+	<TM_CorpseExplosion_III.label>Ceset Patlatma (III)</TM_CorpseExplosion_III.label>
+	<TM_CorpseExplosion_III.description>Kısa bir gecikmenin ardından bedenin patlaması için bir cesedin veya ölümsüzün içindeki kimyasal maddelerle gizemli enerjiyi karıştırır. Ekipman patlama tarafından otomatik olarak yok edilmez, ancak patlama sonucunda parçalanabilir.
+
+Mana maliyeti: %25
+Menzil: 70
+Bekleme: 4 sn
+Kullanım süresi: 0,5 sn</TM_CorpseExplosion_III.description>
+	<!-- EN: Lich Form-->
+	<TM_LichForm.label>Liç Formu</TM_LichForm.label>
+	<TM_LichForm.description>Ölü Diriltici'yi ölümsüz bir varoluş ve gizemli güç kazanan bir Liç'e dönüştürür. Bir kez kullanıldıktan sonra geri dönüş yoktur.
+
+Avantajlar:
+Maksimum Mana: +50
+Mana Yenilenmesi: +%50
+Hastalıklara karşı doğal olmayan bağışıklık, hasara karşı direnç ve sağlık yenilenmesi kazanır; artık yiyeceğe veya dinlenmeye ihtiyaç duymaz.
+Yetenek kazanır: uçuş
+Yetenek kazanır: Ölüm Oku
+
+Cezalar:
+Artık bakım, sosyal, hayvancılık, yangınla mücadele, sanat veya basit işlerle ilgili görevleri yapamaz.
+Savaş ve araştırma dışındaki tüm işlere karşı tutkusunu kaybeder.
+Öğrenme hızı %40 ve genel çalışma hızı %75 azalır.
+Hareket hızı: -2,0 k/sn</TM_LichForm.description>
+	<!-- Death Bolt-->
+	<TM_DeathBolt.label>Ölüm Oku</TM_DeathBolt.label>
+	<TM_DeathBolt.description>Ölülerin acısını taşıyan güç yükleri fırlatır; patlama alanına yakalanan tüm canlılara şiddetli acı verir.
+
+Patlama yarıçapı: 1,6m
+Bekleme: 15sn
+Ok sayısı: 2
+Menzil: 40</TM_DeathBolt.description>
+	<!-- EN: Death Bolt (I)-->
+	<TM_DeathBolt_I.label>Ölüm Oku (I)</TM_DeathBolt_I.label>
+	<TM_DeathBolt_I.description>Ölülerin acısını taşıyan güç yükleri fırlatır; patlama alanına yakalanan tüm canlılara şiddetli acı verir.
+
+Patlama yarıçapı: 2m
+Bekleme: 14sn
+Ok sayısı: 2
+Menzil 40</TM_DeathBolt_I.description>
+	<!-- EN: Death Bolt (II)-->
+	<TM_DeathBolt_II.label>Ölüm Oku (II)</TM_DeathBolt_II.label>
+	<TM_DeathBolt_II.description>Ölülerin acısını taşıyan güç yükleri fırlatır; patlama alanına yakalanan tüm canlılara şiddetli acı verir.
+
+Patlama yarıçapı: 2m
+Bekleme: 13sn
+Ok sayısı: 3
+Menzil 40</TM_DeathBolt_II.description>
+	<!-- EN: Death Bolt (III)-->
+	<TM_DeathBolt_III.label>Ölüm Oku (III)</TM_DeathBolt_III.label>
+	<TM_DeathBolt_III.description>Ölülerin acısını taşıyan güç yükleri fırlatır; patlama alanına yakalanan tüm canlılara şiddetli acı verir.
+
+Patlama yarıçapı: 2,4m
+Bekleme: 12sn
+Ok sayısı: 3
+Menzil: 50</TM_DeathBolt_III.description>
+</LanguageData>

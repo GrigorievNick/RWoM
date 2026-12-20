@@ -506,7 +506,8 @@ namespace TorannMagic
             bool aetherEnabled,
             out float aetherCoveredMana,
             out float necroFallbackMana,
-            out bool activelyPumpedAir)
+            out bool activelyPumpedAir,
+            float maxAetherShare = 1f)
         {
             aetherCoveredMana = 0f;
             necroFallbackMana = 0f;
@@ -515,17 +516,23 @@ namespace TorannMagic
             if (pawnManaNeeded <= 1e-7f)
                 return;
 
-            if (!aetherEnabled || undead == null)
+            float share = Mathf.Clamp01(maxAetherShare);
+            if (!aetherEnabled || undead == null || share <= 1e-5f)
             {
                 necroFallbackMana = pawnManaNeeded;
                 return;
             }
 
+            // Necromancer always bears (1 - maxAetherShare); the remaining share is drawn
+            // smoothly from the undead's internal Aether buffer (50% -> 100% hysteresis).
+            float mandatoryNecroMana = pawnManaNeeded * (1f - share);
+            float remNeed = pawnManaNeeded - mandatoryNecroMana;
+            necroFallbackMana = mandatoryNecroMana;
+
             GetFullState(undead, out float bufferPct, out bool recharging, out bool ambientStarved);
             float capacity = GetBufferCapacityMana(unitWeight);
             float curMana = bufferPct * capacity;
             float halfMana = HediffComp_Undead.BufferLowTriggerPct * capacity;
-            float remNeed = pawnManaNeeded;
 
             // Phase 1: Coasting from 100% down to 50% without touching air or Necromancer
             if (!recharging && curMana > halfMana)
@@ -542,7 +549,7 @@ namespace TorannMagic
                         recharging = true;
                     }
                     SetFullState(undead, bufferPct, recharging, ambientStarved);
-                    aetherCoveredMana = pawnManaNeeded;
+                    aetherCoveredMana = remNeed;
                     return;
                 }
 
@@ -607,7 +614,7 @@ namespace TorannMagic
             }
 
             // Phase 3: Surrounding Aether < 50% (or latched until >= 58% recovery) -> fallback to Necromancer!
-            necroFallbackMana = Mathf.Max(0f, remNeed);
+            necroFallbackMana = mandatoryNecroMana + Mathf.Max(0f, remNeed);
             SetFullState(undead, bufferPct, recharging, ambientStarved);
         }
     }

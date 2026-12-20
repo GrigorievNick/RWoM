@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SupportOnCooldown>Yenileniyor ({0} sn kaldı).</TM_SupportOnCooldown>
+  <TM_SupportNotEnoughMana>Yetersiz mana ({0} gerekir).</TM_SupportNotEnoughMana>
+  <TM_SupportNotEnoughStamina>Yetersiz Dayanıklılık ({0} gerekir).</TM_SupportNotEnoughStamina>
+  <TM_SupportNotEnoughMood>Ruh hali çok düşük (en az %{0} gerekir).</TM_SupportNotEnoughMood>
+  <TM_BardRepertoireLabel>Repertuvar: {0}</TM_BardRepertoireLabel>
+  <TM_BardRepertoireDesc>Mana bedeli veya bekleme süresi olmadan Eğlendir ve Savaş İlahisi için etkin müzik motifini seç.
+
+Mevcut motif: {0}</TM_BardRepertoireDesc>
+  <TM_BardCadence_Rest>Dinlenme Baladı (+dinlenme, bağışıklık ve sakinlik)</TM_BardCadence_Rest>
+  <TM_BardCadence_Work>Emek Ritmi (+çalışma ve inşaat hızı)</TM_BardCadence_Work>
+  <TM_BardCadence_Marksman>Nişancı Marşı (+isabet, nişan alma ve hareket hızı)</TM_BardCadence_Marksman>
+  <TM_BardCadence_Bastion>Kararlılık Marşı (-alınan hasar, +kaçınma ve acı eşiği)</TM_BardCadence_Bastion>
+  <TM_BardCadenceShort_Rest>Dinlenme</TM_BardCadenceShort_Rest>
+  <TM_BardCadenceShort_Work>Emek</TM_BardCadenceShort_Work>
+  <TM_BardCadenceShort_Marksman>Nişancı</TM_BardCadenceShort_Marksman>
+  <TM_BardCadenceShort_Bastion>Burç</TM_BardCadenceShort_Bastion>
+  <TM_BardRepertoireChanged>{0}, repertuvarını {1} olarak değiştirdi.</TM_BardRepertoireChanged>
+  <TM_BardFinaleLabel>Kresendo Finali</TM_BardFinaleLabel>
+  <TM_BardFinaleDesc>Biriken Savaş İlahisi dizelerini gürleyen bir finale boşalt (20 mana, 45 sn bekleme): yakındaki müttefiklerdeki paniği ve sersemletmeleri temizler, Kresendo Kararlılığı verir ve yakındaki düşmanları sersemletir.</TM_BardFinaleDesc>
+  <TM_BardFinaleNeedHymn>Etkin Savaş İlahisi veya Savaş İlahisi dizelerine sahip yakın müttefikler gerekir.</TM_BardFinaleNeedHymn>
+  <TM_BardFinaleCast>{0} bir Kresendo Finali yaptı ({1} müttefik güçlendirildi, {2} düşman sersemletildi)!</TM_BardFinaleCast>
+  <TM_BardConcertLabel>Diplomatik Performans</TM_BardConcertLabel>
+  <TM_BardConcertDesc>Ziyaretçi bir misafir/tüccar veya koloni mahkûmu için performans sergile (25 mana, 120 sn bekleme). Ziyaretçilerde Gümüş Dilli Elçi (+ticaret ve müzakere) ve fraksiyon itibarı (günde bir kez +2..+4) kazandırır ya da mahkûmları sakinleştirip ikna direncini düşürür.</TM_BardConcertDesc>
+  <TM_BardConcertInvalidTarget>Menzil içindeki ziyaretçi bir misafir/tüccar veya koloni mahkûmu seç.</TM_BardConcertInvalidTarget>
+  <TM_BardConcertEnvoyDone>{0}, diplomatik bir performansla {1} adlı kişiyi etkiledi!</TM_BardConcertEnvoyDone>
+  <TM_BardConcertPrisonerDone>{0}, mahkûm {1} adlı kişiyi sakinleştirdi (direnç {2} azaldı).</TM_BardConcertPrisonerDone>
+  <TM_PriestWardModeLabel>Koruma Mührü: {0} ({1}/{2})</TM_PriestWardModeLabel>
+  <TM_PriestWardModeDesc>Hangi önleyici Kutsal Korumanın verileceğini seç veya etkin korumaları kaldır.
+
+• Yaşam: iyileşmeyi hızlandırır ve ağır/hayati bir darbeyi önleyerek kanamayı durdurur.
+• Saflık: bağışıklığı (+%18..+%35) ve zehir direncini (+%30..+%60) güçlendirir.
+Etkin korumalar: {1}/{2}.</TM_PriestWardModeDesc>
+  <TM_PriestWardType_Life>Yaşam Koruması</TM_PriestWardType_Life>
+  <TM_PriestWardType_Purity>Saflık Koruması</TM_PriestWardType_Purity>
+  <TM_PriestWardCastLabel>{0} Ver</TM_PriestWardCastLabel>
+  <TM_PriestWardCastDesc>Bir müttefike 24 saat boyunca önleyici {0} yerleştir (15 mana, saatlik hafif mana bakımı, en fazla {1} etkin koruma).</TM_PriestWardCastDesc>
+  <TM_PriestWardApplied>{0}, {2} üzerine {1} bahşetti.</TM_PriestWardApplied>
+  <TM_PriestWardTriggered>Kutsal Yaşam Koruması, {0} adlı kişiyi ağır bir darbeden korudu ve kanamasını durdurdu!</TM_PriestWardTriggered>
+  <TM_PriestWardDismissOne>{0} üzerindeki korumayı kaldır</TM_PriestWardDismissOne>
+  <TM_PriestWardDismissAll>Tüm etkin korumaları kaldır</TM_PriestWardDismissAll>
+  <TM_PriestPrayerLabel>Rahatlama Duası</TM_PriestPrayerLabel>
+  <TM_PriestPrayerDesc>Bir müttefik üzerinde hızlı onarıcı bir dua et (22 mana, 35 sn bekleme): gıda zehirlenmesini temizler, kimyasal yoksunluğu hafifletir ve 12 saat boyunca Merhametli Rahatlama (+%20..+%35 bağışıklık kazanımı, -%15..25 acı) sağlar.</TM_PriestPrayerDesc>
+  <TM_PriestPrayerApplied>{0} adlı kişinin duası {1} için merhametli bir rahatlama getirdi.</TM_PriestPrayerApplied>
+  <TM_EmpathCalmLabel>Çöküntüyü Yatıştır</TM_EmpathCalmLabel>
+  <TM_EmpathCalmDesc>Düşman olmayan bir piyonun etkin zihinsel çöküntüsünü anında sonlandırmak için duygusal kargaşayı em (%{0} ruh hali maliyeti, 60 sn bekleme) ve yatıştırıcı bir berraklık bırak.</TM_EmpathCalmDesc>
+  <TM_EmpathCalmNeedBreak>Hedef şu anda zihinsel bir çöküntü içinde olmalıdır.</TM_EmpathCalmNeedBreak>
+  <TM_EmpathCalmSuccess>{0}, {1} adlı kişinin duygusal fırtınasını emdi ve zihinsel çöküntüsünü sonlandırdı.</TM_EmpathCalmSuccess>
+  <TM_EmpathBurdenLabel>Yükü Paylaş</TM_EmpathBurdenLabel>
+  <TM_EmpathBurdenDesc>Sıkıntılı bir müttefikin en ağır olumsuz anısını yumuşatılmış hâlde empate aktar (%12 ruh hali maliyeti, 90 sn bekleme) ve müttefike derin bir duygusal rahatlama sağla.</TM_EmpathBurdenDesc>
+  <TM_EmpathBurdenNone>{0} adlı kişinin şu anda hafifletilecek ağır bir üzüntüsü yok.</TM_EmpathBurdenNone>
+  <TM_EmpathBurdenSuccess>{0}, {1} üzerindeki '{2}' yükünü kaldırdı.</TM_EmpathBurdenSuccess>
+  <TM_EmpathKindleLabel>Tutkuyu Alevlendir</TM_EmpathKindleLabel>
+  <TM_EmpathKindleDesc>Bir ilhamı feda etmeden bir müttefike rehberlik et (%22 ruh hali maliyeti, 24 saat bekleme): +1 tutku kademesi yükseltilecek bir beceri seç ve 3 gün boyunca Alevlenen Tutku (+%25..+%50 öğrenme hızı) ver.</TM_EmpathKindleDesc>
+  <TM_EmpathKindleSuccess>{0}, {1} adlı kişinin {2} tutkusunu 3 gün boyunca alevlendirdi!</TM_EmpathKindleSuccess>
+  <TM_SymbiosisSurgeLabel>Simbiyotik Dalga</TM_SymbiosisSurgeLabel>
+  <TM_SymbiosisSurgeDesc>Bağlı empattan bir zihinsel berraklık dalgası yansıt (%10 empat ruh hali, 30 sn bekleme): sersemlemeyi/sendelemeyi temizler ve 12 sn boyunca +%15 bilinç, -%50 acı ve +0,35 hareket hızı verir.</TM_SymbiosisSurgeDesc>
+  <TM_SymbiosisSurgeApplied>{0}, {1} içine bir Simbiyotik Dalga kanalize etti!</TM_SymbiosisSurgeApplied>
+  <TM_SymbiosisSeverLabel>Simbiyozu Kopar</TM_SymbiosisSeverLabel>
+  <TM_SymbiosisSeverDesc>Ölümcül geri tepme olmadan empatı uyandırarak simbiyotik bağı her mesafeden güvenle kopar.</TM_SymbiosisSeverDesc>
+  <TM_SymbiosisBacklashSaved>{0}, psişik geri tepmeyle ölümcül simbiyotik geri bildirimden sağ çıktı!</TM_SymbiosisBacklashSaved>
+  <TM_EnchanterRuneLabel>Rün: {0}</TM_EnchanterRuneLabel>
+  <TM_EnchanterRuneDesc>Silah Efsunla tarafından aşılanacak rünü seç (yakın dövüş ve menzilli silahları destekler, yan silah değişimlerinde kalıcıdır ve Kalkan Zırh rünleri sunar) veya bireysel taş ve efsunları seçerek boz.</TM_EnchanterRuneDesc>
+  <TM_EnchanterRune_Random>Rastgele Element</TM_EnchanterRune_Random>
+  <TM_EnchanterRune_Fire>Alev</TM_EnchanterRune_Fire>
+  <TM_EnchanterRune_Ice>Buz</TM_EnchanterRune_Ice>
+  <TM_EnchanterRune_Lit>Yıldırım</TM_EnchanterRune_Lit>
+  <TM_EnchanterRune_Dark>Gölge</TM_EnchanterRune_Dark>
+  <TM_EnchanterRune_Aegis>Kalkan (Zırh)</TM_EnchanterRune_Aegis>
+  <TM_EnchanterRuneSelected>{0}, rünleri {1} olarak uyumladı.</TM_EnchanterRuneSelected>
+  <TM_EnchanterNoWeaponToEnchant>{0}, element silah rünleri için kuşanılmış bir silaha ihtiyaç duyar (veya Kalkan Zırh rününü seç).</TM_EnchanterNoWeaponToEnchant>
+  <TM_EnchanterDispelStoneItem>Taşı kaldır: {0}</TM_EnchanterDispelStoneItem>
+  <TM_EnchanterDispelPawnItem>{0} üzerindeki rünü boz</TM_EnchanterDispelPawnItem>
+  <TM_EnchanterDispelBenchItem>Tezgâh bağını çöz: {0}</TM_EnchanterDispelBenchItem>
+  <TM_EnchanterArtificeLabel>Arkana Ustalığı</TM_EnchanterArtificeLabel>
+  <TM_EnchanterArtificeDesc>Bir çalışma veya araştırma tezgâhına sürekli arkana rünleri işle (25 mana, 30 sn bekleme, en fazla {0} etkin tezgâh). Kullanıcısına +%18..+%32 çalışma/araştırma hızı ve üretilen eşya kalitesini +1 kademe yükseltmek için %20..35 şans verir.</TM_EnchanterArtificeDesc>
+  <TM_EnchanterArtificeInvalid>Bir koloni çalışma tezgâhı veya araştırma tezgâhı seç.</TM_EnchanterArtificeInvalid>
+  <TM_EnchanterArtificeBound>{0}, {1} üzerine Arkana Ustalığı rünleri işledi.</TM_EnchanterArtificeBound>
+  <TM_EnchanterArtificeQualityUp>Arkana Ustalığı, {0} kalitesini {1} seviyesine yükseltti!</TM_EnchanterArtificeQualityUp>
+  <TM_CommanderFocusLabel>Odak Ateşi</TM_CommanderFocusLabel>
+  <TM_CommanderFocusDesc>Görüş hattında öncelikli bir düşman hedef belirle (15 Dayanıklılık, 25 sn bekleme): hedefi 15 sn işaretler (+%15..+%25 alınan hasar, -5..-8 kaçınma) ve yakındaki müttefik nişancılara +3 isabet ve -%15 nişan alma gecikmesi kazandırır.</TM_CommanderFocusDesc>
+  <TM_CommanderFocusInvalid>Menzil içinde görünür bir düşman hedef seç.</TM_CommanderFocusInvalid>
+  <TM_CommanderFocusApplied>{0}, {1} için Odak Ateşi emri verdi!</TM_CommanderFocusApplied>
+  <TM_ApothecaryBrewLabel>Önleyici Demleme</TM_ApothecaryBrewLabel>
+  <TM_ApothecaryBrewDesc>Yakındaki müttefiklerle sıcak bir bitkisel demleme hazırla ve paylaş (20 ot stoku ve 15 Dayanıklılık, 12 saat bekleme): 24 saat boyunca +%15..+%26 bağışıklık kazanımı, daha geniş sıcaklık konforu (-5..-10°C / +4..+8°C), +%20..+%35 zehir direnci ve +4 ruh hali sağlar.</TM_ApothecaryBrewDesc>
+  <TM_ApothecaryBrewLowHerbs>En az 20 ot stoku gerekir (mevcut: {0}).</TM_ApothecaryBrewLowHerbs>
+  <TM_ApothecaryBrewApplied>{0}, {1} kolonistle önleyici bir bitkisel demleme paylaştı.</TM_ApothecaryBrewApplied>
+</LanguageData>

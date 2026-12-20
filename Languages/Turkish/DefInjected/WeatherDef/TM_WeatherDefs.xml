@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HealingRainWD.label>Şifalı yağmur</TM_HealingRainWD.label>
+  <TM_HealingRainWD.description>İyileştirici özelliklere sahip hafif bir yağmur. Şifalı yağmura maruz kalan herhangi bir canlı yaralarını yavaşça iyileştirecektir.</TM_HealingRainWD.description>
+  <TM_HailstormWD.label>dolu fırtınası</TM_HailstormWD.label>
+  <TM_HailstormWD.description>Kara parçalarını ölümcül buz dalgalarıyla örten şiddetli bir dolu sağanağı. Hareket ve isabet ciddi ölçüde zorlaşır.</TM_HailstormWD.description>
+</LanguageData>

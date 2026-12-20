@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Mana Hastalığını temizler (günde {0} şiddet)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Arkana Zayıflığını temizler (doğal iyileşmeye ek olarak günde -{0} şiddet)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Silah uzmanlığı etkin: {0} kademe {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Silah uzmanlığı etkin değil: {0}, bir {1} silahı olarak tanınmıyor</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Silah uzmanlığı etkin değil: {0} menzilli bir silah gerektirir</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0}, {1} rolüne sahip olmalıdır.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>Hedef bir müttefik olmalıdır.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>Koparıldı!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>Etkisizleştirici damga yalnızca bir büyücüye vurulabilir.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Bir Cadı Avcısı tarafından damgalandı — mana örgüsünden koparıldı!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Depolanmış ışık: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Işık büyüsü gücü: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Güç = 2 x ışık / 100 (en az x0.50): 25 ışık = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Kullanım başına harcanan ışık:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Güneş ışığında ve parlak ışıkta dolar; çatı altında ve geceleri daha zayıftır.</TM_LightBar_TipCharge>
+</LanguageData>

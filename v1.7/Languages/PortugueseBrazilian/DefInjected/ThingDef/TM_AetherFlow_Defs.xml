@@ -22,7 +22,7 @@
   <TM_AetherOutlet.label>saída de bomba de éter</TM_AetherOutlet.label>
   <TM_AetherOutlet.description>Poste difusor com válvula manual que libera no ar o mana ou miasma recebido pelo duto.</TM_AetherOutlet.description>
   <TM_AetherCrystallizer.label>cristalizador de mana e miasmas</TM_AetherCrystallizer.label>
-  <TM_AetherCrystallizer.description>Cuba criogênica conectada aos dutos que condensa automaticamente 100 unidades de mana ou miasma em cristais sólidos.</TM_AetherCrystallizer.description>
+  <TM_AetherCrystallizer.description>Cuba criogênica conectada aos dutos que condensa automaticamente 500 unidades de mana ou miasma em cristais sólidos.</TM_AetherCrystallizer.description>
   <TM_ManaCrucible.label>cadinho de mana</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Pilar acelerador compacto que consome 1 Cristal de Mana Puro por dia para conceder +300% de velocidade às bancadas em 6 células, emitindo Éter Selvagem. Também aceita os 4 cristais de impureza.</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>cristal de mana puro</TM_ManaCrystal_Pure.label>

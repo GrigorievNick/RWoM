@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_OxygenMode>Kaynak: {0}</TM_OxygenMode>
+  <TM_OxygenModeMana>Mana</TM_OxygenModeMana>
+  <TM_OxygenModeMagicyte>Majisit</TM_OxygenModeMagicyte>
+  <TM_OxygenModeDesc>Yerel tampondan manayı veya yerel depodan majisiti seçin. Diğer kaynağa otomatik geçiş yapılmaz.</TM_OxygenModeDesc>
+  <TM_OxygenBuffer>Mana: {0} / {1}</TM_OxygenBuffer>
+  <TM_OxygenPaidMagicyte>Kalan kristal şarjı: {0} mana</TM_OxygenPaidMagicyte>
+  <TM_OxygenStatusRunning>Atmosfer alanı etkin</TM_OxygenStatusRunning>
+  <TM_OxygenStatusIdle>Atmosfer alanı etkin değil</TM_OxygenStatusIdle>
+  <TM_OxygenStatusEmpty>Seçilen kaynak tükendi</TM_OxygenStatusEmpty>
+  <TM_OxygenStatusOff>Kapalı veya arızalı</TM_OxygenStatusOff>
+  <TM_OxygenCapacity>Desteklenen alan: {0} hücre; saniyede mana: {1}</TM_OxygenCapacity>
+  <TM_OxygenPressure>Atmosfer alanı gücü: {0}</TM_OxygenPressure>
+  <TM_OxygenOutput>Çıkış: {0}</TM_OxygenOutput>
+  <TM_OxygenOutputDesc>Mana fenerleri aracılığıyla atmosferi veya bağlı VGE tanklarına oksijen beslemesini seçin. Modlar ayrıdır. Boru çıkışı VGE borularıyla bağlı bir oksijen tankı gerektirir; dolu veya bağlantısız tanklar tüketimi durdurur. Mana veya majisit ayrıca seçilir.</TM_OxygenOutputDesc>
+  <TM_OxygenOutputAtmosphere>Atmosfer</TM_OxygenOutputAtmosphere>
+  <TM_OxygenOutputPipe>VGE oksijen ağı</TM_OxygenOutputPipe>
+  <TM_OxygenPipeInfo>Boru çıkışı: 0,1 mana/sn karşılığında en fazla 1 oksijen/sn. Bir VGE oksijen tankı bağlayın; yerleşik pompalar depolanan oksijeni kullanır.</TM_OxygenPipeInfo>
+  <TM_OxygenPipePending>Teslimat bekleyen ödenmiş oksijen: {0}</TM_OxygenPipePending>
+</LanguageData>

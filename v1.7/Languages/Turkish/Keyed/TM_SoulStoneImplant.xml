@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SoulStoneChooseHost>{0} için bir konak seç</TM_SoulStoneChooseHost>
+  <TM_SoulStoneCannotImplant>Canlı, ulaşılabilir bir kolonist, koloni hayvanı, mahkûm veya ziyaretçi gerekir.</TM_SoulStoneCannotImplant>
+  <TM_SoulStoneHarmful>{0}, {1} içine yerleştirilsin mi? Bir mahkûmu veya misafiri ele geçirmek düşmanca bir eylemdir. Aktarım başarılı olursa fraksiyonları düşman olabilir.</TM_SoulStoneHarmful>
+  <TM_SoulStoneRecoveryRemaining>Ruh bu bedende {0} daha iyileşmelidir.</TM_SoulStoneRecoveryRemaining>
+  <TM_SoulStoneNoExitCell>Ruhun çıkabilmesi için konağın yakınında boş yer yok.</TM_SoulStoneNoExitCell>
+</LanguageData>

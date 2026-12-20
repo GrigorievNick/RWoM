@@ -484,7 +484,13 @@ namespace TorannMagic
                                 Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(rect2, manaBd.ReservedCapFraction);
                                 EnergyStatusMetrics.OutlinedLabel(rect2, manaLabel);
                                 if (Mouse.IsOver(rect2))
-                                    TooltipHandler.TipRegion(rect2, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
+                                {
+                                    string tip = Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd);
+                                    string daily = Need_Mana.FormatDailyManaTooltipLines(pawn);
+                                    if (!string.IsNullOrEmpty(daily))
+                                        tip = string.IsNullOrEmpty(tip) ? daily : (tip + "\n" + daily);
+                                    TooltipHandler.TipRegion(rect2, tip);
+                                }
                             }
                             catch
                             {

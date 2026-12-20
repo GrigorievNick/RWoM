@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AllowUndeadCorpse.label>ölümsüz cesetlere izin ver</TM_AllowUndeadCorpse.label>
+  <TM_AllowUndeadCorpse.description>Ölü dirilticiler tarafından ölümsüz olarak diriltilen piyonların cesetlerine izin ver. Bu cesetler sağlık sekmesinde görünen «Ölümsüz» işaretini taşır; kolonist/yabancı ceset anahtarları bunlara uygulanmaz. İşaret kaldırıldığında ölümsüz cesetler taşıma ve kasaplık işlerinden hariç tutulur.</TM_AllowUndeadCorpse.description>
+  <TM_AllowUndeadAnimalCorpse.label>ölümsüz hayvan cesetlerine izin ver</TM_AllowUndeadAnimalCorpse.label>
+  <TM_AllowUndeadAnimalCorpse.description>Ölü dirilticiler tarafından ölümsüz olarak diriltilen hayvanların cesetlerine izin ver. Bu cesetler sağlık sekmesinde görünen «Ölümsüz» işaretini taşır. İşaret kaldırıldığında ölümsüz cesetler taşıma ve kasaplık işlerinden hariç tutulur.</TM_AllowUndeadAnimalCorpse.description>
+</LanguageData>

@@ -1091,7 +1091,13 @@ namespace TorannMagic
                     var manaBd = Hud.TMUpkeepBreakdown.BuildMana(pawn);
                     Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, manaBd.ReservedCapFraction);
                     if (Mouse.IsOver(rowHit))
-                        TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
+                    {
+                        string tip = Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd);
+                        string daily = Need_Mana.FormatDailyManaTooltipLines(pawn);
+                        if (!string.IsNullOrEmpty(daily))
+                            tip = string.IsNullOrEmpty(tip) ? daily : (tip + "\n" + daily);
+                        TooltipHandler.TipRegion(rowHit, tip);
+                    }
                 }
                 else if (staminaLabel != null && label == staminaLabel)
                 {

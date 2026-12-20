@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritPrediction.reportString>geleceği öngörüyor.</TM_SpiritPrediction.reportString>
+  <TM_SpiritAlterFate.reportString>kaderi değiştiriyor.</TM_SpiritAlterFate.reportString>
+  <TM_SpiritAccelerateTime.reportString>zamanı hızlandırıyor.</TM_SpiritAccelerateTime.reportString>
+  <TM_SpiritReverseTime.reportString>zamanı geri sarıyor.</TM_SpiritReverseTime.reportString>
+  <TM_SpiritChronostaticField.reportString>kronostatik alan oluşturuyor.</TM_SpiritChronostaticField.reportString>
+  <TM_SpiritChronostaticField_I.reportString>kronostatik alan oluşturuyor.</TM_SpiritChronostaticField_I.reportString>
+  <TM_SpiritChronostaticField_II.reportString>kronostatik alan oluşturuyor.</TM_SpiritChronostaticField_II.reportString>
+  <TM_SpiritChronostaticField_III.reportString>kronostatik alan oluşturuyor.</TM_SpiritChronostaticField_III.reportString>
+  <TM_SpiritTimeMark.reportString>zaman işareti koyuyor.</TM_SpiritTimeMark.reportString>
+  <TM_SpiritRecall.reportString>bir zaman işaretine dönüyor.</TM_SpiritRecall.reportString>
+</LanguageData>

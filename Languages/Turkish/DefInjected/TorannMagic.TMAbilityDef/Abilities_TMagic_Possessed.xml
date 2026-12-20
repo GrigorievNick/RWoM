@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Spirit Possession-->
+	<TM_SpiritPossession.label>Ele Geçir</TM_SpiritPossession.label>
+	<TM_SpiritPossession.description>Ölü ya da diri fiziksel bir bedeni ele geçirmek, ruh enerjisi kayıp hızını azaltır. Ölü bedenler veya hayvanlar serbestçe ele geçirilebilir ancak kendi başlarına ruh enerjisi üretmezler; yalnızca mevcut bir ruh taşıyıcısına sahip başka bir beden ruh enerjisi üretir. Ancak zaten dolu olan bir bedeni ele geçirmek daha zordur ve ele geçiren ruh, konağın orijinal ruhuyla mücadele edebilir. Ruhun hâlâ enerjisi varsa bedenden çıkıp tekrar gezgin bir ruha dönüşür. Ruh enerjisi tamamen tükenirse varlığı sona erer. Ruh bedenden ayrıldığında beden ilk hâline veya sahibine döner. Ruh enerjisi, fiziksel zarar vererek, Ruh Tüketme ile veya meditasyonla elde edilebilir. Başka bir piyonu ruh emerek öldürmek büyük miktarda ruh soğurur. Ele geçirilmiş piyonun bedeni doğal olarak iyileşmez; yaraları ve hastalıkları yalnızca ruh enerjisi aldığında iyileştirir.</TM_SpiritPossession.description>
+	<!-- Spirit Drain-->
+	<TM_SpiritDrain.label>Ruh Tüketme</TM_SpiritDrain.label>
+	<!-- Distort Spirit-->
+	<TM_DistortSpirit.label>Ruhu Çarpıt (I)</TM_DistortSpirit.label>
+	<TM_DistortSpirit.description>Geniş bir alandaki canlı piyonların ruhu ve bedeni arasındaki dengeyi bozar. Ruh çarpıtmasından etkilenen piyonlar tüm kaynaklardan %20 daha fazla hasar alır.
+
+Menzil: 35
+Kullanım süresi: 3sn
+Bekleme: 60sn</TM_DistortSpirit.description>
+	<TM_DistortSpirit_I.label>Ruhu Çarpıt (II)</TM_DistortSpirit_I.label>
+	<TM_DistortSpirit_I.description>Geniş bir alandaki canlı piyonların ruhu ve bedeni arasındaki dengeyi bozar. Ruh çarpıtmasından etkilenen piyonlar tüm kaynaklardan %20 daha fazla hasar alır.
+
+Menzil: 40
+Kullanım süresi: 2sn
+Bekleme: 45sn</TM_DistortSpirit_I.description>
+	<TM_DistortSpirit_II.label>Ruhu Çarpıt (III)</TM_DistortSpirit_II.label>
+	<TM_DistortSpirit_II.description>Geniş bir alandaki canlı piyonların ruhu ve bedeni arasındaki dengeyi bozar. Ruh çarpıtmasından etkilenen piyonlar tüm kaynaklardan %20 daha fazla hasar alır.
+
+Menzil: 45
+Kullanım süresi: 1,5sn
+Bekleme: 30sn</TM_DistortSpirit_II.description>
+	<TM_DistortSpirit_III.label>Ruhu Çarpıt (IV)</TM_DistortSpirit_III.label>
+	<TM_DistortSpirit_III.description>Geniş bir alandaki canlı piyonların ruhu ve bedeni arasındaki dengeyi bozar. Ruh çarpıtmasından etkilenen piyonlar tüm kaynaklardan %20 daha fazla hasar alır.
+
+Menzil: 50
+Kullanım süresi: 1sn
+Bekleme: 20sn</TM_DistortSpirit_III.description>
+	<!-- Summon Spirit Animal-->
+	<TM_SummonSpiritAnimalMass.label>Ruh Hayvanları</TM_SummonSpiritAnimalMass.label>
+	<TM_SummonSpiritAnimalMass.description>Kısa bir süreliğine her hayvandan 1 ruh çağırır.</TM_SummonSpiritAnimalMass.description>
+	<!-- Spirit Rally-->
+	<TM_SpiritRally.label>Ruh Çağrısı (I)</TM_SpiritRally.label>
+	<TM_SpiritRally.description>Yakın zamanda ölmüş piyonların ruhlarını bir ruh kurdu biçimine bürünüp büyücüye kısa süreliğine yardım etmeleri için çağırır. Ruh çağrısı yalnızca cesetlerin yakınında kullanıldığında etkilidir. Her ceset bir ruh doğurabilir.
+
+Kullanım süresi: 2sn
+Bekleme: 45sn</TM_SpiritRally.description>
+	<TM_SpiritRally_I.label>Ruh Çağrısı (II)</TM_SpiritRally_I.label>
+	<TM_SpiritRally_I.description>Yakın zamanda ölmüş piyonların ruhlarını bir ruh kurdu biçimine bürünüp büyücüye kısa süreliğine yardım etmeleri için çağırır. Ruh çağrısı yalnızca cesetlerin yakınında kullanıldığında etkilidir. Her ceset bir ruh doğurabilir.
+
+Kullanım süresi: 1sn
+Bekleme: 30sn</TM_SpiritRally_I.description>
+	<TM_SpiritRally_II.label>Ruh Çağrısı (III)</TM_SpiritRally_II.label>
+	<TM_SpiritRally_II.description>Yakın zamanda ölmüş piyonların ruhlarını bir ruh kurdu biçimine bürünüp büyücüye kısa süreliğine yardım etmeleri için çağırır. Ruh çağrısı yalnızca cesetlerin yakınında kullanıldığında etkilidir. Her ceset bir ruh doğurabilir.
+
+Kullanım süresi: 0,5sn
+Bekleme: 20sn</TM_SpiritRally_II.description>
+	<TM_SpiritRally_III.label>Ruh Çağrısı (IV)</TM_SpiritRally_III.label>
+	<TM_SpiritRally_III.description>Yakın zamanda ölmüş piyonların ruhlarını bir ruh kurdu biçimine bürünüp büyücüye kısa süreliğine yardım etmeleri için çağırır. Ruh çağrısı yalnızca cesetlerin yakınında kullanıldığında etkilidir. Her ceset bir ruh doğurabilir.
+
+Kullanım süresi: 0sn
+Bekleme: 15sn</TM_SpiritRally_III.description>
+	<!-- Spirit Storm-->
+	<TM_SpiritStorm.label>Ruh Fırtınası</TM_SpiritStorm.label>
+	<TM_SpiritStorm.description>Kayıp, kin ve intikam ruhlarını çeken bir ruh feneri oluşturun. Öfkeli ruh sürüsü hızla gerçekliği ve umudu süpüren bir girdaba dönüşür. Bu fırtınadaki kötücül ruhlar, acı çektirmek için canlıların ruhlarını arar. Ruh fırtınasının yönü oluşturulduktan sonra kısa bir süre kontrol edilebilir.</TM_SpiritStorm.description>
+	<TM_ControlSpiritStorm.label>Ruh Fırtınasını Yönet</TM_ControlSpiritStorm.label>
+	<TM_ControlSpiritStorm.description>Ruh fırtınasını belirtilen konuma yönlendirir.</TM_ControlSpiritStorm.description>
+</LanguageData>

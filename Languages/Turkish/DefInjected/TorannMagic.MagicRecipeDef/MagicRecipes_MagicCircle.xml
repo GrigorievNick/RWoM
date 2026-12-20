@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HeatWaveMR.label>değişim: sıcak hava dalgası</TM_HeatWaveMR.label>
+  <TM_HeatWaveMR.description>Haritayı bir sıcak hava dalgasıyla kaplar.
+Büyücü: 3
+Mana: her biri 50
+Başarısızlık şansı: %5
+Hata geri tepmesi: 0</TM_HeatWaveMR.description>
+  <TM_HeatWaveMR.jobString>sıcak hava dalgası çağırıyor</TM_HeatWaveMR.jobString>
+  <TM_ColdSnapMR.label>değişim: soğuk hava dalgası</TM_ColdSnapMR.label>
+  <TM_ColdSnapMR.description>Haritayı bir soğuk hava dalgasıyla kaplar.
+Büyücü: 3
+Mana: her biri 50
+Başarısızlık şansı: %5
+Hata geri tepmesi: 0</TM_ColdSnapMR.description>
+  <TM_ColdSnapMR.jobString>soğuk hava dalgası çağırıyor</TM_ColdSnapMR.jobString>
+  <TM_NameWindMR.label>değişim: isimler rüzgârı</TM_NameWindMR.label>
+  <TM_NameWindMR.description>Harita genelinde birkaç gün sürecek şiddetli rüzgârlar çıkarır.
+Büyücü: 1
+Mana: her biri 40
+Başarısızlık şansı: %10
+Hata geri tepmesi: 6</TM_NameWindMR.description>
+  <TM_NameWindMR.jobString>rüzgâr çağırıyor</TM_NameWindMR.jobString>
+  <TM_PsychicSootheMR.label>değişim: psişik yatışma</TM_PsychicSootheMR.label>
+  <TM_PsychicSootheMR.description>Yatıştırıcı psişik yayılımlar oluşturur.
+Büyücü: 3
+Mana: her biri 50
+Başarısızlık şansı: %25
+Hata geri tepmesi: 10</TM_PsychicSootheMR.description>
+  <TM_PsychicSootheMR.jobString>psişik yatışma oluşturuyor</TM_PsychicSootheMR.jobString>
+  <TM_HealingRainMR.label>değişim: şifalı yağmur</TM_HealingRainMR.label>
+  <TM_HealingRainMR.description>Haritayı şifalı bir yağmurla yıkar.
+Büyücü: 1
+Mana: her biri 60
+Başarısızlık şansı: %20
+Hata geri tepmesi: 10</TM_HealingRainMR.description>
+  <TM_HealingRainMR.jobString>şifalı yağmur oluşturuyor</TM_HealingRainMR.jobString>
+  <TM_NaturesGiftMR.label>değişim: doğanın armağanı</TM_NaturesGiftMR.label>
+  <TM_NaturesGiftMR.description>Yararlı, rastgele bir doğa olayı başlatır.
+Büyücü: 3
+Mana: her biri 40
+Başarısızlık şansı: %25
+Hata geri tepmesi: 12</TM_NaturesGiftMR.description>
+  <TM_NaturesGiftMR.jobString>olay olasılığını değiştiriyor</TM_NaturesGiftMR.jobString>
+  <TM_CallOfTheWildMR.label>değişim: yabanın çağrısı</TM_CallOfTheWildMR.label>
+  <TM_CallOfTheWildMR.description>Vahşi hayvanların dikkatini çeker.
+Büyücü: 2
+Mana: her biri 60
+Başarısızlık şansı: %20
+Hata geri tepmesi: 12</TM_CallOfTheWildMR.description>
+  <TM_CallOfTheWildMR.jobString>olay olasılığını değiştiriyor</TM_CallOfTheWildMR.jobString>
+  <TM_TerrestrialBeaconMR.label>değişim: yeryüzü işareti</TM_TerrestrialBeaconMR.label>
+  <TM_TerrestrialBeaconMR.description>Düşen nesnelerin yörüngesini yakına inecek şekilde değiştirir.
+Büyücü: 2
+Mana: her biri 60
+Başarısızlık şansı: %25
+Hata geri tepmesi: 12</TM_TerrestrialBeaconMR.description>
+  <TM_TerrestrialBeaconMR.jobString>olay olasılığını değiştiriyor</TM_TerrestrialBeaconMR.jobString>
+  <TM_MeteorFallMR.label>büyü: meteor yağmuru</TM_MeteorFallMR.label>
+  <TM_MeteorFallMR.description>Yakınlara birkaç meteorun düşmesine neden olur.
+Büyücü: 3
+Mana: her biri 60
+Başarısızlık şansı: %15
+Hata geri tepmesi: 0</TM_MeteorFallMR.description>
+  <TM_MeteorFallMR.jobString>Meteor çağırıyor</TM_MeteorFallMR.jobString>
+  <TM_CreateSkeletonMR.label>Büyü: iskelet</TM_CreateSkeletonMR.label>
+  <TM_CreateSkeletonMR.description>Tek bir cesetten canlandırılmış bir iskelet oluşturur; koloniyi 5 gün veya yok edilene kadar savunur.
+Büyücü: 1
+Mana: her biri 50
+Başarısızlık şansı: %10
+Hata geri tepmesi: 8</TM_CreateSkeletonMR.description>
+  <TM_CreateSkeletonMR.jobString>iskelet oluşturuyor</TM_CreateSkeletonMR.jobString>
+  <TM_CreateGiantSkeletonMR.label>Büyü: dev iskelet</TM_CreateGiantSkeletonMR.label>
+  <TM_CreateGiantSkeletonMR.description>Bir ceset yığınından canlandırılmış dev bir iskelet oluşturur; koloniyi 5 gün veya yok edilene kadar savunur.
+Büyücü: 4
+Mana: her biri 50
+Başarısızlık şansı: %25
+Hata geri tepmesi: 12</TM_CreateGiantSkeletonMR.description>
+  <TM_CreateGiantSkeletonMR.jobString>İskelet diriltiyor</TM_CreateGiantSkeletonMR.jobString>
+  <TM_SummonSpiritMR.label>Büyü: gezgin ruh</TM_SummonSpiritMR.label>
+  <TM_SummonSpiritMR.description>Gezgin bir ruh çağırır.
+Büyücü: 3
+Mana: her biri 40
+Başarısızlık şansı: %25
+Hata geri tepmesi: 15</TM_SummonSpiritMR.description>
+  <TM_SummonSpiritMR.jobString>gezgin ruh çağırıyor</TM_SummonSpiritMR.jobString>
+  <TM_RuunbledMR.label>Büyü: gizemli silah</TM_RuunbledMR.label>
+  <TM_RuunbledMR.description>Gizemli bir silah çağırır.
+Büyücü: 3
+Mana: her biri 60
+Başarısızlık şansı: %50
+Hata geri tepmesi: 10</TM_RuunbledMR.description>
+  <TM_RuunbledMR.jobString>gizemli silah çağırıyor</TM_RuunbledMR.jobString>
+  <TM_ArcaneAugmentationMR.label>Büyü: arkana güçlendirmesi</TM_ArcaneAugmentationMR.label>
+  <TM_ArcaneAugmentationMR.description>Kolonistlere çok sayıda arkana güçlendirmesi uygular.
+Büyücü: 3
+Azami hedef: 10
+Mana: her biri 40
+Başarısızlık şansı: %15
+Hata geri tepmesi: 6</TM_ArcaneAugmentationMR.description>
+  <TM_ArcaneAugmentationMR.jobString>arkana güçlendirmeleri uyguluyor</TM_ArcaneAugmentationMR.jobString>
+  <TM_BlightWildlifeMR.label>Büyü: yaban hayatı felaketi</TM_BlightWildlifeMR.label>
+  <TM_BlightWildlifeMR.description>Haritadaki tüm vahşi faunayı vebaya yakalandırır.
+Büyücü: 3
+Mana: her biri 40
+Başarısızlık şansı: %15
+Hata geri tepmesi: 6</TM_BlightWildlifeMR.description>
+  <TM_BlightWildlifeMR.jobString>yaban hayatını lanetliyor</TM_BlightWildlifeMR.jobString>
+  <TM_BeastialRageMR.label>Büyü: yırtıcı öfkesi</TM_BeastialRageMR.label>
+  <TM_BeastialRageMR.description>Haritadaki yırtıcıları öfkelendirir ve öfkelerini düşmanlarınıza yönlendirir.
+Büyücü: 2
+Mana: her biri 40
+Başarısızlık şansı: %35
+Hata geri tepmesi: 10</TM_BeastialRageMR.description>
+  <TM_BeastialRageMR.jobString>yırtıcıları öfkelendiriyor</TM_BeastialRageMR.jobString>
+  <TM_ArcaneInspirationMR.label>Büyü: arkana ilhamı</TM_ArcaneInspirationMR.label>
+  <TM_ArcaneInspirationMR.description>Arkana vahiyleri arar ve ilham bahşeder.
+Büyücü: 1
+Mana: her biri 50
+Başarısızlık şansı: %15
+Hata geri tepmesi: 6</TM_ArcaneInspirationMR.description>
+  <TM_ArcaneInspirationMR.jobString>arkana sırlarına dalıyor</TM_ArcaneInspirationMR.jobString>
+  <TM_DivineBlessingMR.label>Büyü: ilahi kutsama</TM_DivineBlessingMR.label>
+  <TM_DivineBlessingMR.description>Hasta piyonlara merhamet göstermesi için yüce bir güce yakarır.
+Büyücü: 3
+Mana: her biri 60
+Başarısızlık şansı: %40
+Hata geri tepmesi: 0</TM_DivineBlessingMR.description>
+  <TM_DivineBlessingMR.jobString>ilahi kutsama arıyor</TM_DivineBlessingMR.jobString>
+  <TM_SummonDemonMR.label>büyü: iblis çağrısı *sınav*</TM_SummonDemonMR.label>
+  <TM_SummonDemonMR.description>İblis bir rakip çeker.
+Büyücü: 6
+Mana: her biri 40
+Başarısızlık şansı: %20
+Hata geri tepmesi: 20</TM_SummonDemonMR.description>
+  <TM_SummonDemonMR.jobString>iblis çağırıyor</TM_SummonDemonMR.jobString>
+  <TM_SummonWanderingLichMR.label>büyü: gezgin liç çağrısı *sınav*</TM_SummonWanderingLichMR.label>
+  <TM_SummonWanderingLichMR.description>Gezgin bir liçin dikkatini çeker.
+Büyücü: 6
+Mana: her biri 40
+Başarısızlık şansı: %20
+Hata geri tepmesi: 20</TM_SummonWanderingLichMR.description>
+  <TM_SummonWanderingLichMR.jobString>liç çağırıyor</TM_SummonWanderingLichMR.jobString>
+</LanguageData>

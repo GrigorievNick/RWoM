@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BestiaryAttacks>Doğal saldırılar: {0}.</TM_BestiaryAttacks>
+  <TM_BestiaryRelated>İlişkili biçimler: {0}.</TM_BestiaryRelated>
+  <TM_BestiaryGolem>Golem, iş istasyonunda uyandırılır. Gövdesi, mevcut yükseltmeleri ve hangi işleri yapabileceğini belirler.</TM_BestiaryGolem>
+  <TM_BestiaryElemental>Bir büyücü, müttefik olarak bir elementali çağırabilir. Element yarıkları da düşman elementalleri serbest bırakır. Her elementin küçük, sıradan ve büyük biçimleri vardır.</TM_BestiaryElemental>
+  <TM_BestiaryDemon>İblis saldırısı sırasında ortaya çıkar. İki iblis de mesafeyi kapatabilir ve uzaktan saldırabilir. Büyük iblis seri atışlar yapar.</TM_BestiaryDemon>
+  <TM_BestiaryMinion>Bir büyücü, kolonide yardım etmesi için bir hizmetkâr çağırabilir. Büyü ayrıca daha büyük bir hizmetkâr da yaratabilir.</TM_BestiaryMinion>
+  <TM_BestiarySentinel>Bir tehdit yaklaştığında nöbetçi taşından çıkar. Büyünün gücü, üç nöbetçiden hangisinin ortaya çıkacağını belirler.</TM_BestiarySentinel>
+  <TM_BestiarySkeleton>Gezgin lich olayı sırasında lich, koloniye karşı iskeletler ve dev iskeletler gönderebilir.</TM_BestiarySkeleton>
+  <TM_BestiarySpiritAnimal>Bu üç hayvan, toplu ruh hayvanı çağırmayla veya bağlı bir koruyucu ruh olarak ortaya çıkabilir.</TM_BestiarySpiritAnimal>
+  <TM_BestiarySpiritWolf>Ruh kurtları, ruh kurdu çağırma büyüsüyle veya Ruh Çağrısı ile savaşa çağrılabilir.</TM_BestiarySpiritWolf>
+  <TM_BestiaryDireWolf>Bir şekil değiştirici bu kurt biçimine bürünebilir.</TM_BestiaryDireWolf>
+  <TM_BestiarySpirit>Bir büyü çemberindeki ele geçirici ruh ritüeli, gezgin bir ruh çağırır. Ele geçirme, ruhun bir konak aracılığıyla hareket etmesini sağlar.</TM_BestiarySpirit>
+  <TM_BestiaryPoppi>Çağrılan bir Poppi hedefe doğru sıçrar. Öldüğünde oluşan patlama yakındaki hedeflerde yanıklara neden olur.</TM_BestiaryPoppi>
+  <TM_BestiaryTower>Eski büyücü kulesi kayıtları için korunmuş bir muhafız. Yeni bir oyunda standart bir karşılaşma bulunmaz.</TM_BestiaryTower>
+  <TM_BestiaryEther>Odyssey. Bir eter geçidi, bu dost işçiyi bir günlüğüne çağırmak için 100 majoyakıt harcar.</TM_BestiaryEther>
+  <TM_BestiaryStation>İş istasyonu: {0}.</TM_BestiaryStation>
+  <TM_BestiaryUpgrades>Mevcut yükseltmeler: {0}.</TM_BestiaryUpgrades>
+</LanguageData>

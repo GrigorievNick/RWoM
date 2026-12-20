@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WeatherMage.degreeDatas.0.label>Hava Büyücüsü</TM_WeatherMage.degreeDatas.0.label>
+  <TM_WeatherMage.degreeDatas.0.description>[PAWN_nameDef] barometrik akışları ve canlı gökyüzünü hisseder: sıcağa ve soğuğa daha kolay dayanır, bitkiler ve araştırmalarla daha hızlı çalışır, ancak yeraltı işlerini sevmez ve büyük hava büyüleri arasında geniş mana rezervini daha ölçülü yeniler.</TM_WeatherMage.degreeDatas.0.description>
+</LanguageData>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Demon_Body.label>iblis gövdesi</Demon_Body.label>
+  <Demon_Spine.label>zırhlı omurga</Demon_Spine.label>
+  <Demon_Abdomen.label>karın</Demon_Abdomen.label>
+  <Demon_Chest.label>iblis göğsü</Demon_Chest.label>
+  <Demon_Heart.label>iblis kalbi</Demon_Heart.label>
+  <Demon_Heart_Hidden.label>gölge kalbi</Demon_Heart_Hidden.label>
+  <Demon_RibCage.label>göğüs kafesi</Demon_RibCage.label>
+  <Demon_LeftLung.label>sol akciğer</Demon_LeftLung.label>
+  <Demon_RightLung.label>sağ akciğer</Demon_RightLung.label>
+  <Demon_Head.label>baş</Demon_Head.label>
+  <Demon_Neck.label>boyun</Demon_Neck.label>
+  <Demon_DeathMask.label>zırhlı ölüm maskesi</Demon_DeathMask.label>
+  <Demon_Skull.label>zırhlı kafatası</Demon_Skull.label>
+  <Demon_Brain.label>beyin</Demon_Brain.label>
+  <Demon_Horn1.label>sol boynuz</Demon_Horn1.label>
+  <Demon_Horn2.label>sol üst boynuz</Demon_Horn2.label>
+  <Demon_Horn3.label>sağ üst boynuz</Demon_Horn3.label>
+  <Demon_Horn4.label>sağ boynuz</Demon_Horn4.label>
+  <Demon_SightSensor.label>iç görüş</Demon_SightSensor.label>
+  <Demon_SixthSense.label>iç his</Demon_SixthSense.label>
+  <Demon_Mandible.label>çene kemiği</Demon_Mandible.label>
+  <Demon_LeftWing.label>sol kanat</Demon_LeftWing.label>
+  <Demon_RightWing.label>sağ kanat</Demon_RightWing.label>
+  <Demon_LeftArm.label>sol kol</Demon_LeftArm.label>
+  <Demon_RightArm.label>sağ kol</Demon_RightArm.label>
+  <Demon_LeftLeg.label>sol bacak</Demon_LeftLeg.label>
+  <Demon_RightLeg.label>sağ bacak</Demon_RightLeg.label>
+</LanguageData>

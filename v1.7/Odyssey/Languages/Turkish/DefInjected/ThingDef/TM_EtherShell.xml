@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <SpellOf_EtherShell.label>Eter Kabuğu</SpellOf_EtherShell.label>
+  <SpellOf_EtherShell.description>Genel büyüleri öğrenebilen bir büyücüye Eter Kabuğu öğretir. Büyücüyü veya dost bir karakteri bir gün boyunca vakumdan ve aşırı soğuktan korur. Tam vakum direnci sağlar, vakum yanıklarını önler ve en düşük konforlu sıcaklığı 300 C düşürür. Mermilerden, ateşten veya sıcaktan korumaz ve yaraları iyileştirmez. Etkin durumdayken istiflenemez veya yenilenemez.</SpellOf_EtherShell.description>
+  <TM_CastScroll_EtherShell.label>eter kabuğu büyü parşömeni</TM_CastScroll_EtherShell.label>
+  <TM_CastScroll_EtherShell.description>Büyücüyü veya dost bir karakteri bir gün boyunca vakumdan ve aşırı soğuktan korur. Tam vakum direnci sağlar, vakum yanıklarını önler ve en düşük konforlu sıcaklığı 300 C düşürür. Mermilerden, ateşten veya sıcaktan korumaz ve yaraları iyileştirmez. Etkin durumdayken istiflenemez veya yenilenemez. Envanterden kullanılır. Başarılı kullanımdan sonra bir parşömen tüketir. Mana veya öğrenilmiş büyü olmadan herkes kullanabilir. Sabit bir günlük süre. Menzil: 12 hücre. Hazırlık: 1 saniye. Bekleme süresi: 60 saniye.</TM_CastScroll_EtherShell.description>
+  <TM_SpellStaff_EtherShell.label>yüklü eter kabuğu asası</TM_SpellStaff_EtherShell.label>
+  <TM_SpellStaff_EtherShell.description>Büyücüyü veya dost bir karakteri bir gün boyunca vakumdan ve aşırı soğuktan korur. Tam vakum direnci sağlar, vakum yanıklarını önler ve en düşük konforlu sıcaklığı 300 C düşürür. Mermilerden, ateşten veya sıcaktan korumaz ve yaraları iyileştirmez. Etkin durumdayken istiflenemez veya yenilenemez. Ana silah olarak kuşanılır. 10 kullanım hakkı taşır; yeniden şarj edilemez ve son kullanımdan sonra kaybolur. Mana veya öğrenilmiş büyü olmadan herkes kullanabilir. Sabit bir günlük süre. Menzil: 12 hücre. Hazırlık: 1 saniye. Bekleme süresi: 60 saniye.</TM_SpellStaff_EtherShell.description>
+</LanguageData>

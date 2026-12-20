@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <TM_WikiTitle>Büyü Kitabı Ansiklopedisi</TM_WikiTitle>
+  <TM_WikiSearch>Ara:</TM_WikiSearch>
+  <TM_WikiEmpty>Eşleşen madde bulunamadı.</TM_WikiEmpty>
+  <TM_WikiTab_Path>Yolum</TM_WikiTab_Path>
+  <TM_WikiTab_Classes>Sınıflar</TM_WikiTab_Classes>
+  <TM_WikiTab_Spells>Büyüler</TM_WikiTab_Spells>
+  <TM_WikiTab_Martial>Savaş</TM_WikiTab_Martial>
+  <TM_WikiTab_Bestiary>Yaratıklar</TM_WikiTab_Bestiary>
+  <TM_WikiTab_Mechanics>Mekanikler</TM_WikiTab_Mechanics>
+  <TM_WikiBackTooltip>Geri</TM_WikiBackTooltip>
+  <TM_WikiForwardTooltip>İleri</TM_WikiForwardTooltip>
+  <TM_WikiSearchPlaceholder>Başlık, etiket, açıklama ara...</TM_WikiSearchPlaceholder>
+  <TM_WikiMatchesCount>{0} / {1}</TM_WikiMatchesCount>
+  <TM_WikiInfoCard>Bilgi Kartı</TM_WikiInfoCard>
+  <TM_WikiRelatedLinks>İlgili Maddeler</TM_WikiRelatedLinks>
+  <TM_WikiRelatedItems>Eşyalar ve Binalar</TM_WikiRelatedItems>
+  <TM_WikiOpenLoadouts>Dizilim Yöneticisini Aç</TM_WikiOpenLoadouts>
+  <TM_WikiFilter_All>Tümü</TM_WikiFilter_All>
+  <TM_WikiFilter_Magic>Büyü</TM_WikiFilter_Magic>
+  <TM_WikiFilter_Might>Kudret</TM_WikiFilter_Might>
+  <TM_WikiFilter_Hybrid>Hibrit</TM_WikiFilter_Hybrid>
+  <TM_WikiFilter_MyPawn>Bu Piyon</TM_WikiFilter_MyPawn>
+  <TM_WikiFilter_Learned>Öğrenildi</TM_WikiFilter_Learned>
+  <TM_WikiFilter_Scrolls>Parşömenler</TM_WikiFilter_Scrolls>
+  <TM_WikiFilter_Novice>Çırak</TM_WikiFilter_Novice>
+  <TM_WikiFilter_Odyssey>Odyssey</TM_WikiFilter_Odyssey>
+  <TM_WikiFilter_Stamina>Dayanıklılık</TM_WikiFilter_Stamina>
+  <TM_WikiFilter_Passive>Pasif</TM_WikiFilter_Passive>
+  <TM_WikiFilter_Golems>Golemler</TM_WikiFilter_Golems>
+  <TM_WikiFilter_Summons>Çağrılar</TM_WikiFilter_Summons>
+  <TM_WikiFilter_Hostile>Düşman</TM_WikiFilter_Hostile>
+  <TM_WikiFilter_Core>Temel</TM_WikiFilter_Core>
+  <TM_WikiFilter_Crafting>Zanaat</TM_WikiFilter_Crafting>
+  <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
+  <TM_WikiFilter_Interactive>Etkileşimli</TM_WikiFilter_Interactive>
+  <TM_WikiDomain_Magic>Büyü</TM_WikiDomain_Magic>
+  <TM_WikiDomain_Might>Kudret</TM_WikiDomain_Might>
+  <TM_WikiDomain_Hybrid>Hibrit</TM_WikiDomain_Hybrid>
+  <TM_WikiClassicTag>Klasik</TM_WikiClassicTag>
+  <TM_WikiOnPawn>Piyonda etkin</TM_WikiOnPawn>
+  <TM_WikiLearnedTag>Öğrenildi</TM_WikiLearnedTag>
+  <TM_WikiNotLearnedTag>Öğrenilmedi</TM_WikiNotLearnedTag>
+  <TM_WikiInteractiveTag>Etkileşimli Örnek</TM_WikiInteractiveTag>
+  <TM_WikiResearched>Araştırıldı</TM_WikiResearched>
+  <TM_WikiLocked>Kilitli</TM_WikiLocked>
+  <TM_WikiManaShort>{0} MN</TM_WikiManaShort>
+  <TM_WikiStaminaShort>{0} DY</TM_WikiStaminaShort>
+  <TM_WikiPassiveShort>Pasif</TM_WikiPassiveShort>
+  <TM_WikiRanksShort>{0} kademe</TM_WikiRanksShort>
+  <TM_WikiClassCurrentStage>Seçili piyonun mevcut aşaması: {0}.</TM_WikiClassCurrentStage>
+  <TM_WikiMartialClasses>Erişebilen sınıflar: {0}.</TM_WikiMartialClasses>
+  <TM_WikiWeaponReq>Gerekli ekipman: {0}.</TM_WikiWeaponReq>
+  <TM_WikiPassiveNote>Pasif yetenek: öğrenildiğinde otomatik olarak etkinleşir ve etkin bir kullanım yuvası kaplamaz.</TM_WikiPassiveNote>
+  <TM_WikiRankInspector>Etkileşimli Kademe İnceleyici</TM_WikiRankInspector>
+  <TM_WikiRankBase>Taban</TM_WikiRankBase>
+  <TM_WikiStat_Mana>Mana</TM_WikiStat_Mana>
+  <TM_WikiStat_Stamina>Dayanıklılık</TM_WikiStat_Stamina>
+  <TM_WikiStat_Cooldown>Bekleme</TM_WikiStat_Cooldown>
+  <TM_WikiStat_Warmup>Hazırlık</TM_WikiStat_Warmup>
+  <TM_WikiStat_Range>Menzil</TM_WikiStat_Range>
+  <TM_WikiStat_Radius>Yarıçap</TM_WikiStat_Radius>
+  <TM_WikiStat_Violent>Şiddet</TM_WikiStat_Violent>
+  <TM_WikiYes>Evet</TM_WikiYes>
+  <TM_WikiNo>Hayır</TM_WikiNo>
+  <TM_WikiSeconds>{0} sn</TM_WikiSeconds>
+  <TM_WikiCells>{0} kare</TM_WikiCells>
+  <TM_WikiSelf>Kendi</TM_WikiSelf>
+  <TM_WikiBlockedByManaAllergy>Mana Alerjisi nedeniyle bu piyon için engellendi</TM_WikiBlockedByManaAllergy>
+  <TM_WikiStageStepper>Etkileşimli İlerleme Aşamaları</TM_WikiStageStepper>
+  <TM_WikiStageBook>Gerekli Kitap: {0}</TM_WikiStageBook>
+  <TM_WikiStageOffering>Yükseliş Sunusu: {0}</TM_WikiStageOffering>
+  <TM_WikiStageSpells>Bu aşamada açılan büyüler:</TM_WikiStageSpells>
+  <TM_WikiStageNoSpells>Bu aşamada yeni etkin büyü listelenmemiş (sınıf pasiflerine / sınavlara bak).</TM_WikiStageNoSpells>
+  <TM_WikiBestiaryCat_Golems>Golem</TM_WikiBestiaryCat_Golems>
+  <TM_WikiBestiaryCat_Summons>Çağrı</TM_WikiBestiaryCat_Summons>
+  <TM_WikiBestiaryCat_Hostile>Düşman</TM_WikiBestiaryCat_Hostile>
+  <TM_WikiBestiaryQuickStat>Can x{0} · Hız {1}</TM_WikiBestiaryQuickStat>
+  <TM_WikiBestiaryStatsTitle>Canlı Savaş İstatistikleri</TM_WikiBestiaryStatsTitle>
+  <TM_WikiStat_HPScale>Sağlık Ölçeği</TM_WikiStat_HPScale>
+  <TM_WikiStat_MoveSpeed>Hareket Hızı</TM_WikiStat_MoveSpeed>
+  <TM_WikiStat_BodySize>Beden Boyutu</TM_WikiStat_BodySize>
+  <TM_WikiStat_ArmorSharp>Zırh (Delici)</TM_WikiStat_ArmorSharp>
+  <TM_WikiStat_ArmorBlunt>Zırh (Ezici)</TM_WikiStat_ArmorBlunt>
+  <TM_WikiStat_MarketValue>Piyasa Değeri</TM_WikiStat_MarketValue>
+  <TM_WikiMechCat_Core>Temel Mekanikler</TM_WikiMechCat_Core>
+  <TM_WikiMechCat_Crafting>Arkana Zanaatı</TM_WikiMechCat_Crafting>
+  <TM_WikiMechCat_Odyssey>Odyssey Uzay Büyüsü</TM_WikiMechCat_Odyssey>
+  <TM_WikiMechCat_DLC>DLC Özelliği</TM_WikiMechCat_DLC>
+  <TM_WikiGuide_Network>Majoyakıt Güç Ağı</TM_WikiGuide_Network>
+  <TM_WikiGuide_SpaceSupport>Yörünge ve Uzay Desteği</TM_WikiGuide_SpaceSupport>
+  <TM_WikiGuide_SpaceSpells>Yörünge Uzay Büyüleri</TM_WikiGuide_SpaceSpells>
+  <TM_WikiResearchStatus>Gerekli Araştırma</TM_WikiResearchStatus>
+  <TM_WikiMech_HardModeHealing_Title>Zor Mod Büyülü İyileştirme</TM_WikiMech_HardModeHealing_Title>
+  <TM_WikiMech_HardModeHealing_Body>Mod Ayarlarında büyü yoluyla anında tam savaş iyileşmesini önleyen isteğe bağlı zorluk modu.\n\nEtkinleştirildiğinde büyülü iyileştirme %45 etkililikte başlar ve hastaya Arkana İyileşme Yorgunluğu uygular. Tekrarlanan büyülü iyileştirmeler, yorgunluk zamanla azalana kadar %10 alt sınırına dek düşer. İyileştir, Gelişmiş İyileştirme, İyileştirme Çemberi, Yenilenme, İyileştirme Totemi, Yatıştırıcı Merhem, Kutsal Gazap, İçsel İyileştirme ve İyileştirme Büyü Eşyalarına uygulanır.</TM_WikiMech_HardModeHealing_Body>
+  <TM_WikiSim_HardHeal_Title>Etkileşimli İyileşme Yorgunluğu Simülatörü</TM_WikiSim_HardHeal_Title>
+  <TM_WikiSim_HardHeal_Setting>Mevcut Mod Ayarı: {0}</TM_WikiSim_HardHeal_Setting>
+  <TM_WikiSim_Enabled>ETKİN</TM_WikiSim_Enabled>
+  <TM_WikiSim_Disabled>DEVRE DIŞI (%100 iyileştirme)</TM_WikiSim_Disabled>
+  <TM_WikiSim_BaseHeal>Taban İyileştirme Miktarı: {0} Can</TM_WikiSim_BaseHeal>
+  <TM_WikiSim_CastHeal>İyileştir Kullan (+%25 yorgunluk)</TM_WikiSim_CastHeal>
+  <TM_WikiSim_CastRegen>Yenilenme Nabzı (+%4)</TM_WikiSim_CastRegen>
+  <TM_WikiSim_Reset>Sıfırla</TM_WikiSim_Reset>
+  <TM_WikiSim_FatigueBar>Arkana İyileşme Yorgunluğu: %{0} · Sonraki İyileştirme Çarpanı: %{1} ({2} Can)</TM_WikiSim_FatigueBar>
+  <TM_WikiSim_LastCast>Son kullanım {1} Can üzerinden {0} Can iyileştirdi (%{2}). {3} kullanımda toplam iyileştirilen: {4} Can.</TM_WikiSim_LastCast>
+  <TM_WikiMech_ManaAllergy_Title>Mana Alerjisi (Özellik ve Biotech Geni)</TM_WikiMech_ManaAllergy_Title>
+  <TM_WikiMech_ManaAllergy_Body>Mana Alerjisi özelliğine veya Biotech genine sahip bir piyon arkana enerjiyi fiziksel olarak reddeder.\n\nKısıtlamalar: Büyücü olarak uyanamaz; büyü sınıfı kitaplarını, İçgörü Değerli Taşlarını (Büyü) veya büyü parşömenlerini okuyamaz; İdeoloji büyü bahşedişini alamaz; Diriltme, Zamanı Geri Alma veya Diriltme Büyü Eşyalarıyla diriltilemez.\n\nFaydalar: +0,15 Hareket Hızı, +4 Yakın Dövüş Kaçınma Şansı, +%15 Zehir Direnci, -%25 Psişik Duyarlılık ve tüm Kudret (Savaş) sınıflarına tam erişim.</TM_WikiMech_ManaAllergy_Body>
+  <TM_WikiSim_Allergy_Title>Etkileşimli Uyumluluk Denetleyicisi</TM_WikiSim_Allergy_Title>
+  <TM_WikiSim_Allergy_Live>Seçili piyon ({0}): {1}</TM_WikiSim_Allergy_Live>
+  <TM_WikiSim_Allergy_Has>MANA ALERJİSİ VAR</TM_WikiSim_Allergy_Has>
+  <TM_WikiSim_Allergy_None>Mana Alerjisi Yok</TM_WikiSim_Allergy_None>
+  <TM_WikiSim_Allergy_Toggle>Mana Alerjisini Simüle Et: {0}</TM_WikiSim_Allergy_Toggle>
+  <TM_WikiSim_Allergy_RowMagic>Büyü Kitapları, Parşömenler ve İçgörü Değerli Taşı (Büyü)</TM_WikiSim_Allergy_RowMagic>
+  <TM_WikiSim_Allergy_RowRes>Büyülü Diriltme ve Zamanı Geri Alma</TM_WikiSim_Allergy_RowRes>
+  <TM_WikiSim_Allergy_RowMight>Kudret / Savaş Sınıfları ve Savaş El Kitapları</TM_WikiSim_Allergy_RowMight>
+  <TM_WikiSim_Allowed>İZİN VERİLİR</TM_WikiSim_Allowed>
+  <TM_WikiSim_Blocked>ENGELLENDİ</TM_WikiSim_Blocked>
+  <TM_WikiMech_AbilityBar_Title>Yetenek Çubuğu ve Dizilimler</TM_WikiMech_AbilityBar_Title>
+  <TM_WikiMech_AbilityBar_Body>Yüksek seviyeli büyücüler ve hibritlerde komut çubuğunu düzenli tut.\n\nDizilimler: Tüm RWoM yeteneklerini gizlemek veya en fazla 6 özel dizilim (ör. Savaş, İyileştirme, Yardımcı) oluşturmak için Yetenek Çubuğu düğmesine tıkla. Menüyü açmadan dizilimler arasında hızla geçmek için Shift tuşuna basılı tutup düğmeye tıkla. Köşe rozetleri [OTO] (otomatik yetenekler) ile [AURA] (sürekli aç/kapa auraları) arasındaki farkı netçe gösterir.\n\nKısayollar ve Görsel Seçenekler: 1-10 yetenek yuvalarını, Eter Akışı katmanlarını (F7 yerel / F8 gezegensel), Büyü Kitabını, Koloni Atlasını ve Dizilim geçişini yeniden atamak için Mod Ayarları -&gt; Kısayollar'ı aç. Yeni (Vanilla + RWoM) ve Klasik yetenek simgeleri arasında geçiş yapmak için Mod Ayarları -&gt; Ekran'ı aç. Perspective Shift oyuncu avatarlarıyla tam uyumludur.
+
+Entegrasyonlar: RimHUD, [LFS] UI Rethemed, Alpha Books, ICE: Codex ve In-game wiki. Sakin mahkûmlarda savaş aurası gizlenir; Işık Büyücüsü Işık göstergesi ve Süper Asker silah göstergesi geliştirildi.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiSim_Bar_Title>Etkileşimli Dizilim Durumu</TM_WikiSim_Bar_Title>
+  <TM_WikiSim_Bar_State>{0} üzerindeki mevcut mod: {1} ({2} kayıtlı dizilim)</TM_WikiSim_Bar_State>
+  <TM_WikiSim_Bar_Hidden>Tüm RWoM yetenekleri gizli</TM_WikiSim_Bar_Hidden>
+  <TM_WikiSim_Bar_All>Tüm yetenekler gösteriliyor</TM_WikiSim_Bar_All>
+  <TM_WikiMech_ArcaneVat_Title>Arkana Büyütme Teknesi (Biotech Orta Çağ)</TM_WikiMech_ArcaneVat_Title>
+  <TM_WikiMech_ArcaneVat_Body>Elektrik ve endüstriyel bileşenler yerine doğrudan Ham Majisit ile çalışan, şebeke dışı bir orta çağ Biotech büyütme teknesi.\n\nGüç kablosu gerektirmez, Güneş Patlamalarını yok sayar ve yalnızca aktif olarak bir piyon veya embriyo büyütürken günde 4 Ham Majisit tüketir. Arkana Dövme ile açılır.</TM_WikiMech_ArcaneVat_Body>
+  <TM_WikiSim_Vat_Title>Etkileşimli Ham Majisit Yakıt Hesaplayıcısı</TM_WikiSim_Vat_Title>
+  <TM_WikiSim_Vat_Days>Büyüme Süresi: {0} gün</TM_WikiSim_Vat_Days>
+  <TM_WikiSim_Vat_Result>Tahmini Ham Majisit ihtiyacı: {0} birim (4/gün hızında, 60 kapasite = tam dolumda 15 gün). Gerekli elektrik: 0 W.</TM_WikiSim_Vat_Result>
+  <TM_WikiMech_Progression_Title>Sınıf İlerleyişi ve Disiplinler</TM_WikiMech_Progression_Title>
+  <TM_WikiMech_FleshDev_Title>Et Gelişimi (Ölümsüz Hizmetkârlar)</TM_WikiMech_FleshDev_Title>
+  <TM_WikiMech_FleshDev_Body>Diriltilen Ölümsüzler Et Gelişimi yoluyla evrimleşerek Yutma ile özel savaş veya işçilik özelliklerini açar.\n\nOtomatik Yutma ve Ceset Koruması: Bir Ölümsüz hizmetkârda Otomatik Yutmayı etkinleştir (veya tüm hizmetkârları tek seferde açıp durdurmak için Nekromansör/Lich ana düğmelerini kullan); böylece modlu HAR uzaylı ırkları dâhil düşen düşman baskıncılarını temizlerler. Hizmetkârların kolonistleri, ganimet hayvanlarını veya işaretlenmiş cesetleri asla tüketmemesi için Değerli Cesetleri Koru ayarını açık tut.\n\nOtomatik Kuşanma: İzin verilmedikçe koloni silahlarını almamaları için her Ölümsüz hizmetkârda otomatik silah kuşanma varsayılan olarak KAPALIDIR.</TM_WikiMech_FleshDev_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Koloni Atlası, Koloninin Kalbi ve Alt Çekirdekler</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>Koloni Atlası (alt Atlas sekmesi), anıtsal arkana altyapıyla güçlendirilen koloni çapında pasif bir takımyıldızdır.
+
+Koloninin Kalbi ve Alt Çekirdekler: Yerleşiminin merkez dikilitaşını inşa etmek için Koloninin Kalbini araştır (harita başına maks. 1). Etkin Atlas yükünle orantılı olarak ortam Eterini (veya bağlı boru/haznelerden Saf Manayı; Eter Akışı kapalıyken Ham Majisiti) pasif biçimde çeker. Her Kademe 3+ alt dal (6 disiplinde toplam 18), Kalbin 8,9 kare içinde inşa edilmiş 1 etkin Atlas Alt Çekirdeği gerektirir.
+
+Bilgi Ağacı: Bilgi Odunu verir. Eter Akışı etkinken bir haritada daha fazla ağaç yetiştirmek, ortam mana iştahlarını doğrusal olmayan biçimde artırır — sulanmadığı sürece %50 yerel Eterin altında büyüme yavaşlar ve %20'nin altında durur. Eter Akışı kapalıyken her harita en fazla 5 etkin Bilgi Ağacını destekler.
+
+Para Birimleri, Mühürler ve Çekirdek Parçaları: Kademe 1 giriş düğümleri Gelişim Notları kullanır. Kademe 2–4 düğümleri ve tüm Sv. 2+ yükseltmeler Eter Kodeksleri gerektirir (Yazım Masasında 2 Not, 150 Ham Majisit ve Saf Mana Kristalleri veya Yeşim + Altından üretilir). Kademe 2 dallarının mührünü açmak ve genel Düğüm Ustalık Sınırını Sv. 6'ya kadar yükseltmek için yalnızca görevlerden gelen 10 Kadim Aksiyom Parçasını toplayıp bir Bilgi Mührü birleştir. Kalp Stabilizasyonu I/II/III (-%20 / -%40 / -%60 pasif mana tüketimi) araştırmalarını açmak için yalnızca nadir tüccarların sattığı Çekirdek Parçalarını satın al ve Araştırma Masasında çöz.
+
+Yenilikler: Gelişim Notları ve Kadim Aksiyom Parçaları vanilla görev ödüllerinde de çıkar; Bilgelik Ağaçları Eter açlığında kuruyup ölür; tüketim oranları mod ayarlarından değiştirilebilir.</TM_WikiMech_ColonyAtlas_Body>
+  <TM_ShowClassAura>Büyücü ve savaşçıların etrafında sınıf aurasını göster</TM_ShowClassAura>
+  <TM_ShowClassAuraDesc>Büyü ve savaş piyonlarının altında hafif renkli bir aura çizer. Oyuncu kolonistleri bunu yalnızca seferberken gösterir; düşman ve tarafsız piyonlar her zaman gösterir.</TM_ShowClassAuraDesc>
+  <TM_OpenModGuide>Sınıf ve Büyü Rehberi (Ansiklopedi)</TM_OpenModGuide>
+  <TM_OpenModGuideDesc>Tüm sınıfları, büyüleri, savaş tekniklerini, çağrıları, golemleri ve mekanikleri kapsayan etkileşimli A RimWorld of Magic rehberini aç.</TM_OpenModGuideDesc>
+  <TM_WikiClassAbilityRoster>Sınıf Büyüleri ve Yetenekleri ({0}) — kademeleri incelemek ve önizlemek için herhangi bir yeteneğe tıkla</TM_WikiClassAbilityRoster>
+  <TM_WikiFilter_Aether>Eter</TM_WikiFilter_Aether>
+  <TM_WikiMechCat_Aether>Eter ve Ley Hatları</TM_WikiMechCat_Aether>
+  <TM_WikiSim_DisabledShort>Devre dışı</TM_WikiSim_DisabledShort>
+  <TM_WikiMech_AetherFlow_Title>Eter Akışı, Ley Hatları ve Özler</TM_WikiMech_AetherFlow_Title>
+  <TM_WikiMech_AetherFlow_Body>Eter Akışı hem dünya küresi hem de her yerel harita üzerinde ortam mana yoğunluğunu, rüzgârla sürüklenen ley hatlarını ve element safsızlıklarını simüle eder (Mod Ayarlarından istediğin zaman açılıp kapatılabilir).\n\nYoğunluk Bölgeleri: Normal ortam yoğunluğu %100 civarındadır. Büyü yapmak büyücünün karesinden ve komşu karelerden mana çeker — yoğun yaylımlar Mana Açlığı (&lt;%35, daha yavaş mana yenilenmesi ve zayıf büyüler) yaratarak büyücüleri taze akımlara kaymaya teşvik eder. Doğal açık gökyüzü yakınsaması Mana Dalgasına (%140-200, daha hızlı yenilenme ve güçlenmiş büyüler) yol açar. Yapay sıkıştırma &gt;=%215 ise Arkana Aşırı Yükünü tetikler (Golemmansör Rünleriyle hafifletilmez veya tahliye edilmezse acı ve dengesizlik).\n\nÖz Safsızlıkları: Yerel akımlar Anima Lütfu (Nekrotik Miazma ve Hiçlik Sisini arındırır ve uyumu hızlandırır), Vahşi Eter (kaotik büyü dalgalanmaları), Nekrotik Miazma (Ölümsüzleri/nekromansiyi güçlendirir, canlıları tüketir) ve Hiçlik Sisi (Anomali Hiçlik Monolitleri çevresindeki sızıntı dâhil psiyonik/hiçlik bozulması) taşır. Canlı akışı incelemek ve [CB] Renk Körü Dostu Cividis/Okabe-Ito paletlerini açıp kapatmak için F7 (harita) veya F8 (dünya) tuşuna bas.</TM_WikiMech_AetherFlow_Body>
+  <TM_WikiSim_Aether_Title>Etkileşimli Eter Hücresi ve Safsızlık Simülatörü</TM_WikiSim_Aether_Title>
+  <TM_WikiSim_Aether_LivePawn>{0} altındaki canlı hücre: %{1} yoğunluk</TM_WikiSim_Aether_LivePawn>
+  <TM_WikiSim_Aether_Density>Simüle Hücre Yoğunluğu: %{0}</TM_WikiSim_Aether_Density>
+  <TM_WikiSim_Aether_ZoneStarved>Mana Açlığı (&lt;%35)</TM_WikiSim_Aether_ZoneStarved>
+  <TM_WikiSim_Aether_ZoneNormal>Dengeli Akış (%35-139)</TM_WikiSim_Aether_ZoneNormal>
+  <TM_WikiSim_Aether_ZoneSurge>Mana Dalgası (%140-214)</TM_WikiSim_Aether_ZoneSurge>
+  <TM_WikiSim_Aether_ZoneOverload>Arkana Aşırı Yükü (%215+)</TM_WikiSim_Aether_ZoneOverload>
+  <TM_WikiSim_Aether_ZoneBar>{0} · Mana Yenilenmesi ~%{1}</TM_WikiSim_Aether_ZoneBar>
+  <TM_WikiSim_Aether_ImpBtn>Öz Safsızlığı: {0}</TM_WikiSim_Aether_ImpBtn>
+  <TM_WikiSim_Aether_Imp_Pure>Saf Eter</TM_WikiSim_Aether_Imp_Pure>
+  <TM_WikiSim_Aether_Imp_Anima>Anima Lütfu</TM_WikiSim_Aether_Imp_Anima>
+  <TM_WikiSim_Aether_Imp_Wild>Vahşi Eter</TM_WikiSim_Aether_Imp_Wild>
+  <TM_WikiSim_Aether_Imp_Necrotic>Nekrotik Miazma</TM_WikiSim_Aether_Imp_Necrotic>
+  <TM_WikiSim_Aether_Imp_Void>Hiçlik Sisi</TM_WikiSim_Aether_Imp_Void>
+  <TM_WikiSim_Aether_ImpDesc_Pure>Element yozlaşması veya yan etkisi olmayan temiz temel ley hattı akımı.</TM_WikiSim_Aether_ImpDesc_Pure>
+  <TM_WikiSim_Aether_ImpDesc_Anima>Nekrotik Miazma ve Hiçlik Sisini etkin biçimde etkisizleştirip yakındaki büyücüleri yatıştıran doğal yaşam rezonansı.</TM_WikiSim_Aether_ImpDesc_Anima>
+  <TM_WikiSim_Aether_ImpDesc_Wild>Ham büyü oynaklığını ve öngörülemez boşalmaları artıran değişken arkana girdapları.</TM_WikiSim_Aether_ImpDesc_Wild>
+  <TM_WikiSim_Aether_ImpDesc_Necrotic>Cesetlerden ve afetten gelen ölüm uyumlu miazma; nekromansiyi ve Ölümsüzleri güçlendirirken canlı kolonistleri yorar.</TM_WikiSim_Aether_ImpDesc_Necrotic>
+  <TM_WikiSim_Aether_ImpDesc_Void>Kadim hiçlik sızıntısı (Anomali Monolitleri çevresindeki gibi); akıl sağlığını büker ve büyü karşıtı hiçlik teknolojisine güç verir.</TM_WikiSim_Aether_ImpDesc_Void>
+  <TM_WikiMech_AetherEng_Title>Eter Mimarisi, Pompalar, Pota ve Büyü Karşıtı Teçhizat</TM_WikiMech_AetherEng_Title>
+  <TM_WikiMech_AetherEng_Body>Ortam manasını hem büyücüler hem de büyücü olmayan kolonistler için kontrol et, depola ve silahlandır.\n\nPasif Mimari (Arkana İnşaat ve Mana Depolama): İletken Duvarlar, Engelleyici Duvarlar, Filtreleme Duvarları (safsızlıkları arındırır), Eter Izgaraları, Arkana Kanalları, rezonant Mana Odunu / Majisit / Arkaleum Heykelleri ve Eter Hazneleri kullanarak oda akımlarını elektriksiz şekillendir.\n\nGüçlendirilmiş Ağ (Eter Mühendisliği): Seçici Eter Pompaları, seçilen özleri Eter Boruları üzerinden Eter Çıkışlarına taşır veya filtreler (%10 düşük güç bekleme ve yapılandırılabilir başlat/durdur yoğunluk histerezis eşikleriyle). Eter Usturlapları gezegensel dalgaları 72 saat önceden tahmin eder; Eter Kristalleştiricileri Saf, Anima, Vahşi, Nekrotik ve Hiçlik Mana Kristallerini (ve havan mermilerini) yoğunlaştırır; Mana Potaları majisiti yapılandırılabilir hedef yoğunluk sınırları, yakıt dondurma bekleme modu ve etkin zanaatkâr Eko moduyla ortam manasına yakar.\n\nBüyücü Olmayanlar İçin Dengeleyiciler: Savaşçıları Modüler Eter Kemerleriyle donat, düşman büyücüleri susturmak için ölümcül olmayan Nekrotik/Hiçlik Eter Susturma Bombaları at (düşman baskıncılar da bunları taktiksel kullanır!), Saha Eter Bastırıcıları konuşlandır ve çevre hatlarını Eter Ark Taretleriyle savun.
+
+Yenilikler: Eter Tuzağı, Kristalleştirici 5x Eter (500/600/700) ve 1 oyun günü (60.000 tick), zemin altı kanallar, 14 Neolitik/Ortaçağ varyantı (Medieval Overhaul elektriksiz), 4 kristalli ve renkli taçlı Çan Bastırıcı, hafif Pomana yayılımı (maks. %115).</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_ArcaneProsthetics_Title>Arkana Protezleri, Golemmansör Rünleri ve Kristal Aşırı Yükü</TM_WikiMech_ArcaneProsthetics_Title>
+  <TM_WikiMech_ArcaneProsthetics_Body>Kolonistleri rünik biyonikler ve Golemmansör rezonansıyla geliştir.\n\nArkana ve Egemen İmplantlar: Arkana Protezleri ve Egemen İmplantlar ile açılır (Jewelry modu etkinken 1:1 Elmas/Yakut/Safir değerli taş değişimini destekler). Küçük veya Büyük Arkana İmplantlayıcılarla uzuv, göz, omurga, kalp, akciğer, karaciğer ve böbrekleri cerrahi travma olmadan acısızca tak.\n\nGolemmansör Rünleri ve Rezonansı: Rünik cerrahiyi yalnızca Rün Oymacılığına sahip bir Golemmansör yapabilir (+%20/+%24/+%28/+%32 parça verimliliği için 100 Ham Majisit + 1 Mana İksiri, veya mevcut bir rünü yerinde yükseltmek için 40 Ham Majisit + 1 Mana İksiri). Bir Arkana veya Egemen proteze rün oymak Arkana İmplant Rezonansını uyandırır — bonus parça verimliliği, ekstra büyü gücü, daha hızlı bekleme süreleri ve Arkana Aşırı Yükü acısına karşı koruma kazandırır.\n\n7 Günlük Kristal Aşırı Yükü: Kalite ve istatistik bonuslarını 7 gün boyunca +%25 aşırı yüklemek için kurulu herhangi bir arkana implanta doğrudan bir Saf Mana Kristali uygula.</TM_WikiMech_ArcaneProsthetics_Body>
+  <TM_WikiSim_Implant_Title>Etkileşimli İmplant + Rün + Kristal Sinerji Hesaplayıcısı</TM_WikiSim_Implant_Title>
+  <TM_WikiSim_Implant_Tier_Runic>Kademe I: Rünik</TM_WikiSim_Implant_Tier_Runic>
+  <TM_WikiSim_Implant_Tier_Aether>Kademe II: Eter</TM_WikiSim_Implant_Tier_Aether>
+  <TM_WikiSim_Implant_Tier_Sovereign>Kademe III: Egemen</TM_WikiSim_Implant_Tier_Sovereign>
+  <TM_WikiSim_Implant_RuneNone>Rün: Yok</TM_WikiSim_Implant_RuneNone>
+  <TM_WikiSim_Implant_RuneRank>Golemmansör Rünü {0}</TM_WikiSim_Implant_RuneRank>
+  <TM_WikiSim_Implant_CrystalBtn>7g Kristal: {0}</TM_WikiSim_Implant_CrystalBtn>
+  <TM_WikiSim_Implant_Summary>Tahmini Parça Verimliliği: %{0} · Büyü Gücü Rezonansı: +%{1} · Aşırı Yük Acı Kalkanı</TM_WikiSim_Implant_Summary>
+  <TM_WikiSim_Implant_CostLine>Rün Oyma: {0} Majisit · Yerinde Rün Yükseltme: {1} Majisit · Kristal Takviyesi: {2} gün</TM_WikiSim_Implant_CostLine>
+  <TM_WikiMech_VfxReactions_Title>Element Tepkimeleri ve GPU Gölgelendirici Görsel Kademeleri</TM_WikiMech_VfxReactions_Title>
+  <TM_WikiMech_VfxReactions_Body>Taktiksel savaş alanı komboları için element okullarını birleştir ve RimWorld 1.7 Waylith GPU büyü gölgelendiricilerini özelleştir.\n\n5 Element Tepkimesi: Çakışan element durumları kombo etkileri patlatır — Erime (Ateş + Buz: termal şok ve zırh zayıflığı), İletim (Yıldırım + Buz/Yağmur: ıslanmış veya donmuş hedefler arasında zincir şok), Tutulma (Kutsal/Işık + Gölge: ışıklı-hiçlik patlaması), Kızıl Parçalanma (Kan + Buz: donmuş kan patlaması ve kanama artışı) ve Orman Yangını (Doğa/Druid + Ateş: yayılan dikenli yangın).\n\n3 GPU Görsel Kademesi: Mod Ayarları -&gt; Ekran'dan veya ilk açılış görsel kademe penceresinden Klasik (hafif eski parçacıklar), Gelişmiş (dengeli Waylith gölgelendiricileri) veya Ultra (tam bozulma, yıldırım arkları, şok dalgaları ve hava durumu gölgelendiricileri) seçeneğini belirle.</TM_WikiMech_VfxReactions_Body>
+  <TM_WikiMech_Progression_RespecAndPlan>Sıfırlama ve İleri Otomatik Seviye Planlayıcısı (BP Planla): Harcanan beceri puanlarını Sıfırla düğmesiyle iade edip yeniden dağıtmak için herhangi bir piyonun Büyü Kitabını aç veya gelecekteki yetenek yükseltmelerini önceden sıraya almak için BP Planla'yı aç — piyon seviye atladıkça puanlar açılır pencerelerle oyunu bölmeden planına göre otomatik harcanır.</TM_WikiMech_Progression_RespecAndPlan>
+  <TM_WikiMech_NecroControl_Title>Ölümsüz Kontrol Sınırı ve Nekromantik Dikilitaş</TM_WikiMech_NecroControl_Title>
+  <TM_WikiMech_NecroControl_Body>Ölümsüz ordularını ortam Eteri bakımı, Biotech tarzı kontrol yuvaları ve dikilitaşlarla dengeler.
+
+50%/100% Tamponu: Eter Akışı açıkken ölümsüzler gizli tamponlarını %50'de %100'e kadar ortam Eterinden doldurur; yalnızca Eter yetersizse Nekromanserin manasına başvurur.
+
+Artan Vergi: Temel güvenli sınır 5 yuvadır (1.5+ boyutlu canavarlar 2 yuva kaplar). Sınır üstündeki her 5 yuva kişisel mana payını katlar: x1, x2, x2.5, x3, x3.5…
+
+Nekromantik Kontrol Dikilitaşı: Koloni Kalbi araştırması gerekir (harita/büyücü başına maks. 4, Kalbe 8.9 kare mesafede). 2 günde 1 Nekrotik Kristal tüketir (maks. 5) ve +5 güvenli yuva ekler (toplam 25).</TM_WikiMech_NecroControl_Body>
+</LanguageData>

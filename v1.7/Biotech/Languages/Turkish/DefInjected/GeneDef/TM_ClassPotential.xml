@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaGene.label>mana</TM_ManaGene.label>
+  <TM_StaminaGene.label>dayanıklılık</TM_StaminaGene.label>
+  <TM_ManaGene.description>Sınıfı olmayan bir taşıyıcı büyülü potansiyel kazanır ve bir büyü sınıfı öğrenebilir. Zaten bir sınıfı olan bir karakter için bu gen onun büyüsünü işaretler; başka bir sınıf veya potansiyel vermez. Taşıyıcıların çocukları gizli büyücü geniyle doğabilir.</TM_ManaGene.description>
+  <TM_StaminaGene.description>Sınıfı olmayan bir taşıyıcı fiziksel potansiyel kazanır ve bir savaşçı sınıfı öğrenebilir. Zaten bir sınıfı olan bir karakter için bu gen onun kudretini işaretler; başka bir sınıf veya potansiyel vermez. Taşıyıcıların çocukları uyuyan savaşçı geniyle doğabilir.</TM_StaminaGene.description>
+</LanguageData>

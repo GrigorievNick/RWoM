@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+    <li>r_roleName-&gt;cadı avcısı</li>
+    <li>r_roleName-&gt;büyücü kırıcı</li>
+    <li>r_roleName-&gt;kökünü kazıyan</li>
+    <li>r_roleName-&gt;mühür muhafızı</li>
+  </TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+  <TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+    <li>r_roleName-&gt;talim ustası</li>
+    <li>r_roleName-&gt;çavuş</li>
+    <li>r_roleName-&gt;mareşal</li>
+    <li>r_roleName-&gt;kılıç eğitmeni</li>
+  </TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+</LanguageData>

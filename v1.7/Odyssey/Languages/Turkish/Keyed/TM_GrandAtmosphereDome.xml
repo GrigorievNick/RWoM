@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GrandDomeRitual>Atmosfer kubbesini etkinleştir (ritüel)</TM_GrandDomeRitual>
+  <TM_GrandDomeUnavailable>Çalışır durumda, yakıtlı bir kubbe ve %10 harcayıp %20 koruyabilecek kadar manaya sahip bir büyücü gerektirir.</TM_GrandDomeUnavailable>
+  <TM_GrandDomeUnarmed>Etkin değil: etkinleştirme ritüeli gerekli</TM_GrandDomeUnarmed>
+  <TM_GrandDomeStandby>Beklemede: başka bir kubbe bu haritayı koruyor</TM_GrandDomeStandby>
+  <TM_GrandDomeActive>Etkin: tüm yerel harita boyunca atmosfer</TM_GrandDomeActive>
+  <TM_GrandDomeLowFuel>Atmosfer kubbesi yakıtı az: {0} gün kaldı.</TM_GrandDomeLowFuel>
+  <TM_GrandDomeExhausted>Atmosfer kubbesinin yakıtı tükendi. Yakıt doldurun ve yeni bir etkinleştirme ritüeli gerçekleştirin.</TM_GrandDomeExhausted>
+</LanguageData>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ArcaneForge_ElephantSpear.label>fil mızrağı</ArcaneForge_ElephantSpear.label>
+  <ArcaneForge_ElephantSpear.description>Fil mızrağı, fil dişlerinden üretilmiştir ve genellikle ödül avcıları ya da kabile şefleri için bir statü sembolüdür. Kullanıcının dövüş yeteneklerini daha da artırmak için sapına küçük büyüler kazınmıştır.
+
+Bu silah büyülüdür ve eğitimli büyücülere ile savaşçılara ek faydalar sağlar:
+Azami Enerji: +%10
+Hasar Artışı: +%10
+Arkana Direnci: +%20</ArcaneForge_ElephantSpear.description>
+  <ArcaneForge_ElephantSpear.jobString>Fil mızrağı dövülüyor</ArcaneForge_ElephantSpear.jobString>
+  <ArcaneForge_ThrumboAxe.label>thrumbo baltası</ArcaneForge_ThrumboAxe.label>
+  <ArcaneForge_ThrumboAxe.description>Majisitten yapılmış bir tokayla birleştirilen Thrumbo boynuzlarıyla üretilmiş bir balta. Bu toka arkana potansiyel depolar ve balta savrulduğunda bunu fiziksel güce dönüştürerek birden fazla rakibi yarabilen güçlü darbeler indirmesini sağlar. Kullanıcının gücünü artırmak için sapına büyülü rünler de kazınmıştır.
+
+Bu silah büyülüdür ve eğitimli büyücülere ile savaşçılara ek faydalar sağlar:
+Azami Enerji: +%10
+Hasar Artışı: +%20
+Arkana Direnci: +%30</ArcaneForge_ThrumboAxe.description>
+  <ArcaneForge_ThrumboAxe.jobString>Thrumbo baltası dövülüyor</ArcaneForge_ThrumboAxe.jobString>
+  <ArcaneForge_ThrumboSaber.label>thrumbo palası</ArcaneForge_ThrumboSaber.label>
+  <ArcaneForge_ThrumboSaber.description>Thrumbo boynuzundan dövülmüş ve arkana enerjisiyle doldurulmuş jilet keskinliğinde bir bıçak. Thrumbo palası metal bıçaklardan daha hafiftir ve en kalın zırhlar dışındaki her zırhı kesebilir. Hız ve ölümcüllük için tasarlandığından pek çok kılıç ustası bu silahı tercih eder. Ek büyüler kullanıcıyı hızlandırarak saldırı hızını kısa süreliğine iki katına çıkarabilir.
+
+Bu silah büyülüdür ve eğitimli büyücülere ile savaşçılara ek faydalar sağlar:
+Yetenek Bekleme Süresi: -%10
+Hasar Artışı: +%10
+Vuruşta Hız (%25)</ArcaneForge_ThrumboSaber.description>
+  <ArcaneForge_ThrumboSaber.jobString>Thrumbo palası dövülüyor</ArcaneForge_ThrumboSaber.jobString>
+  <ArcaneForge_ElephantBow.label>Fil yayı</ArcaneForge_ElephantBow.label>
+  <ArcaneForge_ElephantBow.description>Fil dişleri biçiminde bir yay. Dişler sertliği ve ağırlığı azaltmak için kutsanır ve esnekliği artıran büyülü bir karışımda bekletilerek yumuşatılır. Fil yayı, uzun yaylara kıyasla uzak hedeflerde menzil ve isabette önemli iyileştirmeler sunar ancak kullanımı biraz daha zordur.
+
+Fil yayı küçük büyülerle bezenmiştir ve pek çok deneyimli korucu ve avcının tercih ettiği silahtır.
+
+Bu silah büyülüdür ve eğitimli büyücülere ile savaşçılara ek faydalar sağlar:
+Azami Enerji: +%5
+Enerji Yenilenmesi: +%5
+Hasar Artışı: +%10
+Bekleme Süresi: -%10</ArcaneForge_ElephantBow.description>
+  <ArcaneForge_ElephantBow.jobString>Fil yayı dövülüyor</ArcaneForge_ElephantBow.jobString>
+  <ArcaneForge_ThrumBow.label>Thrumbo yayı</ArcaneForge_ThrumBow.label>
+  <ArcaneForge_ThrumBow.description>Thrumbo boynuzundan yapılmış bir yay. Boynuz hafifletmek için kutsanır ve ardından malzemeye nadir bir esneklik kazandıran büyülü bir karışımda yumuşatılır. Silah ayrıca büyüler ve arkana oymalarla güçlendirilmiştir. Yayın neredeyse bilinçli olduğu ve zihinsel bir bağ aracılığıyla kullanıcının hedefi tutmasına yardım ettiği söylenir. Okları neredeyse her zaman gönderildikleri yere gider; ancak bu güvenilirlik nişancıyı sık sık aşırı özgüvenli hale getirir.
+
+Bu silah büyülüdür ve eğitimli büyücülere ile savaşçılara ek faydalar sağlar:
+Azami enerji: +%20
+Enerji yenilenmesi: +%10
+Hasar artışı: +%20
+Bekleme süresi: -%10
+Sınıf deneyimi kazanımı: -%20</ArcaneForge_ThrumBow.description>
+  <ArcaneForge_ThrumBow.jobString>Thrumbo yayı dövülüyor</ArcaneForge_ThrumBow.jobString>
+  <ArcaneForge_Replication.label>Kopyalama Ocağı</ArcaneForge_Replication.label>
+  <ArcaneForge_Replication.description>Nesneleri kopyalamak için veri depolama</ArcaneForge_Replication.description>
+  <ArcaneForge_Replication.jobString>kopyalama</ArcaneForge_Replication.jobString>
+  <ArcaneForge_Replication_Restore.label>Kopyalama Ocağı</ArcaneForge_Replication_Restore.label>
+  <ArcaneForge_Replication_Restore.description>Nesneleri kopyalamak için veri depolama</ArcaneForge_Replication_Restore.description>
+  <ArcaneForge_Replication_Restore.jobString>kopyalama</ArcaneForge_Replication_Restore.jobString>
+  <ArcaneForge_ChunkToMagicyte.jobString>Kaya parçası manayla dolduruluyor.</ArcaneForge_ChunkToMagicyte.jobString>
+  <ArcaneForge_ChunkToMagicyte.label>kaya parçasını doldur</ArcaneForge_ChunkToMagicyte.label>
+  <ArcaneForge_ChunkToMagicyte.description>Majisit oluşturmak için taş parçalarını manayla doldurur.</ArcaneForge_ChunkToMagicyte.description>
+</LanguageData>

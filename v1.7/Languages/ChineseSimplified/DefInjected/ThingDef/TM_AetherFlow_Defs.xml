@@ -22,7 +22,7 @@
   <TM_AetherOutlet.label>魔力管道排放口</TM_AetherOutlet.label>
   <TM_AetherOutlet.description>带手动截止手轮的立柱式扩散排放口。可将管道输送来的魔力或废气排入周围空气——既可用于给法师圣所增压，也可将魔力坩埚的狂野以太废气排到室外。</TM_AetherOutlet.description>
   <TM_AetherCrystallizer.label>魔力与瘴气结晶器</TM_AetherCrystallizer.label>
-  <TM_AetherCrystallizer.description>连接魔力泵送管道的低温凝结釜。无需殖民者操作，即可将管网输入的 100 单位纯净魔力或特定瘴气自动凝结为纯净魔晶或杂质水晶锭。</TM_AetherCrystallizer.description>
+  <TM_AetherCrystallizer.description>连接魔力泵送管道的低温凝结釜。无需殖民者操作，即可将管网输入的 500 单位纯净魔力或特定瘴气自动凝结为纯净魔晶或杂质水晶锭。</TM_AetherCrystallizer.description>
   <TM_ManaCrucible.label>魔力坩埚加速器</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>紧凑型工坊加速柱：每天消耗 1 枚纯净魔晶，为周围 6 格内所有生产工作台提供 +300% 工作速度加成（不可叠加）。燃烧纯净魔晶时会向室内排放狂野以太废气——请用隔魔屏蔽墙封闭车间，并用选择性虹吸泵抽走废气！也可装填 4 种杂质水晶：仙灵（+180%速度与+6心情）、狂野（+400%超频）、死灵（+350%速度与修复亡灵）、虚空（+300%速度并增幅法阵与魔像台）。</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>纯净魔晶锭</TM_ManaCrystal_Pure.label>

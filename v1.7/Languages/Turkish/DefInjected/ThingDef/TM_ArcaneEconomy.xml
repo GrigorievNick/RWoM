@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StaminaTonic.label>zindelik toniği</TM_StaminaTonic.label>
+  <TM_StaminaTonic.description>Pomana özü ve Majisit tozundan yapılan simyasal savaşçı toniği. Bağımlılık riski olmadan anında %45 dayanıklılık yeniler ve 8 saat boyunca yenilenmesini +%25 hızlandırır.</TM_StaminaTonic.description>
+  <TM_ChiElixir.label>Çi meridyen iksiri</TM_ChiElixir.label>
+  <TM_ChiElixir.description>Keşişler ve dövüş ustaları için bitkisel arkana demi. Anında +35 Çi ve %25 dayanıklılık doldurur, 8 saat boyunca +4 kaçınma ve -%12 yetenek bekleme süresi sağlar.</TM_ChiElixir.description>
+  <TM_PsiDraught.label>psi odaklanma özütü</TM_PsiDraught.label>
+  <TM_PsiDraught.description>+40 psiyonik enerji (ve Royalty +%20 psi odağı) yenileyen ve 8 saat boyunca yetenek gücünü +%15 artıran parıldayan nöro-arkana özüt.</TM_PsiDraught.description>
+  <TM_BloodVessel.label>kızıl kan şişesi</TM_BloodVessel.label>
+  <TM_BloodVessel.description>Yoğunlaştırılmış yaşam gücü içeren sızdırmaz arkana kap. Kan büyücüleri savaşlar arasında fazla rezervlerini sağabilir; tüketmek anında +45 Kan Büyüsü ve +%15 mana kazandırır.</TM_BloodVessel.description>
+  <TM_MealPomanaLavish.label>sırlı pomana şöleni</TM_MealPomanaLavish.label>
+  <TM_MealPomanaLavish.description>Arkana ateşi üzerinde taze malzemelerle karamelize edilerek seçkin bir yemeğe dönüştürülmüş acı pomana püresi. Lüks yemek morali verir ve hafifçe +%12 mana ile dayanıklılık yeniler.</TM_MealPomanaLavish.description>
+  <TM_LichPhylactery.label>Liç filakterisi</TM_LichPhylactery.label>
+  <TM_LichPhylactery.description>Ruh tutma nekromansi rünleri taşıyan obsidyen ve altından kutsal emanet kabı. Koloninin bir Liçine bağlanıp 100 Majisit ile doldurulduğunda ölümcül darbeyi engeller ve Liçin bedenini filakteri yanında diriltir (ruh matrisi bekleme süresi — 3 gün).</TM_LichPhylactery.description>
+</LanguageData>

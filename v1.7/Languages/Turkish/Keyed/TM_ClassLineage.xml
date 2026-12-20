@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_LineageMagic>Büyü soyu</TM_LineageMagic>
+  <TM_LineageMight>Savaşçı soyu</TM_LineageMight>
+  <TM_LineageActive>{0}, {1}. nesil\nYetenek hasarı: +{2}. Kaynak yenilenmesi: +{3}.</TM_LineageActive>
+  <TM_LineageDormant>{0}, {1}. nesil (uykuda)</TM_LineageDormant>
+</LanguageData>

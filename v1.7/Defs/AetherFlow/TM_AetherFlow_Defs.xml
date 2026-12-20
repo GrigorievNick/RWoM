@@ -12,7 +12,7 @@
     <streamlineColor>(0.42, 0.95, 0.64, 0.88)</streamlineColor>
     <annihilatesWithDefName>TM_Impurity_AnimaGrace</annihilatesWithDefName>
     <annihilationRate>0.42</annihilationRate>
-    <decayPerStep>0.0035</decayPerStep>
+    <decayPerStep>0.00045</decayPerStep>
     <viscosityFactor>1.15</viscosityFactor>
     <harmfulFilterable>true</harmfulFilterable>
     <minExposureDensity>0.20</minExposureDensity>
@@ -28,7 +28,7 @@
     <slotIndex>1</slotIndex>
     <overlayColor>(0.82, 0.32, 1.00, 0.68)</overlayColor>
     <streamlineColor>(0.92, 0.56, 1.00, 0.92)</streamlineColor>
-    <decayPerStep>0.0050</decayPerStep>
+    <decayPerStep>0.00060</decayPerStep>
     <viscosityFactor>0.85</viscosityFactor>
     <harmfulFilterable>true</harmfulFilterable>
     <minExposureDensity>0.25</minExposureDensity>
@@ -48,7 +48,7 @@
     <streamlineColor>(0.62, 1.00, 0.92, 0.90)</streamlineColor>
     <annihilatesWithDefName>TM_Impurity_NecroticMiasma</annihilatesWithDefName>
     <annihilationRate>0.42</annihilationRate>
-    <decayPerStep>0.0040</decayPerStep>
+    <decayPerStep>0.00050</decayPerStep>
     <viscosityFactor>1.00</viscosityFactor>
     <harmfulFilterable>false</harmfulFilterable>
     <minExposureDensity>0.18</minExposureDensity>
@@ -65,7 +65,7 @@
     <slotIndex>3</slotIndex>
     <overlayColor>(0.80, 0.18, 0.32, 0.66)</overlayColor>
     <streamlineColor>(0.96, 0.34, 0.48, 0.90)</streamlineColor>
-    <decayPerStep>0.0038</decayPerStep>
+    <decayPerStep>0.00048</decayPerStep>
     <viscosityFactor>1.20</viscosityFactor>
     <harmfulFilterable>true</harmfulFilterable>
     <minExposureDensity>0.22</minExposureDensity>
@@ -772,7 +772,7 @@
     </statBases>
     <costList>
       <Steel>35</Steel>
-      <RawMagicyte>12</RawMagicyte>
+      <RawMagicyte>25</RawMagicyte>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
@@ -829,7 +829,7 @@
       </blueprintGraphicData>
     </building>
     <drawerType>MapMeshOnly</drawerType>
-    <altitudeLayer>Conduits</altitudeLayer>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
@@ -898,7 +898,7 @@
     </statBases>
     <costList>
       <Steel>15</Steel>
-      <RawMagicyte>4</RawMagicyte>
+      <RawMagicyte>15</RawMagicyte>
     </costList>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <designationCategory>TM_RWoM</designationCategory>
@@ -1012,7 +1012,7 @@
     </statBases>
     <costList>
       <Steel>60</Steel>
-      <RawMagicyte>25</RawMagicyte>
+      <RawMagicyte>30</RawMagicyte>
       <ComponentIndustrial>3</ComponentIndustrial>
       <Gold>2</Gold>
     </costList>
@@ -1039,7 +1039,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherCrystallizer</defName>
     <label>aether crystallizer</label>
-    <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 100 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals without requiring colonist labor.</description>
+    <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 500 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals (1 in-game day to form each crystal) without requiring colonist labor.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <size>(2,2)</size>
@@ -1096,8 +1096,9 @@
         <glowColor>(75, 215, 245, 0)</glowColor>
       </li>
       <li Class="TorannMagic.AetherFlow.CompProperties_AetherCrystallizer">
-        <unitsPerCrystal>100</unitsPerCrystal>
+        <unitsPerCrystal>500</unitsPerCrystal>
         <maxAcceptPerStep>2.40</maxAcceptPerStep>
+        <formationTicks>60000</formationTicks>
       </li>
     </comps>
     <placeWorkers>
@@ -2612,6 +2613,934 @@
     <placeWorkers>
       <li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherWindmillRadius</li>
     </placeWorkers>
+  </ThingDef>
+
+  <!-- ==================== 12. Neolithic & Medieval Lower-Tier Aether Buildings (FR #1) ==================== -->
+
+  <!-- Medieval Steam Aether Pump (1.4) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherPump_Medieval</defName>
+    <label>steam aether pump</label>
+    <description>Cast-iron flywheel piston pump with a magicyte crystal valve. Moves mana or captured miasmas through connected conduits without electricity, at lower flow rate and pressure than the industrial Selective Aether Pump.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherPump_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(0.7, 0.6, 0.7)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherPump_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Mass>18</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <WoodLog>40</WoodLog>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
+        <transferRatePerStep>0.14</transferRatePerStep>
+        <maxTargetDensity>1.95</maxTargetDensity>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Stone Aether Siphon (2.4) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherPump_Neolithic</defName>
+    <label>stone aether siphon</label>
+    <description>Carved stone spout idol etched with shallow intake grooves. Gently draws ambient mana or impurities into connected stone troughs without electricity, at modest flow rate and low pressure.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherPump_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(0.7, 0.55, 0.7)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherPump_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <costList>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>750</WorkToBuild>
+      <Mass>24</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherPump">
+        <transferRatePerStep>0.08</transferRatePerStep>
+        <maxTargetDensity>1.55</maxTargetDensity>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Copper Aqueduct Conduit -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherConduit_Medieval</defName>
+    <label>copper aether conduit</label>
+    <description>Riveted copper-and-timber aether pipe laid beneath floors and walls. Connects steam pumps, crystallizers, reservoirs, and valve outlets without industrial electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConduit_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(205, 148, 96)</color>
+      <linkType>Transmitter</linkType>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <damageData><rect>(0,0.35,1,0.3)</rect></damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConduit_MenuIcon</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canLandGravshipOn>true</canLandGravshipOn>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData><texPath>Buildings/AetherFlow/AetherConduit_Blueprint_Atlas</texPath></blueprintGraphicData>
+    </building>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
+    <statBases>
+      <MaxHitPoints>65</MaxHitPoints>
+      <WorkToBuild>45</WorkToBuild>
+      <Flammability>0.2</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <costList>
+      <Steel>2</Steel>
+      <WoodLog>1</WoodLog>
+      <RawMagicyte>1</RawMagicyte>
+    </costList>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <constructEffect>ConstructMetal</constructEffect>
+    <clearBuildingArea>false</clearBuildingArea>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Carved Stone Trough -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherConduit_Neolithic</defName>
+    <label>stone aether trough</label>
+    <description>Shallow carved stone channel hidden underneath floors and walls. Links stone siphons, chilled crystal basins, and rune stone outlets for tribal colonies.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherConduit_Atlas</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(156, 152, 140)</color>
+      <linkType>Transmitter</linkType>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <damageData><rect>(0,0.35,1,0.3)</rect></damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherConduit_MenuIcon</uiIconPath>
+    <uiIconScale>0.85</uiIconScale>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+      <isInert>true</isInert>
+      <isEdifice>false</isEdifice>
+      <canLandGravshipOn>true</canLandGravshipOn>
+      <canConstructInCorner>true</canConstructInCorner>
+      <blueprintGraphicData><texPath>Buildings/AetherFlow/AetherConduit_Blueprint_Atlas</texPath></blueprintGraphicData>
+    </building>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <passability>Standable</passability>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
+    <statBases>
+      <MaxHitPoints>55</MaxHitPoints>
+      <WorkToBuild>55</WorkToBuild>
+      <Flammability>0.0</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <drawStyleCategory>Conduits</drawStyleCategory>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>2</costStuffCount>
+    <costList>
+      <RawMagicyte>1</RawMagicyte>
+    </costList>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <neverMultiSelect>true</neverMultiSelect>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <clearBuildingArea>false</clearBuildingArea>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Copper Valve Outlet (11.5) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherOutlet_Medieval</defName>
+    <label>copper valve outlet</label>
+    <description>Octagonal stone-and-copper basin diffuser fed by conduit pipes. Vents piped mana or impurities into the surrounding room at a gentler rate than the industrial Pump Outlet.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherOutlet_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(0.4, 0.55, 0.4)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherOutlet_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>380</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>0.1</Flammability>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <WoodLog>10</WoodLog>
+      <RawMagicyte>15</RawMagicyte>
+    </costList>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherOutlet">
+        <maxDischargePerStep>1.00</maxDischargePerStep>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Rune Stone Outlet (12.5) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherOutlet_Neolithic</defName>
+    <label>rune stone outlet</label>
+    <description>Rope-bound carved stone cap pierced by four radial vents. Releases channeled mana or miasma from stone troughs slowly into the open air.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherOutlet_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(0.4, 0.5, 0.4)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherOutlet_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>20</costStuffCount>
+    <costList>
+      <RawMagicyte>15</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>320</WorkToBuild>
+      <Mass>12</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherOutlet">
+        <maxDischargePerStep>0.55</maxDischargePerStep>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Brass Armillary Table (3.3) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherAstrolabe_Medieval</defName>
+    <label>armillary chart table</label>
+    <description>Octagonal timber observatory table fitted with star charts, a brass globe, and a magnifying glass. Unlocks the Leyline &amp; Aether Front forecast on the World Map without needing electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherAstrolabe_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.4, 0.85, 1.4)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherAstrolabe_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>32</Mass>
+      <Flammability>0.6</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>60</WoodLog>
+      <Steel>35</Steel>
+      <RawMagicyte>30</RawMagicyte>
+      <Gold>4</Gold>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherAstrolabe" />
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Menhir Bone Observatory (4.6) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherAstrolabe_Neolithic</defName>
+    <label>bone sundial observatory</label>
+    <description>Tribal clay-and-bone alignment circle anchored by a glowing shard of magicyte. Reads shifting leyline tides on the World Map without industrial tools or electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherAstrolabe_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.3, 0.5, 1.3)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherAstrolabe_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>45</pathCost>
+    <fillPercent>0.40</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <costList>
+      <WoodLog>25</WoodLog>
+      <RawMagicyte>30</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>28</Mass>
+      <Flammability>0.2</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherAstrolabe" />
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Alembic Crystallizer (5.5) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherCrystallizer_Medieval</defName>
+    <label>alembic crystallizer</label>
+    <description>Iron cooling trough crowned by a brass resonance bell. Slowly condenses piped mana or miasma into solid crystals (600 units per crystal, 1 in-game day to form) without electricity.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherCrystallizer_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(1.5, 0.9, 1.5)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherCrystallizer_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.60</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsProduction</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>290</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>40</Mass>
+      <Flammability>0.15</Flammability>
+    </statBases>
+    <costList>
+      <Steel>45</Steel>
+      <WoodLog>40</WoodLog>
+      <RawMagicyte>40</RawMagicyte>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.0</glowRadius>
+        <glowColor>(80, 210, 238, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherCrystallizer">
+        <unitsPerCrystal>600</unitsPerCrystal>
+        <maxAcceptPerStep>1.35</maxAcceptPerStep>
+        <formationTicks>60000</formationTicks>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Chilled Crystal Basin (6.6) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherCrystallizer_Neolithic</defName>
+    <label>chilled crystal basin</label>
+    <description>Mossy boulder ring packed around a cold seed stone. Very slowly precipitates piped mana or impurities into raw crystals (700 units per crystal, 1 in-game day to form) with no metal or electricity required.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherCrystallizer_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.08,2.08)</drawSize>
+      <drawRotated>false</drawRotated>
+      <linkFlags><li>Custom8</li></linkFlags>
+      <shadowData><volume>(1.4, 0.7, 1.4)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherCrystallizer_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsProduction</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>65</costStuffCount>
+    <costList>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>260</MaxHitPoints>
+      <WorkToBuild>1700</WorkToBuild>
+      <Mass>46</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.6</glowRadius>
+        <glowColor>(85, 205, 232, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherCrystallizer">
+        <unitsPerCrystal>700</unitsPerCrystal>
+        <maxAcceptPerStep>0.70</maxAcceptPerStep>
+        <formationTicks>60000</formationTicks>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Alchemical Furnace Crucible (7.1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ManaCrucible_Medieval</defName>
+    <label>alchemical furnace crucible</label>
+    <description>Brick-and-iron furnace heating a mana cauldron. Burns Mana Crystals to accelerate nearby workbenches within 4.9 cells (+160% speed on Pure Crystals), venting Wild Aether exhaust just like the industrial Mana Crucible.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ManaCrucible_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(0.7, 0.85, 0.7)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ManaCrucible_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.55</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>35</costStuffCount>
+    <costList>
+      <Steel>25</Steel>
+      <RawMagicyte>40</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>280</MaxHitPoints>
+      <WorkToBuild>1900</WorkToBuild>
+      <Mass>28</Mass>
+      <Flammability>0.05</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.0</fuelConsumptionRate>
+        <fuelCapacity>4.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+            <li>TM_ManaCrystal_Anima</li>
+            <li>TM_ManaCrystal_Wild</li>
+            <li>TM_ManaCrystal_Necrotic</li>
+            <li>TM_ManaCrystal_Void</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>2</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.0</glowRadius>
+        <glowColor>(115, 200, 225, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ManaCrucible">
+        <effectRadius>4.9</effectRadius>
+        <pureSpeedOffset>1.60</pureSpeedOffset>
+        <animaSpeedOffset>1.00</animaSpeedOffset>
+        <wildSpeedOffset>2.20</wildSpeedOffset>
+        <necroticSpeedOffset>1.90</necroticSpeedOffset>
+        <voidSpeedOffset>1.60</voidSpeedOffset>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowManaCrucibleRadius</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Neolithic Rune Hearth Crucible (8.3) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_ManaCrucible_Neolithic</defName>
+    <label>rune hearth crucible</label>
+    <description>Carved granite slab etched with a spiral rune channel around an ash bowl. Burns Mana Crystals to give a gentle speed boost to nearby crafting benches within 3.9 cells (+85% speed on Pure Crystals), venting Wild Aether exhaust.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/ManaCrucible_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.05,1.05)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(0.65, 0.4, 0.65)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/ManaCrucible_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>35</pathCost>
+    <fillPercent>0.35</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>40</costStuffCount>
+    <costList>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>1400</WorkToBuild>
+      <Mass>30</Mass>
+      <Flammability>0.0</Flammability>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>1.0</fuelConsumptionRate>
+        <fuelCapacity>3.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Pure</li>
+            <li>TM_ManaCrystal_Anima</li>
+            <li>TM_ManaCrystal_Wild</li>
+            <li>TM_ManaCrystal_Necrotic</li>
+            <li>TM_ManaCrystal_Void</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>1</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <functionsInVacuum>true</functionsInVacuum>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3.2</glowRadius>
+        <glowColor>(88, 200, 232, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_ManaCrucible">
+        <effectRadius>3.9</effectRadius>
+        <pureSpeedOffset>0.85</pureSpeedOffset>
+        <animaSpeedOffset>0.55</animaSpeedOffset>
+        <wildSpeedOffset>1.25</wildSpeedOffset>
+        <necroticSpeedOffset>1.05</necroticSpeedOffset>
+        <voidSpeedOffset>0.85</voidSpeedOffset>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowManaCrucibleRadius</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Medieval Steam Bell Dampener (9.1) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherFieldSuppressor_Medieval</defName>
+    <label>bell aether dampener</label>
+    <description>Runed brass resonance bell hung beneath a wrought-iron yoke on a carved stone plinth. After construction, load up to 4 mana crystals of any type to tune and empower the anti-magic field without electricity (Void 1.35x / +1.0r, Necrotic 1.15x / +0.5r, Pure 1.00x, Wild 0.85x / +0.5r, Anima 0.70x).</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFieldSuppressor_Medieval</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.18,1.18)</drawSize>
+      <drawOffset>(0,0,0.05)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <damageData><rect>(0.15,0.15,0.7,0.7)</rect></damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherFieldSuppressor_Medieval</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.45</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>16</Mass>
+      <Flammability>0.15</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <specialDisplayRadius>4.9</specialDisplayRadius>
+    <researchPrerequisites><li>TM_ManaStorage</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0.0</fuelConsumptionRate>
+        <fuelCapacity>4.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Void</li>
+            <li>TM_ManaCrystal_Necrotic</li>
+            <li>TM_ManaCrystal_Pure</li>
+            <li>TM_ManaCrystal_Wild</li>
+            <li>TM_ManaCrystal_Anima</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>4</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <autoRefuelPercent>1.0</autoRefuelPercent>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherFieldSuppressor">
+        <suppressRadius>4.9</suppressRadius>
+        <drainPerCellStep>0.45</drainPerCellStep>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Neolithic Ward Disk Suppressor (10.4) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherFieldSuppressor_Neolithic</defName>
+    <label>ward disk suppressor</label>
+    <description>Mossy slate disk inlaid with crossed bone-and-stone null bars. Quietly dampens ambient mana within a 3.9-cell radius with no electricity or void crystals required.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherFieldSuppressor_Neolithic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.1,1.1)</drawSize>
+      <drawRotated>false</drawRotated>
+      <damageData><rect>(0.15,0.15,0.7,0.7)</rect></damageData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherFieldSuppressor_Neolithic</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsSecurity</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>35</costStuffCount>
+    <costList>
+      <RawMagicyte>25</RawMagicyte>
+    </costList>
+    <statBases>
+      <MaxHitPoints>170</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>18</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <specialDisplayRadius>3.9</specialDisplayRadius>
+    <researchPrerequisites><li>TM_ArcaneConstruction</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherFieldSuppressor">
+        <suppressRadius>3.9</suppressRadius>
+        <drainPerCellStep>0.25</drainPerCellStep>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- Aether Trap / Containment Anchor (Reverse Shield Magnet, Variant #2) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_AetherTrap</defName>
+    <label>aether trap</label>
+    <description>Heavy iron-and-brass containment ring that acts like a reverse shield, holding ambient mana inside a 7.9-cell radius and gently drawing passing aether inward on open windy plains. Expensive to build and sustain (500 W power and 20 raw magicyte per day).</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/AetherTrap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.12,2.12)</drawSize>
+      <drawRotated>false</drawRotated>
+      <shadowData><volume>(1.5, 0.75, 1.5)</volume></shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/AetherTrap</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.50</fillPercent>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>3600</WorkToBuild>
+      <Mass>48</Mass>
+      <Flammability>0.05</Flammability>
+      <Beauty>6</Beauty>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <Plasteel>40</Plasteel>
+      <RawMagicyte>80</RawMagicyte>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <TM_ManaCrystal_Pure>2</TM_ManaCrystal_Pure>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <specialDisplayRadius>7.9</specialDisplayRadius>
+    <researchPrerequisites><li>TM_AetherEngineering</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>20.0</fuelConsumptionRate>
+        <fuelCapacity>80.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>RawMagicyte</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>40</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <autoRefuelPercent>0.5</autoRefuelPercent>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.5</glowRadius>
+        <glowColor>(70, 215, 240, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_AetherTrap">
+        <trapRadius>7.9</trapRadius>
+        <windRetentionFactor>0.85</windRetentionFactor>
+        <pullStrengthPerStep>0.08</pullStrengthPerStep>
+        <targetDensityCap>1.65</targetDensityCap>
+      </li>
+    </comps>
+    <placeWorkers><li>TorannMagic.AetherFlow.PlaceWorker_ShowAetherFlow</li></placeWorkers>
+  </ThingDef>
+
+  <!-- Necromantic Control Obelisk (Biotech Band Node style, Variant #2) -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>TM_NecroControlObelisk</defName>
+    <label>necromantic control obelisk</label>
+    <description>An iron-strapped stone obelisk enshrining a necrotic mana crystal inside a skull niche. Bind it to a Necromancer on this map (max 4 obelisks per Necromancer) within 8.9 tiles of a Heart of the Colony. While fueled with Necrotic Mana Crystals (1 per 2 days, stores up to 5), each obelisk expands the bound Necromancer's safe undead control limit by +5 slots on this map.\n\nBase control limit is 5 slots (large monsters with body size 1.5+ take 2 slots). Every 5 slots above the limit sharply multiplies personal mana upkeep: x2, x2.5, x3, x3.5, and so on.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Buildings/AetherFlow/NecroControlObelisk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <colorTwo>(255,255,255)</colorTwo>
+      <drawSize>(2.15,2.15)</drawSize>
+      <drawOffset>(0,0,0.48)</drawOffset>
+      <addTopAltitudeBias>true</addTopAltitudeBias>
+      <drawRotated>false</drawRotated>
+      <shadowData>
+        <volume>(0.8, 1.35, 0.8)</volume>
+        <offset>(0, 0, -0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <uiIconPath>Buildings/AetherFlow/NecroControlObelisk</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.75</fillPercent>
+    <castEdgeShadows>false</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsMisc</li></thingCategories>
+    <stuffCategories><li>Stony</li></stuffCategories>
+    <costStuffCount>80</costStuffCount>
+    <costList>
+      <RawMagicyte>40</RawMagicyte>
+      <TM_ManaCrystal_Necrotic>1</TM_ManaCrystal_Necrotic>
+    </costList>
+    <statBases>
+      <MaxHitPoints>420</MaxHitPoints>
+      <WorkToBuild>3200</WorkToBuild>
+      <Mass>35</Mass>
+      <Flammability>0.0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>TM_RWoM</designationCategory>
+    <specialDisplayRadius>8.9</specialDisplayRadius>
+    <researchPrerequisites><li>TM_ColonyHeartResearch</li></researchPrerequisites>
+    <comps>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0.5</fuelConsumptionRate>
+        <fuelCapacity>5.0</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>TM_ManaCrystal_Necrotic</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>false</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>5</initialConfigurableTargetFuelLevel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+        <autoRefuelPercent>0.6</autoRefuelPercent>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4.0</glowRadius>
+        <glowColor>(63, 224, 136, 0)</glowColor>
+      </li>
+      <li Class="TorannMagic.AetherFlow.CompProperties_NecroControlObelisk">
+        <bonusUndeadSlots>5</bonusUndeadSlots>
+        <colonyHeartLinkRadius>8.9</colonyHeartLinkRadius>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

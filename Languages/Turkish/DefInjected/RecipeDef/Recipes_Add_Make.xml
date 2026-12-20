@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Make_TM_MechaGolem_Workstation.label>atıl meka-golem üret</Make_TM_MechaGolem_Workstation.label>
+  <Make_TM_MechaGolem_Workstation.description>Atıl bir meka-golem üret.</Make_TM_MechaGolem_Workstation.description>
+  <Make_TM_MechaGolem_Workstation.jobString>Atıl meka-golem üretiliyor.</Make_TM_MechaGolem_Workstation.jobString>
+  <Make_TM_FleshGolem_Workstation.label>uyuyan et golem üret</Make_TM_FleshGolem_Workstation.label>
+  <Make_TM_FleshGolem_Workstation.description>Uyuyan bir et golem yap.</Make_TM_FleshGolem_Workstation.description>
+  <Make_TM_FleshGolem_Workstation.jobString>Uyuyan et golem üretiliyor.</Make_TM_FleshGolem_Workstation.jobString>
+  <Make_TM_HollowGolem_Workstation.label>atıl oyuk golem üret</Make_TM_HollowGolem_Workstation.label>
+  <Make_TM_HollowGolem_Workstation.description>Uyuyan bir oyuk golem yap.</Make_TM_HollowGolem_Workstation.description>
+  <Make_TM_HollowGolem_Workstation.jobString>Uyuyan oyuk golem üretiliyor.</Make_TM_HollowGolem_Workstation.jobString>
+  <Make_TM_StoneGolem_Workstation.label>uyuyan taş golem üret</Make_TM_StoneGolem_Workstation.label>
+  <Make_TM_StoneGolem_Workstation.description>Uyuyan bir taş golem yap.</Make_TM_StoneGolem_Workstation.description>
+  <Make_TM_StoneGolem_Workstation.jobString>Uyuyan taş golem üretiliyor.</Make_TM_StoneGolem_Workstation.jobString>
+  <Make_TM_MaharalGolem_Workstation.label>atıl maharal golemi üret</Make_TM_MaharalGolem_Workstation.label>
+  <Make_TM_MaharalGolem_Workstation.description>Atıl bir maharal golemi yap.</Make_TM_MaharalGolem_Workstation.description>
+  <Make_TM_MaharalGolem_Workstation.jobString>Atıl maharal golemi üretiliyor.</Make_TM_MaharalGolem_Workstation.jobString>
+  <Make_MagicArtifact_RerollSpiritBond.label>Ruh Bağı Parşömeni üret</Make_MagicArtifact_RerollSpiritBond.label>
+  <Make_MagicArtifact_RerollSpiritBond.description>Bir Ruh Bağı Parşömeni yap.</Make_MagicArtifact_RerollSpiritBond.description>
+  <Make_MagicArtifact_RerollSpiritBond.jobString>Ruh Bağı Parşömeni üretiliyor.</Make_MagicArtifact_RerollSpiritBond.jobString>
+  <Make_TM_Artifact_ClassExtraction.label>Sınıf Özütleme Parçası üret</Make_TM_Artifact_ClassExtraction.label>
+  <Make_TM_Artifact_ClassExtraction.description>Bir Sınıf Özütleme Parçası üret.</Make_TM_Artifact_ClassExtraction.description>
+  <Make_TM_Artifact_ClassExtraction.jobString>Sınıf Özütleme Parçası üretiliyor.</Make_TM_Artifact_ClassExtraction.jobString>
+  <Make_BookOfSuperSoldier.label>süper asker serumu üret</Make_BookOfSuperSoldier.label>
+  <Make_BookOfSuperSoldier.description>Süper asker serumu yap.</Make_BookOfSuperSoldier.description>
+  <Make_BookOfSuperSoldier.jobString>Süper asker serumu üretiliyor.</Make_BookOfSuperSoldier.jobString>
+  <Make_SpellOf_ArcaneBolt.label>büyü parşömeni üret: Arkana Oku</Make_SpellOf_ArcaneBolt.label>
+  <Make_SpellOf_ArcaneBolt.description>Büyü parşömeni yap: Arkana Oku.</Make_SpellOf_ArcaneBolt.description>
+  <Make_SpellOf_ArcaneBolt.jobString>Büyü parşömeni üretiliyor: Arkana Oku.</Make_SpellOf_ArcaneBolt.jobString>
+  <Make_SpellOf_Blink.label>büyü parşömeni üret: Sıçrama</Make_SpellOf_Blink.label>
+  <Make_SpellOf_Blink.description>Büyü parşömeni yap: Sıçrama.</Make_SpellOf_Blink.description>
+  <Make_SpellOf_Blink.jobString>Büyü parşömeni üretiliyor: Sıçrama.</Make_SpellOf_Blink.jobString>
+  <Make_SpellOf_Blur.label>büyü parşömeni üret: Bulanıklık</Make_SpellOf_Blur.label>
+  <Make_SpellOf_Blur.description>Büyü parşömeni yap: Bulanıklık.</Make_SpellOf_Blur.description>
+  <Make_SpellOf_Blur.jobString>Büyü parşömeni üretiliyor: Bulanıklık.</Make_SpellOf_Blur.jobString>
+  <Make_SpellOf_Cooler.label>büyü parşömeni üret: Isı Dağıtma</Make_SpellOf_Cooler.label>
+  <Make_SpellOf_Cooler.description>Büyü parşömeni yap: Isı Dağıtma.</Make_SpellOf_Cooler.description>
+  <Make_SpellOf_Cooler.jobString>Büyü parşömeni üretiliyor: Isı Dağıtma.</Make_SpellOf_Cooler.jobString>
+  <Make_SpellOf_DirtDevil.label>büyü parşömeni üret: Toz Şeytanı</Make_SpellOf_DirtDevil.label>
+  <Make_SpellOf_DirtDevil.description>Büyü parşömeni yap: Toz Şeytanı.</Make_SpellOf_DirtDevil.description>
+  <Make_SpellOf_DirtDevil.jobString>Büyü parşömeni üretiliyor: Toz Şeytanı.</Make_SpellOf_DirtDevil.jobString>
+  <Make_SpellOf_EMP.label>büyü parşömeni üret: EMP</Make_SpellOf_EMP.label>
+  <Make_SpellOf_EMP.description>Büyü parşömeni yap: EMP.</Make_SpellOf_EMP.description>
+  <Make_SpellOf_EMP.jobString>Büyü parşömeni üretiliyor: EMP.</Make_SpellOf_EMP.jobString>
+  <Make_SpellOf_Extinguish.label>büyü parşömeni üret: Söndürme</Make_SpellOf_Extinguish.label>
+  <Make_SpellOf_Extinguish.description>Büyü parşömeni yap: Söndürme.</Make_SpellOf_Extinguish.description>
+  <Make_SpellOf_Extinguish.jobString>Büyü parşömeni üretiliyor: Söndürme.</Make_SpellOf_Extinguish.jobString>
+  <Make_SpellOf_Heal.label>büyü parşömeni üret: Şifa</Make_SpellOf_Heal.label>
+  <Make_SpellOf_Heal.description>Büyü parşömeni yap: Şifa.</Make_SpellOf_Heal.description>
+  <Make_SpellOf_Heal.jobString>Büyü parşömeni üretiliyor: Şifa.</Make_SpellOf_Heal.jobString>
+  <Make_SpellOf_HeatShield.label>Ateş büyüsü üret: Isı Kalkanı</Make_SpellOf_HeatShield.label>
+  <Make_SpellOf_HeatShield.description>Bir Ateş Büyüsü üret: Isı Kalkanı.</Make_SpellOf_HeatShield.description>
+  <Make_SpellOf_HeatShield.jobString>Ateş Büyüsü üretiliyor: Isı Kalkanı.</Make_SpellOf_HeatShield.jobString>
+  <Make_SpellOf_Heater.label>büyü parşömeni üret: Isıtma</Make_SpellOf_Heater.label>
+  <Make_SpellOf_Heater.description>Büyü parşömeni yap: Isıtma.</Make_SpellOf_Heater.description>
+  <Make_SpellOf_Heater.jobString>Büyü parşömeni üretiliyor: Isıtma.</Make_SpellOf_Heater.jobString>
+  <Make_SpellOf_Ignite.label>büyü parşömeni üret: Tutuşma</Make_SpellOf_Ignite.label>
+  <Make_SpellOf_Ignite.description>Büyü parşömeni yap: Tutuşma.</Make_SpellOf_Ignite.description>
+  <Make_SpellOf_Ignite.jobString>Büyü parşömeni üretiliyor: Tutuşma.</Make_SpellOf_Ignite.jobString>
+  <Make_SpellOf_MageLight.label>büyü parşömeni üret: Büyücü Işığı</Make_SpellOf_MageLight.label>
+  <Make_SpellOf_MageLight.description>Büyü parşömeni yap: Büyücü Işığı.</Make_SpellOf_MageLight.description>
+  <Make_SpellOf_MageLight.jobString>Büyü parşömeni üretiliyor: Büyücü Işığı.</Make_SpellOf_MageLight.jobString>
+  <Make_SpellOf_PowerNode.label>büyü parşömeni üret: Güç Düğümü</Make_SpellOf_PowerNode.label>
+  <Make_SpellOf_PowerNode.description>Büyü parşömeni yap: Güç Düğümü.</Make_SpellOf_PowerNode.description>
+  <Make_SpellOf_PowerNode.jobString>Büyü parşömeni üretiliyor: Güç Düğümü.</Make_SpellOf_PowerNode.jobString>
+  <Make_SpellOf_Rain.label>büyü parşömeni üret: Yağmur</Make_SpellOf_Rain.label>
+  <Make_SpellOf_Rain.description>Büyü parşömeni yap: Yağmur.</Make_SpellOf_Rain.description>
+  <Make_SpellOf_Rain.jobString>Büyü parşömeni üretiliyor: Yağmur.</Make_SpellOf_Rain.jobString>
+  <Make_SpellOf_SnapFreeze.label>büyü parşömeni üret: Ani Donma</Make_SpellOf_SnapFreeze.label>
+  <Make_SpellOf_SnapFreeze.description>Büyü parşömeni yap: Ani Donma.</Make_SpellOf_SnapFreeze.description>
+  <Make_SpellOf_SnapFreeze.jobString>Büyü parşömeni üretiliyor: Ani Donma.</Make_SpellOf_SnapFreeze.jobString>
+  <Make_SpellOf_SmokeCloud.label>büyü parşömeni üret: Duman Bulutu</Make_SpellOf_SmokeCloud.label>
+  <Make_SpellOf_SmokeCloud.description>Büyü parşömeni yap: Duman Bulutu.</Make_SpellOf_SmokeCloud.description>
+  <Make_SpellOf_SmokeCloud.jobString>Büyü parşömeni üretiliyor: Duman Bulutu.</Make_SpellOf_SmokeCloud.jobString>
+  <Make_SpellOf_Sunlight.label>büyü parşömeni üret: Güneş Işığı</Make_SpellOf_Sunlight.label>
+  <Make_SpellOf_Sunlight.description>Büyü parşömeni yap: Güneş Işığı.</Make_SpellOf_Sunlight.description>
+  <Make_SpellOf_Sunlight.jobString>Büyü parşömeni üretiliyor: Güneş Işığı.</Make_SpellOf_Sunlight.jobString>
+  <Make_SpellOf_BrandSiphon.label>Golem Ustası büyüsü üret: sifon damgası</Make_SpellOf_BrandSiphon.label>
+  <Make_SpellOf_BrandSiphon.description>Bir Golem Ustası büyüsü üret: sifon damgası.</Make_SpellOf_BrandSiphon.description>
+  <Make_SpellOf_BrandSiphon.jobString>Golem Ustası büyüsü üretiliyor: sifon damgası.</Make_SpellOf_BrandSiphon.jobString>
+  <Make_SpellOf_BrandFitness.label>Golem Ustası büyüsü üret: fiziksel form damgası</Make_SpellOf_BrandFitness.label>
+  <Make_SpellOf_BrandFitness.description>Bir Golem Ustası büyüsü üret: fiziksel form damgası.</Make_SpellOf_BrandFitness.description>
+  <Make_SpellOf_BrandFitness.jobString>Golem Ustası büyüsü üretiliyor: fiziksel form damgası.</Make_SpellOf_BrandFitness.jobString>
+  <Make_SpellOf_BrandEmotion.label>Golem Ustası büyüsü üret: duygu damgası</Make_SpellOf_BrandEmotion.label>
+  <Make_SpellOf_BrandEmotion.description>Bir Golem Ustası büyüsü üret: duygu damgası.</Make_SpellOf_BrandEmotion.description>
+  <Make_SpellOf_BrandEmotion.jobString>Golem Ustası büyüsü üretiliyor: duygu damgası.</Make_SpellOf_BrandEmotion.jobString>
+  <Make_SpellOf_BrandVitality.label>Golem Ustası büyüsü üret: yaşam gücü damgası</Make_SpellOf_BrandVitality.label>
+  <Make_SpellOf_BrandVitality.description>Bir Golem Ustası büyüsü üret: yaşam gücü damgası.</Make_SpellOf_BrandVitality.description>
+  <Make_SpellOf_BrandVitality.jobString>Golem Ustası büyüsü üretiliyor: yaşam gücü damgası.</Make_SpellOf_BrandVitality.jobString>
+  <Make_SpellOf_BrandProtection.label>Golem Ustası büyüsü üret: koruyucu damga</Make_SpellOf_BrandProtection.label>
+  <Make_SpellOf_BrandProtection.description>Bir Golem Ustası büyüsü üret: koruyucu damga.</Make_SpellOf_BrandProtection.description>
+  <Make_SpellOf_BrandProtection.jobString>Golem Ustası büyüsü üretiliyor: koruyucu damga.</Make_SpellOf_BrandProtection.jobString>
+  <Make_SpellOf_BrandAwareness.label>Golem Ustası büyüsü üret: algı damgası</Make_SpellOf_BrandAwareness.label>
+  <Make_SpellOf_BrandAwareness.description>Bir Golem Ustası büyüsü üret: algı damgası.</Make_SpellOf_BrandAwareness.description>
+  <Make_SpellOf_BrandAwareness.jobString>Golem Ustası büyüsü üretiliyor: algı damgası.</Make_SpellOf_BrandAwareness.jobString>
+  <Make_SpellOf_ChargeBattery.label>yıldırım büyüsü üret: Pil Şarjı</Make_SpellOf_ChargeBattery.label>
+  <Make_SpellOf_ChargeBattery.description>Yıldırım büyüsü yap: Pil Şarjı.</Make_SpellOf_ChargeBattery.description>
+  <Make_SpellOf_ChargeBattery.jobString>Yıldırım büyüsü üretiliyor: Pil Şarjı.</Make_SpellOf_ChargeBattery.jobString>
+  <Make_SpellOf_CauterizeWound.label>ateş büyüsü üret: yarayı dağla</Make_SpellOf_CauterizeWound.label>
+  <Make_SpellOf_CauterizeWound.description>Ateş büyüsü yap: yarayı dağla.</Make_SpellOf_CauterizeWound.description>
+  <Make_SpellOf_CauterizeWound.jobString>Ateş büyüsü üretiliyor: yarayı dağla.</Make_SpellOf_CauterizeWound.jobString>
+  <Make_SpellOf_ConsumeCorpse_Mass.label>nekromanser büyüsü üret: toplu ceset tüketimi</Make_SpellOf_ConsumeCorpse_Mass.label>
+  <Make_SpellOf_ConsumeCorpse_Mass.description>Nekromanser büyüsü yap: Toplu ceset tüketimi.</Make_SpellOf_ConsumeCorpse_Mass.description>
+  <Make_SpellOf_ConsumeCorpse_Mass.jobString>Nekromanser büyüsü üretiliyor: Toplu ceset tüketimi.</Make_SpellOf_ConsumeCorpse_Mass.jobString>
+  <Make_SpellOf_Discord.label>Ozan büyüsü üret: Uyumsuzluk</Make_SpellOf_Discord.label>
+  <Make_SpellOf_Discord.description>Ozan büyüsü yap: Uyumsuzluk.</Make_SpellOf_Discord.description>
+  <Make_SpellOf_Discord.jobString>Ozan büyüsü üretiliyor: Uyumsuzluk.</Make_SpellOf_Discord.jobString>
+  <Make_SpellOf_DryGround.label>ateş büyüsü üret: toprağı kurut</Make_SpellOf_DryGround.label>
+  <Make_SpellOf_DryGround.description>Ateş büyüsü üret: toprağı kurut.</Make_SpellOf_DryGround.description>
+  <Make_SpellOf_DryGround.jobString>Ateş büyüsü üretiliyor: toprağı kurut.</Make_SpellOf_DryGround.jobString>
+  <Make_SpellOf_WetGround.label>buz büyüsü üret: toprağı sula</Make_SpellOf_WetGround.label>
+  <Make_SpellOf_WetGround.description>Buz büyüsü üret: toprağı sula.</Make_SpellOf_WetGround.description>
+  <Make_SpellOf_WetGround.jobString>Buz büyüsü üretiliyor: toprağı sula.</Make_SpellOf_WetGround.jobString>
+  <Make_SpellOf_MagicWardrobe.label>Büyücü büyüsü üret: Büyülü Gardırop</Make_SpellOf_MagicWardrobe.label>
+  <Make_SpellOf_MagicWardrobe.description>Büyücü büyüsü üret: Büyülü Gardırop.</Make_SpellOf_MagicWardrobe.description>
+  <Make_SpellOf_MagicWardrobe.jobString>Büyücü büyüsü üretiliyor: Büyülü Gardırop.</Make_SpellOf_MagicWardrobe.jobString>
+  <Make_SpellOf_Invisibility.label>büyü parşömeni üret: görünmezlik</Make_SpellOf_Invisibility.label>
+  <Make_SpellOf_Invisibility.description>Büyü parşömeni yap: görünmezlik.</Make_SpellOf_Invisibility.description>
+  <Make_SpellOf_Invisibility.jobString>Büyü parşömeni üretiliyor: görünmezlik.</Make_SpellOf_Invisibility.jobString>
+  <Make_SpellOf_LightningTrap.label>büyü parşömeni üret: yıldırım tuzağı</Make_SpellOf_LightningTrap.label>
+  <Make_SpellOf_LightningTrap.description>Büyü parşömeni yap: yıldırım tuzağı.</Make_SpellOf_LightningTrap.description>
+  <Make_SpellOf_LightningTrap.jobString>Büyü parşömeni üretiliyor: yıldırım tuzağı.</Make_SpellOf_LightningTrap.jobString>
+  <Make_SpellOf_ManaShield.label>büyü parşömeni üret: mana kalkanı</Make_SpellOf_ManaShield.label>
+  <Make_SpellOf_ManaShield.description>Büyü parşömeni yap: mana kalkanı.</Make_SpellOf_ManaShield.description>
+  <Make_SpellOf_ManaShield.jobString>Büyü parşömeni üretiliyor: mana kalkanı.</Make_SpellOf_ManaShield.jobString>
+  <Make_SpellOf_ShieldOther.label>Kutsal Büyücü büyüsü üret: Başkalarını Koru</Make_SpellOf_ShieldOther.label>
+  <Make_SpellOf_ShieldOther.description>Kutsal Büyücü büyüsü yap: Başkalarını Koru.</Make_SpellOf_ShieldOther.description>
+  <Make_SpellOf_ShieldOther.jobString>Kutsal Büyücü büyüsü üretiliyor: Başkalarını Koru.</Make_SpellOf_ShieldOther.jobString>
+  <Make_SpellOf_SpellMending.label>büyü parşömeni üret: onarım büyüsü</Make_SpellOf_SpellMending.label>
+  <Make_SpellOf_SpellMending.description>Büyü parşömeni yap: onarım büyüsü.</Make_SpellOf_SpellMending.description>
+  <Make_SpellOf_SpellMending.jobString>Büyü parşömeni üretiliyor: onarım büyüsü.</Make_SpellOf_SpellMending.jobString>
+  <Make_SpellOf_SiphonMana.label>büyü parşömeni üret: mana sifonu</Make_SpellOf_SiphonMana.label>
+  <Make_SpellOf_SiphonMana.description>Büyü parşömeni yap: mana sifonu.</Make_SpellOf_SiphonMana.description>
+  <Make_SpellOf_SiphonMana.jobString>Büyü parşömeni üretiliyor: mana sifonu.</Make_SpellOf_SiphonMana.jobString>
+  <Make_SpellOf_SummonMinion.label>büyü parşömeni üret: minyon çağır</Make_SpellOf_SummonMinion.label>
+  <Make_SpellOf_SummonMinion.description>Büyü parşömeni yap: minyon çağır.</Make_SpellOf_SummonMinion.description>
+  <Make_SpellOf_SummonMinion.jobString>Büyü parşömeni üretiliyor: minyon çağır.</Make_SpellOf_SummonMinion.jobString>
+  <Make_SpellOf_Teleport.label>büyü parşömeni üret: ışınlanma</Make_SpellOf_Teleport.label>
+  <Make_SpellOf_Teleport.description>Büyü parşömeni yap: ışınlanma.</Make_SpellOf_Teleport.description>
+  <Make_SpellOf_Teleport.jobString>Büyü parşömeni üretiliyor: ışınlanma.</Make_SpellOf_Teleport.jobString>
+  <Make_SpellOf_TransferMana.label>büyü parşömeni üret: mana aktarımı</Make_SpellOf_TransferMana.label>
+  <Make_SpellOf_TransferMana.description>Büyü parşömeni yap: mana aktarımı.</Make_SpellOf_TransferMana.description>
+  <Make_SpellOf_TransferMana.jobString>Büyü parşömeni üretiliyor: mana aktarımı.</Make_SpellOf_TransferMana.jobString>
+  <Make_SpellOf_FadeEmotions.label>Empat yeteneği üret: Duyguyu Köreltme</Make_SpellOf_FadeEmotions.label>
+  <Make_SpellOf_FadeEmotions.description>Empat yeteneği üret: Duyguyu Köreltme.</Make_SpellOf_FadeEmotions.description>
+  <Make_SpellOf_FadeEmotions.jobString>Empat yeteneği üretiliyor: Duyguyu Köreltme.</Make_SpellOf_FadeEmotions.jobString>
+  <Make_SpellOf_BlankMind.label>büyücü büyüsü üret: Boş Zihin</Make_SpellOf_BlankMind.label>
+  <Make_SpellOf_BlankMind.description>Büyücü büyüsü yap: Boş Zihin.</Make_SpellOf_BlankMind.description>
+  <Make_SpellOf_BlankMind.jobString>Büyücü büyüsü üretiliyor: Boş Zihin.</Make_SpellOf_BlankMind.jobString>
+  <Make_SpellOf_BriarPatch.label>druid büyüsü üret: dikenli çalılık</Make_SpellOf_BriarPatch.label>
+  <Make_SpellOf_BriarPatch.description>Druid büyüsü yap: dikenli çalılık.</Make_SpellOf_BriarPatch.description>
+  <Make_SpellOf_BriarPatch.jobString>Druid büyüsü üretiliyor: dikenli çalılık.</Make_SpellOf_BriarPatch.jobString>
+  <Make_SpellOf_FertileLands.label>druid büyüsü üret: verimli toprak</Make_SpellOf_FertileLands.label>
+  <Make_SpellOf_FertileLands.description>Druid büyüsü yap: verimli toprak.</Make_SpellOf_FertileLands.description>
+  <Make_SpellOf_FertileLands.jobString>Druid büyüsü üretiliyor: verimli toprak.</Make_SpellOf_FertileLands.jobString>
+  <Make_SpellOf_AlterStorm.label>Buz büyüsü üret: Fırtına Değiştirme</Make_SpellOf_AlterStorm.label>
+  <Make_SpellOf_AlterStorm.description>Buz büyüsü üret: Fırtına Değiştirme.</Make_SpellOf_AlterStorm.description>
+  <Make_SpellOf_AlterStorm.jobString>Buz büyüsü üretiliyor: Fırtına Değiştirme.</Make_SpellOf_AlterStorm.jobString>
+  <Make_SpellOf_MechaniteReprogramming.label>teknomanser büyüsü üret: yeniden programlama</Make_SpellOf_MechaniteReprogramming.label>
+  <Make_SpellOf_MechaniteReprogramming.description>Teknomanser büyüsü yap: yeniden programlama.</Make_SpellOf_MechaniteReprogramming.description>
+  <Make_SpellOf_MechaniteReprogramming.jobString>Teknomanser büyüsü üretiliyor: yeniden programlama.</Make_SpellOf_MechaniteReprogramming.jobString>
+  <Make_SpellOf_Overdrive.label>teknomanser büyüsü üret: aşırı yükleme</Make_SpellOf_Overdrive.label>
+  <Make_SpellOf_Overdrive.description>Teknomanser büyüsü yap: aşırı yükleme.</Make_SpellOf_Overdrive.description>
+  <Make_SpellOf_Overdrive.jobString>Teknomanser büyüsü üretiliyor: aşırı yükleme.</Make_SpellOf_Overdrive.jobString>
+  <Make_SpellOf_Sabotage.label>teknomanser büyüsü üret: sabotaj</Make_SpellOf_Sabotage.label>
+  <Make_SpellOf_Sabotage.description>Teknomanser büyüsü yap: sabotaj.</Make_SpellOf_Sabotage.description>
+  <Make_SpellOf_Sabotage.jobString>Teknomanser büyüsü üretiliyor: sabotaj.</Make_SpellOf_Sabotage.jobString>
+  <Make_SpellOf_TechnoShield.label>teknomanser büyüsü üret: kinetik kalkan</Make_SpellOf_TechnoShield.label>
+  <Make_SpellOf_TechnoShield.description>Teknomanser büyüsü yap: kinetik kalkan.</Make_SpellOf_TechnoShield.description>
+  <Make_SpellOf_TechnoShield.jobString>Teknomanser büyüsü üretiliyor: kinetik kalkan.</Make_SpellOf_TechnoShield.jobString>
+  <Make_SpellOf_BattleHymn.label>ozan büyüsü üret: savaş ilahisi</Make_SpellOf_BattleHymn.label>
+  <Make_SpellOf_BattleHymn.description>Ozan büyüsü yap: savaş ilahisi.</Make_SpellOf_BattleHymn.description>
+  <Make_SpellOf_BattleHymn.jobString>Ozan büyüsü üretiliyor: savaş ilahisi.</Make_SpellOf_BattleHymn.jobString>
+  <Make_SpellOf_Blizzard.label>buz büyüsü üret: tipi</Make_SpellOf_Blizzard.label>
+  <Make_SpellOf_Blizzard.description>Buz büyüsü yap: tipi.</Make_SpellOf_Blizzard.description>
+  <Make_SpellOf_Blizzard.jobString>Buz büyüsü üretiliyor: tipi.</Make_SpellOf_Blizzard.jobString>
+  <Make_SpellOf_BloodMoon.label>kan büyüsü üret: kanlı ay</Make_SpellOf_BloodMoon.label>
+  <Make_SpellOf_BloodMoon.description>Kan büyüsü yap: kanlı ay.</Make_SpellOf_BloodMoon.description>
+  <Make_SpellOf_BloodMoon.jobString>Kan büyüsü üretiliyor: kanlı ay.</Make_SpellOf_BloodMoon.jobString>
+  <Make_SpellOf_EyeOfTheStorm.label>yıldırım büyüsü üret: fırtınanın gözü</Make_SpellOf_EyeOfTheStorm.label>
+  <Make_SpellOf_EyeOfTheStorm.description>Yıldırım büyüsü yap: fırtınanın gözü.</Make_SpellOf_EyeOfTheStorm.description>
+  <Make_SpellOf_EyeOfTheStorm.jobString>Yıldırım büyüsü üretiliyor: fırtınanın gözü.</Make_SpellOf_EyeOfTheStorm.jobString>
+  <Make_SpellOf_Firestorm.label>ateş büyüsü üret: ateş fırtınası</Make_SpellOf_Firestorm.label>
+  <Make_SpellOf_Firestorm.description>Ateş büyüsü yap: ateş fırtınası.</Make_SpellOf_Firestorm.description>
+  <Make_SpellOf_Firestorm.jobString>Ateş büyüsü üretiliyor: ateş fırtınası.</Make_SpellOf_Firestorm.jobString>
+  <Make_SpellOf_FoldReality.label>arkana büyüsü üret: geçit</Make_SpellOf_FoldReality.label>
+  <Make_SpellOf_FoldReality.description>Arkana büyüsü yap: geçit.</Make_SpellOf_FoldReality.description>
+  <Make_SpellOf_FoldReality.jobString>Arkana büyüsü üretiliyor: geçit.</Make_SpellOf_FoldReality.jobString>
+  <Make_SpellOf_GuardianSpirit.label>şaman büyüsü üret: koruyucu ruh</Make_SpellOf_GuardianSpirit.label>
+  <Make_SpellOf_GuardianSpirit.description>Şaman büyüsü üret: koruyucu ruh.</Make_SpellOf_GuardianSpirit.description>
+  <Make_SpellOf_GuardianSpirit.jobString>Şaman büyüsü üretiliyor: koruyucu ruh.</Make_SpellOf_GuardianSpirit.jobString>
+  <Make_SpellOf_HolyWrath.label>paladin büyüsü üret: kutsal gazap</Make_SpellOf_HolyWrath.label>
+  <Make_SpellOf_HolyWrath.description>Paladin büyüsü yap: kutsal gazap.</Make_SpellOf_HolyWrath.description>
+  <Make_SpellOf_HolyWrath.jobString>Paladin büyüsü üretiliyor: kutsal gazap.</Make_SpellOf_HolyWrath.jobString>
+  <Make_SpellOf_LichForm.label>nekromanser büyüsü üret: Lich formu</Make_SpellOf_LichForm.label>
+  <Make_SpellOf_LichForm.description>Nekromanser büyüsü yap: Lich formu.</Make_SpellOf_LichForm.description>
+  <Make_SpellOf_LichForm.jobString>Nekromanser büyüsü üretiliyor: Lich formu.</Make_SpellOf_LichForm.jobString>
+  <Make_SpellOf_LivingWall.label>Golem Ustası büyüsü üret: Canlı Duvar</Make_SpellOf_LivingWall.label>
+  <Make_SpellOf_LivingWall.description>Golem Ustası büyüsü üret: Canlı Duvar.</Make_SpellOf_LivingWall.description>
+  <Make_SpellOf_LivingWall.jobString>Golem Ustası büyüsü üretiliyor: Canlı Duvar.</Make_SpellOf_LivingWall.jobString>
+  <Make_SpellOf_Meteor.label>toprak büyüsü üret: meteor</Make_SpellOf_Meteor.label>
+  <Make_SpellOf_Meteor.description>Toprak büyüsü yap: meteor.</Make_SpellOf_Meteor.description>
+  <Make_SpellOf_Meteor.jobString>Toprak büyüsü üretiliyor: meteor.</Make_SpellOf_Meteor.jobString>
+  <Make_SpellOf_OrbitalStrike.label>teknomanser büyüsü üret: yörünge saldırısı</Make_SpellOf_OrbitalStrike.label>
+  <Make_SpellOf_OrbitalStrike.description>Teknomanser büyüsü üret: yörünge saldırısı.</Make_SpellOf_OrbitalStrike.description>
+  <Make_SpellOf_OrbitalStrike.jobString>Teknomanser büyüsü üretiliyor: yörünge saldırısı.</Make_SpellOf_OrbitalStrike.jobString>
+  <Make_SpellOf_PsychicShock.label>kara büyücü büyüsü üret: psişik şok</Make_SpellOf_PsychicShock.label>
+  <Make_SpellOf_PsychicShock.description>Kara büyücü büyüsü yap: psişik şok.</Make_SpellOf_PsychicShock.description>
+  <Make_SpellOf_PsychicShock.jobString>Kara büyücü büyüsü üretiliyor: psişik şok.</Make_SpellOf_PsychicShock.jobString>
+  <Make_SpellOf_Recall.label>kronomanser büyüsü üret: geri dönüş</Make_SpellOf_Recall.label>
+  <Make_SpellOf_Recall.description>Kronomanser büyüsü yap: geri dönüş.</Make_SpellOf_Recall.description>
+  <Make_SpellOf_Recall.jobString>Kronomanser büyüsü üretiliyor: geri dönüş.</Make_SpellOf_Recall.jobString>
+  <Make_SpellOf_RegrowLimb.label>druid büyüsü üret: uzuv büyütme</Make_SpellOf_RegrowLimb.label>
+  <Make_SpellOf_RegrowLimb.description>Druid büyüsü yap: uzuv büyütme.</Make_SpellOf_RegrowLimb.description>
+  <Make_SpellOf_RegrowLimb.jobString>Druid büyüsü üretiliyor: uzuv büyütme.</Make_SpellOf_RegrowLimb.jobString>
+  <Make_SpellOf_Resurrection.label>rahip büyüsü üret: diriliş</Make_SpellOf_Resurrection.label>
+  <Make_SpellOf_Resurrection.description>Rahip büyüsü yap: diriliş.</Make_SpellOf_Resurrection.description>
+  <Make_SpellOf_Resurrection.jobString>Rahip büyüsü üretiliyor: diriliş.</Make_SpellOf_Resurrection.jobString>
+  <Make_SpellOf_Scorn.label>succubus büyüsü üret: küçümseme</Make_SpellOf_Scorn.label>
+  <Make_SpellOf_Scorn.description>Succubus büyüsü yap: küçümseme.</Make_SpellOf_Scorn.description>
+  <Make_SpellOf_Scorn.jobString>Succubus büyüsü üretiliyor: küçümseme.</Make_SpellOf_Scorn.jobString>
+  <Make_SpellOf_Shapeshift.label>büyücü büyüsü üret: şekil değiştirme</Make_SpellOf_Shapeshift.label>
+  <Make_SpellOf_Shapeshift.description>Büyücü büyüsü yap: şekil değiştirme.</Make_SpellOf_Shapeshift.description>
+  <Make_SpellOf_Shapeshift.jobString>Büyücü büyüsü üretiliyor: şekil değiştirme.</Make_SpellOf_Shapeshift.jobString>
+  <Make_SpellOf_SummonPoppi.label>çağırıcı büyüsü üret: Poppi çağır</Make_SpellOf_SummonPoppi.label>
+  <Make_SpellOf_SummonPoppi.description>Çağırıcı büyüsü yap: Poppi çağır.</Make_SpellOf_SummonPoppi.description>
+  <Make_SpellOf_SummonPoppi.jobString>Çağırıcı büyüsü üretiliyor: Poppi çağır.</Make_SpellOf_SummonPoppi.jobString>
+  <Make_SpellOf_SpiritOfLight.label>Işık Büyüsü üret: Işık Ruhu</Make_SpellOf_SpiritOfLight.label>
+  <Make_SpellOf_SpiritOfLight.description>Işık Büyüsü yap: Işık Ruhu.</Make_SpellOf_SpiritOfLight.description>
+  <Make_SpellOf_SpiritOfLight.jobString>Işık Büyüsü üretiliyor: Işık Ruhu.</Make_SpellOf_SpiritOfLight.jobString>
+  <Make_SkillOf_ThrowingKnife.label>savaşçı yeteneği üret: fırlatma bıçağı</Make_SkillOf_ThrowingKnife.label>
+  <Make_SkillOf_ThrowingKnife.description>Savaşçı yeteneği yap: fırlatma bıçağı.</Make_SkillOf_ThrowingKnife.description>
+  <Make_SkillOf_ThrowingKnife.jobString>Savaşçı yeteneği üretiliyor: fırlatma bıçağı.</Make_SkillOf_ThrowingKnife.jobString>
+  <Make_SkillOf_BurningFury.label>savaşçı yeteneği üret: yanan öfke</Make_SkillOf_BurningFury.label>
+  <Make_SkillOf_BurningFury.description>Savaşçı yeteneği yap: yanan öfke.</Make_SkillOf_BurningFury.description>
+  <Make_SkillOf_BurningFury.jobString>Savaşçı yeteneği üretiliyor: yanan öfke.</Make_SkillOf_BurningFury.jobString>
+  <Make_SkillOf_FightersFocus.label>savaşçı yeteneği üret: odaklanma</Make_SkillOf_FightersFocus.label>
+  <Make_SkillOf_FightersFocus.description>Savaşçı yeteneği yap: odaklanma.</Make_SkillOf_FightersFocus.description>
+  <Make_SkillOf_FightersFocus.jobString>Savaşçı yeteneği üretiliyor: odaklanma.</Make_SkillOf_FightersFocus.jobString>
+  <Make_SkillOf_GearRepair.label>savaşçı yeteneği üret: ekipman onarımı</Make_SkillOf_GearRepair.label>
+  <Make_SkillOf_GearRepair.description>Savaşçı yeteneği yap: ekipman onarımı.</Make_SkillOf_GearRepair.description>
+  <Make_SkillOf_GearRepair.jobString>Savaşçı yeteneği üretiliyor: ekipman onarımı.</Make_SkillOf_GearRepair.jobString>
+  <Make_SkillOf_HeavyBlow.label>savaşçı yeteneği üret: ağır darbe</Make_SkillOf_HeavyBlow.label>
+  <Make_SkillOf_HeavyBlow.description>Savaşçı yeteneği yap: ağır darbe.</Make_SkillOf_HeavyBlow.description>
+  <Make_SkillOf_HeavyBlow.jobString>Savaşçı yeteneği üretiliyor: ağır darbe.</Make_SkillOf_HeavyBlow.jobString>
+  <Make_SkillOf_InnerHealing.label>savaşçı yeteneği üret: iç iyileşme</Make_SkillOf_InnerHealing.label>
+  <Make_SkillOf_InnerHealing.description>Savaşçı yeteneği yap: iç iyileşme.</Make_SkillOf_InnerHealing.description>
+  <Make_SkillOf_InnerHealing.jobString>Savaşçı yeteneği üretiliyor: iç iyileşme.</Make_SkillOf_InnerHealing.jobString>
+  <Make_SkillOf_Legion.label>savaşçı yeteneği üret: lejyon</Make_SkillOf_Legion.label>
+  <Make_SkillOf_Legion.description>Savaşçı yeteneği yap: lejyon.</Make_SkillOf_Legion.description>
+  <Make_SkillOf_Legion.jobString>Savaşçı yeteneği üretiliyor: lejyon.</Make_SkillOf_Legion.jobString>
+  <Make_SkillOf_PommelStrike.label>savaşçı yeteneği üret: kabza darbesi</Make_SkillOf_PommelStrike.label>
+  <Make_SkillOf_PommelStrike.description>Savaşçı yeteneği yap: kabza darbesi.</Make_SkillOf_PommelStrike.description>
+  <Make_SkillOf_PommelStrike.jobString>Savaşçı yeteneği üretiliyor: kabza darbesi.</Make_SkillOf_PommelStrike.jobString>
+  <Make_SkillOf_Sprint.label>savaşçı yeteneği üret: depar</Make_SkillOf_Sprint.label>
+  <Make_SkillOf_Sprint.description>Savaşçı yeteneği yap: depar.</Make_SkillOf_Sprint.description>
+  <Make_SkillOf_Sprint.jobString>Savaşçı yeteneği üretiliyor: depar.</Make_SkillOf_Sprint.jobString>
+  <Make_SkillOf_StrongBack.label>savaşçı yeteneği üret: sağlam sırt</Make_SkillOf_StrongBack.label>
+  <Make_SkillOf_StrongBack.description>Savaşçı yeteneği yap: sağlam sırt.</Make_SkillOf_StrongBack.description>
+  <Make_SkillOf_StrongBack.jobString>Savaşçı yeteneği üretiliyor: sağlam sırt.</Make_SkillOf_StrongBack.jobString>
+  <Make_SkillOf_Taunt.label>Savaşçı Yeteneği üret: Alay</Make_SkillOf_Taunt.label>
+  <Make_SkillOf_Taunt.description>Savaşçı Yeteneği yap: Alay.</Make_SkillOf_Taunt.description>
+  <Make_SkillOf_Taunt.jobString>Savaşçı Yeteneği üretiliyor: Alay.</Make_SkillOf_Taunt.jobString>
+  <Make_SkillOf_TempestStrike.label>savaşçı yeteneği üret: fırtına darbesi</Make_SkillOf_TempestStrike.label>
+  <Make_SkillOf_TempestStrike.description>Savaşçı yeteneği yap: fırtına darbesi.</Make_SkillOf_TempestStrike.description>
+  <Make_SkillOf_TempestStrike.jobString>Savaşçı yeteneği üretiliyor: fırtına darbesi.</Make_SkillOf_TempestStrike.jobString>
+  <Make_SkillOf_ThickSkin.label>savaşçı yeteneği üret: kalın deri</Make_SkillOf_ThickSkin.label>
+  <Make_SkillOf_ThickSkin.description>Savaşçı yeteneği yap: kalın deri.</Make_SkillOf_ThickSkin.description>
+  <Make_SkillOf_ThickSkin.jobString>Savaşçı yeteneği üretiliyor: kalın deri.</Make_SkillOf_ThickSkin.jobString>
+  <Make_SkillOf_HerbalBliss.label>Eczacı Tarifi üret: Huzur</Make_SkillOf_HerbalBliss.label>
+  <Make_SkillOf_HerbalBliss.description>Eczacı Tarifi üret: Huzur.</Make_SkillOf_HerbalBliss.description>
+  <Make_SkillOf_HerbalBliss.jobString>Eczacı Tarifi üretiliyor: Huzur.</Make_SkillOf_HerbalBliss.jobString>
+  <Make_SkillOf_HerbalClarity.label>Eczacı tarifi üret: Berraklık</Make_SkillOf_HerbalClarity.label>
+  <Make_SkillOf_HerbalClarity.description>Eczacı tarifi üret: Berraklık</Make_SkillOf_HerbalClarity.description>
+  <Make_SkillOf_HerbalClarity.jobString>Eczacı tarifi üretiliyor: Berraklık</Make_SkillOf_HerbalClarity.jobString>
+  <Make_GemstoneOfInsight_Magic.label>büyü sezgi taşı üret</Make_GemstoneOfInsight_Magic.label>
+  <Make_GemstoneOfInsight_Magic.description>Büyü sezgi taşı yap.</Make_GemstoneOfInsight_Magic.description>
+  <Make_GemstoneOfInsight_Magic.jobString>Büyü sezgi taşı üretiliyor.</Make_GemstoneOfInsight_Magic.jobString>
+  <Make_GemstoneOfInsight_Might.label>kudret sezgi taşı üret</Make_GemstoneOfInsight_Might.label>
+  <Make_GemstoneOfInsight_Might.description>Kudret sezgi taşı yap.</Make_GemstoneOfInsight_Might.description>
+  <Make_GemstoneOfInsight_Might.jobString>Kudret sezgi taşı üretiliyor.</Make_GemstoneOfInsight_Might.jobString>
+  <Make_TM_ElephantSpear.label>fil mızrağı üret</Make_TM_ElephantSpear.label>
+  <Make_TM_ElephantSpear.description>Fil mızrağı yap.</Make_TM_ElephantSpear.description>
+  <Make_TM_ElephantSpear.jobString>Fil mızrağı üretiliyor.</Make_TM_ElephantSpear.jobString>
+  <Make_TM_ElephantTusk.label>fil dişi üret</Make_TM_ElephantTusk.label>
+  <Make_TM_ElephantTusk.description>Fil dişi yap.</Make_TM_ElephantTusk.description>
+  <Make_TM_ElephantTusk.jobString>Fil dişi üretiliyor.</Make_TM_ElephantTusk.jobString>
+  <Make_TM_ElephantBow.label>fil yayı üret</Make_TM_ElephantBow.label>
+  <Make_TM_ElephantBow.description>Fil yayı yap.</Make_TM_ElephantBow.description>
+  <Make_TM_ElephantBow.jobString>Fil yayı üretiliyor.</Make_TM_ElephantBow.jobString>
+  <Make_TM_ThrumboAxe.label>thrumbo baltası üret</Make_TM_ThrumboAxe.label>
+  <Make_TM_ThrumboAxe.description>Thrumbo baltası yap.</Make_TM_ThrumboAxe.description>
+  <Make_TM_ThrumboAxe.jobString>Thrumbo baltası üretiliyor.</Make_TM_ThrumboAxe.jobString>
+  <Make_TM_ThrumboSaber.label>Thrumbo palası üret</Make_TM_ThrumboSaber.label>
+  <Make_TM_ThrumboSaber.description>Thrumbo palası yap.</Make_TM_ThrumboSaber.description>
+  <Make_TM_ThrumboSaber.jobString>Thrumbo palası üretiliyor.</Make_TM_ThrumboSaber.jobString>
+  <Make_TM_GloryMaul.label>Görkem Çekici üret</Make_TM_GloryMaul.label>
+  <Make_TM_GloryMaul.description>Görkem Çekici yap.</Make_TM_GloryMaul.description>
+  <Make_TM_GloryMaul.jobString>Görkem Çekici üretiliyor.</Make_TM_GloryMaul.jobString>
+  <Make_TM_Decimation.label>Kıyım üret</Make_TM_Decimation.label>
+  <Make_TM_Decimation.description>Kıyım yap.</Make_TM_Decimation.description>
+  <Make_TM_Decimation.jobString>Kıyım üretiliyor.</Make_TM_Decimation.jobString>
+  <Make_TM_ThrumBow.label>thrumbo yayı üret</Make_TM_ThrumBow.label>
+  <Make_TM_ThrumBow.description>Thrumbo yayı yap.</Make_TM_ThrumBow.description>
+  <Make_TM_ThrumBow.jobString>Thrumbo yayı üretiliyor.</Make_TM_ThrumBow.jobString>
+  <Make_TM_DemonFang.label>şeytan dişi üret</Make_TM_DemonFang.label>
+  <Make_TM_DemonFang.description>Şeytan dişi yap.</Make_TM_DemonFang.description>
+  <Make_TM_DemonFang.jobString>Şeytan dişi üretiliyor.</Make_TM_DemonFang.jobString>
+  <Make_TM_FireWand.label>ateş asası üret</Make_TM_FireWand.label>
+  <Make_TM_FireWand.description>Ateş asası yap.</Make_TM_FireWand.description>
+  <Make_TM_FireWand.jobString>Ateş asası üretiliyor.</Make_TM_FireWand.jobString>
+  <Make_TM_IceWand.label>buz asası üret</Make_TM_IceWand.label>
+  <Make_TM_IceWand.description>Buz asası yap.</Make_TM_IceWand.description>
+  <Make_TM_IceWand.jobString>Buz asası üretiliyor.</Make_TM_IceWand.jobString>
+  <Make_TM_LightningWand.label>yıldırım asası üret</Make_TM_LightningWand.label>
+  <Make_TM_LightningWand.description>Yıldırım asası yap.</Make_TM_LightningWand.description>
+  <Make_TM_LightningWand.jobString>Yıldırım asası üretiliyor.</Make_TM_LightningWand.jobString>
+  <Make_TM_DefenderStaff.label>savunucu asası üret</Make_TM_DefenderStaff.label>
+  <Make_TM_DefenderStaff.description>Savunucu asası yap.</Make_TM_DefenderStaff.description>
+  <Make_TM_DefenderStaff.jobString>Savunucu asası üretiliyor.</Make_TM_DefenderStaff.jobString>
+  <Make_TM_BlazingPowerStaff.label>alevli güç asası üret</Make_TM_BlazingPowerStaff.label>
+  <Make_TM_BlazingPowerStaff.description>Alevli güç asası yap.</Make_TM_BlazingPowerStaff.description>
+  <Make_TM_BlazingPowerStaff.jobString>Alevli güç asası üretiliyor.</Make_TM_BlazingPowerStaff.jobString>
+  <Make_TM_WinterStaff.label>Kışın Egemenliği üret</Make_TM_WinterStaff.label>
+  <Make_TM_WinterStaff.description>Kışın Egemenliği yap.</Make_TM_WinterStaff.description>
+  <Make_TM_WinterStaff.jobString>Kışın Egemenliği üretiliyor.</Make_TM_WinterStaff.jobString>
+  <Make_TM_MaestersCloak.label>gezgin pelerini üret</Make_TM_MaestersCloak.label>
+  <Make_TM_MaestersCloak.description>Gezgin pelerini yap.</Make_TM_MaestersCloak.description>
+  <Make_TM_MaestersCloak.jobString>Gezgin pelerini üretiliyor.</Make_TM_MaestersCloak.jobString>
+  <Make_DemonLordCloak.label>üstünlük pelerini üret</Make_DemonLordCloak.label>
+  <Make_DemonLordCloak.description>Üstünlük pelerini yap.</Make_DemonLordCloak.description>
+  <Make_DemonLordCloak.jobString>Üstünlük pelerini üretiliyor.</Make_DemonLordCloak.jobString>
+  <Make_DarkRobe.label>karanlık cübbe üret</Make_DarkRobe.label>
+  <Make_DarkRobe.description>Karanlık cübbe yap.</Make_DarkRobe.description>
+  <Make_DarkRobe.jobString>Karanlık cübbe üretiliyor.</Make_DarkRobe.jobString>
+  <Make_AncientMail.label>kadim zırh gömleği üret</Make_AncientMail.label>
+  <Make_AncientMail.description>Kadim zırh gömleği yap.</Make_AncientMail.description>
+  <Make_AncientMail.jobString>Kadim zırh gömleği üretiliyor.</Make_AncientMail.jobString>
+  <Make_RoyalArmor.label>yiğitlerin zırhını üret</Make_RoyalArmor.label>
+  <Make_RoyalArmor.description>Yiğitlerin zırhını yap.</Make_RoyalArmor.description>
+  <Make_RoyalArmor.jobString>Yiğitlerin zırhı üretiliyor.</Make_RoyalArmor.jobString>
+  <Make_TM_DreamcatcherBuckskin.label>geyik derisi Düş Kapanı üret</Make_TM_DreamcatcherBuckskin.label>
+  <Make_TM_DreamcatcherBuckskin.description>Geyik derisi Düş Kapanı yap.</Make_TM_DreamcatcherBuckskin.description>
+  <Make_TM_DreamcatcherBuckskin.jobString>Geyik derisi Düş Kapanı üretiliyor.</Make_TM_DreamcatcherBuckskin.jobString>
+  <Make_ArchMageRobe.label>baş büyücü cübbesi üret</Make_ArchMageRobe.label>
+  <Make_ArchMageRobe.description>Baş büyücü cübbesi yap.</Make_ArchMageRobe.description>
+  <Make_ArchMageRobe.jobString>Baş büyücü cübbesi üretiliyor.</Make_ArchMageRobe.jobString>
+  <Make_TM_WizardHat.label>Büyücü Şapkası üret</Make_TM_WizardHat.label>
+  <Make_TM_WizardHat.description>Bir Büyücü Şapkası yap.</Make_TM_WizardHat.description>
+  <Make_TM_WizardHat.jobString>Büyücü Şapkası üretiliyor.</Make_TM_WizardHat.jobString>
+  <Make_ArcaneHood.label>arkana başlığı üret</Make_ArcaneHood.label>
+  <Make_ArcaneHood.description>Arkana başlığı yap.</Make_ArcaneHood.description>
+  <Make_ArcaneHood.jobString>Arkana başlığı üretiliyor.</Make_ArcaneHood.jobString>
+  <Make_HoodOfMadness.label>delilik başlığı üret</Make_HoodOfMadness.label>
+  <Make_HoodOfMadness.description>Delilik başlığı yap.</Make_HoodOfMadness.description>
+  <Make_HoodOfMadness.jobString>Delilik başlığı üretiliyor.</Make_HoodOfMadness.jobString>
+  <Make_RoyalHelm.label>yiğitlerin miğferini üret</Make_RoyalHelm.label>
+  <Make_RoyalHelm.description>Yiğitlerin miğferini yap.</Make_RoyalHelm.description>
+  <Make_RoyalHelm.jobString>Yiğitlerin miğferi üretiliyor.</Make_RoyalHelm.jobString>
+  <Make_ParagonHelm.label>Paragon miğferi üret</Make_ParagonHelm.label>
+  <Make_ParagonHelm.description>Paragon miğferi yap.</Make_ParagonHelm.description>
+  <Make_ParagonHelm.jobString>Paragon miğferi üretiliyor.</Make_ParagonHelm.jobString>
+  <Make_TM_DreamcatcherCoronet.label>Düş Kapanı tacı üret</Make_TM_DreamcatcherCoronet.label>
+  <Make_TM_DreamcatcherCoronet.description>Bir Düş Kapanı tacı yap.</Make_TM_DreamcatcherCoronet.description>
+  <Make_TM_DreamcatcherCoronet.jobString>Düş Kapanı tacı üretiliyor.</Make_TM_DreamcatcherCoronet.jobString>
+  <Make_TM_Artifact_BracersOfThePacifist.label>pasifist kollukları üret</Make_TM_Artifact_BracersOfThePacifist.label>
+  <Make_TM_Artifact_BracersOfThePacifist.description>Pasifist kollukları yap.</Make_TM_Artifact_BracersOfThePacifist.description>
+  <Make_TM_Artifact_BracersOfThePacifist.jobString>Pasifist kollukları üretiliyor.</Make_TM_Artifact_BracersOfThePacifist.jobString>
+  <Make_TM_Artifact_BracersOfDefense.label>savunma kollukları üret</Make_TM_Artifact_BracersOfDefense.label>
+  <Make_TM_Artifact_BracersOfDefense.description>Savunma kollukları yap.</Make_TM_Artifact_BracersOfDefense.description>
+  <Make_TM_Artifact_BracersOfDefense.jobString>Savunma kollukları üretiliyor.</Make_TM_Artifact_BracersOfDefense.jobString>
+  <Make_TM_Artifact_BracersOfDeflection.label>saptırma kollukları üret</Make_TM_Artifact_BracersOfDeflection.label>
+  <Make_TM_Artifact_BracersOfDeflection.description>Saptırma kollukları yap.</Make_TM_Artifact_BracersOfDeflection.description>
+  <Make_TM_Artifact_BracersOfDeflection.jobString>Saptırma kollukları üretiliyor.</Make_TM_Artifact_BracersOfDeflection.jobString>
+  <Make_TM_Artifact_RingOfKeenIntellect.label>keskin zeka yüzüğü üret</Make_TM_Artifact_RingOfKeenIntellect.label>
+  <Make_TM_Artifact_RingOfKeenIntellect.description>Keskin zeka yüzüğü yap.</Make_TM_Artifact_RingOfKeenIntellect.description>
+  <Make_TM_Artifact_RingOfKeenIntellect.jobString>Keskin zeka yüzüğü üretiliyor.</Make_TM_Artifact_RingOfKeenIntellect.jobString>
+  <Make_TM_Artifact_RingOfBlood.label>kan yüzüğü üret</Make_TM_Artifact_RingOfBlood.label>
+  <Make_TM_Artifact_RingOfBlood.description>Kan yüzüğü yap.</Make_TM_Artifact_RingOfBlood.description>
+  <Make_TM_Artifact_RingOfBlood.jobString>Kan yüzüğü üretiliyor.</Make_TM_Artifact_RingOfBlood.jobString>
+  <Make_TM_Artifact_RingOfEternalBlue.label>ebedi hüzün yüzüğü üret</Make_TM_Artifact_RingOfEternalBlue.label>
+  <Make_TM_Artifact_RingOfEternalBlue.description>Ebedi hüzün yüzüğü yap.</Make_TM_Artifact_RingOfEternalBlue.description>
+  <Make_TM_Artifact_RingOfEternalBlue.jobString>Ebedi hüzün yüzüğü üretiliyor.</Make_TM_Artifact_RingOfEternalBlue.jobString>
+  <Make_TM_Artifact_RingOfMalice.label>kin yüzüğü üret</Make_TM_Artifact_RingOfMalice.label>
+  <Make_TM_Artifact_RingOfMalice.description>Kin yüzüğü yap.</Make_TM_Artifact_RingOfMalice.description>
+  <Make_TM_Artifact_RingOfMalice.jobString>Kin yüzüğü üretiliyor.</Make_TM_Artifact_RingOfMalice.jobString>
+  <Make_TM_Artifact_OrbOfSouls.label>ruh küresi üret (boş)</Make_TM_Artifact_OrbOfSouls.label>
+  <Make_TM_Artifact_OrbOfSouls.description>Ruh küresi yap (boş).</Make_TM_Artifact_OrbOfSouls.description>
+  <Make_TM_Artifact_OrbOfSouls.jobString>Ruh küresi üretiliyor (boş).</Make_TM_Artifact_OrbOfSouls.jobString>
+  <Make_TM_Artifact_OrbOfEternal.label>Sonsuzluk Küresi üret</Make_TM_Artifact_OrbOfEternal.label>
+  <Make_TM_Artifact_OrbOfEternal.description>Sonsuzluk Küresi yap.</Make_TM_Artifact_OrbOfEternal.description>
+  <Make_TM_Artifact_OrbOfEternal.jobString>Sonsuzluk Küresi üretiliyor.</Make_TM_Artifact_OrbOfEternal.jobString>
+  <Make_TM_Artifact_NecroticOrb.label>nekromanser küresi üret</Make_TM_Artifact_NecroticOrb.label>
+  <Make_TM_Artifact_NecroticOrb.description>Nekromanser küresi yap.</Make_TM_Artifact_NecroticOrb.description>
+  <Make_TM_Artifact_NecroticOrb.jobString>Nekromanser küresi üretiliyor.</Make_TM_Artifact_NecroticOrb.jobString>
+  <Make_UnfinishedArcane.label>yarım kalmış yırtık el yazması üret</Make_UnfinishedArcane.label>
+  <Make_UnfinishedArcane.description>Yarım kalmış yırtık el yazması yap.</Make_UnfinishedArcane.description>
+  <Make_UnfinishedArcane.jobString>Yarım kalmış yırtık el yazması üretiliyor.</Make_UnfinishedArcane.jobString>
+  <Make_UnfinishedAdvArcane.label>yarım kalmış arkana kitabı üret</Make_UnfinishedAdvArcane.label>
+  <Make_UnfinishedAdvArcane.description>Yarım kalmış arkana kitabı yap.</Make_UnfinishedAdvArcane.description>
+  <Make_UnfinishedAdvArcane.jobString>Yarım kalmış arkana kitabı üretiliyor.</Make_UnfinishedAdvArcane.jobString>
+  <Make_UnfinishedMartial.label>yarım kalmış dövüş sanatları kitabı üret</Make_UnfinishedMartial.label>
+  <Make_UnfinishedMartial.description>Yarım kalmış dövüş sanatları kitabı yap.</Make_UnfinishedMartial.description>
+  <Make_UnfinishedMartial.jobString>Yarım kalmış dövüş sanatları kitabı üretiliyor.</Make_UnfinishedMartial.jobString>
+</LanguageData>

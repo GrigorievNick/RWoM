@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TowerServiceOpen>Hizmet geçidini aç</TM_TowerServiceOpen>
+  <TM_TowerServiceOpenDesc>Mektup mutfaklara giden bir yol açığa çıkarıyor. Kütüphanenin boş bir bölümünde bir geçit oluşturun veya mevcut geçidi bulun. İki düşman taş hizmetkâr hizmet katını koruyor: girmeden önce hazırlanın. Yeniden açmak katı veya ganimetini asla sıfırlamaz.</TM_TowerServiceOpenDesc>
+  <TM_TowerServiceNoSpace>Geçit, kütüphanenin merkezi koridoru yakınında boş bir 3×3 alan gerektirir. Biraz yer açın ve tekrar deneyin.</TM_TowerServiceNoSpace>
+  <TM_TowerServiceTitle>Hiç başlamayan ziyafet</TM_TowerServiceTitle>
+  <TM_TowerServiceObjective>İki taş hizmetkâr hâlâ mutfakları koruyor. Son emirleri ziyafet başlayana kadar kimseyi içeri almamaktı. Dönüş geçidi açık kalıyor: gerekirse geri çekilip hazırlanın.\n\nİki muhafızı da etkisiz hale getirin, ardından güneydoğu odasındaki kâhyanın defterini inceleyin. Mutfakları ve ziyafet salonunu onarın; kuzeydoğu depolarındaki erzakları alın. Yenilen muhafızlar ve ganimetler yeniden oluşmaz.</TM_TowerServiceObjective>
+  <TM_TowerServiceUnsafe>Defteri incelemeden önce düşman taş hizmetkârları etkisiz hale getirin.</TM_TowerServiceUnsafe>
+  <TM_TowerKitchenStory>Son ziyafet, bir emanetin iadesini talep eden elçiler için hazırlanmıştı. On iki kişilik sofra kurulmuştu. Bekçi, kendi işareti gelene kadar mutfakların kilitlenmesini emretmişti. Hiçbir işaret gelmedi.\n\nDefterin arasına bir emir sıkıştırılmış: "Sera bahçesinden hiçbir şey servis etmeyin. Kökleri ikmal kanallarına ulaştı. Kaynağı durdurmadan onları kesmeyin."\n\nMuhafızlar etkisiz hale getirildi. Mutfakları ve depoları onarıp kullanabilirsiniz. Defter mutfakların ötesinde bir sera bahçesinden söz ediyor. O rota gelecekteki bir bölüme ait ve henüz açılamıyor.</TM_TowerKitchenStory>
+</LanguageData>

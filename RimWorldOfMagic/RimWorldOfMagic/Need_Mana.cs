@@ -30,6 +30,9 @@ namespace TorannMagic
         public float drainMinion;
         public float drainUndead;
         public float drainUndeadAetherCovered;
+        public int undeadControlUsedSlots;
+        public int undeadControlCapSlots = AetherFlow.NecroControlUtility.BaseUndeadSlotCap;
+        public float undeadControlTaxMult = 1f;
         public float drainManaWeakness; //arcane weakness
         public float drainManaSickness;
         public float drainManaDrain;
@@ -497,7 +500,16 @@ namespace TorannMagic
                                     continue;
 
                                 undeadCount += unitWeight;
-                                float pawnManaNeeded = unitWeight * perUnitManaCost;
+                                float maxAetherShare = ModOptions.Settings.ClampUndeadAetherCoverageShare(
+                                    ModOptions.Settings.Instance?.undeadAetherCoverageShare ?? 0.50f);
+                                float costMult = 1.0f;
+                                if (aetherUndeadUpkeep && current.Spawned && current.Map != null)
+                                {
+                                    var uFlow = AetherFlow.MapComponent_AetherFlow.For(current.Map);
+                                    if (uFlow != null)
+                                        uFlow.SampleUndeadUpkeepModifiers(current, out _, out maxAetherShare, out costMult);
+                                }
+                                float pawnManaNeeded = unitWeight * perUnitManaCost * costMult;
                                 UndeadInternalManaBuffer.StepUpkeep(
                                     current,
                                     unitWeight,
@@ -505,7 +517,8 @@ namespace TorannMagic
                                     aetherUndeadUpkeep,
                                     out float aetherPaid,
                                     out float unmet,
-                                    out _);
+                                    out _,
+                                    maxAetherShare);
                                 aetherCoveredMana += aetherPaid;
                                 fallbackMana += unmet;
                                 if (unmet > 1e-6f)
@@ -585,7 +598,14 @@ namespace TorannMagic
                                 }
                             }
 
-                            necroReduction = fallbackMana;
+                            int usedSlots = AetherFlow.NecroControlUtility.GetTotalUsedUndeadSlots(comp);
+                            int capSlots = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                            float taxMult = AetherFlow.NecroControlUtility.GetControlTaxMultiplier(usedSlots, capSlots);
+                            this.undeadControlUsedSlots = usedSlots;
+                            this.undeadControlCapSlots = capSlots;
+                            this.undeadControlTaxMult = taxMult;
+
+                            necroReduction = fallbackMana * taxMult;
                             this.drainUndeadAetherCovered = aetherCoveredMana;
                             this.drainUndead = necroReduction;
                             amount -= necroReduction;
@@ -594,6 +614,9 @@ namespace TorannMagic
                         {
                             this.drainUndead = 0f;
                             this.drainUndeadAetherCovered = 0f;
+                            this.undeadControlUsedSlots = 0;
+                            this.undeadControlCapSlots = AetherFlow.NecroControlUtility.GetEffectiveUndeadCap(pawn, out _);
+                            this.undeadControlTaxMult = 1f;
                         }
 
                         if (!spiritOwner && this.CurLevel < .01f && amount < 0 && pawn.Map != null && pawn.Spawned)
@@ -936,6 +959,31 @@ namespace TorannMagic
             this.GainNeed(1f);
         }
 
+        public static string FormatDailyManaTooltipLines(Pawn pawn)
+            => FormatDailyManaTooltipLines(pawn, pawn?.GetCompAbilityUserMagic()?.Mana);
+
+        internal static string FormatDailyManaTooltipLines(Pawn pawn, Need_Mana mana)
+        {
+            if (pawn == null || mana == null || !IsArcaneWeaknessEnabled || HasCurseDrivenWeakness(pawn))
+                return string.Empty;
+            int spentDisp = Mathf.RoundToInt(mana.DailyManaSpentDisplay);
+            int limitDisp = Mathf.RoundToInt(mana.DailyManaThresholdDisplay);
+            string strainLine = LanguageDatabase.activeLanguage != null && "TM_DailyManaStrainTooltipLine".CanTranslate()
+                ? "TM_DailyManaStrainTooltipLine".Translate(spentDisp, limitDisp).Resolve()
+                : $"Daily mana expenditure: {spentDisp} / {limitDisp} (Arcane Weakness threshold)";
+            var s = ModOptions.Settings.Instance;
+            if (s == null || s.autocastRespectDailyManaLimit)
+            {
+                int resDisp = Mathf.RoundToInt(s != null ? ModOptions.Settings.ClampAutocastDailyManaReserve(s.autocastDailyManaReserve) : 60f);
+                int capDisp = Mathf.Max(0, limitDisp - resDisp);
+                string capLine = LanguageDatabase.activeLanguage != null && "TM_DailyManaAutocastCapTooltipLine".CanTranslate()
+                    ? "TM_DailyManaAutocastCapTooltipLine".Translate(capDisp, limitDisp, resDisp).Resolve()
+                    : $"Undrafted autocast daily cap: {capDisp} / {limitDisp} ({resDisp} reserved)";
+                return strainLine + "\n" + capLine;
+            }
+            return strainLine;
+        }
+
         public override string GetTipString()
         {
             string header = string.Concat(new string[]
@@ -948,25 +996,10 @@ namespace TorannMagic
             });
             var bd = Hud.TMUpkeepBreakdown.BuildMana(this.pawn);
             string detail = Hud.TMUpkeepBreakdown.FormatTooltipSection(bd);
-            if (this.pawn != null && IsArcaneWeaknessEnabled && !HasCurseDrivenWeakness(this.pawn))
+            string dailyLines = FormatDailyManaTooltipLines(this.pawn, this);
+            if (!string.IsNullOrEmpty(dailyLines))
             {
-                int spentDisp = Mathf.RoundToInt(this.DailyManaSpentDisplay);
-                int limitDisp = Mathf.RoundToInt(this.DailyManaThresholdDisplay);
-                string strainLine = LanguageDatabase.activeLanguage != null && "TM_DailyManaStrainTooltipLine".CanTranslate()
-                    ? "TM_DailyManaStrainTooltipLine".Translate(spentDisp, limitDisp).Resolve()
-                    : $"Daily mana expenditure: {spentDisp} / {limitDisp} (Arcane Weakness threshold)";
-                detail = string.IsNullOrEmpty(detail) ? strainLine : (detail + "\n" + strainLine);
-
-                var s = ModOptions.Settings.Instance;
-                if (s == null || s.autocastRespectDailyManaLimit)
-                {
-                    int resDisp = Mathf.RoundToInt(s != null ? ModOptions.Settings.ClampAutocastDailyManaReserve(s.autocastDailyManaReserve) : 60f);
-                    int capDisp = Mathf.Max(0, limitDisp - resDisp);
-                    string capLine = LanguageDatabase.activeLanguage != null && "TM_DailyManaAutocastCapTooltipLine".CanTranslate()
-                        ? "TM_DailyManaAutocastCapTooltipLine".Translate(capDisp, limitDisp, resDisp).Resolve()
-                        : $"Undrafted autocast daily cap: {capDisp} / {limitDisp} ({resDisp} reserved)";
-                    detail += "\n" + capLine;
-                }
+                detail = string.IsNullOrEmpty(detail) ? dailyLines : (detail + "\n" + dailyLines);
             }
             if (this.pawn != null && this.pawn.Spawned && this.pawn.Map != null)
             {

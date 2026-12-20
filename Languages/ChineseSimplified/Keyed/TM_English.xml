@@ -119,8 +119,8 @@
   <TM_global_endurance_pwr>忍耐力</TM_global_endurance_pwr>
   <TM_global_endurance_pwr_desc>每级提高最大体力值2%.</TM_global_endurance_pwr_desc>
 
-  <TM_RayofHope_eff>希望之光增强</TM_RayofHope_eff>
-  <TM_RayofHope_eff_desc>降低希望之光的法力消耗10%.</TM_RayofHope_eff_desc>
+  <TM_RayofHope_eff>心火效率</TM_RayofHope_eff>
+  <TM_RayofHope_eff_desc>每级降低心火的法力维持与恢复消耗10%。</TM_RayofHope_eff_desc>
   <TM_Firebolt_pwr_desc>每级提升火系伤害7点.</TM_Firebolt_pwr_desc>
   <TM_Firebolt_eff_desc>每级降低火系技能法力消耗10%.</TM_Firebolt_eff_desc>
   <TM_Fireclaw_pwr_desc>提升焰爪的伤害.

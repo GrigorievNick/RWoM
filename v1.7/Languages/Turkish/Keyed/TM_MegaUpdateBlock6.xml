@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BloodHemogen_ToBlood_Label>Hemojen → Kan Büyüsü</TM_BloodHemogen_ToBlood_Label>
+  <TM_BloodHemogen_ToBlood_Desc>+35 Kan Büyüsü elde etmek için kan yiyici rezervlerinden 20 Hemojen çek.</TM_BloodHemogen_ToBlood_Desc>
+  <TM_BloodHemogen_ToHemogen_Label>Kan Büyüsü → Hemojen</TM_BloodHemogen_ToHemogen_Label>
+  <TM_BloodHemogen_ToHemogen_Desc>35 Kan Büyüsünü +20 biyolojik Hemojene yoğunlaştır.</TM_BloodHemogen_ToHemogen_Desc>
+  <TM_BloodHemogen_NeedHemogen>En az 20 Hemojen gerekir.</TM_BloodHemogen_NeedHemogen>
+  <TM_BloodHemogen_BloodFull>Kan Büyüsü havuzu zaten dolu.</TM_BloodHemogen_BloodFull>
+  <TM_BloodHemogen_NeedBlood>En az 35 Kan Büyüsü gerekir.</TM_BloodHemogen_NeedBlood>
+  <TM_BloodHemogen_HemogenFull>Hemojen rezervi zaten dolu.</TM_BloodHemogen_HemogenFull>
+
+  <TM_HarmonizePsy_Label>Psi-odağı Uyumlaştır</TM_HarmonizePsy_Label>
+  <TM_HarmonizePsy_Desc>25 Nöral Isıyı dağıtmak ve +%15 Psi-odak geri kazanmak için 20 Mana kanalize et.</TM_HarmonizePsy_Desc>
+  <TM_HarmonizePsy_NeedMana>20 Mana gerekir.</TM_HarmonizePsy_NeedMana>
+  <TM_HarmonizePsy_AlreadyOptimal>Psi-odak dolu ve Nöral Isı sıfır.</TM_HarmonizePsy_AlreadyOptimal>
+
+  <TM_Purify_MetalhorrorDetectedReason>{0} adlı kişinin ilahi Arındırma büyüsüyle açığa çıkarıldı</TM_Purify_MetalhorrorDetectedReason>
+  <TM_Purify_MetalhorrorDetectedMsg>{0} adlı kişinin Arındırma büyüsü, {1} içindeki gizli bir parazit varlığa şiddetle yankı verdi!</TM_Purify_MetalhorrorDetectedMsg>
+
+  <TM_Atlas_Cluster_Biotech>Arkana Ksenogenetiği</TM_Atlas_Cluster_Biotech>
+  <TM_Atlas_Cluster_Ideology>Kutsal Doktrinler</TM_Atlas_Cluster_Ideology>
+  <TM_Atlas_Cluster_Anomaly>Hiçlik Muhafazası</TM_Atlas_Cluster_Anomaly>
+  <TM_Atlas_Cluster_Hospitality>Arkana Sığınak Hanı</TM_Atlas_Cluster_Hospitality>
+  <TM_Atlas_Cluster_DBH>Element Su Kemerleri</TM_Atlas_Cluster_DBH>
+
+  <TM_Atlas_ExtStat_ImmunityGain>Bağışıklık Kazanma Hızı</TM_Atlas_ExtStat_ImmunityGain>
+  <TM_Atlas_ExtStat_ToxRes>Zehirli Ortam Direnci</TM_Atlas_ExtStat_ToxRes>
+  <TM_Atlas_ExtStat_MedTend>Tıbbi Bakım Kalitesi</TM_Atlas_ExtStat_MedTend>
+  <TM_Atlas_ExtStat_ConversionPower>Dönüştürme Gücü</TM_Atlas_ExtStat_ConversionPower>
+  <TM_Atlas_ExtStat_CertaintyGuard>İnanç Kesinliği</TM_Atlas_ExtStat_CertaintyGuard>
+  <TM_Atlas_ExtStat_SuppressionPower>Gardiyan Bastırması</TM_Atlas_ExtStat_SuppressionPower>
+  <TM_Atlas_ExtStat_StudyEff>Karanlık Çalışma Verimliliği</TM_Atlas_ExtStat_StudyEff>
+  <TM_Atlas_ExtStat_SanityWard>Hiçlik Akıl Sağlığı Koruması</TM_Atlas_ExtStat_SanityWard>
+  <TM_Atlas_ExtStat_CookSpeed>Meyhane Aşçılık Hızı</TM_Atlas_ExtStat_CookSpeed>
+
+  <TM_Atlas_Ext_biotech_gate>Arkana Ksenogenetiği</TM_Atlas_Ext_biotech_gate>
+  <TM_Atlas_Ext_biotech_n1>Arındırılmış Genom</TM_Atlas_Ext_biotech_n1>
+  <TM_Atlas_Ext_biotech_n2>Soyun Uyanışı</TM_Atlas_Ext_biotech_n2>
+  <TM_Atlas_Ext_biotech_k1>Egemen Ksenojerm Soyu</TM_Atlas_Ext_biotech_k1>
+
+  <TM_Atlas_Ext_ideology_gate>Kutsal Doktrinler</TM_Atlas_Ext_ideology_gate>
+  <TM_Atlas_Ext_ideology_n1>Peçenin Vaizleri</TM_Atlas_Ext_ideology_n1>
+  <TM_Atlas_Ext_ideology_n2>Kırılmaz İnanç</TM_Atlas_Ext_ideology_n2>
+  <TM_Atlas_Ext_ideology_k1>Yüksek Konsey Ahdi</TM_Atlas_Ext_ideology_k1>
+
+  <TM_Atlas_Ext_anomaly_gate>Hiçlik Muhafazası</TM_Atlas_Ext_anomaly_gate>
+  <TM_Atlas_Ext_anomaly_n1>Biyoferit Metalurjisi</TM_Atlas_Ext_anomaly_n1>
+  <TM_Atlas_Ext_anomaly_n2>Okült Zihin Kalkanı</TM_Atlas_Ext_anomaly_n2>
+  <TM_Atlas_Ext_anomaly_k1>Arkotek Parça Mabedi</TM_Atlas_Ext_anomaly_k1>
+
+  <TM_Atlas_Ext_hospitality_gate>Arkana Sığınak Hanı</TM_Atlas_Ext_hospitality_gate>
+  <TM_Atlas_Ext_hospitality_n1>Ozan Ocağı</TM_Atlas_Ext_hospitality_n1>
+  <TM_Atlas_Ext_hospitality_n2>Tüccar Mahallesi</TM_Atlas_Ext_hospitality_n2>
+  <TM_Atlas_Ext_hospitality_k1>Büyük Yolcu Sığınağı</TM_Atlas_Ext_hospitality_k1>
+
+  <TM_Atlas_Ext_dbh_gate>Element Su Kemerleri</TM_Atlas_Ext_dbh_gate>
+  <TM_Atlas_Ext_dbh_n1>Arındırılmış Pınarlar</TM_Atlas_Ext_dbh_n1>
+  <TM_Atlas_Ext_dbh_n2>Termal Hamamlar</TM_Atlas_Ext_dbh_n2>
+  <TM_Atlas_Ext_dbh_k1>Hidro-Arkana Mabedi</TM_Atlas_Ext_dbh_k1>
+</LanguageData>

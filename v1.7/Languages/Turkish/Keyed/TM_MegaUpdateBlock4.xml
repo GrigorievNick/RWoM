@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Golem Büyü Kitabı -->
+  <TM_GolemGrimoire_Title>Golem Büyü Kitabı</TM_GolemGrimoire_Title>
+  <TM_GolemGrimoire_GizmoDesc>3 sütunlu Golem Büyü Kitabını aç: canlı katmanlı golem önizlemesini incele, tüm kurulu ve eksik yükseltmelere göz at ve eksik üretilebilir parçaları tek tıkla koloni tezgâhlarında sıraya al.</TM_GolemGrimoire_GizmoDesc>
+  <TM_GolemGrimoire_NoGolemSelected>Kullanılabilir koloni golemi yok.</TM_GolemGrimoire_NoGolemSelected>
+  <TM_GolemGrimoire_StateActive>ETKİN</TM_GolemGrimoire_StateActive>
+  <TM_GolemGrimoire_StateDormant>UYKUDA</TM_GolemGrimoire_StateDormant>
+  <TM_GolemGrimoire_Rename>Yeniden adlandır</TM_GolemGrimoire_Rename>
+  <TM_GolemGrimoire_CombatPose>Savaş teçhizatı</TM_GolemGrimoire_CombatPose>
+  <TM_GolemGrimoire_PreviewingLayer>Önizleme</TM_GolemGrimoire_PreviewingLayer>
+  <TM_GolemGrimoire_DirNorth>Kuzey</TM_GolemGrimoire_DirNorth>
+  <TM_GolemGrimoire_DirEast>Doğu</TM_GolemGrimoire_DirEast>
+  <TM_GolemGrimoire_DirSouth>Güney</TM_GolemGrimoire_DirSouth>
+  <TM_GolemGrimoire_DirWest>Batı</TM_GolemGrimoire_DirWest>
+  <TM_GolemGrimoire_Activating>Uyanıyor...</TM_GolemGrimoire_Activating>
+  <TM_GolemGrimoire_Energy>Enerji</TM_GolemGrimoire_Energy>
+  <TM_GolemGrimoire_Integrity>Gövde Bütünlüğü</TM_GolemGrimoire_Integrity>
+  <TM_GolemGrimoire_MissingParts>{0} hasarlı parça</TM_GolemGrimoire_MissingParts>
+  <TM_GolemGrimoire_UpgradeProgress>Yükseltmeler</TM_GolemGrimoire_UpgradeProgress>
+  <TM_GolemGrimoire_ArmorLine>Zırh</TM_GolemGrimoire_ArmorLine>
+  <TM_GolemGrimoire_WorkTypes>İş</TM_GolemGrimoire_WorkTypes>
+  <TM_GolemGrimoire_FilterInstalled>Kurulu</TM_GolemGrimoire_FilterInstalled>
+  <TM_GolemGrimoire_FilterMissing>Eksik</TM_GolemGrimoire_FilterMissing>
+  <TM_GolemGrimoire_FilterCore>Çekirdek</TM_GolemGrimoire_FilterCore>
+  <TM_GolemGrimoire_FilterWeapons>Silahlar</TM_GolemGrimoire_FilterWeapons>
+  <TM_GolemGrimoire_FilterArmor>Zırh</TM_GolemGrimoire_FilterArmor>
+  <TM_GolemGrimoire_FilterSpecial>Özel</TM_GolemGrimoire_FilterSpecial>
+  <TM_GolemGrimoire_Slot>Yuva</TM_GolemGrimoire_Slot>
+  <TM_GolemGrimoire_Replaces>Değiştirir</TM_GolemGrimoire_Replaces>
+  <TM_GolemGrimoire_Repair>ONAR</TM_GolemGrimoire_Repair>
+  <TM_GolemGrimoire_ActiveToggle>Etkin</TM_GolemGrimoire_ActiveToggle>
+  <TM_GolemGrimoire_CatCore>Çekirdek ve Enerji</TM_GolemGrimoire_CatCore>
+  <TM_GolemGrimoire_CatWeapons>Silah ve Uzuv Eklentisi</TM_GolemGrimoire_CatWeapons>
+  <TM_GolemGrimoire_CatArmor>Zırh ve Gövde</TM_GolemGrimoire_CatArmor>
+  <TM_GolemGrimoire_CatSpecial>Özel Modül</TM_GolemGrimoire_CatSpecial>
+  <TM_GolemGrimoire_SelectPrompt>Gereksinimleri incelemek ve üretim siparişlerini sıraya almak için bir yükseltme modülü seç.</TM_GolemGrimoire_SelectPrompt>
+  <TM_GolemGrimoire_CurrentLevel>Mevcut Seviye</TM_GolemGrimoire_CurrentLevel>
+  <TM_GolemGrimoire_QueuedCount>{0} sırada</TM_GolemGrimoire_QueuedCount>
+  <TM_GolemGrimoire_RestoresMissingParts>Eksik gövde parçalarını onarır</TM_GolemGrimoire_RestoresMissingParts>
+  <TM_GolemGrimoire_ResearchComplete>Araştırma</TM_GolemGrimoire_ResearchComplete>
+  <TM_GolemGrimoire_NeedsResearch>Araştırma gerekir: {0}</TM_GolemGrimoire_NeedsResearch>
+  <TM_GolemGrimoire_NeedsBench>Tezgâh inşa et: {0}</TM_GolemGrimoire_NeedsBench>
+  <TM_GolemGrimoire_SlotConflictWarn>[{0}] yuvasını {1} ile paylaşıyor (kurmak onu değiştirir).</TM_GolemGrimoire_SlotConflictWarn>
+  <TM_GolemGrimoire_IngredientsHeader>Gerekli Bileşenler ve Koloni Stoku</TM_GolemGrimoire_IngredientsHeader>
+  <TM_GolemGrimoire_NoIngredients>Fiziksel bileşen gerekmez.</TM_GolemGrimoire_NoIngredients>
+  <TM_GolemGrimoire_OrderOnBench>{1} üzerinde x{0} sipariş ver</TM_GolemGrimoire_OrderOnBench>
+  <TM_GolemGrimoire_QueuedJumpBench>Sırada ({0}/{1}) — {2} konumuna git</TM_GolemGrimoire_QueuedJumpBench>
+  <TM_GolemGrimoire_NoWorkstation>Uykudaki iş istasyonu kullanılamıyor</TM_GolemGrimoire_NoWorkstation>
+  <TM_GolemGrimoire_NoRecipe>Doğrudan yükseltme tarifi yok</TM_GolemGrimoire_NoRecipe>
+  <TM_GolemGrimoire_AlreadyQueuedMax>Maks. seviye zaten sırada</TM_GolemGrimoire_AlreadyQueuedMax>
+  <TM_GolemGrimoire_MaxLevelReached>En yüksek yükseltme seviyesine ulaşıldı</TM_GolemGrimoire_MaxLevelReached>
+  <TM_GolemGrimoire_CannotQueue>Kullanılamaz</TM_GolemGrimoire_CannotQueue>
+  <TM_GolemGrimoire_QueueAndRecall>Yükseltmeyi Sıraya Al ve Golemi Çağır</TM_GolemGrimoire_QueueAndRecall>
+  <TM_GolemGrimoire_QueueUpgrade>Golemde Yükseltmeyi Sıraya Al</TM_GolemGrimoire_QueueUpgrade>
+  <TM_GolemGrimoire_OrderAllAndUpgrade>Eksik Bileşenleri Sipariş Ver ({0}) + Yükseltmeyi Sıraya Al</TM_GolemGrimoire_OrderAllAndUpgrade>
+  <TM_GolemGrimoire_AllComponentsReady>Tüm üretilebilir bileşenler hazır veya sırada</TM_GolemGrimoire_AllComponentsReady>
+  <TM_None>Yok</TM_None>
+  <TM_Clear>Temizle</TM_Clear>
+  <TM_Filter_All>Tümü</TM_Filter_All>
+  <TM_LevelShort>Sv.</TM_LevelShort>
+
+  <!-- Büyülü İmplantlar ve Arkana İmplantlayıcı -->
+  <TM_ImplantStat_MaxMP>Maks. Mana</TM_ImplantStat_MaxMP>
+  <TM_ImplantStat_MPRegen>Mana Yenilenmesi</TM_ImplantStat_MPRegen>
+  <TM_ImplantStat_MaxSP>Maks. Dayanıklılık</TM_ImplantStat_MaxSP>
+  <TM_ImplantStat_SPRegen>Dayanıklılık Yenilenmesi</TM_ImplantStat_SPRegen>
+  <TM_ImplantStat_Cooldown>Yetenek Bekleme Süresi</TM_ImplantStat_Cooldown>
+  <TM_ImplantStat_MPCost>Mana Bedeli</TM_ImplantStat_MPCost>
+  <TM_ImplantStat_SPCost>Dayanıklılık Bedeli</TM_ImplantStat_SPCost>
+  <TM_ImplantStat_ArcaneDmg>Arkana / Savaş Gücü</TM_ImplantStat_ArcaneDmg>
+  <TM_ImplantStat_ArcaneRes>Arkana Direnci</TM_ImplantStat_ArcaneRes>
+  <TM_ImplantStat_XPGain>Sınıf TP Kazanımı</TM_ImplantStat_XPGain>
+  <TM_ImplantStat_ArcalleumReset>Bekleme Sıfırlama Şansı</TM_ImplantStat_ArcalleumReset>
+  <TM_ImplantStat_RevealHidden>{0} kare içindeki görünmez düşmanları açığa çıkarır</TM_ImplantStat_RevealHidden>
+  <TM_ImplantStat_PurgeManaSickness>Mana Hastalığını ve Arkana Zayıflığını temizler</TM_ImplantStat_PurgeManaSickness>
+  <TM_ImplantStat_PurgeTolerance>İksir ve Syrrium toleransı iyileşmesini hızlandırır</TM_ImplantStat_PurgeTolerance>
+  <TM_ArcaneImplanter_GizmoLabel>Arkana İmplantasyon...</TM_ArcaneImplanter_GizmoLabel>
+  <TM_ArcaneImplanter_GizmoDescGreater>Herhangi bir protezi, biyonik, arkotek veya organ implantını arkana kaynaşmasıyla bir koloniste anında bağla — %100 başarı, ameliyat yatağı, ilaç ve anestezi koması yok.</TM_ArcaneImplanter_GizmoDescGreater>
+  <TM_ArcaneImplanter_GizmoDescLesser>Bir protezi, doğal organı veya Kademe I–II büyülü implantı arkana kaynaşmasıyla bir koloniste anında bağla — %100 başarı, ameliyat yatağı, ilaç ve anestezi koması yok.</TM_ArcaneImplanter_GizmoDescLesser>
+  <TM_ArcaneImplanter_MenuUse>{0} kullan</TM_ArcaneImplanter_MenuUse>
+  <TM_ArcaneImplanter_NoImplantsFound>Koloni depolarında uyumlu implant bulunamadı.</TM_ArcaneImplanter_NoImplantsFound>
+  <TM_ArcaneImplanter_MenuUseSelect>Arkana İmplantasyon ({0} uygun)...</TM_ArcaneImplanter_MenuUseSelect>
+  <TM_ArcaneImplanter_NoCaster>Hiçbir yetenekli kolonist Arkana İmplantlayıcıya ulaşamıyor.</TM_ArcaneImplanter_NoCaster>
+  <TM_ArcaneImplanter_RestoreMissing>Eksiği onar!</TM_ArcaneImplanter_RestoreMissing>
+  <TM_ArcaneImplanter_NoValidRecipient>Ulaşılabilir hiçbir kolonistin {0} için uygun bir vücut parçası yok.</TM_ArcaneImplanter_NoValidRecipient>
+  <TM_ArcaneImplanter_SuccessMsg>{0}, arkana kaynaşmasıyla {1} implantını {2} adlı kişinin {3} bölgesine bağladı.</TM_ArcaneImplanter_SuccessMsg>
+  <TM_MageTag>Büyücü</TM_MageTag>
+
+  <!-- Büyü Çemberleri ve Geçitler -->
+  <TM_CircleStat_SuccessBonus>Ritüel başarı bonusu</TM_CircleStat_SuccessBonus>
+  <TM_CircleStat_SuccessBonusDesc>Büyü çemberi ritüel başarı şansına malzeme rezonans bonusu.</TM_CircleStat_SuccessBonusDesc>
+  <TM_CircleStat_MaterialRefund>Malzeme bedeli iadesi</TM_CircleStat_MaterialRefund>
+  <TM_CircleStat_MaterialRefundDesc>Çemberin iletken kakması tarafından korunan ritüel malzemelerinin oranı.</TM_CircleStat_MaterialRefundDesc>
+  <TM_CircleStat_DurationBonus>Ritüel süre bonusu</TM_CircleStat_DurationBonus>
+  <TM_CircleStat_DurationBonusDesc>Bu çember aracılığıyla çağrılan hava durumu ve dünya koşullarının süresini artırır.</TM_CircleStat_DurationBonusDesc>
+  <TM_CircleStat_ManaRefund>Mana bedeli azaltması</TM_CircleStat_ManaRefund>
+  <TM_CircleStat_ManaRefundDesc>Katılan büyücülerden çekilen toplam manayı azaltır.</TM_CircleStat_ManaRefundDesc>
+  <TM_CircleStat_EventPower>Ritüel büyüklük bonusu</TM_CircleStat_EventPower>
+  <TM_CircleStat_EventPowerDesc>Bu çemberde yapılan ritüellerin olay puanlarını ve büyüklüğünü güçlendirir.</TM_CircleStat_EventPowerDesc>
+  <TM_CircleInspect_MagesReady>Çember kapasitesi: en fazla {0} büyücü · Hazır koloni büyücüleri: {1} ({2} MN)</TM_CircleInspect_MagesReady>
+  <TM_CircleBonus_Success>başarı</TM_CircleBonus_Success>
+  <TM_CircleBonus_Reagents>malzeme</TM_CircleBonus_Reagents>
+  <TM_CircleBonus_Duration>süre</TM_CircleBonus_Duration>
+  <TM_CircleBonus_Power>güç</TM_CircleBonus_Power>
+  <TM_CircleInspect_MaterialBonus>Malzeme rezonansı</TM_CircleInspect_MaterialBonus>
+  <TM_CircleInspect_Paused>Ritüel sırası oyuncu tarafından duraklatıldı ({0})</TM_CircleInspect_Paused>
+  <TM_Portal_JumpDestLabel>Çıkışa Git</TM_Portal_JumpDestLabel>
+  <TM_Portal_JumpDestDesc>Kamerayı eşleşmiş geçit hedefine taşı.</TM_Portal_JumpDestDesc>
+  <TM_Portal_ChargeGizmoLabel>Geçidi Şarj Et (%{0})</TM_Portal_ChargeGizmoLabel>
+  <TM_Portal_ChargeGizmoDesc>Bu geçide mana kanalize etmesi için bir koloni büyücüsü ata (yolculuk başına %5 şarj, depo aktarımı için %10).</TM_Portal_ChargeGizmoDesc>
+  <TM_Portal_SendStockpileLabel>Depoyu Işınla</TM_Portal_SendStockpileLabel>
+  <TM_Portal_SendStockpileDesc>Geçidin depo alanında saklanan eşyaları eşleşmiş hedefe ışınla (en az %10 şarj gerekir).</TM_Portal_SendStockpileDesc>
+  <TM_Portal_Need10PctCharge>En az %10 geçit şarjı gerekir</TM_Portal_Need10PctCharge>
+  <TM_Portal_SeverLabel>Geçidi Kapat</TM_Portal_SeverLabel>
+  <TM_Portal_SeverDesc>Bu geçidin etkin bağlantısını kesmek için bir koloni büyücüsü ata.</TM_Portal_SeverDesc>
+  <TM_Portal_NoCapableMage>Bu geçit komutu için ulaşılabilir bir kolonist büyücü yok.</TM_Portal_NoCapableMage>
+  <TM_PortalInspect_Charge>Arkana şarjı: %{0} ({1} yolculuk sıçraması hazır)</TM_PortalInspect_Charge>
+  <TM_PortalInspect_Linked>Bağlı hedef: {0} {1}</TM_PortalInspect_Linked>
+  <TM_PortalInspect_Unlinked>Bağlantısız — eşleştirmek için Gerçeklik Bükme eğitimi almış bir Arkana Büyücüsü seç.</TM_PortalInspect_Unlinked>
+</LanguageData>

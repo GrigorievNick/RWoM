@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EmpathHD.label>empat</TM_EmpathHD.label>
+  <TM_EmpathHD.description>Empatın doğuştan gelen yeteneklerini kontrol etme becerisini temsil eder.</TM_EmpathHD.description>
+  <TM_EmpathHD.stages.0.label>Kontrolsüz</TM_EmpathHD.stages.0.label>
+  <TM_EmpathHD.stages.1.label>Eğitimsiz</TM_EmpathHD.stages.1.label>
+  <TM_EmpathHD.stages.2.label>Aşina</TM_EmpathHD.stages.2.label>
+  <TM_EmpathHD.stages.3.label>Eğitimli</TM_EmpathHD.stages.3.label>
+  <TM_EmpathHD.stages.4.label>Yetenekli</TM_EmpathHD.stages.4.label>
+  <TM_EmpathHD.stages.5.label>Usta</TM_EmpathHD.stages.5.label>
+  <TM_MindKillerHD.label>duygusal şok</TM_MindKillerHD.label>
+  <TM_MindKillerHD.description>Bu piyonun zihni bir duygu seliyle dolup taştı. Açıkça düşünmekte ve bilinçli hareket etmekte zorlanıyor; bu durumda silahını bırakabilir veya panik içinde kaçabilir.</TM_MindKillerHD.description>
+  <TM_MindKillerHD.stages.0.label>toparlanma</TM_MindKillerHD.stages.0.label>
+  <TM_MindKillerHD.stages.1.label>I</TM_MindKillerHD.stages.1.label>
+  <TM_MindKillerHD.stages.2.label>II</TM_MindKillerHD.stages.2.label>
+  <TM_MindKillerHD.stages.3.label>III</TM_MindKillerHD.stages.3.label>
+  <TM_HarvestPassionHD.label>tutku hasadı</TM_HarvestPassionHD.label>
+  <TM_HarvestPassionHD.description>Tutku başka bir piyon tarafından çalınıyor.</TM_HarvestPassionHD.description>
+  <TM_HarvestPassionHD.stages.0.label />
+  <TM_SuppressiveAuraHD.label>bastırıcı aura</TM_SuppressiveAuraHD.label>
+  <TM_SuppressiveAuraHD.description>Empat yakındaki piyonların duygularını bastırır; etkilenen piyonlar zihinsel çöküşe giremez ve empatın izin vermediği ruh hali düşüncelerini kazanamaz.</TM_SuppressiveAuraHD.description>
+  <TM_SuppressiveAuraHD.stages.0.label />
+  <TM_EmotionSuppressionHD.label>bastırılmış duygular</TM_EmotionSuppressionHD.label>
+  <TM_EmotionSuppressionHD.description>Bu piyonun duyguları bastırılmıştır. Zihinsel çöküşlere yatkın değildir ve ruh halini etkileyen düşüncelerin çoğu köreltilmiştir.</TM_EmotionSuppressionHD.description>
+  <TM_EmotionSuppressionHD.stages.0.label />
+  <TM_SymbiosisHD.label>simbiyoz</TM_SymbiosisHD.label>
+  <TM_SymbiosisHD.description>Bu piyonun duyuları ve algısı empatın zihniyle güçlendirilmiştir. Bilinçleri birbirine bağlıdır: bu piyon ölürse empat da ölür.</TM_SymbiosisHD.description>
+  <TM_SymbiosisHD.stages.0.label>I</TM_SymbiosisHD.stages.0.label>
+  <TM_SymbiosisHD.stages.1.label>II</TM_SymbiosisHD.stages.1.label>
+  <TM_SymbiosisHD.stages.2.label>III</TM_SymbiosisHD.stages.2.label>
+  <TM_SymbiosisHD.stages.3.label>IV</TM_SymbiosisHD.stages.3.label>
+  <TM_OutOfBodyHD.label>beden dışı</TM_OutOfBodyHD.label>
+  <TM_OutOfBodyHD.description>Bu piyonun duyguları ve bilinci başka bir piyona bağlanmıştır; bu beden şu anda boş bir kabuktur.</TM_OutOfBodyHD.description>
+  <TM_OutOfBodyHD.stages.0.label />
+</LanguageData>

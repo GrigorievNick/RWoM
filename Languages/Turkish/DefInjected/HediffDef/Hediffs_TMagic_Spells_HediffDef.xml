@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneHD.labelNounPretty>{1} bölgesinde {0}</TM_ArcaneHD.labelNounPretty>
+  <TM_ArcaneHD.label>arkana hasarı</TM_ArcaneHD.label>
+  <TM_ArcaneHD.description>Yıkıcı arkana gücü</TM_ArcaneHD.description>
+  <TM_ArcaneHD.comps.0.labelTendedWell>bandajlı</TM_ArcaneHD.comps.0.labelTendedWell>
+  <TM_ArcaneHD.comps.0.labelTendedWellInner>dikili</TM_ArcaneHD.comps.0.labelTendedWellInner>
+  <TM_ArcaneHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_ArcaneHD.comps.0.labelSolidTendedWell>
+  <TM_ArcaneHD.comps.1.permanentLabel>arkana gücüyle yok edilmiş</TM_ArcaneHD.comps.1.permanentLabel>
+  <TM_ArcaneHD.injuryProps.destroyedLabel>patlatılmış</TM_ArcaneHD.injuryProps.destroyedLabel>
+  <TM_ArcaneHD.injuryProps.destroyedOutLabel>patlatılmış</TM_ArcaneHD.injuryProps.destroyedOutLabel>
+  <TM_ThrumboCleave.labelNounPretty>{1} bölgesinde {0}</TM_ThrumboCleave.labelNounPretty>
+  <TM_ThrumboCleave.label>yarma</TM_ThrumboCleave.label>
+  <TM_ThrumboCleave.description>Aynı anda birden fazla nesneyi delebilecek kadar güçlü bir saldırı.</TM_ThrumboCleave.description>
+  <TM_ThrumboCleave.labelNoun>büyük yara</TM_ThrumboCleave.labelNoun>
+  <TM_ThrumboCleave.comps.0.labelTendedWell>bandajlı</TM_ThrumboCleave.comps.0.labelTendedWell>
+  <TM_ThrumboCleave.comps.0.labelTendedWellInner>dikili</TM_ThrumboCleave.comps.0.labelTendedWellInner>
+  <TM_ThrumboCleave.comps.0.labelSolidTendedWell>iyileşmiş</TM_ThrumboCleave.comps.0.labelSolidTendedWell>
+  <TM_ThrumboCleave.comps.2.permanentLabel>yara izi</TM_ThrumboCleave.comps.2.permanentLabel>
+  <TM_ThrumboCleave.injuryProps.destroyedLabel>Kesilmiş</TM_ThrumboCleave.injuryProps.destroyedLabel>
+  <TM_ThrumboCleave.injuryProps.destroyedOutLabel>Kesilip çıkarılmış</TM_ThrumboCleave.injuryProps.destroyedOutLabel>
+  <TM_BlazingPowerHD.labelNounPretty>{1} bölgesinde {0}</TM_BlazingPowerHD.labelNounPretty>
+  <TM_BlazingPowerHD.label>Alevli Güç</TM_BlazingPowerHD.label>
+  <TM_BlazingPowerHD.description>Odaklayıcı bir kaptan yönlendirilen arkana gücü.</TM_BlazingPowerHD.description>
+  <TM_BlazingPowerHD.comps.0.labelTendedWell>bandajlı</TM_BlazingPowerHD.comps.0.labelTendedWell>
+  <TM_BlazingPowerHD.comps.0.labelTendedWellInner>dikili</TM_BlazingPowerHD.comps.0.labelTendedWellInner>
+  <TM_BlazingPowerHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_BlazingPowerHD.comps.0.labelSolidTendedWell>
+  <TM_BlazingPowerHD.comps.1.permanentLabel>alevli güçle yok edilmiş</TM_BlazingPowerHD.comps.1.permanentLabel>
+  <TM_BlazingPowerHD.injuryProps.destroyedLabel>yok edilmiş</TM_BlazingPowerHD.injuryProps.destroyedLabel>
+  <TM_BlazingPowerHD.injuryProps.destroyedOutLabel>yok edilmiş</TM_BlazingPowerHD.injuryProps.destroyedOutLabel>
+  <TM_Holy.labelNounPretty>{1} bölgesinde {0}</TM_Holy.labelNounPretty>
+  <TM_Holy.label>Kutsal gazap</TM_Holy.label>
+  <TM_Holy.description>Işık alanından gelen yıkıcı enerji.</TM_Holy.description>
+  <TM_Holy.comps.0.labelTendedWell>bandajlı</TM_Holy.comps.0.labelTendedWell>
+  <TM_Holy.comps.0.labelTendedWellInner>dikili</TM_Holy.comps.0.labelTendedWellInner>
+  <TM_Holy.comps.0.labelSolidTendedWell>iyileşmiş</TM_Holy.comps.0.labelSolidTendedWell>
+  <TM_Holy.comps.1.permanentLabel>kutsal güçle yok edilmiş</TM_Holy.comps.1.permanentLabel>
+  <TM_Holy.injuryProps.destroyedLabel>küle çevrilmiş</TM_Holy.injuryProps.destroyedLabel>
+  <TM_Holy.injuryProps.destroyedOutLabel>küle çevrilmiş</TM_Holy.injuryProps.destroyedOutLabel>
+  <TM_SpiritHD.labelNounPretty>{1} bölgesinde {0}</TM_SpiritHD.labelNounPretty>
+  <TM_SpiritHD.label>Ruh</TM_SpiritHD.label>
+  <TM_SpiritHD.description>Zararlı ruh enerjisi.</TM_SpiritHD.description>
+  <TM_SpiritHD.comps.0.labelTendedWell>bandajlı</TM_SpiritHD.comps.0.labelTendedWell>
+  <TM_SpiritHD.comps.0.labelTendedWellInner>dikili</TM_SpiritHD.comps.0.labelTendedWellInner>
+  <TM_SpiritHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_SpiritHD.comps.0.labelSolidTendedWell>
+  <TM_SpiritHD.comps.1.permanentLabel>ruhtan yoksun</TM_SpiritHD.comps.1.permanentLabel>
+  <TM_SpiritHD.injuryProps.destroyedLabel>cansızlaşmış</TM_SpiritHD.injuryProps.destroyedLabel>
+  <TM_SpiritHD.injuryProps.destroyedOutLabel>cansızlaşmış</TM_SpiritHD.injuryProps.destroyedOutLabel>
+  <TM_MagicMissile.labelNounPretty>{1} bölgesinde {0}</TM_MagicMissile.labelNounPretty>
+  <TM_MagicMissile.label>Büyülü mermi</TM_MagicMissile.label>
+  <TM_MagicMissile.description>Düşmanlara büyülü mermi dalgası fırlatın.
+
+Sersemletme şansı: %3
+Hazırlık: 2,5 sn
+Menzil: 24
+Mermi sayısı: 2,8 sn'de 14
+Hasar: 4</TM_MagicMissile.description>
+  <TM_MagicMissile.comps.0.labelTendedWell>bandajlı</TM_MagicMissile.comps.0.labelTendedWell>
+  <TM_MagicMissile.comps.0.labelTendedWellInner>dikili</TM_MagicMissile.comps.0.labelTendedWellInner>
+  <TM_MagicMissile.comps.0.labelSolidTendedWell>iyileşmiş</TM_MagicMissile.comps.0.labelSolidTendedWell>
+  <TM_MagicMissile.comps.1.permanentLabel>arkana dokunuşlu</TM_MagicMissile.comps.1.permanentLabel>
+  <TM_MagicMissile.injuryProps.destroyedLabel>kesilmiş</TM_MagicMissile.injuryProps.destroyedLabel>
+  <TM_MagicMissile.injuryProps.destroyedOutLabel>kesip çıkarılmış</TM_MagicMissile.injuryProps.destroyedOutLabel>
+  <TM_ManaMine.labelNounPretty>{1} bölgesinde {0}</TM_ManaMine.labelNounPretty>
+  <TM_ManaMine.label>mana patlaması</TM_ManaMine.label>
+  <TM_ManaMine.description>Mana ve maddenin sıkıştırılmasıyla oluşturulmuş güçlü bir yük. Mayından psişik enerji iplikleri uzanır; kurban böyle bir ipliğe değerse tutucu alan çöker ve mayın patlar. Patlama yarıçapı: 2,4 metre.</TM_ManaMine.description>
+  <TM_ManaMine.comps.0.labelTendedWell>bandajlı</TM_ManaMine.comps.0.labelTendedWell>
+  <TM_ManaMine.comps.0.labelTendedWellInner>dikili</TM_ManaMine.comps.0.labelTendedWellInner>
+  <TM_ManaMine.comps.0.labelSolidTendedWell>iyileşmiş</TM_ManaMine.comps.0.labelSolidTendedWell>
+  <TM_ManaMine.comps.1.permanentLabel>mana patlamasıyla yok edilmiş</TM_ManaMine.comps.1.permanentLabel>
+  <TM_ManaMine.injuryProps.destroyedLabel>patlatılmış</TM_ManaMine.injuryProps.destroyedLabel>
+  <TM_ManaMine.injuryProps.destroyedOutLabel>küle çevrilmiş</TM_ManaMine.injuryProps.destroyedOutLabel>
+  <TM_Firebolt.labelNounPretty>{1} bölgesinde {0}</TM_Firebolt.labelNounPretty>
+  <TM_Firebolt.label>Ateş oku</TM_Firebolt.label>
+  <TM_Firebolt.description>Hasar veren ve hedefi tutuşturabilen akkor magma yükü fırlatır.</TM_Firebolt.description>
+  <TM_Firebolt.comps.0.labelTendedWell>bandajlı</TM_Firebolt.comps.0.labelTendedWell>
+  <TM_Firebolt.comps.0.labelTendedWellInner>dikili</TM_Firebolt.comps.0.labelTendedWellInner>
+  <TM_Firebolt.comps.0.labelSolidTendedWell>iyileşmiş</TM_Firebolt.comps.0.labelSolidTendedWell>
+  <TM_Firebolt.comps.1.permanentLabel>yanık yara izi</TM_Firebolt.comps.1.permanentLabel>
+  <TM_Firebolt.injuryProps.destroyedLabel>yanıp bitmiş</TM_Firebolt.injuryProps.destroyedLabel>
+  <TM_Firebolt.injuryProps.destroyedOutLabel>kavrulmuş</TM_Firebolt.injuryProps.destroyedOutLabel>
+  <TM_LightningCloud.labelNounPretty>{1} bölgesinde {0}</TM_LightningCloud.labelNounPretty>
+  <TM_LightningCloud.label>Yıldırım bulutu</TM_LightningCloud.label>
+  <TM_LightningCloud.description>Yıldırım yüklü bir alan oluşturur. Bu buluttaki her şeye hasar verir ve sersemletir.</TM_LightningCloud.description>
+  <TM_LightningCloud.comps.0.labelTendedWell>bandajlı</TM_LightningCloud.comps.0.labelTendedWell>
+  <TM_LightningCloud.comps.0.labelTendedWellInner>dikili</TM_LightningCloud.comps.0.labelTendedWellInner>
+  <TM_LightningCloud.comps.0.labelSolidTendedWell>iyileşmiş</TM_LightningCloud.comps.0.labelSolidTendedWell>
+  <TM_LightningCloud.comps.1.permanentLabel>elektrik akımıyla yok edilmiş</TM_LightningCloud.comps.1.permanentLabel>
+  <TM_LightningCloud.injuryProps.destroyedLabel>erimiş</TM_LightningCloud.injuryProps.destroyedLabel>
+  <TM_LightningCloud.injuryProps.destroyedOutLabel>küle çevrilmiş</TM_LightningCloud.injuryProps.destroyedOutLabel>
+  <TM_Lightning.labelNounPretty>{1} bölgesinde {0}</TM_Lightning.labelNounPretty>
+  <TM_Lightning.label>Yıldırım</TM_Lightning.label>
+  <TM_Lightning.description>Güçlü elektrik boşalımı.</TM_Lightning.description>
+  <TM_Lightning.comps.0.labelTendedWell>bandajlı</TM_Lightning.comps.0.labelTendedWell>
+  <TM_Lightning.comps.0.labelTendedWellInner>dikili</TM_Lightning.comps.0.labelTendedWellInner>
+  <TM_Lightning.comps.0.labelSolidTendedWell>iyileşmiş</TM_Lightning.comps.0.labelSolidTendedWell>
+  <TM_Lightning.comps.1.permanentLabel>yıldırım çarpmış</TM_Lightning.comps.1.permanentLabel>
+  <TM_Lightning.injuryProps.destroyedLabel>erimiş</TM_Lightning.injuryProps.destroyedLabel>
+  <TM_Lightning.injuryProps.destroyedOutLabel>küle çevrilmiş</TM_Lightning.injuryProps.destroyedOutLabel>
+  <FrostRay.labelNounPretty>{1} bölgesinde {0}</FrostRay.labelNounPretty>
+  <FrostRay.label>buz ışını</FrostRay.label>
+  <FrostRay.description>Aşırı soğutulmuş enerji kümesi.</FrostRay.description>
+  <FrostRay.comps.0.labelTendedWell>bandajlı</FrostRay.comps.0.labelTendedWell>
+  <FrostRay.comps.0.labelTendedWellInner>dikili</FrostRay.comps.0.labelTendedWellInner>
+  <FrostRay.comps.0.labelSolidTendedWell>iyileşmiş</FrostRay.comps.0.labelSolidTendedWell>
+  <FrostRay.comps.1.permanentLabel>donma izi</FrostRay.comps.1.permanentLabel>
+  <FrostRay.injuryProps.destroyedLabel>donmuş</FrostRay.injuryProps.destroyedLabel>
+  <FrostRay.injuryProps.destroyedOutLabel>paramparça olmuş</FrostRay.injuryProps.destroyedOutLabel>
+  <Snowball.labelNounPretty>{1} bölgesinde {0}</Snowball.labelNounPretty>
+  <Snowball.label>kartopu</Snowball.label>
+  <Snowball.description>Sıkıştırılmış buz ve kar.</Snowball.description>
+  <Snowball.comps.0.labelTendedWell>bandajlı</Snowball.comps.0.labelTendedWell>
+  <Snowball.comps.0.labelTendedWellInner>dikili</Snowball.comps.0.labelTendedWellInner>
+  <Snowball.comps.0.labelSolidTendedWell>iyileşmiş</Snowball.comps.0.labelSolidTendedWell>
+  <Snowball.comps.1.permanentLabel>donma izi</Snowball.comps.1.permanentLabel>
+  <Snowball.injuryProps.destroyedLabel>donarak zarar görmüş</Snowball.injuryProps.destroyedLabel>
+  <Snowball.injuryProps.destroyedOutLabel>paramparça olmuş</Snowball.injuryProps.destroyedOutLabel>
+  <Blizzard.labelNounPretty>{1} bölgesinde {0}</Blizzard.labelNounPretty>
+  <Blizzard.label>Tipi</Blizzard.label>
+  <Blizzard.description>Buz ve kardan oluşan fırtına.</Blizzard.description>
+  <Blizzard.comps.0.labelTendedWell>bandajlı</Blizzard.comps.0.labelTendedWell>
+  <Blizzard.comps.0.labelTendedWellInner>dikili</Blizzard.comps.0.labelTendedWellInner>
+  <Blizzard.comps.0.labelSolidTendedWell>iyileşmiş</Blizzard.comps.0.labelSolidTendedWell>
+  <Blizzard.comps.1.permanentLabel>tipide parçalanmış</Blizzard.comps.1.permanentLabel>
+  <Blizzard.injuryProps.destroyedLabel>donmuş</Blizzard.injuryProps.destroyedLabel>
+  <Blizzard.injuryProps.destroyedOutLabel>paramparça olmuş</Blizzard.injuryProps.destroyedOutLabel>
+  <Iceshard.labelNounPretty>{1} bölgesinde {0}</Iceshard.labelNounPretty>
+  <Iceshard.label>buz kıymığı</Iceshard.label>
+  <Iceshard.description>Jilet gibi keskin kenarlı buz mermisi.</Iceshard.description>
+  <Iceshard.comps.0.labelTendedWell>bandajlı</Iceshard.comps.0.labelTendedWell>
+  <Iceshard.comps.0.labelTendedWellInner>dikili</Iceshard.comps.0.labelTendedWellInner>
+  <Iceshard.comps.0.labelSolidTendedWell>iyileşmiş</Iceshard.comps.0.labelSolidTendedWell>
+  <Iceshard.comps.1.permanentLabel>buz kıymığı izi</Iceshard.comps.1.permanentLabel>
+  <Iceshard.injuryProps.destroyedLabel>parçalanmış</Iceshard.injuryProps.destroyedLabel>
+  <Iceshard.injuryProps.destroyedOutLabel>Paramparça yırtılmış</Iceshard.injuryProps.destroyedOutLabel>
+  <TM_GrapplingHook.labelNounPretty>{1} bölgesinde {0}</TM_GrapplingHook.labelNounPretty>
+  <TM_GrapplingHook.label>kancalı ip</TM_GrapplingHook.label>
+  <TM_GrapplingHook.description>Hedefi kullanıcıya doğru çeker.</TM_GrapplingHook.description>
+  <TM_GrapplingHook.comps.0.labelTendedWell>bandajlı</TM_GrapplingHook.comps.0.labelTendedWell>
+  <TM_GrapplingHook.comps.0.labelTendedWellInner>dikili</TM_GrapplingHook.comps.0.labelTendedWellInner>
+  <TM_GrapplingHook.comps.0.labelSolidTendedWell>iyileşmiş</TM_GrapplingHook.comps.0.labelSolidTendedWell>
+  <TM_GrapplingHook.comps.2.permanentLabel>koparılmış</TM_GrapplingHook.comps.2.permanentLabel>
+  <TM_GrapplingHook.injuryProps.destroyedLabel>koparılmış</TM_GrapplingHook.injuryProps.destroyedLabel>
+  <TM_GrapplingHook.injuryProps.destroyedOutLabel>koparılmış</TM_GrapplingHook.injuryProps.destroyedOutLabel>
+  <TM_Whirlwind_Knockdown.labelNounPretty>{1} bölgesinde {0}</TM_Whirlwind_Knockdown.labelNounPretty>
+  <TM_Whirlwind_Knockdown.label>Sersemleten kasırga</TM_Whirlwind_Knockdown.label>
+  <TM_Whirlwind_Knockdown.description>Hedef bir darbe yağmuruyla sersemlemiş durumda.</TM_Whirlwind_Knockdown.description>
+  <TM_Whirlwind_Knockdown.comps.0.labelTendedWell>bandajlı</TM_Whirlwind_Knockdown.comps.0.labelTendedWell>
+  <TM_Whirlwind_Knockdown.comps.0.labelTendedWellInner>dikili</TM_Whirlwind_Knockdown.comps.0.labelTendedWellInner>
+  <TM_Whirlwind_Knockdown.comps.0.labelSolidTendedWell>iyileşmiş</TM_Whirlwind_Knockdown.comps.0.labelSolidTendedWell>
+  <TM_Whirlwind_Knockdown.comps.2.permanentLabel>kesilmiş</TM_Whirlwind_Knockdown.comps.2.permanentLabel>
+  <TM_Whirlwind_Knockdown.injuryProps.destroyedLabel>kesilmiş</TM_Whirlwind_Knockdown.injuryProps.destroyedLabel>
+  <TM_Whirlwind_Knockdown.injuryProps.destroyedOutLabel>kesilmiş</TM_Whirlwind_Knockdown.injuryProps.destroyedOutLabel>
+  <TM_DisablingShot_HD.labelNounPretty>{1} bölgesinde {0}</TM_DisablingShot_HD.labelNounPretty>
+  <TM_DisablingShot_HD.label>etkisizleştiren atış</TM_DisablingShot_HD.label>
+  <TM_DisablingShot_HD.description>Öldürmekten çok etkisiz hale getirmeye yönelik mermi.</TM_DisablingShot_HD.description>
+  <TM_DisablingShot_HD.comps.0.labelTendedWell>bandajlı</TM_DisablingShot_HD.comps.0.labelTendedWell>
+  <TM_DisablingShot_HD.comps.0.labelTendedWellInner>dikili</TM_DisablingShot_HD.comps.0.labelTendedWellInner>
+  <TM_DisablingShot_HD.comps.0.labelSolidTendedWell>iyileşmiş</TM_DisablingShot_HD.comps.0.labelSolidTendedWell>
+  <TM_DisablingShot_HD.comps.2.permanentLabel>vurularak koparılmış</TM_DisablingShot_HD.comps.2.permanentLabel>
+  <TM_DisablingShot_HD.injuryProps.destroyedLabel>vurularak koparılmış</TM_DisablingShot_HD.injuryProps.destroyedLabel>
+  <TM_DisablingShot_HD.injuryProps.destroyedOutLabel>vurularak koparılmış</TM_DisablingShot_HD.injuryProps.destroyedOutLabel>
+  <TM_arcaneSpectre.labelNounPretty>{1} bölgesinde {0}</TM_arcaneSpectre.labelNounPretty>
+  <TM_arcaneSpectre.label>hayalet kesiği</TM_arcaneSpectre.label>
+  <TM_arcaneSpectre.description>Bir hayaletin bıraktığı tayf kesiği.</TM_arcaneSpectre.description>
+  <TM_arcaneSpectre.labelNoun>kesik</TM_arcaneSpectre.labelNoun>
+  <TM_arcaneSpectre.comps.0.labelTendedWell>bandajlı</TM_arcaneSpectre.comps.0.labelTendedWell>
+  <TM_arcaneSpectre.comps.0.labelTendedWellInner>dikili</TM_arcaneSpectre.comps.0.labelTendedWellInner>
+  <TM_arcaneSpectre.comps.0.labelSolidTendedWell>iyileşmiş</TM_arcaneSpectre.comps.0.labelSolidTendedWell>
+  <TM_arcaneSpectre.comps.2.permanentLabel>solgun yara izi</TM_arcaneSpectre.comps.2.permanentLabel>
+  <TM_arcaneSpectre.injuryProps.destroyedLabel>kesilmiş</TM_arcaneSpectre.injuryProps.destroyedLabel>
+  <TM_arcaneSpectre.injuryProps.destroyedOutLabel>kesilmiş</TM_arcaneSpectre.injuryProps.destroyedOutLabel>
+  <TM_BloodyCutHD.labelNounPretty>{1} bölgesinde {0}</TM_BloodyCutHD.labelNounPretty>
+  <TM_BloodyCutHD.label>kanlı kesik</TM_BloodyCutHD.label>
+  <TM_BloodyCutHD.description>Şiddetli kanayan derin bir kesik.</TM_BloodyCutHD.description>
+  <TM_BloodyCutHD.labelNoun>kanlı kesik</TM_BloodyCutHD.labelNoun>
+  <TM_BloodyCutHD.comps.0.labelTendedWell>bandajlı</TM_BloodyCutHD.comps.0.labelTendedWell>
+  <TM_BloodyCutHD.comps.0.labelTendedWellInner>dikili</TM_BloodyCutHD.comps.0.labelTendedWellInner>
+  <TM_BloodyCutHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_BloodyCutHD.comps.0.labelSolidTendedWell>
+  <TM_BloodyCutHD.comps.2.permanentLabel>kesik izi</TM_BloodyCutHD.comps.2.permanentLabel>
+  <TM_BloodyCutHD.injuryProps.destroyedLabel>kesilmiş</TM_BloodyCutHD.injuryProps.destroyedLabel>
+  <TM_BloodyCutHD.injuryProps.destroyedOutLabel>kesilmiş</TM_BloodyCutHD.injuryProps.destroyedOutLabel>
+  <TM_DisablingBlowHD.labelNounPretty>{1} bölgesinde {0}</TM_DisablingBlowHD.labelNounPretty>
+  <TM_DisablingBlowHD.label>etkisizleştiren darbe</TM_DisablingBlowHD.label>
+  <TM_DisablingBlowHD.description>Hedefi öldürmekten çok devre dışı bırakmayı amaçlayan darbe.</TM_DisablingBlowHD.description>
+  <TM_DisablingBlowHD.comps.0.labelTendedWell>bandajlı</TM_DisablingBlowHD.comps.0.labelTendedWell>
+  <TM_DisablingBlowHD.comps.0.labelTendedWellInner>dikili</TM_DisablingBlowHD.comps.0.labelTendedWellInner>
+  <TM_DisablingBlowHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_DisablingBlowHD.comps.0.labelSolidTendedWell>
+  <TM_DisablingBlowHD.comps.2.permanentLabel>kırılmış</TM_DisablingBlowHD.comps.2.permanentLabel>
+  <TM_DisablingBlowHD.injuryProps.destroyedLabel>kırılmış</TM_DisablingBlowHD.injuryProps.destroyedLabel>
+  <TM_DisablingBlowHD.injuryProps.destroyedOutLabel>ezilmiş</TM_DisablingBlowHD.injuryProps.destroyedOutLabel>
+  <TM_ChiBurnHD.labelNounPretty>{1} bölgesinde {0}</TM_ChiBurnHD.labelNounPretty>
+  <TM_ChiBurnHD.label>Ki yanığı</TM_ChiBurnHD.label>
+  <TM_ChiBurnHD.description>Bir ki enerjisi patlamasının yol açtığı yanık.</TM_ChiBurnHD.description>
+  <TM_ChiBurnHD.comps.0.labelTendedWell>bandajlı</TM_ChiBurnHD.comps.0.labelTendedWell>
+  <TM_ChiBurnHD.comps.0.labelTendedWellInner>dikili</TM_ChiBurnHD.comps.0.labelTendedWellInner>
+  <TM_ChiBurnHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_ChiBurnHD.comps.0.labelSolidTendedWell>
+  <TM_ChiBurnHD.comps.1.permanentLabel>yok edilmiş</TM_ChiBurnHD.comps.1.permanentLabel>
+  <TM_ChiBurnHD.injuryProps.destroyedLabel>yanmış</TM_ChiBurnHD.injuryProps.destroyedLabel>
+  <TM_ChiBurnHD.injuryProps.destroyedOutLabel>parçalarına ayrılmış</TM_ChiBurnHD.injuryProps.destroyedOutLabel>
+  <TM_ChiFistHD.labelNounPretty>{1} bölgesinde {0}</TM_ChiFistHD.labelNounPretty>
+  <TM_ChiFistHD.label>ki darbesi</TM_ChiFistHD.label>
+  <TM_ChiFistHD.description>Yakın dövüşte ki darbesi.</TM_ChiFistHD.description>
+  <TM_ChiFistHD.comps.0.labelTendedWell>bandajlı</TM_ChiFistHD.comps.0.labelTendedWell>
+  <TM_ChiFistHD.comps.0.labelTendedWellInner>dikili</TM_ChiFistHD.comps.0.labelTendedWellInner>
+  <TM_ChiFistHD.comps.0.labelSolidTendedWell>iyileşmiş</TM_ChiFistHD.comps.0.labelSolidTendedWell>
+  <TM_ChiFistHD.comps.1.permanentLabel>yok edilmiş</TM_ChiFistHD.comps.1.permanentLabel>
+  <TM_ChiFistHD.injuryProps.destroyedLabel>kırık</TM_ChiFistHD.injuryProps.destroyedLabel>
+  <TM_ChiFistHD.injuryProps.destroyedOutLabel>çıkarılmış</TM_ChiFistHD.injuryProps.destroyedOutLabel>
+  <TM_ToxinHD.labelNounPretty>{1} bölgesinde {0}</TM_ToxinHD.labelNounPretty>
+  <TM_ToxinHD.label>toksin</TM_ToxinHD.label>
+  <TM_ToxinHD.labelNoun>toksin</TM_ToxinHD.labelNoun>
+  <TM_ToxinHD.description>Toksinlerden kaynaklanan hasar.</TM_ToxinHD.description>
+  <TM_ToxinHD.comps.0.labelTendedWell>işlenmiş</TM_ToxinHD.comps.0.labelTendedWell>
+  <TM_ToxinHD.comps.0.labelTendedWellInner>işlenmiş</TM_ToxinHD.comps.0.labelTendedWellInner>
+  <TM_ToxinHD.comps.0.labelSolidTendedWell>işlenmiş</TM_ToxinHD.comps.0.labelSolidTendedWell>
+  <TM_ToxinHD.comps.2.permanentLabel>zehirli et</TM_ToxinHD.comps.2.permanentLabel>
+  <TM_ToxinHD.injuryProps.destroyedLabel>yok edilmiş</TM_ToxinHD.injuryProps.destroyedLabel>
+  <TM_LightDD.labelNounPretty>{1} bölgesinde {0}</TM_LightDD.labelNounPretty>
+  <TM_LightDD.label>Işık</TM_LightDD.label>
+  <TM_LightDD.description>Işığın yıkıcı enerjisi.</TM_LightDD.description>
+  <TM_LightDD.comps.0.labelTendedWell>sarılmış</TM_LightDD.comps.0.labelTendedWell>
+  <TM_LightDD.comps.0.labelTendedWellInner>dikili</TM_LightDD.comps.0.labelTendedWellInner>
+  <TM_LightDD.comps.0.labelSolidTendedWell>iyileşmiş</TM_LightDD.comps.0.labelSolidTendedWell>
+  <TM_LightDD.comps.1.permanentLabel>ışıkla yakılmış</TM_LightDD.comps.1.permanentLabel>
+  <TM_LightDD.injuryProps.destroyedLabel>küle dönmüş</TM_LightDD.injuryProps.destroyedLabel>
+  <TM_LightDD.injuryProps.destroyedOutLabel>küle dönmüş</TM_LightDD.injuryProps.destroyedOutLabel>
+  <TM_Dismember.labelNounPretty>{1} bölgesinde {0}</TM_Dismember.labelNounPretty>
+  <TM_Dismember.label>parçalama</TM_Dismember.label>
+  <TM_Dismember.description>Bir uzvu veya başı koparabilecek güçte darbe.</TM_Dismember.description>
+  <TM_Dismember.labelNoun>geniş yara</TM_Dismember.labelNoun>
+  <TM_Dismember.comps.0.labelTendedWell>sarılmış</TM_Dismember.comps.0.labelTendedWell>
+  <TM_Dismember.comps.0.labelTendedWellInner>dikili</TM_Dismember.comps.0.labelTendedWellInner>
+  <TM_Dismember.comps.0.labelSolidTendedWell>iyileşmiş</TM_Dismember.comps.0.labelSolidTendedWell>
+  <TM_Dismember.injuryProps.destroyedLabel>koparılmış</TM_Dismember.injuryProps.destroyedLabel>
+  <TM_Dismember.injuryProps.destroyedOutLabel>koparılmış</TM_Dismember.injuryProps.destroyedOutLabel>
+  <TM_PartRemovalHD.labelNounPretty>{1} bölgesinde {0}</TM_PartRemovalHD.labelNounPretty>
+  <TM_PartRemovalHD.label>kaybedilmiş</TM_PartRemovalHD.label>
+  <TM_PartRemovalHD.description>Eksik vücut parçası.</TM_PartRemovalHD.description>
+  <TM_PartRemovalHD.labelNoun>kaybedilmiş</TM_PartRemovalHD.labelNoun>
+  <TM_PartRemovalHD.injuryProps.destroyedLabel>kaybedilmiş</TM_PartRemovalHD.injuryProps.destroyedLabel>
+  <TM_PartRemovalHD.injuryProps.destroyedOutLabel>kaybedilmiş</TM_PartRemovalHD.injuryProps.destroyedOutLabel>
+  <TM_DecayDamage.labelNounPretty>{1} bölgesinde {0}</TM_DecayDamage.labelNounPretty>
+  <TM_DecayDamage.label>Çürüme</TM_DecayDamage.label>
+  <TM_DecayDamage.description>Organik çürüme.</TM_DecayDamage.description>
+  <TM_DecayDamage.comps.0.labelTendedWell>sarılmış</TM_DecayDamage.comps.0.labelTendedWell>
+  <TM_DecayDamage.comps.0.labelTendedWellInner>dikili</TM_DecayDamage.comps.0.labelTendedWellInner>
+  <TM_DecayDamage.comps.0.labelSolidTendedWell>işlenmiş</TM_DecayDamage.comps.0.labelSolidTendedWell>
+  <TM_DecayDamage.comps.1.permanentLabel>cansız</TM_DecayDamage.comps.1.permanentLabel>
+  <TM_DecayDamage.injuryProps.destroyedLabel>cansız</TM_DecayDamage.injuryProps.destroyedLabel>
+  <TM_DecayDamage.injuryProps.destroyedOutLabel>çürümüş</TM_DecayDamage.injuryProps.destroyedOutLabel>
+  <TM_SymbiosisDamage.labelNounPretty>{1} bölgesinde {0}</TM_SymbiosisDamage.labelNounPretty>
+  <TM_SymbiosisDamage.label>simbiyoz</TM_SymbiosisDamage.label>
+  <TM_SymbiosisDamage.description>Simbiyotik bağ üzerinden aktarılan hasar.</TM_SymbiosisDamage.description>
+  <TM_SymbiosisDamage.labelNoun>simbiyotik aktarım</TM_SymbiosisDamage.labelNoun>
+  <TM_SymbiosisDamage.comps.0.labelTendedWell>dikili</TM_SymbiosisDamage.comps.0.labelTendedWell>
+  <TM_SymbiosisDamage.comps.0.labelTendedWellInner>dikili</TM_SymbiosisDamage.comps.0.labelTendedWellInner>
+  <TM_SymbiosisDamage.comps.0.labelSolidTendedWell>toplanmış</TM_SymbiosisDamage.comps.0.labelSolidTendedWell>
+  <TM_SymbiosisDamage.comps.2.permanentLabel>kalıcı travma</TM_SymbiosisDamage.comps.2.permanentLabel>
+  <TM_SymbiosisDamage.injuryProps.destroyedLabel>yok edilmiş</TM_SymbiosisDamage.injuryProps.destroyedLabel>
+  <TM_SymbiosisDamage.injuryProps.destroyedOutLabel>kesilmiş</TM_SymbiosisDamage.injuryProps.destroyedOutLabel>
+  <TM_Frozen.labelNounPretty>{1} bölgesinde {0}</TM_Frozen.labelNounPretty>
+  <TM_Frozen.label>dondurucu rüzgar</TM_Frozen.label>
+  <TM_Frozen.description>İliklere işleyen buz gibi rüzgar.</TM_Frozen.description>
+  <TM_Frozen.comps.0.labelTendedWell>dikili</TM_Frozen.comps.0.labelTendedWell>
+  <TM_Frozen.comps.0.labelTendedWellInner>dikili</TM_Frozen.comps.0.labelTendedWellInner>
+  <TM_Frozen.comps.0.labelSolidTendedWell>dikili</TM_Frozen.comps.0.labelSolidTendedWell>
+  <TM_Frozen.comps.1.permanentLabel>donma</TM_Frozen.comps.1.permanentLabel>
+  <TM_Frozen.injuryProps.destroyedLabel>Donmuş</TM_Frozen.injuryProps.destroyedLabel>
+  <TM_Frozen.injuryProps.destroyedOutLabel>Donmuş</TM_Frozen.injuryProps.destroyedOutLabel>
+</LanguageData>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Geomancer.xml-->
+	<!-- EN: Stoneskin-->
+	<TM_Stoneskin.label>Taş Deri</TM_Stoneskin.label>
+	<TM_Stoneskin.description>Hedef piyona taş deri uygular. Taş derinin her yükü, saldırının ne kadar güçlü veya zayıf olduğuna bakılmaksızın tek bir saldırıyı emer. Taş deri maddesel olmayan bir savunmadır; yani uyguladığı savunma önlemleri fiziksel değildir ve koruduğu piyonun savaş yeteneklerine engel olmaz.
+
+Taş deri sürdürmek için sürekli bir mana rezervi gerektirir; her uygulama büyücünün maksimum manasını 15 azaltır. Büyücü, ne kadar manaya sahip olursa olsun yalnızca sınırlı sayıda taş deri örneği sürdürebilir.
+
+Zaten taş derisi olan bir hedefe taş deri uygulamak, hedefteki tüm taş deri yüklerini kaldırır ve büyüyü dağıtır (mana rezervlerini büyücüye geri döndürür).</TM_Stoneskin.description>
+	<!-- EN: Dispel Stoneskin-->
+	<TM_DispelStoneskin.label>Taş Deriyi Dağıt</TM_DispelStoneskin.label>
+	<TM_DispelStoneskin.description>Bu piyon tarafından sürdürülen tüm taş deri örneklerini dağıtır.</TM_DispelStoneskin.description>
+	<!-- EN: Encase-->
+	<TM_Encase.label>Kuşatma</TM_Encase.label>
+	<TM_Encase.description>Hedef alanı taş bir halkayla çevreleyerek savaş alanının bir bölümünü etkili şekilde izole eder.
+
+Yarıçap: 3
+Menzil: 50
+Kullanım süresi: 1,5sn</TM_Encase.description>
+	<!-- EN: Encase I-->
+	<TM_Encase_I.label>Taş Çember (I)</TM_Encase_I.label>
+	<TM_Encase_I.description>Hedef alanı taş bir halkayla çevreleyerek savaş alanının bir bölümünü etkili şekilde izole eder.
+
+Yarıçap: 4
+Menzil: 55
+Kullanım süresi: 1,3sn</TM_Encase_I.description>
+	<!-- EN: Encase II-->
+	<TM_Encase_II.label>Taş Çember (II)</TM_Encase_II.label>
+	<TM_Encase_II.description>Hedef alanı taş bir halkayla çevreleyerek savaş alanının bir bölümünü etkili şekilde izole eder.
+
+Yarıçap: 5
+Menzil: 60
+Kullanım süresi: 1,1sn</TM_Encase_II.description>
+	<!-- EN: Encase III-->
+	<TM_Encase_III.label>Taş Çember (III)</TM_Encase_III.label>
+	<TM_Encase_III.description>Hedef alanı taş bir halkayla çevreleyerek savaş alanının bir bölümünü etkili şekilde izole eder.
+
+Yarıçap: 6
+Menzil: 65
+Kullanım süresi: 1,0sn</TM_Encase_III.description>
+	<!-- EN: Earth Sprites-->
+	<TM_EarthSprites.label>Toprak Perileri</TM_EarthSprites.label>
+	<TM_EarthSprites.description>Araziyi dönüştürmek için toprak perilerini çağırır. Periler küçük ışık benekleri olarak görünür ve dikkatsiz gözlerden kolayca kaçabilir; ancak kayayı veya taşı temel bileşenine ayırabilen ya da toprağın verimliliğini artırabilen çalışkan işçilerdir.
+
+Çağrıldıktan sonra jeomant tarafından gönderilene kadar komşu alanlara bile geçerek arazi üzerinde çalışmaya devam ederler. Toprak perileri yalnızca temel talimatları anlar ve çalışmaya devam etmek için rastgele yeni bir alana geçerler; yakınlarda çalışılması gereken bir alan kalmazsa çağırma sona erer. Toprak perileri "toprak perileri" adlı bir alana çağrılırsa yalnızca bu alan içindeki komşu hücrelere hareket ederler.
+
+Çabalarının karşılığında toprak perileri sürekli ve önemli miktarda mana tedariki bekler. Jeomant bu talebi karşılayamazsa toprak perileri kaybolur. Her jeomant, ne kadar manaya sahip olursa olsun yalnızca bir kez yardım isteyebilir.</TM_EarthSprites.description>
+	<!-- EN: Dismiss Earth Sprites-->
+	<TM_DismissEarthSprites.label>Toprak Perilerini Gönder</TM_DismissEarthSprites.label>
+	<TM_DismissEarthSprites.description>Mevcut toprak perilerini geri gönderir.</TM_DismissEarthSprites.description>
+	<!-- EN: Earthern Hammer-->
+	<TM_EarthernHammer.label>Toprak Çekici</TM_EarthernHammer.label>
+	<TM_EarthernHammer.description>Jeomant, çevredeki topraktan devasa taşları fırlatmak için yerçekimi yasalarını manipüle eder. Tersine çevrilen yerçekimi enerjisi miktarı sınırlıdır; yakındaki yüzey taşları az enerji gerektirirken yeraltı taşları önemli ölçüde daha fazlasını gerektirir.
+
+İlk ve ondan sonraki her üçüncü taş, yeterli yerçekimi enerjisi olduğu sürece her zaman yeraltından gelir; yeterli enerji yoksa jeomant kalan enerjiyi yakındaki taşları fırlatarak kullanmaya çalışır. Aşırı yerçekimi değişimi jeomantı geçici olarak sersemletir.</TM_EarthernHammer.description>
+	<!-- EN: Sentinel-->
+	<TM_Sentinel.label>Taş Nöbetçi</TM_Sentinel.label>
+	<TM_Sentinel.description>Bölgeyi savunmak için bir taş muhafız oluşturur. Muhafızlar, bir düşman etki alanına girene kadar pasif kalır; ardından taş kabuklarını kırarak savaşa girerler.
+
+Yeteneği pasif bir muhafız üzerinde kullanmak onu yok eder. Her muhafız maksimum mana rezervinin 20 azalmasına neden olur.
+
+*Not: muhafızlar her zaman büyücüye sırtını döner.</TM_Sentinel.description>
+	<!-- EN: Shatter Sentinel-->
+	<TM_ShatterSentinel.label>Nöbetçiyi Parçala</TM_ShatterSentinel.label>
+	<TM_ShatterSentinel.description>Bu piyon tarafından sürdürülen tüm nöbetçiler şiddetli bir patlamayla parçalanır.</TM_ShatterSentinel.description>
+	<!-- EN: Meteor-->
+	<TM_Meteor.label>Meteor</TM_Meteor.label>
+	<TM_Meteor.description>Atmosferden ve uzaydan kaya, toz ve enkaz toplayarak bunları bir göktaşı hâline getirir. Jeomant, hedef konumu gömmek için inişini yönlendirir.
+
+Göktaşının çekirdeği her zaman değerli bir malzemeden oluşur.
+
+Yarıçap: 2
+Kullanım süresi: 5sn</TM_Meteor.description>
+	<!-- EN: Meteor I-->
+	<TM_Meteor_I.label>Meteor I</TM_Meteor_I.label>
+	<TM_Meteor_I.description>Atmosferden ve uzaydan kaya, toz ve enkaz toplayarak bunları bir göktaşı hâline getirir. Jeomant, hedef konumu gömmek için inişini yönlendirir.
+
+Göktaşının çekirdeği her zaman değerli bir malzemeden oluşur.
+
+Yarıçap: 3
+Kullanım süresi: 4,6sn</TM_Meteor_I.description>
+	<!-- EN: Meteor II-->
+	<TM_Meteor_II.label>Meteor II</TM_Meteor_II.label>
+	<TM_Meteor_II.description>Atmosferden ve uzaydan kaya, toz ve enkaz toplayarak bunları bir göktaşı hâline getirir. Jeomant, hedef konumu gömmek için inişini yönlendirir.
+
+Göktaşının çekirdeği her zaman değerli bir malzemeden oluşur.
+
+Yarıçap: 4
+Kullanım süresi: 4,2sn</TM_Meteor_II.description>
+	<!-- EN: Meteor III-->
+	<TM_Meteor_III.label>Meteor III</TM_Meteor_III.label>
+	<TM_Meteor_III.description>Atmosferden ve uzaydan kaya, toz ve enkaz toplayarak bunları bir göktaşı hâline getirir. Jeomant, hedef konumu gömmek için inişini yönlendirir.
+
+Göktaşının çekirdeği her zaman değerli bir malzemeden oluşur.
+
+Yarıçap: 6
+Kullanım süresi: 3,8sn</TM_Meteor_III.description>
+</LanguageData>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AccelerateTimeHD.label>Yaşlanma</TM_AccelerateTimeHD.label>
+  <TM_AccelerateTimeHD.description>Piyonu hızla yaşlandırır. Piyonu etkileyen diğer tüm durumların doğal eğilimleri de hızlanır. Normal yaşam süresini aşan yaşa ulaşan piyonlar sıklıkla yaşa bağlı hastalıklar veya rahatsızlıklar yaşar.</TM_AccelerateTimeHD.description>
+  <TM_AccelerateTimeHD.stages.0.label>I</TM_AccelerateTimeHD.stages.0.label>
+  <TM_AccelerateTimeHD.stages.1.label>II</TM_AccelerateTimeHD.stages.1.label>
+  <TM_AccelerateTimeHD.stages.2.label>III</TM_AccelerateTimeHD.stages.2.label>
+  <TM_AccelerateTimeHD.stages.3.label>IV</TM_AccelerateTimeHD.stages.3.label>
+  <TM_ReverseTimeBadHD.label>Ters Yaşlanma</TM_ReverseTimeBadHD.label>
+  <TM_ReverseTimeBadHD.description>Piyonun yaşı hızla geri sarılır. Piyonu etkileyen diğer tüm durumların doğal eğilimleri de tersine döner. Kazanıldıkları zamandan öncesine geri sarılan durumlar ortadan kalkar. Doğdukları zamandan öncesine geri sarılan piyonlar da yok olur.</TM_ReverseTimeBadHD.description>
+  <TM_ReverseTimeBadHD.stages.0.label>I</TM_ReverseTimeBadHD.stages.0.label>
+  <TM_ReverseTimeBadHD.stages.1.label>II</TM_ReverseTimeBadHD.stages.1.label>
+  <TM_ReverseTimeBadHD.stages.2.label>III</TM_ReverseTimeBadHD.stages.2.label>
+  <TM_ReverseTimeBadHD.stages.3.label>IV</TM_ReverseTimeBadHD.stages.3.label>
+  <TM_ReverseTimeHD.label>Ters Yaşlanma</TM_ReverseTimeHD.label>
+  <TM_ReverseTimeHD.description>Piyonun yaşı hızla geri sarılır. Piyonu etkileyen diğer tüm durumların doğal eğilimleri de tersine döner. Kazanıldıkları zamandan öncesine geri sarılan durumlar ortadan kalkar. Doğdukları zamandan öncesine geri sarılan piyonlar da yok olur.</TM_ReverseTimeHD.description>
+  <TM_ReverseTimeHD.stages.0.label>I</TM_ReverseTimeHD.stages.0.label>
+  <TM_ReverseTimeHD.stages.1.label>II</TM_ReverseTimeHD.stages.1.label>
+  <TM_ReverseTimeHD.stages.2.label>III</TM_ReverseTimeHD.stages.2.label>
+  <TM_ReverseTimeHD.stages.3.label>IV</TM_ReverseTimeHD.stages.3.label>
+  <TM_PredictionHD.label>Öngörü</TM_PredictionHD.label>
+  <TM_PredictionHD.description>Gelecekteki olayları ve eylemleri öngörmeyi sağlar.
+
+Not: Bu yetenek bir olayı önceden tespit edip geciktirir. Bazı modlar bu tür olayları kendi etkileri ve sonuçları için tetikleyici olarak kullanır; bu nedenle öngörülen olay gerçekleştiğinde gerekli nesneler, eşyalar veya koşullar artık mevcut değilse hatalar oluşabilir.</TM_PredictionHD.description>
+  <TM_PredictionHD.stages.0.label>I</TM_PredictionHD.stages.0.label>
+  <TM_PredictionHD.stages.1.label>II</TM_PredictionHD.stages.1.label>
+  <TM_PredictionHD.stages.2.label>III</TM_PredictionHD.stages.2.label>
+  <TM_PredictionHD.stages.3.label>IV</TM_PredictionHD.stages.3.label>
+  <TM_PredictionHD.stages.4.label>V</TM_PredictionHD.stages.4.label>
+  <TM_PredictionHD.stages.5.label>VI</TM_PredictionHD.stages.5.label>
+</LanguageData>

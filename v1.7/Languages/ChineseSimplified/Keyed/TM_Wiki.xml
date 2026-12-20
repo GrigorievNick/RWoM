@@ -117,7 +117,9 @@
   <TM_WikiSim_Allowed>允许</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>禁止</TM_WikiSim_Blocked>
   <TM_WikiMech_AbilityBar_Title>技能栏与配置方案</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>让高等级法师与混合职业的指令栏保持整洁。\n\n配置方案（Loadouts）：点击技能栏按钮可隐藏所有 RWoM 能力，或创建最多 6 套自定义方案（如战斗、治疗、内政）。按住 Shift 点击按钮即可快速循环切换。图标角标清晰区分 [AUTO]（自动施法）与 [AURA]（持续光环开关）。\n\n快捷键与图标风格：在「模组设置 -&gt; 快捷键」中可自由绑定技能槽 1–10、以太流向图层（F7 局部地图 / F8 星球总览）、魔导书、殖民地图谱与方案切换；在「模组设置 -&gt; 显示」中可随时切换新版（原版+RWoM）或经典旧版技能图标。完全兼容 Perspective Shift 玩家化身模式。</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>让高等级法师与混合职业的指令栏保持整洁。\n\n配置方案（Loadouts）：点击技能栏按钮可隐藏所有 RWoM 能力，或创建最多 6 套自定义方案（如战斗、治疗、内政）。按住 Shift 点击按钮即可快速循环切换。图标角标清晰区分 [AUTO]（自动施法）与 [AURA]（持续光环开关）。\n\n快捷键与图标风格：在「模组设置 -&gt; 快捷键」中可自由绑定技能槽 1–10、以太流向图层（F7 局部地图 / F8 星球总览）、魔导书、殖民地图谱与方案切换；在「模组设置 -&gt; 显示」中可随时切换新版（原版+RWoM）或经典旧版技能图标。完全兼容 Perspective Shift 玩家化身模式。
+
+支持 RimHUD、[LFS] UI Rethemed、Alpha Books、ICE: Codex、In-game wiki；和平囚犯与未征召奴隶隐藏战斗光环；光明法师光线数值与超级士兵专武标识更清晰。</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>交互式配置方案状态</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>{0} 的当前模式：{1}（已保存 {2} 套方案）</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>已隐藏所有 RWoM 能力</TM_WikiSim_Bar_Hidden>
@@ -135,7 +137,9 @@
 
 智慧之树：开启以太流时，树木越多，汲取周围魔力的倍率呈非线性增长（局部以太低于 50% 减速，低于 20% 停止生长）；关闭以太流时每张地图上限 5 棵。
 
-法典、印记与核心碎片：第一环使用发展手记；第 2–4 环与所有 Lv.2+ 升级使用以太法典（2 手记 + 150 魔晶石 + 纯净魔力水晶或玉石与黄金）。10 枚任务专属「远古公理残片」可合成 1 枚「认知印记」，用于解封第二环并提升节点等级上限（最高 Lv.6）。商人专属的「核心碎片」在研究台解析后可解锁核心稳定化 I/II/III（降低 20% / 40% / 60% 魔力消耗）。</TM_WikiMech_ColonyAtlas_Body>
+法典、印记与核心碎片：第一环使用发展手记；第 2–4 环与所有 Lv.2+ 升级使用以太法典（2 手记 + 150 魔晶石 + 纯净魔力水晶或玉石与黄金）。10 枚任务专属「远古公理残片」可合成 1 枚「认知印记」，用于解封第二环并提升节点等级上限（最高 Lv.6）。商人专属的「核心碎片」在研究台解析后可解锁核心稳定化 I/II/III（降低 20% / 40% / 60% 魔力消耗）。
+
+新增：发展笔记与古代公理碎片可出现在原版任务奖励中；知识之树在以太不足时会逐渐枯死；可在模组设置中调整树木与亡灵的以太消耗比例。</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>在法师与战士周围显示职业光环</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>在魔法与武技角色脚下绘制柔和的彩色光环。玩家殖民者仅在征召时显示，敌对与中立角色则始终显示。</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>职业与魔法指南（百科全书）</TM_OpenModGuide>
@@ -166,7 +170,9 @@
   <TM_WikiSim_Aether_ImpDesc_Necrotic>源自尸骸与枯萎的死亡瘴气：强化死灵法术与亡灵，但令生者疲惫。</TM_WikiSim_Aether_ImpDesc_Necrotic>
   <TM_WikiSim_Aether_ImpDesc_Void>深渊虚空渗漏（如异象巨石周边）：侵蚀心智并驱动反魔法虚空装备。</TM_WikiSim_Aether_ImpDesc_Void>
   <TM_WikiMech_AetherEng_Title>以太建筑学、泵网、坩埚与反魔法装备</TM_WikiMech_AetherEng_Title>
-  <TM_WikiMech_AetherEng_Body>引导、储存并武装环境以太，让法师与无魔力殖民者都能掌控战场。\n\n被动建筑学（奥术建造与魔力储存）：无需电力即可塑形室内气流——导魔墙、隔魔墙、滤魔墙（剥离杂质）、以太格栅、奥术风道、知识之木/魔晶/奥金共鸣雕塑与以太蓄魔池。\n\n电力以太网（以太工程学）：选择性以太泵通过以太导管向以太排放口输送指定精华（待机仅耗 10% 电力，支持自定义启停密度阈值）。以太星盘可提前 72 小时预测全球魔潮；以太结晶器凝练 5 种魔力水晶与迫击炮弹；魔力坩埚可将原魔晶转化为环境魔力，支持目标密度上限、燃料冻结待机与仅在工匠制作时供能的生态模式。\n\n非施法者反制武装：模块化以太腰带、非致命死灵/虚空以太沉默手雷（敌军 AI 也会战术投掷！）、野战以太抑制器与以太电弧炮塔。</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_AetherEng_Body>引导、储存并武装环境以太，让法师与无魔力殖民者都能掌控战场。\n\n被动建筑学（奥术建造与魔力储存）：无需电力即可塑形室内气流——导魔墙、隔魔墙、滤魔墙（剥离杂质）、以太格栅、奥术风道、知识之木/魔晶/奥金共鸣雕塑与以太蓄魔池。\n\n电力以太网（以太工程学）：选择性以太泵通过以太导管向以太排放口输送指定精华（待机仅耗 10% 电力，支持自定义启停密度阈值）。以太星盘可提前 72 小时预测全球魔潮；以太结晶器凝练 5 种魔力水晶与迫击炮弹；魔力坩埚可将原魔晶转化为环境魔力，支持目标密度上限、燃料冻结待机与仅在工匠制作时供能的生态模式。\n\n非施法者反制武装：模块化以太腰带、非致命死灵/虚空以太沉默手雷（敌军 AI 也会战术投掷！）、野战以太抑制器与以太电弧炮塔。
+
+新增：以太陷阱、结晶器5倍以太（500/600/700）与1游戏日（60000 ticks）成型、地下管道、14种新石器/中世纪变体（Medieval Overhaul无电力）、钟形抑制器4结晶装填及染色顶端、波玛纳微弱光晕（上限115%）。</TM_WikiMech_AetherEng_Body>
   <TM_WikiMech_ArcaneProsthetics_Title>奥术义体、魔像师符文与水晶超频</TM_WikiMech_ArcaneProsthetics_Title>
   <TM_WikiMech_ArcaneProsthetics_Body>以符文仿生义体与魔像师共鸣全面强化殖民者。\n\n奥术与君权植入体：通过「奥术义体」与「君权植入体」研究解锁（安装 Jewelry 珠宝模组时支持钻石/红宝石/蓝宝石 1:1 替代制作）。使用次级或高级奥术植入器可零手术创伤地安装机械臂、疾行腿、魔眼、脊柱与强化内脏。\n\n魔像师符文与共鸣：仅习得「符文刻印」的魔像师可执行刻印手术（消耗 100 原魔晶 + 1 魔力药水获得 +20/+24/+28/+32% 部位效率；仅需 40 原魔晶 + 1 魔力药水即可原地升级旧符文阶位）。在奥术义体上刻印符文会唤醒「奥术义体共鸣」——额外提升部位效率、法术威力、冷却缩减并大幅减轻奥术过载疼痛。\n\n7 天水晶超频：将纯净魔力水晶直接用于已安装的奥术义体，可在 7 天内将其品质加成与属性偏移提升 +25%。</TM_WikiMech_ArcaneProsthetics_Body>
   <TM_WikiSim_Implant_Title>交互式协同计算器：奥术义体 + 符文 + 水晶超频</TM_WikiSim_Implant_Title>
@@ -181,4 +187,12 @@
   <TM_WikiMech_VfxReactions_Title>元素反应与 GPU 着色器特效档位</TM_WikiMech_VfxReactions_Title>
   <TM_WikiMech_VfxReactions_Body>组合不同元素学派触发战术连携，并自由切换 RimWorld 1.7 Waylith GPU 法术着色器档位。\n\n5 大元素反应：融解（火焰 + 冰霜：热冲击与破甲易伤）、传导（雷电 + 冰霜/降雨：潮湿冻结目标间的连锁电击）、蚀日（神圣/光明 + 暗影：光暗坍缩爆破）、绯红碎裂（鲜血 + 冰霜：冰血爆裂与流血增幅）以及野火（自然/德鲁伊 + 火焰：蔓延的荆棘烈焰）。\n\n3 档 GPU 视觉特效：可在首次启动提示或「模组设置 -&gt; 显示」中选择经典（轻量传统粒子）、增强（均衡着色器）或极致（完整空间扭曲、闪电电弧、冲击波与天气着色器）。</TM_WikiMech_VfxReactions_Body>
   <TM_WikiMech_Progression_RespecAndPlan>技能洗点（Respec）与预先加点规划器（Plan SP）：在任意角色的魔导书中点击「重置」即可退还并重新分配技能点；开启「规划 SP」可提前排好未来升级路线，角色升级时将按计划自动加点，不再弹出烦人的加点提示。</TM_WikiMech_Progression_RespecAndPlan>
+  <TM_WikiMech_NecroControl_Title>死灵控制上限与死灵方尖碑</TM_WikiMech_NecroControl_Title>
+  <TM_WikiMech_NecroControl_Body>通过环境以太维护、Biotech风格控制槽位和死灵方尖碑限制亡灵军团规模。
+
+环境以太维护与50%/100%缓冲：开启以太流时，亡灵拥有隐藏的内部魔力缓冲。降至50%时开始吸收周围以太直至100%，避免频繁切换；不足时才消耗死灵法师自身魔力。
+
+递增惩罚：每位死灵法师基础安全上限为5槽位（体型&gt;=1.5的大型怪物占2槽位）。超出后每5槽位大幅提高个人魔力消耗倍率：x1、x2、x2.5、x3、x3.5……
+
+死灵控制方尖碑：需研究「殖民地核心」，每名死灵法师每图最多4座，需建在核心8.9格内。消耗1颗死灵结晶/2天（最多存5颗），每座提供+5安全槽位（总计最高25）。</TM_WikiMech_NecroControl_Body>
 </LanguageData>

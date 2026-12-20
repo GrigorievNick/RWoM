@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ModFactionOptions>Mod Grupları Teknoloji Seviyesi</TM_ModFactionOptions>
+  <TM_ModFactionOptionsDesc>A RimWorld of Magic grupları için teknoloji seviyesini seçin (ortaçağ oyunları veya World Tech Level için kullanışlıdır).</TM_ModFactionOptionsDesc>
+  <TM_ModFactionTechInfo>A RimWorld of Magic gruplarının teknoloji seviyesini geçersiz kılın. Bir grubu Endüstriyel seviyenin altına düşürmek, ateşli silahlarını, flak zırhlarını, miğferlerini, keskin nişancı sınıflarını (Keskin Nişancı -> Korucu), tüccar stoklarını ve baskın ganimetlerini otomatik olarak Ortaçağ veya Neolitik teçhizata uyarlar.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechDefault>Varsayılan ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAutoBadge>Otomatik ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>Dünya Teknoloji Seviyesi Endüstriyel altındayken grupları &amp; teçhizatı otomatik uyarla</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>Etkinleştirildiğinde, bir dünya teknoloji sınırlayıcı mod (World Tech Level gibi) gezegeni Endüstriyel seviyenin altına düşürürse, RWoM'un Endüstriyel grupları doğal olarak ortaya çıkmaya devam edebilmek için ortaçağ/neolitik yaylar, zırhlar, Korucu izciler ve düşük teknolojili ticaret mallarıyla otomatik olarak o çağa iner.</TM_ModFactionTechAutoWorldDesc>
+  <TM_ModFactionTechAllMedieval>Görünür Tümünü Ortaçağ Yap</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>Görünür Tümünü Neolitik Yap</TM_ModFactionTechAllNeolithic>
+  <TM_ModFactionTechHidden>Gizli</TM_ModFactionTechHidden>
+
+  <TM_FactionOptionsWeightsSubtitle>Grup başına genel Büyücü/Savaşçı sıklığını ayarlayın veya her gruptaki belirli sınıfların göreli çıkma ağırlıklarını ayarlamak için "Sınıflar..." düğmesine tıklayın.</TM_FactionOptionsWeightsSubtitle>
+  <TM_FactionOptionsShowHidden>Gizli grupları göster</TM_FactionOptionsShowHidden>
+  <TM_FactionClassWeightsBtn>Sınıflar...</TM_FactionClassWeightsBtn>
+  <TM_FactionClassWeightsBtnCount>Sınıflar ({0})</TM_FactionClassWeightsBtnCount>
+  <TM_FactionClassWeightsAutoTechAll>Teknolojiye Göre Sınıfları Otomatik Ayarla</TM_FactionClassWeightsAutoTechAll>
+  <TM_FactionClassWeightsResetAll>Sınıf Ağırlıklarını Sıfırla</TM_FactionClassWeightsResetAll>
+  <TM_FactionClassWeightsTitle>Sınıf Ağırlıkları: {0}</TM_FactionClassWeightsTitle>
+  <TM_FactionClassWeightsInfo>Bu gruptaki bireysel sınıfların göreli çıkma ağırlıklarını ayarlayın (0.0x = burada asla çıkmaz, 1.0x = normal ağırlık, 5.0x'e kadar). Sınıf Seçeneklerinde genel olarak devre dışı bırakılan sınıflar devre dışı kalır.</TM_FactionClassWeightsInfo>
+  <TM_FactionClassWeightsAll100>Tümü 1.0x (Varsayılan)</TM_FactionClassWeightsAll100>
+  <TM_FactionClassWeightsAll0>Tümü 0.0x (Temizle)</TM_FactionClassWeightsAll0>
+  <TM_FactionClassWeightsTechPreset>Teknoloji Ön Ayarı ({0})</TM_FactionClassWeightsTechPreset>
+  <TM_FactionClassWeightsCopy>Kopyala</TM_FactionClassWeightsCopy>
+  <TM_FactionClassWeightsPaste>Yapıştır</TM_FactionClassWeightsPaste>
+  <TM_FactionClassWeightsOff>Kapalı (0x)</TM_FactionClassWeightsOff>
+  <TM_FactionClassWeightsGlobalOff>Genel olarak devre dışı</TM_FactionClassWeightsGlobalOff>
+</LanguageData>

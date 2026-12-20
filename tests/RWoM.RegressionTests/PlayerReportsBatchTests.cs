@@ -90,8 +90,17 @@ internal static class PlayerReportsBatchTests
         Type indicator = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierWeaponIndicator", true)!;
         Check.Equal(" \u2605", (string)indicator.GetField("ActiveMarker", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(null)!,
             "Active specialty weapons get a star marker on their label");
-        Check.NotNull(typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierWeaponLabelPatch"), "Label patch exists");
-        Check.NotNull(typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierWeaponInspectPatch"), "Inspect patch exists");
+        Type labelPatch = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierWeaponLabelPatch")!;
+        Type inspectPatch = typeof(CompClassProgression).Assembly.GetType("TorannMagic.ClassProgression.SuperSoldierWeaponInspectPatch")!;
+        Check.NotNull(labelPatch, "Label patch exists");
+        Check.NotNull(inspectPatch, "Inspect patch exists");
+        var labelAttr = labelPatch.GetCustomAttributesData()
+            .FirstOrDefault(a => a.AttributeType.FullName == "HarmonyLib.HarmonyPatch");
+        Check.NotNull(labelAttr, "Label patch carries HarmonyPatch attribute");
+        Check.Equal(typeof(ThingWithComps), (Type?)labelAttr!.ConstructorArguments[0].Value, "Label patch targets ThingWithComps.LabelNoCount");
+        string harmonySrc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/HarmonyPatches.cs"));
+        Check.Equal(true, harmonySrc.Contains("SuperSoldierWeaponLabelPatch"), "Classic allowlist retains SuperSoldierWeaponLabelPatch");
+        Check.Equal(true, harmonySrc.Contains("SuperSoldierWeaponInspectPatch"), "Classic allowlist retains SuperSoldierWeaponInspectPatch");
     }
 
     private static void WitchHunterAndMartialCreedOfficiantRolesRitualsAndFactions(RuntimeFixture f)

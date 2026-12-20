@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Start_ManaStorm.label>mana fırtınası</TM_Start_ManaStorm.label>
+  <TM_Start_ManaStorm.description>Geçici bir mana cebi oluşturur ve neredeyse hemen serbest bırakır. Mana bu cebi doldurmaya çalışır ancak hızla dağılmak zorunda kalır ve güçlü bir mana bozulması yaratır. Ortaya çıkan duruma mana fırtınası denir. Mana fırtınası sırasında mana hızla dağılmaya çalışır; bu da o sırada mana kullanmaya çalışan herkese ciddi zarar verebilir. Yine de geri tepme riskini göze alanlar için mana daha erişilebilirdir. Mana fırtınası 6 ila 40 saat sürer.</TM_Start_ManaStorm.description>
+  <TM_Start_ElementalDefenders.label>elemental savunucular</TM_Start_ElementalDefenders.label>
+  <TM_Start_ElementalDefenders.description>Başka bir varoluş düzlemiyle bağ kurar ve koloniyi korumaları için elementalleri bu dünyaya çeker. Yaklaşık 4 saat sürer.</TM_Start_ElementalDefenders.description>
+</LanguageData>

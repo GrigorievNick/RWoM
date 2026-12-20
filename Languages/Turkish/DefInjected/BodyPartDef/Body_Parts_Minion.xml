@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Minion_Head.label>baş</Minion_Head.label>
+  <Minion_Brain.label>beyin</Minion_Brain.label>
+  <Minion_Eye.label>göz</Minion_Eye.label>
+  <Minion_RightHorn.label>sağ boynuz</Minion_RightHorn.label>
+  <Minion_LeftHorn.label>sol boynuz</Minion_LeftHorn.label>
+  <Minion_LeftArm.label>sol kol</Minion_LeftArm.label>
+  <Minion_RightArm.label>sağ kol</Minion_RightArm.label>
+  <Minion_Mouth.label>ağız</Minion_Mouth.label>
+  <Minion_Jaw.label>çene</Minion_Jaw.label>
+  <Minion_Core.label>çekirdek</Minion_Core.label>
+</LanguageData>

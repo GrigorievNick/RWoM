@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicalThrusterFuelName>Majoyakıt</TM_MagicalThrusterFuelName>
+  <TM_MagicalThrusterFuelAmount>{0} / {1} majoyakıt</TM_MagicalThrusterFuelAmount>
+  <TM_MagicalThrusterFuelRange>Majoyakıt tarafından desteklenen menzil: {0} / {1}</TM_MagicalThrusterFuelRange>
+</LanguageData>

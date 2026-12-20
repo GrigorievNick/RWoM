@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Enchanted Body-->
+	<TM_EnchantedBody.label>Büyülü Beden</TM_EnchantedBody.label>
+	<TM_EnchantedBody.description>El hâkimiyetini iyileştirmek ve savaş hızını artırmak için ek uzuvlar büyütür. Bu büyü büyücünün oldukça korkunç görünmesine neden olma eğilimindedir ve diğer piyonları rahatsız edebilir. Bu büyü sürdürülebilir ve maksimum manayı 20, mana yenilenmesini ise %50 azaltır.
+
+Bir büyü aktifken bu yeteneği kullanmak büyüyü dağıtır. Belirli bir anda yalnızca tek bir büyü türü aktif olabilir.
+
+*Büyülü Beden'in tüm becerileri Büyülü Aura için de geçerlidir.</TM_EnchantedBody.description>
+	<!-- Enchanted aura-->
+	<TM_EnchantedAura.label>Büyülü Aura</TM_EnchantedAura.label>
+	<TM_EnchantedAura.description>Sosyal engelleri kaldıran ve sosyal etkileşim ile görüşleri iyileştiren büyülü bir aura yayar. Bu büyü sürdürülebilir ve maksimum manayı 20, mana yenilenmesini ise %50 azaltır.
+
+Bir büyü aktifken bu yeteneği kullanmak büyüyü dağıtır. Belirli bir anda yalnızca tek bir büyü türü aktif olabilir.</TM_EnchantedAura.description>
+	<!-- Transmutate-->
+	<TM_Transmutate.label>Dönüştürme</TM_Transmutate.label>
+	<TM_Transmutate.description>Bir malzemeyi eşit veya daha yüksek değere sahip başka bir malzemeye dönüştürür. Eski malzemeden oluşturulan yeni malzemenin miktarı eski malzemenin değerine dayanır; dönüşüm sürecinde bir miktar malzeme tüketilir.
+
+Bu yetenek varsayılan olarak yalnızca ham kaynaklarda (gümüş, çelik, kürk, kumaş vb.) ve tuğlalarda çalışır, ancak diğer malzemeleri dönüştürmek için geliştirilebilir.
+
+Ek bilgi için yetenek açıklamalarını kontrol edin.</TM_Transmutate.description>
+	<!-- Enchanter Stone-->
+	<TM_EnchanterStone.label>Büyücü Taşı</TM_EnchanterStone.label>
+	<TM_EnchanterStone.description>Ham maddelerden bir eser yaratır ve ona büyülü özellikler kazandırır. Büyücü istediği kadar esere sahip olabilir, ancak her eser maksimum manayı 20 azaltır.
+
+Eserin avantajları, bu eşyaya sahip olan piyona sağlanır. Eserlerin benzersiz ekipman yuvaları vardır.
+
+Bu yetenek taş, çelik veya gümüş parçaları gibi işlenmemiş kaynaklar üzerinde kullanılır — büyücü taşı oluşturmak için kullanılabilecek kaynakların tam listesi için yetenek açıklamasına bakın.</TM_EnchanterStone.description>
+	<TM_DismissEnchanterStones.label>Büyücü Taşını Dağıt</TM_DismissEnchanterStones.label>
+	<TM_DismissEnchanterStones.description>En eski büyücü taşını yok eder.</TM_DismissEnchanterStones.description>
+	<!-- Enchant Weapon-->
+	<TM_EnchantWeapon.label>Silah Büyüsü</TM_EnchantWeapon.label>
+	<TM_EnchantWeapon.description>Bir piyonun kuşandığı yakın dövüş silahını büyüler. Büyülü silah elemental özellikler kazanır.
+
+Ateş ek ateş hasarı verir ve ateşe verebilir.
+Buz büyüsü vurulan vücut parçasının verimliliğini düşürür.
+Yıldırım büyüsü düşmanı sersemletebilir.
+Karanlık büyü düşmanı kör edebilir.
+
+Büyülü silah, sürdürmek için büyü maliyetine eşit mana ayrılmasını gerektirir. Silah büyülerinin sayısı yalnızca büyücünün mana kapasitesiyle sınırlıdır.
+
+Büyü yalnızca piyon büyülü silahı tuttuğu sürece etki eder. Düşürülürse veya başka bir silahla değiştirilirse büyü dağılır. Silah büyüleri yalnızca yakın dövüş silahlarında çalışır.</TM_EnchantWeapon.description>
+	<TM_DispelEnchantWeapon.label>Silah Büyüsünü Kaldır</TM_DispelEnchantWeapon.label>
+	<TM_DispelEnchantWeapon.description>Bu büyücü tarafından sürdürülen tüm silah büyülerini kaldırır.</TM_DispelEnchantWeapon.description>
+	<!-- Polymorph-->
+	<TM_Polymorph.label>Şekil Değiştirme</TM_Polymorph.label>
+	<TM_Polymorph.description>Hedef alandaki piyonları rastgele canavarlara dönüştürür. Şekil değiştirmiş yaratık, zor durumunun farkına varıp öfkelenmeye yetecek kadar ilk benliğini korur. Müttefikler kontrol edilebilir (çağrılabilir), ancak belirli bir görev olmadan yine de "hayvani" davranışlar sergilerler.
+
+Müttefikler de şekil değiştirebilir ancak çoğu bundan rahatsız olur. Büyücüler bu yöntemi kendilerini dönüştürmek için kullanamaz.
+
+Zaten bu etkide olan bir yaratığa Şekil Değiştirme uygulamak mevcut büyüyü sonlandırır. Dönüştürülmüş yaratık ölürse büyü bozulur.
+
+Hedef şekil değiştirdiğinde yeni formu önceden var olan hasarları taşımaz; ancak eski hâline döndüğünde dönüşüm sırasında aldığı hasarlara ek olarak tüm eski hasarlarına da sahip olur.
+
+Maksimum hedef: 4
+Yarıçap: 3
+Menzil: 36
+Kullanım süresi: 3sn</TM_Polymorph.description>
+	<TM_Polymorph_I.label>Şekil Değiştirme (I)</TM_Polymorph_I.label>
+	<TM_Polymorph_I.description>Hedef alandaki piyonları rastgele canavarlara dönüştürür. Şekil değiştirmiş yaratık, zor durumunun farkına varıp öfkelenmeye yetecek kadar ilk benliğini korur. Müttefikler kontrol edilebilir (çağrılabilir), ancak belirli bir görev olmadan yine de "hayvani" davranışlar sergilerler.
+
+Müttefikler de şekil değiştirebilir ancak çoğu bundan rahatsız olur. Büyücüler bu yöntemi kendilerini dönüştürmek için kullanamaz.
+
+Zaten bu etkide olan bir yaratığa Şekil Değiştirme uygulamak mevcut büyüyü sonlandırır. Dönüştürülmüş yaratık ölürse büyü bozulur.
+
+Hedef şekil değiştirdiğinde yeni formu önceden var olan hasarları taşımaz; ancak eski hâline döndüğünde dönüşüm sırasında aldığı hasarlara ek olarak tüm eski hasarlarına da sahip olur.
+
+Maksimum hedef: 5
+Yarıçap: 3
+Menzil: 38
+Kullanım süresi: 2,8sn</TM_Polymorph_I.description>
+	<TM_Polymorph_II.label>Şekil Değiştirme (II)</TM_Polymorph_II.label>
+	<TM_Polymorph_II.description>Hedef alandaki piyonları rastgele canavarlara dönüştürür. Şekil değiştirmiş yaratık, zor durumunun farkına varıp öfkelenmeye yetecek kadar ilk benliğini korur. Müttefikler kontrol edilebilir (çağrılabilir), ancak belirli bir görev olmadan yine de "hayvani" davranışlar sergilerler.
+
+Müttefikler de şekil değiştirebilir ancak çoğu bundan rahatsız olur. Büyücüler bu yöntemi kendilerini dönüştürmek için kullanamaz.
+
+Zaten bu etkide olan bir yaratığa Şekil Değiştirme uygulamak mevcut büyüyü sonlandırır. Dönüştürülmüş yaratık ölürse büyü bozulur.
+
+Hedef şekil değiştirdiğinde yeni formu önceden var olan hasarları taşımaz; ancak eski hâline döndüğünde dönüşüm sırasında aldığı hasarlara ek olarak tüm eski hasarlarına da sahip olur.
+
+Maksimum hedef: 5
+Yarıçap: 4
+Menzil: 40
+Kullanım süresi: 2,6sn</TM_Polymorph_II.description>
+	<TM_Polymorph_III.label>Şekil Değiştirme (III)</TM_Polymorph_III.label>
+	<TM_Polymorph_III.description>Hedef alandaki piyonları rastgele canavarlara dönüştürür. Şekil değiştirmiş yaratık, zor durumunun farkına varıp öfkelenmeye yetecek kadar ilk benliğini korur. Müttefikler kontrol edilebilir (çağrılabilir), ancak belirli bir görev olmadan yine de "hayvani" davranışlar sergilerler.
+
+Müttefikler de şekil değiştirebilir ancak çoğu bundan rahatsız olur. Büyücüler bu yöntemi kendilerini dönüştürmek için kullanamaz.
+
+Zaten bu etkide olan bir yaratığa Şekil Değiştirme uygulamak mevcut büyüyü sonlandırır. Dönüştürülmüş yaratık ölürse büyü bozulur.
+
+Hedef şekil değiştirdiğinde yeni formu önceden var olan hasarları taşımaz; ancak eski hâline döndüğünde dönüşüm sırasında aldığı hasarlara ek olarak tüm eski hasarlarına da sahip olur.
+
+Maksimum hedef: 6
+Yarıçap: 4
+Menzil: 42
+Kullanım süresi: 2,4sn</TM_Polymorph_III.description>
+	<!-- Shapeshift-->
+	<TM_Shapeshift.label>Biçim Değiştirme</TM_Shapeshift.label>
+	<TM_Shapeshift.description>Rastgele bir yaratığa dönüşme. Büyücü benlik duygusunu ve eylemleri üzerindeki kontrolünü korur. Biçim değiştirmişken alınan hasar, eski hâline döndüğünde eşit oranlarda büyücüye aktarılır.
+
+Hayvana dönüşmek küçük yan etkiler olmadan gerçekleşmez; hayvana dönüşmek, büyücünün hayvanın içgüdülerini ve davranışlarını miras almasına yol açar; özel talimat verilmezse dolaşır veya hayvanın normalde yaptığı diğer rastgele işleri yaparlar.</TM_Shapeshift.description>
+	<!-- Enchanted aura-->
+	<TM_ShapeshiftDW.label>Biçim Değiştirme: Ulu Kurt</TM_ShapeshiftDW.label>
+	<TM_ShapeshiftDW.description>Bir ulu kurda dönüşme. Büyücü benlik duygusunu ve çoğu eylemi üzerindeki kontrolünü korur. Biçim değiştirmişken alınan hasar, eski hâline döndüğünde eşit oranlarda büyücüye aktarılır.
+
+Hayvana dönüşmek küçük yan etkiler olmadan gerçekleşmez; hayvana dönüşmek, büyücünün hayvanın içgüdülerini ve davranışlarını miras almasına yol açar; özel talimat verilmezse dolaşır veya hayvanın normalde yaptığı diğer rastgele işleri yaparlar.
+
+Ulu kurtlar büyüyle özel bir bağı olan benzersiz hayvanlardır. Ulu kurt formundayken büyücüler az miktarda büyü kullanarak ulu kurdun kısa süreliğine gerçekliğe girip çıkmasını sağlayabilirler.</TM_ShapeshiftDW.description>
+</LanguageData>

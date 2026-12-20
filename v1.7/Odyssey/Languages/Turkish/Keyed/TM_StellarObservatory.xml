@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StellarRitual>Yıldız kehanetini başlat (ritüel)</TM_StellarRitual>
+  <TM_StellarIdle>Boşta: kehanet ritüeli gerekli</TM_StellarIdle>
+  <TM_StellarSearching>Aranıyor: {0} kaldı</TM_StellarSearching>
+  <TM_StellarWaiting>Arama tamamlandı: uygun bir yörünge hedefi bekleniyor</TM_StellarWaiting>
+  <TM_StellarCooldown>Ortak büyülü bekleme süresi: {0}</TM_StellarCooldown>
+  <TM_StellarUnavailable>Çalışır durumda bir gözlemevi, bir büyücü, 100 ağ manası, 50 ağ majoyakıtı, uygun bir yörünge hedefi ve etkin ortak bekleme süresinin olmaması gerekir.</TM_StellarUnavailable>
+  <TM_StellarDiscovery>Yıldız kehaneti ortaya çıktı</TM_StellarDiscovery>
+</LanguageData>

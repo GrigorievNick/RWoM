@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <SoulBondPhysical.stages.0.label>mutluluk (fiziksel)</SoulBondPhysical.stages.0.label>
+  <SoulBondPhysical.stages.0.description>Acım geçti. Coşku dolu bir denizde yüzüyorum.</SoulBondPhysical.stages.0.description>
+
+  <SoulBondMental.stages.0.label>mutluluk (zihinsel)</SoulBondMental.stages.0.label>
+  <SoulBondMental.stages.0.description>Kaygılarım ve korkularım iz bırakmadan silindi. Eskiden beni rahatsız eden her şey artık rüya ile gerçek arasındaki uzak bir uğultu gibi geliyor.</SoulBondMental.stages.0.description>
+
+  <VitalityDrainTD.stages.0.label>yaşam gücü emilimi</VitalityDrainTD.stages.0.label>
+  <VitalityDrainTD.stages.0.description>O sukkubus inanılmazdı: kaygılarım solup gitti, geriye yalnızca hoş bir gevşeme ve hafif bir halsizlik kaldı.</VitalityDrainTD.stages.0.description>
+</LanguageData>

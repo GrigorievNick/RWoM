@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- v1.5\Defs\Ideology\Rituals\TM_Interactions_Speech.xml -->
+  <TM_Speech_SeverMagic.label>büyü bağını koparma konuşması</TM_Speech_SeverMagic.label>
+  <TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;büyü</li>
+    <li>speechtopic-&gt;güç yoluyla barış</li>
+    <li>speechtopic-&gt;büyücüler</li>
+    <li>speechtopic-&gt;kaos</li>
+    <li>speechtopic-&gt;güç tutkusu</li>
+    <li>speechtopic-&gt;büyü ve büyücüler</li>
+    <li>speechtopic-&gt;büyünün cazibesi</li>
+    <li>speechtopic-&gt;gezinen biyogenetik veba</li>
+    <li>crazy-&gt;çılgınca çığlık attı</li>
+    <li>crazy-&gt;ilahi söylemeye başladı</li>
+    <li>crazy-&gt;sesini göklere yükseltti</li>
+    <li>crazy-&gt;büyücünün yüzüne tükürdü</li>
+    <li>crazy-&gt;kıs kıs güldü</li>
+    <li>crazy-&gt;bir kılıç savurdu</li>
+    <li>crazy-&gt;aynı sözleri tekrar tekrar mırıldandı</li>
+    <li>crazy-&gt;öfkeyle haykırdı</li>
+    <li>crazy-&gt;kontrolsüzce kasıldı</li>
+    <li>doing-&gt;kontrol etmeyi</li>
+    <li>doing-&gt;dengelemeyi</li>
+    <li>doing-&gt;feda etmeyi</li>
+    <li>doing-&gt;ayartmayı ortadan kaldırmayı</li>
+    <li>doing-&gt;yönlendirmeyi</li>
+    <li>doing-&gt;özgür bırakmayı</li>
+    <li>doing-&gt;karşı sağlam durmayı</li>
+    <li>doing-&gt;reddetmeyi</li>
+  </TM_Speech_SeverMagic.logRulesInitiator.rulesStrings>
+  <TM_Speech_BestowMagic.label>büyü bahşetme konuşması</TM_Speech_BestowMagic.label>
+  <TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] [praised] [doing] [speechtopic].</li>
+    <li>r_logentry(p=0.2)-&gt;[INITIATOR_nameDef] [crazy].</li>
+    <li>speechtopic-&gt;büyü</li>
+    <li>speechtopic-&gt;güç yoluyla barış</li>
+    <li>speechtopic-&gt;büyücüler</li>
+    <li>speechtopic-&gt;düzen</li>
+    <li>speechtopic-&gt;koruma gücü</li>
+    <li>speechtopic-&gt;büyü ve büyücüler</li>
+    <li>speechtopic-&gt;büyünün bereketi</li>
+    <li>speechtopic-&gt;insan evriminin bir sonraki aşaması</li>
+    <li>crazy-&gt;zaferle kükredi</li>
+    <li>crazy-&gt;ilahi söylemeye başladı</li>
+    <li>crazy-&gt;sesini göklere yükseltti</li>
+    <li>crazy-&gt;büyücüye güven vererek elini omzuna koydu</li>
+    <li>crazy-&gt;kahramanca gülümsedi</li>
+    <li>crazy-&gt;bir asa savurdu</li>
+    <li>crazy-&gt;bir mantra fısıldadı</li>
+    <li>crazy-&gt;bir kutsama sundu</li>
+    <li>crazy-&gt;ellerini göğe uzattı</li>
+    <li>doing-&gt;ulaşmayı</li>
+    <li>doing-&gt;öğrenmeyi</li>
+    <li>doing-&gt;anlamayı</li>
+    <li>doing-&gt;kullanmayı</li>
+    <li>doing-&gt;korumayı</li>
+    <li>doing-&gt;serbest bırakmayı</li>
+    <li>doing-&gt;desteklemeyi</li>
+    <li>doing-&gt;kazanmayı</li>
+  </TM_Speech_BestowMagic.logRulesInitiator.rulesStrings>
+</LanguageData>

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HollowGolem_RepairComponent.label>Parça onarımı</TM_HollowGolem_RepairComponent.label>
+  <TM_HollowGolem_RepairComponent.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_HollowGolem_RepairComponent.description>
+  <TM_HollowGolem_RepairComponent.jobString>golem parçası üretiliyor</TM_HollowGolem_RepairComponent.jobString>
+  <TM_HollowGolem_EnergyCell.label>mana hücresi</TM_HollowGolem_EnergyCell.label>
+  <TM_HollowGolem_EnergyCell.description>Ek mana depolamak için bir mana cebi oluşturur.</TM_HollowGolem_EnergyCell.description>
+  <TM_HollowGolem_EnergyCell.jobString>mana cebi oluşturuluyor</TM_HollowGolem_EnergyCell.jobString>
+  <TM_HollowGolem_EnergyConverter.label>mana dönüştürücü</TM_HollowGolem_EnergyConverter.label>
+  <TM_HollowGolem_EnergyConverter.description>Golemin mana emme ve kullanma verimliliğini %10 artırır.</TM_HollowGolem_EnergyConverter.description>
+  <TM_HollowGolem_EnergyConverter.jobString>mana filtresi üretiliyor</TM_HollowGolem_EnergyConverter.jobString>
+  <TM_HollowGolem_EnergyCharge.label>mana kutupluluğu</TM_HollowGolem_EnergyCharge.label>
+  <TM_HollowGolem_EnergyCharge.description>Golemin mana yenilenme hızını saatte 6 artırır.</TM_HollowGolem_EnergyCharge.description>
+  <TM_HollowGolem_EnergyCharge.jobString>mana kutupları hizalanıyor</TM_HollowGolem_EnergyCharge.jobString>
+  <TM_HollowGolem_Axe.label>Oyuk Balta</TM_HollowGolem_Axe.label>
+  <TM_HollowGolem_Axe.description>Oyuk golemin arkana uzuvlarına bir gök gürültüsü baltası takar. Bu balta savrulduğunda birden fazla düşmanı ve neredeyse her türlü zırhı delebilen bir arkana enerji dalgası yayar.</TM_HollowGolem_Axe.description>
+  <TM_HollowGolem_Axe.jobString>oyuk balta üretiliyor</TM_HollowGolem_Axe.jobString>
+  <TM_HollowGolem_Staff.label>Oyuk Asa</TM_HollowGolem_Staff.label>
+  <TM_HollowGolem_Staff.description>Oyuk golemle bir alevli güç asasını ve savunucu asasını kaynaştırarak oyuk bir asa oluşturur. Oyuk golem bu asayı enerji tüketmeden büyülü mermiler fırlatmak için kullanabilir.</TM_HollowGolem_Staff.description>
+  <TM_HollowGolem_Staff.jobString>oyuk asa üretiliyor</TM_HollowGolem_Staff.jobString>
+  <TM_HollowGolem_Armor.label>Oyuk Göğüs Zırhı</TM_HollowGolem_Armor.label>
+  <TM_HollowGolem_Armor.description>Golemin zırhını iyileştirir:
+Künt hasar: +%21
+Kesici hasar: +%32
+Sıcaklık: +%14</TM_HollowGolem_Armor.description>
+  <TM_HollowGolem_Armor.jobString>golem parçası üretiliyor</TM_HollowGolem_Armor.jobString>
+  <TM_HollowGolem_Helm.label>Oyuk Miğfer</TM_HollowGolem_Helm.label>
+  <TM_HollowGolem_Helm.description>Başı koruyarak golemin zırhını artırır:
+Künt hasar: +%22
+Kesici hasar: +%7
+Sıcaklık: +%9</TM_HollowGolem_Helm.description>
+  <TM_HollowGolem_Helm.jobString>golem parçası üretiliyor</TM_HollowGolem_Helm.jobString>
+  <TM_HollowGolem_Shoulder.label>Oyuk Omuzluklar</TM_HollowGolem_Shoulder.label>
+  <TM_HollowGolem_Shoulder.description>Omuzları ve boynu koruyan zırhla golemin zırhını artırır:
+Künt hasar: +%8
+Kesici hasar: +%19
+Sıcaklık: +%6</TM_HollowGolem_Shoulder.description>
+  <TM_HollowGolem_Shoulder.jobString>golem parçası üretiliyor</TM_HollowGolem_Shoulder.jobString>
+  <TM_HollowGolem_Crown.label>Uyanış tacı</TM_HollowGolem_Crown.label>
+  <TM_HollowGolem_Crown.description>Oyuk golemi diğer piyonların büyüsünü tespit edip etkisiz hale getirmesini sağlayan Uyanış Tacı ile donatır.</TM_HollowGolem_Crown.description>
+  <TM_HollowGolem_Crown.jobString>golem parçası üretiliyor</TM_HollowGolem_Crown.jobString>
+  <TM_HollowGolem_Cloak.label>Kaybolan pelerin</TM_HollowGolem_Cloak.label>
+  <TM_HollowGolem_Cloak.description>Oyuk golemi başka bir yere anında ışınlanmasını sağlayan Kaybolan Pelerin ile donatır.
+
+Künt hasar: +%10
+Kesici hasar: +%5
+Sıcaklık: +%15
+Uyum: +%5
+Hareket hızı: +0.4h/sn
+
+Yetenek: Kaybolma</TM_HollowGolem_Cloak.description>
+  <TM_HollowGolem_Cloak.jobString>golem parçası üretiliyor</TM_HollowGolem_Cloak.jobString>
+  <TM_HollowGolem_PGFire.label>Koruma taşı: Ateş</TM_HollowGolem_PGFire.label>
+  <TM_HollowGolem_PGFire.description>Golemi ateşe karşı koruma sağlayan bir ateş tılsımıyla donatır. Alevli öfke tüm saldırılardan alınan hasarı %35 azaltır, yaraları dağlar, sendelemeyi önler ve yakındaki düşmanları yakar. Yalnızca bir koruma taşı takılabilir.
+
+Bekleme süresi: 1200 saniye
+Süre: 100 saniye
+Enerji maliyeti: 50</TM_HollowGolem_PGFire.description>
+  <TM_HollowGolem_PGFire.jobString>golem parçası üretiliyor</TM_HollowGolem_PGFire.jobString>
+  <TM_HollowGolem_PGWater.label>Koruma taşı: Su</TM_HollowGolem_PGWater.label>
+  <TM_HollowGolem_PGWater.description>Golemi saldırılardan kaçınmasını sağlayan bir su tılsımıyla donatır. Bir saldırıdan kaçınma şansı golemin enerji yüzdesiyle orantılıdır ve her kaçınmada golemin enerjisini 5 azaltır.</TM_HollowGolem_PGWater.description>
+  <TM_HollowGolem_PGWater.jobString>golem parçası üretiliyor</TM_HollowGolem_PGWater.jobString>
+  <TM_HollowGolem_PGArcane.label>Koruma taşı: Arkana</TM_HollowGolem_PGArcane.label>
+  <TM_HollowGolem_PGArcane.description>Golemi "Umutsuzluk Kuyusu" yeteneğini etkinleştiren bir arkana tılsımıyla donatır. Umutsuzluk Kuyusu bir alanı mermilerin içeri girmesine izin veren ancak çıkışını engelleyen ters bir kalkanla çevreler.</TM_HollowGolem_PGArcane.description>
+  <TM_HollowGolem_PGArcane.jobString>golem parçası üretiliyor</TM_HollowGolem_PGArcane.jobString>
+  <TM_HollowGolem_PGDeath.label>Koruma taşı: Ölüm</TM_HollowGolem_PGDeath.label>
+  <TM_HollowGolem_PGDeath.description>Golemi bir ölüm aurasıyla çevreleyen ölüm tılsımıyla donatır. Yakındaki düşmanlar irade güçlerini ve savaşma yeteneklerini azaltan bir lanete yakalanabilir.</TM_HollowGolem_PGDeath.description>
+  <TM_HollowGolem_PGDeath.jobString>golem parçası üretiliyor</TM_HollowGolem_PGDeath.jobString>
+  <TM_HollowGolem_PGDoom.label>Koruma taşı: Ölüm Uçurumu</TM_HollowGolem_PGDoom.label>
+  <TM_HollowGolem_PGDoom.description>Golemi hareketi zayıflatan bir alanda yakındaki düşmanları yavaşlatan bir ölüm uçurumu tılsımıyla donatır. Bu etki her 15 saniyede bir tetiklenebilir ve 30 hücre içindeki düşmanları etkiler.</TM_HollowGolem_PGDoom.description>
+  <TM_HollowGolem_PGDoom.jobString>golem parçası üretiliyor</TM_HollowGolem_PGDoom.jobString>
+  <TM_HollowGolem_FGFire.label>Odak taşı: Ateş</TM_HollowGolem_FGFire.label>
+  <TM_HollowGolem_FGFire.description>Oyuk golemi "ateş çiçeği" yeteneğini kullanmasını sağlayan ateş elementi odak taşıyla süsler. Ateş çiçeği 25 patlayıcı yıldırım oluşturur ve 6 ile 50 hücre arasındaki bir düşman kümesini hedefler. 40 enerji tüketir. Hedefler tutuşabilir. Yalnızca bir odak taşı takılabilir.</TM_HollowGolem_FGFire.description>
+  <TM_HollowGolem_FGFire.jobString>golem parçası üretiliyor</TM_HollowGolem_FGFire.jobString>
+  <TM_HollowGolem_FGIce.label>Odak taşı: Buz</TM_HollowGolem_FGIce.label>
+  <TM_HollowGolem_FGIce.description>Oyuk golemi "buz çiçeği" yeteneğini kullanmasını sağlayan su elementi içeren değerli bir taşla süsler. Buz çiçeği 20 buz kıymığından oluşan bir patlama yaratır ve 8 ile 60 hücre mesafedeki bir düşman grubunu hedefler. Enerji maliyeti 60'tır. Buz kıymıkları şiddetli kanamaya yol açar. Goleme yalnızca bir odak taşı takılabilir.</TM_HollowGolem_FGIce.description>
+  <TM_HollowGolem_FGIce.jobString>golem parçası üretiliyor</TM_HollowGolem_FGIce.jobString>
+  <TM_HollowGolem_FGArcane.label>odak taşı: arkana</TM_HollowGolem_FGArcane.label>
+  <TM_HollowGolem_FGArcane.description>Oyuk golemi yoğunlaştırılmış arkana enerjisi içeren değerli bir taşla süsler ve yoğun bir karanlık güç yükü fırlatmasını sağlar. Arkana oku 100 hücreye kadar olan düşmanları vurur. Enerji maliyeti: 80. Goleme yalnızca bir odak taşı takılabilir.</TM_HollowGolem_FGArcane.description>
+  <TM_HollowGolem_FGArcane.jobString>golem parçası üretiliyor</TM_HollowGolem_FGArcane.jobString>
+  <TM_HollowGolem_FGDeath.label>Odak taşı: Ölüm</TM_HollowGolem_FGDeath.label>
+  <TM_HollowGolem_FGDeath.description>Oyuk golemi ölüm özünü içeren değerli bir taşla süsleyerek ölüm yayan bir alanla çevreler. Ölüm alanı yakındaki düşmanları periyodik olarak vurur. Bu yetenek büyü yapmayı gerektirmeyen tek odak taşıdır. Golemden 10 hücre içindeki düşmanları vurur. 20 enerjiye mal olur ancak alan içinde ölen her piyon için ücretsiz bir vuruş kazanır. Goleme yalnızca bir odak taşı takılabilir.</TM_HollowGolem_FGDeath.description>
+  <TM_HollowGolem_FGDeath.jobString>golem parçası üretiliyor</TM_HollowGolem_FGDeath.jobString>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.label>Sönmüş alev küresi</TM_HollowGolem_OrbOfExtinguishedFlames.label>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.description>Oyuk golemi Sönmüş Alev Küresi ile donatmak, bilgi edinmek için ölüm perdesinin ötesine bakmasını sağlar. Haritada öldürülen her piyon için etkin araştırma teknolojisindeki puanlar artar. Küre ayrıca 25 hücre içindeki her türlü ateşi tespit edip emecek şekilde açılıp kapatılabilir ve soluk gümüş bir ışık yayar. Bu etkiler yalnızca oyuk golem bekleme durumundayken etkindir. Her şeyi yutan kayıtsızlık alevi ve sönmüş alev küresi birlikte kullanılamaz; bu iki yükseltme aynı bileşen yuvasını kullanır.</TM_HollowGolem_OrbOfExtinguishedFlames.description>
+  <TM_HollowGolem_OrbOfExtinguishedFlames.jobString>golem parçası üretiliyor</TM_HollowGolem_OrbOfExtinguishedFlames.jobString>
+  <TM_HollowGolem_FlamesOfDevouringApathy.label>Her şeyi yutan kayıtsızlık alevi</TM_HollowGolem_FlamesOfDevouringApathy.label>
+  <TM_HollowGolem_FlamesOfDevouringApathy.description>Her Şeyi Yutan Kayıtsızlık Alevi, oyuk goleme sıcaklığı düzenleme yeteneği verir. Alev ayrıca 25 hücre içindeki her türlü kiri emer ve soluk mistik bir ışık yayar. Bu etkiler yalnızca oyuk golem bekleme durumundayken etkindir. Her şeyi yutan kayıtsızlık alevi ve sönmüş alev küresi birlikte kullanılamaz; bu iki yükseltme aynı bileşen yuvasını kullanır.</TM_HollowGolem_FlamesOfDevouringApathy.description>
+  <TM_HollowGolem_FlamesOfDevouringApathy.jobString>golem parçası üretiliyor</TM_HollowGolem_FlamesOfDevouringApathy.jobString>
+  <TM_HollowGolem_CoAFire.label>Arma: Ateş</TM_HollowGolem_CoAFire.label>
+  <TM_HollowGolem_CoAFire.description>Oyuk goleme ateşe uyumlu bir arma kazandırır; bu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[0.2h/0.3h/0.35h]
+Isı zırhı: +[%30/%50/%60]
+İşleme: +[%10/%20/%30]
+Bekleme süresi: -[%10/%20/%30]
+
+Ayrıca çürüme dokunuşu ek yanık hasarı verir ve golem sağlığını yenilemek için yakındaki ateşi emebilir.</TM_HollowGolem_CoAFire.description>
+  <TM_HollowGolem_CoAFire.jobString>golem parçası üretiliyor</TM_HollowGolem_CoAFire.jobString>
+  <TM_HollowGolem_CoAIce.label>Arma: Su</TM_HollowGolem_CoAIce.label>
+  <TM_HollowGolem_CoAIce.description>Oyuk goleme suya uyumlu bir arma kazandırır; bu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Zırh: +[%5/%10/%15]
+Yetenek bekleme süresi: -[%10/%20/%30]
+İşleme: +[%10/%20/%30]
+
+Ayrıca çürüme dokunuşu golemi ve 10 + 3 * seviye hücre içindeki bir dost piyonu 10 + 4 * seviye sağlık iyileştirir.</TM_HollowGolem_CoAIce.description>
+  <TM_HollowGolem_CoAIce.jobString>golem parçası üretiliyor</TM_HollowGolem_CoAIce.jobString>
+  <TM_HollowGolem_CoAArcane.label>Arma: Arkana</TM_HollowGolem_CoAArcane.label>
+  <TM_HollowGolem_CoAArcane.description>Oyuk goleme arkanaya uyumlu bir arma kazandırır; bu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Yetenek bekleme süresi: -[%12/%24/%36]
+Yetenek hasarı: +[%10/%20/%30]
+İşleme: +[%15/%30/%45]
+
+Ayrıca çürüme dokunuşu vuruş başına 20 + 5 * seviye enerji yeniler.</TM_HollowGolem_CoAArcane.description>
+  <TM_HollowGolem_CoAArcane.jobString>golem parçası üretiliyor</TM_HollowGolem_CoAArcane.jobString>
+  <TM_HollowGolem_CoADeath.label>Arma: Ölüm</TM_HollowGolem_CoADeath.label>
+  <TM_HollowGolem_CoADeath.description>Oyuk goleme ölüme uyumlu bir arma kazandırır; bu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Zırh: +[%5/%10/%15]
+Yetenek bekleme süresi: -[%8/%16/%24]
+Yetenek hasarı: +[%10/%20/%30]
+İşleme: -[%5/%10/%15]
+
+Ayrıca ölüm dokunuşu %50 daha etkilidir ve çift darbe vurur.</TM_HollowGolem_CoADeath.description>
+  <TM_HollowGolem_CoADeath.jobString>golem parçası üretiliyor</TM_HollowGolem_CoADeath.jobString>
+  <TM_HollowGolem_AffinityFire.label>Uyum: Ateş</TM_HollowGolem_AffinityFire.label>
+  <TM_HollowGolem_AffinityFire.description>Golemin ateş elementiyle bağını güçlendirir; turuncu göz rengi. Ateş uyumu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[25/40/50]%
+Sağlık: +[40/60/75]%</TM_HollowGolem_AffinityFire.description>
+  <TM_HollowGolem_AffinityFire.jobString>element uyumu uygulanıyor</TM_HollowGolem_AffinityFire.jobString>
+  <TM_HollowGolem_AffinityIce.label>Uyum: Su</TM_HollowGolem_AffinityIce.label>
+  <TM_HollowGolem_AffinityIce.description>Golemin su elementiyle bağını güçlendirir; açık mavi göz rengi. Su uyumu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[20/30/35]%
+Sağlık: +[50/75/90]%</TM_HollowGolem_AffinityIce.description>
+  <TM_HollowGolem_AffinityIce.jobString>element uyumu uygulanıyor</TM_HollowGolem_AffinityIce.jobString>
+  <TM_HollowGolem_AffinityArcane.label>Uyum: Arkana</TM_HollowGolem_AffinityArcane.label>
+  <TM_HollowGolem_AffinityArcane.description>Golemin büyüsel uyumunu güçlendirir; mor göz rengi. Arkana uyumu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[15/25/30]%
+Sağlık: +[55/85/100]%</TM_HollowGolem_AffinityArcane.description>
+  <TM_HollowGolem_AffinityArcane.jobString>element uyumu uygulanıyor</TM_HollowGolem_AffinityArcane.jobString>
+  <TM_HollowGolem_AffinityDeath.label>Uyum: Ölüm</TM_HollowGolem_AffinityDeath.label>
+  <TM_HollowGolem_AffinityDeath.description>Golemin ölüm büyüsüyle bağını güçlendirir; yeşil göz rengi. Ölüm uyumu her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[10/15/20]%
+Sağlık: +[65/90/110]%</TM_HollowGolem_AffinityDeath.description>
+  <TM_HollowGolem_AffinityDeath.jobString>golem yükseltmesi üretiliyor</TM_HollowGolem_AffinityDeath.jobString>
+</LanguageData>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <ModMetaData>
-	<name>A RimWorld of Magic (Continued)</name>
+	<name>A RimWorld of Magic: Aetheric</name>
 	<author>HUGINN (Original author: Torann)</author>
 	<supportedVersions>
 		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
 	<packageId>Torann.ARimworldOfMagic</packageId>
-	<modVersion>1.7.2.103</modVersion>
+	<modVersion>1.7.2.105</modVersion>
 	<url>https://ludeon.com/forums/index.php?topic=37161.0</url>
 	<modDependenciesByVersion>
 		<v1.6>

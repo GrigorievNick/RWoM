@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Learning interactions -->
+  <TM_MagicLoreTD.stages.0.label>gizemli bilgiler edindi</TM_MagicLoreTD.stages.0.label>
+  <TM_MagicLoreTD.stages.0.description>Güçlü bir büyücünün sözleriyle aydınlandım ve şimdi bu bilgiyi mutlaka uygulamalıyım...</TM_MagicLoreTD.stages.0.description>
+  <TM_MightLoreTD.stages.0.label>savaş deneyimi edindi</TM_MightLoreTD.stages.0.label>
+  <TM_MightLoreTD.stages.0.description>Daha deneyimli bir savaşçı bana dövüş tekniklerimi nasıl geliştireceğimi öğretti.</TM_MightLoreTD.stages.0.description>
+  <!-- Social interactions -->
+  <TM_EntertainedTD.stages.0.label>eğlendi</TM_EntertainedTD.stages.0.label>
+  <TM_EntertainedTD.stages.0.description>Burası o kadar da kötü değil; kaygılarımı unutturup beni biraz güldürebilen insanlar var.</TM_EntertainedTD.stages.0.description>
+  <TM_EntertainedAuraTD.stages.0.label>hoş sohbet</TM_EntertainedAuraTD.stages.0.label>
+  <TM_EntertainedAuraTD.stages.0.description>Diğer insanlarla sohbet etmek bana çok keyif verdi.</TM_EntertainedAuraTD.stages.0.description>
+  <TM_EntertainerAuraTD.stages.0.label>sohbet sevinci</TM_EntertainerAuraTD.stages.0.label>
+  <TM_EntertainerAuraTD.stages.0.description>Çevremdekilerle iletişim kurmayı seviyorum. Başkalarına biraz neşe katmak güzel.</TM_EntertainerAuraTD.stages.0.description>
+</LanguageData>

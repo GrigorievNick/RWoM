@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_SniperFocus.label>Keskin nişancı odağı</Projectile_SniperFocus.label>
+  <Projectile_Headshot.label>Kafadan vuruş</Projectile_Headshot.label>
+  <Projectile_DisablingShot.label>Hareketsiz kılan atış</Projectile_DisablingShot.label>
+  <Projectile_AntiArmor.label>Zırh delici</Projectile_AntiArmor.label>
+</LanguageData>

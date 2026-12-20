@@ -2042,7 +2042,7 @@ This arcane script is incomplete and the reader may not be able to learn some, o
     </recipeMaker>
     <rotatable>false</rotatable>
     <graphicData>
-      <texPath>Books/scroll_lightning</texPath>
+      <texPath>Books/scroll_lit</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
   </ThingDef>

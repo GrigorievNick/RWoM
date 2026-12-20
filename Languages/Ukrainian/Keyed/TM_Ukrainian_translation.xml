@@ -401,8 +401,8 @@
   <TM_Cantrips_pwr>Сила заклинань</TM_Cantrips_pwr>
   <TM_Cantrips_eff>Ефективність заклинань</TM_Cantrips_eff>
   <TM_Cantrips_ver>Універсальність заклинань</TM_Cantrips_ver>
-  <TM_RayofHope_eff>Промінь надії ефективність</TM_RayofHope_eff>
-  <TM_RayofHope_eff_desc>Знижує вартість утримання мани для Луча надії на 8% за рівень.</TM_RayofHope_eff_desc>
+  <TM_RayofHope_eff>Ефективність «Внутрішнього вогню»</TM_RayofHope_eff>
+  <TM_RayofHope_eff_desc>Знижує вартість утримання мани та відновлення для «Внутрішнього вогню» на 10% за рівень.</TM_RayofHope_eff_desc>
   <TM_Firebolt_pwr_desc>Збільшує збиток від вогняної кулі на 5 одиниць за рівень.</TM_Firebolt_pwr_desc>
   <TM_Firebolt_eff_desc>Знижує витрати мани на вогненну кулю на 10% за рівень.</TM_Firebolt_eff_desc>
   <TM_Fireclaw_pwr_desc>Збільшує збиток, що завдається кожною ниткою вогняної стріли, на 4 за рівень навички.

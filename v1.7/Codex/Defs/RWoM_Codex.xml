@@ -420,6 +420,9 @@
       <li>TM_AetherAstrolabe</li>
       <li>TM_AetherCrystallizer</li>
       <li>TM_ManaCrucible</li>
+      <li>TM_AetherTrap</li>
+      <li>TM_AetherFieldSuppressor_Medieval</li>
+      <li>SpellOf_AetherBreeze</li>
       <li>TM_ManaCrystal_Pure</li>
       <li>TM_Weapon_GrenadeNecroMute</li>
       <li>TM_Weapon_GrenadeVoidMute</li>
@@ -429,14 +432,96 @@
     </about>
     <text>Ambient Aether flows across the planet (F8) and local maps (F7) with shifting wind currents and five states: Pure, Anima Grace, Wild Aether, Necrotic Miasma, and Void Haze.</text>
     <points>
-      <li><thing>TM_AetherReservoir</thing><text>Passive architecture (Conducting, Blocking, Filtering Walls, Grates, Ducts, and Reservoirs) shapes and buffers room mana without electricity.</text></li>
-      <li><thing>TM_AetherPump</thing><text>Powered Aether Engineering moves filtered essences via Selective Pumps, Conduits, Outlets, 72h Astrolabes, Crystallizers, and threshold-controlled Mana Crucibles.</text></li>
+      <li><thing>TM_AetherReservoir</thing><text>Passive architecture (Conducting, Blocking, Filtering Walls, Grates, Ducts, and Reservoirs) shapes and buffers room mana without electricity. Conduits sit hidden beneath floors (TerrainScatter).</text></li>
+      <li><thing>TM_AetherPump</thing><text>Selective Pumps, Conduits, Outlets, 72h Astrolabes, 5x-cost Crystallizers (500/600/700 units, 1 in-game day per crystal), Eco-mode Mana Crucibles, and fuel-driven Aether Traps pin and refine mana streams. Pomanasyrrium emits gentle Anima Aether capped at 115%.</text></li>
       <li><thing>TM_Apparel_AetherModularBelt</thing><text>Non-mages gain equalizers: Modular Aether Belts, non-lethal Necrotic/Void Aether Silence Grenades, Field Aether Suppressors, and Aether Arc Turrets.</text></li>
     </points>
     <tip>Press F7 on a map or F8 on the world globe to inspect live leyline flow and toggle Colorblind-Safe [CB] mode.</tip>
     <seeAlso>
+      <li>RWoM_Codex_MedievalAether</li>
+      <li>RWoM_Codex_NecroControl</li>
       <li>RWoM_Codex_ArcaneImplants</li>
       <li>RWoM_Codex_Stations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_MedievalAether</defName>
+    <label>Neolithic &amp; Medieval Aether (MO)</label>
+    <folder>RWoM_Codex_Crafting</folder>
+    <order>42</order>
+    <icon>TM_AetherFieldSuppressor_Medieval</icon>
+    <about>
+      <li>TM_AetherPump_Neolithic</li>
+      <li>TM_AetherPump_Medieval</li>
+      <li>TM_AetherConduit_Neolithic</li>
+      <li>TM_AetherConduit_Medieval</li>
+      <li>TM_AetherOutlet_Neolithic</li>
+      <li>TM_AetherOutlet_Medieval</li>
+      <li>TM_AetherAstrolabe_Neolithic</li>
+      <li>TM_AetherAstrolabe_Medieval</li>
+      <li>TM_AetherCrystallizer_Neolithic</li>
+      <li>TM_AetherCrystallizer_Medieval</li>
+      <li>TM_ManaCrucible_Neolithic</li>
+      <li>TM_ManaCrucible_Medieval</li>
+      <li>TM_AetherFieldSuppressor_Neolithic</li>
+      <li>TM_AetherFieldSuppressor_Medieval</li>
+    </about>
+    <text>When DankPyon's Medieval Overhaul is active, 14 zero-electricity Neolithic and Medieval Aether buildings unlock automatically with MO-balanced costs and research links (Engineering / Alchemy).</text>
+    <points>
+      <li><thing>TM_AetherPump_Medieval</thing><text>Move and filter ambient mana early via Stone Siphons, Steam Pumps, Stone Troughs, Copper Conduits, Rune/Copper Outlets, and the Aether Breeze scroll — zero electricity required.</text></li>
+      <li><thing>TM_AetherCrystallizer_Medieval</thing><text>Bone Observatories, Armillary Tables, Chilled Basins, Alembic Crystallizers (600/700 units, 1 day per crystal), Rune Hearths, and Furnace Crucibles bring full Aether gameplay to pre-industrial colonies.</text></li>
+      <li><thing>TM_AetherFieldSuppressor_Medieval</thing><text>The Bell Aether Dampener accepts up to 4 mana crystals after construction to scale suppression (Void 1.35x/+1.0r, Necrotic 1.15x/+0.5r, Pure 1.00x, Wild 0.85x/+0.5r, Anima 0.70x) with a tinted crystal crown.</text></li>
+    </points>
+    <tip>Without Medieval Overhaul, the 14 lower-tier defs stay registered for save compatibility but hidden from the Architect menu.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_AetherFlow</li>
+      <li>RWoM_Codex_Integrations</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_NecroControl</defName>
+    <label>Undead Control &amp; Necromantic Obelisk</label>
+    <folder>RWoM_Codex_Golems</folder>
+    <order>30</order>
+    <icon>TM_NecroControlObelisk</icon>
+    <about>
+      <li>TM_NecroControlObelisk</li>
+      <li>TM_ColonyHeart</li>
+      <li>TM_ManaCrystal_Necrotic</li>
+      <li>BookOfNecromancer</li>
+    </about>
+    <text>Raised undead are balanced by ambient Aether upkeep, a 50%/100% internal buffer, Biotech-style control slots, and monumental obelisks.</text>
+    <points>
+      <li><thing>BookOfNecromancer</thing><text>With Aether Flow on, undead draw ambient Aether into a hidden buffer from 50% back to 100%; only falling short below 50% drains the Necromancer's personal mana.</text></li>
+      <li><glyph>Attention</glyph><text>Base safe control limit is 5 slots (large monsters with body size 1.5+ occupy 2 slots). Every 5 slots over the limit multiplies personal mana upkeep: x2, x2.5, x3, x3.5, and so on.</text></li>
+      <li><thing>TM_NecroControlObelisk</thing><text>Requires Heart of the Colony (max 4 obelisks per Necromancer per map, within 8.9 tiles of a Heart). Fueled by 1 Necrotic Mana Crystal per 2 days (stores 5); each grants +5 safe slots (up to 25 total).</text></li>
+    </points>
+    <tip>Tune undead Aether consumption and personal mana vs. Aether ratio anytime in Mod Settings.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_AetherFlow</li>
+      <li>RWoM_Codex_ColonyAtlas</li>
+    </seeAlso>
+  </ICE.CodexCardDef>
+
+  <ICE.CodexCardDef>
+    <defName>RWoM_Codex_Integrations</defName>
+    <label>Mod Integrations &amp; UI Support</label>
+    <folder>RWoM_Codex_GettingStarted</folder>
+    <order>30</order>
+    <glyph>Star</glyph>
+    <text>RWoM Integrations bridges RimWorld of Magic with popular UI, book, overhaul, and wiki mods with zero hard dependencies.</text>
+    <points>
+      <li><glyph>Check</glyph><text>RimHUD: custom Mana, Stamina, Class, Undead Control, and Aether widgets plus a built-in "A RimWorld of Magic" preset.</text></li>
+      <li><glyph>Check</glyph><text>[LFS] UI Rethemed: 54 class TraitLookDefs, dedicated Magic Research Wheel, and 5 Colonist Card StatusLineDefs.</text></li>
+      <li><glyph>Check</glyph><text>Alpha Books: RWoM class and spell books spawn in Ruined Library quests. Medieval Overhaul: 14 zero-electricity Neolithic/Medieval Aether buildings.</text></li>
+      <li><glyph>Check</glyph><text>Wiki mods: full entries in ICE: Codex and external pages for Epicguru's In-game wiki (plus the built-in Grimoire Encyclopedia).</text></li>
+    </points>
+    <tip>Brightmage Light widgets display exact readable values, Light costs, and empowerment bonuses; Super Soldier specialty weapons show active compatibility bonuses. Calm prisoners and undrafted slaves hide ground class auras.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_Overview</li>
+      <li>RWoM_Codex_MedievalAether</li>
     </seeAlso>
   </ICE.CodexCardDef>
 
@@ -540,10 +625,14 @@
     </about>
     <text>The Colony Atlas is a shared passive development web (bottom Atlas tab) that permanently empowers every colonist in your settlement.</text>
     <points>
-      <li><thing>TM_TreeOfKnowledge</thing><text>Unlock via the Tree of Knowledge research project. Grows over ~30 days (like an oak) and yields resonant Wood of Knowledge when felled.</text></li>
+      <li><thing>TM_TreeOfKnowledge</thing><text>Unlock via the Tree of Knowledge research project. With Aether Flow enabled, growing more trees scales their mana appetite non-linearly — starving trees wither and die without dropping free wood. Adjustable in Mod Settings.</text></li>
       <li><thing>TM_KnowledgeWood</thing><text>Used at the Scribing Table to craft Notes of Development, and also serves as an arcane hardwood for furniture, sculptures, walls, and doors.</text></li>
-      <li><thing>TM_DevelopmentNotes</thing><text>Crafted from Wood of Knowledge and Raw Magicyte (single or x4 bulk) or earned from quests, then spent directly in the Atlas tab to unlock colony-wide bonuses.</text></li>
+      <li><thing>TM_DevelopmentNotes</thing><text>Crafted from Wood of Knowledge and Raw Magicyte (single or x4 bulk) or earned from vanilla quests (alongside Ancient Axiom Fragments), then spent directly in the Atlas tab to unlock colony-wide bonuses.</text></li>
     </points>
     <tip>Open the Atlas tab at the bottom of the screen to plan your route across economy, combat, arcane, and survival branches.</tip>
+    <seeAlso>
+      <li>RWoM_Codex_NecroControl</li>
+      <li>RWoM_Codex_AetherFlow</li>
+    </seeAlso>
   </ICE.CodexCardDef>
 </Defs>

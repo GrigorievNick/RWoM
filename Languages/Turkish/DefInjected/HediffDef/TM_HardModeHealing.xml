@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HealingFatigueHD.label>büyülü şifa yorgunluğu</TM_HealingFatigueHD.label>
+  <TM_HealingFatigueHD.description>Tekrarlanan büyülü iyileştirme bedeni artık manayla doyurdu. Yorgunluk geçene kadar sonraki doğrudan büyülü iyileştirmeler belirgin şekilde daha az etkilidir; normal tıp kısıtlama olmadan çalışır.</TM_HealingFatigueHD.description>
+  <TM_HealingFatigueHD.stages.0.label>zayıf</TM_HealingFatigueHD.stages.0.label>
+  <TM_HealingFatigueHD.stages.1.label>orta</TM_HealingFatigueHD.stages.1.label>
+  <TM_HealingFatigueHD.stages.2.label>aşırı doygunluk</TM_HealingFatigueHD.stages.2.label>
+</LanguageData>

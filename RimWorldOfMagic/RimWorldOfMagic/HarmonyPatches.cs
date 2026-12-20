@@ -357,7 +357,9 @@ namespace TorannMagic
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponVerbPatch)
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponAllVerbsPatch)
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponCastPatch)
-                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch))
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponLabelPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponInspectPatch))
                 {
                     deferredBetaPatchClasses.Add(patchClass);
                     skipped++;
@@ -8423,24 +8425,8 @@ namespace TorannMagic
         {
             public static void Postfix(ColonistBarColonistDrawer __instance, ref Rect rect, Pawn colonist)
             {
-                if (colonist.Dead) return;
-
-                var traitIconValue = ColonistBarColonistDrawerCache.GetOrCreate(
-                    colonist.thingIDNumber,
-                    colonist,
-                    ResolveColonistBarIconFunc,
-                    5);
-
-                // Skip rendering if there's nothing to render
-                if (traitIconValue == null) return;
-
-                // Otherwise render away!
-                float num = 20f * Find.ColonistBar.Scale * ModOptions.Settings.Instance.classIconSize;
-                Vector2 vector = new Vector2(rect.x + 1f, rect.yMin + 1f);
-                rect = new Rect(vector.x, vector.y, num, num);
-                GUI.DrawTexture(rect, traitIconValue.IconTexture);
-                TooltipHandler.TipRegion(rect, traitIconValue.IconType.Translate());
-                vector.x += num;
+                // Class icons are now drawn crisp and vanilla-styled left of the pawn name via ColonistBarClassIcons.
+                return;
             }
         }
 

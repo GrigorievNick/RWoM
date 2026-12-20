@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_Geomancer.label>varsayılan mermi</Projectile_Geomancer.label>
+  <Projectile_Encase.label>kapsamlı mermi</Projectile_Encase.label>
+  <Projectile_Encase_I.label>kapsamlı mermi</Projectile_Encase_I.label>
+  <Projectile_Encase_II.label>kapsamlı mermi</Projectile_Encase_II.label>
+  <Projectile_Encase_III.label>kapsamlı mermi</Projectile_Encase_III.label>
+  <Projectile_EarthernHammer.label>Toprak çekici</Projectile_EarthernHammer.label>
+  <Projectile_Sentinel.label>gözcü mermisi</Projectile_Sentinel.label>
+</LanguageData>

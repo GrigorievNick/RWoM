@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <RawMagicyte.stuffProps.stuffAdjective>Majisit</RawMagicyte.stuffProps.stuffAdjective>
+  <TM_ArcaneDuct.label>rünlü mana kanalı</TM_ArcaneDuct.label>
+  <TM_ArcaneDuct.description>Isı yalıtımını ve sızdırmazlığı bozmadan katı çelik duvarlardan veya derin kayalardan bile geçerek yoğun eter akışlarını en az dirençle ileten yeraltı Majisit rünlü kanalı.</TM_ArcaneDuct.description>
+  <TM_AetherGrate.label>eter filtre ızgarası</TM_AetherGrate.label>
+  <TM_AetherGrate.description>Oda sıcaklığını ve çatıyı korurken mana akışlarını içeri geçiren duvara gömme büyülü ızgara. Nekrotik Miazma, Vahşi Eter ve Hiçlik Sisini tutan, ancak saf mana ile Anima Lütfunu serbestçe geçiren değiştirilebilir bir kristal filtreye sahiptir.</TM_AetherGrate.description>
+  <TM_AetherPump.label>seçici mana pompası</TM_AetherPump.label>
+  <TM_AetherPump.description>İki hazneli seçici kompresör. Havadan hangi bileşenin çekileceğini (saf mana, tüm safsızlıklar veya Mana Potasının Vahşi Eter egzozu gibi belirli bir miazma) seçip boru hattı üzerinden tanklara, kristalleştiricilere veya çıkış kanallarına pompalamanızı sağlar.</TM_AetherPump.description>
+  <TM_AetherReservoir.label>mana tankı</TM_AetherReservoir.label>
+  <TM_AetherReservoir.description>Çelik çerçeveli yüksek basınçlı küresel gaz deposu. Boru hattından (veya odadan) saf mana ya da seçili safsızlık biriktirir ve kristalleştiricilere veya çıkış kanallarına iletir.</TM_AetherReservoir.description>
+  <TM_AetherAstrolabe.label>eter usturlabı</TM_AetherAstrolabe.label>
+  <TM_AetherAstrolabe.description>Basınç göstergeli cam kubbe altında mühendislik işi jiroskopik ley hattı barometresi. Dünya haritasında 72 saatlik mana akışı tahminini açar ve 24 ile 48 saatlik eter hava özetini gösterir.</TM_AetherAstrolabe.description>
+  <TM_AetherConductingWall.label>mana iletken duvar</TM_AetherConductingWall.label>
+  <TM_AetherConductingWall.description>Çift üfleme kasetli ve üst iletken baralı güçlendirilmiş duvar. Çatıyı ve oda sıcaklığını korur, düşmanlara karşı savunur, ancak mana akışlarını duvarın içinden serbestçe geçirir.</TM_AetherConductingWall.description>
+  <TM_AetherBlockingWall.label>mana engelleyici duvar</TM_AetherBlockingWall.label>
+  <TM_AetherBlockingWall.description>Topraklanmış bakır Faraday kafesli ağır duvar. Mana ve her türlü miazma hareketini tamamen engeller (%0 geçirgenlik) — Mana Potası atölyelerini ve sığınakları yalıtmak için idealdir.</TM_AetherBlockingWall.description>
+  <TM_AetherFilteringWall.label>mana filtre duvarı</TM_AetherFilteringWall.label>
+  <TM_AetherFilteringWall.description>Mandallı katı karbon-Majisit petek zarlı duvar. Normal saf manayı üs içine serbestçe geçirir, ancak tüm safsızlıkları ve miazmaları %100 tutar.</TM_AetherFilteringWall.description>
+  <TM_AetherConduit.label>pompa boru hattı</TM_AetherConduit.label>
+  <TM_AetherConduit.description>Standart koloni kabloları tarzında sızdırmaz boru hattı. Duvarların, kapıların ve zeminlerin altından serbestçe döşenerek seçici pompanın bastığı manayı veya miazmayı tanklara, kristalleştiricilere ve çıkış kanallarına taşır.</TM_AetherConduit.description>
+  <TM_AetherOutlet.label>pompa çıkış kanalı</TM_AetherOutlet.label>
+  <TM_AetherOutlet.description>Manuel kesme çarklı yarıklı difüzör direği. Boru hattından gelen manayı veya pompalanan miazmaları havaya bırakır — tapınaklara mana basmanızı veya kirli Mana Potası egzozunu üssün dışına yönlendirmenizi sağlar.</TM_AetherOutlet.description>
+  <TM_AetherCrystallizer.label>mana ve miazma kristalleştiricisi</TM_AetherCrystallizer.label>
+  <TM_AetherCrystallizer.description>Pompa boru hattına bağlanan kriyojenik yoğunlaştırma tankı. Karakter müdahalesi olmadan 500 birim pompalanan saf manayı veya miazmayı otomatik olarak katı mana kristallerine ve safsız kristallere yoğunlaştırır.</TM_AetherCrystallizer.description>
+  <TM_ManaCrucible.label>Mana Potası</TM_ManaCrucible.label>
+  <TM_ManaCrucible.description>Kompakt atölye hızlandırıcı sütun: günde 1 saf mana kristali yakar ve 6 hücre yarıçapındaki tüm üretim binalarına +%300 çalışma hızı sağlar (birikmez). Saf kristal yakarken havaya kirli Vahşi Eter salar — atölyeyi Engelleyici duvarlarla yalıtın ve egzozu Seçici pompa ile tahliye edin! Ayrıca 4 safsız kristali destekler: Anima (+%180 ve +6 moral), Vahşi Eter (+%400 hız aşırtma), Nekro-miazma (+%350 ve ölümsüz onarımı), Hiçlik (+%300 ve çember/golem güçlendirmesi).</TM_ManaCrucible.description>
+  <TM_ManaCrystal_Pure.label>saf mana kristali</TM_ManaCrystal_Pure.label>
+  <TM_ManaCrystal_Pure.description>Kristalleştiriciden çıkan yoğunlaştırılmış saf mananın fasetli yarı saydam külçeleri. Mana Potasının ana yakıtıdır (1 kristal başına 24 saat +%300 üretim hızı); ayrıca takılı büyülü implantlara doğrudan uygulanarak kalitelerini 7 gün artırır (+%15 uzuv verimliliği ve +%25 implant bonusları).</TM_ManaCrystal_Pure.description>
+  <TM_ManaCrystal_Necrotic.label>Nekrotik Miazma kristali</TM_ManaCrystal_Necrotic.label>
+  <TM_ManaCrystal_Necrotic.description>Yoğunlaştırılmış Nekrotik Miazmanın koyu zümrüt külçeleri. Mana Potasını nekro modda besler (+%350 hız ve ölümsüz onarımı), nekro-miazma havan mermilerinde kullanılır veya Anima kristaliyle 2 saf mana kristaline nötrleştirilir.</TM_ManaCrystal_Necrotic.description>
+  <TM_ManaCrystal_Wild.label>Vahşi Eter kristali</TM_ManaCrystal_Wild.label>
+  <TM_ManaCrystal_Wild.description>Eter fırtınalarından veya Mana Potası egzozundan çıkan kıvılcımlı mor külçeler. Potaya 12 saatlik aşırı hız aşırtma (+%400) verir, Vahşi Eter EMP mermilerini doldurur veya saf mana kristallerine damıtılır.</TM_ManaCrystal_Wild.description>
+  <TM_ManaCrystal_Anima.label>Anima Lütfu kristali</TM_ManaCrystal_Anima.label>
+  <TM_ManaCrystal_Anima.description>Anima akışlarının sıcak turkuaz-altın külçeleri. Mana Potasını huzur modunda besler (+%180 hız, +6 moral ve hızlandırılmış iyileşme), arındırma mermilerini doldurur veya nekro kristallerini saf manaya nötrleştirir.</TM_ManaCrystal_Anima.description>
+  <TM_ManaCrystal_Void.label>Hiçlik Sisi kristali</TM_ManaCrystal_Void.label>
+  <TM_ManaCrystal_Void.description>Yoğunlaştırılmış Hiçlik Sisinin ağır kızıl külçeleri. Tezgâhlara +%300 hız ve yakındaki büyü çemberlerine, kondansatörlere ve golem istasyonlarına +%35 verimlilik sağlar, Hiçlik dehşet mermilerini doldurur veya Vahşi Eter kristallerini söndürür.</TM_ManaCrystal_Void.description>
+  <TM_Shell_NecroticMiasma.label>nekro-miazma mermisi</TM_Shell_NecroticMiasma.label>
+  <TM_Shell_NecroticMiasma.description>Ezilmiş Nekrotik Miazma kristalli havan mermisi. Patladığında canlı düşmanları üşümeyle felç eden ve müttefik ölümsüzleri iyileştiren yoğun bir ölüm bulutu oluşturur.</TM_Shell_NecroticMiasma.description>
+  <TM_Bullet_Shell_NecroticMiasma.label>nekro-miazma mermisi</TM_Bullet_Shell_NecroticMiasma.label>
+  <TM_Shell_WildSurge.label>Vahşi Eter fırtına EMP mermisi</TM_Shell_WildSurge.label>
+  <TM_Shell_WildSurge.description>Kararsız Vahşi Eter kristalli havan mermisi. Güçlü bir EMP boşalımı yaratır (mekanoidleri, taretleri ve kalkanları sersemletir) ve bölgeyi eter aşırı yüklenme bulutuyla kaplar.</TM_Shell_WildSurge.description>
+  <TM_Bullet_Shell_WildSurge.label>Vahşi Eter fırtına EMP mermisi</TM_Bullet_Shell_WildSurge.label>
+  <TM_Shell_AnimaGrace.label>Anima arındırma mermisi</TM_Shell_AnimaGrace.label>
+  <TM_Shell_AnimaGrace.description>Anima Lütfu kristalli havan mermisi. İsabet bölgesindeki düşman miazmaları yakıp temizler, canlı müttefiklerin yaralarını hafifçe iyileştirir ve ölümsüzleri yakar.</TM_Shell_AnimaGrace.description>
+  <TM_Bullet_Shell_AnimaGrace.label>Anima arındırma mermisi</TM_Bullet_Shell_AnimaGrace.label>
+  <TM_Shell_VoidHaze.label>Hiçlik dehşet mermisi</TM_Shell_VoidHaze.label>
+  <TM_Shell_VoidHaze.description>Kızıl Hiçlik kristalli havan mermisi. Hedefi düşman büyücülerin manasını yakan ve akıl sağlığını sarsan bunaltıcı bir dehşet bulutuyla kaplar.</TM_Shell_VoidHaze.description>
+  <TM_Bullet_Shell_VoidHaze.label>Hiçlik dehşet mermisi</TM_Bullet_Shell_VoidHaze.label>
+  <TM_Weapon_GrenadeNecroMute.label>nekro eter suskunluğu bombası</TM_Weapon_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeNecroMute.description>Sıkıştırılmış Nekrotik Miazma kristalleriyle doldurulmuş, EMP tipi ölümcül olmayan büyü karşıtı el bombaları. Patlama fiziksel sağlık hasarı vermez, ancak alanı Nekrotik Miazma ile kaplar, %28 mana yakar, büyü hazırlığını bozar ve büyücülere 12 saniye eter suskunluğu uygular.</TM_Weapon_GrenadeNecroMute.description>
+  <TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>nekro suskunluk bombası fırlat</TM_Weapon_GrenadeNecroMute.verbs.throw_necrotic_silence_grenade.label>
+  <TM_Proj_GrenadeNecroMute.label>nekro eter suskunluğu bombası</TM_Proj_GrenadeNecroMute.label>
+  <TM_Weapon_GrenadeVoidMute.label>hiçlik eter suskunluğu bombası</TM_Weapon_GrenadeVoidMute.label>
+  <TM_Weapon_GrenadeVoidMute.description>Hiçlik Sisi kristalleriyle doldurulmuş, EMP tipi ölümcül olmayan büyü karşıtı el bombaları. Patlama fiziksel yara açmaz; etki alanındaki manayı anında %0 vakuma çökertir, %40 mana yakar, büyüleri keser ve büyücülere 14 saniye eter suskunluğu uygular — aynı anda krater içindeki sıradan askerlere «Büyü karşıtı berraklık» bahşeder.</TM_Weapon_GrenadeVoidMute.description>
+  <TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>hiçlik suskunluk bombası fırlat</TM_Weapon_GrenadeVoidMute.verbs.throw_void_silence_grenade.label>
+  <TM_Proj_GrenadeVoidMute.label>hiçlik eter suskunluğu bombası</TM_Proj_GrenadeVoidMute.label>
+  <TM_Apparel_AetherModularBelt.label>kemer eter deşarj cihazı</TM_Apparel_AetherModularBelt.label>
+  <TM_Apparel_AetherModularBelt.description>Büyü yeteneği ve savaş sınıfı olmayan sıradan savaşçılar için özel olarak tasarlanmış kemer kristal kondansatörü. 5 mana kristali türünden herhangi birini kabul eder:
+• Saf kristal: içeriden ateş etmeye izin veren ve mana akışlarında daha hızlı şarj olan 110 birimlik enerji kalkanı.
+• Vahşi Eter: -%35 yeniden doldurma ve nişan alma; isabetler ark çarpar ve yoğun mana/miazma ceplerini patlatır.
+• Nekrotik / Hiçlik (Engizisyoncu): mermiler ve darbeler mana yakar ve 4 sn eter suskunluğu uygular.
+• Anima Lütfu: acıyı, miazmaları ve kanamaları bastıran muharebe biyo-yenileyicisi.</TM_Apparel_AetherModularBelt.description>
+  <TM_AetherFieldSuppressor.label>saha eter bastırıcısı</TM_AetherFieldSuppressor.label>
+  <TM_AetherFieldSuppressor.description>6.9 hücre yarıçapındaki manayı derin vakuma kadar sürekli emen taktik büyü karşıtı pilon. Kubbe altındaki düşman büyücüler eter açlığı çeker ve ağır büyüler yapamaz; sıradan nişancılar «Büyü karşıtı berraklık» (+isabet, +hız, -%40 büyü hasarı) kazanır ve toplanan eter anında bağlı boru hattına pompalanabilir.</TM_AetherFieldSuppressor.description>
+  <TM_AetherArcTurret.label>eter ışın tareti</TM_AetherArcTurret.label>
+  <TM_AetherArcTurret.description>Namlu değişimi için çelik gerektirmeyen ve doğrudan bağlı boru hattı ile tanklardan (veya havadan yavaşça çekerek) sıkıştırılmış eter ateşleyen otomatik taret. Verilen bileşene göre ışının muharebe etkisini değiştirir: Saf mana — zırh delici mızraklar, Vahşi Eter — zincirleme EMP arkları, Nekrotik/Hiçlik — eter suskunluğu ve mana yakma, Anima Lütfu — ölümsüz yakma ve miazma temizleme.</TM_AetherArcTurret.description>
+  <TM_Gun_AetherArcTurret.label>eter ark yayıcı</TM_Gun_AetherArcTurret.label>
+  <TM_Gun_AetherArcTurret.description>Eter ışın taretinin çift raylı prizmatik yayıcısı.</TM_Gun_AetherArcTurret.description>
+  <TM_Bullet_AetherArcTurret.label>eter darbesi</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>mana iletken kapı</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Majisit havalandırma panjurları ve üst iletken barası bulunan güçlendirilmiş sürgülü kapı. Çatıyı ve oda sıcaklığını korur, hava koşullarından ve düşmanlardan savunur, ancak kapalıyken bile mana akışlarını serbestçe geçirir.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>mana engelleyici kapı</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Topraklanmış bakır Faraday ağı ve bronz contalı ağır yalıtımlı kapı. Kapalıyken mana ve her türlü miazma hareketini %100 engeller (%0 geçirgenlik); Mana Potası atölyeleri ve sığınakların girişleri için Engelleyici duvarları tamamlar.</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>mana filtre kapısı</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Mandallı çıkarılabilir karbon-Majisit petek kasetli hava kilidi kapısı. Saf manayı üs içine serbestçe geçirir, ancak çözünmüş tüm safsızlıkları ve miazmaları %100 tutar.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>kristal vahşi mana çiçeği</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Yerel eter yoğunluğu %200’ü aştığında herhangi bir yüzeyde (taş, toprak, zemin veya gemi güvertesi) yetişen doğal kristal lotus kümesi. Vahşi Eter çekirdeğinin etrafındaki dış yapraklarda safsızlıkları bağlayarak muazzam miktarda mana (300 birime kadar) depolar. Arka plan %50’nin altına düştüğünde alanı dengelemek için ters sırayla çözünür: önce hoş olmayan dış safsızlık kabuğu, en sonunda vahşi çekirdek buharlaşır. Yaklaşık %45 yük kaybıyla elle toplanabilir.</TM_WildManaBloom.description>
+  <TM_AetherWeathervane.label>eter rüzgâr gülü-pusulası</TM_AetherWeathervane.label>
+  <TM_AetherWeathervane.description>Mana akışlarına ayarlı serbestçe dönen kristal pusulalı oymalı rün kaidesi. Elektrik gerektirmez. Kristal, eter akıntısının vektörüne doğru yumuşakça döner, çözünmüş safsızlıklara göre renk ve parıltı nabzını değiştirir (mavi — saf mana, zümrüt — Anima, mor — Vahşi Eter, açık yeşil — Nekro-miazma, kızıl — Hiçlik) ve yerleşim hücresindeki 12 saatlik barometrik basınç eğilimini gösterir.</TM_AetherWeathervane.description>
+  <TM_AetherDraftBrazier.label>yönlü eter mangalı</TM_AetherDraftBrazier.label>
+  <TM_AetherDraftBrazier.description>Kavisli rüzgâr saptırıcı muhafazalı dövme üç ayaklı mangal. Ham Majisit veya Bilgi Odunu ile doldurulur ve elektrik gerektirmez. Yeraltı koridorlarını aydınlatıp hafifçe ısıtır, +4.0%/sn saf eter (%115’e kadar) yayar ve dağ tünelleri boyunca ile mana iletken kapılardan geçerek 5 hücre yönlü hava akımı iter.</TM_AetherDraftBrazier.description>
+  <TM_GeomanticLeyTap.label>«Dağın Kalbi» kuyusu</TM_GeomanticLeyTap.label>
+  <TM_GeomanticLeyTap.description>Kalın dağ çatısı altındaki (veya yeraltı katlarındaki) jeomantik yarığı açığa çıkaran basamaklı taş kuyu. Elektrik veya yakıt gerektirmez. Yeraltından sürekli +%18/sn saf toprak eterini %135 dengeye kadar yükseltir ve mağara üslerinin durgunlaşmaması için yumuşak dairesel dolaşım yaratır. Başka bir benzer kuyudan en az 16 hücre uzağa yerleştirilir.</TM_GeomanticLeyTap.description>
+  <TM_AetherWindmill.label>eter atlıkarınca değirmeni</TM_AetherWindmill.label>
+  <TM_AetherWindmill.description>Bir Majisit mili etrafında dört kavisli mana kumaşı yelken-kepçesi bulunan ortaçağ dikey eter rotoru. Elektrik gerektirmez: vadi rüzgârlarından, yönlü eter mangallarından, «Eter Esintisi» büyüsünden veya «Dağın Kalbi» dalgalarından gelen eter akıntısını yakalar. Dönerken 4.9 hücre yarıçapındaki zanaat tezgâhlarını +%35’e kadar hızlandırır ve akış ivmesini ileri taşır.</TM_AetherWindmill.description>
+  <TM_AetherBreezeNode.label>eter esintisi düğümü</TM_AetherBreezeNode.label>
+  <TM_AetherBreezeNode.description>İçinde süzülen eter rüzgârı girdabı bulunan çağrılmış taş-bronz rün halkası. Büyücü tarafından sürdürüldüğü sürece mana akışlarını seçilen yönde 6 hücre sürer ve tükenmiş hava ceplerini dengeler.</TM_AetherBreezeNode.description>
+  <Projectile_AetherBreeze.label>eter esintisi düğümü çağrısı</Projectile_AetherBreeze.label>
+  <SpellOf_AetherBreeze.label>Büyücü büyüsü: Eter Esintisi</SpellOf_AetherBreeze.label>
+  <SpellOf_AetherBreeze.description>Herhangi bir büyücüye, elektrik olmadan koridorlar, dağ tünelleri ve ortaçağ atölyeleri boyunca mana akışlarını iten sürdürülebilir «Eter Esintisi» düğümünü çağırmayı öğretir.</SpellOf_AetherBreeze.description>
+</LanguageData>

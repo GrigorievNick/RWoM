@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Demon.label>iblis</TM_Demon.label>
+  <TM_Demon.lifeStages.0.label>iblis</TM_Demon.lifeStages.0.label>
+  <TM_Demon.lifeStages.0.labelPlural>iblisler</TM_Demon.lifeStages.0.labelPlural>
+  <TM_LesserDemon.label>küçük iblis</TM_LesserDemon.label>
+  <TM_LesserDemon.lifeStages.0.label>iblis</TM_LesserDemon.lifeStages.0.label>
+  <TM_LesserDemon.lifeStages.0.labelPlural>iblisler</TM_LesserDemon.lifeStages.0.labelPlural>
+</LanguageData>

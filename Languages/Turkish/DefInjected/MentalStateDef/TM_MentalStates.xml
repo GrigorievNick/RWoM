@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Berserk.label>Vahşi öfke</TM_Berserk.label>
+  <TM_Berserk.recoveryMessage>{0} adlı kişinin vahşi öfkesi sona erdi.</TM_Berserk.recoveryMessage>
+  <TM_Berserk.baseInspectLine>Ruhsal durum: Vahşi öfke</TM_Berserk.baseInspectLine>
+  <TM_PanicFlee.label>panik içinde kaçış</TM_PanicFlee.label>
+  <TM_PanicFlee.baseInspectLine>Ruhsal durum: panik içinde kaçış</TM_PanicFlee.baseInspectLine>
+  <TM_WanderPsychotic.label>psikotik dolaşma</TM_WanderPsychotic.label>
+  <TM_WanderPsychotic.recoveryMessage>{0} artık psikotik durumda dolaşmıyor.</TM_WanderPsychotic.recoveryMessage>
+  <TM_WanderPsychotic.baseInspectLine>Ruhsal durum: psikotik dolaşma</TM_WanderPsychotic.baseInspectLine>
+  <TM_WanderSad.label>kederli dolaşma</TM_WanderSad.label>
+  <TM_WanderSad.recoveryMessage>{0} artık keder içinde dolaşmıyor.</TM_WanderSad.recoveryMessage>
+  <TM_WanderSad.baseInspectLine>Ruhsal durum: kederli dolaşma</TM_WanderSad.baseInspectLine>
+  <TM_WanderConfused.label>şaşkın dolaşma</TM_WanderConfused.label>
+  <TM_WanderConfused.recoveryMessage>{0} artık şaşkın değil.</TM_WanderConfused.recoveryMessage>
+  <TM_WanderConfused.baseInspectLine>Ruhsal durum: şaşkın dolaşma</TM_WanderConfused.baseInspectLine>
+</LanguageData>

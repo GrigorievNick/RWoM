@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Soothe start-->
+	<TM_Soothe.label>Yatıştırıcı Esinti</TM_Soothe.label>
+	<TM_Soothe.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Soothe.description>
+	<TM_Soothe_I.label>Yatıştırıcı Esinti</TM_Soothe_I.label>
+	<TM_Soothe_I.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Soothe_I.description>
+	<TM_Soothe_II.label>Yatıştırıcı Esinti</TM_Soothe_II.label>
+	<TM_Soothe_II.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Soothe_II.description>
+	<TM_Soothe_III.label>Yatıştırıcı Esinti</TM_Soothe_III.label>
+	<TM_Soothe_III.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_Soothe_III.description>
+	<!-- FrostRay-->
+	<TM_FrostRay.label>Ayaz Işını</TM_FrostRay.label>
+	<TM_FrostRay.description>Hedeflere hasar veren ve onları donduran, hızla yayılan aşırı soğutulmuş parçacık ışını.
+
+Hazırlık: 12sn
+Menzil: 28
+Vuruş: 1</TM_FrostRay.description>
+	<TM_FrostRay_I.label>Ayaz Işını</TM_FrostRay_I.label>
+	<TM_FrostRay_I.description>Hedeflere hasar veren ve onları donduran, hızla yayılan aşırı soğutulmuş parçacık ışını.
+
+Hazırlık: 10sn
+Menzil: 30
+Vuruş: 1</TM_FrostRay_I.description>
+	<TM_FrostRay_II.label>Ayaz Işını</TM_FrostRay_II.label>
+	<TM_FrostRay_II.description>Hedeflere hasar veren ve onları donduran, hızla yayılan aşırı soğutulmuş parçacık ışını.
+
+Hazırlık: 8sn
+Menzil: 32
+Vuruş: 2</TM_FrostRay_II.description>
+	<TM_FrostRay_III.label>Ayaz Işını</TM_FrostRay_III.label>
+	<TM_FrostRay_III.description>Hedeflere hasar veren ve onları donduran, hızla yayılan aşırı soğutulmuş parçacık ışını.
+
+Hazırlık: 8sn
+Menzil: 34
+Vuruş: 3</TM_FrostRay_III.description>
+	<!-- Snowball-->
+	<TM_Snowball.label>Kar Topu</TM_Snowball.label>
+	<TM_Snowball.description>Çarptığında geniş bir alana hasar veren ve donduran devasa bir buz ve kar küresi fırlatın.</TM_Snowball.description>
+	<!-- Icebolt-->
+	<TM_Icebolt.label>Buz Oku</TM_Icebolt.label>
+	<TM_Icebolt.description>Çarptığında cam gibi parçalara ayrılmak üzere özel olarak oluşturulmuş, hasara ve şiddetli kanamaya neden olan bir buz yükü fırlatır.</TM_Icebolt.description>
+	<!-- Rainmaker Start-->
+	<TM_Rainmaker.label>Yağmur Getiren</TM_Rainmaker.label>
+	<TM_Rainmaker.description>Yağmur yağdırmak için atmosferdeki koşulları değiştirir. Zaten yağmur yağıyorsa, bu yetenek yağmuru durdurur.</TM_Rainmaker.description>
+	<!-- Blizzard-->
+	<TM_Blizzard.label>Kar Fırtınası</TM_Blizzard.label>
+	<TM_Blizzard.description>Düşmanlarınızı buza gömmek için ölümcül bir kar fırtınası çağırır.</TM_Blizzard.description>
+</LanguageData>

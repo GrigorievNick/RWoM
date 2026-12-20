@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Aspect_AzulaBlueFlame.label>Azula’nın Mavi Alevi</TM_Aspect_AzulaBlueFlame.label>
+  <TM_Aspect_AzulaBlueFlame.description>Büyüler ve büyü çemberlerinin spektrumunu zengin kobalt-safir bir aleve dönüştürür.</TM_Aspect_AzulaBlueFlame.description>
+  <TM_Aspect_NecroGhostfire.label>Hayalet Nekro-ateş</TM_Aspect_NecroGhostfire.label>
+  <TM_Aspect_NecroGhostfire.description>Büyüleri, mühürleri ve avatar siluetini öte dünyadan solgun zümrüt bir parıltıya boyar.</TM_Aspect_NecroGhostfire.description>
+  <TM_Aspect_CrimsonLightning.label>Kanlı Yıldırım</TM_Aspect_CrimsonLightning.label>
+  <TM_Aspect_CrimsonLightning.description>Rün çemberlerini, mermileri ve darbe parlamalarını öfkeli kızıl-al elektrik boşalımlarıyla deler.</TM_Aspect_CrimsonLightning.description>
+  <TM_Aspect_GoldenFrost.label>Altın Buz</TM_Aspect_GoldenFrost.label>
+  <TM_Aspect_GoldenFrost.description>Kristalleri ve büyülü mühürleri parlayan güneş-kehribar rengi bir kırağıya kırar.</TM_Aspect_GoldenFrost.description>
+  <TM_Aspect_StarlightArcane.label>Yıldız Arkana</TM_Aspect_StarlightArcane.label>
+  <TM_Aspect_StarlightArcane.description>Büyü örgülerini ve mermi izlerini derin mor-yıldızlı bir ışıltıyla sarar.</TM_Aspect_StarlightArcane.description>
+  <TM_Aspect_EmeraldStorm.label>Zümrüt Fırtına</TM_Aspect_EmeraldStorm.label>
+  <TM_Aspect_EmeraldStorm.description>Mana akışlarını ve koruyucu çemberleri rüzgârın saf yeşim-turkuaz parıltısıyla doldurur.</TM_Aspect_EmeraldStorm.description>
+</LanguageData>

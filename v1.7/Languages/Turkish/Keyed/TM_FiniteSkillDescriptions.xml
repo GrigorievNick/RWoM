@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_FiniteName_TM_AlterStorm>Fırtınayı Değiştir</TM_FiniteName_TM_AlterStorm>
+  <TM_Finite_TM_AlterStorm_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_AlterStorm_A>
+  <TM_Finite_TM_AlterStorm_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_AlterStorm_B>
+  <TM_FiniteName_TM_ArcaneBarrier>Arkana Bariyeri</TM_FiniteName_TM_ArcaneBarrier>
+  <TM_Finite_TM_ArcaneBarrier_A>Bariyer segmenti başına can puanı +%5 / +%10 / +%15</TM_Finite_TM_ArcaneBarrier_A>
+  <TM_Finite_TM_ArcaneBarrier_B>Bariyerin sönümlenme süresi +%5 / +%10 / +%15</TM_Finite_TM_ArcaneBarrier_B>
+  <TM_FiniteName_TM_AwarenessBrand>Damga: Farkındalık</TM_FiniteName_TM_AwarenessBrand>
+  <TM_Finite_TM_AwarenessBrand_A>Damgadan gelen pozitif kapasite bonusları +%3 / +%6 / +%9</TM_Finite_TM_AwarenessBrand_A>
+  <TM_Finite_TM_AwarenessBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_AwarenessBrand_B>
+  <TM_FiniteName_TM_BlankMind>Boş Zihin</TM_FiniteName_TM_BlankMind>
+  <TM_Finite_TM_BlankMind_A>Dost hedeflerde kafa karışıklığı süresi −%5 / −%10 / −%15</TM_Finite_TM_BlankMind_A>
+  <TM_Finite_TM_BlankMind_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_BlankMind_B>
+  <TM_FiniteName_TM_Blur>Bulanıklık</TM_FiniteName_TM_Blur>
+  <TM_Finite_TM_Blur_A>Kaçınma bonusu +1 / +2 / +3 yüzde puanı</TM_Finite_TM_Blur_A>
+  <TM_Finite_TM_Blur_B>Bu etkinin ayırdığı mana −%5 / −%10 / −%15</TM_Finite_TM_Blur_B>
+  <TM_FiniteName_TM_BreachingCharge>Gedik Açma Patlayıcısı</TM_FiniteName_TM_BreachingCharge>
+  <TM_Finite_TM_BreachingCharge_A>Yıkılabilir binalara verilen hasar +%5 / +%10 / +%15</TM_Finite_TM_BreachingCharge_A>
+  <TM_Finite_TM_BreachingCharge_B>Yerleştirme menzili +0,5 / +1 / +1,5 kare</TM_Finite_TM_BreachingCharge_B>
+  <TM_FiniteName_TM_BriarPatch>Dikenli Çalılık</TM_FiniteName_TM_BriarPatch>
+  <TM_Finite_TM_BriarPatch_A>Diken hasarı +%3 / +%6 / +%9</TM_Finite_TM_BriarPatch_A>
+  <TM_Finite_TM_BriarPatch_B>Etkilenen ek uygun kare sayısı +1 / +2 / +3 kare</TM_Finite_TM_BriarPatch_B>
+  <TM_FiniteName_TM_Buckshot>Saçma</TM_FiniteName_TM_Buckshot>
+  <TM_Finite_TM_Buckshot_A>Saçma başına hasar +%3 / +%6 / +%9</TM_Finite_TM_Buckshot_A>
+  <TM_Finite_TM_Buckshot_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Buckshot_B>
+  <TM_FiniteName_TM_BurningFury>Yanan Öfke</TM_FiniteName_TM_BurningFury>
+  <TM_Finite_TM_BurningFury_A>Düşmanlara düzenli ateş hasarı +%3 / +%6 / +%9</TM_Finite_TM_BurningFury_A>
+  <TM_FiniteName_TM_CauterizeWound>Yaraları Dağla</TM_FiniteName_TM_CauterizeWound>
+  <TM_Finite_TM_CauterizeWound_A>Dağlamanın verdiği yanık hasarı −%5 / −%10 / −%15</TM_Finite_TM_CauterizeWound_A>
+  <TM_Finite_TM_CauterizeWound_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_CauterizeWound_B>
+  <TM_FiniteName_TM_ChargeBattery>Aküyü Şarj Et</TM_FiniteName_TM_ChargeBattery>
+  <TM_Finite_TM_ChargeBattery_A>Aküye iletilen enerji +%5 / +%10 / +%15</TM_Finite_TM_ChargeBattery_A>
+  <TM_Finite_TM_ChargeBattery_B>Menzil +1 / +2 / +3 kare</TM_Finite_TM_ChargeBattery_B>
+  <TM_FiniteName_TM_DirtDevil>Toz Şeytanı</TM_FiniteName_TM_DirtDevil>
+  <TM_Finite_TM_DirtDevil_A>Temizlik hortumu hareket hızı +%5 / +%10 / +%15</TM_Finite_TM_DirtDevil_A>
+  <TM_Finite_TM_DirtDevil_B>Etki süresi +%5 / +%10 / +%15</TM_Finite_TM_DirtDevil_B>
+  <TM_FiniteName_TM_DryGround>Zemini Kurut</TM_FiniteName_TM_DryGround>
+  <TM_Finite_TM_DryGround_A>Etkilenen ek uygun kare sayısı +1 / +2 / +3 kare</TM_Finite_TM_DryGround_A>
+  <TM_Finite_TM_DryGround_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_DryGround_B>
+  <TM_FiniteName_TM_EMP>EMP</TM_FiniteName_TM_EMP>
+  <TM_Finite_TM_EMP_A>EMP hasarı +%3 / +%6 / +%9</TM_Finite_TM_EMP_A>
+  <TM_Finite_TM_EMP_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_EMP_B>
+  <TM_FiniteName_TM_EmotionBrand>Damga: Duygu</TM_FiniteName_TM_EmotionBrand>
+  <TM_Finite_TM_EmotionBrand_A>Damgadan gelen ruh hali bonusu +%3 / +%6 / +%9</TM_Finite_TM_EmotionBrand_A>
+  <TM_Finite_TM_EmotionBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_EmotionBrand_B>
+  <TM_FiniteName_TM_EnchantedAura>Efsunlu Aura</TM_FiniteName_TM_EnchantedAura>
+  <TM_Finite_TM_EnchantedAura_A>Sosyal etki, ticaret ve müzakere bonusları +%3 / +%6 / +%9</TM_Finite_TM_EnchantedAura_A>
+  <TM_Finite_TM_EnchantedAura_B>Bu etkinin ayırdığı mana −%5 / −%10 / −%15</TM_Finite_TM_EnchantedAura_B>
+  <TM_FiniteName_TM_FadeEmotions>Duyguyu Soldur</TM_FiniteName_TM_FadeEmotions>
+  <TM_Finite_TM_FadeEmotions_A>Kaldırılan anı başına harcanan ruh hali 29 / 28 / 27</TM_Finite_TM_FadeEmotions_A>
+  <TM_Finite_TM_FadeEmotions_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_FadeEmotions_B>
+  <TM_FiniteName_TM_FertileLands>Bereketli Topraklar</TM_FiniteName_TM_FertileLands>
+  <TM_Finite_TM_FertileLands_A>Etkilenen ek uygun kare sayısı +1 / +2 / +3 kare</TM_Finite_TM_FertileLands_A>
+  <TM_Finite_TM_FertileLands_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_FertileLands_B>
+  <TM_FiniteName_TM_FightersFocus>Savaşçı Odağı</TM_FiniteName_TM_FightersFocus>
+  <TM_Finite_TM_FightersFocus_A>Acı şoku eşiği bonusu +1 / +2 / +3 yüzde puanı</TM_Finite_TM_FightersFocus_A>
+  <TM_Finite_TM_FightersFocus_B>Bu etkinin ayırdığı Dayanıklılık −%5 / −%10 / −%15</TM_Finite_TM_FightersFocus_B>
+  <TM_FiniteName_TM_FitnessBrand>Damga: Zindelik</TM_FiniteName_TM_FitnessBrand>
+  <TM_Finite_TM_FitnessBrand_A>Damgadan gelen pozitif kapasite bonusları +%3 / +%6 / +%9</TM_Finite_TM_FitnessBrand_A>
+  <TM_Finite_TM_FitnessBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_FitnessBrand_B>
+  <TM_FiniteName_TM_Flight>Uçuş</TM_FiniteName_TM_Flight>
+  <TM_Finite_TM_Flight_A>Menzil +1 / +2 / +3 kare</TM_Finite_TM_Flight_A>
+  <TM_Finite_TM_Flight_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_Flight_B>
+  <TM_FiniteName_TM_GearRepair>Teçhizat Onarımı</TM_FiniteName_TM_GearRepair>
+  <TM_Finite_TM_GearRepair_A>Aralık başına onarılan dayanıklılık +%5 / +%10 / +%15</TM_Finite_TM_GearRepair_A>
+  <TM_Finite_TM_GearRepair_B>Bu etkinin ayırdığı Dayanıklılık −%5 / −%10 / −%15</TM_Finite_TM_GearRepair_B>
+  <TM_FiniteName_TM_HeatShield>Isı Kalkanı</TM_FiniteName_TM_HeatShield>
+  <TM_Finite_TM_HeatShield_A>Koruma süresi +%5 / +%10 / +%15</TM_Finite_TM_HeatShield_A>
+  <TM_Finite_TM_HeatShield_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_HeatShield_B>
+  <TM_FiniteName_TM_HeavyBlow>Ağır Darbe</TM_FiniteName_TM_HeavyBlow>
+  <TM_Finite_TM_HeavyBlow_A>Yakın dövüş hasar bonusu +1 / +2 / +3 yüzde puanı</TM_Finite_TM_HeavyBlow_A>
+  <TM_Finite_TM_HeavyBlow_B>Bu etkinin ayırdığı Dayanıklılık −%5 / −%10 / −%15</TM_Finite_TM_HeavyBlow_B>
+  <TM_FiniteName_TM_HerbalBliss>Mutluluk</TM_FiniteName_TM_HerbalBliss>
+  <TM_Finite_TM_HerbalBliss_A>Bitkisel etki süresi +%5 / +%10 / +%15</TM_Finite_TM_HerbalBliss_A>
+  <TM_Finite_TM_HerbalBliss_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_HerbalBliss_B>
+  <TM_FiniteName_TM_HerbalClarity>Berraklık</TM_FiniteName_TM_HerbalClarity>
+  <TM_Finite_TM_HerbalClarity_A>Bitkisel etki süresi +%5 / +%10 / +%15</TM_Finite_TM_HerbalClarity_A>
+  <TM_Finite_TM_HerbalClarity_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_HerbalClarity_B>
+  <TM_FiniteName_TM_Ignite>Tutuştur</TM_FiniteName_TM_Ignite>
+  <TM_Finite_TM_Ignite_A>Üretilen ısı +%3 / +%6 / +%9</TM_Finite_TM_Ignite_A>
+  <TM_Finite_TM_Ignite_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_Ignite_B>
+  <TM_FiniteName_TM_InnerHealing>İçsel İyileştirme</TM_FiniteName_TM_InnerHealing>
+  <TM_Finite_TM_InnerHealing_A>Bu duruştan gelen iyileşme hızı bonusu +%5 / +%10 / +%15</TM_Finite_TM_InnerHealing_A>
+  <TM_Finite_TM_InnerHealing_B>Bu etkinin ayırdığı Dayanıklılık −%5 / −%10 / −%15</TM_Finite_TM_InnerHealing_B>
+  <TM_FiniteName_TM_Invisibility>Görünmezlik</TM_FiniteName_TM_Invisibility>
+  <TM_Finite_TM_Invisibility_A>Etki süresi +%5 / +%10 / +%15</TM_Finite_TM_Invisibility_A>
+  <TM_Finite_TM_Invisibility_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_Invisibility_B>
+  <TM_FiniteName_TM_Legion>Lejyon</TM_FiniteName_TM_Legion>
+  <TM_Finite_TM_Legion_A>Teknik kopyalama menzili +1 / +2 / +3 kare</TM_Finite_TM_Legion_A>
+  <TM_Finite_TM_Legion_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Legion_B>
+  <TM_FiniteName_TM_LightSkipGlobal>Küresel Işık Atlaması</TM_FiniteName_TM_LightSkipGlobal>
+  <TM_Finite_TM_LightSkipGlobal_A>Müttefik toplama yarıçapı +0,25 / +0,5 / +0,75 kare</TM_Finite_TM_LightSkipGlobal_A>
+  <TM_Finite_TM_LightSkipGlobal_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_LightSkipGlobal_B>
+  <TM_FiniteName_TM_LightSkipMass>Toplu Işık Atlaması</TM_FiniteName_TM_LightSkipMass>
+  <TM_Finite_TM_LightSkipMass_A>Müttefik toplama yarıçapı +0,25 / +0,5 / +0,75 kare</TM_Finite_TM_LightSkipMass_A>
+  <TM_Finite_TM_LightSkipMass_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_LightSkipMass_B>
+  <TM_FiniteName_TM_LightningTrap>Yıldırım Tuzağı</TM_FiniteName_TM_LightningTrap>
+  <TM_Finite_TM_LightningTrap_A>Tuzak tetiklendiğinde hasar +%3 / +%6 / +%9</TM_Finite_TM_LightningTrap_A>
+  <TM_Finite_TM_LightningTrap_B>Yerleştirme menzili +1 / +2 / +3 kare</TM_Finite_TM_LightningTrap_B>
+  <TM_FiniteName_TM_MagicWardrobe>Büyülü Gardırop</TM_FiniteName_TM_MagicWardrobe>
+  <TM_Finite_TM_MagicWardrobe_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_MagicWardrobe_A>
+  <TM_Finite_TM_MagicWardrobe_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_MagicWardrobe_B>
+  <TM_FiniteName_TM_ManaShield>Mana Kalkanı</TM_FiniteName_TM_ManaShield>
+  <TM_Finite_TM_ManaShield_A>Soğurulan hasar puanı başına harcanan mana −%3 / −%6 / −%9</TM_Finite_TM_ManaShield_A>
+  <TM_Finite_TM_ManaShield_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_ManaShield_B>
+  <TM_FiniteName_TM_MechaniteReprogramming>Mekanitleri Yeniden Programla</TM_FiniteName_TM_MechaniteReprogramming>
+  <TM_Finite_TM_MechaniteReprogramming_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_MechaniteReprogramming_A>
+  <TM_Finite_TM_MechaniteReprogramming_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_MechaniteReprogramming_B>
+  <TM_FiniteName_TM_Mk203GL>Mk203_GL</TM_FiniteName_TM_Mk203GL>
+  <TM_Finite_TM_Mk203GL_A>Birincil patlama hasarı +%3 / +%6 / +%9</TM_Finite_TM_Mk203GL_A>
+  <TM_Finite_TM_Mk203GL_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Mk203GL_B>
+  <TM_FiniteName_TM_NanoStimulant>Nano Uyarıcı</TM_FiniteName_TM_NanoStimulant>
+  <TM_Finite_TM_NanoStimulant_A>Etki süresi +%5 / +%10 / +%15</TM_Finite_TM_NanoStimulant_A>
+  <TM_Finite_TM_NanoStimulant_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_NanoStimulant_B>
+  <TM_FiniteName_TM_PistolWhip>Tabanca Kabzası</TM_FiniteName_TM_PistolWhip>
+  <TM_Finite_TM_PistolWhip_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_PistolWhip_A>
+  <TM_Finite_TM_PistolWhip_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_PistolWhip_B>
+  <TM_FiniteName_TM_PommelStrike>Kabza Darbesi</TM_FiniteName_TM_PommelStrike>
+  <TM_Finite_TM_PommelStrike_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_PommelStrike_A>
+  <TM_Finite_TM_PommelStrike_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_PommelStrike_B>
+  <TM_FiniteName_TM_PowerNode>Arkana Güç Düğümü</TM_FiniteName_TM_PowerNode>
+  <TM_Finite_TM_PowerNode_A>Sağlanan elektrik gücü +%5 / +%10 / +%15</TM_Finite_TM_PowerNode_A>
+  <TM_Finite_TM_PowerNode_B>Yerleştirme menzili +1 / +2 / +3 kare</TM_Finite_TM_PowerNode_B>
+  <TM_FiniteName_TM_ProtectionBrand>Damga: Koruma</TM_FiniteName_TM_ProtectionBrand>
+  <TM_Finite_TM_ProtectionBrand_A>Damga şiddeti birimi başına engelleme +%3 / +%6 / +%9</TM_Finite_TM_ProtectionBrand_A>
+  <TM_Finite_TM_ProtectionBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_ProtectionBrand_B>
+  <TM_FiniteName_TM_ShapeshiftDW>Şekil Değiştirme: Ulu Kurt</TM_FiniteName_TM_ShapeshiftDW>
+  <TM_Finite_TM_ShapeshiftDW_A>Etki süresi +%5 / +%10 / +%15</TM_Finite_TM_ShapeshiftDW_A>
+  <TM_Finite_TM_ShapeshiftDW_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_ShapeshiftDW_B>
+  <TM_FiniteName_TM_SiphonBrand>Damga: Sifon</TM_FiniteName_TM_SiphonBrand>
+  <TM_Finite_TM_SiphonBrand_A>Damga tarafından çekilen ve aktarılan miktar +%3 / +%6 / +%9</TM_Finite_TM_SiphonBrand_A>
+  <TM_Finite_TM_SiphonBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_SiphonBrand_B>
+  <TM_FiniteName_TM_SiphonMana>Mana Çek</TM_FiniteName_TM_SiphonMana>
+  <TM_Finite_TM_SiphonMana_A>Mana aktarımı sırasındaki kayıplar −%5 / −%10 / −%15</TM_Finite_TM_SiphonMana_A>
+  <TM_Finite_TM_SiphonMana_B>Menzil +1 / +2 / +3 kare</TM_Finite_TM_SiphonMana_B>
+  <TM_FiniteName_TM_SnapFreeze>Ani Dondurma</TM_FiniteName_TM_SnapFreeze>
+  <TM_Finite_TM_SnapFreeze_A>Soğuk hasarı +%3 / +%6 / +%9</TM_Finite_TM_SnapFreeze_A>
+  <TM_Finite_TM_SnapFreeze_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_SnapFreeze_B>
+  <TM_FiniteName_TM_SpellMending>Büyü Onarımı</TM_FiniteName_TM_SpellMending>
+  <TM_Finite_TM_SpellMending_A>Hedefte onarılan can puanı +%5 / +%10 / +%15</TM_Finite_TM_SpellMending_A>
+  <TM_Finite_TM_SpellMending_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SpellMending_B>
+  <TM_FiniteName_TM_StrongBack>Güçlü Sırt</TM_FiniteName_TM_StrongBack>
+  <TM_Finite_TM_StrongBack_A>Taşıma kapasitesi bonusu +2 / +4 / +6 kg</TM_Finite_TM_StrongBack_A>
+  <TM_Finite_TM_StrongBack_B>Bu duruşun neden olduğu ek yorgunluk −%5 / −%10 / −%15</TM_Finite_TM_StrongBack_B>
+  <TM_FiniteName_TM_Sunlight>Güneş Işığı</TM_FiniteName_TM_Sunlight>
+  <TM_Finite_TM_Sunlight_A>Yerleştirme menzili +1 / +2 / +3 kare</TM_Finite_TM_Sunlight_A>
+  <TM_Finite_TM_Sunlight_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Sunlight_B>
+  <TM_FiniteName_TM_SuppressingFire>Bastırma Ateşi</TM_FiniteName_TM_SuppressingFire>
+  <TM_Finite_TM_SuppressingFire_A>Atış başına hasar +%3 / +%6 / +%9</TM_Finite_TM_SuppressingFire_A>
+  <TM_Finite_TM_SuppressingFire_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SuppressingFire_B>
+  <TM_FiniteName_TM_TeachMagic>Mentor Büyüsü</TM_FiniteName_TM_TeachMagic>
+  <TM_Finite_TM_TeachMagic_A>Bir dersi tamamlama süresi −%5 / −%10 / −%15</TM_Finite_TM_TeachMagic_A>
+  <TM_Finite_TM_TeachMagic_B>Derse başlama menzili +1 / +2 / +3 kare</TM_Finite_TM_TeachMagic_B>
+  <TM_FiniteName_TM_TeachMight>Savaş Eğitimi</TM_FiniteName_TM_TeachMight>
+  <TM_Finite_TM_TeachMight_A>Bir dersi tamamlama süresi −%5 / −%10 / −%15</TM_Finite_TM_TeachMight_A>
+  <TM_Finite_TM_TeachMight_B>Derse başlama menzili +1 / +2 / +3 kare</TM_Finite_TM_TeachMight_B>
+  <TM_FiniteName_TM_TempestStrike>Fırtına Darbesi</TM_FiniteName_TM_TempestStrike>
+  <TM_Finite_TM_TempestStrike_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_TempestStrike_A>
+  <TM_Finite_TM_TempestStrike_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_TempestStrike_B>
+  <TM_FiniteName_TM_ThickSkin>Kalın Deri</TM_FiniteName_TM_ThickSkin>
+  <TM_Finite_TM_ThickSkin_A>Ezici, delici ve ısı zırhı bonusları +1 / +2 / +3 yüzde puanı</TM_Finite_TM_ThickSkin_A>
+  <TM_Finite_TM_ThickSkin_B>Rahat sıcaklık aralığı, her uçta +1 / +2 / +3 °C</TM_Finite_TM_ThickSkin_B>
+  <TM_FiniteName_TM_ThrowingKnife>Fırlatma Bıçağı</TM_FiniteName_TM_ThrowingKnife>
+  <TM_Finite_TM_ThrowingKnife_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_ThrowingKnife_A>
+  <TM_Finite_TM_ThrowingKnife_B>Menzil +1 / +2 / +3 kare</TM_Finite_TM_ThrowingKnife_B>
+  <TM_FiniteName_TM_TimeMark>Zaman İşareti</TM_FiniteName_TM_TimeMark>
+  <TM_Finite_TM_TimeMark_A>Yerleştirilen işaretin etkin kalma süresi +%5 / +%10 / +%15</TM_Finite_TM_TimeMark_A>
+  <TM_Finite_TM_TimeMark_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_TimeMark_B>
+  <TM_FiniteName_TM_TransferMana>Mana Aktar</TM_FiniteName_TM_TransferMana>
+  <TM_Finite_TM_TransferMana_A>Mana aktarımı sırasındaki kayıplar −%5 / −%10 / −%15</TM_Finite_TM_TransferMana_A>
+  <TM_Finite_TM_TransferMana_B>Menzil +1 / +2 / +3 kare</TM_Finite_TM_TransferMana_B>
+  <TM_FiniteName_TM_VitalityBrand>Damga: Dinçlik</TM_FiniteName_TM_VitalityBrand>
+  <TM_Finite_TM_VitalityBrand_A>Damgadan gelen pozitif istatistik bonusları +%3 / +%6 / +%9</TM_Finite_TM_VitalityBrand_A>
+  <TM_Finite_TM_VitalityBrand_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_VitalityBrand_B>
+  <TM_FiniteName_TM_WetGround>Zemini Nemlendir</TM_FiniteName_TM_WetGround>
+  <TM_Finite_TM_WetGround_A>Etkilenen ek uygun kare sayısı +1 / +2 / +3 kare</TM_Finite_TM_WetGround_A>
+  <TM_Finite_TM_WetGround_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_WetGround_B>
+  <TM_FiniteName_TM_ApothecaryAntitoxin>Antitoksin</TM_FiniteName_TM_ApothecaryAntitoxin>
+  <TM_Finite_TM_ApothecaryAntitoxin_A>Giderilen mevcut gıda zehirlenmesi şiddeti %21 / %22 / %23</TM_Finite_TM_ApothecaryAntitoxin_A>
+  <TM_Finite_TM_ApothecaryAntitoxin_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_ApothecaryAntitoxin_B>
+  <TM_FiniteName_TM_ApothecaryGoldenHour>Altın Saat Kiti</TM_FiniteName_TM_ApothecaryGoldenHour>
+  <TM_Finite_TM_ApothecaryGoldenHour_A>Sargı sonrası ek kanama koruması +60 / +120 / +180 tick</TM_Finite_TM_ApothecaryGoldenHour_A>
+  <TM_Finite_TM_ApothecaryGoldenHour_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_ApothecaryGoldenHour_B>
+  <TM_FiniteName_TM_BladePassage>Kılıç Geçişi</TM_FiniteName_TM_BladePassage>
+  <TM_Finite_TM_BladePassage_A>Menzil +1 / +2 / +3 kare</TM_Finite_TM_BladePassage_A>
+  <TM_Finite_TM_BladePassage_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_BladePassage_B>
+  <TM_FiniteName_TM_BladeSevenSteps>Yedi Adım Biçimi</TM_FiniteName_TM_BladeSevenSteps>
+  <TM_Finite_TM_BladeSevenSteps_A>Biçim sonrası bitkinlik süresi 342 / 324 / 306 tick</TM_Finite_TM_BladeSevenSteps_A>
+  <TM_Finite_TM_BladeSevenSteps_B>Maksimum Dayanıklılığın payı olarak etkinleşme bedeli %57,6 / %55,2 / %52,8</TM_Finite_TM_BladeSevenSteps_B>
+  <TM_FiniteName_TM_CommanderWorkCrew>İş Ekibi</TM_FiniteName_TM_CommanderWorkCrew>
+  <TM_Finite_TM_CommanderWorkCrew_A>İş emri süresi 1890 / 1980 / 2070 tick</TM_Finite_TM_CommanderWorkCrew_A>
+  <TM_Finite_TM_CommanderWorkCrew_B>İşçi toplama yarıçapı 7 / 7 / 8 kare</TM_Finite_TM_CommanderWorkCrew_B>
+  <TM_FiniteName_TM_CommanderRally>Toplanma Noktası</TM_FiniteName_TM_CommanderRally>
+  <TM_Finite_TM_CommanderRally_A>Yerleştirme menzili +1 / +2 / +3 kare</TM_Finite_TM_CommanderRally_A>
+  <TM_Finite_TM_CommanderRally_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_CommanderRally_B>
+  <TM_FiniteName_TM_CommanderOperationEvac>Herkes Eve: tahliye</TM_FiniteName_TM_CommanderOperationEvac>
+  <TM_Finite_TM_CommanderOperationEvac_A>Operasyonu tamamlama süresi 1260 / 1320 / 1380 tick</TM_Finite_TM_CommanderOperationEvac_A>
+  <TM_Finite_TM_CommanderOperationEvac_B>Yerleştirme menzili 15 / 15 / 16 kare</TM_Finite_TM_CommanderOperationEvac_B>
+  <TM_FiniteName_TM_CommanderOperationAid>Herkes Eve: acil çalışma</TM_FiniteName_TM_CommanderOperationAid>
+  <TM_Finite_TM_CommanderOperationAid_A>Operasyonu tamamlama süresi 1260 / 1320 / 1380 tick</TM_Finite_TM_CommanderOperationAid_A>
+  <TM_Finite_TM_CommanderOperationAid_B>Yerleştirme menzili 15 / 15 / 16 kare</TM_Finite_TM_CommanderOperationAid_B>
+  <TM_FiniteName_TM_FacelessEcho>Ödünç Teknik</TM_FiniteName_TM_FacelessEcho>
+  <TM_Finite_TM_FacelessEcho_A>Yankıdan gelen hasar veya iyileştirme +%3 / +%6 / +%9</TM_Finite_TM_FacelessEcho_A>
+  <TM_Finite_TM_FacelessEcho_B>Teknik çalışırken hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_FacelessEcho_B>
+  <TM_FiniteName_TM_GladiatorManeuver>Manevra</TM_FiniteName_TM_GladiatorManeuver>
+  <TM_Finite_TM_GladiatorManeuver_A>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_GladiatorManeuver_A>
+  <TM_Finite_TM_GladiatorManeuver_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_GladiatorManeuver_B>
+  <TM_FiniteName_TM_GladiatorSweep>Süpürücü Darbe</TM_FiniteName_TM_GladiatorSweep>
+  <TM_Finite_TM_GladiatorSweep_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_GladiatorSweep_A>
+  <TM_Finite_TM_GladiatorSweep_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_GladiatorSweep_B>
+  <TM_FiniteName_TM_MonkPalmSeal>Avuç Mührü</TM_FiniteName_TM_MonkPalmSeal>
+  <TM_Finite_TM_MonkPalmSeal_A>Doğrudan vuruş hasarı +%3 / +%6 / +%9</TM_Finite_TM_MonkPalmSeal_A>
+  <TM_Finite_TM_MonkPalmSeal_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_MonkPalmSeal_B>
+  <TM_FiniteName_TM_MonkSilentMeridian>Sessiz Meridyen</TM_FiniteName_TM_MonkSilentMeridian>
+  <TM_Finite_TM_MonkSilentMeridian_A>Başarılı kullanımdan sonraki kişisel bekleme süresi −%5 / −%10 / −%15</TM_Finite_TM_MonkSilentMeridian_A>
+  <TM_Finite_TM_MonkSilentMeridian_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_MonkSilentMeridian_B>
+  <TM_FiniteName_TM_PsionicKineticCrucible>Kinetik Pota</TM_FiniteName_TM_PsionicKineticCrucible>
+  <TM_Finite_TM_PsionicKineticCrucible_A>Psiyonik nabız başına doğrudan hasar +%5 / +%10 / +%15</TM_Finite_TM_PsionicKineticCrucible_A>
+  <TM_Finite_TM_PsionicKineticCrucible_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_PsionicKineticCrucible_B>
+  <TM_FiniteName_TM_RangerBreakthrough>Atılım Avı</TM_FiniteName_TM_RangerBreakthrough>
+  <TM_Finite_TM_RangerBreakthrough_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_RangerBreakthrough_A>
+  <TM_Finite_TM_RangerBreakthrough_B>Maksimum Dayanıklılığın payı olarak etkinleşme bedeli %57,6 / %55,2 / %52,8</TM_Finite_TM_RangerBreakthrough_B>
+  <TM_FiniteName_TM_RangerSafeTrail>Güvenli İz</TM_FiniteName_TM_RangerSafeTrail>
+  <TM_Finite_TM_RangerSafeTrail_A>İz süresi 504 / 528 / 552 tick</TM_Finite_TM_RangerSafeTrail_A>
+  <TM_Finite_TM_RangerSafeTrail_B>Izgara eksenleri boyunca maksimum iz uzunluğu 9 / 10 / 11 kare</TM_Finite_TM_RangerSafeTrail_B>
+  <TM_FiniteName_TM_SniperArmorFracture>Zırh Kırma</TM_FiniteName_TM_SniperArmorFracture>
+  <TM_Finite_TM_SniperArmorFracture_A>Atış başına hasar +%3 / +%6 / +%9</TM_Finite_TM_SniperArmorFracture_A>
+  <TM_Finite_TM_SniperArmorFracture_B>Kullanım başına Dayanıklılık bedeli −%4 / −%8 / −%12</TM_Finite_TM_SniperArmorFracture_B>
+  <TM_FiniteName_TM_SniperAimedShot>Nişanlı Atış</TM_FiniteName_TM_SniperAimedShot>
+  <TM_Finite_TM_SniperAimedShot_A>Atış başına hasar +%3 / +%6 / +%9</TM_Finite_TM_SniperAimedShot_A>
+  <TM_Finite_TM_SniperAimedShot_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SniperAimedShot_B>
+  <TM_FiniteName_TM_SniperSingleOpening>Tek Açıklık</TM_FiniteName_TM_SniperSingleOpening>
+  <TM_Finite_TM_SniperSingleOpening_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SniperSingleOpening_A>
+  <TM_Finite_TM_SniperSingleOpening_B>Maksimum Dayanıklılığın payı olarak etkinleşme bedeli %57,6 / %55,2 / %52,8</TM_Finite_TM_SniperSingleOpening_B>
+  <TM_FiniteName_TM_SuperSoldierFieldDressing>Saha Pansumanı</TM_FiniteName_TM_SuperSoldierFieldDressing>
+  <TM_Finite_TM_SuperSoldierFieldDressing_A>Kendi kendine bakım kalite bonusu (%50 kalite sınırı) +%5 / +%10 / +%15</TM_Finite_TM_SuperSoldierFieldDressing_A>
+  <TM_Finite_TM_SuperSoldierFieldDressing_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SuperSoldierFieldDressing_B>
+  <TM_FiniteName_TM_Rainmaker>Yağmur Getiren</TM_FiniteName_TM_Rainmaker>
+  <TM_Finite_TM_Rainmaker_A>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Rainmaker_A>
+  <TM_Finite_TM_Rainmaker_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_Rainmaker_B>
+  <TM_FiniteName_TM_Branding>Damgalama</TM_FiniteName_TM_Branding>
+  <TM_Finite_TM_Branding_A>Seçilen damganın etki gücü +%3 / +%6 / +%9</TM_Finite_TM_Branding_A>
+  <TM_Finite_TM_Branding_B>Hazırlık süresi −%3 / −%6 / −%9</TM_Finite_TM_Branding_B>
+  <TM_FiniteName_TM_Herbalist>Otacı</TM_FiniteName_TM_Herbalist>
+  <TM_Finite_TM_Herbalist_A>Bitkisel etki süresi +%5 / +%10 / +%15</TM_Finite_TM_Herbalist_A>
+  <TM_Finite_TM_Herbalist_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_Herbalist_B>
+  <TM_FiniteName_TM_LightSkip>Işık Atlaması</TM_FiniteName_TM_LightSkip>
+  <TM_Finite_TM_LightSkip_A>Müttefik toplama yarıçapı +0,25 / +0,5 / +0,75 kare</TM_Finite_TM_LightSkip_A>
+  <TM_Finite_TM_LightSkip_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_LightSkip_B>
+  <TM_FiniteName_TM_Shapeshift>Şekil Değiştirme</TM_FiniteName_TM_Shapeshift>
+  <TM_Finite_TM_Shapeshift_A>Etki süresi +%5 / +%10 / +%15</TM_Finite_TM_Shapeshift_A>
+  <TM_Finite_TM_Shapeshift_B>Kullanım başına mana bedeli −%4 / −%8 / −%12</TM_Finite_TM_Shapeshift_B>
+  <TM_FiniteName_TM_SoldierWeaponTechniques>Silah teknikleri</TM_FiniteName_TM_SoldierWeaponTechniques>
+  <TM_Finite_TM_SoldierWeaponTechniques_A>Saçma tanelerinden veya birincil el bombası patlamasından gelen hasar +%3 / +%6 / +%9</TM_Finite_TM_SoldierWeaponTechniques_A>
+  <TM_Finite_TM_SoldierWeaponTechniques_B>Hazırlık süresi −%5 / −%10 / −%15</TM_Finite_TM_SoldierWeaponTechniques_B>
+</LanguageData>

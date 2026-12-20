@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Ele_Body.label>gövde</Ele_Body.label>
+  <Ele_Head.label>baş</Ele_Head.label>
+  <Ele_Skull.label>kafatası</Ele_Skull.label>
+  <Ele_Brain.label>beyin</Ele_Brain.label>
+  <Ele_Heart.label>kalp</Ele_Heart.label>
+  <Ele_LeftArm.label>sol kol</Ele_LeftArm.label>
+  <Ele_RightArm.label>sağ kol</Ele_RightArm.label>
+  <Ele_Horn.label>boynuz</Ele_Horn.label>
+  <Ele_Eye.label>göz</Ele_Eye.label>
+  <Ele_LeftEar.label>sol kulak</Ele_LeftEar.label>
+  <Ele_RightEar.label>sağ kulak</Ele_RightEar.label>
+  <Ele_Jaw.label>çene</Ele_Jaw.label>
+  <Ele_Neck.label>boyun</Ele_Neck.label>
+  <Ele_Spine.label>omurga</Ele_Spine.label>
+  <Ele_Abdomen.label>karın</Ele_Abdomen.label>
+  <Ele_Chest.label>göğüs</Ele_Chest.label>
+  <Ele_Base.label>element hareket tabanı</Ele_Base.label>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_FleshProgressHD.description>Ölümsüz, cesetleri yiyerek gelişir. Aşağıda mevcut seviyesi, deneyimi ve kullanılabilir yetenek puanları gösterilir.</TM_FleshProgressHD.description>
+  <TM_FleshMobilityHD.description>Gelişmiş et hareket hızını artırır. Aşağıda öğrenilen kademe ve bonusu gösterilir.</TM_FleshMobilityHD.description>
+  <TM_FleshStrengthHD.description>Gelişmiş et yakın dövüş hasarını artırır. Aşağıda öğrenilen kademe ve bonusu gösterilir.</TM_FleshStrengthHD.description>
+  <TM_FleshIndustryHD.description>Gelişmiş et genel çalışma hızını artırır. Aşağıda öğrenilen kademe ve bonusu gösterilir.</TM_FleshIndustryHD.description>
+  <TM_FleshCapacityHD.description>Gelişmiş et azami Açlığı artırır. Aşağıda öğrenilen kademe ve çubuğun mevcut kapasitesi gösterilir.</TM_FleshCapacityHD.description>
+  <TM_FleshEmpowerHD.description>Et güçlendirme geçici olarak hareket hızını ve genel çalışma hızını artırır. Aşağıda etkin kademe, bonus ve kalan süre gösterilir.</TM_FleshEmpowerHD.description>
+  <TM_FleshHardenHD.description>Deri sertleştirme geçici olarak kesici ve künt darbelere karşı zırhı artırır. Aşağıda etkin kademe, bonus ve kalan süre gösterilir.</TM_FleshHardenHD.description>
+  <TM_FleshFeastHD.description>Et Şöleni etkin. Aşağıda kalan süre, Açlık ve kontrolsüz öfke durumu gösterilir.</TM_FleshFeastHD.description>
+</LanguageData>

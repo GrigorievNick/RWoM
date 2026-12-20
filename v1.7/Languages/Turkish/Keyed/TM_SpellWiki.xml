@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpellWikiDiscipline>Disiplin ve en düşük aşama</TM_SpellWikiDiscipline>
+  <TM_SpellWikiClassic>Klasik sınıf büyü listesi</TM_SpellWikiClassic>
+  <TM_SpellWikiCustom>Sınıf yeteneği</TM_SpellWikiCustom>
+  <TM_SpellWikiNovice>Çırak büyücü. En fazla iki farklı başlangıç büyüsü seç.</TM_SpellWikiNovice>
+  <TM_SpellWikiChaos>Kaos büyücüleri bu büyüyü geçici olarak çekebilir.</TM_SpellWikiChaos>
+  <TM_SpellWikiScroll>Öğrenme parşömeni (öğrenince tüketilir)</TM_SpellWikiScroll>
+  <TM_SpellWikiNativeReader>Yalnızca bu disiplin yerel öğrenme yolunu kullanabilir</TM_SpellWikiNativeReader>
+  <TM_SpellWikiMageReader>Yerel parşömen okuyucuları arasında büyücüler ve gezginler bulunur.</TM_SpellWikiMageReader>
+  <TM_SpellWikiTraits>Gerekli okuyucu özelliği (listelenenlerden herhangi biri)</TM_SpellWikiTraits>
+  <TM_SpellWikiShared>Bu parşömen, sınıf aşaması olmadan büyüyü kendi disiplini dışında da öğretir.</TM_SpellWikiShared>
+  <TM_SpellWikiBrand>Damgalama öğrenmiş, Kıdemli veya üzeri Golemmansör. Damgalama öğrenmek ayrıca iki rastgele damga kazandırabilir.</TM_SpellWikiBrand>
+  <TM_SpellWikiViolence>Yerel parşömen, okuyucunun şiddet işi kısıtlamasını kontrol eder.</TM_SpellWikiViolence>
+  <TM_SpellWikiCustomReaders>Açık parşömen erişimine sahip özel sınıflar</TM_SpellWikiCustomReaders>
+  <TM_SpellWikiNoCustom>Yüklü hiçbir özel büyücü sınıfı bu kısıtlı parşömeni listelemiyor.</TM_SpellWikiNoCustom>
+  <TM_SpellWikiCustomCantrip>Özel büyücü sınıfları kendi temel büyü izinlerini veya parşömende listelenen okuyucu özelliklerini kullanır.</TM_SpellWikiCustomCantrip>
+  <TM_SpellWikiParent>Üst yetenek tarafından verilir</TM_SpellWikiParent>
+  <TM_SpellWikiChain>Şu kullanıldıktan sonra erişilebilir</TM_SpellWikiChain>
+  <TM_SpellWikiItem>Büyüyü öğrenmeden bir eşyadan kullanılır</TM_SpellWikiItem>
+  <TM_SpellWikiInnate>Doğuştan gelen yaratık yeteneği</TM_SpellWikiInnate>
+  <TM_SpellWikiCopy>Yüzsüz bu yeteneğin bir yankısını taklit edebilir.</TM_SpellWikiCopy>
+  <TM_SpellWikiNoRoute>Bu yetenek için bağımsız bir öğrenme yolu listelenmemiş.</TM_SpellWikiNoRoute>
+  <TM_SpellWikiSpace>Büyü Kitabı erişimi için Odyssey, Yörünge teknolojisi ve Gelişmiş yazıcılık gerekir.</TM_SpellWikiSpace>
+  <TM_SpellWikiLich>Bir nekromansör lich olduğunda verilir.</TM_SpellWikiLich>
+  <TM_SpellWikiAura>Efsunlu Beden öğrenmiş Efsuncu.</TM_SpellWikiAura>
+  <TM_SpellWikiWolf>Şekil Değiştirme ve çok yönlülük 3 sahibi Efsuncu.</TM_SpellWikiWolf>
+  <TM_SpellWikiTimeMark>Geri Çağırma tarafından verilir. Geri dönmek için etkin bir zaman işareti gerekir.</TM_SpellWikiTimeMark>
+  <TM_SpellWikiMass>Işık Atlaması güç 1 sahibi Işık Büyücüsü.</TM_SpellWikiMass>
+  <TM_SpellWikiGlobal>Işık Atlaması güç 2 sahibi Işık Büyücüsü.</TM_SpellWikiGlobal>
+  <TM_SpellWikiNano>Teknomansörün TeknoSilah uzmanlığı tarafından verilir.</TM_SpellWikiNano>
+  <TM_SpellWikiCurrent>Seçili piyonun aşaması</TM_SpellWikiCurrent>
+  <TM_SpellWikiWanderer>Büyülü bir gezgin, bir sınavdan ve sınıf kitabından sonra sunulursa bu büyüyü seçebilir. En fazla altı dersten iki tanesini seç.</TM_SpellWikiWanderer>
+  <TM_SpellWikiOtherClasses>Diğer disiplinler bu büyüyü aşama ilerleyişleriyle öğretemez. Ek öğrenme yolları ayrıca listelenmiştir.</TM_SpellWikiOtherClasses>
+  <TM_SpellWikiOtherReaders>Listelenen büyü yolları dışındaki okuyucular bu büyüyü parşömeni okuyarak öğrenemez.</TM_SpellWikiOtherReaders>
+  <TM_SpellWikiAscend>Tam boyutlu bir büyü çemberindeki yükseliş ritüeliyle verilir. Ritüel şunu tüketir</TM_SpellWikiAscend>
+  <TM_SpellWikiTeach>Büyücüler bu yeteneği büyü seviyesi 20'de kazanır.</TM_SpellWikiTeach>
+  <TM_SpellWikiBond>Yaşayan bir ortakla kurulan ruh bağı tarafından sağlanan yolculuk komutu.</TM_SpellWikiBond>
+  <TM_SpellWikiOtherClassic>Bu sınıf listesi diğer klasik sınıflara erişim vermez. Yukarıdaki alternatif yolları kontrol et.</TM_SpellWikiOtherClassic>
+  <TM_SpellWikiEnrolledReader>Disiplin ilerleyişi etkinken parşömeni yalnızca bu disiplin çalışabilir</TM_SpellWikiEnrolledReader>
+  <TM_SpellWikiClassicBrand>Klasik kurallar altında sıradan büyücüler ve büyülü gezginler damga parşömenini okuyabilir. Özel sınıflar kendi parşömen izinlerini kullanır.</TM_SpellWikiClassicBrand>
+</LanguageData>

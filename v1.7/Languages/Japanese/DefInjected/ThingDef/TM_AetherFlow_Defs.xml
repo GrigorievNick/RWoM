@@ -22,7 +22,7 @@
   <TM_AetherOutlet.label>マナ導管排出口</TM_AetherOutlet.label>
   <TM_AetherOutlet.description>手動バルブ付きのスリット拡散ポスト。導管から送られたマナや排気瘴気を周囲へ放出します。聖堂の加圧や、マナ坩堝の排気を屋外へ逃がすのに最適です。</TM_AetherOutlet.description>
   <TM_AetherCrystallizer.label>マナ・瘴気結晶化装置</TM_AetherCrystallizer.label>
-  <TM_AetherCrystallizer.description>マナ圧送導管に接続する低温凝縮槽。入植者の作業不要で、ポンプから送られた100単位の純粋マナや瘴気を固体のマナ結晶インゴットへと自動生成します。</TM_AetherCrystallizer.description>
+  <TM_AetherCrystallizer.description>マナ圧送導管に接続する低温凝縮槽。入植者の作業不要で、ポンプから送られた500単位の純粋マナや瘴気を固体のマナ結晶インゴットへと自動生成します。</TM_AetherCrystallizer.description>
   <TM_ManaCrucible.label>マナ坩堝ブースター</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>1日あたり純粋マナ結晶1個を消費し、半径6セル以内の全生産作業台に作業速度+300%（重複不可）を付与する小型加速ピラー。純粋結晶の燃焼中は室内に野生エーテル排気を放出するため、マナ遮断壁で工房を囲い選択式ポンプで排気してください。4種の不純物結晶（アニマ:+180%と心情+6、野生:+400%過負荷、死霊:+350%と不死者修復、虚空:+300%と魔法陣強化）も使用可能です。</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>純粋マナ結晶</TM_ManaCrystal_Pure.label>

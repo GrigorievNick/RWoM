@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SniperMasteryHint>{0} öğrenmek için iki rotadan birini tamamla. Düşman piyonlara Zırh Kırma isabet ettir veya bir araştırma masasında çalış. Her vardiya bir oyun saati araştırmadır. Kesintiye uğrayan çalışma yine sayılır.</TM_SniperMasteryHint>
+  <TM_SniperMasteryHits>Zırh Kırma isabetleri: {0}/{1}</TM_SniperMasteryHits>
+  <TM_SniperMasteryResearch>Araştırma vardiyaları: {0}/{1}</TM_SniperMasteryResearch>
+  <TM_SniperMasteryPartial>Sonraki vardiya: %{0}</TM_SniperMasteryPartial>
+  <TM_SniperMasteryClaim>Keskin nişancı ustalığını al</TM_SniperMasteryClaim>
+  <TM_SniperMasteryLearned>Ustalık tekniği öğrenildi: {0}.</TM_SniperMasteryLearned>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicSeverenceHD.label>Büyüden kopuş</TM_MagicSeverenceHD.label>
+  <TM_MagicSeverenceHD.description>Bu piyon yakın zamanda büyüyle bağını kaybetti ve boşluğu başka bir amaçla doldurana kadar yön ve amaç kaybı yaşayacaktır.</TM_MagicSeverenceHD.description>
+  <TM_MagicSeverenceHD.stages.0.label />
+  <TM_BestowMagicClassHD.label>Büyü armağanı</TM_BestowMagicClassHD.label>
+  <TM_BestowMagicClassHD.description>Bu piyona yakın zamanda bir büyü kıvılcımı bahşedildi.</TM_BestowMagicClassHD.description>
+  <TM_BestowMagicClassHD.stages.0.label />
+</LanguageData>

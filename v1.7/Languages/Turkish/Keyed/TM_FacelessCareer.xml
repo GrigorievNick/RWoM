@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadFacelessInfiltrator>Sızmacı — kılık değiştirmeler %20 daha uzun sürer.</TM_ReadFacelessInfiltrator>
+  <TM_ReadFacelessUnderstudy>Dublör — yankılar %20 daha güçlüdür.</TM_ReadFacelessUnderstudy>
+  <TM_FacelessOrigins>Üç farklı yankı stili çalış: {0}/3.</TM_FacelessOrigins>
+  <TM_FacelessPractice>Farklı günlerde bir düşmanı yaralamak veya bir müttefiki iyileştirmek için yankı kullan: {0}/{1}.</TM_FacelessPractice>
+  <TM_FacelessRescue>Veya farklı yaralı müttefikleri kurtar: {0}/{1}.</TM_FacelessRescue>
+  <TM_FacelessSample>Taklit edilen teknik: {0}</TM_FacelessSample>
+  <TM_FacelessVirtuoso>Virtüöz — korunan yankıyı %50 güçlendir.</TM_FacelessVirtuoso>
+</LanguageData>

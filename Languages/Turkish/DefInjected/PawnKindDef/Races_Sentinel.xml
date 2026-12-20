@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Lesser_Sentinel.label>küçük nöbetçi</TM_Lesser_Sentinel.label>
+  <TM_Lesser_Sentinel.labelPlural>küçük nöbetçiler</TM_Lesser_Sentinel.labelPlural>
+  <TM_Lesser_Sentinel.lifeStages.0.label>küçük nöbetçi</TM_Lesser_Sentinel.lifeStages.0.label>
+  <TM_Lesser_Sentinel.lifeStages.0.labelPlural>taş nöbetçiler</TM_Lesser_Sentinel.lifeStages.0.labelPlural>
+  <TM_Sentinel.label>Nöbetçi</TM_Sentinel.label>
+  <TM_Sentinel.labelPlural>Nöbetçiler</TM_Sentinel.labelPlural>
+  <TM_Sentinel.lifeStages.0.label>Nöbetçi</TM_Sentinel.lifeStages.0.label>
+  <TM_Sentinel.lifeStages.0.labelPlural>taş nöbetçiler</TM_Sentinel.lifeStages.0.labelPlural>
+  <TM_Greater_Sentinel.label>Büyük Nöbetçi</TM_Greater_Sentinel.label>
+  <TM_Greater_Sentinel.labelPlural>büyük Nöbetçiler</TM_Greater_Sentinel.labelPlural>
+  <TM_Greater_Sentinel.lifeStages.0.label>Büyük Nöbetçi</TM_Greater_Sentinel.lifeStages.0.label>
+  <TM_Greater_Sentinel.lifeStages.0.labelPlural>taş nöbetçiler</TM_Greater_Sentinel.lifeStages.0.labelPlural>
+</LanguageData>

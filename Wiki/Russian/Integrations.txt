@@ -1,0 +1,17 @@
+ID: rwom_integrations
+Title: Интеграции и поддержка UI/Вики
+Description: RimHUD, [LFS] UI Rethemed, Alpha Books, Medieval Overhaul, ICE: Codex и In-game wiki.
+
+ENDTAGS
+
+#RWoM Integrations связывает RimWorld of Magic с популярными UI-, книжными и вики-модами без жёстких зависимостей.#
+
+#RimHUD: виджеты Маны, Выносливости, Класса, Контроля нежити и Эфира + пресет «A RimWorld of Magic».#
+
+#[LFS] UI Rethemed: 54 иконки трейтов (TraitLookDef), колесо исследований магии и 5 строк статуса.#
+
+#Alpha Books: книги классов и заклинаний RWoM в квестах «Разрушенная библиотека». Medieval Overhaul: 14 безэлектрических построек эфира.#
+
+#Вики-моды: встроенная энциклопедия Гримуара, карточки ICE: Codex и внешние страницы для In-game wiki.#
+
+~rwom_overview~

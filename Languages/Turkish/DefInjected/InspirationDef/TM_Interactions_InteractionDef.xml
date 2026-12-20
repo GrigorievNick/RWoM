@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- v1.5\Defs\InteractionDefs\TM_Interactions.xml -->
+  <TM_MagicLore.label>büyü teorisi ve pratiğini tartıştı</TM_MagicLore.label>
+  <TM_MagicLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiye büyü öğretti.</li>
+  </TM_MagicLore.logRulesInitiator.rulesStrings>
+  <TM_MagicLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] adlı kişiden büyü öğrendi.</li>
+  </TM_MagicLore.logRulesRecipient.rulesStrings>
+  <TM_MightLore.label>dövüş tekniklerini tartıştı</TM_MightLore.label>
+  <TM_MightLore.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiye dövüş teknikleri öğretti.</li>
+  </TM_MightLore.logRulesInitiator.rulesStrings>
+  <TM_MightLore.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] ile dövüş teknikleri çalıştı.</li>
+  </TM_MightLore.logRulesRecipient.rulesStrings>
+  <TM_EntertainID.label>eğlendirdi</TM_EntertainID.label>
+  <TM_EntertainID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[RECIPIENT_nameDef] adlı kişiyi eğlendirdi.</li>
+  </TM_EntertainID.logRulesInitiator.rulesStrings>
+  <TM_EntertainID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] beni eğlendirdi.</li>
+  </TM_EntertainID.logRulesRecipient.rulesStrings>
+  <TM_EntertainAuraID.label>eğlendirdi</TM_EntertainAuraID.label>
+  <TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+    <li>r_logentry-&gt;[RECIPIENT_nameDef] ile keyifli bir sohbet etti.</li>
+  </TM_EntertainAuraID.logRulesInitiator.rulesStrings>
+  <TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+    <li>r_logentry-&gt;[INITIATOR_nameDef] ile keyifli bir sohbet etti.</li>
+  </TM_EntertainAuraID.logRulesRecipient.rulesStrings>
+  <ID_ArcanePathways.label>Arkana Yolları</ID_ArcanePathways.label>
+  <ID_Champion.label>Şampiyon</ID_Champion.label>
+  <ID_Enlightened.label>Aydınlanmış</ID_Enlightened.label>
+  <ID_FarmingFrenzy.label>Tarım Coşkusu</ID_FarmingFrenzy.label>
+  <ID_Introspection.label>İç Gözlem</ID_Introspection.label>
+  <ID_ManaRegen.label>Mana Yenilenmesi</ID_ManaRegen.label>
+  <ID_MiningFrenzy.label>Madencilik Coşkusu</ID_MiningFrenzy.label>
+  <ID_Outgoing.label>Dışa Dönük</ID_Outgoing.label>
+</LanguageData>

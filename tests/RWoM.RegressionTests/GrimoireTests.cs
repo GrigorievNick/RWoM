@@ -186,7 +186,7 @@ internal static class GrimoireTests
 
     static void Metadata(RuntimeFixture f) {
         var doc=XDocument.Load(Path.Combine(f.Repository,"About/About.xml"));
-        Check.Equal("A RimWorld of Magic (Continued)",doc.Root!.Element("name")!.Value,"User-approved fork display name");
+        Check.Equal("A RimWorld of Magic: Aetheric",doc.Root!.Element("name")!.Value,"User-approved fork display name");
         Check.Equal("1.6,1.7",string.Join(",",doc.Root.Element("supportedVersions")!.Elements("li").Select(x=>x.Value)),"Supported versions");
         Check.Equal("Torann.ARimworldOfMagic",doc.Root.Element("packageId")!.Value,"Stable package ID");
         Check.Equal(true,System.Text.Encoding.UTF8.GetByteCount(doc.Root.Element("description")!.Value)<=8000,"Workshop description byte budget");

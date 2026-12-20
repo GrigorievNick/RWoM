@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>RWoM Core (Ability Framework)</name>
+  <name>RWoM Core: Aetheric</name>
   <author>HUGINN</author>
   <packageId>huginn.rwom.core</packageId>
-  <modVersion>1.7.2.4</modVersion>
+  <modVersion>1.7.2.5</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>

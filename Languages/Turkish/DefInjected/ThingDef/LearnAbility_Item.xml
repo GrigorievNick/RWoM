@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <BookOfQuestion.label>Arkana parşömeni: ???</BookOfQuestion.label>
+  <BookOfQuestion.description>Yetenekli bir piyona büyülü güçleri nasıl kullanacağını öğretir...</BookOfQuestion.description>
+  <BookOfQuestion.comps.0.useLabel>Oku</BookOfQuestion.comps.0.useLabel>
+  <Torn_BookOfInnerFire.label>Yırtık el yazması: Ateş Büyücüsü</Torn_BookOfInnerFire.label>
+  <Torn_BookOfInnerFire.description>Yetenekli piyonlara ateş elementini nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfInnerFire.description>
+  <Torn_BookOfInnerFire.comps.0.useLabel>Oku</Torn_BookOfInnerFire.comps.0.useLabel>
+  <Torn_BookOfHeartOfFrost.label>Yırtık el yazması: Buz Büyücüsü</Torn_BookOfHeartOfFrost.label>
+  <Torn_BookOfHeartOfFrost.description>Yetenekli piyonlara buz ve su elementini nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfHeartOfFrost.description>
+  <Torn_BookOfHeartOfFrost.comps.0.useLabel>Oku</Torn_BookOfHeartOfFrost.comps.0.useLabel>
+  <Torn_BookOfStormBorn.label>Yırtık el yazması: Yıldırım Büyücüsü</Torn_BookOfStormBorn.label>
+  <Torn_BookOfStormBorn.description>Yetenekli piyonlara yıldırım elementini nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfStormBorn.description>
+  <Torn_BookOfStormBorn.comps.0.useLabel>Oku</Torn_BookOfStormBorn.comps.0.useLabel>
+  <Torn_BookOfArcanist.label>Yırtık el yazması: Arkana Büyücüsü</Torn_BookOfArcanist.label>
+  <Torn_BookOfArcanist.description>Yetenekli piyonlara arkana gücünü nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) arkana büyülerini öğrenemeyebilir.</Torn_BookOfArcanist.description>
+  <Torn_BookOfArcanist.comps.0.useLabel>Oku</Torn_BookOfArcanist.comps.0.useLabel>
+  <Torn_BookOfValiant.label>Yırtık el yazması: Paladin</Torn_BookOfValiant.label>
+  <Torn_BookOfValiant.description>Yetenekli piyonlara kutsal gücü nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfValiant.description>
+  <Torn_BookOfValiant.comps.0.useLabel>Oku</Torn_BookOfValiant.comps.0.useLabel>
+  <Torn_BookOfSummoner.label>Yırtık el yazması: Çağırıcı</Torn_BookOfSummoner.label>
+  <Torn_BookOfSummoner.description>Yetenekli piyonlara öte dünyadan güçleri çağırmayı ve onları farklı boyutlarda yönetmeyi öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfSummoner.description>
+  <Torn_BookOfSummoner.comps.0.useLabel>Oku</Torn_BookOfSummoner.comps.0.useLabel>
+  <Torn_BookOfNature.label>Yırtık el yazması: Druid</Torn_BookOfNature.label>
+  <Torn_BookOfNature.description>Yetenekli piyonlara doğa elementini nasıl kullanacaklarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfNature.description>
+  <Torn_BookOfNature.comps.0.useLabel>Oku</Torn_BookOfNature.comps.0.useLabel>
+  <Torn_BookOfUndead.label>Yırtık el yazması: Ölü Diriltici</Torn_BookOfUndead.label>
+  <Torn_BookOfUndead.description>Yetenekli bir piyona yaşam ve ölüm güçlerini yönetmeyi öğretir. *Not: Ölü Diriltici daha sonra bir liçe dönüşebilir ve liçler savaş ve araştırma dışında hiçbir faaliyet yapamaz. Diğer birçok büyücü sınıfı Ölü Dirilticilere düşmanca yaklaşır. Dikkatli olun. Bu arkana parşömeni eksiktir, bu nedenle okuyucu büyülerin bir kısmını veya tamamını öğrenemeyebilir.</Torn_BookOfUndead.description>
+  <Torn_BookOfUndead.comps.0.useLabel>Oku</Torn_BookOfUndead.comps.0.useLabel>
+  <Torn_BookOfPriest.label>Yırtık el yazması: Rahip</Torn_BookOfPriest.label>
+  <Torn_BookOfPriest.description>Yetenekli piyonlara yaşam ve iyileştirme güçlerini nasıl bahşedeceklerini öğretir. Rahipler şiddet uygulayamaz.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfPriest.description>
+  <Torn_BookOfPriest.comps.0.useLabel>Oku</Torn_BookOfPriest.comps.0.useLabel>
+  <Torn_BookOfBard.label>Yırtık el yazması: Ozan</Torn_BookOfBard.label>
+  <Torn_BookOfBard.description>Yetenekli piyonlara nasıl profesyonel bir ozan olunacağını öğretir. Ozanlar sıradan işlere yatkın değildir ve bu iş türü devre dışı bırakılır.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfBard.description>
+  <Torn_BookOfBard.comps.0.useLabel>Oku</Torn_BookOfBard.comps.0.useLabel>
+  <Torn_BookOfDemons.label>Yırtık el yazması: İblisbilimci</Torn_BookOfDemons.label>
+  <Torn_BookOfDemons.description>Güç kazanmak için bir iblisle anlaşma yapmayı ayrıntılı olarak anlatır. Bu tür bir sözleşme büyücüyü kelimenin tam anlamıyla iblisimsi bir varlığa bağlar ve doğasını genetik düzeyde değiştirir. Bu bağ erkekler ve kadınlar üzerinde farklı etki gösterir. İblisler böyle bir sözleşmeyi yalnızca taşıyıcının sonuçlara dayanacağından ve bahşedilen gücü kaldıracağından emin olduklarında kabul eder.</Torn_BookOfDemons.description>
+  <Torn_BookOfDemons.comps.0.useLabel>Oku</Torn_BookOfDemons.comps.0.useLabel>
+  <Torn_BookOfEarth.label>Yırtık el yazması: Geomanser</Torn_BookOfEarth.label>
+  <Torn_BookOfEarth.description>Yetenekli piyonlara fizik yasalarını ve büyüyü nasıl birleştireceklerini öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfEarth.description>
+  <Torn_BookOfEarth.comps.0.useLabel>Oku</Torn_BookOfEarth.comps.0.useLabel>
+  <Torn_BookOfMagitech.label>Yırtık el yazması: Teknomanser</Torn_BookOfMagitech.label>
+  <Torn_BookOfMagitech.description>Yetenekli bir piyona bilim ve büyü arasındaki bağı görebilen Teknomanser yollarını öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu yardımcı teknobüyücü yeteneklerini öğrenemez, ancak yine de temel teknobüyü yolunu seçebilir.</Torn_BookOfMagitech.description>
+  <Torn_BookOfMagitech.comps.0.useLabel>Oku</Torn_BookOfMagitech.comps.0.useLabel>
+  <Torn_BookOfHemomancy.label>Yırtık el yazması: Kan Büyücüsü</Torn_BookOfHemomancy.label>
+  <Torn_BookOfHemomancy.description>Yetenekli bir piyona nasıl hemomanser veya kan büyücüsü olunacağını ve büyüsünü beslemek için kanın gücünü kullanmayı öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfHemomancy.description>
+  <Torn_BookOfHemomancy.comps.0.useLabel>Oku</Torn_BookOfHemomancy.comps.0.useLabel>
+  <Torn_BookOfEnchanter.label>Yırtık el yazması: Büyüleyici</Torn_BookOfEnchanter.label>
+  <Torn_BookOfEnchanter.description>Yetenekli bir piyona amacına hizmet etmesi için madde ve malzeme üzerinde oynayabilen bir büyüleyici olmayı öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfEnchanter.description>
+  <Torn_BookOfEnchanter.comps.0.useLabel>Oku</Torn_BookOfEnchanter.comps.0.useLabel>
+  <Torn_BookOfChronomancer.label>Yırtık el yazması: Kronomanser</Torn_BookOfChronomancer.label>
+  <Torn_BookOfChronomancer.description>Yetenekli bir piyona zamandaki gerçeklikleri görüp yönetebilen bir kronomanser olmayı öğretir.
+Bu gizemli el yazması eksiktir ve okuyucu bazı (veya hatta tüm) büyüleri öğrenemeyebilir.</Torn_BookOfChronomancer.description>
+  <Torn_BookOfChronomancer.comps.0.useLabel>Oku</Torn_BookOfChronomancer.comps.0.useLabel>
+  <Torn_BookOfChaos.label>Yırtık el yazması: Kaos Büyücüsü</Torn_BookOfChaos.label>
+  <Torn_BookOfChaos.description>Yetenekli bir piyona kaos geleneklerini öğretir.</Torn_BookOfChaos.description>
+  <Torn_BookOfChaos.comps.0.useLabel>Oku</Torn_BookOfChaos.comps.0.useLabel>
+  <Torn_BookOfTheSun.label>Yırtık el yazması: Işık Büyücüsü</Torn_BookOfTheSun.label>
+  <Torn_BookOfTheSun.description>Yetenekli bir piyona nasıl ışık büyücüsü olunacağını öğretir. Işık büyücüleri güneş ışığının gücünü yöneterek güçlü ve yıkıcı büyü yaratır.</Torn_BookOfTheSun.description>
+  <Torn_BookOfTheSun.comps.0.useLabel>Oku</Torn_BookOfTheSun.comps.0.useLabel>
+  <Torn_BookOfShamanism.label>Yırtık el yazması: Şaman</Torn_BookOfShamanism.label>
+  <Torn_BookOfShamanism.description>Yetenekli bir piyona nasıl şaman olunacağını öğretir; kabile lideri güçlü lanetler ve büyüler yaratmak için ritüel büyüye odaklanır ve etkisini totemler aracılığıyla genişletir.</Torn_BookOfShamanism.description>
+  <Torn_BookOfShamanism.comps.0.useLabel>Oku</Torn_BookOfShamanism.comps.0.useLabel>
+  <Torn_BookOfGolemancy.label>Yırtık el yazması: Golemanser</Torn_BookOfGolemancy.label>
+  <Torn_BookOfGolemancy.description>Yetenekli bir piyona nasıl golemanser olunacağını öğretir; semboller ve rünler kullanarak arkana enerjisini sıradan eşyalara yönlendiren münzevi bir büyücüdür.</Torn_BookOfGolemancy.description>
+  <Torn_BookOfGolemancy.comps.0.useLabel>Oku</Torn_BookOfGolemancy.comps.0.useLabel>
+  <BookOfInnerFire.label>Arkana derlemesi: Ateş Büyücüsü</BookOfInnerFire.label>
+  <BookOfInnerFire.description>Yetenekli piyonlara ateş elementini nasıl kullanacaklarını öğretir.</BookOfInnerFire.description>
+  <BookOfInnerFire.comps.0.useLabel>Oku</BookOfInnerFire.comps.0.useLabel>
+  <BookOfHeartOfFrost.label>Arkana derlemesi: Buz Büyücüsü</BookOfHeartOfFrost.label>
+  <BookOfHeartOfFrost.description>Yetenekli piyonlara buz ve su elementini nasıl kullanacaklarını öğretir.</BookOfHeartOfFrost.description>
+  <BookOfHeartOfFrost.comps.0.useLabel>Oku</BookOfHeartOfFrost.comps.0.useLabel>
+  <BookOfStormBorn.label>Arkana derlemesi: Yıldırım Büyücüsü</BookOfStormBorn.label>
+  <BookOfStormBorn.description>Yetenekli piyonlara yıldırım elementini nasıl kullanacaklarını öğretir.</BookOfStormBorn.description>
+  <BookOfStormBorn.comps.0.useLabel>Oku</BookOfStormBorn.comps.0.useLabel>
+  <BookOfArcanist.label>Arkana derlemesi: Arkana Büyücüsü</BookOfArcanist.label>
+  <BookOfArcanist.description>Yetenekli piyonlara arkana gücünü nasıl kullanacaklarını öğretir.</BookOfArcanist.description>
+  <BookOfArcanist.comps.0.useLabel>Oku</BookOfArcanist.comps.0.useLabel>
+  <BookOfValiant.label>İlahi derleme: Paladin</BookOfValiant.label>
+  <BookOfValiant.description>Yetenekli bir piyona nasıl paladin olunacağını öğretir.</BookOfValiant.description>
+  <BookOfValiant.comps.0.useLabel>Oku</BookOfValiant.comps.0.useLabel>
+  <BookOfSummoner.label>Arkana derlemesi: Çağırıcı</BookOfSummoner.label>
+  <BookOfSummoner.description>Yetenekli bir piyona nasıl çağırıcı olunacağını öğretir.</BookOfSummoner.description>
+  <BookOfSummoner.comps.0.useLabel>Oku</BookOfSummoner.comps.0.useLabel>
+  <BookOfDruid.label>Arkana derlemesi: Druid</BookOfDruid.label>
+  <BookOfDruid.description>Yetenekli bir piyona nasıl Druid olunacağını öğretir.</BookOfDruid.description>
+  <BookOfDruid.comps.0.useLabel>Oku</BookOfDruid.comps.0.useLabel>
+  <BookOfNecromancer.label>Arkana derlemesi: Ölü Diriltici</BookOfNecromancer.label>
+  <BookOfNecromancer.description>Yetenekli bir piyona nasıl Ölü Diriltici olunacağını öğretir. *Not: Ölü Diriltici daha sonra bir liçe dönüşebilir; liçler savaş ve araştırma dışında hiçbir faaliyet yapamaz. Diğer birçok büyücü sınıfı Ölü Dirilticileri sevmez. Dikkatli olun.</BookOfNecromancer.description>
+  <BookOfNecromancer.comps.0.useLabel>Oku</BookOfNecromancer.comps.0.useLabel>
+  <BookOfPriest.label>Arkana derlemesi: Rahip</BookOfPriest.label>
+  <BookOfPriest.description>Yetenekli bir piyona nasıl rahip olunacağını öğretir. Rahipler şiddet uygulayamaz.</BookOfPriest.description>
+  <BookOfPriest.comps.0.useLabel>Oku</BookOfPriest.comps.0.useLabel>
+  <BookOfBard.label>Arkana derlemesi: Ozan</BookOfBard.label>
+  <BookOfBard.description>Yetenekli bir piyona nasıl ozan olunacağını öğretir. Ozanlar sıradan işleri yapamaz.</BookOfBard.description>
+  <BookOfBard.comps.0.useLabel>Oku</BookOfBard.comps.0.useLabel>
+  <BookOfDemons.label>Arkana derlemesi: İblisbilimci</BookOfDemons.label>
+  <BookOfDemons.description>Güç kazanmak için bir iblisle anlaşma yapmayı ayrıntılı olarak anlatır. Bu tür bir sözleşme büyücüyü kelimenin tam anlamıyla iblisimsi bir varlığa bağlar ve doğasını genetik düzeyde değiştirir. Bu bağ erkekler ve kadınlar üzerinde farklı etki gösterir. İblisler böyle bir sözleşmeyi yalnızca taşıyıcının sonuçlara dayanacağından ve bahşedilen gücü kaldıracağından emin olduklarında kabul eder.</BookOfDemons.description>
+  <BookOfDemons.comps.0.useLabel>Oku</BookOfDemons.comps.0.useLabel>
+  <BookOfEarth.label>Arkana derlemesi: Geomanser</BookOfEarth.label>
+  <BookOfEarth.description>Yetenekli bir piyona fizik yasalarını birleştirip değiştirerek toprağa hükmetmeyi öğretir.</BookOfEarth.description>
+  <BookOfEarth.comps.0.useLabel>Oku</BookOfEarth.comps.0.useLabel>
+  <BookOfMagitech.label>Arkana derlemesi: Teknomanser</BookOfMagitech.label>
+  <BookOfMagitech.description>Yetenekli bir piyona bilim ve büyü arasındaki bağı görebilen Teknomanser yollarını öğretir.</BookOfMagitech.description>
+  <BookOfMagitech.comps.0.useLabel>Oku</BookOfMagitech.comps.0.useLabel>
+  <BookOfHemomancy.label>Arkana derlemesi: Kan Büyücüsü</BookOfHemomancy.label>
+  <BookOfHemomancy.description>Yetenekli bir piyona büyüyü güçlendirmek için kan kullanan bir hemomanser, yani kan büyücüsü olmayı öğretir.</BookOfHemomancy.description>
+  <BookOfHemomancy.comps.0.useLabel>Oku</BookOfHemomancy.comps.0.useLabel>
+  <BookOfEnchanter.label>Arkana derlemesi: Büyüleyici</BookOfEnchanter.label>
+  <BookOfEnchanter.description>Yetenekli bir piyona amacına hizmet etmesi için madde ve malzeme üzerinde oynayabilen bir büyüleyici olmayı öğretir.</BookOfEnchanter.description>
+  <BookOfEnchanter.comps.0.useLabel>Oku</BookOfEnchanter.comps.0.useLabel>
+  <BookOfChronomancer.label>Arkana derlemesi: Kronomanser</BookOfChronomancer.label>
+  <BookOfChronomancer.description>Yetenekli bir piyona gerçekliği yöneten bir kronomanser olmayı öğretir.</BookOfChronomancer.description>
+  <BookOfChronomancer.comps.0.useLabel>Oku</BookOfChronomancer.comps.0.useLabel>
+  <BookOfChaos.label>Arkana derlemesi: Kaos Büyücüsü</BookOfChaos.label>
+  <BookOfChaos.description>Yetenekli bir piyona tüm büyücü sınıflarının müritleri olan kaos büyücüsü olmayı öğretir.</BookOfChaos.description>
+  <BookOfChaos.comps.0.useLabel>Oku</BookOfChaos.comps.0.useLabel>
+  <BookOfTheSun.label>Arkana derlemesi: Işık Büyücüsü</BookOfTheSun.label>
+  <BookOfTheSun.description>Yetenekli bir piyona nasıl ışık büyücüsü olunacağını öğretir. Işık büyücüleri güneş ışığının gücünü yöneterek güçlü ve yıkıcı büyü yaratır.</BookOfTheSun.description>
+  <BookOfTheSun.comps.0.useLabel>Oku</BookOfTheSun.comps.0.useLabel>
+  <BookOfShamanism.label>Arkana derlemesi: Şaman</BookOfShamanism.label>
+  <BookOfShamanism.description>Yetenekli bir piyona nasıl şaman olunacağını öğretir; kabile lideri güçlü lanetler ve büyüler yaratmak için ritüel büyüye odaklanır ve etkisini totemler aracılığıyla genişletir.</BookOfShamanism.description>
+  <BookOfShamanism.comps.0.useLabel>Oku</BookOfShamanism.comps.0.useLabel>
+  <BookOfGolemancy.label>Arkana derlemesi: Golemanser</BookOfGolemancy.label>
+  <BookOfGolemancy.description>Yetenekli bir piyona nasıl golemanser olunacağını öğretir; semboller ve rünler kullanarak arkana enerjisini sıradan eşyalara yönlendiren münzevi bir büyücüdür.</BookOfGolemancy.description>
+  <BookOfGolemancy.comps.0.useLabel>Oku</BookOfGolemancy.comps.0.useLabel>
+  <BookOfGladiator.label>Dövüş formu: Gladyatör</BookOfGladiator.label>
+  <BookOfGladiator.description>Fiziksel olarak yetenekli bir piyona gladyatör sanatında nasıl eğitileceğini öğretir.</BookOfGladiator.description>
+  <BookOfGladiator.comps.0.useLabel>Oku</BookOfGladiator.comps.0.useLabel>
+  <BookOfPsionic.label>Dövüş gücü: Psiyonik</BookOfPsionic.label>
+  <BookOfPsionic.description>Fiziksel olarak yetenekli bir piyona psiyonik enerjiyi nasıl kullanacağını öğretir.
+
+*sayfanın altında kömürle kazınmış bir dipnot var: "görünüşe göre yalnızca yüksek psişik duyarlılığa sahip olanlar psiyonik enerjiyi yönetmeyi öğrenebiliyor... ya bu ya da psişik etkinliği hızla başlatmanın bir yolunu bulmak gerek"</BookOfPsionic.description>
+  <BookOfPsionic.comps.0.useLabel>Oku</BookOfPsionic.comps.0.useLabel>
+  <BookOfFaceless.label>Dövüş formu: Yüzsüz</BookOfFaceless.label>
+  <BookOfFaceless.description>Fiziksel olarak yetenekli bir piyona biçimini ve dövüş tarzını her duruma nasıl uyarlayacağını öğretir</BookOfFaceless.description>
+  <BookOfFaceless.comps.0.useLabel>Oku</BookOfFaceless.comps.0.useLabel>
+  <BookOfSniper.label>Dövüş tarzı: Keskin Nişancı</BookOfSniper.label>
+  <BookOfSniper.description>Fiziksel olarak yetenekli bir piyona nasıl en isabetli nişancı olunacağını öğretir.</BookOfSniper.description>
+  <BookOfSniper.comps.0.useLabel>Oku</BookOfSniper.comps.0.useLabel>
+  <BookOfBladedancer.label>Dövüş tarzı: Kılıç Dansçısı</BookOfBladedancer.label>
+  <BookOfBladedancer.description>Fiziksel olarak yetenekli bir piyona kılıçları ustaca kullanmayı öğretir</BookOfBladedancer.description>
+  <BookOfBladedancer.comps.0.useLabel>Oku</BookOfBladedancer.comps.0.useLabel>
+  <BookOfRanger.label>Dövüş tarzı: Korucu</BookOfRanger.label>
+  <BookOfRanger.description>Fiziksel olarak yetenekli bir piyona nasıl korucu olunacağını öğretir</BookOfRanger.description>
+  <BookOfRanger.comps.0.useLabel>Oku</BookOfRanger.comps.0.useLabel>
+  <BookOfDeathKnight.label>Dövüş tarzı: Ölüm Şövalyesi</BookOfDeathKnight.label>
+  <BookOfDeathKnight.description>Fiziksel olarak yetenekli bir piyona kaçınılmazı kabullenmeyi ve ölüm şövalyesi olmayı öğretir.</BookOfDeathKnight.description>
+  <BookOfDeathKnight.comps.0.useLabel>Oku</BookOfDeathKnight.comps.0.useLabel>
+  <BookOfMonk.label>Dövüş tarzı: Keşiş</BookOfMonk.label>
+  <BookOfMonk.description>Fiziksel olarak yetenekli bir piyona zihnini ve bedenini ölümcül bir silaha dönüştürmeyi öğretir.</BookOfMonk.description>
+  <BookOfMonk.comps.0.useLabel>Oku</BookOfMonk.comps.0.useLabel>
+  <BookOfCommander.label>Dövüş tarzı: Komutan</BookOfCommander.label>
+  <BookOfCommander.description>Fiziksel olarak yetenekli bir piyona nasıl karizmatik bir lider olunacağını öğretir.</BookOfCommander.description>
+  <BookOfCommander.comps.0.useLabel>Oku</BookOfCommander.comps.0.useLabel>
+  <BookOfSuperSoldier.label>Serum: Süper Asker</BookOfSuperSoldier.label>
+  <BookOfSuperSoldier.description>Piyona fiziksel durumunu güçlendiren bir serum enjekte edin. Serum etkisini gösterip birkaç aşamada gelişirken piyonu birkaç günlüğüne iş göremez hale getirir. Herhangi bir piyon serumu alabilir, ancak yalnızca fiziksel olarak yetenekli piyonlar süper asker özelliğini kazanabilir. Bu serum büyü potansiyelini azaltır.</BookOfSuperSoldier.description>
+  <BookOfSuperSoldier.comps.0.useLabel>Enjekte et</BookOfSuperSoldier.comps.0.useLabel>
+  <BookOfShadow.label>Arkana kitabı: Gölge</BookOfShadow.label>
+  <BookOfShadow.description>Gecenin derinliğinde korku bıçağın yansımasında belirir - gölge uyanır.</BookOfShadow.description>
+  <BookOfShadow.comps.0.useLabel>Oku</BookOfShadow.comps.0.useLabel>
+  <BookOfApothecary.label>Dövüş tarzı: Eczacı</BookOfApothecary.label>
+  <BookOfApothecary.description>Fiziksel olarak deneyimli bir piyona nasıl eczacı olunacağını öğretir.</BookOfApothecary.description>
+  <BookOfApothecary.comps.0.useLabel>Oku</BookOfApothecary.comps.0.useLabel>
+  <SpellOf_ArcaneBolt.label>Büyü: arkana oku</SpellOf_ArcaneBolt.label>
+  <SpellOf_ArcaneBolt.description>Bir büyücüye arkana enerjisini güçlü bir şekilde nasıl yansıtacağını öğretir.</SpellOf_ArcaneBolt.description>
+  <SpellOf_ArcaneBolt.comps.0.useLabel>Oku</SpellOf_ArcaneBolt.comps.0.useLabel>
+  <SpellOf_Blink.label>Büyü: Göz kırpma</SpellOf_Blink.label>
+  <SpellOf_Blink.description>Bir büyücüye kısa mesafelerde hızla nasıl yer değiştireceğini öğretir</SpellOf_Blink.description>
+  <SpellOf_Blink.comps.0.useLabel>Oku</SpellOf_Blink.comps.0.useLabel>
+  <SpellOf_Blur.label>Büyü: Bulanıklık</SpellOf_Blur.label>
+  <SpellOf_Blur.description>Bir büyücüye bedeninin etrafındaki ışığı nasıl bükeceğini öğretir</SpellOf_Blur.description>
+  <SpellOf_Blur.comps.0.useLabel>Oku</SpellOf_Blur.comps.0.useLabel>
+  <SpellOf_Cooler.label>Büyü: Isıyı dağıt</SpellOf_Cooler.label>
+  <SpellOf_Cooler.description>Bir büyücüye geçici bir soğutma kaynağı nasıl yaratacağını öğretir</SpellOf_Cooler.description>
+  <SpellOf_Cooler.comps.0.useLabel>Oku</SpellOf_Cooler.comps.0.useLabel>
+  <SpellOf_DirtDevil.label>Büyü: Toz şeytanı</SpellOf_DirtDevil.label>
+  <SpellOf_DirtDevil.description>Bir büyücüye evin içindeki kiri temizleyen bir girdap nasıl yaratacağını öğretir</SpellOf_DirtDevil.description>
+  <SpellOf_DirtDevil.comps.0.useLabel>Oku</SpellOf_DirtDevil.comps.0.useLabel>
+  <SpellOf_EMP.label>Büyü: EMP</SpellOf_EMP.label>
+  <SpellOf_EMP.description>Bir büyücüye belirli bir alanda elektromanyetik darbe nasıl yaratacağını öğretir.</SpellOf_EMP.description>
+  <SpellOf_EMP.comps.0.useLabel>Oku</SpellOf_EMP.comps.0.useLabel>
+  <SpellOf_Extinguish.label>Büyü: Söndürme</SpellOf_Extinguish.label>
+  <SpellOf_Extinguish.description>Bir büyücüye belirli bir alandaki ateş elementini nasıl kaldıracağını öğretir, ateşi dağıtır.</SpellOf_Extinguish.description>
+  <SpellOf_Extinguish.comps.0.useLabel>Oku</SpellOf_Extinguish.comps.0.useLabel>
+  <SpellOf_Heal.label>Büyü: İyileştirme</SpellOf_Heal.label>
+  <SpellOf_Heal.description>Bir büyücüye yaraları iyileştirmek için arkana güçlerini nasıl yöneteceğini öğretir.</SpellOf_Heal.description>
+  <SpellOf_Heal.comps.0.useLabel>Oku</SpellOf_Heal.comps.0.useLabel>
+  <SpellOf_HeatShield.label>Ateş büyüsü: Isı kalkanı</SpellOf_HeatShield.label>
+  <SpellOf_HeatShield.description>Bir ateş büyücüsüne sıcağı ve alevleri emen koruyucu bir bariyer yaratmayı öğretir.</SpellOf_HeatShield.description>
+  <SpellOf_HeatShield.comps.0.useLabel>Öğren</SpellOf_HeatShield.comps.0.useLabel>
+  <SpellOf_Heater.label>Büyü: Isıtıcı</SpellOf_Heater.label>
+  <SpellOf_Heater.description>Bir büyücüye geçici bir ısı kaynağı nasıl yaratacağını öğretir.</SpellOf_Heater.description>
+  <SpellOf_Heater.comps.0.useLabel>Oku</SpellOf_Heater.comps.0.useLabel>
+  <SpellOf_Ignite.label>Büyü: Tutuşturma</SpellOf_Ignite.label>
+  <SpellOf_Ignite.description>Bir büyücüye ısıyı bir noktada nasıl yoğunlaştıracağını öğretir.</SpellOf_Ignite.description>
+  <SpellOf_Ignite.comps.0.useLabel>Oku</SpellOf_Ignite.comps.0.useLabel>
+  <SpellOf_MageLight.label>Büyü: Büyü ışığı</SpellOf_MageLight.label>
+  <SpellOf_MageLight.description>Bir büyücüye küçük bir ışık küresi nasıl yaratacağını öğretir.</SpellOf_MageLight.description>
+  <SpellOf_MageLight.comps.0.useLabel>Oku</SpellOf_MageLight.comps.0.useLabel>
+  <SpellOf_PowerNode.label>Büyü: Enerji düğümü</SpellOf_PowerNode.label>
+  <SpellOf_PowerNode.description>Bir büyücüye arkana enerjisini elektriğe dönüştüren bir enerji düğümü nasıl yaratacağını öğretir. 600 birim enerji üretir</SpellOf_PowerNode.description>
+  <SpellOf_PowerNode.comps.0.useLabel>Oku</SpellOf_PowerNode.comps.0.useLabel>
+  <SpellOf_Rain.label>Büyü: Yağmur</SpellOf_Rain.label>
+  <SpellOf_Rain.description>Bir büyücüye yağmur oluşturmak için atmosferdeki enerjiyi nasıl yoğunlaştıracağını öğretir</SpellOf_Rain.description>
+  <SpellOf_Rain.comps.0.useLabel>Oku</SpellOf_Rain.comps.0.useLabel>
+  <SpellOf_SnapFreeze.label>Büyü: Ani dondurma</SpellOf_SnapFreeze.label>
+  <SpellOf_SnapFreeze.description>Bir büyücüye belirtilen yerdeki tüm ısıyı nasıl kaldıracağını öğretir.</SpellOf_SnapFreeze.description>
+  <SpellOf_SnapFreeze.comps.0.useLabel>Oku</SpellOf_SnapFreeze.comps.0.useLabel>
+  <SpellOf_SmokeCloud.label>Büyü: Duman bulutu</SpellOf_SmokeCloud.label>
+  <SpellOf_SmokeCloud.description>Bir büyücüye belirtilen yerde duman bulutu oluşturmak için hava parçacıklarını nasıl tutuşturacağını öğretir</SpellOf_SmokeCloud.description>
+  <SpellOf_SmokeCloud.comps.0.useLabel>Oku</SpellOf_SmokeCloud.comps.0.useLabel>
+  <SpellOf_Sunlight.label>Büyü: Güneş ışığı</SpellOf_Sunlight.label>
+  <SpellOf_Sunlight.description>Bir büyücüye belirtilen yerde bitkilerin büyüyebileceği kadar parlak bir ışık nasıl yaratacağını öğretir. Büyücü tarafından desteklenir; bu da taşıyıcının azami mana hacmini ve yenilenmesini azaltır.</SpellOf_Sunlight.description>
+  <SpellOf_Sunlight.comps.0.useLabel>Oku</SpellOf_Sunlight.comps.0.useLabel>
+  <SpellOf_BrandSiphon.label>Golemanser büyüsü: sifon damgası</SpellOf_BrandSiphon.label>
+  <SpellOf_BrandSiphon.description>Golemansere sifon damgası oluşturma mührünü öğretir.</SpellOf_BrandSiphon.description>
+  <SpellOf_BrandSiphon.comps.0.useLabel>Oku</SpellOf_BrandSiphon.comps.0.useLabel>
+  <SpellOf_BrandFitness.label>Golemanser büyüsü: fiziksel form damgası</SpellOf_BrandFitness.label>
+  <SpellOf_BrandFitness.description>Golemansere fiziksel form damgası oluşturma mührünü öğretir.</SpellOf_BrandFitness.description>
+  <SpellOf_BrandFitness.comps.0.useLabel>Oku</SpellOf_BrandFitness.comps.0.useLabel>
+  <SpellOf_BrandEmotion.label>Golemanser büyüsü: duygu damgası</SpellOf_BrandEmotion.label>
+  <SpellOf_BrandEmotion.description>Golemansere duygu damgası oluşturma mührünü öğretir.</SpellOf_BrandEmotion.description>
+  <SpellOf_BrandEmotion.comps.0.useLabel>Oku</SpellOf_BrandEmotion.comps.0.useLabel>
+  <SpellOf_BrandVitality.label>Golemanser büyüsü: canlılık damgası</SpellOf_BrandVitality.label>
+  <SpellOf_BrandVitality.description>Golemansere canlılık damgası oluşturma mührünü öğretir.</SpellOf_BrandVitality.description>
+  <SpellOf_BrandVitality.comps.0.useLabel>Oku</SpellOf_BrandVitality.comps.0.useLabel>
+  <SpellOf_BrandProtection.label>Golemanser büyüsü: koruma damgası</SpellOf_BrandProtection.label>
+  <SpellOf_BrandProtection.description>Golemansere koruma damgası oluşturma mührünü öğretir.</SpellOf_BrandProtection.description>
+  <SpellOf_BrandProtection.comps.0.useLabel>Oku</SpellOf_BrandProtection.comps.0.useLabel>
+  <SpellOf_BrandAwareness.label>Golemanser büyüsü: algı damgası</SpellOf_BrandAwareness.label>
+  <SpellOf_BrandAwareness.description>Golemansere algı damgası oluşturma mührünü öğretir.</SpellOf_BrandAwareness.description>
+  <SpellOf_BrandAwareness.comps.0.useLabel>Oku</SpellOf_BrandAwareness.comps.0.useLabel>
+  <SpellOf_ChargeBattery.label>Yıldırım büyüsü: pil şarj etme</SpellOf_ChargeBattery.label>
+  <SpellOf_ChargeBattery.description>Yıldırım büyücüsüne bir pili büyü enerjisiyle doldurarak şarj etmeyi öğretir.
+400Wd üretir.</SpellOf_ChargeBattery.description>
+  <SpellOf_ChargeBattery.comps.0.useLabel>Oku</SpellOf_ChargeBattery.comps.0.useLabel>
+  <SpellOf_CauterizeWound.label>Ateş büyüsü: yarayı dağla</SpellOf_CauterizeWound.label>
+  <SpellOf_CauterizeWound.description>Ateş büyücüsüne yaraları anında temizleyip kapatmak için ateşin gücünü nasıl kullanacağını öğretir - yanık izleri bırakabilir.</SpellOf_CauterizeWound.description>
+  <SpellOf_CauterizeWound.comps.0.useLabel>Oku</SpellOf_CauterizeWound.comps.0.useLabel>
+  <SpellOf_ConsumeCorpse_Mass.label>Ölü Diriltici büyüsü: Toplu ceset tüketme</SpellOf_ConsumeCorpse_Mass.label>
+  <SpellOf_ConsumeCorpse_Mass.description>Ölü Dirilticiye etki alanı içindeki birden fazla cesedi hedeflemek için "Ceset tüketme" büyüsünü nasıl kullanacağını öğretir.</SpellOf_ConsumeCorpse_Mass.description>
+  <SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>Oku</SpellOf_ConsumeCorpse_Mass.comps.0.useLabel>
+  <SpellOf_Discord.label>Ozan büyüsü: Uyumsuzluk</SpellOf_Discord.label>
+  <SpellOf_Discord.description>Ozana hedef piyonun zihinsel uyumunu nasıl bozacağını öğretir.</SpellOf_Discord.description>
+  <SpellOf_Discord.comps.0.useLabel>Oku</SpellOf_Discord.comps.0.useLabel>
+  <SpellOf_DryGround.label>Ateş büyüsü: toprağı kurutma</SpellOf_DryGround.label>
+  <SpellOf_DryGround.description>Ateş büyücüsüne küçük bir toprak parçasındaki suyun çoğunu buharlaştırarak toprağı ısıyla nasıl dolduracağını öğretir.</SpellOf_DryGround.description>
+  <SpellOf_DryGround.comps.0.useLabel>Oku</SpellOf_DryGround.comps.0.useLabel>
+  <SpellOf_WetGround.label>Buz büyüsü: toprağı sulama</SpellOf_WetGround.label>
+  <SpellOf_WetGround.description>Buz büyücüsüne kumu kullanılabilir toprağa dönüştürerek toprağı nem ve besinle nasıl dolduracağını öğretir.</SpellOf_WetGround.description>
+  <SpellOf_WetGround.comps.0.useLabel>Oku</SpellOf_WetGround.comps.0.useLabel>
+  <SpellOf_MagicWardrobe.label>Büyücü büyüsü: Büyülü gardırop</SpellOf_MagicWardrobe.label>
+  <SpellOf_MagicWardrobe.description>Büyü kullanıcısına yedek bir ekipman setini saklamak için boyutsal bir cep nasıl yaratacağını öğretir.</SpellOf_MagicWardrobe.description>
+  <SpellOf_MagicWardrobe.comps.0.useLabel>Oku</SpellOf_MagicWardrobe.comps.0.useLabel>
+  <SpellOf_Invisibility.label>Büyü: Görünmezlik</SpellOf_Invisibility.label>
+  <SpellOf_Invisibility.description>Bir büyücüye görünmez olmak için ışığı nasıl yöneteceğini öğretir.</SpellOf_Invisibility.description>
+  <SpellOf_Invisibility.comps.0.useLabel>Oku</SpellOf_Invisibility.comps.0.useLabel>
+  <SpellOf_LightningTrap.label>Büyü: yıldırım tuzağı</SpellOf_LightningTrap.label>
+  <SpellOf_LightningTrap.description>Bir büyücüye yıldırım yüküyle dolu bir tuzak nasıl yaratacağını öğretir.</SpellOf_LightningTrap.description>
+  <SpellOf_LightningTrap.comps.0.useLabel>Oku</SpellOf_LightningTrap.comps.0.useLabel>
+  <SpellOf_ManaShield.label>Büyü: Mana kalkanı</SpellOf_ManaShield.label>
+  <SpellOf_ManaShield.description>Bir büyücüye manadan koruyucu bir bariyer nasıl yaratacağını öğretir.</SpellOf_ManaShield.description>
+  <SpellOf_ManaShield.comps.0.useLabel>Oku</SpellOf_ManaShield.comps.0.useLabel>
+  <SpellOf_ShieldOther.label>Kutsal büyücü büyüsü: Başkasını Kalkanla</SpellOf_ShieldOther.label>
+  <SpellOf_ShieldOther.description>Kutsal bir büyücüye (paladin, rahip vb.) başkasını hasardan nasıl koruyacağını öğretir.</SpellOf_ShieldOther.description>
+  <SpellOf_ShieldOther.comps.0.useLabel>Oku</SpellOf_ShieldOther.comps.0.useLabel>
+  <SpellOf_SpellMending.label>Büyü: Onarım</SpellOf_SpellMending.label>
+  <SpellOf_SpellMending.description>Bir büyücüye piyonun üzerindeki aşınmış ekipmanı nasıl yeniden yapılandırıp onaracağını öğretir.</SpellOf_SpellMending.description>
+  <SpellOf_SpellMending.comps.0.useLabel>Oku</SpellOf_SpellMending.comps.0.useLabel>
+  <SpellOf_SiphonMana.label>Büyü: Mana sifonu</SpellOf_SiphonMana.label>
+  <SpellOf_SiphonMana.description>Bir büyücüye başka bir büyücüden Mana çekmeyi öğretir. Manası olmayan bir yaratık üzerinde kullanıldığında fiziksel özellikleri tükenir (mana elde edilmez). Etki potansiyel olarak ölümcüldür.</SpellOf_SiphonMana.description>
+  <SpellOf_SiphonMana.comps.0.useLabel>Oku</SpellOf_SiphonMana.comps.0.useLabel>
+  <SpellOf_SummonMinion.label>Büyü: Hizmetkâr çağırma</SpellOf_SummonMinion.label>
+  <SpellOf_SummonMinion.description>Bir büyücüye günlük işlerde yardım etmesi için bir hizmetkâr çağırmayı öğretir.</SpellOf_SummonMinion.description>
+  <SpellOf_SummonMinion.comps.0.useLabel>Oku</SpellOf_SummonMinion.comps.0.useLabel>
+  <SpellOf_Teleport.label>Büyü: Işınlanma</SpellOf_Teleport.label>
+  <SpellOf_Teleport.description>Bir büyücüye hızlı yer değiştirme amacıyla bir geçit açmak için arkana enerjisini nasıl yöneteceğini öğretir.</SpellOf_Teleport.description>
+  <SpellOf_Teleport.comps.0.useLabel>Oku</SpellOf_Teleport.comps.0.useLabel>
+  <SpellOf_TransferMana.label>Büyü: Mana aktarımı</SpellOf_TransferMana.label>
+  <SpellOf_TransferMana.description>Bir büyücüye başka bir büyücüye Mana aktarmayı öğretir. Ham Mana büyücü olmayan bir alıcıya aktarılırsa fiziksel özellikleri geçici olarak güçlenir.</SpellOf_TransferMana.description>
+  <SpellOf_TransferMana.comps.0.useLabel>Oku</SpellOf_TransferMana.comps.0.useLabel>
+  <SpellOf_FadeEmotions.label>Empati yeteneği: Duyguları Bastır</SpellOf_FadeEmotions.label>
+  <SpellOf_FadeEmotions.description>Bu parşömen, bir empatın hedef piyonun duygularını bırakıp yoluna devam edebilmesi için olumsuz bir anının duygularına odaklanmak üzere yeteneklerini nasıl kullanabileceğini anlatır.</SpellOf_FadeEmotions.description>
+  <SpellOf_FadeEmotions.comps.0.useLabel>Oku</SpellOf_FadeEmotions.comps.0.useLabel>
+  <SpellOf_BlankMind.label>Büyüleyici büyüsü: Boş zihin</SpellOf_BlankMind.label>
+  <SpellOf_BlankMind.description>Büyüleyiciye anıları silmeyi ve bir piyonu zihinsel durumdan çıkarmayı veya düşmanlarda uzun süreli sersemletme yaratmayı öğretir.</SpellOf_BlankMind.description>
+  <SpellOf_BlankMind.comps.0.useLabel>Oku</SpellOf_BlankMind.comps.0.useLabel>
+  <SpellOf_BriarPatch.label>Druid büyüsü: dikenli çalılar</SpellOf_BriarPatch.label>
+  <SpellOf_BriarPatch.description>Druid'e dikenli sarmaşıklardan oluşan bir engel hızla yetiştirmeyi öğretir.</SpellOf_BriarPatch.description>
+  <SpellOf_BriarPatch.comps.0.useLabel>Oku</SpellOf_BriarPatch.comps.0.useLabel>
+  <SpellOf_FertileLands.label>Druid büyüsü: bereketli toprak</SpellOf_FertileLands.label>
+  <SpellOf_FertileLands.description>Druid'e toprağı nasıl daha zengin ve verimli hale getireceğini öğretir</SpellOf_FertileLands.description>
+  <SpellOf_FertileLands.comps.0.useLabel>Oku</SpellOf_FertileLands.comps.0.useLabel>
+  <SpellOf_AlterStorm.label>Buz büyüsü: Değişken Fırtına</SpellOf_AlterStorm.label>
+  <SpellOf_AlterStorm.description>Buz büyücüsüne çeşitli etkiler elde etmek için fırtına koşullarını nasıl değiştireceğini öğretir.</SpellOf_AlterStorm.description>
+  <SpellOf_AlterStorm.comps.0.useLabel>Oku</SpellOf_AlterStorm.comps.0.useLabel>
+  <SpellOf_MechaniteReprogramming.label>Teknomanser büyüsü: mekanit yeniden programlama</SpellOf_MechaniteReprogramming.label>
+  <SpellOf_MechaniteReprogramming.description>Teknomansere lif veya duyusal mekanitleri taşıyıcının özelliklerini güçlendirecek şekilde yeniden programlamayı öğretir.</SpellOf_MechaniteReprogramming.description>
+  <SpellOf_MechaniteReprogramming.comps.0.useLabel>Oku</SpellOf_MechaniteReprogramming.comps.0.useLabel>
+  <SpellOf_Overdrive.label>Teknomanser büyüsü: aşırı yükleme</SpellOf_Overdrive.label>
+  <SpellOf_Overdrive.description>Teknomansere mekanik, elektrikli ve robotik cihazların güvenlik işlevlerini hızlandırarak veya aşarak kısa süreliğine büyük ölçüde artırılmış hızda çalışmalarını sağlamayı öğretir.</SpellOf_Overdrive.description>
+  <SpellOf_Overdrive.comps.0.useLabel>Oku</SpellOf_Overdrive.comps.0.useLabel>
+  <SpellOf_Sabotage.label>Teknomanser büyüsü: sabotaj</SpellOf_Sabotage.label>
+  <SpellOf_Sabotage.description>Teknomansere hemen hemen her mekanik sistemde bir geri bildirim döngüsü oluşturarak onu feci arızalara sürüklemeyi öğretir.</SpellOf_Sabotage.description>
+  <SpellOf_Sabotage.comps.0.useLabel>Oku</SpellOf_Sabotage.comps.0.useLabel>
+  <SpellOf_TechnoShield.label>Teknomanser büyüsü: kinetik kalkan</SpellOf_TechnoShield.label>
+  <SpellOf_TechnoShield.description>Teknomansere hedefin çevresinde gelen mermileri itebilen veya giden mermilerin hızını artırabilen tek yönlü bir güç alanı oluşturmayı öğretir.</SpellOf_TechnoShield.description>
+  <SpellOf_TechnoShield.comps.0.useLabel>Oku</SpellOf_TechnoShield.comps.0.useLabel>
+  <SpellOf_BattleHymn.label>Ozan büyüsü: savaş marşı</SpellOf_BattleHymn.label>
+  <SpellOf_BattleHymn.description>Ozana savaş marşını öğretir.</SpellOf_BattleHymn.description>
+  <SpellOf_BattleHymn.comps.0.useLabel>Oku</SpellOf_BattleHymn.comps.0.useLabel>
+  <SpellOf_Blizzard.label>Buz büyüsü: tipi</SpellOf_Blizzard.label>
+  <SpellOf_Blizzard.description>Buz ve su büyücüsüne gökyüzündeki enerjiyi tipi çıkaracak şekilde nasıl yoğunlaştıracağını öğretir.</SpellOf_Blizzard.description>
+  <SpellOf_Blizzard.comps.0.useLabel>Oku</SpellOf_Blizzard.comps.0.useLabel>
+  <SpellOf_BloodMoon.label>Büyü: kanlı ay</SpellOf_BloodMoon.label>
+  <SpellOf_BloodMoon.description>Kan büyücüsüne vahşi bir kan iblisleri sürüsünü nasıl çağıracağını öğretir.</SpellOf_BloodMoon.description>
+  <SpellOf_BloodMoon.comps.0.useLabel>Oku</SpellOf_BloodMoon.comps.0.useLabel>
+  <SpellOf_EyeOfTheStorm.label>Yıldırım büyüsü: fırtınanın gözü</SpellOf_EyeOfTheStorm.label>
+  <SpellOf_EyeOfTheStorm.description>Yıldırım büyücüsüne bir fırtınanın dizginsiz öfkesini küçük bir kürede tutmayı ve onu belirli bir yörünge boyunca yansıtmayı öğretir.</SpellOf_EyeOfTheStorm.description>
+  <SpellOf_EyeOfTheStorm.comps.0.useLabel>Oku</SpellOf_EyeOfTheStorm.comps.0.useLabel>
+  <SpellOf_Firestorm.label>Ateş büyüsü: ateş fırtınası</SpellOf_Firestorm.label>
+  <SpellOf_Firestorm.description>Ateş büyücüsüne ateş fırtınası yaratmayı öğretir.</SpellOf_Firestorm.description>
+  <SpellOf_Firestorm.comps.0.useLabel>Oku</SpellOf_Firestorm.comps.0.useLabel>
+  <SpellOf_FoldReality.label>Karanlık büyücü büyüsü: geçit</SpellOf_FoldReality.label>
+  <SpellOf_FoldReality.description>Karanlık büyücüye koloniler arasında geçici bir pencere açmak için gerçekliği nasıl katlayacağını öğretir.</SpellOf_FoldReality.description>
+  <SpellOf_FoldReality.comps.0.useLabel>Oku</SpellOf_FoldReality.comps.0.useLabel>
+  <SpellOf_GuardianSpirit.label>Şaman büyüsü: koruyucu ruh</SpellOf_GuardianSpirit.label>
+  <SpellOf_GuardianSpirit.description>Şamana bir koruyucu ruh çağırmayı öğretir.</SpellOf_GuardianSpirit.description>
+  <SpellOf_GuardianSpirit.comps.0.useLabel>Oku</SpellOf_GuardianSpirit.comps.0.useLabel>
+  <SpellOf_HolyWrath.label>Paladin büyüsü: kutsal gazap</SpellOf_HolyWrath.label>
+  <SpellOf_HolyWrath.description>Paladine tanrıların gazabını çağırmayı öğretir.</SpellOf_HolyWrath.description>
+  <SpellOf_HolyWrath.comps.0.useLabel>Oku</SpellOf_HolyWrath.comps.0.useLabel>
+  <SpellOf_LichForm.label>Ölü Diriltici büyüsü: liç formu</SpellOf_LichForm.label>
+  <SpellOf_LichForm.description>Ölü Dirilticiye liç formunu öğretir.</SpellOf_LichForm.description>
+  <SpellOf_LichForm.comps.0.useLabel>Oku</SpellOf_LichForm.comps.0.useLabel>
+  <SpellOf_LivingWall.label>Golemanser büyüsü: Canlı duvar</SpellOf_LivingWall.label>
+  <SpellOf_LivingWall.description>Golemansere bir duvara kendi iradesini nasıl vereceğini öğretir.</SpellOf_LivingWall.description>
+  <SpellOf_LivingWall.comps.0.useLabel>Oku</SpellOf_LivingWall.comps.0.useLabel>
+  <SpellOf_Meteor.label>Geomanser büyüsü: meteor</SpellOf_Meteor.label>
+  <SpellOf_Meteor.description>Geomansere bir alanı taş ve enkaz altında gömmek için devasa bir meteor çağırmayı öğretir.</SpellOf_Meteor.description>
+  <SpellOf_Meteor.comps.0.useLabel>Oku</SpellOf_Meteor.comps.0.useLabel>
+  <SpellOf_OrbitalStrike.label>Teknomanser büyüsü: yörünge saldırısı</SpellOf_OrbitalStrike.label>
+  <SpellOf_OrbitalStrike.description>Teknomansere antik uydulara ve yörünge sistemlerine erişip bunları bir yörünge saldırısı başlatmak için nasıl kullanacağını öğretir.</SpellOf_OrbitalStrike.description>
+  <SpellOf_OrbitalStrike.comps.0.useLabel>Oku</SpellOf_OrbitalStrike.comps.0.useLabel>
+  <SpellOf_PsychicShock.label>Büyüleyici büyüsü: psişik şok</SpellOf_PsychicShock.label>
+  <SpellOf_PsychicShock.description>Büyüleyiciye en yakın piyona çarpıp ondan yansıyan güçlü bir psişik şok yaymak için psişik yeteneklerini nasıl kullanacağını öğretir.</SpellOf_PsychicShock.description>
+  <SpellOf_PsychicShock.comps.0.useLabel>Oku</SpellOf_PsychicShock.comps.0.useLabel>
+  <SpellOf_Recall.label>Kronomanser büyüsü: geri dönüş</SpellOf_Recall.label>
+  <SpellOf_Recall.description>Kronomansere fiziksel varlığını geçmişteki bir duruma nasıl döndüreceğini öğretir.</SpellOf_Recall.description>
+  <SpellOf_Recall.comps.0.useLabel>Oku</SpellOf_Recall.comps.0.useLabel>
+  <SpellOf_RegrowLimb.label>Druid büyüsü: uzuv yetiştir</SpellOf_RegrowLimb.label>
+  <SpellOf_RegrowLimb.description>Druid'e doğayı, arkana güçlerini ve tıbbı birleştirerek uzuvları nasıl yenileyeceğini öğretir.</SpellOf_RegrowLimb.description>
+  <SpellOf_RegrowLimb.comps.0.useLabel>Oku</SpellOf_RegrowLimb.comps.0.useLabel>
+  <SpellOf_Resurrection.label>Rahip büyüsü: diriliş</SpellOf_Resurrection.label>
+  <SpellOf_Resurrection.description>Rahibe yakın zamanda ölmüş birine yaşam kıvılcımını nasıl geri vereceğini öğretir.</SpellOf_Resurrection.description>
+  <SpellOf_Resurrection.comps.0.useLabel>Oku</SpellOf_Resurrection.comps.0.useLabel>
+  <SpellOf_Scorn.label>Sükübüs büyüsü: hor görme</SpellOf_Scorn.label>
+  <SpellOf_Scorn.description>Sükübüse iblisimsi kalbinde gizlenen tüm kini nasıl serbest bırakacağını öğretir.</SpellOf_Scorn.description>
+  <SpellOf_Scorn.comps.0.useLabel>Oku</SpellOf_Scorn.comps.0.useLabel>
+  <SpellOf_Shapeshift.label>Büyüleyici büyüsü: şekil değiştirme</SpellOf_Shapeshift.label>
+  <SpellOf_Shapeshift.description>Büyüleyiciye kimliğini kaybetmeden kendi üzerinde dönüşüm yapmayı öğretir.</SpellOf_Shapeshift.description>
+  <SpellOf_Shapeshift.comps.0.useLabel>Oku</SpellOf_Shapeshift.comps.0.useLabel>
+  <SpellOf_SummonPoppi.label>Çağırıcı büyüsü: Poppi çağır</SpellOf_SummonPoppi.label>
+  <SpellOf_SummonPoppi.description>Çağırıcıya bir grup sevimli ve hoş Poppi'yi nasıl çağıracağını öğretir.</SpellOf_SummonPoppi.description>
+  <SpellOf_SummonPoppi.comps.0.useLabel>Oku</SpellOf_SummonPoppi.comps.0.useLabel>
+  <SpellOf_SpiritOfLight.label>Işık büyücüsü büyüsü: ışık ruhu</SpellOf_SpiritOfLight.label>
+  <SpellOf_SpiritOfLight.description>Işık büyücüsüne bir ışık ruhunu nasıl çağıracağını öğretir.</SpellOf_SpiritOfLight.description>
+  <SpellOf_SpiritOfLight.comps.0.useLabel>Oku</SpellOf_SpiritOfLight.comps.0.useLabel>
+  <SkillOf_ThrowingKnife.label>Dövüş becerisi: fırlatma bıçağı</SkillOf_ThrowingKnife.label>
+  <SkillOf_ThrowingKnife.description>Savaşçı sınıfına bıçak fırlatma becerisini öğretir. Barışçıllar bu beceriyi öğrenemez.</SkillOf_ThrowingKnife.description>
+  <SkillOf_ThrowingKnife.comps.0.useLabel>Oku</SkillOf_ThrowingKnife.comps.0.useLabel>
+  <SkillOf_BurningFury.label>Dövüş becerisi: yakıcı öfke</SkillOf_BurningFury.label>
+  <SkillOf_BurningFury.description>Savaşçı sınıfına yakıcı öfke aurasını etkinleştirmeyi öğretir.</SkillOf_BurningFury.description>
+  <SkillOf_BurningFury.comps.0.useLabel>Oku</SkillOf_BurningFury.comps.0.useLabel>
+  <SkillOf_FightersFocus.label>Dövüş becerisi: dövüşçü odağı</SkillOf_FightersFocus.label>
+  <SkillOf_FightersFocus.description>Savaşçı sınıfına büyük zihinsel ve fiziksel yüke dayanmak için Dayanıklılık ayırmaya kendini adamayı öğretir.</SkillOf_FightersFocus.description>
+  <SkillOf_FightersFocus.comps.0.useLabel>Oku</SkillOf_FightersFocus.comps.0.useLabel>
+  <SkillOf_GearRepair.label>Dövüş becerisi: ekipman onarımı</SkillOf_GearRepair.label>
+  <SkillOf_GearRepair.description>Savaşçı sınıfına aşınmış ekipmanı korumak ve onarmak için Dayanıklılığının bir kısmını ayırmayı öğretir.</SkillOf_GearRepair.description>
+  <SkillOf_GearRepair.comps.0.useLabel>Oku</SkillOf_GearRepair.comps.0.useLabel>
+  <SkillOf_HeavyBlow.label>Dövüş becerisi: ağır darbe</SkillOf_HeavyBlow.label>
+  <SkillOf_HeavyBlow.description>Savaşçı sınıfına her saldırının gücünü artırmak için Dayanıklılığının bir kısmını ayırmayı öğretir.</SkillOf_HeavyBlow.description>
+  <SkillOf_HeavyBlow.comps.0.useLabel>Oku</SkillOf_HeavyBlow.comps.0.useLabel>
+  <SkillOf_InnerHealing.label>Dövüş becerisi: içsel iyileşme</SkillOf_InnerHealing.label>
+  <SkillOf_InnerHealing.description>Savaşçı sınıfına iyileşme hızını artırmak ve hastalıklara karşı bağışıklığı iyileştirmek için Dayanıklılık ve fiziksel enerji ayırmayı öğretir.</SkillOf_InnerHealing.description>
+  <SkillOf_InnerHealing.comps.0.useLabel>Oku</SkillOf_InnerHealing.comps.0.useLabel>
+  <SkillOf_Legion.label>Dövüş becerisi: lejyon</SkillOf_Legion.label>
+  <SkillOf_Legion.description>Savaşçıya başka bir dövüşçü sınıfından bir savaş tekniğini nasıl tekrarlayacağını öğretir.</SkillOf_Legion.description>
+  <SkillOf_Legion.comps.0.useLabel>Oku</SkillOf_Legion.comps.0.useLabel>
+  <SkillOf_PommelStrike.label>Dövüş becerisi: Kabza Darbesi</SkillOf_PommelStrike.label>
+  <SkillOf_PommelStrike.description>Savaşçı sınıfına hedefi sersemletmek veya bayıltmak için ölümcül olmayan bir darbe indirmeyi öğretir.</SkillOf_PommelStrike.description>
+  <SkillOf_PommelStrike.comps.0.useLabel>Oku</SkillOf_PommelStrike.comps.0.useLabel>
+  <SkillOf_Sprint.label>Dövüş becerisi: depar</SkillOf_Sprint.label>
+  <SkillOf_Sprint.description>Savaşçı sınıfına artırılmış hızda hareket etmeyi öğretir.</SkillOf_Sprint.description>
+  <SkillOf_Sprint.comps.0.useLabel>Oku</SkillOf_Sprint.comps.0.useLabel>
+  <SkillOf_StrongBack.label>Dövüş becerisi: güçlü sırt</SkillOf_StrongBack.label>
+  <SkillOf_StrongBack.description>Savaşçı sınıfına taşıma kapasitesini artırmak için Dayanıklılık rezervi ayırmayı öğretir.</SkillOf_StrongBack.description>
+  <SkillOf_StrongBack.comps.0.useLabel>Oku</SkillOf_StrongBack.comps.0.useLabel>
+  <SkillOf_Taunt.label>Dövüş becerisi: kışkırtma</SkillOf_Taunt.label>
+  <SkillOf_Taunt.description>Savaşçı sınıfına yakındaki düşmanlarla nasıl alay edip onları kışkırtacağını öğretir.</SkillOf_Taunt.description>
+  <SkillOf_Taunt.comps.0.useLabel>Oku</SkillOf_Taunt.comps.0.useLabel>
+  <SkillOf_TempestStrike.label>Dövüş becerisi: fırtına darbesi</SkillOf_TempestStrike.label>
+  <SkillOf_TempestStrike.description>Savaşçıya silahını kullanarak hızlı bir ardışıklıkta darbe indirme tekniğini öğretir.</SkillOf_TempestStrike.description>
+  <SkillOf_TempestStrike.comps.0.useLabel>Oku</SkillOf_TempestStrike.comps.0.useLabel>
+  <SkillOf_ThickSkin.label>Dövüş becerisi: kalın deri</SkillOf_ThickSkin.label>
+  <SkillOf_ThickSkin.description>Savaşçı sınıfına zırh değerlerini ve sıcaklık eşiğini artırmak için Dayanıklılık rezervi ayırmayı öğretir.</SkillOf_ThickSkin.description>
+  <SkillOf_ThickSkin.comps.0.useLabel>Oku</SkillOf_ThickSkin.comps.0.useLabel>
+  <SkillOf_HerbalBliss.label>Eczacı tarifi: Saadet</SkillOf_HerbalBliss.label>
+  <SkillOf_HerbalBliss.description>Eczacıya neredeyse tüm duyguları ve acıyı tamamen maskeleyebilen bir saadet durumu yaratan Saadet adlı ilacı nasıl yapacağını öğretir. Bu ilaç ayrıca beceri kaybına neden olur ve beceri kazanımını büyük ölçüde yavaşlatır.</SkillOf_HerbalBliss.description>
+  <SkillOf_HerbalBliss.comps.0.useLabel>Oku</SkillOf_HerbalBliss.comps.0.useLabel>
+  <SkillOf_HerbalClarity.label>Eczacı tarifi: Berraklık</SkillOf_HerbalClarity.label>
+  <SkillOf_HerbalClarity.description>Eczacıya büyü direncini düşüren, büyücülere mana yenilenmesinde büyük bir artış sağlayan ve psişik duyarlılığı yükselten Berraklık adlı ilacı nasıl yapacağını öğretir. Ayrıca zihinsel kararlılıkta bozulmaya yol açabilir.</SkillOf_HerbalClarity.description>
+  <SkillOf_HerbalClarity.comps.0.useLabel>Oku</SkillOf_HerbalClarity.comps.0.useLabel>
+  <GemstoneOfInsight_Magic.label>Büyü sezgisi taşı</GemstoneOfInsight_Magic.label>
+  <GemstoneOfInsight_Magic.description>Kullanıcıyı büyülü bir ruhla doldurarak ona "büyü yetenekli" kişilik özelliğini kazandırır.
+
+** Not: Bu eşyayı kullanmak, kullanıcının en fazla 7 özelliği varsa rastgele bir özelliği değiştirir. Mevcut büyücü veya savaşçı özellikleri olan bir piyon tarafından kullanılamaz**</GemstoneOfInsight_Magic.description>
+  <GemstoneOfInsight_Magic.comps.0.useLabel>Kullan</GemstoneOfInsight_Magic.comps.0.useLabel>
+  <GemstoneOfInsight_Might.label>Kudret sezgisi taşı</GemstoneOfInsight_Might.label>
+  <GemstoneOfInsight_Might.description>Kullanıcıyı bir savaşçı ruhuyla doldurarak ona "fiziksel usta" özelliğini kazandırır.
+
+** Not: Bu eşyayı kullanmak, kullanıcının en fazla 7 özelliği varsa rastgele bir özelliği değiştirir. Mevcut büyü veya savaşçı özellikleri olan bir piyon tarafından kullanılamaz**</GemstoneOfInsight_Might.description>
+  <GemstoneOfInsight_Might.comps.0.useLabel>Kullan</GemstoneOfInsight_Might.comps.0.useLabel>
+</LanguageData>

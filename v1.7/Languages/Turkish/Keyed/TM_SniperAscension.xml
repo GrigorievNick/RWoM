@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SniperAscensionRequirements>Kudret seviyesi {0}/30. İki sınavdan birini tamamla: {1}/6 kurtarmayı koru veya {2}/8 tahliye talimini bitir.</TM_SniperAscensionRequirements>
+  <TM_SniperAscensionDrillHint>Aralarında en az 12 kare olan iki koloni yatağı seç. Keskin nişancı her istasyonda prova yapar. Günde bir tamamlanmış talim sayılır.</TM_SniperAscensionDrillHint>
+  <TM_SniperAscensionLearned>Yükseliş tekniği: {0}.</TM_SniperAscensionLearned>
+  <TM_SniperAscend>Yükseliş tekniğini seç</TM_SniperAscend>
+  <TM_SniperChooseCloak>{0} — gizlenme (kalıcı seçim)</TM_SniperChooseCloak>
+  <TM_SniperChooseOpening>{0} — sürekli ateş (kalıcı seçim)</TM_SniperChooseOpening>
+  <TM_SniperBeginDrill>Tahliye provası yap</TM_SniperBeginDrill>
+  <TM_SniperDrillFirst>İlk koloni yatağını seç.</TM_SniperDrillFirst>
+  <TM_SniperDrillSecond>İlkinden en az 12 kare uzaklıkta ikinci bir koloni yatağı seç.</TM_SniperDrillSecond>
+  <TM_SniperAscensionRescueHint>Etkin bir tehdit sırasında keskin nişancıyı menzilli bir silahla seferber et. Başka bir kolonist yaralı bir müttefiki getirirken kurtarma yatağını 35 kare içinde görüş alanında tut. Kurtarılan her müttefik bir kez sayılır.</TM_SniperAscensionRescueHint>
+  <TM_SniperOpeningUnavailable>Tek Açıklık, %60 Dayanıklılık ve tamamlanmış bekleme süresi gerekir.</TM_SniperOpeningUnavailable>
+</LanguageData>

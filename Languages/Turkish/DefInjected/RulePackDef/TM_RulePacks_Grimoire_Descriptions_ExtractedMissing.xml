@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Description_CombatTechnique.rulePack.rulesStrings>
+		<li>subject-&gt;[subject_Might]</li>
+		<li>object-&gt;[subject_teachingType]</li>
+		<li>desc-&gt;[discussion].
+
+[anecdote].
+
+[quality_statement].</li>
+		<li>discussion-&gt;Bu [object], [subject] konusunda [useful_information] sunar[detail]</li>
+		<li>discussion-&gt;Bu [object], yazarın [subject] alanındaki otoritesini kanıtlar[detail]</li>
+		<li>discussion-&gt;[subject] alanında [understanding_synonym] arayanlar, bu [notable_adjective] [textbook] çalışmasına yönelir[detail]</li>
+		<li>discussion-&gt;[subject] üzerine [object_adjective] bir [object][detail]</li>
+		<li>object_adjective-&gt;tozlu</li>
+		<li>object_adjective-&gt;kadim</li>
+		<li>object_adjective-&gt;yıpranmış</li>
+		<li>detail-&gt;. Özellikle [subject] ustalığının inceliklerini ayrıntılı biçimde ele alır</li>
+		<li>detail-&gt;. Karmaşık bir konuda kısa ama öz bir kılavuzdur</li>
+		<li>detail-&gt;. Giriş bölümünde, [ANYPAWN_label] döneminde bu yaklaşımın alanda çığır açıcı sayıldığı belirtiliyor</li>
+		<li>detail-&gt;. [note_location] kısmında şu not düşülmüş: “[subject] yolundaki gerçek [students], [ANYPAWN_label] imzalı bu kitabı es geçemez”</li>
+		<li>detail-&gt;. Konular adım adım işlenmiş ve kolayca takip ediliyor</li>
+		<li>detail(quality[less_than]4)-&gt;, ancak yazar zaman zaman sonuçlara varmakta fazla acele ediyor</li>
+		<li>detail(quality[greater_than]3)-&gt;. Nadir görülen bir özenle kaleme alınmış kapsamlı bir eser</li>
+		<li>detail(quality[greater_than]4)-&gt;. Bu [object] ince metal levhalardan yapılmış sayfalara sahip</li>
+		<li>detail(quality[greater_than]5)-&gt;. Tüm [object] zincirlerle sarılmış</li>
+		<li>detail-&gt;. [object] kapağında tuhaf çizikler göze çarpıyor</li>
+		<li>detail-&gt;. [object] kapağını kurumuş kan lekeleri lekeliyor</li>
+		<li>detail(quality[less_than]3)-&gt;, ancak yazarın söylemi zaman zaman asıl konudan uzaklaştırıyor</li>
+		<li>detail(quality[less_than]3)-&gt;, ayrıca sayfaların bir kısmı tamamen yırtılıp koparılmış</li>
+		<li>students-&gt;öğrenciler</li>
+		<li>students-&gt;meraklılar</li>
+		<li>students-&gt;uygulayıcılar</li>
+		<li>students-&gt;savaşçılar</li>
+		<li>students-&gt;dövüşçüler</li>
+		<li>quality_statement-&gt;[exterior_quality] [page_quality]</li>
+		<li>anecdote-&gt;Tenha bir dojoda, [ANYPAWN_possessive] yorulmak bilmeyen [skill_combat] tutkusuyla ünlü deneyimli [author_type] [ANYPAWN_label] yanına bir çırak aldı. Her sabah yeni dövüş teknikleri çalışmak üzere [combatLocation] içinde buluşurlardı. [ANYPAWN_label] her hareketi kusursuz bir kesinlikle gösterir, tekniğin ölümcül etkinliğe nasıl ulaştığını açıklardı.</li>
+		<li>anecdote-&gt;Efsanelere göre [ANYPAWN_nameFull] ünlü bir [author_type] idi. Bu [object], [ANYPAWN_label] tarafından [skill_combat] sanatının nasıl kusursuzlaştırıldığını anlamayı sağlar.</li>
+		<li>anecdote-&gt;Kronikler, [worldname] halkının [ANYPAWN_nameFull] ve [ANYPAWN_possessive] savaş tutkusunu hâlâ hatırladığını yazar. Bu [object], [skill_combat] ustalığını öğretir.</li>
+		<li>anecdote-&gt;Arşiv kayıtlarına göre düşman bir komutanla yapılan ölümcül bir düello, [author_type] [ANYPAWN_nameFull] için son oldu. Bu [object], [ANYPAWN_label] tarafından [skill_combat] gelişimi üzerine bırakılan son öğütleri korur.</li>
+		<li>anecdote-&gt;Kayıtlara göre [ANYPAWN_nameFull] son günlerini [worldname] üzerindeki ünlü bir akademide öğrenci yetiştirerek geçirdi. Bu kitap, [ANYPAWN_possessive] [skill_combat] derslerinden derlenmiştir.</li>
+		<li>anecdote-&gt;Yüksek binalar arasına gizlenmiş gürültülü bir şehirde, yalnızca inisiyelerin bildiği [combatLocation] içine açılan gizli bir giriş vardı. Orada, her türden silahın arasında sert bir [author_type], akıcı ve kesin hareketlerle öğrencilere [skill_combat] sanatını öğretiyordu.</li>
+		<li>student_learn-&gt;kavramak</li>
+		<li>student_learn-&gt;öğrenmek</li>
+		<li>student_learn-&gt;ustalaşmak</li>
+		<li>student_learn-&gt;anlamak</li>
+		<li>student_learn-&gt;özünü görmek</li>
+		<li>student_learn-&gt;kontrol altına almak</li>
+		<li>author_type-&gt;dövüşçü</li>
+		<li>author_type-&gt;ninja</li>
+		<li>author_type-&gt;savaşçı</li>
+		<li>author_type-&gt;komutan</li>
+		<li>author_type-&gt;fatih</li>
+		<li>author_type-&gt;gladyatör</li>
+		<li>author_type-&gt;ölüm şövalyesi</li>
+		<li>author_type-&gt;samuray</li>
+		<li>author_type-&gt;paralı asker</li>
+		<li>author_type-&gt;düellocu</li>
+		<li>author_type-&gt;vahşi savaşçı</li>
+		<li>author_type-&gt;izci</li>
+		<li>author_type-&gt;biçici</li>
+		<li>author_type-&gt;gölge</li>
+		<li>author_type-&gt;kılıç dansçısı</li>
+		<li>skill_combat-&gt;hız</li>
+		<li>skill_combat-&gt;güç</li>
+		<li>skill_combat-&gt;kurnazlık</li>
+		<li>skill_combat-&gt;isabet</li>
+		<li>skill_combat-&gt;dayanıklılık</li>
+		<li>skill_combat-&gt;çeviklik</li>
+		<li>skill_combat-&gt;metanet</li>
+		<li>skill_combat-&gt;kesinlik</li>
+		<li>skill_combat-&gt;strateji</li>
+		<li>skill_combat-&gt;taktik</li>
+		<li>skill_combat-&gt;vahşilik</li>
+		<li>skill_combat-&gt;savunma</li>
+		<li>skill_combat-&gt;denge</li>
+		<li>skill_combat-&gt;dikkat</li>
+		<li>skill_combat-&gt;teknik</li>
+		<li>skill_combat-&gt;refleks</li>
+		<li>skill_combat-&gt;kudret</li>
+		<li>skill_combat-&gt;odaklanma</li>
+		<li>skill_combat-&gt;disiplin</li>
+		<li>combatLocation-&gt;tenha bir dojo</li>
+		<li>combatLocation-&gt;kadim bir savaş alanı</li>
+		<li>combatLocation-&gt;terk edilmiş bir arena</li>
+		<li>combatLocation-&gt;bir dağ zirvesi</li>
+		<li>combatLocation-&gt;gizli bir tapınak</li>
+		<li>combatLocation-&gt;ıssız bir orman</li>
+		<li>combatLocation-&gt;rüzgârlı bir plato</li>
+		<li>combatLocation-&gt;yer altı salonu</li>
+		<li>textbook-&gt;ders kitabı</li>
+		<li>textbook-&gt;kılavuz</li>
+		<li>textbook(p=6)-&gt;kitap</li>
+		<li>textbook-&gt;el kitabı</li>
+		<li>textbook-&gt;derleme</li>
+		<li>textbook-&gt;inceleme</li>
+		<li>textbook-&gt;kaynak</li>
+		<li>object-&gt;inceleme</li>
+		<li>note_location-&gt;ön kapak</li>
+		<li>note_location-&gt;arka kapak</li>
+		<li>note_location-&gt;ilk sayfa</li>
+		<li>note_location-&gt;son sayfa</li>
+		<li>note_location-&gt;kenar boşlukları</li>
+		<li>note_location-&gt;başlık sayfası</li>
+		<li>useful_information-&gt;faydalı bilgiler</li>
+		<li>useful_information-&gt;değerli gözlemler</li>
+		<li>useful_information-&gt;pratik ipuçları</li>
+		<li>useful_information-&gt;önemli ayrıntılar</li>
+		<li>understanding_synonym-&gt;bilgi</li>
+		<li>understanding_synonym-&gt;kavrayış</li>
+		<li>understanding_synonym-&gt;ustalık</li>
+		<li>understanding_synonym-&gt;sanat</li>
+		<li>notable_adjective-&gt;ünlü</li>
+		<li>notable_adjective-&gt;gösterişsiz</li>
+		<li>notable_adjective-&gt;klasik</li>
+		<li>notable_adjective-&gt;zamansız</li>
+		<li>notable_adjective-&gt;zarif</li>
+		<li>notable_adjective-&gt;pratik</li>
+		<li>exterior_quality(quality[greater_than]4)-&gt;Dışarıdan bakıldığında bu kitap büyük bir ustalıkla ciltlenmiş ve</li>
+		<li>exterior_quality(quality[greater_than]4)-&gt;Gerçek bir ciltçilik başyapıtı: kitap parıldıyor ve</li>
+		<li>exterior_quality(quality[less_than]5,quality[greater_than]1)-&gt;Bu kitap daha iyi günler görmüş ama</li>
+		<li>exterior_quality(quality[less_than]2)-&gt;İlk bakışta kitap sağlam görünüyor ama</li>
+		<li>page_quality-&gt;sayfaları [page_condition]</li>
+		<li>page_condition(quality[greater_than]4)-&gt;[page_excellent]</li>
+		<li>page_condition(quality[less_than]5,quality[greater_than]1)-&gt;[page_decent]</li>
+		<li>page_condition(quality[less_than]2)-&gt;[page_awful]</li>
+		<li>page_excellent-&gt;hiç dokunulmamış gibi</li>
+		<li>page_excellent-&gt;mükemmel durumda</li>
+		<li>page_excellent-&gt;tertemiz</li>
+		<li>page_decent-&gt;oldukça iyi durumda</li>
+		<li>page_decent-&gt;kırışık olsa da okunabilir durumda</li>
+		<li>page_awful-&gt;ağır hasarlı</li>
+		<li>page_awful-&gt;koyu lekelerle kaplı</li>
+		<li>page_awful-&gt;neredeyse okunamaz halde</li>
+		<li>worldname-&gt;[glitterworld]</li>
+		<li>worldname-&gt;[urbworld]</li>
+		<li>worldname-&gt;[deadworld]</li>
+		<li>worldname-&gt;[rimworld]</li>
+		<li>worldname-&gt;[coreworld]</li>
+		<li>worldname-&gt;[warworld]</li>
+		<li>worldname-&gt;[iceworld]</li>
+		<li>worldname-&gt;[medievalworld]</li>
+		<li>glitterworld-&gt;Kalthas IV</li>
+		<li>urbworld-&gt;Euterpe</li>
+		<li>deadworld-&gt;Callos IX</li>
+		<li>rimworld-&gt;Filson</li>
+		<li>coreworld-&gt;Novaroma</li>
+		<li>warworld-&gt;Kemia</li>
+		<li>iceworld-&gt;Yttak</li>
+		<li>medievalworld-&gt;Chelis</li>
+	</TM_Description_CombatTechnique.rulePack.rulesStrings>
+	<TM_Description_Grimoire.rulePack.rulesStrings>
+		<li>subject-&gt;[subject_Magic]</li>
+		<li>object-&gt;[subject_bookType]</li>
+		<li>desc-&gt;[discussion].
+
+[anecdote].
+
+[quality_statement].</li>
+		<li>discussion-&gt;Bu [object], [subject] konusunda [useful_information] içerir[detail]</li>
+		<li>discussion-&gt;Bu [object], yazarın [subject] alanındaki uzmanlık itibarını pekiştirir[detail]</li>
+		<li>discussion-&gt;[subject] alanında [understanding_synonym] arayanlar sıklıkla bu [notable_adjective] [textbook] çalışmasına başvurur[detail]</li>
+		<li>discussion-&gt;[subject] konusuna adanmış [object_adjective] bir [object][detail]</li>
+		<li>object_adjective-&gt;tozlu</li>
+		<li>object_adjective-&gt;kadim</li>
+		<li>object_adjective-&gt;yıpranmış</li>
+		<li>detail-&gt;. Özellikle [subject] kontrolünün inceliklerini ayrıntılı biçimde ele alır</li>
+		<li>detail-&gt;. Çetin bir konuda kısa ama doyurucu bir kılavuzdur</li>
+		<li>detail-&gt;. Giriş bölümünde, [ANYPAWN_label] döneminde bunun tamamen yeni bir yaklaşım sayıldığı belirtiliyor</li>
+		<li>detail-&gt;. [note_location] kısmında şu not düşülmüş: “[subject] yolundaki gerçek [students], [ANYPAWN_label] imzalı bu kitabı es geçemez”</li>
+		<li>detail-&gt;. Konular adım adım işlenmiş ve şaşırtıcı derecede akıcı okunuyor</li>
+		<li>detail(quality[less_than]4)-&gt;, ancak yazar zaman zaman aşırı süslü anlatıma kapılıyor</li>
+		<li>detail(quality[greater_than]3)-&gt;. Konuya büyük özen gösterilerek kaleme alınmış kapsamlı bir eser</li>
+		<li>detail(quality[greater_than]4)-&gt;. Bu [object] insan derisinden yapılmış sayfalara sahip</li>
+		<li>detail(quality[greater_than]5)-&gt;. Tüm [object] parlayan rünlerle kaplı</li>
+		<li>detail-&gt;. [object] kapağında tuhaf çizikler göze çarpıyor</li>
+		<li>detail-&gt;. [object] kapağını kurumuş kan lekeleri lekeliyor</li>
+		<li>students-&gt;öğrenciler</li>
+		<li>students-&gt;meraklılar</li>
+		<li>students-&gt;uygulayıcılar</li>
+		<li>students-&gt;büyücüler</li>
+		<li>students-&gt;efsun ustaları</li>
+		<li>quality_statement-&gt;[exterior_quality] [page_quality]</li>
+		<li>anecdote-&gt;[magicLocation] içinde, [subject] alanında [ANYPAWN_possessive] [author_skillLevel] ile tanınan [author_adjective] [author_type] [ANYPAWN_nameFull] yanına bir çırak aldı. Her sabah [magicLocation] boyunca yürüyerek yeni [phenomena] keşfettiler. Büyücü her olguyu kadim büyüler fısıldayarak dikkatle çözdü ve çırağa büyünün özünü anlattı.</li>
+		<li>anecdote-&gt;[note_location] üzerindeki bir nota göre, [ANYPAWN_nameFull] birçok disiplinin ustası olarak ün salmıştı.</li>
+		<li>anecdote-&gt;[note_location] üzerindeki yazıda, [worldname] halkının [ANYPAWN_nameFull] ile [ANYPAWN_possessive] [subject] sevgisini hâlâ hatırladığı söyleniyor.</li>
+		<li>anecdote-&gt;[note_location] üzerindeki bir nota göre yazar [ANYPAWN_nameFull], yayından kısa süre sonra enerjilerin iç içe geçtiği ölümcül bir kazada hayatını kaybetti.</li>
+		<li>anecdote-&gt;Kısa özete bakılırsa [ANYPAWN_nameFull] son yıllarını [coreworld] akademisinde ders vererek geçirmiş. Bu kitap, [ANYPAWN_possessive] derslerinden derlenmiştir.</li>
+		<li>anecdote-&gt;Kalabalık bir şehirde, yalnızca inisiyelerin bildiği [magicLocation] içine açılan gizli bir geçit vardı. Orada, büyünün tüm dallarına dair eserlerle dolu raflar arasında eksantrik bir [author_type], öğrencilere [author_action] yoluyla [subject] disiplinini [student_learn] öğretiyordu.</li>
+		<li>author_item-&gt;kırık parça</li>
+		<li>author_item-&gt;karanlık</li>
+		<li>author_item-&gt;ışık</li>
+		<li>author_item-&gt;parça</li>
+		<li>author_item-&gt;illüzyon</li>
+		<li>author_item-&gt;efsun</li>
+		<li>author_item-&gt;rün</li>
+		<li>author_item-&gt;portal</li>
+		<li>author_item-&gt;mühür</li>
+		<li>author_item-&gt;lanet</li>
+		<li>author_item-&gt;tılsım</li>
+		<li>author_event-&gt;Kaos</li>
+		<li>author_event-&gt;Kargaşa</li>
+		<li>author_event-&gt;Felaket</li>
+		<li>author_event-&gt;Afet</li>
+		<li>author_event-&gt;Panik</li>
+		<li>student_learn-&gt;kavramayı</li>
+		<li>student_learn-&gt;incelemeyi</li>
+		<li>student_learn-&gt;özümsemeyi</li>
+		<li>student_learn-&gt;anlamayı</li>
+		<li>student_learn-&gt;yönetmeyi</li>
+		<li>student_learn-&gt;kontrol etmeyi</li>
+		<li>author_adjective-&gt;yaşlı</li>
+		<li>author_adjective-&gt;uğursuz</li>
+		<li>author_adjective-&gt;güzel</li>
+		<li>author_adjective-&gt;bilge</li>
+		<li>author_adjective-&gt;kadim</li>
+		<li>author_adjective-&gt;kudretli</li>
+		<li>author_adjective-&gt;unutulmuş</li>
+		<li>author_adjective-&gt;gizemli</li>
+		<li>author_type-&gt;büyücü</li>
+		<li>author_type-&gt;efsuncu</li>
+		<li>author_type-&gt;cadı</li>
+		<li>author_type-&gt;kara büyücü</li>
+		<li>author_type-&gt;majisyen</li>
+		<li>author_type-&gt;çağırıcı</li>
+		<li>author_type-&gt;ölüm büyücüsü</li>
+		<li>author_type-&gt;başbüyücü</li>
+		<li>author_skillLevel-&gt;ustalığı</li>
+		<li>author_skillLevel-&gt;üstünlüğü</li>
+		<li>author_skillLevel-&gt;derin bilgisi</li>
+		<li>author_skillLevel-&gt;nadir yeteneği</li>
+		<li>author_action-&gt;büyünün doğrudan içine kontrol düğümleri örme</li>
+		<li>author_action-&gt;gerçekliğin kendisini değiştiren iksirler hazırlama</li>
+		<li>author_action-&gt;eterin sırlarını fısıldayan yoldaş ruhlar çağırma</li>
+		<li>author_action-&gt;kozmik enerjiyi tutan eserler dövme</li>
+		<li>author_action-&gt;elementleri bağlamak için taşlara rünler oyma</li>
+		<li>phenomena-&gt;sırlar</li>
+		<li>phenomena-&gt;harikalar</li>
+		<li>phenomena-&gt;anomaliler</li>
+		<li>phenomena-&gt;bilmeceler</li>
+		<li>phenomena-&gt;olgular</li>
+		<li>magicLocation-&gt;tenha bir koru</li>
+		<li>magicLocation-&gt;yüzen bir kütüphane</li>
+		<li>magicLocation-&gt;büyülü bir bahçe</li>
+		<li>magicLocation-&gt;astral düzlem</li>
+		<li>magicLocation-&gt;kadim bir şehir</li>
+		<li>magicLocation-&gt;eterik diyar</li>
+		<li>textbook-&gt;ders kitabı</li>
+		<li>textbook-&gt;kılavuz</li>
+		<li>textbook-&gt;kitap</li>
+		<li>textbook-&gt;derleme</li>
+		<li>textbook-&gt;inceleme</li>
+		<li>textbook-&gt;kaynak</li>
+		<li>note_location-&gt;ön kapak</li>
+		<li>note_location-&gt;arka kapak</li>
+		<li>note_location-&gt;ilk sayfa</li>
+		<li>note_location-&gt;son sayfa</li>
+		<li>note_location-&gt;kenar boşlukları</li>
+		<li>note_location-&gt;başlık sayfası</li>
+		<li>useful_information-&gt;faydalı bilgiler</li>
+		<li>useful_information-&gt;değerli gözlemler</li>
+		<li>useful_information-&gt;pratik ipuçları</li>
+		<li>useful_information-&gt;önemli ayrıntılar</li>
+		<li>understanding_synonym-&gt;bilgi</li>
+		<li>understanding_synonym-&gt;kavrayış</li>
+		<li>understanding_synonym-&gt;ustalık</li>
+		<li>understanding_synonym-&gt;sanat</li>
+		<li>notable_adjective-&gt;ünlü</li>
+		<li>notable_adjective-&gt;unutulmuş</li>
+		<li>notable_adjective-&gt;klasik</li>
+		<li>notable_adjective-&gt;zamansız</li>
+		<li>notable_adjective-&gt;zarif</li>
+		<li>notable_adjective-&gt;gösterişsiz</li>
+		<li>exterior_quality(quality[greater_than]4)-&gt;Dışarıdan bakıldığında bu kitap büyük bir ustalıkla ciltlenmiş ve</li>
+		<li>exterior_quality(quality[greater_than]4)-&gt;Gerçek bir ciltçilik başyapıtı: kitap parıldıyor ve</li>
+		<li>exterior_quality(quality[less_than]5,quality[greater_than]1)-&gt;Bu kitap daha iyi günler görmüş ama</li>
+		<li>exterior_quality(quality[less_than]2)-&gt;İlk bakışta kitap sağlam görünüyor ama</li>
+		<li>page_quality-&gt;sayfaları [page_condition]</li>
+		<li>page_condition(quality[greater_than]4)-&gt;[page_excellent]</li>
+		<li>page_condition(quality[less_than]5,quality[greater_than]1)-&gt;[page_decent]</li>
+		<li>page_condition(quality[less_than]2)-&gt;[page_awful]</li>
+		<li>page_excellent-&gt;hiç dokunulmamış gibi</li>
+		<li>page_excellent-&gt;mükemmel durumda</li>
+		<li>page_excellent-&gt;tertemiz</li>
+		<li>page_decent-&gt;oldukça iyi durumda</li>
+		<li>page_decent-&gt;kırışık olsa da okunabilir durumda</li>
+		<li>page_awful-&gt;ağır hasarlı</li>
+		<li>page_awful-&gt;koyu lekelerle kaplı</li>
+		<li>page_awful-&gt;neredeyse okunamaz halde</li>
+		<li>worldname-&gt;[glitterworld]</li>
+		<li>worldname-&gt;[urbworld]</li>
+		<li>worldname-&gt;[deadworld]</li>
+		<li>worldname-&gt;[rimworld]</li>
+		<li>worldname-&gt;[coreworld]</li>
+		<li>worldname-&gt;[warworld]</li>
+		<li>worldname-&gt;[iceworld]</li>
+		<li>worldname-&gt;[medievalworld]</li>
+		<li>glitterworld-&gt;Kalthas IV</li>
+		<li>urbworld-&gt;Euterpe</li>
+		<li>deadworld-&gt;Callos IX</li>
+		<li>rimworld-&gt;Filson</li>
+		<li>coreworld-&gt;Novaroma</li>
+		<li>warworld-&gt;Kemia</li>
+		<li>iceworld-&gt;Yttak</li>
+		<li>medievalworld-&gt;Chelis</li>
+	</TM_Description_Grimoire.rulePack.rulesStrings>
+</LanguageData>

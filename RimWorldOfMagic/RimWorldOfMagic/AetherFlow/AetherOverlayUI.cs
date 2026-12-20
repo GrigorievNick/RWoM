@@ -1012,6 +1012,10 @@ namespace TorannMagic.AetherFlow
             {
                 line2 = "TM_AetherCursor_DuctActive".TranslateSimple();
             }
+            else if (s.FilterGrateLevel >= 2)
+            {
+                line2 = "TM_AetherCursor_FilterWall".TranslateSimple();
+            }
             else if (s.HasFilterGrate)
             {
                 line2 = "TM_AetherCursor_FilterGrate".TranslateSimple();

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SelfWritingTome.label>kendi kendine yazan kitap</TM_SelfWritingTome.label>
+  <TM_SelfWritingTome.description>Tüyü fikirleri karşılaştırıp kaydeden büyülü bir kitap. Araştırmaya yardımcı olması için kitabı bakır kürsüye yerleştirin.</TM_SelfWritingTome.description>
+  <TM_SelfWritingLectern.label>kendi kendine yazan kitap kürsüsü</TM_SelfWritingLectern.label>
+  <TM_SelfWritingLectern.description>Kendi kendine yazan kitap taşıyan bakır kürsü. Ham Majisit ile doldurun ve mevcut projeye uygun araştırma masasının bulunduğu odaya yerleştirin. Aynı odadaki kitaplıklardaki farklı kitaplar işi hızlandırır. En fazla beş farklı eser sayılır. Aynı anda yalnızca bir kürsü araştırma yürütür.</TM_SelfWritingLectern.description>
+</LanguageData>

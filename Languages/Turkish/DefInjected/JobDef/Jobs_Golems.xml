@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <JobDriver_GolemDespawn.reportString>devre dışı kalıyor</JobDriver_GolemDespawn.reportString>
+  <JobDriver_GolemDespawnWait.reportString>devre dışı kalıyor</JobDriver_GolemDespawnWait.reportString>
+  <JobDriver_GolemSelfTend.reportString>kendi kendini onarıyor</JobDriver_GolemSelfTend.reportString>
+  <JobDriver_MechaMine.reportString>maden çıkarma protokolü</JobDriver_MechaMine.reportString>
+  <JobDriver_FleshHarvest.reportString>bitki topluyor</JobDriver_FleshHarvest.reportString>
+  <JobDriver_FleshChop.reportString>bitki kesiyor</JobDriver_FleshChop.reportString>
+  <JobDriver_GolemAbilityJob.reportString>yetenek kullanıyor</JobDriver_GolemAbilityJob.reportString>
+  <JobDriver_GolemAttackStatic.reportString>TargetA hedefine nişan alıyor.</JobDriver_GolemAttackStatic.reportString>
+</LanguageData>

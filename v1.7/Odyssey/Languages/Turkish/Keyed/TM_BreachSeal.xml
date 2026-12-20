@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BreachSeal_eff>Verimlilik</TM_BreachSeal_eff>
+  <TM_BreachSeal_eff_desc>Seviye başına mana maliyetini %10 azaltır, en fazla üç seviye.</TM_BreachSeal_eff_desc>
+  <TM_BreachSeal_Unavailable>Gedik Mührü kullanılamıyor.</TM_BreachSeal_Unavailable>
+  <TM_BreachSeal_NoCore>Gemi çekirdeğinize ait bir platform seçin.</TM_BreachSeal_NoCore>
+  <TM_BreachSeal_AmbiguousCore>Bu platform birden fazla gemi çekirdeğine ait.</TM_BreachSeal_AmbiguousCore>
+  <TM_BreachSeal_CoreOverlap>Hedef gemi çekirdeğiyle çakışıyor.</TM_BreachSeal_CoreOverlap>
+  <TM_BreachSeal_InvalidFloor>Merkez ve uzak kenar sağlam gemi zemini gerektirir.</TM_BreachSeal_InvalidFloor>
+  <TM_BreachSeal_Blocked>Uzak kenar engellenmiş.</TM_BreachSeal_Blocked>
+  <TM_BreachSeal_AlreadySealed>Bu kenar zaten mühürlü.</TM_BreachSeal_AlreadySealed>
+  <TM_BreachSeal_ver>Süre</TM_BreachSeal_ver>
+  <TM_BreachSeal_ver_desc>Seviye başına temel sürenin %25'ini ekler: 30, 36 veya 42 saat. Parşömenler ve asalar 24 saatte kalır.</TM_BreachSeal_ver_desc>
+</LanguageData>

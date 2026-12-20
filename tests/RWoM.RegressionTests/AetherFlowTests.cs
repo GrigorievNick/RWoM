@@ -42,6 +42,7 @@ internal static class AetherFlowTests
         yield return new("AetherFlow.PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe", PassiveWindCatcherFunnelCompresses100PercentWindAbove200WhileFlatWallAndOpenPlainStaySafe);
         yield return new("AetherFlow.UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters", UniversalSourceUIReadoutsInspectAndSpecialDisplayStatsAcrossAllEmitters);
         yield return new("AetherFlow.MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill", MedievalMountainCirculationWeathervaneDraftBrazierBreezeCantripLeyTapAndCarouselWindmill);
+        yield return new("AetherFlow.AetherTrapAndCrystallizer5xCost", AetherTrapAndCrystallizer5xCost);
     }
 
     private sealed class AetherSandbox : IDisposable
@@ -324,6 +325,32 @@ internal static class AetherFlowTests
         for (int step = 0; step < 8; step++)
             clashSolver.StepSimulation(1.0f, Vector2.zero, -1, 0f, 1.0f);
         Check.Equal(true, clashSolver.SampleIndex(cIdx).Impurity0 < 0.15f, "Anima Grace annihilates Necrotic Miasma on colliding front");
+
+        // Coherent Drifting Cloud Conservation: a Wild Aether cloud must drift downwind preserving >75% total mass!
+        TMAetherImpurityRegistry.ResetCache();
+        var cloudSolver = new ViscousAetherSolver(48, 24, initialDensity: 1.0f);
+        cloudSolver.EnableNaturalStreamFilaments = false;
+        for (int dz = -1; dz <= 1; dz++)
+            for (int dx = -1; dx <= 1; dx++)
+                cloudSolver.AddImpurityImmediate(cloudSolver.CellToIndex(8 + dx, 12 + dz), TMAetherImpurityRegistry.SlotWildSurge, 0.80f);
+        float initialCloudMass = 0f;
+        for (int i = 0; i < cloudSolver.CellCount; i++) initialCloudMass += cloudSolver.SampleIndex(i).Impurity1;
+        for (int step = 0; step < 120; step++)
+            cloudSolver.StepSimulation(1.0f, new Vector2(0.18f, 0f), -1, 0f, 1.0f);
+        float finalCloudMass = 0f;
+        float weightedX = 0f;
+        for (int z = 0; z < 24; z++)
+            for (int x = 0; x < 48; x++)
+            {
+                float v = cloudSolver.SampleIndex(cloudSolver.CellToIndex(x, z)).Impurity1;
+                finalCloudMass += v;
+                weightedX += v * x;
+            }
+        float centerOfMassX = finalCloudMass > 0.001f ? weightedX / finalCloudMass : 0f;
+        Check.Equal(true, finalCloudMass > initialCloudMass * 0.75f,
+            $"Wild Aether cloud preserves >75% mass while drifting 120 steps (ratio={finalCloudMass / initialCloudMass:F3})");
+        Check.Equal(true, centerOfMassX > 16f,
+            $"Wild Aether cloud center of mass drifts clearly downwind from x=8 (got x={centerOfMassX:F2})");
 
         // Quantized stride-2 Scribe byte[] round-trip
         int saveProbe = solver.CellToIndex(4, 4);
@@ -803,12 +830,19 @@ internal static class AetherFlowTests
         ThingDef blockWallDef = MakeHeadlessThingDef("TM_AetherBlockingWall", typeof(Building), 1, 1);
         blockWallDef.passability = Traversability.Impassable;
         blockWallDef.fillPercent = 1f;
+        blockWallDef.building = new BuildingProperties { isWall = true, isAirtight = true };
         ThingDef condWallDef = MakeHeadlessThingDef("TM_AetherConductingWall", typeof(Building), 1, 1);
         condWallDef.passability = Traversability.Impassable;
         condWallDef.fillPercent = 1f;
+        condWallDef.building = new BuildingProperties { isWall = true, isAirtight = true };
         ThingDef filtWallDef = MakeHeadlessThingDef("TM_AetherFilteringWall", typeof(Building), 1, 1);
         filtWallDef.passability = Traversability.Impassable;
         filtWallDef.fillPercent = 1f;
+        filtWallDef.building = new BuildingProperties { isWall = true, isAirtight = true };
+        Check.Equal(false, MapComponent_AetherFlow.IsOdysseyShipHullWall(condWallDef),
+            "TM_AetherConductingWall with isAirtight=true is NOT classified as an Odyssey ship hull barrier");
+        Check.Equal(false, MapComponent_AetherFlow.IsOdysseyShipHullWall(filtWallDef),
+            "TM_AetherFilteringWall with isAirtight=true is NOT classified as an Odyssey ship hull barrier");
 
         // Build enclosed roofed 7x7 room (9,5)..(15,11) using Blocking Wall (#2)
         var roofArr = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(sb.Map.roofGrid)!;
@@ -855,6 +889,9 @@ internal static class AetherFlowTests
             sb.Flow.Solver.AddVelocityImmediate(wIdx, 0.30f, 0f);
             sb.Flow.StepNowSynchronously(1);
         }
+        LocalAetherCellSample filtCell = sb.Flow.SampleCell(new IntVec3(9, 0, 8));
+        Check.Equal(true, Mathf.Abs(filtCell.Permeability - 0.90f) < 0.01f && filtCell.FilterGrateLevel == 2,
+            $"#3 Filtering Wall cell reports perm=0.90 & FilterGrateLevel=2 (got perm={filtCell.Permeability:F2}, level={filtCell.FilterGrateLevel})");
         LocalAetherCellSample eastFiltered = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
         Check.Equal(true, eastFiltered.Density > 0.30f,
             $"#3 Filtering Wall allows normal pure mana through (got {eastFiltered.Density:F3})");
@@ -1126,7 +1163,17 @@ internal static class AetherFlowTests
         LocalAetherCellSample afterPump = sb.Flow.SampleCell(new IntVec3(4, 0, 10));
         Check.Equal(true, Mathf.Abs(afterPump.Impurity0 - necroBefore) < 0.001f, "Selective Pump set to WildSurge ignores Necrotic Miasma");
         Check.Equal(true, afterPump.Impurity1 < 0.35f, "Selective Pump extracted Wild Surge from workshop air");
-        Check.Equal(true, crystComp.TotalCrystalsProduced >= 1, "Crystallizer condensed pumped Wild Surge into solid crystal");
+        Check.Equal(true, crystComp.IsFormingCrystal, "Crystallizer starts 1-day crystal formation instead of spawning instantaneously");
+        Check.Equal(0, crystComp.TotalCrystalsProduced, "Crystallizer has not spawned crystal before 1-day timer finishes");
+        Check.Equal(0f, crystComp.AcceptFluidFromPipe(TMAetherImpurityRegistry.SlotWildSurge, 1f), "Crystallizer rejects extra fluid while forming crystal");
+
+        crystComp.StepFormation(30000);
+        Check.Equal(0, crystComp.TotalCrystalsProduced, "Crystal still forming at 12 hours");
+        Check.Equal(true, Mathf.Abs(crystComp.FormationProgress01 - 0.5f) < 0.01f, "Formation progress is 50% at 30,000 ticks");
+
+        crystComp.StepFormation(30000);
+        Check.Equal(false, crystComp.IsFormingCrystal, "Crystallizer exits forming state after 60,000 ticks");
+        Check.Equal(1, crystComp.TotalCrystalsProduced, "Crystallizer condensed pumped Wild Surge into solid crystal after 1 in-game day");
         Check.Equal("TM_ManaCrystal_Wild", crystComp.LastProducedCrystalDefName, "Crystallizer produced TM_ManaCrystal_Wild");
 
         // 2. Connect Reservoir (#7) at (8,11) & Outlet (#6) at (9,11) to the same conduit line, test PureManaOnly routing to Outlet
@@ -1184,6 +1231,33 @@ internal static class AetherFlowTests
             Check.Equal(AetherFluidSelection.AnimaGrace, loadedCryst.TargetFilter, "Crystallizer TargetFilter persisted via Scribe");
             Check.Equal(TMAetherImpurityRegistry.SlotAnimaGrace, loadedCryst.ActiveBatchSlot, "Crystallizer ActiveBatchSlot persisted via Scribe");
             Check.Equal(true, Mathf.Abs(loadedCryst.AccumulatedUnits - 1.25f) < 0.01f, "Crystallizer AccumulatedUnits persisted via Scribe");
+
+            // Also verify 1-day formation state persists across Scribe save/load
+            crystComp.PurgeChamber();
+            crystComp.TargetFilter = AetherFluidSelection.Any;
+            crystComp.AcceptFluidFromPipe(TMAetherImpurityRegistry.SlotVoidHaze, 2.0f);
+            crystComp.AcceptFluidFromPipe(TMAetherImpurityRegistry.SlotVoidHaze, 1.0f);
+            Check.Equal(true, crystComp.IsFormingCrystal, "Void Haze crystallizer entered forming state");
+            crystComp.StepFormation(20000);
+            string tmpFormFile = Path.Combine(f.WorkingDirectory, "aether_cryst_forming_scribe.xml");
+            try
+            {
+                Scribe.saver.InitSaving(tmpFormFile, "CrystFormTest");
+                crystComp.PostExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+            var loadedFormCryst = new CompAetherCrystallizer { props = crystProps };
+            try
+            {
+                Scribe.loader.InitLoading(tmpFormFile);
+                loadedFormCryst.PostExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(true, loadedFormCryst.IsFormingCrystal, "IsFormingCrystal persisted via Scribe");
+            Check.Equal(40000, loadedFormCryst.FormationTicksRemaining, "FormationTicksRemaining persisted via Scribe");
+            Check.Equal(TMAetherImpurityRegistry.SlotVoidHaze, loadedFormCryst.FormationFluidSlot, "FormationFluidSlot persisted via Scribe");
         }
         finally
         {
@@ -3398,14 +3472,18 @@ internal static class AetherFlowTests
                 "MinifiedThing unwraps packaged Mana-Wood sculpture and displays its exact Aether & Anima Grace rate");
 
             // 3. Natural Flora, Veins, Trees of Knowledge, Blooms, Corpses, Anomaly Void Structures, Materials & Crystals
-            foreach (string animaPlantName in new[] { "Plant_TreeAnima", "TM_Plant_Pomanasyrrium" })
-            {
-                ThingDef pDef = MakeHeadlessThingDef(animaPlantName, typeof(Plant), 1, 1);
-                Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(pDef, null, null, out var pDesc)
-                    && pDesc.ShortSummary.Contains("+34%/s", StringComparison.Ordinal)
-                    && pDesc.ShortSummary.Contains("+26%/s", StringComparison.Ordinal),
-                    $"{animaPlantName} reports +34%/s Aether (up to 175%) and +26%/s Anima Grace");
-            }
+            ThingDef animaTreeDef = MakeHeadlessThingDef("Plant_TreeAnima", typeof(Plant), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(animaTreeDef, null, null, out var animaPDesc)
+                && animaPDesc.ShortSummary.Contains("+34%/s", StringComparison.Ordinal)
+                && animaPDesc.ShortSummary.Contains("+26%/s", StringComparison.Ordinal),
+                $"Plant_TreeAnima reports +34%/s Aether (up to 175%) and +26%/s Anima Grace (got: {animaPDesc.ShortSummary})");
+
+            ThingDef pomanaDef = MakeHeadlessThingDef("TM_Plant_Pomanasyrrium", typeof(Plant), 1, 1);
+            Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(pomanaDef, null, null, out var pomanaPDesc)
+                && pomanaPDesc.ShortSummary.Contains("+1.6%/s", StringComparison.Ordinal)
+                && pomanaPDesc.ShortSummary.Contains("115%", StringComparison.Ordinal)
+                && pomanaPDesc.ShortSummary.Contains("+1.2%/s", StringComparison.Ordinal),
+                $"TM_Plant_Pomanasyrrium reports Option A +1.6%/s Aether (up to 115%) and +1.2%/s Anima Grace (got: {pomanaPDesc.ShortSummary})");
 
             ThingDef veinDef = MakeHeadlessThingDef("TM_MineableMagicyte", typeof(Building), 1, 1);
             Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(veinDef, null, null, out var veinDesc)
@@ -3641,8 +3719,8 @@ internal static class AetherFlowTests
         LocalAetherCellSample behindWall = sb.Flow.SampleCell(new IntVec3(10, 0, 8));
         Check.Equal(true, tunnelMid.Density > 0.72f && tunnelMid.VelocityX > 0.08f,
             $"Lit Draft Brazier enriches & propels Eastward Aether draft down mountain tunnel (rho={tunnelMid.Density:F3}, vx={tunnelMid.VelocityX:F3})");
-        Check.Equal(true, sb.Flow.SampleCell(new IntVec3(4, 0, 8)).Impurity2 > 0.02f,
-            "Draft Brazier fueled with Wood of Knowledge infuses Anima Grace");
+        Check.Equal(true, tunnelMid.Impurity2 > 0.02f,
+            $"Draft Brazier fueled with Wood of Knowledge infuses Anima Grace down the tunnel (mid={tunnelMid.Impurity2:F4}, src={sb.Flow.SampleCell(new IntVec3(4, 0, 8)).Impurity2:F4})");
         Check.Equal(true, Mathf.Abs(behindWall.VelocityX) < 0.005f,
             $"Draft Brazier stream stops cleanly at 0% Blocking Wall (behind wall vx={behindWall.VelocityX:F4})");
 
@@ -3826,6 +3904,218 @@ internal static class AetherFlowTests
         finally
         {
             StatDefOf.WorkTableWorkSpeedFactor = oldWorkStat;
+        }
+    }
+
+    private static void AetherTrapAndCrystallizer5xCost(RuntimeFixture f)
+    {
+        string xmlPath = Path.Combine(f.Repository, "v1.7/Defs/AetherFlow/TM_AetherFlow_Defs.xml");
+        var doc = XDocument.Load(xmlPath);
+        var defsByName = doc.Descendants("ThingDef")
+            .Where(e => e.Element("defName") != null)
+            .ToDictionary(e => e.Element("defName")!.Value, e => e, StringComparer.Ordinal);
+
+        float GetCryst(string dn, string field) =>
+            float.Parse(defsByName[dn].Element("comps")!.Elements("li")
+                .First(li => li.Attribute("Class")?.Value == "TorannMagic.AetherFlow.CompProperties_AetherCrystallizer")
+                .Element(field)!.Value, System.Globalization.CultureInfo.InvariantCulture);
+
+        Check.Equal(500f, GetCryst("TM_AetherCrystallizer", "unitsPerCrystal"), "Industrial crystallizer needs 500 units");
+        Check.Equal(600f, GetCryst("TM_AetherCrystallizer_Medieval", "unitsPerCrystal"), "Medieval crystallizer needs 600 units");
+        Check.Equal(700f, GetCryst("TM_AetherCrystallizer_Neolithic", "unitsPerCrystal"), "Neolithic crystallizer needs 700 units");
+        Check.Equal(60000f, GetCryst("TM_AetherCrystallizer", "formationTicks"), "Industrial crystallizer forms in 1 day");
+        Check.Equal(60000f, GetCryst("TM_AetherCrystallizer_Medieval", "formationTicks"), "Medieval crystallizer forms in 1 day");
+        Check.Equal(60000f, GetCryst("TM_AetherCrystallizer_Neolithic", "formationTicks"), "Neolithic crystallizer forms in 1 day");
+
+        Check.Equal(true, defsByName.ContainsKey("TM_AetherTrap"), "TM_AetherTrap exists");
+        var trapDefXml = defsByName["TM_AetherTrap"];
+        Check.Equal(true, File.Exists(Path.Combine(f.Repository, "v1.7/Textures/Buildings/AetherFlow/AetherTrap.png")), "AetherTrap.png exists");
+        var reqs = trapDefXml.Element("researchPrerequisites")?.Elements("li").Select(x => x.Value).ToList() ?? new List<string>();
+        Check.Equal(true, reqs.Contains("TM_AetherEngineering"), "TM_AetherTrap requires TM_AetherEngineering");
+
+        using var sb = new AetherSandbox(25, 25);
+        ThingDef trapDef = MakeHeadlessThingDef("TM_AetherTrap", typeof(Building), 2, 2);
+        var trapProps = new CompProperties_AetherTrap { trapRadius = 7.9f, windRetentionFactor = 0.85f, pullStrengthPerStep = 0.08f, targetDensityCap = 1.65f };
+        var trapComp = new CompAetherTrap { props = trapProps };
+        SpawnSandboxBuilding(sb, trapDef, new IntVec3(12, 0, 12), [trapComp]);
+
+        int insideIdx = sb.Flow.Solver.CellToIndex(12, 12);
+        int rimIdx = sb.Flow.Solver.CellToIndex(18, 12);
+        int outsideIdx = sb.Flow.Solver.CellToIndex(21, 12);
+        sb.Flow.Solver.SetDensityImmediate(insideIdx, 1.0f);
+        sb.Flow.Solver.SetDensityImmediate(rimIdx, 0.9f);
+        sb.Flow.Solver.SetDensityImmediate(outsideIdx, 1.4f);
+        sb.Flow.Solver.AddVelocityImmediate(insideIdx, 2.0f, 0f);
+        sb.Flow.Solver.AddVelocityImmediate(rimIdx, 2.0f, 0f);
+
+        Check.Equal(true, trapComp.IsActive, "Sandbox Aether Trap is active");
+        float velBefore = sb.Flow.Solver.ReadVelX[rimIdx];
+        float outBefore = sb.Flow.Solver.ReadDensity[outsideIdx];
+        trapComp.TickFluidStep(sb.Flow, sb.Flow.Solver);
+        Check.Equal(true, sb.Flow.Solver.ReadVelX[rimIdx] < velBefore * 0.5f, "Trap strongly dampens wind velocity inside radius");
+        Check.Equal(true, sb.Flow.Solver.ReadDensity[outsideIdx] < outBefore, "Trap draws passing aether inward from outer band");
+        Check.Equal(true, trapComp.LastPulledPerStep > 0f, "Trap records pulled aether");
+
+        foreach (string lang in new[] { "English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian", "Turkish" })
+        {
+            var kdoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed/TM_AetherFlow.xml"));
+            foreach (string k in new[] {
+                "TM_AetherCrystallizer_InspectForming",
+                "TM_AetherTrap_InspectOffline", "TM_AetherTrap_InspectNoFuel", "TM_AetherTrap_InspectActive",
+                "TM_AetherSuppressor_CrystalBtn", "TM_AetherSuppressor_CrystalDesc",
+                "TM_AetherSuppressor_InspectNoCrystal", "TM_AetherSuppressor_InspectCrystalActive",
+                "TM_AetherSource_PomanaPlantDesc"
+            })
+                Check.Equal(true, !string.IsNullOrWhiteSpace(kdoc.Root!.Element(k)?.Value), $"{lang} defines {k}");
+            if (lang != "English")
+            {
+                var ddoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages", lang, "DefInjected/ThingDef/TM_AetherFlow_TierVariants.xml"));
+                Check.Equal(true, !string.IsNullOrWhiteSpace(ddoc.Root!.Element("TM_AetherTrap.label")?.Value), $"{lang} defines TM_AetherTrap.label");
+                Check.Equal(true, !string.IsNullOrWhiteSpace(ddoc.Root!.Element("TM_AetherTrap.description")?.Value), $"{lang} defines TM_AetherTrap.description");
+            }
+        }
+
+        // Balance pass: exact RawMagicyte costs
+        int GetCost(string dn, string item) =>
+            int.Parse(defsByName[dn].Element("costList")!.Element(item)!.Value, System.Globalization.CultureInfo.InvariantCulture);
+        Check.Equal(25, GetCost("TM_AetherPump_Neolithic", "RawMagicyte"), "Stone siphon magicyte");
+        Check.Equal(25, GetCost("TM_AetherPump_Medieval", "RawMagicyte"), "Steam pump magicyte");
+        Check.Equal(25, GetCost("TM_AetherPump", "RawMagicyte"), "Industrial pump magicyte");
+        Check.Equal(15, GetCost("TM_AetherOutlet_Neolithic", "RawMagicyte"), "Rune outlet magicyte");
+        Check.Equal(15, GetCost("TM_AetherOutlet_Medieval", "RawMagicyte"), "Copper outlet magicyte");
+        Check.Equal(15, GetCost("TM_AetherOutlet", "RawMagicyte"), "Industrial outlet magicyte");
+        Check.Equal(30, GetCost("TM_AetherAstrolabe_Neolithic", "RawMagicyte"), "Bone observatory magicyte");
+        Check.Equal(30, GetCost("TM_AetherAstrolabe_Medieval", "RawMagicyte"), "Armillary table magicyte");
+        Check.Equal(30, GetCost("TM_AetherAstrolabe", "RawMagicyte"), "Astrolabe magicyte");
+        Check.Equal(25, GetCost("TM_AetherCrystallizer_Neolithic", "RawMagicyte"), "Neolithic crystallizer magicyte");
+        Check.Equal(40, GetCost("TM_AetherCrystallizer_Medieval", "RawMagicyte"), "Medieval crystallizer magicyte");
+        Check.Equal(25, GetCost("TM_ManaCrucible_Neolithic", "RawMagicyte"), "Neolithic crucible magicyte");
+        Check.Equal(40, GetCost("TM_ManaCrucible_Medieval", "RawMagicyte"), "Medieval crucible magicyte");
+        Check.Equal(25, GetCost("TM_AetherFieldSuppressor_Neolithic", "RawMagicyte"), "Ward disk magicyte");
+        Check.Equal(null, defsByName["TM_AetherFieldSuppressor_Medieval"].Element("costList")!.Element("TM_ManaCrystal_Void"), "Bell dampener no longer costs Void crystal upfront");
+        Check.Equal(4, GetCost("TM_AetherTrap", "ComponentIndustrial"), "Aether Trap uses basic vanilla ComponentIndustrial");
+
+        // Medieval Bell Dampener post-build 4-crystal loader & dynamic type scaling
+        var bellDef = MakeHeadlessThingDef("TM_AetherFieldSuppressor_Medieval", typeof(Building), 1, 1);
+        var bellRefuelProps = new CompProperties_Refuelable { fuelCapacity = 4f, fuelConsumptionRate = 0f, consumeFuelOnlyWhenUsed = true };
+        var bellRefuel = new CompRefuelable { props = bellRefuelProps };
+        var bellSuppProps = new CompProperties_AetherFieldSuppressor { suppressRadius = 4.9f, drainPerCellStep = 0.45f };
+        var bellSupp = new CompAetherFieldSuppressor { props = bellSuppProps };
+        SpawnSandboxBuilding(sb, bellDef, new IntVec3(6, 0, 6), [bellRefuel, bellSupp]);
+        bellSupp.PostSpawnSetup(false);
+        Check.Equal(false, bellSupp.IsActive, "Bell dampener inactive with 0 crystals loaded");
+
+        bellSupp.SetDesiredCrystalMode(AetherCrucibleFuelMode.Void);
+        bellRefuel.Refuel(4f);
+        Check.Equal(true, bellSupp.IsActive, "Bell dampener active with 4 Void crystals");
+        float voidDrain = bellSupp.EffectiveDrainPerCellStep;
+        float voidRadius = bellSupp.EffectiveRadius;
+        Check.Equal(true, Mathf.Abs(voidRadius - 5.9f) < 0.01f, $"Void crystal grants +1.0r (got {voidRadius})");
+
+        bellSupp.SetDesiredCrystalMode(AetherCrucibleFuelMode.Anima, ejectMismatched: false);
+        bellSupp.NotifyRefueledWithThings(new List<Thing>());
+        // Simulate switching to Pure (1.00x) and Anima (0.70x)
+        var loadedFld = typeof(CompAetherFieldSuppressor).GetField("loadedCrystalMode", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        loadedFld.SetValue(bellSupp, AetherCrucibleFuelMode.Pure);
+        float pureDrain = bellSupp.EffectiveDrainPerCellStep;
+        loadedFld.SetValue(bellSupp, AetherCrucibleFuelMode.Anima);
+        float animaDrain = bellSupp.EffectiveDrainPerCellStep;
+        Check.Equal(true, voidDrain > pureDrain && pureDrain > animaDrain, "Void > Pure > Anima suppression efficiency");
+
+        // Medieval Overhaul conditional patch & zero electricity on Neolithic/Medieval tiers
+        var moPatchPath = Path.Combine(f.Repository, "v1.7/Patches/MO_AetherFlow_Patch.xml");
+        Check.Equal(true, File.Exists(moPatchPath), "MO_AetherFlow_Patch.xml exists");
+        string moPatchText = File.ReadAllText(moPatchPath);
+        Check.Equal(true, moPatchText.Contains("DankPyon.Medieval.Overhaul"), "MO patch targets DankPyon.Medieval.Overhaul");
+        Check.Equal(true, moPatchText.Contains("DankPyon_IronIngot"), "MO patch swaps Steel to DankPyon_IronIngot");
+        Check.Equal(true, moPatchText.Contains("DankPyon_RawWood"), "MO patch swaps Neolithic WoodLog to DankPyon_RawWood");
+        Check.Equal(true, moPatchText.Contains("DankPyon_Engineering") && moPatchText.Contains("DankPyon_Alchemy"), "MO patch links medieval research");
+        Check.Equal(true, moPatchText.Contains("/designationCategory"), "MO patch hides Neolithic/Medieval build buttons without MO");
+        string[] tierDefs = [
+            "TM_AetherPump_Medieval", "TM_AetherPump_Neolithic",
+            "TM_AetherConduit_Medieval", "TM_AetherConduit_Neolithic",
+            "TM_AetherOutlet_Medieval", "TM_AetherOutlet_Neolithic",
+            "TM_AetherAstrolabe_Medieval", "TM_AetherAstrolabe_Neolithic",
+            "TM_AetherCrystallizer_Medieval", "TM_AetherCrystallizer_Neolithic",
+            "TM_ManaCrucible_Medieval", "TM_ManaCrucible_Neolithic",
+            "TM_AetherFieldSuppressor_Medieval", "TM_AetherFieldSuppressor_Neolithic"
+        ];
+        foreach (string td in tierDefs)
+        {
+            Check.Equal(true, moPatchText.Contains($"defName=\"{td}\""), $"MO patch covers {td}");
+            var defXml = defsByName[td];
+            var compsXml = defXml.Element("comps");
+            bool hasPower = compsXml != null && compsXml.Elements("li").Any(li => li.Attribute("Class")?.Value == "CompProperties_Power");
+            Check.Equal(false, hasPower, $"{td} requires no electricity");
+            bool hasElecReq = defXml.Element("researchPrerequisites")?.Elements("li").Any(li => li.Value == "Electricity") ?? false;
+            Check.Equal(false, hasElecReq, $"{td} has no Electricity research prerequisite");
+        }
+
+        // Pomana bush Option A weak emission constants (vastly below unique Anima Tree)
+        Check.Equal(true, MapComponent_AetherFlow.PomanaMaxAetherPerStep > 0f && MapComponent_AetherFlow.PomanaMaxAetherPerStep < 0.01f, "Pomana pure Aether rate is weak (<0.01/step)");
+        Check.Equal(true, MapComponent_AetherFlow.PomanaMaxAnimaGracePerStep > 0f && MapComponent_AetherFlow.PomanaMaxAnimaGracePerStep < 0.01f, "Pomana Anima Grace rate is weak (<0.01/step)");
+        Check.Equal(true, MapComponent_AetherFlow.PomanaAetherCeiling <= 1.20f, "Pomana pure Aether ceiling capped conservatively");
+
+        // Verify AetherSourceUIUtility reports Pomana separately from Anima Tree
+        var animaDef = MakeHeadlessThingDef("Plant_TreeAnima", typeof(Plant), 1, 1);
+        var pomanaDef = MakeHeadlessThingDef("TM_Plant_Pomanasyrrium", typeof(Plant), 1, 1);
+        Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(animaDef, null, null, out var animaDesc), "Anima Tree described");
+        Check.Equal(true, AetherSourceUIUtility.TryDescribeSource(pomanaDef, null, null, out var pomanaDesc), "Pomana bush described");
+        Check.Equal(true, animaDesc.ShortSummary != pomanaDesc.ShortSummary, "Pomana tooltip differs from Anima Tree");
+        Check.Equal(true, pomanaDesc.ShortSummary.Contains("115%"), $"Pomana tooltip shows 115% ceiling (got: {pomanaDesc.ShortSummary})");
+
+        // Necromantic Control Obelisk XML, 9-language parity, progressive tax curve & slot weights
+        var obXml = defsByName["TM_NecroControlObelisk"];
+        Check.Equal("80", obXml.Element("costStuffCount")!.Value, "Control Obelisk costs 80 stone");
+        Check.Equal(40, GetCost("TM_NecroControlObelisk", "RawMagicyte"), "Control Obelisk costs 40 RawMagicyte");
+        Check.Equal(1, GetCost("TM_NecroControlObelisk", "TM_ManaCrystal_Necrotic"), "Control Obelisk costs 1 Necrotic crystal");
+        Check.Equal(null, obXml.Element("costList")!.Element("Steel"), "Control Obelisk requires no Steel (MO friendly)");
+        var obRefuelXml = obXml.Element("comps")!.Elements("li").First(li => li.Attribute("Class")?.Value == "CompProperties_Refuelable");
+        Check.Equal("0.5", obRefuelXml.Element("fuelConsumptionRate")!.Value, "Control Obelisk consumes 1 crystal / 2 days");
+        Check.Equal("5.0", obRefuelXml.Element("fuelCapacity")!.Value, "Control Obelisk stores max 5 crystals");
+        Check.Equal(true, File.Exists(Path.Combine(f.Repository, "v1.7/Textures/Buildings/AetherFlow/NecroControlObelisk.png")), "NecroControlObelisk.png exists");
+
+        // Bell Dampener v6 top-down sprite drawSize check
+        Check.Equal("(1.18,1.18)", defsByName["TM_AetherFieldSuppressor_Medieval"].Element("graphicData")!.Element("drawSize")!.Value, "Bell Dampener v6 drawSize is (1.18,1.18)");
+
+        // Progressive tax multiplier curve: 0..5 => 1x, 6..10 => 2x, 11..15 => 2.5x, 16..20 => 3x, 21..25 => 3.5x
+        Check.Equal(1.0f, NecroControlUtility.GetControlTaxMultiplier(0, 5), "Tax 0/5 = 1.0x");
+        Check.Equal(1.0f, NecroControlUtility.GetControlTaxMultiplier(5, 5), "Tax 5/5 = 1.0x");
+        Check.Equal(2.0f, NecroControlUtility.GetControlTaxMultiplier(6, 5), "Tax 6/5 = 2.0x");
+        Check.Equal(2.0f, NecroControlUtility.GetControlTaxMultiplier(10, 5), "Tax 10/5 = 2.0x");
+        Check.Equal(2.5f, NecroControlUtility.GetControlTaxMultiplier(11, 5), "Tax 11/5 = 2.5x");
+        Check.Equal(2.5f, NecroControlUtility.GetControlTaxMultiplier(15, 5), "Tax 15/5 = 2.5x");
+        Check.Equal(3.0f, NecroControlUtility.GetControlTaxMultiplier(16, 5), "Tax 16/5 = 3.0x");
+        Check.Equal(3.5f, NecroControlUtility.GetControlTaxMultiplier(21, 5), "Tax 21/5 = 3.5x");
+        // With 4 active obelisks (cap = 25):
+        Check.Equal(1.0f, NecroControlUtility.GetControlTaxMultiplier(25, 25), "Tax 25/25 = 1.0x");
+        Check.Equal(2.0f, NecroControlUtility.GetControlTaxMultiplier(26, 25), "Tax 26/25 = 2.0x");
+
+        // Slot weight check: human (1.0) => 1 slot, monster (1.5+) => 2 slots
+        var humanRace = MakeHeadlessThingDef("TM_TestHumanRace", typeof(Pawn), 1, 1);
+        humanRace.race = new RaceProperties { baseBodySize = 1.0f };
+        var humanPawn = new Pawn { def = humanRace };
+        var monsterRace = MakeHeadlessThingDef("TM_TestMonsterRace", typeof(Pawn), 1, 1);
+        monsterRace.race = new RaceProperties { baseBodySize = 1.8f };
+        var monsterPawn = new Pawn { def = monsterRace };
+        Check.Equal(1, NecroControlUtility.GetUndeadControlSlots(humanPawn), "Human undead = 1 slot");
+        Check.Equal(2, NecroControlUtility.GetUndeadControlSlots(monsterPawn), "Monster undead (BodySize 1.8) = 2 slots");
+
+        // 9-language parity for Necro Control Obelisk
+        foreach (string lang in new[] { "English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian", "Turkish" })
+        {
+            var kdoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed/TM_AetherFlow.xml"));
+            foreach (string k in new[] {
+                "TM_NecroObelisk_BindBtn", "TM_NecroObelisk_BindDesc", "TM_NecroObelisk_InspectActive",
+                "TM_NecroObelisk_InspectHeartLinked", "TM_NecroObelisk_InspectHeartMissing", "TM_NecroObelisk_CapReached"
+            })
+                Check.Equal(true, !string.IsNullOrWhiteSpace(kdoc.Root!.Element(k)?.Value), $"{lang} defines {k}");
+            if (lang != "English")
+            {
+                var ddoc = XDocument.Load(Path.Combine(f.Repository, "v1.7/Languages", lang, "DefInjected/ThingDef/TM_AetherFlow_TierVariants.xml"));
+                Check.Equal(true, !string.IsNullOrWhiteSpace(ddoc.Root!.Element("TM_NecroControlObelisk.label")?.Value), $"{lang} defines TM_NecroControlObelisk.label");
+                Check.Equal(true, !string.IsNullOrWhiteSpace(ddoc.Root!.Element("TM_NecroControlObelisk.description")?.Value), $"{lang} defines TM_NecroControlObelisk.description");
+            }
         }
     }
 }

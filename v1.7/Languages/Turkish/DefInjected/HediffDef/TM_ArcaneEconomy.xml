@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StaminaTonicHD.label>tonik zindeliği</TM_StaminaTonicHD.label>
+  <TM_StaminaTonicHD.description>Dayanıklılık yenilenmesini ve hareketi hızlandıran simyasal enerji artışı.</TM_StaminaTonicHD.description>
+  <TM_ChiElixirHD.label>meridyen berraklığı</TM_ChiElixirHD.label>
+  <TM_ChiElixirHD.description>Tepki süresini, kaçınmayı ve Çi dolaşımını artıran uyumlu meridyen akışı.</TM_ChiElixirHD.description>
+  <TM_PsiDraughtHD.label>psiyonik rezonans</TM_PsiDraughtHD.label>
+  <TM_PsiDraughtHD.description>Psiyonik ve büyü gücünü artıran güçlendirilmiş nöro-arkana rezonansı.</TM_PsiDraughtHD.description>
+  <TM_SoldierOverwatchHD.label>ateş örtüsü doktrini</TM_SoldierOverwatchHD.label>
+  <TM_SoldierOverwatchHD.description>Yükselmiş Süper Askerin savaş odaklanması: daha sıkı isabet dağılımı ve daha hızlı nişan alma.</TM_SoldierOverwatchHD.description>
+  <TM_SoldierFieldStimHD.label>saha hekimi uyarıcısı</TM_SoldierFieldStimHD.label>
+  <TM_SoldierFieldStimHD.description>Acıyı körelten ve ateş altında sargı sarmayı ile atılmayı hızlandıran acil saha uyarıcısı.</TM_SoldierFieldStimHD.description>
+  <TM_ShadowEclipseHD.label>gölge tutulması</TM_ShadowEclipseHD.label>
+  <TM_ShadowEclipseHD.description>Kılıç ölümcüllüğünü düzlemsel kaçınmayla birleştiren canlı gölge örtüsü.</TM_ShadowEclipseHD.description>
+  <TM_PhylacteryReformedHD.label>filakteriden yeniden doğuş</TM_PhylacteryReformedHD.label>
+  <TM_PhylacteryReformedHD.description>Önlenen bir ölümün ardından Liçin bedeninin filakteriden yakın zamanda yeniden oluşturulması.</TM_PhylacteryReformedHD.description>
+  <TM_GolemOverclockHD.label>arkana çekirdek hız aşırtması</TM_GolemOverclockHD.label>
+  <TM_GolemOverclockHD.description>Büyü çemberi mega projesinden gelen golem çekirdeği aşırı yüklenmesi: +%25 hareket ve çalışma hızı.</TM_GolemOverclockHD.description>
+</LanguageData>

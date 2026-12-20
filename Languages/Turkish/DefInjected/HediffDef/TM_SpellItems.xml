@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ItemRegeneration.label>eşyadan yenilenme</TM_ItemRegeneration.label>
+  <TM_ItemRegeneration.description>Yirmi saniye boyunca her iki saniyede bir doğal bir yarayı 5 birim iyileştirir.</TM_ItemRegeneration.description>
+</LanguageData>

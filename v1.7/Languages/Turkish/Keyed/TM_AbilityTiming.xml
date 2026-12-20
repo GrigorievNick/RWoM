@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GlobalCooldown>Yetenek bekleme süresi</TM_GlobalCooldown>
+  <TM_GlobalWarmup>Yetenek hazırlanma süresi</TM_GlobalWarmup>
+  <TM_GlobalTimingDesc>Düşmanlar ve sınıf eklentileri dâhil tüm RWoM yeteneklerine uygulanır. %100 normaldir; düşük değerler daha hızlıdır. Mevcut bekleme süreleri yeniden ölçeklenmez.</TM_GlobalTimingDesc>
+</LanguageData>

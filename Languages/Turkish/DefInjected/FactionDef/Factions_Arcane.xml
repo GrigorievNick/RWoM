@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Seers.label>arkana cemiyeti</Seers.label>
+  <Seers.description>Bu gizli fraksiyon hakkında çok az şey biliniyor. Bir miktar teknolojiye sahipler ancak ona bağımlı görünmüyorlar. Basit aletlerle çalışıyor ve kendilerini ateşli silahlarla savunuyorlar. Ticaret, güven ve hayatta kalma gibi pratik konularla ilgileniyorlar ama asıl amaçları belirsiz. Yolcuların anlattıklarına ve diğer fraksiyonlardan toplanan bilgilere göre gizemli bilgilere sahipler, arkana güçlerini ve eserlerini kullanıyorlar.</Seers.description>
+  <Seers.pawnsPlural>kâhinler</Seers.pawnsPlural>
+  <Seers.leaderTitle>Büyücü Kral</Seers.leaderTitle>
+  <Seers.pawnSingular>kâhin</Seers.pawnSingular>
+</LanguageData>
