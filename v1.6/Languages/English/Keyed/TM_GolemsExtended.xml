@@ -35,4 +35,8 @@
   <TM_GolemInspectRunes>Runes: {0}</TM_GolemInspectRunes>
   <TM_GolemInspectTattoos>Tattoos: {0}</TM_GolemInspectTattoos>
 
+  <!-- Part 14: mana concentrator -->
+  <TM_ConcentratorActive>Golem recharge on this map: +{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>Inactive: only {0} concentrators work on one map.</TM_ConcentratorInactive>
+
 </LanguageData>
