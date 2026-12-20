@@ -60,6 +60,11 @@ namespace TorannMagic.Golems.Extended
             TryPatch(harmony, "golem rune bills need a rune carver",
                 AccessTools.Method(typeof(Bill), "PawnAllowedToStartAnew", new[] { typeof(Pawn) }),
                 postfix: M(typeof(GolemRunePatches), nameof(GolemRunePatches.PawnAllowed_Postfix)));
+
+            // Magic sphere
+            TryPatch(harmony, "magic sphere attunement",
+                AccessTools.Method(typeof(GenRecipe), "MakeRecipeProducts"),
+                prefix: M(typeof(SphereAttunePatch), nameof(SphereAttunePatch.Prefix)));
         }
 
         // Startup step that is not a patch; a failure turns off only that feature

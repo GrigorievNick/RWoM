@@ -39,4 +39,17 @@
   <TM_ConcentratorActive>Golem recharge on this map: +{0}%</TM_ConcentratorActive>
   <TM_ConcentratorInactive>Inactive: only {0} concentrators work on one map.</TM_ConcentratorInactive>
 
+  <!-- Part 16: magic sphere -->
+  <TM_SphereAttuned>The magic sphere is now attuned to {0}.</TM_SphereAttuned>
+  <TM_SphereElementInspect>Element: {0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>arcane</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>death</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>earth</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>fire</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>ice</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>lightning</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>Hold fire</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>Stop the magic sphere from casting bolts on its own. An ice sphere still puts out fires.</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>holding fire</TM_SphereHoldingFire>
+
 </LanguageData>
