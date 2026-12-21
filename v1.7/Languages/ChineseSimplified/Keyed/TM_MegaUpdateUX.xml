@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>必须启用手工与艺术工作</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>当前符文等级已达到或高于该魔像师的水准</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>法力不足（需要 {0}）</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>必须启用医生工作</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>不满足技能等级要求</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>无法进行操纵或移动</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>晶能 · {0}天</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>纯净魔力晶锭超载（+1 品质阶级，剩余 {0} 天）：部位效率 +{1}%，植入体属性 +25%</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>魔力晶锭超载的魔法植入体</TM_ImplantOvercharge_StatReport>

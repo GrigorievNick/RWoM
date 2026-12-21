@@ -336,6 +336,29 @@ namespace TorannMagic
             return false;
         }
 
+        [ThreadStatic]
+        private static Pawn forcedBillPawn;
+
+        [ThreadStatic]
+        private static int forcedBillDepth;
+
+        public static bool IsForcedFor(Pawn pawn)
+            => pawn != null && (FloatMenuMakerMap.makingFor == pawn || (forcedBillDepth > 0 && forcedBillPawn == pawn));
+
+        public static Pawn EnterForcedBill(Pawn pawn)
+        {
+            Pawn previous = forcedBillPawn;
+            forcedBillPawn = pawn;
+            forcedBillDepth++;
+            return previous;
+        }
+
+        public static void ExitForcedBill(Pawn previous)
+        {
+            if (forcedBillDepth > 0) forcedBillDepth--;
+            forcedBillPawn = previous;
+        }
+
         public static bool CanPawnPerformRuneSurgery(Pawn surgeon, RecipeDef recipe, Bill bill, bool forced, out string failReason)
         {
             failReason = null;
@@ -363,11 +386,23 @@ namespace TorannMagic
 
             if (!forced)
             {
-                if (surgeon.workSettings?.WorkIsActive(WorkTypeDefOf.Doctor) != true
-                    || !recipe.PawnSatisfiesSkillRequirements(surgeon)
+                if (surgeon.workSettings?.WorkIsActive(WorkTypeDefOf.Doctor) != true)
+                {
+                    failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_DoctorDisabled", "Doctor work must be enabled");
+                    return false;
+                }
+                if (!recipe.PawnSatisfiesSkillRequirements(surgeon))
+                {
+                    failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_LowSkill", "does not meet skill requirements");
+                    return false;
+                }
+                if (surgeon.health?.capacities == null
                     || !surgeon.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation)
                     || !surgeon.health.capacities.CapableOf(PawnCapacityDefOf.Moving))
+                {
+                    failReason = Golems.GolemComponentOrderPlanner.Tr("TM_RuneGuard_Incapable", "incapable of Manipulation or Moving");
                     return false;
+                }
             }
 
             bool isUpgrade = IsUpgradeRecipe(recipe);

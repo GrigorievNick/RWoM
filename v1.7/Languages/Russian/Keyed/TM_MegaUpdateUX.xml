@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>должны быть доступны Ремесло и Искусство</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>руна уже соответствует уровню этого Големанта или выше</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>недостаточно маны (нужно {0})</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>должна быть включена работа врача</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>недостаточный уровень навыков</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>неспособен(а) к манипуляции или передвижению</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>Кристалл · {0} дн.</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>Заряд мана-кристалла (+1 ступень качества, осталось {0} дн.): +{1}% эффективности части тела, +25% к бонусам импланта</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>Заряженные мана-кристаллом магические импланты</TM_ImplantOvercharge_StatReport>

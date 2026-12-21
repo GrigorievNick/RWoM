@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>Zanaat ve Sanatsallık etkin olmalıdır</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>rün zaten bu Golemmansörün kademesinde veya üzerinde</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>yetersiz mana ({0} gerekir)</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>Doktorluk işi etkin olmalıdır</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>beceri gereksinimlerini karşılamıyor</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>Manipülasyon veya Hareket edemiyor</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>Kristal · {0}g</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>Mana Kristali Aşırı Yükü (+1 Kalite Kademesi, {0}g kaldı): +%{1} parça verimliliği, +%25 implant değerleri</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>Kristalle aşırı yüklenmiş büyülü implantlar</TM_ImplantOvercharge_StatReport>

@@ -8826,6 +8826,11 @@ namespace TorannMagic
         [HarmonyPatch(typeof(WorkGiver_DoBill), "JobOnThing", null)]
         public static class RuneCarving_WorkGiver_Patch
         {
+            public static void Prefix(Pawn pawn, bool forced, out Pawn __state)
+            {
+                __state = forced ? RuneCarvingSurgeryGuard.EnterForcedBill(pawn) : null;
+            }
+
             public static void Postfix(ref Job __result, Pawn pawn, Thing thing, bool forced = false)
             {
                 if (__result == null || pawn == null || thing is not IBillGiver) return;
@@ -8839,6 +8844,12 @@ namespace TorannMagic
                     __result = null;
                 }
             }
+
+            public static void Finalizer(bool forced, Pawn __state)
+            {
+                if (forced)
+                    RuneCarvingSurgeryGuard.ExitForcedBill(__state);
+            }
         }
 
         [HarmonyPatch(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew))]
@@ -8849,9 +8860,10 @@ namespace TorannMagic
                 if (!__result || __instance == null || p == null) return;
                 RecipeDef recipe = __instance.recipe;
                 if (!RuneCarvingSurgeryGuard.IsRuneCarvingRecipe(recipe)) return;
-                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(p, recipe, __instance, forced: false, out string failReason))
+                bool forced = RuneCarvingSurgeryGuard.IsForcedFor(p);
+                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(p, recipe, __instance, forced, out string failReason))
                 {
-                    if (!string.IsNullOrEmpty(failReason))
+                    if (forced && !string.IsNullOrEmpty(failReason))
                         Verse.AI.JobFailReason.Is(failReason);
                     __result = false;
                 }

@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.108"
+      "version": "1.7.2.109"
     },
     {
       "id": "core",
@@ -1208,6 +1208,14 @@
         "integrations"
       ],
       "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.109",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
     }
   ]
 }
