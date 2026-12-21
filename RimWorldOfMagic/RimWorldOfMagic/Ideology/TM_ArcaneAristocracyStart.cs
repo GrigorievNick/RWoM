@@ -22,7 +22,7 @@ namespace TorannMagic.Ideology
         {
             try
             {
-                if (!IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
+                if (!ModOptions.ExtendedSettings.Get.arcaneAristocracyAutoPick || !IsGolemancerScenario() || Find.IdeoManager == null || Find.IdeoManager.classicMode)
                 {
                     return;
                 }

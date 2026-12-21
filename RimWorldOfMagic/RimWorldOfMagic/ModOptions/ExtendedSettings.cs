@@ -62,6 +62,11 @@ namespace TorannMagic.ModOptions
         public int spellBarRecent = 3;
         public bool spellBarStartExpanded = false;
 
+        // Golemancer start (Exiled Golemancer scenario, Arcane Aristocracy ideoligion)
+        public bool exiledGolemancerScenario = true;     // needs a restart
+        public bool arcaneAristocracyAutoPick = true;
+        public bool arcaneAristocracyForAI = true;       // needs a restart
+
         public void ExposeData()
         {
             Scribe_Values.Look(ref ghostGolem, "ghostGolem", true);
@@ -110,6 +115,10 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look(ref spellBar, "spellBar", true);
             Scribe_Values.Look(ref spellBarRecent, "spellBarRecent", 3);
             Scribe_Values.Look(ref spellBarStartExpanded, "spellBarStartExpanded", false);
+
+            Scribe_Values.Look(ref exiledGolemancerScenario, "exiledGolemancerScenario", true);
+            Scribe_Values.Look(ref arcaneAristocracyAutoPick, "arcaneAristocracyAutoPick", true);
+            Scribe_Values.Look(ref arcaneAristocracyForAI, "arcaneAristocracyForAI", true);
         }
     }
 
