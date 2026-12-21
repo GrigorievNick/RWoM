@@ -15,9 +15,9 @@ namespace TorannMagic
     {
         public const float Radius = 40f;
         public const int PulseTicks = 120;
-        public const float ManaReserve = 0.2f;
-        // Lowest mana regen (1 = 100%) a new brand link may leave; manual brand casts use it too
-        public const float MinRegen = 0.2f;
+        // Mod settings (default 20% each). MinRegen: lowest mana regen (1 = 100%) a new brand link may leave; manual brand casts use it too
+        public static float ManaReserve => ModOptions.ExtendedSettings.Get.brandManaReserve;
+        public static float MinRegen => ModOptions.ExtendedSettings.Get.brandMinRegen;
 
         public enum Block { None, Mana, Regen }
 
@@ -62,7 +62,7 @@ namespace TorannMagic
         {
             var powers = p?.GetCompAbilityUserMagic()?.AbilityData?.Powers;
             if (powers == null) return new List<BrandSpell>();
-            return All.Where(b => powers.Any(x => x?.Def == b.ability)).ToList();
+            return All.Where(b => powers.Any(x => x?.Def == b.ability) && !Golems.Extended.GolemFeatureToggles.BrandOff(b.hediff)).ToList();
         }
 
         // Regen one more brand link costs; same formula as CompAbilityUserMagic.ResolveEnchantments
@@ -185,7 +185,8 @@ namespace TorannMagic
             try
             {
                 Pawn p = __instance;
-                if (p == null || !p.IsColonistPlayerControlled || Find.Selector?.IsSelected(p) != true) return;
+                if (p == null || !ModOptions.ExtendedSettings.Get.battleBranding) return;
+                if (!p.IsColonistPlayerControlled || Find.Selector?.IsSelected(p) != true) return;
                 List<BattleBranding.BrandSpell> known = BattleBranding.Known(p);
                 if (known.Count == 0) return;
                 __result = __result.Concat(new Gizmo[] { new Command_BattleBranding(p, known) });
@@ -260,6 +261,8 @@ namespace TorannMagic
 
         private List<string> enabled = new List<string>();
         private Dictionary<string, string> chosen = new Dictionary<string, string>();
+        // branders already given the "on for new branders" default (mod setting)
+        private List<string> defaulted = new List<string>();
 
         // Not saved: why each brander's last pulse cast nothing, and when the player was last told
         private readonly Dictionary<string, BattleBranding.Block> blocks = new Dictionary<string, BattleBranding.Block>();
@@ -335,8 +338,35 @@ namespace TorannMagic
             chosen[p.ThingID] = string.Join(",", list);
         }
 
+        // Mod setting "on for new branders": a colonist who knows a brand starts with battle branding on, once
+        private void ApplyDefaults()
+        {
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Pawn p in map.mapPawns.FreeColonistsSpawned)
+                {
+                    if (defaulted.Contains(p.ThingID) || BattleBranding.Known(p).Count == 0) continue;
+                    defaulted.Add(p.ThingID);
+                    SetEnabled(p, true);
+                }
+            }
+        }
+
         public override void GameComponentTick()
         {
+            ModOptions.ExtendedSettings s = ModOptions.ExtendedSettings.Get;
+            if (!s.battleBranding) return;
+            if (s.battleBrandingDefaultOn && Find.TickManager.TicksGame % 2500 == 0)
+            {
+                try
+                {
+                    ApplyDefaults();
+                }
+                catch (Exception e)
+                {
+                    Log.ErrorOnce("[TM] Battle branding default failed; skipped. " + e, 0x5EB4A13);
+                }
+            }
             if (enabled.Count == 0 || Find.TickManager.TicksGame % BattleBranding.PulseTicks != 0) return;
             foreach (Map map in Find.Maps)
             {
@@ -360,10 +390,12 @@ namespace TorannMagic
             base.ExposeData();
             Scribe_Collections.Look(ref enabled, "tmBattleBrandEnabled", LookMode.Value);
             Scribe_Collections.Look(ref chosen, "tmBattleBrandChosen", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref defaulted, "tmBattleBrandDefaulted", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (enabled == null) enabled = new List<string>();
                 if (chosen == null) chosen = new Dictionary<string, string>();
+                if (defaulted == null) defaulted = new List<string>();
             }
         }
     }

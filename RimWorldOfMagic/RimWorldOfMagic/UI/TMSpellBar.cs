@@ -14,7 +14,8 @@ namespace TorannMagic.Hud
     // Runs after RoM's own gizmo postfix (loadout filter included); any failure leaves the bar unchanged.
     public static class TMSpellBar
     {
-        public const int KeepRecent = 3;
+        // mod setting, 1-8 (default 3)
+        public static int KeepRecent => Mathf.Clamp(ModOptions.ExtendedSettings.Get.spellBarRecent, 1, 8);
         private static Texture2D icon;
         private static readonly HashSet<string> LoggedErrors = new HashSet<string>();
 
@@ -27,9 +28,10 @@ namespace TorannMagic.Hud
 
         public static void Apply(Pawn pawn, ref IEnumerable<Gizmo> gizmos)
         {
-            if (pawn == null || gizmos == null || !pawn.IsColonistPlayerControlled) return;
+            if (pawn == null || gizmos == null || !ModOptions.ExtendedSettings.Get.spellBar || !pawn.IsColonistPlayerControlled) return;
             var state = GameComponent_TMSpellBar.Get();
             if (state == null) return;
+            state.ApplyDefault(pawn);
 
             var list = gizmos.ToList();
             var spells = list.OfType<Command_PawnAbility>().ToList();
@@ -155,6 +157,8 @@ namespace TorannMagic.Hud
     {
         private List<string> expanded = new List<string>();
         private Dictionary<string, string> recent = new Dictionary<string, string>();
+        // pawns already given the "starts expanded" default (mod setting)
+        private List<string> defaulted = new List<string>();
 
         public GameComponent_TMSpellBar(Game game)
         {
@@ -177,6 +181,13 @@ namespace TorannMagic.Hud
             return s.Split(',').ToList();
         }
 
+        public void ApplyDefault(Pawn p)
+        {
+            if (p == null || defaulted.Contains(p.ThingID)) return;
+            defaulted.Add(p.ThingID);
+            if (ModOptions.ExtendedSettings.Get.spellBarStartExpanded) SetExpanded(p, true);
+        }
+
         public void Used(Pawn p, string defName)
         {
             var list = Recent(p);
@@ -192,10 +203,12 @@ namespace TorannMagic.Hud
             base.ExposeData();
             Scribe_Collections.Look(ref expanded, "tmSpellBarExpanded", LookMode.Value);
             Scribe_Collections.Look(ref recent, "tmSpellBarRecent", LookMode.Value, LookMode.Value);
+            Scribe_Collections.Look(ref defaulted, "tmSpellBarDefaulted", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (expanded == null) expanded = new List<string>();
                 if (recent == null) recent = new Dictionary<string, string>();
+                if (defaulted == null) defaulted = new List<string>();
             }
         }
     }

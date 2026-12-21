@@ -31,7 +31,8 @@ namespace TorannMagic.Golems.Extended
         {
             try
             {
-                if (__instance == null || OpenedWindows.TryGetValue(__instance, out _)) return; // first open only, before the pawn list is built
+                if (__instance == null || !ModOptions.ExtendedSettings.Get.golemCaravanWake) return;
+                if (OpenedWindows.TryGetValue(__instance, out _)) return; // first open only, before the pawn list is built
                 OpenedWindows.Add(__instance, OpenedMarker);
                 Map map = MapRef(__instance);
                 if (map == null || InitMethod == null || InitializedField == null) return;

@@ -24,7 +24,7 @@ namespace TorannMagic.Golems.Extended
             try
             {
                 if (parent?.Map == null) return null;
-                if (!Active) return "TM_ConcentratorInactive".Translate(Props.maxPerMap);
+                if (!Active) return "TM_ConcentratorInactive".Translate(ModOptions.ExtendedSettings.Get.concentratorMaxPerMap);
                 float f = GolemRechargeBoost.FactorFor(parent.Map);
                 return "TM_ConcentratorActive".Translate(((f - 1f) * 100f).ToString("0"));
             }
@@ -61,11 +61,12 @@ namespace TorannMagic.Golems.Extended
                 if (c != null) devices.Add(c);
             }
             devices.SortBy(c => c.parent.thingIDNumber);   // oldest ones stay active
-            int max = devices.Count > 0 ? Math.Max(0, devices[0].Props.maxPerMap) : 0;
+            // mod settings (defaults = the XML props, +50% / 2 per map)
+            int max = devices.Count > 0 ? Math.Max(0, ModOptions.ExtendedSettings.Get.concentratorMaxPerMap) : 0;
             for (int i = 0; i < devices.Count && i < max; i++)
             {
                 e.active.Add(devices[i].parent.thingIDNumber);
-                e.factor += devices[i].Props.bonus;
+                e.factor += ModOptions.ExtendedSettings.Get.concentratorBonus;
             }
             return e;
         }

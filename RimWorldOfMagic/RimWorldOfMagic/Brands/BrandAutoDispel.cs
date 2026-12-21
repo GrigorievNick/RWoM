@@ -2,16 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace TorannMagic.Brands
 {
     // Dispels a brand once its pawn and brander have been apart (not on one map, in one caravan
-    // or in one transporter) for an in-game hour. A dormant golem held in its workstation counts as on that map.
+    // or in one transporter) for an in-game hour (mod setting). A dormant golem held in its workstation counts as on that map.
     public class BrandAutoDispel : GameComponent
     {
         public const int CheckTicks = 250;
-        public const int ApartTicks = 2500;
+        // mod setting, in hours (default 1 h = 2500 ticks)
+        public static int ApartTicks => Mathf.Max(CheckTicks, Mathf.RoundToInt(ModOptions.ExtendedSettings.Get.brandAutoDispelHours * 2500f));
 
         private Dictionary<string, int> apartSince = new Dictionary<string, int>();
 
@@ -24,7 +26,7 @@ namespace TorannMagic.Brands
         public override void GameComponentTick()
         {
             int now = Find.TickManager.TicksGame;
-            if (now % CheckTicks != 0)
+            if (now % CheckTicks != 0 || !ModOptions.ExtendedSettings.Get.brandAutoDispel)
             {
                 return;
             }

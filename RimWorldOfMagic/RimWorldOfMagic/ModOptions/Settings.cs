@@ -117,6 +117,7 @@ namespace TorannMagic.ModOptions
         public bool showDormantFrames = false;
         public bool showGolemsOnColonistBar = false;
         public bool golemScreenShake = true;
+        public ExtendedSettings extended = new ExtendedSettings();   // extended golems, Golemancer brands, spell bar
 
         //class options
         public bool Arcanist = true;
@@ -409,6 +410,8 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showDormantFrames, "showDormantFrames", false, false);
             Scribe_Values.Look<bool>(ref this.showGolemsOnColonistBar, "showGolemsOnColonistBar", false, false);
             Scribe_Values.Look<bool>(ref this.golemScreenShake, "golemScreenShake", true, false);
+            Scribe_Deep.Look(ref extended, "extended");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && extended == null) extended = new ExtendedSettings();
 
             Scribe_Values.Look<bool>(ref this.Arcanist, "Arcanist", true, false);
             Scribe_Values.Look<bool>(ref this.FireMage, "FireMage", true, false);

@@ -18,8 +18,9 @@ namespace TorannMagic.Golems.Extended
     {
         public bool installed;
         public CompProperties_GolemEnergyCore Props => (CompProperties_GolemEnergyCore)props;
-        public float Factor => installed ? Props.regenFactor : 1f;
-        public float CapacityFactor => installed ? Props.capacityFactor : 1f;
+        // mod settings (defaults = the XML props, x10 / x2)
+        public float Factor => installed ? ModOptions.ExtendedSettings.Get.energyCoreRegen : 1f;
+        public float CapacityFactor => installed ? ModOptions.ExtendedSettings.Get.energyCoreCapacity : 1f;
 
         public override void PostExposeData()
         {
