@@ -979,6 +979,8 @@ namespace TorannMagic.ModOptions
                     TooltipHandler.TipRegion(r2, TrTip("TM_ModFactionOptionsDesc", "Override how RWoM adapts armor/weapons for modded factions."));
                     cy += 36f;
                 }
+                DrawCheckbox("TM_MechaGolemMedievalResearch", "Mecha golem research at Medieval tech level (needs restart)", "TM_MechaGolemMedievalResearchDesc",
+                    ref s.mechaGolemMedievalResearch, x, iw, ref cy, q);
                 if (MatchesFilter(q, Tr("TM_GolemOptions", "Golem Options"), "golem"))
                 {
                     Rect r3 = new Rect(x, cy, btnW, 30f);

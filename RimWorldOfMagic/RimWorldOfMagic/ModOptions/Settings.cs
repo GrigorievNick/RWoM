@@ -193,6 +193,9 @@ namespace TorannMagic.ModOptions
         public Color resourceColorHerbs = new Color(0.30f, 0.76f, 0.34f, 1f);
         public Color resourceColorNecrotic = new Color(0.42f, 0.56f, 0.14f, 1f);
 
+        //Mecha golem research at Medieval tech level (needs restart)
+        public bool mechaGolemMedievalResearch = false;
+
         public static Settings Instance;
 
         public Settings()
@@ -514,6 +517,7 @@ namespace TorannMagic.ModOptions
             ExposeResourceColor(ref this.resourceColorSpirit, "resourceColorSpirit", Hud.TMResourcePalette.DefaultSpirit);
             ExposeResourceColor(ref this.resourceColorHerbs, "resourceColorHerbs", Hud.TMResourcePalette.DefaultHerbs);
             ExposeResourceColor(ref this.resourceColorNecrotic, "resourceColorNecrotic", Hud.TMResourcePalette.DefaultNecrotic);
+            Scribe_Values.Look(ref mechaGolemMedievalResearch, "mechaGolemMedievalResearch", false);
         }
     }
 }
