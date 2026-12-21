@@ -28,9 +28,37 @@ namespace TorannMagic.Ideology
                 {
                     return ThoughtState.ActiveAtStage(1);
                 }
+                else if (HasLiveBrand(comp))
+                {
+                    // holding a brand is sustained magic (it costs mana regen)
+                    return ThoughtState.ActiveAtStage(1);
+                }
                 else
                 {
                     return ThoughtState.ActiveAtStage(2);
+                }
+            }
+            return false;
+        }
+
+        private static bool HasLiveBrand(CompAbilityUserMagic comp)
+        {
+            if (comp?.BrandPawns == null || comp.BrandDefs == null)
+            {
+                return false;
+            }
+            int count = Math.Min(comp.BrandPawns.Count, comp.BrandDefs.Count);
+            for (int i = 0; i < count; i++)
+            {
+                Pawn target = comp.BrandPawns[i];
+                HediffDef def = comp.BrandDefs[i];
+                if (target == null || def == null || target.Dead || target.Destroyed)
+                {
+                    continue;
+                }
+                if (target.health?.hediffSet?.GetFirstHediffOfDef(def) != null)
+                {
+                    return true;
                 }
             }
             return false;
