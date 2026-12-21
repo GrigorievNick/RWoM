@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Notlar ve seçenekler</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Ruh yeniden doğuşu</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Ruh / Ruh Taşı</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Elemental yarık açıldı</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>{0} için kararsız bir elemental yarık açıldı. Muhafızlar bir oyun saati içinde çıkacak.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Kitap görevi saldırganları</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{0} fraksiyonundan {1} saldırgan {2} için geldi.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>Yarıktan {1} muhafızı olarak {0} elemental çıktı.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Ustalık kitabı hazır</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>Tehdit püskürtüldü. Herhangi bir kolonisti seçin ve {0} teslim almak için Ustalık kitabını al eylemini kullanın.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Ustalık kitabı teslim edildi</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0}, {1} yerleşimine teslim edildi.</TM_ClassTomeDeliveredText>
 </LanguageData>

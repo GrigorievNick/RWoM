@@ -770,7 +770,7 @@ namespace TorannMagic
             // If we aren't on map, handle ability cooldown per long tick
             if (!pawn.Spawned)
             {
-                if (pawn.Map != null || Find.TickManager.TicksGame % 600 != 0) return;  // Not time to caravan tick.
+                if (pawn.Map != null || !pawn.IsHashIntervalTick(600)) return;  // Not time to caravan tick.
                 if (!this.IsMagicUser) return;  // We won't tick at all if we aren't a magic user
 
                 var allPowers = AbilityData.AllPowers;
@@ -816,7 +816,7 @@ namespace TorannMagic
             }
             if (this.Mana != null)
             {
-                if (Find.TickManager.TicksGame % 4 == 0 && this.Pawn.CurJob != null && this.Pawn.CurJobDef == JobDefOf.DoBill && this.Pawn.CurJob.targetA != null && this.Pawn.CurJob.targetA.Thing != null)
+                if (this.Pawn.IsHashIntervalTick(4) && this.Pawn.CurJob != null && this.Pawn.CurJobDef == JobDefOf.DoBill && this.Pawn.CurJob.targetA != null && this.Pawn.CurJob.targetA.Thing != null)
                 {
                     DoArcaneForging();
                 }
@@ -828,7 +828,7 @@ namespace TorannMagic
                         lastXPGain = this.age;
                     }
                 }
-                if (Find.TickManager.TicksGame % 30 == 0)
+                if (this.Pawn.IsHashIntervalTick(30))
                 {
                     bool flag5 = this.MagicUserXP > this.MagicUserXPTillNextLevel;
                     if (flag5)
@@ -836,7 +836,7 @@ namespace TorannMagic
                         this.LevelUp(false);
                     }
                 }
-                if (Find.TickManager.TicksGame % 60 == 0)
+                if (this.Pawn.IsHashIntervalTick(60))
                 {
                     if (this.Pawn.IsColonist && !this.magicPowersInitializedForColonist)
                     {

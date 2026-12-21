@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using AbilityUser;
 using Verse;
@@ -13,6 +14,16 @@ namespace TorannMagic.Golems
 {
     public class GolemAbilityWorker
     {
+        private sealed class FleshHarvestCacheEntry
+        {
+            public int tick = -1;
+            public readonly List<Plant> cultivatedMature = new List<Plant>();
+        }
+
+        private static readonly ConditionalWeakTable<Map, FleshHarvestCacheEntry> FleshHarvestCache =
+            new ConditionalWeakTable<Map, FleshHarvestCacheEntry>();
+        private const int FleshHarvestCacheTicks = 250;
+
         public static List<TM_GolemAbilityDef> JobAbilities(Pawn p)
         {
             List<TM_GolemAbilityDef> tmpJobs = new List<TM_GolemAbilityDef>();
@@ -53,20 +64,46 @@ namespace TorannMagic.Golems
             if (job == TorannMagicDefOf.JobDriver_FleshHarvest)
             {
                 List<Thing> plantThings = new List<Thing>();
-                List<Thing> mapPlants = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant);
-                for (int i = 0; i < mapPlants.Count; i++)
+                HashSet<Thing> seen = new HashSet<Thing>();
+
+                // Always read explicit HarvestPlant designations live (wild or cultivated).
+                foreach (Designation des in map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.HarvestPlant))
                 {
-                    Thing t = mapPlants[i];
-                    if (t?.def?.plant == null || !t.def.plant.Harvestable || t.Fogged() || t.IsForbidden(p))
+                    Thing t = des.target.Thing;
+                    if (t?.def?.plant == null || !t.Spawned || t.Map != map || !t.def.plant.Harvestable || t.Fogged() || t.IsForbidden(p))
                         continue;
-                    if (map.designationManager.DesignationOn(t, DesignationDefOf.HarvestPlant) != null)
-                    {
+                    if (seen.Add(t))
                         plantThings.Add(t);
-                    }
-                    else if (t is Plant plant && !plant.Blighted && plant.Growth >= 1 && plant.HarvestableNow && plant.DeliberatelyCultivated())
+                }
+
+                // Refresh deliberately cultivated mature plants (growing zones, hydroponics/planters,
+                // and abandoned sown crops) at most once per 250 ticks per map via ConditionalWeakTable.
+                FleshHarvestCacheEntry entry = FleshHarvestCache.GetOrCreateValue(map);
+                int now = Find.TickManager != null ? Find.TickManager.TicksGame : 0;
+                if (entry.tick < 0 || now < entry.tick || now - entry.tick >= FleshHarvestCacheTicks)
+                {
+                    entry.tick = now;
+                    entry.cultivatedMature.Clear();
+                    List<Thing> mapPlants = map.listerThings.ThingsInGroup(ThingRequestGroup.Plant);
+                    for (int i = 0; i < mapPlants.Count; i++)
                     {
-                        plantThings.Add(plant);
+                        if (mapPlants[i] is Plant plant && plant.def?.plant != null && plant.def.plant.Harvestable
+                            && !plant.Blighted && plant.Growth >= 1f && plant.HarvestableNow && plant.DeliberatelyCultivated())
+                        {
+                            entry.cultivatedMature.Add(plant);
+                        }
                     }
+                }
+
+                for (int i = 0; i < entry.cultivatedMature.Count; i++)
+                {
+                    Plant plant = entry.cultivatedMature[i];
+                    if (plant == null || plant.Destroyed || !plant.Spawned || plant.Map != map
+                        || plant.Blighted || plant.Growth < 1f || !plant.HarvestableNow
+                        || plant.Fogged() || plant.IsForbidden(p) || !plant.DeliberatelyCultivated())
+                        continue;
+                    if (seen.Add(plant))
+                        plantThings.Add(plant);
                 }
                 return plantThings;
             }

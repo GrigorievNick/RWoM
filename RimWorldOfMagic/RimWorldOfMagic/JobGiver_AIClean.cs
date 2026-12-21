@@ -10,41 +10,35 @@ namespace TorannMagic
     {
         protected override Job TryGiveJob(Pawn pawn)
         {
-            Predicate<Thing> filth = f => f.def.category == ThingCategory.Filth;
+            if (pawn?.Map == null)
+                return null;
+
+            List<Thing> filthList = pawn.Map.listerFilthInHomeArea?.FilthInHomeArea;
+            if (filthList == null || filthList.Count == 0)
+                return null;
+
+            IntVec3 pawnPos = pawn.Position;
             Thing closestThing = null;
-            //Thing thing = GenClosest.ClosestThingReachable(pawn.Position, pawn.Map, ThingRequest.ForGroup(ThingRequestGroup.Filth), PathEndMode.ClosestTouch,
-            //TraverseParms.For(pawn, Danger.Deadly, TraverseMode.ByPawn, false), 300f, filth, null, 0, -1, false, RegionType.Set_Passable, false);
-            if (pawn != null && pawn.Map != null)
+            int closestDistSq = int.MaxValue;
+            for (int i = 0; i < filthList.Count; i++)
             {
-                List<Thing> filthList = pawn.Map.listerFilthInHomeArea.FilthInHomeArea;
-                if (filthList != null && filthList.Count > 0)
+                Thing thing = filthList[i];
+                if (thing == null) continue;
+                int distSq = (thing.Position - pawnPos).LengthHorizontalSquared;
+                if (distSq >= closestDistSq) continue;
+                if (!thing.Position.IsForbidden(pawn)
+                    && pawn.CanReserve(thing, 1, -1, ReservationLayerDefOf.Floor, false)
+                    && pawn.CanReach(thing, PathEndMode.Touch, Danger.Deadly, false, false, TraverseMode.ByPawn))
                 {
-                    for (int i = 0; i < filthList.Count; i++)
-                    {
-                        if (!filthList[i].Position.IsForbidden(pawn) && pawn.CanReserve(filthList[i], 1, -1, ReservationLayerDefOf.Floor, false) && pawn.CanReach(filthList[i], PathEndMode.Touch, Danger.Deadly, false, false, TraverseMode.ByPawn))
-                        {
-                            Thing thing = filthList[i];                            
-                            if(closestThing != null && thing != null && (thing.Position - pawn.Position).LengthHorizontal < (closestThing.Position - pawn.Position).LengthHorizontal)
-                            {
-                                closestThing = thing;
-                            }
-                            else if(closestThing == null)// && (pawn.CanReserve(closestThing)))
-                            {
-                                closestThing = thing;
-                            }
-                            else
-                            {
-                                //do nothing
-                            }                            
-                        }
-                    }
+                    closestThing = thing;
+                    closestDistSq = distSq;
                 }
-                if (closestThing != null && pawn.CanReserve(closestThing))
-                {
-                    Job job = new Job(JobDefOf.Clean);
-                    job.AddQueuedTarget(TargetIndex.A, closestThing);
-                    return job;
-                }
+            }
+            if (closestThing != null && pawn.CanReserve(closestThing))
+            {
+                Job job = new Job(JobDefOf.Clean);
+                job.AddQueuedTarget(TargetIndex.A, closestThing);
+                return job;
             }
             return null;
         }

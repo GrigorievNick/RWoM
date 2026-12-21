@@ -829,7 +829,7 @@
       </blueprintGraphicData>
     </building>
     <drawerType>MapMeshOnly</drawerType>
-    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <altitudeLayer>BelowTerrain</altitudeLayer>
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
@@ -2741,7 +2741,7 @@
       <blueprintGraphicData><texPath>Buildings/AetherFlow/AetherConduit_Blueprint_Atlas</texPath></blueprintGraphicData>
     </building>
     <drawerType>MapMeshOnly</drawerType>
-    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <altitudeLayer>BelowTerrain</altitudeLayer>
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>
@@ -2796,7 +2796,7 @@
       <blueprintGraphicData><texPath>Buildings/AetherFlow/AetherConduit_Blueprint_Atlas</texPath></blueprintGraphicData>
     </building>
     <drawerType>MapMeshOnly</drawerType>
-    <altitudeLayer>TerrainScatter</altitudeLayer>
+    <altitudeLayer>BelowTerrain</altitudeLayer>
     <passability>Standable</passability>
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
     <resourcesFractionWhenDeconstructed>0.75</resourcesFractionWhenDeconstructed>

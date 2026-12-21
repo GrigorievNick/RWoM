@@ -99,19 +99,19 @@ namespace TorannMagic.Golems
                 }
                 if (target.Thing.Map != source.Map)
                 {
-                    return false;                                       
-                }
-                if (!target.Cell.InAllowedArea(Pawn))
-                {
                     return false;
                 }
                 if (targetThing is Pawn p)
                 {
                     if (p.Dead || p.Downed)
                     {
-                        return false;                        
+                        return false;
                     }
                     if (!GenHostility.HostileTo(source, targetThing))
+                    {
+                        return false;
+                    }
+                    if (!target.Cell.InAllowedArea(Pawn))
                     {
                         return false;
                     }
@@ -486,10 +486,12 @@ namespace TorannMagic.Golems
 
         protected virtual void UpdateGolemStatus(bool forceClear = false)
         {
+            bool abilitiesChanged = false;
             if(abilityList == null || forceClear)
             {
                 abilityList = new List<TM_GolemAbility>();
                 abilityList.Clear();
+                abilitiesChanged = true;
             }
 
             (Pawn as TMPawnGolem).ValidRangedVerbs(forceClear);
@@ -513,6 +515,7 @@ namespace TorannMagic.Golems
                             if (abilityToRemove != null)
                             {
                                 abilityList.Remove(abilityToRemove);
+                                abilitiesChanged = true;
                             }
                         }
                         gu.currentLevel = 0;
@@ -534,20 +537,21 @@ namespace TorannMagic.Golems
                             if (!abilityInList && gu.enabled)
                             {
                                 abilityList.Add(new TM_GolemAbility(gu.golemUpgradeDef.ability, gu.currentLevel));
+                                abilitiesChanged = true;
                             }
                             else if(abilityInList && !gu.enabled)
                             {
                                 abilityList.Remove(abilityToRemove);
+                                abilitiesChanged = true;
                             }
                         }
                     }
                 }
             }
-            if (abilityList.Count > 1)
+            if (abilitiesChanged && abilityList.Count > 1)
             {
                 //sort by priority, lowest priority listed first
-                var tmpAbilities = abilityList.OrderBy(t => t.golemAbilityDef.priority).ToList();
-                abilityList = tmpAbilities;
+                abilityList.Sort((a, b) => a.golemAbilityDef.priority.CompareTo(b.golemAbilityDef.priority));
             }
         }
 
@@ -575,7 +579,7 @@ namespace TorannMagic.Golems
             // to it cannot survive the trip (player report: the assigned rest spot
             // reset after landing). Re-point the rest place to the golem's current
             // spot; an assignment on a live map — e.g. the home base — is kept.
-            if (this.dormantMap != null && !Find.Maps.Contains(this.dormantMap))
+            if (this.dormantMap != null && this.dormantMap != Pawn.Map && !Find.Maps.Contains(this.dormantMap))
             {
                 this.dormantMap = Pawn.Map;
                 this.dormantPosition = Pawn.Position;
@@ -604,7 +608,7 @@ namespace TorannMagic.Golems
                             TryUseAbilities();
                         }
 
-                        if(Find.TickManager.TicksGame % 605 == 0)
+                        if (Pawn.IsHashIntervalTick(605))
                         {
                             UpdateGolemancerStatus();
                         }

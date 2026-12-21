@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.109",
-      "updatedDate": "2026-12-21",
+      "version": "1.7.2.110",
+      "updatedDate": "2026-12-22",
       "changelog": [
+        {
+          "version": "1.7.2.110",
+          "date": "2026-12-22",
+          "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
+        },
         {
           "version": "1.7.2.109",
           "date": "2026-12-21",
@@ -64,11 +69,6 @@
           "version": "1.7.2.99",
           "date": "2026-12-17",
           "note": "Colony Atlas & Heart of the Colony overhaul (Tree of Knowledge Aether scaling & 5-tree non-Aether cap, Heart of the Colony passive mana drain & trader Core Shard stabilization research, Atlas Sub-Core pylons with 3-tier arcane link VFX & isolated Ring III-IV sub-branches, crafted Aetherial Development Codices & quest-only Axiom Fragments/Knowledge Seals, crisp visual Ring I-IV tier boundaries), Bladedancer Phase Strike reach AoE preview & radius fix, Apothecary Elixir permanent scar healing & autocast fix, and Empath / class progression tome right-click diagnostics & residual-trait resilience across 8 languages"
-        },
-        {
-          "version": "1.7.2.98",
-          "date": "2026-12-17",
-          "note": "Arcane Weakness rolling 300 mana/day safe budget & Mod Settings controls, Autocast daily safe mana reserve (Blink/Mentor/addon training protection), Grimoire Cast History mini-tab, Spell Mending & wall-occluded support beam VFX cleanup, and Necromancer Consume Corpse support for Anomaly Shambler & Ghoul corpses across 8 languages"
         }
       ]
     },

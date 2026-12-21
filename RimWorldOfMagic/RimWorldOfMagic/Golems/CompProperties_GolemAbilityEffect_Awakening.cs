@@ -25,12 +25,35 @@ namespace TorannMagic.Golems
             if (caster != null && caster.Map != null)
             {
                 Pawn enemyCaster = null;
-                foreach (Pawn p in caster.Map.mapPawns.AllPawnsSpawned)
+                float rangeSq = range * range;
+                var cache = caster.Map.attackTargetsCache;
+                if (cache != null && caster.Faction != null)
                 {
-                    if (p.jobs != null && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction) && TM_Calc.IsMagicUser(p) && (p.Position - caster.Position).LengthHorizontal <= range)
+                    HashSet<Verse.AI.IAttackTarget> targets = cache.TargetsHostileToFaction(caster.Faction);
+                    if (targets != null)
                     {
-                        enemyCaster = p;
-                        break;
+                        foreach (Verse.AI.IAttackTarget at in targets)
+                        {
+                            Pawn p = at?.Thing as Pawn;
+                            if (p?.jobs != null && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction) && TM_Calc.IsMagicUser(p) && (p.Position - caster.Position).LengthHorizontalSquared <= rangeSq)
+                            {
+                                enemyCaster = p;
+                                break;
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    IReadOnlyList<Pawn> allPawns = caster.Map.mapPawns.AllPawnsSpawned;
+                    for (int i = 0; i < allPawns.Count; i++)
+                    {
+                        Pawn p = allPawns[i];
+                        if (p.jobs != null && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction) && TM_Calc.IsMagicUser(p) && (p.Position - caster.Position).LengthHorizontalSquared <= rangeSq)
+                        {
+                            enemyCaster = p;
+                            break;
+                        }
                     }
                 }
                 if (enemyCaster != null)
@@ -100,17 +123,37 @@ namespace TorannMagic.Golems
             if (caster != null && caster.Map != null)
             {
                 bool flag = false;
-                foreach (Pawn p in caster.Map.mapPawns.AllPawnsSpawned)
+                var cache = caster.Map.attackTargetsCache;
+                if (cache != null && caster.Faction != null)
                 {
-                    bool isStunned = false;
-                    if(p.stances != null && p.stances.stunner != null && p.stances.stunner.Stunned)
+                    HashSet<Verse.AI.IAttackTarget> targets = cache.TargetsHostileToFaction(caster.Faction);
+                    if (targets != null)
                     {
-                        isStunned = true;
+                        foreach (Verse.AI.IAttackTarget at in targets)
+                        {
+                            Pawn p = at?.Thing as Pawn;
+                            if (p?.jobs == null) continue;
+                            bool isStunned = p.stances?.stunner != null && p.stances.stunner.Stunned;
+                            if (!isStunned && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction))
+                            {
+                                flag = true;
+                                break;
+                            }
+                        }
                     }
-                    if (p.jobs != null && !isStunned && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction))
+                }
+                else
+                {
+                    IReadOnlyList<Pawn> allPawns = caster.Map.mapPawns.AllPawnsSpawned;
+                    for (int i = 0; i < allPawns.Count; i++)
                     {
-                        flag = true;
-                        break;
+                        Pawn p = allPawns[i];
+                        bool isStunned = p.stances?.stunner != null && p.stances.stunner.Stunned;
+                        if (p.jobs != null && !isStunned && (p.CurJobDef == TorannMagicDefOf.TMCastAbilityVerb || p.CurJobDef == TorannMagicDefOf.TMCastAbilitySelf) && p.HostileTo(caster.Faction))
+                        {
+                            flag = true;
+                            break;
+                        }
                     }
                 }
                 if (flag)

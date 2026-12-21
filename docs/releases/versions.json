@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.109"
+      "version": "1.7.2.110"
     },
     {
       "id": "core",
@@ -1216,6 +1216,14 @@
         "content"
       ],
       "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
+    },
+    {
+      "date": "2026-12-22",
+      "version": "1.7.2.110",
+      "components": [
+        "content"
+      ],
+      "note": "Performance overhaul (Golem AI Stages 1-4: attack-target cache scans, zero-alloc workstation/UI loops, local ThinkNode state, radial patterns, batched energy regen & Caravan check; SpiritRebirthIndex & AcademyDormantIndex old-save-compatible fast paths; hot caches for ClassIdentity, SpiritHostedAura, SpiritHostedTechnoBit, AetherFlow neutral air & off-map pawns; RimThreaded receipt contract preserved), desiccated Elemental corpse reload NRE fix, Mastery Tome quest popup letters with camera jump targets (9 languages), and Aether Conduit BelowTerrain layer fix with conduit selection highlights & Wiki/Codex updates."
     }
   ]
 }

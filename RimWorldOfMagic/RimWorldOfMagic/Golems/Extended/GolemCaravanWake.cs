@@ -36,15 +36,15 @@ namespace TorannMagic.Golems.Extended
                 Map map = MapRef(__instance);
                 if (map == null || InitMethod == null || InitializedField == null) return;
                 woken.Clear();
-                foreach (Building b in map.listerBuildings.allBuildingsColonist.ToArray())
+                foreach (Building_TMGolemBase ws in map.listerBuildings.AllBuildingsColonistOfClass<Building_TMGolemBase>().ToList())
                 {
-                    if (!(b is Building_TMGolemBase ws) || !ws.Spawned) continue;
+                    if (!ws.Spawned) continue;
                     try
                     {
                         Pawn g = WakeNow(ws);
                         if (g != null) woken.Add(g);
                     }
-                    catch (Exception e) { GolemLog.ErrorOnce("caravan-wake-" + b.ThingID, "Could not wake " + b.LabelShort + " for the caravan; it stays asleep.", e); }
+                    catch (Exception e) { GolemLog.ErrorOnce("caravan-wake-" + ws.ThingID, "Could not wake " + ws.LabelShort + " for the caravan; it stays asleep.", e); }
                 }
                 if (woken.Count > 0)
                     Messages.Message("TM_GolemCaravanWoke".Translate(woken.Count), MessageTypeDefOf.NeutralEvent, false);

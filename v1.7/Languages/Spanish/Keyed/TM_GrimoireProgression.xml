@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>Notas y opciones</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>Renacimiento espiritual</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>Espíritu / Piedra del alma</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>Grieta elemental abierta</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>Se ha abierto una grieta elemental inestable por {0}. Los guardianes aparecerán en una hora de juego.</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>Atacantes de la misión del tomo</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{1} atacantes de {0} han llegado para disputar {2}.</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>{0} guardianes elementales han salido de la grieta para proteger {1}.</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>Tomo de maestría listo</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>La amenaza ha sido repelida. Selecciona un colono y usa Reclamar tomo de maestría para entregar {0}.</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>Tomo de maestría entregado</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0} ha sido entregado en {1}.</TM_ClassTomeDeliveredText>
 </LanguageData>

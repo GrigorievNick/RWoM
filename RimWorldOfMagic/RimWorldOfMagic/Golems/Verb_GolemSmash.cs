@@ -17,7 +17,8 @@ namespace TorannMagic.Golems
 
             if (this.CasterPawn.Map != null)
             {
-                List<IntVec3> targetCells = GenRadial.RadialCellsAround(target.Cell, 2, true).ToList();
+                int cellCount = GenRadial.NumCellsInRadius(2f);
+                IntVec3 root = target.Cell;
                 IntVec3 curCell = default(IntVec3);
                 TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_EarthCrack, target.Cell.ToVector3Shifted(), this.CasterPawn.Map, 2.5f, .25f, .25f, 1.75f, 0, 0, 0, Rand.Range(0, 360));
                 Visuals.TM_GpuSkillVfxDirector.SpawnPlume(
@@ -28,11 +29,10 @@ namespace TorannMagic.Golems
                     this.CasterPawn.Map, target.Cell.ToVector3Shifted(), 1.15f, Visuals.TM_VisualSchool.Nature,
                     new Color(0.76f, 0.56f, 0.32f), new Color(1.00f, 0.84f, 0.50f), 0.85f);
                 Find.CameraDriver.shaker.DoShake(.02f);
-                if (targetCells != null && targetCells.Count > 0)
                 {
-                    for (int i = 0; i < targetCells.Count; i++)
+                    for (int i = 0; i < cellCount; i++)
                     {
-                        curCell = targetCells[i];                        
+                        curCell = root + GenRadial.RadialPattern[i];
                         if (curCell.IsValid && curCell.InBoundsWithNullCheck(CasterPawn.Map))
                         {
                             float angle = (Quaternion.AngleAxis(90, Vector3.up) * TM_Calc.GetVector(target.Cell, curCell)).ToAngleFlat();

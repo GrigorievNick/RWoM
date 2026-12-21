@@ -1608,28 +1608,64 @@ namespace TorannMagic
 
         public static Pawn FindNearbyEnemy(IntVec3 position, Map map, Faction faction, float radius, float minRange)
         {
-            if (map == null) return null;
-            List<Pawn> pawnList = new List<Pawn>();
+            if (map == null || faction == null || radius < 0f) return null;
+            float maxDistSq = radius * radius;
+            float minDistSq = minRange > 0f ? minRange * minRange : 0f;
+            Pawn chosen = null;
+            int count = 0;
+
+            var attackTargetsCache = map.attackTargetsCache;
+            if (attackTargetsCache != null)
+            {
+                HashSet<Verse.AI.IAttackTarget> targets = attackTargetsCache.TargetsHostileToFaction(faction);
+                if (targets != null)
+                {
+                    foreach (Verse.AI.IAttackTarget target in targets)
+                    {
+                        Pawn targetPawn = target?.Thing as Pawn;
+                        if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed
+                            && targetPawn.Position != position && !targetPawn.IsPrisoner
+                            && targetPawn.Faction != null && targetPawn.Faction.HostileTo(faction)
+                            && !TorannMagicMod.IsHiddenFromTargeting(targetPawn)
+                            && !targetPawn.IsPsychologicallyInvisible())
+                        {
+                            int distSq = (position - targetPawn.Position).LengthHorizontalSquared;
+                            if (distSq <= maxDistSq && (minRange <= 0f || distSq > minDistSq))
+                            {
+                                count++;
+                                if (count == 1 || Rand.RangeInclusive(1, count) == 1)
+                                {
+                                    chosen = targetPawn;
+                                }
+                            }
+                        }
+                    }
+                    return chosen;
+                }
+            }
+
             IReadOnlyList<Pawn> mapPawns = map.mapPawns.AllPawnsSpawned;
             for (int i = 0; i < mapPawns.Count; i++)
             {
                 Pawn targetPawn = mapPawns[i];
-                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed)
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.Destroyed && !targetPawn.Downed
+                    && targetPawn.Position != position && !targetPawn.IsPrisoner
+                    && targetPawn.Faction != null && targetPawn.Faction.HostileTo(faction)
+                    && !TorannMagicMod.IsHiddenFromTargeting(targetPawn)
+                    && !targetPawn.IsPsychologicallyInvisible())
                 {
-                    if (targetPawn.Position != position && !targetPawn.IsPrisoner
-                        && targetPawn.Faction != null && faction != null && targetPawn.Faction.HostileTo(faction)
-                        && !TorannMagicMod.IsHiddenFromTargeting(targetPawn)
-                        && !targetPawn.IsPsychologicallyInvisible())
+                    int distSq = (position - targetPawn.Position).LengthHorizontalSquared;
+                    if (distSq <= maxDistSq && (minRange <= 0f || distSq > minDistSq))
                     {
-                        float dist = (position - targetPawn.Position).LengthHorizontal;
-                        if (dist <= radius && dist > minRange)
+                        count++;
+                        if (count == 1 || Rand.RangeInclusive(1, count) == 1)
                         {
-                            pawnList.Add(targetPawn);
+                            chosen = targetPawn;
                         }
                     }
                 }
             }
-            return pawnList.Count > 0 ? pawnList.RandomElement() : null;
+            return chosen;
         }
 
         public static List<Pawn> FindPawnsNearTarget(Pawn pawn, int radius, IntVec3 targetCell, bool hostile)

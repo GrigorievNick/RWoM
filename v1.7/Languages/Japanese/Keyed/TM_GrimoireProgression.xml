@@ -239,4 +239,13 @@
   <TM_GrimoirePanel_Notes>メモと選択肢</TM_GrimoirePanel_Notes>
   <TM_GrimoirePanel_SpiritRebirth>霊体転生</TM_GrimoirePanel_SpiritRebirth>
   <TM_GrimoirePanel_SoulStone>霊体 / ソウルストーン</TM_GrimoirePanel_SoulStone>
+  <TM_ClassTomeRiftOpenedTitle>精霊の裂け目が開いた</TM_ClassTomeRiftOpenedTitle>
+  <TM_ClassTomeRiftOpenedText>{0}のための不安定な精霊の裂け目が開きました。守護者はゲーム内1時間後に出現します。</TM_ClassTomeRiftOpenedText>
+  <TM_ClassTomeRaidArrivedTitle>達人の書・襲撃者</TM_ClassTomeRaidArrivedTitle>
+  <TM_ClassTomeRaidArrivedText>{0}の襲撃者{1}人が{2}を求めて現れました。</TM_ClassTomeRaidArrivedText>
+  <TM_ClassTomeRiftArrivedText>{0}体の精霊の守護者が裂け目から現れ、{1}を守っています。</TM_ClassTomeRiftArrivedText>
+  <TM_ClassTomeReadyTitle>達人の書の準備完了</TM_ClassTomeReadyTitle>
+  <TM_ClassTomeReadyText>脅威は撃退されました。入植者を選択して「達人の書を受け取る」から{0}を受け取れます。</TM_ClassTomeReadyText>
+  <TM_ClassTomeDeliveredTitle>達人の書が到着</TM_ClassTomeDeliveredTitle>
+  <TM_ClassTomeDeliveredText>{0}が{1}に届けられました。</TM_ClassTomeDeliveredText>
 </LanguageData>

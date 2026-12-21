@@ -30,6 +30,7 @@ namespace TorannMagic.ClassProgression
             if (receipt == null || !ReferenceEquals(spiritRitual, receipt) || !ReferenceEquals(receipt.Original, pawn)
                 || pawn == null || pawn.Dead || pawn.Destroyed) return false;
             if (spiritRebirth == null) spiritRebirth = SpiritRebirthState.CreateRitualPending(pawn);
+            else SpiritRebirthIndex.Register(pawn);
             return SpiritRebirthState.TryGet(pawn, out var state) && state.Form == SpiritRebirthForm.Dormant;
         }
         internal bool ClearRefundedSpiritRitual(SpiritRebirthRitualTransaction receipt)
@@ -317,6 +318,8 @@ namespace TorannMagic.ClassProgression
             }
             Scribe_Deep.Look(ref spiritRebirth, "TM_spiritRebirth");
             Scribe_Deep.Look(ref spiritRitual, "TM_spiritRitual");
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && (spiritRebirth != null || spiritRitual != null))
+                SpiritRebirthIndex.Register(parent as Pawn);
             Scribe_Values.Look(ref tomeQuestAvailableAtTick, "TM_tomeQuestAvailableAtTick", 0);
         }
     }

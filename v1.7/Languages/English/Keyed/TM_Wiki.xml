@@ -176,7 +176,7 @@ Currencies, Quests, Seals &amp; Core Shards: Tier 1 entry nodes use Notes of Dev
   <TM_WikiMech_AetherEng_Title>Aether Architecture, Pumps, Crucible &amp; Anti-Magic Gear</TM_WikiMech_AetherEng_Title>
   <TM_WikiMech_AetherEng_Body>Control, store, and weaponize ambient mana for both mages and non-magical colonists.
 
-Passive Architecture (Arcane Construction &amp; Mana Storage): Shape room currents without electricity using Conducting Walls, Blocking Walls, Filtering Walls (strip impurities), Aether Grates, Arcane Ducts, resonant Mana Wood / Magicyte / Arcalleum Sculptures, and Aether Reservoirs. Aether Conduits sit hidden beneath floors (TerrainScatter layer).
+Passive Architecture (Arcane Construction &amp; Mana Storage): Shape room currents without electricity using Conducting Walls, Blocking Walls, Filtering Walls (strip impurities), Aether Grates, Arcane Ducts, resonant Mana Wood / Magicyte / Arcalleum Sculptures, and Aether Reservoirs. Aether Conduits sit hidden beneath floors (BelowTerrain layer).
 
 Powered Network (Aether Engineering): Selective Aether Pumps move or filter chosen essences through Aether Conduits to Aether Outlets (10% low-power standby and configurable start/stop density hysteresis). Aether Astrolabes forecast planetary surges 72h ahead. Aether Crystallizers accumulate 5x Aether (500 / 600 / 700 units for Industrial / Medieval / Neolithic) and take 1 in-game day (60,000 ticks) to form each crystal. Mana Crucibles burn magicyte with configurable density caps, fuel-freeze standby, and Eco mode. Aether Traps pin ambient mana in place on open plains by consuming fuel.
 
