@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>Aristocracia arcana</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>Como golemantes exilados, seus colonos seguem {0}, uma ideologia dos memes {1}. Ela foi criada para este início e substitui a ideologia escolhida antes do pouso.\n\nVeja os preceitos dela na aba Ideologia.</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer trait (Defs/TraitDefs/Traits_LoveOfCreation.xml). -->
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.label>amor pela criação</TM_LoveOfCreation.degreeDatas.love_of_creation.label>
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.description>{PAWN_nameDef} sempre se importou mais com como as coisas são feitas do que com para que servem. Longas noites na bancada e nos andaimes lhe deram mãos firmes: {PAWN_pronoun} fabrica e constrói mais rápido e raramente estraga uma construção.</TM_LoveOfCreation.degreeDatas.love_of_creation.description>
+
+</LanguageData>

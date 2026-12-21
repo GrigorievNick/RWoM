@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation_Required.label>必需</TM_AA_Automation_Required.label>
+  <TM_AA_Automation_Required.description>文明的殖民地依靠自动仆从运转：魔像、机械体，以及受过搬运或救援训练的动物。没有它们的生活是野蛮的。</TM_AA_Automation_Required.description>
+  <TM_AA_Servants_Required.label>崇高</TM_AA_Servants_Required.label>
+  <TM_AA_Servants_Required.description>与魔像缔结契约的魔像师，或与机械体连接的机械师，体现了我们的理想。</TM_AA_Servants_Required.description>
+  <TM_AA_Labor_Required.label>只做高贵的工作</TM_AA_Labor_Required.label>
+  <TM_AA_Labor_Required.description>搬运、清洁、田间劳作、照料动物、做普通饭菜和缝制普通衣服都有失我们的身份。制作、建造、研究、驯服与训练、施法、剑术、烹制精美菜肴和缝制魔法服饰让我们更加高贵。每项工作都会影响一天的心情；效果可叠加至上限。</TM_AA_Labor_Required.description>
+  <TM_AA_Blade_Required.label>刀剑文化</TM_AA_Blade_Required.label>
+  <TM_AA_Blade_Required.description>贵族佩剑，并懂得如何使用。枪是仆人用的。</TM_AA_Blade_Required.description>
+  <TM_AA_Kin_Required.label>同胞神圣</TM_AA_Kin_Required.label>
+  <TM_AA_Kin_Required.description>与我们信仰相同之人的死亡是一场灾难，无论其来自何方。我们之中尚待皈依的人，按寻常方式哀悼。敌人和外人的死对我们毫无意义。穿戴人皮与食人同样卑劣。</TM_AA_Kin_Required.description>
+
+</LanguageData>

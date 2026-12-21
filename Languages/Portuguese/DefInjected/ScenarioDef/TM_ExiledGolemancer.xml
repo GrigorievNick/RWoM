@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_ExiledGolemancer.label>O golemante exilado</TM_ExiledGolemancer.label>
+  <TM_ExiledGolemancer.description>A Academia ensinava a magia como arma. Tu querias saber como as coisas são feitas: como o barro aprende a andar, como uma semente sabe que há de tornar-se árvore. Por fazeres as perguntas erradas foste expulso.\n\nCaminhaste durante semanas com os dois únicos golens para os quais conseguias sustentar a anima. Onde por fim paraste, há barro na margem do rio e ninguém para te dizer o que não deves construir.</TM_ExiledGolemancer.description>
+  <TM_ExiledGolemancer.scenario.summary>Um golemante exilado, dois servos rudes e uma esfera roubada.</TM_ExiledGolemancer.scenario.summary>
+  <TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>Chamaram-lhe heresia. Enquanto os teus colegas magos ansiavam por poder, tu querias compreender a própria criação, e por isso a Academia expulsou-te.\n\nCinco golens seguiram-te para o exílio, adormecidos na tua carroça: um de madeira que cozinha, constrói e trata dos animais, dois de palha para os campos, um maharal de barro e couro que escava e monta guarda, e um grande caranguejo de pedra que carrega tudo o resto. São rudes, mas são teus. Embrulhada na tua trouxa vai a única coisa que roubaste ao sair: uma esfera adormecida que ainda vibra com força arcana em bruto.\n\nEscolheste este vale pelo sossego e pelo barro.\n\nNão estás sozinho. Outros povos têm terras a poucos dias de caminho. Perto o suficiente para negociar. Perto o suficiente para preocupar.</TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>
+
+</LanguageData>

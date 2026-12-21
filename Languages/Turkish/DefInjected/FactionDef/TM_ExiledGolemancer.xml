@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_PlayerExiles.label>Sürgünler</TM_PlayerExiles.label>
+  <TM_PlayerExiles.description>Onları sürenlerden çok uzakta kendilerine yuva kuran bir avuç dışlanmış.</TM_PlayerExiles.description>
+  <TM_PlayerExiles.pawnSingular>sürgün</TM_PlayerExiles.pawnSingular>
+  <TM_PlayerExiles.pawnsPlural>sürgünler</TM_PlayerExiles.pawnsPlural>
+
+</LanguageData>

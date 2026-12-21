@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_PlayerExiles.label>Вигнанці</TM_PlayerExiles.label>
+  <TM_PlayerExiles.description>Жменька відкинутих, що облаштовують дім далеко від тих, хто їх вигнав.</TM_PlayerExiles.description>
+  <TM_PlayerExiles.pawnSingular>вигнанець</TM_PlayerExiles.pawnSingular>
+  <TM_PlayerExiles.pawnsPlural>вигнанці</TM_PlayerExiles.pawnsPlural>
+
+</LanguageData>

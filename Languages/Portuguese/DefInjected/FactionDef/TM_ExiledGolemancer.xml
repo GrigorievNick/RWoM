@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_PlayerExiles.label>Exilados</TM_PlayerExiles.label>
+  <TM_PlayerExiles.description>Um punhado de proscritos a fazer um lar longe de quem os expulsou.</TM_PlayerExiles.description>
+  <TM_PlayerExiles.pawnSingular>exilado</TM_PlayerExiles.pawnSingular>
+  <TM_PlayerExiles.pawnsPlural>exilados</TM_PlayerExiles.pawnsPlural>
+
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>奥术贵族</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>作为流放的魔像师，你的殖民者信奉{0}，一种以{1}为模因的文化。它是为这个开局创建的，取代了着陆前选择的文化。\n\n可在文化页面查看其教义。</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>

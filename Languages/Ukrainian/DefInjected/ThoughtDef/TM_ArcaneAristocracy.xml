@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>немає автоматонів</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>Ми самі робимо чорну роботу, як селяни. Де големи?</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>кілька автоматонів</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>Голем-другий несе тягарі колонії. Цивілізація починається.</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>автоматизована колонія</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>Роботу виконують слуги з глини, сталі й хутра. Так і мають жити мудрі.</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>пов'язаний слуга</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>Голем чи механоїд підкоряється лише мені.</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>майстерність клинка</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>Добрий клинок при боці й уміння ним володіти.</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>ношу вогнепальну зброю</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>Вогнепальна зброя. Знаряддя слуг.</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>ношу людську шкіру</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>На мені чиясь шкіра. Це нічим не краще, ніж їсти людей.</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>чорна робота</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>Перенесення й прибирання. Робота для големів, а не для мене.</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>польові роботи</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>Сіяти, жати, рубати. Селянська праця.</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>робота з худобою</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>Доїти, стригти, забивати. Робота конюха.</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>ремесло чи будівництво</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>Творення — найшляхетніша праця.</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>дослідження</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>Знання підносить суспільство.</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>приручення чи дресирування</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>Ще одного звіра поставлено на службу.</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>сотворив(ла) закляття</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>Магія — наше право від народження.</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>вправлявся(лася) з клинком</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>Сталь гострить розум.</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>проста куховарка</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>Юшка й пемікан. Робота куховарки.</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>вишукана страва</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>Вишукана кухня — це мистецтво.</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>шиття простого одягу</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>Робота швачки.</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>магічне вбрання</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>Виткана сила. Гідна праця.</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>родич {0} помер</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>Одного з нас більше немає. Розум і душа втрачені марно.</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>бачив(ла) смерть родича {0}</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>Я бачив(ла), як помирає один із нас.</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>родича {0} втрачено</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>Одного з нас більше немає, і ми не змогли цьому завадити.</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>бачив(ла) труп родича</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>Один із нас лежить мертвим і непохованим.</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>бачив(ла) гниючий труп родича</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>Один із нас гниє там, де впав.</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>розібрав(ла) родича на м'ясо</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>Я розібрав(ла) одного з нас, як тварину.</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>родича розібрали на м'ясо</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>Одного з нас розібрали, як тварину.</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>родича страчено (справедливо)</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>Одного з нас стратили. Навіть якщо заслужено, це втрата.</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>родича приспано</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>Одного з нас приспали.</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>родича страчено</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>Одного з нас стратили.</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>родича жорстоко страчено</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>Одного з нас стратили, і не милосердно.</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_ExiledGolemancer.label>El golemante exiliado</TM_ExiledGolemancer.label>
+  <TM_ExiledGolemancer.description>La Academia enseñaba la magia como un arma. Tú querías saber cómo se hacen las cosas: cómo aprende la arcilla a caminar, cómo sabe una semilla que ha de convertirse en árbol. Por hacer las preguntas equivocadas te expulsaron.\n\nCaminaste durante semanas con los dos únicos gólems para los que podías sostener el ánima. Donde por fin te detuviste hay arcilla en la orilla del río y nadie que te diga qué no debes construir.</TM_ExiledGolemancer.description>
+  <TM_ExiledGolemancer.scenario.summary>Un golemante exiliado, dos sirvientes toscos y una esfera robada.</TM_ExiledGolemancer.scenario.summary>
+  <TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>Lo llamaron herejía. Mientras tus compañeros magos ansiaban poder, tú querías comprender la creación misma, y por ello la Academia te expulsó.\n\nCinco gólems te siguieron al exilio, inactivos sobre tu carro: uno de madera que cocina, construye y cuida de los animales, dos de paja para los campos, un maharal de arcilla y cuero que cava y monta guardia, y un gran cangrejo de piedra que carga con todo lo demás. Son toscos, pero son tuyos. Envuelto en tu fardo va lo único que robaste al marcharte: una esfera inactiva que aún vibra con fuerza arcana en bruto.\n\nElegiste este valle por su calma, y por la arcilla.\n\nNo estás solo. Otros pueblos tienen tierras a pocos días de camino. Lo bastante cerca para comerciar. Lo bastante cerca para preocuparse.</TM_ExiledGolemancer.scenario.parts.GameStartDialog.text>
+
+</LanguageData>

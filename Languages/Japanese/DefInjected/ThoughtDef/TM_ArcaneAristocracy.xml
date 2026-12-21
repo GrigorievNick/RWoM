@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation.stages.0.label>オートマトンがいない</TM_AA_Automation.stages.0.label>
+  <TM_AA_Automation.stages.0.description>農民のように雑用を自分でしている。ゴーレムはどこだ？</TM_AA_Automation.stages.0.description>
+  <TM_AA_Automation.stages.1.label>オートマトンが少しいる</TM_AA_Automation.stages.1.label>
+  <TM_AA_Automation.stages.1.description>ゴーレムが一、二体、入植地の重荷を担っている。文明の始まりだ。</TM_AA_Automation.stages.1.description>
+  <TM_AA_Automation.stages.2.label>自動化された入植地</TM_AA_Automation.stages.2.label>
+  <TM_AA_Automation.stages.2.description>粘土と鋼と毛皮の従者が働いている。賢者はこう暮らすべきだ。</TM_AA_Automation.stages.2.description>
+  <TM_AA_BondedServant.stages.0.label>契約した従者</TM_AA_BondedServant.stages.0.label>
+  <TM_AA_BondedServant.stages.0.description>ゴーレムかメカノイドが私だけに従う。</TM_AA_BondedServant.stages.0.description>
+  <TM_AA_Blade.stages.0.label>剣の熟達</TM_AA_Blade.stages.0.label>
+  <TM_AA_Blade.stages.0.description>腰には良い刃、そしてそれを使う腕がある。</TM_AA_Blade.stages.0.description>
+  <TM_AA_Blade.stages.1.label>銃を持っている</TM_AA_Blade.stages.1.label>
+  <TM_AA_Blade.stages.1.description>銃だ。従者の道具だ。</TM_AA_Blade.stages.1.description>
+  <TM_AA_HumanLeather.stages.0.label>人の革を着ている</TM_AA_HumanLeather.stages.0.label>
+  <TM_AA_HumanLeather.stages.0.description>誰かの皮を着ている。食べるのと変わらない。</TM_AA_HumanLeather.stages.0.description>
+  <TM_AA_Chores.stages.0.label>雑用をした</TM_AA_Chores.stages.0.label>
+  <TM_AA_Chores.stages.0.description>運搬と掃除。ゴーレムの仕事で、私のものではない。</TM_AA_Chores.stages.0.description>
+  <TM_AA_FieldWork.stages.0.label>畑仕事をした</TM_AA_FieldWork.stages.0.label>
+  <TM_AA_FieldWork.stages.0.description>種まき、刈り入れ、伐採。農民の労働だ。</TM_AA_FieldWork.stages.0.description>
+  <TM_AA_AnimalChores.stages.0.label>動物の世話をした</TM_AA_AnimalChores.stages.0.label>
+  <TM_AA_AnimalChores.stages.0.description>乳しぼり、毛刈り、屠殺。馬丁の仕事だ。</TM_AA_AnimalChores.stages.0.description>
+  <TM_AA_Craft.stages.0.label>製作・建設をした</TM_AA_Craft.stages.0.label>
+  <TM_AA_Craft.stages.0.description>創造こそ最も高貴な仕事だ。</TM_AA_Craft.stages.0.description>
+  <TM_AA_Research.stages.0.label>研究をした</TM_AA_Research.stages.0.label>
+  <TM_AA_Research.stages.0.description>知識は社会を高める。</TM_AA_Research.stages.0.description>
+  <TM_AA_TameTrain.stages.0.label>動物を手なずけた・訓練した</TM_AA_TameTrain.stages.0.label>
+  <TM_AA_TameTrain.stages.0.description>また一頭の獣が仕えるようになった。</TM_AA_TameTrain.stages.0.description>
+  <TM_AA_Spell.stages.0.label>呪文を唱えた</TM_AA_Spell.stages.0.label>
+  <TM_AA_Spell.stages.0.description>魔法は我らの生得の権利だ。</TM_AA_Spell.stages.0.description>
+  <TM_AA_Melee.stages.0.label>剣の稽古をした</TM_AA_Melee.stages.0.label>
+  <TM_AA_Melee.stages.0.description>鋼は精神を研ぐ。</TM_AA_Melee.stages.0.description>
+  <TM_AA_CookedPlain.stages.0.label>質素な料理を作った</TM_AA_CookedPlain.stages.0.label>
+  <TM_AA_CookedPlain.stages.0.description>粥とペミカン。下働きの仕事だ。</TM_AA_CookedPlain.stages.0.description>
+  <TM_AA_CookedLavish.stages.0.label>豪華な料理を作った</TM_AA_CookedLavish.stages.0.label>
+  <TM_AA_CookedLavish.stages.0.description>美食は芸術だ。</TM_AA_CookedLavish.stages.0.description>
+  <TM_AA_TailoredPlain.stages.0.label>質素な服を縫った</TM_AA_TailoredPlain.stages.0.label>
+  <TM_AA_TailoredPlain.stages.0.description>お針子の仕事だ。</TM_AA_TailoredPlain.stages.0.description>
+  <TM_AA_TailoredMagic.stages.0.label>魔法の衣服を作った</TM_AA_TailoredMagic.stages.0.label>
+  <TM_AA_TailoredMagic.stages.0.description>織り込まれた力。ふさわしい仕事だ。</TM_AA_TailoredMagic.stages.0.description>
+  <TM_AA_KinDied.stages.0.label>同胞の{0}が死んだ</TM_AA_KinDied.stages.0.label>
+  <TM_AA_KinDied.stages.0.description>我らの一人が逝った。知性と魂が無駄になった。</TM_AA_KinDied.stages.0.description>
+  <TM_AA_WitnessedKinDeath.stages.0.label>同胞の{0}の死を見た</TM_AA_WitnessedKinDeath.stages.0.label>
+  <TM_AA_WitnessedKinDeath.stages.0.description>我らの一人が死ぬのを見た。</TM_AA_WitnessedKinDeath.stages.0.description>
+  <TM_AA_KinLost.stages.0.label>同胞の{0}を失った</TM_AA_KinLost.stages.0.label>
+  <TM_AA_KinLost.stages.0.description>我らの一人が逝き、それを止められなかった。</TM_AA_KinLost.stages.0.description>
+  <TM_AA_ObservedKinCorpse.stages.0.label>同胞の死体を見た</TM_AA_ObservedKinCorpse.stages.0.label>
+  <TM_AA_ObservedKinCorpse.stages.0.description>我らの一人が死んだまま埋葬されずにいる。</TM_AA_ObservedKinCorpse.stages.0.description>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.label>同胞の腐乱死体を見た</TM_AA_ObservedRottingKinCorpse.stages.0.label>
+  <TM_AA_ObservedRottingKinCorpse.stages.0.description>我らの一人が倒れた場所で腐っている。</TM_AA_ObservedRottingKinCorpse.stages.0.description>
+  <TM_AA_ButcheredKin.stages.0.label>同胞を解体した</TM_AA_ButcheredKin.stages.0.label>
+  <TM_AA_ButcheredKin.stages.0.description>我らの一人を動物のように切り分けた。</TM_AA_ButcheredKin.stages.0.description>
+  <TM_AA_KnowButcheredKin.stages.0.label>同胞が解体された</TM_AA_KnowButcheredKin.stages.0.label>
+  <TM_AA_KnowButcheredKin.stages.0.description>我らの一人が動物のように解体された。</TM_AA_KnowButcheredKin.stages.0.description>
+  <TM_AA_KinExecuted.stages.0.label>同胞が処刑された（正当）</TM_AA_KinExecuted.stages.0.label>
+  <TM_AA_KinExecuted.stages.0.description>我らの一人が処刑された。当然の報いだとしても、無駄なことだ。</TM_AA_KinExecuted.stages.0.description>
+  <TM_AA_KinExecuted.stages.1.label>同胞が安楽死させられた</TM_AA_KinExecuted.stages.1.label>
+  <TM_AA_KinExecuted.stages.1.description>我らの一人が安楽死させられた。</TM_AA_KinExecuted.stages.1.description>
+  <TM_AA_KinExecuted.stages.2.label>同胞が処刑された</TM_AA_KinExecuted.stages.2.label>
+  <TM_AA_KinExecuted.stages.2.description>我らの一人が処刑された。</TM_AA_KinExecuted.stages.2.description>
+  <TM_AA_KinExecuted.stages.3.label>同胞が残酷に処刑された</TM_AA_KinExecuted.stages.3.label>
+  <TM_AA_KinExecuted.stages.3.description>我らの一人が処刑された。それも綺麗にではなく。</TM_AA_KinExecuted.stages.3.description>
+
+</LanguageData>

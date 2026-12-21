@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer trait (Defs/TraitDefs/Traits_LoveOfCreation.xml). -->
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.label>yaratma sevgisi</TM_LoveOfCreation.degreeDatas.love_of_creation.label>
+  <TM_LoveOfCreation.degreeDatas.love_of_creation.description>{PAWN_nameDef} şeylerin ne işe yaradığından çok nasıl yapıldığıyla ilgilenmiştir. Tezgâhta ve iskelede geçen uzun geceler ona emin eller kazandırdı: {PAWN_pronoun} daha hızlı üretir ve inşa eder, bir yapıyı nadiren berbat eder.</TM_LoveOfCreation.degreeDatas.love_of_creation.description>
+
+</LanguageData>

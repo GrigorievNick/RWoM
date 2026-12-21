@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_AA_Automation_Required.label>обязательна</TM_AA_Automation_Required.label>
+  <TM_AA_Automation_Required.description>Цивилизованная колония держится на автоматонах: големах, механоидах и животных, обученных переноске или спасению. Жить без них — варварство.</TM_AA_Automation_Required.description>
+  <TM_AA_Servants_Required.label>возвышены</TM_AA_Servants_Required.label>
+  <TM_AA_Servants_Required.description>Големант, связанный с големом, или механитор, связанный с механоидом, воплощает наш идеал.</TM_AA_Servants_Required.description>
+  <TM_AA_Labor_Required.label>только благородный труд</TM_AA_Labor_Required.label>
+  <TM_AA_Labor_Required.description>Переноска, уборка, полевые работы, уход за животными, простая готовка и простое шитьё ниже нашего достоинства. Ремесло, строительство, исследования, приручение и дрессировка, колдовство, фехтование, изысканная кухня и магическое портняжное дело возвышают нас. Каждая работа влияет на настроение в течение дня; эффекты складываются до предела.</TM_AA_Labor_Required.description>
+  <TM_AA_Blade_Required.label>культура клинка</TM_AA_Blade_Required.label>
+  <TM_AA_Blade_Required.description>Благородный носит клинок и умеет им владеть. Ружья — для слуг.</TM_AA_Blade_Required.description>
+  <TM_AA_Kin_Required.label>родичи священны</TM_AA_Kin_Required.label>
+  <TM_AA_Kin_Required.description>Смерть того, кто разделяет нашу веру, — катастрофа, откуда бы он ни был родом. Тех, кто ещё только готовится принять нашу веру, оплакивают как обычно. Мёртвые враги и чужаки для нас ничего не значат. Носить человеческую кожу так же мерзко, как есть людей.</TM_AA_Kin_Required.description>
+
+</LanguageData>

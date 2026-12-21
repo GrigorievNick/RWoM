@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Exiled Golemancer scenario (Defs/Scenarios/ExiledGolemancer.xml). -->
+  <TM_PlayerExiles.label>流放者</TM_PlayerExiles.label>
+  <TM_PlayerExiles.description>一小群被驱逐的人，在远离驱逐他们之人的地方安家。</TM_PlayerExiles.description>
+  <TM_PlayerExiles.pawnSingular>流放者</TM_PlayerExiles.pawnSingular>
+  <TM_PlayerExiles.pawnsPlural>流放者</TM_PlayerExiles.pawnsPlural>
+
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Arcane Aristocracy ideoligion (Defs/Ideology/TM_ArcaneAristocracy.xml). -->
+  <TM_ArcaneAristocracyStart_Label>アーケイン貴族制</TM_ArcaneAristocracyStart_Label>
+  <TM_ArcaneAristocracyStart_Text>追放されたゴーレマンサーとして、入植者たちは{1}のミームを持つ思想「{0}」に従っている。この思想はこの開始のために作られ、着陸前に選んだ思想と置き換わった。\n\n戒律は思想タブで確認できる。</TM_ArcaneAristocracyStart_Text>
+
+</LanguageData>
