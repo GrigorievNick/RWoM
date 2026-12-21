@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Battle branding toggle -->
+  <TM_BattleBranding>Battle branding</TM_BattleBranding>
+  <TM_BattleBrandingDesc>While drafted, brand every drafted ally within {0} cells with the chosen brands, one every 2 seconds. Stops below 20% mana, and skips any brand that would drop mana regen too low (brands cost regen even while dormant; negative regen at 0 mana causes mana sickness).\n\nRight-click to choose brands.\n\nChosen: {1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>none (right-click to choose)</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>Battle branding (paused)</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>Mana regen: {0}%. Each new brand costs {1}%. Limit: {2}%.</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>Paused: one more brand would drop mana regen below {0}%. Dispel Branding or turn off some brands.</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>Paused: mana below the {0}% reserve.</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} skipped battle branding: mana regen is {1}%, one more brand would make it {2}% (limit {3}%). Brands cost regen even while dormant. Use Dispel Branding or turn off some brands.</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} paused battle branding: mana below the {1}% reserve.</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>No brand: low regen</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>No brand: low mana</TM_BattleBrandMoteMana>
+
+  <!-- Brand regen guard (manual casts) -->
+  <TM_BrandBlockedRegen>{0} can't hold another brand: mana regen would drop from {1}% to {2}% (limit {3}%). Brands cost regen even while dormant. Use Dispel Branding first.</TM_BrandBlockedRegen>
+
+</LanguageData>
