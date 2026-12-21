@@ -10,6 +10,19 @@ namespace TorannMagic
         protected abstract HediffDef Effect { get; }
         internal virtual bool Accepts(Pawn body, Pawn target) => target != null && !target.Dead && target != body &&
             target.Spawned && target.Map == body.Map && target.health?.hediffSet != null;
+        internal HediffDef BrandEffect => Effect;
+        internal void DrawBrandEffect(Pawn target) => DrawBrand(target);
+
+        // Refuse a brand link that would drop the brander's mana regen below BattleBranding.MinRegen
+        public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true)
+        {
+            if (!base.ValidateTarget(target, showMessages)) return false;
+            var magic = CasterPawn == null ? null : SpiritRebirthCasting.SkillOwner(CasterPawn, Ability)?.GetCompAbilityUserMagic();
+            if (!BattleBranding.RegenBlocked(magic, target.Pawn, Effect, out float after)) return true;
+            if (showMessages)
+                Messages.Message(BattleBranding.RegenBlockedText(magic.Pawn, magic, after), MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
 
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo target)
             => target.IsValid && target.Cell.InBounds(CasterPawn.Map) && !target.Cell.Fogged(CasterPawn.Map)
@@ -30,6 +43,7 @@ namespace TorannMagic
             var magic = owner?.GetCompAbilityUserMagic();
             var target = currentTarget.Pawn;
             if (magic == null || !Accepts(CasterPawn, target)) return false;
+            if (BattleBranding.RegenBlocked(magic, target, Effect, out _)) return false;
             var trial = GolemancerTrials.CaptureBrand(Ability, target);
             TM_Action.UpdateBrand(target, owner, magic, Effect);
             var marker = target.health.hediffSet.GetFirstHediffOfDef(Effect)?.TryGetComp<HediffComp_BrandingBase>();
