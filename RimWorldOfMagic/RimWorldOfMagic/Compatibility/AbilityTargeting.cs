@@ -289,7 +289,7 @@ namespace TorannMagic.Compatibility
         public static bool IsNoApproachTravelAbility(PawnAbility ability)
         {
             if (ability == null) return false;
-            if (Odyssey.ManualTravelSafety.IsTravel(ability) || ClassProgression.DemonBondTravel.Applies(ability))
+            if (Odyssey.ManualTravelSafety.IsTravel(ability) || Odyssey.ManualTravelSafety.IsScorn(ability) || ClassProgression.DemonBondTravel.Applies(ability))
                 return true;
             return IsNoApproachTravelType(ability.Def?.MainVerb?.verbClass);
         }

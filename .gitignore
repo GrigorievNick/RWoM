@@ -13,3 +13,6 @@ docs/
 /docs/*
 !/docs/integrations/
 !/docs/releases/
+TorannMagic.Integrations/Source/TorannMagic.Integrations/obj/
+RWOM-Aether-Appliance/
+RWOM-Aether-Realms/

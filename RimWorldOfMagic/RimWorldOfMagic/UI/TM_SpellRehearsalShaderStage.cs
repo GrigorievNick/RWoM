@@ -12,6 +12,7 @@ namespace TorannMagic.Hud
     /// directly inside the Grimoire Spell Rehearsal Theater while respecting live VFX quality settings.
     /// Degrades silently to null/false when running in Classic tier, headless tests, or without shader support.
     /// </summary>
+    [StaticConstructorOnStartup]
     public static class TM_SpellRehearsalShaderStage
     {
         private const int PreviewLayer = 30;

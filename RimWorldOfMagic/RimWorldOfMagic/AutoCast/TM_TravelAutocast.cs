@@ -117,7 +117,7 @@ namespace TorannMagic.AutoCast
             else if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)
                 || !Need_Mana.AllowsAutocastManaSpend(pawn, def, draftedOverride: false)) return false;
             if (!TryPlan(pawn, def.MainVerb.range, minDistance, def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60f, out var plan)
-                || !StillValid(pawn, plan) || !TM_Teleport.Move(pawn, plan.Landing)) return false;
+                || !StillValid(pawn, plan) || !TM_Teleport.MoveQuiet(pawn, plan.Landing)) return false;
 
             // Move succeeded. Pay through the existing ability exactly once. It
             // owns cooldown, resource use, XP and magic history; no second event.

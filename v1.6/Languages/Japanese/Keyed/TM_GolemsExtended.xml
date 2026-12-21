@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemParryText>パリィ！</TM_GolemParryText>
+  <TM_GolemCounterText>反撃！</TM_GolemCounterText>
+  <TM_GolemEnergyBar>ゴーレムエネルギー</TM_GolemEnergyBar>
+  <TM_GolemEnergyBarDesc>現在のゴーレムエネルギー。白い線は休憩しきい値（{0}）で、これを下回ると作業台に戻って充電します。</TM_GolemEnergyBarDesc>
+  <TM_GolemRestIdle>待機中は休眠</TM_GolemRestIdle>
+  <TM_GolemRestIdleDesc>不要な間は作業台で休眠して充電します。徴兵時・キャラバン編成時・敵接近時に目覚めます。</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} はここで休眠中です。キャラバン出発時に置き去りにされます。</TM_GolemRestAway>
+  <TM_GolemCaravanWoke>キャラバンに加わるため {0} 体のゴーレムが目覚めました。</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>キャラバンは作業台で休眠中（エネルギー不足）の {0} を待っています。</TM_GolemCaravanWaitingDormant>
+  <TM_EnergyCoreInstalled>エネルギーコア装着済み：再生 x{0}、容量 x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>{0} にエネルギーコアを装着しました。</TM_EnergyCoreInstalledMsg>
+  <TM_GolemRuneCarved>{1} の {2} に {0} を刻みました。</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0} は {1} の {2} にルーンを刻めませんでした：{3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>ルーン彫刻を知るゴーレマンサーが必要です</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>作業台で休眠中のゴーレムがいません</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>{0} には空いている部位（または消去できるルーン）がありません</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>ルーン作業をスキップ：{0}。材料を返却しました。</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>{0} の {1} のルーンを消去しました。</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>{0} を格納</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>起動中に消費したエネルギーの {0}% を還元します。</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>ルーン：{0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>タトゥー：{0}</TM_GolemInspectTattoos>
+  <TM_ConcentratorActive>このマップのゴーレム充電：+{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>非稼働：1マップにつき {0} 基のみ動作します。</TM_ConcentratorInactive>
+  <TM_SphereAttuned>魔法球が {0} に同調しました。</TM_SphereAttuned>
+  <TM_SphereElementInspect>属性：{0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>秘術</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>死</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>土</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>火</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>氷</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>雷</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>射撃停止</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>魔法球の自動攻撃を停止します。氷球は引き続き消火します。</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>射撃停止中</TM_SphereHoldingFire>
+  <TM_CrabPylonInspect>パイロン：{0} セル内のゴーレムを充電（前回 {1}）</TM_CrabPylonInspect>
+  <TM_WardInspect>結界：1発 {0}、{1} 秒毎、半径 {2} セル</TM_WardInspect>
+  <TM_WardCount>阻止した射撃：{0}</TM_WardCount>
+  <TM_ManaSphereInspect>マナ：{2} セル内の魔術師に {1} 秒毎に {0}%（1%あたり {3} エネルギー）。累計：{4}%</TM_ManaSphereInspect>
+  <TM_GolemEnchantGolem>{1} で {0} を付与強化</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>ゴーレムは稼働中または未建設です</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>マナが最低50%必要です</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>{0} を置き換え</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} に付与強化：{1}（{2}）。</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>付与強化：{0}（{1}）</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>小</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>中</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>大</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>容量（+最大エネルギー）</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>再生（+充電）</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>節約（-消費）</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>加速（+速度）</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>秘術ダメージ（+威力）</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>秘術耐性（-被ダメージ）</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>知恵（+持続時間）</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} 魔力</TM_ArcaneBrandBonus>
+</LanguageData>

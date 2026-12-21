@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>Оберіть конкретну гілку посвяти в контекстному меню.</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>Потрібен послідовник школи «{0}» на ступені «{1}» (або ритуал мультикласу на магічному колі).</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0} використовує класичну систему класів; спочатку перейдіть на нову прогресію класів для вивчення етапів за фоліантами.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Прогресія</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>У процесі</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Виконано (альт.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Приклики утримано</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Контроль слуги</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Нотатки та варіанти</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Переродження духа</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Дух / Камінь душі</TM_GrimoirePanel_SoulStone>
 </LanguageData>

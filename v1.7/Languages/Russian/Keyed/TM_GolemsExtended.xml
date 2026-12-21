@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemParryText>Парирование!</TM_GolemParryText>
+  <TM_GolemCounterText>Контратака!</TM_GolemCounterText>
+  <TM_GolemEnergyBar>Энергия голема</TM_GolemEnergyBar>
+  <TM_GolemEnergyBarDesc>Текущая энергия голема. Белая черта — порог отдыха ({0}): ниже него голем возвращается на станцию для подзарядки.</TM_GolemEnergyBarDesc>
+  <TM_GolemRestIdle>Отдыхать при простое</TM_GolemRestIdle>
+  <TM_GolemRestIdleDesc>Голем спит в своей станции и заряжается, когда ничего не требуется, и не остаётся бодрствовать ради работы.\n\nОн просыпается, когда:\n- его големант призван (нужны «следовать за хозяином» и «только в боевом режиме»),\n- его големант собирает караван на этой карте (тогда он присоединяется),\n- враг входит в радиус угрозы.\n\nЗасыпает обратно через 10 секунд без этих условий. Включение также отключает «просыпаться после зарядки».</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} отдыхает здесь. Спящий голем остаётся позади при выходе каравана: призовите его големанта, чтобы разбудить перед формированием каравана.</TM_GolemRestAway>
+  <TM_GolemCaravanWoke>Проснулось спящих големов для каравана: {0}. Тех, кого вы не возьмёте, отправятся спать обратно.</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>Формируемый караван ждёт {0}, который спит в станции (низкая энергия). Разбудите его или уберите из каравана.</TM_GolemCaravanWaitingDormant>
+  <TM_EnergyCoreInstalled>Установлено энергоядро: регенерация x{0}, ёмкость x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>Энергоядро установлено в {0}.</TM_EnergyCoreInstalledMsg>
+  <TM_GolemRuneCarved>На {2} голема {1} вырезана руна: {0}.</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0} не смог вырезать руну на {2} голема {1}: {3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>Нужен големант, знающий вырезание рун</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>в станции не отдыхает голем</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>у {0} нет свободной части такого типа (или нет руны для стирания)</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>Задание на руну голема пропущено: {0}. Ингредиенты возвращены.</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>Руна на {1} голема {0} стёрта.</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>Сохранено: {0}</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>Возвращает {0}% энергии, которую голем тратит в бодрствовании.</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>Руны: {0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>Татуировки: {0}</TM_GolemInspectTattoos>
+  <TM_ConcentratorActive>Подзарядка големов на карте: +{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>Неактивен: на одной карте работает только {0} концентратора.</TM_ConcentratorInactive>
+  <TM_SphereAttuned>Магическая сфера теперь настроена на стихию: {0}.</TM_SphereAttuned>
+  <TM_SphereElementInspect>Стихия: {0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>тайная магия</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>смерть</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>земля</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>огонь</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>лёд</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>молния</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>Прекратить огонь</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>Запрещает магической сфере автоматически метать снаряды. Ледяная сфера всё равно тушит пожары.</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>удерживает огонь</TM_SphereHoldingFire>
+  <TM_CrabPylonInspect>Пилон: заряжает големов в радиусе {0} клеток (передано {1} энергии за последний импульс)</TM_CrabPylonInspect>
+  <TM_WardInspect>Барьер: {0} за выстрел, срабатывает каждые {1} с, радиус {2} кл.</TM_WardInspect>
+  <TM_WardCount>Остановлено выстрелов: {0}</TM_WardCount>
+  <TM_ManaSphereInspect>Мана: {0}% каждые {1} с каждому магу в радиусе {2} кл., {3} энергии за 1%. Передано всего: {4}%</TM_ManaSphereInspect>
+  <TM_GolemEnchantGolem>Зачаровать {0} с помощью {1}</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>голем бодрствует или ещё не построен</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>нужно не менее 50% маны</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>заменит {0}</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} зачарован: {1} ({2}).</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>Зачаровано: {0} ({1})</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>малое</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>обычное</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>великое</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>ёмкость (+макс. энергия)</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>регенерация (+подзарядка)</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>сбережение (-расход энергии)</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>ускорение (+скорость)</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>тайный урон (+урон)</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>тайное сопротивление (-получаемый урон)</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>мудрость (+длительность способностей)</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} магии</TM_ArcaneBrandBonus>
+</LanguageData>

@@ -246,15 +246,14 @@ namespace TorannMagic
             }
 
             float width = rect.width - 20f;
-            string text = LearningDetails();
-            Text.Font = GameFont.Small;
-            float textHeight = Text.CalcHeight(text, width) + 20f;
             var bars = GetResourceBars();
             float resourcesHeight = ResourcesPanelHeight(bars.Count);
             float theaterHeight = rehearsalTheater.Ability != null ? 218f : 0f;
             float aspectHeight = Visuals.ElementalVisualAspects.HasSelectorFor(pawn) ? 62f : 0f;
+            float detailsStartY = resourcesHeight + aspectHeight + theaterHeight;
+            float totalHeight = DrawOrMeasureDetailsPanel(width, detailsStartY, draw: false);
 
-            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, resourcesHeight + theaterHeight + aspectHeight + textHeight + 16f));
+            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, totalHeight + 8f));
             Widgets.BeginScrollView(rect, ref detailsScroll, view);
             try
             {
@@ -276,8 +275,7 @@ namespace TorannMagic
                     y += 218f;
                 }
 
-                Text.Font = GameFont.Small;
-                Label(new Rect(0f, y, width, textHeight), text, TextAnchor.UpperLeft, TextGray);
+                DrawOrMeasureDetailsPanel(width, y, draw: true);
             }
             finally { Widgets.EndScrollView(); }
         }

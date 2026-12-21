@@ -23,6 +23,12 @@
       <li>TM_StrawGolem</li>
       <li>TM_WoodGolem</li>
       <li>TM_SilkGolem</li>
+      <li>TM_GhostGolem</li>
+      <li>TM_MagicSphereGolem</li>
+      <li>TM_CrabHaulerGolem</li>
+      <li>TM_WardSphereGolem</li>
+      <li>TM_ManaSphereGolem</li>
+      <li>TM_BoneGolem</li>
     </creatures>
   </TorannMagic.BestiaryFamilyDef>
   <TorannMagic.BestiaryFamilyDef>

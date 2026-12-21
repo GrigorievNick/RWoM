@@ -763,6 +763,13 @@ internal static class MegaUpdateBlock4Tests
     private static void GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge(RuntimeFixture f)
     {
         RuntimeHelpers.RunClassConstructor(typeof(SkillDefOf).TypeHandle);
+        if (DefDatabase<PawnCapacityDef>.DefCount == 0)
+        {
+            RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(PawnCapacityDefOf));
+            var cap = new PawnCapacityDef { defName = "Consciousness", label = "consciousness" };
+            DefDatabase<PawnCapacityDef>.Add(cap);
+            InitPawnCapacityDefOf(cap);
+        }
         RuntimeLog.Clear();
         using var scope = new HeadlessHealthGameScope();
         string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");

@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>右クリックメニューから入門する学派の分岐を選択してください。</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>{1}段階の{0}が必要です（または魔法陣でのマルチクラス覚醒）。</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0}は旧クラス成長を使用しています。段階典籍を学ぶには先に新クラス成長システムへ変換してください。</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>進行状況</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>進行中</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ 完了（代替）</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>召喚維持</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>従者制御</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>メモと選択肢</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>霊体転生</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>霊体 / ソウルストーン</TM_GrimoirePanel_SoulStone>
 </LanguageData>

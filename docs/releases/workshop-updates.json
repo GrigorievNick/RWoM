@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.107",
-      "updatedDate": "2026-12-20",
+      "version": "1.7.2.108",
+      "updatedDate": "2026-12-21",
       "changelog": [
+        {
+          "version": "1.7.2.108",
+          "date": "2026-12-21",
+          "note": "Golems Extended by GrigorievNick (PR #9-#24: Ghost, Bone, Crab Hauler, Magic/Ward/Mana Sphere golems, Mana Concentrator, energy core, runes, gem enchanting, Brand: Melee/Arcane, labor, parry, caravan wake, tabs, rest/energy bar, proximity trap fix); structured Grimoire progression & trials panel; Kure's Explorer spell-learning & Reaper Scorn (TM_Malice*) stamina fixes; drafted Hollow Golem gizmo & UnnamedDef workstation fixes; resource bar color picker, Body Modder prosthetics toggle, magic-hand rings, IAetherPipeConsumer API, Combat Extended double-wall embrasure permeability (82%); 9-language parity for Golems Extended & Grimoire panel"
+        },
         {
           "version": "1.7.2.107",
           "date": "2026-12-20",
@@ -64,11 +69,6 @@
           "version": "1.7.2.97",
           "date": "2026-12-16",
           "note": "Mage wand/staff/ring 1.7 self-hit & intercept fixes, Foundation/Adept Tome Quest UI & early-colony raid scaling, Adept Tome scribing rank gate, Chaos Mage roadmap, and Super Soldier field manual raw-material pricing"
-        },
-        {
-          "version": "1.7.2.96",
-          "date": "2026-12-16",
-          "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
         }
       ]
     },
@@ -102,9 +102,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.34",
-      "updatedDate": "2026-12-20",
+      "version": "1.7.2.35",
+      "updatedDate": "2026-12-21",
       "changelog": [
+        {
+          "version": "1.7.2.35",
+          "date": "2026-12-21",
+          "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
+        },
         {
           "version": "1.7.2.34",
           "date": "2026-12-20",

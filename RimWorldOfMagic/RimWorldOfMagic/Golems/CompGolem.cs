@@ -806,7 +806,16 @@ namespace TorannMagic.Golems
             }
             else
             {
-                var stuff = defToPlace.MadeFromStuff ? TM_GolemUtility.GetGolemDefFromThing(Pawn).golemStuff : null;
+                ThingDef stuff = null;
+                if (defToPlace.MadeFromStuff)
+                {
+                    var rawStuff = TM_GolemUtility.GetGolemDefFromThing(Pawn)?.golemStuff;
+                    bool validStuff = rawStuff != null
+                        && rawStuff.IsStuff
+                        && (defToPlace.stuffCategories == null
+                            || rawStuff.stuffProps?.categories?.Any(c => defToPlace.stuffCategories.Contains(c)) == true);
+                    stuff = validStuff ? rawStuff : GenStuff.DefaultStuffFor(defToPlace);
+                }
                 spawnedThing = (Building_TMGolemBase)ThingMaker.MakeThing(defToPlace, stuff);
                 spawnedThing.SetFaction(Pawn.Faction);
                 GenSpawn.Spawn(spawnedThing, despawnPos, map, dormantRotation, WipeMode.Vanish, false);

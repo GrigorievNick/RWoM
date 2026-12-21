@@ -1042,6 +1042,53 @@ internal static class AetherFlowTests
         Check.Equal(false, MapComponent_AetherFlow.IsOdysseyAirtightAirlockDoor(vanillaDoorDef),
             "Ordinary vanilla Door (isStuffableAirtight=true, isAirtight=false) is not treated as a 0% orbital airlock");
 
+        // Verify Combat Extended double-walled embrasures (2-wide granite CE_Embrasure) pass strong aether currents
+        // while a solid 2-wide granite wall continues to attenuate flow.
+        ThingDef graniteStuff = MakeHeadlessThingDef("BlocksGranite");
+        graniteStuff.stuffProps = new StuffProperties { categories = [new StuffCategoryDef { defName = "Stony" }] };
+        ThingDef embrasureDef = MakeHeadlessThingDef("CE_Embrasure", typeof(Building), 1, 1);
+        embrasureDef.passability = Traversability.Impassable;
+        embrasureDef.fillPercent = 0.75f;
+        embrasureDef.building = new BuildingProperties { isWall = true, isAirtight = false };
+        Check.Equal(true, MapComponent_AetherFlow.IsPermeableEmbrasure(embrasureDef),
+            "Combat Extended CE_Embrasure recognized as permeable firing-slit wall");
+
+        var embA = SpawnSandboxBuilding(sb, embrasureDef, new IntVec3(9, 0, 8));
+        var embB = SpawnSandboxBuilding(sb, embrasureDef, new IntVec3(10, 0, 8));
+        Set(embA, "stuffInt", graniteStuff);
+        Set(embB, "stuffInt", graniteStuff);
+        sb.Flow.MarkRectDirty(embA.OccupiedRect());
+        sb.Flow.MarkRectDirty(embB.OccupiedRect());
+        sb.Flow.StepNowSynchronously(1);
+        int embIdxA = sb.Flow.Solver.CellToIndex(9, 8);
+        int embIdxB = sb.Flow.Solver.CellToIndex(10, 8);
+        Check.Equal(true, Mathf.Abs(sb.Flow.Solver.Permeability[embIdxA] - 0.82f) < 0.01f
+            && Mathf.Abs(sb.Flow.Solver.Permeability[embIdxB] - 0.82f) < 0.01f,
+            $"Granite CE_Embrasure reports 82% permeability (got {sb.Flow.Solver.Permeability[embIdxA]:F2}, {sb.Flow.Solver.Permeability[embIdxB]:F2})");
+        for (int step = 0; step < 35; step++)
+        {
+            int wIdx = sb.Flow.Solver.CellToIndex(8, 8);
+            sb.Flow.Solver.SetDensityImmediate(wIdx, 1.60f);
+            sb.Flow.Solver.AddVelocityImmediate(wIdx, 0.30f, 0f);
+            sb.Flow.StepNowSynchronously(1);
+        }
+        LocalAetherCellSample eastDoubleEmb = sb.Flow.SampleCell(new IntVec3(11, 0, 8));
+        Check.Equal(true, eastDoubleEmb.Density > 0.30f,
+            $"Double-walled 2-wide CE_Embrasure passes strong aether flow (got {eastDoubleEmb.Density:F3})");
+        sb.Map.thingGrid.Deregister(embA);
+        sb.Map.thingGrid.Deregister(embB);
+        sb.Flow.UnregisterThing(embA, embA.OccupiedRect());
+        sb.Flow.UnregisterThing(embB, embB.OccupiedRect());
+
+        // Double-check solid granite wall stays non-embrasure with low permeability.
+        ThingDef solidStoneWall = MakeHeadlessThingDef("Wall", typeof(Building), 1, 1);
+        solidStoneWall.passability = Traversability.Impassable;
+        solidStoneWall.fillPercent = 1.0f;
+        solidStoneWall.holdsRoof = true;
+        solidStoneWall.building = new BuildingProperties { isWall = true, isAirtight = false };
+        Check.Equal(false, MapComponent_AetherFlow.IsPermeableEmbrasure(solidStoneWall),
+            "Solid Wall is not treated as a permeable embrasure");
+
         // Build a sealed 5x5 GravshipHull cabin (11..15, 2..6) with a powered AlwaysOpen VacBarrier entrance at (11, 0, 4)
         // and verify 0% mana loss into 15% outer space vacuum & 0% Void Haze ingress!
         var hullRoofArr = (RoofDef[])typeof(RoofGrid).GetField("roofGrid", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(sb.Map.roofGrid)!;

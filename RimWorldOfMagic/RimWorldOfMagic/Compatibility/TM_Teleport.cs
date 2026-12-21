@@ -25,12 +25,19 @@ namespace TorannMagic.Compatibility
             return true;
         }
 
-        public static bool Move(Pawn pawn, IntVec3 destination)
+        /// <summary>Same-map relocation without despawning, reading/changing selection or moving the camera.</summary>
+        public static bool MoveQuiet(Pawn pawn, IntVec3 destination)
         {
             // Repeat destination validation at completion, not just during target selection.
             if (!CanMove(pawn, destination)) return false;
             pawn.Position = destination;
             pawn.Notify_Teleported(endCurrentJob: false);
+            return true;
+        }
+
+        public static bool Move(Pawn pawn, IntVec3 destination)
+        {
+            if (!MoveQuiet(pawn, destination)) return false;
             try
             {
                 if (ModOptions.Settings.Instance?.cameraSnap == true

@@ -2006,6 +2006,14 @@ namespace TorannMagic.AetherFlow
                             continue;
                         }
 
+                        if (IsPermeableEmbrasure(b.def))
+                        {
+                            // Embrasures (e.g. Combat Extended CE_Embrasure, VE Extra Embrasures) have open firing slits
+                            // so ambient mana & impurities stream freely through both single- and double-walled lines.
+                            perm = Mathf.Min(perm, 0.82f);
+                            continue;
+                        }
+
                         if (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f)
                         {
                             float matPerm = EvaluateMaterialPermeability(b.Stuff ?? b.def, isDoor: false);
@@ -2199,6 +2207,28 @@ namespace TorannMagic.AetherFlow
                 && bp.isAirtight
                 && def.thingClass != null
                 && typeof(Building_Door).IsAssignableFrom(def.thingClass);
+        }
+
+        public static bool IsPermeableEmbrasure(ThingDef def)
+        {
+            if (def == null || def.building == null) return false;
+            if (def.building.isNaturalRock || def.building.isAirtight || IsOdysseyShipHullWall(def)) return false;
+
+            string dn = def.defName ?? string.Empty;
+            string label = def.label ?? string.Empty;
+            if (dn.IndexOf("Embrasure", StringComparison.OrdinalIgnoreCase) >= 0
+                || label.IndexOf("embrasure", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+
+            // Honor modded firing-slit walls (including Combat Extended, MO, and VE embrasures)
+            // that are impassable, non-airtight, partial-fill, and roof-supporting.
+            return def.passability == Traversability.Impassable
+                && def.Fillage != FillCategory.Full
+                && def.fillPercent > 0.20f
+                && def.fillPercent < 0.95f
+                && def.holdsRoof
+                && (def.disableImpassableShotOverConfigError
+                    || (def.graphicData?.linkFlags.HasFlag(LinkFlags.Wall) == true));
         }
 
         public static float EvaluateMaterialPermeability(ThingDef stuffOrDef, bool isDoor)

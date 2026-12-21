@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemParryText>Savuşturma!</TM_GolemParryText>
+  <TM_GolemCounterText>Karşı saldırı!</TM_GolemCounterText>
+  <TM_GolemEnergyBar>Golem enerjisi</TM_GolemEnergyBar>
+  <TM_GolemEnergyBarDesc>Mevcut golem enerjisi. Beyaz çizgi dinlenme eşiğidir ({0}): altındayken golem şarj olmak için istasyonuna döner.</TM_GolemEnergyBarDesc>
+  <TM_GolemRestIdle>Boşta dinlen</TM_GolemRestIdle>
+  <TM_GolemRestIdleDesc>Golem gerekmediğinde istasyonunda uyuyup şarj olur. Askere alma, kervan kurma veya tehdit durumunda uyanır.</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} burada dinleniyor. Uyuyan golem kervan ayrılırken geride kalır.</TM_GolemRestAway>
+  <TM_GolemCaravanWoke>Kervana katılmak için {0} golem uyandı.</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>Kervan istasyonda uyuyan (düşük enerji) {0} golemını bekliyor.</TM_GolemCaravanWaitingDormant>
+  <TM_EnergyCoreInstalled>Enerji çekirdeği takılı: yenilenme x{0}, kapasite x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>{0} içine enerji çekirdeği takıldı.</TM_EnergyCoreInstalledMsg>
+  <TM_GolemRuneCarved>{1} goleminin {2} kısmına {0} kazındı.</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0}, {1} goleminin {2} kısmına rün kazıyamadı: {3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>Rün Kazıma bilen bir golem büyücüsü gerekir</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>istasyonda dinlenen golem yok</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>{0} bu türde boş bir parçaya sahip değil</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>Golem rün görevi atlandı: {0}. Malzemeler iade edildi.</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>{0} goleminin {1} kısmındaki rün silindi.</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>{0} depolandı</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>Golem uyanıkken harcadığı enerjinin %{0} kadarını geri verir.</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>Rünler: {0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>Dövmeler: {0}</TM_GolemInspectTattoos>
+  <TM_ConcentratorActive>Bu haritada golem şarjı: +%{0}</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>Etkin değil: harita başına yalnızca {0} yoğunlaştırıcı çalışır.</TM_ConcentratorInactive>
+  <TM_SphereAttuned>Büyü küresi artık {0} elementine uyumlu.</TM_SphereAttuned>
+  <TM_SphereElementInspect>Element: {0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>büyü</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>ölüm</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>toprak</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>ateş</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>buz</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>yıldırım</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>Ateş etme</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>Büyü küresinin otomatik atış yapmasını engeller. Buz küresi yine yangınları söndürür.</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>ateş tutuyor</TM_SphereHoldingFire>
+  <TM_CrabPylonInspect>Direk: {0} hücre içindeki golemleri şarj eder (son darbede {1} enerji)</TM_CrabPylonInspect>
+  <TM_WardInspect>Koruma: atış başına {0}, her {1} sn, {2} hücre</TM_WardInspect>
+  <TM_WardCount>Durdurulan atış: {0}</TM_WardCount>
+  <TM_ManaSphereInspect>Mana: {2} hücre içindeki her büyücüye her {1} sn %{0} (%1 başına {3} enerji). Toplam: %{4}</TM_ManaSphereInspect>
+  <TM_GolemEnchantGolem>{0} öğesini {1} ile büyüle</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>golem uyanık veya henüz yapılmadı</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>en az %50 mana gerekir</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>{0} yerine geçer</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} büyülendi: {1} ({2}).</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>Büyülü: {0} ({1})</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>küçük</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>normal</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>büyük</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>kapasite (+maks. enerji)</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>yenilenme (+şarj)</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>tasarruf (-harcama)</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>hızlanma (+hız)</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>büyü hasarı (+hasar)</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>büyü direnci (-alınan hasar)</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>bilgelik (+süre)</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} büyü</TM_ArcaneBrandBonus>
+</LanguageData>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemParryText>¡Parada!</TM_GolemParryText>
+  <TM_GolemCounterText>¡Contraataque!</TM_GolemCounterText>
+  <TM_GolemEnergyBar>Energía del gólem</TM_GolemEnergyBar>
+  <TM_GolemEnergyBarDesc>Energía actual del gólem. La línea blanca es su umbral de descanso ({0}): por debajo, vuelve a su estación para recargarse.</TM_GolemEnergyBarDesc>
+  <TM_GolemRestIdle>Descansar inactivo</TM_GolemRestIdle>
+  <TM_GolemRestIdleDesc>El gólem duerme en su estación y se recarga cuando no se le necesita.\n\nDespierta cuando:\n- su golemante es reclutado (requiere seguir al amo y solo reclutado),\n- su golemante forma una caravana en este mapa,\n- un enemigo entra en su alcance de amenaza.\n\nVuelve a dormir tras 10 segundos sin estas condiciones.</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} descansa aquí. Un gólem dormido se queda atrás cuando parte la caravana: recluta a su golemante para despertarlo antes.</TM_GolemRestAway>
+  <TM_GolemCaravanWoke>{0} gólem(es) dormido(s) despertaron para unirse a la caravana.</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>La caravana espera a {0}, que duerme en su estación (poca energía). Despiértalo o quítalo de la caravana.</TM_GolemCaravanWaitingDormant>
+  <TM_EnergyCoreInstalled>Núcleo de energía instalado: regeneración x{0}, capacidad x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>Núcleo de energía instalado en {0}.</TM_EnergyCoreInstalledMsg>
+  <TM_GolemRuneCarved>Se talló una {0} en {2} de {1}.</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0} no pudo tallar una runa en {2} de {1}: {3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>Requiere un golemante que conozca Tallado de Runas</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>ningún gólem descansa en la estación</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>{0} no tiene una parte libre de ese tipo (o runa que borrar)</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>Tarea de runa omitida: {0}. Ingredientes devueltos.</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>La runa en {1} de {0} fue borrada.</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>{0} almacenado</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>Devuelve el {0}% de la energía gastada mientras está despierto.</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>Runas: {0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>Tatuajes: {0}</TM_GolemInspectTattoos>
+  <TM_ConcentratorActive>Recarga de gólems en este mapa: +{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>Inactivo: solo funcionan {0} concentradores por mapa.</TM_ConcentratorInactive>
+  <TM_SphereAttuned>La esfera mágica ahora está sintonizada con {0}.</TM_SphereAttuned>
+  <TM_SphereElementInspect>Elemento: {0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>arcano</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>muerte</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>tierra</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>fuego</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>hielo</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>rayo</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>Contener fuego</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>Impide que la esfera mágica dispare proyectiles sola. Una esfera de hielo sigue apagando incendios.</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>conteniendo fuego</TM_SphereHoldingFire>
+  <TM_CrabPylonInspect>Pilón: recarga gólems en {0} celdas (entregó {1} de energía en el último pulso)</TM_CrabPylonInspect>
+  <TM_WardInspect>Resguardo: {0} por disparo, golpea cada {1} s, {2} celdas</TM_WardInspect>
+  <TM_WardCount>Disparos detenidos: {0}</TM_WardCount>
+  <TM_ManaSphereInspect>Maná: {0}% cada {1} s a cada mago en {2} celdas, {3} energía por 1%. Total dado: {4}%</TM_ManaSphereInspect>
+  <TM_GolemEnchantGolem>Encantar {0} con {1}</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>el gólem está despierto o aún no construido</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>requiere al menos 50% de maná</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>reemplaza {0}</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} encantado: {1} ({2}).</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>Encantado: {0} ({1})</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>menor</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>normal</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>mayor</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>capacidad (+energía máx.)</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>regeneración (+recarga)</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>conservación (-uso de energía)</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>aceleración (+velocidad)</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>daño arcano (+daño)</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>resistencia arcana (-daño recibido)</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>sabiduría (+duración)</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} magia</TM_ArcaneBrandBonus>
+</LanguageData>

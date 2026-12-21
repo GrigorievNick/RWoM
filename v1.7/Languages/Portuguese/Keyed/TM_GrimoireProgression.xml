@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>Escolhe uma disciplina específica no menu contextual para iniciar.</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>Requer um {0} iniciado na etapa de {1} (ou Despertar Multiclasse num círculo mágico).</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0} usa a progressão clássica; converte primeiro para a nova progressão de classes para estudar tomos de etapa.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Progressão</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>Em curso</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Concluído (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Invocações mantidas</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Controlo de servo</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notas e opções</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Renascimento espiritual</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Espírito / Pedra da alma</TM_GrimoirePanel_SoulStone>
 </LanguageData>

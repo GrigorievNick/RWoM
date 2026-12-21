@@ -33,6 +33,7 @@ internal static class MegaUpdateBlock3Tests
         yield return new("MegaUpdateBlock3.SettingsAuditAndRehearsalShaderContracts", SettingsAuditAndRehearsalShaderContracts);
         yield return new("MegaUpdateBlock3.CustomizableResourceBarColorsAndParity", CustomizableResourceBarColorsAndParity);
         yield return new("MegaUpdateBlock3.ArcaneProstheticsBodyModderAndRingsOnMagicArms", ArcaneProstheticsBodyModderAndRingsOnMagicArms);
+        yield return new("MegaUpdateBlock3.HollowGolemDraftStateAndKureExplorerScrolls", HollowGolemDraftStateAndKureExplorerScrolls);
         yield return new("MegaUpdateBlock3.GrimoireSearchPlanModeAndAtlasShortestPath", GrimoireSearchPlanModeAndAtlasShortestPath);
     }
 
@@ -776,6 +777,227 @@ internal static class MegaUpdateBlock3Tests
         finally
         {
             Settings.Instance = prev;
+        }
+    }
+
+    private static void HollowGolemDraftStateAndKureExplorerScrolls(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+
+        // 1. Hollow Golem cached verb command refreshes cleanly across Undrafted -> Drafted -> Undrafted -> Non-player
+        var prevGame = Current.Game;
+        var prevLang = LanguageDatabase.activeLanguage;
+        var prevDefaultLang = LanguageDatabase.defaultLanguage;
+        try
+        {
+            var lang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+            lang.folderName = "English";
+            lang.keyedReplacements = new Dictionary<string, LoadedLanguage.KeyedReplacement>
+            {
+                ["IsNotDrafted"] = new LoadedLanguage.KeyedReplacement { key = "IsNotDrafted", value = "{0} is not drafted" },
+                ["CannotOrderNonControlled"] = new LoadedLanguage.KeyedReplacement { key = "CannotOrderNonControlled", value = "Cannot order non-controlled" },
+                ["IsIncapableOfViolence"] = new LoadedLanguage.KeyedReplacement { key = "IsIncapableOfViolence", value = "{0} is incapable of violence" },
+            };
+            GrimoireProgressionTests.Set(lang, "dataIsLoaded", true);
+            GrimoireProgressionTests.Set(lang, "workerInt", new LanguageWorker_English());
+            LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = lang;
+
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            game.questManager = new QuestManager();
+            var world = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+            var playerFaction = (Faction)RuntimeHelpers.GetUninitializedObject(typeof(Faction));
+            world.factionManager = new FactionManager();
+            world.factionManager.AllFactionsListForReading.Add(playerFaction);
+            GrimoireProgressionTests.Set(world.factionManager, "ofPlayer", playerFaction);
+            GrimoireProgressionTests.Set(game, "worldInt", world);
+            Current.Game = game;
+
+            var golem = (TorannMagic.Golems.TMHollowGolem)RuntimeHelpers.GetUninitializedObject(typeof(TorannMagic.Golems.TMHollowGolem));
+            var golemDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            golemDef.race = new RaceProperties { intelligence = Intelligence.ToolUser };
+            golemDef.comps = [];
+            golem.def = golemDef;
+            golem.kindDef = new PawnKindDef();
+            golem.Name = new NameSingle("Hollow");
+            var drafter = (Pawn_DraftController)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_DraftController));
+            GrimoireProgressionTests.Set(drafter, "pawn", golem);
+            GrimoireProgressionTests.Set(drafter, "draftedInt", false);
+            golem.drafter = drafter;
+            golem.story = new Pawn_StoryTracker(golem) { traits = new TraitSet(golem) };
+            golem.health = new Pawn_HealthTracker(golem);
+            GrimoireProgressionTests.Set(golem, "factionInt", playerFaction);
+
+            var verb = (Verb)RuntimeHelpers.GetUninitializedObject(typeof(Verb_Shoot));
+            verb.caster = golem;
+            var cmd = (Command_VerbTarget)RuntimeHelpers.GetUninitializedObject(typeof(Command_VerbTarget));
+            cmd.verb = verb;
+            golem.verbCommands = new Dictionary<Verb, Command_VerbTarget> { { verb, cmd } };
+
+            // Initially undrafted -> disabled
+            var first = golem.GetCommandVerbs(verb);
+            Check.Equal(true, ReferenceEquals(cmd, first), "Reuses cached Command_VerbTarget");
+            Check.Equal(true, first.Disabled, "Undrafted Hollow Golem verb gizmo is disabled");
+
+            // Now draft -> must become enabled immediately!
+            GrimoireProgressionTests.Set(drafter, "draftedInt", true);
+            var draftedCmd = golem.GetCommandVerbs(verb);
+            Check.Equal(false, draftedCmd.Disabled, "Drafted Hollow Golem verb gizmo refreshes to enabled");
+            Check.Equal(null, draftedCmd.disabledReason, "Drafted Hollow Golem verb gizmo clears disabledReason");
+
+            // Undraft again -> must disable again!
+            GrimoireProgressionTests.Set(drafter, "draftedInt", false);
+            var undraftedAgain = golem.GetCommandVerbs(verb);
+            Check.Equal(true, undraftedAgain.Disabled, "Undrafted again Hollow Golem verb gizmo disables");
+
+            // Non-player faction while drafted -> disabled
+            GrimoireProgressionTests.Set(drafter, "draftedInt", true);
+            GrimoireProgressionTests.Set(golem, "factionInt", (Faction?)null);
+            var nonPlayerCmd = golem.GetCommandVerbs(verb);
+            Check.Equal(true, nonPlayerCmd.Disabled, "Non-player Hollow Golem verb gizmo is disabled even when drafted");
+        }
+        finally
+        {
+            Current.Game = prevGame;
+            LanguageDatabase.activeLanguage = prevLang;
+            LanguageDatabase.defaultLanguage = prevDefaultLang;
+        }
+
+        // 2. Kure Explorer (empty classMageAbilities, learnableSpells = [SpellOf_FoldReality]) in Beta Progression
+        var explorerTrait = new TraitDef { defName = "TM_Explorer", label = "Explorer", degreeDatas = [new TraitDegreeData { degree = 4, label = "Explorer" }] };
+        var foldScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        foldScroll.defName = "SpellOf_FoldReality";
+        var fadeScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        fadeScroll.defName = "SpellOf_FadeEmotions";
+        var brandScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        brandScroll.defName = "SpellOf_BrandSiphon";
+        var unlistedScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        unlistedScroll.defName = "SpellOf_UnlistedTest";
+        var herbalSkillScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        herbalSkillScroll.defName = "SkillOf_HerbalClarity";
+
+        TMAbilityDef NewAbility(string defName, ThingDef? learnItem = null, bool shouldInitialize = false)
+        {
+            var ab = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            ab.defName = defName;
+            ab.learnItem = learnItem;
+            ab.shouldInitialize = shouldInitialize;
+            return ab;
+        }
+
+        var foldAbility = NewAbility("TM_FoldReality", foldScroll, true);
+        var fadeAbility = NewAbility("TM_FadeEmotions", fadeScroll, true);
+        var brandAbility = NewAbility("TM_SiphonBrand", brandScroll, true);
+        var explorerCls = new TorannMagic.TMDefs.TM_CustomClass
+        {
+            classTrait = explorerTrait,
+            traitDegree = 4,
+            isMage = true,
+            isFighter = true,
+            canLearnCantrips = true,
+            classMageAbilities = new List<TMAbilityDef>(),
+            classFighterAbilities = new List<TMAbilityDef>(),
+            learnableSpells = new List<ThingDef> { foldScroll, fadeScroll, brandScroll },
+            learnableSkills = new List<ThingDef> { herbalSkillScroll }
+        };
+
+        var prevCustom = TM_ClassUtility.CustomClasses;
+        try
+        {
+            TM_ClassUtility.CustomClasses = new List<TorannMagic.TMDefs.TM_CustomClass> { explorerCls };
+
+            var (pawn, magic, might) = GrimoireProgressionTests.PawnWithComps(true, true);
+            // Simulate Beta Progression enrollment with customClass == null (gene-inherited / multi-class path)
+            magic.customClass = null;
+            might.customClass = null;
+            var progComp = new TorannMagic.ClassProgression.CompClassProgression { parent = pawn };
+            pawn.AllComps.Add(progComp);
+            progComp.BeginNewProgression(TorannMagic.ClassProgression.Vocation.WarriorMage);
+            Check.Equal(true, progComp.State!.TryAddFoundation("custom.TM_Explorer", TorannMagic.ClassProgression.DisciplineDomain.WarriorMage),
+                "Adds Explorer as Beta Progression custom discipline");
+
+            var foldPower = new MagicPower(new List<AbilityUser.AbilityDef> { foldAbility }) { learned = false };
+            magic.MagicData.MagicPowersA.Add(foldPower);
+
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, foldScroll),
+                "Explorer custom discipline allows SpellOf_FoldReality scroll");
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, fadeScroll),
+                "Explorer custom discipline allows SpellOf_FadeEmotions scroll");
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, brandScroll),
+                "Explorer custom discipline allows SpellOf_BrandSiphon scroll");
+            Check.Equal(false, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, unlistedScroll),
+                "Explorer custom discipline rejects unlisted restricted scroll");
+            Check.Equal(true, ReferenceEquals(explorerCls, TorannMagic.ClassProgression.CustomClassProgression.ResolveScrollCustomClass(pawn, magic, foldScroll)),
+                "ResolveScrollCustomClass finds Explorer even when magic.customClass is null");
+            Check.Equal(true, ReferenceEquals(explorerCls, TorannMagic.ClassProgression.CustomClassProgression.ResolveSkillCustomClass(pawn, might, herbalSkillScroll)),
+                "ResolveSkillCustomClass finds Explorer even when might.customClass is null");
+            Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, foldPower, foldScroll),
+                "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn Gateway in Beta Progression");
+
+            // Ensure FadeEmotions and BrandSiphon also pass ClassSpellAccess when registered as standalone custom powers
+            var brandNames = new[] { "TM_AwarenessBrand", "TM_EmotionBrand", "TM_FitnessBrand", "TM_ProtectionBrand", "TM_SiphonBrand", "TM_VitalityBrand" };
+            var prevAbilities = DefDatabase<TMAbilityDef>.AllDefsListForReading.ToArray();
+            var prevCustomDefs = DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.ToArray();
+            var prevFade = TorannMagicDefOf.TM_FadeEmotions;
+            try
+            {
+                void RegisterStandalone(TMAbilityDef ab)
+                {
+                    // Remove any pre-existing test stub with the same defName so DefDatabase resolves unambiguously
+                    var existingAb = DefDatabase<TMAbilityDef>.GetNamedSilentFail(ab.defName);
+                    if (existingAb != null)
+                    {
+                        var keepAb = DefDatabase<TMAbilityDef>.AllDefsListForReading.Where(x => x.defName != ab.defName).ToArray();
+                        DefDatabase<TMAbilityDef>.Clear();
+                        foreach (var x in keepAb) DefDatabase<TMAbilityDef>.Add(x);
+                    }
+                    var existingCp = DefDatabase<TM_CustomPowerDef>.GetNamedSilentFail(ab.defName);
+                    if (existingCp != null)
+                    {
+                        var keepCp = DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Where(x => x.defName != ab.defName).ToArray();
+                        DefDatabase<TM_CustomPowerDef>.Clear();
+                        foreach (var x in keepCp) DefDatabase<TM_CustomPowerDef>.Add(x);
+                    }
+                    var cp = new TM_CustomPowerDef { defName = ab.defName, customPower = new TorannMagic.TMDefs.TM_CustomPower { forMage = true, abilityDefs = new List<AbilityUser.AbilityDef> { ab }, skills = new List<TorannMagic.TMDefs.TM_CustomSkill>() } };
+                    DefDatabase<TMAbilityDef>.Add(ab);
+                    DefDatabase<TM_CustomPowerDef>.Add(cp);
+                }
+
+                TorannMagicDefOf.TM_FadeEmotions = fadeAbility;
+                RegisterStandalone(fadeAbility);
+                foreach (var bn in brandNames)
+                {
+                    RegisterStandalone(bn == "TM_SiphonBrand" ? brandAbility : NewAbility(bn));
+                }
+                TM_Data.ResetDefinitionCaches();
+                var fadeOwner = TorannMagic.ClassProgression.EmpathOwners.FadeOwner(magic.MagicData);
+                var brandOwner = TorannMagic.ClassProgression.GolemancerBrands.ScrollOwner(magic.MagicData, brandScroll);
+                string diag = $"ab={DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_FadeEmotions") == fadeAbility}, " +
+                              $"cp={DefDatabase<TM_CustomPowerDef>.GetNamedSilentFail("TM_FadeEmotions")?.customPower?.abilityDefs?[0] == fadeAbility}, " +
+                              $"cpCnt={DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Count(d => d.customPower?.abilityDefs?.Contains(fadeAbility) == true)}, " +
+                              $"stCnt={magic.MagicData.MagicPowersCustomStandalone.Count}, " +
+                              $"mCnt={magic.MagicData.MagicPowersCustomStandalone.Count(p => p?.TMabilityDefs?.Count == 1 && p.TMabilityDefs[0] == fadeAbility)}";
+                Check.Equal(true, fadeOwner != null, $"FadeEmotions standalone owner resolved ({diag})");
+                Check.Equal(true, brandOwner != null, "BrandSiphon standalone owner resolved");
+                Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, fadeOwner!, fadeScroll),
+                    "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn SpellOf_FadeEmotions");
+                Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, brandOwner!, brandScroll),
+                    "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn SpellOf_BrandSiphon");
+                Check.Equal(false, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, fadeOwner!, unlistedScroll),
+                    "ClassSpellAccess.CanLearnFromScroll rejects mismatched scroll for FadeEmotions");
+            }
+            finally
+            {
+                TorannMagicDefOf.TM_FadeEmotions = prevFade;
+                DefDatabase<TMAbilityDef>.Clear();
+                foreach (var ab in prevAbilities) DefDatabase<TMAbilityDef>.Add(ab);
+                DefDatabase<TM_CustomPowerDef>.Clear();
+                foreach (var cp in prevCustomDefs) DefDatabase<TM_CustomPowerDef>.Add(cp);
+                TM_Data.ResetDefinitionCaches();
+            }
+        }
+        finally
+        {
+            TM_ClassUtility.CustomClasses = prevCustom;
         }
     }
 }

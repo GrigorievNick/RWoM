@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>请从右键菜单中选择具体的学派分支进行入门。</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>需要处于{1}阶段的{0}（或在魔法阵进行兼职觉醒）。</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0}使用的是经典职业系统；请先转换为新职业成长系统后再研读阶段典籍。</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>进度</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>进行中</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ 已完成（替代）</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>维持召唤</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>仆从控制</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>备注与选项</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>灵魂重生</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>灵魂 / 灵魂石</TM_GrimoirePanel_SoulStone>
 </LanguageData>

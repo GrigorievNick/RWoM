@@ -13,6 +13,8 @@ namespace TorannMagic
     {
         public override Verse.AI.Job UseAbility(AbilityContext context, LocalTargetInfo target)
         {
+            if (Odyssey.ManualTravelSafety.IsScorn(this))
+                return Verb_Scorn.Order(this, context, target);
             if (Odyssey.ManualTravelSafety.IsTravel(this))
                 return Odyssey.ManualTravelSafety.UseAbility(this, context, target);
             if (context == AbilityContext.Player && Verb != null)

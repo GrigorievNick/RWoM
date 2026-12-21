@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>Başlamak için sağ tık menüsünden belirli bir disiplin seçeneği seç.</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>{1} aşamasında kayıtlı bir {0} gerekir (veya bir büyü çemberinde Çoklu Sınıf Uyandırma).</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0} klasik sınıf ilerleyişini kullanıyor; aşama kitaplarını çalışmak için önce yeni sınıf ilerleyişine dönüştür.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>İlerleme</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>Devam ediyor</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Tamamlandı (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Korunan çağrılar</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Hizmetkâr kontrolü</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notlar ve seçenekler</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Ruh yeniden doğuşu</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Ruh / Ruh Taşı</TM_GrimoirePanel_SoulStone>
 </LanguageData>

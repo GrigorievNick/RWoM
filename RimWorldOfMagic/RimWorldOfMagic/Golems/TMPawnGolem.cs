@@ -33,13 +33,17 @@ namespace TorannMagic.Golems
             if (verbCommands == null)
             {
                 verbCommands = new Dictionary<Verb, Command_VerbTarget>();
-                verbCommands.Clear();
             }
-            if (!verbCommands.ContainsKey(verb))
+            if (!verbCommands.TryGetValue(verb, out Command_VerbTarget cmd) || cmd == null)
             {
-                verbCommands.Add(verb, CreateVerbTargetCommand(this, verb));
+                cmd = CreateVerbTargetCommand(this, verb);
+                verbCommands[verb] = cmd;
             }
-            return verbCommands[verb];
+            else
+            {
+                ApplyVerbCommandState(cmd, verb);
+            }
+            return cmd;
         }
 
         private Command_VerbTarget CreateVerbTargetCommand(Thing ownerThing, Verb verb)
@@ -52,22 +56,30 @@ namespace TorannMagic.Golems
             command_VerbTarget.iconOffset = ownerThing.def.uiIconOffset;
             command_VerbTarget.tutorTag = "VerbTarget";
             command_VerbTarget.verb = verb;
+            ApplyVerbCommandState(command_VerbTarget, verb);
+            return command_VerbTarget;
+        }
+
+        // Refresh draft/faction/violence state every time the gizmo is retrieved so a
+        // command first viewed while undrafted does not stay permanently disabled after drafting.
+        public void ApplyVerbCommandState(Command_VerbTarget command_VerbTarget, Verb verb)
+        {
+            if (command_VerbTarget == null) return;
+            command_VerbTarget.Disabled = false;
+            command_VerbTarget.disabledReason = null;
+            Pawn casterPawn = verb?.CasterPawn ?? this;
             if (this.Faction != Faction.OfPlayer)
             {
                 command_VerbTarget.Disable("CannotOrderNonControlled".Translate());
             }
-            else
+            else if (this.WorkTagIsDisabled(WorkTags.Violent))
             {
-                if (this.WorkTagIsDisabled(WorkTags.Violent))
-                {
-                    command_VerbTarget.Disable("IsIncapableOfViolence".Translate(verb.CasterPawn.LabelShort, verb.CasterPawn));
-                }
-                else if (!this.Drafted)
-                {
-                    command_VerbTarget.Disable("IsNotDrafted".Translate(verb.CasterPawn.LabelShort, verb.CasterPawn));
-                }
+                command_VerbTarget.Disable("IsIncapableOfViolence".Translate(casterPawn.LabelShort, casterPawn));
             }
-            return command_VerbTarget;
+            else if (!this.Drafted)
+            {
+                command_VerbTarget.Disable("IsNotDrafted".Translate(casterPawn.LabelShort, casterPawn));
+            }
         }
 
         private List<Verb> validRangedVerbs = new List<Verb>();

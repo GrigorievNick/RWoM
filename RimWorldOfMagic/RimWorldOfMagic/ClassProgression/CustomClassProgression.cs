@@ -508,6 +508,94 @@ namespace TorannMagic.ClassProgression
             return !handled;
         }
 
+        /// <summary>
+        /// Returns true if any active Beta custom class on the pawn (such as Kure's Explorer,
+        /// which has empty classMageAbilities and relies on learnableSpells) explicitly grants
+        /// permission to learn the given spell scroll.
+        /// </summary>
+        public static bool CanLearnCustomScroll(Pawn pawn, ThingDef scroll)
+        {
+            if (pawn == null || scroll == null) return false;
+            var comp = pawn.GetCompAbilityUserMagic();
+            if (comp?.customClass != null && comp.customClass.isMage
+                && comp.customClass.learnableSpells != null && comp.customClass.learnableSpells.Contains(scroll))
+            {
+                return true;
+            }
+            if (ClassIdentity.TryGetState(pawn, out var state) && state?.Disciplines != null)
+            {
+                for (int i = 0; i < state.Disciplines.Count; i++)
+                {
+                    var path = state.Disciplines[i];
+                    if (path == null || !IsCustomProfileId(path.ClassId)) continue;
+                    var cls = FindClassByProfileId(path.ClassId);
+                    if (cls != null && cls.isMage && cls.learnableSpells != null && cls.learnableSpells.Contains(scroll))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Resolves the effective custom mage class for scroll learning, falling back to active
+        /// Beta custom disciplines when comp.customClass is null (e.g. multi-class / gene-inherited).
+        /// </summary>
+        public static TM_CustomClass ResolveScrollCustomClass(Pawn pawn, CompAbilityUserMagic comp, ThingDef scroll)
+        {
+            if (comp?.customClass != null)
+            {
+                if (scroll == null || (comp.customClass.learnableSpells?.Contains(scroll) ?? false))
+                    return comp.customClass;
+            }
+            if (pawn != null && ClassIdentity.TryGetState(pawn, out var state) && state?.Disciplines != null)
+            {
+                TM_CustomClass fallback = null;
+                for (int i = 0; i < state.Disciplines.Count; i++)
+                {
+                    var path = state.Disciplines[i];
+                    if (path == null || !IsCustomProfileId(path.ClassId)) continue;
+                    var cls = FindClassByProfileId(path.ClassId);
+                    if (cls == null || !cls.isMage) continue;
+                    if (scroll != null && (cls.learnableSpells?.Contains(scroll) ?? false))
+                        return cls;
+                    fallback ??= cls;
+                }
+                if (comp?.customClass != null) return comp.customClass;
+                return fallback;
+            }
+            return comp?.customClass;
+        }
+
+        /// <summary>
+        /// Resolves the effective custom fighter class for skill-scroll learning, falling back
+        /// to active Beta custom disciplines when comp.customClass is null.
+        /// </summary>
+        public static TM_CustomClass ResolveSkillCustomClass(Pawn pawn, CompAbilityUserMight comp, ThingDef scroll)
+        {
+            if (comp?.customClass != null)
+            {
+                if (scroll == null || (comp.customClass.learnableSkills?.Contains(scroll) ?? false))
+                    return comp.customClass;
+            }
+            if (pawn != null && ClassIdentity.TryGetState(pawn, out var state) && state?.Disciplines != null)
+            {
+                TM_CustomClass fallback = null;
+                for (int i = 0; i < state.Disciplines.Count; i++)
+                {
+                    var path = state.Disciplines[i];
+                    if (path == null || !IsCustomProfileId(path.ClassId)) continue;
+                    var cls = FindClassByProfileId(path.ClassId);
+                    if (cls == null || !cls.isFighter) continue;
+                    if (scroll != null && (cls.learnableSkills?.Contains(scroll) ?? false))
+                        return cls;
+                    fallback ??= cls;
+                }
+                if (comp?.customClass != null) return comp.customClass;
+                return fallback;
+            }
+            return comp?.customClass;
+        }
+
         public static TM_CustomClass FindBaseClassForBook(ThingDef bookDef, bool forMagic)
         {
             if (bookDef == null || TM_ClassUtility.CustomClasses == null) return null;

@@ -37,12 +37,13 @@ namespace TorannMagic
                 () => validate() && body.Map == map && body.Position != landing && Projectile_Scorn.Open(map,landing),Accept,180) && accepted;
         }
 
-        internal static Job Order(MagicAbility power, AbilityContext context, LocalTargetInfo target)
+        internal static Job Order(PawnAbility power, AbilityContext context, LocalTargetInfo target)
         {
             var body = power.Pawn;
             bool Valid() => body?.Spawned == true && target.IsValid && power.CanCastPowerCheck(context,out _) &&
                 power.Verb.CanHitTargetFrom(body.Position,target) && (!target.HasThing || power.CanOverpowerTarget(context,target,out _)) &&
-                (context != AbilityContext.AI || Compatibility.AbilityCastSafety.CanAutocast(power.Verb,target));
+                (context != AbilityContext.AI || Compatibility.AbilityCastSafety.CanAutocast(power.Verb,target)) &&
+                Projectile_Scorn.Open(body.Map, Projectile_Scorn.LandingCell(target.Cell, body.Map));
             if (!Valid()) return null;
             var job = power.GetJob(context,target);
             bool player = context == AbilityContext.Player;

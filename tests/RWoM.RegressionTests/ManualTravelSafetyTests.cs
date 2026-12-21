@@ -116,6 +116,82 @@ internal static partial class TeleportSpiritTests
                 Check.Equal(1, might.MightUsed.Count, "no duplicated XP/use event");
             }));
         }
+        yield return new("ManualTravel.ReaperMaliceScornPaymentAndAdmission", f => World(f, w =>
+        {
+            GrimoireProgressionTests.LoadBaseDefinitions(f);
+            using var patches = w.MovementBoundaries(false);
+            patches.Prefix(typeof(HistoryEventsManager).GetMethod(nameof(HistoryEventsManager.RecordEvent))!, nameof(SkipGraphics));
+            var might = new CompAbilityUserMight { parent = w.Caster }; w.Caster.AllComps.Add(might); TM_Calc.InvalidateCompCache(w.Caster);
+            w.Caster.needs = new Pawn_NeedsTracker(w.Caster);
+            w.Caster.story = new Pawn_StoryTracker(w.Caster) { traits = new TraitSet(w.Caster) };
+            Set(w.Caster.ageTracker, "ageBiologicalTicksInt", 20L * 3600000);
+            var stamina = new Need_Stamina(w.Caster); stamina.CurLevel = 1f; w.Caster.needs.AllNeeds.Add(stamina);
+            Set(might, "mightData", new MightData());
+            WorkshopUpdateWeatherOculusTests.EnsureHeadlessGraphicsStubbed();
+            var scornType = typeof(Verb_Scorn).Assembly.GetType("TorannMagic.Projectile_Scorn")!;
+            var scornProjDef = Blank<ThingDef>();
+            scornProjDef.defName = "Projectile_Scorn_Test";
+            scornProjDef.thingClass = scornType;
+            scornProjDef.category = ThingCategory.Projectile;
+            var def = f.AddAbility("TM_MaliceB");
+            def.MainVerb.verbClass = typeof(Verb_BLOS);
+            def.MainVerb.defaultProjectile = scornProjDef;
+            def.MainVerb.SecondsToRecharge = 300;
+            def.staminaCost = 0.50f;
+            def.consumeEnergy = true;
+            var ability = new MightAbility(might) { Def = def };
+            var verb = new Verb_BLOS { caster = w.Caster, verbProps = def.MainVerb, Ability = ability };
+            Set(ability, "verb", verb);
+            Check.Equal(true, ManualTravelSafety.IsScorn(ability), "Stamina Scorn variant recognized by ManualTravelSafety.IsScorn");
+            var targetingType = typeof(Verb_Scorn).Assembly.GetType("TorannMagic.Compatibility.AbilityTargeting")!;
+            var isNoApproach = targetingType.GetMethod("IsNoApproachTravelAbility", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)!;
+            Check.Equal(true, (bool)isNoApproach.Invoke(null, [ability])!, "Stamina Scorn variant treated as no-approach travel");
+
+            ability.PostAbilityAttempt();
+            Check.Equal(1f, stamina.CurLevel, "Premature PostAbilityAttempt must not consume stamina before takeoff");
+            Check.Equal(0, might.MightUsed.Count, "No premature MightUsed event");
+
+            ManualTravelSafety.BeginAttempt(ability);
+            ManualTravelSafety.Settle(ability);
+            float paid = stamina.CurLevel;
+            Check.Equal(true, paid < 1f, "Takeoff settlement spends stamina");
+            Check.Equal(1, might.MightUsed.Count, "Single MightUsed event on takeoff");
+            ability.PostAbilityAttempt();
+            Check.Equal(paid, stamina.CurLevel, "Repeat callback never double-pays stamina");
+
+            var bindLaunch = scornType.GetMethod("BindLaunch", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            var admittedField = scornType.GetField("admitted", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            var landingField = scornType.GetField("landing", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            var dest = new IntVec3(12, 0, 12);
+
+            var proj = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(scornType);
+            Set(proj, "mapIndexOrState", (sbyte)0);
+            Set(proj, "positionInt", dest);
+            Set(proj, "usedTarget", (LocalTargetInfo)dest);
+            Set(proj, "localAbilityDef", def);
+            Set(w.Caster.jobs, "curJob", new Job(new JobDef { defName = "MaliceDirectJob" }));
+            bindLaunch.Invoke(proj, [w.Caster]);
+            Check.Equal(true, (bool)admittedField.GetValue(proj)!, "TM_MaliceB admitted on safe direct Verb_BLOS cast without globalTarget");
+            Check.Equal(dest, (IntVec3)landingField.GetValue(proj)!, "TM_MaliceB resolves landing cell directly");
+
+            // Classic TM_Scorn must stay strict and reject missing globalTarget.
+            var classicDef = f.AddAbility("TM_Scorn_StrictTest");
+            classicDef.MainVerb.verbClass = typeof(Verb_Scorn);
+            classicDef.MainVerb.defaultProjectile = scornProjDef;
+            var oldScorn = TorannMagicDefOf.TM_Scorn;
+            TorannMagicDefOf.TM_Scorn = classicDef;
+            try
+            {
+                var classicProj = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(scornType);
+                Set(classicProj, "mapIndexOrState", (sbyte)0);
+                Set(classicProj, "positionInt", dest);
+                Set(classicProj, "usedTarget", (LocalTargetInfo)dest);
+                Set(classicProj, "localAbilityDef", classicDef);
+                bindLaunch.Invoke(classicProj, [w.Caster]);
+                Check.Equal(false, (bool)admittedField.GetValue(classicProj)!, "Classic TM_Scorn stays strict without globalTarget");
+            }
+            finally { TorannMagicDefOf.TM_Scorn = oldScorn; }
+        }));
         foreach (var test in ManualPortalPaymentCases()) yield return test;
         foreach (var test in SpellItemEffectTests.ManualItemBlinkCases()) yield return test;
         yield return new("ManualTravel.CarrierNativeScribeBindsPassengerEndpointAndImpactOnce", f => World(f, w =>

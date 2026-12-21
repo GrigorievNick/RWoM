@@ -1164,6 +1164,7 @@ namespace TorannMagic.AetherFlow
         }
     }
 
+    [StaticConstructorOnStartup]
     public sealed class CompAetherFieldSuppressor : ThingComp
     {
         private CompPowerTrader powerComp;

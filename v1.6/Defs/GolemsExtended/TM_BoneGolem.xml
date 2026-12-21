@@ -145,6 +145,8 @@ While dormant, the golem may be modified or upgraded. It recharges energy slowly
     <uiIconPath>Golems/Bone/BoneGolem_Workstation</uiIconPath>
     <fillPercent>0.4</fillPercent>
     <rotatable>true</rotatable>
+    <!-- Built from a humanlike corpse via TM_Make_BoneGolem bill, not recipeMaker. -->
+    <recipeMaker IsNull="true" />
     <statBases>
       <MaxHitPoints>160</MaxHitPoints>
       <Mass>45</Mass>

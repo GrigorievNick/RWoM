@@ -231,4 +231,12 @@
   <TM_ProgressionBookChooseBranchMenu>Choose a specific discipline option from the right-click menu to initiate.</TM_ProgressionBookChooseBranchMenu>
   <TM_ProgressionBookRequiresDiscipline>Requires an enrolled {0} at the {1} stage (or Multi-Class Awakening at a magic circle).</TM_ProgressionBookRequiresDiscipline>
   <TM_ProgressionBookConvertClassicFirst>{0} uses classic class progression; convert to the new class progression first to study stage tomes.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Progression</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>In progress</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Done (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Summons maintained</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Servant control</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notes &amp; options</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Spirit rebirth</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Spirit / Soul Stone</TM_GrimoirePanel_SoulStone>
 </LanguageData>

@@ -312,12 +312,17 @@ namespace TorannMagic
                     return;
                 }
             }
-            if (TryCompleteEnrolledBrightmageScroll(user, comp)) return;
-            if (TryCompleteEnrolledGolemancerScroll(user, comp)) return;
-            if (TryCompleteEnrolledShamanScroll(user, comp)) return;
-            if (TryCompleteEnrolledEmpathScroll(user, comp)) return;
+            bool allowedByCustomScroll = ClassProgression.CustomClassProgression.CanLearnCustomScroll(user, parent.def);
+            if (!allowedByCustomScroll)
+            {
+                if (TryCompleteEnrolledBrightmageScroll(user, comp)) return;
+                if (TryCompleteEnrolledGolemancerScroll(user, comp)) return;
+                if (TryCompleteEnrolledShamanScroll(user, comp)) return;
+                if (TryCompleteEnrolledEmpathScroll(user, comp)) return;
+            }
             if (parent.def != null && HasMagicScrollCapability(user))
             {                
+                TMDefs.TM_CustomClass activeCustomClass = ClassProgression.CustomClassProgression.ResolveScrollCustomClass(user, comp, parent.def);
                 List<TraitDef> restrictedTraits = null;
                 if (this.parent.def.HasModExtension<DefModExtension_LearnAbilityRequiredTraits>())
                 {                    
@@ -326,7 +331,7 @@ namespace TorannMagic
                     restrictedTraits = this.parent.def.GetModExtension<DefModExtension_LearnAbilityRequiredTraits>().traits;
                 }
                 bool hasRequiredTrait = true;
-                if(comp.customClass != null && !comp.customClass.canLearnCantrips)
+                if(activeCustomClass != null && !activeCustomClass.canLearnCantrips)
                 {                    
                     hasRequiredTrait = false;
                 }
@@ -342,12 +347,12 @@ namespace TorannMagic
                         }
                     }
                 }                
-                if (comp.customClass != null)
+                if (activeCustomClass != null)
                 {
                     bool itemUsed = false;                   
                     for (int i = 0; i < comp.MagicData.AllMagicPowers.Count; i++)
                     {
-                        TMAbilityDef ad = (TMAbilityDef)comp.MagicData.AllMagicPowers[i].abilityDef;                        
+                        if (!(comp.MagicData.AllMagicPowers[i]?.abilityDef is TMAbilityDef ad)) continue;
                         if (ad.learnItem == parent.def)
                         {                            
                             if (!TM_Data.RestrictedAbilities.Contains(parent.def) && !comp.MagicData.AllMagicPowers[i].learned && hasRequiredTrait)
@@ -357,7 +362,7 @@ namespace TorannMagic
                             }
                             else if ((TM_Data.RestrictedAbilities.Contains(parent.def) || hasRequiredTrait) && !comp.MagicData.AllMagicPowers[i].learned)
                             {                                
-                                if (comp.customClass.learnableSpells.Contains(parent.def))
+                                if (activeCustomClass.learnableSpells != null && activeCustomClass.learnableSpells.Contains(parent.def))
                                 {
                                     itemUsed = CompleteCustomScroll(user, comp, comp.MagicData.AllMagicPowers[i], ad);
                                     break;

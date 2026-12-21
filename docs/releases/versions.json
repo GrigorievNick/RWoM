@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.107"
+      "version": "1.7.2.108"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.34"
+      "version": "1.7.2.35"
     }
   ],
   "history": [
@@ -1192,6 +1192,22 @@
         "content"
       ],
       "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.108",
+      "components": [
+        "content"
+      ],
+      "note": "Golems Extended by GrigorievNick (PR #9-#24: Ghost, Bone, Crab Hauler, Magic/Ward/Mana Sphere golems, Mana Concentrator, energy core, runes, gem enchanting, Brand: Melee/Arcane, labor, parry, caravan wake, tabs, rest/energy bar, proximity trap fix); structured Grimoire progression & trials panel; Kure's Explorer spell-learning & Reaper Scorn (TM_Malice*) stamina fixes; drafted Hollow Golem gizmo & UnnamedDef workstation fixes; resource bar color picker, Body Modder prosthetics toggle, magic-hand rings, IAetherPipeConsumer API, Combat Extended double-wall embrasure permeability (82%); 9-language parity for Golems Extended & Grimoire panel"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.35",
+      "components": [
+        "integrations"
+      ],
+      "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
     }
   ]
 }

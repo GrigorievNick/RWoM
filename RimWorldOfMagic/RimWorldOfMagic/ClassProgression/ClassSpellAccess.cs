@@ -126,9 +126,10 @@ namespace TorannMagic.ClassProgression
                 || (!power.TMabilityDefs.OfType<TMAbilityDef>().Any(a => a.learnItem == scroll)
                     && !(scroll.defName == "SpellOf_Resurrection" && power.TMabilityDefs.Contains(TorannMagicDefOf.TM_Resurrection)))) return false;
             var data = pawn?.GetCompAbilityUserMagic()?.MagicData;
-            if (EmpathOwners.IsFade(power)) return ReferenceEquals(EmpathOwners.FadeOwner(data), power) && CanLearn(pawn, power);
-            if (GolemancerBrands.IsBrand(power)) return data != null && ReferenceEquals(GolemancerBrands.ScrollOwner(data, scroll), power) && CanLearn(pawn, power);
+            if (EmpathOwners.IsFade(power)) return ReferenceEquals(EmpathOwners.FadeOwner(data), power) && (CanLearn(pawn, power) || CustomClassProgression.CanLearnCustomScroll(pawn, scroll));
+            if (GolemancerBrands.IsBrand(power)) return data != null && ReferenceEquals(GolemancerBrands.ScrollOwner(data, scroll), power) && (CanLearn(pawn, power) || CustomClassProgression.CanLearnCustomScroll(pawn, scroll));
             if (data == null || !data.AllMagicPowersWithSkills.Any(owner => ReferenceEquals(owner, power))) return false;
+            if (CustomClassProgression.CanLearnCustomScroll(pawn, scroll)) return true;
             if (ReferenceEquals(SharedScrollOwner(data, scroll), power)) return true;
             return CanLearn(pawn, power);
         }
