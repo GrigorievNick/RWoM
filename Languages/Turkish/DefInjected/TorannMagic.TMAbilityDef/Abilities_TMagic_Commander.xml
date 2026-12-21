@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Provisioner Aura-->
+	<TM_ProvisionerAura.label>İkmalci</TM_ProvisionerAura.label>
+	<TM_ProvisionerAura.description>İkmalci aurasını açıp kapatır. Yakındaki piyonların dinlenmesini iyileştirir ve açlık artışını yavaşlatır. Geliştikçe ayrıca teçhizatı onarabilir, doğal iyileşmeyi hızlandırabilir ve enerji yenilenmesini güçlendirebilir. Aurayı sürdürmek için 60 kudret gerekir.</TM_ProvisionerAura.description>
+	<!-- Task Master Aura-->
+	<TM_TaskMasterAura.label>İşbaşı</TM_TaskMasterAura.label>
+	<TM_TaskMasterAura.description>İşbaşı aurasını açıp kapatır. Çalışma, yemek yeme ve yük taşıma hızını artırır ancak piyonları daha az sosyal hâle getirir. Etkisi altındakiler ruh hâli cezası alır. Aurayı sürdürmek için 70 kudret gerekir.</TM_TaskMasterAura.description>
+	<!-- Commander Aura-->
+	<TM_CommanderAura.label>Komutan</TM_CommanderAura.label>
+	<TM_CommanderAura.description>Komutan aurasını açıp kapatır. Yakındaki piyonların ruh hâlini iyileştirir ancak verimliliklerini düşürür. Aura aktifken komutan, zihinsel gerilim nedeniyle çöküş yaşayan piyonları arar ve motivasyon konuşmasıyla onları çöküşten çıkarmaya çalışır. Bu şekilde kendine gelen piyonlar pişmanlık duymaz. Aurayı sürdürmek için %80 dayanıklılık gerekir.</TM_CommanderAura.description>
+	<!-- Stay Alert-->
+	<TM_StayAlert.label>Tetikte Olun!</TM_StayAlert.label>
+	<TM_StayAlert.description>Yakındaki tüm piyonlara yüksek teyakkuzda kalma emri verir. Etkilenen hedefler anında kendine gelir ve görüş bonusu kazanır.
+
+Bekleme: 120sn
+Maksimum hedef: 10
+Menzil: 14
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_StayAlert.description>
+	<TM_StayAlert_I.label>Tetikte Olun!</TM_StayAlert_I.label>
+	<TM_StayAlert_I.description>Yakındaki tüm piyonlara yüksek teyakkuzda kalma emri verir. Etkilenen hedefler anında kendine gelir ve görüş bonusu kazanır.
+
+Bekleme: 110sn
+Maksimum hedef: 12
+Menzil: 16
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_StayAlert_I.description>
+	<TM_StayAlert_II.label>Tetikte Olun!</TM_StayAlert_II.label>
+	<TM_StayAlert_II.description>Yakındaki tüm piyonlara yüksek teyakkuzda kalma emri verir. Etkilenen hedefler anında kendine gelir ve görüş bonusu kazanır.
+
+Bekleme: 100sn
+Maksimum hedef: 14
+Menzil: 18
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_StayAlert_II.description>
+	<TM_StayAlert_III.label>Tetikte Olun!</TM_StayAlert_III.label>
+	<TM_StayAlert_III.description>Yakındaki tüm piyonlara yüksek teyakkuzda kalma emri verir. Etkilenen hedefler anında kendine gelir ve görüş bonusu kazanır.
+
+Bekleme: 90sn
+Maksimum hedef: 15
+Menzil: 20
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_StayAlert_III.description>
+	<!-- Move Out-->
+	<TM_MoveOut.label>Harekete Geçin!</TM_MoveOut.label>
+	<TM_MoveOut.description>Yakındaki tüm piyonlara derhal harekete geçme emri verir. Etkilenen hedefler geçici olarak artan hareket hızı ve sendeleme ile sersemlemeye karşı koruma kazanır. Etki bittikten sonra güçlerini toparlarken hızları düşer.
+
+Bekleme: 120sn
+Maksimum hedef: 10
+Menzil: 14
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_MoveOut.description>
+	<TM_MoveOut_I.label>Harekete Geçin!</TM_MoveOut_I.label>
+	<TM_MoveOut_I.description>Yakındaki tüm piyonlara derhal harekete geçme emri verir. Etkilenen hedefler geçici olarak artan hareket hızı ve sendeleme ile sersemlemeye karşı koruma kazanır. Etki bittikten sonra güçlerini toparlarken hızları düşer.
+
+Bekleme: 110sn
+Maksimum hedef: 12
+Menzil: 16
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_MoveOut_I.description>
+	<TM_MoveOut_II.label>Harekete Geçin!</TM_MoveOut_II.label>
+	<TM_MoveOut_II.description>Yakındaki tüm piyonlara derhal harekete geçme emri verir. Etkilenen hedefler geçici olarak artan hareket hızı ve sendeleme ile sersemlemeye karşı koruma kazanır. Etki bittikten sonra güçlerini toparlarken hızları düşer.
+
+Bekleme: 100sn
+Maksimum hedef: 14
+Menzil: 18
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_MoveOut_II.description>
+	<TM_MoveOut_III.label>Harekete Geçin!</TM_MoveOut_III.label>
+	<TM_MoveOut_III.description>Yakındaki tüm piyonlara derhal harekete geçme emri verir. Etkilenen hedefler geçici olarak artan hareket hızı ve sendeleme ile sersemlemeye karşı koruma kazanır. Etki bittikten sonra güçlerini toparlarken hızları düşer.
+
+Bekleme: 90sn
+Maksimum hedef: 15
+Menzil: 20
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_MoveOut_III.description>
+	<!-- Hold The Line-->
+	<TM_HoldTheLine.label>Hattı Tutun!</TM_HoldTheLine.label>
+	<TM_HoldTheLine.description>Yakındaki tüm piyonlara düzeni koruma emri verir. Etkilenen hedefler hasar direnci, acı dayanıklılığı, zihinsel metanet ve artırılmış atış hızı kazanır, ancak daha yavaş hareket ederler.
+
+Bekleme: 200sn
+Maksimum hedef: 7
+Menzil: 10
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_HoldTheLine.description>
+	<TM_HoldTheLine_I.label>Hattı Tutun!</TM_HoldTheLine_I.label>
+	<TM_HoldTheLine_I.description>Yakındaki tüm piyonlara düzeni koruma emri verir. Etkilenen hedefler hasar direnci, acı dayanıklılığı, zihinsel metanet ve artırılmış atış hızı kazanır, ancak daha yavaş hareket ederler.
+
+Bekleme: 180sn
+Maksimum hedef: 8
+Menzil: 12
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_HoldTheLine_I.description>
+	<TM_HoldTheLine_II.label>Hattı Tutun!</TM_HoldTheLine_II.label>
+	<TM_HoldTheLine_II.description>Yakındaki tüm piyonlara düzeni koruma emri verir. Etkilenen hedefler hasar direnci, acı dayanıklılığı, zihinsel metanet ve artırılmış atış hızı kazanır, ancak daha yavaş hareket ederler.
+
+Bekleme: 160sn
+Maksimum hedef: 9
+Menzil: 14
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_HoldTheLine_II.description>
+	<TM_HoldTheLine_III.label>Hattı Tutun!</TM_HoldTheLine_III.label>
+	<TM_HoldTheLine_III.description>Yakındaki tüm piyonlara düzeni koruma emri verir. Etkilenen hedefler hasar direnci, acı dayanıklılığı, zihinsel metanet ve artırılmış atış hızı kazanır, ancak daha yavaş hareket ederler.
+
+Bekleme: 150sn
+Maksimum hedef: 10
+Menzil: 15
+
+Komutanın sosyal becerisi 10'un altındaysa piyonlar uymayı reddedebilir. Sosyal beceri 5 iken her hedef için reddetme olasılığı %50'dir.
+Bu tür her emir ruh hâline olumsuz bir etki uygular; tekrarlanan emirler şiddetini artırır.
+Bu emir komutanın kendisini etkilemez.</TM_HoldTheLine_III.description>
+</LanguageData>

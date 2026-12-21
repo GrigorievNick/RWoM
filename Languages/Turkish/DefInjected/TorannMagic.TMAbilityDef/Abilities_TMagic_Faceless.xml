@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Disguise start-->
+	<TM_Disguise.label>Kılık Değiştirme</TM_Disguise.label>
+	<TM_Disguise.description>Yüzsüz, biçiminin herhangi bir gözlemciye anlamsız görünmesi için ışığı ve hareketi manipüle eder; bilinçaltı düzeyde her gözlemci Yüzsüz'ü önemsiz, zararsız bir nesne olarak zihinsel olarak reddeder ve onu esasen görünmez kılar.
+
+Kılık değiştirme, Yüzsüz'ü zaten bir tehdit olarak gören hiçbir piyonu kandıramaz.</TM_Disguise.description>
+	<!-- Mimic start-->
+	<TM_Mimic.label>Taklit</TM_Mimic.label>
+	<TM_Mimic.description>Yüzsüz, bir büyücü veya savaşçıdan rastgele bir yeteneği kopyalar. Aynı anda yalnızca tek bir yetenek saklanabilir. Bu yetenek kullanıldıktan sonra da kalır; Taklit'i tekrar kullanmak saklanan yeteneği değiştirir.</TM_Mimic.description>
+	<!-- Reversal Start-->
+	<TM_Reversal.label>Tersine Çevirme</TM_Reversal.label>
+	<TM_Reversal.description>Kısa bir süre boyunca tüm yakın dövüş saldırılarının ve mermilerin kinetik enerjisini tersine çevirir. Yüzsüz bu saldırılardan hiçbir hasar almaz. Doğrudan uygulanan ve patlayıcı saldırılar iptal edilemez.</TM_Reversal.description>
+	<!-- Transpose Start-->
+	<TM_Transpose.label>Yer Değiştirme</TM_Transpose.label>
+	<TM_Transpose.description>Hedef piyonla yer değiştirin. Yer değiştirmeden sonra Yüzsüz ve hedef sersemler. Yüzsüz kısa bir süreliğine Tersine Çevirme yeteneğini kazanır.
+Kullanım süresi: 0,8sn
+Menzil: 40
+Bekleme: 15</TM_Transpose.description>
+	<TM_Transpose_I.label>Yer Değiştirme (I)</TM_Transpose_I.label>
+	<TM_Transpose_I.description>Hedef piyonla yer değiştirin. Yer değiştirmeden sonra Yüzsüz ve hedef sersemler. Yüzsüz kısa bir süreliğine Tersine Çevirme yeteneğini kazanır.
+Kullanım süresi: 0,6sn
+Menzil: 44
+Bekleme: 13</TM_Transpose_I.description>
+	<TM_Transpose_II.label>Yer Değiştirme (II)</TM_Transpose_II.label>
+	<TM_Transpose_II.description>Hedef piyonla yer değiştirin. Yer değiştirmeden sonra Yüzsüz ve hedef sersemler. Yüzsüz kısa bir süreliğine Tersine Çevirme yeteneğini kazanır.
+Kullanım süresi: 0,4sn
+Menzil: 47
+Bekleme: 11</TM_Transpose_II.description>
+	<TM_Transpose_III.label>Yer Değiştirme (III)</TM_Transpose_III.label>
+	<TM_Transpose_III.description>Hedef piyonla yer değiştirin. Yer değiştirmeden sonra Yüzsüz ve hedef sersemler. Yüzsüz kısa bir süreliğine Tersine Çevirme yeteneğini kazanır.
+Kullanım süresi: 0,2sn
+Menzil: 50
+Bekleme: 9</TM_Transpose_III.description>
+	<!-- Possess-->
+	<TM_Possess.label>Ele Geçirme</TM_Possess.label>
+	<TM_Possess.description>Bir kuklacı gibi, Yüzsüz zihnini ve bedenini kullanarak hedef piyonda aşırı bir özgüven eksikliği uyandırır; böylece zihinsel telkin ve zorlama yoluyla hedefini kontrol edebilir.
+
+Şüpheli bir etkinlik fark edilmediği sürece yakındaki düşmanların bu ele geçirmeyi hemen fark etmesi pek olası değildir. Fark edilirse, tarafsız ve dost gruplar ele geçirilmiş piyonun saldırgan eylemlerini düşmanlık göstergesi olarak değerlendirir.
+
+Yalnızca kendinden şüphe edebilen, insan zihnine sahip varlıklar ele geçirilebilir.</TM_Possess.description>
+</LanguageData>

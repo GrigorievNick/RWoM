@@ -1,5 +1,13 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>дерево знаний</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Позволяет высаживать Дерево Знаний в зонах выращивания и изготавливать из его древесины и магицита «Заметки о развитии» на магическом печатном станке.</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>сердце колонии</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>Позволяет возводить монументальное «Сердце Колонии» и окружающие его «Субядра Атласа», а также создавать «Эфирные Скрижали» на столе переписчика для глубокого развития Атласа Колонии.</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>стабилизация сердца I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>Гармонизирует первичные контуры лей-линий внутри Сердца Колонии, навсегда снижая пассивное потребление маны на 20%.</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>стабилизация сердца II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>Выстраивает двухфазные кольца удержания эфира в Сердце Колонии, навсегда снижая пассивное потребление маны на 40%.</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>стабилизация сердца III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>Переводит Сердце Колонии в режим сверхпроводящего резонанса, навсегда снижая пассивное потребление маны на 60%.</TM_HeartStabilization_III.description>
 </LanguageData>

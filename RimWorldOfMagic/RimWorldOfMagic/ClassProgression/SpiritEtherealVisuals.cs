@@ -247,6 +247,40 @@ namespace TorannMagic.ClassProgression
         }
     }
 
+#if RW17
+    // Guard DynamicDrawManager.DrawSilhouettes from throwing NullReferenceException when zoomed out
+    // if a pawn skipped RenderPawnAt/SetSilhouetteData (e.g. active TM_InvisibilityHD in PawnRenderer_Blur_Prefix
+    // or an unrendered custom/ethereal pawn whose SilhouetteGraphic has not been populated yet).
+    [HarmonyPatch(typeof(SilhouetteUtility), nameof(SilhouetteUtility.ShouldDrawSilhouette))]
+    public static class Patch_SilhouetteUtility_ShouldDrawSilhouette
+    {
+        public static void Postfix(Thing thing, ref bool __result)
+        {
+            if (!__result) return;
+            if (!HasValidSilhouetteGraphic(thing))
+            {
+                __result = false;
+            }
+        }
+
+        public static bool HasValidSilhouetteGraphic(Thing thing)
+        {
+            if (thing == null) return false;
+            if (thing is Pawn pawn)
+            {
+                if (pawn.health == null) return false;
+                if (!pawn.Dead && !pawn.Downed && TorannMagicDefOf.TM_InvisibilityHD != null
+                    && pawn.health.hediffSet?.HasHediff(TorannMagicDefOf.TM_InvisibilityHD) == true)
+                {
+                    return false;
+                }
+                return pawn.Drawer?.renderer?.SilhouetteGraphic != null;
+            }
+            return thing.Graphic != null;
+        }
+    }
+#endif
+
     [HarmonyPatch(typeof(PawnFootprintMaker), "TryPlaceFootprint")]
     internal static class Patch_PawnFootprintMaker_SpiritNoFootprints
     {

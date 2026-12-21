@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StoneGolemK.label>taş golem</TM_StoneGolemK.label>
+  <TM_StoneGolemK.lifeStages.0.labelPlural>taş golemler</TM_StoneGolemK.lifeStages.0.labelPlural>
+  <TM_StoneGolemK.lifeStages.1.labelPlural>taş golemler</TM_StoneGolemK.lifeStages.1.labelPlural>
+  <TM_StoneGolemK.lifeStages.2.labelPlural>taş golemler</TM_StoneGolemK.lifeStages.2.labelPlural>
+  <TM_StoneGolemK.lifeStages.3.labelPlural>taş golemler</TM_StoneGolemK.lifeStages.3.labelPlural>
+  <TM_SandstoneGolemK.label>kumtaşı golem</TM_SandstoneGolemK.label>
+  <TM_SandstoneGolemK.lifeStages.0.labelPlural>kumtaşı golemler</TM_SandstoneGolemK.lifeStages.0.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.1.labelPlural>kumtaşı golemler</TM_SandstoneGolemK.lifeStages.1.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.2.labelPlural>kumtaşı golemler</TM_SandstoneGolemK.lifeStages.2.labelPlural>
+  <TM_SandstoneGolemK.lifeStages.3.labelPlural>kumtaşı golemler</TM_SandstoneGolemK.lifeStages.3.labelPlural>
+  <TM_LimestoneGolemK.label>kireçtaşı golem</TM_LimestoneGolemK.label>
+  <TM_LimestoneGolemK.lifeStages.0.labelPlural>kireçtaşı golemler</TM_LimestoneGolemK.lifeStages.0.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.1.labelPlural>kireçtaşı golemler</TM_LimestoneGolemK.lifeStages.1.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.2.labelPlural>kireçtaşı golemler</TM_LimestoneGolemK.lifeStages.2.labelPlural>
+  <TM_LimestoneGolemK.lifeStages.3.labelPlural>kireçtaşı golemler</TM_LimestoneGolemK.lifeStages.3.labelPlural>
+  <TM_GraniteGolemK.label>granit golem</TM_GraniteGolemK.label>
+  <TM_GraniteGolemK.lifeStages.0.labelPlural>granit golemler</TM_GraniteGolemK.lifeStages.0.labelPlural>
+  <TM_GraniteGolemK.lifeStages.1.labelPlural>granit golemler</TM_GraniteGolemK.lifeStages.1.labelPlural>
+  <TM_GraniteGolemK.lifeStages.2.labelPlural>granit golemler</TM_GraniteGolemK.lifeStages.2.labelPlural>
+  <TM_GraniteGolemK.lifeStages.3.labelPlural>granit golemler</TM_GraniteGolemK.lifeStages.3.labelPlural>
+  <TM_SlateGolemK.label>arduvaz golem</TM_SlateGolemK.label>
+  <TM_SlateGolemK.lifeStages.0.labelPlural>arduvaz golemler</TM_SlateGolemK.lifeStages.0.labelPlural>
+  <TM_SlateGolemK.lifeStages.1.labelPlural>arduvaz golemler</TM_SlateGolemK.lifeStages.1.labelPlural>
+  <TM_SlateGolemK.lifeStages.2.labelPlural>arduvaz golemler</TM_SlateGolemK.lifeStages.2.labelPlural>
+  <TM_SlateGolemK.lifeStages.3.labelPlural>arduvaz golemler</TM_SlateGolemK.lifeStages.3.labelPlural>
+  <TM_MarbleGolemK.label>mermer golem</TM_MarbleGolemK.label>
+  <TM_MarbleGolemK.lifeStages.0.labelPlural>mermer golemler</TM_MarbleGolemK.lifeStages.0.labelPlural>
+  <TM_MarbleGolemK.lifeStages.1.labelPlural>mermer golemler</TM_MarbleGolemK.lifeStages.1.labelPlural>
+  <TM_MarbleGolemK.lifeStages.2.labelPlural>mermer golemler</TM_MarbleGolemK.lifeStages.2.labelPlural>
+  <TM_MarbleGolemK.lifeStages.3.labelPlural>mermer golemler</TM_MarbleGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.label>meka-golem</TM_MechaGolemK.label>
+  <TM_MechaGolemK.lifeStages.0.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.0.labelPlural>
+  <TM_MechaGolemK.lifeStages.1.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.1.labelPlural>
+  <TM_MechaGolemK.lifeStages.2.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.2.labelPlural>
+  <TM_MechaGolemK.lifeStages.3.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.3.labelPlural>
+  <TM_MechaGolemK.lifeStages.4.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.4.labelPlural>
+  <TM_MechaGolemK.lifeStages.5.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.5.labelPlural>
+  <TM_MechaGolemK.lifeStages.6.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.6.labelPlural>
+  <TM_MechaGolemK.lifeStages.7.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.7.labelPlural>
+  <TM_MechaGolemK.lifeStages.8.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.8.labelPlural>
+  <TM_MechaGolemK.lifeStages.9.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.9.labelPlural>
+  <TM_MechaGolemK.lifeStages.10.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.10.labelPlural>
+  <TM_MechaGolemK.lifeStages.11.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.11.labelPlural>
+  <TM_MechaGolemK.lifeStages.12.labelPlural>meka-golemler</TM_MechaGolemK.lifeStages.12.labelPlural>
+  <TM_FleshGolemK.label>et golem</TM_FleshGolemK.label>
+  <TM_FleshGolemK.lifeStages.0.labelPlural>et golemler</TM_FleshGolemK.lifeStages.0.labelPlural>
+  <TM_FleshGolemK.lifeStages.1.labelPlural>et golemler</TM_FleshGolemK.lifeStages.1.labelPlural>
+  <TM_FleshGolemK.lifeStages.2.labelPlural>et golemler</TM_FleshGolemK.lifeStages.2.labelPlural>
+  <TM_FleshGolemK.lifeStages.3.labelPlural>et golemler</TM_FleshGolemK.lifeStages.3.labelPlural>
+  <TM_HollowGolemK.label>oyuk golem</TM_HollowGolemK.label>
+  <TM_HollowGolemK.lifeStages.0.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.0.labelPlural>
+  <TM_HollowGolemK.lifeStages.1.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.1.labelPlural>
+  <TM_HollowGolemK.lifeStages.2.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.2.labelPlural>
+  <TM_HollowGolemK.lifeStages.3.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.3.labelPlural>
+  <TM_HollowGolemK.lifeStages.4.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.4.labelPlural>
+  <TM_HollowGolemK.lifeStages.5.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.5.labelPlural>
+  <TM_HollowGolemK.lifeStages.6.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.6.labelPlural>
+  <TM_HollowGolemK.lifeStages.7.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.7.labelPlural>
+  <TM_HollowGolemK.lifeStages.8.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.8.labelPlural>
+  <TM_HollowGolemK.lifeStages.9.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.9.labelPlural>
+  <TM_HollowGolemK.lifeStages.10.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.10.labelPlural>
+  <TM_HollowGolemK.lifeStages.11.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.11.labelPlural>
+  <TM_HollowGolemK.lifeStages.12.labelPlural>oyuk golemler</TM_HollowGolemK.lifeStages.12.labelPlural>
+  <TM_MaharalGolemK.label>maharal golemi</TM_MaharalGolemK.label>
+  <TM_MaharalGolemK.lifeStages.0.labelPlural>maharal golemleri</TM_MaharalGolemK.lifeStages.0.labelPlural>
+  <TM_MaharalGolemK.lifeStages.1.labelPlural>maharal golemleri</TM_MaharalGolemK.lifeStages.1.labelPlural>
+  <TM_MaharalGolemK.lifeStages.2.labelPlural>maharal golemleri</TM_MaharalGolemK.lifeStages.2.labelPlural>
+  <TM_MaharalGolemK.lifeStages.3.labelPlural>maharal golemleri</TM_MaharalGolemK.lifeStages.3.labelPlural>
+  <TM_StrawGolemK.label>saman golem</TM_StrawGolemK.label>
+  <TM_StrawGolemK.lifeStages.0.labelPlural>saman golemler</TM_StrawGolemK.lifeStages.0.labelPlural>
+  <TM_StrawGolemK.lifeStages.1.labelPlural>saman golemler</TM_StrawGolemK.lifeStages.1.labelPlural>
+  <TM_StrawGolemK.lifeStages.2.labelPlural>saman golemler</TM_StrawGolemK.lifeStages.2.labelPlural>
+  <TM_StrawGolemK.lifeStages.3.labelPlural>saman golemler</TM_StrawGolemK.lifeStages.3.labelPlural>
+  <TM_WoodGolemK.label>ahşap golem</TM_WoodGolemK.label>
+  <TM_WoodGolemK.lifeStages.0.labelPlural>ahşap golemler</TM_WoodGolemK.lifeStages.0.labelPlural>
+  <TM_WoodGolemK.lifeStages.1.labelPlural>ahşap golemler</TM_WoodGolemK.lifeStages.1.labelPlural>
+  <TM_WoodGolemK.lifeStages.2.labelPlural>ahşap golemler</TM_WoodGolemK.lifeStages.2.labelPlural>
+  <TM_WoodGolemK.lifeStages.3.labelPlural>ahşap golemler</TM_WoodGolemK.lifeStages.3.labelPlural>
+  <TM_SilkGolemK.label>ipek golem</TM_SilkGolemK.label>
+  <TM_SilkGolemK.lifeStages.0.labelPlural>ipek golemler</TM_SilkGolemK.lifeStages.0.labelPlural>
+  <TM_SilkGolemK.lifeStages.1.labelPlural>ipek golemler</TM_SilkGolemK.lifeStages.1.labelPlural>
+  <TM_SilkGolemK.lifeStages.2.labelPlural>ipek golemler</TM_SilkGolemK.lifeStages.2.labelPlural>
+  <TM_SilkGolemK.lifeStages.3.labelPlural>ipek golemler</TM_SilkGolemK.lifeStages.3.labelPlural>
+</LanguageData>

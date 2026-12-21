@@ -150,6 +150,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.energyCostModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.EnergyCostFactor(this);
                 return mod;
             }
         }
@@ -165,6 +166,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.durationModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.DurationFactor(this);
                 return mod;
             }
         }
@@ -180,6 +182,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.damageModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.DamageFactor(this);
                 return mod;
             }
         }
@@ -195,6 +198,7 @@ namespace TorannMagic.Golems
                         mod += (gu.golemUpgradeDef.abilityModifiers.cooldownModifier * gu.currentLevel);
                     }
                 }
+                mod *= Extended.GolemEnchant.CooldownFactor(this);
                 return mod;
             }
         }
@@ -413,6 +417,7 @@ namespace TorannMagic.Golems
                     }
                 }
             }
+            Extended.VesselUtil.OnApplyNeeds(this);
         }
 
         protected virtual void ApplyUpgrades()
@@ -781,6 +786,7 @@ namespace TorannMagic.Golems
                 nextCollapseAttempt = now + 60;
                 return;
             }
+            Extended.VesselUtil.OnDeSpawnGolem(this);
             Extended.CompCrabCarrier.Notify_GoingDormant(Pawn);
             for(int i =0; i < 4; i++)
             {
@@ -801,7 +807,16 @@ namespace TorannMagic.Golems
             }
             else
             {
-                var stuff = defToPlace.MadeFromStuff ? TM_GolemUtility.GetGolemDefFromThing(Pawn).golemStuff : null;
+                ThingDef stuff = null;
+                if (defToPlace.MadeFromStuff)
+                {
+                    var rawStuff = TM_GolemUtility.GetGolemDefFromThing(Pawn)?.golemStuff;
+                    bool validStuff = rawStuff != null
+                        && rawStuff.IsStuff
+                        && (defToPlace.stuffCategories == null
+                            || rawStuff.stuffProps?.categories?.Any(c => defToPlace.stuffCategories.Contains(c)) == true);
+                    stuff = validStuff ? rawStuff : GenStuff.DefaultStuffFor(defToPlace);
+                }
                 spawnedThing = (Building_TMGolemBase)ThingMaker.MakeThing(defToPlace, stuff);
                 spawnedThing.SetFaction(Pawn.Faction);
                 GenSpawn.Spawn(spawnedThing, despawnPos, map, dormantRotation, WipeMode.Vanish, false);

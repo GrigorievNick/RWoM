@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ArcaneStashTreasure.label>hazine</ArcaneStashTreasure.label>
+  <ArcaneStashTreasure.description>İçinde değerli bir eşyanın saklı olduğu bilinmeyen bir büyücüye ait zula.</ArcaneStashTreasure.description>
+  <ArcaneDefenders.label>arkana savunucuları</ArcaneDefenders.label>
+  <ArcaneDefenders.description>Bu yer büyülü mekanize muhafızlar tarafından korunuyor.</ArcaneDefenders.description>
+  <EnemyRaidOnArrival.label>düşman baskını</EnemyRaidOnArrival.label>
+  <EnemyRaidOnArrival.description>Arkana gücünün peşinde olan ve onun uğruna size meydan okumaya hazır düşman bir birlik buraya konuşlanmış.</EnemyRaidOnArrival.description>
+</LanguageData>

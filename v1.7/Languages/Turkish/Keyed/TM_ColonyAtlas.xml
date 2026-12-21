@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Atlas_Title>Koloni Atlası</TM_Atlas_Title>
+  <TM_Atlas_StatPartLabel>Koloni Atlası</TM_Atlas_StatPartLabel>
+  <TM_Atlas_NotesAvail>Notlar</TM_Atlas_NotesAvail>
+  <TM_Atlas_HideStats>İstatistikleri Gizle</TM_Atlas_HideStats>
+  <TM_Atlas_ShowStats>İstatistikler</TM_Atlas_ShowStats>
+  <TM_Atlas_FitAll>Tümünü Sığdır</TM_Atlas_FitAll>
+  <TM_Atlas_Center>Ortala</TM_Atlas_Center>
+  <TM_Atlas_SearchHint>Bonus ara...</TM_Atlas_SearchHint>
+  <TM_Atlas_ControlsHint>Sürükle: Kaydır  |  Tekerlek: Yakınlaştır  |  Sol Tık: Düğümü aç / yükselt</TM_Atlas_ControlsHint>
+  <TM_Atlas_Origin>Koloninin Kalbi</TM_Atlas_Origin>
+  <TM_Atlas_OriginDesc>Koloni Atlasının başlangıç merkezi.</TM_Atlas_OriginDesc>
+  <TM_Atlas_ActiveBonuses>Etkin Koloni Bonusları</TM_Atlas_ActiveBonuses>
+  <TM_Atlas_NoBonusesYet>Yazım Masasında üretilen veya görevlerden kazanılan Gelişim Notlarını kullanarak Koloninin Kalbine bağlı düğümlerin kilidini aç.</TM_Atlas_NoBonusesYet>
+  <TM_Atlas_Cost>Bedel</TM_Atlas_Cost>
+  <TM_Atlas_ClickUnlock>Açmak için tıkla</TM_Atlas_ClickUnlock>
+  <TM_Atlas_NeedNotes>Yetersiz Not</TM_Atlas_NeedNotes>
+  <TM_Atlas_NeedAdjacent>Bitişik düğüm gerekir</TM_Atlas_NeedAdjacent>
+  <TM_Atlas_Status_Unlocked>Açık</TM_Atlas_Status_Unlocked>
+  <TM_Atlas_Tier_Origin>Merkez</TM_Atlas_Tier_Origin>
+  <TM_Atlas_Tier_Minor>Küçük Düğüm</TM_Atlas_Tier_Minor>
+  <TM_Atlas_Tier_Notable>Önemli Düğüm</TM_Atlas_Tier_Notable>
+  <TM_Atlas_Tier_Keystone>Kilit Taşı</TM_Atlas_Tier_Keystone>
+  <TM_Atlas_Branch_Origin>Koloninin Kalbi</TM_Atlas_Branch_Origin>
+  <TM_Atlas_Branch_Warfare>Savaş</TM_Atlas_Branch_Warfare>
+  <TM_Atlas_Branch_Craft>Zanaat</TM_Atlas_Branch_Craft>
+  <TM_Atlas_Branch_Arcane>Arkana ve Bilim</TM_Atlas_Branch_Arcane>
+  <TM_Atlas_Branch_Vitality>Dinçlik</TM_Atlas_Branch_Vitality>
+  <TM_Atlas_Branch_Nature>Doğa</TM_Atlas_Branch_Nature>
+  <TM_Atlas_Branch_Medicine>Tıp</TM_Atlas_Branch_Medicine>
+  <TM_Atlas_Stat_MeleeDamage>Yakın Dövüş Hasarı</TM_Atlas_Stat_MeleeDamage>
+  <TM_Atlas_Stat_RangedDamage>Menzilli Hasar</TM_Atlas_Stat_RangedDamage>
+  <TM_Atlas_Stat_MeleeHitChance>Yakın Dövüş İsabet Şansı</TM_Atlas_Stat_MeleeHitChance>
+  <TM_Atlas_Stat_MeleeDodgeChance>Yakın Dövüş Kaçınma Şansı</TM_Atlas_Stat_MeleeDodgeChance>
+  <TM_Atlas_Stat_ShootingAccuracy>Atış İsabeti</TM_Atlas_Stat_ShootingAccuracy>
+  <TM_Atlas_Stat_AimingSpeed>Nişan Alma Hızı</TM_Atlas_Stat_AimingSpeed>
+  <TM_Atlas_Stat_RangedCooldown>Menzilli Bekleme Hızı</TM_Atlas_Stat_RangedCooldown>
+  <TM_Atlas_Stat_ArmorSharp>Delici Zırh</TM_Atlas_Stat_ArmorSharp>
+  <TM_Atlas_Stat_ArmorBlunt>Ezici Zırh</TM_Atlas_Stat_ArmorBlunt>
+  <TM_Atlas_Stat_WorkSpeedGlobal>Genel Çalışma Hızı</TM_Atlas_Stat_WorkSpeedGlobal>
+  <TM_Atlas_Stat_GeneralLaborSpeed>Zanaat ve İşçilik Hızı</TM_Atlas_Stat_GeneralLaborSpeed>
+  <TM_Atlas_Stat_ConstructionSpeed>İnşaat Hızı</TM_Atlas_Stat_ConstructionSpeed>
+  <TM_Atlas_Stat_ConstructSuccessChance>İnşaat Başarısı</TM_Atlas_Stat_ConstructSuccessChance>
+  <TM_Atlas_Stat_MiningSpeed>Madencilik Hızı</TM_Atlas_Stat_MiningSpeed>
+  <TM_Atlas_Stat_MiningYield>Madencilik Verimi</TM_Atlas_Stat_MiningYield>
+  <TM_Atlas_Stat_SmeltingSpeed>Eritme Hızı</TM_Atlas_Stat_SmeltingSpeed>
+  <TM_Atlas_Stat_TailoringSpeed>Terzilik Hızı</TM_Atlas_Stat_TailoringSpeed>
+  <TM_Atlas_Stat_ResearchSpeed>Araştırma Hızı</TM_Atlas_Stat_ResearchSpeed>
+  <TM_Atlas_Stat_GlobalLearningFactor>Öğrenme Hızı</TM_Atlas_Stat_GlobalLearningFactor>
+  <TM_Atlas_Stat_ManaRegen>Mana Yenilenmesi</TM_Atlas_Stat_ManaRegen>
+  <TM_Atlas_Stat_MaxMana>Maksimum Mana</TM_Atlas_Stat_MaxMana>
+  <TM_Atlas_Stat_StaminaRegen>Dayanıklılık Yenilenmesi</TM_Atlas_Stat_StaminaRegen>
+  <TM_Atlas_Stat_MaxStamina>Maksimum Dayanıklılık</TM_Atlas_Stat_MaxStamina>
+  <TM_Atlas_Stat_ClassXpGain>Sınıf Deneyimi Kazanımı</TM_Atlas_Stat_ClassXpGain>
+  <TM_Atlas_Stat_PsychicSensitivity>Psişik Rezonans</TM_Atlas_Stat_PsychicSensitivity>
+  <TM_Atlas_Stat_SleepFallReduction>Daha Yavaş Uyku Kaybı</TM_Atlas_Stat_SleepFallReduction>
+  <TM_Atlas_Stat_SleepRecoverySpeed>Daha Hızlı Uyku Yenilenmesi</TM_Atlas_Stat_SleepRecoverySpeed>
+  <TM_Atlas_Stat_HungerRateReduction>Daha Yavaş Açlık Artışı</TM_Atlas_Stat_HungerRateReduction>
+  <TM_Atlas_Stat_MoveSpeed>Hareket Hızı</TM_Atlas_Stat_MoveSpeed>
+  <TM_Atlas_Stat_CarryingCapacity>Taşıma Kapasitesi</TM_Atlas_Stat_CarryingCapacity>
+  <TM_Atlas_Stat_ColdTolerance>Soğuk Direnci</TM_Atlas_Stat_ColdTolerance>
+  <TM_Atlas_Stat_HeatTolerance>Sıcak Direnci</TM_Atlas_Stat_HeatTolerance>
+  <TM_Atlas_Stat_PlantGrowthSpeed>Koloni Bitki Büyüme Hızı</TM_Atlas_Stat_PlantGrowthSpeed>
+  <TM_Atlas_Stat_PlantWorkSpeed>Bitki İşi Hızı</TM_Atlas_Stat_PlantWorkSpeed>
+  <TM_Atlas_Stat_PlantHarvestYield>Bitki Hasat Verimi</TM_Atlas_Stat_PlantHarvestYield>
+  <TM_Atlas_Stat_TameAnimalChance>Hayvan Evcilleştirme Şansı</TM_Atlas_Stat_TameAnimalChance>
+  <TM_Atlas_Stat_TrainAnimalChance>Hayvan Eğitim Şansı</TM_Atlas_Stat_TrainAnimalChance>
+  <TM_Atlas_Stat_AnimalGatherYield>Hayvan Ürün Verimi</TM_Atlas_Stat_AnimalGatherYield>
+  <TM_Atlas_Stat_ButcheryEfficiency>Kasaplık Verimi</TM_Atlas_Stat_ButcheryEfficiency>
+  <TM_Atlas_Stat_MedicalTendSpeed>Tıbbi Bakım Hızı</TM_Atlas_Stat_MedicalTendSpeed>
+  <TM_Atlas_Stat_MedicalTendQuality>Tıbbi Bakım Kalitesi</TM_Atlas_Stat_MedicalTendQuality>
+  <TM_Atlas_Stat_ImmunityGainSpeed>Bağışıklık Kazanma Hızı</TM_Atlas_Stat_ImmunityGainSpeed>
+  <TM_Atlas_Stat_InjuryHealingFactor>Doğal İyileşme Hızı</TM_Atlas_Stat_InjuryHealingFactor>
+  <TM_Atlas_Stat_SurgerySuccessChance>Ameliyat Başarı Şansı</TM_Atlas_Stat_SurgerySuccessChance>
+  <TM_Atlas_Stat_MentalBreakThreshold>Zihinsel Metanet</TM_Atlas_Stat_MentalBreakThreshold>
+  <TM_Atlas_Stat_ToxicResistance>Zehir Direnci</TM_Atlas_Stat_ToxicResistance>
+  <TM_Atlas_Keystone_war_0>Kılıç Hükümdarı</TM_Atlas_Keystone_war_0>
+  <TM_Atlas_Keystone_war_1>Arkana Balistiği</TM_Atlas_Keystone_war_1>
+  <TM_Atlas_Keystone_war_2>Savaş Kalesi</TM_Atlas_Keystone_war_2>
+  <TM_Atlas_Keystone_crf_0>Taşın Titanları</TM_Atlas_Keystone_crf_0>
+  <TM_Atlas_Keystone_crf_1>Ocağın Kalbi</TM_Atlas_Keystone_crf_1>
+  <TM_Atlas_Keystone_crf_2>Altın İmalathane</TM_Atlas_Keystone_crf_2>
+  <TM_Atlas_Keystone_arc_0>Ebediyet Pınarı</TM_Atlas_Keystone_arc_0>
+  <TM_Atlas_Keystone_arc_1>Kudret Timsali</TM_Atlas_Keystone_arc_1>
+  <TM_Atlas_Keystone_arc_2>Her Şeyi Bilen Arşiv</TM_Atlas_Keystone_arc_2>
+  <TM_Atlas_Keystone_vit_0>Uykusuz Nöbet</TM_Atlas_Keystone_vit_0>
+  <TM_Atlas_Keystone_vit_1>Rüzgârkoşan Kervanı</TM_Atlas_Keystone_vit_1>
+  <TM_Atlas_Keystone_vit_2>Çileci Ustalık</TM_Atlas_Keystone_vit_2>
+  <TM_Atlas_Keystone_nat_0>Yeşil Mucize</TM_Atlas_Keystone_nat_0>
+  <TM_Atlas_Keystone_nat_1>Hayvan Terbiyecisi Ahdi</TM_Atlas_Keystone_nat_1>
+  <TM_Atlas_Keystone_nat_2>Yabanın Kalbi</TM_Atlas_Keystone_nat_2>
+  <TM_Atlas_Keystone_med_0>Baş Şifacının Lütfu</TM_Atlas_Keystone_med_0>
+  <TM_Atlas_Keystone_med_1>Ölümsüz Canlılık</TM_Atlas_Keystone_med_1>
+  <TM_Atlas_Keystone_med_2>Huzur Burcu</TM_Atlas_Keystone_med_2>
+  <TM_Atlas_Cluster_CE>Balistik ve Talim</TM_Atlas_Cluster_CE>
+  <TM_Atlas_Cluster_VPE>Psiyonik Yakınsama</TM_Atlas_Cluster_VPE>
+  <TM_Atlas_Cluster_VGE>Yıldızdoğan Mühendisliği</TM_Atlas_Cluster_VGE>
+  <TM_Atlas_Cluster_Kure>Büyük Tarikatlar</TM_Atlas_Cluster_Kure>
+  <TM_Atlas_Cluster_Royalty>Soylu Düzen</TM_Atlas_Cluster_Royalty>
+  <TM_Atlas_Cluster_GiddyUp>Süvari Ustalığı</TM_Atlas_Cluster_GiddyUp>
+  <TM_Atlas_Cluster_Sidearms>Cephanelik Geçişi</TM_Atlas_Cluster_Sidearms>
+  <TM_Atlas_Cluster_Jewelry>Mücevherci Loncası</TM_Atlas_Cluster_Jewelry>
+  <TM_Atlas_ExtStat_CarryWeight>Taşıma Ağırlığı</TM_Atlas_ExtStat_CarryWeight>
+  <TM_Atlas_ExtStat_CarryBulk>Taşıma Hacmi</TM_Atlas_ExtStat_CarryBulk>
+  <TM_Atlas_ExtStat_ReloadSpeed>Şarjör Yenileme Hızı</TM_Atlas_ExtStat_ReloadSpeed>
+  <TM_Atlas_ExtStat_AimingAccuracy>Nişan İsabeti</TM_Atlas_ExtStat_AimingAccuracy>
+  <TM_Atlas_ExtStat_Suppressability>Bastırma Direnci</TM_Atlas_ExtStat_Suppressability>
+  <TM_Atlas_ExtStat_EntropyMax>Nöral Isı Sınırı</TM_Atlas_ExtStat_EntropyMax>
+  <TM_Atlas_ExtStat_EntropyRec>Nöral Isı İyileşmesi</TM_Atlas_ExtStat_EntropyRec>
+  <TM_Atlas_ExtStat_MeditationGain>Meditasyon Psi-odak Kazanımı</TM_Atlas_ExtStat_MeditationGain>
+  <TM_Atlas_ExtStat_VacuumRes>Vakum Direnci</TM_Atlas_ExtStat_VacuumRes>
+  <TM_Atlas_ExtStat_GravEfficiency>Çekim Gemisi Arkana Verimliliği</TM_Atlas_ExtStat_GravEfficiency>
+  <TM_Atlas_ExtStat_SocialImpact>Sosyal Etki</TM_Atlas_ExtStat_SocialImpact>
+  <TM_Atlas_ExtStat_Negotiation>Müzakere ve Mahkûm Katılımı</TM_Atlas_ExtStat_Negotiation>
+  <TM_Atlas_ExtStat_ArrestChance>Tutuklama ve Gardiyan Kontrolü</TM_Atlas_ExtStat_ArrestChance>
+  <TM_Atlas_ExtStat_TradePrice>Ticaret Fiyatı İyileştirmesi</TM_Atlas_ExtStat_TradePrice>
+  <TM_Atlas_ExtStat_MountSpeed>Evcil Binek Hızı</TM_Atlas_ExtStat_MountSpeed>
+  <TM_Atlas_ExtStat_MountArmor>Evcil Binek Zırhı</TM_Atlas_ExtStat_MountArmor>
+  <TM_Atlas_ExtStat_MountCarry>Evcil Binek Taşıma Kapasitesi</TM_Atlas_ExtStat_MountCarry>
+  <TM_Atlas_Width>Genişlik</TM_Atlas_Width>
+  <TM_AtlasWidthSlider>Koloni Atlası pencere genişliği</TM_AtlasWidthSlider>
+  <TM_AtlasWidthSliderDesc>Koloni Atlası penceresinin yatay genişliğini ayarla (ekran genişliğinin %35–%100'ü). Ultra geniş ekranlarda kullanışlıdır.</TM_AtlasWidthSliderDesc>
+  <TM_Atlas_ClickUpgrade>Yükseltmek için tıkla</TM_Atlas_ClickUpgrade>
+  <TM_Atlas_Status_Maxed>Maks. Seviye ({0}/{1})</TM_Atlas_Status_Maxed>
+  <TM_Atlas_LevelShort>Sv.</TM_Atlas_LevelShort>
+  <TM_Atlas_MaxScalingHint>Maks. Sv. {0}: ×{1} bonus (ekstra seviye başına +%50 taban)</TM_Atlas_MaxScalingHint>
+  <TM_Atlas_TotalRanks>Toplam Düğüm Kademesi</TM_Atlas_TotalRanks>
+  <TM_Atlas_NotesSpent>Harcanan Notlar</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>Sol Alt Dal</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>Merkez Alt Dal</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>Sağ Alt Dal</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>Alt Dal</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>Koru sınırı: {0}/{1} etkin Bilgi Ağacı</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>Büyüme durdu: {0} Bilgi Ağacı sınırına ulaşıldı (haritada {1})</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>Eter yetersiz (%{0} &lt; %25): mana olmadan kuruyor (odun verimi yok) · Koru tüketimi ×{2} ({1} ağaç)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>Düşük Eter (%{0}): büyüme hızı %{1} · Koru tüketimi ×{3} ({2} ağaç)</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>Eter beslenmesi (%{0}): büyüme hızı %{1} · Koru tüketimi ×{3} ({2} ağaç)</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>harita başına {0} Bilgi Ağacı sınırına ulaşıldı</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>Koloni Atlasını Aç</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>Bu Koloninin Kalbine bağlı Koloni Atlası takımyıldızını aç.</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>Atlas rezonansı: %{0} · Etkin yük: {1} puan · Tüketim azaltması: -%{2}</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>Eter sifonu: {0}/sn · Boru tamponu: {1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>Majisit bakımı: {0} / gün</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>Bağlı Alt Çekirdekler: {0} (bağlı Kademe 3+ alt dallar: {1})</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>Bir haritada yalnızca bir Koloninin Kalbi bulunabilir.</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>Bağlantısız: {0} kare içinde Koloninin Kalbi gerekir</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>Kanalize edilen alt dal: {0} (%{1} rezonans)</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>Kalbe bağlı (%{0} rezonans) · Kademe 3+ Atlas alt dalı açmaya hazır</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>Koloninin Kalbi yakınına yerleştirilmelidir.</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>Koloninin Kalbinden en fazla {0} kare uzağa yerleştirilmelidir.</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>Çekirdek Parçasını Çöz ({0}/{1})</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>{0} Çekirdek Parçasının tümü zaten çözüldü</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>Kullanılabilir bir Araştırma Masası veya Yazım Masası gerekir</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>Çözülen Çekirdek Parçaları: {0}/{1} (Kalp Stabilizasyonu teknolojilerini açar)</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} bir Çekirdek Parçasını çözdü ({1}/{2}), açılan araştırma: {3}!</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>Çözülmüş Çekirdek Parçaları gerekir: {0} / {1} (yalnızca tüccarlardan satın alınır ve Araştırma Masasında çözülür).</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>Uykuda: bu kümenin mührünü açmak için 1 Bilgi Mührü gerekir</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>Uykuda: {0} Kademe 2 mührünü aç (1 Bilgi Mührü)</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>Uykuda: {0} için bir Atlas Alt Çekirdeği inşa et/etkinleştir</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>Uykuda: etkin bir Koloninin Kalbi inşa et</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>Uykuda: Koloninin Kalbi manasız kaldı (%0 rezonans)</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>Koloninin Kalbi gerekir</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>Koloninin Kalbinin mana rezonansı %0</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>Kümenin mührünü açmak için 1 Bilgi Mührü gerekir</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>{0} Kademe 2 mührünü açmak için 1 Bilgi Mührü gerekir</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>Kalbin yakınında bağlı olmayan bir Atlas Alt Çekirdeği gerekir ({0})</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>Harcanan Eter Kodeksleri</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>Merkez çevresindeki Kademe 1 giriş düğümlerini açmak için kullanılır.</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>Eter Kodeksleri</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>Eter Kodeksleri</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>Yazım Masasında üretilir. Kademe 2–4 düğümlerini açmak ve herhangi bir düğümü Sv. 2+ düzeyine yükseltmek için kullanılır.</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>Yetersiz Eter Kodeksi</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>Bilgi Mühürleri</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>Kadim Aksiyom Parçaları (Görev Ödülü)</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>10 Parça 1 Mühre birleştirilir (Yazım Masasında veya buraya tıklayarak). Mühürler Kademe 2 dallarının mührünü açar ve genel Düğüm Ustalık Sınırını yükseltir.</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>Koloninin Kalbi</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>Yük</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>Koloninin Kalbi: İnşa Edilmedi (Atlas Uykuda)</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>Pasif Eter Sifonu</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>Majisit Bakımı</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>Tüm Koloni Atlası bonuslarına güç vermek için Koloninin Kalbini araştır ve inşa et. Daha büyük Atlas ağaçları daha fazla mana çeker; tüketimi Çekirdek Parçası teknolojileriyle dengele.</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>Alt Çekirdekler</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>Her Kademe 3+ alt dal (6 dalda toplam 18), Koloninin Kalbinden 8,9 kare içinde inşa edilmiş 1 etkin Atlas Alt Çekirdeği gerektirir.</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>Ustalık Sınırı</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>Herhangi bir Koloni Atlası düğümünün şu anda ulaşabileceği en yüksek kademe. Genel Ustalık Sınırını +1 artırıp Sv. 6'ya kadar çıkarmak için 1 Bilgi Mührü (10 Görev Aksiyom Parçasından birleştirilir) harca.</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>Çekirdek Parçaları</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>Çekirdek Parçaları yalnızca nadir tüccarlar tarafından satılır. Kalp Stabilizasyonu I/II/III (-%20 / -%40 / -%60 mana tüketimi) araştırmalarını açmak için onları Araştırma Masasında çöz.</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>1 Bilgi Mührü ile mührü açmak için tıkla</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>Uykuda</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>1 Mühür harcayıp Ustalık Sınırını yükseltmek için tıkla</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>1 Bilgi Mührü ile Ustalık Sınırını yükselt</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>Yol</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>Halka {0}</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>Halka I · Notlar</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>Halka II · Dal Mührü</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>Halka III · Alt Çekirdek</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>Halka IV · Kilit Taşları</TM_Atlas_RingBadge_4>
+</LanguageData>

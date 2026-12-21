@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WeatherFertilityCondition.label>Bereketli yağmur</TM_WeatherFertilityCondition.label>
+  <TM_WeatherFertilityCondition.description>Açık gökyüzü altındaki bitkiler büyülü yağmur altında daha hızlı büyür ve arınır.</TM_WeatherFertilityCondition.description>
+  <TM_WeatherWarmCondition.label>Sıcak cephe</TM_WeatherWarmCondition.label>
+  <TM_WeatherWarmCondition.description>Büyülü bir sıcak cephe haritadaki hava sıcaklığını yükseltir.</TM_WeatherWarmCondition.description>
+  <TM_WeatherCoolCondition.label>Serin cephe</TM_WeatherCoolCondition.label>
+  <TM_WeatherCoolCondition.description>Büyülü bir serin cephe haritadaki hava sıcaklığını düşürür.</TM_WeatherCoolCondition.description>
+  <TM_WeatherArcaneAuroraCondition.label>Eter şafağı</TM_WeatherArcaneAuroraCondition.label>
+  <TM_WeatherArcaneAuroraCondition.description>Gökyüzü ışığındaki eter akışları kolonideki büyücülerin mana yenilenmesini ve eğitimini hızlandırır.</TM_WeatherArcaneAuroraCondition.description>
+  <TM_WeatherSanctuaryCondition.label>Göksel örtü</TM_WeatherSanctuaryCondition.label>
+  <TM_WeatherSanctuaryCondition.description>Yükselmiş gökyüzü kubbesi aşırı sıcaklıkları yumuşatır, ekinleri besler ve müttefik büyücüleri güçlendirir.</TM_WeatherSanctuaryCondition.description>
+</LanguageData>

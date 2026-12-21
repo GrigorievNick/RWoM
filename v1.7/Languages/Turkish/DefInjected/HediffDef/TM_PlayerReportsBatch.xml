@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>kopuş damgası</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>Cadı avcısının kopuş işareti. Damga sönene kadar karakter büyü yapamaz.</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>koparılmış</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>büyücülükten korunma</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>Cadı avcısının litanyası bu karakteri düşman büyüden korur.</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>nizam komutu</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>Talim ustasının savaş komutunu yerine getiriyor: daha hızlı hareket eder ve saldırır, acı şokuna daha iyi dayanır.</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>demir disiplin</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>Talim ustası bu karakterin iradesini çelikleştirdi: daha az acı, daha sağlam sinirler, daha hızlı çalışma.</TM_IronDisciplineHD.description>
+</LanguageData>

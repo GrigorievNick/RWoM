@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_FleshRestore.label>parçayı onar</TM_Golem_FleshRestore.label>
+
+  <TM_Golem_FleshMaxEnergy.label>kas dayanıklılığı</TM_Golem_FleshMaxEnergy.label>
+  <TM_Golem_FleshMaxEnergy.description>Maksimum enerjiyi seviye başına 400 artırır. Başlangıç maksimum enerjisi 800'dür.</TM_Golem_FleshMaxEnergy.description>
+
+  <TM_Golem_FleshEnergyEfficiency.label>kas verimliliği</TM_Golem_FleshEnergyEfficiency.label>
+  <TM_Golem_FleshEnergyEfficiency.description>Enerji verimliliğini seviye başına %10 artırır. Başlangıç enerji verimliliği %50'dir.</TM_Golem_FleshEnergyEfficiency.description>
+
+  <TM_Golem_FleshEnergyRate.label>enerji sentezi</TM_Golem_FleshEnergyRate.label>
+  <TM_Golem_FleshEnergyRate.description>Enerji dolum hızını seviye başına %20 artırır. Başlangıç yenilenme hızı saatte 100 enerjidir.</TM_Golem_FleshEnergyRate.description>
+
+  <TM_Golem_Flesh_LeftArmBrace.label>sol kol bilekliği</TM_Golem_Flesh_LeftArmBrace.label>
+  <TM_Golem_Flesh_LeftArmBrace.description>Bloklama şansını %20 artırır, sağ kolluk ile birikir.</TM_Golem_Flesh_LeftArmBrace.description>
+
+  <TM_Golem_Flesh_LeftArmCleaver.label>sol kol satırı</TM_Golem_Flesh_LeftArmCleaver.label>
+  <TM_Golem_Flesh_LeftArmCleaver.description>Golemin bitki hasat etmesini sağlar ve alan etkili yarma saldırısını açar.
+
+Yarma
+Öfke Maliyeti: 15
+Hasar: 15
+Yayılma: 2c</TM_Golem_Flesh_LeftArmCleaver.description>
+
+  <TM_Golem_Flesh_RightArmBrace.label>sağ kol bilekliği</TM_Golem_Flesh_RightArmBrace.label>
+  <TM_Golem_Flesh_RightArmBrace.description>Bloklama şansını %20 artırır, sol kolluk ile birikir.</TM_Golem_Flesh_RightArmBrace.description>
+
+  <TM_Golem_Flesh_RightArmCleaver.label>sağ kol satırı</TM_Golem_Flesh_RightArmCleaver.label>
+  <TM_Golem_Flesh_RightArmCleaver.description>Golemin bitki kesmesini sağlar ve alan etkili yarma saldırısını açar.
+
+Yarma
+Öfke Maliyeti: 15
+Hasar: 15
+Yayılma: 2c</TM_Golem_Flesh_RightArmCleaver.description>
+
+  <TM_Golem_Flesh_Tusks.label>fildişleri</TM_Golem_Flesh_Tusks.label>
+  <TM_Golem_Flesh_Tusks.description>Güçlü bir ısırma saldırısı ekler.</TM_Golem_Flesh_Tusks.description>
+
+  <TM_Golem_Flesh_Horns.label>boynuzlar</TM_Golem_Flesh_Horns.label>
+  <TM_Golem_Flesh_Horns.description>Delici bir saldırı ve hücum yeteneği ekler.
+
+Boğa Hücumu
+Öfke Maliyeti: 5
+Bekleme Süresi: 10 saniye</TM_Golem_Flesh_Horns.description>
+
+  <TM_Golem_Flesh_EyesT1.label>dörtgen görüş</TM_Golem_Flesh_EyesT1.label>
+  <TM_Golem_Flesh_EyesT1.description>Görüşü %100 artırır.</TM_Golem_Flesh_EyesT1.description>
+
+  <TM_Golem_Flesh_EyesT2.label>nazar gözü</TM_Golem_Flesh_EyesT2.label>
+  <TM_Golem_Flesh_EyesT2.description>Düşmanları korkutan ve yavaşlatan bir yetenek verir.
+
+Nazar Gözü
+Öfke Maliyeti: 10
+Bekleme Süresi: 2,2 sn
+Menzil: 40</TM_Golem_Flesh_EyesT2.description>
+
+  <TM_Golem_Flesh_Wings.label>kanatlar</TM_Golem_Flesh_Wings.label>
+  <TM_Golem_Flesh_Wings.description>Goleme geçici olarak hız veren bir yetenek ekler.
+
+Acele
+Öfke Maliyeti: 15
+Bekleme Süresi: 6 saniye
+Saldırı ve hareket hızını iki katına çıkarır</TM_Golem_Flesh_Wings.description>
+
+  <TM_Golem_Flesh_SkullPlate.label>kafatası plakası</TM_Golem_Flesh_SkullPlate.label>
+  <TM_Golem_Flesh_SkullPlate.description>Zırhı artırır:
+Ezici: %12
+Kesici: %18
+Isı: %8</TM_Golem_Flesh_SkullPlate.description>
+
+  <TM_Golem_Flesh_ShoulderPlates.label>omuz plakaları</TM_Golem_Flesh_ShoulderPlates.label>
+  <TM_Golem_Flesh_ShoulderPlates.description>Zırhı artırır:
+Ezici: %14
+Kesici: %12
+Isı: %10</TM_Golem_Flesh_ShoulderPlates.description>
+
+  <TM_Golem_Flesh_ChestCage.label>göğüs kafesi</TM_Golem_Flesh_ChestCage.label>
+  <TM_Golem_Flesh_ChestCage.description>Zırhı artırır:
+Ezici:	%28
+Kesici: %10
+Isı: %5</TM_Golem_Flesh_ChestCage.description>
+
+  <TM_Golem_Flesh_SpineGuard.label>omurga koruması</TM_Golem_Flesh_SpineGuard.label>
+  <TM_Golem_Flesh_SpineGuard.description>Zırhı artırır:
+Ezici:	%12
+Kesici: %14
+Isı: %5</TM_Golem_Flesh_SpineGuard.description>
+
+  <TM_Golem_Flesh_LegPlates.label>bacak plakaları</TM_Golem_Flesh_LegPlates.label>
+  <TM_Golem_Flesh_LegPlates.description>Zırhı artırır:
+Ezici: %10
+Kesici: %15
+Isı: %8</TM_Golem_Flesh_LegPlates.description>
+
+  <TM_Golem_FleshLifeStage.label>otomaton gücü</TM_Golem_FleshLifeStage.label>
+  <TM_Golem_FleshLifeStage.description>İstatistikleri artırır ve parçalama yeteneğini ekler.
+Hareket: +[20%/35%/50%]
+Sağlık: +[30%/50%/70%]
+
+Parçala
+Öfke Maliyeti: 25
+Bekleme Süresi: 13 saniye
+Menzil: 1c</TM_Golem_FleshLifeStage.description>
+</LanguageData>

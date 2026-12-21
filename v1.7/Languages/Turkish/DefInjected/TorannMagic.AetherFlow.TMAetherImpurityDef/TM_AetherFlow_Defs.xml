@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Impurity_NecroticMiasma.label>Nekrotik Miazma</TM_Impurity_NecroticMiasma.label>
+  <TM_Impurity_NecroticMiasma.description>Çürüyen cesetlerden ve nekromansiden yayılan soğuk kül-zümrüt ölüm özü. Yoğun mana akışlarıyla taşınır; ölümsüzlerin yaralarını iyileştirip nekromanserlerin yenilenmesini hızlandırır, ancak canlıları mezar soğuğuyla ürpertir. Anima Lütfuyla karşılaştığında karşılıklı olarak yok olur.</TM_Impurity_NecroticMiasma.description>
+  <TM_Impurity_WildSurge.label>Vahşi Eter</TM_Impurity_WildSurge.label>
+  <TM_Impurity_WildSurge.description>Eter fırtınaları ve güçlü savaş büyülerinden kalan kararsız mor-erguvan büyülü tortu. Mana yenilenmesini hızlandırır ve büyü hasarını artırır, ancak uzun süre solunduğunda eter aşırı yüklenmesine yol açar.</TM_Impurity_WildSurge.description>
+  <TM_Impurity_AnimaGrace.label>Anima Lütfu</TM_Impurity_AnimaGrace.label>
+  <TM_Impurity_AnimaGrace.description>Anima ağaçlarından, Bilgi Ağaçlarından, pomana çalılarından ve mana ağacı heykelciklerinden yayılan parlayan turkuaz-altın yaşam özü. Zihni sakinleştirir, mana yenilenmesini hızlandırır, ızgara filtrelerinden serbestçe geçer ve temasta Nekrotik Miazmayı yakarak yok eder.</TM_Impurity_AnimaGrace.description>
+  <TM_Impurity_VoidHaze.label>Hiçlik Sisi</TM_Impurity_VoidHaze.label>
+  <TM_Impurity_VoidHaze.description>Hiçlik anomalilerinden, iblis kapılarından ve kan veya gölge ritüellerinden sızan ağır kızıl-mor sis. Karanlık ekollerin müridlerini besler, ancak sıradan koloni üyelerine kaygı dolu bir dehşet salar.</TM_Impurity_VoidHaze.description>
+</LanguageData>

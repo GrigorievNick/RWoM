@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritTransmutate.reportString>bir malzemeyi dönüştürüyor.</TM_SpiritTransmutate.reportString>
+  <TM_SpiritEnchantedBody.reportString>bedeni efsunluyor.</TM_SpiritEnchantedBody.reportString>
+  <TM_SpiritEnchantedAura.reportString>aurayı efsunluyor.</TM_SpiritEnchantedAura.reportString>
+  <TM_SpiritEnchanterStone.reportString>efsunlu taş oluşturuyor.</TM_SpiritEnchanterStone.reportString>
+  <TM_SpiritDismissEnchanterStones.reportString>efsunlu bir taşı kaldırıyor.</TM_SpiritDismissEnchanterStones.reportString>
+  <TM_SpiritEnchantWeapon.reportString>bir silahı efsunluyor.</TM_SpiritEnchantWeapon.reportString>
+  <TM_SpiritDispelEnchantWeapon.reportString>silah efsunlarını bozuyor.</TM_SpiritDispelEnchantWeapon.reportString>
+  <TM_SpiritPolymorph.reportString>biçim değiştirme büyüsü yapıyor.</TM_SpiritPolymorph.reportString>
+  <TM_SpiritPolymorph_I.reportString>biçim değiştirme büyüsü yapıyor.</TM_SpiritPolymorph_I.reportString>
+  <TM_SpiritPolymorph_II.reportString>biçim değiştirme büyüsü yapıyor.</TM_SpiritPolymorph_II.reportString>
+  <TM_SpiritPolymorph_III.reportString>biçim değiştirme büyüsü yapıyor.</TM_SpiritPolymorph_III.reportString>
+  <TM_SpiritShapeshift.reportString>şekil değiştiriyor.</TM_SpiritShapeshift.reportString>
+  <TM_SpiritShapeshiftDW.reportString>korkunç kurda dönüşüyor.</TM_SpiritShapeshiftDW.reportString>
+</LanguageData>

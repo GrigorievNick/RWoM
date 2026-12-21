@@ -177,6 +177,9 @@ namespace TorannMagic.ClassProgression
                 var h=(Hediff_ApothecaryDressing)HediffMaker.MakeHediff(dressing,p);
                 h.doctor=pawn;p.health.AddHediff(h);
             }
+            var kitAbil = Source?.GetCompAbilityUserMight()?.AbilityData?.Powers?.OfType<ApothecaryKitAbility>().FirstOrDefault();
+            if (kitAbil?.Def != null)
+                TMCastHistory.Record(Source, kitAbil.Def, job.targetA, "TM_ApothecaryHerbs", .60f * (ApothecaryMartialPath.Stock(Source)?.MaxSeverity ?? 100f), false, pawn);
             return true;
         }
         private void Pulse(int index)

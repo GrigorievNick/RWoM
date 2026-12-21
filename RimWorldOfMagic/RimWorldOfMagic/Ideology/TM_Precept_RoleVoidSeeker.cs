@@ -16,7 +16,7 @@ namespace TorannMagic.Ideology
             unassignPawns.Clear();
             foreach(IdeoRoleInstance iri in chosenPawns)
             {
-                if(iri.pawn != p && iri.sourceRole.def == TorannMagicDefOf.TM_IdeoRole_VoidSeeker)
+                if(iri.pawn != p && iri.sourceRole.def == def)
                 {
                     unassignPawns.Add(iri.pawn);
                 }

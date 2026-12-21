@@ -52,8 +52,15 @@ namespace TorannMagic.Odyssey
                 if (verb == typeof(Verb_PsionicBarrier) || verb == typeof(Verb_SniperShot) || verb == typeof(ClassProgression.Verb_SniperAimedShot) ||
                     verb == typeof(ClassProgression.Verb_SniperArmorFracture)) return false;
             }
-            if (payment == null) return !IsTravel(ability) && !ClassProgression.DemonBondTravel.Applies(ability) && ability?.Def != TorannMagicDefOf.TM_Scorn && ability?.Def != TorannMagicDefOf.TM_SummonDemon && ability?.Def != TorannMagicDefOf.TM_FoldReality && ability?.Def != TorannMagicDefOf.TM_LightSkipGlobal;
+            if (payment == null) return !IsTravel(ability) && !ClassProgression.DemonBondTravel.Applies(ability) && !IsScorn(ability) && ability?.Def != TorannMagicDefOf.TM_SummonDemon && ability?.Def != TorannMagicDefOf.TM_FoldReality && ability?.Def != TorannMagicDefOf.TM_LightSkipGlobal;
             bool due = payment.Due; payment.Due = false; return due;
+        }
+
+        public static bool IsScorn(PawnAbility ability)
+        {
+            var def = ability?.Def;
+            return def == TorannMagicDefOf.TM_Scorn
+                || def?.MainVerb?.defaultProjectile?.thingClass == typeof(Projectile_Scorn);
         }
 
         public static bool IsTravel(PawnAbility ability)

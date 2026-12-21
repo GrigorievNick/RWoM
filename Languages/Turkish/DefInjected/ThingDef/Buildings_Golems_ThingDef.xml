@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MechaGolem_Workstation.label>atıl meka-golem</TM_MechaGolem_Workstation.label>
+  <TM_MechaGolem_Workstation.description>Atıl meka-golem, endüstriyel mühendisliği büyü ilkeleriyle birleştirerek savaşçı bir robotik platforma dönüşür. Daha hızlı şarj olmak için elektrik şebekesine bağlanabilir. Taşıma ve temizlik gibi temel görevlerin yanı sıra, kayayı hızla delmek için bir maden lazeriyle donatılabilir. Cephaneliği endüstriyel silahları, basit silahları ve zırhları birleştirir.
+
+Dinlenme halindeyken golem değiştirilebilir ve geliştirilebilir.</TM_MechaGolem_Workstation.description>
+  <TM_UnfinishedMechaGolem.label>tamamlanmamış meka-golem</TM_UnfinishedMechaGolem.label>
+  <TM_UnfinishedMechaGolem.description>Tamamlanmamış meka-golem.</TM_UnfinishedMechaGolem.description>
+  <TM_UnfinishedMechaGolemUpgrade.label>tamamlanmamış meka-golem geliştirmesi</TM_UnfinishedMechaGolemUpgrade.label>
+  <TM_UnfinishedMechaGolemUpgrade.description>Tamamlanmamış meka-golem geliştirmesi.</TM_UnfinishedMechaGolemUpgrade.description>
+  <TM_FleshGolem_Workstation.label>uyuyan et golem</TM_FleshGolem_Workstation.label>
+  <TM_FleshGolem_Workstation.description>Uyuyan et golem, çoğunlukla ölü yaratıkların vücut parçalarından toplanan iki ayaklı bir organik madde kütlesidir. Bu golem savaşta tehlikelidir ve birçok saldırıya sahiptir. Taşıma ve temizlik gibi temel görevlerin yanı sıra, odun kesmek ve bitki toplamak için bir satırla donatılabilir.
+
+Dinlenme halindeyken golem değiştirilebilir ve geliştirilebilir. Kendi kendine yavaşça enerji yeniler, ancak taze etle beslemek bu süreci belirgin şekilde hızlandırır.</TM_FleshGolem_Workstation.description>
+  <TM_UnfinishedFleshGolem.label>tamamlanmamış et golem</TM_UnfinishedFleshGolem.label>
+  <TM_UnfinishedFleshGolem.description>Tamamlanmamış et golem.</TM_UnfinishedFleshGolem.description>
+  <TM_UnfinishedFleshGolemUpgrade.label>tamamlanmamış et golem geliştirmesi</TM_UnfinishedFleshGolemUpgrade.label>
+  <TM_UnfinishedFleshGolemUpgrade.description>Tamamlanmamış et golem geliştirmesi.</TM_UnfinishedFleshGolemUpgrade.description>
+  <TM_HollowGolem_Workstation.label>uyuklayan boşluk golemi</TM_HollowGolem_Workstation.label>
+  <TM_HollowGolem_Workstation.description>Uyuklayan boşluk golemi, boş bir zırhın içine hapsedilmiş ve büyülü mühürlerle tutulan yoğunlaştırılmış manadır. Etkin değilken boş bir zırh takımı gibi görünür. Çevredeki manayla beslenerek yakındaki büyücülerin doğal mana yenilenmesini azaltabilir veya tamamen bastırabilir; bu etki diğer büyücülerin ve parazit bitkilerin etkisiyle birikir.
+
+Taşıma ve temizlik gibi temel görevlerin yanı sıra, boşluk golemi bir ışık kaynağı, araştırma modülleri ve hatta bir havan sistemiyle donatılabilir.</TM_HollowGolem_Workstation.description>
+  <TM_UnfinishedHollowGolem.label>tamamlanmamış boşluk golemi</TM_UnfinishedHollowGolem.label>
+  <TM_UnfinishedHollowGolem.description>Tamamlanmamış boşluk golemi.</TM_UnfinishedHollowGolem.description>
+  <TM_UnfinishedHollowGolemUpgrade.label>tamamlanmamış golem geliştirmesi</TM_UnfinishedHollowGolemUpgrade.label>
+  <TM_UnfinishedHollowGolemUpgrade.description>Tamamlanmamış golem geliştirmesi.</TM_UnfinishedHollowGolemUpgrade.description>
+  <TM_StoneGolem_Workstation.label>uyuyan taş golem</TM_StoneGolem_Workstation.label>
+  <TM_StoneGolem_Workstation.description>Taş golemler golemansinin en basit ilkelerini temsil eder: insansı bir şekil verilmiş taş ve kayadan kaba yapılardır. Yavaştırlar ancak yok edilmeleri son derece zordur. Etkin değilken golem, kaya parçalarını ezip doğrudan yapının içinde tuğla haline getiren bir kaya sıkıştırıcı ile donatılabilir. Bunun için enerji ve goleme yüklenmiş taş parçaları gerekir.
+
+Dinlenme halindeyken golem değiştirilebilir ve geliştirilebilir.</TM_StoneGolem_Workstation.description>
+  <TM_UnfinishedStoneGolem.label>Tamamlanmamış taş golem.</TM_UnfinishedStoneGolem.label>
+  <TM_UnfinishedStoneGolem.description>Tamamlanmamış taş golem.</TM_UnfinishedStoneGolem.description>
+  <TM_UnfinishedStoneGolemUpgrade.label>tamamlanmamış golem geliştirmesi</TM_UnfinishedStoneGolemUpgrade.label>
+  <TM_UnfinishedStoneGolemUpgrade.description>Tamamlanmamış golem geliştirmesi.</TM_UnfinishedStoneGolemUpgrade.description>
+  <TM_MaharalGolem_Workstation.label>uyuyan maharal golemi</TM_MaharalGolem_Workstation.label>
+  <TM_MaharalGolem_Workstation.description>Maharal golemleri temel golemansi ilkeleri üzerine kuruludur ve deriyle kaplı basit kil yapılardır. Bu golem temel işleri yapabilir ve kendini savunabilir; uyurken ise bir miktar ısı ve enerji yayacak şekilde güçlendirilebilir.
+
+Dinlenme halindeyken golem değiştirilebilir ve geliştirilebilir. Kendi kendine yavaşça enerji yeniler. Tam etkinleşme 5 saniyeye kadar sürer.</TM_MaharalGolem_Workstation.description>
+  <TM_UnfinishedMaharalGolem.label>Tamamlanmamış maharal golemi.</TM_UnfinishedMaharalGolem.label>
+  <TM_UnfinishedMaharalGolem.description>Tamamlanmamış maharal golemi.</TM_UnfinishedMaharalGolem.description>
+  <TM_UnfinishedMaharalGolemUpgrade.label>tamamlanmamış golem geliştirmesi</TM_UnfinishedMaharalGolemUpgrade.label>
+  <TM_UnfinishedMaharalGolemUpgrade.description>Tamamlanmamış golem geliştirmesi.</TM_UnfinishedMaharalGolemUpgrade.description>
+  <TM_StrawGolem_Workstation.label>uyuyan saman golem</TM_StrawGolem_Workstation.label>
+  <TM_StrawGolem_Workstation.description>Saman golemler temel golemansi ilkeleriyle yaratılmıştır; insansı biçimde bir araya getirilmiş ahşap ve samandan basit yapılardır. Ucuz ve dayanıklıdırlar; özellikle tarla işleri ve yeni mahsul ekimi için uygundurlar. Hafif ve esnek olduklarından temizlikte mükemmeldirler, ancak son derece yanıcıdırlar. Uyku modundayken bile saman golemler yakındaki bitkilerin büyümesini hızlandırır.
+
+Dinlenme halindeyken golem değiştirilebilir ve geliştirilebilir.</TM_StrawGolem_Workstation.description>
+  <TM_UnfinishedStrawGolem.label>tamamlanmamış saman golem</TM_UnfinishedStrawGolem.label>
+  <TM_UnfinishedStrawGolem.description>Saman golemin tamamlanmamış iskeleti.</TM_UnfinishedStrawGolem.description>
+  <TM_UnfinishedStrawGolemUpgrade.label>tamamlanmamış saman golem geliştirmesi</TM_UnfinishedStrawGolemUpgrade.label>
+  <TM_UnfinishedStrawGolemUpgrade.description>Saman golem geliştirme parçası. Üzerinde çalışılması gerekir.</TM_UnfinishedStrawGolemUpgrade.description>
+  <TM_WoodGolem_Workstation.label>uyuyan ahşap golem</TM_WoodGolem_Workstation.label>
+  <TM_WoodGolem_Workstation.description>Ahşap golemler golemansinin temellerini izler; içinde büyülü bir çekirdek bulunan ahşap, taş ve çelikten boş kürelerdir. Basit zanaatlar, hayvan bakımı, yemek pişirme ve ilaç sentezi yapabilirler. Erken koloni için ucuz ve çok yönlüdürler ancak kırılgan ve yavaştırlar.
+
+Uyku modundayken golem modernize edilebilir. Enerjiyi yavaş yeniler. Etkinleşmesi 4 saniyeye kadar sürer.</TM_WoodGolem_Workstation.description>
+  <TM_UnfinishedWoodGolem.label>tamamlanmamış ahşap golem</TM_UnfinishedWoodGolem.label>
+  <TM_UnfinishedWoodGolem.description>Ahşap golemin kaba taslağı.</TM_UnfinishedWoodGolem.description>
+  <TM_UnfinishedWoodGolemUpgrade.label>tamamlanmamış ahşap golem geliştirmesi</TM_UnfinishedWoodGolemUpgrade.label>
+  <TM_UnfinishedWoodGolemUpgrade.description>Golem geliştirmesi için tamamlanmamış modül.</TM_UnfinishedWoodGolemUpgrade.description>
+  <TM_SilkGolem_Workstation.label>uyuyan ipek golem</TM_SilkGolem_Workstation.label>
+  <TM_SilkGolem_Workstation.description>İpek golemler, değişken şekilli kumaş ve ipekten yapılmış yumuşak yapılardır. Uzmanlıkları sosyal görevler ve gözetimdir, ancak kırılganlıkları nedeniyle ağır işler veya savaş için uygun değildirler.
+
+Uyku modundayken değiştirilebilirler. Enerjiyi yavaşça yenilerler. 2 saniyede etkinleşirler.</TM_SilkGolem_Workstation.description>
+  <TM_UnfinishedSilkGolem.label>tamamlanmamış ipek golem</TM_UnfinishedSilkGolem.label>
+  <TM_UnfinishedSilkGolem.description>Birbirine dolanmış ipliklerden birleştirilmemiş iskelet.</TM_UnfinishedSilkGolem.description>
+  <TM_UnfinishedSilkGolemUpgrade.label>tamamlanmamış ipek golem geliştirmesi</TM_UnfinishedSilkGolemUpgrade.label>
+  <TM_UnfinishedSilkGolemUpgrade.description>İpek golem geliştirme parçası. Henüz işlevsel değil.</TM_UnfinishedSilkGolemUpgrade.description>
+  <TM_FleshGolem_Workstation_Blueprint_Install.label>kurulum: uyuyan et golem</TM_FleshGolem_Workstation_Blueprint_Install.label>
+  <TM_HollowGolem_Workstation_Blueprint_Install.label>kurulum: uyuyan boşluk golemi</TM_HollowGolem_Workstation_Blueprint_Install.label>
+  <TM_MaharalGolem_Workstation_Blueprint_Install.label>kurulum: uyuyan Maharal golemi</TM_MaharalGolem_Workstation_Blueprint_Install.label>
+  <TM_MechaGolem_Workstation_Blueprint_Install.label>kurulum: uyuyan meka-golem</TM_MechaGolem_Workstation_Blueprint_Install.label>
+  <TM_StoneGolem_Workstation_Blueprint_Install.label>kurulum: uyuyan taş golem</TM_StoneGolem_Workstation_Blueprint_Install.label>
+</LanguageData>

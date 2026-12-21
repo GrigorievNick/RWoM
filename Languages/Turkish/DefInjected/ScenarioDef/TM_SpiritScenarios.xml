@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_LoneSpirit.label>Yalnız ruh</TM_LoneSpirit.label>
+  <TM_LoneSpirit.description>Bedensiz uyanıyorsunuz. Yaşayanların dünyası yanı başınızda devam ediyor. Bir taşıyıcı bulun ve ikinci hayatınızın nasıl olacağına karar verin. Beta sınıf ilerlemesi gerektirir.</TM_LoneSpirit.description>
+  <TM_LoneSpirit.scenario.summary>Tek bir bedensiz ruh. Hazır bir taşıyıcı yok: bedeni kendiniz bulmalısınız. Beta ilerlemesi gerektirir.</TM_LoneSpirit.scenario.summary>
+  <TM_VillageGraveyardSpirits.label>Köy mezarlığı ruhları</TM_VillageGraveyardSpirits.label>
+  <TM_VillageGraveyardSpirits.description>Üç ruh unutulmuş bir köyün mezarları arasında uyanıyor. Mezarlar açık, bedenler hazır. Taşıyıcıları seçin ve yeni bir hayata başlayın. Beta sınıf ilerlemesi gerektirir.</TM_VillageGraveyardSpirits.description>
+  <TM_VillageGraveyardSpirits.scenario.summary>Üç bedensiz ruh, üç açık mezar ve üç hazır beden. Ele geçirme anını siz seçersiniz. Beta ilerlemesi gerektirir.</TM_VillageGraveyardSpirits.scenario.summary>
+</LanguageData>

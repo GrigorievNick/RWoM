@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Torn_BookOfEmpathy.label>yırtık yazı: empat</Torn_BookOfEmpathy.label>
+  <Torn_BookOfEmpathy.description>Yeni bir büyücüyü Empati ve Zihin Katili ile tanıştırır. Okumak Temel kabulünü tamamlar ve yazıyı tüketir.</Torn_BookOfEmpathy.description>
+  <Torn_BookOfEmpathy.comps.1.useLabel>Oku: {0_label}</Torn_BookOfEmpathy.comps.1.useLabel>
+  <BookOfEmpathy.label>arkana kitabı: empat</BookOfEmpathy.label>
+  <BookOfEmpathy.description>Temel sınavını tamamlamış bir empata Baskılayıcı Aura’yı öğretir. Okumak Çırak kabulünü tamamlar ve kitabı tüketir.</BookOfEmpathy.description>
+  <BookOfEmpathy.comps.1.useLabel>Oku: {0_label}</BookOfEmpathy.comps.1.useLabel>
+  <TM_MasterTomeEmpath.label>ustalık kitabı: empat</TM_MasterTomeEmpath.label>
+  <TM_MasterTomeEmpath.description>Ustalık sınavını tamamlamış bir empata Tutku Hasadı’nı ve Tutku Aşılama yeteneğini öğretir. Okumak Ustalık kabulünü tamamlar ve kitabı tüketir. Tüccarlardan ve görev ödüllerinden edinilebilir. Aynı disiplinden Yükselmiş bir büyücü bir kopyasını işleyebilir.</TM_MasterTomeEmpath.description>
+  <TM_MasterTomeEmpath.comps.1.useLabel>Oku: {0_label}</TM_MasterTomeEmpath.comps.1.useLabel>
+</LanguageData>

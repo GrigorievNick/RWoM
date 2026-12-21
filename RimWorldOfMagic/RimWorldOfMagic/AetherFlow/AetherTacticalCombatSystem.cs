@@ -90,7 +90,24 @@ namespace TorannMagic.AetherFlow
         public static bool BlocksSpellCast(Pawn caster, PawnAbility ability, out string reason)
         {
             reason = string.Empty;
-            if (!AetherFlowToggleUtility.IsEnabled || caster == null || !caster.Spawned || caster.Map == null)
+            if (caster == null)
+                return false;
+
+            // Witchfinder brand severs spellcasting regardless of the Aether Flow toggle.
+            if (TorannMagic.Ideology.TM_WitchBrand.IsBranded(caster))
+            {
+                TMAbilityDef brandDef = ability?.Def as TMAbilityDef;
+                bool brandMagical = ability is MagicAbility
+                    || ability?.AbilityUser is CompAbilityUserMagic
+                    || (brandDef != null && (brandDef.manaCost > 0f || brandDef.bloodCost > 0f));
+                if (brandMagical && !IsTogglingOffActiveMaintainedAura(caster, brandDef))
+                {
+                    reason = SafeTranslate("TM_WitchfinderBrand_CannotCast", "Branded by a Witchfinder — severed from the mana weave!");
+                    return true;
+                }
+            }
+
+            if (!AetherFlowToggleUtility.IsEnabled || !caster.Spawned || caster.Map == null)
                 return false;
 
             TMAbilityDef def = ability?.Def as TMAbilityDef;
@@ -142,8 +159,13 @@ namespace TorannMagic.AetherFlow
             LocalAetherCellSample s = flow.SampleCell(caster.Position);
             if (s.Density < 0.30f)
             {
-                // Aether Starvation pocket (<30%): +35% to +85% personal MP drain!
-                return Mathf.Lerp(1.85f, 1.35f, Mathf.Clamp01((s.Density - 0.10f) / 0.20f));
+                // Aether Starvation pocket (<30%): +35% to +85% personal MP drain on standard spells,
+                // with the absolute pocket surcharge capped at +0.25 (+25 display mana) so 100+ cost
+                // ultimate spells (e.g. Explosion!) do not balloon into 135..185+ cost traps.
+                float rawFactor = Mathf.Lerp(1.85f, 1.35f, Mathf.Clamp01((s.Density - 0.10f) / 0.20f));
+                float rawExtra = (rawFactor - 1f) * def.manaCost;
+                float cappedExtra = Mathf.Min(rawExtra, 0.25f);
+                return 1f + (cappedExtra / Mathf.Max(0.01f, def.manaCost));
             }
             if (s.Density >= 1.35f)
             {
@@ -1142,12 +1164,56 @@ namespace TorannMagic.AetherFlow
         }
     }
 
+    [StaticConstructorOnStartup]
     public sealed class CompAetherFieldSuppressor : ThingComp
     {
         private CompPowerTrader powerComp;
+        private CompRefuelable refuelComp;
         private float lastHarvestedPerStep;
+        private AetherCrucibleFuelMode loadedCrystalMode = AetherCrucibleFuelMode.Void;
+        private AetherCrucibleFuelMode desiredCrystalMode = AetherCrucibleFuelMode.Void;
 
         public CompProperties_AetherFieldSuppressor Props => (CompProperties_AetherFieldSuppressor)props;
+        public bool UsesCrystalLoader => refuelComp != null;
+        public AetherCrucibleFuelMode LoadedCrystalMode => loadedCrystalMode;
+        public AetherCrucibleFuelMode DesiredCrystalMode => desiredCrystalMode;
+        public float LoadedCrystalCount => refuelComp != null ? refuelComp.Fuel : 0f;
+        public float CrystalCapacity => refuelComp != null ? Mathf.Max(1f, refuelComp.Props.fuelCapacity) : 0f;
+
+        public static void GetCrystalModifiers(AetherCrucibleFuelMode mode, out float drainMultiplier, out float radiusBonus)
+        {
+            switch (mode)
+            {
+                case AetherCrucibleFuelMode.Void:     drainMultiplier = 1.35f; radiusBonus = 1.0f; break;
+                case AetherCrucibleFuelMode.Necrotic: drainMultiplier = 1.15f; radiusBonus = 0.5f; break;
+                case AetherCrucibleFuelMode.Wild:     drainMultiplier = 0.85f; radiusBonus = 0.5f; break;
+                case AetherCrucibleFuelMode.Anima:    drainMultiplier = 0.70f; radiusBonus = 0.0f; break;
+                default:                              drainMultiplier = 1.00f; radiusBonus = 0.0f; break;
+            }
+        }
+
+        public float EffectiveRadius
+        {
+            get
+            {
+                if (!UsesCrystalLoader) return Props.suppressRadius;
+                if (LoadedCrystalCount <= 0.01f) return Props.suppressRadius;
+                GetCrystalModifiers(loadedCrystalMode, out _, out float bonus);
+                return Props.suppressRadius + bonus;
+            }
+        }
+
+        public float EffectiveDrainPerCellStep
+        {
+            get
+            {
+                if (!UsesCrystalLoader) return Props.drainPerCellStep;
+                if (LoadedCrystalCount <= 0.01f) return 0f;
+                float countFactor = Mathf.Lerp(0.25f, 1.0f, Mathf.Clamp01(LoadedCrystalCount / CrystalCapacity));
+                GetCrystalModifiers(loadedCrystalMode, out float mult, out _);
+                return Props.drainPerCellStep * countFactor * mult;
+            }
+        }
 
         public bool IsActive =>
             AetherFlowToggleUtility.IsEnabled
@@ -1155,12 +1221,54 @@ namespace TorannMagic.AetherFlow
             && parent.Spawned
             && !parent.IsBrokenDown()
             && FlickUtility.WantsToBeOn(parent)
-            && (powerComp == null || powerComp.PowerOn);
+            && (powerComp == null || powerComp.PowerOn)
+            && (!UsesCrystalLoader || LoadedCrystalCount > 0.01f);
 
         public override void PostSpawnSetup(bool respawningAfterLoad)
         {
             base.PostSpawnSetup(respawningAfterLoad);
             powerComp = parent.GetComp<CompPowerTrader>();
+            refuelComp = parent.GetComp<CompRefuelable>();
+        }
+
+        public void SetDesiredCrystalMode(AetherCrucibleFuelMode mode, bool ejectMismatched = true)
+        {
+            if (ejectMismatched && UsesCrystalLoader && LoadedCrystalCount > 0.01f && loadedCrystalMode != mode)
+                EjectLoadedCrystals();
+            desiredCrystalMode = mode;
+            if (UsesCrystalLoader && LoadedCrystalCount <= 0.01f)
+                loadedCrystalMode = mode;
+        }
+
+        public void NotifyRefueledWithThings(List<Thing> fuelThings)
+        {
+            if (fuelThings == null || fuelThings.Count == 0) return;
+            for (int i = 0; i < fuelThings.Count; i++)
+            {
+                string dn = fuelThings[i]?.def?.defName;
+                if (string.IsNullOrEmpty(dn)) continue;
+                switch (dn)
+                {
+                    case "TM_ManaCrystal_Void":     loadedCrystalMode = AetherCrucibleFuelMode.Void; return;
+                    case "TM_ManaCrystal_Necrotic": loadedCrystalMode = AetherCrucibleFuelMode.Necrotic; return;
+                    case "TM_ManaCrystal_Pure":     loadedCrystalMode = AetherCrucibleFuelMode.Pure; return;
+                    case "TM_ManaCrystal_Wild":     loadedCrystalMode = AetherCrucibleFuelMode.Wild; return;
+                    case "TM_ManaCrystal_Anima":    loadedCrystalMode = AetherCrucibleFuelMode.Anima; return;
+                }
+            }
+        }
+
+        public void EjectLoadedCrystals()
+        {
+            if (refuelComp == null) return;
+            int count = Mathf.FloorToInt(refuelComp.Fuel + 0.001f);
+            refuelComp.ConsumeFuel(refuelComp.Fuel);
+            if (count <= 0 || parent?.Map == null) return;
+            ThingDef crystalDef = DefDatabase<ThingDef>.GetNamedSilentFail(AetherFluidUtility.GetCrystalDefNameForFuelMode(loadedCrystalMode));
+            if (crystalDef == null) return;
+            Thing dropped = ThingMaker.MakeThing(crystalDef);
+            dropped.stackCount = count;
+            GenPlace.TryPlaceThing(dropped, parent.Position, parent.Map, ThingPlaceMode.Near);
         }
 
         public void TickFluidStep(MapComponent_AetherFlow comp, ViscousAetherSolver solver)
@@ -1168,9 +1276,13 @@ namespace TorannMagic.AetherFlow
             lastHarvestedPerStep = 0f;
             if (!IsActive || solver == null) return;
 
+            float effRadius = EffectiveRadius;
+            float effDrain = EffectiveDrainPerCellStep;
+            if (effDrain <= 0.0001f) return;
+
             IntVec3 center = parent.Position;
-            int rInt = Mathf.CeilToInt(Props.suppressRadius);
-            float rSq = Props.suppressRadius * Props.suppressRadius;
+            int rInt = Mathf.CeilToInt(effRadius);
+            float rSq = effRadius * effRadius;
             float totalDrained = 0f;
 
             for (int dz = -rInt; dz <= rInt; dz++)
@@ -1184,8 +1296,8 @@ namespace TorannMagic.AetherFlow
                     int idx = solver.CellToIndex(c.x, c.z);
                     if (solver.Permeability[idx] <= 0.02f) continue;
 
-                    float radialFactor = Mathf.Lerp(1.0f, 0.55f, Mathf.Sqrt(distSq) / Mathf.Max(1f, Props.suppressRadius));
-                    totalDrained += solver.ConsumeDensityImmediate(idx, Props.drainPerCellStep * radialFactor);
+                    float radialFactor = Mathf.Lerp(1.0f, 0.55f, Mathf.Sqrt(distSq) / Mathf.Max(1f, effRadius));
+                    totalDrained += solver.ConsumeDensityImmediate(idx, effDrain * radialFactor);
                 }
             }
 
@@ -1200,19 +1312,257 @@ namespace TorannMagic.AetherFlow
             }
         }
 
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo g in base.CompGetGizmosExtra())
+                yield return g;
+
+            if (!UsesCrystalLoader)
+                yield break;
+
+            yield return new Command_Action
+            {
+                defaultLabel = "TM_AetherSuppressor_CrystalBtn".Translate(CompManaCrucible.GetFuelModeLabel(desiredCrystalMode)),
+                defaultDesc = "TM_AetherSuppressor_CrystalDesc".Translate(),
+                icon = AetherOverlayUI.OverlayIcon,
+                action = () =>
+                {
+                    var opts = new List<FloatMenuOption>();
+                    foreach (AetherCrucibleFuelMode m in Enum.GetValues(typeof(AetherCrucibleFuelMode)))
+                    {
+                        AetherCrucibleFuelMode local = m;
+                        GetCrystalModifiers(local, out float mult, out float rb);
+                        string extra = rb > 0f ? $" ({mult:F2}x, +{rb:F1}r)" : $" ({mult:F2}x)";
+                        opts.Add(new FloatMenuOption(CompManaCrucible.GetFuelModeLabel(local) + extra, () => SetDesiredCrystalMode(local)));
+                    }
+                    Find.WindowStack?.Add(new FloatMenu(opts));
+                }
+            };
+        }
+
+        private static readonly Dictionary<AetherCrucibleFuelMode, Material> CrystalOverlayMats = new Dictionary<AetherCrucibleFuelMode, Material>();
+        private static Material CrystalOverlayEmptyMat;
+        private static Material GetCrystalOverlayMat(bool loaded, AetherCrucibleFuelMode mode)
+        {
+            if (!loaded)
+            {
+                if (CrystalOverlayEmptyMat == null)
+                    CrystalOverlayEmptyMat = MaterialPool.MatFrom("Buildings/AetherFlow/AetherFieldSuppressor_Medieval_Crystal", ShaderDatabase.Transparent, new Color(0.28f, 0.30f, 0.34f, 0.90f));
+                return CrystalOverlayEmptyMat;
+            }
+            if (CrystalOverlayMats.TryGetValue(mode, out Material cached) && cached != null) return cached;
+            Color tint;
+            switch (mode)
+            {
+                case AetherCrucibleFuelMode.Void:     tint = new Color(0.76f, 0.36f, 1.00f, 0.96f); break;
+                case AetherCrucibleFuelMode.Necrotic: tint = new Color(0.26f, 0.95f, 0.56f, 0.96f); break;
+                case AetherCrucibleFuelMode.Wild:     tint = new Color(1.00f, 0.72f, 0.24f, 0.96f); break;
+                case AetherCrucibleFuelMode.Anima:    tint = new Color(0.84f, 1.00f, 0.90f, 0.96f); break;
+                default:                              tint = new Color(0.42f, 0.92f, 1.00f, 0.96f); break;
+            }
+            Material mat = MaterialPool.MatFrom("Buildings/AetherFlow/AetherFieldSuppressor_Medieval_Crystal", ShaderDatabase.Transparent, tint);
+            CrystalOverlayMats[mode] = mat;
+            return mat;
+        }
+
+        public override void PostDraw()
+        {
+            base.PostDraw();
+            if (!UsesCrystalLoader || parent == null || !parent.Spawned) return;
+            if (parent.def?.defName != "TM_AetherFieldSuppressor_Medieval") return;
+            bool loaded = LoadedCrystalCount > 0.01f;
+            Material mat = GetCrystalOverlayMat(loaded, loaded ? loadedCrystalMode : desiredCrystalMode);
+            if (mat == null) return;
+            Vector3 drawSize = parent.def.graphicData != null
+                ? new Vector3(parent.def.graphicData.drawSize.x, 1f, parent.def.graphicData.drawSize.y)
+                : new Vector3(1.18f, 1f, 1.18f);
+            Vector3 offset = parent.def.graphicData != null ? parent.def.graphicData.drawOffset : new Vector3(0f, 0f, 0.05f);
+            Vector3 pos = parent.DrawPos + offset;
+            pos.y = AltitudeLayer.Building.AltitudeFor() + 0.025f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, Quaternion.identity, drawSize), mat, 0);
+        }
+
         public override void PostDrawExtraSelectionOverlays()
         {
             base.PostDrawExtraSelectionOverlays();
             if (parent?.Map == null) return;
-            GenDraw.DrawRadiusRing(parent.Position, Props.suppressRadius, new Color(0.45f, 0.88f, 1.00f));
+            GenDraw.DrawRadiusRing(parent.Position, EffectiveRadius, new Color(0.45f, 0.88f, 1.00f));
             MapComponent_AetherFlow.For(parent.Map)?.DrawPipeConduitHighlights();
         }
 
         public override string CompInspectStringExtra()
         {
+            if (UsesCrystalLoader && LoadedCrystalCount <= 0.01f)
+                return "TM_AetherSuppressor_InspectNoCrystal".Translate(CompManaCrucible.GetFuelModeLabel(desiredCrystalMode));
             if (!IsActive)
                 return "TM_AetherSuppressor_InspectOffline".TranslateSimple();
+            if (UsesCrystalLoader)
+            {
+                GetCrystalModifiers(loadedCrystalMode, out float mult, out _);
+                int pct = Mathf.RoundToInt(Mathf.Lerp(0.25f, 1.0f, Mathf.Clamp01(LoadedCrystalCount / CrystalCapacity)) * mult * 100f);
+                return "TM_AetherSuppressor_InspectCrystalActive".Translate(
+                    CompManaCrucible.GetFuelModeLabel(loadedCrystalMode),
+                    Mathf.RoundToInt(LoadedCrystalCount),
+                    Mathf.RoundToInt(CrystalCapacity),
+                    pct,
+                    EffectiveRadius.ToString("F1"),
+                    lastHarvestedPerStep.ToString("F2"));
+            }
             return "TM_AetherSuppressor_InspectActive".Translate(Props.suppressRadius.ToString("F1"), lastHarvestedPerStep.ToString("F2"));
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref loadedCrystalMode, "TM_suppLoadedCrystal", AetherCrucibleFuelMode.Void);
+            Scribe_Values.Look(ref desiredCrystalMode, "TM_suppDesiredCrystal", AetherCrucibleFuelMode.Void);
+        }
+    }
+
+    public class CompProperties_AetherTrap : CompProperties
+    {
+        public float trapRadius = 7.9f;
+        public float windRetentionFactor = 0.85f;
+        public float pullStrengthPerStep = 0.08f;
+        public float targetDensityCap = 1.65f;
+
+        public CompProperties_AetherTrap()
+        {
+            compClass = typeof(CompAetherTrap);
+        }
+    }
+
+    public sealed class CompAetherTrap : ThingComp
+    {
+        private CompPowerTrader powerComp;
+        private CompRefuelable refuelComp;
+        private float lastPulledPerStep;
+        private float lastHeldDensityAvg;
+
+        public CompProperties_AetherTrap Props => (CompProperties_AetherTrap)props;
+        public float LastPulledPerStep => lastPulledPerStep;
+        public float LastHeldDensityAvg => lastHeldDensityAvg;
+
+        public bool IsPoweredAndEnabled =>
+            AetherFlowToggleUtility.IsEnabled
+            && parent != null
+            && parent.Spawned
+            && !parent.IsBrokenDown()
+            && FlickUtility.WantsToBeOn(parent)
+            && (powerComp == null || powerComp.PowerOn);
+
+        public bool IsActive =>
+            IsPoweredAndEnabled
+            && (refuelComp == null || refuelComp.HasFuel);
+
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            powerComp = parent.GetComp<CompPowerTrader>();
+            refuelComp = parent.GetComp<CompRefuelable>();
+        }
+
+        public void TickFluidStep(MapComponent_AetherFlow comp, ViscousAetherSolver solver)
+        {
+            lastPulledPerStep = 0f;
+            lastHeldDensityAvg = 0f;
+            if (!IsActive || solver == null || parent == null) return;
+
+            IntVec3 center = parent.Position;
+            float radius = Mathf.Max(1f, Props.trapRadius);
+            float outerRadius = radius + 2.0f;
+            int rOuter = Mathf.CeilToInt(outerRadius);
+            float rSq = radius * radius;
+            float outerSq = outerRadius * outerRadius;
+            float retention = Mathf.Clamp01(Props.windRetentionFactor);
+
+            float densitySum = 0f;
+            int interiorCount = 0;
+            float totalPulled = 0f;
+
+            // Pass 1: Dampen outward velocity inside the trap radius (reverse shield holding ambient mana in place)
+            //         and subtly pull rim cells inward toward the anchor core.
+            for (int dz = -rOuter; dz <= rOuter; dz++)
+            {
+                for (int dx = -rOuter; dx <= rOuter; dx++)
+                {
+                    float distSq = dx * dx + dz * dz;
+                    if (distSq > outerSq) continue;
+
+                    int cx = center.x + dx;
+                    int cz = center.z + dz;
+                    if (!solver.InBounds(cx, cz)) continue;
+                    int idx = solver.CellToIndex(cx, cz);
+                    if (solver.Permeability[idx] <= 0.02f) continue;
+
+                    float dist = Mathf.Sqrt(distSq);
+                    if (distSq <= rSq)
+                    {
+                        float vx = solver.ReadVelX[idx];
+                        float vz = solver.ReadVelZ[idx];
+                        // Stronger wind damping along the containment boundary so mana settles inside.
+                        float edgeWeight = Mathf.Lerp(0.55f, 1.0f, dist / radius);
+                        float damp = retention * edgeWeight;
+                        solver.AddVelocityImmediate(idx, -vx * damp, -vz * damp);
+
+                        densitySum += solver.ReadDensity[idx];
+                        interiorCount++;
+                    }
+                    else if (Props.pullStrengthPerStep > 0f && dist > 0.1f)
+                    {
+                        // Outer capture band: draw passing Aether slightly inward into the matching rim cell inside.
+                        float dirX = -dx / dist;
+                        float dirZ = -dz / dist;
+                        solver.AddVelocityImmediate(idx, dirX * 0.18f, dirZ * 0.18f);
+
+                        float outRho = solver.ReadDensity[idx];
+                        if (outRho <= 0.05f) continue;
+
+                        int inX = Mathf.RoundToInt(center.x + dx * ((radius - 1.0f) / dist));
+                        int inZ = Mathf.RoundToInt(center.z + dz * ((radius - 1.0f) / dist));
+                        if (!solver.InBounds(inX, inZ)) continue;
+                        int inIdx = solver.CellToIndex(inX, inZ);
+                        if (solver.Permeability[inIdx] <= 0.02f) continue;
+
+                        float inRho = solver.ReadDensity[inIdx];
+                        float room = Props.targetDensityCap - inRho;
+                        if (room <= 0.005f) continue;
+
+                        float pull = Mathf.Min(Props.pullStrengthPerStep, Mathf.Min(room, outRho * 0.35f));
+                        if (pull > 0.0001f)
+                        {
+                            float taken = solver.ConsumeDensityImmediate(idx, pull);
+                            if (taken > 0f)
+                            {
+                                solver.AddDensityImmediate(inIdx, taken);
+                                totalPulled += taken;
+                            }
+                        }
+                    }
+                }
+            }
+
+            lastPulledPerStep = totalPulled;
+            lastHeldDensityAvg = interiorCount > 0 ? densitySum / interiorCount : 0f;
+        }
+
+        public override void PostDrawExtraSelectionOverlays()
+        {
+            base.PostDrawExtraSelectionOverlays();
+            if (parent?.Map == null) return;
+            GenDraw.DrawRadiusRing(parent.Position, Props.trapRadius, new Color(0.32f, 0.90f, 0.96f));
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (!IsPoweredAndEnabled)
+                return "TM_AetherTrap_InspectOffline".TranslateSimple();
+            if (refuelComp != null && !refuelComp.HasFuel)
+                return "TM_AetherTrap_InspectNoFuel".TranslateSimple();
+            return "TM_AetherTrap_InspectActive".Translate(
+                Props.trapRadius.ToString("F1"),
+                Mathf.RoundToInt(lastHeldDensityAvg * 100f),
+                Mathf.RoundToInt(Props.windRetentionFactor * 100f));
         }
     }
 
@@ -1722,6 +2072,274 @@ namespace TorannMagic.AetherFlow
             if (bestMage != null)
             {
                 __result = bestMage;
+            }
+        }
+    }
+
+    // ==================== 6. Death Necrotic Miasma & Corrupted Mage Mana Burst ====================
+
+    public static class AetherDeathReleaseUtility
+    {
+        public struct PreDeathAetherSnapshot
+        {
+            public bool Valid;
+            public Map Map;
+            public IntVec3 Pos;
+            public bool IsMage;
+            public float StoredMana;
+            public Need_Mana ManaNeed;
+            public bool IsAnimal;
+            public float BodySize;
+            public bool IsUndead;
+            public int PawnThingId;
+        }
+
+        private static int lastProcessedPawnId = -1;
+        private static int lastProcessedTick = -999999;
+
+        public static bool ShouldEmitDeathNecrotic(Pawn pawn)
+        {
+            if (pawn == null || pawn.RaceProps == null) return false;
+            if (pawn.RaceProps.IsMechanoid) return false;
+            if (pawn is Golems.TMPawnGolem && pawn.def?.defName != "TM_Flesh_Golem"
+                && pawn.RaceProps.FleshType?.defName == "TM_StoneFlesh")
+                return false;
+            return true;
+        }
+
+        private static float SafeBodySize(Pawn pawn)
+        {
+            if (pawn == null) return 1f;
+            if (pawn.RaceProps?.lifeStageAges != null && pawn.RaceProps.lifeStageAges.Count > 0 && pawn.ageTracker != null)
+            {
+                try
+                {
+                    return Mathf.Max(0.1f, pawn.BodySize);
+                }
+                catch
+                {
+                }
+            }
+            float baseSize = pawn.RaceProps != null && pawn.RaceProps.baseBodySize > 0f ? pawn.RaceProps.baseBodySize : 1f;
+            return Mathf.Max(0.1f, baseSize);
+        }
+
+        public static PreDeathAetherSnapshot CapturePreDeathSnapshot(Pawn pawn)
+        {
+            if (!AetherFlowToggleUtility.IsEnabled || pawn == null || pawn.Dead || !ShouldEmitDeathNecrotic(pawn))
+                return default;
+
+            Map map = pawn.Map ?? pawn.MapHeld;
+            IntVec3 pos = pawn.Spawned ? pawn.Position : pawn.PositionHeld;
+            if (map == null || !pos.IsValid || !pos.InBounds(map))
+                return default;
+
+            var compMagic = pawn.GetCompAbilityUserMagic();
+            var manaNeed = compMagic?.Mana ?? pawn.needs?.TryGetNeed<Need_Mana>();
+            bool isMage = (compMagic != null && compMagic.IsMagicUser) || TM_Calc.IsMagicUser(pawn);
+            float storedMana = (manaNeed != null) ? Mathf.Max(0f, manaNeed.CurLevel) : 0f;
+
+            return new PreDeathAetherSnapshot
+            {
+                Valid = true,
+                Map = map,
+                Pos = pos,
+                IsMage = isMage,
+                StoredMana = storedMana,
+                ManaNeed = manaNeed,
+                IsAnimal = pawn.RaceProps.Animal,
+                BodySize = SafeBodySize(pawn),
+                IsUndead = TM_Calc.IsUndead(pawn),
+                PawnThingId = pawn.thingIDNumber
+            };
+        }
+
+        public static int ProcessPostDeathRelease(Pawn pawn, PreDeathAetherSnapshot snap)
+        {
+            if (!snap.Valid || !AetherFlowToggleUtility.IsEnabled || pawn == null || !pawn.Dead)
+                return 0;
+
+            int nowTick = Find.TickManager?.TicksGame ?? 0;
+            if (snap.PawnThingId != 0 && snap.PawnThingId == lastProcessedPawnId && nowTick == lastProcessedTick)
+                return 0;
+
+            lastProcessedPawnId = snap.PawnThingId;
+            lastProcessedTick = nowTick;
+
+            if (snap.IsMage)
+            {
+                if (snap.ManaNeed != null)
+                {
+                    snap.ManaNeed.CurLevel = 0f;
+                }
+                var manaNeed = pawn.needs?.TryGetNeed<Need_Mana>() ?? pawn.GetCompAbilityUserMagic()?.Mana;
+                if (manaNeed != null)
+                {
+                    manaNeed.CurLevel = 0f;
+                }
+            }
+
+            return EmitDeathNecroticBurst(
+                snap.Map,
+                snap.Pos,
+                snap.IsMage,
+                snap.StoredMana,
+                snap.IsAnimal,
+                snap.BodySize,
+                snap.IsUndead);
+        }
+
+        /// <summary>
+        /// Releases Necrotic Miasma upon living / undead death:
+        ///   - Animals: small necrotic puff scaled by BodySize.
+        ///   - Non-mage humanlikes: standard mortal necrotic release.
+        ///   - Mages: mortal necrotic release + ALL stored mana corrupted on death into a large Necrotic Miasma cloud!
+        ///   - Respects 0% Blocking Walls via permeable ray check.
+        /// </summary>
+        public static int EmitDeathNecroticBurst(
+            Map map,
+            IntVec3 center,
+            bool isMage,
+            float storedMana,
+            bool isAnimal,
+            float bodySize = 1.0f,
+            bool isUndead = false)
+        {
+            if (!AetherFlowToggleUtility.IsEnabled || map == null || !center.IsValid)
+                return 0;
+
+            var flow = MapComponent_AetherFlow.For(map);
+            var solver = flow?.Solver;
+            if (solver == null || !solver.InBounds(center.x, center.z))
+                return 0;
+
+            float peakDensity;
+            float peakNecro;
+            float radius;
+            float outwardVel;
+
+            if (isMage)
+            {
+                float clampedMana = Mathf.Clamp(storedMana, 0f, 2.5f);
+                float basePeakDensity = isUndead ? 0.09f : 0.18f;
+                float basePeakNecro = isUndead ? 0.30f : 0.50f;
+                peakDensity = basePeakDensity + clampedMana * 0.48f;
+                peakNecro = Mathf.Clamp(basePeakNecro + clampedMana * 0.42f, 0.30f, 0.96f);
+                radius = Mathf.Lerp(2.4f, 4.4f, Mathf.Clamp01(clampedMana / 1.5f));
+                outwardVel = Mathf.Lerp(0.15f, 0.34f, Mathf.Clamp01(clampedMana / 1.5f));
+            }
+            else if (isAnimal)
+            {
+                float bodyScale = Mathf.Clamp(Mathf.Sqrt(Mathf.Max(0.1f, bodySize)), 0.35f, 1.35f);
+                peakDensity = 0.08f * bodyScale;
+                peakNecro = 0.24f * bodyScale;
+                radius = 1.6f;
+                outwardVel = 0.08f;
+            }
+            else if (isUndead)
+            {
+                peakDensity = 0.09f;
+                peakNecro = 0.28f;
+                radius = 1.6f;
+                outwardVel = 0.08f;
+            }
+            else
+            {
+                peakDensity = 0.16f;
+                peakNecro = 0.48f;
+                radius = 2.3f;
+                outwardVel = 0.14f;
+            }
+
+            int rInt = Mathf.CeilToInt(radius);
+            int affectedCells = 0;
+
+            for (int dz = -rInt; dz <= rInt; dz++)
+            {
+                for (int dx = -rInt; dx <= rInt; dx++)
+                {
+                    IntVec3 c = new IntVec3(center.x + dx, 0, center.z + dz);
+                    if (!solver.InBounds(c.x, c.z)) continue;
+                    float dist = Mathf.Sqrt(dx * dx + dz * dz);
+                    if (dist > radius) continue;
+
+                    if (!HasPermeableDeathRay(solver, center, c))
+                        continue;
+
+                    int idx = solver.CellToIndex(c.x, c.z);
+                    float falloff = 1f - (dist / (radius + 0.50f));
+                    solver.AddDensityImmediate(idx, peakDensity * falloff);
+                    solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotNecrotic, peakNecro * falloff);
+                    if (dist > 0.35f)
+                    {
+                        solver.AddVelocityImmediate(
+                            idx,
+                            (dx / dist) * outwardVel * falloff,
+                            (dz / dist) * outwardVel * falloff);
+                    }
+                    affectedCells++;
+                }
+            }
+
+            if (isMage && storedMana >= 0.25f && AetherTacticalCombatUtility.CanEmitLiveMapVisuals(map))
+            {
+                FleckMaker.ThrowSmoke(center.ToVector3Shifted(), map, Mathf.Lerp(1.2f, 2.4f, Mathf.Clamp01(storedMana)));
+            }
+
+            return affectedCells;
+        }
+
+        private static bool HasPermeableDeathRay(ViscousAetherSolver solver, IntVec3 from, IntVec3 to)
+        {
+            if (from == to)
+            {
+                int selfIdx = solver.CellToIndex(from.x, from.z);
+                return solver.Permeability[selfIdx] > 0.02f || solver.DuctMask[selfIdx] != 0;
+            }
+
+            int x0 = from.x, z0 = from.z;
+            int x1 = to.x, z1 = to.z;
+            int dx = Mathf.Abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+            int dz = -Mathf.Abs(z1 - z0), sz = z0 < z1 ? 1 : -1;
+            int err = dx + dz;
+
+            while (true)
+            {
+                if (!solver.InBounds(x0, z0)) return false;
+                if (x0 != from.x || z0 != from.z)
+                {
+                    int idx = solver.CellToIndex(x0, z0);
+                    if (solver.Permeability[idx] <= 0.02f && solver.DuctMask[idx] == 0)
+                        return false;
+                }
+                if (x0 == x1 && z0 == z1) break;
+                int e2 = 2 * err;
+                if (e2 >= dz) { err += dz; x0 += sx; }
+                if (e2 <= dx) { err += dx; z0 += sz; }
+            }
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.Kill))]
+    public static class AetherDeath_PawnKill_Patch
+    {
+        [HarmonyPriority(Priority.Low)]
+        public static void Prefix(Pawn __instance, out AetherDeathReleaseUtility.PreDeathAetherSnapshot __state)
+        {
+            __state = AetherDeathReleaseUtility.CapturePreDeathSnapshot(__instance);
+        }
+
+        public static void Postfix(Pawn __instance, AetherDeathReleaseUtility.PreDeathAetherSnapshot __state)
+        {
+            if (!__state.Valid) return;
+            try
+            {
+                AetherDeathReleaseUtility.ProcessPostDeathRelease(__instance, __state);
+            }
+            catch (Exception ex)
+            {
+                Log.Warning($"[RWoM] AetherDeath_PawnKill_Patch skipped for {__instance}: {ex.Message}");
             }
         }
     }

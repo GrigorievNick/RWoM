@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritStartTitle>Yeni bir varoluş</TM_SpiritStartTitle>
+  <TM_SpiritStartRequirement>Bu senaryo eterik ruhlarla başlar ve RWoM beta sınıf ilerlemesini gerektirir. Başlamadan önce mod ayarlarından etkinleştirin. Bu senaryo ayarı otomatik olarak değiştirmez. Seçtiğiniz piyonlar kimliklerini ve kasıtlı olarak atanmış sınıflarını korur; tamamen eğitilmiş bir sınıf verilmez.</TM_SpiritStartRequirement>
+  <TM_SpiritStartReady>Beta sınıf ilerlemesi etkin. Devam edebilirsiniz.</TM_SpiritStartReady>
+  <TM_SpiritStartDisabled>Bu senaryoyu oynamak için RWoM ayarlarından beta sınıf ilerlemesini etkinleştirin.</TM_SpiritStartDisabled>
+  <TM_LoneSpiritStart>Ne bir bedeniniz ne de hazırlanmış bir kabınız var. Ruh yeteneklerinizi kullanın, enerjinizi koruyun ve canlılar ya da ölüler arasından bir konak bulun.</TM_LoneSpiritStart>
+  <TM_GraveyardSpiritsStart>Üç ruh uyandı. Yakında üç açık mezar ve açığa çıkmış cesetler yatıyor. Bir kap seçmek için Ruh Ele Geçirme yeteneğini kullanın. Ölü bir beden içindeyken canlanır ve ruhu ayrıldığında tekrar ölür.</TM_GraveyardSpiritsStart>
+</LanguageData>

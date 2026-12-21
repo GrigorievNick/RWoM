@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadSuperSoldierCloseQuarters>Yakın mesafe eğitimi</TM_ReadSuperSoldierCloseQuarters>
+  <TM_ReadSuperSoldierFieldAid>Saha tıbbı</TM_ReadSuperSoldierFieldAid>
+  <TM_SoldierMaintenance>Yıpranmış silahların bakımını yap ({0}/20) veya müttefik yaralarını ilaçla sar ({1}/10).</TM_SoldierMaintenance>
+  <TM_SoldierTraining>Seçili silahla farklı düşmanlara vur ({0}/10) veya müttefik yaralarını sar ({1}/20).</TM_SoldierTraining>
+  <TM_SoldierShifts>Sekiz savaş veya tedavi günü tamamla ({0}/8). Savaşçı seviyesi {1}/30.</TM_SoldierShifts>
+  <TM_SoldierSurgeon>Saha cerrahı (+%15 bakım kalitesi)</TM_SoldierSurgeon>
+  <TM_SoldierMarksman>Nişancı (seçili silahla +%7 isabet)</TM_SoldierMarksman>
+  <TM_SoldierChooseSchool>Kalıcı bir silah uzmanlığı seç</TM_SoldierChooseSchool>
+  <TM_SoldierAdvance>Eğitim dönüm noktasını al</TM_SoldierAdvance>
+  <TM_SoldierService>Yıpranmış bir silahın bakımını yap</TM_SoldierService>
+  <TM_SoldierNeedsMedicine>Taze, tedavi edilebilir bir yara ve kişisel envanterde ilaç gerekir.</TM_SoldierNeedsMedicine>
+</LanguageData>

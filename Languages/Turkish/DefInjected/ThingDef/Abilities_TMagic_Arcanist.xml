@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Buff_Shadow.label>Gölge</Buff_Shadow.label>
+  <Projectile_MagicMissile.label>Büyülü mermi</Projectile_MagicMissile.label>
+  <Projectile_Teleport.label>Işınlanma</Projectile_Teleport.label>
+  <Projectile_Blink.label>Göz kırpma</Projectile_Blink.label>
+  <Projectile_Summon.label>Çağırma</Projectile_Summon.label>
+  <TM_SummonedPawn.label>uçan nesne</TM_SummonedPawn.label>
+  <MovingObject.label>hareketli nesne</MovingObject.label>
+  <Projectile_FoldReality.label>gerçekliği katla</Projectile_FoldReality.label>
+</LanguageData>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_SummonMinion.label>hizmetkâr çağırma</Projectile_SummonMinion.label>
+  <Projectile_SummonPylon.label>savunma pilonu çağırma</Projectile_SummonPylon.label>
+  <Projectile_SummonExplosive.label>patlayıcı tuzak çağırma</Projectile_SummonExplosive.label>
+  <Projectile_SummonElemental.label>elemental çağırma</Projectile_SummonElemental.label>
+  <Projectile_SummonPoppi.label>Poppi çağırma</Projectile_SummonPoppi.label>
+</LanguageData>

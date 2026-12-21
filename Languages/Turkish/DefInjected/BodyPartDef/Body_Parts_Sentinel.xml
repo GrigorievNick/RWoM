@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Sentinel_Body.label>gövde</Sentinel_Body.label>
+  <Sentinel_Head.label>baş</Sentinel_Head.label>
+  <Sentinel_Skull.label>kafatası</Sentinel_Skull.label>
+  <Sentinel_Brain.label>beyin</Sentinel_Brain.label>
+  <Sentinel_LeftArm.label>sol kol</Sentinel_LeftArm.label>
+  <Sentinel_RightArm.label>sağ kol</Sentinel_RightArm.label>
+  <Sentinel_LeftEye.label>sol göz</Sentinel_LeftEye.label>
+  <Sentinel_RightEye.label>sağ göz</Sentinel_RightEye.label>
+  <Sentinel_LeftEar.label>sol kulak</Sentinel_LeftEar.label>
+  <Sentinel_RightEar.label>sağ kulak</Sentinel_RightEar.label>
+  <Sentinel_Jaw.label>çene</Sentinel_Jaw.label>
+  <Sentinel_Neck.label>boyun</Sentinel_Neck.label>
+  <Sentinel_Spine.label>omurga</Sentinel_Spine.label>
+  <Sentinel_Abdomen.label>karın</Sentinel_Abdomen.label>
+  <Sentinel_Chest.label>göğüs</Sentinel_Chest.label>
+  <Sentinel_Base.label>nöbetçi bacakları</Sentinel_Base.label>
+</LanguageData>

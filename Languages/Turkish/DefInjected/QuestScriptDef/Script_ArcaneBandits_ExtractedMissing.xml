@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>Görev süresi doldu: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>Arkana haydutları [asker_faction_name] fraksiyonunun eserlerini başarıyla çaldı. [asker_label] sizden memnun değil.</TM_OpportunitySite_ArcaneBandits.root.nodes.WorldObjectTimeout.node.nodes.Letter.text.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>Ödül teslim edildi</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterLabel.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>Arkana haydutlarını yendiniz!
+
+[asker_faction_name] tarafından gönderilen ödeme şimdiden teslim edildi.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteAllEnemiesDefeated.node.customLetterText.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>Görev başarısız: [resolvedQuestName]</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.label.value.slateRef>
+  <TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>Başarısız saldırınızın ardından arkana haydutları derhâl karşı saldırıya geçip birkaç eseri çaldı. [asker_label] sizden hayal kırıklığına uğradı.</TM_OpportunitySite_ArcaneBandits.root.nodes.siteDestroyed.node.nodes.Letter.text.value.slateRef>
+</LanguageData>

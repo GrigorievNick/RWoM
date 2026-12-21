@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <DoBillsGemcutting.label>değerli taş kesme tezgâhında çalışma</DoBillsGemcutting.label>
+  <DoBillsGemcutting.verb>oluşturma</DoBillsGemcutting.verb>
+  <DoBillsGemcutting.gerund>değerli taş kesiyor</DoBillsGemcutting.gerund>
+  <DoBillsPrintingPress.label>yazı masasında çalışma</DoBillsPrintingPress.label>
+  <DoBillsPrintingPress.verb>oluşturma</DoBillsPrintingPress.verb>
+  <DoBillsPrintingPress.gerund>basım yapıyor</DoBillsPrintingPress.gerund>
+  <DoEntertain.label>kolonisti eğlendirme</DoEntertain.label>
+  <DoEntertain.verb>eğlendirmek</DoEntertain.verb>
+  <DoEntertain.gerund>eğlendiriyor</DoEntertain.gerund>
+  <DoCommanderMotivate.label>piyonu motive ediyor</DoCommanderMotivate.label>
+  <DoCommanderMotivate.verb>motivasyon</DoCommanderMotivate.verb>
+  <DoCommanderMotivate.gerund>motive ediyor</DoCommanderMotivate.gerund>
+  <ChargeStructure.label>büyülü nesneyi şarj etme</ChargeStructure.label>
+  <ChargeStructure.verb>büyülü nesneyi şarj etmek</ChargeStructure.verb>
+  <ChargeStructure.gerund>büyülü nesneyi şarj ediyor</ChargeStructure.gerund>
+  <DoBillsArcaneForge.label>büyüyle çalışma</DoBillsArcaneForge.label>
+  <DoBillsArcaneForge.verb>büyüyle çalışmak</DoBillsArcaneForge.verb>
+  <DoBillsArcaneForge.gerund>büyüyle çalışıyor</DoBillsArcaneForge.gerund>
+  <DoBillsGolemBuilding.label>golem üzerinde çalışma</DoBillsGolemBuilding.label>
+  <DoBillsGolemBuilding.verb>golem çalışması</DoBillsGolemBuilding.verb>
+  <DoBillsGolemBuilding.gerund>golemler üzerinde çalışıyor</DoBillsGolemBuilding.gerund>
+</LanguageData>

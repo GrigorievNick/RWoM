@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Scroll_Aspect_AzulaBlueFlame.label>görünüm parşömeni: Azula’nın Mavi Alevi</TM_Scroll_Aspect_AzulaBlueFlame.label>
+  <TM_Scroll_Aspect_AzulaBlueFlame.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Azula’nın Mavi Alevi» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_AzulaBlueFlame.description>
+  <TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_AzulaBlueFlame.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_NecroGhostfire.label>görünüm parşömeni: Hayalet Nekro-ateş</TM_Scroll_Aspect_NecroGhostfire.label>
+  <TM_Scroll_Aspect_NecroGhostfire.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Hayalet Nekro-ateş» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_NecroGhostfire.description>
+  <TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_NecroGhostfire.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_CrimsonLightning.label>görünüm parşömeni: Kanlı Yıldırım</TM_Scroll_Aspect_CrimsonLightning.label>
+  <TM_Scroll_Aspect_CrimsonLightning.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Kanlı Yıldırım» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_CrimsonLightning.description>
+  <TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_CrimsonLightning.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_GoldenFrost.label>görünüm parşömeni: Altın Buz</TM_Scroll_Aspect_GoldenFrost.label>
+  <TM_Scroll_Aspect_GoldenFrost.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Altın Buz» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_GoldenFrost.description>
+  <TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_GoldenFrost.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_StarlightArcane.label>görünüm parşömeni: Yıldız Arkana</TM_Scroll_Aspect_StarlightArcane.label>
+  <TM_Scroll_Aspect_StarlightArcane.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Yıldız Arkana» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_StarlightArcane.description>
+  <TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_StarlightArcane.comps.CompUsable.useLabel>
+  <TM_Scroll_Aspect_EmeraldStorm.label>görünüm parşömeni: Zümrüt Fırtına</TM_Scroll_Aspect_EmeraldStorm.label>
+  <TM_Scroll_Aspect_EmeraldStorm.description>Nadir kromatik rezonans parşömeni. Okumak, büyücünün Büyü Kitabında «Zümrüt Fırtına» görsel görünümünü kalıcı olarak açar ve efekt paletini dilediğiniz zaman değiştirmenizi sağlar.</TM_Scroll_Aspect_EmeraldStorm.description>
+  <TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>Oku: {0_label}</TM_Scroll_Aspect_EmeraldStorm.comps.CompUsable.useLabel>
+</LanguageData>

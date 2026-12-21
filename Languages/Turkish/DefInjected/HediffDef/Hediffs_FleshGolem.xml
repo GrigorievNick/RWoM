@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BullChargeHD.label>hücum</TM_BullChargeHD.label>
+  <TM_BullChargeHD.description>Savaşa atılıyor.</TM_BullChargeHD.description>
+  <TM_BullChargeHD.stages.0.label />
+  <TM_FrailtyCurseHD.label>Lanetli</TM_FrailtyCurseHD.label>
+  <TM_FrailtyCurseHD.description>Kem gözün bakışı bu laneti düşürdü.</TM_FrailtyCurseHD.description>
+  <TM_FrailtyCurseHD.stages.0.label>zayıf</TM_FrailtyCurseHD.stages.0.label>
+  <TM_FrailtyCurseHD.stages.1.label>sakatlanmış</TM_FrailtyCurseHD.stages.1.label>
+  <TM_FleshGolem_SkullPlateHD.label>kafatası plakası</TM_FleshGolem_SkullPlateHD.label>
+  <TM_FleshGolem_SkullPlateHD.description>Kafatası üzerindeki zırhı iyileştirir.</TM_FleshGolem_SkullPlateHD.description>
+  <TM_FleshGolem_SkullPlateHD.stages.0.label />
+  <TM_FleshGolem_ShoulderPlatesHD.label>omuz plakaları</TM_FleshGolem_ShoulderPlatesHD.label>
+  <TM_FleshGolem_ShoulderPlatesHD.description>Omuz çevresindeki zırhı iyileştirir.</TM_FleshGolem_ShoulderPlatesHD.description>
+  <TM_FleshGolem_ShoulderPlatesHD.stages.0.label />
+  <TM_FleshGolem_ChestCageHD.label>göğüs kafesi</TM_FleshGolem_ChestCageHD.label>
+  <TM_FleshGolem_ChestCageHD.description>Göğüs ve gövdeye gelen saldırıları saptırır; en iyi daha büyük silahlara karşı işe yarar.</TM_FleshGolem_ChestCageHD.description>
+  <TM_FleshGolem_ChestCageHD.stages.0.label />
+  <TM_FleshGolem_SpineGuardHD.label>omurga koruması</TM_FleshGolem_SpineGuardHD.label>
+  <TM_FleshGolem_SpineGuardHD.description>Sırta gelen saldırıları saptırır.</TM_FleshGolem_SpineGuardHD.description>
+  <TM_FleshGolem_SpineGuardHD.stages.0.label />
+  <TM_FleshGolem_LegPlatesHD.label>bacak plakaları</TM_FleshGolem_LegPlatesHD.label>
+  <TM_FleshGolem_LegPlatesHD.description>Bacak çevresindeki zırhı iyileştirir.</TM_FleshGolem_LegPlatesHD.description>
+  <TM_FleshGolem_LegPlatesHD.stages.0.label />
+  <TM_FleshGolem_BracerGuardHD.label>kolçak koruması</TM_FleshGolem_BracerGuardHD.label>
+  <TM_FleshGolem_BracerGuardHD.description>saldırıları engelleme olanağı</TM_FleshGolem_BracerGuardHD.description>
+  <TM_FleshGolem_BracerGuardHD.stages.0.label />
+  <TM_FleshGolem_HasteHD.label>çabukluk</TM_FleshGolem_HasteHD.label>
+  <TM_FleshGolem_HasteHD.description>Kanatlar harekete çeviklik katar.</TM_FleshGolem_HasteHD.description>
+  <TM_FleshGolem_HasteHD.stages.0.label />
+  <TM_FleshGolem_EyesT1HD.label>dörtlü görüş</TM_FleshGolem_EyesT1HD.label>
+  <TM_FleshGolem_EyesT1HD.description>Görüş dört göz yardımıyla geliştirilir.</TM_FleshGolem_EyesT1HD.description>
+  <TM_FleshGolem_EyesT1HD.stages.0.label />
+</LanguageData>

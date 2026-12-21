@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_InstallRunicMageArm.label>rünlü büyücü kolu tak</TM_InstallRunicMageArm.label>
+  <TM_InstallRunicMageArm.description>Rünlü büyücü kolunu cerrahi olarak tak.</TM_InstallRunicMageArm.description>
+  <TM_InstallRunicMageArm.jobString>Rünlü büyücü kolu takıyor.</TM_InstallRunicMageArm.jobString>
+  <TM_InstallAetherMageArm.label>eter büyücü kolu tak</TM_InstallAetherMageArm.label>
+  <TM_InstallAetherMageArm.description>Eter büyücü kolunu cerrahi olarak tak.</TM_InstallAetherMageArm.description>
+  <TM_InstallAetherMageArm.jobString>Eter büyücü kolu takıyor.</TM_InstallAetherMageArm.jobString>
+  <TM_InstallSovereignMageArm.label>egemen arkalleum kolu tak</TM_InstallSovereignMageArm.label>
+  <TM_InstallSovereignMageArm.description>Egemen arkalleum kolunu cerrahi olarak tak.</TM_InstallSovereignMageArm.description>
+  <TM_InstallSovereignMageArm.jobString>Egemen arkalleum kolu takıyor.</TM_InstallSovereignMageArm.jobString>
+  <TM_InstallRunicStriderLeg.label>rünlü gezgin bacağı tak</TM_InstallRunicStriderLeg.label>
+  <TM_InstallRunicStriderLeg.description>Rünlü gezgin bacağını cerrahi olarak tak.</TM_InstallRunicStriderLeg.description>
+  <TM_InstallRunicStriderLeg.jobString>Rünlü gezgin bacağı takıyor.</TM_InstallRunicStriderLeg.jobString>
+  <TM_InstallAetherStriderLeg.label>eter gezgin bacağı tak</TM_InstallAetherStriderLeg.label>
+  <TM_InstallAetherStriderLeg.description>Eter gezgin bacağını cerrahi olarak tak.</TM_InstallAetherStriderLeg.description>
+  <TM_InstallAetherStriderLeg.jobString>Eter gezgin bacağı takıyor.</TM_InstallAetherStriderLeg.jobString>
+  <TM_InstallSovereignStriderLeg.label>egemen gezgin bacağı tak</TM_InstallSovereignStriderLeg.label>
+  <TM_InstallSovereignStriderLeg.description>Egemen gezgin bacağını cerrahi olarak tak.</TM_InstallSovereignStriderLeg.description>
+  <TM_InstallSovereignStriderLeg.jobString>Egemen gezgin bacağı takıyor.</TM_InstallSovereignStriderLeg.jobString>
+  <TM_InstallArcaneOculus.label>kâhin gözü tak</TM_InstallArcaneOculus.label>
+  <TM_InstallArcaneOculus.description>Kâhin gözünü cerrahi olarak tak.</TM_InstallArcaneOculus.description>
+  <TM_InstallArcaneOculus.jobString>Kâhin gözü takıyor.</TM_InstallArcaneOculus.jobString>
+  <TM_InstallSovereignOculus.label>egemen kâhin gözü tak</TM_InstallSovereignOculus.label>
+  <TM_InstallSovereignOculus.description>Egemen kâhin gözünü cerrahi olarak tak.</TM_InstallSovereignOculus.description>
+  <TM_InstallSovereignOculus.jobString>Egemen kâhin gözü takıyor.</TM_InstallSovereignOculus.jobString>
+  <TM_InstallRunicSpine.label>rünlü omurga tak</TM_InstallRunicSpine.label>
+  <TM_InstallRunicSpine.description>Rünlü omurgayı cerrahi olarak tak.</TM_InstallRunicSpine.description>
+  <TM_InstallRunicSpine.jobString>Rünlü omurga takıyor.</TM_InstallRunicSpine.jobString>
+  <TM_InstallSovereignSpine.label>egemen ley omurgası tak</TM_InstallSovereignSpine.label>
+  <TM_InstallSovereignSpine.description>Egemen ley omurgasını cerrahi olarak tak.</TM_InstallSovereignSpine.description>
+  <TM_InstallSovereignSpine.jobString>Egemen ley omurgası takıyor.</TM_InstallSovereignSpine.jobString>
+  <TM_InstallRunicHeart.label>rünlü mana kalbi tak</TM_InstallRunicHeart.label>
+  <TM_InstallRunicHeart.description>Rünlü mana kalbini cerrahi olarak tak.</TM_InstallRunicHeart.description>
+  <TM_InstallRunicHeart.jobString>Rünlü mana kalbi takıyor.</TM_InstallRunicHeart.jobString>
+  <TM_InstallLeylineHeart.label>ley hattı mana kalbi tak</TM_InstallLeylineHeart.label>
+  <TM_InstallLeylineHeart.description>Ley hattı mana kalbini cerrahi olarak tak.</TM_InstallLeylineHeart.description>
+  <TM_InstallLeylineHeart.jobString>Ley hattı mana kalbi takıyor.</TM_InstallLeylineHeart.jobString>
+  <TM_InstallAetherLung.label>eter akciğeri tak</TM_InstallAetherLung.label>
+  <TM_InstallAetherLung.description>Eter akciğerini cerrahi olarak tak.</TM_InstallAetherLung.description>
+  <TM_InstallAetherLung.jobString>Eter akciğeri takıyor.</TM_InstallAetherLung.jobString>
+  <TM_InstallAlchemicalLiver.label>simyasal karaciğer tak</TM_InstallAlchemicalLiver.label>
+  <TM_InstallAlchemicalLiver.description>Simyasal karaciğeri cerrahi olarak tak.</TM_InstallAlchemicalLiver.description>
+  <TM_InstallAlchemicalLiver.jobString>Simyasal karaciğer takıyor.</TM_InstallAlchemicalLiver.jobString>
+  <TM_InstallPurifierKidney.label>arındırıcı böbrek tak</TM_InstallPurifierKidney.label>
+  <TM_InstallPurifierKidney.description>Arındırıcı böbreği cerrahi olarak tak.</TM_InstallPurifierKidney.description>
+  <TM_InstallPurifierKidney.jobString>Arındırıcı böbrek takıyor.</TM_InstallPurifierKidney.jobString>
+  <TM_UpgradeRuneCarvedPart.label>rün işlemesini güçlendir</TM_UpgradeRuneCarvedPart.label>
+  <TM_UpgradeRuneCarvedPart.description>Halihazırda kazınmış bir rünü veya rün dövmesini daha deneyimli bir Golemcinin mevcut Rün Oymacılığı güç seviyesine derinleştirip yeniden ayarla. Yalnızca %40 Majisit gerektirir ve başarısızlık halinde mevcut rünü korur.</TM_UpgradeRuneCarvedPart.description>
+  <TM_UpgradeRuneCarvedPart.jobString>Rün işlemesini güçlendiriyor.</TM_UpgradeRuneCarvedPart.jobString>
+</LanguageData>

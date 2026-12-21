@@ -56,6 +56,7 @@ namespace TorannMagic
 
             if (parent.def != null && HasMightScrollCapability(user))
             {
+                TMDefs.TM_CustomClass activeCustomClass = ClassProgression.CustomClassProgression.ResolveSkillCustomClass(user, comp, parent.def);
                 List<TraitDef> restrictedTraits = null;
                 if (this.parent.def.HasModExtension<DefModExtension_LearnAbilityRequiredTraits>())
                 {
@@ -64,7 +65,7 @@ namespace TorannMagic
                     restrictedTraits = this.parent.def.GetModExtension<DefModExtension_LearnAbilityRequiredTraits>().traits;
                 }
                 bool hasRequiredTrait = true;
-                if(comp.customClass != null && !comp.customClass.canLearnKnacks)
+                if(activeCustomClass != null && !activeCustomClass.canLearnKnacks)
                 {
                     hasRequiredTrait = false;
                 }
@@ -80,12 +81,12 @@ namespace TorannMagic
                         }
                     }
                 }
-                if (comp.customClass != null)
+                if (activeCustomClass != null)
                 {
                     bool itemUsed = false;
                     for (int i = 0; i < comp.MightData.AllMightPowers.Count; i++)
                     {
-                        TMAbilityDef ad = (TMAbilityDef)comp.MightData.AllMightPowers[i].abilityDef;                        
+                        if (!(comp.MightData.AllMightPowers[i]?.abilityDef is TMAbilityDef ad)) continue;
                         if (ad.learnItem == parent.def)
                         {                            
                             if (!TM_Data.RestrictedAbilities.Contains(parent.def) && !comp.MightData.AllMightPowers[i].learned && hasRequiredTrait)
@@ -97,7 +98,7 @@ namespace TorannMagic
                             }
                             else if((TM_Data.RestrictedAbilities.Contains(parent.def) || hasRequiredTrait) && !comp.MightData.AllMightPowers[i].learned)
                             {
-                                if(comp.customClass.learnableSkills.Contains(parent.def))
+                                if(activeCustomClass.learnableSkills != null && activeCustomClass.learnableSkills.Contains(parent.def))
                                 {
                                     itemUsed = true;
                                     comp.MightData.AllMightPowers[i].learned = true;

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_DarkCoven.label>karanlık meclis</TM_DarkCoven.label>
+  <TM_DarkCoven.pawnSingular>meclis büyücüsü</TM_DarkCoven.pawnSingular>
+  <TM_DarkCoven.pawnsPlural>meclis büyücüleri</TM_DarkCoven.pawnsPlural>
+  <TM_DarkCoven.leaderTitle>başbüyücü</TM_DarkCoven.leaderTitle>
+  <TM_DarkCoven.description>Ateş büyücüleri, ölü dirilticiler ve kara büyücülerden oluşan gizemli bir çember. Meclis, yasak kütüphaneler ve laboratuvarlar üzerinde hak iddia eder. Düşmanlığı diplomasiyle aşılabilir; barışan koloniler reaktifler, büyülü ekipmanlar ve büyücülük malzemeleri için ticaret yapabilir.</TM_DarkCoven.description>
+  <TM_WarriorOrder.label>savaşçı tarikatı</TM_WarriorOrder.label>
+  <TM_WarriorOrder.pawnSingular>tarikat savaşçısı</TM_WarriorOrder.pawnSingular>
+  <TM_WarriorOrder.pawnsPlural>tarikat savaşçıları</TM_WarriorOrder.pawnsPlural>
+  <TM_WarriorOrder.leaderTitle>mareşal</TM_WarriorOrder.leaderTitle>
+  <TM_WarriorOrder.description>Disiplinli gladyatörler, kılıç dansçıları ve komutanlardan oluşan tarafsız bir tarikat. Yerleşimleri savaşçıları eğitir ve seferlere erzak sağlar. Tarikat; silah, zırh, savaş el kitapları ve saha malzemeleri ticareti yapar.</TM_WarriorOrder.description>
+  <TM_AssassinGuild.label>suikastçı loncası</TM_AssassinGuild.label>
+  <TM_AssassinGuild.pawnSingular>lonca ajanı</TM_AssassinGuild.pawnSingular>
+  <TM_AssassinGuild.pawnsPlural>lonca ajanları</TM_AssassinGuild.pawnsPlural>
+  <TM_AssassinGuild.leaderTitle>lonca ustası</TM_AssassinGuild.leaderTitle>
+  <TM_AssassinGuild.description>Nişancıları, gizemcileri ve gölge savaşçı-büyücüleriyle kampları, depoları ve gizli yolları koruyan gizli bir lonca. Başlangıçta düşmandır ancak diplomatik uzlaşmayı kabul eder ve hassas silahlar, hafif ekipmanlar, ilaçlar ve seçilmiş arkana malzemeleri ticareti yapar.</TM_AssassinGuild.description>
+</LanguageData>

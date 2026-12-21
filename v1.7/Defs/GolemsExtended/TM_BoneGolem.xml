@@ -1,0 +1,553 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bone golem: a dull chore golem in a humanlike carcass. Code: Golems/Extended/BoneGolem.cs -->
+<Defs>
+
+  <!-- ================= Research ================= -->
+
+  <ResearchProjectDef>
+    <defName>TM_BoneGolemRD</defName>
+    <label>bone golem</label>
+    <description>Golem theory applied to the dead: a magicyte core is set inside an existing carcass and the bones are bound to move. The result is a slow, dull servant for simple chores. Enables the bone golem at the art bench.</description>
+    <tab>TMagic</tab>
+    <baseCost>800</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <researchViewX>3.0</researchViewX>
+    <researchViewY>5.0</researchViewY>
+    <prerequisites>
+      <li>TM_GolemCraftRD</li>
+    </prerequisites>
+  </ResearchProjectDef>
+
+  <!-- ================= Race ================= -->
+
+  <ThingDef ParentName="TM_Golem_Base">
+    <defName>TM_BoneGolem</defName>
+    <label>bone golem</label>
+    <description>A humanlike carcass held together by a magicyte core in its ribcage. It shuffles through simple chores: cooking and butchering, cleaning, hauling and tending animals (it cannot tame). With a pickaxe, axe or shovel fitted it also mines, cuts plants or grows. It is slow and dull-witted, and an eyesore: anything near it looks worse for it.</description>
+    <soundImpactDefault>BulletImpact_Ground</soundImpactDefault>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <MoveSpeed>3.4</MoveSpeed>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.25</ArmorRating_Sharp>
+      <ArmorRating_Heat>0.1</ArmorRating_Heat>
+      <PsychicSensitivity>0.5</PsychicSensitivity>
+      <MeatAmount>0</MeatAmount>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <tools>
+      <li>
+        <label>bony fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5.0</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>TM_Wood_Manipulator</linkedBodyPartsGroup>
+        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+      </li>
+    </tools>
+    <race>
+      <thinkTreeMain>TM_GolemMain</thinkTreeMain>
+      <thinkTreeConstant>TM_GolemConstant</thinkTreeConstant>
+      <makesFootprints>true</makesFootprints>
+      <body>TM_WoodGolem</body>
+      <baseBodySize>1</baseBodySize>
+      <baseHealthScale>0.8</baseHealthScale>
+      <foodType>None</foodType>
+      <bloodDef>Filth_RubbleRock</bloodDef>
+      <intelligence>ToolUser</intelligence>
+      <fleshType>TM_Golem_Flesh</fleshType>
+      <useMeatFrom>Human</useMeatFrom>
+      <trainability>None</trainability>
+      <lifeStageAges>
+        <li>
+          <def>TM_BoneGolemLS</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Centipede_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Centipede_Death</soundDeath>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_Punch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_Punch_HitBuilding_Generic</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_Punch_Miss</soundMeleeMiss>
+      <soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge>
+    </race>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_Golem" />
+      <li Class="TorannMagic.Golems.Extended.CompProperties_BoneGolem">
+        <cellBeauty>-15</cellBeauty>
+        <skullUpgrade>TM_Bone_Skull</skullUpgrade>
+        <skillPerLevel>2</skillPerLevel>
+        <skillCaps>
+          <Cooking>4</Cooking>
+        </skillCaps>
+        <skills>
+          <li>Cooking</li>
+          <li>Plants</li>
+          <li>Animals</li>
+          <li>Mining</li>
+        </skills>
+      </li>
+    </comps>
+    <butcherProducts>
+      <RawMagicyte>20</RawMagicyte>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="TM_GolemKind_Base">
+    <defName>TM_BoneGolemK</defName>
+    <race>TM_BoneGolem</race>
+    <label>bone golem</label>
+    <combatPower>40</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Golems/Bone/BoneGolem</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+          <shadowData>
+            <volume>(0.3, 0.3, 0.1)</volume>
+            <offset>(0,0,-0.25)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <LifeStageDef>
+    <defName>TM_BoneGolemLS</defName>
+    <label>bone golem</label>
+    <voxPitch>0.8</voxPitch>
+    <bodySizeFactor>1.0</bodySizeFactor>
+    <healthScaleFactor>1</healthScaleFactor>
+    <marketValueFactor>1</marketValueFactor>
+  </LifeStageDef>
+
+  <!-- ================= Workstation (dormant bone golem) ================= -->
+
+  <ThingDef ParentName="TM_GolemBuildingBase">
+    <defName>TM_BoneGolem_Workstation</defName>
+    <label>dormant bone golem</label>
+    <description>A carcass slumped over a heap of bones, a magicyte core glowing faintly in its ribcage. When activated it rises as a bone golem: a slow, dull servant that cooks and butchers, cleans, hauls and tends animals (no taming). Its skills start at 0; carving its skull raises them to 6 (cooking to 4). Fit one tool to add a job: pickaxe (mining), axe (plant cutting) or shovel (growing).
+
+While dormant, the golem may be modified or upgraded. It recharges energy slowly on its own; its energy core cannot be upgraded. This golem takes up to 4 seconds to activate.</description>
+    <castEdgeShadows>true</castEdgeShadows>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <graphicData>
+      <texPath>Golems/Bone/BoneGolem_Workstation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <uiIconPath>Golems/Bone/BoneGolem_Workstation</uiIconPath>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>true</rotatable>
+    <!-- Built from a humanlike corpse via TM_Make_BoneGolem bill, not recipeMaker. -->
+    <recipeMaker IsNull="true" />
+    <statBases>
+      <MaxHitPoints>160</MaxHitPoints>
+      <Mass>45</Mass>
+      <Beauty>-20</Beauty>
+      <WorkToMake>2500</WorkToMake>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <comps>
+      <li Class="TorannMagic.Golems.CompProperties_GolemEnergyHandler">
+        <storedEnergyMax>400</storedEnergyMax>
+        <storedEnergyMaxUpgradeIncrease>0</storedEnergyMaxUpgradeIncrease>
+        <storedEnergyMaxUpgrades>0</storedEnergyMaxUpgrades>
+        <conversionEfficiency>0.25</conversionEfficiency>
+        <conversionEfficiencyUpgradeIncrease>0</conversionEfficiencyUpgradeIncrease>
+        <conversionEfficiencyMaxUpgrades>0</conversionEfficiencyMaxUpgrades>
+        <selfChargePerHour>25</selfChargePerHour>
+        <selfChargeUpgradeFactor>0</selfChargeUpgradeFactor>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <transmitsPower>false</transmitsPower>
+        <energyColor>(0.35, 0.5, 1.0)</energyColor>
+        <energyBarOffsetX>0</energyBarOffsetX>
+        <energyBarOffsetY>.1</energyBarOffsetY>
+      </li>
+      <li Class="CompProperties_Flickable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="TM_UnfinishedGolemBase">
+    <defName>TM_UnfinishedBoneGolemUpgrade</defName>
+    <label>unfinished bone golem part</label>
+    <description>An unfinished bone golem part.</description>
+    <statBases>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Item/Unfinished/UnfinishedSculpture</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(.5,.5)</drawSize>
+    </graphicData>
+    <stuffCategories Inherit="false" />
+  </ThingDef>
+
+  <!-- Built from a humanlike corpse, so it is a bill rather than a recipeMaker cost list. -->
+  <RecipeDef>
+    <defName>TM_Make_BoneGolem</defName>
+    <label>make dormant bone golem</label>
+    <description>Set a magicyte core inside a humanlike carcass and bind its bones into a dormant bone golem. Any humanlike corpse will do, fresh, rotten or dried; cloth wrappings bind the bones.</description>
+    <jobString>binding bone golem</jobString>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <workSkillLearnFactor>0.6</workSkillLearnFactor>
+    <effectWorking>Sculpt</effectWorking>
+    <soundWorking>Recipe_Sculpt</soundWorking>
+    <workAmount>2500</workAmount>
+    <researchPrerequisite>TM_BoneGolemRD</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <recipeUsers>
+      <li>TableSculpting</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>100</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Cloth</li>
+          </thingDefs>
+        </filter>
+        <count>25</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesHumanlike</li>
+      </categories>
+      <thingDefs>
+        <li>RawMagicyte</li>
+        <li>Cloth</li>
+      </thingDefs>
+      <specialFiltersToAllow>
+        <li>AllowRotten</li>
+      </specialFiltersToAllow>
+    </fixedIngredientFilter>
+    <products>
+      <TM_BoneGolem_Workstation>1</TM_BoneGolem_Workstation>
+    </products>
+  </RecipeDef>
+
+  <!-- ================= Golem def ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemDef>
+    <defName>TM_Golem_Bone</defName>
+    <golemDef>TM_BoneGolem</golemDef>
+    <golemKindDef>TM_BoneGolemK</golemKindDef>
+    <golemWorkstationDef>TM_BoneGolem_Workstation</golemWorkstationDef>
+    <activationTicks>240</activationTicks>
+    <processorEvaluationTicks>300</processorEvaluationTicks>
+    <needs>
+      <li>TM_GolemEnergy</li>
+    </needs>
+    <hediffs>
+      <li>TM_GolemHD</li>
+    </hediffs>
+    <upgrades>
+      <li>TM_Bone_Repair</li>
+      <li>TM_Bone_Skull</li>
+      <li>TM_Bone_Pickaxe</li>
+      <li>TM_Bone_Axe</li>
+      <li>TM_Bone_Shovel</li>
+    </upgrades>
+    <!-- Skill levels: RoM sets each from its entry; BoneGolem.cs then sets all of them to 2 x skull level. -->
+    <golemWorkTypes>
+      <li>
+        <workTypeDef>Cooking</workTypeDef>
+        <priority>1</priority>
+        <golemUpgradeDef>TM_Bone_Skull</golemUpgradeDef>
+        <upgradedSkill>Cooking</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>Handling</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_Skull</golemUpgradeDef>
+        <upgradedSkill>Animals</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>2</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>Mining</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_Pickaxe</golemUpgradeDef>
+        <requiresUpgrade>true</requiresUpgrade>
+        <upgradedSkill>Mining</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>PlantCutting</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_Axe</golemUpgradeDef>
+        <requiresUpgrade>true</requiresUpgrade>
+        <upgradedSkill>Plants</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>Growing</workTypeDef>
+        <priority>2</priority>
+        <golemUpgradeDef>TM_Bone_Shovel</golemUpgradeDef>
+        <requiresUpgrade>true</requiresUpgrade>
+        <upgradedSkill>Plants</upgradedSkill>
+        <initialSkillLevel>0</initialSkillLevel>
+        <skillBonusPerUpgrade>0</skillBonusPerUpgrade>
+      </li>
+      <li>
+        <workTypeDef>Cleaning</workTypeDef>
+        <priority>3</priority>
+      </li>
+      <li>
+        <workTypeDef>Hauling</workTypeDef>
+        <priority>3</priority>
+      </li>
+    </golemWorkTypes>
+  </TorannMagic.TMDefs.TM_GolemDef>
+
+  <!-- ================= Upgrades ================= -->
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_Repair</defName>
+    <label>restore part</label>
+    <recipe>TM_Bone_RepairBlock</recipe>
+    <maxLevel>0</maxLevel>
+    <workstationEffects>
+      <li Class="TorannMagic.Golems.GolemWorkstationEffect_RestorePart" />
+    </workstationEffects>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_Skull</defName>
+    <label>carved skull</label>
+    <description>Carves binding runes into the skull. Each level raises every work skill (cooking, plants, animals, mining) by 2: 0, then 2/4/6. Cooking stops at 4.</description>
+    <recipe>TM_Bone_Skull</recipe>
+    <bodypart>TM_Wood_Focus</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>3</maxLevel>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_Pickaxe</defName>
+    <label>pickaxe</label>
+    <description>Binds a pickaxe to the arm: enables mining. TOOL: only one of pickaxe, axe or shovel.</description>
+    <recipe>TM_Bone_Pickaxe</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>1</maxLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>BoneTool</group>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_Axe</defName>
+    <label>axe</label>
+    <description>Binds an axe to the arm: enables plant cutting. TOOL: only one of pickaxe, axe or shovel.</description>
+    <recipe>TM_Bone_Axe</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>1</maxLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>BoneTool</group>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <TorannMagic.TMDefs.TM_GolemUpgradeDef>
+    <defName>TM_Bone_Shovel</defName>
+    <label>shovel</label>
+    <description>Binds a shovel to the arm: enables growing (sowing and harvesting). TOOL: only one of pickaxe, axe or shovel.</description>
+    <recipe>TM_Bone_Shovel</recipe>
+    <bodypart>TM_Wood_Manipulator</bodypart>
+    <partRequiresUpgrade>false</partRequiresUpgrade>
+    <maxLevel>1</maxLevel>
+    <modExtensions>
+      <li Class="TorannMagic.Golems.Extended.GolemUpgradeGroupExtension">
+        <group>BoneTool</group>
+      </li>
+    </modExtensions>
+  </TorannMagic.TMDefs.TM_GolemUpgradeDef>
+
+  <!-- ================= Upgrade bills on the dormant bone golem ================= -->
+
+  <RecipeDef Name="TM_Bone_Recipe_Base" ParentName="Golem_Recipe_Base" Abstract="True">
+    <workSkillLearnFactor>.6</workSkillLearnFactor>
+    <unfinishedThingDef>TM_UnfinishedBoneGolemUpgrade</unfinishedThingDef>
+    <recipeUsers>
+      <li>TM_BoneGolem_Workstation</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_RepairBlock</defName>
+    <label>part restoration</label>
+    <description>Replaces missing bone golem parts that do not require an upgrade, bound with cloth and magicyte.</description>
+    <jobString>restoring bone golem</jobString>
+    <workAmount>1000</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Cloth</li></thingDefs></filter>
+        <count>25</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>RawMagicyte</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Cloth</li>
+        <li>RawMagicyte</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Skull</defName>
+    <label>carve skull</label>
+    <description>Carves binding runes into the bone golem's skull: +2 to every work skill (max 3 levels, skill 6; cooking max 4).</description>
+    <jobString>carving skull</jobString>
+    <skillRequirements>
+      <Crafting>5</Crafting>
+    </skillRequirements>
+    <workAmount>2500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>30</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Pickaxe</defName>
+    <label>bind pickaxe</label>
+    <description>Binds a pickaxe to the bone golem's arm: it can mine. Only one tool at a time.</description>
+    <jobString>binding pickaxe</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Axe</defName>
+    <label>bind axe</label>
+    <description>Binds an axe to the bone golem's arm: it can cut plants. Only one tool at a time.</description>
+    <jobString>binding axe</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <RecipeDef ParentName="TM_Bone_Recipe_Base">
+    <defName>TM_Bone_Shovel</defName>
+    <label>bind shovel</label>
+    <description>Binds a shovel to the bone golem's arm: it can sow and harvest. Only one tool at a time.</description>
+    <jobString>binding shovel</jobString>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <workAmount>1500</workAmount>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Silver</li></thingDefs></filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Silver</li>
+        <li>Steel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+</Defs>

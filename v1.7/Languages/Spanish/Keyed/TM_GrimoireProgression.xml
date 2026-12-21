@@ -224,4 +224,19 @@
   <TM_ProgressionEmpathAttunementAction>Sintonización del émpata: 100 de plata, 1 hora (prueba pacífica)</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>Requiere una pila accesible de al menos 100 de plata, o que el personaje ya lleve 100 de plata.</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>Esta habilidad no está disponible en la forma actual del espíritu.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Completa primero la prueba básica de {0} (consulta Grimorio -> Progresión o sintoniza en un círculo mágico grande).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Completa primero la prueba de maestría de {0} (consulta Grimorio -> Progresión o sintoniza en un círculo mágico grande).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Requiere alcanzar la etapa de Adepto en {0} antes de estudiar su tomo de Maestro.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0} ya completó la iniciación de {1} para {2}.</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Elige una rama específica en el menú contextual para iniciar.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>Requiere un {0} iniciado en la etapa de {1} (o Despertar Multiclase en un círculo mágico).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} usa la progresión clásica; conviértelo primero a la nueva progresión de clases para estudiar tomos de etapa.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Progresión</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>En curso</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Completado (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Invocaciones mantenidas</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Control de siervo</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notas y opciones</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Renacimiento espiritual</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Espíritu / Piedra del alma</TM_GrimoirePanel_SoulStone>
 </LanguageData>

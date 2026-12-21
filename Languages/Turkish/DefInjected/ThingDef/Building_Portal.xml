@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Portal.label>Geçit</TM_Portal.label>
+  <TM_Portal.description>İki geçit arasında anında seyahat.</TM_Portal.description>
+  <TM_Portal_Blueprint.label>Geçit (taslak)</TM_Portal_Blueprint.label>
+  <TM_Portal_Frame.label>Geçit (inşa)</TM_Portal_Frame.label>
+  <TM_Portal_Frame.description>İki geçit arasında anında seyahat.</TM_Portal_Frame.description>
+  <TM_ElementalRift.label>Elemental yarık</TM_ElementalRift.label>
+  <TM_ElementalRift.description>sürgün elementallerin açtığı yarık.</TM_ElementalRift.description>
+  <TM_ElementalRift_Defenders.label>Elemental yarık</TM_ElementalRift_Defenders.label>
+  <TM_ElementalRift_Defenders.description>hiçlik arayıcısı tarafından yaratılan yarık</TM_ElementalRift_Defenders.description>
+</LanguageData>

@@ -488,7 +488,9 @@ namespace TorannMagic
                 {
                     if (this.isExplosive)
                     {
-                        GenExplosion.DoExplosion(this.ExactPosition.ToIntVec3(), this.Map, this.impactRadius, this.impactDamageType, this.launcher as Pawn, this.explosionDamage, -1, this.impactDamageType.soundExplosion, def, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 0, 0.0f, true);
+                        Thing casterOwner = (this.launcher as Thing) ?? this.pawn;
+                        List<Thing> ignored = casterOwner != null ? new List<Thing>(1) { casterOwner } : null;
+                        GenExplosion.DoExplosion(this.ExactPosition.ToIntVec3(), this.Map, this.impactRadius, this.impactDamageType, this.launcher as Pawn, this.explosionDamage, -1, this.impactDamageType.soundExplosion, def, null, null, null, 0f, 1, null, null, 0, false, null, 0f, 0, 0.0f, true, ignoredThings: ignored);
                     }
                     else
                     {

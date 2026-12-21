@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+	<TM_Chi.label>Ki</TM_Chi.label>
+
+	<TM_Chi.description>Ki ya da ruh, tüm canlı varlıklarda bulunan yaşam gücüdür. Keşişler sanatlarını icra etmek için bu gücü geliştirir ve kullanırlar. Ki'nin ritmini ve akışını dengelemek zaman alır ve genellikle özel meditasyon yoluyla sağlanır.</TM_Chi.description>
+
+	<TM_ChiBurst.label>Ki Patlaması</TM_ChiBurst.label>
+
+	<TM_ChiBurst.description>Hedef alana muazzam miktarda Ki yansıtarak etki alanındaki tüm piyonların enerjisini aşırı yükler ve bozar.
+
+Ki patlaması savaşçı ve büyücü yeteneklerini kesintiye uğratır ve bozulan enerji miktarına bağlı olarak hasar verir. Ki, Mana, kan büyüsü, dayanıklılık, nefret ve psiyonik enerjiyi etkiler.
+
+Herhangi bir piyonun zihinsel durumunu bozma ihtimali düşüktür. Direnç gösterilebilir.</TM_ChiBurst.description>
+
+	<TM_MindOverBody.label>Zihnin Bedene Hâkimiyeti</TM_MindOverBody.label>
+
+	<TM_MindOverBody.description>Keşişin bedeni üzerindeki kontrolünü güçlendiren ve fiziksel ile zihinsel gerilime karşı direncini artıran zihinsel bir disiplin. Hasar azaltımı giyilen zırhın ağırlığına bağlıdır.
+
+"Zihnin Bedene Hâkimiyeti"; bilinci, hareket hızını, beceriyi (el hâkimiyetini), yakın dövüş isabet ve kaçınmasını, zırh delme gücünü, zihinsel çöküş eşiğini ve acı direncini artıran pasif bir güçlendirmedir.</TM_MindOverBody.description>
+
+	<TM_Meditate.label>Meditasyon</TM_Meditate.label>
+
+	<TM_Meditate.description>Meditasyon keşişin yaşam gücünü yeniler ve yüksek Ki seviyesini korumanın hayati bir bileşenidir.
+
+Meditasyonun Ki üretebilmesi için önce her türlü fiziksel veya zihinsel rahatsızlık temizlenmelidir. Keşiş acı çekiyorsa (yaralar, hastalıklar, kötü ruh hâli, bağımlılık), meditasyon bu rahatsızlığı gidermek için Ki'ye odaklanır. Rahatsızlıklar yalnızca meditasyon hâlindeyken temizlenebilir.</TM_Meditate.description>
+
+	<TM_TigerStrike.label>Kaplan Darbesi</TM_TigerStrike.label>
+
+	<TM_TigerStrike.description>Tek bir rakibe karşı birden fazla hızlı darbe indiren bir yakın dövüş saldırısıdır. Bu saldırıyı gerçekleştirmek için yakın dövüş menzilinde ve silahsız olunmalıdır.
+
+Etkinleştirilen yetenek (12 Ki): art arda hızla 4 saldırı yapar. Kaplan Darbesi; sersemletebilen, enerji tüketebilen veya hayati organları yok eden hassas vuruşlar yapabilen ek saldırılar eklemek için ayrıca eğitilebilir.
+
+Pasif yetenek (8 dayanıklılık): rakibe birden fazla darbe indirir; saldırılar eğitilmiş olan herhangi bir türde (fiziksel, sersemletici, enerji tüketen, hayati) olabilir. Kaplan Darbesi herhangi bir normal saldırıyı veya kendisini tetikleme şansına sahiptir.</TM_TigerStrike.description>
+
+	<TM_DragonStrike.label>Ejderha Darbesi</TM_DragonStrike.label>
+
+	<TM_DragonStrike.description>Keşişin düşmanla aradaki mesafeyi hızla kapatmasını sağlayan bir atılma saldırısıdır.
+
+Aktif yetenek (8 Ki): uzaktaki bir hedefe güçlü bir uçan tekme/darbe ile sıçrayış. Rakip ne kadar yakınsa Ejderha Darbesi o kadar fazla hasar verir. Hedef 5 kare içindeyse saldırı onu geriye de savurur.
+
+Pasif yetenek (10 dayanıklılık): birden fazla rakibe vuran dairesel bir saldırı gerçekleştirir. Ejderha Darbesi, hedefin yakınında başka düşmanlar varsa herhangi bir normal saldırıyı tetikleyebilir.</TM_DragonStrike.description>
+
+	<TM_ThunderStrike.label>Gök Gürültüsü Darbesi</TM_ThunderStrike.label>
+
+	<TM_ThunderStrike.description>Saldırıyı şimşek üretecek kadar Ki ile şarj eder.</TM_ThunderStrike.description>
+</LanguageData>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StoneGolemLS.label>taş golem</TM_StoneGolemLS.label>
+  <TM_StoneGolemLS1.label>taş golem</TM_StoneGolemLS1.label>
+  <TM_StoneGolemLS2.label>taş golem</TM_StoneGolemLS2.label>
+  <TM_StoneGolemLS3.label>taş golem</TM_StoneGolemLS3.label>
+  <TM_MechaGolemLS.label>meka-golem</TM_MechaGolemLS.label>
+  <TM_MechaGolemLS_FS1.label>alev parçacıklı meka-golem</TM_MechaGolemLS_FS1.label>
+  <TM_MechaGolemLS_FS2.label>alev parçacıklı meka-golem</TM_MechaGolemLS_FS2.label>
+  <TM_MechaGolemLS_FS3.label>alev parçacıklı meka-golem</TM_MechaGolemLS_FS3.label>
+  <TM_MechaGolemLS_WS1.label>su parçacıklı meka-golem</TM_MechaGolemLS_WS1.label>
+  <TM_MechaGolemLS_WS2.label>su parçacıklı meka-golem</TM_MechaGolemLS_WS2.label>
+  <TM_MechaGolemLS_WS3.label>su parçacıklı meka-golem</TM_MechaGolemLS_WS3.label>
+  <TM_MechaGolemLS_ES1.label>toprak parçacıklı meka-golem</TM_MechaGolemLS_ES1.label>
+  <TM_MechaGolemLS_ES2.label>toprak parçacıklı meka-golem</TM_MechaGolemLS_ES2.label>
+  <TM_MechaGolemLS_ES3.label>toprak parçacıklı meka-golem</TM_MechaGolemLS_ES3.label>
+  <TM_MechaGolemLS_LS1.label>yıldırım parçacıklı meka-golem</TM_MechaGolemLS_LS1.label>
+  <TM_MechaGolemLS_LS2.label>yıldırım parçacıklı meka-golem</TM_MechaGolemLS_LS2.label>
+  <TM_MechaGolemLS_LS3.label>yıldırım parçacıklı meka-golem</TM_MechaGolemLS_LS3.label>
+  <TM_FleshGolemLS.label>et golemi</TM_FleshGolemLS.label>
+  <TM_FleshGolemLS1.label>et golemi</TM_FleshGolemLS1.label>
+  <TM_FleshGolemLS2.label>et golemi</TM_FleshGolemLS2.label>
+  <TM_FleshGolemLS3.label>et golemi</TM_FleshGolemLS3.label>
+  <TM_HollowGolemLS.label>hiçlik golemi</TM_HollowGolemLS.label>
+  <TM_HollowGolemLS_FA1.label>ateş uyumu I</TM_HollowGolemLS_FA1.label>
+  <TM_HollowGolemLS_FA2.label>ateş uyumu II</TM_HollowGolemLS_FA2.label>
+  <TM_HollowGolemLS_FA3.label>ateş uyumu III</TM_HollowGolemLS_FA3.label>
+  <TM_HollowGolemLS_IA1.label>su uyumu I</TM_HollowGolemLS_IA1.label>
+  <TM_HollowGolemLS_IA2.label>su uyumu II</TM_HollowGolemLS_IA2.label>
+  <TM_HollowGolemLS_IA3.label>su uyumu III</TM_HollowGolemLS_IA3.label>
+  <TM_HollowGolemLS_AA1.label>arkana uyumu I</TM_HollowGolemLS_AA1.label>
+  <TM_HollowGolemLS_AA2.label>arkana uyumu II</TM_HollowGolemLS_AA2.label>
+  <TM_HollowGolemLS_AA3.label>arkana uyumu III</TM_HollowGolemLS_AA3.label>
+  <TM_HollowGolemLS_DA1.label>ölüm uyumu I</TM_HollowGolemLS_DA1.label>
+  <TM_HollowGolemLS_DA2.label>ölüm uyumu II</TM_HollowGolemLS_DA2.label>
+  <TM_HollowGolemLS_DA3.label>ölüm uyumu III</TM_HollowGolemLS_DA3.label>
+  <TM_MaharalGolemLS.label>Maharal golemi</TM_MaharalGolemLS.label>
+  <TM_MaharalGolemLS1.label>Maharal golemi</TM_MaharalGolemLS1.label>
+  <TM_MaharalGolemLS2.label>Maharal golemi</TM_MaharalGolemLS2.label>
+  <TM_MaharalGolemLS3.label>Maharal golemi</TM_MaharalGolemLS3.label>
+  <TM_StrawGolemLS.label>saman golem</TM_StrawGolemLS.label>
+  <TM_StrawGolemLS1.label>saman golem</TM_StrawGolemLS1.label>
+  <TM_StrawGolemLS2.label>saman golem</TM_StrawGolemLS2.label>
+  <TM_StrawGolemLS3.label>saman golem</TM_StrawGolemLS3.label>
+  <TM_WoodGolemLS.label>tahta golem</TM_WoodGolemLS.label>
+  <TM_WoodGolemLS1.label>tahta golem</TM_WoodGolemLS1.label>
+  <TM_WoodGolemLS2.label>tahta golem</TM_WoodGolemLS2.label>
+  <TM_WoodGolemLS3.label>tahta golem</TM_WoodGolemLS3.label>
+  <TM_SilkGolemLS.label>ipek golem</TM_SilkGolemLS.label>
+  <TM_SilkGolemLS1.label>ipek golem</TM_SilkGolemLS1.label>
+  <TM_SilkGolemLS2.label>ipek golem</TM_SilkGolemLS2.label>
+  <TM_SilkGolemLS3.label>ipek golem</TM_SilkGolemLS3.label>
+</LanguageData>

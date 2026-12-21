@@ -18,6 +18,7 @@ internal static class EmpathProgressionTests
         yield return new("EmpathProgression.HarvestChildWithoutFakeOwner", Children);
         yield return new("EmpathProgression.FadeScrollPaymentAndClassicBoundary", Fade);
         yield return new("EmpathProgression.PassiveParityAndMissingProfile", Passive);
+        yield return new("EmpathProgression.AdeptTomeDiagnosticsAndResidualTraitResilience", AdeptTomeDiagnostics);
         yield return new("EmpathProgression.ControlledBooksAndSevenLanguageContracts", Xml);
     }
     static readonly string[] Names = { "TM_Empathy", "TM_MindKiller", "TM_SuppressiveAura", "TM_HarvestPassion", "TM_Symbiosis", "TM_FadeEmotions" };
@@ -244,6 +245,90 @@ internal static class EmpathProgressionTests
         finally { trait.degreeDatas = oldDegrees; }
     }
 
+    static void AdeptTomeDiagnostics(RuntimeFixture f)
+    {
+        using var w = new Fixture(f, true);
+        var oldCustomClasses = TM_ClassUtility.CustomClasses;
+        var oldLanguage = LanguageDatabase.activeLanguage;
+        var oldDefaultLanguage = LanguageDatabase.defaultLanguage;
+        try
+        {
+            var lang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+            lang.folderName = "English";
+            Set(lang, "dataIsLoaded", true);
+            Set(lang, "workerInt", new LanguageWorker_English());
+            lang.keyedReplacements = new Dictionary<string, LoadedLanguage.KeyedReplacement>
+            {
+                ["TM_ProgressionEmpath"] = new() { key = "TM_ProgressionEmpath", value = "empath" },
+                ["TM_ProgressionStage_Foundation"] = new() { key = "TM_ProgressionStage_Foundation", value = "Foundation" },
+                ["TM_ProgressionStage_Adept"] = new() { key = "TM_ProgressionStage_Adept", value = "Adept" },
+                ["TM_ProgressionBookUnavailable"] = new() { key = "TM_ProgressionBookUnavailable", value = "Requires magical potential or enrollment." },
+                ["TM_ProgressionBookTrialIncomplete"] = new() { key = "TM_ProgressionBookTrialIncomplete", value = "Complete the {0} Foundation trial first." },
+                ["TM_ProgressionBookStageAlreadyCompleted"] = new() { key = "TM_ProgressionBookStageAlreadyCompleted", value = "{0} already completed {1} for {2}." }
+            };
+            LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = lang;
+
+            var adeptBook = w.Book(w.Profile.adeptBook);
+            var compUse = new CompUseEffect_EmpathBook { parent = adeptBook };
+
+            // 1. Enrolled Foundation Empath before trial gets specific trial-incomplete reason, NOT "without enrollment".
+            var preTrialReport = compUse.CanBeUsedBy(w.Caster);
+            Check.Equal(false, preTrialReport.Accepted, "adept tome rejected before foundation trial");
+            Check.Equal(true, preTrialReport.Reason.Contains("Foundation trial"), "adept tome explains foundation trial requirement");
+
+            // 2. Register TM_Empath custom class & attach residual TM_Empath trait (e.g. Scenario/Editor forced trait) + localized skill labels.
+            TM_ClassUtility.CustomClasses =
+            [
+                new TorannMagic.TMDefs.TM_CustomClass
+                {
+                    classTrait = TorannMagicDefOf.TM_Empath,
+                    traitDegree = 0,
+                    isMage = true,
+                    isFighter = false,
+                    isAdvancedClass = false,
+                    classMageAbilities = [TorannMagicDefOf.TM_Empathy, TorannMagicDefOf.TM_MindKiller, TorannMagicDefOf.TM_SuppressiveAura]
+                }
+            ];
+            w.Caster.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.TM_Empath, 0, false));
+
+            var empSpec = DefDatabase<TM_CustomPowerDef>.GetNamed("TM_Empathy").customPower;
+            string origLabel0 = empSpec.skills[0].label;
+            int origMax0 = empSpec.skills[0].levelMax;
+            empSpec.skills[0].label = "Позитивное мышление"; // Legacy/localized skill label
+            empSpec.skills[0].levelMax = 6; // Minor balance mod tweak
+            try
+            {
+                w.Path.RecordCompletedTrial(w.Profile.adeptTrialId);
+                Check.Equal(true, compUse.CanBeUsedBy(w.Caster).Accepted,
+                    "completed trial unlocks adept tome despite residual own-discipline trait and localized/tweaked custom skill");
+
+                // Foreign unconverted legacy class trait on the same pawn still fails closed.
+                w.Caster.story.traits.allTraits.Add(new Trait(TorannMagicDefOf.InnerFire, 0, false));
+                Check.Equal(false, compUse.CanBeUsedBy(w.Caster).Accepted, "foreign legacy class trait still blocks progression");
+                w.Caster.story.traits.allTraits.RemoveAll(t => t.def == TorannMagicDefOf.InnerFire);
+
+                compUse.DoEffect(w.Caster);
+                Check.Equal(InitiationStage.Adept, w.Path.Stage, "Empath advances to Adept");
+                Check.Equal(1, adeptBook.stackCount, "one adept tome consumed");
+
+                var postAdeptReport = compUse.CanBeUsedBy(w.Caster);
+                Check.Equal(false, postAdeptReport.Accepted, "already-Adept Empath cannot reread adept tome");
+                Check.Equal(true, postAdeptReport.Reason.Contains("already completed"), "post-Adept reason reports stage already completed");
+            }
+            finally
+            {
+                empSpec.skills[0].label = origLabel0;
+                empSpec.skills[0].levelMax = origMax0;
+            }
+        }
+        finally
+        {
+            TM_ClassUtility.CustomClasses = oldCustomClasses;
+            LanguageDatabase.activeLanguage = oldLanguage;
+            LanguageDatabase.defaultLanguage = oldDefaultLanguage;
+        }
+    }
+
     static void Xml(RuntimeFixture f)
     {
         var books=XDocument.Load(System.IO.Path.Combine(f.Repository,"v1.7/Defs/ThingDefs/TM_EmpathBooks.xml"));
@@ -254,10 +339,26 @@ internal static class EmpathProgressionTests
             Check.Equal(true,book.Element("comps")!.Elements().Any(e=>(string?)e.Element("compClass")=="TorannMagic.ClassProgression."+effect),"controlled book use");
             Check.Equal(true,book.Element("recipeMaker")==null,"no unintended book crafting");
         }
-        foreach(var lang in new[]{"English","Russian","Ukrainian","Spanish","Portuguese","PortugueseBrazilian","ChineseSimplified"}) {
+        var rootEn = XDocument.Load(System.IO.Path.Combine(f.Repository, "Languages/English/Keyed/TM_English.xml"));
+        string rootUnavailable = rootEn.Root!.Element("TM_ProgressionBookUnavailable")!.Value;
+        Check.Equal(false, rootUnavailable.Contains("without enrollment"), "root TM_English no longer misleads enrolled pawns");
+
+        var bookReasonKeys = new[]
+        {
+            "TM_ProgressionBookTrialIncomplete",
+            "TM_ProgressionBookMasterTrialIncomplete",
+            "TM_ProgressionBookNeedsAdeptFirst",
+            "TM_ProgressionBookStageAlreadyCompleted",
+            "TM_ProgressionBookChooseBranchMenu",
+            "TM_ProgressionBookRequiresDiscipline",
+            "TM_ProgressionBookConvertClassicFirst"
+        };
+        foreach(var lang in new[]{"English","Russian","Ukrainian","Spanish","Portuguese","PortugueseBrazilian","ChineseSimplified","Japanese"}) {
             var keyed=XDocument.Load(System.IO.Path.Combine(f.Repository,"v1.7/Languages",lang,"Keyed/TM_GrimoireProgression.xml"));
             foreach(var suffix in new[]{"","FoundationTrial","MasteryTrial","AttunementHint","AscensionAction","AscensionNeedsOffering","AscensionRequirements","AttunementAction","AttunementNeedsOffering"})
                 Check.Equal(1,keyed.Root!.Elements("TM_ProgressionEmpath"+suffix).Count(),"one translated UI key "+lang+suffix);
+            foreach(var reasonKey in bookReasonKeys)
+                Check.Equal(1, keyed.Root!.Elements(reasonKey).Count(), "one translated book diagnostic key " + lang + ":" + reasonKey);
             var local=XDocument.Load(System.IO.Path.Combine(f.Repository,"v1.7/Languages",lang,"DefInjected/ThingDef/TM_EmpathBooks.xml"));
             foreach(var name in new[]{"Torn_BookOfEmpathy","BookOfEmpathy","TM_MasterTomeEmpath"}) foreach(var suffix in new[]{"label","description","comps.1.useLabel"})
                 Check.Equal(1,local.Root!.Elements(name+"."+suffix).Count(),"one translated book field "+lang+name+suffix);

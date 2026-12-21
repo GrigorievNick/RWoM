@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GladiatorManeuverHD.label>manevra yapıyor</TM_GladiatorManeuverHD.label>
+  <TM_LastCircleStance.label>son çemberi tutuyor</TM_LastCircleStance.label>
+  <TM_GladiatorManeuverHD.description>Gladyatör kısa bir süreliğine daha hızlı hareket eder.</TM_GladiatorManeuverHD.description>
+  <TM_LastCircleStance.description>Gladyatör son çemberi tutarken daha yavaş hareket eder.</TM_LastCircleStance.description>
+</LanguageData>

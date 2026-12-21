@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FlyingObject_PsionicLeap.label>psiyonik sıçrayış</FlyingObject_PsionicLeap.label>
+  <TM_Psionic_Projectile.label>psiyonik mermi</TM_Psionic_Projectile.label>
+  <TM_Projectile_PsionicBarrier.label>psiyonik bariyer</TM_Projectile_PsionicBarrier.label>
+  <TM_Projectile_PsionicBlast.label>psiyonik patlama</TM_Projectile_PsionicBlast.label>
+  <FlyingObject_PsionicDash.label>psiyonik atılma</FlyingObject_PsionicDash.label>
+  <Projectile_PsionicDash.label>psiyonik atılma</Projectile_PsionicDash.label>
+  <FlyingObject_PsionicStorm.label>psi fırtınası</FlyingObject_PsionicStorm.label>
+  <Projectile_PsionicStorm.label>Psiyonik fırtına</Projectile_PsionicStorm.label>
+  <FlyingObject_PsiStorm.label>psi fırtınası</FlyingObject_PsiStorm.label>
+</LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RechargeMana.label>mana yenileme</TM_RechargeMana.label>
+  <TM_RechargeMana.effectDesc>katılan tüm büyücülerin 50 ila 100 mana puanını yeniler.</TM_RechargeMana.effectDesc>
+  <TM_RechargeMana.letterInfoText>Katılan tüm büyücüler {AMOUNT} mana yeniledi.</TM_RechargeMana.letterInfoText>
+</LanguageData>

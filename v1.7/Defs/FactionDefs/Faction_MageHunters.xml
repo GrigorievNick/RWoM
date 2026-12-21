@@ -2,6 +2,9 @@
 <Defs>
   <FactionDef ParentName="TM_ReclaimedFactionBase">
     <defName>TM_MageHunters</defName>
+    <requiredMemes>
+      <li MayRequire="Ludeon.RimWorld.Ideology">TM_WitchHunters</li>
+    </requiredMemes>
     <label>mage hunters</label>
     <description>The mage hunters train to fight spellcasters. Plate-clad vanguards hold the line while leather-clad trackers pursue their quarry and suppression specialists keep mages under pressure.</description>
     <pawnSingular>mage hunter</pawnSingular>

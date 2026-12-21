@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaSiphon.label>mana sifonu</TM_ManaSiphon.label>
+  <TM_ManaSiphon.description>Büyü işine atanmış tam eğitimli büyücülerin, mana fenerleri aracılığıyla bağlı majoyakıt depolarına mana bağışladığı pasif bir istasyon. Varsayılan olarak kişisel mananın %20'sini korur ve ziyaret başına maksimum mananın en fazla %80'ini kabul eder. Her iki sınır da %0 ile %100 arasında ayarlanabilir. Bir büyücü tekrar bağışlamadan önce manasını tamamen yenilemelidir. 100 manalık dahili tampon, devam eden aktarımdan taşan manayı yakalar ve yer açıldığında otomatik olarak bağlı depolara boşaltır. Depolar dolduğunda büyücüler bağış yapmayı durdurur. Sifon yakıt depolamaz ve elektriğe ihtiyaç duymaz.</TM_ManaSiphon.description>
+</LanguageData>

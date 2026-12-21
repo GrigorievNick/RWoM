@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.label>campamento de guerra</TM_WarriorsInColony_Disdained_Mood.stages.0.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.description>Esta colonia está llena de asesinos entrenados. Es como vivir en un cuartel.</TM_WarriorsInColony_Disdained_Mood.stages.0.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.label>demasiados guerreros</TM_WarriorsInColony_Disdained_Mood.stages.1.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.description>Hay varios guerreros aquí, siempre buscando pelea.</TM_WarriorsInColony_Disdained_Mood.stages.1.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.label>guerreros presentes</TM_WarriorsInColony_Disdained_Mood.stages.2.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.description>Tenemos guerreros entre nosotros. Ojalá no los necesitáramos.</TM_WarriorsInColony_Disdained_Mood.stages.2.description>
+  <TM_IsWarrior_Disdained_Social.stages.0.label>guerrero</TM_IsWarrior_Disdained_Social.stages.0.label>
+  <TM_IsWarrior_Disdained_Social.stages.1.label>otro bruto</TM_IsWarrior_Disdained_Social.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.label>vanguardia fuerte</TM_WarriorsInColony_Respected_Mood.stages.0.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.description>Nuestros guerreros son muchos y están bien entrenados. Estamos a salvo.</TM_WarriorsInColony_Respected_Mood.stages.0.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.label>defensores entrenados</TM_WarriorsInColony_Respected_Mood.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.description>Varios guerreros entrenados vigilan la colonia.</TM_WarriorsInColony_Respected_Mood.stages.1.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.label>guerreros presentes</TM_WarriorsInColony_Respected_Mood.stages.2.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.description>Tenemos uno o dos guerreros entrenados en quienes confiar.</TM_WarriorsInColony_Respected_Mood.stages.2.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.label>sin guerreros</TM_WarriorsInColony_Respected_Mood.stages.3.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.description>Ni un solo guerrero entrenado en la colonia. ¿Quién nos protegerá?</TM_WarriorsInColony_Respected_Mood.stages.3.description>
+  <TM_IsWarrior_Respected_Social.stages.0.label>guerrero</TM_IsWarrior_Respected_Social.stages.0.label>
+  <TM_IsWarrior_Respected_Social.stages.1.label>hermano de armas</TM_IsWarrior_Respected_Social.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.label>gloria marcial</TM_WarriorsInColony_Venerated_Mood.stages.0.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.description>Nuestra colonia es una fortaleza de campeones. El credo del acero vive en todos nosotros.</TM_WarriorsInColony_Venerated_Mood.stages.0.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.label>guerreros honrados</TM_WarriorsInColony_Venerated_Mood.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.description>Varios campeones caminan entre nosotros. Somos dignos.</TM_WarriorsInColony_Venerated_Mood.stages.1.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.label>campeones solitarios</TM_WarriorsInColony_Venerated_Mood.stages.2.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.description>Solo tenemos unos pocos guerreros. Debemos entrenar más.</TM_WarriorsInColony_Venerated_Mood.stages.2.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.label>sin guerreros</TM_WarriorsInColony_Venerated_Mood.stages.3.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.description>Ni un guerrero que sostenga el credo. Es una deshonra.</TM_WarriorsInColony_Venerated_Mood.stages.3.description>
+  <TM_IsWarrior_Venerated_Social.stages.0.label>campeón</TM_IsWarrior_Venerated_Social.stages.0.label>
+  <TM_IsWarrior_Venerated_Social.stages.1.label>hermano jurado</TM_IsWarrior_Venerated_Social.stages.1.label>
+  <TM_IsWarrior_Venerated_Social.stages.2.label>sin entrenar</TM_IsWarrior_Venerated_Social.stages.2.label>
+</LanguageData>

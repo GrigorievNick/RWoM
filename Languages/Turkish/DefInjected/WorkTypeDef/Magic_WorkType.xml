@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Magic.label>Büyü</TM_Magic.label>
+  <TM_Magic.labelShort>Büyü</TM_Magic.labelShort>
+  <TM_Magic.pawnLabel>Büyü</TM_Magic.pawnLabel>
+  <TM_Magic.gerundLabel>Büyü manipülasyonu</TM_Magic.gerundLabel>
+  <TM_Magic.description>Arkana ve büyüye bağlı görevleri yerine getirir</TM_Magic.description>
+  <TM_Magic.verb>Büyü yapıyor</TM_Magic.verb>
+</LanguageData>

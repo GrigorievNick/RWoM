@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MageTowerServiceStair.label>hizmet geçidi</TM_MageTowerServiceStair.label>
+  <TM_MageTowerServiceStair.description>Bekçinin mektubu mutfaklara giden yolu açtı. Hizmet katında iki düşman taş hizmetkâr var. Girmeden önce ekibinizi hazırlayın; dönüş geçidi açık kalır.</TM_MageTowerServiceStair.description>
+  <TM_TowerKitchenLedger.label>kâhyanın defteri</TM_TowerKitchenLedger.label>
+  <TM_TowerKitchenLedger.description>Hiç gerçekleşmeyen ziyafetin kaydı. İki muhafızı etkisiz hale getirin, ardından defteri incelemesi için bir yerleşimci gönderin.</TM_TowerKitchenLedger.description>
+  <TM_TowerServitor.label>taş mutfak hizmetkârı</TM_TowerServitor.label>
+  <TM_TowerServitor.description>Çatlamış bir taş hizmetkâr. Son emri ziyafet başlayana kadar kimseyi içeri almamaktı. Konuklar gelmedi ama emir kaldı.</TM_TowerServitor.description>
+  <TM_TowerServitor.tools.0.label>taş yumruk</TM_TowerServitor.tools.0.label>
+</LanguageData>

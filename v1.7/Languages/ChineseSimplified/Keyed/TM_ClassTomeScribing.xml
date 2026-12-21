@@ -5,4 +5,7 @@
   <TM_BeginnerTomeDescription>{0}的入门教材。拥有魔法天赋的角色可通过阅读掌握该学派的基础。</TM_BeginnerTomeDescription>
   <TM_AdeptTomeDescription>{0}的进阶教材。掌握基础的法师完成该学派的首次试炼后，可通过阅读晋升为进阶法师。</TM_AdeptTomeDescription>
   <TM_MasterScribingRequiresAscended>只有已飞升且所属学派存在大师典籍的法师才能抄写此书。</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>只有达到进阶（Adept）或更高阶位的法师才能抄写本学派的进阶典籍。</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>寻找进阶典籍</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>申请一个可选的袭击任务以获取本学派的进阶典籍。接受任务前袭击者不会到来。胜利可获得书籍，但研习前仍需完成基础试炼。也可向商人购买或由更高阶法师抄写。</TM_AdeptTomeQuestRequestDesc>
 </LanguageData>

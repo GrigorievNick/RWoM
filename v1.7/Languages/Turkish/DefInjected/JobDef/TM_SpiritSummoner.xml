@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritSummonMinion.reportString>ruh konağı aracılığıyla bir hizmetkâr çağırıyor.</TM_SpiritSummonMinion.reportString>
+  <TM_SpiritSummonElemental.reportString>ruh konağı aracılığıyla bir elemental çağırıyor.</TM_SpiritSummonElemental.reportString>
+  <TM_SpiritSummonPylon.reportString>ruh konağı aracılığıyla bir savunma pilonu çağırıyor.</TM_SpiritSummonPylon.reportString>
+  <TM_SpiritSummonExplosive.reportString>ruh konağı aracılığıyla bir mana mayını çağırıyor.</TM_SpiritSummonExplosive.reportString>
+  <TM_SpiritSummonPoppi.reportString>ruh konağı aracılığıyla poppi çağırıyor.</TM_SpiritSummonPoppi.reportString>
+  <TM_SpiritPack.reportString>ruh konağı aracılığıyla ruh kurtları çağırıyor.</TM_SpiritPack.reportString>
+  <TM_SpiritPack_I.reportString>ruh konağı aracılığıyla ruh kurtları çağırıyor.</TM_SpiritPack_I.reportString>
+  <TM_SpiritPack_II.reportString>ruh konağı aracılığıyla ruh kurtları çağırıyor.</TM_SpiritPack_II.reportString>
+  <TM_SpiritPack_III.reportString>ruh konağı aracılığıyla ruh kurtları çağırıyor.</TM_SpiritPack_III.reportString>
+  <TM_SpiritDismissMinion.reportString>ruh konağı aracılığıyla bir hizmetkârı gönderiyor.</TM_SpiritDismissMinion.reportString>
+</LanguageData>

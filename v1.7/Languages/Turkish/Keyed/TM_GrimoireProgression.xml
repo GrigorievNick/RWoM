@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GrimoireClassicRules>Klasik ilerleyiş: yetenekleri mevcut sınıf kurallarına göre öğren ve geliştir.</TM_GrimoireClassicRules>
+  <TM_GrimoireClassicRequirements>Bu sınıfın başlangıç aşaması gereksinimi yoktur. Mevcut beceri puanı ve parşömenle öğrenme kuralları geçerlidir.</TM_GrimoireClassicRequirements>
+  <TM_GrimoireLearningItems>Öğrenilmemiş yetenekler için parşömenler</TM_GrimoireLearningItems>
+  <TM_GrimoireNoLearningItems>Parşömenle bağlantılı öğrenilmemiş yetenek gösterilmiyor.</TM_GrimoireNoLearningItems>
+  <TM_GrimoireScrollUnspecified>Bir büyü parşömeni gerekir; eşyası bu yetenek tarafından belirtilmemiş.</TM_GrimoireScrollUnspecified>
+  <TM_ProgressionVocation_Mage>Büyücü</TM_ProgressionVocation_Mage>
+  <TM_ProgressionVocation_Warrior>Savaşçı</TM_ProgressionVocation_Warrior>
+  <TM_ProgressionVocation_WarriorMage>Savaşçı-büyücü</TM_ProgressionVocation_WarriorMage>
+  <TM_ProgressionStage_Foundation>Temel</TM_ProgressionStage_Foundation>
+  <TM_ProgressionStage_Adept>Kıdemli</TM_ProgressionStage_Adept>
+  <TM_ProgressionStage_Master>Usta</TM_ProgressionStage_Master>
+  <TM_ProgressionStage_Ascended>Yükselmiş</TM_ProgressionStage_Ascended>
+  <TM_ProgressionSharedLearning>Sınıf yönleri mevcut beceri puanı havuzunu paylaşır.</TM_ProgressionSharedLearning>
+  <TM_ProgressionStageLocked>Daha ileri bir başlangıç aşaması gerektirir</TM_ProgressionStageLocked>
+  <TM_ProgressionBookUnavailable>Bu kitap bu başlangıç yolunu henüz ilerletemez.</TM_ProgressionBookUnavailable>
+  <TM_ProgressionNoviceChoices>Seçilen çırak büyüleri: {0}/{1}. Dikkatli seç.</TM_ProgressionNoviceChoices>
+  <TM_ProgressionOpenGrimoire>Büyü Kitabı</TM_ProgressionOpenGrimoire>
+  <TM_ProgressionOpenGrimoireDesc>Sınıf başlangıcını, büyüleri ve kaynakları görüntüle.</TM_ProgressionOpenGrimoireDesc>
+  <TM_ProgressionEnrollMage>Büyücü ol</TM_ProgressionEnrollMage>
+  <TM_ProgressionEnrollMageDesc>Büyücülük yoluna başla ve Büyü Kitabında iki temel büyü seç. Sınıf disiplinleri kitaplarla öğrenilir. Bu, büyü potansiyelini Büyücü mesleğiyle değiştirir.</TM_ProgressionEnrollMageDesc>
+  <TM_ProgressionFoundationBook>{0} yoluna başlamak için {1} oku.</TM_ProgressionFoundationBook>
+  <TM_ProgressionPriestHealingTrial>İyileştirme sınavı: Gelişmiş İyileştirme büyünü başka bir dost, canlı insansı piyonu iyileştirmek için kullan. Kullanımdan önce yaralarının toplam şiddeti en az 20 olmalıdır; tek bir kullanım en az 10 şiddet iyileştirmelidir.</TM_ProgressionPriestHealingTrial>
+  <TM_ProgressionTrialDone>Sınav tamamlandı</TM_ProgressionTrialDone>
+  <TM_ProgressionTrialPending>Sınav henüz tamamlanmadı</TM_ProgressionTrialPending>
+  <TM_ProgressionNextBook>Sınavı tamamladıktan sonra ilerlemek için {0} oku.</TM_ProgressionNextBook>
+  <TM_ProgressionPriestVow>Rahip yemini: şiddet içeren işleri yapamaz. Artan hareket hızı, bağışıklık kazanımı, tıbbi hız, bakım kalitesi ve ameliyat başarısı; düşen acı şoku eşiği.</TM_ProgressionPriestVow>
+  <TM_ProgressionPriestPurificationTrial>Arındırma sınavı: başka bir dost, canlı insansı piyondaki önceden var olan kalıcı bir yarayı veya yara izini tamamen kaldırmak için kendi Arındırma büyünü kullan. Kısmi tedavi, kendini tedavi etme ve eşya kullanımları sınavı tamamlamaz.</TM_ProgressionPriestPurificationTrial>
+  <TM_ProgressionAscensionAction>Rahip olarak yüksel</TM_ProgressionAscensionAction>
+  <TM_ProgressionAscensionNeedsOffering>Bir Diriltme öğrenme parşömeni yerde ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionAscensionNeedsOffering>
+  <TM_ProgressionAscensionUnavailable>Yükseliş gereksinimleri veya büyü çemberi kullanılamıyor.</TM_ProgressionAscensionUnavailable>
+  <TM_ProgressionAscensionRequirements>Usta bir rahip, büyük bir büyü çemberi ve bir Diriltme öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer. Parşömen yalnızca ritüel tamamlandığında sunulur; kesinti onu korur.</TM_ProgressionAscensionRequirements>
+  <TM_ProgressionNecromancerControlTrial>Kontrol sınavı: aynı sahip olunan Ölümsüz hizmetkârı bir gün boyunca koru. Süre yalnızca sen ve hizmetkâr aynı haritadayken sayılır. Haritadan ayrılmak veya kervanda yolculuk etmek ilerlemeyi duraklatır; hizmetkârı kaybetmek veya değiştirmek sıfırlar.</TM_ProgressionNecromancerControlTrial>
+  <TM_ProgressionServantTime>Korunan kontrol: {0} / 24 saat</TM_ProgressionServantTime>
+  <TM_ProgressionNecromancerDeathMarkTrial>Ölüm İşareti sınavı: kendi Ölüm İşaretin üzerindeyken düşman bir rakibi yen. Son darbeyi bir müttefik vurabilir. Müttefikler ve mahkûmlar sayılmaz.</TM_ProgressionNecromancerDeathMarkTrial>
+  <TM_ProgressionNecromancerAscensionAction>Nekromansör olarak yüksel</TM_ProgressionNecromancerAscensionAction>
+  <TM_ProgressionNecromancerAscensionNeedsOffering>Bir Lich Biçimi öğrenme parşömeni yerde ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionNecromancerAscensionNeedsOffering>
+  <TM_ProgressionNecromancerAscensionRequirements>Usta bir nekromansör, büyük bir büyü çemberi ve bir Lich Biçimi öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer. Parşömen yalnızca tamamlandığında tüketilir; kesinti onu korur. Yükseliş Lich Biçimi dönüşümünü açar. Tutkular ve zaman çizelgesi korunur.</TM_ProgressionNecromancerAscensionRequirements>
+  <TM_ProgressionFireboltTrial>Ateş Oku sınavı: düşman yaratıklara 100 gerçek Ateş Oku hasarı ver. Müttefikler, mahkûmlar ve binalar sayılmaz.</TM_ProgressionFireboltTrial>
+  <TM_ProgressionFireboltDamage>Ateş Oku hasarı: {0} / 100</TM_ProgressionFireboltDamage>
+  <TM_ProgressionFireclawTrial>Tek bir Ateş Pençesiyle iki farklı düşman yaratığa hasar ver. Müttefikler, mahkûmlar ve binalar sayılmaz.</TM_ProgressionFireclawTrial>
+  <TM_ProgressionFireAscensionAction>Ateş büyücüsü olarak yüksel</TM_ProgressionFireAscensionAction>
+  <TM_ProgressionFireAscensionNeedsOffering>Bir Ateş Fırtınası öğrenme parşömeni yerde ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionFireAscensionNeedsOffering>
+  <TM_ProgressionFireAscensionRequirements>Usta bir ateş büyücüsü, büyük bir büyü çemberi ve bir Ateş Fırtınası öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer. Parşömen yalnızca tamamlandığında tüketilir; kesinti onu korur. Yükseliş Ateş Fırtınasını açar.</TM_ProgressionFireAscensionRequirements>
+  <TM_TomeQuestRequest>Bir ustalık kitabı ara</TM_TomeQuestRequest>
+  <TM_TomeQuestView>Kitap görevini görüntüle</TM_TomeQuestView>
+  <TM_TomeQuestRequestDesc>Ustalık kitabın için isteğe bağlı bir baskın görevi talep et. Sen kabul edene kadar hiçbir saldırgan gelmez. Zafer kitabı ödül olarak verir; onu çalışmak için sınıf sınavları yine gereklidir. Tüccarlar bir alternatif olmaya devam eder.</TM_TomeQuestRequestDesc>
+  <TM_TomeQuestUnavailable>Burada uygun bir kitap görevi yok. Bir ana yerleşimde tekrar dene; tüccarlar da ustalık kitapları satar.</TM_TomeQuestUnavailable>
+  <TM_TomeQuestPeaceful>Hikâye anlatıcısı ayarları savaş görevlerini devre dışı bırakmış. Ustalık kitapları tüccarlardan alınmaya devam edilebilir.</TM_TomeQuestPeaceful>
+  <TM_TomeQuestCooldown>Başka bir kitap görevi talep etmeden önce son görevinden sonra bir oyun günü bekle.</TM_TomeQuestCooldown>
+  <TM_TomeQuestBusy>Bu büyücü veya yerleşim için zaten bekleyen bir kitap görevi var.</TM_TomeQuestBusy>
+  <TM_TomeQuestTitle>Çekişmeli el yazması: {0}</TM_TomeQuestTitle>
+  <TM_TomeQuestDescription>{0}, {1} insansı baskıncı (yaklaşık {2} tehdit puanı) tarafından tehdit ediliyor. Bir oyun saati hazırlık başlatmak için kabul et, ardından harita kenarından yürüyerek gelecekler. Bu sabit grubu iki gün içinde püskürt: ölen, bayılan, yakalanan veya geri çekilen saldırganlar sayılır. Müttefikler savaşabilir. Zafer bir {3} kazandırır; bir kolonist seç ve teslimat için ana haritayı seçmek üzere Ustalık kitabını al komutunu kullan. Zaferden önce karşılaşma haritasını kaybetmek veya terk etmek görevi başarısız kılar. Başarısızlık sınıf ilerleyişini sıfırlamaz. Başarısızlıktan veya ödülü aldıktan bir gün sonra başka bir görev talep edebilirsin. Kitap sınıf sınavlarını atlatmaz.</TM_TomeQuestDescription>
+  <TM_ClassTomeClaim>Ustalık kitabını al</TM_ClassTomeClaim>
+  <TM_ClassTomeClaimDesc>Kazanılan kitabı teslim alacak bir ana yerleşim seç. Aynı ödül yalnızca bir kez alınabilir.</TM_ClassTomeClaimDesc>
+  <TM_ClassTomePendingDesc>Ustalık kitabın hazır. Herhangi bir kolonist seç ve teslimat için bir ana yerleşim seçmek üzere Ustalık kitabını al komutunu kullan. Ödül alınana kadar kullanılabilir kalır.</TM_ClassTomePendingDesc>
+  <TM_ClassTomeDelivered>Ustalık kitabı teslim edildi.</TM_ClassTomeDelivered>
+  <TM_ProgressionIceFoundationTrial>Düşman yaratıklara 20 gerçek Buz Oku hasarı ver veya Yatıştır auranı kendin dışındaki bir müttefike uygula.</TM_ProgressionIceFoundationTrial>
+  <TM_ProgressionIceMasteryTrial>Kartopu ile iki farklı düşman yaratığa hasar ver veya Yağmur Getiren ile hava durumunu başarıyla değiştir. Ayrı kullanımlar sayılabilir.</TM_ProgressionIceMasteryTrial>
+  <TM_ProgressionIceTrialProgress>Buz Oku hasarı: {0}/20. Kartopu hedefleri: {1}/2.</TM_ProgressionIceTrialProgress>
+  <TM_ProgressionIceAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionIceAttunementHint>
+  <TM_ProgressionIceAscensionAction>Buz büyücüsü olarak yüksel</TM_ProgressionIceAscensionAction>
+  <TM_ProgressionIceAscensionNeedsOffering>Bir Tipi öğrenme parşömeni yerde ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionIceAscensionNeedsOffering>
+  <TM_ProgressionIceAscensionRequirements>Usta bir buz büyücüsü, büyük bir büyü çemberi ve bir Tipi öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Tipiyi açar.</TM_ProgressionIceAscensionRequirements>
+  <TM_ProgressionIceAttunementAction>Soğuk uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionIceAttunementAction>
+  <TM_ProgressionIceAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionIceAttunementNeedsOffering>
+  <TM_ProgressionLightningFoundationTrial>Düşman yaratıklara 20 gerçek Yıldırım Oku hasarı ver veya kendin dışındaki bir müttefike AMP uygula ya da güçlendir.</TM_ProgressionLightningFoundationTrial>
+  <TM_ProgressionLightningMasteryTrial>Yıldırım Bulutu ile iki farklı düşman yaratığa hasar ver. Ayrı kullanımlar sayılabilir; tek başına sersemletme sayılmaz.</TM_ProgressionLightningMasteryTrial>
+  <TM_ProgressionLightningTrialProgress>Yıldırım Oku hasarı: {0}/20. Yıldırım Bulutu hedefleri: {1}/2.</TM_ProgressionLightningTrialProgress>
+  <TM_ProgressionLightningAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Yalnızca mevcut sınav tamamlanır; kitap yine gereklidir.</TM_ProgressionLightningAttunementHint>
+  <TM_ProgressionLightningAscensionAction>Yıldırım büyücüsü olarak yüksel</TM_ProgressionLightningAscensionAction>
+  <TM_ProgressionLightningAscensionNeedsOffering>Bir Fırtına Gözü öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionLightningAscensionNeedsOffering>
+  <TM_ProgressionLightningAscensionRequirements>Usta bir yıldırım büyücüsü, büyük bir büyü çemberi ve bir Fırtına Gözü öğrenme parşömeni gerekir. Bir oyun saati; parşömen yalnızca tamamlandığında tüketilir ve nihai yetenek açılır.</TM_ProgressionLightningAscensionRequirements>
+  <TM_ProgressionLightningAttunementAction>Fırtına uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionLightningAttunementAction>
+  <TM_ProgressionLightningAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionLightningAttunementNeedsOffering>
+  <TM_ProgressionArcanistFoundationTrial>Düşman yaratıklara 20 gerçek Büyü Füzesi hasarı ver veya en az 8 kare başarıyla Işınlan.</TM_ProgressionArcanistFoundationTrial>
+  <TM_ProgressionArcanistMasteryTrial>Gölge auranı başka bir özgür müttefike uygula veya Çağırma ile en az 8 kare uzaktan bir eşyayı başarıyla getir. Başarısız veya sabit kullanımlar sayılmaz.</TM_ProgressionArcanistMasteryTrial>
+  <TM_ProgressionArcanistTrialProgress>Büyü Füzesi hasarı: {0}/20.</TM_ProgressionArcanistTrialProgress>
+  <TM_ProgressionArcanistAscensionAction>Arkana büyücüsü olarak yüksel</TM_ProgressionArcanistAscensionAction>
+  <TM_ProgressionArcanistAscensionNeedsOffering>Bir Gerçeklik Bükme öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionArcanistAscensionNeedsOffering>
+  <TM_ProgressionArcanistAscensionRequirements>Usta bir arkana büyücüsü, büyük bir büyü çemberi ve bir Gerçeklik Bükme öğrenme parşömeni gerekir. Bir oyun saati; parşömen yalnızca tamamlandığında tüketilir ve nihai yetenek açılır.</TM_ProgressionArcanistAscensionRequirements>
+  <TM_ProgressionArcanistAttunementAction>Arkana uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionArcanistAttunementAction>
+  <TM_ProgressionArcanistAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionArcanistAttunementHint>
+  <TM_ProgressionArcanistAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionArcanistAttunementNeedsOffering>
+  <TM_ProgressionPaladin>paladin</TM_ProgressionPaladin>
+  <TM_ProgressionPaladinFoundationTrial>Tek bir İyileştir ile başka bir özgür müttefikte en az 8 gerçek yara şiddetini iyileştir.</TM_ProgressionPaladinFoundationTrial>
+  <TM_ProgressionPaladinMasteryTrial>Umut Işığı güçlendirmeni başka bir özgür müttefike yeni olarak uygula.</TM_ProgressionPaladinMasteryTrial>
+  <TM_ProgressionPaladinAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionPaladinAttunementHint>
+  <TM_ProgressionPaladinAscensionAction>Paladin olarak yüksel</TM_ProgressionPaladinAscensionAction>
+  <TM_ProgressionPaladinAscensionNeedsOffering>Bir Kutsal Gazap öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionPaladinAscensionNeedsOffering>
+  <TM_ProgressionPaladinAscensionRequirements>Usta bir paladin, büyük bir büyü çemberi ve bir Kutsal Gazap öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionPaladinAscensionRequirements>
+  <TM_ProgressionPaladinAttunementAction>paladin uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionPaladinAttunementAction>
+  <TM_ProgressionPaladinAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionPaladinAttunementNeedsOffering>
+  <TM_ProgressionSummoner>çağıran</TM_ProgressionSummoner>
+  <TM_ProgressionSummonerFoundationTrial>İkisi de haritandaki kendi çağrıların olan aynı canlı hizmetkârı ve etkin pilonu 600 gözlenen tick boyunca (normal hızda 10 saniye) koru.</TM_ProgressionSummonerFoundationTrial>
+  <TM_ProgressionSummonerMasteryTrial>Düşman bir yaratığın çağrılmış mayınına basıp fünyesini başlatmasını sağla.</TM_ProgressionSummonerMasteryTrial>
+  <TM_ProgressionSummonerAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionSummonerAttunementHint>
+  <TM_ProgressionSummonerAscensionAction>Çağıran olarak yüksel</TM_ProgressionSummonerAscensionAction>
+  <TM_ProgressionSummonerAscensionNeedsOffering>Bir Poppi Çağır öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionSummonerAscensionNeedsOffering>
+  <TM_ProgressionSummonerAscensionRequirements>Usta bir çağıran, büyük bir büyü çemberi ve bir Poppi Çağır öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionSummonerAscensionRequirements>
+  <TM_ProgressionSummonerAttunementAction>çağıran uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionSummonerAttunementAction>
+  <TM_ProgressionSummonerAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionSummonerAttunementNeedsOffering>
+  <TM_ProgressionSummonerTrialProgress>Korunan çağrılar: {0}/600 tick.</TM_ProgressionSummonerTrialProgress>
+  <TM_ProgressionDruid>druid</TM_ProgressionDruid>
+  <TM_ProgressionDruidFoundationTrial>Hayvan Yatıştır ile fraksiyonun dışındaki canlı bir insan avcısı hayvanı sakinleştir.</TM_ProgressionDruidFoundationTrial>
+  <TM_ProgressionDruidMasteryTrial>En az 8 yara şiddetine sahip başka bir özgür canlı insan müttefike Yenilenme uygula veya güçlendir.</TM_ProgressionDruidMasteryTrial>
+  <TM_ProgressionDruidAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionDruidAttunementHint>
+  <TM_ProgressionDruidAscensionAction>Druid olarak yüksel</TM_ProgressionDruidAscensionAction>
+  <TM_ProgressionDruidAscensionNeedsOffering>Bir Uzuv Büyütme öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionDruidAscensionNeedsOffering>
+  <TM_ProgressionDruidAscensionRequirements>Usta bir druid, büyük bir büyü çemberi ve bir Uzuv Büyütme öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionDruidAscensionRequirements>
+  <TM_ProgressionDruidAttunementAction>druid uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionDruidAttunementAction>
+  <TM_ProgressionDruidAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionDruidAttunementNeedsOffering>
+  <TM_ProgressionBard>ozan</TM_ProgressionBard>
+  <TM_ProgressionBardFoundationTrial>Başka bir özgür canlı insan müttefiki eğlendirerek performansına dair anısını oluştur veya yenile.</TM_ProgressionBardFoundationTrial>
+  <TM_ProgressionBardMasteryTrial>Başka bir özgür canlı insan müttefikte yeni bir ilham başlatmak için İlham auranı kullan.</TM_ProgressionBardMasteryTrial>
+  <TM_ProgressionBardAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionBardAttunementHint>
+  <TM_ProgressionBardAscensionAction>Ozan olarak yüksel</TM_ProgressionBardAscensionAction>
+  <TM_ProgressionBardAscensionNeedsOffering>Bir Savaş İlahisi öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionBardAscensionNeedsOffering>
+  <TM_ProgressionBardAscensionRequirements>Usta bir ozan, büyük bir büyü çemberi ve bir Savaş İlahisi öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionBardAscensionRequirements>
+  <TM_ProgressionBardAttunementAction>ozan uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionBardAttunementAction>
+  <TM_ProgressionBardAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionBardAttunementNeedsOffering>
+  <TM_ProgressionChooseDemonBranch>{0} seç — {1} oku (bir kitap tüketir)</TM_ProgressionChooseDemonBranch>
+  <TM_ProgressionWarlockFoundationTrial>Fraksiyonundaki başka bir özgür canlı insanla yeni bir karşılıklı Ruh Bağı kur.</TM_ProgressionWarlockFoundationTrial>
+  <TM_ProgressionWarlockMasteryTrial>Yerel İtme yeteneğinle canlı bir düşman piyonu fırlat.</TM_ProgressionWarlockMasteryTrial>
+  <TM_ProgressionWarlockAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionWarlockAttunementHint>
+  <TM_ProgressionWarlockAscensionRequirements>Usta bir karabüyücü, büyük bir büyü çemberi ve bir Psişik Şok öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionWarlockAscensionRequirements>
+  <TM_ProgressionSuccubusFoundationTrial>Fraksiyonundaki başka bir özgür canlı insanla yeni bir karşılıklı Ruh Bağı kur.</TM_ProgressionSuccubusFoundationTrial>
+  <TM_ProgressionSuccubusMasteryTrial>Yerel Çekim yeteneğinle canlı bir düşman piyondaki Kütleçekim Yavaşlamasını artır.</TM_ProgressionSuccubusMasteryTrial>
+  <TM_ProgressionSuccubusAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionSuccubusAttunementHint>
+  <TM_ProgressionSuccubusAscensionRequirements>Usta bir sükubus, büyük bir büyü çemberi ve bir Aşağılama öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve nihai yeteneği açar.</TM_ProgressionSuccubusAscensionRequirements>
+  <TM_ProgressionWarlock>karabüyücü</TM_ProgressionWarlock>
+  <TM_ProgressionWarlockAscensionAction>Karabüyücü olarak yüksel</TM_ProgressionWarlockAscensionAction>
+  <TM_ProgressionWarlockAscensionNeedsOffering>Bir Psişik Şok öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionWarlockAscensionNeedsOffering>
+  <TM_ProgressionWarlockAttunementAction>karabüyücü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionWarlockAttunementAction>
+  <TM_ProgressionWarlockAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionWarlockAttunementNeedsOffering>
+  <TM_ProgressionSuccubus>sükubus</TM_ProgressionSuccubus>
+  <TM_ProgressionSuccubusAscensionAction>Sükubus olarak yüksel</TM_ProgressionSuccubusAscensionAction>
+  <TM_ProgressionSuccubusAscensionNeedsOffering>Bir Aşağılama öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionSuccubusAscensionNeedsOffering>
+  <TM_ProgressionSuccubusAttunementAction>sükubus uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionSuccubusAttunementAction>
+  <TM_ProgressionSuccubusAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionSuccubusAttunementNeedsOffering>
+  <TM_ProgressionGeomancer>toprak büyücüsü</TM_ProgressionGeomancer>
+  <TM_ProgressionGeomancerFoundationTrial>Sahip olduğun Taş Deri korumasını başka bir özgür, canlı müttefik insana yeni olarak uygula.</TM_ProgressionGeomancerFoundationTrial>
+  <TM_ProgressionGeomancerMasteryTrial>Tek bir Kuşatma kullanımıyla en az 3 farklı yeni taş duvar hücresi oluştur.</TM_ProgressionGeomancerMasteryTrial>
+  <TM_ProgressionGeomancerAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionGeomancerAttunementHint>
+  <TM_ProgressionGeomancerAscensionAction>Toprak büyücüsü olarak yüksel</TM_ProgressionGeomancerAscensionAction>
+  <TM_ProgressionGeomancerAscensionNeedsOffering>Bir Meteor öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionGeomancerAscensionNeedsOffering>
+  <TM_ProgressionGeomancerAscensionRequirements>Usta bir toprak büyücüsü, büyük bir büyü çemberi ve bir Meteor öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Meteoru açar.</TM_ProgressionGeomancerAscensionRequirements>
+  <TM_ProgressionGeomancerAttunementAction>toprak büyücüsü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionGeomancerAttunementAction>
+  <TM_ProgressionGeomancerAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionGeomancerAttunementNeedsOffering>
+  <TM_ProgressionTechnomancer>teknomansör</TM_ProgressionTechnomancer>
+  <TM_ProgressionTechnomancerFoundationTrial>Sahip olduğun TeknoBit'in fraksiyonuna ait hasarlı bir binayı gerçekten onarmasını sağla.</TM_ProgressionTechnomancerFoundationTrial>
+  <TM_ProgressionTechnomancerMasteryTrial>Sahip olduğun TeknoKalkanı başka bir özgür, canlı müttefik insana uygula veya güçlendir.</TM_ProgressionTechnomancerMasteryTrial>
+  <TM_ProgressionTechnomancerAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionTechnomancerAttunementHint>
+  <TM_ProgressionTechnomancerAscensionAction>Teknomansör olarak yüksel</TM_ProgressionTechnomancerAscensionAction>
+  <TM_ProgressionTechnomancerAscensionNeedsOffering>Bir Yörünge Saldırısı öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionTechnomancerAscensionNeedsOffering>
+  <TM_ProgressionTechnomancerAscensionRequirements>Usta bir teknomansör, büyük bir büyü çemberi ve bir Yörünge Saldırısı öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Yörünge Saldırısını açar.</TM_ProgressionTechnomancerAscensionRequirements>
+  <TM_ProgressionTechnomancerAttunementAction>teknomansör uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionTechnomancerAttunementAction>
+  <TM_ProgressionTechnomancerAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionTechnomancerAttunementNeedsOffering>
+  <TM_ProgressionBloodMage>kan büyücüsü</TM_ProgressionBloodMage>
+  <TM_ProgressionBloodMageFoundationTrial>Sahip olduğun Kan Kalkanını mevcut yarası olan başka bir özgür canlı müttefik insana uygula veya güçlendir.</TM_ProgressionBloodMageFoundationTrial>
+  <TM_ProgressionBloodMageMasteryTrial>Sahip olduğun Kanı Tutuştur ile canlı düşman piyonlara 20 gerçek hasar ver.</TM_ProgressionBloodMageMasteryTrial>
+  <TM_ProgressionBloodMageAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionBloodMageAttunementHint>
+  <TM_ProgressionBloodMageAscensionAction>Kan büyücüsü olarak yüksel</TM_ProgressionBloodMageAscensionAction>
+  <TM_ProgressionBloodMageAscensionNeedsOffering>Bir Kanlı Ay öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionBloodMageAscensionNeedsOffering>
+  <TM_ProgressionBloodMageAscensionRequirements>Usta bir kan büyücüsü, büyük bir büyü çemberi ve bir Kanlı Ay öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Kanlı Ayı açar.</TM_ProgressionBloodMageAscensionRequirements>
+  <TM_ProgressionBloodMageAttunementAction>kan büyücüsü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionBloodMageAttunementAction>
+  <TM_ProgressionBloodMageAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionBloodMageAttunementNeedsOffering>
+  <TM_ProgressionBloodMageTrialProgress>Kanı Tutuştur hasarı: {0}/20.</TM_ProgressionBloodMageTrialProgress>
+  <TM_ProgressionEnchanter>efsuncu</TM_ProgressionEnchanter>
+  <TM_ProgressionEnchanterFoundationTrial>Sahip olduğun Dönüştürme yeteneğini bir ham kaynak yığınının bir kısmını veya tamamını tüketmek ve farklı bir kaynaktan pozitif miktarda yerleştirmek için kullan.</TM_ProgressionEnchanterFoundationTrial>
+  <TM_ProgressionEnchanterMasteryTrial>Sahip olduğun Silah Efsunla ile başka bir özgür, canlı müttefik insanın kuşanılmış yakın dövüş silahına yeni bir efsun uygula.</TM_ProgressionEnchanterMasteryTrial>
+  <TM_ProgressionEnchanterAscensionAction>Efsuncu olarak yüksel</TM_ProgressionEnchanterAscensionAction>
+  <TM_ProgressionEnchanterAscensionNeedsOffering>Bir Şekil Değiştirme öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionEnchanterAscensionNeedsOffering>
+  <TM_ProgressionEnchanterAscensionRequirements>Usta bir efsuncu, büyük bir büyü çemberi ve bir Şekil Değiştirme öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Şekil Değiştirmeyi açar.</TM_ProgressionEnchanterAscensionRequirements>
+  <TM_ProgressionEnchanterAttunementAction>efsuncu uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionEnchanterAttunementAction>
+  <TM_ProgressionEnchanterAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionEnchanterAttunementHint>
+  <TM_ProgressionEnchanterAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionEnchanterAttunementNeedsOffering>
+  <TM_ProgressionChronomancer>zaman büyücüsü</TM_ProgressionChronomancer>
+  <TM_ProgressionChronomancerFoundationTrial>Sahip olduğun Kehanet etkinken yerel bir olayı başarıyla öngör ve olay sırasına yerleştir. Tek başına Kehanet'i etkinleştirmek sınavı tamamlamaz.</TM_ProgressionChronomancerFoundationTrial>
+  <TM_ProgressionChronomancerMasteryTrial>Sahip olduğun Zamanı Geri Al yeteneğini haritandaki düşman olmayan bir eşyanın dayanıklılığını onarmak veya gıda çürümesini azaltmak için kullan.</TM_ProgressionChronomancerMasteryTrial>
+  <TM_ProgressionChronomancerAscensionAction>Zaman büyücüsü olarak yüksel</TM_ProgressionChronomancerAscensionAction>
+  <TM_ProgressionChronomancerAscensionNeedsOffering>Bir Geri Çağırma öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionChronomancerAscensionNeedsOffering>
+  <TM_ProgressionChronomancerAscensionRequirements>Usta bir zaman büyücüsü, büyük bir büyü çemberi ve bir Geri Çağırma öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Zaman İşareti aracılığıyla Geri Çağırmayı açar.</TM_ProgressionChronomancerAscensionRequirements>
+  <TM_ProgressionChronomancerAttunementAction>zaman büyücüsü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionChronomancerAttunementAction>
+  <TM_ProgressionChronomancerAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionChronomancerAttunementHint>
+  <TM_ProgressionChronomancerAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionChronomancerAttunementNeedsOffering>
+  <TM_ProgressionBrightmage>ışık büyücüsü</TM_ProgressionBrightmage>
+  <TM_ProgressionBrightmageFoundationTrial>Sahip olduğun Işık Mızrağı ile canlı düşman piyonlara 20 gerçek hasar ver.</TM_ProgressionBrightmageFoundationTrial>
+  <TM_ProgressionBrightmageMasteryTrial>Sahip olduğun Işık Patlaması ile canlı bir düşman piyona gerçek körlük uygula veya güçlendir.</TM_ProgressionBrightmageMasteryTrial>
+  <TM_ProgressionBrightmageAscensionAction>Işık büyücüsü olarak yüksel</TM_ProgressionBrightmageAscensionAction>
+  <TM_ProgressionBrightmageAscensionNeedsOffering>Bir Işık Ruhu öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionBrightmageAscensionNeedsOffering>
+  <TM_ProgressionBrightmageAscensionRequirements>Usta bir ışık büyücüsü, büyük bir büyü çemberi ve bir Işık Ruhu öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Işık Ruhunu açar.</TM_ProgressionBrightmageAscensionRequirements>
+  <TM_ProgressionBrightmageAttunementAction>ışık büyücüsü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionBrightmageAttunementAction>
+  <TM_ProgressionBrightmageTrialProgress>Işık Mızrağı hasarı: {0}/20.</TM_ProgressionBrightmageTrialProgress>
+  <TM_ProgressionBrightmageAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionBrightmageAttunementHint>
+  <TM_ProgressionBrightmageAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionBrightmageAttunementNeedsOffering>
+  <TM_ProgressionShaman>şaman</TM_ProgressionShaman>
+  <TM_ProgressionShamanFoundationTrial>Bizzat çağırdığın İyileştirme Toteminin özgür canlı müttefiklerde toplam 8 gerçek yara şiddetini iyileştirmesini sağla.</TM_ProgressionShamanFoundationTrial>
+  <TM_ProgressionShamanMasteryTrial>Sahip olduğun Uğursuzluk büyüsüyle canlı, etten düşman bir piyona yeni bir Uğursuzluk uygula.</TM_ProgressionShamanMasteryTrial>
+  <TM_ProgressionShamanAscensionAction>Şaman olarak yüksel</TM_ProgressionShamanAscensionAction>
+  <TM_ProgressionShamanAscensionNeedsOffering>Bir Koruyucu Ruh öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionShamanAscensionNeedsOffering>
+  <TM_ProgressionShamanAscensionRequirements>Usta bir şaman, büyük bir büyü çemberi ve bir Koruyucu Ruh öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Koruyucu Ruhu açar.</TM_ProgressionShamanAscensionRequirements>
+  <TM_ProgressionShamanAttunementAction>şaman uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionShamanAttunementAction>
+  <TM_ProgressionShamanTrialProgress>İyileştirme Totemi şifası: {0}/8.</TM_ProgressionShamanTrialProgress>
+  <TM_ProgressionShamanAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionShamanAttunementHint>
+  <TM_ProgressionShamanAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionShamanAttunementNeedsOffering>
+  <TM_ProgressionGolemancer>golemmansör</TM_ProgressionGolemancer>
+  <TM_ProgressionGolemancerFoundationTrial>Mana harcayan ve canlı bir müttefike yeni bir rün veya arkana dövmesi ekleyen yerel rün oymacılığını tamamla.</TM_ProgressionGolemancerFoundationTrial>
+  <TM_ProgressionGolemancerMasteryTrial>Başka bir özgür canlı müttefike bizzat yeni bir Farkındalık, Duygu, Zindelik, Koruma veya Dinçlik damgası uygula. Mevcut bir damgayı yenilemek veya devralmak sayılmaz.</TM_ProgressionGolemancerMasteryTrial>
+  <TM_ProgressionGolemancerAscensionAction>Golemmansör olarak yüksel</TM_ProgressionGolemancerAscensionAction>
+  <TM_ProgressionGolemancerAscensionNeedsOffering>Bir Yaşayan Duvar öğrenme parşömeni ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionGolemancerAscensionNeedsOffering>
+  <TM_ProgressionGolemancerAscensionRequirements>Usta bir golemmansör, büyük bir büyü çemberi ve bir Yaşayan Duvar öğrenme parşömeni gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması parşömeni tüketir ve Yaşayan Duvarı açar.</TM_ProgressionGolemancerAscensionRequirements>
+  <TM_ProgressionGolemancerAttunementAction>golemmansör uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionGolemancerAttunementAction>
+  <TM_ProgressionGolemancerAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionGolemancerAttunementHint>
+  <TM_ProgressionGolemancerAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionGolemancerAttunementNeedsOffering>
+  <TM_ProgressionEmpath>empat</TM_ProgressionEmpath>
+  <TM_ProgressionEmpathFoundationTrial>Düşman bir hedefin ruh halini gerçekten tüketmek için kalıcı olarak öğrendiğin Zihin Katilini kullan.</TM_ProgressionEmpathFoundationTrial>
+  <TM_ProgressionEmpathMasteryTrial>Başka bir özgür canlı müttefike yeni duygusal koruma sağlamak için kendi Bastırıcı Auranı kullan. Mevcut korumayı yenilemek sayılmaz.</TM_ProgressionEmpathMasteryTrial>
+  <TM_ProgressionEmpathAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında bir uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionEmpathAttunementHint>
+  <TM_ProgressionEmpathAscensionAction>Empat olarak yüksel</TM_ProgressionEmpathAscensionAction>
+  <TM_ProgressionEmpathAscensionNeedsOffering>Bir Arkana İçgörü Taşı ulaşılabilir olmalı veya halihazırda taşınmalıdır.</TM_ProgressionEmpathAscensionNeedsOffering>
+  <TM_ProgressionEmpathAscensionRequirements>Usta bir empat, büyük bir büyü çemberi ve bir Arkana İçgörü Taşı gerekir. Ritüel bir oyun saati sürer; yalnızca tamamlanması taşı tüketir ve Simbiyozun kilidini açar. Bir konak veya Simbiyoz bağı oluşturmaz.</TM_ProgressionEmpathAscensionRequirements>
+  <TM_ProgressionEmpathAttunementAction>empat uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionEmpathAttunementAction>
+  <TM_ProgressionEmpathAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionEmpathAttunementNeedsOffering>
+  <TM_SpiritRebirthCastUnavailable>Bu yetenek ruhun mevcut biçiminde kullanılamıyor.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Önce {0} Temel sınavını tamamla (Büyü Kitabı -&gt; İlerleyiş bölümünü kontrol et veya büyük bir büyü çemberinde uyumla).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Önce {0} Ustalık sınavını tamamla (Büyü Kitabı -&gt; İlerleyiş bölümünü kontrol et veya büyük bir büyü çemberinde uyumla).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Usta kitabını çalışmadan önce {0} alanında Kıdemli aşamasına ulaşmak gerekir.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0}, {2} için {1} başlangıcını zaten tamamladı.</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Başlamak için sağ tık menüsünden belirli bir disiplin seçeneği seç.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>{1} aşamasında kayıtlı bir {0} gerekir (veya bir büyü çemberinde Çoklu Sınıf Uyandırma).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} klasik sınıf ilerleyişini kullanıyor; aşama kitaplarını çalışmak için önce yeni sınıf ilerleyişine dönüştür.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>İlerleme</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>Devam ediyor</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Tamamlandı (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Korunan çağrılar</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Hizmetkâr kontrolü</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notlar ve seçenekler</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Ruh yeniden doğuşu</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Ruh / Ruh Taşı</TM_GrimoirePanel_SoulStone>
+</LanguageData>

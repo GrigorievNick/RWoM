@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CombatShieldStatusStandby>Beklemede: başka bir savaş jeneratörü etkin</TM_CombatShieldStatusStandby>
+  <TM_CombatShieldStatus>Ağ kalkanı: {0} / {1} CP</TM_CombatShieldStatus>
+  <TM_CombatShieldSourceHP>Bu kaynak: {0} / {1} kalkan CP</TM_CombatShieldSourceHP>
+  <TM_CombatShieldReboot>Kalkan yeniden başlatma: {0} sn</TM_CombatShieldReboot>
+  <TM_CombatShieldNetworkHP>Ağ kalkanı: {0} / {1}</TM_CombatShieldNetworkHP>
+  <TM_CombatShieldPeace>Barış modu: %10 bakım (CP onarımı değişmez)</TM_CombatShieldPeace>
+  <TM_CombatShieldCombat>Savaş modu: tam bakım</TM_CombatShieldCombat>
+</LanguageData>

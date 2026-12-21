@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneBolt_pwr>Hasar</TM_ArcaneBolt_pwr>
+  <TM_ArcaneBolt_eff>Mana verimliliği</TM_ArcaneBolt_eff>
+  <TM_ArcaneBolt_ver>Kullanım kapasitesi</TM_ArcaneBolt_ver>
+  <TM_MageLight_pwr>Işık yarıçapı</TM_MageLight_pwr>
+  <TM_MageLight_eff>Mana verimliliği</TM_MageLight_eff>
+  <TM_MageLight_ver>Bekleme süresi</TM_MageLight_ver>
+  <TM_Extinguish_pwr>Alan</TM_Extinguish_pwr>
+  <TM_Extinguish_eff>Mana verimliliği</TM_Extinguish_eff>
+  <TM_Extinguish_ver>Söndürme gücü</TM_Extinguish_ver>
+  <TM_Heater_pwr>Isıtma gücü</TM_Heater_pwr>
+  <TM_Heater_eff>Mana verimliliği</TM_Heater_eff>
+  <TM_Heater_ver>Süre</TM_Heater_ver>
+  <TM_Cooler_pwr>Soğutma gücü</TM_Cooler_pwr>
+  <TM_Cooler_eff>Mana verimliliği</TM_Cooler_eff>
+  <TM_Cooler_ver>Bekleme süresi</TM_Cooler_ver>
+  <TM_SmokeCloud_pwr>Bulut boyutu</TM_SmokeCloud_pwr>
+  <TM_SmokeCloud_eff>Mana verimliliği</TM_SmokeCloud_eff>
+  <TM_SmokeCloud_ver>Süre</TM_SmokeCloud_ver>
+</LanguageData>

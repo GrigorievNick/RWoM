@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>Artesanato e Arte devem estar ativos</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>a runa já está no nível deste Golemante ou acima</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>mana insuficiente ({0} necessário)</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>o trabalho de médico deve estar ativo</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>não cumpre os requisitos de habilidade</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>incapaz de manipular ou mover-se</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>Cristal · {0}d</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>Sobrecarga de Cristal de Mana (+1 nível de qualidade, {0}d restantes): +{1}% eficiência da parte, +25% bónus do implante</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>Implantes mágicos sobrecarregados com cristal</TM_ImplantOvercharge_StatReport>

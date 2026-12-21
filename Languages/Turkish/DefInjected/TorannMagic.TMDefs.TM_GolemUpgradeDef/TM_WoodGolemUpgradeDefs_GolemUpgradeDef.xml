@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_WoodRepair.label>parçayı onar</TM_Golem_WoodRepair.label>
+  <TM_Golem_WoodMaxEnergy.label>enerji deposu</TM_Golem_WoodMaxEnergy.label>
+  <TM_Golem_WoodMaxEnergy.description>Maksimum enerjiyi seviye başına 100 artırır. Temel kapasite 400'dür.</TM_Golem_WoodMaxEnergy.description>
+  <TM_Golem_WoodEnergyEfficiency.label>enerji verimliliği</TM_Golem_WoodEnergyEfficiency.label>
+  <TM_Golem_WoodEnergyEfficiency.description>Enerji kullanım verimliliğini seviye başına %5 artırır. Temel oran %25'tir.</TM_Golem_WoodEnergyEfficiency.description>
+  <TM_Golem_WoodEnergyRate.label>enerji yenilenmesi</TM_Golem_WoodEnergyRate.label>
+  <TM_Golem_WoodEnergyRate.description>Enerji yenilenme hızını seviye başına %15 artırır. Temel hız saatte 25 enerjidir.</TM_Golem_WoodEnergyRate.description>
+  <TM_Golem_WoodArmor.label>zırh</TM_Golem_WoodArmor.label>
+  <TM_Golem_WoodArmor.description>Genel korumayı artırır:
+Ezici:	+[9,17,23]%
+Kesici:	+[8,15,21]%
+Isı:	+[4,7,10]%</TM_Golem_WoodArmor.description>
+  <TM_Golem_WoodSkills.label>beceri geliştirme</TM_Golem_WoodSkills.label>
+  <TM_Golem_WoodSkills.description>İnşaat ve hayvan bakımı beceri seviyelerini seviye başına 2, yemek yapma becerisini seviye başına 1 artırır.</TM_Golem_WoodSkills.description>
+  <TM_Golem_WoodLifeStage.label>iskelet seviyesi</TM_Golem_WoodLifeStage.label>
+  <TM_Golem_WoodLifeStage.description>İstatistikleri artırır:
+Hareket:	+[20%/30%/40%]
+Sağlık:	+[20%/40%/60%]</TM_Golem_WoodLifeStage.description>
+</LanguageData>

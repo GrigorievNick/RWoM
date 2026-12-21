@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AcademyStartText>Terk edilmiş akademiye güney yatakhanelerinden girdiniz. Burada yataklar, bir mutfak ve erzak bulunuyor. Üstü kapalı bir halka galeri mühürlü kanatlara açılıyor; merkezde ise açık gökyüzü altında yabani ot bürümüş dört bahçe yer alıyor.\n\nMühürlü bir kapıyı seçin ve mührü çözmesi için bir kolonist görevlendirin. Önce hazırlanın: koridorlarda küçük elementaller dolaşıyor, karanlık meclis kütüphaneyi ve laboratuvarları işgal ediyor, suikastçı loncası bir kampı ve depoyu tutuyor ve kimeroloji bölümünde hâlâ tehlikeli örnekler bulunuyor.\n\nBu tek ve normal bir koloni haritasıdır. Geri kazanılan odalar sıradan iş ve ikmal yollarını paylaşır. Dış mekân bitkileri yerel iklime ve mevsimlere bağlıdır. Oyunu yeniden yüklemek düşmanları veya ganimeti yenilemez. Koruyucu mühürler, odaları açılana kadar keşfedilmemiş sakinleri durgunluk halinde tutar.</TM_AcademyStartText>
+  <TM_AcademyUnlock>Mührü çöz</TM_AcademyUnlock>
+  <TM_AcademyUnlockDesc>Kapıda 1200 tik çalışması için bir kolonist görevlendirin. Belirli bir sınıf gerekmez. Yarıda kalan çalışma kaydedilir. Kapının arkasında düşmanlar bekliyor olabilir.</TM_AcademyUnlockDesc>
+  <TM_AcademyUnlocked>Mühür açıldı.</TM_AcademyUnlocked>
+  <TM_AcademySealProgress>Çözülen: {0}</TM_AcademySealProgress>
+  <TM_AcademyWing>Mühürlü kanat</TM_AcademyWing>
+  <TM_AcademyGallery>Halka galeri</TM_AcademyGallery>
+  <TM_AcademyGarden>Açık sera bahçesi</TM_AcademyGarden>
+  <TM_AcademyRoom0>Ana depo</TM_AcademyRoom0>
+  <TM_AcademyRoom1>Derslik</TM_AcademyRoom1>
+  <TM_AcademyRoom2>Yağmacıların koğuşu</TM_AcademyRoom2>
+  <TM_AcademyRoom3>Kütüphane</TM_AcademyRoom3>
+  <TM_AcademyRoom4>Kitap arşivi</TM_AcademyRoom4>
+  <TM_AcademyRoom5>Öğretmen odaları</TM_AcademyRoom5>
+  <TM_AcademyRoom6>Derslik</TM_AcademyRoom6>
+  <TM_AcademyRoom7>Öğretmen odaları</TM_AcademyRoom7>
+  <TM_AcademyRoom8>Revir</TM_AcademyRoom8>
+  <TM_AcademyRoom9>Tıbbi ofisler</TM_AcademyRoom9>
+  <TM_AcademyRoom10>Kimeroloji</TM_AcademyRoom10>
+  <TM_AcademyRoom11>Gözlem odaları</TM_AcademyRoom11>
+  <TM_AcademyRoom12>Laboratuvar</TM_AcademyRoom12>
+  <TM_AcademyRoom13>Öğretmen ofisi</TM_AcademyRoom13>
+  <TM_AcademyRoom14>Arkana atölyesi</TM_AcademyRoom14>
+  <TM_AcademyRoom15>İkmal deposu</TM_AcademyRoom15>
+  <TM_AcademyRoom16>Mutfak ve yemekhane</TM_AcademyRoom16>
+  <TM_AcademyRoom17>Güney yatakhanesi</TM_AcademyRoom17>
+  <TM_AcademyRoom19>Güney yatakhanesi</TM_AcademyRoom19>
+  <TM_AcademyRoom20>Konut odaları</TM_AcademyRoom20>
+  <TM_AcademyRoom21>Öğretmen odaları</TM_AcademyRoom21>
+  <TM_AcademyRoom22>Öğrenci yatakhanesi</TM_AcademyRoom22>
+  <TM_AcademyRoom23>Derslik</TM_AcademyRoom23>
+</LanguageData>

@@ -450,7 +450,8 @@ internal static class MegaUpdateBlock4Tests
         using var scope = new HeadlessHealthGameScope();
 
         string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");
-        string texRoot = Path.Combine(f.Repository, "Textures");
+        string texRootLegacy = Path.Combine(f.Repository, "Textures");
+        string texRootV17 = Path.Combine(f.Repository, "v1.7", "Textures");
 
         var itemsDoc = XDocument.Load(Path.Combine(defsRoot, "ThingDefs", "Items_MagicalImplants.xml"));
         var recipesDoc = XDocument.Load(Path.Combine(defsRoot, "RecipeDefs", "Recipes_MagicalImplants.xml"));
@@ -476,8 +477,15 @@ internal static class MegaUpdateBlock4Tests
             Check.Equal(true, itemDefs.TryGetValue(id, out XElement? el), $"Items_MagicalImplants.xml defines {id}");
             string? texPath = el!.Element("graphicData")?.Element("texPath")?.Value;
             Check.Equal(true, !string.IsNullOrEmpty(texPath), $"{id} specifies graphicData.texPath");
-            string fullPng = Path.Combine(texRoot, texPath!.Replace('/', Path.DirectorySeparatorChar) + ".png");
-            Check.Equal(true, File.Exists(fullPng), $"Texture exists on disk for {id}: {fullPng}");
+            string relPng = texPath!.Replace('/', Path.DirectorySeparatorChar) + ".png";
+            string fullPngV17 = Path.Combine(texRootV17, relPng);
+            string fullPngLegacy = Path.Combine(texRootLegacy, relPng);
+            Check.Equal(true, File.Exists(fullPngV17) || File.Exists(fullPngLegacy),
+                $"Texture exists on disk for {id}: {fullPngV17} (or {fullPngLegacy})");
+            Check.Equal(true, texPath.StartsWith("Items/Implants/"),
+                $"{id} uses canonical Vanilla+RWoM implant sprite under Items/Implants/ ({texPath})");
+            Check.Equal(null, el.Element("graphicData")?.Element("color"),
+                $"{id} does not wash out canonical implant art with legacy RGB <color> tint");
         }
 
         var researchNames = researchDoc.Root!.Elements("ResearchProjectDef")
@@ -754,6 +762,15 @@ internal static class MegaUpdateBlock4Tests
 
     private static void GolemancerRuneReworkUpgradeGuardAndCrystalOvercharge(RuntimeFixture f)
     {
+        RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(SkillDefOf));
+        if (DefDatabase<PawnCapacityDef>.DefCount == 0)
+        {
+            RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(PawnCapacityDefOf));
+            var cap = new PawnCapacityDef { defName = "Consciousness", label = "consciousness" };
+            DefDatabase<PawnCapacityDef>.Add(cap);
+            InitPawnCapacityDefOf(cap);
+        }
+        RuntimeLog.Clear();
         using var scope = new HeadlessHealthGameScope();
         string defsRoot = Path.Combine(f.Repository, "v1.7", "Defs");
 
@@ -976,6 +993,82 @@ internal static class MegaUpdateBlock4Tests
             Check.Equal(false, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(carver, upgradeRecipeDef, medBill, forced: true, out string maxRankReason),
                 "Golemancer cannot re-upgrade a rune already at Rank IV (equal to carver's rank)");
             Check.Equal(true, !string.IsNullOrEmpty(maxRankReason), "Rank-already-matched block provides player-facing reason");
+
+            // 4. Forced right-click vs autonomous (!forced) Doctor-work gate and failReason reporting
+            RuntimeLog.EnsureHeadlessDefOfInitialized(typeof(WorkTypeDefOf));
+            var prevDocWorkType = WorkTypeDefOf.Doctor;
+            var prevManaDef = TorannMagicDefOf.TM_Mana;
+            Need_Mana? addedMana = null;
+            try
+            {
+                WorkTypeDefOf.Doctor ??= new WorkTypeDef { defName = "Doctor", labelShort = "doctor" };
+                TorannMagicDefOf.TM_Mana ??= new NeedDef { defName = "TM_Mana", needClass = typeof(Need_Mana) };
+                if (carverMagic.Mana == null)
+                {
+                    addedMana = new Need_Mana(carver) { def = TorannMagicDefOf.TM_Mana, CurLevel = 1.0f };
+                    carver.needs.AllNeeds.Add(addedMana);
+                }
+                else
+                {
+                    carverMagic.Mana.CurLevel = 1.0f;
+                }
+
+                Check.Equal(false, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(carver, carveRecipeDef, medBill, forced: false, out string docOffReason),
+                    "Autonomous rune carving is blocked when Doctor work is inactive");
+                Check.Equal(true, !string.IsNullOrEmpty(docOffReason), "Inactive Doctor work emits a player-facing failReason instead of null");
+
+                float prevManaCost = TorannMagicDefOf.TM_RuneCarving.manaCost;
+                try
+                {
+                    TorannMagicDefOf.TM_RuneCarving.manaCost = 0.8f;
+                    Check.Equal(true, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(carver, carveRecipeDef, medBill, forced: true, out string forcedOkReason),
+                        $"Forced right-click rune carving bypasses Doctor-work-active gate for eligible Golemancer (failReason={forcedOkReason})");
+
+                    float savedMana = carverMagic.Mana!.CurLevel;
+                    carverMagic.Mana.CurLevel = 0.5f;
+                    Check.Equal(false, RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(carver, carveRecipeDef, medBill, forced: true, out string manaReason),
+                        "Forced rune carving still blocks when mana is insufficient");
+                    Check.Equal(true, !string.IsNullOrEmpty(manaReason), "Insufficient mana block provides player-facing reason");
+                    carverMagic.Mana.CurLevel = savedMana;
+                }
+                finally
+                {
+                    TorannMagicDefOf.TM_RuneCarving.manaCost = prevManaCost;
+                }
+
+                // Forced bill thread-local context handles nesting and restores cleanly
+                var prevFloatMakingFor = FloatMenuMakerMap.makingFor;
+                try
+                {
+                    FloatMenuMakerMap.makingFor = null;
+                    Check.Equal(false, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Not forced outside float menu or JobOnThing(forced:true)");
+
+                    FloatMenuMakerMap.makingFor = carver;
+                    Check.Equal(true, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Forced while FloatMenuMakerMap.makingFor matches pawn");
+                    Check.Equal(false, RuneCarvingSurgeryGuard.IsForcedFor(otherMage), "Not forced for other pawn during float menu");
+                    FloatMenuMakerMap.makingFor = null;
+
+                    var outerPrev = RuneCarvingSurgeryGuard.EnterForcedBill(carver);
+                    Check.Equal(true, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Forced inside JobOnThing(forced:true) context");
+                    var innerPrev = RuneCarvingSurgeryGuard.EnterForcedBill(otherMage);
+                    Check.Equal(true, RuneCarvingSurgeryGuard.IsForcedFor(otherMage), "Nested forced context tracks inner pawn");
+                    Check.Equal(false, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Nested forced context overrides outer pawn until exit");
+                    RuneCarvingSurgeryGuard.ExitForcedBill(innerPrev);
+                    Check.Equal(true, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Exiting nested context restores outer pawn");
+                    RuneCarvingSurgeryGuard.ExitForcedBill(outerPrev);
+                    Check.Equal(false, RuneCarvingSurgeryGuard.IsForcedFor(carver), "Exiting outer context clears forced state");
+                }
+                finally
+                {
+                    FloatMenuMakerMap.makingFor = prevFloatMakingFor;
+                }
+            }
+            finally
+            {
+                if (addedMana != null) carver.needs.AllNeeds.Remove(addedMana);
+                TorannMagicDefOf.TM_Mana = prevManaDef;
+                WorkTypeDefOf.Doctor = prevDocWorkType;
+            }
         }
         finally
         {

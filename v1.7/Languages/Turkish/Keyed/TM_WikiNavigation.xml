@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WikiTitle>Büyü Kitabı rehberi</TM_WikiTitle>
+  <TM_WikiBestiary>Yaratık Ansiklopedisi</TM_WikiBestiary>
+  <TM_WikiSpells>Büyüler</TM_WikiSpells>
+  <TM_WikiSearch>İsme göre ara</TM_WikiSearch>
+  <TM_WikiEmpty>Kayıt bulunamadı.</TM_WikiEmpty>
+  <TM_WikiConversionHelp>Beta ilerleyiş etkinken uygun bir klasik piyon seç ve eski sınıf özelliğini meslek özelliğiyle değiştirmek için dönüşüm komutunu kullan. Seviyen ve deneyimin aktarılır. Eski bir kaydı tek başına yüklemek klasik özelliği korur. Dönüşümü onayladıktan sonra betayı devre dışı bırakmak o özelliği geri getirmez.</TM_WikiConversionHelp>
+</LanguageData>

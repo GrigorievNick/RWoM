@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SeverMagic.reportString>TargetA ile büyü arasındaki bağı koparıyor.</TM_SeverMagic.reportString>
+  <TM_BestowMagic.reportString>TargetA hedefine büyü lütfu bahşediyor.</TM_BestowMagic.reportString>
+  <TM_BestowClass.reportString>TargetA hedefine arkana yolunda rehberlik ediyor.</TM_BestowClass.reportString>
+</LanguageData>

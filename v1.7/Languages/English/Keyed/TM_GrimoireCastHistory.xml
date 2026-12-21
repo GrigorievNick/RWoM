@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>History</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>Spells</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>View recent cast spells and martial abilities, including who cast them, on which target, and whether autocast triggered them.</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>Cast History</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>Search spell, caster, target...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>This Pawn</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>All Colony</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>All</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>Auto</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>Manual</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>Clear</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>No abilities have been cast yet. Cast spells and skills will be recorded here with their caster and target.</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>No recorded casts match the current filter.</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>AUTO</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>MANUAL</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>Self</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>Area</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>Caster</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>Target</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>MP</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>SP</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>Blood</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>Chi</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>Psi</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>Hate</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>Spirit</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>Herbs</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>just now</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0} ago</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>Caster</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>Target</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>Cast mode</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>Cost</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>When</TM_CastHistory_TipWhen>
+</LanguageData>

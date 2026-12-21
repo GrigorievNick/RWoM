@@ -1,5 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>知識の樹</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>古の『知識の樹』を栽培し、その共鳴する木材を書写台でマジサイトインクと共に製本して、コロニーアトラス用の『発展の手記』を作成する方法を学ぶ。</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>コロニーの心臓</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>コロニーの心臓とアトラス・サブコアの建設、およびエーテル聖典の作成を解放します。</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>心臓安定化 I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>コロニーの心臓の霊脈格子を調律し、常時マナ消費を永続的に20%軽減します。</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>心臓安定化 II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>二相エーテル制御環を精密化し、コロニーの心臓の常時マナ消費を永続的に40%軽減します。</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>心臓安定化 III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>超伝導共鳴を確立し、コロニーの心臓の常時マナ消費を永続的に60%軽減します。</TM_HeartStabilization_III.description>
 </LanguageData>

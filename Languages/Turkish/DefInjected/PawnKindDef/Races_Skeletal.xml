@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SkeletonLich.label>iskelet liç</TM_SkeletonLich.label>
+  <TM_SkeletonLich.labelPlural>iskelet liçler</TM_SkeletonLich.labelPlural>
+  <TM_SkeletonLich.lifeStages.0.label>iskelet liç</TM_SkeletonLich.lifeStages.0.label>
+  <TM_SkeletonLich.lifeStages.0.labelPlural>iskelet liçler</TM_SkeletonLich.lifeStages.0.labelPlural>
+  <TM_GiantSkeleton.label>dev iskelet</TM_GiantSkeleton.label>
+  <TM_GiantSkeleton.labelPlural>dev iskeletler</TM_GiantSkeleton.labelPlural>
+  <TM_GiantSkeleton.lifeStages.0.label>dev iskelet</TM_GiantSkeleton.lifeStages.0.label>
+  <TM_GiantSkeleton.lifeStages.0.labelPlural>iskeletler</TM_GiantSkeleton.lifeStages.0.labelPlural>
+  <TM_Skeleton.label>iskelet</TM_Skeleton.label>
+  <TM_Skeleton.labelPlural>iskeletler</TM_Skeleton.labelPlural>
+  <TM_Skeleton.lifeStages.0.label>iskelet</TM_Skeleton.lifeStages.0.label>
+  <TM_Skeleton.lifeStages.0.labelPlural>iskeletler</TM_Skeleton.lifeStages.0.labelPlural>
+</LanguageData>

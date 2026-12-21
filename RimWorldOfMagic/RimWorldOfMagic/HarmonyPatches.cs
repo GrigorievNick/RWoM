@@ -357,7 +357,9 @@ namespace TorannMagic
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponVerbPatch)
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponAllVerbsPatch)
                     && patchClass != typeof(ClassProgression.SuperSoldierWeaponCastPatch)
-                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch))
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponStatPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponLabelPatch)
+                    && patchClass != typeof(ClassProgression.SuperSoldierWeaponInspectPatch))
                 {
                     deferredBetaPatchClasses.Add(patchClass);
                     skipped++;
@@ -626,11 +628,14 @@ namespace TorannMagic
                         reason = "BookCantRead".Translate(reader.Named("PAWN"));
                         return false;
                     }
-                    Hediff hd = reader.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness);
-                    if(hd != null && hd.Severity >= 10f)
+                    if (Need_Mana.IsArcaneWeaknessEnabled)
                     {
-                        reason = "TM_TooWeak".Translate(reader.Named("PAWN"));
-                        return false;
+                        Hediff hd = reader.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness);
+                        if (hd != null && hd.Severity >= 10f)
+                        {
+                            reason = "TM_TooWeak".Translate(reader.Named("PAWN"));
+                            return false;
+                        }
                     }
                 }
                 reason = null;
@@ -2750,6 +2755,14 @@ namespace TorannMagic
                 if (p != null && p.story != null && !p.WorkTagIsDisabled(WorkTags.Violent) && apparel == TorannMagicDefOf.TM_Artifact_BracersOfThePacifist)
                 {
                     __result = false;
+                    return;
+                }
+
+                // Allow wearing rings, orbs, and hand artifacts on articulated RWoM Mage-Arms
+                // (prevents rings from vanishing via Notify_LostBodyPart when replacing an arm).
+                if (!__result && p != null && apparel != null && Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(p, apparel))
+                {
+                    __result = true;
                 }
             }
         }
@@ -4829,7 +4842,8 @@ namespace TorannMagic
                                         result = false;
                                         return result;
                                     }
-                                    bool flagUndead = dinfo.HasValue && TM_Calc.IsUndeadNotVamp(pawn) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD);
+                                    bool flagUndead = dinfo.HasValue && TM_Calc.IsUndeadNotVamp(pawn) && !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)
+                                        && ShouldUndeadCollapsePermanently(pawn);
                                     if (flagUndead)
                                     {
                                         if (pawn.Map != null)
@@ -4889,6 +4903,18 @@ namespace TorannMagic
                                     result = false;
                                     return result;
                                 }
+                                if (___pawn != null && TM_Calc.IsUndeadNotVamp(___pawn)
+                                    && !___pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)
+                                    && ShouldUndeadCollapsePermanently(___pawn))
+                                {
+                                    if (___pawn.Map != null)
+                                    {
+                                        TM_MoteMaker.ThrowGenericMote(TorannMagicDefOf.Mote_Ghost, ___pawn.DrawPos, ___pawn.Map, .65f, .05f, .05f, .4f, 0, Rand.Range(3, 4), Rand.Range(-15, 15), 0);
+                                    }
+                                    ___pawn.Kill(dinfo, null);
+                                    result = false;
+                                    return result;
+                                }
                             }
                         }
                         result = false;
@@ -4903,6 +4929,113 @@ namespace TorannMagic
                     result = true;
                 }
                 return result;
+            }
+
+            public static bool ShouldUndeadCollapsePermanently(Pawn pawn)
+            {
+                if (pawn?.health?.hediffSet == null || pawn.health.capacities == null) return false;
+                bool canMove = pawn.RaceProps.doesntMove || pawn.health.capacities.CapableOf(PawnCapacityDefOf.Moving);
+                if (pawn.health.capacities.CanBeAwake && canMove)
+                {
+                    return false;
+                }
+                if (HasTemporaryIncapacitatingHediff(pawn))
+                {
+                    return HasStructuralIncapacitation(pawn);
+                }
+                return true;
+            }
+
+            public static bool HasTemporaryIncapacitatingHediff(Pawn pawn)
+            {
+                List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+                if (hediffs == null) return false;
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    Hediff hd = hediffs[i];
+                    if (hd == null || (hd is Hediff_Injury inj && inj.IsPermanent())) continue;
+                    bool isTemporary = hd.TryGetComp<HediffComp_Disappears>() != null;
+                    if (!isTemporary && !(hd is Hediff_Injury))
+                    {
+                        var spd = hd.TryGetComp<HediffComp_SeverityPerDay>();
+                        if (spd?.props is HediffCompProperties_SeverityPerDay spdProps && spdProps.severityPerDay < 0f)
+                        {
+                            isTemporary = true;
+                        }
+                    }
+                    if (!isTemporary) continue;
+                    List<PawnCapacityModifier> capMods = hd.CurStage?.capMods;
+                    if (capMods == null) continue;
+                    for (int m = 0; m < capMods.Count; m++)
+                    {
+                        PawnCapacityModifier mod = capMods[m];
+                        if (mod == null) continue;
+                        if (mod.capacity == PawnCapacityDefOf.Moving || mod.capacity == PawnCapacityDefOf.Consciousness)
+                        {
+                            if (mod.postFactor < 0.99f || mod.setMax < 0.99f || mod.offset < -0.05f)
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            public static bool HasStructuralIncapacitation(Pawn pawn)
+            {
+                BodyDef body = pawn?.RaceProps?.body;
+                HediffSet set = pawn?.health?.hediffSet;
+                if (body == null || set == null) return false;
+
+                var consciousnessParts = body.GetPartsWithTag(BodyPartTagDefOf.ConsciousnessSource);
+                if (consciousnessParts != null && consciousnessParts.Count > 0)
+                {
+                    float maxConsciousnessPartEff = 0f;
+                    for (int i = 0; i < consciousnessParts.Count; i++)
+                    {
+                        float eff = PawnCapacityUtility.CalculatePartEfficiency(set, consciousnessParts[i]);
+                        if (eff > maxConsciousnessPartEff) maxConsciousnessPartEff = eff;
+                    }
+                    if (maxConsciousnessPartEff <= 0.15f) return true;
+                }
+
+                if (!pawn.RaceProps.doesntMove)
+                {
+                    var spineParts = body.GetPartsWithTag(BodyPartTagDefOf.Spine);
+                    if (spineParts != null && spineParts.Count > 0)
+                    {
+                        for (int i = 0; i < spineParts.Count; i++)
+                        {
+                            if (PawnCapacityUtility.CalculatePartEfficiency(set, spineParts[i]) < 0.15f)
+                                return true;
+                        }
+                    }
+
+                    var pelvisParts = body.GetPartsWithTag(BodyPartTagDefOf.Pelvis);
+                    if (pelvisParts != null && pelvisParts.Count > 0)
+                    {
+                        for (int i = 0; i < pelvisParts.Count; i++)
+                        {
+                            if (PawnCapacityUtility.CalculatePartEfficiency(set, pelvisParts[i]) < 0.15f)
+                                return true;
+                        }
+                    }
+
+                    var legParts = body.GetPartsWithTag(BodyPartTagDefOf.MovingLimbCore);
+                    if (legParts != null && legParts.Count > 0)
+                    {
+                        float totalLegEff = 0f;
+                        for (int i = 0; i < legParts.Count; i++)
+                        {
+                            totalLegEff += PawnCapacityUtility.CalculatePartEfficiency(set, legParts[i]);
+                        }
+                        if ((totalLegEff / legParts.Count) < 0.15f)
+                            return true;
+                    }
+                }
+
+                return false;
             }
 
             private static void Postfix(Pawn_HealthTracker __instance, Pawn ___pawn, DamageInfo? dinfo, Hediff hediff)
@@ -8300,24 +8433,8 @@ namespace TorannMagic
         {
             public static void Postfix(ColonistBarColonistDrawer __instance, ref Rect rect, Pawn colonist)
             {
-                if (colonist.Dead) return;
-
-                var traitIconValue = ColonistBarColonistDrawerCache.GetOrCreate(
-                    colonist.thingIDNumber,
-                    colonist,
-                    ResolveColonistBarIconFunc,
-                    5);
-
-                // Skip rendering if there's nothing to render
-                if (traitIconValue == null) return;
-
-                // Otherwise render away!
-                float num = 20f * Find.ColonistBar.Scale * ModOptions.Settings.Instance.classIconSize;
-                Vector2 vector = new Vector2(rect.x + 1f, rect.yMin + 1f);
-                rect = new Rect(vector.x, vector.y, num, num);
-                GUI.DrawTexture(rect, traitIconValue.IconTexture);
-                TooltipHandler.TipRegion(rect, traitIconValue.IconType.Translate());
-                vector.x += num;
+                // Class icons are now drawn crisp and vanilla-styled left of the pawn name via ColonistBarClassIcons.
+                return;
             }
         }
 
@@ -8709,6 +8826,11 @@ namespace TorannMagic
         [HarmonyPatch(typeof(WorkGiver_DoBill), "JobOnThing", null)]
         public static class RuneCarving_WorkGiver_Patch
         {
+            public static void Prefix(Pawn pawn, bool forced, out Pawn __state)
+            {
+                __state = forced ? RuneCarvingSurgeryGuard.EnterForcedBill(pawn) : null;
+            }
+
             public static void Postfix(ref Job __result, Pawn pawn, Thing thing, bool forced = false)
             {
                 if (__result == null || pawn == null || thing is not IBillGiver) return;
@@ -8722,6 +8844,12 @@ namespace TorannMagic
                     __result = null;
                 }
             }
+
+            public static void Finalizer(bool forced, Pawn __state)
+            {
+                if (forced)
+                    RuneCarvingSurgeryGuard.ExitForcedBill(__state);
+            }
         }
 
         [HarmonyPatch(typeof(Bill), nameof(Bill.PawnAllowedToStartAnew))]
@@ -8732,9 +8860,10 @@ namespace TorannMagic
                 if (!__result || __instance == null || p == null) return;
                 RecipeDef recipe = __instance.recipe;
                 if (!RuneCarvingSurgeryGuard.IsRuneCarvingRecipe(recipe)) return;
-                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(p, recipe, __instance, forced: false, out string failReason))
+                bool forced = RuneCarvingSurgeryGuard.IsForcedFor(p);
+                if (!RuneCarvingSurgeryGuard.CanPawnPerformRuneSurgery(p, recipe, __instance, forced, out string failReason))
                 {
-                    if (!string.IsNullOrEmpty(failReason))
+                    if (forced && !string.IsNullOrEmpty(failReason))
                         Verse.AI.JobFailReason.Is(failReason);
                     __result = false;
                 }
@@ -8969,21 +9098,9 @@ namespace TorannMagic
             {
                 try
                 {
-                    MemeDef meme = DefDatabase<MemeDef>.GetNamedSilentFail("TM_Transcendent");
-                    PreceptDef preceptDef = DefDatabase<PreceptDef>.GetNamedSilentFail("TM_BestowMightRitual");
-                    RitualPatternDef pattern = DefDatabase<RitualPatternDef>.GetNamedSilentFail("TM_GiftingRitualMight");
-                    if (meme == null || preceptDef == null || pattern == null || Find.IdeoManager == null)
-                    {
-                        return;
-                    }
-                    foreach (Ideo ideo in Find.IdeoManager.IdeosListForReading)
-                    {
-                        if (!ideo.memes.Contains(meme) || ideo.PreceptsListForReading.Any((Precept p) => p.def == preceptDef))
-                        {
-                            continue;
-                        }
-                        ideo.AddPrecept(PreceptMaker.MakePrecept(preceptDef), init: true, fillWith: pattern);
-                    }
+                    // Roles, rituals and opinion precepts required by RWoM memes
+                    // (Transcendent, Witch Hunters, Martial Creed).
+                    TorannMagic.Ideology.TM_IdeoMemeSync.SyncAll();
                 }
                 catch (Exception ex)
                 {

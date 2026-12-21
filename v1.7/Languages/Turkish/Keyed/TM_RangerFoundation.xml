@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadRangerTraining>Korucu Eğitimi çalış — klasik saha becerisi ve iş dengeleri (kalıcı)</TM_ReadRangerTraining>
+  <TM_ReadRangerTrailLore>İz Bilgisi çalış — açık havada eşyaları daha hızlı taşı (kalıcı)</TM_ReadRangerTrailLore>
+  <TM_TrailLoreName>İz Bilgisi</TM_TrailLoreName>
+  <TM_TrailLoreTraining>Açık gökyüzü altında taşıma işi yaparken %2 daha hızlı hareket et. Her kademe 2 yüzde puanı ekler, en fazla %10.</TM_TrailLoreTraining>
+</LanguageData>

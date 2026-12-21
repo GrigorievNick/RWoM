@@ -46,7 +46,7 @@ internal static class WorkshopUpdateWeatherOculusTests
 
     private static bool StubSkipGraphics() => false;
 
-    private static void EnsureHeadlessGraphicsStubbed()
+    internal static void EnsureHeadlessGraphicsStubbed()
     {
         using var mainThread = new MainThreadScope();
         var harmonyAsm = Assembly.Load("0Harmony");
@@ -73,6 +73,7 @@ internal static class WorkshopUpdateWeatherOculusTests
             LoadedModManager.RunningModsListForReading.Clear();
             RuntimeHelpers.RunClassConstructor(typeof(ShaderDatabase).TypeHandle);
             RuntimeHelpers.RunClassConstructor(typeof(BaseContent).TypeHandle);
+            RuntimeHelpers.RunClassConstructor(typeof(Projectile).TypeHandle);
         }
         finally
         {
@@ -164,6 +165,14 @@ internal static class WorkshopUpdateWeatherOculusTests
             Check.Equal(false, alert.GetReport().active, "Alert inactive when player disables showWorkshopUpdateNotifications");
             Settings.Instance.showWorkshopUpdateNotifications = true;
             Check.Equal(true, alert.GetReport().active, "Alert re-activates when toggle turned back on");
+
+            TM_WorkshopUpdateMonitor.SetNotificationsEnabled(false);
+            Check.Equal(false, Settings.Instance.showWorkshopUpdateNotifications, "SetNotificationsEnabled(false) clears setting");
+            Check.Equal(false, TM_WorkshopUpdateMonitor.HasActionableUpdate, "HasActionableUpdate false when notifications disabled");
+            Check.Equal(false, alert.GetReport().active, "Alert inactive after SetNotificationsEnabled(false)");
+            TM_WorkshopUpdateMonitor.SetNotificationsEnabled(true);
+            Check.Equal(true, Settings.Instance.showWorkshopUpdateNotifications, "SetNotificationsEnabled(true) restores setting");
+            Check.Equal(true, TM_WorkshopUpdateMonitor.HasActionableUpdate, "HasActionableUpdate true after re-enabling notifications");
 
             TM_WorkshopUpdateMonitor.RemindLater();
             Check.Equal(false, alert.GetReport().active, "RemindLater snoozes alert for current session");

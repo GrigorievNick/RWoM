@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Plant_Pomanasyrrium.label>pomanasiryum çalısı</TM_Plant_Pomanasyrrium.label>
+  <TM_Plant_Pomanasyrrium.description>Pomanasiryum efsanelerle çevrilidir: meyvelerinin bilgelik, kavrayış ve zihin berraklığı bahşettiğine inanılır. Bu bitkiyi yetiştirmek zordur ve verimi sıradan ekinlerden belirgin şekilde düşüktür; bu yüzden çiftçiler ve bahçıvanlar ona isteksiz yaklaşır.
+
+Çoğunlukla kısaca pomana denen pomanasiryum meyvesi çiğ yenebilir. Tadı hoştur ancak besleyici değildir. Ambrosia gibi pomana da hafif bir öfori ve ruhsal yükselme hissi verir.</TM_Plant_Pomanasyrrium.description>
+  <TM_RawPomanasyrrium.label>Pomana meyvesi</TM_RawPomanasyrrium.label>
+  <TM_RawPomanasyrrium.description>Gün batımı turuncusundan koyu mora kadar tonlarda parlayan yumruk büyüklüğünde bir meyve. Pomana bir lezzet sayılır ve genellikle çiğ tüketilir. Hafif bir öfori ve zihinsel yükselme hissi uyandırır; ayrıca bilinci aralayıp düşünceleri berraklaştırdığına inanılır.</TM_RawPomanasyrrium.description>
+  <TM_RawPomanaMash.label>pomana püresi</TM_RawPomanaMash.label>
+  <TM_RawPomanaMash.description>Ham pomanasiryumdan siryum çıkarılırken ortaya çıkan acı ve iştahsız yan ürün. Bu yan ürün bir miktar besin değerini korur, ancak çoğunlukla hayvan tüketimi veya yemekler için besin tabanı olarak bırakılır.</TM_RawPomanaMash.description>
+  <TM_Syrrium.label>Siryum</TM_Syrrium.label>
+  <TM_Syrrium.description>Siryum, etken madde posadan ayrılana kadar meyve kütlesinin kaynatılmasıyla pomanadan elde edilir. Saf haliyle çiğ pomanadan daha güçlüdür ve aslında bir uyuşturucudur: hafif bağımlılık yapabilir ve zamanla güven ile ruhsal dengeyi onda aramaya alıştırır.
+
+Sıradan insanlar için pomanasiryumun bahşettiği söylenen kavrayış ve berraklık hikâyeleri efsane olarak kalır. Büyücüler içinse bu özellikler kısmen gerçektir. Doğru arıtılmış siryum manaya erişimi genişletir, akışını ve çıkışını hızlandırır ve arkana gücünü kullanmak için gereken çabayı azaltır.</TM_Syrrium.description>
+  <TM_Syrrium.ingestible.ingestCommandString>{0} iç</TM_Syrrium.ingestible.ingestCommandString>
+  <TM_Syrrium.ingestible.ingestReportString>{0} içiliyor.</TM_Syrrium.ingestible.ingestReportString>
+  <TM_Plant_Paracyte.label>parasit dikenliği</TM_Plant_Paracyte.label>
+  <TM_Plant_Paracyte.description>Parasit dikenliği, arkana terlemesi sırasında mana emen ve onu bir kozada biriktiren genetiği değiştirilmiş bir bitkidir. Koza olgunlaşıp sertleştiğinde majisit olarak toplanabilir. Bitkinin geri kalanı neredeyse cam gibi dikenlerden ve sert saplardan oluşur.
+
+Parasit yetiştirmek zordur ve onu güvenle ekip biçmek yalnızca deneyimli bitki uzmanlarının elinden gelir.
+
+Not: aşırı parasit bitkisi, sayıları yumuşak sınırı aştığında haritadaki büyücülerin mana yenilenmesini azaltır.</TM_Plant_Paracyte.description>
+  <TM_Plant_Briar.label>dikenli sarmaşıklar</TM_Plant_Briar.label>
+  <TM_Plant_Briar.description>Üzerinden geçen her hareketi yavaşlatan acımasız dikenlerle kaplı dolaşık odunsu sürgün tehlikesi. Bu dikenler jilet gibi keskindir ve kalın giysileri bile delebilir.</TM_Plant_Briar.description>
+</LanguageData>

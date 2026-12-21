@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CommanderWorkCrew.label>İş Ekibi</TM_CommanderWorkCrew.label>
+  <TM_CommanderWorkCrew.description>Yakındaki en fazla üç müttefike çalışma emri verir. Kabul edilen emirler, işlerine devam ederken 30 saniye boyunca %10/15/20 çalışma hızı sağlar. %20 dayanıklılık harcar. Bekleme süresi 45 saniye.</TM_CommanderWorkCrew.description>
+  <TM_CommanderRally.label>Toplanma Noktası</TM_CommanderRally.label>
+  <TM_CommanderRally.description>12 hücre içinde bir nokta belirler. Üç hücrelik yarıçapındaki kabul eden en fazla 2/3/4 müttefik, sekiz saniye boyunca 15 koruma kazanır. %25 dayanıklılık harcar. Bekleme süresi 40 saniye.</TM_CommanderRally.description>
+  <TM_CommanderOperationEvac.label>Herkes Eve: tahliye</TM_CommanderOperationEvac.label>
+  <TM_CommanderOperationEvac.description>Beş saniyelik hazırlığın ardından kabul eden en fazla dört müttefik, 20 saniye boyunca %20 hız ve 25 koruma kazanır. Komutan konumunu ve görüş hattını korumalıdır. %60 dayanıklılık harcar. Her iki operasyon modu da iki günlük ortak bekleme süresini paylaşır.</TM_CommanderOperationEvac.description>
+  <TM_CommanderOperationAid.label>Herkes Eve: acil çalışma</TM_CommanderOperationAid.label>
+  <TM_CommanderOperationAid.description>Beş saniyelik hazırlığın ardından kabul eden en fazla dört kurtarma, tedavi veya onarım işçisini 20 saniye boyunca güçlendirir. Tüm malzemeler normal şekilde tüketilir. Her iki mod da komuta yorgunluğu verir ve iki günlük ortak bekleme süresini paylaşır.</TM_CommanderOperationAid.description>
+</LanguageData>

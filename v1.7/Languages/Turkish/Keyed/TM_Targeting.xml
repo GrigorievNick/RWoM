@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConfirmApproachRange>{0}: hedef menzil dışında — yaklaşıp {1} yapmak için tekrar tıkla.</TM_ConfirmApproachRange>
+  <TM_ConfirmApproachLoS>{0}: görüş hattı yok — görüş açısına girip {1} yapmak için hedefe tekrar tıkla.</TM_ConfirmApproachLoS>
+  <TM_ConfirmApproachCursor>Hareket edip kullanmak için tekrar tıkla</TM_ConfirmApproachCursor>
+</LanguageData>

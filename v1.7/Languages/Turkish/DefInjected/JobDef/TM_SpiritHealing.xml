@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritHeal.reportString>ruh konağı aracılığıyla iyileştiriyor.</TM_SpiritHeal.reportString>
+  <TM_SpiritAdvancedHeal.reportString>ruh konağı aracılığıyla gelişmiş iyileştirme yapıyor.</TM_SpiritAdvancedHeal.reportString>
+  <TM_SpiritPurify.reportString>ruh konağı aracılığıyla arındırıyor.</TM_SpiritPurify.reportString>
+  <TM_SpiritRegenerate.reportString>ruh konağı aracılığıyla yenilenme büyüsü yapıyor.</TM_SpiritRegenerate.reportString>
+</LanguageData>

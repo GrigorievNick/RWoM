@@ -2342,8 +2342,8 @@ namespace TorannMagic
                     IntVec3 curCell;
                     Pawn victim = new Pawn();
 
-                    float radius = 3f;
-                    if (ModOptions.Settings.Instance.AIHardMode)
+                    float radius = Mathf.Clamp(ModOptions.Settings.Instance?.deathExplosionRadius ?? 3f, 1f, 15f);
+                    if (ModOptions.Settings.Instance?.AIHardMode == true)
                     {
                         radius *= 1.5f;
                     }

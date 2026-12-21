@@ -141,8 +141,10 @@ namespace TorannMagic.Visuals
             if (ModOptions.Settings.Instance?.showClassAura != true) return false;
             if (pawn == null || !pawn.Spawned || pawn.Dead || pawn.Destroyed || pawn.Downed) return false;
             if (pawn.Map == null || pawn.Position.Fogged(pawn.Map)) return false;
-            // Player colonists show the aura only while Drafted; hostiles & neutrals always show it.
-            if (pawn.Faction == Faction.OfPlayer && !pawn.Drafted) return false;
+            // Player colonists & slaves show the aura only while Drafted; calm colony prisoners hide it
+            // unless actively hostile/aggro (e.g. prison break or berserk).
+            if ((pawn.Faction == Faction.OfPlayer || pawn.IsSlaveOfColony) && !pawn.Drafted) return false;
+            if (pawn.IsPrisonerOfColony && !pawn.HostileTo(Faction.OfPlayer) && !pawn.InAggroMentalState) return false;
             return true;
         }
 

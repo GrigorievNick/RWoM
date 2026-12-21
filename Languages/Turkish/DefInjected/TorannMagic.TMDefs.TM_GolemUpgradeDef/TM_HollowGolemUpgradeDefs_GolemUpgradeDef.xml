@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_HollowRestore.label>parçayı onar</TM_Golem_HollowRestore.label>
+  <TM_Golem_HollowMaxEnergy.label>mana hücresi</TM_Golem_HollowMaxEnergy.label>
+  <TM_Golem_HollowMaxEnergy.description>Maksimum enerjiyi seviye başına 500 artırır. Başlangıç maksimum enerjisi 2500'dür.</TM_Golem_HollowMaxEnergy.description>
+  <TM_Golem_HollowEnergyEfficiency.label>mana dönüştürücüsü</TM_Golem_HollowEnergyEfficiency.label>
+  <TM_Golem_HollowEnergyEfficiency.description>Enerji verimliliğini seviye başına %10 artırır. Başlangıç enerji verimliliği %50'dir.</TM_Golem_HollowEnergyEfficiency.description>
+  <TM_Golem_HollowEnergyRate.label>mana çekicisi</TM_Golem_HollowEnergyRate.label>
+  <TM_Golem_HollowEnergyRate.description>Enerji dolum hızını seviye başına %20 artırır. Başlangıç yenilenme hızı saatte 30 enerjidir.</TM_Golem_HollowEnergyRate.description>
+  <TM_Golem_HollowAxe.label>oyuk balta</TM_Golem_HollowAxe.label>
+  <TM_Golem_HollowAxe.description>Her savuruşta birden fazla rakibi biçen devasa bir savaş baltası ekler. Oyuk balta silah yuvasını kaplar; yalnızca bir silah kuşanılabilir.</TM_Golem_HollowAxe.description>
+  <TM_Golem_HollowStaff.label>Oyuk Asa</TM_Golem_HollowStaff.label>
+  <TM_Golem_HollowStaff.description>Menzilli bir büyü saldırısını etkinleştirir. Oyuk asa silah yuvasını kaplar; yalnızca bir silah kuşanılabilir.</TM_Golem_HollowStaff.description>
+  <TM_Golem_HollowBreastPlate.label>göğüs zırhı</TM_Golem_HollowBreastPlate.label>
+  <TM_Golem_HollowBreastPlate.description>Göğüs ve gövde zırhını artırır:
+Ezici:	+%24
+Kesici:	+%36
+Isı:	+%16
+İsabet:	+%12</TM_Golem_HollowBreastPlate.description>
+  <TM_Golem_HollowHelm.label>miğfer</TM_Golem_HollowHelm.label>
+  <TM_Golem_HollowHelm.description>Başı ve kafatasını korur:
+Ezici:	+%26
+Kesici:	+%9
+Isı:	+%11
+İsabet:	+%15</TM_Golem_HollowHelm.description>
+  <TM_Golem_HollowShoulders.label>omuzluklar</TM_Golem_HollowShoulders.label>
+  <TM_Golem_HollowShoulders.description>Omuzları, yakayı ve boynu korur:
+Ezici:	+%10
+Kesici:	+%23
+Isı:	+%7
+İsabet:	+%8</TM_Golem_HollowShoulders.description>
+  <TM_Golem_HollowCrown.label>Uyanış Tacı</TM_Golem_HollowCrown.label>
+  <TM_Golem_HollowCrown.description>Büyü saldırılarına karşı korumak için kullanıcının iradesini pasif olarak güçlendirir ve hafif fiziksel koruma sağlar. Etkin yetenek diğer büyüleri algılar ve etkisiz hale getirir.
+
+Büyü Yansıtma
+Enerji Maliyeti:	50
+Bekleme Süresi:	6,6 sn
+Menzil:	100c
+Hasar ve yarıçap, yansıtılan büyünün mana maliyetine göre değişir</TM_Golem_HollowCrown.description>
+  <TM_Golem_HollowCloak.label>Solan Pelerin</TM_Golem_HollowCloak.label>
+  <TM_Golem_HollowCloak.description>Solan pelerin, az miktarda koruma sağlarken kullanıcının temel hareket hızını pasif olarak artırır. Ayrıca enerji harcayarak haritadaki başka bir konuma anında geçmesini sağlar. Kullanıcı düşmanların yakınındaki bir konuma geçerse, hedefin yakınındaki her düşmanı bir çürüme patlaması vurur.
+
+Ezici:	+%12
+Kesici:	+%6
+Isı:	+%18
+Uyum: +%10
+Hareket Hızı +1c/sn
+
+Solmuş Çürüme
+Enerji Maliyeti:	30
+Bekleme Süresi:	10 sn
+Minimum Menzil:	10c
+Maksimum Menzil:	200c
+Çürüme Yarıçapı:	4c
+İsabet Şansı:	%80</TM_Golem_HollowCloak.description>
+  <TM_HollowGolem_CoAFire.label>Arma: Ateş</TM_HollowGolem_CoAFire.label>
+  <TM_HollowGolem_CoAFire.description>İstatistikleri pasif olarak artırır ve "Çürük Dokunuş"u güçlendirerek ek olarak 10 + 5*seviye ateş hasarı verir:
+Hız:	+[0.2s/0.3s/0.35s]
+Isı Koruması:	+[30%/50%/60%]
+Yetenek Bekleme Süresi:	-[10%/20%/30%]
+İşleme Hızı:	+[10%/20%/30%]
+Hasar Direnci:	[85%/80%/75%]
+
+Ateş Soğurma
+Enerji Maliyeti:	0
+Bekleme Süresi:	2,5 sn
+Yarıçap:	4c
+Ateş başına can yenilenmesi: 10
+*Yalnızca tek bir Arma kullanılabilir, ancak geliştirilebilir*</TM_HollowGolem_CoAFire.description>
+  <TM_HollowGolem_CoAIce.label>Arma: Su</TM_HollowGolem_CoAIce.label>
+  <TM_HollowGolem_CoAIce.description>İstatistikleri pasif olarak artırır ve "Çürük Dokunuş"u güçlendirerek goleme 8 + 4*seviye ve en yakın müttefike aynı miktarda can yeniler.
+Zırh:		+[5%/10%/15%]
+Yetenek Bekleme Süresi:	-[10%/20%/30%]
+İşleme Hızı:	+[10%/20%/30%]
+Hasar Direnci:	[85%/80%/75%]
+*Yalnızca tek bir Arma kullanılabilir, ancak geliştirilebilir*</TM_HollowGolem_CoAIce.description>
+  <TM_HollowGolem_CoAArcane.label>Arma: Arkana</TM_HollowGolem_CoAArcane.label>
+  <TM_HollowGolem_CoAArcane.description>İstatistikleri pasif olarak artırır ve "Çürük Dokunuş"u güçlendirerek vuruş başına 20 + 5*seviye enerji yeniler.
+Yetenek Bekleme Süresi:	-[12%/24%/36%]
+Yetenek Hasarı:		+[10%/20%/30%]
+İşleme Hızı:		+[15%/30%/45%]
+Hasar Direnci:	[85%/80%/75%]
+*Yalnızca tek bir Arma kullanılabilir, ancak geliştirilebilir*</TM_HollowGolem_CoAArcane.description>
+  <TM_HollowGolem_CoADeath.label>Arma: Ölüm</TM_HollowGolem_CoADeath.label>
+  <TM_HollowGolem_CoADeath.description>İstatistikleri pasif olarak artırır ve "Çürük Dokunuş"u güçlendirerek etkinliğini %50 artırır ve iki kez saldırmasını sağlar.
+Zırh:		+[5%/10%/15%]
+Yetenek Bekleme Süresi:	-[8%/16%/24%]
+Yetenek Hasarı:	+[10%/20%/30%]
+İşleme Hızı:	+[15%/30%/45%]
+Hasar Direnci:	[85%/80%/75%]
+*Yalnızca tek bir Arma kullanılabilir, ancak geliştirilebilir*</TM_HollowGolem_CoADeath.description>
+  <TM_Golem_HollowPGFire.label>Koruma Taşı: Ateş</TM_Golem_HollowPGFire.label>
+  <TM_Golem_HollowPGFire.description>Ateş koruma taşı, golemin kendisini Yanan Öfke kalkanıyla ateşle sarmasını sağlar. Yanan Öfke tüm saldırılardan alınan hasarı %35 azaltır, yaraları dağlar, sersemlemeyi önler ve yakındaki düşmanları yakar.
+
+Enerji Maliyeti: 120
+Bekleme Süresi: 1200 sn
+Süre: 100 sn
+*Yalnızca tek bir Koruma Taşı kullanılabilir*</TM_Golem_HollowPGFire.description>
+  <TM_Golem_HollowPGIce.label>Koruma Taşı: Su</TM_Golem_HollowPGIce.label>
+  <TM_Golem_HollowPGIce.description>Su koruma taşı, golemin gelen saldırılardan kaçınmasını sağlar. Saldırıdan kaçınma şansı golemin enerji yüzdesiyle orantılıdır. Her kaçınma golemin enerjisini 5 azaltır. Bu yetenek, golemin enerji eşiği yetenek kullanmak için gereken minimum seviyenin üzerinde olduğu sürece etkin kalır.
+*Yalnızca tek bir Koruma Taşı kullanılabilir*</TM_Golem_HollowPGIce.description>
+  <TM_Golem_HollowPGArcane.label>Koruma Taşı: Arkana</TM_Golem_HollowPGArcane.label>
+  <TM_Golem_HollowPGArcane.description>Arkana koruma taşı, golemin menzilli düşman saldırganlarını Umutsuzluk Kuyusu adı verilen ters bir kalkanla çevrelemesini sağlar. Umutsuzluk Kuyusu mermilerin içeri girmesine izin verir ancak dışarı çıkmasını engeller.
+
+Enerji Maliyeti:	40
+Bekleme Süresi:	360
+Menzil:		60
+Süre:	20 sn
+*Yalnızca tek bir Koruma Taşı kullanılabilir*</TM_Golem_HollowPGArcane.description>
+  <TM_Golem_HollowPGDeath.label>Koruma Taşı: Ölüm</TM_Golem_HollowPGDeath.label>
+  <TM_Golem_HollowPGDeath.description>Ölüm koruma taşı golemi lanetli bir aura ile çevreler. 15 kare içindeki düşmanlar, irade gücünü ve savaş yeteneklerini zayıflatan bir lanete yakalanabilir. Kaç düşman etkilenirse etkilensin enerji maliyeti her zaman 10'dur.
+
+Aura Menzili:	15
+Darbe Sıklığı:	12 sn
+Enerji Maliyeti:	darbe başına 10 enerji
+*Yalnızca tek bir Koruma Taşı kullanılabilir*</TM_Golem_HollowPGDeath.description>
+  <TM_Golem_HollowPGDoom.label>Koruma Taşı: Ölüm Uçurumu</TM_Golem_HollowPGDoom.label>
+  <TM_Golem_HollowPGDoom.description>Ölüm Uçurumu koruma taşı düşmanları ölümlülüklerinin ağırlığıyla lanetler. 36 kare içindeki düşmanlar hareketi yavaşlatan bir lanete yakalanabilir.
+
+Aura Menzili:	36
+Darbe Sıklığı:	10 sn
+Enerji Maliyeti:	kişi başına 8 enerji
+*Yalnızca tek bir Koruma Taşı kullanılabilir*</TM_Golem_HollowPGDoom.description>
+  <TM_Golem_HollowFGFire.label>Odak Taşı: Ateş</TM_Golem_HollowFGFire.label>
+  <TM_Golem_HollowFGFire.description>Ateş odak taşı, golemin element ateşini şiddetli bir ateş oku yağmuruna yoğunlaştırmasını sağlar. Bir hedefin 8 kare çevresindeki düşmanlara 20 ateş oku fırlatır.
+
+Enerji Maliyeti: 20
+Minimum Menzil: 6
+Maksimum Menzil: 80
+*Yalnızca tek bir Odak Taşı kullanılabilir*</TM_Golem_HollowFGFire.description>
+  <TM_Golem_HollowFGIce.label>Odak Taşı: Buz</TM_Golem_HollowFGIce.label>
+  <TM_Golem_HollowFGIce.description>Buz odak taşı, golemin element buzunu hızlı bir buz oku akışına yoğunlaştırmasını sağlar. Bir hedefin 12 kare çevresindeki düşmanlara 20 buz oku fırlatır.
+
+Enerji Maliyeti: 30
+Minimum Menzil: 8
+Maksimum Menzil: 80
+*Yalnızca tek bir Odak Taşı kullanılabilir*</TM_Golem_HollowFGIce.description>
+  <TM_Golem_HollowFGArcane.label>Odak Taşı: Arkana</TM_Golem_HollowFGArcane.label>
+  <TM_Golem_HollowFGArcane.description>Arkana odak taşı, golemin karanlık enerjiyi devasa bir gölge okunda yoğunlaştırmasını sağlar. Hedefe tek bir patlayıcı gölge oku fırlatır. Aşırı menzil.
+
+Enerji Maliyeti: 50
+Minimum Menzil: 10
+Maksimum Menzil: 120
+*Yalnızca tek bir Odak Taşı kullanılabilir*</TM_Golem_HollowFGArcane.description>
+  <TM_Golem_HollowFGDeath.label>Odak Taşı: Ölüm</TM_Golem_HollowFGDeath.label>
+  <TM_Golem_HollowFGDeath.description>Ölüm odak taşı golemi ölüm enerjisi yayan bir alanla çevreler. Yakındaki düşmanlara düzenli olarak saldırır. Golemin 10 kare çevresinde herhangi bir piyon öldüğünde ek bir saldırı kazanır.
+
+Enerji Maliyeti: 10
+Menzil: 10
+*Yalnızca tek bir Odak Taşı kullanılabilir*</TM_Golem_HollowFGDeath.description>
+  <TM_Golem_HollowAffinityFire.label>ateş yatkınlığı</TM_Golem_HollowAffinityFire.label>
+  <TM_Golem_HollowAffinityFire.description>Oyuk golemin içindeki arkana enerjisi element ateşiyle iç içedir. Bu yatkınlık golemin gözlerinin kırmızımsı turuncu parlamasına neden olur. Ateş yatkınlığı goleme ek istatistikler kazandırır:
+Hareket: +[25/40/50]%
+Sağlık:	+[40/60/75]%
+*Her golem için yalnızca bir yatkınlık türüne izin verilir*</TM_Golem_HollowAffinityFire.description>
+  <TM_Golem_HollowAffinityIce.label>su yatkınlığı</TM_Golem_HollowAffinityIce.label>
+  <TM_Golem_HollowAffinityIce.description>Oyuk golemin içindeki arkana enerjisi element suyuyla iç içedir. Bu yatkınlık golemin gözlerinin açık mavi parlamasına neden olur. Su yatkınlığı goleme ek istatistikler kazandırır:
+Hareket: +[20/30/35]%
+Sağlık:	+[50/75/90]%
+*Her golem için yalnızca bir yatkınlık türüne izin verilir*</TM_Golem_HollowAffinityIce.description>
+  <TM_Golem_HollowAffinityArcane.label>arkana yatkınlığı</TM_Golem_HollowAffinityArcane.label>
+  <TM_Golem_HollowAffinityArcane.description>Oyuk golemin içindeki arkana enerjisi daha da güçlenir. Bu yatkınlık golemin gözlerinin macenta renginde parlamasına neden olur. Arkana yatkınlığı goleme ek istatistikler kazandırır:
+Hareket: +[15/25/30]%
+Sağlık:	+[55/85/100]%
+*Her golem için yalnızca bir yatkınlık türüne izin verilir*</TM_Golem_HollowAffinityArcane.description>
+  <TM_Golem_HollowAffinityDeath.label>ölüm yatkınlığı</TM_Golem_HollowAffinityDeath.label>
+  <TM_Golem_HollowAffinityDeath.description>Oyuk golemin içindeki arkana enerjisi ölüm büyüsüyle iç içedir. Bu yatkınlık golemin gözlerinin yeşil parlamasına neden olur. Ölüm yatkınlığı goleme ek istatistikler kazandırır:
+Hareket: +[10/15/20]%
+Sağlık:	+[65/90/110]%
+*Her golem için yalnızca bir yatkınlık türüne izin verilir*</TM_Golem_HollowAffinityDeath.description>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.label>Sönmüş Alev Küresi</TM_Golem_HollowOrbOfExtinguishedFlames.label>
+  <TM_Golem_HollowOrbOfExtinguishedFlames.description>Haritada öldürülen her piyon için etkin araştırma teknolojisinde kazanılan puanlar artar. Küre ayrıca 25 kare içindeki her türlü ateşi algılayıp söndürecek şekilde açılıp kapatılabilir ve soluk gümüş bir ışık yayar. Bu etkiler yalnızca oyuk golem hareketsiz durumdayken etkindir.</TM_Golem_HollowOrbOfExtinguishedFlames.description>
+  <TM_Golem_HollowFlamesOfDevouringApathy.label>Yutucu Kayıtsızlık Alevleri</TM_Golem_HollowFlamesOfDevouringApathy.label>
+  <TM_Golem_HollowFlamesOfDevouringApathy.description>Sıcaklığı etkin olarak düzenler ve 25 kare içindeki her türlü kiri yok eder. Soluk mistik bir ışık yayar. Bu etkiler yalnızca oyuk golem hareketsiz durumdayken etkindir.</TM_Golem_HollowFlamesOfDevouringApathy.description>
+</LanguageData>

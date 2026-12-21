@@ -1,5 +1,13 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>árvore do conhecimento</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>Aprenda a cultivar a antiga Árvore do Conhecimento e a combinar sua madeira ressonante com tinta de magicita em uma mesa de escrita para produzir Notas de Desenvolvimento para o Atlas da Colônia.</TM_TreeOfKnowledge.description>
+  <TM_ColonyHeartResearch.label>coração da colônia</TM_ColonyHeartResearch.label>
+  <TM_ColonyHeartResearch.description>Permite construir o Coração da Colónia e os Subnúcleos do Atlas, e inscrever Códices Etéreos.</TM_ColonyHeartResearch.description>
+  <TM_HeartStabilization_I.label>estabilização do coração I</TM_HeartStabilization_I.label>
+  <TM_HeartStabilization_I.description>Harmoniza o Coração da Colónia, reduzindo permanentemente o consumo passivo de mana em 20%.</TM_HeartStabilization_I.description>
+  <TM_HeartStabilization_II.label>estabilização do coração II</TM_HeartStabilization_II.label>
+  <TM_HeartStabilization_II.description>Refina a contenção etérea do Coração da Colónia, reduzindo permanentemente o consumo passivo de mana em 40%.</TM_HeartStabilization_II.description>
+  <TM_HeartStabilization_III.label>estabilização do coração III</TM_HeartStabilization_III.label>
+  <TM_HeartStabilization_III.description>Atinge ressonância supercondutora no Coração da Colónia, reduzindo permanentemente o consumo passivo de mana em 60%.</TM_HeartStabilization_III.description>
 </LanguageData>

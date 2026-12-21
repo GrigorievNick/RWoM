@@ -50,20 +50,46 @@ namespace TorannMagic
         internal static bool Open(Map map,IntVec3 cell) => map != null && cell.IsValid && cell.InBounds(map) &&
             cell.Standable(map) && cell.GetFirstPawn(map) == null && !cell.ContainsStaticFire(map);
 
+        private bool IsCustomScornVariant =>
+            localAbilityDef != null
+            && localAbilityDef != RankSpell
+            && localAbilityDef.MainVerb?.defaultProjectile?.thingClass == typeof(Projectile_Scorn);
+
+        private static MightAbility FindMightAbility(Pawn owner, TMAbilityDef activeDef)
+        {
+            var powers = owner?.GetCompAbilityUserMight()?.AbilityData?.Powers;
+            if (powers == null || activeDef == null) return null;
+            return powers.OfType<MightAbility>().FirstOrDefault(a => a.Def == activeDef)
+                ?? powers.OfType<MightAbility>().FirstOrDefault(a => a.Def?.MainVerb?.abilityDef == activeDef)
+                ?? powers.OfType<MightAbility>().FirstOrDefault(a => activeDef.MainVerb?.abilityDef != null && a.Def == activeDef.MainVerb.abilityDef);
+        }
+
         internal void BindLaunch(Pawn body)
         {
             pawn = body;
             var job = body?.CurJob;
             var endpoint = job?.globalTarget ?? GlobalTargetInfo.Invalid;
             orderedCargo = job?.targetC.Thing;
-            admitted = job != null && endpoint.Map == Map && endpoint.Cell == LandingCell(usedTarget.Cell,Map) && Open(Map,endpoint.Cell);
+            var expectedLanding = LandingCell(usedTarget.Cell, Map);
+            bool strictEndpoint = !IsCustomScornVariant || endpoint.IsValid;
+            admitted = job != null && expectedLanding.IsValid && Open(Map, expectedLanding)
+                && (!strictEndpoint || (endpoint.Map == Map && endpoint.Cell == expectedLanding));
             if (!admitted) return;
-            landing = endpoint.Cell;
+            landing = strictEndpoint ? endpoint.Cell : expectedLanding;
             consent = ManualTravelSafety.HasConsent(body,job,Map,landing);
         }
 
         protected override void ReadRanks(Pawn owner,TMAbilityDef spell)
         {
+            if (IsCustomScornVariant && localAbilityDef is TMAbilityDef customDef && customDef.staminaCost > 0f)
+            {
+                var might = owner.GetCompAbilityUserMight();
+                pwrVal = might?.MightData?.GetSkill_Power(customDef)?.level ?? 0;
+                verVal = might?.MightData?.GetSkill_Versatility(customDef)?.level ?? 0;
+                strength = might?.mightPwr ?? 1f;
+                if (ModOptions.Settings.Instance.AIHardMode && !owner.IsColonist) pwrVal = verVal = 1;
+                return;
+            }
             var magic = owner.GetCompAbilityUserMagic();
             pwrVal = magic?.MagicData.GetSkill_Power(spell)?.level ?? 0;
             verVal = magic?.MagicData.GetSkill_Versatility(spell)?.level ?? 0;
@@ -84,15 +110,34 @@ namespace TorannMagic
             {
                 pawn ??= launcher as Pawn;
                 landing = LandingCell(Position,Map);
-                admitted = pawn?.Spawned == true && pawn.Map == Map && localAbilityDef == RankSpell && SafeLanding();
+                admitted = pawn?.Spawned == true && pawn.Map == Map && (localAbilityDef == RankSpell || IsCustomScornVariant) && SafeLanding();
             }
             if (!admitted || pawn?.Spawned != true || pawn.Map != Map || pawn.Dead || pawn.Downed ||
                 pawn.Position == landing || landing != LandingCell(Position,Map) || !SafeLanding()) return false;
             var owner = SkillOwner;
-            var power = owner == pawn ? owner.GetCompAbilityUserMagic()?.AbilityData.Powers.OfType<MagicAbility>()
-                .FirstOrDefault(a => a.Def == RankSpell) : SpiritHostedBolt.Find(pawn,owner,RankSpell);
+            PawnAbility power;
+            if (owner == pawn)
+            {
+                if (IsCustomScornVariant && localAbilityDef is TMAbilityDef customDef && customDef.staminaCost > 0f)
+                {
+                    power = FindMightAbility(owner, customDef);
+                }
+                else
+                {
+                    power = owner.GetCompAbilityUserMagic()?.AbilityData.Powers.OfType<MagicAbility>()
+                        .FirstOrDefault(a => a.Def == RankSpell);
+                    if (power == null && IsCustomScornVariant && localAbilityDef is TMAbilityDef fallbackDef)
+                        power = (PawnAbility)FindMightAbility(owner, fallbackDef)
+                            ?? owner.GetCompAbilityUserMagic()?.AbilityData.Powers.OfType<MagicAbility>()
+                                .FirstOrDefault(a => a.Def == fallbackDef);
+                }
+            }
+            else
+            {
+                power = SpiritHostedBolt.Find(pawn,owner,RankSpell);
+            }
             if (!legacyPaid && (power == null || (owner == pawn ? !power.CanCastPowerCheck(pawn.Faction?.IsPlayer == true ?
-                AbilityContext.Player : AbilityContext.AI,out _) : !SpiritHostedBolt.Ready(pawn,power)))) return false;
+                AbilityContext.Player : AbilityContext.AI,out _) : !SpiritHostedBolt.Ready(pawn,power as MagicAbility)))) return false;
 
             if (ModCheck.Validate.GiddyUp.Core_IsInitialized()) ModCheck.GiddyUp.ForceDismount(pawn);
             origin = pawn.Position;
@@ -115,7 +160,7 @@ namespace TorannMagic
                 if (!legacyPaid)
                 {
                     if (owner == pawn) ManualTravelSafety.Settle(power);
-                    else ManualTravelSafety.SettleHosted(power,pawn);
+                    else ManualTravelSafety.SettleHosted((MagicAbility)power,pawn);
                 }
                 return true;
             }

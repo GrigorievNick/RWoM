@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <JobDriver_DoMagicBill.reportString>TargetA üzerinde büyülü çalışma yapıyor.</JobDriver_DoMagicBill.reportString>
+  <JobDriver_AssistMagicCircle.reportString>büyü çemberi hazırlıyor</JobDriver_AssistMagicCircle.reportString>
+  <PlacePoisonTrap.reportString>zehir tuzağı kuruyor</PlacePoisonTrap.reportString>
+  <JobDriver_PlaceLightningTrap.reportString>yıldırım tuzağı yerleştiriyor</JobDriver_PlaceLightningTrap.reportString>
+  <JobDriver_SleepNow.reportString>uyuyor (ninni)</JobDriver_SleepNow.reportString>
+  <JobDriver_Entertain.reportString>eğlendiriyor</JobDriver_Entertain.reportString>
+  <JobDriver_DoFor.reportString>saldırıya hazırlanıyor</JobDriver_DoFor.reportString>
+  <JobDriver_SummonDemon.reportString>kurbanı işaretliyor</JobDriver_SummonDemon.reportString>
+  <JobDriver_PsionicBarrier.reportString>psiyonik bariyer yansıtıyor</JobDriver_PsionicBarrier.reportString>
+  <JobDriver_TM_Teach.reportString>öğretiyor ve akıl hocalığı yapıyor</JobDriver_TM_Teach.reportString>
+  <JobDriver_TM_GotoAndWait.reportString>yerinde bekliyor</JobDriver_TM_GotoAndWait.reportString>
+  <JobDriver_TM_Meditate.reportString>derin meditasyon yapıyor</JobDriver_TM_Meditate.reportString>
+  <JobDriver_TM_Command.reportString>motive ediyor</JobDriver_TM_Command.reportString>
+  <JobDriver_GotoAndCast.reportString>büyülü işle meşgul</JobDriver_GotoAndCast.reportString>
+  <JobDriver_Discord.reportString>nifak yaratıyor</JobDriver_Discord.reportString>
+  <JobDriver_SpiritDrain.reportString>ruh tüketiyor</JobDriver_SpiritDrain.reportString>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Grimoire.label>Büyü Kitabı</TM_Grimoire.label>
+  <TM_Grimoire.description>Büyünün sırlarını açığa çıkaran bir kitap. Okuyucunun kadim büyülere ve mistik güçlere hâkim olmasını sağlar.</TM_Grimoire.description>
+  <TM_CombatManual.label>Savaş el kitabı</TM_CombatManual.label>
+  <TM_CombatManual.description>Yüzlerce savaşta bilenmiş taktik ve dövüş teknikleri üzerine ayrıntılı bir kılavuz.</TM_CombatManual.description>
+</LanguageData>

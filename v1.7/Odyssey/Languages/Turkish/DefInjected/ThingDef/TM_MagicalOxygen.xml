@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MagicalOxygen.label>büyülü oksijen jeneratörü</TM_MagicalOxygen.label>
+  <TM_MagicalOxygen.description>Açık vakumda bile kendi çevresindeki ve bağlı mana fenerlerinin çevresindeki 5 hücrelik yarıçapta solunabilir bir atmosfer oluşturur. Elektrik ve otomatik kaynak geçişi olmadan mana veya majisit kullanır. Her jeneratör saniyede 0,1 mana harcayarak 250 hücreyi besler; tek bir majisit tam güçte 100 saniye yeter. Daha geniş bir alanda, ağa ek jeneratörler bağlanana kadar basınç eksik kalır. 100 mana ve 50 majisit depolar. Isı veya sıcaklık koruması sağlamaz. Hava, bir adet kaçırılan saniyelik besleme kontrolünden sonra korunur; art arda iki kaçırmadan sonra vakum geri döner. Vakum dışındaki gezegenlerde atmosfer modu boşta bekler: kaynak tüketmez, ağdan mana istemez ve otomatik yakıt dönüşümünü başlatmaz. Gezegenlerde VGE boru hattına oksijen beslemek kaynak tüketmeye devam eder.</TM_MagicalOxygen.description>
+  <TM_MagicalOxygen.comps.2.fuelLabel>Majisit</TM_MagicalOxygen.comps.2.fuelLabel>
+  <TM_MagicalOxygen.comps.2.fuelGizmoLabel>Majisit</TM_MagicalOxygen.comps.2.fuelGizmoLabel>
+</LanguageData>

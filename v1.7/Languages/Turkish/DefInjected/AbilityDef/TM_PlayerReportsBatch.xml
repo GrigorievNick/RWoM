@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>kopuş damgası</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>Cadı avcısı, büyücünün üzerine bir kopuş işareti dağlar. Yaklaşık 6 saat boyunca hedef büyü yapamaz ve mevcut manasının yarısı yanar. Eter açık olsa da olmasa da çalışır.</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>büyücülükten korunma</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>Cadı avcısı kısa bir koruma litanyası okur. Kendisi ve 7 hücre yarıçapındaki müttefikleri yaklaşık 12 saat boyunca +%35 uyum zırhı (ışık, gölge ve ölüm büyüsüne karşı koruma) ve -%40 psi duyarlılığı kazanır.</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>nizam komutu</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>Talim ustası bir savaş komutu haykırır. Kendisi ve 9 hücre yarıçapındaki müttefikleri yaklaşık 6 saat boyunca daha hızlı hareket eder, daha hızlı nişan alıp vurur ve acı şokuna daha iyi dayanır. Savaşçılar anında %25 dayanıklılık yeniler.</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>demir disiplin</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>Talim ustası bir müttefikin iradesini çelikleştirir. Yaklaşık bir gün boyunca hedef %40 daha az acı hisseder, daha zor sinir krizi geçirir ve %10 daha hızlı çalışır.</TM_Drillmaster_Discipline.description>
+</LanguageData>

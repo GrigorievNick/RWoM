@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeShell_NecroticMiasma.label>nekro-miazma mermisi üret x2</TM_MakeShell_NecroticMiasma.label>
+  <TM_MakeShell_NecroticMiasma.description>Çelik ve 1 Nekrotik Miazma kristalinden 2 nekro-miazma havan mermisi üret.</TM_MakeShell_NecroticMiasma.description>
+  <TM_MakeShell_NecroticMiasma.jobString>Nekro-miazma mermisi üretiyor.</TM_MakeShell_NecroticMiasma.jobString>
+  <TM_MakeShell_WildSurge.label>Vahşi Eter EMP mermisi üret x2</TM_MakeShell_WildSurge.label>
+  <TM_MakeShell_WildSurge.description>Çelik ve 1 Vahşi Eter kristalinden 2 Vahşi Eter fırtına EMP mermisi üret.</TM_MakeShell_WildSurge.description>
+  <TM_MakeShell_WildSurge.jobString>Vahşi Eter mermisi üretiyor.</TM_MakeShell_WildSurge.jobString>
+  <TM_MakeShell_AnimaGrace.label>Anima arındırma mermisi üret x2</TM_MakeShell_AnimaGrace.label>
+  <TM_MakeShell_AnimaGrace.description>Çelik ve 1 Anima Lütfu kristalinden 2 Anima arındırma mermisi üret.</TM_MakeShell_AnimaGrace.description>
+  <TM_MakeShell_AnimaGrace.jobString>Anima arındırma mermisi üretiyor.</TM_MakeShell_AnimaGrace.jobString>
+  <TM_MakeShell_VoidHaze.label>Hiçlik dehşet mermisi üret x2</TM_MakeShell_VoidHaze.label>
+  <TM_MakeShell_VoidHaze.description>Çelik ve 1 Hiçlik Sisi kristalinden 2 Hiçlik dehşet mermisi üret.</TM_MakeShell_VoidHaze.description>
+  <TM_MakeShell_VoidHaze.jobString>Hiçlik mermisi üretiyor.</TM_MakeShell_VoidHaze.jobString>
+  <TM_NeutralizeNecroticAnimaCrystals.label>nekro ve Anima kristalini nötrleştir (x2 saf)</TM_NeutralizeNecroticAnimaCrystals.label>
+  <TM_NeutralizeNecroticAnimaCrystals.description>1 Nekrotik Miazma kristalini ve 1 Anima Lütfu kristalini birleştir: zıt safsızlıklar birbirini söndürür ve geriye 2 saf mana kristali kalır.</TM_NeutralizeNecroticAnimaCrystals.description>
+  <TM_NeutralizeNecroticAnimaCrystals.jobString>Zıt kristalleri nötrleştiriyor.</TM_NeutralizeNecroticAnimaCrystals.jobString>
+  <TM_NeutralizeWildVoidCrystals.label>Vahşi ve Hiçlik kristalini nötrleştir (x2 saf)</TM_NeutralizeWildVoidCrystals.label>
+  <TM_NeutralizeWildVoidCrystals.description>1 Vahşi Eter kristalini ve 1 Hiçlik Sisi kristalini birleştirerek kaotik dalgalanma ile Hiçlik baskısını birbirine söndürt ve 2 saf mana kristali elde et.</TM_NeutralizeWildVoidCrystals.description>
+  <TM_NeutralizeWildVoidCrystals.jobString>Vahşi ve Hiçlik kristallerini nötrleştiriyor.</TM_NeutralizeWildVoidCrystals.jobString>
+  <TM_DistillSlagToPureCrystal.label>3 safsız kristali saf mana kristaline damıt</TM_DistillSlagToPureCrystal.label>
+  <TM_DistillSlagToPureCrystal.description>Herhangi bir 3 safsız kristali (örneğin Mana Potası egzozundan çıkan Vahşi Eter cürufunu) 1 saf mana kristaline arıt.</TM_DistillSlagToPureCrystal.description>
+  <TM_DistillSlagToPureCrystal.jobString>Safsız kristalleri saf manaya damıtıyor.</TM_DistillSlagToPureCrystal.jobString>
+</LanguageData>

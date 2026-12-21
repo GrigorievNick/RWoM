@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_LightCapacitanceHD.label>Işık Gücü</TM_LightCapacitanceHD.label>
+  <TM_LightCapacitanceHD.description>Büyücünün kullanabileceği birikmiş ışık enerjisi miktarı, ışık büyüsü için bir katalizör görevi görür.</TM_LightCapacitanceHD.description>
+  <TM_LightCapacitanceHD.stages.0.label />
+  <TM_LightBurstHD.label>Kör Edici Parlama</TM_LightBurstHD.label>
+  <TM_LightBurstHD.description>Yoğun ışığın duyu organlarına etkisinden kaynaklanan acı, körlük ve yön kaybı. Yönünü kaybetmiş piyonlar düşmanları müttefiklerden ayırt edemez.</TM_LightBurstHD.description>
+  <TM_LightBurstHD.stages.0.label>buğulu görüş</TM_LightBurstHD.stages.0.label>
+  <TM_LightBurstHD.stages.1.label>körleşmiş</TM_LightBurstHD.stages.1.label>
+  <TM_LightBurstHD.stages.2.label>yönünü kaybetmiş</TM_LightBurstHD.stages.2.label>
+</LanguageData>

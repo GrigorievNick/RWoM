@@ -13,16 +13,40 @@ namespace TorannMagic.ClassProgression
         private static readonly HashSet<Pawn> generating = new HashSet<Pawn>();
         public static ClassDisciplineDef Candidate(Pawn pawn) => Candidates(pawn).FirstOrDefault();
 
+        private static bool IsSupportedTomeQuestClassId(string classId)
+            => classId == WeatherMageProgression.Id || classId == "rwom.chaos" || classId == "rwom.fire"
+                || classId == "rwom.ice" || classId == "rwom.lightning" || classId == "rwom.paladin"
+                || classId == "rwom.summoner" || classId == "rwom.arcanist" || classId == "rwom.priest"
+                || classId == "rwom.necromancer" || classId == "rwom.technomancer" || classId == "rwom.shaman"
+                || classId == "rwom.golemancer" || classId == "rwom.empath" || classId == "rwom.brightmage"
+                || classId == "rwom.chronomancer" || classId == "rwom.enchanter" || classId == "rwom.bloodmage"
+                || classId == "rwom.geomancer" || classId == "rwom.druid" || classId == "rwom.bard"
+                || classId == "rwom.warlock" || classId == "rwom.succubus";
+
+        public static ThingDef RewardBookFor(Pawn pawn, ClassDisciplineDef profile)
+        {
+            if (pawn == null || profile == null || profile.domain != DisciplineDomain.Magic
+                || !ClassIdentity.TryGetState(pawn, out var state))
+                return null;
+            var path = state.Find(profile.profileId);
+            if (path == null || path.Domain != DisciplineDomain.Magic)
+                return null;
+            return path.Stage == InitiationStage.Foundation ? profile.adeptBook
+                : path.Stage == InitiationStage.Adept ? profile.masterBook
+                : null;
+        }
+
         internal static IEnumerable<ClassDisciplineDef> Candidates(Pawn pawn)
         {
             if (!ClassIdentity.TryGetState(pawn, out var state) || (state.Vocation & Vocation.Mage) == 0
                 || ClassInitiation.HasLegacyClass(pawn)) yield break;
             foreach (var path in state.Disciplines)
             {
-                if (path.Stage != InitiationStage.Adept || path.Domain != DisciplineDomain.Magic
-                    || (path.ClassId != WeatherMageProgression.Id && path.ClassId != "rwom.chaos" && path.ClassId != "rwom.fire" && path.ClassId != "rwom.ice" && path.ClassId != "rwom.lightning" && path.ClassId != "rwom.paladin" && path.ClassId != "rwom.summoner" && path.ClassId != "rwom.arcanist" && path.ClassId != "rwom.priest" && path.ClassId != "rwom.necromancer" && path.ClassId != "rwom.technomancer" && path.ClassId != "rwom.shaman" && path.ClassId != "rwom.golemancer" && path.ClassId != "rwom.empath" && path.ClassId != "rwom.brightmage" && path.ClassId != "rwom.chronomancer" && path.ClassId != "rwom.enchanter" && path.ClassId != "rwom.bloodmage" && path.ClassId != "rwom.geomancer" && path.ClassId != "rwom.druid" && path.ClassId != "rwom.bard" && path.ClassId != "rwom.warlock" && path.ClassId != "rwom.succubus")) continue;
+                if ((path.Stage != InitiationStage.Foundation && path.Stage != InitiationStage.Adept)
+                    || path.Domain != DisciplineDomain.Magic
+                    || !IsSupportedTomeQuestClassId(path.ClassId)) continue;
                 var profile = ClassIdentity.Profile(path.ClassId);
-                if (profile?.domain == DisciplineDomain.Magic && profile.masterBook != null) yield return profile;
+                if (RewardBookFor(pawn, profile) != null) yield return profile;
             }
         }
 
@@ -69,31 +93,44 @@ namespace TorannMagic.ClassProgression
                 var root = DefDatabase<QuestScriptDef>.GetNamedSilentFail("TM_ClassMasteryTome");
                 if (root == null) return null;
                 var profile = Candidates(pawn).FirstOrDefault(p => p.profileId == id);
-                if (profile == null) return null;
+                var rewardBook = RewardBookFor(pawn, profile);
+                if (profile == null || rewardBook == null) return null;
                 var map = PhysicalActor(pawn)?.Map;
                 if (map == null) return null;
                 float threat = StorytellerUtility.DefaultThreatPointsNow(map);
                 float budget = rift ? TomeElementalRift.Budget(threat) : Budget(threat);
-                var faction = rift ? TomeElementalRift.Faction() : Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f =>
+                bool EligibleHumanRaidFaction(Faction f) =>
                     !f.Hidden && !f.temporary && !f.defeated && f.def.humanlikeFaction && !f.def.raidsForbidden
                     && f.HostileTo(Faction.OfPlayer) && f.def.pawnGroupMakers != null
-                    && f.def.pawnGroupMakers.Any(g => g.kindDef == PawnGroupKindDefOf.Combat)
-                    && f.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat) <= budget);
+                    && f.def.pawnGroupMakers.Any(g => g.kindDef == PawnGroupKindDefOf.Combat);
+                var faction = rift
+                    ? TomeElementalRift.Faction()
+                    : Find.FactionManager.AllFactionsListForReading.FirstOrDefault(f =>
+                        EligibleHumanRaidFaction(f)
+                        && f.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat) <= budget)
+                      ?? (budget > 0f
+                          ? Find.FactionManager.AllFactionsListForReading
+                              .Where(EligibleHumanRaidFaction)
+                              .OrderBy(f => f.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat))
+                              .FirstOrDefault()
+                          : null);
                 List<PawnKindDef> kinds;
+                float effectiveBudget = budget;
                 if (rift)
                 {
                     kinds = TomeElementalRift.Kinds(profile.profileId, budget);
                 }
                 else
                 {
-                    kinds = faction?.def?.pawnGroupMakers?
+                    var allFactionKinds = faction?.def?.pawnGroupMakers?
                         .Where(g => g?.kindDef == PawnGroupKindDefOf.Combat && g.options != null)
                         .SelectMany(g => g.options)
                         .Select(o => o?.kind)
-                        .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0 && k.combatPower <= budget
+                        .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0
                             && k.race.GetStatValueAbstract(StatDefOf.Flammability) > 0f)
                         .Distinct()
                         .ToList() ?? new List<PawnKindDef>();
+                    kinds = allFactionKinds.Where(k => k.combatPower <= budget).ToList();
                     if (kinds.Count == 0)
                     {
                         kinds = new[] { "Tribal_Penitent", "Tribal_Archer", "Tribal_Warrior" }
@@ -101,15 +138,29 @@ namespace TorannMagic.ClassProgression
                             .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0 && k.combatPower <= budget)
                             .ToList();
                     }
+                    if (kinds.Count == 0 && budget > 0f)
+                    {
+                        var cheapest = allFactionKinds.OrderBy(k => k.combatPower).FirstOrDefault()
+                            ?? new[] { "Tribal_Penitent", "Tribal_Archer", "Tribal_Warrior" }
+                                .Select(n => DefDatabase<PawnKindDef>.GetNamedSilentFail(n))
+                                .Where(k => k?.race?.race?.Humanlike == true && k.combatPower > 0)
+                                .OrderBy(k => k.combatPower)
+                                .FirstOrDefault();
+                        if (cheapest != null)
+                        {
+                            kinds = new List<PawnKindDef> { cheapest };
+                            effectiveBudget = cheapest.combatPower;
+                        }
+                    }
                 }
                 if (faction == null || kinds.Count == 0) return null;
-                var arrival = new IncidentParms { target = map, faction = faction, points = budget };
+                var arrival = new IncidentParms { target = map, faction = faction, points = effectiveBudget };
                 if (!PawnsArrivalModeDefOf.EdgeWalkIn.Worker.CanUseOnMap(map)
                     || !PawnsArrivalModeDefOf.EdgeWalkIn.Worker.TryResolveRaidSpawnCenter(arrival)) return null;
                 float spent = 0;
                 while (owned.Count < 12)
                 {
-                    var choices = kinds.Where(k => k.combatPower <= budget - spent).ToList();
+                    var choices = kinds.Where(k => k.combatPower <= effectiveBudget - spent).ToList();
                     if (choices.Count == 0) break;
                     var kind = choices.RandomElement();
                     var created = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction,
@@ -130,13 +181,13 @@ namespace TorannMagic.ClassProgression
                 }
                 if (owned.Count == 0) return null;
                 var context = new ClassTomeQuestContext { initiator = pawn, profileId = profile.profileId,
-                    reward = profile.masterBook, mapParent = map.Parent, attackers = owned, rift = rift };
+                    reward = rewardBook, mapParent = map.Parent, attackers = owned, rift = rift };
                 var slate = new Slate();
                 slate.Set("tomeContext", context);
                 slate.Set("points", spent);
-                slate.Set("resolvedQuestName", "TM_TomeQuestTitle".Translate(profile.masterBook.LabelCap).ToString());
+                slate.Set("resolvedQuestName", "TM_TomeQuestTitle".Translate(rewardBook.LabelCap).ToString());
                 slate.Set("resolvedQuestDescription", (rift ? "TM_TomeRiftDescription" : "TM_TomeQuestDescription").Translate(
-                    map.Parent.LabelCap, owned.Count, spent.ToString("0"), profile.masterBook.LabelCap).ToString());
+                    map.Parent.LabelCap, owned.Count, spent.ToString("0"), rewardBook.LabelCap).ToString());
                 quest = QuestGen.Generate(root, slate);
                 if (!GenerationCompleted(quest, context)) return null;
                 Find.QuestManager.Add(quest);

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_VocationMage.degreeDatas.0.label>büyücü</TM_VocationMage.degreeDatas.0.label>
+  <TM_VocationMage.degreeDatas.0.description>[PAWN_nameDef] büyüye uyandı. Disiplinler büyü kitabı ve kabul kitapları aracılığıyla öğrenilir.</TM_VocationMage.degreeDatas.0.description>
+  <TM_VocationWarrior.degreeDatas.0.label>savaşçı</TM_VocationWarrior.degreeDatas.0.label>
+  <TM_VocationWarrior.degreeDatas.0.description>[PAWN_nameDef] dövüş yolunu izler.</TM_VocationWarrior.degreeDatas.0.description>
+  <TM_VocationWarriorMage.degreeDatas.0.label>savaşçı-büyücü</TM_VocationWarriorMage.degreeDatas.0.label>
+  <TM_VocationWarriorMage.degreeDatas.0.description>[PAWN_nameDef] hem büyü hem de dövüş yolunu izler.</TM_VocationWarriorMage.degreeDatas.0.description>
+</LanguageData>

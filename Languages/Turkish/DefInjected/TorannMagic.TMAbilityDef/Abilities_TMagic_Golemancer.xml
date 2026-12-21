@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Golemancy-->
+  <TM_Golemancy.label>Golemcilik</TM_Golemancy.label>
+  <TM_Golemancy.description>Golemcilik, büyücüyle bir bağ oluşturan rünler veya işaretler aracılığıyla bir nesneye büyülü enerji aktarma sanatıdır. Bu enerji bağı genellikle nesneyi canlandırmak, enerji dönüştürmek veya bilgi toplamak için kullanılır.
+
+Hem golem hem de golemci eşleştirildiklerinde yeteneklerinde artış kazanır. Bir golem yalnızca tek bir piyona atanabilir, ancak birden fazla golem tek bir piyona atanabilir. Golemcilik avantajları yalnızca atanan goleme uygulanır.
+
+Golemler, ilgili araştırmalar tamamlandıktan sonra kendi tezgâhlarında üretilebilir. Her golem türü ve karşılık gelen iş istasyonu için araştırma sekmesine bakın.</TM_Golemancy.description>
+  <!-- Rune Carving-->
+  <TM_RuneCarving.label>Rün Oymacılığı</TM_RuneCarving.label>
+  <TM_RuneCarving.description>Rün oymacılığı, bir eşyaya kalıcı olarak büyülü güç kazandırmak için kullanılan bir büyü sanatıdır. Bu işlem uzun zamandır teçhizat ve silahlara büyülü özellikler kazandırmak için rün işlemek amacıyla kullanılmıştır. Golemci, vücut parçalarının verimliliğini artırmak için rünleri kullanan benzer ama daha hassas bir süreç uygular. Rün oymacılığıyla yalnızca belirli parçalar geliştirilebilir, ancak bu parçaların her çeşidi geliştirilebilir.
+
+Rün oymacılığı işaretli depoda ek malzeme gerektirir: 100 Majisit, 1 mana iksiri ve 1 ilaç. Başarılı rün oymacılığı, golemcinin zanaat, sanat ve el becerisindeki ustalığına göre belirlenir. Rün oymacılığı bir tür tıbbi ameliyat olduğundan büyücü için doktorluk işi de açık olmalıdır. Zanaat veya sanat becerilerinden herhangi biri devre dışıysa rün oymacılığı asla başarılı olmaz.
+
+Rün uygulamak için yazıt işlemek istediğiniz piyonu seçin ve sağlık sekmesinde bir rün oymacılığı ameliyatı oluşturun. Ameliyat seçeneği görünmeden önce tüm bileşenlerin mevcut olması gerekir.</TM_RuneCarving.description>
+  <!-- Branding-->
+  <TM_Branding.label>Damgalama</TM_Branding.label>
+  <TM_Branding.description>Damgalama, büyücü ile damgalanan arasında bir bağ oluşturan geçici büyülü damgaların piyonlara uygulanmasını sağlar. Her biri farklı türde olmak üzere tek bir piyonda birden fazla damga bulunabilir. Büyücü istediği kadar damga sürdürebilir, ancak her biri enerji yenilenmesini azaltır. Büyücünün manası biterse damgalar uykuya geçer. Damgalar özel bir büyü türüdür ve her biri ayrı ayrı öğrenilir. Damgalama becerisi tüm damga türlerini güçlendirir.</TM_Branding.description>
+  <TM_SiphonBrand.label>Damga: Sifon</TM_SiphonBrand.label>
+  <TM_SiphonBrand.description>Sifon damgası, manasını düzenli olarak büyücüye aktarmak için başka bir büyücüye uygulanabilir.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_SiphonBrand.description>
+  <TM_FitnessBrand.label>Damga: Zindelik</TM_FitnessBrand.label>
+  <TM_FitnessBrand.description>Zindelik damgası başka bir piyona uygulanır ve hareketliliğini ve çevikliğini artırır.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_FitnessBrand.description>
+  <TM_EmotionBrand.label>Damga: Duygu</TM_EmotionBrand.label>
+  <TM_EmotionBrand.description>Duygu damgası başka bir piyona uygulanır ve ruh hâlini daha hızlı toparlamasına ve zihinsel sarsıntıları daha kolay atlatmasına yardımcı olur.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_EmotionBrand.description>
+  <TM_VitalityBrand.label>Damga: Canlılık</TM_VitalityBrand.label>
+  <TM_VitalityBrand.description>Canlılık damgası başka bir piyona uygulanır ve sağlığını, iyileşmesini ve hastalıklara karşı direncini artırır.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_VitalityBrand.description>
+  <TM_ProtectionBrand.label>Damga: Koruma</TM_ProtectionBrand.label>
+  <TM_ProtectionBrand.description>Koruma damgası başka bir piyona uygulanır ve saldırıları saptırmaya yardımcı olur. Koruyucu rünü yükünü düzenli olarak yeniler.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_ProtectionBrand.description>
+  <TM_AwarenessBrand.label>Damga: Farkındalık</TM_AwarenessBrand.label>
+  <TM_AwarenessBrand.description>Farkındalık damgası başka bir piyona uygulanır ve görme, işitme, konuşma ve zekâsını güçlendirir.
+
+Damgalar, genellikle işaretler veya oymalarla oluşturulan ve doğası gereği iki piyonu birbirine bağlayan büyülü bir dövmeye benzeyen yarı kalıcı bir büyü biçimidir. Damgayı sürdürmek sürekli bir mana akışı gerektirir; büyücü büyüyü artık sürdüremezse damga uykuya geçer. Büyücü ölürse veya kaldırmaya karar verirse damga kaybolur.</TM_AwarenessBrand.description>
+  <TM_DispelBranding.label>Damgaları Dağıt</TM_DispelBranding.label>
+  <TM_DispelBranding.description>Tüm aktif damgaları dağıtır.</TM_DispelBranding.description>
+  <!-- Sigil surge-->
+  <TM_SigilSurge.label>Mühür Dalgası</TM_SigilSurge.label>
+  <TM_SigilSurge.description>Bu yeteneği etkinleştirmek tüm damgaları aşırı yük moduna geçirir. Golemciye orta düzeyde acı verir ve her damganın enerji tüketimini üç katına çıkarır. Dalgayı durdurmak için yeteneği tekrar kullanın.</TM_SigilSurge.description>
+  <!-- Sigil drain-->
+  <TM_SigilDrain.label>Mühür Sömürüsü</TM_SigilDrain.label>
+  <TM_SigilDrain.description>Bu yeteneği etkinleştirmek tüm damgaların etkisini tersine çevirir ve bonusları damgalanan yerine büyücüye uygulanır. Yetenek damgalanan kişiye orta düzeyde acı verir ve büyücüye sürdürülen her damga için güçlendirme sağlar. Akışı durdurmak için tekrar kullanın.</TM_SigilDrain.description>
+  <!-- Living Wall-->
+  <TM_LivingWall.label>Canlı Duvar</TM_LivingWall.label>
+  <TM_LivingWall.description>Bir duvarı belirli bir amaçla büyüleyerek yarı zeki hâle gelmesini sağlar. Canlı duvar menzilindeki düşmanlara saldırır ve hasar aldığında kendini onarır. Duvarın içindeki canlanmış varlık bitişik herhangi bir duvar parçasına geçebilir ve tüm bağlı duvar bölümünü kendisinin bir uzantısı olarak görür. Canlı duvar en yakın düşmanın en yakın duvar parçasına doğru hareket etmeye çalışır. Bağlantısız duvar parçaları arasında geçemez ve yalnızca ana yönlerde bitişik olan başka bir parçaya hareket edebilir. Büyücü, kapladığı duvarın büyüklüğünden bağımsız olarak yalnızca tek bir canlı duvar sürdürebilir. Tek bir duvarda birden fazla canlı duvar bulunabilir.</TM_LivingWall.description>
+  <TM_DispelLivingWall.label>Canlı Duvarı Dağıt</TM_DispelLivingWall.label>
+  <TM_DispelLivingWall.description>Canlı duvarı dağıtır.</TM_DispelLivingWall.description>
+</LanguageData>

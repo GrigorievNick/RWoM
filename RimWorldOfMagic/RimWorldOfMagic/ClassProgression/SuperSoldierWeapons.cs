@@ -31,11 +31,33 @@ namespace TorannMagic.ClassProgression
             if(category==SuperSoldierWeaponCategory.Rifle) return school=="TM_RifleSpec";
             if(category==SuperSoldierWeaponCategory.Shotgun) return school=="TM_ShotgunSpec";
             string name=weapon.defName??"",lower=name.ToLowerInvariant();
+            bool defPistol = lower.Contains("pistol") || name.Contains("SMG") || lower.Contains("revolver") || Listed(name,"TM_Category_Pistols");
+            bool defRifle = ((lower.Contains("rifle") || name.Contains("LMG")) && !lower.Contains("sniper")) || Listed(name,"TM_Category_Rifles");
+            bool defShotgun = lower.Contains("shotgun") || Listed(name,"TM_Category_Shotguns");
+            if (defPistol || defRifle || defShotgun)
+            {
+                switch(school)
+                {
+                    case "TM_PistolSpec": return defPistol;
+                    case "TM_RifleSpec": return defRifle;
+                    case "TM_ShotgunSpec": return defShotgun;
+                    default: return false;
+                }
+            }
+            // Modded guns rarely follow vanilla defName conventions (e.g. VWE_Gun_AK47).
+            // When defName / WeaponCategoryList did not classify the weapon, inspect its label.
+            string label=(weapon.label??"").ToLowerInvariant();
             switch(school)
             {
-                case "TM_PistolSpec": return lower.Contains("pistol") || name.Contains("SMG") || lower.Contains("revolver") || Listed(name,"TM_Category_Pistols");
-                case "TM_RifleSpec": return ((lower.Contains("rifle") || name.Contains("LMG")) && !lower.Contains("sniper")) || Listed(name,"TM_Category_Rifles");
-                case "TM_ShotgunSpec": return lower.Contains("shotgun") || Listed(name,"TM_Category_Shotguns");
+                case "TM_PistolSpec": return label.Contains("pistol") || label.Contains("revolver") || label.Contains("smg") || label.Contains("submachine") ||
+                    label.Contains("пистолет") || label.Contains("револьвер");
+                case "TM_RifleSpec": return (label.Contains("rifle") || label.Contains("carbine") ||
+                    label.Contains("lmg") || label.Contains("machine gun") || label.Contains("machinegun") ||
+                    label.Contains("винтовк") || label.Contains("карабин") || label.Contains("пулемёт") || label.Contains("пулемет")) &&
+                    !lower.Contains("sniper") && !label.Contains("sniper") && !label.Contains("снайпер") && !label.Contains("shotgun") &&
+                    !label.Contains("пистолет");
+                case "TM_ShotgunSpec": return label.Contains("shotgun") || label.Contains("scattergun") ||
+                    label.Contains("дробовик");
                 default:return false;
             }
         }

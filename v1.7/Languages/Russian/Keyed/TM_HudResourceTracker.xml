@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>Ресурсы на экране</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>На экран</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>На экране ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>Закрепить ману и классовые ресурсы {0} на перетаскиваемой панели экрана.</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>Убрать {0} с экранной панели отслеживания ресурсов.</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>Потяните, чтобы переместить в любое место экрана. ПКМ — настройки панели.</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>ЛКМ — выбрать {0}. Двойной клик — переместить камеру.</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>Отслеживать ресурсы {0} на экране</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>Убрать {0} с панели на экране</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>Сбросить позицию панели ресурсов</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>Открепить всех отслеживаемых колонистов</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>Эфир</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>Подпитка нежити от окружающего Эфира: {0}% (резерв от некроманта: {1}%)</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

@@ -23,7 +23,7 @@ namespace TorannMagic.ClassProgression
             && a.AbilityUser == Magic(a.Pawn) && Magic(a.Pawn)?.AbilityData.Powers.Any(p => ReferenceEquals(p, a)) == true;
         static bool Target(Pawn c, Pawn p) => p != null && p != c && !p.Dead && p.Spawned && p.Map == c.Map && !p.IsPrisoner && !p.IsSlave
             && p.RaceProps?.Humanlike == true && p.RaceProps.IsFlesh && !TM_Calc.IsUndead(p) && p.needs?.mood != null && p.health?.hediffSet != null;
-        static bool Enemy(Pawn c, Pawn p) => Target(c, p) && p.HostileTo(c) && (p.Faction == null ? p.InAggroMentalState : p.Faction != c.Faction && p.Faction.HostileTo(c.Faction));
+        static bool Enemy(Pawn c, Pawn p) => Target(c, p) && p.HostileTo(c) && (p.Faction == null ? p.InAggroMentalState : p.Faction != c.Faction && (p.Faction.HostileTo(c.Faction) || p.InAggroMentalState));
         public sealed class MoodSnapshot
         {
             internal Pawn caster, body, target;

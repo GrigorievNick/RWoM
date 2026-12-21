@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Psionic Augmentation-->
+	<TM_PsionicAugmentation.label>Psiyonik Güçlendirme</TM_PsionicAugmentation.label>
+	<TM_PsionicAugmentation.description>Psiyonik güç, zihinsel enerjinin kinetik veya potansiyel enerji biçiminde fiziksel tezahürüdür. Psiyonik, fiziksel eylemlerini güçlendirmek için bu gücü tüm bedenine yönlendirerek en verimli şekilde kullanabilir.
+
+İyi eğitimli bir psiyonik, psiyonik ve fiziksel gücün birleşimini kullanarak inanılmaz fiziksel başarılar elde edebilir. Psiyonik artırım ikinci bir doğa hâline gelir ve hem savaşta hem de savaş dışında doğal olarak gerçekleşir.</TM_PsionicAugmentation.description>
+	<!-- Psionic Barrier start-->
+	<TM_PsionicBarrier.label>Psiyonik Bariyer</TM_PsionicBarrier.label>
+	<TM_PsionicBarrier.description>Psiyonik, kullanıcının etrafındaki küçük bir alanda kinetik enerjiyi iten zihinsel bir bariyer oluşturur. Bu yeteneğin kullanımı bariyeri sürdürmek için sürekli konsantrasyon gerektirir ve aktif olduğu sürece psiyonik başka hiçbir eylem gerçekleştiremez.
+
+Bu yeteneği geliştirmek için 2 puan gerekir.</TM_PsionicBarrier.description>
+	<TM_PsionicBarrier_Projected.label>Psiyonik Bariyer</TM_PsionicBarrier_Projected.label>
+	<TM_PsionicBarrier_Projected.description>Psiyonik, kullanıcının etrafındaki küçük bir alanda kinetik enerjiyi iten zihinsel bir bariyer oluşturur. Bu yeteneğin kullanımı bariyeri sürdürmek için sürekli konsantrasyon gerektirir ve aktif olduğu sürece psiyonik başka hiçbir eylem gerçekleştiremez.
+
+Bu bariyer belirli bir hedef konuma yansıtılabilir.</TM_PsionicBarrier_Projected.description>
+	<!-- Psionic Blast Start-->
+	<TM_PsionicBlast.label>Psiyonik Patlama</TM_PsionicBlast.label>
+	<TM_PsionicBlast.description>Fiziksel bir nesneyle çarpıştığında küçük bir patlama yaratan uçucu psiyonik enerji yansıtır. Psiyonikte ne kadar enerji bulunduğuna bağlı olarak en fazla beş patlama yansıtılabilir.
+
+Kullanım süresi: 	2sn
+Bekleme:	12sn
+Menzil:		28</TM_PsionicBlast.description>
+	<TM_PsionicBlast_I.label>Psiyonik Patlama (I)</TM_PsionicBlast_I.label>
+	<TM_PsionicBlast_I.description>Fiziksel bir nesneyle çarpıştığında küçük bir patlama yaratan uçucu psiyonik enerji yansıtır. Psiyonikte ne kadar enerji bulunduğuna bağlı olarak en fazla beş patlama yansıtılabilir.
+
+Kullanım süresi: 	1,6sn
+Bekleme:	10sn
+Menzil:		34</TM_PsionicBlast_I.description>
+	<TM_PsionicBlast_II.label>Psiyonik Patlama (II)</TM_PsionicBlast_II.label>
+	<TM_PsionicBlast_II.description>Fiziksel bir nesneyle çarpıştığında küçük bir patlama yaratan uçucu psiyonik enerji yansıtır. Psiyonikte ne kadar enerji bulunduğuna bağlı olarak en fazla beş patlama yansıtılabilir.
+
+Kullanım süresi: 	1,2sn
+Bekleme:	8sn
+Menzil:		40</TM_PsionicBlast_II.description>
+	<TM_PsionicBlast_III.label>Psiyonik Patlama (III)</TM_PsionicBlast_III.label>
+	<TM_PsionicBlast_III.description>Fiziksel bir nesneyle çarpıştığında küçük bir patlama yaratan uçucu psiyonik enerji yansıtır. Psiyonikte ne kadar enerji bulunduğuna bağlı olarak en fazla beş patlama yansıtılabilir.
+
+Kullanım süresi: 	0,8sn
+Bekleme:	6sn
+Menzil:		46</TM_PsionicBlast_III.description>
+	<!-- Psionic Dash start-->
+	<TM_PsionicDash.label>Psiyonik Atılma</TM_PsionicDash.label>
+	<TM_PsionicDash.description>Psiyonik, vücudunu muazzam miktarda enerjiyle doldurur ve bunu kendini hızla hareket ettirmek için kullanır. Her adım şok enerji dalgaları yayar.</TM_PsionicDash.description>
+	<!-- PsionicStorm-->
+	<TM_PsionicStorm.label>Psiyonik Fırtına</TM_PsionicStorm.label>
+	<TM_PsionicStorm.description>Psiyonik tüm zihinsel bariyerlerini yıkarak dizginlenmemiş psiyonik gücünü serbest bırakır. Bu saldırının doğası gereği psiyonik muazzam miktarda enerji harcar ve saldırıyı takip eden süreçte psiyonik güç kullanamayarak savunmasız kalır.</TM_PsionicStorm.description>
+</LanguageData>

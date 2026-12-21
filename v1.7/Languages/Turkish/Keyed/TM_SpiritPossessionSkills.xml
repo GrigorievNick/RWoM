@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritPossessionSkillsHeader>Ele geçiren ruh {0} becerileri:</TM_SpiritPossessionSkillsHeader>
+  <TM_SpiritPossessionPassionMajor>(büyük tutku)</TM_SpiritPossessionPassionMajor>
+  <TM_SpiritPossessionPassionMinor>(küçük tutku)</TM_SpiritPossessionPassionMinor>
+  <TM_SpiritPossessionSkillDisabled>(devre dışı)</TM_SpiritPossessionSkillDisabled>
+  <TM_SpiritTraitSuffix>Ruh</TM_SpiritTraitSuffix>
+  <TM_SpiritTraitProjectedTip>Ele geçiren ruhun zihinsel özelliği: {0}</TM_SpiritTraitProjectedTip>
+  <TM_SpiritTraitSuppressedTip>Ruh tarafından ele geçirilirken bastırıldı: {0}</TM_SpiritTraitSuppressedTip>
+</LanguageData>

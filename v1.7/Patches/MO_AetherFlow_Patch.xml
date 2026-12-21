@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!--
+    When Medieval Overhaul (DankPyon.Medieval.Overhaul) is NOT active, hide the
+    Neolithic/Medieval lower-tier Aether Flow variants from the build menu while
+    preserving their ThingDefs so existing saves remain valid.
+    When Medieval Overhaul IS active, keep them visible, adapt Steel -> DankPyon_IronIngot
+    and Neolithic WoodLog -> DankPyon_RawWood, and link medieval tiers to
+    DankPyon_Engineering / DankPyon_Alchemy alongside TM_ArcaneConstruction.
+  -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Medieval Overhaul</li>
+      <li>DankPyon.Medieval.Overhaul</li>
+    </mods>
+    <nomatch Class="PatchOperationRemove">
+      <xpath>Defs/ThingDef[
+        defName="TM_AetherPump_Medieval" or
+        defName="TM_AetherPump_Neolithic" or
+        defName="TM_AetherConduit_Medieval" or
+        defName="TM_AetherConduit_Neolithic" or
+        defName="TM_AetherOutlet_Medieval" or
+        defName="TM_AetherOutlet_Neolithic" or
+        defName="TM_AetherAstrolabe_Medieval" or
+        defName="TM_AetherAstrolabe_Neolithic" or
+        defName="TM_AetherCrystallizer_Medieval" or
+        defName="TM_AetherCrystallizer_Neolithic" or
+        defName="TM_ManaCrucible_Medieval" or
+        defName="TM_ManaCrucible_Neolithic" or
+        defName="TM_AetherFieldSuppressor_Medieval" or
+        defName="TM_AetherFieldSuppressor_Neolithic"
+      ]/designationCategory</xpath>
+    </nomatch>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <!-- Neolithic WoodLog -> DankPyon_RawWood (Medieval keeps WoodLog = planks) -->
+        <li Class="PatchOperationConditional">
+          <xpath>Defs/ThingDef[defName="TM_AetherAstrolabe_Neolithic"]/costList/WoodLog</xpath>
+          <match Class="PatchOperationSetName">
+            <xpath>Defs/ThingDef[defName="TM_AetherAstrolabe_Neolithic"]/costList/WoodLog</xpath>
+            <name>DankPyon_RawWood</name>
+          </match>
+        </li>
+
+        <!-- Steel -> DankPyon_IronIngot (~x1.25-1.35) on Medieval Aether buildings & Reservoir -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherPump_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>45</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherConduit_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>2</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherOutlet_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>20</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherAstrolabe_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>45</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherCrystallizer_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>60</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_ManaCrucible_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>35</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherFieldSuppressor_Medieval"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>50</DankPyon_IronIngot>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="TM_AetherReservoir"]/costList/Steel</xpath>
+          <value>
+            <DankPyon_IronIngot>80</DankPyon_IronIngot>
+          </value>
+        </li>
+
+        <!-- Research links: mechanical medieval -> Engineering, alchemical medieval -> Alchemy -->
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[
+            defName="TM_AetherPump_Medieval" or
+            defName="TM_AetherConduit_Medieval" or
+            defName="TM_AetherOutlet_Medieval" or
+            defName="TM_AetherFieldSuppressor_Medieval"
+          ]/researchPrerequisites</xpath>
+          <value>
+            <researchPrerequisites>
+              <li>TM_ArcaneConstruction</li>
+              <li>DankPyon_Engineering</li>
+            </researchPrerequisites>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[
+            defName="TM_AetherAstrolabe_Medieval" or
+            defName="TM_AetherCrystallizer_Medieval" or
+            defName="TM_ManaCrucible_Medieval"
+          ]/researchPrerequisites</xpath>
+          <value>
+            <researchPrerequisites>
+              <li>TM_ArcaneConstruction</li>
+              <li>DankPyon_Alchemy</li>
+            </researchPrerequisites>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

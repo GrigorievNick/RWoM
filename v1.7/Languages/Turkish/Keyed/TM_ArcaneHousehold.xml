@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneStoveMealLimit>Basit yemek hedefi ({0})</TM_ArcaneStoveMealLimit>
+  <TM_ArcaneStoveMealLimitDesc>Ocağın bu haritada tutması gereken basit yemek sayısını ayarla.</TM_ArcaneStoveMealLimitDesc>
+  <TM_ArcaneStoveMealCount>{0} basit yemek</TM_ArcaneStoveMealCount>
+  <TM_ArcaneStoveStock>Bu haritadaki basit yemekler: {0}/{1}</TM_ArcaneStoveStock>
+</LanguageData>

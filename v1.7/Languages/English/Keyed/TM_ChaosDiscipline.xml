@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>Offer a gemstone of insight to ascend. One spell can be anchored for the next draw; its invested points are refunded.</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>Ascend: chaos anchor</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>Requires a gemstone of insight</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Chaos Mage progression: Foundation draws 2 base borrowed spells (up to 5 with Protean III) · Adept draws 3 (+1 slot, up to 6) · Master draws 4 (+2 slots, up to 7) · Ascended unlocks Chaos Anchor (lock 1 spell across Chaos Tradition rerolls with invested points refunded).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>Chaos Tradition draws 2 base borrowed spells (up to 5 with Protean III).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 borrowed spell slot: Chaos Tradition draws 3 base spells (up to 6 with Protean III).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 borrowed spell slots: Chaos Tradition draws 4 base spells (up to 7 with Protean III).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Unlocks Chaos Anchor in the Grimoire: keep 1 chosen spell across the next Chaos Tradition draw and refund its invested points.</TM_ChaosStageBonus_Ascended>
 </LanguageData>

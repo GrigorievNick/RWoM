@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadShadowWalkerStrike>Pusucu — Gölge Darbesi ile başla.</TM_ReadShadowWalkerStrike>
+  <TM_ReadShadowWalkerPoison>Zehirci — İtüzümü ile başla.</TM_ReadShadowWalkerPoison>
+  <TM_ShadowWalkerHits>Eğitimli tekniğinle farklı düşmanlara vur veya onları zehirle: {0}/{1}.</TM_ShadowWalkerHits>
+  <TM_ShadowWalkerCombo>Zehirlenmiş düşmanlara vur veya gizlenmişken eğitimli bir teknik uygula: {0}/{1} farklı düşman.</TM_ShadowWalkerCombo>
+  <TM_ShadowWalkerStrongStrike>Ölümcül gölge — Gölge Darbesi %20 daha fazla hasar verir.</TM_ShadowWalkerStrongStrike>
+  <TM_ShadowWalkerLongVeil>Uzun peçe — Gölgeler Peçesi %50 daha uzun sürer.</TM_ShadowWalkerLongVeil>
+</LanguageData>

@@ -114,15 +114,26 @@ namespace TorannMagic.AutoCast
                 if (fighter?.Stamina == null || fighter.Stamina.CurLevel < fighter.ActualStaminaCost(def)
                     || pawn.equipment?.Primary == null || pawn.equipment.Primary.def.IsRangedWeapon) return false;
             }
-            else if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)) return false;
+            else if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)
+                || !Need_Mana.AllowsAutocastManaSpend(pawn, def, draftedOverride: false)) return false;
             if (!TryPlan(pawn, def.MainVerb.range, minDistance, def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60f, out var plan)
-                || !StillValid(pawn, plan) || !TM_Teleport.Move(pawn, plan.Landing)) return false;
+                || !StillValid(pawn, plan) || !TM_Teleport.MoveQuiet(pawn, plan.Landing)) return false;
 
             // Move succeeded. Pay through the existing ability exactly once. It
             // owns cooldown, resource use, XP and magic history; no second event.
             try
             {
-                Odyssey.ManualTravelSafety.Settle(ability);
+                TMCastHistory.InDirectAutocastSettlement = true;
+                TMCastHistory.DirectAutocastTargetOverride = new LocalTargetInfo(plan.Landing);
+                try
+                {
+                    Odyssey.ManualTravelSafety.Settle(ability);
+                }
+                finally
+                {
+                    TMCastHistory.InDirectAutocastSettlement = false;
+                    TMCastHistory.DirectAutocastTargetOverride = null;
+                }
                 if (might) fighter.MightUserXP -= (int)(fighter.ActualStaminaCost(def) * 180 * .9f * fighter.xpGain * ModOptions.Settings.Instance.xpMultiplier);
                 else magic.MagicUserXP -= (int)(magic.ActualManaCost(def) * 300 * .7f * magic.xpGain * ModOptions.Settings.Instance.xpMultiplier);
             }
@@ -143,7 +154,8 @@ namespace TorannMagic.AutoCast
             if (ability == null || def == null || ability.Def != def || ability.Pawn != pawn
                 || ability.CooldownTicksLeft > 0 || !Admitted(pawn)) return false;
             var magic = pawn.GetCompAbilityUserMagic();
-            if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)) return false;
+            if (magic?.Mana == null || magic.Mana.CurLevel < magic.ActualManaCost(def)
+                || !Need_Mana.AllowsAutocastManaSpend(pawn, def, draftedOverride: false)) return false;
             var carrierDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_WorkFlight");
             if (carrierDef == null || !TryPlan(pawn, def.MainVerb.range,
                 Math.Max(8f, magic.ActualManaCost(def) * 200f), def.MainVerb.warmupTime * Compatibility.AbilityTiming.WarmupMultiplier * 60f,
@@ -155,7 +167,17 @@ namespace TorannMagic.AutoCast
             GenSpawn.Spawn(flight, pawn.Position, pawn.Map);
             if (!flight.Begin(pawn, plan)) { flight.Destroy(); return false; }
             // The pawn is now held safely; retries cannot start another flight.
-            Odyssey.ManualTravelSafety.Settle(ability);
+            TMCastHistory.InDirectAutocastSettlement = true;
+            TMCastHistory.DirectAutocastTargetOverride = new LocalTargetInfo(plan.Landing);
+            try
+            {
+                Odyssey.ManualTravelSafety.Settle(ability);
+            }
+            finally
+            {
+                TMCastHistory.InDirectAutocastSettlement = false;
+                TMCastHistory.DirectAutocastTargetOverride = null;
+            }
             return true;
         }
 

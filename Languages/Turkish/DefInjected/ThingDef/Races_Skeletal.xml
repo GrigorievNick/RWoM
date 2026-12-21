@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SkeletonLichR.label>Liç iskeleti</TM_SkeletonLichR.label>
+  <TM_SkeletonLichR.description>Kin ve nefret ruhuyla vücut bulmuş kadim bir liçin kurumuş kemikleri; bu yaratık bir zamanlar kim veya ne olursa olsun artık yoktur; tek amacı yaşayan her şeyi yok edip yerine ölümsüzleri koymaktır.</TM_SkeletonLichR.description>
+  <TM_SkeletonLichR.tools.0.label>sol el</TM_SkeletonLichR.tools.0.label>
+  <TM_SkeletonLichR.tools.1.label>sağ el</TM_SkeletonLichR.tools.1.label>
+  <TM_SkeletonLichR.tools.2.label>ölü bakış</TM_SkeletonLichR.tools.2.label>
+  <TM_SkeletonLichR_Corpse.label>Liç iskeleti cesedi</TM_SkeletonLichR_Corpse.label>
+  <TM_SkeletonLichR_Corpse.description>Liç iskeleti cesedi</TM_SkeletonLichR_Corpse.description>
+  <TM_GiantSkeletonR.label>Dev iskelet</TM_GiantSkeletonR.label>
+  <TM_GiantSkeletonR.description>Devasa bir iskelet; bu ucube ya dev bir yaratığın kemiklerinden ya da daha küçük yaratıkların kemiklerinin birleştirilmesiyle yaratılmıştır. Bu iskelet nekromansiyle canlandırılmış ve yüzyıllarca dünyada dolaşmış intikamcı bir ruh tarafından ele geçirilmiştir - yaşama karşı basit ve kararlı bir nefret geliştirecek kadar uzun süre.</TM_GiantSkeletonR.description>
+  <TM_GiantSkeletonR.tools.0.label>sol yumruk</TM_GiantSkeletonR.tools.0.label>
+  <TM_GiantSkeletonR.tools.1.label>sağ yumruk</TM_GiantSkeletonR.tools.1.label>
+  <TM_GiantSkeletonR.tools.2.label>dişler</TM_GiantSkeletonR.tools.2.label>
+  <TM_GiantSkeletonR_Corpse.label>Dev iskelet cesedi</TM_GiantSkeletonR_Corpse.label>
+  <TM_GiantSkeletonR_Corpse.description>Dev iskelet cesedi</TM_GiantSkeletonR_Corpse.description>
+  <TM_SkeletonR.label>İskelet</TM_SkeletonR.label>
+  <TM_SkeletonR.description>Nekromansi gücüyle diriltilmiş yaratıkların fiziksel kabuğu; tek içgüdüleri efendilerine itaat etmek ve yaşayan her şeyi yok etmektir.</TM_SkeletonR.description>
+  <TM_SkeletonR.tools.0.label>sol yumruk</TM_SkeletonR.tools.0.label>
+  <TM_SkeletonR.tools.1.label>sağ yumruk</TM_SkeletonR.tools.1.label>
+  <TM_SkeletonR.tools.2.label>dişler</TM_SkeletonR.tools.2.label>
+  <TM_SkeletonR_Corpse.label>İskelet cesedi</TM_SkeletonR_Corpse.label>
+  <TM_SkeletonR_Corpse.description>İskelet cesedi</TM_SkeletonR_Corpse.description>
+</LanguageData>

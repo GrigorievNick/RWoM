@@ -28,4 +28,5 @@
   <TM_WorkshopUpdate_AlertLabel>RWoM 更新あり</TM_WorkshopUpdate_AlertLabel>
   <TM_WorkshopUpdate_AlertDescHeader>有効な A RimWorld of Magic エコシステムModにSteam ワークショップの新しいアップデートがあります:</TM_WorkshopUpdate_AlertDescHeader>
   <TM_WorkshopUpdate_AlertDescFooter>クリックすると更新履歴の全文表示、Steam ワークショップを開く、またはこの通知を非表示にできます。</TM_WorkshopUpdate_AlertDescFooter>
+  <TM_WorkshopUpdate_DisableFutureCheckbox>今後アップデート通知を表示しない（MOD設定からいつでも再有効化可能）</TM_WorkshopUpdate_DisableFutureCheckbox>
 </LanguageData>

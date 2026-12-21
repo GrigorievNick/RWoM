@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritPossessedTD.stages.0.label>ele geçirilmiş</TM_SpiritPossessedTD.stages.0.label>
+  <TM_SpiritPossessedTD.stages.0.description>Bedenim başka bir ruh tarafından ele geçirildi.</TM_SpiritPossessedTD.stages.0.description>
+
+  <TM_SpiritDrainTD.stages.0.label>ruh tükenişi</TM_SpiritDrainTD.stages.0.label>
+  <TM_SpiritDrainTD.stages.0.description>Ruhum neredeyse tükendi.</TM_SpiritDrainTD.stages.0.description>
+</LanguageData>

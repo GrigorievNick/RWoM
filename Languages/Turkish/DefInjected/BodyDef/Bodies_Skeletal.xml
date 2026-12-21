@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Skeletal.label>iskelet</TM_Skeletal.label>
+  <TM_Skeletal.corePart.customLabel>göğüs kafesi</TM_Skeletal.corePart.customLabel>
+  <TM_Skeletal.corePart.parts.1.customLabel>boyun kemikleri</TM_Skeletal.corePart.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.1.parts.0.customLabel>kafatası</TM_Skeletal.corePart.parts.1.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.1.parts.0.parts.0.customLabel>çene</TM_Skeletal.corePart.parts.1.parts.0.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.2.customLabel>sol omuz</TM_Skeletal.corePart.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.0.customLabel>sol köprücük kemiği</TM_Skeletal.corePart.parts.2.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.customLabel>sol kol bölgesi</TM_Skeletal.corePart.parts.2.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.0.customLabel>sol pazı kemiği</TM_Skeletal.corePart.parts.2.parts.1.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.1.customLabel>sol döner kemik</TM_Skeletal.corePart.parts.2.parts.1.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.customLabel>sol el kemikleri</TM_Skeletal.corePart.parts.2.parts.1.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.0.customLabel>sol serçe parmak</TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.1.customLabel>sol yüzük parmağı</TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.2.customLabel>sol orta parmak</TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.3.customLabel>sol işaret parmağı</TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.3.customLabel>
+  <TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.4.customLabel>sol başparmak</TM_Skeletal.corePart.parts.2.parts.1.parts.2.parts.4.customLabel>
+  <TM_Skeletal.corePart.parts.3.customLabel>sağ omuz</TM_Skeletal.corePart.parts.3.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.0.customLabel>sağ köprücük kemiği</TM_Skeletal.corePart.parts.3.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.customLabel>sağ kol bölgesi</TM_Skeletal.corePart.parts.3.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.0.customLabel>sağ pazı kemiği</TM_Skeletal.corePart.parts.3.parts.1.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.1.customLabel>sağ döner kemik</TM_Skeletal.corePart.parts.3.parts.1.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.customLabel>sağ el kemikleri</TM_Skeletal.corePart.parts.3.parts.1.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.0.customLabel>sağ serçe parmak</TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.1.customLabel>sağ yüzük parmağı</TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.2.customLabel>sağ orta parmak</TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.3.customLabel>sağ işaret parmağı</TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.3.customLabel>
+  <TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.4.customLabel>sağ başparmak</TM_Skeletal.corePart.parts.3.parts.1.parts.2.parts.4.customLabel>
+  <TM_Skeletal.corePart.parts.4.customLabel>sol bacak</TM_Skeletal.corePart.parts.4.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.0.customLabel>sol uyluk kemiği</TM_Skeletal.corePart.parts.4.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.1.customLabel>sol kaval kemiği</TM_Skeletal.corePart.parts.4.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.customLabel>sol ayak</TM_Skeletal.corePart.parts.4.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.parts.0.customLabel>sol serçe ayak parmağı</TM_Skeletal.corePart.parts.4.parts.2.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.parts.1.customLabel>sol dördüncü ayak parmağı kemiği</TM_Skeletal.corePart.parts.4.parts.2.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.parts.2.customLabel>sol orta ayak parmağı kemiği</TM_Skeletal.corePart.parts.4.parts.2.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.parts.3.customLabel>sol ikinci ayak parmağı kemiği</TM_Skeletal.corePart.parts.4.parts.2.parts.3.customLabel>
+  <TM_Skeletal.corePart.parts.4.parts.2.parts.4.customLabel>sol ayak başparmağı kemiği</TM_Skeletal.corePart.parts.4.parts.2.parts.4.customLabel>
+  <TM_Skeletal.corePart.parts.5.customLabel>sağ bacak</TM_Skeletal.corePart.parts.5.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.0.customLabel>sağ uyluk kemiği</TM_Skeletal.corePart.parts.5.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.1.customLabel>sağ kaval kemiği</TM_Skeletal.corePart.parts.5.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.customLabel>sağ ayak</TM_Skeletal.corePart.parts.5.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.parts.0.customLabel>sağ serçe ayak parmağı</TM_Skeletal.corePart.parts.5.parts.2.parts.0.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.parts.1.customLabel>sağ dördüncü ayak parmağı kemiği</TM_Skeletal.corePart.parts.5.parts.2.parts.1.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.parts.2.customLabel>sağ orta ayak parmağı kemiği</TM_Skeletal.corePart.parts.5.parts.2.parts.2.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.parts.3.customLabel>sağ ikinci ayak parmağı kemiği</TM_Skeletal.corePart.parts.5.parts.2.parts.3.customLabel>
+  <TM_Skeletal.corePart.parts.5.parts.2.parts.4.customLabel>sağ ayak başparmağı kemiği</TM_Skeletal.corePart.parts.5.parts.2.parts.4.customLabel>
+  <TM_Skeletal.corePart.parts.neck_bones.customLabel>boyun kemikleri</TM_Skeletal.corePart.parts.neck_bones.customLabel>
+  <TM_Skeletal.corePart.parts.neck_bones.parts.skull.customLabel>kafatası</TM_Skeletal.corePart.parts.neck_bones.parts.skull.customLabel>
+  <TM_Skeletal.corePart.parts.neck_bones.parts.skull.parts.jaw.customLabel>çene</TM_Skeletal.corePart.parts.neck_bones.parts.skull.parts.jaw.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.customLabel>sol omuz</TM_Skeletal.corePart.parts.left_shoulder.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_clavicle.customLabel>sol köprücük kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_clavicle.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.customLabel>sol kol bölgesi</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_humerus.customLabel>sol pazı kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_humerus.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_radius.customLabel>sol döner kemik</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_radius.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.customLabel>sol el kemikleri</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_pinky_bone.customLabel>sol serçe parmak kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_pinky_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_ring_finger_bone.customLabel>sol yüzük parmağı kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_ring_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_middle_finger_bone.customLabel>sol orta parmak kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_middle_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_index_finger_bone.customLabel>sol işaret parmağı kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_index_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_thumb_bone.customLabel>sol başparmak kemiği</TM_Skeletal.corePart.parts.left_shoulder.parts.left_arm_area.parts.left_hand_bones.parts.left_thumb_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_Skeletal.corePart.parts.right_shoulder.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_clavicle.customLabel>sağ köprücük kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_clavicle.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.customLabel>sağ kol bölgesi</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_humerus.customLabel>sağ pazı kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_humerus.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_radius.customLabel>sağ döner kemik</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_radius.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.customLabel>sağ el kemikleri</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_pinky_bone.customLabel>sağ serçe parmak kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_pinky_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_ring_finger_bone.customLabel>sağ yüzük parmağı kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_ring_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_middle_finger_bone.customLabel>sağ orta parmak kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_middle_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_index_finger_bone.customLabel>sağ işaret parmağı kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_index_finger_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_thumb_bone.customLabel>sağ başparmak kemiği</TM_Skeletal.corePart.parts.right_shoulder.parts.right_arm_area.parts.right_hand_bones.parts.right_thumb_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.customLabel>sol bacak</TM_Skeletal.corePart.parts.left_leg.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_femur.customLabel>sol uyluk kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_femur.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_tibia.customLabel>sol kaval kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_tibia.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.customLabel>sol ayak kemikleri</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_little_toe_bone.customLabel>sol serçe ayak parmağı kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_little_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_fourth_toe_bone.customLabel>sol dördüncü ayak parmağı kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_fourth_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_middle_toe_bone.customLabel>sol orta ayak parmağı kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_middle_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_second_toe_bone.customLabel>sol ikinci ayak parmağı kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_second_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_big_toe_bone.customLabel>sol ayak başparmağı kemiği</TM_Skeletal.corePart.parts.left_leg.parts.left_foot_bones.parts.left_big_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.customLabel>sağ bacak</TM_Skeletal.corePart.parts.right_leg.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_femur.customLabel>sağ uyluk kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_femur.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_tibia.customLabel>sağ kaval kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_tibia.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.customLabel>sağ ayak kemikleri</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_little_toe_bone.customLabel>sağ serçe ayak parmağı kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_little_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_fourth_toe_bone.customLabel>sağ dördüncü ayak parmağı kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_fourth_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_middle_toe_bone.customLabel>sağ orta ayak parmağı kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_middle_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_second_toe_bone.customLabel>sağ ikinci ayak parmağı kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_second_toe_bone.customLabel>
+  <TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_big_toe_bone.customLabel>sağ ayak başparmağı kemiği</TM_Skeletal.corePart.parts.right_leg.parts.right_foot_bones.parts.right_big_toe_bone.customLabel>
+</LanguageData>

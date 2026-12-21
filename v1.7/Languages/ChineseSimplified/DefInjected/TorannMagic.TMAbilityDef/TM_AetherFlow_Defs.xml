@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_AetherBreeze.label>以太微风</TM_AetherBreeze.label>
+  <TM_AetherBreeze.description>在地面召唤一座符文以太循环节点，持续沿选定方向推动 6 格环境魔力流并稳压贫魔空气袋。非常适合在无电环境下通风山体坑道或驱动以太走马风车。维持期间占用 15 点最大法力。</TM_AetherBreeze.description>
+  <TM_DismissAetherBreeze.label>解除以太微风</TM_DismissAetherBreeze.label>
+  <TM_DismissAetherBreeze.description>消散维持中的以太微风节点并释放其占用的法力上限。</TM_DismissAetherBreeze.description>
+</LanguageData>

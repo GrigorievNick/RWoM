@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ApothecaryHerbsHD.label>eczacı otları</TM_ApothecaryHerbsHD.label>
+  <TM_ApothecaryHerbsHD.description>Eczacının çeşitli eşyalar hazırlamak için kullandığı otlar, tohumlar ve diğer malzemeler.</TM_ApothecaryHerbsHD.description>
+  <TM_ApothecaryHerbsHD.stages.0.label />
+  <TM_HerbalElixirHD.label>bitkisel iksir</TM_HerbalElixirHD.label>
+  <TM_HerbalElixirHD.description>Sağlık yenilenmesini artıran, hastalıklarla savaşan, zihinsel sağlığı iyileştiren ve yorgunluğu azaltan bitkisel bir iksir.</TM_HerbalElixirHD.description>
+  <TM_HerbalElixirHD.stages.0.label>hafif</TM_HerbalElixirHD.stages.0.label>
+  <TM_HerbalElixirHD.stages.1.label>etkin</TM_HerbalElixirHD.stages.1.label>
+  <TM_HerbalElixirHD.stages.2.label>ağır</TM_HerbalElixirHD.stages.2.label>
+  <TM_SoothingBalmHD.label>yatıştırıcı merhem</TM_SoothingBalmHD.label>
+  <TM_SoothingBalmHD.description>Kanamayı durdurmak, yaraları iyileştirmek ve ağrıyı azaltmak için kullanılan harici bir merhem. Yatıştırıcı merhem hafif bir anestezik gibi etki eder ve hastanın bilincini düşürür.</TM_SoothingBalmHD.description>
+  <TM_HerbalClarityHD.label>Berraklık</TM_HerbalClarityHD.label>
+  <TM_HerbalClarityHD.description>Tüketenin arkanaya açılmasına yardımcı olan bir iksir. Mana yenilenmesi %300'e kadar, psişik duyarlılık ise %50'ye kadar artar. Etkileri zihinsel dayanıklılığı da düşürür. Bu ilacın etkisi birkaç gün sürer ancak zamanla gücünü kaybeder.</TM_HerbalClarityHD.description>
+  <TM_HerbalClarityHD.stages.0.label>hafif</TM_HerbalClarityHD.stages.0.label>
+  <TM_HerbalClarityHD.stages.1.label>etkin</TM_HerbalClarityHD.stages.1.label>
+  <TM_HerbalClarityHD.stages.2.label>titreşen</TM_HerbalClarityHD.stages.2.label>
+  <TM_HerbalBlissHD.label>Huzur</TM_HerbalBlissHD.label>
+  <TM_HerbalBlissHD.description>Kullanıcıyı duyguları ve acıyı neredeyse tamamen maskeleyebilen bir huzur durumuna sokar. Bu ilaç tüketenin yeteneklerini yavaşça kaybetmesine yol açar ve etkisi altındayken yetenek kazanımı büyük ölçüde bastırılır.</TM_HerbalBlissHD.description>
+</LanguageData>

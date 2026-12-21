@@ -355,8 +355,19 @@ namespace TorannMagic.Visuals
                 sig.Mode = TM_GpuImpactMode.RadiantLotusBloom;
                 sig.Symmetry = key.Contains("purify") ? 8f : (key.Contains("regenerate") ? 5f : (6f + (h % 3u) * 2f));
                 sig.EmitBallisticEjecta = false;
-                sig.RadiusFactor = 1.04f;
-                sig.DurationFactor = 1.15f;
+                if (key.Contains("mending"))
+                {
+                    // Warm gold-amber arcane weave shimmer localized on caster and mended equipment target
+                    sig.Primary = new Color(0.96f, 0.80f, 0.44f);
+                    sig.Glow = new Color(1.00f, 0.94f, 0.72f);
+                    sig.RadiusFactor = 0.86f;
+                    sig.DurationFactor = 0.92f;
+                }
+                else
+                {
+                    sig.RadiusFactor = 1.04f;
+                    sig.DurationFactor = 1.15f;
+                }
                 return sig;
             }
 
@@ -1112,6 +1123,30 @@ namespace TorannMagic.Visuals
         // UNIVERSAL & SPELL-INDIVIDUALIZED ABILITY, PROJECTILE & EXPLOSION DISPATCH
         // =====================================================================
 
+        public static IntVec3 ResolveTargetCell(LocalTargetInfo target, Vector3 fallbackPos)
+        {
+            if (target.IsValid)
+            {
+                if (target.HasThing && target.Thing != null && target.Thing.Spawned)
+                    return target.Thing.Position;
+                return target.Cell;
+            }
+            return fallbackPos.ToIntVec3();
+        }
+
+        public static bool ShouldEmitSupportTetherBeam(Map map, IntVec3 startCell, IntVec3 endCell, float dist, string abilityKey, float maxDist = 28f)
+        {
+            if (map == null || dist > maxDist)
+                return false;
+            if (!string.IsNullOrEmpty(abilityKey) && abilityKey.IndexOf("mending", StringComparison.OrdinalIgnoreCase) >= 0)
+                return false;
+            if (!startCell.InBounds(map) || !endCell.InBounds(map))
+                return false;
+            if (startCell == endCell || startCell.AdjacentTo8WayOrInside(endCell))
+                return true;
+            return GenSight.LineOfSight(startCell, endCell, map, skipFirstCell: true);
+        }
+
         public static void NotifyAbilityActivated(Pawn caster, TMAbilityDef abilityDef, LocalTargetInfo target)
         {
             if (!TM_WaylithShaderEngine.UseGpuShaders || Current.ProgramState != ProgramState.Playing)
@@ -1271,6 +1306,7 @@ namespace TorannMagic.Visuals
                 : (defaultProj?.projectile?.explosionRadius ?? 0f);
 
             // 4. Soul Bond / Mana Transfer / Siphon / Brands / Mind & Blessing Links
+            IntVec3 targetCell = ResolveTargetCell(target, dest);
             if (sig.Mode == TM_GpuImpactMode.SoulBindingHalo)
             {
                 SpawnPlume(
@@ -1279,17 +1315,20 @@ namespace TorannMagic.Visuals
 
                 if (dist >= 0.8f)
                 {
-                    SpawnBeam(
-                        map, origin, dest,
-                        holdDuration: 0.62f,
-                        widthScale: 0.62f * rankScale,
-                        school: basePal.School,
-                        rank: rank,
-                        primary: sig.Primary,
-                        glow: sig.Glow,
-                        trackStart: caster,
-                        trackEnd: target.HasThing ? target.Thing : null,
-                        soulTether: true);
+                    if (ShouldEmitSupportTetherBeam(map, caster.Position, targetCell, dist, key))
+                    {
+                        SpawnBeam(
+                            map, origin, dest,
+                            holdDuration: 0.62f,
+                            widthScale: 0.62f * rankScale,
+                            school: basePal.School,
+                            rank: rank,
+                            primary: sig.Primary,
+                            glow: sig.Glow,
+                            trackStart: caster,
+                            trackEnd: target.HasThing ? target.Thing : null,
+                            soulTether: true);
+                    }
 
                     float bindR = Mathf.Max(1.08f * rankScale * sig.RadiusFactor, aoeRadius * 0.85f);
                     SpawnPlume(
@@ -1346,8 +1385,8 @@ namespace TorannMagic.Visuals
                 return;
             }
 
-            // 6. Radiant Heals / Purify / Blessings cast on an ally at range -> gentle spirit tether + lotus bloom
-            if (sig.Mode == TM_GpuImpactMode.RadiantLotusBloom && dist >= 1.1f)
+            // 6. Radiant Heals / Purify / Blessings cast on an ally at range -> gentle spirit tether (only with clear LoS) + lotus bloom
+            if (sig.Mode == TM_GpuImpactMode.RadiantLotusBloom && dist >= 1.1f && ShouldEmitSupportTetherBeam(map, caster.Position, targetCell, dist, key))
             {
                 SpawnBeam(
                     map, origin, dest,

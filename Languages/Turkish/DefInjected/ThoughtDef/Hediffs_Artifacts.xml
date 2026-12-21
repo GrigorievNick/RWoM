@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Mind Ward -->
+  <MarbleMindTD.stages.0.label>zihinsel kalkan</MarbleMindTD.stages.0.label>
+  <MarbleMindTD.stages.0.description>Zihnim yaklaşan sarsıntılara karşı korunuyor gibi hissediyorum.</MarbleMindTD.stages.0.description>
+  <!-- soul orb infusion debuff -->
+  <TM_TraitInfusion.stages.0.label>soğurulmuş kişilik özellikleri</TM_TraitInfusion.stages.0.label>
+  <TM_TraitInfusion.stages.0.description>Bu değişimler yüzünden kendime yabancı gibi hissediyorum. Artık kim olduğumu yeniden anlamam zaman alacak.</TM_TraitInfusion.stages.0.description>
+</LanguageData>

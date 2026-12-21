@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StandardRegrowth.label>Yeniden Büyüyen Uzuv</TM_StandardRegrowth.label>
+  <TM_StandardRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_StandardRegrowth.description>
+  <TM_StandardRegrowth.stages.0.label>yeniden büyümüş</TM_StandardRegrowth.stages.0.label>
+  <TM_StandardRegrowth.stages.1.label>oluşuyor</TM_StandardRegrowth.stages.1.label>
+  <TM_StandardRegrowth.stages.2.label>kütük</TM_StandardRegrowth.stages.2.label>
+  <TM_ArmRegrowth.label>Yeniden Büyüyen Kol</TM_ArmRegrowth.label>
+  <TM_ArmRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_ArmRegrowth.description>
+  <TM_ArmRegrowth.comps.1.tools.0.label>yeniden büyüyen kol</TM_ArmRegrowth.comps.1.tools.0.label>
+  <TM_ArmRegrowth.stages.0.label>kütük</TM_ArmRegrowth.stages.0.label>
+  <TM_ArmRegrowth.stages.1.label>genç</TM_ArmRegrowth.stages.1.label>
+  <TM_ArmRegrowth.stages.2.label>yeniden büyümüş</TM_ArmRegrowth.stages.2.label>
+  <TM_ArmRegrowth.stages.3.label>yabani</TM_ArmRegrowth.stages.3.label>
+  <TM_HandRegrowth.label>Yeniden Büyüyen Kol</TM_HandRegrowth.label>
+  <TM_HandRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_HandRegrowth.description>
+  <TM_HandRegrowth.comps.1.tools.0.label>yeniden büyüyen kol</TM_HandRegrowth.comps.1.tools.0.label>
+  <TM_HandRegrowth.stages.0.label>kütük</TM_HandRegrowth.stages.0.label>
+  <TM_HandRegrowth.stages.1.label>genç</TM_HandRegrowth.stages.1.label>
+  <TM_HandRegrowth.stages.2.label>yeniden büyümüş</TM_HandRegrowth.stages.2.label>
+  <TM_HandRegrowth.stages.3.label>yabani</TM_HandRegrowth.stages.3.label>
+  <TM_FingerRegrowth.label>Yeniden Büyüyen Parmak</TM_FingerRegrowth.label>
+  <TM_FingerRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_FingerRegrowth.description>
+  <TM_FingerRegrowth.stages.0.label>parmak kütüğü</TM_FingerRegrowth.stages.0.label>
+  <TM_FingerRegrowth.stages.1.label>yeniden büyümüş</TM_FingerRegrowth.stages.1.label>
+  <TM_ToeRegrowth.label>Yeniden Büyüyen Ayak Parmağı</TM_ToeRegrowth.label>
+  <TM_ToeRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_ToeRegrowth.description>
+  <TM_ToeRegrowth.stages.0.label>ayak parmağı kütüğü</TM_ToeRegrowth.stages.0.label>
+  <TM_ToeRegrowth.stages.1.label>yeniden büyümüş</TM_ToeRegrowth.stages.1.label>
+  <TM_EyeRegrowth.label>Yeniden Büyüyen Göz</TM_EyeRegrowth.label>
+  <TM_EyeRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_EyeRegrowth.description>
+  <TM_EyeRegrowth.stages.0.label>buğulu</TM_EyeRegrowth.stages.0.label>
+  <TM_EyeRegrowth.stages.1.label>bulanık</TM_EyeRegrowth.stages.1.label>
+  <TM_EyeRegrowth.stages.2.label>aşırı büyümüş</TM_EyeRegrowth.stages.2.label>
+  <TM_EyeRegrowth.stages.3.label>geliştirilmiş</TM_EyeRegrowth.stages.3.label>
+  <TM_EarRegrowth.label>Yeniden Büyüyen Kulak</TM_EarRegrowth.label>
+  <TM_EarRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_EarRegrowth.description>
+  <TM_EarRegrowth.stages.0.label>şekilleniyor</TM_EarRegrowth.stages.0.label>
+  <TM_EarRegrowth.stages.1.label>gelişiyor</TM_EarRegrowth.stages.1.label>
+  <TM_EarRegrowth.stages.2.label>aşırı büyümüş</TM_EarRegrowth.stages.2.label>
+  <TM_EarRegrowth.stages.3.label>geliştirilmiş</TM_EarRegrowth.stages.3.label>
+  <TM_LegRegrowth.label>Yeniden Büyüyen Bacak</TM_LegRegrowth.label>
+  <TM_LegRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_LegRegrowth.description>
+  <TM_LegRegrowth.stages.0.label>kütük</TM_LegRegrowth.stages.0.label>
+  <TM_LegRegrowth.stages.1.label>genç</TM_LegRegrowth.stages.1.label>
+  <TM_LegRegrowth.stages.2.label>yeniden büyümüş</TM_LegRegrowth.stages.2.label>
+  <TM_LegRegrowth.stages.3.label>yabani</TM_LegRegrowth.stages.3.label>
+  <TM_FootRegrowth.label>Yeniden Büyüyen Ayak</TM_FootRegrowth.label>
+  <TM_FootRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_FootRegrowth.description>
+  <TM_FootRegrowth.stages.0.label>kütük</TM_FootRegrowth.stages.0.label>
+  <TM_FootRegrowth.stages.1.label>genç</TM_FootRegrowth.stages.1.label>
+  <TM_FootRegrowth.stages.2.label>yeniden büyümüş</TM_FootRegrowth.stages.2.label>
+  <TM_FootRegrowth.stages.3.label>yabani</TM_FootRegrowth.stages.3.label>
+  <TM_JawRegrowth.label>Yeniden Büyüyen Çene</TM_JawRegrowth.label>
+  <TM_JawRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_JawRegrowth.description>
+  <TM_JawRegrowth.stages.0.label>oluşuyor</TM_JawRegrowth.stages.0.label>
+  <TM_JawRegrowth.stages.1.label>gelişmekte</TM_JawRegrowth.stages.1.label>
+  <TM_JawRegrowth.stages.2.label>yeniden büyümüş</TM_JawRegrowth.stages.2.label>
+  <TM_JawRegrowth.stages.3.label>güçleniyor</TM_JawRegrowth.stages.3.label>
+  <TM_HeartRegrowth.label>Yaban Kalbi</TM_HeartRegrowth.label>
+  <TM_HeartRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_HeartRegrowth.description>
+  <TM_HeartRegrowth.stages.0.label>yeniden oluşuyor</TM_HeartRegrowth.stages.0.label>
+  <TM_HeartRegrowth.stages.1.label>yeni gelişim</TM_HeartRegrowth.stages.1.label>
+  <TM_HeartRegrowth.stages.2.label>birleşiyor</TM_HeartRegrowth.stages.2.label>
+  <TM_HeartRegrowth.stages.3.label>örülü</TM_HeartRegrowth.stages.3.label>
+  <TM_HeartRegrowth.stages.4.label>yaban kalbi</TM_HeartRegrowth.stages.4.label>
+  <TM_LungRegrowth.label>Yeniden Büyüyen Akciğer</TM_LungRegrowth.label>
+  <TM_LungRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_LungRegrowth.description>
+  <TM_LungRegrowth.stages.0.label>oluşuyor</TM_LungRegrowth.stages.0.label>
+  <TM_LungRegrowth.stages.1.label>gelişmekte</TM_LungRegrowth.stages.1.label>
+  <TM_LungRegrowth.stages.2.label>yeniden büyümüş</TM_LungRegrowth.stages.2.label>
+  <TM_LungRegrowth.stages.3.label>güçleniyor</TM_LungRegrowth.stages.3.label>
+  <TM_KidneyRegrowth.label>Yeniden Büyüyen Böbrek</TM_KidneyRegrowth.label>
+  <TM_KidneyRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_KidneyRegrowth.description>
+  <TM_KidneyRegrowth.stages.0.label>oluşuyor</TM_KidneyRegrowth.stages.0.label>
+  <TM_KidneyRegrowth.stages.1.label>gelişmekte</TM_KidneyRegrowth.stages.1.label>
+  <TM_KidneyRegrowth.stages.2.label>yeniden büyümüş</TM_KidneyRegrowth.stages.2.label>
+  <TM_KidneyRegrowth.stages.3.label>güçleniyor</TM_KidneyRegrowth.stages.3.label>
+  <TM_LiverRegrowth.label>Yeniden Büyüyen Karaciğer</TM_LiverRegrowth.label>
+  <TM_LiverRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_LiverRegrowth.description>
+  <TM_LiverRegrowth.stages.0.label>oluşuyor</TM_LiverRegrowth.stages.0.label>
+  <TM_LiverRegrowth.stages.1.label>gelişmekte</TM_LiverRegrowth.stages.1.label>
+  <TM_LiverRegrowth.stages.2.label>yeniden büyümüş</TM_LiverRegrowth.stages.2.label>
+  <TM_LiverRegrowth.stages.3.label>güçleniyor</TM_LiverRegrowth.stages.3.label>
+  <TM_StomachRegrowth.label>Yeniden Büyüyen Mide</TM_StomachRegrowth.label>
+  <TM_StomachRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_StomachRegrowth.description>
+  <TM_StomachRegrowth.stages.0.label>oluşuyor</TM_StomachRegrowth.stages.0.label>
+  <TM_StomachRegrowth.stages.1.label>gelişmekte</TM_StomachRegrowth.stages.1.label>
+  <TM_StomachRegrowth.stages.2.label>yeniden büyümüş</TM_StomachRegrowth.stages.2.label>
+  <TM_SpineRegrowth.label>Omurga Kaynaşması</TM_SpineRegrowth.label>
+  <TM_SpineRegrowth.description>Doğa ve etin büyülü birleşimi bu vücut parçasını birkaç gün içinde yeniden örecektir.</TM_SpineRegrowth.description>
+  <TM_SpineRegrowth.stages.0.label>oluşuyor</TM_SpineRegrowth.stages.0.label>
+  <TM_SpineRegrowth.stages.1.label>yeni büyüme</TM_SpineRegrowth.stages.1.label>
+  <TM_SpineRegrowth.stages.2.label>kaynaşıyor</TM_SpineRegrowth.stages.2.label>
+  <TM_SpineRegrowth.stages.3.label>örülü</TM_SpineRegrowth.stages.3.label>
+  <TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>yeniden büyüyen kol</TM_ArmRegrowth.comps.HediffComp_VerbGiver.tools.0.label>
+  <TM_HandRegrowth.comps.HediffComp_VerbGiver.tools.0.label>yeniden büyüyen kol</TM_HandRegrowth.comps.HediffComp_VerbGiver.tools.0.label>
+</LanguageData>

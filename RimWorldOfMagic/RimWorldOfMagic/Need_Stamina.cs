@@ -111,7 +111,13 @@ namespace TorannMagic
         {
             get
             {
-                return this.GainingNeed ? 1 : -1;
+                if (this.CurLevel >= this.MaxLevel - 0.002f && this.lastGainPct >= -1e-5f)
+                    return 0;
+                if (this.lastGainPct > 1e-5f)
+                    return 1;
+                if (this.lastGainPct < -1e-5f)
+                    return -1;
+                return 0;
             }
         }
 
@@ -120,14 +126,6 @@ namespace TorannMagic
             get
             {
                 return this.CurLevel;
-            }
-        }
-
-        private bool GainingNeed
-        {
-            get
-            {
-                return Find.TickManager.TicksGame < this.lastGainTick + 10;
             }
         }
 
@@ -175,6 +173,7 @@ namespace TorannMagic
         {
             base.ExposeData();
             Scribe_Values.Look(ref lastSpiritIntervalTick, "TM_spiritStaminaInterval", -1);
+            Scribe_Values.Look(ref lastGainPct, "TM_lastGainPct", 0f);
         }
 
         public void GainNeed(float amount)
@@ -186,9 +185,15 @@ namespace TorannMagic
                     Pawn pawn = base.pawn;
                     CompAbilityUserMight comp = pawn.GetCompAbilityUserMight();
                     
-                    amount = amount * (0.015f);
-                    this.baseStaminaGain = amount * ModOptions.Settings.Instance.needMultiplier;
-                    amount *= comp.spRegenRate - ClassProgression.SpiritHostedStance.Cost(pawn, true);
+                    float needMult = ModOptions.Settings.Instance?.needMultiplier ?? 1f;
+                    amount = amount * 0.015f * needMult;
+                    this.baseStaminaGain = amount;
+                    float regenFactor = (comp != null ? comp.spRegenRate : 1f) - ClassProgression.SpiritHostedStance.Cost(pawn, true);
+                    if (amount >= 0f)
+                    {
+                        regenFactor = Mathf.Max(0f, regenFactor);
+                    }
+                    amount *= regenFactor;
                     if (pawn.health != null && pawn.health.hediffSet != null)
                     {
                         Hediff hdRegen = ClassProgression.SpiritHostedStance.Regen(pawn, pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_EnergyRegenHD));
@@ -199,16 +204,16 @@ namespace TorannMagic
                     }
                     amount = RoyaltyResourceRecovery.Gain(pawn, amount);
                     amount *= AetherFlow.AetherTacticalCombatUtility.GetFighterAetherStaminaRegenFactor(pawn);
-                    this.modifiedStaminaGain = amount - this.baseStaminaGain;
                     // Upkeep can reduce capacity between need ticks (e.g. a new animal bond).
                     // Clamp the excess once, before applying the ordinary regeneration rate.
                     float maxLevel = Mathf.Max(0f, MaxLevel);
                     curLevelInt = Mathf.Min(curLevelInt, maxLevel);
-                    amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn,false,amount);
-                    amount = Mathf.Min(amount, maxLevel - curLevelInt);
+                    amount = ClassProgression.InfiniteAttributeEffects.Regeneration(pawn, false, amount);
+                    this.modifiedStaminaGain = amount - this.baseStaminaGain;
                     this.lastGainPct = amount;
                     this.lastGainTick = Find.TickManager.TicksGame;
-                    curLevelInt = Mathf.Clamp(curLevelInt + 2f * amount, 0f, maxLevel);
+                    float applyDelta = amount >= 0f ? Mathf.Min(amount, maxLevel - curLevelInt) : amount;
+                    curLevelInt = Mathf.Clamp(curLevelInt + 2f * applyDelta, 0f, maxLevel);
 
                 }
                 AdjustThresh();

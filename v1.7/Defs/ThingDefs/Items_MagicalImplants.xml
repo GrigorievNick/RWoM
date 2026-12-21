@@ -45,9 +45,8 @@
     <isTechHediff>false</isTechHediff>
     <stackLimit>10</stackLimit>
     <graphicData>
-      <texPath>Items/Gemstones/extraction</texPath>
+      <texPath>Items/Implants/ArcaneImplanter_Lesser</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(125, 210, 255)</color>
     </graphicData>
     <statBases>
       <MarketValue>380</MarketValue>
@@ -89,9 +88,8 @@
     <isTechHediff>false</isTechHediff>
     <stackLimit>10</stackLimit>
     <graphicData>
-      <texPath>Items/ss_serum/ss_serum_a</texPath>
+      <texPath>Items/Implants/ArcaneImplanter_Greater</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(245, 200, 85)</color>
     </graphicData>
     <statBases>
       <MarketValue>920</MarketValue>
@@ -133,9 +131,9 @@
     <label>runic mage-arm</label>
     <description>An articulated runic prosthetic arm (105% efficiency, -6% aiming/cast delay, -5% ability cooldown).</description>
     <graphicData>
-      <texPath>Items/artifact_bracers</texPath>
+      <texPath>Items/Implants/ImplantCrate_Runic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(165, 195, 225)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>460</MarketValue>
@@ -167,9 +165,9 @@
     <label>aether mage-arm</label>
     <description>A manaweave-and-jade arcane prosthetic arm (120% efficiency, -12% aiming/cast delay, -8% cooldown, +8% arcane/martial power).</description>
     <graphicData>
-      <texPath>Items/artifact_bracers_metal</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(125, 215, 255)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>960</MarketValue>
@@ -201,9 +199,9 @@
     <label>sovereign arcalleum arm</label>
     <description>A masterwork arcalleum prosthetic arm (135% efficiency, -18% aiming/cast delay, -12% cooldown, +15% arcane/martial power, +8% cooldown nullification).</description>
     <graphicData>
-      <texPath>Items/artifact_bracers_metal</texPath>
+      <texPath>Items/Implants/ImplantCrate_Sovereign</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(245, 200, 85)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>1930</MarketValue>
@@ -237,9 +235,9 @@
     <label>runic strider leg</label>
     <description>A magicyte-assisted prosthetic leg (105% efficiency, +0.15 move speed, +2 melee dodge).</description>
     <graphicData>
-      <texPath>Items/artifact_quicksilver</texPath>
+      <texPath>Items/Implants/ImplantCrate_Runic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(165, 195, 225)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>460</MarketValue>
@@ -271,9 +269,9 @@
     <label>aether strider leg</label>
     <description>A manaweave prosthetic leg (120% efficiency, +0.35 move speed, +4 melee dodge, +15 kg carry weight).</description>
     <graphicData>
-      <texPath>Items/artifact_quicksilver</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(125, 215, 255)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>960</MarketValue>
@@ -305,9 +303,9 @@
     <label>sovereign strider leg</label>
     <description>An arcalleum suspension leg (135% efficiency, +0.55 move speed, +7 melee dodge, +30 kg carry weight, -6% stamina cost).</description>
     <graphicData>
-      <texPath>Items/artifact_quicksilver</texPath>
+      <texPath>Items/Implants/ImplantCrate_Sovereign</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(245, 200, 85)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>1930</MarketValue>
@@ -341,9 +339,9 @@
     <label>arcane oculus</label>
     <description>A crystalline prosthetic eye imbued with true-sight runes (125% sight, +2 shooting accuracy, +10% arcane resistance, reveals invisible enemies within 14 cells).</description>
     <graphicData>
-      <texPath>Items/Gemstones/magicinsight</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(125, 220, 255)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>980</MarketValue>
@@ -376,9 +374,9 @@
     <label>sovereign seer oculus</label>
     <description>An astral gemstone oculus (140% sight, +4 shooting accuracy, +18% arcane resistance, +10% class XP gain, reveals invisible enemies within 22 cells).</description>
     <graphicData>
-      <texPath>Items/Gemstones/arcane_major</texPath>
+      <texPath>Items/Implants/ImplantCrate_Sovereign</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(245, 200, 85)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>2000</MarketValue>
@@ -411,9 +409,9 @@
     <label>runic spine</label>
     <description>An enchanted vertebral column (115% spine efficiency, +35 kg carry capacity, +15% max stamina &amp; regen, +10% psychic sensitivity).</description>
     <graphicData>
-      <texPath>Items/artifact_protectionpendant</texPath>
+      <texPath>Items/Implants/ImplantCrate_Runic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(135, 210, 250)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>1020</MarketValue>
@@ -445,9 +443,9 @@
     <label>sovereign ley-spine</label>
     <description>An arcalleum spinal lattice (130% efficiency, +60 kg carry capacity, +25% max stamina &amp; regen, +10% max mana, +20% psychic sensitivity).</description>
     <graphicData>
-      <texPath>Items/Gemstones/arcane_essence</texPath>
+      <texPath>Items/Implants/ImplantCrate_Sovereign</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(245, 200, 85)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>2030</MarketValue>
@@ -481,9 +479,9 @@
     <label>runic mana-heart</label>
     <description>A crystalline surrogate heart immune to heart attacks (110% blood pumping, +12% max mana, +15% mana regen).</description>
     <graphicData>
-      <texPath>Items/artifact_healthpendant</texPath>
+      <texPath>Items/Implants/ImplantCrate_Runic</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(235, 95, 130)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>940</MarketValue>
@@ -516,9 +514,9 @@
     <label>leyline mana-heart</label>
     <description>A sovereign arcalleum heart core (125% blood pumping, +25% max mana, +30% mana regen, -8% mana cost, purges Arcane Weakness).</description>
     <graphicData>
-      <texPath>Items/Gemstones/bloodgem_major</texPath>
+      <texPath>Items/Implants/ImplantCrate_Sovereign</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(255, 120, 165)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>2080</MarketValue>
@@ -551,9 +549,9 @@
     <label>aether lung</label>
     <description>A manaweave surrogate lung (120% breathing, +25% toxic resistance, -8% stamina cost, +10% stamina regen).</description>
     <graphicData>
-      <texPath>Items/Gemstones/ice_major</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(150, 235, 255)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>900</MarketValue>
@@ -585,9 +583,9 @@
     <label>alchemical liver</label>
     <description>An enchanted transmutation liver (125% blood filtration, +20% toxic resistance, actively purges Mana Sickness and potion/Syrrium tolerance).</description>
     <graphicData>
-      <texPath>Items/Gemstones/lightning_major</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(150, 240, 165)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>940</MarketValue>
@@ -619,9 +617,9 @@
     <label>purifier kidney</label>
     <description>A runic filtration kidney (125% blood filtration, +18% immunity gain speed, +10% arcane resistance).</description>
     <graphicData>
-      <texPath>Items/artifact_mindpendant</texPath>
+      <texPath>Items/Implants/ImplantCrate_Aether</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(180, 230, 195)</color>
+      <drawSize>0.80</drawSize>
     </graphicData>
     <statBases>
       <MarketValue>900</MarketValue>

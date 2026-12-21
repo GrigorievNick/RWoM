@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Book_Pools.rulePack.rulesStrings>
+		<li>subject_bookType-&gt;büyü kitabı</li>
+		<li>subject_bookType-&gt;cilt</li>
+		<li>subject_bookType-&gt;kodeks</li>
+		<li>subject_bookType-&gt;antoloji</li>
+		<li>subject_bookType-&gt;parşömen</li>
+		<li>subject_bookType-&gt;kronik</li>
+		<li>subject_bookType-&gt;el kitabı</li>
+
+		<li>subject_teachingType-&gt;kodeks</li>
+		<li>subject_teachingType-&gt;atlas</li>
+		<li>subject_teachingType-&gt;derleme</li>
+		<li>subject_teachingType-&gt;parşömen</li>
+		<li>subject_teachingType-&gt;kronik</li>
+		<li>subject_teachingType-&gt;el kitabı</li>
+		<li>subject_teachingType-&gt;teknik</li>
+
+		<li>TM_randNoun_Magic-&gt;Ölüm</li>
+		<li>TM_randNoun_Magic-&gt;Yaşam</li>
+		<li>TM_randNoun_Magic-&gt;Aşk</li>
+		<li>TM_randNoun_Magic-&gt;Bilgelik</li>
+		<li>TM_randNoun_Magic-&gt;Büyü</li>
+		<li>TM_randNoun_Magic-&gt;Muska</li>
+		<li>TM_randNoun_Magic-&gt;İksir</li>
+		<li>TM_randNoun_Magic-&gt;Asa</li>
+		<li>TM_randNoun_Magic-&gt;Efsun</li>
+		<li>TM_randNoun_Magic-&gt;Ritüel</li>
+		<li>TM_randNoun_Magic-&gt;Simya</li>
+		<li>TM_randNoun_Magic-&gt;Büyücülük</li>
+		<li>TM_randNoun_Magic-&gt;Büyücü</li>
+		<li>TM_randNoun_Magic-&gt;Cadı</li>
+		<li>TM_randNoun_Magic-&gt;Efsuncu</li>
+		<li>TM_randNoun_Magic-&gt;Mistik</li>
+		<li>TM_randNoun_Magic-&gt;Çağrı</li>
+		<li>TM_randNoun_Magic-&gt;Tılsım</li>
+		<li>TM_randNoun_Magic-&gt;Koruma</li>
+		<li>TM_randNoun_Magic-&gt;Sembol</li>
+		<li>TM_randNoun_Magic-&gt;Büyü Kitabı</li>
+		<li>TM_randNoun_Magic-&gt;Sırlar</li>
+		<li>TM_randNoun_Magic-&gt;Meydan Okuma</li>
+		<li>TM_randNoun_Magic-&gt;Lanet</li>
+		<li>TM_randNoun_Magic-&gt;Beddua</li>
+		<li>TM_randNoun_Magic-&gt;Kehanet</li>
+		<li>TM_randNoun_Magic-&gt;Ölüm Büyüsü</li>
+		<li>TM_randNoun_Magic-&gt;Büyü Defteri</li>
+		<li>TM_randNoun_Magic-&gt;Yoldaş Ruh</li>
+		<li>TM_randNoun_Magic-&gt;Özüt</li>
+		<li>TM_randNoun_Magic-&gt;Cadı Meclisi</li>
+		<li>TM_randNoun_Magic-&gt;Kâhin</li>
+		<li>TM_randNoun_Magic-&gt;Bilici</li>
+		<li>TM_randNoun_Magic-&gt;Rünler</li>
+
+		<li>subject_Magic-&gt;Ölüm</li>
+		<li>subject_Magic-&gt;Yaşam</li>
+		<li>subject_Magic-&gt;Güç</li>
+		<li>subject_Magic-&gt;Ateş</li>
+		<li>subject_Magic-&gt;Buz</li>
+		<li>subject_Magic-&gt;Yıldırım</li>
+		<li>subject_Magic-&gt;Gizli Bilgi</li>
+		<li>subject_Magic-&gt;Büyü</li>
+		<li>subject_Magic-&gt;Rüzgâr</li>
+		<li>subject_Magic-&gt;Toprak</li>
+		<li>subject_Magic-&gt;Su</li>
+		<li>subject_Magic-&gt;Ruh</li>
+		<li>subject_Magic-&gt;Karanlık</li>
+		<li>subject_Magic-&gt;Işık</li>
+		<li>subject_Magic-&gt;Zaman</li>
+		<li>subject_Magic-&gt;İllüzyon</li>
+		<li>subject_Magic-&gt;İyileştirme</li>
+		<li>subject_Magic-&gt;Dönüşüm</li>
+		<li>subject_Magic-&gt;Çağrı</li>
+		<li>subject_Magic-&gt;Simya</li>
+		<li>subject_Magic-&gt;Ölüm Büyüsü</li>
+		<li>subject_Magic-&gt;Efsunlar</li>
+		<li>subject_Magic-&gt;Rünler</li>
+		<li>subject_Magic-&gt;Kehanet</li>
+		<li>subject_Magic-&gt;Mistisizm</li>
+		<li>subject_Magic-&gt;Astral Seyahat</li>
+		<li>subject_Magic-&gt;Telekinezi</li>
+		<li>subject_Magic-&gt;Telepati</li>
+		<li>subject_Magic-&gt;Şekil Değiştirme</li>
+		<li>subject_Magic-&gt;Elementler</li>
+		<li>subject_Magic-&gt;Portallar</li>
+		<li>subject_Magic-&gt;Rüya Görme</li>
+		<li>subject_Magic-&gt;Mühürler</li>
+		<li>subject_Magic-&gt;Yoldaş Ruhlar</li>
+		<li>subject_Magic-&gt;Beddualar</li>
+		<li>subject_Magic-&gt;Lanetler</li>
+		<li>subject_Magic-&gt;İksirler</li>
+		<li>subject_Magic-&gt;Muskalar</li>
+
+		<li>TM_randAdjective_Magic-&gt;Kadim</li>
+		<li>TM_randAdjective_Magic-&gt;Büyülü</li>
+		<li>TM_randAdjective_Magic-&gt;İlhamlı</li>
+		<li>TM_randAdjective_Magic-&gt;Ateşli</li>
+		<li>TM_randAdjective_Magic-&gt;Uğursuz</li>
+		<li>TM_randAdjective_Magic-&gt;Kaotik</li>
+		<li>TM_randAdjective_Magic-&gt;Gizemli</li>
+		<li>TM_randAdjective_Magic-&gt;Esrarengiz</li>
+		<li>TM_randAdjective_Magic-&gt;Karanlık</li>
+		<li>TM_randAdjective_Magic-&gt;Kudretli</li>
+		<li>TM_randAdjective_Magic-&gt;Eterik</li>
+		<li>TM_randAdjective_Magic-&gt;Yasak</li>
+		<li>TM_randAdjective_Magic-&gt;Karmaşık</li>
+		<li>TM_randAdjective_Magic-&gt;Ezoterik</li>
+		<li>TM_randAdjective_Magic-&gt;İlahi</li>
+		<li>TM_randAdjective_Magic-&gt;Hayaletsi</li>
+
+		<li>TM_randTheme_Magic-&gt;bilgi</li>
+		<li>TM_randTheme_Magic-&gt;kavrayış</li>
+		<li>TM_randTheme_Magic-&gt;güç</li>
+		<li>TM_randTheme_Magic-&gt;dönüşüm</li>
+		<li>TM_randTheme_Magic-&gt;gizem</li>
+		<li>TM_randTheme_Magic-&gt;aydınlanma</li>
+		<li>TM_randTheme_Magic-&gt;denge</li>
+		<li>TM_randTheme_Magic-&gt;koruma</li>
+		<li>TM_randTheme_Magic-&gt;iyileştirme</li>
+		<li>TM_randTheme_Magic-&gt;bilgelik</li>
+		<li>TM_randTheme_Magic-&gt;keşif</li>
+		<li>TM_randTheme_Magic-&gt;yaratım</li>
+		<li>TM_randTheme_Magic-&gt;miras</li>
+		<li>TM_randTheme_Magic-&gt;simya</li>
+		<li>TM_randTheme_Magic-&gt;kader</li>
+		<li>TM_randTheme_Magic-&gt;uyum</li>
+		<li>TM_randTheme_Magic-&gt;doğa</li>
+
+		<li>TM_randNoun_Might-&gt;Muharebe</li>
+		<li>TM_randNoun_Might-&gt;Savaş</li>
+		<li>TM_randNoun_Might-&gt;Çarpışma</li>
+		<li>TM_randNoun_Might-&gt;Mücadele</li>
+		<li>TM_randNoun_Might-&gt;Çatışma</li>
+		<li>TM_randNoun_Might-&gt;Fetih</li>
+		<li>TM_randNoun_Might-&gt;Zafer</li>
+		<li>TM_randNoun_Might-&gt;Utku</li>
+		<li>TM_randNoun_Might-&gt;Şan</li>
+		<li>TM_randNoun_Might-&gt;Yiğitlik</li>
+		<li>TM_randNoun_Might-&gt;Kahramanlık</li>
+		<li>TM_randNoun_Might-&gt;Silah</li>
+		<li>TM_randNoun_Might-&gt;Kalkan</li>
+		<li>TM_randNoun_Might-&gt;Zırh</li>
+		<li>TM_randNoun_Might-&gt;Kılıç</li>
+		<li>TM_randNoun_Might-&gt;Balta</li>
+		<li>TM_randNoun_Might-&gt;Mızrak</li>
+		<li>TM_randNoun_Might-&gt;Yay</li>
+		<li>TM_randNoun_Might-&gt;Ok</li>
+		<li>TM_randNoun_Might-&gt;Sınav</li>
+		<li>TM_randNoun_Might-&gt;Dövüş</li>
+		<li>TM_randNoun_Might-&gt;Savaşçı</li>
+		<li>TM_randNoun_Might-&gt;Gladyatör</li>
+		<li>TM_randNoun_Might-&gt;Paralı Asker</li>
+		<li>TM_randNoun_Might-&gt;Şövalye</li>
+		<li>TM_randNoun_Might-&gt;Şampiyon</li>
+		<li>TM_randNoun_Might-&gt;Asker</li>
+		<li>TM_randNoun_Might-&gt;Dövüşçü</li>
+		<li>TM_randNoun_Might-&gt;Samuray</li>
+		<li>TM_randNoun_Might-&gt;Ninja</li>
+		<li>TM_randNoun_Might-&gt;Suikastçı</li>
+		<li>TM_randNoun_Might-&gt;Komando</li>
+		<li>TM_randNoun_Might-&gt;Vahşi Savaşçı</li>
+		<li>TM_randNoun_Might-&gt;Paladin</li>
+
+		<li>subject_Might-&gt;Muharebe</li>
+		<li>subject_Might-&gt;Savaş</li>
+		<li>subject_Might-&gt;Çatışma</li>
+		<li>subject_Might-&gt;Dövüş</li>
+		<li>subject_Might-&gt;Çarpışma</li>
+		<li>subject_Might-&gt;Mücadele</li>
+		<li>subject_Might-&gt;Fetih</li>
+		<li>subject_Might-&gt;Zafer</li>
+		<li>subject_Might-&gt;Utku</li>
+		<li>subject_Might-&gt;Şan</li>
+		<li>subject_Might-&gt;Yiğitlik</li>
+		<li>subject_Might-&gt;Kahramanlık</li>
+		<li>subject_Might-&gt;Silahlar</li>
+		<li>subject_Might-&gt;Taktik</li>
+		<li>subject_Might-&gt;Strateji</li>
+		<li>subject_Might-&gt;Askerlik</li>
+		<li>subject_Might-&gt;Müsademe</li>
+		<li>subject_Might-&gt;Taarruz</li>
+		<li>subject_Might-&gt;Savunma</li>
+		<li>subject_Might-&gt;Dövüş Sanatları</li>
+		<li>subject_Might-&gt;Düello</li>
+		<li>subject_Might-&gt;Arena Dövüşleri</li>
+		<li>subject_Might-&gt;Savaş Sanatı</li>
+		<li>subject_Might-&gt;Eskrim</li>
+		<li>subject_Might-&gt;Okçuluk</li>
+		<li>subject_Might-&gt;Göğüs Göğüse Dövüş</li>
+		<li>subject_Might-&gt;Yakın Dövüş</li>
+		<li>subject_Might-&gt;Savaşçı Yasası</li>
+		<li>subject_Might-&gt;Komuta</li>
+		<li>subject_Might-&gt;Pusu</li>
+		<li>subject_Might-&gt;Kuşatma</li>
+		<li>subject_Might-&gt;Gerilla Savaşı</li>
+		<li>subject_Might-&gt;Savaş Düzeni</li>
+		<li>subject_Might-&gt;Savaş Alanı</li>
+		<li>subject_Might-&gt;Savaşçı Ruhu</li>
+
+		<li>TM_randAdjective_Might-&gt;Efsanevi</li>
+		<li>TM_randAdjective_Might-&gt;Kahramanca</li>
+		<li>TM_randAdjective_Might-&gt;Korkusuz</li>
+		<li>TM_randAdjective_Might-&gt;Yiğit</li>
+		<li>TM_randAdjective_Might-&gt;Usta</li>
+		<li>TM_randAdjective_Might-&gt;Cesur</li>
+		<li>TM_randAdjective_Might-&gt;Vahşi</li>
+		<li>TM_randAdjective_Might-&gt;Heybetli</li>
+		<li>TM_randAdjective_Might-&gt;Kudretli</li>
+		<li>TM_randAdjective_Might-&gt;Hızlı</li>
+		<li>TM_randAdjective_Might-&gt;Çevik</li>
+		<li>TM_randAdjective_Might-&gt;Kurnaz</li>
+		<li>TM_randAdjective_Might-&gt;Azimli</li>
+		<li>TM_randAdjective_Might-&gt;Dayanıklı</li>
+		<li>TM_randAdjective_Might-&gt;Metanetli</li>
+		<li>TM_randAdjective_Might-&gt;Gözü Pek</li>
+		<li>TM_randAdjective_Might-&gt;Kararlı</li>
+		<li>TM_randAdjective_Might-&gt;Yürekli</li>
+		<li>TM_randAdjective_Might-&gt;Yılmaz</li>
+		<li>TM_randAdjective_Might-&gt;Tetikte</li>
+		<li>TM_randAdjective_Might-&gt;Durdurulamaz</li>
+		<li>TM_randAdjective_Might-&gt;Aman Vermez</li>
+		<li>TM_randAdjective_Might-&gt;Merhametsiz</li>
+		<li>TM_randAdjective_Might-&gt;Taktiksel</li>
+		<li>TM_randAdjective_Might-&gt;Stratejik</li>
+		<li>TM_randAdjective_Might-&gt;Disiplinli</li>
+		<li>TM_randAdjective_Might-&gt;Soylu</li>
+		<li>TM_randAdjective_Might-&gt;Zalim</li>
+		<li>TM_randAdjective_Might-&gt;Ölümcül</li>
+		<li>TM_randAdjective_Might-&gt;Asil</li>
+		<li>TM_randAdjective_Might-&gt;Acımasız</li>
+
+		<li>TM_randTheme_Might-&gt;Zafer</li>
+		<li>TM_randTheme_Might-&gt;Onur</li>
+		<li>TM_randTheme_Might-&gt;Yiğitlik</li>
+		<li>TM_randTheme_Might-&gt;Cesaret</li>
+		<li>TM_randTheme_Might-&gt;Şan</li>
+		<li>TM_randTheme_Might-&gt;Strateji</li>
+		<li>TM_randTheme_Might-&gt;Taktik</li>
+		<li>TM_randTheme_Might-&gt;Liderlik</li>
+		<li>TM_randTheme_Might-&gt;Kardeşlik</li>
+		<li>TM_randTheme_Might-&gt;Fedakârlık</li>
+		<li>TM_randTheme_Might-&gt;Birlik</li>
+		<li>TM_randTheme_Might-&gt;Yürek</li>
+		<li>TM_randTheme_Might-&gt;Metanet</li>
+		<li>TM_randTheme_Might-&gt;Görev</li>
+		<li>TM_randTheme_Might-&gt;Adalet</li>
+		<li>TM_randTheme_Might-&gt;Saygı</li>
+		<li>TM_randTheme_Might-&gt;Yoldaşlık</li>
+		<li>TM_randTheme_Might-&gt;Sadakat</li>
+		<li>TM_randTheme_Might-&gt;Eğitim</li>
+		<li>TM_randTheme_Might-&gt;Hazırlık</li>
+		<li>TM_randTheme_Might-&gt;Muharebe Hazırlığı</li>
+		<li>TM_randTheme_Might-&gt;Çatışma Çözümü</li>
+		<li>TM_randTheme_Might-&gt;Dayanıklılık</li>
+		<li>TM_randTheme_Might-&gt;Ustalık</li>
+		<li>TM_randTheme_Might-&gt;Savaşçı Ruhu</li>
+		<li>TM_randTheme_Might-&gt;Savaş Alanı</li>
+		<li>TM_randTheme_Might-&gt;Komuta</li>
+		<li>TM_randTheme_Might-&gt;Miras</li>
+		<li>TM_randTheme_Might-&gt;Dövüş Sanatları</li>
+		<li>TM_randTheme_Might-&gt;Silah Ustalığı</li>
+		<li>TM_randTheme_Might-&gt;Hayatta Kalma</li>
+		<li>TM_randTheme_Might-&gt;Eğitim Düzeni</li>
+		<li>TM_randTheme_Might-&gt;Savaş Disiplini</li>
+		<li>TM_randTheme_Might-&gt;Güç</li>
+		<li>TM_randTheme_Might-&gt;Direnç</li>
+		<li>TM_randTheme_Might-&gt;Azim</li>
+		<li>TM_randTheme_Might-&gt;Beceri</li>
+		<li>TM_randTheme_Might-&gt;Antrenman</li>
+	</TM_Book_Pools.rulePack.rulesStrings>
+</LanguageData>

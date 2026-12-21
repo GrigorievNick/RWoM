@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_LesserEarth_ElementalR.label>Küçük Toprak Elementali</TM_LesserEarth_ElementalR.label>
+  <TM_LesserEarth_ElementalR.description>Toprak elementali, canlı taştan yapılmış hantal ve inatçı bir yaratıktır. Derisi kaya ve kristal karışımını andırır; eklem yerlerinden toprak ve çamur sızar. En alt formunda bile bu elemental kardeşleri arasında en dayanıklısı olarak kalır: darbe yağmuruna dayanır ve efendisini güvenle korur.</TM_LesserEarth_ElementalR.description>
+  <TM_LesserEarth_ElementalR.tools.0.label>sol el</TM_LesserEarth_ElementalR.tools.0.label>
+  <TM_LesserEarth_ElementalR.tools.1.label>sağ el</TM_LesserEarth_ElementalR.tools.1.label>
+  <TM_LesserEarth_ElementalR.tools.2.label>boynuz</TM_LesserEarth_ElementalR.tools.2.label>
+  <TM_LesserEarth_ElementalR_Corpse.label>Küçük Toprak Elementali cesedi</TM_LesserEarth_ElementalR_Corpse.label>
+  <TM_LesserEarth_ElementalR_Corpse.description>Küçük Toprak Elementali cesedi</TM_LesserEarth_ElementalR_Corpse.description>
+  <TM_Earth_ElementalR.label>Toprak Elementali</TM_Earth_ElementalR.label>
+  <TM_Earth_ElementalR.description>Toprak elementali, sanki kaya ve kristal katmanıyla kaplanmış gibi duran canlı taştan inatçı bir yaratıktır. Eklem yerlerinde sert kabuğun arasından toprak ve çamur sızar. Elementallerin en dayanıklısıdır: darbeyi üstüne alır ve kuşatma savaşı için yontulmuş gibi dimdik durur.</TM_Earth_ElementalR.description>
+  <TM_Earth_ElementalR.tools.0.label>sol el</TM_Earth_ElementalR.tools.0.label>
+  <TM_Earth_ElementalR.tools.1.label>sağ el</TM_Earth_ElementalR.tools.1.label>
+  <TM_Earth_ElementalR.tools.2.label>boynuz</TM_Earth_ElementalR.tools.2.label>
+  <TM_Earth_ElementalR_Corpse.label>Toprak Elementali cesedi</TM_Earth_ElementalR_Corpse.label>
+  <TM_Earth_ElementalR_Corpse.description>Toprak Elementali cesedi</TM_Earth_ElementalR_Corpse.description>
+  <TM_GreaterEarth_ElementalR.label>Büyük Toprak Elementali</TM_GreaterEarth_ElementalR.label>
+  <TM_GreaterEarth_ElementalR.description>Büyük toprak elementali, canlı taştan yapılmış hantal, inatçı bir canavardır. Derisi kaya ve kristal karışımına benzer; eklem yerlerinden çamur ve toprak sızar. Ağzı bir mağara ağzını andırır ve sırtında sanki bitki örtüsünden bir pelerin giyiyormuş gibi zaman zaman çalılar ve küçük ağaçlar biter. Elementallerin en dayanıklısı, elementinin gerçek efendisidir: darbe yağmuruna dayanır ve düşmanları kelimenin tam anlamıyla ezer. Ondan kurtulmanın en iyi şansı kaçmaktır.</TM_GreaterEarth_ElementalR.description>
+  <TM_GreaterEarth_ElementalR.tools.0.label>sol el</TM_GreaterEarth_ElementalR.tools.0.label>
+  <TM_GreaterEarth_ElementalR.tools.1.label>sağ el</TM_GreaterEarth_ElementalR.tools.1.label>
+  <TM_GreaterEarth_ElementalR.tools.2.label>boynuz</TM_GreaterEarth_ElementalR.tools.2.label>
+  <TM_GreaterEarth_ElementalR_Corpse.label>büyük toprak elementali cesedi</TM_GreaterEarth_ElementalR_Corpse.label>
+  <TM_GreaterEarth_ElementalR_Corpse.description>büyük toprak elementali cesedi</TM_GreaterEarth_ElementalR_Corpse.description>
+  <TM_LesserFire_ElementalR.label>Küçük Ateş Elementali</TM_LesserFire_ElementalR.label>
+  <TM_LesserFire_ElementalR.description>Ateş elementalleri canlı alevden oluşan kötücül yaratıklardır. Hızlı, öfkeli ve yıkım için doğmuşlardır. Bedenleri kızgın yağ, erimiş kütle ve kül karışımına benzer; derileri sürekli eriyip yeniden toplanıyormuş gibi akışkan görünür. Gözlerindeki sönük alev, öfke patlamasından önceki son uyarıdır.</TM_LesserFire_ElementalR.description>
+  <TM_LesserFire_ElementalR.tools.0.label>sol el</TM_LesserFire_ElementalR.tools.0.label>
+  <TM_LesserFire_ElementalR.tools.1.label>sağ el</TM_LesserFire_ElementalR.tools.1.label>
+  <TM_LesserFire_ElementalR.tools.2.label>boynuz</TM_LesserFire_ElementalR.tools.2.label>
+  <TM_LesserFire_ElementalR_Corpse.label>Küçük Ateş Elementali cesedi</TM_LesserFire_ElementalR_Corpse.label>
+  <TM_LesserFire_ElementalR_Corpse.description>Küçük Ateş Elementali cesedi</TM_LesserFire_ElementalR_Corpse.description>
+  <TM_Fire_ElementalR.label>Ateş Elementali</TM_Fire_ElementalR.label>
+  <TM_Fire_ElementalR.description>Ateş elementalleri yıkımın vücut bulmuş halidir. Bedenleri erimiş madde, kül ve alev karışımını andırır; derileri sürekli eriyip yeniden toplanıyormuş gibi görünür. Yüzlerinde ürkütücü bir sırıtış belirir. Böyle bir yaratıkla uğraşmak kapalı bir odada yangınla oynamak gibidir.</TM_Fire_ElementalR.description>
+  <TM_Fire_ElementalR.tools.0.label>sol el</TM_Fire_ElementalR.tools.0.label>
+  <TM_Fire_ElementalR.tools.1.label>sağ el</TM_Fire_ElementalR.tools.1.label>
+  <TM_Fire_ElementalR.tools.2.label>boynuz</TM_Fire_ElementalR.tools.2.label>
+  <TM_Fire_ElementalR_Corpse.label>Ateş Elementali cesedi</TM_Fire_ElementalR_Corpse.label>
+  <TM_Fire_ElementalR_Corpse.description>Ateş Elementali cesedi</TM_Fire_ElementalR_Corpse.description>
+  <TM_GreaterFire_ElementalR.label>Büyük Ateş Elementali</TM_GreaterFire_ElementalR.label>
+  <TM_GreaterFire_ElementalR.description>Büyük ateş elementali; alev, kül ve erimiş maddeden dokunmuş bir yıkım prensidir. Derisi neredeyse sıvı görünür; sanki sürekli eriyip yeniden toplanmaktadır. Obsidyen göğüs zırhının üzerinde ateşten bir taç parlar ve tek parlayan gözü tek bir şey vaat eder: etraftaki her şey yakında küle dönecektir.</TM_GreaterFire_ElementalR.description>
+  <TM_GreaterFire_ElementalR.tools.0.label>sol el</TM_GreaterFire_ElementalR.tools.0.label>
+  <TM_GreaterFire_ElementalR.tools.1.label>sağ el</TM_GreaterFire_ElementalR.tools.1.label>
+  <TM_GreaterFire_ElementalR.tools.2.label>boynuz</TM_GreaterFire_ElementalR.tools.2.label>
+  <TM_GreaterFire_ElementalR_Corpse.label>büyük ateş elementali cesedi</TM_GreaterFire_ElementalR_Corpse.label>
+  <TM_GreaterFire_ElementalR_Corpse.description>büyük ateş elementali cesedi</TM_GreaterFire_ElementalR_Corpse.description>
+  <TM_LesserWater_ElementalR.label>Küçük Su Elementali</TM_LesserWater_ElementalR.label>
+  <TM_LesserWater_ElementalR.description>Su elementalleri canlı sudan oluşur ve elementlerinin sonsuz sabrını temsil eder. Genellikle içinde bazen bir yaratık veya nesne siluetinin belirdiği, yüzeyine küçük döküntülerin çıktığı dönen bir sıvı sütunu gibi görünürler. Bu elementalin en alt formu bile durmadan hareket eder ve rakiplerini amansız, koyu bir güçle yıpratır.</TM_LesserWater_ElementalR.description>
+  <TM_LesserWater_ElementalR.tools.0.label>sol el</TM_LesserWater_ElementalR.tools.0.label>
+  <TM_LesserWater_ElementalR.tools.1.label>sağ el</TM_LesserWater_ElementalR.tools.1.label>
+  <TM_LesserWater_ElementalR.tools.2.label>boynuz</TM_LesserWater_ElementalR.tools.2.label>
+  <TM_LesserWater_ElementalR_Corpse.label>Küçük Su Elementali cesedi</TM_LesserWater_ElementalR_Corpse.label>
+  <TM_LesserWater_ElementalR_Corpse.description>Küçük Su Elementali cesedi</TM_LesserWater_ElementalR_Corpse.description>
+  <TM_Water_ElementalR.label>Su Elementali</TM_Water_ElementalR.label>
+  <TM_Water_ElementalR.description>Su elementalleri canlı sudan oluşur ve derinliklerin sakinliğini temsil eder. İçinde bazen yaratıkların ve nesnelerin hatlarının sezildiği, sürekli dönen bir sıvı kütlesi biçimini alırlar. Bu elemental neredeyse dingin görünür, ancak pürüzsüz yüzeyin altında her an çökmeye hazır bir güç hissedilir.</TM_Water_ElementalR.description>
+  <TM_Water_ElementalR.tools.0.label>sol el</TM_Water_ElementalR.tools.0.label>
+  <TM_Water_ElementalR.tools.1.label>sağ el</TM_Water_ElementalR.tools.1.label>
+  <TM_Water_ElementalR.tools.2.label>boynuz</TM_Water_ElementalR.tools.2.label>
+  <TM_Water_ElementalR_Corpse.label>Su Elementali cesedi</TM_Water_ElementalR_Corpse.label>
+  <TM_Water_ElementalR_Corpse.description>Su Elementali cesedi</TM_Water_ElementalR_Corpse.description>
+  <TM_GreaterWater_ElementalR.label>Büyük Su Elementali</TM_GreaterWater_ElementalR.label>
+  <TM_GreaterWater_ElementalR.description>Büyük su elementali saf haliyle canlı bir elementtir. Bedeni azgın bir akıntı gibi sürekli akar ve gözlerinin yerinde karanlık girdaplar döner. Bir fırtına dalgası gibi hareket eder ve yolundaki her şeyi soğuk, acımasız bir güçle süpürür.</TM_GreaterWater_ElementalR.description>
+  <TM_GreaterWater_ElementalR.tools.0.label>sol el</TM_GreaterWater_ElementalR.tools.0.label>
+  <TM_GreaterWater_ElementalR.tools.1.label>sağ el</TM_GreaterWater_ElementalR.tools.1.label>
+  <TM_GreaterWater_ElementalR.tools.2.label>boynuz</TM_GreaterWater_ElementalR.tools.2.label>
+  <TM_GreaterWater_ElementalR_Corpse.label>büyük su elementali cesedi</TM_GreaterWater_ElementalR_Corpse.label>
+  <TM_GreaterWater_ElementalR_Corpse.description>büyük su elementali cesedi</TM_GreaterWater_ElementalR_Corpse.description>
+  <TM_LesserWind_ElementalR.label>Küçük Rüzgâr Elementali</TM_LesserWind_ElementalR.label>
+  <TM_LesserWind_ElementalR.description>Hava elementalleri canlı rüzgârdan oluşur ve ürkütücü bir hızla ayrılırlar. Görünümleri sürekli değişir: kimi zaman dumanlı bir siluet, kimi zaman havayı kesen bir girdap. En alt formu bile düşmanlara soluk aldırmadan hızlı, yakıcı darbeler yağdırabilir.</TM_LesserWind_ElementalR.description>
+  <TM_LesserWind_ElementalR.tools.0.label>sol el</TM_LesserWind_ElementalR.tools.0.label>
+  <TM_LesserWind_ElementalR.tools.1.label>sağ el</TM_LesserWind_ElementalR.tools.1.label>
+  <TM_LesserWind_ElementalR.tools.2.label>boynuz</TM_LesserWind_ElementalR.tools.2.label>
+  <TM_LesserWind_ElementalR_Corpse.label>Küçük Rüzgâr Elementali cesedi</TM_LesserWind_ElementalR_Corpse.label>
+  <TM_LesserWind_ElementalR_Corpse.description>Küçük Rüzgâr Elementali cesedi</TM_LesserWind_ElementalR_Corpse.description>
+  <TM_Wind_ElementalR.label>Rüzgâr Elementali</TM_Wind_ElementalR.label>
+  <TM_Wind_ElementalR.description>Hava elementalleri canlı rüzgârdan oluşur ve et ve kemiğe göre doğaüstü bir hızla hareket ederler. Hatları sürekli değişir: bir an sisli bir siluet, bir an ıslık çalan bir girdap. Bu elemental gerçek bir fırtınanın gücünü taşır ve onu tereddüt etmeden herhangi bir düşmanın üzerine salar.</TM_Wind_ElementalR.description>
+  <TM_Wind_ElementalR.tools.0.label>sol el</TM_Wind_ElementalR.tools.0.label>
+  <TM_Wind_ElementalR.tools.1.label>sağ el</TM_Wind_ElementalR.tools.1.label>
+  <TM_Wind_ElementalR.tools.2.label>boynuz</TM_Wind_ElementalR.tools.2.label>
+  <TM_Wind_ElementalR_Corpse.label>Rüzgâr Elementali cesedi</TM_Wind_ElementalR_Corpse.label>
+  <TM_Wind_ElementalR_Corpse.description>Rüzgâr Elementali cesedi</TM_Wind_ElementalR_Corpse.description>
+  <TM_GreaterWind_ElementalR.label>Büyük Rüzgâr Elementali</TM_GreaterWind_ElementalR.label>
+  <TM_GreaterWind_ElementalR.description>Büyük rüzgâr elementali vücut bulmuş fırtınadır. Biçimi dumanlı bir siluet ile kesici bir girdap arasında sürekli değişir ve etrafındaki elementin kendisi öfkeye kapılır gibi görünür. Hiç şüphe yok: bu yaratık öylesine güçlü bir fırtına koparabilir ki ondan yalnızca kaçarak kurtulunabilir.</TM_GreaterWind_ElementalR.description>
+  <TM_GreaterWind_ElementalR.tools.0.label>sol el</TM_GreaterWind_ElementalR.tools.0.label>
+  <TM_GreaterWind_ElementalR.tools.1.label>sağ el</TM_GreaterWind_ElementalR.tools.1.label>
+  <TM_GreaterWind_ElementalR.tools.2.label>boynuz</TM_GreaterWind_ElementalR.tools.2.label>
+  <TM_GreaterWind_ElementalR_Corpse.label>büyük rüzgâr elementali cesedi</TM_GreaterWind_ElementalR_Corpse.label>
+  <TM_GreaterWind_ElementalR_Corpse.description>büyük rüzgâr elementali cesedi</TM_GreaterWind_ElementalR_Corpse.description>
+  <TM_LesserEarth_ElementalR.race.meatLabel>elemental tozu</TM_LesserEarth_ElementalR.race.meatLabel>
+  <TM_LesserEarth_ElementalR.meatLabel>elemental tozu</TM_LesserEarth_ElementalR.meatLabel>
+  <TM_Earth_ElementalR.race.meatLabel>elemental tozu</TM_Earth_ElementalR.race.meatLabel>
+  <TM_Earth_ElementalR.meatLabel>elemental tozu</TM_Earth_ElementalR.meatLabel>
+  <TM_GreaterEarth_ElementalR.race.meatLabel>elemental tozu</TM_GreaterEarth_ElementalR.race.meatLabel>
+  <TM_GreaterEarth_ElementalR.meatLabel>elemental tozu</TM_GreaterEarth_ElementalR.meatLabel>
+  <TM_LesserFire_ElementalR.race.meatLabel>elemental tozu</TM_LesserFire_ElementalR.race.meatLabel>
+  <TM_LesserFire_ElementalR.meatLabel>elemental tozu</TM_LesserFire_ElementalR.meatLabel>
+  <TM_Fire_ElementalR.race.meatLabel>elemental tozu</TM_Fire_ElementalR.race.meatLabel>
+  <TM_Fire_ElementalR.meatLabel>elemental tozu</TM_Fire_ElementalR.meatLabel>
+  <TM_GreaterFire_ElementalR.race.meatLabel>elemental tozu</TM_GreaterFire_ElementalR.race.meatLabel>
+  <TM_GreaterFire_ElementalR.meatLabel>elemental tozu</TM_GreaterFire_ElementalR.meatLabel>
+  <TM_LesserIce_ElementalR.race.meatLabel>elemental tozu</TM_LesserIce_ElementalR.race.meatLabel>
+  <TM_LesserIce_ElementalR.meatLabel>elemental tozu</TM_LesserIce_ElementalR.meatLabel>
+  <TM_Ice_ElementalR.race.meatLabel>elemental tozu</TM_Ice_ElementalR.race.meatLabel>
+  <TM_Ice_ElementalR.meatLabel>elemental tozu</TM_Ice_ElementalR.meatLabel>
+  <TM_GreaterIce_ElementalR.race.meatLabel>elemental tozu</TM_GreaterIce_ElementalR.race.meatLabel>
+  <TM_GreaterIce_ElementalR.meatLabel>elemental tozu</TM_GreaterIce_ElementalR.meatLabel>
+  <TM_LesserWind_ElementalR.race.meatLabel>elemental tozu</TM_LesserWind_ElementalR.race.meatLabel>
+  <TM_LesserWind_ElementalR.meatLabel>elemental tozu</TM_LesserWind_ElementalR.meatLabel>
+  <TM_Wind_ElementalR.race.meatLabel>elemental tozu</TM_Wind_ElementalR.race.meatLabel>
+  <TM_Wind_ElementalR.meatLabel>elemental tozu</TM_Wind_ElementalR.meatLabel>
+  <TM_GreaterWind_ElementalR.race.meatLabel>elemental tozu</TM_GreaterWind_ElementalR.race.meatLabel>
+  <TM_GreaterWind_ElementalR.meatLabel>elemental tozu</TM_GreaterWind_ElementalR.meatLabel>
+  <TM_Base_Elemental.race.meatLabel>elemental tozu</TM_Base_Elemental.race.meatLabel>
+  <TM_Base_Elemental.meatLabel>elemental tozu</TM_Base_Elemental.meatLabel>
+  <TM_LesserEarth_ElementalR_Meat.label>elemental tozu</TM_LesserEarth_ElementalR_Meat.label>
+  <TM_LesserEarth_ElementalR_Meat.description>elemental tozu</TM_LesserEarth_ElementalR_Meat.description>
+  <TM_Earth_ElementalR_Meat.label>elemental tozu</TM_Earth_ElementalR_Meat.label>
+  <TM_Earth_ElementalR_Meat.description>elemental tozu</TM_Earth_ElementalR_Meat.description>
+  <TM_GreaterEarth_ElementalR_Meat.label>elemental tozu</TM_GreaterEarth_ElementalR_Meat.label>
+  <TM_GreaterEarth_ElementalR_Meat.description>elemental tozu</TM_GreaterEarth_ElementalR_Meat.description>
+  <TM_LesserFire_ElementalR_Meat.label>elemental tozu</TM_LesserFire_ElementalR_Meat.label>
+  <TM_LesserFire_ElementalR_Meat.description>elemental tozu</TM_LesserFire_ElementalR_Meat.description>
+  <TM_Fire_ElementalR_Meat.label>elemental tozu</TM_Fire_ElementalR_Meat.label>
+  <TM_Fire_ElementalR_Meat.description>elemental tozu</TM_Fire_ElementalR_Meat.description>
+  <TM_GreaterFire_ElementalR_Meat.label>elemental tozu</TM_GreaterFire_ElementalR_Meat.label>
+  <TM_GreaterFire_ElementalR_Meat.description>elemental tozu</TM_GreaterFire_ElementalR_Meat.description>
+  <TM_LesserIce_ElementalR_Meat.label>elemental tozu</TM_LesserIce_ElementalR_Meat.label>
+  <TM_LesserIce_ElementalR_Meat.description>elemental tozu</TM_LesserIce_ElementalR_Meat.description>
+  <TM_Ice_ElementalR_Meat.label>elemental tozu</TM_Ice_ElementalR_Meat.label>
+  <TM_Ice_ElementalR_Meat.description>elemental tozu</TM_Ice_ElementalR_Meat.description>
+  <TM_GreaterIce_ElementalR_Meat.label>elemental tozu</TM_GreaterIce_ElementalR_Meat.label>
+  <TM_GreaterIce_ElementalR_Meat.description>elemental tozu</TM_GreaterIce_ElementalR_Meat.description>
+  <TM_LesserWater_ElementalR_Meat.label>elemental tozu</TM_LesserWater_ElementalR_Meat.label>
+  <TM_LesserWater_ElementalR_Meat.description>elemental tozu</TM_LesserWater_ElementalR_Meat.description>
+  <TM_Water_ElementalR_Meat.label>elemental tozu</TM_Water_ElementalR_Meat.label>
+  <TM_Water_ElementalR_Meat.description>elemental tozu</TM_Water_ElementalR_Meat.description>
+  <TM_GreaterWater_ElementalR_Meat.label>elemental tozu</TM_GreaterWater_ElementalR_Meat.label>
+  <TM_GreaterWater_ElementalR_Meat.description>elemental tozu</TM_GreaterWater_ElementalR_Meat.description>
+  <TM_LesserWind_ElementalR_Meat.label>elemental tozu</TM_LesserWind_ElementalR_Meat.label>
+  <TM_LesserWind_ElementalR_Meat.description>elemental tozu</TM_LesserWind_ElementalR_Meat.description>
+  <TM_Wind_ElementalR_Meat.label>elemental tozu</TM_Wind_ElementalR_Meat.label>
+  <TM_Wind_ElementalR_Meat.description>elemental tozu</TM_Wind_ElementalR_Meat.description>
+  <TM_GreaterWind_ElementalR_Meat.label>elemental tozu</TM_GreaterWind_ElementalR_Meat.label>
+  <TM_GreaterWind_ElementalR_Meat.description>elemental tozu</TM_GreaterWind_ElementalR_Meat.description>
+  <TM_Base_Elemental_Meat.label>elemental tozu</TM_Base_Elemental_Meat.label>
+  <TM_Base_Elemental_Meat.description>elemental tozu</TM_Base_Elemental_Meat.description>
+</LanguageData>

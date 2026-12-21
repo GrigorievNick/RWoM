@@ -1148,6 +1148,7 @@ namespace TorannMagic.ClassProgression
 
         private bool Eligible(Pawn pawn)
         {
+            if (ManaAllergy.HasManaAllergy(pawn)) return false;
             if (ClassicEligible(pawn)) return true;
             if (WandererLessons.Accepts(pawn, parent)) return true;
             var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
@@ -1175,8 +1176,12 @@ namespace TorannMagic.ClassProgression
         }
 
         public override AcceptanceReport CanBeUsedBy(Pawn pawn)
-            => (Eligible(pawn) || (SpiritHostActivities.Soul(pawn) is Pawn soul && SoulEligible(soul)))
-                ? (AcceptanceReport)true : (AcceptanceReport)"TM_ProgressionBookUnavailable".Translate();
+        {
+            if (Eligible(pawn) || (SpiritHostActivities.Soul(pawn) is Pawn soul && SoulEligible(soul)))
+                return (AcceptanceReport)true;
+            var reasonSubject = SpiritHostActivities.Soul(pawn) is Pawn hostedSoul && ClassIdentity.TryGetState(hostedSoul, out _) ? hostedSoul : pawn;
+            return (AcceptanceReport)ClassInitiation.GetMagicBookUnavailableReason(reasonSubject, parent);
+        }
 
         public override void DoEffect(Pawn pawn)
         {
@@ -1185,7 +1190,7 @@ namespace TorannMagic.ClassProgression
             if (!Eligible(pawn) && SpiritHostActivities.Soul(pawn) is Pawn soul && SoulEligible(soul))
             {
                 if (!ClassInitiation.CompleteBook(soul, parent))
-                    Messages.Message("TM_ProgressionBookUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+                    Messages.Message(ClassInitiation.GetMagicBookUnavailableReason(soul, parent), pawn, MessageTypeDefOf.RejectInput, false);
                 return;
             }
             var profile = ClassIdentity.Profile(WeatherMageProgression.Id);
@@ -1193,7 +1198,7 @@ namespace TorannMagic.ClassProgression
                 && (parent.def == profile.foundationBook || parent.def == profile.adeptBook))
                 ClassEnrollment.TryEnrollMage(pawn);
             if (!Eligible(pawn) || !ClassInitiation.CompleteBook(pawn, parent))
-                Messages.Message("TM_ProgressionBookUnavailable".Translate(), pawn, MessageTypeDefOf.RejectInput, false);
+                Messages.Message(ClassInitiation.GetMagicBookUnavailableReason(pawn, parent), pawn, MessageTypeDefOf.RejectInput, false);
         }
     }
 }

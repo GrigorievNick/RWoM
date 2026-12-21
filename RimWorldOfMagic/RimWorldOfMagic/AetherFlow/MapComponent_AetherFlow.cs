@@ -68,8 +68,15 @@ namespace TorannMagic.AetherFlow
         private readonly HashSet<CompAetherCrystallizer> aetherCrystallizers = new HashSet<CompAetherCrystallizer>();
         private readonly HashSet<CompManaCrucible> manaCrucibles = new HashSet<CompManaCrucible>();
         private readonly HashSet<CompAetherFieldSuppressor> aetherSuppressors = new HashSet<CompAetherFieldSuppressor>();
+        private readonly HashSet<CompAetherTrap> aetherTraps = new HashSet<CompAetherTrap>();
         private readonly HashSet<CompAetherTurretFeed> aetherTurrets = new HashSet<CompAetherTurretFeed>();
+        private readonly HashSet<ColonyAtlas.CompColonyHeart> colonyHearts = new HashSet<ColonyAtlas.CompColonyHeart>();
+        private readonly HashSet<IAetherPipeConsumer> externalPipeConsumers = new HashSet<IAetherPipeConsumer>();
         private readonly HashSet<Thing> astrolabesAndObservatories = new HashSet<Thing>();
+        private readonly HashSet<CompAetherDraftBrazier> draftBraziers = new HashSet<CompAetherDraftBrazier>();
+        private readonly HashSet<Building_TMAetherBreeze> aetherBreezeNodes = new HashSet<Building_TMAetherBreeze>();
+        private readonly HashSet<CompGeomanticLeyTap> geomanticLeyTaps = new HashSet<CompGeomanticLeyTap>();
+        private readonly HashSet<CompAetherWindmill> aetherWindmills = new HashSet<CompAetherWindmill>();
 
         // Pressurized Pump Conduit network cache
         private bool pipeNetworksDirty = true;
@@ -79,11 +86,22 @@ namespace TorannMagic.AetherFlow
 
         // Cached natural emitters refreshed every 300 ticks
         private readonly List<IntVec3> cachedAnimaCells = new List<IntVec3>();
+        private readonly List<PomanaEmitter> cachedPomanaEmitters = new List<PomanaEmitter>();
         private readonly List<IntVec3> cachedMagicyteCells = new List<IntVec3>();
         private readonly List<IntVec3> cachedRottingCorpseCells = new List<IntVec3>();
         private readonly List<IntVec3> cachedVoidCoreCells = new List<IntVec3>();
         private readonly List<IntVec3> cachedVoidPerimeterCells = new List<IntVec3>();
         private int lastNaturalScanTick = -9999;
+
+        private struct PomanaEmitter
+        {
+            public IntVec3 Cell;
+            public float Growth;
+        }
+
+        public const float PomanaMaxAetherPerStep = 0.004f;
+        public const float PomanaMaxAnimaGracePerStep = 0.003f;
+        public const float PomanaAetherCeiling = 1.15f;
 
         // Scribe buffer
         private byte[] savedQuantizedDensity;
@@ -242,13 +260,13 @@ namespace TorannMagic.AetherFlow
                 arcaneDucts.Add(t);
                 MarkCellDirty(t.Position);
             }
-            if (dn == "TM_AetherConduit")
+            if (dn == "TM_AetherConduit" || dn == "TM_AetherConduit_Medieval" || dn == "TM_AetherConduit_Neolithic")
             {
                 aetherConduits.Add(t);
                 pipeNetworksDirty = true;
                 MarkCellDirty(t.Position);
             }
-            if (dn == "TM_AetherAstrolabe" || dn == "TM_StellarObservatory")
+            if (dn == "TM_AetherAstrolabe" || dn == "TM_AetherAstrolabe_Medieval" || dn == "TM_AetherAstrolabe_Neolithic" || dn == "TM_StellarObservatory")
             {
                 astrolabesAndObservatories.Add(t);
             }
@@ -278,12 +296,37 @@ namespace TorannMagic.AetherFlow
                 if (crucible != null) manaCrucibles.Add(crucible);
                 var supp = b.GetComp<CompAetherFieldSuppressor>();
                 if (supp != null) { aetherSuppressors.Add(supp); pipeNetworksDirty = true; }
+                var trap = b.GetComp<CompAetherTrap>();
+                if (trap != null) aetherTraps.Add(trap);
                 var turr = b.GetComp<CompAetherTurretFeed>();
                 if (turr != null) { aetherTurrets.Add(turr); pipeNetworksDirty = true; }
+                var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                if (heart != null) { colonyHearts.Add(heart); pipeNetworksDirty = true; }
+                var allComps = b.AllComps;
+                if (allComps != null)
+                {
+                    for (int i = 0; i < allComps.Count; i++)
+                    {
+                        if (allComps[i] is IAetherPipeConsumer extConsumer)
+                        {
+                            externalPipeConsumers.Add(extConsumer);
+                            pipeNetworksDirty = true;
+                        }
+                    }
+                }
+                var brz = b.GetComp<CompAetherDraftBrazier>();
+                if (brz != null) draftBraziers.Add(brz);
+                var leyTap = b.GetComp<CompGeomanticLeyTap>();
+                if (leyTap != null) geomanticLeyTaps.Add(leyTap);
+                var wm = b.GetComp<CompAetherWindmill>();
+                if (wm != null) { aetherWindmills.Add(wm); pipeNetworksDirty = true; }
+                if (b is Building_TMAetherBreeze breezeNode)
+                    aetherBreezeNodes.Add(breezeNode);
 
                 if (t.def.fillPercent >= 0.2f || t is Building_Door || grate != null
-                    || dn == "TM_ArcaneDuct" || dn == "TM_AetherConduit"
-                    || dn == "TM_AetherConductingWall" || dn == "TM_AetherBlockingWall" || dn == "TM_AetherFilteringWall")
+                    || dn == "TM_ArcaneDuct" || dn == "TM_AetherConduit" || dn == "TM_AetherConduit_Medieval" || dn == "TM_AetherConduit_Neolithic"
+                    || dn == "TM_AetherConductingWall" || dn == "TM_AetherBlockingWall" || dn == "TM_AetherFilteringWall"
+                    || IsOdysseyShipHullWall(t.def))
                 {
                     MarkRectDirty(t.OccupiedRect());
                 }
@@ -314,8 +357,29 @@ namespace TorannMagic.AetherFlow
                 if (crucible != null) manaCrucibles.Remove(crucible);
                 var supp = b.GetComp<CompAetherFieldSuppressor>();
                 if (supp != null && aetherSuppressors.Remove(supp)) pipeNetworksDirty = true;
+                var trap = b.GetComp<CompAetherTrap>();
+                if (trap != null) aetherTraps.Remove(trap);
                 var turr = b.GetComp<CompAetherTurretFeed>();
                 if (turr != null && aetherTurrets.Remove(turr)) pipeNetworksDirty = true;
+                var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                if (heart != null && colonyHearts.Remove(heart)) pipeNetworksDirty = true;
+                var allComps = b.AllComps;
+                if (allComps != null)
+                {
+                    for (int i = 0; i < allComps.Count; i++)
+                    {
+                        if (allComps[i] is IAetherPipeConsumer extConsumer && externalPipeConsumers.Remove(extConsumer))
+                            pipeNetworksDirty = true;
+                    }
+                }
+                var brz = b.GetComp<CompAetherDraftBrazier>();
+                if (brz != null) draftBraziers.Remove(brz);
+                var leyTap = b.GetComp<CompGeomanticLeyTap>();
+                if (leyTap != null) geomanticLeyTaps.Remove(leyTap);
+                var wm = b.GetComp<CompAetherWindmill>();
+                if (wm != null && aetherWindmills.Remove(wm)) pipeNetworksDirty = true;
+                if (b is Building_TMAetherBreeze breezeNode)
+                    aetherBreezeNodes.Remove(breezeNode);
             }
             MarkRectDirty(occupiedBeforeDespawn);
         }
@@ -377,6 +441,9 @@ namespace TorannMagic.AetherFlow
             foreach (CompAetherCrystallizer cr in aetherCrystallizers) AddNode(cr?.parent);
             foreach (CompAetherFieldSuppressor sp in aetherSuppressors) AddNode(sp?.parent);
             foreach (CompAetherTurretFeed tf in aetherTurrets) AddNode(tf?.parent);
+            foreach (ColonyAtlas.CompColonyHeart ch in colonyHearts) AddNode(ch?.parent);
+            foreach (IAetherPipeConsumer ext in externalPipeConsumers) AddNode((ext as ThingComp)?.parent);
+            foreach (CompAetherWindmill wm in aetherWindmills) AddNode(wm?.parent);
 
             if (cellThings.Count == 0) return;
 
@@ -417,6 +484,17 @@ namespace TorannMagic.AetherFlow
                             if (cryst != null) net.Crystallizers.Add(cryst);
                             var turr = b.GetComp<CompAetherTurretFeed>();
                             if (turr != null) net.Turrets.Add(turr);
+                            var heart = b.GetComp<ColonyAtlas.CompColonyHeart>();
+                            if (heart != null) net.ColonyHearts.Add(heart);
+                            var allComps = b.AllComps;
+                            if (allComps != null)
+                            {
+                                for (int ci = 0; ci < allComps.Count; ci++)
+                                {
+                                    if (allComps[ci] is IAetherPipeConsumer extConsumer)
+                                        net.ExternalConsumers.Add(extConsumer);
+                                }
+                            }
                         }
                     }
 
@@ -453,6 +531,27 @@ namespace TorannMagic.AetherFlow
                 }
             }
             return bestCrucible != null && speedOffset > 0f;
+        }
+
+        public bool TryGetBestActiveAetherWindmillBonus(IntVec3 workTablePos, out CompAetherWindmill bestWindmill, out float speedOffset)
+        {
+            bestWindmill = null;
+            speedOffset = 0f;
+            if (!AetherFlowToggleUtility.IsEnabled || aetherWindmills.Count == 0) return false;
+            foreach (CompAetherWindmill wm in aetherWindmills)
+            {
+                if (wm?.parent == null || !wm.parent.Spawned || wm.parent.Destroyed || wm.parent.Map != map) continue;
+                if (!wm.IsOperating) continue;
+                float r = wm.Props.effectRadius;
+                if (workTablePos.DistanceToSquared(wm.parent.Position) > r * r) continue;
+                float off = wm.CurrentWorkSpeedOffset;
+                if (off > speedOffset)
+                {
+                    speedOffset = off;
+                    bestWindmill = wm;
+                }
+            }
+            return bestWindmill != null && speedOffset > 0f;
         }
 
         public void NotifyWorkTableUsed(Building_WorkTable workTable)
@@ -601,8 +700,135 @@ namespace TorannMagic.AetherFlow
         }
 
         /// <summary>
-        /// Evaluates the local Mana regeneration multiplier (Option 1 Tactical mode)
-        /// OR physically consumes aether from the cell (Option 2 Hardcore Conservation mode).
+        /// Evaluates essence purity/type multiplier for mage mana replenishment:
+        ///   - Pure Aether (no significant impurities) or Anima Grace: +50% (1.50x)
+        ///   - Wild Aether: 100% baseline (1.00x)
+        ///   - Necrotic Miasma: -50% (0.50x), except Necromancer/Lich/Undead who are immune (>= 1.00x)
+        ///   - Void Haze: 25% of normal (0.25x) and triggers Aether Silence at >= 20% concentration.
+        /// </summary>
+        public static float ComputeEssenceManaRegenMultiplier(Pawn pawn, LocalAetherCellSample s, out bool triggersVoidSilence)
+        {
+            float necro = s.Impurity0;
+            float wild = s.Impurity1;
+            float anima = s.Impurity2;
+            float voidHaze = s.Impurity3;
+
+            triggersVoidSilence = voidHaze >= 0.20f;
+
+            // 1. Void Haze overrides with 25% efficiency + Aether Silence (>= 20%)
+            if (voidHaze >= 0.15f && voidHaze >= necro)
+            {
+                return Mathf.Lerp(1.00f, 0.25f, Mathf.Clamp01((voidHaze - 0.08f) / 0.22f));
+            }
+
+            // 2. Necrotic Miasma: -50% (0.50x) for regular mages; Necromancer & Lich are immune (1.00..1.20x)
+            if (necro >= 0.15f)
+            {
+                if (pawn != null && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn)))
+                {
+                    return 1.00f + Mathf.Clamp01(necro) * 0.20f;
+                }
+                return Mathf.Lerp(1.00f, 0.50f, Mathf.Clamp01((necro - 0.08f) / 0.22f));
+            }
+
+            // 3. Pure Aether or Anima Grace = +50% (1.50x); Wild Aether = 100% baseline (1.00x)
+            float wildDominance = Mathf.Max(0f, wild - anima);
+            float basePurityMult = Mathf.Lerp(1.50f, 1.00f, Mathf.Clamp01(wildDominance / 0.22f));
+
+            // Minor trace necrotic/void (< 15%) gently tapers the +50% pure bonus toward 1.00x
+            bool necroImmune = pawn != null && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn));
+            float traceHarm = voidHaze + (necroImmune ? 0f : necro);
+            if (traceHarm > 0.03f && basePurityMult > 1.00f)
+            {
+                basePurityMult = Mathf.Lerp(basePurityMult, 1.00f, Mathf.Clamp01((traceHarm - 0.03f) / 0.12f));
+            }
+
+            return basePurityMult;
+        }
+
+        private float ConsumeAboveFloor(int cellIdx, float requested, float minFloorDensity)
+        {
+            if (requested <= 1e-6f) return 0f;
+            float avail = Mathf.Max(0f, solver.ReadDensity[cellIdx] - minFloorDensity);
+            if (avail <= 1e-6f) return 0f;
+            return solver.ConsumeDensityImmediate(cellIdx, Mathf.Min(requested, avail));
+        }
+
+        /// <summary>
+        /// Physically draws ambient aether from a cell and its permeable cardinal neighbors
+        /// so living mages and moving golems sip smoothly from the surrounding air pocket.
+        /// </summary>
+        public float ConsumeAmbientAetherCluster(IntVec3 center, float requestedAether, float minFloorDensity = 0f)
+        {
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(center.x, center.z) || requestedAether <= 1e-6f)
+                return 0f;
+
+            if (activeStepTask != null && !activeStepTask.IsCompleted)
+                activeStepTask.Wait(20);
+
+            int centerIdx = solver.CellToIndex(center.x, center.z);
+            float drawn = ConsumeAboveFloor(centerIdx, requestedAether * 0.65f, minFloorDensity);
+            float rem = requestedAether - drawn;
+            if (rem <= 1e-6f) return drawn;
+
+            IntVec3[] card = GenAdj.CardinalDirections;
+            int openNeighbors = 0;
+            for (int d = 0; d < 4; d++)
+            {
+                IntVec3 nc = center + card[d];
+                if (solver.InBounds(nc.x, nc.z) && solver.Permeability[solver.CellToIndex(nc.x, nc.z)] > 0.05f)
+                    openNeighbors++;
+            }
+
+            if (openNeighbors > 0)
+            {
+                float share = rem / openNeighbors;
+                for (int d = 0; d < 4; d++)
+                {
+                    IntVec3 nc = center + card[d];
+                    if (!solver.InBounds(nc.x, nc.z)) continue;
+                    int nIdx = solver.CellToIndex(nc.x, nc.z);
+                    if (solver.Permeability[nIdx] <= 0.05f) continue;
+                    drawn += ConsumeAboveFloor(nIdx, share, minFloorDensity);
+                }
+            }
+
+            rem = requestedAether - drawn;
+            if (rem > 1e-6f)
+            {
+                drawn += ConsumeAboveFloor(centerIdx, rem, minFloorDensity);
+                rem = requestedAether - drawn;
+                for (int d = 0; d < 4 && rem > 1e-6f; d++)
+                {
+                    IntVec3 nc = center + card[d];
+                    if (!solver.InBounds(nc.x, nc.z)) continue;
+                    int nIdx = solver.CellToIndex(nc.x, nc.z);
+                    if (solver.Permeability[nIdx] <= 0.05f) continue;
+                    float extra = ConsumeAboveFloor(nIdx, rem, minFloorDensity);
+                    drawn += extra;
+                    rem -= extra;
+                }
+            }
+
+            return drawn;
+        }
+
+        private static float ComputePositiveDensityRegenCurve(float density)
+        {
+            // Starts gradually at 50% (0.20x), reaches 1.00x at 100%, and climbs to 1.75x in 225% rich surges
+            if (density <= 1.00f)
+                return Mathf.Lerp(0.20f, 1.00f, Mathf.Clamp01((density - 0.50f) / 0.50f));
+            return Mathf.Lerp(1.00f, 1.75f, Mathf.Clamp01((density - 1.00f) / 1.25f));
+        }
+
+        /// <summary>
+        /// Evaluates and applies ambient Aether mana ecology for a mage:
+        ///   - If Aether Flow is disabled: returns 1.0f (classic regeneration).
+        ///   - Below 50% density: drains mana (returns negative factor), UNLESS the mage has a
+        ///     Pure Mana Crystal-overcharged implant, which feeds +1.50x while burning extra crystal ticks.
+        ///   - At 50%+ density: physically draws mana from the surrounding air and applies essence multipliers
+        ///     (Pure / Anima +50%, Wild 100%, Necrotic -50% [immune for Necro/Lich], Void 25% + Aether Silence).
         /// </summary>
         public float EvaluateOrConsumeMageRegenFactor(Pawn pawn, float requestedManaDelta, out float impurityRegenOffset)
         {
@@ -617,35 +843,41 @@ namespace TorannMagic.AetherFlow
             int idx = solver.CellToIndex(pawn.Position.x, pawn.Position.z);
             LocalAetherCellSample s = solver.SampleIndex(idx);
 
-            // Impurity mana regen modifiers (Anima Grace & Wild Surge boost regen; Necrotic boosts Necromancers/Undead)
-            if (s.Impurity2 > 0.05f)
-                impurityRegenOffset += s.Impurity2 * 0.22f;
-            if (s.Impurity1 > 0.05f)
-                impurityRegenOffset += s.Impurity1 * 0.25f;
-            if (s.Impurity0 > 0.05f && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn)))
-                impurityRegenOffset += s.Impurity0 * 0.28f;
-            if (s.Impurity3 > 0.05f && IsDarkDisciplineCaster(pawn))
-                impurityRegenOffset += s.Impurity3 * 0.25f;
-
-            // Option 2: Hardcore Aether Conservation — physically draw aether units from the pawn's cell!
-            if (settings != null && settings.hardcoreAetherConservation && requestedManaDelta > 0.0001f)
+            // 1. Poor Mana Zone (< 50%): lose mana unless sustained by a crystal-overcharged arcane implant!
+            if (s.Density < 0.50f)
             {
-                if (activeStepTask != null && !activeStepTask.IsCompleted)
-                    activeStepTask.Wait(25);
+                bool activelyRefilling = requestedManaDelta > 0.0001f;
+                if (Implants.ArcaneImplantUtility.TryConsumeOverchargedImplantForPoorMana(pawn, s.Density, activelyRefilling, out _))
+                {
+                    return 1.50f;
+                }
 
-                // 1.00f cell density = ~0.38 full mana bars of local pocket capacity before requiring inflow
-                float aetherCost = requestedManaDelta * 2.6f;
-                float drawn = solver.ConsumeDensityImmediate(idx, aetherCost);
-                float fulfillRatio = aetherCost > 1e-5f ? Mathf.Clamp01(drawn / aetherCost) : 1f;
-                // Still allow high-density surge nodes (> 1.05f) to accelerate recovery up to 1.65x
-                float densityBoost = s.Density > 1.05f ? Mathf.Lerp(1.0f, 1.65f, Mathf.Clamp01((s.Density - 1.05f) / 1.45f)) : 1.0f;
-                return fulfillRatio * densityBoost;
+                float deficit01 = Mathf.Clamp01((0.50f - s.Density) / 0.50f);
+                return -Mathf.Lerp(0.15f, 1.20f, deficit01);
             }
 
-            // Option 1 (Default Tactical mode): smooth scaling from 0.15x in 0% anti-magic vacuum up to 1.85x in 220% leyline node
-            if (s.Density <= 1.0f)
-                return Mathf.Lerp(0.15f, 1.00f, Mathf.Clamp01(s.Density));
-            return Mathf.Lerp(1.00f, 1.85f, Mathf.Clamp01((s.Density - 1.0f) / 1.25f));
+            // 2. Replenishment Zone (50%+): draw mana from surrounding air + apply essence type rules!
+            float densityMult = ComputePositiveDensityRegenCurve(s.Density);
+            float essenceMult = ComputeEssenceManaRegenMultiplier(pawn, s, out bool triggersVoidSilence);
+
+            if (triggersVoidSilence && requestedManaDelta > 0.0001f && pawn.health?.hediffSet != null)
+            {
+                bool showSilenceMote = !AetherTacticalCombatUtility.IsAetherMuted(pawn);
+                AetherTacticalCombatUtility.ApplyAetherMute(pawn, severity: 0.35f, manaBurnFraction: 0f, showMote: showSilenceMote);
+            }
+
+            float fulfillRatio = 1f;
+            if (requestedManaDelta > 0.0001f)
+            {
+                bool hardcore = settings != null && settings.hardcoreAetherConservation;
+                float aetherPerMana = hardcore ? 24.0f : 15.0f;
+                float maxIntervalDraw = hardcore ? 0.35f : 0.22f;
+                float aetherCost = Mathf.Min(requestedManaDelta * densityMult * aetherPerMana, maxIntervalDraw);
+                float drawn = ConsumeAmbientAetherCluster(pawn.Position, aetherCost, minFloorDensity: 0.46f);
+                fulfillRatio = aetherCost > 1e-5f ? Mathf.Clamp01(drawn / aetherCost) : 1f;
+            }
+
+            return densityMult * fulfillRatio * essenceMult;
         }
 
         public bool PreviewMageRegenFactor(Pawn pawn, out int densityPct, out float totalMultiplier)
@@ -660,24 +892,253 @@ namespace TorannMagic.AetherFlow
 
             LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(pawn.Position.x, pawn.Position.z));
             densityPct = Mathf.RoundToInt(s.Density * 100f);
-            float impOffset = 0f;
-            if (s.Impurity2 > 0.05f) impOffset += s.Impurity2 * 0.22f;
-            if (s.Impurity1 > 0.05f) impOffset += s.Impurity1 * 0.25f;
-            if (s.Impurity0 > 0.05f && (TM_Calc.IsNecromancer(pawn) || TM_Calc.IsUndead(pawn))) impOffset += s.Impurity0 * 0.28f;
-            if (s.Impurity3 > 0.05f && IsDarkDisciplineCaster(pawn)) impOffset += s.Impurity3 * 0.25f;
 
-            float baseMult;
-            if (settings != null && settings.hardcoreAetherConservation)
+            if (s.Density < 0.50f)
             {
-                baseMult = s.Density < 0.04f ? 0f : (s.Density > 1.05f ? Mathf.Lerp(1.0f, 1.65f, Mathf.Clamp01((s.Density - 1.05f) / 1.45f)) : 1.0f);
+                if (Implants.ArcaneImplantUtility.HasOverchargedImplant(pawn))
+                {
+                    totalMultiplier = 1.50f;
+                }
+                else
+                {
+                    float deficit01 = Mathf.Clamp01((0.50f - s.Density) / 0.50f);
+                    totalMultiplier = -Mathf.Lerp(0.15f, 1.20f, deficit01);
+                }
+                return true;
             }
-            else
+
+            float densityMult = ComputePositiveDensityRegenCurve(s.Density);
+            float essenceMult = ComputeEssenceManaRegenMultiplier(pawn, s, out _);
+            totalMultiplier = densityMult * essenceMult;
+            return true;
+        }
+
+        /// <summary>
+        /// Standby Golem Workstation ambient mana collection: physically draws mana from surrounding air.
+        /// </summary>
+        public float ConsumeGolemStandbyAetherFactor(IntVec3 stationCell, float baseEnergyStep)
+        {
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow) return 1f;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(stationCell.x, stationCell.z)) return 1f;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(stationCell.x, stationCell.z));
+            if (s.Density < 0.15f) return 0f;
+
+            float voidBonus = GetVoidCrucibleStructureBonusAt(stationCell);
+            float densityMult = s.Density <= 1.00f
+                ? Mathf.Lerp(0.15f, 1.00f, Mathf.Clamp01((s.Density - 0.15f) / 0.85f))
+                : Mathf.Lerp(1.00f, 1.80f, Mathf.Clamp01((s.Density - 1.00f) / 1.25f));
+
+            float aetherNeeded = Mathf.Max(0f, baseEnergyStep * densityMult * 0.015f);
+            float drawn = aetherNeeded > 1e-6f ? ConsumeAmbientAetherCluster(stationCell, aetherNeeded) : 0f;
+            float fulfill = aetherNeeded > 1e-6f ? Mathf.Clamp01(drawn / aetherNeeded) : 1f;
+            return fulfill * (densityMult + voidBonus);
+        }
+
+        /// <summary>
+        /// Active / moving Golem ambient mana siphon:
+        ///   - Below 50% density: 0 energy siphoned (golem runs on internal battery).
+        ///   - 50%..125% density: siphons 0%..100% of upkeep from surrounding air (extends active runtime).
+        ///   - >= 125% rich mana region: siphons >= 100% (up to 145%) of upkeep from surrounding air so
+        ///     the golem never loses energy and can walk/work indefinitely without returning to standby!
+        /// </summary>
+        public float SiphonActiveGolemAmbientEnergy(IntVec3 golemCell, float baseUpkeepEnergy, float missingEnergy)
+        {
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow) return 0f;
+            if (baseUpkeepEnergy <= 0f) return 0f;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(golemCell.x, golemCell.z)) return 0f;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(golemCell.x, golemCell.z));
+            if (s.Density < 0.50f) return 0f;
+
+            float siphonRatio = s.Density <= 1.25f
+                ? Mathf.Lerp(0.10f, 1.00f, (s.Density - 0.50f) / 0.75f)
+                : Mathf.Lerp(1.00f, 1.45f, Mathf.Clamp01((s.Density - 1.25f) / 0.75f));
+
+            float maxUsefulEnergy = baseUpkeepEnergy + Mathf.Max(0f, missingEnergy);
+            float targetSiphonEnergy = Mathf.Min(baseUpkeepEnergy * siphonRatio, maxUsefulEnergy);
+            if (targetSiphonEnergy <= 1e-5f) return 0f;
+
+            float aetherCost = targetSiphonEnergy * 0.0032f;
+            float drawn = ConsumeAmbientAetherCluster(golemCell, aetherCost);
+            float fulfill = aetherCost > 1e-6f ? Mathf.Clamp01(drawn / aetherCost) : 1f;
+            return targetSiphonEnergy * fulfill;
+        }
+
+        public bool PreviewActiveGolemSiphonRatio(IntVec3 golemCell, out int densityPct, out float upkeepCoveragePct)
+        {
+            densityPct = 100;
+            upkeepCoveragePct = 0f;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow) return false;
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(golemCell.x, golemCell.z)) return false;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(golemCell.x, golemCell.z));
+            densityPct = Mathf.RoundToInt(s.Density * 100f);
+            if (s.Density < 0.50f)
             {
-                baseMult = s.Density <= 1.0f
-                    ? Mathf.Lerp(0.15f, 1.00f, Mathf.Clamp01(s.Density))
-                    : Mathf.Lerp(1.00f, 1.85f, Mathf.Clamp01((s.Density - 1.0f) / 1.25f));
+                upkeepCoveragePct = 0f;
+                return true;
             }
-            totalMultiplier = Mathf.Max(0f, baseMult + impOffset);
+            float ratio = s.Density <= 1.25f
+                ? Mathf.Lerp(0.10f, 1.00f, (s.Density - 0.50f) / 0.75f)
+                : Mathf.Lerp(1.00f, 1.45f, Mathf.Clamp01((s.Density - 1.25f) / 0.75f));
+            upkeepCoveragePct = ratio * 100f;
+            return true;
+        }
+
+        /// <summary>
+        /// Sustains Necromancer-raised undead (and refills their 50%->100% internal mana buffer)
+        /// from surrounding ambient Aether before falling back to the Necromancer's personal mana pool:
+        ///   - Disabled Aether Flow: returns 0f (100% classic Necromancer mana upkeep).
+        ///   - >= 50% ambient density: undead actively siphon local Aether down to the 50% floor.
+        ///   - < 50% depleted pocket: returns 0f so undead immediately switch to the Necromancer's mana.
+        ///   - Necrotic Miasma nourishes undead with up to +40% ambient extraction efficiency.
+        /// </summary>
+        public bool TrySampleLocalCellDensityFast(IntVec3 cell, out float density)
+        {
+            density = 1.0f;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow)
+                return false;
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(cell.x, cell.z))
+                return false;
+            density = solver.ReadDensity[solver.CellToIndex(cell.x, cell.z)];
+            return true;
+        }
+
+        public static void EvaluateUndeadAetherModifiers(
+            float density,
+            float necroticMiasma,
+            float wildSurge,
+            float animaGrace,
+            float baseCoverageShare,
+            out float maxAetherCoverageShare,
+            out float upkeepCostMultiplier)
+        {
+            float baseShare = ModOptions.Settings.ClampUndeadAetherCoverageShare(baseCoverageShare);
+            float necrotic = Mathf.Clamp01(necroticMiasma);
+            float wild = Mathf.Clamp01(wildSurge);
+            float anima = Mathf.Clamp01(animaGrace);
+
+            // Option A: normal Aether covers up to baseShare (default 50%).
+            // Necrotic miasma expands Aether coverage by up to +30% (default -> 80%).
+            maxAetherCoverageShare = Mathf.Clamp01(baseShare + 0.30f * necrotic);
+
+            // Low (<50%) or high/pure (>150%) Aether, Wild Surge, and Anima Grace strain undeath.
+            float costMult = 1.0f;
+            if (density < 0.50f)
+                costMult += 0.25f * Mathf.Clamp01((0.50f - density) / 0.50f);
+            else if (density > 1.50f)
+                costMult += 0.50f * Mathf.Clamp01((density - 1.50f) / 1.00f);
+            costMult += 0.25f * wild;
+            costMult += 0.50f * anima;
+            upkeepCostMultiplier = costMult;
+        }
+
+        public bool SampleUndeadUpkeepModifiers(
+            Pawn undead,
+            out float density,
+            out float maxAetherCoverageShare,
+            out float upkeepCostMultiplier)
+        {
+            density = 1.0f;
+            var settings = ModOptions.Settings.Instance;
+            float baseShare = settings != null ? settings.undeadAetherCoverageShare : 0.50f;
+            maxAetherCoverageShare = ModOptions.Settings.ClampUndeadAetherCoverageShare(baseShare);
+            upkeepCostMultiplier = 1.0f;
+            if (undead == null || !undead.Spawned || undead.Map != map)
+                return false;
+            if (settings != null && !settings.enableAetherFlow)
+            {
+                maxAetherCoverageShare = 0f;
+                return false;
+            }
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(undead.Position.x, undead.Position.z))
+                return false;
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(undead.Position.x, undead.Position.z));
+            density = s.Density;
+            EvaluateUndeadAetherModifiers(
+                s.Density,
+                s.Impurity0,
+                s.Impurity1,
+                s.Impurity2,
+                baseShare,
+                out maxAetherCoverageShare,
+                out upkeepCostMultiplier);
+            return true;
+        }
+
+        public float ConsumeUndeadAmbientUpkeepMana(Pawn undead, float requestedMana)
+        {
+            if (undead == null || !undead.Spawned || undead.Map != map || requestedMana <= 1e-7f)
+                return 0f;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow)
+                return 0f;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(undead.Position.x, undead.Position.z))
+                return 0f;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(undead.Position.x, undead.Position.z));
+            if (s.Density < HediffComp_Undead.AmbientAetherMinThreshold)
+                return 0f;
+
+            bool hardcore = settings != null && settings.hardcoreAetherConservation;
+            float drainMult = settings != null
+                ? ModOptions.Settings.ClampUndeadAetherDrainMultiplier(settings.undeadAetherDrainMultiplier)
+                : 1.0f;
+            float aetherPerMana = (hardcore ? 260.0f : 185.0f) * drainMult;
+            float necroticAffinity = 1.00f + 0.40f * Mathf.Clamp01(s.Impurity0);
+            float aetherNeeded = (requestedMana * aetherPerMana) / necroticAffinity;
+            if (aetherNeeded <= 1e-7f)
+                return requestedMana;
+
+            float drawn = ConsumeAmbientAetherCluster(
+                undead.Position,
+                aetherNeeded,
+                minFloorDensity: HediffComp_Undead.AmbientClusterDrawFloor);
+            float fulfill = Mathf.Clamp01(drawn / aetherNeeded);
+            return Mathf.Clamp(requestedMana * fulfill, 0f, requestedMana);
+        }
+
+        public bool PreviewUndeadAmbientUpkeepCoverage(Pawn undead, out int densityPct, out float coveragePct)
+        {
+            densityPct = 100;
+            coveragePct = 0f;
+            if (undead == null || !undead.Spawned || undead.Map != map) return false;
+            var settings = ModOptions.Settings.Instance;
+            if (settings != null && !settings.enableAetherFlow) return false;
+
+            EnsureSolverInitialized();
+            if (solver == null || !solver.InBounds(undead.Position.x, undead.Position.z)) return false;
+
+            LocalAetherCellSample s = solver.SampleIndex(solver.CellToIndex(undead.Position.x, undead.Position.z));
+            densityPct = Mathf.RoundToInt(s.Density * 100f);
+            float baseShare = settings != null ? settings.undeadAetherCoverageShare : 0.50f;
+            EvaluateUndeadAetherModifiers(s.Density, s.Impurity0, s.Impurity1, s.Impurity2, baseShare, out float maxShare, out _);
+
+            UndeadInternalManaBuffer.GetFullState(undead, out float bufPct, out bool recharging, out bool ambientStarved);
+            if (!recharging && bufPct > HediffComp_Undead.BufferLowTriggerPct)
+            {
+                coveragePct = maxShare * 100f;
+                return true;
+            }
+
+            float requiredThreshold = ambientStarved
+                ? HediffComp_Undead.AmbientAetherResumeThreshold
+                : HediffComp_Undead.AmbientAetherMinThreshold;
+            coveragePct = s.Density >= requiredThreshold ? (maxShare * 100f) : 0f;
             return true;
         }
 
@@ -1070,13 +1531,22 @@ namespace TorannMagic.AetherFlow
                 }
             }
 
-            // 3. Natural emitters (Anima Trees, Magicyte veins, Rotting Corpses, Void Anomalies)
+            // 3. Natural emitters (Anima Trees, Pomana bushes, Magicyte veins, Rotting Corpses, Void Anomalies)
             for (int i = 0; i < cachedAnimaCells.Count; i++)
             {
                 IntVec3 c = cachedAnimaCells[i];
                 int idx = solver.CellToIndex(c.x, c.z);
                 AddPassiveDensityUpToCeiling(solver, idx, 0.085f, 1.75f);
                 solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotAnimaGrace, 0.065f);
+            }
+            for (int i = 0; i < cachedPomanaEmitters.Count; i++)
+            {
+                PomanaEmitter pe = cachedPomanaEmitters[i];
+                float g = pe.Growth;
+                if (g <= 0.01f) continue;
+                int idx = solver.CellToIndex(pe.Cell.x, pe.Cell.z);
+                AddPassiveDensityUpToCeiling(solver, idx, PomanaMaxAetherPerStep * g, PomanaAetherCeiling);
+                solver.AddImpurityImmediate(idx, TMAetherImpurityRegistry.SlotAnimaGrace, PomanaMaxAnimaGracePerStep * g);
             }
             for (int i = 0; i < cachedMagicyteCells.Count; i++)
             {
@@ -1131,11 +1601,47 @@ namespace TorannMagic.AetherFlow
                 if (supp?.parent != null && supp.parent.Spawned && supp.parent.Map == map)
                     supp.TickFluidStep(this, solver);
             }
+            foreach (CompAetherTrap trap in aetherTraps)
+            {
+                if (trap?.parent != null && trap.parent.Spawned && trap.parent.Map == map)
+                    trap.TickFluidStep(this, solver);
+            }
             foreach (CompAetherTurretFeed turr in aetherTurrets)
             {
                 if (turr?.parent != null && turr.parent.Spawned && turr.parent.Map == map)
                     turr.TickFluidStep(this);
             }
+            foreach (ColonyAtlas.CompColonyHeart heart in colonyHearts)
+            {
+                if (heart?.parent != null && heart.parent.Spawned && heart.parent.Map == map)
+                    heart.TickFluidStep(this, solver);
+            }
+            foreach (CompAetherDraftBrazier brz in draftBraziers)
+            {
+                if (brz?.parent != null && brz.parent.Spawned && brz.parent.Map == map)
+                    brz.TickFluidStep(solver);
+            }
+            foreach (Building_TMAetherBreeze bn in aetherBreezeNodes)
+            {
+                if (bn != null && bn.Spawned && !bn.Destroyed && bn.Map == map)
+                    bn.TickFluidStep(solver);
+            }
+            foreach (CompGeomanticLeyTap tap in geomanticLeyTaps)
+            {
+                if (tap?.parent != null && tap.parent.Spawned && tap.parent.Map == map)
+                    tap.TickFluidStep(solver);
+            }
+            foreach (CompAetherWindmill wm in aetherWindmills)
+            {
+                if (wm?.parent != null && wm.parent.Spawned && wm.parent.Map == map)
+                    wm.TickFluidStep(this, solver);
+            }
+
+            // 5. Trees of Knowledge non-linear grove Aether drain & growth nourishment
+            ColonyAtlas.TreeOfKnowledgeEcology.TickFluidStep(this, map, solver);
+
+            // 6. Natural Wild Mana Crystal Blooms (1x1 high-capacity ambient stabilizers: grow > 200%, dissolve < 50%)
+            WildManaBloomEcology.TickFluidStep(this, map, solver);
         }
 
         private static bool SafeIsVacuumMap(Map m)
@@ -1267,14 +1773,14 @@ namespace TorannMagic.AetherFlow
             if (gcm != null)
             {
                 if (TorannMagicDefOf.ManaSurge != null && gcm.ConditionIsActive(TorannMagicDefOf.ManaSurge))
-                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.55f, 1.65f), 0.12f, 1.92f);
+                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.58f, 1.72f), 0.12f, 2.06f);
                 if (TorannMagicDefOf.ManaDrain != null && gcm.ConditionIsActive(TorannMagicDefOf.ManaDrain))
                     boundaryDensity = Mathf.Min(boundaryDensity * 0.35f, 0.30f);
 
                 GameConditionDef manaStormDef = DefDatabase<GameConditionDef>.GetNamedSilentFail("TM_ManaStorm");
                 if (manaStormDef != null && gcm.ConditionIsActive(manaStormDef))
                 {
-                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.40f, 1.50f), 0.12f, 1.90f);
+                    boundaryDensity = Mathf.Clamp(Mathf.Max(boundaryDensity + 0.45f, 1.56f), 0.12f, 2.04f);
                     impSlot = TMAetherImpurityRegistry.SlotWildSurge;
                     impStr = Mathf.Max(impStr, 0.72f);
                     wind *= 1.65f;
@@ -1321,8 +1827,14 @@ namespace TorannMagic.AetherFlow
             aetherCrystallizers.Clear();
             manaCrucibles.Clear();
             aetherSuppressors.Clear();
+            aetherTraps.Clear();
             aetherTurrets.Clear();
+            colonyHearts.Clear();
             astrolabesAndObservatories.Clear();
+            draftBraziers.Clear();
+            aetherBreezeNodes.Clear();
+            geomanticLeyTaps.Clear();
+            aetherWindmills.Clear();
             pipeNetworksDirty = true;
 
             var buildings = map?.listerBuildings?.allBuildingsColonist;
@@ -1384,15 +1896,15 @@ namespace TorannMagic.AetherFlow
 
                     if (t is Building b)
                     {
-                        // 1. Conducting Wall (1:A3): impassable wall that freely passes ambient mana & dissolved currents
-                        if (dn == "TM_AetherConductingWall")
+                        // 1. Conducting Wall (1:A3) & Open Aether Wells/Rotors: freely pass ambient mana & dissolved currents
+                        if (dn == "TM_AetherConductingWall" || dn == "TM_GeomanticLeyTap" || dn == "TM_AetherWindmill")
                         {
                             perm = Mathf.Min(perm, 0.98f);
                             continue;
                         }
 
-                        // 2. Blocking Faraday Wall (2:D2): 0% mana & 0% impurity permeability
-                        if (dn == "TM_AetherBlockingWall" || dn == "TM_ArcaneInsulationWall")
+                        // 2. Blocking Faraday Wall (2:D2) & Odyssey Ship Hull Walls: 0% mana & 0% impurity permeability
+                        if (dn == "TM_AetherBlockingWall" || dn == "TM_ArcaneInsulationWall" || IsOdysseyShipHullWall(b.def))
                         {
                             perm = 0f;
                             forceSealAll = true;
@@ -1418,7 +1930,55 @@ namespace TorannMagic.AetherFlow
 
                         if (b is Building_Door door)
                         {
-                            if (door.Open)
+                            if (dn == "TM_AetherConductingDoor")
+                            {
+                                perm = Mathf.Min(perm, door.Open ? 0.98f : 0.96f);
+                            }
+                            else if (dn == "TM_AetherBlockingDoor")
+                            {
+                                if (door.Open)
+                                {
+                                    perm = Mathf.Min(perm, 0.94f);
+                                }
+                                else
+                                {
+                                    perm = 0f;
+                                    forceSealAll = true;
+                                }
+                            }
+                            else if (dn == "TM_AetherFilteringDoor")
+                            {
+                                perm = Mathf.Min(perm, door.Open ? 0.95f : 0.90f);
+                                hasFilterGrate = 2;
+                            }
+                            else if (IsOdysseyVacBarrier(door))
+                            {
+                                // Odyssey VacBarrier has AlwaysOpen == true so pawns walk freely through it,
+                                // while its powered ultrasonic field seals 100% of vacuum, ambient mana, and impurities!
+                                if (IsVacBarrierFieldActive(door))
+                                {
+                                    perm = 0f;
+                                    forceSealAll = true;
+                                }
+                                else
+                                {
+                                    perm = Mathf.Min(perm, 0.94f);
+                                }
+                            }
+                            else if (IsOdysseyAirtightAirlockDoor(door.def))
+                            {
+                                // Odyssey AncientBlastDoor and modded airtight ship airlocks seal 100% when closed
+                                if (door.Open)
+                                {
+                                    perm = Mathf.Min(perm, 0.94f);
+                                }
+                                else
+                                {
+                                    perm = 0f;
+                                    forceSealAll = true;
+                                }
+                            }
+                            else if (door.Open)
                             {
                                 perm = Mathf.Min(perm, 0.94f);
                             }
@@ -1437,11 +1997,26 @@ namespace TorannMagic.AetherFlow
                             continue;
                         }
 
+                        if (b.def.building?.isNaturalRock == true && dn != "TM_MineableMagicyte")
+                        {
+                            // Solid natural rock cliffs and mountain walls block ambient aether & impurities 100%,
+                            // including outer cliff faces under thin rock roof or open sky.
+                            perm = 0f;
+                            forceSealAll = true;
+                            continue;
+                        }
+
+                        if (IsPermeableEmbrasure(b.def))
+                        {
+                            // Embrasures (e.g. Combat Extended CE_Embrasure, VE Extra Embrasures) have open firing slits
+                            // so ambient mana & impurities stream freely through both single- and double-walled lines.
+                            perm = Mathf.Min(perm, 0.82f);
+                            continue;
+                        }
+
                         if (b.def.passability == Traversability.Impassable || b.def.fillPercent >= 0.95f)
                         {
                             float matPerm = EvaluateMaterialPermeability(b.Stuff ?? b.def, isDoor: false);
-                            if (roof != null && roof.isThickRoof && b.def.building?.isNaturalRock == true && dn != "TM_MineableMagicyte")
-                                matPerm = 0f; // Deep mountain rock blocks ambient aether 100%
                             perm = Mathf.Min(perm, matPerm);
                         }
                     }
@@ -1552,10 +2127,117 @@ namespace TorannMagic.AetherFlow
                 || defName == "TM_DemonPortal";
         }
 
+        /// <summary>
+        /// Returns true for Odyssey ship hull walls (GravshipHull, RWoM's TM_BreachSealWall,
+        /// orbital fortified hull walls, and modded airtight ship walls), which act as 0%
+        /// mana-impermeable barriers regardless of their metallic stuff material.
+        /// </summary>
+        public static bool IsOdysseyShipHullWall(ThingDef def)
+        {
+            if (def == null) return false;
+            string dn = def.defName ?? string.Empty;
+            if (dn == "TM_AetherConductingWall" || dn == "TM_AetherFilteringWall")
+                return false;
+
+            if (dn == "GravshipHull"
+                || dn == "TM_BreachSealWall"
+                || dn == "AncientFortifiedWall"
+                || dn == "OrbitalAncientFortifiedWall")
+            {
+                return true;
+            }
+
+            // Catch modded Odyssey ship hull walls (explicitly airtight walls, excluding ordinary vanilla
+            // walls which use isStuffableAirtight instead of isAirtight, natural rock, doors, and over-wall vents).
+            var bp = def.building;
+            if (bp != null
+                && bp.isWall
+                && bp.isAirtight
+                && !bp.isNaturalRock
+                && !bp.canPlaceOverWall
+                && (def.thingClass == null || !typeof(Building_Door).IsAssignableFrom(def.thingClass)))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Returns true for Odyssey ultrasonic vacuum barriers / airlocks (VacBarrier / Building_VacBarrier),
+        /// which keep door.Open == true for free pawn passage while sealing air and mana when powered.
+        /// </summary>
+        public static bool IsOdysseyVacBarrier(Building_Door door)
+        {
+            if (door == null) return false;
+            if (door is Building_VacBarrier) return true;
+            return IsOdysseyVacBarrierDef(door.def);
+        }
+
+        public static bool IsOdysseyVacBarrierDef(ThingDef def)
+        {
+            if (def == null) return false;
+            string dn = def.defName ?? string.Empty;
+            if (dn == "VacBarrier") return true;
+            return def.thingClass != null && typeof(Building_VacBarrier).IsAssignableFrom(def.thingClass);
+        }
+
+        public static bool IsVacBarrierFieldActive(Building_Door door)
+        {
+            if (door == null || door.IsBrokenDown() || !FlickUtility.WantsToBeOn(door))
+                return false;
+            var pwr = door.GetComp<CompPowerTrader>();
+            return pwr == null || pwr.PowerOn;
+        }
+
+        /// <summary>
+        /// Returns true for Odyssey mechanical airtight blast/airlock doors (AncientBlastDoor and modded
+        /// airtight ship airlock doors with building.isAirtight == true; excludes vanilla Door/Autodoor
+        /// which use isStuffableAirtight instead of isAirtight).
+        /// </summary>
+        public static bool IsOdysseyAirtightAirlockDoor(ThingDef def)
+        {
+            if (def == null || IsOdysseyVacBarrierDef(def)) return false;
+            string dn = def.defName ?? string.Empty;
+            if (dn == "TM_AetherConductingDoor" || dn == "TM_AetherFilteringDoor") return false;
+            if (dn == "AncientBlastDoor") return true;
+
+            var bp = def.building;
+            return bp != null
+                && bp.isAirtight
+                && def.thingClass != null
+                && typeof(Building_Door).IsAssignableFrom(def.thingClass);
+        }
+
+        public static bool IsPermeableEmbrasure(ThingDef def)
+        {
+            if (def == null || def.building == null) return false;
+            if (def.building.isNaturalRock || def.building.isAirtight || IsOdysseyShipHullWall(def)) return false;
+
+            string dn = def.defName ?? string.Empty;
+            string label = def.label ?? string.Empty;
+            if (dn.IndexOf("Embrasure", StringComparison.OrdinalIgnoreCase) >= 0
+                || label.IndexOf("embrasure", StringComparison.OrdinalIgnoreCase) >= 0)
+                return true;
+
+            // Honor modded firing-slit walls (including Combat Extended, MO, and VE embrasures)
+            // that are impassable, non-airtight, partial-fill, and roof-supporting.
+            return def.passability == Traversability.Impassable
+                && def.Fillage != FillCategory.Full
+                && def.fillPercent > 0.20f
+                && def.fillPercent < 0.95f
+                && def.holdsRoof
+                && (def.disableImpassableShotOverConfigError
+                    || (def.graphicData?.linkFlags.HasFlag(LinkFlags.Wall) == true));
+        }
+
         public static float EvaluateMaterialPermeability(ThingDef stuffOrDef, bool isDoor)
         {
             if (stuffOrDef == null) return isDoor ? 0.08f : 0.04f;
+            if (!isDoor && IsOdysseyShipHullWall(stuffOrDef)) return 0.00f;
             string n = stuffOrDef.defName ?? string.Empty;
+            if (!isDoor && stuffOrDef.building?.isNaturalRock == true && n != "TM_MineableMagicyte")
+                return 0.00f;
 
             // 100% Anti-magic shielding materials
             if (n == "Plasteel" || n == "Uranium" || n == "TM_ArcaneInsulationWall" || n == "Bioferrite" || n == "VoidmetalWall")
@@ -1598,22 +2280,37 @@ namespace TorannMagic.AetherFlow
         private void ScanNaturalEmitters()
         {
             cachedAnimaCells.Clear();
+            cachedPomanaEmitters.Clear();
             cachedMagicyteCells.Clear();
             cachedRottingCorpseCells.Clear();
             cachedVoidCoreCells.Clear();
             cachedVoidPerimeterCells.Clear();
             if (map?.listerThings == null || solver == null) return;
 
-            // Anima Trees, Trees of Knowledge, and Pomana bushes
-            foreach (string plantName in new[] { "Plant_TreeAnima", "TM_TreeOfKnowledge", "TM_Plant_Pomanasyrrium" })
+            // Anima Trees (unique map-wide emitters)
+            ThingDef animaTreeDef = DefDatabase<ThingDef>.GetNamedSilentFail("Plant_TreeAnima");
+            if (animaTreeDef != null)
             {
-                ThingDef pd = DefDatabase<ThingDef>.GetNamedSilentFail(plantName);
-                if (pd == null) continue;
-                var plants = map.listerThings.ThingsOfDef(pd);
-                for (int i = 0; i < plants.Count; i++)
+                var trees = map.listerThings.ThingsOfDef(animaTreeDef);
+                for (int i = 0; i < trees.Count; i++)
                 {
-                    if (plants[i].Spawned && solver.InBounds(plants[i].Position.x, plants[i].Position.z))
-                        cachedAnimaCells.Add(plants[i].Position);
+                    if (trees[i].Spawned && solver.InBounds(trees[i].Position.x, trees[i].Position.z))
+                        cachedAnimaCells.Add(trees[i].Position);
+                }
+            }
+
+            // Pomana bushes (farmable; modest growth-scaled emission so fields cannot replace Anima Trees)
+            ThingDef pomanaDef = DefDatabase<ThingDef>.GetNamedSilentFail("TM_Plant_Pomanasyrrium");
+            if (pomanaDef != null)
+            {
+                var bushes = map.listerThings.ThingsOfDef(pomanaDef);
+                for (int i = 0; i < bushes.Count; i++)
+                {
+                    if (bushes[i].Spawned && solver.InBounds(bushes[i].Position.x, bushes[i].Position.z))
+                    {
+                        float growth = bushes[i] is Plant p ? Mathf.Clamp01(p.Growth) : 1f;
+                        cachedPomanaEmitters.Add(new PomanaEmitter { Cell = bushes[i].Position, Growth = growth });
+                    }
                 }
             }
 
@@ -1872,7 +2569,9 @@ namespace TorannMagic.AetherFlow
                 || n.IndexOf("Death", StringComparison.OrdinalIgnoreCase) >= 0
                 || n.IndexOf("Undead", StringComparison.OrdinalIgnoreCase) >= 0
                 || n.IndexOf("Atrophy", StringComparison.OrdinalIgnoreCase) >= 0
-                || n.IndexOf("Lich", StringComparison.OrdinalIgnoreCase) >= 0)
+                || n.IndexOf("Lich", StringComparison.OrdinalIgnoreCase) >= 0
+                || n.IndexOf("Torment", StringComparison.OrdinalIgnoreCase) >= 0
+                || n.IndexOf("Grave", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 amount = 0.24f;
                 return TMAetherImpurityRegistry.SlotNecrotic;

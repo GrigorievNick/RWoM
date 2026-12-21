@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>启用魔力洋流、以太电气工程与魔晶系统更新（Aether Flow）</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>魔力洋流与以太工程更新的总开关。关闭后将彻底禁用全球魔网、局部 1:1 魔力与瘴气流动、雕像魔力辐射、以太墙体、抽泵、导管、储罐、结晶器、魔力坩埚与迫击炮弹，并隐藏对应的研究项目及建造/制作菜单。</TM_EnableAetherFlowDesc>
@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>溶解杂质：{0}（{1}%）</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>奥术导管（超导魔力通道）</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>以太过滤格栅（拦截有害瘴气）</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>以太过滤膜（90% 纯净魔力，拦截全部杂质）</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>行星魔网与以太锋面</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>环境魔力：{0}% · 漂移：{1} · 锋面：{2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>地脉地形：{0}（魔网共鸣 {1}%）</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>清除当前未完成的凝结批次，以便换用其他流体。</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>等待管道输入 · 筛选：{0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>正在凝结 {0}：{1}%（{2}/{3}）· 筛选：{4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>正在结晶（{0}）：{1}%（剩余 {2} 小时）· 筛选：{3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>纯净魔晶（+300%速度）</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>仙灵水晶（+180%与安宁）</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>狂野水晶（+400%超频）</TM_CrucibleFuel_Wild>
@@ -221,4 +223,107 @@
   <TM_AmbientHd_ProtLine>生效防护：{0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>过载安全上限 — 浓度：&gt;{0}% · 狂野以太：&gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>环境以太流</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>魔力逸散（贫瘠魔力区 &lt;50%）：基础回魔的 -{0}%</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>虚空污染：汲取魔力将施加以太静默！</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>环境以太汲取（{0}% 魔力）：抵消 {1}% 移动维持消耗（125%+ 可永续运作免于待机）</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>采集晶花（有损耗）</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>命令殖民者手工敲碎并采集这株狂野魔力晶花。自第 2 阶段（15%+）起可回收凝结的狂野与杂质魔力水晶（第 5 阶段最高 6 枚），约 {0}% 的储存能量与未凝结余量会逸散回周围空气中。</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>以太储量：{0} / {1} 单位（{2} · 阶段 {3}/5）</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>外层晶壳：{0} · 核心：狂野以太（{1} 单位）</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>核心：纯净狂野以太（{0} 单位 · 无杂质外壳）</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>虚空迷雾（{0} 单位）</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>死灵瘴气（{0} 单位）</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>灵树恩泽（{0} 单位）</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>结晶生长（浓度 &gt; 200%）：吸收过量魔力与杂质</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>稳定休眠（浓度 50%–200%）</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>逆向消融（&lt; 50%）：优先释放外层有害杂质晶壳</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>逆向消融（&lt; 50%）：释放外层灵树晶壳</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>逆向消融（&lt; 50%）：最终将狂野以太核心归还环境</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>以太产出</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>以太共鸣</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>以太源</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>以太特性</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} 以太 (上限 {1}%) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>由共鸣奥术材料雕琢而成。被动向周围散发 {0} 纯净以太（正交邻格享有42%光环）直至 {1}% 安全平衡浓度，并向空气注入 {2} {3}。</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} 纯净以太 (上限 {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>由共鸣奥术材料雕琢而成。被动散发 {0} 纯净以太（正交邻格享有42%光环）直至 {1}% 安全平衡浓度，不会导致封闭房间过载。</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>活体仙树导流源（全生长阶段生效）。持续散发 {0} 环境以太（最高175%）与 {1} 净化性{2}（法师回蓝+50%，并中和死灵瘴气）。</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} 纯净以太 (上限 150%) · 72% 矿脉透魔率</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>嵌于岩层中的天然魔晶矿脉。未开采时被动渗出 {0} 纯净以太（最高150%），并以 72% 透魔率穿过山体传导魔力流。</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} 环境以太汲取 (随树林规模递增)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>从周围格子（半径 2.2）汲取 {0} 环境以太以滋养知识之木。成熟树木消耗 65% 维持量；同图多棵树木会非线性提高单棵消耗，且当以太低于 25% 时树木会枯萎死亡并无法产出木材。</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>稳定晶簇：&gt;200% 吸收 ({0}) · &lt;50% 释放 (最高 {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>天然晶洞稳定器（容量 300 以太单位）。环境浓度高于 200% 时吸收多余魔力与杂质；低于 50% 时逆向升华回补空气（先释放外层有害杂质壳，最后释放狂野以太核心）。</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>寄生噬魔灌木（计入地图噬魔草软上限）</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>奥术寄生灌木。地图上过多的噬魔草与活跃法师超过软上限时，会压制全局法师回蓝速率。</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (腐烂时)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>腐败遗骸向以太场散发 {0} {1}，令生者法师回蓝降低 50%，并持续修复亡灵伤势。</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (核心上限 85% / 外围 {2})</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>异界裂隙，在其占地内渗出 {0} {1}（最高85%），向邻格扩散 {2}（最高65%，可用阻魔墙或滤魔墙隔离）。</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} 以太 · 尾气 {1} {2}</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>待机 (燃烧时：{0} 以太 · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>燃烧魔力水晶加速附近工作台时，魔力坩埚会向室内排放溶解精华尾气（邻格35%）：
+• 纯净水晶：+2.4%/s 以太 · +3.0%/s 狂野以太残渣
+• 仙树水晶：+3.2%/s 以太 · +2.0%/s 仙树恩泽
+• 狂野水晶：+5.6%/s 以太 · +5.4%/s 狂野以太
+• 死灵水晶：+2.4%/s 以太 · +3.2%/s 死灵瘴气
+• 虚空水晶：+3.2%/s 以太 · +3.0%/s 虚空阴霾</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} 纯净以太 (上限 115%) · 5格定向引风</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} 纯净以太 (上限 115%) · +0.8%/s {1} · 5格引风</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>以原魔晶或知识神木为燃料的低科技定向以太火盆。无需电力即可照明取暖，散发 +4.0%/s 纯净以太（最高115%），并沿坑道与导魔门推动 5 格定向以太气流。</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} 贫魔袋稳压 (至 100%) · 6格定向以太微风</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>由法师维持的奥术循环节点。无需燃料与电力即可推动 6 格定向纯净以太微风穿过坑道或工坊，并以 +2.4%/s 平稳补充低于 100% 的贫魔区。</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} 地下纯净以太 (上限 135%) · 径向脉动</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>建造在厚岩山顶或地下楼层的地脉源井（「山脉之心」）。无需电力或燃料，持续从深层岩床抽取 +18%/s 纯净大地以太（最高135%），并向洞穴大厅辐射循环脉动。</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>以太风轮：附近工作台速度 +{0}% (最高 +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>捕捉流动以太：工作台速度最高 +35% 并接力推流</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>无需电力的中世纪垂直轴以太走马风车。转速随局部以太流速（山谷风、引风火盆、以太微风戏法或山脉之心脉动）变化，使 4.9 格内工作台提速最高 +35% 并向前接力输送气流。</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>雕像/艺术家具：{0}..{1} 以太 + {2} {3} · 墙体透魔 72%</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>雕像/艺术家具：{0}..{1} 纯净以太 · 墙体透魔 72%</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>散装原材料本身不散发以太。制成雕塑或带艺术铭刻的家具（CompArt）后，会按体积与品质持续辐射环境以太。用其建造的墙与门透魔率为 72% / 85%。</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 单位浓缩以太 · 坩埚：+{0}% 工速 (尾气 {1} {2})</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>由以太结晶器浓缩 100 单位管道流体（或采自狂野魔晶花）制成。在魔力坩埚中燃烧可提供 +{0}% 工作台速度，同时排放 {1} 以太与 {2} {3}。</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>当前气流：{0}% 以太 · 流速 {1} 格/秒 ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>上升 ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>下降 ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>平稳 →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>本地12小时气压趋势：{0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>未点燃 · 引风方向：{0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/s 仙树恩泽</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>正在推动以太引风 ({0}，{1}格) · +4.0%/s 纯净以太 (上限115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>风向：{0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>顺时针旋转此以太微风节点推动魔力流的方向。</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>解除以太微风</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>消散此召唤的以太微风节点并释放占用的魔力上限。</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>以太循环中 ({0}，{1}格) · 维持者：{2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>以太循环中 ({0}，{1}格) · +2.4%/s 贫魔稳压</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>休眠：必须完全位于厚岩山顶或地下楼层</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>大地灵脉活跃 ({0}% / 135%) · +18%/s 地下纯净以太与径向脉动</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>必须完全建造在厚岩山顶（Overhead Mountain）下方或地下楼层中。</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>距离另一座「山脉之心」地脉井过近（至少间隔 {0} 格）。</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>风轮静止 (流速 {0} 格/秒，{1}% 以太) — 请置于流动的以太气流或火盆引风处</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>风轮旋转中 ({0} 格/秒，{1}% 转速) · 附近工作台：+{2}% 速度</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>以太捕获器离线（断电或已关闭）</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>以太捕获器未激活（需要粗制魔晶石）</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>正在锚定以太：半径 {0} · 平均密度 {1}% · 抑风率 {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>结晶：{0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>选择装入铜钟抑制器的魔力结晶类型（最多4颗；切换会弹出已装入的结晶）。不同结晶调整效果：虚空 1.35x (+1.0r)、死灵 1.15x (+0.5r)、纯净 1.00x、狂野 0.85x (+0.5r)、心树 0.70x。</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>等待装入结晶（0/4 · 目标：{0}）</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>抑制中（{0} {1}/{2} · 效能 {3}% · 半径 {4}）：收集 {5}/步</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>人工培育的奥术灌木（随生长进度缩放；数值按 100% 成熟显示）。温和释放最多 {0} 环境以太（密度上限 {1}%）与 {2} 净化性“{3}”。</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>未绑定</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>绑定：{0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>将此死灵控制方尖碑绑定到当前地图上的死灵法师（每名死灵法师最多 4 座）。连接 8.9 格内的殖民地之心并装载死灵魔力水晶（每 2 天消耗 1 颗）时，为其增加 +5 个安全亡灵控制槽位。</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>当前地图上没有拥有魔法的殖民者</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>解除绑定</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} 在当前地图上已绑定 {1}/{2} 座控制方尖碑。</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>绑定对象：{0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>殖民地之心：已连接</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>殖民地之心：超出范围（8.9 格）</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>运行中：+{0} 亡灵控制槽位</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>未激活：需要死灵魔力水晶</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>未激活：已关闭</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>未激活：请绑定死灵法师</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>未激活：绑定的死灵法师不在此地图</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

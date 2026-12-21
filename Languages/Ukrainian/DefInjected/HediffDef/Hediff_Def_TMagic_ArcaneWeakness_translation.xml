@@ -2,7 +2,7 @@
 <LanguageData>
 
   <TM_ArcaneWeakness.label>таємна слабкість</TM_ArcaneWeakness.label>
-  <TM_ArcaneWeakness.description>Таємна слабкість - це побічний ефект застосування магічних здібностей. Незначні здібності з ціною мани менше 25 не будуть мати таємної слабкості. Кількість таємної слабкості, яка вплине на мага, залежить від вартості мани цієї здатності.</TM_ArcaneWeakness.description>
+  <TM_ArcaneWeakness.description>Таємна слабкість — побічний ефект тривалого магічного перенапруження. Маг може безпечно витрачати до 300 мани за ігровий день (поріг налаштовується в параметрах мода); витрати понад цей добовий ліміт поступово накопичують таємну слабкість.</TM_ArcaneWeakness.description>
   <TM_ArcaneWeakness.stages.0.label>ослаблений</TM_ArcaneWeakness.stages.0.label>
   <TM_ArcaneWeakness.stages.1.label>висушений</TM_ArcaneWeakness.stages.1.label>
   <TM_ArcaneWeakness.stages.2.label>серйозно хворий</TM_ArcaneWeakness.stages.2.label>

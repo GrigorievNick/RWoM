@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Encanting.label>Büyü - Büyüleme</TM_Encanting.label>
+  <TM_Encanting.helpText>Büyüleme, büyücülerin silah ve zırhları güçlendirmesini sağlar. Temel kurallar şunlardır:
+
+1. Yalnızca büyücüler büyüleme yapabilir. İşlem mana gerektirdiğinden sıradan piyonlar büyüleme taşlarını kullanamaz.
+
+2. Eşya büyülemeye başlamak için yerleşimde şu koşullar sağlanmalıdır:
+   a. Bir taş kesme tezgâhı ve araştırma menüsünde büyüleme araştırmasının tamamlanmış olması gerekir.
+   b. Majisit çıkarın; kazılabilir her türlü kaya türünde bulunabilir.
+   c. Taş kesme tezgâhında büyüleme taşları üretin.
+
+3. İstediğiniz büyüleme taşı hazır olduğunda ritüeli gerçekleştirecek büyücüyü seçin.
+   a. Büyüleme taşına sağ tıklayın ve onu büyüleme için kullanmayı sağlayan eylemi seçin.
+   b. Büyücü taşı aldığında yerde duran bir silaha veya giysiye sağ tıklayın ve istediğiniz büyüyü seçin. Ritüeli yapan büyücü çağrılmış bir varlık olamaz.</TM_Encanting.helpText>
+  <TM_EncantingII.label>Büyü - Büyüleme II</TM_EncantingII.label>
+  <TM_EncantingII.helpText>Büyüleme: Bölüm II
+
+4. Büyüler kalıcıdır ve her eşya her türden bir büyü taşıyabilir. Aynı türdeki yeni bir büyü eskisinin yerini alır. Büyüleme eşyanın piyasa değerini artırmaz ve kullanılan büyüleme taşı tüketilir. Bir eşyaya uygulanmış büyüyü geri çıkarmak mümkün değildir.
+
+5. İşlenmemiş majisit ve kesilmiş değerli taşlar bazı tüccarlardan satın alınabilir. Ayrıca majisit derin sondaj sırasında da çıkabilir. Quarry modunu kullanıyorsanız majisiti çıkarılabilir mineraller listesine ekleyebilirsiniz; önerilen değer %0,4'tür.
+
+6. Bir büyüleme taşını bırakmanız gerekirse onu taşıyan büyücüyü seçin, boş bir kareye sağ tıklayın ve taşı bırakmasını emredin.
+
+7. Bir eşyaya uygulanmış büyüleri görmek için yerdeki eşyayı seçip «Büyüleme» sekmesini açın. Belirli bir piyonu etkileyen toplu büyüler sağlık sekmesinde, etkilerin kısa bir özeti ise o piyonun ekipman sekmesinde görüntülenir.</TM_EncantingII.helpText>
+</LanguageData>

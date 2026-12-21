@@ -21,7 +21,7 @@ namespace TorannMagic.Ideology
                 bool flag = false;
                 foreach (Pawn p in PawnsFinder.AllMaps_SpawnedPawnsInFaction(Faction.OfPlayer))
                 {
-                    if(p.Ideo?.GetRole(p)?.def == TorannMagicDefOf.TM_IdeoRole_VoidSeeker)
+                    if(TM_IdeoOfficiants.CanSeverMagic(p))
                     {
                         if(p.Ideo.HasPrecept(TorannMagicDefOf.TM_Mages_Abhorrent))
                         {

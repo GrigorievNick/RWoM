@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritExhaustion_pwr_desc>Ruh Çekme'nin bekleme süresini kademe başına %10 azaltır.</TM_SpiritExhaustion_pwr_desc>
+  <TM_SpiritExhaustion_eff_desc>Kademe başına kullanım bedelini %10 azaltır ve diğer kaynaklardan kazanılan Ruh enerjisini %10 artırır.</TM_SpiritExhaustion_eff_desc>
+  <TM_SpiritExhaustion_ver_desc>Kanalizasyonu kademe başına %15 kısaltır.</TM_SpiritExhaustion_ver_desc>
+</LanguageData>

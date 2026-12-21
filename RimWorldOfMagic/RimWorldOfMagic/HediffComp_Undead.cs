@@ -10,16 +10,33 @@ using HarmonyLib;
 namespace TorannMagic
 {
     [StaticConstructorOnStartup]
-    class HediffComp_Undead : HediffComp
+    public class HediffComp_Undead : HediffComp
     {
         private bool necroValid = true;
         private int lichStrike = 0;
         private bool initialized = false;
         private bool collapsingForDeadOwner;
 
+        // Hidden internal mana buffer with two-stage hysteresis:
+        //   1) Buffer hysteresis (100% -> 50% silent coast, then 50% -> 100% active recharge)
+        //   2) Ambient starvation hysteresis (< 50% cuts off air draw & latches Necromancer fallback;
+        //      >= 58% recovery deadband unlatches so 49%..55% diffusion trickles never chatter on/off).
+        public const float BufferCapacityPerUnitWeight = 0.012f; // 2-weight humanoid = 0.024 internal (2.4 MP; ~83s coast)
+        public const float BufferLowTriggerPct = 0.50f;
+        public const float BufferFullTargetPct = 1.00f;
+        public const float AmbientAetherMinThreshold = 0.50f;
+        public const float AmbientAetherResumeThreshold = 0.58f;
+        public const float AmbientClusterDrawFloor = 0.47f;
+
+        public float internalManaBufferPct = BufferLowTriggerPct;
+        public bool rechargingAmbientBuffer = true;
+        public bool ambientStarvedFallback = false;
+
         public override void CompPostPostAdd(DamageInfo? dinfo)
         {
             base.CompPostPostAdd(dinfo);
+            if (parent?.pawn != null)
+                UndeadInternalManaBuffer.NotifyCompAttached(parent.pawn, this);
             FleshDevelopment.FleshRepository.Ensure(Pawn);
         }
 
@@ -49,11 +66,15 @@ namespace TorannMagic
         public override void Notify_Spawned()
         {
             base.Notify_Spawned();
+            if (parent?.pawn != null)
+                UndeadInternalManaBuffer.NotifyCompAttached(parent.pawn, this);
             ClassProgression.NecromancerControlTrial.ServantLifecycle(linkedPawn, Pawn, false);
         }
         public override void CompPostPostRemoved()
         {
             base.CompPostPostRemoved();
+            if (parent?.pawn != null)
+                UndeadInternalManaBuffer.NotifyCompRemoved(parent.pawn);
             ClassProgression.NecromancerControlTrial.ServantLifecycle(linkedPawn, Pawn, true);
         }
         public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
@@ -73,6 +94,18 @@ namespace TorannMagic
         {
             base.CompExposeData();
             Scribe_References.Look<Pawn>(ref linkedPawn, "linkedPawn", false);
+            Scribe_Values.Look(ref internalManaBufferPct, "TM_undeadManaBufferPct", BufferLowTriggerPct);
+            Scribe_Values.Look(ref rechargingAmbientBuffer, "TM_undeadRechargingBuffer", true);
+            Scribe_Values.Look(ref ambientStarvedFallback, "TM_undeadAmbientStarvedFallback", false);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                if (float.IsNaN(internalManaBufferPct))
+                    internalManaBufferPct = BufferLowTriggerPct;
+                internalManaBufferPct = Mathf.Clamp01(internalManaBufferPct);
+                Pawn ownerPawn = parent?.pawn;
+                if (ownerPawn != null)
+                    UndeadInternalManaBuffer.NotifyCompAttached(ownerPawn, this);
+            }
         }
 
         public override string CompLabelInBracketsExtra => linkedPawn != null ? linkedPawn.LabelShort + base.CompLabelInBracketsExtra : base.CompLabelInBracketsExtra;
@@ -333,6 +366,256 @@ namespace TorannMagic
                 
             }
             
+        }
+    }
+
+    /// <summary>
+    /// Manages each raised undead's hidden internal mana buffer with two-stage hysteresis:
+    ///   - Above 50% buffer (while not recharging): undead silently consumes its own internal buffer
+    ///     down to 50% without polling surrounding air or the Necromancer (~83s silent coast).
+    ///   - At &lt;= 50% buffer: latches into active ambient recharge mode, pumping surrounding Aether
+    ///     (provided local cell Aether &gt;= 50%) until the internal buffer refills to 100%, then stops
+    ///     and coasts back down to 50%.
+    ///   - Ambient starvation deadband (&lt; 50% cut-off, &gt;= 58% resume): once local Aether drops below 50%
+    ///     (or cannot cover current interval upkeep), latches Necromancer fallback and stops touching
+    ///     the Aether solver until local cell Aether recovers to &gt;= 58%, preventing 50% boundary chatter.
+    /// </summary>
+    public static class UndeadInternalManaBuffer
+    {
+        private sealed class FallbackState
+        {
+            public float BufferPct = HediffComp_Undead.BufferLowTriggerPct;
+            public bool Recharging = true;
+            public bool AmbientStarved = false;
+        }
+
+        private sealed class CompCacheBox
+        {
+            public HediffComp_Undead Comp;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, FallbackState> FallbackStates =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, FallbackState>();
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompCacheBox> CachedComps =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Pawn, CompCacheBox>();
+
+        public static void NotifyCompAttached(Pawn undead, HediffComp_Undead comp)
+        {
+            if (undead == null || comp == null) return;
+            var box = CachedComps.GetOrCreateValue(undead);
+            box.Comp = comp;
+        }
+
+        public static void NotifyCompRemoved(Pawn undead)
+        {
+            if (undead == null) return;
+            if (CachedComps.TryGetValue(undead, out var box))
+                box.Comp = null;
+        }
+
+        public static HediffComp_Undead TryGetComp(Pawn undead)
+        {
+            if (undead == null) return null;
+            var hediffs = undead.health?.hediffSet?.hediffs;
+            if (hediffs == null) return null;
+
+            if (CachedComps.TryGetValue(undead, out var box) && box.Comp != null)
+            {
+                var c = box.Comp;
+                if (c.parent != null && c.parent.pawn == undead && hediffs.Contains(c.parent))
+                    return c;
+                box.Comp = null;
+            }
+
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                if (hediffs[i] is HediffWithComps hwc && hwc.comps != null)
+                {
+                    for (int c = 0; c < hwc.comps.Count; c++)
+                    {
+                        if (hwc.comps[c] is HediffComp_Undead uComp)
+                        {
+                            CachedComps.GetOrCreateValue(undead).Comp = uComp;
+                            return uComp;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        public static void GetState(Pawn undead, out float bufferPct, out bool recharging)
+        {
+            GetFullState(undead, out bufferPct, out recharging, out _);
+        }
+
+        public static void GetFullState(Pawn undead, out float bufferPct, out bool recharging, out bool ambientStarved)
+        {
+            bufferPct = HediffComp_Undead.BufferLowTriggerPct;
+            recharging = true;
+            ambientStarved = false;
+            if (undead == null) return;
+
+            var comp = TryGetComp(undead);
+            if (comp != null)
+            {
+                bufferPct = Mathf.Clamp01(comp.internalManaBufferPct);
+                recharging = comp.rechargingAmbientBuffer;
+                ambientStarved = comp.ambientStarvedFallback;
+                return;
+            }
+
+            var fb = FallbackStates.GetOrCreateValue(undead);
+            bufferPct = Mathf.Clamp01(fb.BufferPct);
+            recharging = fb.Recharging;
+            ambientStarved = fb.AmbientStarved;
+        }
+
+        public static void SetState(Pawn undead, float bufferPct, bool recharging)
+        {
+            SetFullState(undead, bufferPct, recharging, ambientStarved: false);
+        }
+
+        public static void SetFullState(Pawn undead, float bufferPct, bool recharging, bool ambientStarved)
+        {
+            if (undead == null) return;
+            float clamped = Mathf.Clamp01(bufferPct);
+            var comp = TryGetComp(undead);
+            if (comp != null)
+            {
+                comp.internalManaBufferPct = clamped;
+                comp.rechargingAmbientBuffer = recharging;
+                comp.ambientStarvedFallback = ambientStarved;
+                return;
+            }
+
+            var fb = FallbackStates.GetOrCreateValue(undead);
+            fb.BufferPct = clamped;
+            fb.Recharging = recharging;
+            fb.AmbientStarved = ambientStarved;
+        }
+
+        public static float GetBufferCapacityMana(float unitWeight)
+            => Mathf.Max(0.004f, Mathf.Max(0.5f, unitWeight) * HediffComp_Undead.BufferCapacityPerUnitWeight);
+
+        public static void StepUpkeep(
+            Pawn undead,
+            float unitWeight,
+            float pawnManaNeeded,
+            bool aetherEnabled,
+            out float aetherCoveredMana,
+            out float necroFallbackMana,
+            out bool activelyPumpedAir,
+            float maxAetherShare = 1f)
+        {
+            aetherCoveredMana = 0f;
+            necroFallbackMana = 0f;
+            activelyPumpedAir = false;
+
+            if (pawnManaNeeded <= 1e-7f)
+                return;
+
+            float share = Mathf.Clamp01(maxAetherShare);
+            if (!aetherEnabled || undead == null || share <= 1e-5f)
+            {
+                necroFallbackMana = pawnManaNeeded;
+                return;
+            }
+
+            // Necromancer always bears (1 - maxAetherShare); the remaining share is drawn
+            // smoothly from the undead's internal Aether buffer (50% -> 100% hysteresis).
+            float mandatoryNecroMana = pawnManaNeeded * (1f - share);
+            float remNeed = pawnManaNeeded - mandatoryNecroMana;
+            necroFallbackMana = mandatoryNecroMana;
+
+            GetFullState(undead, out float bufferPct, out bool recharging, out bool ambientStarved);
+            float capacity = GetBufferCapacityMana(unitWeight);
+            float curMana = bufferPct * capacity;
+            float halfMana = HediffComp_Undead.BufferLowTriggerPct * capacity;
+
+            // Phase 1: Coasting from 100% down to 50% without touching air or Necromancer
+            if (!recharging && curMana > halfMana)
+            {
+                ambientStarved = false;
+                float aboveHalf = curMana - halfMana;
+                if (aboveHalf >= remNeed)
+                {
+                    curMana -= remNeed;
+                    bufferPct = Mathf.Clamp01(curMana / capacity);
+                    if (bufferPct <= HediffComp_Undead.BufferLowTriggerPct + 0.0005f)
+                    {
+                        bufferPct = HediffComp_Undead.BufferLowTriggerPct;
+                        recharging = true;
+                    }
+                    SetFullState(undead, bufferPct, recharging, ambientStarved);
+                    aetherCoveredMana = remNeed;
+                    return;
+                }
+
+                // Crossed the 50% trigger mid-step: spend down to 50% and latch active recharge
+                curMana = halfMana;
+                bufferPct = HediffComp_Undead.BufferLowTriggerPct;
+                remNeed -= aboveHalf;
+                aetherCoveredMana += aboveHalf;
+                recharging = true;
+            }
+            else if (bufferPct <= HediffComp_Undead.BufferLowTriggerPct + 0.0005f)
+            {
+                recharging = true;
+            }
+
+            // Phase 2: Active ambient Aether recharge (50% -> 100%) with 50%..58% starvation deadband
+            float drawnMana = 0f;
+            if (recharging && undead.Spawned && undead.Map != null)
+            {
+                var undeadFlow = AetherFlow.MapComponent_AetherFlow.For(undead.Map);
+                if (undeadFlow != null && undeadFlow.TrySampleLocalCellDensityFast(undead.Position, out float localDensity))
+                {
+                    if (ambientStarved)
+                    {
+                        if (localDensity >= HediffComp_Undead.AmbientAetherResumeThreshold)
+                            ambientStarved = false;
+                    }
+                    else if (localDensity < HediffComp_Undead.AmbientAetherMinThreshold)
+                    {
+                        ambientStarved = true;
+                    }
+
+                    if (!ambientStarved)
+                    {
+                        float missingToFull = Mathf.Max(0f, capacity - curMana);
+                        float refillChunk = Mathf.Min(missingToFull, Mathf.Max(pawnManaNeeded * 4.0f, capacity * 0.125f));
+                        float totalRequest = remNeed + refillChunk;
+                        drawnMana = undeadFlow.ConsumeUndeadAmbientUpkeepMana(undead, totalRequest);
+                        if (drawnMana > 1e-7f)
+                            activelyPumpedAir = true;
+                        if (drawnMana + 1e-6f < remNeed)
+                            ambientStarved = true; // Cluster depleted to floor: latch Necromancer fallback cleanly
+                    }
+                }
+            }
+
+            float coveredCurrent = Mathf.Min(remNeed, drawnMana);
+            aetherCoveredMana += coveredCurrent;
+            remNeed -= coveredCurrent;
+
+            float surplusForBuffer = Mathf.Max(0f, drawnMana - coveredCurrent);
+            if (surplusForBuffer > 1e-7f)
+            {
+                curMana = Mathf.Min(capacity, curMana + surplusForBuffer);
+                bufferPct = Mathf.Clamp01(curMana / capacity);
+                if (bufferPct >= HediffComp_Undead.BufferFullTargetPct - 0.001f)
+                {
+                    bufferPct = HediffComp_Undead.BufferFullTargetPct;
+                    recharging = false; // Reached 100%: stop pumping air and coast down to 50% again!
+                    ambientStarved = false;
+                }
+            }
+
+            // Phase 3: Surrounding Aether < 50% (or latched until >= 58% recovery) -> fallback to Necromancer!
+            necroFallbackMana = mandatoryNecroMana + Mathf.Max(0f, remNeed);
+            SetFullState(undead, bufferPct, recharging, ambientStarved);
         }
     }
 }

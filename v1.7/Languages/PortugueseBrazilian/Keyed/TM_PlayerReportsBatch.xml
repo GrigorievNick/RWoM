@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Purga o Enjoo de Mana ({0} de gravidade/dia)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Purga a Fraqueza Arcana (-{0} de gravidade/dia, além da recuperação natural)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Especialização de arma ativa: {0} nível {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Especialização de arma inativa: {0} não é reconhecida como arma de {1}</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Especialização de arma inativa: {0} requer uma arma de longo alcance</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} precisa ocupar o papel de {1}.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>O alvo precisa ser um aliado.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>Cortado!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>A marca anuladora só pode ser aplicada a um conjurador.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Marcado por um caçador de bruxas — separado da teia de mana!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Luz armazenada: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Poder dos feitiços de luz: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Poder = 2 × luz / 100 (mínimo x0.50): 25 de luz = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Luz gasta por conjuração:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Recarrega com luz solar e luz intensa; mais fraco sob telhados e à noite.</TM_LightBar_TipCharge>
+</LanguageData>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CoreReturnUnavailable>Bağlı çekirdek kullanılamıyor, devre dışı veya artık size ait değil.</TM_CoreReturnUnavailable>
+  <TM_CoreReturnUnpaid>Dönüş mühürleri devre dışı: çekirdeğin bakım için majoyakıta ihtiyacı var.</TM_CoreReturnUnpaid>
+  <TM_CoreReturnRebindConfirm>{0} bu çekirdeğe ulaştıktan sonra dönüş mührü değiştirilsin mi?</TM_CoreReturnRebindConfirm>
+  <TM_CoreReturnNoCandidates>Bu haritada uygun, bağlanmamış kolonist yok.</TM_CoreReturnNoCandidates>
+  <TM_CoreReturnConfirm>{0} karakter {1} majoyakıt karşılığında {2} konumuna döndürülsün mü? Ekipmanları ve taşıdıkları eşyalar onlarla birlikte gelecek.</TM_CoreReturnConfirm>
+  <TM_CoreReturnStranding>Uyarı: hayvanlar veya mahkûmlar sağlam bir kolonist olmadan kervanda kalacak.</TM_CoreReturnStranding>
+  <TM_CoreReturnMarkedOnly>Yalnızca mühürlü karakterleri döndür</TM_CoreReturnMarkedOnly>
+  <TM_CoreReturnIncludeCaravans>Tüm kervanlarını dâhil et</TM_CoreReturnIncludeCaravans>
+  <TM_CoreReturnStatus>Dönüş mühürleri: {0}
+Bakım: {1} majoyakıt/gün
+Mevcut majoyakıt: {2}</TM_CoreReturnStatus>
+  <TM_CoreReturnMark>Karakteri mühürle</TM_CoreReturnMark>
+  <TM_CoreReturnMarkDesc>Bu çekirdeğe yaklaşıp dönüş mührü alacak bir kolonist seçin. Her mühür günde 1 majoyakıta mal olur.</TM_CoreReturnMarkDesc>
+  <TM_CoreReturnAll>Tümünü döndür</TM_CoreReturnAll>
+  <TM_CoreReturnAllDesc>Bağlı karakterleri haritalardan ve kervanlardan döndürün. Onaylamadan önce listeyi ve maliyeti gözden geçirin.</TM_CoreReturnAllDesc>
+  <TM_CoreReturnSingle>Çekirdeğe döndür</TM_CoreReturnSingle>
+  <TM_CoreReturnSingleDesc>Bu karakteri kendi envanteri ve taşıdığı eşyalarla döndürün. Maliyet: {0} majoyakıt.</TM_CoreReturnSingleDesc>
+  <TM_CoreReturnUnbind>Dönüş mührünü kaldır</TM_CoreReturnUnbind>
+  <TM_CoreReturnUnbindDesc>Bu karakterin bağını kaldırın ve bakım maliyetini durdurun.</TM_CoreReturnUnbindDesc>
+  <TM_CoreReturnUnbindConfirm>{0} üzerindeki dönüş mührü kaldırılsın mı?</TM_CoreReturnUnbindConfirm>
+  <TM_CoreReturnCaravan>Tüm kervanı döndür</TM_CoreReturnCaravan>
+  <TM_CoreReturnCaravanDesc>Tüm kervan üyelerini, hayvanları, mahkûmları ve yüklerini döndürün. Maliyet: üye başına {0} majoyakıt.</TM_CoreReturnCaravanDesc>
+  <TM_CoreReturnChanged>Seçim değişti. Dönüşü tekrar gözden geçirin.</TM_CoreReturnChanged>
+  <TM_CoreReturnBlockDowned>Şu anda mühürlenemez: yere düştü.</TM_CoreReturnBlockDowned>
+  <TM_CoreReturnBlockMental>Şu anda mühürlenemez: zihinsel çöküşte.</TM_CoreReturnBlockMental>
+  <TM_CoreReturnBlockCapacity>Şu anda mühürlenemez: hareket edemiyor.</TM_CoreReturnBlockCapacity>
+  <TM_CoreReturn_InvalidSelection>Seçilen bir karakter artık bu dönüş için uygun değil.</TM_CoreReturn_InvalidSelection>
+  <TM_CoreReturn_AlreadyNear>Seçilen karakterler zaten çekirdeğin yakınında.</TM_CoreReturn_AlreadyNear>
+  <TM_CoreReturn_NoLanding>Çekirdeğin yakınında yeterli sayıda güvenli, boş iniş hücresi yok.</TM_CoreReturn_NoLanding>
+  <TM_CoreReturn_NoFuel>Tüm dönüş için yeterli bağlı majoyakıt yok.</TM_CoreReturn_NoFuel>
+  <TM_CoreReturn_Busy>Başka bir dönüş veya yakıt ödemesi devam ediyor.</TM_CoreReturn_Busy>
+  <TM_CoreReturn_Failed>Dönüş başarısız oldu. Kurtarma ayrıntıları için günlüğü kontrol edin.</TM_CoreReturn_Failed>
+  <TM_CoreReturn_UnsupportedTransport>Mekik taşıyan kervanlar çekirdek dönüşünü kullanamaz.</TM_CoreReturn_UnsupportedTransport>
+  <TM_CoreReturn_CarriedPawn>Dönmeden önce taşınan karakteri yere bırakın; yolcular ayrıca hesaplanmalıdır.</TM_CoreReturn_CarriedPawn>
+</LanguageData>

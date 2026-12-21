@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Icebolt-->
+	<TM_Elemental_Icebolt.label>elemental buz oku</TM_Elemental_Icebolt.label>
+	<TM_Elemental_Icebolt.description>Çarptığında parçalara ayrılmak üzere özel olarak oluşturulmuş, küçük bir alanda şiddetli kanamaya ve hasara yol açan bir buz küresi.</TM_Elemental_Icebolt.description>
+	<!-- Firebolt-->
+	<TM_Elemental_Firebolt.label>Ateş Oku</TM_Elemental_Firebolt.label>
+	<TM_Elemental_Firebolt.description>Büyülü bir ateş patlaması. Hedefi ateşe verir.</TM_Elemental_Firebolt.description>
+</LanguageData>

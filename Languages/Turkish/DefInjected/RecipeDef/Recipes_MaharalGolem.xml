@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MaharalGolem_RepairBlock.label>Parça onarımı</TM_MaharalGolem_RepairBlock.label>
+  <TM_MaharalGolem_RepairBlock.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_MaharalGolem_RepairBlock.description>
+  <TM_MaharalGolem_RepairBlock.jobString>golem parçası üretiliyor</TM_MaharalGolem_RepairBlock.jobString>
+  <TM_MaharalGolem_EnergyMax.label>enerji hücresi</TM_MaharalGolem_EnergyMax.label>
+  <TM_MaharalGolem_EnergyMax.description>Hücre başına azami enerjiyi 120 artıran bir enerji hücresi oluşturur.</TM_MaharalGolem_EnergyMax.description>
+  <TM_MaharalGolem_EnergyMax.jobString>enerji hücresi üretiliyor</TM_MaharalGolem_EnergyMax.jobString>
+  <TM_MaharalGolem_EnergyConverter.label>enerji dönüştürücü</TM_MaharalGolem_EnergyConverter.label>
+  <TM_MaharalGolem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %10 artırır.</TM_MaharalGolem_EnergyConverter.description>
+  <TM_MaharalGolem_EnergyConverter.jobString>enerji dönüştürücü üretiliyor</TM_MaharalGolem_EnergyConverter.jobString>
+  <TM_MaharalGolem_EnergyRegen.label>enerji jeneratörü</TM_MaharalGolem_EnergyRegen.label>
+  <TM_MaharalGolem_EnergyRegen.description>Golemin enerji yenilenme hızını saatte 4 artırır.</TM_MaharalGolem_EnergyRegen.description>
+  <TM_MaharalGolem_EnergyRegen.jobString>enerji jeneratörü üretiliyor</TM_MaharalGolem_EnergyRegen.jobString>
+  <TM_MaharalGolem_Armor.label>Zırh</TM_MaharalGolem_Armor.label>
+  <TM_MaharalGolem_Armor.description>Her yükseltme golem zırhını seviyeye [1,2,3] göre artırır:
+Künt hasar: +[9,16,21]%
+Kesici hasar: +[13,22,29]%
+Sıcaklık: +[8,14,18]%</TM_MaharalGolem_Armor.description>
+  <TM_MaharalGolem_Armor.jobString>golem parçası üretiliyor</TM_MaharalGolem_Armor.jobString>
+  <TM_MaharalGolem_LifeStage.label>iskelet katmanı</TM_MaharalGolem_LifeStage.label>
+  <TM_MaharalGolem_LifeStage.description>Her seviyede [1,2,3] golem iskeletini geliştirir ve iyileştirir:
+Hareket: +[10/20/30]%
+Sağlık: +[40/70/100]%</TM_MaharalGolem_LifeStage.description>
+  <TM_MaharalGolem_LifeStage.jobString>golem iskeleti iyileştiriliyor</TM_MaharalGolem_LifeStage.jobString>
+  <TM_MaharalGolem_Power.label>Güç</TM_MaharalGolem_Power.label>
+  <TM_MaharalGolem_Power.description>Şem Hameforaş daha da güçlendirilerek Maharal golem'in fazla enerji üretmesini sağlar.</TM_MaharalGolem_Power.description>
+  <TM_MaharalGolem_Power.jobString>golem yükseltmesi üretiliyor</TM_MaharalGolem_Power.jobString>
+  <TM_MaharalGolem_Heat.label>Isı</TM_MaharalGolem_Heat.label>
+  <TM_MaharalGolem_Heat.description>Şem Hameforaş daha da güçlendirilerek Maharal golem'in fazla ısı üretmesini sağlar.</TM_MaharalGolem_Heat.description>
+  <TM_MaharalGolem_Heat.jobString>golem yükseltmesi üretiliyor</TM_MaharalGolem_Heat.jobString>
+</LanguageData>

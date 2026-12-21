@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadBladeFocus>Kılıç Odağı çalış — daha iyi yakın dövüş, daha düşük atış isabeti ve çalışma hızı (kalıcı)</TM_ReadBladeFocus>
+  <TM_ReadBladeMemory>Kılıç Hafızası çalış — düşman değiştirirken fazladan hasar (kalıcı)</TM_ReadBladeMemory>
+  <TM_BladeMemoryName>Kılıç Hafızası</TM_BladeMemoryName>
+  <TM_BladeMemoryTraining>Farklı bir bitişik düşmana geçtikten sonraki yakın dövüş silahı vuruşu %2 daha fazla birincil hasar verir. Eğitim her kademede 2 yüzde puanı ekler, en fazla %10. Her 6 saniyede bir.</TM_BladeMemoryTraining>
+</LanguageData>

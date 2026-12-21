@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>Activar actualización de corrientes de maná, ingeniería etérea y cristales (Aether Flow)</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>Interruptor maestro de la actualización de corrientes de maná e ingeniería etérea. Al desactivarlo se deshabilitan por completo las líneas ley, el flujo local 1:1 de maná y miasmas, las esculturas emisoras, muros de éter, bombas, conductos, depósitos, cristalizadores, el crisol de maná y los obuses, ocultando además sus investigaciones y menús.</TM_EnableAetherFlowDesc>
@@ -39,6 +39,7 @@ Muestra ríos ley, nodos de confluencia y frentes móviles de oleada, drenaje y 
   <TM_AetherCursor_Impurity>Impureza: {0} ({1}%)</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>Conducto arcano (canal superconductor)</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>Rejilla filtrante de éter (bloquea miasmas dañinos)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Membrana filtrante de éter (90% maná puro, bloquea todas las impurezas)</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>Líneas ley planetarias y frentes de éter</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>Éter ambiental: {0}% · Deriva: {1} · Frente: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>Topografía: {0} (Resonancia ley {1}%)</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@ Muestra ríos ley, nodos de confluencia y frentes móviles de oleada, drenaje y 
   <TM_AetherCrystallizer_PurgeDesc>Limpia el lote parcial para admitir otro fluido.</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>Esperando fluido de tubería · Filtro: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>Condensando {0}: {1}% ({2}/{3}) · Filtro: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>Formando cristal de {0}: {1}% (faltan {2}h) · Filtro: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>Cristal puro (+300% vel.)</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>Cristal de Ánima (+180% y confort)</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>Cristal salvaje (+400% sobrecarga)</TM_CrucibleFuel_Wild>
@@ -219,4 +221,107 @@ Haz clic para cambiar o cargar otro cristal (Puro = escudo de 110 PV que permite
   <TM_AmbientHd_ProtLine>Protección activa: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Umbrales de sobrecarga — Densidad: &gt;{0}% · Éter salvaje: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Flujo de éter ambiental</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Disipación de maná (maná pobre &lt;50%): -{0}% de la recuperación base</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Contaminación del Vacío: ¡absorber maná inflige Silencio Etéreo!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Sifón de éter ambiental ({0}% maná): cubre el {1}% del mantenimiento activo (125%+ permite actividad perpetua)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Recolectar cristales (con pérdida)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Ordena a un colono extraer a mano esta flor cristalina. A partir de la etapa 2 (15%+), obtiene cristales condensados de maná salvaje e impurezas (hasta 6 en la etapa 5), liberando ~{0}% de la energía almacenada y el resto sin condensar al aire.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Éter acumulado: {0} / {1} u ({2} · Etapa {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Corteza exterior: {0} · Núcleo: Éter salvaje ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Núcleo: Éter salvaje ({0} u · sin corteza de impurezas)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Bruma del vacío ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Miasma necrótico ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Gracia ánima ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Cristalizando (&gt; 200%): absorbiendo exceso de maná e impurezas</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Equilibrio estable (50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Disolución inversa (&lt; 50%): liberando primero la corteza nociva</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Disolución inversa (&lt; 50%): liberando corteza de ánima</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Disolución inversa (&lt; 50%): devolviendo el núcleo salvaje al final</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>Emisión de éter</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>Resonancia etérea</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>Fuente de éter</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>Propiedad etérea</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} Éter (hasta {1}%) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>Tallado en material arcano resonante. Irradia pasivamente {0} de Éter puro (más 42% a celdas vecinas) hasta un equilibrio seguro de {1}%, infundiendo {2} de {3}.</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} Éter puro (hasta {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>Tallado en material arcano resonante. Irradia pasivamente {0} de Éter puro limpio (más 42% a celdas vecinas) hasta un equilibrio seguro de {1}% sin sobrecargar salas cerradas.</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>Conducto vivo de Ánima (activo en toda etapa). Irradia continuamente {0} de Éter ambiental hasta 175% y {1} de {2} purificadora (+50% recuperación de maná y neutraliza Miasma necrótico).</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} Éter puro (hasta 150%) · 72% permeabilidad de veta</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>Veta cristalina natural incrustada en roca. Filtra pasivamente {0} de Éter puro hasta 150% y conduce corrientes de maná a través de la roca con 72% de permeabilidad mientras no se mine.</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} sifón de Éter ambiental (escala por arboleda)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>Absorbe {0} de éter ambiental de las celdas cercanas (radio 2.2) para nutrir la madera arcana. Los árboles maduros consumen un 65% de mantenimiento; varios árboles aumentan el consumo de forma no lineal, y por debajo del 25% de éter se marchitan y mueren sin dar madera.</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>Estabilizador: absorbe &gt;200% ({0}) · libera &lt;50% (hasta {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>Geoda cristalina estabilizadora natural (capacidad 300 u). Absorbe el exceso de maná e impurezas por encima de 200% y sublima la esencia almacenada cuando cae por debajo de 50% (liberando primero la corteza dañina y al final el Éter salvaje).</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>Sumidero parasitario de maná (cuenta para el límite de Paracito del mapa)</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>Arbusto parásito arcano. Grandes concentraciones de Paracito y magos activos por encima del límite suave reducen la regeneración global de maná.</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (al pudrirse)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>Los restos en descomposición exhalan {0} de {1} al campo de Éter, reduciendo un 50% la recuperación de maná de los vivos y curando a los no-muertos.</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (hasta 85% centro / {2} perímetro)</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>Grieta sobrenatural que emana {0} de {1} en su base (hasta 85%) y {2} en celdas adyacentes (hasta 65% salvo contención con muros bloqueadores o filtrantes).</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} Éter · escape de {1} {2}</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>Inactivo (al quemar: {0} Éter · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>Al quemar Cristales de Maná para acelerar bancos cercanos, el Crisol de Maná libera gases de esencia disuelta en la sala (más 35% a vecinos):
+• Cristal puro: +2.4%/s Éter · +3.0%/s Éter salvaje
+• Cristal de Ánima: +3.2%/s Éter · +2.0%/s Gracia de Ánima
+• Cristal salvaje: +5.6%/s Éter · +5.4%/s Éter salvaje
+• Cristal necrótico: +2.4%/s Éter · +3.2%/s Miasma necrótico
+• Cristal del Vacío: +3.2%/s Éter · +3.0%/s Bruma del Vacío</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} Éter puro (hasta 115%) · corriente direccional de 5 celdas</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} Éter puro (hasta 115%) · +0.8%/s {1} · corriente de 5 celdas</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>Brasero direccional de baja tecnología alimentado con magicita o Madera del Conocimiento. Calienta e ilumina pasillos mientras irradia +4.0%/s de Éter puro (hasta 115%) e impulsa una corriente de 5 celdas por túneles subterráneos.</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} estabilización (hasta 100%) · brisa direccional de 6 celdas</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>Nodo arcano sostenido por un mago. Impulsa una brisa limpia de Éter a lo largo de 6 celdas sin combustible ni electricidad y estabiliza bolsas agotadas (&lt;100%) a +2.4%/s.</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} Éter puro subterráneo (hasta 135%) · pulso radial</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>Pozo geomántico subterráneo («Corazón de la Montaña») bajo techo de montaña gruesa o niveles subterráneos. Extrae +18%/s de Éter terrestre limpio hasta 135% e impulsa circulación radial por salas excavadas.</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>Rotor etéreo: +{0}% velocidad en bancos cercanos (hasta +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>Aprovecha corrientes de Éter: hasta +35% velocidad de trabajo y relevo de flujo</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>Molino vertical medieval de Éter sin electricidad. Gira según la velocidad de deriva del Éter local (viento, Braseros de tiro, Brisa etérea o Corazón de la Montaña), acelerando bancos a 4.9 celdas hasta +35%.</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>En arte/muebles: {0}..{1} Éter + {2} {3} · 72% perm. muro</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>En arte/muebles: {0}..{1} Éter puro · 72% perm. muro</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>Las pilas de material bruto no emiten Éter por sí solas. Tallado en esculturas o mobiliario artístico (CompArt), irradia Éter ambiental según tamaño y calidad. Muros y puertas conducen 72% / 85% del Éter.</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 u Éter · Crisol: +{0}% velocidad ({1} {2} escape)</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>Condensado de 100 unidades en un Cristalizador de Éter (o cosechado de Flores de maná salvaje). Quemarlo en el Crisol otorga +{0}% de velocidad y libera {1} de Éter y {2} de {3}.</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>Corriente: {0}% Éter · Deriva {1} c/s ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>Subiendo ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>Bajando ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>Estable →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>Barómetro local (12 h): {0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>Apagado · Dirección de tiro: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/s Gracia de Ánima</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>Impulsando tiro de Éter ({0}, {1} celdas) · +4.0%/s Éter puro (hasta 115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>Dirección: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>Gira la dirección en la que este nodo de Brisa Etérea impulsa las corrientes de maná.</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>Disipar Brisa Etérea</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>Disipa este nodo invocado de Brisa Etérea y libera el maná reservado.</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>Circulando Éter ({0}, {1} celdas) · Sostenido por {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>Circulando Éter ({0}, {1} celdas) · +2.4%/s estabilización</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>Inactivo: requiere techo de montaña gruesa o nivel subterráneo</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>Veta terrestre activa ({0}% / 135%) · +18%/s Éter subterráneo y flujo radial</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>Debe colocarse completamente bajo Montaña Superior (techo de roca gruesa) o en un piso subterráneo.</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>Demasiado cerca de otro pozo Corazón de la Montaña (mínimo {0} celdas).</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>Rotor en calma (deriva {0} c/s, {1}% Éter) — colócalo en una corriente o tiro de Éter</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>Rotor girando ({0} c/s, {1}% RPM) · Bancos cercanos: +{2}% velocidad</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Trampa de éter inactiva (sin energía o apagada)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Trampa de éter detenida (necesita magicita bruta)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>Reteniendo éter: radio {0} · densidad media {1}% · retención {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Cristal: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Elige el tipo de cristal de maná para cargar en la campana (hasta 4; cambiar expulsa los cargados). Cada tipo ajusta la eficacia: Vacío 1.35x (+1.0r), Necrótico 1.15x (+0.5r), Puro 1.00x, Salvaje 0.85x (+0.5r), Ánima 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>Esperando cristales (0/4 · objetivo: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>Suprimiendo ({0} {1}/{2} · potencia {3}% · radio {4}): cosecha {5}/paso</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Arbusto arcano cultivado (escala con el crecimiento; valores mostrados al 100% de madurez). Irradia suavemente hasta {0} de éter ambiental (límite del {1}% de densidad) y {2} de {3} purificante.</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Sin vincular</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Vincular: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Vincular este Obelisco de Control Nigromántico a un Nigromante en este mapa (máx. 4 por Nigromante). Conectado a un Corazón de la Colonia a menos de 8,9 casillas y abastecido con Cristales de Maná Necrótico (1 cada 2 días), añade +5 espacios seguros.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>No hay colonos con magia en este mapa</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Quitar vínculo</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} ya tiene {1}/{2} obeliscos vinculados en este mapa.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Vinculado a: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Corazón de la Colonia: Conectado</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Corazón de la Colonia: Fuera de alcance (8,9 casillas)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Activo: +{0} espacios de control</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Inactivo: necesita Cristal Necrótico</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Inactivo: apagado</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Inactivo: vincula un Nigromante</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Inactivo: el Nigromante no está en este mapa</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

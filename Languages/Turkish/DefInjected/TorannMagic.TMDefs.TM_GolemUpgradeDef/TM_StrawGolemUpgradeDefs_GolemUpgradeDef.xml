@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_StrawRepair.label>parçayı onar</TM_Golem_StrawRepair.label>
+  <TM_Golem_StrawMaxEnergy.label>enerji deposu</TM_Golem_StrawMaxEnergy.label>
+  <TM_Golem_StrawMaxEnergy.description>Maksimum enerjiyi seviye başına 100 artırır. Temel kapasite 300'dür.</TM_Golem_StrawMaxEnergy.description>
+  <TM_Golem_StrawEnergyEfficiency.label>enerji verimliliği</TM_Golem_StrawEnergyEfficiency.label>
+  <TM_Golem_StrawEnergyEfficiency.description>Enerji kullanım verimliliğini seviye başına %6 artırır. Temel oran %30'dur.</TM_Golem_StrawEnergyEfficiency.description>
+  <TM_Golem_StrawEnergyRate.label>enerji yenilenmesi</TM_Golem_StrawEnergyRate.label>
+  <TM_Golem_StrawEnergyRate.description>Enerji yenilenme hızını seviye başına %20 artırır. Temel hız saatte 20 enerjidir.</TM_Golem_StrawEnergyRate.description>
+  <TM_Golem_StrawArmor.label>zırh</TM_Golem_StrawArmor.label>
+  <TM_Golem_StrawArmor.description>Genel korumayı artırır:
+Ezici:	+[6,11,15]%
+Kesici:	+[5,9,13]%
+Isı:	+[4,7,10]%</TM_Golem_StrawArmor.description>
+  <TM_Golem_StrawScarecrow.label>Korkuluk</TM_Golem_StrawScarecrow.label>
+  <TM_Golem_StrawScarecrow.description>İstenmeyen zararlıları uzak tutar. 6 karelik yarıçapta ekin büyüme hızını artırır.</TM_Golem_StrawScarecrow.description>
+  <TM_Golem_StrawSeed.label>Çiftçilik</TM_Golem_StrawSeed.label>
+  <TM_Golem_StrawSeed.description>Golemin Bitki Yetiştirme becerisini seviye başına 2 artırır. Başlangıç seviyesi 0'dır.</TM_Golem_StrawSeed.description>
+  <TM_Golem_StrawLifeStage.label>iskelet seviyesi</TM_Golem_StrawLifeStage.label>
+  <TM_Golem_StrawLifeStage.description>İstatistikleri artırır:
+Hareket:	+[20%/30%/40%]
+Sağlık:	+[20%/40%/50%]</TM_Golem_StrawLifeStage.description>
+</LanguageData>

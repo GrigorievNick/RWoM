@@ -121,6 +121,9 @@ namespace TorannMagic.ClassProgression
             if(enemies.Count+allies.Count==0)return false;
             Charge(.60f,.30f);barrier=60;paid=true;Cooldown(120000);
             foreach(var a in allies){var h=(Hediff_CrucibleWard)HediffMaker.MakeHediff(ward,a);h.source=pawn;a.health.AddHediff(h);}
+            var crucAbil = SkillOwner?.GetCompAbilityUserMight()?.AbilityData?.Powers?.OfType<PsionicCrucibleAbility>().FirstOrDefault();
+            if (crucAbil?.Def != null)
+                TMCastHistory.Record(SkillOwner, crucAbil.Def, job.targetA, "TM_PsionicHD", PsionicMartialPath.Capacity(SkillOwner) * .60f, false, pawn);
             return true;
         }
         private void Charge(float psi,float stamina)

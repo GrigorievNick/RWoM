@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Meat_TM_LesserEarth_ElementalR.label>elemental tozu</Meat_TM_LesserEarth_ElementalR.label>
+  <Meat_TM_LesserEarth_ElementalR.description>elemental tozu</Meat_TM_LesserEarth_ElementalR.description>
+  <Meat_TM_Earth_ElementalR.label>elemental tozu</Meat_TM_Earth_ElementalR.label>
+  <Meat_TM_Earth_ElementalR.description>elemental tozu</Meat_TM_Earth_ElementalR.description>
+  <Meat_TM_GreaterEarth_ElementalR.label>elemental tozu</Meat_TM_GreaterEarth_ElementalR.label>
+  <Meat_TM_GreaterEarth_ElementalR.description>elemental tozu</Meat_TM_GreaterEarth_ElementalR.description>
+  <Meat_TM_LesserFire_ElementalR.label>elemental tozu</Meat_TM_LesserFire_ElementalR.label>
+  <Meat_TM_LesserFire_ElementalR.description>elemental tozu</Meat_TM_LesserFire_ElementalR.description>
+  <Meat_TM_Fire_ElementalR.label>elemental tozu</Meat_TM_Fire_ElementalR.label>
+  <Meat_TM_Fire_ElementalR.description>elemental tozu</Meat_TM_Fire_ElementalR.description>
+  <Meat_TM_GreaterFire_ElementalR.label>elemental tozu</Meat_TM_GreaterFire_ElementalR.label>
+  <Meat_TM_GreaterFire_ElementalR.description>elemental tozu</Meat_TM_GreaterFire_ElementalR.description>
+  <Meat_TM_LesserWater_ElementalR.label>elemental tozu</Meat_TM_LesserWater_ElementalR.label>
+  <Meat_TM_LesserWater_ElementalR.description>elemental tozu</Meat_TM_LesserWater_ElementalR.description>
+  <Meat_TM_Water_ElementalR.label>elemental tozu</Meat_TM_Water_ElementalR.label>
+  <Meat_TM_Water_ElementalR.description>elemental tozu</Meat_TM_Water_ElementalR.description>
+  <Meat_TM_GreaterWater_ElementalR.label>elemental tozu</Meat_TM_GreaterWater_ElementalR.label>
+  <Meat_TM_GreaterWater_ElementalR.description>elemental tozu</Meat_TM_GreaterWater_ElementalR.description>
+  <Meat_TM_LesserWind_ElementalR.label>elemental tozu</Meat_TM_LesserWind_ElementalR.label>
+  <Meat_TM_LesserWind_ElementalR.description>elemental tozu</Meat_TM_LesserWind_ElementalR.description>
+  <Meat_TM_Wind_ElementalR.label>elemental tozu</Meat_TM_Wind_ElementalR.label>
+  <Meat_TM_Wind_ElementalR.description>elemental tozu</Meat_TM_Wind_ElementalR.description>
+  <Meat_TM_GreaterWind_ElementalR.label>elemental tozu</Meat_TM_GreaterWind_ElementalR.label>
+  <Meat_TM_GreaterWind_ElementalR.description>elemental tozu</Meat_TM_GreaterWind_ElementalR.description>
+  <Meat_TM_DemonR.label>iblis eti</Meat_TM_DemonR.label>
+  <Meat_TM_DemonR.description>iblis eti</Meat_TM_DemonR.description>
+  <Meat_TM_LesserDemonR.label>iblis eti</Meat_TM_LesserDemonR.label>
+  <Meat_TM_LesserDemonR.description>iblis eti</Meat_TM_LesserDemonR.description>
+  <Meat_TM_MinionR.label>gizemli et</Meat_TM_MinionR.label>
+  <Meat_TM_MinionR.description>gizemli et</Meat_TM_MinionR.description>
+  <Meat_TM_GreaterMinionR.label>gizemli et</Meat_TM_GreaterMinionR.label>
+  <Meat_TM_GreaterMinionR.description>gizemli et</Meat_TM_GreaterMinionR.description>
+  <Meat_TM_InvisMinionR.label>gizemli et</Meat_TM_InvisMinionR.label>
+  <Meat_TM_InvisMinionR.description>gizemli et</Meat_TM_InvisMinionR.description>
+  <Meat_TM_Lesser_SentinelR.label>taş eti</Meat_TM_Lesser_SentinelR.label>
+  <Meat_TM_Lesser_SentinelR.description>taş eti</Meat_TM_Lesser_SentinelR.description>
+  <Meat_TM_SentinelR.label>taş eti</Meat_TM_SentinelR.label>
+  <Meat_TM_SentinelR.description>taş eti</Meat_TM_SentinelR.description>
+  <Meat_TM_Greater_SentinelR.label>taş eti</Meat_TM_Greater_SentinelR.label>
+  <Meat_TM_Greater_SentinelR.description>taş eti</Meat_TM_Greater_SentinelR.description>
+  <Meat_TM_SummonedPawn.label>et</Meat_TM_SummonedPawn.label>
+  <Meat_TM_SummonedPawn.description>et</Meat_TM_SummonedPawn.description>
+  <Meat_TM_SummonedPawnLife.label>et</Meat_TM_SummonedPawnLife.label>
+  <Meat_TM_SummonedPawnLife.description>et</Meat_TM_SummonedPawnLife.description>
+  <Meat_TM_Dire_WolfR.label>kurt eti</Meat_TM_Dire_WolfR.label>
+  <Meat_TM_Dire_WolfR.description>kurt eti</Meat_TM_Dire_WolfR.description>
+  <Meat_TM_SpiritWolfR.label>ruh kurdu eti</Meat_TM_SpiritWolfR.label>
+  <Meat_TM_SpiritWolfR.description>ruh kurdu eti</Meat_TM_SpiritWolfR.description>
+  <Meat_TM_Undead.label>ölümsüz eti</Meat_TM_Undead.label>
+  <Meat_TM_Undead.description>ölümsüz eti</Meat_TM_Undead.description>
+  <Meat_TM_Poppi.label>Poppi eti</Meat_TM_Poppi.label>
+  <Meat_TM_Poppi.description>Poppi eti</Meat_TM_Poppi.description>
+</LanguageData>

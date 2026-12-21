@@ -289,7 +289,7 @@ namespace TorannMagic.Compatibility
         public static bool IsNoApproachTravelAbility(PawnAbility ability)
         {
             if (ability == null) return false;
-            if (Odyssey.ManualTravelSafety.IsTravel(ability) || ClassProgression.DemonBondTravel.Applies(ability))
+            if (Odyssey.ManualTravelSafety.IsTravel(ability) || Odyssey.ManualTravelSafety.IsScorn(ability) || ClassProgression.DemonBondTravel.Applies(ability))
                 return true;
             return IsNoApproachTravelType(ability.Def?.MainVerb?.verbClass);
         }
@@ -1024,11 +1024,18 @@ namespace TorannMagic.Compatibility
                 {
                     if (reportFailureOnPlayer?.Invoke() == true)
                     {
-                        bool needsLos = RequiresLineOfSight(verb) && !HasLineOfSightFrom(actor.Position, verb, target);
-                        if (needsLos)
-                            RejectKey("TM_OutOfLOS", actor, actor.LabelShort);
+                        if (TryGetBlockingApparel(actor, verb, out Apparel toilBlocker))
+                        {
+                            RejectKey("TM_ShieldBlockingPowers", actor, actor.Label, toilBlocker.Label);
+                        }
                         else
-                            RejectKey("CannotReach", actor);
+                        {
+                            bool needsLos = RequiresLineOfSight(verb) && !HasLineOfSightFrom(actor.Position, verb, target);
+                            if (needsLos)
+                                RejectKey("TM_OutOfLOS", actor, actor.LabelShort);
+                            else
+                                RejectKey("CannotReach", actor);
+                        }
                     }
                     actor.jobs.EndCurrentJob(JobCondition.Incompletable);
                     return;
@@ -1082,6 +1089,36 @@ namespace TorannMagic.Compatibility
                    Event.current.type == EventType.MouseDown && Event.current.button == 0;
         }
 
+        public static bool VerbEnforcesApparelAllowVerbCast(Verb verb)
+        {
+            if (verb == null) return false;
+            if (verb is Verb_UseAbility ua && ua.UseAbilityProps?.AbilityTargetCategory == AbilityTargetCategory.TargetSelf)
+                return false;
+            if (verb is Effect_LightLance || verb is Effect_EyeOfTheStorm || verb is Effect_DeathBolt || verb is Effect_ShadowBolt
+                || verb is Effect_PsionicStorm || verb is Verb_Meteor || verb is Verb_SpiritDrain || verb is Verb_Scorn || verb is Verb_TechnoWeapon)
+                return true;
+            var method = verb.GetType().GetMethod(nameof(Verb.CanHitTargetFrom), new[] { typeof(IntVec3), typeof(LocalTargetInfo) });
+            return method == null || method.DeclaringType == typeof(Verb);
+        }
+
+        public static bool TryGetBlockingApparel(Pawn caster, Verb verb, out Apparel blocker)
+        {
+            blocker = null;
+            if (caster?.apparel?.WornApparel == null || verb == null || !VerbEnforcesApparelAllowVerbCast(verb))
+                return false;
+            List<Apparel> worn = caster.apparel.WornApparel;
+            for (int i = 0; i < worn.Count; i++)
+            {
+                Apparel app = worn[i];
+                if (app != null && !app.AllowVerbCast(verb))
+                {
+                    blocker = app;
+                    return true;
+                }
+            }
+            return false;
+        }
+
         public static bool ConfirmOrPromptApproach(Pawn caster, string sourceKey, string abilityLabel, LocalTargetInfo target,
             bool inRange, bool hasLoS, bool requiresLoS, IntVec3 reachableCastSpot)
         {
@@ -1129,6 +1166,13 @@ namespace TorannMagic.Compatibility
             if (!ValidateIntrinsicVerbTarget(verb, normalizedTarget, showMessages: true))
             {
                 ClearPendingApproach();
+                return false;
+            }
+
+            if (TryGetBlockingApparel(caster, verb, out Apparel blocker))
+            {
+                ClearPendingApproach();
+                RejectKey("TM_ShieldBlockingPowers", caster, caster.Label, blocker.Label);
                 return false;
             }
 

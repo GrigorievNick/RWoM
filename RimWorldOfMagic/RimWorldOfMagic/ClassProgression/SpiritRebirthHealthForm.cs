@@ -110,6 +110,8 @@ namespace TorannMagic.ClassProgression
                 if (effect.Severity != severity) { effect.Severity = severity; health.Notify_HediffChanged(effect); changed = true; }
             }
             if (SpiritAspectSystem.ReconcileAspectHediff(pawn)) changed = true;
+            if (active && pawn.needs?.rest != null)
+                pawn.needs.AddOrRemoveNeedsAsAppropriate();
             if (changed || forceCacheRefresh)
             {
                 health.hediffSet.DirtyCache();

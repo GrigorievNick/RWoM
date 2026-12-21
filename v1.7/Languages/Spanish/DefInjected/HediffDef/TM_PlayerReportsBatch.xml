@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>marca anuladora</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>El sello de separación de un cazabrujas. Este personaje no puede lanzar hechizos mágicos hasta que la marca se desvanezca.</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>cercenado</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>salvaguarda contra la hechicería</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>La letanía de un cazabrujas protege a este personaje de la magia hostil.</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>orden de instrucción</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>Siguiendo la orden de combate del instructor: se mueve y ataca más rápido y resiste el shock por dolor.</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>disciplina de hierro</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>Un instructor ha endurecido la voluntad de este personaje: menos dolor, nervios más firmes y más trabajo.</TM_IronDisciplineHD.description>
+</LanguageData>

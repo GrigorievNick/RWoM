@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Bridge_Aetherbreeze.label>エーテルの微風</TM_Bridge_Aetherbreeze.label>
+  <TM_Bridge_Aetherbreeze.description>床にルーンのエーテル循環ノードを召喚し、指定方向へ6セルにわたってマナ気流を送り続け、枯渇した空間を安定化させます。電力なしで山岳坑道を換気したりエーテル回転風車を回すのに最適です。維持中は最大マナが15予約されます。</TM_Bridge_Aetherbreeze.description>
+  <TM_Bridge_Dismissaetherbreeze.label>エーテルの微風を解除</TM_Bridge_Dismissaetherbreeze.label>
+  <TM_Bridge_Dismissaetherbreeze.description>維持中のエーテル微風ノードを消散させ、予約されていたマナを解放します。</TM_Bridge_Dismissaetherbreeze.description>
+</LanguageData>

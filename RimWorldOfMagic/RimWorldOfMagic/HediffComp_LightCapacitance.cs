@@ -96,6 +96,112 @@ namespace TorannMagic
         }
 
 
+        public static float ComputeAmbientLightCharge(Map map, IntVec3 pos, float baseVal, float roofPenalty, float dayDivisor, int? hourOfDayOverride = null, float? localGlowOverride = null)
+        {
+            if (map == null) return baseVal * 2f;
+
+            float val = baseVal;
+            if (map.weatherManager?.curWeather?.defName != "Clear")
+            {
+                val *= .8f;
+            }
+            if (map.GameConditionManager?.ActiveConditions?.Count > 0)
+            {
+                List<GameCondition> gcList = map.GameConditionManager.ActiveConditions;
+                for (int i = 0; i < gcList.Count; i++)
+                {
+                    GameConditionDef gcDef = gcList[i]?.def;
+                    if (gcDef == null) continue;
+                    if (gcDef == GameConditionDefOf.Aurora)
+                    {
+                        val += .004f;
+                    }
+                    if (gcDef == GameConditionDefOf.VolcanicWinter)
+                    {
+                        val *= .8f;
+                    }
+                    if (gcDef == GameConditionDefOf.ToxicFallout)
+                    {
+                        val *= .85f;
+                    }
+                    if (gcDef == TorannMagicDefOf.SolarFlare)
+                    {
+                        val *= 1.5f;
+                    }
+                    if (gcDef == GameConditionDefOf.Eclipse)
+                    {
+                        val *= .7f;
+                    }
+                    if (gcDef == TorannMagicDefOf.DarkClouds)
+                    {
+                        val *= .8f;
+                    }
+                }
+            }
+
+            bool validPos = pos.IsValid && pos.InBounds(map);
+            bool roofed = validPos && pos.Roofed(map);
+            bool thickRoof = roofed && map.roofGrid?.RoofAt(pos)?.isThickRoof == true;
+            if (roofed)
+            {
+                val -= roofPenalty;
+            }
+
+            int mapTime;
+            if (hourOfDayOverride.HasValue)
+            {
+                mapTime = hourOfDayOverride.Value;
+            }
+            else if (Find.WorldGrid != null && map.Tile.Valid)
+            {
+                mapTime = GenLocalDate.HourOfDay(map);
+            }
+            else
+            {
+                mapTime = 12;
+            }
+            float skyCharge;
+            if (!thickRoof && mapTime < 20 && mapTime > 5)
+            {
+                float amt;
+                if (mapTime >= 13)
+                {
+                    amt = Mathf.Abs(24f - mapTime) * val;
+                }
+                else if (mapTime <= 11)
+                {
+                    amt = Mathf.Abs(mapTime) * val;
+                }
+                else
+                {
+                    amt = val * 12f;
+                }
+                skyCharge = amt / dayDivisor;
+            }
+            else
+            {
+                skyCharge = (val * 2f) - .05f;
+            }
+
+            float localGlow = localGlowOverride ?? ((validPos && map.glowGrid != null) ? map.glowGrid.GroundGlowAt(pos) : 0f);
+            if (localGlow >= 0.50f)
+            {
+                float glowCharge = Mathf.Lerp(0.042f, 0.080f, Mathf.InverseLerp(0.50f, 1.00f, localGlow));
+                return Mathf.Max(skyCharge, glowCharge);
+            }
+            if (localGlow >= 0.25f)
+            {
+                float glowCharge = Mathf.Lerp(0.008f, 0.032f, Mathf.InverseLerp(0.25f, 0.50f, localGlow));
+                return Mathf.Max(skyCharge, glowCharge);
+            }
+
+            if (skyCharge >= 0f)
+            {
+                return skyCharge;
+            }
+            return Mathf.Max(skyCharge, -0.015f);
+        }
+
         public float ChargeAmount
         {
             get
@@ -106,71 +212,8 @@ namespace TorannMagic
                     if (!state.HasValidHost(Pawn) || state.DepletionPending || !state.Host.Spawned) return 0f;
                     body = state.Host;
                 }
-                float val = .01f;
-                if (body.Map != null)
-                {
-                    if (body.Map.weatherManager?.curWeather?.defName != "Clear")
-                    {
-                        val *= .8f;
-                    }
-                    if (body.Map.GameConditionManager?.ActiveConditions?.Count > 0)
-                    {
-                        List<GameCondition> gcList = body.Map.GameConditionManager.ActiveConditions;
-                        for (int i = 0; i < gcList.Count; i++)
-                        {
-                            if (gcList[i].def == GameConditionDefOf.Aurora)
-                            {
-                                val += .004f;
-                            }
-                            if (gcList[i].def == GameConditionDefOf.VolcanicWinter)
-                            {
-                                val *= .8f;
-                            }
-                            if (gcList[i].def == GameConditionDefOf.ToxicFallout)
-                            {
-                                val *= .85f;
-                            }
-                            if (gcList[i].def == TorannMagicDefOf.SolarFlare)
-                            {
-                                val *= 1.5f;
-                            }
-                            if (gcList[i].def == GameConditionDefOf.Eclipse)
-                            {
-                                val *= .7f;
-                            }
-                            if (gcList[i].def == TorannMagicDefOf.DarkClouds)
-                            {
-                                val *= .8f;
-                            }
-                        }
-                    }
-                    if (body.Position.Roofed(body.Map))
-                    {
-                        val -= .004f;
-                    }
-                    int mapTime = GenLocalDate.HourOfDay(body.Map);
-                    if (mapTime < 20 && mapTime > 5)
-                    {
-                        float amt = 0;
-                        if (mapTime >= 13)
-                        {
-                            amt = ((float)Mathf.Abs(24f - mapTime) * val);
-                        }
-                        else if (mapTime <= 11)
-                        {
-                            amt = ((float)Mathf.Abs(mapTime) * val);
-                        }
-                        else
-                        {
-                            amt = (val * 12f);
-                        }
-                        return (amt/1.5f);
-                    }
-                    return (body.Map.glowGrid != null && body.Position.IsValid && body.Position.InBounds(body.Map) && body.Map.glowGrid.GroundGlowAt(body.Position) >= 0.50f)
-                        ? 0.035f * Mathf.Clamp(body.Map.glowGrid.GroundGlowAt(body.Position), 0.5f, 1f)
-                        : ((val * 2f) - .05f);
-                }
-                return (val * 2f);
+                if (body == null) return 0f;
+                return ComputeAmbientLightCharge(body.Map, body.Position, .01f, .004f, 1.5f);
             }
         }
 

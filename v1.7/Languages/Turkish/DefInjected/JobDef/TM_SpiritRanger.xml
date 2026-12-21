@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritCastAnimalFriend.reportString>TargetB ile bağ kuruyor.</TM_SpiritCastAnimalFriend.reportString>
+  <TM_SpiritCastPoisonTrap.reportString>TargetA konumuna zehir tuzağı kuruyor.</TM_SpiritCastPoisonTrap.reportString>
+  <TM_SpiritCastSafeTrail.reportString>TargetB yönüne güvenli iz işaretliyor.</TM_SpiritCastSafeTrail.reportString>
+  <TM_SpiritArrowStorm.reportString>TargetB hedefine ok yağmuru açıyor.</TM_SpiritArrowStorm.reportString>
+</LanguageData>

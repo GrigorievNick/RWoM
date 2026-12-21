@@ -224,4 +224,19 @@
   <TM_ProgressionEmpathAttunementAction>Настройка эмпата: 100 серебра, 1 час (мирное испытание)</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>Требуется доступная стопка не менее чем из 100 серебра либо 100 серебра при персонаже.</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>Эта способность недоступна в текущей форме Духа.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Сначала завершите начальное испытание школы «{0}» (см. Гримуар -> Прогрессия или пройдите настройку на большом магическом круге).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Сначала завершите испытание мастерства школы «{0}» (см. Гримуар -> Прогрессия или пройдите настройку на большом магическом круге).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Сначала достигните ступени Адепта в школе «{0}», прежде чем изучать фолиант Мастера.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0} уже завершил(а) посвящение ступени «{1}» для школы «{2}».</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Выберите конкретную ветку посвящения в контекстном меню.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>Требуется последователь школы «{0}» на ступени «{1}» (или ритуал мультикласса на магическом круге).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} использует классическую систему классов; сначала перейдите на новую прогрессию классов для изучения этапов по фолиантам.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Прогрессия</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>В процессе</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Выполнено (альт.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Призывы удержаны</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Контроль слуги</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Заметки и варианты</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Перерождение духа</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Дух / Камень души</TM_GrimoirePanel_SoulStone>
 </LanguageData>

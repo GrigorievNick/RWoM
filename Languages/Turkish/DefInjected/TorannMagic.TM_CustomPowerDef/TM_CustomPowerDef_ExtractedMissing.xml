@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Taunt.customPower.skills.0.description>Alay etmenin başarı şansını ve maksimum hedef sayısını artırır.
+Seviye 0: %60, maksimum 5 hedef
+Seviye 1: %65, maksimum 6 hedef
+Seviye 2: %70, maksimum 7 hedef
+Seviye 3: %75, maksimum 8 hedef</TM_Taunt.customPower.skills.0.description>
+	<TM_Taunt.customPower.skills.1.description>Yetenek seviyesi başına enerji maliyetini %10 azaltır.</TM_Taunt.customPower.skills.1.description>
+	<TM_Taunt.customPower.skills.2.description>Alay etme yarıçapını 2 hücre artırır; varsayılan 15 hücredir.</TM_Taunt.customPower.skills.2.description>
+	<TM_Explosion.customPower.skills.0.description>Yetenek seviyesi başına patlama hasarını %2 artırır.</TM_Explosion.customPower.skills.0.description>
+	<TM_Explosion.customPower.skills.1.description>Yetenek seviyesi başına patlama enerji maliyetini %1 azaltır.</TM_Explosion.customPower.skills.1.description>
+	<TM_Explosion.customPower.skills.2.description>Patlamayı etkinleştirmek için gereken süreyi %1 azaltır ve 10/20/30 seviyelerinde patlama yarıçapını 1 hücre artırır; varsayılan 12 hücredir.</TM_Explosion.customPower.skills.2.description>
+	<TM_MedicalSupply.customPower.skills.0.description>Yetenek seviyesi başına taşınabilecek maksimum ilaç miktarını 10 artırır.</TM_MedicalSupply.customPower.skills.0.description>
+	<TM_Medigel.customPower.skills.0.description>Yetenek seviyesi başına Medijel enerji maliyetini %5 azaltır.</TM_Medigel.customPower.skills.0.description>
+	<TM_CombatDrugs.customPower.skills.0.description>Uygulanan etki sayısını artırır:
+Seviye 0: 1 etki
+Seviye 1: 2 etki
+Seviye 2: 3 etki
+Seviye 3: tüm 4 etki</TM_CombatDrugs.customPower.skills.0.description>
+	<TM_CombatDrugs.customPower.skills.1.description>120 saniye artı yetenek seviyesi başına 20 saniye sürer.</TM_CombatDrugs.customPower.skills.1.description>
+	<TM_ShieldOther.customPower.skills.0.description>Kalkan mana maliyetini temel maliyetin %8'i kadar azaltır.</TM_ShieldOther.customPower.skills.0.description>
+	<TM_Discord.customPower.skills.0.description>Duyusal aşırı yüklenmeyi güçlendirerek hedefin ruhsal direncini kademeli olarak aşındırır.</TM_Discord.customPower.skills.0.description>
+	<TM_Empathy.customPower.skills.0.description>Empatın irade gücünü artırarak kendi duygularına kapılma yatkınlığını azaltır ve olumlu duyguları aktarma olasılığını yükseltir.
+Zihinsel kırılma direnci: [0,5,9,12,13,15]%
+Olumlu titreşim şansı: [5,10,15,20,25]%</TM_Empathy.customPower.skills.0.description>
+	<TM_Empathy.customPower.skills.1.description>Tüm yetenekler için büyü nüfuzunu yetenek seviyesi başına %5 artırır.</TM_Empathy.customPower.skills.1.description>
+	<TM_Empathy.customPower.skills.2.description>Empati menzilini yetenek seviyesi başına 3 birim ve duygusal titreşim sıklığını 2 sn artırır. Varsayılan sıklık 21 saniyede birdir.</TM_Empathy.customPower.skills.2.description>
+	<TM_MindKiller.customPower.skills.0.description>Yetenek seviyesi başına maksimum hedef sayısını 2 ve etkilerin genel gücünü %20 artırır. 1+ seviyelerde dost piyonlar etkilenmez. Temel maksimum hedef 8'dir.</TM_MindKiller.customPower.skills.0.description>
+	<TM_MindKiller.customPower.skills.1.description>Etki yarıçapını ve başarı şansını artırır:
+Yarıçap: [15,17,19,21] birim
+Şans: [50,60,70,80]%</TM_MindKiller.customPower.skills.1.description>
+	<TM_MindKiller.customPower.skills.2.description>Etkinleştirmek için tüketilen ruh hâli miktarını yetenek seviyesi başına %5 azaltır.</TM_MindKiller.customPower.skills.2.description>
+	<TM_SuppressiveAura.customPower.skills.0.description>Yetenek seviyesi başına duygu bastırma süresini %20 ve olumlu duygulara izin verme şansını %10 artırır.</TM_SuppressiveAura.customPower.skills.0.description>
+	<TM_SuppressiveAura.customPower.skills.1.description>Etkilenen hedeflere neşe ve rahatlık hissi aktarır; her yetenek seviyesi aktarılan etkiyi güçlendirir.</TM_SuppressiveAura.customPower.skills.1.description>
+	<TM_SuppressiveAura.customPower.skills.2.description>Bastırıcı aura yarıçapını yetenek seviyesi başına %15 artırır; seviye 3'te etkiler tüm kervan üyelerine yayılır.</TM_SuppressiveAura.customPower.skills.2.description>
+	<TM_HarvestPassion.customPower.skills.0.description>Hedefin neşesi tükendiğinde tutku kazanma şansını %6 artırır. Temel şans her 1 saniyede %30'dur. Ayrıca (mümkünse) ek tutku toplama şansını yetenek seviyesi başına %20 artırır, temel şans %30'dur. Deneme, büyücünün neşesi tükendiğinde sona erer.</TM_HarvestPassion.customPower.skills.0.description>
+	<TM_HarvestPassion.customPower.skills.1.description>İlham dalgası alma şansını %1 artırır. Temel şans her oyun saatinde %2'dir.</TM_HarvestPassion.customPower.skills.1.description>
+	<TM_HarvestPassion.customPower.skills.2.description>Her döngüde büyücünün tükenen neşe miktarını yetenek seviyesi başına %20 azaltır ve hedefin tükenen neşe miktarını yetenek seviyesi başına %15 artırır.</TM_HarvestPassion.customPower.skills.2.description>
+	<TM_Symbiosis.customPower.skills.0.description>Her ustalık seviyesi için konak piyonun bilincini artırır.
+Seviye 0: +%70
+Seviye 1: +%100
+Seviye 2: +%125
+Seviye 3: +%150</TM_Symbiosis.customPower.skills.0.description>
+	<TM_Symbiosis.customPower.skills.1.description>Ortakyaşamı başlatma maliyetini %35 azaltır.</TM_Symbiosis.customPower.skills.1.description>
+	<TM_Symbiosis.customPower.skills.2.description>Konağı çevreleyen koruyucu kabuğu artırır ve ortakyaşamın bedenine iletilen emilmiş hasar yüzdesini azaltır.
+Seviye 0: %25 emilir, %100 iletilir
+Seviye 1: %30 emilir, %80 iletilir
+Seviye 2: %35 emilir, %60 iletilir
+Seviye 3: %40 emilir, %50 iletilir</TM_Symbiosis.customPower.skills.2.description>
+	<TM_FireSuppressionFlask.customPower.skills.0.description>Zehir şişesi üretmek için gereken malzeme miktarını yetenek seviyesi başına %15 azaltır.</TM_FireSuppressionFlask.customPower.skills.0.description>
+	<TM_SpiritPossession.customPower.skills.0.description>Ruh formundayken psikonik duyarlılığı ve bilinci artırır, ayrıca ruh dokunuşuyla kazanılan enerjiyi seviye başına %10 yükseltir:
+Duyarlılık: +[40%, 65%, 85%, 100%]
+Bilinç: +[0%, 15%, 25%, 40%]</TM_SpiritPossession.customPower.skills.0.description>
+	<TM_SpiritPossession.customPower.skills.1.description>Her yetenek seviyesi için ruh ele geçirme maliyetini %15 azaltır, ele geçirilen bedenle uyumluluğu artırır.</TM_SpiritPossession.customPower.skills.1.description>
+	<TM_SpiritPossession.customPower.skills.2.description>Yetenek seviyesi başına ruh ele geçirmeye direnme olasılığını %20 ve maksimum ruh değerini 15 azaltır.</TM_SpiritPossession.customPower.skills.2.description>
+	<TM_DistortSpirit.customPower.skills.0.description>Her yetenek seviyesi için bozulmuş hedefin aldığı hasarı %5 artırır.</TM_DistortSpirit.customPower.skills.0.description>
+	<TM_DistortSpirit.customPower.skills.1.description>Ruh bozulması kullanmak için gereken ruh enerjisini yetenek seviyesi başına %10 azaltır ve maksimum etkilenen hedef sayısını 1 artırır. Temel maksimum 5 hedeftir.</TM_DistortSpirit.customPower.skills.1.description>
+	<TM_DistortSpirit.customPower.skills.2.description>Ruh bozulması ayrıca yetenek seviyesi 1'de az miktarda ruh emme uygular. Yetenek seviyesi 2 ve 3'te emilen ruh miktarı artar ve büyücü ruh enerjisini soğurur. Bu yeteneği öğrenmek 2 puan tutar.</TM_DistortSpirit.customPower.skills.2.description>
+	<TM_SummonSpiritAnimalMass.customPower.skills.0.description>Çağrılan hayalet hayvanlar her yetenek seviyesiyle güçlenir.</TM_SummonSpiritAnimalMass.customPower.skills.0.description>
+	<TM_SummonSpiritAnimalMass.customPower.skills.1.description>Her yetenek seviyesi için gereken ruh enerjisini %10 azaltır.</TM_SummonSpiritAnimalMass.customPower.skills.1.description>
+	<TM_SummonSpiritAnimalMass.customPower.skills.2.description>Hayalet hayvanların yaşam süresini yetenek seviyesi başına 5 sn artırır. Temel süre 20 saniyedir.</TM_SummonSpiritAnimalMass.customPower.skills.2.description>
+	<TM_SpiritRally.customPower.skills.0.description>Her yetenek seviyesi için çağrılabilen maksimum müttefik ruh sayısını 2 artırır ve çağırma cezalarını azaltır. Temel maksimum 7'dir.</TM_SpiritRally.customPower.skills.0.description>
+	<TM_SpiritRally.customPower.skills.1.description>Her yetenek seviyesi için ruh enerjisi maliyetini %12 azaltır.</TM_SpiritRally.customPower.skills.1.description>
+	<TM_SpiritRally.customPower.skills.2.description>Ruh toparlanmasının yarıçapını ve süresini artırır:
+Seviye 0: 8 birim, 15 sn
+Seviye 1: 10 birim, 18 sn
+Seviye 2: 12 birim, 21 sn
+Seviye 3: 14 birim, 24 sn</TM_SpiritRally.customPower.skills.2.description>
+	<TM_SpiritStorm.customPower.skills.0.description>Her yetenek seviyesi için Ruh Fırtınası'nın verdiği hasarı %12 artırır.</TM_SpiritStorm.customPower.skills.0.description>
+	<TM_SpiritStorm.customPower.skills.1.description>Her yetenek seviyesi için ruh fırtınası yaratmanın ruh enerjisi maliyetini %10 azaltır.</TM_SpiritStorm.customPower.skills.1.description>
+	<TM_SpiritStorm.customPower.skills.2.description>Her yetenek seviyesi için ruh fırtınasının yarıçapını 1 hücre artırır. Temel yarıçap: 4 hücre.</TM_SpiritStorm.customPower.skills.2.description>
+	<TM_ConsumeCorpse_Mass.customPower.skills.0.description>Tüketilen cesetten yenilenen Manayı yetenek seviyesi başına %7 artırır.</TM_ConsumeCorpse_Mass.customPower.skills.0.description>
+	<TM_ConsumeCorpse_Mass.customPower.skills.1.description>Ceset tüketmek ayrıca büyücünün fiziksel yaralarını da iyileştirir.
+Sağlık miktarı tüketilen cesedin veya ölümsüzün türüne (insan veya hayvan) ve tazeliğine bağlı olarak değişir.</TM_ConsumeCorpse_Mass.customPower.skills.1.description>
+</LanguageData>

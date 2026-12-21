@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SummonedPawn.race.meatLabel>et</TM_SummonedPawn.race.meatLabel>
+  <TM_SummonedPawn.meatLabel>et</TM_SummonedPawn.meatLabel>
+  <TM_SummonedPawnLife.race.meatLabel>et</TM_SummonedPawnLife.race.meatLabel>
+  <TM_SummonedPawnLife.meatLabel>et</TM_SummonedPawnLife.meatLabel>
+  <TM_Base_SummonedPawn.race.meatLabel>et</TM_Base_SummonedPawn.race.meatLabel>
+  <TM_Base_SummonedPawn.meatLabel>et</TM_Base_SummonedPawn.meatLabel>
+  <TM_SummonedPawn_Meat.label>et</TM_SummonedPawn_Meat.label>
+  <TM_SummonedPawn_Meat.description>et</TM_SummonedPawn_Meat.description>
+  <TM_SummonedPawnLife_Meat.label>et</TM_SummonedPawnLife_Meat.label>
+  <TM_SummonedPawnLife_Meat.description>et</TM_SummonedPawnLife_Meat.description>
+  <TM_Base_SummonedPawn_Meat.label>et</TM_Base_SummonedPawn_Meat.label>
+  <TM_Base_SummonedPawn_Meat.description>et</TM_Base_SummonedPawn_Meat.description>
+</LanguageData>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CommanderTD.stages.0.label>karizmatik komutan</TM_CommanderTD.stages.0.label>
+  <TM_CommanderTD.stages.0.description>Enerjiyle dolmuş gibiyim. Böylesine karizmatik bir komutanın yanında her şey daha iyiye gidiyor.</TM_CommanderTD.stages.0.description>
+
+  <TM_CommanderTD_I.stages.0.label>Karizmatik komutan</TM_CommanderTD_I.stages.0.label>
+  <TM_CommanderTD_I.stages.0.description>Enerjiyle dolmuş gibiyim. Böylesine karizmatik bir komutanın yanında iyi şeyler kendiliğinden oluveriyor.</TM_CommanderTD_I.stages.0.description>
+
+  <TM_CommanderTD_II.stages.0.label>Karizmatik lider</TM_CommanderTD_II.stages.0.label>
+  <TM_CommanderTD_II.stages.0.description>Enerjiyle dolmuş gibiyim. Böylesine karizmatik bir liderin etrafında her şey daha yolunda gidiyor.</TM_CommanderTD_II.stages.0.description>
+
+  <TM_CommanderTD_III.stages.0.label>Karizmatik öngörülü</TM_CommanderTD_III.stages.0.label>
+  <TM_CommanderTD_III.stages.0.description>Enerjiyle dolmuş gibiyim. Böylesine karizmatik ve öngörülü birinin yanında en iyisine inanmak istiyorum.</TM_CommanderTD_III.stages.0.description>
+
+  <TM_TaskMasterTD.stages.0.label>katı denetim</TM_TaskMasterTD.stages.0.label>
+  <TM_TaskMasterTD.stages.0.description>Hayatımın her anı en ince ayrıntısına kadar yönetiliyor; düzgün yemek yemeye bile zar zor vakit buluyorum.</TM_TaskMasterTD.stages.0.description>
+</LanguageData>

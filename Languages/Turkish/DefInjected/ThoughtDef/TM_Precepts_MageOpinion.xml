@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Abhorrent Thoughts -->
+  <TM_KilledMage_Abhorrent_Social.stages.0.label>büyücü katili</TM_KilledMage_Abhorrent_Social.stages.0.label>
+  <TM_KilledMage_Abhorrent_Mood.stages.0.label>bir büyücü öldürdü</TM_KilledMage_Abhorrent_Mood.stages.0.label>
+  <TM_KilledMage_Abhorrent_Mood.stages.0.description>Bir büyücü öldürdüm! Endişelenecek bir anomali daha eksildi.</TM_KilledMage_Abhorrent_Mood.stages.0.description>
+  <TM_KilledMage_Know_Abhorrent_Mood.stages.0.label>bir büyücü öldürdük</TM_KilledMage_Know_Abhorrent_Mood.stages.0.label>
+  <TM_KilledMage_Know_Abhorrent_Mood.stages.0.description>Bir büyücü öldürdük! Kolonimiz bu ucubelere karşı zafer kazanacak.</TM_KilledMage_Know_Abhorrent_Mood.stages.0.description>
+  <TM_MagicUse_Abhorrent_Social.stages.0.label>büyü kullandı</TM_MagicUse_Abhorrent_Social.stages.0.label>
+  <TM_MagicUse_Know_Abhorrent_Mood.stages.0.label>büyü kullandık</TM_MagicUse_Know_Abhorrent_Mood.stages.0.label>
+  <TM_MagicUse_Know_Abhorrent_Mood.stages.0.description>Kolonimizde büyü kullanıldı — ne iğrenç ve kirli bir davranış.</TM_MagicUse_Know_Abhorrent_Mood.stages.0.description>
+  <TM_MagesInColony_Abhorrent_Mood.stages.0.label>büyücülerden arınmış</TM_MagesInColony_Abhorrent_Mood.stages.0.label>
+  <TM_MagesInColony_Abhorrent_Mood.stages.0.description>Kolonimiz büyücülerin iğrenç entrikalarından arınmış durumda.</TM_MagesInColony_Abhorrent_Mood.stages.0.description>
+  <TM_MagesInColony_Abhorrent_Mood.stages.1.label>büyücü iğrençliği</TM_MagesInColony_Abhorrent_Mood.stages.1.label>
+  <TM_MagesInColony_Abhorrent_Mood.stages.1.description>Koloniye özgür bir büyücü kabul edildi; bu ucubeyi yok edin ya da köleleştirin!</TM_MagesInColony_Abhorrent_Mood.stages.1.description>
+  <TM_MagesInColonySlave_Abhorrent_Mood.stages.0.label>köle büyücü</TM_MagesInColonySlave_Abhorrent_Mood.stages.0.label>
+  <TM_MagesInColonySlave_Abhorrent_Mood.stages.0.description>Bir büyücüyü köleleştirdik; büyüsüne ihtiyacımız yok, ölse daha iyi.</TM_MagesInColonySlave_Abhorrent_Mood.stages.0.description>
+  <TM_IsMage_Abhorrent_Social.stages.0.label>büyücü</TM_IsMage_Abhorrent_Social.stages.0.label>
+  <!-- Disapprove Thoughts -->
+  <TM_MagicUse_Disapprove_Mood.stages.0.label>büyü kullanımı sınırlı</TM_MagicUse_Disapprove_Mood.stages.0.label>
+  <TM_MagicUse_Disapprove_Mood.stages.0.description>Büyü kullanımını başarıyla sınırlıyoruz.</TM_MagicUse_Disapprove_Mood.stages.0.description>
+  <TM_MagicUse_Disapprove_Mood.stages.1.label>fazla büyü</TM_MagicUse_Disapprove_Mood.stages.1.label>
+  <TM_MagicUse_Disapprove_Mood.stages.1.description>Çok fazla büyü kullanılıyor. Bu koloni için iyi değil.</TM_MagicUse_Disapprove_Mood.stages.1.description>
+  <TM_MagicUse_Disapprove_Mood.stages.2.label>aşırı büyü kullanımı</TM_MagicUse_Disapprove_Mood.stages.2.label>
+  <TM_MagicUse_Disapprove_Mood.stages.2.description>Çok fazla büyü kullanılıyor!</TM_MagicUse_Disapprove_Mood.stages.2.description>
+  <TM_MagicUse_Disapprove_Mood.stages.3.label>büyü hâkimiyeti</TM_MagicUse_Disapprove_Mood.stages.3.label>
+  <TM_MagicUse_Disapprove_Mood.stages.3.description>Büyü her yere tamamen sindi; demek ki ideolojimiz bir yalandan ibaretmiş.</TM_MagicUse_Disapprove_Mood.stages.3.description>
+  <TM_MagesInColony_Disapprove_Mood.stages.0.label>sınırlı büyücüler</TM_MagesInColony_Disapprove_Mood.stages.0.label>
+  <TM_MagesInColony_Disapprove_Mood.stages.0.description>Kolonimizde kaç özgür büyücünün yaşayabileceğini sıkı şekilde denetliyoruz.</TM_MagesInColony_Disapprove_Mood.stages.0.description>
+  <TM_MagesInColony_Disapprove_Mood.stages.1.label>çok fazla büyücü</TM_MagesInColony_Disapprove_Mood.stages.1.label>
+  <TM_MagesInColony_Disapprove_Mood.stages.1.description>Kolonide çok fazla özgür büyücü var, bu hızla kontrol altına alınmalı — onları köle yapın!</TM_MagesInColony_Disapprove_Mood.stages.1.description>
+  <TM_MagesInColony_Disapprove_Mood.stages.2.label>aşırı sayıda büyücü</TM_MagesInColony_Disapprove_Mood.stages.2.label>
+  <TM_MagesInColony_Disapprove_Mood.stages.2.description>Kolonideki büyücü sayısı aşırı ve kontrolden çıkıyor; düzeni ve disiplini yeniden sağlamak için tüm büyücüleri derhâl köleleştirmeliyiz.</TM_MagesInColony_Disapprove_Mood.stages.2.description>
+  <TM_MagesInColony_Disapprove_Mood.stages.3.label>büyücü taşkınlığı</TM_MagesInColony_Disapprove_Mood.stages.3.label>
+  <TM_MagesInColony_Disapprove_Mood.stages.3.description>Kolonideki özgür büyücü sayısını sınırlamakta açıkça başarısız olduk.</TM_MagesInColony_Disapprove_Mood.stages.3.description>
+  <TM_MagesInColony_Disapprove_Mood.stages.4.label>çoğunluk büyücü</TM_MagesInColony_Disapprove_Mood.stages.4.label>
+  <TM_MagesInColony_Disapprove_Mood.stages.4.description>Artık özgür büyücüler büyücü olmayanlardan fazla; biz neyi başarmaya çalışıyoruz ki?</TM_MagesInColony_Disapprove_Mood.stages.4.description>
+  <TM_IsMage_Disapprove_Social.stages.0.label>büyücü</TM_IsMage_Disapprove_Social.stages.0.label>
+  <!-- Approve Thoughts -->
+  <TM_MagicUse_Know_Approve_Mood.stages.0.label>büyü bolluğu</TM_MagicUse_Know_Approve_Mood.stages.0.label>
+  <TM_MagicUse_Know_Approve_Mood.stages.0.description>Güçlü bir büyüyle çevriliyim — kolonimiz kesinlikle her türlü sınavdan geçecektir.</TM_MagicUse_Know_Approve_Mood.stages.0.description>
+  <TM_MagicUse_Know_Approve_Mood.stages.1.label>büyü kullanımı</TM_MagicUse_Know_Approve_Mood.stages.1.label>
+  <TM_MagicUse_Know_Approve_Mood.stages.1.description>Biraz büyü gördüm ve muhteşemdi!</TM_MagicUse_Know_Approve_Mood.stages.1.description>
+  <TM_MagicUse_Know_Approve_Mood.stages.2.label>büyü yokluğu</TM_MagicUse_Know_Approve_Mood.stages.2.label>
+  <TM_MagicUse_Know_Approve_Mood.stages.2.description>Son zamanlarda hiç büyü görmedim; umutlarım boşa mı çıktı?</TM_MagicUse_Know_Approve_Mood.stages.2.description>
+  <TM_MagicUse_Approve_Mood.stages.0.label>büyülü coşku</TM_MagicUse_Approve_Mood.stages.0.label>
+  <TM_MagicUse_Approve_Mood.stages.0.description>Büyülü enerji içimden akıyor ve sanki her şeye gücüm yetermiş gibi hissediyorum!</TM_MagicUse_Approve_Mood.stages.0.description>
+  <TM_MagicUse_Approve_Mood.stages.1.label>büyü kullanımı</TM_MagicUse_Approve_Mood.stages.1.label>
+  <TM_MagicUse_Approve_Mood.stages.1.description>Büyü kullandım ve harikaydı.</TM_MagicUse_Approve_Mood.stages.1.description>
+  <TM_MagicUse_Approve_Mood.stages.2.label>büyü yokluğu</TM_MagicUse_Approve_Mood.stages.2.label>
+  <TM_MagicUse_Approve_Mood.stages.2.description>Son zamanlarda hiç büyü kullanmadım; gücümden kopmuş hissediyorum.</TM_MagicUse_Approve_Mood.stages.2.description>
+  <TM_MagesInColony_Approve_Mood.stages.0.label>büyücü üstünlüğü</TM_MagesInColony_Approve_Mood.stages.0.label>
+  <TM_MagesInColony_Approve_Mood.stages.0.description>Büyücülerin sayısı kolonimizin üstünlüğünü açıkça gösteriyor.</TM_MagesInColony_Approve_Mood.stages.0.description>
+  <TM_MagesInColony_Approve_Mood.stages.1.label>büyücü bolluğu</TM_MagesInColony_Approve_Mood.stages.1.label>
+  <TM_MagesInColony_Approve_Mood.stages.1.description>Kolonimiz pek çok büyücüyle kutsanmış. Böyle bir lütuf varken başarı neredeyse kaçınılmaz!</TM_MagesInColony_Approve_Mood.stages.1.description>
+  <TM_MagesInColony_Approve_Mood.stages.2.label>büyücü topluluğu</TM_MagesInColony_Approve_Mood.stages.2.label>
+  <TM_MagesInColony_Approve_Mood.stages.2.description>Kolonideki büyücü sayısı yaşamın pek çok yönünü zenginleştiriyor.</TM_MagesInColony_Approve_Mood.stages.2.description>
+  <TM_MagesInColony_Approve_Mood.stages.3.label>mevcut büyücüler</TM_MagesInColony_Approve_Mood.stages.3.label>
+  <TM_MagesInColony_Approve_Mood.stages.3.description>Kolonimizde büyü yolunda bize rehberlik edecek birkaç büyücü var.</TM_MagesInColony_Approve_Mood.stages.3.description>
+  <TM_MagesInColony_Approve_Mood.stages.4.label>büyücü yok</TM_MagesInColony_Approve_Mood.stages.4.label>
+  <TM_MagesInColony_Approve_Mood.stages.4.description>Kolonimizde hiç büyücü yoksa büyüye nasıl güvenebiliriz?</TM_MagesInColony_Approve_Mood.stages.4.description>
+  <TM_IsMage_Approve_Social.stages.0.label>büyücü</TM_IsMage_Approve_Social.stages.0.label>
+  <TM_IsMage_Approve_Social.stages.1.label>büyücü akrabalığı</TM_IsMage_Approve_Social.stages.1.label>
+  <TM_IsMage_Approve_Social.stages.2.label>büyücü değil</TM_IsMage_Approve_Social.stages.2.label>
+  <TM_PerformedSeverenceRitual_Social.stages.0.label>barbarca ritüel</TM_PerformedSeverenceRitual_Social.stages.0.label>
+  <TM_PerformedSeverenceRitual_Social.stages.1.label>haince ritüel</TM_PerformedSeverenceRitual_Social.stages.1.label>
+  <!-- Venerated Thoughts -->
+  <TM_KilledMage_Venerated_Social.stages.0.label>büyücü katili</TM_KilledMage_Venerated_Social.stages.0.label>
+  <TM_KilledMage_Venerated_Mood.stages.0.label>büyücü katili</TM_KilledMage_Venerated_Mood.stages.0.label>
+  <TM_KilledMage_Venerated_Mood.stages.0.description>Büyüyle donatılmış bir varlığı öldürdüm... bununla nasıl yaşayacağım?</TM_KilledMage_Venerated_Mood.stages.0.description>
+  <TM_KilledMage_Venerated_Mood.stages.1.label>büyücü katili</TM_KilledMage_Venerated_Mood.stages.1.label>
+  <TM_KilledMage_Venerated_Mood.stages.1.description>Başka bir büyücüyü öldürmek zorunda kaldım ve bu vicdanımda ağır bir yük oluşturuyor.</TM_KilledMage_Venerated_Mood.stages.1.description>
+  <TM_KilledMage_Know_Venerated_Mood.stages.0.label>bir büyücü öldürdü</TM_KilledMage_Know_Venerated_Mood.stages.0.label>
+  <TM_KilledMage_Know_Venerated_Mood.stages.0.description>Bir büyücü öldürdük; bu temel ideolojimize aykırı!</TM_KilledMage_Know_Venerated_Mood.stages.0.description>
+  <TM_MagicUse_Venerated_Social.stages.0.label>büyü kullandı</TM_MagicUse_Venerated_Social.stages.0.label>
+  <TM_MagicUse_Know_Venerated_Mood.stages.0.label>büyü bolluğu</TM_MagicUse_Know_Venerated_Mood.stages.0.label>
+  <TM_MagicUse_Know_Venerated_Mood.stages.0.description>Büyünün gücü karşısında hem hayranlık hem de dehşet içindeyim!</TM_MagicUse_Know_Venerated_Mood.stages.0.description>
+  <TM_MagicUse_Know_Venerated_Mood.stages.1.label>büyü kullanımı</TM_MagicUse_Know_Venerated_Mood.stages.1.label>
+  <TM_MagicUse_Know_Venerated_Mood.stages.1.description>Muhteşem bir büyüye tanık oldum!</TM_MagicUse_Know_Venerated_Mood.stages.1.description>
+  <TM_MagicUse_Know_Venerated_Mood.stages.2.label>büyü yokluğu</TM_MagicUse_Know_Venerated_Mood.stages.2.label>
+  <TM_MagicUse_Know_Venerated_Mood.stages.2.description>Son zamanlarda hiç büyü görmedim; yokluğu beni bunaltıyor.</TM_MagicUse_Know_Venerated_Mood.stages.2.description>
+  <TM_MagicUse_Venerated_Mood.stages.0.label>büyülü coşku</TM_MagicUse_Venerated_Mood.stages.0.label>
+  <TM_MagicUse_Venerated_Mood.stages.0.description>Büyülü enerji içimden akıyor, her şeyi yapabilirmişim gibi hissediyorum!</TM_MagicUse_Venerated_Mood.stages.0.description>
+  <TM_MagicUse_Venerated_Mood.stages.1.label>büyü kullanımı</TM_MagicUse_Venerated_Mood.stages.1.label>
+  <TM_MagicUse_Venerated_Mood.stages.1.description>Büyü kullandım; bu varlığımın temel bir parçası ve üstünlüğüme olan inancımı doğruluyor.</TM_MagicUse_Venerated_Mood.stages.1.description>
+  <TM_MagicUse_Venerated_Mood.stages.2.label>büyülü yıkım</TM_MagicUse_Venerated_Mood.stages.2.label>
+  <TM_MagicUse_Venerated_Mood.stages.2.description>Son zamanlarda hiç büyü kullanmadım; gücümden kopmuş hissediyorum.</TM_MagicUse_Venerated_Mood.stages.2.description>
+  <TM_MagesInColony_Venerated_Mood.stages.0.label>büyücü üstünlüğü</TM_MagesInColony_Venerated_Mood.stages.0.label>
+  <TM_MagesInColony_Venerated_Mood.stages.0.description>Kolonimizin başarısı büyünün gücüyle sağlanıyor.</TM_MagesInColony_Venerated_Mood.stages.0.description>
+  <TM_MagesInColony_Venerated_Mood.stages.1.label>büyücü bolluğu</TM_MagesInColony_Venerated_Mood.stages.1.label>
+  <TM_MagesInColony_Venerated_Mood.stages.1.description>Bunca büyücüyü barındıran kolonimiz şüphesiz büyüklükle işaretlenmiş; birleşik güçleri durdurulamaz.</TM_MagesInColony_Venerated_Mood.stages.1.description>
+  <TM_MagesInColony_Venerated_Mood.stages.2.label>büyücü topluluğu</TM_MagesInColony_Venerated_Mood.stages.2.label>
+  <TM_MagesInColony_Venerated_Mood.stages.2.description>Bir duvar halısı gibi, kolonideki büyücülerin sayısı görkemli bir tasarımı ortaya çıkarmaya başladı.</TM_MagesInColony_Venerated_Mood.stages.2.description>
+  <TM_MagesInColony_Venerated_Mood.stages.3.label>mevcut büyücüler</TM_MagesInColony_Venerated_Mood.stages.3.label>
+  <TM_MagesInColony_Venerated_Mood.stages.3.description>Kolonimizdeki büyücüler seçtiğimiz yolda bize rehberlik edecek.</TM_MagesInColony_Venerated_Mood.stages.3.description>
+  <TM_MagesInColony_Venerated_Mood.stages.4.label>büyücü yok</TM_MagesInColony_Venerated_Mood.stages.4.label>
+  <TM_MagesInColony_Venerated_Mood.stages.4.description>Yoksa büyü bizi terk mi etti?!</TM_MagesInColony_Venerated_Mood.stages.4.description>
+  <TM_MagesPrisoner_Venerated_Mood.stages.0.label>tutsak büyücü</TM_MagesPrisoner_Venerated_Mood.stages.0.label>
+  <TM_MagesPrisoner_Venerated_Mood.stages.0.description>Bir büyücüyü hapsettik, eylemlerimizin haklı olduğundan emin miyiz?</TM_MagesPrisoner_Venerated_Mood.stages.0.description>
+  <TM_MagesSlave_Venerated_Mood.stages.0.label>köle büyücü</TM_MagesSlave_Venerated_Mood.stages.0.label>
+  <TM_MagesSlave_Venerated_Mood.stages.0.description>Bir büyücüyü köleleştirdik. Bu alçakça ve utanç verici bir eylem.</TM_MagesSlave_Venerated_Mood.stages.0.description>
+  <TM_IsMage_Venerated_Social.stages.0.label>büyücü</TM_IsMage_Venerated_Social.stages.0.label>
+  <TM_IsMage_Venerated_Social.stages.1.label>büyücü akrabalığı</TM_IsMage_Venerated_Social.stages.1.label>
+  <TM_IsMage_Venerated_Social.stages.2.label>büyücü değil</TM_IsMage_Venerated_Social.stages.2.label>
+</LanguageData>

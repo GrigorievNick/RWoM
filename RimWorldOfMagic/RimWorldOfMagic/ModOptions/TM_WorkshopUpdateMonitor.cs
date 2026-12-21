@@ -200,6 +200,8 @@ namespace TorannMagic.ModOptions
             get
             {
                 EnsureLocalInitialized();
+                if (Settings.Instance != null && !Settings.Instance.showWorkshopUpdateNotifications)
+                    return false;
                 lock (StateLock)
                 {
                     if (sessionSnoozed) return false;
@@ -251,6 +253,33 @@ namespace TorannMagic.ModOptions
             {
                 sessionSnoozed = true;
                 mainMenuPopupShownThisSession = true;
+            }
+        }
+
+        public static void SetNotificationsEnabled(bool enabled)
+        {
+            lock (StateLock)
+            {
+                if (!enabled)
+                {
+                    sessionSnoozed = true;
+                    mainMenuPopupShownThisSession = true;
+                }
+                else
+                {
+                    sessionSnoozed = false;
+                }
+            }
+            if (Settings.Instance != null)
+            {
+                Settings.Instance.showWorkshopUpdateNotifications = enabled;
+                try
+                {
+                    Controller.Instance?.WriteSettings();
+                }
+                catch
+                {
+                }
             }
         }
 
@@ -708,6 +737,8 @@ namespace TorannMagic.ModOptions
                 var running = LoadedModManager.RunningModsListForReading;
                 if (running == null || running.Count == 0)
                     return false;
+                if (!force && Settings.Instance != null && !Settings.Instance.showWorkshopUpdateNotifications)
+                    return false;
                 if (!force && GenCommandLine.CommandLineArgPassed("batchmode"))
                     return false;
                 return true;
@@ -1145,7 +1176,7 @@ namespace TorannMagic.ModOptions
                 GUI.color = Color.white;
                 y += 26f;
 
-                float footerH = 38f;
+                float footerH = 64f;
                 Rect logOuter = new Rect(inRect.x, y, inRect.width, Mathf.Max(80f, inRect.yMax - y - footerH - 8f));
                 Widgets.DrawBoxSolid(logOuter, new Color(0.08f, 0.09f, 0.12f, 0.90f));
                 Rect logInner = logOuter.ContractedBy(8f);
@@ -1160,8 +1191,25 @@ namespace TorannMagic.ModOptions
                 Widgets.Label(new Rect(0f, 0f, viewW, textH), changelogText);
                 Widgets.EndScrollView();
 
-                // Bottom Buttons
+                // Bottom checkbox & buttons
                 float btnY = inRect.yMax - 32f;
+                bool disableFuture = !(Settings.Instance?.showWorkshopUpdateNotifications ?? true);
+                bool prevDisableFuture = disableFuture;
+                Rect cbRect = new Rect(inRect.x, btnY - 27f, inRect.width, 24f);
+                Text.Font = GameFont.Tiny;
+                GUI.color = disableFuture ? new Color(1f, 0.78f, 0.48f) : new Color(0.84f, 0.88f, 0.94f);
+                Widgets.CheckboxLabeled(
+                    cbRect,
+                    TM_WorkshopUpdateMonitor.Tr("TM_WorkshopUpdate_DisableFutureCheckbox", "Do not show future update notifications (re-enable anytime in Mod Settings)"),
+                    ref disableFuture,
+                    placeCheckboxNearText: true);
+                GUI.color = Color.white;
+                Text.Font = GameFont.Small;
+                if (disableFuture != prevDisableFuture)
+                {
+                    TM_WorkshopUpdateMonitor.SetNotificationsEnabled(!disableFuture);
+                }
+
                 float btnW = 148f;
                 if (Widgets.ButtonText(new Rect(inRect.x, btnY, btnW, 30f),
                     TM_WorkshopUpdateMonitor.IsChecking

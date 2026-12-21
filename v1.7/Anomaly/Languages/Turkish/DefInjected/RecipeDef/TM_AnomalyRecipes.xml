@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Forge_ArcalleumFromBioferrite.label>biyoferriti arkalyuma dönüştür</TM_Forge_ArcalleumFromBioferrite.label>
+  <TM_Forge_ArcalleumFromBioferrite.description>Arkana ocakta majisit akışı altında biyoferriti karanlık psişik rezonanstan arındırın ve saf arkalyum külçeleri hâlinde kristalleştirin.</TM_Forge_ArcalleumFromBioferrite.description>
+  <TM_Forge_ArcalleumFromBioferrite.jobString>Biyoferriti arkalyuma dönüştürüyor.</TM_Forge_ArcalleumFromBioferrite.jobString>
+
+  <TM_Forge_ManaweaveFromBioferrite.label>biyoferritten mana dokuması ör</TM_Forge_ManaweaveFromBioferrite.label>
+  <TM_Forge_ManaweaveFromBioferrite.description>Esnek biyoferrit ipliklerini kumaş ve daha az majisit ile birleştirerek 40 adetlik daha büyük bir mana dokuması partisi örün (normal dokumaya göre +%60 verim ve %40 daha hızlı).</TM_Forge_ManaweaveFromBioferrite.description>
+  <TM_Forge_ManaweaveFromBioferrite.jobString>Biyoferritten mana dokuması örüyor.</TM_Forge_ManaweaveFromBioferrite.jobString>
+
+  <TM_Forge_ImplanterFromShard.label>yüce büyülü implantlayıcı döv (parça)</TM_Forge_ImplanterFromShard.label>
+  <TM_Forge_ImplanterFromShard.description>Karanlık bir arkotek parçasını biyoferrit ve majisit muhafaza içinde dizginleyerek herhangi bir implantı veya organı anında yerleştiren tek kullanımlık bir Yüce Büyülü İmplantlayıcı üretin.</TM_Forge_ImplanterFromShard.description>
+  <TM_Forge_ImplanterFromShard.jobString>Parçadan yüce büyülü implantlayıcı dövüyor.</TM_Forge_ImplanterFromShard.jobString>
+</LanguageData>

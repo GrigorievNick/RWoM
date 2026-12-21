@@ -29,6 +29,7 @@
     </race>
     <inspectorTabs>
 	  <li>TorannMagic.Golems.ITab_GolemPawn</li>
+      <li>TorannMagic.Golems.Extended.ITab_GolemSkills</li>
       <li>ITab_Pawn_Health</li>
       <li>ITab_Pawn_Needs</li>
       <!-- <li>ITab_Pawn_Character</li> -->

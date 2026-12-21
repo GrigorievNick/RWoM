@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>Увімкнути оновлення потоків мани, ефірної інженерії та кристалів (Aether Flow)</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>Головний перемикач оновлення потоків мани. У разі вимкнення повністю відключає планетарні лей-лінії, локальну симуляцію руху мани й домішок (1:1), випромінювання мани статуетками, ефірні стіни, помпи, труби, резервуари, кристалізатори, мана-тигель, снаряди, а також приховує їхні дослідження та меню будівництва й крафту.</TM_EnableAetherFlowDesc>
@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>Домішка: {0} ({1}%)</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>Рунний манапровід (надпровідний канал)</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>Ефірна решітка-фільтр (блокує шкідливі міазми)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Ефірний фільтр (90% чистої мани, блокує всі домішки)</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>Планетарні лей-лінії та ефірні фронти</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>Щільність мани: {0}% · Дрейф: {1} · Фронт: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>Топографія: {0} (Резонанс лей-ліній {1}%)</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>Очистити незавершений цикл кристалізації для іншої фракції.</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>Очікування подачі з труби · Фільтр: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>Кристалізація ({0}): {1}% ({2}/{3}) · Фільтр: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>Формування кристала ({0}): {1}% (залишилось {2} год) · Фільтр: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>Чистий манакристал (+300%)</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>Кристал Аніми (+180% і затишок)</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>Дикий кристал (+400% форсаж)</TM_CrucibleFuel_Wild>
@@ -219,4 +221,107 @@
   <TM_AmbientHd_ProtLine>Активний захист: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Пороги перевантаження — Щільність: &gt;{0}% · Дикий ефір: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Навколишній потік ефіру</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Розсіювання мани (бідний манафонд &lt;50%): -{0}% від базової регенерації</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Домішка Порожнечі: поглинання мани накладає Ефірне безмов'я!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Поглинання ефіру з повітря ({0}% мани): покриває {1}% витрат під час руху (від 125% — безперервна робота)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Зібрати кристали (з втратами)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Наказати колоністу вручну розколоти й зібрати ефіроцвіт. Починаючи з 2-ї стадії росту (15%+), добуває кристали дикої та домішкової мани (до 6 шт. на 5-й стадії), а близько {0}% накопиченого заряду та несконденсований залишок повертаються у повітря.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Запас ефіру: {0} / {1} од. ({2} · Стадія {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Зовнішня кірка: {0} · Ядро: Дикий ефір ({1} од.)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Ядро: Дикий ефір ({0} од. · без домішкової кірки)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Пустотний серпанок ({0} од.)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Некро-міазма ({0} од.)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Благодать Аніми ({0} од.)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Кристалізація (фон &gt; 200%): вбирає надлишок мани та домішок</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Стабільний спокій (фон 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Зворотне розчинення (&lt; 50%): спершу випаровує неприємну зовнішню кірку</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Зворотне розчинення (&lt; 50%): випаровує зовнішню кірку Аніми</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Зворотне розчинення (&lt; 50%): повертає дике ядро в ефір наприкінці</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>Генерація ефіру</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>Ефірний резонанс</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>Джерело ефіру</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>Ефірна властивість</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} ефіру (до {1}%) · {2} ({3})</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>Виготовлено з резонансного магічного матеріалу. Пасивно випромінює {0} чистого ефіру (плюс 42% аури на сусідні клітинки) до безпечної рівноваги {1}%, насичуючи повітря домішкою «{3}» ({2}).</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} чистого ефіру (до {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>Виготовлено з резонансного магічного матеріалу. Пасивно випромінює {0} чистого ефіру (плюс 42% аури на сусідні клітинки) до безпечної рівноваги {1}% без перевантаження закритих кімнат.</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>Живий провідник Аніми (активний на всіх стадіях росту). Безперервно випромінює {0} фонового ефіру (до 175%) та {1} очищувальної домішки «{2}», що прискорює відновлення мани магів на +50% і нейтралізує некро-міазму.</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} чистого ефіру (до 150%) · 72% проникність жили</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>Природна кристалічна руда лей-ліній у скелі. Доки не видобута, просочує {0} чистого ефіру (до 150%) і проводить потоки мани крізь гірську породу з проникністю 72%.</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} поглинання ефіру (залежить від гаю)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>Поглинає {0} навколишнього ефіру із сусідніх клітинок (радіус 2,2) для живлення деревини знань. Дорослі дерева споживають 65% базової витрати; багато дерев на мапі нелінійно збільшують апетит кожного дерева, а за падіння ефіру нижче 25% дерево в’яне, гине й не дає деревини.</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>Стабілізатор: вбирає &gt;200% ({0}) · віддає &lt;50% (до {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>Природна кристалічна друза-стабілізатор (ємність 300 од. ефіру). Вбирає надлишок мани та домішок за щільності понад 200% і випаровує заряд назад у повітря за падіння нижче 50% (спочатку шкідливу зовнішню кірку, наприкінці — дикий ефір).</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>Паразитичний поглинач мани (враховується в ліміті парациту мапи)</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>Магічний кущ-паразит. Надлишок заростей парациту й активних магів понад м'який ліміт мапи сповільнює глобальне відновлення мани.</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} ({1})</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} ({1}, під час гниття)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>Тлінні останки виділяють в ефірне поле {0} домішки «{1}», охолоджуючи живих магів (-50% відновлення мани) та зцілюючи нежить.</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} ({1}, до 85% у центрі / {2} по периметру)</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>Іншосвітній розлом, що сочить {0} домішки «{1}» під собою (до 85%) та {2} на сусідні клітинки (до 65%, якщо не ізольований Блокувальними чи Фільтрувальними стінами).</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} ефіру · вихлоп: {1} ({2})</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>Простій (під час горіння: {0} ефіру · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>Спалюючи манакристали для прискорення верстаків, Мана-Тигель викидає в приміщення розчинений ефірний вихлоп (плюс 35% на сусідні клітинки):
+• Чистий кристал: +2.4%/с ефіру · +3.0%/с Дикого ефіру
+• Кристал Аніми: +3.2%/с ефіру · +2.0%/с Благодаті Аніми
+• Дикий кристал: +5.6%/с ефіру · +5.4%/с Дикого ефіру
+• Некро-кристал: +2.4%/с ефіру · +3.2%/с Некро-міазми
+• Кристал Порожнечі: +3.2%/с ефіру · +3.0%/с Пелени Порожнечі</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} чистого ефіру (до 115%) · тяга на 5 клітинок</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} чистого ефіру (до 115%) · +0.8%/с {1} · тяга на 5 клітинок</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>Низькотехнологічна спрямована ефірна жаровня на магіциті або деревині Пізнання. Освітлює й зігріває коридори, випромінюючи +4.0%/с чистого ефіру (до 115%) та женучи потік тяги на 5 клітинок уздовж гірських тунелів.</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} стабілізація кишені (до 100%) · бриз на 6 клітинок</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>Підтримуваний магом вузол циркуляції ефіру. Жене чистий спрямований потік ефіру на 6 клітинок уздовж тунелів і майстерень без палива чи електрики та стабілізує виснажені кишені (&lt;100%) зі швидкістю +2.4%/с.</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} підземного чистого ефіру (до 135%) · радіальний імпульс</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>Підземний геомантичний колодязь («Серце гори») під товстою гірською покрівлею або на підземних поверхах. Безперервно підіймає з надр +18%/с чистого земного ефіру (до 135%) і створює радіальний рух у печерних залах.</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>Ефірний ротор: +{0}% до швидкості верстаків поруч (до +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>Ловить течію ефіру: до +35% швидкості верстаків і передача потоку</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>Середньовічний вертикальний ефірний вітряк без електрики. Обертається пропорційно швидкості течії ефіру (від вітру, ефірних жаровень, «Ефірного бризу» чи «Серця гори»), прискорюючи верстаки в радіусі 4.9 клітинок до +35%.</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>У скульптурах/меблях: {0}..{1} ефіру + {2} {3} · 72% пропуск стіни</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>У скульптурах/меблях: {0}..{1} чистого ефіру · 72% пропуск стіни</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>Сировина на складі сама по собі не випромінює ефір. У скульптурах чи художніх меблях (CompArt) безперервно випромінює фоновий ефір залежно від розміру та якості. Стіни й двері з нього пропускають 72% / 85% ефіру.</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 од. ефіру · У Тиглі: +{0}% швидкості верстаків (вихлоп {1} {2})</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>Згущений зі 100 од. трубопровідного ефіру в кристалізаторі (або зібраний із квіток дикої мани). Спалювання в Мана-Тиглі дає +{0}% швидкості верстаків, виділяючи {1} ефіру та {2} «{3}».</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>Потік: {0}% ефіру · Течія {1} кл/с ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>Зростає ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>Спадає ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>Стабільно →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>Барометр поселення (12 год): {0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>Згасла · Напрямок тяги: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/с Благодаті Аніми</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>Жене тягу ефіру ({0}, {1} кл.) · +4.0%/с чистого ефіру (до 115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>Напрямок: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>Повернути напрямок, у якому вузол «Ефірного бризу» проштовхує потоки мани.</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>Розвіяти ефірний бриз</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>Розвіяти призваний вузол ефірного бризу та звільнити зарезервовану ману.</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>Жене ефір ({0}, {1} кл.) · Підтримує: {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>Жене ефір ({0}, {1} кл.) · +2.4%/с стабілізація кишені</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>Неактивний: потрібна товста гірська покрівля або підземний поверх</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>Земна жила активна ({0}% / 135%) · +18%/с підземного ефіру та радіальний потік</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>Має розміщуватися повністю під товстою гірською покрівлею (Overhead Mountain) або на підземному поверсі.</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>Занадто близько до іншого колодязя «Серце гори» (мінімум {0} клітинок).</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>Ротор у штилі (течія {0} кл/с, {1}% ефіру) — поставте в потік або тягу ефіру</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>Ротор обертається ({0} кл/с, {1}% об/хв) · Верстаки поруч: +{2}% швидкості</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Пастка ефіру вимкнена (немає енергії або вимкнена)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Пастка ефіру неактивна (потрібен сирий магіцит)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>Утримання ефіру: радіус {0} · сер. щільність {1}% · гасіння вітру {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Кристал: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Оберіть тип кристала мани для завантаження в дзвін (до 4 шт.; при зміні завантажені кристали витягуються). Тип змінює ефективність: Порожнеча 1.35x (+1.0r), Некротичний 1.15x (+0.5r), Чистий 1.00x, Дикий 0.85x (+0.5r), Аніма 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>Очікування кристалів (0/4 · обрано: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>Пригнічення ({0} {1}/{2} · потужн. {3}% · радіус {4}): збір {5}/крок</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Культивирований магічний кущ (масштабується від росту; значення показано при 100% зрілості). М'яко випромінює до {0} фонового ефіру (межа {1}% щільності) та {2} очисної домішки «{3}».</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Не прив'язаний</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Прив'язати: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Прив'язати обеліск контролю нежиті до некроманта на цій мапі (макс. 4 обеліски на некроманта). У радіусі 8,9 клітини від Серця колонії та за наявності некрокристалів (1 на 2 ігрові дні) збільшує безпечний ліміт контролю нежиті на +5 слотів.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>На мапі немає колоністів із магією</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Зняти прив'язку</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>У {0} уже прив'язано {1}/{2} обелісків контролю на цій мапі.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Прив'язаний до: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Серце колонії: підключено</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Серце колонії: поза радіусом (8,9 кл.)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Активний: +{0} слотів контролю нежиті</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Неактивний: потрібен некрокристал</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Неактивний: вимкнений</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Неактивний: прив'яжіть некроманта</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Неактивний: прив'язаний некромант на іншій мапі</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

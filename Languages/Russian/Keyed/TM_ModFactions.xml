@@ -2,9 +2,13 @@
 <LanguageData>
   <TM_ModFactionOptions>Фракции мода (Тех. уровень)</TM_ModFactionOptions>
   <TM_ModFactionOptionsDesc>Выберите технологический уровень для фракций A RimWorld of Magic (полезно для средневековых прохождений и World Tech Level).</TM_ModFactionOptionsDesc>
-  <TM_ModFactionTechInfo>Переопределяет технологический уровень фракций A RimWorld of Magic. Изменения применяются сразу для генерации мира и модов на тех. уровень.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechInfo>Переопределяет технологический уровень фракций A RimWorld of Magic. При понижении ниже Индустриального автоматически заменяет огнестрел, бронежилеты, шлемы, класс Снайпера (на Следопыта с луком/арбалетом), товары торговцев и трофеи рейдов на снаряжение Средневековья или Неолита.</TM_ModFactionTechInfo>
   <TM_ModFactionTechDefault>По умолчанию ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAutoBadge>Авто ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>Авто-адаптация фракций и снаряжения под лимит мира (&lt; Индустриального)</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>Если включено, при ограничении технологий мира ниже Индустриального (например, через мод World Tech Level) фракции RWoM автоматически понижают техуровень и переодеваются в средневековое/племенное снаряжение (луки/арбалеты, латы/плащи, Следопыты вместо Снайперов), продолжая спавниться на карте мира.</TM_ModFactionTechAutoWorldDesc>
   <TM_ModFactionTechAllMedieval>Все видимые — Средневековье</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>Все видимые — Неолит</TM_ModFactionTechAllNeolithic>
   <TM_ModFactionTechHidden>Скрытая</TM_ModFactionTechHidden>
 
   <TM_FactionOptionsWeightsSubtitle>Настройте общую частоту магов и бойцов для каждой фракции или нажмите «Классы...», чтобы задать веса появления отдельных классов внутри фракции.</TM_FactionOptionsWeightsSubtitle>

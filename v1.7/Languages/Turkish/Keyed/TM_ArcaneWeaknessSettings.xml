@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Günlük mana aşırı kullanımından kaynaklanan Arkana Zayıflığını etkinleştir</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>Etkinleştirildiğinde büyücüler, Arkana Zayıflığı biriktirmeye başlamadan önce hareketli 24 saatlik bir süre içinde günlük mana eşiğine kadar güvenle harcama yapabilir. İşareti kaldırmak Arkana Zayıflığı birikimini devre dışı bırakır ve standart büyücülerdeki mevcut Arkana Zayıflığını temizler.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Arkana Zayıflığından önce günlük güvenli mana harcaması:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Bir büyücünün bir oyun günü (hareketli 24 saat) boyunca herhangi bir Arkana Zayıflığına uğramadan harcayabileceği mana miktarı. Varsayılan: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Günlük mana harcaması: {0} / {1} (Arkana Zayıflığı eşiği)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Otomatik büyü yapmada günlük Arkana Zayıflığı mana sınırına uy</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Otomatik büyü yapmanın (Işınlanma, Mentor Büyüsü, Büyü Onarımı veya eklenti eğitim büyüleri gibi) bir büyücüyü günlük güvenli mana sınırının ötesine taşıyıp Arkana Zayıflığına sokmasını önler. Silahlı savaş sırasında otomatik büyü, ayrılmış tamponu güvenli sınıra kadar harcamaya devam edebilir; elle yapılan büyüler ise sınırsızdır.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Otomatik büyü günlük güvenli mana rezervi (savaş / elle kullanım için ayrılan):</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Seferber edilmemişken rezervde tutulan günlük güvenli mana miktarı. Hareketli günlük mana harcaması bu rezerve girdiğinde rutin otomatik büyüler duraklar ve güvenli mana acil durumlar ile seferber savaş için korunur. Seferber edilmemiş otomatik büyünün güvenli günlük sınırın %100'üne kadar kullanmasına izin vermek için 0 olarak ayarla. Varsayılan: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Seferber dışı otomatik büyü günlük sınırı: {0} / {1} ({2} ayrılmış)</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

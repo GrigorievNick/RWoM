@@ -1580,4 +1580,6 @@
   <showUndeadPawnChangeDesc>开启后，亡灵角色将呈现不同程度的腐烂枯骨外观；若关闭，亡灵角色将保持生前的外观</showUndeadPawnChangeDesc>
   <supportTraitChance>辅助特性出现频率</supportTraitChance>
   <unrestrictedBloodTypesForBloodMagic>鲜血魔法不限制血液种类</unrestrictedBloodTypesForBloodMagic>
+  <TM_PhaseStrike_StrikeRadius>斩击范围半径：{0}</TM_PhaseStrike_StrikeRadius>
+  <TM_Elixir_ScarHealingTip>正在修复永久伤疤：{0} 处（剩余严重度：{1}）</TM_Elixir_ScarHealingTip>
 </LanguageData>

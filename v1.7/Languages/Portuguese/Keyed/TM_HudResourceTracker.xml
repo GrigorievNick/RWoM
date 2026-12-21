@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>Recursos no ecrã</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>Fixar no HUD</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>No HUD ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>Fixa a mana e os recursos de classe de {0} numa barra arrastável no ecrã.</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>Remover {0} do monitor de recursos no ecrã.</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>Arraste para mover no ecrã. Clique direito para opções.</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>Clique para selecionar {0}. Duplo clique para centrar a câmara.</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>Seguir recursos de {0} no HUD</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>Remover {0} do HUD</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>Repor posição do monitor HUD</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>Remover todos os colonos fixados</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>Éter</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>Sustento de morto-vivo pelo Éter ambiental: {0}% (reserva do necromante: {1}%)</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

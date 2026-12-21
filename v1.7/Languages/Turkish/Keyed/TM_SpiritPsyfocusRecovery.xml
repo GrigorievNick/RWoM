@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritPsyfocusRecovery>Psişik beslenme</TM_SpiritPsyfocusRecovery>
+  <TM_SpiritPsyfocusRecoveryDesc>En yüksek Ruh enerjisinin %25'ini geri kazanmak için ruhun Psi-odağından 30 yüzde puanı harca. Bu eylemin dolması altı saat sürer.</TM_SpiritPsyfocusRecoveryDesc>
+  <TM_SpiritPsyfocusRecoveryDepleted>Ruh, Psi-odağından güç çekemeyecek kadar tükenmiş.</TM_SpiritPsyfocusRecoveryDepleted>
+  <TM_SpiritPsyfocusRecoveryCooldown>{0} sonra kullanılabilir.</TM_SpiritPsyfocusRecoveryCooldown>
+  <TM_SpiritPsyfocusRecoveryFull>Ruh enerjisi zaten dolu.</TM_SpiritPsyfocusRecoveryFull>
+  <TM_SpiritPsyfocusRecoveryLowFocus>Ruhun en az %30 Psi-odağa ihtiyacı var.</TM_SpiritPsyfocusRecoveryLowFocus>
+</LanguageData>

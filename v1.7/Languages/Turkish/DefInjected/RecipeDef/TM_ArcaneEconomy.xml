@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>tamamlanmamış büyü kitabını ciltle (arkana kumaş)</TM_Make_UnfinishedAdvArcane_ArcaneTextile.label>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>Tamamlanmamış bir büyü kitabını şeytankumaşı yerine mana kumaşı, iblis derisi, hiperkumaş veya sentetik kumaşla ciltle.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.description>
+  <TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>Büyü kitabını ciltliyor.</TM_Make_UnfinishedAdvArcane_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.label>tamamlanmamış ustalık kitabını ciltle (arkana kumaş)</TM_Make_UnfinishedMasterTome_ArcaneTextile.label>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.description>Tamamlanmamış bir ustalık kitabını şeytankumaşı yerine mana kumaşı, iblis derisi, hiperkumaş veya sentetik kumaşla ciltle.</TM_Make_UnfinishedMasterTome_ArcaneTextile.description>
+  <TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>Ustalık kitabını ciltliyor.</TM_Make_UnfinishedMasterTome_ArcaneTextile.jobString>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.label>tamamlanmamış savaş risalesini ciltle (arkana kumaş)</TM_Make_UnfinishedMartial_ArcaneTextile.label>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.description>Tamamlanmamış bir savaş el kitabını şeytankumaşı yerine mana kumaşı, iblis derisi, hiperkumaş veya sentetik kumaşla ciltle.</TM_Make_UnfinishedMartial_ArcaneTextile.description>
+  <TM_Make_UnfinishedMartial_ArcaneTextile.jobString>Savaş risalesini ciltliyor.</TM_Make_UnfinishedMartial_ArcaneTextile.jobString>
+  <TM_BrewManaPotion_ArcaneStove.label>ocakta mana iksiri demle</TM_BrewManaPotion_ArcaneStove.label>
+  <TM_BrewManaPotion_ArcaneStove.description>Arkana ocağının ayarlı ley alevinde bir mana iksiri kaynat.</TM_BrewManaPotion_ArcaneStove.description>
+  <TM_BrewManaPotion_ArcaneStove.jobString>Mana iksiri demliyor.</TM_BrewManaPotion_ArcaneStove.jobString>
+  <TM_Brew_StaminaTonic.label>zindelik toniği demle</TM_Brew_StaminaTonic.label>
+  <TM_Brew_StaminaTonic.description>Pomana püresini veya şifalı otları Majisit ile savaşçı dayanıklılık toniğine damıt.</TM_Brew_StaminaTonic.description>
+  <TM_Brew_StaminaTonic.jobString>Zindelik toniği demliyor.</TM_Brew_StaminaTonic.jobString>
+  <TM_Brew_ChiElixir.label>Çi meridyen iksiri demle</TM_Brew_ChiElixir.label>
+  <TM_Brew_ChiElixir.description>Otları ve öğütülmüş Majisiti savaşçı Çi yenileme iksirine demle.</TM_Brew_ChiElixir.description>
+  <TM_Brew_ChiElixir.jobString>Çi iksiri demliyor.</TM_Brew_ChiElixir.jobString>
+  <TM_Brew_PsiDraught.label>psi odaklanma özütü demle</TM_Brew_PsiDraught.label>
+  <TM_Brew_PsiDraught.description>Psiyonik enerjiyi ve psi odağını yenilemek için nöro-arkana özüt sentezle.</TM_Brew_PsiDraught.description>
+  <TM_Brew_PsiDraught.jobString>Psi odaklanma özütü demliyor.</TM_Brew_PsiDraught.jobString>
+  <TM_Brew_BloodVessel.label>kızıl kan şişesi damıt</TM_Brew_BloodVessel.label>
+  <TM_Brew_BloodVessel.description>Yaşam özünü ve Majisiti simyasal olarak Kızıl kan şişesinde yoğunlaştır.</TM_Brew_BloodVessel.description>
+  <TM_Brew_BloodVessel.jobString>Kan şişesi damıtıyor.</TM_Brew_BloodVessel.jobString>
+  <TM_Cook_MealPomanaLavish.label>sırlı pomana şöleni pişir</TM_Cook_MealPomanaLavish.label>
+  <TM_Cook_MealPomanaLavish.description>Acı pomana püresini ve çiğ malzemeleri +%12 mana ve dayanıklılık yenileyen seçkin bir arkana şölenine dönüştür.</TM_Cook_MealPomanaLavish.description>
+  <TM_Cook_MealPomanaLavish.jobString>Pomana şöleni pişiriyor.</TM_Cook_MealPomanaLavish.jobString>
+  <TM_Make_ChemfuelFromPomanaMash.label>pomana püresini kimyasal yakıta dönüştür</TM_Make_ChemfuelFromPomanaMash.label>
+  <TM_Make_ChemfuelFromPomanaMash.description>Fazla pomana püresini biyoyakıt tesisinde kimyasal yakıta damıt.</TM_Make_ChemfuelFromPomanaMash.description>
+  <TM_Make_ChemfuelFromPomanaMash.jobString>Pomana püresini kimyasal yakıta damıtıyor.</TM_Make_ChemfuelFromPomanaMash.jobString>
+</LanguageData>

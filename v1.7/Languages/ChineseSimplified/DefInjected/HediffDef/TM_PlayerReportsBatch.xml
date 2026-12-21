@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>抹消烙印</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>猎巫人的斩断之印。烙印消退前，此角色无法施放魔法。</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>已斩断</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>驱邪护佑</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>猎巫人的祷文护佑此角色免受敌对魔法侵害。</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>操练号令</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>正在执行操练官的战斗号令：移动与攻击更快，更能抵抗疼痛休克。</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>钢铁纪律</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>操练官磨砺了此角色的意志：疼痛更少、心志更稳、工作更勤。</TM_IronDisciplineHD.description>
+</LanguageData>

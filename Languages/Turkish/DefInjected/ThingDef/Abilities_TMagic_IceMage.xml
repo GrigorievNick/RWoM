@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Buff_Soothe.label>Yatıştırıcı Esinti</Buff_Soothe.label>
+  <Laser_FrostRay.label>Buz ışını</Laser_FrostRay.label>
+  <Projectile_Snowball.label>kar topu</Projectile_Snowball.label>
+  <Projectile_Icebolt.label>buz oku</Projectile_Icebolt.label>
+  <Projectile_Rainmaker.label>Yağmur yağdırıcı</Projectile_Rainmaker.label>
+  <Projectile_Blizzard.label>Tipi</Projectile_Blizzard.label>
+</LanguageData>

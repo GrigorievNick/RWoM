@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RangerBreakthrough.label>Yarma Avı</TM_RangerBreakthrough.label>
+  <TM_RangerBreakthrough.description>Bağlı hayvanınız 12 hücre içindeyken yay menzilindeki (en fazla 30 hücre) bir düşmanı ve yakınındaki en fazla iki düşmanı işaretler. 5 saniye nişan alır ve 20 saniye boyunca yay hasarının %70’iyle 6 ok atar. Hayvan, her biri en fazla 25 hasar emecek şekilde iki düşman silah darbesini karşılar. Yaylım sırasında hareket hızı %20 düşer. Temel bedel: %60 dayanıklılık, bekleme süresi: iki gün. Hazırlığın kesilmesi %6 dayanıklılık harcar.</TM_RangerBreakthrough.description>
+</LanguageData>

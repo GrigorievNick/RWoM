@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritExhaustion.label>Ruh Tükenmesi</TM_SpiritExhaustion.label>
+  <TM_SpiritExhaustion.description>Bir ruh hedefin enerjisini çekti. Bir gün boyunca hareket kabiliyeti ve bilinç azalır. İyileşmeden önce yeniden tükenmek komaya yol açar.</TM_SpiritExhaustion.description>
+  <TM_SpiritExhaustionComa.label>Ruh Tükenmesi</TM_SpiritExhaustionComa.label>
+  <TM_SpiritExhaustionComa.description>Bir ruh, hedef iyileşmeye fırsat bulamadan enerjisini yeniden çekti. Hedef 30 günlüğüne komaya girdi.</TM_SpiritExhaustionComa.description>
+</LanguageData>

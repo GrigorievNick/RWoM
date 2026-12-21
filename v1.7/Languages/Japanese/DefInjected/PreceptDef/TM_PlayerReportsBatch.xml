@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>魔女狩人</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>野放しの魔術を狩ると誓った者。魔女狩人は魔法断絶の儀式を執り行い、術者に烙印を刻んでマナから断ち切り、味方を敵対的な魔法から守る。</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>教練官</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>武の信条の守り手。教練官は力の授与の儀式を執り行い、味方を素早く粘り強い戦闘集団へと鍛え上げ、鉄の規律で個々の戦士を強くする。</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>戦士を蔑む</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>剣に生きる者は粗暴で、文明的な暮らしへの脅威だ。入植地にいる訓練された殺し屋は、捨て去るべき暴力を思い出させる。</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>戦士を敬う</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>規律正しい戦士こそが我らを生かす。体を鍛え、武器を極める者は敬意に値する。</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>戦士を崇める</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>武の極みこそ至高の天職。戦士は貴族のように敬われ、鋼の道を歩まぬ者は見下される。</TM_Warriors_Venerated.description>
+</LanguageData>

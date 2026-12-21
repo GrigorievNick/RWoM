@@ -346,7 +346,7 @@ namespace TorannMagic
             {
                 bool isColonist = this.Pawn.IsColonist;
                 if ((ModOptions.Settings.Instance.AIFriendlyMarking && isColonist)
-                    || (ModOptions.Settings.Instance.AIMarking && !isColonist))
+                    || (ModOptions.Settings.Instance.AIFighterMarking && !isColonist))
                 {
                     DrawMark();
                 }
@@ -884,7 +884,7 @@ namespace TorannMagic
                 if (p != null && !p.Destroyed && p.needs != null)
                 {
                     var all = p.needs.AllNeeds;
-                    if (cachedStaminaNeedsCount == all.Count && (cachedStaminaNeed == null || cachedStaminaNeed.def != null))
+                    if (cachedStaminaNeedsCount == all.Count && (cachedStaminaNeed == null || (cachedStaminaNeed.def != null && all.Contains(cachedStaminaNeed))))
                         return cachedStaminaNeed;
                     cachedStaminaNeedsCount = all.Count;
                     cachedStaminaNeed = p.needs.TryGetNeed<Need_Stamina>();
@@ -3280,16 +3280,22 @@ namespace TorannMagic
                         {
                             if (current.abilityDef != null && (current.learned || (current.abilityDef == this.mimicAbility || this.Pawn.story.traits.HasTrait(TorannMagicDefOf.TM_Apothecary))))
                             {
-                                Pawn injuredPawn = TM_Calc.FindNearbyInjuredPawn(this.Pawn, 12, 2, false);
-                                if (current.abilityDef == TorannMagicDefOf.TM_Elixir && injuredPawn != null && injuredPawn.health != null && injuredPawn.health.hediffSet != null && !injuredPawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_HerbalElixirHD))
+                                if (current.abilityDef == TorannMagicDefOf.TM_Elixir)
                                 {
                                     MightPower mightPower = legacyPowers.FirstOrDefault<MightPower>((MightPower x) => x.abilityDef == TorannMagicDefOf.TM_Elixir);
                                     if (mightPower != null && mightPower.autocast && !this.Pawn.CurJob.playerForced)
                                     {
                                         ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == TorannMagicDefOf.TM_Elixir);
-                                        AutoCast.CombatAbility_OnTarget.TryExecute(this, TorannMagicDefOf.TM_Elixir, ability, current, injuredPawn, 0, out castSuccess);
-                                        //AutoCast.HealSelf.Evaluate(this, TorannMagicDefOf.TM_FirstAid, ability, mightPower, out castSuccess);
-                                        if (castSuccess) goto AutoCastExit;
+                                        if (ability != null && ability.CanCastPowerCheck(AbilityContext.AI, out _))
+                                        {
+                                            int elixirVer = this.MightData.GetSkill_Versatility(TorannMagicDefOf.TM_Elixir)?.level ?? 0;
+                                            Pawn injuredPawn = TM_Calc.FindNearbyElixirPatient(this.Pawn, 12, elixirVer);
+                                            if (injuredPawn != null)
+                                            {
+                                                AutoCast.CombatAbility_OnTarget.TryExecute(this, TorannMagicDefOf.TM_Elixir, ability, current, injuredPawn, 0, out castSuccess);
+                                                if (castSuccess) goto AutoCastExit;
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -4112,28 +4118,37 @@ namespace TorannMagic
                 }
 
                 
+                Pawn bladePassiveOwner = this.Pawn;
+                bool hasBetaBlade = ClassProgression.BladeCareer.ActivePath(this.Pawn, out var activeBladeOwner) != null;
+                if (hasBetaBlade && activeBladeOwner != null) bladePassiveOwner = activeBladeOwner;
                 if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Bladedancer)
-                        || ClassProgression.BladeCareer.ActivePath(this.Pawn, out _) != null
+                        || hasBetaBlade
                         || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_BladeArt)
                         || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BladeArt)))
                     && !this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BladeArtHD))
                 {
-                    MightPowerSkill bladeart_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
+                    MightPowerSkill bladeart_pwr = (bladePassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
 
                     //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, -5f);
-                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeart_pwr.level);
+                    HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + (bladeart_pwr?.level ?? 0));
                     if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIHardMode)
                     {
                         HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, 4);
                     }
                 }
-                if ((this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger) || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BowTraining))))
+                Pawn rangerPassiveOwner = this.Pawn;
+                bool hasBetaRanger = ClassProgression.RangerCareer.ActivePath(this.Pawn, out var activeRangerOwner) != null;
+                if (hasBetaRanger && activeRangerOwner != null) rangerPassiveOwner = activeRangerOwner;
+                if (this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger)
+                    || hasBetaRanger
+                    || ClassProgression.PortableClassPassives.Has(this.Pawn, TorannMagicDefOf.TM_BowTraining)
+                    || (this.customClass != null && this.customClass.classFighterAbilities.Contains(TorannMagicDefOf.TM_BowTraining)))
                 {                    
-                    MightPowerSkill bowtraining_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
+                    MightPowerSkill bowtraining_pwr = (rangerPassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
                     if (!this.Pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_BowTrainingHD))
                     {
                         //HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, -5f);
-                        HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowtraining_pwr.level);
+                        HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + (bowtraining_pwr?.level ?? 0));
                         if (!this.Pawn.IsColonist && ModOptions.Settings.Instance.AIHardMode)
                         {
                             HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, 4);
@@ -4149,11 +4164,12 @@ namespace TorannMagic
 
                         if (rec.def == TorannMagicDefOf.TM_BladeArtHD && this.Pawn.IsColonist)
                         {
-                            MightPowerSkill bladeart_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
-                            if (rec.Severity < (float)(.5f + bladeart_pwr.level) || rec.Severity > (float)(.6f + bladeart_pwr.level))
+                            MightPowerSkill bladeart_pwr = (bladePassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BladeArt.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BladeArt_pwr");
+                            int bladeLvl = bladeart_pwr?.level ?? 0;
+                            if (rec.Severity < (float)(.5f + bladeLvl) || rec.Severity > (float)(.6f + bladeLvl))
                             {
                                 HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, -5f);
-                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeart_pwr.level);
+                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BladeArtHD, (.5f) + bladeLvl);
                                 FleckMaker.ThrowDustPuff(this.Pawn.Position.ToVector3Shifted(), this.Pawn.Map, .6f);
                                 FleckMaker.ThrowHeatGlow(this.Pawn.Position, this.Pawn.Map, 1.6f);
                             }
@@ -4161,11 +4177,12 @@ namespace TorannMagic
 
                         if (rec.def == TorannMagicDefOf.TM_BowTrainingHD && this.Pawn.IsColonist)
                         {
-                            MightPowerSkill bowtraining_pwr = this.Pawn.GetCompAbilityUserMight().MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
-                            if (rec.Severity < (float)(.5f + bowtraining_pwr.level) || rec.Severity > (float)(.6f + bowtraining_pwr.level))
+                            MightPowerSkill bowtraining_pwr = (rangerPassiveOwner.GetCompAbilityUserMight() ?? this).MightData.MightPowerSkill_BowTraining.FirstOrDefault((MightPowerSkill x) => x.label == "TM_BowTraining_pwr");
+                            int bowLvl = bowtraining_pwr?.level ?? 0;
+                            if (rec.Severity < (float)(.5f + bowLvl) || rec.Severity > (float)(.6f + bowLvl))
                             {
                                 HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, -5f);
-                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowtraining_pwr.level);
+                                HealthUtility.AdjustSeverity(this.Pawn, TorannMagicDefOf.TM_BowTrainingHD, (.5f) + bowLvl);
                                 FleckMaker.ThrowDustPuff(this.Pawn.Position.ToVector3Shifted(), this.Pawn.Map, .6f);
                                 FleckMaker.ThrowHeatGlow(this.Pawn.Position, this.Pawn.Map, 1.6f);
                             }
@@ -4688,7 +4705,7 @@ namespace TorannMagic
             {
                 this.Stamina.CurLevel = this.maxSP;
             }
-            this.spRegenRate = 1f + _spRegenRate;
+            this.spRegenRate = Mathf.Max(0f, 1f + _spRegenRate);
             this.coolDown = Mathf.Clamp(1f + _coolDown, .25f, 10f);
             this.xpGain = Mathf.Clamp(1f + _xpGain, 0.01f, 5f);
             this.spCost = Mathf.Clamp(1f + _spCost, 0.1f, 5f);
@@ -4869,450 +4886,101 @@ namespace TorannMagic
 
                     LoadCustomClassAbilities(this.customClass);                    
                 }
-                else
+                else if (abilityUser.GetComp<ClassProgression.CompClassProgression>()?.State == null)
                 {
-                    bool flag40 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.Gladiator);
-                    if (flag40)
+                    // Legacy/Classic pawns only: Beta pawns retain original traits for rollback
+                    // compatibility and restore strictly via TM_ClassState / career handlers.
+                    void RestoreIfLearned(List<MightPower> pool, AbilityUser.AbilityDef def, bool forceIfFlag = false)
                     {
-                        bool flag14 = !this.MightData.MightPowersG.NullOrEmpty<MightPower>();
-                        if (flag14)
+                        if (def == null || pool.NullOrEmpty()) return;
+                        MightPower mp = pool.FirstOrDefault(p => p != null && p.TMabilityDefs != null && p.TMabilityDefs.Contains(def));
+                        if (mp != null && (mp.learned || forceIfFlag) && mp.abilityDef != null)
                         {
-                            foreach (MightPower current3 in this.MightData.MightPowersG)
-                            {
-                                bool flag15 = current3.abilityDef != null;
-                                if (flag15)
-                                {
-                                    if ((current3.abilityDef == TorannMagicDefOf.TM_Sprint || current3.abilityDef == TorannMagicDefOf.TM_Sprint_I || current3.abilityDef == TorannMagicDefOf.TM_Sprint_II || current3.abilityDef == TorannMagicDefOf.TM_Sprint_III))
-                                    {
-                                        if (current3.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Sprint);
-                                        }
-                                        else if (current3.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Sprint_I);
-                                        }
-                                        else if (current3.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Sprint_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Sprint_III);
-                                        }
-                                    }
-                                    if ((current3.abilityDef == TorannMagicDefOf.TM_Grapple || current3.abilityDef == TorannMagicDefOf.TM_Grapple_I || current3.abilityDef == TorannMagicDefOf.TM_Grapple_II || current3.abilityDef == TorannMagicDefOf.TM_Grapple_III))
-                                    {
-                                        if (current3.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Grapple);
-                                        }
-                                        else if (current3.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Grapple_I);
-                                        }
-                                        else if (current3.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Grapple_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Grapple_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag40)
-                    {
-                        // Log.Message("Loading Gladiator Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_Fortitude);
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_Cleave);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Whirlwind);
-                    }
-                    bool flag41 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Sniper);
-                    if (flag41)
-                    {
-                        bool flag17 = !this.MightData.MightPowersS.NullOrEmpty<MightPower>();
-                        if (flag17)
-                        {
-                            foreach (MightPower current4 in this.MightData.MightPowersS)
-                            {
-                                bool flag18 = current4.abilityDef != null;
-                                if (flag18)
-                                {
-                                    if ((current4.abilityDef == TorannMagicDefOf.TM_DisablingShot || current4.abilityDef == TorannMagicDefOf.TM_DisablingShot_I || current4.abilityDef == TorannMagicDefOf.TM_DisablingShot_II || current4.abilityDef == TorannMagicDefOf.TM_DisablingShot_III))
-                                    {
-                                        if (current4.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_DisablingShot);
-                                        }
-                                        else if (current4.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_DisablingShot_I);
-                                        }
-                                        else if (current4.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_DisablingShot_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_DisablingShot_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag41)
-                    {
-                        //Log.Message("Loading Sniper Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_SniperFocus);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Headshot);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_AntiArmor);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_ShadowSlayer);
-                    }
-                    bool flag42 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.Bladedancer);
-                    if (flag42)
-                    {
-                        bool flag19 = !this.MightData.MightPowersB.NullOrEmpty<MightPower>();
-                        if (flag19)
-                        {
-                            foreach (MightPower current5 in this.MightData.MightPowersB)
-                            {
-                                bool flag20 = current5.abilityDef != null;
-                                if (flag20)
-                                {
-                                    if ((current5.abilityDef == TorannMagicDefOf.TM_PhaseStrike || current5.abilityDef == TorannMagicDefOf.TM_PhaseStrike_I || current5.abilityDef == TorannMagicDefOf.TM_PhaseStrike_II || current5.abilityDef == TorannMagicDefOf.TM_PhaseStrike_III))
-                                    {
-                                        if (current5.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PhaseStrike);
-                                        }
-                                        else if (current5.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PhaseStrike_I);
-                                        }
-                                        else if (current5.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PhaseStrike_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PhaseStrike_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag42)
-                    {
-                        //Log.Message("Loading Bladedancer Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_BladeFocus);
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_BladeArt);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_SeismicSlash);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_BladeSpin);
-                    }
-                    bool flag43 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.Ranger);
-                    if (flag43)
-                    {
-                        bool flag21 = !this.MightData.MightPowersR.NullOrEmpty<MightPower>();
-                        if (flag21)
-                        {
-                            foreach (MightPower current6 in this.MightData.MightPowersR)
-                            {
-                                bool flag22 = current6.abilityDef != null;
-                                if (flag22)
-                                {
-                                    if ((current6.abilityDef == TorannMagicDefOf.TM_ArrowStorm || current6.abilityDef == TorannMagicDefOf.TM_ArrowStorm_I || current6.abilityDef == TorannMagicDefOf.TM_ArrowStorm_II || current6.abilityDef == TorannMagicDefOf.TM_ArrowStorm_III))
-                                    {
-                                        if (current6.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_ArrowStorm);
-                                        }
-                                        else if (current6.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_ArrowStorm_I);
-                                        }
-                                        else if (current6.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_ArrowStorm_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_ArrowStorm_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag43)
-                    {
-                        //Log.Message("Loading Ranger Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_RangerTraining);
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_BowTraining);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_PoisonTrap);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_AnimalFriend);
-                    }
-
-                    bool flag44 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.Faceless);
-                    if (flag44)
-                    {
-                        bool flag21 = !this.MightData.MightPowersF.NullOrEmpty<MightPower>();
-                        if (flag21)
-                        {
-                            foreach (MightPower current7 in this.MightData.MightPowersF)
-                            {
-                                bool flag22 = current7.abilityDef != null;
-                                if (flag22)
-                                {
-                                    if ((current7.abilityDef == TorannMagicDefOf.TM_Transpose || current7.abilityDef == TorannMagicDefOf.TM_Transpose_I || current7.abilityDef == TorannMagicDefOf.TM_Transpose_II || current7.abilityDef == TorannMagicDefOf.TM_Transpose_III))
-                                    {
-                                        if (current7.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Transpose);
-                                        }
-                                        else if (current7.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Transpose_I);
-                                        }
-                                        else if (current7.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Transpose_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Transpose_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag44)
-                    {
-                        //Log.Message("Loading Faceless Abilities");
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Disguise);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Mimic);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Reversal);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Possess);
-                    }
-
-                    bool flag45 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Psionic);
-                    if (flag45)
-                    {
-                        bool flag21 = !this.MightData.MightPowersP.NullOrEmpty<MightPower>();
-                        if (flag21)
-                        {
-                            foreach (MightPower current8 in this.MightData.MightPowersP)
-                            {
-                                bool flag22 = current8.abilityDef != null;
-                                if (flag22)
-                                {
-                                    if ((current8.abilityDef == TorannMagicDefOf.TM_PsionicBlast || current8.abilityDef == TorannMagicDefOf.TM_PsionicBlast_I || current8.abilityDef == TorannMagicDefOf.TM_PsionicBlast_II || current8.abilityDef == TorannMagicDefOf.TM_PsionicBlast_III))
-                                    {
-                                        if (current8.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBlast);
-                                        }
-                                        else if (current8.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBlast_I);
-                                        }
-                                        else if (current8.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBlast_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBlast_III);
-                                        }
-                                    }
-                                    if ((current8.abilityDef == TorannMagicDefOf.TM_PsionicBarrier || current8.abilityDef == TorannMagicDefOf.TM_PsionicBarrier_Projected))
-                                    {
-                                        if (current8.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBarrier);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_PsionicBarrier_Projected);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag45)
-                    {
-                        //Log.Message("Loading Psionic Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_PsionicBarrier);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_PsionicDash);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_PsionicStorm);
-                    }
-
-                    bool flag46 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.DeathKnight);
-                    if (flag46)
-                    {
-                        bool flag21 = !this.MightData.MightPowersDK.NullOrEmpty<MightPower>();
-                        if (flag21)
-                        {
-                            foreach (MightPower current9 in this.MightData.MightPowersDK)
-                            {
-                                bool flag22 = current9.abilityDef != null;
-                                if (flag22)
-                                {
-                                    if ((current9.abilityDef == TorannMagicDefOf.TM_Spite || current9.abilityDef == TorannMagicDefOf.TM_Spite_I || current9.abilityDef == TorannMagicDefOf.TM_Spite_II || current9.abilityDef == TorannMagicDefOf.TM_Spite_III))
-                                    {
-                                        if (current9.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Spite);
-                                        }
-                                        else if (current9.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Spite_I);
-                                        }
-                                        else if (current9.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Spite_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_Spite_III);
-                                        }
-                                    }
-                                    if ((current9.abilityDef == TorannMagicDefOf.TM_GraveBlade || current9.abilityDef == TorannMagicDefOf.TM_GraveBlade_I || current9.abilityDef == TorannMagicDefOf.TM_GraveBlade_II || current9.abilityDef == TorannMagicDefOf.TM_GraveBlade_III))
-                                    {
-                                        if (current9.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_GraveBlade);
-                                        }
-                                        else if (current9.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_GraveBlade_I);
-                                        }
-                                        else if (current9.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_GraveBlade_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_GraveBlade_III);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (flag46)
-                    {
-                        //Log.Message("Loading Death Knight Abilities");
-                        this.AddPawnAbility(TorannMagicDefOf.TM_WaveOfFear);
-                    }
-
-                    bool flag47 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Monk);
-                    if (flag47)
-                    {
-                        //Log.Message("Loading Monk Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_Chi);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_ChiBurst);
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_MindOverBody);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_Meditate);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_TigerStrike);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_DragonStrike);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_ThunderStrike);
-                    }
-
-                    bool flag48 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Commander);
-                    if (flag48)
-                    {
-                        // Log.Message("Loading Commander Abilities");
-                        this.AddPawnAbility(TorannMagicDefOf.TM_ProvisionerAura);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_TaskMasterAura);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_CommanderAura);
-                    }
-                    if (flag48)
-                    {
-                        bool flag14 = !this.MightData.MightPowersC.NullOrEmpty<MightPower>();
-                        if (flag14)
-                        {
-                            foreach (MightPower current10 in this.MightData.MightPowersC)
-                            {
-                                bool flag15 = current10.abilityDef != null;
-                                if (flag15)
-                                {
-                                    if ((current10.abilityDef == TorannMagicDefOf.TM_StayAlert || current10.abilityDef == TorannMagicDefOf.TM_StayAlert_I || current10.abilityDef == TorannMagicDefOf.TM_StayAlert_II || current10.abilityDef == TorannMagicDefOf.TM_StayAlert_III))
-                                    {
-                                        if (current10.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_StayAlert);
-                                        }
-                                        else if (current10.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_StayAlert_I);
-                                        }
-                                        else if (current10.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_StayAlert_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_StayAlert_III);
-                                        }
-                                    }
-                                    if ((current10.abilityDef == TorannMagicDefOf.TM_MoveOut || current10.abilityDef == TorannMagicDefOf.TM_MoveOut_I || current10.abilityDef == TorannMagicDefOf.TM_MoveOut_II || current10.abilityDef == TorannMagicDefOf.TM_MoveOut_III))
-                                    {
-                                        if (current10.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_MoveOut);
-                                        }
-                                        else if (current10.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_MoveOut_I);
-                                        }
-                                        else if (current10.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_MoveOut_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_MoveOut_III);
-                                        }
-                                    }
-                                    if ((current10.abilityDef == TorannMagicDefOf.TM_HoldTheLine || current10.abilityDef == TorannMagicDefOf.TM_HoldTheLine_I || current10.abilityDef == TorannMagicDefOf.TM_HoldTheLine_II || current10.abilityDef == TorannMagicDefOf.TM_HoldTheLine_III))
-                                    {
-                                        if (current10.level == 0)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_HoldTheLine);
-                                        }
-                                        else if (current10.level == 1)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_HoldTheLine_I);
-                                        }
-                                        else if (current10.level == 2)
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_HoldTheLine_II);
-                                        }
-                                        else
-                                        {
-                                            base.AddPawnAbility(TorannMagicDefOf.TM_HoldTheLine_III);
-                                        }
-                                    }
-                                }
-                            }
+                            base.AddPawnAbility(mp.abilityDef);
                         }
                     }
 
-                    bool flag49 = abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier);
-                    if (flag49)
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.Gladiator))
                     {
-                        //Log.Message("Loading Super Soldier Abilities");
-                        //this.AddPawnAbility(TorannMagicDefOf.TM_CQC);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_FirstAid);
-                        this.AddPawnAbility(TorannMagicDefOf.TM_60mmMortar);                        
+                        var pool = this.MightData.MightPowersG;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Sprint, this.skill_Sprint);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Grapple);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Whirlwind);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Sniper))
+                    {
+                        var pool = this.MightData.MightPowersS;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_DisablingShot);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Headshot);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_AntiArmor);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_ShadowSlayer);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.Bladedancer))
+                    {
+                        var pool = this.MightData.MightPowersB;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PhaseStrike);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_SeismicSlash);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_BladeSpin);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.Ranger))
+                    {
+                        var pool = this.MightData.MightPowersR;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_ArrowStorm);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PoisonTrap);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_AnimalFriend);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.Faceless))
+                    {
+                        var pool = this.MightData.MightPowersF;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Transpose);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Disguise);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Mimic);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Reversal);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Possess);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Psionic))
+                    {
+                        var pool = this.MightData.MightPowersP;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PsionicBlast);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PsionicBarrier);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PsionicDash);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_PsionicStorm);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.DeathKnight))
+                    {
+                        var pool = this.MightData.MightPowersDK;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Spite);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_GraveBlade);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_WaveOfFear);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Monk))
+                    {
+                        var pool = this.MightData.MightPowersM;
+                        MightPower chiPower = pool?.FirstOrDefault(p => p != null && p.TMabilityDefs != null && p.TMabilityDefs.Contains(TorannMagicDefOf.TM_Chi));
+                        if (chiPower != null && chiPower.learned && TorannMagicDefOf.TM_ChiBurst != null)
+                        {
+                            this.AddPawnAbility(TorannMagicDefOf.TM_ChiBurst);
+                        }
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_Meditate);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_TigerStrike);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_DragonStrike);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_ThunderStrike);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_Commander))
+                    {
+                        var pool = this.MightData.MightPowersC;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_ProvisionerAura);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_TaskMasterAura);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_CommanderAura);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_StayAlert);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_MoveOut);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_HoldTheLine);
+                    }
+                    if (abilityUser.story.traits.HasTrait(TorannMagicDefOf.TM_SuperSoldier))
+                    {
+                        var pool = this.MightData.MightPowersSS;
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_FirstAid);
+                        RestoreIfLearned(pool, TorannMagicDefOf.TM_60mmMortar);
                     }
                 }
                 try

@@ -2033,4 +2033,6 @@
   <classIconSizeDesc>入植者バーに表示されるクラスアイコンのサイズを変更します</classIconSizeDesc>
   <showAbilitiesOnMultiSelect>複数ポーン選択時もアビリティを表示する</showAbilitiesOnMultiSelect>
   <unrestrictedBloodTypesForBloodMagic>血魔術の血液型制限を解除する</unrestrictedBloodTypesForBloodMagic>
+  <TM_PhaseStrike_StrikeRadius>斬撃範囲半径: {0}</TM_PhaseStrike_StrikeRadius>
+  <TM_Elixir_ScarHealingTip>永久傷跡を治癒中: {0}箇所（残り重症度: {1}）</TM_Elixir_ScarHealingTip>
 </LanguageData>

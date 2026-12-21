@@ -164,8 +164,13 @@ namespace TorannMagic
                     if (magicDef != TorannMagicDefOf.TM_TransferMana)
                     {
                         float price = MagicUser.ActualManaCost(magicDef);
-                        if (!Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting) price *= .5f;
-                        MagicUser.Mana.UseMagicPower(price);
+                        float unstarvedPrice = MagicUser.ActualManaCostWithoutAetherPocketSurcharge(magicDef);
+                        if (!Pawn.IsColonist && ModOptions.Settings.Instance.AIAggressiveCasting)
+                        {
+                            price *= .5f;
+                            unstarvedPrice *= .5f;
+                        }
+                        MagicUser.Mana.UseMagicPower(price, Mathf.Min(price, unstarvedPrice));
                     }
                                        
                     if (magicDef != TorannMagicDefOf.TM_TransferMana && magicDef.abilityHediff == null &&
@@ -247,21 +252,33 @@ namespace TorannMagic
                         body.mindState.inspirationHandler.EndInspiration(body.Inspiration);
                     }
                 }
+                bool isFacelessStamina = this.MagicUser?.Mana == null
+                    && this.Pawn?.story?.traits != null
+                    && TorannMagicDefOf.Faceless != null
+                    && this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Faceless);
                 string castResId = magicDef.bloodCost != 0 ? "TM_BloodHD"
                     : magicDef.requiredHediff != null ? magicDef.requiredHediff.defName
                     : magicDef.requiredNeed != null ? magicDef.requiredNeed.defName
+                    : isFacelessStamina ? "TM_Stamina"
                     : "TM_Mana";
                 float castResCost = magicDef.bloodCost != 0 ? (100f * this.ActualBloodCost)
                     : magicDef.requiredHediff != null ? ActualHediffCost(magicDef, this.MagicUser)
                     : magicDef.requiredNeed != null ? ActualNeedCost(magicDef, this.MagicUser)
+                    : isFacelessStamina ? magicDef.manaCost
                     : (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost);
                 LocalTargetInfo castTarget = CoreBridge.ResolveAbilityTarget(this, this.Pawn);
                 CoreBridge.NotifySpellCast(this.Pawn, this.magicDef, castTarget, castResId, castResCost);
+                TMCastHistory.Record(
+                    this.Pawn,
+                    this.magicDef,
+                    castTarget,
+                    castResId,
+                    castResCost,
+                    TMCastHistory.IsAbilityAutocastExecution(this),
+                    body);
                 if (body != null && body.Spawned && body.Map != null)
                 {
-                    float aetherRippleCost = magicDef != null && magicDef.manaCost > 0f
-                        ? (this.MagicUser != null ? this.MagicUser.ActualManaCost(magicDef) : magicDef.manaCost)
-                        : Mathf.Clamp(castResCost * 0.01f, 0.08f, 0.65f);
+                    float aetherRippleCost = ComputeSpellAetherRippleStrength(this.Pawn, this.MagicUser, this.magicDef, castResCost);
                     AetherFlow.MapComponent_AetherFlow.For(body.Map)?.RecordSpellCastRipple(
                         body, castTarget.IsValid ? castTarget.Cell : body.Position, aetherRippleCost, this.magicDef);
                     AetherFlow.AetherTacticalCombatUtility.NotifyMageSpellCastInPocket(body, this.magicDef);
@@ -298,6 +315,27 @@ namespace TorannMagic
                 }
             }                       
             ClassProgression.ChaosDiscipline.RecordUse(this);
+        }
+
+        public static float ComputeSpellAetherRippleStrength(
+            Pawn caster,
+            CompAbilityUserMagic magicUser,
+            TMAbilityDef magicDef,
+            float fallbackResourceCost = 0f)
+        {
+            float baseStrength = magicDef != null && magicDef.manaCost > 0f
+                ? Mathf.Max(magicDef.manaCost, magicUser != null ? magicUser.ActualManaCost(magicDef) : magicDef.manaCost)
+                : Mathf.Clamp(fallbackResourceCost * 0.01f, 0.08f, 0.65f);
+
+            if (caster != null
+                && ClassProgression.ClassIdentity.TryGetState(caster, out var progState)
+                && progState != null
+                && progState.HasAscendedDiscipline)
+            {
+                baseStrength *= 1.20f;
+            }
+
+            return Mathf.Clamp(baseStrength, 0.05f, 0.90f);
         }
 
         private void AddChainedAbility(TMAbilityDef magicDef)
@@ -723,7 +761,9 @@ namespace TorannMagic
                         this.magicDef.defName == "TM_BloodForBlood" || this.magicDef.defName == "TM_IgniteBlood" ||
                         this.magicDef.defName == "TM_Poison" ||
                         this.magicDef == TorannMagicDefOf.TM_ChainLightning ||
-                        this.magicDef == TorannMagicDefOf.TM_ArcaneBolt) )
+                        this.magicDef == TorannMagicDefOf.TM_ArcaneBolt ||
+                        this.magicDef == TorannMagicDefOf.TM_LightLance ||
+                        this.magicDef.defName == "TM_LightLance") )
                     {
                         reason = "TM_ShieldBlockingPowers".Translate(
                             base.Pawn.Label,

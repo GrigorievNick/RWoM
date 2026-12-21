@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MasteryRitual>{0} uzmanlaştır: {1} ({2} majisit{3})</TM_MasteryRitual>
+  <TM_Mastery_focus>Odak (+%25 birincil patlama hasarı)</TM_Mastery_focus>
+  <TM_Mastery_reach>Menzil (+%25 birincil patlama yarıçapı)</TM_Mastery_reach>
+  <TM_Mastery_depth>Derin iyileştirme (yara başına +%25)</TM_Mastery_depth>
+  <TM_Mastery_breadth>Geniş iyileştirme (bir ekstra yara)</TM_Mastery_breadth>
+  <TM_MasteryCurrent>{0} ustalığı: {1}</TM_MasteryCurrent>
+  <TM_MasteryHint>Büyük bir büyü çemberinde aynı bedelle bir uzmanlık seç veya değiştir. Sunuları büyücünün envanterinde veya çember merkezinden beş kare içinde tut.</TM_MasteryHint>
+</LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SelfWritingTomeNoProject>Hiçbir araştırma projesi seçilmedi.</TM_SelfWritingTomeNoProject>
+  <TM_SelfWritingTomeProjectUnavailable>Seçilen projenin hâlâ karşılanmamış gereksinimleri var.</TM_SelfWritingTomeProjectUnavailable>
+  <TM_SelfWritingTomeSwitchedOff>Kürsü kapalı.</TM_SelfWritingTomeSwitchedOff>
+  <TM_SelfWritingTomeNoFuel>Kürsünün ham majisite ihtiyacı var.</TM_SelfWritingTomeNoFuel>
+  <TM_SelfWritingTomeNeedsBench>Aynı kapalı odada uygun bir araştırma masası gerekir.</TM_SelfWritingTomeNeedsBench>
+  <TM_SelfWritingTomeAnotherActive>Başka bir kürsü araştırma yapıyor.</TM_SelfWritingTomeAnotherActive>
+  <TM_SelfWritingTomeActive>{0} araştırılıyor\nKütüphane eserleri {1}/{2}. Çalışma hızı {3}.</TM_SelfWritingTomeActive>
+</LanguageData>

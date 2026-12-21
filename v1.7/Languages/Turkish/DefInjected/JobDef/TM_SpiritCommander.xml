@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritCommanderCrew.reportString>bir iş ekibini koordine ediyor.</TM_SpiritCommanderCrew.reportString>
+  <TM_SpiritCommanderRally.reportString>müttefikleri topluyor.</TM_SpiritCommanderRally.reportString>
+  <TM_SpiritCommanderMove.reportString>müttefiklere hareket emri veriyor.</TM_SpiritCommanderMove.reportString>
+  <TM_SpiritCommanderAlert.reportString>müttefiklere tetikte kalma emri veriyor.</TM_SpiritCommanderAlert.reportString>
+  <TM_SpiritCommanderHold.reportString>müttefiklere hattı tutma emri veriyor.</TM_SpiritCommanderHold.reportString>
+  <TM_SpiritCommanderProvisionerAura.reportString>bir komuta aurasını ayarlıyor.</TM_SpiritCommanderProvisionerAura.reportString>
+  <TM_SpiritCommanderTaskMasterAura.reportString>bir komuta aurasını ayarlıyor.</TM_SpiritCommanderTaskMasterAura.reportString>
+  <TM_SpiritCommanderCommanderAura.reportString>bir komuta aurasını ayarlıyor.</TM_SpiritCommanderCommanderAura.reportString>
+</LanguageData>

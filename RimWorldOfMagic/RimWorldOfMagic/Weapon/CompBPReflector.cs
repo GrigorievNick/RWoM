@@ -8,8 +8,8 @@ namespace TorannMagic.Weapon
     {
         public override Verb ReflectionHandler(Verb newVerb)
         {
-            CompAbilityUserMagic holder = GetPawn.GetCompAbilityUserMagic();
-            bool canReflect = this.Props.canReflect && holder.IsMagicUser;
+            CompAbilityUserMagic holder = GetPawn?.GetCompAbilityUserMagic();
+            bool canReflect = this.Props.canReflect && holder?.IsMagicUser == true;
             Verb result;
             if (canReflect)
             {

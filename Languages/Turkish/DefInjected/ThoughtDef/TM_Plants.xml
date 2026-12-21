@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PomanaSenseTD.stages.0.label>pomana berraklığı</TM_PomanaSenseTD.stages.0.label>
+  <TM_PomanaSenseTD.stages.0.description>Zihnim rahat, düşüncelerim berrak; daha farkında hissediyorum ve evrendeki yerimden memnunum.</TM_PomanaSenseTD.stages.0.description>
+  <TM_SyrriumSenseTD.stages.0.label>sirriyum berraklığı</TM_SyrriumSenseTD.stages.0.label>
+  <TM_SyrriumSenseTD.stages.0.description>Zihnim gevşedi ve sanki evrenin ritmine uyum sağlamışım gibi cevaplar kendiliğinden bana geliyor.</TM_SyrriumSenseTD.stages.0.description>
+  <!-- Syrrium addiction -->
+  <TM_SyrriumWithdrawalTD.stages.1.label>sirriyum yoksunluğu</TM_SyrriumWithdrawalTD.stages.1.label>
+  <TM_SyrriumWithdrawalTD.stages.1.description>Aklımda her şey birbirine karıştı. Sirriyumun etkisindeyken kendimi bir dahi gibi hissediyordum ve herkesin zekâma hayran kaldığını sanıyordum. Gerçek ben buyum — sirriyuma ihtiyacım var!</TM_SyrriumWithdrawalTD.stages.1.description>
+</LanguageData>

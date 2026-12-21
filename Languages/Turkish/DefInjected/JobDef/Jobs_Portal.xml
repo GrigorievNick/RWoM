@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <PortalDestination.reportString>portal hedefini belirliyor.</PortalDestination.reportString>
+  <UsePortal.reportString>portalı kullanıyor.</UsePortal.reportString>
+  <DeactivatePortal.reportString>portalı devre dışı bırakıyor.</DeactivatePortal.reportString>
+  <ChargePortal.reportString>portalı şarj ediyor.</ChargePortal.reportString>
+  <PortalStockpile.reportString>eşyaları portaldan gönderiyor.</PortalStockpile.reportString>
+</LanguageData>

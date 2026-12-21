@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PoisonTrap.label>Zehirli tuzak</TM_PoisonTrap.label>
+  <TM_PoisonTrap.description>Korucu, ahşap bir tuzağı kurmak için bir doz druid zehri kullanır. Tuzaklar süresiz olarak dayanır, ancak korucu aynı anda yalnızca sınırlı sayıda tuzak kurabilir.
+
+Zehre yakalanan düşmanlar her 0,66 saniyede 1-8 zehir hasarı alır. Zehir hasarının ayrıca yavaşlatıcı bir etkisi vardır. Tuzaklar hayvanlar tarafından asla tetiklenmez.</TM_PoisonTrap.description>
+  <TM_Trap_Lightning.label>Yıldırım Tuzağı</TM_Trap_Lightning.label>
+  <TM_Trap_Lightning.description>Elemental yıldırımı bir arkana bariyerin içinde hapsederek oluşturulan bir tuzak; bir düşman komşu arkana ipini kopardığında şişelenmiş enerjiyi serbest bırakır.</TM_Trap_Lightning.description>
+  <TM_ManaMine.label>Mana mayını</TM_ManaMine.label>
+  <TM_ManaMine.description>Mana ve maddenin sıkıştırılmasıyla yaratılan güçlü bir patlayıcı yük. Mayından psişik enerji dokunaçları uzanır: onlara dokunan herhangi bir yaratık tutma alanını bozar ve patlamaya neden olur. Patlama yarıçapı: 2,4 metre.</TM_ManaMine.description>
+  <TM_ManaMine_I.label>Mana mayını</TM_ManaMine_I.label>
+  <TM_ManaMine_I.description>Mana ve maddenin sıkıştırılmasıyla yaratılan güçlü bir patlayıcı. Mayından psişik güç dokunaçları uzanır; bir kurban psişik ipi kopardığında tutma alanını bozar ve mayını patlatır. 2,9 m patlama yarıçapı.</TM_ManaMine_I.description>
+  <TM_ManaMine_II.label>Mana mayını</TM_ManaMine_II.label>
+  <TM_ManaMine_II.description>Mana ve maddenin sıkıştırılmasıyla yaratılan güçlü bir patlayıcı. Mayından psişik güç dokunaçları uzanır; bir kurban psişik ipi kopardığında tutma alanını bozar ve mayını patlatır. 3,8 m patlama yarıçapı.</TM_ManaMine_II.description>
+  <TM_ManaMine_III.label>Mana mayını</TM_ManaMine_III.label>
+  <TM_ManaMine_III.description>Mana ve maddenin sıkıştırılmasıyla yaratılan güçlü bir patlayıcı. Mayından psişik güç dokunaçları uzanır; bir kurban psişik ipi kopardığında tutma alanını bozar ve mayını patlatır. 4,7 m patlama yarıçapı.</TM_ManaMine_III.description>
+  <DefensePylon.label>büyülü savunma pilonu</DefensePylon.label>
+  <DefensePylon.description>Büyülü savunma pilonu. Bir temel oluşturmak için büyü enerjisini somutlaştırarak ve ardından arkana akımını ham enerji patlamaları yayan bir odak noktasına yönlendirerek yaratılır.</DefensePylon.description>
+  <Launcher_DefensePylon.label>enerji odak noktası</Launcher_DefensePylon.label>
+  <Launcher_DefensePylon.description>Ham büyü enerjisi patlamaları toplayabilen ve yayabilen bir arkana savunma pilonunun odak noktası.</Launcher_DefensePylon.description>
+  <Launcher_DefensePylon.verbs.0.label></Launcher_DefensePylon.verbs.0.label>
+  <Bullet_DefensePylon.label>odaklanmış büyü enerjisi</Bullet_DefensePylon.label>
+  <DefensePylon_I.label>büyülü savunma pilonu (I)</DefensePylon_I.label>
+  <DefensePylon_I.description>Büyülü bir savunma pilonu. Bir temel oluşturmak için büyü enerjisini somutlaştırarak ve ardından büyülü akımı ham enerji patlamaları yayan bir odak noktasına yönlendirerek yaratılır.</DefensePylon_I.description>
+  <Launcher_DefensePylon_I.label>enerji odak noktası</Launcher_DefensePylon_I.label>
+  <Launcher_DefensePylon_I.description>Ham büyü enerjisi patlamaları toplayabilen ve yayabilen bir arkana savunma pilonunun odak noktası.</Launcher_DefensePylon_I.description>
+  <Launcher_DefensePylon_I.verbs.0.label></Launcher_DefensePylon_I.verbs.0.label>
+  <DefensePylon_II.label>büyülü savunma pilonu (II)</DefensePylon_II.label>
+  <DefensePylon_II.description>Büyülü bir savunma pilonu. Bir temel oluşturmak için büyü enerjisini somutlaştırarak ve ardından büyülü akımı ham enerji patlamaları yayan bir odak noktasına yönlendirerek yaratılır.</DefensePylon_II.description>
+  <Launcher_DefensePylon_II.label>enerji odak noktası</Launcher_DefensePylon_II.label>
+  <Launcher_DefensePylon_II.description>Ham büyü enerjisi patlamaları toplayabilen ve yayabilen bir arkana savunma pilonunun odak noktası.</Launcher_DefensePylon_II.description>
+  <Launcher_DefensePylon_II.verbs.0.label></Launcher_DefensePylon_II.verbs.0.label>
+  <DefensePylon_III.label>büyülü savunma pilonu (III)</DefensePylon_III.label>
+  <DefensePylon_III.description>Büyülü bir savunma pilonu. Bir temel oluşturmak için büyü enerjisini somutlaştırarak ve ardından büyülü akımı ham enerji patlamaları yayan bir odak noktasına yönlendirerek yaratılır.</DefensePylon_III.description>
+  <Launcher_DefensePylon_III.label>enerji odak noktası</Launcher_DefensePylon_III.label>
+  <Launcher_DefensePylon_III.description>Ham büyü enerjisi patlamaları toplayabilen ve yayabilen bir arkana savunma pilonunun odak noktası.</Launcher_DefensePylon_III.description>
+  <Launcher_DefensePylon_III.verbs.0.label></Launcher_DefensePylon_III.verbs.0.label>
+  <TM_ArcaneBarrier.label>Arkana bariyeri</TM_ArcaneBarrier.label>
+  <TM_ArcaneBarrier.description>Büyücüye yatay olan hedef konumda bir arkana bariyeri yaratır. Bariyer 60 saniye sürer.</TM_ArcaneBarrier.description>
+  <TM_TechnoTurret_Base.label>Mark-IV</TM_TechnoTurret_Base.label>
+  <TM_TechnoTurret_Base.description>«Mark-IV», ağır bir silah platformunun ateş gücüne sahip, konuşlandırılabilir bir tarettir. Katlandığında minyatürleştirme sistemi sayesinde taşınması kolaydır. Kompakt moddaki madde dönüştürücü tareti onarır ve mühimmatını yeniler, ancak muazzam yük nedeniyle plaçelik ve hiperdokuma bile zamanla dayanamaz. Teknomanserler onu arkana enerjisiyle besleyerek hem onarım hem de yeniden minyatürleştirme sağlamayı öğrendiler. Açıldığında «Mark-IV» taşınamayacak kadar ağırdır.</TM_TechnoTurret_Base.description>
+  <TM_TechnoTurret_Base_RL.label>Mark-IV</TM_TechnoTurret_Base_RL.label>
+  <TM_TechnoTurret_Base_RL.description>«Mark-IV», ağır bir silah platformunun ateş gücüne sahip, konuşlandırılabilir bir tarettir. Katlandığında minyatürleştirme sistemi sayesinde taşınması kolaydır. Kompakt moddaki madde dönüştürücü tareti onarır ve mühimmatını yeniler, ancak muazzam yük nedeniyle plaçelik ve hiperdokuma bile zamanla dayanamaz. Teknomanserler onu arkana enerjisiyle besleyerek hem onarım hem de yeniden minyatürleştirme sağlamayı öğrendiler. Açıldığında «Mark-IV» taşınamayacak kadar ağırdır.</TM_TechnoTurret_Base_RL.description>
+  <TM_TechnoTurret_Base_RL_MTR.label>Mark-IV</TM_TechnoTurret_Base_RL_MTR.label>
+  <TM_TechnoTurret_Base_RL_MTR.description>«Mark-IV», ağır bir silah platformunun ateş gücüne sahip, konuşlandırılabilir bir tarettir. Katlandığında minyatürleştirme sistemi sayesinde taşınması kolaydır. Kompakt moddaki madde dönüştürücü tareti onarır ve mühimmatını yeniler, ancak muazzam yük nedeniyle plaçelik ve hiperdokuma bile zamanla dayanamaz. Teknomanserler onu arkana enerjisiyle besleyerek hem onarım hem de yeniden minyatürleştirme sağlamayı öğrendiler. Açıldığında «Mark-IV» taşınamayacak kadar ağırdır.</TM_TechnoTurret_Base_RL_MTR.description>
+  <Bullet_Mark-IV.label>«Mark-IV» mermileri</Bullet_Mark-IV.label>
+  <Gun_Mark-IV.label>«Mark-IV» silah sistemi</Gun_Mark-IV.label>
+  <Gun_Mark-IV.description>«Mark-IV» kompleksinin namlusu ve ateş kontrol sistemi.</Gun_Mark-IV.description>
+  <Gun_Mark-IV.verbs.0.label></Gun_Mark-IV.verbs.0.label>
+  <Gun_Mark-IV_RL.label>«Mark-IV» silah sistemi</Gun_Mark-IV_RL.label>
+  <Gun_Mark-IV_RL.description>«Mark-IV» kompleksinin namlusu ve ateş kontrol sistemi.</Gun_Mark-IV_RL.description>
+  <Gun_Mark-IV_RL.verbs.0.label></Gun_Mark-IV_RL.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.label>«Mark-IV» silah sistemi</Gun_Mark-IV_RL_MTR.label>
+  <Gun_Mark-IV_RL_MTR.description>«Mark-IV» kompleksinin namlusu ve ateş kontrol sistemi.</Gun_Mark-IV_RL_MTR.description>
+  <Gun_Mark-IV_RL_MTR.verbs.0.label></Gun_Mark-IV_RL_MTR.verbs.0.label>
+  <Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label></Gun_Mark-IV_RL_MTR.verbs.Verb_Shoot.label>
+  <FlyingObject_RocketSmall.label>küçük roket</FlyingObject_RocketSmall.label>
+  <Bullet_Shell_TechnoTurretExplosive.label>yüksek patlayıcı mermi</Bullet_Shell_TechnoTurretExplosive.label>
+  <TM_60mmMortar_Base.label>60 mm havan borusu</TM_60mmMortar_Base.label>
+  <TM_60mmMortar_Base.description>60 mm havan, taşınabilir ve hızlı konuşlandırılabilir bir dolaylı ateş sistemidir. Düzeneğin kütlesi nedeniyle mühimmat genellikle ayrı taşınır. Silah öncelikle kapalı mevzilerden atış için tasarlanmıştır; doğrudan nişan alarak yalnızca acemiler kullanır çünkü bu hem isabetsiz hem de mürettebat için tehlikelidir. Menzil ve güç bakımından bu havan sabit sistemlerden geridedir: namlu dayanıklılığı ve sevk barutunun gücüyle sınırlıdır.</TM_60mmMortar_Base.description>
+  <FlyingObject_60mmMortar.label>60 mm havan mermisi</FlyingObject_60mmMortar.label>
+  <TM_LightningTotem.label>Yıldırım Totemi</TM_LightningTotem.label>
+  <TM_LightningTotem.description>Karmaşık, süslü oymalarla bezenmiş ve elemental yıldırımlarla çatırdan şaman totemi.</TM_LightningTotem.description>
+  <TM_HealingTotem.label>İyileştirme Totemi</TM_HealingTotem.label>
+  <TM_HealingTotem.description>Akıcı, birbirini tamamlayan biçimlerle süslenmiş şaman totemi. İyileştirme totemi, yakındaki müttefiklere güç ve sağlık kazandıracak dost ruhları çekebilir.</TM_HealingTotem.description>
+  <TM_EarthTotem.label>Toprak Totemi</TM_EarthTotem.label>
+  <TM_EarthTotem.description>Simetrik oymalarla süslenmiş ve birlik duygusu yayan şaman totemi. Totemin toprakla bağı, yakındaki düşmanları vuran sismik dalgalar oluşturmasını sağlar.</TM_EarthTotem.description>
+</LanguageData>

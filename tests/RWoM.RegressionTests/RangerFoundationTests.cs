@@ -19,7 +19,8 @@ internal static class RangerFoundationTests
         Check.Equal(trails?4:3,skill.levelMax,"number of useful training upgrades");
         Check.Equal(false,pawn.story.traits.HasTrait(TorannMagicDefOf.Ranger),"class is independent of legacy trait");
         Check.Equal(true,data.MightPowersR.Single(p=>p.TMabilityDefs.Contains(TorannMagicDefOf.TM_RangerTraining)).learned,"original training family");
-        Check.Equal(false,data.MightPowersR.Single(p=>p.TMabilityDefs.Contains(TorannMagicDefOf.TM_BowTraining)).learned,"bow training not issued by new path");
+        Check.Equal(true,data.MightPowersR.Single(p=>p.TMabilityDefs.Contains(TorannMagicDefOf.TM_BowTraining)).learned,"bow training passive unlocked on beta ranger foundation");
+        Check.Equal(0,might.AbilityData.Powers.Count(p=>p.Def==TorannMagicDefOf.TM_BowTraining),"passive bow training stays in grimoire without cluttering gizmo bar");
         Check.Equal(1,might.AbilityData.Powers.Count(p=>p.Def==TorannMagicDefOf.TM_AnimalFriend),"shared animal ability ready on enrollment");
         VerifyPassive(f,pawn,might,trails);
     }

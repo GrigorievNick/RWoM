@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_VfxQualityTier>Büyü ve Eter görsel efekt kalitesi</TM_VfxQualityTier>
+  <TM_VfxQualityTierDesc>Tüm RWoM yetenekleri ve Eter Akışı için yeniden başlatmadan üç görsel kademe arasında anında geçiş yap:
+• Klasik — standart RWoM sprite katmanları ve ayrık hücre ısı haritası.
+• Gelişmiş — pürüzsüz kenar yumuşatmalı GPU gölgelendirici halkaları, ışınlar, darbeler ve çift doğrusal enterpolasyonlu Eter konturları.
+• Ultra — tam Waylith GLSL akışkan ve plazma gölgelendiricileri, 3B girdap sütunları, görüş hattı engelli patlamalar, GPU balistik kıvılcımları ve canlı Eter kostikleri.</TM_VfxQualityTierDesc>
+  <TM_VfxQualityTier_Classic>Klasik (Standart Sprite'lar)</TM_VfxQualityTier_Classic>
+  <TM_VfxQualityTier_Enhanced>Gelişmiş (Pürüzsüz Gölgelendiriciler)</TM_VfxQualityTier_Enhanced>
+  <TM_VfxQualityTier_Ultra>Ultra (Waylith Akışkan Gölgelendiriciler)</TM_VfxQualityTier_Ultra>
+
+  <TM_VfxStartup_Title>RWoM Görsel Efekt Yükseltmesi (Waylith 1.7 GPU VFX)</TM_VfxStartup_Title>
+  <TM_VfxStartup_Intro>A RimWorld of Magic artık büyü efektleri ve Eter Akışı için 3 kademeli bir GPU gölgelendirici motoru içeriyor. Aşağıdan tercih ettiğin görsel ön ayarı seç (yeniden başlatmadan anında değişir):</TM_VfxStartup_Intro>
+  <TM_VfxStartup_Recommended>Önerilen</TM_VfxStartup_Recommended>
+  <TM_VfxStartup_UltraDesc>Tam Waylith GLSL akışkan ve plazma gölgelendiricileri, 3B girdap sütunları, çatallı yıldırımlar, büyüye özel isabet geometrileri, duvar görüş hattı engellemesi ve canlı Eter kostikleri.</TM_VfxStartup_UltraDesc>
+  <TM_VfxStartup_EnhancedDesc>Düşük GPU yüküyle pürüzsüz kenar yumuşatmalı GPU gölgelendirici halkaları, ışınlar, darbeler ve enterpolasyonlu Eter Akışı konturları.</TM_VfxStartup_EnhancedDesc>
+  <TM_VfxStartup_ClassicDesc>Orijinal klasik RWoM sprite dokuları ve ayrık hücre ısı haritası (önceki sürümlerle aynı).</TM_VfxStartup_ClassicDesc>
+  <TM_VfxStartup_WhereToChange>Daha sonra istediğin zaman değiştirmek için: Seçenekler -&gt; Mod Ayarları -&gt; A RimWorld of Magic -&gt; "Ekran ve Görseller" sekmesi.
+Oradan Büyü VFX ve Parıltı Yoğunluğunu, 2,5B Büyü Çemberlerini, Sınıf Auralarını ve Yetenek Simgesi Stilini (Yeni / Eski stil) de ayarlayabilirsin.</TM_VfxStartup_WhereToChange>
+  <TM_VfxStartup_OpenSettings>"Ekran ve Görseller" Ayarlarını Aç...</TM_VfxStartup_OpenSettings>
+  <TM_VfxStartup_SelectBtn>Seç</TM_VfxStartup_SelectBtn>
+</LanguageData>

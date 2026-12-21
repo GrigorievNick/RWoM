@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritCastGladiatorSweep.reportString>TargetB hedefine süpürme darbesi indiriyor.</TM_SpiritCastGladiatorSweep.reportString>
+  <TM_SpiritCastGrapple.reportString>TargetB hedefini kavrıyor.</TM_SpiritCastGrapple.reportString>
+  <TM_SpiritCastWhirlwind.reportString>TargetB yönüne kasırga darbesi savuruyor.</TM_SpiritCastWhirlwind.reportString>
+  <TM_SpiritCastLastCircle.reportString>son çemberi hazırlıyor.</TM_SpiritCastLastCircle.reportString>
+  <TM_SpiritGladiatorCover.reportString>TargetA hedefini koruyor.</TM_SpiritGladiatorCover.reportString>
+  <TM_SpiritGladiatorRelief.reportString>TargetA ile nöbet değişimi alıştırması yapıyor.</TM_SpiritGladiatorRelief.reportString>
+  <TM_SpiritGladiatorEvacuation.reportString>TargetA ile tahliye alıştırması yapıyor.</TM_SpiritGladiatorEvacuation.reportString>
+</LanguageData>

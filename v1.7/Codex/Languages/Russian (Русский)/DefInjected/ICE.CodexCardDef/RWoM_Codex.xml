@@ -59,15 +59,37 @@
   <RWoM_Codex_Portals.secret>Дух из Камня Души может переродиться в теле носителя, перенеся свои дисциплины и навыки сквозь жизни.</RWoM_Codex_Portals.secret>
 
   <RWoM_Codex_ColonyAtlas.label>Атлас колонии и Дерево знаний</RWoM_Codex_ColonyAtlas.label>
-  <RWoM_Codex_ColonyAtlas.text>Атлас колонии (вкладка «Атлас» внизу экрана) — общая пассивная сеть развития, навсегда усиливающая всех поселенцев колонии.</RWoM_Codex_ColonyAtlas.text>
-  <RWoM_Codex_ColonyAtlas.tip>Откройте вкладку «Атлас» на нижней панели, чтобы выбрать маршрут по ветвям экономики, боя, магии и выживания.</RWoM_Codex_ColonyAtlas.tip>
+  <RWoM_Codex_ColonyAtlas.text>Атлас колонии (вкладка «Атлас» внизу экрана) — общая пассивная сеть развития, навсегда усиливающая всех поселенцев колонии. Записи о развитии и Фрагменты древней аксиомы также выпадают в ванильных квестах.</RWoM_Codex_ColonyAtlas.text>
+  <RWoM_Codex_ColonyAtlas.tip>Голодающие по эфиру Деревья познания погибают без дропа древесины. Скорость потребления деревьев и нежити регулируется в настройках мода.</RWoM_Codex_ColonyAtlas.tip>
 
   <RWoM_Codex_AetherFlow.label>Потоки эфира, помпы и антимагия</RWoM_Codex_AetherFlow.label>
   <RWoM_Codex_AetherFlow.text>Фоновый эфир течёт по планете (F8) и локальным картам (F7), меняясь с ветром и перенося 5 состояний: Чистый эфир, Благодать Анимы, Дикий эфир, Некро-миазмы и Пустотную дымку.</RWoM_Codex_AetherFlow.text>
-  <RWoM_Codex_AetherFlow.points.0.text>Пассивная архитектура (проводящие, блокирующие и фильтрующие стены, решётки, воздуховоды и резервуары) направляет и накапливает ману без электричества.</RWoM_Codex_AetherFlow.points.0.text>
-  <RWoM_Codex_AetherFlow.points.1.text>Эфирная инженерия перекачивает выбранные эссенции селективными помпами, трубами и клапанами, прогнозирует бури астролябией за 72 ч, создаёт кристаллы и питает комнаты Тигелем маны с порогами плотности и Эко-режимом.</RWoM_Codex_AetherFlow.points.1.text>
+  <RWoM_Codex_AetherFlow.points.0.text>Пассивная архитектура (проводящие, блокирующие и фильтрующие стены, решётки, воздуховоды и резервуары) направляет и накапливает ману без электричества. Трубы (кондуиты) скрыты под полами (TerrainScatter).</RWoM_Codex_AetherFlow.points.0.text>
+  <RWoM_Codex_AetherFlow.points.1.text>Селективные помпы, трубы и клапаны, астролябия на 72 ч, кристаллизаторы (5x эфира: 500/600/700 ед., 1 игровые сутки на кристалл), Тигель маны с Эко-режимом и Ловушка эфира удерживают и перерабатывают потоки. Кусты Поманасирриума дают лишь мягкую Аниму (до 115%).</RWoM_Codex_AetherFlow.points.1.text>
   <RWoM_Codex_AetherFlow.points.2.text>Арсенал для немагов: Модульный эфирный пояс, нелетальные некро/пустотные гранаты эфирной немоты, Полевой подавитель эфира и Эфирная дуговая турель.</RWoM_Codex_AetherFlow.points.2.text>
   <RWoM_Codex_AetherFlow.tip>Нажмите F7 на карте или F8 на глобусе мира для просмотра течений эфира и переключения режима для дальтоников [CB].</RWoM_Codex_AetherFlow.tip>
+
+  <RWoM_Codex_MedievalAether.label>Неолит и Средневековье (MO)</RWoM_Codex_MedievalAether.label>
+  <RWoM_Codex_MedievalAether.text>При активном моде Medieval Overhaul автоматически открываются 14 безэлектрических построек эфира неолита и средневековья с балансом стоимости и связями исследований (Engineering / Alchemy).</RWoM_Codex_MedievalAether.text>
+  <RWoM_Codex_MedievalAether.points.0.text>Перемещайте и фильтруйте ману без электричества через каменный сифон, паровой насос, каменный жёлоб, медный канал, рунный/медный выходы и свиток «Эфирный бриз».</RWoM_Codex_MedievalAether.points.0.text>
+  <RWoM_Codex_MedievalAether.points.1.text>Костяная обсерватория, армиллярный стол, студёная чаша, алембик-кристаллизатор (600/700 ед., 1 сутки на кристалл), рунный очаг и горнило-тигель дают полноценную игру с эфиром до индустриальной эры.</RWoM_Codex_MedievalAether.points.1.text>
+  <RWoM_Codex_MedievalAether.points.2.text>В колокол-глушитель после постройки загружаются до 4 кристаллов маны (Пустота 1.35x/+1.0r, Некротический 1.15x/+0.5r, Чистый 1.00x, Дикий 0.85x/+0.5r, Анима 0.70x) с динамической подсветкой кристалла.</RWoM_Codex_MedievalAether.points.2.text>
+  <RWoM_Codex_MedievalAether.tip>Без Medieval Overhaul все 14 построек остаются в базе для совместимости сохранений, но скрыты из меню строительства.</RWoM_Codex_MedievalAether.tip>
+
+  <RWoM_Codex_NecroControl.label>Контроль нежити и Обелиск некромантии</RWoM_Codex_NecroControl.label>
+  <RWoM_Codex_NecroControl.text>Поднятая нежить сбалансирована подпиткой от фонового эфира, внутренним буфером 50%/100%, слотами контроля (в стиле Biotech) и обелисками.</RWoM_Codex_NecroControl.text>
+  <RWoM_Codex_NecroControl.points.0.text>При включённом эфире нежить пополняет скрытый буфер от 50% до 100% из окружающего эфира; личная мана некроманта тратится только если эфира не хватает ниже 50%.</RWoM_Codex_NecroControl.points.0.text>
+  <RWoM_Codex_NecroControl.points.1.text>Базовый лимит — 5 слотов (крупные монстры с bodySize >= 1.5 занимают 2 слота). Каждые 5 слотов сверх лимита резко умножают долю личной маны: x2, x2.5, x3, x3.5 и далее.</RWoM_Codex_NecroControl.points.1.text>
+  <RWoM_Codex_NecroControl.points.2.text>Обелиск требует «Ядро поселения» (макс. 4 на некроманта/карту, в радиусе 8.9 клетки от Ядра). Работает на 1 некрокристалле раз в 2 дня (вмещает 5); каждый даёт +5 безопасных слотов (до 25).</RWoM_Codex_NecroControl.points.2.text>
+  <RWoM_Codex_NecroControl.tip>Скорость потребления эфира нежитью и долю личной маны/эфира можно менять в настройках мода.</RWoM_Codex_NecroControl.tip>
+
+  <RWoM_Codex_Integrations.label>Интеграции и поддержка UI/Вики</RWoM_Codex_Integrations.label>
+  <RWoM_Codex_Integrations.text>RWoM Integrations связывает RimWorld of Magic с популярными UI-, книжными и вики-модами без жёстких зависимостей.</RWoM_Codex_Integrations.text>
+  <RWoM_Codex_Integrations.points.0.text>RimHUD: виджеты Маны, Выносливости, Класса, Контроля нежити и Эфира + готовый пресет «A RimWorld of Magic».</RWoM_Codex_Integrations.points.0.text>
+  <RWoM_Codex_Integrations.points.1.text>[LFS] UI Rethemed: 54 иконки трейтов (TraitLookDef), колесо исследований магии и 5 строк статуса в карточке колониста.</RWoM_Codex_Integrations.points.1.text>
+  <RWoM_Codex_Integrations.points.2.text>Alpha Books: книги классов и заклинаний RWoM в квестах «Разрушенная библиотека». Medieval Overhaul: 14 безэлектрических построек эфира.</RWoM_Codex_Integrations.points.2.text>
+  <RWoM_Codex_Integrations.points.3.text>Моды-вики: полные карточки в ICE: Codex и внешние страницы для In-game wiki (плюс встроенная энциклопедия Гримуара).</RWoM_Codex_Integrations.points.3.text>
+  <RWoM_Codex_Integrations.tip>Виджет Света Brightmage показывает точные цифры, расход и усиление; спец-оружие Суперсолдата отображает индикатор бонусов. У спокойных пленников и не призванных рабов боевые ауры скрыты.</RWoM_Codex_Integrations.tip>
 
   <RWoM_Codex_ArcaneImplants.label>Магические протезы, руны и разгон кристаллом</RWoM_Codex_ArcaneImplants.label>
   <RWoM_Codex_ArcaneImplants.text>Создавайте рунную, эфирную и суверенную бионику, гравируйте её рунами Големансера и разгоняйте импланты на 7 дней Чистыми кристаллами маны.</RWoM_Codex_ArcaneImplants.text>

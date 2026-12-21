@@ -224,4 +224,19 @@
   <TM_ProgressionEmpathAttunementAction>エンパス同調: シルバー100、1時間（非戦闘の試練達成）</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>到達可能な場所に100以上のシルバースタックがあるか、既にシルバー100を所持している必要があります。</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>スピリットの現在の形態ではこのアビリティを使用できません。</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>先に{0}の基礎の試練を達成してください（グリモワール -> 進行を確認するか、大魔法陣で同調修練を行ってください）。</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>先に{0}の熟達の試練を達成してください（グリモワール -> 進行を確認するか、大魔法陣で同調修練を行ってください）。</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>達人の典籍を学ぶには、先に{0}の熟練段階に到達する必要があります。</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0}は既に{2}の{1}段階の入門を完了しています。</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>右クリックメニューから入門する学派の分岐を選択してください。</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>{1}段階の{0}が必要です（または魔法陣でのマルチクラス覚醒）。</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0}は旧クラス成長を使用しています。段階典籍を学ぶには先に新クラス成長システムへ変換してください。</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>進行状況</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>進行中</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ 完了（代替）</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>召喚維持</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>従者制御</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>メモと選択肢</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>霊体転生</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>霊体 / ソウルストーン</TM_GrimoirePanel_SoulStone>
 </LanguageData>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_LightPodLeaving.label>ışık huzmesi (ayrılan)</TM_LightPodLeaving.label>
+  <TM_LightPodIncoming.label>ışık huzmesi (gelen)</TM_LightPodIncoming.label>
+  <TM_ActiveLightPod.label>ışık demeti</TM_ActiveLightPod.label>
+  <TM_Firestorm_Large.label>ateş fırtınası (büyük)</TM_Firestorm_Large.label>
+  <TM_Firestorm_Small.label>ateş fırtınası (küçük)</TM_Firestorm_Small.label>
+  <TM_Firestorm_Tiny.label>ateş fırtınası (minik)</TM_Firestorm_Tiny.label>
+  <TM_Blizzard_Tiny.label>kar fırtınası (minik)</TM_Blizzard_Tiny.label>
+  <TM_Blizzard_Small.label>kar fırtınası (küçük)</TM_Blizzard_Small.label>
+  <TM_Blizzard_Large.label>kar fırtınası (büyük)</TM_Blizzard_Large.label>
+  <TM_ArrowStorm.label>ok yağmuru</TM_ArrowStorm.label>
+  <TM_ScornLeaving.label>küçümseyen ayrılış</TM_ScornLeaving.label>
+  <TM_ScornIncoming.label>küçümseyen varış</TM_ScornIncoming.label>
+  <TM_Meteorite.label>meteor</TM_Meteorite.label>
+  <TM_Meteorite_I.label>meteor I</TM_Meteorite_I.label>
+  <TM_Meteorite_II.label>meteor II</TM_Meteorite_II.label>
+  <TM_Meteorite_III.label>meteor III</TM_Meteorite_III.label>
+  <TM_Hail.label>dolu</TM_Hail.label>
+</LanguageData>

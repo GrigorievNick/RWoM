@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SiphonReserveDesc>Bağış yapan bir büyücünün koruduğu minimum mana. %0 ile %100 arasında ayarlanabilir.</TM_SiphonReserveDesc>
+  <TM_SiphonDonationDesc>Bir büyücünün tek ziyarette bağışlayacağı maksimum mana kapasitesi payı. %0 ile %100 arasında ayarlanabilir. Yeni bir ziyaret tam mana yenilenmesi gerektirir.</TM_SiphonDonationDesc>
+  <TM_SiphonNeedsFullMana>Tekrar bağışlamadan önce tam mana yenilenmesi gerekir.</TM_SiphonNeedsFullMana>
+  <TM_SiphonReserveLabel>Kişisel mana rezervi</TM_SiphonReserveLabel>
+  <TM_SiphonNoTanks>Mana kabul edebilecek bağlı depo yok.</TM_SiphonNoTanks>
+  <TM_SiphonDonationLabel>Ziyaret başına maksimum bağış</TM_SiphonDonationLabel>
+  <TM_SiphonInspect>Kişisel rezerv: {0}; ziyaret başına maksimum bağış: {1}</TM_SiphonInspect>
+</LanguageData>

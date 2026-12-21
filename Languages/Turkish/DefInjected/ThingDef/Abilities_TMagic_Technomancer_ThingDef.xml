@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_TM_BitTechLaser.label>teknik mikro-lazer</Projectile_TM_BitTechLaser.label>
+  <Projectile_TMFragGrenade.label>mini parçacıklı el bombası</Projectile_TMFragGrenade.label>
+  <Projectile_TMEMPGrenade.label>mini parçacıklı el bombası</Projectile_TMEMPGrenade.label>
+  <Projectile_TechnoTurret.label>«Mark-IV» mermisi</Projectile_TechnoTurret.label>
+  <Bullet_ES_Fire.label>elemental atış - ateş</Bullet_ES_Fire.label>
+  <Bullet_ES_Ice.label>elemental atış - buz</Bullet_ES_Ice.label>
+  <Bullet_ES_Lit.label>elemental atış - yıldırım</Bullet_ES_Lit.label>
+  <Projectile_Sabotage.label>sabotaj mermisi</Projectile_Sabotage.label>
+  <Projectile_OrbitalStrike.label>yörünge saldırısı</Projectile_OrbitalStrike.label>
+  <Projectile_OrbitalStrike_I.label>yörünge saldırısı</Projectile_OrbitalStrike_I.label>
+  <Projectile_OrbitalStrike_II.label>yörünge saldırısı</Projectile_OrbitalStrike_II.label>
+  <Projectile_OrbitalStrike_III.label>yörünge saldırısı</Projectile_OrbitalStrike_III.label>
+  <TM_TechnoWeapon_Base0.label>tekno silah</TM_TechnoWeapon_Base0.label>
+  <TM_TechnoWeapon_Base0.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base0.description>
+  <TM_TechnoWeapon_Base0.verbs.0.label></TM_TechnoWeapon_Base0.verbs.0.label>
+  <TM_TechnoWeapon_Base0.tools.0.label>Ezici silah</TM_TechnoWeapon_Base0.tools.0.label>
+  <TM_TechnoWeapon_Base1.label>tekno silah</TM_TechnoWeapon_Base1.label>
+  <TM_TechnoWeapon_Base1.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base1.description>
+  <TM_TechnoWeapon_Base1.verbs.0.label></TM_TechnoWeapon_Base1.verbs.0.label>
+  <TM_TechnoWeapon_Base1.tools.0.label>Ezici silah</TM_TechnoWeapon_Base1.tools.0.label>
+  <TM_TechnoWeapon_Base2.label>tekno silah</TM_TechnoWeapon_Base2.label>
+  <TM_TechnoWeapon_Base2.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base2.description>
+  <TM_TechnoWeapon_Base2.verbs.0.label></TM_TechnoWeapon_Base2.verbs.0.label>
+  <TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base2.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base2.tools.0.label>Ezici silah</TM_TechnoWeapon_Base2.tools.0.label>
+  <TM_TechnoWeapon_Base3.label>tekno silah</TM_TechnoWeapon_Base3.label>
+  <TM_TechnoWeapon_Base3.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base3.description>
+  <TM_TechnoWeapon_Base3.verbs.0.label></TM_TechnoWeapon_Base3.verbs.0.label>
+  <TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base3.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base3.tools.0.label>Ezici silah</TM_TechnoWeapon_Base3.tools.0.label>
+  <TM_TechnoWeapon_Base4.label>tekno silah</TM_TechnoWeapon_Base4.label>
+  <TM_TechnoWeapon_Base4.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base4.description>
+  <TM_TechnoWeapon_Base4.verbs.0.label></TM_TechnoWeapon_Base4.verbs.0.label>
+  <TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base4.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base4.tools.0.label>Ezici silah</TM_TechnoWeapon_Base4.tools.0.label>
+  <TM_TechnoWeapon_Base5.label>tekno silah</TM_TechnoWeapon_Base5.label>
+  <TM_TechnoWeapon_Base5.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base5.description>
+  <TM_TechnoWeapon_Base5.verbs.0.label></TM_TechnoWeapon_Base5.verbs.0.label>
+  <TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base5.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base5.tools.0.label>Ezici silah</TM_TechnoWeapon_Base5.tools.0.label>
+  <TM_TechnoWeapon_Base6.label>tekno silah</TM_TechnoWeapon_Base6.label>
+  <TM_TechnoWeapon_Base6.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base6.description>
+  <TM_TechnoWeapon_Base6.verbs.0.label></TM_TechnoWeapon_Base6.verbs.0.label>
+  <TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base6.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base6.tools.0.label>Ezici silah</TM_TechnoWeapon_Base6.tools.0.label>
+  <TM_TechnoWeapon_Base7.label>tekno silah</TM_TechnoWeapon_Base7.label>
+  <TM_TechnoWeapon_Base7.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base7.description>
+  <TM_TechnoWeapon_Base7.verbs.0.label></TM_TechnoWeapon_Base7.verbs.0.label>
+  <TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base7.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base7.tools.0.label>Ezici silah</TM_TechnoWeapon_Base7.tools.0.label>
+  <TM_TechnoWeapon_Base8.label>tekno silah</TM_TechnoWeapon_Base8.label>
+  <TM_TechnoWeapon_Base8.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base8.description>
+  <TM_TechnoWeapon_Base8.verbs.0.label></TM_TechnoWeapon_Base8.verbs.0.label>
+  <TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base8.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base8.tools.0.label>Ezici silah</TM_TechnoWeapon_Base8.tools.0.label>
+  <TM_TechnoWeapon_Base9.label>tekno silah</TM_TechnoWeapon_Base9.label>
+  <TM_TechnoWeapon_Base9.description>Bir teknomanser tarafından değiştirilmiş silah</TM_TechnoWeapon_Base9.description>
+  <TM_TechnoWeapon_Base9.verbs.0.label></TM_TechnoWeapon_Base9.verbs.0.label>
+  <TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label></TM_TechnoWeapon_Base9.verbs.Verb_Shoot.label>
+  <TM_TechnoWeapon_Base9.tools.0.label>Ezici silah</TM_TechnoWeapon_Base9.tools.0.label>
+</LanguageData>

@@ -53,10 +53,15 @@ namespace TorannMagic.Factions
             Scribe_Values.Look(ref huntersInitialized,"mageHuntersInitialized");
         }
         // World creation already respects the player's selected faction list.
-        public override void StartedNewGame()=>initialized=huntersInitialized=true;
+        public override void StartedNewGame()
+        {
+            ModOptions.ModFactionTechSettings.ApplyAll();
+            initialized = huntersInitialized = true;
+        }
         public override void LoadedGame()
         {
             LongEventHandler.ExecuteWhenFinished(()=>{
+                ModOptions.ModFactionTechSettings.ApplyAll();
                 if(!initialized){ReclaimedFactions.AddMissingOnce();initialized=true;}
                 if (!huntersInitialized && DefDatabase<FactionDef>.GetNamedSilentFail(ReclaimedFactions.Hunters) != null)
                 {

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>マナ気流・エーテル工学・魔晶アップデートを有効化（Aether Flow）</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>マナ気流＆エーテル工学アップデートのマスタースイッチです。オフにすると惑星レイライン、局所1:1マナ・瘴気気流、魔力彫刻の放出、エーテル壁、ポンプ、導管、貯蔵庫、結晶化装置、マナ坩堝、迫撃砲弾が完全に無効化され、関連する研究と建築・製作メニューも非表示になります。</TM_EnableAetherFlowDesc>
@@ -39,6 +39,7 @@
   <TM_AetherCursor_Impurity>不純物: {0}（{1}%）</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>魔導ダクト（超伝導マナ流路）</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>エーテル濾過格子（有害な瘴気を遮断）</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>エーテル濾過膜（純粋マナ90%、不純物を全遮断）</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>惑星レイラインとエーテル前線</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>環境マナ: {0}% · 潮流: {1} · 前線: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>地脈地形: {0}（レイライン共鳴 {1}%）</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@
   <TM_AetherCrystallizer_PurgeDesc>途中の凝縮バッチを破棄し、別の流体を受け入れられるようにします。</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>導管からの供給待機中 · フィルター: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>{0} を結晶化中: {1}%（{2}/{3}）· フィルター: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>{0}結晶を形成中: {1}%（残り {2}時間）· フィルター: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>純粋マナ結晶（速度+300%）</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>アニマ結晶（+180%・快適）</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>野生エーテル結晶（+400%過負荷）</TM_CrucibleFuel_Wild>
@@ -221,4 +223,107 @@
   <TM_AmbientHd_ProtLine>有効な防護: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>過負荷しきい値 — 密度: &gt;{0}% · 野生エーテル: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>周囲のエーテル流</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>マナ散逸（希薄マナ域 &lt;50%）：基本回復量の -{0}%</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>虚空汚染：マナ吸収時にエーテル沈黙が付与されます！</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>大気エーテル吸収（{0}% マナ）：稼働消費の {1}% を補填（125%以上で待機不要の永久稼働）</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>結晶花を採取（損失あり）</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>入植者に命じて結晶花を手作業で砕いて採取します。成長段階2（15%以上）から凝縮された野生・不純物マナ結晶を回収でき（段階5で最大6個）、蓄積エネルギーの約{0}%と未凝縮分は周囲の大気へ放出されます。</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>蓄積エーテル: {0} / {1} u ({2} · 段階 {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>外殻: {0} · 核: 野生エーテル ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>核: 野生エーテル ({0} u · 不純物外殻なし)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>虚空の靄 ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>死霊の瘴気 ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>アニマの恩寵 ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>結晶化中 (濃度 &gt; 200%): 余剰マナと不純物を吸収</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>安定均衡 (濃度 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>逆昇華中 (&lt; 50%): 外側の有害な不純物殻を先に放出</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>逆昇華中 (&lt; 50%): 外側のアニマ殻を放出</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>逆昇華中 (&lt; 50%): 最後に野生エーテル核を大気へ還元</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>エーテル出力</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>エーテル共鳴</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>エーテル源</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>エーテル特性</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} エーテル (上限 {1}%) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>共鳴する魔導素材から作られた作品。周囲に {0} の純粋エーテル（隣接セルへ42%）を安全な平衡濃度 {1}% まで放出し、同時に {2} の{3}を漂わせます。</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} 純粋エーテル (上限 {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>共鳴する魔導素材から作られた作品。密閉空間を過負荷にすることなく、{0} の清浄な純粋エーテル（隣接セルへ42%）を {1}% まで放出します。</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>生きたアニマの導管（全成長段階で有効）。周囲に {0} のエーテル（上限175%）と {1} の浄化{2}（魔術師のマナ回復+50%・死霊瘴気中和）を放ちます。</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} 純粋エーテル (上限 150%) · 鉱脈透過率 72%</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>岩盤に眠る天然の魔晶鉱脈。未採掘の間は {0} の純粋エーテル（上限150%）を滲み出させ、72% の透過率で山岩越しにマナ流を伝えます。</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} 環境エーテル吸収 (本数に応じ増加)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>周囲のセル（半径2.2）から環境エーテルを {0} 吸収して知識の樹を養います。成木は65%の維持量を消費し、マップ上の本数が増えるほど消費量が非線形に増加します。エーテルが25%未満になると枯死し、木材も得られません。</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>安定晶花：&gt;200% で吸収 ({0}) · &lt;50% で放出 (最大 {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>天然の結晶ジオード安定器（容量300単位）。濃度200%超で余剰マナと不純物を吸収し、50%未満になると蓄えたエッセンスを逆昇華して空気中へ戻します（有害な外殻を先に、野生エーテル核を最後に放出）。</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>寄生マナ吸収源（マップのパラサイト軟上限に加算）</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>魔力寄生性の低木。パラサイトと魔術師の総数がマップの軟上限を超えると、全体のマナ回復速度が低下します。</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (腐敗時)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>腐敗した遺骸は {0} の{1}をエーテル場へ放出し、生者のマナ回復を50%鈍らせる一方、アンデッドの傷を癒やします。</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (中心上限 85% / 周囲 {2})</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>異界の裂け目。設置セルに {0} の{1}（上限85%）、隣接セルに {2}（上限65%、遮断壁・濾過壁で隔離可能）を滲出させます。</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} エーテル · 排気 {1} {2}</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>待機中 (燃焼時: {0} エーテル · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>マナ結晶を燃やして周囲の作業台を加速する際、マナ坩堝は溶解エッセンスの排気を室内へ放出します（隣接セルへ35%）：
+• 純粋結晶: +2.4%/s エーテル · +3.0%/s 野生エーテル滓
+• アニマ結晶: +3.2%/s エーテル · +2.0%/s アニマの恩寵
+• 野生結晶: +5.6%/s エーテル · +5.4%/s 野生エーテル
+• 死霊結晶: +2.4%/s エーテル · +3.2%/s 死霊の瘴気
+• 虚空結晶: +3.2%/s エーテル · +3.0%/s 虚空の靄</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} 純粋エーテル (上限 115%) · 5セル指向性通風</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} 純粋エーテル (上限 115%) · +0.8%/s {1} · 5セル通風</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>魔晶鉱石または知識の木材を燃料とするローテク指向性エーテル火鉢。電力不要で通路を照らし暖めつつ +4.0%/s の純粋エーテル（上限115%）を放ち、坑道に沿って5セルの通風流を送り出します。</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} 貧マナ域安定化 (上限100%) · 6セル指向性微風</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>魔術師が維持するエーテル循環ノード。燃料や電力なしで6セルの清浄な指向性エーテル微風を坑道や工房へ送り、100%未満の空間を +2.4%/s で安定化させます。</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} 地下純粋エーテル (上限 135%) · 放射脈動</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>厚い岩盤屋根または地下階層に設置する地脈井戸（「山の心臓」）。電力・燃料不要で深層岩盤から +18%/s の清浄な大地エーテル（上限135%）を汲み上げ、洞窟ホールへ放射状の循環脈動を送ります。</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>エーテル風車：周囲の作業台速度 +{0}% (最大 +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>エーテル流を捕捉：作業台速度最大 +35% ＆ 気流中継</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>電力不要の中世垂直軸エーテル風車。局所エーテル流速（谷風、通風火鉢、エーテルの微風、山の心臓）に応じて回転し、半径4.9セル内の作業台を最大 +35% 加速させます。</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>彫刻/芸術家具時: {0}..{1} エーテル + {2} {3} · 壁透過 72%</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>彫刻/芸術家具時: {0}..{1} 純粋エーテル · 壁透過 72%</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>素材スタックのままではエーテルを放出しません。彫刻や芸術刻印付き家具（CompArt）に加工すると、サイズと品質に応じて環境エーテルを常時放射します。壁・扉の透過率は 72% / 85% です。</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>濃縮100単位 · 坩堝燃料: 作業速度 +{0}% (排気 {1} {2})</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>エーテル結晶化機で100単位から凝縮（または野生マナ晶花から採取）。マナ坩堝で燃やすと作業台速度 +{0}% を付与し、{1} エーテルと {2} {3}を排気します。</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>気流: {0}% エーテル · 流速 {1} c/s ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>上昇中 ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>低下中 ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>安定 →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>拠点12時間気圧傾向: {0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>消灯中 · 通風方向: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/s アニマの恩寵</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>エーテル通風送出中 ({0}, {1}セル) · +4.0%/s 純粋エーテル (上限115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>風向: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>このエーテル微風ノードがマナ流を送り出す方向を90度回転させます。</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>エーテルの微風を解除</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>召喚されたエーテル微風ノードを消散させ、予約マナを解放します。</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>エーテル循環中 ({0}, {1}セル) · 維持者: {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>エーテル循環中 ({0}, {1}セル) · +2.4%/s 空間安定化</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>休止中: 厚い岩盤屋根（山岳屋根）または地下階層が必要</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>大地レイ脈活性 ({0}% / 135%) · +18%/s 地下純粋エーテル＆放射循環</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>設置範囲のすべてが厚い岩盤屋根（Overhead Mountain）の下、または地下階層である必要があります。</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>別の「山の心臓」地脈井戸に近すぎます（最低 {0} セル離してください）。</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>ローター停止中 (流速 {0} c/s, {1}% エーテル) — エーテル気流や火鉢の通風路に設置してください</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>ローター回転中 ({0} c/s, {1}% RPM) · 周囲の作業台: +{2}% 速度</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>エーテルトラップ停止中（電力不足またはオフ）</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>エーテルトラップ非稼働（未精製魔晶石が必要）</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>エーテル保持中: 半径 {0} · 平均密度 {1}% · 風抑制 {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>結晶: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>鐘の抑制機に装填するマナ結晶の種類を選択します（最大4個・切替時に装填済みを排出）。種類で性能が変化: 虚空 1.35x (+1.0r)、死霊 1.15x (+0.5r)、純粋 1.00x、暴走 0.85x (+0.5r)、アニマ 0.70x。</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>結晶装填待ち（0/4 · 対象: {0}）</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>抑制中（{0} {1}/{2} · 出力 {3}% · 半径 {4}）: 回収 {5}/ステップ</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>栽培可能な魔導低木（成長度に応じて増減、数値は成熟度100%時）。最大 {0} の周囲エーテル（密度上限 {1}%）と {2} の浄化性「{3}」を穏やかに放出する。</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>未紐付</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>紐付：{0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>この死霊支配のオベリスクを同一マップ上のネクロマンサーに紐付けます（1人あたり最大4基）。8.9マス以内のコロニーの心と接続し、壊死マナクリスタル（2日に1個消費）を装填している間、安全なアンデッド支配枠を+5します。</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>このマップに魔法使いの入植者がいません</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>紐付を解除</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} はこのマップで既に {1}/{2} 基のオベリスクに紐付けられています。</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>紐付先：{0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>コロニーの心：接続中</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>コロニーの心：範囲外（8.9マス）</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>稼働中：アンデッド支配枠 +{0}</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>停止中：壊死マナクリスタルが必要</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>停止中：オフ</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>停止中：ネクロマンサーを紐付けてください</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>停止中：紐付先のネクロマンサーが別マップ</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

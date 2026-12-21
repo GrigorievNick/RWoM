@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MakeManaweave.label>Manadokuma</TM_MakeManaweave.label>
+  <TM_MakeManaweave.description>Manayı, majisiti ve kumaşı manadokumaya örün</TM_MakeManaweave.description>
+  <TM_MakeManaweave.jobString>mana dokunuyor</TM_MakeManaweave.jobString>
+  <TM_MakeArcalleum.label>arkaleum</TM_MakeArcalleum.label>
+  <TM_MakeArcalleum.description>Çeliği, yeşim taşını, gümüşü ve majisiti arkaleum alaşımında eritin</TM_MakeArcalleum.description>
+  <TM_MakeArcalleum.jobString>Arkaleum eritiliyor</TM_MakeArcalleum.jobString>
+</LanguageData>

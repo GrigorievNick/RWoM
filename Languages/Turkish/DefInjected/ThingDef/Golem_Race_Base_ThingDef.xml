@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StoneGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_StoneGolem.description>
+  <TM_StoneGolem.label>Taş golem</TM_StoneGolem.label>
+  <TM_StoneGolem.tools.0.label>parçala</TM_StoneGolem.tools.0.label>
+  <TM_StoneGolem.tools.1.label>sol yumruk</TM_StoneGolem.tools.1.label>
+  <TM_StoneGolem.tools.2.label>sağ yumruk</TM_StoneGolem.tools.2.label>
+  <TM_SandstoneGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_SandstoneGolem.description>
+  <TM_SandstoneGolem.label>kumtaşı golem</TM_SandstoneGolem.label>
+  <TM_SandstoneGolem.tools.0.label>parçala</TM_SandstoneGolem.tools.0.label>
+  <TM_SandstoneGolem.tools.1.label>sol yumruk</TM_SandstoneGolem.tools.1.label>
+  <TM_SandstoneGolem.tools.2.label>sağ yumruk</TM_SandstoneGolem.tools.2.label>
+  <TM_LimestoneGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_LimestoneGolem.description>
+  <TM_LimestoneGolem.label>kireçtaşı golem</TM_LimestoneGolem.label>
+  <TM_LimestoneGolem.tools.0.label>parçala</TM_LimestoneGolem.tools.0.label>
+  <TM_LimestoneGolem.tools.1.label>sol yumruk</TM_LimestoneGolem.tools.1.label>
+  <TM_LimestoneGolem.tools.2.label>sağ yumruk</TM_LimestoneGolem.tools.2.label>
+  <TM_GraniteGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_GraniteGolem.description>
+  <TM_GraniteGolem.label>granit golem</TM_GraniteGolem.label>
+  <TM_GraniteGolem.tools.0.label>parçala</TM_GraniteGolem.tools.0.label>
+  <TM_GraniteGolem.tools.1.label>sol yumruk</TM_GraniteGolem.tools.1.label>
+  <TM_GraniteGolem.tools.2.label>sağ yumruk</TM_GraniteGolem.tools.2.label>
+  <TM_SlateGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_SlateGolem.description>
+  <TM_SlateGolem.label>arduvaz golem</TM_SlateGolem.label>
+  <TM_SlateGolem.tools.0.label>parçala</TM_SlateGolem.tools.0.label>
+  <TM_SlateGolem.tools.1.label>sol yumruk</TM_SlateGolem.tools.1.label>
+  <TM_SlateGolem.tools.2.label>sağ yumruk</TM_SlateGolem.tools.2.label>
+  <TM_MarbleGolem.description>Taştan yaratılmış ve büyüyle canlandırılmış basit bir golem.</TM_MarbleGolem.description>
+  <TM_MarbleGolem.label>mermer golem</TM_MarbleGolem.label>
+  <TM_MarbleGolem.tools.0.label>parçala</TM_MarbleGolem.tools.0.label>
+  <TM_MarbleGolem.tools.1.label>sol yumruk</TM_MarbleGolem.tools.1.label>
+  <TM_MarbleGolem.tools.2.label>sağ yumruk</TM_MarbleGolem.tools.2.label>
+  <TM_MechaGolem.label>meka-golem</TM_MechaGolem.label>
+  <TM_MechaGolem.description>İşlenmemiş malzemeden yaratılmış ve devreler ile büyünün birleşimi sayesinde temel özerklik kazanmış bir golem.</TM_MechaGolem.description>
+  <TM_MechaGolem.tools.0.label>kırılmış gövde</TM_MechaGolem.tools.0.label>
+  <TM_MechaGolem.tools.1.label>sol yumruk</TM_MechaGolem.tools.1.label>
+  <TM_MechaGolem.tools.2.label>meka-balta</TM_MechaGolem.tools.2.label>
+  <TM_MechaGolem.tools.3.label>meka-kılıç</TM_MechaGolem.tools.3.label>
+  <TM_MechaGolem.tools.4.label>sağ yumruk</TM_MechaGolem.tools.4.label>
+  <TM_MechaGolem.tools.5.label>meka-çekiç</TM_MechaGolem.tools.5.label>
+  <TM_FleshGolem.label>et golem</TM_FleshGolem.label>
+  <TM_FleshGolem.description>Diğer yaratıkların etinden, kemiğinden ve organlarından yaratılmış ve biyomühendislik ile büyünün birleşimi sayesinde temel özerklik kazanmış bir golem.</TM_FleshGolem.description>
+  <TM_FleshGolem.tools.0.label>kan</TM_FleshGolem.tools.0.label>
+  <TM_FleshGolem.tools.1.label>dişler</TM_FleshGolem.tools.1.label>
+  <TM_FleshGolem.tools.2.label>sol yumruk</TM_FleshGolem.tools.2.label>
+  <TM_FleshGolem.tools.3.label>sol kalkan</TM_FleshGolem.tools.3.label>
+  <TM_FleshGolem.tools.4.label>sol satır</TM_FleshGolem.tools.4.label>
+  <TM_FleshGolem.tools.5.label>sağ yumruk</TM_FleshGolem.tools.5.label>
+  <TM_FleshGolem.tools.6.label>sağ kalkan</TM_FleshGolem.tools.6.label>
+  <TM_FleshGolem.tools.7.label>sağ satır</TM_FleshGolem.tools.7.label>
+  <TM_HollowGolem.label>boşluk golemi</TM_HollowGolem.label>
+  <TM_HollowGolem.description>Yoğunlaştırılmış büyü ve arkana katalizörlerden yaratılmış bir golem. Boşluk golemini çevreleyen zırh, büyülü merkezi fiziksel bir yere bağlar ve onu dış etkilerden korur. Sıra dışı doğasına rağmen bu golem birçok görevi yerine getirebilir ve sıradan canlıların erişemediği enerji biçimlerini kullanabilir.</TM_HollowGolem.description>
+  <TM_HollowGolem.verbs.0.label>yakıcı enerji</TM_HollowGolem.verbs.0.label>
+  <TM_HollowGolem.verbs.1.label>yıldırımlar</TM_HollowGolem.verbs.1.label>
+  <TM_HollowGolem.verbs.2.label>buz parçaları</TM_HollowGolem.verbs.2.label>
+  <TM_HollowGolem.verbs.3.label>karanlık yıldırım</TM_HollowGolem.verbs.3.label>
+  <TM_HollowGolem.tools.0.label>pençe</TM_HollowGolem.tools.0.label>
+  <TM_HollowGolem.tools.1.label>çürüme dokunuşu</TM_HollowGolem.tools.1.label>
+  <TM_HollowGolem.tools.2.label>boşluk baltası</TM_HollowGolem.tools.2.label>
+  <TM_HollowGolem.tools.3.label>boşluk asası</TM_HollowGolem.tools.3.label>
+  <TM_MaharalGolem.label>Maharal golemi</TM_MaharalGolem.label>
+  <TM_MaharalGolem.description>Deriyle kaplanmış şekillendirilmiş taştan yaratılmış bir golem. Dayanıklı yapı büyü ile zanaatkârlığı birleştirir.</TM_MaharalGolem.description>
+  <TM_MaharalGolem.tools.0.label>sol yumruk</TM_MaharalGolem.tools.0.label>
+  <TM_MaharalGolem.tools.1.label>sağ yumruk</TM_MaharalGolem.tools.1.label>
+  <TM_StrawGolem.label>saman golem</TM_StrawGolem.label>
+  <TM_StrawGolem.description>İnsan görünümünde eldeki malzemelerden toplanmış bir golem. Çelimsizdir ancak basit işler için faydalı bir işçidir.</TM_StrawGolem.description>
+  <TM_StrawGolem.tools.0.label>sol yumruk</TM_StrawGolem.tools.0.label>
+  <TM_StrawGolem.tools.1.label>sağ yumruk</TM_StrawGolem.tools.1.label>
+  <TM_WoodGolem.label>ahşap golem</TM_WoodGolem.label>
+  <TM_WoodGolem.description>Ahşap ve taş iskelet içine hapsedilmiş büyülü enerji. Çok yönlü ancak kısa ömürlü bir yardımcı.</TM_WoodGolem.description>
+  <TM_WoodGolem.tools.0.label>ruh darbesi</TM_WoodGolem.tools.0.label>
+  <TM_WoodGolem.tools.1.label>iskelet kırıcı</TM_WoodGolem.tools.1.label>
+  <TM_SilkGolem.label>ipek golem</TM_SilkGolem.label>
+  <TM_SilkGolem.description>Dost canlısı ve ifadeli bir yüzü olan, sümüklü böceği andıran kumaş ve ipliklerden şekilsiz bir kütle.</TM_SilkGolem.description>
+  <TM_SilkGolem.tools.0.label>ağır darbe</TM_SilkGolem.tools.0.label>
+  <TM_FleshGolem_Corpse.label>et golem cesedi</TM_FleshGolem_Corpse.label>
+  <TM_FleshGolem_Corpse.description>et golem cesedi</TM_FleshGolem_Corpse.description>
+  <TM_FleshGolem_Leather.label>et golem derisi</TM_FleshGolem_Leather.label>
+  <TM_FleshGolem_Leather.description>et golem derisi</TM_FleshGolem_Leather.description>
+  <TM_FleshGolem_Leather.stuffProps.stuffAdjective>et golem derisi</TM_FleshGolem_Leather.stuffProps.stuffAdjective>
+  <TM_GraniteGolem_Corpse.label>granit golem cesedi</TM_GraniteGolem_Corpse.label>
+  <TM_GraniteGolem_Corpse.description>granit golem cesedi</TM_GraniteGolem_Corpse.description>
+  <TM_GraniteGolem_Leather.label>granit golem derisi</TM_GraniteGolem_Leather.label>
+  <TM_GraniteGolem_Leather.description>granit golem derisi</TM_GraniteGolem_Leather.description>
+  <TM_GraniteGolem_Leather.stuffProps.stuffAdjective>granit golem derisi</TM_GraniteGolem_Leather.stuffProps.stuffAdjective>
+  <TM_HollowGolem_Corpse.label>boşluk golemi cesedi</TM_HollowGolem_Corpse.label>
+  <TM_HollowGolem_Corpse.description>boşluk golemi cesedi</TM_HollowGolem_Corpse.description>
+  <TM_LimestoneGolem_Corpse.label>kireçtaşı golem cesedi</TM_LimestoneGolem_Corpse.label>
+  <TM_LimestoneGolem_Corpse.description>kireçtaşı golem cesedi</TM_LimestoneGolem_Corpse.description>
+  <TM_LimestoneGolem_Leather.label>kireçtaşı golem derisi</TM_LimestoneGolem_Leather.label>
+  <TM_LimestoneGolem_Leather.description>kireçtaşı golem derisi</TM_LimestoneGolem_Leather.description>
+  <TM_LimestoneGolem_Leather.stuffProps.stuffAdjective>kireçtaşı golem derisi</TM_LimestoneGolem_Leather.stuffProps.stuffAdjective>
+  <TM_MaharalGolem_Corpse.label>Maharal golemi cesedi</TM_MaharalGolem_Corpse.label>
+  <TM_MaharalGolem_Corpse.description>Maharal golemi cesedi</TM_MaharalGolem_Corpse.description>
+  <TM_MarbleGolem_Corpse.label>mermer golem cesedi</TM_MarbleGolem_Corpse.label>
+  <TM_MarbleGolem_Corpse.description>mermer golem cesedi</TM_MarbleGolem_Corpse.description>
+  <TM_MarbleGolem_Leather.label>mermer golem derisi</TM_MarbleGolem_Leather.label>
+  <TM_MarbleGolem_Leather.description>mermer golem derisi</TM_MarbleGolem_Leather.description>
+  <TM_MarbleGolem_Leather.stuffProps.stuffAdjective>mermer golem derisi</TM_MarbleGolem_Leather.stuffProps.stuffAdjective>
+  <TM_MechaGolem_Corpse.label>meka-golem cesedi</TM_MechaGolem_Corpse.label>
+  <TM_MechaGolem_Corpse.description>meka-golem cesedi</TM_MechaGolem_Corpse.description>
+  <TM_MechaGolem_Meat.label>meka-golem eti</TM_MechaGolem_Meat.label>
+  <TM_MechaGolem_Meat.description>meka-golem eti</TM_MechaGolem_Meat.description>
+  <TM_SandstoneGolem_Corpse.label>kumtaşı golem cesedi</TM_SandstoneGolem_Corpse.label>
+  <TM_SandstoneGolem_Corpse.description>kumtaşı golem cesedi</TM_SandstoneGolem_Corpse.description>
+  <TM_SandstoneGolem_Leather.label>kumtaşı golem derisi</TM_SandstoneGolem_Leather.label>
+  <TM_SandstoneGolem_Leather.description>kumtaşı golem derisi</TM_SandstoneGolem_Leather.description>
+  <TM_SandstoneGolem_Leather.stuffProps.stuffAdjective>kumtaşı golem derisi</TM_SandstoneGolem_Leather.stuffProps.stuffAdjective>
+  <TM_SlateGolem_Corpse.label>arduvaz golem cesedi</TM_SlateGolem_Corpse.label>
+  <TM_SlateGolem_Corpse.description>arduvaz golem cesedi</TM_SlateGolem_Corpse.description>
+  <TM_SlateGolem_Leather.label>arduvaz golem derisi</TM_SlateGolem_Leather.label>
+  <TM_SlateGolem_Leather.description>arduvaz golem derisi</TM_SlateGolem_Leather.description>
+  <TM_SlateGolem_Leather.stuffProps.stuffAdjective>arduvaz golem derisi</TM_SlateGolem_Leather.stuffProps.stuffAdjective>
+  <TM_StoneGolem_Corpse.label>taş golem cesedi</TM_StoneGolem_Corpse.label>
+  <TM_StoneGolem_Corpse.description>taş golem cesedi</TM_StoneGolem_Corpse.description>
+  <TM_StoneGolem_Leather.label>taş golem derisi</TM_StoneGolem_Leather.label>
+  <TM_StoneGolem_Leather.description>taş golem derisi</TM_StoneGolem_Leather.description>
+  <TM_StoneGolem_Leather.stuffProps.stuffAdjective>taş golem derisi</TM_StoneGolem_Leather.stuffProps.stuffAdjective>
+</LanguageData>

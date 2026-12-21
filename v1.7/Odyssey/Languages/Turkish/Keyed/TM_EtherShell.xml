@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EtherShell_eff>Verimlilik</TM_EtherShell_eff>
+  <TM_EtherShell_eff_desc>Seviye başına mana maliyetini %10 azaltır, en fazla üç seviye.</TM_EtherShell_eff_desc>
+  <TM_EtherShell_AlreadyProtected>Bu karakterde zaten bir eter kabuğu var.</TM_EtherShell_AlreadyProtected>
+  <TM_EtherShell_Unavailable>Eter Kabuğu kullanılamıyor.</TM_EtherShell_Unavailable>
+  <TM_EtherShell_ver>Süre</TM_EtherShell_ver>
+  <TM_EtherShell_ver_desc>Seviye başına temel sürenin %25'ini ekler: 30, 36 veya 42 saat. Parşömenler ve asalar 24 saatte kalır.</TM_EtherShell_ver_desc>
+</LanguageData>

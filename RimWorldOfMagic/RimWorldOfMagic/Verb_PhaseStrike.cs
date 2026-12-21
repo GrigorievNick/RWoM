@@ -20,6 +20,39 @@ namespace TorannMagic
         private static readonly Color bladeColor = new Color(160f, 160f, 160f);
         private static readonly Material bladeMat = MaterialPool.MatFrom("Spells/cleave", false);
 
+        /// <summary>
+        /// Nominal AoE slash radius displayed to the player (2.0 + 0.5 * Phased Reach level).
+        /// </summary>
+        internal static float GetDisplayStrikeAoERadius(int verLevel) => 2f + 0.5f * Mathf.Max(0, verLevel);
+
+        /// <summary>
+        /// GenRadial.NumCellsInRadius uses strict inequality (distSq &lt; r*r), which drops exact cardinal
+        /// cells at integer radii 2.0 (ver=0) and 3.0 (ver=2). A +0.05f epsilon makes <= (2.0 + 0.5*ver)
+        /// inclusive without ever spilling into the next integer squared distance.
+        /// </summary>
+        internal static float GetStrikeAoERadius(int verLevel) => GetDisplayStrikeAoERadius(verLevel) + 0.05f;
+
+        internal static void ResolveSkillLevels(Pawn owner, TMAbilityDef ability, out int verLevel, out int pwrLevel)
+        {
+            verLevel = owner != null && ability != null ? TM_Calc.GetSkillVersatilityLevel(owner, ability) : 0;
+            pwrLevel = owner != null && ability != null ? TM_Calc.GetSkillPowerLevel(owner, ability) : 0;
+            var might = owner?.GetCompAbilityUserMight()?.ExistingMightData;
+            if (might != null && ability != null)
+            {
+                verLevel = Math.Max(verLevel, might.GetSkill_Versatility(ability)?.level ?? 0);
+                pwrLevel = Math.Max(pwrLevel, might.GetSkill_Power(ability)?.level ?? 0);
+            }
+        }
+
+        public override float HighlightFieldRadiusAroundTarget(out bool needLOSToCenter)
+        {
+            needLOSToCenter = false;
+            Pawn owner = ClassProgression.SpiritRebirthCasting.SkillOwner(CasterPawn, Ability) ?? Ability?.Pawn ?? CasterPawn;
+            TMAbilityDef def = (Ability?.Def as TMAbilityDef) ?? (UseAbilityProps?.abilityDef as TMAbilityDef) ?? TorannMagicDefOf.TM_PhaseStrike;
+            ResolveSkillLevels(owner, def, out int ver, out _);
+            return GetStrikeAoERadius(ver);
+        }
+
         public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
         {
             return targ.IsValid && targ.Cell != root && TM_Teleport.CanMove(CasterPawn, targ.Cell)
@@ -66,8 +99,7 @@ namespace TorannMagic
             TMAbilityDef ability = Ability?.Def as TMAbilityDef;
             if (comp == null || ability == null) return false;
             Pawn owner=Ability.Pawn ?? pawn;
-            verVal = TM_Calc.GetSkillVersatilityLevel(owner, ability);
-            pwrVal = TM_Calc.GetSkillPowerLevel(owner, ability);
+            ResolveSkillLevels(owner, ability, out verVal, out pwrVal);
             dmgNum = Mathf.RoundToInt(ClassProgression.BladeMartialCast.StrikeDamage(pawn,owner) * ability.weaponDamageFactor);
             if (!pawn.IsColonist && ModOptions.Settings.Instance.AIHardMode) dmgNum += 10;
 
@@ -79,7 +111,7 @@ namespace TorannMagic
             Odyssey.ManualTravelSafety.Settle(Ability);
             try
             {
-                SearchForTargets(destination, 2f + .5f * verVal, map, pawn);
+                SearchForTargets(destination, GetStrikeAoERadius(verVal), map, pawn);
                 DrawBlade(pawn.Position.ToVector3Shifted(), 4f + verVal);
                 if (pawn.IsColonist)
                 {
@@ -133,7 +165,7 @@ namespace TorannMagic
             if (Visuals.TM_WaylithShaderEngine.UseGpuShaders && CasterPawn?.Map != null)
             {
                 var pal = Visuals.TM_SchoolVisualProfile.ResolvePalette(CasterPawn);
-                Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(CasterPawn.Map, center, Mathf.Clamp(magnitude * 0.65f, 1.45f, 3.2f), CasterPawn.Rotation.AsAngle, 3.2f, 0.46f, pal.Primary, pal.Glow);
+                Visuals.TM_GpuSkillVfxDirector.SpawnMartialArc(CasterPawn.Map, center, Mathf.Clamp(magnitude * 0.65f, 1.45f, 4.6f), CasterPawn.Rotation.AsAngle, 3.2f, 0.46f, pal.Primary, pal.Glow);
                 Visuals.TM_GpuSkillVfxDirector.SpawnEjecta(CasterPawn.Map, center, 0.85f, pal.School, pal.Primary, pal.Glow, 0.80f);
                 return;
             }

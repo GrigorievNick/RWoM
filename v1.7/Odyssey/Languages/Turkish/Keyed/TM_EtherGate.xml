@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EtherGateSummon>Eter hizmetkârı çağır</TM_EtherGateSummon>
+  <TM_EtherGateSummonDesc>Bir gün boyunca taşıyıcı hizmetkâr çağırmak için 100 majoyakıt harcayın. Yiyecek, uyku veya hava gerektirmez. Ayrıca başlangıç Madencilik becerisi 10 ile maden kazar ve başlangıç İnşaat becerisi 5 ile inşa eder. İş önceliği: inşaat, belirlenmiş madencilik, ardından taşıma.</TM_EtherGateSummonDesc>
+  <TM_EtherGateUnavailable>Eter kapısı bir haritaya yerleştirilmiş, grubunuza ait ve açık olmalıdır.</TM_EtherGateUnavailable>
+  <TM_EtherGateNoFuel>100 majoyakıt gerektirir.</TM_EtherGateNoFuel>
+  <TM_EtherGateNoLanding>Kapının yanında hizmetkâr için güvenli alan yok.</TM_EtherGateNoLanding>
+  <TM_EtherGateFailed>Çağırma başarısız oldu. Majoyakıt tüketilmedi.</TM_EtherGateFailed>
+  <TM_EtherGateBusy>Çağırma devam ediyor.</TM_EtherGateBusy>
+  <TM_EtherServantRemaining>Kalan süre: {0}</TM_EtherServantRemaining>
+</LanguageData>

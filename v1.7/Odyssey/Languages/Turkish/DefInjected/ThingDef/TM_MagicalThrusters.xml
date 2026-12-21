@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SmallMagicalThruster.label>küçük büyülü itici</TM_SmallMagicalThruster.label>
+  <TM_SmallMagicalThruster.description>Grav gemisi menzilini artıran bir majoyakıt iticisi. Majoyakıtı bağlı mana fenerleri aracılığıyla aynı grav gemisindeki depolardan çeker. Yerleşik deposu yoktur ve mana, kimyakıt veya astroyakıt kullanamaz. Bağlı bir grav motoru, altyapı ve dışarı bakan engelsiz bir egzoz gerektirir. Yakıt, grav gemisi fırlatıldığında harcanır.</TM_SmallMagicalThruster.description>
+  <TM_LargeMagicalThruster.label>büyük büyülü itici</TM_LargeMagicalThruster.label>
+  <TM_LargeMagicalThruster.description>Grav gemisi menzilini artıran bir majoyakıt iticisi. Majoyakıtı bağlı mana fenerleri aracılığıyla aynı grav gemisindeki depolardan çeker. Yerleşik deposu yoktur ve mana, kimyakıt veya astroyakıt kullanamaz. Bağlı bir grav motoru, altyapı ve dışarı bakan engelsiz bir egzoz gerektirir. Yakıt, grav gemisi fırlatıldığında harcanır.</TM_LargeMagicalThruster.description>
+</LanguageData>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneImplanter_Lesser.label>küçük arkana implantlayıcı</TM_ArcaneImplanter_Lesser.label>
+  <TM_ArcaneImplanter_Lesser.description>Herhangi bir doğal organı, temel protezi veya I–II. seviye büyülü implantı arkana rezonans gücüyle saniyeler içinde yerleştiren tek kullanımlık rünlü kaynaştırma mührü.\n\nAmeliyathane veya ilaç gerektirmez, cerrahi başarısızlık riski olmadan %100 başarı sağlar ve koloni üyesini bir günlük anestezi komasına sokmaz.</TM_ArcaneImplanter_Lesser.description>
+  <TM_ArcaneImplanter.label>büyük arkana implantlayıcı</TM_ArcaneImplanter.label>
+  <TM_ArcaneImplanter.description>HERHANGİ bir protezi, biyonik parçayı, arkotek veya mod implantını ya da organ ikamesini anında yerleştirebilen tek kullanımlık egemen Arkalleum matrisi.\n\nAmeliyat masası, ilaç ve anestezi koması olmadan %100 başarı garanti eder — taze ampütasyon yaralarını doğrudan savaş alanında anında mühürler.</TM_ArcaneImplanter.description>
+  <TM_RunicMageArm.label>rünlü büyücü kolu</TM_RunicMageArm.label>
+  <TM_RunicMageArm.description>Eklemli rünlü kol protezi (%105 verimlilik, -%6 nişan/büyü gecikmesi, -%5 yetenek bekleme süresi).</TM_RunicMageArm.description>
+  <TM_AetherMageArm.label>eter büyücü kolu</TM_AetherMageArm.label>
+  <TM_AetherMageArm.description>Mana kumaşı ve yeşimden arkana kol protezi (%120 verimlilik, -%12 büyü/nişan gecikmesi, -%8 bekleme süresi, +%8 büyü ve teknik gücü).</TM_AetherMageArm.description>
+  <TM_SovereignMageArm.label>egemen arkalleum kolu</TM_SovereignMageArm.label>
+  <TM_SovereignMageArm.description>Ustalık eseri Arkalleum kol protezi (%135 verimlilik, -%18 büyü/nişan gecikmesi, -%12 bekleme süresi, +%15 büyü ve teknik gücü, +%8 bekleme süresi sıfırlama şansı).</TM_SovereignMageArm.description>
+  <TM_RunicStriderLeg.label>rünlü gezgin bacağı</TM_RunicStriderLeg.label>
+  <TM_RunicStriderLeg.description>Majisit güçlendirmeli bacak protezi (%105 verimlilik, +0.15 hız, +2 kaçınma).</TM_RunicStriderLeg.description>
+  <TM_AetherStriderLeg.label>eter gezgin bacağı</TM_AetherStriderLeg.label>
+  <TM_AetherStriderLeg.description>Mana kumaşı lifli bacak protezi (%120 verimlilik, +0.35 hız, +4 kaçınma, +15 kg taşıma kapasitesi).</TM_AetherStriderLeg.description>
+  <TM_SovereignStriderLeg.label>egemen gezgin bacağı</TM_SovereignStriderLeg.label>
+  <TM_SovereignStriderLeg.description>Asılı Arkalleum bacak protezi (%135 verimlilik, +0.55 hız, +7 kaçınma, +30 kg taşıma kapasitesi, -%6 dayanıklılık maliyeti).</TM_SovereignStriderLeg.description>
+  <TM_ArcaneOculus.label>kâhin gözü</TM_ArcaneOculus.label>
+  <TM_ArcaneOculus.description>Gerçek görüş rünlü kristal göz (%125 görüş, +2 atış isabeti, +%10 büyü direnci, 14 hücre yarıçapındaki görünmez düşmanları ortaya çıkarır).</TM_ArcaneOculus.description>
+  <TM_SovereignOculus.label>egemen kâhin gözü</TM_SovereignOculus.label>
+  <TM_SovereignOculus.description>Mana akışlarını doğrudan gören astral göz (%140 görüş, +4 isabet, +%18 büyü direnci, +%10 sınıf deneyimi, 22 hücre yarıçapındaki görünmez düşmanları ortaya çıkarır).</TM_SovereignOculus.description>
+  <TM_RunicSpine.label>rünlü omurga</TM_RunicSpine.label>
+  <TM_RunicSpine.description>Büyülü omurga sütunu (%115 verimlilik, +35 kg taşıma kapasitesi, +%15 azami dayanıklılık ve yenilenme, +%10 psi duyarlılığı).</TM_RunicSpine.description>
+  <TM_SovereignSpine.label>egemen ley omurgası</TM_SovereignSpine.label>
+  <TM_SovereignSpine.description>Arkalleum omurga iskeleti (%130 verimlilik, +60 kg taşıma kapasitesi, +%25 azami dayanıklılık ve yenilenme, +%10 azami mana, +%20 psi duyarlılığı).</TM_SovereignSpine.description>
+  <TM_RunicHeart.label>rünlü mana kalbi</TM_RunicHeart.label>
+  <TM_RunicHeart.description>Kalp krizine karşı bağışık kristal kalp (%110 dolaşım, +%12 azami mana, +%15 mana yenilenmesi).</TM_RunicHeart.description>
+  <TM_LeylineHeart.label>ley hattı mana kalbi</TM_LeylineHeart.label>
+  <TM_LeylineHeart.description>Egemen Arkalleum kalp çekirdeği (%125 dolaşım, +%25 azami mana, +%30 mana yenilenmesi, -%8 mana maliyeti, Büyülü tükenmeyi temizler).</TM_LeylineHeart.description>
+  <TM_AetherLung.label>eter akciğeri</TM_AetherLung.label>
+  <TM_AetherLung.description>Mana kumaşı solunum organı (%120 solunum, +%25 toksin koruması, -%8 dayanıklılık maliyeti, +%10 dayanıklılık yenilenmesi).</TM_AetherLung.description>
+  <TM_AlchemicalLiver.label>simyasal karaciğer</TM_AlchemicalLiver.label>
+  <TM_AlchemicalLiver.description>Büyülü dönüşüm organı (%125 kan filtrasyonu, +%20 toksin koruması, mana hastalığını ve mana iksirleri ile Syrrium toleransını aktif olarak temizler).</TM_AlchemicalLiver.description>
+  <TM_PurifierKidney.label>arındırıcı böbrek</TM_PurifierKidney.label>
+  <TM_PurifierKidney.description>Rünlü filtrasyon organı (%125 kan filtrasyonu, +%18 bağışıklık kazanım hızı, +%10 büyü direnci).</TM_PurifierKidney.description>
+</LanguageData>

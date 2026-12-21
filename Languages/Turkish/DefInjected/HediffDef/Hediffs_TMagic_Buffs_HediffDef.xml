@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Uncertainty.label>Belirsiz gelecek</TM_Uncertainty.label>
+  <TM_Uncertainty.description>Büyücülerin rütbe ilerlemesini kontrol etmek için kullanılır.</TM_Uncertainty.description>
+  <TM_SoothingBreeze_AuraHD.label>Yatıştırıcı aura</TM_SoothingBreeze_AuraHD.label>
+  <TM_SoothingBreeze_AuraHD.description>Yakındaki piyonları yatıştırıcı bir varlıkla saran aura.</TM_SoothingBreeze_AuraHD.description>
+  <TM_SoothingBreeze_AuraHD.stages.0.label>I</TM_SoothingBreeze_AuraHD.stages.0.label>
+  <TM_SoothingBreeze_AuraHD.stages.1.label>II</TM_SoothingBreeze_AuraHD.stages.1.label>
+  <TM_SoothingBreeze_AuraHD.stages.2.label>III</TM_SoothingBreeze_AuraHD.stages.2.label>
+  <TM_SoothingBreeze_AuraHD.stages.3.label>IV</TM_SoothingBreeze_AuraHD.stages.3.label>
+  <SoothingBreeze.label>Yatıştırıcı esinti</SoothingBreeze.label>
+  <SoothingBreeze.description>Ruhu sakinleştiren yatıştırıcı bir varlık.</SoothingBreeze.description>
+  <SoothingBreeze.stages.0.label>yatıştırıcı esinti</SoothingBreeze.stages.0.label>
+  <SoothingBreeze_I.label>Yatıştırıcı esinti</SoothingBreeze_I.label>
+  <SoothingBreeze_I.description>Ruhu sakinleştiren yatıştırıcı bir varlık.</SoothingBreeze_I.description>
+  <SoothingBreeze_I.stages.0.label>yatıştırıcı esinti</SoothingBreeze_I.stages.0.label>
+  <SoothingBreeze_II.label>Yatıştırıcı esinti</SoothingBreeze_II.label>
+  <SoothingBreeze_II.description>Ruhu sakinleştiren yatıştırıcı bir varlık.</SoothingBreeze_II.description>
+  <SoothingBreeze_II.stages.0.label>yatıştırıcı esinti</SoothingBreeze_II.stages.0.label>
+  <SoothingBreeze_III.label>Yatıştırıcı esinti</SoothingBreeze_III.label>
+  <SoothingBreeze_III.description>Ruhu sakinleştiren yatıştırıcı bir varlık.</SoothingBreeze_III.description>
+  <SoothingBreeze_III.stages.0.label>yatıştırıcı esinti</SoothingBreeze_III.stages.0.label>
+  <TM_InnerFire_AuraHD.label>Sıcaklık aurası</TM_InnerFire_AuraHD.label>
+  <TM_InnerFire_AuraHD.description>Sıcaklık ve güven üreten ve bahşeden bir aura.</TM_InnerFire_AuraHD.description>
+  <TM_InnerFire_AuraHD.stages.0.label>I</TM_InnerFire_AuraHD.stages.0.label>
+  <TM_InnerFire_AuraHD.stages.1.label>II</TM_InnerFire_AuraHD.stages.1.label>
+  <TM_InnerFire_AuraHD.stages.2.label>III</TM_InnerFire_AuraHD.stages.2.label>
+  <TM_InnerFire_AuraHD.stages.3.label>IV</TM_InnerFire_AuraHD.stages.3.label>
+  <InnerFireHD.label>İçsel Ateş</InnerFireHD.label>
+  <InnerFireHD.description>Ruhu güçlendirerek piyona yüksek dayanıklılık ve direnç kazandırır.</InnerFireHD.description>
+  <InnerFireHD.stages.0.label>I</InnerFireHD.stages.0.label>
+  <InnerFire_IHD.label>İçsel Ateş</InnerFire_IHD.label>
+  <InnerFire_IHD.description>Ruhu güçlendirerek piyona yüksek dayanıklılık ve direnç kazandırır.</InnerFire_IHD.description>
+  <InnerFire_IHD.stages.0.label>II</InnerFire_IHD.stages.0.label>
+  <InnerFire_IIHD.label>İçsel Ateş</InnerFire_IIHD.label>
+  <InnerFire_IIHD.description>Ruhu güçlendirerek piyona yüksek dayanıklılık ve direnç kazandırır.</InnerFire_IIHD.description>
+  <InnerFire_IIHD.stages.0.label>III</InnerFire_IIHD.stages.0.label>
+  <InnerFire_IIIHD.label>İçsel Ateş</InnerFire_IIIHD.label>
+  <InnerFire_IIIHD.description>Ruhu güçlendirerek piyona yüksek dayanıklılık ve direnç kazandırır.</InnerFire_IIIHD.description>
+  <InnerFire_IIIHD.stages.0.label>IV</InnerFire_IIIHD.stages.0.label>
+  <TM_RayOfHope_AuraHD.label>Umut aurası</TM_RayOfHope_AuraHD.label>
+  <TM_RayOfHope_AuraHD.description>İlham verici bir his doğuran ve bahşeden bir aura.</TM_RayOfHope_AuraHD.description>
+  <TM_RayOfHope_AuraHD.stages.0.label>I</TM_RayOfHope_AuraHD.stages.0.label>
+  <TM_RayOfHope_AuraHD.stages.1.label>II</TM_RayOfHope_AuraHD.stages.1.label>
+  <TM_RayOfHope_AuraHD.stages.2.label>III</TM_RayOfHope_AuraHD.stages.2.label>
+  <TM_RayOfHope_AuraHD.stages.3.label>IV</TM_RayOfHope_AuraHD.stages.3.label>
+  <RayofHope.label>Umut ışığı</RayofHope.label>
+  <RayofHope.description>Ruhu güçlendiren ilham verici bir varlık.</RayofHope.description>
+  <RayofHope.stages.0.label>Umut gölgesi</RayofHope.stages.0.label>
+  <RayofHope_I.label>Umut ışığı</RayofHope_I.label>
+  <RayofHope_I.description>Ruhu güçlendiren ilham verici bir varlık.</RayofHope_I.description>
+  <RayofHope_I.stages.0.label>Umut kıvılcımı</RayofHope_I.stages.0.label>
+  <RayofHope_II.label>Umut ışığı</RayofHope_II.label>
+  <RayofHope_II.description>Ruhu güçlendiren ilham verici bir varlık.</RayofHope_II.description>
+  <RayofHope_II.stages.0.label>Umut ışığı</RayofHope_II.stages.0.label>
+  <RayofHope_III.label>Umut ışığı</RayofHope_III.label>
+  <RayofHope_III.description>Ruhu güçlendiren ilham verici bir varlık.</RayofHope_III.description>
+  <RayofHope_III.stages.0.label>Umut feneri</RayofHope_III.stages.0.label>
+  <AMP_I.label>AMP</AMP_I.label>
+  <AMP_I.description>Fiziksel özellikleri güçlendiren enerji patlaması.</AMP_I.description>
+  <AMP_I.stages.0.label>güçlenmiş</AMP_I.stages.0.label>
+  <AMP_II.label>AMP</AMP_II.label>
+  <AMP_II.description>Fiziksel özellikleri güçlendiren enerji patlaması.</AMP_II.description>
+  <AMP_II.stages.0.label>güçlendirici</AMP_II.stages.0.label>
+  <AMP_III.label>AMP</AMP_III.label>
+  <AMP_III.description>Fiziksel özellikleri güçlendiren enerji patlaması.</AMP_III.description>
+  <AMP_III.stages.0.label>dalgalanan enerji</AMP_III.stages.0.label>
+  <TM_Shadow_AuraHD.label>Karanlık halesi</TM_Shadow_AuraHD.label>
+  <TM_Shadow_AuraHD.description>Gölge bir varlık doğuran ve bahşeden bir aura.</TM_Shadow_AuraHD.description>
+  <TM_Shadow_AuraHD.stages.0.label>I</TM_Shadow_AuraHD.stages.0.label>
+  <TM_Shadow_AuraHD.stages.1.label>II</TM_Shadow_AuraHD.stages.1.label>
+  <TM_Shadow_AuraHD.stages.2.label>III</TM_Shadow_AuraHD.stages.2.label>
+  <TM_Shadow_AuraHD.stages.3.label>IV</TM_Shadow_AuraHD.stages.3.label>
+  <Shadow.label>Arkana gölgesi</Shadow.label>
+  <Shadow.description>Eylemleri hızlandıran gölgeli bir varlık.</Shadow.description>
+  <Shadow_I.label>Gizemli gölge</Shadow_I.label>
+  <Shadow_I.description>Eylemleri hızlandıran hayaletimsi bir varlık.</Shadow_I.description>
+  <Shadow_I.stages.0.label>endişeli</Shadow_I.stages.0.label>
+  <Shadow_II.label>Gizemli gölge</Shadow_II.label>
+  <Shadow_II.description>Eylemleri hızlandıran hayaletimsi bir varlık.</Shadow_II.description>
+  <Shadow_II.stages.0.label>gergin</Shadow_II.stages.0.label>
+  <Shadow_III.label>Gizemli gölge</Shadow_III.label>
+  <Shadow_III.description>Eylemleri hızlandıran hayaletimsi bir varlık.</Shadow_III.description>
+  <Shadow_III.stages.0.label>çılgına dönmüş</Shadow_III.stages.0.label>
+  <BestowMightHD.label>Kudret armağanı</BestowMightHD.label>
+  <BestowMightHD.description>Kudretli bir savaş armağanı.</BestowMightHD.description>
+  <BestowMightHD.stages.0.label>I</BestowMightHD.stages.0.label>
+  <BestowMightHD_I.label>Kudret armağanı</BestowMightHD_I.label>
+  <BestowMightHD_I.description>Kudretli bir savaş armağanı.</BestowMightHD_I.description>
+  <BestowMightHD_I.stages.0.label>II</BestowMightHD_I.stages.0.label>
+  <BestowMightHD_II.label>Kudret armağanı</BestowMightHD_II.label>
+  <BestowMightHD_II.description>Kudretli bir savaş armağanı.</BestowMightHD_II.description>
+  <BestowMightHD_II.stages.0.label>III</BestowMightHD_II.stages.0.label>
+  <BestowMightHD_III.label>Kudret armağanı</BestowMightHD_III.label>
+  <BestowMightHD_III.description>Kudretli bir savaş armağanı.</BestowMightHD_III.description>
+  <BestowMightHD_III.stages.0.label>IV</BestowMightHD_III.stages.0.label>
+  <TM_RangerBondHD.label>Korucu bağı</TM_RangerBondHD.label>
+  <TM_RangerBondHD.description>Bu hayvanın korucuyla paylaştığı bağı temsil eder. Fiziksel özellikleri artırır ve iyileşmeyi güçlendirir.</TM_RangerBondHD.description>
+  <TM_RangerBondHD.stages.0.label>I</TM_RangerBondHD.stages.0.label>
+  <TM_RangerBondHD.stages.1.label>II</TM_RangerBondHD.stages.1.label>
+  <TM_RangerBondHD.stages.2.label>III</TM_RangerBondHD.stages.2.label>
+  <TM_RangerBondHD.stages.3.label>IV</TM_RangerBondHD.stages.3.label>
+  <TM_HediffShield.label>Kalkan</TM_HediffShield.label>
+  <TM_HediffShield.description>Hasarı emer.</TM_HediffShield.description>
+  <TM_MagicShieldHD.label>Kalkan</TM_MagicShieldHD.label>
+  <TM_MagicShieldHD.description>Hasarı emer.</TM_MagicShieldHD.description>
+  <TM_HediffSprint_I.label>Depar (I)</TM_HediffSprint_I.label>
+  <TM_HediffSprint_I.description>Hareketi artırır.</TM_HediffSprint_I.description>
+  <TM_HediffSprint_II.label>Depar (II)</TM_HediffSprint_II.label>
+  <TM_HediffSprint_II.description>Hareketi artırır.</TM_HediffSprint_II.description>
+  <TM_HediffSprint_III.label>Depar (III)</TM_HediffSprint_III.label>
+  <TM_HediffSprint_III.description>Hareketi artırır.</TM_HediffSprint_III.description>
+  <TM_HediffInvulnerable.label>Hasar almaz</TM_HediffInvulnerable.label>
+  <TM_HediffInvulnerable.description>Etkin olduğu sürece hasarı önler.</TM_HediffInvulnerable.description>
+  <TM_HediffTimedInvulnerable.label>Hasar almaz</TM_HediffTimedInvulnerable.label>
+  <TM_HediffTimedInvulnerable.description>Etkin olduğu sürece hasarı önler.</TM_HediffTimedInvulnerable.description>
+  <TM_HediffFortitude.label>Ruh dayanıklılığı</TM_HediffFortitude.label>
+  <TM_HediffFortitude.description>Tüm hasarı belirli bir miktar azaltır.</TM_HediffFortitude.description>
+  <TM_ManaShieldHD.label>Mana kalkanı</TM_ManaShieldHD.label>
+  <TM_ManaShieldHD.description>Hasarı emmek için büyülü enerji feda eder.</TM_ManaShieldHD.description>
+  <TM_Blind.label>Körleşmiş</TM_Blind.label>
+  <TM_Blind.description>Görüşü azaltır.</TM_Blind.description>
+  <TM_Blind.stages.0.label>körleşmiş</TM_Blind.stages.0.label>
+  <TM_Blind.stages.1.label>II</TM_Blind.stages.1.label>
+  <TM_Blind.stages.2.label>III</TM_Blind.stages.2.label>
+  <TM_Regeneration.label>Yenilenme</TM_Regeneration.label>
+  <TM_Regeneration.description>Sağlığı yeniler ve zamanla yaraları iyileştirir. Her adımda yaralanma iyileşene kadar sağlık geri kazanılır.</TM_Regeneration.description>
+  <TM_Regeneration_I.label>Yenilenme (I)</TM_Regeneration_I.label>
+  <TM_Regeneration_I.description>Sağlığı yeniler ve zamanla yaraları iyileştirir. Her adımda yaralanma iyileşene kadar sağlık geri kazanılır.</TM_Regeneration_I.description>
+  <TM_Regeneration_II.label>Yenilenme (II)</TM_Regeneration_II.label>
+  <TM_Regeneration_II.description>Sağlığı yeniler ve zamanla yaraları iyileştirir. Her adımda yaralanma iyileşene kadar sağlık geri kazanılır.</TM_Regeneration_II.description>
+  <TM_Regeneration_III.label>Yenilenme (III)</TM_Regeneration_III.label>
+  <TM_Regeneration_III.description>Sağlığı yeniler ve zamanla yaraları iyileştirir. Her adımda yaralanma iyileşene kadar sağlık geri kazanılır.</TM_Regeneration_III.description>
+  <TM_BladeArtHD.label>Kılıçla dans eden</TM_BladeArtHD.label>
+  <TM_BladeArtHD.description>Kılıç dansçısının armağanı</TM_BladeArtHD.description>
+  <TM_BladeArtHD.stages.0.label>I</TM_BladeArtHD.stages.0.label>
+  <TM_BladeArtHD.stages.1.label>II</TM_BladeArtHD.stages.1.label>
+  <TM_BladeArtHD.stages.2.label>III</TM_BladeArtHD.stages.2.label>
+  <TM_BladeArtHD.stages.3.label>IV</TM_BladeArtHD.stages.3.label>
+  <TM_BowTrainingHD.label>Yay ustalığı</TM_BowTrainingHD.label>
+  <TM_BowTrainingHD.description>Korucu istatistikleri ve yay ustalığı artırıldı</TM_BowTrainingHD.description>
+  <TM_BowTrainingHD.stages.0.label>I</TM_BowTrainingHD.stages.0.label>
+  <TM_BowTrainingHD.stages.1.label>II</TM_BowTrainingHD.stages.1.label>
+  <TM_BowTrainingHD.stages.2.label>III</TM_BowTrainingHD.stages.2.label>
+  <TM_BowTrainingHD.stages.3.label>IV</TM_BowTrainingHD.stages.3.label>
+  <SpellMendingHD.label>Onarım</SpellMendingHD.label>
+  <SpellMendingHD.description>Kuşanılmış giysi ve silahların hızlı onarımı.</SpellMendingHD.description>
+  <SpellMendingHD.stages.0.label>etkin</SpellMendingHD.stages.0.label>
+  <SpellMendingHD.stages.1.label>genişletilmiş</SpellMendingHD.stages.1.label>
+  <TM_ResurrectionHD.label>Diriliş sonrası zayıflık</TM_ResurrectionHD.label>
+  <TM_ResurrectionHD.description>Büyü yoluyla diriltilmenin sonucu.</TM_ResurrectionHD.description>
+  <TM_ResurrectionHD.stages.0.label>I</TM_ResurrectionHD.stages.0.label>
+  <TM_ResurrectionHD.stages.1.label>II</TM_ResurrectionHD.stages.1.label>
+  <TM_ResurrectionHD.stages.2.label>III</TM_ResurrectionHD.stages.2.label>
+  <TM_DeathReversalHD.label>Ölümden Dirilmiş</TM_DeathReversalHD.label>
+  <TM_DeathReversalHD.description>Ölümün tersine çevrilmesinin yol açtığı tepki.</TM_DeathReversalHD.description>
+  <TM_DeathReversalHD.stages.0.label>I</TM_DeathReversalHD.stages.0.label>
+  <TM_DeathReversalHD.stages.1.label>II</TM_DeathReversalHD.stages.1.label>
+  <TM_DeathReversalHD.stages.2.label>III</TM_DeathReversalHD.stages.2.label>
+  <TM_DiseaseImmunityHD.label>Artırılmış bağışıklık</TM_DiseaseImmunityHD.label>
+  <TM_DiseaseImmunityHD.description>Hastalıklara karşı doğal bağışıklık seviyesini yükseltir.</TM_DiseaseImmunityHD.description>
+  <TM_DiseaseImmunityHD.stages.0.label>I</TM_DiseaseImmunityHD.stages.0.label>
+  <TM_DiseaseImmunity2HD.label>Artırılmış bağışıklık</TM_DiseaseImmunity2HD.label>
+  <TM_DiseaseImmunity2HD.description>Hastalıklara karşı doğal bağışıklık seviyesini yükseltir.</TM_DiseaseImmunity2HD.description>
+  <TM_DiseaseImmunity2HD.stages.0.label>II</TM_DiseaseImmunity2HD.stages.0.label>
+  <TM_BlurHD.label>Bulanıklık</TM_BlurHD.label>
+  <TM_BlurHD.description>Hasardan kaçınmak için ışığı bükme</TM_BlurHD.description>
+  <TM_InvisibilityHD.label>Görünmezlik</TM_InvisibilityHD.label>
+  <TM_InvisibilityHD.description>Piyonun yakındaki düşmanlara karşı görünmez olmasını sağlar.</TM_InvisibilityHD.description>
+  <TM_InvisibilityHD.stages.0.label>I</TM_InvisibilityHD.stages.0.label>
+  <TM_MageLightHD.label>Büyülü ışık</TM_MageLightHD.label>
+  <TM_MageLightHD.description>Büyüyle sürdürülen küçük bir ışık.</TM_MageLightHD.description>
+  <TM_FrostSlowHD.label>Yavaşlamış</TM_FrostSlowHD.label>
+  <TM_FrostSlowHD.description>Dondan dolayı yavaşlamış uzuvlar</TM_FrostSlowHD.description>
+  <TM_FrostSlowHD.stages.0.label>don</TM_FrostSlowHD.stages.0.label>
+  <TM_CoolHD.label>Isıya karşı koruma</TM_CoolHD.label>
+  <TM_CoolHD.description>Serinleten ve yüksek sıcaklıklara karşı direnci artıran küçük bir kutsama.</TM_CoolHD.description>
+  <TM_CoolHD.stages.0.label>Serin</TM_CoolHD.stages.0.label>
+  <TM_RefreshedHD.label>Yenilenmiş</TM_RefreshedHD.label>
+  <TM_RefreshedHD.description>Yorgunluğu azaltarak piyonu tazeler.</TM_RefreshedHD.description>
+  <TM_RefreshedHD.stages.0.label>Serin</TM_RefreshedHD.stages.0.label>
+  <TM_WarmHD.label>Soğuğa karşı koruma</TM_WarmHD.label>
+  <TM_WarmHD.description>Isıtan ve soğuk sıcaklıklara karşı direnci artıran küçük bir kutsama</TM_WarmHD.description>
+  <TM_WarmHD.stages.0.label>Isıtıcı</TM_WarmHD.stages.0.label>
+  <TM_ShockTherapyHD.label>Şok terapisi</TM_ShockTherapyHD.label>
+  <TM_ShockTherapyHD.description>Eylemleri iyileştirmek için zihni eğitir.</TM_ShockTherapyHD.description>
+  <TM_ShockTherapyHD.stages.0.label>Enerji düğümü</TM_ShockTherapyHD.stages.0.label>
+  <TM_JoltHD.label>Sarsıntı</TM_JoltHD.label>
+  <TM_JoltHD.description>Fiziksel enerjiyi artıran küçük bir kutsama.</TM_JoltHD.description>
+  <TM_JoltHD.stages.0.label>I</TM_JoltHD.stages.0.label>
+  <TM_JoltHD.stages.1.label>II</TM_JoltHD.stages.1.label>
+  <TM_JoltHD.stages.2.label>III</TM_JoltHD.stages.2.label>
+  <TM_EnergyRegenHD.label>Enerji yenilenmesi</TM_EnergyRegenHD.label>
+  <TM_EnergyRegenHD.description>Enerji yenilenmesini birkaç kat hızlandırır; etkinin gücü güçlendirme seviyesine bağlıdır.</TM_EnergyRegenHD.description>
+  <TM_SS_SerumHD.label>SS Serumu</TM_SS_SerumHD.label>
+  <TM_SS_SerumHD.description>Fiziksel yetenekleri ve büyü direncini artıran kimyasal madde; büyü gücünü ve enerji yenilenmesini azaltır. Bu kimyasalın etkisi 3 aşamada artar ve tamamen olgunlaşması 100 gün sürer.</TM_SS_SerumHD.description>
+  <TM_SS_SerumHD.stages.0.label>Evre 0</TM_SS_SerumHD.stages.0.label>
+  <TM_SS_SerumHD.stages.1.label>Evre 1</TM_SS_SerumHD.stages.1.label>
+  <TM_SS_SerumHD.stages.2.label>Evre 2</TM_SS_SerumHD.stages.2.label>
+  <TM_SS_SerumHD.stages.3.label>Evre 3</TM_SS_SerumHD.stages.3.label>
+  <TM_ShadowSlayerCloakHD.label>Gölge Katili Pelerini</TM_ShadowSlayerCloakHD.label>
+  <TM_ShadowSlayerCloakHD.description>Gölge Katili gizlenme alanı etkin - öngörü mekanizmasının takip edemediği eylemler gizlenme alanını hızla yok eder.</TM_ShadowSlayerCloakHD.description>
+  <TM_SeverityHasteHD.label>Acele</TM_SeverityHasteHD.label>
+  <TM_SeverityHasteHD.description>Saldırı hızını iki katına çıkarır.</TM_SeverityHasteHD.description>
+  <TM_HeatShieldHD.label>Isı kalkanı</TM_HeatShieldHD.label>
+  <TM_HeatShieldHD.description>Isı direncini artırır ve tutuşamaz.</TM_HeatShieldHD.description>
+  <TM_EvasionHD.label>Kaçınma</TM_EvasionHD.label>
+  <TM_EvasionHD.description>Piyona patlayıcı olmayan her türlü saldırıdan kaçınma şansı verir. Kaçınma olasılığı etkinin gücüne bağlıdır.</TM_EvasionHD.description>
+  <TM_AdrenalineHD.label>Adrenalin</TM_AdrenalineHD.label>
+  <TM_AdrenalineHD.description>Fiziksel gücü artıran adrenalin patlaması</TM_AdrenalineHD.description>
+  <TM_UndeadShroudHD.label>Ölümsüz Örtüsü</TM_UndeadShroudHD.label>
+  <TM_UndeadShroudHD.description>Ölümsüzlük güçleri bu canlıyı sarıyor.</TM_UndeadShroudHD.description>
+</LanguageData>

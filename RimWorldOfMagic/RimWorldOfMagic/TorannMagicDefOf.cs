@@ -65,6 +65,7 @@ namespace TorannMagic
         public static ThingDef SpellOf_Heal;
         public static ThingDef SpellOf_Heater;
         public static ThingDef SpellOf_Cooler;
+        public static ThingDef SpellOf_AetherBreeze;
         public static ThingDef SpellOf_PowerNode;
         public static ThingDef SpellOf_Sunlight;
         public static ThingDef SpellOf_DryGround;
@@ -1138,6 +1139,8 @@ namespace TorannMagic
         public static TMAbilityDef TM_DismissHeater;
         public static TMAbilityDef TM_Cooler;
         public static TMAbilityDef TM_DismissCooler;
+        public static TMAbilityDef TM_AetherBreeze;
+        public static TMAbilityDef TM_DismissAetherBreeze;
         public static TMAbilityDef TM_PowerNode;
         public static TMAbilityDef TM_DismissPowerNode;
         public static TMAbilityDef TM_Sunlight;

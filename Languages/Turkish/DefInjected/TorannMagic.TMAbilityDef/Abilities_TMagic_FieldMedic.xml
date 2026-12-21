@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Medic supply-->
+	<TM_MedicalSupply.label>İkmal</TM_MedicalSupply.label>
+	<TM_MedicalSupply.description>Saha Sıhhiyecisi'nin tıbbi malzeme stoklarını yeniler.
+
+Saha Sıhhiyecisi hedef yığından bir eşya kullanır ve onu yeteneklerini beslemek için kullanabileceği kişisel tıbbi malzemelere dönüştürür.
+
+Elde edilen stok miktarı, eşyanın tıbbi gücünün karesinin 20 katına eşittir:
+ilaç - 20 tıbbi malzeme
+şifalı bitki - 4,9 tıbbi malzeme
+ışıltı dünyası ilacı - 51,2 tıbbi malzeme
+
+Saha Sıhhiyecisi, ekipmanını tekrar normal ilaca nasıl dönüştüreceğini öğrenebilir.</TM_MedicalSupply.description>
+	<TM_Emergency.label>Acil Durum</TM_Emergency.label>
+	<TM_Emergency.description>Saha Sıhhiyecisi hastalarının yardımına koşar.
+
+Saha Sıhhiyecisi 30 saniyeliğine artan temel hareket hızı, tedavi hızı ve kalitesi ile azalan acı kazanır.</TM_Emergency.description>
+	<TM_Medigel.label>Medijel</TM_Medigel.label>
+	<TM_Medigel.description>Hedefin yaralarına iyileşmeyi hızlandıran ve enfeksiyonla savaşan bir iyileştirici jel uygular. Yaralar zamanla yavaşça iyileşir. Medijel yaralardan kaynaklanan acıyı biraz azaltır.</TM_Medigel.description>
+	<TM_CombatDrugs.label>Savaş İlaçları</TM_CombatDrugs.label>
+	<TM_CombatDrugs.description>Bir müttefike savaş ilaçları verir.
+
+Saha Sıhhiyecisi bir müttefike doğaçlama savaş uyarıcıları içeren bir şırınga fırlatır.
+Etki her zaman olumludur ancak farklılık gösterebilir.</TM_CombatDrugs.description>
+</LanguageData>

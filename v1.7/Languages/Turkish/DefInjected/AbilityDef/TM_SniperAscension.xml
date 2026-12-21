@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_SniperSingleOpening.label>tek açık</TM_Bridge_SniperSingleOpening.label>
+  <TM_Bridge_SniperSingleOpening.description>Nişan alırken konumunu korur ve tek bir düşman hedefi görüş alanında tutar. 5 saniyelik hazırlığın ardından 9 saniye boyunca silah hasarının %120’siyle üç tekli mermi ateşler. Menzil, hangisi daha kısaysa 45 hücre veya silahın menziliyle sınırlıdır. Nişan alırken %20 daha fazla hasar alır. Temel bedel: %60 dayanıklılık. Bekleme süresi: iki gün. Hazırlığın kesilmesi %6 dayanıklılık harcatır ve daha kısa bir bekleme süresi başlatır.</TM_Bridge_SniperSingleOpening.description>
+</LanguageData>

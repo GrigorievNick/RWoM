@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== Warrior opinion (Martial Creed counterpart of mage opinion) ==================== -->
+
+  <IssueDef>
+    <defName>TM_WarriorOpinion</defName>
+    <label>warriors</label>
+    <iconPath>Ideology/Fighters</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>TM_Warriors_Disdained</defName>
+    <issue>TM_WarriorOpinion</issue>
+    <label>warriors disdained</label>
+    <description>Those who live by the sword are brutes and a danger to civilized life. Every trained killer in the colony is a reminder of the violence we should leave behind.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>90</displayOrderInIssue>
+    <displayOrderInImpact>290</displayOrderInImpact>
+    <conflictingMemes>
+      <li>TM_MartialCreed</li>
+    </conflictingMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_WarriorsInColony_Disdained_Mood</thought>
+        <description>warriors in colony</description>
+      </li>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_IsWarrior_Disdained_Social</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef>
+    <defName>TM_WarriorsInColony_Disdained_Mood</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_WarriorsInColony_Disdained</workerClass>
+    <stages>
+      <li>
+        <label>war camp</label>
+        <description>This colony is full of trained killers. It feels like living in a barracks.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+      <li>
+        <label>too many warriors</label>
+        <description>There are several warriors here, always looking for a fight.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>warriors present</label>
+        <description>We have warriors among us. I wish we didn't need them.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_IsWarrior_Disdained_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_IsWarrior_Social</workerClass>
+    <stages>
+      <li>
+        <label>warrior</label>
+        <baseOpinionOffset>-10</baseOpinionOffset>
+      </li>
+      <li>
+        <label>fellow brute</label>
+        <baseOpinionOffset>-5</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <PreceptDef>
+    <defName>TM_Warriors_Respected</defName>
+    <issue>TM_WarriorOpinion</issue>
+    <label>warriors respected</label>
+    <description>Disciplined warriors keep us alive. Those who train their bodies and master their weapons deserve our respect.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>92</displayOrderInIssue>
+    <displayOrderInImpact>292</displayOrderInImpact>
+    <associatedMemes>
+      <li>TM_MartialCreed</li>
+    </associatedMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_WarriorsInColony_Respected_Mood</thought>
+        <description>warriors in colony</description>
+      </li>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_IsWarrior_Respected_Social</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef>
+    <defName>TM_WarriorsInColony_Respected_Mood</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_WarriorsInColony</workerClass>
+    <stages>
+      <li>
+        <label>strong vanguard</label>
+        <description>Our warriors are many and well trained. We are safe.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+      <li>
+        <label>trained defenders</label>
+        <description>Several trained warriors watch over the colony.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+      <li>
+        <label>warriors present</label>
+        <description>We have a trained warrior or two to rely on.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>no warriors</label>
+        <description>Not one trained warrior in the colony. Who will protect us?</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_IsWarrior_Respected_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_IsWarrior_Social</workerClass>
+    <stages>
+      <li>
+        <label>warrior</label>
+        <baseOpinionOffset>8</baseOpinionOffset>
+      </li>
+      <li>
+        <label>brother in arms</label>
+        <baseOpinionOffset>10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <PreceptDef>
+    <defName>TM_Warriors_Venerated</defName>
+    <issue>TM_WarriorOpinion</issue>
+    <label>warriors venerated</label>
+    <description>Martial mastery is the highest calling. Warriors are honored like nobility, and those who never take up the path of steel are looked down upon.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>94</displayOrderInIssue>
+    <displayOrderInImpact>294</displayOrderInImpact>
+    <associatedMemes>
+      <li>TM_MartialCreed</li>
+    </associatedMemes>
+    <comps>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_WarriorsInColony_Venerated_Mood</thought>
+        <description>warriors in colony</description>
+      </li>
+      <li Class="PreceptComp_SituationalThought">
+        <thought>TM_IsWarrior_Venerated_Social</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef>
+    <defName>TM_WarriorsInColony_Venerated_Mood</defName>
+    <thoughtClass>Thought_Situational</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_WarriorsInColony</workerClass>
+    <stages>
+      <li>
+        <label>martial glory</label>
+        <description>Our colony is a fortress of champions. The creed of steel lives in all of us.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+      <li>
+        <label>honored warriors</label>
+        <description>Several champions walk among us. We are worthy.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+      <li>
+        <label>lone champions</label>
+        <description>We have only a few warriors. We must train more.</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+      <li>
+        <label>no warriors</label>
+        <description>Not one warrior to uphold the creed. This is a disgrace.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>TM_IsWarrior_Venerated_Social</defName>
+    <thoughtClass>Thought_SituationalSocial</thoughtClass>
+    <workerClass>TorannMagic.Ideology.ThoughtWorker_Precept_IsWarrior_Social</workerClass>
+    <stages>
+      <li>
+        <label>champion</label>
+        <baseOpinionOffset>15</baseOpinionOffset>
+      </li>
+      <li>
+        <label>sworn brother</label>
+        <baseOpinionOffset>15</baseOpinionOffset>
+      </li>
+      <li>
+        <label>untrained</label>
+        <baseOpinionOffset>-8</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

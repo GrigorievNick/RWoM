@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>тавро відсічення</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>Мисливець на відьом випалює на заклиначеві знак відсічення. Близько 6 годин ціль не може застосовувати магічні закляття, а половина її поточної мани згорає. Працює незалежно від того, чи увімкнено Ефір.</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>оберіг від чаклунства</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>Мисливець на відьом читає коротку охоронну літанію. Він і союзники в радіусі 7 клітинок отримують +35% броні гармонії (захист від світлої, тіньової магії та магії смерті) і -40% псі-чутливості приблизно на 12 годин.</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>стройова команда</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>Майстер муштри вигукує бойову команду. Він і союзники в радіусі 9 клітинок приблизно 6 годин швидше рухаються, швидше цілляться й б'ють і краще переносять больовий шок. Воїни одразу відновлюють 25% витривалості.</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>залізна дисципліна</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>Майстер муштри гартує волю одного союзника. Приблизно добу ціль відчуває на 40% менше болю, важче зривається і працює на 10% швидше.</TM_Drillmaster_Discipline.description>
+</LanguageData>

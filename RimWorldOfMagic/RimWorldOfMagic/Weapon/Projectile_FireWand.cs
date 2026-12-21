@@ -13,23 +13,29 @@ namespace TorannMagic.Weapon
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            Pawn pawn = this.launcher as Pawn;
+            Map map = base.Map ?? this.launcher?.Map;
+            IntVec3 impactPos = MageWeaponExplosionUtility.ResolveImpactCell(this, hitThing, map);
+            Thing launcherThing = this.launcher;
+            Pawn pawn = launcherThing as Pawn;
             if (pawn != null)
             {
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
-                if (comp.IsMagicUser)
+                if (comp != null && comp.IsMagicUser)
                 {
                     this.arcaneDmg = comp.arcaneDmg;
                 }
             }
-            Map map = this.launcher.Map;
-            base.Impact(hitThing);
+            base.Impact(hitThing, blockedByShield);
+            if (blockedByShield || map == null || !impactPos.IsValid || !impactPos.InBounds(map)
+                || MageWeaponExplosionUtility.IsShooterSelfCell(this, launcherThing, impactPos))
+            {
+                return;
+            }
             ThingDef def = this.def;
-            GenExplosion.DoExplosion(base.Position, map, 1, DamageDefOf.Burn, this.launcher, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * this.arcaneDmg), 2, SoundDefOf.Crunch, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0, true);
-
             try
             {
-                //GenExplosion.DoExplosion(base.Position, map, 1, DamageDefOf.Burn, this.launcher, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1,null) * this.arcaneDmg), 2, SoundDefOf.Crunch, def, this.equipmentDef, null, null, 0f, 1, false, null, 0f, 1, 0, true);
+                var ignored = MageWeaponExplosionUtility.BuildSafeWeaponIgnoreList(this, launcherThing, map, impactPos, 1f);
+                GenExplosion.DoExplosion(impactPos, map, 1f, DamageDefOf.Burn, launcherThing, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * this.arcaneDmg), 2, SoundDefOf.Crunch, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0f, true, ignoredThings: ignored);
             }
             catch
             {

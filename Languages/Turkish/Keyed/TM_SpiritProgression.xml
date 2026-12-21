@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritIdentity>Ruh</TM_SpiritIdentity>
+  <TM_SpiritWorkTitle>Ruh çalışması</TM_SpiritWorkTitle>
+  <TM_SpiritPoint>puan</TM_SpiritPoint>
+  <TM_SpiritProgressionDesc>Bir ruh yetenek kullanarak tecrübe kazanır ve büyü puanlarını büyülere ve pasiflere harcar. Ruh Kontrolü pasif enerji kaybını azaltır; Ruh Manipülasyonu ele geçirmeyi iyileştirir ve enerji kapasitesini artırır. Diriltilmiş bir ceset dahil bir bedeni ele geçirmişken ruh, bonuslardan önce günde 10 enerji yeniler.</TM_SpiritProgressionDesc>
+  <TM_SpiritWork0>Taşıma ve temizlik</TM_SpiritWork0>
+  <TM_SpiritWork1>Bitki işleri</TM_SpiritWork1>
+  <TM_SpiritWork2>Madencilik</TM_SpiritWork2>
+  <TM_SpiritWork3>İnşaat</TM_SpiritWork3>
+  <TM_SpiritWork4>Tıp</TM_SpiritWork4>
+  <TM_SpiritWork5>Hayvan bakımı</TM_SpiritWork5>
+  <TM_SpiritWork6>Aşçılık</TM_SpiritWork6>
+  <TM_SpiritWork7>Avcılık</TM_SpiritWork7>
+  <TM_SpiritWork8>Üretim, demircilik ve terzilik</TM_SpiritWork8>
+  <TM_SpiritWork9>Sanat</TM_SpiritWork9>
+  <TM_SpiritWork10>Gardiyanlık ve sosyal işler</TM_SpiritWork10>
+  <TM_SpiritWork11>Araştırma</TM_SpiritWork11>
+  <TM_SpiritWork12>Büyü işleri</TM_SpiritWork12>
+  <TM_SpiritWork13>Temel işler ve hasta bakımı</TM_SpiritWork13>
+  <TM_SpiritWork14>Diğer işler</TM_SpiritWork14>
+  <TM_SpiritWorkRules>Bu kademeler beden dışında geçerlidir. Ruhların zaten yapabildiği işler cezasız başlar. Diğer işler, en az 0 olacak şekilde etkin yetenekte −20 ceza ile başlar. Geçmiş ve yetenek gereksinimleri hâlâ geçerlidir.</TM_SpiritWorkRules>
+  <TM_SpiritWorkLogisticsDetail>Çalışma kapasitesi: %{0}. Ek enerji: çalışılan gün başına {1}.</TM_SpiritWorkLogisticsDetail>
+  <TM_SpiritWorkEnergyDetail>Yetenek cezası: {0}. Ek enerji: çalışılan gün başına {1}.</TM_SpiritWorkEnergyDetail>
+  <TM_SpiritWorkSpeedDetail>Çalışma hızı: %{0}.</TM_SpiritWorkSpeedDetail>
+  <TM_SpiritWorkOtherDetail>Yetenek cezası: {0}. Yeteneksiz çalışma hızı: %{1}.</TM_SpiritWorkOtherDetail>
+  <TM_SpiritWorkSkillDetail>Yetenek cezası: {0}.</TM_SpiritWorkSkillDetail>
+  <TM_SpiritWorkEffectiveSkills>Beden dışında etkin: {0}</TM_SpiritWorkEffectiveSkills>
+  <TM_SpiritManaCapacity>Mana kapasitesi</TM_SpiritManaCapacity>
+  <TM_SpiritEnergyCapacity>Ruh kapasitesi</TM_SpiritEnergyCapacity>
+  <TM_SpiritEnergyCapacityDesc>Kademe başına maksimum ruh enerjisini 10 artırır.</TM_SpiritEnergyCapacityDesc>
+</LanguageData>

@@ -387,17 +387,61 @@ namespace TorannMagic
             float x = bar.x + 6f;
             float y = bar.y + 4f;
             float h = bar.height - 8f;
+            Color prevCol = GUI.color;
+
+            float clearW = 24f;
+            int pawnHistCount = CountPawnCastHistoryEntries();
+            string histBaseLbl = UxTr("TM_Grimoire_HistoryTab", "History");
+            string histBtnLbl = pawnHistCount > 0 ? $"{histBaseLbl} [{pawnHistCount}]" : histBaseLbl;
+            float histBtnW = Mathf.Clamp(Text.CalcSize(histBtnLbl).x + 16f, 78f, 118f);
+
+            if (showCastHistoryTab)
+            {
+                string spellsTabLbl = "← " + UxTr("TM_Grimoire_SpellsTab", "Spells");
+                float spellsTabW = Mathf.Clamp(Text.CalcSize(spellsTabLbl).x + 18f, 88f, 128f);
+                float searchHistW = Mathf.Max(80f, bar.width - (clearW + spellsTabW + histBtnW + 28f));
+
+                Rect shRect = new Rect(x, y, searchHistW, h);
+                string nextHistQ = Widgets.TextField(shRect, spellSearchQuery ?? string.Empty);
+                if (nextHistQ != spellSearchQuery)
+                    SpellSearchQuery = nextHistQ;
+                if (string.IsNullOrEmpty(spellSearchQuery))
+                {
+                    Text.Font = GameFont.Tiny;
+                    Label(new Rect(shRect.x + 6f, shRect.y, shRect.width - 10f, shRect.height),
+                        UxTr("TM_CastHistory_SearchHint", "Search spell, caster, target..."), TextAnchor.MiddleLeft, TextGray);
+                    Text.Font = GameFont.Small;
+                }
+                x = shRect.xMax + 3f;
+
+                if (Widgets.ButtonText(new Rect(x, y, clearW, h), "×") && !string.IsNullOrEmpty(spellSearchQuery))
+                    SpellSearchQuery = string.Empty;
+                x += clearW + 6f;
+
+                if (Widgets.ButtonText(new Rect(x, y, spellsTabW, h), spellsTabLbl))
+                    ShowCastHistoryTab = false;
+                x += spellsTabW + 5f;
+
+                GUI.color = new Color(0.84f, 0.70f, 1.00f);
+                Rect activeHistRect = new Rect(x, y, Mathf.Max(60f, bar.xMax - x - 6f), h);
+                if (Widgets.ButtonText(activeHistRect, histBtnLbl))
+                    ShowCastHistoryTab = false;
+                GUI.color = prevCol;
+                TooltipHandler.TipRegion(activeHistRect, UxTr(
+                    "TM_Grimoire_HistoryTabTip",
+                    "View recent cast spells and martial abilities, including who cast them, on which target, and whether autocast triggered them."));
+                return;
+            }
 
             // Search box + Clear button
-            float clearW = 24f;
-            float learnedBtnW = 86f;
+            float learnedBtnW = 84f;
             int savedSteps = TotalSavedPlanStepsCount;
-            float planBtnW = savedSteps > 0 ? 108f : 92f;
+            float planBtnW = savedSteps > 0 ? 106f : 90f;
             int stagedCount = TotalStagedActionsCount;
             float confirmBlockW = planModeActive
-                ? (stagedCount > 0 ? 158f : (savedSteps > 0 ? 112f : 72f))
+                ? (stagedCount > 0 ? 154f : (savedSteps > 0 ? 110f : 70f))
                 : 0f;
-            float searchW = Mathf.Max(80f, bar.width - (clearW + learnedBtnW + planBtnW + confirmBlockW + 34f));
+            float searchW = Mathf.Max(68f, bar.width - (clearW + histBtnW + learnedBtnW + planBtnW + confirmBlockW + 39f));
 
             Rect sRect = new Rect(x, y, searchW, h);
             string nextQuery = Widgets.TextField(sRect, spellSearchQuery ?? string.Empty);
@@ -416,8 +460,16 @@ namespace TorannMagic
                 SpellSearchQuery = string.Empty;
             x += clearW + 6f;
 
+            // Cast History mini-tab toggle
+            Rect histBtnRect = new Rect(x, y, histBtnW, h);
+            if (Widgets.ButtonText(histBtnRect, histBtnLbl))
+                ShowCastHistoryTab = true;
+            TooltipHandler.TipRegion(histBtnRect, UxTr(
+                "TM_Grimoire_HistoryTabTip",
+                "View recent cast spells and martial abilities, including who cast them, on which target, and whether autocast triggered them."));
+            x += histBtnW + 5f;
+
             // Learned-only filter toggle
-            Color prevCol = GUI.color;
             if (filterLearnedOnly) GUI.color = new Color(0.55f, 0.92f, 0.65f);
             if (Widgets.ButtonText(new Rect(x, y, learnedBtnW, h), UxTr("TM_Grimoire_LearnedOnly", "Learned")))
                 FilterLearnedOnly = !filterLearnedOnly;

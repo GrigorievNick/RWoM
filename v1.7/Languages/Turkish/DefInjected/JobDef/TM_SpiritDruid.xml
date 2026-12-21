@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritCureDisease.reportString>ruh konağı aracılığıyla hastalığı iyileştiriyor.</TM_SpiritCureDisease.reportString>
+  <TM_SpiritSootheAnimal.reportString>ruh konağı aracılığıyla hayvanları yatıştırıyor.</TM_SpiritSootheAnimal.reportString>
+  <TM_SpiritSootheAnimal_I.reportString>ruh konağı aracılığıyla hayvanları yatıştırıyor.</TM_SpiritSootheAnimal_I.reportString>
+  <TM_SpiritSootheAnimal_II.reportString>ruh konağı aracılığıyla hayvanları yatıştırıyor.</TM_SpiritSootheAnimal_II.reportString>
+  <TM_SpiritSootheAnimal_III.reportString>ruh konağı aracılığıyla hayvanları yatıştırıyor.</TM_SpiritSootheAnimal_III.reportString>
+  <TM_SpiritRainmaker.reportString>ruh konağı aracılığıyla hava durumunu değiştiriyor.</TM_SpiritRainmaker.reportString>
+  <TM_SpiritRegrowLimb.reportString>ruh konağı aracılığıyla yenilenme tohumu oluşturuyor.</TM_SpiritRegrowLimb.reportString>
+  <TM_SpiritPoison.reportString>ruh konağı aracılığıyla zehir büyüsü yapıyor.</TM_SpiritPoison.reportString>
+  <TM_SpiritCallAnimalsSkill.reportString>ruh konağı aracılığıyla hayvanları çağırıyor.</TM_SpiritCallAnimalsSkill.reportString>
+</LanguageData>

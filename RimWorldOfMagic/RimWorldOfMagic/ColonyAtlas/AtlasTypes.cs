@@ -148,6 +148,8 @@ namespace TorannMagic.ColonyAtlas
         public string FallbackLabel;
         public Vector2 Pos;
         public int Cost;
+        public int RingTier;
+        public string SubBranchId;
         public string ClusterId;
         public Color? CustomColor;
         public bool IsStandaloneEntry;
@@ -155,6 +157,25 @@ namespace TorannMagic.ColonyAtlas
         public readonly List<AtlasExternalStatMod> ExternalStatModifiers = new List<AtlasExternalStatMod>();
         public readonly List<AtlasCustomEffectMod> CustomModifiers = new List<AtlasCustomEffectMod>();
         public readonly List<string> Neighbors = new List<string>();
+
+        public bool RequiresAetherCodexForStep(int currentLevel)
+            => Tier != AtlasNodeTier.Origin && (currentLevel >= 1 || RingTier >= 2 || !string.IsNullOrEmpty(ClusterId));
+
+        public bool RequiresSubCore => !string.IsNullOrEmpty(SubBranchId);
+
+        public int HeartLoadPerLevel
+        {
+            get
+            {
+                switch (Tier)
+                {
+                    case AtlasNodeTier.Minor:    return 1;
+                    case AtlasNodeTier.Notable:  return 3;
+                    case AtlasNodeTier.Keystone: return 8;
+                    default:                     return 0;
+                }
+            }
+        }
 
         public string Label => AtlasLocalization.SafeCanTranslate(LabelKey)
             ? LabelKey.Translate().Resolve()
@@ -261,6 +282,38 @@ namespace TorannMagic.ColonyAtlas
                 case AtlasBranch.Nature:   return "Nature";
                 case AtlasBranch.Medicine: return "Medicine";
                 default:                   return "Colony Heart";
+            }
+        }
+
+        public static string SubBranchLabel(string subBranchId)
+        {
+            if (string.IsNullOrEmpty(subBranchId)) return string.Empty;
+            int sep = subBranchId.IndexOf('_');
+            if (sep <= 0) return subBranchId;
+            string prefix = subBranchId.Substring(0, sep);
+            string wing = subBranchId.Substring(sep + 1);
+            AtlasBranch br = PrefixToBranch(prefix);
+            string wingKey = wing == "left" ? "TM_Atlas_SubBranch_Left"
+                : wing == "right" ? "TM_Atlas_SubBranch_Right"
+                : "TM_Atlas_SubBranch_Center";
+            string wingFallback = wing == "left" ? "Left Sub-Branch"
+                : wing == "right" ? "Right Sub-Branch"
+                : "Central Sub-Branch";
+            string wingText = SafeCanTranslate(wingKey) ? wingKey.Translate().Resolve() : wingFallback;
+            return $"{BranchLabel(br)} — {wingText}";
+        }
+
+        public static AtlasBranch PrefixToBranch(string prefix)
+        {
+            switch (prefix)
+            {
+                case "war": return AtlasBranch.Warfare;
+                case "crf": return AtlasBranch.Craft;
+                case "arc": return AtlasBranch.Arcane;
+                case "vit": return AtlasBranch.Vitality;
+                case "nat": return AtlasBranch.Nature;
+                case "med": return AtlasBranch.Medicine;
+                default:    return AtlasBranch.Origin;
             }
         }
 

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AetherOverloadHD.label>eter aşırı yüklenmesi</TM_AetherOverloadHD.label>
+  <TM_AetherOverloadHD.description>Sinir sisteminin aşırı yoğun veya Vahşi Eter ile fazla doyması. Hafif doygunluk şakaklarda uğultuya yol açarken kritik basınç koordinasyonu bozar.</TM_AetherOverloadHD.description>
+  <TM_AetherOverloadHD.stages.0.label>karıncalanma</TM_AetherOverloadHD.stages.0.label>
+  <TM_AetherOverloadHD.stages.1.label>doygunluk</TM_AetherOverloadHD.stages.1.label>
+  <TM_AetherOverloadHD.stages.2.label>aşırı yük</TM_AetherOverloadHD.stages.2.label>
+  <TM_AetherSilenceHD.label>eter sessizliği</TM_AetherSilenceHD.label>
+  <TM_AetherSilenceHD.description>Arka plan mana akışlarından yalıtılmış büyü karşıtı vakum odasının içindeki kutlu huzur. Mana alerjisi olan koloni üyeleri için büyülü basıncın yokluğu zihin berraklığı ve rahatlama getirir.</TM_AetherSilenceHD.description>
+  <TM_AetherSilenceHD.stages.0.label>rahatlama</TM_AetherSilenceHD.stages.0.label>
+  <TM_AetherNecroticChillHD.label>miazmanın mezar soğuğu</TM_AetherNecroticChillHD.label>
+  <TM_AetherNecroticChillHD.description>Durgun Nekrotik Miazma solumaktan kaynaklanan dondurucu uyuşma. Eter filtre ızgaraları veya arındırıcı Anima Lütfu korunmaya yardımcı olur.</TM_AetherNecroticChillHD.description>
+  <TM_AetherNecroticChillHD.stages.0.label>üşüme</TM_AetherNecroticChillHD.stages.0.label>
+  <TM_AetherNecroticChillHD.stages.1.label>donma</TM_AetherNecroticChillHD.stages.1.label>
+  <TM_AetherAnimaGraceHD.label>Anima Lütfu</TM_AetherAnimaGraceHD.label>
+  <TM_AetherAnimaGraceHD.description>Kutsal ağaçlardan veya mana ağacı heykelciklerinden yayılan Anima akışlarının yumuşak, hayat verici sıcaklığı. Doğal yara iyileşmesini hızlandırır ve bağışıklığı güçlendirir.</TM_AetherAnimaGraceHD.description>
+  <TM_AetherAnimaGraceHD.stages.0.label>uyum</TM_AetherAnimaGraceHD.stages.0.label>
+  <TM_AetherVoidDreadHD.label>Hiçlik Sisi ürpertisi</TM_AetherVoidDreadHD.label>
+  <TM_AetherVoidDreadHD.description>Kızıl Hiçlik Sisinin taşıdığı bunaltıcı fısıltı. Karanlık disiplin büyücüleri bunu fark etmez, ancak sıradan koloni üyeleri kaygı ve odak kaybı yaşar.</TM_AetherVoidDreadHD.description>
+  <TM_AetherVoidDreadHD.stages.0.label>kaygı</TM_AetherVoidDreadHD.stages.0.label>
+  <TM_AetherVoidDreadHD.stages.1.label>bunaltı</TM_AetherVoidDreadHD.stages.1.label>
+  <TM_CrucibleAnimaAuraHD.label>Anima potası sıcaklığı</TM_CrucibleAnimaAuraHD.label>
+  <TM_CrucibleAnimaAuraHD.description>Anima kristaliyle çalışan Mana Potasından yayılan sakinleştirici atölye aurası. Yorgunluğu alır, yara iyileşmesini hızlandırır ve ustaların moralini yükseltir.</TM_CrucibleAnimaAuraHD.description>
+  <TM_CrucibleAnimaAuraHD.stages.0.label>ilham</TM_CrucibleAnimaAuraHD.stages.0.label>
+  <TM_AetherMuteHD.label>eter suskunluğu</TM_AetherMuteHD.label>
+  <TM_AetherMuteHD.description>Büyücüyü çevredeki mana örgüsünden koparan yıkıcı nekrotik veya hiçlik rezonansı. Fiziksel hasar vermeden büyü yapmayı tamamen engeller ve büyü hazırlığını keser.</TM_AetherMuteHD.description>
+  <TM_AetherMuteHD.stages.silenced.label>suskun</TM_AetherMuteHD.stages.silenced.label>
+  <TM_AntimagicClarityHD.label>büyü karşıtı berraklık</TM_AntimagicClarityHD.label>
+  <TM_AntimagicClarityHD.description>Büyü veya savaş sınıfı olmayan sıradan savaşçıların eter vakumu (&lt;%20 mana) içinde deneyimlediği kristal netliğinde savaş odaklanması. Gelen büyü hasarını %40 azaltır, nekrotik ve hiçlik miazmalarına bağışıklık sağlar, nişan isabetini ve koşu hızını artırır.</TM_AntimagicClarityHD.description>
+  <TM_AntimagicClarityHD.stages.focused.label>odaklı</TM_AntimagicClarityHD.stages.focused.label>
+  <TM_AetherBeltWildOverclockHD.label>Vahşi Eter hız aşırtması</TM_AetherBeltWildOverclockHD.label>
+  <TM_AetherBeltWildOverclockHD.description>Sıradan bir savaşçının ateş etme, nişan alma ve vuruş hızını keskin şekilde artıran yüksek frekanslı Vahşi Eter boşalımı. İsabetler hedefin altındaki yoğun mana ve miazma ceplerini patlatır.</TM_AetherBeltWildOverclockHD.description>
+  <TM_AetherBeltWildOverclockHD.stages.overclocked.label>hızlandırılmış</TM_AetherBeltWildOverclockHD.stages.overclocked.label>
+  <TM_AetherBeltInquisitorHD.label>engizisyoncu deşarj beslemesi</TM_AetherBeltInquisitorHD.label>
+  <TM_AetherBeltInquisitorHD.description>Sıradan mermilere ve silah darbelerine isabette düşman büyücülerin manasını yakan ve eter suskunluğu uygulayan nekrotik veya hiçlik yükü aktarır.</TM_AetherBeltInquisitorHD.description>
+  <TM_AetherBeltInquisitorHD.stages.mage-hunter.label>büyücü avcısı</TM_AetherBeltInquisitorHD.stages.mage-hunter.label>
+  <TM_AetherBeltAnimaRegenHD.label>Anima biyo-yenileyici</TM_AetherBeltAnimaRegenHD.label>
+  <TM_AetherBeltAnimaRegenHD.description>Anima Lütfunun saha mikro infüzyonu: acıyı köreltir, düşman miazmalardan korur ve sıradan bir savaşçının muharebe yaralarını hızla kapatır.</TM_AetherBeltAnimaRegenHD.description>
+  <TM_AetherBeltAnimaRegenHD.stages.regenerating.label>yenileniyor</TM_AetherBeltAnimaRegenHD.stages.regenerating.label>
+  <TM_AmbientAetherInfluenceHD.label>eter akışı</TM_AmbientAetherInfluenceHD.label>
+  <TM_AmbientAetherInfluenceHD.description>Mevcut mana yoğunluğu ve eterde çözünmüş safsızlıkların, karakterin bulunduğu hücredeki etkisi.</TM_AmbientAetherInfluenceHD.description>
+</LanguageData>

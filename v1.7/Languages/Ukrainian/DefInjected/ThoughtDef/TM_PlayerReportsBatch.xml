@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.label>військовий табір</TM_WarriorsInColony_Disdained_Mood.stages.0.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.0.description>У колонії повно навчених убивць. Ніби живу в казармі.</TM_WarriorsInColony_Disdained_Mood.stages.0.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.label>забагато воїнів</TM_WarriorsInColony_Disdained_Mood.stages.1.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.1.description>Тут кілька воїнів, що вічно шукають бійки.</TM_WarriorsInColony_Disdained_Mood.stages.1.description>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.label>серед нас воїни</TM_WarriorsInColony_Disdained_Mood.stages.2.label>
+  <TM_WarriorsInColony_Disdained_Mood.stages.2.description>Серед нас є воїни. Хотів би я, щоб вони були не потрібні.</TM_WarriorsInColony_Disdained_Mood.stages.2.description>
+  <TM_IsWarrior_Disdained_Social.stages.0.label>воїн</TM_IsWarrior_Disdained_Social.stages.0.label>
+  <TM_IsWarrior_Disdained_Social.stages.1.label>такий самий громило</TM_IsWarrior_Disdained_Social.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.label>сильний авангард</TM_WarriorsInColony_Respected_Mood.stages.0.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.0.description>Наших воїнів багато, і вони добре навчені. Ми в безпеці.</TM_WarriorsInColony_Respected_Mood.stages.0.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.label>навчені захисники</TM_WarriorsInColony_Respected_Mood.stages.1.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.1.description>Колонію охороняють кілька навчених воїнів.</TM_WarriorsInColony_Respected_Mood.stages.1.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.label>серед нас воїни</TM_WarriorsInColony_Respected_Mood.stages.2.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.2.description>Нам є на кого покластися — з нами один-два навчені воїни.</TM_WarriorsInColony_Respected_Mood.stages.2.description>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.label>немає воїнів</TM_WarriorsInColony_Respected_Mood.stages.3.label>
+  <TM_WarriorsInColony_Respected_Mood.stages.3.description>У колонії жодного навченого воїна. Хто нас захистить?</TM_WarriorsInColony_Respected_Mood.stages.3.description>
+  <TM_IsWarrior_Respected_Social.stages.0.label>воїн</TM_IsWarrior_Respected_Social.stages.0.label>
+  <TM_IsWarrior_Respected_Social.stages.1.label>брат по зброї</TM_IsWarrior_Respected_Social.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.label>військова слава</TM_WarriorsInColony_Venerated_Mood.stages.0.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.0.description>Наша колонія — фортеця чемпіонів. Кредо сталі живе в кожному з нас.</TM_WarriorsInColony_Venerated_Mood.stages.0.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.label>шановані воїни</TM_WarriorsInColony_Venerated_Mood.stages.1.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.1.description>Серед нас ходять кілька чемпіонів. Ми гідні.</TM_WarriorsInColony_Venerated_Mood.stages.1.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.label>самотні чемпіони</TM_WarriorsInColony_Venerated_Mood.stages.2.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.2.description>У нас лише кілька воїнів. Треба навчити більше.</TM_WarriorsInColony_Venerated_Mood.stages.2.description>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.label>немає воїнів</TM_WarriorsInColony_Venerated_Mood.stages.3.label>
+  <TM_WarriorsInColony_Venerated_Mood.stages.3.description>Жодного воїна, щоб берегти кредо. Це ганьба.</TM_WarriorsInColony_Venerated_Mood.stages.3.description>
+  <TM_IsWarrior_Venerated_Social.stages.0.label>чемпіон</TM_IsWarrior_Venerated_Social.stages.0.label>
+  <TM_IsWarrior_Venerated_Social.stages.1.label>названий брат</TM_IsWarrior_Venerated_Social.stages.1.label>
+  <TM_IsWarrior_Venerated_Social.stages.2.label>ненавчений</TM_IsWarrior_Venerated_Social.stages.2.label>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritBeginRitual>{0} için ruh yeniden doğuşu (300 majisit, 50 gümüş, 4 saat)</TM_SpiritBeginRitual>
+  <TM_SpiritFinishRitual>{0} adlı kişinin kesintiye uğrayan yeniden doğuşunu tamamla</TM_SpiritFinishRitual>
+  <TM_SpiritRitualUnreachable>Nekromansörün ulaşılabilir bir cesede, büyük bir çembere, 300 majisite ve 50 gümüşe ihtiyacı var.</TM_SpiritRitualUnreachable>
+  <TM_SpiritRitualUnsafeEffect>{0} — {1} bedenden ayrılamıyor</TM_SpiritRitualUnsafeEffect>
+  <TM_GrimoireRebirthCircle>Büyük bir büyü çemberinde ölü bir insan kolonist için ruh yeniden doğuşu emri ver. {0} majisit ve {1} gümüş getir. Ritüel {2} sürer.</TM_GrimoireRebirthCircle>
+  <TM_GrimoireSpiritBodyNote>Ruh olmak kalıcıdır — orijinal ölümlü ceset yeniden doğuşta tüketilir ve ölümlü bir beden olarak geri getirilemez. Et ve kemik içinde yürümek için Ruh Ele Geçirme veya Ruh Taşın aracılığıyla canlı bir konağı ya da sağlam taze bir cesedi (klon veya kopya beden dâhil) ele geçir.</TM_GrimoireSpiritBodyNote>
+  <TM_GrimoireSpiritStone>Ruh tükendiğinde ruh taşı orijinal piyonu saklar. Taşı canlı bir konak üzerinde kullan. Gönüllü çıkış o bedende {0} sonra açılır. Konağı kaybetmek iyileşmeyi sıfırlar.</TM_GrimoireSpiritStone>
+  <TM_SpiritRitualRenounceNecromancy>{0} bir Ruh olarak geri dönecek ve Nekromansör veya Lich sınıfından ve büyülerinden kalıcı olarak vazgeçecek. Genel seviyesi, TP'si, harcanmamış puanları ve sıradan becerileri korunacak. Ritüele devam edilsin mi?</TM_SpiritRitualRenounceNecromancy>
+</LanguageData>

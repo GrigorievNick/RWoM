@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PomanaSenseHD.label>pomana hissi</TM_PomanaSenseHD.label>
+  <TM_PomanaSenseHD.description>Çiğ pomana meyvelerini yemekten kaynaklanan rahatlama ve duyuların keskinleşmesi.</TM_PomanaSenseHD.description>
+  <TM_PomanaSenseHD.stages.0.label />
+  <TM_SyrriumSenseHD.label>sirriyum hissi</TM_SyrriumSenseHD.label>
+  <TM_SyrriumSenseHD.description>Pomanadan elde edilen yoğunlaştırılmış sirriyum tüketiminden sonra ortaya çıkan yüksek duyarlılık.</TM_SyrriumSenseHD.description>
+  <TM_SyrriumSenseHD.stages.0.label />
+  <TM_SyrriumSenseHD.stages.1.label />
+  <TM_SyrriumTolerance.label>sirriyum toleransı</TM_SyrriumTolerance.label>
+  <TM_SyrriumTolerance.description>Pomanadan rafine edilen sirriyumun etkisini zayıflatan doğal uyum.</TM_SyrriumTolerance.description>
+  <TM_SyrriumAddiction.label>sirriyum bağımlılığı</TM_SyrriumAddiction.label>
+  <TM_SyrriumAddiction.description>Sirriyumun etkisini hissetme isteği bir ihtiyaca dönüştü.</TM_SyrriumAddiction.description>
+  <TM_SyrriumAddiction.stages.1.label>yoksunluk</TM_SyrriumAddiction.stages.1.label>
+</LanguageData>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadMonkRestorative>Onarıcı meditasyon — Klasik iyileştirici meditasyon.</TM_ReadMonkRestorative>
+  <TM_ReadMonkCultivation>Odaklı geliştirme — Avuç Mührü kademesine göre 600 kesintisiz tick sonunda 6/8/10 chi kazan.</TM_ReadMonkCultivation>
+  <TM_MonkFoundationTrial>Düşman hazırlıklarını kesintiye uğrat: {0}/8 veya farklı yaraları tedavi et: {1}/20.</TM_MonkFoundationTrial>
+  <TM_MonkAdeptTrial>24 saat içinde hem geliştirme yap hem de tıbbi yardım sağla: {0}/10 gün.</TM_MonkAdeptTrial>
+  <TM_MonkMasterTrial>Silahsız kurtarmalar: {0}/8 veya ev yangınlarını söndürme günleri: {1}/10. Kudret seviyesi {2}/30.</TM_MonkMasterTrial>
+  <TM_MonkSealRank>Avuç mührü: kademe {0}/3</TM_MonkSealRank>
+  <TM_MonkAdvance>Disiplini ilerlet</TM_MonkAdvance>
+  <TM_MonkMeridianUnavailable>Yükseliş, boş eller, %60 chi ve hazır bir meridyen gerekir.</TM_MonkMeridianUnavailable>
+</LanguageData>

@@ -401,8 +401,8 @@ Nível 15: teletransporte, cura e desafio minion aumento da versatilidade Nível
   <TM_Cantrips_pwr>Poder dos feitiços</TM_Cantrips_pwr>
   <TM_Cantrips_eff>Eficácia de feitiços</TM_Cantrips_eff>
   <TM_Cantrips_ver>Versatilidade dos feitiços</TM_Cantrips_ver>
-  <TM_RayofHope_eff>Raio de esperança de eficiência</TM_RayofHope_eff>
-  <TM_RayofHope_eff_desc>Reduz o custo do maná para o raio de esperança em 8% por nível.</TM_RayofHope_eff_desc>
+  <TM_RayofHope_eff>Eficiência do Fogo Interior</TM_RayofHope_eff>
+  <TM_RayofHope_eff_desc>Reduz o custo de manutenção de mana e regeneração do Fogo Interior em 10% por nível.</TM_RayofHope_eff_desc>
   <TM_Firebolt_pwr_desc>Aumenta os danos da bola de fogo em 5 unidades por nível.</TM_Firebolt_pwr_desc>
   <TM_Firebolt_eff_desc>Reduz os custos do maná por bola ogênica em 10% por nível.</TM_Firebolt_eff_desc>
   <TM_Fireclaw_pwr_desc>Aumenta o dano aplicado por cada fio de flecha de fogo em 4 por nível de habilidade.
@@ -2234,4 +2234,6 @@ Nível 3: 14s, 24s</TM_SpiritRally_ver_desc>
   <TM_CallAnimalsSkill_pwr_desc>+10% ao efeito principal por nível.</TM_CallAnimalsSkill_pwr_desc>
   <TM_CallAnimalsSkill_eff>Eficiência</TM_CallAnimalsSkill_eff>
   <TM_CallAnimalsSkill_eff_desc>-8% ao custo de maná por nível.</TM_CallAnimalsSkill_eff_desc>
+  <TM_PhaseStrike_StrikeRadius>Raio da área do golpe: {0}</TM_PhaseStrike_StrikeRadius>
+  <TM_Elixir_ScarHealingTip>Curando cicatrizes permanentes: {0} ({1} de gravidade restante)</TM_Elixir_ScarHealingTip>
 </LanguageData>

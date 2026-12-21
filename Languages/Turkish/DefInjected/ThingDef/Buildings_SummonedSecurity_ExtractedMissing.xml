@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Trap_Poison.label>zehirli tuzak</TM_Trap_Poison.label>
+  <TM_Trap_Poison.description>Araziye mükemmel uyum sağlayan ve hazırlıksız gözü aldatan dikenlerden ve sicimden yapılmış bir tuzak; yine de kokusu hayvanları önceden uyarır. Bir kurban tuzağı tetiklediğinde havaya druid zehri parçacıkları salınır. Bu zehir kurbanı hem sakatlar hem de etkisiz hale getirir.</TM_Trap_Poison.description>
+  <DefensePylon_Blueprint_Install.label>büyülü savunma pilonu (taslak)</DefensePylon_Blueprint_Install.label>
+  <DefensePylon_I_Blueprint_Install.label>büyülü savunma pilonu (I) (taslak)</DefensePylon_I_Blueprint_Install.label>
+  <DefensePylon_II_Blueprint_Install.label>büyülü savunma pilonu (II) (taslak)</DefensePylon_II_Blueprint_Install.label>
+  <DefensePylon_III_Blueprint_Install.label>büyülü savunma pilonu (III) (taslak)</DefensePylon_III_Blueprint_Install.label>
+</LanguageData>

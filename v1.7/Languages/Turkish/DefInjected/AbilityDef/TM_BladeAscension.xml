@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_BladeSevenSteps.label>Yedi Adım Formu</TM_Bridge_BladeSevenSteps.label>
+  <TM_Bridge_BladeSevenSteps.description>En fazla 12 hücre uzunluğunda düz ve yürünebilir bir rota seçer. Beş saniyelik hazırlığın ardından en fazla 14 saniye boyunca rotayı kat eder. En fazla üç düşmana, düşman başına en fazla üç olmak üzere silah hasarının %55’iyle toplam yedi yakın dövüş darbesi indirir. Form sırasında alınan hasar %15 artar. Sonrasında hareket hızı altı saniye boyunca %20 düşer. %60 dayanıklılık harcar ve iki günde yenilenir. Hazırlığın kesintiye uğraması %6 dayanıklılık harcatır ve kısa bir bekleme süresi başlatır.</TM_Bridge_BladeSevenSteps.description>
+</LanguageData>

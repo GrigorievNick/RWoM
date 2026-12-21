@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+    <li>r_roleName->猎巫人</li>
+    <li>r_roleName->破咒者</li>
+    <li>r_roleName->裁魔官</li>
+    <li>r_roleName->封印守卫</li>
+  </TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+  <TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+    <li>r_roleName->操练官</li>
+    <li>r_roleName->军士长</li>
+    <li>r_roleName->统帅</li>
+    <li>r_roleName->剑术教头</li>
+  </TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+</LanguageData>

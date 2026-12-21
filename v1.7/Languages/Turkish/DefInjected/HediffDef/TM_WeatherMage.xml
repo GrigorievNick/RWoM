@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WeatherSkyResonanceHD.label>gökyüzü rezonansı</TM_WeatherSkyResonanceHD.label>
+  <TM_WeatherSkyResonanceHD.description>Hava Büyücüsünün açık gökyüzüyle bağı: yeraltı taş tavanları odaklanmayı baskılar, canlı yağışlar, rüzgâr ve büyülü gökyüzü ise adımları ve mana akışını hızlandırır.</TM_WeatherSkyResonanceHD.description>
+  <TM_WeatherSkyResonanceHD.stages.0.label>tavan baskısı</TM_WeatherSkyResonanceHD.stages.0.label>
+  <TM_WeatherSkyResonanceHD.stages.1.label>sakin gökyüzü</TM_WeatherSkyResonanceHD.stages.1.label>
+  <TM_WeatherSkyResonanceHD.stages.2.label>canlı gökyüzü</TM_WeatherSkyResonanceHD.stages.2.label>
+  <TM_WeatherTailwindHD.label>arkadan esen meltem</TM_WeatherTailwindHD.label>
+  <TM_WeatherTailwindHD.description>Gökyüzü temizlendikten sonraki taze rüzgâr akışı açık havada adımları hızlandırır.</TM_WeatherTailwindHD.description>
+  <TM_WeatherRainHarvestHD.label>yağmur bereketi</TM_WeatherRainHarvestHD.label>
+  <TM_WeatherRainHarvestHD.description>Canlandırıcı büyülü yağmur hasat verimini artırır.</TM_WeatherRainHarvestHD.description>
+  <TM_WeatherWarmBreezeHD.label>ılık fön rüzgârı</TM_WeatherWarmBreezeHD.label>
+  <TM_WeatherWarmBreezeHD.description>Yumuşak ılık rüzgâr açık havada çalışmayı ve hareketi hızlandırır.</TM_WeatherWarmBreezeHD.description>
+  <TM_WeatherHeadwindHD.label>dondurucu karşı bora</TM_WeatherHeadwindHD.label>
+  <TM_WeatherHeadwindHD.description>İçlere işleyen karşı rüzgâr düşmanları yavaşlatır ve nişanlarını bozar.</TM_WeatherHeadwindHD.description>
+  <TM_WeatherAuroraBoonHD.label>şafak rezonansı</TM_WeatherAuroraBoonHD.label>
+  <TM_WeatherAuroraBoonHD.description>Gökyüzü ışığının uyumu psiko-duyarlılığı keskinleştirir.</TM_WeatherAuroraBoonHD.description>
+  <TM_WeatherAuroraGlareHD.label>şafak parıltısı</TM_WeatherAuroraGlareHD.label>
+  <TM_WeatherAuroraGlareHD.description>Işık dalgalanmaları düşmanların açık havada nişan almasını zorlaştırır.</TM_WeatherAuroraGlareHD.description>
+</LanguageData>

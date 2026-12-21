@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritAwarenessBrand.reportString>farkındalık damgası vuruyor.</TM_SpiritAwarenessBrand.reportString>
+  <TM_SpiritEmotionBrand.reportString>duygu damgası vuruyor.</TM_SpiritEmotionBrand.reportString>
+  <TM_SpiritFitnessBrand.reportString>zindelik damgası vuruyor.</TM_SpiritFitnessBrand.reportString>
+  <TM_SpiritProtectionBrand.reportString>koruma damgası vuruyor.</TM_SpiritProtectionBrand.reportString>
+  <TM_SpiritVitalityBrand.reportString>canlılık damgası vuruyor.</TM_SpiritVitalityBrand.reportString>
+  <TM_SpiritSiphonBrand.reportString>emme damgası vuruyor.</TM_SpiritSiphonBrand.reportString>
+  <TM_SpiritDispelBranding.reportString>damgaları bozuyor.</TM_SpiritDispelBranding.reportString>
+  <TM_SpiritSigilSurge.reportString>damgaları güçlendiriyor.</TM_SpiritSigilSurge.reportString>
+  <TM_SpiritSigilDrain.reportString>damgaları tersine çeviriyor.</TM_SpiritSigilDrain.reportString>
+  <TM_SpiritLivingWall.reportString>bir duvarı canlandırıyor.</TM_SpiritLivingWall.reportString>
+  <TM_SpiritDispelLivingWall.reportString>canlı duvarı bozuyor.</TM_SpiritDispelLivingWall.reportString>
+</LanguageData>

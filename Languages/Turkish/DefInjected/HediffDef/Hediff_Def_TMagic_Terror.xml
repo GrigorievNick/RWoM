@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Terror.label>Dehşet</TM_Terror.label>
+  <TM_Terror.description>Büyülü gücün ham tezahürü bu piyonda korkuya yol açar.</TM_Terror.description>
+  <TM_Terror.stages.0.label>Etkilenmemiş</TM_Terror.stages.0.label>
+  <TM_Terror.stages.1.label>Panik halinde</TM_Terror.stages.1.label>
+  <TM_Terror.stages.2.label>Dehşete kapılmış</TM_Terror.stages.2.label>
+</LanguageData>

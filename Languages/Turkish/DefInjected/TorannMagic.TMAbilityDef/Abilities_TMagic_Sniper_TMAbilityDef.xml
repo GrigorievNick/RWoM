@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Sniper.xml-->
+	<!-- EN: Sniper Training-->
+	<TM_SniperFocus.label>Keskin Nişancı Eğitimi</TM_SniperFocus.label>
+	<TM_SniperFocus.description>Keskin nişancının tekniğini ve statüsünü geliştiren eğitim. Her seviye, ustalık düzeyini yansıtmak için keskin nişancı özelliğini günceller.
+
+Seviyeler:
+Nişancı: Hız +0,1 k/sn, Nişan alma gecikmesi -%10, Atış isabeti +%2, Çalışma ve araştırma hızı -%10, Hayvan evcilleştirme ve eğitme -%10
+Keskin Nişancı: Hız +0,15 k/sn, Nişan alma gecikmesi -%15, Atış isabeti +%4, Çalışma ve araştırma hızı -%13, Hayvan evcilleştirme ve eğitme -%13
+Usta Keskin Nişancı: Hız +0,2 k/sn, Nişan alma gecikmesi -%22, Atış isabeti +%6, Çalışma ve araştırma hızı -%15, Hayvan evcilleştirme ve eğitme -%15
+Efsanevi Keskin Nişancı: Hız +0,25 k/sn, Nişan alma gecikmesi -%30, Atış isabeti +%8, Çalışma ve araştırma hızı -%16, Hayvan evcilleştirme ve eğitme -%16</TM_SniperFocus.description>
+	<!-- Headshot-->
+	<TM_Headshot.label>Kafadan Vuruş</TM_Headshot.label>
+	<TM_Headshot.description>Baş veya kalp gibi hayati bir vücut parçasını hedef alan ölümcül atış. Hem insansılarda hem de insansı olmayanlarda etkilidir. Hayati organlarını koruyan kalın zırha sahip hedeflere karşı başarı şansı azalır.</TM_Headshot.description>
+	<!-- Disabling Shot-->
+	<TM_DisablingShot.label>Etkisizleştirici Atış</TM_DisablingShot.label>
+	<TM_DisablingShot.description>Rakibi öldürmek yerine devre dışı bırakmayı amaçlayan bir atış. Keskin nişancı, hedefi kısa süreliğine felç eden elektrik boşalması yayan ölümcül olmayan mermiler ateşler. Zırhlı hedefler etkilenmez.
+
+Menzil: 20
+Atış gecikmesi: 2,5sn
+Yenilenme: 45sn</TM_DisablingShot.description>
+	<!-- EN: Disabling Shot (I)-->
+	<TM_DisablingShot_I.label>Etkisizleştirici Atış (I)</TM_DisablingShot_I.label>
+	<TM_DisablingShot_I.description>Rakibi öldürmek yerine devre dışı bırakmayı amaçlayan bir atış. Keskin nişancı, hedefi kısa süreliğine felç eden elektrik boşalması yayan ölümcül olmayan mermiler ateşler. Zırhlı hedefler etkilenmez.
+
+Menzil: 22
+Atış gecikmesi: 2,3sn
+Yenilenme: 43sn</TM_DisablingShot_I.description>
+	<!-- EN: Disabling Shot (II)-->
+	<TM_DisablingShot_II.label>Etkisizleştirici Atış (II)</TM_DisablingShot_II.label>
+	<TM_DisablingShot_II.description>Rakibi öldürmek yerine devre dışı bırakmayı amaçlayan bir atış. Keskin nişancı, hedefi kısa süreliğine felç eden elektrik boşalması yayan ölümcül olmayan mermiler ateşler. Zırhlı hedefler etkilenmez.
+
+Menzil: 25
+Atış gecikmesi: 2,1sn
+Yenilenme: 41sn</TM_DisablingShot_II.description>
+	<!-- EN: Disabling Shot (III)-->
+	<TM_DisablingShot_III.label>Etkisizleştirici Atış (III)</TM_DisablingShot_III.label>
+	<TM_DisablingShot_III.description>Rakibi öldürmek yerine devre dışı bırakmayı amaçlayan bir atış. Keskin nişancı, hedefi kısa süreliğine felç eden elektrik boşalması yayan ölümcül olmayan mermiler ateşler. Zırhlı hedefler etkilenmez.
+
+Menzil: 27
+Atış gecikmesi: 2sn
+Yenilenme: 40sn</TM_DisablingShot_III.description>
+	<!-- EN: Anti-Armor-->
+	<TM_AntiArmor.label>Zırh Delici</TM_AntiArmor.label>
+	<TM_AntiArmor.description>Keskin nişancı özel durumlar için zırh delici mermiler taşır. Bu mühimmat parçalandığında temas ettiği her türlü zırhı parçalayan nanitler salar. Zırhsız hedeflere karşı görece etkisizdir ancak diğer her şeye çift hasar verir.</TM_AntiArmor.description>
+	<!-- EN: Shadow Slayer-->
+	<TM_ShadowSlayer.label>Gölge Katili</TM_ShadowSlayer.label>
+	<TM_ShadowSlayer.description>Deneyimli bir keskin nişancı gizlilik ve konumlanmada uzmandır ve saldırmak için doğru zamanı ve yeri bilir.
+
+Gölge katili gizlenme alanı uzun süreli bir görünmezlik biçimidir. Sıradan gizlenme teknolojisinin aksine, bu gizlilik alanı büyük ölçüde öngörücü kamuflaja dayanır ve kullanıcı hızlı veya şiddetli eylemler gerçekleştirdiğinde (silah ateşlemek gibi) hızla kaybolur.</TM_ShadowSlayer.description>
+</LanguageData>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WildSummoningUnavailable>Bu parşömen, atmosferi olan bir haritada uygun bir büyücü ve boş bir bitişik kare gerektirir.</TM_WildSummoningUnavailable>
+  <TM_WildSummoningResult>Parşömen {0} çağırdı.</TM_WildSummoningResult>
+</LanguageData>

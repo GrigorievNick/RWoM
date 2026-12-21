@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Bard Training-->
+	<TM_BardTraining.label>Ozan Eğitimi</TM_BardTraining.label>
+	<TM_BardTraining.description>Gösteri sanatları, komedi, iletişim ve ilham verme konularında eğitim alarak ozanlık ustalığınızı geliştirin. Her seviye, ozanın ustalık düzeyini yansıtmak için ozan özelliğini günceller.
+
+Seviyeler:
+Sunucu: Sosyal etki +%10, Pazarlık +%20, Ticaret +%10,
+Acı eşiği -%10, Taşıma kapasitesi -10, Çalışma hızı -%10
+
+Sanatçı: Sosyal etki +%20, Pazarlık +%30, Ticaret +%15,
+Acı eşiği -%12, Taşıma kapasitesi -15, Çalışma hızı -%12
+
+Âşık: Sosyal etki +%30, Pazarlık +%35, Ticaret +%20,
+Acı eşiği -%14, Taşıma kapasitesi -18, Çalışma hızı -%14
+
+Ozan: Sosyal etki +%35, Pazarlık +%40, Ticaret +%25,
+Acı eşiği -%15, Taşıma kapasitesi -20, Çalışma hızı -%15</TM_BardTraining.description>
+	<!-- Entertain-->
+	<TM_Entertain.label>Eğlendir</TM_Entertain.label>
+	<TM_Entertain.description>Çeşitli yöntemler kullanarak diğer yerleşimcileri eğlendirin. Bu yetenek iki bileşenden oluşur: pasif yetenek ve aktif yetenek. Pasif yetenek, ozanın kısa sohbetlerle diğer yerleşimcileri eğlendirmesini sağlar.
+
+Bu komut aktif yeteneği açar veya kapatır.
+
+Yeteneği etkinleştirmek koloniye bir ağ atar ve ozanın sorunlu piyonları tespit edip onları eğlendirmeye çalışmasını sağlar. Aktif eğlence başarılı olduğunda ozan deneyim puanı kazanır. Bu yeteneği aktif tutmak maksimum manayı 30 azaltır. Ozan eğlendirmeyi bir iş türü olarak yapar ve "gardiyan" iş önceliğine göre gerçekleştirir.</TM_Entertain.description>
+	<!-- Inspire-->
+	<TM_Inspire.label>İlham Ver</TM_Inspire.label>
+	<TM_Inspire.description>Ozan yakındaki diğer piyonlara ilham verir. Bu yetenek her zaman aktiftir.</TM_Inspire.description>
+	<!-- Lullaby-->
+	<TM_Lullaby.label>Ninni</TM_Lullaby.label>
+	<TM_Lullaby.description>Endişeleri alıp götüren duygusal olarak yatıştırıcı bir dalga yayar. Hedef alandaki herhangi bir yaratığı uyutabilir. Mekanoidler üzerinde çalışmaz.</TM_Lullaby.description>
+	<TM_Lullaby_I.label>Ninni (I)</TM_Lullaby_I.label>
+	<TM_Lullaby_I.description>Endişeleri alıp götüren duygusal olarak yatıştırıcı bir dalga yayar. Hedef alandaki herhangi bir yaratığı uyutabilir. Mekanoidler üzerinde çalışmaz.</TM_Lullaby_I.description>
+	<TM_Lullaby_II.label>Ninni (II)</TM_Lullaby_II.label>
+	<TM_Lullaby_II.description>Endişeleri alıp götüren duygusal olarak yatıştırıcı bir dalga yayar. Hedef alandaki herhangi bir yaratığı uyutabilir. Mekanoidler üzerinde çalışmaz.</TM_Lullaby_II.description>
+	<TM_Lullaby_III.label>Ninni</TM_Lullaby_III.label>
+	<TM_Lullaby_III.description>Endişeleri alıp götüren duygusal olarak yatıştırıcı bir dalga yayar. Hedef alandaki herhangi bir yaratığı uyutabilir. Mekanoidler üzerinde çalışmaz.</TM_Lullaby_III.description>
+	<!-- Battle Hymn-->
+	<TM_BattleHymn.label>Savaş İlahisi</TM_BattleHymn.label>
+	<TM_BattleHymn.description>Yakındaki müttefikleri motive etmek ve güçlendirmek için coşkulu bir Savaş İlahisi çalar. İlahinin her kıtası etkiyi güçlendirir ve müttefiklerin savaş gücünü daha da artırır. Her kıta %9 ek mana tüketir (eğitimle azalır).
+
+Savaş İlahisi, savaş yeteneklerini daha da artıran bir ilham tetikleme şansına sahiptir.
+
+Bu yeteneği etkinleştirmek veya devre dışı bırakmak için beceriyi kullanın.</TM_BattleHymn.description>
+</LanguageData>

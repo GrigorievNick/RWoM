@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <CutMinorMPGem.label>küçük hakimiyet taşı</CutMinorMPGem.label>
+  <CutMinorMPGem.description>İşlenmemiş majisiti kesip arıtarak mana rezervlerini destekleyebilen büyüleyici bir değerli taşa dönüştürün.</CutMinorMPGem.description>
+  <CutMinorMPGem.jobString>küçük hakimiyet taşı yont</CutMinorMPGem.jobString>
+  <CutMPGem.label>hakimiyet taşı</CutMPGem.label>
+  <CutMPGem.description>Majisiti kesip arıtarak mana rezervlerini destekleyebilen büyüleyici bir değerli taşa dönüştürün.</CutMPGem.description>
+  <CutMPGem.jobString>hakimiyet taşı yont</CutMPGem.jobString>
+  <CutMajorMPGem.label>büyük hakimiyet taşı</CutMajorMPGem.label>
+  <CutMajorMPGem.description>Majisiti kesip arıtarak mana rezervlerini destekleyebilen büyüleyici bir değerli taşa dönüştürün.</CutMajorMPGem.description>
+  <CutMajorMPGem.jobString>büyük hakimiyet taşı yont</CutMajorMPGem.jobString>
+  <CutMinorCoolDownGem.label>küçük hızlandırma taşı</CutMinorCoolDownGem.label>
+  <CutMinorCoolDownGem.description>Majisiti kesip arıtarak yetenek bekleme sürelerini kısaltabilen büyüleyici bir değerli taşa dönüştürün.</CutMinorCoolDownGem.description>
+  <CutMinorCoolDownGem.jobString>küçük hızlandırma taşı yont</CutMinorCoolDownGem.jobString>
+  <CutCoolDownGem.label>hızlandırma taşı</CutCoolDownGem.label>
+  <CutCoolDownGem.description>Majisiti kesip arıtarak yetenek bekleme sürelerini kısaltabilen büyüleyici bir değerli taşa dönüştürün.</CutCoolDownGem.description>
+  <CutCoolDownGem.jobString>hızlandırma taşı yont</CutCoolDownGem.jobString>
+  <CutMajorCoolDownGem.label>büyük hızlandırma taşı</CutMajorCoolDownGem.label>
+  <CutMajorCoolDownGem.description>Majisiti kesip arıtarak yetenek bekleme sürelerini kısaltabilen büyüleyici bir değerli taşa dönüştürün.</CutMajorCoolDownGem.description>
+  <CutMajorCoolDownGem.jobString>büyük hızlandırma taşı yont</CutMajorCoolDownGem.jobString>
+  <CutMinorMPCostGem.label>küçük tasarruf taşı</CutMinorMPCostGem.label>
+  <CutMinorMPCostGem.description>Majisiti kesip arıtarak gereken mana miktarını azaltabilen büyüleyici bir değerli taşa dönüştürün.</CutMinorMPCostGem.description>
+  <CutMinorMPCostGem.jobString>küçük tasarruf taşı yont</CutMinorMPCostGem.jobString>
+  <CutMPCostGem.label>tasarruf taşı</CutMPCostGem.label>
+  <CutMPCostGem.description>Majisiti kesip arıtarak gereken mana miktarını azaltabilen büyüleyici bir değerli taşa dönüştürün.</CutMPCostGem.description>
+  <CutMPCostGem.jobString>tasarruf taşı yont</CutMPCostGem.jobString>
+  <CutMajorMPCostGem.label>büyük tasarruf taşı</CutMajorMPCostGem.label>
+  <CutMajorMPCostGem.description>Majisiti kesip arıtarak gereken mana miktarını azaltabilen büyüleyici bir değerli taşa dönüştürün.</CutMajorMPCostGem.description>
+  <CutMajorMPCostGem.jobString>büyük tasarruf taşı yont</CutMajorMPCostGem.jobString>
+  <CutMinorMPRegenRateGem.label>küçük yenilenme taşı</CutMinorMPRegenRateGem.label>
+  <CutMinorMPRegenRateGem.description>Majisiti kesip arıtarak mana yenilenmesini hızlandırabilen büyüleyici bir değerli taşa dönüştürün.</CutMinorMPRegenRateGem.description>
+  <CutMinorMPRegenRateGem.jobString>küçük yenilenme taşı yont</CutMinorMPRegenRateGem.jobString>
+  <CutMPRegenRateGem.label>yenilenme taşı</CutMPRegenRateGem.label>
+  <CutMPRegenRateGem.description>Majisiti kesip arıtarak mana yenilenmesini hızlandırabilen büyüleyici bir değerli taşa dönüştürün.</CutMPRegenRateGem.description>
+  <CutMPRegenRateGem.jobString>yenilenme taşı yont</CutMPRegenRateGem.jobString>
+  <CutMajorMPRegenRateGem.label>büyük yenilenme taşı</CutMajorMPRegenRateGem.label>
+  <CutMajorMPRegenRateGem.description>Majisiti kesip arıtarak mana yenilenmesini hızlandırabilen büyüleyici bir değerli taşa dönüştürün.</CutMajorMPRegenRateGem.description>
+  <CutMajorMPRegenRateGem.jobString>büyük yenilenme taşı yont</CutMajorMPRegenRateGem.jobString>
+  <CutMinorXPGainGem.label>küçük öğrenim taşı</CutMinorXPGainGem.label>
+  <CutMinorXPGainGem.description>Majisiti kesip arıtarak yetenek kullanımından kazanılan deneyimi artıran büyüleyici bir değerli taşa dönüştürün.</CutMinorXPGainGem.description>
+  <CutMinorXPGainGem.jobString>küçük öğrenim taşı yont</CutMinorXPGainGem.jobString>
+  <CutXPGainGem.label>öğrenim taşı</CutXPGainGem.label>
+  <CutXPGainGem.description>Majisiti kesip arıtarak yetenek kullanımından kazanılan deneyimi artıran büyüleyici bir değerli taşa dönüştürün.</CutXPGainGem.description>
+  <CutXPGainGem.jobString>öğrenim taşı yont</CutXPGainGem.jobString>
+  <CutMajorXPGainGem.label>büyük öğrenim taşı</CutMajorXPGainGem.label>
+  <CutMajorXPGainGem.description>Majisiti kesip arıtarak yetenek kullanımından kazanılan deneyimi artıran büyüleyici bir değerli taşa dönüştürün.</CutMajorXPGainGem.description>
+  <CutMajorXPGainGem.jobString>büyük öğrenim taşı yont</CutMajorXPGainGem.jobString>
+  <CutMinorArcaneResGem.label>küçük direnç taşı</CutMinorArcaneResGem.label>
+  <CutMinorArcaneResGem.description>Majisiti kesip arıtarak büyü saldırılarına karşı direnci artıran büyüleyici bir değerli taşa dönüştürün.</CutMinorArcaneResGem.description>
+  <CutMinorArcaneResGem.jobString>küçük direnç taşı yont</CutMinorArcaneResGem.jobString>
+  <CutArcaneResGem.label>direnç taşı</CutArcaneResGem.label>
+  <CutArcaneResGem.description>Majisiti kesip arıtarak büyü saldırılarına karşı direnci artıran büyüleyici bir değerli taşa dönüştürün.</CutArcaneResGem.description>
+  <CutArcaneResGem.jobString>direnç taşı yont</CutArcaneResGem.jobString>
+  <CutMajorArcaneResGem.label>büyük direnç taşı</CutMajorArcaneResGem.label>
+  <CutMajorArcaneResGem.description>Majisiti kesip arıtarak büyü saldırılarına karşı direnci artıran büyüleyici bir değerli taşa dönüştürün.</CutMajorArcaneResGem.description>
+  <CutMajorArcaneResGem.jobString>büyük direnç taşı yont</CutMajorArcaneResGem.jobString>
+  <CutMinorArcaneDmgGem.label>küçük güç taşı</CutMinorArcaneDmgGem.label>
+  <CutMinorArcaneDmgGem.description>Majisiti kesip arıtarak büyülerin gücünü artıran büyüleyici bir değerli taşa dönüştürün.</CutMinorArcaneDmgGem.description>
+  <CutMinorArcaneDmgGem.jobString>küçük güç taşı yont</CutMinorArcaneDmgGem.jobString>
+  <CutArcaneDmgGem.label>güç taşı</CutArcaneDmgGem.label>
+  <CutArcaneDmgGem.description>Majisiti kesip arıtarak büyülerin gücünü artıran büyüleyici bir değerli taşa dönüştürün.</CutArcaneDmgGem.description>
+  <CutArcaneDmgGem.jobString>güç taşı yont</CutArcaneDmgGem.jobString>
+  <CutMajorArcaneDmgGem.label>büyük güç taşı</CutMajorArcaneDmgGem.label>
+  <CutMajorArcaneDmgGem.description>Majisiti kesip arıtarak büyülerin gücünü artıran büyüleyici bir değerli taşa dönüştürün.</CutMajorArcaneDmgGem.description>
+  <CutMajorArcaneDmgGem.jobString>büyük güç taşı yont</CutMajorArcaneDmgGem.jobString>
+  <CutMinorArcaneWonderGem.label>küçük merak taşı</CutMinorArcaneWonderGem.label>
+  <CutMinorArcaneWonderGem.description>Majisiti kesip arıtarak her türlü büyüyü kullanabilen büyüleyici bir değerli taşa dönüştürün.</CutMinorArcaneWonderGem.description>
+  <CutMinorArcaneWonderGem.jobString>küçük merak taşı yont</CutMinorArcaneWonderGem.jobString>
+  <CutArcaneWonderGem.label>merak taşı</CutArcaneWonderGem.label>
+  <CutArcaneWonderGem.description>Majisiti kesip arıtarak her türlü büyüyü kullanabilen büyüleyici bir değerli taşa dönüştürün.</CutArcaneWonderGem.description>
+  <CutArcaneWonderGem.jobString>merak taşı yont</CutArcaneWonderGem.jobString>
+  <CutMajorArcaneWonderGem.label>büyük merak taşı</CutMajorArcaneWonderGem.label>
+  <CutMajorArcaneWonderGem.description>Majisiti kesip arıtarak her türlü büyüyü kullanabilen büyüleyici bir değerli taşa dönüştürün.</CutMajorArcaneWonderGem.description>
+  <CutMajorArcaneWonderGem.jobString>büyük merak taşı yont</CutMajorArcaneWonderGem.jobString>
+  <ManaPotion_Refined.label>Mana iksiri</ManaPotion_Refined.label>
+  <ManaPotion_Refined.description>2 mana iksiri elde etmek için majisit tozuyla karıştırılmış otlar.</ManaPotion_Refined.description>
+  <ManaPotion_Refined.jobString>Mana iksiri üretiliyor</ManaPotion_Refined.jobString>
+</LanguageData>

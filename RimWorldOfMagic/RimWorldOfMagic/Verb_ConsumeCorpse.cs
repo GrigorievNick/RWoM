@@ -40,14 +40,75 @@ namespace TorannMagic
             return validTarg;
         }
 
+        internal static bool IsAwokenUnnaturalPawn(Pawn dead)
+        {
+            if (dead == null) return false;
+            if (dead.mutant?.Def?.defName == "AwokenCorpse") return true;
+            var hediffs = dead.health?.hediffSet?.hediffs;
+            if (hediffs != null)
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    if (hediffs[i]?.def?.defName == "AwokenCorpse")
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        internal static bool IsShamblerCorpsePawn(Pawn dead)
+        {
+            if (dead == null || IsAwokenUnnaturalPawn(dead)) return false;
+            if (dead.mutant?.Def?.defName == "Shambler") return true;
+            var hediffSet = dead.health?.hediffSet;
+            if (hediffSet != null)
+            {
+                if (ModsConfig.AnomalyActive && HediffDefOf.ShamblerCorpse != null && hediffSet.HasHediff(HediffDefOf.ShamblerCorpse))
+                    return true;
+                var hediffs = hediffSet.hediffs;
+                if (hediffs != null)
+                {
+                    for (int i = 0; i < hediffs.Count; i++)
+                    {
+                        string defName = hediffs[i]?.def?.defName;
+                        if (defName == "Shambler" || defName == "ShamblerCorpse")
+                            return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        internal static bool IsGhoulCorpsePawn(Pawn dead)
+        {
+            if (dead == null || IsAwokenUnnaturalPawn(dead)) return false;
+            if (dead.mutant?.Def?.defName == "Ghoul") return true;
+            var hediffs = dead.health?.hediffSet?.hediffs;
+            if (hediffs != null)
+            {
+                for (int i = 0; i < hediffs.Count; i++)
+                {
+                    if (hediffs[i]?.def?.defName == "Ghoul")
+                        return true;
+                }
+            }
+            return false;
+        }
+
         internal static bool Consumable(Thing thing, Pawn excluded)
         {
             if (thing is Pawn pawn) return pawn != excluded && !pawn.Dead && TM_Calc.IsUndead(pawn);
             if (!(thing is Corpse corpse) || corpse is UnnaturalCorpse || corpse.InnerPawn == null) return false;
             Pawn dead = corpse.InnerPawn;
-            if (dead.IsEntity || dead is Golems.TMPawnGolem || (dead is TMPawnSummoned && !TM_Calc.IsUndead(dead))) return false;
+            if (dead.RaceProps == null || IsAwokenUnnaturalPawn(dead)) return false;
+            bool isShambler = IsShamblerCorpsePawn(dead);
+            bool isGhoul = !isShambler && IsGhoulCorpsePawn(dead);
+            bool blockedEntity = !isShambler && !isGhoul
+                && (dead.health?.hediffSet != null || !ModsConfig.AnomalyActive)
+                && dead.IsEntity;
+            if (blockedEntity || dead is Golems.TMPawnGolem || (dead is TMPawnSummoned && !TM_Calc.IsUndead(dead))) return false;
             return !TM_Calc.IsRobotPawn(dead) && (dead.RaceProps.IsFlesh || TM_Calc.IsUndead(dead))
-                && (dead.RaceProps.Humanlike || dead.RaceProps.Animal || TM_Calc.IsUndead(dead));
+                && (dead.RaceProps.Humanlike || dead.RaceProps.Animal || isShambler || TM_Calc.IsUndead(dead));
         }
 
         public bool HasConsumableTarget(LocalTargetInfo target)
@@ -149,7 +210,7 @@ namespace TorannMagic
                         corpse.Destroy();
                         applied = true;
                     }
-                    else if (undeadPawn.RaceProps.Animal || TM_Calc.IsUndead(undeadPawn))
+                    else if (undeadPawn.RaceProps.Animal || IsShamblerCorpsePawn(undeadPawn) || TM_Calc.IsUndead(undeadPawn))
                     {
                         if (!corpse.IsNotFresh())
                         {

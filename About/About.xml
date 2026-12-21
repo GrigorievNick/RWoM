@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <ModMetaData>
-	<name>A RimWorld of Magic (Continued)</name>
+	<name>A RimWorld of Magic: Aetheric</name>
 	<author>HUGINN (Original author: Torann)</author>
 	<supportedVersions>
 		<li>1.6</li>
 		<li>1.7</li>
 	</supportedVersions>
 	<packageId>Torann.ARimworldOfMagic</packageId>
-	<modVersion>1.7.2.94</modVersion>
+	<modVersion>1.7.2.109</modVersion>
 	<url>https://ludeon.com/forums/index.php?topic=37161.0</url>
 	<modDependenciesByVersion>
 		<v1.6>
@@ -141,5 +141,9 @@ Developed with Torann's permission and support. AI assists development and some 
 [*]Control Assuming Director — Minion art.
 [*]Kolton — Optimization.
 [/list]
+
+[hr][/hr]
+[url=https://discord.gg/H2KPpBn4w6][img]https://raw.githubusercontent.com/intergrav/devins-badges/v3/assets/cozy/social/discord-plural_64h.png[/img][/url]
+[b]Discord:[/b] [url=https://discord.gg/H2KPpBn4w6]https://discord.gg/H2KPpBn4w6[/url]
 ]]></description>
 </ModMetaData>

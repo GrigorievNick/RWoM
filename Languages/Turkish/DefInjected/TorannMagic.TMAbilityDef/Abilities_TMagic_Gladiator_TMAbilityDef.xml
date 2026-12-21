@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Gladiator.xml-->
+	<!-- EN: Sprint-->
+	<TM_Sprint.label>Depar</TM_Sprint.label>
+	<TM_Sprint.description>Sürdürülebilir savaş yeteneği olan Depar'ı etkinleştirir veya devre dışı bırakır - hareket hızını büyük ölçüde artırır ancak yorgunluğa neden olur. Sürdürmek için 30 dayanıklılık gerektirir.</TM_Sprint.description>
+	<!-- EN: Sprint-->
+	<TM_Sprint_I.label>Depar</TM_Sprint_I.label>
+	<TM_Sprint_I.description>Sürdürülebilir savaş yeteneği olan Depar'ı etkinleştirir veya devre dışı bırakır - hareket hızını büyük ölçüde artırır ancak yorgunluğa neden olur. Sürdürmek için 30 dayanıklılık gerektirir.</TM_Sprint_I.description>
+	<!-- EN: Sprint-->
+	<TM_Sprint_II.label>Depar</TM_Sprint_II.label>
+	<TM_Sprint_II.description>Sürdürülebilir savaş yeteneği olan Depar'ı etkinleştirir veya devre dışı bırakır - hareket hızını büyük ölçüde artırır ancak yorgunluğa neden olur. Sürdürmek için 30 dayanıklılık gerektirir.</TM_Sprint_II.description>
+	<!-- EN: Sprint-->
+	<TM_Sprint_III.label>Depar</TM_Sprint_III.label>
+	<TM_Sprint_III.description>Sürdürülebilir savaş yeteneği olan Depar'ı etkinleştirir veya devre dışı bırakır - hareket hızını büyük ölçüde artırır ancak yorgunluğa neden olur. Sürdürmek için 30 dayanıklılık gerektirir.</TM_Sprint_III.description>
+	<!-- EN: Fortitude-->
+	<TM_Fortitude.label>Metanet</TM_Fortitude.label>
+	<TM_Fortitude.description>Her darbede hasarı belirli bir miktarda azaltır.
+Temel azaltım: 2</TM_Fortitude.description>
+	<!-- EN: Grapple-->
+	<TM_Grapple.label>Kanca</TM_Grapple.label>
+	<TM_Grapple.description>Bir rakibi güçle kancalayıp Gladyatör'e doğru çeker, ardından sert bir çelme takarak rakibi yere serer.
+
+Kullanım süresi: 1sn
+Menzil: 12</TM_Grapple.description>
+	<!-- EN: Grapple-->
+	<TM_Grapple_I.label>Kanca</TM_Grapple_I.label>
+	<TM_Grapple_I.description>Bir rakibi güçle kancalayıp Gladyatör'e doğru çeker, ardından sert bir çelme takarak rakibi yere serer.
+Kullanım süresi: 0,6sn
+Menzil: 14</TM_Grapple_I.description>
+	<!-- EN: Grapple-->
+	<TM_Grapple_II.label>Kanca</TM_Grapple_II.label>
+	<TM_Grapple_II.description>Bir rakibi güçle kancalayıp Gladyatör'e doğru çeker, ardından sert bir çelme takarak rakibi yere serer.
+
+Kullanım süresi: 0,4sn
+Menzil: 17</TM_Grapple_II.description>
+	<!-- EN: Grapple-->
+	<TM_Grapple_III.label>Kanca</TM_Grapple_III.label>
+	<TM_Grapple_III.description>Bir rakibi güçle kancalayıp Gladyatör'e doğru çeker, ardından sert bir çelme takarak rakibi yere serer.
+
+Kullanım süresi: 0,2sn
+Menzil: 20</TM_Grapple_III.description>
+	<!-- EN: Cleave-->
+	<TM_Cleave.label>Yarma</TM_Cleave.label>
+	<TM_Cleave.description>Hedefin yanındaki birden fazla düşmanı vurabilen güçlü ve geniş bir darbe indirir. Gladyatör'ün yeterli dayanıklılığı olduğu sürece, yakın dövüş saldırısı yaptığında bu yetenek otomatik olarak tetiklenir. Yarma şansı silah kütlesinden hesaplanır — daha ağır silahların yarma olasılığı daha yüksektir.</TM_Cleave.description>
+	<!-- EN: Whirlwind-->
+	<TM_Whirlwind.label>Kasırga</TM_Whirlwind.label>
+	<TM_Whirlwind.description>Gladyatör çılgın bir saldırıya atılır, öfkeli bir çelik ve ölüm kasırgası içinde ileri doğru dans eder.</TM_Whirlwind.description>
+</LanguageData>

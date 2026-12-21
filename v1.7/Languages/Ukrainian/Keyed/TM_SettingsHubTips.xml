@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SettingsTab_AetherFlow>Ефір</TM_SettingsTab_AetherFlow>
+  <TM_SettingsTab_WorldEvents>Світ і події</TM_SettingsTab_WorldEvents>
+  <TM_SettingsSub_Progression>Прогресія та мультикласи</TM_SettingsSub_Progression>
+  <TM_SettingsSub_ProgressionHint>Controls XP gain rate, Class Progression 2.0 mode, and how many classes a pawn can learn.</TM_SettingsSub_ProgressionHint>
+  <TM_SettingsSub_Resources>Ресурси, відкати й економіка</TM_SettingsSub_Resources>
+  <TM_SettingsSub_ResourcesHint>Balances mana/stamina recovery, global and combat cooldowns, cast warmup, magicyte yield, and undead upkeep.</TM_SettingsSub_ResourcesHint>
+  <TM_SettingsSub_ArcaneLimits>Арканна щільність і втома</TM_SettingsSub_ArcaneLimits>
+  <TM_SettingsSub_ArcaneLimitsHint>Manages Paracyte soft caps and daily safe mana expenditure before Arcane Weakness begins.</TM_SettingsSub_ArcaneLimitsHint>
+  <TM_SettingsSub_Rules>Правила та механіки</TM_SettingsSub_Rules>
+  <TM_SettingsSub_RulesHint>Toggles cross-elemental spell reactions, special class rules, automatic zones, and slave scribing.</TM_SettingsSub_RulesHint>
+  <TM_SettingsSub_AetherCore>Головний перемикач ефіру</TM_SettingsSub_AetherCore>
+  <TM_SettingsSub_AetherCoreHint>Enables or disables the entire ambient mana currents, Aether engineering, and crystals subsystem.</TM_SettingsSub_AetherCoreHint>
+  <TM_SettingsSub_AetherSim>Симуляція та баланс споживання</TM_SettingsSub_AetherSim>
+  <TM_SettingsSub_AetherSimHint>Controls physical room depletion, fluid viscosity, undead Aether/mana split, and Tree of Knowledge drain.</TM_SettingsSub_AetherSimHint>
+  <TM_SettingsSub_AetherOverlay>Оверлей, доступність і клавіші</TM_SettingsSub_AetherOverlay>
+  <TM_SettingsSub_AetherOverlayHint>Configures automatic overlay display, colorblind-safe patterns, and Aether map hotkeys.</TM_SettingsSub_AetherOverlayHint>
+  <TM_SettingsSub_Autocast>Автокаст колоністів</TM_SettingsSub_Autocast>
+  <TM_SettingsSub_AutocastHint>Controls when and how frequently colonists automatically cast abilities in and out of combat.</TM_SettingsSub_AutocastHint>
+  <TM_SettingsSub_AutocastSafety>Добовий резерв мани</TM_SettingsSub_AutocastSafety>
+  <TM_SettingsSub_AutocastSafetyHint>Prevents undrafted autocasting from draining your safe daily mana budget before Arcane Weakness.</TM_SettingsSub_AutocastSafetyHint>
+  <TM_SettingsSub_EnemyAI>ШІ ворогів і союзників</TM_SettingsSub_EnemyAI>
+  <TM_SettingsSub_EnemyAIHint>Adjusts whether AI pawns cast abilities, difficulty scaling, frequency, and healing diminishing returns.</TM_SettingsSub_EnemyAIHint>
+  <TM_SettingsSub_VfxShaders>Шейдери та візуальні ефекти</TM_SettingsSub_VfxShaders>
+  <TM_SettingsSub_VfxShadersHint>Also controls the live shader preview inside the Grimoire Spell Rehearsal Theater.</TM_SettingsSub_VfxShadersHint>
+  <TM_SettingsSub_HudInterface>Інтерфейс, іконки та вікна</TM_SettingsSub_HudInterface>
+  <TM_SettingsSub_HudInterfaceHint>Configures ability bar style, Grimoire placement, Atlas width, class icons, and teleport camera snapping.</TM_SettingsSub_HudInterfaceHint>
+  <TM_SettingsSub_MarkersAppearance>Мітки пішаків і вигляд нежиті</TM_SettingsSub_MarkersAppearance>
+  <TM_SettingsSub_MarkersAppearanceHint>Controls class badges over colonists, allies, enemy casters/fighters, and undead visuals.</TM_SettingsSub_MarkersAppearanceHint>
+  <TM_SettingsSub_Notifications>Сповіщення й оновлення</TM_SettingsSub_Notifications>
+  <TM_SettingsSub_NotificationsHint>Toggle level-up popups, Grimoire milestone alerts, tactical alerts, and Workshop update checks.</TM_SettingsSub_NotificationsHint>
+  <TM_SettingsSub_ClassesMagic>Магічні класи</TM_SettingsSub_ClassesMagic>
+  <TM_SettingsSub_ClassesMagicHint>Disabling a class prevents it from spawning naturally on new pawns or events.</TM_SettingsSub_ClassesMagicHint>
+  <TM_SettingsSub_ClassesMight>Воїнські класи</TM_SettingsSub_ClassesMight>
+  <TM_SettingsSub_ClassesMightHint>Disabling a class prevents it from spawning naturally on new pawns or events.</TM_SettingsSub_ClassesMightHint>
+  <TM_SettingsSub_ClassesTraits>Допоміжні риси та родоводи</TM_SettingsSub_ClassesTraits>
+  <TM_SettingsSub_ClassesTraitsHint>Passive arcane and physical traits that boost or modify class pawns.</TM_SettingsSub_ClassesTraitsHint>
+  <TM_SettingsSub_ClassesCustom>Користувацькі класи</TM_SettingsSub_ClassesCustom>
+  <TM_SettingsSub_ClassesCustomHint>Additional classes registered by expansion mods or custom definitions.</TM_SettingsSub_ClassesCustomHint>
+  <TM_SettingsSub_SpawnRates>Множники появи класів</TM_SettingsSub_SpawnRates>
+  <TM_SettingsSub_SpawnRatesHint>Multiplies how often gifted/trained mages, fighters, and supporting bloodlines appear on generated pawns.</TM_SettingsSub_SpawnRatesHint>
+  <TM_SettingsSub_Incidents>Світові події</TM_SettingsSub_Incidents>
+  <TM_SettingsSub_IncidentsHint>Sets challenge level (0 = disabled, 3 = hardest) for Elemental Rift, Wandering Lich, and Demon Assault events.</TM_SettingsSub_IncidentsHint>
+  <TM_SettingsSub_DeathRetaliation>Посмертна відплата</TM_SettingsSub_DeathRetaliation>
+  <TM_SettingsSub_DeathRetaliationHint>Controls downed hostile mages/fighters preparing a final blast or curse before death.</TM_SettingsSub_DeathRetaliationHint>
+  <TM_SettingsSub_Golems>Големи та панель колоністів</TM_SettingsSub_Golems>
+  <TM_SettingsSub_GolemsHint>Controls Golem screen shake and Colonist Bar visibility for dormant frames and active Golems.</TM_SettingsSub_GolemsHint>
+  <TM_SettingsSub_AdvancedWindows>Розширені редактори</TM_SettingsSub_AdvancedWindows>
+  <TM_SettingsSub_AdvancedWindowsHint>Open specialized windows for faction weights, modded faction tech overrides, and Golem tuning.</TM_SettingsSub_AdvancedWindowsHint>
+  <TM_SettingsSub_HotkeysUi>Інтерфейс і оверлеї</TM_SettingsSub_HotkeysUi>
+  <TM_SettingsSub_HotkeysUiHint>Shortcuts for opening the Grimoire, Colony Atlas, Aether Flow overlay, and ability bar loadouts.</TM_SettingsSub_HotkeysUiHint>
+  <TM_SettingsSub_HotkeysSlots>Слоти панелі здібностей</TM_SettingsSub_HotkeysSlots>
+  <TM_SettingsSub_HotkeysSlotsHint>Quick-cast bindings for the first ten slots of the selected pawn's ability bar.</TM_SettingsSub_HotkeysSlotsHint>
+  <TM_Tip_ShowClassIconOnColonistBar>Draws each pawn's flat colored class icon next to their name on the Colonist Bar and map labels (supports Color Coded Mood Bar, Colony Groups, LFS UI Rethemed, and Vanilla UI+).</TM_Tip_ShowClassIconOnColonistBar>
+  <TM_Tip_ClassIconSize>Scales the rendered size of class icons on the Colonist Bar (50% to 200%).</TM_Tip_ClassIconSize>
+  <TM_Tip_ShowMagicGizmo>Shows the compact Mana / Stamina / Spirit resource bar gizmo when a class pawn is selected.</TM_Tip_ShowMagicGizmo>
+  <TM_Tip_ShowLevelUpMessage>Displays a notification message when a colonist levels up a magic or martial class.</TM_Tip_ShowLevelUpMessage>
+  <TM_Tip_AIFighterMarkingLive>Shows class icons over non-colonist martial fighters independently of hostile spellcasters.</TM_Tip_AIFighterMarkingLive>
+  <TM_Tip_DeathRetaliationRadius>Base blast radius in tiles for Death Retaliation explosions (used by both the explosion and warning ring; AI Hard Mode multiplies by 1.5x).</TM_Tip_DeathRetaliationRadius>
+  <TM_Tip_BaseMageChance>Multiplier for newly generated pawns having the Gifted trait (can become a mage via scroll or training).</TM_Tip_BaseMageChance>
+  <TM_Tip_BaseFighterChance>Multiplier for newly generated pawns having the Physical Prodigy trait (can become a martial class).</TM_Tip_BaseFighterChance>
+  <TM_Tip_AdvMageChance>Multiplier for newly generated pawns spawning directly as a full trained mage class.</TM_Tip_AdvMageChance>
+  <TM_Tip_AdvFighterChance>Multiplier for newly generated pawns spawning directly as a full trained martial class.</TM_Tip_AdvFighterChance>
+  <TM_Tip_SupportTraitChance>Probability multiplier for supporting magical/physical bloodline traits (Arcane Conduit, Mana Well, etc.).</TM_Tip_SupportTraitChance>
+  <TM_Tip_RiftChallenge>Difficulty of the Elemental Rift incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_RiftChallenge>
+  <TM_Tip_LichChallenge>Difficulty of the Wandering Lich raid incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_LichChallenge>
+  <TM_Tip_DemonChallenge>Difficulty of the Demon Assault incident (0 disables the event; 1 = Easy, 2 = Normal, 3 = Hard).</TM_Tip_DemonChallenge>
+  <TM_Tip_GolemScreenShake>Enables subtle camera shake when heavy Golems stomp or slam the ground.</TM_Tip_GolemScreenShake>
+  <TM_Tip_ShowDormantFrames>Displays unactivated dormant Golem frames in the top Colonist Bar for quick selection.</TM_Tip_ShowDormantFrames>
+  <TM_Tip_ShowGolemsOnColonistBar>Displays active Golems in the top Colonist Bar alongside colonists.</TM_Tip_ShowGolemsOnColonistBar>
+  <TM_SettingsSub_ResourceColors>Кольори смужок ресурсів</TM_SettingsSub_ResourceColors>
+  <TM_SettingsSub_ResourceColorsHint>Налаштування кольорів смужок мани, витривалості та всіх ресурсів класів у гизмо, вкладці потреб, Гримуарі та закріпленому HUD.</TM_SettingsSub_ResourceColorsHint>
+  <TM_ResColor_Mana>Мана</TM_ResColor_Mana>
+  <TM_ResColor_Stamina>Витривалість</TM_ResColor_Stamina>
+  <TM_ResColor_Spirit>Дух</TM_ResColor_Spirit>
+  <TM_ResColor_Psionic>Псіоніка</TM_ResColor_Psionic>
+  <TM_ResColor_Hate>Ненависть</TM_ResColor_Hate>
+  <TM_ResColor_Blood>Кров</TM_ResColor_Blood>
+  <TM_ResColor_Chi>Ці</TM_ResColor_Chi>
+  <TM_ResColor_Light>Світло</TM_ResColor_Light>
+  <TM_ResColor_SpiritOfLight>Дух Світла</TM_ResColor_SpiritOfLight>
+  <TM_ResColor_Herbs>Трави</TM_ResColor_Herbs>
+  <TM_ResColor_Necrotic>Некроенергія</TM_ResColor_Necrotic>
+  <TM_ResColor_Edit>Змін.</TM_ResColor_Edit>
+  <TM_ResColor_Reset>Скид</TM_ResColor_Reset>
+  <TM_ResColor_ResetAll>Скинути всі кольори смужок</TM_ResColor_ResetAll>
+  <TM_ResColor_PickerTitle>Колір смужки: {0}</TM_ResColor_PickerTitle>
+  <TM_ResColor_Presets>Палітра</TM_ResColor_Presets>
+  <TM_ResColor_Hex>Hex:</TM_ResColor_Hex>
+  <TM_ResColor_Tip>Натисніть на смужку кольору або «Змін.», щоб обрати власний RGB / hex колір. Застосовується одразу.</TM_ResColor_Tip>
+  <TM_MagicalProstheticsArtificial>Вважати магічні протези штучними частинами</TM_MagicalProstheticsArtificial>
+  <TM_MagicalProstheticsArtificialDesc>Коли увімкнено (за замовчуванням), створені магічні кінцівки, очі, хребти та органи враховуються рисами «Любитель модифікацій тіла», «Трансгуманіст», «Пурист тіла» та ідеологією. Вимкніть, щоб вважати їх природними. Регенерація друїда завжди природна.</TM_MagicalProstheticsArtificialDesc>
+</LanguageData>

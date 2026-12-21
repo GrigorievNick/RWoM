@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Bridge_ApothecaryAntitoxin.label>Antitoksin</TM_Bridge_ApothecaryAntitoxin.label>
+  <TM_Bridge_ApothecaryGoldenHour.label>Altın Saat seti</TM_Bridge_ApothecaryGoldenHour.label>
+  <TM_Bridge_ApothecaryAntitoxin.description>Temasta gıda zehirlenmesini %20 azaltır. Her hastalık için bir kez kullanılabilir. Maksimum otların %20’sini harcar. Bekleme süresi 40 saniye.</TM_Bridge_ApothecaryAntitoxin.description>
+  <TM_Bridge_ApothecaryGoldenHour.description>Sabit durarak sekiz hücre içindeki en fazla dört müttefiki 20 saniye boyunca tedavi eder. Her müttefikte en fazla 20 puanlık yeni yarayı iyileştirir ve kanamayı yarıya indirir. Otların %60’ını ve taşınan ya da erişilebilir dört şifalı otu harcar. Bekleme süresi iki gün.</TM_Bridge_ApothecaryGoldenHour.description>
+</LanguageData>

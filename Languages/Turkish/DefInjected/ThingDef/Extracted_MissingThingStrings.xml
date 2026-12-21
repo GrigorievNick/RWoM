@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Artifact_ClassExtraction.comps.2.useLabel>Kullan: {0_label}</TM_Artifact_ClassExtraction.comps.2.useLabel>
+  <TM_Decimation.comps.5.enchantedAction.actionLabel>Yarık</TM_Decimation.comps.5.enchantedAction.actionLabel>
+  <TM_DemonFang.comps.5.enchantedAction.actionLabel>Zehir</TM_DemonFang.comps.5.enchantedAction.actionLabel>
+  <TM_GloryMaul.comps.5.enchantedAction.actionLabel>Kudret bahşet</TM_GloryMaul.comps.5.enchantedAction.actionLabel>
+  <TM_Ruunbled.comps.5.enchantedAction.actionLabel>Çeviklik</TM_Ruunbled.comps.5.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>Çeviklik</TM_ThrumboSaber.comps.5.enchantedAction.actionLabel>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_DarkBolt.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_FireBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label></TM_HollowGolem.verbs.TorannMagic.Golems.Verb_IceBlossom.label>
+  <TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label></TM_HollowGolem.verbs.TorannMagic.Weapon.Verb_BlazingPower.label>
+</LanguageData>

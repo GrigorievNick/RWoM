@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>История</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>Навыки</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>Журнал недавно применённых заклинаний и боевых приёмов: кто применил, на какую цель и сработал ли автокаст.</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>История применения</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>Поиск заклинания, заклинателя, цели...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>Персонаж</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>Вся колония</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>Все</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>Авто</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>Ручн.</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>Очистить</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>Способности ещё не применялись. Здесь будут записываться применённые заклинания и приёмы с указанием заклинателя и цели.</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>Нет записей, подходящих под текущий фильтр.</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>АВТО</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>РУЧН.</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>На себя</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>Область</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>Маг</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>Цель</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>МП</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>ВН</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>Кровь</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>Ци</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>Пси</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>Ярость</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>Дух</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>Травы</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>только что</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0} назад</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>Применил</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>Цель</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>Режим</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>Затраты</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>Когда</TM_CastHistory_TipWhen>
+</LanguageData>

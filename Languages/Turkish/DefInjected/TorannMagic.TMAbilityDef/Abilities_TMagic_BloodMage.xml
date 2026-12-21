@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Blood Gift-->
+	<TM_BloodGift.label>Kan Kurbanı</TM_BloodGift.label>
+	<TM_BloodGift.description>Kan ve Manayı, kan büyüsü yapmak için kullanılan hibrit bir güç biçiminde birleştirir. Kan kurbanını kullanmak kana erişmek için birkaç derin kesik açar ve onu mana ile birleştirerek anında kan büyüsü gücü üretir.
+
+Kan büyücüleri mana kullanmadan açık, kanayan yaralardan yavaşça kan büyüsü gücü üretebilir ve ayrıca yakınlarındaki taze, açık kanı kan büyüsünü beslemek için kullanmayı öğrenebilirler.
+
+Bir kan büyücüsü artık kanamıyorsa kan büyüsü gücünü yavaşça kaybeder.</TM_BloodGift.description>
+	<!-- Ignite Blood-->
+	<TM_IgniteBlood.label>Kanı Tutuştur</TM_IgniteBlood.label>
+	<TM_IgniteBlood.description>Açıkta bulunan her türlü kanı ateşli bir patlamayla tutuşturur ve yakar. Ateş yakındaki kana yayılmaya devam eder.</TM_IgniteBlood.description>
+	<!-- Blood For Blood-->
+	<TM_BloodForBlood.label>Kana Kan</TM_BloodForBlood.label>
+	<TM_BloodForBlood.description>Hedefin kanını, kurbanının her gözeneğinden sızana kadar ısınıp hızlanması için lanetler. Bu lanetin birkaç etkisi vardır.
+
+Hedeften dışarı atılan kan, büyücünün onarıcı enerji olarak emdiği ve yaralarını iyileştirmek ve kan depolarını yenilemek için kullandığı bir sise dönüşür. Bu yetenek büyücünün yara izlerini ve diğer kalıcı yaralanmalarını yavaşça iyileştirir.
+
+Kan bedenden çıktıkça hedefin yaraları ve hasarları da iyileşir. Hedef her atımda kanının bir kısmını kaybeder ve herhangi bir yara gibi çok fazla kan kaybederse aciz kalabilir veya ölebilir.
+
+Aktarım ve iyileşme hızı, kurbanın ne kadar şiddetli kanadığına bağlı olarak hem büyücü hem de kurban için artar. Bu etkiler dost veya düşman piyonlarda kullanıldığında aynıdır ancak müttefik veya tarafsız bir piyonu bastırmak veya öldürmek için kullanılırsa öfkeye yol açar.</TM_BloodForBlood.description>
+	<!-- Blood Shield-->
+	<TM_BloodShield.label>Kan Kalkanı</TM_BloodShield.label>
+	<TM_BloodShield.description>Hedefi, büyücünün kan enerjisinden oluşan bir bariyerle çevreler. Kalkanın enerjisi koruduğu piyonu yavaşça iyileştirir. Kalkana verilen her hasar bu enerjinin bir kısmını dağıtır, ancak aynı zamanda korunan piyonda bir iyileşme dalgası tetikler.
+
+Kalkan tarafından emilen hasarın bir kısmı kan bağı nedeniyle büyücüye yansır — buna kademeli iyileştirme de dahildir. Kalkanı sürdüren kan büyücüsünün kan büyüsü gücü olduğu sürece yansıyan hasar kan gücünden düşer; ancak kan büyüsü gücü yoksa yansıyan hasar kan büyücüsüne fiziksel zarar verir.
+
+Kan büyücüleri kendi üzerlerinde kan kalkanı oluşturamaz.</TM_BloodShield.description>
+	<!-- Rend-->
+	<TM_Rend.label>Parçalama</TM_Rend.label>
+	<TM_Rend.description>Kurbanın kanının kendi sahibini şiddetle reddetmesine ve sayısız yaradan fışkırmasına neden olarak devasa kanamaya yol açar.
+
+Menzil: 35
+Yarıçap: 3
+Maksimum hedef: 3
+Bekleme: 40
+Kullanım süresi: 1,5sn</TM_Rend.description>
+	<TM_Rend_I.label>Parçalama I</TM_Rend_I.label>
+	<TM_Rend_I.description>Kurbanın kanının kendi sahibini şiddetle reddetmesine ve sayısız yaradan fışkırmasına neden olarak devasa kanamaya yol açar.
+
+Menzil: 38
+Yarıçap: 4
+Maksimum hedef: 4
+Bekleme: 30
+Kullanım süresi: 1,3sn</TM_Rend_I.description>
+	<TM_Rend_II.label>Parçalama (II)</TM_Rend_II.label>
+	<TM_Rend_II.description>Kurbanın kanının kendi sahibini şiddetle reddetmesine ve sayısız yaradan fışkırmasına neden olarak devasa kanamaya yol açar.
+
+Menzil: 41
+Yarıçap: 4
+Maksimum hedef: 5
+Bekleme: 20
+Kullanım süresi: 1,1sn</TM_Rend_II.description>
+	<TM_Rend_III.label>Parçalama (III)</TM_Rend_III.label>
+	<TM_Rend_III.description>Kurbanın kanının kendi sahibini şiddetle reddetmesine ve sayısız yaradan fışkırmasına neden olarak devasa kanamaya yol açar.
+
+Menzil: 44
+Yarıçap: 5
+Maksimum hedef: 5
+Bekleme: 10
+Kullanım süresi: 1sn</TM_Rend_III.description>
+	<!-- Blood Moon-->
+	<TM_BloodMoon.label>Kanlı Ay</TM_BloodMoon.label>
+	<TM_BloodMoon.description>Alanı kan büyüsüyle çevreleyerek çember içindeki düşmanları avlamak üzere öfke ve dehşet iblisleri çağırır.</TM_BloodMoon.description>
+	<TM_BloodMoon_I.label>Kanlı Ay I</TM_BloodMoon_I.label>
+	<TM_BloodMoon_I.description>Alanı kan büyüsüyle çevreleyerek çember içindeki düşmanları avlamak üzere öfke ve dehşet iblisleri çağırır.</TM_BloodMoon_I.description>
+	<TM_BloodMoon_II.label>Kanlı Ay II</TM_BloodMoon_II.label>
+	<TM_BloodMoon_II.description>Alanı kan büyüsüyle çevreleyerek çember içindeki düşmanları avlamak üzere öfke ve dehşet iblisleri çağırır.</TM_BloodMoon_II.description>
+	<TM_BloodMoon_III.label>Kanlı Ay III</TM_BloodMoon_III.label>
+	<TM_BloodMoon_III.description>Alanı kan büyüsüyle çevreleyerek çember içindeki düşmanları avlamak üzere öfke ve dehşet iblisleri çağırır.</TM_BloodMoon_III.description>
+</LanguageData>

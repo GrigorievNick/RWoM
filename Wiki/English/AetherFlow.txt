@@ -1,0 +1,22 @@
+ID: rwom_aether_flow
+Title: Aether Flow, Pumps & Traps
+Description: Ambient mana currents (F7/F8), 5 essences, Crystallizers, Aether Trap, hidden conduits, and Pomana balance.
+
+ENDTAGS
+
+#Ambient Aether flows across the planet (F8) and local maps (F7) with five states: Pure, Anima Grace, Wild Aether, Necrotic Miasma, and Void Haze.#
+
+#Passive walls, grates, ducts, and reservoirs direct mana without electricity. Aether Conduits sit hidden underneath floors (TerrainScatter layer).#
+
+#Crystallizers require 5x Aether (500 / 600 / 700 units for Industrial / Medieval / Neolithic) and take 1 in-game day (60,000 ticks) per crystal. Aether Traps pin ambient mana on open plains using fuel. Pomanasyrrium emits gentle Anima Aether capped at 115% density.#
+
+@TM_AetherPump@
+@TM_AetherConduit@
+@TM_AetherCrystallizer@
+@TM_AetherTrap@
+@TM_ManaCrucible@
+@TM_AetherFieldSuppressor@
+@SpellOf_AetherBreeze@
+
+~rwom_medieval_aether~
+~rwom_necro_control~

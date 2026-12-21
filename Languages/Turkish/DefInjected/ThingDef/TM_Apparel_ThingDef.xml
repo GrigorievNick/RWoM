@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_MantleOfProtection.label>Koruma Pelerini</TM_MantleOfProtection.label>
+  <TM_MantleOfProtection.description>Hava koşullarından ve tehlikelerden ek koruma sağlamak için diğer giysilerin üzerine giyilen geniş bir pelerin. Koruma Pelerini savunma özelliklerini güçlendiren koruyucu rünlerle işlenmiştir ve kumaşa dokunan arkana taşları ona özellikle güçlü büyüler kazandırır.
+
+Bu pelerin büyülüdür ve deneyimli büyücülere ek avantajlar sağlar:
+Sınıf deneyimi kazanımı: +%20
+Büyü direnci: +%30</TM_MantleOfProtection.description>
+  <TM_MaestersCloak.label>Gezgin Pelerini</TM_MaestersCloak.label>
+  <TM_MaestersCloak.description>Gezgin büyücüler için yaratılmış, elementlere karşı koruyan ve enerji yenilenmesini hızlandıran bir pelerin. Yapımı sırasında arkana taşlarıyla güçlendirilen kumaş, büyülerini eşsiz kılar.
+
+Bu pelerin büyülüdür ve deneyimli büyücülere ek avantajlar sağlar:
+Azami enerji: +%12
+Bekleme süresi: -%20
+Büyü direnci: +%5</TM_MaestersCloak.description>
+  <DemonLordCloak.label>Egemenlik Pelerini</DemonLordCloak.label>
+  <DemonLordCloak.description>Karanlık büyüyle güçlendirilmiş bir pelerin. Söylentiye göre ilk olarak astral bir iblisin elçisi olan Kara Şövalye için yaratılmıştır. Kumaş gözde titreşiyor gibi görünür ve kıvrımları doğa yasalarına meydan okurcasına dalgalanır. Onu savaşa giyenler, pelerinin kendilerini defalarca kaçınılmaz ölümden kurtardığına yemin eder. Şüpheciler bunu masal saysa da darbeleri tamamen sönümleme yeteneğine dair söylentiler dinmek bilmez.
+
+Egemenlik Pelerini büyülüdür ve büyücüler ile savaşçılara avantajlar sağlar:
+Azami enerji: +%40
+Yenilenme: +%40
+Bekleme süresi: -%20
+
+Hayalet kayışı: bir saldırıdan kaçınma şansı %20</DemonLordCloak.description>
+  <DarkRobe.label>Karanlık Cübbe</DarkRobe.label>
+  <DarkRobe.description>Karanlık büyünün müjdecileri tarafından giyilen cübbeler. Sahipleri inanılmaz bir güç uğruna akıl sağlıklarını feda etmeye hazırdır.
+
+Karanlık cübbeler büyülüdür ve büyücüler ile savaşçılara avantajlar sağlar:
+Azami enerji: +%17.5
+Yenilenme: +%10
+Bekleme süresi: -%15
+Enerji maliyeti: -%15
+TP kazanımı: +%10
+Büyü gücü: +%10</DarkRobe.description>
+  <TM_DiscipleRobe.label>Mürit Cübbesi</TM_DiscipleRobe.label>
+  <TM_DiscipleRobe.description>Gayretli bir takipçinin üniforması — çok sayıda cep, çanta ve kayışa sahip bu kıyafet her duruma hazırlıklı olmayı sağlar. Sahipleri koruma ve uyum yeteneğine değer verir.
+
+Cübbeler büyülüdür ve büyücüler ile savaşçılara avantajlar sağlar:
+Azami enerji: +%20
+Yenilenme: +%5
+Enerji maliyeti: -%5
+TP kazanımı: +%10
+Büyü direnci: +%30</TM_DiscipleRobe.description>
+  <AncientMail.label>Kadim Zincir Zırh</AncientMail.label>
+  <AncientMail.description>Unutulmuş planlara göre dövülmüş ve normalin üzerinde koruma sağlayan bir zincir zırh. Rünleri darbelere büyülü hasar ekleyebilen kadim bir ruhu çağırır. Ancak bu gücün bir bedeli vardır: yetenekler daha fazla enerji ister ve kâbuslar sahibinin zihnini yavaşça kemirir.
+
+Kadim zincir zırh büyülüdür ve büyücüler ile savaşçılara avantajlar sağlar:
+Azami enerji: +%8
+Yenilenme: +%10
+Enerji maliyeti: +%15
+Büyü direnci: +%20
+
+Arkana hayaleti: +%20 hasar verme şansı %50</AncientMail.description>
+  <RoyalArmor.label>Yiğitlik Zırhı</RoyalArmor.label>
+  <RoyalArmor.description>Hareketleri kısıtlamadan hayati organları koruyan, kutsal sembollerle oyulmuş bir göğüs zırhı. Tarikatı tarihe karışmış ancak zırhları mirasını hâlâ koruyan ışık savaşçıları tarafından giyilmiştir.
+
+Zırh büyülüdür ve büyücüler ile savaşçılara avantajlar sağlar:
+Enerji maliyeti: -%10
+TP kazanımı: +%10</RoyalArmor.description>
+  <TM_DreamcatcherBuckskin.label>Düşkapanı Geyik Derisi</TM_DreamcatcherBuckskin.label>
+  <TM_DreamcatcherBuckskin.description>Totemlerle süslenmiş ve mistik güçle işlenmiş yama deri giysi. Şamanlar tarafından doğa ruhlarıyla bağın sembolü olarak giyilir.
+
+Mistikler ek bonuslar kazanır:
+Azami enerji: +40
+TP kazanımı: +%30
+Büyü direnci: +%25</TM_DreamcatcherBuckskin.description>
+  <TM_Necromancer_Body.label>Ruh Biçen Kefeni</TM_Necromancer_Body.label>
+  <TM_Necromancer_Body.description>Gölgelerden ve kemiklerden dokunmuş kasvetli kıyafet, Ölü Dirilticinin ölüler dünyasıyla bağını güçlendirir. Aurası dehşet salar ve kıvrımları yasak büyüleri fısıldar gibidir.
+
+Ölü Dirilticiler bonus kazanır:
+Azami enerji: +40
+Yenilenme: +%30
+Büyü gücü: +%30
+
+Ölümsüz örtüsü: ölümsüz bakım maliyetinde -%30, yakındaki ölümsüzlerin hız ve saldırı gücünde +%15.</TM_Necromancer_Body.description>
+  <ArchMageRobe.label>Başbüyücü Cübbesi</ArchMageRobe.label>
+  <ArchMageRobe.description>Üstün bir ırk tarafından seçilmişler için yaratılan bu cübbe havada süzülüyor gibi görünür ve sahibini inanılmaz bir güç aurasıyla sarar.
+
+Cübbeler büyülüdür ve avantajlar sağlar:
+Azami enerji: +25
+Yenilenme: +%25
+Bekleme süresi: -%20
+Enerji maliyeti: -%10
+Büyü direnci: +%15
+Yetenek hasarı: +%20</ArchMageRobe.description>
+  <TM_DragonSlayer.label>Ejderha Katili Zırhı</TM_DragonSlayer.label>
+  <TM_DragonSlayer.description>Plakaları ejderha pullarını andıran bir demircilik başyapıtı. Sahibinin yoluna çıkmaya cüret eden herkese meydan okurcasına büyü gücü yayar.
+
+Zırh büyülüdür ve avantajlar sağlar:
+Azami enerji: +30
+Yenilenme: +%20
+Bekleme süresi: -%20
+Enerji maliyeti: -%20
+Büyü direnci: +%30
+Yetenek hasarı: +%30</TM_DragonSlayer.description>
+  <TM_WizardHat.label>Büyücü Şapkası</TM_WizardHat.label>
+  <TM_WizardHat.description>Gizli ceplere ve sosyal bonuslara sahip klasik bir başlık.
+
+Şapka büyülüdür ve avantajlar sağlar:
+Azami enerji: +%5
+Büyü gücü: +%5</TM_WizardHat.description>
+  <TM_HoodOfProtection.label>Koruma Başlığı</TM_HoodOfProtection.label>
+  <TM_HoodOfProtection.description>Koruyucu büyülerle güçlendirilmiş basit ama etkili bir başlık.
+
+Bonuslar sağlar:
+Büyü direnci: +%10</TM_HoodOfProtection.description>
+  <TM_DiscipleHood.label>Mürit Başlığı</TM_DiscipleHood.label>
+  <TM_DiscipleHood.description>Kutsal sembollerle süslenmiştir; her dikişi atlatılan sınavlardan alınmış bir derstir. Zihni dünyevi ayartmalardan korur.
+
+Bonuslar sağlar:
+Azami enerji: +%25
+Yenilenme: +%5
+Enerji maliyeti: -%5
+TP kazanımı: +%10
+Büyü direnci: +%15</TM_DiscipleHood.description>
+  <ArcaneHood.label>Arkana Başlığı</ArcaneHood.label>
+  <ArcaneHood.description>Hafif ve rahat ama büyüyle dolu. Pratikliği nedeniyle büyücüler tarafından sevilir.
+
+Bonuslar sağlar:
+Azami enerji: +%10
+Yenilenme: +%10
+Büyü direnci: +%10</ArcaneHood.description>
+  <HoodOfMadness.label>Delilik Başlığı</HoodOfMadness.label>
+  <HoodOfMadness.description>Akıl sağlığı pahasına evrenin sırlarını açığa çıkaran karanlık bir başlık. Sahipleri gizli olanı görür ancak çevrelerindekilerin güvenini kaybeder.
+
+Bonuslar sağlar:
+TP kazanımı: +%30
+Büyü direnci: +%30</HoodOfMadness.description>
+  <TM_SagesMask.label>Dinginlik Maskesi</TM_SagesMask.label>
+  <TM_SagesMask.description>Duyguları bastıran ancak odaklanmayı keskinleştiren gizemli bir maske. Desenleri kadim bilgeliğin dansıdır.
+
+Bonuslar sağlar:
+Enerji maliyeti: -%10
+Yenilenme: +%10
+TP kazanımı: +%10
+Büyü gücü: +%10</TM_SagesMask.description>
+  <RoyalHelm.label>Yiğitlik Miğferi</RoyalHelm.label>
+  <RoyalHelm.description>Görüşü kısıtlamayan ancak büyü potansiyelini güçlendiren bir miğfer. Efsanevi setin bir parçasıdır.
+
+Bonuslar sağlar:
+Enerji maliyeti: -%5
+TP kazanımı: +%10</RoyalHelm.description>
+  <ParagonHelm.label>Örnek Savaşçı Miğferi</ParagonHelm.label>
+  <ParagonHelm.description>Yiğitliği sınır tanımayan seçkin bir savaşçının işareti.
+
+Bonuslar sağlar:
+Enerji maliyeti: -%5
+TP kazanımı: +%15
+Azami enerji: +%5
+Büyü direnci: +%10</ParagonHelm.description>
+  <TM_Necromancer_Mask.label>Ruh Biçen Maskesi</TM_Necromancer_Mask.label>
+  <TM_Necromancer_Mask.description>Ölü Dirilticinin yüzünü kemikten bir çehrenin arkasına gizleyen uğursuz bir maske. Ölümsüzler üzerindeki hâkimiyeti güçlendirir.
+
+Bonuslar sağlar:
+Azami enerji: +10
+Yenilenme: +%5
+
+Ölümsüz örtüsü: ölümsüz bakım maliyetinde -%10, yakındaki ölümsüzlerin hız ve saldırı gücünde +%5.</TM_Necromancer_Mask.description>
+  <TM_Necromancer_Hood.label>Ruh Biçen Başlığı</TM_Necromancer_Hood.label>
+  <TM_Necromancer_Hood.description>Karanlıktan dokunan kumaş sahibini yaşayanların gözlerinden gizler ve ölüler dünyasıyla bağı güçlendirir.
+
+Bonuslar sağlar:
+Azami enerji: +20
+Yenilenme: +%5
+
+Ölümsüz örtüsü: ölümsüz bakım maliyetinde -%20, yakındaki ölümsüzlerin hız ve saldırı gücünde +%10.</TM_Necromancer_Hood.description>
+  <TM_DreamcatcherCoronet.label>Düşkapanı Tacı</TM_DreamcatcherCoronet.label>
+  <TM_DreamcatcherCoronet.description>Kabilenin ruhani liderini belirten boynuz ve deriden yapılmış başlık. Dünyayı totem hayvanının gözlerinden görmeyi sağlar.
+
+Mistikler bonus kazanır:
+Azami enerji: +25
+TP kazanımı: +%20
+Büyü direnci: +%20</TM_DreamcatcherCoronet.description>
+</LanguageData>

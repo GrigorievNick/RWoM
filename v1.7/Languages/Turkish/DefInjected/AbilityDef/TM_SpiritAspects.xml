@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritAbility_SereneTouch.label>sakin dokunuş</TM_SpiritAbility_SereneTouch.label>
+  <TM_SpiritAbility_SereneTouch.description>Bir koloni üyesi veya hayvanla huzurlu bir rüya paylaşmak ve sinir krizini anında sonlandırmak için 30 ruh enerjisi harcar.</TM_SpiritAbility_SereneTouch.description>
+  <TM_SpiritAbility_EtherealMend.label>eter iyileşmesi</TM_SpiritAbility_EtherealMend.label>
+  <TM_SpiritAbility_EtherealMend.description>Kanamayı durdurmak ve yaralı bir müttefikin en fazla 3 yarasını iyileştirmek için 45 ruh enerjisi harcar.</TM_SpiritAbility_EtherealMend.description>
+  <TM_SpiritAbility_CallWolf.label>hayalet kurt çağrısı</TM_SpiritAbility_CallWolf.label>
+  <TM_SpiritAbility_CallWolf.description>Geçici bir hayalet kurt müttefik çağırmak için 40 ruh enerjisi harcar.</TM_SpiritAbility_CallWolf.description>
+  <TM_SpiritAbility_Haunt.label>ürpertici varlık</TM_SpiritAbility_Haunt.label>
+  <TM_SpiritAbility_Haunt.description>Canlı bir insansıya hayalet dehşeti salarak panik içinde kaçmasını sağlamak için 20 ruh enerjisi harcar.</TM_SpiritAbility_Haunt.description>
+</LanguageData>

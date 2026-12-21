@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Projectile_Priest.label>rahip mermisi</TM_Projectile_Priest.label>
+  <TM_Projectile_HealingCircle.label>İyileştirme çemberi</TM_Projectile_HealingCircle.label>
+  <TM_Projectile_HealingCircle_I.label>İyileştirme çemberi</TM_Projectile_HealingCircle_I.label>
+  <TM_Projectile_HealingCircle_II.label>İyileştirme çemberi</TM_Projectile_HealingCircle_II.label>
+  <TM_Projectile_HealingCircle_III.label>İyileştirme çemberi</TM_Projectile_HealingCircle_III.label>
+  <Projectile_Resurrection.label>diriliş</Projectile_Resurrection.label>
+</LanguageData>

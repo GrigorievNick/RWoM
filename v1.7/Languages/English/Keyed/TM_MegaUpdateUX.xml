@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>Crafting and Artistic must be enabled</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>rune is already at or above this Golemancer's rank</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>insufficient mana ({0} needed)</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>Doctor work must be enabled</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>does not meet skill requirements</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>incapable of Manipulation or Moving</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>Crystal · {0}d</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>Mana Crystal Overcharge (+1 Quality Tier, {0}d left): +{1}% part efficiency, +25% implant stats</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>Crystal-overcharged magical implants</TM_ImplantOvercharge_StatReport>

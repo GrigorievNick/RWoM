@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ConvertClassicClass>Beta ilerlemesine dönüştür</TM_ConvertClassicClass>
+  <TM_ConvertClassicClassConfirm>Klasik sınıf özelliklerini eşleşen meslekle değiştirin ve her disiplini Sağlık sekmesinde gösterin. Mevcut seviyeler, TP, puanlar ve öğrenilmiş yetenekler korunur. Meslek, beta ilerleme ayarını kullanır. Devam edilsin mi?</TM_ConvertClassicClassConfirm>
+  <TM_ConvertClassicClassUnavailable>Dönüştürme için açıkça kaydedilmiş ilerlemeye ve kaldırılabilir sınıf özelliklerine sahip desteklenen bir sınıf gerekir.</TM_ConvertClassicClassUnavailable>
+</LanguageData>

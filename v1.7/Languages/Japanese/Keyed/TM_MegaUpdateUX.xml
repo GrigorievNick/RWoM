@@ -77,6 +77,9 @@
   <TM_RuneGuard_SkillDisabled>工芸と芸術の両方が作業可能である必要があります</TM_RuneGuard_SkillDisabled>
   <TM_RuneGuard_RankTooLow>既存のルーンはこのゴーレマンサーのランク以上です</TM_RuneGuard_RankTooLow>
   <TM_RuneGuard_InsufficientMana>マナ不足（{0} 必要）</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>医者の作業が有効である必要があります</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>必要なスキルレベルを満たしていません</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>操作または移動ができません</TM_RuneGuard_Incapable>
   <TM_ImplantOvercharge_Bracket>結晶賦活 · {0}日</TM_ImplantOvercharge_Bracket>
   <TM_ImplantOvercharge_TipHeader>マナ結晶オーバーチャージ（品質+1段階、残り{0}日）：部位効率 +{1}%、インプラント補正 +25%</TM_ImplantOvercharge_TipHeader>
   <TM_ImplantOvercharge_StatReport>マナ結晶で賦活された魔法インプラント</TM_ImplantOvercharge_StatReport>

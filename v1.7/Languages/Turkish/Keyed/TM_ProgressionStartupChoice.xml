@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ProgressionStartupTitle>Sınıf ilerleyişi</TM_ProgressionStartupTitle>
+  <TM_ProgressionStartupDescription>Kolonin beta sınıf ilerleyişi etkin olarak başlıyor. Piyonlar sınıf yeteneklerini eğitim, kitaplar ve sınavlarla öğrenir. Bu seçimi daha sonra mod ayarlarından değiştirebilirsin. Değişiklikler yeniden başlatmadan sonra geçerli olur.</TM_ProgressionStartupDescription>
+  <TM_ProgressionStartupKeep>Betayı etkin tut</TM_ProgressionStartupKeep>
+  <TM_ProgressionStartupDisable>Devre dışı bırak ve yeniden başlat</TM_ProgressionStartupDisable>
+  <TM_ProgressionStartupSaveFailed>Seçim kaydedilemedi. RimWorld'ün ayarlar klasörüne yazabildiğini kontrol edip tekrar dene.</TM_ProgressionStartupSaveFailed>
+</LanguageData>

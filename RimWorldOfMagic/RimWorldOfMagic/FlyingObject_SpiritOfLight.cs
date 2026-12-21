@@ -157,67 +157,11 @@ namespace TorannMagic
             get
             {
                 var body = FollowPawn;
-                float val = .012f * (1f + (.03f*verVal));
+                float val = .012f * (1f + (.03f * verVal));
                 if (body?.Map != null)
                 {
-                    if(body.Map.weatherManager?.curWeather?.defName != "Clear")
-                    {
-                        val *= .8f;
-                    }
-                    if(body.Map.GameConditionManager?.ActiveConditions?.Count > 0)
-                    {
-                        List<GameCondition> gcList = body.Map.GameConditionManager.ActiveConditions;
-                        for(int i =0; i < gcList.Count;i++)
-                        {
-                            if(gcList[i].def == GameConditionDefOf.Aurora)
-                            {
-                                val += .004f;
-                            }
-                            if(gcList[i].def == GameConditionDefOf.VolcanicWinter)
-                            {
-                                val *= .8f;
-                            }
-                            if(gcList[i].def == GameConditionDefOf.ToxicFallout)
-                            {
-                                val *= .85f;
-                            }
-                            if(gcList[i].def == TorannMagicDefOf.SolarFlare)
-                            {
-                                val *= 1.5f;
-                            }
-                            if(gcList[i].def == GameConditionDefOf.Eclipse)
-                            {
-                                val *= .7f;
-                            }
-                            if(gcList[i].def == TorannMagicDefOf.DarkClouds)
-                            {
-                                val *= .8f;
-                            }
-                        }
-                    }
-                    if (body.Position.Roofed(body.Map))
-                    {
-                        val -= .006f;
-                    }
-                    int mapTime = GenLocalDate.HourOfDay(body.Map);
-                    if (mapTime < 20 && mapTime > 5)
-                    {
-                        float amt = 0;
-                        if (mapTime >= 13)
-                        {
-                            amt =((float)Mathf.Abs(24f - mapTime) * val);
-                        }
-                        else if (mapTime <= 11)
-                        {
-                            amt = ((float)Mathf.Abs(mapTime) * val);
-                        }
-                        else
-                        {
-                            amt = (val * 12f);
-                        }
-                        return (amt / 1.3f);
-                    }
-                    return ((val * 2f) - .05f);
+                    float charge = HediffComp_LightCapacitance.ComputeAmbientLightCharge(body.Map, body.Position, val, .006f, 1.3f);
+                    return charge;
                 }
                 return (val * 2f);
             }

@@ -1,11 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
-  <!-- Title & Common -->
   <TM_WikiTitle>Enciclopédia do Grimório</TM_WikiTitle>
   <TM_WikiSearch>Buscar:</TM_WikiSearch>
   <TM_WikiEmpty>Nenhum artigo correspondente encontrado.</TM_WikiEmpty>
-
-  <!-- Tabs & Navigation -->
   <TM_WikiTab_Path>Meu Caminho</TM_WikiTab_Path>
   <TM_WikiTab_Classes>Classes</TM_WikiTab_Classes>
   <TM_WikiTab_Spells>Feitiços</TM_WikiTab_Spells>
@@ -20,8 +17,6 @@
   <TM_WikiRelatedLinks>Artigos Relacionados</TM_WikiRelatedLinks>
   <TM_WikiRelatedItems>Itens &amp; Construções</TM_WikiRelatedItems>
   <TM_WikiOpenLoadouts>Abrir Gerenciador de Conjuntos</TM_WikiOpenLoadouts>
-
-  <!-- Filters -->
   <TM_WikiFilter_All>Todos</TM_WikiFilter_All>
   <TM_WikiFilter_Magic>Magia</TM_WikiFilter_Magic>
   <TM_WikiFilter_Might>Poder</TM_WikiFilter_Might>
@@ -40,8 +35,6 @@
   <TM_WikiFilter_Crafting>Produção</TM_WikiFilter_Crafting>
   <TM_WikiFilter_DLC>DLC</TM_WikiFilter_DLC>
   <TM_WikiFilter_Interactive>Interativo</TM_WikiFilter_Interactive>
-
-  <!-- Badges & Short Labels -->
   <TM_WikiDomain_Magic>Magia</TM_WikiDomain_Magic>
   <TM_WikiDomain_Might>Poder</TM_WikiDomain_Might>
   <TM_WikiDomain_Hybrid>Híbrido</TM_WikiDomain_Hybrid>
@@ -60,8 +53,6 @@
   <TM_WikiMartialClasses>Disponível para as classes: {0}.</TM_WikiMartialClasses>
   <TM_WikiWeaponReq>Equipamento necessário: {0}.</TM_WikiWeaponReq>
   <TM_WikiPassiveNote>Habilidade passiva: ativa-se automaticamente assim que aprendida e não ocupa um espaço de conjuração ativa.</TM_WikiPassiveNote>
-
-  <!-- Ability Inspector -->
   <TM_WikiRankInspector>Inspetor Interativo de Graus</TM_WikiRankInspector>
   <TM_WikiRankBase>Base</TM_WikiRankBase>
   <TM_WikiStat_Mana>Mana</TM_WikiStat_Mana>
@@ -77,15 +68,11 @@
   <TM_WikiCells>{0} células</TM_WikiCells>
   <TM_WikiSelf>Próprio</TM_WikiSelf>
   <TM_WikiBlockedByManaAllergy>Bloqueado para este colono por Alergia à Mana</TM_WikiBlockedByManaAllergy>
-
-  <!-- Class Stage Stepper -->
   <TM_WikiStageStepper>Etapas Interativas de Progressão</TM_WikiStageStepper>
   <TM_WikiStageBook>Livro Necessário: {0}</TM_WikiStageBook>
   <TM_WikiStageOffering>Oferenda de Ascensão: {0}</TM_WikiStageOffering>
   <TM_WikiStageSpells>Feitiços desbloqueados nesta etapa:</TM_WikiStageSpells>
   <TM_WikiStageNoSpells>Nenhum novo feitiço ativo listado nesta etapa (veja as passivas / provas da classe).</TM_WikiStageNoSpells>
-
-  <!-- Bestiary -->
   <TM_WikiBestiaryCat_Golems>Golem</TM_WikiBestiaryCat_Golems>
   <TM_WikiBestiaryCat_Summons>Invocação</TM_WikiBestiaryCat_Summons>
   <TM_WikiBestiaryCat_Hostile>Hostil</TM_WikiBestiaryCat_Hostile>
@@ -97,8 +84,6 @@
   <TM_WikiStat_ArmorSharp>Armadura (Cortante)</TM_WikiStat_ArmorSharp>
   <TM_WikiStat_ArmorBlunt>Armadura (Contundente)</TM_WikiStat_ArmorBlunt>
   <TM_WikiStat_MarketValue>Valor de Mercado</TM_WikiStat_MarketValue>
-
-  <!-- Mechanics Categories & Guides -->
   <TM_WikiMechCat_Core>Mecânicas Principais</TM_WikiMechCat_Core>
   <TM_WikiMechCat_Crafting>Produção Arcana</TM_WikiMechCat_Crafting>
   <TM_WikiMechCat_Odyssey>Magia Espacial de Odyssey</TM_WikiMechCat_Odyssey>
@@ -107,8 +92,6 @@
   <TM_WikiGuide_SpaceSupport>Suporte Orbital &amp; Espacial</TM_WikiGuide_SpaceSupport>
   <TM_WikiGuide_SpaceSpells>Feitiços Espaciais Orbitais</TM_WikiGuide_SpaceSpells>
   <TM_WikiResearchStatus>Pesquisa Necessária</TM_WikiResearchStatus>
-
-  <!-- Hard Mode Healing Guide & Interactive Simulator -->
   <TM_WikiMech_HardModeHealing_Title>Cura Mágica no Modo Difícil</TM_WikiMech_HardModeHealing_Title>
   <TM_WikiMech_HardModeHealing_Body>Modo de dificuldade opcional nas Configurações do Mod que impede a recuperação total instantânea em combate por meio de magia.\n\nQuando ativado, a cura mágica começa com 45% de eficácia e aplica Fadiga de Cura Arcana ao paciente. Curas mágicas repetidas diminuem até um piso de 10% até que a fadiga decaia com o tempo. Aplica-se a Cura, Cura Avançada, Círculo de Cura, Regeneração, Totem de Cura, Bálsamo Calmante, Ira Sagrada, Cura Interior e Itens de Feitiço de Cura.</TM_WikiMech_HardModeHealing_Body>
   <TM_WikiSim_HardHeal_Title>Simulador Interativo de Fadiga de Cura</TM_WikiSim_HardHeal_Title>
@@ -121,8 +104,6 @@
   <TM_WikiSim_Reset>Redefinir</TM_WikiSim_Reset>
   <TM_WikiSim_FatigueBar>Fadiga de Cura Arcana: {0}% · Próximo Multiplicador de Cura: {1}% ({2} PV)</TM_WikiSim_FatigueBar>
   <TM_WikiSim_LastCast>Última conjuração curou {0} PV de {1} PV ({2}%). Total curado em {3} conjurações: {4} PV.</TM_WikiSim_LastCast>
-
-  <!-- Mana Allergy Guide & Interactive Checker -->
   <TM_WikiMech_ManaAllergy_Title>Alergia à Mana (Traço &amp; Gene de Biotech)</TM_WikiMech_ManaAllergy_Title>
   <TM_WikiMech_ManaAllergy_Body>Um colono com o traço ou gene de Biotech Alergia à Mana rejeita fisicamente a energia arcana.\n\nRestrições: Não pode despertar como mago, não pode ler livros de classes mágicas, Pedras da Perspicácia (Magia) ou pergaminhos de feitiço, não pode receber concessão mágica de Ideologia e não pode ser ressuscitado via Ressuscitação, Reverter Tempo ou Itens de Feitiço de Ressuscitação.\n\nBenefícios: +0,15 Velocidade de Movimento, +4 Chance de Esquiva Corpo a Corpo, +15% Resistência a Toxinas, -25% Sensibilidade Psíquica e acesso completo a todas as classes de Poder (Marciais).</TM_WikiMech_ManaAllergy_Body>
   <TM_WikiSim_Allergy_Title>Verificador Interativo de Compatibilidade</TM_WikiSim_Allergy_Title>
@@ -135,35 +116,35 @@
   <TM_WikiSim_Allergy_RowMight>Classes de Poder / Marciais &amp; Manuais de Combate</TM_WikiSim_Allergy_RowMight>
   <TM_WikiSim_Allowed>PERMITIDO</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>BLOQUEADO</TM_WikiSim_Blocked>
-
-  <!-- Ability Bar & Loadouts -->
   <TM_WikiMech_AbilityBar_Title>Barra de Habilidades &amp; Conjuntos</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>Mantenha sua barra de comandos organizada em magos e híbridos de nível alto.\n\nConjuntos (Loadouts): clique no botão da Barra de Habilidades para ocultar todas as habilidades do RWoM ou criar até 6 conjuntos (Combate, Cura, Utilidade). Segure Shift + clique para alternar instantaneamente. Os selos nos cantos diferenciam [AUTO] (conjuração automática) de [AURA] (auras contínuas).\n\nTeclas de atalho e ícones clássicos: em Configurações do Mod -&gt; Atalhos você pode redefinir os espaços 1–10, as camadas de fluxo de éter (F7 mapa / F8 planeta), o Grimório, o Atlas da Colônia e a troca de conjuntos. Em Exibição é possível alternar entre os ícones novos e os clássicos. Totalmente compatível com avatares do Perspective Shift.</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>Mantenha sua barra de comandos organizada em magos e híbridos de nível alto.\n\nConjuntos (Loadouts): clique no botão da Barra de Habilidades para ocultar todas as habilidades do RWoM ou criar até 6 conjuntos (Combate, Cura, Utilidade). Segure Shift + clique para alternar instantaneamente. Os selos nos cantos diferenciam [AUTO] (conjuração automática) de [AURA] (auras contínuas).\n\nTeclas de atalho e ícones clássicos: em Configurações do Mod -&gt; Atalhos você pode redefinir os espaços 1–10, as camadas de fluxo de éter (F7 mapa / F8 planeta), o Grimório, o Atlas da Colônia e a troca de conjuntos. Em Exibição é possível alternar entre os ícones novos e os clássicos. Totalmente compatível com avatares do Perspective Shift.
+
+Integrações: RimHUD, [LFS] UI Rethemed, Alpha Books, ICE: Codex e In-game wiki. Auras ocultas em prisioneiros calmos; UI de Luz do Mago Luminoso e indicador de arma do Super Soldado aprimorados.</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>Status Interativo de Conjuntos</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>Modo atual em {0}: {1} ({2} conjuntos salvos)</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>Todas as habilidades do RWoM ocultas</TM_WikiSim_Bar_Hidden>
   <TM_WikiSim_Bar_All>Mostrando todas as habilidades</TM_WikiSim_Bar_All>
-
-  <!-- Arcane Growth Vat -->
   <TM_WikiMech_ArcaneVat_Title>Tanque de Crescimento Arcano (Biotech Medieval)</TM_WikiMech_ArcaneVat_Title>
   <TM_WikiMech_ArcaneVat_Body>Um tanque de crescimento medieval e independente de energia elétrica para Biotech, alimentado diretamente por Magicita Bruta em vez de eletricidade e componentes industriais.\n\nNão requer cabos de energia, ignora Erupções Solares e consome 4 unidades de Magicita Bruta por dia apenas enquanto desenvolve ativamente um colono ou embrião. Desbloqueado por meio de Forja Arcana.</TM_WikiMech_ArcaneVat_Body>
   <TM_WikiSim_Vat_Title>Calculadora Interativa de Combustível de Magicita Bruta</TM_WikiSim_Vat_Title>
   <TM_WikiSim_Vat_Days>Duração do Crescimento: {0} dias</TM_WikiSim_Vat_Days>
   <TM_WikiSim_Vat_Result>Magicita Bruta estimada necessária: {0} unidades (a 4/dia, capacidade 60 = 15 dias por recarga completa). Eletricidade necessária: 0 W.</TM_WikiSim_Vat_Result>
-
-  <!-- Other Mechanics -->
   <TM_WikiMech_Progression_Title>Progressão de Classes &amp; Disciplinas</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>Desenvolvimento de Carne (Servos Mortos-Vivos)</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>Mortos-vivos erguidos evoluem por meio do Desenvolvimento da Carne, desbloqueando Devorar e traços de combate ou trabalho.\n\nAutodevorar e proteção de corpos valiosos: ative Autodevorar no servo (ou use os botões mestres do Necromante/Lich) para consumir invasores hostis abatidos — incluindo raças alienígenas HAR. Mantenha Proteger Corpos Valiosos ativo para que nunca devorem colonos, fauna troféu ou corpos marcados.\n\nO equipamento automático de armas vem DESATIVADO por padrão para que não peguem armas da colônia sem permissão.</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>Atlas da Colônia, Árvore do Conhecimento e Notas de Desenvolvimento</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>O Atlas da Colônia (aba Atlas na barra inferior) é uma rede de progressão passiva compartilhada que fortalece permanentemente todos os colonos do seu assentamento.\n\nÁrvore do Conhecimento: desbloqueada pela pesquisa Árvore do Conhecimento. Cresce em cerca de 30 dias (como um carvalho) e ao ser cortada fornece Madeira do Conhecimento — uma madeira ressonante usada tanto para escrita quanto para móveis arcanos, esculturas, paredes e portas.\n\nNotas de Desenvolvimento: criadas na Mesa de Escriba com Madeira do Conhecimento e magicita bruta (receita individual ou x4), ou recebidas como recompensas de missões. Gaste-as diretamente na aba Atlas para desbloquear nós conectados com bônus de economia, combate, arcano e sobrevivência.</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>Atlas da Colônia, Coração da Colônia e Subnúcleos</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>O Atlas da Colônia é alimentado pelo Coração da Colônia (1 por mapa, drena éter ou magicita conforme a carga ativa) e pelos Subnúcleos do Atlas (1 Subnúcleo a 8.9 células por cada sub-ramo de Anel 3+).
+
+Árvore do Conhecimento: Com Fluxo de Éter ativo, mais árvores drenam não-linearmente mais mana local (abrandam abaixo de 50% e param abaixo de 20%); sem Éter, limite de 5 árvores por mapa.
+
+Códices, Selos e Estilhaços de Núcleo: O Anel 1 usa Notas de Desenvolvimento; os Anéis 2–4 e melhorias Nv. 2+ usam Códices Etéreos (150 de magicita + 2 Notas + cristais de mana ou jade e ouro). 10 Fragmentos de Axioma Antigo (missões) formam 1 Selo do Conhecimento para abrir o Anel 2 e elevar o limite de mestria até Nv. 6. Estilhaços de Núcleo (apenas mercadores) desbloqueiam Estabilização do Coração I/II/III (-20% / -40% / -60% dreno).
+
+Novidades: Notas de Desenvolvimento e Fragmentos de Axioma aparecem em missões vanilla; Árvores do Conhecimento morrem sem Éter; taxas ajustáveis nas opções do mod.</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>Mostrar aura de classe ao redor de magos &amp; combatentes</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>Desenha uma aura colorida sutil sob colonos mágicos e marciais. Colonos do jogador mostram a aura apenas quando recrutados para combate; peões hostis e neutros sempre a mostram.</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>Guia de Classes e Magia (Enciclopédia)</TM_OpenModGuide>
   <TM_OpenModGuideDesc>Abre o guia interativo de A RimWorld of Magic com todas as classes, feitiços, técnicas marciais, invocações, golens e mecânicas.</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>Feitiços e Habilidades da Classe ({0}) — clique para ver níveis e pré-visualização</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>Éter</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>Éter e linhas ley</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>Desativado</TM_WikiSim_DisabledShort>
@@ -189,7 +170,9 @@
   <TM_WikiSim_Aether_ImpDesc_Necrotic>Miasma mortal vindo de cadáveres; fortalece a necromancia e desgasta os vivos.</TM_WikiSim_Aether_ImpDesc_Necrotic>
   <TM_WikiSim_Aether_ImpDesc_Void>Vazamento do vazio (como nos Monólitos de Anomaly); afeta a sanidade e alimenta tecnologia antimagia.</TM_WikiSim_Aether_ImpDesc_Void>
   <TM_WikiMech_AetherEng_Title>Arquitetura de Éter, Bombas, Cadinho e Equipamentos Antimagia</TM_WikiMech_AetherEng_Title>
-  <TM_WikiMech_AetherEng_Body>Controle, armazene e transforme o mana ambiental em arma tanto para magos quanto para colonos sem magia.\n\nArquitetura passiva (Construção Arcana e Armazenamento de Mana): Paredes Condutoras, Bloqueadoras e Filtrantes, Grades de Éter, Dutos Arcanos, esculturas ressonantes de Madeira do Conhecimento / Magicita / Arcalleum e Reservatórios de Éter sem eletricidade.\n\nRede elétrica (Engenharia de Éter): Bombas Seletivas de Éter movem essências por Condutos até Saídas de Éter (10% de energia em espera e limites de histerese configuráveis). O Astrolábio prevê tempestades com 72 h de antecedência; o Cristalizador condensa 5 cristais de mana e morteiros; o Cadinho de Mana queima magicita com teto de densidade, congelamento de combustível e modo Eco ativo apenas com artesãos trabalhando.\n\nArsenal para não-magos: Cinto Modular de Éter, Granadas não letais de silêncio necrótico/vazio contra magos (a IA inimiga também as utiliza!), Supressor de Campo de Éter e Torreta de Arco de Éter.</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_AetherEng_Body>Controle, armazene e transforme o mana ambiental em arma tanto para magos quanto para colonos sem magia.\n\nArquitetura passiva (Construção Arcana e Armazenamento de Mana): Paredes Condutoras, Bloqueadoras e Filtrantes, Grades de Éter, Dutos Arcanos, esculturas ressonantes de Madeira do Conhecimento / Magicita / Arcalleum e Reservatórios de Éter sem eletricidade.\n\nRede elétrica (Engenharia de Éter): Bombas Seletivas de Éter movem essências por Condutos até Saídas de Éter (10% de energia em espera e limites de histerese configuráveis). O Astrolábio prevê tempestades com 72 h de antecedência; o Cristalizador condensa 5 cristais de mana e morteiros; o Cadinho de Mana queima magicita com teto de densidade, congelamento de combustível e modo Eco ativo apenas com artesãos trabalhando.\n\nArsenal para não-magos: Cinto Modular de Éter, Granadas não letais de silêncio necrótico/vazio contra magos (a IA inimiga também as utiliza!), Supressor de Campo de Éter e Torreta de Arco de Éter.
+
+Novidades: Armadilha de Éter, Cristalizador 5x Éter (500/600/700) e 1 dia (60.000 ticks), conduítes sob o piso, 14 variantes Neolíticas/Medievais (Medieval Overhaul sem eletricidade), Sino com 4 cristais e coroa tingida, e Pomana suave (limite 115%).</TM_WikiMech_AetherEng_Body>
   <TM_WikiMech_ArcaneProsthetics_Title>Próteses Arcanas, Runas de Golemante e Sobrecarga com Cristal</TM_WikiMech_ArcaneProsthetics_Title>
   <TM_WikiMech_ArcaneProsthetics_Body>Fortaleça seus colonos com biônica rúnica e ressonância de Golemante.\n\nImplantes Arcanos e Soberanos: desbloqueados por Próteses Arcanas e Implantes Soberanos (suporta substituição 1:1 por diamantes, rubis e safiras do mod Jewelry). São instalados sem trauma cirúrgico com Implantadores Arcanos Menores ou Maiores.\n\nRunas de Golemante e ressonância: apenas um Golemante com Entalhe de Runas pode realizar a cirurgia rúnica (100 de magicita bruta + 1 poção de mana para +20/+24/+28/+32% de eficiência, ou 40 de magicita + 1 poção para aprimorar uma runa já gravada). Gravar uma prótese arcana desperta Ressonância de Implante Arcano — mais eficiência, poder mágico, recargas menores e proteção contra a dor da Sobrecarga Arcana.\n\nSobrecarga de 7 dias com cristal: aplique um Cristal de Mana Puro em qualquer implante arcano instalado para elevar sua qualidade e bônus em +25% por 7 dias.</TM_WikiMech_ArcaneProsthetics_Body>
   <TM_WikiSim_Implant_Title>Calculadora Interativa: Prótese + Runa + Cristal</TM_WikiSim_Implant_Title>
@@ -204,4 +187,12 @@
   <TM_WikiMech_VfxReactions_Title>Reações Elementais e Níveis Visuais GPU</TM_WikiMech_VfxReactions_Title>
   <TM_WikiMech_VfxReactions_Body>Combine escolas elementais para detonar combos táticos e ajuste os shaders GPU Waylith do RimWorld 1.7.\n\n5 reações elementais: Fusão (Fogo + Gelo: choque térmico e vulnerabilidade), Condução (Raio + Gelo/Chuva: choque em cadeia em alvos molhados/congelados), Eclipse (Luz/Sagrado + Sombra: implosão de luz e vazio), Estilhaço Carmesim (Sangue + Gelo: explosão de sangue congelado e sangramento) e Incêndio Selvagem (Natureza/Druida + Fogo: espinheiros em chamas).\n\n3 níveis visuais GPU: escolha Clássico, Aprimorado ou Ultra no aviso inicial ou em Configurações do Mod -&gt; Exibição.</TM_WikiMech_VfxReactions_Body>
   <TM_WikiMech_Progression_RespecAndPlan>Redefinição (Respec) e Planejador Antecipado (Plan SP): no Grimório você pode reembolsar pontos gastos com o botão Redefinir ou ativar Plan SP para programar futuras melhorias com antecedência; ao subir de nível, os pontos são gastos automaticamente sem janelas pop-up.</TM_WikiMech_Progression_RespecAndPlan>
+  <TM_WikiMech_NecroControl_Title>Limite de Controle de Mortos-Vivos e Obelisco Necromântico</TM_WikiMech_NecroControl_Title>
+  <TM_WikiMech_NecroControl_Body>Contenha exércitos de mortos-vivos com manutenção por Éter ambiente, vagas de controle estilo Biotech e obeliscos.
+
+Reserva 50%/100%: com o Fluxo de Éter ativo, mortos-vivos recarregam seu buffer interno de 50% até 100% usando Éter ambiente; só puxam mana do Necromante se faltar Éter.
+
+Taxa progressiva: limite base de 5 vagas (monstros com tamanho &gt;=1.5 ocupam 2). A cada 5 vagas extras, o custo de mana pessoal sobe: x1, x2, x2.5, x3, x3.5…
+
+Obelisco de Controle Necromântico: requer Coração da Colônia (máx. 4 por Necromante/mapa, a 8.9 células do Coração). Consome 1 Cristal Necrótico a cada 2 dias (máx. 5). Cada obelisco dá +5 vagas (até 25).</TM_WikiMech_NecroControl_Body>
 </LanguageData>

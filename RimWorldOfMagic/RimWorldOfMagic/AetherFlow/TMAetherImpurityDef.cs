@@ -104,7 +104,7 @@ namespace TorannMagic.AetherFlow
                 annihilatesWithDefName = "TM_Impurity_AnimaGrace",
                 harmfulFilterable = true,
                 healsUndead = true,
-                decayPerStep = 0.0035f
+                decayPerStep = 0.00045f
             };
             slots[SlotWildSurge] ??= new TMAetherImpurityDef
             {
@@ -117,7 +117,7 @@ namespace TorannMagic.AetherFlow
                 volatileOverload = true,
                 arcaneDmgBonusAtFull = 0.35f,
                 manaRegenBonusAtFull = 0.25f,
-                decayPerStep = 0.0050f
+                decayPerStep = 0.00060f
             };
             slots[SlotAnimaGrace] ??= new TMAetherImpurityDef
             {
@@ -130,7 +130,7 @@ namespace TorannMagic.AetherFlow
                 harmfulFilterable = false,
                 blessesNatureAndHealing = true,
                 manaRegenBonusAtFull = 0.20f,
-                decayPerStep = 0.0040f
+                decayPerStep = 0.00050f
             };
             slots[SlotVoidHaze] ??= new TMAetherImpurityDef
             {
@@ -142,7 +142,7 @@ namespace TorannMagic.AetherFlow
                 harmfulFilterable = true,
                 empowersDarkDisciplines = true,
                 arcaneDmgBonusAtFull = 0.25f,
-                decayPerStep = 0.0038f
+                decayPerStep = 0.00048f
             };
 
             initialized = list != null && list.Count > 0;

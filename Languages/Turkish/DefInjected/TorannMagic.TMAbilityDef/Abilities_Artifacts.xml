@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- orb of conviction-->
+	<TM_Artifact_Conviction.label>İkna</TM_Artifact_Conviction.label>
+	<TM_Artifact_Conviction.description>Bir piyonu davanıza katılmaya ikna edin. Bu güç büyüyü yapana ağır hasar verir.
+
+İkna'yı kullanmak küreyi yok eder.</TM_Artifact_Conviction.description>
+	<!-- winter's reign-->
+	<TM_Weapon_WintersFury.label>Kışın Öfkesi</TM_Weapon_WintersFury.label>
+	<TM_Weapon_WintersFury.description>Haritayı, kışın yakıcı küçümsemesini taşıyan karanlık ve öfkeli bulut dalgalarıyla kaplar.</TM_Weapon_WintersFury.description>
+</LanguageData>

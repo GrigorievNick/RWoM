@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_StoneRepair.label>parçayı onar</TM_Golem_StoneRepair.label>
+
+  <TM_Golem_StoneMaxEnergy.label>enerji deposu</TM_Golem_StoneMaxEnergy.label>
+  <TM_Golem_StoneMaxEnergy.description>Maksimum enerjiyi seviye başına 120 artırır. Başlangıç maksimum enerjisi 800'dür.</TM_Golem_StoneMaxEnergy.description>
+
+  <TM_Golem_StoneEnergyEfficiency.label>enerji verimliliği</TM_Golem_StoneEnergyEfficiency.label>
+  <TM_Golem_StoneEnergyEfficiency.description>Enerji verimliliğini seviye başına %10 artırır. Başlangıç enerji verimliliği %50'dir.</TM_Golem_StoneEnergyEfficiency.description>
+
+  <TM_Golem_StoneEnergyRate.label>enerji yenilenmesi</TM_Golem_StoneEnergyRate.label>
+  <TM_Golem_StoneEnergyRate.description>Enerji dolum hızını seviye başına %20 artırır. Başlangıç yenilenme hızı saatte 20 enerjidir.</TM_Golem_StoneEnergyRate.description>
+
+  <TM_Golem_StoneHardening.label>sertleşme</TM_Golem_StoneHardening.label>
+  <TM_Golem_StoneHardening.description>Genel korumayı artırır:
+Ezici: +[4,8,12]%
+Kesici: +[11,22,33]%
+Isı: +[6,12,18]%</TM_Golem_StoneHardening.description>
+
+  <TM_Golem_StoneCompactor.label>Taş Sıkıştırıcı</TM_Golem_StoneCompactor.label>
+  <TM_Golem_StoneCompactor.description>Golemin taş parçalarını kullanılabilir taş bloklara ezmesini sağlar. Bu işlem, taş parçaları goleme yerleştirildikten sonra kendiliğinden gerçekleşir ve golemin hareketsiz durumda olmasını gerektirir.</TM_Golem_StoneCompactor.description>
+
+  <TM_Golem_StoneToBricks.label>üretim</TM_Golem_StoneToBricks.label>
+  <TM_Golem_StoneToBricks.description>Zamanla taş parçalarını taş bloklara dönüştürür</TM_Golem_StoneToBricks.description>
+
+  <TM_Golem_StoneLifeStage.label>iskelet katmanı</TM_Golem_StoneLifeStage.label>
+  <TM_Golem_StoneLifeStage.description>İstatistikleri artırır:
+Hareket: +[20%/35%/50%]
+Sağlık: +[40%/70%/100%]</TM_Golem_StoneLifeStage.description>
+</LanguageData>

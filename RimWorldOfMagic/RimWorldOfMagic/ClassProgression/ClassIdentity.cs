@@ -87,6 +87,16 @@ namespace TorannMagic.ClassProgression
             // state (edge cases around old feature-on saves) must resolve as classic
             // while the feature is disabled.
             if (!ClassProgressionFeature.Enabled) { state = null; return false; }
+            // Mindless raised undead servants (non-Lich, non-Spirit-possessed) do not retain mortal class state.
+            if (pawn?.health?.hediffSet != null
+                && ((TorannMagicDefOf.TM_UndeadHD != null && pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadHD))
+                    || (TorannMagicDefOf.TM_UndeadAnimalHD != null && pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_UndeadAnimalHD)))
+                && (TorannMagicDefOf.TM_LichHD == null || !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD))
+                && !SpiritRebirthState.TryGetPossessingSpirit(pawn, out _))
+            {
+                state = null;
+                return false;
+            }
             state = Component(pawn)?.State;
             return state != null && state.Version == ClassProgressionState.CurrentVersion
                 && state.Vocation != Vocation.None && (state.Vocation & ~Vocation.WarriorMage) == 0;

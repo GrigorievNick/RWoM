@@ -2,9 +2,13 @@
 <LanguageData>
   <TM_ModFactionOptions>Nivel tecnológico de facciones del mod</TM_ModFactionOptions>
   <TM_ModFactionOptionsDesc>Elige el nivel tecnológico de las facciones de A RimWorld of Magic (útil para partidas medievales o World Tech Level).</TM_ModFactionOptionsDesc>
-  <TM_ModFactionTechInfo>Anula el nivel tecnológico de las facciones de A RimWorld of Magic. Los cambios se aplican de inmediato para la generación del mundo.</TM_ModFactionTechInfo>
+  <TM_ModFactionTechInfo>Anula el nivel tecnológico de las facciones de A RimWorld of Magic. Al bajarlo por debajo de Industrial, adapta automáticamente armas de fuego, chalecos antibalas, cascos, clase Francotirador (a Guardabosques), mercancías y botín a equipo Medieval o Neolítico.</TM_ModFactionTechInfo>
   <TM_ModFactionTechDefault>Predeterminado ({0})</TM_ModFactionTechDefault>
+  <TM_ModFactionTechAutoBadge>Auto ({0})</TM_ModFactionTechAutoBadge>
+  <TM_ModFactionTechAutoWorld>Adaptar facciones y equipo si el nivel del mundo es inferior a Industrial</TM_ModFactionTechAutoWorld>
+  <TM_ModFactionTechAutoWorldDesc>Si se activa, cuando un mod como World Tech Level limita el mundo por debajo de Industrial, las facciones industriales de RWoM se adaptan automáticamente con arcos/ballestas, armaduras y Guardabosques para aparecer con normalidad.</TM_ModFactionTechAutoWorldDesc>
   <TM_ModFactionTechAllMedieval>Todas visibles a Medieval</TM_ModFactionTechAllMedieval>
+  <TM_ModFactionTechAllNeolithic>Todas visibles a Neolítico</TM_ModFactionTechAllNeolithic>
   <TM_ModFactionTechHidden>Oculta</TM_ModFactionTechHidden>
 
   <TM_FactionOptionsWeightsSubtitle>Ajusta la frecuencia general de magos y luchadores por facción, o pulsa «Clases...» para configurar el peso relativo de cada clase dentro de esa facción.</TM_FactionOptionsWeightsSubtitle>

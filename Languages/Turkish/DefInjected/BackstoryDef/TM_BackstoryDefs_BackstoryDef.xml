@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_UndeadChildBS.title>Ölümsüz</TM_UndeadChildBS.title>
+	<TM_UndeadChildBS.titleShort>Ölümsüz</TM_UndeadChildBS.titleShort>
+	<TM_UndeadChildBS.baseDesc>[PAWN_nameDef] artık bir ölümsüz. Daha önce bu bedende yaşayanın hikâyesi silindi ve yerini bir nekromanserin iradesi aldı.</TM_UndeadChildBS.baseDesc>
+	<TM_UndeadChildBS.titleFemale>Ölümsüz</TM_UndeadChildBS.titleFemale>
+	<TM_UndeadChildBS.titleShortFemale>Ölümsüz</TM_UndeadChildBS.titleShortFemale>
+	<TM_UndeadAdultBS_GhostEye.title>Hayalet Göz</TM_UndeadAdultBS_GhostEye.title>
+	<TM_UndeadAdultBS_GhostEye.titleShort>Hayalet Göz</TM_UndeadAdultBS_GhostEye.titleShort>
+	<TM_UndeadAdultBS_GhostEye.baseDesc>Gelişmiş atıcılık becerisine sahip, ancak yakın dövüş ve madencilikte zayıf benzersiz bir ölümsüz türü.</TM_UndeadAdultBS_GhostEye.baseDesc>
+	<TM_UndeadAdultBS_GhostEye.titleFemale>Hayalet Göz</TM_UndeadAdultBS_GhostEye.titleFemale>
+	<TM_UndeadAdultBS_GhostEye.titleShortFemale>Hayalet Göz</TM_UndeadAdultBS_GhostEye.titleShortFemale>
+	<TM_UndeadAdultBS_GhostMind.title>Hayalet Zihin</TM_UndeadAdultBS_GhostMind.title>
+	<TM_UndeadAdultBS_GhostMind.titleShort>Hayalet Zihin</TM_UndeadAdultBS_GhostMind.titleShort>
+	<TM_UndeadAdultBS_GhostMind.baseDesc>Aşçılık ve zanaatta diğerlerinden üstün, ancak yakın dövüş ve madencilikte geri kalan benzersiz bir ölümsüz türü.</TM_UndeadAdultBS_GhostMind.baseDesc>
+	<TM_UndeadAdultBS_GhostMind.titleFemale>Hayalet Zihin</TM_UndeadAdultBS_GhostMind.titleFemale>
+	<TM_UndeadAdultBS_GhostMind.titleShortFemale>Hayalet Zihin</TM_UndeadAdultBS_GhostMind.titleShortFemale>
+	<TM_UndeadAdultBS_Brute.title>Ölümsüz</TM_UndeadAdultBS_Brute.title>
+	<TM_UndeadAdultBS_Brute.titleShort>Ölümsüz İri</TM_UndeadAdultBS_Brute.titleShort>
+	<TM_UndeadAdultBS_Brute.baseDesc>Ölümsüz İri yakın dövüşte ve kaynak çıkarmada ustadır, ancak aşçılık ve ince işlere neredeyse hiç yatkın değildir.</TM_UndeadAdultBS_Brute.baseDesc>
+	<TM_UndeadAdultBS_Brute.titleFemale>Ölümsüz</TM_UndeadAdultBS_Brute.titleFemale>
+	<TM_UndeadAdultBS_Brute.titleShortFemale>Ölümsüz İri</TM_UndeadAdultBS_Brute.titleShortFemale>
+	<TM_UndeadAdultBS_Servant.title>Ölümsüz Hizmetkâr</TM_UndeadAdultBS_Servant.title>
+	<TM_UndeadAdultBS_Servant.titleShort>Ölümsüz Hizmetkâr</TM_UndeadAdultBS_Servant.titleShort>
+	<TM_UndeadAdultBS_Servant.baseDesc>Ölümsüz Hizmetkâr ağır işler için yaratılmıştır, ancak savaşta son derece zayıftır.</TM_UndeadAdultBS_Servant.baseDesc>
+	<TM_UndeadAdultBS_Servant.titleFemale>Ölümsüz Hizmetkâr</TM_UndeadAdultBS_Servant.titleFemale>
+	<TM_UndeadAdultBS_Servant.titleShortFemale>Ölümsüz Hizmetkâr</TM_UndeadAdultBS_Servant.titleShortFemale>
+	<TM_UndeadAdultBS.title>Ölümsüz</TM_UndeadAdultBS.title>
+	<TM_UndeadAdultBS.titleShort>Ölümsüz</TM_UndeadAdultBS.titleShort>
+	<TM_UndeadAdultBS.baseDesc>[PAWN_nameDef] özel bir farklılığı olmayan sıradan bir ölümsüzdür.</TM_UndeadAdultBS.baseDesc>
+	<TM_UndeadAdultBS.titleFemale>Ölümsüz</TM_UndeadAdultBS.titleFemale>
+	<TM_UndeadAdultBS.titleShortFemale>Ölümsüz</TM_UndeadAdultBS.titleShortFemale>
+	<TM_GolemChildBS.title>Golem</TM_GolemChildBS.title>
+	<TM_GolemChildBS.titleShort>Golem</TM_GolemChildBS.titleShort>
+	<TM_GolemChildBS.baseDesc>[PAWN_nameDef] ham maddeden üretilmiş ve büyüyle canlandırılmış bir golemdir.</TM_GolemChildBS.baseDesc>
+	<TM_GolemChildBS.titleFemale>Golem</TM_GolemChildBS.titleFemale>
+	<TM_GolemChildBS.titleShortFemale>Golem</TM_GolemChildBS.titleShortFemale>
+	<TM_GolemAdultBS.title>Golem</TM_GolemAdultBS.title>
+	<TM_GolemAdultBS.titleShort>Golem</TM_GolemAdultBS.titleShort>
+	<TM_GolemAdultBS.baseDesc>[PAWN_nameDef] ham maddeden üretilmiş ve büyüyle canlandırılmış bir golemdir.</TM_GolemAdultBS.baseDesc>
+	<TM_GolemAdultBS.titleFemale>Golem</TM_GolemAdultBS.titleFemale>
+	<TM_GolemAdultBS.titleShortFemale>Golem</TM_GolemAdultBS.titleShortFemale>
+	<TM_SpiritChildBS.title>Ruh</TM_SpiritChildBS.title>
+	<TM_SpiritChildBS.titleShort>Ruh</TM_SpiritChildBS.titleShort>
+	<TM_SpiritChildBS.baseDesc>[PAWN_nameDef] bilinmeyen bir güç tarafından bu dünyaya bağlanmış gezgin bir ruhtur. [PAWN_possessive] kökenini çevreleyen olaylar gizlidir, ancak [PAWN_objective] yaşayanlar arasında yanıtlar, adalet veya kefaret aramaya itecek kadar güçlüdür.</TM_SpiritChildBS.baseDesc>
+	<TM_SpiritChildBS.titleFemale>Ruh</TM_SpiritChildBS.titleFemale>
+	<TM_SpiritChildBS.titleShortFemale>Ruh</TM_SpiritChildBS.titleShortFemale>
+	<TM_AncientSpiritAdultBS.title>Kadim Ruh</TM_AncientSpiritAdultBS.title>
+	<TM_AncientSpiritAdultBS.titleShort>Kadim Ruh</TM_AncientSpiritAdultBS.titleShort>
+	<TM_AncientSpiritAdultBS.baseDesc>[PAWN_nameDef] sayısız çağdır varlığını sürdürür ve artık [PAWN_possessive] asıl amacını hatırlamaz. Kadim ruhlar kendi amaçlarının peşinden gider ve ruh enerjisini kontrol etmede ustalaşmıştır. Maksimum ruh enerjisi 50 artar.</TM_AncientSpiritAdultBS.baseDesc>
+	<TM_AncientSpiritAdultBS.titleFemale>Kadim Ruh</TM_AncientSpiritAdultBS.titleFemale>
+	<TM_AncientSpiritAdultBS.titleShortFemale>Kadim Ruh</TM_AncientSpiritAdultBS.titleShortFemale>
+	<TM_VengefulSpiritAdultBS.title>İntikamcı Ruh</TM_VengefulSpiritAdultBS.title>
+	<TM_VengefulSpiritAdultBS.titleShort>İntikamcı Ruh</TM_VengefulSpiritAdultBS.titleShort>
+	<TM_VengefulSpiritAdultBS.baseDesc>[PAWN_nameDef] kin ve nefretle dolu, yalnızca kendi acısını yaşayanlara dökmek isteyen intikamcı bir ruhtur. Bu ruhlar ruh fırtınası ve ruh bozulması sırasında daha fazla güç açığa çıkarır, ancak canlı bir bedene girerken uyum sağlamakta daha çok zorlanır. Ruh fırtınasının saldırı hızını %25 ve ruh bozulmasının hasar bonusunu %6 artırır. Uyumluluğu 1 azaltır.</TM_VengefulSpiritAdultBS.baseDesc>
+	<TM_VengefulSpiritAdultBS.titleFemale>İntikamcı Ruh</TM_VengefulSpiritAdultBS.titleFemale>
+	<TM_VengefulSpiritAdultBS.titleShortFemale>İntikamcı Ruh</TM_VengefulSpiritAdultBS.titleShortFemale>
+	<TM_LostSpiritAdultBS.title>Kayıp Ruh</TM_LostSpiritAdultBS.title>
+	<TM_LostSpiritAdultBS.titleShort>Kayıp Ruh</TM_LostSpiritAdultBS.titleShort>
+	<TM_LostSpiritAdultBS.baseDesc>Kayıp ruhlar amaçlarını kavrayamayarak sürekli bir varoluşsal ıstırap içinde dünyada dolaşır. Başkasının davasına kolayca bağlanır ve benzer ruhlarla daha rahat uyum sağlarlar. Ayrıca «Ruh Toplanması» yeteneğini güçlendirirler: süresi, yarıçapı, maksimum hedef sayısı ve bonusları %10 artar. Uyumluluğu 2 artırır.</TM_LostSpiritAdultBS.baseDesc>
+	<TM_LostSpiritAdultBS.titleFemale>Kayıp Ruh</TM_LostSpiritAdultBS.titleFemale>
+	<TM_LostSpiritAdultBS.titleShortFemale>Kayıp Ruh</TM_LostSpiritAdultBS.titleShortFemale>
+	<TM_RegretSpiritAdultBS.title>Pişmanlık Ruhu</TM_RegretSpiritAdultBS.title>
+	<TM_RegretSpiritAdultBS.titleShort>Pişmanlık Ruhu</TM_RegretSpiritAdultBS.titleShort>
+	<TM_RegretSpiritAdultBS.baseDesc>Pişmanlık ruhu amacını hâlâ hatırlar, ancak çok geç olmadan hatalarını düzeltememiştir. Artık keder ve pişmanlıkla dolu olarak dünyada dolaşır ve amacını gerçekleştirmenin bir yolunu aramaya devam eder. Pişmanlık ruhları «Ruh Emme» yeteneğini %20 güçlendirir.</TM_RegretSpiritAdultBS.baseDesc>
+	<TM_RegretSpiritAdultBS.titleFemale>Pişmanlık Ruhu</TM_RegretSpiritAdultBS.titleFemale>
+	<TM_RegretSpiritAdultBS.titleShortFemale>Pişmanlık Ruhu</TM_RegretSpiritAdultBS.titleShortFemale>
+</LanguageData>

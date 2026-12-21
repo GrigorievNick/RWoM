@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>Histórico</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>Magias</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>Mostra o histórico recente de magias e habilidades marciais: quem conjurar, em qual alvo e se foi automático.</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>Histórico de conjurações</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>Buscar magia, conjurador, alvo...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>Este colono</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>Toda a colônia</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>Todos</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>Auto</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>Manual</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>Limpar</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>Nenhuma habilidade foi usada ainda. Magias e técnicas usadas serão registradas aqui com o conjurador e o alvo.</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>Nenhum registro corresponde ao filtro atual.</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>AUTO</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>MANUAL</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>Si mesmo</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>Área</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>Conjurador</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>Alvo</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>MP</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>SP</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>Sangue</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>Chi</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>Psi</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>Ódio</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>Espírito</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>Ervas</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>agora mesmo</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>há {0}</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>Conjurador</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>Alvo</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>Modo</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>Custo</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>Quando</TM_CastHistory_TipWhen>
+</LanguageData>

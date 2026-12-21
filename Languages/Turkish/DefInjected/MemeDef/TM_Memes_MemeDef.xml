@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_Transcendent.label>aşkın</TM_Transcendent.label>
+	<TM_Transcendent.description>Kendi kaderini değiştirme yeteneğine sahip olanlardan korkulmalı ve onlara saygı duyulmalıdır: onları yok edin, peşlerinden gidin ya da önlerinde eğilin.</TM_Transcendent.description>
+	<TM_Transcendent.generalRules.rulesStrings><li>memeAdjective-&gt;aşkın</li>
+		<li>memeAdjective-&gt;şampiyon</li>
+		<li>memeAdjective-&gt;kahraman</li>
+		<li>memeAdjective-&gt;büyücü</li>
+		<li>memeAdjective-&gt;üstün</li>
+		<li>memeAdjective-&gt;afsunbaz</li>
+		<li>memeAdjective-&gt;büyü okuyan</li>
+		<li>memeCreed-&gt;kardeşlik</li>
+		<li>memeCreed-&gt;cemaat</li>
+		<li>memeCreed-&gt;lonca</li>
+		<li>memeCreed-&gt;seçilmişler</li>
+		<li>memeCreed-&gt;ustalar</li>
+		<li>memeConcept-&gt;büyü</li>
+		<li>memeConcept-&gt;yetenekliler</li>
+		<li>memeConcept-&gt;seçilmişler</li>
+		<li>memeConcept-&gt;lanetliler</li>
+		<li>memeConcept-&gt;yüklenmişler</li>
+		<li>memeLeaderNoun-&gt;başbüyücü</li>
+		<li>memeLeaderNoun-&gt;usta</li>
+		<li>memeLeaderNoun-&gt;sihirbaz</li>
+		<li>memeLeaderNoun-&gt;büyücü</li>
+		<li>memeLeaderNoun-&gt;imparator</li>
+		<li>memeLeaderAdjective-&gt;seçilmiş</li>
+		<li>memeLeaderAdjective-&gt;aşkın</li>
+		<li>memeLeaderAdjective-&gt;kutsanmış</li>
+		<li>memeLeaderAdjective-&gt;arkana</li>
+		<li>memeMoralist-&gt;kâhin</li>
+		<li>memeMoralist-&gt;hatip</li>
+		<li>memeMoralist-&gt;bilgi koruyucusu</li>
+		<li>memeMoralist-&gt;vekil</li>
+		<li>memeMoralist-&gt;kâhya</li>
+		<li>TM_stormType-&gt;ateş</li>
+		<li>TM_stormType-&gt;buz</li>
+		<li>TM_stormType-&gt;rüzgâr</li>
+		<li>TM_stormType-&gt;çakıl</li>
+		<li>TM_stormType-&gt;yıldırım</li>
+		<li>TM_stormType-&gt;kaos</li>
+		<li>TM_stormType-&gt;kaya</li>
+		<li>TM_stormType-&gt;duygu</li>
+		<li>TM_stormType-&gt;saf arkana enerjisi</li>
+		<li>TM_stormType-&gt;öfke</li>
+		<li>TM_stormType-&gt;ruhlar</li>
+		<li>TM_stormType-&gt;su</li>
+	</TM_Transcendent.generalRules.rulesStrings>
+	<TM_Transcendent.descriptionMaker.rules.rulesStrings><li>creation(tag=meme_TM_Transcendent)           -&gt;Büyünün sonsuzluğunda süzülen [deity0_name], fiziksel dünyalara baktı ve azınlığın makinelerin ve arko-teknolojinin gücüyle çoğunluğu ezdiği acı ve çatışmaları gördü. Dengeyi yeniden kurmak isteyen [deity0_name], [deity0_possessive] gücünün ipliklerini tüm insanlığın özüne örerek onlara büyüye dokunma yeteneği ve onu kullanma iradesi bahşetti.</li>
+		<li>episode(uses=1,tag=meme_TM_Transcendent)     -&gt;Hem iyilere hem kötülere bahşedilen büyü, düşüncesizce kullanılarak dünyayı parçalama ve herkese acı ile kaos getirme tehdidi oluşturdu. İnsanlığın henüz özdenetim olgunluğuna ulaşmadığını gören [deity0_name], mana akışını ince bir sızıntıya indirdi ve kullanım bilgisini sahiplerinin zihinlerinden sildi. Böylece büyü nadir bir armağan hâline geldi; kullanımı, koruyucularının adanmışlığına ve enerjisine bağlandı.</li>
+		<li>intro(tag=meme_TM_Transcendent)              -&gt;[place_summary] [place_name] diyarında, gerçek doğum ritüeli [deity0_name] adlı ilahın [diety0_type] [altarRoomLabel] sunağında başladı; dehşete kapılmış ama umutsuz [founderName] saf irade gücüyle bir yol açmak için büyük bir şevk ve coşkuyla uzandı. Bu akıl almaz ruh gücüne tanık olan [diety0_name], [founderName] adlı kişiye büyüyle bir bağ bahşetti.</li>
+		<li>conflict(tag=meme_TM_Transcendent)           -&gt;Şiddet yanlısı bir [foeLeader], bu gücü ele geçirmeye çalışarak [place_name] yolunda pek çok kişiyi öldürdü.</li>
+		<li>founderJoin(tag=meme_TM_Transcendent)        -&gt;[deity0_name], [founderName] adlı kişiye büyü yollarını öğrenmesini ve [founder_possessive] kabilesini korumasını emretti. [founderName], uyanık olduğu her saati [altarRoomLabel] önünde [deity0_name] ile iletişim kurarak geçirdi.</li>
+		<li>victory(tag=meme_TM_Transcendent)            -&gt;Kötülük okyanusuna gömülen [foeLeader], [founderName] adlı kişiyi öldürmek için [foeLeader_possessive] ordularını [place_name] üzerine yürüttü. Ancak hesaplaşma gününde [founderName], [diety0_name] ile [founder_possessive] bütünleşmesinden çıktı ve [TM_stormType] ile [TM_stormType] fırtınası çağırarak [foeLeader] ordularını tamamen yok etti. Böylece büyü soyu kök saldı ve [place_summary] boyunca yayıldı.</li>
+		<li>setup(tag=meme_TM_Transcendent)              -&gt;[founderName], kentdünyası efendileri için pek çok savaşta dövüşerek büyük keder, umutsuzluk ve ölüm gördü. Anlamsızlıktan tükenen [founder_pronoun] silahlarını attı ve şiddet yerine barış ile refah peşinde [founder_possessive] geleceğini şekillendirmek için [diety0_name] adına yemin etti.</li>
+		<li>story(uses=1,tag=meme_TM_Transcendent)       -&gt;[founderName], barışçıl yolu sonsuz yaşama giden gerçek yol olarak vaaz etti ve koruyucu ilahı [diety0_name] tarafından güçlü [diety0_type] büyüsüyle ödüllendirildi.</li>
+		<li>lessonIntro(tag=meme_TM_Transcendent)         -&gt;Kendimizi güçlendirmek için önce gelişimimizi engelleyen teknolojilerden ve aygıtlardan vazgeçmeliyiz. Ancak o zaman hayatta kalma mücadelesi bizi değiştirebilir.</li>
+		<li>lesson(tag=meme_TM_Transcendent)              -&gt;Zorlukların üstesinden gelerek büyür ve uyum sağlarız.</li>
+		<li>lessonReinforcement(tag=meme_TM_Transcendent) -&gt;Gerçek güce ulaşmak için istikrar sağlayan ve bizi zayıf bırakan nesnelerden vazgeçmeliyiz.</li>
+		<li>archistBasis(tag=meme_TM_Transcendent)       -&gt;Arkotekler hiçbir zaman dış görünüşle ilgilenmedi; zihnin fiziksel formdan üstün olduğunu gösterdiler.</li>
+		<li>archistFact(tag=meme_TM_Transcendent)        -&gt;Arkotekler insanlığın içindeki büyü tohumunu öngöremedi ve aydınlanmaya ulaşma talimatları beklenmedik bir yön aldı.</li>
+		<li>archistProphecy(tag=meme_TM_Transcendent)    -&gt;[inTheEnd] insanlık, büyüyle kurulan vahiy ve bağ sayesinde yeni bir aydınlanma biçimine ulaştı.</li>
+		<li>animistFact(tag=meme_TM_Transcendent)        -&gt;Büyünün nüfuz etmesiyle ruhlar âlemi giderek yaklaşıyor; büyüde güçlü olanlar için ruhlar perdesi anlık olarak aralanabilir, hatta bedeli ödenirse aşılabilir.</li>
+	</TM_Transcendent.descriptionMaker.rules.rulesStrings>
+</LanguageData>

@@ -30,6 +30,10 @@ internal static class MegaUpdateBlock3Tests
         yield return new("MegaUpdateBlock3.NativeAlertsEligibilityAndSafety", NativeAlertsEligibilityAndSafety);
         yield return new("MegaUpdateBlock3.EnemyCatastrophicTelegraphAndDamageInterrupt", EnemyCatastrophicTelegraphAndDamageInterrupt);
         yield return new("MegaUpdateBlock3.SettingsHubPresetsFilterAnd7LanguageParity", SettingsHubPresetsFilterAnd7LanguageParity);
+        yield return new("MegaUpdateBlock3.SettingsAuditAndRehearsalShaderContracts", SettingsAuditAndRehearsalShaderContracts);
+        yield return new("MegaUpdateBlock3.CustomizableResourceBarColorsAndParity", CustomizableResourceBarColorsAndParity);
+        yield return new("MegaUpdateBlock3.ArcaneProstheticsBodyModderAndRingsOnMagicArms", ArcaneProstheticsBodyModderAndRingsOnMagicArms);
+        yield return new("MegaUpdateBlock3.HollowGolemDraftStateAndKureExplorerScrolls", HollowGolemDraftStateAndKureExplorerScrolls);
         yield return new("MegaUpdateBlock3.GrimoireSearchPlanModeAndAtlasShortestPath", GrimoireSearchPlanModeAndAtlasShortestPath);
     }
 
@@ -181,9 +185,9 @@ internal static class MegaUpdateBlock3Tests
         string tip = TMUpkeepBreakdown.FormatTooltipSection(bd);
         Check.Equal(true, tip.Contains("55") && tip.Contains("80"), "tooltip shows current and effective max");
 
-        // Verify Grimoire resource palette matches TMResourcePalette
-        Color grimoireMp = (Color)typeof(Window_TMGrimoire).GetField("BarMp", Flags)!.GetValue(null)!;
-        Color grimoireSp = (Color)typeof(Window_TMGrimoire).GetField("ResStamina", Flags)!.GetValue(null)!;
+        // Verify Grimoire resource palette matches TMResourcePalette (live dynamic properties)
+        Color grimoireMp = (Color)typeof(Window_TMGrimoire).GetProperty("BarMp", Flags)!.GetValue(null)!;
+        Color grimoireSp = (Color)typeof(Window_TMGrimoire).GetProperty("ResStamina", Flags)!.GetValue(null)!;
         Check.Equal(TMResourcePalette.Mana, grimoireMp, "Grimoire Mana color unified with TMResourcePalette");
         Check.Equal(TMResourcePalette.Stamina, grimoireSp, "Grimoire Stamina color unified with TMResourcePalette");
     }
@@ -467,6 +471,533 @@ internal static class MegaUpdateBlock3Tests
         finally
         {
             Current.Game = oldGame;
+        }
+    }
+
+    private static void SettingsAuditAndRehearsalShaderContracts(RuntimeFixture f)
+    {
+        // 1. 9-language parity for TM_SettingsHubTips.xml
+        string langRoot = Path.Combine(f.Repository, "v1.7", "Languages");
+        string[] allLangs = ["ChineseSimplified", "English", "Japanese", "Portuguese", "PortugueseBrazilian", "Russian", "Spanish", "Turkish", "Ukrainian"];
+        string enFile = Path.Combine(langRoot, "English", "Keyed", "TM_SettingsHubTips.xml");
+        Check.Equal(true, File.Exists(enFile), "English TM_SettingsHubTips.xml exists");
+        var enKeys = XDocument.Load(enFile).Root!.Elements().Select(e => e.Name.LocalName).ToList();
+        Check.Equal(true, enKeys.Count >= 65, $"English TM_SettingsHubTips has full tooltip/card key set ({enKeys.Count})");
+        foreach (string lang in allLangs)
+        {
+            string file = Path.Combine(langRoot, lang, "Keyed", "TM_SettingsHubTips.xml");
+            Check.Equal(true, File.Exists(file), lang + " TM_SettingsHubTips.xml exists");
+            var map = XDocument.Load(file).Root!.Elements().ToDictionary(e => e.Name.LocalName, e => e.Value);
+            foreach (string key in enKeys)
+            {
+                Check.Equal(true, map.TryGetValue(key, out string? v) && !string.IsNullOrWhiteSpace(v),
+                    $"{lang} TM_SettingsHubTips translates {key}");
+            }
+        }
+
+        // 2. Runtime wiring for the 3 fixed settings + classIconSize slider alignment
+        string srcRoot = Path.Combine(f.Repository, "RimWorldOfMagic", "RimWorldOfMagic");
+        string teleportSrc = File.ReadAllText(Path.Combine(srcRoot, "Compatibility", "TM_Teleport.cs"));
+        Check.Equal(true, teleportSrc.Contains("cameraSnap") && teleportSrc.Contains("JumpToCurrentMapLoc"),
+            "TM_Teleport.Move honors Settings.cameraSnap");
+
+        string actionSrc = File.ReadAllText(Path.Combine(srcRoot, "TM_Action.cs"));
+        Check.Equal(true, actionSrc.Contains("deathExplosionRadius"),
+            "TM_Action.CreateMagicDeathEffect honors Settings.deathExplosionRadius");
+
+        string mightSrc = File.ReadAllText(Path.Combine(srcRoot, "CompAbilityUserMight.cs"));
+        Check.Equal(true, mightSrc.Contains("AIFighterMarking"),
+            "CompAbilityUserMight honors Settings.AIFighterMarking");
+
+        string barIconsSrc = File.ReadAllText(Path.Combine(srcRoot, "Utils", "ColonistBarClassIcons.cs"));
+        Check.Equal(true, barIconsSrc.Contains("AIFighterMarking"),
+            "ColonistBarClassIcons honors Settings.AIFighterMarking independently of AIMarking");
+
+        string hubSrc = File.ReadAllText(Path.Combine(srcRoot, "ModOptions", "SettingsHubDrawer.cs"));
+        Check.Equal(true, hubSrc.Contains("0.5f, 2.0f"),
+            "SettingsHubDrawer aligns classIconSize slider max to 2.0f");
+        Check.Equal(true, !hubSrc.Contains("ActiveTab = SettingsHubTab.EventsAndRetaliation") &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.AetherFlow) &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.EventsAndRetaliation) &&
+            Enum.IsDefined(typeof(SettingsHubTab), SettingsHubTab.GolemsAndFactions),
+            "SettingsHubTab preserves legacy enum values while consolidating World & Events UI");
+
+        // 3. Spell Rehearsal Shader Stage zone mode resolution
+        static TMAbilityDef Def(string name)
+        {
+            var d = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            d.defName = name;
+            return d;
+        }
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.DimensionalPortalVortex,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_SummonMinion_Portal")), "portal maps to DimensionalPortalVortex");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.SwirlingStormVortex,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Blizzard")), "storm maps to SwirlingStormVortex");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.BillowingShroudCloud,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Fog")), "fog maps to BillowingShroudCloud");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.ChronoGravityDome,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_GravityWell")), "gravity maps to ChronoGravityDome");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.ShieldDome,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_ShieldOther")), "shield maps to ShieldDome");
+        Check.Equal(TorannMagic.Visuals.TM_GpuZoneMode.RadiantTotemNode,
+            TM_SpellRehearsalShaderStage.ResolvePreviewZoneMode(Def("TM_Heal")), "heal maps to RadiantTotemNode");
+    }
+
+    private static void CustomizableResourceBarColorsAndParity(RuntimeFixture f)
+    {
+        var prevInstance = Settings.Instance;
+        var prevCulture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        try
+        {
+            var s = new Settings();
+            Settings.Instance = s;
+
+            // 1. ClampResourceColor & Hex parsing contracts
+            Color clamped = Settings.ClampResourceColor(new Color(float.NaN, 1.5f, -0.2f, 0.3f), TMResourcePalette.DefaultMana);
+            Check.Equal(TMResourcePalette.DefaultMana.r, clamped.r, "ClampResourceColor falls back on NaN channel");
+            Check.Equal(1f, clamped.g, "ClampResourceColor clamps > 1 to 1");
+            Check.Equal(0f, clamped.b, "ClampResourceColor clamps < 0 to 0");
+            Check.Equal(1f, clamped.a, "ClampResourceColor forces alpha to 1");
+
+            Check.Equal(true, Settings.TryParseHexColor("#ff8800", out Color parsedFull), "Parses #RRGGBB lowercase");
+            Check.Equal("#FF8800", Settings.ColorToHex(parsedFull), "Round-trips #FF8800");
+            Check.Equal(true, Settings.TryParseHexColor("#0af", out Color parsedShort), "Parses #RGB shorthand");
+            Check.Equal("#00AAFF", Settings.ColorToHex(parsedShort), "Expands #0af to #00AAFF");
+            Check.Equal(false, Settings.TryParseHexColor("not-a-color", out _), "Rejects invalid hex");
+
+            // 2. Live propagation to TMResourcePalette & Window_TMGrimoire properties
+            s.resourceColorMana = new Color(0.80f, 0.20f, 0.90f, 1f);
+            s.resourceColorStamina = new Color(0.95f, 0.55f, 0.10f, 1f);
+            s.resourceColorPsionic = new Color(0.10f, 0.90f, 0.85f, 1f);
+            s.resourceColorHate = new Color(0.45f, 0.05f, 0.55f, 1f);
+            s.resourceColorBlood = new Color(0.90f, 0.10f, 0.30f, 1f);
+            s.resourceColorChi = new Color(0.20f, 0.85f, 0.40f, 1f);
+            s.resourceColorLight = new Color(1.00f, 0.80f, 0.40f, 1f);
+            s.resourceColorSpiritOfLight = new Color(0.85f, 0.95f, 0.30f, 1f);
+            s.resourceColorSpirit = new Color(0.30f, 0.60f, 0.95f, 1f);
+            s.resourceColorHerbs = new Color(0.15f, 0.55f, 0.25f, 1f);
+            s.resourceColorNecrotic = new Color(0.50f, 0.35f, 0.85f, 1f);
+
+            Check.Equal(s.resourceColorMana, TMResourcePalette.Mana, "TMResourcePalette.Mana reflects live setting");
+            Check.Equal(s.resourceColorStamina, TMResourcePalette.Stamina, "TMResourcePalette.Stamina reflects live setting");
+            Check.Equal(s.resourceColorNecrotic, TMResourcePalette.Necrotic, "TMResourcePalette.Necrotic reflects live setting");
+            Check.Equal(s.resourceColorMana, (Color)typeof(Window_TMGrimoire).GetProperty("BarMp", Flags)!.GetValue(null)!, "Grimoire BarMp reflects live Mana color");
+            Check.Equal(s.resourceColorStamina, (Color)typeof(Window_TMGrimoire).GetProperty("ResStamina", Flags)!.GetValue(null)!, "Grimoire ResStamina reflects live Stamina color");
+            Check.Equal(s.resourceColorHate, (Color)typeof(Window_TMGrimoire).GetProperty("ResHate", Flags)!.GetValue(null)!, "Grimoire ResHate reflects live Hate color");
+            Check.Equal(s.resourceColorSpirit, (Color)typeof(Window_TMGrimoire).GetProperty("ResSpirit", Flags)!.GetValue(null)!, "Grimoire ResSpirit reflects live Spirit color");
+
+            // 3. Scribe XML round-trip for all 11 colors
+            string savePath = Path.Combine(f.WorkingDirectory, "resource-bar-colors.xml");
+            try
+            {
+                Scribe.saver.InitSaving(savePath, "Settings");
+                s.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var loaded = new Settings();
+            try
+            {
+                Scribe.loader.InitLoading(savePath);
+                loaded.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+
+            Check.Equal(Settings.ColorToHex(s.resourceColorMana), Settings.ColorToHex(loaded.resourceColorMana), "Mana color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorStamina), Settings.ColorToHex(loaded.resourceColorStamina), "Stamina color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorPsionic), Settings.ColorToHex(loaded.resourceColorPsionic), "Psionic color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorHate), Settings.ColorToHex(loaded.resourceColorHate), "Hate color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorBlood), Settings.ColorToHex(loaded.resourceColorBlood), "Blood color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorChi), Settings.ColorToHex(loaded.resourceColorChi), "Chi color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorLight), Settings.ColorToHex(loaded.resourceColorLight), "Light color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorSpiritOfLight), Settings.ColorToHex(loaded.resourceColorSpiritOfLight), "SpiritOfLight color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorSpirit), Settings.ColorToHex(loaded.resourceColorSpirit), "Spirit color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorHerbs), Settings.ColorToHex(loaded.resourceColorHerbs), "Herbs color saved");
+            Check.Equal(Settings.ColorToHex(s.resourceColorNecrotic), Settings.ColorToHex(loaded.resourceColorNecrotic), "Necrotic color saved");
+
+            // 4. ResetResourceBarColors restores exact defaults
+            loaded.ResetResourceBarColors();
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultMana), Settings.ColorToHex(loaded.resourceColorMana), "Reset restores Mana");
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultStamina), Settings.ColorToHex(loaded.resourceColorStamina), "Reset restores Stamina");
+            Check.Equal(Settings.ColorToHex(TMResourcePalette.DefaultNecrotic), Settings.ColorToHex(loaded.resourceColorNecrotic), "Reset restores Necrotic");
+
+            // 5. All 9 TM_SettingsHubTips.xml files share exact key parity including resource color keys
+            string[] langs = { "English", "Russian", "Ukrainian", "Spanish", "Portuguese", "PortugueseBrazilian", "Turkish", "Japanese", "ChineseSimplified" };
+            HashSet<string>? baseline = null;
+            foreach (string lang in langs)
+            {
+                string xmlPath = Path.Combine(f.Repository, "v1.7/Languages", lang, "Keyed/TM_SettingsHubTips.xml");
+                var doc = XDocument.Load(xmlPath);
+                var keys = doc.Root!.Elements().Select(e => e.Name.LocalName).ToHashSet(StringComparer.Ordinal);
+                Check.Equal(true, keys.Contains("TM_SettingsSub_ResourceColors") && keys.Contains("TM_ResColor_Mana") && keys.Contains("TM_ResColor_Necrotic"),
+                    $"{lang} contains resource color translation keys");
+                if (baseline == null) baseline = keys;
+                else
+                {
+                    var missing = baseline.Except(keys).ToList();
+                    var extra = keys.Except(baseline).ToList();
+                    Check.Equal(0, missing.Count + extra.Count, $"{lang} TM_SettingsHubTips.xml key parity (missing: {string.Join(",", missing)}, extra: {string.Join(",", extra)})");
+                }
+            }
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentCulture = prevCulture;
+            Settings.Instance = prevInstance;
+        }
+    }
+
+    private static void ArcaneProstheticsBodyModderAndRingsOnMagicArms(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+
+        // 1. Default XML flag: TM_ArcaneAddedPartBase sets countsAsAddedPartOrImplant=true
+        string implantsXml = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Defs/HediffDefs/Hediffs_MagicalImplants.xml"));
+        var doc = XDocument.Parse(implantsXml);
+        var baseDef = doc.Root!.Elements("HediffDef").First(e => (string?)e.Attribute("Name") == "TM_ArcaneAddedPartBase");
+        Check.Equal("true", baseDef.Element("countsAsAddedPartOrImplant")?.Value?.Trim().ToLowerInvariant(),
+            "TM_ArcaneAddedPartBase defaults countsAsAddedPartOrImplant=true");
+
+        // Druid Regrowth must remain natural (no countsAsAddedPartOrImplant=true)
+        string regrowthXml = File.ReadAllText(Path.Combine(f.Repository, "v1.7/Defs/HediffDefs/HediffDefs_DruidRegrowth.xml"));
+        Check.Equal(false, regrowthXml.Contains("<countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>"),
+            "Druid regrowth remains natural (not artificial)");
+
+        // 2. Settings default + Scribe round-trip + live ApplyArtificialPartSetting contract
+        var prev = Settings.Instance;
+        var s = new Settings();
+        Settings.Instance = s;
+        try
+        {
+            Check.Equal(true, s.magicalProstheticsCountAsArtificial, "magicalProstheticsCountAsArtificial defaults to true");
+            s.magicalProstheticsCountAsArtificial = false;
+            string savePath = Path.Combine(f.WorkingDirectory, "arcane-prosthetic-settings.xml");
+            try
+            {
+                Scribe.saver.InitSaving(savePath, "Settings");
+                s.ExposeData();
+                Scribe.saver.FinalizeSaving();
+            }
+            finally { Scribe.ForceStop(); }
+
+            var loaded = new Settings();
+            try
+            {
+                Scribe.loader.InitLoading(savePath);
+                loaded.ExposeData();
+                Scribe.loader.FinalizeLoading();
+            }
+            finally { Scribe.ForceStop(); }
+            Check.Equal(false, loaded.magicalProstheticsCountAsArtificial, "magicalProstheticsCountAsArtificial round-trips false");
+
+            // Check live HediffDef mutation via ArcaneProstheticRules
+            var magicArmDef = new HediffDef
+            {
+                defName = "TM_RunicMageArmHD",
+                countsAsAddedPartOrImplant = true,
+                comps = [new TorannMagic.Implants.HediffCompProperties_ArcaneImplant()]
+            };
+            var regrowthDef = new HediffDef
+            {
+                defName = "TM_StandardRegrowth",
+                countsAsAddedPartOrImplant = false,
+                comps = []
+            };
+            var allHediffs = DefDatabase<HediffDef>.AllDefsListForReading;
+            bool addedArm = !allHediffs.Contains(magicArmDef);
+            bool addedRegrowth = !allHediffs.Contains(regrowthDef);
+            if (addedArm) allHediffs.Add(magicArmDef);
+            if (addedRegrowth) allHediffs.Add(regrowthDef);
+            try
+            {
+                TorannMagic.Implants.ArcaneProstheticRules.ApplyArtificialPartSetting(false);
+                Check.Equal(false, magicArmDef.countsAsAddedPartOrImplant, "Toggle false marks crafted arcane prosthetic as natural");
+                Check.Equal(false, regrowthDef.countsAsAddedPartOrImplant, "Druid regrowth unaffected when toggle false");
+
+                TorannMagic.Implants.ArcaneProstheticRules.ApplyArtificialPartSetting(true);
+                Check.Equal(true, magicArmDef.countsAsAddedPartOrImplant, "Toggle true marks crafted arcane prosthetic as artificial");
+                Check.Equal(false, regrowthDef.countsAsAddedPartOrImplant, "Druid regrowth remains natural when toggle true");
+            }
+            finally
+            {
+                if (addedArm) allHediffs.Remove(magicArmDef);
+                if (addedRegrowth) allHediffs.Remove(regrowthDef);
+            }
+
+            // 3. Hand artifacts / rings remain wearable on articulated Magic Arms (matching side)
+            var leftHandGroup = new BodyPartGroupDef { defName = "LeftHand" };
+            var rightHandGroup = new BodyPartGroupDef { defName = "RightHand" };
+            var leftHand = new BodyPartRecord { groups = [leftHandGroup], parts = [] };
+            var rightHand = new BodyPartRecord { groups = [rightHandGroup], parts = [] };
+            var leftShoulder = new BodyPartRecord { parts = [leftHand], groups = [] };
+            var rightShoulder = new BodyPartRecord { parts = [rightHand], groups = [] };
+            leftHand.parent = leftShoulder;
+            rightHand.parent = rightShoulder;
+
+            var (pawn, _, _) = GrimoireProgressionTests.PawnWithComps(true, false);
+            var hset = new HediffSet(pawn);
+            GrimoireProgressionTests.Set(pawn.health, "hediffSet", hset);
+
+            var ringDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            ringDef.defName = "TM_Artifact_RingOfKeenIntellect";
+            ringDef.apparel = new ApparelProperties { bodyPartGroups = [rightHandGroup] };
+
+            var leftFocusDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            leftFocusDef.defName = "TM_Artifact_Jade";
+            leftFocusDef.apparel = new ApparelProperties { bodyPartGroups = [leftHandGroup] };
+
+            // No magic arms -> false
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "No magic arm does not override HasPartsToWear");
+
+            // Left magic arm only -> LeftHand true, RightHand false
+            var leftArmHediff = new Hediff_AddedPart { pawn = pawn, def = magicArmDef, Part = leftShoulder };
+            hset.hediffs.Add(leftArmHediff);
+            Check.Equal(true, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, leftFocusDef),
+                "Left magic arm allows LeftHand artifact");
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Left magic arm alone does not allow RightHand ring");
+
+            // Both magic arms -> RightHand ring allowed!
+            var aetherArmDef = new HediffDef { defName = "TM_AetherMageArmHD" };
+            var rightArmHediff = new Hediff_AddedPart { pawn = pawn, def = aetherArmDef, Part = rightShoulder };
+            hset.hediffs.Add(rightArmHediff);
+            Check.Equal(true, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Two magic arms allow RightHand ring without removing it");
+
+            // Missing right shoulder -> rejected!
+            var missingShoulder = new Hediff_MissingPart { pawn = pawn, Part = rightShoulder };
+            hset.hediffs.Add(missingShoulder);
+            Check.Equal(false, TorannMagic.Implants.ArcaneProstheticRules.ShouldAllowHandArtifactWear(pawn, ringDef),
+                "Missing shoulder disallows ring");
+        }
+        finally
+        {
+            Settings.Instance = prev;
+        }
+    }
+
+    private static void HollowGolemDraftStateAndKureExplorerScrolls(RuntimeFixture f)
+    {
+        GrimoireProgressionTests.LoadBaseDefinitions(f);
+
+        // 1. Hollow Golem cached verb command refreshes cleanly across Undrafted -> Drafted -> Undrafted -> Non-player
+        var prevGame = Current.Game;
+        var prevLang = LanguageDatabase.activeLanguage;
+        var prevDefaultLang = LanguageDatabase.defaultLanguage;
+        try
+        {
+            var lang = (LoadedLanguage)RuntimeHelpers.GetUninitializedObject(typeof(LoadedLanguage));
+            lang.folderName = "English";
+            lang.keyedReplacements = new Dictionary<string, LoadedLanguage.KeyedReplacement>
+            {
+                ["IsNotDrafted"] = new LoadedLanguage.KeyedReplacement { key = "IsNotDrafted", value = "{0} is not drafted" },
+                ["CannotOrderNonControlled"] = new LoadedLanguage.KeyedReplacement { key = "CannotOrderNonControlled", value = "Cannot order non-controlled" },
+                ["IsIncapableOfViolence"] = new LoadedLanguage.KeyedReplacement { key = "IsIncapableOfViolence", value = "{0} is incapable of violence" },
+            };
+            GrimoireProgressionTests.Set(lang, "dataIsLoaded", true);
+            GrimoireProgressionTests.Set(lang, "workerInt", new LanguageWorker_English());
+            LanguageDatabase.activeLanguage = LanguageDatabase.defaultLanguage = lang;
+
+            var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+            game.questManager = new QuestManager();
+            var world = (RimWorld.Planet.World)RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Planet.World));
+            var playerFaction = (Faction)RuntimeHelpers.GetUninitializedObject(typeof(Faction));
+            world.factionManager = new FactionManager();
+            world.factionManager.AllFactionsListForReading.Add(playerFaction);
+            GrimoireProgressionTests.Set(world.factionManager, "ofPlayer", playerFaction);
+            GrimoireProgressionTests.Set(game, "worldInt", world);
+            Current.Game = game;
+
+            var golem = (TorannMagic.Golems.TMHollowGolem)RuntimeHelpers.GetUninitializedObject(typeof(TorannMagic.Golems.TMHollowGolem));
+            var golemDef = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            golemDef.race = new RaceProperties { intelligence = Intelligence.ToolUser };
+            golemDef.comps = [];
+            golem.def = golemDef;
+            golem.kindDef = new PawnKindDef();
+            golem.Name = new NameSingle("Hollow");
+            var drafter = (Pawn_DraftController)RuntimeHelpers.GetUninitializedObject(typeof(Pawn_DraftController));
+            GrimoireProgressionTests.Set(drafter, "pawn", golem);
+            GrimoireProgressionTests.Set(drafter, "draftedInt", false);
+            golem.drafter = drafter;
+            golem.story = new Pawn_StoryTracker(golem) { traits = new TraitSet(golem) };
+            golem.health = new Pawn_HealthTracker(golem);
+            GrimoireProgressionTests.Set(golem, "factionInt", playerFaction);
+
+            var verb = (Verb)RuntimeHelpers.GetUninitializedObject(typeof(Verb_Shoot));
+            verb.caster = golem;
+            var cmd = (Command_VerbTarget)RuntimeHelpers.GetUninitializedObject(typeof(Command_VerbTarget));
+            cmd.verb = verb;
+            golem.verbCommands = new Dictionary<Verb, Command_VerbTarget> { { verb, cmd } };
+
+            // Initially undrafted -> disabled
+            var first = golem.GetCommandVerbs(verb);
+            Check.Equal(true, ReferenceEquals(cmd, first), "Reuses cached Command_VerbTarget");
+            Check.Equal(true, first.Disabled, "Undrafted Hollow Golem verb gizmo is disabled");
+
+            // Now draft -> must become enabled immediately!
+            GrimoireProgressionTests.Set(drafter, "draftedInt", true);
+            var draftedCmd = golem.GetCommandVerbs(verb);
+            Check.Equal(false, draftedCmd.Disabled, "Drafted Hollow Golem verb gizmo refreshes to enabled");
+            Check.Equal(null, draftedCmd.disabledReason, "Drafted Hollow Golem verb gizmo clears disabledReason");
+
+            // Undraft again -> must disable again!
+            GrimoireProgressionTests.Set(drafter, "draftedInt", false);
+            var undraftedAgain = golem.GetCommandVerbs(verb);
+            Check.Equal(true, undraftedAgain.Disabled, "Undrafted again Hollow Golem verb gizmo disables");
+
+            // Non-player faction while drafted -> disabled
+            GrimoireProgressionTests.Set(drafter, "draftedInt", true);
+            GrimoireProgressionTests.Set(golem, "factionInt", (Faction?)null);
+            var nonPlayerCmd = golem.GetCommandVerbs(verb);
+            Check.Equal(true, nonPlayerCmd.Disabled, "Non-player Hollow Golem verb gizmo is disabled even when drafted");
+        }
+        finally
+        {
+            Current.Game = prevGame;
+            LanguageDatabase.activeLanguage = prevLang;
+            LanguageDatabase.defaultLanguage = prevDefaultLang;
+        }
+
+        // 2. Kure Explorer (empty classMageAbilities, learnableSpells = [SpellOf_FoldReality]) in Beta Progression
+        var explorerTrait = new TraitDef { defName = "TM_Explorer", label = "Explorer", degreeDatas = [new TraitDegreeData { degree = 4, label = "Explorer" }] };
+        var foldScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        foldScroll.defName = "SpellOf_FoldReality";
+        var fadeScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        fadeScroll.defName = "SpellOf_FadeEmotions";
+        var brandScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        brandScroll.defName = "SpellOf_BrandSiphon";
+        var unlistedScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        unlistedScroll.defName = "SpellOf_UnlistedTest";
+        var herbalSkillScroll = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+        herbalSkillScroll.defName = "SkillOf_HerbalClarity";
+
+        TMAbilityDef NewAbility(string defName, ThingDef? learnItem = null, bool shouldInitialize = false)
+        {
+            var ab = (TMAbilityDef)RuntimeHelpers.GetUninitializedObject(typeof(TMAbilityDef));
+            ab.defName = defName;
+            ab.learnItem = learnItem;
+            ab.shouldInitialize = shouldInitialize;
+            return ab;
+        }
+
+        var foldAbility = NewAbility("TM_FoldReality", foldScroll, true);
+        var fadeAbility = NewAbility("TM_FadeEmotions", fadeScroll, true);
+        var brandAbility = NewAbility("TM_SiphonBrand", brandScroll, true);
+        var explorerCls = new TorannMagic.TMDefs.TM_CustomClass
+        {
+            classTrait = explorerTrait,
+            traitDegree = 4,
+            isMage = true,
+            isFighter = true,
+            canLearnCantrips = true,
+            classMageAbilities = new List<TMAbilityDef>(),
+            classFighterAbilities = new List<TMAbilityDef>(),
+            learnableSpells = new List<ThingDef> { foldScroll, fadeScroll, brandScroll },
+            learnableSkills = new List<ThingDef> { herbalSkillScroll }
+        };
+
+        var prevCustom = TM_ClassUtility.CustomClasses;
+        try
+        {
+            TM_ClassUtility.CustomClasses = new List<TorannMagic.TMDefs.TM_CustomClass> { explorerCls };
+
+            var (pawn, magic, might) = GrimoireProgressionTests.PawnWithComps(true, true);
+            // Simulate Beta Progression enrollment with customClass == null (gene-inherited / multi-class path)
+            magic.customClass = null;
+            might.customClass = null;
+            var progComp = new TorannMagic.ClassProgression.CompClassProgression { parent = pawn };
+            pawn.AllComps.Add(progComp);
+            progComp.BeginNewProgression(TorannMagic.ClassProgression.Vocation.WarriorMage);
+            Check.Equal(true, progComp.State!.TryAddFoundation("custom.TM_Explorer", TorannMagic.ClassProgression.DisciplineDomain.WarriorMage),
+                "Adds Explorer as Beta Progression custom discipline");
+
+            var foldPower = new MagicPower(new List<AbilityUser.AbilityDef> { foldAbility }) { learned = false };
+            magic.MagicData.MagicPowersA.Add(foldPower);
+
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, foldScroll),
+                "Explorer custom discipline allows SpellOf_FoldReality scroll");
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, fadeScroll),
+                "Explorer custom discipline allows SpellOf_FadeEmotions scroll");
+            Check.Equal(true, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, brandScroll),
+                "Explorer custom discipline allows SpellOf_BrandSiphon scroll");
+            Check.Equal(false, TorannMagic.ClassProgression.CustomClassProgression.CanLearnCustomScroll(pawn, unlistedScroll),
+                "Explorer custom discipline rejects unlisted restricted scroll");
+            Check.Equal(true, ReferenceEquals(explorerCls, TorannMagic.ClassProgression.CustomClassProgression.ResolveScrollCustomClass(pawn, magic, foldScroll)),
+                "ResolveScrollCustomClass finds Explorer even when magic.customClass is null");
+            Check.Equal(true, ReferenceEquals(explorerCls, TorannMagic.ClassProgression.CustomClassProgression.ResolveSkillCustomClass(pawn, might, herbalSkillScroll)),
+                "ResolveSkillCustomClass finds Explorer even when might.customClass is null");
+            Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, foldPower, foldScroll),
+                "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn Gateway in Beta Progression");
+
+            // Ensure FadeEmotions and BrandSiphon also pass ClassSpellAccess when registered as standalone custom powers
+            var brandNames = new[] { "TM_AwarenessBrand", "TM_EmotionBrand", "TM_FitnessBrand", "TM_ProtectionBrand", "TM_SiphonBrand", "TM_VitalityBrand" };
+            var prevAbilities = DefDatabase<TMAbilityDef>.AllDefsListForReading.ToArray();
+            var prevCustomDefs = DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.ToArray();
+            var prevFade = TorannMagicDefOf.TM_FadeEmotions;
+            try
+            {
+                void RegisterStandalone(TMAbilityDef ab)
+                {
+                    // Remove any pre-existing test stub with the same defName so DefDatabase resolves unambiguously
+                    var existingAb = DefDatabase<TMAbilityDef>.GetNamedSilentFail(ab.defName);
+                    if (existingAb != null)
+                    {
+                        var keepAb = DefDatabase<TMAbilityDef>.AllDefsListForReading.Where(x => x.defName != ab.defName).ToArray();
+                        DefDatabase<TMAbilityDef>.Clear();
+                        foreach (var x in keepAb) DefDatabase<TMAbilityDef>.Add(x);
+                    }
+                    var existingCp = DefDatabase<TM_CustomPowerDef>.GetNamedSilentFail(ab.defName);
+                    if (existingCp != null)
+                    {
+                        var keepCp = DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Where(x => x.defName != ab.defName).ToArray();
+                        DefDatabase<TM_CustomPowerDef>.Clear();
+                        foreach (var x in keepCp) DefDatabase<TM_CustomPowerDef>.Add(x);
+                    }
+                    var cp = new TM_CustomPowerDef { defName = ab.defName, customPower = new TorannMagic.TMDefs.TM_CustomPower { forMage = true, abilityDefs = new List<AbilityUser.AbilityDef> { ab }, skills = new List<TorannMagic.TMDefs.TM_CustomSkill>() } };
+                    DefDatabase<TMAbilityDef>.Add(ab);
+                    DefDatabase<TM_CustomPowerDef>.Add(cp);
+                }
+
+                TorannMagicDefOf.TM_FadeEmotions = fadeAbility;
+                RegisterStandalone(fadeAbility);
+                foreach (var bn in brandNames)
+                {
+                    RegisterStandalone(bn == "TM_SiphonBrand" ? brandAbility : NewAbility(bn));
+                }
+                TM_Data.ResetDefinitionCaches();
+                var fadeOwner = TorannMagic.ClassProgression.EmpathOwners.FadeOwner(magic.MagicData);
+                var brandOwner = TorannMagic.ClassProgression.GolemancerBrands.ScrollOwner(magic.MagicData, brandScroll);
+                string diag = $"ab={DefDatabase<TMAbilityDef>.GetNamedSilentFail("TM_FadeEmotions") == fadeAbility}, " +
+                              $"cp={DefDatabase<TM_CustomPowerDef>.GetNamedSilentFail("TM_FadeEmotions")?.customPower?.abilityDefs?[0] == fadeAbility}, " +
+                              $"cpCnt={DefDatabase<TM_CustomPowerDef>.AllDefsListForReading.Count(d => d.customPower?.abilityDefs?.Contains(fadeAbility) == true)}, " +
+                              $"stCnt={magic.MagicData.MagicPowersCustomStandalone.Count}, " +
+                              $"mCnt={magic.MagicData.MagicPowersCustomStandalone.Count(p => p?.TMabilityDefs?.Count == 1 && p.TMabilityDefs[0] == fadeAbility)}";
+                Check.Equal(true, fadeOwner != null, $"FadeEmotions standalone owner resolved ({diag})");
+                Check.Equal(true, brandOwner != null, "BrandSiphon standalone owner resolved");
+                Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, fadeOwner!, fadeScroll),
+                    "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn SpellOf_FadeEmotions");
+                Check.Equal(true, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, brandOwner!, brandScroll),
+                    "ClassSpellAccess.CanLearnFromScroll allows Explorer to learn SpellOf_BrandSiphon");
+                Check.Equal(false, TorannMagic.ClassProgression.ClassSpellAccess.CanLearnFromScroll(pawn, fadeOwner!, unlistedScroll),
+                    "ClassSpellAccess.CanLearnFromScroll rejects mismatched scroll for FadeEmotions");
+            }
+            finally
+            {
+                TorannMagicDefOf.TM_FadeEmotions = prevFade;
+                DefDatabase<TMAbilityDef>.Clear();
+                foreach (var ab in prevAbilities) DefDatabase<TMAbilityDef>.Add(ab);
+                DefDatabase<TM_CustomPowerDef>.Clear();
+                foreach (var cp in prevCustomDefs) DefDatabase<TM_CustomPowerDef>.Add(cp);
+                TM_Data.ResetDefinitionCaches();
+            }
+        }
+        finally
+        {
+            TM_ClassUtility.CustomClasses = prevCustom;
         }
     }
 }

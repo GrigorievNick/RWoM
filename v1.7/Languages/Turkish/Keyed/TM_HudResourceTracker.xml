@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HudTracker_Title>İzlenen Kaynaklar</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>HUD'da izle</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>HUD'da ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>{0} adlı piyonun mana ve sınıf kaynaklarını ekranda sürüklenebilir bir HUD çubuğuna sabitle.</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>{0} adlı piyonu sürüklenebilir ekran kaynak izleyicisinden kaldır.</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>Ekranın herhangi bir yerine taşımak için sürükle. Seçenekler için sağ tıkla.</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>{0} adlı piyonu seçmek için tıkla. Kamerayı odaklamak için çift tıkla.</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>{0} kaynaklarını HUD'da izle</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>{0} adlı piyonu HUD izleyicisinden kaldır</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>HUD izleyici konumunu sıfırla</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>İzlenen tüm kolonistleri kaldır</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>Eter</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>Ortam Eterinden Ölümsüz bakımı: %{0} (Nekromansör yedeği: %{1})</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

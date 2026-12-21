@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneImplantAdaptationHD.label>arkana implant uyumu</TM_ArcaneImplantAdaptationHD.label>
+  <TM_ArcaneImplantAdaptationHD.description>Büyüyle yerleştirilmiş bir implant canlı sinirlerle kaynaşırken oluşan kalıntı ley hattı rezonansı. Cerrahi anestezinin aksine koloni üyesi tam bilinç ve savaş hazırlığı içinde kalır.</TM_ArcaneImplantAdaptationHD.description>
+  <TM_RunicMageArmHD.label>rünlü büyücü kolu</TM_RunicMageArmHD.label>
+  <TM_RunicMageArmHD.description>Büyü hareketlerini hızlandıran ve silah geri tepmesini sönümleyen Majisit kanallı eklemli kol protezi.</TM_RunicMageArmHD.description>
+  <TM_AetherMageArmHD.label>eter büyücü kolu</TM_AetherMageArmHD.label>
+  <TM_AetherMageArmHD.description>Büyü yapmayı, silah kullanımını ve savaşçı darbelerini hızlandıran mana kumaşı ve yeşimden yapılmış kol protezi.</TM_AetherMageArmHD.description>
+  <TM_SovereignMageArmHD.label>egemen arkalleum kolu</TM_SovereignMageArmHD.label>
+  <TM_SovereignMageArmHD.description>Mana akışlarıyla rezonansa giren ve yetenek bekleme sürelerini anında sıfırlama şansı veren ustalık eseri Arkalleum kol protezi.</TM_SovereignMageArmHD.description>
+  <TM_RunicStriderLegHD.label>rünlü gezgin bacağı</TM_RunicStriderLegHD.label>
+  <TM_RunicStriderLegHD.description>Adım hızını ve kaçınmayı artıran Majisit güçlendirmeli bacak protezi.</TM_RunicStriderLegHD.description>
+  <TM_AetherStriderLegHD.label>eter gezgin bacağı</TM_AetherStriderLegHD.label>
+  <TM_AetherStriderLegHD.description>Ağır zırh taşımayı kolaylaştıran mana kumaşı sönümlemeli arkana bacak protezi.</TM_AetherStriderLegHD.description>
+  <TM_SovereignStriderLegHD.label>egemen gezgin bacağı</TM_SovereignStriderLegHD.label>
+  <TM_SovereignStriderLegHD.description>Hız, kaçınma, taşıma kapasitesi ve dayanıklılık tasarrufunu artıran asılı Arkalleum bacak protezi.</TM_SovereignStriderLegHD.description>
+  <TM_ArcaneOculusHD.label>kâhin gözü</TM_ArcaneOculusHD.label>
+  <TM_ArcaneOculusHD.description>İsabeti ve büyü direncini artıran, yakındaki görünmezleri ortaya çıkaran fasetli kristal gerçek görüş gözü.</TM_ArcaneOculusHD.description>
+  <TM_SovereignOculusHD.label>egemen kâhin gözü</TM_SovereignOculusHD.label>
+  <TM_SovereignOculusHD.description>Mana akışlarını doğrudan algılayan ve geniş gerçek görüş sağlayan astral göz.</TM_SovereignOculusHD.description>
+  <TM_RunicSpineHD.label>rünlü omurga</TM_RunicSpineHD.label>
+  <TM_RunicSpineHD.description>Dayanıklılık rezervini ve fiziksel gücü artıran büyülü omurga.</TM_RunicSpineHD.description>
+  <TM_SovereignSpineHD.label>egemen ley omurgası</TM_SovereignSpineHD.label>
+  <TM_SovereignSpineHD.description>Sinir meridyenlerini dayanıklılık ve mana rezervuarına bağlayan Arkalleum omurga iskeleti.</TM_SovereignSpineHD.description>
+  <TM_RunicHeartHD.label>rünlü mana kalbi</TM_RunicHeartHD.label>
+  <TM_RunicHeartHD.description>Kalp krizi riski olmadan kan ve arka plan manası pompalayan kristal yedek kalp.</TM_RunicHeartHD.description>
+  <TM_LeylineHeartHD.label>ley hattı mana kalbi</TM_LeylineHeartHD.label>
+  <TM_LeylineHeartHD.description>Mana havuzunu ve yenilenmesini büyük ölçüde genişleten egemen Arkalleum kalbi.</TM_LeylineHeartHD.description>
+  <TM_AetherLungHD.label>eter akciğeri</TM_AetherLungHD.label>
+  <TM_AetherLungHD.description>Toksinleri filtreleyen ve dayanıklılık tüketimini azaltan mana kumaşı solunum organı.</TM_AetherLungHD.description>
+  <TM_AlchemicalLiverHD.label>simyasal karaciğer</TM_AlchemicalLiverHD.label>
+  <TM_AlchemicalLiverHD.description>Kanı toksinlerden, mana hastalığından ve kimyasal toleranstan arındıran büyülü karaciğer.</TM_AlchemicalLiverHD.description>
+  <TM_PurifierKidneyHD.label>arındırıcı böbrek</TM_PurifierKidneyHD.label>
+  <TM_PurifierKidneyHD.description>Bağışıklık kazanımını ve düşman büyülere karşı korumayı hızlandıran rünlü böbrek.</TM_PurifierKidneyHD.description>
+</LanguageData>

@@ -78,6 +78,9 @@ namespace TorannMagic.ModOptions
         public bool aetherColorblindPalette = false;
         public bool hardcoreAetherConservation = false;
         public float aetherViscosity = 1.0f;
+        public float undeadAetherCoverageShare = 0.50f;
+        public float undeadAetherDrainMultiplier = 1.0f;
+        public float treeOfKnowledgeAetherDrainMultiplier = 1.0f;
         public bool migratedAetherOverlayDefaultHotkeys = false;
         public bool showGrimoireMilestoneAlert = true;
         public bool showTacticalStatusAlerts = true;
@@ -167,9 +170,28 @@ namespace TorannMagic.ModOptions
         public Dictionary<string, float> FactionMageSettings = new Dictionary<string, float>();
         public Dictionary<string, float> FactionClassWeights = new Dictionary<string, float>();
         public Dictionary<string, string> FactionTechLevelOverrides = new Dictionary<string, string>();
+        public bool AutoAdaptFactionsToWorldTechLevel = true;
         public bool hardModeHealing = false;
+        public bool enableArcaneWeakness = true;
+        public float arcaneWeaknessDailyManaLimit = 300f;
+        public bool autocastRespectDailyManaLimit = true;
+        public float autocastDailyManaReserve = 60f;
+        public bool magicalProstheticsCountAsArtificial = true;
         //Custom Class options
         public Dictionary<string, bool> CustomClass = new Dictionary<string, bool>();
+
+        //Customizable resource bar colors (defaults match Hud.TMResourcePalette)
+        public Color resourceColorMana = new Color(0.32f, 0.46f, 0.96f, 1f);
+        public Color resourceColorStamina = new Color(0.24f, 0.72f, 0.38f, 1f);
+        public Color resourceColorPsionic = new Color(0.14f, 0.64f, 0.98f, 1f);
+        public Color resourceColorHate = new Color(0.76f, 0.16f, 0.22f, 1f);
+        public Color resourceColorBlood = new Color(0.56f, 0.08f, 0.12f, 1f);
+        public Color resourceColorChi = new Color(0.96f, 0.68f, 0.16f, 1f);
+        public Color resourceColorLight = new Color(0.98f, 0.92f, 0.68f, 1f);
+        public Color resourceColorSpiritOfLight = new Color(0.92f, 0.80f, 0.24f, 1f);
+        public Color resourceColorSpirit = new Color(0.22f, 0.78f, 0.76f, 1f);
+        public Color resourceColorHerbs = new Color(0.30f, 0.76f, 0.34f, 1f);
+        public Color resourceColorNecrotic = new Color(0.42f, 0.56f, 0.14f, 1f);
 
         public static Settings Instance;
 
@@ -198,6 +220,84 @@ namespace TorannMagic.ModOptions
 
         public static float ClampAetherViscosity(float val)
             => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0.05f ? 1.0f : val, 0.40f, 2.00f);
+
+        public static float ClampUndeadAetherCoverageShare(float val)
+            => Mathf.Clamp01(float.IsNaN(val) || float.IsInfinity(val) ? 0.50f : val);
+
+        public static float ClampUndeadAetherDrainMultiplier(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 1.0f : val, 0.10f, 5.00f);
+
+        public static float ClampTreeOfKnowledgeAetherDrainMultiplier(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 1.0f : val, 0.10f, 5.00f);
+
+        public static float ClampArcaneWeaknessDailyManaLimit(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val <= 0f ? 300f : val, 50f, 1000f);
+
+        public static float ClampAutocastDailyManaReserve(float val)
+            => Mathf.Clamp(float.IsNaN(val) || float.IsInfinity(val) || val < 0f ? 60f : val, 0f, 500f);
+
+        public static Color ClampResourceColor(Color value, Color fallback)
+        {
+            float r = (float.IsNaN(value.r) || float.IsInfinity(value.r)) ? fallback.r : Mathf.Clamp01(value.r);
+            float g = (float.IsNaN(value.g) || float.IsInfinity(value.g)) ? fallback.g : Mathf.Clamp01(value.g);
+            float b = (float.IsNaN(value.b) || float.IsInfinity(value.b)) ? fallback.b : Mathf.Clamp01(value.b);
+            return new Color(r, g, b, 1f);
+        }
+
+        public static string ColorToHex(Color c)
+        {
+            int r = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(c.r) * 255f), 0, 255);
+            int g = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(c.g) * 255f), 0, 255);
+            int b = Mathf.Clamp(Mathf.RoundToInt(Mathf.Clamp01(c.b) * 255f), 0, 255);
+            return $"#{r:X2}{g:X2}{b:X2}";
+        }
+
+        public static bool TryParseHexColor(string text, out Color color)
+        {
+            color = Color.white;
+            if (string.IsNullOrWhiteSpace(text)) return false;
+            string s = text.Trim();
+            if (s.StartsWith("#", StringComparison.Ordinal)) s = s.Substring(1);
+            if (s.Length == 3)
+            {
+                s = new string(new[] { s[0], s[0], s[1], s[1], s[2], s[2] });
+            }
+            if (s.Length != 6) return false;
+            if (!int.TryParse(s.Substring(0, 2), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out int r)
+                || !int.TryParse(s.Substring(2, 2), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out int g)
+                || !int.TryParse(s.Substring(4, 2), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out int b))
+                return false;
+            color = new Color(r / 255f, g / 255f, b / 255f, 1f);
+            return true;
+        }
+
+        public void ResetResourceBarColors()
+        {
+            resourceColorMana = Hud.TMResourcePalette.DefaultMana;
+            resourceColorStamina = Hud.TMResourcePalette.DefaultStamina;
+            resourceColorPsionic = Hud.TMResourcePalette.DefaultPsionic;
+            resourceColorHate = Hud.TMResourcePalette.DefaultHate;
+            resourceColorBlood = Hud.TMResourcePalette.DefaultBlood;
+            resourceColorChi = Hud.TMResourcePalette.DefaultChi;
+            resourceColorLight = Hud.TMResourcePalette.DefaultLight;
+            resourceColorSpiritOfLight = Hud.TMResourcePalette.DefaultSpiritOfLight;
+            resourceColorSpirit = Hud.TMResourcePalette.DefaultSpirit;
+            resourceColorHerbs = Hud.TMResourcePalette.DefaultHerbs;
+            resourceColorNecrotic = Hud.TMResourcePalette.DefaultNecrotic;
+        }
+
+        private static void ExposeResourceColor(ref Color field, string key, Color defaultColor)
+        {
+            string defaultHex = ColorToHex(defaultColor);
+            string hex = Scribe.mode == LoadSaveMode.Saving ? ColorToHex(ClampResourceColor(field, defaultColor)) : defaultHex;
+            Scribe_Values.Look(ref hex, key, defaultHex, false);
+            if (Scribe.mode == LoadSaveMode.LoadingVars || Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                field = TryParseHexColor(hex, out Color parsed)
+                    ? ClampResourceColor(parsed, defaultColor)
+                    : defaultColor;
+            }
+        }
 
         public static float EffectiveAtlasWidth(float screenWidth, float factor)
         {
@@ -262,6 +362,12 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.hardcoreAetherConservation, "hardcoreAetherConservation", false, false);
             Scribe_Values.Look<float>(ref this.aetherViscosity, "aetherViscosity", 1.0f, false);
             this.aetherViscosity = ClampAetherViscosity(this.aetherViscosity);
+            Scribe_Values.Look<float>(ref this.undeadAetherCoverageShare, "undeadAetherCoverageShare", 0.50f, false);
+            this.undeadAetherCoverageShare = ClampUndeadAetherCoverageShare(this.undeadAetherCoverageShare);
+            Scribe_Values.Look<float>(ref this.undeadAetherDrainMultiplier, "undeadAetherDrainMultiplier", 1.0f, false);
+            this.undeadAetherDrainMultiplier = ClampUndeadAetherDrainMultiplier(this.undeadAetherDrainMultiplier);
+            Scribe_Values.Look<float>(ref this.treeOfKnowledgeAetherDrainMultiplier, "treeOfKnowledgeAetherDrainMultiplier", 1.0f, false);
+            this.treeOfKnowledgeAetherDrainMultiplier = ClampTreeOfKnowledgeAetherDrainMultiplier(this.treeOfKnowledgeAetherDrainMultiplier);
             Scribe_Values.Look<bool>(ref this.migratedAetherOverlayDefaultHotkeys, "migratedAetherOverlayDefaultHotkeys", false, false);
             Scribe_Values.Look<bool>(ref this.showGrimoireMilestoneAlert, "showGrimoireMilestoneAlert", true, false);
             Scribe_Values.Look<bool>(ref this.showTacticalStatusAlerts, "showTacticalStatusAlerts", true, false);
@@ -388,7 +494,26 @@ namespace TorannMagic.ModOptions
             {
                 this.FactionTechLevelOverrides = new Dictionary<string, string>();
             }
+            Scribe_Values.Look<bool>(ref this.AutoAdaptFactionsToWorldTechLevel, "AutoAdaptFactionsToWorldTechLevel", true, false);
             Scribe_Values.Look<bool>(ref this.hardModeHealing, "hardModeHealing", false, false);
+            Scribe_Values.Look<bool>(ref this.enableArcaneWeakness, "enableArcaneWeakness", true, false);
+            Scribe_Values.Look<float>(ref this.arcaneWeaknessDailyManaLimit, "arcaneWeaknessDailyManaLimit", 300f, false);
+            this.arcaneWeaknessDailyManaLimit = ClampArcaneWeaknessDailyManaLimit(this.arcaneWeaknessDailyManaLimit);
+            Scribe_Values.Look<bool>(ref this.autocastRespectDailyManaLimit, "autocastRespectDailyManaLimit", true, false);
+            Scribe_Values.Look<float>(ref this.autocastDailyManaReserve, "autocastDailyManaReserve", 60f, false);
+            this.autocastDailyManaReserve = ClampAutocastDailyManaReserve(this.autocastDailyManaReserve);
+            Scribe_Values.Look<bool>(ref this.magicalProstheticsCountAsArtificial, "magicalProstheticsCountAsArtificial", true, false);
+            ExposeResourceColor(ref this.resourceColorMana, "resourceColorMana", Hud.TMResourcePalette.DefaultMana);
+            ExposeResourceColor(ref this.resourceColorStamina, "resourceColorStamina", Hud.TMResourcePalette.DefaultStamina);
+            ExposeResourceColor(ref this.resourceColorPsionic, "resourceColorPsionic", Hud.TMResourcePalette.DefaultPsionic);
+            ExposeResourceColor(ref this.resourceColorHate, "resourceColorHate", Hud.TMResourcePalette.DefaultHate);
+            ExposeResourceColor(ref this.resourceColorBlood, "resourceColorBlood", Hud.TMResourcePalette.DefaultBlood);
+            ExposeResourceColor(ref this.resourceColorChi, "resourceColorChi", Hud.TMResourcePalette.DefaultChi);
+            ExposeResourceColor(ref this.resourceColorLight, "resourceColorLight", Hud.TMResourcePalette.DefaultLight);
+            ExposeResourceColor(ref this.resourceColorSpiritOfLight, "resourceColorSpiritOfLight", Hud.TMResourcePalette.DefaultSpiritOfLight);
+            ExposeResourceColor(ref this.resourceColorSpirit, "resourceColorSpirit", Hud.TMResourcePalette.DefaultSpirit);
+            ExposeResourceColor(ref this.resourceColorHerbs, "resourceColorHerbs", Hud.TMResourcePalette.DefaultHerbs);
+            ExposeResourceColor(ref this.resourceColorNecrotic, "resourceColorNecrotic", Hud.TMResourcePalette.DefaultNecrotic);
         }
     }
 }

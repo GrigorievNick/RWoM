@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>охотник на ведьм</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>Давший клятву преследователь бесконтрольного колдовства. Охотник на ведьм проводит ритуал отсечения магии, может клеймить заклинателей, отрезая их от потоков маны, и защищает союзников от враждебной магии.</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>мастер муштры</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>Хранитель воинского кредо. Мастер муштры проводит ритуал дарования силы, превращает союзников в быстрый и стойкий отряд и закаляет отдельных воинов железной дисциплиной.</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>воины презираемы</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>Живущие мечом — грубияны и угроза цивилизованной жизни. Каждый обученный убийца в колонии напоминает о насилии, которое нам следовало бы оставить позади.</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>воины уважаемы</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>Дисциплинированные воины сохраняют нам жизнь. Те, кто закаляет тело и владеет оружием, заслуживают уважения.</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>воины почитаемы</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>Боевое мастерство — высшее призвание. Воинов чтят наравне со знатью, а тех, кто так и не встал на путь стали, ставят ниже.</TM_Warriors_Venerated.description>
+</LanguageData>

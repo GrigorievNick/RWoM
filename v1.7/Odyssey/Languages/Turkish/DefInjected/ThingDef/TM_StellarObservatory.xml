@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_StellarObservatory.label>büyülü gözlemevi</TM_StellarObservatory.label>
+  <TM_StellarObservatory.description>Bir büyücü, rastgele bir yörünge keşfi aramak için 60 saniyelik bir kehanet ritüeli gerçekleştirebilir. Her başarılı ritüel, kişisel mana harcamadan doğrudan bağlı mana ağından 100 mana ve 50 majoyakıt tüketir. Arama 8–10 aktif gün sürer ve gözlemevi kapalı, arızalı veya kurulumsuzken duraklar. Tüm büyülü gözlemevleri, sıradan yörünge tarayıcılarından bağımsız olarak ritüel başlangıçları arasında 18 günlük ortak bir aralık paylaşır. Uygun bir hedef yoksa, bedeli ödenmiş arama bekler ve yeniden dener. Gözlemevini taşımak aramasını korur. Araştırma yalnızca inşa için gereklidir.</TM_StellarObservatory.description>
+</LanguageData>

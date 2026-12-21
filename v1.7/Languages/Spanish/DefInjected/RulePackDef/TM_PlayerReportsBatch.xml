@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+    <li>r_roleName->cazabrujas</li>
+    <li>r_roleName->rompehechizos</li>
+    <li>r_roleName->inquisidor</li>
+    <li>r_roleName->guardián del sello</li>
+  </TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+  <TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+    <li>r_roleName->instructor</li>
+    <li>r_roleName->sargento</li>
+    <li>r_roleName->mariscal</li>
+    <li>r_roleName->maestro de armas</li>
+  </TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+</LanguageData>

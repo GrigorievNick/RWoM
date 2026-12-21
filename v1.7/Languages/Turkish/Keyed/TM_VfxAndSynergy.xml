@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Ayarlar -->
+  <TM_VfxIntensity>Büyü görsel efekti ve parıltı yoğunluğu:</TM_VfxIntensity>
+  <TM_VfxIntensityDesc>Bildirimsel büyü kompozisyonlarının, çift geçişli parıltının, hazırlık büyü çemberlerinin ve kutsal zeminlerin parlaklığını ve opaklığını kontrol eder. Varsayılan (%85), gözü yormadan net taktiksel okunabilirlik sağlar.</TM_VfxIntensityDesc>
+  <TM_ShowWarmupTelegraph>2,5B hazırlık büyü çemberlerini ve ince hedef işaretini göster</TM_ShowWarmupTelegraph>
+  <TM_ShowWarmupTelegraphDesc>Hazırlık sırasında büyücünün elleri önünde perspektifli bir rün çemberi ile hangi büyünün nereye geleceğini gösteren sade bir düşüş işareti ve minyatür büyü simgesi çizer.</TM_ShowWarmupTelegraphDesc>
+  <TM_ShowAvatarAndGroundVfx>Piyon altı kutsal zeminleri ve Avatar beden parıltısını göster</TM_ShowAvatarAndGroundVfx>
+  <TM_ShowAvatarAndGroundVfxDesc>Duvarların ve piyonların altında kutsal, armonik ve ritüel çemberlerini (sıra 2900) ve Lichler, Ruhlar ve Yükselmiş büyücüler için bedene oturan silüet ışıltısını çizer.</TM_ShowAvatarAndGroundVfxDesc>
+  <TM_ShowEnhancedGizmoFrames>Yetenek düğmelerinde kademe noktalarını, kaynak bedeli rozetini ve bekleme saniyesini göster</TM_ShowEnhancedGizmoFrames>
+  <TM_ShowEnhancedGizmoFramesDesc>Yetenek düğmelerine zarif okul/alan köşe vurguları, Kademe I-III noktaları, sağ üst kaynak bedeli rozetleri (yetersizken kırmızıya döner) ve tam sayısal bekleme süresi sayaçları ekler.</TM_ShowEnhancedGizmoFramesDesc>
+  <TM_EnableElementalReactions>Çapraz element büyü tepkimelerini etkinleştir (Erime, İletim, Tutulma, Kızıl Parçalanma, Orman Yangını)</TM_EnableElementalReactions>
+  <TM_EnableElementalReactionsDesc>7 sn içinde tamamlayıcı okullardan gelen ardışık vuruşlar, hedef başına 2 sn iç bekleme süresiyle taktiksel kombo tepkimelerini tetikler.</TM_EnableElementalReactionsDesc>
+
+  <!-- Büyü Kitabı Canlı Prova Sahnesi -->
+  <TM_VfxPreview_Title>▶ Önizleme:</TM_VfxPreview_Title>
+  <TM_VfxPreview_Tooltip>Bu yeteneğin görsel katmanlarının, hazırlık işaretinin ve kademe ölçeklemesinin canlı önizlemesi</TM_VfxPreview_Tooltip>
+  <TM_VfxPreview_Rank>Kademe:</TM_VfxPreview_Rank>
+
+  <!-- Element Görsel Yönleri -->
+  <TM_VisualAspect_Header>Element Görsel Yönü (VFX Paleti)</TM_VisualAspect_Header>
+  <TM_VisualAspect_Default>Okul Varsayılanı</TM_VisualAspect_Default>
+  <TM_AspectScroll_NotMage>{0}, bir görsel yön parşömenine uyum sağlamak için büyüye uyanmış olmalıdır.</TM_AspectScroll_NotMage>
+  <TM_AspectScroll_AlreadyKnown>{0}, {1} görsel yönünün kilidini zaten açmış.</TM_AspectScroll_AlreadyKnown>
+  <TM_AspectScroll_Learned>{0}, {1} görsel yönünün kilidini açtı! VFX paletlerini istediğin zaman Büyü Kitabında değiştirebilirsin.</TM_AspectScroll_Learned>
+
+  <!-- Element Tepkimeleri -->
+  <TM_Reaction_Melt>Termal Şok!</TM_Reaction_Melt>
+  <TM_Reaction_Conduct>İletim!</TM_Reaction_Conduct>
+  <TM_Reaction_Eclipse>Tutulma!</TM_Reaction_Eclipse>
+  <TM_Reaction_CrimsonShatter>Kızıl Parçalanma!</TM_Reaction_CrimsonShatter>
+  <TM_Reaction_Wildfire>Orman Yangını!</TM_Reaction_Wildfire>
+
+  <TM_Primer_Fire>Ateş</TM_Primer_Fire>
+  <TM_Primer_Ice>Buz</TM_Primer_Ice>
+  <TM_Primer_Lightning>Fırtına</TM_Primer_Lightning>
+  <TM_Primer_Holy>Işık</TM_Primer_Holy>
+  <TM_Primer_Shadow>Gölge</TM_Primer_Shadow>
+  <TM_Primer_Blood>Kan</TM_Primer_Blood>
+  <TM_Primer_Nature>Doğa</TM_Primer_Nature>
+  <TM_GolemGrimoire_NoMissingParts>Onarılacak eksik yapısal parça yok</TM_GolemGrimoire_NoMissingParts>
+  <TM_ShowGrimoireMilestoneAlert>"Büyü Kitabı ilerleyişi hazır" uyarısını göster (harcanmamış puanlar ve sınavlar)</TM_ShowGrimoireMilestoneAlert>
+  <TM_ShowGrimoireMilestoneAlertDesc>Kolonistlerin Büyü Kitabında 4+ harcanmamış yetenek puanı veya tamamlanmış bir aşama sınavı olduğunda sağdaki HUD'da bir uyarı gösterir. Çok sayıda yüksek seviyeli büyücüsü olan geç oyun kolonilerinde işareti kaldır.</TM_ShowGrimoireMilestoneAlertDesc>
+  <TM_ShowTacticalStatusAlerts>Golem kritik durumu, Ölümsüz mana açığı ve Geçit şarj uyarılarını göster</TM_ShowTacticalStatusAlerts>
+  <TM_ShowTacticalStatusAlertsDesc>Kritik hasarlı veya enerjisi tükenmiş Golemler, Nekromansör Ölümsüz mana açıkları ve düşük Arkana Geçidi şarjı için sağdaki HUD uyarılarını açıp kapatır.</TM_ShowTacticalStatusAlertsDesc>
+
+</LanguageData>

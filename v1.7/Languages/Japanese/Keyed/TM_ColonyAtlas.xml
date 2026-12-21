@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_Atlas_Title>コロニー・アトラス</TM_Atlas_Title>
   <TM_Atlas_StatPartLabel>コロニー・アトラス</TM_Atlas_StatPartLabel>
@@ -127,4 +127,73 @@
   <TM_Atlas_MaxScalingHint>最大Lv.{0}: ボーナス×{1}（追加レベルごとに基礎値+50%）</TM_Atlas_MaxScalingHint>
   <TM_Atlas_TotalRanks>総ノードランク</TM_Atlas_TotalRanks>
   <TM_Atlas_NotesSpent>投資した手記</TM_Atlas_NotesSpent>
+  <TM_Atlas_SubBranch_Left>左翼サブブランチ</TM_Atlas_SubBranch_Left>
+  <TM_Atlas_SubBranch_Center>中央サブブランチ</TM_Atlas_SubBranch_Center>
+  <TM_Atlas_SubBranch_Right>右翼サブブランチ</TM_Atlas_SubBranch_Right>
+  <TM_Atlas_SubBranchTag>サブブランチ</TM_Atlas_SubBranchTag>
+  <TM_TreeOfKnowledge_InspectCapActive>木立の上限: {0}/{1} 本の知識の樹が稼働中</TM_TreeOfKnowledge_InspectCapActive>
+  <TM_TreeOfKnowledge_InspectCapPaused>成長停止: 知識の樹の上限 {0} 本に到達（マップ上 {1} 本）</TM_TreeOfKnowledge_InspectCapPaused>
+  <TM_TreeOfKnowledge_InspectAetherHalted>エーテル枯渇 ({0}% &lt; 25%): マナ不足で枯死進行中（木材収穫なし） · 木立吸収 ×{2} ({1} 本)</TM_TreeOfKnowledge_InspectAetherHalted>
+  <TM_TreeOfKnowledge_InspectAetherSlowed>エーテル不足 ({0}%): 成長速度 {1}% · 木立吸収 ×{3} ({2} 本)</TM_TreeOfKnowledge_InspectAetherSlowed>
+  <TM_TreeOfKnowledge_InspectAetherHealthy>エーテル供給 ({0}%): 成長速度 {1}% · 木立吸収 ×{3} ({2} 本)</TM_TreeOfKnowledge_InspectAetherHealthy>
+  <TM_TreeOfKnowledge_MaxCapReached>マップあたりの知識の樹の上限（{0}本）に達しています</TM_TreeOfKnowledge_MaxCapReached>
+  <TM_ColonyHeart_OpenAtlasLabel>コロニーアトラスを開く</TM_ColonyHeart_OpenAtlasLabel>
+  <TM_ColonyHeart_OpenAtlasDesc>このコロニーの心臓に結ばれたコロニーアトラスを開きます。</TM_ColonyHeart_OpenAtlasDesc>
+  <TM_ColonyHeart_InspectResonance>アトラス共鳴: {0}% · 負荷: {1} · 消費軽減: -{2}%</TM_ColonyHeart_InspectResonance>
+  <TM_ColonyHeart_InspectAetherDrain>エーテル吸収: {0}/秒 · パイプ蓄量: {1}/{2}</TM_ColonyHeart_InspectAetherDrain>
+  <TM_ColonyHeart_InspectMagicyteDrain>マギサイト消費: {0} / 日</TM_ColonyHeart_InspectMagicyteDrain>
+  <TM_ColonyHeart_InspectSubCores>接続サブコア: {0}（第3環+サブブランチ: {1}）</TM_ColonyHeart_InspectSubCores>
+  <TM_ColonyHeart_OnlyOnePerMap>コロニーの心臓は1つのマップに1基しか建設できません。</TM_ColonyHeart_OnlyOnePerMap>
+  <TM_ColonySubCore_NoHeart>未接続: {0} マス以内にコロニーの心臓が必要です</TM_ColonySubCore_NoHeart>
+  <TM_ColonySubCore_InspectBound>サブブランチ供給中: {0}（共鳴 {1}%）</TM_ColonySubCore_InspectBound>
+  <TM_ColonySubCore_InspectReady>心臓と接続中（共鳴 {0}%）· 第3環+サブブランチを解放可能</TM_ColonySubCore_InspectReady>
+  <TM_ColonySubCore_NeedHeartOnMap>コロニーの心臓の近くに配置する必要があります。</TM_ColonySubCore_NeedHeartOnMap>
+  <TM_ColonySubCore_TooFarFromHeart>コロニーの心臓から {0} マス以内に配置してください。</TM_ColonySubCore_TooFarFromHeart>
+  <TM_CoreShard_DecodeFloatMenu>コアの欠片を解析 ({0}/{1})</TM_CoreShard_DecodeFloatMenu>
+  <TM_CoreShard_AllDecoded>全 {0} 個のコアの欠片を解析済みです</TM_CoreShard_AllDecoded>
+  <TM_CoreShard_NeedResearchBench>利用可能な研究卓または書写台が必要です</TM_CoreShard_NeedResearchBench>
+  <TM_CoreShard_InspectProgress>解析済みコアの欠片: {0}/{1}（心臓安定化研究を解放）</TM_CoreShard_InspectProgress>
+  <TM_CoreShard_DecodedMessage>{0} がコアの欠片 ({1}/{2}) を解析し、研究「{3}」を解放しました！</TM_CoreShard_DecodedMessage>
+  <TM_CoreShard_ResearchReqLine>解析済みコアの欠片が必要: {0} / {1}（商人のみ販売・研究卓で解析）。</TM_CoreShard_ResearchReqLine>
+  <TM_Atlas_Dormant_NeedClusterSeal>休眠中: クラスター解放に知識の印章が1つ必要</TM_Atlas_Dormant_NeedClusterSeal>
+  <TM_Atlas_Dormant_NeedBranchSeal>休眠中: {0} の第2環を解放してください（知識の印章1）</TM_Atlas_Dormant_NeedBranchSeal>
+  <TM_Atlas_Dormant_NeedSubCore>休眠中: {0} 用のアトラス・サブコアが必要です</TM_Atlas_Dormant_NeedSubCore>
+  <TM_Atlas_Dormant_NoHeart>休眠中: コロニーの心臓を建設してください</TM_Atlas_Dormant_NoHeart>
+  <TM_Atlas_Dormant_StarvedHeart>休眠中: コロニーの心臓がマナ不足です（共鳴 0%）</TM_Atlas_Dormant_StarvedHeart>
+  <TM_Atlas_Gate_NeedHeart>コロニーの心臓が必要</TM_Atlas_Gate_NeedHeart>
+  <TM_Atlas_Gate_HeartNoMana>コロニーの心臓の共鳴が 0% です</TM_Atlas_Gate_HeartNoMana>
+  <TM_Atlas_Gate_NeedClusterSeal>クラスター解放に知識の印章が1つ必要</TM_Atlas_Gate_NeedClusterSeal>
+  <TM_Atlas_Gate_NeedBranchSeal>{0} 第2環の解放に知識の印章が1つ必要</TM_Atlas_Gate_NeedBranchSeal>
+  <TM_Atlas_Gate_NeedSubCore>心臓の近くに空きアトラス・サブコアが必要 ({0})</TM_Atlas_Gate_NeedSubCore>
+  <TM_Atlas_CodicesSpent>消費エーテル聖典</TM_Atlas_CodicesSpent>
+  <TM_Atlas_NotesUsageTip>中心周囲の第1環ノードの解放に使用します。</TM_Atlas_NotesUsageTip>
+  <TM_Atlas_CodicesAvail>エーテル聖典</TM_Atlas_CodicesAvail>
+  <TM_Atlas_CodicesShort>エーテル聖典</TM_Atlas_CodicesShort>
+  <TM_Atlas_CodicesUsageTip>書写台で作成。第2〜4環ノードの解放および Lv.2 以上の強化に使用します。</TM_Atlas_CodicesUsageTip>
+  <TM_Atlas_NeedCodices>エーテル聖典が不足しています</TM_Atlas_NeedCodices>
+  <TM_Atlas_SealsAvail>知識の印章</TM_Atlas_SealsAvail>
+  <TM_Atlas_FragmentsAvail>古代公理の断片（クエスト報酬）</TM_Atlas_FragmentsAvail>
+  <TM_Atlas_SealsUsageTip>断片10個で印章1個を合成できます。第2環の封印解除やノード最大レベル上限の解放に使用します。</TM_Atlas_SealsUsageTip>
+  <TM_Atlas_HeartLabel>コロニーの心臓</TM_Atlas_HeartLabel>
+  <TM_Atlas_LoadShort>負荷</TM_Atlas_LoadShort>
+  <TM_Atlas_NoHeartBuilt>コロニーの心臓: 未建設（アトラス休眠中）</TM_Atlas_NoHeartBuilt>
+  <TM_Atlas_AetherSiphonLabel>エーテル常時吸収</TM_Atlas_AetherSiphonLabel>
+  <TM_Atlas_MagicyteDrainLabel>マギサイト維持費</TM_Atlas_MagicyteDrainLabel>
+  <TM_Atlas_HeartTooltip>コロニーの心臓を研究・建設するとアトラスの全ボーナスが稼働します。コアの欠片の研究でマナ消費を抑えられます。</TM_Atlas_HeartTooltip>
+  <TM_Atlas_SubCoresShort>サブコア</TM_Atlas_SubCoresShort>
+  <TM_Atlas_SubCoresTooltip>第3環以降の各サブブランチ（全18系統）には、心臓から8.9マス以内のサブコアが1基ずつ必要です。</TM_Atlas_SubCoresTooltip>
+  <TM_Atlas_MasteryCapLabel>強化上限</TM_Atlas_MasteryCapLabel>
+  <TM_Atlas_MasteryCapTooltip>現在のノード最大レベル。知識の印章を1つ消費して上限を+1（最大Lv.6）引き上げられます。</TM_Atlas_MasteryCapTooltip>
+  <TM_Atlas_CoreShardsLabel>コアの欠片</TM_Atlas_CoreShardsLabel>
+  <TM_Atlas_CoreShardsTooltip>希少な商人のみが販売。研究卓で解析すると心臓安定化 I/II/III（消費 -20% / -40% / -60%）が解放されます。</TM_Atlas_CoreShardsTooltip>
+  <TM_Atlas_ClickUnsealRing>クリックで知識の印章を1つ使い封印解除</TM_Atlas_ClickUnsealRing>
+  <TM_Atlas_Status_Dormant>休眠中</TM_Atlas_Status_Dormant>
+  <TM_Atlas_ClickUnsealMastery>クリックで印章を1つ使い強化上限を解放</TM_Atlas_ClickUnsealMastery>
+  <TM_Atlas_NeedMasterySeal>知識の印章1つで強化上限を引き上げ可能</TM_Atlas_NeedMasterySeal>
+  <TM_Atlas_PathPrefix>経路</TM_Atlas_PathPrefix>
+  <TM_Atlas_RingShort>第{0}環</TM_Atlas_RingShort>
+  <TM_Atlas_RingBadge_1>第I環 · 手記</TM_Atlas_RingBadge_1>
+  <TM_Atlas_RingBadge_2>第II環 · 分岐の印章</TM_Atlas_RingBadge_2>
+  <TM_Atlas_RingBadge_3>第III環 · サブコア</TM_Atlas_RingBadge_3>
+  <TM_Atlas_RingBadge_4>第IV環 · 基石ノード</TM_Atlas_RingBadge_4>
 </LanguageData>

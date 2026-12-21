@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Activar Debilidad arcana por sobreesfuerzo diario de maná</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>Cuando está activo, los magos pueden gastar maná de forma segura hasta el límite diario (24 horas rotativas) antes de acumular Debilidad arcana. Al desmarcarlo se desactiva la acumulación y se elimina la Debilidad arcana actual en magos normales.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Gasto diario seguro de maná antes de Debilidad arcana:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Cantidad de maná que un mago puede gastar en un día de juego (24 horas rotativas) sin sufrir Debilidad arcana. Por defecto: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Gasto diario de maná: {0} / {1} (umbral de debilidad arcana)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Respetar el límite diario de maná en el lanzamiento automático</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Evita que el lanzamiento automático rutinario (como Parpadeo, Magia de mentor, Reparación mágica o hechizos de entrenamiento) supere el límite diario seguro y provoque Debilidad arcana. En combate reclutado el autolanzamiento puede usar la reserva hasta el límite seguro, y el lanzamiento manual no tiene restricción.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Reserva diaria de maná seguro para combate / uso manual:</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Cantidad de maná diario seguro que el autolanzamiento fuera de combate conserva para emergencias y combate. Ponlo en 0 para permitir usar hasta el 100% del límite seguro. Por defecto: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Tope diario de autolanzamiento pacífico: {0} / {1} ({2} reservado)</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

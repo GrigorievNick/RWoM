@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ProgressionWeatherFoundationTrial>Açık Gökler ve Bereketli Yağmur büyülerinin ikisini de başarıyla yap, ardından tam hava büyücüsü kitabını oku.</TM_ProgressionWeatherFoundationTrial>
+  <TM_ProgressionWeatherMasteryTrial>Sıcak Cephe ve Soğuk Cephe büyülerinin ikisini de başarıyla yap, ardından usta kitabını oku.</TM_ProgressionWeatherMasteryTrial>
+  <TM_ProgressionWeatherUnavailable>Mevcut harita koşulları bu büyüyü engelliyor.</TM_ProgressionWeatherUnavailable>
+  <TM_ProgressionWeatherTrialProgress>Başarıyla yapılan büyüler {0}/2</TM_ProgressionWeatherTrialProgress>
+  <TM_ProgressionWeatherAttunementHint>Barışçıl alternatif: büyük bir büyü çemberinde 100 gümüş ve bir oyun saati karşılığında barometrik uyumlama alıştırması tamamla. Bu, mevcut sınavı tamamlar; kitabı veya aşamayı değil.</TM_ProgressionWeatherAttunementHint>
+  <TM_ProgressionWeatherAttunementAction>hava büyücüsü uyumlaması: 100 gümüş, 1 saat (barışçıl sınav)</TM_ProgressionWeatherAttunementAction>
+  <TM_ProgressionWeatherAttunementNeedsOffering>En az 100 gümüşlük ulaşılabilir bir yığın veya halihazırda taşınan 100 gümüş gerekir.</TM_ProgressionWeatherAttunementNeedsOffering>
+  <TM_ProgressionWeatherAscensionRequirements>Usta bir hava büyücüsü, büyük bir büyü çemberi ve bir Arkana İçgörü Taşı gerekir. Ritüel bir oyun saati sürer; tamamlandığında taşı tüketir, Egemen Gökyüzü'nün kilidini açar ve usta hava kitaplarının yazılmasına izin verir.</TM_ProgressionWeatherAscensionRequirements>
+  <TM_ProgressionWeatherAscensionAction>Hava büyücüsü olarak yüksel</TM_ProgressionWeatherAscensionAction>
+  <TM_ProgressionWeatherAscensionNeedsOffering>Bir Arkana İçgörü Taşı ulaşılabilir veya halihazırda taşınıyor olmalıdır.</TM_ProgressionWeatherAscensionNeedsOffering>
+  <TM_WeatherDismissFrontLabel>Büyülü cepheyi sonlandır</TM_WeatherDismissFrontLabel>
+  <TM_WeatherDismissFrontDesc>Etkin {0} ({1} °C) cephesini dağıt ve bu haritadaki dış sıcaklığı nötr hâle getir.</TM_WeatherDismissFrontDesc>
+  <TM_WeatherFrontDismissed>{0} büyülü cepheyi dağıttı ve nötr hava akımlarını geri getirdi.</TM_WeatherFrontDismissed>
+  <TM_WeatherFrontIntensityLabel>Cephe yoğunluğu: {0} °C</TM_WeatherFrontIntensityLabel>
+  <TM_WeatherFrontIntensityDesc>Mana bedeli veya bekleme süresi olmadan etkin {0} ({1} °C) cephesinin sıcaklık kaymasını ayarla. Daha yüksek Güç kademeleri, hafif mevsimlik kademeleri (±4 / ±8 °C) serbestçe seçilebilir bırakarak daha güçlü kademelerin kilidini açar.</TM_WeatherFrontIntensityDesc>
+  <TM_WeatherFrontTuned>{0}, {1} cephesini {2} °C olarak ayarladı.</TM_WeatherFrontTuned>
+  <TM_WeatherFrontTier_0>Hafif</TM_WeatherFrontTier_0>
+  <TM_WeatherFrontTier_1>Standart</TM_WeatherFrontTier_1>
+  <TM_WeatherFrontTier_2>Güçlendirilmiş</TM_WeatherFrontTier_2>
+  <TM_WeatherFrontTier_3>Güçlü</TM_WeatherFrontTier_3>
+  <TM_WeatherFrontTier_4>Şiddetli</TM_WeatherFrontTier_4>
+  <TM_WeatherSovereignPurged>{0}, Egemen Gökyüzü'nü çağırdı ve {1} felaketini temizledi.</TM_WeatherSovereignPurged>
+  <TM_WeatherSovereignActivated>{0}, koloni üzerinde bir Sığınak Gökyüzü kurdu.</TM_WeatherSovereignActivated>
+  <TM_WeatherClearSkies_pwr>Arka rüzgâr temizliği</TM_WeatherClearSkies_pwr>
+  <TM_WeatherClearSkies_pwr_desc>Çatısız müttefiklere arka rüzgâr hareket güçlendirmesi (+0,15 / +0,30 / +0,45 k/sn) verir; kademe 2+'da zehirli yağmur gibi zorunlu olmayan tehlikeli yağışları dağıtır.</TM_WeatherClearSkies_pwr_desc>
+  <TM_WeatherClearSkies_eff>Rüzgâr ekonomisi</TM_WeatherClearSkies_eff>
+  <TM_WeatherClearSkies_eff_desc>Kademe başına mana bedelini ve dolum süresini %10 azaltır.</TM_WeatherClearSkies_eff_desc>
+  <TM_WeatherClearSkies_ver>Barometrik sakinlik</TM_WeatherClearSkies_ver>
+  <TM_WeatherClearSkies_ver_desc>Açık gökyüzünü daha uzun korur (kademe başına +6 sa) ve yakındaki gaz ile dumanı süpürür.</TM_WeatherClearSkies_ver_desc>
+  <TM_WeatherFertileRain_pwr>Yeşil sağanak</TM_WeatherFertileRain_pwr>
+  <TM_WeatherFertileRain_pwr_desc>Açıkta kalan bitki büyüme bonusunu +%20'den +%30 / +%40 / +%50'ye çıkarır.</TM_WeatherFertileRain_pwr_desc>
+  <TM_WeatherFertileRain_eff>Sürekli bulut örtüsü</TM_WeatherFertileRain_eff>
+  <TM_WeatherFertileRain_eff_desc>Kademe başına mana bedelini ve bekleme süresini %10 azaltır ve yağmur süresini 11 sa / 14 sa / 18 sa'ye uzatır.</TM_WeatherFertileRain_eff_desc>
+  <TM_WeatherFertileRain_ver>Arındırıcı yağmur</TM_WeatherFertileRain_ver>
+  <TM_WeatherFertileRain_ver_desc>Açık hava hasat verimini artırır (+%5 / +%10 / +%15); kademe 2+'da ekin hastalığını temizler ve açık hava yangınlarını bastırır.</TM_WeatherFertileRain_ver_desc>
+  <TM_WeatherWarmFront_pwr>Termal dalga</TM_WeatherWarmFront_pwr>
+  <TM_WeatherWarmFront_pwr_desc>Cephe yoğunluğu düğmesiyle +4 / +8 °C'yi seçilebilir tutarken daha güçlü ısıtma kademelerini (+12 / +16 / +20 °C, ayrıca aşırı soğuğa karşı koyarken etkin kademe başına +2 °C) açar.</TM_WeatherWarmFront_pwr_desc>
+  <TM_WeatherWarmFront_eff>Sabit sıcak cephe</TM_WeatherWarmFront_eff>
+  <TM_WeatherWarmFront_eff_desc>Kademe başına mana bedelini ve bekleme süresini %10 azaltır ve cephe süresini kademe başına +4 sa uzatır.</TM_WeatherWarmFront_eff_desc>
+  <TM_WeatherWarmFront_ver>Güneşli fön rüzgârı</TM_WeatherWarmFront_ver>
+  <TM_WeatherWarmFront_ver_desc>Çatısız müttefikler +%5 / +%10 / +%15 çalışma hızı ve +0,10 / +0,20 / +0,30 k/sn hareket hızı kazanır.</TM_WeatherWarmFront_ver_desc>
+  <TM_WeatherCoolFront_pwr>Kutup akıntısı</TM_WeatherCoolFront_pwr>
+  <TM_WeatherCoolFront_pwr_desc>Cephe yoğunluğu düğmesiyle -4 / -8 °C'yi seçilebilir tutarken daha güçlü soğutma kademelerini (-12 / -16 / -20 °C, ayrıca aşırı sıcağa karşı koyarken etkin kademe başına -2 °C) açar.</TM_WeatherCoolFront_pwr_desc>
+  <TM_WeatherCoolFront_eff>Sabit soğuk cephe</TM_WeatherCoolFront_eff>
+  <TM_WeatherCoolFront_eff_desc>Kademe başına mana bedelini ve bekleme süresini %10 azaltır ve cephe süresini kademe başına +4 sa uzatır.</TM_WeatherCoolFront_eff_desc>
+  <TM_WeatherCoolFront_ver>Keskin karşı rüzgâr</TM_WeatherCoolFront_ver>
+  <TM_WeatherCoolFront_ver_desc>Açık havadaki düşmanları dondurucu bir karşı rüzgârla hırpalar (-0,25 / -0,50 / -0,75 k/sn hareket hızı ve -1,5 / -3,0 / -4,5 atış isabeti).</TM_WeatherCoolFront_ver_desc>
+  <TM_WeatherDisperseFallout_pwr>Derin dağılma</TM_WeatherDisperseFallout_pwr>
+  <TM_WeatherDisperseFallout_pwr_desc>Kalan durum süresini daha düşük bir alt sınırla %60 / %70 / %80 kısaltır; kademe 3, 12 sa veya daha azı kalan uygun durumları tamamen sonlandırır.</TM_WeatherDisperseFallout_pwr_desc>
+  <TM_WeatherDisperseFallout_eff>Atmosferik kanalizasyon</TM_WeatherDisperseFallout_eff>
+  <TM_WeatherDisperseFallout_eff_desc>Kademe başına mana bedelini ve dolum süresini %10 azaltır.</TM_WeatherDisperseFallout_eff_desc>
+  <TM_WeatherDisperseFallout_ver>Genişletilmiş tayf</TM_WeatherDisperseFallout_ver>
+  <TM_WeatherDisperseFallout_ver_desc>Dağıtmayı yerel soğuk dalgaları ve sıcak hava dalgalarına (kademe 1), volkanik kışlara, şimşek fırtınalarına ve duman bulutlarına (kademe 2) ve her türlü yerel doğal felakete (kademe 3) genişletir.</TM_WeatherDisperseFallout_ver_desc>
+  <TM_WeatherAurora_pwr>Eterik parlaklık</TM_WeatherAurora_pwr>
+  <TM_WeatherAurora_pwr_desc>Aurora sırasında haritadaki müttefik büyücüler +%15 / +%30 / +%45 mana yenilenmesi ve +%10 / +%20 / +%30 sınıf TP kazanımı elde eder.</TM_WeatherAurora_pwr_desc>
+  <TM_WeatherAurora_eff>Kalıcı aurora</TM_WeatherAurora_eff>
+  <TM_WeatherAurora_eff_desc>Kademe başına mana bedelini ve bekleme süresini %10 azaltır ve aurora süresini 11 sa / 14 sa / 18 sa'ye uzatır.</TM_WeatherAurora_eff_desc>
+  <TM_WeatherAurora_ver>Astral kırılma</TM_WeatherAurora_ver>
+  <TM_WeatherAurora_ver_desc>Alacakaranlıkta (kademe 1–2) veya tam gün ışığında (kademe 3) kullanıma izin verir; kademe 2+ müttefik psişik duyarlılığını artırır ve açık havadaki düşmanların nişanını kamaştırır.</TM_WeatherAurora_ver_desc>
+  <TM_WeatherSovereignSky_pwr>Sığınak kubbesi</TM_WeatherSovereignSky_pwr>
+  <TM_WeatherSovereignSky_pwr_desc>Sıcaklık dengelemesini genişletir (21 °C'ye doğru ±9 / ±12 / ±15 °C) ve ekin büyümesi ile müttefik mana yenilenmesini kademe başına +%5 artırır.</TM_WeatherSovereignSky_pwr_desc>
+  <TM_WeatherSovereignSky_eff>Sonsuz ufuk</TM_WeatherSovereignSky_eff>
+  <TM_WeatherSovereignSky_eff_desc>Kademe başına mana bedelini ve bekleme süresini %10 azaltır ve Sığınak Gökyüzü süresini kademe başına +6 sa uzatır.</TM_WeatherSovereignSky_eff_desc>
+  <TM_WeatherSovereignSky_ver>Tam arındırma</TM_WeatherSovereignSky_ver>
+  <TM_WeatherSovereignSky_ver_desc>Ekin hastalığı temizliğini ve müttefik büyücü TP kazanımını hızlandırır (kademe başına +%5); kademe 3 tek kullanımda en fazla iki etkin yerel felaketi temizler.</TM_WeatherSovereignSky_ver_desc>
+</LanguageData>

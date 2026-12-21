@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mages_Abhorrent.label>büyüden nefret eder</TM_Mages_Abhorrent.label>
+  <TM_Mages_Abhorrent.description>Büyü, aşağılanması ve varoluştan silinmesi gereken bir iğrençliktir. Büyü enerjisini yönlendirmek doğal düzene aykırıdır. Düşman bir büyücüyü öldürmek her koşulda haklıdır. Özgür bir büyücünün kolonide yaşamasına izin vermek inançlarımızla alay etmektir. Büyücüler hızla öldürülmeli ya da onlardan kurtulana kadar köleleştirilmelidir. Büyü kullanımı kesinlikle yasaktır.</TM_Mages_Abhorrent.description>
+  <TM_Mages_Abhorrent.comps.1.description>Bir büyücü öldürdüm</TM_Mages_Abhorrent.comps.1.description>
+  <TM_Mages_Abhorrent.comps.2.description>Bir büyücü öldürdük</TM_Mages_Abhorrent.comps.2.description>
+  <TM_Mages_Abhorrent.comps.4.description>büyü kullanımı</TM_Mages_Abhorrent.comps.4.description>
+  <TM_Mages_Abhorrent.comps.5.description>kolonide büyücü</TM_Mages_Abhorrent.comps.5.description>
+  <TM_Mages_Abhorrent.comps.6.description>kolonide büyücü</TM_Mages_Abhorrent.comps.6.description>
+  <TM_Mages_Disapprove.label>büyüyü onaylamaz</TM_Mages_Disapprove.label>
+  <TM_Mages_Disapprove.description>Bilinmeyen ve öngörülemez bir enerji kaynağına bağımlılıktan kaçınılmalıdır. Bilim ve teknoloji gelecektir; faydalarından herkes yararlanabilir ve herkes katkıda bulunabilir. Koloni özgür büyücü sayısını %10 veya altında ve yalnızca en güvenilir sakinlerle sınırlamalı, günlük büyü sayısı 5 ile kısıtlanmalıdır. Büyücüler hak ettikleri yeri bilmeleri için köleleştirilmelidir. Bu kurallara uymak kolonimizin gelişmesini ve herkesin daha mutlu olmasını sağlayacaktır.</TM_Mages_Disapprove.description>
+  <TM_Mages_Disapprove.comps.0.description>düzenlenmiş büyü kullanımı</TM_Mages_Disapprove.comps.0.description>
+  <TM_Mages_Disapprove.comps.1.description>denetlenen büyücü varlığı</TM_Mages_Disapprove.comps.1.description>
+  <TM_Mages_Approve.label>büyüyü onaylar</TM_Mages_Approve.label>
+  <TM_Mages_Approve.description>Büyü güçlü ve faydalı bir kaynaktır; potansiyelini reddetmek delilik olur. Büyücüler bu kaynağı kullanmamızı sağlar ve yaşam kalitemizi artırabilir. Kolonimiz için değerleri nedeniyle büyücülere soylular gibi saygıyla davranılmalıdır. Çabalarımızı odaklamalı ve bu gizemli güç hakkındaki bilgimizi genişletmeliyiz.</TM_Mages_Approve.description>
+  <TM_Mages_Approve.comps.1.description>büyü kullanımı</TM_Mages_Approve.comps.1.description>
+  <TM_Mages_Approve.comps.2.description>büyü kullanımı</TM_Mages_Approve.comps.2.description>
+  <TM_Mages_Approve.comps.3.description>kolonide büyücüler</TM_Mages_Approve.comps.3.description>
+  <TM_Mages_Approve.comps.5.description>büyü bağını kopardı</TM_Mages_Approve.comps.5.description>
+  <TM_Mages_Venerated.label>büyüyü yüceltir</TM_Mages_Venerated.label>
+  <TM_Mages_Venerated.description>Büyü harika, mistik, kudretli ve sonsuzdur. Sıradan işleri yapabilir veya düşmanlarımızı bir göz açıp kapayıncaya kadar yok edebilir. Hem yaratılışın hem de yıkımın kaynağıdır ve saygıya layıktır. Bu gücü kullanabilenler kutsanmıştır — ilahi dokunuşa sahiptir — ve diğer herkesin üstüne yükseltilmelidir. Düşman bir büyücüyü öldürmek iğrençtir ve yalnızca son çare olarak yapılmalıdır. Büyü kurtuluşumuzun yolunu açar! Kullanımı davamızı destekler ve büyü lütfunu herkese yaymaya karar vermeliyiz.</TM_Mages_Venerated.description>
+  <TM_Mages_Venerated.comps.2.description>Bir büyücü öldürdüm</TM_Mages_Venerated.comps.2.description>
+  <TM_Mages_Venerated.comps.3.description>Bir büyücü öldürdük</TM_Mages_Venerated.comps.3.description>
+  <TM_Mages_Venerated.comps.5.description>büyü kullandı</TM_Mages_Venerated.comps.5.description>
+  <TM_Mages_Venerated.comps.6.description>büyüye tanık oldu</TM_Mages_Venerated.comps.6.description>
+  <TM_Mages_Venerated.comps.7.description>kolonide büyücü</TM_Mages_Venerated.comps.7.description>
+  <TM_Mages_Venerated.comps.8.description>tutuklu büyücü</TM_Mages_Venerated.comps.8.description>
+  <TM_Mages_Venerated.comps.9.description>köle büyücü</TM_Mages_Venerated.comps.9.description>
+  <TM_Mages_Venerated.comps.11.description>büyü bağını kopardı</TM_Mages_Venerated.comps.11.description>
+  <TM_SeverenceRitual.label>büyü bağını kopar</TM_SeverenceRitual.label>
+  <TM_SeverenceRitual.description>Hiçlik arayıcısı hedefin büyüyle olan bağını koparır. İzleyiciler hiçlik arayıcısının birleştirici bir konuşma yapmasını, büyüyü büyücüden ayırmasını ve birkaç kapanış sözü söylemesini izler. Ritüel kötü yapılırsa hedef son bir intikam büyüsü yapmaya çalışabilir. Başarılı olursa hedef büyüden arındırılır.</TM_SeverenceRitual.description>
+  <TM_BestowMagicRitual.label>büyü bahşet</TM_BestowMagicRitual.label>
+  <TM_BestowMagicRitual.description>Hiçlik arayıcısı hedef ile büyü arasında bir bağ kurmaya çalışır. İzleyiciler hiçlik arayıcısının bilgelik dolu sözler söylemesini, bir büyü kıvılcımı bahşetmeye çalışmasını ve ardından birkaç kapanış sözü söylemesini izler. Bu ritüel başarısız olabilir ve yalnızca belirli bir tarihte yapılabilir.</TM_BestowMagicRitual.description>
+  <TM_BestowClassRitual.label>arkana yolu</TM_BestowClassRitual.label>
+  <TM_BestowClassRitual.description>Hiçlik arayıcısı, büyü lütfuna sahip bir piyonun büyücü olması için ritüel sırasında ona rehberlik eder. İzleyiciler büyücünün hiçlik arayıcısının rehberliğinde ilhamını gerçekleştirmeye çalışmasını izler. Tamamlandığında hedef ilham aldığı büyü sınıfını kazanır.</TM_BestowClassRitual.description>
+</LanguageData>

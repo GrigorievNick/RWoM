@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>marca anuladora</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>El cazabrujas graba a fuego un sello de separación sobre un hechicero. Durante unas 6 horas el objetivo no puede lanzar hechizos mágicos y se quema la mitad de su maná actual. Funciona tanto con el Flujo de Éter activado como desactivado.</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>salvaguarda contra la hechicería</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>El cazabrujas recita una breve letanía de protección. Él y los aliados a 7 casillas obtienen +35% de armadura de armonía (protección contra magia sagrada, de sombras y de muerte) y -40% de sensibilidad psíquica durante unas 12 horas.</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>orden de instrucción</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>El instructor grita una orden de combate. Él y los aliados a 9 casillas se mueven más rápido, apuntan y golpean antes y resisten mejor el shock por dolor durante unas 6 horas. Los guerreros recuperan al instante el 25% de su aguante.</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>disciplina de hierro</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>El instructor endurece la voluntad de un aliado. Durante un día el objetivo siente un 40% menos de dolor, es más difícil que sufra una crisis mental y trabaja un 10% más rápido.</TM_Drillmaster_Discipline.description>
+</LanguageData>

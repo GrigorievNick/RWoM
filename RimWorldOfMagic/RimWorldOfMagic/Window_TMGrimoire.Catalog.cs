@@ -516,8 +516,14 @@ namespace TorannMagic
                         stageLinks = stageSpells.Select(s => new WikiLink(s.LabelCap, targetSec, prefix + s.defName)).ToList();
                     }
 
-                    float chipsH = stageLinks.Count > 0 ? MeasureChipsHeight(stageLinks.Select(l => l.Label), w - 20f) + 24f : 24f;
-                    float stepperH = 22f + 30f + (stageBook != null ? 28f : 0f) + (offering != null ? 28f : 0f) + chipsH + 18f;
+                    string chaosStageBonus = disc.profileId == "rwom.chaos"
+                        ? ("TM_ChaosStageBonus_" + selectedClassStage).Translate().ToString()
+                        : null;
+                    float bonusH = string.IsNullOrEmpty(chaosStageBonus) ? 0f : Text.CalcHeight(chaosStageBonus, w - 20f) + 6f;
+                    float chipsH = stageLinks.Count > 0
+                        ? MeasureChipsHeight(stageLinks.Select(l => l.Label), w - 20f) + 24f
+                        : (bonusH > 0f ? 0f : 24f);
+                    float stepperH = 22f + 30f + (stageBook != null ? 28f : 0f) + (offering != null ? 28f : 0f) + bonusH + chipsH + 18f;
 
                     AddBlock(stepperH, r =>
                     {
@@ -565,6 +571,14 @@ namespace TorannMagic
                             iy += 28f;
                         }
 
+                        if (!string.IsNullOrEmpty(chaosStageBonus))
+                        {
+                            GUI.color = new Color(0.84f, 0.88f, 0.96f);
+                            Widgets.Label(new Rect(inner.x, iy, inner.width, bonusH), chaosStageBonus);
+                            GUI.color = Color.white;
+                            iy += bonusH;
+                        }
+
                         if (stageLinks.Count > 0)
                         {
                             Text.Font = GameFont.Tiny;
@@ -575,7 +589,7 @@ namespace TorannMagic
                             iy += 20f;
                             DrawLinkChips(new Rect(inner.x, iy, inner.width, chipsH), stageLinks);
                         }
-                        else
+                        else if (string.IsNullOrEmpty(chaosStageBonus))
                         {
                             Text.Font = GameFont.Tiny;
                             GUI.color = TextGray;

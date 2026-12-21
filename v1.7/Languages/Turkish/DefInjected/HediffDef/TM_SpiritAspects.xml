@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritAspect_LucidEcho.label>ruh görünümü: berrak yankı</TM_SpiritAspect_LucidEcho.label>
+  <TM_SpiritAspect_LucidEcho.description>Aşırı bozulmalardan uzak, berrak ve dengeli bir ruh. +15 azami ruh enerjisi ve +%10 öğrenme hızı sağlar.</TM_SpiritAspect_LucidEcho.description>
+  <TM_SpiritAspect_Dreamer.label>ruh görünümü: düşçü</TM_SpiritAspect_Dreamer.label>
+  <TM_SpiritAspect_Dreamer.description>Sakin düşlerde süzülen huzurlu bir ruh. Akıl sağlığını güçlendirir (-%8 sinir krizi eşiği, -%50 psi duyarlılığı) ve «Sakin dokunuş» yeteneğini açar.</TM_SpiritAspect_Dreamer.description>
+  <TM_SpiritAspect_Guardian.label>ruh görünümü: muhafız</TM_SpiritAspect_Guardian.label>
+  <TM_SpiritAspect_Guardian.description>Ataların koruyucu ruhu. Tedaviyi hızlandırıp iyileştirir (+%15 hız, +%10 sargı kalitesi), alınan hasarı %20 azaltır ve «Eter iyileşmesi» yeteneğini açar.</TM_SpiritAspect_Guardian.description>
+  <TM_SpiritAspect_WildSpirit.label>ruh görünümü: vahşi ruh</TM_SpiritAspect_WildSpirit.label>
+  <TM_SpiritAspect_WildSpirit.description>Vahşi doğayla bütünleşmiş çevik ruh. Hareket hızını (+%12), bitki işçiliğini (+%20) ve hayvan idaresini (+%25) artırır, «Hayalet kurt çağrısı» yeteneğini açar.</TM_SpiritAspect_WildSpirit.description>
+  <TM_SpiritAspect_RestlessWraith.label>ruh görünümü: huzursuz tayf</TM_SpiritAspect_RestlessWraith.label>
+  <TM_SpiritAspect_RestlessWraith.description>Savaşta veya nekromanside doğmuş intikamcı ruh. Barışçıl emek pahasına (-%10 çalışma hızı) muharebeyi güçlendirir (+%15 yakın dövüş hasarı, -%10 nişan gecikmesi) ve «Ürpertici varlık» yeteneğini açar.</TM_SpiritAspect_RestlessWraith.description>
+</LanguageData>

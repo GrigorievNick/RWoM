@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RawMagicyte.stuffProps.stuffAdjective>de magicite</RawMagicyte.stuffProps.stuffAdjective>
   <TM_ArcaneDuct.label>conduta arcana</TM_ArcaneDuct.label>
@@ -22,7 +22,7 @@
   <TM_AetherOutlet.label>saída de bomba de éter</TM_AetherOutlet.label>
   <TM_AetherOutlet.description>Poste difusor com válvula manual que liberta no ar o mana ou miasma recebido pela tubagem.</TM_AetherOutlet.description>
   <TM_AetherCrystallizer.label>cristalizador de mana e miasmas</TM_AetherCrystallizer.label>
-  <TM_AetherCrystallizer.description>Cuba criogénica ligada às tubagens que condensa automaticamente 100 unidades de mana ou miasma em cristais sólidos.</TM_AetherCrystallizer.description>
+  <TM_AetherCrystallizer.description>Cuba criogénica ligada às tubagens que condensa automaticamente 500 unidades de mana ou miasma em cristais sólidos.</TM_AetherCrystallizer.description>
   <TM_ManaCrucible.label>cadinho de mana</TM_ManaCrucible.label>
   <TM_ManaCrucible.description>Pilar acelerador compacto que consome 1 Cristal de Mana Puro por dia para dar +300% de velocidade às bancadas num raio de 6 células, emitindo Éter Selvagem. Também aceita os 4 cristais de impureza.</TM_ManaCrucible.description>
   <TM_ManaCrystal_Pure.label>cristal de mana puro</TM_ManaCrystal_Pure.label>
@@ -68,4 +68,25 @@
   <TM_Gun_AetherArcTurret.label>emissor de arco etéreo</TM_Gun_AetherArcTurret.label>
   <TM_Gun_AetherArcTurret.description>Emissor prismático de carril duplo de uma torreta de arco etéreo.</TM_Gun_AetherArcTurret.description>
   <TM_Bullet_AetherArcTurret.label>lança de arco etéreo</TM_Bullet_AetherArcTurret.label>
+  <TM_AetherConductingDoor.label>porta condutora de éter</TM_AetherConductingDoor.label>
+  <TM_AetherConductingDoor.description>Porta deslizante reforçada com grelhas de magicite e calha condutora superior. Mantém o teto e a temperatura deixando o mana fluir mesmo fechada.</TM_AetherConductingDoor.description>
+  <TM_AetherBlockingDoor.label>porta bloqueadora de éter</TM_AetherBlockingDoor.label>
+  <TM_AetherBlockingDoor.description>Porta blindada com malha de cobre de Faraday. Bloqueia 100% da passagem de mana e miasmas quando fechada (0% permeabilidade).</TM_AetherBlockingDoor.description>
+  <TM_AetherFilteringDoor.label>porta filtrante de éter</TM_AetherFilteringDoor.label>
+  <TM_AetherFilteringDoor.description>Porta de eclusa com cassetes alveolares de carvão e magicite. Deixa passar o mana puro bloqueando 100% das impurezas e miasmas.</TM_AetherFilteringDoor.description>
+  <TM_WildManaBloom.label>flor cristalina de mana selvagem</TM_WildManaBloom.label>
+  <TM_WildManaBloom.description>Um lótus cristalino natural que cresce em qualquer superfície quando a concentração local de éter excede 200%. Acumula até 300 unidades de mana, retendo impurezas na crosta externa em torno de um núcleo de éter selvagem. Quando a mana cai abaixo de 50%, dissolve-se inversamente para estabilizar o campo: liberta primeiro as impurezas nocivas externas e por último o núcleo selvagem. Pode ser colhida à mão com ~45% de perda.</TM_WildManaBloom.description>
+  <TM_AetherWeathervane.label>cata-vento de éter</TM_AetherWeathervane.label>
+  <TM_AetherWeathervane.description>Pedestal rúnico esculpido com um cristal-bússola flutuante que roda livremente com as correntes de mana. Não requer eletricidade. Muda de cor conforme as impurezas dissolvidas e indica a tendência barométrica de 12 horas da colónia.</TM_AetherWeathervane.description>
+  <TM_AetherDraftBrazier.label>braseiro direcional de éter</TM_AetherDraftBrazier.label>
+  <TM_AetherDraftBrazier.description>Braseiro de ferro forjado com cúpula defletora alimentado a magicite ou Madeira do Conhecimento sem eletricidade. Ilumina e aquece corredores, irradiando +4.0%/s de Éter puro (até 115%) e impulsionando uma corrente de 5 células pelos túneis.</TM_AetherDraftBrazier.description>
+  <TM_GeomanticLeyTap.label>poço Coração da Montanha</TM_GeomanticLeyTap.label>
+  <TM_GeomanticLeyTap.description>Poço de pedra aberto numa fissura geomântica sob teto de montanha espessa ou pisos subterrâneos. Sem eletricidade nem combustível: extrai +18%/s de Éter terrestre limpo até 135% e emite circulação radial. Espaçamento mínimo de 16 células.</TM_GeomanticLeyTap.description>
+  <TM_AetherWindmill.label>moinho carrossel de éter</TM_AetherWindmill.label>
+  <TM_AetherWindmill.description>Rotor vertical medieval com quatro velas de tecido arcano em torno de um eixo de magicite. Sem eletricidade: capta correntes de Éter para acelerar bancadas num raio de 4.9 células até +35%.</TM_AetherWindmill.description>
+  <TM_AetherBreezeNode.label>nó de brisa etérea</TM_AetherBreezeNode.label>
+  <TM_AetherBreezeNode.description>Anel rúnico invocado que sustenta um vórtice de vento etéreo. Impulsiona correntes de mana ao longo de 6 células na direção escolhida enquanto for mantido pelo mago.</TM_AetherBreezeNode.description>
+  <Projectile_AetherBreeze.label>invocar nó de brisa etérea</Projectile_AetherBreeze.label>
+  <SpellOf_AetherBreeze.label>Feitiço de Mago: Brisa Etérea</SpellOf_AetherBreeze.label>
+  <SpellOf_AetherBreeze.description>Ensina qualquer utilizador de magia a conjurar um nó sustentado de Brisa Etérea que faz circular o Éter por túneis e oficinas medievais sem eletricidade.</SpellOf_AetherBreeze.description>
 </LanguageData>

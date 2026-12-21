@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Mecha-Golem.label>meka-golem</TM_Mecha-Golem.label>
+  <TM_FleshGolem.label>Et golem</TM_FleshGolem.label>
+  <TM_FleshGolem.corePart.parts.2.parts.1.parts.0.customLabel>sol akciğer</TM_FleshGolem.corePart.parts.2.parts.1.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.2.parts.1.parts.1.customLabel>sağ akciğer</TM_FleshGolem.corePart.parts.2.parts.1.parts.1.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>sol göz</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>sağ göz</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.2.customLabel>alt sol göz</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.2.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.3.customLabel>alt sağ göz</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.3.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.4.customLabel>nazar gözü</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.4.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.6.customLabel>sol kulak</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.6.customLabel>
+  <TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.7.customLabel>sağ kulak</TM_FleshGolem.corePart.parts.3.parts.0.parts.1.parts.7.customLabel>
+  <TM_FleshGolem.corePart.parts.4.customLabel>sol omuz</TM_FleshGolem.corePart.parts.4.customLabel>
+  <TM_FleshGolem.corePart.parts.4.parts.0.customLabel>sol kol</TM_FleshGolem.corePart.parts.4.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.4.parts.0.parts.0.customLabel>sol el</TM_FleshGolem.corePart.parts.4.parts.0.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.5.customLabel>sağ omuz</TM_FleshGolem.corePart.parts.5.customLabel>
+  <TM_FleshGolem.corePart.parts.5.parts.0.customLabel>sağ kol</TM_FleshGolem.corePart.parts.5.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.5.parts.0.parts.0.customLabel>sağ el</TM_FleshGolem.corePart.parts.5.parts.0.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.0.customLabel>sol bacak</TM_FleshGolem.corePart.parts.6.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.0.parts.0.customLabel>sol uyluk kemiği</TM_FleshGolem.corePart.parts.6.parts.0.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.0.parts.1.customLabel>sol kaval kemiği</TM_FleshGolem.corePart.parts.6.parts.0.parts.1.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.0.parts.2.customLabel>sol ayak</TM_FleshGolem.corePart.parts.6.parts.0.parts.2.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.1.customLabel>sağ bacak</TM_FleshGolem.corePart.parts.6.parts.1.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.1.parts.0.customLabel>sağ uyluk kemiği</TM_FleshGolem.corePart.parts.6.parts.1.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.1.parts.1.customLabel>sağ kaval kemiği</TM_FleshGolem.corePart.parts.6.parts.1.parts.1.customLabel>
+  <TM_FleshGolem.corePart.parts.6.parts.1.parts.2.customLabel>sağ ayak</TM_FleshGolem.corePart.parts.6.parts.1.parts.2.customLabel>
+  <TM_HollowGolem.label>Oyuk golem</TM_HollowGolem.label>
+  <TM_HollowGolem.corePart.parts.2.parts.4.parts.0.customLabel>sol akciğer</TM_HollowGolem.corePart.parts.2.parts.4.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.2.parts.4.parts.1.customLabel>sağ akciğer</TM_HollowGolem.corePart.parts.2.parts.4.parts.1.customLabel>
+  <TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>sol göz</TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>sağ göz</TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>
+  <TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.2.customLabel>sol kulak</TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.2.customLabel>
+  <TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.3.customLabel>sağ kulak</TM_HollowGolem.corePart.parts.3.parts.0.parts.1.parts.3.customLabel>
+  <TM_HollowGolem.corePart.parts.4.customLabel>sol omuz</TM_HollowGolem.corePart.parts.4.customLabel>
+  <TM_HollowGolem.corePart.parts.4.parts.0.customLabel>sol kol</TM_HollowGolem.corePart.parts.4.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.4.parts.0.parts.0.customLabel>sol el</TM_HollowGolem.corePart.parts.4.parts.0.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.5.customLabel>sağ omuz</TM_HollowGolem.corePart.parts.5.customLabel>
+  <TM_HollowGolem.corePart.parts.5.parts.0.customLabel>sağ kol</TM_HollowGolem.corePart.parts.5.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.5.parts.0.parts.0.customLabel>sağ el</TM_HollowGolem.corePart.parts.5.parts.0.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.0.customLabel>sol bacak</TM_HollowGolem.corePart.parts.7.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.0.parts.0.customLabel>sol uyluk kemiği</TM_HollowGolem.corePart.parts.7.parts.0.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.0.parts.1.customLabel>sol kaval kemiği</TM_HollowGolem.corePart.parts.7.parts.0.parts.1.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.0.parts.2.customLabel>sol ayak</TM_HollowGolem.corePart.parts.7.parts.0.parts.2.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.1.customLabel>sağ bacak</TM_HollowGolem.corePart.parts.7.parts.1.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.1.parts.0.customLabel>sağ uyluk kemiği</TM_HollowGolem.corePart.parts.7.parts.1.parts.0.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.1.parts.1.customLabel>sağ kaval kemiği</TM_HollowGolem.corePart.parts.7.parts.1.parts.1.customLabel>
+  <TM_HollowGolem.corePart.parts.7.parts.1.parts.2.customLabel>sağ ayak</TM_HollowGolem.corePart.parts.7.parts.1.parts.2.customLabel>
+  <TM_StoneGolem.label>Taş golem</TM_StoneGolem.label>
+  <TM_StoneGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>sol göz</TM_StoneGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>sağ göz</TM_StoneGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>
+  <TM_StoneGolem.corePart.parts.4.customLabel>sol omuz</TM_StoneGolem.corePart.parts.4.customLabel>
+  <TM_StoneGolem.corePart.parts.4.parts.0.customLabel>sol kol</TM_StoneGolem.corePart.parts.4.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.4.parts.0.parts.0.customLabel>sol el</TM_StoneGolem.corePart.parts.4.parts.0.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.5.customLabel>sağ omuz</TM_StoneGolem.corePart.parts.5.customLabel>
+  <TM_StoneGolem.corePart.parts.5.parts.0.customLabel>sağ kol</TM_StoneGolem.corePart.parts.5.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.5.parts.0.parts.0.customLabel>sağ el</TM_StoneGolem.corePart.parts.5.parts.0.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.6.parts.0.customLabel>sol bacak</TM_StoneGolem.corePart.parts.6.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.6.parts.0.parts.0.customLabel>sol ayak</TM_StoneGolem.corePart.parts.6.parts.0.parts.0.customLabel>
+  <TM_StoneGolem.corePart.parts.6.parts.1.customLabel>sağ bacak</TM_StoneGolem.corePart.parts.6.parts.1.customLabel>
+  <TM_StoneGolem.corePart.parts.6.parts.1.parts.0.customLabel>sağ ayak</TM_StoneGolem.corePart.parts.6.parts.1.parts.0.customLabel>
+  <TM_MaharalGolem.label>Maharal Golemi</TM_MaharalGolem.label>
+  <TM_MaharalGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>sol göz</TM_MaharalGolem.corePart.parts.3.parts.0.parts.1.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>sağ göz</TM_MaharalGolem.corePart.parts.3.parts.0.parts.1.parts.1.customLabel>
+  <TM_MaharalGolem.corePart.parts.4.customLabel>sol omuz</TM_MaharalGolem.corePart.parts.4.customLabel>
+  <TM_MaharalGolem.corePart.parts.4.parts.0.customLabel>sol kol</TM_MaharalGolem.corePart.parts.4.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.4.parts.0.parts.0.customLabel>sol el</TM_MaharalGolem.corePart.parts.4.parts.0.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.5.customLabel>sağ omuz</TM_MaharalGolem.corePart.parts.5.customLabel>
+  <TM_MaharalGolem.corePart.parts.5.parts.0.customLabel>sağ kol</TM_MaharalGolem.corePart.parts.5.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.5.parts.0.parts.0.customLabel>sağ el</TM_MaharalGolem.corePart.parts.5.parts.0.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.6.parts.0.customLabel>sol bacak</TM_MaharalGolem.corePart.parts.6.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.6.parts.0.parts.0.customLabel>sol ayak</TM_MaharalGolem.corePart.parts.6.parts.0.parts.0.customLabel>
+  <TM_MaharalGolem.corePart.parts.6.parts.1.customLabel>sağ bacak</TM_MaharalGolem.corePart.parts.6.parts.1.customLabel>
+  <TM_MaharalGolem.corePart.parts.6.parts.1.parts.0.customLabel>sağ ayak</TM_MaharalGolem.corePart.parts.6.parts.1.parts.0.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Chest.parts.Flesh_Ribcage.parts.left_lung.customLabel>sol akciğer</TM_FleshGolem.corePart.parts.Flesh_Chest.parts.Flesh_Ribcage.parts.left_lung.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Chest.parts.Flesh_Ribcage.parts.right_lung.customLabel>sağ akciğer</TM_FleshGolem.corePart.parts.Flesh_Chest.parts.Flesh_Ribcage.parts.right_lung.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.left_eye.customLabel>sol göz</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.left_eye.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.right_eye.customLabel>sağ göz</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.right_eye.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.lower_left_eye.customLabel>alt sol göz</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.lower_left_eye.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.lower_right_eye.customLabel>alt sağ göz</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.lower_right_eye.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.evil_eye.customLabel>nazar gözü</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.evil_eye.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.left_ear.customLabel>sol kulak</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.left_ear.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.right_ear.customLabel>sağ kulak</TM_FleshGolem.corePart.parts.Flesh_Neck.parts.Flesh_Head.parts.Flesh_Face.parts.right_ear.customLabel>
+  <TM_FleshGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_FleshGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_FleshGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_FleshGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_FleshGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_FleshGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_FleshGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_FleshGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_FleshGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_FleshGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_FleshGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_FleshGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.customLabel>sol bacak</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_femur.customLabel>sol uyluk kemiği</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_femur.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_tibia.customLabel>sol kaval kemiği</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_tibia.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.customLabel>sağ bacak</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_femur.customLabel>sağ uyluk kemiği</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_femur.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_tibia.customLabel>sağ kaval kemiği</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_tibia.customLabel>
+  <TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_FleshGolem.corePart.parts.Flesh_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Chest.parts.Golem_Ribcage.parts.left_lung.customLabel>sol akciğer</TM_HollowGolem.corePart.parts.Golem_Chest.parts.Golem_Ribcage.parts.left_lung.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Chest.parts.Golem_Ribcage.parts.right_lung.customLabel>sağ akciğer</TM_HollowGolem.corePart.parts.Golem_Chest.parts.Golem_Ribcage.parts.right_lung.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>sol göz</TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>sağ göz</TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_ear.customLabel>sol kulak</TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_ear.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_ear.customLabel>sağ kulak</TM_HollowGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_ear.customLabel>
+  <TM_HollowGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_HollowGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_HollowGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_HollowGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_HollowGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_HollowGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_HollowGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_HollowGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_HollowGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_HollowGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_HollowGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_HollowGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>sol bacak</TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_femur.customLabel>sol uyluk kemiği</TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_femur.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_tibia.customLabel>sol kaval kemiği</TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_tibia.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_HollowGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>sağ bacak</TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_femur.customLabel>sağ uyluk kemiği</TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_femur.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_tibia.customLabel>sağ kaval kemiği</TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_tibia.customLabel>
+  <TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_HollowGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>sol göz</TM_StoneGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>sağ göz</TM_StoneGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>
+  <TM_StoneGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_StoneGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_StoneGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_StoneGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_StoneGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_StoneGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_StoneGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_StoneGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_StoneGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_StoneGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_StoneGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_StoneGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>sol bacak</TM_StoneGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_StoneGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>sağ bacak</TM_StoneGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_StoneGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_StoneGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>sol göz</TM_MaharalGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.left_eye.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>sağ göz</TM_MaharalGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.Golem_Face.parts.right_eye.customLabel>
+  <TM_MaharalGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_MaharalGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_MaharalGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_MaharalGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_MaharalGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_MaharalGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_MaharalGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_MaharalGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_MaharalGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_MaharalGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_MaharalGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_MaharalGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>sol bacak</TM_MaharalGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_MaharalGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>sağ bacak</TM_MaharalGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_MaharalGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_MaharalGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_StrawGolem.label>Saman golem</TM_StrawGolem.label>
+  <TM_StrawGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_StrawGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_StrawGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_StrawGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_StrawGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>sol bacak</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_StrawGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>sağ bacak</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_StrawGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+  <TM_WoodGolem.label>Ahşap golem</TM_WoodGolem.label>
+  <TM_SilkGolem.label>İpek golem</TM_SilkGolem.label>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>sol göz</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>sağ göz</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_eye.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>sol kulak</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.left_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>sağ kulak</TM_SilkGolem.corePart.parts.Golem_Neck.parts.Golem_Head.parts.right_ear.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.customLabel>sol omuz</TM_SilkGolem.corePart.parts.left_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>sol kol</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>sol el</TM_SilkGolem.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.customLabel>sağ omuz</TM_SilkGolem.corePart.parts.right_shoulder.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>sağ kol</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.customLabel>
+  <TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>sağ el</TM_SilkGolem.corePart.parts.right_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>sol bacak</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>sol ayak</TM_SilkGolem.corePart.parts.Golem_Waist.parts.left_leg.parts.left_foot.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>sağ bacak</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.customLabel>
+  <TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>sağ ayak</TM_SilkGolem.corePart.parts.Golem_Waist.parts.right_leg.parts.right_foot.customLabel>
+</LanguageData>

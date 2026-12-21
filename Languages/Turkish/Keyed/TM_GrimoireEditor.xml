@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EditorTitle>Büyü Kitabı (Grimoire) düzenleyici</TM_EditorTitle>
+  <TM_EditorOpen>Büyü Kitabı düzenleyiciyi aç</TM_EditorOpen>
+  <TM_EditorOpenTip>Bu piyonun RWoM sınıfını ve ilerlemesini düzenleyin. Düzenleyici başlığında adı yazılı piyona bağlı kalır.</TM_EditorOpenTip>
+  <TM_EditorDev>GELİŞTİRİCİ: Büyü Kitabı düzenleyici</TM_EditorDev>
+  <TM_EditorNoClass>Sınıf yok</TM_EditorNoClass>
+  <TM_EditorClassTab>Sınıf ve ilerleme</TM_EditorClassTab>
+  <TM_EditorProgressTab>Seviyeler ve puanlar</TM_EditorProgressTab>
+  <TM_EditorSkillsTab>Büyüler ve teknikler</TM_EditorSkillsTab>
+  <TM_EditorMagicLevel>Büyü seviyesi</TM_EditorMagicLevel>
+  <TM_EditorMightLevel>Kudret seviyesi</TM_EditorMightLevel>
+  <TM_EditorLearnedCount>Öğrenilen yetenekler: {0}</TM_EditorLearnedCount>
+  <TM_EditorCountTip>Pasifler dahil olmak üzere ayrı ayrı öğrenilmiş büyü ve teknik ailelerini sayar. Daha yüksek kademeler ve yinelenen girişler fazladan yetenek olarak sayılmaz.</TM_EditorCountTip>
+  <TM_EditorClassTip>Mevcut RWoM sınıfı, temel meslek ve ilerleme kademesi. Büyücü, Savaşçı ve Savaşçı-Büyücü temel dallardır; uzmanlık veya ücretsiz seviye vermezler.</TM_EditorClassTip>
+  <TM_EditorBeta>Beta sınıf ilerlemesi</TM_EditorBeta>
+  <TM_EditorModeTip>Bir sonraki sınıf ataması için ilerleme sistemini seçin. Beta, RWoM ayarlarında etkinleştirilmiş olmalıdır. Yalnızca bu onay kutusunu değiştirmek piyonu etkilemez.</TM_EditorModeTip>
+  <TM_EditorSearchClassTip>Sınıfları ada veya dahili tanımlayıcıya göre filtreleyin. Bir giriş seçin, ardından sınıf değişikliğini uygulayın.</TM_EditorSearchClassTip>
+  <TM_EditorSearchSkillTip>Büyüleri ve teknikleri ada göre arayın. Yetenek açıklamasını okumak için kartın üzerine gelin.</TM_EditorSearchSkillTip>
+  <TM_EditorClassResetHint>Sınıf değiştirmek yetenek yatırımlarını sıfırlar. Uygulamadan önce sıfırlama kurallarını inceleyin.</TM_EditorClassResetHint>
+  <TM_EditorClassResetTip>Klasik sınıf değişiklikleri tecrübeyi, seviyeleri ve yükseltmeleri sıfırlar. Beta değişiklikleri tecrübeyi ve seviyeleri yalnızca paylaşılan büyü/kudret dallarında korur, yükseltmeleri sıfırlar ve serbest puanları yeniden hesaplar. Yeni bir dal sıfırdan başlar. Bağımsız olarak öğrenilmiş parşömen büyüleri korunur. Ruh dönüşümleri ve gen kaynaklı sınıflar kendilerine özgü desteklenen eylemler gerektirir. Sınıf değiştirmek tüm düzenleyici bölümlerindeki uygulanmamış taslakları siler.</TM_EditorClassResetTip>
+  <TM_EditorApplyClass>Sınıf değişikliğini uygula</TM_EditorApplyClass>
+  <TM_EditorXP>Toplam tecrübe</TM_EditorXP>
+  <TM_EditorPoints>Harcanmamış puanlar</TM_EditorPoints>
+  <TM_EditorLevelTip>Seviyeyi bu sınıfın desteklediği sınır içinde ayarlayın. Gerektiğinde toplam tecrübe seçilen seviyenin aralığına göre ayarlanır. Serbest puanlar ayrı olarak düzenlenir.</TM_EditorLevelTip>
+  <TM_EditorXPTip>Toplam biriken tecrübe. Uygulandığında, bir sonraki oyun tikinin seçilen seviyeyi geri almaması için seçilen seviyenin aralığıyla sınırlandırılır. Öğrenme eşyası veya kaynak tüketilmez.</TM_EditorXPTip>
+  <TM_EditorPointsTip>Harcanmamış yükseltme puanları. Bu değeri değiştirmek herhangi bir yetenek yükseltmesi satın almaz veya kaldırmaz.</TM_EditorPointsTip>
+  <TM_EditorApply>Değişiklikleri uygula</TM_EditorApply>
+  <TM_EditorDiscard>Vazgeç ve yeniden yükle</TM_EditorDiscard>
+  <TM_EditorApplied>Değişiklikler uygulandı.</TM_EditorApplied>
+  <TM_EditorDraftHint>Düzenlemeler uygulanana kadar taslakta kalır. Kapatmak uygulanmamış değişiklikleri siler.</TM_EditorDraftHint>
+  <TM_EditorDiscardSwitch>Başka bir piyonun büyü kitabı düzenleyicisi açık. Uygulanmamış değişikliklerinden vazgeçilip seçilen piyon açılsın mı?</TM_EditorDiscardSwitch>
+  <TM_EditorUnavailable>Bu piyon şu anda düzenlenemiyor. Önce devam eden herhangi bir dönüşümü veya ele geçirmeyi bitirin.</TM_EditorUnavailable>
+  <TM_EditorStale>Bu taslak açıkken piyonun ilerlemesi değişti. Uygulamadan önce mevcut değerlerini yeniden yükleyin.</TM_EditorStale>
+  <TM_EditorRange>Bir değer desteklenen aralığın dışında. Seviyeler ve puanlar negatif olamaz.</TM_EditorRange>
+  <TM_EditorMissingBranch>Bu ilerleme dalını düzenlemeden önce eşleşen bir büyü veya kudret sınıfı atayın.</TM_EditorMissingBranch>
+  <TM_EditorBetaDisabled>Bir beta sınıfı atamadan önce RWoM ayarlarında beta ilerlemesini etkinleştirin.</TM_EditorBetaDisabled>
+  <TM_EditorUnsupportedClass>Bu sınıf veya dönüşüm için desteklenen bir düzenleyici ataması yok.</TM_EditorUnsupportedClass>
+  <TM_EditorSkillLearned>Öğrenildi</TM_EditorSkillLearned>
+  <TM_EditorSkillLearnedTip>Uyguladığınızda bu yeteneği verin veya unutturun. Unutturmak kademesini ve yükseltmelerini sıfırlar.</TM_EditorSkillLearnedTip>
+  <TM_EditorAdvanced>Gelişmiş düzenleme</TM_EditorAdvanced>
+  <TM_EditorAdvancedTip>Sınıf öğrenme aşaması gereksinimlerini atlayın. Eşleşen bir büyü veya kudret dalı yine de gereklidir. Bu seçenek geliştirici modunu etkinleştirmez.</TM_EditorAdvancedTip>
+  <TM_EditorSkillTier>Yetenek kademesi</TM_EditorSkillTier>
+  <TM_EditorSkillTierTip>Bu yetenek ailesi içindeki yetenek çeşidini seçin. Sıfır ilk kademedir; mevcut bekleme süresi korunur.</TM_EditorSkillTierTip>
+  <TM_EditorSkillPower>Güç</TM_EditorSkillPower>
+  <TM_EditorSkillEfficiency>Verimlilik</TM_EditorSkillEfficiency>
+  <TM_EditorSkillVersatility>Çok yönlülük</TM_EditorSkillVersatility>
+  <TM_EditorSkillRankTip>Yükseltme kademesini yeteneğin desteklediği aralık içinde ayarlayın. Sıfır maksimum değeri bu yükseltmenin kullanılamadığı anlamına gelir. Düzenleyici değişiklikleri yetenek puanı harcamaz veya iade etmez.</TM_EditorSkillRankTip>
+  <TM_EditorSkillAutocast>Otomatik kullanım tercihi</TM_EditorSkillAutocast>
+  <TM_EditorSkillAutocastTip>Bu yetenek için otomatik kullanım tercihini kaydedin. Yalnızca otomatik kullanım desteği olan yetenekler bunu kullanabilir.</TM_EditorSkillAutocastTip>
+  <TM_EditorSkillApplyTip>Bu yeteneğin bekleyen düzenlemelerini piyona, büyü kitabına ve yetenek düğmelerine uygulayın.</TM_EditorSkillApplyTip>
+  <TM_EditorSkillBack>Yeteneklere dön</TM_EditorSkillBack>
+  <TM_EditorSkillBackTip>Listeye dönün ve bu yetenekteki uygulanmamış değişiklikleri silin.</TM_EditorSkillBackTip>
+  <TM_EditorSkillLocked>Bu yetenek mevcut sınıf ilerlemesi tarafından kilitlenmiş.</TM_EditorSkillLocked>
+  <TM_EditorGlobalTab>Genel yükseltmeler</TM_EditorGlobalTab>
+  <TM_EditorGlobalApplyTip>Bekleyen tüm genel yükseltmeleri uygulayın. Yetenek puanları harcanmaz veya iade edilmez. Mevcut mana ve dayanıklılık yenilenmez.</TM_EditorGlobalApplyTip>
+  <TM_EditorGlobalDiscardTip>Bekleyen genel yükseltmeleri silin ve piyonun mevcut değerlerini yeniden yükleyin.</TM_EditorGlobalDiscardTip>
+  <TM_EditorResourceTab>Kaynaklar</TM_EditorResourceTab>
+  <TM_EditorMana>Mana</TM_EditorMana>
+  <TM_EditorStamina>Dayanıklılık</TM_EditorStamina>
+  <TM_EditorFill>Doldur</TM_EditorFill>
+  <TM_EditorResourceTip>Mevcut kaynak miktarını büyü kitabıyla aynı birimlerde düzenleyin (100 = bir temel havuz). Doldur mevcut normal maksimumu hazırlar; onaylamak için Uygula'ya basın. Değiştirilmezse mevcut aşırı yüklenmiş mana korunur. Bu işlem maksimumu veya yenilenmeyi değiştirmez.</TM_EditorResourceTip>
+  <TM_EditorResourceDiscardTip>Bekleyen kaynak düzenlemelerini silin ve piyonun mevcut miktarlarını okuyun.</TM_EditorResourceDiscardTip>
+  <TM_EditorMissingResources>Bu piyonun henüz bir mana veya dayanıklılık ihtiyacı yok. Önce bir sınıf atayın ve RWoM'un kaynaklarını başlatmasına izin verin.</TM_EditorMissingResources>
+  <TM_EditorResetCooldowns>Uygulandığında RWoM yetenek bekleme sürelerini sıfırla</TM_EditorResetCooldowns>
+  <TM_EditorResetCooldownsTip>Mevcut ve kaydedilmiş RWoM büyü ve kudret bekleme sürelerini temizleyin. Öğrenilmiş yetenekler ve yükseltmeleri değişmeden kalır. Yalnızca Uygula'ya bastığınızda yürürlüğe girer.</TM_EditorResetCooldownsTip>
+  <TM_EditorStageSeparateAction>Bu aşama özel bir ilerleme veya dönüşüm eylemi gerektirir.</TM_EditorStageSeparateAction>
+  <TM_EditorTrialRequired>Önce bu aşamanın sınavını tamamlayın veya atlamak için açıkça gelişmiş düzenlemeyi kullanın.</TM_EditorTrialRequired>
+  <TM_EditorStages>Sınıf aşamaları</TM_EditorStages>
+  <TM_EditorStagesTip>Beta disiplinlerini, mevcut aşamalarını ve kayıtlı sınavlarını inceleyin.</TM_EditorStagesTip>
+  <TM_EditorNoDiscipline>Hiçbir beta disiplini seçilmedi. Önce bir sınıf seçin.</TM_EditorNoDiscipline>
+  <TM_EditorAdvanceStage>Bir aşama ilerlet</TM_EditorAdvanceStage>
+  <TM_EditorStageAdvanceTip>Bu büyü disiplinini Usta Adayı veya Usta aşamasına ilerletin ve bir kitap, TP veya puan harcamadan aşama yeteneklerini verin. Normal düzenleme sınavı gerektirir; gelişmiş düzenleme sınavı da tamamlandı olarak işaretler. Bu eylem onaylandıktan hemen sonra uygulanır.</TM_EditorStageAdvanceTip>
+  <TM_EditorStageFoundation>Temel</TM_EditorStageFoundation>
+  <TM_EditorStageAdept>Usta Adayı</TM_EditorStageAdept>
+  <TM_EditorStageMaster>Usta</TM_EditorStageMaster>
+  <TM_EditorStageAscended>Yükselmiş</TM_EditorStageAscended>
+  <TM_EditorAscend>Yükseliş bahşet</TM_EditorAscend>
+  <TM_EditorAscendTip>Bir ritüel adağı tüketmeden bu disiplinin yükselmiş aşamasını ve nihai yeteneğini verin. Gelişmiş mod yükseliş sınavını da kaydeder. Yalnızca tek bir uygun büyü disiplini yükselebilir. Bu işlem yeteneği verir; kullanmaz veya piyonu lich'e dönüştürmez. Onaylandıktan sonra uygulanır.</TM_EditorAscendTip>
+  <TM_EditorMartialChoose>İlerleme seç</TM_EditorMartialChoose>
+  <TM_EditorMartialTip>Sınıfın normal verme mantığı üzerinden bir sonraki savaşçı aşamasını ve uzmanlığını seçin. Gelişmiş mod sınavı tamamlayabilir. Yükseliş için hâlâ 30. seviye gereklidir; gerekirse seviyeyi ayrı düzenleyin. TP ve yetenek puanları korunur. Onaylandıktan sonra uygulanır.</TM_EditorMartialTip>
+  <TM_EditorMartialLevelRequired>Bu ilerleme için Savaşçı seviyesi 30 gereklidir. İsterseniz Seviyeler ve puanlar bölümünden değiştirin.</TM_EditorMartialLevelRequired>
+  <TM_EditorMartialChoiceRefused>Sınıf bu seçimi reddetti. Gerekli yeteneği eksik olabilir veya seçim korunan ilerlemeyle çakışıyor olabilir. Düzenleyici sınavı tamamlamadı.</TM_EditorMartialChoiceRefused>
+  <TM_EditorLastCircle>Son Çember</TM_EditorLastCircle>
+  <TM_EditorCoverAlly>Müttefiki koru</TM_EditorCoverAlly>
+  <TM_EditorSchoolTip>Süper askerin silah okulunu seçin. Bu işlem seviyeyi, tecrübeyi veya ilerleme aşamasını değiştirmeden uzmanlığını verir. Okul bu disiplin için bir kez seçilir.</TM_EditorSchoolTip>
+  <TM_EditorSkillUnlearned>Öğrenilmedi</TM_EditorSkillUnlearned>
+  <TM_EditorRecallForgetTip>Bu büyüyü unutmak mevcut zaman işaretini de iptal eder ve kaydedilmiş hedefini, sağlığını ve ihtiyaç anlık görüntüsünü siler. Piyonunuzun mevcut sağlığı ve ihtiyaçları değiştirilmez.</TM_EditorRecallForgetTip>
+  <TM_EditorSkillFailed>Yetenek güncellenemedi. Düzenleyici önceki yetenek verilerini ve yetenek komutlarını geri yükledi; taslağınız açık kalıyor.</TM_EditorSkillFailed>
+  <TM_EditorStageFailed>Aşama yetenekleri verilemedi. Önceki aşama, sınavlar ve yetenek verileri geri yüklendi. Tekrar deneyebilirsiniz.</TM_EditorStageFailed>
+  <TM_EditorProgressApplyTip>Bu bölümdeki seviyeleri, tecrübeyi ve kullanılabilir puanları uygulayın. Diğer sekmelerdeki bekleyen düzenlemeler korunur.</TM_EditorProgressApplyTip>
+  <TM_EditorProgressDiscardTip>Bu bölümdeki bekleyen seviyeleri, tecrübeyi ve puanları silin ve piyonun mevcut değerlerini yeniden yükleyin. Diğer sekmelerdeki bekleyen düzenlemeler korunur.</TM_EditorProgressDiscardTip>
+  <TM_EditorCloseTip>Düzenleyiciyi kapatın ve tüm uygulanmamış değişiklikleri silin. Daha önce uygulanmış değişiklikler piyonda kalır.</TM_EditorCloseTip>
+  <TM_EditorLineage>Soy</TM_EditorLineage>
+  <TM_EditorLineageMagic>Büyü kuşağı</TM_EditorLineageMagic>
+  <TM_EditorLineageMight>Dövüş kuşağı</TM_EditorLineageMight>
+  <TM_EditorLineageBack>Seviyelere dön</TM_EditorLineageBack>
+  <TM_EditorLineageHint>Her kuşağı ayrı ayrı girin. Miras alınan soyu temizlemek için 0 kullanın, ardından Uygula'ya tıklayın.</TM_EditorLineageHint>
+  <TM_EditorLineageClear>Temizle</TM_EditorLineageClear>
+  <TM_EditorLineageInvalid>Negatif olmayan bir tam sayı girin.</TM_EditorLineageInvalid>
+  <TM_EditorLineageNone>Miras alınan soy yok.</TM_EditorLineageNone>
+  <TM_EditorLineageActivePreview>Kuşak {0}. Yetenek hasarı +{1}. Kaynak yenilenmesi +{2}.</TM_EditorLineageActivePreview>
+  <TM_EditorLineageDormantPreview>Kuşak {0} (uykuda). Aktifken yetenek hasarı +{1} ve kaynak yenilenmesi +{2}.</TM_EditorLineageDormantPreview>
+</LanguageData>

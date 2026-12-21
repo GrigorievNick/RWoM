@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ChooseUnifiedWanderer>Gezgini seç</TM_ChooseUnifiedWanderer>
+  <TM_ConfirmUnifiedWanderer>Savaşçı-büyücü olup hem temel büyüleri hem de saha becerilerini eğitmek istiyor musun? Bu, sınıf seçimini kullanır. Kitap gerekmez.</TM_ConfirmUnifiedWanderer>
+  <TM_WandererSurvey>Bir yön noktası keşfet</TM_WandererSurvey>
+  <TM_WandererSurveyInfo>12 kare uzaktaki bir yön noktasını keşfet, ardından herhangi bir tam sınıf kitabını çalış. Ustalık için 24 kare yolculuk yap ve bir usta kitabı çalış. Her keşif, yolunun kullandığı her kaynağın %10'unu harcar. Her kitap altı beceri sunar. İkisini seç.</TM_WandererSurveyInfo>
+  <TM_WandererLessons>Bir beceri seç ({0} kaldı)</TM_WandererLessons>
+  <TM_BestowRecipientUnavailable>{0} bu yeteneğe zaten sahip veya bir sınıf seçmiş.</TM_BestowRecipientUnavailable>
+</LanguageData>

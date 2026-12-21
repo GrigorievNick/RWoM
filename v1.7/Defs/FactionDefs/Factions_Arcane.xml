@@ -1,8 +1,15 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
   <FactionDef>
 		<defName>Seers</defName>
+		<requiredMemes>
+		  <li MayRequire="Ludeon.RimWorld.Ideology">TM_Transcendent</li>
+		</requiredMemes>
+		<disallowedPrecepts>
+		  <li MayRequire="Ludeon.RimWorld.Ideology">TM_Mages_Abhorrent</li>
+		  <li MayRequire="Ludeon.RimWorld.Ideology">TM_Mages_Disapprove</li>
+		</disallowedPrecepts>
 		<label>arcane fold</label>
     <description>Little is known about this secretive faction.  They possess some technology, but do not seem to dependent on it. They work simple tools and defend themselves with firearms.\n\nThey participate in the the practical matters of trade, trust, and survival, but their primary interest is unclear.\n\nAccording to traveler tales and information gathered from other factions, they have knowledge, and use, of mysterious powers and artifacts.</description>
     <pawnSingular>seer</pawnSingular>

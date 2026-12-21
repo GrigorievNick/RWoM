@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_WoodGolem_RepairBlock.label>Bileşen onarımı</TM_WoodGolem_RepairBlock.label>
+  <TM_WoodGolem_RepairBlock.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_WoodGolem_RepairBlock.description>
+  <TM_WoodGolem_RepairBlock.jobString>golem parçası üretiliyor</TM_WoodGolem_RepairBlock.jobString>
+  <TM_WoodGolem_EnergyMax.label>Enerji hücresi</TM_WoodGolem_EnergyMax.label>
+  <TM_WoodGolem_EnergyMax.description>Azami enerji rezervini 100 birim artıran bir enerji hücresi oluşturur.</TM_WoodGolem_EnergyMax.description>
+  <TM_WoodGolem_EnergyMax.jobString>enerji hücresi üretiliyor</TM_WoodGolem_EnergyMax.jobString>
+  <TM_WoodGolem_EnergyConverter.label>Enerji dönüştürücü</TM_WoodGolem_EnergyConverter.label>
+  <TM_WoodGolem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %5 artırır.</TM_WoodGolem_EnergyConverter.description>
+  <TM_WoodGolem_EnergyConverter.jobString>enerji dönüştürücü monte ediliyor</TM_WoodGolem_EnergyConverter.jobString>
+  <TM_WoodGolem_EnergyRegen.label>Enerji jeneratörü</TM_WoodGolem_EnergyRegen.label>
+  <TM_WoodGolem_EnergyRegen.description>Golemin enerji yenilenme hızını saatte %15 artırır.</TM_WoodGolem_EnergyRegen.description>
+  <TM_WoodGolem_EnergyRegen.jobString>enerji jeneratörü monte ediliyor</TM_WoodGolem_EnergyRegen.jobString>
+  <TM_WoodGolem_Armor.label>Güçlendirme</TM_WoodGolem_Armor.label>
+  <TM_WoodGolem_Armor.description>Her yükseltme golem korumasını artırır:
+Ezici:	+[9,17,23]%
+Kesici:	+[8,15,21]%
+Termal:	+[4,7,10]%</TM_WoodGolem_Armor.description>
+  <TM_WoodGolem_Armor.jobString>golem parçası üretiliyor</TM_WoodGolem_Armor.jobString>
+  <TM_WoodGolem_LifeStage.label>İskelet seviyesi</TM_WoodGolem_LifeStage.label>
+  <TM_WoodGolem_LifeStage.description>Her seviyede [1,2,3] golem iskeletini iyileştirir ve geliştirir:
+Hız:	+[20/30/40]%
+Sağlık:	+[20/40/60]%</TM_WoodGolem_LifeStage.description>
+  <TM_WoodGolem_LifeStage.jobString>golem iskeleti iyileştiriliyor</TM_WoodGolem_LifeStage.jobString>
+  <TM_WoodGolem_Skills.label>Yetenekler</TM_WoodGolem_Skills.label>
+  <TM_WoodGolem_Skills.description>Ahşap golem, aşçılık, inşaat ve hayvanlarla ilgilenme yeteneklerini 2 seviye artırır.</TM_WoodGolem_Skills.description>
+  <TM_WoodGolem_Skills.jobString>golem yükseltmesi üretiliyor</TM_WoodGolem_Skills.jobString>
+</LanguageData>

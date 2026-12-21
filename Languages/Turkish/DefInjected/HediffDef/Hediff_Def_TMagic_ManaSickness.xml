@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaSickness.label>mana hastalığı</TM_ManaSickness.label>
+  <TM_ManaSickness.description>Mana hastalığı, büyücülerin manası 0 olduğunda ve mana yenilenmesi negatif olduğunda onları etkiler. Tersine çevrilmezse mana hastalığı sonunda büyücüyü öldürür. Oyuncular, büyü sekmesindeki mana yenilenme değerinin üzerine gelerek mana yenilenmesini etkileyen etkenleri gösteren ipucunu görüntüleyebilirler.</TM_ManaSickness.description>
+  <TM_ManaSickness.stages.0.label>zayıflamış</TM_ManaSickness.stages.0.label>
+  <TM_ManaSickness.stages.1.label>hasta</TM_ManaSickness.stages.1.label>
+  <TM_ManaSickness.stages.2.label>klinik ölüm</TM_ManaSickness.stages.2.label>
+  <TM_ArcaneSickness.label>arkana hastalığı</TM_ArcaneSickness.label>
+  <TM_ArcaneSickness.description>Yozlaşmış büyünün yol açtığı bir hastalık.</TM_ArcaneSickness.description>
+  <TM_ArcaneSickness.stages.0.label>hafif</TM_ArcaneSickness.stages.0.label>
+  <TM_ArcaneSickness.stages.1.label>hafif</TM_ArcaneSickness.stages.1.label>
+  <TM_ArcaneSickness.stages.2.label>orta</TM_ArcaneSickness.stages.2.label>
+  <TM_ArcaneSickness.stages.3.label>ağır</TM_ArcaneSickness.stages.3.label>
+  <TM_ArcaneSickness.stages.4.label>aşırı</TM_ArcaneSickness.stages.4.label>
+  <TM_ArcaneSickness.stages.5.label>aşırı</TM_ArcaneSickness.stages.5.label>
+</LanguageData>

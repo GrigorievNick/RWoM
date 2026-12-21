@@ -17,6 +17,29 @@ namespace TorannMagic
         private float arcaneDmg = 1f;
         private float lightPotency = .5f;
 
+        // Light Burst manifests flashes directly at the target AoE (no projectile launched from caster),
+        // so worn shield belts should not block targeting or trigger false "Cannot reach" rejections.
+        public override bool CanHitTargetFrom(IntVec3 root, LocalTargetInfo targ)
+        {
+            if (CasterPawn?.Spawned != true || CasterPawn.Map.Disposed || !targ.IsValid) return false;
+            targ = Compatibility.TrueLevelsCompat.ResolveLocationThroughOpenAir(CasterPawn.Map, targ);
+            Compatibility.AbilityTargeting.EnsureVerbTracker(this, CasterPawn);
+            if (targ.Thing != null && targ.Thing == this.caster)
+            {
+                return this.verbProps?.targetParams?.canTargetSelf ?? true;
+            }
+            if (targ.CenterVector3.InBoundsWithNullCheck(CasterPawn.Map) && !targ.Cell.Fogged(CasterPawn.Map))
+            {
+                bool requiresLos = Compatibility.AbilityTargeting.RequiresLineOfSight(this);
+                if (Compatibility.TrueLevelsCompat.CanReachRange(
+                    CasterPawn.Map, root, targ.Cell, Compatibility.AbilityTargeting.EffectiveRange(this), requiresLos))
+                {
+                    return !requiresLos || this.TryFindShootLineFromTo(root, targ, out _);
+                }
+            }
+            return false;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();

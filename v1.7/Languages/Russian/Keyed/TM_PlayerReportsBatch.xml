@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Очищает Мана-недуг ({0} тяжести/день)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Снимает Магическое истощение (-{0} тяжести/день сверх естественного восстановления)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Специализация оружия активна: {0}, ранг {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Специализация оружия не действует: {0} не распознано как оружие для «{1}»</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Специализация оружия не действует: «{0}» требует стрелковое оружие</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} должен занимать роль: {1}.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>Цель должна быть союзником.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>Отсечён!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>Клеймо отсечения можно наложить только на заклинателя.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Заклеймён охотником на ведьм — отсечён от потоков маны!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Накопленный свет: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Сила световых заклинаний: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Сила = 2 × свет / 100 (минимум x0.50): 25 света = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Расход света за применение:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Заряжается на солнце и при ярком свете; слабее под крышей и ночью.</TM_LightBar_TipCharge>
+</LanguageData>

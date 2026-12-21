@@ -6,8 +6,9 @@
 	<hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.55, 0.05, 1)</defaultLabelColor>
     <label>arcane weakness</label>
-	<description>Arcane Weakness is a byproduct of casting magical abilities. Minor abilities with a mana cost less than 25 will not incur Arcane Weakness. The amount of Arcane Weakness that will affect a mage is relative to the mana cost of the ability.</description>
+	<description>Arcane Weakness is a byproduct of sustained magical overexertion. Mages can safely expend up to 300 mana per in-game day (configurable in Mod Settings) without strain; spending mana beyond this rolling daily budget progressively accumulates Arcane Weakness.</description>
 <!--     <lethalSeverity>40</lethalSeverity> -->
+	<maxSeverity>45.0</maxSeverity>
 	<tendable>false</tendable>
 	<makesSickThought>true</makesSickThought>
 	<isBad>true</isBad>
@@ -136,15 +137,43 @@
 	  <li>
         <label>near death</label>
         <minSeverity>39</minSeverity>
-		<lifeThreatening>true</lifeThreatening>
+		<vomitMtbDays>0.4</vomitMtbDays>
+		<painOffset>0.55</painOffset>
+		<hungerRateFactor>2.2</hungerRateFactor>
+		<restFallFactor>2.2</restFallFactor>
+		<lifeThreatening>false</lifeThreatening>
         <capMods>
           <li>
+            <capacity>Moving</capacity>
+            <setMax>0.05</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.05</setMax>
+          </li>
+          <li>
             <capacity>Consciousness</capacity>
-            <setMax>0.1</setMax>
+            <setMax>0.05</setMax>
+          </li>
+		  <li>
+            <capacity>Sight</capacity>
+            <offset>-0.6</offset>
+          </li>
+		  <li>
+            <capacity>Talking</capacity>
+            <offset>-0.5</offset>
+          </li>
+		  <li>
+            <capacity>Eating</capacity>
+            <offset>-0.3</offset>
+          </li>
+		  <li>
+            <capacity>BloodFiltration</capacity>
+            <offset>-0.35</offset>
           </li>
 		  <li>
             <capacity>BloodPumping</capacity>
-            <setMax>0.0</setMax>
+            <setMax>0.25</setMax>
           </li>
         </capMods>
       </li>

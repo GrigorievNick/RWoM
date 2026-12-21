@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<TM_PlantCultivation.label>yetiştiricilik</TM_PlantCultivation.label>
+	<TM_PlantCultivation.description>Büyüyle ilgili özelliklere sahip bitkileri nasıl yetiştireceğinizi ve kaynaklarını gizemli sanatları desteklemek veya beslemek için nasıl kullanacağınızı anlamak üzere botaniğe araştırma yatırımı yapın.</TM_PlantCultivation.description>
+	<TM_ArcaneConstruction.label>arkana tesisleri</TM_ArcaneConstruction.label>
+	<TM_ArcaneConstruction.description>Benzersiz büyülü eşyalar ve etkiler yaratmayı sağlayan çeşitli tesis ve çalışma tezgâhlarının araştırmasını açar.</TM_ArcaneConstruction.description>
+	<TM_ArcaneFundamentals.label>arkana temelleri</TM_ArcaneFundamentals.label>
+	<TM_ArcaneFundamentals.description>Gizemli gücün fiziksel dünyaya ve diğer büyücülere nasıl bağlandığına dair temel araştırma.</TM_ArcaneFundamentals.description>
+	<TM_MagicCircle.label>Büyü Çemberi</TM_MagicCircle.label>
+	<TM_MagicCircle.description>Büyü kullanıcılarının enerjilerini birleştirerek inanılmaz etkiler yaratmasını sağlayan ley hatlarının geometrisi ve simetrisi üzerine ileri araştırma.</TM_MagicCircle.description>
+	<TM_Portals.label>portallar</TM_Portals.label>
+	<TM_Portals.description>Koloniler arasında anında seyahat sağlayan güçlü bir eser olan portalın inşasını mümkün kılar.\n\nEtkinleştirmek için Geçitler konusunda eğitimli bir Arkana Büyücüsü gerekir.</TM_Portals.description>
+	<TM_ManaStorage.label>mana depolama</TM_ManaStorage.label>
+	<TM_ManaStorage.description>Mana depolama yöntemlerini geliştirir.</TM_ManaStorage.description>
+	<TM_ArcaneForging.label>Arkana Ocağı</TM_ArcaneForging.label>
+	<TM_ArcaneForging.description>Çeşitli eşya ve ekipman üretmek için arkana gücünü kullanma yöntemlerini geliştirin. Bu araştırmanın tamamlanması ayrıca büyülü gücü artıran benzersiz bir malzeme olan Manadoku'nun nasıl yapılacağını da ortaya çıkarır.</TM_ArcaneForging.description>
+	<TM_ForgeReplication.label>Ocak Kopyalama</TM_ForgeReplication.label>
+	<TM_ForgeReplication.description>Arkana Ocağı'nı, üretilebilir herhangi bir eşyanın tasarımını çıkarıp doğrudan ocakta çoğaltmasını sağlayan bir teknikle geliştirir.</TM_ForgeReplication.description>
+	<TM_ArcaneCrafting.label>arkana zanaatı</TM_ArcaneCrafting.label>
+	<TM_ArcaneCrafting.description>Gizemli ile fiziksel arasındaki bağı anlamanın ilk adımı. Güçlü sezgi taşlarının ve büyülü ekipmanların yapımını mümkün kılar.</TM_ArcaneCrafting.description>
+	<TM_ArcaneApparel.label>büyülü ekipman</TM_ArcaneApparel.label>
+	<TM_ArcaneApparel.description>Daha güçlü büyülü özelliklere sahip ekipmanları yeniden üretmeyi öğrenmek için arkana zanaatı ve efsun bilgisini uygular.</TM_ArcaneApparel.description>
+	<TM_ArcaneArtifacts.label>arkana eserleri</TM_ArcaneArtifacts.label>
+	<TM_ArcaneArtifacts.description>Efsunlar, kadim tasarımlar, rünler ve söylentiler hakkındaki bilgileri birleştiren kapsamlı araştırmalarla arkana eserlerinin yeniden yaratılmasını sağlar.</TM_ArcaneArtifacts.description>
+	<TM_MagicyteRefining.label>Majisit işleme</TM_MagicyteRefining.label>
+	<TM_MagicyteRefining.description>Büyülü eşyalar yaratmak için majisiti kullanma yollarını belirleyen deneysel araştırma. Laboratuvarda mana iksiri üretme tarifini açar.</TM_MagicyteRefining.description>
+	<TM_MagicScribing.label>büyülü yazım</TM_MagicScribing.label>
+	<TM_MagicScribing.description>Mürekkebi toz majisitle karıştırma ve büyü anlayışının gücünü içerebilen parşömenler ile kitaplar üretebilen özel tasarımlı bir pres aracılığıyla uygulama bilgisini geliştirin.</TM_MagicScribing.description>
+	<TM_AdvancedScribing.label>gelişmiş büyülü yazım</TM_AdvancedScribing.label>
+	<TM_AdvancedScribing.description>Daha güçlü kitaplar ve parşömenler yazmak için daha yüksek kaliteli malzemelerin kullanılmasını sağlar.</TM_AdvancedScribing.description>
+	<TM_MasterScribing.label>usta büyülü yazım</TM_MasterScribing.label>
+	<TM_MasterScribing.description>Usta parşömenlerin yazılmasını sağlar.</TM_MasterScribing.description>
+	<TM_Enchanting.label>efsunlama</TM_Enchanting.label>
+	<TM_Enchanting.description>Mücevher kesme tezgâhının inşasını ve I. seviye efsun taşlarının üretimini sağlar.</TM_Enchanting.description>
+	<TM_AdvancedEnchanting.label>Gelişmiş efsunlama</TM_AdvancedEnchanting.label>
+	<TM_AdvancedEnchanting.description>II. seviye efsun taşlarının üretimini sağlar.</TM_AdvancedEnchanting.description>
+	<TM_ExpertEnchanting.label>uzman efsunlama</TM_ExpertEnchanting.label>
+	<TM_ExpertEnchanting.description>III. seviye efsun taşlarının üretimini sağlar.</TM_ExpertEnchanting.description>
+	<TM_GolemCraftRD.label>golem teorisi</TM_GolemCraftRD.label>
+	<TM_GolemCraftRD.description>Golem yapımı, pasif geliştirmelerden ayrılan ve büyülü efsunları aktif amaçlarla yönlendirme teorilerini araştıran bir efsun dalıdır. Temel saman, ahşap ve ipek golemler araştırma gerektirmez ve üretim alanında, terzi tezgâhında, demirci ocağında veya arkana ocağında yapılır. Bu araştırma, taş kesme tezgâhında taş ve maharal golemlerinin (maharal ayrıca üretim alanında da) yapımını ve temel golemler için ek geliştirmeleri açar.</TM_GolemCraftRD.description>
+	<TM_HollowGolemRD.label>boş golem</TM_HollowGolemRD.label>
+	<TM_HollowGolemRD.description>Ham enerjinin nasıl canlandırılacağını araştıran büyülü bir golem yapım yaklaşımıdır. Bu tür bir golem üretmek için bir arkana ocağı gerekir.</TM_HollowGolemRD.description>
+	<TM_HollowGolemEquipmentRD.label>boş ekipman</TM_HollowGolemEquipmentRD.label>
+	<TM_HollowGolemEquipmentRD.description>Daha fazla geliştirme veya yetenek için boş bir goleme takılabilecek silah ve zırhları araştırır.</TM_HollowGolemEquipmentRD.description>
+	<TM_HollowGolemArtifactsRD.label>boş eserler</TM_HollowGolemArtifactsRD.label>
+	<TM_HollowGolemArtifactsRD.description>Arkana eserlerinin golem davranışıyla birleşimi üzerine yapılan araştırmalar, boş golemin eserleri kendi büyülü enerjisiyle beslemesini sağlar.</TM_HollowGolemArtifactsRD.description>
+	<TM_MechaGolemRD.label>mekanik golem</TM_MechaGolemRD.label>
+	<TM_MechaGolemRD.description>Robotik bir golem yaratmak için elektrik ve makine mühendisliğini golem zanaatıyla birleştirir. Meka golem bileşenlerini üretmek için bir makine tezgâhı gerekmesi beklenir.</TM_MechaGolemRD.description>
+	<TM_MechaGolemEquipmentRD.label>mekanik eklentiler</TM_MechaGolemEquipmentRD.label>
+	<TM_MechaGolemEquipmentRD.description>Meka golemi daha da geliştirmek için eklenti ve zırh üretme yöntemlerini araştırır.</TM_MechaGolemEquipmentRD.description>
+	<TM_FleshGolemRD.label>et golem</TM_FleshGolemRD.label>
+	<TM_FleshGolemRD.description>Ölü organizmaların et ve kemiklerinin iki ayaklı, canlandırılmış bir yapıya nasıl dönüştürüleceğini araştıran biyolojik bir golem yaklaşımıdır. Bir et golem yapmak için basit bir kasap masası yeterli olmalıdır.</TM_FleshGolemRD.description>
+	<TM_FleshGolemEquipmentRD.label>et eklentileri</TM_FleshGolemEquipmentRD.label>
+	<TM_FleshGolemEquipmentRD.description>Daha fazla geliştirme veya yetenek için bir et goleme takılabilecek silah ve zırhları araştırır.</TM_FleshGolemEquipmentRD.description>
+</LanguageData>

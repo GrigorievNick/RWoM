@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <MagicArtifact_RerollSpiritBond.label>Ruh Bağlama Parşömeni</MagicArtifact_RerollSpiritBond.label>
+  <MagicArtifact_RerollSpiritBond.description>Bu parşömen bir şamanın ruh hayvanını değiştirmek için kullanılabilir. Yeni bağ, bağlanmak üzere rastgele yeni bir ruh türü seçer.</MagicArtifact_RerollSpiritBond.description>
+  <MagicArtifact_RerollSpiritBond.comps.2.useLabel>Kullan</MagicArtifact_RerollSpiritBond.comps.2.useLabel>
+  <TM_Artifact_ClassExtraction.li.useLabel>Çıkarma parçasını kullan</TM_Artifact_ClassExtraction.li.useLabel>
+  <TM_Artifact_ClassExtraction.label>Ruh Çıkarma Parçası</TM_Artifact_ClassExtraction.label>
+  <TM_Artifact_ClassExtraction.description>Bu gizemli parça bir piyonun dövüş veya arkana yeteneklerini çıkarıp bir öze dönüştürebilir. Kullanıldığında parça yok olur.
+
+* Not: Bu eşya piyonun sınıfını ve ona bağlı tüm yetenek ile becerileri tamamen kaldırır. Piyon, ruh çıkarıldıktan sonra başka bir sınıf öğrenebilir.</TM_Artifact_ClassExtraction.description>
+  <TM_MagicArtifact_MightEssence.label>Kudret Özü</TM_MagicArtifact_MightEssence.label>
+  <TM_MagicArtifact_MightEssence.description>Ham dövüş ustalığının özü. Özü özümsemek Kudret deneyimi kazandırır.</TM_MagicArtifact_MightEssence.description>
+  <TM_MagicArtifact_MightEssence.comps.0.useLabel>Kudret özünü kullan</TM_MagicArtifact_MightEssence.comps.0.useLabel>
+  <TM_MagicArtifact_MagicEssence.label>Büyü Özü</TM_MagicArtifact_MagicEssence.label>
+  <TM_MagicArtifact_MagicEssence.description>Ham büyü ustalığının özü. Özü özümsemek arkana deneyimi kazandırır.</TM_MagicArtifact_MagicEssence.description>
+  <TM_MagicArtifact_MagicEssence.comps.0.useLabel>Büyü özünü kullan</TM_MagicArtifact_MagicEssence.comps.0.useLabel>
+</LanguageData>

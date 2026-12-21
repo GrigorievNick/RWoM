@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Undead.label>ölümsüz</TM_Undead.label>
+  <TM_Undead.description>Karanlık büyüyle hareket ettirilen canlanmış ölü.</TM_Undead.description>
+  <TM_Undead.tools.0.label>sol avuç</TM_Undead.tools.0.label>
+  <TM_Undead.tools.1.label>sağ avuç</TM_Undead.tools.1.label>
+  <TM_Undead.tools.2.label>baş</TM_Undead.tools.2.label>
+  <TM_Undead_Leather.label>ölümsüz derisi</TM_Undead_Leather.label>
+  <TM_Undead_Leather.description>ölümsüz derisi</TM_Undead_Leather.description>
+  <TM_Undead_Leather.stuffProps.stuffAdjective>ölümsüz derisinden</TM_Undead_Leather.stuffProps.stuffAdjective>
+  <TM_Undead_Meat.label>ölümsüz eti</TM_Undead_Meat.label>
+  <TM_Undead_Meat.description>ölümsüz eti</TM_Undead_Meat.description>
+  <TM_Undead_Corpse.label>ölümsüz cesedi</TM_Undead_Corpse.label>
+  <TM_Undead_Corpse.description>ölümsüz cesedi</TM_Undead_Corpse.description>
+</LanguageData>

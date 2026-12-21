@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ShowWorkshopUpdateNotifications>Steam Atölye mod güncelleme bildirimlerini göster (Ana Menü ve sessiz oyun içi uyarı)</TM_ShowWorkshopUpdateNotifications>
+  <TM_ShowWorkshopUpdateNotificationsDesc>Arka planda A RimWorld of Magic, RWoM Core, RWoM Integrations ve Kure's Class Expansion güncellemeleri için Steam Atölyesini ve RWoM sürüm bildirimini kontrol eder. Daha yeni bir derleme bulunduğunda Ana Menüde bir bildirim penceresi ve sessiz bir oyun içi bilgi uyarısı gösterir.</TM_ShowWorkshopUpdateNotificationsDesc>
+
+  <TM_WorkshopUpdate_CheckingShort>Kontrol ediliyor...</TM_WorkshopUpdate_CheckingShort>
+  <TM_WorkshopUpdate_CheckBtn>Güncellemeleri Kontrol Et</TM_WorkshopUpdate_CheckBtn>
+  <TM_WorkshopUpdate_ChangelogBtn>Yenilikler</TM_WorkshopUpdate_ChangelogBtn>
+  <TM_WorkshopUpdate_BannerTooltipHeader>Yüklü RWoM Ekosistem Modülleri:</TM_WorkshopUpdate_BannerTooltipHeader>
+  <TM_WorkshopUpdate_NotActive>etkin değil</TM_WorkshopUpdate_NotActive>
+  <TM_WorkshopUpdate_UpdateTo>Güncelle: {0}</TM_WorkshopUpdate_UpdateTo>
+  <TM_WorkshopUpdate_UpToDate>Güncel</TM_WorkshopUpdate_UpToDate>
+  <TM_WorkshopUpdate_UpdatedOn>Güncellendi: {0}</TM_WorkshopUpdate_UpdatedOn>
+  <TM_WorkshopUpdate_BadgeAvailable>Güncelleme Mevcut!</TM_WorkshopUpdate_BadgeAvailable>
+  <TM_WorkshopUpdate_BadgeUpToDate>Güncel</TM_WorkshopUpdate_BadgeUpToDate>
+
+  <TM_WorkshopUpdate_WindowTitleAvailable>A RimWorld of Magic — Steam Atölye Güncellemesi Mevcut</TM_WorkshopUpdate_WindowTitleAvailable>
+  <TM_WorkshopUpdate_WindowTitleStatus>A RimWorld of Magic — Yüklü Sürümler ve Yenilikler</TM_WorkshopUpdate_WindowTitleStatus>
+  <TM_WorkshopUpdate_WindowSubtitleAvailable>Bir veya daha fazla etkin RWoM modülünün Steam Atölyesinde daha yeni bir derlemesi var. Steam güncellemeyi henüz indirmediyse Steam / RimWorld'ü yeniden başlat.</TM_WorkshopUpdate_WindowSubtitleAvailable>
+  <TM_WorkshopUpdate_WindowSubtitleUpToDate>Tüm etkin RWoM ekosistem modülleri bilinen en son Atölye derlemesiyle eşleşiyor.</TM_WorkshopUpdate_WindowSubtitleUpToDate>
+  <TM_WorkshopUpdate_OpenWorkshopBtn>Steam Atölyesi</TM_WorkshopUpdate_OpenWorkshopBtn>
+  <TM_WorkshopUpdate_RecentChangesHeader>Son Güncellemeler ve Sürüm Notları</TM_WorkshopUpdate_RecentChangesHeader>
+  <TM_WorkshopUpdate_CloseBtn>Kapat</TM_WorkshopUpdate_CloseBtn>
+  <TM_WorkshopUpdate_SkipVersionBtn>Bu Güncellemeyi Atla</TM_WorkshopUpdate_SkipVersionBtn>
+  <TM_WorkshopUpdate_RemindLaterBtn>Daha Sonra Hatırlat</TM_WorkshopUpdate_RemindLaterBtn>
+  <TM_WorkshopUpdate_NoChangelogLoaded>Henüz önbelleğe alınmış sürüm notu yok. En son Atölye Değişiklik Notlarını görmek için 'Güncellemeleri Kontrol Et' veya 'Steam Atölyesi'ne tıkla.</TM_WorkshopUpdate_NoChangelogLoaded>
+
+  <TM_WorkshopUpdate_AlertLabel>RWoM güncellemesi mevcut</TM_WorkshopUpdate_AlertLabel>
+  <TM_WorkshopUpdate_AlertDescHeader>Bir veya daha fazla etkin A RimWorld of Magic ekosistem modu için daha yeni bir Steam Atölye güncellemesi mevcut:</TM_WorkshopUpdate_AlertDescHeader>
+  <TM_WorkshopUpdate_AlertDescFooter>Tam değişiklik günlüğünü açmak, Steam Atölye Değişiklik Notlarını görüntülemek veya bu bildirimi kapatmak için bu uyarıya tıkla.</TM_WorkshopUpdate_AlertDescFooter>
+  <TM_WorkshopUpdate_DisableFutureCheckbox>Gelecek güncelleme bildirimlerini gösterme (mod ayarlarından istediğin zaman yeniden açılabilir)</TM_WorkshopUpdate_DisableFutureCheckbox>
+</LanguageData>

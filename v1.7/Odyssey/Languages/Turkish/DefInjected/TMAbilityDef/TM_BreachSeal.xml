@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_BreachSeal.label>Gedik Mührü</TM_BreachSeal.label>
+  <TM_BreachSeal.description>Seçilen 3×3 alanın gemi çekirdeğinden uzak olan ucuna kadar en fazla üç hava geçirmez büyülü duvar oluşturur. Sahip olunan bir gemi platformu ve sağlam zemin gerektirir. Her duvarın 300 can puanı vardır ve bir gün dayanır. Mevcut dost hava geçirmez duvarlar korunur; etkin mühürler yenilenemez. Zeminleri veya çatıları onarmaz ve oksijen sağlamaz. Menzil: 15 hücre. Hazırlık: 1 saniye. Bekleme süresi: 60 saniye. Verimlilik düzenleyicilerinden önce %30 mana harcar.</TM_BreachSeal.description>
+</LanguageData>

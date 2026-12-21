@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ManaAllergyTD.degreeDatas.0.label>mana alerjisi</TM_ManaAllergyTD.degreeDatas.0.label>
+  <TM_ManaAllergyTD.degreeDatas.0.description>[PAWN_nameDef] adlı piyonun bedeni gizemli manayı şiddetle reddeder. [PAWN_pronoun] asla büyü yeteneği uyandıramaz, büyü sınıflarını öğrenemez veya büyüyle diriltilemez; ancak bunun karşılığında biraz daha yüksek fiziksel çevikliğe ve dirence sahiptir.</TM_ManaAllergyTD.degreeDatas.0.description>
+</LanguageData>

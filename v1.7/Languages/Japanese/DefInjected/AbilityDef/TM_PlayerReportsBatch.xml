@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>無効化の烙印</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>魔女狩人が術者に断絶の印を焼き付ける。約6時間、対象は魔法を唱えられず、現在のマナの半分が焼失する。エーテルフローの有無に関わらず機能する。</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>魔除けの加護</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>魔女狩人が短い守護の祈祷を唱える。魔女狩人と7マス以内の味方は約12時間、調和アーマー+35%（聖・闇・死の魔法から防護）とサイキック感受性-40%を得る。</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>教練号令</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>教練官が戦闘号令を叫ぶ。教練官と9マス以内の味方は約6時間、移動・照準・攻撃が速くなり、痛みによるショックにも耐えやすくなる。戦士はただちにスタミナを25%回復する。</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>鉄の規律</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>教練官が味方一人の意志を鍛え上げる。約1日、対象の痛みは40%軽減し、精神崩壊しにくくなり、作業速度が10%上がる。</TM_Drillmaster_Discipline.description>
+</LanguageData>

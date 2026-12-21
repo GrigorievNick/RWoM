@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RangerMasteryHint>Tuzaklarına yakalanan düşmanlar {0}/8 · Söndürülen depo yangınları {1}/12</TM_RangerMasteryHint>
+  <TM_RangerFireHint>Koloni deposunda kabul edilen yanıcı eşyaların üzerinde veya yanındaki kontrolsüz bir yangını söndür. 12×12'lik bir sektör günde bir kez sayılır. Kendi fraksiyonunun başlattığı yangınlar sayılmaz.</TM_RangerFireHint>
+  <TM_RangerMasteryClaim>{0} öğren</TM_RangerMasteryClaim>
+  <TM_RangerAscensionHint>Savaşçı seviyesi {0}/30 · Güvenli İz kullanarak müttefik geri çekilmeleri {1}/8 · Hayvan bakım nöbetleri {2}/10</TM_RangerAscensionHint>
+  <TM_RangerWoundHint>Doktor olarak bir koloni hayvanındaki gerçek bir yarayı tedavi et. Günde bir tamamlanmış bakım nöbeti sayılır.</TM_RangerWoundHint>
+  <TM_RangerChooseUltimate>Yükseliş tekniğini seç</TM_RangerChooseUltimate>
+  <TM_RangerEarnedUltimate>Yükseliş tekniği: {0}</TM_RangerEarnedUltimate>
+</LanguageData>

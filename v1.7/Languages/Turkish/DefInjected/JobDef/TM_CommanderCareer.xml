@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadCommanderProvisioner.reportString>komutan doktrinini inceliyor.</TM_ReadCommanderProvisioner.reportString>
+  <TM_ReadCommanderSignals.reportString>komutan doktrinini inceliyor.</TM_ReadCommanderSignals.reportString>
+  <TM_CommanderOperationJob.reportString>acil durum operasyonunu koordine ediyor.</TM_CommanderOperationJob.reportString>
+</LanguageData>

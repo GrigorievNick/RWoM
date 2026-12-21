@@ -1,0 +1,18 @@
+ID: rwom_colony_atlas
+Title: Colony Atlas & Tree of Knowledge
+Description: Heart of the Colony, Sub-Cores, Tree of Knowledge starvation death, vanilla quest rewards, and settings.
+
+ENDTAGS
+
+#The Colony Atlas is a colony-wide passive constellation powered by the Heart of the Colony and up to 18 Atlas Sub-Cores within 8.9 tiles.#
+
+#With Aether Flow enabled, growing more Trees of Knowledge scales their mana appetite non-linearly. Starving trees wither and die without dropping free wood. Tune tree/undead Aether consumption and personal mana ratio in Mod Settings.#
+
+#Notes of Development and Ancient Axiom Fragments also appear as rewards in vanilla quests.#
+
+@TM_ColonyHeart@
+@TM_TreeOfKnowledge@
+@TM_KnowledgeWood@
+@TM_DevelopmentNotes@
+
+~rwom_necro_control~

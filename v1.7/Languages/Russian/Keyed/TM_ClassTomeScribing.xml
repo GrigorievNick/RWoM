@@ -5,4 +5,7 @@
   <TM_BeginnerTomeDescription>Учебник для начинающих по дисциплине «{0}». Одарённая пешка может прочитать его, чтобы освоить основы этой школы.</TM_BeginnerTomeDescription>
   <TM_AdeptTomeDescription>Учебник по дисциплине «{0}». После первого испытания маг, освоивший основы, может прочитать его и стать адептом.</TM_AdeptTomeDescription>
   <TM_MasterScribingRequiresAscended>Написать этот том может только Вознесённый маг, у школы которого есть мастерский том.</TM_MasterScribingRequiresAscended>
+  <TM_AdeptScribingRequiresAdept>Написать том адепта своей школы может только маг ступени «Адепт» или выше.</TM_AdeptScribingRequiresAdept>
+  <TM_AdeptTomeQuestRequest>Найти том адепта</TM_AdeptTomeQuestRequest>
+  <TM_AdeptTomeQuestRequestDesc>Запросить необязательное задание с нападением за том адепта вашей школы. Нападающие не появятся, пока вы не примете задание. Победа принесёт книгу; для её изучения всё равно нужно завершить первое испытание основ. Том также можно купить у торговцев или написать другим магом ранга Адепт и выше.</TM_AdeptTomeQuestRequestDesc>
 </LanguageData>

@@ -1,0 +1,13 @@
+ID: rwom_prosthetics
+Title: Magical Prosthetics &amp; Hand Artifacts
+Description: How crafted arcane prosthetics, Body Modder traits, Druid Regrowth, and rings on magic arms interact.
+
+ENDTAGS
+
+#Crafted magical prosthetics (Runic, Aether, and Sovereign arms, legs, eyes, spines, and organs) count as artificial parts by default for Body Modder, Transhumanist, Body Purist, and Ideology precepts.#
+
+#You can switch this behavior in Mod Settings -> General -> Gameplay Rules &amp; Systems ("Count magical prosthetics as artificial parts") if you prefer them treated as natural parts.#
+
+#Druid's Regrowth spell creates living natural tissue and is always treated as natural.#
+
+#Articulated Mage-Arms (Runic, Aether, and Sovereign) support wearing rings, orbs, and hand artifacts without destroying equipped items when an arm is replaced.#

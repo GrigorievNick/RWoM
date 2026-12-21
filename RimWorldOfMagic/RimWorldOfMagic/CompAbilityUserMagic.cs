@@ -98,6 +98,7 @@ namespace TorannMagic
         public bool spell_CreateLight = false;
         public bool spell_EqualizeLight = false;
         public bool spell_HeatShield = false;
+        public bool spell_AetherBreeze = false;
 
         private bool item_StaffOfDefender = false;
 
@@ -125,6 +126,7 @@ namespace TorannMagic
         public List<Thing> summonedLights = new List<Thing>();
         public List<Thing> summonedHeaters = new List<Thing>();
         public List<Thing> summonedCoolers = new List<Thing>();
+        public List<Thing> summonedAetherBreezes = new List<Thing>();
         public List<Thing> summonedPowerNodes = new List<Thing>();
         public ThingDef guardianSpiritType = null;
         public Pawn soulBondPawn = null;
@@ -134,6 +136,7 @@ namespace TorannMagic
         private bool dispelStoneskin = false;
         private bool dismissCoolerSpell = false;
         private bool dismissHeaterSpell = false;
+        private bool dismissAetherBreezeSpell = false;
         private bool dismissPowerNodeSpell = false;
         private bool dispelEnchantWeapon = false;
         private bool dismissEnchanterStones = false;
@@ -1243,7 +1246,7 @@ namespace TorannMagic
                 if (p != null && !p.Destroyed && !p.Dead && p.needs != null)
                 {
                     var all = p.needs.AllNeeds;
-                    if (cachedManaNeedsCount == all.Count && (cachedManaNeed == null || cachedManaNeed.def != null))
+                    if (cachedManaNeedsCount == all.Count && (cachedManaNeed == null || (cachedManaNeed.def != null && all.Contains(cachedManaNeed))))
                         return cachedManaNeed;
                     cachedManaNeedsCount = all.Count;
                     cachedManaNeed = p.needs.TryGetNeed<Need_Mana>();
@@ -1473,6 +1476,11 @@ namespace TorannMagic
                             {
                                 mp.learned = true;
                                 spell_Cooler = true;
+                            }
+                            else if (TorannMagicDefOf.TM_AetherBreeze != null && mp.abilityDef == TorannMagicDefOf.TM_AetherBreeze)
+                            {
+                                mp.learned = true;
+                                spell_AetherBreeze = true;
                             }
                             else if (mp.abilityDef == TorannMagicDefOf.TM_PowerNode)
                             {
@@ -2749,6 +2757,11 @@ namespace TorannMagic
                         this.AddPawnAbility(TorannMagicDefOf.TM_Cooler);
                         //}
                     }
+                    if (this.spell_AetherBreeze == true && TorannMagicDefOf.TM_AetherBreeze != null)
+                    {
+                        this.RemovePawnAbility(TorannMagicDefOf.TM_AetherBreeze);
+                        this.AddPawnAbility(TorannMagicDefOf.TM_AetherBreeze);
+                    }
                     if (this.spell_PowerNode == true)
                     {
                         //if (this.summonedPowerNodes == null || (this.summonedPowerNodes != null && this.summonedPowerNodes.Count <= 0))
@@ -3714,9 +3727,12 @@ namespace TorannMagic
         // Read-only rank is used only for retained EnchantWeapon upkeep. All
         // modifiers and the native final cost floor remain shared below.
         private float ActualManaCost(TMAbilityDef magicDef, bool savedUpkeepRank)
-            => CalculateManaCost(magicDef, savedUpkeepRank, true);
+            => CalculateManaCost(magicDef, savedUpkeepRank, true, includeAetherCellFactor: true);
 
-        private float CalculateManaCost(TMAbilityDef magicDef, bool savedUpkeepRank, bool upkeep)
+        public float ActualManaCostWithoutAetherPocketSurcharge(TMAbilityDef magicDef)
+            => CalculateManaCost(magicDef, savedUpkeepRank: false, upkeep: false, includeAetherCellFactor: false);
+
+        private float CalculateManaCost(TMAbilityDef magicDef, bool savedUpkeepRank, bool upkeep, bool includeAetherCellFactor = true)
         {
             float adjustedManaCost = magicDef.manaCost;
             if (magicDef.efficiencyReductionPercent != 0)
@@ -3799,11 +3815,25 @@ namespace TorannMagic
             }
             float floor = .5f * magicDef.manaCost;
             float normalCost = Mathf.Max(adjustedManaCost,floor);
-            if (!upkeep)
+            float preAetherFinalCost = upkeep
+                ? normalCost
+                : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn, true, normalCost, magicDef.manaCost, Mathf.Min(floor, normalCost));
+            if (!upkeep && includeAetherCellFactor)
             {
-                normalCost *= AetherFlow.AetherTacticalCombatUtility.GetMageCellManaCostFactor(Pawn, magicDef);
+                float cellFactor = AetherFlow.AetherTacticalCombatUtility.GetMageCellManaCostFactor(Pawn, magicDef);
+                normalCost *= cellFactor;
+                float postAetherFinalCost = ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn, true, normalCost, magicDef.manaCost, Mathf.Min(floor, normalCost));
+                if (cellFactor > 1f)
+                {
+                    Need_Mana manaNeed = this.Mana;
+                    if (manaNeed != null && manaNeed.MaxLevel > 0f && preAetherFinalCost <= manaNeed.MaxLevel && postAetherFinalCost > manaNeed.MaxLevel)
+                    {
+                        return manaNeed.MaxLevel;
+                    }
+                }
+                return postAetherFinalCost;
             }
-            return upkeep ? normalCost : ClassProgression.InfiniteAttributeEffects.ResourceCost(Pawn,true,normalCost,magicDef.manaCost,Mathf.Min(floor, normalCost));
+            return preAetherFinalCost;
         }
 
         public override List<HediffDef> IgnoredHediffs()
@@ -4183,7 +4213,8 @@ namespace TorannMagic
                             if (mp.abilityDef is not TMAbilityDef tmad) continue;
                             bool canUseWithEquippedWeapon = true;
                             bool canUseIfViolentAbility = this.Pawn.story.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent) ? !tmad.MainVerb.isViolent : true;
-                            if(!TM_Calc.HasResourcesForAbility(this.Pawn, tmad))
+                            if(!TM_Calc.HasResourcesForAbility(this.Pawn, tmad)
+                                || !Need_Mana.AllowsAutocastManaSpend(this.Pawn, tmad, draftedOverride: false))
                             {
                                 continue;
                             }
@@ -4738,7 +4769,8 @@ namespace TorannMagic
                             if (mp.abilityDef is not TMAbilityDef tmad) continue;
                             bool canUseWithEquippedWeapon = true;
                             bool canUseIfViolentAbility = this.Pawn.story.DisabledWorkTagsBackstoryAndTraits.HasFlag(WorkTags.Violent) ? !tmad.MainVerb.isViolent : true;
-                            if (!TM_Calc.HasResourcesForAbility(this.Pawn, tmad))
+                            if (!TM_Calc.HasResourcesForAbility(this.Pawn, tmad)
+                                || !Need_Mana.AllowsAutocastManaSpend(this.Pawn, tmad, draftedOverride: true))
                             {
                                 continue;
                             }
@@ -5145,7 +5177,7 @@ namespace TorannMagic
                     if (this.spell_Heal && !this.Pawn.story.traits.HasTrait(TorannMagicDefOf.Paladin) && !healAttempted)
                     {
                         MagicPower magicPower = legacyPowers.FirstOrDefault<MagicPower>((MagicPower x) => x.abilityDef == TorannMagicDefOf.TM_Heal);
-                        if (magicPower.autocast)
+                        if (magicPower != null && magicPower.autocast)
                         {
                             PawnAbility ability = this.AbilityData.Powers.FirstOrDefault((PawnAbility x) => x.Def == TorannMagicDefOf.TM_Heal);
                             healAttempted = true;
@@ -6140,6 +6172,17 @@ namespace TorannMagic
                 dismissHeaterSpell = false;
             }
 
+            if (this.summonedAetherBreezes != null && this.summonedAetherBreezes.Count > 0 && !dismissAetherBreezeSpell && TorannMagicDefOf.TM_DismissAetherBreeze != null)
+            {
+                this.AddPawnAbility(TorannMagicDefOf.TM_DismissAetherBreeze);
+                dismissAetherBreezeSpell = true;
+            }
+            if ((this.summonedAetherBreezes == null || this.summonedAetherBreezes.Count <= 0) && dismissAetherBreezeSpell && TorannMagicDefOf.TM_DismissAetherBreeze != null)
+            {
+                this.RemovePawnAbility(TorannMagicDefOf.TM_DismissAetherBreeze);
+                dismissAetherBreezeSpell = false;
+            }
+
             SyncEnchanterStoneControl();
 
             if (this.lightningTraps.Count > 0 && this.dismissLightningTrap == false)
@@ -6694,7 +6737,13 @@ namespace TorannMagic
             }
             if (this.summonedHeaters.Count > 0)
             {
-                _maxMPUpkeep += (this.summonedHeaters.Count * TorannMagicDefOf.TM_Heater.upkeepEnergyCost);
+                var upkeep = SustainedUpkeep(TorannMagicDefOf.TM_Heater, applyOriginalBody);
+                _maxMPUpkeep += this.summonedHeaters.Count * upkeep.Energy;
+                _mpRegenRateUpkeep += this.summonedHeaters.Count * upkeep.Regen;
+            }
+            if (this.summonedAetherBreezes != null && this.summonedAetherBreezes.Count > 0 && TorannMagicDefOf.TM_AetherBreeze != null)
+            {
+                _maxMPUpkeep += (this.summonedAetherBreezes.Count * TorannMagicDefOf.TM_AetherBreeze.upkeepEnergyCost);
             }
             if (this.summonedCoolers.Count > 0)
             {
@@ -6951,6 +7000,7 @@ namespace TorannMagic
             _mpRegenRate -= (_mpRegenRateUpkeep);
 
             _arcaneDmg += AetherFlow.AmbientAetherInfluenceUtility.GetMageSpellPowerOffset(this.Pawn);
+            _arcaneDmg += Golems.Extended.ArcaneBrand.Bonus(this.Pawn);
 
             //finalize
             this.maxMP = Mathf.Clamp(1f + _maxMP, 0f, 5f);
@@ -7029,6 +7079,14 @@ namespace TorannMagic
                 {
                     this.summonedCoolers.Remove(this.summonedCoolers[i]);
                     i--;
+                }
+            }
+            if (this.summonedAetherBreezes != null)
+            {
+                for (int i = this.summonedAetherBreezes.Count - 1; i >= 0; i--)
+                {
+                    if (this.summonedAetherBreezes[i].DestroyedOrNull() || !this.summonedAetherBreezes[i].Spawned)
+                        this.summonedAetherBreezes.RemoveAt(i);
                 }
             }
             for (int i = 0; i < this.summonedPowerNodes.Count; i++)
@@ -7125,6 +7183,7 @@ namespace TorannMagic
             Scribe_Values.Look<bool>(ref this.spell_Heal, "spell_Heal", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Heater, "spell_Heater", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Cooler, "spell_Cooler", false, false);
+            Scribe_Values.Look<bool>(ref this.spell_AetherBreeze, "spell_AetherBreeze", false, false);
             Scribe_Values.Look<bool>(ref this.spell_PowerNode, "spell_PowerNode", false, false);
             Scribe_Values.Look<bool>(ref this.spell_Sunlight, "spell_Sunlight", false, false);
             Scribe_Values.Look<bool>(ref this.spell_DryGround, "spell_DryGround", false, false);
@@ -7200,6 +7259,10 @@ namespace TorannMagic
             Scribe_Collections.Look<Thing>(ref this.summonedPowerNodes, "summonedPowerNodes", LookMode.Reference);
             Scribe_Collections.Look<Thing>(ref this.summonedCoolers, "summonedCoolers", LookMode.Reference);
             Scribe_Collections.Look<Thing>(ref this.summonedHeaters, "summonedHeaters", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.Saving && this.summonedAetherBreezes != null)
+                this.summonedAetherBreezes.RemoveAll(t => t == null || t.Destroyed || !t.Spawned);
+            Scribe_Collections.Look<Thing>(ref this.summonedAetherBreezes, "summonedAetherBreezes", LookMode.Reference);
+            this.summonedAetherBreezes ??= new List<Thing>();
             Scribe_Collections.Look<Thing>(ref this.summonedSentinels, "summonedSentinels", LookMode.Reference);
             Scribe_Collections.Look<Pawn>(ref this.stoneskinPawns, "stoneskinPawns", LookMode.Reference);
             Scribe_Collections.Look<Pawn>(ref this.weaponEnchants, "weaponEnchants", LookMode.Reference);

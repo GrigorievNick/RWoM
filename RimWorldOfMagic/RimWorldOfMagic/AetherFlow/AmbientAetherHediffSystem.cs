@@ -375,8 +375,17 @@ namespace TorannMagic.AetherFlow
                 }
                 else if (r.IsMage)
                 {
-                    int regenDelta = Mathf.RoundToInt((r.ManaRegenMultiplier - 1f) * 100f);
-                    string regenTag = regenDelta >= 0 ? ("+" + regenDelta + "%") : (regenDelta + "%");
+                    string regenTag;
+                    if (r.ManaRegenMultiplier < 0f)
+                    {
+                        int drainPct = Mathf.RoundToInt(Mathf.Abs(r.ManaRegenMultiplier) * 100f);
+                        regenTag = "-" + drainPct + "%";
+                    }
+                    else
+                    {
+                        int regenDelta = Mathf.RoundToInt((r.ManaRegenMultiplier - 1f) * 100f);
+                        regenTag = regenDelta >= 0 ? ("+" + regenDelta + "%") : (regenDelta + "%");
+                    }
                     string eff = AmbientAetherInfluenceUtility.Tr("TM_AmbientHd_ShortRegen", "MP {0}", regenTag);
                     int pwrPct = Mathf.RoundToInt(r.SpellPowerOffset * 100f);
                     if (pwrPct >= 1)
@@ -457,15 +466,32 @@ namespace TorannMagic.AetherFlow
 
                 if (r.IsMage)
                 {
-                    int regenPct = Mathf.RoundToInt(r.ManaRegenMultiplier * 100f);
-                    int regenDelta = regenPct - 100;
-                    string sign = regenDelta >= 0 ? "+" : "";
-                    sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
-                        "TM_AmbientHd_EffManaRegen",
-                        "Mana recovery: x{0} ({1}{2}%)",
-                        r.ManaRegenMultiplier.ToString("F2"),
-                        sign,
-                        regenDelta));
+                    if (r.ManaRegenMultiplier < 0f)
+                    {
+                        int drainPct = Mathf.RoundToInt(Mathf.Abs(r.ManaRegenMultiplier) * 100f);
+                        sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
+                            "TM_AetherEco_ManaDrain",
+                            "Mana dissipation (poor mana <50%): -{0}% of base recovery",
+                            drainPct));
+                    }
+                    else
+                    {
+                        int regenPct = Mathf.RoundToInt(r.ManaRegenMultiplier * 100f);
+                        int regenDelta = regenPct - 100;
+                        string sign = regenDelta >= 0 ? "+" : "";
+                        sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
+                            "TM_AmbientHd_EffManaRegen",
+                            "Mana recovery: x{0} ({1}{2}%)",
+                            r.ManaRegenMultiplier.ToString("F2"),
+                            sign,
+                            regenDelta));
+                    }
+                    if (r.DensityPct >= 50 && r.Sample.Impurity3 >= 0.20f)
+                    {
+                        sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
+                            "TM_AetherEco_VoidMuteWarn",
+                            "Void contamination: absorbing mana inflicts Aether Silence!"));
+                    }
                     anyEffect = true;
 
                     if (r.SpellPowerOffset >= 0.005f)
@@ -487,6 +513,23 @@ namespace TorannMagic.AetherFlow
                             "Spell mana cost: {0} · Cast time: {1}",
                             cs,
                             ws));
+                    }
+                }
+
+                if (r.IsUndead && pawn != null && TM_Calc.IsUndeadNotVamp(pawn)
+                    && (TorannMagicDefOf.TM_LichHD == null || !pawn.health.hediffSet.HasHediff(TorannMagicDefOf.TM_LichHD)))
+                {
+                    var flow = pawn.Map != null ? MapComponent_AetherFlow.For(pawn.Map) : null;
+                    if (flow != null && flow.PreviewUndeadAmbientUpkeepCoverage(pawn, out _, out float covPct))
+                    {
+                        int aetherPct = Mathf.Clamp(Mathf.RoundToInt(covPct), 0, 100);
+                        int necroPct = 100 - aetherPct;
+                        sb.AppendLine("  • " + AmbientAetherInfluenceUtility.Tr(
+                            "TM_AmbientHd_EffUndeadUpkeep",
+                            "Undead upkeep from ambient Aether: {0}% (Necromancer fallback: {1}%)",
+                            aetherPct,
+                            necroPct));
+                        anyEffect = true;
                     }
                 }
 

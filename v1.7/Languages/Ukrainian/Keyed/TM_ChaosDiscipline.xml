@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>Для Вознесіння потрібен самоцвіт прозріння. Одне закляття можна залишити на наступну зміну набору; вкладені очки повертаються.</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>Вознесіння: якір Хаосу</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>Потрібен самоцвіт прозріння</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Прогресія Мага Хаосу: Основи — 2 базові випадкові закляття (до 5 із «Багатоликістю III») · Адепт — 3 (+1 комірка, до 6) · Майстер — 4 (+2 комірки, до 7) · Вознесіння відкриває «Якір Хаосу» (зберігає 1 вибране закляття під час зміни набору з поверненням вкладених очок).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>«Традиція Хаосу» видає 2 базові тимчасові закляття (до 5 із «Багатоликістю III»).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 комірка закляття: «Традиція Хаосу» видає 3 базові закляття (до 6 із «Багатоликістю III»).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 комірки заклять: «Традиція Хаосу» видає 4 базові закляття (до 7 із «Багатоликістю III»).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Відкриває «Якір Хаосу» в гримуарі: зберігає 1 вибране закляття під час наступної зміни набору та повертає вкладені очки.</TM_ChaosStageBonus_Ascended>
 </LanguageData>

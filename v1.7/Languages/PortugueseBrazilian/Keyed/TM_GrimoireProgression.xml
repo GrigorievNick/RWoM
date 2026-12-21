@@ -224,4 +224,19 @@
   <TM_ProgressionEmpathAttunementAction>Sintonia do empata: 100 de prata, 1 hora (prova pacífica)</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>Requer uma pilha acessível com pelo menos 100 de prata, ou que o personagem já carregue 100 de prata.</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>Esta habilidade não está disponível na forma atual do espírito.</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>Conclua primeiro a prova básica de {0} (veja Grimório -> Progressão ou faça sintonia em um círculo mágico grande).</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>Conclua primeiro a prova de maestria de {0} (veja Grimório -> Progressão ou faça sintonia em um círculo mágico grande).</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>Requer alcançar a etapa de Adepto em {0} antes de estudar seu tomo de Mestre.</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0} já concluiu a iniciação de {1} para {2}.</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>Escolha uma disciplina específica no menu de contexto para iniciar.</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>Requer um {0} iniciado na etapa de {1} (ou Despertar Multiclasse em um círculo mágico).</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0} usa a progressão clássica; converta primeiro para a nova progressão de classes para estudar tomos de etapa.</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>Progressão</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>Em andamento</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ Concluído (alt.)</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>Invocações mantidas</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>Controle de servo</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>Notas e opções</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>Renascimento espiritual</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>Espírito / Pedra da alma</TM_GrimoirePanel_SoulStone>
 </LanguageData>

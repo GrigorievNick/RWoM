@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>Ofereça uma gema de discernimento para ascender. Um feitiço pode ser mantido no próximo sorteio e os pontos são devolvidos.</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>Ascensão: âncora do caos</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>Requer uma gema de discernimento</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>Progressão do Mago do Caos: Fundamentos — 2 feitiços temporários base (até 5 com Proteiforme III) · Adepto — 3 (+1 espaço, até 6) · Mestre — 4 (+2 espaços, até 7) · Ascendido desbloqueia a Âncora do Caos (mantém 1 feitiço no próximo sorteio e devolve os pontos investidos).</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>Tradição do Caos sorteia 2 feitiços temporários base (até 5 com Proteiforme III).</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>+1 espaço de feitiço temporário: Tradição do Caos sorteia 3 feitiços base (até 6).</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>+2 espaços de feitiços temporários: Tradição do Caos sorteia 4 feitiços base (até 7).</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>Desbloqueia a Âncora do Caos no grimório: mantém 1 feitiço escolhido no próximo sorteio e devolve os pontos investidos.</TM_ChaosStageBonus_Ascended>
 </LanguageData>

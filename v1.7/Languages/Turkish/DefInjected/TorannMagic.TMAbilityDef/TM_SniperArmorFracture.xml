@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SniperArmorFracture.label>zırh kırma</TM_SniperArmorFracture.label>
+  <TM_SniperArmorFracture.description>Tek bir normal mermi ateşler. İsabet halinde ekibiniz için altı saniye süren bir gedik açarak etkili zırhı rütbeye göre 10, 15 veya 20 yüzde puanı azaltır. Her isabet ayrı ayrı birikir ve sona erer. 20 dayanıklılık harcar. Bekleme süresi: 30 saniye.</TM_SniperArmorFracture.description>
+</LanguageData>

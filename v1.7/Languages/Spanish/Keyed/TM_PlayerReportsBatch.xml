@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Purga la Enfermedad de Maná ({0} de gravedad/día)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Purga la Debilidad Arcana (-{0} de gravedad/día, además de la recuperación natural)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Especialización de arma activa: {0} rango {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Especialización de arma inactiva: {0} no se reconoce como arma de {1}</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Especialización de arma inactiva: {0} requiere un arma a distancia</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} debe ocupar el rol de {1}.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>El objetivo debe ser un aliado.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>¡Cercenado!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>La marca anuladora solo puede colocarse sobre un hechicero.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Marcado por un cazabrujas: ¡separado del tejido de maná!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Luz almacenada: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Poder de los hechizos de luz: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Poder = 2 × luz / 100 (mínimo x0.50): 25 de luz = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Luz gastada por lanzamiento:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Se recarga con luz solar y luz intensa; más lento bajo techo y de noche.</TM_LightBar_TipCharge>
+</LanguageData>

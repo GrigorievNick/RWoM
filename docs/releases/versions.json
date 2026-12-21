@@ -6,19 +6,19 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.94"
+      "version": "1.7.2.109"
     },
     {
       "id": "core",
       "packageId": "huginn.rwom.core",
       "about": "TorannMagic.Core/About/About.xml",
-      "version": "1.7.2.3"
+      "version": "1.7.2.5"
     },
     {
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.31"
+      "version": "1.7.2.35"
     }
   ],
   "history": [
@@ -1048,6 +1048,174 @@
         "content"
       ],
       "note": "Refresh in-game Grimoire Encyclopedia (Aether Flow & Engineering, Arcane Prosthetics/Runes/7-day Crystal Overcharge, Elemental Reactions & 3 GPU VFX tiers, Respec & Plan SP, Hotkeys/Classic Icons, Undead Auto-Devour, interactive simulators), Aether station Read Guide gizmos, and RWoM Codex cards across 8 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.95",
+      "components": [
+        "content"
+      ],
+      "note": "Canonical Vanilla+RWoM Arcane Implant & Implanter icons (17 textures), living Ambient Aether Mana Ecology (50% mana drain/regen pivot, air draw, essence multipliers, perpetual Golem ambient siphon, death Necrotic/mana release), 1x1 Wild Mana Crystal Blooms (300u high-capacity stabilizer, 20 stage/crust sprites, layered <50% reverse sublimation, lossy Mana Crystal harvesting), passive >200% Wind-Catcher Funnel hydrodynamics, 3 Aether Architecture Doors, Odyssey ship hull & vacuum barrier impermeability, Disembodied Spirit no-sleep fix, and Beta Ranger Bow Training / Bladedancer Grimoire fixes across 8 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.96",
+      "components": [
+        "content"
+      ],
+      "note": "Auto-adapt RWoM factions (Dark Coven, Warrior Order, Assassin Guild, Mage Hunters & Arcane Fold) to World Tech Level and Medieval/Neolithic overrides with live cache sync, Ranger bow/crossbow conversion for Guild Stalkers, era-accurate medieval/tribal armor & helmets, Mage Hunter resistance parity, and low-tech trader/loot replacement across 8 languages"
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.7.2.97",
+      "components": [
+        "content"
+      ],
+      "note": "Mage wand/staff/ring 1.7 self-hit & intercept fixes, Foundation/Adept Tome Quest UI & early-colony raid scaling, Adept Tome scribing rank gate, Chaos Mage roadmap, and Super Soldier field manual raw-material pricing"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.98",
+      "components": [
+        "content"
+      ],
+      "note": "Arcane Weakness rolling 300 mana/day safe budget & Mod Settings controls, Autocast daily safe mana reserve (Blink/Mentor/addon training protection), Grimoire Cast History mini-tab, Spell Mending & wall-occluded support beam VFX cleanup, and Necromancer Consume Corpse support for Anomaly Shambler & Ghoul corpses across 8 languages"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.99",
+      "components": [
+        "content"
+      ],
+      "note": "Colony Atlas & Heart of the Colony overhaul (Tree of Knowledge Aether scaling & 5-tree non-Aether cap, Heart of the Colony passive mana drain & trader Core Shard stabilization research, Atlas Sub-Core pylons with 3-tier arcane link VFX & isolated Ring III-IV sub-branches, crafted Aetherial Development Codices & quest-only Axiom Fragments/Knowledge Seals, crisp visual Ring I-IV tier boundaries), Bladedancer Phase Strike reach AoE preview & radius fix, Apothecary Elixir permanent scar healing & autocast fix, and Empath / class progression tome right-click diagnostics & residual-trait resilience across 8 languages"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.100",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix: make all solid natural rock cliffs 100% mana-impermeable under thin rock roofs and open sky (except Magicyte ore veins), and allow Heart of the Colony and Atlas Sub-Cores to support roofs in wide chambers"
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.7.2.101",
+      "components": [
+        "content"
+      ],
+      "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.102",
+      "components": [
+        "content"
+      ],
+      "note": "Medieval Aether buildings & source UI, undead mana reserve & upkeep rebalance, Tree of Knowledge starvation, mana crystal economy, Wild Mana Bloom limits"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.4",
+      "components": [
+        "core"
+      ],
+      "note": "Discord invite banner in About description"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.32",
+      "components": [
+        "integrations"
+      ],
+      "note": "Discord invite banner in About description"
+    },
+    {
+      "date": "2026-12-18",
+      "version": "1.7.2.103",
+      "components": [
+        "content"
+      ],
+      "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.104",
+      "components": [
+        "content"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.5",
+      "components": [
+        "core"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-19",
+      "version": "1.7.2.33",
+      "components": [
+        "integrations"
+      ],
+      "note": "Renamed to Aetheric and updated workshop preview artwork"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.105",
+      "components": [
+        "content"
+      ],
+      "note": "42 vanilla-style class icons (Colonist Bar & map labels), 14 Neolithic/Medieval Aether buildings for Medieval Overhaul, top-down Bell Dampener with dynamic crystal tint, Aether Trap, hidden conduits, Aether Filtering Wall & conservative impurity cloud drift fixes, Necromancer Control Obelisk & progressive upkeep, 5x/1-day Crystallizer, Pomana rebalance, Mod Settings Aether sliders & disable-notifications checkbox, Atlas quest hook, full Turkish localization (9 languages), expanded Grimoire Wiki & ICE: Codex, Aether Breeze texture & console fixes"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.34",
+      "components": [
+        "integrations"
+      ],
+      "note": "RimHUD widgets, [LFS] UI Rethemed modules, Alpha Books Ruined Library patch, In-game wiki integration (12 EN/RU pages), Colonist Bar & map label class icon compat (CM Color Coded Mood Bar & Colony Groups), and full Turkish localization"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.106",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
+    },
+    {
+      "date": "2026-12-20",
+      "version": "1.7.2.107",
+      "components": [
+        "content"
+      ],
+      "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.108",
+      "components": [
+        "content"
+      ],
+      "note": "Golems Extended by GrigorievNick (PR #9-#24: Ghost, Bone, Crab Hauler, Magic/Ward/Mana Sphere golems, Mana Concentrator, energy core, runes, gem enchanting, Brand: Melee/Arcane, labor, parry, caravan wake, tabs, rest/energy bar, proximity trap fix); structured Grimoire progression & trials panel; Kure's Explorer spell-learning & Reaper Scorn (TM_Malice*) stamina fixes; drafted Hollow Golem gizmo & UnnamedDef workstation fixes; resource bar color picker, Body Modder prosthetics toggle, magic-hand rings, IAetherPipeConsumer API, Combat Extended double-wall embrasure permeability (82%); 9-language parity for Golems Extended & Grimoire panel"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.35",
+      "components": [
+        "integrations"
+      ],
+      "note": "Golem mod integrations by GrigorievNick (PR #3-#7): Rules of Engagement master stance & pace, Vanilla Melee Modes stone golem parry adapter, Medieval Overhaul wild golem energy core drops & silk/mecha benches, and Magic Sphere gem support for Medieval Overhaul & House Doyle"
+    },
+    {
+      "date": "2026-12-21",
+      "version": "1.7.2.109",
+      "components": [
+        "content"
+      ],
+      "note": "Hotfix: Rune Carving surgery guard now preserves forced right-click context during WorkGiver_DoBill.JobOnThing and Bill.PawnAllowedToStartAnew, emits localized failure reasons across all 9 languages (TM_RuneGuard_DoctorDisabled, TM_RuneGuard_LowSkill, TM_RuneGuard_Incapable) instead of failing silently, and avoids duplicate TM_RuneGuard keys."
     }
   ]
 }

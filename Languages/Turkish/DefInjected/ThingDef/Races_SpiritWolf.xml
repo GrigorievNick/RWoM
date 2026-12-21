@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritWolfR.label>kurt ruhu</TM_SpiritWolfR.label>
+  <TM_SpiritWolfR.description>Kurt ruhları güçlü bir şamanın emriyle fiziksel dünyada bir araya gelir. Kurtlar tek başlarına tehlikeli memelilerdir, sürü halinde avlanırken onlardan korkulmalıdır. Kurt ruhu kısa bir süre sonra veya yenildiğinde etere geri dönüp kaybolur.</TM_SpiritWolfR.description>
+  <TM_SpiritWolfR.tools.0.label>sol pençe</TM_SpiritWolfR.tools.0.label>
+  <TM_SpiritWolfR.tools.1.label>sağ pençe</TM_SpiritWolfR.tools.1.label>
+  <TM_SpiritWolfR.tools.3.label>baş</TM_SpiritWolfR.tools.3.label>
+  <TM_SpiritWolfR_Leather.label>ruh kurdu derisi</TM_SpiritWolfR_Leather.label>
+  <TM_SpiritWolfR_Leather.description>ruh kurdu derisi</TM_SpiritWolfR_Leather.description>
+  <TM_SpiritWolfR_Leather.stuffProps.stuffAdjective>ruh kurdu derisi</TM_SpiritWolfR_Leather.stuffProps.stuffAdjective>
+  <TM_SpiritWolfR_Corpse.label>ruh kurdu cesedi</TM_SpiritWolfR_Corpse.label>
+  <TM_SpiritWolfR_Corpse.description>ruh kurdu cesedi</TM_SpiritWolfR_Corpse.description>
+</LanguageData>

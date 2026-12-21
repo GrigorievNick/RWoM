@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Chaos Tradition-->
+	<TM_ChaosTradition.label>Kaos Geleneği</TM_ChaosTradition.label>
+	<TM_ChaosTradition.description>Kaos Geleneği, kaos büyücülerinin kendi zihin yapılarını yeniden şekillendirerek mevcut büyü yeteneklerini yenileriyle değiştirmelerine olanak tanır. Tahmin edilebileceği gibi sonuç tamamen kontrol edilemez: yeni yetenekler rastgele seçilir. Her biri ayrıca öngörülemeyen gizemli bir mutasyonun etkisiyle ek olarak değişebilir.</TM_ChaosTradition.description>
+</LanguageData>

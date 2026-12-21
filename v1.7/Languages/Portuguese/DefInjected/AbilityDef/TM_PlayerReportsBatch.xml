@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Witchfinder_Brand.label>marca anuladora</TM_Witchfinder_Brand.label>
+  <TM_Witchfinder_Brand.description>O caçador de bruxas grava a fogo um selo de separação num conjurador. Durante cerca de 6 horas o alvo não pode lançar feitiços mágicos e metade da sua mana atual é queimada. Funciona com ou sem o Fluxo de Éter ativo.</TM_Witchfinder_Brand.description>
+  <TM_Witchfinder_Ward.label>proteção contra feitiçaria</TM_Witchfinder_Ward.label>
+  <TM_Witchfinder_Ward.description>O caçador de bruxas recita uma breve ladainha de proteção. Ele e os aliados num raio de 7 células recebem +35% de armadura de harmonia (proteção contra magia sagrada, sombria e de morte) e -40% de sensibilidade psíquica durante cerca de 12 horas.</TM_Witchfinder_Ward.description>
+  <TM_Drillmaster_Rally.label>ordem de instrução</TM_Drillmaster_Rally.label>
+  <TM_Drillmaster_Rally.description>O instrutor grita uma ordem de combate. Ele e os aliados num raio de 9 células movem-se mais depressa, apontam e golpeiam mais rápido e resistem melhor ao choque de dor durante cerca de 6 horas. Os guerreiros recuperam de imediato 25% da sua vigor.</TM_Drillmaster_Rally.description>
+  <TM_Drillmaster_Discipline.label>disciplina de ferro</TM_Drillmaster_Discipline.label>
+  <TM_Drillmaster_Discipline.description>O instrutor endurece a vontade de um aliado. Durante cerca de um dia o alvo sente 40% menos dor, tem menos probabilidade de colapso mental e trabalha 10% mais depressa.</TM_Drillmaster_Discipline.description>
+</LanguageData>

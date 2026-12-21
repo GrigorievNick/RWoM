@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Respec_Btn>Sıfırla</TM_Respec_Btn>
+  <TM_Respec_Tooltip>Harcanan tüm {0} beceri puanı yükseltmelerini sıfırla ve {1} BP iade et. Seviye, TP, sınıf aşamaları, sınavlar ve açılan yetenekler korunur.</TM_Respec_Tooltip>
+  <TM_Respec_Confirm>{0} üzerindeki harcanan tüm {1} beceri puanı yükseltmeleri sıfırlansın ve {2} BP iade edilsin mi?
+
+Seviye, TP, sınıf başlangıç aşamaları, tamamlanan sınavlar ve açılmış veya parşömenle öğrenilmiş yetenekler korunur.</TM_Respec_Confirm>
+  <TM_Respec_DoneMessage>{0}: {1} {2} beceri puanı iade edildi.</TM_Respec_DoneMessage>
+  <TM_Respec_NothingToRefund>İade edilebilecek harcanmış beceri puanı yükseltmesi yok.</TM_Respec_NothingToRefund>
+  <TM_Respec_UnavailableCombat>Seferber edilmişken, baygınken, büyü yaparken veya zihinsel bir durumdayken beceri puanları sıfırlanamaz.</TM_Respec_UnavailableCombat>
+</LanguageData>

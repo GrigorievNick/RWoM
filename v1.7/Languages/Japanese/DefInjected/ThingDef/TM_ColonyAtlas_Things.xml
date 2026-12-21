@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_TreeOfKnowledge.label>知識の樹</TM_TreeOfKnowledge.label>
   <TM_TreeOfKnowledge.description>淡い銀色の樹皮と青紫に輝く葉冠を持つ希少な古の秘術広葉樹。オークの木と同じ堂々たる速度（30日）で育ち、伐採すると共鳴する記憶を宿した木材『知識の木材』が得られる。これを用いてコロニーアトラス用の『発展の手記』を製本できる。</TM_TreeOfKnowledge.description>
@@ -7,4 +7,16 @@
   <TM_KnowledgeWood.description>『知識の樹』から伐り出された淡い銀灰色の木材。木目に沿ってほのかな青紫の心材年輪が走り、書写台での『発展の手記』の作成に適した繊細な秘術共鳴を宿すほか、輝く彫刻や気品ある魔導家具・壁・扉の建材としても優れている。</TM_KnowledgeWood.description>
   <TM_DevelopmentNotes.label>発展の手記</TM_DevelopmentNotes.label>
   <TM_DevelopmentNotes.description>『知識の木材』から漉いた紙葉にマジサイトインクでコロニーの教義、秘術図譜、実地研究を克明に記し製本した冊子。『アトラス』タブで直接消費することで、コロニー全体に及ぶ恒久的なパッシブボーナスを解放できる。\n\n書写台で作成できるほか、クエスト報酬としても入手できる。</TM_DevelopmentNotes.description>
+  <TM_AetherCodex.label>エーテル聖典</TM_AetherCodex.label>
+  <TM_AetherCodex.description>純粋マナ結晶と高密度のマギサイト文字が刻まれた石と金の聖典板。コロニーアトラスの第2〜4環ノードやLv.2以上の強化に必要です。</TM_AetherCodex.description>
+  <TM_AtlasAxiomFragment.label>古代公理の断片</TM_AtlasAxiomFragment.label>
+  <TM_AtlasAxiomFragment.description>クエスト報酬でのみ入手できる古代印章の欠片。10個集めると知識の印章を合成できます。</TM_AtlasAxiomFragment.description>
+  <TM_AtlasKnowledgeSeal.label>知識の印章</TM_AtlasKnowledgeSeal.label>
+  <TM_AtlasKnowledgeSeal.description>10個の古代公理の断片から復元された印章。アトラス第2環の封印解除やノード最大レベル上限（最大Lv.6）の引き上げに使用します。</TM_AtlasKnowledgeSeal.description>
+  <TM_AtlasCoreShard.label>コアの欠片</TM_AtlasCoreShard.label>
+  <TM_AtlasCoreShard.description>希少な商人のみが販売するマナ特異点プリズム。研究卓で解析すると心臓安定化研究（マナ消費 -20% / -40% / -60%）が解放されます。</TM_AtlasCoreShard.description>
+  <TM_ColonyHeart.label>コロニーの心臓</TM_ColonyHeart.label>
+  <TM_ColonyHeart.description>コロニーアトラス全体を起動・維持する巨大な魔導オベリスク。マップに1基のみ建設可能で、解放ノード数に応じて周囲やパイプからエーテルを吸収します。</TM_ColonyHeart.description>
+  <TM_ColonySubCore.label>アトラス・サブコア</TM_ColonySubCore.label>
+  <TM_ColonySubCore.description>コロニーの心臓から8.9マス以内に建設する共鳴パイロン。稼働中のサブコア1基につき第3環以降のサブブランチを1系統維持します。</TM_ColonySubCore.description>
 </LanguageData>

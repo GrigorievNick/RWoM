@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SoulStoneOccupiedLabel>{0} ({1})</TM_SoulStoneOccupiedLabel>
+  <TM_SoulStoneContainedSpirit>Barındırılan ruh: {0}</TM_SoulStoneContainedSpirit>
+  <TM_SoulStoneRecoveryDebt>Yerleştirmeden sonra: gönüllü ayrılıştan önce canlı bir konakta yedi tam gün iyileşme.</TM_SoulStoneRecoveryDebt>
+  <TM_SoulStoneAbandonWarning>Ruh taşları bu haritada bırakılırsa şu ruhlar kalıcı olarak kaybedilecek: {0}.</TM_SoulStoneAbandonWarning>
+</LanguageData>

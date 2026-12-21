@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EtherGate.label>eter kapısı</TM_EtherGate.label>
+  <TM_EtherGate.description>100 majoyakıt karşılığında dost bir eter hizmetkârı çağırır. Her hizmetkâr yiyecek, uyku veya hava gerektirmeden bir gün boyunca eşya taşır. Kapı majoyakıtı mana fenerleri aracılığıyla alır ve elle de doldurulabilir. Elektriğe ihtiyaç duymaz. Bir hizmetkârın süresi dolduğunda yükünü güvenli bir şekilde bırakır ve ganimet bırakmadan kaybolur. Öldürülürse ceset yerine 5 majisit ve yükünü bırakır. Kapı yok edilse bile mevcut hizmetkârlar etkin kalır. Ayrıca başlangıç Madencilik becerisi 10 ile maden kazar ve başlangıç İnşaat becerisi 5 ile inşa eder. İş önceliği: inşaat, belirlenmiş madencilik, ardından taşıma. Platformlar arasındaki açık uzayda normal hızda süzülür ancak duvarlardan geçemez.</TM_EtherGate.description>
+  <TM_EtherServant.label>eter hizmetkârı</TM_EtherServant.label>
+  <TM_EtherServant.description>Bir gün boyunca eşya taşımak üzere eter kapısı tarafından çağrılan dost bir ruh. Yiyecek, uyku veya havaya ihtiyaç duymaz. Süresi dolduğunda yükünü bırakır ve kaybolur. Öldürülürse ceset bırakmak yerine yükünü ve 5 majisit bırakır. Ayrıca başlangıç Madencilik becerisi 10 ile maden kazar ve başlangıç İnşaat becerisi 5 ile inşa eder. İş önceliği: inşaat, belirlenmiş madencilik, ardından taşıma. Platformlar arasındaki açık uzayda normal hızda süzülür ancak duvarlardan geçemez.</TM_EtherServant.description>
+</LanguageData>

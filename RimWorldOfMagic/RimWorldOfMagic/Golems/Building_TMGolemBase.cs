@@ -241,6 +241,7 @@ namespace TorannMagic.Golems
 
         public bool CanUpgrade(RecipeDef rec)
         {
+            if (Extended.GolemUpgradeGroup.Blocked(Upgrades, rec)) return false;
             foreach (TM_GolemUpgrade gu in Upgrades)
             {
                 if (gu.golemUpgradeDef.recipe == rec)
@@ -1062,7 +1063,7 @@ namespace TorannMagic.Golems
             }
             //sb.AppendLine("TM_GolemCharge".Translate(this.Energy.StoredEnergyPct));
             sb.AppendLine(InspectStringPartsFromComps());
-            return GenText.TrimEndNewlines(sb.ToString());
+            return Extended.GolemInspect.AppendRunes(this, GenText.TrimEndNewlines(sb.ToString()));
             //return baseStr;
         }
   

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SilkGolem_RepairBlock.label>Bileşen onarımı</TM_SilkGolem_RepairBlock.label>
+  <TM_SilkGolem_RepairBlock.description>Yükseltme gerektirmeyen eksik golem parçalarını değiştirir.</TM_SilkGolem_RepairBlock.description>
+  <TM_SilkGolem_RepairBlock.jobString>golem parçası üretiliyor</TM_SilkGolem_RepairBlock.jobString>
+  <TM_SilkGolem_EnergyMax.label>Enerji hücresi</TM_SilkGolem_EnergyMax.label>
+  <TM_SilkGolem_EnergyMax.description>Azami enerji rezervini 100 birim artıran bir enerji hücresi oluşturur.</TM_SilkGolem_EnergyMax.description>
+  <TM_SilkGolem_EnergyMax.jobString>enerji hücresi üretiliyor</TM_SilkGolem_EnergyMax.jobString>
+  <TM_SilkGolem_EnergyConverter.label>Enerji dönüştürücü</TM_SilkGolem_EnergyConverter.label>
+  <TM_SilkGolem_EnergyConverter.description>Golemin enerji emme ve kullanma verimliliğini %8 artırır.</TM_SilkGolem_EnergyConverter.description>
+  <TM_SilkGolem_EnergyConverter.jobString>enerji dönüştürücü monte ediliyor</TM_SilkGolem_EnergyConverter.jobString>
+  <TM_SilkGolem_EnergyRegen.label>Enerji jeneratörü</TM_SilkGolem_EnergyRegen.label>
+  <TM_SilkGolem_EnergyRegen.description>Golemin enerji yenilenme hızını %10 artırır.</TM_SilkGolem_EnergyRegen.description>
+  <TM_SilkGolem_EnergyRegen.jobString>enerji jeneratörü monte ediliyor</TM_SilkGolem_EnergyRegen.jobString>
+  <TM_SilkGolem_LifeStage.label>İskelet seviyesi</TM_SilkGolem_LifeStage.label>
+  <TM_SilkGolem_LifeStage.description>Her seviyede [1,2,3] golem iskeletini iyileştirir ve geliştirir:
+Hız:	+[20/30/40]%
+Sağlık:	+[20/40/60]%</TM_SilkGolem_LifeStage.description>
+  <TM_SilkGolem_LifeStage.jobString>golem iskeleti iyileştiriliyor</TM_SilkGolem_LifeStage.jobString>
+  <TM_SilkGolem_Skills.label>Yetenekler</TM_SilkGolem_Skills.label>
+  <TM_SilkGolem_Skills.description>İpek golem, hayvan bakımı kalitesini 1 seviye artırır.</TM_SilkGolem_Skills.description>
+  <TM_SilkGolem_Skills.jobString>golem yükseltmesi üretiliyor</TM_SilkGolem_Skills.jobString>
+</LanguageData>

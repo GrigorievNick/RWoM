@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_FireMage.xml-->
+	<!-- EN: Inner Fire-->
+	<TM_RayofHope.label>İç Ateş</TM_RayofHope.label>
+	<TM_RayofHope.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_RayofHope.description>
+	<!-- EN: Inner Fire-->
+	<TM_RayofHope_I.label>İç Ateş</TM_RayofHope_I.label>
+	<TM_RayofHope_I.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_RayofHope_I.description>
+	<!-- EN: Inner Fire-->
+	<TM_RayofHope_II.label>İç Ateş</TM_RayofHope_II.label>
+	<TM_RayofHope_II.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_RayofHope_II.description>
+	<!-- EN: Inner Fire-->
+	<TM_RayofHope_III.label>İç Ateş</TM_RayofHope_III.label>
+	<TM_RayofHope_III.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_RayofHope_III.description>
+	<!-- Firebolt-->
+	<TM_Firebolt.label>Ateş Oku</TM_Firebolt.label>
+	<TM_Firebolt.description>Hasar veren ve hedefi ateşe veren kızgın bir magma kütlesi fırlatır.</TM_Firebolt.description>
+	<!-- EN: Fireball-->
+	<TM_Fireball.label>Ateş Topu</TM_Fireball.label>
+	<TM_Fireball.description>Devasa, yavaş hareket eden bir ateş topu fırlatır. Hedef alanda yıkım yaratır ve ateşli bir patlama oluşturur.</TM_Fireball.description>
+	<!-- EN: Fireclaw-->
+	<TM_Fireclaw.label>Ateş Pençesi</TM_Fireclaw.label>
+	<TM_Fireclaw.description>Düşmanlarınızın arasından geçerek ardında yıkım ve ateş bırakan akan alev dalgaları oluşturun.</TM_Fireclaw.description>
+	<!-- EN: Firestorm-->
+	<TM_Firestorm.label>Ateş Fırtınası</TM_Firestorm.label>
+	<TM_Firestorm.description>Ölüm ve yıkım dolu bir meteor fırtınasında elemental ateşin tüm öfkesini çağırır.</TM_Firestorm.description>
+</LanguageData>

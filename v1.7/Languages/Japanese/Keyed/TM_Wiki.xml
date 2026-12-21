@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <LanguageData>
   <TM_WikiTitle>魔導書百科事典</TM_WikiTitle>
   <TM_WikiSearch>検索:</TM_WikiSearch>
@@ -117,7 +117,9 @@
   <TM_WikiSim_Allowed>利用可能</TM_WikiSim_Allowed>
   <TM_WikiSim_Blocked>利用不可</TM_WikiSim_Blocked>
   <TM_WikiMech_AbilityBar_Title>アビリティバー＆ロードアウト</TM_WikiMech_AbilityBar_Title>
-  <TM_WikiMech_AbilityBar_Body>高レベルの魔術師や複合クラスのコマンドバーをすっきり整理できます。\n\nロードアウト: 「アビリティバー」ボタンで全RWoMスキルの一括非表示や、最大6種のカスタム構成（戦闘・治療・内政など）を作成可能。Shift＋クリックで即座に切り替えられます。アイコン角のバッジで [AUTO]（自動発動）と [AURA]（維持オーラ）を瞬時に判別できます。\n\nホットキー＆旧アイコン切替: 「Mod設定 -&gt; ホットキー」からスキルスロット1〜10、エーテル流オーバーレイ（F7マップ / F8惑星）、魔導書、コロニー・アトラス、ロードアウト切替を再設定可能。「表示」設定では新版アイコンとクラシック（旧版）アイコンを切り替えられます。Perspective Shiftのアバター操作にも対応。</TM_WikiMech_AbilityBar_Body>
+  <TM_WikiMech_AbilityBar_Body>高レベルの魔術師や複合クラスのコマンドバーをすっきり整理できます。\n\nロードアウト: 「アビリティバー」ボタンで全RWoMスキルの一括非表示や、最大6種のカスタム構成（戦闘・治療・内政など）を作成可能。Shift＋クリックで即座に切り替えられます。アイコン角のバッジで [AUTO]（自動発動）と [AURA]（維持オーラ）を瞬時に判別できます。\n\nホットキー＆旧アイコン切替: 「Mod設定 -&gt; ホットキー」からスキルスロット1〜10、エーテル流オーバーレイ（F7マップ / F8惑星）、魔導書、コロニー・アトラス、ロードアウト切替を再設定可能。「表示」設定では新版アイコンとクラシック（旧版）アイコンを切り替えられます。Perspective Shiftのアバター操作にも対応。
+
+RimHUD、[LFS] UI Rethemed、Alpha Books、ICE: Codex、In-game wiki に対応。平時の囚人・非徴兵奴隷のオーラ非表示、ブライトメイジの光UI・スーパーソルジャー専用武器表示を改善。</TM_WikiMech_AbilityBar_Body>
   <TM_WikiSim_Bar_Title>現在のロードアウト状態</TM_WikiSim_Bar_Title>
   <TM_WikiSim_Bar_State>{0}の現在モード: {1}（保存済みロードアウト: {2}件）</TM_WikiSim_Bar_State>
   <TM_WikiSim_Bar_Hidden>全RWoMアビリティを非表示中</TM_WikiSim_Bar_Hidden>
@@ -130,15 +132,19 @@
   <TM_WikiMech_Progression_Title>クラス進行と専門系統</TM_WikiMech_Progression_Title>
   <TM_WikiMech_FleshDev_Title>肉体進化（アンデッドの従僕）</TM_WikiMech_FleshDev_Title>
   <TM_WikiMech_FleshDev_Body>蘇生されたアンデッドは「肉体進化」を通じて成長し、「捕食」や特化した戦闘・労働特性を解放できます。\n\n自動捕食と貴重遺体の保護: アンデッドの「自動捕食」を有効にする（またはネクロマンサー／リッチの一括制御・停止ボタンを使う）と、倒れた敵襲者の遺体を自動回収して捕食します（HAR異種族の遺体にも完全対応）。「貴重な遺体を保護」をオンにしておけば、入植者や希少な獲物、指定済み遺体を食べることはありません。\n\n武器の自動装備は初期状態でオフになっており、許可しない限りコロニーの装備を持ち出しません。</TM_WikiMech_FleshDev_Body>
-  <TM_WikiMech_ColonyAtlas_Title>コロニー・アトラス、知識の樹、発展の手記</TM_WikiMech_ColonyAtlas_Title>
-  <TM_WikiMech_ColonyAtlas_Body>「コロニー・アトラス」（画面下部のアトラスタブ）は、拠点全体のすべての入植者を恒久的に強化する共有パッシブ成長ツリーです。\n\n知識の樹: 「知識の樹」研究プロジェクトで解放されます。オークの木と同様に約30日で成長し、伐採すると「知識の木材」を収穫できます。知識の木材は魔力を帯びた堅木で、書写素材としても、洗練された魔導家具・彫刻・壁・扉の建材としても利用可能です。\n\n発展の手記: 書写台にて「知識の木材」と「未加工マジサイト」から作成（単体または4個まとめ製作レシピ）できるほか、クエスト報酬としても獲得できます。アトラスタブ内で発展の手記を消費し、内政・戦闘・秘術・生存ボーナスを備えた接続ノードを次々と解放していきましょう。</TM_WikiMech_ColonyAtlas_Body>
+  <TM_WikiMech_ColonyAtlas_Title>コロニーアトラス・コロニーの心臓・サブコア</TM_WikiMech_ColonyAtlas_Title>
+  <TM_WikiMech_ColonyAtlas_Body>コロニーアトラスは「コロニーの心臓」（マップに1基、解放ノード負荷に応じてエーテルまたはマギサイトを消費）と、8.9マス以内に建設する「アトラス・サブコア」（1基につき第3環以降のサブブランチ1系統を維持）によって稼働します。
+
+知識の樹: エーテル流ON時は本数が増えるほど周囲のマナ吸収が非線形に増加し、50%未満で減速・20%未満で成長停止します（OFF時はマップ上限5本）。
+
+聖典・印章・コアの欠片: 第1環は発展の記録、第2〜4環とLv.2以上の強化はエーテル聖典（記録2＋マギサイト150＋純粋マナ結晶または翡翠と金）を使用します。クエスト報酬の古代公理の断片10個で知識の印章1個を合成し、第2環の解放や強化上限（最大Lv.6）を引き上げられます。商人限定のコアの欠片を解析すると心臓安定化 I/II/III（消費 -20% / -40% / -60%）が解放されます。
+
+追加：発展の記録・古代公理の破片がバニラクエスト報酬に出現。知識の木はエーテル枯渇時に枯死。MOD設定で消費速度・比率を調整可能。</TM_WikiMech_ColonyAtlas_Body>
   <TM_ShowClassAura>魔術師と戦士の足元にクラスオーラを表示</TM_ShowClassAura>
   <TM_ShowClassAuraDesc>魔法および武術クラスを持つポーンの足元に淡い色のオーラを描画します。プレイヤーの入植者は徴兵中のみ表示され、敵対および中立ポーンは常時表示されます。</TM_ShowClassAuraDesc>
   <TM_OpenModGuide>クラス＆魔法ガイド（魔導書百科事典）</TM_OpenModGuide>
   <TM_OpenModGuideDesc>すべてのクラス、呪文、武術技、召喚生物、ゴーレム、およびシステム解説を網羅した「A RimWorld of Magic」対話型ガイドを開きます。</TM_OpenModGuideDesc>
   <TM_WikiClassAbilityRoster>クラスの呪文・技能一覧（{0}）— クリックでランク詳細とプレビューを表示</TM_WikiClassAbilityRoster>
-
-  <!-- Aether Flow, Prosthetics, Reactions & Progression 1.7.2.94 -->
   <TM_WikiFilter_Aether>エーテル</TM_WikiFilter_Aether>
   <TM_WikiMechCat_Aether>エーテルと地脈</TM_WikiMechCat_Aether>
   <TM_WikiSim_DisabledShort>無効</TM_WikiSim_DisabledShort>
@@ -164,7 +170,9 @@
   <TM_WikiSim_Aether_ImpDesc_Necrotic>遺体や腐敗から漂う死の瘴気。死霊術とアンデッドを強化し、生者を疲弊させます。</TM_WikiSim_Aether_ImpDesc_Necrotic>
   <TM_WikiSim_Aether_ImpDesc_Void>Anomalyモノリス等から滲み出る虚空の霧。精神を蝕み、対魔法虚空兵器の源となります。</TM_WikiSim_Aether_ImpDesc_Void>
   <TM_WikiMech_AetherEng_Title>エーテル建築、ポンプ網、坩堝と対魔法装備</TM_WikiMech_AetherEng_Title>
-  <TM_WikiMech_AetherEng_Body>環境マナを制御・貯蔵・兵器化し、魔術師にも非魔術師にも戦術的な切り札を与えます。\n\nパッシブ建築（魔導建築＆マナ貯蔵）: 電力不要で気流を操る導魔壁、遮魔壁、濾過壁（不純物除去）、エーテル格子、魔導ダクト、知識の木材／マジサイト／アルカレウム彫刻、エーテル貯蔵槽。\n\n電力ネットワーク（エーテル工学）: 選択式エーテルポンプで指定エッセンスを導管から放出口へ送出（待機電力10%＋開始／停止しきい値設定対応）。エーテルアストロラーベは72時間先の奔流を予測し、結晶化装置は5種のマナ結晶と迫撃砲弾を生成。マナ坩堝はマジサイトを環境マナへ変換し、上限密度設定・燃料凍結待機・作業中のみ稼働するエコモードを備えています。\n\n非魔術師向け対魔法装備: モジュラー・エーテルベルト、敵魔術師を沈黙させる非致死性の死霊／虚空エーテル沈黙手榴弾（敵AIも戦術使用します）、野戦エーテル抑制機、エーテルアークタレット。</TM_WikiMech_AetherEng_Body>
+  <TM_WikiMech_AetherEng_Body>環境マナを制御・貯蔵・兵器化し、魔術師にも非魔術師にも戦術的な切り札を与えます。\n\nパッシブ建築（魔導建築＆マナ貯蔵）: 電力不要で気流を操る導魔壁、遮魔壁、濾過壁（不純物除去）、エーテル格子、魔導ダクト、知識の木材／マジサイト／アルカレウム彫刻、エーテル貯蔵槽。\n\n電力ネットワーク（エーテル工学）: 選択式エーテルポンプで指定エッセンスを導管から放出口へ送出（待機電力10%＋開始／停止しきい値設定対応）。エーテルアストロラーベは72時間先の奔流を予測し、結晶化装置は5種のマナ結晶と迫撃砲弾を生成。マナ坩堝はマジサイトを環境マナへ変換し、上限密度設定・燃料凍結待機・作業中のみ稼働するエコモードを備えています。\n\n非魔術師向け対魔法装備: モジュラー・エーテルベルト、敵魔術師を沈黙させる非致死性の死霊／虚空エーテル沈黙手榴弾（敵AIも戦術使用します）、野戦エーテル抑制機、エーテルアークタレット。
+
+追加：エーテルトラップ、結晶化器の5倍エーテル（500/600/700）と1日（60,000 ticks）生成、床下導管、14種の新石器/中世建築（Medieval Overhaul無電力）、鐘型抑制器の4結晶装填＆結晶発光、ポマナの弱放出（上限115%）。</TM_WikiMech_AetherEng_Body>
   <TM_WikiMech_ArcaneProsthetics_Title>魔導義肢、ゴーレマンサーのルーンと結晶オーバーチャージ</TM_WikiMech_ArcaneProsthetics_Title>
   <TM_WikiMech_ArcaneProsthetics_Body>ルーン義肢とゴーレマンサーの共鳴で入植者を強化します。\n\n魔導＆至高インプラント: 「魔導義肢」「至高インプラント」研究で解放（Jewelry導入時はダイヤモンド／ルビー／サファイアでの1:1宝石代用に対応）。下位／上位魔導インプランターを使えば手術外傷なしで義手・義足・魔眼・脊椎・内臓を装着できます。\n\nゴーレマンサーのルーン＆共鳴: ルーン刻印手術は「ルーン彫刻」を習得したゴーレマンサーのみ実行可能（未加工マジサイト100＋マナポーション1で部位効率+20/+24/+28/+32%。既存ルーンの上書き強化はマジサイト40＋マナポーション1）。魔導義肢に刻印すると「魔導義肢共鳴」が覚醒し、追加効率・呪文威力・クールダウン短縮・秘術過負荷の苦痛耐性を得ます。\n\n7日間結晶オーバーチャージ: 装着済みの魔導インプラントに「純粋マナ結晶」を使用すると、7日間ステータス補正と効率が+25%強化されます。</TM_WikiMech_ArcaneProsthetics_Body>
   <TM_WikiSim_Implant_Title>シナジー計算機: 魔導義肢 + ルーン + 結晶強化</TM_WikiSim_Implant_Title>
@@ -179,4 +187,12 @@
   <TM_WikiMech_VfxReactions_Title>属性反応（エレメンタルコンボ）＆GPUシェーダー段階</TM_WikiMech_VfxReactions_Title>
   <TM_WikiMech_VfxReactions_Body>属性魔法を掛け合わせて戦術コンボを発動し、RimWorld 1.7 Waylith GPUシェーダーの描画段階を調整できます。\n\n5つの属性反応: 融解（炎＋氷：熱衝撃と装甲脆弱化）、感電伝導（雷＋氷／雨：濡れた敵や凍結対象への連鎖電撃）、蝕（聖光＋影：光闇の爆縮）、紅蓮砕氷（血＋氷：凍血爆発と出血増幅）、野火（自然／ドルイド＋炎：燃え広がる茨の劫火）。\n\n3段階のGPUエフェクト品質: 初回起動ダイアログまたは「Mod設定 -&gt; 表示」にて、クラシック（軽量）、エンハンスド（標準シェーダー）、ウルトラ（空間歪曲・雷弧・衝撃波・天候シェーダー）を切り替えられます。</TM_WikiMech_VfxReactions_Body>
   <TM_WikiMech_Progression_RespecAndPlan>スキルリセット（Respec）＆事前育成プランナー（Plan SP）: 魔導書の「リセット」ボタンで消費済みSPを払い戻して再振り分けでき、「SP計画」モードを使えば将来の強化順を事前予約できます。レベルアップ時に計画通り自動習得され、ポップアップで進行が止まりません。</TM_WikiMech_Progression_RespecAndPlan>
+  <TM_WikiMech_NecroControl_Title>アンデッド制御上限とネクロマンティック・オベリスク</TM_WikiMech_NecroControl_Title>
+  <TM_WikiMech_NecroControl_Body>環境エーテル維持、Biotech式制御スロット、オベリスクでアンデッド軍勢の暴走を防ぎます。
+
+環境エーテル維持と50%/100%バッファ：エーテル流有効時、アンデッドは隠しバッファを50%以下で周囲のエーテルから100%まで補充し、不足時のみ術者のマナを消費します。
+
+累進ペナルティ：基本安全上限は5スロット（体格&gt;=1.5の大型モンスターは2スロット）。超過5スロットごとに個人マナ倍率が x1 → x2 → x2.5 → x3 → x3.5… と急増します。
+
+制御オベリスク：「コロニーの心臓」研究で解放（術者1人・1マップ最大4基、心臓から8.9マス以内）。死霊結晶1個/2日（最大5個格納）、稼働中1基あたり+5スロット（最大25）。</TM_WikiMech_NecroControl_Body>
 </LanguageData>

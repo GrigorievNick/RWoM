@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>marca anuladora</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>O selo de separação de um caçador de bruxas. Este colono não pode lançar feitiços mágicos até a marca desaparecer.</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>cortado</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>proteção contra feitiçaria</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>A ladainha de um caçador de bruxas protege este colono da magia hostil.</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>ordem de instrução</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>A seguir a ordem de combate do instrutor: move-se e ataca mais depressa e resiste ao choque de dor.</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>disciplina de ferro</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>Um instrutor endureceu a vontade deste colono: menos dor, nervos mais firmes e trabalho mais rápido.</TM_IronDisciplineHD.description>
+</LanguageData>

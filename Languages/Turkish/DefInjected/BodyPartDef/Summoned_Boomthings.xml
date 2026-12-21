@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_PoppiBody.label>gövde</TM_PoppiBody.label>
+  <TM_PoppiTail.label>kuyruk</TM_PoppiTail.label>
+  <TM_PoppiPaw.label>pati</TM_PoppiPaw.label>
+  <TM_PoppiHead.label>baş</TM_PoppiHead.label>
+  <TM_PoppiSkull.label>kafatası</TM_PoppiSkull.label>
+  <TM_PoppiBrain.label>beyin</TM_PoppiBrain.label>
+  <TM_PoppiEye.label>göz</TM_PoppiEye.label>
+  <TM_PoppiEar.label>kulak</TM_PoppiEar.label>
+  <TM_PoppiNose.label>burun</TM_PoppiNose.label>
+  <TM_PoppiAnimalJaw.label>çene</TM_PoppiAnimalJaw.label>
+  <TM_PoppiNeck.label>boyun</TM_PoppiNeck.label>
+  <TM_PoppiRibcage.label>göğüs kafesi</TM_PoppiRibcage.label>
+  <TM_PoppiSpine.label>omurga</TM_PoppiSpine.label>
+  <TM_PoppiLeg.label>bacak</TM_PoppiLeg.label>
+  <TM_PoppiFoot.label>ayak</TM_PoppiFoot.label>
+  <TM_PoppiHeart.label>kalp</TM_PoppiHeart.label>
+  <TM_PoppiLung.label>akciğer</TM_PoppiLung.label>
+  <TM_PoppiKidney.label>böbrek</TM_PoppiKidney.label>
+  <TM_PoppiLiver.label>karaciğer</TM_PoppiLiver.label>
+  <TM_PoppiStomach.label>mide</TM_PoppiStomach.label>
+</LanguageData>

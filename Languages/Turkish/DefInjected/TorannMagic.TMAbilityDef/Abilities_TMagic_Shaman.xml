@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Totems-->
+	<TM_Totems.label>Totemler</TM_Totems.label>
+	<TM_Totems.description>Totemler, bir elemental ruhu fiziksel dünyaya bağlayarak totemin yakınındaki nesneleri etkilemesine olanak tanıyan bir büyü biçimidir. Bu yetenek tüm totem türleri üzerindeki kontrolü artırır.</TM_Totems.description>
+	<!-- Create lightning totem-->
+	<TM_SummonTotemLightning.label>Totem: Yıldırım</TM_SummonTotemLightning.label>
+	<TM_SummonTotemLightning.description>Hedef alanda bir yıldırım totemi oluşturur. 1 oyun saati sürer ve her 2-3 saniyede bir 40 metre yarıçapındaki düşmanlara elektrik boşaltır.</TM_SummonTotemLightning.description>
+	<!-- Create earth totem-->
+	<TM_SummonTotemEarth.label>Totem: Toprak</TM_SummonTotemEarth.label>
+	<TM_SummonTotemEarth.description>Hedef alanda bir toprak totemi oluşturur. 1 oyun saati sürer ve her 3-4 saniyede bir 5 kare içindeki tüm piyonları sendeleten sarsıntılar yayar.</TM_SummonTotemEarth.description>
+	<!-- Create healing totem-->
+	<TM_SummonTotemHealing.label>Totem: İyileştirme</TM_SummonTotemHealing.label>
+	<TM_SummonTotemHealing.description>Hedef konumda bir iyileştirme totemi oluşturur. 1 oyun saati sürer ve yakındaki piyonları düzenli olarak iyileştirir.</TM_SummonTotemHealing.description>
+	<!-- Chain Lightning-->
+	<TM_ChainLightning.label>Zincirleme Yıldırım</TM_ChainLightning.label>
+	<TM_ChainLightning.description>İlk hedefine çarptıktan sonra dallanan güçlü bir yıldırım boşalması.</TM_ChainLightning.description>
+	<!-- Enrage-->
+	<TM_Enrage.label>Öfkelendir</TM_Enrage.label>
+	<TM_Enrage.description>Hedefe, duygularının (ruh hâlinin) savaş öfkesi için yakıt olmasını sağlayan bir büyü yapar. Tüm duygular tükendiğinde büyü kendiliğinden söner. Zihni açıksa düşman hedefler anında çılgına döner.
+
+Öfkelenmiş piyon gelişmiş hareket ve el hâkimiyeti ile artırılmış acı direnci kazanır, sersemletilemez ve yakın dövüş hasarı öfke gücüne eşit bir yüzde kadar artar (%20-50 hasar bonusu).</TM_Enrage.description>
+	<!-- Hex-->
+	<TM_Hex.label>Uğursuzluk</TM_Hex.label>
+	<TM_Hex.description>Uğursuzluk (I) - piyonlara uğursuzluk yükler, lanetli hedeflere ek etkiler uygulanabilir. 6 oyun saati sonra geçer.
+
+Maksimum hedef sayısı: 4
+Yarıçap: 3
+Menzil: 36
+Hazırlık: 1 sn.</TM_Hex.description>
+	<TM_Hex_I.label>Uğursuzluk</TM_Hex_I.label>
+	<TM_Hex_I.description>Uğursuzluk (II) - piyonlara uğursuzluk yükler, lanetli hedeflere ek etkiler uygulanabilir. 6 oyun saati sonra geçer.
+
+Maksimum hedef sayısı: 5
+Yarıçap: 3
+Menzil: 40
+Hazırlık: 0,8 sn.</TM_Hex_I.description>
+	<TM_Hex_II.label>Uğursuzluk</TM_Hex_II.label>
+	<TM_Hex_II.description>Uğursuzluk (III) - piyonlara uğursuzluk yükler, lanetli hedeflere ek etkiler uygulanabilir. 6 oyun saati sonra geçer.
+
+Maksimum hedef sayısı: 5
+Yarıçap: 4
+Menzil: 43
+Hazırlık: 0,7 sn.</TM_Hex_II.description>
+	<TM_Hex_III.label>Uğursuzluk</TM_Hex_III.label>
+	<TM_Hex_III.description>Uğursuzluk (IV) - piyonlara uğursuzluk yükler, lanetli hedeflere ek etkiler uygulanabilir. 6 oyun saati sonra geçer.
+
+Maksimum hedef sayısı: 6
+Yarıçap: 4
+Menzil: 45
+Hazırlık: 0,6 sn.</TM_Hex_III.description>
+	<TM_Hex_Pain.label>Acı (Uğursuzluk)</TM_Hex_Pain.label>
+	<TM_Hex_Pain.description>Uğursuzluk altındaki tüm piyonlar şiddetli acı hisseder.</TM_Hex_Pain.description>
+	<TM_Hex_CriticalFail.label>Kritik Başarısızlık (Uğursuzluk)</TM_Hex_CriticalFail.label>
+	<TM_Hex_CriticalFail.description>Uğursuzluk altındaki tüm hedeflere aşırı şanssızlık getiren kısa süreli bir lanet uygular.</TM_Hex_CriticalFail.description>
+	<TM_Hex_MentalAssault.label>Zihinsel Baskı (Uğursuzluk)</TM_Hex_MentalAssault.label>
+	<TM_Hex_MentalAssault.description>Uğursuzluk altındaki tüm hedeflerin dramatik ve muhtemelen ezici bir duygu patlaması yaşamasına neden olur.</TM_Hex_MentalAssault.description>
+	<!-- Spirit Wolves-->
+	<TM_SpiritWolves.label>Ruh Kurtları</TM_SpiritWolves.label>
+	<TM_SpiritWolves.description>Bir ruh kurdu sürüsü çağırır. Ruh kurtları zırhı yok sayan ve sersemleten zihinsel hasar verir.
+
+Menzil: 50
+Hazırlık: 3 saniye
+Bekleme: 120 saniye</TM_SpiritWolves.description>
+	<TM_SpiritWolves_I.label>Ruh Kurtları (I)</TM_SpiritWolves_I.label>
+	<TM_SpiritWolves_I.description>Bir ruh kurdu sürüsü çağırır. Ruh kurtları zırhı yok sayan ve sersemleten zihinsel hasar verir.
+
+Menzil: 55
+Hazırlık: 2,7 sn
+Bekleme: 110 sn</TM_SpiritWolves_I.description>
+	<TM_SpiritWolves_II.label>Ruh Kurtları (II)</TM_SpiritWolves_II.label>
+	<TM_SpiritWolves_II.description>Bir ruh kurdu sürüsü çağırır. Ruh kurtları zırhı yok sayan ve sersemleten zihinsel hasar verir.
+
+Menzil: 60
+Hazırlık: 2,5 sn
+Bekleme: 100 sn</TM_SpiritWolves_II.description>
+	<TM_SpiritWolves_III.label>Ruh Kurtları (III)</TM_SpiritWolves_III.label>
+	<TM_SpiritWolves_III.description>Bir ruh kurdu sürüsü çağırır. Ruh kurtları zırhı yok sayan ve sersemleten zihinsel hasar verir.
+
+Menzil: 65
+Hazırlık: 2,4 sn
+Bekleme: 90 sn</TM_SpiritWolves_III.description>
+	<!-- Guardian Spirit-->
+	<TM_GuardianSpirit.label>Koruyucu Ruh</TM_GuardianSpirit.label>
+	<TM_GuardianSpirit.description>Bir koruyucu ruh çağırır. Koruyucu ruhlar benzersiz güçlere ve yeteneklere sahip kudretli hayvanlar olarak tezahür eder.
+
+Ayı Ruhu - korumayı ve metaneti simgeler; bu tehlikeli yaratığı görmezden gelmeyi düşünen herkese meydan okuyan bir kükreme çıkarır.
+
+Firavun Faresi Ruhu - kurnazlığı ve çevikliği simgeler; ölümcül bir gizli saldırı gerçekleştirmek için ruhlar diyarından süzülüp geçebilir.
+
+Kuzgun Ruhu - büyüyü ve sezgiyi simgeler; düşmanlara lanet okur ve efendisinin bilgeliğini artırır.
+
+Bir kez belirlendikten sonra koruyucu ruhun türü aynı kalır, ancak bir ruh bağlama parşömeni ile zorla değiştirilebilir.</TM_GuardianSpirit.description>
+	<TM_DismissGuardianSpirit.label>Koruyucu Ruhu Gönder</TM_DismissGuardianSpirit.label>
+	<TM_DismissGuardianSpirit.description>Koruyucu ruhu ruhlar diyarına dönmesi için serbest bırakır.</TM_DismissGuardianSpirit.description>
+</LanguageData>

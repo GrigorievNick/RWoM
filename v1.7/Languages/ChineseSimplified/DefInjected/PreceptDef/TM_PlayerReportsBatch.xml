@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>猎巫人</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>立誓追猎失控巫术之人。猎巫人主持斩断魔法仪式，能为施法者烙下印记使其与法力断绝，并护佑友方抵御敌对魔法。</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>操练官</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>武道信条的守护者。操练官主持赐予武力仪式，将友方操练成迅捷坚韧的战斗力量，并以钢铁纪律磨砺个别武者。</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>鄙视武者</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>以剑为生者皆是莽夫，威胁着文明生活。殖民地中每一个受训的杀手都提醒着我们本应抛下的暴力。</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>尊重武者</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>纪律严明的武者保全了我们的性命。锤炼身体、精通武器之人值得我们的尊重。</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>崇敬武者</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>武艺精湛乃是最高的使命。武者受到如贵族般的尊崇，而从未踏上钢铁之路的人则被人轻视。</TM_Warriors_Venerated.description>
+</LanguageData>

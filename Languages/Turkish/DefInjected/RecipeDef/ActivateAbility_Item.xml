@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <AdministerShardOfExtraction.label>özütleme parçası uygula</AdministerShardOfExtraction.label>
+  <AdministerShardOfExtraction.description>Bir piyondan dövüş ve arkana özünü özütler. Bu, piyonun sınıfını kalıcı olarak kaldırıp öze dönüştüren tek kullanımlık bir eşyadır. Öz, sınıf deneyimi kazanmak için kullanılabilir. Parça, özütleme işleminden sonra yok olur.</AdministerShardOfExtraction.description>
+  <AdministerShardOfExtraction.jobString>Özütleme parçası kullanılıyor.</AdministerShardOfExtraction.jobString>
+</LanguageData>

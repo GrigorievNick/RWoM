@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritTD.label>ruh</TM_SpiritTD.label>
+  <TM_SpiritTD.description>Bilinmeyen bir güç tarafından maddi düzleme bağlanmış gezgin bir ruh.</TM_SpiritTD.description>
+  <TM_SpiritTD.tools.0.label>ruh dokunuşu</TM_SpiritTD.tools.0.label>
+  <TM_SpiritTD_Corpse.label>ruh cesedi</TM_SpiritTD_Corpse.label>
+  <TM_SpiritTD_Corpse.description>ruh cesedi</TM_SpiritTD_Corpse.description>
+</LanguageData>

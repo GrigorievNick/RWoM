@@ -338,7 +338,8 @@ namespace TorannMagic
             foreach (var ability in family.OfType<TMAbilityDef>())
                 if (ability.childAbilities != null)
                     foreach (var child in ability.childAbilities)
-                        if (child.shouldInitialize) AddRuntimeAbility(comp, child);
+                        if (child.shouldInitialize && !(child == TorannMagicDefOf.TM_ChiBurst && ClassProgression.MonkMartialPath.Path(comp.Pawn) != null))
+                            AddRuntimeAbility(comp, child);
         }
 
         private static void ClearRemovedFlags(object comp, FieldInfo[] flags, HashSet<AbilityDef> removed)

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>Історія</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>Навички</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>Журнал нещодавно застосованих заклинань і бойових прийомів: хто застосував, на яку ціль та чи спрацював автокаст.</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>Історія застосування</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>Пошук заклинання, заклинача, цілі...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>Персонаж</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>Уся колонія</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>Усі</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>Авто</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>Ручн.</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>Очистити</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>Здібності ще не застосовувалися. Тут записуватимуться застосовані заклинання та прийоми із зазначенням заклинача й цілі.</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>Немає записів за поточним фільтром.</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>АВТО</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>РУЧН.</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>На себе</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>Область</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>Маг</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>Ціль</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>МП</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>ВТ</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>Кров</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>Ці</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>Псі</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>Лють</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>Дух</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>Трави</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>щойно</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0} тому</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>Застосував</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>Ціль</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>Режим</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>Витрати</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>Коли</TM_CastHistory_TipWhen>
+</LanguageData>

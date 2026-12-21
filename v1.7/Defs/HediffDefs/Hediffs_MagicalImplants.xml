@@ -26,6 +26,7 @@
   <HediffDef Name="TM_ArcaneAddedPartBase" Abstract="True">
     <hediffClass>Hediff_AddedPart</hediffClass>
     <isBad>false</isBad>
+    <countsAsAddedPartOrImplant>true</countsAsAddedPartOrImplant>
     <defaultLabelColor>(0.55, 0.78, 1.0)</defaultLabelColor>
     <addedPartProps>
       <solid>true</solid>
@@ -359,6 +360,7 @@
         <mpRegenRate>0.30</mpRegenRate>
         <mpCost>-0.08</mpCost>
         <manaSicknessClearPerDay>0.40</manaSicknessClearPerDay>
+        <arcaneWeaknessClearPerDay>12.0</arcaneWeaknessClearPerDay>
         <incompatibleWithManaAllergy>true</incompatibleWithManaAllergy>
       </li>
     </comps>

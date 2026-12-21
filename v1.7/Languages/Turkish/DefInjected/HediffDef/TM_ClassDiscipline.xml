@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ClassDiscipline.label>sınıf disiplini</TM_ClassDiscipline.label>
+  <TM_ClassDiscipline.description>Kabul edilmiş bir disiplin. İlerlemesi piyonla birlikte saklanır; bu sağlık girdisi yalnızca onu gösterir.</TM_ClassDiscipline.description>
+</LanguageData>

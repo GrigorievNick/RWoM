@@ -651,6 +651,10 @@ namespace TorannMagic
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>
                         {
+                            TorannMagicDefOf.TM_AetherBreeze
+                        }),
+                        new MagicPower(new List<AbilityUser.AbilityDef>
+                        {
                             TorannMagicDefOf.TM_PowerNode
                         }),
                         new MagicPower(new List<AbilityUser.AbilityDef>

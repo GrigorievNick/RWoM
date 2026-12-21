@@ -14,10 +14,10 @@ namespace TorannMagic.Weapon
 
         protected override void Impact(Thing hitThing, bool blockedByShield = false)
         {
-            Pawn pawn = this.launcher as Pawn;
+            Thing launcherThing = this.launcher;
+            Pawn pawn = launcherThing as Pawn;
             Map map = base.Map;
-            base.Impact(hitThing);
-            ThingDef def = this.def;
+            IntVec3 impactPos = MageWeaponExplosionUtility.ResolveImpactCell(this, hitThing, map);
             if (pawn != null)
             {
                 CompAbilityUserMagic comp = pawn.GetCompAbilityUserMagic();
@@ -25,21 +25,23 @@ namespace TorannMagic.Weapon
                 {
                     this.arcaneDmg = comp.arcaneDmg;
                 }
-                try
-                {
-                    //TM_MoteMaker.MakePowerBeamMotePsionic(base.Position, map, 12f, 2f, .7f, .1f, .6f);
-                    //List<Thing> thingList = base.Position.GetThingList(map);
-                    //for(int i = 0; i < thingList.Count; i++)
-                    //{
-                    //    DamageEntities(thingList[i], null, this.def.projectile.GetDamageAmount(1, null), TMDamageDefOf.DamageDefOf.TM_BlazingPower, pawn);
-                    //}
-                    
-                    GenExplosion.DoExplosion(base.Position, map, this.def.projectile.explosionRadius, TMDamageDefOf.DamageDefOf.TM_BlazingPower, this.launcher, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * this.arcaneDmg), 2, SoundDefOf.Crunch, def, this.equipmentDef, null, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.0f, true);
-                }
-                catch
-                {
-                    //don't care
-                }
+            }
+            base.Impact(hitThing, blockedByShield);
+            if (blockedByShield || pawn == null || map == null || !impactPos.IsValid || !impactPos.InBounds(map)
+                || MageWeaponExplosionUtility.IsShooterSelfCell(this, launcherThing, impactPos))
+            {
+                return;
+            }
+            ThingDef def = this.def;
+            try
+            {
+                float radius = this.def.projectile.explosionRadius;
+                var ignored = MageWeaponExplosionUtility.BuildSafeWeaponIgnoreList(this, launcherThing, map, impactPos, radius);
+                GenExplosion.DoExplosion(impactPos, map, radius, TMDamageDefOf.DamageDefOf.TM_BlazingPower, launcherThing, Mathf.RoundToInt(this.def.projectile.GetDamageAmount(1, null) * this.arcaneDmg), 2, SoundDefOf.Crunch, def, this.equipmentDef, this.intendedTarget.Thing, null, 0f, 1, null, null, 0, false, null, 0f, 1, 0.0f, true, ignoredThings: ignored);
+            }
+            catch
+            {
+                //don't care
             }
         }
     }

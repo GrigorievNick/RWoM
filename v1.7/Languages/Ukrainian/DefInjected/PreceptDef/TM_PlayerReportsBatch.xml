@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>мисливець на відьом</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>Присяжний переслідувач безконтрольного чаклунства. Мисливець на відьом проводить ритуал відсічення магії, може таврувати заклиначів, відрізаючи їх від потоків мани, і захищає союзників від ворожої магії.</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>майстер муштри</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>Хранитель військового кредо. Майстер муштри проводить ритуал дарування сили, перетворює союзників на швидкий і стійкий загін і гартує окремих воїнів залізною дисципліною.</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>воїнів зневажають</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>Ті, хто живе мечем, — грубіяни й загроза цивілізованому життю. Кожен навчений убивця в колонії нагадує про насильство, яке нам слід було б залишити позаду.</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>воїнів поважають</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>Дисципліновані воїни бережуть нам життя. Ті, хто гартує тіло й володіє зброєю, заслуговують на повагу.</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>воїнів шанують</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>Бойова майстерність — найвище покликання. Воїнів шанують нарівні зі знаттю, а тих, хто так і не став на шлях сталі, ставлять нижче.</TM_Warriors_Venerated.description>
+</LanguageData>

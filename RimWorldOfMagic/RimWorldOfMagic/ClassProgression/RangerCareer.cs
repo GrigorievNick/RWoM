@@ -120,10 +120,18 @@ namespace TorannMagic.ClassProgression
         {
             var path = Path(might.Pawn);
             if (path == null) return;
+            LearnPassive(might, TorannMagicDefOf.TM_RangerTraining);
+            LearnPassive(might, TorannMagicDefOf.TM_BowTraining);
             Grant(might, TorannMagicDefOf.TM_AnimalFriend);
             RangerMastery.Restore(might);
             RangerAscension.Restore(might, path);
             if (path.Stage >= InitiationStage.Adept) Grant(might, TorannMagicDefOf.TM_PoisonTrap);
+        }
+
+        private static void LearnPassive(CompAbilityUserMight might, TMAbilityDef ability)
+        {
+            var owner = Owner(might, ability);
+            if (owner != null) owner.learned = true;
         }
 
         private static void Grant(CompAbilityUserMight might, TMAbilityDef ability)

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AnimaMeditationMotes>Anima ağacı meditasyon görselleri</TM_AnimaMeditationMotes>
+  <TM_AnimaMeditationMotesDesc>Bir Anima Ağacı yakınında meditasyon yaparken kimin arkana/psiyonik akış parçacıkları yayacağını kontrol eder. Mana, Dayanıklılık veya Psi-odak yenilenme bonuslarını etkilemez.</TM_AnimaMeditationMotesDesc>
+  <TM_AnimaMeditationMotes_Off>Kapalı</TM_AnimaMeditationMotes_Off>
+  <TM_AnimaMeditationMotes_ClassUsersOnly>Yalnızca sınıf kullanıcıları</TM_AnimaMeditationMotes_ClassUsersOnly>
+  <TM_AnimaMeditationMotes_Everyone>Herkes</TM_AnimaMeditationMotes_Everyone>
+  <TM_Resource_Mana>Mana</TM_Resource_Mana>
+  <TM_Resource_Stamina>Dayanıklılık</TM_Resource_Stamina>
+  <TM_Upkeep_Undead>Ölümsüz bakımı</TM_Upkeep_Undead>
+  <TM_Upkeep_Minions>Çağrılan hizmetkârlar</TM_Upkeep_Minions>
+  <TM_Upkeep_EarthSprites>Toprak perileri</TM_Upkeep_EarthSprites>
+  <TM_Upkeep_Sigils>Golemmansör damgaları</TM_Upkeep_Sigils>
+  <TM_Upkeep_Paracyte>Parasit / arkana yoğunluğu</TM_Upkeep_Paracyte>
+  <TM_Upkeep_Syrrium>Syrrium / Pomana odağı</TM_Upkeep_Syrrium>
+  <TM_Upkeep_SpiritStance>Ruh kaynaklı savaş duruşu</TM_Upkeep_SpiritStance>
+  <TM_Upkeep_ReservedMax>Ayrılan maks.</TM_Upkeep_ReservedMax>
+  <TM_Upkeep_NetRate>Net yenilenme</TM_Upkeep_NetRate>
+  <TM_Upkeep_Day>gün</TM_Upkeep_Day>
+  <TM_Upkeep_DayShort>g</TM_Upkeep_DayShort>
+  <TM_Upkeep_Header>Etkin rezervasyonlar ve değiştiriciler:</TM_Upkeep_Header>
+  <TM_Upkeep_MaxShort>maks.</TM_Upkeep_MaxShort>
+  <TM_AbilityBar_AutoOff>Elle</TM_AbilityBar_AutoOff>
+  <TM_AbilityBar_AutoDrafted>Seferber</TM_AbilityBar_AutoDrafted>
+  <TM_AbilityBar_AutoUndrafted>Seferber dışı</TM_AbilityBar_AutoUndrafted>
+  <TM_Alert_UndeadUpkeep_Label>Ölümsüz mana açığı</TM_Alert_UndeadUpkeep_Label>
+  <TM_Alert_UndeadUpkeep_Desc>Bir veya daha fazla Nekromansör ya da Lich, Ölümsüz köleleri ayakta tutarken kritik derecede düşük manaya sahip. Mana yenilenmesi artmazsa veya köleler dağıtılmazsa Ölümsüzler çökecek ya da mana hastalığı tetiklenecek.</TM_Alert_UndeadUpkeep_Desc>
+  <TM_Alert_GolemCritical_Label>Golem kritik durumu</TM_Alert_GolemCritical_Label>
+  <TM_Alert_GolemCritical_Desc>Etkin bir koloni Goleminin arkana enerjisi kritik derecede düşük, ağır hasarlı veya yapısal parçaları eksik. Şarj ve onarım için onu Golem İş İstasyonuna geri gönder.</TM_Alert_GolemCritical_Desc>
+  <TM_Alert_ClassMilestone_Label>Büyü Kitabı ilerleyişi hazır</TM_Alert_ClassMilestone_Label>
+  <TM_Alert_ClassMilestone_Desc>Bir veya daha fazla kolonist bir sınıf sınavını tamamladı, bir aşama ilerlemesinin / kitap teklifinin kilidini açtı veya Büyü Kitabında 4+ harcanmamış yetenek puanı biriktirdi.</TM_Alert_ClassMilestone_Desc>
+  <TM_Alert_ElementalRift_Label>Element Yarığı etkin!</TM_Alert_ElementalRift_Label>
+  <TM_Alert_ElementalRift_Desc>Haritada dengesiz bir Element Yarığı etkin ve yok edilene kadar element saldırıları salmaya devam edecek.</TM_Alert_ElementalRift_Desc>
+  <TM_Alert_LowPortal_Label>Arkana Geçidi düşük şarj</TM_Alert_LowPortal_Label>
+  <TM_Alert_LowPortal_Desc>Eşleşmiş bir Arkana Geçidi %10 arkana şarjının altında ve bir büyücü tarafından yeniden şarj edilene kadar kolonistleri taşıyamayabilir.</TM_Alert_LowPortal_Desc>
+  <TM_Telegraph_Interrupted>Kesintiye uğradı: {0}!</TM_Telegraph_Interrupted>
+  <TM_Telegraph_DeathBlast>Arkana Patlama</TM_Telegraph_DeathBlast>
+  <TM_Settings_Search>Ara:</TM_Settings_Search>
+  <TM_Settings_PresetChallenge>Zorlu</TM_Settings_PresetChallenge>
+  <TM_Settings_PresetEasy>Rahat</TM_Settings_PresetEasy>
+  <TM_Settings_PresetDefault>Varsayılan</TM_Settings_PresetDefault>
+  <TM_SettingsTab_General>Genel</TM_SettingsTab_General>
+  <TM_SettingsTab_AutocastAI>Otomatik Büyü ve YZ</TM_SettingsTab_AutocastAI>
+  <TM_SettingsTab_Display>Ekran ve Görseller</TM_SettingsTab_Display>
+  <TM_SettingsTab_Classes>Sınıflar</TM_SettingsTab_Classes>
+  <TM_SettingsTab_Events>Olaylar ve Misilleme</TM_SettingsTab_Events>
+  <TM_SettingsTab_GolemsFactions>Golemler ve Fraksiyonlar</TM_SettingsTab_GolemsFactions>
+  <TM_Settings_OpenAdvancedDisplay>Gelişmiş Giysi ve Pelerin Derinlik Kaydırmaları...</TM_Settings_OpenAdvancedDisplay>
+  <TM_Settings_EnableAllClasses>Tüm Sınıfları Etkinleştir</TM_Settings_EnableAllClasses>
+  <TM_Settings_DisableAllClasses>Tüm Sınıfları Devre Dışı Bırak</TM_Settings_DisableAllClasses>
+  <TM_DeathRetaliationRadius>Ölüm Misillemesi patlama yarıçapı:</TM_DeathRetaliationRadius>
+  <TM_Grimoire_SwitchColonistTip>Sınıf sahibi kolonistler arasında geçiş yap</TM_Grimoire_SwitchColonistTip>
+  <TM_Grimoire_AutoFollowTip>Başka bir kolonist seçildiğinde Büyü Kitabını otomatik değiştir (mevcut piyonu sabitlemek için tıkla)</TM_Grimoire_AutoFollowTip>
+  <TM_Grimoire_AutoFollowPinnedTip>Büyü Kitabı mevcut piyona sabitlendi (seçili kolonisti otomatik takip etmek için tıkla)</TM_Grimoire_AutoFollowPinnedTip>
+  <TM_Grimoire_SearchHint>Büyü ve beceri ara...</TM_Grimoire_SearchHint>
+  <TM_Grimoire_LearnedOnly>Öğrenildi</TM_Grimoire_LearnedOnly>
+  <TM_Grimoire_PlanMode>BP Planla</TM_Grimoire_PlanMode>
+  <TM_Grimoire_PlanConfirm>Uygula</TM_Grimoire_PlanConfirm>
+  <TM_Grimoire_PlanReset>Sıfırla</TM_Grimoire_PlanReset>
+  <TM_Atlas_ShiftClickPath>Yolu açmak için Shift+Tıkla</TM_Atlas_ShiftClickPath>
+  <TM_Atlas_PathCostSummary>Yol ({0} düğüm): {1} Not ({2})</TM_Atlas_PathCostSummary>
+  <TM_Autocast_ToggleOnTip>Otomatik kullanım: AÇIK (açıp kapatmak için [OTO]'ya tıkla veya yetenek simgesine sağ tıkla)</TM_Autocast_ToggleOnTip>
+  <TM_Autocast_ToggleOffTip>Otomatik kullanım: KAPALI (açıp kapatmak için [OTO]'ya tıkla veya yetenek simgesine sağ tıkla)</TM_Autocast_ToggleOffTip>
+  <TM_SettingsTab_Hotkeys>Kısayollar</TM_SettingsTab_Hotkeys>
+  <TM_Settings_HotkeysHint>Yeniden atamak için bir tuş yuvasına tıkla, temizlemek için sağ tıkla veya × tuşuna bas, varsayılana dönmek için ↺ kullan.</TM_Settings_HotkeysHint>
+  <TM_Settings_ResetAllHotkeys>RWoM Kısayollarını Sıfırla</TM_Settings_ResetAllHotkeys>
+  <TM_Hotkey_None>Yok</TM_Hotkey_None>
+  <TM_Hotkey_ClearTip>Atamayı temizle</TM_Hotkey_ClearTip>
+  <TM_Hotkey_ResetTip>Varsayılan tuşu geri yükle</TM_Hotkey_ResetTip>
+  <TM_CycleAetherSubModeHotkeyDesc>Yerel Mana Akışı katmanını Akış ve Yoğunluk, Safsızlıklar ve Geçirgenlik ve Kanallar arasında değiştirir (kapalıysa katmanı açar).</TM_CycleAetherSubModeHotkeyDesc>
+  <TM_Grimoire_PlanModeTip>Beceri puanı yükseltmelerini önceden sıraya al (0 BP'de bile). Uygula'ya tıklamak mevcut puanları hemen harcar ve kalan geliştirme sırasını kaydeder — piyon seviye atladıkça yükseltmeler rahatsız edici açılır pencereler olmadan sırayla otomatik alınır.</TM_Grimoire_PlanModeTip>
+  <TM_Grimoire_PlanClearSaved>Planı Temizle</TM_Grimoire_PlanClearSaved>
+  <TM_Grimoire_QueuedSpShort>sırada</TM_Grimoire_QueuedSpShort>
+  <TM_UpgradeRuneCarving>rün oymacılığını yükselt</TM_UpgradeRuneCarving>
+  <TM_UpgradeArcaneTattoo>arkana dövmesini yükselt</TM_UpgradeArcaneTattoo>
+  <TM_RuneGuard_NotGolemancer>Rün Oymacılığına sahip Golemmansör gerekir</TM_RuneGuard_NotGolemancer>
+  <TM_RuneGuard_SkillDisabled>Zanaat ve Sanatsallık etkin olmalıdır</TM_RuneGuard_SkillDisabled>
+  <TM_RuneGuard_RankTooLow>rün zaten bu Golemmansörün kademesinde veya üzerinde</TM_RuneGuard_RankTooLow>
+  <TM_RuneGuard_InsufficientMana>yetersiz mana ({0} gerekir)</TM_RuneGuard_InsufficientMana>
+  <TM_RuneGuard_DoctorDisabled>Doktorluk işi etkin olmalıdır</TM_RuneGuard_DoctorDisabled>
+  <TM_RuneGuard_LowSkill>beceri gereksinimlerini karşılamıyor</TM_RuneGuard_LowSkill>
+  <TM_RuneGuard_Incapable>Manipülasyon veya Hareket edemiyor</TM_RuneGuard_Incapable>
+  <TM_ImplantOvercharge_Bracket>Kristal · {0}g</TM_ImplantOvercharge_Bracket>
+  <TM_ImplantOvercharge_TipHeader>Mana Kristali Aşırı Yükü (+1 Kalite Kademesi, {0}g kaldı): +%{1} parça verimliliği, +%25 implant değerleri</TM_ImplantOvercharge_TipHeader>
+  <TM_ImplantOvercharge_StatReport>Kristalle aşırı yüklenmiş büyülü implantlar</TM_ImplantOvercharge_StatReport>
+  <TM_CrystalImplant_GizmoLabel>İmplantı Yükle ({0}g)...</TM_CrystalImplant_GizmoLabel>
+  <TM_CrystalImplant_GizmoDesc>Bir kolonistteki kurulu bir Büyülü İmplanta 1 Saf Mana Kristali aşılayarak kalite kademesini {0} gün boyunca yükselt (+%15 parça verimliliği ve +%25 implant bonusu).</TM_CrystalImplant_GizmoDesc>
+  <TM_CrystalImplant_MenuTitle>Büyülü İmplantı Yükle</TM_CrystalImplant_MenuTitle>
+  <TM_CrystalImplant_NoneInstalled>hiçbir kolonistte büyülü implant yok</TM_CrystalImplant_NoneInstalled>
+  <TM_CrystalImplant_RefreshTag>yenile {0}g</TM_CrystalImplant_RefreshTag>
+  <TM_CrystalImplant_MenuSelf>Kendi {0} ({1}) implantını aşırı yükle [{2}]</TM_CrystalImplant_MenuSelf>
+  <TM_CrystalImplant_MenuPick>Kolonistin büyülü implantını yükle ({0} uygun)...</TM_CrystalImplant_MenuPick>
+  <TM_CrystalImplant_NoActor>Hiçbir yetenekli kolonist Saf Mana Kristaline ulaşamıyor.</TM_CrystalImplant_NoActor>
+  <TM_CrystalImplant_AlreadyActiveTag>etkin {0}g → yenile {1}g</TM_CrystalImplant_AlreadyActiveTag>
+  <TM_CrystalImplant_SuccessMsg>{0} adlı kişinin {1} ({2}) implantı {3} gün boyunca Saf Mana Kristali ile aşırı yüklendi (+%15 parça verimliliği ve +%25 implant değerleri).</TM_CrystalImplant_SuccessMsg>
+  <TM_RunicSynergy_BracketResonant>Rezonanslı</TM_RunicSynergy_BracketResonant>
+  <TM_RunicSynergy_ImplantTip>Golemmansör Rün Rezonansı ({0}): +%{1} parça verimliliği, +%{2} güç, -%{3} bekleme</TM_RunicSynergy_ImplantTip>
+  <TM_RunicSynergy_RuneResonanceTip>Arkana Protez Rezonansı: +%{0} bonus parça verimliliği, +%{1} arkana/savaş gücü, -%{2} yetenek bekleme süresi</TM_RunicSynergy_RuneResonanceTip>
+  <TM_RunicSynergy_AetherModulationTip>Eter Modülasyonu: +%{0} güvenli mana aşırı yükü tavanı, -%{1} Arkana Aşırı Yükü ve Vahşi Eter yükü</TM_RunicSynergy_AetherModulationTip>
+</LanguageData>

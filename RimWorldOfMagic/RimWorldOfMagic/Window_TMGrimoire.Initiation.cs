@@ -125,6 +125,7 @@ namespace TorannMagic
             {
                 var details = chaos.Chaos;
                 text += "\n" + "TM_ChaosProgress".Translate(details?.Practiced ?? 0, details?.DiverseSets ?? 0);
+                text += "\n" + "TM_ChaosRoadmap".Translate();
                 var profileChaos = ClassIdentity.Profile("rwom.chaos");
                 var nextTome = chaos.Stage == InitiationStage.Foundation ? profileChaos?.adeptBook : chaos.Stage == InitiationStage.Adept ? profileChaos?.masterBook : null;
                 if (nextTome != null) text += "\n" + "TM_ProgressionNextBook".Translate(nextTome.LabelCap);
@@ -300,24 +301,67 @@ namespace TorannMagic
             }
         }
 
-        private void OpenTomeRequest(string id)
+        private void OpenTomeRequest(string id, System.Action onQuestOpened = null)
         {
             var pending = ClassTomeQuestOffer.Existing(pawn);
-            if (pending != null) { ClassTomeQuestOffer.Open(pending.quest); Close(); return; }
-            var budget = TomeElementalRift.Budget(StorytellerUtility.DefaultThreatPointsNow(pawn.Map));
-            var riftAvailable = TomeElementalRift.Faction() != null && TomeElementalRift.Kinds(id,budget).Count > 0;
+            if (pending != null) { ClassTomeQuestOffer.Open(pending.quest); onQuestOpened?.Invoke(); Close(); return; }
+            var budget = pawn?.Map != null ? TomeElementalRift.Budget(StorytellerUtility.DefaultThreatPointsNow(pawn.Map)) : 0f;
+            var riftAvailable = pawn?.Map != null && TomeElementalRift.Faction() != null && TomeElementalRift.Kinds(id, budget).Count > 0;
             Find.WindowStack.Add(new FloatMenu(new System.Collections.Generic.List<FloatMenuOption> {
-                new FloatMenuOption("TM_TomeRaidChoice".Translate(), () => CreateTomeEncounter(id,false)),
+                new FloatMenuOption("TM_TomeRaidChoice".Translate(), () => CreateTomeEncounter(id, false, onQuestOpened)),
                 new FloatMenuOption((riftAvailable ? "TM_TomeRiftChoice" : "TM_TomeRiftLocked").Translate(),
-                    riftAvailable ? () => CreateTomeEncounter(id,true) : (System.Action)null)
+                    riftAvailable ? () => CreateTomeEncounter(id, true, onQuestOpened) : (System.Action)null)
             }));
         }
 
-        private void CreateTomeEncounter(string id,bool rift)
+        private void CreateTomeEncounter(string id, bool rift, System.Action onQuestOpened = null)
         {
             TM_SyncedCommands.RequestTomeEncounter(pawn, id, rift); var quest = ClassTomeQuestOffer.Existing(pawn)?.quest;
-            if (quest != null) { ClassTomeQuestOffer.Open(quest); Close(); }
+            if (quest != null) { ClassTomeQuestOffer.Open(quest); onQuestOpened?.Invoke(); Close(); }
             else Messages.Message("TM_TomeQuestUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
+        }
+
+        internal bool HasTomeQuestButton()
+            => ClassTomeQuestOffer.Candidate(pawn) != null || ClassTomeQuestOffer.Existing(pawn) != null;
+
+        internal void DrawTomeQuestButton(Rect rect, System.Action onQuestOpened = null)
+        {
+            var request = ClassTomeQuestOffer.Existing(pawn);
+            var choices = ClassTomeQuestOffer.Candidates(pawn).ToList();
+            bool isAdeptTomeOnly = request == null && choices.Count > 0
+                && ClassIdentity.TryGetState(pawn, out var st)
+                && choices.All(p => st.Find(p.profileId)?.Stage == InitiationStage.Foundation);
+            string reason = request == null ? ClassTomeQuestOffer.UnavailableReason(pawn) : null;
+            string descKey = reason ?? (isAdeptTomeOnly ? "TM_AdeptTomeQuestRequestDesc" : "TM_TomeQuestRequestDesc");
+            string labelKey = request != null ? "TM_TomeQuestView" : (isAdeptTomeOnly ? "TM_AdeptTomeQuestRequest" : "TM_TomeQuestRequest");
+            TooltipHandler.TipRegion(rect, descKey.Translate());
+            bool previousEnabled = GUI.enabled;
+            GUI.enabled = previousEnabled && reason == null;
+            try
+            {
+                if (Widgets.ButtonText(rect, labelKey.Translate()))
+                {
+                    if (request != null)
+                    {
+                        ClassTomeQuestOffer.Open(request.quest);
+                        onQuestOpened?.Invoke();
+                        Close();
+                        return;
+                    }
+                    if (choices.Count > 1)
+                    {
+                        Find.WindowStack.Add(new FloatMenu(choices.Select(profile => new FloatMenuOption(
+                            (ClassTomeQuestOffer.RewardBookFor(pawn, profile)?.LabelCap ?? profile.LabelCap).ToString(),
+                            () => OpenTomeRequest(profile.profileId, onQuestOpened))).ToList()));
+                        return;
+                    }
+                    if (choices.Count == 1)
+                    {
+                        OpenTomeRequest(choices[0].profileId, onQuestOpened);
+                    }
+                }
+            }
+            finally { GUI.enabled = previousEnabled; }
         }
 
         private float DrawWandererChoice(float width, float y)
@@ -440,6 +484,11 @@ namespace TorannMagic
                 y += 40f;
             }
             if (!ClassIdentity.TryGetState(pawn, out var state)) { DrawWandererChoice(width, y); return; }
+            if (HasTomeQuestButton())
+            {
+                DrawTomeQuestButton(new Rect(0f, y, width, 32f));
+                y += 40f;
+            }
             if (state.NeedsLegacyElementChoice)
             {
                 if (Widgets.ButtonText(new Rect(0f,y,width,32f),"TM_ImportedElementChoice".Translate()))
@@ -706,33 +755,6 @@ namespace TorannMagic
                     options.Add(new FloatMenuOption("TM_ChaosNoAnchor".Translate(), () => ledger.SelectAnchor(null,chaos)));
                     Find.WindowStack.Add(new FloatMenu(options));
                 }
-                y += 40f;
-            }
-            var request = ClassTomeQuestOffer.Existing(pawn);
-            if (ClassTomeQuestOffer.Candidate(pawn) != null || request != null)
-            {
-                var rect = new Rect(0f, y, width, 32f);
-                string reason = request == null ? ClassTomeQuestOffer.UnavailableReason(pawn) : null;
-                TooltipHandler.TipRegion(rect, (reason ?? "TM_TomeQuestRequestDesc").Translate());
-                bool previousEnabled = GUI.enabled;
-                GUI.enabled = previousEnabled && reason == null;
-                try
-                {
-                    if (Widgets.ButtonText(rect, (request == null ? "TM_TomeQuestRequest" : "TM_TomeQuestView").Translate()))
-                    {
-                        var choices = ClassTomeQuestOffer.Candidates(pawn).ToList();
-                        if (request == null && choices.Count > 1)
-                        {
-                            Find.WindowStack.Add(new FloatMenu(choices.Select(profile => new FloatMenuOption(
-                                profile.masterBook.LabelCap, () => OpenTomeRequest(profile.profileId))).ToList()));
-                            return;
-                        }
-                        if (request == null) { var tid = choices.FirstOrDefault()?.profileId; if (!string.IsNullOrEmpty(tid)) TM_SyncedCommands.RequestTomeEncounter(pawn, tid, false); } var quest = (request ?? ClassTomeQuestOffer.Existing(pawn))?.quest;
-                        if (quest != null) { ClassTomeQuestOffer.Open(quest); Close(); }
-                        else Messages.Message("TM_TomeQuestUnavailable".Translate(), MessageTypeDefOf.RejectInput, false);
-                    }
-                }
-                finally { GUI.enabled = previousEnabled; }
                 y += 40f;
             }
             if ((state.Vocation & Vocation.Mage) == 0 || corpsePath != null) return;

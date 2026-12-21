@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_IdeoRole_Witchfinder.label>cadı avcısı</TM_IdeoRole_Witchfinder.label>
+  <TM_IdeoRole_Witchfinder.description>Kontrolsüz büyücülüğün yeminli takipçisi. Cadı avcısı büyü koparma ritüeli düzenler, büyücüleri mana akışlarından keserek damgalayabilir ve müttefikleri düşman büyülerinden korur.</TM_IdeoRole_Witchfinder.description>
+  <TM_IdeoRole_Drillmaster.label>talim ustası</TM_IdeoRole_Drillmaster.label>
+  <TM_IdeoRole_Drillmaster.description>Savaşçı inancının koruyucusu. Talim ustası güç bahşetme ritüeli düzenler, müttefikleri hızlı ve dayanıklı bir birliğe dönüştürür ve seçilmiş savaşçıları demir disiplinle çelikleştirir.</TM_IdeoRole_Drillmaster.description>
+  <TM_Warriors_Disdained.label>savaşçılar hor görülür</TM_Warriors_Disdained.label>
+  <TM_Warriors_Disdained.description>Kılıçla yaşayanlar kaba ve medeni yaşama tehdittir. Kolonideki her eğitimli katil, geride bırakmamız gereken şiddeti hatırlatır.</TM_Warriors_Disdained.description>
+  <TM_Warriors_Respected.label>savaşçılara saygı duyulur</TM_Warriors_Respected.label>
+  <TM_Warriors_Respected.description>Disiplinli savaşçılar hayatımızı korur. Bedenini çelikleştiren ve silah kullananlar saygıyı hak eder.</TM_Warriors_Respected.description>
+  <TM_Warriors_Venerated.label>savaşçılar yüceltilir</TM_Warriors_Venerated.label>
+  <TM_Warriors_Venerated.description>Savaş ustalığı en yüce çağrıdır. Savaşçılar soylularla eşit tutulur, çelik yoluna hiç girmemiş olanlar ise daha aşağı görülür.</TM_Warriors_Venerated.description>
+</LanguageData>

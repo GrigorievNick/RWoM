@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ElephantSpear.label>Fil mızrağı</TM_ElephantSpear.label>
+  <TM_ElephantSpear.description>Fil dişinden yapılmış bir mızrak genellikle kabile liderleri ve deneyimli avcılar için bir statü sembolü olarak hizmet eder. Sapına sahibinin savaş niteliklerini artıran zayıf büyüler kazınmıştır.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%10
+Hasar artışı: +%10
+Arkana savunması: +%20</TM_ElephantSpear.description>
+  <TM_ElephantSpear.tools.0.label>sap</TM_ElephantSpear.tools.0.label>
+  <TM_ElephantSpear.tools.1.label>uç</TM_ElephantSpear.tools.1.label>
+  <TM_ElephantSpear.tools.2.label>kenar</TM_ElephantSpear.tools.2.label>
+  <TM_ElephantTusk.label>fil dişi</TM_ElephantTusk.label>
+  <TM_ElephantTusk.description>Bu fil dişi, yakın dövüşte hem saplama hem de kesme saldırıları için kullanışlı uzun bir bıçağa dönüştürülmüştür. Sapı deriyle kaplıdır ve kontrolü iyileştirmek için küçük bir karşı ağırlığa sahiptir; bıçağın hafifliği hızlı saldırılara olanak tanır. Ancak düşük ağırlığı ve daha yumuşak bıçağı onu ağır zırhlı bir rakibe karşı kötü bir seçim haline getirir.</TM_ElephantTusk.description>
+  <TM_ElephantTusk.tools.0.label>sap</TM_ElephantTusk.tools.0.label>
+  <TM_ElephantTusk.tools.1.label>uç</TM_ElephantTusk.tools.1.label>
+  <TM_ElephantTusk.tools.2.label>kenar</TM_ElephantTusk.tools.2.label>
+  <Projectile_ElephantBow.label>Fil yayı oku</Projectile_ElephantBow.label>
+  <TM_ElephantBow.label>Fil yayı</TM_ElephantBow.label>
+  <TM_ElephantBow.description>Fil dişlerinden yapılmış yay. Kemik hafifletmek için kutsanır ve ardından malzemeye gerekli esnekliği kazandıran büyülü bir karışımda yumuşatılır. Böyle bir yay menzil ve isabet açısından sıradan uzun yaydan belirgin şekilde üstündür ancak sağlam bir el gerektirir.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%5
+Enerji yenilenmesi: +%5
+Hasar artışı: +%10
+Bekleme süresi: -%10</TM_ElephantBow.description>
+  <TM_ElephantBow.verbs.0.label></TM_ElephantBow.verbs.0.label>
+  <TM_ElephantBow.tools.0.label>gövde</TM_ElephantBow.tools.0.label>
+  <TM_ThrumboAxe.label>Trumbo baltası</TM_ThrumboAxe.label>
+  <TM_ThrumboAxe.description>Majisit bir kaplamayla birleştirilmiş trumbo boynuzlarından yapılmış bir balta. Bu kaplama arkana gücünü biriktirir ve her savuruşta onu darbeye aktararak baltanın aynı anda birden fazla rakibi biçmesini sağlar. Sapı da sahibini güçlendiren rünlerle kaplıdır.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%10
+Hasar artışı: +%20
+Arkana savunması: +%30</TM_ThrumboAxe.description>
+  <TM_ThrumboAxe.tools.0.label>sap</TM_ThrumboAxe.tools.0.label>
+  <TM_ThrumboAxe.tools.1.label>uç</TM_ThrumboAxe.tools.1.label>
+  <TM_ThrumboAxe.tools.2.label>boynuzlar</TM_ThrumboAxe.tools.2.label>
+  <TM_ThrumboSaber.li.enchantedAction.actionLabel>Etki: Çeviklik</TM_ThrumboSaber.li.enchantedAction.actionLabel>
+  <TM_ThrumboSaber.label>Trumbo kılıcı</TM_ThrumboSaber.label>
+  <TM_ThrumboSaber.description>Trumbo boynuzundan dövülmüş ve arkana enerjisiyle beslenmiş jilet gibi keskin bir bıçak. Bu süvari kılıcı çoğu metal bıçaktan daha hafiftir ve en ağır zırhlar dışındaki neredeyse her zırhı kesebilir. Bu nedenle kılıç ustaları tarafından özellikle değerlidir: silah hız, isabet ve ölümcüllük için tasarlanmıştır.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Yetenek bekleme süresi: -%10
+Hasar artışı: +%10
+Saldırı hızı: +%25</TM_ThrumboSaber.description>
+  <TM_ThrumboSaber.tools.0.label>sap</TM_ThrumboSaber.tools.0.label>
+  <TM_ThrumboSaber.tools.1.label>uç</TM_ThrumboSaber.tools.1.label>
+  <TM_ThrumboSaber.tools.2.label>kenar</TM_ThrumboSaber.tools.2.label>
+  <TM_GloryMaul.li.enchantedAction.actionLabel>Kudret bahşet</TM_GloryMaul.li.enchantedAction.actionLabel>
+  <TM_GloryMaul.label>Zafer Tokmağı</TM_GloryMaul.label>
+  <TM_GloryMaul.description>Çok çeşitli rakiplere karşı savaşmak üzere tasarlanmış tek elli bir gürz. Tırtıklı çıkıntılara sahip darbe kısmı vuruş gücünü birkaç noktaya dağıtırken, karşıdaki pençe biçimli sivri uç ağır zırhı delmeye yardımcı olur. Silah adını, sahibine kısa bir dövüş kudreti patlaması bahşedebilen büyüsünden almıştır.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +20
+Arkana savunması: +%20
+Hasar artışı: +%10
+İsabette güç bahşeder: %15</TM_GloryMaul.description>
+  <TM_GloryMaul.tools.0.label>pençe diken</TM_GloryMaul.tools.0.label>
+  <TM_GloryMaul.tools.1.label>darbe kısmı</TM_GloryMaul.tools.1.label>
+  <TM_Decimation.li.enchantedAction.actionLabel>Yarma</TM_Decimation.li.enchantedAction.actionLabel>
+  <TM_Decimation.label>Yok Edici</TM_Decimation.label>
+  <TM_Decimation.description>O kadar güçlü büyülenmiş iki elli bir gürz ki darbeleri çarptığı herhangi bir malzemenin dayanıklılığını bozar gibi görünür. Silah sert ve neredeyse işlevsel görünür: tamamen metal kütle, basit deri kabza ve tüm yapıya beklenmedik bir zarafet katan ince rünler. Her vuruş hedefi sonraki saldırılara karşı daha savunmasız hale getirebilir.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +40
+Arkana savunması: +%40
+Hasar artışı: +%30
+İsabette kırılganlık: %50</TM_Decimation.description>
+  <TM_Decimation.tools.0.label>sap</TM_Decimation.tools.0.label>
+  <TM_Decimation.tools.1.label>darbe kısmı</TM_Decimation.tools.1.label>
+  <TM_Ruunbled.li.enchantedAction.actionLabel>Sürat</TM_Ruunbled.li.enchantedAction.actionLabel>
+  <TM_Ruunbled.label>Rünlü kılıç</TM_Ruunbled.label>
+  <TM_Ruunbled.description>Kabzadan ucuna kadar karmaşık rünlerle kaplı devasa bir kılıç. Bilinmeyen bir malzemeden dövülmüştür, jilet gibi keskindir ve şaşırtıcı derecede hafiftir. Kabzaya kazınmış «Ruunbled» kelimesi kökenine dair tek ipucudur. Bunun kılıcın mı, ustanın mı yoksa atölyenin mi adı olduğunu kimse bilmez, ancak önünüzde açıkça en yüksek silah sanatının bir kalıntısı var.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Yetenek bekleme süresi: -%20
+Enerji maliyeti: -%20
+Hasar artışı: +%25
+Arkana savunması: +%25
+Saldırı hızı: +%20
+Kaçınma: +%30
+Biçme saldırısı</TM_Ruunbled.description>
+  <TM_Ruunbled.tools.0.label>topuz</TM_Ruunbled.tools.0.label>
+  <TM_Ruunbled.tools.1.label>uç</TM_Ruunbled.tools.1.label>
+  <TM_Ruunbled.tools.2.label>kenar</TM_Ruunbled.tools.2.label>
+  <Projectile_ThrumArrow.label>Trumbo yayı oku</Projectile_ThrumArrow.label>
+  <TM_ThrumBow.label>Trumbo yayı</TM_ThrumBow.label>
+  <TM_ThrumBow.description>Trumbo boynuzundan yapılmış yay. Boynuz hafifletmek için kutsanır ve ardından malzemeye nadir bir esneklik kazandıran büyülü bir karışımda yumuşatılır. Silah büyüler ve arkana oymalarıyla güçlendirilmiştir; efsaneler ona sahibiyle neredeyse akıllı bir bağ atfeder. Okları neredeyse her zaman gönderildikleri yere uçar.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%20
+Enerji yenilenmesi: +%10
+Hasar artışı: +%20
+Bekleme süresi: -%10
+Sınıf deneyimi kazanımı: -%20</TM_ThrumBow.description>
+  <TM_ThrumBow.verbs.0.label></TM_ThrumBow.verbs.0.label>
+  <TM_ThrumBow.tools.0.label>gövde</TM_ThrumBow.tools.0.label>
+  <TM_DemonFang.li.enchantedAction.actionLabel>Zehir</TM_DemonFang.li.enchantedAction.actionLabel>
+  <TM_DemonFang.label>iblis dişi</TM_DemonFang.label>
+  <TM_DemonFang.description>Gece gölgesi zehri bulaştırabilen ölümcül kısa bir bıçak. İblis dişi hafiftir, saldırıda hızlıdır ve özellikle malzeme kalitesinden büyük fayda sağlar. Temel hasarı aynı seviyedeki diğer silahlardan biraz düşüktür ancak dövülme özellikleri sayesinde sahibini güçlendiren büyülerle harika bir uyum sağlar.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Enerji maliyeti: -%10
+Yetenek bekleme süresi: -%15
+Hasar artışı: +%25
+İsabette gece gölgesi zehri: %20</TM_DemonFang.description>
+  <TM_DemonFang.tools.0.label>uç</TM_DemonFang.tools.0.label>
+  <TM_DemonFang.tools.1.label>kenar</TM_DemonFang.tools.1.label>
+  <Projectile_FireWand.label>ateş değneği</Projectile_FireWand.label>
+  <TM_FireWand.label>Ateş değneği</TM_FireWand.label>
+  <TM_FireWand.description>Çevredeki büyülü enerjiyi kademeli olarak ateş gücüne dönüştürebilen bir değnek. Değnekler öncelikle sıradan bir silahtan ziyade sahibinin doğuştan gelen gücünü yönlendirmeye yardımcı olan odaklanma araçları olarak hizmet eder.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%5
+Enerji yenilenmesi: +%5
+Hasar artışı: +%15</TM_FireWand.description>
+  <TM_FireWand.verbs.0.label></TM_FireWand.verbs.0.label>
+  <TM_FireWand.tools.0.label>değnek</TM_FireWand.tools.0.label>
+  <Projectile_IceWand.label>buz değneği</Projectile_IceWand.label>
+  <TM_IceWand.label>Buz değneği</TM_IceWand.label>
+  <TM_IceWand.description>Çevredeki büyülü enerjiyi kademeli olarak buz gücüne dönüştürebilen bir değnek. Değnekler öncelikle sıradan bir silahtan ziyade sahibinin doğuştan gelen gücünü yönlendirmeye yardımcı olan odaklanma araçları olarak hizmet eder.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%5
+Enerji yenilenmesi: +%5
+Hasar artışı: +%15</TM_IceWand.description>
+  <TM_IceWand.verbs.0.label></TM_IceWand.verbs.0.label>
+  <TM_IceWand.tools.0.label>değnek</TM_IceWand.tools.0.label>
+  <Projectile_LightningWand.label>yıldırım değneği</Projectile_LightningWand.label>
+  <TM_LightningWand.label>Yıldırım değneği</TM_LightningWand.label>
+  <TM_LightningWand.description>Çevredeki büyülü enerjiyi kademeli olarak yıldırım gücüne dönüştürebilen bir değnek. Değnekler öncelikle sıradan bir silahtan ziyade sahibinin doğuştan gelen gücünü yönlendirmeye yardımcı olan odaklanma araçları olarak hizmet eder.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%5
+Enerji yenilenmesi: +%5
+Hasar artışı: +%15</TM_LightningWand.description>
+  <TM_LightningWand.verbs.0.label></TM_LightningWand.verbs.0.label>
+  <TM_LightningWand.tools.0.label>değnek</TM_LightningWand.tools.0.label>
+  <TM_DefenderStaff.label>Koruyucu asası</TM_DefenderStaff.label>
+  <TM_DefenderStaff.description>Antik bir modele göre yaratılmış ve hissedilir bir bilgelik aurası taşıyan bir asa. Sahibinin ruhlar dünyasına seslenmesine ve güçlerini maddi bir bariyer olarak ortaya koyan atalara çağrı yapmasına olanak tanır. Bunun gücünü ruhların kendisi verir, ancak her çağrıdan sonra toparlanmak için zamana ihtiyaç duyarlar.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%30
+Enerji yenilenmesi: +%20
+Arkana savunması: +%20
+
+Geliştirme şu yeteneği açar: arkana bariyeri</TM_DefenderStaff.description>
+  <TM_DefenderStaff.verbs.0.label></TM_DefenderStaff.verbs.0.label>
+  <TM_DefenderStaff.tools.0.label>değnek</TM_DefenderStaff.tools.0.label>
+  <TM_DefenderStaff.tools.1.label>üst kısım</TM_DefenderStaff.tools.1.label>
+  <Projectile_BlazingPower.label>alevli güç</Projectile_BlazingPower.label>
+  <TM_BlazingPowerStaff.label>Yakıcı güç asası</TM_BlazingPowerStaff.label>
+  <TM_BlazingPowerStaff.description>Sahibiyle zihinsel bir bağ kuran ve odaklanmış enerjiyi ya yakıcı mermilerden oluşan bir akışa ya da atışları saptıran güçlendirilmiş bir bariyere yönlendirmesini sağlayan bir asa. Bir büyücünün elinde büyüleri defalarca güçlendirir, sıradan bir piyon içinse sadece ağır ve künt bir silah olarak kalır.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +%20
+Enerji yenilenmesi: +%10
+Hasar artışı: +%40</TM_BlazingPowerStaff.description>
+  <TM_BlazingPowerStaff.verbs.0.label></TM_BlazingPowerStaff.verbs.0.label>
+  <TM_BlazingPowerStaff.tools.0.label>değnek</TM_BlazingPowerStaff.tools.0.label>
+  <TM_BlazingPowerStaff.tools.1.label>üst kısım</TM_BlazingPowerStaff.tools.1.label>
+  <Projectile_FreezingWinds.label>dondurucu rüzgâr</Projectile_FreezingWinds.label>
+  <FlyingObject_FreezingWinds.label>dondurucu rüzgâr</FlyingObject_FreezingWinds.label>
+  <TM_WinterStaff.label>Kış Halkası</TM_WinterStaff.label>
+  <TM_WinterStaff.description>Kristal parçalarından bir taçla süslenmiş mavi çelikten bir asa. Dokunuşu her zaman soğuktur ve sahibine içinde hapsolmuş buz gücünü hatırlatır. Asa büyü gücünü artırır ve neredeyse her koşulda dolu yağdırmayı sağlar, ancak bunu yaparken tutan kişiden ısı ve enerji çeker. Potansiyelini tam olarak yalnızca büyücüler ortaya çıkarabilir.
+
+Bu silah büyülüdür ve eğitimli büyücüler ile savaşçılara ek avantajlar sağlar:
+Azami enerji: +80
+Yetenek bekleme süresi: -%30
+Arkana savunması: +%20
+Büyü hasarı: +%50
+
+Yetenek: Dolu</TM_WinterStaff.description>
+  <TM_WinterStaff.verbs.0.label></TM_WinterStaff.verbs.0.label>
+  <TM_WinterStaff.tools.0.label>gövde</TM_WinterStaff.tools.0.label>
+  <TM_WinterStaff.tools.1.label>topuz</TM_WinterStaff.tools.1.label>
+  <Projectile_SeerRing_Fire.label>Ateş gücü</Projectile_SeerRing_Fire.label>
+  <Seer_FireRing.label>Ateş gücü yüzüğü</Seer_FireRing.label>
+  <Seer_FireRing.description>Elemental akımların taşıyıcıdan geçmesine izin veren, sahibine bağlı kadim bir eser. Taşıyıcı yüzükten ayrılırsa onu bu diyara bağlayan sözleşme iptal olur ve eser yok olur.</Seer_FireRing.description>
+  <Seer_FireRing.verbs.0.label></Seer_FireRing.verbs.0.label>
+  <Seer_FireRing.tools.0.label>elemental darbe</Seer_FireRing.tools.0.label>
+  <Projectile_SeerRing_Ice.label>Buz gücü</Projectile_SeerRing_Ice.label>
+  <Seer_IceRing.label>Buz gücü yüzüğü</Seer_IceRing.label>
+  <Seer_IceRing.description>Elemental akımların taşıyıcıdan geçmesine izin veren, sahibine bağlı kadim bir eser. Taşıyıcı yüzükten ayrılırsa onu bu diyara bağlayan sözleşme iptal olur ve eser yok olur.</Seer_IceRing.description>
+  <Seer_IceRing.verbs.0.label></Seer_IceRing.verbs.0.label>
+  <Seer_IceRing.tools.0.label>elemental darbe</Seer_IceRing.tools.0.label>
+  <Laser_SeerRing_Lightning.label>yıldırım gücü</Laser_SeerRing_Lightning.label>
+  <Seer_LightningRing.label>Yıldırım gücü yüzüğü</Seer_LightningRing.label>
+  <Seer_LightningRing.description>Elemental akımların taşıyıcıdan geçmesine izin veren, sahibine bağlı kadim bir eser. Taşıyıcı yüzükten ayrılırsa onu bu diyara bağlayan sözleşme iptal olur ve eser yok olur.</Seer_LightningRing.description>
+  <Seer_LightningRing.verbs.0.label></Seer_LightningRing.verbs.0.label>
+  <Seer_LightningRing.tools.0.label>elemental darbe</Seer_LightningRing.tools.0.label>
+</LanguageData>

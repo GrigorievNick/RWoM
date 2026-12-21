@@ -64,6 +64,8 @@ namespace TorannMagic.ModOptions
         public float autocastCombatMinThreshold = Settings.Instance.autocastCombatMinThreshold;
         public float autocastEvaluationFrequency = Settings.Instance.autocastEvaluationFrequency;
         public bool autocastQueueing = Settings.Instance.autocastQueueing;
+        public bool autocastRespectDailyManaLimit = Settings.Instance.autocastRespectDailyManaLimit;
+        public float autocastDailyManaReserve = Settings.Instance.autocastDailyManaReserve;
 
         //golem options
         public bool showDormantFrames = Settings.Instance.showDormantFrames;

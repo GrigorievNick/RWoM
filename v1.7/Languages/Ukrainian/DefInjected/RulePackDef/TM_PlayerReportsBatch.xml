@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+    <li>r_roleName->мисливець на відьом</li>
+    <li>r_roleName->відьмолов</li>
+    <li>r_roleName->викорінювач</li>
+    <li>r_roleName->хранитель печатки</li>
+  </TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+  <TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+    <li>r_roleName->майстер муштри</li>
+    <li>r_roleName->сержант</li>
+    <li>r_roleName->маршал</li>
+    <li>r_roleName->наставник клинка</li>
+  </TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+</LanguageData>

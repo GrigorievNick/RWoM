@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_TomeRaidChoice>Baskıncılar</TM_TomeRaidChoice>
+  <TM_TomeRiftChoice>Sınırlı element yarığı</TM_TomeRiftChoice>
+  <TM_TomeRiftLocked>Bu tehdit seviyesinde veya düşman bir element fraksiyonu olmadan element yarığı kullanılamaz</TM_TomeRiftLocked>
+  <TM_TomeRiftDescription>{0} yakınında bir element yarığı açılacak. Bir oyun saati sonra {1} element muhafızı (yaklaşık {2} tehdit puanı) birlikte çıkacak. Ardından yarık kapanır. {3} ödülünü almak için bu grubu iki gün içinde püskürt.</TM_TomeRiftDescription>
+</LanguageData>

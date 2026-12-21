@@ -103,16 +103,26 @@ namespace TorannMagic.Factions
         internal static float EquipmentResistance(Pawn pawn)
         {
             if (pawn.Faction?.def?.defName != ReclaimedFactions.Hunters || pawn.apparel == null) return 0f;
-            string armor;
+            string[] armors;
             float resistance;
             switch (pawn.kindDef?.defName)
             {
-                case Vanguard: armor = "Apparel_PlateArmor"; resistance = .35f; break;
-                case Operator: armor = "Apparel_FlakVest"; resistance = .25f; break;
-                case RaidStrategyWorker_MageHunterRaid.Tracker: armor = "Apparel_Duster"; resistance = .18f; break;
-                default: return 0f;
+                case Vanguard:
+                    armors = new[] { "Apparel_PlateArmor", "AncientMail", "Apparel_TribalA" };
+                    resistance = .35f;
+                    break;
+                case Operator:
+                    armors = new[] { "Apparel_FlakVest", "Apparel_PlateArmor", "AncientMail", "Apparel_Jacket", "Apparel_TribalA" };
+                    resistance = .25f;
+                    break;
+                case RaidStrategyWorker_MageHunterRaid.Tracker:
+                    armors = new[] { "Apparel_Duster", "Apparel_Cape", "Apparel_Jacket", "Apparel_TribalA" };
+                    resistance = .18f;
+                    break;
+                default:
+                    return 0f;
             }
-            return pawn.apparel.WornApparel.Any(item => item.def.defName == armor) ? resistance : 0f;
+            return pawn.apparel.WornApparel.Any(item => item?.def != null && armors.Contains(item.def.defName)) ? resistance : 0f;
         }
     }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_WitchfinderBrandHD.label>клеймо отсечения</TM_WitchfinderBrandHD.label>
+  <TM_WitchfinderBrandHD.description>Знак отсечения охотника на ведьм. Пешка не может применять магические заклинания, пока клеймо не угаснет.</TM_WitchfinderBrandHD.description>
+  <TM_WitchfinderBrandHD.stages.0.label>отсечён</TM_WitchfinderBrandHD.stages.0.label>
+  <TM_WitchfinderWardHD.label>оберег от колдовства</TM_WitchfinderWardHD.label>
+  <TM_WitchfinderWardHD.description>Литания охотника на ведьм защищает эту пешку от враждебной магии.</TM_WitchfinderWardHD.description>
+  <TM_DrillmasterRallyHD.label>строевая команда</TM_DrillmasterRallyHD.label>
+  <TM_DrillmasterRallyHD.description>Выполняет боевую команду мастера муштры: быстрее двигается и атакует, лучше переносит болевой шок.</TM_DrillmasterRallyHD.description>
+  <TM_IronDisciplineHD.label>железная дисциплина</TM_IronDisciplineHD.label>
+  <TM_IronDisciplineHD.description>Мастер муштры закалил волю этой пешки: меньше боли, крепче нервы, быстрее работа.</TM_IronDisciplineHD.description>
+</LanguageData>

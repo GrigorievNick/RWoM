@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SeverMagic.description>İzleyen köleler %100 bastırılacaktır. Ritüelin kalitesine bağlı olarak katılımcılar {MOODDAYS} gün boyunca {MINMOOD} ila {MAXMOOD} ruh hâli kazanır.</TM_SeverMagic.description>
+  <TM_SeverMagic.comps.1.label>ahlaki rehber mevcut</TM_SeverMagic.comps.1.label>
+  <TM_SeverMagic.comps.2.label>katılımcı sayısı</TM_SeverMagic.comps.2.label>
+  <TM_SeverMagic.comps.3.label>sunak veya ideogramda başladı</TM_SeverMagic.comps.3.label>
+  <TM_SeverMagic.comps.4.label>oda etkileyiciliği</TM_SeverMagic.comps.4.label>
+  <TM_SeverMagic.outcomeChances.0.label>Başarısız</TM_SeverMagic.outcomeChances.0.label>
+  <TM_SeverMagic.outcomeChances.0.description>{0} başarısız oldu. Büyücü korku ve çaresizlik içinde tepki verdi.</TM_SeverMagic.outcomeChances.0.description>
+  <TM_SeverMagic.outcomeChances.1.label>Ölümcül</TM_SeverMagic.outcomeChances.1.label>
+  <TM_SeverMagic.outcomeChances.1.description>{0} ölümcül oldu. Ritüel büyücüyü öldürmek için değil, büyüyle bağını koparmak için tasarlanmıştı.</TM_SeverMagic.outcomeChances.1.description>
+  <TM_SeverMagic.outcomeChances.2.label>Başarılı</TM_SeverMagic.outcomeChances.2.label>
+  <TM_SeverMagic.outcomeChances.2.description>{0} başarıyla tamamlandı. Hiçlik arayıcısı büyücünün büyüsünü etkili şekilde kopardı.</TM_SeverMagic.outcomeChances.2.description>
+  <TM_SeverMagic.outcomeChances.3.label>Kusursuz</TM_SeverMagic.outcomeChances.3.label>
+  <TM_SeverMagic.outcomeChances.3.description>{0} kusursuzdu — tören büyücüye anlayış ve özgürlük getirdi.</TM_SeverMagic.outcomeChances.3.description>
+  <TM_BestowMagic.description>İzleyen köleler %100 bastırılacaktır. Ritüelin kalitesine bağlı olarak katılımcılar {MOODDAYS} gün boyunca {MINMOOD} ila {MAXMOOD} ruh hâli kazanır.</TM_BestowMagic.description>
+  <TM_BestowMagic.comps.1.label>ahlaki rehber mevcut</TM_BestowMagic.comps.1.label>
+  <TM_BestowMagic.comps.2.label>katılımcı sayısı</TM_BestowMagic.comps.2.label>
+  <TM_BestowMagic.comps.3.label>sunak veya ideogramda başladı</TM_BestowMagic.comps.3.label>
+  <TM_BestowMagic.comps.4.label>oda etkileyiciliği</TM_BestowMagic.comps.4.label>
+  <TM_BestowMagic.outcomeChances.0.label>Başarısız</TM_BestowMagic.outcomeChances.0.label>
+  <TM_BestowMagic.outcomeChances.0.description>{0} başarısız oldu. Hiçlik arayıcısı büyülü bir bağ kuramadı.</TM_BestowMagic.outcomeChances.0.description>
+  <TM_BestowMagic.outcomeChances.1.label>Başarılı</TM_BestowMagic.outcomeChances.1.label>
+  <TM_BestowMagic.outcomeChances.1.description>{0} başarıyla tamamlandı. Hiçlik arayıcısı bir büyü kıvılcımı bahşetti.</TM_BestowMagic.outcomeChances.1.description>
+  <TM_BestowMagic.outcomeChances.2.label>İlham Verici</TM_BestowMagic.outcomeChances.2.label>
+  <TM_BestowMagic.outcomeChances.2.description>{0} kusursuzdu — tören inançlarımızı doğruladı, büyü lütfunu getirdi ve ilham verici görüler bahşetti.</TM_BestowMagic.outcomeChances.2.description>
+  <TM_BestowMagicClass.description>İzleyen köleler %100 bastırılacaktır. Ritüelin kalitesine bağlı olarak katılımcılar {MOODDAYS} gün boyunca {MINMOOD} ila {MAXMOOD} ruh hâli kazanır.</TM_BestowMagicClass.description>
+  <TM_BestowMagicClass.comps.1.label>ahlaki rehber mevcut</TM_BestowMagicClass.comps.1.label>
+  <TM_BestowMagicClass.comps.2.label>katılımcı sayısı</TM_BestowMagicClass.comps.2.label>
+  <TM_BestowMagicClass.comps.3.label>sunak veya ideogramda başladı</TM_BestowMagicClass.comps.3.label>
+  <TM_BestowMagicClass.comps.4.label>oda etkileyiciliği</TM_BestowMagicClass.comps.4.label>
+  <TM_BestowMagicClass.outcomeChances.0.label>Sönük</TM_BestowMagicClass.outcomeChances.0.label>
+  <TM_BestowMagicClass.outcomeChances.0.description>{0} başarılı oldu ancak gerçek bir duygu veya enerjiden yoksundu.</TM_BestowMagicClass.outcomeChances.0.description>
+  <TM_BestowMagicClass.outcomeChances.1.label>Umut Verici</TM_BestowMagicClass.outcomeChances.1.label>
+  <TM_BestowMagicClass.outcomeChances.1.description>{0} başarıyla tamamlandı. Yetenekli kişi kolonimiz için daha güçlü bir değer olma yolunda büyük bir adım attı.</TM_BestowMagicClass.outcomeChances.1.description>
+  <TM_BestowMagicClass.outcomeChances.2.label>İlham Kaynağı</TM_BestowMagicClass.outcomeChances.2.label>
+  <TM_BestowMagicClass.outcomeChances.2.description>{0} ilham vericiydi — arkana ve duygusal enerjinin görkemli gösterisi sayesinde koloni güçlü bir büyücü daha kazandı.</TM_BestowMagicClass.outcomeChances.2.description>
+  <TM_SeverMagic.comps.3.expectedThingLabelTip>sunak veya ideogram</TM_SeverMagic.comps.3.expectedThingLabelTip>
+  <TM_BestowMagic.comps.3.expectedThingLabelTip>sunak veya ideogram</TM_BestowMagic.comps.3.expectedThingLabelTip>
+  <TM_BestowMagicClass.comps.3.expectedThingLabelTip>sunak veya ideogram</TM_BestowMagicClass.comps.3.expectedThingLabelTip>
+</LanguageData>

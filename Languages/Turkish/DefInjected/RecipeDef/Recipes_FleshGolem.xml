@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_FleshGolem_RestorePart.label>vücut parçasını onar</TM_FleshGolem_RestorePart.label>
+  <TM_FleshGolem_RestorePart.description>Özel yükseltme gerektirmeyen eksik golem parçalarını onarır.</TM_FleshGolem_RestorePart.description>
+  <TM_FleshGolem_RestorePart.jobString>golem parçası naklediliyor</TM_FleshGolem_RestorePart.jobString>
+  <TM_FleshGolem_MuscleTissue.label>kas dokusu nakli</TM_FleshGolem_MuscleTissue.label>
+  <TM_FleshGolem_MuscleTissue.description>Gücü ve dayanıklılığı artırmak için goleme kas dokusu aşılar.</TM_FleshGolem_MuscleTissue.description>
+  <TM_FleshGolem_MuscleTissue.jobString>kas dokusu naklediliyor</TM_FleshGolem_MuscleTissue.jobString>
+  <TM_FleshGolem_DigestiveOrgans.label>sindirim organları ekle</TM_FleshGolem_DigestiveOrgans.label>
+  <TM_FleshGolem_DigestiveOrgans.description>Eklenen sindirim sistemi sayesinde golemin enerji emme ve kullanma verimliliğini %10 artırır.</TM_FleshGolem_DigestiveOrgans.description>
+  <TM_FleshGolem_DigestiveOrgans.jobString>sindirim organları ekleniyor</TM_FleshGolem_DigestiveOrgans.jobString>
+  <TM_FleshGolem_EnergySynthesis.label>besin emilimini iyileştir</TM_FleshGolem_EnergySynthesis.label>
+  <TM_FleshGolem_EnergySynthesis.description>Enerjinin golem boyunca yayılma hızını artırır.</TM_FleshGolem_EnergySynthesis.description>
+  <TM_FleshGolem_EnergySynthesis.jobString>kas metabolizması iyileştiriliyor</TM_FleshGolem_EnergySynthesis.jobString>
+  <TM_FleshGolem_LifeStage.label>otomat biyokütlesini artır</TM_FleshGolem_LifeStage.label>
+  <TM_FleshGolem_LifeStage.description>Fazla veya gereksiz vücut parçalarını ve organları çıkarıp yerlerine ek kas dokusu, tendon ve kemik koyarak et golem'i daha da ölümcül bir yaratığa dönüştürür. Bu yükseltme her yükseltme seviyesi [1/2/3] için şu avantajları sağlar:
+Hareket: +[%20/%35/%50]
+Sağlık: +[%30/%50/%70]
+
+Ayrıca bu yükseltme, et golem'in öfkesini kullanarak düşmanlarının uzuvlarını koparmasına olanak tanır.</TM_FleshGolem_LifeStage.description>
+  <TM_FleshGolem_LifeStage.jobString>et golem güçlendiriliyor</TM_FleshGolem_LifeStage.jobString>
+  <TM_FleshGolem_LeftArm_Bracer.label>sol golem bilekliği üret</TM_FleshGolem_LeftArm_Bracer.label>
+  <TM_FleshGolem_LeftArm_Bracer.description>Künt darbe hasarını artırmak ve engellemeye izin vermek için et golem'in koluna metal bir bileklik ekler.</TM_FleshGolem_LeftArm_Bracer.description>
+  <TM_FleshGolem_LeftArm_Bracer.jobString>golem bilekliği üretiliyor</TM_FleshGolem_LeftArm_Bracer.jobString>
+  <TM_FleshGolem_RightArm_Bracer.label>sağ golem bilekliği üret</TM_FleshGolem_RightArm_Bracer.label>
+  <TM_FleshGolem_RightArm_Bracer.description>Künt darbe hasarını artırmak ve engellemeye izin vermek için et golem'in koluna metal bir bileklik ekler.</TM_FleshGolem_RightArm_Bracer.description>
+  <TM_FleshGolem_RightArm_Bracer.jobString>golem bilekliği üretiliyor</TM_FleshGolem_RightArm_Bracer.jobString>
+  <TM_FleshGolem_LeftArm_Cleaver.label>sol golem satırı üret</TM_FleshGolem_LeftArm_Cleaver.label>
+  <TM_FleshGolem_LeftArm_Cleaver.description>Et golem'in koluna metal bir satır ekler. Geniş bir alan kesme saldırısı açar ve golemin ağaç kesip bitki toplamasına olanak tanır.</TM_FleshGolem_LeftArm_Cleaver.description>
+  <TM_FleshGolem_LeftArm_Cleaver.jobString>golem satırı üretiliyor</TM_FleshGolem_LeftArm_Cleaver.jobString>
+  <TM_FleshGolem_RightArm_Cleaver.label>sağ golem satırı üret</TM_FleshGolem_RightArm_Cleaver.label>
+  <TM_FleshGolem_RightArm_Cleaver.description>Et golem'in koluna metal bir satır ekler. Geniş bir alan kesme saldırısı açar ve golemin ağaç kesip bitki toplamasına olanak tanır.</TM_FleshGolem_RightArm_Cleaver.description>
+  <TM_FleshGolem_RightArm_Cleaver.jobString>golem satırı üretiliyor</TM_FleshGolem_RightArm_Cleaver.jobString>
+  <TM_FleshGolem_Tusks.label>fildişi dişler tak</TM_FleshGolem_Tusks.label>
+  <TM_FleshGolem_Tusks.description>Et golem'in çenelerine dişler yerleştirir.</TM_FleshGolem_Tusks.description>
+  <TM_FleshGolem_Tusks.jobString>golem dişleri takılıyor</TM_FleshGolem_Tusks.jobString>
+  <TM_FleshGolem_Horns.label>boynuz tak</TM_FleshGolem_Horns.label>
+  <TM_FleshGolem_Horns.description>Et golem'in kafatasına boynuzlar takar. Boynuzlar et golem'e ölümcül bir pıhtılaşmış kan saldırısı verir ve golemin savaşa hücum etmesini sağlar.</TM_FleshGolem_Horns.description>
+  <TM_FleshGolem_Horns.jobString>boynuzlar takılıyor</TM_FleshGolem_Horns.jobString>
+  <TM_FleshGolem_SkullPlate.label>kafatası plakası nakli</TM_FleshGolem_SkullPlate.label>
+  <TM_FleshGolem_SkullPlate.description>Et golem'in kafatasının etrafına metal bir plaka aşılar.</TM_FleshGolem_SkullPlate.description>
+  <TM_FleshGolem_SkullPlate.jobString>kafatası plakası naklediliyor</TM_FleshGolem_SkullPlate.jobString>
+  <TM_FleshGolem_ShoulderPlates.label>omuz plakaları nakli</TM_FleshGolem_ShoulderPlates.label>
+  <TM_FleshGolem_ShoulderPlates.description>Et golem'in omuzlarına metal plakalar aşılar.</TM_FleshGolem_ShoulderPlates.description>
+  <TM_FleshGolem_ShoulderPlates.jobString>omuz plakaları naklediliyor</TM_FleshGolem_ShoulderPlates.jobString>
+  <TM_FleshGolem_ChestCage.label>göğüs kafesi tak</TM_FleshGolem_ChestCage.label>
+  <TM_FleshGolem_ChestCage.description>Göğüs çevresine insan cesetlerinin kemiklerinden yapılmış bir kafes aşılayarak gövdenin ön zırhını iyileştirir.</TM_FleshGolem_ChestCage.description>
+  <TM_FleshGolem_ChestCage.jobString>kemik göğüs kafesi takılıyor</TM_FleshGolem_ChestCage.jobString>
+  <TM_FleshGolem_SpineGuard.label>omurga koruması tak</TM_FleshGolem_SpineGuard.label>
+  <TM_FleshGolem_SpineGuard.description>Et golem'in omurgası boyunca ceset kemiklerinden yapılmış bir kabuk aşılayarak sırt zırhını iyileştirir.</TM_FleshGolem_SpineGuard.description>
+  <TM_FleshGolem_SpineGuard.jobString>kemik omurga plakası takılıyor</TM_FleshGolem_SpineGuard.jobString>
+  <TM_FleshGolem_Wings.label>kanat tak</TM_FleshGolem_Wings.label>
+  <TM_FleshGolem_Wings.description>Et golem'in sırtına kanatlar aşılayarak hızı ve dengeyi artırır. Bu kanatlar uçmak için değildir; daha ziyade savaş sırasında golemin hatırı sayılır kütlesinin bir kısmını dengelemesine yardımcı olur.</TM_FleshGolem_Wings.description>
+  <TM_FleshGolem_Wings.jobString>kanatlar takılıyor</TM_FleshGolem_Wings.jobString>
+  <TM_FleshGolem_LegPlates.label>bacak plakaları tak</TM_FleshGolem_LegPlates.label>
+  <TM_FleshGolem_LegPlates.description>Et golem'in bacaklarının etrafına metal plakalar aşılar.</TM_FleshGolem_LegPlates.description>
+  <TM_FleshGolem_LegPlates.jobString>bacak plakaları takılıyor</TM_FleshGolem_LegPlates.jobString>
+  <TM_FleshGolem_EyesT1.label>dört göz tak</TM_FleshGolem_EyesT1.label>
+  <TM_FleshGolem_EyesT1.description>Orijinal çiftin altına bir çift göz yerleştirir; bu görüşü iyileştirir ve golemin tamamen kör olma ihtimalini azaltır.</TM_FleshGolem_EyesT1.description>
+  <TM_FleshGolem_EyesT1.jobString>gözler takılıyor</TM_FleshGolem_EyesT1.jobString>
+  <TM_FleshGolem_EyesT2.label>kem göz oy</TM_FleshGolem_EyesT2.label>
+  <TM_FleshGolem_EyesT2.description>Et golem'in alnına göz şeklinde kalıplanmış büyülü maddeyle doldurulmuş bir göz çukuru oyar. Golem ile göz arasında büyülü bir bağ oluşturmak için gözün etrafına arkana sembolleri kazınır. Kem göz, hedefini zayıflıkla lanetlemek için et golem'in bastırılmış öfkesini açığa çıkarabilir.</TM_FleshGolem_EyesT2.description>
+  <TM_FleshGolem_EyesT2.jobString>kem göz oyuluyor</TM_FleshGolem_EyesT2.jobString>
+</LanguageData>

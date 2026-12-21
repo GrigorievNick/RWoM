@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ManaPotionHigh.label>mistik öfori</ManaPotionHigh.label>
+  <ManaPotionHigh.description>Sıvı mana tüketildiğinde bilinç yükselir.</ManaPotionHigh.description>
+  <ManaPotionTolerance.label>mana iksiri toleransı</ManaPotionTolerance.label>
+  <ManaPotionTolerance.description>Sıvı mana tüketiminin etkisini normalleştirmeye yönelik doğal uyum.</ManaPotionTolerance.description>
+  <ManaPotionAddiction.label>mana iksiri bağımlılığı</ManaPotionAddiction.label>
+  <ManaPotionAddiction.description>Mana iksiri tüketme isteği bir ihtiyaca dönüştü.</ManaPotionAddiction.description>
+  <ManaPotionAddiction.stages.1.label>yoksunluk</ManaPotionAddiction.stages.1.label>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Regrowth.label>vücut parçası yenile (yalnızca Druid, %90 mana gerekir)</Regrowth.label>
+  <Regrowth.description>Vücut parçalarını yenilemek için druid güçlerini kullan.</Regrowth.description>
+  <Regrowth.jobString>vücut parçası yeniliyor.</Regrowth.jobString>
+  <UniversalRegrowth.label>vücut parçası yenile (yalnızca Druid, %90 mana gerekir)</UniversalRegrowth.label>
+  <UniversalRegrowth.description>Vücut parçalarını yenilemek için druid güçlerini kullan.</UniversalRegrowth.description>
+  <UniversalRegrowth.jobString>vücut parçası yeniliyor.</UniversalRegrowth.jobString>
+</LanguageData>

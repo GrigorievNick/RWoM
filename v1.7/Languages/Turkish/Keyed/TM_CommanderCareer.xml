@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ReadCommanderProvisioner>Görevlendirme: İkmalci</TM_ReadCommanderProvisioner>
+  <TM_ReadCommanderSignals>Görevlendirme: Net İşaretler</TM_ReadCommanderSignals>
+  <TM_CommanderSupplyTrial>Koordineli teslimatlar {0}/12. Emir süresi dolmadan gerçek bir taşıma işini tamamlayan bir müttefik üzerinde İş Ekibi kullan.</TM_CommanderSupplyTrial>
+  <TM_CommanderEvacTrial>Tehlikeden çıkarılan farklı müttefikler {0}/8 veya tamamlanan atanmış onarımlar {1}/16. Bir düşmanın yakınında Hareket Et emri ver veya hasarlı bir binayı onaran müttefik üzerinde İş Ekibi kullan. İş Ekibi, müttefik bir düşman ya da kontrolsüz yangın nedeniyle hasar görmüş koloni binasını onarırken atanmalıdır.</TM_CommanderEvacTrial>
+  <TM_CommanderServiceTrial>Hizmet günleri {0}/10 veya başarılı acil iş emirleri {1}/10. Gerçek ekip işleri tamamla. Savaşçı seviyesi {2}/30.</TM_CommanderServiceTrial>
+  <TM_CommanderAdvance>Komuta eğitimini ilerlet</TM_CommanderAdvance>
+  <TM_CommanderEveryoneHome>Operasyon: Herkes Eve</TM_CommanderEveryoneHome>
+  <TM_CommanderChoseOperation>Yükselmiş komuta: Herkes Eve.</TM_CommanderChoseOperation>
+  <TM_CommanderChoseAura>Yükselmiş komuta: Komutan Aurası.</TM_CommanderChoseAura>
+  <TM_CommanderOperationUnavailable>Yükselmiş bir komuta operasyonu, %60 kullanılabilir Dayanıklılık ve tamamlanmış bekleme süresi gerekir.</TM_CommanderOperationUnavailable>
+  <TM_CommanderDoctrineSupply>İkmalci, yerel destek aurasını sağlar. İş Ekibi bonusları yalnızca atanan işe uygulanır.</TM_CommanderDoctrineSupply>
+  <TM_CommanderDoctrineSignals>Net İşaretler, emrin kabul edilme şansına 2/4/6/8/10 yüzde puanı ekler; en fazla %95.</TM_CommanderDoctrineSignals>
+</LanguageData>

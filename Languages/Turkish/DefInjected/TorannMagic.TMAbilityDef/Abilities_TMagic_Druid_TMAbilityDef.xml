@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+	<TM_Poison.label>Zehir</TM_Poison.label>
+
+	<TM_Poison.description>Hedefin kan dolaşımına giren hızlı etkili bir toksin. Hedef ne kadar çok hareket ederse zehir o kadar ölümcül olur. Zehir mekanoidlere karşı pek etkili değildir.</TM_Poison.description>
+
+	<TM_SootheAnimal.label>Hayvanı Yatıştır</TM_SootheAnimal.label>
+
+	<TM_SootheAnimal.description>Doğa üzerindeki gücünü kullanan druid, hayvanların duygusal durumunu bastırabilir. Bu yeteneğin ikili bir amacı vardır: hayvan sakinse onu avcı öfkesiyle kışkırtır; zaten öfkeliyse hayvanı sakinleştirir. Herhangi bir gruba ait olan hayvanlarda çalışmaz.
+
+Menzil: 65
+Bekleme: 80sn
+Maksimum hedef: 3
+Yarıçap: 5</TM_SootheAnimal.description>
+
+	<TM_SootheAnimal_I.label>Hayvanı Yatıştır (I)</TM_SootheAnimal_I.label>
+
+	<TM_SootheAnimal_I.description>Doğa üzerindeki gücünü kullanan druid, hayvanların duygusal durumunu bastırabilir. Bu yeteneğin ikili bir amacı vardır: hayvan sakinse onu avcı öfkesiyle kışkırtır; zaten öfkeliyse hayvanı sakinleştirir. Herhangi bir gruba ait olan hayvanlarda çalışmaz.
+
+Menzil: 70
+Bekleme: 75sn
+Maksimum hedef: 4
+Yarıçap: 6</TM_SootheAnimal_I.description>
+
+	<TM_SootheAnimal_II.label>Hayvanı Yatıştır (II)</TM_SootheAnimal_II.label>
+
+	<TM_SootheAnimal_II.description>Doğa üzerindeki gücünü kullanan druid, hayvanların duygusal durumunu bastırabilir. Bu yeteneğin ikili bir amacı vardır: hayvan sakinse onu avcı öfkesiyle kışkırtır; zaten öfkeliyse hayvanı sakinleştirir. Herhangi bir gruba ait olan hayvanlarda çalışmaz.
+
+Menzil: 75
+Bekleme: 68sn
+Maksimum hedef: 5
+Yarıçap: 7</TM_SootheAnimal_II.description>
+
+	<TM_SootheAnimal_III.label>Hayvanı Yatıştır (III)</TM_SootheAnimal_III.label>
+
+	<TM_SootheAnimal_III.description>Doğa üzerindeki gücünü kullanan druid, hayvanların duygusal durumunu bastırabilir. Bu yeteneğin ikili bir amacı vardır: hayvan sakinse onu avcı öfkesiyle kışkırtır; zaten öfkeliyse hayvanı sakinleştirir. Herhangi bir gruba ait olan hayvanlarda çalışmaz.
+
+Menzil: 80
+Bekleme: 60sn
+Maksimum hedef: 6
+Yarıçap: 8</TM_SootheAnimal_III.description>
+
+	<TM_Regenerate.label>Yenilenme</TM_Regenerate.label>
+
+	<TM_Regenerate.description>Yenilenme, zamanla doğal bir iyileştirici olarak etki eder ve uzun süreli kullanımda ağır yaraları bile onarır. Temel yenilenme her 5 saniyede en fazla 1 yaraya 4 can kazandırır. Yalnızca fiziksel yaralanmaları iyileştirir ve yok olmuş vücut parçalarını onarmaz veya geri getirmez.</TM_Regenerate.description>
+
+	<TM_CureDisease.label>Hastalık Tedavisi</TM_CureDisease.label>
+
+	<TM_CureDisease.description>Çoğu hastalığı ve enfeksiyonu iyileştirme yeteneği.</TM_CureDisease.description>
+
+	<TM_RegrowLimb.label>Uzuv Yeniden Büyütme</TM_RegrowLimb.label>
+
+	<TM_RegrowLimb.description>Vücut parçalarını yenilemek için gerekli olan yaşam tohumunu oluşturur. Yeniden büyütme ameliyatları yalnızca tüm bileşenler kaynak bölgelerinde bulunduğunda görünür: 1x yaşam tohumu, 1x mana iksiri, 1x ilaç; ardından hastanın ameliyatlar sekmesinden yenilenecek vücut parçasını seçin. Bu druidin (veya bu büyüye sahip başka bir druidin) ameliyatı gerçekleştirdiğinden ve ameliyat sırasında %90 veya daha fazla manaya sahip olduğundan emin olun.</TM_RegrowLimb.description>
+  <TM_CallAnimalsSkill.label>Hayvan Çağrısı</TM_CallAnimalsSkill.label>
+  <TM_CallAnimalsSkill.description>Büyücünün konumuna az sayıda hayvan çağırır.</TM_CallAnimalsSkill.description>
+</LanguageData>

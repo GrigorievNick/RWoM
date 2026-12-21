@@ -48,7 +48,7 @@ Range: 30-->
 
 Подготовка: .3s
 Откат: 25s
-Радиус: 30</TM_PhaseStrike.description>
+Дальность: 30</TM_PhaseStrike.description>
 	<!--                EN: Phase Strike (I)-->
 	<TM_PhaseStrike_I.label>Фазовый удар (I)</TM_PhaseStrike_I.label>
 	<!--                      EN: Melds the bladedancer's razor focus with the edge of a blade to slip between reality, appearing at a chosen location to execute a vicious strike on unsuspecting enemies.
@@ -60,7 +60,7 @@ Range: 35-->
 
 Подготовка: .2s
 Откат: 23s
-Радиус: 35</TM_PhaseStrike_I.description>
+Дальность: 35</TM_PhaseStrike_I.description>
 	<!--                 EN: Phase Strike (II)-->
 	<TM_PhaseStrike_II.label>Фазовый удар (II)</TM_PhaseStrike_II.label>
 	<!--                       EN: Melds the bladedancer's razor focus with the edge of a blade to slip between reality, appearing at a chosen location to execute a vicious strike on unsuspecting enemies.
@@ -72,7 +72,7 @@ Range: 40-->
 
 Подготовка: .1s
 Откат: 21s
-Радиус: 40</TM_PhaseStrike_II.description>
+Дальность: 40</TM_PhaseStrike_II.description>
 	<!--                  EN: Phase Strike (III)-->
 	<TM_PhaseStrike_III.label>Фазовый удар (III)</TM_PhaseStrike_III.label>
 	<!--                        EN: Melds the bladedancer's razor focus with the edge of a blade to slip between reality, appearing at a chosen location to execute a vicious strike on unsuspecting enemies.
@@ -84,5 +84,5 @@ Range: 45-->
 
 Подготовка: 0s
 Откат: 20s
-Радиус: 45</TM_PhaseStrike_III.description>
+Дальность: 45</TM_PhaseStrike_III.description>
 </LanguageData>

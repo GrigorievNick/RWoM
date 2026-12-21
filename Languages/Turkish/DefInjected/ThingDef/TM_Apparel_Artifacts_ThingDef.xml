@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Artifact_Silver.label>Cıva kolyesi</TM_Artifact_Silver.label>
+  <TM_Artifact_Silver.description>Gümüş özüyle büyülenmiş bir kolye. Cıva kolyesi olarak bilinen bu değerli eserin sahibine artırılmış çeviklik kazandırdığı söylenir.</TM_Artifact_Silver.description>
+  <TM_Artifact_Slate.label>Onarım kolyesi</TM_Artifact_Slate.label>
+  <TM_Artifact_Slate.description>Arduvaz özüyle büyülenmiş bir kolye. Arduvaz onarım kolyesi, tüm aşınmış ekipmanın dayanıklılığını yavaşça yeniler.</TM_Artifact_Slate.description>
+  <TM_Artifact_Medicine.label>Sağlık tılsımı</TM_Artifact_Medicine.label>
+  <TM_Artifact_Medicine.description>Bu muska taşıyıcının sağlığını iyileştirir, hastalıklara karşı yüksek bağışıklık kazandırır ve yaraların daha hızlı iyileşmesine yardımcı olur.</TM_Artifact_Medicine.description>
+  <TM_Artifact_Limestone.label>"Kedi gözü" kolyesi</TM_Artifact_Limestone.label>
+  <TM_Artifact_Limestone.description>Kireçtaşı özüyle büyülenmiş bir kolye. Taşıyıcı gelişmiş görüş kazanır ve karanlıkta görebilir. Bu kolye yumuşak bir parıltı yayar.</TM_Artifact_Limestone.description>
+  <TM_Artifact_Granite.label>Emek yüzüğü</TM_Artifact_Granite.label>
+  <TM_Artifact_Granite.description>Granit özüyle büyülenmiş bir yüzük. Bu yüzük taşıyıcıya artırılmış çalışma ve el becerisi yeteneği verir.</TM_Artifact_Granite.description>
+  <TM_Artifact_Marble.label>Zihinsel koruma kolyesi</TM_Artifact_Marble.label>
+  <TM_Artifact_Marble.description>Mermer özüyle büyülenmiş bir kolye. Bu kolye taşıyıcılarının zihinsel durumunu iyileştirir ve zihinsel bir çapa sağlar. Kolye bazen taşıyıcısının zihinsel krizlerden kurtulmasına olanak tanır.</TM_Artifact_Marble.description>
+  <TM_Artifact_Sandstone.label>Dinlenme tılsımı</TM_Artifact_Sandstone.label>
+  <TM_Artifact_Sandstone.description>Kumtaşı özüyle büyülenmiş bir kolye. Bu kolye sahiplerinin dinlenme kalitesini artırır ve yoldan geçenlerin uykularını bölmesini engeller.</TM_Artifact_Sandstone.description>
+  <TM_Artifact_Steel.label>Koruma muskası</TM_Artifact_Steel.label>
+  <TM_Artifact_Steel.description>Çelik özüyle büyülenmiş bir kolye. Bu kolye sahiplerinin savunmasını büyülü bir şekilde geliştirir.</TM_Artifact_Steel.description>
+  <TM_Artifact_Iron.label>Hafif koruma muskası</TM_Artifact_Iron.label>
+  <TM_Artifact_Iron.description>Demir özüyle büyülenmiş bir kolye. Bu kolye sahiplerinin savunmasını büyülü bir şekilde geliştirir.</TM_Artifact_Iron.description>
+  <TM_Artifact_Jade.label>Arkana yenilenme yüzüğü</TM_Artifact_Jade.label>
+  <TM_Artifact_Jade.description>Yeşim özüyle büyülenmiş bir yüzük. Bu yüzük sahibinin arkana zayıflığından toparlanma hızını artırır.</TM_Artifact_Jade.description>
+  <TM_Artifact_Gold.label>Güç Yüzüğü</TM_Artifact_Gold.label>
+  <TM_Artifact_Gold.description>Altın özüyle büyülenmiş bir yüzük. Bu yüzük onu takanların müzakere becerilerini artırır.</TM_Artifact_Gold.description>
+  <TM_Artifact_Magicyte.label>Bilgi yüzüğü</TM_Artifact_Magicyte.label>
+  <TM_Artifact_Magicyte.description>Majisit özüyle büyülenmiş bir yüzük. Bu yüzük öğrenme hızını artırır.</TM_Artifact_Magicyte.description>
+  <TM_Artifact_Wood.label>İz sürücü yüzüğü</TM_Artifact_Wood.label>
+  <TM_Artifact_Wood.description>Ahşap özüyle büyülenmiş bir yüzük. Bu yüzüğün sahibi araziden dolayı yavaşlamaz ve karavandayken daha iyi yiyecek toplar.</TM_Artifact_Wood.description>
+  <TM_Artifact_BracersOfThePacifist.label>Barışçıl kollukları</TM_Artifact_BracersOfThePacifist.label>
+  <TM_Artifact_BracersOfThePacifist.description>Bu kolluklar deriye sarılmış ince bir kumaştan başka bir şey değil gibi görünür, ancak sıradan görünümleri olağanüstü güçleriyle çelişir. Bu eşyayı yalnızca bir barışçıl giyebilir.
+
+Büyüler:
+Azami Enerji +%40
+Enerji Yenilenmesi +%40
+Arkana Direnci +%50
+Arkana yenilenmesi - arkana zayıflığından toparlanma süresini azaltır</TM_Artifact_BracersOfThePacifist.description>
+  <TM_Artifact_BracersOfDefense.label>Savunma kollukları</TM_Artifact_BracersOfDefense.label>
+  <TM_Artifact_BracersOfDefense.description>Kolluklar, sahibinin fiziksel saldırıları engellemesini sağlayan sertleştirilmiş malzemeden yapılmıştır. Engelleme şansı %40'tır.
+
+Büyüler:
+Arkana Direnci %10</TM_Artifact_BracersOfDefense.description>
+  <TM_Artifact_BracersOfDeflection.label>Saptırma kollukları</TM_Artifact_BracersOfDeflection.label>
+  <TM_Artifact_BracersOfDeflection.description>Kolluklar, sahibinin saldırıları engellemesini ve mermileri saptırmasını sağlayan tepkimeci malzemeden yapılmıştır. Engelleme şansı %30'dur; engellenen tüm saldırılar 8 kare içinde yansıtılır.
+
+Büyüler:
+Arkana Direnci %10</TM_Artifact_BracersOfDeflection.description>
+  <TM_Artifact_RingOfKeenIntellect.label>Keskin zekâ yüzüğü</TM_Artifact_RingOfKeenIntellect.label>
+  <TM_Artifact_RingOfKeenIntellect.description>Zihni genişleten ve keskinleştiren ancak zihinsel gerilimi artıran bir yüzük.
+
+Büyüler:
+TP Kazanımı +%25</TM_Artifact_RingOfKeenIntellect.description>
+  <TM_Artifact_RingOfBlood.label>Kan yüzüğü</TM_Artifact_RingOfBlood.label>
+  <TM_Artifact_RingOfBlood.description>Koyu bir taş yerleştirilmiş yüzük; yüzeyinin altında koyu kırmızı ve siyah akımlar döner. Bu yüzük türü ilk olarak kadim bir vampir tarafından kan rezervlerini artırmak için yaratılmıştır ve bir kan büyücüsü tarafından kan büyüsünü depolamak için kullanılabilir.
+
+Kan yüzüğünün gücü sahibinin şöhretine bağlıdır ve öldürülen veya alt edilen her insanla birlikte artar.</TM_Artifact_RingOfBlood.description>
+  <TM_Artifact_RingOfEternalBlue.label>Ebedi Parıltı Yüzüğü</TM_Artifact_RingOfEternalBlue.label>
+  <TM_Artifact_RingOfEternalBlue.description>Yumuşak mavi bir ışıkla titreşiyor gibi görünen bir yüzük. Bu yüzük psişik duyarlılığı artırır ve sahibinin psişik duyarlılığına karşılık verir.
+
+Ebedi parıltı yüzüğü, psiyoniklerin enerjisini psişik duyarlılıklarıyla orantılı olarak artırır.</TM_Artifact_RingOfEternalBlue.description>
+  <TM_Artifact_RingOfMalice.label>Kin yüzüğü</TM_Artifact_RingOfMalice.label>
+  <TM_Artifact_RingOfMalice.description>Bu yüzük karanlık bir aura yayar ve dokunulduğunda sürekli soğuktur. Kin yüzüğü bir ölüm şövalyesinin bekleme ve azami nefret seviyelerini artırır.
+
+Kin yüzüğünün gücü sahibinin şöhretine bağlıdır ve alınan veya verilen her yarayla birlikte artar.</TM_Artifact_RingOfMalice.description>
+  <TM_Artifact_OrbOfConviction.label>İnanç Küresi</TM_Artifact_OrbOfConviction.label>
+  <TM_Artifact_OrbOfConviction.description>Hain bibloları, delilik küresi veya zihin hırsızı olarak da bilinen inanç küresi güçlü ve tehlikeli bir eserdir. Büyücünün iradesi ve büyüsüyle doldurulursa bu inancı başka bir yaratığa dayatabilir.
+
+Başarılı olursa hedef derhâl büyücünün fraksiyonuna katılır, ancak ağır bir psişik şok yaşama riskiyle karşı karşıyadır. Kullanımdan sonra küre patlar ve yok olur.</TM_Artifact_OrbOfConviction.description>
+  <TM_Artifact_OrbOfSouls.label>Ruh küresi (boş)</TM_Artifact_OrbOfSouls.label>
+  <TM_Artifact_OrbOfSouls.description>Ruh küresi kudretli ve tehlikeli bir eserdir. Dış bir güç kaynağı gerektirmez ve belirgin kişilik özelliklerine sahip bir piyonun ruhunu koparabilir.
+
+Her şey başarılı olursa küre hedefin tüm özelliklerini emer ve hedefin kendisi onlardan yoksun kalır. Bu süreç neredeyse her zaman ölümle sonuçlanır.
+
+Doldurulduktan sonra küre, emilen özellikleri başka bir insansı piyona aktarmak için kullanılabilir.</TM_Artifact_OrbOfSouls.description>
+  <TM_Artifact_OrbOfSouls_Full.label>Ruh küresi (dolu)</TM_Artifact_OrbOfSouls_Full.label>
+  <TM_Artifact_OrbOfSouls_Full.description>Ruh küresi kudretli ve tehlikeli bir eserdir. Dolu küre zaten başka birinin kişilik özelliklerini emmiştir ve bunları başka bir insansı piyona aktarabilir.
+
+Uyumsuz özellikler hedefe asla geçmez. Piyonun zaten yediden fazla özelliği varsa rastgele mevcut bir özelliğin yenisiyle değiştirilmesi için %75 şans vardır.
+
+Özellikler serbest bırakıldıktan sonra küre içine çöker ve yok olur.</TM_Artifact_OrbOfSouls_Full.description>
+  <TM_Artifact_OrbOfEternal.li.useLabel>Ebediyet Küresini Etkinleştir</TM_Artifact_OrbOfEternal.li.useLabel>
+  <TM_Artifact_OrbOfEternal.label>Ebediyet Küresi</TM_Artifact_OrbOfEternal.label>
+  <TM_Artifact_OrbOfEternal.description>Yaraları iyileştirmek, kaybedilen uzuvları yenilemek ve hastalıkları tedavi etmek için hazırlanmış tek kullanımlık bir büyü enerjisi yoğunlaşması. Şifa gücü her zaman seçilen hedefteki mevcut sağlık durumlarının en ağırını bulur ve giderir.
+
+Ebediyet Küreleri uzun zamandır yaşamlarını uzatmaya çalışan büyücüler, hükümdarlar ve soylular tarafından kullanılmaktadır. Son derece nadir ve değerlidirler — başlıca nedeni yaratılış sürecini çevreleyen gizemdir.</TM_Artifact_OrbOfEternal.description>
+  <TM_Artifact_NecroticOrb.label>Nekrotik Küre</TM_Artifact_NecroticOrb.label>
+  <TM_Artifact_NecroticOrb.description>Ölümsüzleri sürdürmek için gereken nekrotik enerjiyi güçlendiren bir eser. Nekrotik küre neredeyse bir pil gibi çalışır: ölümsüzleri destekleyen bir piyon tarafından taşındığında, sanki kendisi bir ölümsüzmüş gibi Ölü Dirilticinin enerjisini emer, ancak aynı zamanda ölümsüzlerin toplam bakım maliyetini %25 azaltır. Ölü Dirilticiden gelen enerji yetersiz kalırsa küre, hizmetkârları ayakta tutmak için kendi rezervini harcamaya başlar.
+
+Bir piyon bu kürelerden yalnızca bir tane taşıyabilir ve yalnızca gerçekten ölümsüzleri destekleyen birinde çalışır.</TM_Artifact_NecroticOrb.description>
+</LanguageData>

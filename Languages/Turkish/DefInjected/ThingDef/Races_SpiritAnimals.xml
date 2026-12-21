@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritBearR.label>ayı ruhu</TM_SpiritBearR.label>
+  <TM_SpiritBearR.description>Ayı ruhu dayanıklılık ve gücü simgeler. Yüzyıllar boyunca zorluklara karşı durmak için cesarete ihtiyaç duyanlara ilham vermiştir. Ayı ruhu bedeni ve fiziksel kudreti güçlendirir ve yavrularını vahşice korur.</TM_SpiritBearR.description>
+  <TM_SpiritBearR.tools.0.label>sol pençe</TM_SpiritBearR.tools.0.label>
+  <TM_SpiritBearR.tools.1.label>sağ pençe</TM_SpiritBearR.tools.1.label>
+  <TM_SpiritBearR.tools.2.label>koparılmış parça</TM_SpiritBearR.tools.2.label>
+  <TM_SpiritBearR.tools.3.label>baş</TM_SpiritBearR.tools.3.label>
+  <TM_SpiritBearR_Leather.label>ruh ayısı derisi</TM_SpiritBearR_Leather.label>
+  <TM_SpiritBearR_Leather.description>ruh ayısı derisi</TM_SpiritBearR_Leather.description>
+  <TM_SpiritBearR_Leather.stuffProps.stuffAdjective>ruh ayısı derisi</TM_SpiritBearR_Leather.stuffProps.stuffAdjective>
+  <TM_SpiritBearR_Meat.label>ruh ayısı eti</TM_SpiritBearR_Meat.label>
+  <TM_SpiritBearR_Meat.description>ruh ayısı eti</TM_SpiritBearR_Meat.description>
+  <TM_SpiritBearR_Corpse.label>ruh ayısı cesedi</TM_SpiritBearR_Corpse.label>
+  <TM_SpiritBearR_Corpse.description>ruh ayısı cesedi</TM_SpiritBearR_Corpse.description>
+  <TM_SpiritMongooseR.label>firavun faresi ruhu</TM_SpiritMongooseR.label>
+  <TM_SpiritMongooseR.description>Firavun faresi ruhu zeki, çevik ve her koşula kolayca uyum sağlayandır. Dünyaya karşı doyumsuz bir merakı temsil eder, ancak aynı zamanda ne zaman sıçraması ve ne zaman beklemesi gerektiğini çok iyi hisseder. Firavun faresi kurnazlığa ve çevikliğe güvenir: hızlıca ölümcül darbeler indirir ve kaynakları aynı hızla taşır. Ruh hayvanları arasında en oyuncu olanı odur.</TM_SpiritMongooseR.description>
+  <TM_SpiritMongooseR.tools.0.label>sol pençe</TM_SpiritMongooseR.tools.0.label>
+  <TM_SpiritMongooseR.tools.1.label>sağ pençe</TM_SpiritMongooseR.tools.1.label>
+  <TM_SpiritMongooseR.tools.3.label>baş</TM_SpiritMongooseR.tools.3.label>
+  <TM_SpiritMongooseR_Leather.label>ruh firavun faresi postu</TM_SpiritMongooseR_Leather.label>
+  <TM_SpiritMongooseR_Leather.description>ruh firavun faresi postu</TM_SpiritMongooseR_Leather.description>
+  <TM_SpiritMongooseR_Leather.stuffProps.stuffAdjective>ruh firavun faresi postundan</TM_SpiritMongooseR_Leather.stuffProps.stuffAdjective>
+  <TM_SpiritMongooseR_Meat.label>ruh firavun faresi eti</TM_SpiritMongooseR_Meat.label>
+  <TM_SpiritMongooseR_Meat.description>ruh firavun faresi eti</TM_SpiritMongooseR_Meat.description>
+  <TM_SpiritMongooseR_Corpse.label>ruh firavun faresi cesedi</TM_SpiritMongooseR_Corpse.label>
+  <TM_SpiritMongooseR_Corpse.description>ruh firavun faresi cesedi</TM_SpiritMongooseR_Corpse.description>
+  <TM_SpiritCrowR.label>karga ruhu</TM_SpiritCrowR.label>
+  <TM_SpiritCrowR.description>Karga, yaşamın gizemleri ve büyüyle bağlantılı bir ruh hayvanıdır. Karga ruhu anlayış ve niyetleri destekleme araçları sağlar. Her zaman iyi şans olmasa da bir şans işaretidir. Eğer karga sizi ruhu veya totem hayvanı olarak seçtiyse görüş gücünü, dönüşümü ve büyüyle bağlantıyı geliştirmede sizi destekler ve bu girişimlerde yardımcı olur.</TM_SpiritCrowR.description>
+  <TM_SpiritCrowR.tools.0.label>pençeler</TM_SpiritCrowR.tools.0.label>
+  <TM_SpiritCrowR.tools.1.label>gaga</TM_SpiritCrowR.tools.1.label>
+  <TM_SpiritCrowR.tools.2.label>baş</TM_SpiritCrowR.tools.2.label>
+  <TM_SpiritCrowR_Leather.label>ruh kargası derisi</TM_SpiritCrowR_Leather.label>
+  <TM_SpiritCrowR_Leather.description>ruh kargası derisi</TM_SpiritCrowR_Leather.description>
+  <TM_SpiritCrowR_Leather.stuffProps.stuffAdjective>ruh kargası derisi</TM_SpiritCrowR_Leather.stuffProps.stuffAdjective>
+  <TM_SpiritCrowR_Meat.label>ruh kargası eti</TM_SpiritCrowR_Meat.label>
+  <TM_SpiritCrowR_Meat.description>ruh kargası eti</TM_SpiritCrowR_Meat.description>
+  <TM_SpiritCrowR_Corpse.label>ruh kargası cesedi</TM_SpiritCrowR_Corpse.label>
+  <TM_SpiritCrowR_Corpse.description>ruh kargası cesedi</TM_SpiritCrowR_Corpse.description>
+  <TM_SpiritCrow.lifeStages.4.label>karga ruhu</TM_SpiritCrow.lifeStages.4.label>
+</LanguageData>

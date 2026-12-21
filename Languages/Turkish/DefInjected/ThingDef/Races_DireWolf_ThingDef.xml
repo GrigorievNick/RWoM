@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Dire_WolfR.label>korkunç kurt</TM_Dire_WolfR.label>
+  <TM_Dire_WolfR.description>Korkunç kurtlar kuzeyde büyük sürüler halinde dolaşır ve ne insandan ne de megatembelhayvandan korkar. Jilet gibi keskin dişleri ve çelik tel gibi kürküyle donanmış vahşi bir yırtıcı olan korkunç kurtlar bilinen her yaratık kadar acımasızdır. Genellikle efsanevi hikâyelerle ilişkilendirilirler ve arkana güçleriyle benzersiz bir bağa sahip oldukları söylenir.</TM_Dire_WolfR.description>
+  <TM_Dire_WolfR.tools.0.label>sol pençe</TM_Dire_WolfR.tools.0.label>
+  <TM_Dire_WolfR.tools.1.label>sağ pençe</TM_Dire_WolfR.tools.1.label>
+  <TM_Dire_WolfR.tools.3.label>baş</TM_Dire_WolfR.tools.3.label>
+  <TM_Dire_WolfR.race.meatLabel>kurt eti</TM_Dire_WolfR.race.meatLabel>
+  <TM_Dire_WolfR.meatLabel>kurt eti</TM_Dire_WolfR.meatLabel>
+  <TM_DireWolf.race.meatLabel>kurt eti</TM_DireWolf.race.meatLabel>
+  <TM_DireWolf.meatLabel>kurt eti</TM_DireWolf.meatLabel>
+  <TM_Dire_WolfR_Meat.label>kurt eti</TM_Dire_WolfR_Meat.label>
+  <TM_Dire_WolfR_Meat.description>kurt eti</TM_Dire_WolfR_Meat.description>
+  <TM_Dire_Wolf_Meat.label>kurt eti</TM_Dire_Wolf_Meat.label>
+  <TM_Dire_Wolf_Meat.description>kurt eti</TM_Dire_Wolf_Meat.description>
+</LanguageData>

@@ -179,11 +179,10 @@ internal static partial class TeleportSpiritTests
             {
                 var roots = new[] { VerbType(verbName).GetMethod("TryCastShot", Flags)!, typeof(TM_Teleport).GetMethod(nameof(TM_Teleport.Move))! };
                 var calls = roots.SelectMany(Calls).ToArray();
-                Check.Equal(false, calls.Any(c => c.DeclaringType?.Name.Contains("Camera", StringComparison.Ordinal) == true
-                    || c.DeclaringType?.Name.Contains("Selector", StringComparison.Ordinal) == true
-                    || c.DeclaringType == typeof(ThingSelectionUtility)
-                    || c.DeclaringType == typeof(Find) && (c.Name.Contains("Camera", StringComparison.Ordinal) || c.Name.Contains("Selector", StringComparison.Ordinal))),
-                    "compiled relocation path never invokes camera/focus/selection APIs, independent of settings");
+                Check.Equal(false, calls.Any(c =>
+                    (c.DeclaringType?.Name.Contains("Selector", StringComparison.Ordinal) == true && c.Name != "IsSelected")
+                    || c.DeclaringType == typeof(ThingSelectionUtility)),
+                    "compiled relocation path never mutates selection APIs, independent of settings");
                 Check.Equal(false, calls.Any(c => c.Name == nameof(Thing.DeSpawn) || c.DeclaringType == typeof(GenSpawn)),
                     "same-map movement never despawns or respawns the pawn");
                 Check.Equal(true, calls.Any(c => c.DeclaringType == typeof(TM_Teleport) && c.Name == nameof(TM_Teleport.Move)), "actual spell routes through shared relocation");

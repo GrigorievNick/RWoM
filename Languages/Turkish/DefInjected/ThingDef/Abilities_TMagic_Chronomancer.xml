@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Projectile_AccelerateTime.label>Zaman hızlandırma</Projectile_AccelerateTime.label>
+  <Projectile_ChronostaticField.label>Zaman balonu</Projectile_ChronostaticField.label>
+  <Projectile_ChronostaticField_I.label>Zaman balonu</Projectile_ChronostaticField_I.label>
+  <Projectile_ChronostaticField_II.label>Zaman balonu</Projectile_ChronostaticField_II.label>
+  <Projectile_ChronostaticField_III.label>Zaman balonu</Projectile_ChronostaticField_III.label>
+  <FlyingObject_TimeDelay.label>Zaman balonu</FlyingObject_TimeDelay.label>
+</LanguageData>

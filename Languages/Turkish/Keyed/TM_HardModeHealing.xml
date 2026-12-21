@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_HardModeHealing>Zor Mod: Büyülü İyileştirme</TM_HardModeHealing>
+  <TM_HardModeHealingDesc>Doğrudan büyülü iyileştirme etkinliğini azaltır (temel %45) ve tekrarlanan iyileştirmelerde azalan getiriyle (%10'a kadar) Büyülü İyileştirme Yorgunluğu uygular; böylece koloni doktorlarının ve ilaçların rolü korunur.</TM_HardModeHealingDesc>
+</LanguageData>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Empathy-->
+	<TM_Empathy.label>Empati</TM_Empathy.label>
+	<TM_Empathy.description>Empat, çevresindekilerin duygularını hissetme, başkalarının hislerini daha iyi anlamak için duygularını yansıtma veya kendi duygularını aktarma yeteneğine sahiptir. Bu doğuştan gelen yetenekler, empatinin etkisini artıran gizemli bir güçle pekiştirilmiştir. Empatın yakınındaki piyonlar zaman zaman empatın iyi ya da kötü solgunlaşmış duygularını hisseder. Empat ne kadar çok olumlu duygu yaşarsa, yakındaki piyonların olumlu empatik hisler alma olasılığı o kadar artar. Empatik yeteneklerde ustalaşmak bunu etkili bir ruh hâli yönetim aracına dönüştürebilir, ancak hazırlıksız ve stresli bir empat tüm koloniyi umutsuzluğa sürükleyebilir.</TM_Empathy.description>
+	<!-- MindKiller-->
+	<TM_MindKiller.label>Zihin Katili</TM_MindKiller.label>
+	<TM_MindKiller.description>Yakındaki tüm piyonları duygularla dolduran empatik bir çığlık atar. Tepkiler değişebilir ancak çoğu canlı organizma bu ezici duygu patlamasıyla başa çıkmakta zorlanır. Düşman piyonların öfkeye kapılmasına neden olabilir. Etkilenen piyonun ruh hâli ne kadar yüksekse o kadar fazla duygusal enerji açığa çıkar. Hazırlıksız kullanıldığında bu yetenek yakındaki müttefikleri de etkileyebilir.</TM_MindKiller.description>
+	<!-- Suppressive Aura-->
+	<TM_SuppressiveAura.label>Bastırıcı Aura</TM_SuppressiveAura.label>
+	<TM_SuppressiveAura.description>Empatın etrafında diğer piyonların duygularını bastıran ve yalnızca empatın hissetmelerini istediği şeyleri hissetmelerine izin veren bir aura oluşturur. Eğitimle empat olumlu duygulara izin verip olumsuz duyguları bastırabilir. Auranın yan etkileri empatın duygularının aktarılmasına neden olabilir. Duygusal olarak bastırılmış piyonlar zihinsel çöküş yaşamaz.</TM_SuppressiveAura.description>
+	<!-- Harvest Passion-->
+	<TM_HarvestPassion.label>Tutku Hasadı</TM_HarvestPassion.label>
+	<TM_HarvestPassion.description>Hedef piyondan bir iş tutkusunu çalmaya çalışır. Bu yeteneği etkinleştirmek için büyücünün aktif bir ilhamı feda etmesi gerekir. Hedef piyondan tüm neşe alındığında, etki tutkuyu büyücüye aktarmayı dener. Her yinelemede büyücünün neşesi de tüketilir. Tutku, büyücünün neşesi tükenmeden aktarılamazsa yetenek sona erer. Etki aktif olduğu sürece hem büyücü hem de hedef şok edici yaralanmalar alır. Toplanan tutku her zaman rastgeledir.</TM_HarvestPassion.description>
+	<!-- Incite Passion-->
+	<TM_IncitePassion.label>Tutku Uyandır</TM_IncitePassion.label>
+	<TM_IncitePassion.description>Büyücüden hedefe bir iş tutkusu aktarır. Bu yetenek her zaman başarılı olur. Bu yetenek köleler üzerinde kullanılamaz. Aktarılan tutku her zaman rastgeledir.</TM_IncitePassion.description>
+	<!-- Symbiosis-->
+	<TM_Symbiosis.label>Ortakyaşam</TM_Symbiosis.label>
+	<TM_Symbiosis.description>Empatın kaderini hedefe dokur. Empat, hedef piyonun iradesini güçlendirmek için kendi iradesini yansıtırken kendi bedenini kontrol edemeyecek şekilde zihinsel olarak boşalmış bir duruma girer. Empat önceden var olan etkileri veya auraları sürdürmeye devam eder. Hedef ise bunun karşılığında duygusal dayanıklılık ve zihinsel güç kazanır. Ortakyaşamcı, konağının aldığı yaralanmaların fiziksel etkilerini hissedebilir. Empat ortakyaşam hâlindeyken konak ölürse empat da ölür. Ortakyaşam yalnızca empatın ruh hâli bozulduğunda sona erer.</TM_Symbiosis.description>
+	<!-- Faded Emotions-->
+	<TM_FadeEmotions.label>Duyguları Soldur</TM_FadeEmotions.label>
+	<TM_FadeEmotions.description>Hedefi olumsuz anılardan kurtarmak için hem empatın hem de hedefin ruh hâlini düşürür. İlk anıdan sonra her ek olumsuz anı hedefin %30'unu tüketir. Etki, hedefin ruh hâli 30'un altına düştüğünde veya hiç olumsuz anı kalmadığında sona erer. İlk anı her zaman hedefin %30'unu tüketir. Bu yetenek durumsal ruh hâli değiştiricilerini etkilemez.</TM_FadeEmotions.description>
+</LanguageData>

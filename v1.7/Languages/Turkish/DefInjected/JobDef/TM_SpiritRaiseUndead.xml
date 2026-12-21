@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritRaiseUndead.reportString>ruh konağı aracılığıyla ölümsüz diriltiyor.</TM_SpiritRaiseUndead.reportString>
+  <TM_SpiritDeathMark.reportString>ruh konağı aracılığıyla ölüm işareti koyuyor.</TM_SpiritDeathMark.reportString>
+  <TM_SpiritDeathMark_I.reportString>ruh konağı aracılığıyla ölüm işareti koyuyor.</TM_SpiritDeathMark_I.reportString>
+  <TM_SpiritDeathMark_II.reportString>ruh konağı aracılığıyla ölüm işareti koyuyor.</TM_SpiritDeathMark_II.reportString>
+  <TM_SpiritDeathMark_III.reportString>ruh konağı aracılığıyla ölüm işareti koyuyor.</TM_SpiritDeathMark_III.reportString>
+  <TM_SpiritConsumeCorpse.reportString>ruh konağı aracılığıyla cesetleri tüketiyor.</TM_SpiritConsumeCorpse.reportString>
+  <TM_SpiritConsumeCorpse_I.reportString>ruh konağı aracılığıyla cesetleri tüketiyor.</TM_SpiritConsumeCorpse_I.reportString>
+  <TM_SpiritConsumeCorpse_II.reportString>ruh konağı aracılığıyla cesetleri tüketiyor.</TM_SpiritConsumeCorpse_II.reportString>
+  <TM_SpiritConsumeCorpse_III.reportString>ruh konağı aracılığıyla cesetleri tüketiyor.</TM_SpiritConsumeCorpse_III.reportString>
+  <TM_SpiritConsumeCorpse_Mass.reportString>ruh konağı aracılığıyla cesetleri tüketiyor.</TM_SpiritConsumeCorpse_Mass.reportString>
+  <TM_SpiritCorpseExplosion.reportString>ruh konağı aracılığıyla ceset patlaması kuruyor.</TM_SpiritCorpseExplosion.reportString>
+  <TM_SpiritCorpseExplosion_I.reportString>ruh konağı aracılığıyla ceset patlaması kuruyor.</TM_SpiritCorpseExplosion_I.reportString>
+  <TM_SpiritCorpseExplosion_II.reportString>ruh konağı aracılığıyla ceset patlaması kuruyor.</TM_SpiritCorpseExplosion_II.reportString>
+  <TM_SpiritCorpseExplosion_III.reportString>ruh konağı aracılığıyla ceset patlaması kuruyor.</TM_SpiritCorpseExplosion_III.reportString>
+  <TM_SpiritFogOfTorment.reportString>ruh konağı aracılığıyla azap sisi yayıyor.</TM_SpiritFogOfTorment.reportString>
+  <TM_SpiritDeathBolt.reportString>ruh konağı aracılığıyla ölüm okları atıyor.</TM_SpiritDeathBolt.reportString>
+  <TM_SpiritDeathBolt_I.reportString>ruh konağı aracılığıyla ölüm okları atıyor.</TM_SpiritDeathBolt_I.reportString>
+  <TM_SpiritDeathBolt_II.reportString>ruh konağı aracılığıyla ölüm okları atıyor.</TM_SpiritDeathBolt_II.reportString>
+  <TM_SpiritDeathBolt_III.reportString>ruh konağı aracılığıyla ölüm okları atıyor.</TM_SpiritDeathBolt_III.reportString>
+</LanguageData>

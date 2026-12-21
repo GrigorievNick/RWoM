@@ -45,23 +45,36 @@ namespace TorannMagic.Ideology
                 }
                 return false;
             }
-            if (p.Ideo.GetRole(p) == null)
+            PreceptDef role = p.Ideo.GetRole(p)?.def;
+            if (role == null || !RoleAllowed(role))
             {
                 if (!skipReason)
                 {
-                    reason = "TM_MessageRitualRoleMustBeVoidseeker".Translate(p.LabelShort);
-                }
-                return false;
-            }
-            if (p.Ideo.GetRole(p).def != TorannMagicDefOf.TM_IdeoRole_VoidSeeker)
-            {
-                if (!skipReason)
-                {
-                    reason = "TM_MessageRitualRoleMustBeVoidseeker".Translate(p.LabelShort);
+                    reason = allowedRoles.NullOrEmpty()
+                        ? "TM_MessageRitualRoleMustBeVoidseeker".Translate(p.LabelShort)
+                        : "TM_MessageRitualRoleMustBeOfficiant".Translate(p.LabelShort, AllowedRoleLabels());
                 }
                 return false;
             }
             return true;
+        }
+
+        // Optional XML list of officiant role precepts. Empty keeps the classic
+        // Void seeker-only behaviour.
+        public List<PreceptDef> allowedRoles;
+
+        private bool RoleAllowed(PreceptDef role)
+        {
+            if (allowedRoles.NullOrEmpty()) return role == TorannMagicDefOf.TM_IdeoRole_VoidSeeker;
+            return allowedRoles.Contains(role);
+        }
+
+        private string AllowedRoleLabels()
+        {
+            var labels = new List<string>();
+            foreach (PreceptDef d in allowedRoles)
+                if (d != null) labels.Add(d.LabelCap);
+            return string.Join(" / ", labels);
         }
 
         public override bool AppliesToRole(Precept_Role role, out string reason, Precept_Ritual ritual = null, Pawn p = null, bool skipReason = false)

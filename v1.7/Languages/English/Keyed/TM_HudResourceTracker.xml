@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_HudTracker_Title>Tracked Resources</TM_HudTracker_Title>
+  <TM_HudTracker_PinBtn>Track on HUD</TM_HudTracker_PinBtn>
+  <TM_HudTracker_PinnedBtn>On HUD ✓</TM_HudTracker_PinnedBtn>
+  <TM_HudTracker_PinTip>Pin {0}'s mana &amp; class resources to a draggable on-screen HUD bar.</TM_HudTracker_PinTip>
+  <TM_HudTracker_UnpinTip>Remove {0} from the draggable on-screen resource tracker.</TM_HudTracker_UnpinTip>
+  <TM_HudTracker_DragTip>Drag to move anywhere on screen. Right-click for options.</TM_HudTracker_DragTip>
+  <TM_HudTracker_SelectJumpTip>Click to select {0}. Double-click to jump camera.</TM_HudTracker_SelectJumpTip>
+  <TM_HudTracker_MenuPin>Track {0}'s resources on HUD</TM_HudTracker_MenuPin>
+  <TM_HudTracker_MenuUnpin>Unpin {0} from HUD tracker</TM_HudTracker_MenuUnpin>
+  <TM_HudTracker_MenuResetPos>Reset HUD tracker position</TM_HudTracker_MenuResetPos>
+  <TM_HudTracker_MenuClearAll>Unpin all tracked colonists</TM_HudTracker_MenuClearAll>
+  <TM_Upkeep_AetherFed>Aether</TM_Upkeep_AetherFed>
+  <TM_AmbientHd_EffUndeadUpkeep>Undead upkeep from ambient Aether: {0}% (Necromancer fallback: {1}%)</TM_AmbientHd_EffUndeadUpkeep>
+</LanguageData>

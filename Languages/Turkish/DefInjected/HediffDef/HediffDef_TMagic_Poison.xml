@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Poison_HD.label>Zehir</TM_Poison_HD.label>
+  <TM_Poison_HD.description>Zehrin yol açtığı hasar.</TM_Poison_HD.description>
+  <TM_Poison_HD.comps.0.labelTendedWell>sarılmış</TM_Poison_HD.comps.0.labelTendedWell>
+  <TM_Poison_HD.comps.0.labelTendedWellInner>dikilmiş</TM_Poison_HD.comps.0.labelTendedWellInner>
+  <TM_Poison_HD.comps.0.labelSolidTendedWell>iyileşmiş</TM_Poison_HD.comps.0.labelSolidTendedWell>
+  <TM_Poison_HD.injuryProps.destroyedLabel>kurumuş</TM_Poison_HD.injuryProps.destroyedLabel>
+  <TM_Poison_HD.injuryProps.destroyedOutLabel>kurumuş</TM_Poison_HD.injuryProps.destroyedOutLabel>
+  <TM_Poisoned_HD.label>Zehirlenmiş</TM_Poisoned_HD.label>
+  <TM_Poisoned_HD.description>Zehrin yan etkileri.</TM_Poisoned_HD.description>
+  <TM_Poisoned_HD.stages.0.label>hafif</TM_Poisoned_HD.stages.0.label>
+  <TM_Poisoned_HD.stages.1.label>orta</TM_Poisoned_HD.stages.1.label>
+  <TM_Poisoned_HD.stages.2.label>ağır</TM_Poisoned_HD.stages.2.label>
+  <TM_Poison_HD.comps.1.permanentLabel>kalıcı olarak solmuş</TM_Poison_HD.comps.1.permanentLabel>
+  <TM_Poison_HD.comps.HediffComp_TendDuration.labelTendedWell>bandajlı</TM_Poison_HD.comps.HediffComp_TendDuration.labelTendedWell>
+  <TM_Poison_HD.comps.HediffComp_TendDuration.labelTendedWellInner>dikili</TM_Poison_HD.comps.HediffComp_TendDuration.labelTendedWellInner>
+  <TM_Poison_HD.comps.HediffComp_TendDuration.labelSolidTendedWell>yerleştirilmiş</TM_Poison_HD.comps.HediffComp_TendDuration.labelSolidTendedWell>
+  <TM_Poison_HD.comps.HediffComp_GetsPermanent.permanentLabel>solmuş</TM_Poison_HD.comps.HediffComp_GetsPermanent.permanentLabel>
+  <TM_Poison_HD.labelNounPretty>{1} içinde {0}</TM_Poison_HD.labelNounPretty>
+</LanguageData>

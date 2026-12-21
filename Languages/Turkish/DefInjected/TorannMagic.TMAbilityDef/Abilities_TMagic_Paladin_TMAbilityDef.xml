@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- v1.5\Defs\AbilityDefs\Abilities_TMagic_Paladin.xml-->
+	<!-- EN: Ray of Hope-->
+	<TM_P_RayofHope.label>Umut Işığı</TM_P_RayofHope.label>
+	<TM_P_RayofHope.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_P_RayofHope.description>
+	<!-- EN: Ray of Hope-->
+	<TM_P_RayofHope_I.label>Umut Işığı</TM_P_RayofHope_I.label>
+	<TM_P_RayofHope_I.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_P_RayofHope_I.description>
+	<!-- EN: Ray of Hope-->
+	<TM_P_RayofHope_II.label>Umut Işığı</TM_P_RayofHope_II.label>
+	<TM_P_RayofHope_II.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_P_RayofHope_II.description>
+	<!-- EN: Ray of Hope-->
+	<TM_P_RayofHope_III.label>Umut Işığı</TM_P_RayofHope_III.label>
+	<TM_P_RayofHope_III.description>Sürdürmek için 40 mana gerektirir ve mana yenilenmesini %30 azaltır. Tekrar kullanmak büyüyü kapatır. Bir müttefik her güçlendirme aldığında büyücü deneyim kazanır.</TM_P_RayofHope_III.description>
+	<!-- EN: Heal-->
+	<TM_Heal.label>İyileştirme</TM_Heal.label>
+	<TM_Heal.description>Hedefin yaralarını iyileştirmek için kutsal güç çağırır. Temel iyileştirme en fazla 3 yara için 8 can kazandırır. Eksik vücut parçalarını yeniden büyütemez.</TM_Heal.description>
+	<!-- EN: Shield-->
+	<TM_Shield.label>Kalkan</TM_Shield.label>
+	<TM_Shield.description>Paladini 50 saniye boyunca veya kalkan kırılana kadar hasardan korur.
+100'e kadar hasarı emer.</TM_Shield.description>
+	<!-- EN: Shield-->
+	<TM_Shield_I.label>Kalkan</TM_Shield_I.label>
+	<TM_Shield_I.description>Paladini 50 saniye boyunca veya kalkan kırılana kadar hasardan korur.
+120'ye kadar hasarı emer.
+Yenilenme süresini 30sn'ye düşürür.</TM_Shield_I.description>
+	<!-- EN: Shield-->
+	<TM_Shield_II.label>Kalkan</TM_Shield_II.label>
+	<TM_Shield_II.description>Paladini 50 saniye boyunca veya kalkan kırılana kadar hasardan korur.
+135'e kadar hasarı emer.
+Yenilenme süresini 27sn'ye düşürür.</TM_Shield_II.description>
+	<!-- EN: Shield-->
+	<TM_Shield_III.label>Kalkan</TM_Shield_III.label>
+	<TM_Shield_III.description>Paladini 50 saniye boyunca veya kalkan kırılana kadar hasardan korur.
+150'ye kadar hasarı emer.
+Yenilenme süresini 25sn'ye düşürür.</TM_Shield_III.description>
+	<!-- EN: Valiant Charge-->
+	<TM_ValiantCharge.label>Yiğit Hücum</TM_ValiantCharge.label>
+	<TM_ValiantCharge.description>Paladin bir meleğin kanatlarıyla uzak bir noktaya uçar ve inişte kutsal güçle yeri parçalar.</TM_ValiantCharge.description>
+	<!-- Overwhelm-->
+	<TM_Overwhelm.label>Ezici Darbe</TM_Overwhelm.label>
+	<TM_Overwhelm.description>Paladinden kutsal güç serbest bırakılarak yakındaki tüm yaratıkların fiziksel ve zihinsel duyularını alt üst eder.</TM_Overwhelm.description>
+	<!-- EN: Holy Wrath-->
+	<TM_HolyWrath.label>Kutsal Gazap</TM_HolyWrath.label>
+	<TM_HolyWrath.description>Yeryüzüne kutsal gazap çağırır.</TM_HolyWrath.description>
+</LanguageData>

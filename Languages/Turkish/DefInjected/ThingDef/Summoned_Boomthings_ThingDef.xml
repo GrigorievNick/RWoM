@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <FlyingObject_Leap.label>sıçrama</FlyingObject_Leap.label>
+  <TM_Poppi.label>POPPİ</TM_Poppi.label>
+  <TM_Poppi.description>Aldatıcı derecede zararsız ve inanılmaz sevimli bu küçük yaratıklar, kollarınıza atlayıp hayatınızı "aydınlatmaktan" başka hiçbir şey istemez.</TM_Poppi.description>
+  <TM_Poppi.tools.0.label>sokuldu</TM_Poppi.tools.0.label>
+  <TM_Poppi_Leather.label>Poppi postu</TM_Poppi_Leather.label>
+  <TM_Poppi_Leather.description>Poppi postu</TM_Poppi_Leather.description>
+  <TM_Poppi_Leather.stuffProps.stuffAdjective>Poppi postu</TM_Poppi_Leather.stuffProps.stuffAdjective>
+  <TM_Poppi_Corpse.label>Poppi cesedi</TM_Poppi_Corpse.label>
+  <TM_Poppi_Corpse.description>Poppi cesedi</TM_Poppi_Corpse.description>
+</LanguageData>

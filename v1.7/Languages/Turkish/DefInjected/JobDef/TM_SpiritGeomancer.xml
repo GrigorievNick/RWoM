@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SpiritStoneskin.reportString>taş deri büyüsü yapıyor.</TM_SpiritStoneskin.reportString>
+  <TM_SpiritDispelStoneskin.reportString>taş deri büyüsünü bozuyor.</TM_SpiritDispelStoneskin.reportString>
+  <TM_SpiritEarthSprites.reportString>toprak perilerini çağırıyor.</TM_SpiritEarthSprites.reportString>
+  <TM_SpiritDismissEarthSprites.reportString>toprak perilerini gönderiyor.</TM_SpiritDismissEarthSprites.reportString>
+  <TM_SpiritEncase.reportString>kuşatma büyüsü yapıyor.</TM_SpiritEncase.reportString>
+  <TM_SpiritEncase_I.reportString>kuşatma büyüsü yapıyor.</TM_SpiritEncase_I.reportString>
+  <TM_SpiritEncase_II.reportString>kuşatma büyüsü yapıyor.</TM_SpiritEncase_II.reportString>
+  <TM_SpiritEncase_III.reportString>kuşatma büyüsü yapıyor.</TM_SpiritEncase_III.reportString>
+  <TM_SpiritEarthernHammer.reportString>toprak çekici büyüsü yapıyor.</TM_SpiritEarthernHammer.reportString>
+  <TM_SpiritSentinel.reportString>taş nöbetçi çağırıyor.</TM_SpiritSentinel.reportString>
+  <TM_SpiritShatterSentinel.reportString>taş nöbetçileri parçalıyor.</TM_SpiritShatterSentinel.reportString>
+  <TM_SpiritMeteor.reportString>göktaşı çağırıyor.</TM_SpiritMeteor.reportString>
+  <TM_SpiritMeteor_I.reportString>göktaşı çağırıyor.</TM_SpiritMeteor_I.reportString>
+  <TM_SpiritMeteor_II.reportString>göktaşı çağırıyor.</TM_SpiritMeteor_II.reportString>
+  <TM_SpiritMeteor_III.reportString>göktaşı çağırıyor.</TM_SpiritMeteor_III.reportString>
+</LanguageData>

@@ -28,4 +28,5 @@
   <TM_WorkshopUpdate_AlertLabel>RWoM 有新更新</TM_WorkshopUpdate_AlertLabel>
   <TM_WorkshopUpdate_AlertDescHeader>以下已启用的 A RimWorld of Magic 生态模组在 Steam 创意工坊有新版本可用：</TM_WorkshopUpdate_AlertDescHeader>
   <TM_WorkshopUpdate_AlertDescFooter>点击此提示查看完整更新日志、打开 Steam 创意工坊或关闭此次提醒。</TM_WorkshopUpdate_AlertDescFooter>
+  <TM_WorkshopUpdate_DisableFutureCheckbox>不再显示后续更新提示（可随时在模组设置中重新开启）</TM_WorkshopUpdate_DisableFutureCheckbox>
 </LanguageData>

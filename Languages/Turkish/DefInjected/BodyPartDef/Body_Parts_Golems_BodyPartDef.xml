@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Golem_Body.label>gövde</Golem_Body.label>
+  <Golem_Back.label>sırt</Golem_Back.label>
+  <Golem_Spine.label>omurga</Golem_Spine.label>
+  <Golem_Abdomen.label>karın boşluğu</Golem_Abdomen.label>
+  <Golem_Guts.label>iç organlar</Golem_Guts.label>
+  <Golem_Chest.label>göğüs</Golem_Chest.label>
+  <Golem_Heart.label>kalp</Golem_Heart.label>
+  <Golem_Ribcage.label>göğüs kafesi</Golem_Ribcage.label>
+  <Golem_Lung.label>akciğer</Golem_Lung.label>
+  <Golem_Neck.label>boyun</Golem_Neck.label>
+  <Golem_Head.label>baş</Golem_Head.label>
+  <Golem_Skull.label>kafatası</Golem_Skull.label>
+  <Golem_Brain.label>beyin</Golem_Brain.label>
+  <Golem_Face.label>yüz</Golem_Face.label>
+  <Golem_Eye.label>göz</Golem_Eye.label>
+  <Golem_Ear.label>kulak</Golem_Ear.label>
+  <Golem_Nose.label>burun</Golem_Nose.label>
+  <Golem_Jaw.label>çene</Golem_Jaw.label>
+  <Golem_Tongue.label>dil</Golem_Tongue.label>
+  <Golem_Shoulder.label>omuz</Golem_Shoulder.label>
+  <Golem_RightArm.label>sağ kol</Golem_RightArm.label>
+  <Golem_LeftArm.label>sol kol</Golem_LeftArm.label>
+  <Golem_Hand.label>el</Golem_Hand.label>
+  <Golem_Waist.label>bel</Golem_Waist.label>
+  <Golem_Leg.label>bacak</Golem_Leg.label>
+  <Golem_Femur.label>uyluk kemiği</Golem_Femur.label>
+  <Golem_Tibia.label>kaval kemiği</Golem_Tibia.label>
+  <Golem_Foot.label>ayak</Golem_Foot.label>
+  <Mecha_Body.label>gövde</Mecha_Body.label>
+  <Mecha_Back.label>arka plaka</Mecha_Back.label>
+  <Mecha_Spine.label>omurilik kanalı</Mecha_Spine.label>
+  <Mecha_Abdomen.label>karın boşluğu</Mecha_Abdomen.label>
+  <Mecha_EnergyCompactor.label>enerji sıkıştırıcısı</Mecha_EnergyCompactor.label>
+  <Mecha_Chest.label>göğüs plakası</Mecha_Chest.label>
+  <Mecha_Core.label>işlemci</Mecha_Core.label>
+  <Mecha_CoreProcessor.label>işlemci çekirdeği</Mecha_CoreProcessor.label>
+  <Mecha_Neck.label>boyunluk</Mecha_Neck.label>
+  <Mecha_Head.label>baş iskeleti</Mecha_Head.label>
+  <Mecha_SkullPlate.label>kafatası plakası</Mecha_SkullPlate.label>
+  <Mecha_AI.label>yapay zekâ çekirdeği</Mecha_AI.label>
+  <Mecha_Optics.label>optik</Mecha_Optics.label>
+  <Mecha_Sensors.label>sensörler</Mecha_Sensors.label>
+  <Mecha_Transmitter.label>vericiler</Mecha_Transmitter.label>
+  <Mecha_LeftShoulder.label>sol omuz</Mecha_LeftShoulder.label>
+  <Mecha_LeftArm.label>sol kol</Mecha_LeftArm.label>
+  <Mecha_LeftArm_Axe.label>meka-balta</Mecha_LeftArm_Axe.label>
+  <Mecha_LeftArm_Sword.label>meka-kılıç</Mecha_LeftArm_Sword.label>
+  <Mecha_RightShoulder.label>sağ omuz</Mecha_RightShoulder.label>
+  <Mecha_RightArm.label>sağ kol</Mecha_RightArm.label>
+  <Mecha_RightArm_Hammer.label>meka-çekiç</Mecha_RightArm_Hammer.label>
+  <Mecha_Base.label>otomaton hareket tabanı</Mecha_Base.label>
+  <Flesh_Body.label>gövde</Flesh_Body.label>
+  <Flesh_Back.label>sırt</Flesh_Back.label>
+  <Flesh_Spine.label>omurga</Flesh_Spine.label>
+  <Flesh_Wings.label>kanatlar</Flesh_Wings.label>
+  <Flesh_Abdomen.label>karın boşluğu</Flesh_Abdomen.label>
+  <Flesh_Guts.label>iç organlar</Flesh_Guts.label>
+  <Flesh_Chest.label>göğüs</Flesh_Chest.label>
+  <Flesh_Heart.label>kalp</Flesh_Heart.label>
+  <Flesh_Ribcage.label>göğüs kafesi</Flesh_Ribcage.label>
+  <Flesh_Lung.label>akciğer</Flesh_Lung.label>
+  <Flesh_Neck.label>boyun</Flesh_Neck.label>
+  <Flesh_Head.label>baş</Flesh_Head.label>
+  <Flesh_Skull.label>kafatası</Flesh_Skull.label>
+  <Flesh_Brain.label>beyin</Flesh_Brain.label>
+  <Flesh_Face.label>yüz</Flesh_Face.label>
+  <Flesh_Eye.label>göz</Flesh_Eye.label>
+  <Flesh_LowerEye.label>göz</Flesh_LowerEye.label>
+  <Flesh_EvilEye.label>nazar gözü</Flesh_EvilEye.label>
+  <Flesh_Tusks.label>fildişleri</Flesh_Tusks.label>
+  <Flesh_Ear.label>kulak</Flesh_Ear.label>
+  <Flesh_Nose.label>burun</Flesh_Nose.label>
+  <Flesh_Jaw.label>çene</Flesh_Jaw.label>
+  <Flesh_Tongue.label>dil</Flesh_Tongue.label>
+  <Flesh_Horns.label>boynuzlar</Flesh_Horns.label>
+  <Flesh_Shoulder.label>omuz</Flesh_Shoulder.label>
+  <Flesh_RightArm.label>sağ kol</Flesh_RightArm.label>
+  <Flesh_LeftArm.label>sol kol</Flesh_LeftArm.label>
+  <Flesh_Hand.label>el</Flesh_Hand.label>
+  <Flesh_LeftArm_Brace.label>sol bileklik</Flesh_LeftArm_Brace.label>
+  <Flesh_LeftArm_Cleaver.label>sol satır</Flesh_LeftArm_Cleaver.label>
+  <Flesh_RightArm_Brace.label>sağ bileklik</Flesh_RightArm_Brace.label>
+  <Flesh_RightArm_Cleaver.label>sağ satır</Flesh_RightArm_Cleaver.label>
+  <Flesh_Waist.label>bel</Flesh_Waist.label>
+  <Flesh_Leg.label>bacak</Flesh_Leg.label>
+  <Flesh_Femur.label>uyluk kemiği</Flesh_Femur.label>
+  <Flesh_Tibia.label>kaval kemiği</Flesh_Tibia.label>
+  <Flesh_Foot.label>ayak</Flesh_Foot.label>
+  <Hollow_Weapon.label>oyuk silah yuvası</Hollow_Weapon.label>
+  <Hollow_Axe.label>oyuk balta</Hollow_Axe.label>
+  <Hollow_Staff.label>oyuk asa</Hollow_Staff.label>
+  <Hollow_Core.label>oyuk çekirdek</Hollow_Core.label>
+  <Hollow_CoreSlotA.label>oyuk çekirdek</Hollow_CoreSlotA.label>
+  <Hollow_CoreSlotB.label>oyuk çekirdek</Hollow_CoreSlotB.label>
+  <Stone_Core.label>taş çekirdek</Stone_Core.label>
+  <Stone_SlotA.label>taş çekirdek(a)</Stone_SlotA.label>
+  <Stone_SlotB.label>taş çekirdek(b)</Stone_SlotB.label>
+  <Maharal_Core.label>maharal çekirdeği</Maharal_Core.label>
+  <Maharal_SlotA.label>maharal çekirdeği(a)</Maharal_SlotA.label>
+  <Maharal_SlotB.label>maharal çekirdeği(b)</Maharal_SlotB.label>
+  <Straw_Face.label>yüz</Straw_Face.label>
+  <Straw_Core.label>saman golem çekirdeği</Straw_Core.label>
+  <Straw_SlotA.label>saman çekirdeği(a)</Straw_SlotA.label>
+  <Straw_SlotB.label>saman çekirdeği(b)</Straw_SlotB.label>
+  <TM_Wood_Body.label>gövde</TM_Wood_Body.label>
+  <TM_Wood_Back.label>arka plaka</TM_Wood_Back.label>
+  <TM_Wood_Chest.label>göğüs plakası</TM_Wood_Chest.label>
+  <TM_Wood_Core.label>büyülü çekirdek</TM_Wood_Core.label>
+  <TM_Wood_Focus.label>farkındalık kaynağı</TM_Wood_Focus.label>
+  <TM_Wood_Reserves.label>enerji rezervleri</TM_Wood_Reserves.label>
+  <Wood_SlotA.label>ahşap çekirdek(a)</Wood_SlotA.label>
+  <Wood_SlotB.label>ahşap çekirdek(b)</Wood_SlotB.label>
+  <TM_Wood_Manipulator.label>güç projektörü</TM_Wood_Manipulator.label>
+  <TM_Wood_Base.label>hareket tabanı</TM_Wood_Base.label>
+  <TM_Silk_Core.label>büyülü çekirdek</TM_Silk_Core.label>
+  <Silk_SlotA.label>ipek çekirdek(a)</Silk_SlotA.label>
+  <Silk_SlotB.label>ipek çekirdek(b)</Silk_SlotB.label>
+</LanguageData>

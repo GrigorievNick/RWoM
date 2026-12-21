@@ -13,7 +13,7 @@ namespace TorannMagic.ClassProgression
             // Its existing Spirit need must survive to retry; casting is stricter.
             if (need == null || !RetainsNeeds(pawn)) return false;
             admitted = need == TorannMagicDefOf.TM_SpiritND || need == TorannMagicDefOf.TM_Mana;
-            if (need == NeedDefOf.Rest || need.defName == "Joy")
+            if (need.defName == "Joy")
                 admitted = SpiritRebirthFormPolicy.IsEthereal(pawn) || pawn.needs?.TryGetNeed(need) != null;
             if (need == TorannMagicDefOf.TM_Stamina)
                 admitted = pawn.needs?.TryGetNeed(need) != null || TM_ClassState.HasCurrentClass(pawn, false);

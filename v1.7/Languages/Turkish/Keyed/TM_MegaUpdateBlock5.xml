@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Büyü Ustalığı 2.0 Uzmanlıkları (Seçimler 5..40) -->
+  <TM_Mastery_permafrost>Donmuş Toprak Çekirdeği (+%25 hasar)</TM_Mastery_permafrost>
+  <TM_Mastery_whiteout>Kutup Tipisi (+%30 yarıçap, -%20 mana)</TM_Mastery_whiteout>
+  <TM_Mastery_arc_overload>Ark Aşırı Yükü (+%25 hasar)</TM_Mastery_arc_overload>
+  <TM_Mastery_storm_chain>Fırtına Zinciri (+%20 yarıçap, -%20 bekleme)</TM_Mastery_storm_chain>
+  <TM_Mastery_arcane_lance>Arkana Mızrağı (+%30 hasar)</TM_Mastery_arcane_lance>
+  <TM_Mastery_astral_salvo>Astral Yaylım (-%15 mana, -%25 bekleme)</TM_Mastery_astral_salvo>
+  <TM_Mastery_slag_shatter>Parçalayıcı Şok Dalgası (+%35 patlama, kaya döküntüsü yok)</TM_Mastery_slag_shatter>
+  <TM_Mastery_ore_core>Astral Cevher Çekirdeği (zengin majisit ve mineral damarı)</TM_Mastery_ore_core>
+  <TM_Mastery_overclock_grid>Aşırı Hızlı Şebeke (+%25 hasar, -%15 bekleme)</TM_Mastery_overclock_grid>
+  <TM_Mastery_fortified_shell>Güçlendirilmiş Kabuk (-%25 mana)</TM_Mastery_fortified_shell>
+  <TM_Mastery_crimson_pyre>Kızıl Ateş (+%30 yanık hasarı)</TM_Mastery_crimson_pyre>
+  <TM_Mastery_sanguine_siphon>Kanlı Sifon (-%15 mana ve bekleme)</TM_Mastery_sanguine_siphon>
+  <TM_Mastery_soul_rend>Ruh Parçalama (+%30 hasar)</TM_Mastery_soul_rend>
+  <TM_Mastery_grave_chill>Mezar Ayazı (+%25 yarıçap, -%20 mana)</TM_Mastery_grave_chill>
+  <TM_Mastery_titan_binding>Titan Bağı (+%25 element gücü)</TM_Mastery_titan_binding>
+  <TM_Mastery_planar_conduit>Boyut Kanalı (-%25 mana, -%20 bekleme)</TM_Mastery_planar_conduit>
+  <TM_Mastery_ironthorn>Demirdiken (+%30 kanama hasarı)</TM_Mastery_ironthorn>
+  <TM_Mastery_verdant_bloom>Yeşil Çiçeklenme (-%20 mana ve bekleme)</TM_Mastery_verdant_bloom>
+  <TM_Mastery_spirit_surge>Ruh Dalgası (+%25 zincir hasarı)</TM_Mastery_spirit_surge>
+  <TM_Mastery_totem_echo>Totem Yankısı (-%15 mana, -%20 bekleme)</TM_Mastery_totem_echo>
+  <TM_Mastery_solar_lance>Güneş Mızrağı (+%30 hasar)</TM_Mastery_solar_lance>
+  <TM_Mastery_radiant_halo>Işıltılı Hale (+%20 yarıçap, -%20 mana)</TM_Mastery_radiant_halo>
+  <TM_Mastery_temporal_haste>Zaman Sürati (-%25 bekleme)</TM_Mastery_temporal_haste>
+  <TM_Mastery_chrono_anchor>Krono Çapa (-%25 mana)</TM_Mastery_chrono_anchor>
+  <TM_Mastery_abyssal_spike>Uçurum Diken (+%30 karanlık hasarı)</TM_Mastery_abyssal_spike>
+  <TM_Mastery_void_leech>Hiçlik Sülüğü (-%20 mana, -%15 bekleme)</TM_Mastery_void_leech>
+  <TM_Mastery_siren_pull>Siren Çekişi (+%25 çekim yarıçapı)</TM_Mastery_siren_pull>
+  <TM_Mastery_dread_charm>Dehşet Tılsımı (-%20 mana, -%25 bekleme)</TM_Mastery_dread_charm>
+  <TM_Mastery_entropy_surge>Entropi Dalgası (+%30 kaos hasarı)</TM_Mastery_entropy_surge>
+  <TM_Mastery_stabilized_flux>Dengeli Akı (-%25 mana, -%20 bekleme)</TM_Mastery_stabilized_flux>
+  <TM_Mastery_adamant_bastion>Yılmaz Burç (+%35 burç gücü)</TM_Mastery_adamant_bastion>
+  <TM_Mastery_rune_artillery>Rün Topçuluğu (-%15 mana, -%20 bekleme)</TM_Mastery_rune_artillery>
+  <TM_Mastery_sacred_purge>Kutsal Arındırma (+%25 arındırma yarıçapı)</TM_Mastery_sacred_purge>
+  <TM_Mastery_gentle_grace>Yumuşak Lütuf (-%25 mana ve bekleme)</TM_Mastery_gentle_grace>
+  <TM_Mastery_monsoon_blessing>Muson Lütfu (+%25 hava durumu gücü)</TM_Mastery_monsoon_blessing>
+  <TM_Mastery_tempest_fury>Fırtına Öfkesi (-%20 mana ve bekleme)</TM_Mastery_tempest_fury>
+
+  <!-- Savaş ve Hibrit Sınıflar 2.0 -->
+  <TM_AbilityOnCooldown>Bekleme süresi: {0} sn</TM_AbilityOnCooldown>
+  <TM_MissingReagents>çember yakınında eksik malzemeler</TM_MissingReagents>
+  <TM_LichMortalGuise_Label>Ölümlü Kılığı</TM_LichMortalGuise_Label>
+  <TM_LichMortalGuise_Desc>Lich'in savaşlar arasında savaş dışı koloni işlerini (Araştırma, Zanaat, Tıp, Taşıma) yapabilmesi için canlı bir et arkana yanılsaması örer. Hafif bir mana bakımı harcar.</TM_LichMortalGuise_Desc>
+  <TM_LichMortalGuise_LowMana>{0}, Ölümlü Kılığını sürdürmek için yeterli manaya sahip değil.</TM_LichMortalGuise_LowMana>
+  <TM_BloodBottle_Label>Kan Şişesi Doldur</TM_BloodBottle_Label>
+  <TM_BloodBottle_Desc>35 Kan Büyüsü puanını rafa dayanıklı bir Kızıl Şişeye yoğunlaştır (tüketildiğinde +45 Kan Büyüsü ve +%15 Mana).</TM_BloodBottle_Desc>
+  <TM_BloodBottle_NeedPool>En az 45 Kan Büyüsü gerekir.</TM_BloodBottle_NeedPool>
+  <TM_SoldierPistolVolley_Label>Tabanca Yaylımı</TM_SoldierPistolVolley_Label>
+  <TM_SoldierPistolVolley_Desc>Hedefi sersemleten hızlı, 3 mermilik zırh delici bir tabanca serisi ateşle.</TM_SoldierPistolVolley_Desc>
+  <TM_SoldierOverwatch_Label>Gözcü Doktrini</TM_SoldierOverwatch_Label>
+  <TM_SoldierOverwatch_Desc>Taktiksel gözcülük konumuna geç (18 saniye boyunca +5 Atış İsabeti ve -%25 nişan alma süresi).</TM_SoldierOverwatch_Desc>
+  <TM_SoldierFieldStim_Label>Savaş Sıhhiye Uyarıcısı</TM_SoldierFieldStim_Label>
+  <TM_SoldierFieldStim_Desc>Acil bir savaş uyarıcısı enjekte et (+0,85 hareket hızı, -%30 acı ve kanayan bir yarayı anında kapatır).</TM_SoldierFieldStim_Desc>
+  <TM_ShadowEclipse_Label>Gölgeli Tutulma</TM_ShadowEclipse_Label>
+  <TM_ShadowEclipse_Desc>Canlı gölgeye bürün (+8 Yakın Dövüş Kaçınması, +1,05 hareket hızı, +4 Yakın Dövüş İsabeti; Gölge büyüsüyle birleştirildiğinde +%35 güçlenir).</TM_ShadowEclipse_Desc>
+  <TM_ShadowDualAwaken_Option>Gölge'nin Arkana Yarısını Uyandır (Gölge Kitabı + 50 Ham Majisit)</TM_ShadowDualAwaken_Option>
+  <TM_ShadowDualAwakened>{0}, Gölge'nin hem dövüş hem de arkana yarısını birleştirdi!</TM_ShadowDualAwakened>
+  <TM_SoloDemon_Option>Anlaşmalı İblis Muhafız Çağır (120 Ham Majisit)</TM_SoloDemon_Option>
+  <TM_SoloDemonSummoned>{0}, Büyü Çemberi aracılığıyla bağlı bir anlaşmalı iblis çağırdı!</TM_SoloDemonSummoned>
+  <TM_PhylacteryReform_Title>Filakteri Ruh Yenilenmesi</TM_PhylacteryReform_Title>
+  <TM_PhylacteryReform_Desc>{0} adlı kişinin ruhu bağlı Lich Filakterisine geri çekilerek gerçek ölümü önledi!</TM_PhylacteryReform_Desc>
+
+  <!-- Arkana Ekonomisi 2.0 ve Megaprojeler -->
+  <TM_SpellStaff_Recharge>Asayı Yeniden Doldur ({0}/{1})</TM_SpellStaff_Recharge>
+  <TM_SpellStaff_RechargeDesc>Harcanan asa yüklerini yük başına {0} Ham Majisit kullanarak geri doldur (tam dolum için en fazla {1} Ham Majisit).</TM_SpellStaff_RechargeDesc>
+  <TM_SpellStaff_RechargeMenu>{0} doldur (+{1} yük, {2} Ham Majisit)</TM_SpellStaff_RechargeMenu>
+  <TM_Megaproject_NeedsMage>eğitimli bir büyücü gerekir</TM_Megaproject_NeedsMage>
+  <TM_Megaproject_MissingReagent>{0}x {1} gerekir</TM_Megaproject_MissingReagent>
+  <TM_Megaproject_Option_LeylineBeacon>Megaproje: Ley Hattı Fenerini Yak (250 Majisit + 15 Altın)</TM_Megaproject_Option_LeylineBeacon>
+  <TM_Megaproject_Option_GolemCoreOverclock>Megaproje: Golem Çekirdeği Hız Aşırtma (200 Majisit + 10 Arkaleum)</TM_Megaproject_Option_GolemCoreOverclock>
+  <TM_Megaproject_Option_PlanarExpedition>Megaproje: Boyut Yarığı Seferi (300 Majisit + 20 Yeşim)</TM_Megaproject_Option_PlanarExpedition>
+  <TM_Megaproject_LeylineActivated>Ley Hattı Feneri yakıldı! Tüm koloni büyücüleri ve savaşçıları 5 gün boyunca +%30 enerji yenilenmesi ve +%20 TP kazanır.</TM_Megaproject_LeylineActivated>
+  <TM_Megaproject_GolemOverclockActivated>Golem Çekirdeği Hız Aşırtma tamamlandı! {0} koloni golemi %100 dolduruldu ve golem hızı 3 gün boyunca artırıldı.</TM_Megaproject_GolemOverclockActivated>
+  <TM_Megaproject_PlanarReturned>Boyut Seferi yarığı Büyü Çemberinde arkana kalıntıları maddeleştirdi!</TM_Megaproject_PlanarReturned>
+</LanguageData>

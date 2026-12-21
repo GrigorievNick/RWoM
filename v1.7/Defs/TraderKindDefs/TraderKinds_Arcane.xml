@@ -61,6 +61,10 @@
 				<thingDef>TM_CombatManual</thingDef>
 				<countRange>1~1</countRange>
 			</li>
+			<li Class="StockGenerator_SingleDef">
+				<thingDef>TM_AtlasCoreShard</thingDef>
+				<countRange>1~1</countRange>
+			</li>
 			<li Class="StockGenerator_Tag">
 				<tradeTag>TM_BuyableMageWand</tradeTag>
 				<thingDefCountRange>1~2</thingDefCountRange>
@@ -290,6 +294,10 @@
 		<li Class="StockGenerator_SingleDef">
 			<thingDef>TM_CombatManual</thingDef>
 			<countRange>0~2</countRange>
+		</li>
+		<li Class="StockGenerator_SingleDef">
+			<thingDef>TM_AtlasCoreShard</thingDef>
+			<countRange>1~2</countRange>
 		</li>
 	  <li Class="StockGenerator_Tag">
 		<tradeTag>Arcane</tradeTag>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_EnableArcaneWeakness>Ativar Fraqueza Arcana por excesso diário de mana</TM_EnableArcaneWeakness>
+  <TM_EnableArcaneWeaknessDesc>Quando ativado, os magos podem gastar mana com segurança até o limite diário (24 horas contínuas) antes de acumular Fraqueza Arcana. Desmarcar desativa o acúmulo e remove qualquer Fraqueza Arcana existente em magos comuns.</TM_EnableArcaneWeaknessDesc>
+  <TM_ArcaneWeaknessDailyLimit>Gasto diário seguro de mana antes da Fraqueza Arcana:</TM_ArcaneWeaknessDailyLimit>
+  <TM_ArcaneWeaknessDailyLimitDesc>Quantidade de mana que um mago pode gastar em um dia de jogo (24 horas contínuas) sem sofrer Fraqueza Arcana. Padrão: 300.</TM_ArcaneWeaknessDailyLimitDesc>
+  <TM_DailyManaStrainTooltipLine>Gasto diário de mana: {0} / {1} (limite de fraqueza arcana)</TM_DailyManaStrainTooltipLine>
+  <TM_AutocastRespectDailyManaLimit>Respeitar o limite diário de mana na conjuração automática</TM_AutocastRespectDailyManaLimit>
+  <TM_AutocastRespectDailyManaLimitDesc>Impede que a conjuração automática rotineira (como Teleporte Curto, Magia de Mentor, Reparo Mágico ou magias de treino de addons) ultrapasse o limite diário seguro e cause Fraqueza Arcana. Em combate recrutado ainda pode usar a reserva até o limite seguro, e o uso manual continua livre.</TM_AutocastRespectDailyManaLimitDesc>
+  <TM_AutocastDailyManaReserve>Reserva diária de mana segura para combate / uso manual:</TM_AutocastDailyManaReserve>
+  <TM_AutocastDailyManaReserveDesc>Quantidade de mana diária segura mantida em reserva fora de combate para emergências e uso manual. Defina como 0 para permitir usar até 100% do limite diário seguro. Padrão: 60.</TM_AutocastDailyManaReserveDesc>
+  <TM_DailyManaAutocastCapTooltipLine>Teto diário de autoconjuração pacífica: {0} / {1} ({2} reservado)</TM_DailyManaAutocastCapTooltipLine>
+</LanguageData>

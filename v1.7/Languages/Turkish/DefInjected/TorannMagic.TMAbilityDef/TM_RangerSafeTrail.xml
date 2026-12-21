@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_RangerSafeTrail.label>Güvenli İz</TM_RangerSafeTrail.label>
+  <TM_RangerSafeTrail.description>Sekiz saniye boyunca en fazla sekiz hücre uzunluğunda görünür, yürünebilir bir rota işaretler. Giren ilk iki müttefik rota üzerindeyken %15 hareket hızı kazanır. Kapalı bir kapı veya engel izi bozar. Temel bedel: %20 dayanıklılık. Bekleme süresi: 40 saniye.</TM_RangerSafeTrail.description>
+</LanguageData>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ArcaneConduitTD.degreeDatas.0.label>Büyü iletkeni</TM_ArcaneConduitTD.degreeDatas.0.label>
+  <TM_ArcaneConduitTD.degreeDatas.0.description>[PAWN_nameDef] mananın gelgitlerine karşı olağanüstü duyarlıdır. [PAWN_pronoun] manasını normalden %40 daha hızlı yeniler, ancak [PAWN_possessive] azami mana rezervi 20 azalır.</TM_ArcaneConduitTD.degreeDatas.0.description>
+  <TM_ArcaneConduitTD.degreeDatas.0.labelFemale>Büyü iletkeni</TM_ArcaneConduitTD.degreeDatas.0.labelFemale>
+
+  <TM_ManaWellTD.degreeDatas.0.label>Mana kaynağı</TM_ManaWellTD.degreeDatas.0.label>
+  <TM_ManaWellTD.degreeDatas.0.description>[PAWN_nameDef] mananın gelgitlerine daha iyi direnir ve bu sayede 40 birim daha fazla mana tutabilir. Ancak [PAWN_possessive] mana yenilenmesi %20 azalır.</TM_ManaWellTD.degreeDatas.0.description>
+  <TM_ManaWellTD.degreeDatas.0.labelFemale>Mana kaynağı</TM_ManaWellTD.degreeDatas.0.labelFemale>
+
+  <TM_BoundlessTD.degreeDatas.0.label>Sınırsız</TM_BoundlessTD.degreeDatas.0.label>
+  <TM_BoundlessTD.degreeDatas.0.description>[PAWN_nameDef] dövüş sanatlarında üstünlük gösterir ve savaş tekniklerini %40 daha sık kullanır. Ancak [PAWN_possessive] yeteneği kibre yol açmıştır: deneyim %25 daha yavaş kazanılır ve diğer savaşçılar [PAWN_objective] karşı daha sık hoşnutsuzluk duyar.</TM_BoundlessTD.degreeDatas.0.description>
+  <TM_BoundlessTD.degreeDatas.0.labelFemale>Sınırsız</TM_BoundlessTD.degreeDatas.0.labelFemale>
+
+  <TM_FaeBloodTD.degreeDatas.0.label>Peri kanı</TM_FaeBloodTD.degreeDatas.0.label>
+  <TM_FaeBloodTD.degreeDatas.0.description>[PAWN_nameDef] peri soyundan gelir ve arkana büyüsüyle doğal bir bağa sahiptir. [PAWN_possessive] arkana direnci %40 düşüktür, ancak mana yenilenmesi ve azami manası %20 artar. Büyü maliyetleri %10 azalır.</TM_FaeBloodTD.degreeDatas.0.description>
+  <TM_FaeBloodTD.degreeDatas.0.labelFemale>Peri kanı</TM_FaeBloodTD.degreeDatas.0.labelFemale>
+
+  <TM_GiantsBloodTD.degreeDatas.0.label>Dev kanı</TM_GiantsBloodTD.degreeDatas.0.label>
+  <TM_GiantsBloodTD.degreeDatas.0.description>[PAWN_nameDef] devlerin soyundan gelen, muazzam güç ve dayanıklılığa sahip ancak gücünü yavaş toparlayan biridir. [PAWN_possessive] azami dayanıklılığı %80 artar, fakat yenilenmesi %40 azalır. Yakın dövüş silahıyla veya silahsız yapılan her saldırı %25 daha fazla hasar verir.</TM_GiantsBloodTD.degreeDatas.0.description>
+  <TM_GiantsBloodTD.degreeDatas.0.labelFemale>Dev kanı</TM_GiantsBloodTD.degreeDatas.0.labelFemale>
+
+  <TM_EnlightenedTD.degreeDatas.0.label>Aydınlanmış</TM_EnlightenedTD.degreeDatas.0.label>
+  <TM_EnlightenedTD.degreeDatas.0.description>[PAWN_nameDef] büyü tarafından kutsanmıştır ve yan etkilerinin tamamına maruz kalmadan büyüyü kullanabilir. Psişik duyarlılık %50 artar ve her büyülü yetenek normal arkana zayıflığının yalnızca yarısını uygular.</TM_EnlightenedTD.degreeDatas.0.description>
+  <TM_EnlightenedTD.degreeDatas.0.labelFemale>Aydınlanmış</TM_EnlightenedTD.degreeDatas.0.labelFemale>
+
+  <TM_CursedTD.degreeDatas.0.label>Lanetli</TM_CursedTD.degreeDatas.0.label>
+  <TM_CursedTD.degreeDatas.0.description>[PAWN_nameDef] büyü tarafından lanetlenmiştir ve gizemli gücün sürekli yakıcı baskısı altında yaşamak zorundadır. Rahatlama yalnızca [PAWN_pronoun] birikmiş arkana enerjisini harcadığında gelir. Arkana zayıflığı [PAWN_pronoun] katatoniye yaklaşana dek artar ve bu durumda her an bir çöküş yaşanabilir. Normalde arkana zayıflığını artıran yetenekler ise tam tersine onu azaltır ve lanetin etkisini geçici olarak hafifletir.</TM_CursedTD.degreeDatas.0.description>
+  <TM_CursedTD.degreeDatas.0.labelFemale>Lanetli</TM_CursedTD.degreeDatas.0.labelFemale>
+
+  <TM_OKWithDeath.degreeDatas.0.label>Ölümü doğal karşılar</TM_OKWithDeath.degreeDatas.0.label>
+  <TM_OKWithDeath.degreeDatas.0.description>[PAWN_nameDef] ölümü yaşamın doğal bir parçası olarak kabul eder; ölen bir müttefiki duyduğunda ya da ölümsüzlerle karşılaştığında pek sarsılmaz.</TM_OKWithDeath.degreeDatas.0.description>
+  <TM_OKWithDeath.degreeDatas.0.labelFemale>Ölümü doğal karşılar</TM_OKWithDeath.degreeDatas.0.labelFemale>
+
+  <Undead.degreeDatas.0.label>Ölümsüz</Undead.degreeDatas.0.label>
+  <Undead.degreeDatas.0.description>[PAWN_nameDef] bir ölümsüz olarak diriltildi.</Undead.degreeDatas.0.description>
+  <Undead.degreeDatas.0.labelFemale>Ölümsüz</Undead.degreeDatas.0.labelFemale>
+
+  <TM_Gifted.degreeDatas.0.label>büyü yetenekli</TM_Gifted.degreeDatas.0.label>
+  <TM_Gifted.degreeDatas.0.description>[PAWN_nameDef] büyü yeteneğine sahiptir. Gizemli yazıtları inceleyerek [PAWN_pronoun] bu yeteneğini açığa çıkarabilir ve büyücü olabilir.</TM_Gifted.degreeDatas.0.description>
+  <TM_Gifted.degreeDatas.0.labelFemale>büyü yetenekli</TM_Gifted.degreeDatas.0.labelFemale>
+
+  <TM_Empath.degreeDatas.0.label>Empat</TM_Empath.degreeDatas.0.label>
+  <TM_Empath.degreeDatas.0.description>[PAWN_nameDef] çevresindekilerin duygularını hissedip yönlendirebilen bir empattır. [PAWN_possessive] yetenekleri büyüyle bağlantılıdır ancak [PAWN_objective] daha derin, doğuştan gelen bir düzeyde etkiler. Doğru eğitimle [PAWN_nameDef] yine de usta bir büyücü olabilir. Empatlar güçlü bir varlığa sahiptir ve başkalarını kolayca hisseder; yeteneklerinin etkinliği başkalarının savunmasını aşma becerisiyle yakından ilgilidir.</TM_Empath.degreeDatas.0.description>
+  <TM_Empath.degreeDatas.0.labelFemale>Empat</TM_Empath.degreeDatas.0.labelFemale>
+
+  <TM_Wanderer.degreeDatas.0.label>Göçebe</TM_Wanderer.degreeDatas.0.label>
+  <TM_Wanderer.degreeDatas.0.description>[PAWN_nameDef] büyücüler arasında sıkça kendi kendine yetişmiş sayılan, dışlanmış bir göçebedir. [PAWN_possessive] rahat mizacı [PAWN_objective] tam bir büyü uzmanlığında ustalaşmaktan alıkoymuştur, ama bunun yerine [PAWN_pronoun] her durum için pek çok faydalı numara öğrenmiştir. Göçebeler yolu sever: kervanda kendilerini daha iyi hissederler ve dünya haritasında hareket cezalarından etkilenmezler. Uzun süre aynı yerde yaşamak ise onları bunaltır ve zamanla morallerini bozar.</TM_Wanderer.degreeDatas.0.description>
+  <TM_Wanderer.degreeDatas.0.labelFemale>Göçebe</TM_Wanderer.degreeDatas.0.labelFemale>
+
+  <InnerFire.degreeDatas.0.label>Ateş büyücüsü</InnerFire.degreeDatas.0.label>
+  <InnerFire.degreeDatas.0.description>[PAWN_nameDef] ateş elementine uyum sağlamıştır.</InnerFire.degreeDatas.0.description>
+  <InnerFire.degreeDatas.0.labelFemale>Ateş büyücüsü</InnerFire.degreeDatas.0.labelFemale>
+
+  <HeartOfFrost.degreeDatas.0.label>Buz büyücüsü</HeartOfFrost.degreeDatas.0.label>
+  <HeartOfFrost.degreeDatas.0.description>[PAWN_nameDef] su elementleriyle uyum içindedir.</HeartOfFrost.degreeDatas.0.description>
+  <HeartOfFrost.degreeDatas.0.labelFemale>Buz büyücüsü</HeartOfFrost.degreeDatas.0.labelFemale>
+
+  <StormBorn.degreeDatas.0.label>Yıldırım büyücüsü</StormBorn.degreeDatas.0.label>
+  <StormBorn.degreeDatas.0.description>[PAWN_nameDef] yıldırım elementine uyum sağlamıştır.</StormBorn.degreeDatas.0.description>
+  <StormBorn.degreeDatas.0.labelFemale>Yıldırım büyücüsü</StormBorn.degreeDatas.0.labelFemale>
+
+  <Arcanist.degreeDatas.0.label>Arkanist</Arcanist.degreeDatas.0.label>
+  <Arcanist.degreeDatas.0.description>[PAWN_nameDef] arkana güçlerine uyum sağlamıştır ve ham büyülü enerjiyle doğrudan çalışarak madde ve enerjiyi iradesine boyun eğdirebilir.</Arcanist.degreeDatas.0.description>
+  <Arcanist.degreeDatas.0.labelFemale>Arkanist</Arcanist.degreeDatas.0.labelFemale>
+
+  <Druid.degreeDatas.0.label>Druid</Druid.degreeDatas.0.label>
+  <Druid.degreeDatas.0.description>[PAWN_nameDef] doğanın güçleriyle uyum içindedir.</Druid.degreeDatas.0.description>
+  <Druid.degreeDatas.0.labelFemale>Druid</Druid.degreeDatas.0.labelFemale>
+
+  <Paladin.degreeDatas.0.label>Paladin</Paladin.degreeDatas.0.label>
+  <Paladin.degreeDatas.0.description>[PAWN_nameDef] ilahi bir güçle kutsanmıştır ve gittiği her yerde adaleti savunmaya ant içmiştir.</Paladin.degreeDatas.0.description>
+  <Paladin.degreeDatas.0.labelFemale>Paladin</Paladin.degreeDatas.0.labelFemale>
+
+  <Summoner.degreeDatas.0.label>Çağırıcı</Summoner.degreeDatas.0.label>
+  <Summoner.degreeDatas.0.description>[PAWN_nameDef] başka dünyalardan yaratıklar çağırabilir ve nesneler maddeleştirebilir.</Summoner.degreeDatas.0.description>
+  <Summoner.degreeDatas.0.labelFemale>Çağırıcı</Summoner.degreeDatas.0.labelFemale>
+
+  <Necromancer.degreeDatas.0.label>Ölü Diriltici</Necromancer.degreeDatas.0.label>
+  <Necromancer.degreeDatas.0.description>[PAWN_nameDef] ölüm güçleriyle uyum içindedir.</Necromancer.degreeDatas.0.description>
+  <Necromancer.degreeDatas.0.labelFemale>Ölü Diriltici</Necromancer.degreeDatas.0.labelFemale>
+
+  <Lich.degreeDatas.0.label>Lich</Lich.degreeDatas.0.label>
+  <Lich.degreeDatas.0.description>[PAWN_nameDef] güç ve ölümsüzlük uğruna yaşamdan vazgeçerek bir lich'e dönüşmüştür. Artık [PAWN_pronoun] tüm ağır işleri ölümsüzlere yaptırmayı tercih eder.</Lich.degreeDatas.0.description>
+  <Lich.degreeDatas.0.labelFemale>Lich</Lich.degreeDatas.0.labelFemale>
+
+  <Priest.degreeDatas.0.label>Rahip</Priest.degreeDatas.0.label>
+  <Priest.degreeDatas.0.description>[PAWN_nameDef] yaşam ve şifa güçlerine uyum sağlamıştır ve başkalarına zarar vermemeye ant içmiştir.</Priest.degreeDatas.0.description>
+  <Priest.degreeDatas.0.labelFemale>Rahip</Priest.degreeDatas.0.labelFemale>
+
+  <TM_Bard.degreeDatas.0.label>Sunucu</TM_Bard.degreeDatas.0.label>
+  <TM_Bard.degreeDatas.0.description>[PAWN_nameDef] çevresindeki herkesin moralini yükseltebilen doğuştan bir sanatçıdır.</TM_Bard.degreeDatas.0.description>
+  <TM_Bard.degreeDatas.0.labelFemale>Sunucu</TM_Bard.degreeDatas.0.labelFemale>
+
+  <TM_Bard.degreeDatas.1.label>Sahne oyuncusu</TM_Bard.degreeDatas.1.label>
+  <TM_Bard.degreeDatas.1.description>[PAWN_nameDef] diğer yerleşimcilerin moralini düzeltmek için doğal yeteneğini bilinçli olarak geliştirmeye başlamış bir gösteri sanatçısıdır.</TM_Bard.degreeDatas.1.description>
+  <TM_Bard.degreeDatas.1.labelFemale>Sahne oyuncusu</TM_Bard.degreeDatas.1.labelFemale>
+
+  <TM_Bard.degreeDatas.2.label>Halk ozanı</TM_Bard.degreeDatas.2.label>
+  <TM_Bard.degreeDatas.2.description>Herkes [PAWN_nameDef] ile birlikte olmayı sever. [PAWN_pronoun] pek çok eğlence türünde yeteneğe, zekâya ve ustalığa sahiptir ve neredeyse herkesle kişisel bir bağ kurabilir.</TM_Bard.degreeDatas.2.description>
+  <TM_Bard.degreeDatas.2.labelFemale>Halk ozanı</TM_Bard.degreeDatas.2.labelFemale>
+
+  <TM_Bard.degreeDatas.3.label>Ozan</TM_Bard.degreeDatas.3.label>
+  <TM_Bard.degreeDatas.3.description>[PAWN_nameDef] bir eğlence ustasıdır. Keskin zekâ, kıvrak eller ve kuru mizah [PAWN_objective] en güçlü silahı olarak hizmet eder ve [PAWN_pronoun] her birini ustalıkla kullanır.</TM_Bard.degreeDatas.3.description>
+  <TM_Bard.degreeDatas.3.labelFemale>Ozan</TM_Bard.degreeDatas.3.labelFemale>
+
+  <Succubus.degreeDatas.0.label>Sukkubus</Succubus.degreeDatas.0.label>
+  <Succubus.degreeDatas.0.description>[PAWN_nameDef] fiziksel özelliklerini belirgin biçimde güçlendiren sıra dışı bir genetik soy taşır. Egzotik görünüşü ve büyüleyici çekiciliği bakışları anında üzerine çeker ve sukkubus bu avantajı sık sık başkalarına kendi işini yaptırarak kullanır. Ancak bu cazibenin karanlık bir yüzü de vardır: çevresindekilerin bir kısmında kıskançlık, haset ve hatta nefret uyandırır.</Succubus.degreeDatas.0.description>
+  <Succubus.degreeDatas.0.labelFemale>Sukkubus</Succubus.degreeDatas.0.labelFemale>
+
+  <Warlock.degreeDatas.0.label>Kara Büyücü</Warlock.degreeDatas.0.label>
+  <Warlock.degreeDatas.0.description>[PAWN_nameDef] arkana enerjisine özel erişimi sayesinde fiziksel ve şeytani güçler sergileyebilen bir kara büyücüdür. Genetik olarak sukkubuslarla akrabadırlar, ancak erkeklerde bu soy daha çok durugörü, telekinezi ve benzeri zihinsel yeteneklerle kendini gösterir. Bu sayede [PAWN_nameDef], gerçekte nasıl gelişmiş olursa olsun bir sosyal etkileşimin sonucunu bazen kendi lehine çevirebilir.</Warlock.degreeDatas.0.description>
+  <Warlock.degreeDatas.0.labelFemale>Kara Büyücü</Warlock.degreeDatas.0.labelFemale>
+
+  <Geomancer.degreeDatas.0.label>Jeomant</Geomancer.degreeDatas.0.label>
+  <Geomancer.degreeDatas.0.description>[PAWN_nameDef] toprak ve doğal düzenle uyum içindedir; gücünü maddi dünyadan alıp arkana enerjisiyle örer. [PAWN_pronoun] fiziksel nesneleri güçlendirebilir ve iradesiyle şekillerini değiştirebilir.</Geomancer.degreeDatas.0.description>
+  <Geomancer.degreeDatas.0.labelFemale>Jeomant</Geomancer.degreeDatas.0.labelFemale>
+
+  <Technomancer.degreeDatas.0.label>Teknomant</Technomancer.degreeDatas.0.label>
+  <Technomancer.degreeDatas.0.description>[PAWN_nameDef] büyü ile bilimi aynı gücün iki yüzü olarak görmeyi öğrenmiştir ve teknolojiyle doğrudan etkileşim kurmak için arkana enerjisini kullanabilir. [PAWN_pronoun] karmaşık mekanik, elektronik ve hesaplama sistemlerine sahip cihazları yönetebilir ancak biyolojik nesnelerde o kadar başarılı değildir.</Technomancer.degreeDatas.0.description>
+  <Technomancer.degreeDatas.0.labelFemale>Teknomant</Technomancer.degreeDatas.0.labelFemale>
+
+  <BloodMage.degreeDatas.0.label>Kan Büyücüsü</BloodMage.degreeDatas.0.label>
+  <BloodMage.degreeDatas.0.description>[PAWN_nameDef] kendini güçlendirmek uğruna canlı varlıkların yaşam gücünü yönetmenin karanlık sanatına adamış bir kan büyücüsüdür. [PAWN_pronoun] kanı ve içindeki enerjiyi iradesiyle yönlendirip bir güç kaynağına dönüştürmeyi öğrenmiştir. Yaşama olan bu yakınlığı [PAWN_objective] canlılarla anlaşmakta kolaylık sağlar ancak hızlı sonuç vermeyen işlerde [PAWN_objective] sabırsız kılar.</BloodMage.degreeDatas.0.description>
+  <BloodMage.degreeDatas.0.labelFemale>Kan Büyücüsü</BloodMage.degreeDatas.0.labelFemale>
+
+  <Enchanter.degreeDatas.0.label>Büyüleyici</Enchanter.degreeDatas.0.label>
+  <Enchanter.degreeDatas.0.description>[PAWN_nameDef] maddenin ve malzemelerin yapısını ince bir sezgiyle hisseden bir büyüleyicidir. [PAWN_pronoun] maddeyi çoğunlukla son derece doğa dışı biçimlerde iradesine boyun eğdirebilir ve yeterli çabayla [PAWN_possessive] dönüşümleri kalıcı hâle gelebilir.</Enchanter.degreeDatas.0.description>
+  <Enchanter.degreeDatas.0.labelFemale>Büyüleyici</Enchanter.degreeDatas.0.labelFemale>
+
+  <Chronomancer.degreeDatas.0.label>Kronomant</Chronomancer.degreeDatas.0.label>
+  <Chronomancer.degreeDatas.0.description>[PAWN_nameDef] bir kronomanttır. Arkana görüşü sayesinde [PAWN_pronoun] gerçekliği olduğu, olmuş olduğu ve olabileceği hâliyle görebilir ve nesneleri bu durumlar arasında etkileyebilir.</Chronomancer.degreeDatas.0.description>
+  <Chronomancer.degreeDatas.0.labelFemale>Kronomant</Chronomancer.degreeDatas.0.labelFemale>
+
+  <ChaosMage.degreeDatas.0.label>Kaos Büyücüsü</ChaosMage.degreeDatas.0.label>
+  <ChaosMage.degreeDatas.0.description>[PAWN_nameDef] güç arayışında önceden belirlenmiş tüm büyü yollarını reddetmiştir ve nesnel hakikatleri tanımaz: hiçbir gerçek yoktur, her şeye izin vardır. Bu gelenek [PAWN_objective] her büyü türünü öğrenme imkânı verir ancak hiçbirinde kusursuz ustalığa ulaşmasına izin vermez.</ChaosMage.degreeDatas.0.description>
+  <ChaosMage.degreeDatas.0.labelFemale>Kaos Büyücüsü</ChaosMage.degreeDatas.0.labelFemale>
+
+  <TM_TheShadow.degreeDatas.0.label>Gölge</TM_TheShadow.degreeDatas.0.label>
+  <TM_TheShadow.degreeDatas.0.description>[PAWN_nameDef] gölge büyüsüyle yakından bağlantılı bir yarı iblistir. Ağır savaş ve fiziksel eğitimi sayesinde [PAWN_pronoun], [PAWN_possessive] benzersiz yeteneklerini geliştirmiştir ve bu da [PAWN_objective] kusursuz bir suikastçı yapar.</TM_TheShadow.degreeDatas.0.description>
+  <TM_TheShadow.degreeDatas.0.labelFemale>Gölge</TM_TheShadow.degreeDatas.0.labelFemale>
+
+  <TM_Brightmage.degreeDatas.0.label>Işık Büyücüsü</TM_Brightmage.degreeDatas.0.label>
+  <TM_Brightmage.degreeDatas.0.description>[PAWN_nameDef] dünyayı kötülükten arındırmak için parıltıyı yönlendirebilen bir ışık büyücüsüdür. [PAWN_pronoun] her işe eşsiz bir şevkle girişir ve sık sık ön saflarda yer alır. Güneşe ve ışığa bağımlılığı [PAWN_objective] gölgelere ve karanlık varlıklara karşı keskin bir antipati beslemeye itmiştir.</TM_Brightmage.degreeDatas.0.description>
+  <TM_Brightmage.degreeDatas.0.labelFemale>Işık Büyücüsü</TM_Brightmage.degreeDatas.0.labelFemale>
+
+  <TM_Shaman.degreeDatas.0.label>Şaman</TM_Shaman.degreeDatas.0.label>
+  <TM_Shaman.degreeDatas.0.description>[PAWN_nameDef] çoğu büyücüden daha uyumlu bir büyü yolunu izler ve dünyayı zorlamak yerine arkana gücünün gelgitleriyle çalışmayı tercih eder. [PAWN_pronoun] ruhlar dünyasıyla yakından bağlantılıdır ve doğayı ile onun elementlerini özellikle derinden hisseder.</TM_Shaman.degreeDatas.0.description>
+  <TM_Shaman.degreeDatas.0.labelFemale>Şaman</TM_Shaman.degreeDatas.0.labelFemale>
+
+  <TM_Golemancer.degreeDatas.0.label>Golemant</TM_Golemancer.degreeDatas.0.label>
+  <TM_Golemancer.degreeDatas.0.description>[PAWN_nameDef] iradeyi maddeye sabitleyen rünler, mühürler ve semboller aracılığıyla çalışmayı tercih eden golemantlara mensuptur. [PAWN_pronoun] mekanizmaları geliştirebilir, canlı etin özelliklerini değiştirebilir ve malzemeleri canlandırarak korkunç hizmetkârlara dönüştürebilir. Golemantlar işaretler ve yapılar üzerinden çalışabildikleri yerde özellikle güçlüdür: manayı doğrudan enerjiye dönüştürmekte zorlanırlar ama yüksek büyü direncine sahiptirler.</TM_Golemancer.degreeDatas.0.description>
+  <TM_Golemancer.degreeDatas.0.labelFemale>Golemant</TM_Golemancer.degreeDatas.0.labelFemale>
+
+  <TM_Possessed.degreeDatas.0.label>ele geçirilmiş</TM_Possessed.degreeDatas.0.label>
+  <TM_Possessed.degreeDatas.0.description>[PAWN_nameDef] adlı piyonun bedeninde başka bir piyonun ruhu yaşar. İki ruh tek bir canlı bedeni paylaştığında aralarında içsel bir çatışma doğar: kişilikleri ne kadar farklıysa bu birliktelik o kadar zorlaşır. Ruh zaten ölü bir bedene yerleşirse zihinsel gerilim kaybolur ancak varlığın kendisi giderek enerji yitirmeye başlar. Bu enerji meditasyonla veya yaşam gücü emilerek yenilenebilir.</TM_Possessed.degreeDatas.0.description>
+  <TM_Possessed.degreeDatas.0.labelFemale>ele geçirilmiş</TM_Possessed.degreeDatas.0.labelFemale>
+
+  <TM_Possessor.degreeDatas.0.label>Ruh</TM_Possessor.degreeDatas.0.label>
+  <TM_Possessor.degreeDatas.0.description>[PAWN_nameDef] adlı piyonun bedeninde başka bir piyonun ruhu yaşar. İki ruh tek bir canlı bedeni paylaştığında aralarında içsel bir çatışma doğar: kişilikleri ne kadar farklıysa bu birliktelik o kadar zorlaşır. Ruh zaten ölü bir bedene yerleşirse zihinsel gerilim kaybolur ancak varlığın kendisi giderek enerji yitirmeye başlar. Bu enerji meditasyonla veya yaşam gücü emilerek yenilenebilir.</TM_Possessor.degreeDatas.0.description>
+  <TM_Possessor.degreeDatas.0.labelFemale>Ruh</TM_Possessor.degreeDatas.0.labelFemale>
+
+  <PhysicalProdigy.degreeDatas.0.label>fiziksel usta</PhysicalProdigy.degreeDatas.0.label>
+  <PhysicalProdigy.degreeDatas.0.description>[PAWN_nameDef] fiziksel bir ustanın yeteneklerine sahiptir ve özel dövüş biçimlerini öğrenebilir.</PhysicalProdigy.degreeDatas.0.description>
+  <PhysicalProdigy.degreeDatas.0.labelFemale>fiziksel usta</PhysicalProdigy.degreeDatas.0.labelFemale>
+
+  <TM_Wayfarer.degreeDatas.0.label>Gezgin</TM_Wayfarer.degreeDatas.0.label>
+  <TM_Wayfarer.degreeDatas.0.description>[PAWN_nameDef] hilelerde ve kirli oyunlarda özellikle başarılı, disiplinli bir dövüşçü olan bir gezgindir. [PAWN_possessive] rahat mizacı [PAWN_objective] tam bir dövüş okulunu öğrenmekten alıkoymuştur, ama bunun yerine [PAWN_pronoun] her durum için etkileyici bir faydalı beceri repertuvarı toplamıştır. Gezginler yolu sever: kervanda kendilerini daha iyi hissederler ve gezgin bulunduran her kervan daha hızlı ilerler. Fakat tek bir yerde çok uzun süre otururlarsa yerleşik hayat onları bunaltmaya başlar.</TM_Wayfarer.degreeDatas.0.description>
+  <TM_Wayfarer.degreeDatas.0.labelFemale>Gezgin</TM_Wayfarer.degreeDatas.0.labelFemale>
+
+  <TM_Apothecary.degreeDatas.0.label>Eczacı</TM_Apothecary.degreeDatas.0.label>
+  <TM_Apothecary.degreeDatas.0.description>[PAWN_nameDef] ilaç, merhem, tentür ve diğer şifa malzemelerini hazırlayabilen bir eczacıdır. Bu iş disiplin, özen ve özveri gerektirir ve [PAWN_pronoun] bu nitelikleri diğer fiziksel becerilerine de taşımıştır. Doğru eğitimle [PAWN_pronoun] dövüş tekniklerinde bile kayda değer başarılar elde edebilir; bu da [PAWN_objective] otlar ve iksirlerle sahadaki çalışmalarda daha da yararlı kılar.</TM_Apothecary.degreeDatas.0.description>
+  <TM_Apothecary.degreeDatas.0.labelFemale>Eczacı</TM_Apothecary.degreeDatas.0.labelFemale>
+
+  <Gladiator.degreeDatas.0.label>Gladyatör</Gladiator.degreeDatas.0.label>
+  <Gladiator.degreeDatas.0.description>[PAWN_nameDef] gladyatör dövüş tarzında eğitilmiştir ve acımasız bir mücadeleyi bir gösteriye dönüştürmeyi bilir.</Gladiator.degreeDatas.0.description>
+  <Gladiator.degreeDatas.0.labelFemale>Gladyatör</Gladiator.degreeDatas.0.labelFemale>
+
+  <Ranger.degreeDatas.0.label>Ormancı</Ranger.degreeDatas.0.label>
+  <Ranger.degreeDatas.0.description>[PAWN_nameDef] sessizliği, ölümcül yay isabetini, saha zanaatını ve kurnazlığı tercih eden eğitimli bir ormancıdır. [PAWN_pronoun], [PAWN_possessive] toprağını işgalcilere karşı savunmaya hazırdır.</Ranger.degreeDatas.0.description>
+  <Ranger.degreeDatas.0.labelFemale>Ormancı</Ranger.degreeDatas.0.labelFemale>
+
+  <Ranger.degreeDatas.1.label>Avcı</Ranger.degreeDatas.1.label>
+  <Ranger.degreeDatas.1.description>[PAWN_nameDef] bir avcıdır; [PAWN_pronoun], [PAWN_possessive] toprağını işgalcilere karşı savunmak için saha zanaatını, kurnazlığı ve yay ustalığını kullanır.</Ranger.degreeDatas.1.description>
+  <Ranger.degreeDatas.1.labelFemale>Avcı</Ranger.degreeDatas.1.labelFemale>
+
+  <Ranger.degreeDatas.2.label>İzci</Ranger.degreeDatas.2.label>
+  <Ranger.degreeDatas.2.description>[PAWN_nameDef] vahşi doğada kendini evinde hisseden bir izcidir. [PAWN_pronoun], [PAWN_possessive] toprağını işgalcilere karşı savunmak için doğa deneyimini, kurnazlığı ve yayını kullanarak yerleşimin gözü kulağı olabilir.</Ranger.degreeDatas.2.description>
+  <Ranger.degreeDatas.2.labelFemale>İzci</Ranger.degreeDatas.2.labelFemale>
+
+  <Ranger.degreeDatas.3.label>Korucu</Ranger.degreeDatas.3.label>
+  <Ranger.degreeDatas.3.description>[PAWN_nameDef] vahşi toprakların efendisi bir korucudur. [PAWN_pronoun], [PAWN_possessive] zanaatının ustası ve [PAWN_possessive] toprağının güvenilir savunucusudur.</Ranger.degreeDatas.3.description>
+  <Ranger.degreeDatas.3.labelFemale>Korucu</Ranger.degreeDatas.3.labelFemale>
+
+  <TM_Sniper.degreeDatas.0.label>Nişancı</TM_Sniper.degreeDatas.0.label>
+  <TM_Sniper.degreeDatas.0.description>[PAWN_nameDef] nişancılık eğitimi almıştır ve hassas uzun menzilli atışlarda ustadır. Bu eğitim [PAWN_objective] bazı yerleşimciler için rahatsız edici bir komşu yapsa da [PAWN_objective] bu pek ilgilendirmez.</TM_Sniper.degreeDatas.0.description>
+  <TM_Sniper.degreeDatas.0.labelFemale>Nişancı</TM_Sniper.degreeDatas.0.labelFemale>
+
+  <TM_Sniper.degreeDatas.1.label>Keskin Nişancı</TM_Sniper.degreeDatas.1.label>
+  <TM_Sniper.degreeDatas.1.description>[PAWN_nameDef] keskin nişancılık eğitimi almıştır ve ateşli silahlarla uzak mesafe çatışmalarında hesaplılığı ve isabetiyle öne çıkar. Bu yol [PAWN_objective] daha mesafeli ve ulaşılmaz kılmıştır ama [PAWN_pronoun] bundan hiç rahatsızlık duymaz.</TM_Sniper.degreeDatas.1.description>
+  <TM_Sniper.degreeDatas.1.labelFemale>Keskin Nişancı</TM_Sniper.degreeDatas.1.labelFemale>
+
+  <TM_Sniper.degreeDatas.2.label>Usta Keskin Nişancı</TM_Sniper.degreeDatas.2.label>
+  <TM_Sniper.degreeDatas.2.description>[PAWN_nameDef] hesaplılığı kusursuz atış isabetiyle birleştiren deneyimli bir usta keskin nişancıdır. Keskin nişancı yaşamı [PAWN_objective] diğer yerleşimcilerden uzak durmaya iter ve [PAWN_pronoun] bundan gayet memnundur.</TM_Sniper.degreeDatas.2.description>
+  <TM_Sniper.degreeDatas.2.labelFemale>Usta Keskin Nişancı</TM_Sniper.degreeDatas.2.labelFemale>
+
+  <TM_Sniper.degreeDatas.3.label>Efsanevi Keskin Nişancı</TM_Sniper.degreeDatas.3.label>
+  <TM_Sniper.degreeDatas.3.description>[PAWN_nameDef] soğukkanlılığı ve ölümcül isabetiyle ün salmış efsanevi bir keskin nişancıdır. Diğer yerleşimciler [PAWN_objective] göz göze gelmekten bile kaçınır ve [PAWN_pronoun] ne kadar tehlikeli olduğunu fısıldaşır; bu durum [PAWN_objective] yalnızca hoşnut eder.</TM_Sniper.degreeDatas.3.description>
+  <TM_Sniper.degreeDatas.3.labelFemale>Efsanevi Keskin Nişancı</TM_Sniper.degreeDatas.3.labelFemale>
+
+  <Bladedancer.degreeDatas.0.label>Kılıç ustası adayı</Bladedancer.degreeDatas.0.label>
+  <Bladedancer.degreeDatas.0.description>[PAWN_nameDef] kılıç ustası olmak için çalışıyor ve yakın dövüşte şimdiden olağanüstü bir beceri sergiliyor.</Bladedancer.degreeDatas.0.description>
+  <Bladedancer.degreeDatas.0.labelFemale>Kılıç ustası adayı</Bladedancer.degreeDatas.0.labelFemale>
+
+  <Bladedancer.degreeDatas.1.label>Kılıç ustası</Bladedancer.degreeDatas.1.label>
+  <Bladedancer.degreeDatas.1.description>[PAWN_nameDef] ciddi bir kılıç eğitiminden geçmiş ve tehlikeli bir yakın dövüş ustası olmuştur.</Bladedancer.degreeDatas.1.description>
+  <Bladedancer.degreeDatas.1.labelFemale>Kılıç ustası</Bladedancer.degreeDatas.1.labelFemale>
+
+  <Bladedancer.degreeDatas.2.label>Kılıç Dansçısı</Bladedancer.degreeDatas.2.label>
+  <Bladedancer.degreeDatas.2.description>[PAWN_nameDef] deneyimli bir yakın dövüşçü olan bir kılıç dansçısıdır. Çatışmada [PAWN_objective] izlemek, her hareketin kesin, ölçülü ve akıcı bir şekilde diğerine bağlandığı bir dansı seyretmek gibidir.</Bladedancer.degreeDatas.2.description>
+  <Bladedancer.degreeDatas.2.labelFemale>Kılıç Dansçısı</Bladedancer.degreeDatas.2.labelFemale>
+
+  <Bladedancer.degreeDatas.3.label>Efsanevi Kılıç Dansçısı</Bladedancer.degreeDatas.3.label>
+  <Bladedancer.degreeDatas.3.description>[PAWN_nameDef] bir efsaneye dönüşmüştür ve [PAWN_possessive] yakın dövüş sanatı tüm dünyada bilinir. Savaşta [PAWN_pronoun] sanki her adım ve her darbe, zaferin önceden işlendiği büyük bir desenin parçasıymış gibi hareket eder.</Bladedancer.degreeDatas.3.description>
+  <Bladedancer.degreeDatas.3.labelFemale>Efsanevi Kılıç Dansçısı</Bladedancer.degreeDatas.3.labelFemale>
+
+  <Faceless.degreeDatas.0.label>Yüzsüz</Faceless.degreeDatas.0.label>
+  <Faceless.degreeDatas.0.description>[PAWN_nameDef] başkalarının kas ve zihin hareketlerini kavrayıp kendi hareketi gibi taklit edebilen bir kılık değiştirme ve taklit ustasıdır.</Faceless.degreeDatas.0.description>
+  <Faceless.degreeDatas.0.labelFemale>Yüzsüz</Faceless.degreeDatas.0.labelFemale>
+
+  <TM_Psionic.degreeDatas.0.label>Psiyonik</TM_Psionic.degreeDatas.0.label>
+  <TM_Psionic.degreeDatas.0.description>[PAWN_nameDef] herhangi bir psi yükseltici olmadan irade gücünü saf enerjiye dönüştürebilen bir psiyoniktir. [PAWN_pronoun] bu gücü dışarı yönlendirebilir ama çoğunlukla kendi bedenini güçlendirmek için kullanır; bu yüzden hareket özgürlüğünü tercih eder ve ağır teçhizattan hoşlanmaz. [PAWN_nameDef] psiyonikte ustalaştığından beri daha içine kapanık hâle gelmiştir ve [PAWN_pronoun] her şeyden önce kendine güvenmeye alışmıştır. Psiyonik enerji yenilenme hızı psişik duyarlılığa bağlıdır: 0'a düşerse yenilenme durur.</TM_Psionic.degreeDatas.0.description>
+  <TM_Psionic.degreeDatas.0.labelFemale>Psiyonik</TM_Psionic.degreeDatas.0.labelFemale>
+
+  <DeathKnight.degreeDatas.0.label>Ölüm Şövalyesi</DeathKnight.degreeDatas.0.label>
+  <DeathKnight.degreeDatas.0.description>[PAWN_nameDef] felaketin habercisi ve sonun kaçınılmazlığının canlı bir hatırlatıcısı olan bir ölüm şövalyesidir. [PAWN_possessive] görkemli ve kasvetli doğası çoğu piyonu huzursuz eder ve [PAWN_objective] yöntemlerini daha da az onaylamalarına yol açar.</DeathKnight.degreeDatas.0.description>
+  <DeathKnight.degreeDatas.0.labelFemale>Ölüm Şövalyesi</DeathKnight.degreeDatas.0.labelFemale>
+
+  <TM_Monk.degreeDatas.0.label>Keşiş</TM_Monk.degreeDatas.0.label>
+  <TM_Monk.degreeDatas.0.description>[PAWN_nameDef] kendisini evrendeki tüm canlıları birbirine bağlayan ki enerjisinde ustalaşmaya adamış bir keşiştir. [PAWN_pronoun] ki'yi doğaüstü etkiler yaratmak ve kendi bedeninin olağan sınırlarını aşmak için kullanır. Ayrıca [PAWN_nameDef] başkalarının ki akışını bozarak onların büyü ve yetenek kullanımlarına müdahale edebilir.</TM_Monk.degreeDatas.0.description>
+  <TM_Monk.degreeDatas.0.labelFemale>Keşiş</TM_Monk.degreeDatas.0.labelFemale>
+
+  <TM_Commander.degreeDatas.0.label>Komutan</TM_Commander.degreeDatas.0.label>
+  <TM_Commander.degreeDatas.0.description>[PAWN_nameDef] çevresindekileri [PAWN_objective] izlemeye yönelten karizmaya ve sağlam bir karaktere sahip bir komutandır. Sadece varlığıyla [PAWN_pronoun] müttefiklere ilham verebilir; bu yetmediğinde ise birliği zafere taşıyan emirler verir. Başkalarını yönetmeye alışmış olan [PAWN_nameDef], küçük işleri [PAWN_possessive] konumunun altında görür ve nadiren gerçek bir hevesle çalışır.</TM_Commander.degreeDatas.0.description>
+  <TM_Commander.degreeDatas.0.labelFemale>Komutan</TM_Commander.degreeDatas.0.labelFemale>
+
+  <TM_SuperSoldier.degreeDatas.0.label>Süper Asker</TM_SuperSoldier.degreeDatas.0.label>
+  <TM_SuperSoldier.degreeDatas.0.description>[PAWN_nameDef] tabanca, pompalı tüfek ve tüfeklerde uzmanlaşmış çok iyi eğitimli bir askerdir. [PAWN_possessive] silah uzmanlığı standart muharebe eğitimiyle tamamlanır. Süper askerler saldırgan yetiştirilir ve şiddeti her tartışmaya doğal bir yanıt olarak görmeye eğilimlidir.</TM_SuperSoldier.degreeDatas.0.description>
+  <TM_SuperSoldier.degreeDatas.0.labelFemale>Süper Asker</TM_SuperSoldier.degreeDatas.0.labelFemale>
+</LanguageData>

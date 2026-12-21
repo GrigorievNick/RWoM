@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_InfiniteTitle>Sonsuz ilerleyiş</TM_InfiniteTitle>
+  <TM_InfiniteRequirements>Nitelikleri açmak için normal seviye sınırına ulaş ve mesleğinin her iki tarafında da bir disiplini tamamla.</TM_InfiniteRequirements>
+  <TM_InfiniteBalance>Seviye {0}     TP {1} / {2}     Kullanılabilir puan {3}</TM_InfiniteBalance>
+  <TM_InfiniteUnlocked>{0}, sonsuz ilerleyişin kilidini açtı.</TM_InfiniteUnlocked>
+  <TM_Infinite_MagicPower>Büyü gücü</TM_Infinite_MagicPower>
+  <TM_Infinite_Focus>Odak</TM_Infinite_Focus>
+  <TM_Infinite_Frugality>Tutumluluk</TM_Infinite_Frugality>
+  <TM_Infinite_ManaRecovery>Mana yenilenmesi</TM_Infinite_ManaRecovery>
+  <TM_Infinite_Concentration>Konsantrasyon</TM_Infinite_Concentration>
+  <TM_Infinite_CombatPower>Savaş gücü</TM_Infinite_CombatPower>
+  <TM_Infinite_Technique>Teknik</TM_Infinite_Technique>
+  <TM_Infinite_Endurance>Mukavemet</TM_Infinite_Endurance>
+  <TM_Infinite_SecondWind>İkinci nefes</TM_Infinite_SecondWind>
+  <TM_Infinite_Fortitude>Metanet</TM_Infinite_Fortitude>
+  <TM_Infinite_MagicArt>Arkana sanatları</TM_Infinite_MagicArt>
+  <TM_Infinite_MartialArt>Savaş sanatları</TM_Infinite_MartialArt>
+  <TM_Infinite_Coordination>Koordinasyon</TM_Infinite_Coordination>
+  <TM_Infinite_Balance>Denge</TM_Infinite_Balance>
+  <TM_Infinite_Rhythm>Ritim değişimi</TM_Infinite_Rhythm>
+  <TM_Infinite_Composure>Soğukkanlılık</TM_Infinite_Composure>
+  <TM_ClassEffectsTitle>Sınıf bonusları ve cezaları</TM_ClassEffectsTitle>
+  <TM_ClassEffectsEmpty>Bu piyonun etkin sınıf değiştiricisi yok.</TM_ClassEffectsEmpty>
+  <TM_InfiniteRespec>Puanları yeniden dağıt</TM_InfiniteRespec>
+  <TM_InfiniteRespecCancel>Yeniden dağıtımı iptal et</TM_InfiniteRespecCancel>
+  <TM_InfiniteRespecTime>Yeniden dağıtım {0} içinde tamamlanacak.</TM_InfiniteRespecTime>
+  <TM_FiniteTitle>Beceri yükseltmeleri</TM_FiniteTitle>
+  <TM_FiniteEmpty>Bu piyonun kullanılabilir yükseltme hattına sahip öğrenilmiş yeteneği yok.</TM_FiniteEmpty>
+  <TM_FiniteMagicPoints>Büyü puanları: {0}</TM_FiniteMagicPoints>
+  <TM_FiniteMightPoints>Kudret puanları: {0}</TM_FiniteMightPoints>
+  <TM_InfiniteTip_MagicPower>Öğrenilmiş Ateş Oku, Ateş Topu, Buz Oku ve Büyü Füzesi büyülerinin hasarını artırır. Yara başına iyileştirme en fazla %25 artar. Hasar bonusu: %4 × log₂(1 + puan/5).</TM_InfiniteTip_MagicPower>
+  <TM_InfiniteTip_CombatPower>Yakın dövüş silahları, mermiler ve desteklenen savaş tekniklerinin birincil fiziksel hasarını artırır. Hasar bonusu: %4 × log₂(1 + puan/5).</TM_InfiniteTip_CombatPower>
+  <TM_InfiniteTip_Focus>Öğrenilmiş büyülerin hazırlık süresini kısaltır. Sınır: %20</TM_InfiniteTip_Focus>
+  <TM_InfiniteTip_Frugality>Olağan en düşük bedel dâhilinde büyülere harcanan manayı azaltır. Sınır: %20</TM_InfiniteTip_Frugality>
+  <TM_InfiniteTip_ManaRecovery>Bakım sonrası pozitif mana yenilenmesini artırır. Sınır: %25</TM_InfiniteTip_ManaRecovery>
+  <TM_InfiniteTip_Concentration>Keşişin Avuç Mührü ve Sessiz Meridyen'in ilk nabzından kaynaklanan kesintiyi kısaltır. Sınır: %15</TM_InfiniteTip_Concentration>
+  <TM_InfiniteTip_Technique>Öğrenilmiş savaş tekniklerinin hazırlık süresini kısaltır. Sınır: %15</TM_InfiniteTip_Technique>
+  <TM_InfiniteTip_Endurance>Olağan en düşük bedel dâhilinde tekniklere harcanan Dayanıklılığı azaltır. Sınır: %20</TM_InfiniteTip_Endurance>
+  <TM_InfiniteTip_SecondWind>Bakım sonrası pozitif Dayanıklılık yenilenmesini artırır. Sınır: %25</TM_InfiniteTip_SecondWind>
+  <TM_InfiniteTip_Fortitude>Diğer piyonlardan gelen desteklenen fiziksel ve büyü hasarını azaltır. Sınır: %10</TM_InfiniteTip_Fortitude>
+  <TM_InfiniteTip_Coordination>Olağan en düşük bedelleri dâhilinde yeteneklere harcanan mana ve Dayanıklılığı azaltır. Sınır: %10</TM_InfiniteTip_Coordination>
+  <TM_InfiniteTip_Balance>Bakım sonrası hem mana hem de Dayanıklılığın pozitif yenilenmesini artırır. Sınır: %15</TM_InfiniteTip_Balance>
+  <TM_InfiniteTip_Rhythm>Eğitim dışında deneyim kazandıktan sonra 300 tick içinde karşı disiplinin bir sonraki yeteneğinin hazırlık süresini kısaltır. Sınır: %15</TM_InfiniteTip_Rhythm>
+  <TM_InfiniteTip_MagicArt>Öğrenilmiş Ateş Oku, Ateş Topu, Buz Oku ve Büyü Füzesi büyülerinin hasarını artırır. Yara başına iyileştirme en fazla %25 artar. Hasar bonusu: %4 × log₂(1 + puan/5).</TM_InfiniteTip_MagicArt>
+  <TM_InfiniteTip_MartialArt>Yakın dövüş silahları, mermiler ve desteklenen savaş tekniklerinin birincil fiziksel hasarını artırır. Hasar bonusu: %4 × log₂(1 + puan/5).</TM_InfiniteTip_MartialArt>
+  <TM_InfiniteTip_Composure>Diğer piyonlardan gelen desteklenen fiziksel ve büyü hasarını azaltır. Sınır: %8</TM_InfiniteTip_Composure>
+  <TM_InfiniteArchived>Önceki dağılımlar, puanlarını yeniden dağıtana kadar bu rolde etkin değildir.</TM_InfiniteArchived>
+</LanguageData>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Xenotype_Spiritborn.label>ruhsoylu</TM_Xenotype_Spiritborn.label>
+  <TM_Xenotype_Spiritborn.description>Ruhu ölümlü dünya ile ruhlar alemi arasındaki sınırda yankılanan ışıklı bir insan soyu. Ruhsoylular doğuştan büyü yeteneğine, aydınlanmış kana, keskin psişik duyarlılığa ve yumuşak bir empatiye sahiptir; bunun bedelini ise kırılgan bir vücut yapısıyla öderler.</TM_Xenotype_Spiritborn.description>
+  <TM_Xenotype_Spiritborn.descriptionShort>Doğuştan büyü yeteneği, aydınlanmış kanı ve yüksek psişik duyarlılığı olan, ancak kırılgan bedenli eterik insanlar.</TM_Xenotype_Spiritborn.descriptionShort>
+
+  <TM_Xenotype_Faekin.label>perisoylu</TM_Xenotype_Faekin.label>
+  <TM_Xenotype_Faekin.description>Kadim orman perilerinin kanını taşıyan zarif varlıklar. Perisoylular hızlı, çekicidir ve mana akışlarını doğal olarak iletirler; druid, ozan ve element büyücüleri olarak parlarlar.</TM_Xenotype_Faekin.description>
+  <TM_Xenotype_Faekin.descriptionShort>Doğuştan büyü potansiyeline ve kırılgan bir yapıya sahip, hızlı ve zarif peri torunları.</TM_Xenotype_Faekin.descriptionShort>
+
+  <TM_Xenotype_Giantsblood.label>devkanlı</TM_Xenotype_Giantsblood.label>
+  <TM_Xenotype_Giantsblood.description>Kadim devlerin kudretli mirasçıları. Doğuştan gelen savaşçı dayanıklılığı, dev kanı, durdurulamazlık ve demir gibi dirençle donatılmış olarak yakın dövüşe hükmederler.</TM_Xenotype_Giantsblood.description>
+  <TM_Xenotype_Giantsblood.descriptionShort>Doğuştan dayanıklılık, dev kanı ve sarsılmaz dirence sahip kudretli savaşçılar.</TM_Xenotype_Giantsblood.descriptionShort>
+
+  <TM_Xenotype_Demonkin.label>iblissoylu</TM_Xenotype_Demonkin.label>
+  <TM_Xenotype_Demonkin.description>Soyları bir zamanlar öteki alemlerin aleviyle temas etmiş ölümlüler. Derin bir mana kuyusuna, gece görüşüne ve ateş ile toksinlere karşı dirence sahiptirler, ancak çabuk öfkelenen bir mizaçları vardır.</TM_Xenotype_Demonkin.description>
+  <TM_Xenotype_Demonkin.descriptionShort>Boyutsal mirasa, mana kuyusuna, gece görüşüne ve ateş direncine sahip büyücüler.</TM_Xenotype_Demonkin.descriptionShort>
+
+  <TM_Xenotype_ManaPariah.label>sıfır-kanlı</TM_Xenotype_ManaPariah.label>
+  <TM_Xenotype_ManaPariah.description>Hücreleri ham manayı reddeden, büyücü avlamak üzere yetiştirilmiş savaşçılar. Kalıtsal mana alerjisini uyanmış savaşçı dayanıklılığı, hız ve muharebe direnciyle birleştirirler.</TM_Xenotype_ManaPariah.description>
+  <TM_Xenotype_ManaPariah.descriptionShort>Manayı reddeden, yüksek hız, dayanıklılık ve dirence sahip büyü karşıtı savaşçılar.</TM_Xenotype_ManaPariah.descriptionShort>
+</LanguageData>

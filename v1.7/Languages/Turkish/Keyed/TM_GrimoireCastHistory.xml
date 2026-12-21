@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Grimoire_HistoryTab>Geçmiş</TM_Grimoire_HistoryTab>
+  <TM_Grimoire_SpellsTab>Büyüler</TM_Grimoire_SpellsTab>
+  <TM_Grimoire_HistoryTabTip>Son yapılan büyüleri ve savaş yeteneklerini; kimin, hangi hedefe yaptığını ve otomatik büyünün tetikleyip tetiklemediğini görüntüle.</TM_Grimoire_HistoryTabTip>
+  <TM_Grimoire_CastHistoryTitle>Kullanım Geçmişi</TM_Grimoire_CastHistoryTitle>
+  <TM_CastHistory_SearchHint>Büyü, kullanan, hedef ara...</TM_CastHistory_SearchHint>
+  <TM_CastHistory_ScopePawn>Bu Piyon</TM_CastHistory_ScopePawn>
+  <TM_CastHistory_ScopeColony>Tüm Koloni</TM_CastHistory_ScopeColony>
+  <TM_CastHistory_ModeAll>Tümü</TM_CastHistory_ModeAll>
+  <TM_CastHistory_ModeAuto>Otomatik</TM_CastHistory_ModeAuto>
+  <TM_CastHistory_ModeManual>Elle</TM_CastHistory_ModeManual>
+  <TM_CastHistory_Clear>Temizle</TM_CastHistory_Clear>
+  <TM_CastHistory_EmptyNoneYet>Henüz hiçbir yetenek kullanılmadı. Yapılan büyüler ve beceriler, kullanan ve hedefle birlikte burada kaydedilir.</TM_CastHistory_EmptyNoneYet>
+  <TM_CastHistory_EmptyFiltered>Geçerli filtreyle eşleşen kayıt bulunamadı.</TM_CastHistory_EmptyFiltered>
+  <TM_CastHistory_BadgeAuto>OTO</TM_CastHistory_BadgeAuto>
+  <TM_CastHistory_BadgeManual>ELLE</TM_CastHistory_BadgeManual>
+  <TM_CastHistory_TargetSelf>Kendi</TM_CastHistory_TargetSelf>
+  <TM_CastHistory_TargetArea>Alan</TM_CastHistory_TargetArea>
+  <TM_CastHistory_JumpCaster>Kullanan</TM_CastHistory_JumpCaster>
+  <TM_CastHistory_JumpTarget>Hedef</TM_CastHistory_JumpTarget>
+  <TM_CastHistory_ResMana>MN</TM_CastHistory_ResMana>
+  <TM_CastHistory_ResStamina>DY</TM_CastHistory_ResStamina>
+  <TM_CastHistory_ResBlood>Kan</TM_CastHistory_ResBlood>
+  <TM_CastHistory_ResChi>Chi</TM_CastHistory_ResChi>
+  <TM_CastHistory_ResPsionic>Psi</TM_CastHistory_ResPsionic>
+  <TM_CastHistory_ResHate>Nefret</TM_CastHistory_ResHate>
+  <TM_CastHistory_ResSpirit>Ruh</TM_CastHistory_ResSpirit>
+  <TM_CastHistory_ResHerbs>Ot</TM_CastHistory_ResHerbs>
+  <TM_CastHistory_JustNow>az önce</TM_CastHistory_JustNow>
+  <TM_CastHistory_TimeAgoFmt>{0} önce</TM_CastHistory_TimeAgoFmt>
+  <TM_CastHistory_TipCaster>Kullanan</TM_CastHistory_TipCaster>
+  <TM_CastHistory_TipTarget>Hedef</TM_CastHistory_TipTarget>
+  <TM_CastHistory_TipMode>Kullanım modu</TM_CastHistory_TipMode>
+  <TM_CastHistory_TipCost>Bedel</TM_CastHistory_TipCost>
+  <TM_CastHistory_TipWhen>Zaman</TM_CastHistory_TipWhen>
+</LanguageData>

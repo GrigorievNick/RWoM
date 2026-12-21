@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+    <li>r_roleName->魔女狩人</li>
+    <li>r_roleName->呪い破り</li>
+    <li>r_roleName->審問官</li>
+    <li>r_roleName->封印の番人</li>
+  </TM_NamerRoleWitchfinder.rulePack.rulesStrings>
+  <TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+    <li>r_roleName->教練官</li>
+    <li>r_roleName->軍曹</li>
+    <li>r_roleName->元帥</li>
+    <li>r_roleName->剣の師範</li>
+  </TM_NamerRoleDrillmaster.rulePack.rulesStrings>
+</LanguageData>

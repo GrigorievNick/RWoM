@@ -1,5 +1,8 @@
 using Verse;
 using AbilityUser;
+using HarmonyLib;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 
 
@@ -96,6 +99,23 @@ namespace TorannMagic
                 }
             }
             Destroy();
+        }
+    }
+
+    // Classic mode skips TorannMagic.ClassProgression patches (including LightningLaunchPatch),
+    // which previously left TM_TransferMana unpaid and restoring 0 mana. PayAtLaunch is idempotent,
+    // so Beta mode (where LightningLaunchPatch also calls it with spirit-host owner) never double-charges.
+    [HarmonyPatch(typeof(Projectile_AbilityBase), nameof(Projectile_AbilityBase.Launch), new Type[] { typeof(Thing), typeof(AbilityUser.AbilityDef), typeof(UnityEngine.Vector3), typeof(LocalTargetInfo), typeof(ProjectileHitFlags), typeof(bool), typeof(Thing), typeof(List<ApplyHediffs>), typeof(List<ApplyMentalStates>), typeof(List<SpawnThings>) })]
+    internal static class TransferManaLaunchPatch
+    {
+        private static void Postfix(Projectile_AbilityBase __instance, Thing launcher, AbilityUser.AbilityDef abilityDef)
+        {
+            if (__instance is Projectile_TransferMana transfer && abilityDef == TorannMagicDefOf.TM_TransferMana)
+            {
+                Pawn owner = ClassProgression.SpiritRebirthCasting.SkillOwner(launcher as Pawn, ClassProgression.LightningLaunchScopePatch.CurrentAbility)
+                    ?? (launcher as Pawn);
+                transfer.PayAtLaunch(owner);
+            }
         }
     }
 }

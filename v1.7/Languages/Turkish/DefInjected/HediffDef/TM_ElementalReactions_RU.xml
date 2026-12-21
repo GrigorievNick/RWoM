@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_ElementalPrimerHD.label>element rezonansı</TM_ElementalPrimerHD.label>
+  <TM_ElementalPrimerHD.description>Hedefi elementler arası büyü tepkimesine hazırlayan kalıntı element yükü.</TM_ElementalPrimerHD.description>
+  <TM_Reaction_ThermalShockHD.label>termal şok</TM_Reaction_ThermalShockHD.label>
+  <TM_Reaction_ThermalShockHD.description>Ateş ve Buz arasındaki ani farkın zırhı ve dokuları zayıflatması.</TM_Reaction_ThermalShockHD.description>
+  <TM_Reaction_EclipseHD.label>alacakaranlık tutulması</TM_Reaction_EclipseHD.label>
+  <TM_Reaction_EclipseHD.description>Işık ve Gölgenin çarpışması hedefin görüşünü ve isabetini geçici olarak düşürür.</TM_Reaction_EclipseHD.description>
+  <TM_Reaction_CrimsonShatterHD.label>kızıl parçalanma</TM_Reaction_CrimsonShatterHD.label>
+  <TM_Reaction_CrimsonShatterHD.description>Kan ve Buz tepkimesi sonrası hareketi kısıtlayan kristalleşmiş kan kıymıkları.</TM_Reaction_CrimsonShatterHD.description>
+  <TM_Reaction_WildfireHD.label>vahşi yangın</TM_Reaction_WildfireHD.label>
+  <TM_Reaction_WildfireHD.description>Doğa ve Ateş tepkimesi sonrası büyülü sporların kontrollü yanışı.</TM_Reaction_WildfireHD.description>
+</LanguageData>

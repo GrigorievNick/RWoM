@@ -220,6 +220,43 @@ namespace TorannMagic.ClassProgression
             return false;
         }
 
+        public static UnityEngine.Texture2D ResolveClaimIcon(ThingDef tomeDef, ThingOwner<Thing> heldReward)
+        {
+            Thing held = heldReward != null && heldReward.Count > 0 ? heldReward[0] : null;
+            ThingDef def = held?.def ?? tomeDef;
+            UnityEngine.Texture2D tex = def?.uiIcon;
+            if (!UnityData.IsInMainThread)
+                return tex;
+
+            if (tex != null && tex != BaseContent.BadTex)
+                return tex;
+
+            string texPath = def?.graphicData?.texPath;
+            if (!string.IsNullOrEmpty(texPath))
+            {
+                tex = ContentFinder<UnityEngine.Texture2D>.Get(texPath, false);
+                if (tex != null && tex != BaseContent.BadTex)
+                    return tex;
+            }
+
+            tex = ContentFinder<UnityEngine.Texture2D>.Get("Books/arcane", false);
+            if (tex != null && tex != BaseContent.BadTex)
+                return tex;
+
+            return Verse.TexButton.IconBook;
+        }
+
+        public static UnityEngine.Color ResolveClaimIconColor(ThingDef tomeDef, ThingOwner<Thing> heldReward)
+        {
+            Thing held = heldReward != null && heldReward.Count > 0 ? heldReward[0] : null;
+            ThingDef def = held?.def ?? tomeDef;
+            if (def != null && def.uiIconColor.a > 0.001f)
+                return def.uiIconColor;
+            if (def?.graphicData != null && def.graphicData.color.a > 0.001f)
+                return def.graphicData.color;
+            return UnityEngine.Color.white;
+        }
+
         public override IEnumerable<Gizmo> ExtraGizmos(ISelectable target)
         {
             if (!RewardPending || !(target is Pawn pawn) || !pawn.IsColonistPlayerControlled) yield break;
@@ -227,6 +264,8 @@ namespace TorannMagic.ClassProgression
             {
                 defaultLabel = "TM_ClassTomeClaim".Translate(),
                 defaultDesc = "TM_ClassTomeClaimDesc".Translate(),
+                icon = ResolveClaimIcon(rewardDef, reward),
+                defaultIconColor = ResolveClaimIconColor(rewardDef, reward),
                 action = () =>
                 {
                     var options = Find.Maps.Where(m => m.IsPlayerHome).Select(m =>

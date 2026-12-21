@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_ImplantStat_PurgeManaSicknessOnly>Очищує Мана-недугу ({0} тяжкості/день)</TM_ImplantStat_PurgeManaSicknessOnly>
+  <TM_ImplantStat_PurgeArcaneWeakness>Знімає Магічне виснаження (-{0} тяжкості/день понад природне відновлення)</TM_ImplantStat_PurgeArcaneWeakness>
+  <TM_SuperSoldierSpec_InspectActive>Спеціалізація зброї активна: {0}, ранг {1} ({2})</TM_SuperSoldierSpec_InspectActive>
+  <TM_SuperSoldierSpec_InspectNotRecognized>Спеціалізація зброї не діє: {0} не розпізнано як зброю для «{1}»</TM_SuperSoldierSpec_InspectNotRecognized>
+  <TM_SuperSoldierSpec_InspectNotRanged>Спеціалізація зброї не діє: «{0}» потребує стрілецької зброї</TM_SuperSoldierSpec_InspectNotRanged>
+  <TM_MessageRitualRoleMustBeOfficiant>{0} має обіймати роль: {1}.</TM_MessageRitualRoleMustBeOfficiant>
+  <TM_IdeoAbility_TargetMustBeAlly>Ціль має бути союзником.</TM_IdeoAbility_TargetMustBeAlly>
+  <TM_WitchfinderBrand_Mote>Відсічено!</TM_WitchfinderBrand_Mote>
+  <TM_WitchfinderBrand_TargetMustBeMage>Тавро відсічення можна накласти лише на заклинача.</TM_WitchfinderBrand_TargetMustBeMage>
+  <TM_WitchfinderBrand_CannotCast>Затавровано мисливцем на відьом — відсічено від потоків мани!</TM_WitchfinderBrand_CannotCast>
+  <TM_LightBar_TipHeader>Накопичене світло: {0} / {1}</TM_LightBar_TipHeader>
+  <TM_LightBar_TipPotency>Сила світлових заклять: x{0}</TM_LightBar_TipPotency>
+  <TM_LightBar_TipPotencyRule>Сила = 2 × світло / 100 (мінімум x0.50): 25 світла = x0.50, 50 = x1.00, 100 = x2.00.</TM_LightBar_TipPotencyRule>
+  <TM_LightBar_TipCostsHeader>Витрата світла за застосування:</TM_LightBar_TipCostsHeader>
+  <TM_LightBar_TipCharge>Заряджається на сонці та при яскравому світлі; слабше під дахом і вночі.</TM_LightBar_TipCharge>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AcademyWardWall.label>akademinin korunaklı duvarı</TM_AcademyWardWall.label>
+  <TM_AcademyWardWall.description>Duvar, akademi büyüleriyle yıkılmaya ve sökülmeye karşı korunmaktadır. İleriye giden yol mühürlü kapılardan geçer.</TM_AcademyWardWall.description>
+  <TM_AcademySeal.label>mühürlü akademi kapısı</TM_AcademySeal.label>
+  <TM_AcademySeal.description>Girmeden önce mührü çözmesi için bir yerleşimci görevlendirin. Yarıda kalan çalışma kaydedilir. Kapı ve korunaklı duvarlar yıkılamaz. Kapının arkasındaki düşmanlar ve ganimetler yeniden oluşmaz.</TM_AcademySeal.description>
+</LanguageData>

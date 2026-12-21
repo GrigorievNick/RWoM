@@ -57,7 +57,8 @@ internal static partial class SpellItemEffectTests
                 ability.PostAbilityAttempt();
                 Check.Equal(true, Math.Abs(.6f - mana.CurLevel) < .00001f, "no-op leaves real mana unchanged");
                 Check.Equal(1, magic.MagicUsed.Count, "exactly one native magic-use record");
-                Check.Equal(true, Math.Abs(.5f - pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness).Severity) < .00001f, "native mana-strain consequence occurs once");
+                Check.Equal(true, Math.Abs(30f - mana.DailyManaSpentDisplay) < .001f, "native mana-strain consequence occurs once");
+                Check.Equal(null, pawn.health.hediffSet.GetFirstHediffOfDef(TorannMagicDefOf.TM_ArcaneWeakness), "single 30-mana cast within 300/day budget incurs no Arcane Weakness");
             }
             finally { TorannMagic.ModOptions.Settings.Instance = previousSettings; TorannMagicDefOf.TM_ArcaneWeakness = previousWeakness; }
         }));

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Flesh_Casting>{0} hazırlanıyor.</TM_Flesh_Casting>
+  <TM_Flesh_HealthLevel>seviye {0}</TM_Flesh_HealthLevel>
+  <TM_Flesh_HealthRank>kademe {0}/{1}</TM_Flesh_HealthRank>
+  <TM_Flesh_HealthMobility>Hareket hızı: +%{0}</TM_Flesh_HealthMobility>
+  <TM_Flesh_HealthStrength>Yakın dövüş hasarı: +%{0}</TM_Flesh_HealthStrength>
+  <TM_Flesh_HealthIndustry>Genel çalışma hızı: +%{0} (üretim dahil)</TM_Flesh_HealthIndustry>
+  <TM_Flesh_HealthCapacity>Maksimum susuzluk: +{0} (toplam: {1})</TM_Flesh_HealthCapacity>
+  <TM_Flesh_Title>Et Gelişimi</TM_Flesh_Title>
+  <TM_Flesh_Open>Bu diriltilmiş ölümsüzün kalıcı et ilerlemesini açın.</TM_Flesh_Open>
+  <TM_Flesh_Stats>Seviye {0}   •   Tecrübe {1}/{2}   •   Yetenek puanları: {3}</TM_Flesh_Stats>
+  <TM_Flesh_Experience>Tecrübe</TM_Flesh_Experience>
+  <TM_Flesh_Thirst>Susuzluk: {0}/{1}</TM_Flesh_Thirst>
+  <TM_Flesh_Stop>Bu ölümsüzün Ziyafetini durdur</TM_Flesh_Stop>
+  <TM_Flesh_StopAll>Sahip olunan tüm Ziyafetleri durdur</TM_Flesh_StopAll>
+  <TM_Flesh_StopDesc>Sahibi Ziyafeti serbestçe durdurur; susuzluk ve bekleme süresi kalır.</TM_Flesh_StopDesc>
+  <TM_Flesh_Rage>Ziyafet öfkesi: ısırıklar %20 susuzluğa veya sahibinin durdurma emrine kadar sürer.</TM_Flesh_Rage>
+  <TM_Flesh_Gate>Ziyafet açma gereksinimleri — aşağıdaki tüm yetenekleri en üst düzeye çıkarın:</TM_Flesh_Gate>
+  <TM_Flesh_Upgrade>Yükselt (1 puan)</TM_Flesh_Upgrade>
+  <TM_Flesh_Use>Kullan</TM_Flesh_Use>
+  <TM_Flesh_Cooldown>{0} saniye içinde hazır</TM_Flesh_Cooldown>
+  <TM_Flesh_Ready>Hazır</TM_Flesh_Ready>
+  <TM_Flesh_Active>Aktif: {0} saniye</TM_Flesh_Active>
+  <TM_Flesh_Devour>Eti Yut</TM_Flesh_Devour>
+  <TM_Flesh_DevourDesc>Yakın dövüş menzilinde bir cesedi tüketin: TP kalan ete ve tazeliğe bağlıdır. Her 5 et susuzluğu 1 azaltır. Canlı organik hedefler: kademeye göre 4/6/8 hasar, TP yok. Bekleme süresi: 5 saniye. Canlı hedeflere yapılan başarılı ısırıklar ayrıca zehir direnciyle azaltılan %1 zehir birikimi ekler.</TM_Flesh_DevourDesc>
+  <TM_Flesh_Restore>Eti Onar</TM_Flesh_Restore>
+  <TM_Flesh_RestoreDesc>Yaraları, yara izlerini ve eksik doğal uzuvları tamamen iyileştirin. İmplantlar kalır. Bedel: mevcut seviyenin TÜM TP'si (sıfırın üzerinde olmalıdır). Seviyeler ve puanlar korunur. Kademeye göre bekleme süresi: 1000/900/800 saniye.</TM_Flesh_RestoreDesc>
+  <TM_Flesh_Empower>Eti Güçlendir</TM_Flesh_Empower>
+  <TM_Flesh_EmpowerDesc>Hazırlık: 2 saniye; yarıda kesilmenin bedeli yoktur. Hareket ve genel çalışma hızı: kademeye göre +%10/20/30. Bedel: +10 susuzluk. Süre ve bekleme süresi: 300 saniye. Süre bitiminde: doğal uzuvlara maksimum sağlığın %10'u kadar hasar verme olasılığı %10.</TM_Flesh_EmpowerDesc>
+  <TM_Flesh_Harden>Deriyi Sertleştir</TM_Flesh_Harden>
+  <TM_Flesh_HardenDesc>Hazırlık: 2 saniye; yarıda kesilmenin bedeli yoktur. Keskin ve künt zırh: kademeye göre +20/35/50 yüzde puanı. Bedel: +15 susuzluk. Süre ve bekleme süresi: 300 saniye. Süre bitiminde gövde maksimum sağlığının yarısına eşit hasar alır.</TM_Flesh_HardenDesc>
+  <TM_Flesh_Feast>Et Ziyafeti</TM_Flesh_Feast>
+  <TM_Flesh_FeastDesc>Hazırlık: 5 saniye; yarıda kesilmenin bedeli yoktur. Tek kademe. Diğer tüm yeteneklerin en üst düzeyde olmasını gerektirir. Susuzluğu %50'ye ayarlar; 60 saniye boyunca saniyede +1 susuzluk ekler. Başarılı yakın dövüş vuruşları: hayati organlar dahil organik bir uzvu tüketme olasılığı %20. Maksimum susuzluk öfkeyi tetikler; 0 susuzluk Ziyafeti sonlandırır. Bekleme süresi: 1000 saniye. Ziyafet sırasında her yakın dövüş saldırısı bir ısırıktır; başarılı ısırıkların sağ kalan organik bir yarayı enfekte etmek için ayrı bir %30 olasılığı vardır. Iskalamalar ve tamamen emilen vuruşlar bu etkileri tetiklemez. Canlı hedeflere yapılan başarılı ısırıklar ayrıca zehir direnciyle azaltılan %1 zehir birikimi ekler.</TM_Flesh_FeastDesc>
+  <TM_Flesh_Mobility>Çevik Et</TM_Flesh_Mobility>
+  <TM_Flesh_MobilityDesc>Her kademe +%2 hareket hızı ekler. 10 kademe: toplam +%20.</TM_Flesh_MobilityDesc>
+  <TM_Flesh_Strength>Kudretli Et</TM_Flesh_Strength>
+  <TM_Flesh_StrengthDesc>Her kademe +%3 yakın dövüş hasarı ekler. 10 kademe: toplam +%30.</TM_Flesh_StrengthDesc>
+  <TM_Flesh_Industry>Çalışkan Et</TM_Flesh_Industry>
+  <TM_Flesh_IndustryDesc>Her kademe, üretim bir kez dahil olmak üzere +%2 genel çalışma hızı ekler. 10 kademe: toplam +%20.</TM_Flesh_IndustryDesc>
+  <TM_Flesh_Capacity>Et Kapasitesi</TM_Flesh_Capacity>
+  <TM_Flesh_CapacityDesc>Her kademe maksimum susuzluğu 10 artırır. 8 kademe: 20 → 100. Doğal susuzluk: günde +10. %80'de: −%10 hareket/çalışma; maksimumda: −%20.</TM_Flesh_CapacityDesc>
+  <TM_FleshRejectUnavailable>Bu ölümsüz hayatta, ayakta, kontrolünüz altında olmalı ve zihinsel bir kriz içinde olmamalıdır.</TM_FleshRejectUnavailable>
+  <TM_FleshRejectUnlearned>Bu yetenek öğrenilmedi.</TM_FleshRejectUnlearned>
+  <TM_FleshRejectCooldown>Bu yetenek bekleme süresinde.</TM_FleshRejectCooldown>
+  <TM_FleshRejectActive>Bu etki zaten aktif.</TM_FleshRejectActive>
+  <TM_FleshRejectNoExperience>Onarım için mevcut seviyede tecrübe gerekir.</TM_FleshRejectNoExperience>
+  <TM_Flesh_ActiveKind>Aktif</TM_Flesh_ActiveKind>
+  <TM_Flesh_PassiveKind>Pasif</TM_Flesh_PassiveKind>
+  <TM_Flesh_NoPoints>Yeterli yetenek puanı yok</TM_Flesh_NoPoints>
+  <TM_Flesh_MaxRank>Maksimum kademe</TM_Flesh_MaxRank>
+  <TM_Flesh_ThirstLabel>Susuzluk</TM_Flesh_ThirstLabel>
+  <TM_Flesh_ThirstTip>Biriken açlık: günde +10. Et yemek Susuzluğu azaltır. %80'de: -%10 hareket/çalışma; maksimumda: -%20.</TM_Flesh_ThirstTip>
+  <TM_Flesh_DebugLevelUp>+1 seviye</TM_Flesh_DebugLevelUp>
+  <TM_Flesh_StatTotal>Birleşik et çarpanı: {0}</TM_Flesh_StatTotal>
+  <TM_Flesh_HealthRemaining>{0} sn kaldı</TM_Flesh_HealthRemaining>
+  <TM_Flesh_HealthRage>Kontrolsüz öfke</TM_Flesh_HealthRage>
+  <TM_Flesh_HealthEmpower>Hareket ve genel çalışma hızı: +%{0}.</TM_Flesh_HealthEmpower>
+  <TM_Flesh_HealthHarden>Keskin ve künt zırh: +{0} yüzde puanı.</TM_Flesh_HealthHarden>
+  <TM_Flesh_HealthFeast>Ziyafet aktif. Mevcut Susuzluk: {1}/{2}. Öfke, Susuzluk %20'ye düşene veya sahibi durdurana kadar devam eder.</TM_Flesh_HealthFeast>
+  <TM_Flesh_BiteRules>Ziyafet dışındaki ölümsüz yakın dövüş saldırılarının kritik ısırığa (+%50 hasar) dönüşme olasılığı %10'dur. Başarılı ısırıklar zehir direnciyle azaltılan %1 zehir birikimi ekler.</TM_Flesh_BiteRules>
+  <TM_Flesh_AutoDevour>Cesetleri otomatik yut</TM_Flesh_AutoDevour>
+  <TM_Flesh_AutoDevourDesc>%50 ve üzeri Susuzlukta yakındaki uygun cesetlerde Eti Yut yeteneğini otomatik kullanın. Hazır olduğunda yine de el ile emir verebilirsiniz.</TM_Flesh_AutoDevourDesc>
+  <TM_Flesh_AutoEquip>Silahları otomatik kuşan</TM_Flesh_AutoEquip>
+  <TM_Flesh_AutoEquipDesc>Silahsızken yakındaki uygun bir silahı otomatik olarak alıp kuşanın.</TM_Flesh_AutoEquipDesc>
+  <TM_Flesh_OwnerAutoDevour>Cesetleri otomatik yut (tümü)</TM_Flesh_OwnerAutoDevour>
+  <TM_Flesh_OwnerAutoDevourDesc>Bu ölü diriltici tarafından kontrol edilen tüm diriltilmiş ölümsüzler için ana anahtar. Kapatıldığında sahip olunan ölümsüzler cesetleri otomatik yemeyi bırakır ve devam eden otomatik beslenme yarıda kesilir.</TM_Flesh_OwnerAutoDevourDesc>
+  <TM_Flesh_ProtectValuable>Değerli cesetleri koru</TM_Flesh_ProtectValuable>
+  <TM_Flesh_ProtectValuableDesc>Otomatik Eti Yut yeteneğinin yüksek değerli veya ganimet cesetlerini (Thrumbo, fil, nadir post veya özel kasaplık verimi olanlar gibi), koloni depolarında/dondurucularında saklanan taze hayvan cesetlerini ve taşınmak veya soyulmak üzere işaretlenmiş cesetleri tüketmesini önler. El ile verilen Eti Yut emirleri çalışmaya devam eder.</TM_Flesh_ProtectValuableDesc>
+  <TM_Flesh_StopAllDesc>Sahip olunan tüm ölümsüzlerde aktif Et Ziyafetini hemen sonlandırın ve devam eden otomatik ceset beslenmesini yarıda kesin. Otomatik ceset yemeyi kapalı tutmak için "Cesetleri otomatik yut (tümü)" seçeneğini kullanın.</TM_Flesh_StopAllDesc>
+  <TM_Flesh_NoActiveFeast>Sahip olunan hiçbir ölümsüz şu anda Et Ziyafetinde değil veya otomatik olarak bir ceset yutmuyor.</TM_Flesh_NoActiveFeast>
+  <TM_Flesh_SummaryCounts>Kontrol edilen ölümsüz: {0} ({1} insansı, {2} hayvan; {3} besleniyor veya Ziyafette)</TM_Flesh_SummaryCounts>
+  <TM_Flesh_SummaryFree>Ölümsüz mana bakımı: devre dışı veya ücretsiz.</TM_Flesh_SummaryFree>
+  <TM_Flesh_SummaryCapacity>Mana bakımı: {0} (net yenilenme: +{1}) — yaklaşık ~{2} insansı ölümsüz daha sürdürülebilir (toplam ~{3} veya ~{4} hayvan savaş gücü).</TM_Flesh_SummaryCapacity>
+  <TM_Flesh_SummaryOverload>Mana bakımı: {0} (net yenilenme: {1}) — sürdürülebilir yenilenmenin yaklaşık ~{2} insansı ölümsüz üzerinde (mana tükeniyor).</TM_Flesh_SummaryOverload>
+</LanguageData>

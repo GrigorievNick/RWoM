@@ -13,6 +13,8 @@ namespace TorannMagic
     {
         public override Verse.AI.Job UseAbility(AbilityContext context, LocalTargetInfo target)
         {
+            if (Odyssey.ManualTravelSafety.IsScorn(this))
+                return Verb_Scorn.Order(this, context, target);
             if (Odyssey.ManualTravelSafety.IsTravel(this))
                 return Odyssey.ManualTravelSafety.UseAbility(this, context, target);
             if (context == AbilityContext.Player && Verb != null)
@@ -245,6 +247,14 @@ namespace TorannMagic
                 Pawn mightBody = ClassProgression.SpiritRebirthState.TryGet(this.Pawn, out var mightSpirit) && mightSpirit.HasValidHost(this.Pawn)
                     ? mightSpirit.Host
                     : this.Pawn;
+                TMCastHistory.Record(
+                    this.Pawn,
+                    this.mightDef,
+                    castTarget,
+                    castResId,
+                    castResCost,
+                    TMCastHistory.IsAbilityAutocastExecution(this),
+                    mightBody);
                 if (mightBody != null && mightBody.Spawned && mightBody.Map != null)
                 {
                     Visuals.TM_GpuSkillVfxDirector.NotifyAbilityActivated(mightBody, this.mightDef, castTarget);
@@ -432,6 +442,12 @@ namespace TorannMagic
                         mightAbilityDef.label,
                         num2.ToString()
                         );
+                        int phaseVer = mightUser.MightData?.GetSkill_Versatility(mightAbilityDef)?.level ?? 0;
+                        float strikeRadius = Verb_PhaseStrike.GetDisplayStrikeAoERadius(phaseVer);
+                        string radLine = LanguageDatabase.activeLanguage != null && "TM_PhaseStrike_StrikeRadius".CanTranslate()
+                            ? "TM_PhaseStrike_StrikeRadius".Translate(strikeRadius.ToString("0.#")).Resolve()
+                            : $"Strike AoE radius: {strikeRadius:0.#}";
+                        text2 += "\n" + radLine;
                     }
                     if (mightAbilityDef == TorannMagicDefOf.TM_BladeSpin)
                     {

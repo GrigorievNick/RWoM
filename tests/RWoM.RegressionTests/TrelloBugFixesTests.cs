@@ -18,6 +18,7 @@ internal static class TrelloBugFixesTests
         yield return new("TrelloBugFixes.UndeadAutoEquipDefaultOffAndPersists", UndeadAutoEquipDefaultOffAndPersists);
         yield return new("TrelloBugFixes.RaiseUndeadPreservesProstheticsWithoutNullRemove", RaiseUndeadPreservesProstheticsWithoutNullRemove);
         yield return new("TrelloBugFixes.ModFactionTechLevelOverridesAndReset", ModFactionTechLevelOverridesAndReset);
+        yield return new("TrelloBugFixes.LowTechFactionLoadoutClassTraderSeersAndWorldTechLevelAutoAdapt", LowTechFactionLoadoutClassTraderSeersAndWorldTechLevelAutoAdapt);
         yield return new("TrelloBugFixes.SuperSoldierRifleMasterGrantsSuppressingFireAndMk203GLForChargeRifle", SuperSoldierRifleMasterGrantsSuppressingFireAndMk203GLForChargeRifle);
     }
 
@@ -285,6 +286,273 @@ internal static class TrelloBugFixesTests
         {
             ClassProgressionFeature.Enabled = priorBeta;
             foreach (var kv in oldDefs) kv.Key.abilityClass = kv.Value;
+        }
+    }
+
+    private static void LowTechFactionLoadoutClassTraderSeersAndWorldTechLevelAutoAdapt(RuntimeFixture f)
+    {
+        var priorSettings = Settings.Instance;
+        var addedThings = new List<ThingDef>();
+        var addedLoot = new List<ThingSetMakerDef>();
+        var addedTraders = new List<TraderKindDef>();
+        var addedKinds = new List<PawnKindDef>();
+        var addedFactions = new List<FactionDef>();
+
+        ThingDef EnsureThing(string name, TechLevel tl, bool ranged = false)
+        {
+            var existing = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+            if (existing != null) return existing;
+            var td = (ThingDef)RuntimeHelpers.GetUninitializedObject(typeof(ThingDef));
+            td.defName = name;
+            td.label = name;
+            td.techLevel = tl;
+            td.comps = new List<CompProperties>();
+            if (ranged)
+            {
+                td.weaponTags = new List<string> { "NeolithicRangedHeavy" };
+            }
+            DefDatabase<ThingDef>.Add(td);
+            addedThings.Add(td);
+            return td;
+        }
+
+        ThingSetMakerDef EnsureLoot(string name)
+        {
+            var existing = DefDatabase<ThingSetMakerDef>.GetNamedSilentFail(name);
+            if (existing != null) return existing;
+            var ld = new ThingSetMakerDef { defName = name, label = name };
+            DefDatabase<ThingSetMakerDef>.Add(ld);
+            addedLoot.Add(ld);
+            return ld;
+        }
+
+        try
+        {
+            var flakVest = EnsureThing("Apparel_FlakVest", TechLevel.Industrial);
+            var duster = EnsureThing("Apparel_Duster", TechLevel.Medieval);
+            var simpleHelm = EnsureThing("Apparel_SimpleHelmet", TechLevel.Industrial);
+            var plateArmor = EnsureThing("Apparel_PlateArmor", TechLevel.Medieval);
+            var ancientMail = EnsureThing("AncientMail", TechLevel.Medieval);
+            var jacket = EnsureThing("Apparel_Jacket", TechLevel.Medieval);
+            var cape = EnsureThing("Apparel_Cape", TechLevel.Medieval);
+            var hood = EnsureThing("Apparel_HatHood", TechLevel.Medieval);
+            var tribal = EnsureThing("Apparel_TribalA", TechLevel.Neolithic);
+            var warMask = EnsureThing("Apparel_WarMask", TechLevel.Neolithic);
+            var warVeil = EnsureThing("Apparel_WarVeil", TechLevel.Neolithic);
+            var survivalMeal = EnsureThing("MealSurvivalPack", TechLevel.Industrial);
+            var pemmican = EnsureThing("Pemmican", TechLevel.Neolithic);
+            var medInd = EnsureThing("MedicineIndustrial", TechLevel.Industrial);
+            var medHerb = EnsureThing("MedicineHerbal", TechLevel.Neolithic);
+            var neutro = EnsureThing("Neutroamine", TechLevel.Industrial);
+            var jade = EnsureThing("Jade", TechLevel.Neolithic);
+            var sniperGun = EnsureThing("Gun_SniperRifle", TechLevel.Industrial, ranged: true);
+            var greatBow = EnsureThing("Bow_Great", TechLevel.Neolithic, ranged: true);
+
+            var outlanderLoot = EnsureLoot("OutlanderRaidLootMaker");
+            var tribeLoot = EnsureLoot("TribeRaidLootMaker");
+
+            var guildCaravan = DefDatabase<TraderKindDef>.GetNamedSilentFail("TM_AssassinGuild_Caravan");
+            if (guildCaravan == null)
+            {
+                guildCaravan = new TraderKindDef
+                {
+                    defName = "TM_AssassinGuild_Caravan",
+                    stockGenerators = new List<StockGenerator>()
+                };
+                DefDatabase<TraderKindDef>.Add(guildCaravan);
+                addedTraders.Add(guildCaravan);
+            }
+            else
+            {
+                guildCaravan.stockGenerators = new List<StockGenerator>();
+            }
+
+            FieldInfo sgThingField = typeof(StockGenerator_SingleDef).GetField("thingDef", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!;
+            StockGenerator_SingleDef MakeStock(ThingDef td, int min, int max)
+            {
+                var sg = new StockGenerator_SingleDef { countRange = new IntRange(min, max) };
+                sgThingField.SetValue(sg, td);
+                return sg;
+            }
+
+            var sgMeal = MakeStock(survivalMeal, 8, 16);
+            var sgMed = MakeStock(medInd, 4, 10);
+            var sgNeutro = MakeStock(neutro, 10, 25);
+            var sgSniper = MakeStock(sniperGun, 0, 1);
+            var sgDuster = MakeStock(duster, 1, 2);
+            guildCaravan.stockGenerators.AddRange(new StockGenerator[] { sgMeal, sgMed, sgNeutro, sgSniper, sgDuster });
+
+            FactionDef MakeOrResetFaction(string defName, TechLevel tl)
+            {
+                var fd = DefDatabase<FactionDef>.GetNamedSilentFail(defName);
+                if (fd == null)
+                {
+                    fd = new FactionDef { defName = defName, label = defName };
+                    DefDatabase<FactionDef>.Add(fd);
+                    addedFactions.Add(fd);
+                }
+                fd.techLevel = tl;
+                fd.hidden = false;
+                fd.raidLootMaker = outlanderLoot;
+                return fd;
+            }
+
+            var guild = MakeOrResetFaction("TM_AssassinGuild", TechLevel.Industrial);
+            guild.caravanTraderKinds = new List<TraderKindDef> { guildCaravan };
+            var order = MakeOrResetFaction("TM_WarriorOrder", TechLevel.Industrial);
+            var hunters = MakeOrResetFaction("TM_MageHunters", TechLevel.Industrial);
+            var seers = MakeOrResetFaction("Seers", TechLevel.Neolithic);
+
+            PawnKindDef MakeOrResetKind(string defName, FactionDef fac, string[] weapons, ThingDef[] reqApparel, string? roleId = null)
+            {
+                var kd = DefDatabase<PawnKindDef>.GetNamedSilentFail(defName);
+                if (kd == null)
+                {
+                    kd = new PawnKindDef { defName = defName, label = defName };
+                    DefDatabase<PawnKindDef>.Add(kd);
+                    addedKinds.Add(kd);
+                }
+                kd.defaultFactionDef = fac;
+                kd.weaponTags = new List<string>(weapons);
+                kd.apparelTags = new List<string> { "IndustrialBasic" };
+                kd.apparelRequired = new List<ThingDef>(reqApparel);
+                kd.modExtensions = roleId != null
+                    ? new List<DefModExtension> { new TorannMagic.Factions.FactionClassRole { profileId = roleId } }
+                    : new List<DefModExtension>();
+                return kd;
+            }
+
+            var stalker = MakeOrResetKind("TM_GuildStalker", guild, new[] { "SniperRifle" }, new[] { duster }, "rwom.sniper");
+            var recruit = MakeOrResetKind("TM_OrderRecruit", order, new[] { "MedievalMeleeDecent" }, new[] { flakVest }, "rwom.gladiator");
+            var champion = MakeOrResetKind("TM_OrderChampion", order, new[] { "MedievalMeleeAdvanced" }, new[] { ancientMail, simpleHelm }, "rwom.commander");
+            var suppressor = MakeOrResetKind("TM_MageHunterSuppressor", hunters, new[] { "IndustrialGunAdvanced" }, new[] { flakVest });
+            var vanguard = MakeOrResetKind("TM_MageHunterVanguard", hunters, new[] { "MedievalMeleeDecent" }, new[] { plateArmor, simpleHelm });
+            var tracker = MakeOrResetKind("TM_MageHunterTracker", hunters, new[] { "MedievalMeleeDecent" }, new[] { duster });
+
+            var mercSlasher = MakeOrResetKind("Mercenary_Slasher", null!, new[] { "MedievalMeleeDecent" }, Array.Empty<ThingDef>());
+            var seerBowman = MakeOrResetKind("SeerBowman", seers, new[] { "SeerBowman" }, Array.Empty<ThingDef>());
+            seerBowman.apparelTags = new List<string> { "Neolithic", "Outlander", "Military", "BeltDefensePop" };
+            seerBowman.techHediffsTags = new List<string> { "Advanced" };
+            seerBowman.techHediffsChance = 0.25f;
+            seerBowman.inventoryOptions = new PawnInventoryOption { thingDef = medInd, countRange = new IntRange(1, 2) };
+            seers.pawnGroupMakers = new List<PawnGroupMaker>
+            {
+                new PawnGroupMaker
+                {
+                    options = new List<PawnGenOption>
+                    {
+                        new PawnGenOption { kind = mercSlasher, selectionWeight = 7f },
+                        new PawnGenOption { kind = seerBowman, selectionWeight = 10f }
+                    }
+                }
+            };
+
+            var resetCache = typeof(ModFactionTechSettings).GetMethod("ResetOriginalCacheForTests", BindingFlags.NonPublic | BindingFlags.Static)!;
+            resetCache.Invoke(null, null);
+            Settings.Instance = new Settings();
+            ModFactionTechSettings.ApplyAll();
+
+            // 1. Default Archotech/normal game: Industrial factions stay Industrial, Seers keeps classic group & bionics
+            Check.Equal(TechLevel.Industrial, guild.techLevel, "Default Assassin Guild is Industrial");
+            Check.Equal("rwom.sniper", stalker.GetModExtension<TorannMagic.Factions.FactionClassRole>().profileId, "Default Guild Stalker is Sniper");
+            Check.Equal(2, seers.pawnGroupMakers[0].options.Count, "Seers keeps Mercenary_Slasher in normal full-tech world");
+
+            // 2. Simulate World Tech Level slider lowered to Medieval (zero manual override needed!)
+            var simField = typeof(TorannMagic.Factions.FactionLowTechLoadoutAdapter)
+                .GetField("SimulatedWorldTechLevelForTests", BindingFlags.Static | BindingFlags.NonPublic)!;
+            simField.SetValue(null, (TechLevel?)TechLevel.Medieval);
+            TorannMagic.Factions.FactionLowTechLoadoutAdapter.RefreshIfWorldTechCapChanged(force: true);
+
+            Check.Equal(TechLevel.Medieval, guild.techLevel, "World Tech Level=Medieval auto-adapts Assassin Guild to Medieval");
+            Check.Equal(TechLevel.Medieval, order.techLevel, "World Tech Level=Medieval auto-adapts Warrior Order to Medieval");
+            Check.Equal(TechLevel.Medieval, hunters.techLevel, "World Tech Level=Medieval auto-adapts Mage Hunters to Medieval");
+            Check.Equal(tribeLoot, guild.raidLootMaker, "Low-tech faction swaps OutlanderRaidLootMaker -> TribeRaidLootMaker");
+
+            // Guild Stalker becomes Ranger with bows/crossbows & cloak+hood!
+            Check.Equal("rwom.ranger", stalker.GetModExtension<TorannMagic.Factions.FactionClassRole>().profileId, "Medieval Guild Stalker switches class role to Ranger");
+            var traitResolver = typeof(TorannMagic.Factions.FactionClassAssignment).GetMethod("TraitName", BindingFlags.Static | BindingFlags.NonPublic)!;
+            Check.Equal("Ranger", (string?)traitResolver.Invoke(null, ["rwom.ranger"]), "FactionClassAssignment maps rwom.ranger -> Ranger trait");
+            Check.Equal(false, stalker.weaponTags.Contains("SniperRifle"), "SniperRifle tag removed at Medieval");
+            Check.Equal(true, stalker.weaponTags.Contains("MedievalRanged") && stalker.weaponTags.Contains("NeolithicRangedHeavy"), "Medieval Stalker uses crossbows/greatbows");
+            Check.Equal(true, stalker.apparelRequired.Contains(cape) && stalker.apparelRequired.Contains(hood), "Medieval Stalker wears Cape + Hood");
+
+            // Warrior Order & Mage Hunters swap FlakVest / SimpleHelmet / IndustrialGunAdvanced
+            Check.Equal(true, recruit.apparelRequired.Contains(jacket) && !recruit.apparelRequired.Contains(flakVest), "Medieval Order Recruit swaps FlakVest -> Jacket");
+            Check.Equal(false, champion.apparelRequired.Contains(simpleHelm), "Medieval Order Champion removes Industrial SimpleHelmet");
+            Check.Equal(true, suppressor.apparelRequired.Contains(plateArmor) && !suppressor.weaponTags.Contains("IndustrialGunAdvanced"),
+                "Medieval Mage Hunter Suppressor swaps FlakVest & IndustrialGunAdvanced -> PlateArmor & bows/crossbows");
+            Check.Equal(false, vanguard.apparelRequired.Contains(simpleHelm), "Medieval Vanguard removes Industrial SimpleHelmet");
+            Check.Equal(true, tracker.apparelRequired.Contains(cape), "Medieval Tracker swaps Duster -> Cape");
+
+            // Traders swap survival meals, industrial medicine, neutroamine, sniper rifle & duster
+            Check.Equal(pemmican, (ThingDef?)sgThingField.GetValue(sgMeal), "Trader swaps MealSurvivalPack -> Pemmican");
+            Check.Equal(medHerb, (ThingDef?)sgThingField.GetValue(sgMed), "Trader swaps MedicineIndustrial -> MedicineHerbal");
+            Check.Equal(jade, (ThingDef?)sgThingField.GetValue(sgNeutro), "Trader swaps Neutroamine -> Jade");
+            Check.Equal(greatBow, (ThingDef?)sgThingField.GetValue(sgSniper), "Trader swaps Gun_SniperRifle -> Bow_Great");
+            Check.Equal(cape, (ThingDef?)sgThingField.GetValue(sgDuster), "Trader swaps Apparel_Duster -> Apparel_Cape");
+
+            // Seers scrubbed of Mercenary_Slasher, BeltDefensePop, Advanced bionics & MedicineIndustrial in low-tech world
+            Check.Equal(1, seers.pawnGroupMakers[0].options.Count, "Low-tech world removes Mercenary_Slasher from Seers groups");
+            Check.Equal(false, seerBowman.apparelTags.Contains("BeltDefensePop"), "Low-tech Seer removes BeltDefensePop");
+            Check.Equal(0f, seerBowman.techHediffsChance, "Low-tech Seer disables Advanced bionics");
+            Check.Equal(medHerb, seerBowman.inventoryOptions.thingDef, "Low-tech Seer swaps MedicineIndustrial -> MedicineHerbal");
+
+            // MageHunterSuppression.EquipmentResistance recognizes Medieval/Neolithic replacement armors
+            var supType = typeof(TorannMagic.Factions.ReclaimedFactions).Assembly.GetType("TorannMagic.Factions.MageHunterSuppression", true)!;
+            var eqRes = supType.GetMethod("EquipmentResistance", BindingFlags.Static | BindingFlags.NonPublic)!;
+            var hunterFactionInst = new Faction { def = hunters };
+            var supPawn = (Pawn)RuntimeHelpers.GetUninitializedObject(typeof(Pawn));
+            typeof(Thing).GetField("factionInt", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(supPawn, hunterFactionInst);
+            supPawn.kindDef = suppressor;
+            supPawn.apparel = new Pawn_ApparelTracker(supPawn);
+            var wornPlate = (Apparel)RuntimeHelpers.GetUninitializedObject(typeof(Apparel));
+            wornPlate.def = plateArmor;
+            wornPlate.stackCount = 1;
+            var owner = supPawn.apparel.GetDirectlyHeldThings();
+            var innerList = (System.Collections.IList)owner.GetType()
+                .GetField("innerList", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(owner)!;
+            innerList.Add(wornPlate);
+            Check.Equal(true, Math.Abs((float)eqRes.Invoke(null, [supPawn])! - 0.25f) < 0.001f,
+                "Medieval Mage Hunter Suppressor keeps 25% magic resistance with PlateArmor");
+
+            // 3. Neolithic step-down replaces Medieval armor/weapons with Tribalwear & Neolithic melee/bows
+            simField.SetValue(null, (TechLevel?)TechLevel.Neolithic);
+            TorannMagic.Factions.FactionLowTechLoadoutAdapter.RefreshIfWorldTechCapChanged(force: true);
+            Check.Equal(TechLevel.Neolithic, hunters.techLevel, "World Tech Level=Neolithic steps Mage Hunters down to Neolithic");
+            Check.Equal(true, recruit.apparelRequired.Contains(tribal) && recruit.weaponTags.Contains("NeolithicMeleeDecent"),
+                "Neolithic Order Recruit uses Tribalwear and Neolithic melee");
+            Check.Equal(true, vanguard.apparelRequired.Contains(tribal) && vanguard.apparelRequired.Contains(warMask),
+                "Neolithic Vanguard uses Tribalwear and WarMask");
+
+            // 4. Returning World Tech Level to Archotech (or disabling AutoAdapt) restores 100% of original Industrial defs!
+            simField.SetValue(null, (TechLevel?)TechLevel.Archotech);
+            TorannMagic.Factions.FactionLowTechLoadoutAdapter.RefreshIfWorldTechCapChanged(force: true);
+            Check.Equal(TechLevel.Industrial, guild.techLevel, "Returning world to Archotech restores Industrial tech level");
+            Check.Equal("rwom.sniper", stalker.GetModExtension<TorannMagic.Factions.FactionClassRole>().profileId, "Restores Sniper class role");
+            Check.Equal(true, stalker.weaponTags.Contains("SniperRifle") && stalker.apparelRequired.Contains(duster), "Restores SniperRifle & Duster");
+            Check.Equal(true, recruit.apparelRequired.Contains(flakVest), "Restores Order Recruit FlakVest");
+            Check.Equal(true, suppressor.apparelRequired.Contains(flakVest) && suppressor.weaponTags.Contains("IndustrialGunAdvanced"), "Restores Suppressor FlakVest & gun");
+            Check.Equal(sniperGun, (ThingDef?)sgThingField.GetValue(sgSniper), "Restores Trader Gun_SniperRifle");
+            Check.Equal(outlanderLoot, guild.raidLootMaker, "Restores OutlanderRaidLootMaker");
+            Check.Equal(2, seers.pawnGroupMakers[0].options.Count, "Restores Seers Mercenary_Slasher");
+            Check.Equal(0.25f, seerBowman.techHediffsChance, "Restores Seers bionics chance");
+
+            // 5. 8-language localization parity check for new TM_ModFactions.xml keys
+            string[] langs = { "English", "Russian", "Ukrainian", "ChineseSimplified", "Japanese", "Spanish", "Portuguese", "PortugueseBrazilian" };
+            string[] requiredKeys = { "TM_ModFactionTechAutoBadge", "TM_ModFactionTechAutoWorld", "TM_ModFactionTechAutoWorldDesc", "TM_ModFactionTechAllNeolithic" };
+            foreach (string lang in langs)
+            {
+                string xmlPath = Path.Combine(f.Repository, "Languages", lang, "Keyed", "TM_ModFactions.xml");
+                Check.Equal(true, File.Exists(xmlPath), $"Missing {xmlPath}");
+                string xml = File.ReadAllText(xmlPath);
+                foreach (string key in requiredKeys)
+                    Check.Equal(true, xml.Contains($"<{key}>"), $"{lang} TM_ModFactions.xml contains {key}");
+            }
+        }
+        finally
+        {
+            typeof(ModFactionTechSettings).GetMethod("ResetOriginalCacheForTests", BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, null);
+            Settings.Instance = priorSettings;
         }
     }
 }

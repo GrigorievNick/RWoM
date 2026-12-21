@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_MaharalRepair.label>parçayı onar</TM_Golem_MaharalRepair.label>
+
+  <TM_Golem_MaharalMaxEnergy.label>enerji deposu</TM_Golem_MaharalMaxEnergy.label>
+  <TM_Golem_MaharalMaxEnergy.description>Maksimum enerjiyi seviye başına 100 artırır. Başlangıç maksimum enerjisi 800'dür.</TM_Golem_MaharalMaxEnergy.description>
+
+  <TM_Golem_MaharalEnergyEfficiency.label>enerji verimliliği</TM_Golem_MaharalEnergyEfficiency.label>
+  <TM_Golem_MaharalEnergyEfficiency.description>Enerji verimliliğini seviye başına %10 artırır. Başlangıç enerji verimliliği %50'dir.</TM_Golem_MaharalEnergyEfficiency.description>
+
+  <TM_Golem_MaharalEnergyRate.label>enerji yenilenmesi</TM_Golem_MaharalEnergyRate.label>
+  <TM_Golem_MaharalEnergyRate.description>Enerji dolum hızını seviye başına %20 artırır. Başlangıç yenilenme hızı saatte 30 enerjidir.</TM_Golem_MaharalEnergyRate.description>
+
+  <TM_Golem_MaharalArmor.label>zırh</TM_Golem_MaharalArmor.label>
+  <TM_Golem_MaharalArmor.description>Genel korumayı artırır:
+Ezici: +[9,16,21]%
+Kesici: +[13,22,29]%
+Isı: +[8,14,18]%</TM_Golem_MaharalArmor.description>
+
+  <TM_Golem_MaharalPower.label>Güç</TM_Golem_MaharalPower.label>
+  <TM_Golem_MaharalPower.description>Golemin hareketsiz durumdayken fazla enerji üretmesini sağlar.</TM_Golem_MaharalPower.description>
+
+  <TM_Golem_MaharalHeat.label>Isı</TM_Golem_MaharalHeat.label>
+  <TM_Golem_MaharalHeat.description>Golemin hareketsiz durumdayken ısı üretmesini sağlar.</TM_Golem_MaharalHeat.description>
+
+  <TM_Golem_MaharalLifeStage.label>iskelet katmanı</TM_Golem_MaharalLifeStage.label>
+  <TM_Golem_MaharalLifeStage.description>İstatistikleri artırır:
+Hareket: +[20%/30%/40%]
+Sağlık: +[20%/40%/50%]</TM_Golem_MaharalLifeStage.description>
+</LanguageData>

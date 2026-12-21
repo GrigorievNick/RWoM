@@ -57,6 +57,9 @@ namespace TorannMagic
                 DrawClassColumn(columns[0]);
                 const float toolbarH = 34f;
                 DrawSpellToolbar(new Rect(columns[1].x, columns[1].y, columns[1].width, toolbarH));
+                // Switching pawns inside DrawClassColumn / DrawSpellToolbar calls BindPawn(),
+                // which clears cached stats/filters until rebuilt.
+                if (!filtersBuilt) EnsureFilters();
                 Rect centerViewport = new Rect(columns[1].x, columns[1].y + toolbarH + 6f, columns[1].width, Mathf.Max(80f, columns[1].height - toolbarH - 6f));
                 Rect center = new Rect(0f, 0f, centerViewport.width - 20f,
                     Mathf.Max(centerViewport.height, MeasureViewHeightCached(centerViewport.width - 20f)));
@@ -64,9 +67,16 @@ namespace TorannMagic
                 try
                 {
                     float y = 0f;
-                    if (HasMagicPage) y = DrawMagicSection(center, y);
-                    if (might != null && might.IsMightUser) y = DrawMightSection(center, y);
-                    DrawSleepingSection(center, y);
+                    if (showCastHistoryTab)
+                    {
+                        DrawCastHistorySection(center, y);
+                    }
+                    else
+                    {
+                        if (HasMagicPage) y = DrawMagicSection(center, y);
+                        if (might != null && might.IsMightUser) y = DrawMightSection(center, y);
+                        DrawSleepingSection(center, y);
+                    }
                 }
                 finally { Widgets.EndScrollView(); }
                 DrawDetailsColumn(columns[2]);
@@ -91,12 +101,11 @@ namespace TorannMagic
             float descriptionHeight = Text.CalcHeight(description, width) + 16f;
             float modeHeight = Text.CalcHeight(mode, width) + 16f;
             int owners = (HasMagicPage ? 1 : 0) + (might != null && might.IsMightUser ? 1 : 0);
-            // Community idea #46: the pawn's full-height portrait sits at the very
-            // top of the class column, between the window title and the name card.
-            float portraitHeight = Mathf.Clamp(width * 1.35f, 130f, 280f);
+            float portraitHeight = Mathf.Clamp(width * 1.05f, 120f, 196f);
+            float controlsHeight = InitiationControlsHeight();
             Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height,
                 34f + portraitHeight + 12f + titleHeight + descriptionHeight + modeHeight
-                + owners * ClassProgressHeight + InitiationControlsHeight()));
+                + owners * ClassProgressHeight + controlsHeight));
             Widgets.BeginScrollView(rect, ref classScroll, view);
             try
             {
@@ -112,11 +121,12 @@ namespace TorannMagic
                 y += titleHeight;
                 if (HasMagicPage) y = DrawClassProgress(view, y, true);
                 if (might != null && might.IsMightUser) y = DrawClassProgress(view, y, false);
+                DrawInitiationControls(width, y);
+                y += controlsHeight;
                 Text.Font = GameFont.Tiny;
                 Label(new Rect(0f, y, width, descriptionHeight), description, TextAnchor.UpperLeft, TextGray);
                 y += descriptionHeight;
                 Label(new Rect(0f, y, width, modeHeight), mode, TextAnchor.UpperLeft, TextGray);
-                DrawInitiationControls(width, y + modeHeight);
             }
             finally { Widgets.EndScrollView(); }
         }
@@ -236,15 +246,14 @@ namespace TorannMagic
             }
 
             float width = rect.width - 20f;
-            string text = LearningDetails();
-            Text.Font = GameFont.Small;
-            float textHeight = Text.CalcHeight(text, width) + 20f;
             var bars = GetResourceBars();
             float resourcesHeight = ResourcesPanelHeight(bars.Count);
             float theaterHeight = rehearsalTheater.Ability != null ? 218f : 0f;
             float aspectHeight = Visuals.ElementalVisualAspects.HasSelectorFor(pawn) ? 62f : 0f;
+            float detailsStartY = resourcesHeight + aspectHeight + theaterHeight;
+            float totalHeight = DrawOrMeasureDetailsPanel(width, detailsStartY, draw: false);
 
-            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, resourcesHeight + theaterHeight + aspectHeight + textHeight + 16f));
+            Rect view = new Rect(0f, 0f, width, Mathf.Max(rect.height, totalHeight + 8f));
             Widgets.BeginScrollView(rect, ref detailsScroll, view);
             try
             {
@@ -266,8 +275,7 @@ namespace TorannMagic
                     y += 218f;
                 }
 
-                Text.Font = GameFont.Small;
-                Label(new Rect(0f, y, width, textHeight), text, TextAnchor.UpperLeft, TextGray);
+                DrawOrMeasureDetailsPanel(width, y, draw: true);
             }
             finally { Widgets.EndScrollView(); }
         }

@@ -6,4 +6,9 @@
   <TM_ChaosAscensionInfo>洞察の宝玉を捧げて昇華します。次回の抽選時に呪文を1つアンカー（固定保持）できるようになり、投資したポイントは返還されます。</TM_ChaosAscensionInfo>
   <TM_ChaosAscensionAction>昇華: カオスアンカー</TM_ChaosAscensionAction>
   <TM_ChaosAscensionNeedsOffering>洞察の宝玉が必要です</TM_ChaosAscensionNeedsOffering>
+  <TM_ChaosRoadmap>カオスメイジの成長報酬: 基礎 — 抽選呪文の基本枠2つ（プロテアンIIIで最大5） · 熟練 — 基本枠3つ（+1枠、最大6） · 達人 — 基本枠4つ（+2枠、最大7） · 昇華で「カオスアンカー」解放（次回の再抽選でも呪文を1つ保持し、投資ポイントを返還）。</TM_ChaosRoadmap>
+  <TM_ChaosStageBonus_Foundation>「カオスの伝統」で基本2つのランダム呪文を習得（プロテアンIIIで最大5つ）。</TM_ChaosStageBonus_Foundation>
+  <TM_ChaosStageBonus_Adept>借用呪文枠+1: 「カオスの伝統」の基本抽選枠が3つに増加（最大6つ）。</TM_ChaosStageBonus_Adept>
+  <TM_ChaosStageBonus_Master>借用呪文枠+2: 「カオスの伝統」の基本抽選枠が4つに増加（最大7つ）。</TM_ChaosStageBonus_Master>
+  <TM_ChaosStageBonus_Ascended>魔導書で「カオスアンカー」を解放: 呪文1つを次回の抽選まで固定保持し、投資したポイントを返還します。</TM_ChaosStageBonus_Ascended>
 </LanguageData>

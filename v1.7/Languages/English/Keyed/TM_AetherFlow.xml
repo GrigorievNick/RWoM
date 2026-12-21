@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <TM_EnableAetherFlow>Enable Mana Currents, Aether Engineering &amp; Crystals update (Aether Flow)</TM_EnableAetherFlow>
   <TM_EnableAetherFlowDesc>Master switch for the Mana Currents &amp; Aether Engineering update. Turning this off completely disables planetary leylines, local 1:1 mana &amp; miasma currents, sculpture mana emission, aether walls, pumps, conduits, reservoirs, crystallizers, the Mana Crucible, mortar shells, and hides their research and build/crafting menus.</TM_EnableAetherFlowDesc>
@@ -39,6 +39,7 @@ Displays planetary Leyline rivers, Confluence nodes, and moving Mana Surge, Drai
   <TM_AetherCursor_Impurity>Impurity: {0} ({1}%)</TM_AetherCursor_Impurity>
   <TM_AetherCursor_DuctActive>Arcane Duct (superconducting channel)</TM_AetherCursor_DuctActive>
   <TM_AetherCursor_FilterGrate>Aether Filter Grate (blocks harmful miasmas)</TM_AetherCursor_FilterGrate>
+  <TM_AetherCursor_FilterWall>Aether Filter Membrane (90% pure mana, blocks all impurities)</TM_AetherCursor_FilterWall>
   <TM_AetherWorld_Title>Planetary Leylines &amp; Aether Fronts</TM_AetherWorld_Title>
   <TM_AetherWorld_TileReadout>Ambient Aether: {0}% · Drift: {1} · Front: {2}</TM_AetherWorld_TileReadout>
   <TM_AetherWorld_LeylineStatus>Topography: {0} (Leyline resonance {1}%)</TM_AetherWorld_LeylineStatus>
@@ -99,6 +100,7 @@ Displays planetary Leyline rivers, Confluence nodes, and moving Mana Surge, Drai
   <TM_AetherCrystallizer_PurgeDesc>Clear the partial condensation batch so another fluid type can enter.</TM_AetherCrystallizer_PurgeDesc>
   <TM_AetherCrystallizer_InspectEmpty>Awaiting fluid from conduit · Filter: {0}</TM_AetherCrystallizer_InspectEmpty>
   <TM_AetherCrystallizer_InspectProgress>Condensing {0}: {1}% ({2}/{3}) · Filter: {4}</TM_AetherCrystallizer_InspectProgress>
+  <TM_AetherCrystallizer_InspectForming>Forming {0} crystal: {1}% ({2}h left) · Filter: {3}</TM_AetherCrystallizer_InspectForming>
   <TM_CrucibleFuel_Pure>Pure Crystal (+300% speed)</TM_CrucibleFuel_Pure>
   <TM_CrucibleFuel_Anima>Anima Crystal (+180% &amp; comfort)</TM_CrucibleFuel_Anima>
   <TM_CrucibleFuel_Wild>Wild Crystal (+400% overclock)</TM_CrucibleFuel_Wild>
@@ -221,4 +223,107 @@ Exclusively usable by non-gifted combatants (no magic/might class).</TM_AetherBe
   <TM_AmbientHd_ProtLine>Active protection: {0}</TM_AmbientHd_ProtLine>
   <TM_AmbientHd_TipSafetyLimits>Overload thresholds — Density: &gt;{0}% · Wild Aether: &gt;25%</TM_AmbientHd_TipSafetyLimits>
   <TM_AmbientHd_StatPartLabel>Ambient Aether Flow</TM_AmbientHd_StatPartLabel>
+  <TM_AetherEco_ManaDrain>Mana dissipation (poor mana &lt;50%): -{0}% of base recovery</TM_AetherEco_ManaDrain>
+  <TM_AetherEco_VoidMuteWarn>Void contamination: absorbing mana inflicts Aether Silence!</TM_AetherEco_VoidMuteWarn>
+  <TM_AetherEco_GolemSiphonTip>Ambient Aether siphon ({0}% mana): covers {1}% of movement upkeep (125%+ sustains perpetual activity)</TM_AetherEco_GolemSiphonTip>
+  <TM_WildManaBloom_HarvestLabel>Harvest crystals (lossy)</TM_WildManaBloom_HarvestLabel>
+  <TM_WildManaBloom_HarvestDesc>Order a colonist to crack and harvest this crystal bloom by hand. Once grown to Stage 2+ (15%+), recovers condensed Wild and Impurity Mana Crystals (up to 6 at Stage 5), while ~{0}% of stored energy and any uncondensed remainder vent back into the surrounding air.</TM_WildManaBloom_HarvestDesc>
+  <TM_WildManaBloom_InspectCharge>Stored aether: {0} / {1} u ({2} · Stage {3}/5)</TM_WildManaBloom_InspectCharge>
+  <TM_WildManaBloom_InspectLayered>Outer crust: {0} · Core: Wild Aether ({1} u)</TM_WildManaBloom_InspectLayered>
+  <TM_WildManaBloom_InspectPureWild>Core: Pure Wild Aether ({0} u · no impurity crust)</TM_WildManaBloom_InspectPureWild>
+  <TM_WildManaBloom_CrustVoid>Void Haze ({0} u)</TM_WildManaBloom_CrustVoid>
+  <TM_WildManaBloom_CrustNecrotic>Necrotic Miasma ({0} u)</TM_WildManaBloom_CrustNecrotic>
+  <TM_WildManaBloom_CrustAnima>Anima Grace ({0} u)</TM_WildManaBloom_CrustAnima>
+  <TM_WildManaBloom_StateGrowing>Crystallizing (ambient &gt; 200%): absorbing excess mana &amp; impurities</TM_WildManaBloom_StateGrowing>
+  <TM_WildManaBloom_StateDormant>Stable equilibrium (ambient 50%–200%)</TM_WildManaBloom_StateDormant>
+  <TM_WildManaBloom_StateDissolvingCrust>Sublimating (&lt; 50%): releasing outer unpleasant impurity crust first</TM_WildManaBloom_StateDissolvingCrust>
+  <TM_WildManaBloom_StateDissolvingAnima>Sublimating (&lt; 50%): releasing outer Anima crust</TM_WildManaBloom_StateDissolvingAnima>
+  <TM_WildManaBloom_StateDissolvingWild>Sublimating (&lt; 50%): returning inner Wild Aether core to field</TM_WildManaBloom_StateDissolvingWild>
+  <TM_AetherSource_StatLabel>Aether output</TM_AetherSource_StatLabel>
+  <TM_AetherSource_StatMaterialLabel>Aether resonance</TM_AetherSource_StatMaterialLabel>
+  <TM_AetherSource_InspectPrefix>Aether source</TM_AetherSource_InspectPrefix>
+  <TM_AetherSource_InspectMaterialPrefix>Aether property</TM_AetherSource_InspectMaterialPrefix>
+  <TM_AetherSource_ArtWithImpurity>{0} Aether (up to {1}%) · {2} {3}</TM_AetherSource_ArtWithImpurity>
+  <TM_AetherSource_ArtWithImpurityDesc>Crafted from resonant arcane material. Passively radiates {0} Pure Aether (plus 42% aura to cardinal neighbor tiles) up to a safe {1}% sanctum equilibrium, while infusing the air with {2} {3}.</TM_AetherSource_ArtWithImpurityDesc>
+  <TM_AetherSource_PureUpTo>{0} Pure Aether (up to {1}%)</TM_AetherSource_PureUpTo>
+  <TM_AetherSource_ArtPureDesc>Crafted from resonant arcane material. Passively radiates {0} clean Pure Aether (plus 42% aura to cardinal neighbor tiles) up to a safe {1}% sanctum equilibrium without over-pressurizing enclosed rooms.</TM_AetherSource_ArtPureDesc>
+  <TM_AetherSource_AnimaPlantDesc>Living Anima conduit (active at all growth stages). Continuously radiates {0} ambient Aether up to 175% local density and {1} purifying {2}, which boosts mage recovery by +50% and neutralizes Necrotic Miasma.</TM_AetherSource_AnimaPlantDesc>
+  <TM_AetherSource_MagicyteVein>{0} Pure Aether (up to 150%) · 72% vein permeability</TM_AetherSource_MagicyteVein>
+  <TM_AetherSource_MagicyteVeinDesc>Natural crystalline ley-ore embedded in rock. Passively seeps {0} Pure Aether up to 150% density and conducts ambient mana currents through mountain rock walls at 72% permeability while unmined.</TM_AetherSource_MagicyteVeinDesc>
+  <TM_AetherSource_KnowledgeTree>{0} ambient Aether siphon (grove-scaled)</TM_AetherSource_KnowledgeTree>
+  <TM_AetherSource_KnowledgeTreeDesc>Draws {0} ambient Aether from surrounding cells (radius 2.2) to nourish arcane wood and Knowledge progression. Mature trees consume 65% maintenance; multiple trees on the same map increase per-tree appetite non-linearly, and trees starved below 25% Aether wither and die without yielding wood.</TM_AetherSource_KnowledgeTreeDesc>
+  <TM_AetherSource_WildBloom>Stabilizer: absorbs &gt;200% ({0}) · releases &lt;50% (up to {1})</TM_AetherSource_WildBloom>
+  <TM_AetherSource_WildBloomDesc>Natural crystal geode stabilizer (capacity 300 Aether units). Absorbs surplus ambient mana and local impurities whenever density exceeds 200%, and sublimates stored essence back into the air whenever density falls below 50% (releasing harmful outer crusts first and Wild Aether last).</TM_AetherSource_WildBloomDesc>
+  <TM_AetherSource_Paracyte>Parasitic mana sink (counts toward map Paracyte soft cap)</TM_AetherSource_Paracyte>
+  <TM_AetherSource_ParacyteDesc>Arcane-parasitic shrub. Large concentrations of Paracyte bushes and active mages exceeding the map's Paracyte soft cap dampen global mage mana regeneration.</TM_AetherSource_ParacyteDesc>
+  <TM_AetherSource_ImpurityOnly>{0} {1}</TM_AetherSource_ImpurityOnly>
+  <TM_AetherSource_CorpseWhenRotting>{0} {1} (when rotting)</TM_AetherSource_CorpseWhenRotting>
+  <TM_AetherSource_CorpseDesc>Decaying remains exhale {0} {1} into the local Aether field, chilling living mortals (-50% mage mana recovery) while mending Undead injuries.</TM_AetherSource_CorpseDesc>
+  <TM_AetherSource_VoidEmitter>{0} {1} (up to 85% core / {2} perimeter)</TM_AetherSource_VoidEmitter>
+  <TM_AetherSource_VoidEmitterDesc>Otherworldly rift seeping {0} {1} across its footprint (up to 85%) and {2} into adjacent tiles (up to 65% unless contained by Aether Blocking or Filtering Walls).</TM_AetherSource_VoidEmitterDesc>
+  <TM_AetherSource_CrucibleExhaust>{0} Aether · {1} {2} exhaust</TM_AetherSource_CrucibleExhaust>
+  <TM_AetherSource_CrucibleExhaustIdle>Idle (when burning: {0} Aether · {1} {2})</TM_AetherSource_CrucibleExhaustIdle>
+  <TM_AetherSource_CrucibleExhaustDesc>While burning Mana Crystals to accelerate nearby workbenches, the Mana Crucible vents dissolved essence exhaust into the room (plus 35% to cardinal neighbors):
+• Pure Crystal: +2.4%/s Aether · +3.0%/s Wild Aether slag
+• Anima Crystal: +3.2%/s Aether · +2.0%/s Anima Grace
+• Wild Crystal: +5.6%/s Aether · +5.4%/s Wild Aether
+• Necrotic Crystal: +2.4%/s Aether · +3.2%/s Necrotic Miasma
+• Void Crystal: +3.2%/s Aether · +3.0%/s Void Haze</TM_AetherSource_CrucibleExhaustDesc>
+  <TM_AetherSource_DraftBrazier>{0} Pure Aether (up to 115%) · 5-tile directional draft</TM_AetherSource_DraftBrazier>
+  <TM_AetherSource_DraftBrazierWood>{0} Pure Aether (up to 115%) · +0.8%/s {1} · 5-tile draft</TM_AetherSource_DraftBrazierWood>
+  <TM_AetherSource_DraftBrazierDesc>Low-tech directional Aether cresset fueled by Raw Magicyte or Wood of Knowledge. Warms and illuminates corridors while radiating +4.0%/s Pure Aether (up to 115%) and pushing a steady 5-tile directional draft stream down mountain tunnels and conducting doors.</TM_AetherSource_DraftBrazierDesc>
+  <TM_AetherSource_BreezeCantrip>{0} pocket stabilization (up to 100%) · 6-tile directional breeze</TM_AetherSource_BreezeCantrip>
+  <TM_AetherSource_BreezeCantripDesc>Mage-sustained arcane circulation node. Drives a clean 6-tile directional Aether breeze down tunnels or workshops without fuel or electricity, and gently stabilizes depleted pockets (&lt;100%) at +2.4%/s.</TM_AetherSource_BreezeCantripDesc>
+  <TM_AetherSource_GeomanticTap>{0} subterranean Pure Aether (up to 135%) · radial pulse</TM_AetherSource_GeomanticTap>
+  <TM_AetherSource_GeomanticTapDesc>Subterranean geomantic well ('Mountain's Heart') anchored beneath Overhead Mountain or underground floors. Continuously draws +18%/s clean Earth Aether from deep bedrock up to 135% density and pulses radial circulation outward through cave halls.</TM_AetherSource_GeomanticTapDesc>
+  <TM_AetherSource_WindmillLive>Flow rotor: +{0}% nearby workbench speed (up to +35%)</TM_AetherSource_WindmillLive>
+  <TM_AetherSource_WindmillSpec>Harnesses moving Aether currents: up to +35% workbench speed &amp; flow relay</TM_AetherSource_WindmillSpec>
+  <TM_AetherSource_WindmillDesc>Unpowered medieval vertical-axis Aether rotor. Spins in proportion to local Aether drift speed (from natural winds, Draft Braziers, Aether Breeze cantrips, or Mountain's Heart pulses), accelerating nearby workbenches within 4.9 tiles by up to +35% and relaying flow momentum forward.</TM_AetherSource_WindmillDesc>
+  <TM_AetherSource_MatManaWood>In art/furniture: {0}..{1} Aether + {2} {3} · 72% wall perm.</TM_AetherSource_MatManaWood>
+  <TM_AetherSource_MatPure>In art/furniture: {0}..{1} Pure Aether · 72% wall perm.</TM_AetherSource_MatPure>
+  <TM_AetherSource_MaterialDesc>Loose raw stacks do not emit Aether on their own. When sculpted into art pieces or quality furniture with artistic engravings (CompArt), this material continuously radiates ambient Aether (scaled by footprint size and quality). Walls and doors built from it conduct 72% / 85% of ambient Aether.</TM_AetherSource_MaterialDesc>
+  <TM_AetherSource_CrystalSpec>100 Aether u · Crucible: +{0}% work speed ({1} {2} exhaust)</TM_AetherSource_CrystalSpec>
+  <TM_AetherSource_CrystalDesc>Condensed from 100 pipe units in an Aether Crystallizer (or harvested from Wild Mana Blooms). Burning in a Mana Crucible grants +{0}% workbench speed while venting {1} Aether and {2} {3}.</TM_AetherSource_CrystalDesc>
+  <TM_AetherWeathervane_InspectLocal>Current: {0}% Aether · Drift {1} c/s ({2}) · {3}</TM_AetherWeathervane_InspectLocal>
+  <TM_AetherWeathervane_TrendRising>Rising ↑</TM_AetherWeathervane_TrendRising>
+  <TM_AetherWeathervane_TrendFalling>Falling ↓</TM_AetherWeathervane_TrendFalling>
+  <TM_AetherWeathervane_TrendSteady>Steady →</TM_AetherWeathervane_TrendSteady>
+  <TM_AetherWeathervane_InspectBarometer>12h home barometer: {0} ({1}% -&gt; {2}%)</TM_AetherWeathervane_InspectBarometer>
+  <TM_AetherDraftBrazier_InspectUnlit>Unlit · Draft direction: {0}</TM_AetherDraftBrazier_InspectUnlit>
+  <TM_AetherDraftBrazier_WoodBonus> +0.8%/s Anima Grace</TM_AetherDraftBrazier_WoodBonus>
+  <TM_AetherDraftBrazier_InspectLit>Pushing Aether draft ({0}, {1} tiles) · +4.0%/s Pure Aether (up to 115%){2}</TM_AetherDraftBrazier_InspectLit>
+  <TM_AetherBreeze_RotateBtn>Direction: {0}</TM_AetherBreeze_RotateBtn>
+  <TM_AetherBreeze_RotateDesc>Rotate the direction in which this Aether Breeze node propels ambient mana currents.</TM_AetherBreeze_RotateDesc>
+  <TM_AetherBreeze_DismissBtn>Dismiss Aether Breeze</TM_AetherBreeze_DismissBtn>
+  <TM_AetherBreeze_DismissDesc>Dispel this summoned Aether Breeze node and release its reserved mana upkeep.</TM_AetherBreeze_DismissDesc>
+  <TM_AetherBreeze_InspectWithCaster>Circulating Aether ({0}, {1} tiles) · Sustained by {2}</TM_AetherBreeze_InspectWithCaster>
+  <TM_AetherBreeze_Inspect>Circulating Aether ({0}, {1} tiles) · +2.4%/s pocket stabilization</TM_AetherBreeze_Inspect>
+  <TM_GeomanticLeyTap_InspectExposed>Dormant: requires Overhead Mountain roof or underground basement level</TM_GeomanticLeyTap_InspectExposed>
+  <TM_GeomanticLeyTap_InspectActive>Earth ley-vein active ({0}% / 135%) · +18%/s subterranean Pure Aether &amp; radial flow</TM_GeomanticLeyTap_InspectActive>
+  <TM_GeomanticLeyTap_MustBeUnderMountain>Must be placed entirely beneath Overhead Mountain (thick rock roof) or on an underground floor.</TM_GeomanticLeyTap_MustBeUnderMountain>
+  <TM_GeomanticLeyTap_TooClose>Too close to another Mountain's Heart ley-tap (minimum {0} tiles apart).</TM_GeomanticLeyTap_TooClose>
+  <TM_AetherWindmill_InspectBecalmed>Rotor becalmed (drift {0} c/s, {1}% Aether) — place in moving Aether stream or draft</TM_AetherWindmill_InspectBecalmed>
+  <TM_AetherWindmill_InspectSpinning>Rotor spinning ({0} c/s, {1}% RPM) · Nearby workbenches: +{2}% speed</TM_AetherWindmill_InspectSpinning>
+  <TM_AetherTrap_InspectOffline>Aether trap offline (no power or switched off)</TM_AetherTrap_InspectOffline>
+  <TM_AetherTrap_InspectNoFuel>Aether trap inactive (needs raw magicyte)</TM_AetherTrap_InspectNoFuel>
+  <TM_AetherTrap_InspectActive>Holding aether: radius {0} · avg density {1}% · wind retention {2}%</TM_AetherTrap_InspectActive>
+  <TM_AetherSuppressor_CrystalBtn>Crystal: {0}</TM_AetherSuppressor_CrystalBtn>
+  <TM_AetherSuppressor_CrystalDesc>Select which Mana Crystal type to load into the bell dampener (up to 4 crystals; switching ejects loaded crystals). Each crystal type tunes effectiveness: Void 1.35x (+1.0r), Necrotic 1.15x (+0.5r), Pure 1.00x, Wild 0.85x (+0.5r), Anima 0.70x.</TM_AetherSuppressor_CrystalDesc>
+  <TM_AetherSuppressor_InspectNoCrystal>Awaiting crystals (0/4 loaded · target: {0})</TM_AetherSuppressor_InspectNoCrystal>
+  <TM_AetherSuppressor_InspectCrystalActive>Suppressing ({0} {1}/{2} · {3}% power · radius {4}): harvesting {5}/step</TM_AetherSuppressor_InspectCrystalActive>
+  <TM_AetherSource_PomanaPlantDesc>Cultivated arcane bush (scales with growth; values shown at 100% maturity). Gently radiates up to {0} ambient Aether (capped at {1}% density) and {2} purifying {3}.</TM_AetherSource_PomanaPlantDesc>
+  <TM_NecroObelisk_Unbound>Unbound</TM_NecroObelisk_Unbound>
+  <TM_NecroObelisk_BindBtn>Bind: {0}</TM_NecroObelisk_BindBtn>
+  <TM_NecroObelisk_BindDesc>Bind this Necromantic Control Obelisk to a Necromancer on this map (max 4 obelisks per Necromancer). While linked to a Heart of the Colony within 8.9 tiles and fueled with Necrotic Mana Crystals (1 per 2 days), it raises the Necromancer's safe undead control limit by +5 slots.</TM_NecroObelisk_BindDesc>
+  <TM_NecroObelisk_NoCandidates>No colonists with magic found on this map</TM_NecroObelisk_NoCandidates>
+  <TM_NecroObelisk_ClearOwner>Clear binding</TM_NecroObelisk_ClearOwner>
+  <TM_NecroObelisk_CapReached>{0} already has {1}/{2} bound control obelisks on this map.</TM_NecroObelisk_CapReached>
+  <TM_NecroObelisk_InspectOwner>Bound to: {0}</TM_NecroObelisk_InspectOwner>
+  <TM_NecroObelisk_InspectHeartLinked>Heart of the Colony: Linked</TM_NecroObelisk_InspectHeartLinked>
+  <TM_NecroObelisk_InspectHeartMissing>Heart of the Colony: Out of range (8.9 tiles)</TM_NecroObelisk_InspectHeartMissing>
+  <TM_NecroObelisk_InspectActive>Active: +{0} undead control slots</TM_NecroObelisk_InspectActive>
+  <TM_NecroObelisk_InspectNoFuel>Inactive: needs Necrotic Mana Crystal</TM_NecroObelisk_InspectNoFuel>
+  <TM_NecroObelisk_InspectOffline>Inactive: switched off</TM_NecroObelisk_InspectOffline>
+  <TM_NecroObelisk_InspectNeedsOwner>Inactive: bind a Necromancer</TM_NecroObelisk_InspectNeedsOwner>
+  <TM_NecroObelisk_InspectOffMap>Inactive: bound Necromancer is off this map</TM_NecroObelisk_InspectOffMap>
 </LanguageData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_AbandonedAcademy.label>Terk edilmiş büyü akademisi</TM_AbandonedAcademy.label>
+  <TM_AbandonedAcademy.description>Üç kolonist terk edilmiş bir akademiye girer. Üstü kapalı dairesel bir koridor, üstü açık dört yabani bahçeyi çevreler. Çemberin dışında yatakhaneler, derslikler, kütüphane, depolar, revir ve kimera bilimi laboratuvarı bulunur. Küçük elementaller koridorlarda dolaşır; kütüphaneyi ve laboratuvarları karanlık meclis, kampı ve depoyu ise suikastçı loncası işgal etmiştir. Mühürlü kapıları açın ve akademiyi yeniden hayata döndürün. Anomaly DLC varsa kimera bilimi bölümünde sendeleyenler yaşar, DLC yoksa RWoM yaratıkları bulunur. Tek bir normal harita, yerel iklim ve mevsimler. Beta ilerleme zorunlu değildir.</TM_AbandonedAcademy.description>
+  <TM_AbandonedAcademy.scenario.summary>Güvenli yaşam kanadında üç kolonist. Sınıfı olmayan kolonistler rastgele bir büyü sınıfı kazanır. Tek bir haritada dairesel akademiyi keşfedin, odaları açın ve içindekileri yenin.</TM_AbandonedAcademy.scenario.summary>
+</LanguageData>

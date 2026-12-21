@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_GravshipManaTurret.label>grav gemisi mana tareti</TM_GravshipManaTurret.label>
+  <TM_GravshipManaTurret.description>Bir grav gemisi için otomatik savunma tareti. Mana fenerleri aracılığıyla gönderici bir depoya bağlayın. 30 manalık kapasitörü arkana atışı başına 3 mana harcar ve bağlantı kesildiğinde depolanmış şarjla ateş edebilir.</TM_GravshipManaTurret.description>
+  <TM_GravshipManaGun.label>arkana odaklama merceği</TM_GravshipManaGun.label>
+  <TM_GravshipManaGun.description>Bir mana taretinin depolanmış şarjını bir atışa dönüştüren mercek.</TM_GravshipManaGun.description>
+  <TM_GravshipManaBolt.label>arkana taret atışı</TM_GravshipManaBolt.label>
+</LanguageData>

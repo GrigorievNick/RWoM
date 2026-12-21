@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Teleporter.label>Işınlayıcı</TM_Teleporter.label>
+  <TM_Teleporter.description>Işınlanma kapsüllerini yerleştirmek için kullanılan geçit platformu.</TM_Teleporter.description>
+  <TM_Teleporter_I.label>Işınlayıcı (I)</TM_Teleporter_I.label>
+  <TM_Teleporter_I.description>Işınlanma kapsüllerini yerleştirmek için kullanılan geçit platformu.</TM_Teleporter_I.description>
+  <TM_Teleporter_II.label>Işınlayıcı (II)</TM_Teleporter_II.label>
+  <TM_Teleporter_II.description>Işınlanma kapsüllerini yerleştirmek için kullanılan geçit platformu.</TM_Teleporter_II.description>
+  <TM_Teleporter_III.label>Işınlayıcı (III)</TM_Teleporter_III.label>
+  <TM_Teleporter_III.description>Işınlanma kapsüllerini yerleştirmek için kullanılan geçit platformu.</TM_Teleporter_III.description>
+  <TM_TeleportPod.label>Işınlanma platformu</TM_TeleportPod.label>
+  <TM_TeleportPod.description>Büyücüler tarafından konumlar arasında hızlı ulaşım için kullanılan büyük düz silindir.</TM_TeleportPod.description>
+  <TM_TeleportPod_I.label>Işınlanma platformu (I)</TM_TeleportPod_I.label>
+  <TM_TeleportPod_I.description>Büyücüler tarafından konumlar arasında hızlı ulaşım için kullanılan büyük düz silindir.</TM_TeleportPod_I.description>
+  <TM_TeleportPod_II.label>Işınlanma platformu (II)</TM_TeleportPod_II.label>
+  <TM_TeleportPod_II.description>Büyücüler tarafından konumlar arasında hızlı ulaşım için kullanılan büyük düz silindir.</TM_TeleportPod_II.description>
+  <TM_TeleportPod_III.label>Işınlanma platformu (III)</TM_TeleportPod_III.label>
+  <TM_TeleportPod_III.description>Büyücüler tarafından konumlar arasında hızlı ulaşım için kullanılan büyük düz silindir.</TM_TeleportPod_III.description>
+  <Portfuel.label>Işınlanma yakıtı</Portfuel.label>
+  <Portfuel.description>Yakıt için şişelenmiş arkana enerjisi. Geçitleri şarj etmek için kullanılır.</Portfuel.description>
+  <TM_Heater.label>Büyülü ısıtıcı</TM_Heater.label>
+  <TM_Heater.description>Ateş düzlemine uzanan boyutsal bir cep yaratarak sınırlı bir alanda sürekli ısı üretir. Isıtıcı bir büyücü tarafından desteklenmelidir - etkinken azami manayı 25 azaltır.</TM_Heater.description>
+  <TM_Cooler.label>Büyülü soğutucu</TM_Cooler.label>
+  <TM_Cooler.description>Buz düzlemine uzanan boyutsal bir cep yaratarak kapalı bir alandaki ısıyı azaltır. Soğutucu bir büyücü tarafından desteklenmelidir - etkinken azami manayı 25 azaltır.</TM_Cooler.description>
+  <TM_PowerNode.label>Gizemli enerji düğümü</TM_PowerNode.label>
+  <TM_PowerNode.description>Arkana enerjisini yavaşça elektrik olarak açığa çıkaran bir enerji düğümü yaratır. Güç kaynağı olarak kullanılabilir. Güç düğümü bir büyücü tarafından desteklenmelidir - etkinken azami manayı 25 ve mana yenilenmesini %25 azaltır.</TM_PowerNode.description>
+  <TM_Sunlight.label>Güneş ışığı</TM_Sunlight.label>
+  <TM_Sunlight.description>Bitki yetiştirmeye yetecek kadar güçlü bir güneş ışığı feneri yaratır. Fener bir büyücü tarafından desteklenmelidir - etkinken azami manayı 40 ve mana yenilenmesini %40 azaltır.</TM_Sunlight.description>
+  <TM_Sentinel.label>nöbetçi</TM_Sentinel.label>
+  <TM_Sentinel.description>Seçilen bölgeyi korumak için taş bir nöbetçi yaratır. Nöbetçi bir düşman menzile girene kadar uyur, ardından taş kabuğundan fırlayıp atanan alanı savunur. Yetenek zaten uyuyan bir nöbetçiye uygulanırsa dağılır. Her nöbetçi azami mana deposunu 20 azaltır. * Estetik not: nöbetçiler her zaman büyücüden uzağa bakar.</TM_Sentinel.description>
+  <TM_MageLightTD.label>büyü ışığı</TM_MageLightTD.label>
+  <TM_MageLightTD.description>Bir büyücü tarafından yaratılan ışık kaynağı.</TM_MageLightTD.description>
+  <TM_LightPod.label>Işık Huzmesi</TM_LightPod.label>
+  <TM_LightPod.description>Işık huzmesi boyunca seyahat.</TM_LightPod.description>
+</LanguageData>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_Golem_MechaRepair.label>parçayı onar</TM_Golem_MechaRepair.label>
+
+  <TM_Golem_MechaMaxEnergy.label>enerji hücresi</TM_Golem_MechaMaxEnergy.label>
+  <TM_Golem_MechaMaxEnergy.description>Maksimum enerjiyi seviye başına 500 artırır. Başlangıç maksimum enerjisi 1000'dir.</TM_Golem_MechaMaxEnergy.description>
+
+  <TM_Golem_MechaEnergyEfficiency.label>enerji dönüştürücüsü</TM_Golem_MechaEnergyEfficiency.label>
+  <TM_Golem_MechaEnergyEfficiency.description>Enerji verimliliğini seviye başına %10 artırır. Başlangıç enerji verimliliği %50'dir.</TM_Golem_MechaEnergyEfficiency.description>
+
+  <TM_Golem_MechaEnergyRate.label>elektrikli nöro çekirdek</TM_Golem_MechaEnergyRate.label>
+  <TM_Golem_MechaEnergyRate.description>Enerji dolum hızını seviye başına %20 artırır. Elektrik şebekesinden bağımsızken başlangıç yenilenme hızı saatte 50 enerjidir. Bir güç kaynağına bağlanmak dolum hızını artırır.</TM_Golem_MechaEnergyRate.description>
+
+  <TM_Golem_MechaExtinguisher.label>yangın söndürücü</TM_Golem_MechaExtinguisher.label>
+  <TM_Golem_MechaExtinguisher.description>Yangınları hızlıca söndürme yeteneği ekler.</TM_Golem_MechaExtinguisher.description>
+
+  <TM_Golem_MechaBallisticPlate.label>balistik plaka</TM_Golem_MechaBallisticPlate.label>
+  <TM_Golem_MechaBallisticPlate.description>Her seviyede zırhı artırır ancak hareketi azaltır:
+Ezici: +[24,37,49]%
+Kesici: +[35,53,68]%
+Isı: +[40,60,75]%
+Hareket: -[.3c,.5c,.6c]%</TM_Golem_MechaBallisticPlate.description>
+
+  <TM_Golem_MechaAxe.label>meka-balta</TM_Golem_MechaAxe.label>
+  <TM_Golem_MechaAxe.description>Zırhsız kalabalıkları yok etmek için yararlı hızlı bir kesici saldırı ekler.</TM_Golem_MechaAxe.description>
+
+  <TM_Golem_MechaSword.label>meka-kılıç</TM_Golem_MechaSword.label>
+  <TM_Golem_MechaSword.description>Savunmaları delmek ve uzuvları kesmek için yararlı güçlü bir kesici saldırı ekler.</TM_Golem_MechaSword.description>
+
+  <TM_Golem_MechaHammer.label>meka-çekiç</TM_Golem_MechaHammer.label>
+  <TM_Golem_MechaHammer.description>Golemin yumruklarından daha güçlü, acımasız bir ezici saldırı ekler.</TM_Golem_MechaHammer.description>
+
+  <TM_Golem_MechaGatlingCannon.label>Gatling Topu</TM_Golem_MechaGatlingCannon.label>
+  <TM_Golem_MechaGatlingCannon.description>12 mermilik bir yaylım ateşi açar.
+Bekleme Süresi: 5 saniye
+Enerji Maliyeti: 40
+Menzil: 40</TM_Golem_MechaGatlingCannon.description>
+
+  <TM_Golem_MechaMiningLaser.label>madencilik lazeri</TM_Golem_MechaMiningLaser.label>
+  <TM_Golem_MechaMiningLaser.description>Golemin belirli duvar bölümlerini kazmasını sağlar.
+Enerji Maliyeti: 20</TM_Golem_MechaMiningLaser.description>
+
+  <TM_Golem_MechaFlameCore.label>alev çekirdeği</TM_Golem_MechaFlameCore.label>
+  <TM_Golem_MechaFlameCore.description>Golemi pasif olarak güçlendirir ve yakındaki kirleri yakma yeteneği verir.
+Hareket: +[0,5c/0,9c/1,2c]
+İşleme: +[10%/20%/30%]
+Yetenek Hasarı: +[10%/20%/30%]
+Enerji Maliyeti: +[10%/20%/30%]
+
+Temizleme Protokolü
+Bekleme Süresi: 6 saniye
+Menzil: 2c
+Enerji Maliyeti: kir başına 4</TM_Golem_MechaFlameCore.description>
+
+  <TM_Golem_MechaWaterCore.label>su çekirdeği</TM_Golem_MechaWaterCore.label>
+  <TM_Golem_MechaWaterCore.description>Golemin istatistiklerini pasif olarak artırır ve otonom bir onarım mekanizması ekler.
+Zırh: +[5%/10%/15%]
+Yetenek Bekleme Süresi: -[10%/20%/30%]
+İyileştirme Bonusu: +[100%/200%/300%]
+Enerji Maliyeti: -[15%/30%/45%]
+
+Otonom Onarım
+Bekleme Süresi: 3 saniye
+Enerji Maliyeti: 10(D), 30(A)
+İyileştirme Miktarı: 8</TM_Golem_MechaWaterCore.description>
+
+  <TM_Golem_MechaEarthCore.label>toprak çekirdeği</TM_Golem_MechaEarthCore.label>
+  <TM_Golem_MechaEarthCore.description>Golemi pasif olarak güçlendirir ve savunma yeteneği verir.
+Zırh: +[10%/18%/25%]
+Yetenek Bekleme Süresi: +[5%/10%/15%]
+İyileştirme Bonusu: +[60%/120%/180%]
+Enerji Maliyeti: +[5%/10%/15%]
+İşleme: +[15%/30%/45%]
+
+Savunma Protokolü
+Bekleme Süresi: 10 saniye
+Enerji Maliyeti: 10
+Kalkan Miktarı: 120</TM_Golem_MechaEarthCore.description>
+
+  <TM_Golem_MechaLightningCore.label>yıldırım çekirdeği</TM_Golem_MechaLightningCore.label>
+  <TM_Golem_MechaLightningCore.description>Golemin istatistiklerini pasif olarak artırır ve kabuğuna yakın dövüş saldırganlarını sersemleten elektrik şoku üreten yansıtıcı bir kaplama ekler.
+Hareket: +[1.2c/1.8c/2.2c]
+Yetenek Bekleme Süresi: -[15%/30%/45%]
+Enerji Maliyeti: +[10%/20%/30%]
+İşleme: -[5%/10%/15%]</TM_Golem_MechaLightningCore.description>
+
+  <TM_Golem_MechaFlameShard.label>alev parçası</TM_Golem_MechaFlameShard.label>
+  <TM_Golem_MechaFlameShard.description>Golemin istatistiklerini artırır:
+Hareket: +[15%/30%/40%]
+Sağlık: +[15%/30%/40%]</TM_Golem_MechaFlameShard.description>
+
+  <TM_Golem_MechaWaterShard.label>su parçası</TM_Golem_MechaWaterShard.label>
+  <TM_Golem_MechaWaterShard.description>Golemin istatistiklerini artırır:
+Hareket: +[10%/15%/20%]
+Sağlık: +[30%/50%/70%]</TM_Golem_MechaWaterShard.description>
+
+  <TM_Golem_MechaEarthShard.label>toprak parçası</TM_Golem_MechaEarthShard.label>
+  <TM_Golem_MechaEarthShard.description>Golemin istatistiklerini artırır:
+Sağlık: +[40%/80%/120%]</TM_Golem_MechaEarthShard.description>
+
+  <TM_Golem_MechaLightningShard.label>yıldırım parçası</TM_Golem_MechaLightningShard.label>
+  <TM_Golem_MechaLightningShard.description>Golemin istatistiklerini artırır:
+Hareket: +[25%/50%/75%]</TM_Golem_MechaLightningShard.description>
+</LanguageData>

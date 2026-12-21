@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_SniperAimedShot.label>nişanlı atış</TM_SniperAimedShot.label>
+  <TM_SniperAimedShot.description>Silahın menzil, isabet ve siper kurallarını kullanarak bir düşmana tek bir normal mermi ateşler. Mermi hasarı %110/125/140, temel bedel 25 dayanıklılık, bekleme süresi 30 saniye.</TM_SniperAimedShot.description>
+</LanguageData>

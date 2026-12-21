@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<!-- Prediction-->
+	<TM_Prediction.label>Öngörü</TM_Prediction.label>
+	<TM_Prediction.description>Gelecek olayları çözmeye yönelik bilinçli bir çaba olan öngörüyü etkinleştirir. Öngörü iki bileşenden oluşur.
+
+İlk bileşen, kronomanta zarar vermeyi doğaüstü derecede zorlaştıran öz farkındalık ve sezgidir; ancak bu kronomantın dikkatini böler ve fiziksel keskinliği ile hızını azaltır.
+
+İkinci bileşen anlamlı olayları tahmin etmeye odaklanır. Kuşların uçuşu, toz bulutu, rüzgârın sesi gibi göstergeler kronomant tarafından seçilir ve olası geleceği betimleyen bir duvar halısı gibi bir araya dokunur.
+
+Bu yöntemlerin hiçbiri hatasız değildir, ancak pratik öngörünün doğruluğunu artırabilir ve sürdürmek için gereken odağı azaltabilir.
+
+Bu yetenek mana yenilenmesini %50 azaltır.</TM_Prediction.description>
+	<!-- Alter Fate-->
+	<TM_AlterFate.label>Kaderi Değiştir</TM_AlterFate.label>
+	<TM_AlterFate.description>Öngörülen felaketlerden kaçınmak için zamanın akışını değiştirin. Bu yetenek geleceği şekillendirmek için doğru öngörülere bağlıdır. Çok yetenekli kronomantlar çevresel koşulları oluştuktan sonra bile değiştirebilirler.
+
+Kaderi Değiştir en çok çevresel koşullarda etkilidir. Ancak bu yetenek ters tepebilir; olayın değişmesine, daha ciddi hâle gelmesine veya meşhur "kelebek etkisine" yol açmasına neden olabilir.</TM_AlterFate.description>
+	<!-- Accelerate Time-->
+	<TM_AccelerateTime.label>Zamanı Hızlandır</TM_AccelerateTime.label>
+	<TM_AccelerateTime.description>Zamanı Hızlandır, hedefin etrafında tüm fiziksel maddenin hızla yaşlandığı bir alan yaratır.
+
+Cansız eşyalara uygulandığında etki anında gerçekleşir ve eşyaların durumunu önemli ölçüde bozar; eşyanın temel bileşenlerine ayrılmasına yol açabilir. Bu işlevin etki alanı yoktur, yalnızca merkezdeki nesneler etkilenir.
+
+Canlı doku ani değişikliklere direnir ve daha kademeli bir yaklaşım gerektirir. Etkilenen herhangi bir canlı piyon artan hareket ve el hâkimiyeti hızına sahip olur. Tarafsız öğeler (bitkiler) hızlı büyüme yaşar.
+
+Bir alanda veya düşman üzerinde kullanıldığında bölgedeki tüm düşmanlar hızlı yaşlanmayla lanetlenir. Bu, hedefin dinlenme ve enerjisini tüketir, diğer sağlık durumlarını hızlandırır ve yaşa bağlı rahatsızlıklara yol açabilir.
+
+Dost piyonlarda kullanıldığında etki alanı yoktur, yalnızca ana hedef etkilenir. Dost piyonlar için yaşlanma süreci çok daha kademelidir ve zamanı geri alarak tersine çevrilebilir.</TM_AccelerateTime.description>
+	<!-- Reverse Time-->
+	<TM_ReverseTime.label>Zamanı Geri Al</TM_ReverseTime.label>
+	<TM_ReverseTime.description>Zamanı Geri Al, hedefin etrafında tüm fiziksel maddenin doğal çürümesini tersine çevirdiği bir alan oluşturur. Zamanın etkisini tersine çevirmek çok daha zordur — zamanı hızlandırmaktan daha fazla enerji gerektirir ve aynı anda yalnızca tek bir hedefe uygulanabilir.
+
+Cansız eşyalara uygulandığında etki anında gerçekleşir ve eşyaların yenilenmesine ve malzemenin eski durumuna dönmesine neden olur. Zamanı Geri Al, çürüyen yiyecekleri, bozulan ekipmanı ve yıpranmış malzemeyi onarmak için kullanılabilir.
+
+Canlı doku ani değişikliklere direnir ve daha kademeli bir yaklaşım gerektirir. Etkilenen herhangi bir canlı piyon azalan hareket ve el hâkimiyeti hızına sahip olur ve biyolojik yaşlanması tersine döner. Bu, doku hastalıktan önceki durumuna dönerken yakın zamanda ortaya çıkan pek çok rahatsızlığı ortadan kaldırabilir; buna zamanı geri alma süresi içinde meydana gelen yaralar, hastalıklar ve yaşa bağlı rahatsızlıklar dahildir.
+
+Zamanı Geri Al, etkiyi Zamanı Hızlandır ile karşılayarak dağıtılabilir.</TM_ReverseTime.description>
+	<!-- Chronostatic Field-->
+	<TM_ChronostaticField.label>Kronostatik Alan</TM_ChronostaticField.label>
+	<TM_ChronostaticField.description>Kronostatik alan (zaman balonu olarak da adlandırılır), etkilenen alandaki tüm canlıları zamanın akışının dışına çıkarır. Etkilenen yaratıklarla, doğal zaman akışına dönene kadar etkileşim kurulamaz.
+
+Yarıçap: 3
+Menzil: 40
+Kullanım süresi: 1sn</TM_ChronostaticField.description>
+	<TM_ChronostaticField_I.label>Kronostatik Alan (I)</TM_ChronostaticField_I.label>
+	<TM_ChronostaticField_I.description>Kronostatik alan (zaman balonu olarak da adlandırılır), etkilenen alandaki tüm canlıları zamanın akışının dışına çıkarır. Etkilenen yaratıklarla, doğal zaman akışına dönene kadar etkileşim kurulamaz.
+
+Yarıçap: 3,5
+Menzil: 44
+Kullanım süresi: 0,8sn</TM_ChronostaticField_I.description>
+	<TM_ChronostaticField_II.label>Kronostatik Alan (II)</TM_ChronostaticField_II.label>
+	<TM_ChronostaticField_II.description>Kronostatik alan (zaman balonu olarak da adlandırılır), etkilenen alandaki tüm canlıları zamanın akışının dışına çıkarır. Etkilenen yaratıklarla, doğal zaman akışına dönene kadar etkileşim kurulamaz.
+
+Yarıçap: 4
+Menzil: 48
+Kullanım süresi: 0,6sn</TM_ChronostaticField_II.description>
+	<TM_ChronostaticField_III.label>Kronostatik Alan (III)</TM_ChronostaticField_III.label>
+	<TM_ChronostaticField_III.description>Kronostatik alan (zaman balonu olarak da adlandırılır), etkilenen alandaki tüm canlıları zamanın akışının dışına çıkarır. Etkilenen yaratıklarla, doğal zaman akışına dönene kadar etkileşim kurulamaz.
+
+Yarıçap: 4,5
+Menzil: 50
+Kullanım süresi: 0,5sn</TM_ChronostaticField_III.description>
+	<!-- Time Mark (set recall point)-->
+	<TM_TimeMark.label>Zaman İşareti</TM_TimeMark.label>
+	<TM_TimeMark.description>Kronomant kendi durumunu belirli bir zaman noktasında sabitleyebilir ve kendini o noktaya geri döndürebilir. Bu yetenek zamanı değiştirmez ve kronomant dışında hiçbir şeyi etkilemez. Kronomant işaret etkinleştirildiği anda sahip olduğu tüm anıları saklar; ölümcül bir darbeden otomatik tetiklenme, kronomant ölümünü hatırlayacağı için zihinsel kırılmalara yol açabilir.
+
+Geri çağrının sınırlı bir süresi (~1 gün) vardır; süre dolduğunda zaman işaretinin yeniden uygulanması gerekir. Zaman işareti aktifken maksimum mana 40, mana yenilenmesi ise %30 azalır.
+
+Otomatik kullanım açıldığında kronomant her zaman geri çağrı işaretini korumaya çalışır — bu, yetenek öğrenildiyse ve zaman işaretlendiyse her zaman tetiklenen aktivasyon koşullarını (yere düşme/ölüm) etkilemez.
+
+Geri çağrı sırasında fiziksel bütünlüğü korumak için büyücü tüm kalıcı durumları (eksik veya eklenmiş vücut parçaları, kalıcı yaralanmalar) korur. Geri çağrı dışındaki tüm kronomant büyüleri geri çağrı sonrasında sıfırlanır.</TM_TimeMark.description>
+	<!-- Activate Recall-->
+	<TM_Recall.label>Geri Dönüş</TM_Recall.label>
+	<TM_Recall.description>Büyücüyü önceki bir zaman noktasına geri döndürür. Aktif bir zaman işareti olmadan kullanılamaz.</TM_Recall.description>
+</LanguageData>

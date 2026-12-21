@@ -21,16 +21,16 @@ namespace TorannMagic
         private const float IconSize = 46f;
 
         private static readonly Color BarBg = Hud.TMResourcePalette.BarBackground;
-        private static readonly Color BarMp = Hud.TMResourcePalette.Mana;
+        private static Color BarMp => Hud.TMResourcePalette.Mana;
         private static readonly Color BarXp = new Color(0.90f, 0.75f, 0.25f);
         private static readonly Color TextGray = new Color(0.60f, 0.60f, 0.66f);
         private static readonly Color Purple = new Color(0.65f, 0.40f, 0.85f);
-        private static readonly Color ResStamina = Hud.TMResourcePalette.Stamina;
-        private static readonly Color ResPsionic = Hud.TMResourcePalette.Psionic;
-        private static readonly Color ResHate = Hud.TMResourcePalette.Hate;
-        private static readonly Color ResBlood = Hud.TMResourcePalette.Blood;
-        private static readonly Color ResChi = Hud.TMResourcePalette.Chi;
-        private static readonly Color ResSpirit = Hud.TMResourcePalette.Spirit;
+        private static Color ResStamina => Hud.TMResourcePalette.Stamina;
+        private static Color ResPsionic => Hud.TMResourcePalette.Psionic;
+        private static Color ResHate => Hud.TMResourcePalette.Hate;
+        private static Color ResBlood => Hud.TMResourcePalette.Blood;
+        private static Color ResChi => Hud.TMResourcePalette.Chi;
+        private static Color ResSpirit => Hud.TMResourcePalette.Spirit;
 
         private Pawn pawn;
         private Pawn possessionHost;
@@ -261,17 +261,24 @@ namespace TorannMagic
                 DrawSpellToolbar(new Rect(0f, y, viewWidth, 34f));
                 y += 40f;
 
-                if (HasMagicPage && magic.MagicData != null)
+                if (showCastHistoryTab)
                 {
-                    y = DrawMagicSection(view, y);
+                    y = DrawCastHistorySection(view, y);
                 }
-
-                if (might != null && might.IsMightUser && might.MightData != null)
+                else
                 {
-                    y = DrawMightSection(view, y);
-                }
+                    if (HasMagicPage && magic.MagicData != null)
+                    {
+                        y = DrawMagicSection(view, y);
+                    }
 
-                y = DrawSleepingSection(view, y);
+                    if (might != null && might.IsMightUser && might.MightData != null)
+                    {
+                        y = DrawMightSection(view, y);
+                    }
+
+                    y = DrawSleepingSection(view, y);
+                }
             }
             finally
             {
@@ -1020,16 +1027,30 @@ namespace TorannMagic
                     RegenString(magic.Mana.lastGainPct), BarMp));
             }
             AddHediffResource(bars, TorannMagicDefOf.TM_PsionicHD, ResPsionic, TorannMagicDefOf.TM_Artifact_PsionicBoostHD);
-            AddHediffResource(bars, TorannMagicDefOf.TM_HateHD, ResHate, TorannMagicDefOf.TM_Artifact_HateBoostHD);
+            Hediff hateHd = pawn?.health?.hediffSet?.hediffs?.FirstOrDefault(h => Hud.TMPinnedResourceHud.IsHateHediff(h?.def));
+            if (hateHd != null)
+            {
+                AddHediffResource(bars, hateHd.def, ResHate, TorannMagicDefOf.TM_Artifact_HateBoostHD);
+            }
             AddHediffResource(bars, TorannMagicDefOf.TM_BloodHD, ResBlood, TorannMagicDefOf.TM_Artifact_BloodBoostHD);
             AddHediffResource(bars, TorannMagicDefOf.TM_ChiHD, ResChi);
             AddHediffResource(bars, TorannMagicDefOf.TM_ApothecaryHerbsHD, Hud.TMResourcePalette.Herbs);
+            if (TorannMagicDefOf.TM_LightCapacitanceHD != null)
+            {
+                Hediff lightHd = pawn?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_LightCapacitanceHD, false);
+                HediffComp_LightCapacitance hdlc = lightHd?.TryGetComp<HediffComp_LightCapacitance>();
+                if (hdlc != null)
+                {
+                    bars.Add((lightHd.def.LabelCap.ToString(), hdlc.LightEnergy, hdlc.LightEnergyMax, "x" + hdlc.LightPotency.ToString("0.00"), Hud.TMResourcePalette.Light));
+                }
+            }
             Need_Spirit spirit = pawn.needs?.TryGetNeed(TorannMagicDefOf.TM_SpiritND) as Need_Spirit;
             if (spirit != null)
             {
                 bars.Add((spirit.def.LabelCap, spirit.CurLevel, spirit.MaxLevel, "", ResSpirit));
             }
-            var customDefs = new HashSet<HediffDef> {TorannMagicDefOf.TM_PsionicHD,TorannMagicDefOf.TM_HateHD,TorannMagicDefOf.TM_BloodHD,TorannMagicDefOf.TM_ChiHD,TorannMagicDefOf.TM_ApothecaryHerbsHD};
+            var customDefs = new HashSet<HediffDef> {TorannMagicDefOf.TM_PsionicHD,TorannMagicDefOf.TM_HateHD,TorannMagicDefOf.TM_BloodHD,TorannMagicDefOf.TM_ChiHD,TorannMagicDefOf.TM_ApothecaryHerbsHD,TorannMagicDefOf.TM_LightCapacitanceHD};
+            if (hateHd?.def != null) customDefs.Add(hateHd.def);
             foreach (var custom in new[] {magic?.customClass,might?.customClass})
             {
                 if (custom?.showHediffOnGizmo == true && custom.classHediff != null && customDefs.Add(custom.classHediff))
@@ -1047,8 +1068,9 @@ namespace TorannMagic
             }
 
             Text.Font = GameFont.Medium;
-            Label(new Rect(0f, y, view.width, 26f), "TM_GrimoireResources".Translate().CapitalizeFirst(),
+            Label(new Rect(0f, y, view.width - 138f, 26f), "TM_GrimoireResources".Translate().CapitalizeFirst(),
                 TextAnchor.MiddleLeft, TorannMagic.Utils.TMIsekaiUI.HeaderGold);
+            Hud.TMPinnedResourceHud.DrawGrimoirePinButton(new Rect(view.width - 132f, y + 1f, 132f, 24f), pawn, possessionHost);
             y += 30f;
             Rect panel = new Rect(0f, y, view.width, bars.Count * 54f + 14f);
             TorannMagic.Utils.TMIsekaiUI.Panel(panel);
@@ -1069,7 +1091,13 @@ namespace TorannMagic
                     var manaBd = Hud.TMUpkeepBreakdown.BuildMana(pawn);
                     Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, manaBd.ReservedCapFraction);
                     if (Mouse.IsOver(rowHit))
-                        TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd));
+                    {
+                        string tip = Hud.TMUpkeepBreakdown.FormatTooltipSection(manaBd);
+                        string daily = Need_Mana.FormatDailyManaTooltipLines(pawn);
+                        if (!string.IsNullOrEmpty(daily))
+                            tip = string.IsNullOrEmpty(tip) ? daily : (tip + "\n" + daily);
+                        TooltipHandler.TipRegion(rowHit, tip);
+                    }
                 }
                 else if (staminaLabel != null && label == staminaLabel)
                 {
@@ -1077,6 +1105,12 @@ namespace TorannMagic
                     Hud.TMUpkeepBreakdown.DrawReservedCapOverlay(bar, staminaBd.ReservedCapFraction);
                     if (Mouse.IsOver(rowHit))
                         TooltipHandler.TipRegion(rowHit, Hud.TMUpkeepBreakdown.FormatTooltipSection(staminaBd));
+                }
+                else if (TorannMagicDefOf.TM_LightCapacitanceHD != null && label == TorannMagicDefOf.TM_LightCapacitanceHD.LabelCap.ToString() && Mouse.IsOver(rowHit))
+                {
+                    var lightComp = pawn?.health?.hediffSet?.GetFirstHediffOfDef(TorannMagicDefOf.TM_LightCapacitanceHD, false)?.TryGetComp<HediffComp_LightCapacitance>();
+                    if (lightComp != null)
+                        TooltipHandler.TipRegion(rowHit, EnergyStatusMetrics.LightTooltip(lightComp));
                 }
                 string value = Mathf.RoundToInt(cur) + " / " + Mathf.RoundToInt(max);
                 if (!regen.NullOrEmpty()) value += "  (" + regen + ")";
@@ -1182,6 +1216,11 @@ namespace TorannMagic
                 key = key * 31 + (spiritWorkExpanded ? 1 : 0);
                 key = key * 31 + (filterLearnedOnly ? 1 : 0);
                 key = key * 31 + (planModeActive ? 1 : 0);
+                key = key * 31 + (showCastHistoryTab ? 1 : 0);
+                key = key * 31 + (castHistoryAllColony ? 1 : 0);
+                key = key * 31 + castHistoryModeFilter;
+                key = key * 31 + (showCastHistoryTab ? TMCastHistory.Revision : 0);
+                key = key * 31 + (pawn?.thingIDNumber ?? 0);
                 key = key * 31 + StringComparer.Ordinal.GetHashCode(spellSearchQuery ?? string.Empty);
                 if (spiritWorkExpanded && pawn.skills != null)
                     foreach (SkillRecord skill in pawn.skills.skills)
@@ -1223,6 +1262,10 @@ namespace TorannMagic
 
         private float MeasureViewHeight(float width)
         {
+            if (showCastHistoryTab)
+                return MeasureCastHistoryHeight(width);
+
+            EnsureFilters();
             float h = 12f;
             if (HasMagicPage && magic.MagicData != null)
             {
@@ -1300,7 +1343,7 @@ namespace TorannMagic
                     magic.MagicData.MagicPowerSkill_global_spirit[0],
                 }
                 : new List<MagicPowerSkill>();
-            if (SpiritProgression.HasGrimoire(pawn))
+            if (HasMagicPage && magic.MagicData != null && SpiritProgression.HasGrimoire(pawn))
                 magicStats.Add(magic.MagicData.SpiritEnergyCapacity);
             mightStats = might != null && might.IsMightUser && might.MightData != null
                 ? new List<MightPowerSkill>
@@ -1488,7 +1531,7 @@ namespace TorannMagic
 
         private float StatBlockHeight(List<MagicPowerSkill> stats, float width)
         {
-            if (stats.Count == 0)
+            if (stats == null || stats.Count == 0)
             {
                 return 0f;
             }
@@ -1509,7 +1552,7 @@ namespace TorannMagic
 
         private float StatBlockHeight(List<MightPowerSkill> stats, float width)
         {
-            if (stats.Count == 0)
+            if (stats == null || stats.Count == 0)
             {
                 return 0f;
             }

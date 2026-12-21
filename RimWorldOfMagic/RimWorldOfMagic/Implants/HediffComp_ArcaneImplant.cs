@@ -23,6 +23,7 @@ namespace TorannMagic.Implants
         public float spCost = 0f;
 
         public float manaSicknessClearPerDay = 0f;
+        public float arcaneWeaknessClearPerDay = 0f;
         public float chemicalToleranceClearPerDay = 0f;
         public float revealHiddenRadius = 0f;
         public bool incompatibleWithManaAllergy = false;
@@ -53,11 +54,29 @@ namespace TorannMagic.Implants
             Scribe_Values.Look(ref overchargeTicksRemaining, "tmCrystalOverchargeTicks", 0);
         }
 
+        private void DirtyHediffCacheSafe()
+        {
+            if (Pawn?.RaceProps?.body != null)
+            {
+                Pawn.health?.hediffSet?.DirtyCache();
+            }
+        }
+
         public void ActivateCrystalOvercharge(int durationTicks = DefaultOverchargeTicks)
         {
             if (durationTicks <= 0) durationTicks = DefaultOverchargeTicks;
             overchargeTicksRemaining = Mathf.Max(overchargeTicksRemaining, durationTicks);
-            Pawn?.health?.hediffSet?.DirtyCache();
+            DirtyHediffCacheSafe();
+        }
+
+        public int ConsumeOverchargeTicks(int extraTicks)
+        {
+            if (extraTicks <= 0 || overchargeTicksRemaining <= 0) return 0;
+            int consumed = Mathf.Min(overchargeTicksRemaining, extraTicks);
+            overchargeTicksRemaining -= consumed;
+            if (overchargeTicksRemaining == 0)
+                DirtyHediffCacheSafe();
+            return consumed;
         }
 
         public override string CompLabelInBracketsExtra
@@ -77,7 +96,7 @@ namespace TorannMagic.Implants
             {
                 overchargeTicksRemaining--;
                 if (overchargeTicksRemaining == 0)
-                    Pawn?.health?.hediffSet?.DirtyCache();
+                    DirtyHediffCacheSafe();
             }
 
             Pawn p = Pawn;
@@ -89,6 +108,11 @@ namespace TorannMagic.Implants
             {
                 float step = pr.manaSicknessClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "TM_ManaSickness", step);
+            }
+
+            if (pr.arcaneWeaknessClearPerDay > 0f && p.health?.hediffSet != null)
+            {
+                float step = pr.arcaneWeaknessClearPerDay * mult * (250f / 60000f);
                 ReduceHediffByName(p, "TM_ArcaneWeakness", step);
             }
 
@@ -185,7 +209,9 @@ namespace TorannMagic.Implants
                 if (pr.revealHiddenRadius > 0f)
                     sb.AppendLine(Tr("TM_ImplantStat_RevealHidden", "Reveals invisible enemies within {0} cells", (pr.revealHiddenRadius * mult).ToString("F0")));
                 if (pr.manaSicknessClearPerDay > 0f)
-                    sb.AppendLine(Tr("TM_ImplantStat_PurgeManaSickness", "Purges Mana Sickness & Arcane Weakness"));
+                    sb.AppendLine(Tr("TM_ImplantStat_PurgeManaSicknessOnly", "Purges Mana Sickness ({0} severity/day)", (pr.manaSicknessClearPerDay * mult).ToString("0.##")));
+                if (pr.arcaneWeaknessClearPerDay > 0f)
+                    sb.AppendLine(Tr("TM_ImplantStat_PurgeArcaneWeakness", "Purges Arcane Weakness (-{0} severity/day, on top of natural recovery)", (pr.arcaneWeaknessClearPerDay * mult).ToString("0.#")));
                 if (pr.chemicalToleranceClearPerDay > 0f)
                     sb.AppendLine(Tr("TM_ImplantStat_PurgeTolerance", "Accelerates potion & Syrrium tolerance recovery"));
                 return sb.Length > 0 ? sb.ToString().TrimEnd() : null;
@@ -279,6 +305,68 @@ namespace TorannMagic.Implants
                     coolDown += resCd;
                 }
             }
+        }
+
+        public static bool HasOverchargedImplant(Pawn pawn)
+        {
+            List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0) return false;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffComp_ArcaneImplant comp = hediffs[i]?.TryGetComp<HediffComp_ArcaneImplant>();
+                if (comp != null && comp.IsOvercharged)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// In poor ambient mana (&lt; 50%), a Pure Mana Crystal-overcharged implant feeds the mage's mana
+        /// autonomously (+50% pure crystal efficiency, preventing poor-zone mana drain) at the cost of
+        /// accelerated consumption of its remaining 7-day crystal charge.
+        /// </summary>
+        public static bool TryConsumeOverchargedImplantForPoorMana(Pawn pawn, float cellDensity, bool activelyRefillingMana, out int burnedExtraTicks)
+        {
+            burnedExtraTicks = 0;
+            List<Hediff> hediffs = pawn?.health?.hediffSet?.hediffs;
+            if (hediffs == null || hediffs.Count == 0) return false;
+
+            HediffComp_ArcaneImplant best = null;
+            for (int i = 0; i < hediffs.Count; i++)
+            {
+                HediffComp_ArcaneImplant comp = hediffs[i]?.TryGetComp<HediffComp_ArcaneImplant>();
+                if (comp != null && comp.IsOvercharged)
+                {
+                    if (best == null || comp.OverchargeTicksRemaining > best.OverchargeTicksRemaining)
+                        best = comp;
+                }
+            }
+            if (best == null) return false;
+
+            float deficit01 = Mathf.Clamp01((0.50f - cellDensity) / 0.50f);
+            int targetExtraTicks = activelyRefillingMana
+                ? Mathf.RoundToInt(Mathf.Lerp(240f, 750f, deficit01))
+                : Mathf.RoundToInt(Mathf.Lerp(90f, 240f, deficit01));
+
+            int remainingToBurn = targetExtraTicks;
+            burnedExtraTicks += best.ConsumeOverchargeTicks(remainingToBurn);
+            remainingToBurn -= burnedExtraTicks;
+
+            if (remainingToBurn > 0)
+            {
+                for (int i = 0; i < hediffs.Count && remainingToBurn > 0; i++)
+                {
+                    HediffComp_ArcaneImplant comp = hediffs[i]?.TryGetComp<HediffComp_ArcaneImplant>();
+                    if (comp != null && comp.IsOvercharged)
+                    {
+                        int c = comp.ConsumeOverchargeTicks(remainingToBurn);
+                        burnedExtraTicks += c;
+                        remainingToBurn -= c;
+                    }
+                }
+            }
+
+            return burnedExtraTicks > 0;
         }
     }
 }

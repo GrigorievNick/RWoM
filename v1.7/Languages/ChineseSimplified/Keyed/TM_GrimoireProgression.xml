@@ -224,4 +224,19 @@
   <TM_ProgressionEmpathAttunementAction>共情师调谐：100白银，1小时（和平试炼）</TM_ProgressionEmpathAttunementAction>
   <TM_ProgressionEmpathAttunementNeedsOffering>需要一堆至少100白银的可获取物资，或已随身携带的100白银。</TM_ProgressionEmpathAttunementNeedsOffering>
   <TM_SpiritRebirthCastUnavailable>灵魂当前形态无法使用此能力。</TM_SpiritRebirthCastUnavailable>
+  <TM_ProgressionBookTrialIncomplete>请先完成{0}的基础试炼（请查看魔导书 -> 进阶，或在大型魔法阵进行调谐）。</TM_ProgressionBookTrialIncomplete>
+  <TM_ProgressionBookMasterTrialIncomplete>请先完成{0}的精通试炼（请查看魔导书 -> 进阶，或在大型魔法阵进行调谐）。</TM_ProgressionBookMasterTrialIncomplete>
+  <TM_ProgressionBookNeedsAdeptFirst>需要先在{0}达到进阶阶段，才能研读其大师典籍。</TM_ProgressionBookNeedsAdeptFirst>
+  <TM_ProgressionBookStageAlreadyCompleted>{0}已经完成了{2}的{1}阶段入门。</TM_ProgressionBookStageAlreadyCompleted>
+  <TM_ProgressionBookChooseBranchMenu>请从右键菜单中选择具体的学派分支进行入门。</TM_ProgressionBookChooseBranchMenu>
+  <TM_ProgressionBookRequiresDiscipline>需要处于{1}阶段的{0}（或在魔法阵进行兼职觉醒）。</TM_ProgressionBookRequiresDiscipline>
+  <TM_ProgressionBookConvertClassicFirst>{0}使用的是经典职业系统；请先转换为新职业成长系统后再研读阶段典籍。</TM_ProgressionBookConvertClassicFirst>
+  <TM_GrimoirePanel_Progression>进度</TM_GrimoirePanel_Progression>
+  <TM_GrimoirePanel_InProgress>进行中</TM_GrimoirePanel_InProgress>
+  <TM_GrimoirePanel_DoneAlt>✓ 已完成（替代）</TM_GrimoirePanel_DoneAlt>
+  <TM_GrimoirePanel_SummonsLabel>维持召唤</TM_GrimoirePanel_SummonsLabel>
+  <TM_GrimoirePanel_ServantControlLabel>仆从控制</TM_GrimoirePanel_ServantControlLabel>
+  <TM_GrimoirePanel_Notes>备注与选项</TM_GrimoirePanel_Notes>
+  <TM_GrimoirePanel_SpiritRebirth>灵魂重生</TM_GrimoirePanel_SpiritRebirth>
+  <TM_GrimoirePanel_SoulStone>灵魂 / 灵魂石</TM_GrimoirePanel_SoulStone>
 </LanguageData>

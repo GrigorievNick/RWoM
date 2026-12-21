@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ==================== Officiant roles for Witch Hunters and Martial Creed ==================== -->
+
+  <AbilityGroupDef>
+    <defName>TM_Witchfinder</defName>
+    <cooldownTicks>180000</cooldownTicks>
+  </AbilityGroupDef>
+
+  <AbilityGroupDef>
+    <defName>TM_Drillmaster</defName>
+    <cooldownTicks>120000</cooldownTicks>
+  </AbilityGroupDef>
+
+  <AbilityDef>
+    <defName>TM_Witchfinder_Brand</defName>
+    <label>nullifying brand</label>
+    <description>The witchfinder sears a sigil of severance onto a spellcaster. For about 6 hours the target cannot cast magical spells, and half of their current mana is burned away. Works whether or not Aether Flow is enabled.</description>
+    <groupDef>TM_Witchfinder</groupDef>
+    <iconPath>UI/dispelbranding</iconPath>
+    <warmupMoteSocialSymbol>UI/dispelbranding</warmupMoteSocialSymbol>
+    <hotKey>Misc12</hotKey>
+    <jobDef>TMCastIdeoAbility</jobDef>
+    <stunTargetWhileCasting>False</stunTargetWhileCasting>
+    <showPsycastEffects>False</showPsycastEffects>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <showCastingProgressBar>True</showCastingProgressBar>
+    <uiOrder>1</uiOrder>
+    <comps>
+      <li Class="TorannMagic.Ideology.CompProperties_TMWitchBrand">
+        <hediffDef>TM_WitchfinderBrandHD</hediffDef>
+        <manaBurnFraction>0.5</manaBurnFraction>
+      </li>
+    </comps>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>True</drawAimPie>
+      <range>24.9</range>
+      <warmupTime>2.0</warmupTime>
+      <requireLineOfSight>True</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>TM_Witchfinder_Ward</defName>
+    <label>ward against sorcery</label>
+    <description>The witchfinder leads a short litany of warding. The witchfinder and allies within 7 cells gain +35% harmony armor (protection from holy, shadow and death magic) and -40% psychic sensitivity for about 12 hours.</description>
+    <groupDef>TM_Witchfinder</groupDef>
+    <iconPath>UI/priest_ward</iconPath>
+    <warmupMoteSocialSymbol>UI/priest_ward</warmupMoteSocialSymbol>
+    <hotKey>Misc12</hotKey>
+    <jobDef>TMCastIdeoAbility</jobDef>
+    <targetRequired>False</targetRequired>
+    <stunTargetWhileCasting>False</stunTargetWhileCasting>
+    <showPsycastEffects>False</showPsycastEffects>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <showCastingProgressBar>True</showCastingProgressBar>
+    <uiOrder>2</uiOrder>
+    <comps>
+      <li Class="TorannMagic.Ideology.CompProperties_TMAllyAura">
+        <hediffDef>TM_WitchfinderWardHD</hediffDef>
+        <radius>7</radius>
+      </li>
+    </comps>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>False</drawAimPie>
+      <range>-1</range>
+      <warmupTime>3.0</warmupTime>
+      <requireLineOfSight>False</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>TM_Drillmaster_Rally</defName>
+    <label>drill command</label>
+    <description>The drillmaster barks a battle drill. The drillmaster and allies within 9 cells move faster, aim and swing quicker and shrug off pain shock for about 6 hours. Warriors immediately recover 25% of their stamina.</description>
+    <groupDef>TM_Drillmaster</groupDef>
+    <iconPath>UI/tm_commanderrally</iconPath>
+    <warmupMoteSocialSymbol>UI/tm_commanderrally</warmupMoteSocialSymbol>
+    <hotKey>Misc12</hotKey>
+    <jobDef>TMCastIdeoAbility</jobDef>
+    <targetRequired>False</targetRequired>
+    <stunTargetWhileCasting>False</stunTargetWhileCasting>
+    <showPsycastEffects>False</showPsycastEffects>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <showCastingProgressBar>True</showCastingProgressBar>
+    <uiOrder>1</uiOrder>
+    <comps>
+      <li Class="TorannMagic.Ideology.CompProperties_TMAllyAura">
+        <hediffDef>TM_DrillmasterRallyHD</hediffDef>
+        <radius>9</radius>
+        <staminaRestoreFraction>0.25</staminaRestoreFraction>
+      </li>
+    </comps>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>False</drawAimPie>
+      <range>-1</range>
+      <warmupTime>2.0</warmupTime>
+      <requireLineOfSight>False</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>TM_Drillmaster_Discipline</defName>
+    <label>iron discipline</label>
+    <description>The drillmaster hardens one ally's resolve. For about a day the target feels 40% less pain, is harder to break mentally and works 10% faster.</description>
+    <groupDef>TM_Drillmaster</groupDef>
+    <iconPath>UI/fortitude</iconPath>
+    <warmupMoteSocialSymbol>UI/fortitude</warmupMoteSocialSymbol>
+    <hotKey>Misc12</hotKey>
+    <jobDef>TMCastIdeoAbility</jobDef>
+    <stunTargetWhileCasting>False</stunTargetWhileCasting>
+    <showPsycastEffects>False</showPsycastEffects>
+    <displayGizmoWhileUndrafted>True</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>False</disableGizmoWhileUndrafted>
+    <showCastingProgressBar>True</showCastingProgressBar>
+    <uiOrder>2</uiOrder>
+    <comps>
+      <li Class="TorannMagic.Ideology.CompProperties_TMAllyAura">
+        <hediffDef>TM_IronDisciplineHD</hediffDef>
+        <targetOnly>true</targetOnly>
+      </li>
+    </comps>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>True</drawAimPie>
+      <range>14.9</range>
+      <warmupTime>2.0</warmupTime>
+      <requireLineOfSight>True</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>true</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <HediffDef>
+    <defName>TM_WitchfinderBrandHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>nullifying brand</label>
+    <description>A witchfinder's sigil of severance. This pawn cannot cast magical spells until the brand fades.</description>
+    <defaultLabelColor>(0.85, 0.75, 0.45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-4.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>severed</label>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_WitchfinderWardHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>ward against sorcery</label>
+    <description>A witchfinder's litany shields this pawn from hostile magic.</description>
+    <defaultLabelColor>(0.85, 0.75, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-2.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ArmorRating_Alignment>0.35</ArmorRating_Alignment>
+          <PsychicSensitivity>-0.4</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_DrillmasterRallyHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>drill command</label>
+    <description>Following a drillmaster's battle drill: faster movement, quicker attacks and resistance to pain shock.</description>
+    <defaultLabelColor>(0.95, 0.62, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-4.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>0.4</MoveSpeed>
+          <PainShockThreshold>0.15</PainShockThreshold>
+        </statOffsets>
+        <statFactors>
+          <AimingDelayFactor>0.85</AimingDelayFactor>
+          <MeleeCooldownFactor>0.85</MeleeCooldownFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>TM_IronDisciplineHD</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>iron discipline</label>
+    <description>A drillmaster has hardened this pawn's resolve: less pain, steadier nerves and harder work.</description>
+    <defaultLabelColor>(0.95, 0.62, 0.35)</defaultLabelColor>
+    <isBad>false</isBad>
+    <initialSeverity>1.0</initialSeverity>
+    <maxSeverity>1.0</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-1.0</severityPerDay>
+        <showHoursToRecover>true</showHoursToRecover>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.6</painFactor>
+        <statOffsets>
+          <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+          <WorkSpeedGlobal>0.10</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <PreceptDef ParentName="TM_PreceptRoleMultiBase">
+    <defName>TM_IdeoRole_Witchfinder</defName>
+    <preceptClass>TorannMagic.Ideology.TM_Precept_RoleVoidSeeker</preceptClass>
+    <label>witchfinder</label>
+    <description>A sworn hunter of rogue sorcery. The witchfinder leads the sever magic ritual, can brand spellcasters to cut them off from the mana weave and wards allies against hostile magic.</description>
+    <iconPath>Ideology/SeverMagic</iconPath>
+    <nameMaker>TM_NamerRoleWitchfinder</nameMaker>
+    <displayOrderInImpact>102</displayOrderInImpact>
+    <restrictToSupremeGenderChance>0.5</restrictToSupremeGenderChance>
+    <convertPowerFactor>1</convertPowerFactor>
+    <expectationsOffset>2</expectationsOffset>
+    <canRemoveInUI>false</canRemoveInUI>
+    <roleApparelRequirements Inherit="False">
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>UpperHead</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_CowboyHat</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>Torso</li>
+            <li>Shoulders</li>
+            <li>Arms</li>
+            <li>Legs</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Duster</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>UpperHead</li>
+            <li>FullHead</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_HatHood</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+    </roleApparelRequirements>
+    <roleApparelRequirementCountCurve>
+      <points>
+        <li>(0.5, 1)</li>
+        <li>(1.0, 2)</li>
+      </points>
+    </roleApparelRequirementCountCurve>
+    <grantedAbilities>
+      <li>TM_Witchfinder_Brand</li>
+      <li>TM_Witchfinder_Ward</li>
+    </grantedAbilities>
+    <roleRequiredWorkTags><li>Violent</li></roleRequiredWorkTags>
+    <roleTags><li>Witchfinder</li></roleTags>
+    <requiredMemes>
+      <li>TM_WitchHunters</li>
+    </requiredMemes>
+  </PreceptDef>
+
+  <PreceptDef ParentName="TM_PreceptRoleMultiBase">
+    <defName>TM_IdeoRole_Drillmaster</defName>
+    <preceptClass>TorannMagic.Ideology.TM_Precept_RoleVoidSeeker</preceptClass>
+    <label>drillmaster</label>
+    <description>The keeper of the martial creed. The drillmaster leads the bestow might ritual, drills allies into a faster and steadier fighting force and hardens individual warriors with iron discipline.</description>
+    <iconPath>Ideology/Fighters</iconPath>
+    <nameMaker>TM_NamerRoleDrillmaster</nameMaker>
+    <displayOrderInImpact>103</displayOrderInImpact>
+    <restrictToSupremeGenderChance>0.5</restrictToSupremeGenderChance>
+    <convertPowerFactor>1</convertPowerFactor>
+    <expectationsOffset>2</expectationsOffset>
+    <canRemoveInUI>false</canRemoveInUI>
+    <roleApparelRequirements Inherit="False">
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>UpperHead</li>
+            <li>FullHead</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_SimpleHelmet</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>Torso</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_FlakVest</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+      <li>
+        <requirement>
+          <bodyPartGroupsMatchAny>
+            <li>Torso</li>
+            <li>Shoulders</li>
+            <li>Arms</li>
+          </bodyPartGroupsMatchAny>
+          <requiredDefs>
+            <li>Apparel_Parka</li>
+          </requiredDefs>
+        </requirement>
+      </li>
+    </roleApparelRequirements>
+    <roleApparelRequirementCountCurve>
+      <points>
+        <li>(0.5, 1)</li>
+        <li>(1.0, 2)</li>
+      </points>
+    </roleApparelRequirementCountCurve>
+    <grantedAbilities>
+      <li>TM_Drillmaster_Rally</li>
+      <li>TM_Drillmaster_Discipline</li>
+    </grantedAbilities>
+    <roleRequiredWorkTags><li>Violent</li></roleRequiredWorkTags>
+    <roleTags><li>Drillmaster</li></roleTags>
+    <requiredMemes>
+      <li>TM_MartialCreed</li>
+    </requiredMemes>
+  </PreceptDef>
+
+  <RulePackDef>
+    <defName>TM_NamerRoleWitchfinder</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_roleName(p=6)->[firstPart][secondPart]</li>
+        <li>r_roleName(p=2)->witchfinder</li>
+        <li>firstPart->witch</li>
+        <li>firstPart->hex</li>
+        <li>firstPart->null</li>
+        <li>firstPart->ash</li>
+        <li>firstPart->iron</li>
+        <li>secondPart->finder</li>
+        <li>secondPart->warden</li>
+        <li>secondPart->breaker</li>
+        <li>secondPart->judge</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>TM_NamerRoleDrillmaster</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_roleName(p=6)->[firstPart][secondPart]</li>
+        <li>r_roleName(p=2)->drillmaster</li>
+        <li>firstPart->drill</li>
+        <li>firstPart->war</li>
+        <li>firstPart->blade</li>
+        <li>firstPart->shield</li>
+        <li>firstPart->iron</li>
+        <li>secondPart->master</li>
+        <li>secondPart->sergeant</li>
+        <li>secondPart->marshal</li>
+        <li>secondPart->captain</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

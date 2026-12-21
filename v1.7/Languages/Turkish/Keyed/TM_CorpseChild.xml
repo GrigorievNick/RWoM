@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <TM_CorpseChild>Ceset Çocuk</TM_CorpseChild>
+  <TM_CorpseChildConsume>Cesedi özümse</TM_CorpseChildConsume>
+  <TM_CorpseChildDesc>Sınıf deneyimi kazanmak için insansı cesetleri özümse. Yetenek veya sınıf sahibi bedenler yetenek de sunabilir. Bu yol sınıf kitapları yerine özümseme yoluyla ilerler.</TM_CorpseChildDesc>
+  <TM_CorpseChildPreview>{0} • {1} TP • Aktif {2} • Pasif {3}</TM_CorpseChildPreview>
+  <TM_CorpseChildLearnedPassive>Pasif yetenek öğrenildi: {0}.</TM_CorpseChildLearnedPassive>
+  <TM_CorpseChildFed>Ceset özümsendi. {1}, {0} TP kazandı.</TM_CorpseChildFed>
+  <TM_CorpseChildUnavailable>Bu beden şu anda özümsenemez.</TM_CorpseChildUnavailable>
+  <TM_CorpseChildPending>Önce Büyü Kitabındaki bekleyen yetenekleri seç veya reddet.</TM_CorpseChildPending>
+  <TM_CorpseChildOnlyBodies>Bu yol, yeni yetenekleri ceset özümseyerek öğrenir.</TM_CorpseChildOnlyBodies>
+  <TM_CorpseChildDiscard>Kalan seçimleri reddet</TM_CorpseChildDiscard>
+  <TM_CorpseChildTraining>Özümseme eğitimi {0}/{1}</TM_CorpseChildTraining>
+  <TM_CorpseChildTrainingTip>Her kademe yetenek şansına 2,5 yüzde puanı ekler. Aşama dönüm noktaları 3 beden, 2 yetenekli beden ve 3 eğitilmiş beden gerektirir. İlerleme: {0}, {1}, {2}.</TM_CorpseChildTrainingTip>
+  <TM_CorpseChildTrainCost>{0} dalından 5 sınıf puanı harca</TM_CorpseChildTrainCost>
+  <TM_CorpseChildCannotTrain>Bu kademe seçili dalla satın alınamaz.</TM_CorpseChildCannotTrain>
+</LanguageData>

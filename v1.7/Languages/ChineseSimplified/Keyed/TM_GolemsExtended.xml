@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_GolemParryText>格挡！</TM_GolemParryText>
+  <TM_GolemCounterText>反击！</TM_GolemCounterText>
+  <TM_GolemEnergyBar>魔像能量</TM_GolemEnergyBar>
+  <TM_GolemEnergyBarDesc>魔像当前能量。白线为休息阈值（{0}）：低于该值时魔像会返回工作台充能。</TM_GolemEnergyBarDesc>
+  <TM_GolemRestIdle>空闲时休眠</TM_GolemRestIdle>
+  <TM_GolemRestIdleDesc>魔像在无需工作时会在工作台内休眠充能。\n\n以下情况会自动唤醒：\n- 其魔像师被征召\n- 其魔像师在本地图组建商队\n- 敌人进入威胁范围\n\n上述条件消失10秒后再次休眠。</TM_GolemRestIdleDesc>
+  <TM_GolemRestAway>{0} 正在此处休眠。商队出发时会遗留休眠中的魔像，请先征召其魔像师以唤醒它。</TM_GolemRestAway>
+  <TM_GolemCaravanWoke>已唤醒 {0} 个休眠魔像以加入商队。</TM_GolemCaravanWoke>
+  <TM_GolemCaravanWaitingDormant>商队正在等待在工作台休眠（能量不足）的 {0}。请唤醒它或将其移出商队。</TM_GolemCaravanWaitingDormant>
+  <TM_EnergyCoreInstalled>已安装能量核心：再生 x{0}，容量 x{1}</TM_EnergyCoreInstalled>
+  <TM_EnergyCoreInstalledMsg>已在 {0} 中安装能量核心。</TM_EnergyCoreInstalledMsg>
+  <TM_GolemRuneCarved>已在 {1} 的 {2} 上铭刻 {0}。</TM_GolemRuneCarved>
+  <TM_GolemRuneFailed>{0} 未能在 {1} 的 {2} 上铭刻符文：{3}</TM_GolemRuneFailed>
+  <TM_GolemRuneNeedsCarver>需要掌握符文雕刻的魔像师</TM_GolemRuneNeedsCarver>
+  <TM_GolemRuneNoGolem>工作台中没有休眠的魔像</TM_GolemRuneNoGolem>
+  <TM_GolemRuneNoPart>{0} 没有可用的同类部位（或没有可清除的符文）</TM_GolemRuneNoPart>
+  <TM_GolemRuneRefund>已跳过魔像符文任务：{0}。材料已返还。</TM_GolemRuneRefund>
+  <TM_GolemRuneScoured>{0} 的 {1} 上的符文已被清除。</TM_GolemRuneScoured>
+  <TM_GolemVesselStored>已储存 {0}</TM_GolemVesselStored>
+  <TM_GolemDrawingTip>返还魔像清醒时消耗能量的 {0}%。</TM_GolemDrawingTip>
+  <TM_GolemInspectRunes>符文：{0}</TM_GolemInspectRunes>
+  <TM_GolemInspectTattoos>纹身：{0}</TM_GolemInspectTattoos>
+  <TM_ConcentratorActive>本地图魔像充能速度：+{0}%</TM_ConcentratorActive>
+  <TM_ConcentratorInactive>未激活：每张地图最多只有 {0} 个聚能器生效。</TM_ConcentratorInactive>
+  <TM_SphereAttuned>魔法球体已调谐为：{0}。</TM_SphereAttuned>
+  <TM_SphereElementInspect>元素：{0}</TM_SphereElementInspect>
+  <TM_SphereElement_Arcane>奥术</TM_SphereElement_Arcane>
+  <TM_SphereElement_Death>死亡</TM_SphereElement_Death>
+  <TM_SphereElement_Earth>大地</TM_SphereElement_Earth>
+  <TM_SphereElement_Fire>火焰</TM_SphereElement_Fire>
+  <TM_SphereElement_Ice>寒冰</TM_SphereElement_Ice>
+  <TM_SphereElement_Lightning>雷电</TM_SphereElement_Lightning>
+  <TM_SphereHoldFire>停止开火</TM_SphereHoldFire>
+  <TM_SphereHoldFireDesc>阻止魔法球体自动施放法术弹。冰球仍会扑灭火焰。</TM_SphereHoldFireDesc>
+  <TM_SphereHoldingFire>停火中</TM_SphereHoldingFire>
+  <TM_CrabPylonInspect>充能塔：为 {0} 格内魔像充能（上次脉冲提供 {1} 能量）</TM_CrabPylonInspect>
+  <TM_WardInspect>屏障：每次拦截 {0}，每 {1} 秒触发，半径 {2} 格</TM_WardInspect>
+  <TM_WardCount>已拦截射击：{0}</TM_WardCount>
+  <TM_ManaSphereInspect>法力：每 {1} 秒向 {2} 格内每位法师提供 {0}% 法力（每 1% 消耗 {3} 能量）。已提供：{4}%</TM_ManaSphereInspect>
+  <TM_GolemEnchantGolem>使用 {1} 附魔 {0}</TM_GolemEnchantGolem>
+  <TM_GolemEnchantNoGolem>魔像正在活动或尚未建成</TM_GolemEnchantNoGolem>
+  <TM_GolemEnchantNeedMana>需要至少 50% 法力</TM_GolemEnchantNeedMana>
+  <TM_GolemEnchantReplaces>替换 {0}</TM_GolemEnchantReplaces>
+  <TM_GolemEnchantDone>{0} 已附魔：{1}（{2}）。</TM_GolemEnchantDone>
+  <TM_GolemEnchantInspect>已附魔：{0}（{1}）</TM_GolemEnchantInspect>
+  <TM_GolemEnchantTier1>次级</TM_GolemEnchantTier1>
+  <TM_GolemEnchantTier2>普通</TM_GolemEnchantTier2>
+  <TM_GolemEnchantTier3>强效</TM_GolemEnchantTier3>
+  <TM_GolemEnchantEffect_maxMP>储量（+能量上限）</TM_GolemEnchantEffect_maxMP>
+  <TM_GolemEnchantEffect_mpRegenRate>再生（+充能速度）</TM_GolemEnchantEffect_mpRegenRate>
+  <TM_GolemEnchantEffect_mpCost>节流（-能量消耗）</TM_GolemEnchantEffect_mpCost>
+  <TM_GolemEnchantEffect_coolDown>加速（+速度）</TM_GolemEnchantEffect_coolDown>
+  <TM_GolemEnchantEffect_arcaneDmg>奥术伤害（+伤害）</TM_GolemEnchantEffect_arcaneDmg>
+  <TM_GolemEnchantEffect_arcaneRes>奥术抗性（-受到伤害）</TM_GolemEnchantEffect_arcaneRes>
+  <TM_GolemEnchantEffect_xpGain>智慧（+持续时间）</TM_GolemEnchantEffect_xpGain>
+  <TM_ArcaneBrandBonus>+{0} 魔法</TM_ArcaneBrandBonus>
+</LanguageData>
