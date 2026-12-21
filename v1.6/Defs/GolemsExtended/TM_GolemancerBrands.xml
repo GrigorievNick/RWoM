@@ -188,6 +188,16 @@ Brands are a semi-permanent form of magic that link two pawns. They need a const
     <learnChance>0</learnChance>
     <learnItem>SpellOf_BrandArcane</learnItem>
     <restrictedAbility>true</restrictedAbility>
+    <modExtensions>
+      <!-- battle branding casts it only on magic users and spell-casting golems -->
+      <li Class="TorannMagic.BrandTargetsExtension">
+        <magicUsersOnly>true</magicUsersOnly>
+        <alsoRaces>
+          <li>TM_GhostGolem</li>
+          <li>TM_MagicSphereGolem</li>
+        </alsoRaces>
+      </li>
+    </modExtensions>
     <MainVerb Class="AbilityUser.VerbProperties_Ability">
       <verbClass>TorannMagic.Golems.Extended.Verb_BrandArcane</verbClass>
       <tooltipShowProjectileDamage>false</tooltipShowProjectileDamage>
