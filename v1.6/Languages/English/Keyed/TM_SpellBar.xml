@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Spells ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Spells ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Show or hide all spell and skill buttons. While hidden, the {0} you used most recently stay on the bar.\n\nRight-click for a list of all spells to cast from.</TM_SpellBar_Desc>
+</LanguageData>
