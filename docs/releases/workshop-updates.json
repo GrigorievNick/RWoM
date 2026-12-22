@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.112",
+      "version": "1.7.2.113",
       "updatedDate": "2026-12-22",
       "changelog": [
+        {
+          "version": "1.7.2.113",
+          "date": "2026-12-22",
+          "note": "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
+        },
         {
           "version": "1.7.2.112",
           "date": "2026-12-22",
@@ -64,11 +69,6 @@
           "version": "1.7.2.102",
           "date": "2026-12-18",
           "note": "Medieval Aether buildings & source UI, undead mana reserve & upkeep rebalance, Tree of Knowledge starvation, mana crystal economy, Wild Mana Bloom limits"
-        },
-        {
-          "version": "1.7.2.101",
-          "date": "2026-12-17",
-          "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
         }
       ]
     },

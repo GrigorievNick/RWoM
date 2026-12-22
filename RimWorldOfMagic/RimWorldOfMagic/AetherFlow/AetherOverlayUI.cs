@@ -63,6 +63,8 @@ namespace TorannMagic.AetherFlow
         public override bool Visible =>
             base.Visible
             && MapComponent_AetherFlow.ShowWorldManaOverlay
+            && !WorldRendererUtility.WorldBackgroundNow
+            && WorldRendererUtility.CurrentWorldRenderMode == WorldRenderMode.Planet
             && (ModOptions.Settings.Instance == null || ModOptions.Settings.Instance.enableAetherFlow);
 
         public override IEnumerable Regenerate()
@@ -78,7 +80,8 @@ namespace TorannMagic.AetherFlow
 
         public override void Render()
         {
-            if (!Visible || planetLayer == null || planetLayer.TilesCount <= 0)
+            if (!Visible || planetLayer == null || planetLayer.TilesCount <= 0
+                || WorldRendererUtility.CurrentWorldRenderMode != WorldRenderMode.Planet)
                 return;
 
             if (ShouldRegenerate)
@@ -1188,7 +1191,8 @@ namespace TorannMagic.AetherFlow
 
         public static void DrawWorldGlobeOverlayHUD()
         {
-            if (!MapComponent_AetherFlow.ShowWorldManaOverlay || !WorldRendererUtility.WorldRendered)
+            if (!MapComponent_AetherFlow.ShowWorldManaOverlay
+                || WorldRendererUtility.CurrentWorldRenderMode != WorldRenderMode.Planet)
                 return;
             var wc = WorldComponent_AetherCurrents.Current;
             if (wc == null) return;
@@ -1376,7 +1380,7 @@ namespace TorannMagic.AetherFlow
                 MapComponent_AetherFlow.ShowManaFlowOverlay = false;
                 return;
             }
-            if (Find.CurrentMap == null || WorldRendererUtility.WorldRendered) return;
+            if (Find.CurrentMap == null || WorldRendererUtility.CurrentWorldRenderMode == WorldRenderMode.Planet) return;
 
             if (Find.Selector?.SingleSelectedThing is Pawn selectedPawn)
             {
@@ -1417,7 +1421,7 @@ namespace TorannMagic.AetherFlow
                 MapComponent_AetherFlow.ShowWorldManaOverlay = false;
                 return;
             }
-            if (!WorldRendererUtility.WorldRendered) return;
+            if (WorldRendererUtility.CurrentWorldRenderMode != WorldRenderMode.Planet) return;
 
             AetherOverlayUI.EnsureDefaultAetherHotkeysInitialized();
 

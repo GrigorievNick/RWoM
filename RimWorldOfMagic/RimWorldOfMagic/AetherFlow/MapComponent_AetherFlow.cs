@@ -1462,7 +1462,7 @@ namespace TorannMagic.AetherFlow
         {
             try
             {
-                return RimWorld.Planet.WorldRendererUtility.WorldRendered;
+                return RimWorld.Planet.WorldRendererUtility.CurrentWorldRenderMode == RimWorld.Planet.WorldRenderMode.Planet;
             }
             catch
             {
