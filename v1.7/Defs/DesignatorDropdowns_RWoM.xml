@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherWalls</defName>
+    <label>aether walls</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherDoors</defName>
+    <label>aether doors</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherPumps</defName>
+    <label>aether pumps</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherConduits</defName>
+    <label>aether conduits</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherOutlets</defName>
+    <label>aether outlets</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherCrystallizers</defName>
+    <label>aether crystallizers</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_AetherAstrolabes</defName>
+    <label>aether astrolabes</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_ManaCrucibles</defName>
+    <label>mana crucibles</label>
+  </DesignatorDropdownGroupDef>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_ManaStorage</defName>
+    <label>mana storage</label>
+  </DesignatorDropdownGroupDef>
+
+</Defs>

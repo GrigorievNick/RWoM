@@ -484,6 +484,7 @@
     <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
     <holdsRoof>true</holdsRoof>
     <designationCategory>TM_RWoM</designationCategory>
+    <designatorDropdown>TM_DD_AetherWalls</designatorDropdown>
     <staticSunShadowHeight>1.0</staticSunShadowHeight>
     <blockLight>true</blockLight>
     <canOverlapZones>false</canOverlapZones>
@@ -632,6 +633,7 @@
 
   <ThingDef ParentName="DoorBase" Name="TM_AetherDoorBase" Abstract="True">
     <designationCategory>TM_RWoM</designationCategory>
+    <designatorDropdown>TM_DD_AetherDoors</designatorDropdown>
     <stuffCategories Inherit="False">
       <li>Metallic</li>
       <li>Stony</li>
@@ -737,6 +739,7 @@
   <!-- #4 Selective Pump (4:B) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherPump</defName>
+    <designatorDropdown>TM_DD_AetherPumps</designatorDropdown>
     <label>selective aether pump</label>
     <description>Twin-flask selective siphon compressor. Lets you choose exactly which fraction to extract from the surrounding room air — Pure Mana, All Impurities, or a specific miasma such as Wild Aether exhaust — and pumps it through connected Aether Conduits to Crystallizers, Reservoirs, or Pump Outlets.</description>
     <thingClass>Building</thingClass>
@@ -800,6 +803,7 @@
   <!-- #5 Pump Conduit (5:A) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherConduit</defName>
+    <designatorDropdown>TM_DD_AetherConduits</designatorDropdown>
     <label>aether pump conduit</label>
     <description>Insulated steel-and-magicyte pipeline modeled after standard colony conduits. Runs cleanly beneath walls, doors, and floors, routing mana or miasmas drawn by Selective Pumps directly to Reservoirs, Crystallizers, and Pump Outlets.</description>
     <thingClass>Building</thingClass>
@@ -863,6 +867,7 @@
   <!-- #6 Pump Outlet (6:C) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherOutlet</defName>
+    <designatorDropdown>TM_DD_AetherOutlets</designatorDropdown>
     <label>aether pump outlet</label>
     <description>Slotted diffuser bollard with a manual shutoff handwheel. Releases mana or scrubbed miasmas arriving through an Aether Conduit network into the surrounding air — useful for pressurizing mage sanctums or venting Mana Crucible exhaust outdoors.</description>
     <thingClass>Building</thingClass>
@@ -919,6 +924,7 @@
   <!-- #7 Aether Reservoir (7:D) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherReservoir</defName>
+    <designatorDropdown>TM_DD_ManaStorage</designatorDropdown>
     <label>aether reservoir</label>
     <description>Spherical high-pressure storage vessel mounted in a structural steel cradle. Stores pure mana or a single captured miasma fraction from connected Aether Conduits (or ambient room surges) and feeds Crystallizers or Pump Outlets on demand.</description>
     <thingClass>Building</thingClass>
@@ -978,6 +984,7 @@
   <!-- #8 Aether Astrolabe / Leyline Scanner (8:C) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherAstrolabe</defName>
+    <designatorDropdown>TM_DD_AetherAstrolabes</designatorDropdown>
     <label>aether astrolabe</label>
     <description>Glass-domed gyroscopic leyline barometer with precision pressure gauges. Unlocks the 72-hour Leyline &amp; Aether Front forecast slider on the World Map and displays 24h and 48h mana weather forecasts for the colony.</description>
     <thingClass>Building</thingClass>
@@ -1038,6 +1045,7 @@
   <!-- #9 Mana & Miasma Crystallizer (9:C) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherCrystallizer</defName>
+    <designatorDropdown>TM_DD_AetherCrystallizers</designatorDropdown>
     <label>aether crystallizer</label>
     <description>Cryogenic condensation vat connected to Aether Conduits. Precipitates 500 units of pumped pure mana or captured miasma into solid Pure Mana Crystals or specialized Impurity Crystals (1 in-game day to form each crystal) without requiring colonist labor.</description>
     <thingClass>Building</thingClass>
@@ -1109,6 +1117,7 @@
   <!-- #11 Mana Crucible (11:E + 11-A Wild Surge Exhaust + 12-1 Alternative Crystal Modes) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_ManaCrucible</defName>
+    <designatorDropdown>TM_DD_ManaCrucibles</designatorDropdown>
     <label>mana crucible</label>
     <description>Compact workshop accelerator pillar that burns 1 Pure Mana Crystal per day to grant +300% work speed to all production workbenches within 6 cells (non-stacking). While operating on pure crystals, it vents volatile Wild Aether exhaust into the room — enclose the workshop with Aether Blocking Walls and evacuate the exhaust with a Selective Pump! Can also burn specialized Impurity Crystals for Anima workshop comfort (+180% speed &amp; +6 mood), Wild overclock (+400% speed), Necrotic undead maintenance (+350% speed), or Void arcane circle amplification.</description>
     <thingClass>Building</thingClass>
@@ -2620,6 +2629,7 @@
   <!-- Medieval Steam Aether Pump (1.4) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherPump_Medieval</defName>
+    <designatorDropdown>TM_DD_AetherPumps</designatorDropdown>
     <label>steam aether pump</label>
     <description>Cast-iron flywheel piston pump with a magicyte crystal valve. Moves mana or captured miasmas through connected conduits without electricity, at lower flow rate and pressure than the industrial Selective Aether Pump.</description>
     <thingClass>Building</thingClass>
@@ -2669,6 +2679,7 @@
   <!-- Neolithic Stone Aether Siphon (2.4) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherPump_Neolithic</defName>
+    <designatorDropdown>TM_DD_AetherPumps</designatorDropdown>
     <label>stone aether siphon</label>
     <description>Carved stone spout idol etched with shallow intake grooves. Gently draws ambient mana or impurities into connected stone troughs without electricity, at modest flow rate and low pressure.</description>
     <thingClass>Building</thingClass>
@@ -2717,6 +2728,7 @@
   <!-- Medieval Copper Aqueduct Conduit -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherConduit_Medieval</defName>
+    <designatorDropdown>TM_DD_AetherConduits</designatorDropdown>
     <label>copper aether conduit</label>
     <description>Riveted copper-and-timber aether pipe laid beneath floors and walls. Connects steam pumps, crystallizers, reservoirs, and valve outlets without industrial electricity.</description>
     <thingClass>Building</thingClass>
@@ -2772,6 +2784,7 @@
   <!-- Neolithic Carved Stone Trough -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherConduit_Neolithic</defName>
+    <designatorDropdown>TM_DD_AetherConduits</designatorDropdown>
     <label>stone aether trough</label>
     <description>Shallow carved stone channel hidden underneath floors and walls. Links stone siphons, chilled crystal basins, and rune stone outlets for tribal colonies.</description>
     <thingClass>Building</thingClass>
@@ -2826,6 +2839,7 @@
   <!-- Medieval Copper Valve Outlet (11.5) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherOutlet_Medieval</defName>
+    <designatorDropdown>TM_DD_AetherOutlets</designatorDropdown>
     <label>copper valve outlet</label>
     <description>Octagonal stone-and-copper basin diffuser fed by conduit pipes. Vents piped mana or impurities into the surrounding room at a gentler rate than the industrial Pump Outlet.</description>
     <thingClass>Building</thingClass>
@@ -2873,6 +2887,7 @@
   <!-- Neolithic Rune Stone Outlet (12.5) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherOutlet_Neolithic</defName>
+    <designatorDropdown>TM_DD_AetherOutlets</designatorDropdown>
     <label>rune stone outlet</label>
     <description>Rope-bound carved stone cap pierced by four radial vents. Releases channeled mana or miasma from stone troughs slowly into the open air.</description>
     <thingClass>Building</thingClass>
@@ -2920,6 +2935,7 @@
   <!-- Medieval Brass Armillary Table (3.3) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherAstrolabe_Medieval</defName>
+    <designatorDropdown>TM_DD_AetherAstrolabes</designatorDropdown>
     <label>armillary chart table</label>
     <description>Octagonal timber observatory table fitted with star charts, a brass globe, and a magnifying glass. Unlocks the Leyline &amp; Aether Front forecast on the World Map without needing electricity.</description>
     <thingClass>Building</thingClass>
@@ -2967,6 +2983,7 @@
   <!-- Neolithic Menhir Bone Observatory (4.6) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherAstrolabe_Neolithic</defName>
+    <designatorDropdown>TM_DD_AetherAstrolabes</designatorDropdown>
     <label>bone sundial observatory</label>
     <description>Tribal clay-and-bone alignment circle anchored by a glowing shard of magicyte. Reads shifting leyline tides on the World Map without industrial tools or electricity.</description>
     <thingClass>Building</thingClass>
@@ -3014,6 +3031,7 @@
   <!-- Medieval Alembic Crystallizer (5.5) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherCrystallizer_Medieval</defName>
+    <designatorDropdown>TM_DD_AetherCrystallizers</designatorDropdown>
     <label>alembic crystallizer</label>
     <description>Iron cooling trough crowned by a brass resonance bell. Slowly condenses piped mana or miasma into solid crystals (600 units per crystal, 1 in-game day to form) without electricity.</description>
     <thingClass>Building</thingClass>
@@ -3071,6 +3089,7 @@
   <!-- Neolithic Chilled Crystal Basin (6.6) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_AetherCrystallizer_Neolithic</defName>
+    <designatorDropdown>TM_DD_AetherCrystallizers</designatorDropdown>
     <label>chilled crystal basin</label>
     <description>Mossy boulder ring packed around a cold seed stone. Very slowly precipitates piped mana or impurities into raw crystals (700 units per crystal, 1 in-game day to form) with no metal or electricity required.</description>
     <thingClass>Building</thingClass>
@@ -3127,6 +3146,7 @@
   <!-- Medieval Alchemical Furnace Crucible (7.1) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_ManaCrucible_Medieval</defName>
+    <designatorDropdown>TM_DD_ManaCrucibles</designatorDropdown>
     <label>alchemical furnace crucible</label>
     <description>Brick-and-iron furnace heating a mana cauldron. Burns Mana Crystals to accelerate nearby workbenches within 4.9 cells (+160% speed on Pure Crystals), venting Wild Aether exhaust just like the industrial Mana Crucible.</description>
     <thingClass>Building</thingClass>
@@ -3203,6 +3223,7 @@
   <!-- Neolithic Rune Hearth Crucible (8.3) -->
   <ThingDef ParentName="BuildingBase">
     <defName>TM_ManaCrucible_Neolithic</defName>
+    <designatorDropdown>TM_DD_ManaCrucibles</designatorDropdown>
     <label>rune hearth crucible</label>
     <description>Carved granite slab etched with a spiral rune channel around an ash bowl. Burns Mana Crystals to give a gentle speed boost to nearby crafting benches within 3.9 cells (+85% speed on Pure Crystals), venting Wild Aether exhaust.</description>
     <thingClass>Building</thingClass>

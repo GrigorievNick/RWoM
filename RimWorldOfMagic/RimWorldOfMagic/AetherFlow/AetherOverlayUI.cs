@@ -174,12 +174,15 @@ namespace TorannMagic.AetherFlow
             int total = planetLayer.TilesCount;
             Color32[] perTile = new Color32[total];
             WorldGrid grid = Find.WorldGrid;
+            bool isOrbit = WorldComponent_AetherCurrents.IsOrbitLayer(planetLayer);
 
             for (int tid = 0; tid < total; tid++)
             {
                 PlanetTile pt = planetLayer.PlanetTileForID(tid);
                 Vector3 dir = grid.GetTileCenter(pt).normalized;
                 WorldAetherSample s = comp.SampleDirection(dir, ticksAhead);
+                if (isOrbit)
+                    s = WorldComponent_AetherCurrents.ApplyOrbitAttenuation(s);
 
                 Color c;
                 float alpha;
@@ -203,6 +206,9 @@ namespace TorannMagic.AetherFlow
                         Mathf.Clamp01(Mathf.Abs(s.EffectiveDensity - 0.95f) * 1.15f));
                     alpha = Mathf.Lerp(0.26f, 0.56f, contrast);
                 }
+
+                if (isOrbit)
+                    alpha *= 0.62f;
 
                 perTile[tid] = new Color(c.r, c.g, c.b, alpha);
             }
@@ -336,15 +342,16 @@ namespace TorannMagic.AetherFlow
 
             Vector3 origin = planetLayer.Origin;
             float surfR = planetLayer.Radius;
+            bool isOrbit = WorldComponent_AetherCurrents.IsOrbitLayer(planetLayer);
             Vector3 camOffset = cam.transform.position - origin;
             Vector3 camDir = camOffset.sqrMagnitude > 1e-4f ? camOffset.normalized : Vector3.back;
             float camAlt = Mathf.Max(40f, camOffset.magnitude - surfR);
             float zoomScale = Mathf.Clamp(camAlt / 360f, 0.28f, 1.55f);
 
             float r = surfR * 1.007f;
-            float baseHalfW = surfR * 0.0022f * Mathf.Pow(zoomScale, 0.75f);
+            float baseHalfW = surfR * 0.0022f * Mathf.Pow(zoomScale, 0.75f) * (isOrbit ? 0.78f : 1f);
             float nodeAngleRad = 0.015f * Mathf.Pow(zoomScale, 0.80f);
-            float angularSpeedScale = 0.22f * Mathf.Pow(zoomScale, 0.65f);
+            float angularSpeedScale = 0.22f * Mathf.Pow(zoomScale, 0.65f) * (isOrbit ? WorldComponent_AetherCurrents.OrbitWindMultiplier : 1f);
 
             int subSteps = 1;
             if (!globePrewarmed)
@@ -432,10 +439,12 @@ namespace TorannMagic.AetherFlow
                 if ((p.Dir0 - p.Dir5).sqrMagnitude < 1e-6f) continue;
 
                 float lifeFade = Mathf.Sin(Mathf.Clamp01(p.Age / p.MaxAge) * Mathf.PI);
-                float fade = lifeFade * ComputeLayerBorderFade(p.Dir0);
+                float fade = lifeFade * ComputeLayerBorderFade(p.Dir0) * (isOrbit ? 0.74f : 1f);
                 if (fade < 0.08f) continue;
 
                 WorldAetherSample sample = comp.SampleDirection(p.Dir0, ticksAhead);
+                if (isOrbit)
+                    sample = WorldComponent_AetherCurrents.ApplyOrbitAttenuation(sample);
                 int band;
                 if (sample.DominantFront == AetherFrontKind.Storm)
                     band = AetherStreamlineRenderer.BandWildMagenta;

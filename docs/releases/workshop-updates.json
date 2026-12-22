@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.111",
+      "version": "1.7.2.112",
       "updatedDate": "2026-12-22",
       "changelog": [
+        {
+          "version": "1.7.2.112",
+          "date": "2026-12-22",
+          "note": "Attenuated Orbital Aether Currents on OrbitLayer; DesignatorDropdownGroupDef cleanup for TM_RWoM (9 core + Odyssey groups, 9-language labels); split Odyssey buildings into RWoM Ship (TM_RWoM_Odyssey) tab; optional medievalAtlasRecipes toggle for Colony Heart & Sub-Core (no Plasteel/Components; uses DankPyon_IronIngot with Medieval Overhaul)."
+        },
         {
           "version": "1.7.2.111",
           "date": "2026-12-22",
@@ -64,11 +69,6 @@
           "version": "1.7.2.101",
           "date": "2026-12-17",
           "note": "Draggable HUD Mana/Resource Tracker across 8 languages, Undead ambient Aether upkeep with Necromancer mana fallback, 400-HP Undead 0% pain & temporary-disable collapse fix, Brightmage Shield Belt & indoor/night artificial light charging fixes, 100+ cost spell (Explosion!) Aether-starved pocket non-lethal coma & surcharge cap fix, Claim Mastery Tome & Mage Tower gizmo icons, and DrawSilhouettes null-reference crash fix"
-        },
-        {
-          "version": "1.7.2.100",
-          "date": "2026-12-17",
-          "note": "Hotfix: make all solid natural rock cliffs 100% mana-impermeable under thin rock roofs and open sky (except Magicyte ore veins), and allow Heart of the Colony and Atlas Sub-Cores to support roofs in wide chambers"
         }
       ]
     },
@@ -102,9 +102,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.35",
-      "updatedDate": "2026-12-21",
+      "version": "1.7.2.36",
+      "updatedDate": "2026-12-22",
       "changelog": [
+        {
+          "version": "1.7.2.36",
+          "date": "2026-12-22",
+          "note": "Added VGE TM_GiantMagicalThruster (3x3, 4-view art, linked to GravEngine/TM_MagicalGravEngine/VGE engines, placed in RWoM Ship tab & thruster dropdown) and Royalty throne-room brazier compatibility for TM_AetherDraftBrazier."
+        },
         {
           "version": "1.7.2.35",
           "date": "2026-12-21",

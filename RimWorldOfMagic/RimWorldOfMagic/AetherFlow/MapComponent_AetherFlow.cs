@@ -1675,6 +1675,8 @@ namespace TorannMagic.AetherFlow
                 if (tile.Valid)
                 {
                     WorldAetherSample sample = wc.SampleTile(tile, 0);
+                    if (SafeIsVacuumMap(map) && !WorldComponent_AetherCurrents.IsOrbitTile(tile))
+                        sample = WorldComponent_AetherCurrents.ApplyOrbitAttenuation(sample);
                     if (relativeFloor < 0)
                     {
                         // MultiFloors / Z-Levels: Living World subterranean floor maps are naturally sheltered from surface gales
@@ -1767,7 +1769,7 @@ namespace TorannMagic.AetherFlow
             Vector2 wind = isVacuum ? ws.LocalWind2D : EvaluateLocalWeatherModulatedWind(ws.LocalWind2D, nowTicks);
 
             if (isVacuum)
-                boundaryDensity = Mathf.Min(boundaryDensity, 0.12f);
+                boundaryDensity = Mathf.Min(boundaryDensity, 0.15f);
 
             var gcm = map?.gameConditionManager;
             if (gcm != null)

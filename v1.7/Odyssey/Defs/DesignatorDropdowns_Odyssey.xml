@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <DesignatorDropdownGroupDef>
+    <defName>TM_DD_MagicalThrusters</defName>
+    <label>magical thrusters</label>
+  </DesignatorDropdownGroupDef>
+
+</Defs>

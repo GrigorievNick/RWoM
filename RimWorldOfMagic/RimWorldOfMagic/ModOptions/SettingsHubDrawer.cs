@@ -498,6 +498,10 @@ namespace TorannMagic.ModOptions
                 w, ref y, q, (float x, float iw, ref float cy) =>
             {
                 DrawCheckbox("TM_HardcoreAetherConservation", "Physical 1:1 Cell Mana Depletion (mages consume local room mana when regenerating)", "TM_HardcoreAetherConservationDesc", ref s.hardcoreAetherConservation, x, iw, ref cy, q);
+                bool prevMedievalAtlas = s.medievalAtlasRecipes;
+                DrawCheckbox("TM_MedievalAtlasRecipes", "Medieval-friendly Colony Atlas recipes (no Plasteel or Industrial/Spacer Components)", "TM_MedievalAtlasRecipesDesc", ref s.medievalAtlasRecipes, x, iw, ref cy, q);
+                if (prevMedievalAtlas != s.medievalAtlasRecipes)
+                    ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(s.medievalAtlasRecipes);
                 s.aetherViscosity = Settings.ClampAetherViscosity(DrawSlider(
                     "TM_AetherViscosity", "Local Aether viscosity (syrupy resistance):",
                     Settings.ClampAetherViscosity(s.aetherViscosity).ToString("P0"), "TM_AetherViscosityDesc",
@@ -1246,6 +1250,8 @@ namespace TorannMagic.ModOptions
             TMAbilityIconTheme.ApplyActiveTheme();
             s.enableElementalReactions = true;
             s.enableAetherFlow = true;
+            s.medievalAtlasRecipes = false;
+            ColonyAtlas.ColonyAtlasRecipeUtility.ApplyRecipeMode(false);
             s.autoShowAetherOverlayOnBuild = true;
             s.hardcoreAetherConservation = false;
             s.aetherViscosity = 1.0f;

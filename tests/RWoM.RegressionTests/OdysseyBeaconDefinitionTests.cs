@@ -54,7 +54,7 @@ internal static class OdysseyBeaconDefinitionTests
             Check.Equal("MinifiedThing",resolved.SelectSingleNode("minifiedDef")!.InnerText,"native minification");
             Check.Equal("(1,1)",resolved.SelectSingleNode("size")!.InnerText,"one cell footprint");
             Check.Equal("false",resolved.SelectSingleNode("rotatable")!.InnerText,"symmetric column needs no rotation");
-            Check.Equal("TM_RWoM",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM construction menu");
+            Check.Equal("TM_RWoM_Odyssey",resolved.SelectSingleNode("designationCategory")!.InnerText,"RWoM construction menu");
             Check.Equal(true,resolved.SelectNodes("researchPrerequisites/li")!.Cast<XmlNode>().Select(n=>n.InnerText).ToHashSet().SetEquals(new[]{"TM_MagofuelRefining","Electricity"}),"research gates");
             var all=new[]{"v1.7/Defs","v1.7/Odyssey/Defs"}.SelectMany(p=>Directory.GetFiles(Path.Combine(f.Repository,p),"*.xml",SearchOption.AllDirectories))
                 .Concat(Directory.GetFiles(Path.Combine(Path.GetDirectoryName(typeof(Pawn).Assembly.Location)!,"Data/Core/Defs"),"*.xml",SearchOption.AllDirectories)).SelectMany(p=>XDocument.Load(p).Root!.Elements()).ToList();
@@ -66,7 +66,7 @@ internal static class OdysseyBeaconDefinitionTests
             foreach(XmlNode research in resolved.SelectNodes("researchPrerequisites/li")!)
                 Check.Equal(true,all.Any(x=>x.Name=="ResearchProjectDef"&&(string?)x.Element("defName")==research.InnerText),"real research "+research.InnerText);
             Check.Equal(true,all.Any(x=>x.Name=="ThingDef"&&(string?)x.Element("defName")=="MinifiedThing"),"real minified definition exists");
-            Check.Equal(true,all.Any(x=>x.Name=="DesignationCategoryDef"&&(string?)x.Element("defName")=="TM_RWoM"),"real construction menu exists");
+            Check.Equal(true,all.Any(x=>x.Name=="DesignationCategoryDef"&&(string?)x.Element("defName")=="TM_RWoM_Odyssey"),"real construction menu exists");
             Check.Equal(50,int.Parse(resolved.SelectSingleNode("costList/Steel")!.InnerText),"steel construction cost");
             Check.Equal(1,int.Parse(resolved.SelectSingleNode("costList/ComponentIndustrial")!.InnerText),"component construction cost");
             Check.Equal(50,int.Parse(resolved.SelectSingleNode("costList/RawMagicyte")!.InnerText),"magicyte construction cost");
