@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.110",
+      "version": "1.7.2.111",
       "updatedDate": "2026-12-22",
       "changelog": [
+        {
+          "version": "1.7.2.111",
+          "date": "2026-12-22",
+          "note": "Community features by GrigorievNick (PR #25-#30), optimized & localized across 9 languages: Crab Hauler Carrier carapace (wing of 2-5 sphere golems, Wing Runes, assembly, rebuild), Mana Well carapace, Collapsible Spell Bar (coexists with Ability Bar loadouts), Brand Manager (Grimoire Brands window, Health tab right-click dispel, 1h apart auto-dispel), Battle Branding with 20% mana/regen guard, live brands counting as magic use for precepts, and Wood Golem woodcutter's axe upgrade (Plant cutting). Includes hot-path optimizations (O(1) indexes, lcm(60,250) fix, Pawn.GetChildHolders fast-skip, zero-alloc scans, StaticConstructorOnStartup & headless World guards)."
+        },
         {
           "version": "1.7.2.110",
           "date": "2026-12-22",
@@ -64,11 +69,6 @@
           "version": "1.7.2.100",
           "date": "2026-12-17",
           "note": "Hotfix: make all solid natural rock cliffs 100% mana-impermeable under thin rock roofs and open sky (except Magicyte ore veins), and allow Heart of the Colony and Atlas Sub-Cores to support roofs in wide chambers"
-        },
-        {
-          "version": "1.7.2.99",
-          "date": "2026-12-17",
-          "note": "Colony Atlas & Heart of the Colony overhaul (Tree of Knowledge Aether scaling & 5-tree non-Aether cap, Heart of the Colony passive mana drain & trader Core Shard stabilization research, Atlas Sub-Core pylons with 3-tier arcane link VFX & isolated Ring III-IV sub-branches, crafted Aetherial Development Codices & quest-only Axiom Fragments/Knowledge Seals, crisp visual Ring I-IV tier boundaries), Bladedancer Phase Strike reach AoE preview & radius fix, Apothecary Elixir permanent scar healing & autocast fix, and Empath / class progression tome right-click diagnostics & residual-trait resilience across 8 languages"
         }
       ]
     },
