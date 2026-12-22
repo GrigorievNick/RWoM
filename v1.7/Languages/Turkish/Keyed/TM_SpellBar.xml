@@ -3,4 +3,6 @@
   <TM_SpellBar_Show>Büyüler ({0}) ▸</TM_SpellBar_Show>
   <TM_SpellBar_Hide>Büyüler ({0}) ◂</TM_SpellBar_Hide>
   <TM_SpellBar_Desc>Tüm büyü ve yetenek düğmelerini göster veya gizle. Gizliyken en son kullanılan {0} tanesi kalır.\n\nTüm büyüleri hızlı kullanmak için sağ tıklayın.</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>Daraltılabilir büyü çubuğu (Büyüler (N) düğmesi)</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>Etkinleştirildiğinde 3'ten fazla büyüsü olan kolonicilerde mor Büyüler (N) düğmesi görünür. Tüm büyüleri bu düğme olmadan her zaman göstermek için devre dışı bırakın.</TM_CollapsibleSpellBarDesc>
 </LanguageData>

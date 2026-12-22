@@ -195,4 +195,59 @@
 递增惩罚：每位死灵法师基础安全上限为5槽位（体型&gt;=1.5的大型怪物占2槽位）。超出后每5槽位大幅提高个人魔力消耗倍率：x1、x2、x2.5、x3、x3.5……
 
 死灵控制方尖碑：需研究「殖民地核心」，每名死灵法师每图最多4座，需建在核心8.9格内。消耗1颗死灵结晶/2天（最多存5颗），每座提供+5安全槽位（总计最高25）。</TM_WikiMech_NecroControl_Body>
+  <TM_WikiMech_AetherAppliances_Title>扩展模组：RWoM — 以太设备 (Aether Appliances)</TM_WikiMech_AetherAppliances_Title>
+  <TM_WikiMech_AetherAppliances_Body>无视太阳耀斑与电磁脉冲的原版电器以太替代品，包括工作台、照明、温控、扫描仪、深层钻井、冥思晶球、飞船降落信标以及以太发电机（纯净魔力下基准输出 1200 W）。
+
+网络与兼容性：全部 21 种设备均直接连接至加压 RWoM 以太导管（未接管时微弱汲取环境魔力），并完整镜像原版工作台配方列表，包括针对原版电力工作台添加的模组配方。遵循 enableAetherFlow 设置。
+
+相性杂质反应：溶解的相性杂质会改变效率、消耗、发光颜色与副作用——详见下方表格。</TM_WikiMech_AetherAppliances_Body>
+  <TM_WikiAA_ImpTableCaption>相性杂质修正系数（以太设备）</TM_WikiAA_ImpTableCaption>
+  <TM_WikiAA_ColAspect>相性</TM_WikiAA_ColAspect>
+  <TM_WikiAA_ColEff>效率</TM_WikiAA_ColEff>
+  <TM_WikiAA_ColCrem>火化炉</TM_WikiAA_ColCrem>
+  <TM_WikiAA_ColDrain>消耗</TM_WikiAA_ColDrain>
+  <TM_WikiAA_ColSpecial>副作用</TM_WikiAA_ColSpecial>
+  <TM_WikiAA_Eff_Pure>基准模式（发电机 1200 W），无排放与过载风险</TM_WikiAA_Eff_Pure>
+  <TM_WikiAA_Eff_Anima>更高效率与更低消耗；柔和的仙灵释放（0.02/脉冲）</TM_WikiAA_Eff_Anima>
+  <TM_WikiAA_Eff_Wild>最强增幅；每次脉冲 8% 过载概率与狂野释放（0.025/脉冲）</TM_WikiAA_Eff_Wild>
+  <TM_WikiAA_Eff_Necrotic>普通工作台较慢，火化炉最快（+40%）；泄漏瘴气（0.035/脉冲）</TM_WikiAA_Eff_Necrotic>
+  <TM_WikiAA_Eff_Void>高输出与高消耗；泄漏虚空迷雾（0.035/脉冲）</TM_WikiAA_Eff_Void>
+  <TM_WikiMech_AetherRealms_Title>扩展模组：RWoM — 以太位面与战利品表 (Aether Realms)</TM_WikiMech_AetherRealms_Title>
+  <TM_WikiMech_AetherRealms_Body>基于 RimWorld 1.7 原生 MapPortal 与加压 RWoM 以太管道构建的口袋位面远征玩法。
+
+裂隙门规则：每张地表地图最多 1 座（轨道禁止）。通过管道或对应相性魔力水晶（每枚 +375，比 500 制作成本低 25%）充能 2,000 以太（2,500 缓冲库）。开启后进入 24 小时稳定仪式（可取消并返还 50% = +1,000 以太）。无人进入的已开启裂隙会在 2 天后坍缩，0% 返还并生成另一波破界袭击。
+
+破界与生物 AI：裂隙开启时，原生变异生物（按原版袭击威胁点数 × 模组设置倍率 0.5x–5.0x 缩放；不含首领）会在外墙外 15–30 格内出现，避开熔岩。破界者无法穿墙视物，会记住目击过的殖民者并破门追击，未见目标时向殖民地之心推进（或在传送门附近游荡）。所有位面变异体与首领均无生理需求且免疫严寒（-200 °C）。
+
+200×200 位面内部：殖民者以征召状态抵达 5 格传送门安全区内，在任意殖民者离开前阻挡敌意与伤害；让所有殖民者返回安全区并无伤坚守 30 游戏分钟即可恢复保护。消灭 85% 初始生物即可唤醒 1–2 名位面首领与封印圣物匣（5% 概率强化双生裂隙生成 2 名首领 + 2 座圣物匣）。其余残存生物会转而猎杀你的小队。
+
+不归点与自动回收：所有首领阵亡前，离开、坍缩与拆除均被锁定。离开或坍缩时，所有物品与遗体（开采的魔晶、相性水晶、圣物匣战利品、动物、首领与阵亡殖民者遗体）都会自动弹出至家园裂隙门周围——活体怪物绝不会转移。</TM_WikiMech_AetherRealms_Body>
+  <TM_WikiAR_LootTableCaption>各位面战利品表（圣物匣与首领掉落）</TM_WikiAR_LootTableCaption>
+  <TM_WikiAR_ColRealm>位面（相性）</TM_WikiAR_ColRealm>
+  <TM_WikiAR_ColReliquary>圣物匣 (100%)</TM_WikiAR_ColReliquary>
+  <TM_WikiAR_ColBooks>稀有法术书 (45%)</TM_WikiAR_ColBooks>
+  <TM_WikiAR_ColBoss>首领掉落 (100%)</TM_WikiAR_ColBoss>
+  <TM_WikiAR_Realm_Pure>蔚蓝圣所 (纯净)</TM_WikiAR_Realm_Pure>
+  <TM_WikiAR_Realm_Anima>翠绿林地 (仙灵)</TM_WikiAR_Realm_Anima>
+  <TM_WikiAR_Realm_Wild>雷暴裂片 (狂野)</TM_WikiAR_Realm_Wild>
+  <TM_WikiAR_Realm_Necrotic>灰烬圣物匣 (死灵)</TM_WikiAR_Realm_Necrotic>
+  <TM_WikiAR_Realm_Void>深渊折隙 (虚空)</TM_WikiAR_Realm_Void>
+  <TM_WikiAR_DropRatesCaption>全部掉落来源与特殊概率</TM_WikiAR_DropRatesCaption>
+  <TM_WikiAR_ColSource>来源 / 事件</TM_WikiAR_ColSource>
+  <TM_WikiAR_ColChance>概率</TM_WikiAR_ColChance>
+  <TM_WikiAR_ColDrop>结果 / 产出</TM_WikiAR_ColDrop>
+  <TM_WikiAR_Src_TwinRift>强化双生裂隙（开启时）</TM_WikiAR_Src_TwinRift>
+  <TM_WikiAR_Drop_TwinRift>2 名位面首领 + 2 座封印圣物匣（双倍首领与宝库战利品；必须击杀双方首领）</TM_WikiAR_Drop_TwinRift>
+  <TM_WikiAR_Src_ReliquaryBook>圣物匣额外法术书</TM_WikiAR_Src_ReliquaryBook>
+  <TM_WikiAR_Drop_ReliquaryBook>1 本随机对应主题 BookOf* 典籍（3 书位面各 15%；虚空位面各 11.25%）</TM_WikiAR_Drop_ReliquaryBook>
+  <TM_WikiAR_Src_Outcrop>发光水晶露头（开采）</TM_WikiAR_Src_Outcrop>
+  <TM_WikiAR_Drop_Outcrop>20x 原始魔晶 + 1x 对应相性魔力水晶（5 格照明）</TM_WikiAR_Drop_Outcrop>
+  <TM_WikiAR_Src_Magicyte>魔晶矿脉（开采）</TM_WikiAR_Src_Magicyte>
+  <TM_WikiAR_Drop_Magicyte>15–100x 原始魔晶 (100%) + 附魔宝石 (1%)</TM_WikiAR_Drop_Magicyte>
+  <TM_WikiAR_Src_Bloom>动态位面事件</TM_WikiAR_Src_Bloom>
+  <TM_WikiAR_Drop_Bloom>50%：不稳定结晶绽放（2–4x 相性水晶） / 50%：以太浪潮（+25% 密度，+12% 杂质）</TM_WikiAR_Drop_Bloom>
+  <TM_WikiAR_Src_Cancel>取消 24 小时稳定仪式</TM_WikiAR_Src_Cancel>
+  <TM_WikiAR_Drop_Cancel>返还 1,000 以太至裂隙门缓冲库</TM_WikiAR_Drop_Cancel>
+  <TM_WikiAR_Src_Expire>未进入坍缩（2 天）</TM_WikiAR_Src_Expire>
+  <TM_WikiAR_Drop_Expire>无以太返还 + 裂隙门旁触发额外破界波次</TM_WikiAR_Drop_Expire>
 </LanguageData>

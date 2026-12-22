@@ -71,6 +71,7 @@ namespace TorannMagic.ModOptions
         public bool showWarmupTelegraph = true;
         public bool showAvatarAndGroundVfx = true;
         public bool showEnhancedGizmoFrames = true;
+        public bool enableCollapsibleSpellBar = true;
         public bool useClassicAbilityIcons = false;
         public bool enableElementalReactions = true;
         public bool enableAetherFlow = true;
@@ -355,6 +356,7 @@ namespace TorannMagic.ModOptions
             Scribe_Values.Look<bool>(ref this.showWarmupTelegraph, "showWarmupTelegraph", true, false);
             Scribe_Values.Look<bool>(ref this.showAvatarAndGroundVfx, "showAvatarAndGroundVfx", true, false);
             Scribe_Values.Look<bool>(ref this.showEnhancedGizmoFrames, "showEnhancedGizmoFrames", true, false);
+            Scribe_Values.Look<bool>(ref this.enableCollapsibleSpellBar, "enableCollapsibleSpellBar", true, false);
             Scribe_Values.Look<bool>(ref this.useClassicAbilityIcons, "useClassicAbilityIcons", false, false);
             Scribe_Values.Look<bool>(ref this.enableElementalReactions, "enableElementalReactions", true, false);
             Scribe_Values.Look<bool>(ref this.enableAetherFlow, "enableAetherFlow", true, false);

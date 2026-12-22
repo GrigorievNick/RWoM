@@ -281,6 +281,7 @@ internal static class GolemPerfStageTests
 
             string sb = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/UI/TMSpellBar.cs"));
             Check.Equal(true, sb.Contains("AbilityBarLoadouts.TryGet(pawn)", StringComparison.Ordinal), "TMSpellBar steps aside for active AbilityBarLoadouts loadout");
+            Check.Equal(true, sb.Contains("enableCollapsibleSpellBar", StringComparison.Ordinal), "TMSpellBar respects enableCollapsibleSpellBar display option");
             Check.Equal(true, sb.Contains("HashSet<string> expandedSet", StringComparison.Ordinal), "TMSpellBar uses O(1) HashSet for expanded state");
             Check.Equal(true, sb.Contains("recentLists", StringComparison.Ordinal), "TMSpellBar caches parsed recent spell lists");
 

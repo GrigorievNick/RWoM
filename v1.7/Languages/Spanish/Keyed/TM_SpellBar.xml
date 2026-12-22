@@ -3,4 +3,6 @@
   <TM_SpellBar_Show>Hechizos ({0}) ▸</TM_SpellBar_Show>
   <TM_SpellBar_Hide>Hechizos ({0}) ◂</TM_SpellBar_Hide>
   <TM_SpellBar_Desc>Muestra u oculta todos los botones de hechizos y habilidades. Al ocultar, permanecen los {0} usados más recientemente.\n\nClic derecho para abrir la lista rápida de lanzamiento.</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>Barra de hechizos plegable (botón Hechizos (N))</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>Al activarlo, los colonos con más de 3 hechizos muestran el botón morado Hechizos (N) para plegar la barra. Desactívalo para mostrar siempre todos los hechizos sin el botón.</TM_CollapsibleSpellBarDesc>
 </LanguageData>

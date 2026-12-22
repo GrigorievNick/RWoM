@@ -1,15 +1,20 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "mods": [
     {
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.113",
-      "updatedDate": "2026-12-22",
+      "version": "1.7.2.114",
+      "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.114",
+          "date": "2026-12-23",
+          "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
+        },
         {
           "version": "1.7.2.113",
           "date": "2026-12-22",
@@ -64,11 +69,6 @@
           "version": "1.7.2.103",
           "date": "2026-12-18",
           "note": "Leyline Mana-Heart arcane weakness purge, Super Soldier specialty weapon indicator and label fallback, Witchfinder/Drillmaster ideology officiants with warrior opinion precepts and mod faction memes, Brightmage Light bar outlines and tooltip"
-        },
-        {
-          "version": "1.7.2.102",
-          "date": "2026-12-18",
-          "note": "Medieval Aether buildings & source UI, undead mana reserve & upkeep rebalance, Tree of Knowledge starvation, mana crystal economy, Wild Mana Bloom limits"
         }
       ]
     },
@@ -102,9 +102,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.36",
-      "updatedDate": "2026-12-22",
+      "version": "1.7.2.37",
+      "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.37",
+          "date": "2026-12-23",
+          "note": "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
+        },
         {
           "version": "1.7.2.36",
           "date": "2026-12-22",

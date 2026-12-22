@@ -167,6 +167,13 @@ namespace TorannMagic
                     prefix: new HarmonyMethod(typeof(TorannMagicMod), nameof(AddPawnsSections_Enter)),
                     finalizer: new HarmonyMethod(typeof(TorannMagicMod), nameof(AddPawnsSections_Exit)));
             }
+            var cacheTransferables = AccessTools.Method(typeof(TransferableOneWayWidget), "CacheTransferables");
+            if (cacheTransferables != null)
+            {
+                harmonyInstance.Patch(cacheTransferables,
+                    prefix: new HarmonyMethod(typeof(TorannMagicMod), nameof(CacheTransferables_Enter)),
+                    finalizer: new HarmonyMethod(typeof(TorannMagicMod), nameof(CacheTransferables_Exit)));
+            }
             SafePatch(harmonyInstance, AccessTools.Method(typeof(MainTabWindow_Animals), "get_Pawns", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemsAsAnimals", null), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(RecipeDef), "get_AvailableNow", null, null), null, new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemsRecipeAvailable", null), null);
             SafePatch(harmonyInstance, AccessTools.Method(typeof(Pawn), "get_ShouldAvoidFences", null, null), new HarmonyMethod(typeof(TorannMagicMod), "Get_GolemShouldAvoidFences"), null, null);
@@ -1117,16 +1124,45 @@ namespace TorannMagic
 
         [ThreadStatic]
         private static int addPawnsSectionsDepth;
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<TransferableOneWayWidget, object> pawnsSectionWidgets =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<TransferableOneWayWidget, object>();
+        private static readonly object pawnsSectionMarker = new object();
 
-        private static void AddPawnsSections_Enter() => addPawnsSectionsDepth++;
+        private static void AddPawnsSections_Enter(TransferableOneWayWidget widget)
+        {
+            if (widget != null && !pawnsSectionWidgets.TryGetValue(widget, out _))
+                pawnsSectionWidgets.Add(widget, pawnsSectionMarker);
+            addPawnsSectionsDepth++;
+        }
+
         private static void AddPawnsSections_Exit()
         {
             if (addPawnsSectionsDepth > 0) addPawnsSectionsDepth--;
         }
 
+        // TransferableOneWayWidget.AddSection stores lazy IEnumerable queries that are only
+        // enumerated later inside CacheTransferables(), after AddPawnsSections has already returned.
+        private static void CacheTransferables_Enter(TransferableOneWayWidget __instance, out bool __state)
+        {
+            if (__instance != null && pawnsSectionWidgets.TryGetValue(__instance, out _))
+            {
+                addPawnsSectionsDepth++;
+                __state = true;
+            }
+            else
+            {
+                __state = false;
+            }
+        }
+
+        private static void CacheTransferables_Exit(bool __state)
+        {
+            if (__state && addPawnsSectionsDepth > 0) addPawnsSectionsDepth--;
+        }
+
         public static void Get_IsFreeNonSlaveColonist_Golem(Pawn __instance, ref bool __result)
         {
-            if (__instance is TMPawnGolem && addPawnsSectionsDepth > 0)
+            if (__instance is TMPawnGolem && __instance.Faction == Faction.OfPlayer && addPawnsSectionsDepth > 0)
             {
                 __result = true;
             }

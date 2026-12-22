@@ -3,4 +3,6 @@
   <TM_SpellBar_Show>法术 ({0}) ▸</TM_SpellBar_Show>
   <TM_SpellBar_Hide>法术 ({0}) ◂</TM_SpellBar_Hide>
   <TM_SpellBar_Desc>显示或隐藏所有法术与技能按钮。折叠时仅保留最近使用的 {0} 个。\n\n右键点击可打开全部法术快速施法列表。</TM_SpellBar_Desc>
+  <TM_CollapsibleSpellBar>可折叠法术栏（显示“法术 (N)”按钮）</TM_CollapsibleSpellBar>
+  <TM_CollapsibleSpellBarDesc>启用后，拥有超过 3 个法术的殖民者会显示紫色的“法术 (N)”折叠按钮。关闭后将始终显示所有法术且不显示该按钮。</TM_CollapsibleSpellBarDesc>
 </LanguageData>

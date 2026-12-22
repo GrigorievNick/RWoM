@@ -34,6 +34,7 @@ namespace TorannMagic.Hud
         public static void Apply(Pawn pawn, ref IEnumerable<Gizmo> gizmos)
         {
             if (pawn == null || gizmos == null || !pawn.IsColonistPlayerControlled) return;
+            if (!(ModOptions.Settings.Instance?.enableCollapsibleSpellBar ?? true)) return;
             var profile = AbilityBarLoadouts.TryGet(pawn);
             if (profile != null && profile.EffectiveLoadoutIndex(pawn) >= 0) return;
 
@@ -108,6 +109,7 @@ namespace TorannMagic.Hud
         public static void Postfix(Pawn __instance, ref IEnumerable<Gizmo> __result)
         {
             if (__instance == null || !__instance.IsColonistPlayerControlled) return;
+            if (!(ModOptions.Settings.Instance?.enableCollapsibleSpellBar ?? true)) return;
             IEnumerable<Gizmo> original = __result;
             try
             {

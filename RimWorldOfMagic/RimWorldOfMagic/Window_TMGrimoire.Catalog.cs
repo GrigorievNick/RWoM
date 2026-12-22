@@ -817,6 +817,111 @@ namespace TorannMagic
                     }
                 }
 
+                // 7c. Structured Data / Loot Tables
+                if (entry.Tables != null && entry.Tables.Count > 0)
+                {
+                    foreach (var tbl in entry.Tables)
+                    {
+                        if (tbl == null || tbl.Headers == null || tbl.Headers.Length == 0 || tbl.Rows == null || tbl.Rows.Count == 0)
+                            continue;
+
+                        int cols = tbl.Headers.Length;
+                        float innerW = Mathf.Max(120f, w - 16f);
+                        float totalWeight = 0f;
+                        float[] weights = new float[cols];
+                        for (int c = 0; c < cols; c++)
+                        {
+                            float wt = (tbl.ColumnWeights != null && c < tbl.ColumnWeights.Length && tbl.ColumnWeights[c] > 0f)
+                                ? tbl.ColumnWeights[c] : 1f;
+                            weights[c] = wt;
+                            totalWeight += wt;
+                        }
+                        float[] colWidths = new float[cols];
+                        for (int c = 0; c < cols; c++)
+                            colWidths[c] = innerW * (weights[c] / totalWeight);
+
+                        Text.Font = GameFont.Tiny;
+                        float captionH = !string.IsNullOrWhiteSpace(tbl.Caption) ? 22f : 0f;
+                        float headerRowH = 22f;
+                        for (int c = 0; c < cols; c++)
+                            headerRowH = Mathf.Max(headerRowH, Text.CalcHeight(tbl.Headers[c] ?? "", Mathf.Max(20f, colWidths[c] - 8f)) + 6f);
+
+                        var rowHeights = new float[tbl.Rows.Count];
+                        float rowsTotalH = 0f;
+                        for (int ri = 0; ri < tbl.Rows.Count; ri++)
+                        {
+                            var row = tbl.Rows[ri];
+                            float rh = 20f;
+                            if (row != null)
+                            {
+                                for (int c = 0; c < cols && c < row.Length; c++)
+                                    rh = Mathf.Max(rh, Text.CalcHeight(row[c] ?? "", Mathf.Max(20f, colWidths[c] - 8f)) + 7f);
+                            }
+                            rowHeights[ri] = rh;
+                            rowsTotalH += rh;
+                        }
+                        Text.Font = GameFont.Small;
+
+                        float cardH = captionH + headerRowH + rowsTotalH + 18f;
+                        var capturedTable = tbl;
+                        var capturedColWidths = colWidths;
+                        var capturedHeaderH = headerRowH;
+                        var capturedRowHeights = rowHeights;
+
+                        AddBlock(cardH, r =>
+                        {
+                            Widgets.DrawBoxSolid(r, new Color(0.08f, 0.11f, 0.16f, 0.90f));
+                            Widgets.DrawBoxSolid(new Rect(r.x, r.y, r.width, 1f), Utils.TMIsekaiUI.Divider);
+                            var inner = r.ContractedBy(8f);
+                            float ty = inner.y;
+
+                            if (!string.IsNullOrWhiteSpace(capturedTable.Caption))
+                            {
+                                Text.Font = GameFont.Tiny;
+                                GUI.color = Utils.TMIsekaiUI.LabelGold;
+                                Widgets.Label(new Rect(inner.x, ty, inner.width, 18f), capturedTable.Caption);
+                                GUI.color = Color.white;
+                                ty += captionH;
+                            }
+
+                            Text.Font = GameFont.Tiny;
+                            var hdrRect = new Rect(inner.x, ty, inner.width, capturedHeaderH);
+                            Widgets.DrawBoxSolid(hdrRect, new Color(0.18f, 0.25f, 0.35f, 0.95f));
+                            float hx = inner.x;
+                            for (int c = 0; c < cols; c++)
+                            {
+                                GUI.color = Utils.TMIsekaiUI.LabelGold;
+                                Widgets.Label(new Rect(hx + 4f, ty + 3f, capturedColWidths[c] - 8f, capturedHeaderH - 4f), capturedTable.Headers[c] ?? "");
+                                hx += capturedColWidths[c];
+                            }
+                            Widgets.DrawBoxSolid(new Rect(inner.x, hdrRect.yMax - 1f, inner.width, 1f), Utils.TMIsekaiUI.HeaderGold * 0.65f);
+                            ty += capturedHeaderH;
+
+                            for (int ri = 0; ri < capturedTable.Rows.Count; ri++)
+                            {
+                                var row = capturedTable.Rows[ri];
+                                float rh = capturedRowHeights[ri];
+                                var rowRect = new Rect(inner.x, ty, inner.width, rh);
+                                Widgets.DrawBoxSolid(rowRect, ri % 2 == 0 ? new Color(0.11f, 0.15f, 0.21f, 0.85f) : new Color(0.13f, 0.17f, 0.24f, 0.85f));
+                                if (row != null)
+                                {
+                                    float cx = inner.x;
+                                    for (int c = 0; c < cols && c < row.Length; c++)
+                                    {
+                                        string cell = row[c] ?? "";
+                                        GUI.color = cell.IndexOf('%') >= 0 ? new Color(0.95f, 0.84f, 0.45f) : Color.white;
+                                        Widgets.Label(new Rect(cx + 4f, ty + 3f, capturedColWidths[c] - 8f, rh - 4f), cell);
+                                        cx += capturedColWidths[c];
+                                    }
+                                }
+                                ty += rh;
+                            }
+                            GUI.color = Color.white;
+                            Text.Font = GameFont.Small;
+                        });
+                    }
+                }
+
                 // 8. Clickable Related Articles (Cross-links)
                 if (entry.Links != null && entry.Links.Count > 0)
                 {

@@ -88,4 +88,5 @@
   <TM_CarrierBuildWorking>作業中</TM_CarrierBuildWorking>
   <TM_CarrierPending>起動待ちの球体：{0}</TM_CarrierPending>
   <TM_ManaWellInspect>マナの井戸：{0}% / {1}%、範囲 {2} マス</TM_ManaWellInspect>
+  <TM_GolemPortalWoke>ポータルに入るため {0} 体のゴーレムが目覚めました。選ばなかったゴーレムは再び眠ります。</TM_GolemPortalWoke>
 </LanguageData>

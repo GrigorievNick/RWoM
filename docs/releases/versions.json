@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.113"
+      "version": "1.7.2.114"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.36"
+      "version": "1.7.2.37"
     }
   ],
   "history": [
@@ -1256,6 +1256,22 @@
         "content"
       ],
       "note": "Fixed world-map Aether Currents layer, front markers, and planetary HUD bleeding onto Odyssey orbital maps (WorldRenderMode.Background); restored local F7 overlay and F8 sub-mode cycling on orbital maps."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.114",
+      "components": [
+        "content"
+      ],
+      "note": "1.7: Fix CompAbilityUserMight.InitializeSkill() PostLoadInit NRE for non-Might custom-class pawns; add enableCollapsibleSpellBar option (Display Options, 9 languages); wake sleeping golems for Dialog_EnterPortal and fix TransferableOneWayWidget.CacheTransferables lazy IEnumerable hiding golems in caravan/portal UI; add Aether Appliances & Aether Realms tables/loot rates to Grimoire Wiki (9 languages); soft-edge fade in TM_PlumeEruption shader. 1.6: Fix fatal ReadingPolicyDatabase.GenerateStartingPolicies() thingClass=null crash by removing incompatible GolemsExtended defs/patches and two missing ITab refs from v1.6/ to match the v1.6 assembly."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.37",
+      "components": [
+        "integrations"
+      ],
+      "note": "Register RWoM: Aether Appliances and RWoM: Aether Realms with In-game wiki when active."
     }
   ]
 }

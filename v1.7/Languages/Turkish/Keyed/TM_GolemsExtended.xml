@@ -88,4 +88,5 @@
   <TM_CarrierBuildWorking>çalışıyor</TM_CarrierBuildWorking>
   <TM_CarrierPending>Etkinleştirme bekleyen küreler: {0}</TM_CarrierPending>
   <TM_ManaWellInspect>Mana kuyusu: %{0} / %{1}, {2} kare</TM_ManaWellInspect>
+  <TM_GolemPortalWoke>Portala girmek için {0} uykudaki golem uyandı. Almadıklarınız geri uyuyacaktır.</TM_GolemPortalWoke>
 </LanguageData>
