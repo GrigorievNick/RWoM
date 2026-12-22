@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Заклинания ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Заклинания ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Показать или скрыть все кнопки заклинаний и умений. В свёрнутом виде остаются {0} последних использованных.\n\nПКМ — список всех заклинаний для быстрого применения.</TM_SpellBar_Desc>
+</LanguageData>

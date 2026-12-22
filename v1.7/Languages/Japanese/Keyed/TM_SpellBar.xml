@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>呪文 ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>呪文 ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>すべての呪文・スキルボタンを表示または非表示にします。折りたたみ中は最近使用した {0} 件のみ表示されます。\n\n右クリックで全呪文のクイック発動一覧を開きます。</TM_SpellBar_Desc>
+</LanguageData>

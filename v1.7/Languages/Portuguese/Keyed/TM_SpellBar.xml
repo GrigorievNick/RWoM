@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Feitiços ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Feitiços ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Mostra ou oculta todos os botões de feitiços e habilidades. Oculto, permanecem os {0} usados mais recentemente.\n\nBotão direito para a lista rápida de lançamento.</TM_SpellBar_Desc>
+</LanguageData>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BrandsButton>刻印</TM_BrandsButton>
+  <TM_BrandsButtonTip>このポーンの刻印リンク一覧：各対象の場所の確認と、個別・対象ごと・一括解除ができます。</TM_BrandsButtonTip>
+  <TM_BrandsTitle>刻印 — {0}</TM_BrandsTitle>
+  <TM_BrandsRegenLine>マナ回復 {0}%（リンク：{1}）</TM_BrandsRegenLine>
+  <TM_BrandsSicknessWarn>⚠ マナ酔い注意</TM_BrandsSicknessWarn>
+  <TM_BrandsDispelAll>すべて解除</TM_BrandsDispelAll>
+  <TM_BrandsNone>有効な刻印はありません。</TM_BrandsNone>
+  <TM_BrandsJumpTip>クリックでこのポーンへ移動します。</TM_BrandsJumpTip>
+  <TM_BrandsDispel>解除</TM_BrandsDispel>
+  <TM_BrandsDispelPawnAll>すべて解除</TM_BrandsDispelPawnAll>
+  <TM_BrandsDispelOneTip>{1} の {0} を解除します。</TM_BrandsDispelOneTip>
+  <TM_BrandsStatusActive>有効</TM_BrandsStatusActive>
+  <TM_BrandsStatusDormant>休止</TM_BrandsStatusDormant>
+  <TM_BrandsStatusMissing>消失</TM_BrandsStatusMissing>
+  <TM_BrandsWhereDead>死亡</TM_BrandsWhereDead>
+  <TM_BrandsWhereHere>ここ（{0}マス）</TM_BrandsWhereHere>
+  <TM_BrandsWhereInside>{0} の内部</TM_BrandsWhereInside>
+  <TM_BrandsWhereOtherMap>別のマップ</TM_BrandsWhereOtherMap>
+  <TM_BrandsWhereCaravan>{0} 内</TM_BrandsWhereCaravan>
+  <TM_BrandsWhereAway>離れている</TM_BrandsWhereAway>
+  <TM_BrandAutoDispelApart>{1} の {0} が消えました：{1} と {2} が1時間離れていました。</TM_BrandAutoDispelApart>
+  <TM_BrandRightClickTip>右クリックでこの刻印を解除します。</TM_BrandRightClickTip>
+  <TM_BrandDispelMenu>{0} を解除（{1}）</TM_BrandDispelMenu>
+  <TM_BrandDispelMenuNoBrander>{0} を解除</TM_BrandDispelMenuNoBrander>
+  <TM_BrandDispelNotYours>他派閥の刻印</TM_BrandDispelNotYours>
+</LanguageData>

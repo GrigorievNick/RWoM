@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_SpellBar_Show>Hechizos ({0}) ▸</TM_SpellBar_Show>
+  <TM_SpellBar_Hide>Hechizos ({0}) ◂</TM_SpellBar_Hide>
+  <TM_SpellBar_Desc>Muestra u oculta todos los botones de hechizos y habilidades. Al ocultar, permanecen los {0} usados más recientemente.\n\nClic derecho para abrir la lista rápida de lanzamiento.</TM_SpellBar_Desc>
+</LanguageData>

@@ -21,11 +21,11 @@ namespace TorannMagic.Golems.Extended
             catch { return null; }
         }
 
-        // Player mages on the map within radius of the center, nearest first
-        public static List<Pawn> MagesNear(Map map, IntVec3 center, float radius)
+        // Player mages on the map within radius of the center, nearest first (zero-alloc buffer variant)
+        public static void CollectMagesNear(Map map, IntVec3 center, float radius, List<Pawn> result)
         {
-            var result = new List<Pawn>();
-            if (map == null) return result;
+            result.Clear();
+            if (map == null) return;
             float r2 = radius * radius;
             IReadOnlyList<Pawn> pawns = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer);
             for (int i = 0; i < pawns.Count; i++)
@@ -34,7 +34,15 @@ namespace TorannMagic.Golems.Extended
                 if (p.Downed || (p.Position - center).LengthHorizontalSquared > r2) continue;
                 if (ManaOf(p) != null) result.Add(p);
             }
-            result.SortBy(p => (p.Position - center).LengthHorizontalSquared);
+            if (result.Count > 1)
+                result.Sort((a, b) => (a.Position - center).LengthHorizontalSquared.CompareTo((b.Position - center).LengthHorizontalSquared));
+        }
+
+        // Player mages on the map within radius of the center, nearest first
+        public static List<Pawn> MagesNear(Map map, IntVec3 center, float radius)
+        {
+            var result = new List<Pawn>();
+            CollectMagesNear(map, center, radius, result);
             return result;
         }
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>Marcado de combate</TM_BattleBranding>
+  <TM_BattleBrandingDesc>Al estar reclutado, marca cada 2 s a los aliados reclutados a {0} celdas con las marcas elegidas. Se detiene por debajo del 20% de maná o si la regeneración bajaría demasiado.\n\nClic derecho para elegir marcas.\n\nElegidas: {1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>ninguna (clic derecho)</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>Marcado de combate (pausa)</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>Regen. de maná: {0}%. Coste por marca: {1}%. Límite: {2}%.</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>Pausa: otra marca bajaría la regeneración de maná por debajo de {0}%.</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>Pausa: maná por debajo de la reserva de {0}%.</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} omitió el marcado de combate: regen. {1}%, otra marca la dejaría en {2}% (límite {3}%).</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} pausó el marcado de combate: maná por debajo de {1}%.</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>Sin marca: regen. baja</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>Sin marca: poco maná</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} no puede sostener otra marca: la regen. caería de {1}% a {2}% (límite {3}%).</TM_BrandBlockedRegen>
+</LanguageData>

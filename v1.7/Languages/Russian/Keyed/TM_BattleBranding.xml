@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TM_BattleBranding>Боевое клеймение</TM_BattleBranding>
+  <TM_BattleBrandingDesc>В боевом режиме клеймит всех призванных союзников в радиусе {0} кл. выбранными метками (раз в 2 сек.). Останавливается ниже 20% маны и не накладывает метку, если реген маны упадёт слишком низко (метки расходуют реген даже в дремоте; отрицательный реген при 0 маны вызывает мана-болезнь).\n\nПКМ — выбрать метки.\n\nВыбрано: {1}</TM_BattleBrandingDesc>
+  <TM_BattleBrandingNone>нет (ПКМ для выбора)</TM_BattleBrandingNone>
+  <TM_BattleBrandingPaused>Боевое клеймение (пауза)</TM_BattleBrandingPaused>
+  <TM_BattleBrandingRegen>Реген маны: {0}%. Новая метка стоит: {1}%. Лимит: {2}%.</TM_BattleBrandingRegen>
+  <TM_BattleBrandBlockedRegenShort>Пауза: ещё одна метка опустит реген маны ниже {0}%. Снимите часть меток.</TM_BattleBrandBlockedRegenShort>
+  <TM_BattleBrandBlockedManaShort>Пауза: мана ниже резерва {0}%.</TM_BattleBrandBlockedManaShort>
+  <TM_BattleBrandBlockedRegen>{0} пропустил боевое клеймение: реген маны {1}%, новая метка снизит его до {2}% (лимит {3}%). Метки расходуют реген даже в дремоте.</TM_BattleBrandBlockedRegen>
+  <TM_BattleBrandBlockedMana>{0} приостановил боевое клеймение: мана ниже резерва {1}%.</TM_BattleBrandBlockedMana>
+  <TM_BattleBrandMoteRegen>Нет метки: низкий реген</TM_BattleBrandMoteRegen>
+  <TM_BattleBrandMoteMana>Нет метки: мало маны</TM_BattleBrandMoteMana>
+  <TM_BrandBlockedRegen>{0} не может удержать ещё одну метку: реген маны упадёт с {1}% до {2}% (лимит {3}%). Метки расходуют реген даже в дремоте. Сначала снимите существующие.</TM_BrandBlockedRegen>
+</LanguageData>

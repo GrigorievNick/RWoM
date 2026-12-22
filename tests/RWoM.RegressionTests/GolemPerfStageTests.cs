@@ -268,6 +268,55 @@ internal static class GolemPerfStageTests
             string mfp = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Odyssey/MagicalFieldTickPatch.cs"));
             Check.Equal(false, mfp.Contains("lastPreparedTick", StringComparison.Ordinal), "MagicalFieldTickPatch keeps per-call dispatch for RimThreaded receipt contracts");
         });
+
+        yield return new("Perf.Pr25To30.CrabCarrierBrandAndSpellBarOptimizations", f =>
+        {
+            string cc = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Golems/Extended/CrabCarrier.cs"));
+            Check.Equal(true, cc.Contains("bySphereId", StringComparison.Ordinal), "CrabCarrier uses O(1) sphere reverse index");
+            Check.Equal(true, cc.Contains("EnsureGameScope()", StringComparison.Ordinal), "CrabCarrier resets static caches on game switch");
+            Check.Equal(true, cc.Contains("IsCarrierPawnDef(__instance.def)", StringComparison.Ordinal), "CarrierHolderPatch fast-skips non-crab pawns in Pawn.GetChildHolders");
+            Check.Equal(false, cc.Contains("if (crab.IsHashIntervalTick(250))", StringComparison.Ordinal), "CrabCarrier fixes lcm(60, 250) = 1500 tick bug");
+            Check.Equal(true, cc.Contains("now - lastPulseTick >= 250", StringComparison.Ordinal), "CrabCarrier pulses recharge/heal/rebuild every 250 ticks");
+            Check.Equal(true, cc.Contains("AnyCandidateWreck(pawn.Map, c)", StringComparison.Ordinal), "JobGiver_CrabSalvage guards full-map corpse scan");
+
+            string sb = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/UI/TMSpellBar.cs"));
+            Check.Equal(true, sb.Contains("AbilityBarLoadouts.TryGet(pawn)", StringComparison.Ordinal), "TMSpellBar steps aside for active AbilityBarLoadouts loadout");
+            Check.Equal(true, sb.Contains("HashSet<string> expandedSet", StringComparison.Ordinal), "TMSpellBar uses O(1) HashSet for expanded state");
+            Check.Equal(true, sb.Contains("recentLists", StringComparison.Ordinal), "TMSpellBar caches parsed recent spell lists");
+
+            string bo = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Brands/BrandOps.cs"));
+            Check.Equal(true, bo.Contains("IsBrandHediffDef", StringComparison.Ordinal), "BrandOps caches brand HediffDef HashSet");
+            string bm = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Brands/BrandHealthMenu.cs"));
+            Check.Equal(true, bm.Contains("BrandOps.IsBrandHediffDef(h.def)", StringComparison.Ordinal), "BrandHealthMenu avoids TryGetComp on every health row");
+
+            string ba = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Brands/BrandAutoDispel.cs"));
+            Check.Equal(false, ba.Contains("Alive_Colonists.ToList()", StringComparison.Ordinal), "BrandAutoDispel avoids ToList allocation");
+
+            string bb = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/BattleBranding.cs"));
+            Check.Equal(true, bb.Contains("HasAnyKnown(p)", StringComparison.Ordinal), "BattleBrandingGizmo fast-checks known brands before allocating");
+            Check.Equal(true, bb.Contains("enabledSet", StringComparison.Ordinal), "BattleBranding uses HashSet for enabled pawns");
+            Check.Equal(true, bb.Contains("chosenSets", StringComparison.Ordinal), "BattleBranding caches chosen brand HashSets");
+            Check.Equal(true, bb.Contains("RadiusSq", StringComparison.Ordinal), "BattleBranding uses squared distance check");
+
+            string tw = File.ReadAllText(Path.Combine(f.Repository, "RimWorldOfMagic/RimWorldOfMagic/Ideology/ThoughtWorker_Precept_MagicUse_Mood_Approve.cs"));
+            Check.Equal(true, tw.Contains("BranderPawn", StringComparison.Ordinal), "ThoughtWorker checks brand ownership");
+
+            // Check 9-language keyed parity for PR #25-#28
+            string langsRoot = Path.Combine(f.Repository, "v1.7/Languages");
+            string[] expectedLangs = { "ChineseSimplified", "English", "Japanese", "Portuguese", "PortugueseBrazilian", "Russian", "Spanish", "Turkish", "Ukrainian" };
+            string[] files = { "TM_SpellBar.xml", "TM_BrandManager.xml", "TM_BattleBranding.xml", "TM_GolemsExtended.xml" };
+            foreach (string fn in files)
+            {
+                var enDoc = System.Xml.Linq.XDocument.Load(Path.Combine(langsRoot, "English/Keyed", fn));
+                var enKeys = new HashSet<string>(enDoc.Root!.Elements().Select(e => e.Name.LocalName), StringComparer.Ordinal);
+                foreach (string lang in expectedLangs)
+                {
+                    var doc = System.Xml.Linq.XDocument.Load(Path.Combine(langsRoot, lang, "Keyed", fn));
+                    var keys = new HashSet<string>(doc.Root!.Elements().Select(e => e.Name.LocalName), StringComparer.Ordinal);
+                    Check.Equal(true, enKeys.IsSubsetOf(keys), $"{lang}/{fn} contains all English keys");
+                }
+            }
+        });
     }
 
     private static void SetField(object obj, string name, object value)

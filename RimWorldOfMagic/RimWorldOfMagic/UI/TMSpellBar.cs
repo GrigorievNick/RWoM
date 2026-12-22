@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using AbilityUser;
 using HarmonyLib;
 using RimWorld;
@@ -11,12 +10,19 @@ namespace TorannMagic.Hud
 {
     // Collapsible spell bar: while collapsed only the pawn's 3 most recently used spells stay,
     // plus a "Spells (N)" toggle; right-click the toggle for a quick-cast list of every spell.
-    // Runs after RoM's own gizmo postfix (loadout filter included); any failure leaves the bar unchanged.
+    // Runs after RoM's own gizmo postfix (loadout filter included); steps aside when an explicit
+    // AbilityBarLoadouts loadout is active so both systems coexist cleanly.
+    [StaticConstructorOnStartup]
     public static class TMSpellBar
     {
         public const int KeepRecent = 3;
         private static Texture2D icon;
         private static readonly HashSet<string> LoggedErrors = new HashSet<string>();
+
+        [ThreadStatic]
+        private static List<Command_PawnAbility> tmpSpells;
+        [ThreadStatic]
+        private static HashSet<Command_PawnAbility> tmpKeep;
 
         internal static Texture2D Icon => icon ??= ContentFinder<Texture2D>.Get("UI/SpellBar", false) ?? BaseContent.BadTex;
 
@@ -28,38 +34,70 @@ namespace TorannMagic.Hud
         public static void Apply(Pawn pawn, ref IEnumerable<Gizmo> gizmos)
         {
             if (pawn == null || gizmos == null || !pawn.IsColonistPlayerControlled) return;
+            var profile = AbilityBarLoadouts.TryGet(pawn);
+            if (profile != null && profile.EffectiveLoadoutIndex(pawn) >= 0) return;
+
             var state = GameComponent_TMSpellBar.Get();
             if (state == null) return;
 
-            var list = gizmos.ToList();
-            var spells = list.OfType<Command_PawnAbility>().ToList();
+            var all = new List<Gizmo>();
+            var spells = tmpSpells ??= new List<Command_PawnAbility>();
+            spells.Clear();
+
+            foreach (var g in gizmos)
+            {
+                all.Add(g);
+                if (g is Command_PawnAbility c) spells.Add(c);
+            }
+
             if (spells.Count <= KeepRecent)
             {
-                gizmos = list;
+                gizmos = all;
+                spells.Clear();
                 return;
             }
 
             bool expanded = state.IsExpanded(pawn);
+            // Copy spells snapshot only for the command toggle
+            var spellsForToggle = new List<Command_PawnAbility>(spells);
+            spells.Clear();
+
             if (!expanded)
             {
-                var keep = new HashSet<Command_PawnAbility>();
-                foreach (string defName in state.Recent(pawn))
+                var keep = tmpKeep ??= new HashSet<Command_PawnAbility>();
+                keep.Clear();
+                IReadOnlyList<string> recent = state.Recent(pawn);
+                for (int r = 0; r < recent.Count && keep.Count < KeepRecent; r++)
                 {
-                    var c = spells.FirstOrDefault(s => !keep.Contains(s) && s.pawnAbility?.Def?.defName == defName);
-                    if (c != null) keep.Add(c);
-                    if (keep.Count >= KeepRecent) break;
+                    string defName = recent[r];
+                    for (int i = 0; i < spellsForToggle.Count; i++)
+                    {
+                        Command_PawnAbility s = spellsForToggle[i];
+                        if (!keep.Contains(s) && s.pawnAbility?.Def?.defName == defName)
+                        {
+                            keep.Add(s);
+                            break;
+                        }
+                    }
                 }
                 // not enough history yet: fill up in RoM's order
-                foreach (var s in spells)
+                for (int i = 0; i < spellsForToggle.Count && keep.Count < KeepRecent; i++)
                 {
-                    if (keep.Count >= KeepRecent) break;
-                    keep.Add(s);
+                    keep.Add(spellsForToggle[i]);
                 }
-                list.RemoveAll(g => g is Command_PawnAbility c && !keep.Contains(c));
+                int write = 0;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    Gizmo g = all[i];
+                    if (g is Command_PawnAbility c && !keep.Contains(c)) continue;
+                    all[write++] = g;
+                }
+                if (write < all.Count) all.RemoveRange(write, all.Count - write);
+                keep.Clear();
             }
 
-            list.Add(new Command_TMSpellBar(pawn, spells, expanded));
-            gizmos = list;
+            all.Add(new Command_TMSpellBar(pawn, spellsForToggle, expanded));
+            gizmos = all;
         }
     }
 
@@ -69,6 +107,7 @@ namespace TorannMagic.Hud
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn __instance, ref IEnumerable<Gizmo> __result)
         {
+            if (__instance == null || !__instance.IsColonistPlayerControlled) return;
             IEnumerable<Gizmo> original = __result;
             try
             {
@@ -92,8 +131,9 @@ namespace TorannMagic.Hud
             {
                 var cmd = __instance as Command_PawnAbility;
                 Pawn pawn = cmd?.compAbilityUser?.Pawn;
+                if (pawn == null || !pawn.IsColonistPlayerControlled) return;
                 string defName = cmd?.pawnAbility?.Def?.defName;
-                if (pawn == null || defName == null) return;
+                if (defName == null) return;
                 GameComponent_TMSpellBar.Get()?.Used(pawn, defName);
             }
             catch (Exception e)
@@ -124,9 +164,9 @@ namespace TorannMagic.Hud
         {
             get
             {
-                foreach (var s in spells)
+                for (int i = 0; i < spells.Count; i++)
                 {
-                    var cmd = s;
+                    var cmd = spells[i];
                     string label = (cmd.LabelCap.NullOrEmpty() ? cmd.pawnAbility?.Def?.LabelCap.ToString() : cmd.LabelCap.ToString()) ?? "?";
                     Texture2D tex = cmd.icon as Texture2D;
                     if (cmd.Disabled)
@@ -150,11 +190,16 @@ namespace TorannMagic.Hud
         }
     }
 
-    // Per-pawn spell bar state, saved with the game.
+    // Per-pawn spell bar state, saved with the game (O(1) runtime caches with original save format).
     public sealed class GameComponent_TMSpellBar : GameComponent
     {
+        private static readonly string[] EmptyList = Array.Empty<string>();
+
         private List<string> expanded = new List<string>();
         private Dictionary<string, string> recent = new Dictionary<string, string>();
+
+        private HashSet<string> expandedSet = new HashSet<string>(StringComparer.Ordinal);
+        private readonly Dictionary<string, List<string>> recentLists = new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         public GameComponent_TMSpellBar(Game game)
         {
@@ -162,40 +207,60 @@ namespace TorannMagic.Hud
 
         public static GameComponent_TMSpellBar Get() => Current.Game?.GetComponent<GameComponent_TMSpellBar>();
 
-        public bool IsExpanded(Pawn p) => p != null && expanded.Contains(p.ThingID);
+        public bool IsExpanded(Pawn p) => p != null && expandedSet.Contains(p.ThingID);
 
         public void SetExpanded(Pawn p, bool on)
         {
             if (p == null) return;
-            expanded.Remove(p.ThingID);
-            if (on) expanded.Add(p.ThingID);
+            string id = p.ThingID;
+            if (on) expandedSet.Add(id);
+            else expandedSet.Remove(id);
         }
 
-        public List<string> Recent(Pawn p)
+        public IReadOnlyList<string> Recent(Pawn p)
         {
-            if (p == null || !recent.TryGetValue(p.ThingID, out string s) || s.NullOrEmpty()) return new List<string>();
-            return s.Split(',').ToList();
+            if (p == null) return EmptyList;
+            string id = p.ThingID;
+            if (recentLists.TryGetValue(id, out List<string> cached)) return cached;
+            if (!recent.TryGetValue(id, out string s) || s.NullOrEmpty()) return EmptyList;
+            var parsed = new List<string>(s.Split(','));
+            recentLists[id] = parsed;
+            return parsed;
         }
 
         public void Used(Pawn p, string defName)
         {
-            var list = Recent(p);
+            if (p == null || string.IsNullOrEmpty(defName)) return;
+            string id = p.ThingID;
+            if (!recentLists.TryGetValue(id, out List<string> list))
+            {
+                list = recent.TryGetValue(id, out string s) && !s.NullOrEmpty()
+                    ? new List<string>(s.Split(','))
+                    : new List<string>(8);
+                recentLists[id] = list;
+            }
             list.Remove(defName);
             list.Insert(0, defName);
             // a little spare history for spells lost later
             if (list.Count > 8) list.RemoveRange(8, list.Count - 8);
-            recent[p.ThingID] = string.Join(",", list);
+            recent[id] = string.Join(",", list);
         }
 
         public override void ExposeData()
         {
             base.ExposeData();
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                expanded = new List<string>(expandedSet);
+            }
             Scribe_Collections.Look(ref expanded, "tmSpellBarExpanded", LookMode.Value);
             Scribe_Collections.Look(ref recent, "tmSpellBarRecent", LookMode.Value, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
-                if (expanded == null) expanded = new List<string>();
-                if (recent == null) recent = new Dictionary<string, string>();
+                expanded ??= new List<string>();
+                recent ??= new Dictionary<string, string>();
+                expandedSet = new HashSet<string>(expanded, StringComparer.Ordinal);
+                recentLists.Clear();
             }
         }
     }

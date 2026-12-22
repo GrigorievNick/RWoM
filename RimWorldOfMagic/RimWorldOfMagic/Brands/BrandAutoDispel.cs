@@ -14,6 +14,9 @@ namespace TorannMagic.Brands
         public const int ApartTicks = 2500;
 
         private Dictionary<string, int> apartSince = new Dictionary<string, int>();
+        private readonly HashSet<string> seenScratch = new HashSet<string>(StringComparer.Ordinal);
+        private readonly List<string> removeScratch = new List<string>();
+        private readonly List<Pawn> colonistsScratch = new List<Pawn>();
 
         public BrandAutoDispel(Game game)
         {
@@ -30,51 +33,71 @@ namespace TorannMagic.Brands
             }
             try
             {
-                var seen = new HashSet<string>();
-                foreach (Pawn brander in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists.ToList())
+                seenScratch.Clear();
+                colonistsScratch.Clear();
+                var allColonists = PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_Colonists;
+                for (int i = 0; i < allColonists.Count; i++)
+                    colonistsScratch.Add(allColonists[i]);
+
+                for (int ci = 0; ci < colonistsScratch.Count; ci++)
                 {
-                    if (!BrandOps.HasBrands(brander))
+                    Pawn brander = colonistsScratch[ci];
+                    CompAbilityUserMagic comp = brander?.GetCompAbilityUserMagic();
+                    if (comp?.BrandPawns == null || comp.BrandDefs == null || comp.BrandPawns.Count == 0)
                     {
                         continue;
                     }
-                    foreach (BrandRow r in BrandOps.Rows(brander.GetCompAbilityUserMagic()))
+                    int count = Math.Min(comp.BrandPawns.Count, comp.BrandDefs.Count);
+                    for (int i = count - 1; i >= 0; i--)
                     {
-                        if (r.target.Dead || r.target.Destroyed || BrandOps.Together(brander, r.target))
+                        if (i >= comp.BrandPawns.Count || i >= comp.BrandDefs.Count) continue;
+                        Pawn target = comp.BrandPawns[i];
+                        HediffDef def = comp.BrandDefs[i];
+                        if (target == null || def == null || target.Dead || target.Destroyed || BrandOps.Together(brander, target))
                         {
                             continue;
                         }
-                        string key = Key(brander, r.target, r.def);
+                        string key = Key(brander, target, def);
                         if (!apartSince.TryGetValue(key, out int since))
                         {
                             apartSince[key] = now;
-                            seen.Add(key);
+                            seenScratch.Add(key);
                             continue;
                         }
                         if (now - since < ApartTicks)
                         {
-                            seen.Add(key);
+                            seenScratch.Add(key);
                             continue;
                         }
                         try
                         {
-                            BrandOps.Dispel(brander, r.target, r.def, false);
-                            Messages.Message("TM_BrandAutoDispelApart".Translate(BrandOps.BrandLabel(r.def), r.target.LabelShort, brander.LabelShort),
+                            BrandOps.Dispel(brander, target, def, false);
+                            Messages.Message("TM_BrandAutoDispelApart".Translate(BrandOps.BrandLabel(def), target.LabelShort, brander.LabelShort),
                                 new LookTargets(brander), MessageTypeDefOf.NeutralEvent, false);
                         }
                         catch (Exception e)
                         {
+                            seenScratch.Add(key);
                             BrandOps.ErrorOnce("brand-autodispel-" + key, "Auto-dispel of a brand failed; skipped.", e);
                         }
                     }
                 }
-                // forget timers of links that are together again or gone
-                foreach (string k in apartSince.Keys.ToList())
+                colonistsScratch.Clear();
+
+                if (apartSince.Count > 0)
                 {
-                    if (!seen.Contains(k))
+                    removeScratch.Clear();
+                    foreach (string k in apartSince.Keys)
                     {
-                        apartSince.Remove(k);
+                        if (!seenScratch.Contains(k)) removeScratch.Add(k);
                     }
+                    for (int i = 0; i < removeScratch.Count; i++)
+                    {
+                        apartSince.Remove(removeScratch[i]);
+                    }
+                    removeScratch.Clear();
                 }
+                seenScratch.Clear();
             }
             catch (Exception e)
             {

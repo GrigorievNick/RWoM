@@ -56,9 +56,12 @@ namespace TorannMagic.Ideology
                 {
                     continue;
                 }
-                if (target.health?.hediffSet?.GetFirstHediffOfDef(def) != null)
+                Hediff h = target.health?.hediffSet?.GetFirstHediffOfDef(def);
+                if (h != null)
                 {
-                    return true;
+                    Pawn owner = h.TryGetComp<HediffComp_BrandingBase>()?.BranderPawn;
+                    if (owner == null || owner == comp.Pawn)
+                        return true;
                 }
             }
             return false;
