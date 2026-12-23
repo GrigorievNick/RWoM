@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>Макс. класів на пішака (ліміт мультикласу):</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>Максимальна кількість магічних або бойових класів, які може пробудити один пішак (1 = лише один клас; за замовчуванням: 2, макс.: 6). Додаткові класи відкриваються ритуалом на Магічному колі (зі ступеня Адепта або 10-го рівня) чи міждоменними Каменями прозріння.</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>Ігнорувати ліміт ступеня колонії для ворогів</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>Якщо увімкнено, нові ворожі рейдери у Прогресії класів 2.0 можуть отримувати ступені аж до Майстра та Вознесеного за своєю бойовою силою, навіть якщо ваша колонія ще на ступені Основи.</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>Дозволити мультиклас ворогам за генами</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>Якщо увімкнено, нові ворожі рейдери ступеня Майстра та Вознесеного можуть пробуджувати додаткові класи (з урахуванням ліміту класів на пішака) суворо з тих доменів, які відкриті їхніми активними генами Biotech (або рисами дару без Biotech). Вторинні дисципліни розвиваються до Майстра.</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0} вже пробудив(ла) цей шлях. Проведіть ритуал пробудження мультикласу на Магічному колі, щоб опанувати додатковий клас.</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0} пробудив(ла) рису «{1}»! Прочитайте відповідну книгу класу або проведіть ритуал на Магічному колі, щоб відкрити додатковий клас.</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0} вже досяг(ла) ліміту мультикласу ({1}/{2} класів — можна змінити в налаштуваннях мода).</TM_Multiclass_LimitReachedMsg>

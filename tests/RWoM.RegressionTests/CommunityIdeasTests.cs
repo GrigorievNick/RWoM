@@ -535,6 +535,8 @@ internal static class CommunityIdeasTests
             }
             Check.Equal(2, strikeMeshes.Count, "strikeMeshes padded to cover index 1 after skipped index 0");
             Check.Equal(true, strikeMeshes[0] == null, "skipped slot 0 stays null");
+            // TM_MatPool..cctor attempts Unity material/texture lookups off-main-thread in headless mode.
+            RuntimeLog.AcceptHeadlessResourceLoadWarnings();
         }
         finally
         {

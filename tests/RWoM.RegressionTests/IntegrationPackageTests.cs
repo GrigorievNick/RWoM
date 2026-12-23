@@ -232,7 +232,7 @@ internal static class IntegrationPackageTests
         var ownFiles = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f))).Values.ToArray();
         Check.Equal(true, parentFiles.Length > 0, "native loader actually reads main patch content");
         var withoutRoyalty = ModContentPack.GetAllFilesForMod(null, "Patches/", null, Roots(Root(f), includeRoyalty: false));
-        Check.Equal(27, withoutRoyalty.Count, "existing integrations without Royalty");
+        Check.Equal(28, withoutRoyalty.Count, "existing integrations without Royalty");
         var titlePatch = ownFiles.Single(file => file.Name == "FactionTitles.xml");
         Check.Equal("RoyaltyCompat", titlePatch.Directory?.Parent?.Name, "faction titles belong to the optional DLC root");
         Check.Equal(true, withoutRoyalty.Values.All(file => file.Name != titlePatch.Name), "faction title patch absent without its DLC root");

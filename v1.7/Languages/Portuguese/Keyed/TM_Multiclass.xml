@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>Máx. de classes por colono (limite multiclasse):</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>Número máximo de classes mágicas ou marciais distintas que um único colono pode despertar (1 = apenas uma classe; predefinição: 2, máx.: 6). Classes adicionais podem ser despertadas através de um ritual no Círculo Mágico (na etapa Adepto ou Nível 10+) ou com Gemas de Discernimento de domínio cruzado.</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>Ignorar limite de progressão da colónia para inimigos</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>Quando ativado, os novos invasores inimigos na Progressão de Classes 2.0 podem escalar até Mestre ou Ascendido consoante o seu poder de combate, mesmo que a colónia ainda esteja na etapa Fundação.</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>Permitir invasores inimigos multiclasse por genes</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>Quando ativado, novos invasores inimigos Mestre e Ascendido podem despertar classes adicionais (respeitando o limite máximo por colono) apenas de domínios desbloqueados pelos seus genes Biotech ativos (ou traços de dom sem Biotech). As disciplinas secundárias progridem até Mestre.</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0} já despertou este caminho. Realize um Ritual de Despertar Multiclasse num Círculo Mágico para aprender uma classe adicional.</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0} despertou «{1}»! Leia um livro de classe compatível ou realize um ritual no Círculo Mágico para desbloquear uma classe adicional.</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0} atingiu o limite multiclasse ({1}/{2} classes — ajustável nas definições do mod).</TM_Multiclass_LimitReachedMsg>

@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>每名小人最大职业数（兼职上限）：</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>单个小人可觉醒的不同魔法或武技职业数量上限（1 = 禁止兼职；默认：2，最高：6）。可在达到学徒阶段（或10级以上）后通过魔法阵仪式，或使用跨系启迪宝石来解锁额外职业。</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>为敌方袭击者忽略殖民地进阶上限</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>启用后，职业进阶 2.0 中新生成的非玩家袭击者可根据其战斗力成长至大师或飞升阶段，即使你的殖民地仍处于基础阶段。</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>允许敌方袭击者按基因兼职</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>启用后，新生成的大师和飞升阶段敌方袭击者可觉醒额外职业（受每名小人最大职业数限制），但严格限于其激活的 Biotech 基因（或未启用 Biotech 时的天赋特性）所解锁的体系。副职业最高进阶至大师。</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0}已觉醒该体系。请在魔法阵举行兼职觉醒仪式以学习额外职业。</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0}觉醒了「{1}」！阅读对应的职业典籍或在魔法阵举行仪式即可解锁额外职业。</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0}已达到兼职数量上限（{1}/{2}个职业——可在模组设置中调整）。</TM_Multiclass_LimitReachedMsg>

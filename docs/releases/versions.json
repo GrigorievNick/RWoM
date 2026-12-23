@@ -6,7 +6,7 @@
       "id": "content",
       "packageId": "Torann.ARimworldOfMagic",
       "about": "About/About.xml",
-      "version": "1.7.2.117"
+      "version": "1.7.2.118"
     },
     {
       "id": "core",
@@ -18,7 +18,7 @@
       "id": "integrations",
       "packageId": "huginn.rwom.integrations",
       "about": "TorannMagic.Integrations/About/About.xml",
-      "version": "1.7.2.38"
+      "version": "1.7.2.39"
     }
   ],
   "history": [
@@ -1304,6 +1304,22 @@
         "integrations"
       ],
       "note": "Golems Extended mod integrations by GrigorievNick (PR #8-#9: Exiled Golemancer scenario with Medieval Overhaul & Epochs Golems; Brand: Melee raises Vanilla Melee Modes parry & counter); Isekai RPG Leveling RoM tree compatibility patches; added As above, So below II (astryl.AsAboveSoBelow2) to loadAfter."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.118",
+      "components": [
+        "content"
+      ],
+      "note": "Classify Gunslinger and custom fighter hediffCost skills as Martial (suppress arcane VFX); add TM_GolemEnergyCore to magic quest rewards (5%) and settlement trade stock (10%); allow Paracyte to grow in darkness; add enemy progression stage-cap override and gene-matched multiclass settings (with 9-language TM_Multiclass parity); fix ChainLightning DrawStrikes skipped-slot padding."
+    },
+    {
+      "date": "2026-12-23",
+      "version": "1.7.2.39",
+      "components": [
+        "integrations"
+      ],
+      "note": "Community PR #10-#11 by GrigorievNick: Combat Extended support for the RoM golems series (CE melee stats, body shapes, stone golem smash, Brand: Melee CE parry/counter, VMM brand root loaded only without CE), rescaled golem MeleeParryChance for CE StatPart_NonHumanParry & postProcessCurve, and 8 non-English DefInjected translations for MO, Epochs, VMM, and CE compat patches."
     }
   ]
 }

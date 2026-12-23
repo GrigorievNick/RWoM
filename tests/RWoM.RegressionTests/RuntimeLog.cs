@@ -44,6 +44,12 @@ internal sealed class RuntimeLog : ILoggerProvider, ILogger
         if (Problems.Count > 0)
             throw new InvalidOperationException("Runtime logged warnings/errors:\n" + string.Join("\n", Problems));
     }
+    public static void AcceptHeadlessResourceLoadWarnings()
+    {
+        if (Problems.Any(m => !m.Contains("from a different thread", StringComparison.Ordinal)))
+            throw new InvalidOperationException("Unexpected runtime warnings/errors:\n" + string.Join("\n", Problems));
+        Problems.Clear();
+    }
 
     public ILogger CreateLogger(string categoryName) => this;
     public bool IsEnabled(LogLevel logLevel) => logLevel >= LogLevel.Warning;

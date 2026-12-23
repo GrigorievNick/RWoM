@@ -7,9 +7,14 @@
       "packageId": "Torann.ARimworldOfMagic",
       "workshopId": 3823345404,
       "name": "A RimWorld of Magic",
-      "version": "1.7.2.117",
+      "version": "1.7.2.118",
       "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.118",
+          "date": "2026-12-23",
+          "note": "Classify Gunslinger and custom fighter hediffCost skills as Martial (suppress arcane VFX); add TM_GolemEnergyCore to magic quest rewards (5%) and settlement trade stock (10%); allow Paracyte to grow in darkness; add enemy progression stage-cap override and gene-matched multiclass settings (with 9-language TM_Multiclass parity); fix ChainLightning DrawStrikes skipped-slot padding."
+        },
         {
           "version": "1.7.2.117",
           "date": "2026-12-23",
@@ -64,11 +69,6 @@
           "version": "1.7.2.107",
           "date": "2026-12-20",
           "note": "Settings Hub 7-tab overhaul with 9-language tooltips and 3 runtime fixes (AIFighterMarking, cameraSnap, deathExplosionRadius); Grimoire Waylith GLSL shader spell preview theater; Stamina regen fixes (needMultiplier, arrow, clamp, full-bar rate, orphaned Need cache, lastGainPct save); martial class PostExposeData learned/Beta guard and Monk ChiBurst leak fix"
-        },
-        {
-          "version": "1.7.2.106",
-          "date": "2026-12-20",
-          "note": "Hotfix: fix NullReferenceException in Window_TMGrimoire.StatBlockHeight when switching pawns inside the Grimoire window"
         }
       ]
     },
@@ -102,9 +102,14 @@
       "packageId": "huginn.rwom.integrations",
       "workshopId": 3833946677,
       "name": "RWoM Integrations",
-      "version": "1.7.2.38",
+      "version": "1.7.2.39",
       "updatedDate": "2026-12-23",
       "changelog": [
+        {
+          "version": "1.7.2.39",
+          "date": "2026-12-23",
+          "note": "Community PR #10-#11 by GrigorievNick: Combat Extended support for the RoM golems series (CE melee stats, body shapes, stone golem smash, Brand: Melee CE parry/counter, VMM brand root loaded only without CE), rescaled golem MeleeParryChance for CE StatPart_NonHumanParry & postProcessCurve, and 8 non-English DefInjected translations for MO, Epochs, VMM, and CE compat patches."
+        },
         {
           "version": "1.7.2.38",
           "date": "2026-12-23",
@@ -159,11 +164,6 @@
           "version": "1.7.2.28",
           "date": "2026-12-14",
           "note": "Fix EcosystemIntegrations SafeIsHostile self-faction RelationWith error during Weather Mage Fertile Rain."
-        },
-        {
-          "version": "1.7.2.27",
-          "date": "2026-12-11",
-          "note": "Expanded cross-mod integrations, Character Editor synchronization, and localization parity."
         }
       ]
     },

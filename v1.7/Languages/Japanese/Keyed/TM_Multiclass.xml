@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>ポーンごとの最大クラス数（マルチクラス上限）：</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>1人のポーンが覚醒できる魔法・武術クラスの最大数です（1＝単一クラスのみ、標準：2、最大：6）。追加クラスは熟達者段階（またはレベル10以上）で魔法陣の儀式を行うか、異系統の洞察の宝玉を使用することで解放できます。</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>敵襲撃者にコロニーの進行上限を無視する</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>有効にすると、クラス進行2.0で新規生成される非プレイヤー襲撃者は、コロニーが基礎段階であっても戦闘力に応じて達人や昇華段階までスケールします。</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>遺伝子に応じた敵襲撃者のマルチクラスを許可</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>有効にすると、新規生成された達人・昇華段階の敵襲撃者は、有効なBiotech遺伝子（Biotech無効時は素質特性）で解放された系統のみから追加クラスを覚醒できます（ポーンごとの最大クラス数上限に従う）。副クラスは達人段階まで成長します。</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0}はすでにこの系統を覚醒しています。追加クラスを習得するには魔法陣でマルチクラス覚醒の儀式を行ってください。</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0}は「{1}」に目覚めました！対応するクラス書を読むか、魔法陣で儀式を行って追加クラスを解放できます。</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0}はマルチクラスの上限に達しています（{1}/{2}クラス — Mod設定で変更可能）。</TM_Multiclass_LimitReachedMsg>

@@ -2,6 +2,10 @@
 <LanguageData>
   <TM_MaxClassesPerPawn>Piyon başına maks. sınıf (Çoklu sınıf sınırı):</TM_MaxClassesPerPawn>
   <TM_MaxClassesPerPawnDesc>Tek bir piyonun uyandırabileceği farklı büyü veya savaş sınıfı sayısının üst sınırı (1 = yalnızca tek sınıf; varsayılan: 2, maks.: 6). Ek sınıflar bir Büyü Çemberi ritüeliyle (Kıdemli aşamada veya Seviye 10+) ya da alanlar arası İçgörü Değerli Taşlarıyla uyandırılabilir.</TM_MaxClassesPerPawnDesc>
+  <TM_IgnoreColonyStageCapForEnemies>Düşman baskıncılar için koloni ilerleme sınırını yoksay</TM_IgnoreColonyStageCapForEnemies>
+  <TM_IgnoreColonyStageCapForEnemiesDesc>Etkinleştirildiğinde, Sınıf İlerlemesi 2.0'da yeni oluşturulan oyuncu dışı baskıncılar, koloniniz Temel aşamasını geçmemiş olsa bile savaş güçlerine göre Usta veya Yükselmiş aşamasına çıkabilir.</TM_IgnoreColonyStageCapForEnemiesDesc>
+  <TM_EnemyRaidMulticlass>Gene uyumlu çoklu sınıflı düşman baskıncılara izin ver</TM_EnemyRaidMulticlass>
+  <TM_EnemyRaidMulticlassDesc>Etkinleştirildiğinde, yeni oluşturulan Usta ve Yükselmiş düşman baskıncılar, yalnızca aktif Biotech genlerinin (veya Biotech kapalıysa yetenek özelliklerinin) açtığı alanlardan ek sınıflar uyandırabilir (piyon başına sınıf sınırına uyar). İkincil disiplinler Usta aşamasına kadar ilerler.</TM_EnemyRaidMulticlassDesc>
   <TM_Multiclass_GemSameDomainHint>{0} bu yolda zaten uyanmış durumda. Ek bir sınıf öğrenmek için bir Büyü Çemberinde Çoklu Sınıf Uyandırma Ritüeli gerçekleştir.</TM_Multiclass_GemSameDomainHint>
   <TM_Multiclass_GemAwakenedHint>{0}, {1} sınıfını uyandırdı! Ek bir sınıfın kilidini açmak için eşleşen bir sınıf kitabı oku veya bir Büyü Çemberi ritüeli gerçekleştir.</TM_Multiclass_GemAwakenedHint>
   <TM_Multiclass_LimitReachedMsg>{0} çoklu sınıf sınırına ulaştı ({1}/{2} sınıf — Mod Ayarlarından değiştirilebilir).</TM_Multiclass_LimitReachedMsg>
